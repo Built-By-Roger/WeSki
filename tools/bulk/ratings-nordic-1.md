@@ -1,5 +1,8 @@
 # Ratings shard Nordic-1 (from 2026-12-15)
 
+**Live check, 2026-12-19.** 18 of 41 maps in Nordic-1 have a published ratings source matching the
+resort file in `tools/official`. The other 23 remain unchecked. Earlier upload notes below are historical.
+
 Instructions: "Instructions for every shard" in `tools/bulk/ratings-shards.md`. Issue #498.
 Colour scheme everywhere (green, blue, red, black, ski route). Sources: the resort's own piste list first.
 

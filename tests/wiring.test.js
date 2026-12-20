@@ -60,7 +60,7 @@ describe('main.js is wired to the tested modules', () => {
   });
   it('opening the app again in a group: sharing waits for a tap, and location is asked for only then', () => {
     expect(part('async function boot(')).toContain("saved=reopened(prefs.get('group',null),!!back);if(saved)prefs.set('group',saved);");
-    expect(part('async function boot(')).toContain('joinGroup(saved.code,saved.sharing,true,saved.resume)');
+    expect(part('async function boot(')).toContain('joinGroup(saved.code,saved.sharing,true,saved.resume,saved.nick?{nick:saved.nick}:null)');
     expect(main).toContain('startCrumbs(resumeOffered())');
     expect(part('function startSession(')).toContain("ensureLocation(kind==='group'&&resumeOffered())");
     expect(part('async function recoverSession(')).toContain('ensureLocation(resumeOffered())');

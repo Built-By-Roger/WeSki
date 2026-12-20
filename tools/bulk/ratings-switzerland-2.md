@@ -1,5 +1,12 @@
 # Ratings shard Switzerland-2 (2026-12-15)
 
+**Live check, 2026-12-19.** 9 of 39 maps in Switzerland-2 have a published ratings source matching the
+resort file in `tools/official`. The other 30 remain unchecked. Earlier upload notes below are historical.
+
+- Held, meiringen-hasliberg. Of 62 trail pieces on the live map, 51 have no name and none have a
+  piste reference. The other 11 pieces repeat just six numbers (8, 9, 10, 11, 16, 22). Match the missing
+  pieces by position before treating the area as checked.
+
 Done before this log: obersaxen, anzere, grindelwald-first, murren-schilthorn.
 
 | Mountain | Source | Result |

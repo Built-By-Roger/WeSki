@@ -144,8 +144,12 @@ function render(a) {
     if (arg('flyover')) args.push('--flyover', arg('flyover'));
     if (arg('guess')) args.push('--guess', arg('guess'));
     console.log('node', args.join(' '));
+    const before = read();
     const r = spawnSync('node', args, { stdio: 'inherit' });
     if (r.status !== 0) throw new Error('social.mjs failed');
+    // social.mjs writes only this run's videos to captions.json: keep the earlier ones, the new ones last
+    const fresh = read(), files = new Set(fresh.map((x) => x.file));
+    writeFileSync(`${videos}/captions.json`, JSON.stringify([...before.filter((x) => !files.has(x.file)), ...fresh], null, 1));
   }
   const made = read(), manifest = [], tz = load().timezone, locations = load().locations || {};
   const country = Object.fromEntries(loadIndex().map((r) => [r.id, r.region.split(', ').pop()]));

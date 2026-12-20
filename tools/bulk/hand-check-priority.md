@@ -4,11 +4,11 @@ Started 2026-12-15 (issue #487, branch `claude/hand-check`). The full hand check
 exist?) and 4 (map accuracy) of `docs/MOUNTAIN_CHECKLIST.md`. A mountain is done when its row in "Where each mountain
 stands" there says "full check" with the date. How to do it: `tools/bulk/hand-check-method.md`.
 
-## Already passing the full check
+## Checks recorded so far
 
-None yet. About 375 mountains have the resort's own ratings (section 3) and the existence check (3b), but section 4 has
-never been done mountain by mountain: the checklist says so under its table ("Not yet tracked per mountain: the
-lift-list check, the directions check to every lift top, place names..."). The rows below move to "done" as they pass.
+The table records work done on each date. Some entries still need aerial checks. For the full result see
+the mountain's row in `docs/MOUNTAIN_CHECKLIST.md`. The ratings column in the priority list below is
+independent of those checks. It records whether the published map has a resort rating source.
 
 | Mountain | Full check | What was fixed |
 | --- | --- | --- |
@@ -136,45 +136,45 @@ list; "size" is the fallback.
 | 76 | Jay Peak (`jay-peak`) | well known | 91 | 9 | yes |
 | 77 | Smugglers' Notch (`smugglers-notch`) | well known | 83 | 9 | yes |
 | 78 | Waterville Valley (`waterville-valley`) | well known | 67 | 10 | yes |
-| 79 | Espace Diamant (`espace-diamant`) | size | 156 | 85 | no |
-| 80 | GrandValira (`grandvalira`) | size | 137 | 73 | no |
-| 81 | Les Sybelles (`les-sybelles`) | size | 132 | 73 | no |
-| 82 | Le Grand Massif (`le-grand-massif`) | size | 136 | 69 | no |
-| 83 | Serre-Chevalier (`serre-chevalier`) | size | 113 | 70 | no |
-| 84 | Arosa Lenzerheide (`arosa-lenzerheide`) | size | 146 | 48 | no |
+| 79 | Espace Diamant (`espace-diamant`) | size | 156 | 85 | yes |
+| 80 | GrandValira (`grandvalira`) | size | 137 | 73 | yes |
+| 81 | Les Sybelles (`les-sybelles`) | size | 132 | 73 | yes |
+| 82 | Le Grand Massif (`le-grand-massif`) | size | 136 | 69 | yes |
+| 83 | Serre-Chevalier (`serre-chevalier`) | size | 113 | 70 | yes |
+| 84 | Arosa Lenzerheide (`arosa-lenzerheide`) | size | 146 | 48 | yes |
 | 85 | Le Grand Domaine (`le-grand-domaine`) | size | 111 | 56 | no |
-| 86 | Serfaus Fiss Ladis (`serfaus-fiss-ladis`) | size | 124 | 48 | no |
-| 87 | Zillertal Arena (`zillertal-arena`) | size | 82 | 55 | no |
-| 88 | Perisher (`perisher`) | size | 106 | 45 | no |
+| 86 | Serfaus Fiss Ladis (`serfaus-fiss-ladis`) | size | 124 | 48 | yes |
+| 87 | Zillertal Arena (`zillertal-arena`) | size | 82 | 55 | yes |
+| 88 | Perisher (`perisher`) | size | 106 | 45 | yes |
 | 89 | Estació d'Esquí Baqueira-Beret (`estacio-d-esqui-baqueira-beret`) | size | 130 | 36 | no |
-| 90 | La Clusaz (`la-clusaz`) | size | 78 | 51 | no |
-| 91 | Mayrhofen Hippach (`mayrhofen-hippach`) | size | 64 | 54 | no |
-| 92 | Snow Space Salzburg (`snow-space-salzburg`) | size | 76 | 49 | no |
-| 93 | Forêt Blanche : Vars/Risoul (`foret-blanche-vars-risoul`) | size | 102 | 38 | no |
-| 94 | Les Deux Alpes (`les-deux-alpes`) | size | 84 | 43 | no |
-| 95 | Lindvallen (`lindvallen`) | size | 45 | 54 | no |
+| 90 | La Clusaz (`la-clusaz`) | size | 78 | 51 | yes |
+| 91 | Mayrhofen Hippach (`mayrhofen-hippach`) | size | 64 | 54 | yes |
+| 92 | Snow Space Salzburg (`snow-space-salzburg`) | size | 76 | 49 | yes |
+| 93 | Forêt Blanche : Vars/Risoul (`foret-blanche-vars-risoul`) | size | 102 | 38 | yes |
+| 94 | Les Deux Alpes (`les-deux-alpes`) | size | 84 | 43 | yes |
+| 95 | Lindvallen (`lindvallen`) | size | 45 | 54 | yes |
 | 96 | Estación de Esquí y Montaña de Sierra Nevada (`estacion-de-esqui-y-montana-de-sierra-ne`) | size | 130 | 25 | no |
-| 97 | Trysil (`trysil`) | size | 80 | 39 | no |
-| 98 | Aletsch Arena (`aletsch-arena`) | size | 74 | 40 | no |
-| 99 | Galibier-Thabor (`galibier-thabor`) | size | 90 | 34 | no |
+| 97 | Trysil (`trysil`) | size | 80 | 39 | yes |
+| 98 | Aletsch Arena (`aletsch-arena`) | size | 74 | 40 | yes |
+| 99 | Galibier-Thabor (`galibier-thabor`) | size | 90 | 34 | yes |
 | 100 | Pra-Loup 1600 (`pra-loup-1600`) | size | 121 | 21 | no |
 | 101 | Silver Star Mountain (`silver-star-mountain`) | size | 148 | 11 | yes |
 | 102 | Super Besse (`super-besse`) | size | 67 | 37 | no |
 | 103 | Castle Mountain (`castle-mountain`) | size | 151 | 7 | yes |
-| 104 | Madonna di Campiglio – Pinzolo (`campiglio-dolomiti-di-brenta`) | size | 64 | 34 | no |
+| 104 | Madonna di Campiglio – Pinzolo (`campiglio-dolomiti-di-brenta`) | size | 64 | 34 | yes |
 | 105 | Panorama Mountain (`panorama-mountain`) | size | 132 | 10 | yes |
-| 106 | Val Cenis (`val-cenis`) | size | 63 | 32 | no |
-| 107 | Cerro Catedral (`cerro-catedral`) | size | 53 | 33 | no |
-| 108 | Mount Buller (`mount-buller`) | size | 89 | 21 | no |
+| 106 | Val Cenis (`val-cenis`) | size | 63 | 32 | yes |
+| 107 | Cerro Catedral (`cerro-catedral`) | size | 53 | 33 | yes |
+| 108 | Mount Buller (`mount-buller`) | size | 89 | 21 | yes |
 | 109 | Bukowina (`bukowina`) | size | 69 | 27 | no |
-| 110 | Mount Hotham (`mount-hotham`) | size | 105 | 14 | no |
-| 111 | Branäs (`branas`) | size | 46 | 33 | no |
-| 112 | Roccaraso - Rivisondoli (`roccaraso-rivisondoli`) | size | 55 | 30 | no |
+| 110 | Mount Hotham (`mount-hotham`) | size | 105 | 14 | yes |
+| 111 | Branäs (`branas`) | size | 46 | 33 | yes |
+| 112 | Roccaraso - Rivisondoli (`roccaraso-rivisondoli`) | size | 55 | 30 | yes |
 | 113 | Bromont Montagne d'Expérience (`bromont-montagne-d-experience`) | size | 110 | 11 | yes |
 | 114 | Great Divide (`great-divide`) | size | 125 | 6 | yes |
 | 115 | Bogus Basin Mountain Recreation Area (`bogus-basin-mountain-recreation`) | size | 106 | 11 | yes |
 | 116 | Purgatory (`purgatory`) | size | 103 | 12 | yes |
-| 117 | Stöten i Sälen (`stoten-i-salen`) | size | 55 | 27 | no |
-| 118 | Ski Civetta (`civetta`) | size | 51 | 28 | no |
-| 119 | Folgaria, Area sciistica Folgaria (`folgaria-sciistica-folgaria`) | size | 39 | 32 | no |
-| 120 | La Rosière (`la-rosiere`) | size | 48 | 29 | no |
+| 117 | Stöten i Sälen (`stoten-i-salen`) | size | 55 | 27 | yes |
+| 118 | Ski Civetta (`civetta`) | size | 51 | 28 | yes |
+| 119 | Folgaria, Area sciistica Folgaria (`folgaria-sciistica-folgaria`) | size | 39 | 32 | yes |
+| 120 | La Rosière (`la-rosiere`) | size | 48 | 29 | yes |

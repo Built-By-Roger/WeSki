@@ -25,8 +25,8 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { readFileSync, mkdirSync, writeFileSync, rmSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
+import { pathToFileURL } from 'node:url';
 import { describeCode } from '../../src/weather.js';
-const { chromium } = createRequire(import.meta.url)('playwright');
 
 const ORIGIN = process.env.SHOTS_ORIGIN || 'http://localhost:5311';
 const LIVE = process.env.SHOTS_LIVE || 'https://skiwithme.cjmcg10.workers.dev';   // the live app (on the cloud environment's allowed hosts)
@@ -37,27 +37,104 @@ const FADE = 40;          // frames before the flyover's end: its words fade out
 
 import { loadForecast, bandOf } from '../../src/forecast/data.js';
 
-const index = JSON.parse(readFileSync('public/data/index.json', 'utf8'));
-const byId = Object.fromEntries(index.map((r) => [r.id, r]));
-const termsV = readFileSync('src/main.js', 'utf8').match(/TERMS_V = '([^']+)'/)[1];
+// read when first needed, so the tests can import this file without the maps or the store badges
+let _index, _byId, _termsV, _assets;
+function loadIndex() {
+  if (!_index) {
+    _index = JSON.parse(readFileSync('public/data/index.json', 'utf8'));
+    _byId = Object.fromEntries(_index.map((r) => [r.id, r]));
+  }
+  return { index: _index, byId: _byId };
+}
+function loadTermsV() {
+  if (!_termsV) _termsV = readFileSync('src/main.js', 'utf8').match(/TERMS_V = '([^']+)'/)[1];
+  return _termsV;
+}
+function loadAssets() {
+  if (!_assets) {
+    _assets = {
+      icon: 'data:image/png;base64,' + readFileSync('public/icons/icon-512.png').toString('base64'),
+      google: 'data:image/png;base64,' + readFileSync('design/store/badges/google-play.png').toString('base64'),
+      apple: readFileSync('design/store/badges/app-store-black.svg', 'utf8').replace(/<\?xml[^>]*>/, '').replace(/width="119.66407" height="40"/, 'class="apple"'),
+    };
+  }
+  return _assets;
+}
+
+// ---------- terrain & weather attribution (public/legal/credits.html)
+
+const countryOf = (r) => (r?.region || '').split(',').at(-1).trim();
+
+const TERRAIN_CREDIT = {
+  USA: 'terrain USGS 3DEP',
+  Switzerland: 'terrain swissALTI3D © swisstopo',
+  Italy: 'terrain TINITALY / INGV (CC BY 4.0)',
+  France: 'terrain IGN RGE ALTI (Licence Ouverte)',
+  Austria: 'terrain BEV / Austrian ALS (CC BY 4.0)',
+  Japan: 'terrain GSI Japan',
+  Canada: 'terrain NRCan HRDEM/MRDEM (OGL-Canada)',
+};
+
+/** Required map + terrain attribution for one resort, matching public/legal/credits.html. */
+export function terrainCredit(r) {
+  const c = TERRAIN_CREDIT[countryOf(r)] || 'terrain Copernicus GLO-30';
+  return `Map © OpenStreetMap contributors · ${c}`;
+}
+
+/** The end card's licence line: the map, and the terrain of mountains outside the US (US terrain is public domain). */
+// With two options (a guess) and one outside the US, both are named, so the line never points at the answer.
+export function screenCredit(resorts) {
+  const abroad = resorts.some((r) => countryOf(r) !== 'USA');
+  const t = [...new Set(resorts.filter((r) => abroad && (resorts.length > 1 || countryOf(r) !== 'USA')).map((r) => TERRAIN_CREDIT[countryOf(r)] || 'terrain Copernicus GLO-30'))];
+  return t.length ? `Map © OpenStreetMap contributors · ${t.join(' · ')}` : '';
+}
+
+/**
+ * The credit lines a caption ends with (owner, 2026-12-20): the map always; the terrain outside the US; the weather
+ * only where its licence asks (MET Norway and the other European and Canadian services; nothing for the US services,
+ * which are public domain). `sources`: the weather card's raw source ids.
+ */
+const CAPTION_WX = {
+  met: 'MET Norway', frost: 'MET Norway', meteoswiss: 'MeteoSwiss', smn: 'MeteoSwiss', geosphere: 'GeoSphere Austria', tawes: 'GeoSphere Austria',
+  inca: 'GeoSphere Austria', snowgrid: 'GeoSphere Austria', meteofrance: 'Météo-France', swob: 'Environment and Climate Change Canada',
+  imis: 'WSL Institute SLF', amedas: 'Japan Meteorological Agency',
+};
+export function captionCredits(resorts, sources = null) {
+  const lines = ['Map data © OpenStreetMap contributors'];
+  const abroad = resorts.some((r) => countryOf(r) !== 'USA');
+  const t = [...new Set(resorts.filter((r) => abroad && (resorts.length > 1 || countryOf(r) !== 'USA')).map((r) => (TERRAIN_CREDIT[countryOf(r)] || 'terrain Copernicus GLO-30').replace(/^terrain /, '')))];
+  if (t.length) lines.push(`Terrain: ${t.join(' · ')}`);
+  if (sources) {
+    const w = [...new Set([sources.forecast, sources.fill, ...(sources.measured || [])].map((k) => CAPTION_WX[k]).filter(Boolean))];
+    if (w.length) lines.push(`Weather: ${w.join(' · ')}`);
+  }
+  return lines.join('\n');
+}
 
 // ---------- the weather card's numbers
 
-const live = (p) => JSON.parse(execFileSync('curl', ['-sf', '--max-time', '60', '-A', 'weski-build', LIVE + p], { maxBuffer: 1 << 26 }).toString());
+function live(p) {
+  if (!/^https?:\/\//.test(LIVE)) throw new Error(`SHOTS_LIVE must be an http(s) URL: ${LIVE}`);
+  return JSON.parse(execFileSync('curl', ['-sf', '--max-time', '60', '-A', 'weski-build', '--', LIVE + p], { maxBuffer: 1 << 26 }).toString());
+}
 const weatherUrl = (r) => `/api/weather?lat=${r.lat}&lon=${r.lon}&blat=${r.baseLat ?? r.lat}&blon=${r.baseLon ?? r.lon}`
-  + `&top=${Math.round(r.top)}&base=${Math.round(r.base)}&tz=${encodeURIComponent(r.tz)}&id=${r.id}`;
+  + `&top=${Math.round(r.top)}&base=${Math.round(r.base)}&tz=${encodeURIComponent(r.tz)}&id=${encodeURIComponent(r.id)}`;
+const num = (x) => typeof x === 'number' && Number.isFinite(x);
 const minus = (n) => String(n).replace('-', '−');
-const F = (c) => minus(Math.round((c * 9) / 5 + 32)), C = (c) => minus(Math.round(c));
-const mph = (ms) => Math.round(ms * 2.23694), kmh = (ms) => Math.round(ms * 3.6);
+const F = (c) => (num(c) ? minus(Math.round((c * 9) / 5 + 32)) : '—');
+const C = (c) => (num(c) ? minus(Math.round(c)) : '—');
+const mph = (ms) => (num(ms) ? String(Math.round(ms * 2.23694)) : '—');
+const kmh = (ms) => (num(ms) ? String(Math.round(ms * 3.6)) : '—');
 /** Snow in inches as a skier reads it (0, 0.4, 2.5, 14) and in centimetres. */
-const inch = (cm) => { const i = cm / 2.54; return i < 0.05 ? '0' : i < 3 ? i.toFixed(1).replace(/\.0$/, '') : String(Math.round(i)); };
-const cmOf = (cm) => (cm < 0.5 ? (cm >= 0.127 ? '<1' : '0') : String(Math.round(cm)));      // 0 exactly when the inches say 0
-const compass = (deg) => ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(deg / 45) % 8];
+const inch = (cm) => { if (!num(cm)) return '—'; const i = cm / 2.54; return i < 0.05 ? '0' : i < 3 ? i.toFixed(1).replace(/\.0$/, '') : String(Math.round(i)); };
+const cmOf = (cm) => (!num(cm) ? '—' : cm < 0.5 ? (cm >= 0.127 ? '<1' : '0') : String(Math.round(cm)));      // 0 exactly when the inches say 0
+/** Parse local ISO hour "YYYY-MM-DDTHH:MM" as UTC ms (safe for differences within the same resort timezone). */
+const localMs = (iso) => (typeof iso === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(iso) ? Date.parse(`${iso.slice(0, 16)}:00Z`) : NaN);
 
 /** Credits the weather's licences ask for (public/legal/credits.html), by the server's source names. */
 const FORECAST_CREDIT = { nws: 'US National Weather Service', met: 'MET Norway (CC BY 4.0)', meteoswiss: 'Source: MeteoSwiss (CC BY 4.0)', geosphere: 'Datenquelle: GeoSphere Austria (CC BY 4.0)' };
 const MEASURED_CREDIT = {
-  'nws-obs': 'NWS stations', snotel: 'USDA NRCS SNOTEL', ghcn: 'NOAA NCEI GHCN-Daily', swob: 'Environment and Climate Change Canada',
+  'nws-obs': 'NWS stations', snotel: 'USDA NRCS SNOTEL', ghcn: 'NOAA NCEI GHCN-Daily', swob: 'Data Source: Environment and Climate Change Canada',
   amedas: 'Japan Meteorological Agency', tawes: 'Datenquelle: GeoSphere Austria (CC BY 4.0)', inca: 'Datenquelle: GeoSphere Austria (CC BY 4.0)',
   snowgrid: 'Datenquelle: GeoSphere Austria (CC BY 4.0)', smn: 'Source: MeteoSwiss (CC BY 4.0)', imis: 'WSL Institute SLF (CC BY 4.0)',
   meteofrance: 'Source : Météo-France', frost: 'MET Norway (CC BY 4.0)',
@@ -88,30 +165,69 @@ export async function fiveDays(r, wx, hist, status, from) {
 
 /** The card for one mountain: the day shown (today, or tomorrow once it is 3 pm there), its highs and lows. */
 export function weatherCard(r, wx, hist, { day: forceDay } = {}) {
-  const s = wx.summit, b = wx.base, now = s.current.time;                         // local time at the mountain, "YYYY-MM-DDTHH:00"
-  const day = forceDay ?? (Number(now.slice(11, 13)) >= 15 ? 1 : 0), date = s.daily.time[day];
-  const hi = Math.max(0, s.hourly.time.findIndex((t) => t.slice(0, 13) === now.slice(0, 13)));
-  const sum = (a, from, n) => a.slice(from, from + n).reduce((x, v) => x + (v || 0), 0);
-  // new snow: the last 72 recorded hours before now (the app's history: measured where a station has it); without a
-  // history, today's hours so far in the forecast
-  let past = null, measured = [];
-  const hh = hist?.summit?.hourly;
-  if (hh?.time?.length) {
-    const end = hh.time.findLastIndex((t) => t <= now);
-    if (end >= 71) { past = sum(hh.snowfall, end - 71, 72); measured = (hist.measuredSources || []).filter((k) => MEASURED_CREDIT[k]); }
+  const s = wx?.summit, b = wx?.base, now = s?.current?.time;                      // local time at the mountain, "YYYY-MM-DDTHH:00"
+  if (!s?.daily?.time?.length || !b?.daily || !s?.hourly?.time?.length || typeof now !== 'string') {
+    throw new Error(`incomplete weather data for ${r.id}`);
   }
-  if (past == null) { past = sum(s.hourly.snowfall, Math.max(0, hi - 72), Math.min(72, hi)); console.log(`${r.name}: no 72 h of history, new snow from the forecast model`); }
-  const next = sum(s.hourly.snowfall, hi, 72);
+  // --tomorrow (the posting job's evening run, issue #616) always shows tomorrow
+  const day = s.daily.time.length > 1 && (forceDay ?? (Number(now.slice(11, 13)) >= 15 ? 1 : 0)) ? 1 : 0;
+  const date = s.daily.time[day];
+  const parsedDate = new Date(`${date}T12:00:00Z`);
+  if (!date || Number.isNaN(parsedDate.getTime())) throw new Error(`invalid forecast date "${date}" for ${r.id}`);
+  const hi = Math.max(0, s.hourly.time.findIndex((t) => t.slice(0, 13) === now.slice(0, 13)));
+  const sumVals = (a, from, n) => {
+    let total = 0, seen = 0;
+    for (let i = Math.max(0, from); i < Math.min(a.length, from + n); i++) {
+      if (num(a[i])) { total += a[i]; seen++; }
+    }
+    return { total, seen };
+  };
+  // new snow: the app's history (measured where a station has it) within the 72 hours ending at `now` ("Last 3 days",
+  // owner 2026-12-19); rows outside the window are ignored
+  const WINDOW = 72;
+  let past = null;
+  const measured = [];
+  const nowMs = localMs(now), hh = hist?.summit?.hourly;
+  if (hh?.time?.length && Number.isFinite(nowMs)) {
+    const startMs = nowMs - WINDOW * 3600e3;
+    let total = 0, seen = 0, newest = -Infinity;
+    for (let i = 0; i < hh.time.length; i++) {
+      const t = localMs(hh.time[i]);
+      if (t > startMs && t <= nowMs && num(hh.snowfall?.[i])) {
+        total += hh.snowfall[i]; seen++;
+        if (t > newest) newest = t;
+      }
+    }
+    // require recent coverage (at least 12 hours within the window and data within 6 hours of now)
+    if (seen >= 12 && nowMs - newest <= 6 * 3600e3) {
+      past = total;
+      for (const k of hist.measuredSources || []) {
+        if (MEASURED_CREDIT[k]) measured.push(k);
+        else console.warn(`unknown measured source "${k}" for ${r.id}`);
+      }
+    }
+  }
+  // without recent history, the forecast model's past hours, when at least 12 of them are there
+  if (past == null && hi >= 12) {
+    const start = Math.max(0, hi - WINDOW);
+    const fb = sumVals(s.hourly.snowfall || [], start, hi - start);
+    if (fb.seen >= 12) { past = fb.total; console.log(`${r.name}: no recent history, new snow from the forecast model`); }
+  }
+  const nextRes = sumVals(s.hourly.snowfall || [], hi, 72);
+  const next = nextRes.seen > 0 ? nextRes.total : null;
   const sources = [...new Set([FORECAST_CREDIT[wx.source] || 'National weather service', wx.fillSource && FORECAST_CREDIT[wx.fillSource], ...measured.map((k) => MEASURED_CREDIT[k])].filter(Boolean))];
-  const dayName = new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', timeZone: 'UTC' });
-  const site = (w) => ({ hiF: F(w.daily.temperature_2m_max[day]), loF: F(w.daily.temperature_2m_min[day]), hiC: C(w.daily.temperature_2m_max[day]), loC: C(w.daily.temperature_2m_min[day]) });
+  const dayName = parsedDate.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', timeZone: 'UTC' });
+  const site = (w) => ({ hiF: F(w.daily.temperature_2m_max?.[day]), loF: F(w.daily.temperature_2m_min?.[day]), hiC: C(w.daily.temperature_2m_max?.[day]), loC: C(w.daily.temperature_2m_min?.[day]) });
+  const code = s.daily.weather_code?.[day];
   return {
     name: r.name, region: r.region.replace(/, USA$/, ''), date, dayName, today: day === 0,
-    short: new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }).replace(',', ''),
-    sky: describeCode(s.daily.weather_code[day])[0],
+    short: parsedDate.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }).replace(',', ''),
+    sky: num(code) ? describeCode(code)[0] : 'Mountain weather',
     summit: site(s), base: site(b), topFt: Math.round(r.top * 3.28084), baseFt: Math.round(r.base * 3.28084),
-    wind: { mph: mph(s.daily.wind_speed_10m_max[day]), kmh: kmh(s.daily.wind_speed_10m_max[day]), gust: mph(s.daily.wind_gusts_10m_max[day]), dir: compass(s.current.wind_direction_10m) },
+    wind: { mph: mph(s.daily.wind_speed_10m_max?.[day]), kmh: kmh(s.daily.wind_speed_10m_max?.[day]), gust: mph(s.daily.wind_gusts_10m_max?.[day]) },
     past: { in: inch(past), cm: cmOf(past) }, next: { in: inch(next), cm: cmOf(next) },
+    // the raw source ids, for captions.json (the posting tool picks the credits from them)
+    sources: { forecast: wx.source || null, fill: wx.fillSource || null, measured },
     credit: `Weather: ${sources.join(' · ')}, adjusted to summit and base heights`,
   };
 }
@@ -135,21 +251,20 @@ export function mountainStats(r, R) {
 
 const km = (a, b) => { const R = 6371, d = Math.PI / 180, x = (b.lon - a.lon) * d * Math.cos(((a.lat + b.lat) / 2) * d), y = (b.lat - a.lat) * d; return R * Math.hypot(x, y); };
 /** A believable other answer: a mountain of the same size nearby, in the same country. */
-export function similar(a, list = index) {
-  const country = (r) => r.region.split(',').at(-1).trim();
+export function similar(a, list = loadIndex().index) {
   const vert = (r) => r.top - r.base;
-  const ok = list.filter((r) => r.id !== a.id && r.trails >= 20 && country(r) === country(a) && km(a, r) < 500);
+  function score(r) { return km(a, r) / 120 + Math.abs(vert(r) - vert(a)) / 250 + Math.abs(Math.log(Math.max(1, r.trails) / Math.max(1, a.trails))); }
+  const sameCountry = list.filter((r) => r.id !== a.id && countryOf(r) === countryOf(a));
+  let ok = sameCountry.filter((r) => r.trails >= 20 && km(a, r) < 500);
+  if (!ok.length) ok = sameCountry.filter((r) => r.trails >= 10);
+  if (!ok.length) ok = sameCountry;
   ok.sort((p, q) => score(p) - score(q));
-  function score(r) { return km(a, r) / 120 + Math.abs(vert(r) - vert(a)) / 250 + Math.abs(Math.log(r.trails / Math.max(1, a.trails))); }
   return ok[0];
 }
 
 // ---------- recording
 
-const icon = 'data:image/png;base64,' + readFileSync('public/icons/icon-512.png').toString('base64');
-const google = 'data:image/png;base64,' + readFileSync('design/store/badges/google-play.png').toString('base64');
-const apple = readFileSync('design/store/badges/app-store-black.svg', 'utf8').replace(/<\?xml[^>]*>/, '').replace(/width="119.66407" height="40"/, 'class="apple"');
-const escH = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const escH = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 export const CSS = `
   body > :not(#app):not(#mk), #app > :not(#map) { display: none !important; }
@@ -253,6 +368,22 @@ export const CSS = `
   #mk .endc.solid { background: radial-gradient(ellipse at 50% 30%, #0f3358 0%, #071d36 55%, #030f20 100%); }
   #mk .endc .range { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 230px; }
   #mk .endc.solid .fine { bottom: 12px; color: #ffffff55; }
+  #mk .cov { display: none; position: absolute; inset: 0; }
+  #mk.cover > :not(.cov) { visibility: hidden !important; }
+  #mk.cover .cov { display: block; }
+  #mk .cshade { position: absolute; inset: 0; background: linear-gradient(#020e1f00 0%, #020e1fc8 12%, #020e1f40 34%, #020e1f00 50%, #020e1f30 62%, #020e1fd0 88%, #020e1f00 100%); }
+  #mk .ctop { position: absolute; left: 28px; right: 28px; top: 150px; text-align: center; }
+  #mk .ctop h1 { font-size: 60px; }
+  #mk .cov.g .ctop h1 { font-size: 37px; white-space: nowrap; }
+  #mk .cbot { position: absolute; left: 28px; right: 28px; bottom: 150px; }
+  #mk .hl { text-align: center; padding: 4px 0 2px; }
+  #mk .hl .l { font-weight: 900; font-size: 15px; letter-spacing: 2.4px; text-transform: uppercase; color: #9fb8d2; }
+  #mk .hl .v { margin-top: 4px; font-weight: 900; font-size: 88px; line-height: 1; letter-spacing: -2px; color: #7cf2dc; }
+  #mk .hl .v small { font-size: 36px; letter-spacing: 0; margin-left: 2px; color: #cfe0f1; }
+  #mk .hl .s { margin-top: 6px; font-weight: 800; font-size: 17px; color: #e8f2fb; }
+  #mk .hl .ab { display: flex; justify-content: center; align-items: center; gap: 18px; }
+  #mk .hl .ab b { width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center; font: 400 38px "Bowlby One", sans-serif; color: #04213b; background: #3ee6c4; letter-spacing: 0; }
+  #mk .hl .ab i { font-style: normal; font-size: 26px; font-weight: 800; color: #cfe0f1; letter-spacing: 0; }
   #mk .endc .fine { position: absolute; bottom: 30px; left: 30px; right: 30px; text-align: center; font-size: 10px; font-weight: 600; color: #ffffff80; }
 `;
 
@@ -264,12 +395,16 @@ const RANGE = `<svg class="range" viewBox="0 0 540 150" preserveAspectRatio="non
 
 /** The end card. `solid`: the flyover's own card (a hard cut to it, a range of peaks below, its parts coming in one
  *  after another, as the owner's Killington post). */
-export const endCard = (small, link = false, solid = false) => `<div class="endc${solid ? ' solid' : ''}" id="mk-end">${solid ? RANGE : ''}<div class="in" id="mk-endin">
-  <img class="logo" id="mk-logo" src="${icon}"><h2 id="mk-name">SkiWithMe</h2><div class="slo" id="mk-slo">Your mountain. Your crew.</div></div>
+// `credit`: the map's licence line in the small print (a mountain outside the US adds its terrain's credit)
+export function endCard(small, { link = false, solid = false, credit = '', assets = loadAssets() } = {}) {
+  const mapLine = small ? '' : `${credit ? escH(credit) : 'Map data © OpenStreetMap contributors'}. `;
+  return `<div class="endc${solid ? ' solid' : ''}" id="mk-end">${solid ? RANGE : ''}<div class="in" id="mk-endin">
+  <img class="logo" id="mk-logo" src="${assets.icon}"><h2 id="mk-name">SkiWithMe</h2><div class="slo" id="mk-slo">Your mountain. Your crew.</div></div>
   <div class="dlt" id="mk-dlt">Download free on</div>
-  <div class="dlb" id="mk-dlb"><div class="badges">${apple}<div class="gp"><img src="${google}"></div></div>
+  <div class="dlb" id="mk-dlb"><div class="badges">${assets.apple}<div class="gp"><img src="${assets.google}"></div></div>
   ${link ? '<div class="bio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Link in bio</div>' : ''}</div>
-  <div class="fine">${small ? '' : 'Map data © OpenStreetMap contributors. '}Apple and the Apple logo are trademarks of Apple Inc. Google Play is a trademark of Google LLC. SkiWithMe is not affiliated with the resorts shown.</div></div>`;
+  <div class="fine">${mapLine}Apple and the Apple logo are trademarks of Apple Inc. Google Play is a trademark of Google LLC. SkiWithMe is not affiliated with the resorts shown.</div></div>`;
+}
 
 /** The end card's parts coming in, e frames after it starts: the card, the logo and words, then the badges 0.25 s on. */
 export const endAnim = (doc, e) => {
@@ -299,30 +434,70 @@ export const wxAnim = (doc, f, out) => {
 };
 
 /** The overlay of each kind of video: its HTML, and which parts come in when (frame, from the video's start). */
-function overlay(job) {
+export function overlay(job, assets = loadAssets()) { return overlayBody(job, assets) + coverHtml(job); }
+
+/** The headline number of a weather cover, by rule: snow on the way (1 in or more), else new snow in the last 3 days
+ *  (1 in or more), else the day's ski score, else the summit's high. */
+export function weatherHeadline(w, days = []) {
+  const n = (x) => Number.parseFloat(x);
+  if (n(w.next.in) >= 1) return { v: `${w.next.in}<small>in</small>`, l: 'Snow on the way', s: `Next 3 days · ${w.next.cm} cm` };
+  if (n(w.past.in) >= 1) return { v: `${w.past.in}<small>in</small>`, l: 'New snow', s: `Last 3 days · ${w.past.cm} cm` };
+  const d = days.find((x) => x.date === w.date);
+  if (d?.score) return { v: String(d.score.n), l: 'Ski score', s: d.score.word };
+  return { v: `${w.summit.hiF}<small>°F</small>`, l: 'Summit high', s: `${w.summit.hiC}°C` };
+}
+
+/** The cover's own words (shown only on the cover picture, #mk.cover): all inside the middle 1080 x 1440. */
+function coverHtml(job) {
+  if (job.kind === 'reveal') return '';
+  let kick, title, sub = '', card;
+  if (job.kind === 'flyover') {
+    const s = job.stats;
+    kick = 'Every run. Every lift. In 3D.'; title = escH(s.name); sub = escH(s.region);
+    card = `<div class="facts f3"><div class="tile"><div class="l">Runs</div><div class="v">${s.total}</div></div>
+      <div class="tile"><div class="l">Lifts</div><div class="v">${s.lifts}</div></div>
+      <div class="tile"><div class="l">Vertical</div><div class="v">${s.vert}<small>ft</small></div></div></div>`;
+  } else if (job.kind === 'weather') {
+    const w = job.card, h = weatherHeadline(w, job.days);
+    kick = w.today ? 'Today at' : 'Tomorrow at'; title = escH(w.name); sub = escH(w.dayName);
+    card = `<div class="hl"><div class="l">${h.l}</div><div class="v">${h.v}</div><div class="s">${escH(h.s)}</div></div>`;
+  } else {
+    // no name, no place: the cover is seen before the answer
+    kick = 'Can you tell from the terrain?'; title = 'Guess the mountain';
+    card = '<div class="hl"><div class="v ab"><b>A</b><i>or</i><b>B</b></div><div class="s">Answer on our story tomorrow</div></div>';
+  }
+  return `<div class="cov${job.kind === 'guess' ? ' g' : ''}"><div class="cshade"></div><div class="ctop"><div class="kick">${kick}</div><h1>${title}</h1>${sub ? `<div class="sub">${sub}</div>` : ''}</div>
+    <div class="cbot"><div class="card">${card}</div></div></div>`;
+}
+
+function overlayBody(job, assets) {
+  // no sources on screen (owner, 2026-12-19): they go in the caption; outside the US the end card's small print carries
+  // the terrain's licence credit
+  // a guess credits the terrain of both options, so the small print never gives the answer away
+  const credit = screenCredit(job.kind === 'guess' ? job.options : [job.resort]);
   if (job.kind === 'weather') {
     // two panels that swipe: today's five numbers (0.5 to 6.5 s), then the next five days with the app's day scores
     // (7 to 11 s); window.__wxAnim moves them (see wxAnim)
     const w = job.card;
     const temp = (label, ft, t) => `<div class="tile"><div class="l">${label} · ${ft.toLocaleString('en-US')} ft</div>
-      <div class="v">${t.hiF}<small>°F</small><em>${t.hiC}°C</em></div><div class="s">Low ${t.loF}°F (${t.loC}°C)</div></div>`;
+      <div class="v">${escH(t.hiF)}<small>°F</small><em>${escH(t.hiC)}°C</em></div><div class="s">Low ${escH(t.loF)}°F (${escH(t.loC)}°C)</div></div>`;
     const row = (d, k) => `<div class="drow${d.best ? ' best' : ''}" id="wxr${k}"><div class="dd"><b>${d.wd}</b><span>${d.dn}</span></div>
       <div class="dt">${d.hi != null ? `${d.hi}°<i>/ ${d.lo}°</i>` : ''}</div>
       <div class="ds">${d.snow != null ? `<b>${d.snow}</b><small>in</small>` : ''}</div>
       <div class="dc">${d.score ? `<span class="chip b${d.score.band}"><b>${d.score.n}</b><span>${d.score.word}</span></span>` : ''}</div></div>`;
     return `<div class="shade-t" data-in="0"></div>
-      <div class="head"><h1 data-in="0">${escH(w.name)}</h1><div class="sub" data-in="3">${escH(w.short)}</div></div>
+      <div class="head">${w.today ? '' : '<div class="kick" data-in="0">Tomorrow at</div>'}<h1 data-in="0">${escH(w.name)}</h1><div class="sub" data-in="3">${escH(w.short)}</div></div>
       <div class="bot wx">
         <div class="card pane" id="wx1"><div class="ph">${w.today ? 'Today' : 'Tomorrow'}<span>${escH(w.sky)}</span></div>
           <div class="row r2">${temp('Summit', w.topFt, w.summit)}${temp('Base', w.baseFt, w.base)}</div>
           <div class="row r3">
-            <div class="tile"><div class="l">Summit wind</div><div class="v">${w.wind.mph}<small>mph</small></div><div class="s">Gusts ${w.wind.gust} · ${w.wind.kmh} km/h</div></div>
-            <div class="tile snow"><div class="l">Last 3 days</div><div class="v">${w.past.in}<small>in</small></div><div class="s">New snow · ${w.past.cm} cm</div></div>
-            <div class="tile snow"><div class="l">Next 3 days</div><div class="v">${w.next.in}<small>in</small></div><div class="s">Snow · ${w.next.cm} cm</div></div>
+            <div class="tile"><div class="l">Summit wind</div><div class="v">${escH(w.wind.mph)}<small>mph</small></div><div class="s">Gusts ${escH(w.wind.gust)} · ${escH(w.wind.kmh)} km/h</div></div>
+            <div class="tile snow"><div class="l">Last 3 days</div><div class="v">${escH(w.past.in)}<small>in</small></div><div class="s">New snow · ${escH(w.past.cm)} cm</div></div>
+            <div class="tile snow"><div class="l">Next 3 days</div><div class="v">${escH(w.next.in)}<small>in</small></div><div class="s">Snow · ${escH(w.next.cm)} cm</div></div>
           </div></div>
         <div class="card pane" id="wx2"><div class="ph">Next 5 days<span>Summit °F · snow · ski score</span></div>
-          ${job.days.map(row).join('')}
-          <div class="pass">Full 7-day forecast with a SkiWithMe Pass</div></div></div>${endCard()}`;
+          ${(job.days || []).map(row).join('')}
+          <div class="pass">Full 7-day forecast with a SkiWithMe Pass</div></div></div>${endCard(false, { credit, assets })}`;
   }
   if (job.kind === 'guess') {
     const [p, q] = job.options;
@@ -330,8 +505,8 @@ function overlay(job) {
       <div class="head"><div class="kick" data-in="8">Can you tell from the terrain?</div><h1 data-in="14">Guess the mountain</h1></div>
       <div class="bot" style="text-align:center"><div class="ask" data-in="36">Is it…</div>
         <div class="opts"><div class="opt" data-in="46"><b>A</b><span>${escH(p.name)}</span></div><div class="opt" data-in="56"><b>B</b><span>${escH(q.name)}</span></div></div>
-        <div class="cta" data-in="120">Comment your answer below.<br><em>The reveal is on our story.</em></div>
-        <div class="story" data-in="132"><i></i>Answer on our story today</div></div>${endCard(false, true)}`;
+        <div class="cta" data-in="120">Comment your guess 👇</div>
+        <div class="story" data-in="132"><i></i>Answer on our story tomorrow</div></div>${endCard(false, { link: true, credit, assets })}`;
   }
   if (job.kind === 'flyover') {
     // the style of the best-performing post: a short close flight, the name on top, three numbers below
@@ -342,76 +517,100 @@ function overlay(job) {
       <div class="bot"><div class="card" data-in="3"><div class="facts f3">
           <div class="tile"><div class="l">Runs</div><div class="v">${s.total}</div></div>
           <div class="tile"><div class="l">Lifts</div><div class="v">${s.lifts}</div></div>
-          <div class="tile"><div class="l">Vertical</div><div class="v">${s.vert}<small>ft</small></div></div></div></div></div>${endCard(false, false, true)}`;
+          <div class="tile"><div class="l">Vertical</div><div class="v">${s.vert}<small>ft</small></div></div></div></div></div>${endCard(false, { solid: true, credit, assets })}`;
   }
   const a = job.answer;
   return `<div class="shade-t" data-in="-12"></div><div class="shade-b" data-in="-12"></div>
     <div class="head ans"><div class="kick" data-in="4">The answer</div><h1 data-in="12">${escH(a.name)}</h1><div class="sub" data-in="20">${escH(a.region.replace(/, USA$/, ''))}</div></div>
-    <div class="bot" style="text-align:center"><div class="cta" data-in="30">Did you get it right?<br><em>Tell us in the comments.</em></div></div>${endCard(true, true)}`;
+    <div class="bot" style="text-align:center"><div class="cta" data-in="30">Did you get it right?<br><em>Tell us in the comments.</em></div></div>${endCard(true, { link: true, assets })}`;
 }
 
 const ease = (k) => (k <= 0 ? 0 : k >= 1 ? 1 : k * k * (3 - 2 * k));
 
-/** One video: open the mountain, hide the app's own screen, put the overlay on, and take every frame. */
-async function recordJob(browser, job, dir, stills) {
+/** One video: open the mountain, hide the app's own screen, put the overlay on, and take every frame. `cover`: where to
+ *  save the post's cover picture (see coverAt), or null. */
+async function recordJob(browser, job, dir, stills, cover = null) {
   const r = job.resort;
   const [flyS, endS] = LENGTHS[job.kind], fly = Math.round(flyS * FPS), total = Math.round((flyS + endS) * FPS);
   // the time on the page's clock: late morning at the mountain (windows light up in the evening)
   const date = new Intl.DateTimeFormat('en-CA', { timeZone: r.tz }).format(new Date());
   const offset = new Date(`${date}T12:00:00Z`).toLocaleString('en-US', { timeZone: r.tz, timeZoneName: 'longOffset' }).match(/GMT([+-]\d\d:\d\d)?/)[1] || '+00:00';
   const context = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: SCALE, isMobile: true, hasTouch: true, timezoneId: r.tz, locale: 'en-US' });
-  await context.addInitScript((v) => {
-    const put = (k, x) => localStorage.setItem('weski:' + k, JSON.stringify(x));
-    put('installSeen', true); put('ageGate', 'ok'); put('consent', { v, at: Date.now() }); put('trackNoteOff', true); put('contribAsked', false);
-    window.Capacitor = { isNativePlatform: () => true };
-  }, termsV);
-  const page = await context.newPage();
-  page.on('pageerror', (e) => console.log('page error:', e.message));
-  await page.clock.install({ time: new Date(`${date}T11:00:00${offset}`) });
-  // the app asks the server for more than the map; only the weather is answered (with what the card shows), the rest
-  // refused: none of it shows on a hidden screen
-  await page.route('**/api/**', (rt) => {
-    const u = new URL(rt.request().url());
-    if (job.wx && u.pathname === '/api/weather') return rt.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(job.wx) });
-    return rt.abort();
-  });
-  await page.goto(`${ORIGIN}/?skip=${r.id}`);
-  await page.waitForFunction(() => window.__map && document.querySelector('[data-act="weather"]') && !document.body.classList.contains('flying'), null, { timeout: 240000 });
-  await page.waitForTimeout(4000);
-  await page.addStyleTag({ content: CSS });
-  await page.evaluate(([html]) => { const d = document.createElement('div'); d.id = 'mk'; d.innerHTML = html; document.body.append(d); }, [overlay(job)]);
-  await page.evaluate(() => document.fonts.load('400 40px "Bowlby One"').then(() => document.fonts.ready));
-  // the camera's path, worked out in the page from the mountain's runs and lifts (see camSetup)
-  console.log(job.name, 'camera', JSON.stringify(await page.evaluate(camSetup, { kind: job.kind, seed: job.seed })));
-  await page.evaluate(`window.__endAnim = ${endAnim.toString()}; window.__wxAnim = ${wxAnim.toString()}`);
-  const now = await page.evaluate(() => Date.now());
-  await page.clock.pauseAt(now + 1000);
-  rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
-  const pick = stills ? (job.kind === 'flyover' ? [0, 15, Math.round(fly / 2), fly - 12, fly - 1, total - 1] : job.kind === 'weather' ? [0, 15, 120, 200, 210, 300, fly - 41, fly - 15, fly - 1, total - 1] : [0, 40, Math.round(fly / 2), fly - 1, total - 1]) : null;
-  const started = Date.now();
-  for (let f = 0; f < total; f++) {
-    // over the flyover's last frames its words fade out, then the end card fades in; the camera keeps drifting behind it
-    // the short flyover holds its words almost to the cut: a quick 0.3 s change to the card
-    // the flyover cuts straight to its solid card; the others fade their words out and the card in
-    const cut = job.kind === 'flyover', out = cut ? (f >= fly ? 1 : 0) : ease((f - (fly - FADE)) / 20), end = cut ? (f >= fly ? 1 : 0) : ease(ease((f - (fly - 30)) / 30));
-    await page.evaluate(([k, f, out, end, endF]) => {
-      window.__mkCam(k);
-      for (const el of document.querySelectorAll('#mk [data-in]')) {
-        const a = Math.max(0, Math.min(1, (f - Number(el.dataset.in)) / 12)), e = a * a * (3 - 2 * a);
-        const o = el.dataset.out ? Math.max(0, Math.min(1, (f - Number(el.dataset.out)) / 18)) : 0;
-        el.style.opacity = String(e * (1 - out) * (1 - o * o * (3 - 2 * o))); el.style.transform = `translateY(${(1 - e) * 16}px)`;
-      }
-      const E = document.getElementById('mk-end'); E.style.opacity = String(end);
-      window.__endAnim(document, endF + 4); window.__wxAnim(document, f, out);
-      document.querySelector('#map canvas').style.filter = end > 0 && end < 1 ? `blur(${(end * 10).toFixed(2)}px) saturate(${1 - 0.3 * end})` : '';
-    }, [cut ? Math.min(1, f / (fly - 1)) : f / (total - 1), f, out, end, cut ? f - fly - 4 : f - (fly - 8)]);
-    await page.clock.runFor(1000 / FPS);
-    if (pick && !pick.includes(f)) continue;
-    await page.screenshot({ path: path.join(dir, `${String(f).padStart(4, '0')}.${stills ? 'png' : 'jpg'}`), type: stills ? 'png' : 'jpeg', ...(stills ? {} : { quality: 95 }) });
+  try {
+    await context.addInitScript((v) => {
+      const put = (k, x) => localStorage.setItem('weski:' + k, JSON.stringify(x));
+      put('installSeen', true); put('ageGate', 'ok'); put('consent', { v, at: Date.now() }); put('trackNoteOff', true); put('contribAsked', false);
+      window.Capacitor = { isNativePlatform: () => true };
+    }, loadTermsV());
+    const page = await context.newPage();
+    page.on('pageerror', (e) => console.log('page error:', e.message));
+    await page.clock.install({ time: new Date(`${date}T11:00:00${offset}`) });
+    // the app asks the server for more than the map; only the weather is answered (with what the card shows), the rest
+    // refused: none of it shows on a hidden screen
+    await page.route('**/api/**', (rt) => {
+      const u = new URL(rt.request().url());
+      if (job.wx && u.pathname === '/api/weather') return rt.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(job.wx) });
+      return rt.abort();
+    });
+    await page.goto(`${ORIGIN}/?skip=${encodeURIComponent(r.id)}`);
+    await page.waitForFunction((wantId) => {
+      const modal = document.querySelector('#modal:not(.hidden)');
+      if (modal && /could not|failed|error/i.test(modal.textContent || '')) throw new Error(`app boot failed: ${modal.textContent.trim().slice(0, 120)}`);
+      return window.__map?.resort?.id === wantId && document.querySelector('[data-act="weather"]') && !document.body.classList.contains('flying');
+    }, r.id, { timeout: 240000 });
+    await page.waitForTimeout(4000);
+    await page.addStyleTag({ content: CSS });
+    await page.evaluate(([html]) => { const d = document.createElement('div'); d.id = 'mk'; d.innerHTML = html; document.body.append(d); }, [overlay(job)]);
+    await page.evaluate(() => document.fonts.load('400 40px "Bowlby One"').then(() => document.fonts.ready));
+    // the camera's path, worked out in the page from the mountain's runs and lifts (see camSetup)
+    console.log(job.name, 'camera', JSON.stringify(await page.evaluate(camSetup, { kind: job.kind, seed: job.seed })));
+    await page.evaluate(`window.__endAnim = ${endAnim.toString()}; window.__wxAnim = ${wxAnim.toString()}`);
+    const now = await page.evaluate(() => Date.now());
+    await page.clock.pauseAt(now + 1000);
+    rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
+    const pick = stills ? (job.kind === 'flyover' ? [0, 15, Math.round(fly / 2), fly - 12, fly - 1, total - 1] : job.kind === 'weather' ? [0, 15, 120, 200, 210, 300, fly - 41, fly - 15, fly - 1, total - 1] : [0, 40, Math.round(fly / 2), fly - 1, total - 1]) : null;
+    const coverF = cover ? coverAt(job.kind, fly) : -1;
+    const started = Date.now();
+    for (let f = 0; f < total; f++) {
+      // the flyover cuts straight to its solid card; the others fade their words out and the card in
+      const cut = job.kind === 'flyover', out = cut ? (f >= fly ? 1 : 0) : ease((f - (fly - FADE)) / 20), end = cut ? (f >= fly ? 1 : 0) : ease(ease((f - (fly - 30)) / 30));
+      await page.evaluate(([k, f, out, end, endF]) => {
+        window.__mkCam(k);
+        for (const el of document.querySelectorAll('#mk [data-in]')) {
+          const a = Math.max(0, Math.min(1, (f - Number(el.dataset.in)) / 12)), e = a * a * (3 - 2 * a);
+          const o = el.dataset.out ? Math.max(0, Math.min(1, (f - Number(el.dataset.out)) / 18)) : 0;
+          el.style.opacity = String(e * (1 - out) * (1 - o * o * (3 - 2 * o))); el.style.transform = `translateY(${(1 - e) * 16}px)`;
+        }
+        const E = document.getElementById('mk-end'); E.style.opacity = String(end);
+        window.__endAnim(document, endF + 4); window.__wxAnim(document, f, out);
+        document.querySelector('#map canvas').style.filter = end > 0 && end < 1 ? `blur(${(end * 10).toFixed(2)}px) saturate(${1 - 0.3 * end})` : '';
+      }, [cut ? Math.min(1, f / (fly - 1)) : f / (total - 1), f, out, end, cut ? f - fly - 4 : f - (fly - 8)]);
+      await page.clock.runFor(1000 / FPS);
+      if (f === coverF) await shootCover(page, cover);
+      if (pick && !pick.includes(f)) continue;
+      await page.screenshot({ path: path.join(dir, `${String(f).padStart(4, '0')}.${stills ? 'png' : 'jpg'}`), type: stills ? 'png' : 'jpeg', ...(stills ? {} : { quality: 95 }) });
+    }
+    console.log(`${job.name}: ${total} frames in ${Math.round((Date.now() - started) / 1000)} s`);
+    return total;
+  } finally {
+    await context.close();
   }
-  console.log(`${job.name}: ${total} frames in ${Math.round((Date.now() - started) / 1000)} s`);
-  await context.close();
-  return total;
+}
+
+/**
+ * The cover's frame, by a fixed rule (owner, 2026-12-20): the middle of the flight, where the camera's arc is level
+ * and the mountain sits in the middle of the picture (camSetup aims the middle of the arc at the runs' centre).
+ * A story has no cover.
+ */
+export const coverAt = (kind, fly) => (kind === 'reveal' ? -1 : Math.round(fly / 2));
+
+/** The cover: the video's words swapped for the cover's own (#mk .cov), kept inside the middle 1080 x 1440 so the
+ *  profile grid's 3:4 crop shows them whole. */
+export async function shootCover(page, file) {
+  await page.evaluate(() => document.getElementById('mk').classList.add('cover'));
+  await page.screenshot({ path: file, type: 'jpeg', quality: 92 });
+  await page.evaluate(() => document.getElementById('mk').classList.remove('cover'));
+  console.log('cover', file);
 }
 
 /**
@@ -424,6 +623,7 @@ export function camSetup({ kind, seed }) {
   // full quality for the recording: the best step, full sharpness while moving, no haze over the mountain
   m.autoQuality = false; m.setQuality(0);
   m.movingSharpness = () => false;
+  m.drawOverlay = () => {};                       // the app's 2D labels are hidden in the videos: not drawn at all
   m.renderer.setPixelRatio(m.sharpPr);
   c.maxDistance = 60000; c.enableDamping = false;
   const pts = [];
@@ -517,12 +717,13 @@ export function camSetup({ kind, seed }) {
     const pt = T.clone().project(cam);
     cam.setViewOffset(m.w, m.h, 0, ((1 - pt.y) / 2 - (band[0] + band[1]) / 2 - 0.08) * m.h, m.w, m.h); cam.updateProjectionMatrix();
   }
+  cam.far = Math.max(cam.far, dist * 3.5);
   const fog = m.scene.fog; fog.near = dist * 1.05; fog.far = dist * 3.2;
   window.__mkCam = (k) => {
     const g = glide(k);
     if (P) P.go(g);
     else place(azOf(g), pitchOf(g), dist * (1.04 - 0.1 * g), lift);
-    c.update(); m.camGo = null; m.needsRender = true; m.overlayDirty = true;
+    c.update(); m.camGo = null; m.needsRender = true;
     // counted as a touch: the app then draws every animation frame; untouched it draws only every 48 ms, which on the
     // video's 33 ms frames leaves some frames showing the camera's previous place (a stutter every eighth frame)
     m.lastInput = performance.now();
@@ -531,15 +732,35 @@ export function camSetup({ kind, seed }) {
   return { dist, shift, T: T.toArray().map(Math.round), b, n: keep.length, az0 };
 }
 
+/** Parse ffmpeg loudnorm JSON from stderr into a clamped dB gain (0 on silent/-inf tracks). */
+export function parseLoudnormGain(stderr) {
+  const hit = /\{[^{}]*"input_i"[^{}]*\}/.exec(stderr || '');
+  if (!hit) throw new Error(`ffmpeg loudnorm output missing JSON: ${(stderr || '').slice(-300)}`);
+  const m = JSON.parse(hit[0]);
+  const i = Number(m.input_i), tp = Number(m.input_tp);
+  if (!Number.isFinite(i) || !Number.isFinite(tp)) return 0;
+  return Math.max(-24, Math.min(24, Math.min(-16 - i, -1.5 - tp)));
+}
+
+const gainCache = new Map();
+
 /** Frames to a finished video: H.264 high profile, a high bit rate (the apps compress again), the music faded out. */
 export function encode(dir, frames, out, music, { fadeAt, db = 0 } = {}) {
   const len = (frames / FPS).toFixed(3);
+  if (music && !existsSync(music)) throw new Error(`music file not found: ${music}`);
   const audio = music ? ['-i', music] : ['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo'];
   let gain = 0;
   if (music) {
-    const meas = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-t', len, '-i', music, '-af', 'loudnorm=I=-16:TP=-1.5:print_format=json', '-f', 'null', '-'], { encoding: 'utf8' });
-    const m = JSON.parse(/\{[^{}]*"input_i"[^{}]*\}/.exec(meas.stderr)[0]);
-    gain = Math.min(-16 - Number(m.input_i), -1.5 - Number(m.input_tp));
+    const cacheKey = `${path.resolve(music)}:${len}`;
+    if (gainCache.has(cacheKey)) {
+      gain = gainCache.get(cacheKey);
+    } else {
+      const meas = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-t', len, '-i', music, '-af', 'loudnorm=I=-16:TP=-1.5:print_format=json', '-f', 'null', '-'], { encoding: 'utf8' });
+      if (meas.error) throw new Error(`ffmpeg loudnorm failed: ${meas.error.message}`);
+      if (meas.status !== 0) throw new Error(`ffmpeg loudnorm exited ${meas.status}: ${(meas.stderr || '').slice(-300)}`);
+      gain = parseLoudnormGain(meas.stderr);
+      gainCache.set(cacheKey, gain);
+    }
   }
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(dir, '%04d.jpg'), ...audio,
     '-filter_complex', `[1:a]apad,atrim=0:${len},afade=t=out:st=${(fadeAt ?? frames / FPS - 1).toFixed(3)}:d=${(frames / FPS - (fadeAt ?? frames / FPS - 1)).toFixed(3)},volume=${(gain + db).toFixed(2)}dB,aresample=48000[a]`,
@@ -549,10 +770,14 @@ export function encode(dir, frames, out, music, { fadeAt, db = 0 } = {}) {
 
 // ---------- the command
 
-function args(argv) {
-  const o = { weather: [], guess: [], flyover: [], out: 'marketing-videos', music: existsSync('design/store/music.m4a') ? 'design/store/music.m4a' : null, stills: false, tomorrow: false };
+export function parseArgs(argv) {
+  const o = { weather: [], guess: [], flyover: [], out: 'marketing-videos', music: existsSync('design/store/music.m4a') ? 'design/store/music.m4a' : null, stills: false };
   for (let i = 0; i < argv.length; i++) {
-    const a = argv[i], v = () => argv[++i];
+    const a = argv[i];
+    const v = () => {
+      if (i + 1 >= argv.length || argv[i + 1].startsWith('--')) throw new Error(`missing value for ${a}`);
+      return argv[++i];
+    };
     if (a === '--weather') o.weather.push(...v().split(',').filter(Boolean));
     else if (a === '--flyover') o.flyover.push(...v().split(',').filter(Boolean));
     else if (a === '--guess') o.guess.push(...v().split(',').filter(Boolean));
@@ -560,82 +785,128 @@ function args(argv) {
     else if (a === '--music') o.music = v();
     else if (a === '--no-music') o.music = null;
     else if (a === '--stills') o.stills = true;
-    else if (a === '--tomorrow') o.tomorrow = true;          // weather cards for tomorrow, whatever the time (the evening post)
+    else if (a === '--tomorrow') o.tomorrow = true;
     else throw new Error(`unknown option ${a}`);
   }
   return o;
 }
 
-function plan(o) {
-  const need = (id) => { const r = byId[id]; if (!r) throw new Error(`no mountain "${id}" in public/data/index.json`); if (!existsSync(`public/data/${id}/resort.json`)) throw new Error(`map of ${id} not downloaded: node tools/maps_r2.mjs pull ${id}`); return r; };
-  const jobs = [];
-  for (const id of o.weather) jobs.push({ kind: 'weather', name: `weather-${id}`, resort: need(id), seed: jobs.length });
-  for (const id of o.flyover) {
-    const r = need(id), stats = mountainStats(r, JSON.parse(readFileSync(`public/data/${id}/resort.json`, 'utf8')));
-    jobs.push({ kind: 'flyover', name: `flyover-${id}`, resort: r, stats, seed: jobs.length });
+export function plan(o, { byId = loadIndex().byId, list = loadIndex().index, hasMap = (id) => existsSync(`public/data/${id}/resort.json`), rand = Math.random, readMap = (id) => JSON.parse(readFileSync(`public/data/${id}/resort.json`, 'utf8')) } = {}) {
+  const need = (id) => {
+    const r = byId[id];
+    if (!r) throw new Error(`no mountain "${id}" in public/data/index.json`);
+    if (!hasMap(id)) throw new Error(`map of ${id} not downloaded: node tools/maps_r2.mjs pull ${id}`);
+    return r;
+  };
+  const jobs = [], seen = new Set();
+  const push = (job) => {
+    if (seen.has(job.name)) throw new Error(`duplicate video job "${job.name}"`);
+    seen.add(job.name);
+    jobs.push(job);
+  };
+  for (const id of o.weather || []) push({ kind: 'weather', name: `weather-${id}`, resort: need(id), seed: jobs.length });
+  for (const id of o.flyover || []) {
+    const r = need(id);
+    push({ kind: 'flyover', name: `flyover-${id}`, resort: r, stats: mountainStats(r, readMap(id)), seed: jobs.length });
   }
-  for (const g of o.guess) {
+  for (const g of o.guess || []) {
     // <real>:<other>:a or :b puts the answer first or second (random without it)
-    const [a, b, at] = g.split(':'), real = need(a), other = b ? byId[b] : similar(real);
-    if (!other) throw new Error(`no mountain "${b}" in public/data/index.json`);
-    const first = at === 'a' ? true : at === 'b' ? false : Math.random() < 0.5;
+    const parts = g.split(':');
+    if (parts.length > 3 || !parts[0] || (parts.length >= 2 && !parts[1]) || (parts.length === 3 && !/^[ab]$/.test(parts[2]))) throw new Error(`invalid guess pair "${g}"`);
+    const [a, b, at] = parts, real = need(a), other = b ? byId[b] : similar(real, list);
+    if (!other) throw new Error(b ? `no mountain "${b}" in public/data/index.json` : `could not find a similar mountain for "${a}" — pass ${a}:<other>`);
+    if (other.id === real.id) throw new Error(`guess pair must use two different mountains: "${g}"`);
+    const first = at === 'a' ? true : at === 'b' ? false : rand() < 0.5;
     const options = first ? [real, other] : [other, real];
-    jobs.push({ kind: 'guess', name: `guess-${a}`, resort: real, options, seed: jobs.length });
-    jobs.push({ kind: 'reveal', name: `guess-${a}-story`, resort: real, answer: real, seed: jobs.length });
+    push({ kind: 'guess', name: `guess-${a}`, resort: real, options, seed: jobs.length });
+    push({ kind: 'reveal', name: `guess-${a}-story`, resort: real, answer: real, seed: jobs.length });
   }
   return jobs;
 }
 
-/** A caption to paste with each video, and the answer of a guess. */
-// the sources' credits go in the post's text, not on screen (owner, 2026-12-19); the end card keeps its small print
-const MAP_CREDIT = 'Map © OpenStreetMap contributors · terrain USGS 3DEP';
-function caption(job) { return `${captionText(job)}\n\n${job.kind === 'weather' ? `${job.card.credit} · ` : ''}${MAP_CREDIT}`; }
+const tagOf = (name) => name.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]/g, '').toLowerCase();
+
+/**
+ * The caption to paste with each video (owner, 2026-12-20): in the brand's voice, a question or a call to comment, the
+ * hashtags, then the licence credits last. A guess caption never holds the answer: it is in the story, and the reveal's
+ * own note says which. A pass feature says so ("with a SkiWithMe Pass"): an ad never suggests the free app does it.
+ */
+export function caption(job) {
+  return `${captionText(job)}\n\n${captionCredits(job.kind === 'guess' ? job.options : [job.resort], job.kind === 'weather' ? job.card.sources : null)}`;
+}
 function captionText(job) {
   if (job.kind === 'weather') {
-    const w = job.card;
-    return `${w.name} ${w.today ? 'today' : 'tomorrow'}: ${w.summit.hiF}°F at the summit, ${w.past.in}" of new snow in the last 3 days and ${w.next.in}" on the way over the next 3 days. `
-      + `Plan your ski day with the free SkiWithMe app, link in bio.\n#skiing #snowboarding #skiforecast #${w.name.replace(/[^A-Za-z]/g, '').toLowerCase()} #powderday`;
+    const w = job.card, when = w.today ? 'Today' : 'Tomorrow';
+    const facts = [w.summit.hiF !== '—' && `${w.summit.hiF}°F up top`, w.past.in !== '—' && `${w.past.in}" of new snow in the last 3 days`,
+      w.next.in !== '—' && `${w.next.in}" more on the way`].filter(Boolean);
+    return `${when} at ${w.name}${facts.length ? `: ${facts.join(', ')}` : ''}. Who's heading up? Tag the friend you're skiing with 👇\n`
+      + `The map, the weather and ${w.today ? "today's" : "tomorrow's"} ski score are free in SkiWithMe; the whole week's forecast comes with a SkiWithMe Pass. Link in bio.\n`
+      + `#skiing #snowboarding #skiforecast #${tagOf(w.name)} #powderday`;
   }
   if (job.kind === 'flyover') {
     const s = job.stats;
-    return `${s.name} from the air: ${s.total} runs, ${s.lifts} lifts and ${s.vert} ft of vertical, every run coloured by its rating. `
-      + `See it in 3D in the free SkiWithMe app, link in bio.\n#skiing #snowboarding #${s.name.replace(/[^A-Za-z]/g, '').toLowerCase()} #skitok #${s.region.replace(/[^A-Za-z]/g, '').toLowerCase()}skiing`;
+    return `${s.name} from the air: ${s.total} runs, ${s.lifts} lifts and ${s.vert} ft of vertical, every run coloured by its rating. What's your favourite run here? 👇\n`
+      + `Explore every mountain in 3D, free in SkiWithMe. Link in bio.\n#skiing #snowboarding #${tagOf(s.name)} #skitok #${tagOf(s.region)}skiing`;
   }
-  if (job.kind === 'guess') return `Guess the mountain: is it ${job.options[0].name} or ${job.options[1].name}? Comment your answer, the reveal is on our story. 🏔️\n#skiing #guessthemountain #skitok #snowboarding\n\nANSWER (for the story): ${job.resort.name}`;
-  return `Story: the answer is ${job.resort.name}. Add a link sticker to the app.`;
+  if (job.kind === 'guess') {
+    return `Guess the mountain 🏔️ Is it ${job.options[0].name} or ${job.options[1].name}? Drop your answer in the comments, the reveal is on our story tomorrow.\n`
+      + `#skiing #guessthemountain #skitok #snowboarding`;
+  }
+  return `Story (the reveal of yesterday's guess): the answer is ${job.resort.name}. Add a link sticker to the app.`;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
-  const o = args(process.argv.slice(2));
+/** The entry of captions.json for one video: what the posting tool needs, with the weather's raw source ids. */
+export function captionEntry(job, file, cover) {
+  return {
+    file, kind: job.kind, id: job.resort.id, caption: caption(job), cover: cover || null,
+    sources: job.kind === 'weather' ? job.card.sources : { forecast: null, fill: null, measured: [] },
+  };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  const { chromium } = createRequire(import.meta.url)('playwright');
+  const o = parseArgs(process.argv.slice(2));
   const jobs = plan(o);
-  if (!jobs.length) { console.log('usage: node tools/marketing/social.mjs --weather stowe,killington --guess stowe:jay-peak [--out folder] [--music file | --no-music] [--stills]'); process.exit(1); }
+  if (!jobs.length) { console.log('usage: node tools/marketing/social.mjs --weather stowe,killington --flyover jay-peak --guess stowe:jay-peak [--out folder] [--music file | --no-music] [--stills]'); process.exit(1); }
   const out = path.resolve(o.out), raw = path.join(out, '.frames');
   mkdirSync(out, { recursive: true });
   for (const j of jobs) if (j.kind === 'weather') {
+    const id = encodeURIComponent(j.resort.id);
     j.wx = live(weatherUrl(j.resort));
-    try { j.hist = live(`/api/history/${j.resort.id}`); } catch { j.hist = null; }
-    try { j.status = live(`/api/resort-status/${j.resort.id}`); } catch { j.status = null; }
+    try { j.hist = live(`/api/history/${id}`); } catch (e) { console.warn(`history fetch failed for ${j.resort.id}:`, e?.message || e); j.hist = null; }
+    try { j.status = live(`/api/resort-status/${id}`); } catch { j.status = null; }
     j.card = weatherCard(j.resort, j.wx, j.hist, o.tomorrow ? { day: 1 } : {});
     j.days = await fiveDays(j.resort, j.wx, j.hist, j.status, j.card.date);
     j.name = `weather-${j.resort.id}-${j.card.date}`;
     console.log(j.name, JSON.stringify(j.days));
   }
   const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const notes = [], made = [];
-  for (const j of jobs) {
-    const dir = path.join(raw, j.name);
-    const frames = await recordJob(browser, j, dir, o.stills);
-    if (o.stills) { console.log('stills:', dir); continue; }
-    const file = path.join(out, `${j.name}.mp4`);
-    encode(dir, frames, file, o.music, j.kind === 'flyover' ? { fadeAt: frames / FPS - 1.4, db: -4 } : {});
-    rmSync(dir, { recursive: true, force: true });
-    notes.push(`== ${j.name}.mp4\n${caption(j)}\n`);
-    made.push({ file: `${j.name}.mp4`, kind: j.kind, id: j.resort.id, caption: caption(j) });
-    console.log('saved', file);
+  const notes = [], entries = [];
+  const save = () => {
+    if (!notes.length) return;
+    writeFileSync(path.join(out, 'captions.txt'), notes.join('\n'));
+    writeFileSync(path.join(out, 'captions.json'), JSON.stringify(entries, null, 2) + '\n');
+  };
+  try {
+    for (const j of jobs) {
+      const dir = path.join(raw, j.name);
+      try {
+        const cover = coverAt(j.kind, 1) < 0 || o.stills ? null : `${j.name}-cover.jpg`;
+        const frames = await recordJob(browser, j, dir, o.stills, cover && path.join(out, cover));
+        if (o.stills) { console.log('stills:', dir); continue; }
+        const file = `${j.name}.mp4`;
+        encode(dir, frames, path.join(out, file), o.music, j.kind === 'flyover' ? { fadeAt: frames / FPS - 1.4, db: -4 } : {});
+        notes.push(`== ${file}\n${caption(j)}\n`);
+        entries.push(captionEntry(j, file, cover));
+        save();
+        console.log('saved', path.join(out, file));
+      } finally {
+        if (!o.stills) rmSync(dir, { recursive: true, force: true });
+      }
+    }
+  } finally {
+    await browser.close();
+    save();
+    if (!o.stills) rmSync(raw, { recursive: true, force: true });
   }
-  await browser.close();
-  if (notes.length) writeFileSync(path.join(out, 'captions.txt'), notes.join('\n'));
-  // the same captions as data, for the posting job (tools/marketing/post.mjs); earlier videos in the folder are kept
-  const cj = path.join(out, 'captions.json'), old = existsSync(cj) ? JSON.parse(readFileSync(cj, 'utf8')) : [];
-  if (made.length) writeFileSync(cj, JSON.stringify([...old.filter((x) => !made.some((m) => m.file === x.file)), ...made], null, 1));
 }
