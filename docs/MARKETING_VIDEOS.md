@@ -13,7 +13,7 @@ take as they are.
 | `weather-<id>-<date>.mp4` | 18.4 s | A flyover of the mountain moving the whole time behind two see-through panels, under its name and the date. Panel 1, "Today" (or "Tomorrow"), 6 s: summit and base temperature, summit wind, new snow in the last 3 days, snow in the next 3 days. A swipe to panel 2, "Next 5 days", also 6 s (owner, 2026-12-19: both panels the same time): each day's summit high and low, snow, and the app's own ski-day score chip in the Forecast tab colours, the best day highlighted, and "Full 7-day forecast with a SkiWithMe Pass" underneath. Then a soft 1 s fade into the end card (4 s). |
 | `guess-<id>.mp4` | 16 s | A flyover with no name anywhere: "Guess the mountain", "Is it… A / B", "Comment your guess 👇 Answer on our story tomorrow" (12 s; "tomorrow", never a clock time). Then the end card (4 s). The order of A and B is random unless `:a` or `:b` is given. |
 | `guess-<id>-story.mp4` | 11 s | The story reveal: "The answer" and the mountain's name over a flyover from the other side, held 7 s, then the end card (4 s). |
-| `flyover-<id>.mp4` | 10.5 s | Cut like the owner's Killington reference video: "Every run. Every lift. In 3D.", the name and the state at the top, a Runs / Lifts / Vertical card at the bottom, over a 6.5 s flight that starts low at one end of the mountain and pans along its length to the other end (so a mountain with two peaks, like Sugarbush, shows both and not the empty middle). Then a hard cut to the solid end card (4 s). `--flyover <ids>`. |
+| `flyover-<id>.mp4` | 10.5 s | Cut like the owner's Killington reference video: "Every run. Every lift. In 3D.", the name and the state at the top, a Runs / Lifts / Vertical card at the bottom, over a 6.5 s flight low across the mountain (about 14°) that pans along its length from one end to the other (so a mountain with two peaks, like Sugarbush, shows both and not the empty middle). Then the soft 1 s fade into the end card (4 s). `--flyover <ids>`. |
 | `feature-<id>.mp4` | 28 s | `tools/marketing/feature.mjs`: the real app on screen: the 3D map turning (8.5 s), the weather sheet with a scroll to the radar, the Forecast tab, the older end card (3 s). On hold until its content is agreed. Live weather, so it dates. No GPS position or friends: those would need made-up positions. |
 | `feature-<name>.mp4` | 13.5 to 20.2 s | `tools/marketing/features.mjs`, the six feature videos (supervisor's brief, 2026-12-20), each a 1.5 s hook, the feature used in the real app at Killington, then the soft fade into the end card (4 s), cut to its track from `design/promo/music/` on `claude/promo-videos`: `forecast` "Where should we ski this weekend?" (find-anything, 13.5 s), `runs` "Which run am I on?" (which-run-am-i-on, 15.5 s), `offline` "No signal on the mountain?" (works-without-signal, 16.4 s), `crew` "Lost your crew?" (find-your-friends, 17.6 s), `meet` "Meet up here" (meet-up-here, 20.2 s), `friend` "Get me to my friend" (the Flyover track, 14 s). |
 
@@ -25,6 +25,13 @@ take as they are.
 - **Credits go at the end of every caption** in `captions.txt` (see below).
 
 ## Standing rules (owner, 2026-12-20)
+
+- **The flyover camera looks across the mountain from low down** (about 14°, a little closer than the framing
+  distance) so its height shows, and drifts along the whole face at the same slow speed. Never a view from above. The
+  weather video keeps its higher view for its panels. (`FLY_PITCH` and `FLY_NEAR` try other values.)
+- **Every video ends with the same translucent end card** that fades in softly over the last second (as after the
+  weather video): SkiWithMe, "Download free on" and the two store badges, held 4 s. No solid card, no hard cut, no
+  mountain-range graphic.
 
 - **One example of each kind first:** before a new series, one example of each kind (flyover, weather, guess with its
   story, each feature) goes to the owner labelled "EXAMPLE – <kind>", and their corrections are added here before the
@@ -59,8 +66,7 @@ take as they are.
 
 The end card: the logo pops in, then the name, the slogan, "Download free on" and, a moment later, the badges side by
 side at the same height (`design/store/badges/`, unaltered; Google's clear space trimmed as in `add_store_badges.py`).
-After a flyover it is solid navy with a mountain range along the bottom, after a hard cut; after the other videos the
-words fade out and the card fades in softly over 1 s over the blurred picture. `feature.mjs` still has the older 3 s card. Its small print names the trademarks and says SkiWithMe is
+After every video the words fade out and the card fades in softly over 1 s over the blurred picture. `feature.mjs` still has the older 3 s card. Its small print names the trademarks and says SkiWithMe is
 not affiliated with the resorts shown.
 
 `captions.txt` in the same folder has a caption to paste with each video. `captions.json` has the same for the
