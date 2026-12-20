@@ -90,9 +90,20 @@ decides. Run it yourself without writing the issue: `python3 tools/freshness_det
 - **Pace:** a full pass of 1,343 mountains at 10 mountains per session per day takes about 45 days with three
   sessions (arithmetic, not measured). Big resorts take longer and small ones less; the queue puts the big ones first.
 
-## Measured on the first dry run (2026-12-20)
+## Measured on the first runs (2026-12-20)
 
-Local dry run (no Overpass from this container) on eight mountains plus the record-only reasons for all 1,343:
-Palisades Tahoe's feed rates Rock Garden double black where our list says blue. Two runs share the name; the
-detector now flags only when every run of a name is harder. 1,333 mountains are queued for the season or for never
-having a full check, as expected before the first full pass.
+- **OpenStreetMap** (the pull request's dry run on GitHub, five mountains): Vail has 7 pistes and lifts edited since its
+  build of 2026-12-15, Palisades Tahoe 6, and Zermatt, Sugarbush and Jay Peak none. A rebuild of Jay Peak still drew one
+  new unnamed piece, but that way was last edited in 2013, so the change came from the build code. The detector only
+  sees OpenStreetMap edits.
+- **skimap.org** (a local run on the 200 best-known mountains): 18 have a winter map of a later year than the one
+  recorded (Park City's 2026 map with the Canyons Village Skyway, Killington's new Snowdon quad, Telluride's
+  Stegosaurus, Whiteface's Pipe Dream, ...). Captions decide what is not a trail map: the first run picked parking,
+  enduro, touring, "master plan" and map-art uploads, and those words are now left out. A map with no caption is
+  still taken as the winter map, so every "newer trail map" row needs a look at the map itself.
+- **Feeds:** 20 of the 200 have an mtnpowder id (27 of all mountains); 12 return a trail list and 8 weather only. None rates a run harder
+  than our list. Palisades Tahoe has two runs named Rock Garden, one blue and one double black: a name is flagged
+  only when every run of that name is harder.
+- **Skier totals:** all zero (no skier map reports yet), so fame and size decide the order inside each group.
+- 1,320 mountains are on the queue only for the season or for never having a full check, as expected before the
+  first full pass.

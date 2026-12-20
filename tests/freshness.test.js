@@ -117,7 +117,7 @@ rec = ${rec}
 html1 = ${JSON.stringify(page([[2026, 50001, '2026 summer hiking map'], [2025, 45000, 'Winter 2025-26']]))}
 st = {"skimap": D.check_skimap("x", rec, {}, get=lambda u: html1)}
 a = D.reasons(rec, st, "Vermont, USA")
-html2 = ${JSON.stringify(page([[2026, 50002, 'Winter 2026-27 trail map'], [2026, 50001, '2026 summer hiking map'], [2025, 45000, 'Winter 2025-26']]))}
+html2 = ${JSON.stringify(page([[2026, 50004, 'Parking map'], [2026, 50003, 'Map art!'], [2026, 50005, 'Alpine touring / ascent trails'], [2026, 50002, 'Winter 2026-27 trail map'], [2026, 50001, '2026 summer hiking map'], [2025, 45000, 'Winter 2025-26']]))}
 st2 = {"skimap": D.check_skimap("x", rec, st, get=lambda u: html2)}
 b = D.reasons(rec, st2, "Vermont, USA")
 print(json.dumps([st["skimap"]["newest"], a, st2["skimap"]["newest"], b, st2["skimap"]["new"]]))`);
@@ -125,6 +125,7 @@ print(json.dumps([st["skimap"]["newest"], a, st2["skimap"]["newest"], b, st2["sk
     expect(n1).toEqual([2025, '45000', 'Winter 2025-26']);
     expect(a.map((x) => x[0])).toEqual(['season']);
     expect(n2[1]).toBe('50002');
+    expect(py(`print(json.dumps(D.newest_map([('2026', '9', '2026 Winter Map With New Canyons Village Skyway')])))`)).toEqual([2026, '9', '2026 Winter Map With New Canyons Village Skyway']);
     expect(b[0]).toEqual(['skimap', 'newer trail map on skimap.org: 2026 (map 50002, Winter 2026-27 trail map); ours is 2025-26']);
     expect(nw.map((x) => x.id)).toEqual(['50002']);
   });

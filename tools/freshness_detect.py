@@ -52,7 +52,10 @@ UA = "weski-build"
 OVERPASS = os.environ.get("OVERPASS_URL", "https://overpass-api.de/api/interpreter")
 APP = os.environ.get("APP_URL", "https://skiwithme.builtbyroger.app")
 SOUTH = ("Australia", "New Zealand", "Chile", "Argentina", "South Africa", "Lesotho")
-NOT_WINTER = re.compile(r"summer|bike|biking|mtb|hik|walk|sommer|été|ete\b|estate|verano|wander|trail running|golf", re.I)
+# captions of maps that are not the winter trail map (skimap.org also keeps summer, bike, parking and village maps)
+NOT_WINTER = re.compile(r"summer|bike|biking|mtb|enduro|hik|walk|sommer|été|ete\b|estate|verano|wander|trail running|golf|"
+                        r"parking|village (?:map|guide)|lodging|activit|\bart\b|nordic|cross[- ]country|\bxc\b|snowshoe|tubing|"
+                        r"zip ?line|uphill|touring|ascent|trail network|master plan|grooming|webcam", re.I)
 TIER = {"feed_harder": 0, "feed_changed": 0, "reports": 0, "osm": 1, "skimap": 1, "feed_new": 1, "season": 2}
 TIER_NAME = ["safety", "new data", "season or never checked"]
 
@@ -138,14 +141,21 @@ def check_skimap(rid, rec, st, get=None, today=None):
         html = body.decode("utf8", "replace")
     else:
         html = get(url)
-    maps = winter_maps(parse_maps(html))
+    every = parse_maps(html)
+    maps = winter_maps(every)
     prev = st.get("skimap") or {}
     seen = prev.get("seen")
     new_ids = list(prev.get("new") or []) + [{"id": m, "year": y, "found": today or now_iso()}
                                              for y, m, _ in maps if seen is not None and m not in seen]
-    newest = max(maps, key=lambda x: (x[0], int(x[1]))) if maps else None
-    return {"checked": today or now_iso(), "area": area, "newest": list(newest) if newest else None,
+    return {"checked": today or now_iso(), "area": area, "newest": newest_map(every),
+            "maps": [list(m) for m in every[:60]],
             "seen": sorted({m for _, m, _ in maps} | set(seen or [])), "new": new_ids}
+
+
+def newest_map(every):
+    maps = winter_maps(every)
+    best = max(maps, key=lambda x: (x[0], int(x[1]))) if maps else None
+    return list(best) if best else None
 
 
 # ------------------------------------------------------------------ resort feeds
@@ -264,7 +274,7 @@ def reasons(rec, st, region="", today=None):
     tm = rec.get("trail_map") or {}
     rec_start = map_start(tm)
     sk = st.get("skimap") or {}
-    nw = sk.get("newest")
+    nw = newest_map(sk["maps"]) if sk.get("maps") else sk.get("newest")   # the filter of today, on the list kept
     if nw and rec_start is not None and int(nw[0]) > rec_start and str(nw[1]) != str(tm.get("skimap_map") or ""):
         out.append(("skimap", f"newer trail map on skimap.org: {nw[0]} (map {nw[1]}{', ' + nw[2] if nw[2] else ''}); ours is {tm.get('season') or tm.get('year')}"))
     else:
@@ -278,7 +288,7 @@ def reasons(rec, st, region="", today=None):
     bits = []
     if rec_start is None:
         bits.append("no trail map season recorded" + (f" (newest on skimap.org: {nw[0]}, map {nw[1]})" if nw else ""))
-    elif rec_start < want:
+    elif rec_start < want and not any(k == "skimap" for k, _ in out):
         bits.append(f"trail map is {tm.get('season') or tm.get('year')}, the season is {want}-{(want + 1) % 100:02d}"
                     if not south else f"trail map is {tm.get('season') or tm.get('year')}, the season is {want}")
     if not last:
