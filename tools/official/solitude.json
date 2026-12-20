@@ -286,5 +286,6 @@
   "Serenity Lower": "2026-11-23: named on OpenStreetMap's lower Serenity/F.I.S. way (config way_names).",
   "Evergreen Chutes": "2026-11-23: traced (config extra_trails), approximate.",
   "Highway to Heaven": "2026-11-23: traced (config extra_trails), approximate."
- }
+ },
+ "note": "Resort feed (mtnpowder 65) read again 2026-12-20: every rating unchanged. Grumble, Inspiration, Rumble, Stumble and Sundancer are missing from that day's feed (early season) but are drawn on the resort's 2026 trail map (skimap.org 46359), so they stay. The four runs near Brighton's base that OpenStreetMap now puts inside Brighton's outline (Exhibition, Easy Out, Evergreen, part of Main Street) are Brighton's runs (on Brighton's own list) and are no longer drawn on Solitude's map."
 }
