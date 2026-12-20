@@ -1,17 +1,16 @@
 # Bretton Woods (bretton-woods)
 
-Built 2026-12-19 by tools/pipeline.py. Terrain: reused from the work folder.
+Built 2026-12-20 by tools/pipeline.py. Terrain: reused from the work folder.
 
-**119 runs (105 named, 51.4 km), 9 lifts. 1 things to look at.**
+**118 runs (104 named, 51.3 km), 9 lifts. 1 things to look at.**
 
-- **LOOK**: 1 runs have a moved line against the live map; 1 must go back  
-  Lower Chute: tree run (no visible cut): not moved on photo evidence; no order list says it is wrong: keep the old line; joins changed: lift:Rosebrook Summit Express Quad, run:Bode's Run, run:Zealand (no photo-cut scores: run align_trails.py <id> <src> --review)
+- **LOOK**: change from the previous build: runs 119 -> 118, named 105 -> 104, km 51.4 -> 51.3  
+  fewer lifts or named runs than before: compare before pushing
 - info: 3 joins made automatically (look at the longest ones on the map)  
   Telegraph Traverse bottom ski 39 m; Presidential top ski 55 m; Mom Said No bottom ski 38 m
-- info: 2 run pieces hidden (not on the resort's list and not a link)  
-  (no name) (1005382841, 60 m): unnamed piece, not on the resort's list, leads nowhere on it; (no name) (1005386406, 55 m): unnamed piece, not on the resort's list, leads nowhere on it
+- info: 3 run pieces hidden (not on the resort's list and not a link)  
+  Lower Chute (259603490, 102 m): hidden by hand: a 102 m expert link from the top of Bode's Run across the Rosebrook Summit Express to Zealand, named only in OpenStreetMap (extended there 2026-12-09); the resort's 2025-26 trail map shows no run or link there, and on the aerial photo neither the old nor the new OpenStreetMap line follows a cut (hand check 2026-12-20, #487); (no name) (1005382841, 60 m): unnamed piece, not on the resort's list, leads nowhere on it; (no name) (1005386406, 55 m): unn
 - info: audit: no rating: 1
-- info: same counts as the previous build
 - pass: ratings checked against the resort's own list  
   102 on the list, 187 matched, 0 corrected from OpenStreetMap
 - pass: lifts on the resort's list: 9 of 9 on the map

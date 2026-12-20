@@ -244,6 +244,8 @@ def moved_runs(B, A):
     for k, ts in ak.items():
         if len(ts) != 1 or len(bk.get(k, [])) != 1 or len(ts[0]["pts"]) < 4 or len(bk[k][0]["pts"]) < 4:
             continue
+        if ts[0].get("hide"):   # no longer drawn: where its line lies does not matter to a skier
+            continue
         mean, mx = deviation(bk[k][0]["pts"], ts[0]["pts"])
         if mx >= MOVED_MIN:
             out.append((bk[k][0], ts[0], mean, mx))
