@@ -373,6 +373,7 @@ export const CSS = `
   #mk .cshade { position: absolute; inset: 0; background: linear-gradient(#020e1f00 0%, #020e1fc8 12%, #020e1f40 34%, #020e1f00 50%, #020e1f30 62%, #020e1fd0 88%, #020e1f00 100%); }
   #mk .ctop { position: absolute; left: 28px; right: 28px; top: 150px; text-align: center; }
   #mk .ctop h1 { font-size: 60px; }
+  #mk .cov.g .ctop h1 { font-size: 37px; white-space: nowrap; }
   #mk .cbot { position: absolute; left: 28px; right: 28px; bottom: 150px; }
   #mk .hl { text-align: center; padding: 4px 0 2px; }
   #mk .hl .l { font-weight: 900; font-size: 15px; letter-spacing: 2.4px; text-transform: uppercase; color: #9fb8d2; }
@@ -464,7 +465,7 @@ function coverHtml(job) {
     kick = 'Can you tell from the terrain?'; title = 'Guess the mountain';
     card = '<div class="hl"><div class="v ab"><b>A</b><i>or</i><b>B</b></div><div class="s">Answer on our story tomorrow</div></div>';
   }
-  return `<div class="cov"><div class="cshade"></div><div class="ctop"><div class="kick">${kick}</div><h1>${title}</h1>${sub ? `<div class="sub">${sub}</div>` : ''}</div>
+  return `<div class="cov${job.kind === 'guess' ? ' g' : ''}"><div class="cshade"></div><div class="ctop"><div class="kick">${kick}</div><h1>${title}</h1>${sub ? `<div class="sub">${sub}</div>` : ''}</div>
     <div class="cbot"><div class="card">${card}</div></div></div>`;
 }
 

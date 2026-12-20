@@ -216,7 +216,7 @@ if (!opt.which.length) { console.log(`usage: node tools/marketing/features.mjs $
 // the app stays on screen: social.mjs's rules that hide it are left out
 const MYCSS = CSS.replace(/^\s*body > :not\(#app\).*$/m, '').replace(/^\s*#map \.map-overlay.*$/m, '') + `
   #mk.cover .fcap, #mk.cover .callout, #mk.cover .ring { visibility: hidden !important; }
-  #mk.cover .hook { opacity: 1 !important; transform: none !important; }
+  #mk.cover .hook { visibility: visible !important; opacity: 1 !important; transform: none !important; }
   #mk .fcap { position: absolute; left: 22px; right: 22px; top: 78px; text-align: center; padding: 13px 16px 14px; border-radius: 22px;
     background: linear-gradient(160deg, #0d2e52f2, #061a33f5); border: 1px solid #ffffff26; box-shadow: 0 14px 40px #000a; }
   #mk .fcap.low { top: auto; bottom: 96px; }
