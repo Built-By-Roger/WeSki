@@ -1,6 +1,6 @@
 # Steamboat (steamboat)
 
-Built 2026-12-15 by tools/pipeline.py. Terrain: reused from the work folder.
+Built 2026-12-20 by tools/pipeline.py. Terrain: reused from the work folder.
 
 **215 runs (195 named, 132.0 km), 23 lifts. 1 things to look at.**
 
@@ -15,6 +15,8 @@ Built 2026-12-15 by tools/pipeline.py. Terrain: reused from the work folder.
   193 on the list, 293 matched, 0 corrected from OpenStreetMap
 - pass: lifts on the resort's list: 24 of 24 on the map
 - pass: resort areas mostly missing from the map: 0
+- pass: height gate: summit and base against the live map (limit 25 m)
+- pass: 1 runs have a moved line against the live map; 0 must go back
 - pass: reachable from the base: 215 of 215 run pieces
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)
 - pass: 0 runs climb more than 12 m
