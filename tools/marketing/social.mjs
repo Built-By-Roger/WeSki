@@ -33,6 +33,9 @@ const LIVE = process.env.SHOTS_LIVE || 'https://skiwithme.cjmcg10.workers.dev'; 
 export const FPS = 30, W = 540, H = 960, SCALE = 2;                              // 1080 x 1920
 /** Seconds: the flyover, then the end card. A story reveal is shorter. */
 export const LENGTHS = { weather: [14.4, 4], guess: [12, 4], reveal: [7, 4], flyover: [6.5, 4] };
+// the flyover's camera (owner, 2026-12-20): low across the mountain so its height shows, a little closer than the
+// framing distance; FLY_PITCH and FLY_NEAR override them to try other values
+const FLY_PITCH = Number(process.env.FLY_PITCH || 14), FLY_NEAR = Number(process.env.FLY_NEAR || 0.8);
 const FADE = 40;          // frames before the flyover's end: its words fade out (20 frames), then the end card comes in softly over 1 s, whole at the flyover's end
 
 import { loadForecast, bandOf } from '../../src/forecast/data.js';
@@ -365,9 +368,6 @@ export const CSS = `
   #mk .endc .gp img { position: absolute; height: ${(64 * 250) / 168}px; left: ${(-64 * 41) / 168}px; top: ${(-64 * 41) / 168}px; }
   #mk .endc .bio { display: inline-flex; align-items: center; gap: 7px; margin-top: 22px; font-weight: 800; font-size: 15px; color: #c8f6ee; }
   #mk .endc .bio svg { width: 14px; height: 14px; }
-  #mk .endc.solid { background: radial-gradient(ellipse at 50% 30%, #0f3358 0%, #071d36 55%, #030f20 100%); }
-  #mk .endc .range { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 230px; }
-  #mk .endc.solid .fine { bottom: 12px; color: #ffffff55; }
   #mk .cov { display: none; position: absolute; inset: 0; }
   #mk.cover > :not(.cov) { visibility: hidden !important; }
   #mk.cover .cov { display: block; }
@@ -387,18 +387,13 @@ export const CSS = `
   #mk .endc .fine { position: absolute; bottom: 30px; left: 30px; right: 30px; text-align: center; font-size: 10px; font-weight: 600; color: #ffffff80; }
 `;
 
-/** The end card: the logo, its name and slogan, then "Download free on" with the stores' official badges (a moment
- *  later); `link`: a small "Link in bio" under them (the guess posts). */
-const RANGE = `<svg class="range" viewBox="0 0 540 150" preserveAspectRatio="none"><path fill="#14365a" d="M0 150V96l34-30 26 20 40-46 30 32 36-38 44 50 30-26 38 34 46-52 34 36 30-24 40 40 44-48 32 30 36-22v124z"/>
-  <path fill="#0b2442" d="M0 150v-34l46-26 38 30 52-50 40 36 44-28 50 44 40-36 46 34 52-44 40 30 46-24 46 34v34z"/>
-  <path fill="#e8f3ff" d="M136 66l-10 10 10-4 8 6zM312 64l-10 10 9-3 9 5zM100 40l-9 11 9-4 8 5zM406 50l-9 10 9-3 8 4z"/></svg>`;
-
-/** The end card. `solid`: the flyover's own card (a hard cut to it, a range of peaks below, its parts coming in one
- *  after another, as the owner's Killington post). */
+/** The end card, the same after every video (owner, 2026-12-20): the logo, its name and slogan, then "Download free
+ *  on" with the stores' official badges (a moment later), fading in over the blurred picture; `link`: a small "Link in
+ *  bio" under them (the guess posts). */
 // `credit`: the map's licence line in the small print (a mountain outside the US adds its terrain's credit)
-export function endCard(small, { link = false, solid = false, credit = '', assets = loadAssets() } = {}) {
+export function endCard(small, { link = false, credit = '', assets = loadAssets() } = {}) {
   const mapLine = small ? '' : `${credit ? escH(credit) : 'Map data © OpenStreetMap contributors'}. `;
-  return `<div class="endc${solid ? ' solid' : ''}" id="mk-end">${solid ? RANGE : ''}<div class="in" id="mk-endin">
+  return `<div class="endc" id="mk-end"><div class="in" id="mk-endin">
   <img class="logo" id="mk-logo" src="${assets.icon}"><h2 id="mk-name">SkiWithMe</h2><div class="slo" id="mk-slo">Your mountain. Your crew.</div></div>
   <div class="dlt" id="mk-dlt">Download free on</div>
   <div class="dlb" id="mk-dlb"><div class="badges">${assets.apple}<div class="gp"><img src="${assets.google}"></div></div>
@@ -410,12 +405,7 @@ export function endCard(small, { link = false, solid = false, credit = '', asset
 export const endAnim = (doc, e) => {
   const ease = (k) => (k <= 0 ? 0 : k >= 1 ? 1 : k * k * (3 - 2 * k));
   const set = (id, k, dy) => { const el = doc.getElementById(id); if (el) { el.style.opacity = String(ease(k)); el.style.transform = `translateY(${(1 - ease(k)) * dy}px)`; } };
-  const solid = doc.getElementById('mk-end')?.classList.contains('solid');
-  if (!solid) { set('mk-endin', (e - 4) / 12, 22); set('mk-dlt', (e - 8) / 12, 18); set('mk-dlb', (e - 16) / 12, 18); return; }
-  // the solid card: the logo pops in, then the name, the slogan, "Download free on" and the badges, about 0.2 s apart
-  const pop = (id, k) => { const el = doc.getElementById(id); if (!el) return; const a = ease(k); el.style.opacity = String(a); el.style.transform = `scale(${0.7 + 0.3 * a + 0.06 * Math.sin(Math.PI * a)})`; };
-  const ein = doc.getElementById('mk-endin'); ein.style.opacity = '1'; ein.style.transform = 'none';
-  pop('mk-logo', (e - 2) / 9); set('mk-name', (e - 7) / 9, 12); set('mk-slo', (e - 12) / 9, 10); set('mk-dlt', (e - 17) / 9, 14); set('mk-dlb', (e - 22) / 9, 14);
+  set('mk-endin', (e - 4) / 12, 22); set('mk-dlt', (e - 8) / 12, 18); set('mk-dlb', (e - 16) / 12, 18);
 };
 
 /** The weather panels, in the page: panel 1 in at 0.5 s, the swipe at 6.5 to 7 s, panel 2 to 11 s, panel 2's rows dropping in 0.1 s apart. */
@@ -517,7 +507,7 @@ function overlayBody(job, assets) {
       <div class="bot"><div class="card" data-in="3"><div class="facts f3">
           <div class="tile"><div class="l">Runs</div><div class="v">${s.total}</div></div>
           <div class="tile"><div class="l">Lifts</div><div class="v">${s.lifts}</div></div>
-          <div class="tile"><div class="l">Vertical</div><div class="v">${s.vert}<small>ft</small></div></div></div></div></div>${endCard(false, { solid: true, credit, assets })}`;
+          <div class="tile"><div class="l">Vertical</div><div class="v">${s.vert}<small>ft</small></div></div></div></div></div>${endCard(false, { credit, assets })}`;
   }
   const a = job.answer;
   return `<div class="shade-t" data-in="-12"></div><div class="shade-b" data-in="-12"></div>
@@ -563,7 +553,7 @@ async function recordJob(browser, job, dir, stills, cover = null) {
     await page.evaluate(([html]) => { const d = document.createElement('div'); d.id = 'mk'; d.innerHTML = html; document.body.append(d); }, [overlay(job)]);
     await page.evaluate(() => document.fonts.load('400 40px "Bowlby One"').then(() => document.fonts.ready));
     // the camera's path, worked out in the page from the mountain's runs and lifts (see camSetup)
-    console.log(job.name, 'camera', JSON.stringify(await page.evaluate(camSetup, { kind: job.kind, seed: job.seed })));
+    console.log(job.name, 'camera', JSON.stringify(await page.evaluate(camSetup, { kind: job.kind, seed: job.seed, flyPitch: FLY_PITCH, flyNear: FLY_NEAR })));
     await page.evaluate(`window.__endAnim = ${endAnim.toString()}; window.__wxAnim = ${wxAnim.toString()}`);
     const now = await page.evaluate(() => Date.now());
     await page.clock.pauseAt(now + 1000);
@@ -572,8 +562,8 @@ async function recordJob(browser, job, dir, stills, cover = null) {
     const coverF = cover ? coverAt(job.kind, fly) : -1;
     const started = Date.now();
     for (let f = 0; f < total; f++) {
-      // the flyover cuts straight to its solid card; the others fade their words out and the card in
-      const cut = job.kind === 'flyover', out = cut ? (f >= fly ? 1 : 0) : ease((f - (fly - FADE)) / 20), end = cut ? (f >= fly ? 1 : 0) : ease(ease((f - (fly - 30)) / 30));
+      // every video: the words fade out, then the end card fades in softly over the last second (owner, 2026-12-20)
+      const fly1 = job.kind === 'flyover', out = ease((f - (fly - FADE)) / 20), end = ease(ease((f - (fly - 30)) / 30));
       await page.evaluate(([k, f, out, end, endF]) => {
         window.__mkCam(k);
         for (const el of document.querySelectorAll('#mk [data-in]')) {
@@ -584,7 +574,7 @@ async function recordJob(browser, job, dir, stills, cover = null) {
         const E = document.getElementById('mk-end'); E.style.opacity = String(end);
         window.__endAnim(document, endF + 4); window.__wxAnim(document, f, out);
         document.querySelector('#map canvas').style.filter = end > 0 && end < 1 ? `blur(${(end * 10).toFixed(2)}px) saturate(${1 - 0.3 * end})` : '';
-      }, [cut ? Math.min(1, f / (fly - 1)) : f / (total - 1), f, out, end, cut ? f - fly - 4 : f - (fly - 8)]);
+      }, [fly1 ? Math.min(1, f / (fly - 1)) : f / (total - 1), f, out, end, f - (fly - 8)]);
       await page.clock.runFor(1000 / FPS);
       if (f === coverF) await shootCover(page, cover);
       if (pick && !pick.includes(f)) continue;
@@ -618,7 +608,7 @@ export async function shootCover(page, file) {
  * in the picture between the title and the card) and its direction (the app's own opening view, which faces the
  * runs); window.__mkCam(k) then puts the camera at k (0 to 1) along a slow arc past the mountain face.
  */
-export function camSetup({ kind, seed }) {
+export function camSetup({ kind, seed, flyPitch = 14, flyNear = 0.8 }) {
   const m = window.__map, c = m.controls, cam = m.cam3;
   // full quality for the recording: the best step, full sharpness while moving, no haze over the mountain
   m.autoQuality = false; m.setQuality(0);
@@ -697,12 +687,14 @@ export function camSetup({ kind, seed }) {
     const hf = Math.atan(Math.tan((cam.fov * Math.PI) / 360) * cam.aspect);
     const w = Math.sign(ux * nz - uz * nx) || 1;                                             // which way a turn moves the camera along the mountain
     P = { cx, cz, ux, uz, nx, nz, a, e, mid: (q(ts, 0.1) + q(ts, 0.9)) / 2, azN: Math.atan2(nx, nz), turn: Math.sign(a - e) * w };
-    dist = Math.max(0.5 * L, 1.1 * D) / 2 / Math.tan(hf);
+    dist = Math.max(0.5 * L, 1.1 * D) / 2 / Math.tan(hf) * (kind === 'flyover' ? flyNear : 1);
+    // the flyover looks across the mountain from low down; the weather video keeps its higher view for its panels
+    const PITCH = kind === 'flyover' ? flyPitch : 40, DROP = kind === 'flyover' ? 2 : 4;
     P.hy = q(keep.map((v) => v.y), 0.5);
     P.at = (g) => { const sv = P.a + (P.e - P.a) * (0.15 + 0.7 * g); T.set(P.cx + P.ux * sv + P.nx * P.mid, P.hy, P.cz + P.uz * sv + P.nz * P.mid); };
     P.go = (g) => {
       P.at(g);
-      const az = P.azN + 0.5 * (1 - 2 * g) * P.turn, pitch = ((40 - 4 * g) * Math.PI) / 180, r = dist * (1 - 0.05 * g);
+      const az = P.azN + 0.5 * (1 - 2 * g) * P.turn, pitch = ((PITCH - DROP * g) * Math.PI) / 180, r = dist * (1 - 0.05 * g);
       cam.position.set(T.x + Math.sin(az) * Math.cos(pitch) * r, T.y + Math.sin(pitch) * r, T.z + Math.cos(az) * Math.cos(pitch) * r);
       cam.lookAt(T); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
       // the app keeps its orbit target on the ground (a fifth of the way each drawing): put it on the ground along the
