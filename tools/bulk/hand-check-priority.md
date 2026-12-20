@@ -46,6 +46,7 @@ independent of those checks. It records whether the published map has a resort r
 | Wildcat Mountain | 2026-12-19, tests pass; map not yet live | map unchanged; a 'Gondola Building' label dropped as a place; 4 listed runs not in OpenStreetMap still to be drawn (aerial check done, nothing moved) |
 | Attitash Mountain | 2026-12-19, tests pass; map not yet live | whole map moved 15 m east onto the cut runs on aerial photos; 25 condo and pool buildings dropped as places; Bumper and the Snowbelt slope still to be drawn; no rating changed (aerial check done) |
 | Mont Tremblant | 2026-12-19, tests pass; map not yet live | new Orée learning run and carpet drawn; seven signposts and service buildings dropped as places; Johannsen's rating left for the owner (feed lists it twice); no rating changed (no aerial photos for Canada) |
+| Cranmore Mountain | 2026-12-20, tests pass; map not yet live | the tubing-park carpet no longer shown as a ski lift; two bike-trail sign places dropped; 7 listed runs still not in OpenStreetMap (aerial check done: a whole-map shift was tried and taken back, nothing moved) |
 
 ## How the order was chosen
 
