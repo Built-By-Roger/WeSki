@@ -66,11 +66,11 @@ function bucket() {
 function fakes({ labels = [], state = 'open', status = 'FINISHED' } = {}) {
   const calls = [];
   vi.stubGlobal('fetch', vi.fn(async (url, init = {}) => {
-    const u = String(url), method = init.method || 'GET';
+    const u = String(url), method = init.method || 'GET', github = new URL(u).host === 'api.github.com';
     calls.push(`${method} ${u.replace(/\?.*/, '')}`);
     const ok = (b) => new Response(JSON.stringify(b), { status: 200 });
-    if (u.includes('api.github.com') && u.endsWith('/issues/7') && method === 'GET') return ok({ state, labels });
-    if (u.includes('api.github.com')) return ok({});
+    if (github && u.endsWith('/issues/7') && method === 'GET') return ok({ state, labels });
+    if (github) return ok({});
     if (u.includes('refresh_access_token')) return ok({ access_token: 'refreshed', expires_in: 5184000 });
     if (u.endsWith('/media') && method === 'POST') return ok({ id: 'container-1' });
     if (u.includes('container-1?')) return ok({ status_code: status });
@@ -150,7 +150,7 @@ describe('a post through the Worker', () => {
     const url = await signedUrl('https://w.example', 'sk', post.id, 'video.mp4', Date.now() + 3600e3);
     expect((await worker.fetch(new Request(url), env)).status).toBe(200);
     expect((await worker.fetch(new Request(`https://w.example/m/${post.id}/video.mp4`), env)).status).toBe(404);
-    expect((await worker.fetch(new Request(url.replace('/m/', '/m/').replace('video.mp4', 'post.json')), env)).status).toBe(404);
+    expect((await worker.fetch(new Request(url.replace('video.mp4', 'post.json')), env)).status).toBe(404);
   });
 
   it('refreshes the token weekly and keeps it in the bucket', async () => {
