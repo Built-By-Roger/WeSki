@@ -103,7 +103,19 @@
     [-72.89568, 44.128312],
     [-72.895501, 44.128819]
    ]
+  },
+  {
+   "name": "Grand Stand",
+   "glade": true,
+   "pts": [
+    [-72.915701, 44.128534],
+    [-72.916227, 44.129016],
+    [-72.916752, 44.129498],
+    [-72.917278, 44.12998],
+    [-72.917803, 44.130462],
+    [-72.918329, 44.130944]
+   ]
   }
  ],
- "extra_note": "Rob Roy (Mt. Ellen, between Lower Rim Run and Lookin' Good down to Glen House) is drawn from the 2025-26 trail map the owner uploaded. Big Birch, Fisher Cat, Ruffed Up, Wild Turkey, Witch Hazel, Wood Lot and Lower Snowball Woods (Lincoln Peak glades on the resort's list, missing from OpenStreetMap) are drawn by hand on 2026-12-20, approximate: placed between the runs the 2025-26 trail map (skimap.org 36317) shows on each side, checked against the USGS NAIP aerial photo; the trees hide the glades on the photo, so only the runs beside them could be matched. The resort rates glades only as glades (mtnpowder feed, trail map tree symbol), so their level is a guess. Grand Stand is not drawn: the map shows it as a short level strip from Allyn's Lodge across Organgrinder, with neither end on a run."
+ "extra_note": "Rob Roy (Mt. Ellen, between Lower Rim Run and Lookin' Good down to Glen House) is drawn from the 2025-26 trail map the owner uploaded. Big Birch, Fisher Cat, Ruffed Up, Wild Turkey, Witch Hazel, Wood Lot and Lower Snowball Woods (Lincoln Peak glades on the resort's list, missing from OpenStreetMap) are drawn by hand on 2026-12-20, approximate: placed between the runs the 2025-26 trail map (skimap.org 36317) shows on each side, checked against the USGS NAIP aerial photo; the trees hide the glades on the photo, so only the runs beside them could be matched. The resort rates glades only as glades (mtnpowder feed, trail map tree symbol), so their level is a guess. Grand Stand (2026-12-20, approximate) is drawn from Allyn's Lodge, where the map's strip starts, across Organgrinder to Paradise Extension, where it ends."
 }
