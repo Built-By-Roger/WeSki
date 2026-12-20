@@ -233,7 +233,79 @@ def hides(R, off, strict=False):
 
 
 # ------------------------------------------------------------------ 3 and 4. moved lines
+def _lonlat(P):
+    def f(x, y):
+        a, b = x - P["xm"], y - P["ym"]
+        v = [1, a, b, a * a, a * b, b * b, a ** 3, a * a * b, a * b * b, b ** 3]
+        return P["lon0"] + sum(c * w for c, w in zip(P["clon"], v)), P["lat0"] + sum(c * w for c, w in zip(P["clat"], v))
+    return f
+
+
+def reframe(B, A):
+    """B with its run and lift lines re-expressed in A's map metres. Each map's metres are counted from its own grid
+    corner, so after a whole-map shift (shift_m) or a grown extent the same ground has other numbers in the two maps;
+    comparing them raw makes every line look moved by the change of corner (Cranmore and Wildcat, 2026-12-20)."""
+    if B.get("_reframed") or "proj" not in B or "proj" not in A or B["proj"] == A["proj"]:
+        return B
+    fb, fa = _lonlat(B["proj"]), _lonlat(A["proj"])
+
+    def one(x, y):
+        lon, lat = fb(x, y)
+        u, v = x, y
+        for _ in range(6):   # Newton on A's polynomial, from B's numbers (a few metres off)
+            l0, b0 = fa(u, v)
+            l1, b1 = fa(u + 1, v)
+            l2, b2 = fa(u, v + 1)
+            j = np.array([[l1 - l0, l2 - l0], [b1 - b0, b2 - b0]])
+            d = np.linalg.solve(j, [lon - l0, lat - b0])
+            u, v = u + d[0], v + d[1]
+            if abs(d[0]) + abs(d[1]) < 1e-3:
+                break
+        return round(float(u), 2), round(float(v), 2)
+
+    def line(t):
+        q = dict(t)
+        p = t["pts"]
+        q["pts"] = [c for i in range(0, len(p) - 1, 2) for c in one(p[i], p[i + 1])]
+        return q
+    out = dict(B)
+    out["trails"] = [line(t) for t in B["trails"]]
+    out["lifts"] = [line(t) for t in B.get("lifts", [])]
+    out["_reframed"] = True
+    return out
+
+
+def common_shift(B, A):
+    """(dx, dy) metres when the whole map moved by one amount against B (a new or changed shift_m), else None:
+    at least 70% of the runs found in both maps moved by within 2 m of the same amount, of 3 m or more."""
+    bk, ak = {}, {}
+    for t in B["trails"]:
+        bk.setdefault(key(t), []).append(t)
+    for t in A["trails"]:
+        ak.setdefault(key(t), []).append(t)
+    v = []
+    for k, ts in ak.items():
+        if len(ts) == 1 and len(bk.get(k, [])) == 1 and len(ts[0]["pts"]) >= 4 and len(bk[k][0]["pts"]) >= 4:
+            a, b = xy(ts[0]["pts"]), xy(bk[k][0]["pts"])
+            v.append(((a[0] - b[0]) + (a[-1] - b[-1])) / 2)
+    if len(v) < 5:
+        return None
+    v = np.array(v)
+    m = np.median(v, axis=0)
+    if math.hypot(*m) < 3 or (np.hypot(*(v - m).T) <= 2).mean() < 0.7:
+        return None
+    return float(m[0]), float(m[1])
+
+
+def translate(B, d):
+    out = dict(B)
+    for k in ("trails", "lifts"):
+        out[k] = [dict(t, pts=[c + d[i % 2] for i, c in enumerate(t["pts"])]) for t in B.get(k, [])]
+    return out
+
+
 def moved_runs(B, A):
+    B = reframe(B, A)
     bk = {}
     for t in B["trails"]:
         bk.setdefault(key(t), []).append(t)
@@ -347,6 +419,22 @@ def split_rest(tb, ta, A):
 def moves(B, A, cfg, elev, cut=None):
     """Review every run whose line moved. cut: {osm or name: {cut_before, cut_after, photo}} from align_trails --review."""
     cut = cut or {}
+    B = reframe(B, A)
+    shift = None
+    d = common_shift(B, A)
+    if d:
+        # a whole-map shift (shift_m) is judged as one move: the photo-cut score over every run, weighted by length,
+        # must rise by CUT_RISE; then only what moved beyond it is looked at run by run
+        sc = [(c.get("cut_before"), c.get("cut_after"), c.get("len") or 0) for c in
+              (cut.get(str(t.get("osm"))) or cut.get(t.get("name") or "") or {} for t in A["trails"])]
+        sc = [x for x in sc if x[0] is not None and x[1] is not None and x[2]]
+        L = sum(x[2] for x in sc)
+        wb = sum(x[0] * x[2] for x in sc) / L if L else None
+        wa = sum(x[1] * x[2] for x in sc) / L if L else None
+        ok = wb is not None and wa >= wb + CUT_RISE
+        shift = {"dx": round(d[0], 1), "dy": round(d[1], 1), "cut_before": None if wb is None else round(wb, 3),
+                 "cut_after": None if wa is None else round(wa, 3), "runs_scored": len(sc), "ok": ok}
+        B = translate(B, d)
     ob = order_findings(B, cfg, elev) if cfg.get("run_order") else {}
     oa = order_findings(A, cfg, elev) if cfg.get("run_order") else {}
     rows = []
@@ -411,7 +499,8 @@ def moves(B, A, cfg, elev, cut=None):
             why.append("kept: score rises, within 70 m, no added uphill, same joins, fall line agrees")
         rows.append(r)
     bad = [r for r in rows if not r["keep"]]
-    return {"ok": not bad, "rows": rows, "problems": [f"{r['run']}: {'; '.join(r['reasons'])}" for r in bad]}
+    return {"ok": not bad and (shift is None or shift["ok"]), "rows": rows, "shift": shift,
+            "problems": [f"{r['run']}: {'; '.join(r['reasons'])}" for r in bad]}
 
 
 # ------------------------------------------------------------------ 4. order
@@ -512,6 +601,12 @@ def card_items(rid, before_path=None, cut_path=None):
                 cut[str(r.get("osm"))] = r
                 cut[r.get("name") or ""] = r
         m = moves(B, A, cfg, elev, cut)
+        sh = m.get("shift")
+        if sh:
+            items.append((sh["ok"], f"whole map moved {abs(sh['dx']):.0f} m {'east' if sh['dx'] >= 0 else 'west'}, {abs(sh['dy']):.0f} m {'north' if sh['dy'] >= 0 else 'south'} against the live map (shift_m)",
+                          (f"photo-cut score over {sh['runs_scored']} runs, weighted by length: {sh['cut_before']} -> {sh['cut_after']}"
+                           + ("" if sh["ok"] else f" (must rise by {CUT_RISE})")) if sh["cut_before"] is not None
+                          else "no photo-cut scores: run align_trails.py <id> <src> --review"))
         if m["rows"]:
             items.append((m["ok"], f"{len(m['rows'])} runs have a moved line against the live map; {len(m['problems'])} must go back",
                           "; ".join(m["problems"])[:700] + ("" if cut else " (no photo-cut scores: run align_trails.py <id> <src> --review)")))
