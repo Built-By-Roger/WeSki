@@ -330,8 +330,8 @@ function overlay(job) {
       <div class="head"><div class="kick" data-in="8">Can you tell from the terrain?</div><h1 data-in="14">Guess the mountain</h1></div>
       <div class="bot" style="text-align:center"><div class="ask" data-in="36">Is it…</div>
         <div class="opts"><div class="opt" data-in="46"><b>A</b><span>${escH(p.name)}</span></div><div class="opt" data-in="56"><b>B</b><span>${escH(q.name)}</span></div></div>
-        <div class="cta" data-in="120">Comment your answer below.<br><em>The reveal is on our story.</em></div>
-        <div class="story" data-in="132"><i></i>Answer on our story today</div></div>${endCard(false, true)}`;
+        <div class="cta" data-in="120">Comment your guess 👇</div>
+        <div class="story" data-in="132"><i></i>Answer on our story tomorrow</div></div>${endCard(false, true)}`;
   }
   if (job.kind === 'flyover') {
     // the style of the best-performing post: a short close flight, the name on top, three numbers below
@@ -600,7 +600,7 @@ function captionText(job) {
     return `${s.name} from the air: ${s.total} runs, ${s.lifts} lifts and ${s.vert} ft of vertical, every run coloured by its rating. `
       + `See it in 3D in the free SkiWithMe app, link in bio.\n#skiing #snowboarding #${s.name.replace(/[^A-Za-z]/g, '').toLowerCase()} #skitok #${s.region.replace(/[^A-Za-z]/g, '').toLowerCase()}skiing`;
   }
-  if (job.kind === 'guess') return `Guess the mountain: is it ${job.options[0].name} or ${job.options[1].name}? Comment your answer, the reveal is on our story. 🏔️\n#skiing #guessthemountain #skitok #snowboarding\n\nANSWER (for the story): ${job.resort.name}`;
+  if (job.kind === 'guess') return `Guess the mountain: is it ${job.options[0].name} or ${job.options[1].name}? Comment your guess 👇 Answer on our story tomorrow. 🏔️\n#skiing #guessthemountain #skitok #snowboarding\n\nANSWER (for the story): ${job.resort.name}`;
   return `Story: the answer is ${job.resort.name}. Add a link sticker to the app.`;
 }
 

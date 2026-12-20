@@ -11,7 +11,7 @@ take as they are.
 | Video | Length | What it shows |
 | --- | --- | --- |
 | `weather-<id>-<date>.mp4` | 18.4 s | A flyover of the mountain moving the whole time behind two see-through panels, under its name and the date. Panel 1, "Today" (or "Tomorrow"), 6 s: summit and base temperature, summit wind, new snow in the last 3 days, snow in the next 3 days. A swipe to panel 2, "Next 5 days", also 6 s (owner, 2026-12-19: both panels the same time): each day's summit high and low, snow, and the app's own ski-day score chip in the Forecast tab colours, the best day highlighted, and "Full 7-day forecast with a SkiWithMe Pass" underneath. Then a soft 1 s fade into the end card (4 s). |
-| `guess-<id>.mp4` | 16 s | A flyover with no name anywhere: "Guess the mountain", "Is it… A / B", "Comment your answer below. The reveal is on our story." (12 s). Then the end card (4 s). The order of A and B is random unless `:a` or `:b` is given. |
+| `guess-<id>.mp4` | 16 s | A flyover with no name anywhere: "Guess the mountain", "Is it… A / B", "Comment your guess 👇 Answer on our story tomorrow" (12 s; "tomorrow", never a clock time). Then the end card (4 s). The order of A and B is random unless `:a` or `:b` is given. |
 | `guess-<id>-story.mp4` | 11 s | The story reveal: "The answer" and the mountain's name over a flyover from the other side, held 7 s, then the end card (4 s). |
 | `flyover-<id>.mp4` | 10.5 s | Cut like the owner's Killington reference video: "Every run. Every lift. In 3D.", the name and the state at the top, a Runs / Lifts / Vertical card at the bottom, over a 6.5 s flight that starts low at one end of the mountain and pans along its length to the other end (so a mountain with two peaks, like Sugarbush, shows both and not the empty middle). Then a hard cut to the solid end card (4 s). `--flyover <ids>`. |
 | `feature-<id>.mp4` | 28 s | `tools/marketing/feature.mjs`: the real app on screen: the 3D map turning (8.5 s), the weather sheet with a scroll to the radar, the Forecast tab, the older end card (3 s). On hold until its content is agreed. Live weather, so it dates. No GPS position or friends: those would need made-up positions. |
@@ -54,6 +54,30 @@ with run, lift and lodge names); only the 3D picture is left. The region is not 
 **Where things sit on screen:** the text stays out of the top 140 px and the bottom 340 px, which TikTok and Instagram
 cover with their own bar, caption and buttons. Their like and comment buttons on the right can touch the right edge of
 the weather card; keep the post's own caption short so it stays below the card.
+
+## When to post (owner, 2026-12-19)
+
+The same video goes to TikTok and to an Instagram Reel. Two posts a day at most, Eastern time.
+
+| Day | 12:30 pm | 7:30 pm |
+| --- | --- | --- |
+| Mon | Guess the Mountain (its answer on the Instagram story Tue 12:30 pm) | Weather for tomorrow |
+| Tue | Flyover | Weather for tomorrow |
+| Wed | Flyover (a feature video later, once it is made) | Weather for tomorrow |
+| Thu | Guess the Mountain (answer Fri 12:30 pm) | Weather for tomorrow, a big mountain |
+| Fri | Flyover of a big weekend mountain | Weather for tomorrow, a big mountain |
+| Sat, Sun | none | Weather for tomorrow |
+
+- **Weather goes out the evening before**, as "Tomorrow at <mountain>": that is when people decide where to ski. Made
+  each afternoon for the next day (the card says "Tomorrow" after 3 pm at the resort), checked by the owner by 6 pm.
+- **Flyovers and guess posts** have no live data: made in one batch for the week, checked on Sunday, scheduled for
+  the whole week.
+- **Mountains** rotate through the Northeast ones in the app: Killington, Stowe, Sunday River, Sugarbush, Jay Peak,
+  Okemo, Sugarloaf, Loon, Mount Snow, Stratton, Whiteface, Smugglers' Notch. No flyover mountain again within about 3
+  weeks; the top 4 may come round more often in weather posts.
+- **Scheduling is by hand for now** (free): Meta Business Suite for Instagram, TikTok Studio on the web for TikTok
+  (about 10 days ahead). Posting to Instagram automatically is a later issue (it needs the video at a public address
+  and a token refreshed every 60 days); TikTok's API keeps posts private until TikTok audits the app.
 
 ## Making them
 
