@@ -2,7 +2,6 @@ import { Capacitor, CapacitorHttp, registerPlugin } from '@capacitor/core';
 import { NativePurchases } from '@capgo/native-purchases';
 import { AgeSignals } from '@capawesome/capacitor-age-signals';
 import { AppReview } from '@capawesome/capacitor-app-review';
-import { SocialLogin } from '@capgo/capacitor-social-login';
 import { AGE_GATES, ageFromRange } from '../src/agesignal.js';
 import { Locator } from '../src/location.js';
 import { gpsStep } from '../src/battery.js';
@@ -321,12 +320,14 @@ window.SkiWithMeSensors = {
 // Info.plist, ios-beta/configure.py), so the Google button shows only when the server's matches it.
 const googleIosBuilt = 'written by prepare.mjs';
 const cancelled = error => /cancel|dismiss|closed|1001|12501|no credential/i.test(String(error?.code || '') + ' ' + String(error?.message || error));
+// loaded only when a sign-in starts: the plugin reads browser storage as soon as it loads
 let socialReady;
+const social = () => import('@capgo/capacitor-social-login').then(m => m.SocialLogin);
 function socialInit(ids) {
-  socialReady ??= SocialLogin.initialize({
+  socialReady ??= social().then(SocialLogin => SocialLogin.initialize({
     ...(ANDROID ? {} : {apple: {clientId: ids.appleServicesId || undefined, redirectUrl: ''}}),
     ...(ids.googleWeb ? {google: {webClientId: ids.googleWeb, ...(ANDROID ? {} : {iOSClientId: ids.googleIos})}} : {}),
-  }).catch(error => { socialReady = undefined; throw error; });
+  })).catch(error => { socialReady = undefined; throw error; });
   return socialReady;
 }
 window.SkiWithMeSignIn = {
@@ -340,12 +341,13 @@ window.SkiWithMeSignIn = {
     try {
       if (provider === 'apple' && ANDROID) {
         const url = `${server}/api/auth/web/apple?app=1&n=${encodeURIComponent(nonce)}${mode === 'add' ? '&mode=add' : ''}`;
-        const {callbackURL} = await SocialLogin.openAuthSession({url, callbackURLScheme: 'skiwithme'});
+        const {callbackURL} = await (await social()).openAuthSession({url, callbackURLScheme: 'skiwithme'});
         const back = new URL(callbackURL).searchParams;
         if (back.get('auth')) return {handoff: back.get('auth')};
         return back.get('signin') === 'cancelled' ? {cancelled: true} : {error: back.get('signin') || 'failed'};
       }
       await socialInit(ids);
+      const SocialLogin = await social();
       if (provider === 'apple') {
         const {result} = await SocialLogin.login({provider: 'apple', options: {scopes: ['email'], nonce}});
         return {idToken: result?.idToken, code: result?.authorizationCode || result?.accessToken?.token};

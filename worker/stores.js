@@ -364,7 +364,7 @@ export class Accounts extends DurableObject {
   async checkCode(email, code, netKey) {
     const given = await sha256(email + ':' + String(code));
     if (netKey && !this.allow('codenet:' + netKey, 30, 3600e3)) return { limited: true };
-    const row = this.one('SELECT hash, code, tries, expires FROM logins WHERE email = ? ORDER BY expires DESC LIMIT 1', email);
+    const row = this.one('SELECT hash, code, tries, expires FROM logins WHERE email = ? ORDER BY expires DESC, rowid DESC LIMIT 1', email);
     if (!row || row.expires < Date.now()) return null;
     // wrong codes are also capped per email per day (10), so guessing never pays
     const fails = this.one('SELECT n, until FROM limits WHERE k = ?', 'codefail:' + email);
