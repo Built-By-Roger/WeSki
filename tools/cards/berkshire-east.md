@@ -1,6 +1,6 @@
 # Berkshire East (berkshire-east)
 
-Built 2026-11-23 by tools/pipeline.py. Terrain: reused from the work folder.
+Built 2026-12-20 by tools/pipeline.py. Terrain: reused from the work folder.
 
 **43 runs (41 named, 20.4 km), 6 lifts. Ready.**
 
@@ -10,6 +10,7 @@ Built 2026-11-23 by tools/pipeline.py. Terrain: reused from the work folder.
 - pass: ratings checked against the resort's own list  
   40 on the list, 61 matched, 0 corrected from OpenStreetMap
 - pass: lifts on the resort's list: 6 of 6 on the map
+- pass: height gate: summit and base against the live map (limit 25 m)
 - pass: 0 shown runs rated by guess
 - pass: reachable from the base: 43 of 43 run pieces
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)

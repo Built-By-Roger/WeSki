@@ -13,7 +13,9 @@
   42.65
  ],
  "skip_pois": [
-  "Berkshire East Ski Resort"
+  "Berkshire East Ski Resort",
+  "Berkshire East Ski Area",
+  "Chairlift Operating Box"
  ],
  "extra_trails": [
   {
@@ -36,5 +38,9 @@
    ]
   }
  ],
- "extra_note": "Gronk Glades (between Roundabout and Hemlock) and Horace's Grove (below the summit between Ralicki's Run and Riva Ridge) are glades on the trail map, drawn between their neighbouring runs."
+ "extra_note": "Gronk Glades (between Roundabout and Hemlock) and Horace's Grove (below the summit between Ralicki's Run and Riva Ridge) are glades on the trail map, drawn between their neighbouring runs.",
+ "rename": {
+  "T Bar Express": "T-Bar Express Quad",
+  "Wilderness Peak Quad": "Wilderness Quad"
+ }
 }
