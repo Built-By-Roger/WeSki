@@ -1,6 +1,6 @@
 # Mont Tremblant (mont-tremblant-mont-tremblant)
 
-Built 2026-12-19 by tools/pipeline.py. Terrain: reused from the work folder.
+Built 2026-12-20 by tools/pipeline.py. Terrain: reused from the work folder.
 
 **146 runs (115 named, 88.2 km), 15 lifts. Ready.**
 
@@ -17,6 +17,7 @@ Built 2026-12-19 by tools/pipeline.py. Terrain: reused from the work folder.
 - pass: lifts on the resort's list: 15 of 15 on the map
 - pass: resort areas mostly missing from the map: 0
 - pass: height gate: summit and base against the live map (limit 25 m)
+- pass: 1 ratings changed against the live map
 - pass: 0 shown runs rated by guess
 - pass: reachable from the base: 155 of 155 run pieces
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)

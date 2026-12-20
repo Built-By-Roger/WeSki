@@ -56,7 +56,7 @@
   "Grand-Nord": 2,
   "Haute Tension": 3,
   "Jasey-Jay Anderson": 2,
-  "Johannsen": 3,
+  "Johannsen": 1,
   "Kandahar": 2,
   "LTE": 1,
   "La Carriole": 0,
@@ -311,5 +311,14 @@
  "hide": {
   "L'Hymne des Trembles": "a chair mapped in OpenStreetMap in 2026 near the Versant Soleil base, but on neither the resort's lift list nor its 2025-26 or 2026-27 trail maps",
   "Rescue Practice Area": "a ski patrol evacuation practice chair (Centre d'évac), not a public lift and not on the resort's lift list or trail map"
- }
+ },
+ "changes": [
+  {
+   "run": "Johannsen",
+   "from": 3,
+   "to": 1,
+   "source": "Tremblant trail report (mtnpowder feed 4, read 2026-12-20) lists two different things named Johannsen: trail Id 1042 in the area South Side, BlueSquare, groomed (the downhill run: OpenStreetMap way 30794125, piste ref 29, intermediate, 380 m, the only Johannsen drawn), and trail Id 1090 in Alpine Touring & Snowshoeing, DoubleBlackDiamond, touring (OpenStreetMap's skitour and hiking path ways of that name, which the map does not show). The stored list had kept the touring route's rating for the downhill run",
+   "date": "2026-12-20"
+  }
+ ]
 }
