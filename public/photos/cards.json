@@ -455,7 +455,7 @@
   "lifts": 9
  },
  "beaver-creek-arrowhead-mountain": {
-  "made": "2026-12-15",
+  "made": "2026-12-20",
   "runs": 163,
   "lifts": 25
  },
@@ -765,7 +765,7 @@
   "lifts": 6
  },
  "breckenridge": {
-  "made": "2026-12-15",
+  "made": "2026-12-19",
   "runs": 212,
   "lifts": 35
  },
@@ -2125,7 +2125,7 @@
   "lifts": 11
  },
  "heavenly": {
-  "made": "2026-12-15",
+  "made": "2026-12-19",
   "runs": 132,
   "lifts": 24
  },
@@ -4215,9 +4215,9 @@
   "lifts": 6
  },
  "palisades-tahoe": {
-  "made": "2026-12-15",
-  "runs": 296,
-  "lifts": 44
+  "made": "2026-12-20",
+  "runs": 271,
+  "lifts": 43
  },
  "paljakan-matkailu-ja-hiihtokeskus": {
   "made": "2026-12-13",
@@ -4245,7 +4245,7 @@
   "lifts": 6
  },
  "park-city": {
-  "made": "2026-12-15",
+  "made": "2026-12-20",
   "runs": 350,
   "lifts": 42
  },
@@ -5725,7 +5725,7 @@
   "lifts": 4
  },
  "steamboat": {
-  "made": "2026-12-15",
+  "made": "2026-12-20",
   "runs": 195,
   "lifts": 23
  },
@@ -6020,7 +6020,7 @@
   "lifts": 7
  },
  "telluride": {
-  "made": "2026-12-15",
+  "made": "2026-12-20",
   "runs": 139,
   "lifts": 19
  },
@@ -6240,8 +6240,8 @@
   "lifts": 5
  },
  "vail": {
-  "made": "2026-12-15",
-  "runs": 211,
+  "made": "2026-12-20",
+  "runs": 212,
   "lifts": 32
  },
  "val-cenis": {
@@ -6550,7 +6550,7 @@
   "lifts": 7
  },
  "winter-park": {
-  "made": "2026-12-15",
+  "made": "2026-12-20",
   "runs": 185,
   "lifts": 25
  },
