@@ -236,6 +236,13 @@ R.setdefault("sources", {})["checked"] = (f"every run and lift checked against t
                                           f"{len(hid_t)} runs and {len(hid_l)} lifts not shown") if not NO_LIST else (
     f"no list from the resort yet: runs and lifts as OpenStreetMap maps them ({len(hid_t)} private, touring or "
     f"unnamed backcountry pieces not shown)")
+# a hidden lift's "(base)" and "(top)" places would still come up in search and directions: drop them
+gone = {l["name"] for l in hid_l} - {l["name"] for l in L if not l.get("hide")}
+gone = {f"{n} ({e})" for n in gone for e in ("base", "top")}
+if gone:
+    R["pois"] = [P for P in R["pois"] if not (P["kind"] in ("lift", "lifttop") and P["name"] in gone)]
+    for i, P in enumerate(R["pois"]):
+        P["id"] = i
 json.dump(R, open(f"{out}/resort.json", "w"), separators=(",", ":"), ensure_ascii=False)
 print(rid, summ)
 if LIST:

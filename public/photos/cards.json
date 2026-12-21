@@ -270,8 +270,8 @@
   "lifts": 21
  },
  "arapahoe-basin": {
-  "made": "2026-12-14",
-  "runs": 164,
+  "made": "2026-12-20",
+  "runs": 152,
   "lifts": 9
  },
  "arctic-valley": {
@@ -530,8 +530,8 @@
   "lifts": 7
  },
  "berkshire-east": {
-  "made": "2026-11-25",
-  "runs": 41,
+  "made": "2026-12-20",
+  "runs": 42,
   "lifts": 6
  },
  "bernex": {
@@ -565,9 +565,9 @@
   "lifts": 10
  },
  "big-rock-mountain": {
-  "made": "2026-12-13",
-  "runs": 33,
-  "lifts": 4
+  "made": "2026-12-20",
+  "runs": 30,
+  "lifts": 3
  },
  "big-sky": {
   "made": "2026-12-15",
@@ -680,7 +680,7 @@
   "lifts": 9
  },
  "bolton-valley": {
-  "made": "2026-11-25",
+  "made": "2026-12-19",
   "runs": 79,
   "lifts": 6
  },
@@ -725,8 +725,8 @@
   "lifts": 5
  },
  "bousquet-mountain": {
-  "made": "2026-12-13",
-  "runs": 19,
+  "made": "2026-12-20",
+  "runs": 21,
   "lifts": 4
  },
  "boyne-highlands": {
@@ -800,7 +800,7 @@
   "lifts": 12
  },
  "brighton": {
-  "made": "2026-11-25",
+  "made": "2026-12-20",
   "runs": 62,
   "lifts": 8
  },
@@ -915,7 +915,7 @@
   "lifts": 7
  },
  "burke": {
-  "made": "2026-11-25",
+  "made": "2026-12-19",
   "runs": 56,
   "lifts": 5
  },
@@ -930,7 +930,7 @@
   "lifts": 8
  },
  "butternut": {
-  "made": "2026-12-13",
+  "made": "2026-12-20",
   "runs": 20,
   "lifts": 10
  },
@@ -950,9 +950,9 @@
   "lifts": 3
  },
  "camden-snow-bowl": {
-  "made": "2026-12-13",
-  "runs": 25,
-  "lifts": 4
+  "made": "2026-12-20",
+  "runs": 29,
+  "lifts": 3
  },
  "camelback-mountain": {
   "made": "2026-11-25",
@@ -1275,8 +1275,8 @@
   "lifts": 7
  },
  "crested-butte-mountain": {
-  "made": "2026-11-25",
-  "runs": 243,
+  "made": "2026-12-20",
+  "runs": 244,
   "lifts": 15
  },
  "crevacol": {
@@ -1295,8 +1295,8 @@
   "lifts": 5
  },
  "crystal-mountain": {
-  "made": "2026-11-25",
-  "runs": 139,
+  "made": "2026-12-20",
+  "runs": 135,
   "lifts": 11
  },
  "crystal-mountain-michigan": {
@@ -2530,8 +2530,8 @@
   "lifts": 5
  },
  "jiminy-peak": {
-  "made": "2026-11-25",
-  "runs": 45,
+  "made": "2026-12-20",
+  "runs": 48,
   "lifts": 8
  },
  "jochgrimm-passo-oclini": {
@@ -3270,8 +3270,8 @@
   "lifts": 5
  },
  "mad-river-glen": {
-  "made": "2026-11-25",
-  "runs": 60,
+  "made": "2026-12-20",
+  "runs": 59,
   "lifts": 5
  },
  "mad-river-mountain": {
@@ -3515,7 +3515,7 @@
   "lifts": 6
  },
  "mohawk-mountain": {
-  "made": "2026-11-25",
+  "made": "2026-12-20",
   "runs": 27,
   "lifts": 7
  },
@@ -3655,9 +3655,9 @@
   "lifts": 5
  },
  "mount-abram": {
-  "made": "2026-12-13",
-  "runs": 50,
-  "lifts": 5
+  "made": "2026-12-20",
+  "runs": 42,
+  "lifts": 4
  },
  "mount-ashland": {
   "made": "2026-11-25",
@@ -3750,7 +3750,7 @@
   "lifts": 19
  },
  "mount-southington": {
-  "made": "2026-11-25",
+  "made": "2026-12-20",
   "runs": 14,
   "lifts": 7
  },
@@ -3760,9 +3760,9 @@
   "lifts": 10
  },
  "mount-sunapee": {
-  "made": "2026-11-25",
+  "made": "2026-12-20",
   "runs": 74,
-  "lifts": 10
+  "lifts": 8
  },
  "mount-timothy": {
   "made": "2026-12-13",
@@ -3790,8 +3790,8 @@
   "lifts": 12
  },
  "mt-bachelor": {
-  "made": "2026-11-25",
-  "runs": 106,
+  "made": "2026-12-20",
+  "runs": 96,
   "lifts": 15
  },
  "mt-baker": {
@@ -3995,8 +3995,8 @@
   "lifts": 11
  },
  "niseko-united": {
-  "made": "2026-11-25",
-  "runs": 77,
+  "made": "2026-12-20",
+  "runs": 78,
   "lifts": 29
  },
  "nordic-mountain": {
@@ -4120,7 +4120,7 @@
   "lifts": 4
  },
  "okemo": {
-  "made": "2026-11-25",
+  "made": "2026-12-20",
   "runs": 125,
   "lifts": 21
  },
@@ -4175,8 +4175,8 @@
   "lifts": 8
  },
  "otis-ridge": {
-  "made": "2026-12-13",
-  "runs": 13,
+  "made": "2026-12-20",
+  "runs": 15,
   "lifts": 4
  },
  "ovronnaz": {
@@ -4405,8 +4405,8 @@
   "lifts": 2
  },
  "pleasant-mountain": {
-  "made": "2026-12-13",
-  "runs": 44,
+  "made": "2026-12-20",
+  "runs": 43,
   "lifts": 5
  },
  "poiana-brasov": {
@@ -4470,7 +4470,7 @@
   "lifts": 9
  },
  "powder-ridge": {
-  "made": "2026-11-25",
+  "made": "2026-12-20",
   "runs": 12,
   "lifts": 8
  },
@@ -4915,7 +4915,7 @@
   "lifts": 5
  },
  "saddleback": {
-  "made": "2026-11-25",
+  "made": "2026-12-19",
   "runs": 66,
   "lifts": 5
  },
@@ -5300,8 +5300,8 @@
   "lifts": 11
  },
  "silvretta-arena-ischgl-samnaun": {
-  "made": "2026-11-25",
-  "runs": 85,
+  "made": "2026-12-20",
+  "runs": 88,
   "lifts": 47
  },
  "sinaia": {
@@ -5530,8 +5530,8 @@
   "lifts": 13
  },
  "snowbasin": {
-  "made": "2026-11-25",
-  "runs": 137,
+  "made": "2026-12-20",
+  "runs": 124,
   "lifts": 13
  },
  "snowcruse-onze": {
@@ -5585,8 +5585,8 @@
   "lifts": 2
  },
  "solitude": {
-  "made": "2026-11-25",
-  "runs": 87,
+  "made": "2026-12-20",
+  "runs": 84,
   "lifts": 9
  },
  "sollereck": {
@@ -5825,13 +5825,13 @@
   "lifts": 8
  },
  "sugarbush": {
-  "made": "2026-11-26",
-  "runs": 132,
+  "made": "2026-12-20",
+  "runs": 140,
   "lifts": 18
  },
  "sugarloaf": {
-  "made": "2026-11-25",
-  "runs": 154,
+  "made": "2026-12-20",
+  "runs": 151,
   "lifts": 15
  },
  "sulden": {
@@ -5845,8 +5845,8 @@
   "lifts": 13
  },
  "sun-valley-bald-mountain": {
-  "made": "2026-11-25",
-  "runs": 101,
+  "made": "2026-12-20",
+  "runs": 102,
   "lifts": 12
  },
  "sun-valley-dollar-mountain": {
@@ -5865,7 +5865,7 @@
   "lifts": 10
  },
  "sunday-river": {
-  "made": "2026-11-25",
+  "made": "2026-12-19",
   "runs": 136,
   "lifts": 19
  },
@@ -6400,9 +6400,9 @@
   "lifts": 8
  },
  "wachusett": {
-  "made": "2026-11-25",
+  "made": "2026-12-20",
   "runs": 27,
-  "lifts": 8
+  "lifts": 7
  },
  "wakasa-hyonosen-wakasa-hyonosen-suki-ba": {
   "made": "2026-12-13",

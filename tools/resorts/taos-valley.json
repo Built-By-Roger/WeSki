@@ -57,11 +57,103 @@
   ]
  ],
  "links_notes": {
-  "Lift 1 (top) -> trail:White Feather": "2026-11-23: the 2026 trail map (skimap.org 48818) shows the green High Five running from the Lift 1 top past the Whistlestop Cafe to White Feather and the Lift 2 base; OpenStreetMap lacks it, which cut Lifts 2, 4, 7, 7A, 8 and Kachina off from the base",
+  "Lift 1 (top) -> trail:White Feather": "2026-11-23: the 2026 trail map (skimap.org 48818) shows the green High Five running from the Lift 1 top past the Whistlestop Cafe to White Feather and the Lift 2 base; OpenStreetMap lacks it, which cut Lifts 2, 4, 7, 7A, 8 and Kachina off from the base; 2026-12-20: High Five is now drawn by hand from the 2026-27 map, and the link is kept as a second way to that join",
   "Lift 1 (top) -> trail:Psycho Path": "2026-11-23: on the 2026 trail map Psycho Path leaves the Lift 1 top area below White Feather; OpenStreetMap only joins it through a short unnamed piece that the resort does not show (hidden)"
  },
  "rename": {
   "Powerderhorn": "Powderhorn",
   "Whitefeather Gully": "White Feather Gully"
- }
+ },
+ "way_names": {
+  "53770103": "Spencer's",
+  "53770099": "Inferno",
+  "53770163": "Wayne Abbey",
+  "53770181": "Edelweiss",
+  "53770183": "Edelweiss Glade",
+  "53800673": "Sir Arnold Lunn",
+  "1350826088": "Sir Arnold Lunn",
+  "1350826089": "Sir Arnold Lunn",
+  "1350826090": "Sir Arnold Lunn",
+  "1039923617": "White Feather Gully"
+ },
+ "way_names_note": "2026-12-20: names from the resort's 2026-27 trail map (W27, skitaos.com), matched by where each run leaves and joins its neighbours (the map is drawn from the north, so its left is the ground's east). Spencer's, Inferno, Wayne Abbey (off Al's Run), Edelweiss and Edelweiss Glade are the unnamed front-side runs in that order; the three short entrances from Bambi are the tops of Sir Arnold Lunn; OpenStreetMap's White Feather Bowl is the top of White Feather Gully, which the map draws from the White Feather loop",
+ "split_ways": {
+  "53770172": [
+   [-105.452023, 36.591523],
+   "Snakedance",
+   "Showdown"
+  ]
+ },
+ "split_ways_note": "2026-12-20: on the resort's 2026-27 trail map (W27, skitaos.com) Snakedance comes down to where Rhoda's joins and Showdown carries on to the base along the same line",
+ "extra_trails": [
+  {
+   "name": "Rhoda's",
+   "pts": [
+    [-105.45194, 36.587884],
+    [-105.451776, 36.58862],
+    [-105.451677, 36.58942],
+    [-105.451677, 36.59022],
+    [-105.451876, 36.59102],
+    [-105.452023, 36.591523]
+   ],
+   "why": "approximate: OpenStreetMap lacks this listed run; drawn by hand from the resort's 2026-27 trail map (W27, skitaos.com) and the aerial photo, 2026-12-20; leaves Inferno and joins Snakedance/Showdown"
+  },
+  {
+   "name": "High Five",
+   "pts": [
+    [-105.452641, 36.584057],
+    [-105.453086, 36.584017],
+    [-105.453482, 36.583898],
+    [-105.453878, 36.583779],
+    [-105.454273, 36.5837],
+    [-105.454669, 36.58366],
+    [-105.455065, 36.583621],
+    [-105.45552, 36.583589]
+   ],
+   "why": "approximate: OpenStreetMap lacks this listed run; drawn by hand from the resort's 2026-27 trail map (W27, skitaos.com) and the aerial photo, 2026-12-20; from the Lift 1 top past the Whistlestop Cafe to White Feather"
+  },
+  {
+   "name": "Ernie's Run",
+   "pts": [
+    [-105.450918, 36.583663],
+    [-105.450219, 36.584589],
+    [-105.449663, 36.585571],
+    [-105.448329, 36.586464],
+    [-105.446994, 36.587089],
+    [-105.445659, 36.587536],
+    [-105.44438, 36.58745]
+   ],
+   "why": "approximate: OpenStreetMap lacks this listed run; drawn by hand from the resort's 2026-27 trail map (W27, skitaos.com) and the aerial photo, 2026-12-20; between North American and Longhorn"
+  },
+  {
+   "name": "Pollux",
+   "pts": [
+    [-105.45441, 36.57753],
+    [-105.454868, 36.577705],
+    [-105.455058, 36.578231],
+    [-105.455239, 36.57875],
+    [-105.455412, 36.579269],
+    [-105.45544, 36.580011]
+   ],
+   "why": "approximate: OpenStreetMap lacks this listed run; drawn by hand from the resort's 2026-27 trail map (W27, skitaos.com) and the aerial photo, 2026-12-20; off Castor, between Castor and Reforma"
+  },
+  {
+   "name": "Jess's",
+   "pts": [
+    [-105.456371, 36.57956],
+    [-105.456133, 36.579734],
+    [-105.456202, 36.580448],
+    [-105.456331, 36.581241],
+    [-105.456598, 36.582034],
+    [-105.456944, 36.582669],
+    [-105.45729, 36.583383],
+    [-105.45729, 36.584017],
+    [-105.457192, 36.584612]
+   ],
+   "why": "approximate: OpenStreetMap lacks this listed run; drawn by hand from the resort's 2026-27 trail map (W27, skitaos.com) and the aerial photo, 2026-12-20; beside Bonanza, then west of Lift 2 to its base"
+  }
+ ],
+ "skip_pois": [
+  "Taos Ski Valley Fire Kachina Substation #2"
+ ]
 }

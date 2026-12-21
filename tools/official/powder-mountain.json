@@ -1,26 +1,28 @@
 {
- "source": "Powder Mountain (Powder Haven) 2026 trail map with Mary's Bowl and Powder Country / Woody's World / Lefty's Canyon insets (skimap.org map 42540), read by hand from 150 dpi tiles; label and line colour, one or two diamonds",
- "fetched": "2026-11-23",
+ "source": "Powder Mountain 2026-27 trail map (https://powdermountain.cdn.prismic.io/powdermountain/0TpQ90zCdnCmSfcl_PM_2627_TrailMap_Digital.pdf, PDF made 2026-11-25, linked from powdermountain.com/trail-map), read by hand from 140 dpi tiles 2026-12-20 (label and line colour, one or two diamonds; the run names are drawn as outlines, not text), with the resort's conditions page (powdermountain.com/conditions, 'Updated 05:50 AM MST' 2026-12-20) for which names the resort lists today. Earlier: the 2026 trail map (skimap.org map 42540) with its Lefty's Canyon inset.",
+ "fetched": "2026-12-20",
  "runs": {
-  "30 Below": 1,
   "Ambush": 1,
   "Amy's 3 Mile": 0,
   "Angus": 2,
   "Baldy Face": 2,
   "Big Kash": 1,
   "Big Middle": 3,
+  "Big Shot": 3,
+  "Bill's Bowl": 2,
   "Black Hawk": 2,
   "Bluebell": 1,
   "Bob's Knob": 2,
   "Booger Ridge": 2,
   "Boot Hill": 2,
   "Break Away": 2,
+  "BTF": 2,
   "Burntwood": 0,
   "Cache Bowl": 2,
   "Candy Land": 2,
   "Carpe Diem": 2,
   "Cat Walk": 0,
-  "Catcher Road": 0,
+  "Catcher Road": 1,
   "Chuck's Hideout": 1,
   "Clair's Run": 1,
   "Cloud Kicker": 1,
@@ -31,36 +33,41 @@
   "Coup d'etat": 2,
   "Cut Run": 2,
   "Dakine": 2,
-  "Dead Horse": 2,
+  "Dead Horse": 0,
   "Dead Horse Point": 2,
   "Dilly Dally Alley": 1,
   "Doglandia": 1,
   "Dom": 2,
-  "Down the Line": 1,
+  "Double Negative": 2,
   "Dr. C": 1,
   "Drifter": 0,
+  "Duracell": 2,
   "Dynamite": 2,
   "East 40": 0,
   "East Yo": 1,
-  "Eden View": 2,
   "Eden to Paradise": 0,
+  "Eden View": 2,
+  "Energizer": 2,
   "Eureka": 2,
   "Exterminator": 2,
   "Faceshot": 2,
   "Fletcher's Bowl": 2,
   "Freeride": 2,
+  "Friend Zone": 2,
   "Gateway": 0,
   "Gold Digger": 2,
+  "Grinder": 3,
   "Grizzly Run": 2,
   "Hair Raiser": 2,
   "Hannah's Hideout": 2,
   "Hey Maybe Not": 1,
   "Hidden Valley": 2,
+  "Hollow Shot": 3,
   "Hook Chute": 3,
   "Horizon Run": 1,
   "Huck's": 2,
   "James Face": 2,
-  "Joan's Run": 1,
+  "Julie's Gyration": 2,
   "K2": 2,
   "Kwick Draw": 1,
   "Lake View 1": 2,
@@ -70,10 +77,12 @@
   "Larry's Leap": 2,
   "Last Resort": 2,
   "Lay of the Land": 0,
-  "Lefty's Right": 0,
-  "Lightning Ridge": 0,
+  "Lefty's Left": 0,
+  "Lightning Ridge": 1,
+  "Little Shot": 3,
   "Lodge Trail": 0,
   "Lone Tree": 2,
+  "Lower Sanctuary": 1,
   "Lower Snowchaser": 2,
   "Lumber Yard": 2,
   "Magic Bus": 1,
@@ -88,6 +97,8 @@
   "Ojeebus": 0,
   "Omar's Ear": 2,
   "On Your Mark": 1,
+  "Once In A Lifetime": 2,
+  "OOF": 2,
   "Paradise": 2,
   "Pay Dirt": 2,
   "Picnic": 0,
@@ -99,21 +110,20 @@
   "Powder Keg": 1,
   "Proving Grounds": 2,
   "Pumphouse": 2,
+  "Pure Beauty": 2,
   "Rendezvous": 0,
   "Rod's Run": 1,
   "Runaway": 2,
   "Saddle Chute": 2,
-  "Saddle Horn": 1,
   "Sanctuary": 2,
   "Short Snort": 2,
   "Shotgun": 1,
   "Showdown": 2,
-  "Shug'r Bowl": 2,
+  "Shug's": 2,
   "Side Kick": 1,
   "Sidewinder": 1,
   "Silver Bowl": 2,
   "Slow Poke": 0,
-  "Slow-Mo": 0,
   "Snowchaser": 2,
   "Sounder Ridge": 2,
   "Southface": 2,
@@ -122,7 +132,10 @@
   "Sun Catcher": 0,
   "Sun Slope": 2,
   "Sunrise": 0,
+  "Sunset Bowl": 2,
   "T.O.M.": 1,
+  "The Apron": 2,
+  "The Funnel": 2,
   "Thimbleberry": 1,
   "Totem": 2,
   "Waterfall": 3,
@@ -131,6 +144,7 @@
   "Whiskey Springs": 2,
   "White Pine": 1,
   "Winchester": 1,
+  "Wolf Canyon": 2,
   "Woody's World": 2,
   "Y Chute": 3,
   "Yang": 1,
@@ -150,12 +164,12 @@
   "Paradise Express",
   "Primetime",
   "Raintree",
-  "Saddle Horn",
   "Sun Tunnel",
   "Sundown",
   "Sunrise",
   "Timberline",
-  "Village"
+  "Village",
+  "DMI"
  ],
  "confirm": {
   "Boarder Cross": "Boardercross terrain park line on the 2026 trail map (no rating)",
@@ -230,7 +244,125 @@
   "Vern's Bowl": "private homeowners' terrain, reached only by private lifts (starts at the top of Village, a member lift, beside the members' village and Arclodge on the 2026 trail map; no public run or uptrack leads to it)",
   "Enchanted Forest": "private homeowners' terrain, reached only by private lifts (starts at the top of Village, a member lift, beside the members' village and Arclodge on the 2026 trail map; no public run or uptrack leads to it)",
   "Middle Kingdom": "private homeowners' terrain, reached only by private lifts (starts at the top of Village, a member lift, beside the members' village and Arclodge on the 2026 trail map; no public run or uptrack leads to it)",
-  "RK": "private homeowners' terrain, reached only by private lifts (starts at the top of Village, a member lift, beside the members' village and Arclodge on the 2026 trail map; no public run or uptrack leads to it)"
+  "RK": "private homeowners' terrain, reached only by private lifts (starts at the top of Village, a member lift, beside the members' village and Arclodge on the 2026 trail map; no public run or uptrack leads to it)",
+  "Joan's Run": {
+   "reason": "Lefty's Canyon run of the 2026 map (1 there): the 2026-27 trail map draws the canyon without run names, and the resort's status list names Lefty's Canyon, Cloud Kicker, Colt 45, Spring Creek and Lefty's Left but not this one",
+   "sources": [
+    "https://powdermountain.cdn.prismic.io/powdermountain/0TpQ90zCdnCmSfcl_PM_2627_TrailMap_Digital.pdf (2026-27 trail map, 2026-12-20): not named",
+    "https://powdermountain.com/conditions (lift and trail status, 'Updated 05:50 AM MST' 2026-12-20): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Down the Line": {
+   "reason": "Lefty's Canyon run of the 2026 map (1 there): the 2026-27 trail map draws the canyon without run names, and the resort's status list names Lefty's Canyon, Cloud Kicker, Colt 45, Spring Creek and Lefty's Left but not this one",
+   "sources": [
+    "https://powdermountain.cdn.prismic.io/powdermountain/0TpQ90zCdnCmSfcl_PM_2627_TrailMap_Digital.pdf (2026-27 trail map, 2026-12-20): not named",
+    "https://powdermountain.com/conditions (lift and trail status, 'Updated 05:50 AM MST' 2026-12-20): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Saddle Horn": {
+   "reason": "the Saddle Horn rope tow near the top of Timberline and its run (1 on the 2026 map): not on the 2026-27 lift list (public: Sundown, Sun Tunnel, Lightning Ridge, Timberline, DMI, Hidden Lake, Paradise, Sunrise; private: Village, Mary's, Foxtrot, Raintree, Primetime) nor drawn on the map, and not on the resort's status list",
+   "sources": [
+    "https://powdermountain.cdn.prismic.io/powdermountain/0TpQ90zCdnCmSfcl_PM_2627_TrailMap_Digital.pdf (2026-27 trail map, 2026-12-20): not in the lift table, not drawn",
+    "https://powdermountain.com/conditions (lift and trail status, 'Updated 05:50 AM MST' 2026-12-20): not listed"
+   ],
+   "kind": "not_on_map"
+  }
  },
- "private_note": "Owner's decision 2026-11-24: the member lifts (Village, Mary's, Raintree, Primetime Express; Foxtrot, drawn for the 26/27 season) are hidden, and so is every run reached only from them (Primetime and Raintree areas) or leading only to them (Mary's Bowl). Lefty's Canyon stays: the trail map shows uptracks out of it (config links). Runs taken off 'runs' with their map rating: B Roll 2, Big Gulp 1, Bird's Eye 2, Bounce Board 2, CRISPR 1, Call Sheet 1, Cherry Ridge 1, Cliffhanger 2, Close Up 2, Dolly 2, Double Take 2, Ebb 2, Final Cut 2, Flow 2, Golden Hour 2, Grey Cliff 2, Hairy Mary 1, Hippie Hill 2, Jump Cut 2, Little Stumpy 2, Long Goodbye 1, Martini Shot 2, Mirage 1, On Air 2, Overlook 0, Pickup 2, Pilot 0, Plot Twist 2, Raintree 1, Send It 2, Serenity 0, Showrunner 2, Star Crossed 0, Studio 1 2, Studio 2 2, Studio 3 2, Stumpy's 2, Super Frank! 3, Take 1 2, Take 2 2, Technocrane 3, Thunderdome 3, White Room 3, Wildflower 1. OpenStreetMap draws Wonderland from the top of Mary's along the ridge before it drops into Mary's Bowl: that upper part is where Lay of the Land, Bluebell, Yin and Yang start (2026 trail map), so the config splits it off as Lay of the Land and only the Mary's Bowl part is hidden. Also hidden: the east side of Lefty's Canyon, which starts at the top of Village (Easy Peasy 0, Flanders 1, Vern's Bowl 1, Enchanted Forest 1, Middle Kingdom 1, RK 1)"
+ "private_note": "Owner's decision 2026-11-24: the member lifts (Village, Mary's, Raintree, Primetime Express; Foxtrot, drawn for the 26/27 season) are hidden, and so is every run reached only from them (Primetime and Raintree areas) or leading only to them (Mary's Bowl). Lefty's Canyon stays: the trail map shows uptracks out of it (config links). Runs taken off 'runs' with their map rating: B Roll 2, Big Gulp 1, Bird's Eye 2, Bounce Board 2, CRISPR 1, Call Sheet 1, Cherry Ridge 1, Cliffhanger 2, Close Up 2, Dolly 2, Double Take 2, Ebb 2, Final Cut 2, Flow 2, Golden Hour 2, Grey Cliff 2, Hairy Mary 1, Hippie Hill 2, Jump Cut 2, Little Stumpy 2, Long Goodbye 1, Martini Shot 2, Mirage 1, On Air 2, Overlook 0, Pickup 2, Pilot 0, Plot Twist 2, Raintree 1, Send It 2, Serenity 0, Showrunner 2, Star Crossed 0, Studio 1 2, Studio 2 2, Studio 3 2, Stumpy's 2, Super Frank! 3, Take 1 2, Take 2 2, Technocrane 3, Thunderdome 3, White Room 3, Wildflower 1. OpenStreetMap draws Wonderland from the top of Mary's along the ridge before it drops into Mary's Bowl: that upper part is where Lay of the Land, Bluebell, Yin and Yang start (2026 trail map), so the config splits it off as Lay of the Land and only the Mary's Bowl part is hidden. Also hidden: the east side of Lefty's Canyon, which starts at the top of Village (Easy Peasy 0, Flanders 1, Vern's Bowl 1, Enchanted Forest 1, Middle Kingdom 1, RK 1)",
+ "changes": [
+  {
+   "run": "Lightning Ridge",
+   "from": 0,
+   "to": 1,
+   "source": "Powder Mountain 2026-27 trail map (https://powdermountain.cdn.prismic.io/powdermountain/0TpQ90zCdnCmSfcl_PM_2627_TrailMap_Digital.pdf, PDF made 2026-11-25, linked from powdermountain.com/trail-map): blue label with a blue square",
+   "date": "2026-12-20",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #613), zoomed crop",
+   "second_read": {
+    "to": 1,
+    "by": "independent reader agent given only the map crop and the legend",
+    "date": "2026-12-20"
+   }
+  },
+  {
+   "run": "Catcher Road",
+   "from": 0,
+   "to": 1,
+   "source": "Powder Mountain 2026-27 trail map (https://powdermountain.cdn.prismic.io/powdermountain/0TpQ90zCdnCmSfcl_PM_2627_TrailMap_Digital.pdf, PDF made 2026-11-25, linked from powdermountain.com/trail-map): blue label with a blue square",
+   "date": "2026-12-20",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #613), zoomed crop",
+   "second_read": {
+    "to": 1,
+    "by": "independent reader agent given only the map crop and the legend",
+    "date": "2026-12-20"
+   }
+  },
+  {
+   "run": "Dead Horse",
+   "from": 2,
+   "to": 0,
+   "source": "Powder Mountain 2026-27 trail map (https://powdermountain.cdn.prismic.io/powdermountain/0TpQ90zCdnCmSfcl_PM_2627_TrailMap_Digital.pdf, PDF made 2026-11-25, linked from powdermountain.com/trail-map): green label with a green circle and a solid green line from the top of Sundown to Sundown Lodge, east of Confidence; the resort's conditions page (powdermountain.com/conditions, 'Updated 05:50 AM MST' 2026-12-20) lists it under Sundown Express, groomed. The OpenStreetMap piece that goes on east into Powder Country (way 1385465338) is renamed Dead Horse Point (black) in the config",
+   "date": "2026-12-20",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #613), zoomed crop",
+   "second_read": {
+    "to": 0,
+    "by": "independent reader agent given only the map crop and the legend (green text, green circle, solid green line)",
+    "date": "2026-12-20"
+   }
+  },
+  {
+   "run": "Lower Sanctuary",
+   "from": 2,
+   "to": 1,
+   "source": "Powder Mountain 2026-27 trail map (https://powdermountain.cdn.prismic.io/powdermountain/0TpQ90zCdnCmSfcl_PM_2627_TrailMap_Digital.pdf, PDF made 2026-11-25, linked from powdermountain.com/trail-map): 'Lower Sanctuary' in blue with a blue square on a solid blue line (the upper part, 'Sanctuary', is a black diamond); the resort's conditions page (powdermountain.com/conditions, 'Updated 05:50 AM MST' 2026-12-20) lists Upper Sanctuary and Lower Sanctuary separately. OpenStreetMap way 771502679 (Sanctuary, tagged intermediate) is that lower part and is named Lower Sanctuary in the config",
+   "date": "2026-12-20",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #613), zoomed crop",
+   "second_read": {
+    "to": 1,
+    "by": "independent reader agent given only the map crop and the legend (blue text, blue square, solid blue line)",
+    "date": "2026-12-20"
+   }
+  },
+  {
+   "run": "Burntwood",
+   "from": 0,
+   "to": 1,
+   "way": 766578659,
+   "source": "Powder Mountain 2026-27 trail map (https://powdermountain.cdn.prismic.io/powdermountain/0TpQ90zCdnCmSfcl_PM_2627_TrailMap_Digital.pdf, PDF made 2026-11-25, linked from powdermountain.com/trail-map): the upper Burntwood (near White Pine, from the top of Hidden Lake Express to Amy's 3 Mile) is blue with a blue square; below Amy's 3 Mile it is green. Rated per way (way_ratings): only way 766578659, the upper part",
+   "date": "2026-12-20",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #613), zoomed crop",
+   "second_read": {
+    "to": 1,
+    "by": "independent reader agent given only the map crop and the legend",
+    "date": "2026-12-20"
+   }
+  },
+  {
+   "run": "Sunrise",
+   "from": 0,
+   "to": 1,
+   "way": 1385659525,
+   "source": "Powder Mountain 2026-27 trail map (https://powdermountain.cdn.prismic.io/powdermountain/0TpQ90zCdnCmSfcl_PM_2627_TrailMap_Digital.pdf, PDF made 2026-11-25, linked from powdermountain.com/trail-map): below Amy's 3 Mile, Sunrise is blue with a blue square down to the bottom of Hidden Lake Express ('Lower Sunrise' on the resort's status list); above it, from the Sunrise lift, green. Rated per way (way_ratings): only way 1385659525, the lower part",
+   "date": "2026-12-20",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #613), zoomed crop",
+   "second_read": {
+    "to": 1,
+    "by": "independent reader agent given only the map crop and the legend",
+    "date": "2026-12-20"
+   }
+  }
+ ],
+ "way_ratings": {
+  "766578659": 1,
+  "1385659525": 1
+ },
+ "way_ratings_note": "Two runs drawn in two colours on the Powder Mountain 2026-27 trail map (https://powdermountain.cdn.prismic.io/powdermountain/0TpQ90zCdnCmSfcl_PM_2627_TrailMap_Digital.pdf, PDF made 2026-11-25, linked from powdermountain.com/trail-map): Burntwood is blue (square) on its upper part and green below Amy's 3 Mile (way 766578659, the upper way, OpenStreetMap intermediate, rated 1); Sunrise is green from the Sunrise lift and blue (square) below Amy's 3 Mile down to the Hidden Lake Express base (way 1385659525, OpenStreetMap intermediate, rated 1). the resort's conditions page (powdermountain.com/conditions, 'Updated 05:50 AM MST' 2026-12-20) lists Upper and Lower Burntwood, Sunrise and Lower Sunrise separately. Read 2026-12-20.",
+ "notes_2026_27": "2026-12-20, from the 2026-27 map and the resort's list: the DMI lift (new) and its runs and the James Peak runs are now on the map and in OpenStreetMap (added with their map ratings). 30 Below and Slow-Mo were on the 2026 list but never drawn; neither is on the 2026-27 map or the resort's list, so they are taken off. Shug'r Bowl is now Shug's, and Lefty's Right is Lefty's Left on the resort's list (same run, same rating). On the resort's list but not named on the 2026-27 map, so not placed: Bootleg, Hooch and Moonshine Bowl (DMI), Short Fuse, Hidden Lake (a groomed run), Sidewinder Connector. The black 'Lightning Ridge' along the ridge east of the Lightning Ridge top is drawn in OpenStreetMap as the top of Lumber Yard (black), where Cache Bowl, Coup d'etat, Waterfall and Big Middle start; the blue 'Lightning Ridge' down to Sundown is the run of that name. Tiger (OpenStreetMap rope tow at the Sundown base) is kept: it is most likely the resort's Sun Tunnel, which has Sundown's hours. Horizon Run is kept (1, its 2026 rating): Cloud Kicker, Spring Creek and Colt 45, which the resort lists today (powdermountain.com/conditions, 2026-12-20, with 'Lefty's Canyon'), start from it, and it leads to the uptracks out of the canyon. The 2026-27 map draws the canyon without run names, so it is kept under its 2026 name and rating rather than hidden (2026-12-20)"
 }

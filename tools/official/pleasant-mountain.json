@@ -1,31 +1,125 @@
 {
- "source": "Pleasant Mountain trail map 2025",
- "fetched": "2026-12-14",
+ "source": "Pleasant Mountain trail map, 2025-26 season, on pleasantmountain.com/trail-map (read 2026-12-20)",
+ "fetched": "2026-12-20",
  "runs": {
-  "Beeline": 1,
-  "Easy Turns": 0,
-  "Evergreen": 0,
+  "Upper Appalachian": 2,
+  "Lower Appalachian": 1,
+  "Yee Haw": 1,
+  "Cody's Caper": 3,
+  "Dungeons": 3,
+  "Upper Kanc": 2,
+  "Peter's Plunge": 2,
+  "East Glades": 3,
+  "Upper Roosevelt": 1,
+  "Lower Roosevelt": 1,
+  "Jack Spratt": 1,
+  "The Horn": 1,
+  "Sunset Boulevard": 1,
+  "Moonshot": 1,
+  "Haggett's": 2,
+  "Lower Haggett's": 2,
+  "Parmalee's": 2,
+  "The Crossover": 1,
+  "Riley's Run": 1,
+  "The Vain": 1,
+  "Cooley's": 2,
+  "The Gut": 2,
+  "Poacher's Paradise": 2,
+  "Tycoon": 2,
+  "Wizard": 1,
+  "Lower Kancamagus": 1,
   "Exit 48": 1,
   "Fat and Happy": 1,
-  "Happiness Is": 0,
-  "Jack Spratt": 2,
-  "Lower Appalachian": 1,
-  "Lower Roosevelt": 1,
-  "Mohawk": 1,
-  "Parmalee's": 2,
-  "Peter's Plunge": 2,
-  "Pinnacle East": 1,
-  "Poacher's Paradise": 2,
-  "Rabbit Run": 0,
-  "Riley's Run": 1,
-  "SHERWOOD FOREST": 1,
+  "The Headwall": 2,
+  "The Main": 1,
+  "Beeline": 1,
+  "East Slope": 1,
+  "Pine Slope": 1,
   "Slide Chute": 1,
-  "The Crossover": 1,
-  "Tycoon": 2,
-  "Upper Appalachian": 2,
-  "Upper Roosevelt": 1,
+  "Sherwood Forest": 1,
   "West Slope": 0,
-  "Yee Haw": 1
+  "Happiness Is": 0,
+  "Evergreen": 0,
+  "Rabbit Run": 0,
+  "Easy Turns": 0,
+  "Li'l Pine": 0,
+  "Pinnacle East": 1,
+  "Mohawk": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "lifts": [
+  "Sunnyside Triple",
+  "Summit Express Quad",
+  "Pine Quad",
+  "Rabbit Run Triple",
+  "Li'l Pine Carpet",
+  "Snow Pine Carpet"
+ ],
+ "lifts_source": "Pleasant Mountain trail map, 2025-26 season, on pleasantmountain.com/trail-map (read 2026-12-20); the site's stats give 6 lifts",
+ "lifts_explained": {
+  "Snow Pine Carpet": "a short carpet at the base beside the Li'l Pine Carpet on the 2025-26 map; not in OpenStreetMap (checked 2026-12-20); add as extra_lifts when its position is known"
+ },
+ "confirm": {
+  "Terrain Park": "the map's terrain park between the Summit Express Quad and the Pine Quad (orange, no rating symbol)"
+ },
+ "hide": {
+  "Chicken": {
+   "reason": "a 131 m OpenStreetMap line off the summit that the resort's map does not show",
+   "sources": [
+    "Pleasant Mountain trail map, 2025-26 season, on pleasantmountain.com/trail-map (read 2026-12-20)"
+   ],
+   "kind": "not_on_map"
+  },
+  "T-Line": {
+   "reason": "OpenStreetMap's 551 m line along the Pine Quad; the resort's map draws no run there",
+   "sources": [
+    "Pleasant Mountain trail map, 2025-26 season, on pleasantmountain.com/trail-map (read 2026-12-20)"
+   ],
+   "kind": "not_on_map"
+  }
+ },
+ "changes": [
+  {
+   "run": "Jack Spratt",
+   "from": 2,
+   "to": 1,
+   "source": "Pleasant Mountain trail map, 2025-26 season, on pleasantmountain.com/trail-map (read 2026-12-20): blue square",
+   "date": "2026-12-20",
+   "method": "eye",
+   "first_read_by": "hand check session, zoomed crop",
+   "second_read": {
+    "by": "second reader given only the map crops and the legend",
+    "date": "2026-12-20",
+    "to": 1
+   }
+  },
+  {
+   "run": "The Gut",
+   "from": 3,
+   "to": 2,
+   "source": "Pleasant Mountain trail map, 2025-26 season, on pleasantmountain.com/trail-map (read 2026-12-20): one black diamond",
+   "date": "2026-12-20",
+   "method": "eye",
+   "first_read_by": "hand check session, zoomed crop",
+   "second_read": {
+    "by": "second reader given only the map crops and the legend",
+    "date": "2026-12-20",
+    "to": 2
+   }
+  },
+  {
+   "run": "East Slope",
+   "from": 2,
+   "to": 1,
+   "source": "Pleasant Mountain trail map, 2025-26 season, on pleasantmountain.com/trail-map (read 2026-12-20): blue square",
+   "date": "2026-12-20",
+   "method": "eye",
+   "first_read_by": "hand check session, zoomed crop",
+   "second_read": {
+    "by": "second reader given only the map crops and the legend",
+    "date": "2026-12-20",
+    "to": 1
+   }
+  }
+ ]
 }

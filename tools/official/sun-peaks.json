@@ -1,6 +1,6 @@
 {
- "source": "Sun Peaks 2026-27 alpine trail map (skimap.org map 45445, the resort's own map)",
- "fetched": "2026-12-14",
+ "source": "Sun Peaks 2026-27 alpine trail map (skimap.org map 45445, the resort's own map); checked 2026-12-20 against the resort's own copy (SPR-Alpine-Map-2026-27-Web.pdf, made 2026-10-15) and the lift and trail status page, which gives every run a typed rating (cat-1 easiest to cat-4 experts only): all 126 runs agree. PV X-Course added from that page (blue). The 16 glades are numbered on the map without a rating symbol and listed on the page without one; Gil's Area (black on the page) is the open hike-to area reached by Gil's Hike and Gil's Traverse and has no single line to draw.",
+ "fetched": "2026-12-20",
  "runs": {
   "5 Mile": 0,
   "5th Avenue": 2,
@@ -71,7 +71,6 @@
   "Last Chance": 1,
   "Lint Trap": 2,
   "Little Headwalls": 2,
-  "Lone Fir Center": 1,
   "Lone Fir West": 1,
   "Long Draw": 1,
   "Lunch Time": 1,
@@ -127,7 +126,9 @@
   "White Rabbit": 2,
   "Whyte's Ride": 1,
   "Wringer": 2,
-  "Ça M'a Fait Plaisir": 1
+  "Ça M'a Fait Plaisir": 1,
+  "Lone Fir Centre": 1,
+  "PV X-Course": 1
  },
  "blue_black": [],
  "not_runs": {
@@ -157,5 +158,66 @@
   "Upper Carpet",
   "Village Platter",
   "West Bowl Express"
- ]
+ ],
+ "confirm": {
+  "Bug Out Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; the resort gives none, so OpenStreetMap's rating (black for each) is kept",
+  "Bushwacker Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; the resort gives none, so OpenStreetMap's rating (black for each) is kept",
+  "Cahilty Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; the resort gives none, so OpenStreetMap's rating (black for each) is kept",
+  "Cariboo Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; the resort gives none, so OpenStreetMap's rating (black for each) is kept",
+  "Chillway Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; the resort gives none, so OpenStreetMap's rating (black for each) is kept",
+  "Coquihalla Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; the resort gives none, so OpenStreetMap's rating (black for each) is kept",
+  "Cruiser Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; the resort gives none, so OpenStreetMap's rating (black for each) is kept",
+  "Crystal Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; the resort gives none, so OpenStreetMap's rating (black for each) is kept",
+  "Grannie Greene's Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; the resort gives none, so OpenStreetMap's rating (black for each) is kept",
+  "Lonesome Fir Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; the resort gives none, so OpenStreetMap's rating (black for each) is kept",
+  "Three Bears Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; the resort gives none, so OpenStreetMap's rating (black for each) is kept",
+  "Bling Glades": "numbered glade area on the 2026-27 map and listed under glades on the lift and trail status page (2026-12-20), both without a rating; the resort gives none, so OpenStreetMap's rating (black for each) is kept; OpenStreetMap calls it Bluff Glades, matched by where the map puts glade 6"
+ },
+ "hide": {
+  "Back Door Glades": {
+   "reason": "named glade in OpenStreetMap (beside Back Door); not on the resort's 2026-27 map, whose 16 numbered glades do not include it, nor on its trail status page",
+   "sources": [
+    "Sun Peaks 2026-27 alpine trail map, sunpeaksresort.com SPR-Alpine-Map-2026-27-Web.pdf (made 2026-10-15), read 2026-12-20",
+    "Sun Peaks lift and trail status page, sunpeaksresort.com/ski-ride/weather-conditions-cams/lifts-trail-status (grooming report of 2026-12-19), read 2026-12-20"
+   ],
+   "kind": "not_on_map"
+  },
+  "Blazer Glades": {
+   "reason": "named glade in OpenStreetMap (beside Blazer); not on the resort's 2026-27 map, whose 16 numbered glades do not include it, nor on its trail status page",
+   "sources": [
+    "Sun Peaks 2026-27 alpine trail map, sunpeaksresort.com SPR-Alpine-Map-2026-27-Web.pdf (made 2026-10-15), read 2026-12-20",
+    "Sun Peaks lift and trail status page, sunpeaksresort.com/ski-ride/weather-conditions-cams/lifts-trail-status (grooming report of 2026-12-19), read 2026-12-20"
+   ],
+   "kind": "not_on_map"
+  },
+  "Challenger Glades": {
+   "reason": "named glade in OpenStreetMap (beside Challenger); not on the resort's 2026-27 map, whose 16 numbered glades do not include it, nor on its trail status page",
+   "sources": [
+    "Sun Peaks 2026-27 alpine trail map, sunpeaksresort.com SPR-Alpine-Map-2026-27-Web.pdf (made 2026-10-15), read 2026-12-20",
+    "Sun Peaks lift and trail status page, sunpeaksresort.com/ski-ride/weather-conditions-cams/lifts-trail-status (grooming report of 2026-12-19), read 2026-12-20"
+   ],
+   "kind": "not_on_map"
+  },
+  "Runaway Lane Glades": {
+   "reason": "named glade in OpenStreetMap (beside Runaway Lane); not on the resort's 2026-27 map, whose 16 numbered glades do not include it, nor on its trail status page",
+   "sources": [
+    "Sun Peaks 2026-27 alpine trail map, sunpeaksresort.com SPR-Alpine-Map-2026-27-Web.pdf (made 2026-10-15), read 2026-12-20",
+    "Sun Peaks lift and trail status page, sunpeaksresort.com/ski-ride/weather-conditions-cams/lifts-trail-status (grooming report of 2026-12-19), read 2026-12-20"
+   ],
+   "kind": "not_on_map"
+  },
+  "The Goat": {
+   "reason": "named glade in OpenStreetMap (double black, below Kookamungas in West Bowl); not on the resort's 2026-27 map, whose 16 numbered glades do not include it, nor on its trail status page",
+   "sources": [
+    "Sun Peaks 2026-27 alpine trail map, sunpeaksresort.com SPR-Alpine-Map-2026-27-Web.pdf (made 2026-10-15), read 2026-12-20",
+    "Sun Peaks lift and trail status page, sunpeaksresort.com/ski-ride/weather-conditions-cams/lifts-trail-status (grooming report of 2026-12-19), read 2026-12-20"
+   ],
+   "kind": "not_on_map"
+  }
+ },
+ "lifts_explained": {
+  "Learning Zone Carpet": "the carpet at the Learning Zone by the Sunburst Express base (2026-27 map); OpenStreetMap names it Magic carpet",
+  "Lower Carpet": "the lower of the two carpets laid end to end beside the Village Platter in the Base Camp area (2026-27 map); OpenStreetMap names it Village Carpet Lift",
+  "Upper Carpet": "the upper of those two carpets (2026-27 map); OpenStreetMap names it Tube Time Lift, though the resort's map and lift list show no tube lift there (the names are matched by position only)"
+ }
 }
