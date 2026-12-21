@@ -12,14 +12,15 @@
 //
 // Options: --out <folder> (default marketing-videos/, not in git), --guess <real>[:<other>] (other left out: a similar
 // mountain nearby is picked), --music <file> (default design/store/music.m4a; --no-music for silence), --stills (a few
-// pictures of each video instead of the video, to check a layout quickly).
+// pictures of each video instead of the video, to check a layout quickly), --safe (the zone words must stay in,
+// SAFE, drawn on the picture; words outside it are reported whether or not it is drawn).
 //
 // How it stays smooth and sharp: the page runs on a fake clock and every frame is drawn on purpose (camera set, clock
 // moved on 1/30 s, picture taken), so nothing depends on the machine's speed. The app's own speed-saving is switched off
 // for the recording: full quality step, full sharpness while the camera moves (the app softens moving pictures on
 // phones), and haze pushed back so the mountain is crisp. The weather is the app's own (/api/weather and /api/history of
 // the live site), fetched once when the video is made.
-/* global window, document */
+/* global window, document, getComputedStyle, NodeFilter */
 import { createRequire } from 'node:module';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { readFileSync, mkdirSync, writeFileSync, rmSync, existsSync } from 'node:fs';
@@ -32,10 +33,72 @@ const ORIGIN = process.env.SHOTS_ORIGIN || 'http://localhost:5311';
 const LIVE = process.env.SHOTS_LIVE || 'https://skiwithme.cjmcg10.workers.dev';   // the live app (on the cloud environment's allowed hosts)
 export const FPS = 30, W = 540, H = 960, SCALE = 2;                              // 1080 x 1920
 /** Seconds: the flyover, then the end card. A story reveal is shorter. */
+/**
+ * Where words may go (owner, 2026-12-20): TikTok's and Instagram's own buttons, name and caption cover the edges, so
+ * every word, card and badge stays inside x 140..940, y 210..1500 of the 1080 x 1920 video (the strictest of the
+ * platforms' guides; the same margin left and right so the layout stays centred). In CSS pixels (half).
+ */
+export const SAFE = { x0: 70, x1: 470, y0: 105, y1: 750 };
+
+/** In the page: the words, pictures and cards of the overlay (#mk; the cover's own words are left out) that are on
+ *  screen (`all`: whatever their opacity) and outside the zone, as [what, left, top, right, bottom]. */
+export function safeCheck([z, all]) {
+  const root = document.getElementById('mk'), out = [];
+  if (!root || root.classList.contains('cover')) return out;
+  const shown = (el) => {
+    let o = 1;
+    for (let e = el; e && e !== root.parentElement; e = e.parentElement) {
+      const cs = getComputedStyle(e);
+      if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+      o *= Number(cs.opacity);
+    }
+    return all || o > 0.9;
+  };
+  const test = (what, r, el) => {
+    if (r.width < 1 || r.height < 1 || !shown(el)) return;
+    if (r.left < z.x0 - 1 || r.right > z.x1 + 1 || r.top < z.y0 - 1 || r.bottom > z.y1 + 1) out.push([what.slice(0, 40), Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]);
+  };
+  const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let t = walk.nextNode(); t; t = walk.nextNode()) {
+    if (!t.textContent.trim() || t.parentElement.closest('.cov, svg')) continue;
+    const rg = document.createRange(); rg.selectNodeContents(t);
+    test(t.textContent.trim(), rg.getBoundingClientRect(), t.parentElement);
+  }
+  for (const el of root.querySelectorAll('img, svg, .card, .opt, .tile, .drow, .chip, .hook, .fcap, .callout, .story, .legend, .badges')) {
+    if (!el.closest('.cov') && !el.parentElement.closest('svg')) test(el.className?.baseVal ?? el.className ?? el.tagName, el.getBoundingClientRect(), el);
+  }
+  return out;
+}
+
+/** A title's font size: its CSS size, made smaller when its longest word (a title breaks only at spaces and hyphens)
+ *  would not fit the width (Bowlby One letters are about 0.72 em wide). */
+export const fitTitle = (name, px, width = SAFE.x1 - SAFE.x0) => {
+  const word = Math.max(...String(name).split(/\s+|(?<=-)/).map((w) => w.length));
+  return Math.min(px, Math.floor(width / (word * 0.72)));
+};
+const h1s = (name, px, width) => (fitTitle(name, px, width) < px ? ` style="font-size:${fitTitle(name, px, width)}px"` : '');
+
+/** The zone drawn on the picture (--safe), to check a new layout by eye. */
+export const SAFE_OUTLINE = `<div id="mk-safe" style="position:fixed;left:${SAFE.x0}px;top:${SAFE.y0}px;width:${SAFE.x1 - SAFE.x0}px;height:${SAFE.y1 - SAFE.y0}px;outline:2px dashed #ff3b30;z-index:100000;pointer-events:none"></div>`;
+
+/** Runs safeCheck now and then while a video is made; tells each word outside the zone once. */
+export function safeWatch(name) {
+  const seen = new Set();
+  return async (page, f) => {
+    for (const v of await page.evaluate(safeCheck, [SAFE, false])) {
+      const k = v[0];
+      if (!seen.has(k)) { seen.add(k); console.warn(`${name}: outside the safe zone at frame ${f}:`, JSON.stringify(v)); }
+    }
+    return seen.size;
+  };
+}
+
 export const LENGTHS = { weather: [14.4, 4], guess: [12, 4], reveal: [7, 4], flyover: [6.5, 4] };
-// the flyover's camera (owner, 2026-12-20): low across the mountain so its height shows, a little closer than the
-// framing distance; FLY_PITCH and FLY_NEAR override them to try other values
-const FLY_PITCH = Number(process.env.FLY_PITCH || 14), FLY_NEAR = Number(process.env.FLY_NEAR || 0.8);
+// the flyover's camera (owner, 2026-12-20): looking down at about 28°, a little further back than the framing distance,
+// sliding along the face round a point FLY_BACK view-distances behind it, turning FLY_SWEEP of the full turn each way;
+// the variables override them to try other values
+const FLY_PITCH = Number(process.env.FLY_PITCH || 28), FLY_NEAR = Number(process.env.FLY_NEAR || 1.3);
+const FLY_BACK = Number(process.env.FLY_BACK || 1), FLY_SWEEP = Number(process.env.FLY_SWEEP || 0.17);
 const FADE = 40;          // frames before the flyover's end: its words fade out (20 frames), then the end card comes in softly over 1 s, whole at the flyover's end
 
 import { loadForecast, bandOf } from '../../src/forecast/data.js';
@@ -276,14 +339,14 @@ export const CSS = `
   #mk * { box-sizing: border-box; }
   #mk .shade-t { position: absolute; left: 0; right: 0; top: 0; height: 330px; background: linear-gradient(#020e1fe6 0%, #020e1fb0 45%, #020e1f00 100%); }
   #mk .shade-b { position: absolute; left: 0; right: 0; bottom: 0; height: 520px; background: linear-gradient(#020e1f00 0%, #020e1f99 35%, #020e1fe0 75%, #020e1ff2 100%); }
-  #mk .head { position: absolute; left: 30px; right: 30px; top: 74px; text-align: center; }
+  #mk .head { position: absolute; left: 70px; right: 70px; top: 112px; text-align: center; }
   #mk .kick { display: inline-flex; align-items: center; gap: 10px; font-weight: 900; font-size: 14px; letter-spacing: 3.2px; text-transform: uppercase; color: #8ff5e1; }
   #mk .kick::before, #mk .kick::after { content: ''; width: 26px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #3ee6c400, #3ee6c4); }
   #mk .kick::after { transform: scaleX(-1); }
   #mk h1 { margin: 10px 0 0; font: 400 48px/1.02 "Bowlby One", sans-serif; letter-spacing: .2px; text-wrap: balance;
     text-shadow: 0 1px 0 #3ee6c4, 0 2px 0 #2fcdae, 0 3px 0 #189a80, 0 6px 16px #000a; }
   #mk .sub { margin-top: 10px; font-weight: 700; font-size: 17px; color: #d6e6f5; text-shadow: 0 2px 10px #000c; }
-  #mk .bot { position: absolute; left: 26px; right: 26px; bottom: 168px; }
+  #mk .bot { position: absolute; left: 26px; right: 26px; bottom: 210px; transform: scale(0.82); transform-origin: 50% 100%; }
   #mk .card { padding: 14px 14px 12px; border-radius: 26px;
     background: linear-gradient(160deg, #0d2e52e8, #061a33ee); border: 1px solid #ffffff22; box-shadow: 0 18px 50px #000a, inset 0 1px 0 #ffffff1a; }
   #mk .row { display: grid; gap: 10px; }
@@ -353,19 +416,19 @@ export const CSS = `
   #mk .sym i { font-style: normal; }
   #mk .endc { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0;
     background: radial-gradient(ellipse at 50% 36%, #0e3a66d0 0%, #06223fe0 45%, #010c1bf2 85%); }
-  #mk .endc .in { position: absolute; left: 0; right: 0; top: 128px; display: flex; flex-direction: column; align-items: center; }
+  #mk .endc .in { position: absolute; left: 70px; right: 70px; top: 128px; display: flex; flex-direction: column; align-items: center; }
   #mk .endc img.logo { width: 196px; height: 196px; border-radius: 22%; box-shadow: 0 0 0 2px #ffffff1c, 0 20px 60px #000b, 0 0 90px #2ee6c544; }
   #mk .endc h2 { margin: 26px 0 0; font: 400 58px/1 "Bowlby One", sans-serif; color: #f6fbff;
     text-shadow: 0 1px 0 #3ee6c4, 0 2px 0 #2fcdae, 0 3px 0 #23b497, 0 4px 0 #189a80, 0 5px 0 #0f7f69, 0 9px 18px #000a; }
   #mk .endc .slo { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-weight: 900; font-size: 15px; letter-spacing: 2.6px; text-transform: uppercase; color: #c8f6ee; }
   #mk .endc .slo::before, #mk .endc .slo::after { content: ''; width: 22px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #3ee6c400, #3ee6c4); }
   #mk .endc .slo::after { transform: scaleX(-1); }
-  #mk .endc .dlt { position: absolute; left: 0; right: 0; top: 503px; text-align: center; font: 400 31px/1 "Bowlby One", sans-serif; color: #fff; text-shadow: 0 3px 0 #0b3c5d, 0 6px 20px #000a; }
-  #mk .endc .dlb { position: absolute; left: 0; right: 0; top: 556px; display: flex; flex-direction: column; align-items: center; }
-  #mk .endc .badges { display: flex; gap: 22px; align-items: center; }
-  #mk .endc .badges svg.apple { height: 64px; width: auto; display: block; }
-  #mk .endc .gp { position: relative; overflow: hidden; height: 64px; width: ${(64 * 564) / 168}px; border-radius: 10px; }
-  #mk .endc .gp img { position: absolute; height: ${(64 * 250) / 168}px; left: ${(-64 * 41) / 168}px; top: ${(-64 * 41) / 168}px; }
+  #mk .endc .dlt { position: absolute; left: 70px; right: 70px; top: 503px; text-align: center; font: 400 31px/1 "Bowlby One", sans-serif; color: #fff; text-shadow: 0 3px 0 #0b3c5d, 0 6px 20px #000a; }
+  #mk .endc .dlb { position: absolute; left: 70px; right: 70px; top: 556px; display: flex; flex-direction: column; align-items: center; }
+  #mk .endc .badges { display: flex; gap: 18px; align-items: center; }
+  #mk .endc .badges svg.apple { height: 56px; width: auto; display: block; }
+  #mk .endc .gp { position: relative; overflow: hidden; height: 56px; width: ${(56 * 564) / 168}px; border-radius: 9px; }
+  #mk .endc .gp img { position: absolute; height: ${(56 * 250) / 168}px; left: ${(-56 * 41) / 168}px; top: ${(-56 * 41) / 168}px; }
   #mk .endc .bio { display: inline-flex; align-items: center; gap: 7px; margin-top: 22px; font-weight: 800; font-size: 15px; color: #c8f6ee; }
   #mk .endc .bio svg { width: 14px; height: 14px; }
   #mk .cov { display: none; position: absolute; inset: 0; }
@@ -384,7 +447,7 @@ export const CSS = `
   #mk .hl .ab { display: flex; justify-content: center; align-items: center; gap: 18px; }
   #mk .hl .ab b { width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center; font: 400 38px "Bowlby One", sans-serif; color: #04213b; background: #3ee6c4; letter-spacing: 0; }
   #mk .hl .ab i { font-style: normal; font-size: 26px; font-weight: 800; color: #cfe0f1; letter-spacing: 0; }
-  #mk .endc .fine { position: absolute; bottom: 30px; left: 30px; right: 30px; text-align: center; font-size: 10px; font-weight: 600; color: #ffffff80; }
+  #mk .endc .fine { position: absolute; top: 684px; left: 70px; right: 70px; text-align: center; font-size: 10px; font-weight: 600; color: #ffffff80; }
 `;
 
 /** The end card, the same after every video (owner, 2026-12-20): the logo, its name and slogan, then "Download free
@@ -456,7 +519,7 @@ function coverHtml(job) {
     kick = 'Can you tell from the terrain?'; title = 'Guess the mountain';
     card = '<div class="hl"><div class="v ab"><b>A</b><i>or</i><b>B</b></div><div class="s">Answer on our story tomorrow</div></div>';
   }
-  return `<div class="cov${job.kind === 'guess' ? ' g' : ''}"><div class="cshade"></div><div class="ctop"><div class="kick">${kick}</div><h1>${title}</h1>${sub ? `<div class="sub">${sub}</div>` : ''}</div>
+  return `<div class="cov${job.kind === 'guess' ? ' g' : ''}"><div class="cshade"></div><div class="ctop"><div class="kick">${kick}</div><h1${job.kind === 'guess' ? '' : h1s(title, 60, 484)}>${title}</h1>${sub ? `<div class="sub">${sub}</div>` : ''}</div>
     <div class="cbot"><div class="card">${card}</div></div></div>`;
 }
 
@@ -476,7 +539,7 @@ function overlayBody(job, assets) {
       <div class="ds">${d.snow != null ? `<b>${d.snow}</b><small>in</small>` : ''}</div>
       <div class="dc">${d.score ? `<span class="chip b${d.score.band}"><b>${d.score.n}</b><span>${d.score.word}</span></span>` : ''}</div></div>`;
     return `<div class="shade-t" data-in="0"></div>
-      <div class="head">${w.today ? '' : '<div class="kick" data-in="0">Tomorrow at</div>'}<h1 data-in="0">${escH(w.name)}</h1><div class="sub" data-in="3">${escH(w.short)}</div></div>
+      <div class="head">${w.today ? '' : '<div class="kick" data-in="0">Tomorrow at</div>'}<h1 data-in="0"${h1s(w.name, 48)}>${escH(w.name)}</h1><div class="sub" data-in="3">${escH(w.short)}</div></div>
       <div class="bot wx">
         <div class="card pane" id="wx1"><div class="ph">${w.today ? 'Today' : 'Tomorrow'}<span>${escH(w.sky)}</span></div>
           <div class="row r2">${temp('Summit', w.topFt, w.summit)}${temp('Base', w.baseFt, w.base)}</div>
@@ -502,7 +565,7 @@ function overlayBody(job, assets) {
     // the style of the best-performing post: a short close flight, the name on top, three numbers below
     const s = job.stats;
     return `<div class="shade-t" data-in="0"></div><div class="shade-b" data-in="3"></div>
-      <div class="head fly"><div class="kick" data-in="3">Every run. Every lift. In 3D.</div><h1 data-in="0">${escH(s.name)}</h1>
+      <div class="head fly"><div class="kick" data-in="3">Every run. Every lift. In 3D.</div><h1 data-in="0"${h1s(s.name, 56)}>${escH(s.name)}</h1>
         <div class="sub" data-in="3">${escH(s.region)}</div></div>
       <div class="bot"><div class="card" data-in="3"><div class="facts f3">
           <div class="tile"><div class="l">Runs</div><div class="v">${s.total}</div></div>
@@ -511,7 +574,7 @@ function overlayBody(job, assets) {
   }
   const a = job.answer;
   return `<div class="shade-t" data-in="-12"></div><div class="shade-b" data-in="-12"></div>
-    <div class="head ans"><div class="kick" data-in="4">The answer</div><h1 data-in="12">${escH(a.name)}</h1><div class="sub" data-in="20">${escH(a.region.replace(/, USA$/, ''))}</div></div>
+    <div class="head ans"><div class="kick" data-in="4">The answer</div><h1 data-in="12"${h1s(a.name, 60)}>${escH(a.name)}</h1><div class="sub" data-in="20">${escH(a.region.replace(/, USA$/, ''))}</div></div>
     <div class="bot" style="text-align:center"><div class="cta" data-in="30">Did you get it right?<br><em>Tell us in the comments.</em></div></div>${endCard(true, { link: true, assets })}`;
 }
 
@@ -519,7 +582,7 @@ const ease = (k) => (k <= 0 ? 0 : k >= 1 ? 1 : k * k * (3 - 2 * k));
 
 /** One video: open the mountain, hide the app's own screen, put the overlay on, and take every frame. `cover`: where to
  *  save the post's cover picture (see coverAt), or null. */
-async function recordJob(browser, job, dir, stills, cover = null) {
+async function recordJob(browser, job, dir, stills, cover = null, safe = false) {
   const r = job.resort;
   const [flyS, endS] = LENGTHS[job.kind], fly = Math.round(flyS * FPS), total = Math.round((flyS + endS) * FPS);
   // the time on the page's clock: late morning at the mountain (windows light up in the evening)
@@ -550,10 +613,11 @@ async function recordJob(browser, job, dir, stills, cover = null) {
     }, r.id, { timeout: 240000 });
     await page.waitForTimeout(4000);
     await page.addStyleTag({ content: CSS });
-    await page.evaluate(([html]) => { const d = document.createElement('div'); d.id = 'mk'; d.innerHTML = html; document.body.append(d); }, [overlay(job)]);
+    await page.evaluate(([html]) => { const d = document.createElement('div'); d.id = 'mk'; d.innerHTML = html; document.body.append(d); }, [overlay(job) + (safe ? SAFE_OUTLINE : '')]);
+    const watch = safeWatch(job.name);
     await page.evaluate(() => document.fonts.load('400 40px "Bowlby One"').then(() => document.fonts.ready));
     // the camera's path, worked out in the page from the mountain's runs and lifts (see camSetup)
-    console.log(job.name, 'camera', JSON.stringify(await page.evaluate(camSetup, { kind: job.kind, seed: job.seed, flyPitch: FLY_PITCH, flyNear: FLY_NEAR })));
+    console.log(job.name, 'camera', JSON.stringify(await page.evaluate(camSetup, { kind: job.kind, seed: job.seed, flyPitch: FLY_PITCH, flyNear: FLY_NEAR, flyBack: FLY_BACK, flySweep: FLY_SWEEP })));
     await page.evaluate(`window.__endAnim = ${endAnim.toString()}; window.__wxAnim = ${wxAnim.toString()}`);
     const now = await page.evaluate(() => Date.now());
     await page.clock.pauseAt(now + 1000);
@@ -577,6 +641,7 @@ async function recordJob(browser, job, dir, stills, cover = null) {
       }, [fly1 ? Math.min(1, f / (fly - 1)) : f / (total - 1), f, out, end, f - (fly - 8)]);
       await page.clock.runFor(1000 / FPS);
       if (f === coverF) await shootCover(page, cover);
+      if (f % 15 === 0 || pick?.includes(f)) await watch(page, f);
       if (pick && !pick.includes(f)) continue;
       await page.screenshot({ path: path.join(dir, `${String(f).padStart(4, '0')}.${stills ? 'png' : 'jpg'}`), type: stills ? 'png' : 'jpeg', ...(stills ? {} : { quality: 95 }) });
     }
@@ -608,7 +673,7 @@ export async function shootCover(page, file) {
  * in the picture between the title and the card) and its direction (the app's own opening view, which faces the
  * runs); window.__mkCam(k) then puts the camera at k (0 to 1) along a slow arc past the mountain face.
  */
-export function camSetup({ kind, seed, flyPitch = 14, flyNear = 0.8 }) {
+export function camSetup({ kind, seed, flyPitch = 28, flyNear = 1.3, flyBack = 1, flySweep = 0.17 }) {
   const m = window.__map, c = m.controls, cam = m.cam3;
   // full quality for the recording: the best step, full sharpness while moving, no haze over the mountain
   m.autoQuality = false; m.setQuality(0);
@@ -688,13 +753,21 @@ export function camSetup({ kind, seed, flyPitch = 14, flyNear = 0.8 }) {
     const w = Math.sign(ux * nz - uz * nx) || 1;                                             // which way a turn moves the camera along the mountain
     P = { cx, cz, ux, uz, nx, nz, a, e, mid: (q(ts, 0.1) + q(ts, 0.9)) / 2, azN: Math.atan2(nx, nz), turn: Math.sign(a - e) * w };
     dist = Math.max(0.5 * L, 1.1 * D) / 2 / Math.tan(hf) * (kind === 'flyover' ? flyNear : 1);
-    // the flyover looks across the mountain from low down; the weather video keeps its higher view for its panels
+    // the flyover looks down on the mountain at about 28° (owner, 2026-12-21); the weather video keeps its higher view
     const PITCH = kind === 'flyover' ? flyPitch : 40, DROP = kind === 'flyover' ? 2 : 4;
     P.hy = q(keep.map((v) => v.y), 0.5);
     P.at = (g) => { const sv = P.a + (P.e - P.a) * (0.15 + 0.7 * g); T.set(P.cx + P.ux * sv + P.nx * P.mid, P.hy, P.cz + P.uz * sv + P.nz * P.mid); };
+    // the flyover swings round a point behind the mountain (owner, 2026-12-20), so the camera slides along the face and
+    // turns only a little, instead of turning round the mountain's middle
+    if (kind === 'flyover') {
+      const s0 = (P.a + P.e) / 2, X = flyBack * dist;
+      const qx = P.cx + P.ux * s0 + P.nx * (P.mid - X), qz = P.cz + P.uz * s0 + P.nz * (P.mid - X);
+      P.at = (g) => { const az = P.azN + flySweep * (1 - 2 * g) * P.turn; T.set(qx + Math.sin(az) * X, P.hy, qz + Math.cos(az) * X); };
+    }
+    const SW = kind === 'flyover' ? flySweep : 0.5;
     P.go = (g) => {
       P.at(g);
-      const az = P.azN + 0.5 * (1 - 2 * g) * P.turn, pitch = ((PITCH - DROP * g) * Math.PI) / 180, r = dist * (1 - 0.05 * g);
+      const az = P.azN + SW * (1 - 2 * g) * P.turn, pitch = ((PITCH - DROP * g) * Math.PI) / 180, r = dist * (1 - 0.05 * g);
       cam.position.set(T.x + Math.sin(az) * Math.cos(pitch) * r, T.y + Math.sin(pitch) * r, T.z + Math.cos(az) * Math.cos(pitch) * r);
       cam.lookAt(T); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
       // the app keeps its orbit target on the ground (a fifth of the way each drawing): put it on the ground along the
@@ -707,7 +780,10 @@ export function camSetup({ kind, seed, flyPitch = 14, flyNear = 0.8 }) {
     // the runs at the middle of the band below the title
     cam.clearViewOffset(); cam.updateProjectionMatrix(); P.go(0.5);
     const pt = T.clone().project(cam);
-    cam.setViewOffset(m.w, m.h, 0, ((1 - pt.y) / 2 - (band[0] + band[1]) / 2 - 0.08) * m.h, m.w, m.h); cam.updateProjectionMatrix();
+    // the flyover centres where most of the runs are at mid-flight (their middle on screen), not the box of every point
+    const pj = keep.map((v) => v.clone().project(cam)).filter((p) => p.z < 1 && Math.abs(p.y) < 1);
+    const sx = kind === 'flyover' && pj.length ? (q(pj.map((p) => (p.x + 1) / 2), 0.5) - 0.5) * m.w : 0;
+    cam.setViewOffset(m.w, m.h, sx, ((1 - pt.y) / 2 - (band[0] + band[1]) / 2 - 0.08) * m.h, m.w, m.h); cam.updateProjectionMatrix();
   }
   cam.far = Math.max(cam.far, dist * 3.5);
   const fog = m.scene.fog; fog.near = dist * 1.05; fog.far = dist * 3.2;
@@ -763,7 +839,7 @@ export function encode(dir, frames, out, music, { fadeAt, db = 0 } = {}) {
 // ---------- the command
 
 export function parseArgs(argv) {
-  const o = { weather: [], guess: [], flyover: [], out: 'marketing-videos', music: existsSync('design/store/music.m4a') ? 'design/store/music.m4a' : null, stills: false };
+  const o = { weather: [], guess: [], flyover: [], out: 'marketing-videos', music: existsSync('design/store/music.m4a') ? 'design/store/music.m4a' : null, stills: false, safe: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     const v = () => {
@@ -777,6 +853,7 @@ export function parseArgs(argv) {
     else if (a === '--music') o.music = v();
     else if (a === '--no-music') o.music = null;
     else if (a === '--stills') o.stills = true;
+    else if (a === '--safe') o.safe = true;
     else if (a === '--tomorrow') o.tomorrow = true;
     else throw new Error(`unknown option ${a}`);
   }
@@ -859,7 +936,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
   const { chromium } = createRequire(import.meta.url)('playwright');
   const o = parseArgs(process.argv.slice(2));
   const jobs = plan(o);
-  if (!jobs.length) { console.log('usage: node tools/marketing/social.mjs --weather stowe,killington --flyover jay-peak --guess stowe:jay-peak [--out folder] [--music file | --no-music] [--stills]'); process.exit(1); }
+  if (!jobs.length) { console.log('usage: node tools/marketing/social.mjs --weather stowe,killington --flyover jay-peak --guess stowe:jay-peak [--out folder] [--music file | --no-music] [--stills] [--safe]'); process.exit(1); }
   const out = path.resolve(o.out), raw = path.join(out, '.frames');
   mkdirSync(out, { recursive: true });
   for (const j of jobs) if (j.kind === 'weather') {
@@ -884,7 +961,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
       const dir = path.join(raw, j.name);
       try {
         const cover = coverAt(j.kind, 1) < 0 || o.stills ? null : `${j.name}-cover.jpg`;
-        const frames = await recordJob(browser, j, dir, o.stills, cover && path.join(out, cover));
+        const frames = await recordJob(browser, j, dir, o.stills, cover && path.join(out, cover), o.safe);
         if (o.stills) { console.log('stills:', dir); continue; }
         const file = `${j.name}.mp4`;
         encode(dir, frames, path.join(out, file), o.music, j.kind === 'flyover' ? { fadeAt: frames / FPS - 1.4, db: -4 } : {});

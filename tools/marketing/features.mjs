@@ -4,14 +4,15 @@
 //
 //   node tools/maps_r2.mjs pull killington stowe sugarbush sunday-river
 //   npx vite --port 5311 --strictPort
-//   PW_CHROMIUM=/opt/pw-browsers/chromium node tools/marketing/features.mjs forecast [--out marketing-videos] [--music file] [--stills]
+//   PW_CHROMIUM=/opt/pw-browsers/chromium node tools/marketing/features.mjs forecast [--out marketing-videos] [--music file] [--stills] [--safe]
+//   --safe draws the safe zone (docs/MARKETING_VIDEOS.md) on the picture, for checking stills
 /* global window, document, getComputedStyle */
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
-import { CSS, endCard, endAnim, encode, captionCredits, FPS, W, H, SCALE } from './social.mjs';
+import { CSS, endCard, endAnim, encode, captionCredits, FPS, W, H, SCALE, SAFE_OUTLINE, safeWatch } from './social.mjs';
 import { crewInit } from './crew.mjs';
 import { Geo } from '../../src/geo.js';
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -205,26 +206,27 @@ const FEATURES = {
 
 // the sources' credits go in the post's text, not on screen (docs/MARKETING_VIDEOS.md)
 
-const opt = { out: 'marketing-videos', music: null, stills: false, which: [] };
+const opt = { out: 'marketing-videos', music: null, stills: false, safe: false, which: [] };
 for (let i = 2; i < process.argv.length; i++) {
   const a = process.argv[i], v = () => process.argv[++i];
   if (a === '--out') opt.out = v(); else if (a === '--music') opt.music = v(); else if (a === '--stills') opt.stills = true;
+  else if (a === '--safe') opt.safe = true;
   else if (FEATURES[a]) opt.which.push(a); else throw new Error(`unknown option ${a}`);
 }
-if (!opt.which.length) { console.log(`usage: node tools/marketing/features.mjs ${Object.keys(FEATURES).join('|')} [--out folder] [--music file] [--stills]`); process.exit(1); }
+if (!opt.which.length) { console.log(`usage: node tools/marketing/features.mjs ${Object.keys(FEATURES).join('|')} [--out folder] [--music file] [--stills] [--safe]`); process.exit(1); }
 
 // the app stays on screen: social.mjs's rules that hide it are left out
 const MYCSS = CSS.replace(/^\s*body > :not\(#app\).*$/m, '').replace(/^\s*#map \.map-overlay.*$/m, '') + `
   #mk.cover .fcap, #mk.cover .callout, #mk.cover .ring { visibility: hidden !important; }
   #mk.cover .hook { visibility: visible !important; opacity: 1 !important; transform: none !important; }
-  #mk .fcap { position: absolute; left: 22px; right: 22px; top: 78px; text-align: center; padding: 13px 16px 14px; border-radius: 22px;
+  #mk .fcap { position: absolute; left: 70px; right: 70px; top: 112px; text-align: center; padding: 13px 16px 14px; border-radius: 22px;
     background: linear-gradient(160deg, #0d2e52f2, #061a33f5); border: 1px solid #ffffff26; box-shadow: 0 14px 40px #000a; }
-  #mk .fcap.low { top: auto; bottom: 96px; }
+  #mk .fcap.low { top: auto; bottom: 210px; }
   #mk .fcap h1 { margin: 0; font: 400 31px/1.08 "Bowlby One", sans-serif; text-shadow: 0 3px 0 #0b3c5d; }
   #mk .fcap h1 b, #mk .hook b { color: #3ee6c4; font-weight: 400; }
   #mk .fcap p { margin: 6px 0 0; font-weight: 800; font-size: 15px; color: #d6e6f5; }
   #mk .fcap small { display: block; margin-top: 5px; font-weight: 700; font-size: 11.5px; color: #9fb6cc; }
-  #mk .hook { position: absolute; left: 26px; right: 26px; top: 270px; text-align: center; padding: 20px 14px 22px; border-radius: 26px;
+  #mk .hook { position: absolute; left: 70px; right: 70px; top: 270px; text-align: center; padding: 20px 14px 22px; border-radius: 26px;
     font: 400 35px/1.14 "Bowlby One", sans-serif; color: #fff; text-shadow: 0 3px 0 #0b3c5d;
     background: linear-gradient(160deg, #0d2e52f2, #061a33f5); border: 1px solid #ffffff26; box-shadow: 0 18px 50px #000b; }
   #mk .callout { position: absolute; left: 50%; top: 492px; transform: translateX(-50%); white-space: nowrap; padding: 10px 20px 11px;
@@ -288,7 +290,7 @@ async function record(browser, name, F) {
   await page.addStyleTag({ content: MYCSS });
   const html = `<div class="hook" id="hook" style="opacity:0">${F.hook}</div>
     ${F.caps.map((c, i) => `<div class="fcap${c.low ? ' low' : ''}" id="cap${i}" style="opacity:0"><h1>${c.h}</h1>${c.p ? `<p>${c.p}</p>` : ''}${c.small ? `<small>${c.small}</small>` : ''}</div>`).join('')}
-    <div class="callout" id="callout"></div><div class="ring" id="ring"></div>${endCard()}`;
+    <div class="callout" id="callout"></div><div class="ring" id="ring"></div>${endCard()}${opt.safe ? SAFE_OUTLINE : ''}`;
   await page.evaluate((h) => { const d = document.createElement('div'); d.id = 'mk'; d.innerHTML = h; document.body.append(d); }, html);
   await page.evaluate(`window.__endAnim = ${endAnim.toString()}`);
   await page.evaluate(() => document.fonts.load('400 40px "Bowlby One"').then(() => document.fonts.ready));
@@ -344,6 +346,7 @@ async function record(browser, name, F) {
   rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
   const pick = opt.stills ? [...new Set([fr(0.8), ...steps.map((s) => s.f + 20), ...caps.map((c) => c.from + 25), appF - SOFT - 2, appF - 12, total - 1])].sort((a, b) => a - b) : null;
   const now = await page.evaluate(() => Date.now());
+  const watch = safeWatch(`feature-${name}`);
   await page.clock.pauseAt(now + 1000);
   for (let f = 0; f < total; f++) {
     for (const s of steps.filter((x) => x.f === f)) {
@@ -412,6 +415,7 @@ async function record(browser, name, F) {
       await page.screenshot({ path: path.resolve(opt.out, `feature-${name}-cover.jpg`), type: 'jpeg', quality: 92 });
       await page.evaluate(() => document.getElementById('mk').classList.remove('cover'));
     }
+    if (f % 15 === 0 || (pick && pick.includes(f))) await watch(page, f);
     if (pick && !pick.includes(f)) continue;
     await page.screenshot({ path: path.join(dir, `${String(f).padStart(4, '0')}.${opt.stills ? 'png' : 'jpg'}`), type: opt.stills ? 'png' : 'jpeg', ...(opt.stills ? {} : { quality: 95 }) });
   }
