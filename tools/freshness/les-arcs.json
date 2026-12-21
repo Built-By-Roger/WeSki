@@ -3,20 +3,20 @@
  "name": "Les Arcs",
  "trail_map": {
   "season": null,
-  "year": 2026,
-  "source": "Paradiski piste map 2026 (la-plagne.com), Les Arcs and Peisey-Vallandry side, line colours read by hand; Natur' runs are drawn black",
+  "year": 2027,
+  "source": "Paradiski piste map 2026-2027 (la-plagne.com, PlanPistesParadiski2026.pdf, made 2026-10-19), Les Arcs and Peisey-Vallandry side, line colours read by hand; Natur' runs are drawn black; run list and colours checked against the resort's live run list on lesarcs.com",
   "url": null,
   "skimap_area": null,
   "skimap_map": null,
-  "read_on": "2026-11-18"
+  "read_on": "2026-12-20"
  },
  "feed": [],
  "ratings": {
-  "source": "Paradiski piste map 2026 (la-plagne.com), Les Arcs and Peisey-Vallandry side, line colours read by hand; Natur' runs are drawn black",
-  "fetched": "2026-11-18"
+  "source": "Paradiski piste map 2026-2027 (la-plagne.com, PlanPistesParadiski2026.pdf, made 2026-10-19), Les Arcs and Peisey-Vallandry side, line colours read by hand; Natur' runs are drawn black; run list and colours checked against the resort's live run list on lesarcs.com",
+  "fetched": "2026-12-20"
  },
  "osm": {
-  "built": "2026-11-23"
+  "built": "2026-12-21"
  },
  "terrain": {
   "source": "IGN France RGE ALTI 1 m elevation model (Licence Ouverte)"
@@ -26,8 +26,8 @@
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-20",
+  "note": "docs/MOUNTAIN_CHECKLIST.md row"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

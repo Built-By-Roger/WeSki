@@ -68,7 +68,14 @@
  "way_names": {
   "682634857": "Lys",
   "1084248521": "Lys",
-  "1084248522": "Lys"
+  "1084248522": "Lys",
+  "819545402": "Vallée de l'Arc 4",
+  "962299512": "Vallée de l'Arc 4",
+  "819545401": "Vallée de l'Arc 4",
+  "1080055028": "Vallée de l'Arc 3",
+  "1080055029": "Vallée de l'Arc 3",
+  "1148323811": "Vallée de l'Arc 3",
+  "1080055030": "Vallée de l'Arc 3"
  },
- "way_names_note": "2026-12-20, from the Paradiski map 2026-27 and the resort's live list: OpenStreetMap's Pré at Villaroger is the lower part of the blue loop the map labels Lys"
+ "way_names_note": "2026-12-20, from the Paradiski map 2026-27 and the resort's live list: OpenStreetMap's Pré at Villaroger is the lower part of the blue loop the map labels Lys. 2026-12-21, from the same map: OpenStreetMap numbers the Vallée de l'Arc parts one lower than the map does. The part from the Varet top to the Grand Col chair bottom is Vallée de l'Arc 4 on the map (OpenStreetMap: 3), and the part from the Grand Col chair bottom down to where Arandelières joins is Vallée de l'Arc 3 (OpenStreetMap: 2); all parts are blue on the map and the live list"
 }
