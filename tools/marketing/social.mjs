@@ -94,11 +94,10 @@ export function safeWatch(name) {
 }
 
 export const LENGTHS = { weather: [14.4, 4], guess: [12, 4], reveal: [7, 4], flyover: [6.5, 4] };
-// the flyover's camera (owner, 2026-12-20): looking down at about 28°, a little further back than the framing distance,
-// sliding along the face round a point FLY_BACK view-distances behind it, turning FLY_SWEEP of the full turn each way;
-// the variables override them to try other values
-const FLY_PITCH = Number(process.env.FLY_PITCH || 28), FLY_NEAR = Number(process.env.FLY_NEAR || 1.3);
-const FLY_BACK = Number(process.env.FLY_BACK || 1), FLY_SWEEP = Number(process.env.FLY_SWEEP || 0.17);
+// the flyover's camera (owner, 2026-12-21), as on the Killington flyover: facing the mountain's front (the way its lifts
+// go up) about FLY_PITCH degrees down, at FLY_NEAR times the distance that fills the picture with the runs, turning
+// FLY_SWEEP radians each way round them; the variables override them to try other values
+const FLY_PITCH = Number(process.env.FLY_PITCH || 24), FLY_NEAR = Number(process.env.FLY_NEAR || 1.02), FLY_SWEEP = Number(process.env.FLY_SWEEP || 0.42);
 const FADE = 40;          // frames before the flyover's end: its words fade out (20 frames), then the end card comes in softly over 1 s, whole at the flyover's end
 
 import { loadForecast, bandOf } from '../../src/forecast/data.js';
@@ -616,7 +615,7 @@ async function recordJob(browser, job, dir, stills, cover = null, safe = false) 
     const watch = safeWatch(job.name);
     await page.evaluate(() => document.fonts.load('400 40px "Bowlby One"').then(() => document.fonts.ready));
     // the camera's path, worked out in the page from the mountain's runs and lifts (see camSetup)
-    console.log(job.name, 'camera', JSON.stringify(await page.evaluate(camSetup, { kind: job.kind, seed: job.seed, flyPitch: FLY_PITCH, flyNear: FLY_NEAR, flyBack: FLY_BACK, flySweep: FLY_SWEEP })));
+    console.log(job.name, 'camera', JSON.stringify(await page.evaluate(camSetup, { kind: job.kind, seed: job.seed, flyPitch: FLY_PITCH, flyNear: FLY_NEAR, flySweep: FLY_SWEEP })));
     await page.evaluate(`window.__endAnim = ${endAnim.toString()}; window.__wxAnim = ${wxAnim.toString()}`);
     const now = await page.evaluate(() => Date.now());
     await page.clock.pauseAt(now + 1000);
@@ -672,7 +671,7 @@ export async function shootCover(page, file) {
  * in the picture between the title and the card) and its direction (the app's own opening view, which faces the
  * runs); window.__mkCam(k) then puts the camera at k (0 to 1) along a slow arc past the mountain face.
  */
-export function camSetup({ kind, seed, flyPitch = 28, flyNear = 1.3, flyBack = 1, flySweep = 0.17 }) {
+export function camSetup({ kind, seed, flyPitch = 24, flyNear = 1.02, flySweep = 0.42 }) {
   const m = window.__map, c = m.controls, cam = m.cam3;
   // full quality for the recording: the best step, full sharpness while moving, no haze over the mountain
   m.autoQuality = false; m.setQuality(0);
@@ -751,22 +750,13 @@ export function camSetup({ kind, seed, flyPitch = 28, flyNear = 1.3, flyBack = 1
     const hf = Math.atan(Math.tan((cam.fov * Math.PI) / 360) * cam.aspect);
     const w = Math.sign(ux * nz - uz * nx) || 1;                                             // which way a turn moves the camera along the mountain
     P = { cx, cz, ux, uz, nx, nz, a, e, mid: (q(ts, 0.1) + q(ts, 0.9)) / 2, azN: Math.atan2(nx, nz), turn: Math.sign(a - e) * w };
-    dist = Math.max(0.5 * L, 1.1 * D) / 2 / Math.tan(hf) * (kind === 'flyover' ? flyNear : 1);
-    // the flyover looks down on the mountain at about 28° (owner, 2026-12-21); the weather video keeps its higher view
-    const PITCH = kind === 'flyover' ? flyPitch : 40, DROP = kind === 'flyover' ? 2 : 4;
+    dist = Math.max(0.5 * L, 1.1 * D) / 2 / Math.tan(hf);
+    const PITCH = 40, DROP = 4;
     P.hy = q(keep.map((v) => v.y), 0.5);
     P.at = (g) => { const sv = P.a + (P.e - P.a) * (0.15 + 0.7 * g); T.set(P.cx + P.ux * sv + P.nx * P.mid, P.hy, P.cz + P.uz * sv + P.nz * P.mid); };
-    // the flyover swings round a point behind the mountain (owner, 2026-12-20), so the camera slides along the face and
-    // turns only a little, instead of turning round the mountain's middle
-    if (kind === 'flyover') {
-      const s0 = (P.a + P.e) / 2, X = flyBack * dist;
-      const qx = P.cx + P.ux * s0 + P.nx * (P.mid - X), qz = P.cz + P.uz * s0 + P.nz * (P.mid - X);
-      P.at = (g) => { const az = P.azN + flySweep * (1 - 2 * g) * P.turn; T.set(qx + Math.sin(az) * X, P.hy, qz + Math.cos(az) * X); };
-    }
-    const SW = kind === 'flyover' ? flySweep : 0.5;
     P.go = (g) => {
       P.at(g);
-      const az = P.azN + SW * (1 - 2 * g) * P.turn, pitch = ((PITCH - DROP * g) * Math.PI) / 180, r = dist * (1 - 0.05 * g);
+      const az = P.azN + 0.5 * (1 - 2 * g) * P.turn, pitch = ((PITCH - DROP * g) * Math.PI) / 180, r = dist * (1 - 0.05 * g);
       cam.position.set(T.x + Math.sin(az) * Math.cos(pitch) * r, T.y + Math.sin(pitch) * r, T.z + Math.cos(az) * Math.cos(pitch) * r);
       cam.lookAt(T); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
       // the app keeps its orbit target on the ground (a fifth of the way each drawing): put it on the ground along the
@@ -779,13 +769,57 @@ export function camSetup({ kind, seed, flyPitch = 28, flyNear = 1.3, flyBack = 1
     // the runs at the middle of the band below the title
     cam.clearViewOffset(); cam.updateProjectionMatrix(); P.go(0.5);
     const pt = T.clone().project(cam);
-    // the flyover centres where most of the runs are at mid-flight (their middle on screen), not the box of every point
-    const pj = keep.map((v) => v.clone().project(cam)).filter((p) => p.z < 1 && Math.abs(p.y) < 1);
-    const sx = kind === 'flyover' && pj.length ? (q(pj.map((p) => (p.x + 1) / 2), 0.5) - 0.5) * m.w : 0;
-    cam.setViewOffset(m.w, m.h, sx, ((1 - pt.y) / 2 - (band[0] + band[1]) / 2 - 0.08) * m.h, m.w, m.h); cam.updateProjectionMatrix();
+    cam.setViewOffset(m.w, m.h, 0, ((1 - pt.y) / 2 - (band[0] + band[1]) / 2 - 0.08) * m.h, m.w, m.h); cam.updateProjectionMatrix();
+  }
+  // the flyover (owner, 2026-12-21), made as the Killington flyover was (tools/store/promo/fly.mjs, shot "orbit"): it
+  // faces the mountain's front, the way its lifts go up, from the distance at which the runs fill the space between the
+  // title and the card, and turns flySweep each way round them at an even height
+  if (kind === 'flyover') {
+    const Y = T.clone().set(0, 1, 0);
+    let fx = 0, fz = 0;
+    for (const l of m.resort.lifts) {
+      if (l.hide || l.pts.length < 4) continue;
+      const a = m.world(l.pts[0], l.pts[1], 0), b = m.world(l.pts[l.pts.length - 2], l.pts[l.pts.length - 1], 0);
+      const s = m.groundY(b.x, b.z) >= m.groundY(a.x, a.z) ? 1 : -1;            // bottom to top, weighted by length
+      fx += s * (b.x - a.x); fz += s * (b.z - a.z);
+    }
+    const u = Y.clone().set(fx, 0, fz);
+    if (u.lengthSq() < 1) u.set(-d0.x, 0, -d0.z);                              // no lifts: the app's own view
+    u.normalize();
+    const pitch0 = (flyPitch * Math.PI) / 180, region = [-0.95, -0.3, 0.95, 0.5];   // between the title and the card (NDC)
+    cam.clearViewOffset(); cam.updateProjectionMatrix();
+    const centre = keep.reduce((acc, v) => acc.add(v), Y.clone().set(0, 0, 0)).multiplyScalar(1 / keep.length);
+    const tgt = centre.clone(), right = u.clone().cross(Y).normalize();
+    let d = 4000;
+    for (let it = 0; it < 60; it++) {
+      cam.position.copy(tgt).addScaledVector(u, -d * Math.cos(pitch0)).addScaledVector(Y, d * Math.sin(pitch0));
+      cam.lookAt(tgt); cam.updateMatrixWorld();
+      const xs = [], ys = [];
+      for (const v of keep) { const p = v.clone().project(cam); if (p.z < 1) { xs.push(p.x); ys.push(p.y); } }
+      const bx0 = q(xs, 0.01), bx1 = q(xs, 0.99), by0 = q(ys, 0.01), by1 = q(ys, 0.99);
+      const sc = xs.length < keep.length * 0.98 ? 1.5 : Math.max((bx1 - bx0) / (region[2] - region[0]), (by1 - by0) / (region[3] - region[1]));
+      const hh = d * Math.tan((cam.fov * Math.PI) / 360), hw = hh * cam.aspect;
+      const camUp = Y.clone().applyQuaternion(cam.quaternion), camRight = right.clone().set(1, 0, 0).applyQuaternion(cam.quaternion);
+      tgt.addScaledVector(camRight, ((bx0 + bx1 - region[0] - region[2]) / 2) * hw * 0.8).addScaledVector(camUp, ((by0 + by1 - region[1] - region[3]) / 2) * hh * 0.8);
+      d = Math.min(40000, Math.max(500, d * Math.pow(sc, 0.6)));
+    }
+    dist = d * flyNear;
+    P = {
+      go: (g) => {
+        const view = u.clone().applyAxisAngle(Y, flySweep * (2 * g - 1) * dir);
+        cam.position.copy(tgt).addScaledVector(view, -dist * Math.cos(pitch0)).addScaledVector(Y, dist * Math.sin(pitch0));
+        const lo = m.groundY(cam.position.x, cam.position.z) + 150;
+        if (Number.isFinite(lo) && cam.position.y < lo) cam.position.y = lo;
+        cam.lookAt(tgt); cam.updateMatrixWorld();
+        const away = cam.position.distanceTo(tgt);
+        m.scene.fog.near = Math.max(7000, away * 1.5); m.scene.fog.far = Math.max(24000, away * 4.5);
+        cam.far = Math.max(60000, away * 6); cam.updateProjectionMatrix();
+        c.target.copy(tgt);
+      },
+    };
   }
   cam.far = Math.max(cam.far, dist * 3.5);
-  const fog = m.scene.fog; fog.near = dist * 1.05; fog.far = dist * 3.2;
+  const fog = m.scene.fog; if (kind !== 'flyover') { fog.near = dist * 1.05; fog.far = dist * 3.2; }
   window.__mkCam = (k) => {
     const g = glide(k);
     if (P) P.go(g);
