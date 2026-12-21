@@ -86,7 +86,7 @@ export async function providerSignIn(provider, mode = 'in') {
   const got = await native.signIn(provider, n.nonce, config().ways?.ids || {}, mode);
   if (!got || got.cancelled) return { cancelled: true };
   if (got.error) return { reason: got.error };
-  const r = got.handoff ? await post('/api/auth/handoff', { auth: got.handoff })
+  const r = got.handoff ? await post('/api/auth/handoff', { auth: got.handoff, n: n.nonce })
     : await post('/api/auth/token', { provider, idToken: got.idToken, code: got.code || undefined, mode });
   if (r.ok) await refreshMe();
   return r;

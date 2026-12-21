@@ -352,10 +352,36 @@ describe('sign-in routes', () => {
     expect(back.status).toBe(303);
     const auth = new URL(back.headers.get('location')).searchParams.get('auth');
     expect(auth).toMatch(/^[0-9a-f]{64}$/);
-    const done = await call(a, '/api/auth/handoff', post({ auth }));
+    expect(back.headers.get('set-cookie')).toBeNull(); // the flow cookie stays until the code is used
+    const done = await call(a, '/api/auth/handoff', post({ auth }, { cookie: `sw_oauth=${bind}` }));
     expect((await done.json()).ok).toBe(true);
+    expect(done.headers.get('set-cookie')).toContain('sw_oauth=;');
     expect((await a.me(cookieOf(done))).ways.map((w) => w.way)).toEqual(['email', 'apple']); // the verified address can also get codes
-    expect((await call(a, '/api/auth/handoff', post({ auth }))).status).toBe(410);
+    expect((await call(a, '/api/auth/handoff', post({ auth }, { cookie: `sw_oauth=${bind}` }))).status).toBe(410);
+  });
+
+  it('a handoff code sent to someone else in a link signs nobody in and adds nothing to their account', async () => {
+    const a = store();
+    keysOnly();
+    const victim = await a.openSession('victim@example.com', 'ua');
+    const victimCookie = `sw_session=${victim.session}`;
+    // the website flow: started in the attacker's browser, redeemed in the victim's
+    const start = await call(a, '/api/auth/web/apple?mode=add');
+    const to = new URL(start.headers.get('location'));
+    const bind = /sw_oauth=([0-9a-f]{32})/.exec(start.headers.get('set-cookie'))[1];
+    const idToken = await jwt(appleClaims({ nonce: to.searchParams.get('nonce'), exp: Date.now() / 1000 + 600, iat: Date.now() / 1000 }));
+    const back = await call(a, '/api/auth/apple/return', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', origin: 'https://appleid.apple.com', cookie: `sw_oauth=${bind}` },
+      body: new URLSearchParams({ state: to.searchParams.get('state'), id_token: idToken }).toString() });
+    const auth = new URL(back.headers.get('location')).searchParams.get('auth');
+    expect((await call(a, '/api/auth/handoff', post({ auth }, { cookie: victimCookie }))).status).toBe(403);
+    // the Android flow: the code alone, without the nonce the app asked for
+    const n = await a.newNonce('x');
+    const s2 = new URL((await call(a, `/api/auth/web/apple?app=1&mode=add&n=${n}`)).headers.get('location')).searchParams.get('state');
+    const t2 = await jwt(appleClaims({ nonce: n, exp: Date.now() / 1000 + 600, iat: Date.now() / 1000 }));
+    const b2 = await call(a, '/api/auth/apple/return', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ state: s2, id_token: t2 }).toString() });
+    const auth2 = new URL(b2.headers.get('location')).searchParams.get('auth');
+    expect((await call(a, '/api/auth/handoff', post({ auth: auth2 }, { cookie: victimCookie }))).status).toBe(403);
+    expect((await a.me(victim.session)).ways.map((w) => w.way)).toEqual(['email']);
   });
 
   it("Android's Apple sign-in comes back to the app's own address with the handoff code", async () => {
@@ -368,6 +394,9 @@ describe('sign-in routes', () => {
     const idToken = await jwt(appleClaims({ nonce: n, exp: Date.now() / 1000 + 600, iat: Date.now() / 1000 }));
     const back = await call(a, '/api/auth/apple/return', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ state, id_token: idToken }).toString() });
     expect(back.headers.get('location')).toMatch(/^skiwithme:\/\/signin\?auth=[0-9a-f]{64}$/);
+    const auth = new URL(back.headers.get('location')).searchParams.get('auth');
+    const done = await call(a, '/api/auth/handoff', post({ auth, n }));
+    expect((await done.json()).ok).toBe(true);
   });
 
   it('remove and add ways, never the last; every visit renews the sign-in cookie', async () => {

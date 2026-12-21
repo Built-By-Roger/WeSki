@@ -229,7 +229,8 @@ async function providerRoutes(request, env, url, ctx, path, method) {
     try { form = await request.formData(); } catch { form = new FormData(); }
     const st = /^(w|app)\.(in|add)\.([0-9a-f]{32})$/.exec(String(form.get('state') || ''));
     const app = st?.[1] === 'app';
-    const go = (q) => new Response(null, { status: 303, headers: { location: app ? `${APP_RETURN}?${q}` : `${url.origin}/?${q}`, 'cache-control': 'no-store', 'referrer-policy': 'no-referrer', ...(app ? {} : { 'set-cookie': flowCookie('', 0) }) } });
+    // the website's flow cookie stays until the handoff code is used (/api/auth/handoff checks it there and clears it)
+    const go = (q, keep) => new Response(null, { status: 303, headers: { location: app ? `${APP_RETURN}?${q}` : `${url.origin}/?${q}`, 'cache-control': 'no-store', 'referrer-policy': 'no-referrer', ...(app || keep ? {} : { 'set-cookie': flowCookie('', 0) }) } });
     if (!st) return smallPage('<h1>This sign-in has expired</h1><p>Open SkiWithMe and try again.</p><p><a href="/">Open SkiWithMe</a></p>', 400);
     if (form.get('error')) return go('signin=cancelled');
     // the website flow must come back to the browser that started it (no one else's sign-in can be slipped in)
@@ -239,14 +240,24 @@ async function providerRoutes(request, env, url, ctx, path, method) {
     if (!(await accounts(env).useNonce(v.nonce))) return go('signin=expired');
     const code = back === 'apple' && form.get('code');
     const refresh = code ? await appleExchange(env, String(code), v.aud, `${url.origin}/api/auth/apple/return`) : null;
-    const handoff = await accounts(env).putHandoff({ provider: back, sub: v.sub, email: v.email, relay: v.relay, refresh, client: refresh ? v.aud : null, mode: st[2] });
-    return go(`auth=${handoff}`);
+    // a handoff code works only for whoever started the sign-in: the same browser (its flow cookie) or the same app (the
+    // nonce it asked for), so a code sent to someone else in a link cannot sign them in or add a way to their account
+    const bound = app ? { nonceHash: await sha256(v.nonce) } : { bind: st[3] };
+    const handoff = await accounts(env).putHandoff({ provider: back, sub: v.sub, email: v.email, relay: v.relay, refresh, client: refresh ? v.aud : null, mode: st[2], ...bound });
+    return go(`auth=${handoff}`, true);
   }
   if (path === '/api/auth/handoff' && method === 'POST') {
     const b = await readJson(request, 2000);
     const data = await accounts(env).takeHandoff(b?.auth);
     if (!data || !PROVIDERS[data.provider]) return json({ error: 'This sign-in has expired. Try again.' }, 410);
-    return finishProvider(request, env, url, ctx, data);
+    const own = data.bind ? safeEqual(flowFromCookie(request.headers.get('cookie')) || '', data.bind)
+      : data.nonceHash ? /^[0-9a-f]{32}$/.test(String(b?.n || '')) && safeEqual(await sha256(String(b.n)), data.nonceHash) : false;
+    if (!own) return json({ error: 'This sign-in has expired. Try again.' }, 403);
+    const res = await finishProvider(request, env, url, ctx, data);
+    if (!data.bind) return res;
+    const out = new Response(res.body, res);
+    out.headers.append('set-cookie', flowCookie('', 0));
+    return out;
   }
   // the phone apps' native sign-in: the ID token itself (and Apple's one-time code, to keep a token that can be revoked)
   if (path === '/api/auth/token' && method === 'POST') {
