@@ -146,6 +146,7 @@ document for that subject, and dated notes in the log. Where a note and the code
 | How the 3D map looks (trees, buildings, lifts), and its speed | `docs/VISUALS_PLAN.md`, `docs/PERFORMANCE_PLAN.md` |
 | The pass, sign-in, accounts, checkout, terms screen | `docs/PAID_TIER.md`, `docs/PAYMENTS_SETUP.md` |
 | What is stored about skiers, privacy labels | `docs/PRIVACY_DATA.md`, `docs/DATA_PROTECTION_ASSESSMENT.md` |
+| Apple Watch, iPhone pairing, signing and TestFlight setup | `docs/WATCH_PLAN.md` |
 | A child under 13 in a parent's group (family groups), its store forms | `docs/FAMILY_SHARING_PLAN.md`, `docs/FAMILY_STORE_STEPS.md` |
 | App Store and Google Play | `docs/STORE_RELEASE.md`, `docs/APP_STORE_COMPLIANCE.md`, `docs/APP_STORE_EULA.txt` |
 | Social videos for TikTok and Instagram (weather flyovers, guess the mountain) | `docs/MARKETING_VIDEOS.md` |

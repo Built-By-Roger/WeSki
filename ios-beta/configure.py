@@ -103,6 +103,13 @@ register_plugin(app / "capacitor.config.json")
 # still builds and the year-of-birth question decides alone.
 (app / "App.entitlements").write_bytes(plistlib.dumps({"com.apple.developer.declared-age-range": True}))
 
+# The Apple Watch app (#312, docs/WATCH_PLAN.md) is added only when asked (SKIWITHME_WATCH=1): the "Apple Watch build"
+# check on pull requests, and the TestFlight build once the repository variable WATCH_IN_TESTFLIGHT is "true"
+# (it needs the watch's bundle ids, app group and provisioning profiles first). Left out, the iPhone app is unchanged.
+if os.environ.get("SKIWITHME_WATCH") == "1":
+    from watch.add_watch import add_watch
+    add_watch()
+
 # Backups (#323, owner 2026-12-15): iCloud backup and a move to a new iPhone keep the app's data (saved ski days, rider
 # look, settings) but not the sign-in, as on Android (configure_android.py). The sign-in is a cookie: the app's server
 # calls go through CapacitorHttp (URLSession), whose cookies Capacitor keeps in HTTPCookieStorage and copies into the

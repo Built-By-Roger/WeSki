@@ -888,6 +888,11 @@ export default {
   1838: "Berglijst kleiner maken",
   1839: "Een deel van de verwachting voor deze dag ontbreekt.",
   1840: "Je kunt in deze groep geen meldingen meer versturen. Schrijf naar hello@builtbyroger.app.",
+  // Apple Watch (#312)
+  2630: "Nog geen locatie",
+  2631: "Niet op de berg",
+  2632: "Bijhouden gestart vanaf je horloge.",
+  2633: "Bijhouden gestopt vanaf je horloge.",
   1841: "Ambulance",
   1842: "Politie",
   1843: "Brandweer",

@@ -4,6 +4,7 @@ import { AgeSignals } from '@capawesome/capacitor-age-signals';
 import { AppReview } from '@capawesome/capacitor-app-review';
 import { AGE_GATES, ageFromRange } from '../src/agesignal.js';
 import { Locator } from '../src/location.js';
+import { WatchBridge } from '../src/watchlink.js';
 import { gpsStep } from '../src/battery.js';
 
 const background = registerPlugin('BackgroundGeolocation');
@@ -283,6 +284,11 @@ window.SkiWithMeAge = {
     return ageFromRange(result);
   },
 };
+
+// ---- Apple Watch (#312, docs/WATCH_PLAN.md). The plugin is in the iPhone app only when it was built with the watch app
+// (ios-beta/watch/add_watch.py); without it every call fails quietly and nothing is ever sent. src/main.js finds this
+// as window.SkiWithMeWatch, sends the watch a small snapshot every few seconds and obeys its buttons.
+if (!ANDROID) window.SkiWithMeWatch = new WatchBridge(registerPlugin('SkiWithMeWatch'));
 
 // Store rating (#537): Apple's StoreKit review request or Google Play's In-App Review, never a screen of our own. When
 // to ask is decided in src/rateprompt.js; the store then decides whether its pop-up actually shows (Apple at most 3 times

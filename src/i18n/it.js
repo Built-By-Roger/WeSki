@@ -888,6 +888,11 @@ export default {
   1838: "Riduci l’elenco delle montagne",
   1839: "Manca una parte delle previsioni di questo giorno.",
   1840: "Non puoi inviare altre segnalazioni in questo gruppo. Scrivi a hello@builtbyroger.app.",
+  // Apple Watch (#312)
+  2630: "Ancora nessuna posizione",
+  2631: "Lontano dalla montagna",
+  2632: "Tracciamento avviato dall'orologio.",
+  2633: "Tracciamento terminato dall'orologio.",
   1841: "Ambulanza",
   1842: "Polizia",
   1843: "Vigili del fuoco",

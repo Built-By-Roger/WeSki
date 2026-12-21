@@ -888,6 +888,11 @@ export default {
   1838: "Bergliste verkleinern",
   1839: "Ein Teil der Vorhersage für diesen Tag fehlt.",
   1840: "Du kannst in dieser Gruppe keine weiteren Meldungen senden. Schreib an hello@builtbyroger.app.",
+  // Apple Watch (#312)
+  2630: "Noch kein Standort",
+  2631: "Nicht am Berg",
+  2632: "Aufzeichnung über deine Uhr gestartet.",
+  2633: "Aufzeichnung über deine Uhr beendet.",
   1841: "Rettungsdienst",
   1842: "Polizei",
   1843: "Feuerwehr",

@@ -1395,6 +1395,11 @@ export default {
   1838: "Make the mountain list smaller",
   1839: "Part of this day's forecast is missing.",
   1840: "You cannot send more reports in this group. Write to hello@builtbyroger.app instead.",
+  // Apple Watch (#312)
+  2630: "No location yet",
+  2631: "Away from the mountain",
+  2632: "Tracking started from your watch.",
+  2633: "Tracking ended from your watch.",
   1841: "Ambulance",
   1842: "Police",
   1843: "Fire",
