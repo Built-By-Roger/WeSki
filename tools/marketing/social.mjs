@@ -752,7 +752,7 @@ export function camSetup({ kind, seed, flyPitch = 28, flyNear = 1.3, flyBack = 1
     const w = Math.sign(ux * nz - uz * nx) || 1;                                             // which way a turn moves the camera along the mountain
     P = { cx, cz, ux, uz, nx, nz, a, e, mid: (q(ts, 0.1) + q(ts, 0.9)) / 2, azN: Math.atan2(nx, nz), turn: Math.sign(a - e) * w };
     dist = Math.max(0.5 * L, 1.1 * D) / 2 / Math.tan(hf) * (kind === 'flyover' ? flyNear : 1);
-    // the flyover looks across the mountain from low down; the weather video keeps its higher view for its panels
+    // the flyover looks down on the mountain at about 28° (owner, 2026-12-21); the weather video keeps its higher view
     const PITCH = kind === 'flyover' ? flyPitch : 40, DROP = kind === 'flyover' ? 2 : 4;
     P.hy = q(keep.map((v) => v.y), 0.5);
     P.at = (g) => { const sv = P.a + (P.e - P.a) * (0.15 + 0.7 * g); T.set(P.cx + P.ux * sv + P.nx * P.mid, P.hy, P.cz + P.uz * sv + P.nz * P.mid); };
