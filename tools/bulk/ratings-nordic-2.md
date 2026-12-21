@@ -52,3 +52,13 @@ Held, Central-2: 18 mountains whose runs on our map are all unnamed (areal-premy
 
 Checked (not yet pushed live; the controller uploads): jasna-low-tatras (47892, 2026, numbered table with colour dots; 40 rated, Zjazdárska drawn red and black so confirmed, OpenStreetMap kept; 16 unnamed pieces hidden), garmisch-classic (50691, 2026, numbers only: names matched to numbers by position; Standard-Tonihütten made a route, Olympia, Horn harder), grasgehren (38520 resort PDF; Uisar Piste harder), bachledova-dolina (47999, legend table; no change), liepkalnis-lipowka (29664; no change; number 4 unrated), slavske-zahar-berkut (17955; two-level legend; 1C, 3A read easier, kept; D unrated).
 Held: ofterschwang-gunzesried and hornerbahn-bolsterlang (Hörnerdörfer panorama has no names; matched by position only), tegelbergbahn (lift-labelled runs, inference only), janske-lazne-cerna-hora (only 4 of 35 runs readable, 799 px), skiareal-klinovec (painted panorama, no colours), paseky-nad-jizerou, skiarena-karlov, bublava, figura-praded, bournak, skiareal-kuncice, geikopf (numbers only, no name table), tanvaldsky-spicak (photo of a sign), malenovice (colours are not levels), milzkalns (letters only), malino-brdo (summer map), nagyvillam-sipalya-visegrad (no match), zinkenlifte-durrnberg-hallein (skimap has only Dachstein West panoramas). No skimap area found: siarena-vibe-park, ifen, engstingen, bike-spicak, sachty, skiareal-horni-domky-lysa-hora, skiarena-fackovske-sedlo, sonnenbuhl.
+
+## Ramundberget, 2026-12-19
+
+The [resort's piste map](https://www.ramundberget.se/sv/information/pistkarta) names the runs and gives
+separate symbols for groomed and ungroomed pistes. The local rebuild raises one section each of Pucklarna
+(21, blue to red), Kejsaren (38, red to black) and Solliftsbacken (22, green to blue). It keeps the two
+ratings on Helags and the harder rating on Pelikanen, where a single mapped line covers both colours.
+No section gets easier. All 36 named runs and ten lifts stay visible.
+
+The picker stays unchecked pending preview and live publication. Rebuild the index after the map goes live.
