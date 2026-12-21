@@ -959,22 +959,27 @@ const tagOf = (name) => name.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').r
 export function caption(job) {
   return `${captionText(job)}\n\n${captionCredits(job.kind === 'guess' ? job.options : [job.resort], job.kind === 'weather' ? job.card.sources : null)}`;
 }
+// every caption also names the app's main uses (owner, 2026-12-21): live tracking of you and your friends in 3D, ski
+// stats, groups, directions and weather, with what is free and what needs the pass as in docs/PAID_TIER.md
 function captionText(job) {
   if (job.kind === 'weather') {
     const w = job.card, when = w.today ? 'Today' : 'Tomorrow';
     const facts = [w.summit.hiF !== '—' && `${w.summit.hiF}°F up top`, w.past.in !== '—' && `${w.past.in}" of new snow in the last 3 days`,
       w.next.in !== '—' && `${w.next.in}" more on the way`].filter(Boolean);
     return `${when} at ${w.name}${facts.length ? `: ${facts.join(', ')}` : ''}. Who's heading up? Tag the friend you're skiing with 👇\n`
-      + `The map, the weather and ${w.today ? "today's" : "tomorrow's"} ski score are free in SkiWithMe; the whole week's forecast comes with a SkiWithMe Pass. Link in bio.\n`
+      + `Plan your day with the mountain weather and ${w.today ? "today's" : "tomorrow's"} ski score, then track your runs, your ski stats and your friends live on the 3D map, all in SkiWithMe. `
+      + 'The map, tracking, stats and weather are free; the full week\'s forecast, directions and creating a group come with a SkiWithMe Pass. Link in bio.\n'
       + `#skiing #snowboarding #skiforecast #${tagOf(w.name)} #powderday`;
   }
   if (job.kind === 'flyover') {
     const s = job.stats;
     return `${s.name} from the air: ${s.total} runs, ${s.lifts} lifts and ${s.vert} ft of vertical, every run coloured by its rating. What's your favourite run here? 👇\n`
-      + `Explore every mountain in 3D, free in SkiWithMe. Link in bio.\n#skiing #snowboarding #${tagOf(s.name)} #skitok #${tagOf(s.region)}skiing`;
+      + 'Explore every run in 3D, then ski it with SkiWithMe: track yourself, your friends and your ski stats live on the map, with the mountain weather and directions to any run. '
+      + `The map, tracking and stats are free; directions and creating a group come with a SkiWithMe Pass. Link in bio.\n#skiing #snowboarding #${tagOf(s.name)} #skitok #${tagOf(s.region)}skiing`;
   }
   if (job.kind === 'guess') {
     return `Guess the mountain 🏔️ Is it ${job.options[0].name} or ${job.options[1].name}? Drop your answer in the comments, the reveal is on our story tomorrow.\n`
+      + 'Every mountain in 3D, plus live tracking of you, your crew and your ski stats, free in SkiWithMe. Link in bio.\n'
       + `#skiing #guessthemountain #skitok #snowboarding`;
   }
   return `Story (the reveal of yesterday's guess): the answer is ${job.resort.name}. Add a link sticker to the app.`;

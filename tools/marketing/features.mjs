@@ -90,7 +90,7 @@ const FEATURES = {
   friend: {
     id: 'killington', length: 10.0, hookTo: 1.5, db: -4,
     hook: 'Get me to<br><b>my friend</b>',
-    caption: 'Where did they go? 📍 Tap a friend on the 3D map and SkiWithMe shows every lift and run between you and them. Directions to a friend are free for everyone in the group while the group\'s creator has a SkiWithMe Pass. Who would you go find first? 👇 Link in bio.\n#skiing #snowboarding #skitok #killington #skitrip',
+    caption: 'Where did they go? 📍 Tap a friend on the 3D map and SkiWithMe shows every lift and run between you and them. Directions to a friend are free for everyone in the group while the group\'s creator has a SkiWithMe Pass. Who would you go find first? 👇 Plus live tracking, your ski stats and the mountain weather, all in one app. Link in bio.\n#skiing #snowboarding #skitok #killington #skitrip',
     cover: 8.0,
     crew: { code: 'K7M2QP', me: [990, 1860], friends: [
       { ...JAKE, legs: [{ lift: 'K-1 Express Gondola' }], at: 200 },
@@ -111,7 +111,7 @@ const FEATURES = {
   meet: {
     id: 'killington', length: 16.2, hookTo: 1.5,
     hook: 'Meet up<br><b>here</b>',
-    caption: 'Meet up here 📍 Drop a meeting point on the 3D map and your whole group sees it. Meeting points are free; directions to them are free for everyone in the group while the group\'s creator has a SkiWithMe Pass. Where does your crew always meet up? 👇 Link in bio.\n#skiing #snowboarding #skitok #killington #skitrip',
+    caption: 'Meet up here 📍 Drop a meeting point on the 3D map and your whole group sees it. Meeting points are free; directions to them are free for everyone in the group while the group\'s creator has a SkiWithMe Pass. Where does your crew always meet up? 👇 Plus live tracking of your crew, your ski stats and the mountain weather, all in one app. Link in bio.\n#skiing #snowboarding #skitok #killington #skitrip',
     cover: 7.5,
     crew: { code: 'K7M2QP', me: [990, 1860], friends: [
       { ...JAKE, legs: [{ run: 'Superstar', until: MEET }], speed: 10, at: 81 },
@@ -133,7 +133,7 @@ const FEATURES = {
   crew: {
     id: 'killington', length: 13.6, hookTo: 1.5,
     hook: 'Lost your<br><b>crew?</b>',
-    caption: 'Lost your crew? 👀 In a SkiWithMe group everyone shows up live on the 3D map: who\'s on a lift, who\'s skiing, and which run they\'re on. Joining a friend\'s group is free; creating one comes with a SkiWithMe Pass. Tag the friend who always disappears 👇 Link in bio.\n#skiing #snowboarding #skitok #killington #skitrip',
+    caption: 'Lost your crew? 👀 In a SkiWithMe group everyone shows up live on the 3D map: who\'s on a lift, who\'s skiing, and which run they\'re on. Joining a friend\'s group is free; creating one comes with a SkiWithMe Pass. Tag the friend who always disappears 👇 Plus your own ski stats and the mountain weather, all in one app. Link in bio.\n#skiing #snowboarding #skitok #killington #skitrip',
     cover: 11.0,
     // me: where the viewer's own phone is (local metres); share: their sharing is on
     crew: { code: 'K7M2QP', me: [990, 1860], friends: [
@@ -155,7 +155,7 @@ const FEATURES = {
   forecast: {
     id: 'killington', list: ['killington', 'stowe', 'sugarbush', 'sunday-river'], length: 9.5,
     hook: 'Where should we<br>ski <b>this weekend?</b>',
-    caption: 'Where should we ski this weekend? 🤔 SkiWithMe scores every mountain for every day, so the best pick comes first. Today\'s and tomorrow\'s score are free; the full 7-day forecast for every mountain comes with a SkiWithMe Pass. Where are you skiing this weekend? 👇 Link in bio.\n#skiing #snowboarding #skiforecast #vermont #newengland',
+    caption: 'Where should we ski this weekend? 🤔 SkiWithMe scores every mountain for every day, so the best pick comes first. Today\'s and tomorrow\'s score are free; the full 7-day forecast for every mountain comes with a SkiWithMe Pass. Where are you skiing this weekend? 👇 Plus live tracking of you and your friends on the 3D map and your ski stats, all in one app. Link in bio.\n#skiing #snowboarding #skiforecast #vermont #newengland',
     cover: 6.2,
     weather: true,
     caps: [{ from: 2.2, to: 6.6, h: 'Every mountain, <b>scored</b>', p: 'Sort by any day: the top pick comes first', small: 'Full 7-day forecast with a SkiWithMe Pass' }],
@@ -170,7 +170,7 @@ const FEATURES = {
   offline: {
     id: 'killington', list: ['killington', 'stowe'], length: 12.4,
     hook: 'No signal<br><b>on the mountain?</b>',
-    caption: 'No signal on the mountain? 📵 The mountain you open stays on your phone that day: the 3D map, which run you\'re on and the emergency numbers keep working without signal. Downloading whole mountains ahead of time and the forecast come with a SkiWithMe Pass. Where do you always lose signal? 👇 Link in bio.\n#skiing #snowboarding #skitok #killington',
+    caption: 'No signal on the mountain? 📵 The mountain you open stays on your phone that day: the 3D map, which run you\'re on and the emergency numbers keep working without signal. Downloading whole mountains ahead of time and the forecast come with a SkiWithMe Pass. Where do you always lose signal? 👇 Plus live tracking of you and your friends, your ski stats and the mountain weather, all in one app. Link in bio.\n#skiing #snowboarding #skitok #killington',
     cover: 9.5,
     zoom: { run: 'Superstar', frac: 0.3, from: 5.6, to: 7.4, dist: 2900, pitch: 46, turn: 14, drift: 4, shift: 0.1 },
     callout: true,
@@ -190,7 +190,7 @@ const FEATURES = {
   runs: {
     id: 'killington', length: 11.5,
     hook: 'Which run<br><b>am I on?</b>',
-    caption: 'Which run am I on? 🗺️ Tap any run on the 3D map and SkiWithMe shows its name and difficulty, from the resort\'s own trail map. Free in the app. What\'s the run you always mix up? 👇 Link in bio.\n#skiing #snowboarding #killington #skitok',
+    caption: 'Which run am I on? 🗺️ Tap any run on the 3D map and SkiWithMe shows its name and difficulty, from the resort\'s own trail map. Free in the app. What\'s the run you always mix up? 👇 Plus live tracking of you and your friends, your ski stats and the mountain weather, all in one app. Link in bio.\n#skiing #snowboarding #killington #skitok',
     cover: 7.5,
     // the camera comes down close over Superstar's area, then drifts slowly
     zoom: { run: 'Superstar', frac: 0.3, from: 1.4, to: 4.0, dist: 2900, pitch: 46, turn: 14, drift: 5, shift: 0.1 },

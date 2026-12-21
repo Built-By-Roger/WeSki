@@ -144,6 +144,24 @@ describe('CLI parsing, planning, overlays, captions, and loudnorm', () => {
     expect(caption(job)).toContain('Stowe or Jay Peak');
   });
 
+  it('sells the main uses in every caption, with the pass split of docs/PAID_TIER.md', () => {
+    const card = weatherCard(STOWE, makeWx(), makeHist('2026-12-19T08:00', 24, 0.5));
+    const stats = { name: 'Stowe', region: 'Vermont', total: 116, lifts: 12, vert: '2,360' };
+    const all = [
+      caption({ kind: 'weather', resort: STOWE, card }),
+      caption({ kind: 'flyover', resort: STOWE, stats }),
+      caption({ kind: 'guess', resort: JAY, options: [STOWE, JAY] }),
+    ];
+    for (const c of all) {
+      expect(c).toMatch(/track/i);
+      expect(c).toMatch(/ski stats/);
+      expect(c).toMatch(/friends|crew/);
+    }
+    expect(all[0]).toMatch(/forecast, directions and creating a group come with a SkiWithMe Pass/);
+    expect(all[1]).toMatch(/directions and creating a group come with a SkiWithMe Pass/);
+    for (const c of all) expect(c).not.toMatch(/(forecast|directions)[^.;]* (are|is) free/i);
+  });
+
   it('ends captions with the licence credits only', () => {
     const us = weatherCard(STOWE, { ...makeWx(), fillSource: null }, makeHist('2026-12-19T08:00', 24, 0.5));
     expect(caption({ kind: 'weather', resort: STOWE, card: us }).split('\n\n').at(-1)).toBe('Map data © OpenStreetMap contributors');
