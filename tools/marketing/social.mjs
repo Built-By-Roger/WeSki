@@ -35,10 +35,10 @@ export const FPS = 30, W = 540, H = 960, SCALE = 2;                             
 /** Seconds: the flyover, then the end card. A story reveal is shorter. */
 /**
  * Where words may go (owner, 2026-12-20): TikTok's and Instagram's own buttons, name and caption cover the edges, so
- * every word, card and badge stays inside x 140..940, y 210..1500 of the 1080 x 1920 video (the strictest of the
- * platforms' guides; the same margin left and right so the layout stays centred). In CSS pixels (half).
+ * every word, card and badge stays inside x 200..880, y 260..1500 of the 1080 x 1920 video (measured on the owner's iPhone,
+ * 2026-12-21; the same margin left and right so the layout stays centred). In CSS pixels (half).
  */
-export const SAFE = { x0: 70, x1: 470, y0: 105, y1: 750 };
+export const SAFE = { x0: 100, x1: 440, y0: 130, y1: 750 };
 
 /** In the page: the words, pictures and cards of the overlay (#mk; the cover's own words are left out) that are on
  *  screen (`all`: whatever their opacity) and outside the zone, as [what, left, top, right, bottom]. */
@@ -54,7 +54,15 @@ export function safeCheck([z, all]) {
     }
     return all || o > 0.9;
   };
-  const test = (what, r, el) => {
+  const test = (what, box, el) => {
+    // what shows of it: a frame that crops (like the Google Play badge's) cuts its box down
+    const r = { left: box.left, top: box.top, right: box.right, bottom: box.bottom };
+    for (let e = el.parentElement; e && e !== root.parentElement; e = e.parentElement) {
+      if (getComputedStyle(e).overflow !== 'hidden') continue;
+      const c = e.getBoundingClientRect();
+      r.left = Math.max(r.left, c.left); r.top = Math.max(r.top, c.top); r.right = Math.min(r.right, c.right); r.bottom = Math.min(r.bottom, c.bottom);
+    }
+    r.width = r.right - r.left; r.height = r.bottom - r.top;
     if (r.width < 1 || r.height < 1 || !shown(el)) return;
     if (r.left < z.x0 - 1 || r.right > z.x1 + 1 || r.top < z.y0 - 1 || r.bottom > z.y1 + 1) out.push([what.slice(0, 40), Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]);
   };
@@ -71,12 +79,22 @@ export function safeCheck([z, all]) {
 }
 
 /** A title's font size: its CSS size, made smaller when its longest word (a title breaks only at spaces and hyphens)
- *  would not fit the width (Bowlby One letters are about 0.72 em wide). */
+ *  would not fit the width (Bowlby One letters are about 0.72 em wide); fitTitles then fits it exactly in the page. */
 export const fitTitle = (name, px, width = SAFE.x1 - SAFE.x0) => {
   const word = Math.max(...String(name).split(/\s+|(?<=-)/).map((w) => w.length));
   return Math.min(px, Math.floor(width / (word * 0.72)));
 };
 const h1s = (name, px, width) => (fitTitle(name, px, width) < px ? ` style="font-size:${fitTitle(name, px, width)}px"` : '');
+
+/** In the page, once the fonts are in: each title of the overlay (not the cover's) a pixel smaller at a time until no
+ *  word spills out of its box, as letters differ in width (an M is twice an i). */
+export function fitTitles() {
+  for (const h of document.querySelectorAll('#mk h1')) {
+    if (h.closest('.cov')) continue;
+    let px = parseFloat(getComputedStyle(h).fontSize);
+    while (h.scrollWidth > h.clientWidth + 0.5 && px > 16) { px -= 1; h.style.fontSize = `${px}px`; }
+  }
+}
 
 /** The zone drawn on the picture (--safe), to check a new layout by eye. */
 export const SAFE_OUTLINE = `<div id="mk-safe" style="position:fixed;left:${SAFE.x0}px;top:${SAFE.y0}px;width:${SAFE.x1 - SAFE.x0}px;height:${SAFE.y1 - SAFE.y0}px;outline:2px dashed #ff3b30;z-index:100000;pointer-events:none"></div>`;
@@ -337,14 +355,14 @@ export const CSS = `
   #mk * { box-sizing: border-box; }
   #mk .shade-t { position: absolute; left: 0; right: 0; top: 0; height: 330px; background: linear-gradient(#020e1fe6 0%, #020e1fb0 45%, #020e1f00 100%); }
   #mk .shade-b { position: absolute; left: 0; right: 0; bottom: 0; height: 520px; background: linear-gradient(#020e1f00 0%, #020e1f99 35%, #020e1fe0 75%, #020e1ff2 100%); }
-  #mk .head { position: absolute; left: 70px; right: 70px; top: 112px; text-align: center; }
-  #mk .kick { display: inline-flex; align-items: center; gap: 10px; font-weight: 900; font-size: 14px; letter-spacing: 3.2px; text-transform: uppercase; color: #8ff5e1; }
-  #mk .kick::before, #mk .kick::after { content: ''; width: 26px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #3ee6c400, #3ee6c4); }
+  #mk .head { position: absolute; left: 100px; right: 100px; top: 137px; text-align: center; }
+  #mk .kick { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; font-weight: 900; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #8ff5e1; }
+  #mk .kick::before, #mk .kick::after { content: ''; width: 16px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #3ee6c400, #3ee6c4); }
   #mk .kick::after { transform: scaleX(-1); }
   #mk h1 { margin: 10px 0 0; font: 400 48px/1.02 "Bowlby One", sans-serif; letter-spacing: .2px; text-wrap: balance;
     text-shadow: 0 1px 0 #3ee6c4, 0 2px 0 #2fcdae, 0 3px 0 #189a80, 0 6px 16px #000a; }
   #mk .sub { margin-top: 10px; font-weight: 700; font-size: 17px; color: #d6e6f5; text-shadow: 0 2px 10px #000c; }
-  #mk .bot { position: absolute; left: 26px; right: 26px; bottom: 210px; transform: scale(0.82); transform-origin: 50% 100%; }
+  #mk .bot { position: absolute; left: 40px; right: 40px; bottom: 210px; transform: scale(0.735); transform-origin: 50% 100%; }
   #mk .card { padding: 14px 14px 12px; border-radius: 26px;
     background: linear-gradient(160deg, #0d2e52e8, #061a33ee); border: 1px solid #ffffff22; box-shadow: 0 18px 50px #000a, inset 0 1px 0 #ffffff1a; }
   #mk .row { display: grid; gap: 10px; }
@@ -414,19 +432,19 @@ export const CSS = `
   #mk .sym i { font-style: normal; }
   #mk .endc { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0;
     background: radial-gradient(ellipse at 50% 36%, #0e3a66d0 0%, #06223fe0 45%, #010c1bf2 85%); }
-  #mk .endc .in { position: absolute; left: 70px; right: 70px; top: 128px; display: flex; flex-direction: column; align-items: center; }
+  #mk .endc .in { position: absolute; left: 100px; right: 100px; top: 140px; display: flex; flex-direction: column; align-items: center; }
   #mk .endc img.logo { width: 196px; height: 196px; border-radius: 22%; box-shadow: 0 0 0 2px #ffffff1c, 0 20px 60px #000b, 0 0 90px #2ee6c544; }
-  #mk .endc h2 { margin: 26px 0 0; font: 400 58px/1 "Bowlby One", sans-serif; color: #f6fbff;
+  #mk .endc h2 { margin: 26px 0 0; font: 400 52px/1 "Bowlby One", sans-serif; color: #f6fbff;
     text-shadow: 0 1px 0 #3ee6c4, 0 2px 0 #2fcdae, 0 3px 0 #23b497, 0 4px 0 #189a80, 0 5px 0 #0f7f69, 0 9px 18px #000a; }
-  #mk .endc .slo { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-weight: 900; font-size: 15px; letter-spacing: 2.6px; text-transform: uppercase; color: #c8f6ee; }
-  #mk .endc .slo::before, #mk .endc .slo::after { content: ''; width: 22px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #3ee6c400, #3ee6c4); }
+  #mk .endc .slo { display: flex; align-items: center; gap: 8px; white-space: nowrap; margin-top: 16px; font-weight: 900; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: #c8f6ee; }
+  #mk .endc .slo::before, #mk .endc .slo::after { content: ''; width: 16px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #3ee6c400, #3ee6c4); }
   #mk .endc .slo::after { transform: scaleX(-1); }
-  #mk .endc .dlt { position: absolute; left: 70px; right: 70px; top: 503px; text-align: center; font: 400 31px/1 "Bowlby One", sans-serif; color: #fff; text-shadow: 0 3px 0 #0b3c5d, 0 6px 20px #000a; }
-  #mk .endc .dlb { position: absolute; left: 70px; right: 70px; top: 556px; display: flex; flex-direction: column; align-items: center; }
-  #mk .endc .badges { display: flex; gap: 18px; align-items: center; }
-  #mk .endc .badges svg.apple { height: 56px; width: auto; display: block; }
-  #mk .endc .gp { position: relative; overflow: hidden; height: 56px; width: ${(56 * 564) / 168}px; border-radius: 9px; }
-  #mk .endc .gp img { position: absolute; height: ${(56 * 250) / 168}px; left: ${(-56 * 41) / 168}px; top: ${(-56 * 41) / 168}px; }
+  #mk .endc .dlt { position: absolute; left: 100px; right: 100px; top: 513px; text-align: center; font: 400 31px/1 "Bowlby One", sans-serif; color: #fff; text-shadow: 0 3px 0 #0b3c5d, 0 6px 20px #000a; }
+  #mk .endc .dlb { position: absolute; left: 100px; right: 100px; top: 566px; display: flex; flex-direction: column; align-items: center; }
+  #mk .endc .badges { display: flex; gap: 14px; align-items: center; }
+  #mk .endc .badges svg.apple { height: 50px; width: auto; display: block; }
+  #mk .endc .gp { position: relative; overflow: hidden; height: 50px; width: ${(50 * 564) / 168}px; border-radius: 8px; }
+  #mk .endc .gp img { position: absolute; height: ${(50 * 250) / 168}px; left: ${(-50 * 41) / 168}px; top: ${(-50 * 41) / 168}px; }
   #mk .endc .bio { display: inline-flex; align-items: center; gap: 7px; margin-top: 22px; font-weight: 800; font-size: 15px; color: #c8f6ee; }
   #mk .endc .bio svg { width: 14px; height: 14px; }
   #mk .cov { display: none; position: absolute; inset: 0; }
@@ -445,7 +463,7 @@ export const CSS = `
   #mk .hl .ab { display: flex; justify-content: center; align-items: center; gap: 18px; }
   #mk .hl .ab b { width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center; font: 400 38px "Bowlby One", sans-serif; color: #04213b; background: #3ee6c4; letter-spacing: 0; }
   #mk .hl .ab i { font-style: normal; font-size: 26px; font-weight: 800; color: #cfe0f1; letter-spacing: 0; }
-  #mk .endc .fine { position: absolute; top: 684px; left: 70px; right: 70px; text-align: center; font-size: 10px; font-weight: 600; color: #ffffff80; }
+  #mk .endc .fine { position: absolute; top: 694px; left: 100px; right: 100px; text-align: center; font-size: 10px; font-weight: 600; color: #ffffff80; }
 `;
 
 /** The end card, the same after every video (owner, 2026-12-20): the logo, its name and slogan, then "Download free
@@ -614,6 +632,7 @@ async function recordJob(browser, job, dir, stills, cover = null, safe = false) 
     await page.evaluate(([html]) => { const d = document.createElement('div'); d.id = 'mk'; d.innerHTML = html; document.body.append(d); }, [overlay(job) + (safe ? SAFE_OUTLINE : '')]);
     const watch = safeWatch(job.name);
     await page.evaluate(() => document.fonts.load('400 40px "Bowlby One"').then(() => document.fonts.ready));
+    await page.evaluate(fitTitles);
     // the camera's path, worked out in the page from the mountain's runs and lifts (see camSetup)
     console.log(job.name, 'camera', JSON.stringify(await page.evaluate(camSetup, { kind: job.kind, seed: job.seed, flyPitch: FLY_PITCH, flyNear: FLY_NEAR, flySweep: FLY_SWEEP })));
     await page.evaluate(`window.__endAnim = ${endAnim.toString()}; window.__wxAnim = ${wxAnim.toString()}`);

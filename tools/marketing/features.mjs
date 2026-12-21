@@ -219,14 +219,14 @@ if (!opt.which.length) { console.log(`usage: node tools/marketing/features.mjs $
 const MYCSS = CSS.replace(/^\s*body > :not\(#app\).*$/m, '').replace(/^\s*#map \.map-overlay.*$/m, '') + `
   #mk.cover .fcap, #mk.cover .callout, #mk.cover .ring { visibility: hidden !important; }
   #mk.cover .hook { visibility: visible !important; opacity: 1 !important; transform: none !important; }
-  #mk .fcap { position: absolute; left: 70px; right: 70px; top: 112px; text-align: center; padding: 13px 16px 14px; border-radius: 22px;
+  #mk .fcap { position: absolute; left: 100px; right: 100px; top: 137px; text-align: center; padding: 13px 16px 14px; border-radius: 22px;
     background: linear-gradient(160deg, #0d2e52f2, #061a33f5); border: 1px solid #ffffff26; box-shadow: 0 14px 40px #000a; }
   #mk .fcap.low { top: auto; bottom: 210px; }
   #mk .fcap h1 { margin: 0; font: 400 31px/1.08 "Bowlby One", sans-serif; text-shadow: 0 3px 0 #0b3c5d; }
   #mk .fcap h1 b, #mk .hook b { color: #3ee6c4; font-weight: 400; }
   #mk .fcap p { margin: 6px 0 0; font-weight: 800; font-size: 15px; color: #d6e6f5; }
   #mk .fcap small { display: block; margin-top: 5px; font-weight: 700; font-size: 11.5px; color: #9fb6cc; }
-  #mk .hook { position: absolute; left: 70px; right: 70px; top: 270px; text-align: center; padding: 20px 14px 22px; border-radius: 26px;
+  #mk .hook { position: absolute; left: 100px; right: 100px; top: 270px; text-align: center; padding: 20px 14px 22px; border-radius: 26px;
     font: 400 35px/1.14 "Bowlby One", sans-serif; color: #fff; text-shadow: 0 3px 0 #0b3c5d;
     background: linear-gradient(160deg, #0d2e52f2, #061a33f5); border: 1px solid #ffffff26; box-shadow: 0 18px 50px #000b; }
   #mk .callout { position: absolute; left: 50%; top: 492px; transform: translateX(-50%); white-space: nowrap; padding: 10px 20px 11px;
