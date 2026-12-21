@@ -959,6 +959,11 @@ textarea.field { resize: vertical; font: inherit; }
 /* Emergency (SOS): a clear red button at the top of the map's right-hand column, and the sheet it opens */
 #fabs button.sos { background: linear-gradient(180deg, #e5383b, #b3171c); border-color: rgba(255, 255, 255, .35); color: #fff; }
 #fabs button.sos b { font-family: var(--font-head); font-size: 14px; font-weight: 900; letter-spacing: .5px; }
+/* Sign in with Apple and Google (#625): the same size, Apple first and black, Google white (their own button rules) */
+.btn.sso { display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: none; font-weight: 600; font-size: 17px; min-height: 48px; }
+.btn.sso.apple { background: #000; color: #fff; border: 1px solid #555; }
+.btn.sso.google { background: #fff; color: #1f1f1f; border: 1px solid #747775; }
+.rowf.way { padding: 6px 0; gap: 10px; }
 .btn.sos-call { display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
 .btn.sos-call b { font-size: 19px; font-weight: 800; letter-spacing: .3px; }
 #sheet-body a.btn.sos-call { color: var(--ink); }

@@ -8,6 +8,7 @@
  "uphill": {},
  "doubled": {
   "Prarian ~ École Chanteloube": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Escartons ~ Pitchoune": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
+  "Escartons ~ Pitchoune": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
+  "Traflèche ~ Traflèche": "checked 2026-12-20: the hand-drawn lower traflèche (extra_trails) only meets the OpenStreetMap upper piece 1360688479 at its top and the piece 1363203242 at its foot; they run apart in between (up to 330 m), so it is not drawn twice"
  }
 }

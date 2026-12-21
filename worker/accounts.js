@@ -244,3 +244,19 @@ export function signInEmail(link, code) {
   const html = `<p>Your SkiWithMe sign-in code is</p><p style="font-size:30px;font-weight:700;letter-spacing:6px;margin:8px 0">${code}</p><p>Type it in the app. Or, in the browser you use SkiWithMe in, tap:</p><p><a href="${link}" style="display:inline-block;padding:12px 20px;background:#16a3a3;color:#fff;border-radius:10px;text-decoration:none;font-weight:600">Sign in</a></p><p style="color:#667">It works once, for 15 minutes. If you did not ask to sign in, ignore this email: nothing happens without the code.</p>`;
   return { subject: `${code} is your SkiWithMe sign-in code`, text, html };
 }
+
+/** The email sent instead of a code when the account's owner turned off email sign-in (#625): it names the ways that
+ *  still work and how to turn email back on. Nobody is told whether the address has an account except its inbox. */
+export function closedSignInEmail() {
+  const text = 'Someone asked for a SkiWithMe sign-in code for this address, but this account signs in with Apple or Google, not with an emailed code.\n\nOpen SkiWithMe and choose Continue with Apple or Continue with Google. To sign in with a code again, open SkiWithMe Pass → Ways to sign in → Add email.\n\nIf you did not ask, ignore this email: nothing changed.';
+  const html = `<p>Someone asked for a SkiWithMe sign-in code for this address, but this account signs in with <b>Apple or Google</b>, not with an emailed code.</p><p>Open SkiWithMe and choose Continue with Apple or Continue with Google. To sign in with a code again, open SkiWithMe Pass → Ways to sign in → Add email.</p><p style="color:#667">If you did not ask, ignore this email: nothing changed.</p>`;
+  return { subject: 'How to sign in to SkiWithMe', text, html };
+}
+
+/** The short-lived cookie that ties a website sign-in with Apple or Google to the browser that started it (#625): Apple
+ *  and Google post back from their own sites, so it must be SameSite=None. Only the sign-in paths see it. */
+export const flowCookie = (value, maxAgeS) => `sw_oauth=${value}; Path=/api/auth/; HttpOnly; Secure; SameSite=None; Max-Age=${maxAgeS}`;
+export function flowFromCookie(header) {
+  const m = /(?:^|;\s*)sw_oauth=([0-9a-f]{32})(?:;|$)/.exec(header || '');
+  return m ? m[1] : null;
+}
