@@ -85,6 +85,17 @@
     [-71.23276, 44.08236]
    ],
    "note": "approximate (hand check 2026-12-20, #487): green learning slope the resort's 2025 trail map (skimap.org/skimaps/view/41913) shows beside the Snowbelt carpet at the Attitash base; drawn on the open grass about 12 m north of the carpet on the NAIP aerial photo"
+  },
+  {
+   "name": "Bumper",
+   "pts": [
+    [-71.2378, 44.0724],
+    [-71.2386, 44.0728],
+    [-71.2394, 44.0731],
+    [-71.2401, 44.0733],
+    [-71.24067, 44.07346]
+   ],
+   "note": "approximate (2026-12-21, #487): short blue link the resort's 2023 and 2025 trail maps (skimap.org 25217, 41913) draw from Lower Snow Dancer, below where Cub's Cut leaves it, down to the junction of Cub's Cut, Lower Mythmaker and Pinball Alley, on the Lower Snow Dancer side of Cub's Cut. Not in OpenStreetMap, and no cut shows on the NAIP aerial photo (it runs under the trees), and the 1 m lidar (USGS NH Umbagog 2016) shows only a smooth strip near this line with no clear cut edges (Cub's Cut beside it shows none either), so it is placed from the map: it starts on Lower Snow Dancer's line and ends at the junction, descending about 14 m on the built terrain"
   }
  ]
 }
