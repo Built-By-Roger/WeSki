@@ -33,6 +33,47 @@
     [-72.7384, 41.5013],
     [-72.7376, 41.50145]
    ]
+  },
+  {
+   "name": "Sculpted Learning Area",
+   "pts": [
+    [-72.73775, 41.50149],
+    [-72.73735, 41.50155],
+    [-72.73696, 41.5016]
+   ],
+   "note": "Drawn by hand: OpenStreetMap does not have this area. The 2026 trail map shows no. 1 Sculpted Learning Center beside the Wonder Carpet; the trail report lists Sculpted Learning Area as Easier. Approximate line, about 15 m beside the carpet."
   }
- ]
+ ],
+ "rename": {
+  "Tubing Lift": "Tubing Lift #1",
+  "Tubing lift 2": "Tubing Lift #2"
+ },
+ "way_pts": {
+  "661408198": {
+   "pts": [
+    [-72.745764, 41.500155],
+    [-72.745408, 41.500192],
+    [-72.745171, 41.500218],
+    [-72.744815, 41.500255],
+    [-72.744576, 41.500268],
+    [-72.744213, 41.500268],
+    [-72.743971, 41.500267],
+    [-72.743613, 41.500292],
+    [-72.743257, 41.50033],
+    [-72.74302, 41.500355],
+    [-72.742666, 41.500401],
+    [-72.742429, 41.500431],
+    [-72.742075, 41.500474],
+    [-72.741719, 41.500512],
+    [-72.741482, 41.500537],
+    [-72.741127, 41.500574],
+    [-72.74089, 41.500598],
+    [-72.740534, 41.500634],
+    [-72.740296, 41.500658],
+    [-72.73994, 41.500694]
+   ],
+   "len": 494,
+   "why": "naip photo: drawn 14.5 m beside the cut run"
+  }
+ }
 }

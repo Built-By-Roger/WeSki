@@ -1,6 +1,6 @@
 {
  "source": "Crystal Mountain trail report (resort feed, mtnpowder.com resortId 80)",
- "fetched": "2026-11-21",
+ "fetched": "2026-12-20",
  "runs": {
   "A-Basin": 3,
   "After Burn": 1,
@@ -88,7 +88,29 @@
   "Wally's Way": 1,
   "West Face": 2,
   "Whit's End": 2,
-  "Willie's Run": 2
+  "Willie's Run": 2,
+  "Easy Street": 0,
+  "K2": 3,
+  "Frisco": 2,
+  "Big Shot": 2,
+  "Jack's Cut": 1,
+  "Lower Grub": 1,
+  "The Plunge": 2,
+  "Lower Chance": 3,
+  "Jeremy's Road": 1,
+  "Hamburger": 3,
+  "Double Ought's Left": 3,
+  "Double Ought's Right": 3,
+  "Boxcar": 3,
+  "Three Way Exit Chute": 3,
+  "Snake Pit": 3,
+  "Neanderthal": 3,
+  "Berry Patch Right": 1,
+  "I-405": 3,
+  "Lumpy Lane": 0,
+  "CMAC": 1,
+  "Jump Hill": 1,
+  "13-F": 2
  },
  "blue_black": [],
  "same_as": {
@@ -217,5 +239,94 @@
   "The Throne": "2026-11-23: the terrain off The Throne (gate E2 on the trail map); OpenStreetMap's only line there is Narnia, which starts 120 m from the summit.",
   "Campbell Basin": "2026-11-23: traced (config extra_trails), approximate.",
   "A-Basin": "2026-11-23: traced (config extra_trails), approximate."
- }
+ },
+ "runs_from_map": {
+  "Easy Street": "not in the resort feed; labelled with its rating on the 2026-27 trail map",
+  "K2": "not in the resort feed; labelled 'K2 Face' with its rating on the 2026-27 trail map",
+  "Frisco": "not in the resort feed; labelled with its rating on the 2026-27 trail map",
+  "Big Shot": "not in the resort feed; labelled with its rating on the 2026-27 trail map",
+  "Jack's Cut": "not in the resort feed; labelled with its rating on the 2026-27 trail map",
+  "Lower Grub": "not in the resort feed; labelled with its rating on the 2026-27 trail map",
+  "The Plunge": "not in the resort feed; labelled with its rating on the 2026-27 trail map",
+  "Lower Chance": "not in the resort feed; labelled with its rating on the 2026-27 trail map",
+  "Jeremy's Road": "not in the resort feed; labelled with its rating on the 2026-27 trail map",
+  "Hamburger": "not in the resort feed; labelled with its rating on the 2026-27 trail map",
+  "Double Ought's Left": "not in the resort feed; labelled with its rating on the 2026-27 trail map",
+  "Double Ought's Right": "not in the resort feed; labelled with its rating on the 2026-27 trail map",
+  "Boxcar": "not in the resort feed; labelled 'Boxcar Cornice' with its rating on the 2026-27 trail map",
+  "Three Way Exit Chute": "not in the resort feed; labelled 'Three Way Exit' with its rating on the 2026-27 trail map",
+  "Snake Pit": "not in the resort feed; labelled with its rating on the 2026-27 trail map",
+  "Neanderthal": "not in the resort feed; labelled with its rating on the 2026-27 trail map",
+  "Berry Patch Right": "not in the resort feed; labelled 'Berry Patch, Right' with its rating on the 2026-27 trail map",
+  "I-405": "not in the resort feed; labelled with its rating on the 2026-27 trail map",
+  "Lumpy Lane": "not in the resort feed; labelled with its rating on the 2026-27 trail map",
+  "CMAC": "not in the resort feed; labelled with its rating on the 2026-27 trail map",
+  "Jump Hill": "not in the resort feed; labelled with its rating on the 2026-27 trail map",
+  "13-F": "not in the resort feed; labelled '13F' with its rating on the 2026-27 trail map"
+ },
+ "hide": {
+  "Greg's Gulch": {
+   "reason": "not on the resort feed and not on the 2026-27 trail map (checked label by label, 2026-12-20)",
+   "sources": [
+    "Crystal Mountain resort feed (mtnpowder 80), 2026-12-20",
+    "Crystal Mountain 2026-27 trail map (skimap.org 49278)"
+   ],
+   "kind": "not_on_list"
+  },
+  "Ms. Magoo": {
+   "reason": "not on the resort feed and not on the 2026-27 trail map (checked label by label, 2026-12-20)",
+   "sources": [
+    "Crystal Mountain resort feed (mtnpowder 80), 2026-12-20",
+    "Crystal Mountain 2026-27 trail map (skimap.org 49278)"
+   ],
+   "kind": "not_on_list"
+  },
+  "Stockholder's": {
+   "reason": "not on the resort feed and not on the 2026-27 trail map (checked label by label, 2026-12-20)",
+   "sources": [
+    "Crystal Mountain resort feed (mtnpowder 80), 2026-12-20",
+    "Crystal Mountain 2026-27 trail map (skimap.org 49278)"
+   ],
+   "kind": "not_on_list"
+  },
+  "pickhandle ridge": {
+   "reason": "not on the resort feed and not on the 2026-27 trail map; OpenStreetMap gives it no rating and it reaches no lift",
+   "sources": [
+    "Crystal Mountain resort feed (mtnpowder 80), 2026-12-20",
+    "Crystal Mountain 2026-27 trail map (skimap.org 49278)"
+   ],
+   "kind": "not_on_list"
+  }
+ },
+ "note": "2026-12-20 hand check: feed read again, ratings unchanged. 22 named lines the feed leaves out are labelled on the 2026-27 trail map and are listed in runs_from_map with the map's rating. Lines OpenStreetMap names inside zones the feed lists as expert terrain (Silver King and Silver Basin: Appliance Store, Brain Damage, Damn Fine Forest, Hourglass, Powder 8s, Watch Out for Livestock; Powder Bowl and Campbell Basin: Chairline Left, Chairline Right, Divider Chute, Faith's Slide, Lower Field, Rabbit Ears, Screaming Babies, Summit Chute) are kept as the drawing of those zones, all expert like the zones, and stay faded as names the resort does not use. Middle Arwine's is kept: it is the unlabelled stretch the map draws between Upper and Lower Arwine's, and the way down from Upper Arwine's.",
+ "changes": [
+  {
+   "run": "Easy Street",
+   "from": 1,
+   "to": 0,
+   "source": "Crystal Mountain 2026-27 trail map (skimap.org 49278, files.skimap.org/dnlln3z0iuxm4evfhppjv6yra9fq.jpg, VistaMap): a green circle (easiest) beside its name",
+   "date": "2026-12-20",
+   "method": "eye",
+   "first_read_by": "hand check session, map crop",
+   "second_read": {
+    "to": 0,
+    "by": "second reader given only the map crop and the legend",
+    "date": "2026-12-20"
+   }
+  },
+  {
+   "run": "K2",
+   "from": 2,
+   "to": 3,
+   "source": "Crystal Mountain 2026-27 trail map (skimap.org 49278, files.skimap.org/dnlln3z0iuxm4evfhppjv6yra9fq.jpg, VistaMap): labelled 'K2 Face' with a double black diamond (expert only)",
+   "date": "2026-12-20",
+   "method": "eye",
+   "first_read_by": "hand check session, map crop",
+   "second_read": {
+    "to": 3,
+    "by": "second reader given only the map crop and the legend",
+    "date": "2026-12-20"
+   }
+  }
+ ]
 }

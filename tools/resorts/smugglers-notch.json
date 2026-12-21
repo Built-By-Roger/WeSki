@@ -16,7 +16,15 @@
   "x67y495"
  ],
  "skip_pois": [
-  "Smugglers' Notch Resort"
+  "Smugglers' Notch Resort",
+  "Tamaracks 1-12",
+  "Mountain Laurels 1-16",
+  "Aspens 1-25",
+  "Sycamores A",
+  "Sycamores B",
+  "Sycamores C",
+  "Falcons",
+  "West Hill Community Center"
  ],
  "way_names": {
   "904498404": "Magic Learning Trail"

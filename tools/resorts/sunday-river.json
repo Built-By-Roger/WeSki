@@ -13,7 +13,14 @@
   44.495
  ],
  "skip_pois": [
-  "Sunday River"
+  "Sunday River",
+  "OPERATIONS",
+  "Sunrise Condominiums",
+  "Fall Line Condominiums",
+  "North Peak Condominiums",
+  "Cascade Condominiums",
+  "Brookside Condominiums",
+  "Merrill Brook Condominiums"
  ],
  "area_bbox": [
   -70.912,
@@ -71,5 +78,8 @@
    ]
   }
  ],
- "extra_note": "Starwood, Starstruck and Hollywood are tree glades the trail map shows between two runs; they are drawn down the middle of those runs (Starburst and Starlight; Moonstruck and Starburst; Top Gun and Agony). Cutoff joins Wildfire to Cascades as on the map. iCaramba! is split in half into Upper and Lower Caramba (the split point is a guess)."
+ "extra_note": "Starwood, Starstruck and Hollywood are tree glades the trail map shows between two runs; they are drawn down the middle of those runs (Starburst and Starlight; Moonstruck and Starburst; Top Gun and Agony). Cutoff joins Wildfire to Cascades as on the map. iCaramba! is split in half into Upper and Lower Caramba (the split point is a guess).",
+ "rename": {
+  "Gould Acadmey Surface Lift": "Gould Academy Surface Lift"
+ }
 }

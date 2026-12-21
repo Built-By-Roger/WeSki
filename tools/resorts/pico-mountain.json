@@ -39,5 +39,29 @@
  "rename": {
   "Summit Glades East": "Summit Glade East",
   "Summit Glades West": "Summit Glade West"
- }
+ },
+ "way_tags": {
+  "556881011": {"piste:type": "downhill"},
+  "255729081": {"aerialway": "magic_carpet", "name": "Bonanza Carpet I"},
+  "255729082": {"aerialway": "magic_carpet", "name": "Bonanza Carpet II"}
+ },
+ "way_tags_note": "2026-12-19 (#487), from the resort's 2026 trail map (skimap.org map 45638): OpenStreetMap tags the Outlaw glade line piste:type=yes, so the build left it out; Outlaw is a black glade on the map, so it is drawn as a downhill run. The map shows two carpets, Bonanza Carpet I and II, where OpenStreetMap still has the Bonanza Double chair (2021) and the Bonanza Rope Tow (2014); the map's order from south to north is GLM, Carpet II, Bonanza 1, Carpet I, Bonanza 2, the same order the two OpenStreetMap lifts and those three runs have on the ground, so the northern lift is Carpet I and the southern Carpet II",
+ "extra_trails": [
+  {
+   "name": "Upper K.A. Glades",
+   "glade": true,
+   "pts": [
+    [-72.834919, 43.641336],
+    [-72.834972, 43.641663],
+    [-72.835138, 43.642006],
+    [-72.835304, 43.642281],
+    [-72.835423, 43.642556],
+    [-72.835433, 43.642969],
+    [-72.835376, 43.643381],
+    [-72.835138, 43.643742],
+    [-72.834948, 43.643862]
+   ]
+  }
+ ],
+ "extra_note": "2026-12-20 (#487): Upper K.A. Glades (black glade on the resort's 2026 trail map, skimap.org map 45638) is not in OpenStreetMap; drawn by hand, approximate, down the middle of the tree island between Upper Sunset 71 and Upper K.A. on the NAIP aerial photo, from the top of Sunset 71 to the Forty Niner traverse, as the map places it."
 }

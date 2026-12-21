@@ -1,18 +1,19 @@
 {
- "source": "Powder Ridge 2026 trail map (https://skimap.org/skimaps/view/43939), numbered legend; terrain parks, tubing and the snow play area left out",
- "fetched": "2026-11-18",
+ "source": "Powder Ridge 2026 trail map (the resort's PDF, made 2026-02-19 in Canva; skimap.org map 43939), numbered legend; ratings also checked against powderridgepark.com/trail-report/ (Trail & Mountain Report, updated Nov 28; read 2026-12-20); terrain parks, tubing and the snow play area left out",
+ "fetched": "2026-12-20",
  "runs": {
   "Dragon's Back": 2,
   "Gun Powder Run": 0,
   "Jug Run": 1,
   "Lower 747 Trail": 0,
-  "Lower Middlefield": 0,
+  "Lower Middlefield": 1,
   "Mini Cross": 0,
   "Mini Field": 0,
   "Moonshine Crossing": 0,
   "Powder Keg": 1,
   "Upper 747 Trail": 1,
-  "Upper Middlefield": 0
+  "Upper Middlefield": 1,
+  "Sculpted Learning Area": 0
  },
  "blue_black": [],
  "lifts": [
@@ -25,5 +26,36 @@
   "Tubing Lift #2",
   "Wonder Carpet"
  ],
- "lifts_source": "Powder Ridge 2026 trail map (skimap.org map 43939, the resort's PDF): the printed numbered lift list (1 to 8, tubing lifts included)"
+ "lifts_source": "Powder Ridge 2026 trail map (skimap.org map 43939, the resort's PDF): the printed numbered lift list (1 to 8, tubing lifts included)",
+ "changes": [
+  {
+   "run": "Upper Middlefield",
+   "from": 0,
+   "to": 1,
+   "source": "powderridgepark.com/trail-report/ (Trail & Mountain Report, updated Nov 28; read 2026-12-20): listed as Intermediate; Powder Ridge 2026 trail map (the resort's PDF, made 2026-02-19 in Canva; skimap.org map 43939): a green circle (Easier). The harder of the resort's two ratings is kept",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "Lower Middlefield",
+   "from": 0,
+   "to": 1,
+   "source": "powderridgepark.com/trail-report/ (Trail & Mountain Report, updated Nov 28; read 2026-12-20): listed as Intermediate; Powder Ridge 2026 trail map (the resort's PDF, made 2026-02-19 in Canva; skimap.org map 43939): a green circle (Easier). The harder of the resort's two ratings is kept",
+   "date": "2026-12-20",
+   "method": "list"
+  }
+ ],
+ "confirm": {
+  "Sculpted Learning Area": "Powder Ridge 2026 trail map (the resort's PDF, made 2026-02-19 in Canva; skimap.org map 43939): no. 1 Sculpted Learning Center, green, beside the Wonder Carpet; powderridgepark.com/trail-report/ (Trail & Mountain Report, updated Nov 28; read 2026-12-20): Sculpted Learning Area, Easier"
+ },
+ "hide": {
+  "Viper": {
+   "reason": "not on the resort's trail map or its trail report: an OpenStreetMap name the resort does not use",
+   "sources": [
+    "Powder Ridge 2026 trail map (the resort's PDF, made 2026-02-19 in Canva; skimap.org map 43939)",
+    "powderridgepark.com/trail-report/ (Trail & Mountain Report, updated Nov 28; read 2026-12-20)"
+   ],
+   "kind": "not_on_list"
+  }
+ }
 }

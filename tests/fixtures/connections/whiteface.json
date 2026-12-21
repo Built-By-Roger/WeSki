@@ -9,6 +9,6 @@
  "lift_end": {},
  "uphill": {},
  "doubled": {
-  "Mountain Run ~ Wildway": "the 2025-26 trail map draws Wildway as its own short run right beside the top of Mountain Run under the Little Whiteface chair: two real runs side by side (the hand-drawn Wildway is approximate) (2026-11-23)"
+  "Mountain Run ~ Wildway": "the 2025-26 trail map draws Wildway as its own short run right beside the top of Mountain Run under the Little Whiteface chair: two real runs side by side (the hand-drawn Wildway is approximate) (2026-11-23). The 2026-12-19 rebuild uses OpenStreetMap's own Wildway and no longer lists this pair; kept until that map is live, because the tests run on the live maps"
  }
 }

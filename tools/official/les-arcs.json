@@ -1,6 +1,6 @@
 {
- "source": "Paradiski piste map 2026 (la-plagne.com), Les Arcs and Peisey-Vallandry side, line colours read by hand; Natur' runs are drawn black",
- "fetched": "2026-11-18",
+ "source": "Paradiski piste map 2026-2027 (la-plagne.com, PlanPistesParadiski2026.pdf, made 2026-10-19), Les Arcs and Peisey-Vallandry side, line colours read by hand; Natur' runs are drawn black; run list and colours checked against the resort's live run list on lesarcs.com",
+ "fetched": "2026-12-20",
  "scheme": "colour",
  "runs": {
   "Aigle": 2,
@@ -12,11 +12,12 @@
   "Bas KL": 0,
   "Belette": 2,
   "Belvédère": 1,
-  "Bois de Saule": 1,
   "Bois de l'Ours": 3,
+  "Bois de Saule": 1,
   "Bosses": 3,
   "Cachette": 2,
   "Carreley": 2,
+  "Chalets": 0,
   "Chantel": 1,
   "Charmettoger": 1,
   "Clair Blanc": 2,
@@ -26,7 +27,9 @@
   "Col des Frettes": 2,
   "Combe": 2,
   "Combes": 3,
+  "Combettes": 1,
   "Comborcière": 3,
+  "Coqs": 2,
   "Crêtes": 3,
   "Dents du Peigne": 1,
   "Dou de l'Homme": 3,
@@ -41,28 +44,31 @@
   "Grands Mélèzes": 2,
   "Grive": 1,
   "Génépi": 3,
+  "Jardin Millerette": 0,
   "La Forêt": 1,
   "Lac": 2,
   "Lanches": 3,
   "Les Granges": 2,
   "Lutins": 1,
+  "Lys": 1,
   "Malgovert": 3,
   "Marais": 1,
   "Marmottes": 1,
   "Maïtaz": 1,
   "Mont-Blanc": 1,
   "Morey": 2,
+  "Muguet": 2,
   "Myrtilles": 2,
-  "Ninja": 1,
+  "Ours": 2,
   "Ourson": 2,
   "Petit Renard": 2,
+  "Piste à Steph": 1,
   "Plagnettes": 2,
   "Plan": 1,
   "Plan Bois": 1,
   "Plan des Eaux": 1,
   "Plan-Vert": 1,
   "Poney": 1,
-  "Pré": 1,
   "Refuge": 3,
   "Renard": 1,
   "Rhodos": 1,
@@ -111,7 +117,6 @@
   "Jardin Alpin",
   "Lac des Combes",
   "Lanchettes",
-  "Lonzagne",
   "Marmottes",
   "Millerette",
   "Mont-Blanc",
@@ -126,6 +131,7 @@
   "Tommelet",
   "Transarc I",
   "Transarc II",
+  "Télévillage",
   "Vagère",
   "Vallandry",
   "Vanoise Express",
@@ -135,8 +141,91 @@
   "Villaroger",
   "Éterlou"
  ],
- "lifts_source": "Paradiski piste map 2026 (www.la-plagne.com/sites/default/files/brochures/pdf/PlanPistesParadiski2026_compressed.pdf), Les Arcs and Peisey-Vallandry side: lift labels (numbered chairs and gondolas, plus the unnumbered Rhonaz, Plan Vert and Éterlou) from the map's text layer, checked on the rendered map; La Tyrolienne (a zip line) left out; children's lifts without a label are not listed, fetched 2026-11-23",
+ "lifts_source": "Paradiski piste map 2026 (www.la-plagne.com/sites/default/files/brochures/pdf/PlanPistesParadiski2026_compressed.pdf), Les Arcs and Peisey-Vallandry side: lift labels (numbered chairs and gondolas, plus the unnumbered Rhonaz, Plan Vert and Éterlou) from the map's text layer, checked on the rendered map; La Tyrolienne (a zip line) left out; children's lifts without a label are not listed, fetched 2026-11-23; 2026-12-20: the Lonzagne gondola at Peisey is now Télévillage (rebuilt for 2026, listed as Televillage on the resort's live list; OpenStreetMap way 199575254, opened 2026)",
  "lifts_explained": {
   "Funiculaire": "the map's Les Arcs' Express funicular from Bourg-Saint-Maurice to Arc 1600, drawn in its two sections (Bourg-Saint-Maurice – Les Granges, Les Granges – Arc 1600)"
+ },
+ "changes": [
+  {
+   "run": "Combettes",
+   "from": null,
+   "to": 1,
+   "source": "Les Arcs live run list (lesarcs.com/fr/guide-pratique-les-arcs/domaines-et-remontees-mecaniques, the resort's own page of its 115 alpine runs with colours, read 2026-12-20): Combettes blue; on the 2026-27 map",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "Coqs",
+   "from": null,
+   "to": 2,
+   "source": "Les Arcs live run list (lesarcs.com/fr/guide-pratique-les-arcs/domaines-et-remontees-mecaniques, the resort's own page of its 115 alpine runs with colours, read 2026-12-20): Les Coqs red; OpenStreetMap had it blue; on the 2026-27 map",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "Chalets",
+   "from": null,
+   "to": 0,
+   "source": "Les Arcs live run list (lesarcs.com/fr/guide-pratique-les-arcs/domaines-et-remontees-mecaniques, the resort's own page of its 115 alpine runs with colours, read 2026-12-20): Chalets green; on the 2026-27 map",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "Jardin Millerette",
+   "from": null,
+   "to": 0,
+   "source": "Les Arcs live run list (lesarcs.com/fr/guide-pratique-les-arcs/domaines-et-remontees-mecaniques, the resort's own page of its 115 alpine runs with colours, read 2026-12-20): Jardin Millerette green; on the 2026-27 map",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "Lys",
+   "from": null,
+   "to": 1,
+   "source": "Les Arcs live run list (lesarcs.com/fr/guide-pratique-les-arcs/domaines-et-remontees-mecaniques, the resort's own page of its 115 alpine runs with colours, read 2026-12-20): Les Lys blue; on the 2026-27 map",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "Muguet",
+   "from": null,
+   "to": 2,
+   "source": "Les Arcs live run list (lesarcs.com/fr/guide-pratique-les-arcs/domaines-et-remontees-mecaniques, the resort's own page of its 115 alpine runs with colours, read 2026-12-20): Muguet red; OpenStreetMap had a 164 m piece black; on the 2026-27 map",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "Ours",
+   "from": null,
+   "to": 2,
+   "source": "Les Arcs live run list (lesarcs.com/fr/guide-pratique-les-arcs/domaines-et-remontees-mecaniques, the resort's own page of its 115 alpine runs with colours, read 2026-12-20): Ours red; on the 2026-27 map",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "Piste à Steph",
+   "from": null,
+   "to": 1,
+   "source": "Les Arcs live run list (lesarcs.com/fr/guide-pratique-les-arcs/domaines-et-remontees-mecaniques, the resort's own page of its 115 alpine runs with colours, read 2026-12-20): Piste À Stef blue; on the 2026-27 map",
+   "date": "2026-12-20",
+   "method": "list"
+  }
+ ],
+ "hide": {
+  "Ninja": {
+   "reason": "a blue line in OpenStreetMap from the Grand Col chair top north to the Vallée de l'Arc; only Grand Col (red) and Refuge (black) leave that top on the resort's map, and the resort's list has no Ninja",
+   "sources": [
+    "Paradiski piste map 2026-2027 (la-plagne.com, PlanPistesParadiski2026.pdf, made 2026-10-19): no line there",
+    "Les Arcs live run list (lesarcs.com/fr/guide-pratique-les-arcs/domaines-et-remontees-mecaniques, the resort's own page of its 115 alpine runs with colours, read 2026-12-20): not listed"
+   ],
+   "kind": "not_on_map"
+  }
+ },
+ "notes_trace": {
+  "Ninja, Pré": "2026-12-20: both were on the stored list but are not on the resort's live list nor labelled on the 2026-27 map. Ninja is hidden (see hide); OpenStreetMap's Pré is the lower part of the blue loop the map labels Lys at Villaroger, so it carries that name (config way_names)",
+  "Aiguille Rouge": "2026-12-20: the live list has it twice, black (Arc 2000) and red (Villaroger, the lower part); the harder black is kept for the whole run",
+  "Vallée de l'Arc 4": "2026-12-20: blue on the live list and the map, from the Varet top across to the Grand Col chair bottom; OpenStreetMap draws it as unnamed pieces, shown as connecting pieces",
+  "L'Alpage, Lac des Combes, Bosse de la Flamme, Perdrix, Parchey, Cabri, Vezaille, Piste des Animaux, Piste des Minis": "2026-12-20: on the resort's live list (Perdrix red, the beginner areas green, the rest blue) but not named in OpenStreetMap and not labelled on the 2026-27 map; not drawn",
+  "Arpette, Belvédère, La Forêt, Rêches, Arandelières, Traversée": "2026-12-20: the live list numbers their parts (Arpette 1 to 3 and so on), all with the run's colour; the map keeps one name"
  }
 }

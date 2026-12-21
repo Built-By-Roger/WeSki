@@ -1,12 +1,12 @@
 {
- "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "https://acrobat.adobe.com/id/urn:aaid:sc:EU:3365804f-0749-46a2-aaf9-86e056f3826a (the resort's 2026-27 piste map PDF, linked from https://www.serre-chevalier.com/fr/plan-des-pistes, read by eye 2026-12-20 from its 8000 px rendition); earlier list: resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "fetched": "2026-12-20",
  "runs": {
   "3 Croix": 0,
   "Aiguillette": 2,
   "Ailefroide": 3,
   "Alpage": 1,
-  "Arthur Bouchet": 3,
+  "Arthur Bauchet": 3,
   "Aya": 2,
   "Barres": 0,
   "Bergers": 0,
@@ -91,10 +91,36 @@
   "Yret": 2,
   "Yéti": 1,
   "Échaillon": 2,
-  "Éduits": 2
+  "Éduits": 2,
+  "Chêne": 0,
+  "Chambran": 1,
+  "Traverse Mioumiou": 1
  },
  "scheme": "colour",
  "keep_ways": {
   "660180518": "unnamed piece the lift network needs (hiding it failed the connection tests)"
- }
+ },
+ "way_ratings": {
+  "1099846961": 1,
+  "1238525501": 1
+ },
+ "way_ratings_note": "Chêne is green on the 2026-27 map; OpenStreetMap's 40 m piece 1099846961 at Serre Ratier is blue and is kept blue (an easier rating needs a clearer reading). Source: https://acrobat.adobe.com/id/urn:aaid:sc:EU:3365804f-0749-46a2-aaf9-86e056f3826a (the resort's 2026-27 piste map PDF, linked from https://www.serre-chevalier.com/fr/plan-des-pistes, read by eye 2026-12-20 from its 8000 px rendition) Pas de l'Âne's top piece 1238525501 is blue as the map draws pas de l'âne from the top of the Ciboult chair (the build otherwise took the black of the Cibouit beside it for its first 74 m).",
+ "notes_2026_27": "Checked 2026-12-20 by eye against the resort's 2026-27 map; Serre Chevalier's Lumiplan bulletin (station serre-chevalier) lists no pistes, and the resort's own status page loads its list by script, so there is no typed list. Every named run on our map has the map's colour. Cibouit: the map draws a black cibouit beside the Ciboult chair and a red cibouit from pas de l'âne to Bachas; both are on our map (areas 1104022102 and 1104022100), and both stay black, the harder reading, since the map names both pieces alike. Placed 2026-12-20: arthur bauchet (black, Col du Prorel; the map spells it so, as OpenStreetMap does), michel canac (red, above Serre Ratier), and two runs added to the list from the map: Chambran (blue, Col de l'Eychauda to the Cucumelle chair) and Traverse Mioumiou (blue, Monêtier; first noted red, see changes). Beginner areas (Pitchounets at Pra Long; Mickey, Chazelay at Villeneuve; Pré Chabert) are green on the map, as their pieces are shown.",
+ "changes": [
+  {
+   "run": "Traverse Mioumiou",
+   "from": 2,
+   "to": 1,
+   "way": "655997507",
+   "source": "the resort's 2026-27 piste map (read 2026-12-20): the line labelled traverse mioumiou, from the Lauzières foot across the Aya chair to the Étoile foot, is blue on both sides of its label; the first reading of red (never published) took the nearby red jardin for it. OpenStreetMap also rates the way easy",
+   "date": "2026-12-20",
+   "method": "eye",
+   "first_read_by": "this session",
+   "second_read": {
+    "to": 1,
+    "by": "second reader given only the map crops",
+    "date": "2026-12-20"
+   }
+  }
+ ]
 }

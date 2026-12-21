@@ -228,12 +228,17 @@
  },
  "same_as_note": "13a is the resort's number for the start of run 13 ('13 Beginn Piste Eleven'), drawn as part of 13 on the map.",
  "runs_note": "'Neue rote Piste (80-41)' is listed under ski routes but named a new red piste and coloured red: stored as red.",
- "missing_note": "Übungspisten Mathon (blue): the practice slope beside the Übungslift Mathon is not drawn in OpenStreetMap.",
+ "missing_note": "Übungspisten Mathon (blue): the practice slope beside the Übungslift Mathon is not drawn in OpenStreetMap; drawn by hand in the config (extra_trails) on 2026-12-20.",
  "hide": {
   "way 1460267741": "an unnamed OpenStreetMap piece lying on run 3 (the same ground drawn twice)",
   "way 32320180": "an unnamed OpenStreetMap piece lying on the run Samnaun Dorf – Talstation Ravaisch (the same ground drawn twice)"
  },
  "lifts_explained": {
   "Alp Trida Förderband": "a conveyor belt (moving carpet) in the Alp Trida beginner area, not a chair or gondola; not drawn in OpenStreetMap"
- }
+ },
+ "way_ratings": {
+  "32346258": 3,
+  "32346259": 3
+ },
+ "way_ratings_note": "32346258 and 32346259 (about 750 m of run 1 between 1950 and 1675 m, a drop of about 280 m, average about 37%): OpenStreetMap tags them advanced (black) and the live map showed them black. The resort's list (winter.intermaps.com/silvretta_arena/data, fetched 2026-12-20) gives one colour, red, for the whole 17 km run 1, and the 2026 piste map (skimap.org 44164) is too small to read this stretch's colour. Since the live build OpenStreetMap gives these pieces the run's full name, which would have made them red; kept black (hand check 2026-12-20, #487): a rating is never made easier on an unclear reading."
 }

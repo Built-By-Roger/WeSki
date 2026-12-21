@@ -53,5 +53,15 @@
   "Tubing Magic Carpet",
   "Wilderness Quad"
  ],
- "lifts_source": "Berkshire East 2026 trail map by E. R. Oyen (skimap.org map 39213), lift labels read by hand"
+ "lifts_source": "Berkshire East 2026 trail map by E. R. Oyen (skimap.org map 39213), lift labels read by hand",
+ "changes": [
+  {
+   "run": "Ralicki's Run",
+   "from": 2,
+   "to": 1,
+   "source": "Berkshire East trail map (the resort's map, read 2026-12-20): Ralicki's Run carries the blue square along its whole length; its top 53 m was black only because the hand-drawn Horace's Grove (black) lay on it, and Horace's Grove is now drawn on its own line between Ralicki's Run and Outback",
+   "date": "2026-12-20",
+   "method": "eye"
+  }
+ ]
 }

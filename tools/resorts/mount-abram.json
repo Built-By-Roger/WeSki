@@ -33,5 +33,91 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "rename": {
+  "Upper Easy Rider": "Rough Rider",
+  "Lower Easy Rider": "Easy Rider",
+  "Tucker's Tumble (Glades)": "Rocky's Woods",
+  "Natasha's": "Natasha's Niche",
+  "Egomainieh": "Egomaineah",
+  "Polka Dot": "Polkadot",
+  "Round a-Bout": "Round-a-Bout",
+  "Lower Round-a-Bout": "Round-a-Bout",
+  "Lower Fractured Fairy Tails": "Lower Fractured Fairy Tales",
+  "Dudley Do-Right": "Dudley-Do-Right",
+  "Zephyr's Glades": "Zephyr",
+  "Lower Zephyr's": "Lower Zephyr",
+  "The Zone (Glades)": "The Zone",
+  "Upper Wassomatta U": "Wassomatta U",
+  "Snidley Whiplash": "Snidely Whiplash",
+  "Maine T": "T-Bar",
+  "Way Back Machine": "The Way Back Machine",
+  "Skyline Double": "Skyline Chairlift",
+  "Lower Wassomatta U": "Wassomatta U",
+  "Gidney's Gulch": "Easy Rider"
+ },
+ "extra_trails": [
+  {
+   "name": "Snidely's Woods",
+   "glade": true,
+   "pts": [
+    [
+     -70.70766,
+     44.37275
+    ],
+    [
+     -70.7082,
+     44.3731
+    ],
+    [
+     -70.7083,
+     44.3735
+    ],
+    [
+     -70.70805,
+     44.3739
+    ],
+    [
+     -70.70775,
+     44.37425
+    ],
+    [
+     -70.70728,
+     44.37464
+    ]
+   ],
+   "note": "Drawn by hand from the Mt. Abram winter trail map (2025-12, the newest): OpenStreetMap does not have this glade. Approximate line through the woods the map shows; check it against the aerial photo before trusting the exact line. Upper patch, between Upper Rocky's Run and Fearless Leader."
+  },
+  {
+   "name": "Snidely's Woods",
+   "glade": true,
+   "pts": [
+    [
+     -70.70695,
+     44.37462
+    ],
+    [
+     -70.7069,
+     44.375
+    ],
+    [
+     -70.7067,
+     44.37535
+    ],
+    [
+     -70.7065,
+     44.3757
+    ],
+    [
+     -70.7061,
+     44.37605
+    ],
+    [
+     -70.70545,
+     44.37638
+    ]
+   ],
+   "note": "Drawn by hand from the Mt. Abram winter trail map (2025-12, the newest): OpenStreetMap does not have this glade. Approximate line through the woods the map shows; check it against the aerial photo before trusting the exact line. Lower patch, between Lower Rocky's Run and Snidely Whiplash."
+  }
+ ]
 }
