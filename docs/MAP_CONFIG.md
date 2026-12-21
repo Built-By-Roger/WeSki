@@ -83,6 +83,12 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   top of X (both ways), for hike-to terrain (Keystone's bowls, Park City's Jupiter and Pinecone ridges, Whiteface's
   Slides). Directions show it as a walk.
 - `two_way_lifts` in a resort config marks a lift that carries skiers both ways (Zermatt's Rote Nase).
+- `lift_boarding` in a resort config marks a lift that skiers also board partway along its line (#628):
+  `{"<OpenStreetMap way id>": {"at": [lon, lat], "why": "..."}}`, optional `"reach"` (metres, default 110). The build
+  adds a one-way piece of that lift from the point on the line nearest `at` to the top (`f` on the edge: its share of
+  the ride, which directions use for the ride time), and joins runs passing within `reach` of the point to it, so a run
+  ending there is no longer a dead end. The point must lie within 60 m of the lift line, below the top and away from
+  the stations, or the build stops. First used for Alpauris at Alpe d'Huez, boarded at its low point in the Sarenne gorge.
 - Two runs, `["trail:A", "trail:B"]`: for a run whose top stops short of the run it leaves from (2026-11-18). A run's
   bottom: `["trail:A (bottom)", "trail:B" | "<lift> (base)"]`.
 - Config `links` that name a lift which no longer exists crash the build: remove the link.

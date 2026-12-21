@@ -184,7 +184,7 @@
   "Chez Roger": "green fun run in the Bergers sector per the resort's page skipass.alpedhuez.com/pistes-ludiques/ (2026-12-20: 'une piste verte transformée en véritable terrain de jeu'); its name is not printed on the map; OpenStreetMap also rates it easy",
   "Marcel’s Farm": "renamed Chez Marcel for 2026-27, a fun run at Grandes Rousses 1800 (skipass.alpedhuez.com/pistes-ludiques/, 2026-12-20); the page gives no colour, so it is left off the list and shown as a linking piece with OpenStreetMap's green",
   "premier tronçon, retour skieurs, épicéa": "green labels on the 2026-27 map (beside the Pic Blanc 1 gondola down to Grandes Rousses 1870; near the Télécentre; in the Auris Forêt learning area) with no named OpenStreetMap run; short links and a learning-area run, not drawn",
-  "Le Gua": "the map draws Le Gua ending at the low point of the Alpauris chair in the Sarenne gorge, where skiers board it; OpenStreetMap maps Alpauris as one two-way lift with no boarding point there, so the connection check lists Le Gua as a dead end",
+  "Le Gua": "the map draws Le Gua ending at the low point of the Alpauris chair in the Sarenne gorge, where skiers board it; OpenStreetMap maps Alpauris as one two-way lift with no boarding point there, so the config's lift_boarding adds that boarding point and Le Gua joins it (#628)",
   "unlisted named pieces": "about 40 OpenStreetMap names not on the map (Anémones, Signal Bis, Léopold, Les Vallons and others) stay as linking pieces under the MAP_CONFIG rule; only the two off-piste routes are hidden"
  },
  "changes": [
