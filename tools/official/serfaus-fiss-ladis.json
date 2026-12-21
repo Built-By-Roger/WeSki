@@ -1,6 +1,6 @@
 {
- "source": "resort piste map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "the resort's live ski-area status page (serfaus-fiss-ladis.at, every piste with number, name and difficulty, read 2026-12-21; Easy blue, Medium red, Expert black, ski routes 4) and the resort's 2026-27 piste map (skimap.org map 47888, made 2026-10-12, read by eye 2026-12-21); earlier: the resort piste map on skimap.org, read 2026-12-14",
+ "fetched": "2026-12-21",
  "runs": {
   "139 - Moosroute": 4,
   "Adlerpiste": 3,
@@ -77,7 +77,7 @@
   "Schöngampabfahrt": 2,
   "Schönjochabfahrt West": 3,
   "Seableabfahrt": 2,
-  "Skiweg Laustal": 1,
+  "Skiweg Laustal": 2,
   "Skyline": 4,
   "Sportabfahrt": 3,
   "Steinegg-Möseralm": 1,
@@ -92,7 +92,271 @@
   "Zirbenabfahrt": 2,
   "Zwischenholzabfahrt": 2,
   "Zwölfer-Sportiv": 3,
-  "Zwölferabfahrt": 2
+  "Zwölferabfahrt": 2,
+  "Frommes Extrem": 3,
+  "Kerbabfahrt": 3,
+  "Schönjochabfahrt": 2,
+  "Verbindungstrecke Plazör": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "changes": [
+  {
+   "run": "Skiweg Laustal",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's status page lists 115 Skiweg Scheid-Laustal as Medium (red); the 2026-27 map draws it blue: the harder red is kept",
+   "date": "2026-12-21",
+   "method": "list"
+  },
+  {
+   "run": "Kerbabfahrt",
+   "from": 2,
+   "to": 3,
+   "way": "24403170",
+   "source": "the resort's status page lists 110 Kerbabfahrt as Expert (black); the 2026-27 map draws its top black and its lower part red: the whole run takes the harder black (docs/TRAIL_RATINGS.md)",
+   "date": "2026-12-21",
+   "method": "list"
+  },
+  {
+   "run": "Schönjochabfahrt",
+   "from": 3,
+   "to": 2,
+   "way": "1486288660",
+   "source": "the name Schönjochabfahrt is now red only: its short black piece by the Wonnealm (way 1486288660) is drawn on the 2026-27 map as the black link from 55 Schönjochabfahrt West (listed Expert) and is renamed to it, still black; the rest of 52 Schönjochabfahrt is red as the status page lists it (Medium) and the map draws it",
+   "date": "2026-12-21",
+   "method": "list"
+  }
+ ],
+ "hide": {
+  "Brunnenschlucht (Variante)": {
+   "reason": "a freeride variant in OpenStreetMap; the resort's map draws only its 12 numbered ski routes, all on this map",
+   "sources": [
+    "Serfaus-Fiss-Ladis piste map 2026-27 (skimap.org map 47888, made 2026-10-12, read 2026-12-21): no line drawn there",
+    "the resort's live ski-area status page (serfaus-fiss-ladis.at, every piste, ski route and lift, read 2026-12-21): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Böderkopfe (Variante)": {
+   "reason": "a freeride variant in OpenStreetMap; the resort's map draws only its 12 numbered ski routes, all on this map",
+   "sources": [
+    "Serfaus-Fiss-Ladis piste map 2026-27 (skimap.org map 47888, made 2026-10-12, read 2026-12-21): no line drawn there",
+    "the resort's live ski-area status page (serfaus-fiss-ladis.at, every piste, ski route and lift, read 2026-12-21): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Furglersee (Variante)": {
+   "reason": "a freeride variant in OpenStreetMap; the resort's map draws only its 12 numbered ski routes, all on this map",
+   "sources": [
+    "Serfaus-Fiss-Ladis piste map 2026-27 (skimap.org map 47888, made 2026-10-12, read 2026-12-21): no line drawn there",
+    "the resort's live ski-area status page (serfaus-fiss-ladis.at, every piste, ski route and lift, read 2026-12-21): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Hinterer Brunnenkopf Nord (Variante)": {
+   "reason": "a freeride variant in OpenStreetMap; the resort's map draws only its 12 numbered ski routes, all on this map",
+   "sources": [
+    "Serfaus-Fiss-Ladis piste map 2026-27 (skimap.org map 47888, made 2026-10-12, read 2026-12-21): no line drawn there",
+    "the resort's live ski-area status page (serfaus-fiss-ladis.at, every piste, ski route and lift, read 2026-12-21): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Hinterer Brunnenkopf Nord Extrem (Variante)": {
+   "reason": "a freeride variant in OpenStreetMap; the resort's map draws only its 12 numbered ski routes, all on this map",
+   "sources": [
+    "Serfaus-Fiss-Ladis piste map 2026-27 (skimap.org map 47888, made 2026-10-12, read 2026-12-21): no line drawn there",
+    "the resort's live ski-area status page (serfaus-fiss-ladis.at, every piste, ski route and lift, read 2026-12-21): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Kerbboden (Variante)": {
+   "reason": "a freeride variant in OpenStreetMap; the resort's map draws only its 12 numbered ski routes, all on this map",
+   "sources": [
+    "Serfaus-Fiss-Ladis piste map 2026-27 (skimap.org map 47888, made 2026-10-12, read 2026-12-21): no line drawn there",
+    "the resort's live ski-area status page (serfaus-fiss-ladis.at, every piste, ski route and lift, read 2026-12-21): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Kesselrunde (Variante)": {
+   "reason": "a freeride variant in OpenStreetMap; the resort's map draws only its 12 numbered ski routes, all on this map",
+   "sources": [
+    "Serfaus-Fiss-Ladis piste map 2026-27 (skimap.org map 47888, made 2026-10-12, read 2026-12-21): no line drawn there",
+    "the resort's live ski-area status page (serfaus-fiss-ladis.at, every piste, ski route and lift, read 2026-12-21): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Laustal Sprung (Variante)": {
+   "reason": "a freeride variant in OpenStreetMap; the resort's map draws only its 12 numbered ski routes, all on this map",
+   "sources": [
+    "Serfaus-Fiss-Ladis piste map 2026-27 (skimap.org map 47888, made 2026-10-12, read 2026-12-21): no line drawn there",
+    "the resort's live ski-area status page (serfaus-fiss-ladis.at, every piste, ski route and lift, read 2026-12-21): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Lawenskessel (Variante)": {
+   "reason": "a freeride variant in OpenStreetMap; the resort's map draws only its 12 numbered ski routes, all on this map",
+   "sources": [
+    "Serfaus-Fiss-Ladis piste map 2026-27 (skimap.org map 47888, made 2026-10-12, read 2026-12-21): no line drawn there",
+    "the resort's live ski-area status page (serfaus-fiss-ladis.at, every piste, ski route and lift, read 2026-12-21): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Masnerkopgf Westhang (Variante)": {
+   "reason": "a freeride variant in OpenStreetMap; the resort's map draws only its 12 numbered ski routes, all on this map",
+   "sources": [
+    "Serfaus-Fiss-Ladis piste map 2026-27 (skimap.org map 47888, made 2026-10-12, read 2026-12-21): no line drawn there",
+    "the resort's live ski-area status page (serfaus-fiss-ladis.at, every piste, ski route and lift, read 2026-12-21): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Mindersbach (Variante)": {
+   "reason": "a freeride variant in OpenStreetMap; the resort's map draws only its 12 numbered ski routes, all on this map",
+   "sources": [
+    "Serfaus-Fiss-Ladis piste map 2026-27 (skimap.org map 47888, made 2026-10-12, read 2026-12-21): no line drawn there",
+    "the resort's live ski-area status page (serfaus-fiss-ladis.at, every piste, ski route and lift, read 2026-12-21): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Moosbach (Variante)": {
+   "reason": "a freeride variant in OpenStreetMap; the resort's map draws only its 12 numbered ski routes, all on this map",
+   "sources": [
+    "Serfaus-Fiss-Ladis piste map 2026-27 (skimap.org map 47888, made 2026-10-12, read 2026-12-21): no line drawn there",
+    "the resort's live ski-area status page (serfaus-fiss-ladis.at, every piste, ski route and lift, read 2026-12-21): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Moosbachtal (Variante)": {
+   "reason": "a freeride variant in OpenStreetMap; the resort's map draws only its 12 numbered ski routes, all on this map",
+   "sources": [
+    "Serfaus-Fiss-Ladis piste map 2026-27 (skimap.org map 47888, made 2026-10-12, read 2026-12-21): no line drawn there",
+    "the resort's live ski-area status page (serfaus-fiss-ladis.at, every piste, ski route and lift, read 2026-12-21): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Moosbachtal Direkt (Variante)": {
+   "reason": "a freeride variant in OpenStreetMap; the resort's map draws only its 12 numbered ski routes, all on this map",
+   "sources": [
+    "Serfaus-Fiss-Ladis piste map 2026-27 (skimap.org map 47888, made 2026-10-12, read 2026-12-21): no line drawn there",
+    "the resort's live ski-area status page (serfaus-fiss-ladis.at, every piste, ski route and lift, read 2026-12-21): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Obere Scheid (Variante)#": {
+   "reason": "a freeride variant in OpenStreetMap; the resort's map draws only its 12 numbered ski routes, all on this map",
+   "sources": [
+    "Serfaus-Fiss-Ladis piste map 2026-27 (skimap.org map 47888, made 2026-10-12, read 2026-12-21): no line drawn there",
+    "the resort's live ski-area status page (serfaus-fiss-ladis.at, every piste, ski route and lift, read 2026-12-21): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Pezidsattel Ost (Variante)": {
+   "reason": "a freeride variant in OpenStreetMap; the resort's map draws only its 12 numbered ski routes, all on this map",
+   "sources": [
+    "Serfaus-Fiss-Ladis piste map 2026-27 (skimap.org map 47888, made 2026-10-12, read 2026-12-21): no line drawn there",
+    "the resort's live ski-area status page (serfaus-fiss-ladis.at, every piste, ski route and lift, read 2026-12-21): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Riefenkopfgrad (Variante)": {
+   "reason": "a freeride variant in OpenStreetMap; the resort's map draws only its 12 numbered ski routes, all on this map",
+   "sources": [
+    "Serfaus-Fiss-Ladis piste map 2026-27 (skimap.org map 47888, made 2026-10-12, read 2026-12-21): no line drawn there",
+    "the resort's live ski-area status page (serfaus-fiss-ladis.at, every piste, ski route and lift, read 2026-12-21): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Riefenkopfrinne (Variante)": {
+   "reason": "a freeride variant in OpenStreetMap; the resort's map draws only its 12 numbered ski routes, all on this map",
+   "sources": [
+    "Serfaus-Fiss-Ladis piste map 2026-27 (skimap.org map 47888, made 2026-10-12, read 2026-12-21): no line drawn there",
+    "the resort's live ski-area status page (serfaus-fiss-ladis.at, every piste, ski route and lift, read 2026-12-21): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Sattel-Süd (Variante)": {
+   "reason": "a freeride variant in OpenStreetMap; the resort's map draws only its 12 numbered ski routes, all on this map",
+   "sources": [
+    "Serfaus-Fiss-Ladis piste map 2026-27 (skimap.org map 47888, made 2026-10-12, read 2026-12-21): no line drawn there",
+    "the resort's live ski-area status page (serfaus-fiss-ladis.at, every piste, ski route and lift, read 2026-12-21): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Sprung (Variante)": {
+   "reason": "a freeride variant in OpenStreetMap; the resort's map draws only its 12 numbered ski routes, all on this map",
+   "sources": [
+    "Serfaus-Fiss-Ladis piste map 2026-27 (skimap.org map 47888, made 2026-10-12, read 2026-12-21): no line drawn there",
+    "the resort's live ski-area status page (serfaus-fiss-ladis.at, every piste, ski route and lift, read 2026-12-21): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Urgtal (Variante)": {
+   "reason": "a freeride variant in OpenStreetMap; the resort's map draws only its 12 numbered ski routes, all on this map",
+   "sources": [
+    "Serfaus-Fiss-Ladis piste map 2026-27 (skimap.org map 47888, made 2026-10-12, read 2026-12-21): no line drawn there",
+    "the resort's live ski-area status page (serfaus-fiss-ladis.at, every piste, ski route and lift, read 2026-12-21): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Wonnenhang (Variante)": {
+   "reason": "a freeride variant in OpenStreetMap; the resort's map draws only its 12 numbered ski routes, all on this map",
+   "sources": [
+    "Serfaus-Fiss-Ladis piste map 2026-27 (skimap.org map 47888, made 2026-10-12, read 2026-12-21): no line drawn there",
+    "the resort's live ski-area status page (serfaus-fiss-ladis.at, every piste, ski route and lift, read 2026-12-21): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Fidriolabfahrt": {
+   "reason": "a run by the Fidriol lift in OpenStreetMap; not a run on the resort's list or map",
+   "sources": [
+    "Serfaus-Fiss-Ladis piste map 2026-27 (skimap.org map 47888, made 2026-10-12, read 2026-12-21): no line drawn there",
+    "the resort's live ski-area status page (serfaus-fiss-ladis.at, every piste, ski route and lift, read 2026-12-21): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Fidriollift": {
+   "reason": "a lift in OpenStreetMap that the resort neither lists nor draws",
+   "sources": [
+    "Serfaus-Fiss-Ladis piste map 2026-27 (skimap.org map 47888, made 2026-10-12, read 2026-12-21): no lift drawn there",
+    "the resort's live ski-area status page (serfaus-fiss-ladis.at, every piste, ski route and lift, read 2026-12-21): not listed among its 38 lifts"
+   ],
+   "kind": "not_on_map"
+  }
+ },
+ "lifts": [
+  "12er-Bahn",
+  "Almbahn",
+  "Alpkopfbahn",
+  "Arrezjochbahn",
+  "Familienbahn Gampen",
+  "Gamplelift",
+  "Kleinlift Laustal",
+  "Kleinlift Lazid",
+  "Komperdellbahn",
+  "Königsleithebahn",
+  "Laustalbahn",
+  "Lawensbahn",
+  "Lazidbahn",
+  "Lazidlift",
+  "Masnerkopfbahn",
+  "Moosbahn",
+  "Möseralmbahn",
+  "Möserlift",
+  "Obere Scheidbahn",
+  "Pedruslift Fiss",
+  "Pezidbahn",
+  "Planseggbahn",
+  "Poschilift",
+  "Puinzbahn",
+  "Rastbahn",
+  "Sattelbahn",
+  "Scheidbahn",
+  "Schöngampbahn",
+  "Schönjochbahn I",
+  "Schönjochbahn II",
+  "Schönjöchllift",
+  "Sonnenbahn Ladis-Fiss",
+  "Stierlerhüttelift",
+  "Waldbahn",
+  "Wonnelift"
+ ],
+ "notes_2026_27": "Hand check 2026-12-21 against the resort's status page and its 2026-27 map. Names the page spells differently with the same colour: Alpkopf (Albkopf), Kerbboden (Kerbbodenb), Möser-Wonnelift, Seables, Stierlehütte, Winkl, 12er Sportiv / 12er Abfahrt (Zwölfer), Waldabfahrt Waldbahn (70) and Serfaus (92). Genussabfahrt (16) is listed Medium but drawn black on the 2026-27 map: the harder black is kept. Harbalobabfahrt (81), Trujeabfahrt (129), Peischlkopfabfahrt (133) and Zanbodenabfahrt (105) are left off the list on purpose: OpenStreetMap rates their pieces as the map draws them (81 red with a short black start below the Mittlerer Sattelkopf, 129 and 133 red with short black pieces where black runs join, 105 blue with a red branch from Plansegg), and a whole-run rating from the page would make the black or red pieces easier. Schönjochabfahrt's short black piece by the Wonnealm is the map's black link from 55 Schönjochabfahrt West (config way_names). OpenStreetMap's 'Extrem' is 9 Frommes Extrem, its 'Variante' by the Plazörabfahrt is the page's Verbindungstrecke Plazör (the map's 'Verbindung Plazörabfahrt'), and '110 - Kerbboden' is 110 Kerbabfahrt (way_names). Not drawn as runs: Übungsland and Kids Train (beginner areas), Speedstrecke and FIS-Strecke (race courses the map labels on other pistes), Trailpark Waldbahn (a park), Skiweg Scheid-Lazid (no line of its own on the map; the Lawensabfahrt link from the Lazid top is). Pezid-Rinne is kept: it may be the dashed line the map draws west of the Pezidbahn. Lifts: the page lists 38 lifts; the 4-seater Alpkopf chair, the Sunliner village lift and the Bertas Kinderland carpets are drawn on the map and kept; Kleinlift Laustal is not in OpenStreetMap."
 }
