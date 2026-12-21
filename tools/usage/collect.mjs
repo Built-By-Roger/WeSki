@@ -130,8 +130,8 @@ export const SELF_NAMES = {
   'req:map': 'Map files served (/data)', 'req:graph': 'Directions data served (graph.json)', 'req:weather': 'Weather requests',
   'req:status': 'Resort status requests', 'req:group-create': 'Groups created', 'req:group-ws': 'Group connections opened',
   'req:api': 'Other /api requests', 'out:weather': 'Outside requests: weather sources', 'out:radar': 'Outside requests: radar pictures', 'out:status': 'Outside requests: resort status',
-  'out:resend': 'Sign-in emails sent (Resend)', 'ok:digest': 'Daily map-report job finished',
-  'err:paddle': 'Failed: Paddle purchase messages', 'err:resend': 'Failed: emails (Resend)', 'err:google': 'Failed: Google Play confirmations',
+  'out:resend': 'Sign-in emails sent (Resend)', 'out:brevo': 'Emails sent by the backup sender (Brevo)', 'ok:digest': 'Daily map-report job finished',
+  'err:paddle': 'Failed: Paddle purchase messages', 'err:resend': 'Failed: emails (Resend)', 'err:brevo': 'Failed: emails (Brevo, the backup sender)', 'err:google': 'Failed: Google Play confirmations',
   'err:digest': 'Failed: daily map-report job', 'paddle:refused-ip': 'Refused: purchase messages from non-Paddle addresses',
 };
 
@@ -167,13 +167,14 @@ export async function fromWorker({ today, app, secret, fetchFn = fetch }) {
     if (!res.ok) return { error: `the Worker's count answered HTTP ${res.status}${res.status === 404 ? ' (USAGE_SECRET not set on the Worker?)' : ''}` };
     const { days = {} } = await res.json();
     const resend = Object.entries(days).map(([date, c]) => ({ date, value: c['out:resend'] || 0 }));
+    const brevo = Object.entries(days).map(([date, c]) => ({ date, value: c['out:brevo'] || 0 }));
     const y = days[addDays(today, -1)] || {};
     const selfCount = Object.entries(SELF_NAMES).filter(([k]) => y[k]).map(([k, name]) => [name, y[k]]);
     const failures = Object.entries(y).filter(([k, n]) => k.startsWith('err:') && n > 0);
     // only days before yesterday show the job used to finish: today's run (or the first day the count existed) proves nothing about yesterday
     const before = addDays(today, -1);
     if (!y['ok:digest'] && !y['err:digest'] && Object.entries(days).some(([d, c]) => d < before && c['ok:digest'])) failures.push(['no:digest', 1]);
-    return { series: { resend_day: resend, resend_month: resend }, selfCount, failures, links: linkTaps(days, today) };
+    return { series: { resend_day: resend, resend_month: resend, brevo_day: brevo }, selfCount, failures, links: linkTaps(days, today) };
   } catch (e) {
     return { error: `the Worker's count could not be read: ${e.message}` };
   }
