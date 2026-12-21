@@ -91,31 +91,25 @@
   {
    "name": "Short Cut",
    "pts": [
-    [
-     -74.5433326,
-     46.2234298
-    ],
-    [
-     -74.5434583,
-     46.2237444
-    ],
-    [
-     -74.5434873,
-     46.2240019
-    ],
-    [
-     -74.5438052,
-     46.2246026
-    ],
-    [
-     -74.5442641,
-     46.2254027
-    ]
+    [-74.5433326, 46.2234298],
+    [-74.5434583, 46.2237444],
+    [-74.5434873, 46.2240019],
+    [-74.5438052, 46.2246026],
+    [-74.5442641, 46.2254027]
    ],
    "why": "OpenStreetMap stops Marie-Claude Asselin, Banzaï and Tunnel about 160 m above the top of Short Cut; on the trail map (2025-26 and 2026-27) all three run out into the open area where Short Cut starts. Drawn through their three ends to the top of Short Cut (flat ground, 676 to 670 m)"
   }
  ],
  "keep_traced": [
   "Short Cut"
+ ],
+ "skip_pois": [
+  "T-1",
+  "J-1",
+  "L-1",
+  "L-2",
+  "Chalet 562",
+  "Pump House",
+  "Garage Mi-Montagne"
  ]
 }

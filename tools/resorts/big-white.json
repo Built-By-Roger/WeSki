@@ -54,5 +54,65 @@
  ],
  "isolated_notes": {
   "Mega Snow Coaster Tube Ride": "rule: tubing or sledding lift"
- }
+ },
+ "rename": {
+  "Easy Out": "Rocket Easy Out",
+  "\"Bunny Hill\"": "Kid's Carpet Beginner Area"
+ },
+ "rename_note": "The resort's 2026-27 trail map calls OpenStreetMap's Easy Out (Ridge Rocket top to the Alpine T-bar base) Rocket Easy Out; OpenStreetMap's \"Bunny Hill\" by the beginner carpets is the Kid's Carpet Beginner Area on the resort's grooming page (2026-12-19).",
+ "way_names": {
+  "327502743": "Woodpecker",
+  "374365217": "Home Run"
+ },
+ "way_names_note": "2026-27 trail map: the green beside the lower Bullet Express, from the slow zone at the Telus Park base to the Bullet base, is Woodpecker (OpenStreetMap carries Highway 33 on down); the short green from the Black Forest Express top down to Sundance is Home Run.",
+ "extra_trails": [
+  {
+   "name": "The General",
+   "pts": [
+    [-118.94165, 49.73557],
+    [-118.94265, 49.73443],
+    [-118.94382, 49.73304],
+    [-118.945, 49.73165],
+    [-118.94618, 49.73026],
+    [-118.94727, 49.72912]
+   ],
+   "why": "black on the 2026-27 map and the grooming page: the Powder Chair lift line, between the chair and Shakey Knees. Approximate."
+  },
+  {
+   "name": "Loose Moose Lodge",
+   "pts": [
+    [-118.92743, 49.72094],
+    [-118.9275, 49.7202],
+    [-118.92755, 49.7195],
+    [-118.92752, 49.719],
+    [-118.92745, 49.71871]
+   ],
+   "why": "green kids' adventure trail on the 2026-27 map, in the trees between Hummingbird and Woodcutter. Ends where it meets Woodcutter. Approximate."
+  },
+  {
+   "name": "Enchanted Forest",
+   "glade": true,
+   "pts": [
+    [-118.93581, 49.73948],
+    [-118.9356, 49.738],
+    [-118.9352, 49.7365],
+    [-118.9348, 49.735],
+    [-118.9344, 49.7335],
+    [-118.93408, 49.73233]
+   ],
+   "why": "blue on the grooming page (Alpine T-bar); a tree area named on the 2026-27 map between T-bar Easy Out and the T-bar. Approximate."
+  },
+  {
+   "name": "Black Bear Glades",
+   "glade": true,
+   "pts": [
+    [-118.95052, 49.74499],
+    [-118.952, 49.745],
+    [-118.9535, 49.7449],
+    [-118.955, 49.7448],
+    [-118.95625, 49.74458]
+   ],
+   "why": "black on the grooming page (Gem Lake); named on the 2026-27 map between Black Bear and the Upper Gem Lift Line. Approximate."
+  }
+ ]
 }

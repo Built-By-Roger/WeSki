@@ -1,6 +1,6 @@
 {
- "source": "Whitefish Mountain Resort 2026-27 trail maps (Frontside, Northside, Hellroaring) from skimap.org (map ids 49291, 49292, 49293), read from the picture; the learning-area runs 2nd Street, Central Avenue and The Depot (orange slow-ski labels) are left unrated",
- "fetched": "2026-12-14",
+ "source": "Whitefish Mountain Resort 2026-27 trail maps (Frontside, Northside, Hellroaring) from skimap.org (map ids 49291, 49292, 49293), read from the picture; the learning-area runs 2nd Street, Central Avenue and The Depot (orange slow-ski labels) are left unrated; read again 2026-12-20 (the same three maps)",
+ "fetched": "2026-12-20",
  "runs": {
   "1000 Turns": 2,
   "Alpinglow Alley": 0,
@@ -137,19 +137,11 @@
   "Heritage T-Bar",
   "Home Access Lift"
  ],
- "left_untraced": {
-  "Bad Medicine": "on the 2026-27 trail map (a named glade or area with a diamond); not in OpenStreetMap and not traced",
-  "Big Twig": "on the 2026-27 trail map (a named glade or area with a diamond); not in OpenStreetMap and not traced",
-  "Chappy Hour": "on the 2026-27 trail map (a named glade or area with a diamond); not in OpenStreetMap and not traced",
-  "Little Bavaria": "on the 2026-27 trail map (a named glade or area with a diamond); not in OpenStreetMap and not traced",
-  "Powder Bowl": "on the 2026-27 trail map (a named glade or area with a diamond); not in OpenStreetMap and not traced",
-  "Teepee": "on the 2026-27 trail map (a named glade or area with a diamond); not in OpenStreetMap and not traced",
-  "The Back 9": "on the 2026-27 trail map (a named glade or area with a diamond); not in OpenStreetMap and not traced"
- },
  "lifts_explained": {
   "Home Access Lift": "drawn dashed on the 2026-27 trail map as the access lift between the Home Again run and the village homes; not in OpenStreetMap"
  },
  "hide": {
   "Elk Highlands Chair (Private Homeowner Lift)": "a private homeowner lift in OpenStreetMap; not on the resort's 2026-27 trail maps"
- }
+ },
+ "notes_trace": "2026-12-20: Bad Medicine, Powder Bowl, Little Bavaria, Chappy Hour, Teepee and The Back 9 drawn by hand (approximate, extra_trails); Big Twig is OpenStreetMap's unnamed advanced way 460628557 (way_names)"
 }

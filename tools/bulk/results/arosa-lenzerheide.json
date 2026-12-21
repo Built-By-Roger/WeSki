@@ -1,8 +1,8 @@
 {
  "id": "arosa-lenzerheide",
  "reachable": [
-  375,
-  375
+  368,
+  368
  ],
  "auto_joins": 9,
  "rule_joins": [],
@@ -10,8 +10,8 @@
  "climbing_runs": 0,
  "raised": 0,
  "official": [
-  124,
-  173,
+  235,
+  235,
   0
  ],
  "terrain_res": 1,
@@ -19,9 +19,10 @@
   "other": 100.0
  },
  "notes": [
-  "the resort's outline relation/7119568 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)"
+  "the resort's outline relation/7119568 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Urdenbahn (rides both ways)"
  ],
- "seconds": 83,
+ "seconds": 95,
  "failed": null,
- "built": "2026-12-15"
+ "built": "2026-12-20"
 }

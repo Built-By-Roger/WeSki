@@ -1,23 +1,70 @@
 {
- "source": "Big Rock trail map 2026",
- "fetched": "2026-12-14",
+ "source": "Big Rock trail map (bigrockmaine.com, uploaded 2026-09) and the rated trail list on bigrockmaine.com/mountain/trail-report/ (read 2026-12-20)",
+ "fetched": "2026-12-20",
  "runs": {
-  "Chair Trail": 2,
-  "Dipper": 1,
-  "Elbow": 1,
-  "Family Access": 1,
+  "Space Walk": 0,
+  "Wendell's Way": 0,
+  "Comet": 1,
+  "Family Trail Access": 1,
   "Family Trail": 1,
-  "Galaxy": 1,
-  "Hooch": 2,
-  "Lower Comet": 1,
-  "Lower Outer Orbit": 1,
-  "Lower Uncle Bud's": 1,
-  "Meagan's Way": 1,
   "Milky Way": 1,
-  "Plunge": 1,
-  "Upper Comet": 1,
+  "Outer Orbit": 1,
+  "Re-Entry": 1,
+  "Aurora": 1,
+  "Lower Snake": 1,
+  "Upper Snake": 1,
   "Waterfall": 1,
-  "Wendle's Way": 0
+  "Plunge": 1,
+  "Little Dipper": 1,
+  "Elbow": 1,
+  "Asteroid": 1,
+  "Meagan's Way": 1,
+  "Uncle Bud's": 1,
+  "Galaxy": 1,
+  "Meteor": 1,
+  "Hooch": 2,
+  "Orion": 2,
+  "Chair Trail": 2,
+  "Daz's Way": 2,
+  "Don't Panic": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "lifts": [
+  "Sunrise Quad",
+  "Apollo Triple",
+  "Space Shuttle Carpet",
+  "Mercury Handle Tow"
+ ],
+ "lifts_source": "bigrockmaine.com/mountain/trail-report/ lift table (Sunrise, Apollo, Space Shuttle) and bigrockmaine.com/mountain/ (\"the Apollo Triple, along with our Space Shuttle Carpet and Mercury Handle Tow\"); lifts A to D on the 2026 map",
+ "lifts_explained": {
+  "Mercury Handle Tow": "lift D on the 2026 map, a handle tow at the base beside the lower Family Trail; not in OpenStreetMap (checked 2026-12-20); add as extra_lifts when its position is known"
+ },
+ "hide": {
+  "North Star Double": {
+   "reason": "the old double chair: not on the 2026 map (lifts A to D) and not in the site's lift table, which names the new Sunrise Quad",
+   "sources": [
+    "Big Rock trail map, uploaded 2026-09",
+    "bigrockmaine.com/mountain/trail-report/ lift table"
+   ],
+   "kind": "not_on_list"
+  },
+  "Free Bird": {
+   "reason": "a 136 m OpenStreetMap link from the Apollo Triple top to Outer Orbit beside Re-Entry; not on the 2026 map or the site's trail list",
+   "sources": [
+    "Big Rock trail map, uploaded 2026-09",
+    "bigrockmaine.com/mountain/trail-report/ trail list"
+   ],
+   "kind": "not_on_list"
+  }
+ },
+ "changes": [
+  {
+   "run": "Uncle Bud's",
+   "from": 2,
+   "to": 1,
+   "source": "Big Rock trail map (bigrockmaine.com, uploaded 2026-09) and the rated trail list on bigrockmaine.com/mountain/trail-report/ (read 2026-12-20): the site's trail list rates Uncle Bud's blue (More Difficult) and the map draws it as one blue line; OpenStreetMap had its upper part black",
+   "date": "2026-12-20",
+   "method": "list"
+  }
+ ]
 }

@@ -69,5 +69,38 @@
  },
  "rename": {
   "Don't Bliink": "Don't Blink"
- }
+ },
+ "drop_ways": {
+  "194602316": "OpenStreetMap still draws the old Mori-no Chair (a pair chair); the resort's 2026-27 map (skimap.org 45404) shows the Shin Mori-no Gondola on the same line from Niseko Village: redrawn under extra_lifts as a gondola"
+ },
+ "extra_lifts": [
+  {
+   "name": "Shin Mori-no Gondola",
+   "kind": "gondola",
+   "pts": [
+    [140.67732, 42.84726],
+    [140.6706, 42.85502]
+   ]
+  }
+ ],
+ "extra_trails": [
+  {
+   "name": "Stomping Ground",
+   "pts": [
+    [140.68929, 42.8868],
+    [140.69064, 42.88729],
+    [140.692, 42.88782],
+    [140.69336, 42.88845],
+    [140.69471, 42.8891]
+   ],
+   "note": "Drawn by hand 2026-12-20 (#487) from the Niseko United 2026-27 map (skimap.org 45404): a red run at Hanazono between the Hanazono Hooded Lift #1 and Stairway to Heaven, from below the bend of Stairway to Heaven down beside the lift; OpenStreetMap does not have it. Approximate line on the open ground of the GSI photo."
+  }
+ ],
+ "skip_pois": [
+  "No parking during the night",
+  "EAST棟",
+  "WEST棟",
+  "日本ハーモニー・リゾート株式会社"
+ ],
+ "skip_pois_note": "hand check 2026-12-20 (#487): a parking sign, two building wings ('east block', 'west block') and a company office: not places a skier goes to"
 }

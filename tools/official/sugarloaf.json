@@ -15,6 +15,7 @@
   "Bubblecuffer Extension": 3,
   "Bucksaw": 0,
   "Buckskin": 1,
+  "Burnt Mountain": 3,
   "Burnt Mountain Snowfields": 3,
   "Can't Dog 1": 3,
   "Can't Dog 2": 3,
@@ -26,6 +27,7 @@
   "Cross Haul": 0,
   "Cutter": 1,
   "Double Bitter": 2,
+  "Eastern Territory": 3,
   "Edger 1": 3,
   "Edger 2": 3,
   "Extreme Chute": 3,
@@ -69,6 +71,7 @@
   "Lower Poleline": 0,
   "Lower Scoot": 0,
   "Lower Springboard": 1,
+  "Lower Stub's Trail": 0,
   "Lower Timberline": 0,
   "Lower Tote Road": 0,
   "Lower West Mountain": 0,
@@ -133,7 +136,10 @@
   "Widowmaker": 2,
   "Windrow": 0,
   "Winter's Way Extension": 3,
-  "Yarder": 0
+  "Yarder": 0,
+  "Brackett Basin": 3,
+  "Snowbrook": 0,
+  "Natalie's Birches": 0
  },
  "blue_black": [],
  "lifts": [
@@ -156,5 +162,83 @@
  "lifts_source": "Sugarloaf 2024-25 winter trail map by James Niehues (skimap.org map 36784, the resort's PDF): the printed Lifts table (15 lifts; the 2026 map on skimap.org is the bike park map)",
  "lifts_explained": {
   "CVA Colby T-Bar": "Carrabassett Valley Academy's training T-bar; not in OpenStreetMap (checked 2026-11-22); position unknown: add as extra_lifts when found"
+ },
+ "confirm": {
+  "Burnt Mountain": "Sugarloaf 2026-27 trail map (the resort's PDF on its trail-map page, cdn.sanity.io, made 2026-11-25), read 2026-12-20: an area of its own with a double diamond (experts only), reached by the Burnt Mountain Trail",
+  "Eastern Territory": "Sugarloaf 2026-27 trail map (the resort's PDF on its trail-map page, cdn.sanity.io, made 2026-11-25), read 2026-12-20: an area of its own with a double diamond (experts only) and a description; logged glades and logging roads",
+  "Lower Stub's Trail": "Sugarloaf 2026-27 trail map (the resort's PDF, cdn.sanity.io, made 2026-11-25), read 2026-12-20: 'L. Stub's Trail' with a green circle (easier), beside the Snubber Egress at the base",
+  "Snubber Egress": "Sugarloaf 2026-27 trail map (the resort's PDF on its trail-map page, cdn.sanity.io, made 2026-11-25), read 2026-12-20: in the key as 'Snubber Egress (slower route; no walking required. Connects with trail network at the base of the Snubber lift)'; no level of its own, so OpenStreetMap's is kept",
+  "Whiffletree Egress": "Sugarloaf 2026-27 trail map (the resort's PDF on its trail-map page, cdn.sanity.io, made 2026-11-25), read 2026-12-20: in the key as 'Whiffletree Egress (some walking required)'; no level of its own, so OpenStreetMap's is kept",
+  "Old Winter's Way": "Sugarloaf 2026-27 trail map (the resort's PDF, cdn.sanity.io, made 2026-11-25): numbered in its 'Glades and connecting trails' list (read 2026-12-20); the map gives these no level symbol, so OpenStreetMap's rating is kept",
+  "Tin Pants": "Sugarloaf 2026-27 trail map (the resort's PDF, cdn.sanity.io, made 2026-11-25): numbered in its 'Glades and connecting trails' list (read 2026-12-20); the map gives these no level symbol, so OpenStreetMap's rating is kept",
+  "Sluice Chute": "Sugarloaf 2026-27 trail map (the resort's PDF, cdn.sanity.io, made 2026-11-25): numbered in its 'Glades and connecting trails' list (read 2026-12-20); the map gives these no level symbol, so OpenStreetMap's rating is kept",
+  "Sluice Headwall": "Sugarloaf 2026-27 trail map (the resort's PDF, cdn.sanity.io, made 2026-11-25): numbered in its 'Glades and connecting trails' list (read 2026-12-20); the map gives these no level symbol, so OpenStreetMap's rating is kept",
+  "West Sluice Chute": "Sugarloaf 2026-27 trail map (the resort's PDF, cdn.sanity.io, made 2026-11-25): numbered in its 'Glades and connecting trails' list (read 2026-12-20); the map gives these no level symbol, so OpenStreetMap's rating is kept",
+  "Gin Pole": "Sugarloaf 2026-27 trail map (the resort's PDF, cdn.sanity.io, made 2026-11-25): numbered in its 'Glades and connecting trails' list (read 2026-12-20); the map gives these no level symbol, so OpenStreetMap's rating is kept",
+  "Pick Pole": "Sugarloaf 2026-27 trail map (the resort's PDF, cdn.sanity.io, made 2026-11-25): numbered in its 'Glades and connecting trails' list (read 2026-12-20); the map gives these no level symbol, so OpenStreetMap's rating is kept",
+  "Pinch": "Sugarloaf 2026-27 trail map (the resort's PDF, cdn.sanity.io, made 2026-11-25): numbered in its 'Glades and connecting trails' list (read 2026-12-20); the map gives these no level symbol, so OpenStreetMap's rating is kept",
+  "Bridle Chain": "Sugarloaf 2026-27 trail map (the resort's PDF, cdn.sanity.io, made 2026-11-25): numbered in its 'Glades and connecting trails' list (read 2026-12-20); the map gives these no level symbol, so OpenStreetMap's rating is kept",
+  "Cribworks": "Sugarloaf 2026-27 trail map (the resort's PDF, cdn.sanity.io, made 2026-11-25): numbered in its 'Glades and connecting trails' list (read 2026-12-20); the map gives these no level symbol, so OpenStreetMap's rating is kept",
+  "Birch Hook": "Sugarloaf 2026-27 trail map (the resort's PDF, cdn.sanity.io, made 2026-11-25): numbered in its 'Glades and connecting trails' list (read 2026-12-20); the map gives these no level symbol, so OpenStreetMap's rating is kept",
+  "Bucksaw X-Cut": "Sugarloaf 2026-27 trail map (the resort's PDF, cdn.sanity.io, made 2026-11-25): numbered in its 'Glades and connecting trails' list (read 2026-12-20); the map gives these no level symbol, so OpenStreetMap's rating is kept",
+  "Mid Station X-Cut": "Sugarloaf 2026-27 trail map (the resort's PDF, cdn.sanity.io, made 2026-11-25): numbered in its 'Glades and connecting trails' list (read 2026-12-20); the map gives these no level symbol, so OpenStreetMap's rating is kept",
+  "Moose Alley": "Sugarloaf 2026-27 trail map (the resort's PDF, cdn.sanity.io, made 2026-11-25): numbered in its 'Glades and connecting trails' list (read 2026-12-20); the map gives these no level symbol, so OpenStreetMap's rating is kept",
+  "Windrow Extension": "Sugarloaf 2026-27 trail map (the resort's PDF, cdn.sanity.io, made 2026-11-25): numbered in its 'Glades and connecting trails' list (read 2026-12-20); the map gives these no level symbol, so OpenStreetMap's rating is kept",
+  "Picaroon": "Sugarloaf 2026-27 trail map (the resort's PDF, cdn.sanity.io, made 2026-11-25): numbered in its 'Glades and connecting trails' list (read 2026-12-20); the map gives these no level symbol, so OpenStreetMap's rating is kept",
+  "Lower Spillway": "Sugarloaf 2026-27 trail map (the resort's PDF, cdn.sanity.io, made 2026-11-25): numbered in its 'Glades and connecting trails' list (read 2026-12-20); the map gives these no level symbol, so OpenStreetMap's rating is kept",
+  "Tote Road X-Cut": "Sugarloaf 2026-27 trail map (the resort's PDF, cdn.sanity.io, made 2026-11-25): numbered in its 'Glades and connecting trails' list (read 2026-12-20); the map gives these no level symbol, so OpenStreetMap's rating is kept",
+  "Schipper's Streak": "Sugarloaf 2026-27 trail map (the resort's PDF, cdn.sanity.io, made 2026-11-25): numbered in its 'Glades and connecting trails' list (read 2026-12-20); the map gives these no level symbol, so OpenStreetMap's rating is kept",
+  "Brackett Basin": "Sugarloaf 2026-27 trail map (the resort's PDF, cdn.sanity.io, made 2026-11-25): the double-diamond Brackett Basin area, with its own heading box",
+  "Snowbrook": "Sugarloaf 2026-27 trail map (the resort's PDF, cdn.sanity.io, made 2026-11-25): labelled with the green circle along the lower Snubber/Gondola line to lift G",
+  "Natalie's Birches": "Sugarloaf 2026-27 trail map (the resort's PDF, cdn.sanity.io, made 2026-11-25): labelled with the green circle from the base down past the Sugarloaf Inn"
+ },
+ "changes": [
+  {
+   "run": "Eastern Territory",
+   "from": 2,
+   "to": 3,
+   "source": "Sugarloaf 2026-27 trail map (the resort's PDF, cdn.sanity.io, made 2026-11-25): the Eastern Territory area carries the double diamond (experts only) in its label and in its heading box",
+   "date": "2026-12-20",
+   "method": "eye"
+  },
+  {
+   "run": "Burnt Mountain",
+   "from": 2,
+   "to": 3,
+   "source": "Sugarloaf 2026-27 trail map (the resort's PDF, cdn.sanity.io, made 2026-11-25): the Burnt Mountain area (OpenStreetMap 'Burnt Mountain Sidecountry Area') carries the double diamond (experts only)",
+   "date": "2026-12-20",
+   "method": "eye"
+  },
+  {
+   "run": "Brackett Basin",
+   "from": 2,
+   "to": 3,
+   "source": "Sugarloaf 2026-27 trail map (the resort's PDF, cdn.sanity.io, made 2026-11-25): the Brackett Basin area carries the double diamond (experts only) in its label and in its heading box",
+   "date": "2026-12-20",
+   "method": "eye"
+  }
+ ],
+ "hide": {
+  "Pipeline": {
+   "reason": "a 470 m piece beside Condo X-Cut and Slasher that OpenStreetMap names; the resort's 2026-27 map neither labels nor lists it",
+   "sources": [
+    "Sugarloaf 2026-27 trail map (the resort's PDF, cdn.sanity.io, made 2026-11-25): not labelled on the map and not in its Snowfields, Glades and connecting trails, or Burnt Mountain and Brackett Basin lists (read 2026-12-20)"
+   ],
+   "kind": "not_on_map"
+  },
+  "Stomping Ground": {
+   "reason": "a 533 m piece beside Spurline, Peavy X-Cut and Candy Side that OpenStreetMap names; the resort's 2026-27 map neither labels nor lists it",
+   "sources": [
+    "Sugarloaf 2026-27 trail map (the resort's PDF, cdn.sanity.io, made 2026-11-25): not labelled on the map and not in its Snowfields, Glades and connecting trails, or Burnt Mountain and Brackett Basin lists (read 2026-12-20)"
+   ],
+   "kind": "not_on_map"
+  },
+  "Winter's Way Crosscut": {
+   "reason": "a 116 m piece from Sluice Chute to Upper Winter's Way that OpenStreetMap names; the resort's 2026-27 map neither labels nor lists it (its Winter's Way Ext. is a separate line, drawn as Winter's Way Extension)",
+   "sources": [
+    "Sugarloaf 2026-27 trail map (the resort's PDF, cdn.sanity.io, made 2026-11-25): not labelled on the map and not in its Snowfields, Glades and connecting trails, or Burnt Mountain and Brackett Basin lists (read 2026-12-20)"
+   ],
+   "kind": "not_on_map"
+  }
  }
 }

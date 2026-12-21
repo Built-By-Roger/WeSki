@@ -32,5 +32,155 @@
  "terrain_shares": {
   "1m": 100.0
  },
- "hold": "only 25 of 34 run pieces reachable from a lift; 7 runs no lift reaches"
+ "rename": {
+  "Lower Androscogin": "Lower Androscoggin",
+  "Upper Androscogin": "Upper Androscoggin",
+  "Dead Cambride": "The Dead",
+  "Upper sunday": "Upper Sunday",
+  "Wisserunsett": "Wesserunsett",
+  "St John": "St. John"
+ },
+ "way_names": {
+  "773909730": "Lazy River",
+  "1443374091": "Kenduskeag"
+ },
+ "split_ways": {
+  "262778255": [
+   [-70.62971, 44.57766],
+   "Upper Allagash",
+   "Lower Allagash"
+  ],
+  "20262778255": [
+   [-70.61917, 44.57598],
+   "",
+   "Songo"
+  ],
+  "40262778255": [
+   [-70.61691, 44.576],
+   "",
+   "Moose"
+  ],
+  "773909732": [
+   [-70.62542, 44.58562],
+   "Upper Bagaduce",
+   "Upper Saco"
+  ],
+  "20773909732": [
+   [-70.61797, 44.58419],
+   "",
+   "Lower Saco"
+  ],
+  "773909733": [
+   [-70.62105, 44.58245],
+   "",
+   "Lower Bagaduce"
+  ]
+ },
+ "extra_trails": [
+  {
+   "name": "Kennebago",
+   "pts": [
+    [-70.62448, 44.57751],
+    [-70.6235, 44.5766],
+    [-70.6222, 44.5763],
+    [-70.6208, 44.576],
+    [-70.6198, 44.5758],
+    [-70.61917, 44.57598]
+   ],
+   "note": "Drawn by hand from the resort's trail map (AlpineMapNew, on skiblackmountain.org's trail report, 2026-12-20): OpenStreetMap does not have this run. Approximate line: from Penobscot down to where Lower Allagash, Sandy and Songo meet; no cut shows on the aerial photo (wooded)."
+  },
+  {
+   "name": "Sandy",
+   "pts": [
+    [-70.61917, 44.57598],
+    [-70.6191, 44.5765],
+    [-70.61914, 44.57695]
+   ],
+   "note": "Drawn by hand from the resort's trail map (AlpineMapNew, on skiblackmountain.org's trail report, 2026-12-20): OpenStreetMap does not have this run. Approximate line: the short link from the foot of Lower Allagash to Lower Rapid."
+  },
+  {
+   "name": "Sticky",
+   "pts": [
+    [-70.6205, 44.57842],
+    [-70.6195, 44.57835],
+    [-70.6185, 44.5782],
+    [-70.6177, 44.57802],
+    [-70.61688, 44.5778]
+   ],
+   "note": "Drawn by hand from the resort's trail map (AlpineMapNew, on skiblackmountain.org's trail report, 2026-12-20): OpenStreetMap does not have this run. Approximate line: beside the Summit Lift on its north side, from Upper Sunday down to Rangeley."
+  },
+  {
+   "name": "Bean",
+   "pts": [
+    [-70.6152, 44.5786],
+    [-70.615, 44.5781],
+    [-70.61465, 44.5776]
+   ],
+   "note": "Drawn by hand from the resort's trail map (AlpineMapNew, on skiblackmountain.org's trail report, 2026-12-20): OpenStreetMap does not have this run. Approximate line: the short beginner run from Magalloway to the base of the Summit Lift."
+  },
+  {
+   "name": "Big Eddy Glades",
+   "glade": true,
+   "pts": [
+    [-70.61677, 44.57995],
+    [-70.6164, 44.5796],
+    [-70.616, 44.57925],
+    [-70.61555, 44.5789]
+   ],
+   "note": "Drawn by hand from the resort's trail map (AlpineMapNew, on skiblackmountain.org's trail report, 2026-12-20): OpenStreetMap does not have this run. Approximate line: the glade between Ellis and Aroostook."
+  },
+  {
+   "name": "Duck Trap",
+   "pts": [
+    [-70.62079, 44.58356],
+    [-70.6197, 44.5827],
+    [-70.6185, 44.5818],
+    [-70.6172, 44.5809],
+    [-70.61588, 44.58003]
+   ],
+   "note": "Drawn by hand from the resort's trail map (AlpineMapNew, on skiblackmountain.org's trail report, 2026-12-20): OpenStreetMap does not have this run. Approximate line: backcountry, from Bagaduce down to Lower Sunday between Lower Bagaduce and Wilson Stream."
+  },
+  {
+   "name": "Wilson Stream",
+   "pts": [
+    [-70.6194, 44.5839],
+    [-70.618, 44.5829],
+    [-70.6168, 44.5818],
+    [-70.616, 44.5808],
+    [-70.6155, 44.57993]
+   ],
+   "note": "Drawn by hand from the resort's trail map (AlpineMapNew, on skiblackmountain.org's trail report, 2026-12-20): OpenStreetMap does not have this run. Approximate line: backcountry, from the link between Bagaduce and Lower Saco down to Lower Sunday."
+  },
+  {
+   "name": "St George",
+   "pts": [
+    [-70.62438, 44.58578],
+    [-70.6235, 44.5865],
+    [-70.6215, 44.5867],
+    [-70.6195, 44.5862],
+    [-70.6175, 44.5853],
+    [-70.61593, 44.58398]
+   ],
+   "note": "Drawn by hand from the resort's trail map (AlpineMapNew, on skiblackmountain.org's trail report, 2026-12-20): OpenStreetMap does not have this run. Approximate line: backcountry, the highest of the three runs off Upper Bagaduce, above Upper Saco, down to Lower Saco; position on the ground not known closely."
+  },
+  {
+   "name": "Mousam",
+   "pts": [
+    [-70.62229, 44.58607],
+    [-70.6205, 44.5861],
+    [-70.6188, 44.5853],
+    [-70.6172, 44.5846],
+    [-70.61626, 44.58399]
+   ],
+   "note": "Drawn by hand from the resort's trail map (AlpineMapNew, on skiblackmountain.org's trail report, 2026-12-20): OpenStreetMap does not have this run. Approximate line: backcountry, from Upper Saco down to Lower Saco, between Upper Saco and St George; position on the ground not known closely."
+  }
+ ],
+ "links": [
+  [
+   "Summit Lift (top)",
+   "trail:Moxie",
+   "hike"
+  ]
+ ],
+ "hold": "ready, waiting for the controller: hand check 2026-12-20 (#487) fixed the gate's problem (all 47 run pieces reachable; the backcountry runs reached by a walk up Moxie) and checked every rating against the resort's trail report; lift this hold to list the mountain"
 }

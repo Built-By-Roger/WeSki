@@ -19,7 +19,7 @@
   "Christmas Ridge": 1,
   "Cold Springs Chutes": 3,
   "Cold Springs Cut Off": 1,
-  "Cozy": 2,
+  "Cozy": 1,
   "Cut Off": 2,
   "Easter Bowl": 2,
   "Exhibition": 2,
@@ -31,7 +31,7 @@
   "Gretchen's Gold": 0,
   "Greyhawk": 2,
   "Gun Tower Lane": 0,
-  "Hemingway": 2,
+  "Hemingway": 1,
   "Hour Glass": 1,
   "I-80": 1,
   "Inhibition": 3,
@@ -141,20 +141,53 @@
   "Roundhouse Express Gondola",
   "Seattle Ridge"
  ],
- "left_untraced": [
-  "29 Turns",
-  "Bear Den",
-  "Lookout Lane",
-  "Lower Picabo's St",
-  "Mid Cozy",
-  "Mid Hemingway",
-  "Mid Limelight",
-  "Mid Picabo's St",
-  "Pioneer Bowl",
-  "Ridge S. Slopes",
-  "Sheep Camp",
-  "Tim's",
-  "Upper Picabo's St",
-  "Wolverton"
+ "left_untraced": {
+  "29 Turns": "black glade area west of Seattle Ridge beside Numbers, labelled on the 2026 trail map with no run line drawn; not in OpenStreetMap",
+  "Bear Den": "black, in the trees of the Olympic Ridge area, labelled on the 2026 trail map with no run line drawn; not in OpenStreetMap",
+  "Sheep Camp": "blue, in the Olympic Ridge area below Bear Den, labelled on the 2026 trail map with no run line drawn; not in OpenStreetMap",
+  "Pioneer Bowl": "black, in the trees beside Sleeping Bear, labelled on the 2026 trail map with no run line drawn; not in OpenStreetMap",
+  "Tim's": "black, below Mid-River Lane beside Lower Canyon, labelled on the 2026 trail map with no run line drawn; not in OpenStreetMap",
+  "Wolverton": "blue, on the open slope above Christmas Lane near the Christmas lift, labelled on the 2026 trail map with no run line drawn; not in OpenStreetMap and no strip on the aerial photo to follow",
+  "Ridge S. Slopes": "blue, the open south slopes of Ridge between Christmas Bowl and the Christmas lift, labelled on the 2026 trail map with no run line drawn; not in OpenStreetMap"
+ },
+ "same_as": {
+  "Mid Cozy": "Cozy",
+  "Mid Hemingway": "Hemingway",
+  "Mid Limelight": "Limelight",
+  "Upper Picabo's St": "Picabo's Street",
+  "Mid Picabo's St": "Picabo's Street",
+  "Lower Picabo's St": "Lower Picabo's"
+ },
+ "note_same_as": "the 2026 map names sections (Upper, Mid, Lower) of runs OpenStreetMap draws as fewer lines: Mid Cozy and Mid Hemingway are OpenStreetMap's Cozy and Hemingway (with their Lower sections), Mid Limelight is Limelight (black) between Upper and Lower Limelight, Upper and Mid Picabo's St are Picabo's Street (both black), Lower Picabo's St is Lower Picabo's (blue)",
+ "left_untraced_note": "2026-12-20 hand check: each place read on the 2026 map (skimap.org 45002, 4000 px PDF); the other entries of the old list are now named (Lookout Lane) or explained under same_as",
+ "changes": [
+  {
+   "run": "Cozy",
+   "from": 2,
+   "to": 1,
+   "source": "Sun Valley Bald Mountain 2026 trail map (skimap.org 45002, 4000 px PDF, the newest): no bare Cozy label; Upper Cozy carries a black diamond, Mid Cozy and Lower Cozy a blue square and a blue line. OpenStreetMap's Cozy line starts at the bottom of Upper Cozy and is the Mid and Lower sections, so it is blue",
+   "date": "2026-12-20",
+   "method": "eye",
+   "first_read_by": "hand check session, zoomed crop",
+   "second_read": {
+    "to": 1,
+    "by": "second reader given only the map crops and the legend (Mid certain, Lower fairly sure)",
+    "date": "2026-12-20"
+   }
+  },
+  {
+   "run": "Hemingway",
+   "from": 2,
+   "to": 1,
+   "source": "Sun Valley Bald Mountain 2026 trail map (skimap.org 45002, 4000 px PDF, the newest): no bare Hemingway label; Upper Hemingway carries a black diamond, Mid Hemingway and Lower Hemingway a blue square and a blue line. OpenStreetMap's Hemingway line starts at the bottom of Upper Hemingway and is the Mid and Lower sections, so it is blue",
+   "date": "2026-12-20",
+   "method": "eye",
+   "first_read_by": "hand check session, zoomed crop",
+   "second_read": {
+    "to": 1,
+    "by": "second reader given only the map crops and the legend (Mid certain, Lower fairly sure)",
+    "date": "2026-12-20"
+   }
+  }
  ]
 }
