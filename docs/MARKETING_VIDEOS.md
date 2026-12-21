@@ -39,6 +39,16 @@ take as they are.
   rest is made.
 - **Captions** are in the brand's voice (SkiWithMe, by Built By Roger LLC), short and friendly, with a question or a
   call to comment where it fits, then the hashtags, then the credits last.
+- **Every caption sells the whole app** (owner, 2026-12-21), not only the video's subject, so nobody thinks SkiWithMe is
+  only a map: one added sentence naming its main uses (live tracking of you and your friends in 3D, ski stats, groups,
+  directions, weather), plus the free / pass line. Weather: "Plan your day with the mountain weather and tomorrow's ski
+  score, then track your runs, your ski stats and your friends live on the 3D map, all in SkiWithMe. The map, tracking,
+  stats and weather are free; the full week's forecast, directions and creating a group come with a SkiWithMe Pass."
+  Flyover: "Explore every run in 3D, then ski it with SkiWithMe: …". Guess: "Every mountain in 3D, plus live tracking of
+  you, your crew and your ski stats, free in SkiWithMe." Feature videos keep their own sentence and pass note and add
+  "Plus …, all in one app." with two or three other uses. Free and pass as in `docs/PAID_TIER.md`: free are the map,
+  tracking, today's stats, joining a group, the weather sheet and today's and tomorrow's score; the pass brings
+  directions, creating a group, all saved days and the full Forecast.
 - **Credits only where a licence asks:** "Map data © OpenStreetMap contributors" on every video (they all show the
   map); outside the US the terrain's credit (for example "Terrain: IGN RGE ALTI (Licence Ouverte)"); the weather only for
   services whose licence asks for it ("Weather: MET Norway", MeteoSwiss, GeoSphere Austria, Météo-France, Environment
