@@ -1,0 +1,34 @@
+{
+ "id": "mount-sunapee",
+ "name": "Mount Sunapee",
+ "trail_map": {
+  "season": "2025-26",
+  "year": null,
+  "source": "Mount Sunapee 2025-26 trail map by James Niehues (skimap.org map 41915), the symbol on each label read by hand from enlarged crops",
+  "url": null,
+  "skimap_area": "357",
+  "skimap_map": "41915",
+  "read_on": "2026-11-23"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Mount Sunapee 2025-26 trail map by James Niehues (skimap.org map 41915), the symbol on each label read by hand from enlarged crops",
+  "fetched": "2026-11-23"
+ },
+ "osm": {
+  "built": "2026-11-23"
+ },
+ "terrain": {
+  "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

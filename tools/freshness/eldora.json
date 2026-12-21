@@ -1,0 +1,40 @@
+{
+ "id": "eldora",
+ "name": "Eldora",
+ "trail_map": {
+  "season": "2025-26",
+  "year": null,
+  "source": "Eldora 2025-26 alpine trail map (skimap.org map 45873), read by hand; EX (extreme terrain) stored as double black",
+  "url": null,
+  "skimap_area": "508",
+  "skimap_map": "45873",
+  "read_on": "2026-11-23"
+ },
+ "feed": [
+  {
+   "kind": "mtnpowder",
+   "id": "56",
+   "read_on": null
+  }
+ ],
+ "ratings": {
+  "source": "Eldora 2025-26 alpine trail map (skimap.org map 45873), read by hand; EX (extreme terrain) stored as double black",
+  "fetched": "2026-11-23"
+ },
+ "osm": {
+  "built": "2026-11-23"
+ },
+ "terrain": {
+  "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

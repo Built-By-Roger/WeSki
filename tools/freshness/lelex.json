@@ -1,0 +1,34 @@
+{
+ "id": "lelex",
+ "name": "Lélex",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station monts-jura, sector Lélex - Crozet), 2026-12-17",
+  "url": null,
+  "skimap_area": "938",
+  "skimap_map": null,
+  "read_on": "2026-12-17"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station monts-jura, sector Lélex - Crozet), 2026-12-17",
+  "fetched": "2026-12-17"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "IGN RGE ALTI 1 m (other 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "ign"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

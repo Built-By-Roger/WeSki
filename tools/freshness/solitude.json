@@ -1,0 +1,40 @@
+{
+ "id": "solitude",
+ "name": "Solitude",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": null,
+  "url": null,
+  "skimap_area": "225",
+  "skimap_map": null,
+  "read_on": null
+ },
+ "feed": [
+  {
+   "kind": "mtnpowder",
+   "id": "65",
+   "read_on": "2026-11-21"
+  }
+ ],
+ "ratings": {
+  "source": "Solitude trail report (resort feed, mtnpowder.com resortId 65)",
+  "fetched": "2026-11-21"
+ },
+ "osm": {
+  "built": "2026-11-23"
+ },
+ "terrain": {
+  "source": "USGS 3DEP 1 m LiDAR DEM (public domain)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

@@ -1,7 +1,8 @@
 # Hand check: the method, one mountain at a time
 
 Written 2026-12-15 (issue #487) after Vail, Breckenridge, Park City and Keystone. A session with no other context can
-follow it. The order of mountains is `tools/bulk/hand-check-priority.md`. Read `CLAUDE.md` first; its rules apply.
+follow it. The order of mountains is the re-check queue (`docs/MAP_FRESHNESS.md`; before it,
+`tools/bulk/hand-check-priority.md`). Read `CLAUDE.md` first; its rules apply.
 Leave Whistler Blackcomb, Banff Sunshine and Wolf Creek alone, and never touch `claude/ratings-r1`.
 
 ## Standing rules (they apply the moment they are added)
@@ -41,6 +42,52 @@ export PW_CHROMIUM=/opt/pw-browsers/chromium
 - Keep a copy of what skiers have now, to compare against:
   `curl -s -A weski-build -o <scratch>/live/<id>/resort.json https://skiwithme.builtbyroger.app/data/<id>/resort.json`
   (it has no routing graph; that file is pass-gated).
+
+## The checklist, in a fixed order (2026-12-20, #620)
+
+Every check, every time, in this order, under the "Standing rules" section of this file (the owner's rules for every
+hand-check session; a new rule there applies at once, without asking). `python3 tools/recheck.py <id>` runs the automatic ones (A) and prints a
+PASS / FAIL / LOOK / SKIP line for each, then a summary; add `--aerial` for the aerial check (slow), `--no-build` to
+check the map on disk without rebuilding. It never uploads. The judgement steps (J) are the session's.
+
+| # | Step | | Tool (details in "Per mountain" below) |
+| --- | --- | --- | --- |
+| 1 | Newest trail map first: skimap.org, then the resort's own site | A + J | `recheck.py` step 1 shows skimap.org's newest winter map; look on the resort's site too, it is often newer |
+| 2 | No open Map Studio edit | A | `git ls-remote origin refs/heads/studio/<id>` |
+| 3 | Map on disk, copy of the live map | A | `maps_r2.mjs pull <id>`, the live `resort.json` |
+| 4 | Rebuild with today's OpenStreetMap, read the score card | A + J | `pipeline.py <id> --no-index --fresh-osm` |
+| 5 | Compare with the live map; explain every change | A + J | runs, lifts, places new, gone or 15 m longer or shorter |
+| 6 | Ratings against the resort's own list (and the newest map's) | A + J | `official_ratings.py check`; the card's "rated by guess" |
+| 7 | Does it exist? | A + J | `verify_exists.py <id> <osm> --list` |
+| 8 | Lifts on the resort's list, and their kinds | A + J | official json `lifts`, `lifts_explained` |
+| 9 | Whole resort | A | `whole_check.py <id>` |
+| 10 | Joins and directions | A + J | `check_connections.py` against `tests/fixtures/connections/<id>.json`; look at long joins |
+| 11 | Runs that climb | A + J | `check_downhill.mjs`, `fit_terrain.mjs` |
+| 12 | Safety checks for hand fixes | A | `line_checks.py all <id> --before <live>` |
+| 13 | Aerial photos | A + J | `align_trails.py` (`recheck.py --aerial`) |
+| 14 | Places | J | the list printed by `recheck.py` |
+| 15 | Listed runs missing from OpenStreetMap drawn | J | see below |
+| 16 | Questions settled with the evidence | J | see below |
+| 17 | Rebuild after any config change; steps 4 to 12 again | A | `recheck.py <id>` again |
+| 18 | Tests with only this map on disk | A | `npm test` (step 12 of "Per mountain") |
+| 19 | Checklist row, done table, freshness record | J | `python3 tools/freshness.py set <id> trail_map.season=... trail_map.read_on=... aerial.date=... hand_check.date=...` |
+| 20 | Commit; the controller session pushes it live once tests pass | J | step 15 of "Per mountain" |
+
+**Several sources.** Never rate or hide on one picture alone. The resort's newest trail map (PDF or image), its run
+list or feed, its interactive map where robots.txt allows it, skimap.org's maps of other years, OpenStreetMap, aerial
+photos and the terrain each catch different mistakes. Write each one used, with its date, in the freshness record
+and the official json's `source`.
+
+**Listed runs missing from OpenStreetMap** (step 15): a run on the resort's list or trail map that OpenStreetMap does
+not have is drawn by hand, as Sugarbush's Rob Roy (`extra_trails` in the resort config, with `extra_note` saying the
+source): place it from the trail map (which lifts and runs it starts and ends at, and its neighbours' order), find its
+cut on the aerial photos where there is one, and follow the fall line on the terrain. It is marked approximate in the
+note, and step 11 must not show it climbing. A tree run with no visible cut goes between its neighbours (the
+`run_order` rule in `docs/LINE_ACCURACY.md`), never onto a photo strip.
+
+**Questions** (step 16): settle each one with the evidence (two sources agreeing, the photo and the terrain, the
+resort's own list). Only what the evidence cannot decide goes to the owner: `python3 tools/freshness.py set <id>
+question+="..."`, and in the row. Never make a rating easier, and never hide a named run, on an unclear reading.
 
 ## Per mountain
 
@@ -94,7 +141,9 @@ export PW_CHROMIUM=/opt/pw-browsers/chromium
     `npm test`. `tests/resorts.test.js` and `tests/connections.test.js` must pass for your mountain.
 13. **Row:** add "Full check <date> (#487), sections 3, 3b and 4: ..." to the mountain's row in "Where each mountain
     stands" in `docs/MOUNTAIN_CHECKLIST.md`: what passed, what was fixed, what is left and why. Add it to the done
-    table in `tools/bulk/hand-check-priority.md`.
+    table in `tools/bulk/hand-check-priority.md`. Then the freshness record: every source and its date
+    (`python3 tools/freshness.py set <id> ...`, see `docs/MAP_FRESHNESS.md`). That is what takes the mountain off the
+    re-check queue.
 14. **Commit and push** to your `claude/...` branch after every mountain. Plain subject, what changed for skiers,
     no model names.
 15. **Live:** the owner approved pushing checked maps live once tests pass. The controller session does the push

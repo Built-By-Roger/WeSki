@@ -1,0 +1,34 @@
+{
+ "id": "sugadairakogen-pine-beak",
+ "name": "Sugadairakogen Pine Beak",
+ "trail_map": {
+  "season": null,
+  "year": 2024,
+  "source": "Sugadaira Kogen trail map 2024 (skimap.org 32448): Pine Beak area line colours with legend (green beginner, red intermediate, black advanced); White Peak not read,",
+  "url": null,
+  "skimap_area": null,
+  "skimap_map": "32448",
+  "read_on": "2026-12-15"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Sugadaira Kogen trail map 2024 (skimap.org 32448): Pine Beak area line colours with legend (green beginner, red intermediate, black advanced); White Peak not read,",
+  "fetched": "2026-12-15"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "GSI Japan 5 m DEM (other 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "gsi"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

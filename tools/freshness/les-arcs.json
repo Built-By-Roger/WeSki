@@ -1,0 +1,34 @@
+{
+ "id": "les-arcs",
+ "name": "Les Arcs",
+ "trail_map": {
+  "season": null,
+  "year": 2026,
+  "source": "Paradiski piste map 2026 (la-plagne.com), Les Arcs and Peisey-Vallandry side, line colours read by hand; Natur' runs are drawn black",
+  "url": null,
+  "skimap_area": null,
+  "skimap_map": null,
+  "read_on": "2026-11-18"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Paradiski piste map 2026 (la-plagne.com), Les Arcs and Peisey-Vallandry side, line colours read by hand; Natur' runs are drawn black",
+  "fetched": "2026-11-18"
+ },
+ "osm": {
+  "built": "2026-11-23"
+ },
+ "terrain": {
+  "source": "IGN France RGE ALTI 1 m elevation model (Licence Ouverte)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "ign"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

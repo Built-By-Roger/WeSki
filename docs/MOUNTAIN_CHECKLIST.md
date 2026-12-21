@@ -117,6 +117,8 @@ For a mountain already live, pull its live map first (`node tools/maps_r2.mjs pu
 - [ ] Merged, and the test site shows the new mountain.
 - [ ] Released ("Publishing a release" in `DEVELOPMENT_PROCESS.md`), and the live site serves it.
 - [ ] Its row added to "Where each mountain stands" below.
+- [ ] Its freshness record `tools/freshness/<id>.json` lists every source with its date (the pipeline writes it;
+      add the trail map's season and url by hand, `docs/MAP_FRESHNESS.md`).
 
 ## Where each mountain stands (2026-11-18)
 
