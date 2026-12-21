@@ -5,6 +5,29 @@ follow it. The order of mountains is the re-check queue (`docs/MAP_FRESHNESS.md`
 `tools/bulk/hand-check-priority.md`). Read `CLAUDE.md` first; its rules apply.
 Leave Whistler Blackcomb, Banff Sunshine and Wolf Creek alone, and never touch `claude/ratings-r1`.
 
+## Standing rules (they apply the moment they are added)
+
+The owner's rules for every hand-check session. When the controller sends a new rule, it applies at once to the
+mountain you are on and every mountain after it: do not stop to ask whether to use it, and do not wait for a reply.
+Finish or redo the affected step and carry on. Pausing is only for usage (the controller says so) or a real block.
+
+- **Solve it yourself.** Do not leave "For the owner" items. Settle each one with several sources: the resort's
+  newest trail map (this season's, if out), the resort's site or feed, skimap.org, today's OpenStreetMap, aerial
+  photos (step 9) and terrain. Leave an item only when the sources truly cannot decide it, and say why.
+- **Newest data always:** look for this season's trail map before checking ratings and runs; use today's
+  OpenStreetMap; note the map's date in the row.
+- **Missing listed runs:** a run the resort lists but OpenStreetMap lacks is drawn as an approximate line from the
+  trail map, aerial photos and terrain (the "Rob Roy" method in `tools/resorts/sugarbush.json`), rated as the resort
+  rates it, and marked approximate.
+- **Not on the resort's map:** hide it (`hide` with source and date), unless the resort's site or feed shows it.
+- **Ratings:** the resort's rating wins; never make one easier on an unclear reading.
+- **The aerial check (step 9) is required**, not optional; run it in the background while you do the other steps.
+- **Owner questions first:** when the controller passes on owner items or new rules, do those before the next list.
+- **Live pushes are done by the controller:** list the map under "Ready to go live" in the PR with the commit whose
+  tests passed. Do not push to R2 yourself.
+- **Report** to the controller when a list is done: which maps are ready, what changed for skiers, anything left
+  and why. Then start the next list you were given without waiting.
+
 ## Setup, once per session
 
 ```
@@ -123,8 +146,9 @@ question+="..."`, and in the row. Never make a rating easier, and never hide a n
     re-check queue.
 14. **Commit and push** to your `claude/...` branch after every mountain. Plain subject, what changed for skiers,
     no model names.
-15. **Live:** the owner approved pushing checked maps live once tests pass: `node tools/maps_r2.mjs push <id>`
-    (only if the map changed). A pushed map is live at once. If the push is refused, note it and move on.
+15. **Live:** the owner approved pushing checked maps live once tests pass. The controller session does the push
+    (`node tools/maps_r2.mjs push <id>`, only if the map changed) once the PR's Checks are green: list the map under
+    "Ready to go live" in the PR. A pushed map is live at once.
 
 ## When a mountain counts as "full check"
 
