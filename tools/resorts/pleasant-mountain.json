@@ -33,5 +33,38 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
+ },
+ "rename": {
+  "Upper Haggett's": "Haggett's",
+  "Upper Kancamangus": "Upper Kanc",
+  "Lower Kancamangus": "Lower Kancamagus",
+  "SHERWOOD FOREST": "Sherwood Forest",
+  "Freestyle Terrain Park": "Terrain Park",
+  "Summit Express": "Summit Express Quad"
+ },
+ "extra_trails": [
+  {
+   "name": "Moonshot",
+   "pts": [
+    [-70.8237, 44.0474],
+    [-70.82355, 44.048],
+    [-70.8232, 44.0486],
+    [-70.8229, 44.0491],
+    [-70.82273, 44.04937]
+   ],
+   "note": "Drawn by hand from the Pleasant Mountain 2025-26 trail map: OpenStreetMap does not have this run. Approximate line; check it against the aerial photo before trusting the exact line. From Sunset Boulevard between Haggett's and Sunset Boulevard's western loop, down to the top of The Crossover. Aerial photo (2026-12-20): no clear cut under this line (weak evidence); the nearest strip is Haggett's own, so the line was not moved."
+  },
+  {
+   "name": "Li'l Pine",
+   "pts": [
+    [-70.81695, 44.05835],
+    [-70.8168, 44.05858],
+    [-70.81668, 44.05878]
+   ],
+   "note": "Drawn by hand from the Pleasant Mountain 2025-26 trail map: OpenStreetMap does not have this run. Approximate line; check it against the aerial photo before trusting the exact line. The beginner slope beside the Li'l Pine Carpet at the base."
+  }
+ ],
+ "way_names": {
+  "199805875": "Li'l Pine Carpet"
  }
 }

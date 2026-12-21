@@ -7,8 +7,8 @@ import { CSP, SECURITY_HEADERS } from '../../worker/headers.js';
 /** Requests the live server's code answers here, with the preview's own stores. Everything else (the Map Studio, the
  *  usage pages, map help, App Store and Google Play purchases) stays off. */
 const OWN = [
-  /^\/api\/(config|me|consent|trial|crew|settings)$/, /^\/api\/auth\/[a-z-]+$/, /^\/api\/account\/delete$/, /^\/api\/pass\/upgrade$/,
-  /^\/api\/paddle\/webhook$/, /^\/api\/groups(\/|$)/,
+  /^\/api\/(config|me|consent|trial|crew|settings)$/, /^\/api\/auth\/[a-z-]+(\/[a-z-]+)?$/, /^\/api\/account\/delete$/, /^\/api\/pass\/upgrade$/,
+  /^\/api\/paddle\/webhook$/, /^\/api\/groups(\/|$)/, /^\/api\/family(\/|$)/,
 ];
 export const ownRoute = (path) => OWN.some((re) => re.test(path));
 
@@ -28,8 +28,16 @@ export function sandboxPaddle(env) {
 
 /** The settings the live server's code gets. No map bucket: nothing in that code can change a map from here. */
 export function testEnv(env) {
-  const mail = testers(env).length ? { RESEND_API_KEY: env.RESEND_API_KEY, MAIL_FROM: env.MAIL_FROM } : {};
-  return { ACCOUNTS: env.ACCOUNTS, GROUPS: env.GROUPS, RESORTLOG: env.RESORTLOG, IP_SALT: env.IP_SALT, PAYWALL: 'on', ...mail, ...sandboxPaddle(env) };
+  const list = testers(env);
+  const mail = list.length ? { RESEND_API_KEY: env.RESEND_API_KEY, BREVO_API_KEY: env.BREVO_API_KEY, MAIL_FROM: env.MAIL_FROM } : {};
+  // Sign in with Apple and Google (#625): the same ids as the live site, and only testers' confirmed emails get in
+  // (SIGNIN_ONLY, checked in worker/index.js), so the test site's accounts stay the testers'.
+  const signin = {
+    APPLE_SERVICES_ID: env.APPLE_SERVICES_ID, APPLE_TEAM_ID: env.APPLE_TEAM_ID, APPLE_KEY_ID: env.APPLE_KEY_ID,
+    APPLE_SIGNIN_KEY: env.APPLE_SIGNIN_KEY, GOOGLE_WEB_CLIENT_ID: env.GOOGLE_WEB_CLIENT_ID, GOOGLE_IOS_CLIENT_ID: env.GOOGLE_IOS_CLIENT_ID,
+    SIGNIN_ONLY: list,
+  };
+  return { ACCOUNTS: env.ACCOUNTS, GROUPS: env.GROUPS, RESORTLOG: env.RESORTLOG, IP_SALT: env.IP_SALT, PAYWALL: 'on', ...signin, ...mail, ...sandboxPaddle(env) };
 }
 
 /**
@@ -42,7 +50,15 @@ export const weatherEnv = (env) => ({ RESORTLOG: env.RESORTLOG, IP_SALT: env.IP_
 export const weatherRoute = (method, path) => method === 'GET' && (path === '/api/weather' || /^\/api\/history\/[a-z0-9-]{1,40}$/.test(path));
 
 /** The same for the stores themselves, without email: a report about a group member would go to our real inbox. */
-export const storeEnv = (env) => ({ ...testEnv(env), RESEND_API_KEY: undefined, MAIL_FROM: undefined });
+export const storeEnv = (env) => ({ ...testEnv(env), RESEND_API_KEY: undefined, BREVO_API_KEY: undefined, MAIL_FROM: undefined });
+
+/** The accounts store: as storeEnv, plus the family consent's confirmation email (#534), which goes to testers only
+ *  and five minutes after agreeing (a day on the live site), so a tester sees it in one sitting. */
+export function accountsEnv(env) {
+  const list = testers(env);
+  const mail = list.length && env.RESEND_API_KEY && env.MAIL_FROM ? { key: env.RESEND_API_KEY, from: env.MAIL_FROM, only: list } : undefined;
+  return { ...storeEnv(env), FAMILY_MAIL: mail, FAMILY_CONFIRM_MS: String(5 * 60 * 1000) };
+}
 
 /** A sign-in request for someone who is not a tester is answered here (no email goes out); null lets it through. */
 export async function refuseSignIn(request, env) {

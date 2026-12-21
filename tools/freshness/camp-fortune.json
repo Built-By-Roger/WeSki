@@ -1,0 +1,34 @@
+{
+ "id": "camp-fortune",
+ "name": "Camp Fortune",
+ "trail_map": {
+  "season": null,
+  "year": 2025,
+  "source": "Camp Fortune trail map 2025 (skimap 36686), legend",
+  "url": null,
+  "skimap_area": "109",
+  "skimap_map": null,
+  "read_on": "2026-12-14"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Camp Fortune trail map 2025 (skimap 36686), legend",
+  "fetched": "2026-12-14"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": null
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

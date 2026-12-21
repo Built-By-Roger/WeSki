@@ -1,6 +1,6 @@
 {
- "source": "resort's own piste list (Lumiplan interactive map, public.lumiplay.link map espace-diamant), 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "resort's own piste list (Lumiplan interactive map, public.lumiplay.link map espace-diamant), 2026-12-15; checked 2026-12-20 against the Lumiplan piste bulletin (https://bulletinv3.lumiplan.pro/bulletin.php?station=espace-diamant&lang=fr) and the 2026-27 piste map (https://www.lessaisies.com/app/uploads/les-saisies/2026/12/Plan-des-pistes-domaine-alpin-Les-Saisies-Espace-Diamant-hiver-26-27.pdf)",
+ "fetched": "2026-12-20",
  "runs": {
   "Accès Chenavelle": 1,
   "Aiglon": 0,
@@ -61,6 +61,7 @@
   "Grand Roche": 2,
   "Grande Combe": 1,
   "Grattary": 1,
+  "Gueux": 1,
   "Gypaete": 2,
   "Gypaète": 2,
   "Gélinotte": 1,
@@ -71,6 +72,7 @@
   "La Criée": 1,
   "La Pierre": 2,
   "La Varoche": 1,
+  "Lac": 1,
   "Lanches": 2,
   "Lapins": 1,
   "Le Boêtet": 0,
@@ -78,17 +80,21 @@
   "Les 3 Coins": 1,
   "Les Auges": 2,
   "Les Brigadiers": 0,
+  "Les chalets Brûlés": 2,
   "Les Chars": 2,
   "Les Crozats": 1,
   "Les Déserts": 1,
   "Les Rhodos": 2,
-  "Les chalets Brûlés": 2,
   "Lezette": 1,
+  "Liaison Chardons-Légette": 1,
+  "Liaison Crest Voland Le Cernix": 1,
   "Liaison Périots-Covetan": 1,
   "Maison Neuve": 1,
+  "Mans": 1,
   "Marie Bochet": 1,
   "Marmotte": 0,
   "Mont Rond": 2,
+  "Montagnette": 1,
   "Nant Rouge": 1,
   "Olvet": 2,
   "Paravy": 2,
@@ -96,8 +102,12 @@
   "Perdrix": 3,
   "Petit Pont": 2,
   "Petit Tétras": 1,
+  "Petite Caste": 2,
+  "Piste de l'Enfant": 2,
   "Piste du Soir": 1,
+  "Plan": 3,
   "Plan Corbet": 0,
+  "Plans": 1,
   "Péchette": 2,
   "Quarts": 1,
   "Quézet": 2,
@@ -113,6 +123,7 @@
   "Ruine": 1,
   "Sangliers": 2,
   "Sapinette": 1,
+  "Sapinière": 3,
   "Sapins": 1,
   "Serasson": 1,
   "Stade": 2,
@@ -126,6 +137,8 @@
   "Vardache": 1,
   "Varins": 1,
   "Verdette": 2,
+  "Vores": 1,
+  "Vorès": 2,
   "Écureuil": 1,
   "Écureuils": 1,
   "Éterlou": 2
@@ -209,5 +222,128 @@
   "TSF MANANT",
   "TSF ROCHE BLANCHE",
   "Telecorde Cretes"
+ ],
+ "way_ratings": {
+  "245896164": 3,
+  "245713898": 2,
+  "908101369": 2
+ },
+ "way_ratings_note": "Notre-Dame-de-Bellecombe runs that the bulletin splits by colour: Gueux is 'Bleue des Gueux' (blue) and 'Noire des Gueux' (black); the 2026-27 map draws the black one round the top of the Gueux chair (way 245896164) and the blue one below it. Plans is 'Bleue du Plan' and 'Rouge du Plan'; the map draws the short red piece below the Vorès drag (way 245713898). Way 908101369, a 111 m red piece of Gueux next to the top of the Boulangère drag, is kept red as OpenStreetMap has it (the map shows no red there, and a reading that would make it easier is not used). Sources: https://bulletinv3.lumiplan.pro/bulletin.php?station=espace-diamant&lang=fr (Lumiplan piste bulletin, 186 pistes with colour, read 2026-12-20); https://www.lessaisies.com/app/uploads/les-saisies/2026/12/Plan-des-pistes-domaine-alpin-Les-Saisies-Espace-Diamant-hiver-26-27.pdf (Espace Diamant alpine piste map, winter 2026-27, PDF made 2026-10-13, changed 2026-12-01, read 2026-12-20)",
+ "notes_2026_27": "Checked 2026-12-20. Names are kept as the 2026-27 map prints them (Gueux, Plans, Lac, Vores/Vorès), with the bulletin's colours (Bleue/Noire des Gueux, Bleue du Lac, Bleue/Rouge du Plan, Bleue/Rouge du Vores). Sapinière (black on the map, a mogul run in the bulletin's black group) and Plan at Bellasta (bulletin 'Plan partie basse' black, 'partie haute' moguls; black on the map) are black. Lièvre of OpenStreetMap is the map's Mans (blue), from the top of the Planet drag to its bottom; 'Piste ancienne rouge Petite Caste' is the map's Petite Caste (red) beside the Évettes chair. Montagnette (blue) beside the Lac drag at Flumet is not in OpenStreetMap and is drawn approximately (extra_trails); Piste de l'Enfant (red), just beside the Lac drag, is drawn on the upper part of OpenStreetMap's Chevreuil (also red), which follows the drag there, so that stretch carries both names. Kept harder than the bulletin, which reads easier: Chevreuils (red here, bulletin blue), Rosière (blue here, bulletin green), Écureuil (blue here, bulletin green), and La Grange at Crest-Voland (blue in OpenStreetMap, bulletin 'Grange' green). Listed by the bulletin but not placed on our map as named runs: the beginner areas (Espace débutant/initiation, Petits Champions, Piste Enfants, Prarian, Grand Bois, Petit bois, Daguet, Les Fées, Lutins, Combe 1 and 2, Biolles), the short liaisons and accès (Carrets-Forêt, Trolliers-Coqs, Trolliers-Lezette, Ruan-Droséra, Écureuils-Bergerie, Bellevue-Cave, Bas Gentianes-Bas Bisanne, Grattary-Brichou, Marmottes/Signal-TK Gentianes), Bellevue, Bichette, Campanules, Coudray variante facile, Les Esserts, Manant, Traversée des Halles, Jonction Praz, the boardercross and race courses, Snowpark and night skiing; where OpenStreetMap draws them they show as unnamed links with OpenStreetMap's colour.",
+ "notes_lifts": "Lifts to review in the build (2026-12-20): Plan Dessert 1 and 2 and Vorès now have listed runs (Plans, Vores). Gueux: the listed Gueux runs pass round its top without the build counting a start there. Combes 1 and 2 serve the bulletin's green Combe 1 and Combe 2, drawn by OpenStreetMap as unnamed green pieces; Prarian serves the green Prarian, not drawn; Lachat and Trolliers are on the map and reached by unnamed links.",
+ "hide": {
+  "Ancienne piste noire Aigle": {
+   "reason": "former black run at Flumet (OpenStreetMap calls it 'ancienne'), west of the Évettes chair; the map shows only forest there",
+   "sources": [
+    "https://www.lessaisies.com/app/uploads/les-saisies/2026/12/Plan-des-pistes-domaine-alpin-Les-Saisies-Espace-Diamant-hiver-26-27.pdf (Espace Diamant alpine piste map, winter 2026-27, PDF made 2026-10-13, changed 2026-12-01, read 2026-12-20): not drawn",
+    "https://bulletinv3.lumiplan.pro/bulletin.php?station=espace-diamant&lang=fr (Lumiplan piste bulletin, 186 pistes with colour, read 2026-12-20): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Piste ancienne rouge Epervier": {
+   "reason": "former red run at Flumet ('ancienne' in OpenStreetMap)",
+   "sources": [
+    "https://www.lessaisies.com/app/uploads/les-saisies/2026/12/Plan-des-pistes-domaine-alpin-Les-Saisies-Espace-Diamant-hiver-26-27.pdf (Espace Diamant alpine piste map, winter 2026-27, PDF made 2026-10-13, changed 2026-12-01, read 2026-12-20): not drawn",
+    "https://bulletinv3.lumiplan.pro/bulletin.php?station=espace-diamant&lang=fr (Lumiplan piste bulletin, 186 pistes with colour, read 2026-12-20): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Piste ancienne rouge GBU": {
+   "reason": "former red run at Flumet ('ancienne' in OpenStreetMap)",
+   "sources": [
+    "https://www.lessaisies.com/app/uploads/les-saisies/2026/12/Plan-des-pistes-domaine-alpin-Les-Saisies-Espace-Diamant-hiver-26-27.pdf (Espace Diamant alpine piste map, winter 2026-27, PDF made 2026-10-13, changed 2026-12-01, read 2026-12-20): not drawn",
+    "https://bulletinv3.lumiplan.pro/bulletin.php?station=espace-diamant&lang=fr (Lumiplan piste bulletin, 186 pistes with colour, read 2026-12-20): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Piste ancienne bleue Lievre": {
+   "reason": "former blue run at Flumet ('ancienne' in OpenStreetMap)",
+   "sources": [
+    "https://www.lessaisies.com/app/uploads/les-saisies/2026/12/Plan-des-pistes-domaine-alpin-Les-Saisies-Espace-Diamant-hiver-26-27.pdf (Espace Diamant alpine piste map, winter 2026-27, PDF made 2026-10-13, changed 2026-12-01, read 2026-12-20): not drawn",
+    "https://bulletinv3.lumiplan.pro/bulletin.php?station=espace-diamant&lang=fr (Lumiplan piste bulletin, 186 pistes with colour, read 2026-12-20): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Piste ancienne verte": {
+   "reason": "former green run at Flumet ('ancienne' in OpenStreetMap)",
+   "sources": [
+    "https://www.lessaisies.com/app/uploads/les-saisies/2026/12/Plan-des-pistes-domaine-alpin-Les-Saisies-Espace-Diamant-hiver-26-27.pdf (Espace Diamant alpine piste map, winter 2026-27, PDF made 2026-10-13, changed 2026-12-01, read 2026-12-20): not drawn",
+    "https://bulletinv3.lumiplan.pro/bulletin.php?station=espace-diamant&lang=fr (Lumiplan piste bulletin, 186 pistes with colour, read 2026-12-20): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Ancienne piste noire Cuberotte": {
+   "reason": "former black run at Les Saisies ('ancienne' in OpenStreetMap)",
+   "sources": [
+    "https://www.lessaisies.com/app/uploads/les-saisies/2026/12/Plan-des-pistes-domaine-alpin-Les-Saisies-Espace-Diamant-hiver-26-27.pdf (Espace Diamant alpine piste map, winter 2026-27, PDF made 2026-10-13, changed 2026-12-01, read 2026-12-20): not drawn",
+    "https://bulletinv3.lumiplan.pro/bulletin.php?station=espace-diamant&lang=fr (Lumiplan piste bulletin, 186 pistes with colour, read 2026-12-20): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Ancienne Liaison Saisie - Crest Voland/Cohennoz": {
+   "reason": "the old line of the Saisies-Crest Voland link ('ancienne' in OpenStreetMap); the map draws the link (La Palette, Liaison Crest Voland / Cernix) on the newer line",
+   "sources": [
+    "https://www.lessaisies.com/app/uploads/les-saisies/2026/12/Plan-des-pistes-domaine-alpin-Les-Saisies-Espace-Diamant-hiver-26-27.pdf (Espace Diamant alpine piste map, winter 2026-27, PDF made 2026-10-13, changed 2026-12-01, read 2026-12-20): not drawn",
+    "https://bulletinv3.lumiplan.pro/bulletin.php?station=espace-diamant&lang=fr (Lumiplan piste bulletin, 186 pistes with colour, read 2026-12-20): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Ancienne piste rouge Verdette": {
+   "reason": "old lower end of Verdette at Notre-Dame-de-Bellecombe ('ancienne' in OpenStreetMap)",
+   "sources": [
+    "https://www.lessaisies.com/app/uploads/les-saisies/2026/12/Plan-des-pistes-domaine-alpin-Les-Saisies-Espace-Diamant-hiver-26-27.pdf (Espace Diamant alpine piste map, winter 2026-27, PDF made 2026-10-13, changed 2026-12-01, read 2026-12-20): not drawn",
+    "https://bulletinv3.lumiplan.pro/bulletin.php?station=espace-diamant&lang=fr (Lumiplan piste bulletin, 186 pistes with colour, read 2026-12-20): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Les Pres": {
+   "reason": "3.5 km black run down to Hauteluce Les Prés; the map shows Les Prés only as a bus stop outside the ski area, with no run to it",
+   "sources": [
+    "https://www.lessaisies.com/app/uploads/les-saisies/2026/12/Plan-des-pistes-domaine-alpin-Les-Saisies-Espace-Diamant-hiver-26-27.pdf (Espace Diamant alpine piste map, winter 2026-27, PDF made 2026-10-13, changed 2026-12-01, read 2026-12-20): not drawn",
+    "https://bulletinv3.lumiplan.pro/bulletin.php?station=espace-diamant&lang=fr (Lumiplan piste bulletin, 186 pistes with colour, read 2026-12-20): not listed"
+   ],
+   "kind": "not_on_map"
+  }
+ },
+ "lifts_explained": {
+  "TAPIS BOETET": "Boëtet (carpet)",
+  "TC ROSIERES": "Rosières (gondola)",
+  "TC de la Logère": "TCD10 Logère",
+  "TELECORDE TROLLS": "Les Trolls",
+  "TK Combe 1": "Combes 1",
+  "TK Combe 2": "Combes 2",
+  "TK Ecureuil": "Écureuil",
+  "TK FEES": "Fées",
+  "TK FORET": "Forêt",
+  "TK PERIOTS": "Périots",
+  "TK Plan 1": "Plan Dessert 1",
+  "TK Plan 2": "Plan Dessert 2",
+  "TK Reguet": "Réguet",
+  "TK Vores": "Vorès",
+  "TK du Quezet": "Quézet",
+  "TS La Rosiere": "Rosière (Praz-sur-Arly chair)",
+  "TS des Baches": "Bâches",
+  "TSD Cret du Midi": "Crêt du Midi",
+  "TSD LEGETTE": "Légette",
+  "Telecorde Cretes": "a rope tow at Notre-Dame-de-Bellecombe; probably the unnamed 102 m surface lift at the top of Mont Rond"
+ },
+ "lifts_explained_note": "Same lifts under OpenStreetMap's names (accents and the TK/TS/TC/TSD prefixes differ); checked by position against the 2026-27 map, 2026-12-20",
+ "changes": [
+  {
+   "run": "Liaison Chardons-Légette",
+   "from": 0,
+   "to": 1,
+   "source": "https://bulletinv3.lumiplan.pro/bulletin.php?station=espace-diamant&lang=fr (Lumiplan piste bulletin, 186 pistes with colour, read 2026-12-20) (blue); the 2026-27 map draws it blue",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "Liaison Crest Voland Le Cernix",
+   "from": 0,
+   "to": 1,
+   "source": "https://bulletinv3.lumiplan.pro/bulletin.php?station=espace-diamant&lang=fr (Lumiplan piste bulletin, 186 pistes with colour, read 2026-12-20) (blue); the 2026-27 map draws it blue",
+   "date": "2026-12-20",
+   "method": "list"
+  }
  ]
 }

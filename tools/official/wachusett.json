@@ -47,5 +47,15 @@
  "lifts_source": "Wachusett trail map by James Niehues (skimap.org map 36785): the printed Lifts list A to H",
  "lifts_explained": {
   "Shorty Carpet": "60 ft beginner carpet; not in OpenStreetMap (checked 2026-11-22); position unknown: add as extra_lifts when found"
+ },
+ "hide": {
+  "Whittier's Teaching Meadow": {
+   "reason": "a 104 m carpet that OpenStreetMap gives the letter G, in the teaching area by the top of the Monadnock quad; the resort's map does not draw it, and its lift G is the Shorty Carpet at the base",
+   "sources": [
+    "Wachusett trail map (skimap.org 36785; the map on wachusett.com is the 2025 one, checked 2026-12-20): its printed Lifts list A to H does not name it and no carpet is drawn in that teaching area",
+    "wachusett.com trail-map and snow-report pages (read 2026-12-20): no lift list that names it"
+   ],
+   "kind": "not_on_list"
+  }
  }
 }

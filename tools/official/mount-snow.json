@@ -99,5 +99,15 @@
   "Seasons",
   "Sundance Express"
  ],
- "lifts_source": "Mount Snow 2025-26 winter trail map (skimap.org map 36371, the resort's PDF, a low-resolution image), lift labels read by hand; the small numbered learning-area lifts (5, 24, 25, 27, 28) and the Sunbrook inset's lift label are too small to read on this copy and are left out"
+ "lifts_source": "Mount Snow 2025-26 winter trail map (skimap.org map 36371, the resort's PDF, a low-resolution image), lift labels read by hand; the small numbered learning-area lifts (5, 24, 25, 27, 28) and the Sunbrook inset's lift label are too small to read on this copy and are left out",
+ "changes": [
+  {
+   "run": "Upper Exhibition",
+   "from": 2,
+   "to": 1,
+   "source": "Mount Snow 2025-26 trail map list (this file): Upper Exhibition is blue. A 104 m stretch was drawn black only because a 2026-11-20 photo fix (way_pts 263973842) had laid Pat's Pitch on top of it; the fix was removed 2026-12-19 after a USGS photo showed the OpenStreetMap Pat's Pitch line on its own cleared strip, so Pat's Pitch (black) is drawn on its own again",
+   "date": "2026-12-19",
+   "method": "list"
+  }
+ ]
 }

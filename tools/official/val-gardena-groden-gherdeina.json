@@ -1,6 +1,6 @@
 {
- "source": "Val Gardena tourist board's open-slopes list (www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-slopes/, the Dolomiti Superski live data for Val Gardena / Alpe di Siusi): 189 slopes by name with difficulty easy, medium or hard, stored as blue, red and black (the Italian colours)",
- "fetched": "2026-11-24",
+ "source": "Val Gardena tourist board's open-slopes list (www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-slopes/, the Dolomiti Superski live data for Val Gardena / Alpe di Siusi): 189 slopes by name with difficulty easy, medium or hard, stored as blue, red and black (the Italian colours); read again 2026-12-20 for the 2026-27 season (189 slopes, 179 open; every name and difficulty the same as on 2026-11-24). The 2025-26 Val Gardena - Seiser Alm trail map (skimap.org 37723, made 2025-12-15, newest the resort offers; Dolomiti Superski's site refuses automated clients) numbers lifts only and does not name runs",
+ "fetched": "2026-12-20",
  "scheme": "colour",
  "runs": {
   "Biancaneve": 1,

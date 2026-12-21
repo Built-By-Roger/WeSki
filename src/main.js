@@ -33,7 +33,9 @@ import { scheme, cls, runColor, runSym, runCss, runName, levelName, classesUsed 
 import { regionChoices, groupsOf, stateOn, toggleRegion, regionSummary, placeMatches, panelCount, sortPlaces, START_FILTERS, cleanStartFilters, PLACE_CHIPS, liftGroup, isGroomed, itemMatches, orderItems } from './filters.js';
 import PASSES from './passes.json';
 import { radarCard, paintRadar, toggleRadar } from './radarview.js';
-import { GroupClient, createGroup } from './group.js';
+import { GroupClient, createGroup, createFamilyGroup, childCode } from './group.js';
+import { qrSvg } from './qr.js';
+import { FAMILY_NOTICE, FAMILY_NOTICE_V } from './familynotice.js';
 import { sessions, kv, prefs, persist } from './store.js';
 import { loadWeather, describeCode, hourIndex, skiNotes } from './weather.js';
 import { COMING_SOON } from './resorts.js';
@@ -60,6 +62,7 @@ import { HeightFusion } from './height.js';
 import { ActivityGate, activityFor, nearSkiing } from './activity.js';
 import { BatteryWatch, shareLowBattery } from './battery.js';
 import { CompassSmoother } from './compass.js';
+import { inviteMessage, shareInvite } from './invite.js';
 import { createSensors, sensorOn, motionState } from './sensors.js';
 
 const $ = (s) => document.querySelector(s);
@@ -131,6 +134,7 @@ const S = {
   compass: new CompassSmoother(),  // which way the skier faces (#552, src/compass.js)
   gpsMsg: '',
   group: null,              // {code, client, state, status}
+  groupFresh: null,         // the code of a group just created here: its screen says "Your group is ready" until shared (#606)
   joining: null,            // {code, sharing, resume} while flying to the group's mountain
   sharing: false,
   tracker: null, session: null,
@@ -158,7 +162,7 @@ function settingsArrived(keys) {
   const has = (k) => keys.includes(k);
   if (has('profile')) {
     S.profile = prefs.get('profile', S.profile);
-    S.group?.client.updateProfile(S.profile);
+    S.group?.client.updateProfile(S.group.state?.kid && S.group.client.profile?.name ? { ...S.profile, name: S.group.client.profile.name } : S.profile);
     if (S.me && S.map?.me) S.map.setMe({ ...S.map.me, avatar: myAvatar(), color: S.profile.color });
   }
   for (const [k, f] of [['units', 'units'], ['maxDiff', 'maxDiff'], ['uphill', 'uphill'], ['voice', 'voice'], ['unofficial', 'unofficial'], ['showFps', 'showFps'], ['fps120', 'fps120'], ['smoothEdges', 'smooth']]) {
@@ -426,6 +430,17 @@ function setSimFree(on) {
   renderChrome(); renderAcctChip(); renderSheet();
 }
 
+/** After an Apple or Google sign-in (or adding one as a way to sign in): the answer, then a pass to buy if one was waiting. */
+async function afterProvider(r, mode) {
+  if (!r.ok) { toast(t(SIGNIN_BACK[r.reason] || r.error || 'Could not sign in.'), 5000); renderSheet(); return; }
+  if (mode === 'add') { toast(t('Added.')); renderSheet(); return; }
+  S.signin = null; toast('Signed in.');
+  await afterPassChange(); renderAcctChip(); renderSheet();
+  let plan = S.buyAfter;
+  try { plan ||= sessionStorage.getItem('weski:buyAfter'); sessionStorage.removeItem('weski:buyAfter'); } catch { /* private mode */ }
+  if (plan && !r.linkOffer) { S.buyAfter = null; buyPlan(plan); }
+}
+
 async function afterPassChange() {
   await acct.refreshMe();
   settingSync.sync().catch(() => {});   // just signed in: take the account's settings, or give it this phone's
@@ -465,7 +480,7 @@ function hideSplash() {
 // ---------- terms and safety agreement
 // Shown before anything else until agreed. Asked again when the terms change (TERMS_V, the date on the legal pages),
 // after a year, or whenever this phone has no record of it (cleared data, new phone, a browser that dropped it).
-const TERMS_V = '2026-12-17', CONSENT_MAX_MS = 365 * 864e5;
+const TERMS_V = '2026-12-20', CONSENT_MAX_MS = 365 * 864e5;
 function consentOk() {
   const c = prefs.get('consent', null);
   return !!c && c.v === TERMS_V && Date.now() - c.at < CONSENT_MAX_MS;
@@ -508,31 +523,41 @@ async function boot() {
   {
     const q = new URLSearchParams(location.search);
     if (q.has('signedin') || q.has('signin')) {
-      toast(q.has('signedin') ? 'Signed in.' : 'That sign-in link has expired or was used. Ask for a new one.', 5000);
+      toast(q.has('signedin') ? 'Signed in.' : t(SIGNIN_BACK[q.get('signin')] || 'That sign-in link has expired or was used. Ask for a new one.'), 5000);
       q.delete('signedin'); q.delete('signin');
       history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
     }
+    // back from Apple's or Google's sign-in page on the website (#625): finish with the single-use code
+    const auth = q.get('auth');
+    if (auth) {
+      q.delete('auth');
+      history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
+      acctReady.then(() => acct.finishHandoff(auth)).then((r) => { if (r.ok && acct.account()?.linkOffer) openSheet('pass'); return afterProvider(r, r.ways ? 'add' : 'in'); }).catch(() => toast('Check your connection and try again.'));
+    }
   }
+  // the child code from a parent's QR code, scanned with the phone's camera (#534)
+  const kidLink = childCode(new URLSearchParams(location.search).get('child'));
+  if (kidLink) history.replaceState(null, '', location.pathname);
   const ageChecked = storeAgeCheck().catch(() => {});
   // Straight to the map when rejoining a group (you're mid-ski-day) or when asked to skip.
   const q = new URLSearchParams(location.search), back = takeReopen(), saved = reopened(prefs.get('group', null), !!back);
   if (saved) prefs.set('group', saved);
-  if (saved || back || q.has('skip')) {
+  if (!kidLink && (saved || back || q.has('skip'))) {
     const want = (saved && saved.resort) || back?.resort || q.get('skip') || 'jay-peak';
     try {
       await initMap(placeById(want)?.available ? want : 'jay-peak');
       hideSplash();
-      if (saved) ageChecked.then(() => { if (prefs.get('group', null)) joinGroup(saved.code, saved.sharing, true, saved.resume); });
+      if (saved) ageChecked.then(() => { const cur = prefs.get('group', null); if (cur) joinGroup(saved.code, saved.sharing, true, saved.resume, saved.nick ? { nick: saved.nick } : null); });
       if (back?.resort === want) restoreAfterReload(back, acctReady);
     } catch (e) { bootFailed(e); }
     return;
   }
-  try { await openStart(); hideSplash(); } catch (e) {
+  try { await openStart(); hideSplash(); if (kidLink) childJoin(kidLink); } catch (e) {
     // The globe is a nicety: if it can't load, go straight to the last mountain.
     console.warn('start screen unavailable', e);
     $('#start').classList.add('hidden');
     const last = prefs.get('lastResort', 'jay-peak');
-    try { await initMap(placeById(last)?.available ? last : 'jay-peak'); hideSplash(); } catch (err) { bootFailed(err); }
+    try { await initMap(placeById(last)?.available ? last : 'jay-peak'); hideSplash(); if (kidLink) childJoin(kidLink); } catch (err) { bootFailed(err); }
   }
 }
 
@@ -966,7 +991,7 @@ async function goGroupMountain(code, id) {
 // ---------- join a group from the start screen: the code says which mountain, so go straight there
 function startJoinAsk() {
   showModal(`<div class="modal-box"><h2>Join a group</h2><p>Enter the code your friend shared. You'll go straight to the mountain the group is on.</p>
-    <input class="field code" id="f-join" maxlength="6" placeholder="CODE" autocapitalize="characters" autocomplete="off" />
+    <input class="field code" id="f-join" maxlength="13" placeholder="CODE" autocapitalize="characters" autocomplete="off" />
     <p class="err" id="join-err"></p>
     <p class="note">Your location is shared with the group as soon as you create or join it. You can pause it any time.</p>
     <button class="btn" data-act="start-join-go">Join Group</button><button class="btn alt" data-act="modal-cancel">Cancel</button></div>`);
@@ -974,6 +999,8 @@ function startJoinAsk() {
 }
 
 async function startJoinGo(btn) {
+  const kid = childCode($('#f-join').value);
+  if (kid) { hideModal(); childJoin(kid); return; }
   const code = ($('#f-join').value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   const err = (t) => { $('#join-err').textContent = t; btn.disabled = false; btn.textContent = 'Join Group'; };
   if (!groupCode(code)) return err('A group code is 6 letters and numbers.');
@@ -993,9 +1020,44 @@ async function startJoinGo(btn) {
   await travelToGroup(code, r);
 }
 
+/** A child joining a parent's family group with the code from the parent's phone (scanned: ?child=…, or typed):
+ *  a nickname, then the group's mountain. No account, no name, no email, no age question (#534). */
+function childJoin(kid) {
+  S.kidJoin = kid;
+  showModal(`<div class="modal-box"><h2>${t('Join your parent\'s group')}</h2>
+    <p>${t('Pick a nickname. Only your parent will see it, and where you are.')}</p>
+    <input class="field" id="f-nick" maxlength="20" placeholder="${t('Nickname')}" aria-label="${t('Nickname')}" autocomplete="off" />
+    <p class="err" id="join-err"></p>
+    <button class="btn" data-act="kid-go">${t('Join')}</button><button class="btn alt" data-act="modal-cancel">${t('Cancel')}</button></div>`);
+  setTimeout(() => $('#f-nick')?.focus(), 50);
+}
+async function childJoinGo(btn) {
+  const kid = S.kidJoin, nick = ($('#f-nick').value || '').trim().slice(0, 20);
+  const err = (m) => { $('#join-err').textContent = t(m); btn.disabled = false; };
+  if (!kid) { hideModal(); return; }
+  if (!nick) return err('Pick a nickname first.');
+  btn.disabled = true;
+  let info;
+  try {
+    const res = await fetch(`/api/groups/${kid.code}`, { cache: 'no-store' });
+    if (res.status === 404) return err('No group with that code. Check it with your friend.');
+    if (!res.ok) throw new Error();
+    info = await res.json();
+  } catch { return err(navigator.onLine === false ? 'You are offline. Joining a group needs a connection.' : 'Could not reach the group. Try again in a moment.'); }
+  const r = info.resort ? placeById(info.resort) : null;
+  if (!r?.available) return err('This group has not picked a mountain yet. Ask your friend to open the group on their mountain.');
+  hideModal();
+  const join = { invite: kid.invite, nick };
+  S.kidJoin = null;
+  if (!globe && r.id !== S.place?.id) await leaveResort(true);
+  if (globe) await travelToGroup(kid.code, r, true, false, join);
+  else if (r.id === S.place?.id) { await joinGroup(kid.code, true, false, false, join); openSheet('group'); }
+  else toast(t('Could not reach the group. Try again in a moment.'));
+}
+
 /** From the globe: fly to the group's mountain and join it there. */
-async function travelToGroup(code, r, sharing = true, resume = false) {
-  S.joining = { code, sharing, resume };
+async function travelToGroup(code, r, sharing = true, resume = false, family = null) {
+  S.joining = { code, sharing, resume, ...(family && { family }) };
   hideStartPanel();
   $('#start').classList.add('focus');
   const card = $('#resort-card');
@@ -1038,8 +1100,8 @@ async function goSki(id, btn, join = null) {
   await landing;
   document.body.classList.remove('flying');
   renderChrome();
-  const arrive = async () => { await joinGroup(join.code, join.sharing, false, join.resume); openSheet('group'); };
-  if (join && ageOk(arrive)) await arrive();
+  const arrive = async () => { await joinGroup(join.code, join.sharing, false, join.resume, join.family); openSheet('group'); };
+  if (join && (join.family?.invite || ageOk(arrive))) await arrive();
 }
 
 /** Leave the mountain: climb away into the haze, then pull back from the ground to the spinning globe. */
@@ -1082,7 +1144,7 @@ async function leaveResort(save) {
   await stopCrumbs();
   if (S.group) {
     S.group.client.leave();
-    S.group = null; S.sharing = false; prefs.set('group', null);
+    S.group = null; S.groupFresh = null; S.sharing = false; prefs.set('group', null);
     S.map.setFriends([]); S.map.setMeet(null);
   }
   await closeDay(S, save, {
@@ -1113,7 +1175,7 @@ function showModal(html) {
   prev?.close(false);
   m.innerHTML = html;
   m.classList.remove('hidden');
-  modalDlg = openDialog(m, { opener: prev?.opener, escape: () => m.querySelector('[data-act="modal-cancel"]')?.click() });
+  modalDlg = openDialog(m, { opener: prev?.opener, escape: () => m.querySelector('[data-act="modal-cancel"], [data-act="family-cancel"]')?.click() });
 }
 function hideModal() {
   modalLater = null;
@@ -1572,7 +1634,9 @@ function ensureLocation(quiet = false) {
   if (S.loc.active) return;
   if (quiet) { const { loc } = S; loc.startIfAllowed(() => S.loc === loc && needsLocation()); return; }
   // The first time location is turned on, ask once (an active choice, never pre-ticked) whether to help the maps.
-  if (!S.testMode && prefs.get('contribAsked', null) == null) { askMapHelp(); return; }
+  // Never ask on a child's phone (no age-gated map-help prompt should block sharing with a parent).
+  const isChildOrUnder = !!(prefs.get('group', null)?.kid || S.group?.state?.kid || prefs.get('ageGate', null) === 'under');
+  if (!S.testMode && !isChildOrUnder && prefs.get('contribAsked', null) == null) { askMapHelp(); return; }
   S.loc.start();
 }
 
@@ -1592,7 +1656,7 @@ function askLiftWaits() {
 // ---------- age (terms section 1, privacy policy "Children"): accounts, groups and anything sent to us need 13 or over.
 // Asked once, neutrally (a year of birth, not "are you over 13?"), the first time one of them is used. Only the outcome is
 // kept on the phone, never the year; an answer under 13 is remembered so the question cannot simply be answered again.
-const AGE_GATED = new Set(['create-group', 'join-group', 'start-join-go', 'signin-start', 'report-send', 'report-reply', 'fb-send']);
+const AGE_GATED = new Set(['create-group', 'join-group', 'start-join-go', 'signin-start', 'signin-provider', 'link-start', 'report-send', 'report-reply', 'fb-send']);
 const AGE_MIN = 13;
 /** Where the law makes the App Store or Google Play share the person's age range (Texas SB 2420; ios-beta/native.js
  *  sets window.SkiWithMeAge), the store's answer decides ahead of the year-of-birth question. A store's "under 13"
@@ -1603,8 +1667,9 @@ async function storeAgeCheck() {
   if (!store) return;
   prefs.set('ageGate', mergeAge(prefs.get('ageGate', null), store));
   if (store !== 'under') return;
-  prefs.set('contrib', null); prefs.set('contribW', false); prefs.set('group', null);
-  if (S.group) await leaveGroup(false).catch(() => {});
+  prefs.set('contrib', null); prefs.set('contribW', false);
+  // a child in their parent's family group stays in it: the parent agreed to that (#534)
+  if (!prefs.get('group', null)?.kid) { prefs.set('group', null); if (S.group) await leaveGroup(false).catch(() => {}); }
   if (acct.signedIn()) { await acct.signOut().catch(() => {}); await afterPassChange().catch(() => {}); }
 }
 /** True when the person may go on; otherwise asks (then calls `then` if 13 or over) or explains, and returns false. */
@@ -1794,13 +1859,57 @@ function tracksCard() {
     ${(S.tracksSaved || []).length ? '<button class="btn alt" data-act="clear-tracks" style="margin:12px 0 0">Clear saved location-only tracks</button>' : ''}</div>`;
 }
 
+// ---------- family groups (#534): a parent adds a child under 13, seen by the parent only
+/** The app's web address, put in the child code's QR code (ios-beta/prepare.mjs puts the live one in the phone apps). */
+const siteOrigin = () => location.origin;
+
+function familyNotice() {
+  const pts = FAMILY_NOTICE.points.map(([h, p]) => `<h3 style="margin:12px 0 2px">${esc(t(h))}</h3><p class="sub" style="margin:0">${esc(t(p))}</p>`).join('');
+  showModal(`<div class="modal-box"><button class="x" data-act="family-cancel" aria-label="Close">✕</button>
+    <h2>${esc(t(FAMILY_NOTICE.title))}</h2>${pts}
+    <label class="rowf" style="gap:10px;margin:14px 0 10px;align-items:flex-start"><input type="checkbox" id="f-family-ok" /><span>${esc(t(FAMILY_NOTICE.agree))}</span></label>
+    <button class="btn" data-act="family-agree" disabled>${t('Agree and start the group')}</button>
+    <button class="btn alt" data-act="family-cancel">${t('Cancel')}</button>
+    <p class="note" style="text-align:center"><a href="/legal/privacy#children" target="_blank" rel="noopener noreferrer">${t('Privacy policy')}</a></p></div>`);
+}
+
+/** Record the parent's consent (signed in with their own email), then start the family group with this phone as parent. */
+async function startFamilyGroup(btn) {
+  if (!acct.hasPass()) { hideModal(); upsell('group'); return; }
+  const r = await acct.familyConsent(FAMILY_NOTICE_V).catch(() => ({ ok: false }));
+  if (!r.ok) {
+    btn.disabled = false;
+    toast(r.status === 401 ? t('Sign in with your own email first (More → SkiWithMe Pass). The confirmation is sent there.') : t('Could not save your consent. Check your connection.'), 6000);
+    return;
+  }
+  try {
+    const { code, pk } = await createFamilyGroup();
+    hideModal(); S.familyOn = false;
+    await joinGroup(code, true, false, false, { pk });
+    openSheet('group');
+  } catch (err) { btn.disabled = false; if (err.pass) { hideModal(); upsell('group'); } else toast(t(err.message)); }
+}
+
+/** The child code on the parent's phone: a QR code for the child's phone camera, and the same code to type. */
+function showChildCode(code, m) {
+  const typed = `${code}-${m.code}`, until = m.until + (S.group?.skew || 0);
+  showModal(`<div class="modal-box" style="text-align:center"><button class="x" data-act="modal-cancel" aria-label="Close">✕</button>
+    <h2>${t('Add a child')}</h2>
+    <p class="sub">${t('On your child\'s phone, open the camera and point it at this code. Or open SkiWithMe there, tap Join Group and type the code below.')}</p>
+    <div style="display:inline-block;background:#fff;padding:8px;border-radius:12px;margin:8px 0">${/* safe: an SVG made by src/qr.js from the code alone */ qrSvg(`${siteOrigin()}/?child=${typed}`, 220)}</div>
+    <div class="bigcode" translate="no" style="font-size:26px">${esc(typed)}</div>
+    <p class="note">${esc(t('Works once, until {0}.', fmtClock(until)))}</p>
+    <button class="btn" data-act="modal-cancel">${t('Done')}</button></div>`);
+}
+
 // ---------- group
 function myId() { return S.group?.client?.id || S.profile.id; }
 
 /** Sharing was on when the app was last closed, and the person has not answered the offer to resume it yet. */
 function resumeOffered() { return !!(S.joining || prefs.get('group', null))?.resume; }
 
-async function joinGroup(code, sharing = false, silent = false, resume = false) {
+/** family: {pk} for the parent starting a family group, {invite, nick} for a child joining one (#534). */
+async function joinGroup(code, sharing = false, silent = false, resume = false, family = null) {
   code = groupCode(code);
   if (!code) { if (!silent) toast('A group code is 6 letters and numbers.'); return; }
   if (S.group) S.group.client.stop();
@@ -1813,7 +1922,10 @@ async function joinGroup(code, sharing = false, silent = false, resume = false) 
     if (on) { ensureLocation(true); wakeLock(); } else releaseWake();
     renderChrome(); refreshGroupSheet();
   };
-  g.client = new GroupClient(code, S.profile, {
+  const savedGrp = prefs.get('group', null);
+  const kid = !!family?.invite || (savedGrp?.code === code && !!savedGrp?.kid);
+  const kidNick = family?.nick || (kid && savedGrp?.code === code ? savedGrp.nick || '' : '');
+  g.client = new GroupClient(code, kidNick ? { ...S.profile, name: kidNick } : S.profile, {
     status: (st) => { g.status = st; renderChrome(); refreshGroupSheet(); },
     sharing: follow,
     saved: () => { if (!g.stored) return null; const s = prefs.get('group', null); return s?.code === code ? !!s.sharing : 'left'; },
@@ -1823,7 +1935,7 @@ async function joinGroup(code, sharing = false, silent = false, resume = false) 
       if (first && st.resort && st.resort !== S.place.id && placeById(st.resort)?.available) offerGroupMountain(g.code, placeById(st.resort));
       if (first) {
         startSession('group');
-        if (S.closures.size && !st.closures.length) g.client.setClosures(...sharedClosures(S.closures, S.resort));
+        if (S.closures.size && !st.closures.length && !st.kid && !st.waiting) g.client.setClosures(...sharedClosures(S.closures, S.resort));
         if (!silent) toast(`Joined group ${code}`);
       }
       // shared closures are run numbers: taken only when they were marked on this phone's build of the map
@@ -1835,20 +1947,21 @@ async function joinGroup(code, sharing = false, silent = false, resume = false) 
     },
     error: (m) => toast(t(m)),
     reported: () => toast(t('Thank you. We will look at your report.')),
+    invite: (m) => showChildCode(code, m),
     ended: (reason, message) => {
       const was = S.group === g, quiet = resumeOffered();
-      if (was) { S.group = null; S.sharing = false; S.map.setFriends([]); S.map.setMeet(null); }
+      if (was) { S.group = null; S.groupFresh = null; S.sharing = false; S.map.setFriends([]); S.map.setMeet(null); }
       if (was && prefs.get('group', null)?.code === code) prefs.set('group', null);   // not a group joined since in another window
       if (was && S.nav && ['friend', 'meet'].includes(S.nav.target.type)) endNav();
-      const why = reason === 'closed' ? t('The group was closed.') : reason === 'removed' ? t('The group creator removed you from this group.') : '';
+      const why = reason === 'closed' ? t('The group was closed.') : reason === 'removed' ? t(message || 'The group creator removed you from this group.') : '';
       // said here too: endSession only speaks when there was something to save
-      if (why) { toast(why); endSession(why, { quiet }); } else if (reason !== 'left') toast(message || 'Could not join that group.');
+      if (why) { toast(why); endSession(why, { quiet }); } else if (reason !== 'left') toast(t(message || 'Could not join that group.'));
       renderChrome();
       if (S.sheet === 'group') renderSheet();
     },
-  }, S.place.id);
+  }, S.place.id, family || {});
   g.client.sharing = sharing;
-  prefs.set('group', { code, sharing, resort: S.place.id, resume });
+  prefs.set('group', { code, sharing, resort: S.place.id, resume, ...(kid && { kid: true, ...(kidNick && { nick: kidNick }) }) });
   g.stored = !!prefs.get('group', null);          // false in a private window that keeps nothing
   if (sharing) { ensureLocation(); wakeLock(); }
   renderChrome();
@@ -1859,7 +1972,7 @@ async function leaveGroup(closeForAll) {
   if (!g) return;
   if (closeForAll) { g.client.close(); return; } // server confirms with "closed" -> ended('closed')
   g.client.leave();
-  S.group = null; S.sharing = false; prefs.set('group', null);
+  S.group = null; S.groupFresh = null; S.sharing = false; prefs.set('group', null);
   if (!acct.hasPass()) { if (S.nav) endNav(); S.router = null; S.graphLocked = false; S.graphP = Promise.resolve(); }
   S.map.setFriends([]); S.map.setMeet(null);
   if (S.nav && ['friend', 'meet'].includes(S.nav.target.type)) endNav();
@@ -1870,7 +1983,8 @@ async function leaveGroup(closeForAll) {
 function setSharing(on) {
   S.sharing = on;
   S.group?.client.setSharing(on);
-  prefs.set('group', { code: S.group.code, sharing: on, resort: S.place.id });
+  const cur = prefs.get('group', null);
+  prefs.set('group', { code: S.group.code, sharing: on, resort: S.place.id, ...(cur?.kid && { kid: true, ...(cur.nick && { nick: cur.nick }) }) });
   S.group.stored = prefs.get('group', null)?.sharing === on;   // with storage full the old choice is still there
   if (on) { ensureLocation(); wakeLock(); S.lastSent = null; if (S.me) onFix({ lat: S.me.lat, lon: S.me.lon, acc: S.me.acc, heading: S.me.heading, t: Date.now() }); }
   else releaseWake();
@@ -2420,15 +2534,15 @@ function closeSheet() {
 /** Sign-in button at the top right of the start panel: "Sign in", or the account's initial (teal ring with a pass). */
 function renderAcctChip() {
   const el = $('#acct-chip'); if (!el) return;
-  const c = acct.config(), me = acct.account();
-  el.classList.toggle('hidden', !c.signIn && !me?.signedIn);
+  const me = acct.account();
+  el.classList.toggle('hidden', !acct.signInOpen() && !me?.signedIn);
   if (me?.signedIn) {
     const paid = acct.passActive(me) && !acct.simulatingFree();
     el.className = `acct-chip me${paid ? ' paid' : ''}`;
     el.setAttribute('aria-label', paid ? t('Your account and SkiWithMe Pass') : t('Your account'));
     el.innerHTML = `<b translate="no">${esc((me.email || '?')[0].toUpperCase())}</b>${paid ? `<i>${ICON.ticket}</i>` : ''}`;
   } else {
-    el.className = `acct-chip${!c.signIn ? ' hidden' : ''}`;
+    el.className = `acct-chip${!acct.signInOpen() ? ' hidden' : ''}`;
     el.removeAttribute('aria-label');
     el.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8.500" r="3.800"/><path d="M4.500 20c1.200-3.800 4-5.600 7.500-5.600s6.300 1.800 7.500 5.600"/></svg><span>${t('Sign in')}</span>`;
   }
@@ -2571,7 +2685,7 @@ function setLook(k, v) {
 function saveProfile(change) {
   Object.assign(S.profile, change);
   prefs.set('profile', S.profile);
-  S.group?.client.updateProfile(S.profile);
+  S.group?.client.updateProfile(S.group.state?.kid && !change.name && S.group.client.profile?.name ? { ...S.profile, name: S.group.client.profile.name } : S.profile);
   if (S.me && S.map?.me) S.map.setMe({ ...S.map.me, avatar: myAvatar(), color: S.profile.color });
   renderSheet();
 }
@@ -2584,33 +2698,53 @@ function sheetGroup() {
   const g = S.group;
   if (!g) {
     return ['Group', `<p class="note" style="text-align:center">Your location is shared with the group as soon as you create or join it. You can pause it any time.</p>
-      <div class="card"><h4>Create a private group</h4><p class="sub">Up to 20 people. Share the code with friends; everyone in the group sees where the others are.</p><button class="btn" data-act="create-group">Create Group${passBadge()}</button></div>
-      <div class="card"><h4>Join with a code</h4><input class="field code" id="f-code" maxlength="6" placeholder="CODE" autocapitalize="characters" autocomplete="off" /><button class="btn outline" data-act="join-group" style="margin-bottom:2px">Join Group</button></div>
+      <div class="card"><h4>Create a private group</h4><p class="sub">Up to 20 people. Share the code with friends; everyone in the group sees where the others are.</p>
+        <div class="rowf" style="margin:4px 0 10px"><div class="grow"><b>${t('This group includes a child under 13')}</b><div class="sub">${t('Only you will see your child. You let in everyone else who joins.')}</div></div><label class="switch"><input type="checkbox" id="f-family" aria-label="${t('This group includes a child under 13')}" ${S.familyOn ? 'checked' : ''} /><i></i></label></div>
+        <button class="btn" data-act="create-group">Create Group${passBadge()}</button></div>
+      <div class="card"><h4>Join with a code</h4><input class="field code" id="f-code" maxlength="13" placeholder="CODE" autocapitalize="characters" autocomplete="off" /><button class="btn outline" data-act="join-group" style="margin-bottom:2px">Join Group</button></div>
       <div class="plain"><div class="sec-title">Profile <small>(optional)</small></div>${profileFields()}</div>`];
   }
   const st = g.state, mine = st?.members.find((m) => m.id === myId());
   const owner = st?.owner === myId();
+  // waiting for the parent's yes in a family group: nothing of the group is shown
+  if (st?.waiting === true) {
+    S.groupSig = groupSig();
+    return [`Group ${g.code}`, `<div class="card"><h3>${t('Waiting to be let in')}</h3><p class="sub">${t('This group includes a child. The person who started it lets in everyone who joins. You will see the group once they do.')}</p></div>
+      <button class="btn danger" data-act="leave-group">${t('Leave group')}</button>`];
+  }
+  const isKid = !!st?.kid, parentView = !!st?.family && owner;
   const people = st ? [mine, ...friends()].filter(Boolean) : [];
   S.groupSig = groupSig();
   const rows = people.map((m) => {
     const me = m.id === myId(), [status, cls] = memberStatus(m);
     return `<div class="member"><div class="dot" style="background:${hexColor(m.color)}22">${riderPic(m.avatar, m.color)}</div>
-      <div class="grow" style="flex:1;min-width:0"><div class="nm">${esc(m.name)}${me ? ' <span class="tag">you</span>' : ''}${st.owner === m.id ? ' <span class="tag">creator</span>' : ''}</div><div class="st ${esc(cls)}" data-st="${esc(m.id)}">${esc(status)}</div></div>
+      <div class="grow" style="flex:1;min-width:0"><div class="nm">${esc(m.name)}${me ? ' <span class="tag">you</span>' : ''}${st.owner === m.id ? ' <span class="tag">creator</span>' : ''}${m.kid ? ` <span class="tag">${t('child')}</span>` : ''}</div><div class="st ${esc(cls)}" data-st="${esc(m.id)}">${esc(status)}</div></div>
       ${me ? '' : `<button class="btn sm go" data-act="nav-friend" data-id="${esc(m.id)}">Directions</button>`}</div>`;
   }).join('');
   const meet = st?.meet;
+  const parentName = st?.members.find((m) => m.id === st.owner)?.name || '';
+  const kids = (st?.members || []).filter((m) => m.kid);
+  const famCard = isKid ? `<div class="card"><h3>${t('Your parent\'s group')}</h3><p class="sub">${esc(t('Only {0} sees where you are. Nobody else in the group can see you.', parentName))}</p></div>`
+    : parentView ? `<div class="card"><h3>${t('Children')}</h3>
+      <p class="sub">${t('Only you see your children. Everyone else who joins waits until you let them in.')}</p>
+      ${kids.map((k) => `<div class="rowf" style="margin:6px 0"><div class="grow"><b>${esc(k.name)}</b></div><button class="btn sm danger" data-act="kid-remove" data-id="${esc(k.id)}">${t('Remove and delete')}</button></div>`).join('')}
+      <button class="btn" data-act="kid-add">${t('Add a child')}</button>
+      ${(st.waiting || []).length ? `<h3 style="margin-top:14px">${t('Waiting to join')}</h3>${st.waiting.map((w) => `<div class="rowf" style="margin:6px 0"><div class="grow"><b>${esc(w.name)}</b></div><button class="btn sm go" data-act="wait-yes" data-id="${esc(w.id)}">${t('Let in')}</button> <button class="btn sm danger" data-act="wait-no" data-id="${esc(w.id)}">${t('Refuse')}</button></div>`).join('')}` : ''}
+      <button class="btn alt" data-act="family-withdraw">${t('Withdraw my consent')}</button></div>` : '';
   return [`Group ${g.code}`, `
-    <div class="card"><div class="bigcode">${esc(g.code)}</div><p class="sub" style="text-align:center;margin:4px 0 8px">${g.status === 'online' ? `${st?.members.length || 1} of ${+st?.max || 20} people` : g.status === 'connecting' ? 'Connecting…' : 'Offline — reconnecting…'}</p><button class="btn alt" data-act="share-code">Share invite</button></div>
+    <div class="card">${S.groupFresh === g.code && (st?.members.length || 1) <= 1 ? `<p class="sub" style="text-align:center;margin:0 0 6px"><b>${t('Your group is ready.')}</b> ${t('Invite your crew so they can join and see each other on the map.')}</p>` : ''}<div class="bigcode">${esc(g.code)}</div><p class="sub" style="text-align:center;margin:4px 0 8px">${g.status === 'online' ? `${st?.members.length || 1} of ${+st?.max || 20} people` : g.status === 'connecting' ? 'Connecting…' : 'Offline — reconnecting…'}</p>${isKid ? '' : `<button class="btn" data-act="share-code">${t('Invite your crew')}</button>`}</div>
+    ${famCard}
     <div class="card"><div class="rowf"><div class="grow"><b>Share my GPS location</b><div class="sub">${S.sharing ? (S.me ? 'On — your group sees you live. Turn off to pause.' : 'Waiting for your location…') : 'Off — your group cannot see you.'}</div></div><label class="switch"><input type="checkbox" id="f-share" ${S.sharing ? 'checked' : ''} /><i></i></label></div>
       ${POCKET ? '<p class="note">Keep SkiWithMe open with the screen on while sharing: iPhone pauses web-app GPS when the screen locks. Your last location then shows as stale with its time.</p>' : ''}
       ${S.battery.known ? `<div class="divide"></div><div class="rowf"><div class="grow"><b>${t('Warn my group when my battery is low')}</b><div class="sub">${t('Your group sees “battery low” on your card when your battery is at 20% or less. Only that flag is shared, never the level.')}</div></div><label class="switch"><input type="checkbox" id="f-batwarn" ${batWarnOn() ? 'checked' : ''} /><i></i></label></div>` : ''}</div>
     <div class="card"><h3>Members</h3>${rows || '<p class="sub">Connecting…</p>'}</div>
     <div class="card"><h3>Riding lifts together</h3><div class="rowf"><div class="grow"><b>Prefer lifts that fit the whole group</b><div class="sub">${esc(t('Directions favour chairs and gondolas with a seat for all {0} of you, and say when a lift would split you up. A smaller lift is still used when it is much quicker.', st?.members.length || 1))}</div></div><label class="switch"><input type="checkbox" id="f-fitgroup" ${fitGroupOn() ? 'checked' : ''} /><i></i></label></div>
       <p class="note">Seat counts come from the map and are missing for some lifts; those are treated as fitting.</p></div>
-    ${meet ? `<div class="card"><h3>Meeting point</h3><div class="rowf"><div class="grow"><b>${esc(meet.name)}</b><div class="sub">Set by ${esc(meet.by)} at ${fmtClock(meet.at + (g.skew || 0))}</div></div><button class="btn sm go" data-act="nav-meet">Directions</button></div><button class="btn alt" data-act="clear-meet">Clear meeting point</button></div>` : ''}
+    ${meet ? `<div class="card"><h3>Meeting point</h3><div class="rowf"><div class="grow"><b>${esc(meet.name)}</b><div class="sub">Set by ${esc(meet.by)} at ${fmtClock(meet.at + (g.skew || 0))}</div></div><button class="btn sm go" data-act="nav-meet">Directions</button></div>${isKid ? '' : '<button class="btn alt" data-act="clear-meet">Clear meeting point</button>'}</div>` : ''}
     ${S.editProfile ? profileForm() : '<button class="btn alt" data-act="edit-profile">Edit my name, avatar and color</button>'}
     <button class="btn danger" data-act="leave-group">Leave group &amp; save my runs</button>
     ${owner ? '<button class="btn danger" data-act="close-group">Close group for everyone</button>' : ''}
+    ${parentView ? `<p class="note">${t('Leaving or closing this group deletes your child\'s nickname and location at once.')}</p>` : ''}
     <p class="note">Leaving or closing saves your runs, routes and stats to History on this phone. Closing deletes every shared location from the server.</p>`];
 }
 
@@ -2631,7 +2765,7 @@ function memberStatus(m) {
 /** Everything about the group sheet except the ticking "updated Xs ago" texts. */
 function groupSig() {
   const g = S.group, st = g?.state;
-  return JSON.stringify([g?.code, g?.status, S.sharing, !!S.me, S.editProfile, fitGroupOn(), st?.owner, st?.meet, st?.members.map((m) => [m.id, m.name, m.avatar, m.color])]);
+  return JSON.stringify([g?.code, g?.status, S.sharing, !!S.me, S.editProfile, fitGroupOn(), st?.owner, st?.meet, st?.members.map((m) => [m.id, m.name, m.avatar, m.color, m.kid]), st?.waiting, st?.kid, st?.family]);
 }
 
 /** Update the group sheet without replacing buttons under the user's finger. */
@@ -2875,6 +3009,40 @@ function deviceList(devices) {
 
 const simNote = () => (acct.simulatingFree() ? `<div class="sim-note"><p class="sub">${esc(t('Free tier simulation is on, so this phone acts as if it had no pass. Your pass is not affected.'))}</p><button class="btn alt" data-act="simfree-off">${esc(t('Turn off'))}</button></div>` : '');
 
+// ---------- Sign in with Apple and Google (#625): one window, the same on the website and in both phone apps
+const APPLE_LOGO = '<svg viewBox="0 0 17 20" width="16" height="19" aria-hidden="true"><path fill="currentColor" d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM11.6 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>';
+const GOOGLE_LOGO = '<svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M17.6 9.2c0-.6-.1-1.2-.2-1.8H9v3.4h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.7-3.9 2.7-6.5z"/><path fill="#34A853" d="M9 18c2.4 0 4.5-.8 6-2.2l-2.9-2.2c-.8.5-1.8.9-3.1.9-2.4 0-4.4-1.6-5.1-3.7H.9v2.3A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.9 10.8a5.4 5.4 0 0 1 0-3.6V4.9H.9a9 9 0 0 0 0 8.2l3-2.3z"/><path fill="#EA4335" d="M9 3.6c1.3 0 2.5.5 3.5 1.4l2.6-2.6A9 9 0 0 0 .9 4.9l3 2.3C4.6 5.1 6.6 3.6 9 3.6z"/></svg>';
+const WAY_NAME = { email: 'Email', apple: 'Apple', google: 'Google' };
+/** Apple first and the same size as Google (App Review 4.8), then "Use email instead". */
+function providerButtons(mode = 'in') {
+  const w = acct.providerWays();
+  return (w.apple ? `<button class="btn sso apple" data-act="signin-provider" data-p="apple" data-mode="${mode}">${APPLE_LOGO}<span>${esc(t('Continue with Apple'))}</span></button>` : '')
+    + (w.google ? `<button class="btn sso google" data-act="signin-provider" data-p="google" data-mode="${mode}">${GOOGLE_LOGO}<span>${esc(t('Continue with Google'))}</span></button>` : '');
+}
+/** The account's ways to sign in: remove any but the last, add the ones it does not have. */
+function waysCard(me) {
+  const ways = me.ways || [], w = acct.providerWays(), have = new Set(ways.map((x) => x.way));
+  const rows = ways.map((x) => `<div class="rowf way"><div class="grow">${x.way === 'email' ? `<b>${esc(t('Email'))}</b>` : `<b translate="no">${esc(WAY_NAME[x.way] || x.way)}</b>`}${x.email ? `<div class="sub" translate="no">${esc(x.email)}</div>` : ''}</div>${ways.length > 1 ? `<button class="btn sm alt" data-act="way-remove" data-way="${esc(x.way)}">${esc(t('Remove'))}</button>` : ''}</div>`).join('');
+  const add = [
+    w.apple && !have.has('apple') ? `<button class="btn sso apple" data-act="signin-provider" data-p="apple" data-mode="add">${APPLE_LOGO}<span>${esc(t('Add Apple'))}</span></button>` : '',
+    w.google && !have.has('google') ? `<button class="btn sso google" data-act="signin-provider" data-p="google" data-mode="add">${GOOGLE_LOGO}<span>${esc(t('Add Google'))}</span></button>` : '',
+    acct.config().signIn && !have.has('email') ? `<button class="btn alt" data-act="way-email">${esc(t('Add email'))}</button>` : '',
+  ].join('');
+  if (!add && ways.length <= 1 && have.has('email') && !w.apple && !w.google) return '';
+  return `<label class="lbl">${esc(t('Ways to sign in'))}</label>${rows}${add}${ways.length <= 1 ? `<p class="note">${esc(t('Your only way to sign in cannot be removed. Add another first.'))}</p>` : ''}`;
+}
+/** Once, after signing in with Apple's "Hide My Email" address that matched no account. */
+function linkOfferCard() {
+  const L = S.linking || {};
+  const step = L.sent
+    ? `<p class="sub">${t('We sent a 6-digit code to {0}. It works for 15 minutes.', esc(L.email))}</p><input class="field code" id="f-linkcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" />
+      <button class="btn" data-act="link-finish">${esc(t('Link account'))}</button>`
+    : `<input class="field" id="f-linkemail" type="email" autocomplete="email" placeholder="you@example.com" value="${esc(L.email || '')}" /><button class="btn" data-act="link-start">${esc(t('Email me a code'))}</button>`;
+  return `<div class="card" id="link-card"><h4>${esc(t('Link an existing account'))}</h4><p class="sub">${esc(t('You signed in with Apple’s Hide My Email address, so this is a new account. If you already have a SkiWithMe account with another email, link it once: we send a code to that email, and its pass and settings open here.'))}</p>
+    ${step}<button class="learn" data-act="link-dismiss">${esc(t('Not now'))}</button></div>`;
+}
+const SIGNIN_BACK = { cancelled: 'Sign-in cancelled.', failed: 'That sign-in could not be checked. Try again.', expired: 'That sign-in has expired. Try again.', unavailable: 'Sign in with Apple or Google is not set up yet.', busy: 'Too many sign-ins from this network. Try again in an hour.' };
+
 function sheetPass(why) {
   const c = acct.config(), me = acct.account(), P = c.plans || {};
   const reason = { directions: 'Directions are part of the SkiWithMe Pass.', friend: UPSELL.friend[1], group: 'Creating a group is part of the SkiWithMe Pass. Joining a friend’s group stays free.', history: t('Your saved ski days, stats and replays open with the SkiWithMe Pass, including days recorded before you buy it.'), forecast: t('The full ski forecast is part of the SkiWithMe Pass. Today and tomorrow at one mountain stay free.'), offline: t('Downloading mountains for offline use is part of the SkiWithMe Pass. The map you open stays on your phone that day, free.') }[why];
@@ -2885,23 +3053,29 @@ function sheetPass(why) {
     who = `<div class="card"><h4>Your account</h4><p class="sub" translate="no">${esc(me.email)}</p><p class="${me.pass?.active ? 'ok-text' : 'sub'}">${esc(passStatus(me))}</p>
       ${own ? `<label class="lbl">Your crew (up to 3 friends’ emails)</label>${[0, 1, 2].map((i) => `<input class="field" id="f-crew${i}" type="email" autocomplete="off" placeholder="friend@example.com" value="${esc(me.crew?.[i] || '')}" />`).join('')}<button class="btn alt" data-act="crew-save">Save crew</button><p class="note">Each friend signs in with that email to use the pass.</p>` : ''}
       ${deviceList(me.devices)}
+      ${waysCard(me)}
       <p class="note">Your rider look, name, language and other settings follow this account to your other devices. Saved ski days stay on each phone.</p>
       <button class="btn alt" data-act="signout">Sign out</button>
       <button class="btn alt" data-act="signout-all">Sign out of all devices</button>
       <button class="learn" data-act="acct-delete-ask">Delete my account</button>
       ${S.askDelete ? '<p class="note">This deletes your account, sign-ins, saved settings, crew list and pass on our server, and any pass ends. Cancel a renewing Season Pass first: from the link in your Paddle receipt, or for one bought in the iPhone app, in iPhone Settings → your name → Subscriptions. Paddle and Apple keep their payment records as the law requires. Ski days saved on this phone stay on this phone.</p>' + (acct.nativeStore()?.name === 'google' ? `<p class="note">${t('A Season Pass bought in the Android app is cancelled in Google Play → Payments & subscriptions → Subscriptions. Google keeps its payment records as the law requires.')}</p>` : '') + '<button class="btn danger" data-act="acct-delete">Delete my account</button>' : ''}</div>`;
-  } else if (!c.signIn) {
+  } else if (!acct.signInOpen()) {
     who = '<div class="card"><h4>Sign in</h4><p class="sub">Accounts open with the paid launch. Until then everything is free.</p></div>';
   } else if (S.signin?.sent) {
     who = `<div class="card"><h4>Check your email</h4><p class="sub">${t('We sent a 6-digit code to {0}. It works for 15 minutes.', esc(S.signin.email))}</p>
       <input class="field code" id="f-signcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" />
       <button class="btn" data-act="signin-code">Sign in</button><button class="learn" data-act="signin-again">Use a different email</button></div>`;
   } else {
-    const want = S.buyAfter && P[S.buyAfter];
-    who = `<div class="card${want ? ' buy-first' : ''}" id="signin-card"><h4>${want ? 'Create your account or sign in' : 'Sign in'}</h4><p class="sub">${want ? t('To buy the {0}, enter your email. We send a 6-digit code: no password. Then checkout opens.', esc(want.name)) : 'With your email: no password. Your pass then works on up to 2 devices.'}</p>
-      <input class="field" id="f-email" type="email" autocomplete="email" placeholder="you@example.com" value="${esc(S.signin?.email || '')}" />
-      <button class="btn" data-act="signin-start">Email me a code</button></div>`;
+    const want = S.buyAfter && P[S.buyAfter], ways = acct.providerWays(), sso = ways.apple || ways.google;
+    const emailForm = `<input class="field" id="f-email" type="email" autocomplete="email" placeholder="you@example.com" value="${esc(S.signin?.email || '')}" />
+      <button class="btn" data-act="signin-start">Email me a code</button>`;
+    const sub = sso ? (want ? t('To buy the {0}, sign in. No password. Then checkout opens.', esc(want.name)) : esc(t('No password. Your pass then works on up to 2 devices.')))
+      : (want ? t('To buy the {0}, enter your email. We send a 6-digit code: no password. Then checkout opens.', esc(want.name)) : 'With your email: no password. Your pass then works on up to 2 devices.');
+    const email = !c.signIn ? '' : !sso || S.signin?.useEmail ? emailForm : `<button class="learn" data-act="signin-email">${esc(t('Use email instead'))}</button>`;
+    who = `<div class="card${want ? ' buy-first' : ''}" id="signin-card"><h4>${want ? 'Create your account or sign in' : 'Sign in'}</h4><p class="sub">${sub}</p>
+      ${providerButtons()}${email}</div>`;
   }
+  if (me?.signedIn && me.linkOffer) who = linkOfferCard() + who;
   who = simNote() + who;
   // inside the iPhone app: Apple only, with Apple's own prices (in the buyer's currency) once the App Store answers
   const store = acct.nativeStore();
@@ -3331,14 +3505,15 @@ function sheetPlace(ev) {
     return [f.name, `<div class="rowf"><div class="dot" style="width:48px;height:48px;border-radius:50%;background:${hexColor(f.color)}22;display:grid;place-items:center">${riderPic(f.avatar, f.color)}</div><div class="grow"><div class="sub ${f.stale ? 'warn-ink' : ''}">${!f.sharing ? 'Sharing paused' : f.stale ? 'Location is stale' : 'Live'} · last updated ${fmtAge(f.age)}</div><div class="sub">${describeSpot(f.x, f.y, f.acc)}</div></div></div><button class="btn go" data-act="nav-friend" data-id="${esc(f.id)}">Directions to ${esc(f.name)}</button>${memberSafety(f)}`, true];
   }
   if (ev.type === 'meet') {
-    const m = S.map.meet;
-    return [m?.name || t('Meeting point'), `<p class="sub">Shared meeting point${S.group?.state?.meet ? ` set by ${esc(S.group.state.meet.by)}` : ''}</p><button class="btn go" data-act="nav-meet">Directions</button>${S.group ? '<button class="btn alt" data-act="clear-meet">Clear meeting point</button>' : ''}`, true];
+    const m = S.map.meet, canMeet = S.group && !S.group.state?.kid && !S.group.state?.waiting;
+    return [m?.name || t('Meeting point'), `<p class="sub">Shared meeting point${S.group?.state?.meet ? ` set by ${esc(S.group.state.meet.by)}` : ''}</p><button class="btn go" data-act="nav-meet">Directions</button>${canMeet ? '<button class="btn alt" data-act="clear-meet">Clear meeting point</button>' : ''}`, true];
   }
   const p = S.pin;
   const where = p.kind === 'trail' ? `Top of the run · Elevation ${fmtVert(S.geo.elev(p.x, p.y))}` : p.kind === 'lift' ? `Bottom of the lift · Elevation ${fmtVert(S.geo.elev(p.x, p.y))}` : describeSpot(p.x, p.y);
   const pm = p.name && placeTr(p.name);
+  const canMeet = S.group && !S.group.state?.kid && !S.group.state?.waiting;
   return [p.name || t('Dropped pin'), `${pm ? `<p class="means" translate="no">(${esc(pm)})</p>` : ''}<p class="sub">${where}</p><button class="btn go" data-act="nav-pin">Directions${passBadge()}</button>
-    ${S.group ? '<button class="btn alt" data-act="meet-here">Make this the group meeting point</button>' : ''}
+    ${canMeet ? '<button class="btn alt" data-act="meet-here">Make this the group meeting point</button>' : ''}
     ${S.testMode ? '<button class="btn alt" data-act="sim-here">Put me here (test mode)</button>' : ''}
     <button class="btn alt" data-act="remove-pin">Remove pin</button>
     ${knownProblemCard(p)}
@@ -3348,7 +3523,8 @@ function sheetPlace(ev) {
 /** Report and, for the group's creator, remove (App Store guideline 1.2): under a group member's card. */
 function memberSafety(f) {
   const st = S.group?.state;
-  if (!st) return '';
+  if (!st || st.kid) return '';
+  if (f.kid) return st.owner === myId() ? `<button class="btn danger" data-act="kid-remove" data-id="${esc(f.id)}">${t('Remove and delete')}</button>` : '';
   return `<button class="btn alt" data-act="block-member" data-id="${esc(f.id)}">${t('Block this person')}</button>
     ${st.owner === myId() ? `<button class="btn alt" data-act="remove-member" data-id="${esc(f.id)}">${t('Remove from the group')}</button>` : ''}
     <button class="learn" data-act="report-member" data-id="${esc(f.id)}">${t('Report this person')}</button>
@@ -3640,6 +3816,8 @@ function onInput(e) {
     prefs.set('contribW', t.checked ? Date.now() : false);
     toast(t.checked ? 'Thank you. Your lift waits will help everyone pick the quicker lift.' : 'Lift waits are off. None will be sent.');
   }
+  else if (t.id === 'f-family' && e.type === 'change') { S.familyOn = t.checked; if (t.checked) familyNotice(); }
+  else if (t.id === 'f-family-ok' && e.type === 'change') { const go = $('#modal [data-act="family-agree"]'); if (go) go.disabled = !t.checked; }
   else if (t.id === 'f-fitgroup' && e.type === 'change') { prefs.set('fitGroup', t.checked); if (S.nav) recalcNav(true); renderSheet(); }
   else if (t.id === 'f-contrib' && e.type === 'change') {
     if (t.checked && !ageOk(() => { t.checked = true; t.dispatchEvent(new Event('change', { bubbles: true })); })) { t.checked = false; return; }
@@ -3689,7 +3867,9 @@ async function onClick(e) {
   const act = b.dataset.act, d = b.dataset;
   S.navFromSheet = !!b.closest('#sheet-body');
   if (act.startsWith('fc-')) { fcUi?.onClick(b); return; }
-  if ((AGE_GATED.has(act) || (act === 'maphelp' && d.v === '1')) && !ageOk(() => onClick({ target: b }))) return;
+  // a child joining with the parent's code needs no age question: the parent agreed for them (#534)
+  const kidJoin = (act === 'join-group' && childCode($('#f-code')?.value)) || (act === 'start-join-go' && childCode($('#f-join')?.value));
+  if ((AGE_GATED.has(act) || (act === 'maphelp' && d.v === '1')) && !kidJoin && !ageOk(() => onClick({ target: b }))) return;
   switch (act) {
     case 'tab':
       if (d.tab === 'track' && !S.historyLoaded) loadHistory();
@@ -3832,7 +4012,46 @@ async function onClick(e) {
       if (r.ok) S.signin = { email, sent: true }; else { toast(r.error || 'Could not send the email.'); S.signin = { email }; }
       renderSheet(); break;
     }
-    case 'signin-again': S.signin = { email: S.signin?.email }; renderSheet(); break;
+    case 'signin-again': S.signin = { email: S.signin?.email, useEmail: true }; renderSheet(); break;
+    case 'signin-email': S.signin = { ...(S.signin || {}), useEmail: true }; renderSheet(); setTimeout(() => $('#f-email')?.focus(), 50); break;
+    case 'signin-provider': {
+      const mode = b.dataset.mode === 'add' ? 'add' : 'in';
+      // the website leaves for Apple's or Google's page: remember a pass to buy right after
+      try { if (S.buyAfter) sessionStorage.setItem('weski:buyAfter', S.buyAfter); } catch { /* private mode */ }
+      b.disabled = true;
+      const r = await acct.providerSignIn(b.dataset.p, mode).catch(() => ({ error: 'Check your connection and try again.' }));
+      b.disabled = false;
+      if (r.cancelled) break;
+      await afterProvider(r, mode);
+      break;
+    }
+    case 'way-remove': {
+      b.disabled = true;
+      const r = await acct.removeWay(b.dataset.way).catch(() => ({ error: 'Check your connection and try again.' }));
+      toast(r.ok ? t('Removed.') : r.error || 'Could not remove it.');
+      renderSheet(); break;
+    }
+    case 'way-email': {
+      const r = await acct.addEmailWay().catch(() => ({ error: 'Check your connection and try again.' }));
+      toast(r.ok ? t('Added.') : r.error || 'Could not add it.');
+      renderSheet(); break;
+    }
+    case 'link-start': {
+      const email = ($('#f-linkemail').value || '').trim();
+      b.disabled = true;
+      const r = await acct.startSignIn(email).catch(() => ({ error: 'Check your connection and try again.' }));
+      S.linking = r.ok ? { email, sent: true } : { email };
+      if (!r.ok) toast(r.error || 'Could not send the email.');
+      renderSheet(); break;
+    }
+    case 'link-finish': {
+      b.disabled = true;
+      const r = await acct.linkExisting(S.linking?.email, ($('#f-linkcode').value || '').trim()).catch(() => ({ error: 'Check your connection and try again.' }));
+      if (r.ok) { S.linking = null; toast(t('Linked. Your existing account is open.'), 5000); await afterPassChange(); renderAcctChip(); }
+      else { toast(r.error || 'That code did not work.'); b.disabled = false; }
+      renderSheet(); break;
+    }
+    case 'link-dismiss': S.linking = null; await acct.dismissLink().catch(() => {}); renderSheet(); break;
     case 'signin-code': {
       b.disabled = true;
       const r = await acct.finishSignIn(S.signin.email, ($('#f-signcode').value || '').trim()).catch(() => ({ error: 'Check your connection and try again.' }));
@@ -3926,22 +4145,55 @@ async function onClick(e) {
     case 'safety-ok': prefs.set('safetyAccepted', Date.now()); closeSheet(); break;
     case 'create-group':
       if (!acct.hasPass()) { upsell('group'); break; }
+      if (S.familyOn) { familyNotice(); break; }
       b.disabled = true;
-      try { await joinGroup(await createGroup(), true); openSheet('group'); } catch (err) { b.disabled = false; if (err.pass) upsell('group'); else toast(err.message); }
+      try { const code = await createGroup(); S.groupFresh = code; await joinGroup(code, true); openSheet('group'); } catch (err) { b.disabled = false; if (err.pass) upsell('group'); else toast(err.message); }
       break;
+    case 'family-agree': b.disabled = true; await startFamilyGroup(b); break;
+    case 'family-cancel': S.familyOn = false; hideModal(); renderSheet(); break;
+    case 'kid-go': await childJoinGo(b); break;
+    case 'kid-add': if (!S.group?.client.invite()) toast(t('Not connected. Try again in a moment.')); break;
+    case 'kid-remove': if (confirm(t('Remove your child from the group? Their nickname and location are deleted now.'))) S.group?.client.remove(d.id); break;
+    case 'wait-yes': S.group?.client.approve(d.id); break;
+    case 'wait-no': S.group?.client.remove(d.id); break;
+    case 'family-withdraw': {
+      if (!confirm(t('Withdraw your consent? Your family groups end now and everything about your child is deleted.'))) break;
+      const r = await acct.familyWithdraw().catch(() => ({ ok: false }));
+      toast(r.ok ? t('Consent withdrawn. Your family groups have ended.') : t('Could not withdraw. Check your connection, or use the link in our email.'));
+      break;
+    }
     case 'join-group': {
+      const kid = childCode($('#f-code').value);
+      if (kid) { childJoin(kid); break; }
       const code = ($('#f-code').value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
       if (code.length !== 6) { toast('Enter the 6-character group code.'); break; }
       joinGroup(code, true); openSheet('group');
       break;
     }
     case 'share-code': {
-      const text = t('Join my SkiWithMe group at {0}. Open {1} and enter code {2}', S.place.name, location.origin, S.group.code);
-      if (navigator.share) navigator.share({ text }).catch(() => {});
-      else { try { await navigator.clipboard.writeText(text); toast('Invite copied.'); } catch { toast(`Code: ${S.group.code}`); } }
+      // "Invite your crew" (#606, src/invite.js): the share sheet, else copied, else the code to read out
+      if (!S.group || b.disabled) break;
+      b.disabled = true;
+      const code = S.group.code, keepFocus = document.activeElement === b;
+      let how;
+      try { how = await shareInvite(inviteMessage(location.origin, S.group.code)); } finally { b.disabled = false; }
+      if (how === 'copied') toast('Invite copied.');
+      else if (how === 'failed') toast(`Code: ${code}`, 8000);
+      if (how !== 'cancelled' && how !== 'failed' && S.groupFresh === code) {
+        S.groupFresh = null;
+        if (S.sheet === 'group') {
+          renderSheet();
+          if (keepFocus) $('#sheet-body [data-act="share-code"]')?.focus({ preventScroll: true });
+        }
+      }
       break;
     }
-    case 'leave-group': if (confirm(t('Leave this group? Your runs, routes and stats will be saved on this phone.'))) leaveGroup(false); break;
+    case 'leave-group': {
+      // a family group's parent leaving ends it for everyone (worker/room.js)
+      const ends = S.group?.state?.family && S.group.state.owner === myId();
+      if (confirm(t(ends ? 'Leave and end this group for everyone? Your child\'s nickname and location are deleted, and your runs are saved on this phone.' : 'Leave this group? Your runs, routes and stats will be saved on this phone.'))) leaveGroup(false);
+      break;
+    }
     case 'close-group': if (confirm(t('Close the group for everyone? All shared locations are deleted and each person keeps their own runs.'))) leaveGroup(true); break;
     case 'report-member': {
       // in-app report (App Store 1.2, Google Play user-content rules): the server emails it to us (worker/room.js)

@@ -1,5 +1,8 @@
 # Ratings shard Japan-2 (2026-12-15)
 
+**Live check, 2026-12-19.** 27 of 45 maps in Japan-2 have a published ratings source matching the
+resort file in `tools/official`. The other 18 remain unchecked. Earlier upload notes below are historical.
+
 Instructions: "Instructions for every shard" in `tools/bulk/ratings-shards.md`. Issue #501, branch `claude/ratings-japan-2`.
 
 Method notes:

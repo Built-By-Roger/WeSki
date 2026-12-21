@@ -71,5 +71,8 @@
   "Outpost Double Chair",
   "Outpost Rope Tow",
   "Summit Express Quad Chair"
- ]
+ ],
+ "lifts_explained": {
+  "Outpost Double Chair": "not drawn: grey (not running) on the resort's 2026 trail map beside the new Outpost Rope Tow; OpenStreetMap (2026-11-20) marks it disused for 2026-27, to be replaced by a quad for 2027-28"
+ }
 }

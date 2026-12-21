@@ -18,7 +18,7 @@ text = gradle.read_text()
 text, n = re.subn(r"versionCode \d+", f"versionCode {code}", text)
 assert n == 1, "versionCode not found in app/build.gradle"
 # The same version name as the iPhone app (CFBundleShortVersionString in configure.py): raise both together.
-VERSION_NAME = "1.2.2"
+VERSION_NAME = "1.2.3"
 text, n = re.subn(r'versionName "[^"]*"', f'versionName "{VERSION_NAME}"', text)
 assert n == 1, "versionName not found in app/build.gradle"
 assert text.count("minifyEnabled true") == 1, "release minifyEnabled not found in app/build.gradle"
@@ -45,6 +45,19 @@ manifest = app / "src/main/AndroidManifest.xml"
 text = manifest.read_text()
 assert text.count('android:name=".MainActivity"') == 1
 text = text.replace('android:name=".MainActivity"', 'android:name=".MainActivity"\n            android:screenOrientation="portrait"')
+# Sign in with Apple (#625) has no Android sheet: its web sign-in opens in a browser tab and our server sends it back to
+# skiwithme://signin with a single-use code, which the sign-in plugin picks up (ios-beta/native.js). The template's
+# singleTask launch mode keeps that return in the running app.
+assert text.count("android.intent.category.LAUNCHER") == 1 and 'android:launchMode="singleTask"' in text, "MainActivity has changed shape"
+start = text.index("android.intent.category.LAUNCHER")
+end = text.index("</intent-filter>", start) + len("</intent-filter>")
+text = text[:end] + """
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="skiwithme" android:host="signin" />
+            </intent-filter>""" + text[end:]
 # Backups (#323, owner 2026-12-15): Android's backup and phone-to-phone transfer keep the app's data (saved ski days,
 # rider look, settings), as iCloud does on the iPhone, but never the sign-in. The sign-in is a cookie: the app's server
 # calls go through CapacitorHttp, whose cookie handler (CapacitorCookies) keeps them in the WebView's cookie store, the

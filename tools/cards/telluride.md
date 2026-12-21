@@ -1,8 +1,8 @@
 # Telluride (telluride)
 
-Built 2026-12-15 by tools/pipeline.py. Terrain: reused from the work folder.
+Built 2026-12-20 by tools/pipeline.py. Terrain: reused from the work folder.
 
-**189 runs (139 named, 115.5 km), 19 lifts. 2 things to look at.**
+**189 runs (139 named, 115.6 km), 19 lifts. 2 things to look at.**
 
 - **LOOK**: 3 runs on the resort's list are not on the map  
   Grouse Glade, Heritage Trail, Nastar (draw them, or explain them in the official json: same_as / not_runs / elsewhere)
@@ -14,10 +14,12 @@ Built 2026-12-15 by tools/pipeline.py. Terrain: reused from the work folder.
   (no name) (1137400863, 1206 m): OpenStreetMap: backcountry, no name (not a resort run); (no name) (775384455, 531 m): OpenStreetMap: backcountry, no name (not a resort run); (no name) (1137400864, 228 m): OpenStreetMap: backcountry, no name (not a resort run)
 - info: 3 lifts flagged for review were already on the previous build (checked then)
 - info: audit: dead end: 2, flat black: 1, no rating: 1, run climbs: 2, run missing: 4, stub: 1
-- info: same counts as the previous build
+- info: change from the previous build: km 115.5 -> 115.6
 - pass: ratings checked against the resort's own list  
   107 on the list, 165 matched, 0 corrected from OpenStreetMap
 - pass: lifts on the resort's list: 15 of 15 on the map
+- pass: height gate: summit and base against the live map (limit 25 m)
+- pass: 2 runs have a moved line against the live map; 0 must go back
 - pass: 0 shown runs rated by guess
 - pass: reachable from the base: 192 of 192 run pieces
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)

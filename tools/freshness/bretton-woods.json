@@ -1,0 +1,34 @@
+{
+ "id": "bretton-woods",
+ "name": "Bretton Woods",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": "Bretton Woods alpine trail map (https://skimap.org/skimaps/view/45737): glade ratings from the map's printed glade lists, trail ratings from line and label colour, read by hand",
+  "url": null,
+  "skimap_area": "346",
+  "skimap_map": "45737",
+  "read_on": "2026-11-18"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Bretton Woods alpine trail map (https://skimap.org/skimaps/view/45737): glade ratings from the map's printed glade lists, trail ratings from line and label colour, read by hand",
+  "fetched": "2026-11-18"
+ },
+ "osm": {
+  "built": "2026-11-23"
+ },
+ "terrain": {
+  "source": "USGS 3DEP 1 m LiDAR DEM, NH Umbagog 2016 and NH Connecticut River North 2015 (public domain)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

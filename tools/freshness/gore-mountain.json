@@ -1,0 +1,34 @@
+{
+ "id": "gore-mountain",
+ "name": "Gore Mountain",
+ "trail_map": {
+  "season": "2025-26",
+  "year": null,
+  "source": "Gore Mountain 2025-26 trail map, page 2 (skimap.org map 36591), read by hand from enlarged tiles",
+  "url": null,
+  "skimap_area": "320",
+  "skimap_map": "36591",
+  "read_on": "2026-11-23"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Gore Mountain 2025-26 trail map, page 2 (skimap.org map 36591), read by hand from enlarged tiles",
+  "fetched": "2026-11-23"
+ },
+ "osm": {
+  "built": "2026-11-23"
+ },
+ "terrain": {
+  "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

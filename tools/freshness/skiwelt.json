@@ -1,0 +1,34 @@
+{
+ "id": "skiwelt",
+ "name": "SkiWelt",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": "SkiWelt Wilder Kaiser - Brixental interactive piste map (winter.intermaps.com/skiwelt, the map on skiwelt.at), minus the runs that also appear on the KitzSki map (winter.intermaps.com/kitzski): that map shows the neighbouring KitzSki area too, which is a separate resort; matched by run name with the",
+  "url": null,
+  "skimap_area": "641",
+  "skimap_map": null,
+  "read_on": "2026-11-18"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "SkiWelt Wilder Kaiser - Brixental interactive piste map (winter.intermaps.com/skiwelt, the map on skiwelt.at), minus the runs that also appear on the KitzSki map (winter.intermaps.com/kitzski): that map shows the neighbouring KitzSki area too, which is a separate resort; matched by run name with the",
+  "fetched": "2026-11-18"
+ },
+ "osm": {
+  "built": "2026-11-23"
+ },
+ "terrain": {
+  "source": "BEV Austria ALS DTM 1 m (CC BY 4.0)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "at"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

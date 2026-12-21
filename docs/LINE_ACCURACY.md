@@ -37,9 +37,11 @@ Photo cells are cached in `$ALIGN_CACHE`.
   `build_data.py` keeps the way's end nodes and refuses if the way's length no longer matches. `--force ids` for runs
   checked by eye beyond 70 m. Of 83 flagged runs, 16 were clearly drawn in forest beside their strip and were moved
   (Brundage Centennial Lane and To Bear, Catamount Toni Matt, Copper Iron Mask, La Plagne Dérochoir, Mammoth Ralphie's,
-  The Wall, Center Bowl, Mount Snow Pat's Pitch, Pizol Prodboden, Stratton Main Line, Sugarbush Lower Moonshine, Vail Sun
-  Up Catwalk, Windham Upper Wall ST, plus hand-drawn Hunter Gramercy Park, Mad Box, Bucky's Run, Madison Square and
-  Ragged Home Run). The rest are open bowls, meadows (Austria), sagebrush (Park City's open south faces are not runs:
+  The Wall, Center Bowl, Mount Snow Pat's Pitch, Pizol Prodboden, Stratton Main Line, Sugarbush Lower Moonshine (see below), Vail
+  Sun Up Catwalk, Windham Upper Wall ST, plus hand-drawn Hunter Gramercy Park, Mad Box, Bucky's Run, Madison Square
+  and Ragged Home Run). Sugarbush Lower Moonshine's move is not in its config or on the live map (checked 2026-12-20):
+  the line is OpenStreetMap's, 48 m beside a strip another mapped run already follows, and the fit would move it up to
+  78 m, past the 70 m limit, so it is left as it is. The rest are open bowls, meadows (Austria), sagebrush (Park City's open south faces are not runs:
   never move Park City lines onto open ground), or above the treeline, and were left alone. Vail Cloud 9 - Lower was
   moved and put back (the moved line climbed). Breckenridge Goodbye Girl's strip turned out to be Mach 1: left alone.
 - **Downhill check.** `node tools/check_downhill.mjs [ids] [--json out]` walks every run from its higher end on the

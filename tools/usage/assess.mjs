@@ -116,6 +116,7 @@ const LOGS = 'Cloudflare dashboard > Workers & Pages > skiwithme > Logs';
 export const FAILURES = {
   'err:paddle': { short: 'Paddle', name: 'Paddle purchase messages refused or not applied', next: `Search the Worker's logs (${LOGS}) for "paddle failed". "bad signature": PADDLE_WEBHOOK_SECRET no longer matches the notification destination in Paddle. "unknown price": add the price to PADDLE_PRICES. "address not allowed" now and then is someone probing the address; many a day, or "address list unavailable", means Paddle changed its addresses. Paddle sends refused messages again; once fixed, check Paddle > Developer tools > Notifications and replay any that still failed.` },
   'err:resend': { short: 'Resend emails', name: 'Emails refused by Resend (sign-in codes, renewal reminders, new-device notices)', next: `Search the Worker's logs (${LOGS}) for "resend failed": the HTTP status and Resend's error name say why (an expired API key, the sending domain no longer verified, the monthly or daily allowance used up). While this lasts nobody can sign in or buy.` },
+  'err:brevo': { short: 'Brevo emails', name: 'Emails refused by Brevo, the backup sender used when Resend refuses', next: `Search the Worker's logs (${LOGS}) for "brevo failed": an expired BREVO_API_KEY, the sender address not verified in Brevo, or its 300 a day used up. Check "resend failed" too: Brevo is only used when Resend refused first.` },
   'err:google': { short: 'Google Play', name: 'Google Play purchase confirmations failed', next: `Search the Worker's logs (${LOGS}) for "google failed". Google refunds a purchase nobody confirmed within three days; the daily job tries again until then. A 401 or 403 means the GOOGLE_PLAY_KEY service account lost its Play Console permissions. "confirmation window passed" means a customer was refunded by Google.` },
   'err:digest': { short: 'map-report email', name: 'The daily map-report email job failed', next: `Search the Worker's logs (${LOGS}) for "digest failed".` },
   'no:digest': { short: 'map-report email stalled', name: 'The daily map-report email job has not finished for over 36 hours', next: `Check the Worker's Cron Triggers and logs (${LOGS}) around 11:23 UTC.` },
@@ -143,7 +144,7 @@ export function assessAll(data, { plan = 'free', today }) {
   if (blind.length) level = worse(level, 'notice');
   const failures = (data.failures || []).map(failureOf);
   if (failures.length) level = worse(level, 'warning');
-  return { plan, today, level, rows, unmeasured, blind: blind.length, notes: data.notes || [], selfCount: data.selfCount || null, failures };
+  return { plan, today, level, rows, unmeasured, blind: blind.length, notes: data.notes || [], selfCount: data.selfCount || null, failures, links: data.links || [] };
 }
 
 export const LEVELS_TEXT = { ok: 'OK', notice: 'Notice', warning: 'Warning', urgent: 'URGENT' };
@@ -185,6 +186,17 @@ export function report(r, { title = 'Usage against plan limits' } = {}) {
   if (r.selfCount?.length) {
     L.push('### The app\'s own count (yesterday, UTC)', '', '| What | Count |', '| --- | --- |');
     for (const [k, n] of r.selfCount) L.push(`| ${k} | ${n.toLocaleString('en-US')} |`);
+    L.push('');
+  }
+  if (r.links?.length) {
+    const MAX_LINK_ROWS = 30;
+    const shown = r.links.slice(0, MAX_LINK_ROWS), rest = r.links.slice(MAX_LINK_ROWS);
+    L.push('### Marketing links: taps per source (UTC, docs/MARKETING_LINKS.md)', '', '| Source | Yesterday | Last 7 days |', '| --- | --- | --- |');
+    for (const [k, y, w] of shown) L.push(`| ${k} | ${y.toLocaleString('en-US')} | ${w.toLocaleString('en-US')} |`);
+    if (rest.length) {
+      const ry = rest.reduce((s, [, y]) => s + y, 0), rw = rest.reduce((s, [, , w]) => s + w, 0);
+      L.push(`| other (${rest.length} more) | ${ry.toLocaleString('en-US')} | ${rw.toLocaleString('en-US')} |`);
+    }
     L.push('');
   }
   L.push('### Not limited', '');

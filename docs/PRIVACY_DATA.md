@@ -299,17 +299,26 @@ the directive and the blocked address cut to its scheme and host (or `inline`, `
 day, 30 days. Thrown away: the page and its address, the referrer, script samples, and anything about the sender. The
 daily network key only feeds the rate limit (the `limits` table, a day). Listed in the daily email.
 
+## Marketing source links (#604, 2026-12-19)
+
+`/get/<source>` (`worker/links.js`, `docs/MARKETING_LINKS.md`) keeps only a number per source per day (`get:<source>`
+in the `usage` table, 60 days). No address, cookie, id, browser name or time is stored; the browser name is read once
+to choose the App Store, Google Play or the about page. Nothing about a person is collected, so the privacy policy and
+the store privacy labels need no change. The stores' own campaign figures (App Store Connect, Play Console) are
+Apple's and Google's, under their policies.
+
 ## Accounts and payments
 
 See `docs/PAID_TIER.md`. Email, hashed session keys, first 80 characters of the browser name per signed-in phone,
 purchases (plan, dates, Paddle, Apple or Google ids; for a Google Play subscription also its purchase token, needed to
 ask Google about renewals; a Google Play purchase Google has not yet accepted as delivered keeps its token, plan and
 deadline, with no account, until confirmed or for at most three days, #316), which renewal date got a reminder email, crew emails. Deleted with the account. Paddle, Apple and Google hold card data, not us.
-Free day (#227): when someone starts their free day, a 16-character hash of their network (IPv4 address, or the first
-64 bits of an IPv6 address, plus `IP_SALT`, or the server instance's own random value when it is unset; no date in it) is kept for 30 days in the `limits` table of
-`Accounts`, so one network starts at most one free day in 30 days. It is not linked to the account and is deleted when
-its time has passed. The account also stores the normalised address its free day counted against (`trial_key`);
-deleted with the account.
+Free day (#227): nothing about the network is kept (the limit per network was removed on 2026-12-18). The account also stores the normalised address its free day counted against (`trial_key`);
+deleted with the account. When an account that used its free day is deleted (#599), only a one-way code of that
+normalised address (HMAC-SHA256 with `IP_SALT`; never the address) and the day are kept in `trial_gone`, so the same
+address cannot start a second free day. Deleted after 2 years (`TRIAL_GONE_DAYS`: the season it was used in and the
+next), checked whenever a free day starts. Accounts that never used the free day leave nothing. Changing `IP_SALT`
+makes the kept codes stop matching (a second free day becomes possible again for those addresses, nothing else).
 Groups (#328): the codes of the groups an account created and when (`made_groups` in `Accounts`), so it can have at most
 3 going and a group's directions follow its creator's pass. A code is removed when its group ends (if that message
 fails, the group's room sends it again every hour) and with the account. The group's room does not store the account, only a
@@ -317,6 +326,15 @@ time up to which the pass is known to run (`passUntil`). While a group runs, its
 account to that group's room, and so to who is in it. Counts of groups created, per account and per network (the
 daily-changing network key), are kept in the `limits` tables and expire after a day and an hour.
 `public/legal/privacy.html` ("Location shared with a group", "Account", "Abuse protection") says the same.
+Sign in with Apple and Google (#625, 2026-12-20): per way, the `identities` table in `Accounts` keeps the provider, its
+account number for SkiWithMe (`sub`), the email it confirmed, the date added and, for Apple only, the refresh token and
+the client it was issued to, used only to revoke the connection with Apple when the way is removed or the account deleted
+(App Review 5.1.1(v)). No name, photo or password is asked or kept (Apple's scope is email only; Google's is openid and
+email). Sessions record the way used (`way`) and a parent's consent record names it (`method`). Single-use nonces and
+hand-off codes are kept hashed for at most 10 and 5 minutes. A Hide My Email address is kept like any address. Deleted
+with the account. Processors: Apple and Google (only when the skier picks them), Resend and, when Resend refuses, Brevo
+(`worker/mail.js`). The store answers already declared email and user id as linked; the new account number is a user
+id. `public/legal/privacy.html` ("Account", "Who else receives data") says the same.
 Settings with the account (#488, owner 2026-12-15): one record per account (`settings` table in `Accounts`: account id,
 time of the last change, and the values), so a signed-in skier's settings follow them to another phone or browser. Only
 the keys in `SETTINGS` in `src/settingsync.js`: the rider look (avatar string) and colour, the display name, language,
@@ -403,6 +421,26 @@ The group code is the only key to a group (#223, 2026-11-30):
   hour. The room also keeps a count of today's reports, and who reported whom for at most 40 people.
 - Not done: codes are still 6 characters.
 
+## Family groups: a child under 13 (2026-12-15, #534)
+
+Plan, law and lawyer questions: `docs/FAMILY_SHARING_PLAN.md`; store forms: `docs/FAMILY_STORE_STEPS.md`. What is stored:
+
+| What | Where | Kept |
+| --- | --- | --- |
+| The parent's consent: account, time (`at`), notice version (`v`, `FAMILY_NOTICE_V` in `src/familynotice.js`), the site used, when the confirmation email is due and when it went, retries, the sha256 of the withdraw link, the time withdrawn | Accounts store, table `family_consents` | Until the account is deleted (deleted with it) |
+| The family room's parent key (`room.family.pk`, a random 24 characters made by `createGroup`) and the child codes (6 characters, 10 minutes, one use, at most 3) | The group room | Until the group ends |
+| A child's nickname, newest position, member number, key and `kid` flag | The group room | Until the group ends (closed, the parent leaves, 12 h without activity, consent withdrawn), or at once when the parent removes the child |
+| People waiting for the parent's yes (`wait`): the same as any member, but no position is accepted | The group room | Until let in, refused (then on `removed`) or the group ends |
+
+- The server sends a child's entry only to the parent's phone and to the child's own (`publicState`); the group's info
+  and member count leave children and waiting people out. Nothing about a child goes into a report, an email or the logs.
+- The child's phone keeps on the phone only what any member's phone keeps (the group code and its key), plus a `kid`
+  flag in `weski:group` so the store age check does not take it out of the group.
+- The confirmation email goes to the parent's account email 24 hours after consent (5 minutes on the test site, and only
+  to the testers' addresses there). It is sent through Resend, as the sign-in codes are.
+- Backups: Cloudflare's point-in-time recovery keeps about 30 days of each SQLite store, so a deleted row can exist in
+  that copy for that time. Nobody reads it unless we restore a store.
+
 ## App Store labels, privacy manifest and licence text (2026-12-11, #329)
 
 An audit of iPhone build 721 checked every data flow against Apple's definitions. The answers are in
@@ -432,8 +470,11 @@ An audit of iPhone build 721 checked every data flow against Apple's definitions
   Oregon, Texas): we collect it only with the user's choice, for the stated purpose, never sell or share it for
   advertising. Revisit if any feature ever sends raw tracks to the server.
 - Under 13: the map only, with a parent; the year-of-birth check (`ageOk` in `src/main.js`) keeps accounts, groups and
-  anything sent to us closed (COPPA). Location sharing for under-13s needs verified parental consent first: plan in
-  issue #331 / draft PR #332. Terms section 1 and the privacy policy's "Children" say so; change them with the feature.
+  anything sent to us closed (COPPA). The one exception is a family group (#534, above): a signed-in parent agrees to the
+  notice, the consent is recorded and confirmed by email a day later ("email plus"), and the child's location goes to
+  that parent only. Email plus is allowed only because nothing about the child is disclosed to anyone else: never send a
+  child's data to other members, a report, an email or a third party without a stronger consent method first. Any change
+  to what a child's phone sends needs a new `FAMILY_NOTICE_V`, the privacy policy's "Children" and terms section 1.
 - Group member reports (`report` in `worker/room.js`): emailed to hello@ at once with both members' display names and
   member numbers, reason, note and group code; the room keeps only who reported whom (wiped with the room).
 - Store age signals (Texas SB 2420, `src/agesignal.js`, `ios-beta/native.js`): read only where the store says the law

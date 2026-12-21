@@ -118,6 +118,8 @@ document for that subject, and dated notes in the log. Where a note and the code
   pass ends.
 - **Directions in a group:** to a meeting point or a friend, free for every member while the group's creator has a pass.
 - **Skier data:** map help and lift waits are opt-in, never pre-ticked (`docs/PRIVACY_DATA.md`).
+- **A child under 13** joins only a parent's family group, and the server sends the child's location to that parent only
+  (consent by "email plus" depends on it; `docs/FAMILY_SHARING_PLAN.md`).
 - **New mountains:** picked with the owner's score every time (`docs/ADDING_MOUNTAINS.md`). How many are built: the
   length of `public/data/index.json`; how many are rating-checked: the entries there with `checked`.
 - **Map Studio edits are the owner's decisions:** merge or close an open `studio/<id>` pull request before rebuilding
@@ -137,18 +139,22 @@ document for that subject, and dated notes in the log. Where a note and the code
 | Config keys, missing or doubled runs, joins, what is hidden | `docs/MAP_CONFIG.md` |
 | A run drawn beside its real line, or climbing | `docs/LINE_ACCURACY.md` |
 | Check a map against the resort's own data, confidence per run | "Checking a map against the resort's own data" in `docs/LINE_ACCURACY.md` |
+| Keeping maps current: freshness records, the re-check queue, change detectors, the check runner | `docs/MAP_FRESHNESS.md` |
 | Zones, uphill rules, code layout | `docs/MAPS.md` |
 | The owners' map editor | `docs/MAP_STUDIO.md` |
 | Skiers' map reports and the daily email | `docs/MAP_REPORTS.md` |
 | Start screen, globe, languages, SOS button, lift waits, ski pass filter, motion lock | `docs/APP_SCREENS.md` |
 | How the 3D map looks (trees, buildings, lifts), and its speed | `docs/VISUALS_PLAN.md`, `docs/PERFORMANCE_PLAN.md` |
-| The pass, sign-in, accounts, checkout, terms screen | `docs/PAID_TIER.md`, `docs/PAYMENTS_SETUP.md` |
+| The pass, sign-in, accounts, checkout, terms screen | `docs/PAID_TIER.md`, `docs/PAYMENTS_SETUP.md`; Apple, Google and backup email setup: `docs/SIGN_IN_SETUP.md` |
 | What is stored about skiers, privacy labels | `docs/PRIVACY_DATA.md`, `docs/DATA_PROTECTION_ASSESSMENT.md` |
+| A child under 13 in a parent's group (family groups), its store forms | `docs/FAMILY_SHARING_PLAN.md`, `docs/FAMILY_STORE_STEPS.md` |
 | App Store and Google Play | `docs/STORE_RELEASE.md`, `docs/APP_STORE_COMPLIANCE.md`, `docs/APP_STORE_EULA.txt` |
+| Social videos for TikTok and Instagram (weather flyovers, guess the mountain) | `docs/MARKETING_VIDEOS.md` |
 | Forecast tab | `docs/FORECAST.md` first; it links the other `docs/FORECAST_*.md` pages |
 | Weather sources | `docs/FORECAST_SOURCES.md` |
 | Radar (rerun `tools/radar_coverage.py` after adding US mountains) | `docs/RADAR.md` |
 | Security headers | `docs/SECURITY_HEADERS.md` |
 | Cloudflare usage alerts | `docs/USAGE_ALERTS.md` |
+| Marketing source links (`/get/<source>`) and their counts | `docs/MARKETING_LINKS.md` |
 | Name, trademark, logo | `docs/NAME_AND_LOGO.md` |
 | Why something was done, older results, earlier plans | `docs/PROJECT_LOG.md` |

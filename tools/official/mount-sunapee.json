@@ -80,5 +80,23 @@
   "Middle Carpet",
   "Flying Carpet"
  ],
- "lifts_source": "the same map's lift list A-H"
+ "lifts_source": "the same map's lift list A-H",
+ "hide": {
+  "Rope Tow": {
+   "reason": "a 53 m surface lift in OpenStreetMap beside Little Carpet and Middle Carpet; the resort lists eight lifts and this is not one of them",
+   "sources": [
+    "Mount Sunapee 2025-26 trail map (skimap.org 41915, the resort's newest; no 2026-27 map yet, 2026-12-20): its lift list A-H has eight lifts, the learning-area carpets being F Little Carpet, G Middle Carpet and H Flying Carpet",
+    "mountsunapee.com mountain-info page (read 2026-12-20): 'Lifts 8' under Mountain Statistics"
+   ],
+   "kind": "not_on_list"
+  },
+  "Piggyback": {
+   "reason": "an 83 m surface lift in OpenStreetMap between Coconut Grove and Lemon; the resort lists eight lifts and this is not one of them, and the map draws no lift there",
+   "sources": [
+    "Mount Sunapee 2025-26 trail map (skimap.org 41915, the resort's newest; no 2026-27 map yet, 2026-12-20): its lift list A-H has eight lifts, the learning-area carpets being F Little Carpet, G Middle Carpet and H Flying Carpet",
+    "mountsunapee.com mountain-info page (read 2026-12-20): 'Lifts 8' under Mountain Statistics"
+   ],
+   "kind": "not_on_list"
+  }
+ }
 }

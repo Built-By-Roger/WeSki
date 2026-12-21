@@ -1,0 +1,34 @@
+{
+ "id": "vals",
+ "name": "Vals",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": "Vals piste report on SISControl (siscontrol.ch/report/vals, embedded in vals.ch's piste report page): piste number, name and difficulty icon; our runs carry the numbers",
+  "url": null,
+  "skimap_area": "1019",
+  "skimap_map": null,
+  "read_on": "2026-12-15"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Vals piste report on SISControl (siscontrol.ch/report/vals, embedded in vals.ch's piste report page): piste number, name and difficulty icon; our runs carry the numbers",
+  "fetched": "2026-12-15"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "swisstopo swissALTI3D 2 m (other 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "swiss"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

@@ -13,6 +13,10 @@ const main = 'src/main.js';
 const host = readFileSync('wrangler.assets.jsonc', 'utf8').match(/"routes":\s*\[\{\s*"pattern":\s*"([^"]+)"/)?.[1];
 if (!host || !/^[a-z0-9.-]+$/i.test(host)) throw Error('Review the live address in wrangler.assets.jsonc "routes": a bare host name is needed');
 replace('ios-beta/native.js',"export const server = 'written by prepare.mjs';",`export const server = 'https://${host}';`);
+// the Google client the iPhone app is built for (its address scheme goes into Info.plist, ios-beta/configure.py)
+const googleIos = readFileSync('wrangler.assets.jsonc', 'utf8').match(/"GOOGLE_IOS_CLIENT_ID":\s*"([^"]*)"/)?.[1] ?? '';
+if (!/^[a-z0-9.-]*$/i.test(googleIos)) throw Error('Review GOOGLE_IOS_CLIENT_ID in wrangler.assets.jsonc');
+replace('ios-beta/native.js', "const googleIosBuilt = 'written by prepare.mjs';", `const googleIosBuilt = '${googleIos}';`);
 replace(main,"import { Locator } from './location.js';","import { PhoneLocator as Locator } from '../ios-beta/native.js';");
 replace(main,'function renderChrome() {','function renderChrome() {\n  S.loc?.setBackground(Boolean(S.session || S.sharing || S.nav));');
 replace(main,'if (S.testMode) S.loc.setSim(true);','S.loc.onNotice = (m) => toast(m, 9000);\n    if (S.testMode) S.loc.setSim(true);');
@@ -20,6 +24,8 @@ replace(main,"const store = await caches.open(MAP_CACHE);","// Native map reques
 replace(main,'await store.put(at, res);','// The bundled shell and local maps are already available offline.');
 replace(main,"const app = await (await fetch('/offline.json', { cache: 'no-store' })).json();","const app = [];");
 replace(main,"location.origin, S.group.code",`'https://${host}', S.group.code`);
+// the child code's QR code (family groups) opens the live site on the child's phone
+replace(main,"const siteOrigin = () => location.origin;",`const siteOrigin = () => 'https://${host}';`);
 replace('src/group.js','new WebSocket(`${proto}://${location.host}/api/groups/${code}/ws`)','new WebSocket(`wss://' + host + '/api/groups/${code}/ws`)');
 replace('src/account.js','export const setSimFree = (on) => { simFree = !!on; };','export const setSimFree = () => { simFree = false; };');
 // Inside the iPhone app passes are bought through Apple only (ios-beta/native.js): Paddle's checkout must never open.

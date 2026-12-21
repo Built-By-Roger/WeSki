@@ -107,6 +107,14 @@ describe('what the live server\'s code gets on the test site', () => {
     expect(testEnv(s.env).PADDLE_WEBHOOK_SECRET).toBeUndefined();
   });
 
+  it('Sign in with Apple and Google (#625): its own addresses answer here, with the ids and the testers-only list', () => {
+    for (const p of ['/api/auth/nonce', '/api/auth/token', '/api/auth/handoff', '/api/auth/web/apple', '/api/auth/google/return', '/api/auth/link/dismiss', '/api/auth/ways/remove']) expect(ownRoute(p)).toBe(true);
+    const e = testEnv({ TEST_EMAILS: 'Tester@Example.com', APPLE_SERVICES_ID: 'svc', GOOGLE_WEB_CLIENT_ID: 'web', BREVO_API_KEY: 'xkeysib' });
+    expect(e).toMatchObject({ APPLE_SERVICES_ID: 'svc', GOOGLE_WEB_CLIENT_ID: 'web', BREVO_API_KEY: 'xkeysib', SIGNIN_ONLY: ['tester@example.com'] });
+    expect(testEnv({ BREVO_API_KEY: 'xkeysib' }).BREVO_API_KEY).toBeUndefined(); // no testers, no email at all
+    expect(testEnv({}).SIGNIN_ONLY).toEqual([]);
+  });
+
   it('never the map bucket, the Studio key or the owner list, even if they are set', () => {
     const env = testEnv(setup({ STUDIO_GITHUB_TOKEN: 'x', COMP_EMAILS: 'x@example.com', GOOGLE_PLAY_KEY: 'x', USAGE_SECRET: 'x' }).env);
     for (const key of ['MAPS', 'STUDIO_GITHUB_TOKEN', 'COMP_EMAILS', 'GOOGLE_PLAY_KEY', 'USAGE_SECRET']) expect(env[key], key).toBeUndefined();
@@ -316,5 +324,14 @@ describe('security headers (#323): the live site\'s, with the full policy enforc
   it('not on other answers from /api/, as on the live site', async () => {
     outside();
     for (const path of ['/api/config', '/api/weather']) expect((await setup().call(path)).headers.has('content-security-policy'), path).toBe(false);
+  });
+
+  it('marketing links (/get/*) run on the test site with no provider token and no live fetch', async () => {
+    const f = outside(), s = setup({ APPLE_PROVIDER_TOKEN: '999999' });
+    const res = await s.call('/get/tiktok', { headers: { 'user-agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X)' } });
+    expect(res.status).toBe(302);
+    expect(res.headers.get('location')).toBe('https://apps.apple.com/app/apple-store/id6837861984?ct=tiktok&mt=8');
+    expect(res.headers.get('x-robots-tag')).toBe('noindex');
+    expect(f).not.toHaveBeenCalled();
   });
 });

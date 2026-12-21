@@ -36,12 +36,18 @@
    "Summit Express (top)",
    "trail:Highway to Heaven",
    "hike"
+  ],
+  [
+   "Summit Express (top)",
+   "trail:Black Forest",
+   "hike"
   ]
  ],
  "links_notes": {
   "trail:Honeycomb Chutes (bottom) -> trail:Voltaire": "2026-11-23: run stops short; terrain falls straight to Voltaire in Honeycomb Canyon (40-79 m, no climb)",
   "trail:Main Street (bottom) -> trail:Easy Street": "2026-11-23: the run stops short; the terrain falls from its end to Easy Street (14 m, 0 m of climb) (tools/check_connections.py dead end)",
-  "Summit Express (top) -> trail:Highway to Heaven (hike)": "2026-11-23: Highway to Heaven is reached on foot from the Summit Express top along the traverse under Black Bess Peak (gates on the trail map inset)"
+  "Summit Express (top) -> trail:Highway to Heaven (hike)": "2026-11-23: Highway to Heaven is reached on foot from the Summit Express top along the traverse under Black Bess Peak (gates on the trail map inset)",
+  "Summit Express (top) -> trail:Black Forest (hike)": "2026-12-20: the OpenStreetMap Cathedral Cirque line from the top to where Black Forest, Middle Slope and lower Cathedral Cirque start is a nearly flat ridge traverse (17 m down in 572 m) along the west edge of the 'permanent area closure' on the resort's 2026-27 trail map. The stretch beside the closure is cut and hidden (split_ways_note, safe side); the resort map shows access gates along that edge, so the three runs are reached by this walk along the ridge instead, with no run line drawn through the closure"
  },
  "way_names": {
   "618576407": "Serenity Upper",
@@ -86,5 +92,18 @@
    ],
    "why": "2026-11-23, approximate (open backside slope): the inset 'Highway to Heaven and back of Evergreen Peak' on Solitude 2026 trail map (skimap.org 46359) puts Highway to Heaven (double diamond) on the slope below the traverse under Black Bess Peak, running down to the Twin Lakes reservoir, where SolBright begins. Placed from below that traverse (about 3055 m; the steepest top 100 m under the cliffs is left off and reached by the hike link from the Summit Express top) down the terrain fall line to the reservoir's west end, then along its north shore (flat, about 2885 m) to SolBright. Within about 150 m; the shore run-out is a guess at the way skiers return."
   }
- ]
+ ],
+ "split_ways": {
+  "618358881": [
+   [-111.605968, 40.601114],
+   "",
+   "Cathedral Cirque (permanent closure)"
+  ],
+  "20618358881": [
+   [-111.606816, 40.603933],
+   "",
+   "Cathedral Cirque"
+  ]
+ },
+ "split_ways_note": "Cathedral Cirque (way 618358881): the 2025-26 and 2026-27 trail map (skimap 46359, read 2026-12-20) draws a 'permanent area closure' over the upper cirque, between the Summit Express and the Buckeye Junior and Black Forest trees. The way is cut where Buckeye Junior leaves it (243 m from the top) and where Black Forest and Middle Slope start (572 m); the middle piece runs through the closed cliffs on the aerial photos and is hidden in tools/official/solitude.json. The edge cannot be read to a few metres, so the whole stretch between the two junctions is cut (safe side)."
 }

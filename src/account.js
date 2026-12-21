@@ -58,6 +58,46 @@ export const passActive = (m, now = Date.now()) => !!(m?.signedIn && m.pass?.act
 export const passKnown = () => !simFree && cfgOk && (!cfg?.paywall || meOk);
 
 export const startSignIn = (email) => post('/api/auth/start', { email });
+
+// ---------- Sign in with Apple and Google (#625)
+/** The phone apps' own sign-in (ios-beta/native.js sets window.SkiWithMeSignIn), or null on the website. */
+const nativeSignIn = () => (typeof window !== 'undefined' && window.SkiWithMeSignIn) || null;
+/** Which of Apple and Google can be offered here: set up on the server and, in the phone apps, usable by this build. */
+export function providerWays() {
+  const w = config().ways || {}, native = nativeSignIn();
+  const ok = (p) => !!w[p] && (!native?.can || native.can(p, w.ids || {}));
+  return { apple: ok('apple'), google: ok('google') };
+}
+/** Can anyone sign in here at all: email codes (Resend set up) or Apple or Google. */
+export const signInOpen = () => { const w = providerWays(); return !!(config().signIn || w.apple || w.google); };
+/**
+ * Sign in with Apple or Google, or add it as a way to sign in (mode 'add'). In the phone apps it happens in the app and
+ * resolves to the server's answer ({ok, linkOffer} or {error}); on the website the page goes to Apple's or Google's sign-in
+ * and comes back with ?auth= (finishHandoff), so it never resolves.
+ */
+export async function providerSignIn(provider, mode = 'in') {
+  const native = nativeSignIn();
+  if (!native) {
+    location.assign(`/api/auth/web/${provider}${mode === 'add' ? '?mode=add' : ''}`);
+    return new Promise(() => {});
+  }
+  const n = await post('/api/auth/nonce');
+  if (!n.nonce) return { error: n.error || 'Could not start the sign-in.' };
+  const got = await native.signIn(provider, n.nonce, config().ways?.ids || {}, mode);
+  if (!got || got.cancelled) return { cancelled: true };
+  if (got.error) return { reason: got.error };
+  const r = got.handoff ? await post('/api/auth/handoff', { auth: got.handoff, n: n.nonce })
+    : await post('/api/auth/token', { provider, idToken: got.idToken, code: got.code || undefined, mode });
+  if (r.ok) await refreshMe();
+  return r;
+}
+/** The website's return from Apple or Google (?auth= on the address): finish with the single-use code. */
+export const finishHandoff = async (auth) => { const r = await post('/api/auth/handoff', { auth }); if (r.ok) await refreshMe(); return r; };
+/** "Link an existing account": the code emailed to that account's address moves this Apple sign-in to it. */
+export const linkExisting = async (email, code) => { const r = await post('/api/auth/link', { email, code }); if (r.ok) await refreshMe(); return r; };
+export const dismissLink = async () => { const r = await post('/api/auth/link/dismiss'); await refreshMe(); return r; };
+export const addEmailWay = async () => { const r = await post('/api/auth/ways/email'); await refreshMe(); return r; };
+export const removeWay = async (way) => { const r = await post('/api/auth/ways/remove', { way }); await refreshMe(); return r; };
 /** Keep a record on our server that this account agreed to terms version v (only when signed in). */
 export async function syncConsent(v) {
   if (!me?.signedIn || !v || (me.terms || []).some((x) => x.v === v)) return;
@@ -79,6 +119,9 @@ export const signOut = async () => { const r = await post('/api/auth/signout'); 
 /** Sign out every device of this account, this one included. */
 export const signOutAll = async () => { const r = await post('/api/auth/signout-all'); me = signedOutMe(); keep(KEEP_ME, null); return r; };
 export const deleteAccount = async () => { const r = await post('/api/account/delete'); if (r.ok) { me = signedOutMe(); keep(KEEP_ME, null); } return r; };
+// A parent's consent to adding a child under 13 (#534): agree to notice version v, withdraw.
+export const familyConsent = (v) => post('/api/family/consent', { v });
+export const familyWithdraw = () => post('/api/family/withdraw');
 export const startTrial = async () => { const r = await post('/api/trial'); await refreshMe(); return r; };
 export const setCrew = async (emails) => { const r = await post('/api/crew', { emails }); await refreshMe(); return r; };
 /** Website Season Pass to Crew: Paddle switches the subscription and charges the difference; the Crew Pass arrives by

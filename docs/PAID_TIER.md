@@ -58,18 +58,16 @@ How each gate behaves without a pass (rules in `src/passrules.js`, tested in `te
 | Week Pass | $5.99 | 7 days from purchase* | one-time, the ski-trip pass |
 | Season Pass | $24.99 / year | one year, renews | the main plan |
 | Crew Season Pass | $44.99 / year | one year, renews | buyer plus 3 friends' emails |
-| Free day | $0 | 24 hours | once per account, per address and per network (below) |
+| Free day | $0 | 24 hours | once per email address (below) |
 
 Free day limits (#227, `startTrial` in `worker/stores.js`): one per account; one per email address however it is
 written (`trialEmail` in `worker/accounts.js`: `name+anything@x` counts as `name@x`, and Gmail addresses ignore dots,
-`googlemail.com` = `gmail.com`); and at most `TRIAL_PER_NETWORK` (1) started from one network (IPv4 address, or the
-first half of an IPv6 address) in `TRIAL_NETWORK_DAYS` (30). The network is kept only as a 16-character hash (with
-`IP_SALT`; when it is missing, the server instance's own random value, which makes the network rule weaker, and an error is logged) in the `limits` table for those 30 days. A refused try answers 409 `network` and does not use up
-the account's free day; the phone shows "The free day could not start." Known costs: people who share one address
-(a lodge's Wi-Fi, some mobile carriers that put many phones behind one address) share one free day a month; the first
-one there gets it. Raising `TRIAL_PER_NETWORK` is a one-line change if that proves too strict. Throwaway email domains
-are not blocked (an owner decision, not made). Deleting the account forgets its address, so the network limit is
-what stops delete-and-sign-up-again within 30 days.
+`googlemail.com` = `gmail.com`), also after the account is deleted (#599: a one-way code of the address is kept for
+`TRIAL_GONE_DAYS`, 2 years). There is no limit per network (owner, 2026-12-18): people sharing a lodge's Wi-Fi or a
+home connection each get their own free day. Someone making new email addresses can get more free days, each on a new
+account without the others' ski history; the owner accepted that. Throwaway email domains are not blocked. The terms
+(section 5) still say "one network can start one free day every 30 days"; that sentence goes at the next change of the
+terms (it promises nothing to skiers, and removing it now would ask everyone to agree to the terms again).
 
 \* Passes add up (owner, 2026-11-24): a Day or Week Pass bought while one of the account's Day or Week Passes runs starts
 when that one ends (`applyPurchase` in `worker/stores.js`), and the pass sheet says when. While a yearly pass is on (own
@@ -289,6 +287,34 @@ Paddle customer-portal screen). It runs in the daily timer (`sendRenewalReminder
   `unit_price`, stored only when there is no discount, no country override and the currencies match; otherwise the email
   uses the `PLANS` price) must be confirmed in the sandbox, as must `cancelling` is read from `scheduled_change.action` in Paddle's
   `subscription.updated` message; confirm with a sandbox cancellation before launch.
+
+## Sign in with Apple and Google (#625, 2026-12-20)
+
+One sign-in card everywhere (website, iPhone app, Android app): **Continue with Apple**, **Continue with Google**, then
+**Use email instead** (the email code). Apple comes first and is the same size as Google (App Review 4.8). A button shows
+only once its ids are set (`/api/config` `ways`), and in the iPhone app Google shows only when the app was built with
+the same iPhone client (`googleIosBuilt` in `ios-beta/native.js`). With no ids, the card is the email form as before.
+Owner setup: `docs/SIGN_IN_SETUP.md`.
+
+- **Server** (`worker/signin.js`): checks each ID token's signature against Apple's or Google's published keys, the
+  issuer, the audience (Apple: the Services ID and the app's bundle id; Google: the web and iPhone clients), expiry
+  (60 s leeway), a confirmed email and a nonce our server handed out and has not seen before (`nonces`, 10 minutes).
+- **Matching** (`providerSignIn` in `worker/stores.js`): the Apple or Google account number first; else an account with
+  the same confirmed email opens (its pass and settings with it); else a new account. A new account made from an Apple
+  Hide My Email address shows **Link an existing account** once: a code sent to the other account's email moves this
+  sign-in there and removes the empty new account (refused if the new account already holds a pass or data).
+- **Ways to sign in** (SkiWithMe Pass screen): lists Apple, Google and Email, adds one, removes one but never the last.
+  Removing Email stops email codes for that account (an email asked for then explains how to sign in instead). Removing
+  Apple, or deleting the account, also revokes our Apple connection (App Review 5.1.1(v)).
+- **Website flow**: `/api/auth/web/<p>` goes to Apple or Google, which post back to `/api/auth/<p>/return`; a cookie set
+  at the start ties the return to the same browser; the page then finishes with a single-use code (`?auth=`, 5 minutes).
+  **iPhone app**: Apple's and Google's own sign-in (`@capgo/capacitor-social-login`), then `/api/auth/token`. **Android
+  app**: Google through Credential Manager; Apple's web sign-in in a browser tab, back to `skiwithme://signin`.
+- **Sessions**: a sign-in lasts until signing out, or 180 days without use. Every visit renews the cookie (`/api/me`),
+  so someone who uses the app at least every six months stays signed in.
+- **Email**: Resend first; when Resend refuses with "too many" (429), a server error, or cannot be reached, the same
+  email goes through Brevo (`worker/mail.js`, `BREVO_API_KEY`). Nothing is sent without `RESEND_API_KEY` and `MAIL_FROM`.
+  Cloudflare's own email sending was checked first: sending to any address needs the Workers Paid plan.
 
 ## What the owner must do before turning the paywall on
 
