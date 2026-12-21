@@ -62,7 +62,64 @@
   "227635037": "Rossa",
   "146351716": "Rossa",
   "157005785": "Mouflon",
-  "1227846188": "Mouflon"
+  "1227846188": "Mouflon",
+  "224256816": "Croes"
  },
- "way_names_note": "2026-12-20, from the 2026-27 piste map and the resort's openings feed: OpenStreetMap's 'Rossa Bas' from the Champagny gondola top west to the Borseliers chair is the resort's red Tetras (456 m listed, 458 m drawn); 'Rossa Haut' and 'Rossa bas' together are the blue Rossa (2322 m listed); 'La Jaccotaz' (two side-by-side ways) below Stade de la Buffette down to Les Coches is the resort's Mouflon (1510 to 1440 m listed, 1501 to 1438 m drawn)"
+ "way_names_note": "2026-12-20, from the 2026-27 piste map and the resort's openings feed: OpenStreetMap's 'Rossa Bas' from the Champagny gondola top west to the Borseliers chair is the resort's red Tetras (456 m listed, 458 m drawn); 'Rossa Haut' and 'Rossa bas' together are the blue Rossa (2322 m listed); 'La Jaccotaz' (two side-by-side ways) below Stade de la Buffette down to Les Coches is the resort's Mouflon (1510 to 1440 m listed, 1501 to 1438 m drawn); 2026-12-21, approximate-line pass: of the two blue ways OpenStreetMap names Chevrette on either side of the Chevrette drag lift, the 2026-27 map labels the one on the lift's south-west side croes (blue, 2100 to 2060 m and 222 m in the feed; the way runs 2114 to 2063 m, 228 m) and keeps chevrette on the north-east side (way 1352157891)",
+ "extra_trails": [
+  {
+   "name": "Sapins",
+   "pts": [
+    [6.66404, 45.511731],
+    [6.664089, 45.512194],
+    [6.664399, 45.51252],
+    [6.664733, 45.512833],
+    [6.665066, 45.513146],
+    [6.6654, 45.513459],
+    [6.665733, 45.513772],
+    [6.666066, 45.514086],
+    [6.666466, 45.514364],
+    [6.666735, 45.514711],
+    [6.667375, 45.514863]
+   ],
+   "why": "approximate: the 2026-27 map draws sapins blue beside the Dromadaire chair on the side away from the Golf chair, between the chair and the red Émile Allais (feed: blue, 2115 to 2000 m, 628 m); OpenStreetMap has no line there (its SuperSlalom and Golf lie on the Golf side), so this is the chair line moved up to 30 m towards Émile Allais (drawn 2026-12-21)"
+  },
+  {
+   "name": "Jarsey",
+   "pts": [
+    [6.63466, 45.52481],
+    [6.635012, 45.52526],
+    [6.635363, 45.52571],
+    [6.635715, 45.52616],
+    [6.636067, 45.52661],
+    [6.636418, 45.52706],
+    [6.63677, 45.52751]
+   ],
+   "why": "approximate: the 2026-27 map draws jarsey blue from the foot of the red Maignonne down to the junction at the top of the Grangette chair (feed: blue, 1657 to 1630 m, 159 m; the foot of Maignonne is at 1656 m); OpenStreetMap has only the end of Pralioud's loop near there, so this is a straight line between the two points (drawn 2026-12-21)"
+  },
+  {
+   "name": "Roc",
+   "pts": [
+    [6.710878, 45.484991],
+    [6.711363, 45.485292],
+    [6.711519, 45.485645],
+    [6.711789, 45.485965],
+    [6.712029, 45.486357],
+    [6.71207, 45.486817],
+    [6.71194, 45.487246],
+    [6.711705, 45.487673],
+    [6.711193, 45.487953],
+    [6.710777, 45.488168],
+    [6.710482, 45.488438],
+    [6.710219, 45.488772],
+    [6.709598, 45.488948]
+   ],
+   "why": "approximate: the Champagny inset of the 2026-27 map draws a short red roc beside the blue tome, from the top of the Rossa chair to the foot of the Quillis lift (feed: red, no length or heights); OpenStreetMap has no line, so this is Tome's line (way 48117687) moved 25 m to the side that stays downhill and clear of other runs (drawn 2026-12-21)"
+  }
+ ],
+ "keep_traced": [
+  "Sapins",
+  "Jarsey",
+  "Roc"
+ ]
 }

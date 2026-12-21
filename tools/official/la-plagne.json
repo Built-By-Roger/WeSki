@@ -132,7 +132,9 @@
   "École Aime 2000": 0,
   "École Montalbert": 0,
   "Émile Allais": 2,
-  "Éterlou": 1
+  "Éterlou": 1,
+  "Sapins": 1,
+  "Roc": 2
  },
  "blue_black": [],
  "lifts": [
@@ -382,9 +384,10 @@
  },
  "notes_trace": {
   "Bijolin, Plan Bois, Retour Lac Noir": "2026-12-20: the resort's feed lists these three short blue links (150 to 420 m, 1890 to 1820 m) at the top of the Plan Bois, Lac Noir and bottom of the Bijolin lifts; the 2026-27 map does not name them, and the unnamed OpenStreetMap pieces there are shown as connecting pieces",
-  "Sapins": "2026-12-20: blue on the resort's feed and map, between the Golf and Dromadaire chairs below Plagne Aime 2000, where OpenStreetMap has SuperSlalom (the Slalom Yuge fun zone) and Golf; which line is which cannot be told, so it is not drawn separately",
+  "Sapins": "2026-12-20: blue on the resort's feed and map; 2026-12-21: the map draws it beside the Dromadaire chair on the side away from the Golf chair, where OpenStreetMap has no line (its SuperSlalom, the Slalom Yuge fun zone, and Golf lie on the Golf side), so it is drawn by hand there (extra_trails) and listed blue",
   "Indiens, Belle Plagne Débutant": "2026-12-20: green beginner areas on the resort's feed (122 m and no length) at the village fronts; not in OpenStreetMap",
-  "Roc": "2026-12-20: red on the resort's feed (no length) and a short red line marked Roc below the Quillis chair on the Champagny inset; not in OpenStreetMap",
-  "Levasset, Trieuse, Montalbert, Mira, Edmond Blanchoz, Fornelet": "2026-12-20: the feed splits these into Haut and Bas parts with the same colour; the map keeps one name"
+  "Roc": "2026-12-20: red on the resort's feed (no length) and a short red line marked Roc below the Quillis chair on the Champagny inset; not in OpenStreetMap. 2026-12-21: drawn by hand beside Tome (extra_trails) and listed red",
+  "Levasset, Trieuse, Montalbert, Mira, Edmond Blanchoz, Fornelet": "2026-12-20: the feed splits these into Haut and Bas parts with the same colour; the map keeps one name",
+  "Croes, Jarsey": "2026-12-21: blue on the feed; Croes is the south-west of OpenStreetMap's two Chevrette ways at the Chevrette drag (way_names), Jarsey drawn by hand from the foot of Maignonne to the Grangette top (extra_trails), as the 2026-27 map draws them"
  }
 }

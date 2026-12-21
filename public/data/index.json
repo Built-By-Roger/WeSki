@@ -12655,10 +12655,10 @@
   "baseLon": 6.73759,
   "top": 3056,
   "base": 1210,
-  "trails": 156,
+  "trails": 160,
   "lifts": 87,
   "zones": true,
-  "bytes": 3817160,
+  "bytes": 3778670,
   "checked": true,
   "ext": [
    12167,

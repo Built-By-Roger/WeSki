@@ -12,11 +12,11 @@
  },
  "feed": [],
  "ratings": {
-  "source": "La Plagne piste map 2026 (la-plagne.com), line colours read by hand",
-  "fetched": "2026-11-18"
+  "source": "La Plagne piste map 2026-2027 (la-plagne.com, PlanPistesLaPlagne2026_2.pdf, made 2026-10-19), line colours read by hand; run list and colours checked against the resort's openings feed (ouvertures.la-plagne.com)",
+  "fetched": "2026-12-20"
  },
  "osm": {
-  "built": "2026-11-23"
+  "built": "2026-12-21"
  },
  "terrain": {
   "source": "IGN France RGE ALTI 1 m elevation model (Licence Ouverte)"
@@ -26,8 +26,8 @@
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-20",
+  "note": "docs/MOUNTAIN_CHECKLIST.md row"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
