@@ -2,21 +2,21 @@
  "id": "alpe-d-huez-grand-domaine",
  "name": "Alpe d'Huez",
  "trail_map": {
-  "season": "2025-26",
+  "season": "2026-27",
   "year": null,
-  "source": "Alpe d'Huez Grand Domaine piste map (skimap.org map 41798, the resort's two-page PDF, slope map on page 2; the 2025-26 version, skimap 44282, has the same runs but faded raster lines): run labels are real text and the runs are vector lines in their colour; the nearest coloured run line to each label",
+  "source": "Alpe d'Huez Grand Domaine piste map 2026-27 (the resort's PDF, skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf, 111 marked runs: 34 green, 31 blue, 30 red, 16 black); all 93 runs read from the earlier version (skimap.org map 41798) are on it with the same colours, rechec",
   "url": null,
   "skimap_area": "729",
   "skimap_map": "41798",
-  "read_on": "2026-11-24"
+  "read_on": "2026-12-20"
  },
  "feed": [],
  "ratings": {
-  "source": "Alpe d'Huez Grand Domaine piste map (skimap.org map 41798, the resort's two-page PDF, slope map on page 2; the 2025-26 version, skimap 44282, has the same runs but faded raster lines): run labels are real text and the runs are vector lines in their colour; the nearest coloured run line to each label",
-  "fetched": "2026-11-24"
+  "source": "Alpe d'Huez Grand Domaine piste map 2026-27 (the resort's PDF, skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf, 111 marked runs: 34 green, 31 blue, 30 red, 16 black); all 93 runs read from the earlier version (skimap.org map 41798) are on it with the same colours, rechec",
+  "fetched": "2026-12-20"
  },
  "osm": {
-  "built": "2026-11-24"
+  "built": "2026-12-21"
  },
  "terrain": {
   "source": "IGN RGE ALTI 1 m (other 100%)"
@@ -26,8 +26,8 @@
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-20",
+  "note": "docs/MOUNTAIN_CHECKLIST.md row"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
