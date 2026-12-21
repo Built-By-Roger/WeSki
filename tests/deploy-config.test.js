@@ -129,6 +129,8 @@ describe('going live only with a release', () => {
   it('the map cache every run starts from is saved on main, and only there', () => {
     const save = deploy.jobs.test.match(/name: Keep the maps[^\n]*\n {8}if: \$\{\{ !cancelled\(\) && (.*?) && steps\.maps-cache\.[^\n]*\n {8}uses: actions\/cache\/save/)[1];
     expect(Object.keys(WAYS).filter((w) => evaluate(save, WAYS[w]))).toEqual(MAIN);
+     // pull requests' own copies pushed main's out of GitHub's 10 GB and every run downloaded all the maps (#632)
+    for (const f of readdirSync('.github/workflows')) if (f !== 'deploy.yml') expect(read(f).text, f).not.toMatch(/actions\/cache\/save[^]*public\/data|r2-maps-v1-\$\{\{ hashFiles/);
   });
 
   it('no other job deploys either site', () => {
