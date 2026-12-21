@@ -101,7 +101,25 @@ register_plugin(app / "capacitor.config.json")
 # .github/workflows/ios-beta.yml uses the file only when the provisioning profile carries the capability (Apple
 # Developer -> Identifiers -> app.builtbyroger.skiwithme -> Declared Age Range, then a new profile); without it the app
 # still builds and the year-of-birth question decides alone.
-(app / "App.entitlements").write_bytes(plistlib.dumps({"com.apple.developer.declared-age-range": True}))
+# Sign in with Apple (#625) needs its own entitlement, which the profile carries once the App ID has the Sign in with
+# Apple capability. The signing step keeps only the entitlements the profile carries, so a build never fails for one.
+(app / "App.entitlements").write_bytes(plistlib.dumps({"com.apple.developer.declared-age-range": True,
+                                                       "com.apple.developer.applesignin": ["Default"]}))
+
+# Google's sign-in on the iPhone (#625) returns to the app by the iPhone client's reversed id, an address scheme that has
+# to be in Info.plist when the app is built. It comes from GOOGLE_IOS_CLIENT_ID in wrangler.assets.jsonc; while that is
+# empty the app has no scheme and shows no Google button (ios-beta/native.js, googleIosBuilt).
+google_ios = re.search(r'"GOOGLE_IOS_CLIENT_ID":\s*"([^"]*)"', Path("../wrangler.assets.jsonc").read_text())
+google_ios = google_ios.group(1) if google_ios else ""
+if google_ios:
+    if not re.fullmatch(r"[0-9]+-[a-z0-9]+\.apps\.googleusercontent\.com", google_ios):
+        raise SystemExit("Review GOOGLE_IOS_CLIENT_ID in wrangler.assets.jsonc: an iPhone client id is needed")
+    reversed_id = ".".join(reversed(google_ios.split(".")))
+    info = plistlib.loads(plist.read_bytes())
+    types = info.setdefault("CFBundleURLTypes", [])
+    if not any(reversed_id in t.get("CFBundleURLSchemes", []) for t in types):
+        types.append({"CFBundleURLName": "google-sign-in", "CFBundleURLSchemes": [reversed_id]})
+    plist.write_bytes(plistlib.dumps(info))
 
 # Backups (#323, owner 2026-12-15): iCloud backup and a move to a new iPhone keep the app's data (saved ski days, rider
 # look, settings) but not the sign-in, as on Android (configure_android.py). The sign-in is a cookie: the app's server
