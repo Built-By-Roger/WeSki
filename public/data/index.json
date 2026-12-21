@@ -13127,10 +13127,10 @@
   "baseLon": 6.42127,
   "top": 2515,
   "base": 1255,
-  "trails": 111,
+  "trails": 112,
   "lifts": 56,
   "zones": true,
-  "bytes": 2567001,
+  "bytes": 2581575,
   "checked": true,
   "ext": [
    9320,
