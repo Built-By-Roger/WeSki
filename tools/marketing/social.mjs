@@ -814,7 +814,12 @@ export function camSetup({ kind, seed, flyPitch = 24, flyNear = 1.02, flySweep =
         const away = cam.position.distanceTo(tgt);
         m.scene.fog.near = Math.max(7000, away * 1.5); m.scene.fog.far = Math.max(24000, away * 4.5);
         cam.far = Math.max(60000, away * 6); cam.updateProjectionMatrix();
-        c.target.copy(tgt);
+        // the app pulls an orbit target that is off the ground towards it on every drawing, which bounced the picture:
+        // the target goes on the ground along the same line of sight, so the view is the same and nothing moves it
+        const dx = tgt.x - cam.position.x, dy = tgt.y - cam.position.y, dz = tgt.z - cam.position.z;
+        let lo2 = 0, hi2 = 3;
+        for (let i = 0; i < 40; i++) { const s = (lo2 + hi2) / 2; if (cam.position.y + dy * s > m.groundY(cam.position.x + dx * s, cam.position.z + dz * s)) lo2 = s; else hi2 = s; }
+        c.target.set(cam.position.x + dx * lo2, cam.position.y + dy * lo2, cam.position.z + dz * lo2); c.target.y = m.groundY(c.target.x, c.target.z);
       },
     };
   }

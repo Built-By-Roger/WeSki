@@ -28,7 +28,7 @@ take as they are.
 
 - **The flyover camera** faces the mountain's front, the way its lifts go up (as on the Killington flyover), looking
   down about 24°. It is framed so the runs fill the space between the title and the stats card, and drifts evenly about
-  24° round them over the flight. The weather video keeps its own higher view. (`FLY_PITCH`, `FLY_NEAR` and
+  24° round them over the flight, at a steady height with no jumps. The weather video keeps its own higher view. (`FLY_PITCH`, `FLY_NEAR` and
   `FLY_SWEEP` try other values.)
 - **Every video ends with the same translucent end card** that fades in softly over the last second (as after the
   weather video): SkiWithMe, "Download free on" and the two store badges, held 4 s. No solid card, no hard cut, no
