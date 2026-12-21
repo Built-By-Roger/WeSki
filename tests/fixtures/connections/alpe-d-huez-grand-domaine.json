@@ -2,9 +2,12 @@
  "checked": "2026-12-20",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
  "unreachable": {
-  "(unnamed run 97)": "116 m unnamed OpenStreetMap piece (way 247870832) beside Village, touching it only at its lower end; appeared after the 2026-11-24 rebuild with the official list, harmless (directions never start there); numbered 97 from the 2026-12-21 rebuild (#628)"
+  "(unnamed run 97)": "116 m unnamed OpenStreetMap piece (way 247870832) beside Village, touching it only at its lower end; appeared after the 2026-11-24 rebuild with the official list, harmless (directions never start there); numbered 97 from the 2026-12-21 rebuild (#628)",
+  "(unnamed run 27)": "the same 116 m piece (way 247870832) as numbered on the live map before the #628 rebuild; remove once that rebuild is pushed live"
  },
- "dead_end": {},
+ "dead_end": {
+  "Le Gua": "on the live map until the #628 rebuild is pushed: there Le Gua ends at the Alpauris chair's low point with no way on; the rebuild adds boarding there (lift_boarding). Remove once pushed live"
+ },
  "outside_core": {},
  "lift_end": {
   "Vaujany-Alpette (base)": "checked by hand 2026-12-20: the cable car's base station is in Vaujany village, reached by the Enversin gondola and the village (no run down to it on the map); the Vaujany-Villette gondola starts beside it"
