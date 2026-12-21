@@ -1,0 +1,34 @@
+{
+ "id": "49-north-mountain",
+ "name": "49° North Mountain",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": "49 Degrees North trail map (skimap.org/skimaps/view/45104), read by hand from enlarged crops",
+  "url": null,
+  "skimap_area": "195",
+  "skimap_map": "45104",
+  "read_on": "2026-11-23"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "49 Degrees North trail map (skimap.org/skimaps/view/45104), read by hand from enlarged crops",
+  "fetched": "2026-11-23"
+ },
+ "osm": {
+  "built": "2026-11-24"
+ },
+ "terrain": {
+  "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

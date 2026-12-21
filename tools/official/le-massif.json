@@ -53,5 +53,16 @@
   "La Vieille-Côte": 2,
   "Le Mur": 3
  },
- "blue_black": []
+ "blue_black": [],
+ "lifts": [
+  "Massif Express",
+  "Grande-Pointe Express",
+  "Maillard Express",
+  "Camp-Boule Express",
+  "Tapis magique base",
+  "Tapis magique sommet",
+  "Téléski secteur débutant base",
+  "Téléski secteur débutant sommet"
+ ],
+ "lifts_source": "lemassif.com/fr/montagne/hiver/remontees-pistes-et-damage, read 2026-12-20 (the 2024 trail map shows the lifts by letter only)"
 }

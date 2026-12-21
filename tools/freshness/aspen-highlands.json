@@ -1,0 +1,40 @@
+{
+ "id": "aspen-highlands",
+ "name": "Aspen Highlands",
+ "trail_map": {
+  "season": "2026-27",
+  "year": null,
+  "source": "Aspen Highlands 2026-27 trail map (skimap.org/skimaps/view/49175), read by hand from 300 dpi tiles",
+  "url": null,
+  "skimap_area": "1032",
+  "skimap_map": "49175",
+  "read_on": "2026-11-23"
+ },
+ "feed": [
+  {
+   "kind": "mtnpowder",
+   "id": "53",
+   "read_on": null
+  }
+ ],
+ "ratings": {
+  "source": "Aspen Highlands 2026-27 trail map (skimap.org/skimaps/view/49175), read by hand from 300 dpi tiles",
+  "fetched": "2026-11-23"
+ },
+ "osm": {
+  "built": "2026-11-24"
+ },
+ "terrain": {
+  "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

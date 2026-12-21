@@ -1,0 +1,34 @@
+{
+ "id": "wachusett",
+ "name": "Wachusett",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": "Wachusett trail map (https://skimap.org/skimaps/view/36785), read by hand; Nastar course has no symbol and is left out",
+  "url": null,
+  "skimap_area": "437",
+  "skimap_map": "36785",
+  "read_on": "2026-11-18"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Wachusett trail map (https://skimap.org/skimaps/view/36785), read by hand; Nastar course has no symbol and is left out",
+  "fetched": "2026-11-18"
+ },
+ "osm": {
+  "built": "2026-11-23"
+ },
+ "terrain": {
+  "source": "USGS 3DEP 1 m LiDAR DEM, MA Central Eastern 2021 and MA Western 2024 (public domain)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

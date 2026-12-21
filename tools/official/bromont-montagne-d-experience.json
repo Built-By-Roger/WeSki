@@ -144,8 +144,35 @@
  "hide": {
   "Gilroy (fermé)": "marked closed (fermé) in OpenStreetMap and not on the resort's 2025 trail list",
   "Monterey (fermé)": "marked closed (fermé) in OpenStreetMap and not on the resort's 2025 trail list",
-  "Sarnia (fermé)": "marked closed (fermé) in OpenStreetMap and not on the resort's 2025 trail list"
+  "Sarnia (fermé)": "marked closed (fermé) in OpenStreetMap and not on the resort's 2025 trail list",
+  "Black Lake": {
+   "reason": "not on the resort's 2025 trail map nor on its current trail list (hand check 2026-12-20, #487)",
+   "kind": "not_on_list",
+   "sources": [
+    {
+     "source": "Bromont 2025 winter trail map (skimap.org 39088): not in its printed trail lists"
+    },
+    {
+     "source": "bromontmontagne.com/conditions-detaillees/ (updated 2026-12-19): not on the resort's trail list"
+    }
+   ]
+  },
+  "Drummondville": {
+   "reason": "not on the resort's 2025 trail map nor on its current trail list (hand check 2026-12-20, #487)",
+   "kind": "not_on_list",
+   "sources": [
+    {
+     "source": "Bromont 2025 winter trail map (skimap.org 39088): not in its printed trail lists"
+    },
+    {
+     "source": "bromontmontagne.com/conditions-detaillees/ (updated 2026-12-19): not on the resort's trail list"
+    }
+   ]
+  }
  },
  "lifts_source": "Bromont 2025 winter trail map (skimap.org map 39088): lifts listed by number per side (1A-1C magic carpets, 2 to 9 chairs); OpenStreetMap names them by the same numbers",
- "note": "Max Parrot is listed twice: 12 (green, terrain park) and 21 (black); the map has one run of that name, so it takes the harder rating."
+ "note": "Max Parrot is listed twice: 12 (green, terrain park) and 21 (black); the map has one run of that name, so it takes the harder rating.",
+ "keep_ways": {
+  "1367116531": "OpenStreetMap's Kananaskis, not on the resort's 2025 map nor its current list, but the way out at the bottom of Regina, Medicine Hat and Vancouver (hiding it left them dead ends): shown unnamed as a linking piece (hand check 2026-12-20)"
+ }
 }

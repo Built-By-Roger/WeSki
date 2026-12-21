@@ -231,6 +231,8 @@
   "Gopher Hill Lift": "on the resort's 2026-27 map; OpenStreetMap still has the old Gopher Hill chair (way 191547029) but tags it abandoned, so the build leaves it out. Check whether it runs again (or was replaced) before forcing it back with keep_ways"
  },
  "hide": {
-  "BC": "two lines added to OpenStreetMap on 2026-12-12 between Hunky Dory and Meadows, named 'BC' and tagged blue; not on the resort's 2026-27 trail maps (2026-12-15 hand check)"
+  "BC": "two lines added to OpenStreetMap on 2026-12-12 between Hunky Dory and Meadows, named 'BC' and tagged blue; not on the resort's 2026-27 trail maps (2026-12-15 hand check)",
+  "BC's Way": "the two 'BC' lines (ways 1593590192, 1593590193) renamed 'BC's Way' in OpenStreetMap on 2026-12-18; still not on the resort's list or its 2026-27 front-side trail map (VistaMap dated 2026-10-14, skimap.org 46353), which draws nothing between Hunky Dory and The Meadows (2026-12-20)",
+  "Ramshorn Road": "a 179 m line added to OpenStreetMap on 2026-12-18 (way 1595418145) that leaves Ramshorn and rejoins it 44 m away, between Ramshorn and The Skipper; not on the resort's list, and the 2026-27 front-side trail map (VistaMap dated 2026-10-14, skimap.org 46353) draws no road there (2026-12-20)"
  }
 }

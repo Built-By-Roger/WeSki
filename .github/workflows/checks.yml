@@ -39,9 +39,10 @@ jobs:
         run: |
           echo "::notice::Pull requests from forks and Dependabot cannot download the R2 maps: only Jay Peak was tested"
           echo "WESKI_NO_MAPS=1" >> "$GITHUB_ENV"
-      # the maps of the newest earlier run (the deploy's on main, or this pull request's own) are put back first, so only
-      # the mountains changed in R2 since are downloaded again: pull --all compares one bucket listing with what each
-      # folder recorded when it was downloaded. The same steps are in deploy.yml; keep them identical.
+      # the maps the deploy on main kept are put back first, so only the mountains changed in R2 since are downloaded
+      # again: pull --all compares one bucket listing with what each folder recorded when it was downloaded. The same
+      # steps are in deploy.yml; keep them the same. Only main saves the copy (about 600 MB): copies saved by pull
+      # requests filled GitHub's 10 GB and pushed main's out, so every run downloaded all the maps and ran out of time (#632).
       - name: Put back the maps kept from an earlier run
         id: maps-cache
         if: env.NO_SECRETS != 'true'
@@ -54,6 +55,7 @@ jobs:
           restore-keys: r2-maps-v1-
       - name: Download maps from R2
         if: env.NO_SECRETS != 'true'
+        timeout-minutes: 45
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_R2_READ_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -61,14 +63,6 @@ jobs:
           git checkout -- public/data
           node tools/maps_r2.mjs pull --all
           du -sh public/data
-      - name: Keep the maps for the next run (only when R2 changed)
-        if: ${{ !cancelled() && env.NO_SECRETS != 'true' && steps.maps-cache.outputs.cache-matched-key != format('r2-maps-v1-{0}', hashFiles('public/data/*/r2.etags.json')) }}
-        uses: actions/cache/save@v6
-        with:
-          path: |
-            public/data/*/*
-            !public/data/jay-peak/*
-          key: r2-maps-v1-${{ hashFiles('public/data/*/r2.etags.json') }}
       # tools/line_checks.py and tools/line_compare.py (run by their tests) need numpy. Installed after the map
       # download, like npm ci, so no package has run before the R2 token is used.
       - uses: actions/setup-python@v7

@@ -1,0 +1,34 @@
+{
+ "id": "solden",
+ "name": "Sölden",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": "Sölden interactive piste map data (winter.intermaps.com/soelden/data?lang=de, the map on soelden.com): every slope by number and colour (blue, red, black; ski routes stored as ski route); Sölden's list gives numbers only",
+  "url": null,
+  "skimap_area": "635",
+  "skimap_map": null,
+  "read_on": "2026-11-24"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Sölden interactive piste map data (winter.intermaps.com/soelden/data?lang=de, the map on soelden.com): every slope by number and colour (blue, red, black; ski routes stored as ski route); Sölden's list gives numbers only",
+  "fetched": "2026-11-24"
+ },
+ "osm": {
+  "built": "2026-11-24"
+ },
+ "terrain": {
+  "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "at"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

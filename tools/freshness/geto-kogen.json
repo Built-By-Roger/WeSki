@@ -1,0 +1,34 @@
+{
+ "id": "geto-kogen",
+ "name": "Geto Kogen",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": "Geto Kogen trail map and course page (getokogen.com/winter/01trail), course colours read by hand; Japanese scheme: 0 beginner (green), 2 intermediate, 3 advanced (black)",
+  "url": null,
+  "skimap_area": null,
+  "skimap_map": null,
+  "read_on": "2026-11-18"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Geto Kogen trail map and course page (getokogen.com/winter/01trail), course colours read by hand; Japanese scheme: 0 beginner (green), 2 intermediate, 3 advanced (black)",
+  "fetched": "2026-11-18"
+ },
+ "osm": {
+  "built": "2026-11-23"
+ },
+ "terrain": {
+  "source": "GSI Japan 10 m elevation model (Geospatial Information Authority of Japan)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "gsi"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

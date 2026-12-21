@@ -22,6 +22,13 @@
   // TEST_EMAILS (who may sign in), RESEND_API_KEY, PADDLE_WEBHOOK_SECRET and PADDLE_API_KEY of the test account.
   // The token and price ids below are the test account's; they are not secret.
   "vars": {
+    // Sign in with Apple and Google (#625; owner's steps in docs/SIGN_IN_SETUP.md). Ids, not secrets: empty hides the
+    // button. The private Sign in with Apple key is the secret APPLE_SIGNIN_KEY; the backup email key is BREVO_API_KEY.
+    "APPLE_SERVICES_ID": "",
+    "APPLE_TEAM_ID": "",
+    "APPLE_KEY_ID": "",
+    "GOOGLE_WEB_CLIENT_ID": "",
+    "GOOGLE_IOS_CLIENT_ID": "",
     "RADAR_ALPS_PREFIX": "preview/radar/alps",
     "RADAR_GRIDS_PREFIX": "preview/radar/grids", // the test site's copy of the radar grids (#559, docs/RADAR.md)
     "MAIL_FROM": "SkiWithMe test site <signin@builtbyroger.app>",

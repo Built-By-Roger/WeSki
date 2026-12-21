@@ -1,0 +1,40 @@
+{
+ "id": "taos-valley",
+ "name": "Taos Ski Valley",
+ "trail_map": {
+  "season": null,
+  "year": 2026,
+  "source": "Taos Ski Valley 2026 winter trail map (skimap.org map 48818, the resort's own map), read by hand from enlarged crops, 2026-11-23",
+  "url": null,
+  "skimap_area": "338",
+  "skimap_map": "48818",
+  "read_on": "2026-11-23"
+ },
+ "feed": [
+  {
+   "kind": "mtnpowder",
+   "id": "78",
+   "read_on": null
+  }
+ ],
+ "ratings": {
+  "source": "Taos Ski Valley 2026 winter trail map (skimap.org map 48818, the resort's own map), read by hand from enlarged crops, 2026-11-23",
+  "fetched": "2026-11-23"
+ },
+ "osm": {
+  "built": "2026-11-23"
+ },
+ "terrain": {
+  "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

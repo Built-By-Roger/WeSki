@@ -115,8 +115,8 @@
   "lifts": 8
  },
  "alpe-d-huez-grand-domaine": {
-  "made": "2026-11-25",
-  "runs": 135,
+  "made": "2026-12-21",
+  "runs": 133,
   "lifts": 80
  },
  "alpe-devero": {
@@ -345,8 +345,8 @@
   "lifts": 18
  },
  "attitash-mountain": {
-  "made": "2026-11-25",
-  "runs": 72,
+  "made": "2026-12-21",
+  "runs": 74,
   "lifts": 8
  },
  "auron": {
@@ -455,7 +455,7 @@
   "lifts": 9
  },
  "beaver-creek-arrowhead-mountain": {
-  "made": "2026-12-15",
+  "made": "2026-12-20",
   "runs": 163,
   "lifts": 25
  },
@@ -615,9 +615,14 @@
   "lifts": 15
  },
  "black-mountain": {
-  "made": "2026-12-13",
-  "runs": 65,
+  "made": "2026-12-20",
+  "runs": 59,
   "lifts": 5
+ },
+ "black-mountain-of-maine": {
+  "made": "2026-12-21",
+  "runs": 38,
+  "lifts": 3
  },
  "black-river-basin": {
   "made": "2026-12-13",
@@ -765,7 +770,7 @@
   "lifts": 6
  },
  "breckenridge": {
-  "made": "2026-12-15",
+  "made": "2026-12-19",
   "runs": 212,
   "lifts": 35
  },
@@ -775,8 +780,8 @@
   "lifts": 11
  },
  "bretton-woods": {
-  "made": "2026-11-25",
-  "runs": 105,
+  "made": "2026-12-20",
+  "runs": 104,
   "lifts": 9
  },
  "brevent-flegere-chamonix": {
@@ -825,8 +830,8 @@
   "lifts": 8
  },
  "bromont-montagne-d-experience": {
-  "made": "2026-11-25",
-  "runs": 107,
+  "made": "2026-12-20",
+  "runs": 104,
   "lifts": 11
  },
  "bruce-mound-winter-sports": {
@@ -1270,9 +1275,9 @@
   "lifts": 3
  },
  "cranmore-mountain": {
-  "made": "2026-11-25",
+  "made": "2026-12-20",
   "runs": 55,
-  "lifts": 8
+  "lifts": 7
  },
  "crested-butte-mountain": {
   "made": "2026-12-20",
@@ -1870,8 +1875,8 @@
   "lifts": 9
  },
  "gore-mountain": {
-  "made": "2026-11-25",
-  "runs": 111,
+  "made": "2026-12-19",
+  "runs": 112,
   "lifts": 14
  },
  "gorny-vozdukh-mountain-air": {
@@ -2014,6 +2019,11 @@
   "runs": 18,
   "lifts": 9
  },
+ "gulmarg": {
+  "made": "2026-12-15",
+  "runs": 3,
+  "lifts": 5
+ },
  "gunstock-recreation": {
   "made": "2026-11-25",
   "runs": 51,
@@ -2125,7 +2135,7 @@
   "lifts": 11
  },
  "heavenly": {
-  "made": "2026-12-15",
+  "made": "2026-12-19",
   "runs": 132,
   "lifts": 24
  },
@@ -2305,8 +2315,8 @@
   "lifts": 5
  },
  "holiday-valley": {
-  "made": "2026-11-25",
-  "runs": 69,
+  "made": "2026-12-19",
+  "runs": 71,
   "lifts": 13
  },
  "holimont": {
@@ -3560,7 +3570,7 @@
   "lifts": 3
  },
  "mont-orford": {
-  "made": "2026-11-25",
+  "made": "2026-12-20",
   "runs": 59,
   "lifts": 8
  },
@@ -3605,9 +3615,9 @@
   "lifts": 7
  },
  "mont-tremblant-mont-tremblant": {
-  "made": "2026-11-25",
-  "runs": 114,
-  "lifts": 14
+  "made": "2026-12-19",
+  "runs": 115,
+  "lifts": 15
  },
  "montage-mountain": {
   "made": "2026-12-13",
@@ -4215,9 +4225,9 @@
   "lifts": 6
  },
  "palisades-tahoe": {
-  "made": "2026-12-15",
-  "runs": 296,
-  "lifts": 44
+  "made": "2026-12-20",
+  "runs": 271,
+  "lifts": 43
  },
  "paljakan-matkailu-ja-hiihtokeskus": {
   "made": "2026-12-13",
@@ -4245,7 +4255,7 @@
   "lifts": 6
  },
  "park-city": {
-  "made": "2026-12-15",
+  "made": "2026-12-20",
   "runs": 350,
   "lifts": 42
  },
@@ -4565,7 +4575,7 @@
   "lifts": 5
  },
  "ramundberget": {
-  "made": "2026-12-13",
+  "made": "2026-12-21",
   "runs": 36,
   "lifts": 10
  },
@@ -4923,6 +4933,11 @@
   "made": "2026-12-13",
   "runs": 14,
   "lifts": 7
+ },
+ "sahdag-xizk-kompleksi-shahdag-mountain": {
+  "made": "2026-12-15",
+  "runs": 18,
+  "lifts": 13
  },
  "sahoro": {
   "made": "2026-12-13",
@@ -5725,7 +5740,7 @@
   "lifts": 4
  },
  "steamboat": {
-  "made": "2026-12-15",
+  "made": "2026-12-20",
   "runs": 195,
   "lifts": 23
  },
@@ -6020,7 +6035,7 @@
   "lifts": 7
  },
  "telluride": {
-  "made": "2026-12-15",
+  "made": "2026-12-20",
   "runs": 139,
   "lifts": 19
  },
@@ -6240,8 +6255,8 @@
   "lifts": 5
  },
  "vail": {
-  "made": "2026-12-15",
-  "runs": 211,
+  "made": "2026-12-20",
+  "runs": 212,
   "lifts": 32
  },
  "val-cenis": {
@@ -6480,7 +6495,7 @@
   "lifts": 6
  },
  "whiteface": {
-  "made": "2026-11-25",
+  "made": "2026-12-20",
   "runs": 100,
   "lifts": 11
  },
@@ -6505,8 +6520,8 @@
   "lifts": 9
  },
  "wildcat-mountain": {
-  "made": "2026-11-25",
-  "runs": 47,
+  "made": "2026-12-20",
+  "runs": 50,
   "lifts": 4
  },
  "wildhaus": {
@@ -6550,7 +6565,7 @@
   "lifts": 7
  },
  "winter-park": {
-  "made": "2026-12-15",
+  "made": "2026-12-20",
   "runs": 185,
   "lifts": 25
  },
