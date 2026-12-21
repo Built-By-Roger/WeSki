@@ -10,8 +10,8 @@
  "climbing_runs": 0,
  "raised": 0,
  "official": [
-  116,
-  190,
+  117,
+  192,
   1
  ],
  "terrain_res": 1,
@@ -21,7 +21,7 @@
  "notes": [
   "the resort's outline relation/6960124 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)"
  ],
- "seconds": 100,
+ "seconds": 60,
  "failed": null,
- "built": "2026-12-20"
+ "built": "2026-12-21"
 }
