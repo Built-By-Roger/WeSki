@@ -1,6 +1,6 @@
 {
- "source": "Keystone Resort 2025-26 trail map (PDF supplied by the owner, 2026-11-17), symbols read by hand",
- "fetched": "2026-11-17",
+ "source": "Keystone Resort 2025-26 trail map (PDF supplied by the owner, 2026-11-17), symbols read by hand; checked again against the 2026-27 trail map (skimap.org map 46357) on 2026-12-21",
+ "fetched": "2026-12-21",
  "runs": {
   "Acapulco Road": 0,
   "Ambush": 2,
@@ -136,9 +136,13 @@
   "Wildfire": 2,
   "Witchita": 1,
   "Wolverine": 2,
-  "Wombat Chutes": 2
+  "Wombat Chutes": 2,
+  "Bullet": 2,
+  "Bullet Glades": 2,
+  "Black Hawk": 2,
+  "Lower Prospector": 0
  },
- "note": "Double black diamonds and EX (extreme) runs are listed as 3. Terrain park features (Easy Street, The Alley, Park Lane, Main Street, I-70 Cross Course, Deacon Seat) and kids' adventure trails (smiley faces) carry no rating and are left out.",
+ "note": "Double black diamonds and EX (extreme) runs are listed as 3. Terrain park features (Easy Street, The Alley, Park Lane, Main Street, I-70 Cross Course, Deacon Seat) and kids' adventure trails (smiley faces) carry no rating and are left out. 2026-12-21: the whole 2026-27 map (skimap.org 46357) read again, tile by tile: every listed rating is the same; Bullet, Bullet Glades and Black Hawk (black, North Peak, between Powder Cap and Geronimo) and Lower Prospector (green, the slow run from the Prospector junction to the Ruby and Santiago base) are on both the 2025-26 and 2026-27 maps and had been missed, so they are added. The kids' adventure zones the map names with a smiley (Lost Mine, Ripperoo's Glade, Ripperoo's Forest, Murphy's Mine, Tornado Alley) carry no rating and stay unlisted.",
  "same_as": {
   "Schoolmarm Family Ski Trail": "Schoolmarm",
   "Jacques": "St. James"
@@ -159,5 +163,87 @@
   "Summit Express",
   "Wayback"
  ],
- "lifts_source": "Keystone 2026-27 trail map (skimap.org map 46357, the resort's PDF), lift labels read by hand; the map counts 21 lifts, the rest being magic carpets shown by symbol only"
+ "lifts_source": "Keystone 2026-27 trail map (skimap.org map 46357, the resort's PDF), lift labels read by hand; the map counts 21 lifts, the rest being magic carpets shown by symbol only",
+ "hide": {
+  "Argentine": {
+   "reason": "not on the resort's 2025-26 or 2026-27 trail maps (skimap.org 35939 and 46357, read tile by tile on 2026-12-21), which draw no run of that name; an OpenStreetMap name only (added 2026-11-09 by a local mapper)",
+   "sources": [
+    "Keystone Resort 2025-26 trail map (skimap.org map 35939), read 2026-12-21",
+    "Keystone Resort 2026-27 trail map (skimap.org map 46357), read 2026-12-21"
+   ],
+   "kind": "not_on_list"
+  },
+  "Hidden Chute": {
+   "reason": "not on the resort's 2025-26 or 2026-27 trail maps (skimap.org 35939 and 46357, read tile by tile on 2026-12-21), which draw no run of that name; an OpenStreetMap name only (added 2026-12-21 by a local mapper)",
+   "sources": [
+    "Keystone Resort 2025-26 trail map (skimap.org map 35939), read 2026-12-21",
+    "Keystone Resort 2026-27 trail map (skimap.org map 46357), read 2026-12-21"
+   ],
+   "kind": "not_on_list"
+  },
+  "Packsadle Line": {
+   "reason": "not on the resort's 2025-26 or 2026-27 trail maps (skimap.org 35939 and 46357, read tile by tile on 2026-12-21), which draw no run of that name; an OpenStreetMap name only (added 2026-11-16 by a local mapper)",
+   "sources": [
+    "Keystone Resort 2025-26 trail map (skimap.org map 35939), read 2026-12-21",
+    "Keystone Resort 2026-27 trail map (skimap.org map 46357), read 2026-12-21"
+   ],
+   "kind": "not_on_list"
+  },
+  "The Slot": {
+   "reason": "not on the resort's 2025-26 or 2026-27 trail maps (skimap.org 35939 and 46357, read tile by tile on 2026-12-21), which draw no run of that name; an OpenStreetMap name only (added 2026-11-11 by a local mapper)",
+   "sources": [
+    "Keystone Resort 2025-26 trail map (skimap.org map 35939), read 2026-12-21",
+    "Keystone Resort 2026-27 trail map (skimap.org map 46357), read 2026-12-21"
+   ],
+   "kind": "not_on_list"
+  },
+  "Whistle Punk": {
+   "reason": "not on the resort's 2025-26 or 2026-27 trail maps (skimap.org 35939 and 46357, read tile by tile on 2026-12-21), which draw no run of that name; an OpenStreetMap name only (added 2026-11-16 by a local mapper)",
+   "sources": [
+    "Keystone Resort 2025-26 trail map (skimap.org map 35939), read 2026-12-21",
+    "Keystone Resort 2026-27 trail map (skimap.org map 46357), read 2026-12-21"
+   ],
+   "kind": "not_on_list"
+  },
+  "sampler": {
+   "reason": "not on the resort's 2025-26 or 2026-27 trail maps (skimap.org 35939 and 46357, read tile by tile on 2026-12-21), which draw no run of that name; an OpenStreetMap name only (added 2026-12-21 by a local mapper)",
+   "sources": [
+    "Keystone Resort 2025-26 trail map (skimap.org map 35939), read 2026-12-21",
+    "Keystone Resort 2026-27 trail map (skimap.org map 46357), read 2026-12-21"
+   ],
+   "kind": "not_on_list"
+  },
+  "sluice box": {
+   "reason": "not on the resort's 2025-26 or 2026-27 trail maps (skimap.org 35939 and 46357, read tile by tile on 2026-12-21), which draw no run of that name; an OpenStreetMap name only (added 2026-11-09 by a local mapper)",
+   "sources": [
+    "Keystone Resort 2025-26 trail map (skimap.org map 35939), read 2026-12-21",
+    "Keystone Resort 2026-27 trail map (skimap.org map 46357), read 2026-12-21"
+   ],
+   "kind": "not_on_list"
+  },
+  "Peru Glades": {
+   "reason": "not on the resort's 2025-26 or 2026-27 trail maps (skimap.org 35939 and 46357, read tile by tile on 2026-12-21), which draw no run of that name; an OpenStreetMap name only (added 2026-11-16 by a local mapper)",
+   "sources": [
+    "Keystone Resort 2025-26 trail map (skimap.org map 35939), read 2026-12-21",
+    "Keystone Resort 2026-27 trail map (skimap.org map 46357), read 2026-12-21"
+   ],
+   "kind": "not_on_list"
+  }
+ },
+ "changes": [
+  {
+   "run": "Lower Prospector",
+   "from": 1,
+   "to": 0,
+   "source": "Keystone Resort 2026-27 trail map (skimap.org map 46357): green circle on the label 'Lower Prospector', the slow run from the Prospector junction to the Ruby and Santiago base; the same on the 2025-26 map (skimap.org 35939)",
+   "date": "2026-12-21",
+   "method": "eye",
+   "first_read_by": "hand-check session, 2026-12-21 (full map read tile by tile)",
+   "second_read": {
+    "to": 0,
+    "by": "reviewer subagent given only the map crop (skimap.org 46357, Lower Prospector to the Ruby and Santiago base), 2026-12-21",
+    "date": "2026-12-21"
+   }
+  }
+ ]
 }
