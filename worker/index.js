@@ -5,7 +5,8 @@ import { paddleIps, ipAllowed } from './paddleips.js';
 import { FILES } from './static/manifest.js';
 // The Worker entry module must export only handlers (functions or classes): wrangler dev / workerd rejects other named exports; constants belong in room.js.
 import { ALPHABET, applyMessage, publicState, newRoom, roomInfo, spend, IDLE_MS, GROUP_MISSES_PER_HOUR, touchDue, heard, SAVE_MS, SEND_MS, reportEmail, reportNoticeEmail, heldReportsEmail, HELLO_MS, MAX_SOCKETS, HELD_MAX, PASS_CHECK_MS, OLD_GROUP_PASS_MS, EMPTY_MS, OPENING_MS, present } from './room.js';
-import { PLANS, EMAIL_RE, normEmail, sessionFromCookie, sessionCookie, signInEmail, newSignInEmail, verifyPaddle, purchaseFromEvent, sendRenewalReminders, sha256, SESSION_TTL_MS, refundFromEvent, unknownPrices } from './accounts.js';
+import { PLANS, EMAIL_RE, normEmail, sessionFromCookie, sessionCookie, signInEmail, newSignInEmail, closedSignInEmail, flowCookie, flowFromCookie, safeEqual, randomToken, verifyPaddle, purchaseFromEvent, sendRenewalReminders, sha256, SESSION_TTL_MS, refundFromEvent, unknownPrices } from './accounts.js';
+import { verifyIdToken, providerReady, authorizeUrl, appleExchange, appleRevoke, PROVIDERS } from './signin.js';
 import { paddleApi, cancelPaddleSub } from './paddleapi.js';
 import { verifyAppleJws, appleRecord, readNotification } from './apple.js';
 import { lookUp, confirm as confirmGoogle, eventId as googleEventId, CONFIRM_WINDOW_MS } from './google.js';
@@ -49,6 +50,9 @@ const GROUP_GATE = '_groups';
 const tooManyGuesses = () => json({ error: 'too_many', message: 'Too many group codes tried from this network. Try again in an hour.' }, 429);
 
 const paywallOn = (env) => env.PAYWALL === 'on';
+const RETURN_RE = /^\/api\/auth\/(apple|google)\/return$/;
+/** Where Android's Apple sign-in comes back to the app (ios-beta/configure_android.py registers it). */
+const APP_RETURN = 'skiwithme://signin';
 const accounts = (env) => env.ACCOUNTS.get(env.ACCOUNTS.idFromName('main'));
 const resortLog = (env, id) => env.RESORTLOG.get(env.RESORTLOG.idFromName(id));
 const session = (request) => sessionFromCookie(request.headers.get('cookie'));
@@ -164,11 +168,140 @@ async function createGroup(request, env) {
   return json({ error: 'Could not create a group, try again' }, 503);
 }
 
+// ---------- Sign in with Apple and Google (#625, worker/signin.js, docs/PAID_TIER.md "Sign in with Apple and Google")
+
+const sessionJson = (data, token) => new Response(JSON.stringify(data), { headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'set-cookie': sessionCookie(token, Math.floor(SESSION_TTL_MS / 1000)) } });
+const providerError = {
+  in_use: 'That account already signs in to another SkiWithMe account.', have_one: 'This account already has one. Remove it first.',
+  last: 'This is the only way to sign in to your account, so it cannot be removed.', signed_out: 'Sign in first.',
+  no_email: 'Apple or Google did not share an email address. Try again and allow the email.',
+};
+
+/** Finish an Apple or Google sign-in (or "add a way") from a checked identity. */
+async function finishProvider(request, env, url, ctx, data) {
+  const extra = { refresh: data.refresh || null, client: data.client || null };
+  // the test site lets only its testers in (tools/preview/testsite.js); the live site sets no list
+  if (Array.isArray(env.SIGNIN_ONLY) && !env.SIGNIN_ONLY.includes(normEmail(data.email || ''))) {
+    return json({ error: 'This is the test site. Only testers can sign in here.' }, 403);
+  }
+  if (data.mode === 'add') {
+    const r = await accounts(env).addIdentity(session(request), data, extra);
+    return json(r.ok ? r : { error: providerError[r.error] || 'Could not add it.', code: r.error }, r.ok ? 200 : r.error === 'signed_out' ? 401 : 409);
+  }
+  const out = await accounts(env).providerSignIn(data, request.headers.get('user-agent'), extra);
+  if (out.error) return json({ error: providerError[out.error] || 'Could not sign in.', code: out.error }, 400);
+  noticeSignIn(out, env, url, ctx);
+  return sessionJson({ ok: true, linkOffer: !!out.linkOffer }, out.session);
+}
+
+async function providerRoutes(request, env, url, ctx, path, method) {
+  if (!path.startsWith('/api/auth/')) return null;
+  if (path === '/api/auth/nonce' && method === 'POST') {
+    const nonce = await accounts(env).newNonce(await ipKey(request, env));
+    return nonce ? json({ nonce }) : json({ error: 'Too many sign-ins from this network. Try again in an hour.' }, 429);
+  }
+  // the website (and Android's Apple sign-in): send the browser to Apple's or Google's own sign-in page
+  const start = method === 'GET' && /^\/api\/auth\/web\/(apple|google)$/.exec(path)?.[1];
+  if (start) {
+    const mode = url.searchParams.get('mode') === 'add' ? 'add' : 'in', app = url.searchParams.get('app') === '1';
+    if (!providerReady(env, start)) return Response.redirect(`${url.origin}/?signin=unavailable`, 302);
+    const redirectUri = `${url.origin}/api/auth/${start}/return`;
+    const headers = { 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' };
+    let nonce, state;
+    if (app) {
+      // the Android app asked for the nonce itself (POST /api/auth/nonce) and finishes in the app with the handoff code
+      nonce = url.searchParams.get('n') || '';
+      if (!/^[0-9a-f]{32}$/.test(nonce)) return json({ error: 'bad nonce' }, 400);
+      state = `app.${mode}.${randomToken(16)}`;
+    } else {
+      nonce = await accounts(env).newNonce(await ipKey(request, env));
+      if (!nonce) return Response.redirect(`${url.origin}/?signin=busy`, 302);
+      const bind = randomToken(16);
+      state = `w.${mode}.${bind}`;
+      headers['set-cookie'] = flowCookie(bind, 600);
+    }
+    headers.location = authorizeUrl(env, start, { redirectUri, state, nonce });
+    return new Response(null, { status: 302, headers });
+  }
+  const back = RETURN_RE.exec(path)?.[1];
+  if (back && method === 'POST') {
+    let form;
+    try { form = await request.formData(); } catch { form = new FormData(); }
+    const st = /^(w|app)\.(in|add)\.([0-9a-f]{32})$/.exec(String(form.get('state') || ''));
+    const app = st?.[1] === 'app';
+    // the website's flow cookie stays until the handoff code is used (/api/auth/handoff checks it there and clears it)
+    const go = (q, keep) => new Response(null, { status: 303, headers: { location: app ? `${APP_RETURN}?${q}` : `${url.origin}/?${q}`, 'cache-control': 'no-store', 'referrer-policy': 'no-referrer', ...(app || keep ? {} : { 'set-cookie': flowCookie('', 0) }) } });
+    if (!st) return smallPage('<h1>This sign-in has expired</h1><p>Open SkiWithMe and try again.</p><p><a href="/">Open SkiWithMe</a></p>', 400);
+    if (form.get('error')) return go('signin=cancelled');
+    // the website flow must come back to the browser that started it (no one else's sign-in can be slipped in)
+    if (!app && !safeEqual(flowFromCookie(request.headers.get('cookie')) || '', st[3])) return go('signin=expired');
+    const v = await verifyIdToken(String(form.get('id_token') || ''), back, env);
+    if (v.error) { console.error('sign-in token refused', JSON.stringify({ provider: back, reason: v.error })); return go('signin=failed'); }
+    if (!(await accounts(env).useNonce(v.nonce))) return go('signin=expired');
+    const code = back === 'apple' && form.get('code');
+    const refresh = code ? await appleExchange(env, String(code), v.aud, `${url.origin}/api/auth/apple/return`) : null;
+    // a handoff code works only for whoever started the sign-in: the same browser (its flow cookie) or the same app (the
+    // nonce it asked for), so a code sent to someone else in a link cannot sign them in or add a way to their account
+    const bound = app ? { nonceHash: await sha256(v.nonce) } : { bind: st[3] };
+    const handoff = await accounts(env).putHandoff({ provider: back, sub: v.sub, email: v.email, relay: v.relay, refresh, client: refresh ? v.aud : null, mode: st[2], ...bound });
+    return go(`auth=${handoff}`, true);
+  }
+  if (path === '/api/auth/handoff' && method === 'POST') {
+    const b = await readJson(request, 2000);
+    const data = await accounts(env).takeHandoff(b?.auth);
+    if (!data || !PROVIDERS[data.provider]) return json({ error: 'This sign-in has expired. Try again.' }, 410);
+    const own = data.bind ? safeEqual(flowFromCookie(request.headers.get('cookie')) || '', data.bind)
+      : data.nonceHash ? /^[0-9a-f]{32}$/.test(String(b?.n || '')) && safeEqual(await sha256(String(b.n)), data.nonceHash) : false;
+    if (!own) return json({ error: 'This sign-in has expired. Try again.' }, 403);
+    const res = await finishProvider(request, env, url, ctx, data);
+    if (!data.bind) return res;
+    const out = new Response(res.body, res);
+    out.headers.append('set-cookie', flowCookie('', 0));
+    return out;
+  }
+  // the phone apps' native sign-in: the ID token itself (and Apple's one-time code, to keep a token that can be revoked)
+  if (path === '/api/auth/token' && method === 'POST') {
+    const b = await readJson(request, 20000), provider = String(b?.provider || '');
+    if (!PROVIDERS[provider]) return json({ error: 'Unknown sign-in' }, 400);
+    const v = await verifyIdToken(String(b?.idToken || ''), provider, env);
+    if (v.error) { console.error('sign-in token refused', JSON.stringify({ provider, reason: v.error })); return json({ error: 'The sign-in could not be checked. Try again.' }, 401); }
+    if (!(await accounts(env).useNonce(v.nonce))) return json({ error: 'This sign-in has expired. Try again.' }, 401);
+    const refresh = provider === 'apple' && b?.code ? await appleExchange(env, String(b.code), v.aud, null) : null;
+    return finishProvider(request, env, url, ctx, { provider, sub: v.sub, email: v.email, relay: v.relay, refresh, client: refresh ? v.aud : null, mode: b?.mode === 'add' ? 'add' : 'in' });
+  }
+  if (path === '/api/auth/link' && method === 'POST') {
+    const b = await readJson(request, 2000), email = normEmail(b?.email), code = String(b?.code || '').replace(/\D/g, '');
+    if (!EMAIL_RE.test(email) || code.length !== 6) return json({ error: 'Enter the 6-digit code from the email' }, 400);
+    const out = await accounts(env).linkExisting(session(request), email, code, request.headers.get('user-agent'), await ipKey(request, env));
+    if (out.error) {
+      const msg = { limited: 'Too many codes tried from this network. Try again in an hour.', code: 'That code is wrong or has expired. After five wrong tries, ask for a new email.',
+        no_account: 'There is no SkiWithMe account with that email.', has_data: 'This account already has a pass or groups, so it cannot be linked. Contact us to move them.',
+        no_offer: 'This account cannot be linked.', signed_out: 'Sign in first.' }[out.error];
+      return json({ error: msg, code: out.error }, out.error === 'limited' ? 429 : 409);
+    }
+    noticeSignIn(out, env, url, ctx);
+    return sessionJson({ ok: true }, out.session);
+  }
+  if (path === '/api/auth/link/dismiss' && method === 'POST') return json({ ok: await accounts(env).dismissLink(session(request)) });
+  if (path === '/api/auth/ways/email' && method === 'POST') {
+    const r = await accounts(env).addEmailWay(session(request));
+    return json(r, r.ok ? 200 : 401);
+  }
+  if (path === '/api/auth/ways/remove' && method === 'POST') {
+    const b = await readJson(request, 500);
+    const r = await accounts(env).removeWay(session(request), String(b?.way || ''));
+    if (r.revoke) ctx?.waitUntil?.(appleRevoke(env, r.revoke.refresh, r.revoke.client));
+    return r.ok ? json({ ok: true, ways: r.ways }) : json({ error: providerError[r.error] || 'Could not remove it.', code: r.error }, r.error === 'signed_out' ? 401 : 409);
+  }
+  return null;
+}
+
 async function api(request, env, url, ctx) {
   const path = url.pathname, method = request.method;
   // state-changing requests must come from the app's own pages (cookies are SameSite=Lax as well)
   // (browsers send security policy reports on their own, sometimes with no origin of the page)
-  if (method === 'POST' && path !== '/api/paddle/webhook' && path !== '/api/apple/notifications' && path !== '/api/csp-report') {
+  // (Apple and Google post a sign-in back from their own sites: /api/auth/<provider>/return, checked by its own cookie and nonce)
+  if (method === 'POST' && path !== '/api/paddle/webhook' && path !== '/api/apple/notifications' && path !== '/api/csp-report' && !RETURN_RE.test(path)) {
     const origin = request.headers.get('origin');
     if (origin && origin !== url.origin) return json({ error: 'Wrong origin' }, 403);
   }
@@ -198,6 +331,9 @@ async function api(request, env, url, ctx) {
     const prices = Object.fromEntries(Object.entries(priceMap(env)).map(([id, plan]) => [plan, id]));
     return json({
       paywall: paywallOn(env), signIn: !!(env.RESEND_API_KEY && env.MAIL_FROM),
+      // Sign in with Apple and Google (#625): each button shows only once its ids are set; the phone apps need them too
+      ways: { apple: providerReady(env, 'apple'), google: providerReady(env, 'google'),
+        ids: { appleServicesId: env.APPLE_SERVICES_ID || null, googleWeb: env.GOOGLE_WEB_CLIENT_ID || null, googleIos: env.GOOGLE_IOS_CLIENT_ID || null } },
       paddle: env.PADDLE_CLIENT_TOKEN ? { token: env.PADDLE_CLIENT_TOKEN, env: env.PADDLE_ENV || 'sandbox', prices } : null,
       plans: PLANS,
       // Google Play billing is ready on the server (the Android app shows Buy only then; worker/google.js)
@@ -211,6 +347,10 @@ async function api(request, env, url, ctx) {
     const login = await accounts(env).startLogin(email, await ipKey(request, env));
     if (!login) return json({ error: 'Too many sign-in emails. Try again later.' }, 429);
     if (login.review) return json({ ok: true }); // the store reviewers' account: its code is fixed, no email goes out
+    if (login.closed) { // email sign-in turned off for this account (#625): the email says how to sign in instead
+      if (!(await sendMail(env, email, closedSignInEmail(), ctx))) return json({ error: 'The email could not be sent. Try again in a moment.' }, 502);
+      return json({ ok: true });
+    }
     const mail = signInEmail(`${url.origin}/api/auth/finish?t=${login.token}`, login.code);
     if (!(await sendMail(env, email, mail, ctx))) return json({ error: 'The email could not be sent. Try again in a moment.' }, 502);
     return json({ ok: true });
@@ -238,9 +378,14 @@ async function api(request, env, url, ctx) {
     noticeSignIn(out, env, url, ctx);
     return new Response(JSON.stringify({ ok: true }), { headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'set-cookie': sessionCookie(out.session, Math.floor(SESSION_TTL_MS / 1000)) } });
   }
+  const signInRes = await providerRoutes(request, env, url, ctx, path, method);
+  if (signInRes) return signInRes;
   if (path === '/api/me' && method === 'GET') {
     const me = await accounts(env).me(session(request));
-    return json(me ? { signedIn: true, ...me, paywall: paywallOn(env) } : { signedIn: false, paywall: paywallOn(env) });
+    const res = json(me ? { signedIn: true, ...me, paywall: paywallOn(env) } : { signedIn: false, paywall: paywallOn(env) });
+    // stay signed in for months (#625): each visit renews the cookie, so only 180 days unused (or signing out) ends it
+    if (me) res.headers.set('set-cookie', sessionCookie(session(request), Math.floor(SESSION_TTL_MS / 1000)));
+    return res;
   }
   if (path === '/api/auth/signout' && method === 'POST') {
     await accounts(env).signOut(session(request));
@@ -267,7 +412,10 @@ async function api(request, env, url, ctx) {
       if (!(await cancelPaddleSub(env, sub))) return json({ ok: false, error: 'paddle' }, 502);
     }
     const codes = await accounts(env).accountGroups?.(session(request));
+    const appleTokens = await accounts(env).appleTokens?.(session(request)) || [];
     const ok = await accounts(env).deleteAccount(session(request));
+    // Apple asks apps to end their Sign in with Apple link when an account is deleted (#625); a failure never blocks it
+    if (ok && appleTokens.length) ctx?.waitUntil?.(Promise.all(appleTokens.map((t) => appleRevoke(env, t.refresh, t.client))));
     if (ok && codes?.length) {
       const res = await Promise.allSettled(codes.map((code) => env.GROUPS.get(env.GROUPS.idFromName(code)).endFamily()));
       const failed = codes.filter((_, i) => res[i].status === 'rejected');

@@ -28,6 +28,13 @@
   // APPLE_ALLOW_SANDBOX "on" gives App Store test purchases (TestFlight, App Review) their full length; "off" (normal)
   // gives them one hour, so a free test purchase is never a real pass (#225, "Apple in-app purchases" in docs/PAID_TIER.md).
   "vars": {
+    // Sign in with Apple and Google (#625; owner's steps in docs/SIGN_IN_SETUP.md). Ids, not secrets: empty hides the
+    // button. The private Sign in with Apple key is the secret APPLE_SIGNIN_KEY; the backup email key is BREVO_API_KEY.
+    "APPLE_SERVICES_ID": "",
+    "APPLE_TEAM_ID": "",
+    "APPLE_KEY_ID": "",
+    "GOOGLE_WEB_CLIENT_ID": "",
+    "GOOGLE_IOS_CLIENT_ID": "",
     "APPLE_PROVIDER_TOKEN": "",
     "APPLE_ALLOW_SANDBOX": "off",
     "PAYWALL": "on",
