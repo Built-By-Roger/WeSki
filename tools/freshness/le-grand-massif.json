@@ -3,20 +3,20 @@
  "name": "Le Grand Massif",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
+  "year": 2026,
+  "source": "https://bulletinv3.lumiplan.pro/bulletin.php?station=grand-massif&lang=fr (Lumiplan piste bulletin, 149 pistes with colour, read 2026-12-20); https://www.grand-massif.com/content/uploads/2026/12/Grand_Massif_Plan_2.pdf (the resort's piste map, uploaded 2026-12, read 2026-12-20); earlier list: resort",
   "url": null,
   "skimap_area": "805",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-20"
  },
  "feed": [],
  "ratings": {
-  "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
-  "fetched": "2026-12-15"
+  "source": "https://bulletinv3.lumiplan.pro/bulletin.php?station=grand-massif&lang=fr (Lumiplan piste bulletin, 149 pistes with colour, read 2026-12-20); https://www.grand-massif.com/content/uploads/2026/12/Grand_Massif_Plan_2.pdf (the resort's piste map, uploaded 2026-12, read 2026-12-20); earlier list: resort",
+  "fetched": "2026-12-20"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-21"
  },
  "terrain": {
   "source": "IGN RGE ALTI 1 m (other 100%)"
@@ -26,8 +26,8 @@
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-20",
+  "note": "docs/MOUNTAIN_CHECKLIST.md row"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

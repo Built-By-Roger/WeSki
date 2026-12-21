@@ -112,5 +112,13 @@
   "Feulatiere": "rule: not joined to the rest of the lifts on the map",
   "Fontaines": "rule: not joined to the rest of the lifts on the map",
   "Magic carpet": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "way_names": {
+  "1257244761": "Chemin à Moccand",
+  "783713271": "Pré carré",
+  "1024821163": "Pré carré",
+  "30160804": "Stade Soleil",
+  "264202382": "Stade Soleil"
+ },
+ "way_names_note": "2026-12-21, from the resort's 2026-27 map (Grand_Massif_Plan_2.pdf) and the Lumiplan bulletin: at Samoëns 1600 the blue OpenStreetMap names Soleil between Verosse and Marmotte is the map's moccand (bulletin CHEMIN A MOCCAND, blue; the map's soleil is the blue beside the Soleil drag), and the red OpenStreetMap names Stade beside the Soleil drag is the map's stade there (bulletin STADE SOLEIL, red); at Les Carroz the unnamed blue that leaves Blanchot down to the Plein Soleil drag is the map's pré-carré (bulletin PRE CARRE, blue)"
 }
