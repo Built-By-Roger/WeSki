@@ -1,0 +1,34 @@
+{
+ "id": "minami-furano",
+ "name": "Minami Furano",
+ "trail_map": {
+  "season": null,
+  "year": 2017,
+  "source": "Minami Furano course guide board (skimap.org 14862, photo of the resort's board, about 2017): printed level for each course (beginner, intermediate, advanced)",
+  "url": null,
+  "skimap_area": "1245",
+  "skimap_map": "14862",
+  "read_on": "2026-12-15"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Minami Furano course guide board (skimap.org 14862, photo of the resort's board, about 2017): printed level for each course (beginner, intermediate, advanced)",
+  "fetched": "2026-12-15"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "GSI Japan 5 m DEM (other 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "gsi"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

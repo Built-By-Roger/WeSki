@@ -1,0 +1,34 @@
+{
+ "id": "fujimi-panorama",
+ "name": "Fujimi Panorama",
+ "trail_map": {
+  "season": "2026-27",
+  "year": null,
+  "source": "Fujimi Panorama trail map 2026-27 (skimap.org 49575): typed level label on each course (beginner, intermediate, advanced)",
+  "url": null,
+  "skimap_area": "1597",
+  "skimap_map": "49575",
+  "read_on": "2026-12-15"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Fujimi Panorama trail map 2026-27 (skimap.org 49575): typed level label on each course (beginner, intermediate, advanced)",
+  "fetched": "2026-12-15"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "GSI Japan 5 m DEM (other 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "gsi"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

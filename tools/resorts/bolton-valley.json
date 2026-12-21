@@ -13,7 +13,8 @@
   44.45
  ],
  "skip_pois": [
-  "Bolton Valley Resort"
+  "Bolton Valley Resort",
+  "Timberline Lodge Map"
  ],
  "links": [
   [
@@ -30,5 +31,12 @@
   ]
  ],
  "shift_m": [-12, 3],
- "shift_note": "OpenStreetMap lines here sit beside the cut runs on aerial photos (tools/align_trails.py --shift, 2026-11-20): the whole map is moved this many metres east and north"
+ "shift_note": "OpenStreetMap lines here sit beside the cut runs on aerial photos (tools/align_trails.py --shift, 2026-11-20): the whole map is moved this many metres east and north",
+ "rename": {
+  "Vista Quad": "Vista Lift",
+  "Timberline Quad": "Timberline Lift",
+  "Mid Mountain": "Mid Mountain Lift",
+  "Snowflake": "Snowflake Lift",
+  "Wilderness": "Wilderness Lift"
+ }
 }

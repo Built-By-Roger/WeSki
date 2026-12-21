@@ -146,5 +146,9 @@
    "Funnel",
    "Deep Throat"
   ]
- ]
+ ],
+ "way_names": {
+  "546653833": "Windy Gap"
+ },
+ "way_names_note": "546653833: the short blue run from the Silver Queen Express top up to the High Lift bottom, unnamed in OpenStreetMap; the 2025-26 trail map draws Windy Gap (blue) there (checked 2026-12-20)"
 }

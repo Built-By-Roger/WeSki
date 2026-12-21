@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-23",
+ "checked": "2026-12-20",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
  "unreachable": {},
  "dead_end": {},
@@ -7,7 +7,6 @@
  "lift_end": {},
  "uphill": {},
  "doubled": {
-  "(unnamed run 214) ~ Mt. Morrisey Connector": "2026-11-23 AI pass: not looked at in this pass (no trail-map reading yet for this mountain); left as the gate accepted it",
-  "(unnamed run 232) ~ Sunrise": "2026-11-23 AI pass: not looked at in this pass (no trail-map reading yet for this mountain); left as the gate accepted it"
+  "(unnamed run 222) ~ Sunrise": "2026-12-20 full check (#487): the same unnamed piece beside Sunrise as '(unnamed run 232) ~ Sunrise', renumbered by the rebuild; a short unnamed OpenStreetMap piece along Sunrise near the Sundance Express, a linking piece, left as drawn"
  }
 }

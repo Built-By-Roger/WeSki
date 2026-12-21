@@ -147,6 +147,7 @@ built_names = {T["name"] for T in R["trails"]} | {a["name"] for a in R.get("area
 built_l = {L["name"] for L in R["lifts"]}
 net = np.array([(T["pts"][i], T["pts"][i + 1]) for T in R["trails"] for i in range(0, len(T["pts"]), 8)])
 for wid, (nd, t) in ways.items():
+    t = {**t, **cfg.get("way_tags", {}).get(str(wid), {})}   # the same tag fixes build_data.py applies
     if any(n not in nodes for n in nd) or len(nd) < 2:
         continue
     pts = [loc(*nodes[n]) for n in nd]

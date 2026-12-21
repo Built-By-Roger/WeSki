@@ -1,0 +1,40 @@
+{
+ "id": "revelstoke-mountain",
+ "name": "Revelstoke Mountain",
+ "trail_map": {
+  "season": "2025-26",
+  "year": null,
+  "source": "Revelstoke Mountain Resort 2025-26 trail map by James Niehues, main view with North Bowl and Stellar Zone insets (skimap.org map 39313), read by hand from 110 dpi tiles; line colour and symbols",
+  "url": null,
+  "skimap_area": "32",
+  "skimap_map": "39313",
+  "read_on": "2026-11-23"
+ },
+ "feed": [
+  {
+   "kind": "mtnpowder",
+   "id": "77",
+   "read_on": null
+  }
+ ],
+ "ratings": {
+  "source": "Revelstoke Mountain Resort 2025-26 trail map by James Niehues, main view with North Bowl and Stellar Zone insets (skimap.org map 39313), read by hand from 110 dpi tiles; line colour and symbols",
+  "fetched": "2026-11-23"
+ },
+ "osm": {
+  "built": "2026-11-23"
+ },
+ "terrain": {
+  "source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 97%, 30 m 3%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": null
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

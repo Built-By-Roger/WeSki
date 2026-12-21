@@ -1,0 +1,34 @@
+{
+ "id": "grandeco-snow",
+ "name": "Grandeco Snow",
+ "trail_map": {
+  "season": "2021-22",
+  "year": null,
+  "source": "Grandeco Snow Resort 2021-22 brochure course list (skimap.org map 22394, page 2), levels printed 上級/中級/初級; Japanese scheme: green beginner, red intermediate, black advanced",
+  "url": null,
+  "skimap_area": "1417",
+  "skimap_map": "22394",
+  "read_on": "2026-12-15"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Grandeco Snow Resort 2021-22 brochure course list (skimap.org map 22394, page 2), levels printed 上級/中級/初級; Japanese scheme: green beginner, red intermediate, black advanced",
+  "fetched": "2026-12-15"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "GSI Japan 5 m DEM (other 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "gsi"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

@@ -60,5 +60,107 @@
    "trail:Diamond Bowl"
   ]
  ],
- "links_notes": "Dallas Bowl and Chute 225 start 209 m above the top of Cascade Express (hike-to terrain above the lifts); Gold Bowl and Diamond Bowl start below that top and are skied to from it"
+ "links_notes": "Dallas Bowl and Chute 225 start 209 m above the top of Cascade Express (hike-to terrain above the lifts); Gold Bowl and Diamond Bowl start below that top and are skied to from it",
+ "extra_trails": [
+  {
+   "name": "Lucky Lady",
+   "pts": [
+    [-121.6816, 45.3364],
+    [-121.6805, 45.3356],
+    [-121.6795, 45.335],
+    [-121.6786, 45.3342],
+    [-121.6779, 45.3334],
+    [-121.6773, 45.3326],
+    [-121.6767, 45.332]
+   ],
+   "why": "approximate (2026-12-20, traced from the 2026-27 trail map, NAIP aerial photos and the terrain): green run dropping off Nate's Way west of the unnamed blue runs under the Vista Express, down to the foot of Mitchell Creek"
+  },
+  {
+   "name": "Jigsaw",
+   "pts": [
+    [-121.6813, 45.3345],
+    [-121.6806, 45.334],
+    [-121.6797, 45.3336],
+    [-121.6789, 45.333],
+    [-121.6784, 45.3323],
+    [-121.678, 45.3316],
+    [-121.6776, 45.331]
+   ],
+   "why": "approximate (2026-12-20, traced from the 2026-27 trail map, NAIP aerial photos and the terrain): black run between My Ty and Lucky Lady, from the foot of Nate's Way to the bottom of My Ty"
+  },
+  {
+   "name": "I Hear Cars",
+   "pts": [
+    [-121.6812, 45.3333],
+    [-121.6809, 45.3325],
+    [-121.6806, 45.3317],
+    [-121.6802, 45.331],
+    [-121.6797, 45.3304],
+    [-121.6792, 45.3301]
+   ],
+   "why": "approximate (2026-12-20, traced from the 2026-27 trail map, NAIP aerial photos and the terrain): blue run between the lower Vista Ridge and My Ty, from Vista Ridge back to Vista Ridge"
+  },
+  {
+   "name": "Endor",
+   "pts": [
+    [-121.6535, 45.3391],
+    [-121.6527, 45.3395],
+    [-121.6518, 45.3398],
+    [-121.6509, 45.3399],
+    [-121.65, 45.3398]
+   ],
+   "why": "approximate (2026-12-20, traced from the 2026-27 trail map, NAIP aerial photos and the terrain): Private Reserve line below the gates, north of the Private Reserve traverse, down to the top of Mini Gods"
+  },
+  {
+   "name": "Elk Cliffs",
+   "pts": [
+    [-121.6505, 45.3386],
+    [-121.6503, 45.338],
+    [-121.65, 45.3374],
+    [-121.6495, 45.3366]
+   ],
+   "why": "approximate (2026-12-20, traced from the 2026-27 trail map, NAIP aerial photos and the terrain): the rock band above Elk Bowl, from the Private Reserve traverse to the top of Elk Bowl"
+  },
+  {
+   "name": "Picnic Rock",
+   "pts": [
+    [-121.6472, 45.3315],
+    [-121.6472, 45.3309],
+    [-121.6474, 45.3303],
+    [-121.6478, 45.3298],
+    [-121.6484, 45.3296]
+   ],
+   "why": "approximate (2026-12-20, traced from the 2026-27 trail map, NAIP aerial photos and the terrain): the rock knob (about 1650 m) south of God's Wall, down its south side to the foot of Breakaway"
+  },
+  {
+   "name": "Hinterlands",
+   "pts": [
+    [-121.66659, 45.35245],
+    [-121.66614, 45.35204],
+    [-121.66547, 45.35163],
+    [-121.66479, 45.35121],
+    [-121.66369, 45.35072],
+    [-121.6625, 45.34989],
+    [-121.6625, 45.3488]
+   ],
+   "why": "approximate (2026-12-20, traced from the 2026-27 trail map, NAIP aerial photos and the terrain): between Heather Woods and Accordion Bowl below Conan Bowl, down to Heather Canyon"
+  },
+  {
+   "name": "Super Bowl",
+   "pts": [
+    [-121.6807, 45.3573],
+    [-121.6797, 45.3562],
+    [-121.6787, 45.3552],
+    [-121.6776, 45.3541],
+    [-121.6766, 45.353],
+    [-121.6756, 45.3519]
+   ],
+   "why": "approximate (2026-12-20, traced from the 2026-27 trail map, NAIP aerial photos and the terrain): hike-to bowl inside the boundary below the 9,000 ft corner, down the fall line to the top of Heather Canyon; drawn only from about 2,320 m, where the map's terrain ends (the bowl goes on up to about 2,740 m)"
+  }
+ ],
+ "way_names": {
+  "53543836": "Outrigger",
+  "53543838": "Lower Outrigger"
+ },
+ "way_names_note": "2026-12-20: OpenStreetMap's Park Place (53543836) and Boardwalk (53543838), names the 2026-27 trail map does not have, are the blue runs the map calls Outrigger (from the Hood River Express top, east of Pipeline) and Lower Outrigger (below it, east of Breakaway)."
 }

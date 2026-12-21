@@ -1,0 +1,34 @@
+{
+ "id": "le-collet-d-allevard",
+ "name": "Le Collet d'Allevard",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": "resort's own piste list (Lumiplan interactive map, public.lumiplay.link map le-collet), 2026-12-15",
+  "url": null,
+  "skimap_area": "731",
+  "skimap_map": null,
+  "read_on": "2026-12-15"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "resort's own piste list (Lumiplan interactive map, public.lumiplay.link map le-collet), 2026-12-15",
+  "fetched": "2026-12-15"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "IGN RGE ALTI 1 m (other 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "ign"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

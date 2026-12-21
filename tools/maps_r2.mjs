@@ -49,10 +49,14 @@ const API = () => (api ||= `https://api.cloudflare.com/client/v4/accounts/${proc
 // over it, it answers 429 or error code 971 ("please wait"). Those are retried with much longer waits.
 const RATE_LIMITED = /"code":\s*971|\b429\b|rate.?limit/i;
 
+// A request that stops answering is given up and tried again, instead of hanging the whole pull (#627): no connection
+// in 30 s, under 1 KB/s for a full minute, or 10 minutes in all (the largest map file takes seconds).
+const STALL = ['--connect-timeout', '30', '--speed-limit', '1024', '--speed-time', '60', '--max-time', '600'];
+
 async function curl(args, tries = 4) {
   for (let k = 1; ; k++) {
     try {
-      return (await run('curl', ['-s', '--fail-with-body', ...AUTH, ...args], { maxBuffer: 1 << 26 })).stdout;
+      return (await run('curl', ['-s', '--fail-with-body', ...STALL, ...AUTH, ...args], { maxBuffer: 1 << 26 })).stdout;
     } catch (e) {
       // a download (-o file) writes Cloudflare's error answer into that file, not to stdout: read it from there too
       const out = args.indexOf('-o');

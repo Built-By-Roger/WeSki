@@ -13,7 +13,9 @@
   42.32
  ],
  "skip_pois": [
-  "Windham Mountain"
+  "Windham Mountain",
+  "Snowflake Factory",
+  "Whisper Creek"
  ],
  "area_bbox": [
   -74.273,
@@ -70,5 +72,11 @@
    "len": 197,
    "why": "naip photo: drawn 43.7 m beside the cut run"
   }
- }
+ },
+ "way_tags": {
+  "1029941421": {
+   "name": "Whisper Run Upper Carpet"
+  }
+ },
+ "way_tags_note": "1029941421: OpenStreetMap spells the carpet 'Whispter Run Upper Carpet'; its pair is Whisper Run Lower Carpet and the run is Whisper Run (2026-12-19)."
 }

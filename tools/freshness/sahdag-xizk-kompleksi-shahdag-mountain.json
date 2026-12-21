@@ -1,0 +1,34 @@
+{
+ "id": "sahdag-xizk-kompleksi-shahdag-mountain",
+ "name": "Shahdag Mountain Resort",
+ "trail_map": {
+  "season": null,
+  "year": 2026,
+  "source": "Shahdag's 2026 winter trail map (skimap.org map 38590, uploaded 2026; the resort's own map, Şahdağ Turizm Mərkəzi): the legend lists every slope by colour with its length. Green Asan (easy), blue Çətin (difficult), red Çox Çətin (very difficult), black Peşəkarlar Üçün (experts only).",
+  "url": null,
+  "skimap_area": "3646",
+  "skimap_map": "38590",
+  "read_on": "2026-12-15"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Shahdag's 2026 winter trail map (skimap.org map 38590, uploaded 2026; the resort's own map, Şahdağ Turizm Mərkəzi): the legend lists every slope by colour with its length. Green Asan (easy), blue Çətin (difficult), red Çox Çətin (very difficult), black Peşəkarlar Üçün (experts only).",
+  "fetched": "2026-12-15"
+ },
+ "osm": {
+  "built": "2026-12-15"
+ },
+ "terrain": {
+  "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (90 m (Copernicus GLO-90, where GLO-30 is withheld) 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": null
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-21 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

@@ -1,6 +1,6 @@
 {
- "source": "Sugar Bowl trail map (skimap.org map 49331, 2025, the resort's own map), read by hand from enlarged crops, 2026-11-23",
- "fetched": "2026-11-23",
+ "source": "Sugar Bowl 2026-27 trail map (sugarbowl.com/trailmaps, 'Download Map' SugarBowl_Map_sm_2526.pdf, PDF made 2026-11-18 and changed 2026-12-01, the newest), read by hand from enlarged crops of its 2224-pixel picture, 2026-12-20; earlier list from the 2025 map (skimap.org 49331)",
+ "fetched": "2026-12-20",
  "runs": {
   "Avalanche": 2,
   "Bacon's Gully": 2,
@@ -93,7 +93,11 @@
   "Union Pacific": 1,
   "Union Street": 0,
   "Upper MacTavish": 1,
-  "Vanderbilt": 2
+  "Vanderbilt": 2,
+  "Van Ruiten's Run": 1,
+  "The Palisades": 3,
+  "Crow's Nest Glades": 3,
+  "The Other One": 3
  },
  "blue_black": [],
  "lifts": [
@@ -111,12 +115,48 @@
   "White Pine"
  ],
  "confirm": {
-  "Sherpa Creek": "drawn and named on the 2025 trail map (black line below Judah Bowl) with no difficulty symbol",
-  "The Other One": "named at the right edge of the 2025 trail map beside the Crow's Peak chair; its symbol is cut off by the map edge"
+  "Sherpa Creek": "drawn and named on the 2025 and 2026-27 trail maps (black line below Judah Bowl) with no difficulty symbol"
  },
  "hide": {
   "South Bowl Road": "north of the Village, off the 2025 trail map; no lift reaches it and it leads to no lift (OpenStreetMap only)",
   "Turn Roger": "beside South Bowl Road north of the Village, off the 2025 trail map; no lift reaches it (OpenStreetMap only)",
-  "Duck's Quack": "beside South Bowl Road north of the Village, off the 2025 trail map; no lift reaches it (OpenStreetMap only)"
+  "Duck's Quack": "beside South Bowl Road north of the Village, off the 2025 trail map; no lift reaches it (OpenStreetMap only)",
+  "St. Pauli": {
+   "reason": "beside South Bowl Road north of the Village, off the resort's map (OpenStreetMap only)",
+   "sources": [
+    "Sugar Bowl 2026-27 trail map (SugarBowl_Map_sm_2526.pdf, made 2026-11-18, read 2026-12-20): not drawn or named",
+    "Sugar Bowl trail map picture on sugarbowl.com/trailmaps (sugar_bowl_trail_map.jpg, read 2026-12-20): not drawn or named"
+   ],
+   "kind": "not_on_map"
+  },
+  "Beyond Bowl": {
+   "reason": "named only in OpenStreetMap (tagged backcountry there), beside the Crow's Peak chair; not on the resort's map",
+   "sources": [
+    "Sugar Bowl 2026-27 trail map (SugarBowl_Map_sm_2526.pdf, made 2026-11-18, read 2026-12-20): not drawn or named",
+    "Sugar Bowl trail map picture on sugarbowl.com/trailmaps (sugar_bowl_trail_map.jpg, read 2026-12-20): not drawn or named"
+   ],
+   "kind": "not_on_map"
+  },
+  "Beyond Gully": {
+   "reason": "named only in OpenStreetMap (tagged backcountry there), beside the Crow's Peak chair; not on the resort's map",
+   "sources": [
+    "Sugar Bowl 2026-27 trail map (SugarBowl_Map_sm_2526.pdf, made 2026-11-18, read 2026-12-20): not drawn or named",
+    "Sugar Bowl trail map picture on sugarbowl.com/trailmaps (sugar_bowl_trail_map.jpg, read 2026-12-20): not drawn or named"
+   ],
+   "kind": "not_on_map"
+  },
+  "Boundary Bowl": {
+   "reason": "named only in OpenStreetMap (tagged backcountry there), beside the Crow's Peak chair; not on the resort's map",
+   "sources": [
+    "Sugar Bowl 2026-27 trail map (SugarBowl_Map_sm_2526.pdf, made 2026-11-18, read 2026-12-20): not drawn or named",
+    "Sugar Bowl trail map picture on sugarbowl.com/trailmaps (sugar_bowl_trail_map.jpg, read 2026-12-20): not drawn or named"
+   ],
+   "kind": "not_on_map"
+  }
+ },
+ "notes_trace": {
+  "Disney Nose": "drawn by hand (extra_trails), approximate",
+  "Hannes Schroll": "OSM way 1570560151 (named Disney Nose there) named by position",
+  "The Palisades": "four OSM chutes inside the zone carry the zone's name"
  }
 }

@@ -8,6 +8,7 @@ usage: python3 tools/skimap.py find "<State or country>" "<part of the resort na
 skimap.org pages: regions/view/<id> list areas (United States is 187, Canada 36, Europe 2 with its countries, then states and
 provinces), skiareas/view/<id> list the maps by year, skimaps/view/<id> returns the file itself.
 """
+import html
 import re
 import sys
 import urllib.request
@@ -29,8 +30,8 @@ def find(region, name):
     rid = top.get(region.lower())
     if not rid:
         raise SystemExit(f"region {region!r} not found; known: {', '.join(sorted(top))}")
-    html = page(f"/regions/view/{rid}")
-    hits = [(i, n) for i, n in re.findall(r'skiareas/view/(\d+)">([^<]+)<', html) if name.lower() in n.lower()]
+    body = page(f"/regions/view/{rid}")
+    hits = [(i, n) for i, n in re.findall(r'skiareas/view/(\d+)">([^<]+)<', body) if name.lower() in n.lower()]
     for sub, _ in regions(rid):  # countries list their areas under regions (Austria: Tyrol, ...)
         if not hits and sub != rid:
             hits = [(i, n) for i, n in re.findall(r'skiareas/view/(\d+)">([^<]+)<', page(f"/regions/view/{sub}"))
@@ -40,17 +41,23 @@ def find(region, name):
     return hits
 
 
-def maps(area):
-    html = page(f"/skiareas/view/{area}")
-    parts = re.split(r'id="maps-year-(\d{4})"', html)
+def parse_maps(text):
+    """[(year, map id, caption)] of a ski area page, newest year first as the page lists them."""
+    parts = re.split(r'id="maps-year-(\d{4})"', text)
     out = []
     for k in range(1, len(parts), 2):
         year = parts[k]
         seg = parts[k + 1]
         for m in dict.fromkeys(re.findall(r"skimaps/view/(\d+)", seg)):
             at = seg.index(f"skimaps/view/{m}")
-            words = " ".join(re.sub(r"<[^>]+>", " ", seg[at + len(m) + 15:at + 4000]).split())
-            out.append((year, m, words.split("Published in")[0].strip()[:80]))
+            start = seg.find(">", at) + 1 or at
+            words = " ".join(re.sub(r"<[^>]+>|<[^>]*$", " ", seg[start:at + 4000]).split())
+            out.append((year, m, html.unescape(words.split("Published in")[0].strip())[:80]))
+    return out
+
+
+def maps(area):
+    out = parse_maps(page(f"/skiareas/view/{area}"))
     years = sorted({y for y, _, _ in out}, reverse=True)[:2]  # the newest map is often a summer or bike map
     for y, m, cap in out:
         if y in years:

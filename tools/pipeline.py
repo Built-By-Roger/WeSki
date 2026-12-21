@@ -748,6 +748,9 @@ def main():
     built = [rid for rid, m, c, s in results if not c.startswith("STOPPED")]
     if opt["cards"] and not opt["checks_only"] and built:
         mountain_cards(built)
+    if built and not opt["checks_only"]:
+        # the freshness record (docs/MAP_FRESHNESS.md): the day of this build's OpenStreetMap data, read off the card
+        subprocess.run([PY, "tools/freshness.py", "sync", *built], cwd=ROOT, capture_output=True)
     print("\nresort                 map                     card                         time")
     for rid, m, c, s in results:
         print(f"{rid:22s} {m:23s} {c:28s} {s:5.0f} s")

@@ -1,8 +1,8 @@
 {
  "id": "taos-valley",
  "reachable": [
-  173,
-  173
+  179,
+  179
  ],
  "auto_joins": 17,
  "rule_joins": [],
@@ -10,8 +10,8 @@
  "climbing_runs": 2,
  "raised": 0,
  "official": [
-  109,
-  148,
+  110,
+  171,
   0
  ],
  "terrain_res": 1,
@@ -20,8 +20,8 @@
  },
  "notes": [],
  "failed": null,
- "built": "2026-11-23",
+ "built": "2026-12-20",
  "first_build_seconds": 59,
  "rebuild_seconds": 33,
- "seconds": 26
+ "seconds": 33
 }

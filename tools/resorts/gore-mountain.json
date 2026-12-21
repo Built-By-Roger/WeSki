@@ -55,5 +55,23 @@
   "Double Barrell(Right Barrel)": "Double Barrel",
   "High Pines": "High Pines Glades",
   "Mica Park": "Mica"
- }
+ },
+ "split_ways": {
+  "252286963": [
+   [-74.0103067, 43.6898089],
+   "",
+   "Pipeline"
+  ]
+ },
+ "split_ways_note": "252286963: the 2025-26 trail map names the last stretch of Pipeline Traverse, from Roaring Brook Bridge (where Paradox leaves) down to Peaceful Valley at Eagle's Nest Bridge, 'Pipeline' (blue, like the traverse); split there (2026-12-19).",
+ "way_tags": {
+  "1218310852": {
+   "name": "Straight Brook Quad"
+  }
+ },
+ "way_tags_note": "1218310852: OpenStreetMap spells the lift 'Straigh Brook Quad'; the 2025-26 trail map and the resort's lift list say Straight Brook Quad (2026-12-19).",
+ "skip_pois": [
+  "Gore Mountain",
+  "Old Gondola Mid Station"
+ ]
 }

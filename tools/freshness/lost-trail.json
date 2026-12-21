@@ -1,0 +1,34 @@
+{
+ "id": "lost-trail",
+ "name": "Lost Trail",
+ "trail_map": {
+  "season": null,
+  "year": 2022,
+  "source": "Lost Trail Powder Mountain 2022 trail map (skimap.org 45770, 28671)",
+  "url": null,
+  "skimap_area": "374",
+  "skimap_map": "45770",
+  "read_on": "2026-12-14"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Lost Trail Powder Mountain 2022 trail map (skimap.org 45770, 28671)",
+  "fetched": "2026-12-14"
+ },
+ "osm": {
+  "built": "2026-12-14"
+ },
+ "terrain": {
+  "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

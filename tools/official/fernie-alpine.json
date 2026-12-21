@@ -1,6 +1,6 @@
 {
- "source": "Fernie Alpine Resort 2025 trail map (skimap.org map 41906): the printed 'Bowls, trails and zones' list, number and symbol per run; extreme (triple diamond) stored as double black",
- "fetched": "2026-11-23",
+ "source": "Fernie Alpine Resort 2025 trail map (skimap.org map 41906): the printed 'Bowls, trails and zones' list, number and symbol per run; extreme (triple diamond) stored as double black; checked 2026-12-20 against the resort's own map as it links it now (skifernie.com 18311437874-far-Mapside-2026web.pdf, made 2025-12-10, the newest the resort offers on 2026-12-20): every number and symbol in its 'Bowls, trails and zones' list read again by eye; all 146 agree",
+ "fetched": "2026-12-20",
  "runs": {
   "100%": 1,
   "123's": 2,
@@ -168,5 +168,27 @@
   "Mini Moose Conveyor": "OpenStreetMap: Mini Moose",
   "Mighty Moose Platter": "OpenStreetMap: Mighty Moose",
   "Haul Back T-Bar": "OpenStreetMap: Haul Back"
+ },
+ "left_untraced": {
+  "Ballet": "listed by the resort (58, green) above Bear's Den; the resort's map draws it in the Great Bear Express Quad's narrow cut, beside the chair, where OpenStreetMap already has Lizard and the chair's other runs close together; a separate line cannot be placed apart from them from the painted map, and Canada has no aerial photos",
+  "Fly Line": "listed by the resort as extreme (triple diamond) Currie Headwall gated terrain; its map names it only in a box on the Polar Peak inset and draws no line for it; not in OpenStreetMap",
+  "Hot Spot": "listed by the resort as extreme (triple diamond) Currie Headwall gated terrain; its map names it only in a box on the Polar Peak inset and draws no line for it; not in OpenStreetMap",
+  "Lower Ballet": "listed by the resort (58, blue) below Bear's Den; the resort's map draws it in the Great Bear Express Quad's narrow cut, beside the chair, where OpenStreetMap already has Lizard and the chair's other runs close together; a separate line cannot be placed apart from them from the painted map, and Canada has no aerial photos",
+  "Nice Dish": "listed by the resort as extreme (triple diamond) Currie Headwall gated terrain; its map names it only in a box on the Polar Peak inset and draws no line for it; not in OpenStreetMap",
+  "Orange Trail": "listed by the resort (104, green); its map labels one green line in the learning area 38 (Deer Trail) at its west end and 104 in its middle, and OpenStreetMap names that line Deer Trail; where Orange Trail begins cannot be told, and Canada has no aerial photos",
+  "Shooting Star": "listed by the resort (88, blue); its map labels the one blue line round Siberia Bowl's outer rim 88 near Lost Boys Café and 1 (Falling Star) lower down, and OpenStreetMap names that whole line Falling Star (also blue); where Shooting Star ends cannot be told from the map, and Canada has no aerial photos",
+  "Up Right": "listed by the resort as extreme (triple diamond) Currie Headwall gated terrain; its map names it only in a box on the Polar Peak inset and draws no line for it; not in OpenStreetMap",
+  "Wilsons Roll": "listed by the resort as extreme (triple diamond) Currie Headwall gated terrain; its map names it only in a box on the Polar Peak inset and draws no line for it; not in OpenStreetMap",
+  "Wimp Chutes": "listed by the resort as extreme (triple diamond) Currie Headwall gated terrain; its map names it only in a box on the Polar Peak inset and draws no line for it; not in OpenStreetMap"
+ },
+ "confirm": {
+  "Snake Ridge": "named on the resort's Cedar Bowl inset (2025-12-10 map) as the ridge that leads from Cedar High Traverse to Gorbie Bowl, Steep & Deep and Red Tree; the resort gives it no number or rating and OpenStreetMap none, so it is drawn black and marked as a guess"
+ },
+ "notes_trace": {
+  "Trent's": "OpenStreetMap's Shale Slope, its only line between the Polar Peak Chair and Polar Coaster from the summit, where the resort's inset draws 123 Trent's",
+  "Big Bang": "drawn approximately (not in OpenStreetMap) from the resort's map",
+  "Mitchy Chutes": "drawn approximately (not in OpenStreetMap) from the resort's map",
+  "Deep Space": "drawn approximately (not in OpenStreetMap) from the resort's map",
+  "Bear Cub": "drawn approximately (not in OpenStreetMap) from the resort's map"
  }
 }
