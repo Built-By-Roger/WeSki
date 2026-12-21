@@ -233,11 +233,11 @@ under privacy laws as linked. Apple asks one answer per data type, so a type is 
 | Data type | Linked | Purposes | Tracking | What it is |
 | --- | --- | --- | --- | --- |
 | Name | Yes | App Functionality | No | the optional group display name, held in the group's room with the member number, and with a signed-in account (#488) |
-| Email Address | Yes | App Functionality | No | the account; crew members' emails |
+| Email Address | Yes | App Functionality | No | the account (including the address Apple or Google confirms at sign-in, #625); crew members' emails |
 | Precise Location | Yes | App Functionality, Analytics | No | group positions and meeting points (linked: held with the display name); map-mistake report spots; map help and lift waits (anonymous counts) |
 | Other User Content | Yes | App Functionality, Analytics | No | meeting-point names (held with the setter's display name), map-mistake notes, "How was it?" answers, the rider look and colour kept with a signed-in account (#488) |
 | Other Data Types | Yes | App Functionality | No | the settings that follow a signed-in account (#488): language, units, display and route choices, the map-help and lift-wait switches; the "battery low" flag shown to the group (#552, held with the position; on by default, switchable off) |
-| User ID | Yes | App Functionality | No | account id, App Store account token, the group member number |
+| User ID | Yes | App Functionality | No | account id, App Store account token, the group member number, the Apple or Google account number from Sign in with Apple or Google (#625) |
 | Device ID | No | App Functionality | No | the random install id sent with map-mistake reports, hashed per mountain |
 | Purchase History | Yes | App Functionality | No | passes, dates, Apple and Google ids |
 | Crash Data | No | App Functionality | No | app error notes (#317): the error text and top stack lines, screen, app version and mountain, scrubbed, kept as counts for 30 days |

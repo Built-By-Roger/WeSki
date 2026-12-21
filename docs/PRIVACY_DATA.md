@@ -326,6 +326,15 @@ time up to which the pass is known to run (`passUntil`). While a group runs, its
 account to that group's room, and so to who is in it. Counts of groups created, per account and per network (the
 daily-changing network key), are kept in the `limits` tables and expire after a day and an hour.
 `public/legal/privacy.html` ("Location shared with a group", "Account", "Abuse protection") says the same.
+Sign in with Apple and Google (#625, 2026-12-20): per way, the `identities` table in `Accounts` keeps the provider, its
+account number for SkiWithMe (`sub`), the email it confirmed, the date added and, for Apple only, the refresh token and
+the client it was issued to, used only to revoke the connection with Apple when the way is removed or the account deleted
+(App Review 5.1.1(v)). No name, photo or password is asked or kept (Apple's scope is email only; Google's is openid and
+email). Sessions record the way used (`way`) and a parent's consent record names it (`method`). Single-use nonces and
+hand-off codes are kept hashed for at most 10 and 5 minutes. A Hide My Email address is kept like any address. Deleted
+with the account. Processors: Apple and Google (only when the skier picks them), Resend and, when Resend refuses, Brevo
+(`worker/mail.js`). The store answers already declared email and user id as linked; the new account number is a user
+id. `public/legal/privacy.html` ("Account", "Who else receives data") says the same.
 Settings with the account (#488, owner 2026-12-15): one record per account (`settings` table in `Accounts`: account id,
 time of the last change, and the values), so a signed-in skier's settings follow them to another phone or browser. Only
 the keys in `SETTINGS` in `src/settingsync.js`: the rider look (avatar string) and colour, the display name, language,

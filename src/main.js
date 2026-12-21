@@ -430,6 +430,17 @@ function setSimFree(on) {
   renderChrome(); renderAcctChip(); renderSheet();
 }
 
+/** After an Apple or Google sign-in (or adding one as a way to sign in): the answer, then a pass to buy if one was waiting. */
+async function afterProvider(r, mode) {
+  if (!r.ok) { toast(t(SIGNIN_BACK[r.reason] || r.error || 'Could not sign in.'), 5000); renderSheet(); return; }
+  if (mode === 'add') { toast(t('Added.')); renderSheet(); return; }
+  S.signin = null; toast('Signed in.');
+  await afterPassChange(); renderAcctChip(); renderSheet();
+  let plan = S.buyAfter;
+  try { plan ||= sessionStorage.getItem('weski:buyAfter'); sessionStorage.removeItem('weski:buyAfter'); } catch { /* private mode */ }
+  if (plan && !r.linkOffer) { S.buyAfter = null; buyPlan(plan); }
+}
+
 async function afterPassChange() {
   await acct.refreshMe();
   settingSync.sync().catch(() => {});   // just signed in: take the account's settings, or give it this phone's
@@ -469,7 +480,7 @@ function hideSplash() {
 // ---------- terms and safety agreement
 // Shown before anything else until agreed. Asked again when the terms change (TERMS_V, the date on the legal pages),
 // after a year, or whenever this phone has no record of it (cleared data, new phone, a browser that dropped it).
-const TERMS_V = '2026-12-17', CONSENT_MAX_MS = 365 * 864e5;
+const TERMS_V = '2026-12-20', CONSENT_MAX_MS = 365 * 864e5;
 function consentOk() {
   const c = prefs.get('consent', null);
   return !!c && c.v === TERMS_V && Date.now() - c.at < CONSENT_MAX_MS;
@@ -512,9 +523,16 @@ async function boot() {
   {
     const q = new URLSearchParams(location.search);
     if (q.has('signedin') || q.has('signin')) {
-      toast(q.has('signedin') ? 'Signed in.' : 'That sign-in link has expired or was used. Ask for a new one.', 5000);
+      toast(q.has('signedin') ? 'Signed in.' : t(SIGNIN_BACK[q.get('signin')] || 'That sign-in link has expired or was used. Ask for a new one.'), 5000);
       q.delete('signedin'); q.delete('signin');
       history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
+    }
+    // back from Apple's or Google's sign-in page on the website (#625): finish with the single-use code
+    const auth = q.get('auth');
+    if (auth) {
+      q.delete('auth');
+      history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
+      acctReady.then(() => acct.finishHandoff(auth)).then((r) => { if (r.ok && acct.account()?.linkOffer) openSheet('pass'); return afterProvider(r, r.ways ? 'add' : 'in'); }).catch(() => toast('Check your connection and try again.'));
     }
   }
   // the child code from a parent's QR code, scanned with the phone's camera (#534)
@@ -1638,7 +1656,7 @@ function askLiftWaits() {
 // ---------- age (terms section 1, privacy policy "Children"): accounts, groups and anything sent to us need 13 or over.
 // Asked once, neutrally (a year of birth, not "are you over 13?"), the first time one of them is used. Only the outcome is
 // kept on the phone, never the year; an answer under 13 is remembered so the question cannot simply be answered again.
-const AGE_GATED = new Set(['create-group', 'join-group', 'start-join-go', 'signin-start', 'report-send', 'report-reply', 'fb-send']);
+const AGE_GATED = new Set(['create-group', 'join-group', 'start-join-go', 'signin-start', 'signin-provider', 'link-start', 'report-send', 'report-reply', 'fb-send']);
 const AGE_MIN = 13;
 /** Where the law makes the App Store or Google Play share the person's age range (Texas SB 2420; ios-beta/native.js
  *  sets window.SkiWithMeAge), the store's answer decides ahead of the year-of-birth question. A store's "under 13"
@@ -2516,15 +2534,15 @@ function closeSheet() {
 /** Sign-in button at the top right of the start panel: "Sign in", or the account's initial (teal ring with a pass). */
 function renderAcctChip() {
   const el = $('#acct-chip'); if (!el) return;
-  const c = acct.config(), me = acct.account();
-  el.classList.toggle('hidden', !c.signIn && !me?.signedIn);
+  const me = acct.account();
+  el.classList.toggle('hidden', !acct.signInOpen() && !me?.signedIn);
   if (me?.signedIn) {
     const paid = acct.passActive(me) && !acct.simulatingFree();
     el.className = `acct-chip me${paid ? ' paid' : ''}`;
     el.setAttribute('aria-label', paid ? t('Your account and SkiWithMe Pass') : t('Your account'));
     el.innerHTML = `<b translate="no">${esc((me.email || '?')[0].toUpperCase())}</b>${paid ? `<i>${ICON.ticket}</i>` : ''}`;
   } else {
-    el.className = `acct-chip${!c.signIn ? ' hidden' : ''}`;
+    el.className = `acct-chip${!acct.signInOpen() ? ' hidden' : ''}`;
     el.removeAttribute('aria-label');
     el.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8.500" r="3.800"/><path d="M4.500 20c1.200-3.800 4-5.600 7.500-5.600s6.300 1.800 7.500 5.600"/></svg><span>${t('Sign in')}</span>`;
   }
@@ -2991,6 +3009,40 @@ function deviceList(devices) {
 
 const simNote = () => (acct.simulatingFree() ? `<div class="sim-note"><p class="sub">${esc(t('Free tier simulation is on, so this phone acts as if it had no pass. Your pass is not affected.'))}</p><button class="btn alt" data-act="simfree-off">${esc(t('Turn off'))}</button></div>` : '');
 
+// ---------- Sign in with Apple and Google (#625): one window, the same on the website and in both phone apps
+const APPLE_LOGO = '<svg viewBox="0 0 17 20" width="16" height="19" aria-hidden="true"><path fill="currentColor" d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM11.6 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>';
+const GOOGLE_LOGO = '<svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M17.6 9.2c0-.6-.1-1.2-.2-1.8H9v3.4h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.7-3.9 2.7-6.5z"/><path fill="#34A853" d="M9 18c2.4 0 4.5-.8 6-2.2l-2.9-2.2c-.8.5-1.8.9-3.1.9-2.4 0-4.4-1.6-5.1-3.7H.9v2.3A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.9 10.8a5.4 5.4 0 0 1 0-3.6V4.9H.9a9 9 0 0 0 0 8.2l3-2.3z"/><path fill="#EA4335" d="M9 3.6c1.3 0 2.5.5 3.5 1.4l2.6-2.6A9 9 0 0 0 .9 4.9l3 2.3C4.6 5.1 6.6 3.6 9 3.6z"/></svg>';
+const WAY_NAME = { email: 'Email', apple: 'Apple', google: 'Google' };
+/** Apple first and the same size as Google (App Review 4.8), then "Use email instead". */
+function providerButtons(mode = 'in') {
+  const w = acct.providerWays();
+  return (w.apple ? `<button class="btn sso apple" data-act="signin-provider" data-p="apple" data-mode="${mode}">${APPLE_LOGO}<span>${esc(t('Continue with Apple'))}</span></button>` : '')
+    + (w.google ? `<button class="btn sso google" data-act="signin-provider" data-p="google" data-mode="${mode}">${GOOGLE_LOGO}<span>${esc(t('Continue with Google'))}</span></button>` : '');
+}
+/** The account's ways to sign in: remove any but the last, add the ones it does not have. */
+function waysCard(me) {
+  const ways = me.ways || [], w = acct.providerWays(), have = new Set(ways.map((x) => x.way));
+  const rows = ways.map((x) => `<div class="rowf way"><div class="grow">${x.way === 'email' ? `<b>${esc(t('Email'))}</b>` : `<b translate="no">${esc(WAY_NAME[x.way] || x.way)}</b>`}${x.email ? `<div class="sub" translate="no">${esc(x.email)}</div>` : ''}</div>${ways.length > 1 ? `<button class="btn sm alt" data-act="way-remove" data-way="${esc(x.way)}">${esc(t('Remove'))}</button>` : ''}</div>`).join('');
+  const add = [
+    w.apple && !have.has('apple') ? `<button class="btn sso apple" data-act="signin-provider" data-p="apple" data-mode="add">${APPLE_LOGO}<span>${esc(t('Add Apple'))}</span></button>` : '',
+    w.google && !have.has('google') ? `<button class="btn sso google" data-act="signin-provider" data-p="google" data-mode="add">${GOOGLE_LOGO}<span>${esc(t('Add Google'))}</span></button>` : '',
+    acct.config().signIn && !have.has('email') ? `<button class="btn alt" data-act="way-email">${esc(t('Add email'))}</button>` : '',
+  ].join('');
+  if (!add && ways.length <= 1 && have.has('email') && !w.apple && !w.google) return '';
+  return `<label class="lbl">${esc(t('Ways to sign in'))}</label>${rows}${add}${ways.length <= 1 ? `<p class="note">${esc(t('Your only way to sign in cannot be removed. Add another first.'))}</p>` : ''}`;
+}
+/** Once, after signing in with Apple's "Hide My Email" address that matched no account. */
+function linkOfferCard() {
+  const L = S.linking || {};
+  const step = L.sent
+    ? `<p class="sub">${t('We sent a 6-digit code to {0}. It works for 15 minutes.', esc(L.email))}</p><input class="field code" id="f-linkcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" />
+      <button class="btn" data-act="link-finish">${esc(t('Link account'))}</button>`
+    : `<input class="field" id="f-linkemail" type="email" autocomplete="email" placeholder="you@example.com" value="${esc(L.email || '')}" /><button class="btn" data-act="link-start">${esc(t('Email me a code'))}</button>`;
+  return `<div class="card" id="link-card"><h4>${esc(t('Link an existing account'))}</h4><p class="sub">${esc(t('You signed in with Apple’s Hide My Email address, so this is a new account. If you already have a SkiWithMe account with another email, link it once: we send a code to that email, and its pass and settings open here.'))}</p>
+    ${step}<button class="learn" data-act="link-dismiss">${esc(t('Not now'))}</button></div>`;
+}
+const SIGNIN_BACK = { cancelled: 'Sign-in cancelled.', failed: 'That sign-in could not be checked. Try again.', expired: 'That sign-in has expired. Try again.', unavailable: 'Sign in with Apple or Google is not set up yet.', busy: 'Too many sign-ins from this network. Try again in an hour.' };
+
 function sheetPass(why) {
   const c = acct.config(), me = acct.account(), P = c.plans || {};
   const reason = { directions: 'Directions are part of the SkiWithMe Pass.', friend: UPSELL.friend[1], group: 'Creating a group is part of the SkiWithMe Pass. Joining a friend’s group stays free.', history: t('Your saved ski days, stats and replays open with the SkiWithMe Pass, including days recorded before you buy it.'), forecast: t('The full ski forecast is part of the SkiWithMe Pass. Today and tomorrow at one mountain stay free.'), offline: t('Downloading mountains for offline use is part of the SkiWithMe Pass. The map you open stays on your phone that day, free.') }[why];
@@ -3001,23 +3053,29 @@ function sheetPass(why) {
     who = `<div class="card"><h4>Your account</h4><p class="sub" translate="no">${esc(me.email)}</p><p class="${me.pass?.active ? 'ok-text' : 'sub'}">${esc(passStatus(me))}</p>
       ${own ? `<label class="lbl">Your crew (up to 3 friends’ emails)</label>${[0, 1, 2].map((i) => `<input class="field" id="f-crew${i}" type="email" autocomplete="off" placeholder="friend@example.com" value="${esc(me.crew?.[i] || '')}" />`).join('')}<button class="btn alt" data-act="crew-save">Save crew</button><p class="note">Each friend signs in with that email to use the pass.</p>` : ''}
       ${deviceList(me.devices)}
+      ${waysCard(me)}
       <p class="note">Your rider look, name, language and other settings follow this account to your other devices. Saved ski days stay on each phone.</p>
       <button class="btn alt" data-act="signout">Sign out</button>
       <button class="btn alt" data-act="signout-all">Sign out of all devices</button>
       <button class="learn" data-act="acct-delete-ask">Delete my account</button>
       ${S.askDelete ? '<p class="note">This deletes your account, sign-ins, saved settings, crew list and pass on our server, and any pass ends. Cancel a renewing Season Pass first: from the link in your Paddle receipt, or for one bought in the iPhone app, in iPhone Settings → your name → Subscriptions. Paddle and Apple keep their payment records as the law requires. Ski days saved on this phone stay on this phone.</p>' + (acct.nativeStore()?.name === 'google' ? `<p class="note">${t('A Season Pass bought in the Android app is cancelled in Google Play → Payments & subscriptions → Subscriptions. Google keeps its payment records as the law requires.')}</p>` : '') + '<button class="btn danger" data-act="acct-delete">Delete my account</button>' : ''}</div>`;
-  } else if (!c.signIn) {
+  } else if (!acct.signInOpen()) {
     who = '<div class="card"><h4>Sign in</h4><p class="sub">Accounts open with the paid launch. Until then everything is free.</p></div>';
   } else if (S.signin?.sent) {
     who = `<div class="card"><h4>Check your email</h4><p class="sub">${t('We sent a 6-digit code to {0}. It works for 15 minutes.', esc(S.signin.email))}</p>
       <input class="field code" id="f-signcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" />
       <button class="btn" data-act="signin-code">Sign in</button><button class="learn" data-act="signin-again">Use a different email</button></div>`;
   } else {
-    const want = S.buyAfter && P[S.buyAfter];
-    who = `<div class="card${want ? ' buy-first' : ''}" id="signin-card"><h4>${want ? 'Create your account or sign in' : 'Sign in'}</h4><p class="sub">${want ? t('To buy the {0}, enter your email. We send a 6-digit code: no password. Then checkout opens.', esc(want.name)) : 'With your email: no password. Your pass then works on up to 2 devices.'}</p>
-      <input class="field" id="f-email" type="email" autocomplete="email" placeholder="you@example.com" value="${esc(S.signin?.email || '')}" />
-      <button class="btn" data-act="signin-start">Email me a code</button></div>`;
+    const want = S.buyAfter && P[S.buyAfter], ways = acct.providerWays(), sso = ways.apple || ways.google;
+    const emailForm = `<input class="field" id="f-email" type="email" autocomplete="email" placeholder="you@example.com" value="${esc(S.signin?.email || '')}" />
+      <button class="btn" data-act="signin-start">Email me a code</button>`;
+    const sub = sso ? (want ? t('To buy the {0}, sign in. No password. Then checkout opens.', esc(want.name)) : esc(t('No password. Your pass then works on up to 2 devices.')))
+      : (want ? t('To buy the {0}, enter your email. We send a 6-digit code: no password. Then checkout opens.', esc(want.name)) : 'With your email: no password. Your pass then works on up to 2 devices.');
+    const email = !c.signIn ? '' : !sso || S.signin?.useEmail ? emailForm : `<button class="learn" data-act="signin-email">${esc(t('Use email instead'))}</button>`;
+    who = `<div class="card${want ? ' buy-first' : ''}" id="signin-card"><h4>${want ? 'Create your account or sign in' : 'Sign in'}</h4><p class="sub">${sub}</p>
+      ${providerButtons()}${email}</div>`;
   }
+  if (me?.signedIn && me.linkOffer) who = linkOfferCard() + who;
   who = simNote() + who;
   // inside the iPhone app: Apple only, with Apple's own prices (in the buyer's currency) once the App Store answers
   const store = acct.nativeStore();
@@ -3954,7 +4012,46 @@ async function onClick(e) {
       if (r.ok) S.signin = { email, sent: true }; else { toast(r.error || 'Could not send the email.'); S.signin = { email }; }
       renderSheet(); break;
     }
-    case 'signin-again': S.signin = { email: S.signin?.email }; renderSheet(); break;
+    case 'signin-again': S.signin = { email: S.signin?.email, useEmail: true }; renderSheet(); break;
+    case 'signin-email': S.signin = { ...(S.signin || {}), useEmail: true }; renderSheet(); setTimeout(() => $('#f-email')?.focus(), 50); break;
+    case 'signin-provider': {
+      const mode = b.dataset.mode === 'add' ? 'add' : 'in';
+      // the website leaves for Apple's or Google's page: remember a pass to buy right after
+      try { if (S.buyAfter) sessionStorage.setItem('weski:buyAfter', S.buyAfter); } catch { /* private mode */ }
+      b.disabled = true;
+      const r = await acct.providerSignIn(b.dataset.p, mode).catch(() => ({ error: 'Check your connection and try again.' }));
+      b.disabled = false;
+      if (r.cancelled) break;
+      await afterProvider(r, mode);
+      break;
+    }
+    case 'way-remove': {
+      b.disabled = true;
+      const r = await acct.removeWay(b.dataset.way).catch(() => ({ error: 'Check your connection and try again.' }));
+      toast(r.ok ? t('Removed.') : r.error || 'Could not remove it.');
+      renderSheet(); break;
+    }
+    case 'way-email': {
+      const r = await acct.addEmailWay().catch(() => ({ error: 'Check your connection and try again.' }));
+      toast(r.ok ? t('Added.') : r.error || 'Could not add it.');
+      renderSheet(); break;
+    }
+    case 'link-start': {
+      const email = ($('#f-linkemail').value || '').trim();
+      b.disabled = true;
+      const r = await acct.startSignIn(email).catch(() => ({ error: 'Check your connection and try again.' }));
+      S.linking = r.ok ? { email, sent: true } : { email };
+      if (!r.ok) toast(r.error || 'Could not send the email.');
+      renderSheet(); break;
+    }
+    case 'link-finish': {
+      b.disabled = true;
+      const r = await acct.linkExisting(S.linking?.email, ($('#f-linkcode').value || '').trim()).catch(() => ({ error: 'Check your connection and try again.' }));
+      if (r.ok) { S.linking = null; toast(t('Linked. Your existing account is open.'), 5000); await afterPassChange(); renderAcctChip(); }
+      else { toast(r.error || 'That code did not work.'); b.disabled = false; }
+      renderSheet(); break;
+    }
+    case 'link-dismiss': S.linking = null; await acct.dismissLink().catch(() => {}); renderSheet(); break;
     case 'signin-code': {
       b.disabled = true;
       const r = await acct.finishSignIn(S.signin.email, ($('#f-signcode').value || '').trim()).catch(() => ({ error: 'Check your connection and try again.' }));

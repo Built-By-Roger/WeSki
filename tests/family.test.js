@@ -320,7 +320,8 @@ describe('the parent\'s consent', () => {
     expect(await storage.getAlarm()).toBe(r.consent.mailDue);
     expect(await s.familyOk(session)).toBe(true);
     const row = s.one('SELECT * FROM family_consents');
-    expect(Object.keys(row).sort()).toEqual(['account', 'at', 'link', 'mail_due', 'mailed', 'site', 'tries', 'v', 'withdrawn']);
+    expect(Object.keys(row).sort()).toEqual(['account', 'at', 'link', 'mail_due', 'mailed', 'method', 'site', 'tries', 'v', 'withdrawn']);
+    expect(row.method).toBe('email'); // the consent names how the parent signed in (#625)
     expect(await s.familyConsent(null, FAMILY_NOTICE_V)).toEqual({ error: 'signed_out' });
   });
 
