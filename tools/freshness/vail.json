@@ -1,0 +1,34 @@
+{
+ "id": "vail",
+ "name": "Vail",
+ "trail_map": {
+  "season": "2026-27",
+  "year": null,
+  "source": "Vail official trail maps winter 2026-27: Front Side, Back Bowls, Blue Sky Basin (vail.com, images from scene7.vailresorts.com), read by hand",
+  "url": null,
+  "skimap_area": "507",
+  "skimap_map": null,
+  "read_on": "2026-11-18"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Vail official trail maps winter 2026-27: Front Side, Back Bowls, Blue Sky Basin (vail.com, images from scene7.vailresorts.com), read by hand",
+  "fetched": "2026-11-18"
+ },
+ "osm": {
+  "built": "2026-12-15"
+ },
+ "terrain": {
+  "source": "USGS 3DEP 1 m LiDAR DEM (public domain)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": "2026-12-15",
+  "note": "docs/MOUNTAIN_CHECKLIST.md row"
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

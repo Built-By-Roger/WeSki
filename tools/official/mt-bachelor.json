@@ -1,117 +1,187 @@
 {
- "source": "Mt. Bachelor winter trail map with key (2025-26) from skimap.org (map id 45665), read from the picture; runs drawn with different ratings along their length are rated at the hardest section",
- "fetched": "2026-12-14",
+ "source": "Mt. Bachelor's own trail list (Lift & Trail Report, api.mtbachelor.com/api/v1/dor/agent-friendly/trails, 'Difficulty' column: easiest / more_difficult / most_difficult / extreme); runs the list splits into upper, middle and lower sections are rated at their hardest section (sections below)",
+ "fetched": "2026-12-20",
  "runs": {
-  "21 Road": 1,
-  "Alpenglow": 0,
-  "Atkeson's Zoom": 2,
-  "Aussie Alley": 1,
   "Avalanche": 1,
-  "Back Bowls": 3,
-  "Backside Bowls": 3,
-  "Bev's East": 1,
-  "Beverley Hills": 1,
-  "Bluebird": 1,
-  "Boomerang": 2,
-  "Brookie's Run": 2,
-  "Bushwacker": 2,
+  "Avalanche West": 0,
   "Canyon": 2,
-  "Carnival": 1,
   "Cary's Runway": 1,
-  "Chadalak": 1,
-  "Chicken Foot": 1,
-  "Cirque Bowl": 3,
-  "Cirrus": 1,
-  "Clark's Jay": 1,
   "Cliff's Run": 1,
   "Cliffhanger": 1,
-  "Cloudchaser Crossover": 1,
   "Coffee": 1,
   "Coffee West": 1,
-  "Convergence Zone": 1,
   "Corkscrew": 1,
-  "Cows Face": 2,
   "DSQ": 1,
-  "Day Break": 0,
-  "Devil's Backbone": 2,
-  "Devil's East": 2,
-  "Devil's West": 2,
-  "Downunder": 2,
-  "Downunder West": 2,
-  "Early Riser": 0,
-  "Early Riser (lower run label)": 0,
-  "East Bowls": 2,
-  "East Catchline": 2,
-  "East Healy": 1,
-  "Ed's GArden": 1,
   "Ed's Garden": 1,
-  "Fish Hawk Wing": 1,
-  "Flying Dutchman": 1,
-  "Green Flash": 0,
   "Grotto": 2,
-  "Healy Heights": 1,
-  "Hemlock": 1,
-  "High Pressure": 1,
   "Home Run": 0,
-  "Hourglass": 3,
-  "Huckleberry Picker": 1,
-  "I-5": 1,
   "Iceberg": 1,
-  "Jet Stream": 1,
-  "Kangaroo": 1,
   "Leeway": 1,
   "Little Canyon": 2,
-  "Low Pressure": 1,
-  "Marshmallow": 0,
-  "Melbourne": 1,
-  "Morning Glory": 0,
-  "Northwest Connection": 1,
-  "Northwest Crossover": 1,
   "Old Skyliner": 1,
   "Olympian": 1,
   "Olympian Shuttle": 1,
-  "Osprey Way": 2,
   "Outback Way": 1,
-  "Pine Cone": 1,
-  "Pinnacles": 3,
-  "Red Lift Line": 2,
+  "Red Liftline": 2,
   "Red Shuttle": 1,
-  "Rooster Tail": 1,
-  "Roostertail": 1,
-  "Serengeti Plains": 2,
   "Shorty": 2,
   "Skyliner Liftline": 1,
+  "Summit Crossover": 0,
+  "Sunshine": 0,
+  "Thunderbird": 1,
+  "Tippy Toe": 2,
+  "West Boundary": 1,
+  "West Village Getback": 0,
+  "Alpenglow": 0,
+  "Backside Bowls & Glades": 3,
+  "Bev's East": 1,
+  "Beverly Hills": 1,
+  "Bluebird": 1,
+  "Carnival": 1,
+  "Cirque Bowl": 3,
+  "Cirrus": 1,
+  "Clark's Jay": 1,
+  "Cloudchaser Access": 0,
+  "Cloudchaser Crossover": 1,
+  "Convergence Zone": 1,
+  "Cow's Face": 2,
+  "Day Break": 0,
+  "Dilly Dally Alley": 0,
+  "Early Riser": 0,
+  "East Bowls": 2,
+  "East Catchline": 2,
+  "East Healy": 1,
+  "Flying Dutchman": 1,
+  "Green Flash": 0,
+  "Healy Heights": 1,
+  "Hemlock": 1,
+  "High Pressure": 1,
+  "Hourglass": 3,
+  "I-5": 1,
+  "Jet Stream": 1,
+  "Low Pressure": 1,
+  "Marshmallow": 0,
+  "Morning Glory": 0,
+  "Pine Cone": 1,
+  "Pinnacles": 3,
+  "Roostertail": 1,
+  "Chicken Foot": 1,
+  "Serengeti Plains": 3,
+  "Sun Dog": 1,
+  "Sunrise Getback": 2,
+  "The Low East": 2,
+  "The Moraine": 2,
+  "Wanoga Way": 1,
+  "West Ridge": 2,
+  "White Bark": 1,
+  "21 Road": 1,
+  "Atkeson's Zoom": 2,
+  "Aussie Alley": 1,
+  "Boomerang": 2,
+  "Brookie's Run": 2,
+  "Bushwacker": 2,
+  "Chadalak": 1,
+  "Devil's Backbone": 2,
+  "Devil's East": 2,
+  "Devil's West": 2,
+  "Downunder": 1,
+  "Downunder West": 2,
+  "Fish Hawk Wing": 1,
+  "Huckleberry Picker": 1,
+  "Kangaroo": 1,
+  "Melbourne": 1,
+  "Northwest Connection": 1,
+  "Northwest Crossover": 1,
+  "Osprey Way": 2,
   "Snapshot Alley": 2,
   "Snapshot Bowl": 2,
   "Sparks Lake Bowl": 2,
   "Sparks Lake Run": 2,
-  "Summit Crossover": 0,
-  "Sun Dog": 1,
-  "Sundog": 1,
-  "Sunrise Getback": 2,
-  "Sunrise Getback (Lower)": 0,
-  "Sunrise Getback (Middle)": 1,
-  "Sunrise Getback (Upper)": 2,
-  "Sunshine": 0,
-  "The Low East": 2,
-  "Thunderbird": 1,
-  "Tippy Toe": 2,
-  "Wanoga Way": 1,
-  "West Boundary": 1,
-  "West Bowls": 3,
+  "West Bowls & Glades": 3,
   "West Catchline": 2,
-  "West Ridge": 2,
-  "West Village Getback": 0,
-  "White Bark": 1
+  "Enchanted Forest": 0
  },
  "blue_black": [],
- "not_runs": {
-  "Dilly Dally Alley": "Adventure Zone (orange/yellow zone)",
-  "Enchanted Forest": "Adventure Zone",
-  "Seaside": "Woodward terrain park zone",
-  "The Moraine": "unrated area label, no symbol",
-  "East/West Divide": "area label",
-  "Cloudchaser": "lift"
+ "sections": {
+  "Avalanche": {
+   "Avalanche (Lower)": 0,
+   "Avalanche (Upper)": 1
+  },
+  "Canyon": {
+   "Canyon (lower)": 2,
+   "Canyon (upper)": 1
+  },
+  "Cliffhanger": {
+   "Cliffhanger (lower)": 1,
+   "Cliffhanger (middle)": 1,
+   "Cliffhanger (upper)": 1
+  },
+  "Ed's Garden": {
+   "Ed's Garden (upper)": 1,
+   "Ed's Garden (lower)": 1
+  },
+  "Iceberg": {
+   "Iceberg (lower)": 1,
+   "Iceberg (upper)": 1
+  },
+  "Leeway": {
+   "Leeway (lower)": 0,
+   "Leeway (upper)": 1
+  },
+  "Carnival": {
+   "Carnival (lower)": 0,
+   "Carnival (upper)": 1
+  },
+  "Flying Dutchman": {
+   "Flying Dutchman (lower)": 1,
+   "Flying Dutchman (upper)": 1
+  },
+  "I-5": {
+   "I-5 (lower)": 0,
+   "I-5 (upper)": 1
+  },
+  "Jet Stream": {
+   "Jet Stream (lower)": 1,
+   "Jet Stream (upper)": 1
+  },
+  "Sunrise Getback": {
+   "Sunrise Getback (lower)": 0,
+   "Sunrise Getback (middle)": 1,
+   "Sunrise Getback (upper)": 2
+  },
+  "Wanoga Way": {
+   "Wanoga Way (lower)": 1,
+   "Wanoga Way (upper)": 1
+  },
+  "Atkeson's Zoom": {
+   "Atkeson's Zoom (lower)": 1,
+   "Atkeson's Zoom (upper)": 2
+  },
+  "Boomerang": {
+   "Boomerang (lower)": 1,
+   "Boomerang (upper)": 2
+  },
+  "Brookie's Run": {
+   "Brookie's Run (lower)": 1,
+   "Brookie's Run (upper)": 2
+  },
+  "Downunder West": {
+   "Downunder West (lower)": 1,
+   "Downunder West (upper)": 2
+  },
+  "Kangaroo": {
+   "Kangaroo (lower)": 1,
+   "Kangaroo (upper)": 1
+  },
+  "Osprey Way": {
+   "Osprey Way (lower)": 1,
+   "Osprey Way (middle)": 2,
+   "Osprey Way (upper)": 2
+  },
+  "Sparks Lake Run": {
+   "Sparks Lake Run (lower)": 1,
+   "Sparks Lake Run (upper)": 2
+  }
  },
  "lifts": [
   "A (Lava Tube Carpet)",
@@ -129,11 +199,123 @@
   "Summit",
   "Sunrise"
  ],
- "same_as": {
-  "Backside Bowls": "Back Bowls"
+ "not_runs": {
+  "Volcano Adventure Zone": "Adventure Zone (kids' terrain feature)",
+  "Rainbow Adventure Zone": "Adventure Zone (kids' terrain feature)",
+  "Seaside": "Woodward terrain park zone",
+  "East/West Divide": "area label",
+  "Cloudchaser": "lift"
  },
+ "same_as": {
+  "Backside Bowls & Glades": "Back Bowls",
+  "West Bowls & Glades": "West Bowls"
+ },
+ "note_same_as": "the list's bowl-and-glade areas are drawn by OpenStreetMap as Back Bowls and West Bowls",
  "left_untraced": {
-  "Bev's East": "on the 2025-26 trail map; not in OpenStreetMap and not traced",
-  "East Healy": "on the 2025-26 trail map; not in OpenStreetMap and not traced"
- }
+  "Bev's East": "on the list and the 2025-26 trail map; not in OpenStreetMap and not traced",
+  "East Healy": "on the list and the 2025-26 trail map; not in OpenStreetMap and not traced",
+  "Avalanche West": "on the list; not in OpenStreetMap and not traced",
+  "Cloudchaser Access": "on the list; not in OpenStreetMap and not traced"
+ },
+ "hide": {
+  "Wallaby": {
+   "reason": "not on the resort's trail list and not labelled on the 2025-26 trail map (checked 2026-12-20)",
+   "sources": [
+    "Mt. Bachelor trail list (Lift & Trail Report), 2026-12-20",
+    "Mt. Bachelor 2025-26 winter trail map (skimap.org 45665, PDF made 2025-11-13)"
+   ],
+   "kind": "not_on_list"
+  },
+  "Old Outback": {
+   "reason": "not on the resort's trail list and not labelled on the 2025-26 trail map (checked 2026-12-20)",
+   "sources": [
+    "Mt. Bachelor trail list (Lift & Trail Report), 2026-12-20",
+    "Mt. Bachelor 2025-26 winter trail map (skimap.org 45665, PDF made 2025-11-13)"
+   ],
+   "kind": "not_on_list"
+  },
+  "Turkey Bowl": {
+   "reason": "not on the resort's trail list and not labelled on the 2025-26 trail map (checked 2026-12-20)",
+   "sources": [
+    "Mt. Bachelor trail list (Lift & Trail Report), 2026-12-20",
+    "Mt. Bachelor 2025-26 winter trail map (skimap.org 45665, PDF made 2025-11-13)"
+   ],
+   "kind": "not_on_list"
+  },
+  "Pecker Woods": {
+   "reason": "not on the resort's trail list and not labelled on the 2025-26 trail map (checked 2026-12-20)",
+   "sources": [
+    "Mt. Bachelor trail list (Lift & Trail Report), 2026-12-20",
+    "Mt. Bachelor 2025-26 winter trail map (skimap.org 45665, PDF made 2025-11-13)"
+   ],
+   "kind": "not_on_list"
+  },
+  "Hidden Valley": {
+   "reason": "not on the resort's trail list and not labelled on the 2025-26 trail map (checked 2026-12-20)",
+   "sources": [
+    "Mt. Bachelor trail list (Lift & Trail Report), 2026-12-20",
+    "Mt. Bachelor 2025-26 winter trail map (skimap.org 45665, PDF made 2025-11-13)"
+   ],
+   "kind": "not_on_list"
+  },
+  "Modo": {
+   "reason": "not on the resort's trail list and not labelled on the 2025-26 trail map (checked 2026-12-20)",
+   "sources": [
+    "Mt. Bachelor trail list (Lift & Trail Report), 2026-12-20",
+    "Mt. Bachelor 2025-26 winter trail map (skimap.org 45665, PDF made 2025-11-13)"
+   ],
+   "kind": "not_on_list"
+  },
+  "Triple Nipple": {
+   "reason": "not on the resort's trail list and not labelled on the 2025-26 trail map (checked 2026-12-20)",
+   "sources": [
+    "Mt. Bachelor trail list (Lift & Trail Report), 2026-12-20",
+    "Mt. Bachelor 2025-26 winter trail map (skimap.org 45665, PDF made 2025-11-13)"
+   ],
+   "kind": "not_on_list"
+  },
+  "Milkey Way": {
+   "reason": "not on the resort's trail list and not labelled on the 2025-26 trail map (checked 2026-12-20)",
+   "sources": [
+    "Mt. Bachelor trail list (Lift & Trail Report), 2026-12-20",
+    "Mt. Bachelor 2025-26 winter trail map (skimap.org 45665, PDF made 2025-11-13)"
+   ],
+   "kind": "not_on_list"
+  },
+  "Decaf": {
+   "reason": "not on the resort's trail list and not labelled on the 2025-26 trail map (checked 2026-12-20)",
+   "sources": [
+    "Mt. Bachelor trail list (Lift & Trail Report), 2026-12-20",
+    "Mt. Bachelor 2025-26 winter trail map (skimap.org 45665, PDF made 2025-11-13)"
+   ],
+   "kind": "not_on_list"
+  }
+ },
+ "changes": [
+  {
+   "run": "Downunder",
+   "from": 2,
+   "to": 1,
+   "source": "Mt. Bachelor trail list: more_difficult (the 2025-26 map reading gave black)",
+   "date": "2026-12-20",
+   "method": "resort list"
+  },
+  {
+   "run": "Serengeti Plains",
+   "from": 2,
+   "to": 3,
+   "source": "Mt. Bachelor trail list: extreme",
+   "date": "2026-12-20",
+   "method": "resort list"
+  },
+  {
+   "run": "The Moraine",
+   "from": 1,
+   "to": 2,
+   "source": "Mt. Bachelor trail list: most_difficult (before: a guess, the 2025-26 map shows only the area label)",
+   "date": "2026-12-20",
+   "method": "resort list"
+  }
+ ],
+ "note": "2026-12-20 hand check: ratings now from the resort's own typed list, which replaces the earlier reading of the 2025-26 map picture. That reading agreed with the list on every run except Downunder and Serengeti Plains. Midway (not on the list, not labelled on the map) is kept: it is the unlabelled connector the map draws from the bottom of Shorty to the base."
 }

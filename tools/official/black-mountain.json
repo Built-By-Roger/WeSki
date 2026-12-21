@@ -1,8 +1,9 @@
 {
-  "source": "Black Mountain trail map (skimap.org 37805)",
+  "source": "Black Mountain trail map 2026 (skimap.org 37805), read by hand; 2025 map (skimap.org 31624) for Bat Cave's rating",
   "fetched": "2026-12-14",
   "runs": {
     "Backout": 3,
+    "Bat Cave": 1,
     "Beauty Loop": 0,
     "Big Dipper": 2,
     "Black Beauty": 0,
@@ -26,7 +27,7 @@
     "Galloping Goose": 1,
     "Goose Pitch": 1,
     "Jubilee": 0,
-    "Jumiper": 0,
+    "Juniper": 0,
     "Kinda Flat": 0,
     "Little Dipper": 1,
     "Lo Road": 1,
@@ -39,6 +40,7 @@
     "Maple Slalom": 1,
     "Moody's Run": 0,
     "Ninow": 0,
+    "Playgrounds": 1,
     "Raceway": 1,
     "Really Flat": 0,
     "Roller Coaster": 2,
@@ -51,6 +53,7 @@
     "Sun Valley": 1,
     "Sweet Dreams": 0,
     "T2": 2,
+    "The Goose": 3,
     "Upper Black Beauty": 1,
     "Upper Jackson Standard": 2,
     "Upper Maple Slalom": 2,
@@ -74,13 +77,37 @@
     "Summit Double Chair"
   ],
   "left_untraced": [
-    "Black Hole",
     "Dire Gamble",
-    "Eno's Tail",
-    "Farmer-A",
-    "Fluffy Cow",
-    "Kinda Flat",
-    "Really Flat",
     "Vaboom"
+  ],
+  "changes": [
+    {
+      "run": "Juniper",
+      "from": "Jumiper",
+      "to": "Juniper",
+      "source": "2026 trail map label JUNIPER (typing slip in this list)",
+      "date": "2026-12-20"
+    },
+    {
+      "run": "The Goose",
+      "from": null,
+      "to": 3,
+      "source": "2026 trail map: double diamond beside THE GOOSE (2025 map: Upper Galloping Goose, double diamond); OpenStreetMap had it intermediate",
+      "date": "2026-12-20"
+    },
+    {
+      "run": "Playgrounds",
+      "from": null,
+      "to": 1,
+      "source": "2026 and 2025 trail maps: blue square",
+      "date": "2026-12-20"
+    },
+    {
+      "run": "Bat Cave",
+      "from": null,
+      "to": 1,
+      "source": "2026 map shows the name without a symbol; 2025 map (skimap.org 31624): blue square",
+      "date": "2026-12-20"
+    }
   ]
 }

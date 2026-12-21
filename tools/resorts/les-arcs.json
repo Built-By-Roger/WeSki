@@ -16,7 +16,7 @@
  "two_way_lifts": [
   "Vanoise Express 1",
   "Vanoise Express 2",
-  "Lonzagne"
+  "Télévillage"
  ],
  "extra_lifts": [
   {
@@ -64,5 +64,11 @@
    "Dou de l'Homme"
   ]
  ],
- "shared_runs_note": "Dou de l'Homme was drawn 0-10 m beside Lanches for 90% of its length: the shared stretch is drawn once and carries both names; Dou de l'Homme's own end is kept (2026-11-23)."
+ "shared_runs_note": "Dou de l'Homme was drawn 0-10 m beside Lanches for 90% of its length: the shared stretch is drawn once and carries both names; Dou de l'Homme's own end is kept (2026-11-23).",
+ "way_names": {
+  "682634857": "Lys",
+  "1084248521": "Lys",
+  "1084248522": "Lys"
+ },
+ "way_names_note": "2026-12-20, from the Paradiski map 2026-27 and the resort's live list: OpenStreetMap's Pré at Villaroger is the lower part of the blue loop the map labels Lys"
 }

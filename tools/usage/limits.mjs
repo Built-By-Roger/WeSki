@@ -92,13 +92,17 @@ export const PLANS = {
     { id: 'resend_day', name: 'Sign-in emails in one day (Resend)', unit: 'emails', period: 'day', limit: 100,
       source: 'Resend pricing, free plan: 100 emails a day', selfCount: true,
       next: 'Move to Resend Pro: $20 a month, no daily limit. resend.com > Settings > Billing.',
-      hard: 'Over the limit, sign-in emails are refused until the next day.' },
+      hard: 'Over the limit, sign-in emails go through the backup sender (Brevo) until the next day.' },
+    { id: 'brevo_day', name: 'Backup emails in one day (Brevo)', unit: 'emails', period: 'day', limit: 300,
+      source: 'Brevo pricing, free plan: 300 emails a day', selfCount: true,
+      next: 'Emails go through Brevo only when Resend refuses. Move Resend to Pro ($20 a month, no daily limit) so Brevo is rarely needed, or Brevo Starter (about $9 a month, no daily limit). brevo.com > Plans.',
+      hard: 'Over both limits, sign-in emails are refused until the next day.' },
   ],
 };
 
 /** Things that need no alert, listed in every report so the owner knows they were considered. */
 export const NOT_LIMITED = [
-  ['Static files (the app itself)', 'Requests for the app\'s own files are served without running the Worker and are free and unlimited. Only /api/* and /data/* run the Worker and count as Worker requests.'],
+  ['Static files (the app itself)', 'Requests for the app\'s own files are served without running the Worker and are free and unlimited. Only /api/*, /data/* and /get/* run the Worker and count as Worker requests.'],
   ['Outside requests (weather, resort status)', 'Not billed. The free plan allows 50 outside requests per incoming request; the app makes one or two. The self-count shows how many are made a day.'],
   ['GitHub Actions minutes', 'The repository is public, so GitHub-hosted runners (Linux and macOS) cost nothing.'],
   ['Paddle', 'No plan limits: Paddle takes 5% + 50 cents per sale.'],

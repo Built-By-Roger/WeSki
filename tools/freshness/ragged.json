@@ -1,0 +1,34 @@
+{
+ "id": "ragged",
+ "name": "Ragged Mountain",
+ "trail_map": {
+  "season": null,
+  "year": 2023,
+  "source": "Ragged Mountain 2023 trail map by Senan Gorman (skimap.org map 29746), read by hand",
+  "url": null,
+  "skimap_area": "351",
+  "skimap_map": "29746",
+  "read_on": "2026-11-18"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Ragged Mountain 2023 trail map by Senan Gorman (skimap.org map 29746), read by hand",
+  "fetched": "2026-11-18"
+ },
+ "osm": {
+  "built": "2026-11-23"
+ },
+ "terrain": {
+  "source": "USGS 3DEP 1 m LiDAR DEM, NH Connecticut River North 2015 (public domain)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

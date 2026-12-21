@@ -1,0 +1,585 @@
+// Short vertical videos for TikTok, Instagram Reels and Stories (1080 x 1920, 30 fps, H.264 + AAC), made from the
+// real app so the owners can post every day without filming (docs/MARKETING_VIDEOS.md, issue #603):
+//
+//   weather   a 15 s flyover of one mountain with today's weather card (summit and base, wind, new snow, snow to come)
+//   guess     a 15 s flyover with no name anywhere: "Is it A or B?", the answer is on the story
+//   reveal    the matching 7 s story clip: "The answer: A"
+// Every video ends on the app's card (logo, "Free on the App Store and Google Play", "Link in bio"): 3 s, 2 s on a story.
+//
+//   node tools/maps_r2.mjs pull stowe killington                 (read only: maps are in R2; jay-peak is in git)
+//   npx vite --port 5311 --strictPort                            (the app; no group server needed)
+//   PW_CHROMIUM=/opt/pw-browsers/chromium node tools/marketing/social.mjs --weather stowe,killington --guess stowe:jay-peak
+//
+// Options: --out <folder> (default marketing-videos/, not in git), --guess <real>[:<other>] (other left out: a similar
+// mountain nearby is picked), --music <file> (default design/store/music.m4a; --no-music for silence), --stills (a few
+// pictures of each video instead of the video, to check a layout quickly).
+//
+// How it stays smooth and sharp: the page runs on a fake clock and every frame is drawn on purpose (camera set, clock
+// moved on 1/30 s, picture taken), so nothing depends on the machine's speed. The app's own speed-saving is switched off
+// for the recording: full quality step, full sharpness while the camera moves (the app softens moving pictures on
+// phones), and haze pushed back so the mountain is crisp. The weather is the app's own (/api/weather and /api/history of
+// the live site), fetched once when the video is made.
+/* global window, document */
+import { createRequire } from 'node:module';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { readFileSync, mkdirSync, writeFileSync, rmSync, existsSync } from 'node:fs';
+import path from 'node:path';
+import process from 'node:process';
+import { pathToFileURL } from 'node:url';
+import { describeCode } from '../../src/weather.js';
+
+const ORIGIN = process.env.SHOTS_ORIGIN || 'http://localhost:5311';
+const LIVE = process.env.SHOTS_LIVE || 'https://skiwithme.cjmcg10.workers.dev';   // the live app (on the cloud environment's allowed hosts)
+export const FPS = 30, W = 540, H = 960, SCALE = 2;                              // 1080 x 1920
+/** Seconds: the flyover, then the end card. A story reveal is shorter. */
+export const LENGTHS = { weather: [12, 3], guess: [12, 3], reveal: [5, 2] };
+const FADE = 22;          // frames before the flyover's end: its words fade out, then the end card comes in, whole from the flyover's end
+
+let _index, _byId, _termsV, _assets;
+function loadIndex() {
+  if (!_index) {
+    _index = JSON.parse(readFileSync('public/data/index.json', 'utf8'));
+    _byId = Object.fromEntries(_index.map((r) => [r.id, r]));
+  }
+  return { index: _index, byId: _byId };
+}
+function loadTermsV() {
+  if (!_termsV) _termsV = readFileSync('src/main.js', 'utf8').match(/TERMS_V = '([^']+)'/)[1];
+  return _termsV;
+}
+function loadAssets() {
+  if (!_assets) {
+    _assets = {
+      icon: 'data:image/png;base64,' + readFileSync('public/icons/icon-512.png').toString('base64'),
+      google: 'data:image/png;base64,' + readFileSync('design/store/badges/google-play.png').toString('base64'),
+      apple: readFileSync('design/store/badges/app-store-black.svg', 'utf8').replace(/<\?xml[^>]*>/, '').replace(/width="119.66407" height="40"/, 'class="apple"'),
+    };
+  }
+  return _assets;
+}
+
+// ---------- terrain & weather attribution (public/legal/credits.html)
+
+const countryOf = (r) => (r?.region || '').split(',').at(-1).trim();
+
+const TERRAIN_CREDIT = {
+  USA: 'terrain USGS 3DEP',
+  Switzerland: 'terrain swissALTI3D © swisstopo',
+  Italy: 'terrain TINITALY / INGV (CC BY 4.0)',
+  France: 'terrain IGN RGE ALTI (Licence Ouverte)',
+  Austria: 'terrain BEV / Austrian ALS (CC BY 4.0)',
+  Japan: 'terrain GSI Japan',
+  Canada: 'terrain NRCan HRDEM/MRDEM (OGL-Canada)',
+};
+
+/** Required map + terrain attribution for one resort, matching public/legal/credits.html. */
+export function terrainCredit(r) {
+  const c = TERRAIN_CREDIT[countryOf(r)] || 'terrain Copernicus GLO-30';
+  return `Map © OpenStreetMap contributors · ${c}`;
+}
+
+// ---------- the weather card's numbers
+
+function live(p) {
+  if (!/^https?:\/\//.test(LIVE)) throw new Error(`SHOTS_LIVE must be an http(s) URL: ${LIVE}`);
+  return JSON.parse(execFileSync('curl', ['-sf', '--max-time', '60', '-A', 'weski-build', '--', LIVE + p], { maxBuffer: 1 << 26 }).toString());
+}
+const weatherUrl = (r) => `/api/weather?lat=${r.lat}&lon=${r.lon}&blat=${r.baseLat ?? r.lat}&blon=${r.baseLon ?? r.lon}`
+  + `&top=${Math.round(r.top)}&base=${Math.round(r.base)}&tz=${encodeURIComponent(r.tz)}&id=${encodeURIComponent(r.id)}`;
+const num = (x) => typeof x === 'number' && Number.isFinite(x);
+const minus = (n) => String(n).replace('-', '−');
+const F = (c) => (num(c) ? minus(Math.round((c * 9) / 5 + 32)) : '—');
+const C = (c) => (num(c) ? minus(Math.round(c)) : '—');
+const mph = (ms) => (num(ms) ? String(Math.round(ms * 2.23694)) : '—');
+const kmh = (ms) => (num(ms) ? String(Math.round(ms * 3.6)) : '—');
+/** Snow in inches as a skier reads it (0, 0.4, 2.5, 14) and in centimetres. */
+const inch = (cm) => { if (!num(cm)) return '—'; const i = cm / 2.54; return i < 0.05 ? '0' : i < 3 ? i.toFixed(1).replace(/\.0$/, '') : String(Math.round(i)); };
+const cmOf = (cm) => (!num(cm) ? '—' : cm < 0.5 ? (cm >= 0.127 ? '<1' : '0') : String(Math.round(cm)));      // 0 exactly when the inches say 0
+/** Parse local ISO hour "YYYY-MM-DDTHH:MM" as UTC ms (safe for differences within the same resort timezone). */
+const localMs = (iso) => (typeof iso === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(iso) ? Date.parse(`${iso.slice(0, 16)}:00Z`) : NaN);
+
+/** Credits the weather's licences ask for (public/legal/credits.html), by the server's source names. */
+const FORECAST_CREDIT = { nws: 'US National Weather Service', met: 'MET Norway (CC BY 4.0)', meteoswiss: 'Source: MeteoSwiss (CC BY 4.0)', geosphere: 'Datenquelle: GeoSphere Austria (CC BY 4.0)' };
+const MEASURED_CREDIT = {
+  'nws-obs': 'NWS stations', snotel: 'USDA NRCS SNOTEL', ghcn: 'NOAA NCEI GHCN-Daily', swob: 'Data Source: Environment and Climate Change Canada',
+  amedas: 'Japan Meteorological Agency', tawes: 'Datenquelle: GeoSphere Austria (CC BY 4.0)', inca: 'Datenquelle: GeoSphere Austria (CC BY 4.0)',
+  snowgrid: 'Datenquelle: GeoSphere Austria (CC BY 4.0)', smn: 'Source: MeteoSwiss (CC BY 4.0)', imis: 'WSL Institute SLF (CC BY 4.0)',
+  meteofrance: 'Source : Météo-France', frost: 'MET Norway (CC BY 4.0)',
+};
+
+/** The card for one mountain: the day shown (today, or tomorrow once it is 3 pm there), its highs and lows. */
+export function weatherCard(r, wx, hist) {
+  const s = wx?.summit, b = wx?.base, now = s?.current?.time;                      // local time at the mountain, "YYYY-MM-DDTHH:00"
+  if (!s?.daily?.time?.length || !b?.daily || !s?.hourly?.time?.length || typeof now !== 'string') {
+    throw new Error(`incomplete weather data for ${r.id}`);
+  }
+  const day = Number(now.slice(11, 13)) >= 15 && s.daily.time.length > 1 ? 1 : 0;
+  const date = s.daily.time[day];
+  const parsedDate = new Date(`${date}T12:00:00Z`);
+  if (!date || Number.isNaN(parsedDate.getTime())) throw new Error(`invalid forecast date "${date}" for ${r.id}`);
+  const hi = Math.max(0, s.hourly.time.findIndex((t) => t.slice(0, 13) === now.slice(0, 13)));
+  const sumVals = (a, from, n) => {
+    let total = 0, seen = 0;
+    for (let i = Math.max(0, from); i < Math.min(a.length, from + n); i++) {
+      if (num(a[i])) { total += a[i]; seen++; }
+    }
+    return { total, seen };
+  };
+  // new snow: measured/stored history strictly within the 24 hours ending at `now` (sparse rows outside 24h are ignored)
+  let past = null, measured = [];
+  const nowMs = localMs(now), hh = hist?.summit?.hourly;
+  if (hh?.time?.length && Number.isFinite(nowMs)) {
+    const startMs = nowMs - 24 * 3600e3;
+    let total = 0, seen = 0, newest = -Infinity;
+    for (let i = 0; i < hh.time.length; i++) {
+      const t = localMs(hh.time[i]);
+      if (t > startMs && t <= nowMs && num(hh.snowfall?.[i])) {
+        total += hh.snowfall[i]; seen++;
+        if (t > newest) newest = t;
+      }
+    }
+    // require recent coverage (at least 12 hours within the window and data within 6 hours of now)
+    if (seen >= 12 && nowMs - newest <= 6 * 3600e3) {
+      past = total;
+      for (const k of hist.measuredSources || []) {
+        if (MEASURED_CREDIT[k]) measured.push(k);
+        else console.warn(`unknown measured source "${k}" for ${r.id}`);
+      }
+    }
+  }
+  // without recent 24h history, only fall back to forecast hours when at least 12 past hours are present
+  if (past == null && hi >= 12) {
+    const start = Math.max(0, hi - 24);
+    const fb = sumVals(s.hourly.snowfall || [], start, hi - start);
+    if (fb.seen >= 12) past = fb.total;
+  }
+  const nextRes = sumVals(s.hourly.snowfall || [], hi, 72);
+  const next = nextRes.seen > 0 ? nextRes.total : null;
+  const sources = [...new Set([FORECAST_CREDIT[wx.source] || 'National weather service', wx.fillSource && FORECAST_CREDIT[wx.fillSource], ...measured.map((k) => MEASURED_CREDIT[k])].filter(Boolean))];
+  const dayName = parsedDate.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', timeZone: 'UTC' });
+  const site = (w) => ({ hiF: F(w.daily.temperature_2m_max?.[day]), loF: F(w.daily.temperature_2m_min?.[day]), hiC: C(w.daily.temperature_2m_max?.[day]), loC: C(w.daily.temperature_2m_min?.[day]) });
+  const code = s.daily.weather_code?.[day];
+  return {
+    name: r.name, region: r.region.replace(/, USA$/, ''), date, dayName, today: day === 0,
+    sky: num(code) ? describeCode(code)[0] : 'Mountain weather',
+    summit: site(s), base: site(b), topFt: Math.round(r.top * 3.28084), baseFt: Math.round(r.base * 3.28084),
+    wind: { mph: mph(s.daily.wind_speed_10m_max?.[day]), kmh: kmh(s.daily.wind_speed_10m_max?.[day]), gust: mph(s.daily.wind_gusts_10m_max?.[day]) },
+    past: { in: inch(past), cm: cmOf(past) }, next: { in: inch(next), cm: cmOf(next) },
+    credit: `Weather: ${sources.join(' · ')}, adjusted to summit and base heights`,
+  };
+}
+
+// ---------- picking the other mountain for "guess the mountain"
+
+const km = (a, b) => { const R = 6371, d = Math.PI / 180, x = (b.lon - a.lon) * d * Math.cos(((a.lat + b.lat) / 2) * d), y = (b.lat - a.lat) * d; return R * Math.hypot(x, y); };
+/** A believable other answer: a mountain of the same size nearby, in the same country. */
+export function similar(a, list = loadIndex().index) {
+  const vert = (r) => r.top - r.base;
+  function score(r) { return km(a, r) / 120 + Math.abs(vert(r) - vert(a)) / 250 + Math.abs(Math.log(Math.max(1, r.trails) / Math.max(1, a.trails))); }
+  const sameCountry = list.filter((r) => r.id !== a.id && countryOf(r) === countryOf(a));
+  let ok = sameCountry.filter((r) => r.trails >= 20 && km(a, r) < 500);
+  if (!ok.length) ok = sameCountry.filter((r) => r.trails >= 10);
+  if (!ok.length) ok = sameCountry;
+  ok.sort((p, q) => score(p) - score(q));
+  return ok[0];
+}
+
+// ---------- recording
+
+const escH = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+const CSS = `
+  body > :not(#app):not(#mk), #app > :not(#map) { display: none !important; }
+  #map .map-overlay { display: none !important; }
+  #mk { position: fixed; inset: 0; z-index: 99999; pointer-events: none; font-family: "Nunito Sans Variable", system-ui, sans-serif; color: #fff; }
+  #mk * { box-sizing: border-box; }
+  #mk .shade-t { position: absolute; left: 0; right: 0; top: 0; height: 330px; background: linear-gradient(#020e1fe6 0%, #020e1fb0 45%, #020e1f00 100%); }
+  #mk .shade-b { position: absolute; left: 0; right: 0; bottom: 0; height: 520px; background: linear-gradient(#020e1f00 0%, #020e1f99 35%, #020e1fe0 75%, #020e1ff2 100%); }
+  #mk .head { position: absolute; left: 30px; right: 30px; top: 74px; text-align: center; }
+  #mk .kick { display: inline-flex; align-items: center; gap: 10px; font-weight: 900; font-size: 14px; letter-spacing: 3.2px; text-transform: uppercase; color: #8ff5e1; }
+  #mk .kick::before, #mk .kick::after { content: ''; width: 26px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #3ee6c400, #3ee6c4); }
+  #mk .kick::after { transform: scaleX(-1); }
+  #mk h1 { margin: 10px 0 0; font: 400 48px/1.02 "Bowlby One", sans-serif; letter-spacing: .2px; text-wrap: balance;
+    text-shadow: 0 1px 0 #3ee6c4, 0 2px 0 #2fcdae, 0 3px 0 #189a80, 0 6px 16px #000a; }
+  #mk .sub { margin-top: 10px; font-weight: 700; font-size: 17px; color: #d6e6f5; text-shadow: 0 2px 10px #000c; }
+  #mk .bot { position: absolute; left: 26px; right: 26px; bottom: 168px; }
+  #mk .card { padding: 14px 14px 12px; border-radius: 26px;
+    background: linear-gradient(160deg, #0d2e52e8, #061a33ee); border: 1px solid #ffffff22; box-shadow: 0 18px 50px #000a, inset 0 1px 0 #ffffff1a; }
+  #mk .row { display: grid; gap: 10px; }
+  #mk .row + .row { margin-top: 10px; }
+  #mk .r2 { grid-template-columns: 1fr 1fr; } #mk .r3 { grid-template-columns: 1fr 1fr 1fr; }
+  #mk .tile { border-radius: 18px; background: #ffffff0d; border: 1px solid #ffffff14; padding: 11px 12px 10px; }
+  #mk .tile .l { font-weight: 900; font-size: 11.5px; letter-spacing: 1.8px; text-transform: uppercase; color: #9fb8d2; white-space: nowrap; }
+  #mk .tile .v { margin-top: 3px; font-weight: 900; font-size: 44px; line-height: 1; letter-spacing: -1px; white-space: nowrap; color: #fff; }
+  #mk .tile .v small { font-size: 22px; letter-spacing: 0; margin-left: 1px; color: #cfe0f1; }
+  #mk .tile .v em { font-style: normal; font-size: 16px; font-weight: 800; letter-spacing: 0; margin-left: 9px; color: #9fb8d2; }
+  #mk .tile .s { margin-top: 5px; font-weight: 700; font-size: 13.5px; color: #c4d6ea; white-space: nowrap; }
+  #mk .r3 .tile .v { font-size: 33px; }
+  #mk .r3 .tile .v small { font-size: 16px; }
+  #mk .tile.snow .v { color: #7cf2dc; }
+  #mk .cred { margin-top: 9px; text-align: center; font-weight: 600; font-size: 10.5px; line-height: 1.35; color: #ffffffb8; text-shadow: 0 1px 4px #000; }
+  #mk .ask { font: 400 30px/1.1 "Bowlby One", sans-serif; text-shadow: 0 4px 14px #000b; }
+  #mk .opts { display: flex; gap: 12px; justify-content: center; margin-top: 16px; }
+  #mk .opt { flex: 1; max-width: 230px; display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 20px;
+    background: linear-gradient(160deg, #0d2e52f0, #061a33f2); border: 1.5px solid #ffffff2a; box-shadow: 0 14px 40px #0009; text-align: left; }
+  #mk .opt b { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font: 400 19px "Bowlby One", sans-serif; color: #04213b; background: #3ee6c4; }
+  #mk .opt span { font-weight: 900; font-size: 21px; line-height: 1.1; }
+  #mk .cta { margin-top: 20px; font-weight: 800; font-size: 18px; line-height: 1.35; color: #e8f2fb; text-shadow: 0 2px 10px #000; }
+  #mk .cta em { font-style: normal; color: #7cf2dc; }
+  #mk .story { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; padding: 8px 15px 8px 9px; border-radius: 999px; background: #ffffff16; border: 1px solid #ffffff26; font-weight: 800; font-size: 15px; }
+  #mk .story i { width: 24px; height: 24px; border-radius: 50%; background: conic-gradient(#ffd34e, #ff5f6d, #c13584, #ffd34e); position: relative; }
+  #mk .story i::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: #0b2440; }
+  #mk .ans h1 { font-size: 60px; }
+  #mk .endc { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0;
+    background: radial-gradient(ellipse at 50% 36%, #0e3a66d0 0%, #06223fe0 45%, #010c1bf2 85%); }
+  #mk .endc .in { display: flex; flex-direction: column; align-items: center; margin-top: -90px; }
+  #mk .endc img.logo { width: 196px; height: 196px; border-radius: 22%; box-shadow: 0 0 0 2px #ffffff1c, 0 20px 60px #000b, 0 0 90px #2ee6c544; }
+  #mk .endc h2 { margin: 28px 0 0; font: 400 58px/1 "Bowlby One", sans-serif; color: #f6fbff;
+    text-shadow: 0 1px 0 #3ee6c4, 0 2px 0 #2fcdae, 0 3px 0 #23b497, 0 4px 0 #189a80, 0 5px 0 #0f7f69, 0 9px 18px #000a; }
+  #mk .endc .slo { margin-top: 14px; font-weight: 800; font-size: 19px; color: #c8f6ee; letter-spacing: .3px; }
+  #mk .endc .free { margin-top: 40px; font-weight: 900; font-size: 15.5px; letter-spacing: 2.4px; text-transform: uppercase; color: #fff; }
+  #mk .endc .badges { display: flex; gap: 16px; align-items: center; margin-top: 16px; }
+  #mk .endc .badges svg.apple { height: 54px; width: auto; display: block; }
+  #mk .endc .gp { position: relative; overflow: hidden; height: 54px; width: ${(54 * 564) / 168}px; border-radius: 9px; }
+  #mk .endc .gp img { position: absolute; height: ${(54 * 250) / 168}px; left: ${(-54 * 41) / 168}px; top: ${(-54 * 41) / 168}px; }
+  #mk .endc .bio { display: inline-flex; align-items: center; gap: 10px; margin-top: 30px; padding: 13px 26px; border-radius: 999px;
+    background: #3ee6c4; color: #04213b; font-weight: 900; font-size: 21px; box-shadow: 0 10px 30px #3ee6c455; }
+  #mk .endc .bio svg { width: 18px; height: 18px; }
+  #mk .endc .fine { position: absolute; bottom: 30px; left: 30px; right: 30px; text-align: center; font-size: 10px; font-weight: 600; color: #ffffff80; }
+`;
+
+function endCard(small, extraCredit = '', assets = loadAssets()) {
+  const mapLine = small ? '' : `${extraCredit ? `${escH(extraCredit)}. ` : 'Map data © OpenStreetMap contributors. '}`;
+  return `<div class="endc" id="mk-end"><div class="in" id="mk-endin">
+  <img class="logo" src="${assets.icon}"><h2>SkiWithMe</h2><div class="slo">Your mountain. Your crew.</div>
+  <div class="free">Free on the App Store and Google Play</div>
+  <div class="badges">${assets.apple}<div class="gp"><img src="${assets.google}"></div></div>
+  <div class="bio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Link in bio</div>
+  </div><div class="fine">${mapLine}Apple and the Apple logo are trademarks of Apple Inc. Google Play is a trademark of Google LLC. SkiWithMe is not affiliated with the resorts shown.</div></div>`;
+}
+
+/** The overlay of each kind of video: its HTML, and which parts come in when (frame, from the video's start). */
+export function overlay(job, assets = loadAssets()) {
+  const fullCredit = terrainCredit(job.resort);
+  if (job.kind === 'weather') {
+    const w = job.card;
+    const temp = (label, ft, t) => `<div class="tile"><div class="l">${label} · ${ft.toLocaleString('en-US')} ft</div>
+      <div class="v">${escH(t.hiF)}<small>°F</small><em>${escH(t.hiC)}°C</em></div>
+      <div class="s">Low ${escH(t.loF)}°F (${escH(t.loC)}°C)</div></div>`;
+    return `<div class="shade-t" data-in="0"></div><div class="shade-b" data-in="16"></div>
+      <div class="head"><div class="kick" data-in="8">${w.today ? 'Today' : 'Tomorrow'} on the mountain</div><h1 data-in="14">${escH(w.name)}</h1>
+        <div class="sub" data-in="22">${escH(w.region)} · ${escH(w.dayName)} · ${escH(w.sky)}</div></div>
+      <div class="bot"><div class="card" data-in="30">
+        <div class="row r2">${temp('Summit', w.topFt, w.summit)}${temp('Base', w.baseFt, w.base)}</div>
+        <div class="row r3">
+          <div class="tile"><div class="l">Wind</div><div class="v">${escH(w.wind.mph)}<small>mph</small></div><div class="s">Gusts ${escH(w.wind.gust)} · ${escH(w.wind.kmh)} km/h</div></div>
+          <div class="tile snow"><div class="l">Last 24 h</div><div class="v">${escH(w.past.in)}<small>in</small></div><div class="s">New snow · ${escH(w.past.cm)} cm</div></div>
+          <div class="tile snow"><div class="l">Next 3 days</div><div class="v">${escH(w.next.in)}<small>in</small></div><div class="s">Snow · ${escH(w.next.cm)} cm</div></div>
+        </div></div>
+      <div class="cred" data-in="40">${escH(w.credit)} · ${escH(fullCredit)}</div></div>${endCard(false, '', assets)}`;
+  }
+  if (job.kind === 'guess') {
+    const [p, q] = job.options;
+    // when the two options are in different countries, omit the country-specific terrain credit on the guess frame so
+    // it does not give away the answer; put the full terrain credit on the end card and on the story reveal instead
+    const sameCountry = countryOf(p) === countryOf(q);
+    const guessCredit = sameCountry ? fullCredit : 'Map © OpenStreetMap contributors';
+    return `<div class="shade-t" data-in="0"></div><div class="shade-b" data-in="16"></div>
+      <div class="head"><div class="kick" data-in="8">Can you tell from the terrain?</div><h1 data-in="14">Guess the mountain</h1></div>
+      <div class="bot" style="text-align:center"><div class="ask" data-in="36">Is it…</div>
+        <div class="opts"><div class="opt" data-in="46"><b>A</b><span>${escH(p.name)}</span></div><div class="opt" data-in="56"><b>B</b><span>${escH(q.name)}</span></div></div>
+        <div class="cta" data-in="120">Comment your answer below.<br><em>The reveal is on our story.</em></div>
+        <div class="story" data-in="132"><i></i>Answer on our story today</div>
+        <div class="cred" data-in="40">${escH(guessCredit)}</div></div>${endCard(false, sameCountry ? '' : fullCredit, assets)}`;
+  }
+  const a = job.answer;
+  return `<div class="shade-t" data-in="0"></div><div class="shade-b" data-in="0"></div>
+    <div class="head ans"><div class="kick" data-in="4">The answer</div><h1 data-in="12">${escH(a.name)}</h1><div class="sub" data-in="20">${escH(a.region.replace(/, USA$/, ''))}</div></div>
+    <div class="bot" style="text-align:center"><div class="cta" data-in="30">Did you get it right?<br><em>Tell us in the comments.</em></div>
+    <div class="cred" data-in="30">${escH(fullCredit)}</div></div>${endCard(true, '', assets)}`;
+}
+
+const ease = (k) => (k <= 0 ? 0 : k >= 1 ? 1 : k * k * (3 - 2 * k));
+
+/** One video: open the mountain, hide the app's own screen, put the overlay on, and take every frame. */
+async function recordJob(browser, job, dir, stills) {
+  const r = job.resort;
+  const [flyS, endS] = LENGTHS[job.kind], fly = flyS * FPS, total = (flyS + endS) * FPS;
+  // the time on the page's clock: late morning at the mountain (windows light up in the evening)
+  const date = new Intl.DateTimeFormat('en-CA', { timeZone: r.tz }).format(new Date());
+  const offset = new Date(`${date}T12:00:00Z`).toLocaleString('en-US', { timeZone: r.tz, timeZoneName: 'longOffset' }).match(/GMT([+-]\d\d:\d\d)?/)[1] || '+00:00';
+  const context = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: SCALE, isMobile: true, hasTouch: true, timezoneId: r.tz, locale: 'en-US' });
+  try {
+    await context.addInitScript((v) => {
+      const put = (k, x) => localStorage.setItem('weski:' + k, JSON.stringify(x));
+      put('installSeen', true); put('ageGate', 'ok'); put('consent', { v, at: Date.now() }); put('trackNoteOff', true); put('contribAsked', false);
+      window.Capacitor = { isNativePlatform: () => true };
+    }, loadTermsV());
+    const page = await context.newPage();
+    page.on('pageerror', (e) => console.log('page error:', e.message));
+    await page.clock.install({ time: new Date(`${date}T11:00:00${offset}`) });
+    // the app asks the server for more than the map; only the weather is answered (with what the card shows), the rest
+    // refused: none of it shows on a hidden screen
+    await page.route('**/api/**', (rt) => {
+      const u = new URL(rt.request().url());
+      if (job.wx && u.pathname === '/api/weather') return rt.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(job.wx) });
+      return rt.abort();
+    });
+    await page.goto(`${ORIGIN}/?skip=${encodeURIComponent(r.id)}`);
+    await page.waitForFunction((wantId) => {
+      const modal = document.querySelector('#modal:not(.hidden)');
+      if (modal && /could not|failed|error/i.test(modal.textContent || '')) throw new Error(`app boot failed: ${modal.textContent.trim().slice(0, 120)}`);
+      return window.__map?.resort?.id === wantId && document.querySelector('[data-act="weather"]') && !document.body.classList.contains('flying');
+    }, r.id, { timeout: 240000 });
+    await page.waitForTimeout(4000);
+    await page.addStyleTag({ content: CSS });
+    await page.evaluate(([html]) => {
+      const d = document.createElement('div'); d.id = 'mk'; d.innerHTML = html; document.body.append(d);
+      window.__mkEls = {
+        ins: [...document.querySelectorAll('#mk [data-in]')].map((el) => [el, Number(el.dataset.in)]),
+        end: document.getElementById('mk-end'),
+        endIn: document.getElementById('mk-endin'),
+        canvas: document.querySelector('#map canvas'),
+      };
+    }, [overlay(job)]);
+    await page.evaluate(() => document.fonts.load('400 40px "Bowlby One"').then(() => document.fonts.ready));
+    // the camera's path, worked out in the page from the mountain's runs and lifts (see camSetup)
+    console.log(job.name, 'camera', JSON.stringify(await page.evaluate(camSetup, { kind: job.kind, seed: job.seed })));
+    const now = await page.evaluate(() => Date.now());
+    await page.clock.pauseAt(now + 1000);
+    rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
+    const pick = stills ? [0, 40, Math.round(fly / 2), fly - 1, total - 1] : null;
+    const started = Date.now();
+    for (let f = 0; f < total; f++) {
+      // over the flyover's last frames its words fade out, then the end card fades in; the camera keeps drifting behind it
+      const out = ease((f - (fly - FADE)) / 8), end = ease((f - (fly - 16)) / 10);
+      await page.evaluate(([k, f, out, end, endF]) => {
+        window.__mkCam(k);
+        const els = window.__mkEls;
+        for (const [el, start] of els.ins) {
+          const a = Math.max(0, Math.min(1, (f - start) / 12)), e = a * a * (3 - 2 * a);
+          el.style.opacity = String(e * (1 - out)); el.style.transform = `translateY(${(1 - e) * 16}px)`;
+        }
+        els.end.style.opacity = String(end);
+        const ei = ease(endF / 12);
+        els.endIn.style.opacity = String(ei); els.endIn.style.transform = `translateY(${(1 - ei) * 22}px) scale(${0.95 + 0.05 * ease(endF / 24)})`;
+        els.canvas.style.filter = end > 0 ? `blur(${(end * 14).toFixed(2)}px) saturate(${1 - 0.3 * end})` : '';
+        function ease(k) { return k <= 0 ? 0 : k >= 1 ? 1 : k * k * (3 - 2 * k); }
+      }, [f / (total - 1), f, out, end, f - (fly - 12)]);
+      await page.clock.runFor(1000 / FPS);
+      if (pick && !pick.includes(f)) continue;
+      await page.screenshot({ path: path.join(dir, `${String(f).padStart(4, '0')}.${stills ? 'png' : 'jpg'}`), type: stills ? 'png' : 'jpeg', ...(stills ? {} : { quality: 95 }) });
+    }
+    console.log(`${job.name}: ${total} frames in ${Math.round((Date.now() - started) / 1000)} s`);
+    return total;
+  } finally {
+    await context.close();
+  }
+}
+
+/**
+ * In the page: the mountain's runs and lifts give the camera its target (their middle), its distance (all of them
+ * in the picture between the title and the card) and its direction (the app's own opening view, which faces the
+ * runs); window.__mkCam(k) then puts the camera at k (0 to 1) along a slow arc past the mountain face.
+ */
+function camSetup({ kind, seed }) {
+  const m = window.__map, c = m.controls, cam = m.cam3;
+  // full quality for the recording: the best step, full sharpness while moving, no haze over the mountain, skip hidden 2D labels
+  m.autoQuality = false; m.setQuality(0);
+  m.movingSharpness = () => false;
+  m.drawOverlay = () => {};
+  m.renderer.setPixelRatio(m.sharpPr);
+  c.maxDistance = 60000; c.enableDamping = false;
+  const pts = [];
+  for (const t of m.resort.trails) if (!t.hide) for (let i = 0; i < t.pts.length; i += 2) pts.push([t.pts[i], t.pts[i + 1]]);
+  for (const l of m.resort.lifts) for (let i = 0; i < l.pts.length; i += 2) pts.push([l.pts[i], l.pts[i + 1]]);
+  const step = Math.max(1, Math.floor(pts.length / 2500));
+  const wp = pts.filter((_, i) => i % step === 0).map(([x, y]) => m.world(x, y, 0));
+  const q = (a, p) => { const s = [...a].sort((u, v) => u - v); return s[Math.floor((s.length - 1) * p)]; };
+  const xs = wp.map((v) => v.x), zs = wp.map((v) => v.z);
+  const keep = wp.filter((v) => v.x >= q(xs, 0.02) && v.x <= q(xs, 0.98) && v.z >= q(zs, 0.02) && v.z <= q(zs, 0.98));
+  // the target on the ground: the app pulls an orbit target that is above or below the ground towards it a little on
+  // every frame it draws, which made the picture jump whenever a video frame got one drawing more than the others
+  const T = cam.position.clone().set((q(xs, 0.03) + q(xs, 0.97)) / 2, 0, (q(zs, 0.03) + q(zs, 0.97)) / 2);
+  T.y = m.groundY(T.x, T.z);
+  const d0 = cam.position.clone().sub(c.target); d0.y = 0; d0.normalize();
+  const az0 = Math.atan2(d0.x, d0.z);
+  // the arc: weather and guess sweep 26° past the face; the reveal comes in from the other side
+  const swing = (26 * Math.PI) / 180, dir = seed % 2 ? 1 : -1;
+  const pitchOf = (k) => ((kind === 'reveal' ? 26 : 25) - 4 * k) * Math.PI / 180;
+  const azOf = (k) => az0 + dir * swing * (kind === 'reveal' ? 0.6 - k : k - 0.5);
+  const place = (az, pitch, dist) => {
+    c.target.copy(T);
+    cam.position.set(T.x + Math.sin(az) * Math.cos(pitch) * dist, T.y + Math.sin(pitch) * dist, T.z + Math.cos(az) * Math.cos(pitch) * dist);
+    cam.lookAt(T); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+  };
+  // where the runs fall on screen at a camera: the box of their projections (0 to 1)
+  const box = () => {
+    let x0 = 1, x1 = 0, y0 = 1, y1 = 0;
+    for (const v of keep) { const p = v.clone().project(cam); const x = (p.x + 1) / 2, y = (1 - p.y) / 2; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    return { x0, x1, y0, y1 };
+  };
+  // the band the mountain should fill: below the title, above the weather card or question
+  const band = kind === 'reveal' ? [0.27, 0.64] : kind === 'guess' ? [0.25, 0.53] : [0.235, 0.52], bw = 0.9;
+  // distance so the whole area fits the band at every point of the arc
+  let dist = 3000;
+  for (const k of [0, 0.5, 1]) {
+    for (let i = 0; i < 40; i++) {
+      place(azOf(k), pitchOf(k), dist);
+      const b = box();
+      if (b.x1 - b.x0 > bw || b.y1 - b.y0 > band[1] - band[0]) dist *= 1.04; else break;
+    }
+  }
+  // the mountain's middle in the band's middle: a view offset moves the picture without changing the view
+  place(azOf(0.5), pitchOf(0.5), dist);
+  const b = box(), shift = ((b.y0 + b.y1) / 2 - (band[0] + band[1]) / 2) * m.h, side = ((b.x0 + b.x1) / 2 - 0.5) * m.w;
+  cam.far = Math.max(cam.far, dist * 3.5);
+  cam.setViewOffset(m.w, m.h, side, shift, m.w, m.h); cam.updateProjectionMatrix();
+  const fog = m.scene.fog; fog.near = dist * 1.05; fog.far = dist * 3.2;
+  const glide = (k) => 0.35 * k + 0.65 * (k * k * (3 - 2 * k));     // steady speed with a soft start and stop
+  window.__mkCam = (k) => {
+    const g = glide(k);
+    place(azOf(g), pitchOf(g), dist * (1.04 - 0.1 * g));
+    c.update(); m.camGo = null; m.needsRender = true;
+    // counted as a touch: the app then draws every animation frame; untouched it draws only every 48 ms, which on the
+    // video's 33 ms frames leaves some frames showing the camera's previous place (a stutter every eighth frame)
+    m.lastInput = performance.now();
+  };
+  window.__mkCam(0);
+  return { dist, shift, T: T.toArray().map(Math.round), b, n: keep.length, az0 };
+}
+
+/** Parse ffmpeg loudnorm JSON from stderr into a clamped dB gain (0 on silent/-inf tracks). */
+export function parseLoudnormGain(stderr) {
+  const hit = /\{[^{}]*"input_i"[^{}]*\}/.exec(stderr || '');
+  if (!hit) throw new Error(`ffmpeg loudnorm output missing JSON: ${(stderr || '').slice(-300)}`);
+  const m = JSON.parse(hit[0]);
+  const i = Number(m.input_i), tp = Number(m.input_tp);
+  if (!Number.isFinite(i) || !Number.isFinite(tp)) return 0;
+  return Math.max(-24, Math.min(24, Math.min(-16 - i, -1.5 - tp)));
+}
+
+const gainCache = new Map();
+
+/** Frames to a finished video: H.264 high profile, a high bit rate (the apps compress again), the music faded out. */
+function encode(dir, frames, out, music) {
+  const len = (frames / FPS).toFixed(3);
+  if (music && !existsSync(music)) throw new Error(`music file not found: ${music}`);
+  const audio = music ? ['-i', music] : ['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo'];
+  let gain = 0;
+  if (music) {
+    const cacheKey = `${path.resolve(music)}:${len}`;
+    if (gainCache.has(cacheKey)) {
+      gain = gainCache.get(cacheKey);
+    } else {
+      const meas = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-t', len, '-i', music, '-af', 'loudnorm=I=-16:TP=-1.5:print_format=json', '-f', 'null', '-'], { encoding: 'utf8' });
+      if (meas.error) throw new Error(`ffmpeg loudnorm failed: ${meas.error.message}`);
+      if (meas.status !== 0) throw new Error(`ffmpeg loudnorm exited ${meas.status}: ${(meas.stderr || '').slice(-300)}`);
+      gain = parseLoudnormGain(meas.stderr);
+      gainCache.set(cacheKey, gain);
+    }
+  }
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(dir, '%04d.jpg'), ...audio,
+    '-filter_complex', `[1:a]apad,atrim=0:${len},afade=t=out:st=${(frames / FPS - 1).toFixed(3)}:d=1,volume=${gain.toFixed(2)}dB,aresample=48000[a]`,
+    '-map', '0:v', '-map', '[a]', '-c:v', 'libx264', '-profile:v', 'high', '-level', '4.2', '-pix_fmt', 'yuv420p', '-preset', 'slow', '-crf', '15',
+    '-maxrate', '24M', '-bufsize', '48M', '-r', String(FPS), '-c:a', 'aac', '-b:a', '192k', '-ac', '2', '-movflags', '+faststart', '-t', len, out], { stdio: 'inherit' });
+}
+
+// ---------- the command
+
+export function parseArgs(argv) {
+  const o = { weather: [], guess: [], out: 'marketing-videos', music: existsSync('design/store/music.m4a') ? 'design/store/music.m4a' : null, stills: false };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    const v = () => {
+      if (i + 1 >= argv.length || argv[i + 1].startsWith('--')) throw new Error(`missing value for ${a}`);
+      return argv[++i];
+    };
+    if (a === '--weather') o.weather.push(...v().split(',').filter(Boolean));
+    else if (a === '--guess') o.guess.push(...v().split(',').filter(Boolean));
+    else if (a === '--out') o.out = v();
+    else if (a === '--music') o.music = v();
+    else if (a === '--no-music') o.music = null;
+    else if (a === '--stills') o.stills = true;
+    else throw new Error(`unknown option ${a}`);
+  }
+  return o;
+}
+
+export function plan(o, { byId = loadIndex().byId, list = loadIndex().index, hasMap = (id) => existsSync(`public/data/${id}/resort.json`), rand = Math.random } = {}) {
+  const need = (id) => {
+    const r = byId[id];
+    if (!r) throw new Error(`no mountain "${id}" in public/data/index.json`);
+    if (!hasMap(id)) throw new Error(`map of ${id} not downloaded: node tools/maps_r2.mjs pull ${id}`);
+    return r;
+  };
+  const jobs = [], seen = new Set();
+  const push = (job) => {
+    if (seen.has(job.name)) throw new Error(`duplicate video job "${job.name}"`);
+    seen.add(job.name);
+    jobs.push(job);
+  };
+  for (const id of o.weather) push({ kind: 'weather', name: `weather-${id}`, resort: need(id), seed: jobs.length });
+  for (const g of o.guess) {
+    const parts = g.split(':');
+    if (parts.length > 2 || !parts[0] || (parts.length === 2 && !parts[1])) throw new Error(`invalid guess pair "${g}"`);
+    const [a, b] = parts, real = need(a), other = b ? byId[b] : similar(real, list);
+    if (!other) throw new Error(b ? `no mountain "${b}" in public/data/index.json` : `could not find a similar mountain for "${a}" — pass ${a}:<other>`);
+    if (other.id === real.id) throw new Error(`guess pair must use two different mountains: "${g}"`);
+    const options = rand() < 0.5 ? [real, other] : [other, real];
+    push({ kind: 'guess', name: `guess-${a}`, resort: real, options, seed: jobs.length });
+    push({ kind: 'reveal', name: `guess-${a}-story`, resort: real, answer: real, seed: jobs.length });
+  }
+  return jobs;
+}
+
+/** A caption to paste with each video, and the answer of a guess. */
+export function caption(job) {
+  if (job.kind === 'weather') {
+    const w = job.card;
+    const tag = w.name.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]/g, '').toLowerCase();
+    const tempTxt = w.summit.hiF === '—' ? '' : `${w.summit.hiF}°F at the summit, `;
+    const pastTxt = w.past.in === '—' ? 'fresh conditions' : `${w.past.in}" of new snow in the last 24 h`;
+    const nextTxt = w.next.in === '—' ? '' : ` and ${w.next.in}" on the way over the next 3 days`;
+    return `${w.name} ${w.today ? 'today' : 'tomorrow'}: ${tempTxt}${pastTxt}${nextTxt}. `
+      + `Plan your ski day with the free SkiWithMe app, link in bio.\n#skiing #snowboarding #skiforecast #${tag} #powderday\n\n${w.credit}`;
+  }
+  if (job.kind === 'guess') return `Guess the mountain: is it ${job.options[0].name} or ${job.options[1].name}? Comment your answer, the reveal is on our story. 🏔️\n#skiing #guessthemountain #skitok #snowboarding\n\nANSWER (for the story): ${job.resort.name}`;
+  return `Story: the answer is ${job.resort.name}. Add a link sticker to the app.`;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  const { chromium } = createRequire(import.meta.url)('playwright');
+  const o = parseArgs(process.argv.slice(2));
+  const jobs = plan(o);
+  if (!jobs.length) { console.log('usage: node tools/marketing/social.mjs --weather stowe,killington --guess stowe:jay-peak [--out folder] [--music file | --no-music] [--stills]'); process.exit(1); }
+  const out = path.resolve(o.out), raw = path.join(out, '.frames');
+  mkdirSync(out, { recursive: true });
+  for (const j of jobs) if (j.kind === 'weather') {
+    j.wx = live(weatherUrl(j.resort));
+    try { j.hist = live(`/api/history/${encodeURIComponent(j.resort.id)}`); } catch (e) { console.warn(`history fetch failed for ${j.resort.id}:`, e?.message || e); j.hist = null; }
+    j.card = weatherCard(j.resort, j.wx, j.hist);
+  }
+  const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const notes = [];
+  try {
+    for (const j of jobs) {
+      const dir = path.join(raw, j.name);
+      try {
+        const frames = await recordJob(browser, j, dir, o.stills);
+        if (o.stills) { console.log('stills:', dir); continue; }
+        const file = path.join(out, `${j.name}.mp4`);
+        encode(dir, frames, file, o.music);
+        notes.push(`== ${j.name}.mp4\n${caption(j)}\n`);
+        writeFileSync(path.join(out, 'captions.txt'), notes.join('\n'));
+        console.log('saved', file);
+      } finally {
+        if (!o.stills) rmSync(dir, { recursive: true, force: true });
+      }
+    }
+  } finally {
+    await browser.close();
+    if (notes.length) writeFileSync(path.join(out, 'captions.txt'), notes.join('\n'));
+    if (!o.stills) rmSync(raw, { recursive: true, force: true });
+  }
+}

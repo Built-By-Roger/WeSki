@@ -1,5 +1,12 @@
 # Ratings shard Nordic-2 (2026-12-15, issue #502)
 
+**Live check, 2026-12-19.** 15 of 41 maps in Nordic-2 have a published ratings source matching the
+resort file in `tools/official`. The other 26 remain unchecked. Earlier upload notes below are historical.
+
+- Ramundberget needs a new map build. The [resort map](https://www.ramundberget.se/sv/information/pistkarta)
+  shows Pucklarna in red throughout and Kejsaren in black. The live map splits each across two levels.
+  Keep the resort unchecked until the new ratings have been applied and tested.
+
 Method: `tools/bulk/ratings-shards.md` and `tools/bulk/ratings-R1.md`. The resorts' own websites cannot be reached from
 the cloud session (DNS fails, also for the web-fetch agent), so the maps come from skimap.org. Numbered maps are matched
 through the OpenStreetMap `ref` tags. A run whose number the map draws in two colours (upper and lower part) is put under

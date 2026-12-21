@@ -82,5 +82,9 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "rename": {
+  "Chemin des 1450m": "Chemin des Inversaires"
+ },
+ "rename_note": "OpenStreetMap's 'Chemin des 1450m' is the green chemin des inversaires the resort's bulletin and 2026-27 map name, from Longchamp down along the Clochettes chair to 1450 m (checked 2026-12-20)"
 }

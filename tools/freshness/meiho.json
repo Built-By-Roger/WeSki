@@ -1,0 +1,34 @@
+{
+ "id": "meiho",
+ "name": "Meiho",
+ "trail_map": {
+  "season": null,
+  "year": 2025,
+  "source": "Meiho 2025 trail map (skimap.org map 41102), course colours read by hand; Japanese scheme: green beginner, red intermediate, black advanced",
+  "url": null,
+  "skimap_area": "1703",
+  "skimap_map": "41102",
+  "read_on": "2026-12-15"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Meiho 2025 trail map (skimap.org map 41102), course colours read by hand; Japanese scheme: green beginner, red intermediate, black advanced",
+  "fetched": "2026-12-15"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "GSI Japan 5 m DEM (other 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "gsi"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

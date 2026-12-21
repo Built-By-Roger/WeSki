@@ -25,11 +25,16 @@
     "https://dataset.api.hub.geosphere.at": "Measured weather or second forecast models (worker/obs/, worker/sources/, issue #555): asked by the Worker only.",
     "https://public-api.meteofrance.fr": "Météo-France's PIAF radar nowcast for the radar card (worker/radar_mf.js), and measured weather or second forecast models (worker/obs/, worker/sources/, issue #555): asked by the Worker only.",
     "https://www.data.gouv.fr": "Measured weather or second forecast models (worker/obs/, worker/sources/, issue #555): asked by the Worker only.",
-    "https://wcc.sc.egov.usda.gov": "Measured weather or second forecast models (worker/obs/, worker/sources/, issue #555): asked by the Worker only."
+    "https://wcc.sc.egov.usda.gov": "Measured weather or second forecast models (worker/obs/, worker/sources/, issue #555): asked by the Worker only.",
+    "https://api.brevo.com": "backup sender for sign-in codes when Resend refuses (worker/mail.js)",
+    "https://appleid.apple.com": "Sign in with Apple: keys, token exchange and revoke (worker/signin.js); the browser is only sent there by our server's redirect, a top-level page change the policy does not cover"
   },
   "link": {
     "https://skiwithme.builtbyroger.app": "links in the daily email (worker/digest.js); the app itself is 'self'",
     "https://www.openstreetmap.org": "links to the map in the daily email (worker/digest.js, worker/mapgaps.js)",
-    "https://doi.org": "the data citation of the SNODAS snow analysis on the credits page (public/legal/credits.html, issue #562), a link someone taps"
+    "https://doi.org": "the data citation of the SNODAS snow analysis on the credits page (public/legal/credits.html, issue #562), a link someone taps",
+    "https://apps.apple.com": "the App Store page the marketing links and the about page send people to (worker/links.js, public/about.html)",
+    "https://play.google.com": "the Google Play page the marketing links and the about page send people to (worker/links.js, public/about.html)",
+    "https://accounts.google.com": "Google's sign-in page, reached by our server's redirect (worker/signin.js); no page loads it"
   }
 }

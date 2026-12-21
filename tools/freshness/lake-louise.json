@@ -1,0 +1,40 @@
+{
+ "id": "lake-louise",
+ "name": "Lake Louise",
+ "trail_map": {
+  "season": null,
+  "year": 2025,
+  "source": "Lake Louise 2025 Front Side and Backside trail maps (skimap.org 37301, 37302, the resort's own maps)",
+  "url": null,
+  "skimap_area": "22",
+  "skimap_map": "37301",
+  "read_on": "2026-12-14"
+ },
+ "feed": [
+  {
+   "kind": "mtnpowder",
+   "id": "74",
+   "read_on": null
+  }
+ ],
+ "ratings": {
+  "source": "Lake Louise 2025 Front Side and Backside trail maps (skimap.org 37301, 37302, the resort's own maps)",
+  "fetched": "2026-12-14"
+ },
+ "osm": {
+  "built": "2026-11-23"
+ },
+ "terrain": {
+  "source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (30 m 100%, 1 m lidar 0%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": null
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

@@ -49,6 +49,7 @@
   "Joseph's Run": 1,
   "Jump Turn": 2,
   "Lazy Man": 3,
+  "Little Tuckerman": 2,
   "Lizzie Bourne Glade": 2,
   "Lower In Between": 1,
   "Lower Perimeter": 1,
@@ -119,5 +120,20 @@
  "lifts_source": "Bretton Woods alpine trail map (skimap.org map 45737, the resort's PDF): base-area lift list L1 to L4 and the lift labels on the map; nine lifts, as the map's stats say",
  "lifts_explained": {
   "BEQ II": "the Bethlehem Express quad: on the map as Bethlehem Express High Speed Quad"
+ },
+ "added_note": "Little Tuckerman (2026-12-19, #487): on the 2025-26 map as a label with a pointer to a short black line off Alpine Gardens below the West Mountain summit; it was missing from this list. Black, read by eye and confirmed by a second independent read; OpenStreetMap also rates it black, so no rating changes.",
+ "hide": {
+  "Lower Chute": {
+   "reason": "a 102 m expert link from the top of Bode's Run across the Rosebrook Summit Express to Zealand, named only in OpenStreetMap (extended there 2026-12-09); the resort's 2025-26 trail map shows no run or link there, and on the aerial photo neither the old nor the new OpenStreetMap line follows a cut (hand check 2026-12-20, #487)",
+   "kind": "not_on_list",
+   "sources": [
+    {
+     "source": "Bretton Woods 2025-26 alpine trail map (skimap.org 45737): no run between Bode's Run and Zealand"
+    },
+    {
+     "source": "NAIP aerial photo (align_trails.py --review, 2026-12-20): photo-cut score 0.0 on the old line, 0.27 on the new, no cut strip along either"
+    }
+   ]
+  }
  }
 }

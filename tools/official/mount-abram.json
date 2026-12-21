@@ -1,26 +1,27 @@
 {
- "source": "Mt. Abram trail map 2025",
- "fetched": "2026-12-14",
+ "source": "Mt. Abram winter trail map on mtabram.com (image uploaded 2025-12, the newest; read 2026-12-20): trail labels with the key's symbols (green circle, blue square, black diamond, double black diamond); unlabelled lines take their line colour",
+ "fetched": "2026-12-20",
  "runs": {
   "Boris Badenov": 2,
   "Bullwinkle": 1,
+  "Bullwinkle's Horn": 1,
+  "Bullwinkle's Other Horn": 1,
   "Chicken Chute": 1,
-  "Dudley Do-Right": 1,
   "Dudley-Do-Right": 1,
-  "Egomainieh": 1,
+  "Egomaineah": 1,
   "Fearless Leader": 2,
   "Frostbite Falls": 1,
   "Hay Road": 0,
   "Mahoosuc Meadow": 0,
   "Maybelle's Tail": 1,
-  "Natasha's": 1,
+  "Natasha's Niche": 1,
   "Nell's Way": 1,
   "One Today": 0,
   "Pat's Pass": 1,
   "Peabody's Pass": 1,
-  "Polka Dot": 0,
+  "Polkadot": 0,
   "Presto": 1,
-  "Round a-Bout": 1,
+  "Round-a-Bout": 1,
   "Sherman's Pass": 1,
   "Skyline Drive": 0,
   "Snake": 1,
@@ -28,7 +29,124 @@
   "Sweeper": 1,
   "Taylor's Treat": 0,
   "Upper Rocky's Run": 2,
-  "Upper Wassomatta U": 2
+  "Lower Rocky's Run": 3,
+  "Wassomatta U": 2,
+  "Upper Fractured Fairy Tales": 2,
+  "Lower Fractured Fairy Tales": 2,
+  "The Cliff": 3,
+  "The Zone": 2,
+  "Zephyr": 2,
+  "Lower Zephyr": 2,
+  "Snidely Whiplash": 2,
+  "Rocky's Woods": 3,
+  "Snidely's Woods": 3,
+  "Rough Rider": 1,
+  "Easy Rider": 0,
+  "Wilk's Way": 0
  },
- "blue_black": []
+ "blue_black": [],
+ "lifts": [
+  "The Way Back Machine",
+  "T-Bar",
+  "Skyline Chairlift",
+  "Sawicki"
+ ],
+ "lifts_source": "Mt. Abram winter trail map on mtabram.com (image uploaded 2025-12, the newest; read 2026-12-20): the three lift lines labelled on the map and the Sawicki carpet in the Hawthorne Learning Area; mtabram.com says '4 Lifts'",
+ "confirm": {
+  "Lallypalooza": "Mt. Abram winter trail map on mtabram.com (image uploaded 2025-12, the newest; read 2026-12-20): labelled beside the Sweeper loop below the summit, with no symbol; OpenStreetMap's rating is kept (not made easier on an unclear reading)"
+ },
+ "hide": {
+  "T-Line": {
+   "reason": "OpenStreetMap's 923 m line along the T-bar; the map writes 'Not a ski trail' along that lift line that the resort's map does not show",
+   "sources": [
+    "Mt. Abram winter trail map on mtabram.com (image uploaded 2025-12, the newest; read 2026-12-20): not labelled or drawn",
+    "mtabram.com trail-map page (read 2026-12-20): 42 trails and 4 lifts, no list naming it"
+   ],
+   "kind": "not_on_list"
+  },
+  "Arr2 Dee2": {
+   "reason": "a 341 m line from below Frostbite Falls down to Taylor's Treat that the resort's map does not show",
+   "sources": [
+    "Mt. Abram winter trail map on mtabram.com (image uploaded 2025-12, the newest; read 2026-12-20): not labelled or drawn",
+    "mtabram.com trail-map page (read 2026-12-20): 42 trails and 4 lifts, no list naming it"
+   ],
+   "kind": "not_on_list"
+  },
+  "Cross Street": {
+   "reason": "a 172 m cut from Easy Rider across Maybelle's Tail to Dudley-Do-Right that the resort's map does not show",
+   "sources": [
+    "Mt. Abram winter trail map on mtabram.com (image uploaded 2025-12, the newest; read 2026-12-20): not labelled or drawn",
+    "mtabram.com trail-map page (read 2026-12-20): 42 trails and 4 lifts, no list naming it"
+   ],
+   "kind": "not_on_list"
+  },
+  "The RAT": {
+   "reason": "a 162 m piece from Chicken Chute to Dudley-Do-Right that the resort's map does not show",
+   "sources": [
+    "Mt. Abram winter trail map on mtabram.com (image uploaded 2025-12, the newest; read 2026-12-20): not labelled or drawn",
+    "mtabram.com trail-map page (read 2026-12-20): 42 trails and 4 lifts, no list naming it"
+   ],
+   "kind": "not_on_list"
+  },
+  "Hoppity Hooper": {
+   "reason": "a 207 m cut across both Mainside lift lines between Boris Badenov and Fearless Leader that the resort's map does not show",
+   "sources": [
+    "Mt. Abram winter trail map on mtabram.com (image uploaded 2025-12, the newest; read 2026-12-20): not labelled or drawn",
+    "mtabram.com trail-map page (read 2026-12-20): 42 trails and 4 lifts, no list naming it"
+   ],
+   "kind": "not_on_list"
+  },
+  "Mini T-Bar": {
+   "reason": "a 288 m surface lift in OpenStreetMap that the map does not draw; the resort lists four lifts (the two Mainside lifts, the Skyline Chairlift and the Westside carpet)",
+   "sources": [
+    "Mt. Abram winter trail map on mtabram.com (image uploaded 2025-12, the newest; read 2026-12-20): not labelled or drawn",
+    "mtabram.com trail-map page (read 2026-12-20): 42 trails and 4 lifts, no list naming it"
+   ],
+   "kind": "not_on_list"
+  }
+ },
+ "changes": [
+  {
+   "run": "The Zone",
+   "from": 3,
+   "to": 2,
+   "source": "Mt. Abram winter trail map on mtabram.com (image uploaded 2025-12, the newest; read 2026-12-20): labelled with one black diamond (Advanced); the map keeps the double diamond for Rocky's Woods and Snidely's Woods",
+   "date": "2026-12-20",
+   "method": "eye",
+   "first_read_by": "hand check session, zoomed crop",
+   "second_read": {
+    "to": 2,
+    "by": "second reader given only the map crop and the legend",
+    "date": "2026-12-20"
+   }
+  },
+  {
+   "run": "Lower Zephyr",
+   "from": 3,
+   "to": 2,
+   "source": "Mt. Abram winter trail map on mtabram.com (image uploaded 2025-12, the newest; read 2026-12-20): labelled with one black diamond (Advanced); the map keeps the double diamond for Rocky's Woods and Snidely's Woods",
+   "date": "2026-12-20",
+   "method": "eye",
+   "first_read_by": "hand check session, zoomed crop",
+   "second_read": {
+    "to": 2,
+    "by": "second reader given only the map crop and the legend",
+    "date": "2026-12-20"
+   }
+  },
+  {
+   "run": "Lower Wassomatta U",
+   "from": 1,
+   "to": 2,
+   "source": "Mt. Abram winter trail map on mtabram.com (image uploaded 2025-12, the newest; read 2026-12-20): one line, Wassomatta U, with one black diamond (Advanced) from Nell's Way to Sherman's Pass; OpenStreetMap's lower part, Lower Wassomatta U, was blue; now named Wassomatta U like the map",
+   "date": "2026-12-20",
+   "method": "eye",
+   "first_read_by": "hand check session, zoomed crop",
+   "second_read": {
+    "to": 2,
+    "by": "second reader given only the map crop and the legend",
+    "date": "2026-12-20"
+   }
+  }
+ ]
 }

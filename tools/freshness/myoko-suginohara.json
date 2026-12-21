@@ -1,0 +1,34 @@
+{
+ "id": "myoko-suginohara",
+ "name": "Myoko Suginohara",
+ "trail_map": {
+  "season": "2026-27",
+  "year": null,
+  "source": "Myoko Suginohara trail map 2026-27 (skimap.org map 49560), legend symbols read by hand (blue square = intermediate, stored red); Japanese scheme",
+  "url": null,
+  "skimap_area": "1513",
+  "skimap_map": "49560",
+  "read_on": "2026-12-15"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Myoko Suginohara trail map 2026-27 (skimap.org map 49560), legend symbols read by hand (blue square = intermediate, stored red); Japanese scheme",
+  "fetched": "2026-12-15"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "GSI Japan 5 m DEM (other 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "gsi"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

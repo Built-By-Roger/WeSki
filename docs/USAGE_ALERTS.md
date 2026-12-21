@@ -55,6 +55,7 @@ could not be opened from the build container, so **check them before spending mo
 | R2 Class A (writes, lists) | 1 million a month | billed $4.50 per million | same |
 | R2 Class B (reads) | 10 million a month | billed $0.36 per million | same |
 | Sign-in emails (Resend) | 3,000 a month, 100 a day | refused; Resend Pro $20/month gives 50,000 a month and no daily limit | resend.com/pricing |
+| Backup sign-in emails (Brevo, #625) | 300 a day | refused; only used when Resend refuses or cannot be reached, so both have to run out before a sign-in email is lost. Brevo's paid plans: brevo.com/pricing (not checked live) | brevo.com/pricing |
 
 R2 has no plan to upgrade: past the free amount it keeps working and bills the card on the Cloudflare account.
 
@@ -128,6 +129,8 @@ shut down loses up to a minute of counts; it is a guide next to Cloudflare's fig
 - `GET /api/admin/usage?days=35` with header `x-admin-key: <USAGE_SECRET>`: `{days: {date: {counter: n}}}`.
 - `POST /api/admin/usage/mail` with the same header and `{subject, text}`: sends the email (step 4).
 - Both answer 404 while `USAGE_SECRET` is not set, and 401 for a wrong key.
+- The counters `get:<source>` are taps on the marketing links (`docs/MARKETING_LINKS.md`); the report shows them as a
+  table "Marketing links: taps per source" (yesterday and the last 7 days).
 
 ## Failures: purchases, emails, Google Play (#316)
 
@@ -140,6 +143,7 @@ the first day with no failure. This needs step 3 above (`USAGE_SECRET`): without
 | `err:paddle` | a Paddle purchase message is refused (Paddle's address list unavailable, a bad signature, an unreadable body) or names a price missing from `PADDLE_PRICES` | `paddle failed` |
 | `paddle:refused-ip` (no alert) | a message from an address that is not Paddle's: anyone on the internet can send these, so they are only counted, shown in the daily table | `paddle failed` with `address not allowed` |
 | `err:resend` | Resend refuses or cannot be reached for a sign-in email, a new-device notice or a renewal reminder | `resend failed` (HTTP status, Resend's error name and message) |
+| `err:brevo` | the backup sender (Brevo) refuses or cannot be reached after Resend refused (#625); each email it sends is counted as `out:brevo` | `brevo failed` |
 | `err:google` | Google refuses to confirm a Play purchase, the daily retry cannot ask Google, or a purchase's three days pass unconfirmed | `google failed` |
 | `err:digest` | the daily map-report email job fails | `digest failed` |
 | `no:digest` | the daily map-report job finished on an earlier day but not yesterday, so its last run was over 36 hours before the check (`ok:digest` counts each finished run, sent or not) | Cron Triggers around 11:23 UTC |

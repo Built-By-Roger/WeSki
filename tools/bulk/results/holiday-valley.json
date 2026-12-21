@@ -1,8 +1,8 @@
 {
  "id": "holiday-valley",
  "reachable": [
-  69,
-  69
+  71,
+  71
  ],
  "auto_joins": 7,
  "rule_joins": [],
@@ -11,7 +11,7 @@
  "raised": 0,
  "official": [
   70,
-  97,
+  100,
   0
  ],
  "terrain_res": 1,
@@ -20,8 +20,8 @@
  },
  "notes": [],
  "failed": null,
- "built": "2026-11-23",
+ "built": "2026-12-19",
  "first_build_seconds": 160,
  "rebuild_seconds": 13,
- "seconds": 91
+ "seconds": 19
 }

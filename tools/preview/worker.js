@@ -11,12 +11,12 @@
 import { FILES } from './.build/manifest.js';
 import { radarResponse } from '../../worker/radar.js';
 import live, { GroupRoom as LiveGroupRoom, Accounts as LiveAccounts, ResortLog as LiveResortLog } from '../../worker/index.js';
-import { ownRoute, refuseSignIn, storeEnv, testEnv, testHeaders } from './testsite.js';
+import { accountsEnv, ownRoute, refuseSignIn, storeEnv, testEnv, testHeaders } from './testsite.js';
 import { sessionFromCookie } from '../../worker/accounts.js';
 import { weatherEnv, weatherRoute } from './testsite.js'; // #555
 
 export class GroupRoom extends LiveGroupRoom { constructor(ctx, env) { super(ctx, storeEnv(env)); } }
-export class Accounts extends LiveAccounts { constructor(ctx, env) { super(ctx, storeEnv(env)); } }
+export class Accounts extends LiveAccounts { constructor(ctx, env) { super(ctx, accountsEnv(env)); } }
 export class ResortLog extends LiveResortLog { constructor(ctx, env) { super(ctx, storeEnv(env)); } }
 
 const PREVIEW_TESTER = { signedIn: true, email: 'preview tester', pass: { active: true, comp: true }, trialUsed: true, purchases: [], terms: [], paywall: true };
@@ -53,6 +53,8 @@ async function answer(req, env, ctx) {
     return res;
   }
   if (weatherRoute(req.method, url.pathname)) return live.fetch(req, weatherEnv(env), ctx);
+  // marketing source links (docs/MARKETING_LINKS.md), counted in the test site's own store
+  if (url.pathname.startsWith('/get/')) return live.fetch(req, testEnv(env), ctx);
   if (url.pathname.startsWith('/api/')) {
     if (req.method === 'GET') {
       const r = await fetch(LIVE + url.pathname + url.search, { headers: { 'user-agent': 'skiwithme-preview' } });

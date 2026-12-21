@@ -84,5 +84,15 @@
  ],
  "isolated_notes": {
   "Fastatsch": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "drop_ways": {
+  "1363845816": "unnamed, unrated OpenStreetMap line (piste:type=downhill only, added 2025-03-01, a few points) from the foot of Totälpli over the ridge towards the Schwellisee and Innerarosa; the resort's 2026-27 panorama map draws no run there (checked 2026-12-20)",
+  "1363845817": "unnamed, unrated OpenStreetMap line (piste:type=downhill only, added 2025-03-01, a few points) from the foot of Totälpli over the ridge towards the Schwellisee and Innerarosa; the resort's 2026-27 panorama map draws no run there (checked 2026-12-20)",
+  "1363845818": "unnamed, unrated OpenStreetMap line (piste:type=downhill only, added 2025-03-01, a few points) from the foot of Totälpli over the ridge towards the Schwellisee and Innerarosa; the resort's 2026-27 panorama map draws no run there (checked 2026-12-20)",
+  "1363845819": "unnamed, unrated OpenStreetMap line (piste:type=downhill only, added 2025-03-01, a few points) from the foot of Totälpli over the ridge towards the Schwellisee and Innerarosa; the resort's 2026-27 panorama map draws no run there (checked 2026-12-20)",
+  "1363845820": "unnamed, unrated OpenStreetMap line (piste:type=downhill only, added 2025-03-01, a few points) from the foot of Totälpli over the ridge towards the Schwellisee and Innerarosa; the resort's 2026-27 panorama map draws no run there (checked 2026-12-20)"
+ },
+ "two_way_lifts": [
+  "Urdenbahn"
+ ]
 }

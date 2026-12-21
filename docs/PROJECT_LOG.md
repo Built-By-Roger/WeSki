@@ -4,6 +4,15 @@
 then. Some of it has been replaced since. For what holds now read `CLAUDE.md` and the document for the job.
 Newest first. Day-to-day changes are in the git history and the merged pull requests.
 
+## 2026-12-20: Sign in with Apple and Google, a backup email sender (#625)
+
+Owner decision: one sign-in card everywhere (Apple, then Google, then "Use email instead"); a confirmed email that
+matches opens the existing account; a Hide My Email address that matches nothing offers "Link an existing account" once.
+Built on the server, the website and both phone apps (iPhone: Apple's and Google's own sign-in; Android: Google's, and
+Apple's web sign-in). Cloudflare's own email sending needs Workers Paid for any recipient, so Brevo's free plan (300 a
+day) is the backup when Resend refuses. Sign-ins already lasted 180 days without use; now every visit renews the cookie.
+Terms (`TERMS_V` 2026-12-20) and privacy policy updated. Owner's steps: `docs/SIGN_IN_SETUP.md`. Not tried on a real phone.
+
 ## 2026-12-17: phone sensors on by default
 
 Owner decision (Connor): every phone sensor of #552 (compass, barometer and motion activity, battery saver, the "battery

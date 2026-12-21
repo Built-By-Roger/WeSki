@@ -1,0 +1,34 @@
+{
+ "id": "montana-snowbowl",
+ "name": "Montana Snowbowl",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": "Montana Snowbowl trail map (skimap.org 23395)",
+  "url": null,
+  "skimap_area": "368",
+  "skimap_map": "23395",
+  "read_on": "2026-12-14"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Montana Snowbowl trail map (skimap.org 23395)",
+  "fetched": "2026-12-14"
+ },
+ "osm": {
+  "built": "2026-12-14"
+ },
+ "terrain": {
+  "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

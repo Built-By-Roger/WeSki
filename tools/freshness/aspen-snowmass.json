@@ -1,0 +1,40 @@
+{
+ "id": "aspen-snowmass",
+ "name": "Aspen Snowmass",
+ "trail_map": {
+  "season": "2026-27",
+  "year": null,
+  "source": "Snowmass 2026-27 trail map (skimap.org/skimaps/view/49176), read by hand from 400 dpi tiles",
+  "url": null,
+  "skimap_area": "15705",
+  "skimap_map": "49176",
+  "read_on": "2026-11-23"
+ },
+ "feed": [
+  {
+   "kind": "mtnpowder",
+   "id": "51",
+   "read_on": null
+  }
+ ],
+ "ratings": {
+  "source": "Snowmass 2026-27 trail map (skimap.org/skimaps/view/49176), read by hand from 400 dpi tiles",
+  "fetched": "2026-11-23"
+ },
+ "osm": {
+  "built": "2026-12-15"
+ },
+ "terrain": {
+  "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
+ },
+ "aerial": {
+  "date": "2026-12-15",
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": "2026-12-15",
+  "note": "docs/MOUNTAIN_CHECKLIST.md row"
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

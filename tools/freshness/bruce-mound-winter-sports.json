@@ -1,0 +1,34 @@
+{
+ "id": "bruce-mound-winter-sports",
+ "name": "Bruce Mound Winter Sports Area",
+ "trail_map": {
+  "season": null,
+  "year": 2020,
+  "source": "Bruce Mound trail map 2020",
+  "url": null,
+  "skimap_area": "164",
+  "skimap_map": null,
+  "read_on": "2026-12-14"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Bruce Mound trail map 2020",
+  "fetched": "2026-12-14"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

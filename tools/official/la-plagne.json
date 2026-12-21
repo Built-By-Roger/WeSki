@@ -1,6 +1,6 @@
 {
- "source": "La Plagne piste map 2026 (la-plagne.com), line colours read by hand",
- "fetched": "2026-11-18",
+ "source": "La Plagne piste map 2026-2027 (la-plagne.com, PlanPistesLaPlagne2026_2.pdf, made 2026-10-19), line colours read by hand; run list and colours checked against the resort's openings feed (ouvertures.la-plagne.com)",
+ "fetched": "2026-12-20",
  "scheme": "colour",
  "runs": {
   "Aiglon / Bergerie": 0,
@@ -10,9 +10,11 @@
   "Bauches": 1,
   "Belle Plagne": 1,
   "Bellecôte": 3,
+  "Biquet": 0,
   "Blanchets": 1,
   "Bois Crozelin": 2,
   "Bosses": 3,
+  "Boulevard": 1,
   "Bouquetin": 1,
   "Bovet": 2,
   "Bozelet": 1,
@@ -25,6 +27,7 @@
   "Croes": 1,
   "Crozats": 3,
   "Crête-Côte": 3,
+  "Dos Rond": 1,
   "Dou du Praz": 1,
   "Dérochoir": 3,
   "Edmond Blanchoz": 1,
@@ -76,6 +79,7 @@
   "Levasset": 1,
   "Liaison Verdons": 1,
   "Lognan": 2,
+  "Loup Garou": 1,
   "Lovatière": 2,
   "Lutins": 1,
   "Maignonne": 2,
@@ -83,22 +87,28 @@
   "Marie Chantal": 1,
   "Mira": 1,
   "Mont Blanc": 1,
-  "Mont Saint-Sauveur": 1,
   "Mont de la Guerre": 2,
+  "Mont Saint-Sauveur": 1,
   "Montalbert": 1,
   "Montchavin": 2,
   "Morbleu": 3,
+  "Mouflon": 1,
+  "Mur des Adrets": 2,
   "Murs": 3,
   "Myrtilles": 1,
+  "Ourson": 0,
   "Palsembleu": 3,
   "Pavane": 1,
   "Pentue": 3,
   "Petite Rochette": 1,
   "Pierres Blanches": 1,
   "Plantes": 1,
+  "Praconduit": 0,
+  "Prajourdan": 0,
   "Pralioud": 1,
   "Pravendue": 1,
   "Puy du Fou": 1,
+  "Quillis": 1,
   "Ramy": 1,
   "Ravines": 1,
   "Replat": 1,
@@ -107,14 +117,20 @@
   "Roc du Diable": 1,
   "Rochette": 3,
   "Roclisse": 2,
+  "Rossa": 1,
   "Route des Bauches": 1,
+  "Salla": 1,
   "Samba": 2,
   "Soleil": 1,
+  "Tetras": 2,
   "Trieuse": 1,
+  "Trieuse Bas": 1,
   "Tunnel": 1,
   "Vega": 1,
   "Verdons": 1,
   "Écartée": 1,
+  "École Aime 2000": 0,
+  "École Montalbert": 0,
   "Émile Allais": 2,
   "Éterlou": 1
  },
@@ -191,5 +207,184 @@
  "lifts_explained": {
   "Indiens": "short beginner lift at the foot of Plagne Centre (two short lines beside Boulevard on the resort's map). OpenStreetMap has it only as a footway with conveying=yes (way 907401658, about 170 m, stations named Indiens), so the build does not take it as a lift. Small lift: it opens no terrain, so the map was not rebuilt for it",
   "Télécorde": "very short rope tow at the Col de Forcle on the Champagny side (on the resort's Champagny inset). Not in OpenStreetMap; small lift that opens no terrain of its own"
+ },
+ "changes": [
+  {
+   "run": "Biquet",
+   "from": null,
+   "to": 0,
+   "source": "La Plagne openings feed (ouvertures.la-plagne.com/datas_statics.json, the resort's own list of its 139 alpine runs with colours, read 2026-12-20); a short beginner run at the village front",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "Boulevard",
+   "from": null,
+   "to": 1,
+   "source": "La Plagne openings feed (ouvertures.la-plagne.com/datas_statics.json, the resort's own list of its 139 alpine runs with colours, read 2026-12-20); on the 2026-27 map",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "Dos Rond",
+   "from": null,
+   "to": 1,
+   "source": "La Plagne openings feed (ouvertures.la-plagne.com/datas_statics.json, the resort's own list of its 139 alpine runs with colours, read 2026-12-20); on the 2026-27 map",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "École Aime 2000",
+   "from": null,
+   "to": 0,
+   "source": "La Plagne openings feed (ouvertures.la-plagne.com/datas_statics.json, the resort's own list of its 139 alpine runs with colours, read 2026-12-20); a short beginner run at the village front",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "École Montalbert",
+   "from": null,
+   "to": 0,
+   "source": "La Plagne openings feed (ouvertures.la-plagne.com/datas_statics.json, the resort's own list of its 139 alpine runs with colours, read 2026-12-20); a short beginner run at the village front",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "Loup Garou",
+   "from": null,
+   "to": 1,
+   "source": "La Plagne openings feed (ouvertures.la-plagne.com/datas_statics.json, the resort's own list of its 139 alpine runs with colours, read 2026-12-20); on the 2026-27 map",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "Mur des Adrets",
+   "from": null,
+   "to": 2,
+   "source": "La Plagne openings feed (ouvertures.la-plagne.com/datas_statics.json, the resort's own list of its 139 alpine runs with colours, read 2026-12-20); on the 2026-27 map",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "Ourson",
+   "from": null,
+   "to": 0,
+   "source": "La Plagne openings feed (ouvertures.la-plagne.com/datas_statics.json, the resort's own list of its 139 alpine runs with colours, read 2026-12-20); a short beginner run at the village front",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "Praconduit",
+   "from": null,
+   "to": 0,
+   "source": "La Plagne openings feed (ouvertures.la-plagne.com/datas_statics.json, the resort's own list of its 139 alpine runs with colours, read 2026-12-20); a short beginner run at the village front",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "Prajourdan",
+   "from": null,
+   "to": 0,
+   "source": "La Plagne openings feed (ouvertures.la-plagne.com/datas_statics.json, the resort's own list of its 139 alpine runs with colours, read 2026-12-20); a short beginner run at the village front",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "Quillis",
+   "from": null,
+   "to": 1,
+   "source": "La Plagne openings feed (ouvertures.la-plagne.com/datas_statics.json, the resort's own list of its 139 alpine runs with colours, read 2026-12-20); on the 2026-27 map",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "Salla",
+   "from": null,
+   "to": 1,
+   "source": "La Plagne openings feed (ouvertures.la-plagne.com/datas_statics.json, the resort's own list of its 139 alpine runs with colours, read 2026-12-20); on the 2026-27 map",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "Trieuse Bas",
+   "from": null,
+   "to": 1,
+   "source": "La Plagne openings feed (ouvertures.la-plagne.com/datas_statics.json, the resort's own list of its 139 alpine runs with colours, read 2026-12-20); on the 2026-27 map",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "Rossa",
+   "from": null,
+   "to": 1,
+   "source": "La Plagne openings feed (ouvertures.la-plagne.com/datas_statics.json, the resort's own list of its 139 alpine runs with colours, read 2026-12-20); on the 2026-27 map",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "Tetras",
+   "from": null,
+   "to": 2,
+   "source": "La Plagne openings feed (ouvertures.la-plagne.com/datas_statics.json, the resort's own list of its 139 alpine runs with colours, read 2026-12-20); on the 2026-27 map",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "Mouflon",
+   "from": null,
+   "to": 1,
+   "source": "La Plagne openings feed (ouvertures.la-plagne.com/datas_statics.json, the resort's own list of its 139 alpine runs with colours, read 2026-12-20); on the 2026-27 map",
+   "date": "2026-12-20",
+   "method": "list"
+  },
+  {
+   "run": "Rossa",
+   "from": 2,
+   "to": 1,
+   "source": "La Plagne openings feed (ouvertures.la-plagne.com/datas_statics.json, the resort's own list of its 139 alpine runs with colours, read 2026-12-20): ROSSA blue, 2322 m; blue on the 2026-27 map down to the Champagny gondola top. OpenStreetMap had its lower 633 m (way 227635037, 'Rossa bas') red",
+   "date": "2026-12-20",
+   "method": "list"
+  }
+ ],
+ "hide": {
+  "Charmettes": {
+   "reason": "an off-piste freeride line in OpenStreetMap above Plagne Aime 2000; not a run on the resort's list or map",
+   "sources": [
+    "La Plagne piste map 2026-2027 (la-plagne.com, made 2026-10-19): no line drawn there",
+    "La Plagne openings feed (ouvertures.la-plagne.com/datas_statics.json, the resort's own list of its 139 alpine runs with colours, read 2026-12-20): not listed among the alpine runs, fun zones or race stadiums"
+   ],
+   "kind": "not_on_map"
+  },
+  "Tracé de l'ancien téléski des Leitchoums": {
+   "reason": "an off-piste freeride line in OpenStreetMap along a removed drag lift; not a run on the resort's list or map",
+   "sources": [
+    "La Plagne piste map 2026-2027 (la-plagne.com, made 2026-10-19): no line drawn there",
+    "La Plagne openings feed (ouvertures.la-plagne.com/datas_statics.json, the resort's own list of its 139 alpine runs with colours, read 2026-12-20): not listed among the alpine runs, fun zones or race stadiums"
+   ],
+   "kind": "not_on_map"
+  },
+  "Liaison tracé de l'ancien téléski des Leitchoums": {
+   "reason": "an off-piste freeride link in OpenStreetMap to the old Leitchoums drag-lift line; not a run on the resort's list or map",
+   "sources": [
+    "La Plagne piste map 2026-2027 (la-plagne.com, made 2026-10-19): no line drawn there",
+    "La Plagne openings feed (ouvertures.la-plagne.com/datas_statics.json, the resort's own list of its 139 alpine runs with colours, read 2026-12-20): not listed among the alpine runs, fun zones or race stadiums"
+   ],
+   "kind": "not_on_map"
+  },
+  "La Vallée de la Mort": {
+   "reason": "an off-piste freeride line in OpenStreetMap beside the Colorado chair; the resort's orange line there is its Colorado luge, not a ski run; not a run on the resort's list or map",
+   "sources": [
+    "La Plagne piste map 2026-2027 (la-plagne.com, made 2026-10-19): no line drawn there",
+    "La Plagne openings feed (ouvertures.la-plagne.com/datas_statics.json, the resort's own list of its 139 alpine runs with colours, read 2026-12-20): not listed among the alpine runs, fun zones or race stadiums"
+   ],
+   "kind": "not_on_map"
+  }
+ },
+ "notes_trace": {
+  "Bijolin, Plan Bois, Retour Lac Noir": "2026-12-20: the resort's feed lists these three short blue links (150 to 420 m, 1890 to 1820 m) at the top of the Plan Bois, Lac Noir and bottom of the Bijolin lifts; the 2026-27 map does not name them, and the unnamed OpenStreetMap pieces there are shown as connecting pieces",
+  "Sapins": "2026-12-20: blue on the resort's feed and map, between the Golf and Dromadaire chairs below Plagne Aime 2000, where OpenStreetMap has SuperSlalom (the Slalom Yuge fun zone) and Golf; which line is which cannot be told, so it is not drawn separately",
+  "Indiens, Belle Plagne Débutant": "2026-12-20: green beginner areas on the resort's feed (122 m and no length) at the village fronts; not in OpenStreetMap",
+  "Roc": "2026-12-20: red on the resort's feed (no length) and a short red line marked Roc below the Quillis chair on the Champagny inset; not in OpenStreetMap",
+  "Levasset, Trieuse, Montalbert, Mira, Edmond Blanchoz, Fornelet": "2026-12-20: the feed splits these into Haut and Bas parts with the same colour; the map keeps one name"
  }
 }
