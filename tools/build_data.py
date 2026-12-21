@@ -864,15 +864,20 @@ def main():
     links = kept
     if walked or dropped:
         print(f"uphill ski joins: {walked} made walks, {dropped} left out (they climbed)")
+    def run_is(w, ref):
+        """A config link names a run by its name, or an unnamed OpenStreetMap piece by its way id ("trail:#123")."""
+        T = trails[w["ref"]]
+        return T["name"] == ref or (ref.startswith("#") and T.get("osm") is not None and str(T["osm"]) == ref[1:])
+
     ends = {P["name"]: P for P in pois if P["kind"] in ("lift", "lifttop")}
     for a_name, b_name, *how in cfg.get("links", []):
         if how == ["hike"]:
             # hike-to terrain: walk from a lift end (or a run's top) to where a run starts, e.g. a bowl
             # reached on foot along a ridge. Directions show it as a walk, in both directions.
-            cb = [w for w in gw if w["k"] == "p" and trails[w["ref"]]["name"] == b_name[6:]]
+            cb = [w for w in gw if w["k"] == "p" and run_is(w, b_name[6:])]
             assert b_name.startswith("trail:") and cb, f"links: no trail named {b_name[6:]!r}"
             if a_name.startswith("trail:"):       # from the point of run A nearest to where B starts
-                ca = [w for w in gw if w["k"] == "p" and trails[w["ref"]]["name"] == a_name[6:]]
+                ca = [w for w in gw if w["k"] == "p" and run_is(w, a_name[6:])]
                 assert ca, f"links: no trail named {a_name[6:]!r}"
                 fa = lambda w, p: w["line"].distance(p)
             else:
@@ -888,10 +893,10 @@ def main():
             # to the nearest point of B ("trail:B") or to a lift base; skied if B is not above it, else walked
             an = a_name[6:-9]
             low = lambda w: min(w["line"].coords[0][:2], w["line"].coords[-1][:2], key=lambda q: elev(*q))  # ways run either way
-            ca = [w for w in gw if w["k"] == "p" and trails[w["ref"]]["name"] == an]
+            ca = [w for w in gw if w["k"] == "p" and run_is(w, an)]
             assert ca, f"links: no trail named {an!r}"
             if b_name.startswith("trail:"):
-                cb = [w for w in gw if w["k"] == "p" and trails[w["ref"]]["name"] == b_name[6:]]
+                cb = [w for w in gw if w["k"] == "p" and run_is(w, b_name[6:])]
                 assert cb, f"links: no trail named {b_name[6:]!r}"
                 # every piece of A that ends near B, unless that end runs on into another piece of A
                 dist_b = lambda w: min(b["line"].distance(Point(low(w))) for b in cb)
@@ -914,8 +919,8 @@ def main():
             continue
         if a_name.startswith("trail:") and b_name.startswith("trail:"):
             # a run whose top stops short of the run it leaves from: ski from the nearest point of A onto B's top
-            cb = [w for w in gw if w["k"] == "p" and trails[w["ref"]]["name"] == b_name[6:]]
-            ca = [w for w in gw if w["k"] == "p" and trails[w["ref"]]["name"] == a_name[6:]]
+            cb = [w for w in gw if w["k"] == "p" and run_is(w, b_name[6:])]
+            ca = [w for w in gw if w["k"] == "p" and run_is(w, a_name[6:])]
             assert ca and cb, f"links: no trail named {a_name[6:]!r} or {b_name[6:]!r}"
             wb, wa = min(((b, a) for b in cb for a in ca), key=lambda ba: ba[1]["line"].distance(Point(ba[0]["line"].coords[0][:2])))
             top = wb["line"].coords[0][:2]
@@ -923,14 +928,14 @@ def main():
             continue
         if a_name.startswith("trail:"):      # the end of a run that stops short of a lift base
             B = ends[b_name]
-            cands = [w for w in gw if w["k"] == "p" and trails[w["ref"]]["name"] == a_name[6:]]
+            cands = [w for w in gw if w["k"] == "p" and run_is(w, a_name[6:])]
             assert cands, f"links: no trail named {a_name[6:]!r}"
             w = min(cands, key=lambda o: o["line"].distance(Point(B["x"], B["y"])))
             links.append((cut(w, (B["x"], B["y"])), B["n"], "x", False))
             continue
         A = ends[a_name]
         if b_name.startswith("trail:"):
-            cands = [w for w in gw if w["k"] == "p" and trails[w["ref"]]["name"] == b_name[6:]]
+            cands = [w for w in gw if w["k"] == "p" and run_is(w, b_name[6:])]
             assert cands, f"links: no trail named {b_name[6:]!r}"
             w = min(cands, key=lambda o: o["line"].distance(Point(A["x"], A["y"])))
             links.append((A["n"], cut(w, (A["x"], A["y"])), "x", False))
