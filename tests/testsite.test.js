@@ -107,6 +107,14 @@ describe('what the live server\'s code gets on the test site', () => {
     expect(testEnv(s.env).PADDLE_WEBHOOK_SECRET).toBeUndefined();
   });
 
+  it('Sign in with Apple and Google (#625): its own addresses answer here, with the ids and the testers-only list', () => {
+    for (const p of ['/api/auth/nonce', '/api/auth/token', '/api/auth/handoff', '/api/auth/web/apple', '/api/auth/google/return', '/api/auth/link/dismiss', '/api/auth/ways/remove']) expect(ownRoute(p)).toBe(true);
+    const e = testEnv({ TEST_EMAILS: 'Tester@Example.com', APPLE_SERVICES_ID: 'svc', GOOGLE_WEB_CLIENT_ID: 'web', BREVO_API_KEY: 'xkeysib' });
+    expect(e).toMatchObject({ APPLE_SERVICES_ID: 'svc', GOOGLE_WEB_CLIENT_ID: 'web', BREVO_API_KEY: 'xkeysib', SIGNIN_ONLY: ['tester@example.com'] });
+    expect(testEnv({ BREVO_API_KEY: 'xkeysib' }).BREVO_API_KEY).toBeUndefined(); // no testers, no email at all
+    expect(testEnv({}).SIGNIN_ONLY).toEqual([]);
+  });
+
   it('never the map bucket, the Studio key or the owner list, even if they are set', () => {
     const env = testEnv(setup({ STUDIO_GITHUB_TOKEN: 'x', COMP_EMAILS: 'x@example.com', GOOGLE_PLAY_KEY: 'x', USAGE_SECRET: 'x' }).env);
     for (const key of ['MAPS', 'STUDIO_GITHUB_TOKEN', 'COMP_EMAILS', 'GOOGLE_PLAY_KEY', 'USAGE_SECRET']) expect(env[key], key).toBeUndefined();

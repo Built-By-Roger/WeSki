@@ -311,3 +311,52 @@ window.SkiWithMeSensors = {
     return () => { handle.remove(); return phoneSensors['stop' + name]().catch(console.warn); };
   },
 };
+
+// Sign in with Apple and Google (#625), through @capgo/capacitor-social-login. src/account.js asks our server for a
+// single-use nonce, then calls signIn here; the ID token goes back to our server (worker/signin.js), which checks it.
+// iPhone: Apple's own sheet and Google's own sign-in. Android: Google through the phone's Credential Manager; Apple has
+// no Android sheet, so its web sign-in opens in a browser tab from our server and comes back to skiwithme://signin with
+// a single-use code. The Google client for the iPhone is fixed when the app is built (its address scheme goes into
+// Info.plist, ios-beta/configure.py), so the Google button shows only when the server's matches it.
+const googleIosBuilt = 'written by prepare.mjs';
+const cancelled = error => /cancel|dismiss|closed|1001|12501|no credential/i.test(String(error?.code || '') + ' ' + String(error?.message || error));
+// loaded only when a sign-in starts: the plugin reads browser storage as soon as it loads
+let socialReady;
+const social = () => import('@capgo/capacitor-social-login').then(m => m.SocialLogin);
+function socialInit(ids) {
+  socialReady ??= social().then(SocialLogin => SocialLogin.initialize({
+    ...(ANDROID ? {} : {apple: {clientId: ids.appleServicesId || undefined, redirectUrl: ''}}),
+    ...(ids.googleWeb ? {google: {webClientId: ids.googleWeb, ...(ANDROID ? {} : {iOSClientId: ids.googleIos})}} : {}),
+  })).catch(error => { socialReady = undefined; throw error; });
+  return socialReady;
+}
+window.SkiWithMeSignIn = {
+  /** Whether this app can offer the provider with the server's ids (src/account.js providerWays). */
+  can(provider, ids = {}) {
+    if (provider === 'apple') return true;
+    return Boolean(ids.googleWeb) && (ANDROID || (Boolean(ids.googleIos) && ids.googleIos === googleIosBuilt));
+  },
+  /** Returns {idToken, code} | {handoff} | {cancelled} | {error}. */
+  async signIn(provider, nonce, ids = {}, mode = 'in') {
+    try {
+      if (provider === 'apple' && ANDROID) {
+        const url = `${server}/api/auth/web/apple?app=1&n=${encodeURIComponent(nonce)}${mode === 'add' ? '&mode=add' : ''}`;
+        const {callbackURL} = await (await social()).openAuthSession({url, callbackURLScheme: 'skiwithme'});
+        const back = new URL(callbackURL).searchParams;
+        if (back.get('auth')) return {handoff: back.get('auth')};
+        return back.get('signin') === 'cancelled' ? {cancelled: true} : {error: back.get('signin') || 'failed'};
+      }
+      await socialInit(ids);
+      const SocialLogin = await social();
+      if (provider === 'apple') {
+        const {result} = await SocialLogin.login({provider: 'apple', options: {scopes: ['email'], nonce}});
+        return {idToken: result?.idToken, code: result?.authorizationCode || result?.accessToken?.token};
+      }
+      const {result} = await SocialLogin.login({provider: 'google', options: {nonce, scopes: ['email'], forcePrompt: true}});
+      return {idToken: result?.idToken};
+    } catch (error) {
+      if (cancelled(error)) return {cancelled: true};
+      throw error;
+    }
+  },
+};
