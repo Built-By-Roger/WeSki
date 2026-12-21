@@ -22,10 +22,7 @@ describe('every built resort', () => {
   // resorts kept in R2 are only checked where they have been downloaded (node tools/maps_r2.mjs pull --all)
   const onDisk = index.filter((e) => existsSync(`public/data/${e.id}/resort.json`));
   // listed, but its map is only on the preview: the owners approve it, push it (tools/maps_r2.mjs push), then remove it here
-  const NOT_UPLOADED = {
-    gulmarg: 'preview only (#486); awaiting owner approval to push to live R2',
-    'sahdag-xizk-kompleksi-shahdag-mountain': 'preview only (#486); awaiting owner approval to push to live R2',
-  };
+  const NOT_UPLOADED = {};
   it('the maps are downloaded, so every mountain is tested (#321)', () => {
     const listed = index.map((e) => e.id).filter((id) => !(id in NOT_UPLOADED));
     const notice = mapsMissing(listed, new Set(onDisk.map((e) => e.id)), new Set(r2.ids));
