@@ -52,6 +52,15 @@ take as they are.
 - **Only what is released:** a feature merged but not yet in a published release (such as "Invite your crew", #607) is
   left out until a release includes it. Render from a checkout of the live release's tag when `main` is ahead of it
   (`SHOTS_ORIGIN` points the tools at that checkout's server).
+- **Every word stays inside the safe zone** (owner, 2026-12-20): every word, card, badge and logo inside x 140..940,
+  y 210..1500 of the 1080 x 1920 picture (70..470, 105..750 in the tools' 540 x 960 page), clear of TikTok's and
+  Instagram's buttons, caption and progress bar, with the same margin left and right. The picture itself still fills
+  the frame. Long mountain names get a smaller title so their longest word fits (`fitTitle` in `social.mjs`).
+  `--safe` draws the zone as a red dashed box on the picture (use it with `--stills`), and both tools warn
+  ("outside the safe zone") about any word that leaves it while a video is made, checked every half second.
+  `tests/smoke/marketing-safe.mjs` (in `npm run smoke`) lays out every kind of video with the longest names and
+  largest numbers there are and fails when a box leaves the zone. Only a panel sliding between two weather pages
+  crosses the edge, for about half a second, while it fades. Covers keep their own rule below.
 - **Every video has a cover**, `<video>-cover.jpg` next to it (`flyover-jay-peak.mp4` → `flyover-jay-peak-cover.jpg`),
   1080 x 1920, every word inside the middle 1080 x 1440 so the profile grid's 3:4 crop keeps it whole. The frame is
   picked by a fixed rule: the middle of the flight, where the camera's arc is level and the mountain centred (feature
@@ -137,12 +146,13 @@ PW_CHROMIUM=/opt/pw-browsers/chromium node tools/marketing/social.mjs \
 - `--music <file>`: the sound (default the owner's track `design/store/music.m4a`, faded out at the end); `--no-music`
   gives a silent track, for adding a trending sound in the TikTok or Instagram app instead.
 - `--stills`: five pictures of each video (PNG, in `<out>/.frames/`) instead of the video, to check a layout in a minute.
+- `--safe`: draws the safe zone on the picture (standing rules above); for checking stills, not for posting.
 - `SHOTS_ORIGIN` (default `http://localhost:5311`) and `SHOTS_LIVE` (where the weather comes from) as in the store tools.
 
 Each video takes about 4 minutes on a cloud session (software 3D drawing).
 
 **The feature videos:** `PW_CHROMIUM=/opt/pw-browsers/chromium node tools/marketing/features.mjs <names> --music <track>
-[--out folder] [--stills]`, the names as in the table; the tracks come with `git show
+[--out folder] [--stills] [--safe]`, the names as in the table; the tracks come with `git show
 origin/claude/promo-videos:design/promo/music/<track>.m4a > <file>` (never committed elsewhere). Captions with the
 credits are added to `<out>/captions.txt`. What to know:
 
