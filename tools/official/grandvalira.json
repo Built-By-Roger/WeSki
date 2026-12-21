@@ -1,6 +1,6 @@
 {
- "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station grandvalira), 2026-12-17",
- "fetched": "2026-12-17",
+ "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station grandvalira), 2026-12-17; checked again 2026-12-20 against the same bulletin and the resort's piste map (https://www.grandvalira.com/sites/default/files/document/2026-02/MAPA_GV_ANG.pdf)",
+ "fetched": "2026-12-20",
  "runs": {
   "Aigues Tortes": 2,
   "Aigües Tortes": 2,
@@ -197,5 +197,22 @@
   "Tapís Jardí Riba",
   "Tapís Les Abelletes IV",
   "Tapís Tubbing"
- ]
+ ],
+ "changes": [
+  {
+   "run": "Os part alta",
+   "from": 1,
+   "to": 2,
+   "way": 52171936,
+   "source": "https://bulletinv3.lumiplan.pro/bulletin.php?station=grandvalira&lang=fr (Lumiplan piste bulletin, 126 pistes with colour, read 2026-12-20): 'Os part alta' red (Soldeu). Named on OpenStreetMap's upper Ós (way 52171936, from the top of the Tosa Espiolets chair down to the Espiolets drag), the part above Espiolets; the lower Ós down to Soldeu stays blue as the map draws it",
+   "date": "2026-12-20",
+   "method": "list"
+  }
+ ],
+ "notes_2026_27": "Checked 2026-12-20 against the Lumiplan bulletin (2026-27) and the 2025-26 piste map (no 2026-27 map is published yet). Kept harder where the bulletin reads easier than both the map and OpenStreetMap: Serra de les Solanelles and Serrat de la Posa (bulletin blue, map and OpenStreetMap red), and the El Tarter Tamarro (bulletin blue, map red, OpenStreetMap black, shown black as 'Tamarro (El Tarter)'). Miquel is the bulletin's Miquel Baró (red); OpenStreetMap's Fagina is the map's Pinet (red, from Espiolets to the bottom of the Planell de la Font chair). Runs the map draws but the bulletin does not list keep OpenStreetMap's colour, which matches the map: Fugida I-III, La Burna, Solanella XL, Riu Cubil, Valira I and II, Neret, Baladre, Les Deveses, Concòrdia, Enllaç, Accés Miquel, Variant Tamarro, La Font, Seig, La Pala, Yokai and the lower Ós. Listed by the bulletin but not placed as named runs: the beginner areas (Escola, Escola I, Escola Soldeu, Forn I and II, Jardí Forn, Jardí Riba, Riba I and II, Espiolets, Jardí Espiolets, Estany, Bassots, Jardí de neu II) and Diagonal enllaç; where OpenStreetMap draws them they show as unnamed pieces with its colour.",
+ "lifts_explained": {
+  "TLC Estany": "a rope tow in Soldeu's Espiolets beginner area (Estany), not in OpenStreetMap",
+  "Tapís Guarderia Espiolets": "the kindergarten carpet at Espiolets, not in OpenStreetMap"
+ },
+ "lifts_explained_note": "2026-12-20: both are small beginner lifts in the bulletin's list that OpenStreetMap does not draw. TK Bordes (P2 at Peretol) is on the 2025-26 map though not in the bulletin's lift list"
 }

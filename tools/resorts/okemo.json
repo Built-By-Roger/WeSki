@@ -13,7 +13,55 @@
   43.432
  ],
  "skip_pois": [
-  "Okemo Mountain"
+  "Okemo Mountain",
+  "Trailside Building 1",
+  "Trailside Building 2",
+  "Trailside Building 3",
+  "Trailside Building 4",
+  "Trailside Building 5",
+  "Trailside Building 6",
+  "Trailside Building 7",
+  "Trailside Building 8",
+  "Trailside Building 9",
+  "Trailside Building 10",
+  "Trailside Building 11",
+  "Trailside Building 12",
+  "Trailside Building 13",
+  "Trailside Building 14",
+  "Trailside Building 15",
+  "Trailside Building 16",
+  "Trailside Building 17",
+  "Trailside Building 18",
+  "Trailside Building 19",
+  "Trailside Building 20",
+  "Trailside Building 21",
+  "Trailside Building 22",
+  "Trailside Building 23",
+  "Trailside Building 24",
+  "Trailside Building 25",
+  "Trailside Building 26",
+  "Trailside Building 27",
+  "Trailside Building 28",
+  "Trailside Building 29",
+  "Trailside Building 30",
+  "Trailside Building 31",
+  "Trailside Building 32",
+  "Trailside Building 33",
+  "Trailside Building 34",
+  "Trailside Building 35",
+  "Trailside Building 36",
+  "Trailside Building 37",
+  "Trailside Building 38",
+  "Trailside Building 39",
+  "Trailside Building 40",
+  "Trailside Building 41",
+  "Trailside Building 42",
+  "Trailside Building 43",
+  "Trailside Building 44",
+  "Trailside Building 45",
+  "Trailside Building 46",
+  "Trailside Building 47",
+  "Okemo Mountain Resort"
  ],
  "links": [
   [
@@ -52,5 +100,10 @@
    "aligned": "naip photo, moved 14.5 m on average"
   }
  ],
- "extra_note": "Lower Sel (the open slope beside The Pull, continuing Sel's Choice below Mountain Road) traced from NAIP aerial photos."
+ "extra_note": "Lower Sel (the open slope beside The Pull, continuing Sel's Choice below Mountain Road) traced from NAIP aerial photos.",
+ "rename": {
+  "South Ridge Quad A": "A Quad",
+  "South Ridge Quad B": "B Quad",
+  "Fisher Cat Slide": "Fisher Cat's Slide"
+ }
 }

@@ -37,5 +37,16 @@
  },
  "rename": {
   "Redhat": "Red Hat"
- }
+ },
+ "skip_pois": [
+  "pumps",
+  "Laser Tag",
+  "The Pistol Zipline Tower",
+  "The Pistol Landing Zone",
+  "Park Crew",
+  "Equipment Shed",
+  "Brookside Bath House & Laundry",
+  "Corner Bath House & Laundry",
+  "Gunstock Mountain Resort"
+ ]
 }

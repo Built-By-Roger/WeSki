@@ -32,5 +32,75 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
+ },
+ "rename": {
+  "Crows Next Glade": "Crows Nest Glade",
+  "The Gravesl Glade": "The Graves Glade",
+  "Mainesail Crossing": "Mainsail Crossing",
+  "T-line": "T-Line",
+  "Triple Chair": "Triple Chairlift",
+  "Double Chair": "Double Chairlift"
+ },
+ "way_names": {
+  "1366697384": "Upper Foxy",
+  "1366697385": "Lower Foxy",
+  "1366697391": "Upper Mussel Ridge",
+  "1366697392": "Upper Mussel Ridge",
+  "1366697396": "Lower Mussel Ridge",
+  "1366697382": "Slipway Conveyor",
+  "671313247": "Tubing Hill Lift"
+ },
+ "extra_trails": [
+  {
+   "name": "Downeast Glade",
+   "glade": true,
+   "pts": [
+    [
+     -69.14825,
+     44.21175
+    ],
+    [
+     -69.14845,
+     44.2123
+    ],
+    [
+     -69.1484,
+     44.2129
+    ],
+    [
+     -69.1481,
+     44.21345
+    ],
+    [
+     -69.14755,
+     44.21385
+    ]
+   ],
+   "note": "Drawn by hand from the Camden Snow Bowl 2025 trail map: OpenStreetMap does not have this run. Approximate line; check it against the aerial photo before trusting the exact line. The glade on the outer side of Spinnaker's first stretch, from the summit to where Spinnaker turns east."
+  },
+  {
+   "name": "Slipway",
+   "pts": [
+    [
+     -69.13535,
+     44.2169
+    ],
+    [
+     -69.13518,
+     44.21698
+    ],
+    [
+     -69.135,
+     44.21705
+    ]
+   ],
+   "note": "Drawn by hand from the Camden Snow Bowl 2025 trail map: OpenStreetMap does not have this run. Approximate line; check it against the aerial photo before trusting the exact line. The beginner slope beside the Slipway conveyor at the base."
+  }
+ ],
+ "isolated_lifts": [
+  "Tubing Hill Lift"
+ ],
+ "isolated_notes": {
+  "Tubing Hill Lift": "rule: tubing or sledding lift"
  }
 }

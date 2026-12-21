@@ -1,18 +1,18 @@
 {
- "source": "Revelstoke Mountain Resort 2025-26 trail map by James Niehues, main view with North Bowl and Stellar Zone insets (skimap.org map 39313), read by hand from 110 dpi tiles; line colour and symbols",
- "fetched": "2026-11-23",
+ "source": "Revelstoke Mountain Resort 2026-27 winter trail map by James Niehues (27-map.pdf from revelstokemountainresort.com, made 2026-11-24), main view with the North Bowl inset, read by hand at 72 to 216 dpi; checked against the resort's lift and grooming page (2026-12-20). First read from the 2025-26 map (skimap.org 39313) on 2026-11-23.",
+ "fetched": "2026-12-20",
  "runs": {
   "007": 1,
   "3 Bears": 3,
   "Bacon & Eggs": 0,
   "Big Bend": 0,
   "Big Woody": 2,
-  "Blow Down": 1,
   "Brake Check": 2,
   "Bread & Butter": 2,
   "Burn Down": 1,
   "Cannonball": 2,
   "Chopper": 1,
+  "Coursier Way": 1,
   "Critical Path": 1,
   "Denver Dollars": 2,
   "Devil's Club": 2,
@@ -26,6 +26,7 @@
   "Follow Me": 1,
   "Fowlie's Lap": 1,
   "Greenhorn": 0,
+  "Gunnarsen Trail": 1,
   "Hickory Run": 1,
   "Hollywood": 1,
   "Home Run": 1,
@@ -37,7 +38,7 @@
   "Locomotion": 1,
   "Mania": 3,
   "Meet the Neighbours": 2,
-  "Metal": 2,
+  "Metal Health": 2,
   "Ninja Traverse": 1,
   "Over Easy": 0,
   "Parachute": 3,
@@ -46,17 +47,16 @@
   "Practically Pro": 1,
   "Pyromania": 2,
   "Ripper Connector": 0,
-  "SWF": 2,
   "Sally Alley": 0,
   "Short Final": 1,
   "Short Shot": 2,
-  "Simmer Down": 1,
   "Snow Rodeo": 2,
   "Snow Rodeo Lower": 1,
   "Snow Rodeo Mid": 1,
   "Stay Hungry": 2,
   "Sunshine": 0,
   "Sweet Spot": 2,
+  "SWF": 2,
   "Tally-Ho Glades": 2,
   "Tasty Glades": 2,
   "The Last Spike": 0,
@@ -76,7 +76,6 @@
   "Stoke Chair"
  ],
  "same_as": {
-  "Metal": "Metal Health",
   "Snow Rodeo Mid": "Snow Rodeo",
   "Devil's Club Mid": "Devil's Club"
  },
@@ -91,12 +90,27 @@
   "Monkey Bars": "black line in the North Bowl inset, no symbol printed; OpenStreetMap rating kept",
   "Separate Reality": "Separate Reality Bowl, named on the 2025-26 trail map without a rating symbol (glade, bowl or ridge); OpenStreetMap rating kept",
   "Snorkel Glades": "named on the 2025-26 trail map without a rating symbol (glade, bowl or ridge); OpenStreetMap rating kept",
-  "Stihl Life Glades": "named on the 2025-26 trail map without a rating symbol (glade, bowl or ridge); OpenStreetMap rating kept"
+  "Stihl Life Glades": "named on the 2025-26 trail map without a rating symbol (glade, bowl or ridge); OpenStreetMap rating kept",
+  "South Bowl": "named as an area on the 2025-26 and 2026-27 trail maps without a rating symbol; OpenStreetMap rating kept"
  },
  "lifts_explained": {
   "Revelation Gondola": "OpenStreetMap maps the gondola as two sections, Revelation Gondola - Upper and - Lower",
   "Stoke Chair": "The Stoke in OpenStreetMap",
   "Ripper Chair": "The Ripper in OpenStreetMap",
   "Cupcake": "the Kids Zone carpet (Magic carpet in OpenStreetMap)"
+ },
+ "changes": [
+  {
+   "run": "Metal Health",
+   "from": 3,
+   "to": 2,
+   "source": "2026-27 trail map (27-map.pdf), single black diamond at the top of Metal Health; the 2025-26 map read on 2026-11-23 gave the same",
+   "date": "2026-12-20",
+   "method": "resort map symbol, read twice from two seasons' maps"
+  }
+ ],
+ "notes_trace": {
+  "3 Bears": "drawn by hand (extra_trails): no OpenStreetMap line; the 2026-27 inset puts it between Drop In and Unlimited Assets, ending at the Ripper top",
+  "Tasty Glades": "drawn by hand (extra_trails): a named tree area on the 2026-27 map with no line, between Critical Path and the Stoke chair"
  }
 }

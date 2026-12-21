@@ -295,5 +295,40 @@
    "Witch Hazel",
    "Wood Lot"
   ]
+ },
+ "lifts_explained": {
+  "Schoolhouse Lift": "beginner lift at Lincoln Peak Village, drawn between Welcome Mat and Village Quad on the 2025-26 trail map (skimap.org map 36317); not in OpenStreetMap (checked 2026-12-19; the 31 m Sun Kid Teaching Lift there is shorter than the drawn lift, so not taken as the same); add as extra_lifts when traced",
+  "Easy Up": "carpet at the Mt. Ellen base, new for 2025-26 (skimap.org map 36317 notes 'Addition of the Easy Up carpet'); not in OpenStreetMap (checked 2026-12-19); add as extra_lifts when traced"
+ },
+ "confirm": {
+  "Big Birch": "on the resort's trail report (mtnpowder.com feed 70, 'Wooded Areas', read 2026-12-20) and drawn as a glade on the 2025-26 trail map; missing from OpenStreetMap, drawn by hand (extra_trails); the resort gives glades no level ('Glades'), so its level is a guess",
+  "Brambles Woods": "on the resort's trail report (mtnpowder.com feed 70, 'Wooded Areas', read 2026-12-19) and drawn as a glade on the 2025-26 trail map; the resort gives glades no level ('Glades'), so OpenStreetMap's rating is kept",
+  "Bravinator Woods": "on the resort's trail report (mtnpowder.com feed 70, 'Wooded Areas', read 2026-12-19) and drawn as a glade on the 2025-26 trail map; the resort gives glades no level ('Glades'), so OpenStreetMap's rating is kept",
+  "Bravo Woods": "on the resort's trail report (mtnpowder.com feed 70, 'Wooded Areas', read 2026-12-19) and drawn as a glade on the 2025-26 trail map; the resort gives glades no level ('Glades'), so OpenStreetMap's rating is kept",
+  "Castlerock Runout": "the resort's 'Runout' (Castlerock Peak, intermediate) on the trail report feed (mtnpowder.com 70, read 2026-12-19); see same_as",
+  "Christmas Tree Woods": "on the resort's trail report (mtnpowder.com feed 70, 'Wooded Areas', read 2026-12-19) and drawn as a glade on the 2025-26 trail map; the resort gives glades no level ('Glades'), so OpenStreetMap's rating is kept",
+  "Deeper Sleeper": "on the resort's trail report (mtnpowder.com feed 70, 'Wooded Areas', read 2026-12-19) and drawn as a glade on the 2025-26 trail map; the resort gives glades no level ('Glades'), so OpenStreetMap's rating is kept",
+  "Eden": "on the resort's trail report (mtnpowder.com feed 70, 'Wooded Areas', read 2026-12-19) and drawn as a glade on the 2025-26 trail map; the resort gives glades no level ('Glades'), so OpenStreetMap's rating is kept",
+  "Egan's Woods": "on the resort's trail report (mtnpowder.com feed 70, 'Wooded Areas', read 2026-12-19) and drawn as a glade on the 2025-26 trail map; the resort gives glades no level ('Glades'), so OpenStreetMap's rating is kept",
+  "Ellen's Woods": "on the resort's trail report (mtnpowder.com feed 70, 'Wooded Areas', read 2026-12-19) and drawn as a glade on the 2025-26 trail map; the resort gives glades no level ('Glades'), so OpenStreetMap's rating is kept",
+  "Exterminator Woods": "on the resort's trail report (mtnpowder.com feed 70, 'Wooded Areas', read 2026-12-19) and drawn as a glade on the 2025-26 trail map; the resort gives glades no level ('Glades'), so OpenStreetMap's rating is kept",
+  "Fisher Cat": "on the resort's trail report (mtnpowder.com feed 70, 'Wooded Areas', read 2026-12-20) and drawn as a glade on the 2025-26 trail map; missing from OpenStreetMap, drawn by hand (extra_trails); the resort gives glades no level ('Glades'), so its level is a guess",
+  "Gangstas' Grotto": "on the resort's trail report (mtnpowder.com feed 70, 'Wooded Areas', read 2026-12-19) and drawn as a glade on the 2025-26 trail map; the resort gives glades no level ('Glades'), so OpenStreetMap's rating is kept",
+  "Graduation Woods": "on the resort's trail report (mtnpowder.com feed 70, 'Wooded Areas', read 2026-12-19) and drawn as a glade on the 2025-26 trail map; the resort gives glades no level ('Glades'), so OpenStreetMap's rating is kept",
+  "Lew's Line": "on the resort's trail report (mtnpowder.com feed 70, 'Wooded Areas', read 2026-12-19) and drawn as a glade on the 2025-26 trail map; the resort gives glades no level ('Glades'), so OpenStreetMap's rating is kept",
+  "Lower Snowball Woods": "on the resort's trail report (mtnpowder.com feed 70, 'Wooded Areas', read 2026-12-20) and drawn as a glade on the 2025-26 trail map; missing from OpenStreetMap, drawn by hand (extra_trails); the resort gives glades no level ('Glades'), so its level is a guess",
+  "Moose Run Woods": "on the resort's trail report (mtnpowder.com feed 70, 'Wooded Areas', read 2026-12-19) and drawn as a glade on the 2025-26 trail map; the resort gives glades no level ('Glades'), so OpenStreetMap's rating is kept",
+  "Race Course Woods": "on the resort's trail report (mtnpowder.com feed 70, 'Wooded Areas', read 2026-12-19) and drawn as a glade on the 2025-26 trail map; the resort gives glades no level ('Glades'), so OpenStreetMap's rating is kept",
+  "Ruffed Up": "on the resort's trail report (mtnpowder.com feed 70, 'Wooded Areas', read 2026-12-20) and drawn as a glade on the 2025-26 trail map; missing from OpenStreetMap, drawn by hand (extra_trails); the resort gives glades no level ('Glades'), so its level is a guess",
+  "Sap Line": "on the resort's trail report (mtnpowder.com feed 70, 'Wooded Areas', read 2026-12-19) and drawn as a glade on the 2025-26 trail map; the resort gives glades no level ('Glades'), so OpenStreetMap's rating is kept",
+  "Semi Tough Woods": "on the resort's trail report (mtnpowder.com feed 70, 'Wooded Areas', read 2026-12-19) and drawn as a glade on the 2025-26 trail map; the resort gives glades no level ('Glades'), so OpenStreetMap's rating is kept",
+  "Stein's Woods": "on the resort's trail report (mtnpowder.com feed 70, 'Wooded Areas', read 2026-12-19) and drawn as a glade on the 2025-26 trail map; the resort gives glades no level ('Glades'), so OpenStreetMap's rating is kept",
+  "Tumbler Woods": "on the resort's trail report (mtnpowder.com feed 70, 'Wooded Areas', read 2026-12-19) and drawn as a glade on the 2025-26 trail map; the resort gives glades no level ('Glades'), so OpenStreetMap's rating is kept",
+  "Walt's Woods": "on the resort's trail report (mtnpowder.com feed 70, 'Wooded Areas', read 2026-12-19) and drawn as a glade on the 2025-26 trail map; the resort gives glades no level ('Glades'), so OpenStreetMap's rating is kept",
+  "Way Back Woods": "on the resort's trail report (mtnpowder.com feed 70, 'Wooded Areas', read 2026-12-19) and drawn as a glade on the 2025-26 trail map; the resort gives glades no level ('Glades'), so OpenStreetMap's rating is kept",
+  "Wild Turkey": "on the resort's trail report (mtnpowder.com feed 70, 'Wooded Areas', read 2026-12-20) and drawn as a glade on the 2025-26 trail map; missing from OpenStreetMap, drawn by hand (extra_trails); the resort gives glades no level ('Glades'), so its level is a guess",
+  "Witch Hazel": "on the resort's trail report (mtnpowder.com feed 70, 'Wooded Areas', read 2026-12-20) and drawn as a glade on the 2025-26 trail map; missing from OpenStreetMap, drawn by hand (extra_trails); the resort gives glades no level ('Glades'), so its level is a guess",
+  "Wood Lot": "on the resort's trail report (mtnpowder.com feed 70, 'Wooded Areas', read 2026-12-20) and drawn as a glade on the 2025-26 trail map; missing from OpenStreetMap, drawn by hand (extra_trails); the resort gives glades no level ('Glades'), so its level is a guess",
+  "Grand Stand": "on the resort's trail report (mtnpowder.com feed 70, 'Wooded Areas', read 2026-12-20) and drawn as a glade on the 2025-26 trail map; missing from OpenStreetMap, drawn by hand (extra_trails); the resort gives glades no level ('Glades'), so its level is a guess"
  }
 }

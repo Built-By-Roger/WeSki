@@ -96,5 +96,9 @@
   }
  },
  "shift_m": [0, 9],
- "shift_note": "OpenStreetMap lines here sit beside the cut runs on aerial photos (tools/align_trails.py --shift, 2026-11-20): the whole map is moved this many metres east and north"
+ "shift_note": "OpenStreetMap lines here sit beside the cut runs on aerial photos (tools/align_trails.py --shift, 2026-11-20): the whole map is moved this many metres east and north",
+ "skip_pois": [
+  "Cannon Mountain",
+  "Echo Lake Boat Launch"
+ ]
 }

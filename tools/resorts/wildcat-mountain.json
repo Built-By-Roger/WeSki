@@ -41,48 +41,71 @@
   {
    "name": "Cat-Walk",
    "pts": [
-    [-71.2347582, 44.2563014],
-    [-71.2345866, 44.2563513],
-    [-71.2344766, 44.2564262],
-    [-71.234321, 44.2566529],
-    [-71.2341735, 44.2567105],
-    [-71.2339965, 44.256749],
-    [-71.2336585, 44.256797],
-    [-71.2334493, 44.2570582],
-    [-71.2331435, 44.2574501],
-    [-71.2329094, 44.2576178]
+    [-71.2346453, 44.2562745],
+    [-71.2344737, 44.2563244],
+    [-71.2343637, 44.2563993],
+    [-71.2342081, 44.256626],
+    [-71.2340606, 44.2566836],
+    [-71.2338836, 44.2567221],
+    [-71.2335456, 44.2567701],
+    [-71.2333364, 44.2570313],
+    [-71.2330306, 44.2574232],
+    [-71.2327965, 44.2575909]
    ],
-   "note": "OpenStreetMap way 250208159 (Cat-Walk), its own points, cut at the low point and the crest so each piece runs downhill (the aerial photo puts the way on its cut strip)"
+   "note": "OpenStreetMap way 250208159 (Cat-Walk), its own points, cut at the low point and the crest so each piece runs downhill (the aerial photo puts the way on its cut strip); moved 9 m east and 3 m south with the rest of the map (shift_m, 2026-12-20)"
   },
   {
    "name": "Cat-Walk",
    "pts": [
-    [-71.228452, 44.2607437],
-    [-71.2288803, 44.2604522],
-    [-71.2295689, 44.2600033],
-    [-71.2305118, 44.2594612],
-    [-71.2307059, 44.2593403],
-    [-71.2309811, 44.2591101],
-    [-71.2313066, 44.258966],
-    [-71.231384, 44.2589178],
-    [-71.2319043, 44.2583953],
-    [-71.2320653, 44.2581571],
-    [-71.2323265, 44.2579921],
-    [-71.2325266, 44.2578657],
-    [-71.2328378, 44.2576691],
-    [-71.2329094, 44.2576178]
+    [-71.2283391, 44.2607168],
+    [-71.2287674, 44.2604253],
+    [-71.229456, 44.2599764],
+    [-71.2303989, 44.2594343],
+    [-71.230593, 44.2593134],
+    [-71.2308682, 44.2590832],
+    [-71.2311937, 44.2589391],
+    [-71.2312711, 44.2588909],
+    [-71.2317914, 44.2583684],
+    [-71.2319524, 44.2581302],
+    [-71.2322136, 44.2579652],
+    [-71.2324137, 44.2578388],
+    [-71.2327249, 44.2576422],
+    [-71.2327965, 44.2575909]
    ],
-   "note": "OpenStreetMap way 250208159 (Cat-Walk), its own points, cut at the low point and the crest so each piece runs downhill (the aerial photo puts the way on its cut strip)"
+   "note": "OpenStreetMap way 250208159 (Cat-Walk), its own points, cut at the low point and the crest so each piece runs downhill (the aerial photo puts the way on its cut strip); moved 9 m east and 3 m south with the rest of the map (shift_m, 2026-12-20)"
   },
   {
    "name": "Cat-Walk",
    "pts": [
-    [-71.228452, 44.2607437],
-    [-71.2278398, 44.2613115],
-    [-71.2275461, 44.2616325],
-    [-71.226645, 44.262623]
+    [-71.2283391, 44.2607168],
+    [-71.2277269, 44.2612846],
+    [-71.2274332, 44.2616056],
+    [-71.2265321, 44.2625961]
    ],
-   "note": "OpenStreetMap way 250208159 (Cat-Walk), its own points, cut at the low point and the crest so each piece runs downhill (the aerial photo puts the way on its cut strip)"
+   "note": "OpenStreetMap way 250208159 (Cat-Walk), its own points, cut at the low point and the crest so each piece runs downhill (the aerial photo puts the way on its cut strip); moved 9 m east and 3 m south with the rest of the map (shift_m, 2026-12-20)"
+  },
+  {
+   "name": "Copy Cat",
+   "pts": [
+    [-71.235408, 44.256459],
+    [-71.235872, 44.257176],
+    [-71.236504, 44.258155],
+    [-71.237136, 44.259134],
+    [-71.237769, 44.260113],
+    [-71.238401, 44.261091],
+    [-71.238949, 44.26194],
+    [-71.239328, 44.262527]
+   ],
+   "note": "approximate (hand check 2026-12-20, #487): the resort's 2025 trail map (skimap.org 44069) draws blue Copy Cat down the south-west side of the Bobcat Triple from its top to the base, between the lift and Bobcat, with Lower Catapult on the other side; drawn as the lift line moved 38 m south-west, on the open strip the NAIP aerial photo shows there"
+  },
+  {
+   "name": "Cat & Mouse",
+   "pts": [
+    [-71.23941, 44.26243],
+    [-71.23939, 44.2628],
+    [-71.23935, 44.26315]
+   ],
+   "note": "approximate (hand check 2026-12-20, #487): green beginner slope the resort's 2025 trail map shows at the base between The Chute's foot and the Snowbelt carpet; drawn on the open slope beside the Bobcat Triple's bottom station seen on the NAIP aerial photo"
   }
  ],
  "keep_traced": [
@@ -103,5 +126,15 @@
    "",
    ""
   ]
- }
+ },
+ "skip_pois": [
+  "Gondola Building"
+ ],
+ "way_names": {
+  "250181890": "Tomcat",
+  "250187860": "Ocelot Way"
+ },
+ "way_names_note": "250181890: OpenStreetMap names this 702 m line from the Tomcat Triple top to the Catnap and Middle Polecat junction 'Top-Cat', but the resort's 2025 trail map (skimap.org 44069) draws green Tomcat on exactly that line and Top-Cat at the summit beside the Express Quad (way 250216250, kept); the aerial photo shows the cut along it (hand check 2026-12-20, #487) 250187860: OpenStreetMap's 'Easy Way' (not on the resort's list) runs from the Lower Polecat and Catenary junction to Stray-Cat, which is where the trail map draws blue Ocelot Way (hand check 2026-12-20, #487)",
+ "shift_m": [9, -3],
+ "shift_note": "2026-12-20 aerial check (#487): NAIP --shift, open-ground share 0.334 with no shift, 0.424 at 9 m east, 3 m south; on the moved map the best shift is 0 (0.420). The hand-drawn Cat-Walk pieces (OpenStreetMap's own points) were moved by the same amount; Copy Cat and Cat & Mouse were placed on the photo itself"
 }

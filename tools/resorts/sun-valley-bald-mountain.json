@@ -43,5 +43,9 @@
  },
  "rename": {
   "Sunset Trip": "Sunset Strip"
- }
+ },
+ "way_names": {
+  "1306063026": "Lookout Lane"
+ },
+ "way_names_note": "1306063026: the green cat track from the Bald Mountain summit along the ridge to the Lookout lift bottom and the Lookout Restaurant, unnamed in OpenStreetMap; the 2026 trail map draws Lookout Lane (green) there (2026-12-20)"
 }

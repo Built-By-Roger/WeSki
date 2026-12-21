@@ -1,6 +1,6 @@
 {
  "source": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn interactive piste map (winter.intermaps.com, linked from saalbach.com)",
- "fetched": "2026-11-18",
+ "fetched": "2026-12-20",
  "scheme": "colour",
  "runs": {},
  "blue_black": [],
@@ -246,5 +246,23 @@
   "Schanteilift": "left out on purpose: a separate village drag lift reached only by a ski route (see 'Getting the whole resort' in docs/ADDING_MOUNTAINS.md)",
   "zellamseeXpress Sektion I": "the gondola from Viehhofen to the Schmittenhöhe (Zell am See), the Skicircus link to a neighbouring ski area; in OpenStreetMap (way 1255225714) but not on our map, since its top is in the Schmitten area, which is not built. Owner's decision whether to add it",
   "zellamseeXpress Sektion II": "upper section of the zellamseeXpress to the Schmittenhöhe (OpenStreetMap way 447200480); see Sektion I"
- }
+ },
+ "keep_ways": {
+  "1551920597": "2026-12-20: an unnamed piece shown on the live map; with today's OpenStreetMap the build would hide it, and the Mitteregglift and Wieshoflift area at Hinterglemm then falls out of the connected area",
+  "1017576858": "2026-12-20: an unnamed piece shown on the live map; with today's OpenStreetMap the build would hide it, and the Mitteregglift and Wieshoflift area at Hinterglemm then falls out of the connected area",
+  "550175040": "2026-12-20: an unnamed piece shown on the live map; with today's OpenStreetMap the build would hide it, and the Mitteregglift and Wieshoflift area at Hinterglemm then falls out of the connected area",
+  "1017649131": "2026-12-20: an unnamed piece shown on the live map; with today's OpenStreetMap the build would hide it, and the Mitteregglift and Wieshoflift area at Hinterglemm then falls out of the connected area",
+  "764621754": "2026-12-20: an unnamed piece shown on the live map; with today's OpenStreetMap the build would hide it, and the Mitteregglift and Wieshoflift area at Hinterglemm then falls out of the connected area",
+  "1389428688": "2026-12-20: an unnamed piece shown on the live map; with today's OpenStreetMap the build would hide it, and the Mitteregglift and Wieshoflift area at Hinterglemm then falls out of the connected area"
+ },
+ "changes": [
+  {
+   "run": "Skiroute Leogang",
+   "from": 1,
+   "to": 3,
+   "source": "Skicircus Intermaps piste map data (winter.intermaps.com/saalbach_hinterglemm_leogang_fieberbrunn/data, read 2026-12-20): number 213 is a ski route (Skirouten, 2.2 km); OpenStreetMap now tags this way piste:ref 213",
+   "date": "2026-12-20",
+   "method": "list"
+  }
+ ]
 }

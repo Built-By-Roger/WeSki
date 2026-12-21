@@ -52,10 +52,11 @@
   "Upper Willoughby": 1,
   "Wayne's World": 1,
   "Wilderness": 2,
-  "Y-Knot": 2
+  "Y-Knot": 2,
+  "Learning Area": 0
  },
  "blue_black": [],
- "note": "Lew's Leap has no symbol on the map and keeps its OpenStreetMap rating. Dashney Mile, Jester and Progression Park are terrain parks. Toll Road, CCC Road, DH Trail, Camptown and Camper's Carry are not on the resort's map and keep their OpenStreetMap ratings.",
+ "note": "Lew's Leap has no symbol on the map and keeps its OpenStreetMap rating. Dashney Mile, Jester and Progression Park are terrain parks. Toll Road, CCC Road, DH Trail, Camptown and Camper's Carry are not on the resort's map and keep their OpenStreetMap ratings. The Learning Area is drawn as a green (easier) run beside the Sherburne Express (checked 2026-12-19).",
  "lifts": [
   "Carpet",
   "J-Bar",
@@ -63,5 +64,9 @@
   "Sherburne Express",
   "T-Bar"
  ],
- "lifts_source": "Burke Mountain 2025 trail map by Senan Gorman (skimap.org map 37220), lift labels read by hand ('Lifts: 4, Magic Carpets: 1')"
+ "lifts_source": "Burke Mountain 2025 trail map by Senan Gorman (skimap.org map 37220), lift labels read by hand ('Lifts: 4, Magic Carpets: 1')",
+ "confirm": {
+  "Condo Connector": "drawn as a purple connector from the condos to the Sherburne base on the 2025 trail map (skimap.org 37220, checked 2026-12-19), no symbol; OpenStreetMap's rating (easy) kept",
+  "Lew's Leap": "drawn as a black (most difficult) line between Lee's Loop and Y-Knot on the 2025 trail map (skimap.org 37220, checked 2026-12-19), no symbol; OpenStreetMap's rating (black) kept"
+ }
 }
