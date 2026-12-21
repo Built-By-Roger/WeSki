@@ -58,5 +58,8 @@
  ],
  "extra_note": "Double Take and Triple Take are expert glades the trail map shows beside Miss Behavin' below the Spear summit; drawn between the neighbouring runs (within about 150 m). Home Run continues Turnpike to the base.",
  "shift_m": [-15, 0],
- "shift_note": "OpenStreetMap lines here sit beside the cut runs on aerial photos (tools/align_trails.py --shift, 2026-11-20): the whole map is moved this many metres east and north"
+ "shift_note": "OpenStreetMap lines here sit beside the cut runs on aerial photos (tools/align_trails.py --shift, 2026-11-20): the whole map is moved this many metres east and north",
+ "drop_ways": {
+  "1490999970": "unnamed 739 m run (OpenStreetMap, 2026-03) from the summit beside Blueberry Patch, 25 to 50 m to its east: on the aerial photo it crosses unbroken forest while Blueberry Patch sits on the cut, and the resort's map shows no second run there (hand check 2026-12-20, #487)"
+ }
 }

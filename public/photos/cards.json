@@ -345,8 +345,8 @@
   "lifts": 18
  },
  "attitash-mountain": {
-  "made": "2026-11-25",
-  "runs": 72,
+  "made": "2026-12-20",
+  "runs": 73,
   "lifts": 8
  },
  "auron": {
@@ -615,8 +615,8 @@
   "lifts": 15
  },
  "black-mountain": {
-  "made": "2026-12-13",
-  "runs": 65,
+  "made": "2026-12-20",
+  "runs": 59,
   "lifts": 5
  },
  "black-river-basin": {
@@ -775,8 +775,8 @@
   "lifts": 11
  },
  "bretton-woods": {
-  "made": "2026-11-25",
-  "runs": 105,
+  "made": "2026-12-20",
+  "runs": 104,
   "lifts": 9
  },
  "brevent-flegere-chamonix": {
@@ -825,8 +825,8 @@
   "lifts": 8
  },
  "bromont-montagne-d-experience": {
-  "made": "2026-11-25",
-  "runs": 107,
+  "made": "2026-12-20",
+  "runs": 104,
   "lifts": 11
  },
  "bruce-mound-winter-sports": {
@@ -1270,9 +1270,9 @@
   "lifts": 3
  },
  "cranmore-mountain": {
-  "made": "2026-11-25",
+  "made": "2026-12-20",
   "runs": 55,
-  "lifts": 8
+  "lifts": 7
  },
  "crested-butte-mountain": {
   "made": "2026-11-25",
@@ -3560,7 +3560,7 @@
   "lifts": 3
  },
  "mont-orford": {
-  "made": "2026-11-25",
+  "made": "2026-12-20",
   "runs": 59,
   "lifts": 8
  },
@@ -3605,9 +3605,9 @@
   "lifts": 7
  },
  "mont-tremblant-mont-tremblant": {
-  "made": "2026-11-25",
-  "runs": 114,
-  "lifts": 14
+  "made": "2026-12-19",
+  "runs": 115,
+  "lifts": 15
  },
  "montage-mountain": {
   "made": "2026-12-13",
@@ -6505,8 +6505,8 @@
   "lifts": 9
  },
  "wildcat-mountain": {
-  "made": "2026-11-25",
-  "runs": 47,
+  "made": "2026-12-20",
+  "runs": 50,
   "lifts": 4
  },
  "wildhaus": {
