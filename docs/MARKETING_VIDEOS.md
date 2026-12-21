@@ -53,14 +53,17 @@ take as they are.
 - **Only what is released:** a feature merged but not yet in a published release (such as "Invite your crew", #607) is
   left out until a release includes it. Render from a checkout of the live release's tag when `main` is ahead of it
   (`SHOTS_ORIGIN` points the tools at that checkout's server).
-- **Every word stays inside the safe zone** (owner, 2026-12-20): every word, card, badge and logo inside x 140..940,
-  y 210..1500 of the 1080 x 1920 picture (70..470, 105..750 in the tools' 540 x 960 page), clear of TikTok's and
-  Instagram's buttons, caption and progress bar, with the same margin left and right. The picture itself still fills
-  the frame. Long mountain names get a smaller title so their longest word fits (`fitTitle` in `social.mjs`).
+- **Every word stays inside the safe zone** (owner, 2026-12-20; measured on the owner's iPhone, 2026-12-21): every
+  word, card, badge and logo inside x 200..880, y 260..1500 of the 1080 x 1920 picture (100..440, 130..750 in the
+  tools' 540 x 960 page), clear of TikTok's and Instagram's buttons, caption and progress bar, with the same margin left
+  and right. On the owner's iPhone TikTok crops about 45 px off each side, its right-hand buttons start at about x 905,
+  its search bar ends at about y 250 and the location tag starts at about y 1520. The picture itself still fills
+  the frame. A title that would spill out gets smaller in the page until it fits (`fitTitles` in `social.mjs`), and the lines
+  above titles and on the end card stay on one line.
   `--safe` draws the zone as a red dashed box on the picture (use it with `--stills`), and both tools warn
   ("outside the safe zone") about any word that leaves it while a video is made, checked every half second.
   `tests/smoke/marketing-safe.mjs` (in `npm run smoke`) lays out every kind of video with the longest names and
-  largest numbers there are and fails when a box leaves the zone. Only a panel sliding between two weather pages
+  largest numbers there are, and every mountain's name as a title, and fails when a box leaves the zone. Only a panel sliding between two weather pages
   crosses the edge, for about half a second, while it fades. Covers keep their own rule below.
 - **Every video has a cover**, `<video>-cover.jpg` next to it (`flyover-jay-peak.mp4` → `flyover-jay-peak-cover.jpg`),
   1080 x 1920, every word inside the middle 1080 x 1440 so the profile grid's 3:4 crop keeps it whole. The frame is

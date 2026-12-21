@@ -5,7 +5,7 @@
 // must keep every word, card and badge inside SAFE. No app or map is needed: only the overlay is drawn.
 import { chromium } from 'playwright';
 import { readFileSync } from 'node:fs';
-import { CSS, W, H, SAFE, safeCheck, overlay } from '../../tools/marketing/social.mjs';
+import { CSS, W, H, SAFE, safeCheck, fitTitles, overlay } from '../../tools/marketing/social.mjs';
 
 const font = (f) => 'data:font/woff2;base64,' + readFileSync(f).toString('base64');
 const FONTS = `@font-face { font-family: "Bowlby One"; src: url(${font('public/fonts/bowlby-one.woff2')}) format("woff2"); }
@@ -29,6 +29,8 @@ const jobs = [
   { kind: 'guess', resort: A, options: [A, B] },
   { kind: 'reveal', resort: A, answer: A },
 ];
+// every mountain's name as the largest title (the story reveal's): a short name in wide letters can overflow too
+for (const r of index) if (r !== A) jobs.push({ kind: 'reveal', resort: r, answer: r });
 
 const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined });
 const page = await browser.newPage({ viewport: { width: W, height: H } });
@@ -36,11 +38,12 @@ const bad = [];
 for (const job of jobs) {
   await page.setContent(`<!doctype html><html><head><style>${FONTS}${CSS}</style></head><body style="margin:0;background:#123"><div id="app"></div><div id="mk">${overlay(job)}</div></body></html>`);
   await page.evaluate(() => document.fonts.ready);
-  for (const v of await page.evaluate(safeCheck, [SAFE, true])) bad.push(`${job.kind}${job.card ? (job.card.today ? ' today' : ' tomorrow') : ''}: "${v[0]}" at ${v.slice(1).join(', ')}`);
+  await page.evaluate(fitTitles);
+  for (const v of await page.evaluate(safeCheck, [SAFE, true])) bad.push(`${job.kind}${job.kind === 'reveal' ? ` ${job.answer.name}` : ''}${job.card ? (job.card.today ? ' today' : ' tomorrow') : ''}: "${v[0]}" at ${v.slice(1).join(', ')}`);
 }
 await browser.close();
 if (bad.length) {
   console.error(`marketing videos: words outside the safe zone x ${SAFE.x0}..${SAFE.x1}, y ${SAFE.y0}..${SAFE.y1} (CSS px):\n  ${bad.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`marketing videos: every overlay inside the safe zone (${jobs.length} layouts, names up to "${A.name}")`);
+console.log(`marketing videos: every overlay inside the safe zone (${jobs.length} layouts, every mountain's name, names up to "${A.name}")`);
