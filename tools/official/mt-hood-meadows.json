@@ -1,6 +1,6 @@
 {
- "source": "Mt. Hood Meadows 2026-27 trail map from skimap.org (map id 49541), read from the picture",
- "fetched": "2026-12-14",
+ "source": "Mt. Hood Meadows 2026-27 trail map from skimap.org (map id 49541), read from the picture; read again 2026-12-20 (skimap.org 49541, the same 2026-27 map)",
+ "fetched": "2026-12-20",
  "runs": {
   "1 Bowl": 2,
   "1/2 Moon Bowl": 3,
@@ -50,7 +50,6 @@
   "Heather Woods": 3,
   "Highlands": 3,
   "Hinterlands": 3,
-  "Hood River Meadow": 0,
   "I Hear Cars": 1,
   "Inner Limits": 1,
   "JD's": 3,
@@ -110,7 +109,6 @@
   "Titan": 2,
   "Trillium": 0,
   "Twilight Bowl": 3,
-  "Upper HRM Lodge": 0,
   "Vista Ridge": 0,
   "Voyager": 1,
   "Wall Flower": 1,
@@ -129,7 +127,9 @@
   "Forest Park": "freestyle terrain",
   "Naster Park": "terrain park",
   "Banked Slalom": "freestyle terrain",
-  "The Zoo": "freestyle terrain"
+  "The Zoo": "freestyle terrain",
+  "Hood River Meadow": "Nordic trail: the 2026-27 map marks it with the striped Nordic marker, as Meadows Creek and the other Nordic Center trails",
+  "Upper HRM Lodge": "Nordic trail: the 2026-27 map marks it with the striped Nordic marker, as Meadows Creek and the other Nordic Center trails"
  },
  "lifts": [
   "Ballroom Carpet",
@@ -144,18 +144,5 @@
   "Stadium Express",
   "Vista Express"
  ],
- "left_untraced": {
-  "Elk Cliffs": "on the 2026-27 trail map; not in OpenStreetMap and not traced",
-  "Endor": "on the 2026-27 trail map; not in OpenStreetMap and not traced",
-  "Hinterlands": "on the 2026-27 trail map; not in OpenStreetMap and not traced",
-  "Hood River Meadow": "on the 2026-27 trail map; not in OpenStreetMap and not traced",
-  "I Hear Cars": "on the 2026-27 trail map; not in OpenStreetMap and not traced",
-  "Jigsaw": "on the 2026-27 trail map; not in OpenStreetMap and not traced",
-  "Lower Outrigger": "on the 2026-27 trail map; not in OpenStreetMap and not traced",
-  "Lucky Lady": "on the 2026-27 trail map; not in OpenStreetMap and not traced",
-  "Outrigger": "on the 2026-27 trail map; not in OpenStreetMap and not traced",
-  "Picnic Rock": "on the 2026-27 trail map; not in OpenStreetMap and not traced",
-  "Super Bowl": "on the 2026-27 trail map; not in OpenStreetMap and not traced",
-  "Upper HRM Lodge": "on the 2026-27 trail map; not in OpenStreetMap and not traced"
- }
+ "notes_trace": "2026-12-20: Lucky Lady, Jigsaw, I Hear Cars, Endor, Elk Cliffs, Picnic Rock, Hinterlands and Super Bowl drawn by hand (approximate, extra_trails); Outrigger and Lower Outrigger are OpenStreetMap's Park Place and Boardwalk (way_names)"
 }

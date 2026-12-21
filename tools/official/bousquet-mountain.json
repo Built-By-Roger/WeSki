@@ -1,21 +1,92 @@
 {
- "source": "Bousquet trail map 2025",
- "fetched": "2026-12-14",
+ "source": "Bousquet Mountain trail map (bousquetmountain.com/wp-content/uploads/2025/10/Trail-Map-1.pdf, PDF made 2025-10-30, the newest); trail names also on bousquetmountain.com/lift-trail-status/ (read 2026-12-20; names only, no ratings)",
+ "fetched": "2026-12-20",
  "runs": {
-  "Dino's Chute": 2,
   "Drifter": 0,
-  "East Slope": 1,
-  "Easy Rider": 1,
-  "Grand Slalom": 2,
-  "Harris Slope": 1,
-  "Jewett": 2,
-  "Lower Beeline": 1,
-  "Main Street": 1,
-  "Nikki's Run": 2,
   "North Slope": 0,
+  "Louise's Folly": 3,
+  "Roberto's Chute": 3,
+  "Icicles": 3,
+  "Jewett": 2,
   "Parker Trail": 2,
+  "Dino's Chute": 2,
+  "Upper Beeline": 2,
+  "Nikki's Run": 2,
+  "Grand Slalom": 2,
+  "Easy Rider": 1,
+  "Upper Main Street": 1,
+  "Lower Main Street": 1,
+  "Lower Beeline": 1,
   "Russell Slope": 1,
-  "Upper Beeline": 2
+  "East Slope": 1,
+  "Harris Slope": 1,
+  "Upper West Grand": 1,
+  "Lower West Grand": 1,
+  "Cindy's Way": 0
  },
- "blue_black": []
+ "blue_black": [],
+ "lifts": [
+  "Yellow Chair",
+  "Blue Chair",
+  "Beginner Area Carpet",
+  "Tube Town Carpet"
+ ],
+ "lifts_source": "Bousquet Mountain trail map (bousquetmountain.com/wp-content/uploads/2025/10/Trail-Map-1.pdf, PDF made 2025-10-30, the newest): Yellow Chair (triple), Blue Chair (double), Beginner Area Carpet, Tube Town Carpet",
+ "changes": [
+  {
+   "run": "Louise's Folly",
+   "from": 2,
+   "to": 3,
+   "source": "Bousquet Mountain trail map (bousquetmountain.com/wp-content/uploads/2025/10/Trail-Map-1.pdf, PDF made 2025-10-30, the newest): a double black diamond (Extremely Difficult) beside its name",
+   "date": "2026-12-20",
+   "method": "eye",
+   "first_read_by": "hand check session, zoomed crop",
+   "second_read": {
+    "to": 3,
+    "by": "second reader given only the map crop and the legend",
+    "date": "2026-12-20"
+   }
+  },
+  {
+   "run": "Roberto's Chute",
+   "from": 2,
+   "to": 3,
+   "source": "Bousquet Mountain trail map (bousquetmountain.com/wp-content/uploads/2025/10/Trail-Map-1.pdf, PDF made 2025-10-30, the newest): a double black diamond (Extremely Difficult) beside its name",
+   "date": "2026-12-20",
+   "method": "eye",
+   "first_read_by": "hand check session, zoomed crop",
+   "second_read": {
+    "to": 3,
+    "by": "second reader given only the map crop and the legend",
+    "date": "2026-12-20"
+   }
+  },
+  {
+   "run": "Icicles",
+   "from": 2,
+   "to": 3,
+   "source": "Bousquet Mountain trail map (bousquetmountain.com/wp-content/uploads/2025/10/Trail-Map-1.pdf, PDF made 2025-10-30, the newest): a double black diamond (Extremely Difficult) beside its name",
+   "date": "2026-12-20",
+   "method": "eye",
+   "first_read_by": "hand check session, zoomed crop",
+   "second_read": {
+    "to": 3,
+    "by": "second reader given only the map crop and the legend",
+    "date": "2026-12-20"
+   }
+  }
+ ],
+ "hide": {
+  "Tube Town": {
+   "reason": "the snow-tubing lanes (Tube Town), not a ski run: the map marks it with the tube-town symbol and the site lists tubing apart from the trails",
+   "sources": [
+    "Bousquet Mountain trail map (PDF made 2025-10-30)",
+    "bousquetmountain.com/lift-trail-status/ (read 2026-12-20)"
+   ],
+   "kind": "other"
+  }
+ },
+ "confirm": {
+  "Cindy's Way": "bousquetmountain.com/lift-trail-status/ (read 2026-12-20): \"Cindy's Way - Beginner Area\"; the map shows the beginner area by the Beginner Area Carpet without a run name; rated green as the beginner area"
+ }
 }

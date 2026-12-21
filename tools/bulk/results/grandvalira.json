@@ -1,25 +1,27 @@
 {
  "id": "grandvalira",
  "reachable": [
-  256,
-  256
+  249,
+  249
  ],
  "auto_joins": 3,
  "rule_joins": [],
  "stuck_lift_ends": [],
  "climbing_runs": 0,
  "raised": 0,
- "official": null,
+ "official": [
+  131,
+  127,
+  0
+ ],
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
  },
  "notes": [
-  "the resort's outline relation/3445954 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
-  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): TC Funicamp 2 (rides both ways)",
-  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): TC Funicamp 1 (rides both ways)"
+  "the resort's outline relation/3445954 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)"
  ],
- "seconds": 160,
+ "seconds": 314,
  "failed": null,
- "built": "2026-12-13"
+ "built": "2026-12-20"
 }

@@ -361,7 +361,8 @@
   "SG 3": "Steep Gully 3",
   "SG 4": "Steep Gully 4",
   "SG 5": "Steep Gully 5",
-  "1st Alley - David's Run": "David's Run"
+  "1st Alley - David's Run": "David's Run",
+  "Below the Traverse": "Lower East Wall"
  },
  "not_runs": {
   "Tree Chutes 1-8": "one report line for the eight East Wall tree chutes, listed on the map as 1st to 8th Tree Chute",
@@ -377,18 +378,34 @@
   "North Falls": "East Wall line named in OpenStreetMap only; not on the resort trail report (mtnpowder feed, East Wall area lists Land of the Giants, North Pole, Corner Chute, the Y chutes, Tree Chutes, Snorkel Nose, Willy's Wide, Below the Traverse); its top is reached by nothing on the map",
   "TJ's Cornice": "East Wall line named in OpenStreetMap only; not on the resort trail report (mtnpowder feed, East Wall area lists Land of the Giants, North Pole, Corner Chute, the Y chutes, Tree Chutes, Snorkel Nose, Willy's Wide, Below the Traverse); its top is reached by nothing on the map",
   "Hershey Highway": "East Wall line named in OpenStreetMap only; not on the resort trail report (mtnpowder feed, East Wall area lists Land of the Giants, North Pole, Corner Chute, the Y chutes, Tree Chutes, Snorkel Nose, Willy's Wide, Below the Traverse); its top is reached by nothing on the map",
-  "Birthday Chute": "East Wall line named in OpenStreetMap only; not on the resort trail report (mtnpowder feed, East Wall area lists Land of the Giants, North Pole, Corner Chute, the Y chutes, Tree Chutes, Snorkel Nose, Willy's Wide, Below the Traverse); its top is reached by nothing on the map"
+  "Birthday Chute": "East Wall line named in OpenStreetMap only; not on the resort trail report (mtnpowder feed, East Wall area lists Land of the Giants, North Pole, Corner Chute, the Y chutes, Tree Chutes, Snorkel Nose, Willy's Wide, Below the Traverse); its top is reached by nothing on the map",
+  "The Humbugs": "East Wall chute named in OpenStreetMap only; not on the resort's 2025-26 trail map (the East Wall shows only Corner Chute, Snorkel Nose, Willy's Wide and North Pole) nor on the trail report (mtnpowder feed 2026-12-19)",
+  "Hidden Chute": "East Wall chute named in OpenStreetMap only; not on the resort's 2025-26 trail map (the East Wall shows only Corner Chute, Snorkel Nose, Willy's Wide and North Pole) nor on the trail report (mtnpowder feed 2026-12-19)",
+  "1st Notch": "East Wall chute named in OpenStreetMap only; not on the resort's 2025-26 trail map (the East Wall shows only Corner Chute, Snorkel Nose, Willy's Wide and North Pole) nor on the trail report (mtnpowder feed 2026-12-19)",
+  "2nd Notch": "East Wall chute named in OpenStreetMap only; not on the resort's 2025-26 trail map (the East Wall shows only Corner Chute, Snorkel Nose, Willy's Wide and North Pole) nor on the trail report (mtnpowder feed 2026-12-19)",
+  "West Vertical": "East Wall chute named in OpenStreetMap only; not on the resort's 2025-26 trail map (the East Wall shows only Corner Chute, Snorkel Nose, Willy's Wide and North Pole) nor on the trail report (mtnpowder feed 2026-12-19)",
+  "East Vertical": "East Wall chute named in OpenStreetMap only; not on the resort's 2025-26 trail map (the East Wall shows only Corner Chute, Snorkel Nose, Willy's Wide and North Pole) nor on the trail report (mtnpowder feed 2026-12-19)",
+  "Narrow North Pole": "East Wall chute named in OpenStreetMap only; not on the resort's 2025-26 trail map (the East Wall shows only Corner Chute, Snorkel Nose, Willy's Wide and North Pole) nor on the trail report (mtnpowder feed 2026-12-19)",
+  "North Pole Coulair": "East Wall chute named in OpenStreetMap only; not on the resort's 2025-26 trail map (the East Wall shows only Corner Chute, Snorkel Nose, Willy's Wide and North Pole) nor on the trail report (mtnpowder feed 2026-12-19)",
+  "Jet Chute": "East Wall chute named in OpenStreetMap only; not on the resort's 2025-26 trail map (the East Wall shows only Corner Chute, Snorkel Nose, Willy's Wide and North Pole) nor on the trail report (mtnpowder feed 2026-12-19)",
+  "Sex Favors": "East Wall chute named in OpenStreetMap only; not on the resort's 2025-26 trail map (the East Wall shows only Corner Chute, Snorkel Nose, Willy's Wide and North Pole) nor on the trail report (mtnpowder feed 2026-12-19)",
+  "Booger Ramp": "East Wall chute named in OpenStreetMap only; not on the resort's 2025-26 trail map (the East Wall shows only Corner Chute, Snorkel Nose, Willy's Wide and North Pole) nor on the trail report (mtnpowder feed 2026-12-19)",
+  "Booger Snot": "East Wall chute named in OpenStreetMap only; not on the resort's 2025-26 trail map (the East Wall shows only Corner Chute, Snorkel Nose, Willy's Wide and North Pole) nor on the trail report (mtnpowder feed 2026-12-19)"
  },
  "left_untraced": {
-  "Below the Traverse": "listed by the resort; not in OpenStreetMap and not traced (no trail map placement checked)",
-  "Black Forest": "listed by the resort; not in OpenStreetMap and not traced (no trail map placement checked)",
-  "Davo": "listed by the resort; not in OpenStreetMap and not traced (no trail map placement checked)",
-  "Gentlings -Meadow": "listed by the resort; not in OpenStreetMap and not traced (no trail map placement checked)",
-  "Gentlings-Fingers": "listed by the resort; not in OpenStreetMap and not traced (no trail map placement checked)",
-  "Gentlings-Gully": "listed by the resort; not in OpenStreetMap and not traced (no trail map placement checked)",
-  "Middle Columbine": "listed by the resort; not in OpenStreetMap and not traced (no trail map placement checked)",
-  "Upper Columbine": "listed by the resort; not in OpenStreetMap and not traced (no trail map placement checked)",
-  "West Wall Road": "listed by the resort; not in OpenStreetMap and not traced (no trail map placement checked)",
-  "Willy's Wide": "listed by the resort; not in OpenStreetMap and not traced (no trail map placement checked)"
- }
+  "Black Forest": "listed by the resort; not in OpenStreetMap and not drawn on the resort's 2025-26 trail map (front side or the Montezuma Bowl map), so there is no placement to draw from",
+  "Davo": "listed by the resort; not in OpenStreetMap and not drawn on the resort's 2025-26 trail map (front side or the Montezuma Bowl map), so there is no placement to draw from",
+  "Gentlings -Meadow": "listed by the resort; not in OpenStreetMap and not drawn on the resort's 2025-26 trail map (front side or the Montezuma Bowl map), so there is no placement to draw from",
+  "Gentlings-Fingers": "listed by the resort; not in OpenStreetMap and not drawn on the resort's 2025-26 trail map (front side or the Montezuma Bowl map), so there is no placement to draw from",
+  "Gentlings-Gully": "listed by the resort; not in OpenStreetMap and not drawn on the resort's 2025-26 trail map (front side or the Montezuma Bowl map), so there is no placement to draw from",
+  "Middle Columbine": "listed by the resort; not in OpenStreetMap and not drawn on the resort's 2025-26 trail map (front side or the Montezuma Bowl map), so there is no placement to draw from",
+  "Upper Columbine": "listed by the resort; not in OpenStreetMap and not drawn on the resort's 2025-26 trail map (front side or the Montezuma Bowl map), so there is no placement to draw from",
+  "West Wall Road": "listed by the resort; not in OpenStreetMap and not drawn on the resort's 2025-26 trail map (front side or the Montezuma Bowl map), so there is no placement to draw from",
+  "Willy's Wide": "listed by the resort (double black) and labelled on the 2025-26 trail map between Snorkel Nose and the Via Ferrata, but not in OpenStreetMap; the resort's own blog (2015) has patrol reaching it past North Pole, around the back, so which East Wall chute it is cannot be settled from the map and photo, and a double-black line in the wrong chute is worse than none"
+ },
+ "confirm": {
+  "East Wall Traverse": "drawn and labelled EAST WALL TRAVERSE on the resort's 2025-26 trail map; the way in to all East Wall terrain",
+  "Lower East Wall": "labelled LOWER EAST WALL (double black) on the resort's 2025-26 trail map below the East Wall Traverse; the trail report calls it Below the Traverse (double black)"
+ },
+ "note_same_as": "'Below the Traverse' (feed, double black) is the slope the 2025-26 trail map labels LOWER EAST WALL (double black), directly below the East Wall Traverse; OpenStreetMap's Lower East Wall line lies there"
 }

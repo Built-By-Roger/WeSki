@@ -52,5 +52,13 @@
   "993528432": "an off-piste zone (named Hors-piste, groomed: backcountry) that no lift or run reaches in OpenStreetMap; left off the map rather than sending directions into ungroomed off-piste terrain",
   "993528433": "an off-piste zone (named Hors-piste, groomed: backcountry) that no lift or run reaches in OpenStreetMap; left off the map rather than sending directions into ungroomed off-piste terrain",
   "993528434": "an off-piste zone (named Hors-piste, groomed: backcountry) that no lift or run reaches in OpenStreetMap; left off the map rather than sending directions into ungroomed off-piste terrain"
- }
+ },
+ "way_names": {
+  "198548298": "Tapis magique sommet",
+  "198548302": "Téléski secteur débutant sommet",
+  "1373769130": "Tapis magique base",
+  "1373769131": "Tapis magique base",
+  "1373769132": "Téléski secteur débutant base"
+ },
+ "way_names_note": "Lifts (hand check 2026-12-20, #487): named as on the resort's lift status page (lemassif.com, Remontées, pistes et damage): the summit carpet and platter, and the two base carpets and the base platter (OpenStreetMap: Tapis Magique, Téléski secteur débutant, Magic carpet, Base Learning Area Platter Lift)"
 }

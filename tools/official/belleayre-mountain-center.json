@@ -69,17 +69,94 @@
   "Running Bear"
  ],
  "hide": {
-  "Big Indian": "mapped in OpenStreetMap on the former Highmount ski area beside Belleayre; not on the 2024-26 trail map",
-  "Catskill": "mapped in OpenStreetMap on the former Highmount ski area beside Belleayre; not on the 2024-26 trail map",
-  "Delaware Local": "mapped in OpenStreetMap on the former Highmount ski area beside Belleayre; not on the 2024-26 trail map",
-  "Deleware": "mapped in OpenStreetMap on the former Highmount ski area beside Belleayre; not on the 2024-26 trail map",
-  "Deleware Express": "mapped in OpenStreetMap on the former Highmount ski area beside Belleayre; not on the 2024-26 trail map",
-  "Dry Brook": "mapped in OpenStreetMap on the former Highmount ski area beside Belleayre; not on the 2024-26 trail map",
-  "Highmount": "mapped in OpenStreetMap on the former Highmount ski area beside Belleayre; not on the 2024-26 trail map",
-  "Rip Van Winkle": "mapped in OpenStreetMap on the former Highmount ski area beside Belleayre; not on the 2024-26 trail map",
-  "Spring Glen": "mapped in OpenStreetMap on the former Highmount ski area beside Belleayre; not on the 2024-26 trail map",
-  "Down Under": "mapped in OpenStreetMap on the former Highmount ski area beside Belleayre; not on the 2024-26 trail map",
-  "Glide": "mapped in OpenStreetMap on the former Highmount ski area beside Belleayre; not on the 2024-26 trail map",
+  "Big Indian": {
+   "reason": "on the former Highmount ski area beside Belleayre, which has no lifts today; not on Belleayre's 2024-26 trail map, and OpenStreetMap tags it backcountry",
+   "kind": "closed",
+   "sources": [
+    "Belleayre 2024-26 trail map (skimap.org map 39221)",
+    "OpenStreetMap: piste:grooming=backcountry, no lifts on that slope"
+   ]
+  },
+  "Catskill": {
+   "reason": "on the former Highmount ski area beside Belleayre, which has no lifts today; not on Belleayre's 2024-26 trail map, and OpenStreetMap tags it backcountry",
+   "kind": "closed",
+   "sources": [
+    "Belleayre 2024-26 trail map (skimap.org map 39221)",
+    "OpenStreetMap: piste:grooming=backcountry, no lifts on that slope"
+   ]
+  },
+  "Delaware Local": {
+   "reason": "on the former Highmount ski area beside Belleayre, which has no lifts today; not on Belleayre's 2024-26 trail map, and OpenStreetMap tags it backcountry",
+   "kind": "closed",
+   "sources": [
+    "Belleayre 2024-26 trail map (skimap.org map 39221)",
+    "OpenStreetMap: piste:grooming=backcountry, no lifts on that slope"
+   ]
+  },
+  "Deleware": {
+   "reason": "on the former Highmount ski area beside Belleayre, which has no lifts today; not on Belleayre's 2024-26 trail map, and OpenStreetMap tags it backcountry",
+   "kind": "closed",
+   "sources": [
+    "Belleayre 2024-26 trail map (skimap.org map 39221)",
+    "OpenStreetMap: piste:grooming=backcountry, no lifts on that slope"
+   ]
+  },
+  "Deleware Express": {
+   "reason": "on the former Highmount ski area beside Belleayre, which has no lifts today; not on Belleayre's 2024-26 trail map, and OpenStreetMap tags it backcountry",
+   "kind": "closed",
+   "sources": [
+    "Belleayre 2024-26 trail map (skimap.org map 39221)",
+    "OpenStreetMap: piste:grooming=backcountry, no lifts on that slope"
+   ]
+  },
+  "Dry Brook": {
+   "reason": "on the former Highmount ski area beside Belleayre, which has no lifts today; not on Belleayre's 2024-26 trail map, and OpenStreetMap tags it backcountry",
+   "kind": "closed",
+   "sources": [
+    "Belleayre 2024-26 trail map (skimap.org map 39221)",
+    "OpenStreetMap: piste:grooming=backcountry, no lifts on that slope"
+   ]
+  },
+  "Highmount": {
+   "reason": "on the former Highmount ski area beside Belleayre, which has no lifts today; not on Belleayre's 2024-26 trail map, and OpenStreetMap tags it backcountry",
+   "kind": "closed",
+   "sources": [
+    "Belleayre 2024-26 trail map (skimap.org map 39221)",
+    "OpenStreetMap: piste:grooming=backcountry, no lifts on that slope"
+   ]
+  },
+  "Rip Van Winkle": {
+   "reason": "on the former Highmount ski area beside Belleayre, which has no lifts today; not on Belleayre's 2024-26 trail map, and OpenStreetMap tags it backcountry",
+   "kind": "closed",
+   "sources": [
+    "Belleayre 2024-26 trail map (skimap.org map 39221)",
+    "OpenStreetMap: piste:grooming=backcountry, no lifts on that slope"
+   ]
+  },
+  "Spring Glen": {
+   "reason": "on the former Highmount ski area beside Belleayre, which has no lifts today; not on Belleayre's 2024-26 trail map, and OpenStreetMap tags it backcountry",
+   "kind": "closed",
+   "sources": [
+    "Belleayre 2024-26 trail map (skimap.org map 39221)",
+    "OpenStreetMap: piste:grooming=backcountry, no lifts on that slope"
+   ]
+  },
+  "Down Under": {
+   "reason": "on the former Highmount ski area beside Belleayre, which has no lifts today; not on Belleayre's 2024-26 trail map, and OpenStreetMap tags it backcountry",
+   "kind": "closed",
+   "sources": [
+    "Belleayre 2024-26 trail map (skimap.org map 39221)",
+    "OpenStreetMap: piste:grooming=backcountry, no lifts on that slope"
+   ]
+  },
+  "Glide": {
+   "reason": "on the former Highmount ski area beside Belleayre, which has no lifts today; not on Belleayre's 2024-26 trail map, and OpenStreetMap tags it backcountry",
+   "kind": "closed",
+   "sources": [
+    "Belleayre 2024-26 trail map (skimap.org map 39221)",
+    "OpenStreetMap: piste:grooming=backcountry, no lifts on that slope"
+   ]
+  },
   "way 1362769395": "a second piece named Esopus in OpenStreetMap on the former Highmount slope, apart from the ski area; the trail map's Esopus is the run beside Big T Glade"
  },
  "kept_harder": {

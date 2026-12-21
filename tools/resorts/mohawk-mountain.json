@@ -44,5 +44,11 @@
   }
  ],
  "shift_m": [-18, 3],
- "shift_note": "OpenStreetMap lines here sit beside the cut runs on aerial photos (tools/align_trails.py --shift, 2026-11-20): the whole map is moved this many metres east and north"
+ "shift_note": "OpenStreetMap lines here sit beside the cut runs on aerial photos (tools/align_trails.py --shift, 2026-11-20): the whole map is moved this many metres east and north",
+ "rename": {
+  "Arrowhead Triple": "Arrowhead Triple Chair",
+  "Deer Run Triple": "Deer Run Triple Chair",
+  "Mohawk Triple": "Mohawk Triple Chair",
+  "Nutmeg Triple": "Nutmeg Triple Chair"
+ }
 }

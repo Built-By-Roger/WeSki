@@ -93,7 +93,43 @@
   "Skiweg Laret-West": "Samnaun Laret: a hamlet at the bottom of runs 60 and 61 with no lift of its own; skiers ride the free ski bus back to Samnaun Dorf and the Ravaisch lifts",
   "60 Alp Trida-Samnaun Laret": "Samnaun Laret: a hamlet at the bottom of runs 60 and 61 with no lift of its own; skiers ride the free ski bus back to Samnaun Dorf and the Ravaisch lifts",
   "61": "Samnaun Laret: a hamlet at the bottom of runs 60 and 61 with no lift of its own; skiers ride the free ski bus back to Samnaun Dorf and the Ravaisch lifts",
-  "(unnamed run 301)": "Samnaun Laret: a hamlet at the bottom of runs 60 and 61 with no lift of its own; skiers ride the free ski bus back to Samnaun Dorf and the Ravaisch lifts",
+  "(unnamed run 300)": "Samnaun Laret: a hamlet at the bottom of runs 60 and 61 with no lift of its own; skiers ride the free ski bus back to Samnaun Dorf and the Ravaisch lifts",
   "Skiweg Compatsch": "Samnaun Laret: a hamlet at the bottom of runs 60 and 61 with no lift of its own; skiers ride the free ski bus back to Samnaun Dorf and the Ravaisch lifts"
- }
+ },
+ "skip_pois": [
+  "Aufbahrungsstube",
+  "Carport Stenico",
+  "Garage Jungmann",
+  "Gemeinde Ischgl Mathon",
+  "Kinderkrippe Sausewind",
+  "Landwirtschäftliche Garage Pfeifer",
+  "Mitarbeiterhaus Silvretta Seilbahn",
+  "Panoramatafel Ischgl",
+  "Pfarramt",
+  "Royal Südflügel",
+  "Royal Westflügel",
+  "Sägewerk Ischgl",
+  "Volksschule Ischgl",
+  "Widum",
+  "Zugang Dorfmitte",
+  "alte Garage Jehle",
+  "fire & ice Home (Mitarbeiterwohnhaus)",
+  "landw. Garage Jehle",
+  "landw. Garage Stinas"
+ ],
+ "skip_pois_note": "hand check 2026-12-20 (#487): a funeral parlour, garages and carports, staff housing, a sawmill, two information boards, two hotel wings, a station entrance, a crèche, a school, the parish office and the rectory: not places a skier goes to",
+ "extra_trails": [
+  {
+   "name": "Übungspisten Mathon",
+   "pts": [
+    [10.23867, 46.99005],
+    [10.239, 46.98915],
+    [10.23968, 46.98812],
+    [10.23988, 46.987],
+    [10.2401, 46.98645],
+    [10.2403, 46.98634]
+   ],
+   "note": "Drawn by hand 2026-12-20 (#487): the resort lists this blue practice slope beside the Übungslift Mathon (winter.intermaps.com/silvretta_arena/data) and OpenStreetMap does not draw it. Line on the open meadow about 35 m west of the lift on the basemap.at orthophoto, from the lift's top to its base."
+  }
+ ]
 }

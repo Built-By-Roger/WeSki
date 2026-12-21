@@ -110,7 +110,8 @@
   "Winston": 3,
   "Wonder Bowl": 3,
   "Zagava": 3,
-  "Zdarsky": 3
+  "Zdarsky": 3,
+  "Bambi Glade": 0
  },
  "blue_black": [],
  "lifts": [
@@ -126,5 +127,149 @@
   "Rueggli",
   "Zipper 1",
   "Zipper 2"
+ ],
+ "hide": {
+  "Waterfowl": {
+   "reason": "not on the resort's 2026-27 trail map nor its 2026 map; OpenStreetMap draws it across the West Basin chutes",
+   "sources": [
+    "Taos Ski Valley 2026-27 trail map (W27, skitaos.com/the-mountain/trail-map), read 2026-12-20",
+    "Taos Ski Valley 2026 trail map (skimap.org 48818), read 2026-12-20"
+   ],
+   "kind": "not_on_list"
+  },
+  "Chicken Blitz": {
+   "reason": "not on the resort's 2026-27 trail map nor its 2026 map; OpenStreetMap draws a traverse from Castor across Reforma and Lift 2, which the map does not show",
+   "sources": [
+    "Taos Ski Valley 2026-27 trail map (W27, skitaos.com/the-mountain/trail-map), read 2026-12-20",
+    "Taos Ski Valley 2026 trail map (skimap.org 48818), read 2026-12-20"
+   ],
+   "kind": "not_on_list"
+  },
+  "Donkey": {
+   "reason": "not on the resort's 2026-27 trail map nor its 2026 map; a short line below the West Basin chutes",
+   "sources": [
+    "Taos Ski Valley 2026-27 trail map (W27, skitaos.com/the-mountain/trail-map), read 2026-12-20",
+    "Taos Ski Valley 2026 trail map (skimap.org 48818), read 2026-12-20"
+   ],
+   "kind": "not_on_list"
+  },
+  "North Face": {
+   "reason": "not on the resort's 2026-27 trail map nor its 2026 map; OpenStreetMap puts it between Corner Chute and Tresckow off Highline Ridge, where the map draws nothing",
+   "sources": [
+    "Taos Ski Valley 2026-27 trail map (W27, skitaos.com/the-mountain/trail-map), read 2026-12-20",
+    "Taos Ski Valley 2026 trail map (skimap.org 48818), read 2026-12-20"
+   ],
+   "kind": "not_on_list"
+  },
+  "Cabin Trees": {
+   "reason": "not on the resort's 2026-27 trail map nor its 2026 map; the map shows only Cabin Chute and Lift Shack Chute off Highline Ridge there",
+   "sources": [
+    "Taos Ski Valley 2026-27 trail map (W27, skitaos.com/the-mountain/trail-map), read 2026-12-20",
+    "Taos Ski Valley 2026 trail map (skimap.org 48818), read 2026-12-20"
+   ],
+   "kind": "not_on_list"
+  },
+  "No Name": {
+   "reason": "not on the resort's 2026-27 trail map nor its 2026 map; the map shows only Cabin Chute and Lift Shack Chute off Highline Ridge there",
+   "sources": [
+    "Taos Ski Valley 2026-27 trail map (W27, skitaos.com/the-mountain/trail-map), read 2026-12-20",
+    "Taos Ski Valley 2026 trail map (skimap.org 48818), read 2026-12-20"
+   ],
+   "kind": "not_on_list"
+  },
+  "Patrol Shack": {
+   "reason": "not on the resort's 2026-27 trail map nor its 2026 map; the map shows only Cabin Chute and Lift Shack Chute off Highline Ridge there",
+   "sources": [
+    "Taos Ski Valley 2026-27 trail map (W27, skitaos.com/the-mountain/trail-map), read 2026-12-20",
+    "Taos Ski Valley 2026 trail map (skimap.org 48818), read 2026-12-20"
+   ],
+   "kind": "not_on_list"
+  },
+  "Elevator": {
+   "reason": "not on the resort's 2026-27 trail map nor its 2026 map; a line off West Basin Ridge beside St. Bernard",
+   "sources": [
+    "Taos Ski Valley 2026-27 trail map (W27, skitaos.com/the-mountain/trail-map), read 2026-12-20",
+    "Taos Ski Valley 2026 trail map (skimap.org 48818), read 2026-12-20"
+   ],
+   "kind": "not_on_list"
+  },
+  "The Game Birds": {
+   "reason": "not on the resort's 2026-27 trail map nor its 2026 map; the map shows Muse Bowl, Wonder Bowl and Wild West Glade there",
+   "sources": [
+    "Taos Ski Valley 2026-27 trail map (W27, skitaos.com/the-mountain/trail-map), read 2026-12-20",
+    "Taos Ski Valley 2026 trail map (skimap.org 48818), read 2026-12-20"
+   ],
+   "kind": "not_on_list"
+  },
+  "Godie Chutes": {
+   "reason": "not on the resort's 2026-27 trail map nor its 2026 map; the map shows Muse Bowl, Wonder Bowl and Wild West Glade there",
+   "sources": [
+    "Taos Ski Valley 2026-27 trail map (W27, skitaos.com/the-mountain/trail-map), read 2026-12-20",
+    "Taos Ski Valley 2026 trail map (skimap.org 48818), read 2026-12-20"
+   ],
+   "kind": "not_on_list"
+  },
+  "Hunziker": {
+   "reason": "not on the resort's 2026-27 trail map nor its 2026 map; OpenStreetMap runs it from the Kachina top to Hunziker Bowl, but the map's only run there is Main Street and Hunziker Bowl starts from Easy Trip",
+   "sources": [
+    "Taos Ski Valley 2026-27 trail map (W27, skitaos.com/the-mountain/trail-map), read 2026-12-20",
+    "Taos Ski Valley 2026 trail map (skimap.org 48818), read 2026-12-20"
+   ],
+   "kind": "not_on_list"
+  },
+  "Pipeline": {
+   "reason": "not on the resort's 2026-27 trail map nor its 2026 map; a traverse from Upper Powderhorn toward Bambi",
+   "sources": [
+    "Taos Ski Valley 2026-27 trail map (W27, skitaos.com/the-mountain/trail-map), read 2026-12-20",
+    "Taos Ski Valley 2026 trail map (skimap.org 48818), read 2026-12-20"
+   ],
+   "kind": "not_on_list"
+  },
+  "Raspberry Hill": {
+   "reason": "not on the resort's 2026-27 trail map nor its 2026 map; base area",
+   "sources": [
+    "Taos Ski Valley 2026-27 trail map (W27, skitaos.com/the-mountain/trail-map), read 2026-12-20",
+    "Taos Ski Valley 2026 trail map (skimap.org 48818), read 2026-12-20"
+   ],
+   "kind": "not_on_list"
+  },
+  "Rueggli Beginner's Hill": {
+   "reason": "not on the resort's 2026-27 trail map nor its 2026 map; the map shades this as the beginner area by the Rueggli lift, with no named run",
+   "sources": [
+    "Taos Ski Valley 2026-27 trail map (W27, skitaos.com/the-mountain/trail-map), read 2026-12-20",
+    "Taos Ski Valley 2026 trail map (skimap.org 48818), read 2026-12-20"
+   ],
+   "kind": "not_on_list"
+  },
+  "Free Tacos": {
+   "reason": "not on the resort's 2026-27 trail map nor its 2026 map; the map shades this as the beginner area by Pioneers, with no named run",
+   "sources": [
+    "Taos Ski Valley 2026-27 trail map (W27, skitaos.com/the-mountain/trail-map), read 2026-12-20",
+    "Taos Ski Valley 2026 trail map (skimap.org 48818), read 2026-12-20"
+   ],
+   "kind": "not_on_list"
+  },
+  "Japanese Flag Glade": {
+   "reason": "not on the resort's 2026-27 trail map nor its 2026 map; only Japanese Flag is shown there",
+   "sources": [
+    "Taos Ski Valley 2026-27 trail map (W27, skitaos.com/the-mountain/trail-map), read 2026-12-20",
+    "Taos Ski Valley 2026 trail map (skimap.org 48818), read 2026-12-20"
+   ],
+   "kind": "not_on_list"
+  }
+ },
+ "runs_from_map": {
+  "Bambi Glade": "the W27 map draws a second, green run named Bambi (with a slow-zone mark) between Powderhorn and White Feather Gully, where OpenStreetMap has Bambi Glade; kept under the OpenStreetMap name so it is not confused with the listed blue Bambi, rated green as the map shows it"
+ },
+ "notes_trace": {
+  "Rhoda's": "drawn by hand (approximate) from the W27 map and the aerial photo, 2026-12-20",
+  "High Five": "drawn by hand (approximate) from the W27 map and the aerial photo, 2026-12-20",
+  "Ernie's Run": "drawn by hand (approximate) from the W27 map and the aerial photo, 2026-12-20",
+  "Pollux": "drawn by hand (approximate) from the W27 map and the aerial photo, 2026-12-20",
+  "Jess's": "drawn by hand (approximate) from the W27 map and the aerial photo, 2026-12-20",
+  "Winston": "on the W27 map Winston is a short double-diamond run between Pollux and Reforma below the Castor traverse; on the ground Castor and Reforma are only about 65 m apart and Pollux is drawn midway, so a third line would lie within 12 m of its neighbours and be merged as a double; left for a GPS trace"
+ },
+ "left_untraced": [
+  "Winston"
  ]
 }

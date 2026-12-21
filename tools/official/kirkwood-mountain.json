@@ -1,6 +1,6 @@
 {
- "source": "Kirkwood 2025 winter trail map (skimap.org 38415)",
- "fetched": "2026-12-14",
+ "source": "Kirkwood 2025-26 winter trail map (kirkwood.com trail-map page, 'Kirkwood Winter 2025-2026 Trail Map', 20251202_KW_winter-trail_map_001 as the scene7 image at 4000 px; the newest, no 2026-27 map yet), read by hand in tiles; earlier list from the 2025 map (skimap.org 38415)",
+ "fetched": "2026-12-20",
  "runs": {
   "All The Way": 3,
   "Bark Shanty": 1,
@@ -17,7 +17,7 @@
   "Covered Wagon": 2,
   "Coyote": 2,
   "Deadwood Spur": 2,
-  "Devil's Draw": 2,
+  "Devil's Draw": 1,
   "Dick's Drop": 3,
   "Ditch of Doom": 1,
   "Eagle Bowl": 2,
@@ -109,14 +109,33 @@
   "Vista T-Bar",
   "Wonder Carpet"
  ],
- "left_untraced": [
-  "Ditch of Doom",
-  "High Whiskey",
-  "Jambi's Jaunt",
-  "Jane's Jaunt",
-  "Juniper",
-  "Low Whiskey",
-  "Scott's Run",
-  "Trench of Terror"
- ]
+ "changes": [
+  {
+   "run": "Devil's Draw",
+   "from": 2,
+   "to": 1,
+   "source": "Kirkwood 2025-26 winter trail map (20251202_KW_winter-trail_map_001): blue square, read by two independent readers",
+   "date": "2026-12-20",
+   "method": "eye",
+   "first_read_by": "hand check session, zoomed crop",
+   "second_read": {
+    "to": 1,
+    "by": "second reader given only the map crop and the legend",
+    "date": "2026-12-20"
+   }
+  }
+ ],
+ "notes_trace": {
+  "Scott's Run": "drawn by hand (extra_trails), approximate",
+  "Juniper": "drawn by hand (extra_trails), approximate",
+  "Low Whiskey": "drawn by hand (extra_trails), approximate",
+  "High Whiskey": "drawn by hand (extra_trails), approximate",
+  "Jane's Jaunt": "drawn by hand (extra_trails), approximate",
+  "Jambi's Jaunt": "drawn by hand (extra_trails), approximate",
+  "Trench of Terror": "drawn by hand (extra_trails), approximate",
+  "Ditch of Doom": "drawn by hand (extra_trails), approximate"
+ },
+ "keep_ways": {
+  "249138285": "Wagon Wheel Bowl runout under Saddle Chute and Cliff Chute (OSM 'Shaffers Chute', not named by the resort); without it the two chutes cannot be reached (connection check, 2026-12-20)"
+ }
 }

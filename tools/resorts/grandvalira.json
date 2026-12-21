@@ -47,6 +47,7 @@
   52174965,
   143323575,
   143323576,
+  261577226,
   261583307,
   261583308,
   627105209,
@@ -61,10 +62,10 @@
   1521957145
  ],
  "osm_bbox": [
-  1.5839,
-  42.5163,
-  1.7376,
-  42.5812
+  1.5778,
+  42.5111,
+  1.744,
+  42.5857
  ],
  "dem": {
   "source": "copernicus"
@@ -86,5 +87,20 @@
  "two_way_lifts": [
   "TC Funicamp 1",
   "TC Funicamp 2"
- ]
+ ],
+ "isolated_lifts": [
+  "TK El Peretol"
+ ],
+ "isolated_notes": {
+  "TK El Peretol": "rule: not joined to the rest of the lifts on the map"
+ },
+ "rename": {
+  "Miquel": "Miquel Baró",
+  "Fagina": "Pinet"
+ },
+ "rename_note": "2026-12-20: Miquel is the Lumiplan bulletin's Miquel Baró; Fagina is the 2025-26 piste map's Pinet (same line, from Espiolets to the bottom of the Planell de la Font chair, both red)",
+ "way_names": {
+  "52171936": "Os part alta"
+ },
+ "way_names_note": "2026-12-20: the upper Ós, from the top of the Tosa Espiolets chair to the Espiolets drag, is the bulletin's 'Os part alta' (red); the lower Ós keeps its name"
 }
