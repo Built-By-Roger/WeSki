@@ -2683,6 +2683,27 @@
   ]
  },
  {
+  "id": "black-mountain-of-maine",
+  "name": "Black Mountain of Maine",
+  "region": "Maine, USA",
+  "tz": "America/New_York",
+  "lat": 44.58262,
+  "lon": -70.63015,
+  "baseLat": 44.57743,
+  "baseLon": -70.61437,
+  "top": 669,
+  "base": 298,
+  "trails": 38,
+  "lifts": 3,
+  "zones": false,
+  "bytes": 277388,
+  "checked": true,
+  "ext": [
+   2212,
+   2296
+  ]
+ },
+ {
   "id": "black-river-basin",
   "name": "Black River Basin",
   "region": "Michigan, USA",

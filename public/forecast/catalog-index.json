@@ -1555,7 +1555,8 @@
 "osd-6fc2b7bd9404c7cf68e49ca9fd83600e3de1":"sorenberg",
 "osd-bc0ee62d23f20f8e6f30661302cd2a2d3ee2":"stoos",
 "osd-976d9a75995718d0e06985401b4909133169":"the-remarkables",
-"snowbird":"alta-snowbird"
+"snowbird":"alta-snowbird",
+"osd-3e195ef86e8d0357faac23bea3775f9af661":"black-mountain-of-maine"
 },
 "rows":[
 ["4-vallees-verbier-la-tzoumaz-nendaz-veys","Verbier – 4 Vallées",["4 Vallées – Verbier/La Tzoumaz/Nendaz/Veysonnaz/Thyon"],["Verbier","Siviez","Clèbes"],"Valais","CH",46.0801,7.3184,46.0785,7.2145,3299,820,125,8],
@@ -2813,7 +2814,7 @@
 ["osd-3dcc36956d47f503ae218587c5f9c1f054b3","Svoboda nad Úpou",[],["Svoboda nad Úpou"],"Hradec Králové","CZ",50.6327,15.7953,50.6347,15.8007,644,563,108,0],
 ["osd-3dd93748851074ffd19dce544d77bf3de134","Zao Sarukura",["蔵王猿倉スキー場"],[],"Yamagata Prefecture","JP",38.1259,140.3804,38.1287,140.3746,804,681,72,0],
 ["branas","Branäs",[],[],"Varmland","SE",60.6527,12.9446,60.6585,12.9652,567,153,117,8],
-["osd-3e195ef86e8d0357faac23bea3775f9af661","Black Mountain of Maine",[],["Rumford"],"Maine","US",44.5793,-70.6296,44.5774,-70.6144,615,297,31,0],
+["black-mountain-of-maine","Black Mountain of Maine",[],["Rumford"],"Maine","US",44.5826,-70.6302,44.5774,-70.6144,669,298,31,8],
 ["osd-3e1c8510c244c89706750eb1ac6cf7ada644","Yeti Skicentrum",[],["Brussels"],"Brussels","BE",50.8218,4.2767,50.8222,4.2752,56,33,89,16],
 ["osd-3e20f766fc2ce57abce32da939e53839491f","Livata",[],[],"Rome","IT",41.9473,13.1876,41.9516,13.1816,1738,1609,110,0],
 ["osd-3e402d86cef7bebe29f648254a546ec5f151","南翠屏滑雪场",[],["Tianjin"],"Tianjin","CN",39.076,117.15,39.076,117.15,17,2,67,4],
