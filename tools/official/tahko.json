@@ -1,6 +1,6 @@
 {
- "source": "Tahko's own slope feed behind its interactive piste map (panoraama.com/tahko, number, name, colour), 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "Tahko's own slope table (tahko.com, Tahkon rinteet ja rinnetiedot: number, name, colour, length and height; read 2026-12-22) and its interactive piste map feed (panoraama.com/tahko, 2026-12-15)",
+ "fetched": "2026-12-22",
  "runs": {
   "Auringonlasku": 1,
   "Hallelujah": 3,
@@ -13,6 +13,7 @@
   "Liukuri": 1,
   "Lumilaakso": 1,
   "Lännen Helppo": 1,
+  "Lännen Kierros": 2,
   "Lännen Kuja": 1,
   "Lännen Lyhyt": 1,
   "Lännen Löysä": 1,
@@ -36,5 +37,17 @@
   "Tahko Fun Line": "park or unrated (5)",
   "Tahko Freestyle Park": "park or unrated (15)",
   "Tahko Kids Slopestyle": "park or unrated (25)"
- }
+ },
+ "changes": [
+  {
+   "run": "Lännen Kierros",
+   "from": 2,
+   "to": 1,
+   "way": "49782673",
+   "source": "tahko.com slope table 2026-12-22: 21 Lännen Kierros, red, 350 m long, 61 m high; the interactive map feed of 2026-12-15 also has it red. OpenStreetMap has it black; one run of this name on both.",
+   "date": "2026-12-22",
+   "method": "list"
+  }
+ ],
+ "runs_note": "Hand check 2026-12-22: all 22 coloured runs of the resort's slope table agree with this list. Not on the table but in the map feed: Hukkaputki (now a numbered cross-over s1), Itäväylä, Länsiväylä, Liukuri, Lännen Kuja, Taivaskanava, Villilänsi. Mustapekka (black in OpenStreetMap) is on neither: kept black, not hidden. Several listed runs (Turistirinne, Syöksyrinne, Jehun Jyrkkä, Pitkä Tahko, Mini Mountain, Lännen Lyhyt, Lännen Helppo) have no line of that name; OpenStreetMap draws those slopes unnamed, and they are not named without a clear match."
 }
