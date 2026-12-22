@@ -31,7 +31,7 @@
    "first_read_by": "reading of the map at high zoom",
    "second_read": {
     "to": 1,
-    "by": "second reader given only the map picture",
+    "by": "second reader given only the map picture and an unnamed true plan (not mirrored)",
     "date": "2026-12-22"
    }
   },

@@ -21,7 +21,7 @@
    "first_read_by": "reading of the map at high zoom",
    "second_read": {
     "to": 1,
-    "by": "second reader given only the map picture",
+    "by": "second reader given only the map picture and an unnamed true plan (not mirrored)",
     "date": "2026-12-22"
    },
    "note": "the red had come from run 4 San Bernardino at Confin, another area with its own map"
@@ -37,26 +37,14 @@
    "first_read_by": "reading of the map at high zoom",
    "second_read": {
     "to": 1,
-    "by": "second reader given only the map picture",
-    "date": "2026-12-22"
-   },
-   "note": "the red had come from run 4 San Bernardino at Confin, another area with its own map"
-  },
-  {
-   "run": "San Bernardino",
-   "way": 1098539714,
-   "from": 2,
-   "to": 1,
-   "source": "San Bernardino map 2024/25 (skimap.org 30769), Pian Cales run list: B San Bernardino blue; San Bernardino map 2023/24 (skimap.org 25488): the same",
-   "date": "2026-12-22",
-   "method": "eye",
-   "first_read_by": "reading of the map at high zoom",
-   "second_read": {
-    "to": 1,
-    "by": "second reader given only the map picture",
+    "by": "second reader given only the map picture and an unnamed true plan (not mirrored)",
     "date": "2026-12-22"
    },
    "note": "the red had come from run 4 San Bernardino at Confin, another area with its own map"
   }
- ]
+ ],
+ "way_ratings": {
+  "1098539714": 2
+ },
+ "way_ratings_note": "1098539714 (named San Bernardino, 172 m) is a spur that starts in the open; the resort's map draws no such line, so it keeps its red rating instead of taking the blue of run B (2026-12-22)"
 }
