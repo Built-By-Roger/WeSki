@@ -177,10 +177,10 @@
   "Weitmoos-Tellerlift",
   "Weitmooslift"
  ],
- "lifts_source": "Schladming-Dachstein Intermaps data (winter.intermaps.com/schladming_dachstein/data?lang=de), read 2026-12-22: the lifts of Planai (ids 31767 to 31939 and 34319) and of Hochwurzen with Rohrmoos (ids 32183 to 32189 and 32334), 22 lifts",
+ "lifts_source": "the lift names printed on the same map (Planai I and II, Planai West, Hopsi Express, Fastenberg 6er, Fritz-Blitz, Fahr-Long, Hochwurzen I and II, Gipfelbahn, Rohrmoos I and II and the rest), read from the PDF's text 2026-12-22",
  "lifts_explained": {
   "Planai West": "one gondola with a middle station; OpenStreetMap draws its two sections as Planai West I and II",
-  "Hopsi Express": "listed as a funicular in the Planai area; taken to be the map's WM Shuttle (the funicular by the Planai finish area), not confirmed on a trail map",
+  "Hopsi Express": "printed on the resort's map at the Planai finish area; taken to be the map's WM Shuttle (the funicular there)",
   "Hochwurzen I": "OpenStreetMap: Hochwurzen 1",
   "Hochwurzen II": "OpenStreetMap: Hochwurzen 2"
  },
@@ -196,7 +196,14 @@
   "1005087214": 2,
   "1005087215": 2,
   "1469740641": 2,
-  "198970304": 2
+  "198970304": 2,
+  "524749464": 2
  },
- "way_ratings_note": "Read off the resort's map by place. Dotted lines with a diamond are read as ski routes (the map has no legend, and draws 12 and 13, both ski routes, the same way). 198970323: dotted, pink diamond without a number, from run 6 to 6a beside run 1. 1483892241: dotted, empty diamond, towards Obertal. 1103546556, 1005087142, 1005087214 and 1005087215: the low link from run 1 to run 2, red along its whole length. 1469740641 and 198970304: the link from the end of the red part of run 1 to run 2 starts red and goes on blue; where it changes cannot be placed on the ground, so the harder is used for both. 91486806, 204981038 and 386960939: Golden Line, 38"
+ "way_ratings_note": "Read off the resort's map by place. Dotted lines with a diamond are read as ski routes (the map has no legend, and draws 12 and 13, both ski routes, the same way). 198970323: dotted, pink diamond without a number, from run 6 to 6a beside run 1. 1483892241: dotted, empty diamond, towards Obertal. 1103546556, 1005087142, 1005087214 and 1005087215: the low link from run 1 to run 2, red along its whole length. 1469740641 and 198970304: the link from the end of the red part of run 1 to run 2 starts red and goes on blue; where it changes cannot be placed on the ground, so the harder is used for both. 91486806, 204981038 and 386960939: Golden Line, 38",
+ "unconfirmed": {
+  "524749464": "the short start piece SG Start has no number or name on the resort's map; its level is the one the live map shows"
+ },
+ "same_as": {
+  "9a Burgstallalm Ostabfahrt": "Burgstallalmabfahrt"
+ }
 }
