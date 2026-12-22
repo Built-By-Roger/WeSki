@@ -21,13 +21,15 @@ resort's own list" for the others.
 
 ## Official lists: schemes, numbers, upper and lower parts
 
-European and Japanese ratings use `"scheme": "colour"` in the official json (0 green, 1 blue, 2 red, 3 black,
-4 ski route; Japan 0, 2, 3). Resorts that number their runs instead of naming them (Saalbach, Pizol) add
-`"numbers": {"30": 1, ...}`; `build_zones.py` matches them against the OpenStreetMap `ref` tag or a number at the
-start of the name, but a match by number alone never makes a run easier than OpenStreetMap rates it (an OSM number
-can be wrong: Saalbach's "Zwölferkogel - Nordabfahrt" carries 14 instead of 40). SkiWelt is matched by name only,
-because its numbers repeat between areas. `build_zones.py` now resets each run to its OpenStreetMap rating before
-applying the official list, so taking a run off the list really undoes it; it also applies the config `rename`.
+European and Japanese ratings use `"scheme": "colour"` in the official json (0 green, 1 blue, 2 red, 3 black, 4 ski
+route; Japan 0, 2, 3). A ski route (4) counts above black in directions (level 3; the app shows it yellow as "Freeride
+/ ski route"), so a route the resort calls black stays 4: listing it as 3 would make it easier. Resorts that number
+their runs instead of naming them (Saalbach, Pizol) add `"numbers": {"30": 1, ...}`; `build_zones.py` matches them
+against the OpenStreetMap `ref` tag or a number at the start of the name, but a match by number alone never makes a
+run easier than OpenStreetMap rates it (an OSM number can be wrong: Saalbach's "Zwölferkogel - Nordabfahrt" carries 14
+instead of 40). SkiWelt is matched by name only, because its numbers repeat between areas. `build_zones.py` now resets
+each run to its OpenStreetMap rating before applying the official list, so taking a run off the list really undoes it;
+it also applies the config `rename`.
 
 When one map run covers an upper and a lower part with different official ratings, the checker leaves it alone unless
 the official json names the whole run. Give the whole run the harder rating (see the note in `cannon-mountain.json`).

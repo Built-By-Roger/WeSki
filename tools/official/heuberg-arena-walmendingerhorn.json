@@ -72,5 +72,5 @@
  "lifts_explained": {
   "Wildentallift": "on the operator's status list (Walmendingerhorn); OpenStreetMap has no lift of this name (the map has one unnamed surface lift, not matched to it), checked 2026-12-22 on the live map"
  },
- "runs_note": "W4 Route Bühlalpe - Heudohle is schwer on the status list; OpenStreetMap has it as a ski route, kept as a route (not listed here, so it is not turned into a black piste). The new Walmendingerhornbahn (rebuilt summer 2026) is due to open 2026-12-24. Not matched by name: Skiweg pieces (Skiweg Heuberg Zaferna, Skiweg Zaferna Heuberg, Skiweg Mittelberg Zaferna, Skiweg Parsenn Heuberg) are probably the list's H8-H11 Gleitwege, all blue on both."
+ "runs_note": "W4 Route Bühlalpe - Heudohle is schwer on the status list; OpenStreetMap has it as a ski route, kept as a route: the app counts a route as harder than black, so listing it black would make it easier. The new Walmendingerhornbahn (rebuilt summer 2026) is due to open 2026-12-24. Not matched by name: Skiweg pieces (Skiweg Heuberg Zaferna, Skiweg Zaferna Heuberg, Skiweg Mittelberg Zaferna, Skiweg Parsenn Heuberg) are probably the list's H8-H11 Gleitwege, all blue on both."
 }

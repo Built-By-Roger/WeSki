@@ -37,5 +37,5 @@
   "Sitnyakovo Express",
   "Yastrebets Express"
  ],
- "runs_note": "Hand check 2026-12-22 against the same 2026 map (skimap 46754): every listed rating agrees. Suhar is drawn green on the map but blue in OpenStreetMap; kept blue (never easier on an eye read). Fonfon and Cherveno Zname are drawn as black lines (Experts Only) on the map; OpenStreetMap has them as routes, left as routes and not listed. The Sitnyakovo Royal Residence Ski Way (way 895949866) climbs 13 m in the built map; to look at in the next rebuild."
+ "runs_note": "Hand check 2026-12-22 against the same 2026 map (skimap 46754): every listed rating agrees. Suhar is drawn green on the map but blue in OpenStreetMap; kept blue (never easier on an eye read). Fonfon and Cherveno Zname are drawn as black lines (Experts Only) on the map; OpenStreetMap has them as routes, which the app counts as harder than black, so they stay routes: black would make them easier. The Sitnyakovo Royal Residence Ski Way (way 895949866) climbs 13 m in the built map; to look at in the next rebuild."
 }
