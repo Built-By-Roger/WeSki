@@ -17752,10 +17752,10 @@
   "baseLon": 9.1382,
   "top": 2268,
   "base": 1245,
-  "trails": 49,
+  "trails": 50,
   "lifts": 19,
   "zones": false,
-  "bytes": 2191821,
+  "bytes": 2213816,
   "checked": true,
   "ext": [
    7752,
