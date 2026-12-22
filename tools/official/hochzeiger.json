@@ -1,6 +1,7 @@
 {
- "source": "Hochzeiger interactive map data (winter.intermaps.com/hochzeiger/data): piste number, name and difficulty, ski routes",
- "fetched": "2026-12-15",
+ "source": "Hochzeiger's own piste list (hochzeiger.com, piste status page: number, name, level) and its own map of 2024-25",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
  "runs": {
   "Benni Raich Abfahrt": 3,
   "FIS Abfahrt": 2,
@@ -19,5 +20,32 @@
   "Zirbenfall-Abfahrt": 3,
   "Zollberg Abfahrt": 2
  },
- "scheme": "colour"
+ "runs_note": "The Talabfahrt has an easy part (1c) and two medium parts (2a, 2b) on the list: the whole run is kept at medium.",
+ "blue_black": [],
+ "way_ratings": {
+  "47994474": 2,
+  "47994476": 2,
+  "47994477": 2,
+  "47994479": 2,
+  "47994480": 2,
+  "1552085736": 2,
+  "1504424552": 2,
+  "47994505": 3,
+  "47994518": 3,
+  "1552085737": 3,
+  "47994496": 1,
+  "1552085738": 1,
+  "1552085739": 1,
+  "1576930830": 1
+ },
+ "way_ratings_note": "Unnamed pieces, matched by position on the resort's map. The 'Hexenweg' (47994496) is part 1c of the valley run, easy.",
+ "second_read": "A second reader, given only the resort's map and a plain plan without names or colours, reads the same colour for every unnamed piece rated here. For the named runs the list decides: the reader saw the lower ends of the Talabfahrt, Sechszeiger-Abfahrt and Niederjöchl Abfahrt as blue 1b and 1c and could not settle two pieces of the Familienabfahrt; the first three stay red, the harder, and the last is easy on the list.",
+ "unconfirmed": {
+  "1576930829": "Rennpiste: shown as a racing area without a level; kept black",
+  "47994481": "'zur Stalderhütte', link: not drawn on the resort's map; kept red",
+  "47994483": "'zur Talabfahrt', link: not drawn on the resort's map; kept red",
+  "47994485": "'zur Panoramabahn', link: not drawn on the resort's map; kept red",
+  "1576930827": "link: not drawn on the resort's map; kept black",
+  "47994466": "side loop of the Panorama-Abfahrt: not drawn on the resort's map; kept red"
+ }
 }
