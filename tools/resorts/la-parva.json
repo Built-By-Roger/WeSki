@@ -29,7 +29,8 @@
   -33.3058
  ],
  "dem": {
-  "source": "copernicus"
+  "source": "copernicus",
+  "epsg": 32719
  },
  "openskimap": {
   "id": "82dc09affb379bc9f88a1fc518ac2ded2508f9da",
