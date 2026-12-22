@@ -93,6 +93,22 @@
     "date": "2026-12-22",
     "read": "lower part of 16, running into 7, black (likely)"
    }
+  },
+  {
+   "run": "Krössbichl, lower part",
+   "way": "30284878",
+   "from": 2,
+   "to": 3,
+   "source": "the resorts' own leaflet 'Pisten- & Skibusplan Winter 2024/25' and the same map as published in 2026 (skimap.org 44169)",
+   "date": "2026-12-22",
+   "method": "the lines of red 6 and black 7 run close together there and two blind readings disagree: one says black 7 below run Z (likely), the other red 6 (likely, about 85 %). Not sure, so the harder",
+   "first_read_by": "the hand-check session (red 6)",
+   "second_read": {
+    "to": 3,
+    "by": "a helper given only the map image and our lines without names or colours",
+    "date": "2026-12-22",
+    "read": "red above run Z, black 7 below (likely); a third reading says red 6 all the way, with black 7 possible for the middle part"
+   }
   }
  ],
  "notes": [
@@ -101,7 +117,7 @@
   "Not clearly drawn on the map, OpenStreetMap's rating kept: 30123837 (blue) and 1466714708 (red).",
   "The Spieljoch is on the same leaflet but is not on this map.",
   "The resort's site has no typed piste or lift list (only totals and an embedded Intermaps panorama, which is not used), so no lift list is stored.",
-  "2026-12-22: the blind second reading was done again on a plan drawn the right way round, because the first plan was mirrored. All fourteen lines read agree but the lower part of Krössbichl (30284878), read there as black 7 (likely). It stays red: OpenStreetMap numbers it 6, black 6 leaves it where the map draws black 6 leaving red 6, it stays on the north side of the Wimbachexpress below run Z as red 6 does, and red 6 goes on from its end; the two black 7 lines are ours at 30284767 and below it."
+  "2026-12-22: the blind second reading was done again on a plan drawn the right way round, because the first plan was mirrored. All fourteen lines read agree but the lower part of Krössbichl (30284878), read there as black 7 (likely). A third blind reading says red 6 (likely, not sure). It is shown black, the harder, until a clearer source is found; OpenStreetMap numbers it 6."
  ],
  "way_ratings": {
   "748405241": 4,
@@ -116,7 +132,8 @@
   "381123925": 1,
   "381123926": 1,
   "777324297": 2,
-  "777324298": 2
+  "777324298": 2,
+  "30284878": 3
  },
  "way_ratings_note": "2026-12-22: the runs in `changes`, by way id. the same two runs as in `changes`, by way id, so that the live map can be corrected while it still has OpenStreetMap's names: 748405241 is the resort's Talabfahrt Skiroute Aschau (a ski route), 563462049 the lowest piece of the Stephan Eberharter Goldpiste (black). The runs called only 13, 15 and 5 on our map are rated by way id too, because the leaflet uses 13 and 5 in more than one colour (13 is red and black at the Wedelexpress, blue in Hochfügen); ratings unchanged."
 }

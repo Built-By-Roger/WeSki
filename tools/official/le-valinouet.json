@@ -57,23 +57,6 @@
  },
  "changes": [
   {
-   "run": "5 - Bosses - La Maltais",
-   "way": "260475226",
-   "resort_run": "La Maltais",
-   "from": 3,
-   "to": 2,
-   "source": "the numbered key and the signs on the resort's own 2026 trail map (valinouet.qc.ca): 5 La Maltais, one black diamond",
-   "date": "2026-12-22",
-   "method": "printed key, unique name and number; line position checked; OpenStreetMap has it one level harder",
-   "first_read_by": "the hand-check session",
-   "second_read": {
-    "to": 2,
-    "by": "a helper given only the map image and our lines without names or colours",
-    "date": "2026-12-22",
-    "read": "5, one black diamond (likely: the glade La Machette, double black, crosses its lower part)"
-   }
-  },
-  {
    "run": "7A - Bosses - La Dufour",
    "way": "260475204",
    "resort_run": "La Dufour",
@@ -88,6 +71,12 @@
     "by": "a helper given only the map image and our lines without names or colours",
     "date": "2026-12-22",
     "read": "7 and 7a, one black diamond (sure)"
+   },
+   "third_read": {
+    "to": 2,
+    "by": "a second helper given only the map image and our lines without names or colours, on a plan drawn the right way round",
+    "date": "2026-12-22",
+    "read": "7a, one black diamond (sure)"
    }
   },
   {
@@ -105,6 +94,12 @@
     "by": "a helper given only the map image and our lines without names or colours",
     "date": "2026-12-22",
     "read": "7 and 7a, one black diamond (sure)"
+   },
+   "third_read": {
+    "to": 2,
+    "by": "a second helper given only the map image and our lines without names or colours, on a plan drawn the right way round",
+    "date": "2026-12-22",
+    "read": "7, one black diamond (sure)"
    }
   },
   {
@@ -120,6 +115,12 @@
    "second_read": {
     "to": 2,
     "by": "a helper given only the map image and our lines without names or colours",
+    "date": "2026-12-22",
+    "read": "8, one black diamond (sure)"
+   },
+   "third_read": {
+    "to": 2,
+    "by": "a second helper given only the map image and our lines without names or colours, on a plan drawn the right way round",
     "date": "2026-12-22",
     "read": "8, one black diamond (sure)"
    }
@@ -139,6 +140,12 @@
     "by": "a helper given only the map image and our lines without names or colours",
     "date": "2026-12-22",
     "read": "25, one black diamond (sure)"
+   },
+   "third_read": {
+    "to": 2,
+    "by": "a second helper given only the map image and our lines without names or colours, on a plan drawn the right way round",
+    "date": "2026-12-22",
+    "read": "25, one black diamond (likely)"
    }
   },
   {
@@ -156,6 +163,12 @@
     "by": "a helper given only the map image and our lines without names or colours",
     "date": "2026-12-22",
     "read": "10, blue square (sure)"
+   },
+   "third_read": {
+    "to": 1,
+    "by": "a second helper given only the map image and our lines without names or colours, on a plan drawn the right way round",
+    "date": "2026-12-22",
+    "read": "10, blue square (likely)"
    }
   }
  ],
@@ -163,9 +176,10 @@
   "1242256742": 3,
   "260475210": 3,
   "260475212": 3,
-  "260475214": 3
+  "260475214": 3,
+  "260475226": 3
  },
- "way_ratings_note": "2026-12-22, kept at the harder level: 1242256742 (named 5A, a 129 m side branch of La Maltais) lies where the map also draws the two extreme glades La Sans-Nom (31) and La Machette (32); 260475210 and 260475212 are short side branches of La Gauthier that carry no sign of their own on the map. 2026-12-22: the three pieces named La Gautier keep double black. The resort's key gives La Gauthier (27) one black diamond, but the blind second reader was not sure our line is that run: it crosses La Simard and ends higher than the map draws it.",
+ "way_ratings_note": "2026-12-22, kept at the harder level: 1242256742 (named 5A, a 129 m side branch of La Maltais) lies where the map also draws the two extreme glades La Sans-Nom (31) and La Machette (32); 260475210 and 260475212 are short side branches of La Gauthier that carry no sign of their own on the map. 2026-12-22: the three pieces named La Gautier keep double black. The resort's key gives La Gauthier (27) one black diamond, but the blind second reader was not sure our line is that run: it crosses La Simard and ends higher than the map draws it. 2026-12-22: La Maltais (260475226) keeps double black. The resort's key gives it (5) one black diamond, but two blind readings were only 'likely' that our line is that run: a double black glade (La Machette in one reading, La Sans-Nom in the other) is drawn across or beside it.",
  "notes": [
   "2026-12-22 hand check (map rebuilt 2026-12-22): La Dufresne (4) was green on the live map and is blue in the resort's key. OpenStreetMap spells it '04 - La Dufresn', so the check by name had missed it; the same goes for ten more runs, now tied to the resort's names in map_names.",
   "260475199, named La Blackburn on our map, is the beginner slope La Deschênes (2, green) beside the T-bar by position; it stays blue, the harder. Give it the right name at the rebuild.",

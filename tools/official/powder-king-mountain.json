@@ -64,6 +64,12 @@
     "by": "a helper given only the map image and our lines without names or colours",
     "date": "2026-12-22",
     "read": "Roll Over Beethoven, lower (16), green (sure)"
+   },
+   "third_read": {
+    "to": 0,
+    "by": "a second helper given only the map image and our lines without names or colours, on a plan drawn the right way round",
+    "date": "2026-12-22",
+    "read": "16, the lower part, green circle (sure)"
    }
   }
  ],

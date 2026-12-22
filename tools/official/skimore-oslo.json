@@ -57,6 +57,12 @@
     "by": "a helper that saw our lines without names or colours beside the resort's map",
     "date": "2026-12-22",
     "read": "Heimdal red down to the junction with Tyr at 241 m and black below it"
+   },
+   "third_read": {
+    "to": 2,
+    "by": "a second helper given only the map image and our lines without names or colours, on a plan drawn the right way round",
+    "date": "2026-12-22",
+    "read": "13 Heimdall, red down to the junction with Tyr at about 241 m, black from there to the bottom (sure)"
    }
   }
  ]
