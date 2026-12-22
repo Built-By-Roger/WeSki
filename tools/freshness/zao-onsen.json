@@ -2,31 +2,31 @@
  "id": "zao-onsen",
  "name": "Zao Onsen",
  "trail_map": {
-  "season": "2025-26",
-  "year": null,
-  "source": "Zao Onsen 2025-26 trail map (skimap.org map 41344), course arrows read by hand; Japanese scheme: green beginner, red intermediate, black advanced",
-  "url": null,
+  "season": "2026-27",
+  "year": 2026,
+  "source": "Zao Onsen 2025-26 trail map (skimap.org map 41344), course arrows read by hand; Japanese scheme: green beginner, red intermediate, black advanced. Checked again 2026-12-22 against the 2026-27 brochure map (skimap.org map 49825, files.skimap.org/txwzi6b59v6bugsc3wo8lo11fcam.pdf, made 2026-11-11): the",
+  "url": "https://files.skimap.org/txwzi6b59v6bugsc3wo8lo11fcam.pdf",
   "skimap_area": "1402",
-  "skimap_map": "41344",
-  "read_on": "2026-12-15"
+  "skimap_map": "49825",
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Zao Onsen 2025-26 trail map (skimap.org map 41344), course arrows read by hand; Japanese scheme: green beginner, red intermediate, black advanced",
-  "fetched": "2026-12-15"
+  "source": "Zao Onsen 2025-26 trail map (skimap.org map 41344), course arrows read by hand; Japanese scheme: green beginner, red intermediate, black advanced. Checked again 2026-12-22 against the 2026-27 brochure map (skimap.org map 49825, files.skimap.org/txwzi6b59v6bugsc3wo8lo11fcam.pdf, made 2026-11-11): the",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "GSI Japan 5 m DEM (other 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "gsi"
  },
  "hand_check": {
-  "date": null,
+  "date": "2026-12-22",
   "note": null
  },
  "questions": [],
