@@ -153,7 +153,7 @@
   "Seiterjoechl",
   "Zentrum Shuttle"
  ],
- "lifts_source": "winter.intermaps.com/soelden/data (lifts), lift numbers removed, fetched 2026-11-24; Rosskirpl and Langegg written as on the map (Roßkirplbahn, Langeggbahn)",
+ "lifts_source": "the resort's own list of lifts (https://www.soelden.com/de/aktivitaeten/winter/skifahren-snowboarden/skigebietsinformationen/skigebietsplan-lifte-pisten, 31 lifts), read 2026-12-22, the lift type in front of each name left out; Giggijoch is both a gondola and a chairlift there; Rosskirpl and Langegg written as on the map (Roßkirplbahn, Langeggbahn). Replaces a list from Intermaps, which is no longer used",
  "numbers_note": "numbers whose pieces carry different colours are matched by name only: 22",
  "same_as": {
   "Private Skirouten Gaislachalm": "Gaislachalm"
