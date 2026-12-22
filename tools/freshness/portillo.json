@@ -3,15 +3,18 @@
  "name": "Portillo",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": null,
-  "url": null,
+  "year": 2024,
+  "source": "resort's own piste map, September 2024 (skiportillo.com, Mapa de pistas), read by hand, 2026-12-22",
+  "url": "https://skiportillo.com/wp-content/uploads/2024/09/Mapa-de-Pistas-Ski-Portillo-Terreno-Esquiable.pdf",
   "skimap_area": "1093",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-22"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "resort's own piste map, September 2024 (skiportillo.com, Mapa de pistas), read by hand, 2026-12-22",
+  "fetched": "2026-12-22"
+ },
  "osm": {
   "built": "2026-12-13"
  },
