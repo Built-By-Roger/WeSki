@@ -16,6 +16,10 @@
   -112.1322,
   42.7888
  ],
+ "drop_ways": {
+  "341909172": "Southbound Traverse past the top of South Bowl (584 m): not on the resort's trail map in either edition (2025, pebblecreekskiarea.com and skimap.org 42372; the older skimap.org 30568); the map ends the terrain at South Bowl, beside the ski area boundary, and marks the ground beyond 'NOT PATROLLED, hazards exist including avalanches'",
+  "1298249075": "unnamed double black that leads back from it (1438 m): not on the resort's trail map in either edition (2025, pebblecreekskiarea.com and skimap.org 42372; the older skimap.org 30568); the map ends the terrain at South Bowl, beside the ski area boundary, and marks the ground beyond 'NOT PATROLLED, hazards exist including avalanches'"
+ },
  "openskimap": {
   "id": "d6ccc4b24a3ff6253ea1439cf75e74bdf5f80579",
   "cc": "US",
