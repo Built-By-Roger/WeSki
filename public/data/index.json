@@ -18774,10 +18774,10 @@
   "baseLon": 148.40735,
   "top": 2040,
   "base": 1605,
-  "trails": 106,
+  "trails": 107,
   "lifts": 45,
   "zones": true,
-  "bytes": 1434224,
+  "bytes": 1438945,
   "checked": true,
   "coarse": true,
   "ext": [
