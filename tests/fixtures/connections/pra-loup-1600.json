@@ -1,27 +1,18 @@
 {
- "checked": "2026-12-13",
+ "checked": "2026-12-22",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
  "unreachable": {
-  "Sources du Verdon": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Sources du Verdon Grand Hors Piste": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Vallon de Seregnier Hors Piste": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Sources du Verdon Hors Piste": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Seregnier": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Seregnier - Chemin": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Seregnier Hors Piste": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "TMX Clappe Hors Piste": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
+  "Fouines": "a La Foux d'Allos run at this map's edge: its top lies under a La Foux lift this map does not carry (hand check 2026-12-22)"
  },
  "dead_end": {
-  "Sources du Verdon": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Sources du Verdon Grand Hors Piste": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Sources du Verdon Hors Piste": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
+  "Sources du Verdon": "a La Foux d'Allos run from the top of the TSF3 Pouret down to La Foux, beyond this map's edge (Espace Lumière map 2026; hand check 2026-12-22)"
  },
  "outside_core": {},
  "lift_end": {},
  "uphill": {},
  "doubled": {
-  "(unnamed run 165) ~ (unnamed run 228)": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Front de pistes Pra-Loup 1600 ~ Sorbiers": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "(unnamed run 238) ~ Front de pistes Pra-Loup 1600": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
+  "(unnamed run 186) ~ (unnamed run 238)": "two short unnamed OpenStreetMap pieces on the same ground where Chemin Inférieur meets Sestrière and Baby (about 2095 m); harmless, drawn once on screen (hand check 2026-12-22)",
+  "Front de pistes Pra-Loup 1600 ~ Sorbiers": "two short OpenStreetMap pieces on the same ground in the beginner area at the foot of Pra-Loup 1600 (Front de pistes, Sorbiers carpet); harmless, drawn once on screen (hand check 2026-12-22)",
+  "(unnamed run 247) ~ Front de pistes Pra-Loup 1600": "two short OpenStreetMap pieces on the same ground in the beginner area at the foot of Pra-Loup 1600 (Front de pistes, Sorbiers carpet); harmless, drawn once on screen (hand check 2026-12-22)"
  }
 }

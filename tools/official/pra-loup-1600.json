@@ -1,0 +1,538 @@
+{
+ "source": "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22; checked against the Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22 and the resort's colour guide (praloup.ski/fr/couleurs-des-pistes: Sorbiers and Sestrière green, Bergeries and Chemin du Bull blue, Honoré Bonnet, Quartier and Gimette red, Surf and Séolane black)",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "runs": {
+  "Agneaux": 2,
+  "Baby": 0,
+  "Bergeries": 1,
+  "Bergers": 1,
+  "Bois": 2,
+  "Bosse à Jugy": 2,
+  "Bretelle": 2,
+  "Buse": 3,
+  "Bélière": 0,
+  "Cabane du Berger": 1,
+  "Captage": 1,
+  "Chemin des Agneliers": 2,
+  "Chemin du Bull": 1,
+  "Clapiers": 0,
+  "Clappe": 1,
+  "Clos du Serre": 0,
+  "Clots": 1,
+  "Colinot": 2,
+  "Combe": 2,
+  "Combe Air France": 2,
+  "Coqs": 2,
+  "Costebelle": 2,
+  "Dalle": 2,
+  "Direct": 2,
+  "Double Bosse": 2,
+  "Fau": 2,
+  "Fraises": 2,
+  "Garcine": 1,
+  "Gimette": 2,
+  "Grande Rouge": 2,
+  "Génépy": 3,
+  "Honoré Bonnet": 2,
+  "La Noire": 3,
+  "Lac": 2,
+  "Langail": 2,
+  "Liaison Costebelle": 1,
+  "Liaison Peguieou": 1,
+  "Loups": 2,
+  "Marmottes": 1,
+  "Paravalanche": 3,
+  "Peguieou": 1,
+  "Quartiers": 2,
+  "Seregnier": 2,
+  "Serre de l'Homme": 2,
+  "Sestrière": 1,
+  "Sorbiers": 0,
+  "Sources du Verdon": 2,
+  "Stade Christel Pascal": 2,
+  "Surf": 3,
+  "Séolane": 3
+ },
+ "blue_black": [],
+ "same_as": {
+  "Direct": "La directe",
+  "Double Bosse": "Double Bosses",
+  "Loups": "Loups - Haut",
+  "Bélière": "Bélière 1",
+  "Grande Rouge": "Grande rouge",
+  "Clapiers": "Front de pistes Pra-Loup 1600"
+ },
+ "same_as_note": "The map labels runs in short form: 'direct' is OpenStreetMap's La directe, 'double bosse' its Double Bosses, 'loups' the upper and lower Loups pieces, 'Bélière' the beginner runs Bélière 1 and 2 inside the Bélière zone. Clapiers is the beginner carpet zone at the foot of Pra-Loup 1600, OpenStreetMap's Front de pistes Pra-Loup 1600 (green).",
+ "way_ratings": {
+  "276781335": 0
+ },
+ "way_ratings_note": "276781335 is the 538 m Sestrière piece inside the Sestrière beginner zone, drawn green on the resort's map (the main Sestrière is drawn blue); the resort's colour guide also lists Sestrière under green.",
+ "lifts": [
+  "TCD6 Molanès",
+  "TSD6 Peguieou",
+  "TCD6 Costebelle",
+  "TMX Clappe",
+  "TK Courtil 1",
+  "TK Courtil 2",
+  "TK Bélière",
+  "TK Baby Costebelle",
+  "TK Sestrière",
+  "TK Stade",
+  "Sorbiers",
+  "Clappiers",
+  "Clos du Serre",
+  "TK Lac 1",
+  "TK Lac 2",
+  "TK Gimette",
+  "TSD6 Bergeries",
+  "TSF3 Quartiers",
+  "TSF3 Agneliers",
+  "TSF3 Pouret",
+  "TSF4 Ubaguets"
+ ],
+ "lifts_source": "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: every lift drawn on the Pra-Loup side, in the map's spelling (the plan writes Molanes, Courtil I.II, Lac I.II, Clapiers); the resort's opening forecast (praloup.ski/fr/ouverture-du-domaine-skiable-Praloup, 2026-27) names the same lifts; TSF3 Pouret and TSF4 Ubaguets are La Foux d'Allos chairs drawn on the Pra-Loup plan (TS Pouret, TS Ubaguets) and on the Espace Lumière map, added because Seregnier and the La Foux runs above Les Agneliers start from them",
+ "lifts_explained": {
+  "Le Club Piou-Piou": "a 31 m carpet of the ski school's children's area (OpenStreetMap); not drawn on the resort's map, kept as a lift there"
+ },
+ "hide": {
+  "Sources du Verdon Grand Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Vallon de Seregnier Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Séolane Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Sources du Verdon Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Seregnier Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Bergeries Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Bergerie - Freeride": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Peguieou - Freeride": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Cabane du Berger Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Cabane du Berger - Freeride": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Séolane - Freeride": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "La Directe Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Quartiers Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Marmottes - Freeride": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Marmottes Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Grande Rouge Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Grande Rouge - Freeride": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Lac Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Serre de l'Homme Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Serre de l'Homme - Freeride": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Bois Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Surf Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Surf - Freeride": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Gimette Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Peguieou Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "TSD6 Bergeries Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Bergeries - Freeride": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Crête - Freeride": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Crête Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Fau Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Gimette - Freeride": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Pra-Loup 1500 Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Molanès Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Clots Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Garcine/Clappe Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Loups Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "TC Costebelle Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Ancienne piste Courtil - Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Ancienne piste Clos du Serre - Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Bretelle Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Captage Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "TSD6 Peguieou Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Retour Clos Sorel Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Clappe Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Ancienne piste Barquettes - Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "TMX Clappe Hors Piste": {
+   "reason": "an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line",
+   "sources": [
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there",
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Buse - Tracé alternatif": {
+   "reason": "an off-piste (freeride) line or sector in OpenStreetMap on the La Foux d'Allos side; the resort's maps draw only the pistes there (TS Pouret with Génépy and Buse, Seregnier, Sources du Verdon)",
+   "sources": [
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there",
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Génépy - Tracé altenatif": {
+   "reason": "an off-piste (freeride) line or sector in OpenStreetMap on the La Foux d'Allos side; the resort's maps draw only the pistes there (TS Pouret with Génépy and Buse, Seregnier, Sources du Verdon)",
+   "sources": [
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there",
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Génépy Hors Piste": {
+   "reason": "an off-piste (freeride) line or sector in OpenStreetMap on the La Foux d'Allos side; the resort's maps draw only the pistes there (TS Pouret with Génépy and Buse, Seregnier, Sources du Verdon)",
+   "sources": [
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there",
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Hors Piste du Col d'Allos": {
+   "reason": "an off-piste (freeride) line or sector in OpenStreetMap on the La Foux d'Allos side; the resort's maps draw only the pistes there (TS Pouret with Génépy and Buse, Seregnier, Sources du Verdon)",
+   "sources": [
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there",
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Pouret Hors Piste": {
+   "reason": "an off-piste (freeride) line or sector in OpenStreetMap on the La Foux d'Allos side; the resort's maps draw only the pistes there (TS Pouret with Génépy and Buse, Seregnier, Sources du Verdon)",
+   "sources": [
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there",
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Vallon de Chancelaye Hors Piste": {
+   "reason": "an off-piste (freeride) line or sector in OpenStreetMap on the La Foux d'Allos side; the resort's maps draw only the pistes there (TS Pouret with Génépy and Buse, Seregnier, Sources du Verdon)",
+   "sources": [
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there",
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  },
+  "Vallon du Pouret - Secteur Freeride": {
+   "reason": "an off-piste (freeride) line or sector in OpenStreetMap on the La Foux d'Allos side; the resort's maps draw only the pistes there (TS Pouret with Génépy and Buse, Seregnier, Sources du Verdon)",
+   "sources": [
+    "Espace Lumière piste map 2026 (praloup.com, espace-lumiere-praloup-2026.pdf), read 2026-12-22: no line there",
+    "Plan des pistes Praloup 2026-2027 (praloup.ski, 'Plan des pistes Praloup-2026-2027.pdf'), line colours read by hand 2026-12-22: no line there"
+   ],
+   "kind": "not_on_map"
+  }
+ },
+ "notes": {
+  "Coqs": "a short red run beside the Bergeries chair on the resort's map; OpenStreetMap has no run of that name there (its 'Coqs' is a Val d'Allos piste near the Col d'Allos) and the line cannot be placed from the picture with confidence, so it is not drawn (2026-12-22).",
+  "La Foux side": "Agneaux, Buse, Génépy, Seregnier and Sources du Verdon are La Foux d'Allos runs reached from the TSF3 Pouret (top at the Tête de Sestrière) and the TSF4 Ubaguets above Les Agneliers, where Pra-Loup's Chemin des Agneliers arrives; their colours are from the Espace Lumière map (Agneaux, Buse and Génépy also on the Pra-Loup plan, faded). Sources du Verdon runs on down to La Foux beyond this map's edge. Fouines (red on the Espace Lumière map, red in OpenStreetMap) is not listed here: its top lies past this map's edge, under a La Foux lift this map does not carry."
+ },
+ "changes": [
+  {
+   "run": "Bergers",
+   "from": 4,
+   "to": 1,
+   "source": "Plan des pistes Praloup 2026-2027 and Espace Lumière map 2026: Bergers is a blue piste; OpenStreetMap's 131 m freeride piece of that name (way 1411011286) is on neither map",
+   "date": "2026-12-22",
+   "method": "drop_ways 1411011286 (the blue Bergers piste is unchanged)"
+  }
+ ]
+}
