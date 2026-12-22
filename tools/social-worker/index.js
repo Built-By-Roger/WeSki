@@ -7,7 +7,7 @@
 //   GET /m/<post id>/<video.mp4 | cover.jpg>?e=…&s=…            for Instagram to fetch: signed, expires 3 h after
 //   GET  /comments                                              new comments on our recent reels (key UPLOAD_KEY)
 //   POST /comments  {comment, media, user, message?}            reply to one, or mark it handled without a reply
-//   cron, every half hour                                       ~90 min ahead: the container; at the post time: the
+//   cron, every 15 minutes                                      ~90 min ahead: the container; at the post time: the
 //                                                               hold check, then publish; 48 h after: files deleted
 //
 // Bindings (wrangler.jsonc): SOCIAL, the private R2 bucket. Secrets (set by the owners, never in git): IG_USER_ID,
@@ -248,7 +248,7 @@ export async function tick(env, now = Date.now(), origin = env.ORIGIN) {
       }
     } catch (e) {
       log(`${id}: ${e.message}`);
-      if (act === 'prepare') await say(env, post, `Instagram refused the video for now (${e.message}). Tried again at the next half hour; it is skipped if not ready at its time.`);
+      if (act === 'prepare') await say(env, post, `Instagram refused the video for now (${e.message}). Tried again in 15 minutes; it is skipped if not ready at its time.`);
       else if (act === 'publish') await finish('failed', `Not posted: ${e.message}`);
     }
   }

@@ -1,28 +1,40 @@
 // The social posting job (tools/marketing/post.mjs, tools/marketing/instagram.mjs, issue #616): no network.
-import { describe, it, expect } from 'vitest';
-import { planOf, captionOf, creditsOf, weatherSources, BRAND, issueBody, marker, postRecord } from '../tools/marketing/post.mjs';
+import { describe, it, expect, vi } from 'vitest';
+import { planOf, postedWeather, captionOf, creditsOf, weatherSources, BRAND, issueBody, marker, postRecord } from '../tools/marketing/post.mjs';
 import { load, loadIndex } from '../tools/marketing/schedule.mjs';
 
 const s = { ...load(), posts: [], start: '2026-12-21' }, index = loadIndex();
 const made = { caption: 'Stowe tomorrow: 20°F.\n#skiing\n\nWeather: US National Weather Service · Map © OpenStreetMap contributors · terrain USGS 3DEP' };
 
 describe('which posts a run is for', () => {
-  it('midday: the 12:30 posts, at 12:30 Eastern', () => {
+  it('midday: the 12:30 posts of the day', () => {
     const p = planOf(s, 'midday', '2026-12-22', index);
     expect(p.posts.map((x) => x.type).sort()).toEqual(['flyover', 'guess-reveal']);
-    expect(p.at).toBe('2026-12-22T17:30:00.000Z');
+    expect(p.posts.every((x) => x.time === '12:30')).toBe(true);
     expect(p.week).toBe('2026-12-21');
   });
-  it('evening: the weather post only, at 7:30 pm Eastern', () => {
-    const p = planOf(s, 'evening', '2026-12-22', index);
-    expect(p.posts.map((x) => x.type)).toEqual(['weather']);
-    expect(p.at).toBe('2026-12-23T00:30:00.000Z');
+  it('afternoon: the 5 pm post of the day', () => {
+    expect(planOf(s, 'afternoon', '2026-12-22', index).posts.map((x) => `${x.time} ${x.type}`)).toEqual(['17:00 guess']);
   });
-  it('weekly (Sunday): Monday to Friday, no weather', () => {
+  it('evening: one weather post per picked mountain, at 7:30, 8:15 and 9:00 pm', () => {
+    const p = planOf(s, 'evening', '2026-12-22', index, ['stowe', 'killington', 'loon', 'okemo']);
+    expect(p.posts.map((x) => `${x.time} ${x.type} ${x.mountains[0]}`)).toEqual(['19:30 weather stowe', '20:15 weather killington', '21:00 weather loon']);
+    expect(planOf(s, 'evening', '2026-12-22', index, []).posts).toEqual([]);
+  });
+  it('evening: weather posts named in the file win over the picks', () => {
+    const own = { ...s, posts: [{ date: '2026-12-22', time: '19:30', type: 'weather', mountains: ['jay-peak'] }] };
+    expect(planOf(own, 'evening', '2026-12-22', index, ['stowe']).posts.map((x) => x.mountains[0])).toEqual(['jay-peak']);
+  });
+  it('weekly (Sunday): Monday to Sunday, two a day plus the answers, no weather', () => {
     const p = planOf(s, 'weekly', '2026-12-20', index);
     expect(p.week).toBe('2026-12-21');
-    expect(p.posts.length).toBe(7);
-    expect(p.posts.every((x) => x.type !== 'weather' && x.date >= '2026-12-21' && x.date <= '2026-12-25')).toBe(true);
+    expect(p.posts.filter((x) => x.type !== 'guess-reveal').length).toBe(14);
+    expect(p.posts.every((x) => x.type !== 'weather' && x.date >= '2026-12-21' && x.date <= '2026-12-27')).toBe(true);
+  });
+  it('reads which weather posts went out from the posts\' issues, dry runs left out', async () => {
+    const body = (id) => ({ body: `${marker(id)}\nrest` });
+    vi.stubGlobal('fetch', async () => ({ ok: true, status: 200, json: async () => [body('2026-12-20-2015-weather-sunday-river'), body('2026-12-20-1930-weather-stowe-dry'), body('2026-12-20-1230-guess-stowe'), { body: null }] }));
+    try { expect(await postedWeather('2026-12-14')).toEqual([{ date: '2026-12-20', kind: 'weather', id: 'sunday-river', slot: '20:15' }]); } finally { vi.unstubAllGlobals(); }
   });
 });
 

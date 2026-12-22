@@ -72,36 +72,63 @@ function due(posts, pool, types) {
 }
 const leastRecent = (posts, pool, types, avoid = []) => { const d = due(posts, pool, types); return d.find((m) => !avoid.includes(m)) ?? d[0]; };
 
-/** Mountains with a flyover or guess in the `days` days before `date`. */
-const recent = (posts, date, days) => posts.filter((p) => p.type !== 'weather' && p.date < date && p.date >= addDays(date, -days)).map((p) => p.mountains[0]);
+/** Mountains with a flyover, guess or answer in the `days` days before `date` (a feature video is always at one mountain). */
+const recent = (posts, date, days) => posts.filter((p) => !['weather', 'feature'].includes(p.type) && p.date < date && p.date >= addDays(date, -days)).map((p) => p.mountains[0]);
 
-/** The other answer of a guess: the rotation mountain closest in size (runs on the app's card). */
-export function otherAnswer(real, rotation, index) {
+/** The other answer of a guess: the rotation mountain closest in size (runs on the app's card), none of `avoid`. */
+export function otherAnswer(real, rotation, index, avoid = []) {
   const runs = (id) => index.find((r) => r.id === id)?.trails ?? 0;
-  return rotation.filter((m) => m !== real).sort((a, b) => Math.abs(runs(a) - runs(real)) - Math.abs(runs(b) - runs(real)) || rotation.indexOf(a) - rotation.indexOf(b))[0];
+  const pool = rotation.filter((m) => m !== real && !avoid.includes(m));
+  return (pool.length ? pool : rotation.filter((m) => m !== real)).sort((a, b) => Math.abs(runs(a) - runs(real)) - Math.abs(runs(b) - runs(real)) || rotation.indexOf(a) - rotation.indexOf(b))[0];
 }
 
-/** The posts of one new day, given every post before it. */
+/**
+ * The day's two daytime posts by weekday (owner, 2026-12-22; docs/MARKETING_VIDEOS.md, "When to post"): [12:30 pm,
+ * about 5 pm], never two of a kind. "weekend" is Friday's flyover of a big weekend mountain. 0 is Sunday.
+ */
+export const DAYS = {
+  1: ['guess', 'feature'], 2: ['flyover', 'guess'], 3: ['feature', 'flyover'], 4: ['guess', 'flyover'],
+  5: ['weekend', 'feature'], 6: ['flyover', 'guess'], 0: ['feature', 'guess'],
+};
+
+/** The feature video due next: the one shown longest ago (never shown first; ties in the list's order). */
+const nextFeature = (posts, features) => {
+  const last = {};
+  for (const p of posts) if (p.type === 'feature' && p.date > (last[p.feature] || '')) last[p.feature] = p.date;
+  return [...features].sort((a, b) => (last[a] || '').localeCompare(last[b] || '') || features.indexOf(a) - features.indexOf(b))[0];
+};
+
+/**
+ * The daytime posts of one new day, given every post before it. The evening weather is not here: the posting job picks
+ * those mountains on the day, from tomorrow's weather (tools/marketing/pick.mjs), unless the file names them.
+ */
 function day(s, posts, date, index) {
-  const { midday, evening } = s.times, wd = weekday(date), out = [];
-  const flyPool = s.rotation.filter((m) => !s.weekendFlyover.includes(m));
-  // a guess avoids the mountains flown over in the days before and the ones due for this week's flyovers; flyovers
-  // keep strictly to their turn, which keeps them 3 weeks apart
-  const guess = () => {
-    const soon = [...due(posts, flyPool, ['flyover']).slice(0, 2), due(posts, s.weekendFlyover, ['flyover'])[0]];
-    const real = leastRecent(posts, s.rotation, ['guess'], [...recent(posts, date, 6), ...soon]);
-    out.push({ date, time: midday, type: 'guess', mountains: [real, otherAnswer(real, s.rotation, index)] });
+  const { midday, afternoon } = s.times, out = [];
+  const all = () => [...posts, ...out];
+  // a guess avoids the mountains flown over in the days before and the one due for the weekend's flyover
+  const guess = (time) => {
+    const soon = [due(all(), s.weekendFlyover, ['flyover'])[0]];
+    const avoid = [...recent(all(), date, 6), ...out.flatMap((p) => p.mountains), ...soon];
+    const real = leastRecent(all(), s.rotation, ['guess'], avoid);
+    out.push({ date, time, type: 'guess', mountains: [real, otherAnswer(real, s.rotation, index, out.flatMap((p) => p.mountains))] });
   };
-  const reveal = () => {
-    const g = posts.find((p) => p.type === 'guess' && p.date === addDays(date, -1) && !p.skip);
-    if (g) out.push({ date, time: midday, type: 'guess-reveal', mountains: [g.mountains[0]] });
+  // the answer of yesterday's guess, on the story at 12:30 pm
+  const g = posts.find((p) => p.type === 'guess' && p.date === addDays(date, -1) && !p.skip);
+  if (g) out.push({ date, time: midday, type: 'guess-reveal', mountains: [g.mountains[0]] });
+  // a flyover is the mountain flown over longest ago, never one of the day's other posts, the weekend's next one or one
+  // guessed in the days before
+  const flyover = (time, pool) => {
+    const today = out.flatMap((p) => p.mountains);
+    const avoid = pool === s.weekendFlyover ? today : [due(all(), s.weekendFlyover, ['flyover'])[0], ...recent(all(), date, 3), ...today];
+    out.push({ date, time, type: 'flyover', mountains: [leastRecent(all(), pool, ['flyover'], avoid)] });
   };
-  const flyover = (pool) => out.push({ date, time: midday, type: 'flyover', mountains: [due(posts, pool, ['flyover'])[0]] });
-  if (wd === 1 || wd === 4) guess();
-  if (wd === 2 || wd === 5) reveal();
-  if (wd === 2 || wd === 3) flyover(flyPool);
-  if (wd === 5) flyover(s.weekendFlyover);
-  out.push({ date, time: evening, type: 'weather', mountains: [leastRecent(posts, s.rotation, ['weather'])] });
+  for (const [i, kind] of DAYS[weekday(date)].entries()) {
+    const time = i === 0 ? midday : afternoon;
+    if (kind === 'guess') guess(time);
+    else if (kind === 'flyover') flyover(time, s.rotation);
+    else if (kind === 'weekend') flyover(time, s.weekendFlyover);
+    else { const f = nextFeature(all(), s.features); out.push({ date, time, type: 'feature', feature: f, mountains: [...s.featureMaps[f]] }); }
+  }
   return out;
 }
 
@@ -118,20 +145,24 @@ export function postsOn(s, date, index, time) {
   return extend(s, date, index).filter((p) => p.date === date && (!time || p.time === time) && !p.skip);
 }
 
-/** A short id for file names and the run summary: 2026-12-21-1230-guess-stowe. */
-export const postId = (p) => `${p.date}-${p.time.replace(':', '')}-${p.type}-${p.mountains[0]}`;
+/** A short id for file names and the run summary: 2026-12-21-1230-guess-stowe, 2026-12-21-1700-feature-friend. */
+export const postId = (p) => `${p.date}-${p.time.replace(':', '')}-${p.type}-${p.type === 'feature' ? p.feature : p.mountains[0]}`;
 
 /** What is wrong with the file, as messages (empty when it is fine). */
 export function check(s, index) {
   const bad = [], ids = new Set(index.map((r) => r.id));
-  for (const m of [...s.rotation, ...s.weekendFlyover]) if (!ids.has(m)) bad.push(`"${m}" is not a mountain in public/data/index.json`);
+  for (const m of [...s.rotation, ...s.weekendFlyover, ...Object.values(s.featureMaps || {}).flat()]) if (!ids.has(m)) bad.push(`"${m}" is not a mountain in public/data/index.json`);
+  for (const f of s.features || []) if (!s.featureMaps?.[f]?.length) bad.push(`feature "${f}" has no maps in featureMaps`);
+  if (!Array.isArray(s.times?.evening) || !s.times.evening.length) bad.push('times.evening is the list of the evening weather times');
   for (const p of s.posts) {
     const at = `${p.date} ${p.time} ${p.type}`;
     if (!/^\d{4}-\d\d-\d\d$/.test(p.date) || !/^\d\d:\d\d$/.test(p.time || '')) bad.push(`${at}: date is YYYY-MM-DD and time HH:MM`);
+    else if (!/:(00|15|30|45)$/.test(p.time)) bad.push(`${at}: the time is on the quarter hour (the Worker wakes every 15 minutes)`);
     if (!TYPES.includes(p.type)) bad.push(`${at}: type is one of ${TYPES.join(', ')}`);
     if (!Array.isArray(p.mountains) || !p.mountains.length) bad.push(`${at}: no mountains`);
     else for (const m of p.mountains) if (!ids.has(m)) bad.push(`${at}: "${m}" is not a mountain in public/data/index.json`);
     if (p.caption != null && typeof p.caption !== 'string') bad.push(`${at}: caption is text`);
+    if (p.type === 'feature' && !(s.features || []).includes(p.feature)) bad.push(`${at}: "feature" is one of ${(s.features || []).join(', ')}`);
   }
   return bad;
 }

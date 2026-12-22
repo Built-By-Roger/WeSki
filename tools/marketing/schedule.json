@@ -1,13 +1,19 @@
 {
- "about": "Social posts (docs/MARKETING_VIDEOS.md, Posting automation). Times are US Eastern. Edit a post, add \"skip\": true to drop one, or \"caption\" to write your own (the credits are added). Days after the last post are filled in from the rotation; node tools/marketing/schedule.mjs --weeks 3 writes them here so they can be seen and changed. \"assignee\" gets each post's issue (the notice, and the way to stop it). \"locations\": the Facebook Page location id of each mountain, for reels (never on a guess or its answer).",
+ "about": "Social posts (docs/MARKETING_VIDEOS.md, Posting automation). Times are US Eastern. Daytime posts are listed (12:30 pm and about 5 pm); the evening weather mountains are picked on the day by tools/marketing/pick.mjs unless a weather post here names them. Edit a post, add \"skip\": true to drop one, or \"caption\" to write your own (the credits are added). Days after the last post are filled in from the rotation; node tools/marketing/schedule.mjs --weeks 3 writes them here so they can be seen and changed. \"assignee\" gets each post's issue (the notice, and the way to stop it). \"locations\": the Facebook Page location id of each mountain, for reels (never on a guess or its answer). \"featureMaps\": the maps each feature video (tools/marketing/features.mjs) opens, the first its mountain.",
  "timezone": "America/New_York",
  "times": {
   "midday": "12:30",
-  "evening": "19:30"
+  "afternoon": "17:00",
+  "evening": [
+   "19:30",
+   "20:15",
+   "21:00"
+  ]
  },
  "jobs": {
   "weekly": "14:17",
   "midday": "08:07",
+  "afternoon": "12:07",
   "evening": "14:33"
  },
  "rotation": [
@@ -37,45 +43,98 @@
  "locations": {},
  "posts": [
   { "date": "2026-12-21", "time": "12:30", "type": "guess", "mountains": [ "stowe", "sugarbush" ] },
-  { "date": "2026-12-21", "time": "19:30", "type": "weather", "mountains": [ "killington" ] },
+  { "date": "2026-12-21", "time": "17:00", "type": "feature", "feature": "friend", "mountains": [ "killington" ] },
   { "date": "2026-12-22", "time": "12:30", "type": "guess-reveal", "mountains": [ "stowe" ] },
-  { "date": "2026-12-22", "time": "12:30", "type": "flyover", "mountains": [ "jay-peak" ] },
-  { "date": "2026-12-22", "time": "19:30", "type": "weather", "mountains": [ "stowe" ] },
-  { "date": "2026-12-23", "time": "12:30", "type": "flyover", "mountains": [ "loon" ] },
-  { "date": "2026-12-23", "time": "19:30", "type": "weather", "mountains": [ "sunday-river" ] },
-  { "date": "2026-12-24", "time": "12:30", "type": "guess", "mountains": [ "sunday-river", "sugarbush" ] },
-  { "date": "2026-12-24", "time": "19:30", "type": "weather", "mountains": [ "sugarbush" ] },
-  { "date": "2026-12-25", "time": "12:30", "type": "guess-reveal", "mountains": [ "sunday-river" ] },
+  { "date": "2026-12-22", "time": "12:30", "type": "flyover", "mountains": [ "sunday-river" ] },
+  { "date": "2026-12-22", "time": "17:00", "type": "guess", "mountains": [ "sugarbush", "okemo" ] },
+  { "date": "2026-12-23", "time": "12:30", "type": "guess-reveal", "mountains": [ "sugarbush" ] },
+  { "date": "2026-12-23", "time": "12:30", "type": "feature", "feature": "meet", "mountains": [ "killington" ] },
+  { "date": "2026-12-23", "time": "17:00", "type": "flyover", "mountains": [ "jay-peak" ] },
+  { "date": "2026-12-24", "time": "12:30", "type": "guess", "mountains": [ "okemo", "stowe" ] },
+  { "date": "2026-12-24", "time": "17:00", "type": "flyover", "mountains": [ "sugarloaf" ] },
+  { "date": "2026-12-25", "time": "12:30", "type": "guess-reveal", "mountains": [ "okemo" ] },
   { "date": "2026-12-25", "time": "12:30", "type": "flyover", "mountains": [ "killington" ] },
-  { "date": "2026-12-25", "time": "19:30", "type": "weather", "mountains": [ "jay-peak" ] },
-  { "date": "2026-12-26", "time": "19:30", "type": "weather", "mountains": [ "okemo" ] },
-  { "date": "2026-12-27", "time": "19:30", "type": "weather", "mountains": [ "sugarloaf" ] },
-  { "date": "2026-12-28", "time": "12:30", "type": "guess", "mountains": [ "sugarbush", "stowe" ] },
-  { "date": "2026-12-28", "time": "19:30", "type": "weather", "mountains": [ "loon" ] },
-  { "date": "2026-12-29", "time": "12:30", "type": "guess-reveal", "mountains": [ "sugarbush" ] },
-  { "date": "2026-12-29", "time": "12:30", "type": "flyover", "mountains": [ "mount-snow" ] },
-  { "date": "2026-12-29", "time": "19:30", "type": "weather", "mountains": [ "mount-snow" ] },
-  { "date": "2026-12-30", "time": "12:30", "type": "flyover", "mountains": [ "stratton" ] },
-  { "date": "2026-12-30", "time": "19:30", "type": "weather", "mountains": [ "stratton" ] },
+  { "date": "2026-12-25", "time": "17:00", "type": "feature", "feature": "crew", "mountains": [ "killington" ] },
+  { "date": "2026-12-26", "time": "12:30", "type": "flyover", "mountains": [ "stowe" ] },
+  { "date": "2026-12-26", "time": "17:00", "type": "guess", "mountains": [ "loon", "smugglers-notch" ] },
+  { "date": "2026-12-27", "time": "12:30", "type": "guess-reveal", "mountains": [ "loon" ] },
+  { "date": "2026-12-27", "time": "12:30", "type": "feature", "feature": "forecast", "mountains": [ "killington", "stowe", "sugarbush", "sunday-river" ] },
+  { "date": "2026-12-27", "time": "17:00", "type": "guess", "mountains": [ "mount-snow", "jay-peak" ] },
+  { "date": "2026-12-28", "time": "12:30", "type": "guess-reveal", "mountains": [ "mount-snow" ] },
+  { "date": "2026-12-28", "time": "12:30", "type": "guess", "mountains": [ "stratton", "okemo" ] },
+  { "date": "2026-12-28", "time": "17:00", "type": "feature", "feature": "offline", "mountains": [ "killington", "stowe" ] },
+  { "date": "2026-12-29", "time": "12:30", "type": "guess-reveal", "mountains": [ "stratton" ] },
+  { "date": "2026-12-29", "time": "12:30", "type": "flyover", "mountains": [ "okemo" ] },
+  { "date": "2026-12-29", "time": "17:00", "type": "guess", "mountains": [ "sunday-river", "sugarbush" ] },
+  { "date": "2026-12-30", "time": "12:30", "type": "guess-reveal", "mountains": [ "sunday-river" ] },
+  { "date": "2026-12-30", "time": "12:30", "type": "feature", "feature": "runs", "mountains": [ "killington" ] },
+  { "date": "2026-12-30", "time": "17:00", "type": "flyover", "mountains": [ "whiteface" ] },
   { "date": "2026-12-31", "time": "12:30", "type": "guess", "mountains": [ "jay-peak", "mount-snow" ] },
-  { "date": "2026-12-31", "time": "19:30", "type": "weather", "mountains": [ "whiteface" ] },
+  { "date": "2026-12-31", "time": "17:00", "type": "flyover", "mountains": [ "loon" ] },
   { "date": "2027-01-01", "time": "12:30", "type": "guess-reveal", "mountains": [ "jay-peak" ] },
-  { "date": "2027-01-01", "time": "12:30", "type": "flyover", "mountains": [ "sugarloaf" ] },
-  { "date": "2027-01-01", "time": "19:30", "type": "weather", "mountains": [ "smugglers-notch" ] },
-  { "date": "2027-01-02", "time": "19:30", "type": "weather", "mountains": [ "killington" ] },
-  { "date": "2027-01-03", "time": "19:30", "type": "weather", "mountains": [ "stowe" ] },
-  { "date": "2027-01-04", "time": "12:30", "type": "guess", "mountains": [ "killington", "sugarloaf" ] },
-  { "date": "2027-01-04", "time": "19:30", "type": "weather", "mountains": [ "sunday-river" ] },
-  { "date": "2027-01-05", "time": "12:30", "type": "guess-reveal", "mountains": [ "killington" ] },
-  { "date": "2027-01-05", "time": "12:30", "type": "flyover", "mountains": [ "whiteface" ] },
-  { "date": "2027-01-05", "time": "19:30", "type": "weather", "mountains": [ "sugarbush" ] },
-  { "date": "2027-01-06", "time": "12:30", "type": "flyover", "mountains": [ "smugglers-notch" ] },
-  { "date": "2027-01-06", "time": "19:30", "type": "weather", "mountains": [ "jay-peak" ] },
-  { "date": "2027-01-07", "time": "12:30", "type": "guess", "mountains": [ "okemo", "stowe" ] },
-  { "date": "2027-01-07", "time": "19:30", "type": "weather", "mountains": [ "okemo" ] },
-  { "date": "2027-01-08", "time": "12:30", "type": "guess-reveal", "mountains": [ "okemo" ] },
+  { "date": "2027-01-01", "time": "12:30", "type": "flyover", "mountains": [ "sugarbush" ] },
+  { "date": "2027-01-01", "time": "17:00", "type": "feature", "feature": "friend", "mountains": [ "killington" ] },
+  { "date": "2027-01-02", "time": "12:30", "type": "flyover", "mountains": [ "mount-snow" ] },
+  { "date": "2027-01-02", "time": "17:00", "type": "guess", "mountains": [ "killington", "sugarloaf" ] },
+  { "date": "2027-01-03", "time": "12:30", "type": "guess-reveal", "mountains": [ "killington" ] },
+  { "date": "2027-01-03", "time": "12:30", "type": "feature", "feature": "meet", "mountains": [ "killington" ] },
+  { "date": "2027-01-03", "time": "17:00", "type": "guess", "mountains": [ "sugarloaf", "sunday-river" ] },
+  { "date": "2027-01-04", "time": "12:30", "type": "guess-reveal", "mountains": [ "sugarloaf" ] },
+  { "date": "2027-01-04", "time": "12:30", "type": "guess", "mountains": [ "smugglers-notch", "mount-snow" ] },
+  { "date": "2027-01-04", "time": "17:00", "type": "feature", "feature": "crew", "mountains": [ "killington" ] },
+  { "date": "2027-01-05", "time": "12:30", "type": "guess-reveal", "mountains": [ "smugglers-notch" ] },
+  { "date": "2027-01-05", "time": "12:30", "type": "flyover", "mountains": [ "stratton" ] },
+  { "date": "2027-01-05", "time": "17:00", "type": "guess", "mountains": [ "stowe", "sugarbush" ] },
+  { "date": "2027-01-06", "time": "12:30", "type": "guess-reveal", "mountains": [ "stowe" ] },
+  { "date": "2027-01-06", "time": "12:30", "type": "feature", "feature": "forecast", "mountains": [ "killington", "stowe", "sugarbush", "sunday-river" ] },
+  { "date": "2027-01-06", "time": "17:00", "type": "flyover", "mountains": [ "jay-peak" ] },
+  { "date": "2027-01-07", "time": "12:30", "type": "guess", "mountains": [ "whiteface", "jay-peak" ] },
+  { "date": "2027-01-07", "time": "17:00", "type": "flyover", "mountains": [ "killington" ] },
+  { "date": "2027-01-08", "time": "12:30", "type": "guess-reveal", "mountains": [ "whiteface" ] },
   { "date": "2027-01-08", "time": "12:30", "type": "flyover", "mountains": [ "sunday-river" ] },
-  { "date": "2027-01-08", "time": "19:30", "type": "weather", "mountains": [ "sugarloaf" ] },
-  { "date": "2027-01-09", "time": "19:30", "type": "weather", "mountains": [ "loon" ] }
- ]
+  { "date": "2027-01-08", "time": "17:00", "type": "feature", "feature": "offline", "mountains": [ "killington", "stowe" ] },
+  { "date": "2027-01-09", "time": "12:30", "type": "flyover", "mountains": [ "smugglers-notch" ] },
+  { "date": "2027-01-09", "time": "17:00", "type": "guess", "mountains": [ "sugarbush", "stowe" ] },
+  { "date": "2027-01-10", "time": "12:30", "type": "guess-reveal", "mountains": [ "sugarbush" ] },
+  { "date": "2027-01-10", "time": "12:30", "type": "feature", "feature": "runs", "mountains": [ "killington" ] },
+  { "date": "2027-01-10", "time": "17:00", "type": "guess", "mountains": [ "okemo", "stowe" ] },
+  { "date": "2027-01-11", "time": "12:30", "type": "guess-reveal", "mountains": [ "okemo" ] },
+  { "date": "2027-01-11", "time": "12:30", "type": "guess", "mountains": [ "loon", "smugglers-notch" ] },
+  { "date": "2027-01-11", "time": "17:00", "type": "feature", "feature": "friend", "mountains": [ "killington" ] },
+  { "date": "2027-01-12", "time": "12:30", "type": "guess-reveal", "mountains": [ "loon" ] },
+  { "date": "2027-01-12", "time": "12:30", "type": "flyover", "mountains": [ "stowe" ] },
+  { "date": "2027-01-12", "time": "17:00", "type": "guess", "mountains": [ "mount-snow", "jay-peak" ] }
+ ],
+ "features": [
+  "friend",
+  "meet",
+  "crew",
+  "forecast",
+  "offline",
+  "runs"
+ ],
+ "featureMaps": {
+  "friend": [
+   "killington"
+  ],
+  "meet": [
+   "killington"
+  ],
+  "crew": [
+   "killington"
+  ],
+  "forecast": [
+   "killington",
+   "stowe",
+   "sugarbush",
+   "sunday-river"
+  ],
+  "offline": [
+   "killington",
+   "stowe"
+  ],
+  "runs": [
+   "killington"
+  ]
+ }
 }

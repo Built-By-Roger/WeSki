@@ -146,9 +146,9 @@ two of a kind, and the weather in the evening.
 - **Every guess gets its answer the next day:** the story reveal (`guess-<id>-story.mp4`) on the Instagram story at
   12:30 pm the day after.
 - **Flyovers, guesses and feature videos** have no live data: made in one batch for the week and scheduled ahead.
-- **Scheduling is by hand for now** (free): Meta Business Suite for Instagram, TikTok Studio on the web for TikTok
-  (about 10 days ahead). Posting to Instagram automatically is a later issue (it needs the video at a public address
-  and a token refreshed every 60 days); TikTok's API keeps posts private until TikTok audits the app.
+- **Instagram is posted automatically** on this calendar once the setup in "Posting automation" below is done (by hand
+  in Meta Business Suite until then). **TikTok is by hand** for now, from each post's issue, in TikTok Studio on the web
+  (about 10 days ahead); TikTok's API keeps posts private until TikTok audits the app.
 
 ### Picking the weather mountains
 
@@ -272,27 +272,33 @@ nothing of Meta's inside the app. TikTok is posted by hand from the same issue f
 
 ### The schedule (US Eastern)
 
-| When | Post | Made |
-| --- | --- | --- |
-| Every day, 7:30 pm | Weather: "Tomorrow" at the day's mountain | that day at 2:33 pm |
-| Mon 12:30 pm | Guess the mountain (Reel) | Sunday 2:17 pm, with the rest of the week |
-| Tue 12:30 pm | The answer to Monday's guess (Story) and a flyover (Reel) | Sunday |
-| Wed 12:30 pm | Flyover | Sunday |
-| Thu 12:30 pm | Guess the mountain | Sunday |
-| Fri 12:30 pm | The answer (Story) and a flyover of a big weekend mountain | Sunday |
+The calendar in "When to post" above, made by two runs:
 
-Mountains take turns from `rotation` in the schedule file: Killington, Stowe, Sunday River, Sugarbush, Jay Peak, Okemo,
-Sugarloaf, Loon, Mount Snow, Stratton, Whiteface, Smugglers' Notch. Tuesday and Wednesday flyovers go through the six
-smaller ones in turn (3 weeks apart), Friday's through `weekendFlyover` (the six biggest, 6 weeks apart). A guess avoids
-the mountains of that week's flyovers. The weather goes through all twelve in turn. The tests check this
-(`tests/social-schedule.test.js`).
+| When | Posts | Made |
+| --- | --- | --- |
+| Every day, 7:30, 8:15 and 9:00 pm | Weather: "Tomorrow at <mountain>", 2 or 3 mountains (3 on Thursday, Friday and Saturday and from Dec 26 to Jan 2) | that day at 2:33 pm; the mountains picked then by `pick.mjs` |
+| Every day, 12:30 pm and about 5 pm (5:00) | The day's two from the weekday table (guess, flyover, feature video), never two of a kind | Sunday 2:17 pm, for Monday to Sunday |
+| 12:30 pm the day after each guess | Its answer (Story) | Sunday, with the guess |
+
+- **The evening's mountains** are picked on the day from tomorrow's weather, as in "Picking the weather mountains"
+  above. The job reads what went out in the last week from the posts' issues (so the 7-day rule holds without anyone
+  updating `posted.json`), and lists each pick with its reasons in the run summary. Weather posts written in the
+  schedule file for that evening win over the picks.
+- **Daytime mountains** take turns from `rotation` in the schedule file: Killington, Stowe, Sunday River, Sugarbush, Jay
+  Peak, Okemo, Sugarloaf, Loon, Mount Snow, Stratton, Whiteface, Smugglers' Notch. A flyover is the mountain flown over
+  longest ago (at least a week apart); Friday's is from `weekendFlyover` (the six biggest). A guess never shares a
+  mountain with that day's other posts, and its answer is never flown over within 3 days either side.
+- **Feature videos** (`tools/marketing/features.mjs`: friend, meet, crew, forecast, offline, runs) take turns, each once
+  before any repeats; `featureMaps` lists the maps each one opens.
+- The tests check all of this (`tests/social-schedule.test.js`).
 
 ### Each post's issue, and stopping a post (Connor, on the phone)
 
 1. When a post's video is made, an issue "Post <date> <time> ET: …" opens, assigned to Connor (GitHub notifies him):
-   the weather post the same afternoon (about 3 pm, for 7:30 pm), the week's other posts on Sunday afternoon.
+   the evening's weather posts the same afternoon (about 3 pm, for 7:30 pm on), the week's daytime posts on Sunday
+   afternoon. That is when the owner checks them: anything held does not go out.
 2. The issue has the **video** and the **cover** (they open straight from the link), the **caption**, the time, and the
-   location ("none" on a guess or its answer).
+   location ("none" on a guess, its answer or a feature video).
 3. **To stop it:** add the label `hold` (in the GitHub app: the issue → Labels → hold), or close the issue. Taking the
    label off lets it go again. The Worker checks about 90 minutes before (before it hands the video to Instagram) and
    again right before posting; a held post gets the comment "Held: not posted."
@@ -317,16 +323,17 @@ the mountains of that week's flyovers. The weather goes through all twelve in tu
 Edit `tools/marketing/schedule.json` (a pull request like any change). Each post is one line:
 `{ "date": "2026-12-22", "time": "12:30", "type": "flyover", "mountains": [ "jay-peak" ] }`.
 
-- `type`: `weather`, `guess` (two mountains: the answer, then the other choice), `guess-reveal`, `flyover`. (`feature` videos
-  are on hold, so the job refuses them for now.)
+- `type`: `weather`, `guess` (two mountains: the answer, then the other choice), `guess-reveal`, `flyover`, `feature`
+  (with `"feature": "friend"` and the like, and the maps it opens as `mountains`). A `weather` post in the file replaces
+  that evening's picks.
 - `"caption": "…"` uses your own words instead of the template; the credits line is always added at the end.
 - `"skip": true` drops a post.
 - Days after the file's last post are filled in from the rotation by themselves, so posting never stops. To see and
   change them ahead: `node tools/marketing/schedule.mjs --weeks 3` writes three weeks into the file (and drops posts over
   5 weeks old); `node tools/marketing/schedule.mjs --show 2026-12-22` lists one day.
-- Post times must be on the hour or half hour (the Worker wakes at :00 and :30). The times of the posts are `times`,
-  and of the making runs `jobs`; if you change `jobs`, change the crons in the workflow to match (each job has a winter
-  and a summer cron, because GitHub runs in UTC).
+- Post times must be on the quarter hour (the Worker wakes at :00, :15, :30 and :45). The times of the posts are `times`
+  (`evening` is the list of weather times, in order), and of the making runs `jobs`; if you change `jobs`, change the
+  crons in the workflow to match (each job has a winter and a summer cron, because GitHub runs in UTC).
 
 ### Captions and credits
 
@@ -344,7 +351,7 @@ out), then a last paragraph made by `creditsOf` in `tools/marketing/post.mjs` (o
 
 ### Trying it out (dry run)
 
-Actions → Social posts → **Run workflow**: pick `weekly` or `evening`, a date, and leave **Dry run** ticked. It makes
+Actions → Social posts → **Run workflow**: pick `weekly`, `midday`, `afternoon` or `evening`, a date, and leave **Dry run** ticked. It makes
 the videos and the issues (titled "[dry run] …") and sends the files to the Worker, which hands the video to Instagram
 at the post time and checks it was processed, then comments "Dry run: … not published" instead of posting. While the
 Worker's `POSTING` setting is not `on`, every post is a dry run.

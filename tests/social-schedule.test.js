@@ -1,6 +1,7 @@
 // The social posting schedule (tools/marketing/schedule.mjs, issue #616).
 import { describe, it, expect } from 'vitest';
-import { extend, postsOn, taskOfCron, toUtc, zoned, offsetMinutes, addDays, weekday, check, load, loadIndex, postId } from '../tools/marketing/schedule.mjs';
+import { readFileSync } from 'node:fs';
+import { extend, postsOn, taskOfCron, toUtc, zoned, offsetMinutes, addDays, weekday, check, load, loadIndex, postId, DAYS } from '../tools/marketing/schedule.mjs';
 
 const index = loadIndex();
 const file = load();
@@ -10,20 +11,27 @@ const year = extend(base, '2027-12-31', index);
 describe('the filled-in schedule', () => {
   it('the file is valid', () => expect(check(file, index)).toEqual([]));
 
-  it('posts a weather video every evening at 7:30 pm', () => {
-    for (let d = '2026-12-21'; d <= '2027-03-31'; d = addDays(d, 1)) {
-      const w = year.filter((p) => p.date === d && p.type === 'weather');
-      expect(w.length, d).toBe(1);
-      expect(w[0].time).toBe('19:30');
+  it('leaves the evening weather to the day\'s picks: three evening times, no weather filled in', () => {
+    expect(file.times.evening).toEqual(['19:30', '20:15', '21:00']);
+    expect(year.filter((p) => p.type === 'weather')).toEqual([]);
+  });
+
+  it('follows the weekday plan at 12:30 pm and about 5 pm, never two of a kind, and answers each guess at 12:30 pm', () => {
+    const want = { 1: ['guess', 'feature'], 2: ['flyover', 'guess'], 3: ['feature', 'flyover'], 4: ['guess', 'flyover'], 5: ['flyover', 'feature'], 6: ['flyover', 'guess'], 0: ['feature', 'guess'] };
+    expect(Object.fromEntries(Object.entries(DAYS).map(([k, v]) => [k, v.map((x) => (x === 'weekend' ? 'flyover' : x))]))).toEqual(want);
+    for (let d = '2026-12-22'; d <= '2027-03-31'; d = addDays(d, 1)) {
+      const reels = year.filter((p) => p.date === d && p.type !== 'guess-reveal');
+      expect(reels.map((p) => `${p.time} ${p.type}`), d).toEqual([`12:30 ${want[weekday(d)][0]}`, `17:00 ${want[weekday(d)][1]}`]);
+      const reveal = year.filter((p) => p.date === d && p.type === 'guess-reveal');
+      const guessed = year.some((p) => p.type === 'guess' && p.date === addDays(d, -1));
+      expect(reveal.map((p) => p.time), d).toEqual(guessed ? ['12:30'] : []);
     }
   });
 
-  it('follows the weekday plan at 12:30 pm', () => {
-    const want = { 1: ['guess'], 2: ['guess-reveal', 'flyover'], 3: ['flyover'], 4: ['guess'], 5: ['guess-reveal', 'flyover'], 6: [], 0: [] };
-    for (let d = '2026-12-21'; d <= '2027-03-31'; d = addDays(d, 1)) {
-      const mid = year.filter((p) => p.date === d && p.type !== 'weather');
-      expect(mid.map((p) => p.type).sort(), d).toEqual([...want[weekday(d)]].sort());
-      for (const p of mid) expect(p.time).toBe('12:30');
+  it('never gives a guess away: its answers are in no other post that day, nor its answer in a flyover 3 days either side', () => {
+    for (const g of year.filter((p) => p.type === 'guess')) {
+      for (const p of year.filter((x) => x.date === g.date && x !== g && x.type !== 'feature')) for (const m of g.mountains) expect(p.mountains, `${g.date} ${m}`).not.toContain(m);
+      for (const f of year.filter((x) => x.type === 'flyover' && Math.abs(Date.parse(x.date) - Date.parse(g.date)) <= 3 * 864e5)) expect(f.mountains[0], g.date).not.toBe(g.mountains[0]);
     }
   });
 
@@ -42,10 +50,10 @@ describe('the filled-in schedule', () => {
     }
   });
 
-  it('no mountain is flown over twice within 3 weeks', () => {
+  it('no mountain is flown over twice within a week', () => {
     const fly = year.filter((p) => p.type === 'flyover');
     for (const [i, p] of fly.entries()) {
-      for (const q of fly.slice(i + 1)) if (q.mountains[0] === p.mountains[0]) expect(q.date >= addDays(p.date, 21), `${p.mountains[0]} ${p.date} ${q.date}`).toBe(true);
+      for (const q of fly.slice(i + 1)) if (q.mountains[0] === p.mountains[0]) expect(q.date >= addDays(p.date, 7), `${p.mountains[0]} ${p.date} ${q.date}`).toBe(true);
     }
   });
 
@@ -55,9 +63,16 @@ describe('the filled-in schedule', () => {
     expect(new Set(fly.map((p) => p.mountains[0]))).toEqual(new Set(file.rotation));
   });
 
-  it('the weather rotation goes through every mountain before repeating', () => {
-    const w = year.filter((p) => p.type === 'weather').map((p) => p.mountains[0]);
-    for (let i = 0; i + file.rotation.length <= w.length; i += file.rotation.length) expect(new Set(w.slice(i, i + file.rotation.length)).size).toBe(file.rotation.length);
+  it('the feature videos take turns, each once before any repeats, with the maps it opens', () => {
+    const f = year.filter((p) => p.type === 'feature');
+    for (let i = 0; i + file.features.length <= f.length; i += file.features.length) expect(new Set(f.slice(i, i + file.features.length).map((p) => p.feature)).size).toBe(file.features.length);
+    for (const p of f) expect(p.mountains).toEqual(file.featureMaps[p.feature]);
+  });
+
+  it('lists exactly the feature videos the video tool makes', () => {
+    const src = readFileSync('tools/marketing/features.mjs', 'utf8'), body = src.slice(src.indexOf('const FEATURES = {'));
+    const names = [...body.slice(0, body.indexOf('\n};')).matchAll(/^ {2}([a-z]+): \{/gm)].map((m) => m[1]);
+    expect([...file.features].sort()).toEqual(names.sort());
   });
 
   it('keeps the file\'s posts and fills in only after them, the same way every time', () => {
@@ -79,7 +94,17 @@ describe('the filled-in schedule', () => {
     expect(bad.join('\n')).toMatch(/YYYY-MM-DD[\s\S]*type is one of[\s\S]*nowhere/);
   });
 
-  it('names posts for files', () => expect(postId({ date: '2026-12-21', time: '12:30', type: 'guess', mountains: ['stowe', 'okemo'] })).toBe('2026-12-21-1230-guess-stowe'));
+  it('every post time is on one of the Worker\'s wake-ups', () => {
+    const ticks = readFileSync('tools/social-worker/wrangler.jsonc', 'utf8').match(/"crons": \["([\d,]+) \* \* \* \*"\]/)[1].split(',').map(Number);
+    const times = [file.times.midday, file.times.afternoon, ...file.times.evening, ...year.map((p) => p.time)];
+    for (const t of times) expect(ticks, t).toContain(Number(t.slice(3)));
+    for (const p of file.posts) expect(ticks, p.time).toContain(Number(p.time.slice(3)));
+  });
+
+  it('names posts for files', () => {
+    expect(postId({ date: '2026-12-21', time: '12:30', type: 'guess', mountains: ['stowe', 'okemo'] })).toBe('2026-12-21-1230-guess-stowe');
+    expect(postId({ date: '2026-12-21', time: '17:00', type: 'feature', feature: 'friend', mountains: ['killington'] })).toBe('2026-12-21-1700-feature-friend');
+  });
 });
 
 describe('US Eastern time', () => {

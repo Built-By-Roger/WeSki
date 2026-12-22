@@ -10,8 +10,9 @@
   "compatibility_date": "2026-10-01",
   "workers_dev": true,
   "preview_urls": false,
-  // every half hour: posts are at 12:30 and 7:30 pm US Eastern, on a :30 tick in winter and summer time alike
-  "triggers": { "crons": ["0,30 * * * *"] },
+  // every quarter hour: posts are at 12:30 pm, 5 pm, 7:30, 8:15 and 9 pm US Eastern, each on a tick in winter and
+  // summer time alike (tests/social-schedule.test.js checks the schedule's times against this)
+  "triggers": { "crons": ["0,15,30,45 * * * *"] },
   // private: nothing is listed or public; Instagram gets each file only through a signed address that expires
   "r2_buckets": [{ "binding": "SOCIAL", "bucket_name": "skiwithme-social" }],
   "vars": {

@@ -2,8 +2,10 @@ name: Social posts
 # Makes the social videos on the schedule in tools/marketing/schedule.json, opens one issue per post (assigned to Connor)
 # and sends each post to the social Worker (tools/social-worker), which posts it to Instagram at the exact time unless
 # the issue has the label "hold" or is closed. docs/MARKETING_VIDEOS.md, "Posting automation"; issue #616.
-#   Sundays 2:17 pm ET   the week's 12:30 pm posts (guesses, reveals, flyovers): videos, issues, sent to the Worker
-#   daily 2:33 pm ET     tomorrow's weather for 7:30 pm: video, issue, sent to the Worker
+#   Sundays 2:17 pm ET   the daytime posts of Monday to Sunday (12:30 pm and about 5 pm: guesses, their answers,
+#                        flyovers, feature videos): videos, issues, sent to the Worker
+#   daily 2:33 pm ET     the evening's 2 or 3 weather posts about tomorrow (7:30, 8:15, 9:00 pm), mountains picked by
+#                        tools/marketing/pick.mjs from the live site's weather: videos, issues, sent to the Worker
 # GitHub runs schedules in UTC: each job has a winter and a summer cron, and the plan step stops the one that does not
 # match US Eastern time that day. A late start here only delays the issue: the Worker posts at the time, or not at all.
 # Nothing runs by itself until the repository variable SOCIAL_POSTING is "on". GitHub never holds the Instagram token.
@@ -16,9 +18,9 @@ on:
   workflow_dispatch:
     inputs:
       task:
-        description: 'weekly (the 12:30 pm posts of the next 5 days), midday (the 12:30 pm posts of one day) or evening (the 7:30 pm weather)'
+        description: 'weekly (the daytime posts of the next 7 days), midday or afternoon (the 12:30 pm or 5 pm posts of one day), evening (the weather posts)'
         type: choice
-        options: [evening, midday, weekly]
+        options: [evening, midday, afternoon, weekly]
         default: evening
       date:
         description: 'Date of the posts, YYYY-MM-DD (empty: today in US Eastern time)'
@@ -40,6 +42,7 @@ jobs:
     timeout-minutes: 120
     permissions:
       contents: read
+      issues: read              # the evening's picks: which weather posts went out in the last week
     outputs:
       go: ${{ steps.plan.outputs.go }}
       task: ${{ steps.plan.outputs.task }}
@@ -53,9 +56,11 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - run: npm ci
       - name: Which posts
         id: plan
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           CRON: ${{ github.event.schedule }}
           TASK: ${{ inputs.task }}
           DATE: ${{ inputs.date }}
@@ -65,8 +70,6 @@ jobs:
           if [ -n "$CRON" ]; then node tools/marketing/post.mjs plan --cron "$CRON"
           elif [ "$DRY" = "true" ]; then node tools/marketing/post.mjs plan --task "$TASK" --date "$DATE" --dry-run
           else node tools/marketing/post.mjs plan --task "$TASK" --date "$DATE"; fi
-      - run: npm ci
-        if: steps.plan.outputs.go == 'true'
       - name: Browser and video tools
         if: steps.plan.outputs.go == 'true'
         run: |
