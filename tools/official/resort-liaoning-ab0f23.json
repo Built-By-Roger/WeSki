@@ -1,14 +1,16 @@
 {
- "source": "skimap 30789 (resort's 2024 trail map with legend; gem names matched)",
- "fetched": "2026-12-15",
+ "source": "skimap 30789 (resort's 2024 trail map with legend; gem names matched), read again 2026-12-22",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
  "runs": {
   "1 粉水晶初级道": 0,
-  "10 蓝宝石高级道": 2,
-  "11 钻石高级道": 2,
+  "10 蓝宝石高级道": 3,
+  "11 钻石高级道": 3,
   "2 黄水晶初级道": 0,
   "3 紫水晶初级道": 0,
-  "5 铂金中级道": 1,
-  "9 红宝石高级道": 2
+  "5 铂金中级道": 2,
+  "9 红宝石高级道": 3,
+  "7 白银高级道": 2
  },
- "blue_black": []
+ "runs_note": "Now in the piste-colour scheme (2026-12-22), because the map is drawn in piste colours: with the older level list the app kept OpenStreetMap's easier colour on screen (10 蓝宝石高级道, black on the resort's map, was drawn green). Green on the resort's map = 0, blue (中级, intermediate) = 2, red, as Asian maps in the app show intermediate (class 1 would count as beginner), black = 3. 7 白银高级道 is added: the map's 白银道 is intermediate, OpenStreetMap has it as beginner. The map numbers its runs differently from OpenStreetMap, so runs are matched by gem name. Kept harder than the map: 4 绿水晶中级道 (the map has 绿水晶 as beginner). 8 绿宝石高级道 is not on the map and stays black."
 }

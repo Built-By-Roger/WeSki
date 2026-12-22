@@ -3,7 +3,6 @@
  "name": "La Parva",
  "region": "Metropolitana, Chile",
  "tz": "America/Santiago",
- "scheme": "eu",
  "auto": true,
  "area_osm": "relation/6559514",
  "include_ways": [

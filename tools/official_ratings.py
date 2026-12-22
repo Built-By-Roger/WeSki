@@ -44,6 +44,9 @@ NAMES = ["green", "blue", "black", "double black"]
 COLOURS = ["green", "blue", "red", "black", "ski route"]
 # colour class -> difficulty level used by directions (matches build_data.py DIFF and build_zones.py EU_CLASS)
 COLOUR_LEVEL = [0, 0, 1, 2, 3]
+# difficulty level -> the easiest colour class a run of that level may be drawn in (black is right for both of the
+# two hardest levels: Japan has no colour above it)
+LEVEL_COLOUR = [0, 2, 3, 3]
 # Letters kept when names are compared: Latin plus Greek, Cyrillic, Japanese kana and kanji, Hangul and half-width
 # kana. With Latin only, every Japanese or Russian name came out empty and matched every other one (2026-12-15).
 NOT_LETTER = r"[^a-z0-9\u0370-\u03ff\u0400-\u04ff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\uff66-\uff9f]"
@@ -179,6 +182,20 @@ def by_number(off, name, ref=None):
 def load(rid):
     p = f"{HERE}/official/{rid}.json"
     return json.load(open(p)) if os.path.exists(p) else None
+
+
+def colour_at_least(c, d):
+    """The colour class to draw a run of level d in: c, or harder where c is easier than the level. A resort list that
+    gives levels sets d, while c comes from OpenStreetMap, so a run listed as intermediate could be drawn green."""
+    return max(c, LEVEL_COLOUR[d])
+
+
+def check_scheme(rid, off, scheme):
+    """Stop when the ratings file holds piste colours and the map is drawn with North American symbols: every red run
+    would show as a blue square, every black one as a single diamond (Las Leñas, 2026-12-22)."""
+    if off and off.get("scheme") == "colour" and scheme == "us":
+        sys.exit(f"{rid}: tools/official/{rid}.json holds piste colours, but the map is drawn with North American "
+                 f'symbols. Add "scheme": "eu" to tools/resorts/{rid}.json, or give the ratings file levels.')
 
 
 def intermaps_colour(p):

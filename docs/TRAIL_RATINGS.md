@@ -31,6 +31,26 @@ instead of 40). SkiWelt is matched by name only, because its numbers repeat betw
 each run to its OpenStreetMap rating before applying the official list, so taking a run off the list really undoes it;
 it also applies the config `rename`.
 
+**Outside Europe, read what the resort's blue means before choosing the scheme.** In a colour file blue is an easy
+run, the lowest level for directions. Where the resort's legend calls blue intermediate (green easy, blue intermediate,
+red difficult, black very difficult: Cerro Catedral, La Parva, Las Leñas, Cerro Bayo, Antillanca, Cerro Castor), store levels instead and
+leave the map on North American symbols: green 0, blue 1, red 2, black 3, ski routes 3. A red run then shows as a black
+diamond and a black one as a double diamond. A blue with no words beside it counts as intermediate, the harder reading.
+Say in `runs_note` what the legend reads. In China blue is stored as class 2 for the same reason.
+
+A colour file needs a map drawn in colours. The build takes that from the time zone (Europe and Asia in colours, all
+others with North American symbols), so a resort elsewhere whose blue does mean easy needs `"scheme": "eu"` in
+`tools/resorts/<id>.json`; without it a red run shows as a blue square. `build_zones.py` stops on that clash. It also
+never draws a run in an easier colour than its level (`LEVEL_COLOUR` in `tools/official_ratings.py`): a list that gives
+levels on a colour map leaves the colour to OpenStreetMap, which had drawn an intermediate run green. The resort test
+checks every built map for it.
+
+**Correcting a live map without a rebuild:** `python3 tools/correct_live.py <id>` (after `node tools/maps_r2.mjs pull
+<id>`) raises a built map's levels and colours to `tools/official/<id>.json` and switches it from symbols to colours
+when the config says so. It needs no OpenStreetMap data, prints every change, and writes only with `--write`. It never
+makes a run easier: those runs are listed as left alone and wait for a normal rebuild. Show the result on the preview
+(`node tools/preview/maps.mjs <id>`) before it goes live.
+
 When one map run covers an upper and a lower part with different official ratings, the checker leaves it alone unless
 the official json names the whole run. Give the whole run the harder rating (see the note in `cannon-mountain.json`).
 Misspelled run names from OpenStreetMap are corrected with a `rename` entry in the resort config (see `saddleback.json`).
