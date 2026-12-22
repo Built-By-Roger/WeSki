@@ -1,6 +1,6 @@
 {
- "source": "Ramundberget piste map and legend, https://www.ramundberget.se/sv/information/pistkarta",
- "fetched": "2026-12-19",
+ "source": "the resort's own site: (1) the winter status page, ramundberget.se/sv/information/liftstatus-vinter, whose page data gives every run a name and a difficulty (veryEasy green, easy blue, medium red, hard black, extraHard double black); (2) its piste map and legend, ramundberget.se/sv/information/pistkarta; both read 2026-12-22",
+ "fetched": "2026-12-22",
  "scheme": "colour",
  "runs": {
   "Myhrsvängen": 2,
@@ -20,33 +20,44 @@
   "Rännan": 3,
   "Västhangsbranten": 3,
   "Douresbakte": 2,
-  "Harsprånget": 2,
   "Lillåssvängen": 2,
   "Osthangsbranten": 3,
   "Solliftsbacken": 1,
   "Ostlöpan": 3,
   "Älgstråket": 1,
   "Ekorrpasset": 1,
-  "Stupet": 3,
+  "Stupet": 4,
   "Glidarbacken": 0,
   "Skaftet": 3,
-  "Stormparken": 2
+  "Stormparken": 2,
+  "Harpasset": 2,
+  "Genvägen": 0,
+  "Gruvleden": 1,
+  "Helags": 2,
+  "Pelikanen": 2,
+  "Osthangleden": 2,
+  "Lillramisbacken": 0,
+  "K2": 4,
+  "Svarte Petter": 4,
+  "Drömlandet": 2,
+  "Fallet": 4,
+  "Guldgruvan": 4,
+  "Lekparken": 1,
+  "Predikstolen": 3,
+  "Renstigen": 1,
+  "Solliftsleden": 0,
+  "Solparken": 1,
+  "Solstråket": 1,
+  "Sörsvängen": 3
  },
  "map_names": {
   "Laggårdssvängen": "Lagårdssvängen",
-  "Västhang": "Västhangsbranten"
+  "Västhang": "Västhangsbranten",
+  "Harsprånget": "Harpasset",
+  "Ostlänksleden": "Osthangleden",
+  "Lillh-Ramis": "Lillramisbacken"
  },
- "confirm": {
-  "K2": "2, double black. Keep the map's highest difficulty.",
-  "Svarte Petter": "1, double black. Keep the map's highest difficulty.",
-  "Ostlänksleden": "Osthangsleden 10, from Osthang. Keep the existing red.",
-  "Helags": "11, red above and blue below. Preserve the separate ratings.",
-  "Pelikanen": "36, red above and blue below. Keep red on the single mapped line.",
-  "Genvägen": "5, green on the drawing. Keep the harder blue.",
-  "Gruvleden": "3, blue on the drawing. Keep the harder red.",
-  "Lillh-Ramis": "42, Lilramis beginner area."
- },
- "notes": "Read the coloured markers beside the names. Pucklarna 21 is red, Kejsaren 38 is black, Solliftsbacken 22 is blue. Double black is outside the standard four piste colours, so those runs retain their existing expert rating.",
+ "notes": "The status page and the piste map agree on every run except where one name has two colours on the map: 11 Helags and 36 Pelikanen are drawn red above and blue below, the status page rates each 'medium' (red) as a whole, so the harder is kept for the whole run. The three double-black runs (1 Svarte Petter, 2 K2, 9 Stupet; the page also says '3 dubbelsvarta') take class 4, the hardest this scheme has, as K2 and Svarte Petter already did. 49 Guldgruvan and 50 Fallet are ski routes on the map and have no difficulty on the page. The page's cross-country tracks of the same names (Kvarnbäcksleden, veryEasy, 2200 m) are a separate list.",
  "lifts": [
   "Osthangsbanan",
   "Fjällgårdsbanan",
@@ -60,6 +71,56 @@
  "lifts_explained": {
   "Solliftarna": "3 and 4 on the resort map. Solliften 1 and Solliften 2 in OpenStreetMap.",
   "Stjärnliftarna": "5 and 6. Both lines are named Stjärnliften 1 in OpenStreetMap (49159075 and 261152516).",
-  "Rullband": "9, the Magic carpet by Lilramis (1017797282)."
- }
+  "Rullband": "9, the Magic carpet by Lilramis (1017797282).",
+  "Osthangsbanan": "Osthangbanan on the status page."
+ },
+ "map_names_note": "Harsprånget is the resort's 37 Harpasset (between 35 Myhrsvängen and 38 Kejsaren, red either way); Ostlänksleden is 10 Osthangleden, from the Osthang lift top (red either way); Lillh-Ramis is 42 Lillramisbacken (green either way).",
+ "left_untraced": {
+  "Drömlandet": "25, red on the page, red and green on the map",
+  "Fallet": "50, ski route",
+  "Guldgruvan": "49, ski route",
+  "Lekparken": "26, blue",
+  "Predikstolen": "17, black",
+  "Renstigen": "47, blue children's trail",
+  "Solliftsleden": "14, green (Solliftleden on the map)",
+  "Solparken": "43, blue",
+  "Solstråket": "31, blue",
+  "Sörsvängen": "7, black"
+ },
+ "left_untraced_note": "On both resort sources but with no line of that name in the built map. The children's trails Mickelinas Skog, Mickelinas Genväg, Mummel & Rabarber and Solskogen are left out.",
+ "changes": [
+  {
+   "run": "Stupet",
+   "from": 3,
+   "to": 4,
+   "source": "ramundberget.se/sv/information/liftstatus-vinter (typed difficulty) and the resort's piste map, both 2026-12-22: extraHard, two black diamonds (9)",
+   "date": "2026-12-22",
+   "method": "list; harder change"
+  },
+  {
+   "run": "Helags",
+   "from": 1,
+   "to": 2,
+   "source": "ramundberget.se/sv/information/liftstatus-vinter (typed difficulty) and the resort's piste map, both 2026-12-22: medium for the whole run; the map draws the lower part blue",
+   "date": "2026-12-22",
+   "method": "list; harder change; only way 204838106, the upper part was red already"
+  },
+  {
+   "run": "Genvägen",
+   "from": 1,
+   "to": 0,
+   "source": "ramundberget.se/sv/information/liftstatus-vinter (typed difficulty) and the resort's piste map, both 2026-12-22: veryEasy, green 5 on the map",
+   "date": "2026-12-22",
+   "method": "list; EASIER; both resort sources agree, the name is unique, steepest part about 15 degrees"
+  },
+  {
+   "run": "Gruvleden",
+   "from": 2,
+   "to": 1,
+   "source": "ramundberget.se/sv/information/liftstatus-vinter (typed difficulty) and the resort's piste map, both 2026-12-22: easy, blue 3 on the map",
+   "date": "2026-12-22",
+   "method": "list; EASIER; both resort sources agree, the name is unique, steepest part about 10 degrees"
+  }
+ ],
+ "lifts_source": "the status page lists ten: Fjällgårdsbanan, Glidarliften, Lillramisliften, Osthangbanan, Rullband Lillramis, Skarsliften, Solliften 1 and 2, Stjärnliften 1 and 2, read 2026-12-22"
 }
