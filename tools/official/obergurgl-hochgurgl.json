@@ -141,12 +141,12 @@
    "to": 2,
    "source": "resort's winter 2026/27 piste map (Pisteninfo Gurgl, www.gurgl.com, PDF made 2026-09-07): not clear whether this line is red 30 or blue 27, so the harder counts",
    "date": "2026-12-22",
-   "method": "eye",
+   "method": "position on the map; harder",
    "first_read_by": "hand-check session (PR #642)",
    "second_read": {
-    "to": 2,
     "by": "independent general-purpose agent given only the map and an unlabelled plan of the lines",
-    "date": "2026-12-22"
+    "date": "2026-12-22",
+    "said": "not clear: red 30 or blue 27"
    }
   },
   {
