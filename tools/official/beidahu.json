@@ -1,9 +1,10 @@
 {
  "source": "skimap 43409 (resort's 2025-26 trail map with its run table; only plain levels used, mixed levels left unrated)",
  "fetched": "2026-12-22",
+ "scheme": "colour",
  "runs": {
   "D10": 1,
-  "D12": 2,
+  "D12": 3,
   "D15逍遥大道": 0,
   "D16": 1,
   "D17": 1,
@@ -18,17 +19,17 @@
   "D28": 1,
   "D29": 1,
   "D3": 1,
-  "D30": 2,
-  "D5昆仑大道": 2,
+  "D30": 3,
+  "D5昆仑大道": 3,
   "H10追风大道": 1,
   "H11": 1,
-  "H12": 2,
+  "H12": 3,
   "H15": 1,
   "H16暮雪道": 0,
   "H6岗梁道": 1,
   "H7": 1,
-  "凌云大道": 2,
-  "挑战者之路": 2,
+  "凌云大道": 3,
+  "挑战者之路": 3,
   "星光大道": 0,
   "追光道": 1,
   "阳光大道": 1,
@@ -45,7 +46,7 @@
    "kind": "other"
   }
  },
- "runs_note": "Checked 2026-12-22 by a second reader against the same map and its run table: all 30 stored levels agree. D24 is plain 初级 (beginner) in the table and is added. Runs with mixed levels in the table (H5, H13, D4, D9, D11 中高级; H18, D13, D14 初中级; D8 halfpipe) stay as OpenStreetMap rates them, unrated by the resort. D23 is under construction and hidden. 直9 has a small blue label on the map but is not in the table: left as it is.",
+ "runs_note": "Checked 2026-12-22 by a second reader against the same map and its run table: all 30 stored levels agree. D24 is plain 初级 (beginner) in the table and is added. Runs with mixed levels in the table (H5, H13, D4, D9, D11 中高级; H18, D13, D14 初中级; D8 halfpipe) stay as OpenStreetMap rates them, unrated by the resort. D23 is under construction and hidden. 直9 has a small blue label on the map but is not in the table: left as it is. Converted to the colour scheme 2026-12-22: the map's legend has three colours, 初级 green (0), 中级 blue (1) and 高级 black (3), and the runs keep the colour the map draws. In directions a blue counts as the easiest level with green, as on European maps.",
  "changes": [
   {
    "run": "D24",

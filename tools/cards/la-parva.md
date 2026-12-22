@@ -1,6 +1,6 @@
 # La Parva (la-parva)
 
-Built 2026-12-22 by tools/pipeline.py. Terrain: rebuilt from the existing map (no download).
+Built 2026-12-22 by tools/pipeline.py. Terrain: reused from the work folder.
 
 **99 runs (55 named, 50.9 km), 15 lifts. 3 things to look at.**
 
@@ -18,8 +18,9 @@ Built 2026-12-22 by tools/pipeline.py. Terrain: rebuilt from the existing map (n
 - info: audit: run missing: 3
 - info: change from the previous build: runs 101 -> 99, km 51.1 -> 50.9
 - info: the resort's outline relation/6559514 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)
+- info: --offline: surround terrain, trees, land cover and lift and building details kept from the built map
 - pass: ratings checked against the resort's own list  
-  46 on the list, 81 matched, 34 corrected from OpenStreetMap
+  46 on the list, 81 matched, 0 corrected from OpenStreetMap
 - pass: height gate: summit and base against the live map (limit 25 m)
 - pass: 2 ratings changed against the live map
 - pass: 0 shown runs rated by guess
