@@ -1,6 +1,6 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "Sportbahnen Elm piste map 2026-27 (sportbahnenelm.ch/de/winter/pistenplan.html; the same picture is skimap 44999)",
+ "fetched": "2026-12-22",
  "runs": {
   "Brustplangge": 2,
   "Mättlistutz": 2,
@@ -17,7 +17,45 @@
   "Talabfahrt Steinibach;Talabfahrt Berg": 3,
   "Trainings- und Rennpiste Bischof": 2,
   "Verbindungspiste": 1,
-  "Vreni Schneider Piste": 2
+  "Vreni Schneider Piste": 2,
+  "Piste Mattbödeli": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "second_source": "Elm piste report on infosnow.ch (id 65, linked from the resort's live-status page), last changed 22.12.2026 17:55: the same 13 pistes by number and name",
+ "runs_note": "Every run read again on the 2026-27 map, 2026-12-22. Pleus (6) and Burstplangge (7, 'Brustplangge' in the source data) are red at the top and blue lower down, and Talabfahrt Steinibach (1) is black with a blue end in the valley: each keeps its harder colour throughout.",
+ "numbers_dropped_2026_27": {
+  "2 Piste Mattbödeli": "red on the maps up to 2024",
+  "11 Talabfahrt Berg": "blue on the maps up to 2024",
+  "14 Talabfahrt Bergli": "ungroomed route on the 2018 map, gone by 2024"
+ },
+ "hide": {
+  "Piste Mattbödeli": {
+   "reason": "no longer one of the resort's runs",
+   "sources": [
+    "Elm piste map 2026-27: neither drawn nor in the list (2026-12-22)",
+    "Elm piste report on infosnow.ch, changed 22.12.2026 17:55: not listed (2026-12-22)"
+   ],
+   "kind": "not_on_map"
+  },
+  "Talabfahrt Berg": {
+   "reason": "no longer one of the resort's runs",
+   "sources": [
+    "Elm piste map 2026-27: neither drawn nor in the list (2026-12-22)",
+    "Elm piste report on infosnow.ch, changed 22.12.2026 17:55: not listed (2026-12-22)"
+   ],
+   "kind": "not_on_map"
+  },
+  "Talabfahrt Bergli": {
+   "reason": "no longer one of the resort's runs",
+   "sources": [
+    "Elm piste map 2026-27: neither drawn nor in the list (2026-12-22)",
+    "Elm piste report on infosnow.ch, changed 22.12.2026 17:55: not listed (2026-12-22)"
+   ],
+   "kind": "not_on_map"
+  }
+ },
+ "way_ratings": {
+  "151074357": 2
+ },
+ "way_ratings_note": "The top of the valley run at the Ämpächli station: the 2026-27 map draws only the red Talabfahrt Stalden (12) there. OpenStreetMap names it Talabfahrt Berg, blue. Where Stalden turns off, the way is split at the next rebuild (split_ways) and the rest left out. Leave the Berg pieces out only together with the split, or Talabfahrt Stalden is cut off."
 }
