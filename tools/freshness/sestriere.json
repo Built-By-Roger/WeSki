@@ -2,21 +2,21 @@
  "id": "sestriere",
  "name": "Sestriere",
  "trail_map": {
-  "season": "2026-27",
+  "season": "2025-26",
   "year": null,
-  "source": "Vialattea piste map 2026-27 (skimap.org 45162, page 2): numbered colour badges in this sector, read by eye; run parts named only 'alta'/'bassa'/'bis' left at the map rating",
+  "source": "Vialattea piste map 'Edizione 2026/2027' (the resort's own map, Sestrieres S.p.A.; skimap.org map 45162, https://skimap.org/skimaps/view/45162, PDF made 2026-10-12, the same file the resort links as www.vialattea.it/wp-content/uploads/2026/10/Skimap-26-27_WEB_1.pdf; page 2: coloured piste badges and",
   "url": null,
   "skimap_area": null,
   "skimap_map": "45162",
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Vialattea piste map 2026-27 (skimap.org 45162, page 2): numbered colour badges in this sector, read by eye; run parts named only 'alta'/'bassa'/'bis' left at the map rating",
-  "fetched": "2026-12-15"
+  "source": "Vialattea piste map 'Edizione 2026/2027' (the resort's own map, Sestrieres S.p.A.; skimap.org map 45162, https://skimap.org/skimaps/view/45162, PDF made 2026-10-12, the same file the resort links as www.vialattea.it/wp-content/uploads/2026/10/Skimap-26-27_WEB_1.pdf; page 2: coloured piste badges and",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
