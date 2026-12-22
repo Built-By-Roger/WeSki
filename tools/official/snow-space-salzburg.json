@@ -267,9 +267,14 @@
  ],
  "not_same_note": "Familienabfahrt: OpenStreetMap's freeride Familienabfahrt at Hahnbaum is not the resort's 5 Familien-Abfahrt at Flachau, nor 10 Tauernkar Familienabfahrt; it keeps its OpenStreetMap rating as on the live map (checked 2026-12-22)",
  "way_ratings": {
-  "144329705": 1
+  "144329705": 1,
+  "28848602": 2,
+  "547259408": 2,
+  "547259407": 2,
+  "547259384": 2,
+  "1157411670": 2
  },
- "way_ratings_note": "144329705 (Übungshang Hahnbaum, ref 6): blue as OpenStreetMap draws it; the resort's data rates every Hahnbaum run blue and the 2026-27 panorama draws Hahnbaum as one blue slope by lifts 66 and 67; the number 6 is a red run at Flachau, so the ref match is wrong (checked 2026-12-22)",
+ "way_ratings_note": "144329705 (Übungshang Hahnbaum, ref 6): blue as OpenStreetMap draws it; the resort's data rates every Hahnbaum run blue and the 2026-27 panorama draws Hahnbaum as one blue slope by lifts 66 and 67; the number 6 is a red run at Flachau, so the ref match is wrong (checked 2026-12-22). 28848602 (11 \"Rote 8er\" Talabfahrt, the direct lower branch): red, the panorama draws the direct branch as red 11 and only the winding one beside it (11a, way 23660082) blue. 547259408, 547259407, 547259384 and 1157411670 (36 Talabfahrt below the top of lift 37 at Kreisten): red, the panorama draws this stretch only red; the blue loop (159474519) and the blue lower way (159474515) stay blue. Source: the resort's own 2026-27 panorama (snow-space.com, web_Skipanorama_SSPS_26_27.jpg), read by eye 2026-12-22 and read again blind by a second reader",
  "changes": [
   {
    "run": "Hahnbaum",
@@ -277,15 +282,6 @@
    "to": 1,
    "way": "144329702",
    "source": "Intermaps piste map data (winter.intermaps.com/salzburger_sportwelt/data, updated 2026-12-21), read 2026-12-22: Hahnbaum listed blue (easy); the resort's 2026-27 panorama (snow-space.com, web_Skipanorama_SSPS_26_27.jpg) draws Hahnbaum only blue",
-   "date": "2026-12-22",
-   "method": "list"
-  },
-  {
-   "run": "11 \"Rote 8er\" Talabfahrt",
-   "from": 2,
-   "to": 1,
-   "way": "28848602",
-   "source": "Intermaps piste map data (winter.intermaps.com/salzburger_sportwelt/data, updated 2026-12-21), read 2026-12-22: 11 Rote 8er Talabfahrt listed blue (easy) as one run; the panorama draws 11 blue",
    "date": "2026-12-22",
    "method": "list"
   },
@@ -306,6 +302,51 @@
    "source": "Intermaps piste map data (winter.intermaps.com/salzburger_sportwelt/data, updated 2026-12-21), read 2026-12-22: OpenStreetMap ref 22, 23a: the harder of red 22 Grafenberg Abfahrt 1 and blue 23a Piste Grafenberg Schlepplift",
    "date": "2026-12-22",
    "method": "list"
+  },
+  {
+   "run": "11 \"Rote 8er\" Talabfahrt (direct lower branch)",
+   "from": 1,
+   "to": 2,
+   "way": "28848602",
+   "source": "the resort's own 2026-27 panorama (snow-space.com, web_Skipanorama_SSPS_26_27.jpg), read by eye 2026-12-22 and read again blind by a second reader",
+   "date": "2026-12-22",
+   "method": "map"
+  },
+  {
+   "run": "36 Talabfahrt",
+   "from": 1,
+   "to": 2,
+   "way": "547259408",
+   "source": "the resort's own 2026-27 panorama (snow-space.com, web_Skipanorama_SSPS_26_27.jpg), read by eye 2026-12-22 and read again blind by a second reader",
+   "date": "2026-12-22",
+   "method": "map"
+  },
+  {
+   "run": "36 Talabfahrt",
+   "from": 1,
+   "to": 2,
+   "way": "547259407",
+   "source": "the resort's own 2026-27 panorama (snow-space.com, web_Skipanorama_SSPS_26_27.jpg), read by eye 2026-12-22 and read again blind by a second reader",
+   "date": "2026-12-22",
+   "method": "map"
+  },
+  {
+   "run": "36 Talabfahrt",
+   "from": 1,
+   "to": 2,
+   "way": "547259384",
+   "source": "the resort's own 2026-27 panorama (snow-space.com, web_Skipanorama_SSPS_26_27.jpg), read by eye 2026-12-22 and read again blind by a second reader",
+   "date": "2026-12-22",
+   "method": "map"
+  },
+  {
+   "run": "36 Talabfahrt",
+   "from": 1,
+   "to": 2,
+   "way": "1157411670",
+   "source": "the resort's own 2026-27 panorama (snow-space.com, web_Skipanorama_SSPS_26_27.jpg), read by eye 2026-12-22 and read again blind by a second reader",
+   "date": "2026-12-22",
+   "method": "map"
   }
  ]
 }
