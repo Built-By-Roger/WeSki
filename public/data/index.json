@@ -25528,14 +25528,14 @@
   "baseLon": -88.22239,
   "top": 356,
   "base": 296,
-  "trails": 12,
+  "trails": 11,
   "lifts": 11,
   "zones": false,
-  "bytes": 174309,
+  "bytes": 169721,
   "checked": true,
   "ext": [
    1218,
-   1526
+   1498
   ]
  },
  {
