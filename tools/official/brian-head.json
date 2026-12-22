@@ -1,6 +1,6 @@
 {
  "source": "Brian Head 2026 trail map (skimap.org/skimaps/view/43896), read by hand at 400 dpi",
- "fetched": "2026-11-24",
+ "fetched": "2026-12-22",
  "runs": {
   "All Day": 1,
   "Alpen Way": 0,
@@ -51,7 +51,7 @@
   "Overtime": 1,
   "Paiute": 1,
   "Paradise": 0,
-  "Pathfinder": 0,
+  "Pathfinder": 1,
   "Pillows": 2,
   "Powder Run": 2,
   "Race Course": 2,
@@ -92,5 +92,6 @@
  "same_as": {
   "Lower Engens": "Engens",
   "Upper Engens": "Engens"
- }
+ },
+ "runs_note": "Re-read 2026-12-22 by a second reader against the same 2026 map: 69 of 71 agree. Pathfinder is a blue label at a tree Adventure Zone on the map (was stored green; it has no line on our map); Engens is the map's Upper and Lower Engens (same_as). Giant Steps (checked 2026-12-22 with a second reader): the map draws Giant Steps 1 and 2 black for about the top 55 to 60% of the lift and Giant Steps 3 blue below Wildflower Access; OpenStreetMap draws it as two pieces split at about half way (black 776593061 above, blue 776593060 below), within the map's perspective error of that change, so both are left as drawn. Navajo Loop (a near-flat 33 m drop piece low on Navajo) is not the map's blue Navajo Connector from the Navajo top, so it keeps its own green rating; Moonboogle is the map's green Moon Boggle."
 }
