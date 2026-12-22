@@ -8,10 +8,12 @@
   "url": null,
   "skimap_area": null,
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-22"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "fetched": "2026-12-22"
+ },
  "osm": {
   "built": "2026-12-13"
  },
@@ -23,8 +25,8 @@
   "source": "at"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "json only: first official list, from the operator's live piste status; Heuberg-Abfahrt to red and Schöntal-Piste to blue at the next rebuild; Talabfahrt Walmendingerhorn (way 324538599) climbs 14 m, to fit at the rebuild; interactive piste map only (kleinwalsertal.com refuses automated clients); index stays unchecked until a rebuild"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
