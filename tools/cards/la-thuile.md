@@ -1,19 +1,24 @@
 # La Thuile ski (la-thuile)
 
-Built 2026-12-13 by tools/pipeline.py. Terrain: copernicus.
+Built 2026-12-22 by tools/pipeline.py. Terrain: reused from the work folder.
 
-**145 runs (55 named, 75.5 km), 19 lifts. 2 things to look at.**
+**140 runs (55 named, 75.2 km), 19 lifts. 3 things to look at.**
 
-- **LOOK**: ratings NOT checked: not ready to go live  
-  make tools/official/<id>.json (a feed if there is one, else the trail map: see docs/ADDING_MOUNTAINS.md)
+- **LOOK**: 17 runs on the resort's list are not on the map  
+  Eaux Rousses, Fourclaz Bassa, La Nouva Bassa, Liaison Alta, Liaison Bassa, Pont Serrand, Ponteilles Alta, Ponteilles Bassa, Pousaz, Promenade Alta, Promenade Bassa, Raccordo, San Bernardo Alta, San Bernardo Bassa, Touriasse Alta, Touriasse Bassa, Variante Belvedere (draw them, or explain them in the official json: same_as / not_runs / elsewhere)
+- **LOOK**: 3 runs have a moved line against the live map; 3 must go back  
+  #918215942: no photo-cut score (no photo, or --cut missing): the move has no visible-cut evidence; fall-line score 0.51 -> 0.00: the new line follows the slope worse (the two signals disagree); joins changed: run:Nouva; #1234964967: no photo-cut score (no photo, or --cut missing): the move has no visible-cut evidence; #1234973430: no photo-cut score (no photo, or --cut missing): the move has no visible-cut evidence; joins changed: lift:Magic carpet, run:1234973431, run:Edelweiss, run:Golette (no photo-cut scores: run align_trails.py <id> <src> --review)
 - **LOOK**: 4 runs climb more than 12 m  
-  Arnouvaz 14 m; Corellaz 26 m; Combemar 16 m; Raccordo Diretta-San Bernardo 44 m
+  Combemar 16 m; Arnouvaz 14 m; Corellaz 26 m; Raccordo Diretta-San Bernardo 44 m
 - info: 2 joins made automatically (look at the longest ones on the map)  
   19 top ski 117 m; Tre alta ( World Cup start) top walk 190 m
-- info: audit: no rating: 5, run climbs: 6, stub: 3
+- info: audit: no rating: 4, run climbs: 6, stub: 3
+- info: change from the previous build: runs 144 -> 140, km 75.5 -> 75.2
 - info: the resort's outline relation/5752851 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)
-- info: FOUND MORE: the resort reaches beyond its download box; the box was widened from [6.8824, 45.6752, 6.9546, 45.7152] to [6.8756, 45.6705, 6.9652, 45.7197]
+- pass: ratings checked against the resort's own list  
+  53 on the list, 79 matched, 6 corrected from OpenStreetMap
+- pass: lifts on the resort's list: 17 of 17 on the map
+- pass: height gate: summit and base against the live map (limit 25 m)
 - pass: 0 shown runs rated by guess
-- pass: reachable from the base: 145 of 145 run pieces
+- pass: reachable from the base: 140 of 140 run pieces
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)
-- **LOOK**: no mountain card made (la-thuile: not made (page.waitForFunction: Timeout 120000ms exceeded.)): run node tools/mountain_cards.mjs la-thuile
