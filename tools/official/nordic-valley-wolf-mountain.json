@@ -1,6 +1,6 @@
 {
- "source": "Nordic Valley trail map (skimap.org map 44193, the resort's own map)",
- "fetched": "2026-12-14",
+ "source": "Nordic Valley's typed trail and lift list (www.nordicvalley.ski/nordic-valley-weather-conditions-webcams/, read 2026-12-22): 41 trails, each with its colour mark; checked against the resort's trail map (www.nordicvalley.ski/wp-content/uploads/sites/10/2026/09/Nordic-Trail-Map-scaled.png, September 2026, same map as skimap.org 44193). Every rating on our map agrees.",
+ "fetched": "2026-12-22",
  "runs": {
   "2020": 1,
   "Berserker": 1,
@@ -18,8 +18,8 @@
   "Goldrush": 1,
   "Great Odin's Raven": 3,
   "Hiccup": 0,
-  "It'sa Start": 1,
-  "Left Loosey": 2,
+  "It's a Start": 1,
+  "Lefty Loosey": 2,
   "Little Bear": 0,
   "Logger": 1,
   "Lolly Lolly": 0,
@@ -28,8 +28,9 @@
   "My Backyard": 2,
   "NIMBY": 2,
   "Old Barn Run": 0,
-  "Raays": 0,
+  "Pine Creek": 2,
   "Raven": 2,
+  "Ray's": 0,
   "Recon": 1,
   "Righty Tighty": 2,
   "Scout": 1,
@@ -44,13 +45,42 @@
   "Wasatch": 0,
   "Whiskey": 1
  },
- "blue_black": [],
  "not_runs": {
   "Terrain Park": "terrain park"
  },
  "lifts": [
   "Apollo",
   "Bridger",
+  "Cub",
   "Nordic Express"
- ]
+ ],
+ "map_names": {
+  "Left Loosey": "Lefty Loosey",
+  "It'sa Start": "It's a Start",
+  "Raays": "Ray's"
+ },
+ "way_ratings_note": "Flying Squirrel: the typed list has the whole run black; the map draws the part above Lolly Lolly Lolly blue. The sources disagree, so all of it stays black.",
+ "not_on_list_note": "Black Max (double black), Gayle's Glades (black) and Berserker (blue) are not in OpenStreetMap. The unnamed blue link 899596782 (117 m) is not drawn on the resort's map; kept blue. An unnamed 169 m surface lift (1110626199) is on neither source; one to check at the rebuild.",
+ "lifts_source": "Nordic Valley's typed trail and lift list (www.nordicvalley.ski/nordic-valley-weather-conditions-webcams/, read 2026-12-22)",
+ "lifts_explained": {
+  "Cub": "on the map as 'Little Cub' (carpet, way 257799883)"
+ },
+ "hide": {
+  "Crocket": {
+   "reason": "chair (OpenStreetMap way 257799884): no longer shown or listed by the resort; the earlier edition (skimap.org 39085, 2025) still drew it",
+   "sources": [
+    "Nordic Valley's typed trail and lift list (www.nordicvalley.ski/nordic-valley-weather-conditions-webcams/, read 2026-12-22): 4 lifts, no Crockett",
+    "the resort's trail map (www.nordicvalley.ski/wp-content/uploads/sites/10/2026/09/Nordic-Trail-Map-scaled.png, September 2026, same map as skimap.org 44193): no Crockett chair"
+   ],
+   "kind": "not_on_list"
+  },
+  "Terrain Park": {
+   "reason": "run beside the old Crockett chair (way 778984304, The Garden on the 2025 map): no longer shown or listed; the earlier edition (skimap.org 39085, 2025) still drew it",
+   "sources": [
+    "Nordic Valley's typed trail and lift list (www.nordicvalley.ski/nordic-valley-weather-conditions-webcams/, read 2026-12-22): not on the trail list",
+    "the resort's trail map (www.nordicvalley.ski/wp-content/uploads/sites/10/2026/09/Nordic-Trail-Map-scaled.png, September 2026, same map as skimap.org 44193): neither The Garden nor that park is drawn"
+   ],
+   "kind": "not_on_list"
+  }
+ }
 }
