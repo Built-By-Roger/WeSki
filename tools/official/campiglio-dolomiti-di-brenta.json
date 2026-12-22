@@ -1,6 +1,6 @@
 {
- "source": "Skiarea Campiglio live piste list with difficulty icons (Feratel data), campigliodolomiti.it/it/live-info/piste-e-impianti, fetched 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "Skiarea Campiglio live piste list with difficulty icons (Feratel data), campigliodolomiti.it/it/live-info/piste-e-impianti, fetched 2026-12-15 and read again 2026-12-22 (Madonna di Campiglio and Pinzolo sections); checked against the 2026-27 Skiarea Campiglio Dolomiti di Brenta trail map (skimap.org map 49723, PDF made 2026-11-20, run and lift tables and the Pinzolo corner read by hand)",
+ "fetched": "2026-12-22",
  "runs": {
   "(50) Pradalago Facile": 1,
   "(70) Spinale Direttissima": 3,
@@ -54,18 +54,81 @@
   "Skiweg Fossadei - Cioca 2": 1,
   "Skiweg Fossadei - Rododendro": 1,
   "Skiweg Patascoss": 1,
-  "Spinale Direttissima": 3,
   "Spinale diretta": 2,
-  "Tulot": 3,
+  "Spinale Direttissima": 3,
+  "Tulot A": 3,
+  "Tulot B": 3,
   "Vagliana": 2,
   "Valagola": 2,
   "Variante Boch": 2,
   "Variante Genziana": 2,
+  "Variante marchi": 3,
   "Variante Rododendro - Cioca 2": 3,
   "Variante Rododendro - Fossadei": 1,
   "Variante Tulot": 3,
-  "Variante marchi": 3,
   "Zeledria": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "lifts": [
+  "Vagliana",
+  "5 Laghi",
+  "Miramonti",
+  "Patascoss",
+  "Pradalago",
+  "Fortini Express",
+  "Larici",
+  "Zeledria",
+  "Genziana Express",
+  "Fevri",
+  "Nube d'Argento",
+  "Nube d'Oro",
+  "Boch",
+  "Grostè 1 express",
+  "Grostè 2 express",
+  "Grostè",
+  "Rododendro express",
+  "Pancugolo",
+  "Spinale Express",
+  "Carlo Magno",
+  "Colarin-Patascoss - Pinzolo Campiglio express III",
+  "Pinzolo - Prà Rodont",
+  "Prà Rodont - Doss del Sabion",
+  "Malga Grual - Doss del Sabion",
+  "Fossadei - Malga Cioca",
+  "Malga Cioca - Zapel",
+  "Grual - Zapel",
+  "Fiocco di neve",
+  "Grual - Monte Grual",
+  "Puza dai Fò - Monte Grual",
+  "Tulot - Malga Cioca",
+  "Plaza-Puza dai Fò - Pinzolo Campiglio express I",
+  "Biancaneve",
+  "Colarin-Plaza - Pinzolo Campiglio express II"
+ ],
+ "lifts_source": "the resort's live lift list (campigliodolomiti.it/it/live-info/piste-e-impianti, Madonna di Campiglio and Pinzolo sections, 34 lifts, read 2026-12-22), in OpenStreetMap's spelling; checked against the lift table of the 2026-27 trail map (skimap.org 49723). The list writes Fortini, Genziana, Spinale, Rododendro, Groste' 1 and 2 without 'Express', Tapis Roulant - Fiocco di neve and Tapis Roulant Biancaneve, and the three Pinzolo Campiglio express gondolas with their stations after the name. Fevri is OpenStreetMap's 'Spinale II' (ref 38, the trail map's lift 38 Fevri, 1057 m); Carlo Magno is OpenStreetMap's unnamed 306 m drag lift at Campo Carlo Magno (the trail map's lift 42, 304 m): both named with way_names in the resort config. The Folgarida Marilleva lifts on the same list are the folgarida-marilleva map.",
+ "lifts_explained": {
+  "Tapis Roulant Grostè Express - Fortini": "a 134 m covered carpet on a bridge between the Grostè Express top and the Fortini station: a walkway, not on the lift list, kept because it joins the two lifts"
+ },
+ "notes": {
+  "Tulot A": "the live list (2026-12-22) and the 2026-27 trail map split Tulot (black, the 12-15 list's one run) in two: 100A from Malga Cioca down to where 117 Variante Tulot joins, 100B from there to the Tulot base station. OpenStreetMap maps both as Tulot: named per way with way_names",
+  "Tulot B": "see Tulot A; OpenStreetMap's 48 m piece '100b' at the Tulot base station is part of it (way_names)"
+ },
+ "hide": {
+  "Antica discesa a valle Pinzolo": {
+   "reason": "a 3.4 km black line from Prà Rodont down to Pinzolo, added to OpenStreetMap on 2026-12-17; the trail map ends the Pinzolo runs at Tulot (100B) and Pinzolo is reached by the gondola only, and the live list has no such run",
+   "sources": [
+    "Skiarea Campiglio 2026-27 trail map (skimap.org map 49723, PDF made 2026-11-20), read by hand 2026-12-22: no run to Pinzolo",
+    "the resort's live piste and lift list (campigliodolomiti.it/it/live-info/piste-e-impianti, Pinzolo and Madonna di Campiglio sections, read 2026-12-22): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Surface lift": {
+   "reason": "an unnamed 77 m drag lift at Campo Carlo Magno added to OpenStreetMap on 2026-12-17, beside Carlo Magno; not in the trail map's lift table and not on the live lift list",
+   "sources": [
+    "Skiarea Campiglio 2026-27 trail map (skimap.org map 49723, PDF made 2026-11-20), read by hand 2026-12-22: lift table and drawing show only Carlo Magno there",
+    "the resort's live piste and lift list (campigliodolomiti.it/it/live-info/piste-e-impianti, Pinzolo and Madonna di Campiglio sections, read 2026-12-22): not listed"
+   ],
+   "kind": "not_on_map"
+  }
+ }
 }
