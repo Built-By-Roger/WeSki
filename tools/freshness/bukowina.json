@@ -10,10 +10,19 @@
   "skimap_map": null,
   "read_on": null
  },
- "feed": [],
- "ratings": null,
+ "feed": [
+  {
+   "kind": "bukovel",
+   "id": "https://bukovel.com/api/v2/status-lifts-trails",
+   "read_on": "2026-12-22"
+  }
+ ],
+ "ratings": {
+  "source": "Bukovel's own lift and trail status feed (bukovel.com/api/v2/status-lifts-trails)",
+  "fetched": "2026-12-22"
+ },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
@@ -23,7 +32,7 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
+  "date": "2026-12-22",
   "note": null
  },
  "questions": [],
