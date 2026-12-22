@@ -49,7 +49,7 @@
   }
  ],
  "signs_note": "Bulgarian piste colours: green, blue, red, black.",
- "open_note": "At the next rebuild from OpenStreetMap cut 694499490 (5 Malina), 303748576 (10a) and 98519404 (12 Stoykite) where the 2026 map changes colour ('!' beside the number), rate the steep sections black, black and red, and give the rest back its own rating: 5 and 10a red, 12 blue.",
+ "open_note": "At the next rebuild from OpenStreetMap cut 694499490 (5 Malina), 303748576 (10a) and 98519404 (12 Stoykite) where the 2026 map changes colour ('!' beside the number), rate the steep sections black, black and red, and give the rest back its own rating: 5 and 10a red, 12 blue. Beside 98519364 the map draws two lines, blue 10 and the start of black 2; ours has one there, red. Give black 2 its own start if OpenStreetMap has it.",
  "missing_note": "Not drawn: 6a, 8 Perelik (south), 13 (all blue). Mechi Chal is a separate area.",
  "way_ratings_note": "98519388 is slope 6b, blue. 303748576 (10a) and 98519404 (12) take the rating of their hardest section, see open_note."
 }
