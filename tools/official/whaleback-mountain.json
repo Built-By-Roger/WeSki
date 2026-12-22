@@ -30,11 +30,12 @@
   "Upper Ivory Run": 0,
   "Upper Whaletail": 0,
   "Whaleback": 1,
-  "Y.O.O.Y.M.": 3
+  "Y.O.O.Y.M.": 3,
+  "Upper Spout": 1
  },
  "blue_black": [],
  "way_ratings": {
-  "252777669": 1
+  "252777669": 0
  },
- "way_ratings_note": "Upper Spout: the list has only Lower Spout, blue square, and the other piece of Upper Spout is blue too. The upper part is not shown easier than the lower."
+ "way_ratings_note": "Upper Spout is blue above Lower Whaletail and green below it (252777669), as the map prints its name twice."
 }
