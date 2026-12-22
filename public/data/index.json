@@ -21039,14 +21039,14 @@
   "baseLon": 40.29802,
   "top": 2453,
   "base": 563,
-  "trails": 44,
-  "lifts": 27,
+  "trails": 51,
+  "lifts": 32,
   "zones": true,
-  "bytes": 1719440,
-  "checked": false,
+  "bytes": 1939461,
+  "checked": true,
   "coarse": true,
   "ext": [
-   4732,
+   5166,
    8652
   ],
   "local": "\u0420\u043e\u0437\u0430 \u0425\u0443\u0442\u043e\u0440"

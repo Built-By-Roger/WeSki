@@ -1,31 +1,15 @@
 {
- "checked": "2026-12-13",
+ "checked": "2026-12-22",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
- "unreachable": {
-  "Ober Khutor": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "(unnamed run 172)": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
- },
+ "unreachable": {},
  "dead_end": {
-  "Ober Khutor": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Yurev Khutor": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Gorizont": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "(unnamed run 52)": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "(unnamed run 74)": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Virazh": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Crazy Khutor": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "(unnamed run 172)": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
+  "Crazy Khutor": "its bottom has no way on to a lift in OpenStreetMap; a dead end on the live map too (looked at 2026-12-22, not fixed)",
+  "Gorizont": "its bottom has no way on to a lift in OpenStreetMap; a dead end on the live map too (looked at 2026-12-22, not fixed)",
+  "Ober Khutor": "its bottom has no way on to a lift in OpenStreetMap; a dead end on the live map too (looked at 2026-12-22, not fixed)",
+  "(unnamed run 203)": "OpenStreetMap way 467819318, a 96 m red piece from 1281 m to 1233 m by Роза Долина; its bottom has no way on to a lift in OpenStreetMap; a dead end on the live map too (looked at 2026-12-22, not fixed)"
  },
  "outside_core": {},
- "lift_end": {
-  "Tundra (base)": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Mogul (base)": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Beseda (top)": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Zapovednyy Les (top)": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Kavkazskiy Ekspress (base)": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Kvartet (base)": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Хаф-пайп (base)": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Driada (top)": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
- },
+ "lift_end": {},
  "uphill": {},
  "doubled": {}
 }
