@@ -4,5 +4,60 @@
  "runs": {
   "Oberhaus Hof": 4
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "145615692": 4,
+  "1580750434": 4,
+  "1580750435": 4,
+  "1580750436": 4,
+  "1580750437": 4
+ },
+ "way_ratings_note": "2026-12-22, Kappl-See piste map 2020 (skimap.org 35491): The map draws ski routes in Kappl as dashed diamonds numbered up to 19 and has no 20 there (20 in See is another, red piste): no readable resort source shows this run; its own name says ski route, so the harder is kept.",
+ "changes": [
+  {
+   "run": "Skiroute 20",
+   "way": 145615692,
+   "from": 2,
+   "to": 4,
+   "source": "Kappl-See piste map 2020 (skimap.org 35491)",
+   "date": "2026-12-22",
+   "method": "rule: no readable resort source shows this run; its own name says ski route, so the harder is kept"
+  },
+  {
+   "run": "Skiroute 20",
+   "way": 1580750434,
+   "from": 2,
+   "to": 4,
+   "source": "Kappl-See piste map 2020 (skimap.org 35491)",
+   "date": "2026-12-22",
+   "method": "rule: no readable resort source shows this run; its own name says ski route, so the harder is kept"
+  },
+  {
+   "run": "Skiroute 20a",
+   "way": 1580750435,
+   "from": 2,
+   "to": 4,
+   "source": "Kappl-See piste map 2020 (skimap.org 35491)",
+   "date": "2026-12-22",
+   "method": "rule: no readable resort source shows this run; its own name says ski route, so the harder is kept"
+  },
+  {
+   "run": "Skiroute 20b",
+   "way": 1580750436,
+   "from": 2,
+   "to": 4,
+   "source": "Kappl-See piste map 2020 (skimap.org 35491)",
+   "date": "2026-12-22",
+   "method": "rule: no readable resort source shows this run; its own name says ski route, so the harder is kept"
+  },
+  {
+   "run": "Skiroute 20c",
+   "way": 1580750437,
+   "from": 2,
+   "to": 4,
+   "source": "Kappl-See piste map 2020 (skimap.org 35491)",
+   "date": "2026-12-22",
+   "method": "rule: no readable resort source shows this run; its own name says ski route, so the harder is kept"
+  }
+ ]
 }
