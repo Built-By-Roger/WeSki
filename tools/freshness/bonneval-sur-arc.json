@@ -8,12 +8,12 @@
   "url": null,
   "skimap_area": "747",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
   "source": "resort's own piste list (Lumiplan interactive map, public.lumiplay.link map bonneval-sur-arc), 2026-12-15",
-  "fetched": "2026-12-15"
+  "fetched": "2026-12-22"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "Resort snow bulletin read 2026-12-22: 24 runs agree; Pinson and Lagopède added; Langopède kept red"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
