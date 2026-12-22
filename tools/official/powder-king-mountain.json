@@ -1,6 +1,6 @@
 {
- "source": "Powder King trail map 2024 (skimap 30095), numbered key",
- "fetched": "2026-12-14",
+ "source": "Powder King's own run report on powderking.com (updated 2026-12-22, a coloured dot for each of 38 runs) and the trail map with numbered key on the same site",
+ "fetched": "2026-12-22",
  "runs": {
   "Anytime At All": 1,
   "Around the Horn": 1,
@@ -31,14 +31,40 @@
   "Penny Lane": 0,
   "Penny Lane Bypass": 0,
   "Revolution": 1,
-  "Roll Over Beethoven (Lower)": 1,
+  "Roll Over Beethoven (Lower)": 0,
   "Roll Over Beethoven (Upper)": 1,
   "Satisfaction": 2,
   "Strawberry Fields": 0,
-  "The Drop Off": 1,
+  "The Drop Off": 2,
   "Ticket to Ride": 0,
   "Twist and Shout": 2,
-  "Upper Abbey": 0
+  "Upper Abbey": 0,
+  "#9": 2,
+  "Jim's Way": 0
  },
- "blue_black": []
+ "blue_black": [],
+ "map_names": {
+  "Jim's Way (T-Bar Connector)": "Jim's Way",
+  "Any Time At All": "Anytime At All",
+  "Lower Abbey Road": "Lower Abbey",
+  "Octopus's Garden (Snow-cross)": "Octopus's Garden"
+ },
+ "changes": [
+  {
+   "run": "Roll Over Beethoven (Lower)",
+   "from": 1,
+   "to": 0,
+   "source": "the run report of 2026-12-22 (16, green dot) and the key of the trail map (16, green circle)",
+   "date": "2026-12-22",
+   "method": "unique name match in both resort sources"
+  }
+ ],
+ "notes": [
+  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): all 38 runs of the report were compared one by one.",
+  "The Drop Off is black in the run report and blue on the trail map; it takes black, the harder. Our map had it blue.",
+  "Around the Horn is green in the run report and blue on the trail map; it stays blue, the harder.",
+  "Every line was compared with the drawn map by position; the names sit on the right runs.",
+  "Elevator Shaft (out of bounds) (1357902262) is in neither the run report nor the trail map, and its own name says it is outside the ski area; it stays double black until the rebuild.",
+  "Lifts: the resort's Triple Chair, T-Bar and Handle Tow are our Powder King Triple Chair, Alpine and Handle Tow; no lift list is stored because the names differ."
+ ]
 }
