@@ -1,6 +1,6 @@
 {
- "source": "Marble Mountain 2026 trail map (skimap.org map 45425, the resort's own map; numbered key)",
- "fetched": "2026-12-14",
+ "source": "Marble Mountain trail map 2026, numbered key (the resort's own file on skimarble.com, the same as skimap 45425), compared with the resort's 2025 map (skimap 36780) and its typed terrain status table (skimarble.com), 2026-12-22",
+ "fetched": "2026-12-22",
  "runs": {
   "Autobahn": 3,
   "Birchy Narrows": 2,
@@ -23,7 +23,7 @@
   "Ho Chi Minh": 1,
   "Hot Dog": 3,
   "Humber View": 3,
-  "Jigger": 1,
+  "Jigger": 2,
   "Knute Chute": 1,
   "Kruncher": 2,
   "L'Anse aux Meadows": 1,
@@ -34,7 +34,7 @@
   "Marble Chute": 1,
   "Musgrave": 2,
   "Nature Trail": 1,
-  "Old Sam": 1,
+  "Old Sam": 3,
   "Random Passage": 1,
   "Sleepy Hollow": 0,
   "Steinbergs": 1,
@@ -42,7 +42,33 @@
   "Tuckamore Tangle": 2,
   "Twister": 1,
   "Ugly Stick": 3,
-  "Up-Along": 0
+  "Up-Along": 0,
+  "Rogue Wave": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "kept_harder": {
+  "Old Sam": "Blue square on the 2025 and 2026 maps, double black diamond in the terrain status table: the harder one is used. The table looks old (it still lists two lifts that are gone), so the resort's next correction may settle it.",
+  "Jigger": "Blue square on both maps, black diamond in the terrain status table: the harder one is used.",
+  "Kruncher": "Black diamond on both maps, blue square in the terrain status table: kept black.",
+  "Rogue Wave": "Black diamond 43 on the 2025 map and in the status table, gone from the 2026 map: one source is not enough to hide it, so it stays, black."
+ },
+ "changes": [
+  {
+   "run": "Old Sam",
+   "from": 1,
+   "to": 3,
+   "source": "the resort's terrain status table (skimarble.com), read 2026-12-22",
+   "date": "2026-12-22",
+   "method": "list by name; made harder because the resort's sources disagree"
+  },
+  {
+   "run": "Jigger",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's terrain status table (skimarble.com), read 2026-12-22",
+   "date": "2026-12-22",
+   "method": "list by name; made harder because the resort's sources disagree"
+  }
+ ],
+ "missing_note": "Not drawn: 35 Tuckamore Tangle (black, glade). The table's Cabot Straight is taken as the maps' 38 Cabot Trail (both black)."
 }
