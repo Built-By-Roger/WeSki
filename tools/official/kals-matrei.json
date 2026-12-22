@@ -1,6 +1,6 @@
 {
- "source": "https://winter.intermaps.com/kals_matrei/data (fetched 2026-12-15) interactive map data: piste number, name and difficulty (easy blue, medium red, difficult black, ski routes); one name over runs of two colours takes the harder",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste map (gg-resort.at, Folder & Prospekte: Panorama_Kals.pdf, dated 2023-06-29; the same file is skimap.org map 35732, 2025), numbers and colours read by hand 2026-12-22 and again by a second reader",
+ "fetched": "2026-12-22",
  "runs": {
   "Skiroute 15": 4,
   "Skivariante 16": 4,
@@ -9,7 +9,22 @@
  "scheme": "colour",
  "numbers": {
   "1": 2,
+  "1a": 2,
+  "2": 2,
+  "2a": 1,
+  "3": 2,
+  "4": 2,
+  "5": 2,
+  "6": 3,
+  "8": 2,
+  "9": 3,
+  "10": 1,
+  "10a": 1,
+  "11": 2,
+  "12": 3,
   "12a": 2,
+  "13": 3,
+  "14": 2,
   "15a": 1,
   "17": 3,
   "17a": 3,
@@ -17,5 +32,6 @@
   "20": 3,
   "21": 1,
   "21a": 1
- }
+ },
+ "runs_note": "Hand check 2026-12-22: replaces the earlier source (an outside map service) with the resort's own map; every number the old list had is the same. Three numbers carry several colours on the map and keep the hardest: 17 (red and black), 17a (black, red and blue), 20 (black and blue). 15 Skiroute and 16 Skivariante stay ski routes. Way 230513347 (OpenStreetMap number 6, blue, nearly flat at the bottom of Cimaross) becomes black by its number, though the map draws 6 lower down: harder kept until it is settled."
 }
