@@ -41,5 +41,10 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "way_names": {
+  "93257619": "Bellecôte",
+  "93257623": "Bellecôte",
+  "1367884257": "Bellecôte"
  }
 }
