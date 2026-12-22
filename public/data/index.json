@@ -6822,14 +6822,14 @@
   "baseLon": -3.39979,
   "top": 3301,
   "base": 2138,
-  "trails": 130,
-  "lifts": 25,
+  "trails": 133,
+  "lifts": 24,
   "zones": true,
-  "bytes": 1145052,
-  "checked": false,
+  "bytes": 1160165,
+  "checked": true,
   "coarse": true,
   "ext": [
-   4508,
+   4494,
    6146
   ]
  },

@@ -2,18 +2,21 @@
  "id": "estacion-de-esqui-y-montana-de-sierra-ne",
  "name": "Estación de Esquí y Montaña de Sierra Nevada",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": null,
-  "url": null,
+  "source": "Sierra Nevada 2026-27 piste map PDF (made 2026-11-25) and the resort's interactive piste map",
+  "url": "https://umb.sierranevada.es/media/bwao41ub/plano-de-pistas-actualizado01122026.pdf",
   "skimap_area": "1997",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-22"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "Sierra Nevada's own interactive piste map (web.sierranevada.es/es/info-tv/mapa-interactivo/, the map behind the resort's snow report), read 2026-12-22: every run is a folder under Pistas Verde, Azul, Roja or Negra with its drawn lines; checked against the resort's 2026-27 piste map PDF (plano-de-pis",
+  "fetched": "2026-12-22"
+ },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
@@ -23,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "docs/MOUNTAIN_CHECKLIST.md row; aerial check not possible (no photo source for Spain)"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
