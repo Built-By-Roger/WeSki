@@ -1,6 +1,6 @@
 {
- "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "The resort's own opening page, typed list with a colour per run (lesstationsdeladrome.fr/ouverture, 22 December 2026)",
+ "fetched": "2026-12-22",
  "runs": {
   "Berger": 0,
   "Bergerie": 0,
@@ -17,12 +17,65 @@
   "La Noire": 3,
   "Le Boulevard": 1,
   "Marcel Algoud": 2,
-  "Marmotte": 0,
+  "Marmotte": 1,
   "Mouflon": 0,
   "Parking": 0,
   "Vallon": 1,
   "Échelette": 0,
-  "Éterlou": 1
+  "Éterlou": 1,
+  "Bordercross": 2,
+  "Panoramique": 1,
+  "Ourson": 0,
+  "Bambi": 0,
+  "Abreuvoir": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "second_source": "The resort's own piste map of 2023 (skimap.org 28664), read by hand",
+ "runs_note": "Marmotte is green on the map of 2023 and blue on the list: the harder counts. Bordercross is red on the map and blue on the list: the harder counts. Econdus and Marcel Algoud are each on the list twice, red and blue: the map draws the upper halves red and the lower halves blue.",
+ "map_names": {
+  "Border Cross": "Bordercross"
+ },
+ "way_ratings": {
+  "213177107": 1,
+  "213177137": 1
+ },
+ "way_ratings_note": "The lower halves, below the crossing at 1,533 m, are blue: 213177107 is Econdus, 213177137 is Marcel Algoud.",
+ "left_untraced": [
+  "Abreuvoir",
+  "Bambi",
+  "Ourson",
+  "Panoramique",
+  "Parking",
+  "Le Boulevard",
+  "Échelette"
+ ],
+ "left_untraced_note": "No line with these names on our map. Lièvre Blanc, which OpenStreetMap names, is on neither the list nor the map: it may be the new Panoramique, so it stays a guess.",
+ "changes": [
+  {
+   "run": "Marmotte",
+   "from": 0,
+   "to": 1,
+   "source": "opening list of 22 December 2026: blue",
+   "date": "2026-12-22",
+   "method": "typed list; harder"
+  },
+  {
+   "run": "Econdus",
+   "way": 213177107,
+   "from": 2,
+   "to": 1,
+   "source": "opening list and piste map of 2023",
+   "date": "2026-12-22",
+   "method": "lower half: blue on both"
+  },
+  {
+   "run": "Marcel Algoud",
+   "way": 213177137,
+   "from": 2,
+   "to": 1,
+   "source": "opening list and piste map of 2023",
+   "date": "2026-12-22",
+   "method": "lower half: blue on both"
+  }
+ ]
 }
