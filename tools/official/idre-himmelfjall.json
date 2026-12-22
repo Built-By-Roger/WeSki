@@ -1,8 +1,9 @@
 {
- "source": "Idre Himmelfjäll's own piste list (idrehimmelfjall.se/liftar-backar-pistkarta), 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "Idre Himmelfjäll's own piste list (idrehimmelfjall.se/liftar-backar-pistkarta: number badge with colour class green/blue/red/black-slope), re-read 2026-12-22, and its piste map (himmelfjall_piste_logo_2-3_web4000px.jpg on the same page)",
+ "fetched": "2026-12-22",
  "runs": {
   "Backrået": 0,
+  "Baldersbacken": 0,
   "Bergstoppvätten": 0,
   "Bergvättebacken": 1,
   "Bäckrakan": 0,
@@ -23,15 +24,20 @@
   "Odingen": 2,
   "Rundturen": 0,
   "Skogsgläntan": 0,
+  "Skogsstråket": 2,
   "Skogsälvans slinga": 1,
   "Snöflingan": 0,
   "Solbranten": 2,
   "Torsfallet": 2,
   "Trolltrillet": 0,
+  "Vajbranten": 0,
   "Vägvisarn": 0
  },
  "scheme": "colour",
  "not_runs": {
   "Flingas barnland": "children's area, no rating"
- }
+ },
+ "notes": [
+  "2026-12-22: the page's 31 runs agree with this list except 22 Torsfallet (now green on the page) and 44 Skogsstråket (blue on the page). The map's key gives both two badges: Torsfallet red and green, Skogsstråket blue and red; the map draws Torsfallet's upper part red. As the resort's sources disagree, both keep the harder red. Added Vajbranten (4) and Baldersbacken (14), green on both. The map lists 13 lifts, A to N without J (F Daltoppsliften is on the map but not in the page's status list)."
+ ]
 }
