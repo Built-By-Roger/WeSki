@@ -1,6 +1,6 @@
 {
- "source": "Sommet Olympia trail map 2025 (skimap 35012)",
- "fetched": "2026-12-14",
+ "source": "the resort's own trail conditions list (sommets.com/fr/quoi-faire/ski-et-planche/conditions-des-pistes/, read 2026-12-22: Facile green, Difficile blue, Très difficile black, Extrême double black) and its trail map PDF (sommets.com/media/hsobqz5g/sommet-olympia-carte-piste-legende.pdf, made October 2025, the one its page links)",
+ "fetched": "2026-12-22",
  "runs": {
   "Atashtatuk": 0,
   "Baqueira Beret": 0,
@@ -38,5 +38,23 @@
   "Vieille St-Mo": 2,
   "Zermatt": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "not_runs": {
+  "SNOPRK les Sommets": "the snow park; blue on the map, no level in the list",
+  "Grenoble": "ski touring trail",
+  "Turin": "ski touring trail",
+  "Vieille Po": "ski touring trail",
+  "Sochi": "ski touring trail"
+ },
+ "lifts": [
+  "A - Aiguille",
+  "B - Apollo",
+  "C - Centrale",
+  "D - Tapis Magique",
+  "E - T-Bar",
+  "F - T-Bar Piedmont"
+ ],
+ "notes": [
+  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): the list and the map agree with each other and with all 35 ratings; no run changes. All six lifts are on our map. Two unnamed pieces keep OpenStreetMap's rating (1436351040 blue, 187 m, about where the map draws the snow park; 1436351038 black, 25 m)."
+ ]
 }
