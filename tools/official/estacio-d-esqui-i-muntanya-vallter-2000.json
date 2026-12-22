@@ -1,0 +1,106 @@
+{
+ "source": "The resort's own piste map for 2026-27 with its list of runs by number, name and colour (file of 12 November 2026, skimap.org 49644)",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "runs": {
+  "Pla de Morens I": 1,
+  "Pla de Morens II": 0,
+  "Enllaç Morens": 0,
+  "Volta a Morens": 0,
+  "L'Esquirol": 0,
+  "Jordi Pujol": 1,
+  "Barquins": 1,
+  "La Ronda": 1,
+  "Enllaç Barquins": 1,
+  "El Xalet": 1,
+  "La Xemeneia": 2,
+  "Pista de l'Estadi": 2,
+  "Enllaç Estadi": 2,
+  "Variant de l'Estadi-Tartera": 2,
+  "Pala dels Bumps": 2,
+  "Tub de Barquins": 2,
+  "Puig dels Lladres": 2,
+  "Pala del Clot": 2,
+  "El Bosquet": 4,
+  "Font de la Perdiu": 4,
+  "Tartera-Puig dels Lladres": 4,
+  "Canal de la regalèssia": 4,
+  "Pala de la Mort": 4
+ },
+ "runs_note": "The five orange dashed runs, 15 to 19, are freeride itineraries (Itineraris Freeride): stored as ski routes (4). Pla de Morens I is green with a blue upper part and is one line on our map, so it counts as blue.",
+ "map_names": {
+  "Braquins": "Barquins",
+  "Enllaç Braquins": "Enllaç Barquins",
+  "Tub de Braquins": "Tub de Barquins",
+  "Enllaç Morenç": "Enllaç Morens",
+  "Pala de Bumps": "Pala dels Bumps",
+  "Naixament Riu Ter": "La Ronda"
+ },
+ "way_ratings": {
+  "311968711": 2,
+  "547724120": 2,
+  "296573910": 2,
+  "296573912": 2,
+  "548210213": 0,
+  "296573914": 0
+ },
+ "way_ratings_note": "Matched by position. 311968711, Jordi Pujol in OpenStreetMap, is the resort's red 14 Pala del Clot. 547724120, 296573910 and 296573912 are the red foot of El Xalet. 548210213 and 296573914 are the green foot of Pista de l'Estadi, below the junction with Volta a Morens; the piece above it is still red.",
+ "left_untraced": [
+  "L'Esquirol",
+  "El Bosquet",
+  "Tartera-Puig dels Lladres"
+ ],
+ "left_untraced_note": "Not in OpenStreetMap.",
+ "changes": [
+  {
+   "run": "Font de la Perdiu",
+   "from": 1,
+   "to": 4,
+   "source": "list and map of 2026-27",
+   "date": "2026-12-22",
+   "method": "freeride itinerary 16, orange dashes beside lift 8; harder"
+  },
+  {
+   "run": "Canal de la regalèssia",
+   "from": 3,
+   "to": 4,
+   "source": "list and map of 2026-27",
+   "date": "2026-12-22",
+   "method": "freeride itinerary 18; harder"
+  },
+  {
+   "run": "Pala de la Mort",
+   "from": 3,
+   "to": 4,
+   "source": "list and map of 2026-27",
+   "date": "2026-12-22",
+   "method": "freeride itinerary 19; harder"
+  },
+  {
+   "run": "Enllaç Estadi",
+   "way": 546434955,
+   "from": 1,
+   "to": 2,
+   "source": "list and map of 2026-27",
+   "date": "2026-12-22",
+   "method": "9B, red; harder"
+  },
+  {
+   "run": "Pista de l'Estadi",
+   "way": 548210214,
+   "from": 0,
+   "to": 2,
+   "source": "list and map of 2026-27",
+   "date": "2026-12-22",
+   "method": "red down to Volta a Morens; harder"
+  },
+  {
+   "run": "Pla de Morens I",
+   "from": 0,
+   "to": 1,
+   "source": "list and map of 2026-27",
+   "date": "2026-12-22",
+   "method": "upper part blue; harder"
+  }
+ ]
+}
