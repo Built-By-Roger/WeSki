@@ -1,0 +1,34 @@
+{
+ "id": "powder-mountain",
+ "name": "Powder Mountain",
+ "trail_map": {
+  "season": null,
+  "year": 2026,
+  "source": "Powder Mountain (Powder Haven) 2026 trail map with Mary's Bowl and Powder Country / Woody's World / Lefty's Canyon insets (skimap.org map 42540), read by hand from 150 dpi tiles; label and line colour, one or two diamonds",
+  "url": null,
+  "skimap_area": "228",
+  "skimap_map": "42540",
+  "read_on": "2026-11-23"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Powder Mountain (Powder Haven) 2026 trail map with Mary's Bowl and Powder Country / Woody's World / Lefty's Canyon insets (skimap.org map 42540), read by hand from 150 dpi tiles; label and line colour, one or two diamonds",
+  "fetched": "2026-11-23"
+ },
+ "osm": {
+  "built": "2026-11-24"
+ },
+ "terrain": {
+  "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

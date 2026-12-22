@@ -1,0 +1,34 @@
+{
+ "id": "sun-peaks",
+ "name": "Sun Peaks",
+ "trail_map": {
+  "season": "2026-27",
+  "year": null,
+  "source": "Sun Peaks 2026-27 alpine trail map (skimap.org map 45445, the resort's own map)",
+  "url": null,
+  "skimap_area": "36",
+  "skimap_map": "45445",
+  "read_on": "2026-12-14"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Sun Peaks 2026-27 alpine trail map (skimap.org map 45445, the resort's own map)",
+  "fetched": "2026-12-14"
+ },
+ "osm": {
+  "built": "2026-11-23"
+ },
+ "terrain": {
+  "source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (30 m 100%, 1 m lidar 0%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": null
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

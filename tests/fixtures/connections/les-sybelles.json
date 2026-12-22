@@ -2,9 +2,7 @@
  "checked": "2026-12-20",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
  "unreachable": {},
- "dead_end": {
-  "Hort piste Pres de Chabert": "hidden on 2026-12-20 (an off-piste route, not on the resort's 2026-27 piste map nor its Lumiplan bulletin); kept until the new map is live"
- },
+ "dead_end": {},
  "outside_core": {},
  "lift_end": {},
  "uphill": {},

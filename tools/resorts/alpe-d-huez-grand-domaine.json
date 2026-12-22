@@ -145,5 +145,11 @@
    "len": 403,
    "why": "terrain: the drawn line climbs 23 m"
   }
+ },
+ "lift_boarding": {
+  "23424099": {
+   "at": [6.0831, 45.0812],
+   "why": "skiers board Alpauris at its low point in the Sarenne gorge, where the resort's 2026-27 piste map ends Le Gua (#628); the line falls from the 1702 m station to about 1522 m there and climbs to 1806 m"
+  }
  }
 }

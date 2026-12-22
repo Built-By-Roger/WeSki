@@ -1,0 +1,34 @@
+{
+ "id": "alta-snowbird",
+ "name": "Alta – Snowbird",
+ "trail_map": {
+  "season": "2026-27",
+  "year": null,
+  "source": "Alta: Alta Ski Area trail map (skimap.org map 36318), read from tiles; Snowbird: Snowbird 2026-27 winter trail map (skimap.org map 45644), read from tiles",
+  "url": null,
+  "skimap_area": null,
+  "skimap_map": "36318",
+  "read_on": "2026-11-21"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Alta: Alta Ski Area trail map (skimap.org map 36318), read from tiles; Snowbird: Snowbird 2026-27 winter trail map (skimap.org map 45644), read from tiles",
+  "fetched": "2026-11-21"
+ },
+ "osm": {
+  "built": "2026-12-14"
+ },
+ "terrain": {
+  "source": "USGS 3DEP 1 m LiDAR DEM (public domain)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": "2026-12-15",
+  "note": "docs/MOUNTAIN_CHECKLIST.md row"
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

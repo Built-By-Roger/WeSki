@@ -1,6 +1,6 @@
 # Sunday River (sunday-river)
 
-Built 2026-11-23 by tools/pipeline.py. Terrain: reused from the work folder.
+Built 2026-12-19 by tools/pipeline.py. Terrain: reused from the work folder.
 
 **150 runs (136 named, 87.4 km), 19 lifts. Ready.**
 
@@ -13,6 +13,7 @@ Built 2026-11-23 by tools/pipeline.py. Terrain: reused from the work folder.
 - pass: ratings checked against the resort's own list  
   139 on the list, 194 matched, 0 corrected from OpenStreetMap
 - pass: lifts on the resort's list: 19 of 19 on the map
+- pass: height gate: summit and base against the live map (limit 25 m)
 - pass: 0 shown runs rated by guess
 - pass: reachable from the base: 156 of 156 run pieces
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)

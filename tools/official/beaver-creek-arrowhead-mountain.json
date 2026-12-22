@@ -197,5 +197,6 @@
     1327093414,
     1327093415
   ],
-  "keep_ways_note": "2026-12-15: three unnamed green pieces off Intertwine (63, 53 and 16 m). The live map drew them as connecting pieces; after Lamplighter's line was re-fitted to the terrain (way_pts) their group no longer touched a listed run at two places and the existence check hid them. Nothing about them changed, so they stay drawn."
+  "keep_ways_note": "2026-12-15: three unnamed green pieces off Intertwine (63, 53 and 16 m). The live map drew them as connecting pieces; after Lamplighter's line was re-fitted to the terrain (way_pts) their group no longer touched a listed run at two places and the existence check hid them. Nothing about them changed, so they stay drawn.",
+  "left_untraced_note": "2026-12-20 (#487): Gallagher Glade checked against the Beaver Creek Winter 2026-2027 trail map (skimap.org 49310, PDF dated 2026-11-04): it is shown only as a label with a glade symbol at the top of Arrow Bahn (17), above Pow Wow, with no line. The terrain shows Pow Wow's first 450 m on a broad ridge (level or falling on both sides within 100 m), so there is no slope above it to draw the glade down, and OpenStreetMap has no line for it. Its line cannot be placed from these sources, so it is not drawn rather than drawn in a made-up place."
 }

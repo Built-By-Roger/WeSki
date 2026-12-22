@@ -1,0 +1,40 @@
+{
+ "id": "sugarbush",
+ "name": "Sugarbush",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": null,
+  "url": null,
+  "skimap_area": "205",
+  "skimap_map": null,
+  "read_on": null
+ },
+ "feed": [
+  {
+   "kind": "mtnpowder",
+   "id": "70",
+   "read_on": "2026-11-17"
+  }
+ ],
+ "ratings": {
+  "source": "Sugarbush trail report (resort feed, mtnpowder.com resortId 70)",
+  "fetched": "2026-11-17"
+ },
+ "osm": {
+  "built": "2026-11-26"
+ },
+ "terrain": {
+  "source": "USGS 3DEP 1 m LiDAR DEM, VT_Statewide_A23 (public domain)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

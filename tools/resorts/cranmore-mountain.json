@@ -48,5 +48,11 @@
   "Gibson Chutes": "Gibson Chutes Glades",
   "Jughandle": "Jughandle Glade",
   "Roundabout": "Roundabout Glade"
- }
+ },
+ "drop_ways": {
+  "1017192436": "unnamed magic carpet beside the tubing park (south of the base, by the Fairfield Inn): the trail map's lift list leaves it out because it is the tubing carpet, not a ski lift"
+ },
+ "skip_pois": [
+  "Ride NoCo MTB Trail Map"
+ ]
 }

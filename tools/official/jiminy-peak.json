@@ -65,5 +65,8 @@
  "same_as": {
   "Lower Whitetail": "Whitetail",
   "Upper Whitetail": "Whitetail"
+ },
+ "lifts_explained": {
+  "Magic Carpet Lift": "lift G on the 2026 trail map (skimap.org 49171), a carpet at the base beside Chipmunk; not in OpenStreetMap (checked 2026-12-19); add as extra_lifts when its position is known"
  }
 }

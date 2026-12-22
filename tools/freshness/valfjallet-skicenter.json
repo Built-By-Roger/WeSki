@@ -1,0 +1,34 @@
+{
+ "id": "valfjallet-skicenter",
+ "name": "Valfjället Skicenter",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": "resort map (skimap.org)",
+  "url": null,
+  "skimap_area": "14436",
+  "skimap_map": null,
+  "read_on": "2026-12-14"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "resort map (skimap.org)",
+  "fetched": "2026-12-14"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": null
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

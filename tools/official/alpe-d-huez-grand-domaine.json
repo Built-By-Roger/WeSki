@@ -1,6 +1,6 @@
 {
- "source": "Alpe d'Huez Grand Domaine piste map (skimap.org map 41798, the resort's two-page PDF, slope map on page 2; the 2025-26 version, skimap 44282, has the same runs but faded raster lines): run labels are real text and the runs are vector lines in their colour; the nearest coloured run line to each label was found by script and every disagreement with OpenStreetMap was read by eye from enlarged crops",
- "fetched": "2026-11-24",
+ "source": "Alpe d'Huez Grand Domaine piste map 2026-27 (the resort's PDF, skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf, 111 marked runs: 34 green, 31 blue, 30 red, 16 black); all 93 runs read from the earlier version (skimap.org map 41798) are on it with the same colours, rechecked by label against the vector lines on 2026-12-20. Earlier reading: run labels are real text and the runs are vector lines in their colour; the nearest coloured run line to each label was found by script and every disagreement with OpenStreetMap was read by eye from enlarged crops",
+ "fetched": "2026-12-20",
  "scheme": "colour",
  "runs": {
   "Agneaux": 1,
@@ -95,9 +95,11 @@
   "École": 0,
   "Érables": 0,
   "Éterlous": 1,
-  "Étourneaux": 1
+  "Étourneaux": 1,
+  "Chez Roger": 0,
+  "Ecureuils": 0
  },
- "names_note": "Map labels drop the article (gua = Le Gua, olmet = L'Olmet, rhodos = Les Rhodos, Ch. des demoiselles = Chemin des Demoiselles, Bd. des marmottes = Boulevard des Marmottes, bergerie = Bergeries, chavanus = Chavannus). Read differently from OpenStreetMap: Petit Prince red (OSM blue), Poutran blue (OSM red: the label sits on the blue line below Poutran 2), La Fuma blue (OSM ski route).",
+ "names_note": "Map labels drop the article (gua = Le Gua, olmet = L'Olmet, rhodos = Les Rhodos, Ch. des demoiselles = Chemin des Demoiselles, Bd. des marmottes = Boulevard des Marmottes, bergerie = Bergeries, chavanus = Chavannus). Read differently from OpenStreetMap: Petit Prince red (OSM blue), Poutran blue (OSM red: the label sits on the blue line below Poutran 2), La Fuma blue (OSM ski route). Map label écureuil = Ecureuils (OpenStreetMap).",
  "confirm": {
   "Stade": "racing stadium beside the Stade lift above Alpe d'Huez, drawn hatched red as a reserved area",
   "stade": "same racing stadium",
@@ -159,5 +161,46 @@
   "Télécentre",
   "Vaujany-Alpette"
  ],
- "lifts_source": "lift names printed in capitals on the same map (moving carpets and small drag lifts are not all printed)"
+ "lifts_source": "lift names printed in capitals on the same map (moving carpets and small drag lifts are not all printed)",
+ "hide": {
+  "Combe du Loup": {
+   "reason": "unmarked off-piste route from the Pic Blanc (OpenStreetMap ski route); not drawn or named on the resort's 2026-27 piste map and not on its run pages",
+   "sources": [
+    "https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (2026-12-20)",
+    "https://skipass.alpedhuez.com/hiver/domaine-skiable/pistes-mythiques/ and /pistes-ludiques/ (2026-12-20): not named; the resort mentions off-piste only as freeride in the Pic Blanc couloirs"
+   ],
+   "kind": "not_on_map"
+  },
+  "Château Noir": {
+   "reason": "unmarked off-piste route (OpenStreetMap ski route); not drawn or named on the resort's 2026-27 piste map and not on its run pages",
+   "sources": [
+    "https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf (2026-12-20)",
+    "https://skipass.alpedhuez.com/hiver/domaine-skiable/pistes-mythiques/ and /pistes-ludiques/ (2026-12-20): not named"
+   ],
+   "kind": "not_on_map"
+  }
+ },
+ "notes_trace": {
+  "Chez Roger": "green fun run in the Bergers sector per the resort's page skipass.alpedhuez.com/pistes-ludiques/ (2026-12-20: 'une piste verte transformée en véritable terrain de jeu'); its name is not printed on the map; OpenStreetMap also rates it easy",
+  "Marcel’s Farm": "renamed Chez Marcel for 2026-27, a fun run at Grandes Rousses 1800 (skipass.alpedhuez.com/pistes-ludiques/, 2026-12-20); the page gives no colour, so it is left off the list and shown as a linking piece with OpenStreetMap's green",
+  "premier tronçon, retour skieurs, épicéa": "green labels on the 2026-27 map (beside the Pic Blanc 1 gondola down to Grandes Rousses 1870; near the Télécentre; in the Auris Forêt learning area) with no named OpenStreetMap run; short links and a learning-area run, not drawn",
+  "Le Gua": "the map draws Le Gua ending at the low point of the Alpauris chair in the Sarenne gorge, where skiers board it; OpenStreetMap maps Alpauris as one two-way lift with no boarding point there, so the config's lift_boarding adds that boarding point and Le Gua joins it (#628)",
+  "unlisted named pieces": "about 40 OpenStreetMap names not on the map (Anémones, Signal Bis, Léopold, Les Vallons and others) stay as linking pieces under the MAP_CONFIG rule; only the two off-piste routes are hidden"
+ },
+ "changes": [
+  {
+   "run": "Ecureuils",
+   "from": 1,
+   "to": 0,
+   "source": "https://skipass.alpedhuez.com/wp-content/uploads/2026/11/plan-des-pistes-2026-27.pdf: label 'écureuil' on the green band with Les Dolines at Montfrais 1650 (Vaujany), OpenStreetMap way 1219500852 rates it easy (blue)",
+   "date": "2026-12-20",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #613)",
+   "second_read": {
+    "to": 0,
+    "by": "independent reader agent given only the map crop (green, about 80% sure; possibly drawn as part of the Les Dolines beginner area)",
+    "date": "2026-12-20"
+   }
+  }
+ ]
 }

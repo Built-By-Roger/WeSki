@@ -44,7 +44,10 @@
   "Grand Pr": "Grand Prix",
   "Separator": "Sepparator",
   "T-Lazy Catwalk": "T-Lazy-7 Catwalk",
-  "Aeroble": "Aerobie"
+  "Aeroble": "Aerobie",
+  "G-0": "G-Zero",
+  "Hot Y's (Y-3 to Y-8)": "Hot Y's",
+  "Jugs Hill": "Jug's Hill"
  },
  "links": [
   [
@@ -146,5 +149,23 @@
  ],
  "isolated_notes": {
   "Five Trees": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "way_names": {
+  "1049084954": "Lower Golden Horn",
+  "1049084914": "P-Chutes"
+ },
+ "way_names_note": "2026-12-20: OpenStreetMap's \"Lower Golden Horn #2\" and \"P-Chutes #2\" are second lines inside the Lower Golden Horn and P-Chutes areas, which the resort's 2026-27 map labels once each and its grooming list lists once each (both expert)",
+ "extra_trails": [
+  {
+   "name": "Log Jam Gully",
+   "pts": [
+    [-106.8688, 39.1483],
+    [-106.868, 39.14838],
+    [-106.8672, 39.14846],
+    [-106.8664, 39.14855],
+    [-106.86528, 39.14866]
+   ],
+   "why": "2026-12-20: on the resort's 2026-27 map (expert-only line between St. Moritz and Boomerang Woods, from Hayden to Grand Traverse) and its grooming list (expert); not in OpenStreetMap, drawn by hand from the map and the aerial photo, approximate"
+  }
+ ]
 }

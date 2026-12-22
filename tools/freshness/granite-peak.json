@@ -1,0 +1,34 @@
+{
+ "id": "granite-peak",
+ "name": "Granite Peak",
+ "trail_map": {
+  "season": null,
+  "year": 2025,
+  "source": "Granite Peak trail map 2025 (VistaMap; skimap.org map 36381), rendered at 150 dpi and read by hand from tiles",
+  "url": null,
+  "skimap_area": "170",
+  "skimap_map": "36381",
+  "read_on": "2026-11-24"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Granite Peak trail map 2025 (VistaMap; skimap.org map 36381), rendered at 150 dpi and read by hand from tiles",
+  "fetched": "2026-11-24"
+ },
+ "osm": {
+  "built": "2026-11-24"
+ },
+ "terrain": {
+  "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

@@ -1,6 +1,6 @@
 # Mohawk Mountain (mohawk-mountain)
 
-Built 2026-11-23 by tools/pipeline.py. Terrain: reused from the work folder.
+Built 2026-12-20 by tools/pipeline.py. Terrain: reused from the work folder.
 
 **29 runs (27 named, 7.6 km), 7 lifts. Ready.**
 
@@ -10,6 +10,7 @@ Built 2026-11-23 by tools/pipeline.py. Terrain: reused from the work folder.
 - pass: ratings checked against the resort's own list  
   27 on the list, 38 matched, 0 corrected from OpenStreetMap
 - pass: lifts on the resort's list: 9 of 9 on the map
+- pass: height gate: summit and base against the live map (limit 25 m)
 - pass: 0 shown runs rated by guess
 - pass: reachable from the base: 29 of 29 run pieces
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)

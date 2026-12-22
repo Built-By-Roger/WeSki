@@ -40,6 +40,25 @@
  "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",
  "terrain_res": 1,
  "terrain_shares": {
-  "1m": 100.0
- }
+  "1m": 100
+ },
+ "rename": {
+  "25th Street": "25th St.",
+  "Bear Hallow": "Bear Hollow",
+  "Carnhan's": "Carnahan's",
+  "City Hall": "City Hill",
+  "Eas A Long": "Ease-a-long",
+  "Pfeffalina": "Pfeiffalina",
+  "Mt. Ogden Road": "Mt. Ogden Bowl Road",
+  "Bear Wallow": "The Wallow",
+  "Willow Springs": "Willow",
+  "LMM": "Lower Moose Mound"
+ },
+ "rename_note": "OpenStreetMap spellings changed to the resort's own names (mountain report trail list, 2026-12-20). Bear Wallow is The Wallow (black, beside Dwayne's down to Penny Lane on the 2025-26 map); Willow Springs is Willow (blue, between Sunshine Bowl and Dwayne's). LMM is Lower Moose Mound: the 2025-26 map labels the blue line that continues Moose Mound below its bottom \"LMM\".",
+ "way_names": {
+  "1229835013": "Mid Main Street",
+  "1304947937": "Upper Main Street",
+  "1316056822": "Mid Main Street"
+ },
+ "way_names_note": "OpenStreetMap calls all three pieces Main Street. The 2025-26 map has black Upper Main Street from the Strawberry Gondola top beside White Room, then blue Mid Main Street along the gondola down to Lower Main Street; the black piece is the upper one."
 }

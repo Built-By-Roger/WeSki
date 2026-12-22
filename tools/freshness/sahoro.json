@@ -1,0 +1,34 @@
+{
+ "id": "sahoro",
+ "name": "Sahoro",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": "Sahoro Resort official course list (sahoro-resort.com/winter/ski/course-info, 21 courses with level); Japanese scheme: 初級者 green, 中級者 red, 上級者 black",
+  "url": null,
+  "skimap_area": "1280",
+  "skimap_map": null,
+  "read_on": "2026-12-15"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Sahoro Resort official course list (sahoro-resort.com/winter/ski/course-info, 21 courses with level); Japanese scheme: 初級者 green, 中級者 red, 上級者 black",
+  "fetched": "2026-12-15"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "GSI Japan 5 m DEM (other 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "gsi"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

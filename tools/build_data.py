@@ -756,6 +756,39 @@ def main():
             if o is not w and math.dist(oc[0], c[-1]) < 120:     # top of one lift beside base of another
                 links.append((top, G.node(oc[0]), "w", True))
 
+    # Boarding partway along a lift (config "lift_boarding", #628): some lifts load skiers at a point along their line,
+    # not only at the bottom station (Alpauris at Alpe d'Huez, at its low point in the Sarenne gorge). The lift keeps
+    # its one edge from bottom to top; a second, one-way edge of the same lift runs from the boarding point to the top,
+    # with "f" its share of the ride (directions scale the ride time by it), and runs ending within "reach" metres of
+    # the point (default 110, like a bottom station) join it there.
+    boarding = {str(k): v for k, v in cfg.get("lift_boarding", {}).items()}
+    for w in list(ls):
+        b = boarding.pop(str(lift_out[w["ref"]]["osm"]), None)
+        if b is None:
+            continue
+        line = w["line"]
+        e_, n_ = tf.transform(*b["at"])
+        q = Point(e_ - x0, n_ - y0)
+        d = line.project(q)
+        if line.distance(q) > 60 or d < 20 or line.length - d < 20:
+            raise SystemExit(f"lift_boarding {lift_out[w['ref']]['name']}: the point is {line.distance(q):.0f} m from the "
+                             f"lift line, {d:.0f} m along it: put it on the line, away from the stations")
+        part = substring(line, d, line.length)
+        mid = G.node(part.coords[0][:2])
+        if elev(*part.coords[0][:2]) >= elev(*part.coords[-1][:2]):
+            raise SystemExit(f"lift_boarding {lift_out[w['ref']]['name']}: the boarding point is not below the top")
+        sub = {"k": "l", "ref": w["ref"], "line": part, "nd": [], "bridge": True, "bi": False,
+               "f": round(1 - d / line.length, 4), "cuts": [(0.0, mid), (part.length, G.node(line.coords[-1][:2]))]}
+        gw.append(sub)
+        joined = []
+        for o in ps:
+            if o["line"].distance(Point(part.coords[0][:2])) < b.get("reach", 110):
+                links.append((cut(o, part.coords[0][:2]), mid, "x", False))
+                joined.append(trails[o["ref"]]["name"] or f"run {o['ref']}")
+        print(f"lift boarding: {lift_out[w['ref']]['name']} {d:.0f} m along, joined from {', '.join(joined) or 'nothing'}")
+    if boarding:
+        raise SystemExit(f"lift_boarding names lifts not on the map: {', '.join(boarding)}")
+
     # Rule-based joins for lift ends nothing reached above (issue #45, phase 4; replaces a hand-written `links`
     # line): a lift top with no run within 110 m skis onto the nearest run below it within 150 m, else walks to
     # the nearest run within 100 m; a lift bottom no run reaches is skied into from the nearest run above it
@@ -822,6 +855,8 @@ def main():
                 pts = densify(pts, 12.0)
             edges.append({"a": n1, "b": n2, "k": w["k"], "r": w["ref"], "len": round(d2 - d1, 1),
                           "bi": w["k"] == "w" or bool(w.get("bi")), "pts": flat(pts)})
+            if w.get("f"):
+                edges[-1]["f"] = w["f"]   # a boarding edge partway up a lift: its share of the ride
     # POIs join the network through a short walk
     all_lines = [(w, w["line"]) for w in gw if w["k"] != "l"]
     # lift ends first: they are the lift's own graph nodes, and a marker mapped on the same
@@ -864,15 +899,20 @@ def main():
     links = kept
     if walked or dropped:
         print(f"uphill ski joins: {walked} made walks, {dropped} left out (they climbed)")
+    def run_is(w, ref):
+        """A config link names a run by its name, or an unnamed OpenStreetMap piece by its way id ("trail:#123")."""
+        T = trails[w["ref"]]
+        return T["name"] == ref or (ref.startswith("#") and T.get("osm") is not None and str(T["osm"]) == ref[1:])
+
     ends = {P["name"]: P for P in pois if P["kind"] in ("lift", "lifttop")}
     for a_name, b_name, *how in cfg.get("links", []):
         if how == ["hike"]:
             # hike-to terrain: walk from a lift end (or a run's top) to where a run starts, e.g. a bowl
             # reached on foot along a ridge. Directions show it as a walk, in both directions.
-            cb = [w for w in gw if w["k"] == "p" and trails[w["ref"]]["name"] == b_name[6:]]
+            cb = [w for w in gw if w["k"] == "p" and run_is(w, b_name[6:])]
             assert b_name.startswith("trail:") and cb, f"links: no trail named {b_name[6:]!r}"
             if a_name.startswith("trail:"):       # from the point of run A nearest to where B starts
-                ca = [w for w in gw if w["k"] == "p" and trails[w["ref"]]["name"] == a_name[6:]]
+                ca = [w for w in gw if w["k"] == "p" and run_is(w, a_name[6:])]
                 assert ca, f"links: no trail named {a_name[6:]!r}"
                 fa = lambda w, p: w["line"].distance(p)
             else:
@@ -888,10 +928,10 @@ def main():
             # to the nearest point of B ("trail:B") or to a lift base; skied if B is not above it, else walked
             an = a_name[6:-9]
             low = lambda w: min(w["line"].coords[0][:2], w["line"].coords[-1][:2], key=lambda q: elev(*q))  # ways run either way
-            ca = [w for w in gw if w["k"] == "p" and trails[w["ref"]]["name"] == an]
+            ca = [w for w in gw if w["k"] == "p" and run_is(w, an)]
             assert ca, f"links: no trail named {an!r}"
             if b_name.startswith("trail:"):
-                cb = [w for w in gw if w["k"] == "p" and trails[w["ref"]]["name"] == b_name[6:]]
+                cb = [w for w in gw if w["k"] == "p" and run_is(w, b_name[6:])]
                 assert cb, f"links: no trail named {b_name[6:]!r}"
                 # every piece of A that ends near B, unless that end runs on into another piece of A
                 dist_b = lambda w: min(b["line"].distance(Point(low(w))) for b in cb)
@@ -914,8 +954,8 @@ def main():
             continue
         if a_name.startswith("trail:") and b_name.startswith("trail:"):
             # a run whose top stops short of the run it leaves from: ski from the nearest point of A onto B's top
-            cb = [w for w in gw if w["k"] == "p" and trails[w["ref"]]["name"] == b_name[6:]]
-            ca = [w for w in gw if w["k"] == "p" and trails[w["ref"]]["name"] == a_name[6:]]
+            cb = [w for w in gw if w["k"] == "p" and run_is(w, b_name[6:])]
+            ca = [w for w in gw if w["k"] == "p" and run_is(w, a_name[6:])]
             assert ca and cb, f"links: no trail named {a_name[6:]!r} or {b_name[6:]!r}"
             wb, wa = min(((b, a) for b in cb for a in ca), key=lambda ba: ba[1]["line"].distance(Point(ba[0]["line"].coords[0][:2])))
             top = wb["line"].coords[0][:2]
@@ -923,14 +963,14 @@ def main():
             continue
         if a_name.startswith("trail:"):      # the end of a run that stops short of a lift base
             B = ends[b_name]
-            cands = [w for w in gw if w["k"] == "p" and trails[w["ref"]]["name"] == a_name[6:]]
+            cands = [w for w in gw if w["k"] == "p" and run_is(w, a_name[6:])]
             assert cands, f"links: no trail named {a_name[6:]!r}"
             w = min(cands, key=lambda o: o["line"].distance(Point(B["x"], B["y"])))
             links.append((cut(w, (B["x"], B["y"])), B["n"], "x", False))
             continue
         A = ends[a_name]
         if b_name.startswith("trail:"):
-            cands = [w for w in gw if w["k"] == "p" and trails[w["ref"]]["name"] == b_name[6:]]
+            cands = [w for w in gw if w["k"] == "p" and run_is(w, b_name[6:])]
             assert cands, f"links: no trail named {b_name[6:]!r}"
             w = min(cands, key=lambda o: o["line"].distance(Point(A["x"], A["y"])))
             links.append((A["n"], cut(w, (A["x"], A["y"])), "x", False))
@@ -948,6 +988,8 @@ def main():
                 pts = densify(pts, 12.0)
             edges.append({"a": n1, "b": n2, "k": w["k"], "r": w["ref"], "len": round(d2 - d1, 1),
                           "bi": w["k"] == "w" or bool(w.get("bi")), "pts": flat(pts)})
+            if w.get("f"):
+                edges[-1]["f"] = w["f"]   # a boarding edge partway up a lift: its share of the ride
     seen_l = set()
     for a, b_, k, bi in links:
         if a == b_ or (a, b_) in seen_l or (bi and (b_, a) in seen_l):

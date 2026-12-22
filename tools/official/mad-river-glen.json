@@ -72,5 +72,15 @@
   "Practice Slope Chair",
   "Callie's Corner Handle Tow"
  ],
- "lifts_source": "the same map's printed lift list 1-5"
+ "lifts_source": "the same map's printed lift list 1-5",
+ "hide": {
+  "Ben's Glade": {
+   "reason": "a 146 m piece between Robin and Wren that the resort does not list; Robin and Wren already meet on Robin/Wren, so hiding it cuts no way down",
+   "sources": [
+    "Mad River Glen trail map (skimap.org 35347, 2025, the newest; checked 2026-12-20): not drawn or named",
+    "the same map's numbered trail list: no Ben's Glade"
+   ],
+   "kind": "not_on_list"
+  }
+ }
 }

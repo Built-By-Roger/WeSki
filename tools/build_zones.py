@@ -149,7 +149,7 @@ for e in R["graph"]["edges"]:
     if e["k"] == "p":
         touch.setdefault(e["r"], []).extend(at_node.get(e["a"], []) + at_node.get(e["b"], []))
 for T in R["trails"]:
-    if T.get("osm") in tags and not rated(T):
+    if (T.get("osm") in tags or T.get("traced")) and not rated(T):     # traced: drawn by hand, no map data rating
         grade = (T["top"] - T["bot"]) / max(T["len"], 1)
         slope = 0 if grade < 0.14 else 1 if grade < 0.28 else 2 if grade < 0.42 else 3
         same, near = by_name.get(T["name"]), touch.get(T["id"])
@@ -263,7 +263,7 @@ for T in R["trails"]:
     keep_c = T.get("c") if T.get("ok") and official and official.get("scheme") == "colour" else None
     T.pop("c", None)
     T.pop("u", None)
-    if T.get("osm") in tags and not t.get("piste:difficulty") and not T.get("ok"):
+    if (T.get("osm") in tags or T.get("traced")) and not t.get("piste:difficulty") and not T.get("ok"):
         T["u"] = True           # no rating in the map data: the level shown is a guess
         count["unrated"] = count.get("unrated", 0) + 1
     if SCHEME != "us":
