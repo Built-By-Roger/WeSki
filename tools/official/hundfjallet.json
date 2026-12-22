@@ -28,5 +28,6 @@
  "scheme": "colour",
  "not_runs": {
   "Fun Ride": "fun slope, no rating"
- }
+ },
+ "runs_note": "Hand check 2026-12-22 (PR #641): the 2025 trail map (skimap.org map 40142) agrees with all 21 slopes it shows. It also prints 1 Väggen as a black double-diamond slope, which SkiStar's list leaves out; OpenStreetMap draws it as a freeride route, and it stays drawn that way (the harder marking). Vita Ringen is on SkiStar's list but not printed on that map; kept from the list."
 }
