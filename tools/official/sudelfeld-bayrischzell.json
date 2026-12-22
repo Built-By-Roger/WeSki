@@ -1,0 +1,274 @@
+{
+ "source": "the resort's own piste map for 2026/27 (https://www.sudelfeld.de/zexuksor/2026/11/Sudelfeld-Piste_2026_2027.jpeg, image dated 2026-11-03, linked from sudelfeld.de/schneebericht), line colour and number read from enlarged crops 2026-12-22; its August 2024 edition (sudelfeld.de/pistenplan) has the same colours",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "runs": {
+  "1a": 3,
+  "1b": 3,
+  "2": 3,
+  "3": 2,
+  "4": 1,
+  "5": 2,
+  "6": 1,
+  "7": 1,
+  "7a": 1,
+  "8": 3,
+  "9": 2,
+  "9a": 2,
+  "10": 2,
+  "11": 1,
+  "11a": 1,
+  "11b": 1,
+  "12": 2,
+  "13": 3,
+  "14": 3,
+  "15": 2,
+  "15a": 2,
+  "16": 2,
+  "16a": 2,
+  "17": 2,
+  "17a": 2,
+  "17b": 2,
+  "18": 1,
+  "19": 1
+ },
+ "blue_black": [],
+ "numbers": {
+  "1a": 3,
+  "1b": 3,
+  "2": 3,
+  "3": 2,
+  "4": 1,
+  "5": 2,
+  "6": 1,
+  "7": 1,
+  "7a": 1,
+  "8": 3,
+  "9": 2,
+  "9a": 2,
+  "10": 2,
+  "11": 1,
+  "11a": 1,
+  "11b": 1,
+  "12": 2,
+  "13": 3,
+  "14": 3,
+  "15": 2,
+  "15a": 2,
+  "16": 2,
+  "16a": 2,
+  "17": 2,
+  "17a": 2,
+  "17b": 2,
+  "18": 1,
+  "19": 1
+ },
+ "ways": {
+  "660706793": [
+   "1a"
+  ],
+  "452420683": [
+   "1b"
+  ],
+  "329326362": [
+   "2"
+  ],
+  "660706792": [
+   "2"
+  ],
+  "568767868": [
+   "3"
+  ],
+  "986995897": [
+   "3"
+  ],
+  "986995898": [
+   "3"
+  ],
+  "211918796": [
+   "3"
+  ],
+  "48134129": [
+   "4"
+  ],
+  "48133788": [
+   "4"
+  ],
+  "452421113": [
+   "5"
+  ],
+  "568767853": [
+   "6"
+  ],
+  "97412309": [
+   "7"
+  ],
+  "97412286": [
+   "7a"
+  ],
+  "97412282": [
+   "8"
+  ],
+  "568767871": [
+   "9"
+  ],
+  "660728228": [
+   "9"
+  ],
+  "211918781": [
+   "9"
+  ],
+  "660728222": [
+   "9a"
+  ],
+  "97412276": [
+   "10"
+  ],
+  "329336218": [
+   "10"
+  ],
+  "1038260179": [
+   "10"
+  ],
+  "660728225": [
+   "10"
+  ],
+  "35314137": [
+   "11"
+  ],
+  "211918790": [
+   "11"
+  ],
+  "1038260178": [
+   "11"
+  ],
+  "1038260177": [
+   "11"
+  ],
+  "1038260175": [
+   "11"
+  ],
+  "1038260176": [
+   "11"
+  ],
+  "305191392": [
+   "11"
+  ],
+  "329336217": [
+   "11a"
+  ],
+  "1038260180": [
+   "11b"
+  ],
+  "1038260181": [
+   "11b"
+  ],
+  "660728230": [
+   "12"
+  ],
+  "97412310": [
+   "13"
+  ],
+  "50258942": [
+   "14"
+  ],
+  "779305904": [
+   "14"
+  ],
+  "1038250603": [
+   "15"
+  ],
+  "660728239": [
+   "15"
+  ],
+  "264960125": [
+   "15"
+  ],
+  "568767846": [
+   "15a"
+  ],
+  "112396005": [
+   "15a"
+  ],
+  "329337336": [
+   "16"
+  ],
+  "211918793": [
+   "16a"
+  ],
+  "660728238": [
+   "17"
+  ],
+  "660728224": [
+   "17"
+  ],
+  "1091223163": [
+   "17a"
+  ],
+  "660728240": [
+   "17a"
+  ],
+  "97260077": [
+   "17a"
+  ],
+  "211918785": [
+   "17b"
+  ],
+  "211918795": [
+   "18"
+  ],
+  "660728223": [
+   "18"
+  ],
+  "97412297": [
+   "18"
+  ],
+  "660728221": [
+   "18"
+  ],
+  "660728219": [
+   "18"
+  ],
+  "1038250609": [
+   "19"
+  ],
+  "329326359": [
+   "19"
+  ]
+ },
+ "way_ratings": {
+  "329326356": 2,
+  "986995890": 2,
+  "660728218": 3,
+  "660706791": 1,
+  "97412302": 1,
+  "211918784": 1,
+  "568767864": 1,
+  "568767865": 1
+ },
+ "way_ratings_note": "2026-12-22, pieces the resort draws in a colour but without a number, from the 2026/27 piste map: red link from the Vogelsanglift top to the Kitzlahner top (986995890), black link from 15 down to 16 (660728218), blue links 660706791, 97412302 and 211918784 with 568767864 and 568767865. 329326356 (Waldkopf chair top to the start of run 3): the two readings disagree. One has all of it as red run 3, the other has its lower half as the unnumbered blue line; the harder one is kept.",
+ "lifts": [
+  "A Schwebelift Bayrischzell",
+  "B Kitzlahner",
+  "C Waldkopfbahn",
+  "D Sudelfeldkopf",
+  "E Schöngrat",
+  "F Rosengassenlift",
+  "H Vogelsanglift",
+  "I Wallerlift Monte Gogo",
+  "J Mittleres Sudelfeldlift",
+  "L Wedellift I",
+  "L Wedellift II",
+  "M Hotellift",
+  "N Kinderland"
+ ],
+ "notes": [
+  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract). The resort numbers its runs and gives no names, so each number was matched to our lines by position. Two independent readings (the second without seeing the first or our colours) agree on the colour of every number and on the main line of each run; all 28 numbers are matched.",
+  "Harder at the rebuild, blue to red: run 3 from the Waldkopf chair top down to the valley of that chair, the link 9a, the Sudelfeldkopf to Schöngrat link of 17a, the start of 10 at the Wallerlift, and the end of 15 at the Schöngrat bottom. Nothing is easier.",
+  "264960125 joins the end of 15 to the Oswaldlift top as well: one line in OpenStreetMap. The first reading had it blue, the second had its larger part as the end of 15; run 15 stops where it joins this line, so all of it takes the red of 15. 1038260179 is taken as red 10 for the same kind of reason: it lies above the point where 11 joins.",
+  "Where the resort draws a red and a blue line side by side (10 with 11 below the Wallerlift, 17 with 11 below the Sudelfeldkopf, 17 with 18 at its bottom station) our map has one line. It keeps the blue number, because the resort draws the blue run as its own unbroken line there.",
+  "8 (Stockhang) is a dashed black line with a red diamond that the legend does not explain: kept black.",
+  "The Oswaldlift is on the August 2024 map and not on the 2026/27 one: one source only, so it is not hidden. Ask or look again at the next check.",
+  "Pieces the resort does not clearly draw keep their OpenStreetMap colour: the hut links at Waller Alm and Speck Alm, 319672926, 660728226, 97260080, 112402768, 779305902, the short variants of 4 and 18, Freeridecross and Kinderland."
+ ]
+}
