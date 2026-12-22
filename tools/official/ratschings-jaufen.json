@@ -1,0 +1,110 @@
+{
+ "runs": {
+  "Abrahamwiese I": 1,
+  "Abrahamwiese II": 1,
+  "Abrahamwiese III": 1,
+  "Enzian I": 2,
+  "Enzian II": 2,
+  "Enzian III": 1,
+  "Kalcheralm I": 2,
+  "Kalcheralm II": 2,
+  "Kalcheralm III": 2,
+  "Rinneralm I": 2,
+  "Rinneralm II": 2,
+  "Rinneralm Profi": 3,
+  "Saxner I": 2,
+  "Saxner II": 2,
+  "Saxner III": 2,
+  "Wasserfalleralm": 2,
+  "Blosegg": 2,
+  "Verbindung Jaufen-Ratschings": 2,
+  "Verbindung Ratschings-Jaufen": 2,
+  "Verbindung Wasserfalleralm-Enzian": 1,
+  "Waldabfahrt": 2,
+  "Waldabfahrt II": 2,
+  "Funslope": 2,
+  "Trainingspiste I": 2,
+  "Trainingspiste II": 2
+ },
+ "source": "the resort's typed slope list (www.ratschings-jaufen.it/de/bergbahnen/live/pisten-liftanlagen.html, read 2026-12-22): every slope with leicht (blue), mittel (red) or schwer (black); checked against the resort's piste map 2026-27 (PDF on the same page, made 2026-10-19), which has numbers and colours. The two agree.",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "map_names": {
+  "12 Enzian II": "Enzian II",
+  "16 Saxner II": "Saxner II",
+  "Aberhamwiese": "Abrahamwiese I",
+  "Kalcher Alm I": "Kalcheralm I",
+  "Kalcher Alm III": "Kalcheralm III",
+  "Verbindung Ratschungs Jaufen": "Verbindung Ratschings-Jaufen",
+  "Wasserfalleralm - Malga Cascata": "Wasserfalleralm",
+  "Verbindung Wasserfalleralm-Enzian - Collegamento Malga Cascata-Enzian": "Verbindung Wasserfalleralm-Enzian",
+  "Piste 2b": "Trainingspiste I",
+  "Piste 2C": "Trainingspiste II"
+ },
+ "map_names_note": "Piste 2b and 2C are the map's red 2b and 2c at the training ground; the typed list calls the two training slopes Trainingspiste I and II, both red.",
+ "way_ratings": {
+  "675382786": 1,
+  "149662329": 2,
+  "149821402": 2
+ },
+ "way_ratings_note": "675382786 is called Enzian I in OpenStreetMap but is the blue 12b, Enzian III, which crosses under the Enzian chair. 149662329 and 149821402 are the short links round the foot of the Rinneralm chair, where the map draws only red.",
+ "missing_note": "Not in OpenStreetMap under these names: Kalcheralm II, Saxner III, Waldabfahrt II (14a), Abrahamwiese II and III, the upper part of 12b.",
+ "lifts": [
+  "Abrahamwiese",
+  "Enzian",
+  "Kalcheralm",
+  "Ratschings-Jaufen",
+  "Rinneralm",
+  "Saxner",
+  "Wasserfalleralm"
+ ],
+ "lifts_source": "the resort's typed slope list (www.ratschings-jaufen.it/de/bergbahnen/live/pisten-liftanlagen.html, read 2026-12-22): 7 of 7 lifts",
+ "lifts_explained": {
+  "Abrahamwiese": "on the map as 'Surface lift' (way 207590654)"
+ },
+ "hide": {
+  "Blosegg - Maso Blasegger": {
+   "reason": "chair (OpenStreetMap way 207590650, 1294 to 1461 m): not a lift of the resort today",
+   "sources": [
+    "the resort's typed slope list (www.ratschings-jaufen.it/de/bergbahnen/live/pisten-liftanlagen.html, read 2026-12-22): 7 lifts, no Blosegg",
+    "the resort's piste map 2026-27 (PDF on the same page, made 2026-10-19): no lift drawn there"
+   ],
+   "kind": "not_on_list"
+  }
+ },
+ "signs_note": "The resort uses European piste colours and our map draws them that way: red as red, blue as blue.",
+ "changes": [
+  {
+   "run": "Verbindung Jaufen-Ratschings",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's typed slope list (www.ratschings-jaufen.it/de/bergbahnen/live/pisten-liftanlagen.html, read 2026-12-22): mittel; the resort's piste map 2026-27 (PDF on the same page, made 2026-10-19): 6, red",
+   "date": "2026-12-22",
+   "method": "made harder"
+  },
+  {
+   "run": "Verbindung Ratschungs Jaufen",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's typed slope list (www.ratschings-jaufen.it/de/bergbahnen/live/pisten-liftanlagen.html, read 2026-12-22): Verbindung Ratschings-Jaufen, mittel; the resort's piste map 2026-27 (PDF on the same page, made 2026-10-19): 5, red",
+   "date": "2026-12-22",
+   "method": "made harder"
+  },
+  {
+   "run": "Kalcher Alm III",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's typed slope list (www.ratschings-jaufen.it/de/bergbahnen/live/pisten-liftanlagen.html, read 2026-12-22): Kalcheralm III, mittel; the resort's piste map 2026-27 (PDF on the same page, made 2026-10-19): 8 and 9, red",
+   "date": "2026-12-22",
+   "method": "made harder"
+  },
+  {
+   "run": "unnamed links at the Rinneralm chair (ways 149662329, 149821402)",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's piste map 2026-27 (PDF on the same page, made 2026-10-19): only red there",
+   "date": "2026-12-22",
+   "method": "made harder"
+  }
+ ]
+}
