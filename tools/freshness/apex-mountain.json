@@ -3,12 +3,12 @@
  "name": "Apex Mountain",
  "trail_map": {
   "season": null,
-  "year": 2023,
+  "year": null,
   "source": "Apex Mountain trail map (skimap.org/skimaps/view/27990), read by hand at 500 dpi",
-  "url": "https://skimap.org/skimaps/view/27990",
+  "url": null,
   "skimap_area": "49",
   "skimap_map": "27990",
-  "read_on": "2026-12-22"
+  "read_on": "2026-11-23"
  },
  "feed": [],
  "ratings": {
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": "2026-12-22",
-  "note": "#641; rating file only, applies at the next build"
+  "date": null,
+  "note": null
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

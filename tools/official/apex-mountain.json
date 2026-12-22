@@ -88,6 +88,5 @@
  ],
  "kept_harder": {
   "97": "the trail map read blue on one look and OpenStreetMap says black; not confirmed on a close look, so the harder rating is kept"
- },
- "runs_note": "Hand check 2026-12-22 (PR #641): map 27990 (2023, still the newest) read again by a second reader: all 76 stored ratings agree. The terrain parks (Prospector, Claim Jumper, Okanagan, Little Nuggets) carry a park symbol and stay unrated."
+ }
 }

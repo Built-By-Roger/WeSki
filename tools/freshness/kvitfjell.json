@@ -3,12 +3,12 @@
  "name": "Kvitfjell",
  "trail_map": {
   "season": null,
-  "year": 2026,
-  "source": "Kvitfjell piste map 2026 (skimap.org map 49629) with its numbered run list LØYPER/SLOPES and legend (green very easy, blue easy, red medium, black expert), read by hand 2026-12-22 by two independent readers",
-  "url": "https://skimap.org/skimaps/view/49629",
+  "year": null,
+  "source": null,
+  "url": null,
   "skimap_area": "1847",
-  "skimap_map": "49629",
-  "read_on": "2026-12-22"
+  "skimap_map": null,
+  "read_on": null
  },
  "feed": [],
  "ratings": null,
@@ -23,8 +23,8 @@
   "source": null
  },
  "hand_check": {
-  "date": "2026-12-22",
-  "note": "#641; rating file only, applies at the next build"
+  "date": null,
+  "note": null
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

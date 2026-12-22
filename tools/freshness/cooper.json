@@ -3,12 +3,12 @@
  "name": "Ski Cooper",
  "trail_map": {
   "season": null,
-  "year": 2024,
+  "year": null,
   "source": "Ski Cooper trail map (skimap.org 32635)",
-  "url": "https://skimap.org/skimaps/view/32635",
+  "url": null,
   "skimap_area": "512",
   "skimap_map": "32635",
-  "read_on": "2026-12-22"
+  "read_on": "2026-12-14"
  },
  "feed": [],
  "ratings": {
@@ -22,12 +22,12 @@
   "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
  },
  "aerial": {
-  "date": "2026-12-22",
+  "date": null,
   "source": "naip"
  },
  "hand_check": {
-  "date": "2026-12-22",
-  "note": "#641; rating file only, applies at the next build"
+  "date": null,
+  "note": null
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
