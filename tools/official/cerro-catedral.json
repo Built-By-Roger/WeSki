@@ -1,28 +1,465 @@
 {
- "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15; 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp), read by hand 2026-12-22",
+ "fetched": "2026-12-22",
  "runs": {
+  "1200": 1,
+  "1600": 1,
+  "2000": 1,
+  "2000 Sur": 1,
   "23": 1,
   "A Punta": 1,
+  "ABC Norte": 1,
   "ABC Sur": 1,
   "Amancay": 3,
+  "Avalancha": 2,
   "Bajador": 1,
   "Banana": 2,
   "Barrilete": 3,
   "Cascada": 1,
+  "Cañadon": 2,
+  "Central": 1,
   "Centro": 1,
   "Copper Mountain": 2,
+  "Cóndor I": 1,
+  "Cóndor II": 2,
   "Cóndor III": 2,
   "Del Duende": 2,
   "Del Mallin": 1,
   "El Atajo": 2,
+  "Eventos": 1,
   "FIS": 2,
   "Frey": 1,
   "Garganta": 2,
+  "Intermedia": 1,
+  "La Directa": 2,
+  "La Montura": 1,
+  "Lenga": 2,
+  "Luipe": 2,
+  "Lynch": 1,
   "Nubes": 2,
+  "Oso": 1,
   "Paralela": 2,
   "Patrulla": 3,
-  "Tronador": 3
+  "Punta Nevada": 1,
+  "Seis": 2,
+  "Tronador": 3,
+  "Zorrito": 0,
+  "Ñire": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "331766638": 1,
+  "331812641": 2,
+  "989247543": 1,
+  "331812652": 2
+ },
+ "way_ratings_note": "2026 winter piste map (skimap 42882): Del Bosque is blue (thin camino) from La Roca to sign 11 (way 331766638) and red from 11 down to the base (way 331812641); Panorámica is blue from Nubes (13) to Punta Nevada (16/17, way 989247543) and red from Refugio Lynch (18) to sign 20 (way 331812652). Both pieces read the same by a second independent reader.",
+ "changes": [
+  {
+   "run": "2000",
+   "from": 2,
+   "to": 1,
+   "way": "331765834",
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): drawn blue",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 1,
+    "by": "independent reader agent given only the map crops and legend (70 to 95% sure)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Del Bosque",
+   "from": 2,
+   "to": 1,
+   "way": "331766638",
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): drawn blue",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 1,
+    "by": "independent reader agent given only the map crops and legend (70 to 95% sure)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "2000 Sur",
+   "from": 2,
+   "to": 1,
+   "way": "331812622",
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): drawn blue",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 1,
+    "by": "independent reader agent given only the map crops and legend (70 to 95% sure)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "2000 Sur",
+   "from": 2,
+   "to": 1,
+   "way": "921848640",
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): drawn blue",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 1,
+    "by": "independent reader agent given only the map crops and legend (70 to 95% sure)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Central",
+   "from": 2,
+   "to": 1,
+   "way": "921848677",
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): drawn blue",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 1,
+    "by": "independent reader agent given only the map crops and legend (70 to 95% sure)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Panoramica",
+   "from": 3,
+   "to": 1,
+   "way": "989247543",
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): drawn blue",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 1,
+    "by": "independent reader agent given only the map crops and legend (70 to 95% sure)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Punta Nevada",
+   "from": 2,
+   "to": 1,
+   "way": "331767462",
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): drawn blue",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 1,
+    "by": "independent reader agent given only the map crops and legend (70 to 95% sure)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Lenga",
+   "from": 3,
+   "to": 2,
+   "way": "331812613",
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): drawn red",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 2,
+    "by": "independent reader agent given only the map crops and legend (70 to 95% sure)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Avalancha",
+   "from": 3,
+   "to": 2,
+   "way": "331812628",
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): drawn red",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 2,
+    "by": "independent reader agent given only the map crops and legend (70 to 95% sure)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Intermedia",
+   "from": 2,
+   "to": 1,
+   "way": "331812645",
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): drawn blue",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 1,
+    "by": "independent reader agent given only the map crops and legend (70 to 95% sure)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "La Montura",
+   "from": 2,
+   "to": 1,
+   "way": "331812646",
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): drawn blue",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 1,
+    "by": "independent reader agent given only the map crops and legend (70 to 95% sure)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Lynch",
+   "from": 2,
+   "to": 1,
+   "way": "331812649",
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): drawn blue",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 1,
+    "by": "independent reader agent given only the map crops and legend (70 to 95% sure)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Ñire",
+   "from": 2,
+   "to": 1,
+   "way": "331812650",
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): drawn blue",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 1,
+    "by": "independent reader agent given only the map crops and legend (70 to 95% sure)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Panoramica",
+   "from": 3,
+   "to": 2,
+   "way": "331812652",
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): drawn red",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 2,
+    "by": "independent reader agent given only the map crops and legend (70 to 95% sure)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "La Directa",
+   "from": 3,
+   "to": 2,
+   "way": "898082746",
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): drawn red",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 2,
+    "by": "independent reader agent given only the map crops and legend (70 to 95% sure)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "1600",
+   "from": 2,
+   "to": 1,
+   "way": "898082747",
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): drawn blue",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 1,
+    "by": "independent reader agent given only the map crops and legend (70 to 95% sure)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Oso",
+   "from": 2,
+   "to": 1,
+   "way": "898082751",
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): drawn blue",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 1,
+    "by": "independent reader agent given only the map crops and legend (70 to 95% sure)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Oso",
+   "from": 2,
+   "to": 1,
+   "way": "898082753",
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): drawn blue",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 1,
+    "by": "independent reader agent given only the map crops and legend (70 to 95% sure)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Cañadon",
+   "from": 3,
+   "to": 2,
+   "way": "898082754",
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): drawn red",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 2,
+    "by": "independent reader agent given only the map crops and legend (70 to 95% sure)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Seis",
+   "from": 3,
+   "to": 2,
+   "way": "331766710",
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): drawn red",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 2,
+    "by": "independent reader agent given only the map crops and legend (70 to 95% sure)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Del Bosque",
+   "from": 3,
+   "to": 2,
+   "way": "331812641",
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): drawn red",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 2,
+    "by": "independent reader agent given only the map crops and legend (70 to 95% sure)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Luipe",
+   "from": 3,
+   "to": 2,
+   "way": "331812648",
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): drawn red",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 2,
+    "by": "independent reader agent given only the map crops and legend (70 to 95% sure)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Eventos",
+   "from": 2,
+   "to": 1,
+   "way": "1546144246",
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): drawn blue",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 1,
+    "by": "independent reader agent given only the map crops and legend (70 to 95% sure)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "ABC Norte",
+   "from": 2,
+   "to": 1,
+   "way": "331812625",
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): drawn blue",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 1,
+    "by": "independent reader agent given only the map crops and legend (70 to 95% sure)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Cóndor II",
+   "from": 3,
+   "to": 2,
+   "way": "331812639",
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): drawn red",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 2,
+    "by": "independent reader agent given only the map crops and legend (70 to 95% sure)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Cóndor I",
+   "from": 2,
+   "to": 1,
+   "way": "331812640",
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): drawn blue",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 1,
+    "by": "independent reader agent given only the map crops and legend (70 to 95% sure)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "1200",
+   "from": 2,
+   "to": 1,
+   "way": "917116870",
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): drawn blue",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 1,
+    "by": "independent reader agent given only the map crops and legend (70 to 95% sure)",
+    "date": "2026-12-22"
+   }
+  }
+ ],
+ "runs_note": "Kept as OpenStreetMap has them: Lucky, Dinko and Estadio are hatched training or event areas with no colour; Cóndor III kept red from the 2026-12-15 read (the 2026 map draws it as a hatched training area); La hoya kept as a route (a small dark label that may be the lift's; the second reader was 55% sure it is a black run); Carlitos, Circuito Bosque encantado, Condor Sud and La Hoyita not found by name on the map (left at the OpenStreetMap rating, marked as guesses). The hatched Zona La Laguna is the resort's unpatrolled ski-touring area, so the La laguna route stays."
 }
