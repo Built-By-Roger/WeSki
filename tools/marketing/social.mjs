@@ -13,7 +13,8 @@
 // Options: --out <folder> (default marketing-videos/, not in git), --guess <real>[:<other>] (other left out: a similar
 // mountain nearby is picked), --music <file> (default design/store/music.m4a; --no-music for silence), --stills (a few
 // pictures of each video instead of the video, to check a layout quickly), --safe (the zone words must stay in,
-// SAFE, drawn on the picture; words outside it are reported whether or not it is drawn).
+// SAFE, drawn on the picture; words outside it are reported whether or not it is drawn), --tomorrow (the weather card
+// shows tomorrow whatever the time at the mountain, so a western mountain can be made before 3 pm there).
 //
 // How it stays smooth and sharp: the page runs on a fake clock and every frame is drawn on purpose (camera set, clock
 // moved on 1/30 s, picture taken), so nothing depends on the machine's speed. The app's own speed-saving is switched off
@@ -196,11 +197,11 @@ export function captionCredits(resorts, sources = null) {
 
 // ---------- the weather card's numbers
 
-function live(p) {
+export function live(p) {
   if (!/^https?:\/\//.test(LIVE)) throw new Error(`SHOTS_LIVE must be an http(s) URL: ${LIVE}`);
   return JSON.parse(execFileSync('curl', ['-sf', '--max-time', '60', '-A', 'weski-build', '--', LIVE + p], { maxBuffer: 1 << 26 }).toString());
 }
-const weatherUrl = (r) => `/api/weather?lat=${r.lat}&lon=${r.lon}&blat=${r.baseLat ?? r.lat}&blon=${r.baseLon ?? r.lon}`
+export const weatherUrl = (r) => `/api/weather?lat=${r.lat}&lon=${r.lon}&blat=${r.baseLat ?? r.lat}&blon=${r.baseLon ?? r.lon}`
   + `&top=${Math.round(r.top)}&base=${Math.round(r.base)}&tz=${encodeURIComponent(r.tz)}&id=${encodeURIComponent(r.id)}`;
 const num = (x) => typeof x === 'number' && Number.isFinite(x);
 const minus = (n) => String(n).replace('-', '−');
@@ -252,7 +253,7 @@ export function weatherCard(r, wx, hist, { day: forceDay } = {}) {
   if (!s?.daily?.time?.length || !b?.daily || !s?.hourly?.time?.length || typeof now !== 'string') {
     throw new Error(`incomplete weather data for ${r.id}`);
   }
-  // --tomorrow (the posting job's evening run, issue #616) always shows tomorrow
+  // --tomorrow always shows tomorrow, so a mountain in a later time zone can be made before 3 pm there
   const day = s.daily.time.length > 1 && (forceDay ?? (Number(now.slice(11, 13)) >= 15 ? 1 : 0)) ? 1 : 0;
   const date = s.daily.time[day];
   const parsedDate = new Date(`${date}T12:00:00Z`);
@@ -309,6 +310,8 @@ export function weatherCard(r, wx, hist, { day: forceDay } = {}) {
     summit: site(s), base: site(b), topFt: Math.round(r.top * 3.28084), baseFt: Math.round(r.base * 3.28084),
     wind: { mph: mph(s.daily.wind_speed_10m_max?.[day]), kmh: kmh(s.daily.wind_speed_10m_max?.[day]), gust: mph(s.daily.wind_gusts_10m_max?.[day]) },
     past: { in: inch(past), cm: cmOf(past) }, next: { in: inch(next), cm: cmOf(next) },
+    // the day's own snowfall, as the app's 7-day view shows it (the captions lead with it)
+    daySnow: { in: inch(s.daily.snowfall_sum?.[day]), cm: cmOf(s.daily.snowfall_sum?.[day]) },
     // the raw source ids, for captions.json (the posting tool picks the credits from them)
     sources: { forecast: wx.source || null, fill: wx.fillSource || null, measured },
     credit: `Weather: ${sources.join(' · ')}, adjusted to summit and base heights`,
@@ -897,7 +900,7 @@ export function encode(dir, frames, out, music, { fadeAt, db = 0 } = {}) {
 // ---------- the command
 
 export function parseArgs(argv) {
-  const o = { weather: [], guess: [], flyover: [], out: 'marketing-videos', music: existsSync('design/store/music.m4a') ? 'design/store/music.m4a' : null, stills: false, safe: false };
+  const o = { weather: [], guess: [], flyover: [], out: 'marketing-videos', music: existsSync('design/store/music.m4a') ? 'design/store/music.m4a' : null, stills: false, safe: false, tomorrow: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     const v = () => {
@@ -965,10 +968,17 @@ export function caption(job) {
 // stats, groups, directions and weather, with what is free and what needs the pass as in docs/PAID_TIER.md
 function captionText(job) {
   if (job.kind === 'weather') {
-    const w = job.card, when = w.today ? 'Today' : 'Tomorrow';
-    const facts = [w.summit.hiF !== '—' && `${w.summit.hiF}°F up top`, w.past.in !== '—' && `${w.past.in}" of new snow in the last 3 days`,
-      w.next.in !== '—' && `${w.next.in}" more on the way`].filter(Boolean);
-    return `${when} at ${w.name}${facts.length ? `: ${facts.join(', ')}` : ''}. Who's heading up? Tag the friend you're skiing with 👇\n`
+    // the lead (owner, 2026-12-21): the day's snowfall as the 7-day view shows it ("dry" when none), the summit's high,
+    // the next 3 days, then the day's ski score with its word; the last 3 days only after that
+    const w = job.card, when = w.today ? 'Today' : 'Tomorrow', v = (x) => parseFloat(String(x).replace('−', '-'));
+    const snowy = v(w.daySnow?.in) > 0, temp = w.summit.hiF !== '—' && `${w.summit.hiF}°F up top`;
+    const facts = [snowy ? `${w.daySnow.in}" of snow expected` : w.daySnow && w.daySnow.in !== '—' && 'dry', temp,
+      v(w.next.in) > 0 && `${w.next.in}" over the next 3 days`].filter(Boolean);
+    if (!snowy && temp && facts[0] === 'dry') [facts[0], facts[1]] = [facts[1], facts[0]];     // dry: the temperature first
+    const list = facts.length > 1 ? `${facts.slice(0, -1).join(', ')} and ${facts.at(-1)}` : facts[0] || '';
+    const sc = job.days?.find((d) => d.date === w.date)?.score;
+    const past = v(w.past.in) >= 1 ? ` ${w.past.in}" fell in the last 3 days.` : '';
+    return `${when} at ${w.name}${list ? `: ${list}` : ''}.${sc ? ` Ski score ${sc.n}, ${sc.word}` : ''} ${snowy ? '❄️' : '🏔️'}${past} Who's heading up? Tag the friend you're skiing with 👇\n`
       + `Plan your day with the mountain weather and ${w.today ? "today's" : "tomorrow's"} ski score, then track your runs, your ski stats and your friends live on the 3D map, all in SkiWithMe. `
       + 'The map, tracking, stats and weather are free; the full week\'s forecast, directions and creating a group come with a SkiWithMe Pass. Link in bio.\n'
       + `#skiing #snowboarding #skiforecast #${tagOf(w.name)} #powderday`;
@@ -999,7 +1009,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
   const { chromium } = createRequire(import.meta.url)('playwright');
   const o = parseArgs(process.argv.slice(2));
   const jobs = plan(o);
-  if (!jobs.length) { console.log('usage: node tools/marketing/social.mjs --weather stowe,killington --flyover jay-peak --guess stowe:jay-peak [--out folder] [--music file | --no-music] [--stills] [--safe]'); process.exit(1); }
+  if (!jobs.length) { console.log('usage: node tools/marketing/social.mjs --weather stowe,killington --flyover jay-peak --guess stowe:jay-peak [--out folder] [--music file | --no-music] [--stills] [--safe] [--tomorrow]'); process.exit(1); }
   const out = path.resolve(o.out), raw = path.join(out, '.frames');
   mkdirSync(out, { recursive: true });
   for (const j of jobs) if (j.kind === 'weather') {

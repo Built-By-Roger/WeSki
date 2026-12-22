@@ -62,6 +62,12 @@ describe('weatherCard', () => {
     expect(pm.today).toBe(false);
     expect(pm.date).toBe('2026-12-20');
     expect(pm.past.in).toBe('0');
+    // --tomorrow: tomorrow in the morning too
+    const early = weatherCard(STOWE, makeWx({ now: '2026-12-19T08:00' }), makeHist('2026-12-19T08:00', 24, 0.5), { day: 1 });
+    expect(early.today).toBe(false);
+    expect(early.date).toBe('2026-12-20');
+    expect(parseArgs(['--weather', 'stowe', '--tomorrow']).tomorrow).toBe(true);
+    expect(parseArgs(['--weather', 'stowe']).tomorrow).toBe(false);
   });
 
   it('ignores history rows older than the 72 h window instead of slicing sparse indices', () => {
@@ -160,6 +166,19 @@ describe('CLI parsing, planning, overlays, captions, and loudnorm', () => {
     expect(all[0]).toMatch(/forecast, directions and creating a group come with a SkiWithMe Pass/);
     expect(all[1]).toMatch(/directions and creating a group come with a SkiWithMe Pass/);
     for (const c of all) expect(c).not.toMatch(/(forecast|directions)[^.;]* (are|is) free/i);
+  });
+
+  it('leads weather captions with the day\'s snow, the summit, the next 3 days and the ski score', () => {
+    const wx = makeWx({ now: '2026-12-19T16:00' });
+    wx.summit.daily.snowfall_sum = [2, 22.86];
+    const card = weatherCard(STOWE, wx, makeHist('2026-12-19T16:00', 24, 0.5));
+    const days = [{ date: '2026-12-20', score: { n: 91, band: 5, word: 'Epic' } }];
+    const text = caption({ kind: 'weather', resort: STOWE, card, days });
+    expect(text).toMatch(/^Tomorrow at Stowe: 9" of snow expected, 30°F up top and \d+(\.\d)?" over the next 3 days\. Ski score 91, Epic ❄️ /);
+    expect(text.indexOf('over the next 3 days')).toBeLessThan(text.indexOf('last 3 days'));
+    wx.summit.daily.snowfall_sum = [2, 0];
+    const dry = caption({ kind: 'weather', resort: STOWE, card: weatherCard(STOWE, wx, makeHist('2026-12-19T16:00', 24, 0.5)), days });
+    expect(dry).toMatch(/^Tomorrow at Stowe: 30°F up top, dry and /);
   });
 
   it('ends captions with the licence credits only', () => {

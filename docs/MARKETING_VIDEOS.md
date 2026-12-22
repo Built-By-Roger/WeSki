@@ -39,6 +39,13 @@ take as they are.
   rest is made.
 - **Captions** are in the brand's voice (SkiWithMe, by Built By Roger LLC), short and friendly, with a question or a
   call to comment where it fits, then the hashtags, then the credits last.
+- **A weather caption leads with the day's snow** (owner, 2026-12-22): the day's snowfall as the app's 7-day view shows
+  it (that day's `snowfall_sum`), then the summit's high, then the next 3 days ("over the next 3 days"), then the ski
+  score with its word, for example "Tomorrow at Whistler Blackcomb: 9" of snow expected, 15°F up top and 21" over the
+  next 3 days. Ski score 91, Epic ❄️". With no snow that day it says "dry" and leads with the temperature. The last 3
+  days come only after the score.
+- **Never say a mountain or a lift is open** on Dec 24 and 25 (and in general) unless the resort's own site says so.
+  The tools never claim it; a caption written by hand must not either.
 - **Every caption sells the whole app** (owner, 2026-12-21), not only the video's subject, so nobody thinks SkiWithMe is
   only a map: one added sentence naming its main uses (live tracking of you and your friends in 3D, ski stats, groups,
   directions, weather), plus the free / pass line. Weather: "Plan your day with the mountain weather and tomorrow's ski
@@ -117,29 +124,58 @@ with run, lift and lodge names); only the 3D picture is left. The region is not 
 cover with their own bar, caption and buttons. Their like and comment buttons on the right can touch the right edge of
 the weather card; keep the post's own caption short so it stays below the card.
 
-## When to post (owner, 2026-12-19)
+## When to post (owner, 2026-12-22)
 
-The same video goes to TikTok and to an Instagram Reel. Two posts a day at most, Eastern time.
+The same video goes to TikTok and to an Instagram Reel, at New York times. More posts every day: two in the day, never
+two of a kind, and the weather in the evening.
 
-| Day | 12:30 pm | 7:30 pm |
-| --- | --- | --- |
-| Mon | Guess the Mountain (its answer on the Instagram story Tue 12:30 pm) | Weather for tomorrow |
-| Tue | Flyover | Weather for tomorrow |
-| Wed | Flyover (a feature video later, once it is made) | Weather for tomorrow |
-| Thu | Guess the Mountain (answer Fri 12:30 pm) | Weather for tomorrow, a big mountain |
-| Fri | Flyover of a big weekend mountain | Weather for tomorrow, a big mountain |
-| Sat, Sun | none | Weather for tomorrow |
+| Day | 12:30 pm | About 5 pm | Evening weather, about tomorrow |
+| --- | --- | --- | --- |
+| Mon | Guess the Mountain | Feature video | 2 |
+| Tue | Flyover | Guess the Mountain | 2 |
+| Wed | Feature video | Flyover | 2 |
+| Thu | Guess the Mountain | Flyover | 3 |
+| Fri | Flyover of a big weekend mountain | Feature video | 3 |
+| Sat | Flyover | Guess the Mountain | 3 |
+| Sun | Feature video | Guess the Mountain | 2 |
 
-- **Weather goes out the evening before**, as "Tomorrow at <mountain>": that is when people decide where to ski. Made
-  each afternoon for the next day (the card says "Tomorrow" after 3 pm at the resort), checked by the owner by 6 pm.
-- **Flyovers and guess posts** have no live data: made in one batch for the week, checked on Sunday, scheduled for
-  the whole week.
-- **Mountains** rotate through the Northeast ones in the app: Killington, Stowe, Sunday River, Sugarbush, Jay Peak,
-  Okemo, Sugarloaf, Loon, Mount Snow, Stratton, Whiteface, Smugglers' Notch. No flyover mountain again within about 3
-  weeks; the top 4 may come round more often in weather posts.
+- **Evening weather:** "Tomorrow at <mountain>", the evening before, when people decide where to ski. 3 mountains on
+  Thursday, Friday and Saturday and every evening from Dec 26 to Jan 2, otherwise 2, about 45 minutes apart from
+  7:30 pm (7:30, 8:15, 9:00). Made in the afternoon with `--tomorrow`, so a western mountain can be made before 3 pm
+  its time; checked by the owner before it goes out.
+- **Every guess gets its answer the next day:** the story reveal (`guess-<id>-story.mp4`) on the Instagram story at
+  12:30 pm the day after.
+- **Flyovers, guesses and feature videos** have no live data: made in one batch for the week and scheduled ahead.
 - **Scheduling is by hand for now** (free): Meta Business Suite for Instagram, TikTok Studio on the web for TikTok
   (about 10 days ahead). Posting to Instagram automatically is a later issue (it needs the video at a public address
   and a token refreshed every 60 days); TikTok's API keeps posts private until TikTok audits the app.
+
+### Picking the weather mountains
+
+`node tools/marketing/pick.mjs [--date YYYY-MM-DD] [--n 2|3] [--all] [--json]` scores the mountains for an evening
+and prints each pick with its score and reasons. `--date` is the posting evening (default today, New York time) and
+`--n` defaults to the calendar above.
+
+- **The weather story**, from the app's own `/api/weather` and `/api/history` for tomorrow, read through `weatherCard`
+  as the video shows it: snow on the way and new snow in the last 3 days, sun after a storm, deep cold, strong wind or
+  rain.
+- **What people know:** `data/marketing/audience.json`, the mountains with a tier (1 best known, 2 well known, 3
+  known). Each entry has a `source`: published skier visits with a link where one can be cited, "hand-made" otherwise
+  (all of them so far).
+- **What commenters asked for:** `data/marketing/requests.json` (`{date, id, note}`), counted for 14 days.
+- **What went out:** `data/marketing/posted.json` (`{date, kind, id, slot}`, for example `"slot": "19:30"`). Add each
+  post when it goes out.
+- **How posts did:** `data/marketing/results.json` (`{date, kind, id, views, …}`) from the owner's numbers: a mountain
+  whose weather posts did better than average gets a small lift.
+- **The rules:**
+  - Only rating-checked mountains (`checked` in `public/data/index.json`).
+  - Not the same mountain within 7 days, unless it has the biggest snow story of the evening.
+  - Never two from one state or province on one evening.
+  - The first is a Northeast favourite, the second the best snow anywhere, the third a random well-known mountain.
+- **Map safety:** the controller clears every mountain a day ahead of its post, and keeps a do-not-use list,
+  `data/marketing/do-not-use.json` (`{id, reason, date}`). The picker never picks a mountain on it.
+- **The pool:** by default only the audience list and the requests, about 90 mountains, two requests to the app each.
+  `--all` scores every rating-checked mountain, which is slow and loads the app's server: use it rarely.
 
 ## Making them
 
@@ -160,6 +196,8 @@ PW_CHROMIUM=/opt/pw-browsers/chromium node tools/marketing/social.mjs \
 - `--music <file>`: the sound (default the owner's track `design/store/music.m4a`, faded out at the end); `--no-music`
   gives a silent track, for adding a trending sound in the TikTok or Instagram app instead.
 - `--stills`: five pictures of each video (PNG, in `<out>/.frames/`) instead of the video, to check a layout in a minute.
+- `--tomorrow`: the weather card shows tomorrow whatever the time at the mountain (otherwise from 3 pm there), so
+  a western mountain can be made in the Eastern afternoon.
 - `--safe`: draws the safe zone on the picture (standing rules above); for checking stills, not for posting.
 - `SHOTS_ORIGIN` (default `http://localhost:5311`) and `SHOTS_LIVE` (where the weather comes from) as in the store tools.
 
