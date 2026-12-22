@@ -29,6 +29,8 @@ from pyproj import Transformer
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import substring
 
+from run_names import dkey as _dkey
+
 CELL = 14.0          # terrain grid spacing, metres
 MARGIN = 450.0       # margin around the resort features, metres
 
@@ -1339,21 +1341,6 @@ def drop_duplicates(trails, ways, elev, on_list=lambda n: None, separate=(), sha
         print(f"duplicate parts cut off ({len(trimmed)}): {', '.join(sorted(trimmed))}")
         print(f"runs drawn on another run, drawn once ({len(merged)}): {'; '.join(sorted(merged))}")
     return kept, new_ways
-
-
-def _dkey(name):
-    """A run's name for spotting duplicates: no accents, no leading article, "St." read as Saint
-    (OpenStreetMap has both "Emile Allais" and "Émile Allais", "Ours" and "Les Ours")."""
-    import unicodedata
-    if any(c.isalpha() and ord(c) > 0x24F for c in name or ""):
-        # a name in another script (Japanese, Chinese, Korean, Cyrillic, Greek): folding it to ASCII would leave
-        # nothing, and every such name would count as the same run (Zao Onsen's runs all took one name, 2026-12-22)
-        s = "".join(c for c in unicodedata.normalize("NFKC", name) if not unicodedata.combining(c)).lower()
-        return re.sub(r"[\W_]+", "", s)
-    s = unicodedata.normalize("NFKD", name or "").encode("ascii", "ignore").decode().lower()
-    s = re.sub(r"^(?:(?:les|le|la|the|der|die|das)\s+|l')", "", s.strip())
-    s = re.sub(r"\bst\b\.?\s*", "saint", s)
-    return re.sub(r"[^a-z0-9]+", "", s)
 
 
 def _densify(pts, step=10.0):
