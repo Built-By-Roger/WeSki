@@ -60,5 +60,16 @@
  },
  "two_way_lifts": [
   "Planai West I"
- ]
+ ],
+ "rename": {
+  "Über die freien Wiesen": "Jagerabfahrt",
+  "Märchenwiesenabfahrt": "Märchenwieseabfahrt",
+  "Weitmoomittelsabfahrt": "Weitmoosmittelabfahrt",
+  "Startstrecke WM-Abfahrt": "WM Startstrecke",
+  "MIttelabfahrt": "Mittelabfahrt"
+ },
+ "way_names": {
+  "32679066": "Burgstallalm Ostabfahrt",
+  "386942983": "WM Herrenstrecke oben"
+ }
 }

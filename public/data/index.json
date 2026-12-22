@@ -19099,10 +19099,10 @@
   "baseLon": 13.69322,
   "top": 1903,
   "base": 745,
-  "trails": 53,
+  "trails": 51,
   "lifts": 26,
   "zones": true,
-  "bytes": 2588324,
+  "bytes": 2605410,
   "checked": true,
   "coarse": true,
   "ext": [
