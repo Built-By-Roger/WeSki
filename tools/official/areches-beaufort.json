@@ -1,18 +1,19 @@
 {
- "source": "resort trail map (skimap.org)",
- "fetched": "2026-12-15",
+ "source": "Arêches-Beaufort trail map (skimap.org), read by hand; read again in full 2026-12-22 on the 2026 map (skimap.org map 48686)",
+ "fetched": "2026-12-22",
  "runs": {
   "Belle étoile": 2,
   "Bonne Combe": 2,
   "Bonnets Rouges": 1,
+  "Boulevard de Liaison": 1,
   "Combe des Chasseurs": 2,
   "Grande Combe": 1,
   "Grangette": 1,
   "L'Alpage": 1,
   "L'écharté": 1,
   "La Forclaz": 2,
-  "La Platte": 2,
   "La noire": 3,
+  "La Platte": 2,
   "Lac rouge": 3,
   "Le Grand Rognoux": 3,
   "Les Pauses": 0,
@@ -30,5 +31,6 @@
   "Super Noire": 3,
   "Tétras": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "runs_note": "Hand check 2026-12-22 (PR #641): every stored rating agrees with the 2026 map. Boulevard de Liaison is printed on it as a blue run and is added. The map also prints Marmottons (blue), Sapinière (green) and Espace Fripons (green), which have no OpenStreetMap line under those names; OpenStreetMap's blue Marmottes stays a linking piece."
 }

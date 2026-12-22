@@ -17,6 +17,7 @@
   "Heaven 3000": 2,
   "La Rocca": 1,
   "Muro Heaven 3000": 3,
+  "Muro Stella Alpina": 3,
   "Ortles": 1,
   "Praimont 1": 2,
   "Praimont 2": 2,
@@ -30,7 +31,20 @@
   "Stelvio 2": 3,
   "Stelvio 3": 3,
   "Stelvio 4": 2,
-  "Variante Praimont 1": 1
+  "Variante Praimont 1": 1,
+  "Variante Praimont 3": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "changes": [
+  {
+   "run": "Canalino Fontanalonga",
+   "from": 2,
+   "to": 3,
+   "way": "32488628",
+   "source": "Shared stretch: OpenStreetMap now draws Sant'Ambrogio 2 (black on the resort's list and on the 2025 trail map, skimap.org 46898, letter J) along the whole of Canalino Fontanalonga (red, letter S). The line is drawn once and carries the harder rating.",
+   "date": "2026-12-22",
+   "method": "list"
+  }
+ ],
+ "runs_note": "Hand check 2026-12-22 (PR #641): the 2025 trail map (skimap.org map 46898, runs lettered A1 to W) agrees with every rating on the resort's list. It also prints Variante Praimont 3 (red) and Muro Stella Alpina (black), added here, and Variante Praimont 2 and Panoramica (blue), which have no OpenStreetMap line under those names."
 }
