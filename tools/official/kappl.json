@@ -16,7 +16,7 @@
   "303923919": 4,
   "303923917": 4
  },
- "way_ratings_note": "2026-12-22, Kappl-See piste map 2020 (skimap.org 35491): The map draws ski routes in Kappl as dashed diamonds numbered up to 19 and has no 20 there (20 in See is another, red piste): no resort source shows this run (the list of 2026-12-22 has no 20 in Kappl either); its own name says ski route, so the harder is kept. 16 is the outer loop 146220016, 17 is 303923918 at the summit, 18 is 303923919 beside the Alblittkopfbahn, 19 is the crossing 303923917 (black): all dashed with diamonds. 15 is Kappl's lower ski route, already rated so.",
+ "way_ratings_note": "2026-12-22, Kappl-See piste map 2020 (skimap.org 35491): The map draws ski routes in Kappl as dashed diamonds numbered up to 19 and has no 20 there (20 in See is another, red piste): no resort source shows this run (the list of 2026-12-22 has no 20 in Kappl either); its own name says ski route, so the harder is kept. 16 is the outer loop 146220016, 17 is 303923918 at the summit, 18 is 303923919 beside the Alblittkopfbahn, 19 is the crossing 303923917 (black): all dashed with diamonds. 15 is Kappl's lower ski route, already rated so. The resort's own list of 2026-12-22 still has all four as ski routes: 16 Blanka, 17 Alblittkopf, 18 Gonda, 19 Hartlas Extrem; their places come from the 2020 map.",
  "changes": [
   {
    "run": "Skiroute 20",
