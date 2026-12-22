@@ -1,6 +1,6 @@
 {
- "source": "Stevens Pass 2024 trail map (skimap.org 30425)",
- "fetched": "2026-12-14",
+ "source": "Stevens Pass 2024-25 trail map (skimap.org map 30425, the newest winter map listed; read again in full 2026-12-22)",
+ "fetched": "2026-12-22",
  "runs": {
   "Aquarius": 1,
   "Aquarius Face": 2,
@@ -26,6 +26,7 @@
   "Lower Aquarius": 1,
   "Lower Diamond": 2,
   "Lower Gemini": 1,
+  "Lower Terminal": 2,
   "Lower Voltage": 2,
   "Marmot Meadows": 1,
   "Nancy Chute": 3,
@@ -75,5 +76,22 @@
  "left_untraced": [
   "Little Tree",
   "Lower Diamond"
+ ],
+ "changes": [
+  {
+   "run": "Lower Terminal",
+   "from": 3,
+   "to": 2,
+   "way": 992722424,
+   "source": "Stevens Pass 2024-25 trail map (skimap.org map 30425, files.skimap.org/5wuqu4wvckikzvqdqb8r6j5m3cc1.pdf, page 2, front side): one black diamond (Most Difficult) on Lower Terminal beside the Winnie Chutes",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 2,
+    "by": "independent general-purpose agent given only the crop and the legend",
+    "date": "2026-12-22"
+   }
+  }
  ]
 }
