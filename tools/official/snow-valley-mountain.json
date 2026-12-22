@@ -1,6 +1,6 @@
 {
- "source": "Snow Valley 2026 trail map (skimap.org map 38368, the resort's own map), read by hand, 2026-11-23",
- "fetched": "2026-11-23",
+ "source": "Snow Valley 2026 winter trail map (the resort's own copy on bigbearmountainresort.com's trail-maps page, /-/media/big-bear-mountain-resort-media/brand-assets/maps/winter-trail-maps/2026-snow-valley-winter-trail-map-1965x1400.jpg; first read from the skimap.org copy, map 38368), read by hand",
+ "fetched": "2026-12-22",
  "runs": {
   "Big Bowl": 2,
   "Bobcat Alley": 1,
@@ -54,5 +54,8 @@
   "Chair 7": "on the 2026 trail map beside Chairs 2 and 6 at the base; OpenStreetMap has no lift by this name (its unnamed \"Lift\" may be it)",
   "Chair 14": "on the 2026 trail map at the base; not in OpenStreetMap",
   "Chair 4 and Chair 10": "OpenStreetMap lifts not numbered on the 2026 trail map; kept (lifts are never hidden without a source saying they are gone)"
- }
+ },
+ "notes": [
+  "2026-12-22: re-read from the resort's own copy: all 30 symbols agree (0 different). snow-valley.com now redirects to Big Bear Mountain Resort, which runs it."
+ ]
 }
