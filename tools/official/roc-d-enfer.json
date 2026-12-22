@@ -53,6 +53,22 @@
  "lifts_source": "the same Portes du Soleil status page (15 lifts; Les Follys is two drag lifts, 'TK Follys I et II' on the resort's own opening-times page rocdenfer.com)",
  "notes": [
   "2026-12-22: the resort's own site (rocdenfer.com) lists lifts and opening times but no piste colours; the Portes du Soleil area's status page gives all 32 pistes with colour. Graydon (bleue, rouge, bis), Les Lanches (verte, bleue, rouge), Les Têtes (bleue, rouge) and Les Favières (verte, bleue) are split by colour there, and OSM's pieces of those names carry mixed ratings, so they are left off: matching them by name would give every piece one colour. OSM's Aigle and L'Aigle pieces are both read as the black L'aigle (the harder). Not in OSM by name: La Terche, Esserailloux and Grand-Souvroz (all red). OSM's Chemin de la Chèvrerie à Foron is not on the list.",
-  "At the next rebuild L'Aigle (red in OSM) becomes black and Le Lac (blue in OSM) red, as both resort sources show; Les Sapins (24, blue in OSM) becomes green, also on both sources."
- ]
+  "At the next rebuild L'Aigle (red in OSM) becomes black and Le Lac (blue in OSM) red, as both resort sources show; Les Sapins (24, blue in OSM) becomes green, also on both sources.",
+  "Map rebuilt 2026-12-22. OpenStreetMap redrew the top: La Chanterelle now starts at the Lac lift's upper end, 179 m from the old line at most."
+ ],
+ "changes": [
+  {
+   "run": "Les Sapins",
+   "way": "331376898 331495771",
+   "from": 1,
+   "to": 0,
+   "source": "the Portes du Soleil status page for Roc d'Enfer lists Les Sapins as 'Piste verte', and the numbered key of the 2026-27 sector map has 24 Les Sapins green",
+   "date": "2026-12-22",
+   "method": "typed list and map key, unique name (Les Sapins Bis is a separate blue run); OpenStreetMap has it blue"
+  }
+ ],
+ "way_ratings": {
+  "904857554": 1
+ },
+ "way_ratings_note": "Les Lanches (904857554): OpenStreetMap joined the old top of La Chanterelle (blue) to it on 2026-12-22, and the resort lists Les Lanches in green, blue and red parts. The piece keeps blue, the harder."
 }
