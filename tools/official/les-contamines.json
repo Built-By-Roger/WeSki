@@ -1,6 +1,6 @@
 {
- "source": "Les Contamines-Montjoie piste map 2025-26 (skipass.lescontamines.net), line colours read by hand",
- "fetched": "2026-11-18",
+ "source": "Les Contamines-Montjoie piste map 2026-27 (lescontamines.com, 26_contamines_plan-pistes-1-1.pdf, 'Plan des pistes 2026 / 2027'), line colours read by hand, and the resort's live piste list (lescontamines.net/ouverture.html, 50 pistes by sector with colour), both read 2026-12-22; first read from the 2025-26 map",
+ "fetched": "2026-12-22",
  "scheme": "colour",
  "runs": {
   "Aiguille": 2,
@@ -19,6 +19,7 @@
   "Combe": 1,
   "Croche": 3,
   "Croix": 1,
+  "Dahu": 0,
   "Foyères": 0,
   "Frédzé": 2,
   "Gentianes": 2,
@@ -51,7 +52,7 @@
  },
  "blue_black": [],
  "not_runs": {
-  "Écureuils": "A children's play area (OpenStreetMap: 'Les Écureuils', piste type playground), not a run between lifts."
+  "Écureuils": "The Écureuils family slope in the Ecureuils-Park (green, a short themed piste for children, reached from the Montjoie blue; the 2026-27 map and the live list). OpenStreetMap draws it as a playground area, and the map shows it as that area rather than as a run line"
  },
  "lifts": [
   "Aiguille",
@@ -84,5 +85,33 @@
  "lifts_explained": {
   "le Plan": "the map's Plans drag lift on the Hauteluce side (top 2000 m on our map, 2003 m in the resort's timetable)",
   "Nivorin": "small village drag lift (Secteur Village, top 1224 m) near the Nivorin bus stop. Not in OpenStreetMap; opens no terrain of its own"
- }
+ },
+ "same_as": {
+  "Chon Lay": "Retour Lay",
+  "Chon Gorge": "Retour Gorge",
+  "Coins Bas": "Coins",
+  "Coins Haut": "Coins",
+  "Col Signal": "Route Col-Signal",
+  "Le Col": "Col"
+ },
+ "same_as_note": "The live piste list's names for runs the printed map names differently (the map still prints retour lay, retour gorge, coins, col-signal and route col-ruelle). Le Col is the Hauteluce-side Col (blue), see way_ratings",
+ "way_ratings": {
+  "770896931": 1
+ },
+ "way_ratings_note": "Two runs are called Col: the red Col on the Roselette side, from the Col du Joly ridge east past Pierres Blanches (ways 228841845, 770919166, 770919167, kept red), and the blue Le Col on the Hauteluce side, branching off Croix at 1901 m down to the Choton and Ruelle drag lifts (way 770896931). The 2026-27 map draws the Hauteluce one blue and the live list gives LE COL, sector Hauteluce, as blue",
+ "changes": [
+  {
+   "run": "Col (Hauteluce side, way 770896931)",
+   "from": 2,
+   "to": 1,
+   "source": "2026-27 piste map and the live piste list (LE COL, Hauteluce, blue)",
+   "date": "2026-12-22",
+   "method": "read by hand from the map at 200 dpi; the two Col runs told apart by where they lie"
+  }
+ ],
+ "left_untraced": [
+  "La Ruelle",
+  "Ludopark"
+ ],
+ "left_untraced_note": "On the live piste list but not drawn as runs: La Ruelle (green, Hauteluce; on the 2026-27 map the short green line at the top of the Ruelle drag lift by the Beaufortine beginner area) and Ludopark (blue, Tierces; the map's Ludo-Park fun slope, shown on our map as the Ludo Park area). Owner item: draw La Ruelle if wanted"
 }
