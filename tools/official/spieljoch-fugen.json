@@ -1,6 +1,6 @@
 {
- "source": "Hochzillertal-Hochfügen-Spieljoch interactive map data (zillertal.intermaps.com/hochzillertal_spieljoch/data), Spieljoch part: piste number and difficulty",
- "fetched": "2026-12-15",
+ "source": "the resorts' own leaflet 'Pisten- & Skibusplan Winter 2024/25' (PDF, sitour, copy on skimap.org 30894) and the same map as published in 2026 (skimap.org 44169): number and line colour of every run at the Spieljoch",
+ "fetched": "2026-12-22",
  "runs": {},
  "scheme": "colour",
  "numbers": {
@@ -12,5 +12,9 @@
   "4": 2,
   "4a": 2,
   "5": 2
- }
+ },
+ "notes": [
+  "2026-12-22 hand check. This replaces a list from Intermaps, which is no longer used. All eight run numbers have one colour each on the leaflet and all eight agree with our map; no run changes. Read once, by the hand-check session, because nothing changes.",
+  "The unnamed blue pieces from the top of the Panoramabahn Geols towards the Mösllift (1261921235, 1261921236, 1387348457) are drawn blue on the leaflet too. The other short unnamed links keep OpenStreetMap's rating."
+ ]
 }
