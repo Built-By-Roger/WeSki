@@ -17619,10 +17619,10 @@
   "baseLon": 138.44359,
   "top": 1644,
   "base": 562,
-  "trails": 39,
-  "lifts": 17,
+  "trails": 41,
+  "lifts": 15,
   "zones": false,
-  "bytes": 1145102,
+  "bytes": 1147538,
   "checked": true,
   "ext": [
    5390,
