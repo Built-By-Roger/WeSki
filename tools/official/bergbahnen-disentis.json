@@ -53,5 +53,6 @@
  "notes": [
   "Andermatt and Sedrun are on their own map (skiarena-andermatt-sedrun)",
   "Cungieri: the ski route from Cuolm da Vi to Salins (134, yellow) is on the 2023/24 map and on none of the three since; the path from Cungieri to Salins is a walking trail on all of them"
- ]
+ ],
+ "cungieri_note": "Cungieri (ways 856748814, 1174822488, 1154047249, 1157697594, 1154047257): on the resort's 2026/27 map no piste or ski route runs from Cuolm da Vi by Cungieri to Salins, only winter walking path 53 and a snowshoe trail (2026-12-22, position checked on a true plan). Not hidden yet: without it blue 53 Salins cannot be reached, because the Valtgeva and Strem lifts that serve it are not on our map. Hide it when those lifts are added"
 }

@@ -467,4 +467,6 @@ list; "size" is the fallback.
 | 119 | Folgaria, Area sciistica Folgaria (`folgaria-sciistica-folgaria`) | size | 39 | 32 | yes |
 | 120 | La Rosière (`la-rosiere`) | size | 48 | 29 | yes |
 
-Being checked now on `claude/hand-check-aerial`, claimed 2026-12-22, ratings files only (Intermaps replaced by the resorts' own maps and lists, maps not rebuilt yet), in this order: Weinebene (`weinebene`), Bad Kleinkirchheim (`bad-kleinkirchheim`), Turracher Höhe (`turracher-hohe`), Katschberg-Aineck (`katschberg-aineck`), Embergeralm (`embergeralm`).
+Done on `claude/hand-check-aerial`, 2026-12-22 (ratings files only, maps not rebuilt yet): Intermaps replaced by the
+resort's own map or list for `weinebene`, `bad-kleinkirchheim`, `turracher-hohe` and `katschberg-aineck`.
+`embergeralm` has no permitted source: the resort shows its pistes only through Intermaps, so its ratings stay as live.
