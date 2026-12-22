@@ -37,6 +37,13 @@ class NotSettled(unittest.TestCase):
         self.assertEqual([c["osm"] for c in changes], [1])
 
 
+class OnTheResortsList(unittest.TestCase):
+    def test_a_run_the_list_names_is_no_longer_called_a_connecting_piece(self):
+        R = live(run("Pumpkin Terrain Park", 0, 1, unl=1), run("B", 1, 2, unl=1), run(None, 1, 3, unl=1))
+        cl.correct(R, dict(levels(**{"Pumpkin Terrain Park": 1}), way_ratings={"3": 1}), {})
+        self.assertEqual([t.get("unl") for t in R["trails"]], [None, 1, 1])
+
+
 class SwitchToColours(unittest.TestCase):
     def test_runs_take_the_resorts_colour_when_it_is_not_easier(self):
         R = live(run("A", 0, 1), run("B", 1, 2), run("C", 2, 3))

@@ -66,6 +66,8 @@ def correct(R, off, cfg):
             c = o.LEVEL_COLOUR[d] if hit and colour_list else SYMBOL_COLOUR[d]
             if hit and colour_list and d == 0:
                 c = hit[0]                      # green circle: green or blue piste, as the resort says
+        if hit and T.get("name") and find(T["name"]):
+            T.pop("unl", None)                  # the resort's list names it: no "connecting piece"
         if hit:
             v = hit[0]
             level = o.COLOUR_LEVEL[v] if colour_list else v
