@@ -1,6 +1,6 @@
 {
- "source": "infosnow.ch (the resort's piste report: infosnow.ch/~apgmontagne/?id=117&tab=map-wi): piste number, name and colour icon (13 blue, 14 red, 15 black, 16 itinerary = ski route; half blue/red icons taken as red)",
- "fetched": "2026-12-15",
+ "source": "infosnow.ch (the resort's piste report: infosnow.ch/~apgmontagne/?id=117&tab=map-wi): piste number, name and colour icon (13 blue, 14 red, 15 black, 16 itinerary = ski route; half blue/red icons taken as red); read again 2026-12-22, all 17 the same",
+ "fetched": "2026-12-22",
  "runs": {
   "Aahang": 3,
   "Balmeregg": 2,
@@ -20,5 +20,6 @@
   "Täli": 2,
   "Vogelbüel": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "runs_note": "Hand check 2026-12-22: all 17 pistes and their colour icons read again from the resort's piste report, no difference. Number 3, Melchsee-Frutt - Stöckalp (icon 11), is the sledge run, not a piste."
 }
