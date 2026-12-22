@@ -1,6 +1,6 @@
 # Espace Cambre d'Aze (espace-cambre-d-aze)
 
-Built 2026-12-22 by tools/pipeline.py. Terrain: rebuilt from the existing map (no download).
+Built 2026-12-22 by tools/pipeline.py. Terrain: reused from the work folder.
 
 **45 runs (25 named, 25.4 km), 15 lifts. 4 things to look at.**
 

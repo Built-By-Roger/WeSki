@@ -52,7 +52,7 @@
  ],
  "lifts_source": "the same Portes du Soleil status page (15 lifts; Les Follys is two drag lifts, 'TK Follys I et II' on the resort's own opening-times page rocdenfer.com)",
  "notes": [
-  "2026-12-22: the resort's own site (rocdenfer.com) lists lifts and opening times but no piste colours; the Portes du Soleil area's status page gives all 32 pistes with colour. Graydon (bleue, rouge, bis), Les Lanches (verte, bleue, rouge), Les Têtes (bleue, rouge) and Les Favières (verte, bleue) are split by colour there, and OSM's pieces of those names carry mixed ratings, so they are left off: matching them by name would give every piece one colour. OSM's Aigle and L'Aigle pieces are both read as the black L'aigle (the harder). Not in OSM by name: La Terche, Esserailloux and Grand-Souvroz (all red). OSM's Chemin de la Chèvrerie à Foron is not on the list.",
+  "2026-12-22: the resort's own site (rocdenfer.com) lists lifts and opening times but no piste colours; the Portes du Soleil area's status page gives all 32 pistes with colour. Graydon (bleue, rouge, bis), Les Lanches (verte, bleue, rouge), Les Têtes (bleue, rouge) and Les Favières (verte, bleue) are split by colour there, and OSM's pieces of those names carry mixed ratings, so they are rated by way: matching them by name would give every piece one colour. OSM's Aigle and L'Aigle pieces are both read as the black L'aigle (the harder). Not in OSM by name: La Terche and Esserailloux (both red). OSM's Chemin de la Chèvrerie à Foron is the lower part of Le Grand Souvroz.",
   "At the next rebuild L'Aigle (red in OSM) becomes black and Le Lac (blue in OSM) red, as both resort sources show; Les Sapins (24, blue in OSM) becomes green, also on both sources.",
   "Map rebuilt 2026-12-22. OpenStreetMap redrew the top: La Chanterelle now starts at the Lac lift's upper end, 179 m from the old line at most."
  ],
@@ -68,7 +68,26 @@
   }
  ],
  "way_ratings": {
-  "904857554": 1
+  "904857554": 1,
+  "330357130": 0,
+  "383430799": 1,
+  "1081722242": 1,
+  "386909524": 1,
+  "904857551": 1,
+  "1081727820": 1,
+  "1081727821": 1,
+  "387079469": 2,
+  "904857552": 2,
+  "318287425": 2,
+  "386909525": 2,
+  "904735507": 2,
+  "527379018": 2,
+  "386909529": 2,
+  "288898197": 2,
+  "386909533": 2,
+  "386909534": 2,
+  "386909523": 2,
+  "386909526": 2
  },
- "way_ratings_note": "Les Lanches (904857554): OpenStreetMap joined the old top of La Chanterelle (blue) to it on 2026-12-22, and the resort lists Les Lanches in green, blue and red parts. The piece keeps blue, the harder."
+ "way_ratings_note": "Les Lanches (904857554): OpenStreetMap joined the old top of La Chanterelle (blue) to it on 2026-12-22, and the resort lists Les Lanches in green, blue and red parts. The piece keeps blue, the harder. 2026-12-22: rated piece by piece, because the resort lists the name in more than one colour or under another name; placed on the resort's own map, and every piece keeps the colour it had. Graydon is 11 (blue, north of the lift) and 12 (red, south of it); Les Favières 18 (green) and 19 (blue); Les Têtes 2 (red) and 3 (blue); Les Lanches 7 (blue) and 8 (red, beside the lift). OpenStreetMap's Chemin de la Chèvrerie à Foron and the unnamed pieces above it are 20 Le Grand Souvroz, red, the long run from the Col de Graydon to La Chèvrerie."
 }

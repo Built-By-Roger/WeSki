@@ -8,7 +8,6 @@ Built 2026-12-22 by tools/pipeline.py. Terrain: reused from the work folder.
   La Grande Terche: no photo-cut score (no photo, or --cut missing): the move has no visible-cut evidence; La Chanterelle: no photo-cut score (no photo, or --cut missing): the move has no visible-cut evidence; moved 179 m at most, more than 70 m (it may be the next run); joins changed: lift:Lac, run:La Chanterelle; Les Lanches: no photo-cut score (no photo, or --cut missing): the move has no visible-cut evidence; moved 179 m at most, more than 70 m (it may be the next run); Le Lac: no photo-cut score (no photo, or --cut missing): the move has no visible-cut evidence; joins changed: run:La Chanterelle (no photo-cut scores: run align_trails.py <id> <src> --review)
 - **LOOK**: 1 shown runs rated by guess  
   (no name)
-- info: 1 lifts flagged for review were already on the previous build (checked then)
 - info: audit: no rating: 1, run missing: 1
 - info: change from the previous build: runs 79 -> 78, km 29.9 -> 30.5
 - info: the resort's outline relation/5757156 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)
