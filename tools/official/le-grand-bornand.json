@@ -1,14 +1,18 @@
 {
- "source": "resort's own piste list (Lumiplan interactive map, public.lumiplay.link map le-grand-bornand), 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "resort's own piste list (Lumiplan interactive map, public.lumiplay.link map le-grand-bornand), 2026-12-15; checked again 2026-12-22 against the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station grandbornand, 49 pistes with colour): every colour the same",
+ "fetched": "2026-12-22",
  "runs": {
   "Col de Chatillon": 1,
   "Couloir de la Sonnerie": 3,
-  "Espace débutant Rosay": 0,
   "Espace débutant des Outalays": 0,
+  "Espace débutant Rosay": 0,
+  "Espace débutants Le Castor": 0,
   "Glisse en coeur": 1,
   "Gypaète": 2,
+  "l'Abondance": 1,
+  "l'abondance": 1,
   "L'Aiglon": 1,
+  "l'Aiglon": 1,
   "L'Almet": 1,
   "L'Azalée": 0,
   "La Combe de la Tolar": 2,
@@ -17,6 +21,7 @@
   "La Freeride": 3,
   "La Noire des Pylônes": 3,
   "La Noire du Lachat": 3,
+  "La Pitchoune": 1,
   "La Sapinière": 0,
   "La Serpentine": 0,
   "Le Bois Joli": 2,
@@ -25,13 +30,16 @@
   "Le Lac": 0,
   "Le Perce-Neige": 1,
   "Les Airelles": 1,
+  "Les ancelles": 1,
   "Les Annes": 1,
   "Les Chanterelles": 1,
+  "Les chardons blancs": 2,
   "Les Dames": 3,
   "Les Envers": 2,
   "Les Fougères": 0,
   "Les Gentianes": 2,
   "Les Lanches": 2,
+  "Les Languières": 2,
   "Les Mousserons": 0,
   "Les Myosotis": 0,
   "Les Myrtilles": 0,
@@ -40,15 +48,11 @@
   "Les Rhodos": 1,
   "Les Tarines": 1,
   "Les Tétras": 2,
-  "Les ancelles": 1,
-  "Les chardons blancs": 2,
   "Les violettes": 1,
   "Piste 2000": 2,
   "Piste de l'Églantine": 0,
-  "Stade Tessa Worley": 2,
-  "l'Abondance": 1,
-  "l'Aiglon": 1,
-  "l'abondance": 1
+  "Stade de Prarian": 2,
+  "Stade Tessa Worley": 2
  },
  "scheme": "colour",
  "lifts": [
@@ -73,9 +77,12 @@
   "PRARIAN 2",
   "RAICHES",
   "ROSAY",
-  "STADE",
   "TAVERNE",
   "TERRES ROUGES",
   "TOLAR"
- ]
+ ],
+ "left_untraced": [
+  "Espace débutants Le Castor"
+ ],
+ "left_untraced_note": "New on the 2026-12-22 bulletin and not in OpenStreetMap: Espace débutants Le Castor (beginner area at the Castor rope tow, Chinaillon). The bulletin gives only sector and colour, not a line, so it is not drawn yet (owner item). La Pitchoune, Les Languières and Stade de Prarian, also new on the bulletin, were added to OpenStreetMap this week and are on the map. The bulletin's 'Espace Débutants' in the Rosay - Lachat sector is taken to be the map's Espace débutant Rosay. Les Mousserons is not on the bulletin by that name and stays shown (one source)"
 }
