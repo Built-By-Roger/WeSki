@@ -4,30 +4,30 @@
  "trail_map": {
   "season": "2026-27",
   "year": null,
-  "source": "Tamarack Resort 2026-27 trail map (skimap.org 49309)",
-  "url": null,
+  "source": "Tamarack 2026-27 winter trail map PDF (the resort's own, linked from tamarackidaho.com/the-mountain/maps), read by hand 2026-12-22; the resort's trail status list (snow report)",
+  "url": "https://cdn.brandfolder.io/VX7FCGVA/at/9tr4kxbq5vz38xm7twfqmqx/TR_26-27_Winter_Trail_Map_Final.pdf",
   "skimap_area": "488",
   "skimap_map": "49309",
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Tamarack Resort 2026-27 trail map (skimap.org 49309)",
-  "fetched": "2026-12-14"
+  "source": "Tamarack Resort's own sources, two independent: (1) its live lift and trail status list on https://tamarackidaho.com/the-mountain/snow-report (trail list updated 2026/12/22, Beginner/Intermediate/Advanced read as green/blue/black, fetched 2026-12-22); (2) its 2026-27 winter trail map PDF, linked fro",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-14"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "naip"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "Full hand check 2026-12-22 (#617): 0 ratings different; Mid Mountain Way 1->2 and Groomer Trail 0->1 (as Wildwood Way Blue) from the resort's status list; En Fuego and Next Up named from OpenStreetMap's South Of The Border, Lower Bliss from Half Pipe; Calle Ocho and Grand Finale drawn approximately; Wildwood Bowl and Summer's Ridge hidden (outside the boundary, 2 resort sources) with five other backcountry runs; an unnamed out-of-bounds ridge line left out; aerial photos (NAIP): 87 runs measured, none moved"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

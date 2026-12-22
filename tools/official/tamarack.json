@@ -1,6 +1,6 @@
 {
- "source": "Tamarack Resort 2026-27 trail map (skimap.org 49309)",
- "fetched": "2026-12-14",
+ "source": "Tamarack Resort's own sources, two independent: (1) its live lift and trail status list on https://tamarackidaho.com/the-mountain/snow-report (trail list updated 2026/12/22, Beginner/Intermediate/Advanced read as green/blue/black, fetched 2026-12-22); (2) its 2026-27 winter trail map PDF, linked from https://tamarackidaho.com/the-mountain/maps (https://cdn.brandfolder.io/VX7FCGVA/at/9tr4kxbq5vz38xm7twfqmqx/TR_26-27_Winter_Trail_Map_Final.pdf, created 2026-09-21; symbols read by eye from 300 dpi tiles, 2026-12-22). Earlier reading: the same 2026-27 map via skimap.org 49309 (2026-12-14). The map's legend has three levels only (green circle, blue square, black diamond); no double black.",
+ "fetched": "2026-12-22",
  "runs": {
   "Adrenaline": 2,
   "After You": 2,
@@ -15,21 +15,24 @@
   "Get Back": 2,
   "Grand Finale": 1,
   "Hibernator Glade": 2,
-  "Hilary's Step": 1,
+  "Hillary Step": 1,
   "Hip Hop": 2,
   "Homestead": 0,
   "Hoo Ya!": 2,
   "Hootenanny": 0,
   "Hot Sauce": 2,
   "La Bamba": 2,
+  "La Bamba Cliffs": 2,
   "Ladle": 1,
   "Liftline": 1,
   "Lower Bliss": 1,
   "Lower Encore": 1,
+  "Lower Enigma": 1,
   "Lower Serenity": 1,
   "Lower Showtime": 1,
   "Lumberjack Way": 0,
   "Me First": 2,
+  "Mid-Mountain Way": 2,
   "Mystery Glades": 2,
   "Next Up": 2,
   "Oo-La-La": 2,
@@ -53,19 +56,22 @@
   "Tula Tracks": 0,
   "Upper Bliss": 1,
   "Upper Encore": 1,
+  "Upper Enigma": 1,
   "Upper Serenity": 1,
   "Upper Showtime": 1,
   "Vista": 2,
   "Wahoo!": 2,
   "Waltz": 0,
-  "Wildwood Way": 0
+  "Wildwood Way": 0,
+  "Wildwood Way Blue": 1
  },
  "blue_black": [],
  "not_runs": {
-  "Canoe Ridge": "catwalk, red cat track",
-  "Disco Park": "terrain park",
+  "Canoe Ridge": "catwalk along the summit ridge, drawn as a red cat track on the 2026-27 map; the status list calls it Beginner, but that is one source and would make the map's blue easier, so it is not rated from the list",
+  "Disco Park": "terrain park (Discovery Terrain Park on the status list's Terrain Parks tab)",
   "Easy Way Down": "catwalk, legend route not a run",
-  "Mid Mountain Way": "catwalk, red cat track"
+  "Lumberjack Land": "kids' adventure area (purple Lumberjack Land icon on the map), Beginner on the status list; no run line",
+  "Mutton Buster": "learning area at the Mutton Buster Carpet, Beginner on the status list; no run line"
  },
  "lifts": [
   "Buttercup Chair (quad)",
@@ -76,10 +82,104 @@
   "Tamarack Express (high-speed quad)",
   "Wildwood Express (high-speed quad)"
  ],
- "left_untraced": [
-  "Calle Ocho",
-  "En Fuego",
-  "Grand Finale",
-  "Next Up"
- ]
+ "left_untraced": [],
+ "map_names": {
+  "Hilary's Step": "Hillary Step",
+  "Groomer Trail": "Wildwood Way Blue"
+ },
+ "same_as": {
+  "Upper Enigma": "Enigma",
+  "Lower Enigma": "Enigma",
+  "Wildwood Way Green": "Wildwood Way"
+ },
+ "runs_note": "Every rated name on the status list (2026-12-22) agrees with the 2026-27 trail map. The status list splits Wildwood Way into 'Wildwood Way Green' (Beginner) and 'Wildwood Way Blue' (Intermediate); the trail map labels Wildwood Way only on the green line, so the map's Wildwood Way stays green; the trail map draws no separate line under that name. OpenStreetMap's 'Groomer Trail' (way 1472841908, rated green there) leaves the top of Wildwood Way and joins Panorama; it is neither on the trail map nor on the list, and is the only candidate, so it is rated as Wildwood Way Blue through map_names: that makes it blue, the harder reading, and keeps the connection to Panorama. 'Waltz (Easy Way Down)' on the list is Waltz. 'Hotsauce' (list and map spelling) matches 'Hot Sauce'. Mid-Mountain Way is drawn as a cat track on the trail map but rated Advanced on the status list: the resort's rating is applied (harder).",
+ "lifts_source": "https://tamarackidaho.com/the-mountain/snow-report 'Chair Lifts Status' (7 lifts, 2026-12-22); kinds from the 2026-27 trail map legend and icons",
+ "notes_trace": {
+  "Calle Ocho": "black; short loop on the south (map-left) side of Lower Bliss: leaves Lower Bliss just below the Rumba / Lower Bliss junction (where the black line from En Fuego comes in) and rejoins Lower Bliss at its blue square about a third of the way down, between Lower Bliss and the boundary",
+  "En Fuego": "black; from the summit ridge's south end (backcountry exit gate by Summer's Ridge) down the south edge inside the boundary, to the top of Lower Bliss / Calle Ocho. OpenStreetMap's unlisted 'South Of The Border' (ways 1356799058, 1356799059, black) lies there and is likely En Fuego under another name: check on the aerial photos before a map_names entry",
+  "Next Up": "black; short diagonal between the After You branch and En Fuego, from below the After You split down to En Fuego about halfway down it, above Mid-Mountain Way",
+  "Grand Finale": "blue; from where Showtime Return meets Lower Showtime, down the south (map-left) side of the Tamarack Express line, between Blaze and Lower Showtime, to the base area above the Homestead park"
+ },
+ "hide": {
+  "Big Tree": {
+   "reason": "backcountry line east of The Grove, outside the ski area boundary (grey un-patrolled zone); not drawn or named on the resort's 2026-27 trail map and not on its trail status list",
+   "sources": [
+    "https://cdn.brandfolder.io/VX7FCGVA/at/9tr4kxbq5vz38xm7twfqmqx/TR_26-27_Winter_Trail_Map_Final.pdf (2026-12-22)",
+    "https://tamarackidaho.com/the-mountain/snow-report (2026-12-22): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Bananna Bowl": {
+   "reason": "backcountry bowl north-east of the boundary; not on the trail status list, and not visible on the 2026-27 trail map (a 'BANANA BOWL' label exists in the PDF's text layer but lies under the legend panel, outside the boundary)",
+   "sources": [
+    "https://cdn.brandfolder.io/VX7FCGVA/at/9tr4kxbq5vz38xm7twfqmqx/TR_26-27_Winter_Trail_Map_Final.pdf (2026-12-22)",
+    "https://tamarackidaho.com/the-mountain/snow-report (2026-12-22): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Half Moon Bowl": {
+   "reason": "backcountry bowl north-east of the boundary beyond Wildwood Bowl; not on the trail status list, and not visible on the 2026-27 trail map (its label lies under the legend panel, outside the boundary)",
+   "sources": [
+    "https://cdn.brandfolder.io/VX7FCGVA/at/9tr4kxbq5vz38xm7twfqmqx/TR_26-27_Winter_Trail_Map_Final.pdf (2026-12-22)",
+    "https://tamarackidaho.com/the-mountain/snow-report (2026-12-22): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Upper Exit": {
+   "reason": "backcountry exit from Big Tree back toward the Wildwood Express base, outside the boundary; not drawn or named on the 2026-27 trail map and not on the status list",
+   "sources": [
+    "https://cdn.brandfolder.io/VX7FCGVA/at/9tr4kxbq5vz38xm7twfqmqx/TR_26-27_Winter_Trail_Map_Final.pdf (2026-12-22)",
+    "https://tamarackidaho.com/the-mountain/snow-report (2026-12-22): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Wildwood Return": {
+   "reason": "backcountry exit route outside the boundary east of the Wildwood Express base (OpenStreetMap grooming 'backcountry'); not drawn or named on the 2026-27 trail map and not on the status list",
+   "sources": [
+    "https://cdn.brandfolder.io/VX7FCGVA/at/9tr4kxbq5vz38xm7twfqmqx/TR_26-27_Winter_Trail_Map_Final.pdf (2026-12-22)",
+    "https://tamarackidaho.com/the-mountain/snow-report (2026-12-22): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Wildwood Bowl": {
+   "reason": "backcountry bowl outside the ski area boundary: the 2026-27 trail map names it only as a grey label in the un-patrolled zone beyond the dashed boundary, and the trail status list does not list it",
+   "sources": [
+    "https://cdn.brandfolder.io/VX7FCGVA/at/9tr4kxbq5vz38xm7twfqmqx/TR_26-27_Winter_Trail_Map_Final.pdf (2026-12-22): grey label outside the dashed ski area boundary, in the un-patrolled backcountry zone",
+    "https://tamarackidaho.com/the-mountain/snow-report (2026-12-22): not listed"
+   ],
+   "kind": "outside_boundary"
+  },
+  "Summer's Ridge": {
+   "reason": "backcountry ridge outside the ski area boundary, south of the summit's backcountry exit gate: the 2026-27 trail map names it only as a grey label beyond the dashed boundary, and the trail status list does not list it",
+   "sources": [
+    "https://cdn.brandfolder.io/VX7FCGVA/at/9tr4kxbq5vz38xm7twfqmqx/TR_26-27_Winter_Trail_Map_Final.pdf (2026-12-22): grey label outside the dashed ski area boundary, in the un-patrolled backcountry zone",
+    "https://tamarackidaho.com/the-mountain/snow-report (2026-12-22): not listed"
+   ],
+   "kind": "outside_boundary"
+  }
+ },
+ "changes": [
+  {
+   "run": "Mid Mountain Way",
+   "from": 1,
+   "to": 2,
+   "source": "https://tamarackidaho.com/the-mountain/snow-report: 'Mid-Mountain Way' Advanced (typed list, 2026-12-22); the 2026-27 trail map draws it as a cat track with no rating symbol; OpenStreetMap way 776095143 rated it intermediate",
+   "date": "2026-12-22",
+   "method": "typed list"
+  },
+  {
+   "run": "Groomer Trail",
+   "from": 0,
+   "to": 1,
+   "source": "https://tamarackidaho.com/the-mountain/snow-report: 'Wildwood Way Blue' Intermediate (typed list, 2026-12-22); the 2026-27 trail map draws no line under that name and none for OpenStreetMap's 'Groomer Trail' (way 1472841908, beginner there), the only unplaced connector at the top of Wildwood Way; rated as Wildwood Way Blue through map_names, the harder reading",
+   "date": "2026-12-22",
+   "method": "typed list"
+  }
+ ],
+ "notes_2026_12_22": {
+  "En Fuego and Next Up": "OpenStreetMap's unlisted 'South Of The Border' ways lie where the trail map draws these two black runs: 1356799058 (781 m) from the summit ridge's south end down the south edge inside the boundary to the top of Upper Bliss, as En Fuego; 1356799059 (270 m) from beside After You down toward it, as Next Up. Renamed in the resort config (way_names).",
+  "Calle Ocho and Grand Finale": "not in OpenStreetMap; drawn as approximate lines from the trail map and the USGS NAIP photo (extra_trails in the resort config).",
+  "Half Pipe": "OpenStreetMap's 'Half Pipe' (way 1373473346) continues Lower Bliss to the base, where the trail map draws Lower Bliss; the map has no half pipe. Renamed Lower Bliss (same blue rating).",
+  "Groomer Trail": "see runs_note: rated blue as Wildwood Way Blue."
+ }
 }
