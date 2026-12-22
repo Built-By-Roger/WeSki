@@ -1353,7 +1353,8 @@ def _densify(pts, step=10.0):
 
 
 def _nkey(name):
-    return re.sub(r"[^a-z0-9]+", "", (name or "").lower())
+    # letters of other alphabets stay ("Плато 1" and "Чалин валог 1" at Bansko are not both "1"; see run_names.py)
+    return re.sub("[^a-z0-9\u0370-\u03ff\u0400-\u04ff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]+", "", (name or "").lower())
 
 
 def flat(pts):
