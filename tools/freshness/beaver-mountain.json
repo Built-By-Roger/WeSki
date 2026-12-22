@@ -4,19 +4,19 @@
  "trail_map": {
   "season": null,
   "year": null,
-  "source": "Beaver Mountain trail map (skimap.org map 32608, the resort's own map)",
+  "source": "Beaver Mountain trail map (skimap.org map 32608, the resort's own map); checked 2026-12-22 against the resort's live conditions page (www.skithebeav.com/mountain/conditions/), which lists every run by lift with a CSS class green, blue or black",
   "url": null,
   "skimap_area": "220",
   "skimap_map": "32608",
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Beaver Mountain trail map (skimap.org map 32608, the resort's own map)",
-  "fetched": "2026-12-14"
+  "source": "Beaver Mountain trail map (skimap.org map 32608, the resort's own map); checked 2026-12-22 against the resort's live conditions page (www.skithebeav.com/mountain/conditions/), which lists every run by lift with a CSS class green, blue or black",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
