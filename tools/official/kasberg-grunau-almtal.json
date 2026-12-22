@@ -1,47 +1,74 @@
 {
- "source": "interactive piste map of the resort (winter.intermaps.com/kasberg_gruenau)",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste map 2026/27 (kasberg.at, pistenplan-kasberg-2027.jpg), whose printed list gives each run's number, name, colour and length, read 2026-12-22",
+ "fetched": "2026-12-22",
  "scheme": "colour",
  "runs": {
-  "1 Madlries-Abfahrt": 2,
-  "10 Ochsenboden-Abfahrt": 2,
-  "11 Ochsenboden-Direkt - FIS": 3,
-  "12 Spitzplaneck-Ost": 2,
-  "13 Spitzplaneck-West": 2,
-  "1a Madlries-Abfahrt": 3,
-  "2 Almabfahrt": 1,
-  "2a Wald-Abfahrt": 1,
-  "2b Fun Park": 1,
-  "2c Verbindungsweg": 1,
-  "2d Alte Familienabfahrt.": 1,
-  "3 Kinder-Rennstrecke": 1,
-  "4 Farrenauhang": 1,
-  "5 Jagerspitzhang": 1,
-  "6 Umfahrung Sonnenhang": 1,
-  "7 Sonnenhang": 2,
-  "8 Hochberg-Abfahrt": 2,
-  "8a Hochberg-Nord": 2,
-  "8b Hochberg-Nord FIS": 2,
-  "9 Eisgruben-Abfahrt": 3,
   "Almabfahrt": 1,
-  "Alte Familienabfahrt.": 1,
-  "Eisgruben-Abfahrt": 3,
+  "Alte Familienabfahrt": 1,
+  "Eisgrubenabfahrt": 3,
   "Farrenauhang": 1,
   "Fun Park": 1,
   "Hochberg-Abfahrt": 2,
   "Hochberg-Nord": 2,
-  "Hochberg-Nord FIS": 2,
   "Jagerspitzhang": 1,
   "Kinder-Rennstrecke": 1,
   "Madlries-Abfahrt": 3,
   "Ochsenboden-Abfahrt": 2,
-  "Ochsenboden-Direkt - FIS": 3,
+  "Ochsenboden-Direkt FIS": 3,
   "Sonnenhang": 2,
   "Spitzplaneck-Ost": 2,
   "Spitzplaneck-West": 2,
   "Umfahrung Sonnenhang": 1,
   "Verbindungsweg": 1,
-  "Wald-Abfahrt": 1
+  "Waldabfahrt": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "way_ratings": {
+  "30248286": 2
+ },
+ "way_ratings_note": "The resort has two Madlries runs: 1, red, 3,000 m, and 1a, black, 550 m, a more direct line. Its map draws 1 as one unbroken red line from the Jagerspitz lift to the valley station, round the two bends; 30248286 (2,810 m) is that line. The two steep shortcuts (30248295, 116 m, and 30248298, 255 m), which cut those bends, are 1a and stay black.",
+ "lifts": [
+  "8er-Einseilumlaufbahn",
+  "12er-Gruppenumlaufbahn",
+  "4er-Sesselbahn Ochsenboden",
+  "Farrenau",
+  "Jagerspitz",
+  "Hochberg-Ost",
+  "Hochberg-Nord",
+  "Fun Jet",
+  "Spitzplaneck",
+  "3 Förderbänder"
+ ],
+ "lifts_explained": {
+  "8er-Einseilumlaufbahn": "on the map as Kasbergbahn",
+  "12er-Gruppenumlaufbahn": "on the map as Gruppenumlaufbahn",
+  "4er-Sesselbahn Ochsenboden": "on the map as Ochsenboden",
+  "Spitzplaneck": "lift I on the resort's map, drawn beside the Spitzplaneck runs",
+  "3 Förderbänder": "the three magic carpets"
+ },
+ "changes": [
+  {
+   "run": "Madlries-Abfahrt (1, the long line)",
+   "from": 3,
+   "to": 2,
+   "way": "30248286",
+   "source": "the resort's own piste map 2026/27 (kasberg.at, pistenplan-kasberg-2027.jpg), whose printed list gives each run's number, name, colour and length: 1 Madlries-Abfahrt, red, 3.000 m; 1a Madlries-Abfahrt, black, 550 m",
+   "date": "2026-12-22",
+   "method": "list by number, then the line's colour read by eye; OpenStreetMap has every piece black",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the map image, not told the first reading or our colours",
+    "date": "2026-12-22",
+    "read": "run 1 red along its whole length, unbroken; 1a black, the more direct line; red again below where 1a rejoins"
+   }
+  }
+ ],
+ "notes": [
+  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract). The source is now the resort's own map; it replaces the earlier interactive-map data. Easier at the rebuild: the long Madlries line, black to red. Nothing else changes.",
+  "Eisgrubenabfahrt (9) is half red, half black on the resort's list, and its map draws a black start beside a red one. Our map has two pieces whose match to those starts is not certain: both keep black.",
+  "The small Madlries loops 51707247 and 1084716945, where the Alte Familienabfahrt joins, are not on the resort's map: they keep black.",
+  "The unnamed ski routes 29852209, 30248315 and 30248317 and the Familienabfahrt (30248268) are not on the resort's map: they keep their class and are not hidden; look again at the rebuild.",
+  "Fun Park (2b, blue) is not on our map under that name."
+ ]
 }
