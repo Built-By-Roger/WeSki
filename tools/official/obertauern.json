@@ -230,5 +230,8 @@
   "Kirchbühellift",
   "Gamsleitenbahn 2"
  ],
- "lifts_source": "the lift company's open-lifts page (ski-obertauern.at/lifte-pisten/offene-lifte) and the 2026-27 map's lift table, read 2026-12-22: 26 lifts, numbered 01 Zehnerkar to 26 Gamsleiten 2, written here with the map's names (Zehnerkar = Zehnerkarbahn, Gamsleiten 1 = Gamsleitenbahn I, Anger = Angerbahn, and so on). The map's Skischule Koch lift is not on either list (owner item: a ski school's own lift)"
+ "lifts_source": "the lift company's open-lifts page (ski-obertauern.at/lifte-pisten/offene-lifte) and the 2026-27 map's lift table, read 2026-12-22: 26 lifts, numbered 01 Zehnerkar to 26 Gamsleiten 2, written here with the map's names (Zehnerkar = Zehnerkarbahn, Gamsleiten 1 = Gamsleitenbahn I, Anger = Angerbahn, and so on). The map's Skischule Koch lift is not on either list; it is drawn on the panorama as a short unnumbered tow (lifts_explained)",
+ "lifts_explained": {
+  "Skischule Koch": "not on the open-lifts page or the map's lift table (a ski school's own tow), but the 2026 panorama draws a short unnumbered tow beside the Zehnerkar valley station (Die Talstation), where OpenStreetMap has this 33 m lift; shown, as the resort draws it (checked 2026-12-22)"
+ }
 }
