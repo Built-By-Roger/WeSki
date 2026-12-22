@@ -8420,13 +8420,13 @@
   "baseLon": -76.12363,
   "top": 636,
   "base": 384,
-  "trails": 54,
+  "trails": 57,
   "lifts": 9,
   "zones": true,
-  "bytes": 527536,
+  "bytes": 534777,
   "checked": true,
   "ext": [
-   3416,
+   3388,
    2450
   ]
  },

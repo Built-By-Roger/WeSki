@@ -4,19 +4,19 @@
  "trail_map": {
   "season": "2026-27",
   "year": null,
-  "source": "Greek Peak 2026/27 trail map (skimap 45684)",
+  "source": "Greek Peak 2026/27 trail map (skimap 45684, the newest there) and the resort's winter trail list (greekpeak.net current conditions, read 2026-12-22)",
   "url": null,
   "skimap_area": "297",
   "skimap_map": null,
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Greek Peak 2026/27 trail map (skimap 45684)",
-  "fetched": "2026-12-14"
+  "source": "Greek Peak 2026/27 trail map (skimap 45684, the newest there) and the resort's winter trail list (greekpeak.net current conditions, read 2026-12-22)",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
