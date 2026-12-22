@@ -1,23 +1,25 @@
 {
  "id": "zieleniec",
  "reachable": [
-  80,
-  81
+  81,
+  82
  ],
  "auto_joins": 3,
  "rule_joins": [],
  "stuck_lift_ends": [],
  "climbing_runs": 0,
  "raised": 0,
- "official": null,
+ "official": [
+  42,
+  40,
+  0
+ ],
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
  },
- "notes": [
-  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Šerlich"
- ],
- "seconds": 39,
+ "notes": [],
+ "seconds": 48,
  "failed": null,
- "built": "2026-12-13"
+ "built": "2026-12-22"
 }

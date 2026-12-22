@@ -1,26 +1,60 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "Zieleniec Sport Arena piste map 2026 (skimap.org map 47279, files.skimap.org/tn0s1ovnqdz4t0xubgl2jkhx8ojf.avif), whose list numbers all 42 runs with a colour circle, read by hand 2026-12-22; checked against the 2025 map (skimap.org map 33381)",
+ "fetched": "2026-12-22",
  "runs": {
+  "Alpina": 2,
   "B1 Ośla Łączka": 1,
   "B2 Prawa": 1,
+  "BT Prawa": 1,
   "D1 Lewa": 1,
+  "D2 Prawa": 1,
   "D3 Lewa": 1,
   "D3 Prawa": 1,
   "G1 Lewa": 2,
   "G1 Prawa": 2,
+  "G1 Prawa 2": 2,
+  "G1 Prawa 3": 1,
+  "G2 Prawa": 1,
   "G3 Prawa": 2,
   "G4 Prawa": 2,
+  "G5 Lewa": 2,
+  "G5 Prawa": 2,
+  "M1 Lewa": 1,
+  "M1 Prawa": 1,
+  "M1 Prawa 2": 1,
+  "M2 Prawa": 1,
+  "M3 Lewa": 1,
+  "M4 Lewa": 1,
+  "M5 Prawa": 1,
+  "N10A": 1,
+  "N10B": 1,
   "N3 Lewa": 1,
   "N4 Prawa": 1,
+  "N7 Lewa": 1,
+  "Na krechę": 3,
+  "Serpentina": 2,
+  "Spacerowa": 1,
   "W3 Lewa": 1,
   "W3 Prawa": 1,
+  "W3 Prawa 2": 1,
   "W4 Lewa": 1,
   "W4 Prawa": 1,
   "W5 Lewa": 2,
   "W5 Prawa": 2,
   "W6 Lewa": 2,
-  "W6 Prawa": 2
+  "W6 Prawa": 2,
+  "Z Masarykowej": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "hide": {
+  "Šerlich": {
+   "reason": "surface lift on the Czech side up to Masarykova chata, not a Zieleniec lift: drawn on neither of the resort's maps",
+   "sources": [
+    "Zieleniec piste map 2026 (skimap.org map 47279): not drawn, not in its lift list",
+    "Zieleniec piste map 2025 (skimap.org map 33381): not drawn, not in its lift list"
+   ],
+   "kind": "not_on_map"
+  }
+ },
+ "runs_note": "Checked in full 2026-12-22. The map's list gives each run a circle: blue (łatwa), red (trudna), black (bardzo trudna), or split blue and red; the split ones (Alpina, Serpentina, G5 Lewa/Prawa, G3 Prawa, G1 Lewa/Prawa/Prawa 2, W5 and W6) are drawn red at the top and blue lower down, and are kept red. G4 Prawa has a blue circle, but the map labels a red line '13' at its top: kept red, as OpenStreetMap has it. The 2025 map (33381) has the same runs and colours (G5 was G10 there). G1 Prawa 2 (22, red at the top, crossing the W3 lift) has no clear OpenStreetMap line of its own: for the owner. N3 Prawa and Mieszko (OpenStreetMap names, blue) are not in the list: blue, like every run around them. The w5-w6 Interconnect ski trail is OpenStreetMap red; the map draws a technical access route there."
 }
