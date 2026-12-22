@@ -35,9 +35,11 @@
  },
  "numbers_note": "The list numbers its four ski routes 1 to 4 beside pistes 1 to 4; OpenStreetMap writes the routes as R1 to R4, so they stand here as R1 (Ballunspitze), R2 (Zeinisroute), R3 (Kopser Jöchl) and R4 (Sigis Freerideroute).",
  "way_ratings": {
-  "135325089": 4
+  "135325089": 4,
+  "1161400253": 4,
+  "1243556470": 4
  },
- "way_ratings_note": "135325089, OpenStreetMap's 'Variante' beside ski route 2: the list has no run of that name; kept as a ski route, the harder reading, as on the live map.",
+ "way_ratings_note": "135325089, OpenStreetMap's 'Variante' beside ski route 2: the list has no run of that name; kept as a ski route, the harder reading, as on the live map. 1243556470 and 1161400253 are ski route 3 Kopser Jöchl, by position on the resort's 2026/27 map (between 12 and 19 under the Breitspitzbahn).",
  "changes": [
   {
    "run": "unnamed (R1)",
@@ -75,5 +77,6 @@
    "date": "2026-12-22",
    "method": "number on the resort's own list; harder"
   }
- ]
+ ],
+ "notes": "Ski routes hidden today because OpenStreetMap gives them no name; the resort lists them and its map for 2026/27 (skimap.org/skimaps/view/47731, read 2026-12-22, one reading) draws them where our lines are. To show at the next rebuild, with these names: 1243556472 and 1161400261 with 1161400265 (already shown) for 1 Ballunspitze and 4 Siggi's Freerideroute (R1 joins R4's line in the middle), 1161400264 for 2 Zeinisroute, 1243556470 and 1161400253 for 3 Kopser Jöchl."
 }
