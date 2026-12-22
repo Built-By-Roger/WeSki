@@ -327,7 +327,8 @@ def check(rid):
             have = T.get("c", COLOURS.index("blue")) if colour else T["d"]
             # a stretch carrying a second name ("also") rightly takes the harder of the two ratings
             harder = max([hit[0]] + [find(n)[0] for n in T.get("also") or [] if find(n)])
-            if hit[0] != have and harder != have:
+            by_way = (off.get("way_ratings") or {}).get(str(T.get("osm")))   # one way rated apart (build_zones)
+            if hit[0] != have and harder != have and by_way != have:
                 diff[T["name"]] = (have, hit[0])
         else:
             extra.add(T["name"])

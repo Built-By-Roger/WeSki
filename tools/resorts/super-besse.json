@@ -66,5 +66,32 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "79640912": "Sancy",
+  "1018746423": "Pan de la Grange",
+  "50865853": "Source",
+  "207178884": "Le redon"
+ },
+ "way_names_notes": "checked 2026-12-22 against the 2025-26 Super-Besse plan and the 2026 Mont-Dore plan: Le Sancy is the lower piece of the red Sancy; Plan de la Grange is the last piece of the blue Pan de la grange; OpenStreetMap's Liaison (way 50865853) is the plan's lower Source from the Bergerie base across to the top of the Falaise chair; way 207178884 is the blue Le redon below Cacadogne",
+ "extra_trails": [
+  {
+   "name": "La Vallée",
+   "pts": [
+    [
+     2.81345,
+     45.54885
+    ],
+    [
+     2.81352,
+     45.54995
+    ],
+    [
+     2.81335,
+     45.55105
+    ]
+   ],
+   "why": "approximate: the 2026 Mont-Dore plan draws the blue La Vallée straight down beside the Longes chair from the Tétras and Marmottes junction to the Longes base; OpenStreetMap does not have it (2026-12-22)"
+  }
+ ]
 }
