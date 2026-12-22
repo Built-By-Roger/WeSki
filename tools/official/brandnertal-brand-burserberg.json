@@ -42,7 +42,7 @@
   "49942240": 1,
   "20031693513": 1
  },
- "way_ratings_note": "Ski routes: 9 Lorenzital (31693513), 11a (93026281), 15a (1128075580), 15b (1128075581), 17 (1584204152), lower 18 (48868129), 27 (1584204150). Red: 6a (1038054342, 47628053), 6b (30584477), their common end (1584204156, 47628017) and the short pieces beside it (47628056, 47628066, 1584204154), which the map does not draw apart and which take the harder colour; 5 (1170506106, 1170506107, 31693102) and the link to 11 (30584893); 11, 19 in two pieces, 21, 20, 4. Blue: 7 (31693829, 142190194), the common top of 7 and 8 (1584204155), 8 (47460764), 26 (47460762, 49942240). Upper 18 (96586450) is a black piste on the map; it stays a ski route, as on the live map, the harder reading. 31693513 is split where route 9 meets blue 25 (its join with 1301834485); the rest down to Parpfienz (20031693513) is blue 25 on both seasons' maps. 1584204152 is route 17 in OpenStreetMap along its whole length; the resort's map draws route 17 only as far as car park P3 and no ski run after it, so the whole line stays a ski route. Route 16 (black dashed, from 8 into the Lorenzital) is not on our map.",
+ "way_ratings_note": "Ski routes: 9 Lorenzital (31693513), 11a (93026281), 15a (1128075580), 15b (1128075581), 17 (1584204152), lower 18 (48868129), 27 (1584204150). Red: 6a (1038054342, 47628053), 6b (30584477), their common end (1584204156, 47628017) and the short pieces beside it (47628056, 47628066, 1584204154), which the map does not draw apart and which take the harder colour; 5 (1170506106, 1170506107, 31693102) and the link to 11 (30584893); 11, 19 in two pieces, 21, 20, 4. Blue: 7 (31693829, 142190194), the common top of 7 and 8 (1584204155), 8 (47460764), 26 (47460762, 49942240). Upper 18 (96586450) is a black piste on the map; it stays a ski route, as on the live map, the harder reading. 31693513 is split where route 9 meets blue 25 (its join with 1301834485); the rest down to Parpfienz (20031693513) is blue 25 on both seasons' maps. Both sources are the resort's own maps of two seasons, 2025-26 (skimap.org 36856) and 2026-27 (49771), compared side by side on 2026-12-22: on each, dashed route 9 ends where it meets blue 25. 1584204152 is route 17 in OpenStreetMap along its whole length; the resort's map draws route 17 only as far as car park P3 and no ski run after it, so the whole line stays a ski route. Route 16 (black dashed, from 8 into the Lorenzital) is not on our map.",
  "changes": [
   {
    "run": "Lorenzital",
@@ -72,7 +72,7 @@
    "run": "Natursprünge-Weg",
    "from": 2,
    "to": 1,
-   "source": "Brandnertal winter panorama map 2026-27 (skimap.org map 49771), read twice, the second time blind; the 2025-26 map (skimap.org 36856) shows the same",
+   "source": "Two of the resort's own maps, of two seasons: 2025-26 (skimap.org map 36856) and 2026-27 (map 49771, read twice, the second time blind), compared side by side",
    "date": "2026-12-22",
    "method": "the lower end of the old Lorenzital line is blue 25"
   }
