@@ -62,7 +62,14 @@
    "to": 2,
    "source": "the numbered key and the signs on the resort's own 2026 trail map (valinouet.qc.ca): 5 La Maltais, one black diamond",
    "date": "2026-12-22",
-   "method": "printed key, unique name and number; line position checked; OpenStreetMap has it one level harder"
+   "method": "printed key, unique name and number; line position checked; OpenStreetMap has it one level harder",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the map image and our lines without names or colours",
+    "date": "2026-12-22",
+    "read": "5, one black diamond (likely: the glade La Machette, double black, crosses its lower part)"
+   }
   },
   {
    "run": "La Dufour",
@@ -70,7 +77,14 @@
    "to": 2,
    "source": "the numbered key and the signs on the resort's own 2026 trail map (valinouet.qc.ca): 7 La Dufour, one black diamond",
    "date": "2026-12-22",
-   "method": "printed key, unique name and number; line position checked; OpenStreetMap has it one level harder"
+   "method": "printed key, unique name and number; line position checked; OpenStreetMap has it one level harder",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the map image and our lines without names or colours",
+    "date": "2026-12-22",
+    "read": "7 and 7a, one black diamond (sure)"
+   }
   },
   {
    "run": "La Perron",
@@ -78,15 +92,14 @@
    "to": 2,
    "source": "the numbered key and the signs on the resort's own 2026 trail map (valinouet.qc.ca): 8 La Perron, one black diamond",
    "date": "2026-12-22",
-   "method": "printed key, unique name and number; line position checked; OpenStreetMap has it one level harder"
-  },
-  {
-   "run": "La Gauthier",
-   "from": 3,
-   "to": 2,
-   "source": "the numbered key and the signs on the resort's own 2026 trail map (valinouet.qc.ca): 27 La Gauthier, one black diamond",
-   "date": "2026-12-22",
-   "method": "printed key, unique name and number; line position checked; OpenStreetMap has it one level harder"
+   "method": "printed key, unique name and number; line position checked; OpenStreetMap has it one level harder",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the map image and our lines without names or colours",
+    "date": "2026-12-22",
+    "read": "8, one black diamond (sure)"
+   }
   },
   {
    "run": "Le Ruisseau",
@@ -94,7 +107,14 @@
    "to": 2,
    "source": "the numbered key and the signs on the resort's own 2026 trail map (valinouet.qc.ca): 25 Le Ruisseau, one black diamond",
    "date": "2026-12-22",
-   "method": "printed key, unique name and number; line position checked; OpenStreetMap has it one level harder"
+   "method": "printed key, unique name and number; line position checked; OpenStreetMap has it one level harder",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the map image and our lines without names or colours",
+    "date": "2026-12-22",
+    "read": "25, one black diamond (sure)"
+   }
   },
   {
    "run": "La Turcotte",
@@ -102,15 +122,23 @@
    "to": 1,
    "source": "the numbered key and the signs on the resort's own 2026 trail map (valinouet.qc.ca): 10 La Turcotte, blue square",
    "date": "2026-12-22",
-   "method": "printed key, unique name and number; line position checked; OpenStreetMap has it one level harder"
+   "method": "printed key, unique name and number; line position checked; OpenStreetMap has it one level harder",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 1,
+    "by": "a helper given only the map image and our lines without names or colours",
+    "date": "2026-12-22",
+    "read": "10, blue square (sure)"
+   }
   }
  ],
  "way_ratings": {
   "1242256742": 3,
   "260475210": 3,
-  "260475212": 3
+  "260475212": 3,
+  "260475214": 3
  },
- "way_ratings_note": "2026-12-22, kept at the harder level: 1242256742 (named 5A, a 129 m side branch of La Maltais) lies where the map also draws the two extreme glades La Sans-Nom (31) and La Machette (32); 260475210 and 260475212 are short side branches of La Gauthier that carry no sign of their own on the map.",
+ "way_ratings_note": "2026-12-22, kept at the harder level: 1242256742 (named 5A, a 129 m side branch of La Maltais) lies where the map also draws the two extreme glades La Sans-Nom (31) and La Machette (32); 260475210 and 260475212 are short side branches of La Gauthier that carry no sign of their own on the map. 2026-12-22: the three pieces named La Gautier keep double black. The resort's key gives La Gauthier (27) one black diamond, but the blind second reader was not sure our line is that run: it crosses La Simard and ends higher than the map draws it.",
  "notes": [
   "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): La Dufresne (4) was green on the live map and is blue in the resort's key. OpenStreetMap spells it '04 - La Dufresn', so the check by name had missed it; the same goes for ten more runs, now tied to the resort's names in map_names.",
   "260475199, named La Blackburn on our map, is the beginner slope La Deschênes (2, green) beside the T-bar by position; it stays blue, the harder. Give it the right name at the rebuild.",
