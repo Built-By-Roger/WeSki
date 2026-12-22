@@ -71,5 +71,16 @@
   "Beginner Carpet Conveyor": "one of the two unnamed magic carpets in OpenStreetMap",
   "Kidszone carpet": "one of the two unnamed magic carpets in OpenStreetMap",
   "Skiwiland Conveyor": "the children's centre carpet; OpenStreetMap's 'Kaiser Ski Conveyor' may be the same one, not settled"
- }
+ },
+ "runs_note": "The resort uses green, blue, red (Advanced) and black (Expert). Its red is stored here as our black and its black as our double black, on purpose, as for The Remarkables: do not read the stored black back as a mistake for red.",
+ "changes": [
+  {
+   "run": "Duncan's Dance",
+   "from": 3,
+   "to": 2,
+   "source": "Coronet Peak trail map 2026 (coronetpeak.co.nz weather-report page): red, Advanced; and the resort's own trail list by level on the same page: Advanced",
+   "date": "2026-12-22",
+   "method": "list and map agree, unique name; OpenStreetMap had double black"
+  }
+ ]
 }
