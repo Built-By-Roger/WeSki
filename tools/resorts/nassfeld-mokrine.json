@@ -59,5 +59,26 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "rename": {
+  "Skiroute 61": "Hohe-Höhe-Variante",
+  "Skiroute 62": "Hohe-Höhe-Buckelpiste",
+  "Bobo-Skiweg Rudnig": "Bobo-Sattelabfahrt"
+ },
+ "way_names": {
+  "1595256222": "Kuhalm-Abfahrt",
+  "1595256672": "Übungsgelände Tröpolach",
+  "31363345": "Trainingsstrecke",
+  "29385185": "Madritschenbahn",
+  "29385179": "Mössernbahn",
+  "31118530": "Sonnleitnbahn",
+  "29385182": "Tröglbahn",
+  "31364584": "Tressdorfer Almbahn",
+  "29385199": "FIS-Bahn",
+  "335577193": "Übungsgelände Tröpolach I",
+  "899946975": "Übungsgelände Tröpolach II",
+  "31364588": "Skischullift Sonnleitn",
+  "1595256223": "Schlanitzer-Alm-Lift",
+  "1584292046": "Skischullift Nassfeld"
  }
 }

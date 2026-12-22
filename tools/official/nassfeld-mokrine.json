@@ -1,12 +1,14 @@
 {
- "source": "Nassfeld interactive piste map data (winter.intermaps.com/nassfeld/data, the map on nassfeld.at), fetched 2026-12-15: every slope with number, name and difficulty",
- "fetched": "2026-12-15",
+ "source": "Nassfeld interactive piste map data (winter.intermaps.com/nassfeld/data, the map on nassfeld.at), fetched again 2026-12-22, and the 2025 panorama trail map (skimap.org map 37142): every slope with number, name and difficulty",
+ "fetched": "2026-12-22",
  "runs": {
   "26": 1,
   "29": 1,
   "66": 1,
   "70": 2,
+  "Bobo-Sattelabfahrt": 1,
   "Bobo-Skiweg Lockstanalm": 1,
+  "Bobo-Skiweg Lärchenboden": 1,
   "Bobo-Skiweg Rastl": 1,
   "Bobo-Skiweg Tressdorfer Alm": 1,
   "Bobo-Skiweg Zweikofel": 1,
@@ -17,9 +19,12 @@
   "Familien-Abfahrt": 2,
   "Felsenköpfel-Abfahrt": 2,
   "Garnitzen-Alm-Abfahrt": 2,
+  "Hohe-Höhe-Buckelpiste": 2,
+  "Hohe-Höhe-Variante": 4,
   "Kammabfahrt": 2,
   "Kanonenrohr-Abfahrt": 2,
   "Krone-Abfahrt": 2,
+  "Kuhalm-Abfahrt": 1,
   "Leitern-Abfahrt": 2,
   "Lärchenboden-Abfahrt": 2,
   "Millennium-Abfahrt": 2,
@@ -29,9 +34,8 @@
   "Scheibelbodenabfahrt": 2,
   "Schnittlauchkofel-Abfahrt": 2,
   "Schwefelbodenabfahrt": 2,
-  "Skiroute 61": 4,
-  "Skiroute 62": 2,
   "Strohsack-Abfahrt": 2,
+  "Trainingsstrecke": 2,
   "Tressdorfer Alm-Abfahrt": 2,
   "Tressdorfer-Alm-Übungsgelände": 1,
   "Tressdorfer-Alm-Übungswiese": 1,
@@ -40,11 +44,103 @@
   "Verbindungsabfahrt-Lärchenboden": 2,
   "Watschiger-Alm-Abfahrt": 2,
   "Wulfenia-Abfahrt": 1,
+  "Zweikofel-Abfahrt": 2,
+  "Übungsgelände Tröpolach": 1,
   "Übungswiese-Nassfeld": 1
  },
  "scheme": "colour",
  "not_runs": {
   "The Snake": "terrain park",
-  "Blue Day-Park": "terrain park"
- }
+  "Blue Day-Park": "terrain park",
+  "Freeride-Area": "freeride area, not a run",
+  "Skitour": "ski touring route"
+ },
+ "hide": {
+  "Slalom 1": {
+   "reason": "a lit training line OpenStreetMap draws on the same ground as the Carnia run at Tröpolach; the resort lists no such run",
+   "sources": [
+    "the resort's interactive piste map data (winter.intermaps.com/nassfeld/data, read 2026-12-22), which does not list it",
+    "the 2025 trail map (skimap.org map 37142), which does not show it"
+   ],
+   "kind": "not_on_list"
+  },
+  "Umfahrung Flachstück Carnia": {
+   "reason": "a bypass beside the flat stretch of the Carnia run that the resort neither lists nor draws",
+   "sources": [
+    "the resort's interactive piste map data (winter.intermaps.com/nassfeld/data, read 2026-12-22), which does not list it",
+    "the 2025 trail map (skimap.org map 37142), which does not show it"
+   ],
+   "kind": "not_on_list"
+  },
+  "Umfahrung Flachstück": {
+   "reason": "the other half of the same bypass beside the Carnia run, not listed or drawn by the resort",
+   "sources": [
+    "the resort's interactive piste map data (winter.intermaps.com/nassfeld/data, read 2026-12-22), which does not list it",
+    "the 2025 trail map (skimap.org map 37142), which does not show it"
+   ],
+   "kind": "not_on_list"
+  },
+  "ehemalige rote Piste": {
+   "reason": "a former red run (OpenStreetMap: freeride, backcountry) that the resort neither lists nor draws",
+   "sources": [
+    "the resort's interactive piste map data (winter.intermaps.com/nassfeld/data, read 2026-12-22), which does not list it",
+    "the 2025 trail map (skimap.org map 37142), which does not show it"
+   ],
+   "kind": "not_on_list"
+  }
+ },
+ "routes_note": "The resort's data also lists 'Abfahrtsroute 2' to '8' as ski routes with no place on the trail map and not in OpenStreetMap; they are not drawn.",
+ "lifts": [
+  "Gartnerkofelbahn",
+  "Watschiger-Alm-Lift",
+  "FIS-Bahn",
+  "6er-SB Garnitzen I \"La Prima\"",
+  "6er-SB Garnitzen II \"La Perla\"",
+  "Madritschenbahn",
+  "Kanonenrohrlift",
+  "Babydoppellift I",
+  "Babydoppellift II",
+  "Babylift",
+  "Skischullift Nassfeld",
+  "Mössernbahn",
+  "Rudnigsattelbahn",
+  "Trogkofelbahn",
+  "Zweikofelbahn",
+  "Sonnleitnbahn",
+  "Tröglbahn",
+  "Schlanitzer-Alm-Lift",
+  "Skischullift Sonnleitn",
+  "Millennium-Express Sektion I",
+  "Millennium-Express Sektion II",
+  "Millennium-Express Sektion III",
+  "Rossalmlift",
+  "Übungsgelände Tressdorfer Alm",
+  "Übungsgelände Tröpolach I",
+  "Übungsgelände Tröpolach II",
+  "Skischullift Tressdorfer Alm",
+  "Tressdorfer Almbahn",
+  "Magic carpet"
+ ],
+ "lifts_source": "The resort's interactive map data (winter.intermaps.com/nassfeld/data, read 2026-12-22) lists 31 lifts by number and name; the 2025 trail map (skimap.org map 37142) shows the same numbers. Map lifts carry the resort's names (OpenStreetMap's refs give the numbers for lift 28, Schlanitzer-Alm-Lift, and lift 29, Skischullift Sonnleitn). Not in OpenStreetMap and not drawn: 30 Tressdorfer Alm-Lift, 31 Kuhalmlift and the carpet 'Lift 41'.",
+ "lifts_explained": {
+  "Magic carpet": "an unnamed carpet beside the Tressdorfer Alm learning area (OpenStreetMap gives no name or number); probably the resort's carpet 'Lift 41', whose place the resort's data does not give (checked 2026-12-22)"
+ },
+ "changes": [
+  {
+   "run": "Zweikofel-Abfahrt",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's interactive map data (winter.intermaps.com/nassfeld/data: '77. Zweikofel-Abfahrt', Pisten, mittel) and the 2025 trail map (skimap.org 37142), which draws 77 red",
+   "date": "2026-12-22",
+   "method": "one OpenStreetMap piece was tagged advanced; the resort lists the whole run as red"
+  },
+  {
+   "run": "Bobo-Skiweg Lärchenboden",
+   "from": 1,
+   "to": 0,
+   "source": "the resort's interactive map data (winter.intermaps.com/nassfeld/data: '29. BOBO-Skiweg Lärchenboden', Pisten, leicht) and the 2025 trail map (skimap.org 37142), which draws 29 blue",
+   "date": "2026-12-22",
+   "method": "one OpenStreetMap piece was tagged intermediate; the resort lists the whole run as blue"
+  }
+ ]
 }
