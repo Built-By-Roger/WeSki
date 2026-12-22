@@ -33,5 +33,9 @@
   "21": 1,
   "21a": 1
  },
- "runs_note": "Hand check 2026-12-22: replaces the earlier source (an outside map service) with the resort's own map; every number the old list had is the same. Three numbers carry several colours on the map and keep the hardest: 17 (red and black), 17a (black, red and blue), 20 (black and blue). 15 Skiroute and 16 Skivariante stay ski routes. Way 230513347 (OpenStreetMap number 6, blue, nearly flat at the bottom of Cimaross) becomes black by its number, though the map draws 6 lower down: harder kept until it is settled."
+ "runs_note": "Hand check 2026-12-22: replaces the earlier source (an outside map service) with the resort's own map; every number the old list had is the same. Three numbers carry several colours on the map and keep the hardest: 17 (red and black), 17a (black, red and blue), 20 (black and blue). 15 Skiroute and 16 Skivariante stay ski routes. Way 230513347 is kept as on the live map, see keep_live_note.",
+ "keep_live": {
+  "230513347": 1
+ },
+ "keep_live_note": "Way 230513347 (784 m, unnamed, falls only 62 m from 1975 to 1913 m at the bottom of Cimaross) carries OpenStreetMap's number 6, and by that number alone it would turn black. The resort's map draws the black 6 lower down the mountain and draws no run on this line, so the number does not belong to it: it keeps the blue it has on the live map. No resort source gives this way a colour of its own. Settled 2026-12-22; look again if a resort map draws it."
 }
