@@ -1,0 +1,70 @@
+{
+ "source": "Folgarida-Marilleva 2026-27 ski map (Skiarea Madonna di Campiglio, skimap.org map 49723, files.skimap.org/nee50od5ivs143q1eawrvqrlhy5u.pdf, made 2026-11-20), runs table 1 to 40 with colour dots, read by hand 2026-12-22",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "runs": {
+  "Azzurra": 1,
+  "Bamby": 1,
+  "Belvedere": 1,
+  "Biancaneve": 1,
+  "Brenzi": 2,
+  "Busa del Vigo": 2,
+  "Campo Primi Passi": 1,
+  "Delle Rocce": 1,
+  "Doss della Pesa": 2,
+  "Doss della Pesa facile": 1,
+  "Little Grizzly": 3,
+  "Malghet Aut 1": 1,
+  "Malghet Aut 2": 1,
+  "Malghette": 2,
+  "Malghetto": 1,
+  "Mastellina": 1,
+  "Mastellissima": 2,
+  "Nera Folgarida": 3,
+  "Nera Marilleva": 3,
+  "Ometto 1": 1,
+  "Ometto 2": 1,
+  "Orso Bruno": 1,
+  "Orti": 3,
+  "Panciana": 2,
+  "Panoramica": 1,
+  "Provetti": 3,
+  "Sghirlat": 1,
+  "Skiweg Albarè": 1,
+  "Skiweg Malghet Aut": 1,
+  "Skiweg Malghetto": 2,
+  "Skiweg Mastellissima": 2,
+  "Skiweg Orti": 3,
+  "Skiweg Panciana": 1,
+  "Spolverino": 2
+ },
+ "blue_black": [],
+ "changes": [
+  {
+   "run": "Skiweg Orti",
+   "from": 1,
+   "to": 3,
+   "source": "Folgarida-Marilleva 2026-27 ski map (Skiarea Madonna di Campiglio, skimap.org map 49723, files.skimap.org/nee50od5ivs143q1eawrvqrlhy5u.pdf, made 2026-11-20), runs table 1 to 40 with colour dots, read by hand 2026-12-22 (35 Skiweg Orti, black, 1100 m)",
+   "date": "2026-12-22",
+   "method": "list"
+  },
+  {
+   "run": "Skiweg Malghetto",
+   "from": 1,
+   "to": 2,
+   "source": "Folgarida-Marilleva 2026-27 ski map (Skiarea Madonna di Campiglio, skimap.org map 49723, files.skimap.org/nee50od5ivs143q1eawrvqrlhy5u.pdf, made 2026-11-20), runs table 1 to 40 with colour dots, read by hand 2026-12-22 (39 Skiweg Malghetto, red, 305 m)",
+   "date": "2026-12-22",
+   "method": "list"
+  },
+  {
+   "run": "Belvedere",
+   "from": 2,
+   "to": 1,
+   "way": "662312868, 908011722",
+   "source": "Folgarida-Marilleva 2026-27 ski map (Skiarea Madonna di Campiglio, skimap.org map 49723, files.skimap.org/nee50od5ivs143q1eawrvqrlhy5u.pdf, made 2026-11-20), runs table 1 to 40 with colour dots, read by hand 2026-12-22 (Belvedere, blue, the whole run; OSM had the two short pieces at the lift foot, 32 m and 82 m, as red)",
+   "date": "2026-12-22",
+   "method": "list"
+  }
+ ],
+ "runs_note": "Italian scheme on the map's legend: blue easy, red medium, black difficult. Every run in the table is listed; Snowpark Marilleva and Funpark Marilleva carry the park colour and are left out. Belvedere is blue in the table; OpenStreetMap had its last 114 m at the foot of the Belvedere chairlift red, which now shows blue as the resort rates the whole run. Casina (a 297 m link from Azzurra to Belvedere), Skiweg Brenzi and the Campo Primi Passi beginner pieces are not in the table and keep their OpenStreetMap rating. Piste Cult A to D are long combinations of listed runs."
+}
