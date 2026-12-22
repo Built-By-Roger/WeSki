@@ -9,6 +9,11 @@ usage: python3 tools/pipeline.py <id> [<id> ...] [options]
   --checks-only     skip the build, only run the checks and write the score card
   --no-index        do not rebuild index.json and globe at the end
   --no-cards        do not make the mountain cards (the app's picture of each mountain) at the end
+  --offline         use only files already on disk: no download of any kind (OpenStreetMap, terrain, trees, land
+                    cover, resort feeds, the R2 map store, the mountain cards' web fonts). Needs the extract
+                    <work>/<id>.osm (with its .box) and the built map; lift and building details come from the local
+                    extract, and the surround terrain, trees and land cover of the built map are kept (stops if the
+                    map's frame changed). Stops with a message naming the missing file. See docs/ADDING_MOUNTAINS.md
   --r2              upload the rebuilt map to Cloudflare R2 (tools/maps_r2.mjs push), which the LIVE app reads,
                     and keep its files there rather than in git. Without it nothing is uploaded, not even for a
                     resort already listed in public/data/r2.json (such a resort is downloaded first if it is not on
@@ -55,7 +60,8 @@ UA = {"User-Agent": "weski-build"}
 def args():
     a = sys.argv[1:]
     opt = {"work": os.environ.get("PIPE_WORK", "/tmp/weski-pipe"), "fresh_osm": False, "terrain": False,
-           "checks_only": False, "index": True, "r2": False, "cards": True}
+           "checks_only": False, "index": True, "r2": False, "cards": True,
+           "offline": False}
     ids = []
     i = 0
     while i < len(a):
@@ -74,6 +80,8 @@ def args():
             opt["cards"] = False
         elif x == "--r2":
             opt["r2"] = True
+        elif x == "--offline":
+            opt["offline"] = True
         elif x.startswith("-"):
             raise SystemExit(__doc__)
         else:
@@ -81,7 +89,57 @@ def args():
         i += 1
     if not ids:
         raise SystemExit(__doc__)
+    if opt["offline"]:
+        clash = [f for f, k in (("--r2", "r2"), ("--fresh-osm", "fresh_osm"), ("--terrain", "terrain")) if opt[k]]
+        if clash:
+            raise SystemExit(f"--offline cannot be used with {', '.join(clash)}: each of them downloads or uploads")
+        os.environ["WESKI_OFFLINE"] = "1"   # the steps run below refuse any download themselves too
     return ids, opt
+
+
+def offline_stop(what):
+    """--offline and a file the step needs is not on disk: stop this resort, saying what is missing."""
+    raise StepFailed(f"--offline: {what}; run it once without --offline (with the network) or put the file there")
+
+
+LIFT_DETAILS = ("seats", "cap", "bubble", "heat", "detach")          # tools/enrich_osm.py
+BUILDING_DETAILS = ("roofShape", "roofCol", "wallCol", "levels", "st")
+
+
+def carry_offline(old, new, folder):
+    """--offline: the new build (new, a resort.json) takes from the built map (old) what only a download could make:
+    the surround terrain's frame and sources (surround.bin, canopy.z8 and landcover.z8 stay on disk as they are), and
+    the lift and building details tools/enrich_osm.py added (lifts by OpenStreetMap way id, buildings by footprint
+    centre within 2 m). Stops when the map's frame (projection or terrain grid) changed, because those files would
+    then sit in the wrong place, or when one of them is missing."""
+    for f in ("surround.bin", "canopy.z8", "landcover.z8"):
+        if not os.path.exists(f"{folder}/{f}"):
+            offline_stop(f"{folder}/{f} is missing")
+    if "surround" not in old:
+        offline_stop("the built map has no surround terrain")
+    g0, g1 = old.get("grid", {}), new.get("grid", {})
+    if old.get("proj") != new.get("proj") or any(g0.get(k) != g1.get(k) for k in ("nx", "ny", "cell")):
+        offline_stop("the map's frame changed (it grew or moved), so the surround terrain, trees and land cover must be made again")
+    new["surround"] = old["surround"]
+    src = new.setdefault("sources", {})
+    for k in ("surround", "landcover"):
+        if k in old.get("sources", {}):
+            src[k] = old["sources"][k]
+    lifts = {l["osm"]: l for l in old.get("lifts", []) if l.get("osm")}
+    for l in new.get("lifts", []):
+        o = lifts.get(l.get("osm"))
+        if o:
+            l.update({k: o[k] for k in LIFT_DETAILS if k in o})
+    centre = lambda b: (sum(b["pts"][0::2]) / len(b["pts"][0::2]), sum(b["pts"][1::2]) / len(b["pts"][1::2]))
+    olds = [(centre(b), b) for b in old.get("buildings", []) if b.get("pts")]
+    for b in new.get("buildings", []):
+        if not b.get("pts"):
+            continue
+        x, y = centre(b)
+        best = min(olds, key=lambda c: math.hypot(c[0][0] - x, c[0][1] - y), default=None)
+        if best and math.hypot(best[0][0] - x, best[0][1] - y) <= 2:
+            b.update({k: best[1][k] for k in BUILDING_DETAILS if k in best[1]})
+    return new
 
 
 def run(cmd, log, ok_codes=(0,)):
@@ -203,6 +261,8 @@ def whole_resort(rid, cfg, bbox, osm, opt, log, notes):
     have = json.load(open(side)) if os.path.exists(osm) and os.path.exists(side) and not opt["fresh_osm"] else None
 
     def fetch(b, path=osm):
+        if opt["offline"]:
+            offline_stop(f"the OpenStreetMap extract {path} (with its .box file) is missing or does not cover {[round(v, 4) for v in b]}")
         span = max(b[2] - b[0], b[3] - b[1])
         run([PY, "tools/dev/osmget.py", path, *map(str, b), str(max(2, math.ceil(span / 0.04)))], log)
         if path == osm:
@@ -221,6 +281,9 @@ def whole_resort(rid, cfg, bbox, osm, opt, log, notes):
             inner = pad(have, -300)
             if inner[0] <= need[0] and inner[1] <= need[1] and inner[2] >= need[2] and inner[3] >= need[3]:
                 return have, got
+            if opt["offline"]:   # the resort reaches past the local extract: build with what is there, and say so
+                notes.append("--offline: the resort reaches past the local OpenStreetMap extract; rebuild online to widen it")
+                return have, got
             have = fetch(pad(union(have, need), 1500))
         notes.append("the resort kept growing after six wider downloads: check its extent by hand")
         return have, got
@@ -237,6 +300,9 @@ def whole_resort(rid, cfg, bbox, osm, opt, log, notes):
         feats, _ = extent.load(osm)
         kept = [f["name"] for f in feats if f["lift"] and f["id"] in got["keep"] and f["name"]]
         miss = missing_lifts(listed, kept)
+        if miss and opt["offline"]:
+            notes.append(f"--offline: lifts on the resort's list not found nearby ({', '.join(miss)}); the wider search needs the network")
+            miss = []
         if miss:
             wide = osm[:-4] + ".wide.osm"
             fetch(pad(have, 6000), wide)
@@ -348,6 +414,9 @@ def terrain(rid, cfg, bbox, out, opt, log):
     if os.path.exists(out) and not opt["terrain"]:
         return "reused from the work folder"
     built = os.path.exists(f"{ROOT}/public/data/{rid}/resort.json")
+    if opt.get("offline") and (opt["terrain"] or not built):
+        offline_stop(f"the terrain {out} is missing and there is no built map to make it from" if not built else
+                     "the map needs terrain for a larger area than the built map covers")
     if built and not opt["terrain"]:
         d = cfg.get("dem")
         epsg = [str(d["epsg"])] if isinstance(d, dict) and d.get("epsg") else []  # else found from the grid
@@ -621,6 +690,8 @@ def one(rid, opt):
     print(f"{rid}:")
     in_r2 = rid in json.load(open(f"{ROOT}/public/data/r2.json"))["ids"]
     if in_r2 and not os.path.exists(f"{ROOT}/public/data/{rid}/resort.json"):
+        if opt["offline"]:
+            offline_stop(f"the map public/data/{rid}/resort.json is not on disk (node tools/maps_r2.mjs pull {rid})")
         run(["node", "tools/maps_r2.mjs", "pull", rid], log)
 
     grew = whole_resort(rid, cfg, bbox, osm, opt, log, notes)
@@ -638,7 +709,9 @@ def one(rid, opt):
 
     off = f"{ROOT}/tools/official/{rid}.json"
     feed = cfg.get("ratings_feed", {})
-    if not os.path.exists(off) and "mtnpowder" in feed:
+    if not os.path.exists(off) and "mtnpowder" in feed and opt["offline"]:
+        notes.append(f"--offline: resort feed mtnpowder {feed['mtnpowder']} not fetched: ratings not checked")
+    elif not os.path.exists(off) and "mtnpowder" in feed:
         try:
             run([PY, "tools/official_ratings.py", "fetch", "mtnpowder", str(feed["mtnpowder"]), rid], log)
         except StepFailed as e:   # a feed that no longer lists trails: build with OpenStreetMap's ratings
@@ -653,6 +726,8 @@ def one(rid, opt):
             # terrain rebuilt from the old map has holes: download the terrain for the new extent and try again
             if "DEM has holes" not in str(e) or opt["terrain"] or tnote.startswith("reused"):
                 raise
+            if opt["offline"]:
+                offline_stop("the map reaches past the terrain on disk (DEM has holes) and the larger area must be downloaded")
             notes.append("the map reaches past the old build: terrain downloaded again for the larger extent")
             os.remove(dem)
             tnote = terrain(rid, cfg, bbox, dem, {**opt, "terrain": True}, log)
@@ -664,12 +739,19 @@ def one(rid, opt):
                     break
                 notes.append("lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): " + ", ".join(iso))
                 logs["build_data"] = run([PY, "tools/build_data.py", cfg_path, osm, f"public/data/{rid}", dem], log)
-        run([PY, "tools/build_extras.py", f"public/data/{rid}"], log)
+        if opt["offline"]:   # surround terrain, trees and land cover stay as built; lift and building details are carried over
+            new_path = f"{ROOT}/public/data/{rid}/resort.json"
+            R = carry_offline(json.load(open(live)), json.load(open(new_path)), f"{ROOT}/public/data/{rid}")
+            with open(new_path, "w") as f:
+                json.dump(R, f, separators=(",", ":"))
+            notes.append("--offline: surround terrain, trees, land cover and lift and building details kept from the built map")
+        else:
+            run([PY, "tools/build_extras.py", f"public/data/{rid}"], log)
         run([PY, "tools/build_zones.py", cfg_path, osm, f"public/data/{rid}"], log)
         logs["verify"] = run([PY, "tools/verify_exists.py", rid, osm, "--list"], log)
         # real trees (Meta's canopy map), what covers the land round the map (ESA WorldCover) and the lift and building details OpenStreetMap records; a source that does
         # not answer leaves the map as it was (older trees, generic buildings) rather than stopping the build
-        for step in (["tools/build_canopy.py", rid], ["tools/build_landcover.py", rid], ["tools/enrich_osm.py", rid]):
+        for step in () if opt["offline"] else (["tools/build_canopy.py", rid], ["tools/build_landcover.py", rid], ["tools/enrich_osm.py", rid]):
             try:
                 run([PY, *step], log)
             except StepFailed as e:
@@ -743,10 +825,12 @@ def main():
             prev.update({"seconds": round(time.time() - t), "failed": failed, "built": str(datetime.date.today())})
             json.dump(prev, open(rp, "w"), indent=1, ensure_ascii=False)
     if opt["index"] and not opt["checks_only"]:
-        for step in ("build_index.py", "build_globe.py"):
+        for step in ("build_index.py",) if opt["offline"] else ("build_index.py", "build_globe.py"):   # the globe downloads
             subprocess.run([PY, f"tools/{step}", "public/data"], cwd=ROOT, capture_output=True)
     built = [rid for rid, m, c, s in results if not c.startswith("STOPPED")]
-    if opt["cards"] and not opt["checks_only"] and built:
+    if opt["cards"] and not opt["checks_only"] and built and opt["offline"]:
+        print("   --offline: mountain cards not made (the card page loads web fonts and map tiles); the cards on disk are kept")
+    elif opt["cards"] and not opt["checks_only"] and built:
         mountain_cards(built)
     if built and not opt["checks_only"]:
         # the freshness record (docs/MAP_FRESHNESS.md): the day of this build's OpenStreetMap data, read off the card

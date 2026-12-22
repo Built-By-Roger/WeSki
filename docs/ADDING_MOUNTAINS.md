@@ -38,6 +38,12 @@ python3 tools/skimap.py get <map id> <out file>
   downloading 400 MB tiles). Outside the USA, the config needs `"dem"` (see the top of `tools/pipeline.py`).
   Downloads and full logs go to the work folder (`--work`, default `/tmp/weski-pipe`); the screen shows one
   line per step and a summary table. Rebuilding an existing mountain reuses its built terrain (exact, no download).
+- **Rebuilding with no downloads: `pipeline.py <id> --offline`** (and `recheck.py <id> --offline`). It uses only
+  files on disk: the extract `<work>/<id>.osm` with its `.box`, the built map, and the terrain made from it. Nothing
+  is fetched (OpenStreetMap, terrain, trees, land cover, resort feeds, R2, the globe, mountain cards, skimap.org):
+  the surround terrain, trees and land cover stay as built, and the lift and building details are carried over from
+  the built map. It stops with a message naming the missing file when one is not there, or when the map's frame
+  changed (it grew), which needs an online rebuild. Not with `--r2`, `--fresh-osm`, `--terrain` or `--aerial`.
 - At the end `pipeline.py` makes each built mountain's **mountain card** (`tools/mountain_cards.mjs`, 2026-11-24):
   the app's only picture of a mountain, a view of its 3D map with its numbers laid over it, saved as
   `public/photos/<id>.jpg` (768 x 360) and `<id>-s.jpg` (208 x 112) and listed in `public/photos/cards.json`.

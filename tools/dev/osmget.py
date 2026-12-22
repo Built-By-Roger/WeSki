@@ -1,5 +1,9 @@
 """usage: osmget.py out.osm w s e n [n_split]  - fetch an OSM bbox in tiles and merge."""
 import sys, time, urllib.request, xml.etree.ElementTree as ET
+
+import os
+if os.environ.get("WESKI_OFFLINE"):   # tools/pipeline.py --offline: this step downloads, so it must not run
+    raise SystemExit("osmget.py: refused with --offline (WESKI_OFFLINE is set): it downloads from api.openstreetmap.org")
 out, w, s, e, n = sys.argv[1], *map(float, sys.argv[2:6])
 k = int(sys.argv[6]) if len(sys.argv) > 6 else 2
 def fetch(b, depth=0):
