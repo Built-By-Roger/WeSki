@@ -154,7 +154,7 @@
  },
  "numbers_note": "Colours of the number labels on the 2026-27 winter plan (yellow is a ski route). A number whose labels do not share one colour is left out and its pieces are rated one by one in way_ratings: 50 (one blue and one red label) and 57 (yellow at its top, red lower down). 45 has a red label above and a blue one below: red is kept for all of it. 74a is blue on the plan but stays red (kept_harder).",
  "way_ratings": {
-  "30783700": 1,
+  "30783700": 2,
   "473997350": 1,
   "30777479": 1,
   "272181405": 1,
@@ -181,7 +181,7 @@
   "467634271": 2,
   "30767344": 2
  },
- "way_ratings_note": "30783700 is run 74 below the point where 74 and 75 join, beside the plan's third 74 label; all three 74 labels are blue on the 2026-27 plan. 473997350, 30777479, 272181405, 1029990360 and 1252982560 are run 12 Blausee (blue labels 12a to 12e), rated here because the not_same entry for Blausee Trail also hides that name. 908204590, 908204591, 514044179, 1448176900 and 1448176901 are 79, yellow. 1508003043 has no name or number in OpenStreetMap: it is the plan's red 44, along the Alpmatten lift. 30767367 (Tunnelpiste) and 467634262 (Tunnel Piste) lie on the yellow top of 57 from the Bettmerhorn, between 673729445 and 1117250901; lower down 57 is red (30767364, 1150137556). 53180704 is the blue 50 and 467634290 the red 50.",
+ "way_ratings_note": "30783700 carries the number 74 in OpenStreetMap, but it runs from the crossing with 73 down to the foot of the Talegga chair, where the 2026-27 plan draws the red 73; the blue 74 turns away to the training lifts above it. It is red. 473997350, 30777479, 272181405, 1029990360 and 1252982560 are run 12 Blausee (blue labels 12a to 12e), rated here because the not_same entry for Blausee Trail also hides that name. 908204590, 908204591, 514044179, 1448176900 and 1448176901 are 79, yellow. 1508003043 has no name or number in OpenStreetMap: it is the plan's red 44, along the Alpmatten lift. 30767367 (Tunnelpiste) and 467634262 (Tunnel Piste) lie on the yellow top of 57 from the Bettmerhorn, between 673729445 and 1117250901; lower down 57 is red (30767364, 1150137556). 53180704 is the blue 50 and 467634290 the red 50.",
  "not_same": [
   "Blausee Trail"
  ],
@@ -198,15 +198,6 @@
   "57b alt": "OpenStreetMap draws this stretch as a ski route; the plan has 57b red. The harder is kept until the line is confirmed as the red piste."
  },
  "changes": [
-  {
-   "run": "74",
-   "way": "30783700",
-   "from": 2,
-   "to": 1,
-   "source": "Aletsch Arena's own winter plan 2026-27 (the resort's printed flyer, made 2026-10-09, read from the copy at skimap.org 45265): all three labels of 74 are blue",
-   "date": "2026-12-22",
-   "method": "way_ratings"
-  },
   {
    "run": "Abfahrtsroute nach Fiesch",
    "from": 3,
