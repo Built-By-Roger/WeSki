@@ -1,6 +1,6 @@
 {
  "source": "Ski Santa Fe trail map by James Niehues (skimap.org map 38250, 2025), read by hand from enlarged crops; symbols and line colour",
- "fetched": "2026-11-23",
+ "fetched": "2026-12-22",
  "runs": {
   "Adventure Land": 0,
   "Adventure Land Glade": 1,
@@ -104,5 +104,6 @@
  "lifts_explained": {
   "Millennium": "spelled Millenium in OpenStreetMap",
   "Santa Fe Express High-Speed Quad": "Santa Fe Express in OpenStreetMap"
- }
+ },
+ "runs_note": "Re-read 2026-12-22 against the 2025 Niehues map (skimap.org 38250) with a second independent read: every stored rating agrees. Richards Run is the map's Richard's Run. Lehigh's Lane and Mitre are OpenStreetMap lines without a label on the map; they stay drawn, unrated and marked as not on the resort's list, until a second source settles them. Snows is the lower part of the map's 'POPE SNOWS' label. Central Park, Cornice, Gody's Glade, North Burn, Pine Flats, Sunset Bowl and Sunset Glade have no line in OpenStreetMap."
 }
