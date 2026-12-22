@@ -1,25 +1,129 @@
 {
- "source": "Canaan Valley Resort trail map",
- "fetched": "2026-12-14",
+ "source": "Canaan Valley Resort trail map 2026 on the resort's own site (canaanresort.com, 2026-Canaan-Valley-Trail-Map-Final-2.pdf), read by eye",
+ "fetched": "2026-12-22",
  "runs": {
+  "B Slope": 0,
   "Bunny Buster": 0,
+  "Canaan Slide": 1,
   "Chute": 1,
+  "Critters Crawl": 0,
+  "Cutback": 0,
   "Dark Side of the Moon": 2,
+  "Easy Does It": 1,
   "Face": 2,
   "Gravity": 2,
+  "Lower \"C\" Lift Line": 2,
   "Lower Prosperity": 2,
   "Lower Ramble": 1,
   "Lower Timber Trail": 0,
+  "Meadow 1": 2,
+  "Meadow 2": 2,
+  "Meadow 3": 2,
   "Prosperity": 2,
+  "Ramble Cutback": 0,
   "Sissy Schuss": 0,
   "Ski Daddler": 1,
   "Snow Fields": 1,
+  "The Glades": 2,
   "Timber Spur": 1,
   "Timber Trail": 0,
   "Upper \"C\" Lift Line": 2,
   "Upper Ramble": 1,
+  "Upper Spruce": 1,
+  "Upper Valley Vista": 2,
+  "Valley Vista": 1,
   "Weiss Drop": 2,
   "Weiss Way Out": 0
  },
- "blue_black": []
+ "blue_black": [],
+ "second_source": "Canaan Valley Resort trail map (older, list of 2026-12-14)",
+ "runs_note": "The 2026 map draws some runs as a dashed black line with no symbol; its key says dashed means no snowmaking, so the black is taken as the rating: C Lift Line, Glades 1 to 4, Meadow 2 and 3, Prosperity and Dark Side of the Moon. The Glades is the line next to Canaan Slide, which the map prints as Glades 1. Ski Daddler is where the map prints Buck Run (blue). Runs only on the older map keep that rating.",
+ "way_ratings": {
+  "1031681121": 1,
+  "1031681122": 1,
+  "1237430302": 2,
+  "1237430303": 2,
+  "1111908979": 2,
+  "1112161827": 2,
+  "651084695": 3,
+  "1237430327": 3,
+  "1031681126": 1
+ },
+ "way_ratings_note": "1031681121 Upper Canaan Curve and 1031681122 Upper Spruce are the map's Canaan Spruce Run (blue). 1237430302 Meadows 2 and 1237430303 Meadows 3 are second lines of Meadow 2 and Meadow 3. 1111908979 and 1112161827 Upper and Lower Spruce Run lie where the map prints Glades 3 (black). 651084695 Old Canaan Curve and 1237430327 Lower Valley Drop are not named on the map and keep their harder rating. 1031681126 Snow Fields as before.",
+ "left_untraced": [
+  "Easy Does It"
+ ],
+ "open": "Meadow 1 is one line that starts along Canaan Spruce Run (blue) before it turns down; all of it is held at black until it can be split at a rebuild.",
+ "changes": [
+  {
+   "run": "Meadow 1",
+   "from": 1,
+   "to": 2,
+   "source": "Canaan Valley Resort trail map 2026 on the resort's own site (canaanresort.com, 2026-Canaan-Valley-Trail-Map-Final-2.pdf)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "map session",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only crops of the map, without our ratings",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Meadow 2",
+   "from": 1,
+   "to": 2,
+   "source": "Canaan Valley Resort trail map 2026 on the resort's own site (canaanresort.com, 2026-Canaan-Valley-Trail-Map-Final-2.pdf)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "map session",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only crops of the map, without our ratings",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Meadows 2",
+   "from": 1,
+   "to": 2,
+   "source": "Canaan Valley Resort trail map 2026 on the resort's own site (canaanresort.com, 2026-Canaan-Valley-Trail-Map-Final-2.pdf)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "map session",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only crops of the map, without our ratings",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "The Glades",
+   "from": 1,
+   "to": 2,
+   "source": "Canaan Valley Resort trail map 2026 on the resort's own site (canaanresort.com, 2026-Canaan-Valley-Trail-Map-Final-2.pdf)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "map session",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only crops of the map, without our ratings",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Lower \"C\" Lift Line",
+   "from": 1,
+   "to": 2,
+   "source": "Canaan Valley Resort trail map 2026 on the resort's own site (canaanresort.com, 2026-Canaan-Valley-Trail-Map-Final-2.pdf)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "map session",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only crops of the map, without our ratings",
+    "date": "2026-12-22"
+   }
+  }
+ ]
 }
