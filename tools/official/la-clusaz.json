@@ -1,6 +1,6 @@
 {
- "source": "La Clusaz and Manigod piste bulletins (Lumiplan, bulletinv3.lumiplan.pro stations la-clusaz and manigod), 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "La Clusaz and Manigod piste bulletins (Lumiplan, bulletinv3.lumiplan.pro stations la-clusaz and manigod), read 2026-12-15 and again 2026-12-22",
+ "fetched": "2026-12-22",
  "runs": {
   "Airelles": 2,
   "Ancolie": 2,
@@ -9,6 +9,7 @@
   "Armoises": 1,
   "Baby Flocon": 0,
   "Balme": 1,
+  "Bergerie": 1,
   "Bergerie Variante": 2,
   "Blanchot": 2,
   "Bois": 2,
@@ -20,8 +21,10 @@
   "Choucas": 3,
   "Coeur du Village": 1,
   "Combe des Juments": 2,
+  "Coverie": 1,
   "Crintiaux": 2,
   "Crocus": 1,
+  "Croix Fry - Etale": 1,
   "Croix-Fry": 1,
   "Dahu": 2,
   "Edelweiss": 2,
@@ -35,13 +38,18 @@
   "Framboise": 1,
   "Framboises": 1,
   "Genepi": 2,
+  "Genets": 0,
   "Gentiane": 1,
   "Gentianes": 1,
   "Genêts": 0,
   "Girolles": 1,
+  "Grand Montagne": 1,
+  "Grande Montagne": 1,
+  "Guy Perillat": 1,
   "Guy Périllat": 1,
   "Jeannot": 2,
   "Joubarbes": 3,
+  "Joux": 1,
   "Jument 2000": 1,
   "Juments 2000": 1,
   "L'Aiguille": 2,
@@ -55,7 +63,7 @@
   "Le Bossonnet": 1,
   "Le Champ Bleu": 0,
   "Le Coeur Du Village": 1,
-  "Le Dahu": 1,
+  "Le Dahu": 2,
   "Le Loup": 2,
   "Le Merle": 1,
   "Le Merle variante": 1,
@@ -65,11 +73,14 @@
   "Le Neve": 2,
   "Le Plan": 1,
   "Le Plateau": 0,
+  "Le Tétras": 3,
   "Le Var": 1,
   "Les Aiglons": 1,
   "Les Bois": 2,
   "Les Choucas": 3,
   "Les Crintiaux": 2,
+  "Les Joux": 1,
+  "Les Laquais": 1,
   "Les Mélèzes": 2,
   "Les Prises": 1,
   "Liaison Grand Chamois": 1,
@@ -81,6 +92,7 @@
   "Mur du Bossonnet": 2,
   "Mur à Jules": 3,
   "Myosotis": 1,
+  "Myrtilles": 2,
   "Névé": 2,
   "P'tit Bossonnet": 0,
   "Papillons": 0,
@@ -89,12 +101,16 @@
   "Polailles": 1,
   "Riffroids": 0,
   "Roualle": 2,
+  "Régine Cavagnoud": 2,
   "Sorbiers": 2,
   "Sorbiers Bleu": 1,
   "Sorbiers Rouge": 2,
   "Stade": 2,
+  "Torchere": 2,
   "Torchère": 2,
+  "U'Fredy": 0,
   "Var": 1,
+  "Veratres": 2,
   "Verâtres": 2,
   "Vraille": 3,
   "Vrailles": 2,
@@ -131,16 +147,72 @@
   "Louveteau",
   "Merle",
   "Mélèzes",
-  "Neve",
+  "Névé",
   "P'tit Bossonnet",
   "P'tit Loup",
   "Patinoire",
   "Petit Chamois",
   "Petit Choucas",
   "Rhodos",
-  "Riffroids.",
+  "Riffroids",
   "Rosieres",
   "Stade",
   "Torchere"
+ ],
+ "map_names": {
+  "Petit Chamois": "Airelles",
+  "choucas - chamois": "Liaison Grand Chamois",
+  "chevreuil - croix fry": "Gentianes"
+ },
+ "map_names_note": "OpenStreetMap names (lift names or link names) placed on the resort's 2026-27 map by two independent readers, 2026-12-22: the run beside the Petit Chamois lift is the red Airelles, choucas - chamois is the blue Liaison Grand Chamois, chevreuil - croix fry is the upper Gentianes (blue).",
+ "way_ratings": {
+  "258666839": 1,
+  "258666840": 1,
+  "30242904": 1,
+  "30959193": 2,
+  "30959199": 1,
+  "551077690": 2
+ },
+ "way_ratings_note": "Unlabelled lines on the resort's 2026-27 map, read by two independent readers (2026-12-22): both Grand Choucas pieces are the blue run round the Petit Choucas lift; La Ruade the blue branch of Le Merle beside the Crêt du Merle gondola; juments2000 - la piaz a short red from the Jument 2000 top; loup - juments2000 the blue tail of Jument 2000; Tête Blanche crosses the Col de Balme lift where the map draws a blue Bergerie branch and a red link (the readers chose differently): the harder red is kept.",
+ "hide": {
+  "Sapins": {
+   "reason": "not on the resort's map: the slope between Stade and the Grand Choucas lift is drawn empty (2026-27 map, two readers); the piste bulletin does not list it",
+   "sources": [
+    "La Clusaz 2026-27 piste map (laclusaz.com, PLAN-Laclusaz-2027, uploaded 2026-12), read 2026-12-22",
+    "Lumiplan piste bulletins la-clusaz and manigod, read 2026-12-22"
+   ],
+   "kind": "not_on_map"
+  }
+ },
+ "notes_2026_27": "Bulletins read again 2026-12-22: Le Dahu now red (was blue): the harder red is taken. Ephémère is now listed blue: the harder red from 2026-12-15 is kept. Stade de Slalom (the Stade du Loup race area), Boarder Cross (park area) and Mini-Loup (an orange fun zone) are drawn as zones on the resort map and stay as mapped. Grand Choucas, Petit Chamois, Petit Choucas, Crête Blanche, Rhodos and Rosières are lift names on the resort map.",
+ "lifts_explained": {
+  "Flocons": "beginner lift by the Baby Flocon slope: on the resort's Lumiplan lift bulletin (2026-12-22), but no lift of this name is in OpenStreetMap, although the download covers the area",
+  "Mélèzes": "Mélèzes lift: on the resort's Lumiplan lift bulletin (2026-12-22), but no lift of this name is in OpenStreetMap, although the download covers the area"
+ },
+ "changes": [
+  {
+   "run": "Le Dahu",
+   "from": 1,
+   "to": 2,
+   "way": "30243726, 258666845, 495924775, 495924776",
+   "source": "Lumiplan piste bulletin la-clusaz (bulletinv3.lumiplan.pro), read 2026-12-22: Le Dahu listed red (blue on 2026-12-15)",
+   "date": "2026-12-22",
+   "method": "list"
+  },
+  {
+   "run": "Grand Choucas",
+   "from": 2,
+   "to": 1,
+   "way": "258666839",
+   "source": "La Clusaz 2026-27 piste map (laclusaz.com, PLAN-Laclusaz-2027): the unlabelled run beside the Petit Choucas lift, which OpenStreetMap names after the Grand Choucas lift, is drawn blue over its whole length; OpenStreetMap had this 165 m piece red",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641), reader A given only the map crops",
+   "second_read": {
+    "to": 1,
+    "by": "independent reader B given only the map crops",
+    "date": "2026-12-22"
+   }
+  }
  ]
 }
