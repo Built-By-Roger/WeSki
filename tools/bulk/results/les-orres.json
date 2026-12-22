@@ -1,8 +1,8 @@
 {
  "id": "les-orres",
  "reachable": [
-  78,
-  78
+  75,
+  75
  ],
  "auto_joins": 0,
  "rule_joins": [
@@ -11,13 +11,17 @@
  "stuck_lift_ends": [],
  "climbing_runs": 0,
  "raised": 0,
- "official": null,
+ "official": [
+  34,
+  52,
+  0
+ ],
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
  },
  "notes": [],
- "seconds": 67,
+ "seconds": 68,
  "failed": null,
- "built": "2026-12-13"
+ "built": "2026-12-22"
 }
