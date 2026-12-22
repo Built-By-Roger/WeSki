@@ -44,6 +44,6 @@
   ]
  },
  "drop_ways": {
-  "1254508477": "OpenStreetMap's 'Proposed Lift Line': a lift that was only planned. The resort's trail maps of 2025, 2023 and 2017 all leave it out. Only the part above way 1282020022 is dropped; its last 80 m stay, without a name, as the way out of 1282020022 and Vinter Bowl (split_ways)."
+  "1254508477": "OpenStreetMap's 'Proposed Lift Line': a lift that was only planned. The resort's trail maps of 2025, 2023 and 2017 all leave it out. Only the part above way 1282020022 is dropped; its last 80 m stay, without a name, as the way out of 1282020022 and Vinter Bowl (split_ways). The unnamed pieces 1282016586 and 1282020023 only led to it; the build's standing rule for unlisted dead-end pieces hides them."
  }
 }
