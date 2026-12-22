@@ -4,7 +4,7 @@
  "trail_map": {
   "season": null,
   "year": null,
-  "source": null,
+  "source": "Oberstdorf · Kleinwalsertal Bergbahnen, Anlagen- & Pistenstatus (ok-bergbahnen.com/info-service/anlagen-pistenstatus/), Skiraum Heuberg/Ifen/Walmendingerhorn, read 2026-12-22: piste number (H1-H13, W1a-W6), name and difficulty badge (leicht blue, mittel red, schwer black)",
   "url": null,
   "skimap_area": null,
   "skimap_map": null,
@@ -12,10 +12,11 @@
  },
  "feed": [],
  "ratings": {
-  "fetched": "2026-12-22"
+  "fetched": "2026-12-22",
+  "source": "Oberstdorf · Kleinwalsertal Bergbahnen, Anlagen- & Pistenstatus (ok-bergbahnen.com/info-service/anlagen-pistenstatus/), Skiraum Heuberg/Ifen/Walmendingerhorn, read 2026-12-22: piste number (H1-H13, W1a-W6), name and difficulty badge (leicht blue, mittel red, schwer black)"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
