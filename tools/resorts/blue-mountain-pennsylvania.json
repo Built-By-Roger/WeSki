@@ -49,5 +49,42 @@
  ],
  "isolated_notes": {
   "Tubing Conveyor": "rule: tubing or sledding lift"
- }
+ },
+ "rename": {
+  "Come Around Park": "Comearound Park"
+ },
+ "as_runs": [
+  "44526397",
+  "1222378183",
+  "87424108",
+  "211754256",
+  "1333094142"
+ ],
+ "way_names": {
+  "44526380": "Crossover",
+  "1222144685": "Frontier Conveyor Lifts Upper"
+ },
+ "extra_trails": [
+  {
+   "name": "Blue Baumer Glade",
+   "pts": [
+    [-75.515007, 40.809686],
+    [-75.514953, 40.810094],
+    [-75.514829, 40.810469],
+    [-75.51468, 40.810844],
+    [-75.514395, 40.81108]
+   ],
+   "glade": true
+  },
+  {
+   "name": "Sleepy Hollow Glade",
+   "pts": [
+    [-75.516446, 40.810273],
+    [-75.516315, 40.810516],
+    [-75.516501, 40.811029]
+   ],
+   "glade": true
+  }
+ ],
+ "extra_note": "Two glades on the resort's trail map (2023-24 on skibluemt.com, the same art as the 2025 paper map, skimap.org 44658) are not in OpenStreetMap and are drawn by hand over the aerial photo (approximate): Blue Baumer Glade (the gladed trees between the tops of Lazy Mile and Switchback, rejoining Lazy Mile) and Sleepy Hollow Glade (the trees below Connector at the top of Upper Main Street, down to X-ing). Crossover is OpenStreetMap's unnamed short link from the foot of Challenge across to Lower Sidewinder, where the map puts it."
 }
