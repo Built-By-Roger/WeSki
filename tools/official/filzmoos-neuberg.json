@@ -1,0 +1,22 @@
+{
+ "source": "Filzmoos winter map 2021 (skimap.org 40938). PARTIAL: only the runs named here were checked (quick check of ski routes, 2026-12-22); the resort's other runs still carry OpenStreetMap's rating",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "partial": "PARTIAL: only the runs named here were checked (quick check of ski routes, 2026-12-22); the resort's other runs still carry OpenStreetMap's rating",
+ "runs": {},
+ "way_ratings": {
+  "1011496111": 4
+ },
+ "way_ratings_note": "2026-12-22, Filzmoos winter map 2021 (skimap.org 40938): The map shows no ski route here: no readable resort source shows this run; its own name says ski route, so the harder is kept.",
+ "changes": [
+  {
+   "run": "Skiroute Halsegg",
+   "way": 1011496111,
+   "from": 2,
+   "to": 4,
+   "source": "Filzmoos winter map 2021 (skimap.org 40938)",
+   "date": "2026-12-22",
+   "method": "rule: no readable resort source shows this run; its own name says ski route, so the harder is kept"
+  }
+ ]
+}
