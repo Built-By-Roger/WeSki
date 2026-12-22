@@ -1,6 +1,6 @@
 {
- "source": "Kläppen's own piste list (klappen.se/klappen-idag, and the piste map PDF for the ski routes), 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "Kläppen's own piste list (klappen.se/klappen-idag, and the piste map PDF for the ski routes), 2026-12-15; read again 2026-12-22 (41 pistes by number and name, totals Lätt 18, Medelsvår 11, Svår 5, Mycket svår 7), with every number's colour read on the resort's piste map (klappen.se/images/pistkarta.jpg)",
+ "fetched": "2026-12-22",
  "runs": {
   "Barnbacken": 0,
   "Björnidet": 0,
@@ -47,5 +47,6 @@
   "Kläppen Snowpark railgarden": "terrain park or kids fun slope, no rating",
   "Kläppen Snowpark halfpipe": "terrain park or kids fun slope, no rating",
   "Kläppen Blue Line": "terrain park or kids fun slope, no rating"
- }
+ },
+ "runs_note": "Checked 2026-12-22: all 33 rated names agree with the piste map. Grävlingsgrytet (17) is printed green at the top and blue lower down, which is how OpenStreetMap draws it, so it is left off the list. The page's colour totals match the list plus the parks."
 }
