@@ -1,11 +1,12 @@
 {
- "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station praz-lys-sommand), 2026-12-17",
- "fetched": "2026-12-17",
+ "source": "the resort's live piste bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=praz-lys-sommand&lang=fr, updated 22/12/2026 08:28) and the data behind its interactive map (https://lumiplay.link/interactive-map/praz-de-lys-sommand/fr, embedded at espacedeslys.com/fr/plan-des-pistes, fetched 2026-12-22), checked against the resort's 2025 alpine piste map (its live.lumiplan.pro interactive map, copy on skimap.org map 39655 'Interactive map 2025'); first list 2026-12-17",
+ "fetched": "2026-12-22",
  "runs": {
   "Accès Fleury": 1,
   "Accès Mouflons": 2,
   "Accès Planey": 1,
   "Beuloz": 0,
+  "Brésy": 2,
   "Buchilles": 1,
   "Buchilles 1 (Stade de slalom)": 1,
   "Canevet": 1,
@@ -31,6 +32,7 @@
   "La Combe Perret": 3,
   "La Droséra": 1,
   "La Face": 3,
+  "la Face": 3,
   "La Mary": 0,
   "La Platière": 2,
   "Lagopède": 1,
@@ -41,9 +43,11 @@
   "Les Coqs": 1,
   "Les Fattes": 1,
   "Les Granges": 1,
+  "Les Mottes": 1,
   "Les Mouflons": 2,
   "Les Munes": 2,
   "Les Pavés": 1,
+  "Les Prèses": 1,
   "Les Sapins": 1,
   "Les Sonnailles": 2,
   "Les Terrasse": 1,
@@ -59,15 +63,16 @@
   "Pierres Rouges": 1,
   "Piste du Haut-Fleury": 3,
   "Piste du Lac": 1,
+  "Planey": 3,
   "Retour Hôtel": 1,
   "Retour Station": 1,
   "Retour station": 1,
+  "retour station": 1,
+  "Retour station Buchilles": 0,
   "Roche Pallud": 2,
   "Roy": 2,
   "Serpentine": 1,
   "Véran": 2,
-  "la Face": 3,
-  "retour station": 1,
   "Écherus": 3
  },
  "scheme": "colour",
@@ -95,5 +100,68 @@
   "TSF Véran",
   "Tapis de Beuloz",
   "Tapis de la Mary"
- ]
+ ],
+ "lifts_source": "the resort's live bulletin and interactive-map data (Lumiplan, 2026-12-22): 23 lifts. Spelt differently on our map: TK Crinta is 'Crintat', TK Echerus is 'Téléski d'Écherus', TK Platières is 'Platière', TSF Pierres Rouges is 'Pierre Rouge', TSF Praz l'Evêque is 'Praz l'Évèque', TK Fleury is 'Téléski de Fleury', TK Chevaly Droit and Gauche are 'Chevaly 1' and 'Chevaly 2' (which is which is not known), Tapis de la Mary is 'Mary'. The map's 'Piou Piou' carpet (36 m, Sommand) is not on the resort's list.",
+ "lifts_explained": {
+  "Tapis de Beuloz": "a 245 m moving carpet at the Praz de Lys beginners' area (Lumiplan data: 1470 to 1510 m), drawn on the resort's piste maps beside the Beuloz run; OpenStreetMap has no line for it, so it is not on our map (2026-12-22)",
+  "TK Crinta": "the Crintat drag lift on our map (OpenStreetMap's spelling), Sommand, beside Col de Sommand",
+  "TK Echerus": "'Téléski d'Écherus' on our map (OpenStreetMap's name), from Sommand up beside the Echerus run"
+ },
+ "map_names": {
+  "Le Haut Fleury": "Piste du Haut-Fleury"
+ },
+ "way_ratings": {
+  "318949790": 1
+ },
+ "way_ratings_note": "Brésy: the live bulletin and the interactive-map data (2026-12-22) rate the whole run blue (1950 m, 1625 to 1440 m); the resort's 2025 alpine piste map draws the upper part under the Brésy lift red and only the lower part, from near the Betex lift down to Canevet, blue. The sources disagree, so the name takes the harder, red (the map's 888 m piece from the lift top to its bottom, way 318937535, stays red), and way 318949790, the lower piece that every source draws blue, is rated blue on its own.",
+ "changes": [
+  {
+   "run": "Les Mottes",
+   "from": 1,
+   "to": 0,
+   "source": "live bulletin and interactive-map data (Lumiplan, 2026-12-22): Les Mottes blue (1170 m, 1700 to 1430 m); the resort's 2025 piste map draws Les Mottes blue on the Sommand side of the Fleury drag lift, the side where our map's piece lies (about 95 m from the lift, opposite the red Fleury and the snowpark); the older painted map served by the interactive map also draws it blue",
+   "date": "2026-12-22",
+   "method": "list, checked by position on the resort's map; made easier (OpenStreetMap red)"
+  },
+  {
+   "run": "Planey",
+   "from": 3,
+   "to": 2,
+   "source": "live bulletin and interactive-map data (Lumiplan, 2026-12-22): Planey black (1400 m, 1625 to 1370 m); the resort's 2025 piste map and the older painted map both draw Planey as a black run beside the Planey drag lift",
+   "date": "2026-12-22",
+   "method": "list, same name on both; made easier (OpenStreetMap ski route / expert, 4)"
+  },
+  {
+   "run": "Le Haut Fleury",
+   "from": 3,
+   "to": 2,
+   "source": "live bulletin and interactive-map data (Lumiplan, 2026-12-22): Piste du Haut-Fleury black (1170 m, 1970 to 1750 m); the resort's 2025 piste map and the older painted map both draw 'Piste du Haut-Fleury' as a black run from the top of the Haut Fleury chair; our map's 'Le Haut Fleury' starts at that chair top (1959 to 1727 m)",
+   "date": "2026-12-22",
+   "method": "list, matched by start and altitudes (map_names); made easier (OpenStreetMap ski route / expert, 4)"
+  }
+ ],
+ "notes": {
+  "Les Prèses": "a blue alpine run on the resort's 2025 piste map (bottom of the Les Mouflons side, 'Sur les Prèses'); the live bulletin lists 'Les Prèses' only as a Sommand cross-country trail. Our map's blue piece is kept, not hidden",
+  "Retour station Buchilles": "green on the resort's 2025 piste map (from the Buchilles and Fleury lift bottoms towards Sommand); not on the live bulletin",
+  "La Traverse": "blue on the resort's 2025 piste map, from the top of the Roy chair towards Betex; not on the live bulletin (probably listed there as Gentiane or Lagopède). Left off the list: a listed \"La Traverse\" would also rate the red piece by the loose name match. The map's red 'La Traverse (nouvelle liaison 2025)' piece is left at its OpenStreetMap red",
+  "Les Chamois": "the 2025 piste map draws 'Les Chamois' red through the forest between Les Tétras and Praz l'Evêque (the older painted map calls it 'Uble'); the live bulletin's 'Chamois' (red) is a different run at Sommand by the Buchilles lift. Our map's 'Les Chamois' (521 m red and 115 m black) is not rated from the list, so its black piece stays black",
+  "Planey (Stade de slalom)": "the slalom stadium beside Planey (dashed red on the resort's maps, not a listed run); it takes Planey's black through the name match, as before",
+  "Brésy lift": "listed as 'TSF Brésy' (chairlift) by the live bulletin and drawn with a chair by the older painted map, but drawn as a drag lift by the 2025 piste map, named 'Téléski de Brésy' on the resort's 2022 nordic map and tagged a platter in OpenStreetMap; the lift's kind on our map is left as a surface lift",
+  "same_as": "Spellings: the bulletin's Echerus, Hôtel, Pierre Rouge, La Mary, Farquet, Espace ludique de Jora and the two Les Tétras sections are our map's Écherus, L'Hôtel, Pierres Rouges, Mary, Farquet 1, Jora and Les Tétras. Matched by the bulletin's lengths and heights (Lumiplan data), same rating each time: Buchilles (blue, 600 m, 1670 to 1545 m) is Buchilles 1 (564 m, 1671 to 1539 m); Chamois (red, 680 m, 1670 to 1545 m) is Buchilles 2 (red, beside the Buchilles lift); Gentiane (blue, 1100 m, 1705 to 1500 m) is La Traverse (991 m, 1702 to 1499 m); Les Sonnailles (red, 200 m) is the red La Traverse (nouvelle liaison 2025), 297 m.",
+  "bulletin_only": "These names are in the live bulletin but on neither piste map, so they cannot be placed: Accès Fleury, Accès Mouflons, Chalune, Chemin des Moniteurs, Eterlou, Fleury B, La Clochette, La Droséra, Lagopède, Le Lys Blanc, Les Clarines, Les Coqs, Les Munes, Les Pavés, Perdrix, Serpentine. Most are probably sections or other names of runs on our map: Fleury B (blue, 520 m, 1615 to 1500 m) and Accès Fleury (blue) may be pieces by the Fleury lift such as our Les Mottes, which is blue either way; Eterlou (green, 300 m, 1460 to 1415 m) has the same length and heights as Farquet and is probably our Farquet 2, kept blue as OpenStreetMap has it (never easier on an unclear match); Les Munes (red, 1550 to 1350 m) is the name of the area of the lower Les Mouflons (red); Les Coqs (blue, 2730 m, 1700 to 1490 m) fits Liaison and Col de Sommand together. Not drawn: none has a line on the resort's maps (2026-12-22)."
+ },
+ "same_as": {
+  "Echerus": "Écherus",
+  "Hôtel": "L'Hôtel",
+  "Pierre Rouge": "Pierres Rouges",
+  "La Mary": "Mary",
+  "Farquet": "Farquet 1",
+  "Espace ludique de Jora": "Jora",
+  "Les Tétras depuis haut TSF Praz l'Evêque": "Les Tétras",
+  "Les Tétras depuis bas TSF Véran": "Les Tétras",
+  "Buchilles": "Buchilles 1 (Stade de slalom)",
+  "Chamois": "Buchilles 2",
+  "Gentiane": "La Traverse",
+  "Les Sonnailles": "La Traverse (nouvelle liaison 2025)"
+ }
 }
