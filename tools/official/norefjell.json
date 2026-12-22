@@ -1,0 +1,98 @@
+{
+ "source": "the resort's own piste map (norefjell.com/skibakker, the 2024 edition its site shows; the same as skimap.org 33126), read 2026-12-22",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "runs": {},
+ "blue_black": [],
+ "way_ratings": {
+  "256544867": 2,
+  "256544868": 2,
+  "256544866": 1,
+  "256544865": 0,
+  "256544869": 1,
+  "256544872": 1,
+  "256544873": 1,
+  "256544870": 0,
+  "256544871": 0,
+  "256548949": 0,
+  "320446444": 0,
+  "256548945": 0,
+  "1482030782": 0,
+  "256548943": 1,
+  "254344089": 1,
+  "254344094": 1,
+  "256444519": 1,
+  "256444520": 1,
+  "256444516": 1,
+  "256444518": 2,
+  "256444510": 2,
+  "256444508": 2,
+  "256444507": 2,
+  "256444509": 2,
+  "256444517": 3,
+  "256444511": 3,
+  "256444505": 3,
+  "256444504": 2,
+  "256444503": 1,
+  "256444513": 1,
+  "256444515": 4,
+  "1479062628": 2
+ },
+ "way_ratings_note": "2026-12-22: the resort's map numbers its runs and gives no names, and our lines have neither, so each line was matched by position between the lifts and rated by the colour drawn there: 28 and 27 red; 29, 24, 22, 23, 15, 16, 17, 1, 2, 7 and 12 blue; 30, 25, 26, 20, 14 and the dashed ski roads green; 4, 5, 8, 10, 11 and the loop beside 9 red; 6 and 9 black; 3 off-piste.",
+ "changes": [
+  {
+   "run": "off-piste 3 (Turistheisen base towards run 6)",
+   "way": 256444515,
+   "from": "black",
+   "to": "ski route",
+   "source": "the resort's own piste map (norefjell.com/skibakker, the 2024 edition its site shows; the same as skimap.org 33126), read 2026-12-22",
+   "date": "2026-12-22",
+   "method": "line colour, matched by position",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 4,
+    "by": "a helper given only the map image and our lines without names or colours",
+    "date": "2026-12-22",
+    "read": "3, black dashes with a white diamond, off-piste at your own risk (likely)"
+   }
+  },
+  {
+   "run": "16, the link from 15 to 17",
+   "way": 254344094,
+   "from": "green",
+   "to": "blue",
+   "source": "the resort's own piste map (norefjell.com/skibakker, the 2024 edition its site shows; the same as skimap.org 33126), read 2026-12-22",
+   "date": "2026-12-22",
+   "method": "line colour, matched by position",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 1,
+    "by": "a helper given only the map image and our lines without names or colours",
+    "date": "2026-12-22",
+    "read": "16, blue (sure)"
+   }
+  },
+  {
+   "run": "the last 80 m of 10 to the Vinkelheisen",
+   "way": 1479062628,
+   "from": "blue",
+   "to": "red",
+   "source": "the resort's own piste map (norefjell.com/skibakker, the 2024 edition its site shows; the same as skimap.org 33126), read 2026-12-22",
+   "date": "2026-12-22",
+   "method": "line colour, matched by position",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the map image and our lines without names or colours",
+    "date": "2026-12-22",
+    "read": "the end of 10, red (likely)"
+   }
+  }
+ ],
+ "notes": [
+  "2026-12-22 hand check, the first for this mountain. Three pieces get harder (`changes`), nothing gets easier. A blind second reading of 43 lines agreed (30 sure, 12 likely, 1 unsure).",
+  "Not drawn on the resort's map, kept with OpenStreetMap's colour: 256548948 and 674396099 on the Bøseter side of Fjellekspressen (blue), and the short links 674370500, 1479062604, 1482030783 and 1484425022. None is hidden: one map alone is not enough.",
+  "674410341 (Toseter top to Fjellekspressen) is a green dashed ski road on the map and stays blue. 256444517 carries the black branch of 6 above and red 5 below; the whole line stays black.",
+  "Off-piste 31 and 32 on the resort's map are not on ours. The map calls the long chairlift to the valley Norefjellheisen; OpenStreetMap calls it Hotellheisen. The resort has no typed run list."
+ ]
+}
