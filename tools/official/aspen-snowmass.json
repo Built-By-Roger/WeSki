@@ -1,6 +1,6 @@
 {
- "source": "Snowmass 2026-27 trail map (skimap.org/skimaps/view/49176), read by hand from 400 dpi tiles",
- "fetched": "2026-11-23",
+ "source": "Snowmass 2026-27 trail map (skimap.org/skimaps/view/49176), read by hand from 400 dpi tiles 2026-11-23; checked 2026-12-22 against the resort's own 2026-27 map PDF (aspensnowmass.com, 2627snowmass-map-layeredfinalweb-1.pdf, made 2026-11-24) and its grooming list (aspensnowmass.com GroomingReport feed, mountain=Snowmass); West I and West II are the list's 'West 1 & 2' (extreme) and the map's 'WEST I & II'",
+ "fetched": "2026-12-22",
  "runs": {
   "A-Line": 2,
   "AMF": 3,
@@ -26,7 +26,7 @@
   "Cirque Headwall": 3,
   "Coffee Pot": 1,
   "Coney Glade": 1,
-  "Cookies": 3,
+  "Cookies": 2,
   "Coyote Hollow": 1,
   "Creekside": 1,
   "Dallas Freeway": 1,
@@ -49,7 +49,7 @@
   "Granite": 1,
   "Green Cabin": 1,
   "Grey Wolf": 1,
-  "Grinder": 3,
+  "Grinder": 2,
   "Gunner's View": 1,
   "Hal's Hollow": 1,
   "Hang On Halvin's": 3,
@@ -111,6 +111,8 @@
   "West Face": 2,
   "West Fork": 1,
   "West Garrett": 3,
+  "West I": 3,
+  "West II": 3,
   "Whispering Jesse": 1,
   "Wildcat": 2,
   "Willy's": 3,
@@ -142,9 +144,44 @@
   "Village Express"
  ],
  "kept_harder": {
-  "Hanging Valley Glades": "the trail map read black on one look and OpenStreetMap says double; not confirmed on a close look, so the harder rating is kept",
-  "Grinder": "the trail map read black on one look and OpenStreetMap says double; not confirmed on a close look, so the harder rating is kept",
+  "Hanging Valley Glades": "confirmed 2026-12-22: the resort's grooming list (Hanging Vly Glades) says expert and its 2026-27 map PDF draws the yellow-edged expert line",
   "Frog Pond Glades": "the trail map read black on one look and OpenStreetMap says double; not confirmed on a close look, so the harder rating is kept",
-  "Cookies": "the trail map read black on one look and OpenStreetMap says double; not confirmed on a close look, so the harder rating is kept"
+  "Cabin": "Aspen Snowmass grooming list for Snowmass (aspensnowmass.com/AspenSnowmass/GroomingReport/Feed?mountain=Snowmass, read 2026-12-22) says intermediate, but the Snowmass 2026-27 trail map (aspensnowmass.com, 2627snowmass-map-layeredfinalweb-1.pdf, made 2026-11-24), read at 900 dpi 2026-12-22 draws Cabin as a plain black line with a black label: the harder rating is kept"
+ },
+ "changes": [
+  {
+   "run": "Grinder",
+   "from": 3,
+   "to": 2,
+   "source": "Aspen Snowmass grooming list for Snowmass (aspensnowmass.com/AspenSnowmass/GroomingReport/Feed?mountain=Snowmass, read 2026-12-22): advanced; Snowmass 2026-27 trail map (aspensnowmass.com, 2627snowmass-map-layeredfinalweb-1.pdf, made 2026-11-24), read at 900 dpi 2026-12-22: plain black line, label with one black diamond. Both resort sources agree; OpenStreetMap's expert was kept harder after an unclear one-look reading on 2026-11-23",
+   "date": "2026-12-22",
+   "method": "list+map"
+  },
+  {
+   "run": "Cookies",
+   "from": 3,
+   "to": 2,
+   "source": "Aspen Snowmass grooming list for Snowmass (aspensnowmass.com/AspenSnowmass/GroomingReport/Feed?mountain=Snowmass, read 2026-12-22): advanced; Snowmass 2026-27 trail map (aspensnowmass.com, 2627snowmass-map-layeredfinalweb-1.pdf, made 2026-11-24), read at 900 dpi 2026-12-22: label on the plain black line from The Edge down to Turkey Trot, no symbol. Both resort sources agree; OpenStreetMap's expert was kept harder after an unclear one-look reading on 2026-11-23",
+   "date": "2026-12-22",
+   "method": "list+map"
+  }
+ ],
+ "hide": {
+  "Pines Upper": {
+   "reason": "platter lift in The Pines neighbourhood (OpenStreetMap aerialway=platter), not joined to the resort's lifts and not one of the resort's 16 lifts",
+   "sources": [
+    "Snowmass 2026-27 trail map PDF, aspensnowmass.com 2627snowmass-map-layeredfinalweb-1.pdf (made 2026-11-24, read 2026-12-22): its text layer names the resort's lifts and has no 'Pines'",
+    "Aspen Snowmass grooming list for Snowmass (aspensnowmass.com GroomingReport feed, read 2026-12-22): not among its lift areas; the resort's lift list in this file has 16 lifts without it"
+   ],
+   "kind": "not_on_map"
+  },
+  "Pines Lower": {
+   "reason": "platter lift in The Pines neighbourhood (OpenStreetMap aerialway=platter), not joined to the resort's lifts and not one of the resort's 16 lifts",
+   "sources": [
+    "Snowmass 2026-27 trail map PDF, aspensnowmass.com 2627snowmass-map-layeredfinalweb-1.pdf (made 2026-11-24, read 2026-12-22): its text layer names the resort's lifts and has no 'Pines'",
+    "Aspen Snowmass grooming list for Snowmass (aspensnowmass.com GroomingReport feed, read 2026-12-22): not among its lift areas; the resort's lift list in this file has 16 lifts without it"
+   ],
+   "kind": "not_on_map"
+  }
  }
 }
