@@ -2,32 +2,32 @@
  "id": "aletsch-arena",
  "name": "Aletsch Arena",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": "Intermaps piste map data (winter.intermaps.com/aletsch_arena/data?lang=de, the interactive map on the resort's website): every slope with number, name and colour (ski routes stored as ski route)",
-  "url": null,
+  "source": "Aletsch Arena Winterplan 2026-27 (the resort's winter map PDF) and the Intermaps piste data behind the resort's interactive map",
+  "url": "https://www.aletscharena.ch/fileadmin/Mediendatenbank/Dokumente/Aletsch_Arena_AG/Prospekte/Winterplan_26_27_Web_01.pdf",
   "skimap_area": "990",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
   "source": "Intermaps piste map data (winter.intermaps.com/aletsch_arena/data?lang=de, the interactive map on the resort's website): every slope with number, name and colour (ski routes stored as ski route)",
-  "fetched": "2026-12-15"
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-15"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "swisstopo swissALTI3D 2 m (other 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "swiss"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "docs/MOUNTAIN_CHECKLIST.md row; aerial check with swisstopo SWISSIMAGE: above the treeline, no tree cuts to align to, no lines moved"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

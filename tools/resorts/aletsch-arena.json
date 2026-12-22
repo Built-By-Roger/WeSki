@@ -48,13 +48,16 @@
   891983237,
   891983238,
   1253731767,
-  1518765250
+  1518765250,
+  763320163,
+  859184580,
+  859184581
  ],
  "osm_bbox": [
-  8.0111,
-  46.3539,
-  8.1378,
-  46.4328
+  8.005,
+  46.3494,
+  8.151,
+  46.4369
  ],
  "dem": {
   "source": "swiss"
@@ -80,9 +83,74 @@
   "Betten Dorf - Bettmeralp"
  ],
  "isolated_lifts": [
+  "Blätz",
   "Mörel-Greich-Riederalp"
  ],
  "isolated_notes": {
-  "Mörel-Greich-Riederalp": "Valley gondola from the village of Mörel up to the resort; its bottom is in the valley with no run to it."
- }
+  "Mörel-Greich-Riederalp": "Valley gondola from the village of Mörel up to the resort; its bottom is in the valley with no run to it.",
+  "Blätz": "Beginner carpet with its own short blue run (Blätz-Fieschertal) in Fieschertal village, on the resort's lift and run list; it has no link to the rest of the ski area."
+ },
+ "way_names": {
+  "27834730": "11",
+  "27834731": "6",
+  "30695085": "12",
+  "30767344": "45",
+  "30767561": "49",
+  "30768014": "75",
+  "30768015": "75",
+  "30774761": "71",
+  "30774812": "46",
+  "30774829": "51",
+  "30783700": "74",
+  "38777967": "54",
+  "53180704": "50",
+  "53180707": "41",
+  "102219834": "3",
+  "102219840": "10",
+  "102454588": "12",
+  "102454591": "14",
+  "102454594": "12",
+  "102454603": "41",
+  "102454612": "22",
+  "467634264": "22",
+  "467634271": "45",
+  "467634290": "50",
+  "514044179": "79",
+  "673729444": "60",
+  "673729445": "57",
+  "673729446": "52",
+  "972648544": "12",
+  "1029990361": "60",
+  "1149900110": "14",
+  "1150137554": "78",
+  "1361099006": "14",
+  "1448176900": "79",
+  "1448176901": "79",
+  "1449992334": "3",
+  "859184580": "Blätz-Fieschertal",
+  "859184581": "Blätz-Fieschertal",
+  "467634298": "Trainer",
+  "31264750": "Trainer",
+  "1147444735": "Läger",
+  "467634272": "Laxeralp",
+  "1508003044": "Bättmer-Hitta",
+  "1508003045": "Bättmer-Hitta",
+  "467634291": "Flesch"
+ },
+ "way_names_notes": "These OpenStreetMap runs carry only the resort's run number (ref tag), which the build does not read; named by that number so the resort's numbered list (Winterplan 2026-27, Intermaps) rates them. 859184580 and 859184581 are the two lit beginner pieces beside the Blätz carpet in Fieschertal, the resort's run Blätz-Fieschertal (Intermaps); they lie outside OpenStreetMap's ski-area outline, so they and the carpet (763320163) are added under include_ways. Unnamed pieces named after the lift they run beside, as the resort's list names those runs: 467634298 and 31264750 run the length of Fiescheralp's Trainerlift I and II (run 91 Trainer); 1147444735 runs beside Läger II (run 42 Läger); 467634272, red in OpenStreetMap, runs from the top of Laxeralp 2 to the bottom of Laxeralp 1 (run 76 Laxeralp, red); 1508003044 and 1508003045 lie at the Bättmer-Hitta tow (run 47a). 467634291 carries the resort's number 70a (Flesch, black) as its ref and is black in OpenStreetMap.",
+ "extra_lifts": [
+  {
+   "name": "Schräglift Alpmatten",
+   "kind": "funicular",
+   "both": true,
+   "pts": [
+    [8.063407, 46.389079],
+    [8.0628612, 46.3900585]
+   ],
+   "rail": true,
+   "why": "the inclined lift in Bettmeralp village on the resort's lift list (Intermaps, 2026-27 operating times); OpenStreetMap maps it as a funicular railway (ways 27952796, 711658291, 711658290)"
+  }
+ ],
+ "building_places": "tagged",
+ "building_places_note": "Bettmeralp, Riederalp and Fiescheralp are car-free villages where OpenStreetMap names almost every chalet and holiday flat (735 of 741 places on the 2026-12-22 build); only buildings tagged as a restaurant, hotel, shop or other place are kept."
 }
