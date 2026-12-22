@@ -1,5 +1,5 @@
 {
- "source": "the panorama map of the Eben im Pongau tourist office, eben.at/pdf/Eben_Panorama_Skitourenroute_2021_22_klein.pdf (winter 2021/22, the newest one on its own site), read 2026-12-22: Popolo I red, Popolo II b red, Popolo II a blue, the \"Skiroute\" beside the six-seat chair red, Topolino I and II blue. Replaces a list from Intermaps, which is no longer used",
+ "source": "the 2026/27 panorama map of the Eben im Pongau tourist office, https://www.eben.at/pdf/eben_panorama_mit_skitourenrouten_2026_27.pdf (PDF made 2026-11-26), read 2026-12-22: Popolo I red, Popolo II b red, Popolo II a blue, the \"Skiroute\" beside the six-seat chair red, Topolino I and II blue. Its 2021/22 edition, which the second reader read, has the same pistes in the same colours. Replaces a list from Intermaps, which is no longer used",
  "fetched": "2026-12-22",
  "runs": {
   "Popolo": 2,
@@ -12,7 +12,7 @@
   "1339586870": 1
  },
  "way_ratings_note": "425728062 (\"Eben\" in OpenStreetMap) is the line the map calls \"Skiroute\", straight down beside the six-seat chair: shown as a ski route. 1339586870 is Topolino I, printed blue (the map has no green pistes)",
- "notes": "Popolo II a (425728068 and 425728061) is blue on the map, but OpenStreetMap calls every run here just \"Popolo\" and its first piece looks red, so the harder colour stays",
+ "notes": "Popolo II a (425728068 and 425728061) is blue on the map, but OpenStreetMap calls every run here just \"Popolo\" and its first piece looks red, so the harder colour stays. For the next rebuild: the map's valley lift, the new eight-seat gondola Popolo I (it replaces a double chairlift), is missing from our map",
  "second_read": {
   "by": "an independent second reader (map and our numbered lines, without our colours or names)",
   "date": "2026-12-22",
