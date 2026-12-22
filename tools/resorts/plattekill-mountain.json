@@ -5,10 +5,7 @@
  "tz": "America/New_York",
  "auto": true,
  "area_osm": "way/457771644",
- "include_ways": [
-  256602795,
-  256602796
- ],
+ "include_ways": [256602795, 256602796],
  "osm_bbox": [
   -74.6721,
   42.2757,
@@ -30,5 +27,45 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "rename": {
+  "Shredded Mozzeralla": "Shredded Mozzarella"
+ },
+ "extra_trails": [
+  {
+   "name": "Drop In",
+   "pts": [
+    [-74.659217, 42.285232],
+    [-74.657684, 42.28562],
+    [-74.656716, 42.285526]
+   ]
+  },
+  {
+   "name": "Rocket",
+   "pts": [
+    [-74.661054, 42.291177],
+    [-74.660254, 42.29158],
+    [-74.659539, 42.291622]
+   ]
+  },
+  {
+   "name": "Whiskey's Way",
+   "pts": [
+    [-74.655794, 42.292537],
+    [-74.655114, 42.2918],
+    [-74.654438, 42.2913],
+    [-74.653948, 42.29079]
+   ]
+  },
+  {
+   "name": "Rascal's Flats",
+   "pts": [
+    [-74.655108, 42.29347],
+    [-74.653761, 42.293],
+    [-74.652679, 42.2926],
+    [-74.651616, 42.292239]
+   ]
+  }
+ ],
+ "extra_note": "Drop In, Rocket, Whiskey's Way and Rascal's Flats (on the resort's 2025 trail map, plattekill.com, and its trail report, missing from OpenStreetMap) are drawn by hand on 2026-12-22, approximate: Drop In from Cat Track to the top of Horseshoe between Lower Twist and Lower Ridge Run, Rocket from Buckle Up to Sundown north of Pipeline, Whiskey's Way off Shredded Mozzarella and back onto it on the Lower Face side, Rascal's Flats from the top of Crossover to I Think I Can; placed between the runs the map shows beside them and checked against the USGS NAIP aerial photo, where the trees hide them."
 }
