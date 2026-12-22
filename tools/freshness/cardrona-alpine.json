@@ -27,7 +27,7 @@
  },
  "hand_check": {
   "date": "2026-12-22",
-  "note": "Full hand check 2026-12-22 (#617), rebuilt with --offline: new ratings file from the resort's 2026 and 2025 maps and beginners' guide; 26 runs made harder, none easier (red read as black); eye readings still need a blind second reading; doubled unnamed lead-in at Valley View dropped; lifts 10 of 10; aerial check not possible (no photo source for New Zealand)"
+  "note": "Full hand check 2026-12-22 (#617), rebuilt with --offline: new ratings file from the resort's 2026 and 2025 maps and beginners' guide; 26 runs made harder, none easier (red read as black); a blind second reading agrees with all 26; doubled unnamed lead-in at Valley View dropped; WTC and Mr. Anderson joined by approximate walks; lifts 10 of 10; aerial check not possible (no photo source for New Zealand)"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
