@@ -22579,10 +22579,10 @@
   "baseLon": -79.31056,
   "top": 913,
   "base": 688,
-  "trails": 41,
+  "trails": 43,
   "lifts": 16,
   "zones": true,
-  "bytes": 593779,
+  "bytes": 605840,
   "checked": true,
   "ext": [
    3038,
