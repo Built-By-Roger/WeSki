@@ -1,5 +1,5 @@
 {
- "source": "Purgatory Resort 2026 trail map and Colorado Couloir Lift & Terrain Expansion map (skimap.org maps 48835 and 48836), read by hand from 300 dpi tiles; line colour and symbols (EX extreme terrain stored as double black)",
+ "source": "Purgatory Resort 2026 trail map and Colorado Couloir Lift & Terrain Expansion map (skimap.org maps 48835 and 48836), read by hand from 300 dpi tiles; line colour and symbols (EX extreme terrain stored as double black); checked again 2026-12-22 against the resort's own 2026-27 PDF (Purgatory_Winter26-27_TrailMap_Website.pdf, made 2026-11-17), byte for byte the same file as skimap.org map 48835",
  "fetched": "2026-11-23",
  "runs": {
   "666": 2,
@@ -44,7 +44,6 @@
   "Gunsight": 2,
   "Gutless": 2,
   "Harris Hill Run": 1,
-  "Harris Park": 1,
   "Hermosa Parkway": 0,
   "Hoody's": 2,
   "James' Gang": 2,
@@ -117,8 +116,7 @@
   "YBR": 0,
   "Yellow Brick Road": 0,
   "Yote's Chute": 2,
-  "Zinfandel": 1,
-  "BD&M Expressway": 1
+  "Zinfandel": 1
  },
  "blue_black": [
   "Major Fun"
@@ -130,7 +128,8 @@
   "Pitchfork": "terrain park (half-pipe)",
   "Halo": "terrain park",
   "Horns": "terrain park",
-  "Animas City": "terrain park area"
+  "Animas City": "terrain park area",
+  "Harris Park": "printed on the 2026-27 map only as a small blue label beside Harris Hill Run and Peace, with no line of its own (checked 2026-12-22)"
  },
  "lifts": [
   "Colorado Couloir",
@@ -143,17 +142,15 @@
   "Needles Lift",
   "Purgatory Village Express Lift",
   "Ski School Magic Carpet",
-  "Twilight Lift"
+  "Twilight Lift",
+  "Columbine Carpet"
  ],
  "same_as": {
   "Upper Bull Run": "Bull Run",
   "YBR": "Yellow Brick Road"
  },
  "lifts_explained": {
-  "Magic carpet": "surface lift in the Columbine beginner area",
-  "Colorado Couloir": "the 2026 maps name this new lift Colorado Couloir; OpenStreetMap still calls it Gelande"
- },
- "notes": {
-  "BD&M Expressway": "OpenStreetMap draws Upper BD&M (blue) and Lower BD&M (green) as one run; the whole run takes the harder rating"
+  "Colorado Couloir": "the 2026 maps name this new lift Colorado Couloir; OpenStreetMap still calls it Gelande",
+  "Columbine Carpet": "the map's carpet 11 in the Columbine beginner area (OpenStreetMap called it Ski School Magic Carpet #10; renamed 2026-12-22)"
  }
 }

@@ -51,14 +51,236 @@
   "Angel's Road": "Angels Tread",
   "Gelande Dead End": "Gelande"
  },
- "isolated_lifts": [
-  "Columbine Lift #9",
-  "Graduate Lift #7",
-  "Ski School Magic Carpet #10"
+ "way_names": {
+  "52172071": "Upper BD&M",
+  "52172075": "Lower BD&M",
+  "378472000": "Legends Bypass"
+ },
+ "way_names_notes": {
+  "52172071": "2026-12-22 (#487): OpenStreetMap's blue BD&M Expressway piece from the top of Legends Express to the junction below Grizzly's top is the map's Upper BD&M (blue); from the resort's 2026-27 winter trail map (purgatory.ski Purgatory_Winter26-27_TrailMap_Website.pdf, made 2026-11-17, the same file as skimap.org map 48835), NAIP aerial photos and the 1 m lidar terrain",
+  "52172075": "2026-12-22 (#487): OpenStreetMap's green BD&M Expressway piece from Grizzly's top onward is the map's Lower BD&M (green line; the map's directions say 'from the top of Lifts 5 or 8, follow (green) BD&M'); from the resort's 2026-27 winter trail map (purgatory.ski Purgatory_Winter26-27_TrailMap_Website.pdf, made 2026-11-17, the same file as skimap.org map 48835), NAIP aerial photos and the 1 m lidar terrain",
+  "378472000": "2026-12-22 (#487): the unnamed blue piece that ends on Legends by the bottom of Legends Express is where the map prints Legends Bypass (blue); from the resort's 2026-27 winter trail map (purgatory.ski Purgatory_Winter26-27_TrailMap_Website.pdf, made 2026-11-17, the same file as skimap.org map 48835), NAIP aerial photos and the 1 m lidar terrain"
+ },
+ "way_tags": {
+  "52042186": {
+   "name": "Ski School Magic Carpet #10"
+  },
+  "1341325281": {
+   "name": "Columbine Carpet #11"
+  }
+ },
+ "way_tags_note": "2026-12-22 (#487), from the resort's 2026-27 winter trail map (purgatory.ski Purgatory_Winter26-27_TrailMap_Website.pdf, made 2026-11-17, the same file as skimap.org map 48835), NAIP aerial photos and the 1 m lidar terrain: the map numbers the carpet beside the Twilight base 10 (Ski School Magic Carpet) and the one in the Columbine beginner area, beside the Graduate base, 11 (Columbine Carpet); OpenStreetMap leaves the first unnamed and calls the second Ski School Magic Carpet #10",
+ "split_ways": {
+  "52172079": [
+   [
+    -107.81794,
+    37.62864
+   ],
+   "",
+   "BC"
+  ]
+ },
+ "split_ways_note": "2026-12-22 (#487): below the Yellow Brick Road crossing, the run OpenStreetMap calls Tinker's Dam is the map's BC (blue), which runs on beside the Purgatory Village Express to the base; from the resort's 2026-27 winter trail map (purgatory.ski Purgatory_Winter26-27_TrailMap_Website.pdf, made 2026-11-17, the same file as skimap.org map 48835), NAIP aerial photos and the 1 m lidar terrain",
+ "extra_trails": [
+  {
+   "name": "Flume",
+   "pts": [
+    [
+     -107.81529,
+     37.62692
+    ],
+    [
+     -107.8148,
+     37.6271
+    ],
+    [
+     -107.8142,
+     37.6273
+    ],
+    [
+     -107.8137,
+     37.6275
+    ],
+    [
+     -107.8133,
+     37.6278
+    ],
+    [
+     -107.8127,
+     37.6281
+    ]
+   ]
+  },
+  {
+   "name": "PHD",
+   "pts": [
+    [
+     -107.8137,
+     37.6275
+    ],
+    [
+     -107.8131,
+     37.62775
+    ],
+    [
+     -107.8125,
+     37.6279
+    ],
+    [
+     -107.8119,
+     37.62795
+    ]
+   ]
+  },
+  {
+   "name": "Professor",
+   "pts": [
+    [
+     -107.8128,
+     37.62805
+    ],
+    [
+     -107.8119,
+     37.62792
+    ],
+    [
+     -107.8111,
+     37.62785
+    ]
+   ]
+  },
+  {
+   "name": "Skiway",
+   "pts": [
+    [
+     -107.8151,
+     37.62935
+    ],
+    [
+     -107.8145,
+     37.6292
+    ],
+    [
+     -107.8139,
+     37.629
+    ],
+    [
+     -107.8134,
+     37.62875
+    ]
+   ]
+  },
+  {
+   "name": "Graduate",
+   "pts": [
+    [
+     -107.8133,
+     37.62868
+    ],
+    [
+     -107.8123,
+     37.6285
+    ],
+    [
+     -107.8114,
+     37.62845
+    ]
+   ]
+  },
+  {
+   "name": "Apprentice",
+   "pts": [
+    [
+     -107.8115,
+     37.62902
+    ],
+    [
+     -107.8109,
+     37.62902
+    ]
+   ]
+  },
+  {
+   "name": "Exodus",
+   "pts": [
+    [
+     -107.82921,
+     37.61768
+    ],
+    [
+     -107.82813,
+     37.61863
+    ],
+    [
+     -107.82705,
+     37.6194
+    ],
+    [
+     -107.82613,
+     37.62014
+    ],
+    [
+     -107.8252,
+     37.62088
+    ]
+   ]
+  },
+  {
+   "name": "Nature Trail",
+   "pts": [
+    [
+     -107.8268,
+     37.63275
+    ],
+    [
+     -107.8258,
+     37.6328
+    ],
+    [
+     -107.825,
+     37.6326
+    ],
+    [
+     -107.8238,
+     37.63275
+    ]
+   ]
+  },
+  {
+   "name": "Pinkerton Toll Road",
+   "pts": [
+    [
+     -107.8285,
+     37.63265
+    ],
+    [
+     -107.8275,
+     37.6331
+    ],
+    [
+     -107.8265,
+     37.6334
+    ],
+    [
+     -107.8255,
+     37.63375
+    ]
+   ]
+  }
  ],
- "isolated_notes": {
-  "Columbine Lift #9": "Columbine beginner area: its runs (Apprentice, Graduate, PHD, Professor, Flume) are on the resort's 2026 trail map but not in OpenStreetMap, so no run on our map reaches this lift; kept out of directions until they are traced (checked 2026-11-24)",
-  "Graduate Lift #7": "Columbine beginner area: its runs (Apprentice, Graduate, PHD, Professor, Flume) are on the resort's 2026 trail map but not in OpenStreetMap, so no run on our map reaches this lift; kept out of directions until they are traced (checked 2026-11-24)",
-  "Ski School Magic Carpet #10": "Columbine beginner area: its runs (Apprentice, Graduate, PHD, Professor, Flume) are on the resort's 2026 trail map but not in OpenStreetMap, so no run on our map reaches this lift; kept out of directions until they are traced (checked 2026-11-24)"
- }
+ "extra_note": "2026-12-22 (#487): approximate lines (the Rob Roy method) for runs on the resort's 2026-27 map that OpenStreetMap does not have, placed from the resort's 2026-27 winter trail map (purgatory.ski Purgatory_Winter26-27_TrailMap_Website.pdf, made 2026-11-17, the same file as skimap.org map 48835), NAIP aerial photos and the 1 m lidar terrain. Columbine beginner area: Professor beside the Columbine Lift on its south side, Graduate between the Columbine and Graduate lifts, Apprentice beside the Columbine Carpet, Flume from the bottom of Brimstone (where Styx and Lower Hades also end) down to the Columbine top, and PHD from Flume to Professor (the map's order from south to north: Flume and PHD, Professor, Columbine Lift, Graduate, Graduate Lift, Apprentice, carpet 11); Skiway from the main base over the road to the top of Graduate. Exodus between Paradise and the Purgatory Village Express, about 35 m from the lift line, as the map draws it. Nature Trail and Pinkerton Toll Road between Divinity and Yellow Brick Road, ending on Yellow Brick Road (the map's order); their exact lines are not visible on the photos (mountain-bike trails cross the meadow). All are approximate.",
+ "poi_names": {
+  "Powderhourse": "Powderhouse"
+ },
+ "skip_pois": [
+  "East Rim A",
+  "East Rim B",
+  "East Rim C",
+  "East Rim D",
+  "Eolus Building",
+  "Kendall Building",
+  "Purgatory Resort",
+  "Twilight Lift 4"
+ ],
+ "pois_note": "2026-12-22 (#487): Powderhouse spelled as the 2026-27 trail map prints it; four East Rim condo buildings, the Eolus and Kendall buildings, the resort-name marker and a building named after the Twilight lift are not places a skier looks for"
 }

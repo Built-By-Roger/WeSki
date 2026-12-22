@@ -19616,10 +19616,10 @@
   "baseLon": -107.81089,
   "top": 3293,
   "base": 2680,
-  "trails": 103,
+  "trails": 115,
   "lifts": 12,
   "zones": false,
-  "bytes": 949540,
+  "bytes": 972574,
   "checked": true,
   "ext": [
    5348,
