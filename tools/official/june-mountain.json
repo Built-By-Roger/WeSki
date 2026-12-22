@@ -1,6 +1,6 @@
 {
- "source": "June Mountain trail report (resort feed, mtnpowder.com resortId 59)",
- "fetched": "2026-11-24",
+ "source": "June Mountain trail report (resort feed, mtnpowder.com resortId 59), read again 2026-12-22: all 38 runs unchanged since 2026-11-24",
+ "fetched": "2026-12-22",
  "runs": {
   "Baby Face": 0,
   "Bodie": 1,
@@ -94,5 +94,11 @@
    "The Face",
    "The Wall"
   ]
- }
+ },
+ "map_names": {
+  "Bodle": "Bodie",
+  "Matternhorn Cutoff": "Matterhorn"
+ },
+ "map_names_note": "Bodle is a misspelling of Bodie (both blue). The Matterhorn cutoff is a 127 m link of the black Matterhorn, not in the feed by itself: kept black.",
+ "missing_note": "In the feed but not drawn: Bowling Alley and Danny's (green), Bunker Hill, Comstock, Spike Camp Trail and Surprise (blue), Gull Ridge, Slalom and The Wall (black), IQ (double black)."
 }
