@@ -3,20 +3,20 @@
  "name": "Le Lioran",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": "Le Lioran piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station le-lioran), 2026-12-15",
-  "url": null,
+  "year": 2025,
+  "source": "Le Lioran piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station le-lioran), 2026-12-15, read again 2026-12-22 (unchanged); colours also checked against the 2025 piste map (skimap.org 41616)",
+  "url": "https://files.skimap.org/w5ucugjha0fz9itpqjca17rfy1dz.jpg",
   "skimap_area": "973",
-  "skimap_map": null,
-  "read_on": "2026-12-15"
+  "skimap_map": "41616",
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Le Lioran piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station le-lioran), 2026-12-15",
-  "fetched": "2026-12-15"
+  "source": "Le Lioran piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station le-lioran), 2026-12-15, read again 2026-12-22 (unchanged); colours also checked against the 2025 piste map (skimap.org 41616)",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "IGN RGE ALTI 1 m (other 100%)"
@@ -26,7 +26,7 @@
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
+  "date": "2026-12-22",
   "note": null
  },
  "questions": [],
