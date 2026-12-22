@@ -181,6 +181,14 @@ def load(rid):
     return json.load(open(p)) if os.path.exists(p) else None
 
 
+def checked_mark(off, n):
+    """The text that marks a built map as checked against the resort's list, None without a list or when the file says
+    it covers only some runs ("partial": "<what was checked>")."""
+    if not off or off.get("partial"):
+        return None
+    return f"{off['source']}, {off['fetched']}: {n} runs checked"
+
+
 def intermaps_colour(p):
     """Colour class of an Intermaps slope popup: Swiss maps name the colour ('Skipiste (rot)'), Austrian ones the
     difficulty ('Pisten, mittel' / difficulty 'medium'). None when the entry says neither (night-skiing lines)."""

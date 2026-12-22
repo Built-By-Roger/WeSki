@@ -385,8 +385,9 @@ src = [cfg["zones_source"]] if cfg.get("zones_source") else []
 if any(k not in ("unrated", "loose ends trimmed") for k in count):
     src.append("OpenStreetMap piste tags")
 R["sources"].pop("ratings", None)
-if official:
-    R["sources"]["ratings"] = f"{official['source']}, {official['fetched']}: {official_n} runs checked"
+checked = official_ratings.checked_mark(official, official_n)
+if checked:
+    R["sources"]["ratings"] = checked
     count["official ratings"] = official_n
 R["sources"].pop("zones", None)
 if src:

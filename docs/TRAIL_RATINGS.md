@@ -12,7 +12,8 @@ A wrong rating can send someone down a run above their level, so:
   differences, official runs missing from the map, and map runs the resort does not list.
 - **A resort counts as rating-checked only when `tools/official/<id>.json` exists.** Do this for every new
   resort before it goes live. Mountains from the automatic builder may go live without one; the app then says their
-  ratings are not checked.
+  ratings are not checked. A file that covers only some runs says so with `"partial": "<what was checked>"`: its ratings
+  are applied, but the mountain does not get the rating-checked mark. Take the key out once the whole list is in.
 - Runs with no rating anywhere are flagged `u` (guess). Directions count them one level harder.
   Blue-black runs (`bb`) count as half a level above blue.
 
