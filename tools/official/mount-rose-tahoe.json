@@ -1,6 +1,6 @@
 {
  "source": "Mt. Rose Ski Tahoe 2025 trail maps (skimap.org 34810, 40152, 40153)",
- "fetched": "2026-12-14",
+ "fetched": "2026-12-22",
  "runs": {
   "Aida's": 2,
   "Around the World": 0,
@@ -64,7 +64,13 @@
   "Waterfall": 2,
   "Wild Card": 2,
   "Witches Brew": 0,
-  "Yellow Jacket": 3
+  "Yellow Jacket": 3,
+  "Nightmare": 3,
+  "Chaos": 3,
+  "Miller Time": 2,
+  "Tahoe Vista": 2,
+  "Bunker": 1,
+  "Lakeside": 0
  },
  "blue_black": [],
  "not_runs": {
@@ -84,5 +90,6 @@
  ],
  "left_untraced": [
   "Ore Cart"
- ]
+ ],
+ "runs_note": "Re-read 2026-12-22 by a second reader against the 2025 maps (skimap.org 34810, and 40152 for Macho Bowl): all 63 stored ratings agree. Six runs the map labels with a symbol that the list lacked are added at the map's rating, which is also OpenStreetMap's: Nightmare and Chaos double black, Miller Time and Tahoe Vista black, Bunker blue, Lakeside green. The glades and trees the map names without a symbol stay unrated."
 }

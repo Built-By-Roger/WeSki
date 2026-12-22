@@ -2,31 +2,31 @@
  "id": "mount-rose-tahoe",
  "name": "Mount Rose Ski Tahoe",
  "trail_map": {
-  "season": null,
+  "season": "2025-26",
   "year": 2025,
   "source": "Mt. Rose Ski Tahoe 2025 trail maps (skimap.org 34810, 40152, 40153)",
-  "url": null,
+  "url": "https://skimap.org/maps/view/34810",
   "skimap_area": "358",
   "skimap_map": "34810",
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
   "source": "Mt. Rose Ski Tahoe 2025 trail maps (skimap.org 34810, 40152, 40153)",
-  "fetched": "2026-12-14"
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-14"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "naip"
  },
  "hand_check": {
-  "date": null,
+  "date": "2026-12-22",
   "note": null
  },
  "questions": [],
