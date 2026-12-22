@@ -42,5 +42,15 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "drop_ways": {
+  "32679035": "belongs to Planai, the next ski area, whose runs now join Hauser Kaibling's in OpenStreetMap. It was not on this map before.",
+  "1381047520": "belongs to Planai, the next ski area, whose runs now join Hauser Kaibling's in OpenStreetMap. It was not on this map before.",
+  "450504638": "belongs to Planai, the next ski area, whose runs now join Hauser Kaibling's in OpenStreetMap. It was not on this map before.",
+  "450504639": "belongs to Planai, the next ski area, whose runs now join Hauser Kaibling's in OpenStreetMap. It was not on this map before.",
+  "198963074": "belongs to Planai, the next ski area, whose runs now join Hauser Kaibling's in OpenStreetMap. It was not on this map before.",
+  "674133293": "belongs to Planai, the next ski area, whose runs now join Hauser Kaibling's in OpenStreetMap. It was not on this map before.",
+  "577598210": "belongs to Planai, the next ski area, whose runs now join Hauser Kaibling's in OpenStreetMap. It was not on this map before.",
+  "32679075": "belongs to Planai, the next ski area, whose runs now join Hauser Kaibling's in OpenStreetMap. It was not on this map before."
  }
 }
