@@ -1,6 +1,6 @@
 {
  "source": "Liberty Mountain trail map (James Niehues), skimap.org map 30650 (2024), read by hand",
- "fetched": "2026-11-24",
+ "fetched": "2026-12-22",
  "runs": {
   "Adventure Alley": 0,
   "Dipsy Doodle": 0,
@@ -35,5 +35,6 @@
   "First Class Quad",
   "Snow Cat Alley",
   "Strata Quad"
- ]
+ ],
+ "runs_note": "Every symbol read a second time on the same map, 2026-12-22: no difference. The resort's website refuses automated clients, so there is no second source."
 }
