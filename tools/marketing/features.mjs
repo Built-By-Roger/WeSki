@@ -9,10 +9,10 @@
 /* global window, document, getComputedStyle */
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
+import { readFileSync, mkdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
-import { CSS, endCard, endAnim, encode, captionCredits, FPS, W, H, SCALE, SAFE_OUTLINE, safeWatch } from './social.mjs';
+import { CSS, endCard, endAnim, encode, captionCredits, saveCaptions, FPS, W, H, SCALE, SAFE_OUTLINE, safeWatch } from './social.mjs';
 import { crewInit } from './crew.mjs';
 import { Geo } from '../../src/geo.js';
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -158,13 +158,21 @@ const FEATURES = {
     caption: 'Where should we ski this weekend? 🤔 SkiWithMe scores every mountain for every day, so the best pick comes first. Today\'s and tomorrow\'s score are free; the full 7-day forecast for every mountain comes with a SkiWithMe Pass. Where are you skiing this weekend? 👇 Plus live tracking of you and your friends on the 3D map and your ski stats, all in one app. Link in bio.\n#skiing #snowboarding #skiforecast #vermont #newengland',
     cover: 6.2,
     weather: true,
-    caps: [{ from: 2.2, to: 6.6, h: 'Every mountain, <b>scored</b>', p: 'Sort by any day: the top pick comes first', small: 'Full 7-day forecast with a SkiWithMe Pass' }],
+    caps: [
+      { from: 2.2, to: 6.6, h: 'Every mountain, <b>scored</b>', p: 'Sort by any day: the top pick comes first', small: 'Full 7-day forecast with a SkiWithMe Pass' },
+      // the day's figures are a forecast: say so, with the date (from the app's "Sorted by" line); gone before the end-card fade (8.5 s)
+      { from: 6.9, to: 8.5, low: true, h: 'Forecast for <b class="fcday">the weekend</b>' },
+    ],
     steps: [
       { at: 1.6, tap: '#tabs [data-tab="forecast"]' },
       // the weekend's next day (tomorrow when today is Saturday): the app sorts the list by it
       { at: 4.2, tap: async (page) => ({ sel: '#sheet [data-act="fc-sort"]', nth: await page.evaluate(weekendCol) }) },
       // the top pick's score on that day (the first row now): the day's detail opens
-      { at: 6.8, tap: async (page) => ({ sel: '#sheet [data-act="fc-day"]', nth: await page.evaluate(weekendCol) }) },
+      { at: 6.8, tap: async (page) => ({ sel: '#sheet [data-act="fc-day"]', nth: await page.evaluate(() => {
+        const m = /Sorted by ([A-Z][a-z]{2}, [A-Z][a-z]{2} \d{1,2})/.exec(document.querySelector('#sheet').textContent);
+        if (!m) throw new Error('forecast: no "Sorted by" date on screen');
+        document.querySelectorAll('#mk .fcday').forEach((b) => { b.textContent = m[1]; });
+      }).then(() => page.evaluate(weekendCol)) }) },
     ],
   },
   offline: {
@@ -433,14 +441,6 @@ if (!opt.stills) {
   // the credits last, only those a licence asks for (docs/MARKETING_VIDEOS.md); the mountains are in the US, whose
   // weather and terrain need none
   const text = (n) => `${FEATURES[n].caption}\n\n${captionCredits([index.find((r) => r.id === FEATURES[n].id)])}`;
-  const file = path.resolve(opt.out, 'captions.txt'), old = existsSync(file) ? readFileSync(file, 'utf8') : '';
-  writeFileSync(file, (old ? old + '\n' : '') + opt.which.map((n) => `== feature-${n}.mp4\n${text(n)}\n`).join('\n'));
-  const jf = path.resolve(opt.out, 'captions.json'), list = existsSync(jf) ? JSON.parse(readFileSync(jf, 'utf8')) : [];
-  for (const n of opt.which) {
-    const e = { file: `feature-${n}.mp4`, kind: 'feature', id: FEATURES[n].id, caption: text(n), cover: `feature-${n}-cover.jpg`, sources: { forecast: null, fill: null, measured: [] } };
-    const at = list.findIndex((x) => x.file === e.file);
-    if (at >= 0) list[at] = e; else list.push(e);
-  }
-  writeFileSync(jf, JSON.stringify(list, null, 2) + '\n');
-  console.log('captions:', file, jf);
+  saveCaptions(path.resolve(opt.out), opt.which.map((n) => ({ file: `feature-${n}.mp4`, kind: 'feature', id: FEATURES[n].id, caption: text(n), cover: `feature-${n}-cover.jpg`, sources: { forecast: null, fill: null, measured: [] } })));
+  console.log('captions:', path.resolve(opt.out, 'captions.txt'));
 }

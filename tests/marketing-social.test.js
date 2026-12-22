@@ -1,8 +1,10 @@
 // Marketing videos tool (tools/marketing/social.mjs, docs/MARKETING_VIDEOS.md, issue #603):
 // unit tests for weatherCard, terrainCredit, similar, parseArgs, plan, overlay, caption, loudnorm, and daily.json.
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { weatherCard, terrainCredit, similar, parseArgs, plan, overlay, caption, parseLoudnormGain } from '../tools/marketing/social.mjs';
+import { readFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { weatherCard, terrainCredit, similar, parseArgs, plan, overlay, caption, parseLoudnormGain, saveCaptions } from '../tools/marketing/social.mjs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 const STOWE = { id: 'stowe', name: 'Stowe', region: 'Vermont, USA', tz: 'America/New_York', lat: 44.53, lon: -72.78, top: 1106, base: 390, trails: 116 };
 const JAY = { id: 'jay-peak', name: 'Jay Peak', region: 'Vermont, USA', tz: 'America/New_York', lat: 44.93, lon: -72.52, top: 1207, base: 553, trails: 81 };
@@ -193,6 +195,19 @@ describe('CLI parsing, planning, overlays, captions, and loudnorm', () => {
   it('normalizes accented mountain names in hashtags', () => {
     const card = weatherCard(VAL, makeWx(), makeHist('2026-12-19T08:00', 24, 0.5));
     expect(caption({ kind: 'weather', resort: VAL, card })).toContain('#valdisere');
+  });
+
+  it('keeps every video\'s caption when two tools write to one folder', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'captions-'));
+    try {
+      saveCaptions(dir, [{ file: 'weather-stowe-2026-12-23.mp4', kind: 'weather', id: 'stowe', caption: 'A' }]);
+      saveCaptions(dir, [{ file: 'feature-crew.mp4', kind: 'feature', id: 'killington', caption: 'B' }]);
+      saveCaptions(dir, [{ file: 'weather-stowe-2026-12-23.mp4', kind: 'weather', id: 'stowe', caption: 'A2' }]);
+      const list = JSON.parse(readFileSync(join(dir, 'captions.json'), 'utf8'));
+      expect(list.map((e) => [e.file, e.caption])).toEqual([['weather-stowe-2026-12-23.mp4', 'A2'], ['feature-crew.mp4', 'B']]);
+      expect(readFileSync(join(dir, 'captions.txt'), 'utf8')).toBe('== weather-stowe-2026-12-23.mp4\nA2\n\n== feature-crew.mp4\nB\n');
+      expect(readFileSync(join(dir, 'feature-crew.txt'), 'utf8')).toBe('B\n');
+    } finally { rmSync(dir, { recursive: true, force: true }); }
   });
 
   it('parses loudnorm JSON and handles -inf silent tracks without NaN/Infinity', () => {
