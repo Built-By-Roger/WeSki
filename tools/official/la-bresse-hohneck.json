@@ -37,12 +37,6 @@
  "map_names": {
   "Belle-Hutte": "Belle Hutte"
  },
- "keep_live": {
-  "48066462": 1,
-  "204515097": 1,
-  "200512292": 2
- },
- "keep_live_note": "Chaume (way 48066462, blue), Kastelberg Variante (way 204515097, blue) and Traversée (way 200512292, red) were on the resort's Lumiplan interactive map on 2026-12-15, but neither the resort's live piste list nor its 2026-27 printed map shows them on 2026-12-22 (the list has 29 pistes, the 2026-12-15 one 31 plus Belle Hutte). They are kept at the colours the resort gave them on 2026-12-15 rather than left to OpenStreetMap. Whether they should still be shown at all (the existence rule) is an open question for the hand check: they may be closed or merged into neighbours this season.",
  "not_runs": {},
  "left_untraced": {},
  "left_untraced_note": "Every run on the resort's list has a line on this map.",
@@ -54,6 +48,14 @@
    "source": "labresse.labellemontagne.com/fr/ouverture-des-pistes/ live piste list 2026-12-22 (Artimont sector: 'Belle Hutte', BLUE); resort's 2026-27 printed piste map (LBH_plan-des-pistes_H2026-27.pdf): 'Belle Hutte' drawn and labelled in blue from the L'Anicé / Blanchemer junction down to the Belle Hutte base, east of the Belle Hutte chair",
    "date": "2026-12-22",
    "method": "easier change, two separate reads that agree: (1) the level field of the resort's live list, (2) the printed map read by eye at 400 dpi with the line colour counted by pixel (blue). OpenStreetMap's red 'Belle-Hutte' (ways 630629982, 1043636149, 48066481, 549921506, 719 m) runs from 1010 m to the Belle Hutte chair's bottom station beside the chair, the same line"
+  },
+  {
+   "run": "Chaume, Kastelberg Variante, Traversée",
+   "from": "drawn",
+   "to": "hidden",
+   "source": "the operator's live piste list, labresse.labellemontagne.com/fr/ouverture-des-pistes (2026-12-22); the resort's 2026-27 printed piste map, LBH_plan-des-pistes_H2026-27.pdf (read 2026-12-22)",
+   "date": "2026-12-22",
+   "method": "two resort sources leave them out (existence rule)"
   }
  ],
  "lifts": [
@@ -78,5 +80,31 @@
   "Chitelet 1": "the map's 'Le Chitelet' chairlift",
   "Chitelet 2": "the map's 'Chitelet' surface lift",
   "Petit Artimont 1": "the map's 'Petit Artimont' chairlift"
+ },
+ "hide": {
+  "Chaume": {
+   "reason": "on the resort's map of 2026-12-15 but on neither its current piste list nor its 2026-27 piste map",
+   "kind": "not_on_list",
+   "sources": [
+    "the operator's live piste list, labresse.labellemontagne.com/fr/ouverture-des-pistes (2026-12-22)",
+    "the resort's 2026-27 printed piste map, LBH_plan-des-pistes_H2026-27.pdf (read 2026-12-22)"
+   ]
+  },
+  "Kastelberg Variante": {
+   "reason": "on the resort's map of 2026-12-15 but on neither its current piste list nor its 2026-27 piste map",
+   "kind": "not_on_list",
+   "sources": [
+    "the operator's live piste list, labresse.labellemontagne.com/fr/ouverture-des-pistes (2026-12-22)",
+    "the resort's 2026-27 printed piste map, LBH_plan-des-pistes_H2026-27.pdf (read 2026-12-22)"
+   ]
+  },
+  "Traversée": {
+   "reason": "on the resort's map of 2026-12-15 but on neither its current piste list nor its 2026-27 piste map",
+   "kind": "not_on_list",
+   "sources": [
+    "the operator's live piste list, labresse.labellemontagne.com/fr/ouverture-des-pistes (2026-12-22)",
+    "the resort's 2026-27 printed piste map, LBH_plan-des-pistes_H2026-27.pdf (read 2026-12-22)"
+   ]
+  }
  }
 }
