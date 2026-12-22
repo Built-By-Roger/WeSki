@@ -10407,14 +10407,14 @@
   "baseLon": 12.74892,
   "top": 868,
   "base": 601,
-  "trails": 30,
+  "trails": 31,
   "lifts": 13,
   "zones": false,
-  "bytes": 660849,
+  "bytes": 622686,
   "checked": true,
   "coarse": true,
   "ext": [
-   4144,
+   3738,
    3668
   ]
  },
