@@ -1,6 +1,6 @@
 {
- "source": "Bardonecchia piste map 2025-27 (skimap.org 47732), read from the image",
- "fetched": "2026-12-15",
+ "source": "Bardonecchia's own 25-26 ski map, https://www.bardonecchiaski.com/en/skiarea/ski-map (image skimap-25-26-9-stampa, read 2026-12-22 at 3681 px from enlarged crops; pistes numbered with colour signs); earlier: piste map 2025-27 (skimap.org 47732)",
+ "fetched": "2026-12-22",
  "runs": {
   "1": 1,
   "2": 1,
@@ -41,7 +41,9 @@
   "Sole": 2,
   "Thabor": 2,
   "Vallon Cros": 3,
-  "Vallon Cros alta": 2
+  "Vallon Cros alta": 2,
+  "Beauvoir": 3,
+  "Clos Melezet": 1
  },
  "scheme": "colour",
  "not_runs": {
@@ -69,5 +71,6 @@
   "7 Baby 3 (carpet)",
   "8 Baby 4 (carpet)",
   "9 Les Arnauds (2-seat chair)"
- ]
+ ],
+ "notes": "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): every Colomion, Les Arnauds and Melezet piste agrees with the resort's 25-26 map; runs that change colour along the way (Olimpica, Guglia Rossa) keep the harder. The built map leaves out the whole Jafferau sector (lifts Bardonecchia-Frejusia, 6 Gigante, Ban, Challier, Jafferau Baby, and its 13 runs plus 31 Beauvoir, black): the next rebuild needs the map box widened to Jafferau, with a fresh extract. Roccette is black on the built map (OpenStreetMap) but the resort's map shows 4 Roccette red beside a black stretch marked 6 alta; which OpenStreetMap line is which is unclear, so it stays black."
 }
