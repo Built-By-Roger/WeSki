@@ -1,24 +1,62 @@
 {
- "source": "San Bernardino interactive map data (winter.intermaps.com/san_bernardino/data): piste number, name and difficulty",
- "fetched": "2026-12-15",
+ "source": "San Bernardino map 2024/25 (skimap.org 30769), Pian Cales run list: A Snowli Park green, B San Bernardino blue, C Acubona blue, D Pista FIS Slalom red, E Wörel red",
+ "second_source": "San Bernardino map 2023/24 (skimap.org 25488): the same letters and colours. Both read twice, the second time by a reader given only the pictures",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
  "runs": {
-  "1. Lares": 1,
-  "10. Gare": 1,
-  "11. Omenit": 2,
-  "12. Al Mur": 3,
-  "13. Mucia": 2,
-  "2. Tre Omen": 2,
-  "3. Pan de Zucher": 2,
-  "5. Fracch": 4,
-  "6. Stabi": 1,
-  "7. Motton": 2,
-  "8. Rotond": 1,
-  "9. Traversa": 2,
-  "B. Pian Cales - San Bernardino": 1,
-  "C. Pian Cales - Acubona": 1,
-  "D. Pian Cales - FIS Slalom": 2,
-  "E. Pian Cales - Wörel": 2,
-  "San Bernardino": 2
+  "Acubona": 1,
+  "FIS Slalom": 2,
+  "San Bernardino": 1,
+  "Wörel": 2
  },
- "scheme": "colour"
+ "changes": [
+  {
+   "run": "San Bernardino",
+   "way": 646495468,
+   "from": 2,
+   "to": 1,
+   "source": "San Bernardino map 2024/25 (skimap.org 30769), Pian Cales run list: B San Bernardino blue; San Bernardino map 2023/24 (skimap.org 25488): the same",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "reading of the map at high zoom",
+   "second_read": {
+    "to": 1,
+    "by": "second reader given only the map picture",
+    "date": "2026-12-22"
+   },
+   "note": "the red had come from run 4 San Bernardino at Confin, another area with its own map"
+  },
+  {
+   "run": "San Bernardino",
+   "way": 1098539713,
+   "from": 2,
+   "to": 1,
+   "source": "San Bernardino map 2024/25 (skimap.org 30769), Pian Cales run list: B San Bernardino blue; San Bernardino map 2023/24 (skimap.org 25488): the same",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "reading of the map at high zoom",
+   "second_read": {
+    "to": 1,
+    "by": "second reader given only the map picture",
+    "date": "2026-12-22"
+   },
+   "note": "the red had come from run 4 San Bernardino at Confin, another area with its own map"
+  },
+  {
+   "run": "San Bernardino",
+   "way": 1098539714,
+   "from": 2,
+   "to": 1,
+   "source": "San Bernardino map 2024/25 (skimap.org 30769), Pian Cales run list: B San Bernardino blue; San Bernardino map 2023/24 (skimap.org 25488): the same",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "reading of the map at high zoom",
+   "second_read": {
+    "to": 1,
+    "by": "second reader given only the map picture",
+    "date": "2026-12-22"
+   },
+   "note": "the red had come from run 4 San Bernardino at Confin, another area with its own map"
+  }
+ ]
 }
