@@ -1,9 +1,24 @@
 {
- "source": "Salzburger Sportwelt interactive map data (winter.intermaps.com/salzburger_sportwelt/data), Monte Popolo entries: piste name and difficulty",
- "fetched": "2026-12-15",
+ "source": "the panorama map of the Eben im Pongau tourist office, eben.at/pdf/Eben_Panorama_Skitourenroute_2021_22_klein.pdf (winter 2021/22, the newest one on its own site), read 2026-12-22: Popolo I red, Popolo II b red, Popolo II a blue, the \"Skiroute\" beside the six-seat chair red, Topolino I and II blue. Replaces a list from Intermaps, which is no longer used",
+ "fetched": "2026-12-22",
  "runs": {
   "Popolo": 2,
-  "Topolino": 1
+  "Topolino": 1,
+  "Skiroute": 4
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "425728062": 4,
+  "1339586870": 1
+ },
+ "way_ratings_note": "425728062 (\"Eben\" in OpenStreetMap) is the line the map calls \"Skiroute\", straight down beside the six-seat chair: shown as a ski route. 1339586870 is Topolino I, printed blue (the map has no green pistes)",
+ "notes": "Popolo II a (425728068 and 425728061) is blue on the map, but OpenStreetMap calls every run here just \"Popolo\" and its first piece looks red, so the harder colour stays",
+ "second_read": {
+  "by": "an independent second reader (map and our numbered lines, without our colours or names)",
+  "date": "2026-12-22",
+  "read": "not mirrored, two fixed points agree. 2 (425728062): red, words \"Skiroute\", sure. 10 (1339586870): blue, \"Topolino I\", sure. 1 (425728061): blue, \"Popolo II a\", sure. 7 (425728068): red at the top, then blue, unsure. 4 (425728064): red, \"Popolo II b\", its lowest part blue. 3 (425728063) and 6 (425728067): red. 5, 8, 9, 11: blue"
+ },
+ "map_names": {
+  "Eben": "Skiroute"
+ }
 }
