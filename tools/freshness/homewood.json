@@ -3,12 +3,12 @@
  "name": "Homewood",
  "trail_map": {
   "season": "2026-27",
-  "year": null,
+  "year": 2026,
   "source": "Homewood 2026-27 trail map with the Homewood Gondola (skimap.org map 43085), read by hand",
-  "url": null,
+  "url": "https://skimap.org/maps/view/43085",
   "skimap_area": "545",
   "skimap_map": "43085",
-  "read_on": "2026-11-23"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
@@ -16,17 +16,17 @@
   "fetched": "2026-11-23"
  },
  "osm": {
-  "built": "2026-11-23"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "naip"
  },
  "hand_check": {
-  "date": null,
+  "date": "2026-12-22",
   "note": null
  },
  "questions": [],
