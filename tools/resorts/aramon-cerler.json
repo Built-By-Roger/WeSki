@@ -51,23 +51,91 @@
  "terrain_shares": {
   "30m": 100.0
  },
- "isolated_lifts": [],
- "isolated_notes": {},
+ "isolated_lifts": [
+  "Ampriu Park",
+  "Telecabina Benasque - Cerler"
+ ],
+ "isolated_notes": {
+  "Ampriu Park": "the carpet of the Ampriu Park snow-play and sledging area at the Ampriu base (resort snow report: Ampriu Park carpet; trail map: the park beside Trineos); no ski run starts at its top (2026-12-22)",
+  "Telecabina Benasque - Cerler": "rule: not joined to the rest of the lifts on the map"
+ },
  "links": [
   [
    "trail:Ampriu (bottom)",
    "Telesilla Ampriu (base)"
-  ],
-  [
-   "Telecabina Benasque - Cerler (top)",
-   "Telesilla El Molino (base)"
   ]
  ],
  "links_notes": {
-  "trail:Ampriu (bottom) -> Telesilla Ampriu (base)": "the Ampriu run ends at the Batisielles base of the Ampriu area; the Ampriu chair starts about 300 m further on in the same car-park area and stands 7 m lower",
-  "Telecabina Benasque - Cerler (top) -> Telesilla El Molino (base)": "the Benasque gondola arrives in Cerler village about 190 m from the base of the El Molino chair; skiers walk between the two stations"
+  "trail:Ampriu (bottom) -> Telesilla Ampriu (base)": "the Ampriu run ends at the Batisielles base of the Ampriu area; the Ampriu chair starts about 300 m further on in the same car-park area and stands 7 m lower"
  },
  "two_way_lifts": [
   "Telecabina Benasque - Cerler"
- ]
+ ],
+ "links_note_removed": "2026-12-22: the link from the Benasque - Cerler gondola top to the El Molino chair was taken out while the gondola is hidden (not running until 2027-01-18); put it back when the gondola opens: ['Telecabina Benasque - Cerler (top)', 'Telesilla El Molino (base)'], the stations about 190 m apart in Cerler village.",
+ "way_names": {
+  "1516572294": "Infantil",
+  "1516572295": "Turberes",
+  "1530376076": "Deb. Remáscaro",
+  "1516572300": "Ampriu Park"
+ },
+ "way_names_notes": {
+  "1516572294": "unnamed beginner slope along the Infantil carpet (snow report: Infantil, green, Ampriu)",
+  "1516572295": "unnamed beginner slope along the Turberes carpet (snow report: Turberes, green, Ampriu)",
+  "1530376076": "OpenStreetMap names the slope after the Ansils carpet beside it; the snow report lists that carpet as a lift and the slope by the Remáscaro bar in Cerler village as Deb. Remáscaro (green)",
+  "1516572300": "unnamed carpet at the Ampriu Park snow area (snow report lift: Ampriu Park)"
+ },
+ "extra_trails": [
+  {
+   "name": "La Canal",
+   "pts": [
+    [
+     0.5622383,
+     42.5456381
+    ],
+    [
+     0.5628,
+     42.548
+    ],
+    [
+     0.5634,
+     42.5505
+    ],
+    [
+     0.5642,
+     42.5528
+    ],
+    [
+     0.5652,
+     42.5548
+    ],
+    [
+     0.5665,
+     42.5565
+    ],
+    [
+     0.5688122,
+     42.5575591
+    ]
+   ]
+  }
+ ],
+ "extra_note": "2026-12-22 (#487): La Canal (black) is on the resort's trail map (aramon.com cerler-mapa-pistas-big.jpg, 2026-11-12) and its snow report but not in OpenStreetMap. The map draws it leaving Canal Amplla high up and running down between Canal Amplla and Las Codornices, crossing Falda Gallinero, to the Ampriu base; drawn so, from Canal Amplla's turn north to its last stretch. Approximate.",
+ "skip_pois": [
+  "Edificio 1",
+  "Edificio 2",
+  "Edificio 3",
+  "Edificio Ampriu I",
+  "Edificio Ball-Benás",
+  "Edificio El Nogueret",
+  "Edificio Ixarso",
+  "Edificio La Granja",
+  "Edificio Perramó",
+  "Edificio Ribagorza",
+  "Residencial Salenques",
+  "Centro de Enseñanza Primaria",
+  "Centro de Enseñanza Secundaria",
+  "Immopremium",
+  "Telecabina Benasque-Cerler"
+ ],
+ "pois_note": "Dropped (2026-12-22): apartment blocks (Edificio ..., Residencial Salenques), two schools, an estate agent, and the station of the Benasque - Cerler gondola, which is not running yet (opening 2027-01-18; put it back with the gondola)."
 }

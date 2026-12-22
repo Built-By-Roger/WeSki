@@ -1158,10 +1158,10 @@
   "baseLon": 0.52599,
   "top": 2619,
   "base": 1128,
-  "trails": 70,
+  "trails": 73,
   "lifts": 21,
   "zones": true,
-  "bytes": 1652401,
+  "bytes": 1662804,
   "checked": true,
   "coarse": true,
   "ext": [

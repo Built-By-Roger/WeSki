@@ -1,7 +1,8 @@
 {
- "source": "the resort's snow report page (aramon.com/cerler/partes/parteNieve), 2026-12-17",
- "fetched": "2026-12-17",
+ "source": "the resort's snow report page (aramon.com/cerler/partes/parteNieve), issued 2026-12-21, read 2026-12-22; the resort's trail map (aramon.com cerler-mapa-pistas-big.jpg, 2026-11-12)",
+ "fetched": "2026-12-22",
  "runs": {
+  "Abedules": 1,
   "Ampriu": 1,
   "Ardillas": 2,
   "Barraina": 3,
@@ -9,14 +10,16 @@
   "Basibé": 1,
   "BoarderCross": 2,
   "Boardercross": 2,
+  "Bosque Encantado": 0,
   "Cabanera": 1,
-  "Camino Les Pllanes": 1,
   "Camino del Sarrau": 2,
+  "Camino Les Pllanes": 1,
   "Canal Amplla": 3,
   "Canal de Gallinero": 2,
   "Canal del Gallinero": 2,
   "Cantal": 2,
   "Chinebros": 2,
+  "Cibollés": 4,
   "Cogulla": 2,
   "Cresta": 3,
   "Cronoslalom": 2,
@@ -38,6 +41,7 @@
   "Farnuserals": 1,
   "Fetiella": 2,
   "Fontanals": 0,
+  "Funny Track": 1,
   "Güelles": 2,
   "Infantil": 0,
   "Ixarsos": 1,
@@ -84,5 +88,93 @@
   "Urogallo": 1,
   "Águilas": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "1512201170": 2
+ },
+ "way_ratings_note": "Abedules: the resort lists it blue, and OpenStreetMap has its two long pieces easy, but the short top piece from the Robellons area (way 1512201170, 391 m) intermediate. It is kept red: whether that piece is the blue run or a red link the sources do not settle, and a rating is never made easier on an unclear reading.",
+ "same_as": {
+  "Canal de Gallinero": "Canal del Gallinero",
+  "El Sarrau": "Sarrau",
+  "Els Fallas": "Les Falles",
+  "La Cabanera": "Cabanera",
+  "La Fetiella": "Fetiella",
+  "Las Torcaces": "Torcaces",
+  "Nou Fons": "Nou Fonts",
+  "Pala Dreta": "La Pala Dreta",
+  "Rabosa": "La Rabosa",
+  "Robellóns": "Robellons"
+ },
+ "changes": [
+  {
+   "run": "Funny Track",
+   "from": 2,
+   "to": 1,
+   "source": "https://www.aramon.com/cerler/partes/parteNieve (the resort's snow report, issued 15:42 on 2026-12-21, read 2026-12-22)",
+   "date": "2026-12-22",
+   "method": "the resort lists Funny Track blue (a special track, Ampriu sector); OpenStreetMap gives it no rating, so the map's red was a guess"
+  },
+  {
+   "run": "Bosque Encantado",
+   "from": 1,
+   "to": 0,
+   "source": "https://www.aramon.com/cerler/partes/parteNieve (the resort's snow report, issued 15:42 on 2026-12-21, read 2026-12-22)",
+   "date": "2026-12-22",
+   "method": "the resort lists Bosque Encantado green (children's forest trail); OpenStreetMap gives it no rating, so the map's blue was a guess"
+  }
+ ],
+ "hide": {
+  "Telecabina Benasque - Cerler": {
+   "reason": "the new gondola from Benasque is not running yet: OpenStreetMap gives it opening_date 2027-01-18, and the resort's snow report and trail map do not show it. Remove this entry when it opens.",
+   "sources": [
+    "OpenStreetMap way 1503685096 (opening_date=2027-01-18, read 2026-12-22)",
+    "https://www.aramon.com/cerler/partes/parteNieve (the resort's snow report, issued 15:42 on 2026-12-21, read 2026-12-22): not among its 19 lifts",
+    "https://aramon.com/estaticos/userfiles/image/cerler-mapa-pistas-big.jpg (the resort's trail map, linked from aramon.com/cerler/conoce-la-estacion-cerler.html, file dated 2026-11-12, read 2026-12-22): not drawn"
+   ],
+   "kind": "not_on_map"
+  },
+  "Telesilla Ampriu": {
+   "reason": "an old 2-seat chair OpenStreetMap draws from the Ampriu base to the top of the Sarrau chair; the resort shows only the Batisielles chair on that line",
+   "sources": [
+    "https://www.aramon.com/cerler/partes/parteNieve (the resort's snow report, issued 15:42 on 2026-12-21, read 2026-12-22): not among its 19 lifts (Ampriu sector: Batisielles, Pico Gallinero, Basibé, two drags, three carpets)",
+    "https://aramon.com/estaticos/userfiles/image/cerler-mapa-pistas-big.jpg (the resort's trail map, linked from aramon.com/cerler/conoce-la-estacion-cerler.html, file dated 2026-11-12, read 2026-12-22): one chair from the Ampriu base, labelled Batisielles, beside the Ampriu I and II drags"
+   ],
+   "kind": "not_on_map"
+  }
+ },
+ "lifts": [
+  "El Molino",
+  "Robellons",
+  "Cogulla",
+  "Rincón del Cielo",
+  "Sarrau",
+  "Puentet",
+  "Snowpark",
+  "Caragol",
+  "Rabachol",
+  "Ansils",
+  "Batisielles",
+  "Pico Gallinero",
+  "Basibé",
+  "Debutantes Ampriu I",
+  "Debutantes Ampriu II",
+  "Turberes",
+  "Infantil Ampriu",
+  "Ampriu Park",
+  "Castanesa"
+ ],
+ "lifts_explained": {
+  "Snowpark": "OpenStreetMap's Terrain Park drag lift",
+  "Pico Gallinero": "OpenStreetMap's Telesilla Gallinero",
+  "Debutantes Ampriu I": "OpenStreetMap's Ampriu I platter",
+  "Debutantes Ampriu II": "OpenStreetMap's Ampriu II platter",
+  "Infantil Ampriu": "OpenStreetMap's Infantil carpet"
+ },
+ "notes": [
+  "Run colours read from the snow report (75 pistes by sector, every colour as stored) and checked on the trail map.",
+  "La Canal (black, Ampriu) is not in OpenStreetMap; drawn as an approximate line from the trail map (config extra_trails).",
+  "Infantil and Turberes (green) are OpenStreetMap's unnamed beginner slopes beside the carpets of those names, and Deb. Remáscaro (green) the slope beside the Ansils carpet by the Remáscaro bar in Cerler village; named on those lines (config way_names).",
+  "Not placed: Puentet (green, the slope of the Puentet drag; OpenStreetMap has only short unnamed pieces there) and Snowpark (red; OpenStreetMap draws it as a park area with its drag lift, not a run line). Cibollés is an itinerary not in OpenStreetMap.",
+  "Zona Snowy and Snowspeed are on the resort's special-areas list, without a colour; kept as OpenStreetMap rates them (green)."
+ ]
 }
