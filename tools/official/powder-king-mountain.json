@@ -65,6 +65,7 @@
   "Around the Horn is green in the run report and blue on the trail map; it stays blue, the harder.",
   "Every line was compared with the drawn map by position; the names sit on the right runs.",
   "Elevator Shaft (out of bounds) (1357902262) is in neither the run report nor the trail map, and its own name says it is outside the ski area; it stays double black until the rebuild.",
-  "Lifts: the resort's Triple Chair, T-Bar and Handle Tow are our Powder King Triple Chair, Alpine and Handle Tow; no lift list is stored because the names differ."
+  "Lifts: the resort's Triple Chair, T-Bar and Handle Tow are our Powder King Triple Chair, Alpine and Handle Tow; no lift list is stored because the names differ.",
+  "A blind second reading (2026-12-22, our lines without names or colours beside the resort's map) found no line of ours easier than on the map; Lower Roll Over Beethoven is green on it. The Drop Off is black by the run report only."
  ]
 }
