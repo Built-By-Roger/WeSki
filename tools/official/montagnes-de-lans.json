@@ -1,6 +1,6 @@
 {
- "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station lans-en-vercors), 2026-12-17",
- "fetched": "2026-12-17",
+ "source": "the resort's live piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station lans-en-vercors, updated 2026-12-22), and its own piste map PDF, linked from skipass.lansenvercors.com/fr/plandespisteslans (https://skipass.lansenvercors.com/media/v/e5f39c8fd8/download/lansenvercorsb2c/cms/media/S%C3%A9lection%20photos%20e-liberty/Plan%20Piste/REML_PlAN_DES_PISTES_web.pdf, made 2024-11-18, the newest it publishes), read from enlarged crops; both read 2026-12-22",
+ "fetched": "2026-12-22",
  "runs": {
   "Bartavelles": 1,
   "Belvédère": 1,
@@ -56,7 +56,9 @@
   "Stade de Slalom": 2,
   "Tétras": 3,
   "Écureuils": 1,
-  "Éterlou": 1
+  "Éterlou": 1,
+  "Combe Oursière": 4,
+  "Coq de Bruyère": 4
  },
  "scheme": "colour",
  "lifts": [
@@ -72,5 +74,11 @@
   "LES TROIS BUISSONS",
   "LES VIRETS",
   "ROCHE ROUSSE"
+ ],
+ "confirm": {
+  "Rhodos": "the blue run the resort's map labels 'border cross', beside Martagons from the top of the Sierre lift (its legend: 1 border cross); OpenStreetMap has it blue under the name Rhodos"
+ },
+ "notes": [
+  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): the live bulletin gives the same colours as before for every run, and the piste map agrees. Combe Oursière and Coq de Bruyère are added as ski routes: the map draws them dotted for their whole length ('itinéraire de ski non damé non sécurisé', not groomed and not secured) and the bulletin lists them without a colour. The lower half of Combe Oursière goes from red to ski route at the rebuild. Gentianes keeps red all the way: both sources colour its lowest part (below the Virets mid slope) blue, but OpenStreetMap gives every piece the same name. 12 of 12 lifts."
  ]
 }
