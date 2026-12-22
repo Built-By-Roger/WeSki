@@ -1,6 +1,6 @@
 {
  "source": "Bridger Bowl winter trail map (skimap.org map 37947, 2025), read by hand at 150 and 400 dpi",
- "fetched": "2026-11-23",
+ "fetched": "2026-12-22",
  "runs": {
   "Alpine Access": 1,
   "Alpine Easy Access": 0,
@@ -99,5 +99,6 @@
   "Sundog",
   "Sunnyside",
   "Virginia City"
- ]
+ ],
+ "runs_note": "Re-read 2026-12-22 by a second reader against the same 2025 map and the 2025 Ridge terrain guide (skimap.org 45773): every run with a symbol agrees. Mundy's Bowl, Slushman's Ravine, The Nose, Fingers, Bridger Gully and Apron are Ridge Terrain areas (gates, transceiver, experts only) with no symbol on either; they stay double black. Glenn's Glade is green text with no symbol, stored green."
 }
