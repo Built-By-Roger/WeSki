@@ -14,7 +14,7 @@ Built 2026-12-22 by tools/pipeline.py. Terrain: reused from the work folder.
 - info: audit: flat black: 1
 - info: change from the previous build: runs 44 -> 41, km 25.2 -> 25.0
 - pass: ratings checked against the resort's own list  
-  19 on the list, 25 matched, 1 corrected from OpenStreetMap
+  19 on the list, 25 matched, 0 corrected from OpenStreetMap
 - pass: height gate: summit and base against the live map (limit 25 m)
 - pass: 1 ratings changed against the live map
 - pass: reachable from the base: 42 of 42 run pieces
