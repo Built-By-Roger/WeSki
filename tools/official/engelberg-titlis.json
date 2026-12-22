@@ -62,7 +62,7 @@
    "to": 1,
    "source": "engelberg.ch Offene Anlagen 2026-12-22: 3b red (pistemittel icon), 3a black; Engelberg Pistenplan 2026/27 (skimap.org 47588): red badge and red line on the lower part of 3, black above; the 2025/26 map draws the same colours. OpenStreetMap way 49998525 tagged advanced; the Intermaps-based file had it black",
    "date": "2026-12-22",
-   "method": "way_ratings 49998525; made easier on two agreeing resort sources (typed list, printed map), piece tied by position"
+   "method": "way_ratings 49998525; made easier on two agreeing resort sources (typed list, printed map), piece tied by position; piece check 2026-12-22: the typed list names this exact piste number as intermediate, and the 2026/27 map (200 dpi crop) draws 3 black from the 2450 m Laubersgrat top with a black 3 badge, turning red lower down with a red 3 badge to Rindertitlis: the red part is the lower piece, OpenStreetMap's 3b (2305 to 2090 m; 3a is 2453 to 2305 m)"
   },
   {
    "run": "4b Erika Laubersgrat - Rindertitlis",
@@ -70,7 +70,7 @@
    "to": 1,
    "source": "engelberg.ch Offene Anlagen 2026-12-22: 4b red, 4a black; Pistenplan 2026/27: red badge and line on the lower part of 4, black above (also on 2025/26). Way 106059242 tagged advanced; the Intermaps-based file had it black",
    "date": "2026-12-22",
-   "method": "way_ratings 106059242; made easier on two agreeing resort sources, piece tied by position"
+   "method": "way_ratings 106059242; made easier on two agreeing resort sources, piece tied by position; piece check 2026-12-22: the typed list names this exact piste number as intermediate, and the 2026/27 map draws 4 black from the 2450 m top (black 4 badge), then red (red 4 badge) to Rindertitlis: the red part is the lower piece, OpenStreetMap's 4b (2263 to 2073 m; 4a is 2452 to 2263 m)"
   },
   {
    "run": "9b Graustock Jochpass - Trübsee",
@@ -78,7 +78,7 @@
    "to": 1,
    "source": "engelberg.ch Offene Anlagen 2026-12-22: 9b red, 9a black; Pistenplan 2026/27 and 2025/26: 9 black from Jochpass, red on the lower part to Trübsee, one badge of each colour. Way 31889228 tagged advanced; the Intermaps-based file had it black",
    "date": "2026-12-22",
-   "method": "way_ratings 31889228; made easier on two agreeing resort sources, piece tied by position"
+   "method": "way_ratings 31889228; made easier on two agreeing resort sources, piece tied by position; piece check 2026-12-22: the typed list names this exact piste number as intermediate, and the 2026/27 map draws 9 black from below Graustock (black 9 badge), then red (red 9 badge) down to Trübsee: the red part is the lower piece, OpenStreetMap's 9b (2014 to 1772 m; 9a is 2199 to 1962 m)"
   },
   {
    "run": "10 Jochstock - Jochpass",
@@ -86,7 +86,7 @@
    "to": 1,
    "source": "engelberg.ch Offene Anlagen 2026-12-22: 10 red, 11 black; Pistenplan 2026/27 and 2025/26: red '10' badge and red line from the Jochstock top, 11 black. Way 29385234 tagged advanced; the Intermaps-based file had it black",
    "date": "2026-12-22",
-   "method": "way_ratings 29385234; made easier on two agreeing resort sources, matched by name, number and start at the lift top"
+   "method": "way_ratings 29385234; made easier on two agreeing resort sources, matched by name, number and start at the lift top; piece check 2026-12-22: the typed list names this exact piste number as intermediate, and the 2026/27 map draws 10 red from the 2564 m Jochstock top over its whole length with one red 10 badge; 11 beside it is black"
   }
  ],
  "missing_note": "2 Stand - Rindertitlis (Zubringer) and 2d Stand – Rindertitlis (Skiweg), both red, have no run of their own name on our map; the checker counts them found because they read like '2 Stand - Rindertitlis' once the bracket is dropped. They are probably among the unnamed red pieces between Stand and Rindertitlis (ways 31889236, 152013953, 152013959, 106059241, 106096689, all red already). Listed by the resort and not on our map by name: 'Gerschnialp' (20-23, blue) is the beginner area at the Gerschnialp, Eggen and Ponylift drags, drawn as unnamed pieces (most blue; ways 105068750 and 899511610 are red in OpenStreetMap although the resort draws and lists the whole area blue, left red until checked).",
