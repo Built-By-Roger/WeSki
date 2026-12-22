@@ -4427,10 +4427,10 @@
   "baseLon": -114.41534,
   "top": 2260,
   "base": 1409,
-  "trails": 151,
+  "trails": 147,
   "lifts": 7,
   "zones": false,
-  "bytes": 911328,
+  "bytes": 929130,
   "checked": true,
   "coarse": true,
   "ext": [
