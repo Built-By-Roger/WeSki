@@ -5763,10 +5763,10 @@
   "baseLon": 9.88853,
   "top": 2024,
   "base": 705,
-  "trails": 58,
+  "trails": 59,
   "lifts": 25,
   "zones": true,
-  "bytes": 1720971,
+  "bytes": 1734368,
   "checked": true,
   "coarse": true,
   "ext": [
