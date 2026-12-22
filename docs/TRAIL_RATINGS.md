@@ -51,7 +51,9 @@ checks every built map for it.
 **Correcting a live map without a rebuild:** `python3 tools/correct_live.py <id>` (after `node tools/maps_r2.mjs pull
 <id>`) raises a built map's levels and colours to `tools/official/<id>.json` and switches it from symbols to colours
 when the config says so. It needs no OpenStreetMap data, prints every change, and writes only with `--write`. It never
-makes a run easier: those runs are listed as left alone and wait for a normal rebuild. Show the result on the preview
+makes a run easier: those runs are listed as left alone and wait for a normal rebuild. A run the config leaves out
+(`drop_ways`) that is still on the live map is hidden with the config's reason; directions then skip it, so check first
+that the run before it still has a way on. Show the result on the preview
 (`node tools/preview/maps.mjs <id>`) before it goes live.
 
 When one map run covers an upper and a lower part with different official ratings, the checker leaves it alone unless

@@ -14,8 +14,11 @@ stays as it is and is listed under "left alone": that needs a normal rebuild and
 switched to colours, a run the resort's list does not cover is drawn in the colour of its level: green circle blue,
 blue square red, black diamond black, double black as a ski route (yellow).
 
-Only ratings change. Directions, warnings, the legend and the lift colours read them from the run, so nothing else in
-the map has to be worked out again; the build stamp is made from the content when the map is uploaded.
+A run the config leaves out ("drop_ways") that is still on the live map is hidden, with the config's reason. Look at the
+run's joins first: directions stop where it starts.
+
+Nothing else changes. Directions, warnings, the legend and the lift colours read the ratings from the run, so nothing
+else in the map has to be worked out again; the build stamp is made from the content when the map is uploaded.
 """
 import json
 import os
@@ -103,6 +106,18 @@ def correct(R, off, cfg):
     return changes, refused
 
 
+def hide_dropped(R, cfg):
+    """Hide the runs the config leaves out ("drop_ways" {way id: reason}). Returns them. The app neither draws a hidden
+    run nor sends anyone down it, so the connections stay as they are; the next rebuild takes the run off."""
+    out = []
+    for T in R["trails"]:
+        why = (cfg.get("drop_ways") or {}).get(str(T.get("osm")))
+        if why and not T.get("hide"):
+            T["hide"] = why
+            out.append(T)
+    return out
+
+
 def sign(r):
     d, c, bb = r
     return o.COLOURS[c] + (" piste" if c < 4 else "") if c is not None else "blue-black square" if bb else \
@@ -123,6 +138,7 @@ def main(argv):
         shown = {T.get("osm"): not T.get("hide") for T in R["trails"]}
         was = R.get("scheme", "us")
         changes, refused = correct(R, off, cfg)
+        gone = hide_dropped(R, cfg)
         names = o.COLOURS if off and off.get("scheme") == "colour" else o.NAMES
         print(f"\n## {R['name']} ({rid}): {len(changes)} runs change, {len(refused)} left alone, "
               f"signs {was} -> {R.get('scheme', 'us')}\n")
@@ -135,6 +151,8 @@ def main(argv):
                       f"| {sign(r['new'])} | {r['old'][0]} | {r['new'][0]} "
                       f"| {names[r['resort']] if r['resort'] is not None else 'not on its list'} |")
             print()
+        for T in gone:
+            print(f"Hidden: {T['name'] or 'unnamed'} ({T['osm']}): {T['hide']}\n")
         if write:
             with open(p, "w") as f:
                 json.dump(R, f, separators=(",", ":"), ensure_ascii=False)

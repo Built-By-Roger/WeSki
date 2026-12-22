@@ -161,5 +161,22 @@ class WholeMap(unittest.TestCase):
         self.assertNotIn("ratings", R["sources"])
 
 
+class HideDropped(unittest.TestCase):
+    CFG = {"drop_ways": {"2": "past the patrolled boundary", "9": "not on this map"}}
+
+    def test_a_way_the_config_leaves_out_is_hidden_with_its_reason(self):
+        # directions skip a hidden run (src/routing.js), so the graph stays as it is
+        R = live(run("A", 1, 1), run(None, 3, 2))
+        graph = copy.deepcopy(R["graph"])
+        self.assertEqual([t["osm"] for t in cl.hide_dropped(R, self.CFG)], [2])
+        self.assertEqual([t.get("hide") for t in R["trails"]], [None, "past the patrolled boundary"])
+        self.assertEqual(R["graph"], graph)
+
+    def test_a_run_already_hidden_keeps_its_reason(self):
+        R = live(run("A", 1, 2, hide="closed for good"))
+        self.assertEqual(cl.hide_dropped(R, self.CFG), [])
+        self.assertEqual(R["trails"][0]["hide"], "closed for good")
+
+
 if __name__ == "__main__":
     unittest.main()
