@@ -1,5 +1,5 @@
 {
- "source": "resort piste map (skimap.org)",
+ "source": "resort piste map (skimap.org); checked again 2026-12-22 against the resort's 2026 piste map (skimap.org map 46845, the PDF made 2026-09-22), its typed run and lift lists",
  "fetched": "2026-12-14",
  "runs": {
   "Alven": 0,
@@ -51,7 +51,48 @@
   "Vätten": 0,
   "World Cup-backen": 3,
   "Älvan": 3,
-  "Älvdansen": 0
+  "Älvdansen": 0,
+  "Dvärgen": 0,
+  "Solvägen": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "lifts": [
+  "Kronliften",
+  "Granfjällsliften",
+  "Solliften",
+  "Vargliften 1",
+  "Vargliften 2",
+  "Långliften",
+  "Vargy Express",
+  "Långknappen",
+  "Kortknappen",
+  "Vargys tunnelbana",
+  "Ravinliften",
+  "WC Express",
+  "Lillknappen",
+  "Trippelliften",
+  "Ranchliften",
+  "Toppliften",
+  "Rullis",
+  "Traversen",
+  "Dubbelliften",
+  "Snurris",
+  "Knatten",
+  "Knapp 398",
+  "Grillknappen",
+  "Sälen Express"
+ ],
+ "lifts_explained": {
+  "Snurris": "lift T on the 2026 map, a short link between Ranchentorget and Stötentorget; OpenStreetMap does not have it and with no aerial photos for Sweden it is not drawn (checked 2026-12-22)"
+ },
+ "confirm": {
+  "Selftimer": "the Self Timer lane beside Familjebacken, marked on the 2026 map",
+  "Skicross": "the Ski Cross course, in the 2026 map's park list",
+  "Träningsområde": "the training area beside World Cup, labelled on the 2026 map"
+ },
+ "confirm_lifts": {
+  "Kronliften": "lift A on the 2026 map's lift list",
+  "Lillknappen": "lift M on the 2026 map's lift list"
+ },
+ "same_name_note": "2026-12-22: the map rates some names on more than one piece (Halkotrikken blue and green, Björnen red and blue, Parallellen green and black, World Cup backen green, red and black); each name takes its hardest colour, never easier"
 }
