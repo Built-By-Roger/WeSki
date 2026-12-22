@@ -1,6 +1,6 @@
 {
- "source": "Pats Peak 2026 trail map by James Niehues (skimap.org map 44067): its printed trail list by rating",
- "fetched": "2026-11-18",
+ "source": "Pats Peak's own trail map by James Niehues, patspeak.com/the-mountain/mountain-info/trail-map (Pats-Peak-Trail-Map-B.jpg, uploaded 2026-02): its printed trail list by rating, read 2026-12-22; every run and rating the same as the earlier reading of 2026-11-18",
+ "fetched": "2026-12-22",
  "runs": {
   "Backdraft": 0,
   "Beginners Area": 0,
@@ -30,7 +30,7 @@
   "Zephyr": 0
  },
  "blue_black": [],
- "note": "The map's printed list gives every run's rating. Its unnamed gladed areas carry no name and keep their OpenStreetMap rating; Microburst and Turbulence are terrain parks.",
+ "note": "The map's printed list gives every run's rating; the symbols on the drawing agree. The gladed areas have no name but do carry a symbol: double black by Hurricane, Tornado and the F.I.S. Race Trail, single black at Blizzard/Cascade Brook, below Lower East Wind (OpenStreetMap's Zephyr Glades) and between Whisper and Puff (OpenStreetMap's Tree Skiing). None is easier than black. Blizzard Glades and Zephyr Glades keep OpenStreetMap's double black, the harder. Microburst and Turbulence are terrain parks. The resort's live snow report loads its trail table by script and was not read.",
  "lifts": [
   "Beginner Carpet",
   "Beginner Tow I",
@@ -44,8 +44,22 @@
   "Valley Double Chair",
   "Vortex Double Chair"
  ],
- "lifts_source": "Pats Peak 2026 trail map by James Niehues (skimap.org map 44067): the printed Lifts list 1 to 11",
+ "lifts_source": "the same map's printed Lifts list 1 to 11, read 2026-12-22",
  "lifts_explained": {
   "Beginner Tow I": "beginner tow; not in OpenStreetMap (checked 2026-11-22); position unknown: add as extra_lifts when found"
- }
+ },
+ "way_ratings": {
+  "1492450665": 2
+ },
+ "way_ratings_note": "OpenStreetMap splits lower Tempest into two lines side by side, 'Tempest (Black)' (way 1492450665, 205 m) and 'Tempest (Blue)' (way 1464505799). The resort lists one Tempest, blue. The loose name match made the black half blue; one entry does not clearly cover it, so it is held at black.",
+ "changes": [
+  {
+   "run": "Tempest (Black)",
+   "from": 1,
+   "to": 2,
+   "source": "held at the level its OpenStreetMap name gives; the resort's list has only one Tempest (blue)",
+   "date": "2026-12-22",
+   "method": "harder change; way 1492450665 only"
+  }
+ ]
 }
