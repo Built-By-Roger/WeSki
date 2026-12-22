@@ -2,21 +2,18 @@
  "id": "estacion-de-esqui-y-montana-de-sierra-ne",
  "name": "Estación de Esquí y Montaña de Sierra Nevada",
  "trail_map": {
-  "season": "2026-27",
-  "year": 2026,
-  "source": "Sierra Nevada's own snow report (sierranevada.es parte de nieve, its data at umb.sierranevada.es/umbraco/api/parte/previsiones: every run with its difficulty V/A/R/N), read 2026-12-22",
-  "url": "https://files.skimap.org/2ygpenl2dmxj3iy0qw4uau10vaaf.pdf",
+  "season": null,
+  "year": null,
+  "source": null,
+  "url": null,
   "skimap_area": "1997",
-  "skimap_map": "49647",
-  "read_on": "2026-12-22"
+  "skimap_map": null,
+  "read_on": null
  },
  "feed": [],
- "ratings": {
-  "source": "Sierra Nevada's own snow report (sierranevada.es parte de nieve, its data at umb.sierranevada.es/umbraco/api/parte/previsiones: every run with its difficulty V/A/R/N), read 2026-12-22",
-  "fetched": "2026-12-22"
- },
+ "ratings": null,
  "osm": {
-  "built": "2026-12-22"
+  "built": "2026-12-13"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
@@ -26,7 +23,7 @@
   "source": null
  },
  "hand_check": {
-  "date": "2026-12-22",
+  "date": null,
   "note": null
  },
  "questions": [],
