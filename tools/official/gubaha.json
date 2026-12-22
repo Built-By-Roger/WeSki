@@ -106,5 +106,29 @@
    },
    "note": "the harder of the two readings that give a colour"
   }
- ]
+ ],
+ "confirm": {
+  "Таёжная": "the resort's 2024 map draws it dotted, without a difficulty",
+  "Свечка": "the resort's 2024 map draws it dotted, without a difficulty",
+  "Каменная гряда 1": "the resort's 2024 map draws it dotted, without a difficulty",
+  "Каменная гряда 2": "the resort's 2024 map draws it dotted, without a difficulty",
+  "Фрирайд": "the resort's 2024 map draws it dotted, without a difficulty",
+  "Дай пять": "the resort's 2024 map draws it dotted, without a difficulty",
+  "Диагональ": "the resort's 2024 map draws it dotted, without a difficulty",
+  "Обратка Чегета": "the resort's 2024 map draws it dotted, without a difficulty",
+  "Сноупарк": "the resort's 2024 map draws it dotted, without a difficulty",
+  "Учебная": "the practice slope on both resort maps"
+ },
+ "unconfirmed": {
+  "90647448": "the resort's 2024 map draws it dotted, without a difficulty: OpenStreetMap's rating is a guess",
+  "472649973": "the resort's 2024 map draws it dotted, without a difficulty: OpenStreetMap's rating is a guess",
+  "477688738": "the resort's 2024 map draws it dotted, without a difficulty: OpenStreetMap's rating is a guess",
+  "477688739": "the resort's 2024 map draws it dotted, without a difficulty: OpenStreetMap's rating is a guess",
+  "477688740": "the resort's 2024 map draws it dotted, without a difficulty: OpenStreetMap's rating is a guess",
+  "484655319": "the resort's 2024 map draws it dotted, without a difficulty: OpenStreetMap's rating is a guess",
+  "484888472": "the resort's 2024 map draws it dotted, without a difficulty: OpenStreetMap's rating is a guess",
+  "484888474": "the resort's 2024 map draws it dotted, without a difficulty: OpenStreetMap's rating is a guess",
+  "1061039410": "the resort's 2024 map draws it dotted, without a difficulty: OpenStreetMap's rating is a guess",
+  "1061791422": "green on the 2024 map (likely, a very short line), yellow on the old one: red is kept as a guess"
+ }
 }
