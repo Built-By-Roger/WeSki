@@ -3,11 +3,11 @@
  "name": "Forêt Blanche : Vars/Risoul",
  "trail_map": {
   "season": "2026-27",
-  "year": null,
+  "year": 2026,
   "source": "Vars and Risoul piste bulletins (Lumiplan, bulletinv3.lumiplan.pro stations vars and risoul), every piste with its colour, read 2026-12-22; earlier: the resort map on skimap.org, read 2026-12-15 (the harder colour kept where the two differ)",
   "url": "https://files.skimap.org/7nq856s2sagg6gr5tohdk2hu7wd6.pdf",
   "skimap_area": "693",
-  "skimap_map": null,
+  "skimap_map": "49444",
   "read_on": "2026-12-22"
  },
  "feed": [],
@@ -22,7 +22,7 @@
   "source": "IGN RGE ALTI 1 m (other 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "ign"
  },
  "hand_check": {
