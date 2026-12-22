@@ -44,5 +44,9 @@
  ],
  "isolated_notes": {
   "Chairlift 8": "rule: not joined to the rest of the lifts on the map"
+ },
+ "rename": {
+  "Doncaster Trail2": "Doncaster Trail",
+  "Oxford Way2": "Oxford Way"
  }
 }
