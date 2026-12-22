@@ -135,9 +135,10 @@
   "467634272": "Laxeralp",
   "1508003044": "Bättmer-Hitta",
   "1508003045": "Bättmer-Hitta",
-  "467634291": "Flesch"
+  "467634291": "Flesch",
+  "1157639423": "Aletsch 2"
  },
- "way_names_notes": "These OpenStreetMap runs carry only the resort's run number (ref tag), which the build does not read; named by that number so the resort's numbered list (Winterplan 2026-27, Intermaps) rates them. 859184580 and 859184581 are the two lit beginner pieces beside the Blätz carpet in Fieschertal, the resort's run Blätz-Fieschertal (Intermaps); they lie outside OpenStreetMap's ski-area outline, so they and the carpet (763320163) are added under include_ways. Unnamed pieces named after the lift they run beside, as the resort's list names those runs: 467634298 and 31264750 run the length of Fiescheralp's Trainerlift I and II (run 91 Trainer); 1147444735 runs beside Läger II (run 42 Läger); 467634272, red in OpenStreetMap, runs from the top of Laxeralp 2 to the bottom of Laxeralp 1 (run 76 Laxeralp, red); 1508003044 and 1508003045 lie at the Bättmer-Hitta tow (run 47a). 467634291 carries the resort's number 70a (Flesch, black) as its ref and is black in OpenStreetMap.",
+ "way_names_notes": "These OpenStreetMap runs carry only the resort's run number (ref tag), which the build does not read; named by that number so the resort's numbered list (Winterplan 2026-27, Intermaps) rates them. 859184580 and 859184581 are the two lit beginner pieces beside the Blätz carpet in Fieschertal, the resort's run Blätz-Fieschertal (Intermaps); they lie outside OpenStreetMap's ski-area outline, so they and the carpet (763320163) are added under include_ways. Unnamed pieces named after the lift they run beside, as the resort's list names those runs: 467634298 and 31264750 run the length of Fiescheralp's Trainerlift I and II (run 91 Trainer); 1147444735 runs beside Läger II (run 42 Läger); 467634272, red in OpenStreetMap, runs from the top of Laxeralp 2 to the bottom of Laxeralp 1 (run 76 Laxeralp, red); 1508003044 and 1508003045 lie at the Bättmer-Hitta tow (run 47a). 467634291 carries the resort's number 70a (Flesch, black) as its ref and is black in OpenStreetMap. 1157639423: OpenStreetMap names it '31' (ref 54 until February 2025); it joins Biel (ref 54) at its top and Aletsch 2 (ref 54) at its foot, and the resort's 2026-27 Winterplan has no run 31 there, only red 54. It is the middle of 54 (Aletsch 2, red).",
  "extra_lifts": [
   {
    "name": "Schräglift Alpmatten",

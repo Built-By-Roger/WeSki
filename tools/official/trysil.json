@@ -93,8 +93,8 @@
   "Snowpark": "Snowpark black, red and blue"
  },
  "notes": {
-  "Fun Ride": "the list's 'Fun Ride, 20' is in Turistsenteret beside the Oddtrekket T-bar; it moved from Easy (2026-12-15) to Difficult (2026-12-22) while the 2026-27 map paints 20 blue: the harder rating is kept. Not drawn on our map (OpenStreetMap has only a 47 m piece tagged ref 20, left unnamed)",
-  "map_names": "OpenStreetMap's 'Fun Ride' line is the Fun Ride at Høyfjellssenteret, which the list files as 81 (Easy) and the map paints blue 81 beside its Fun Ride sign; 'Snowpark' is the park line 79 (the list's 'Snowpark black, red and blue', Difficult)",
+  "Fun Ride": "the list's 'Fun Ride, 20' is in Turistsenteret beside the Oddtrekket T-bar; it moved from Easy (2026-12-15) to Other, with no grade (2026-12-22) while the 2026-27 map paints 20 blue: the harder rating is kept. Not drawn on our map (OpenStreetMap has only a 47 m piece tagged ref 20, left unnamed)",
+  "map_names": "OpenStreetMap's 'Fun Ride' line is the Fun Ride at Høyfjellssenteret, which the list files as 81 (Easy) and the map paints blue 81 beside its Fun Ride sign; 'Snowpark' is the park line 79 (the list's 'Snowpark black, red and blue', under Other)",
   "not drawn": "21 Eventyr, 24 and 60 are short green runs in the Turistsenteret base area, where OpenStreetMap has several unnamed green pieces that cannot be told apart from the 1920-pixel 2026-27 map; not drawn twice"
  },
  "changes": [
@@ -102,7 +102,7 @@
    "run": "Fun Ride",
    "from": 1,
    "to": 3,
-   "source": "SkiStar slope list, Turistsenteret page, 2026-12-22: 'Fun Ride, 20' under Difficult (it was under Easy on 2026-12-15; the 2026-27 map paints 20 blue: harder kept)",
+   "source": "SkiStar slope list, Turistsenteret page, 2026-12-22: 'Fun Ride, 20' listed under Other, with no grade (it was under Easy on 2026-12-15); the 2026-27 map paints 20 blue. Black is kept as the harder choice: the list no longer grades it, and the run is not drawn (OpenStreetMap has a 47 m piece only)",
    "date": "2026-12-22",
    "method": "list"
   },
@@ -110,7 +110,7 @@
    "run": "Snowpark",
    "from": 1,
    "to": 3,
-   "source": "SkiStar slope list, Turistsenteret page, 2026-12-22: 'Snowpark black, red and blue, 79' under Difficult (same on 2026-12-15); the 2026-27 map paints 79 with black, red and blue park lines: OpenStreetMap's park line now takes the hardest",
+   "source": "SkiStar slope list, Turistsenteret page, 2026-12-22: 'Snowpark black, red and blue, 79' listed under Other (same on 2026-12-15); the name and the 2026-27 map give it black, red and blue park lines: OpenStreetMap's park line takes the hardest",
    "date": "2026-12-22",
    "method": "list"
   }

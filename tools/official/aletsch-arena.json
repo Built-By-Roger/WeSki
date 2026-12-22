@@ -182,12 +182,20 @@
   "30777479": 1,
   "272181405": 1,
   "1029990360": 1,
-  "1252982560": 1
+  "1252982560": 1,
+  "908204590": 4,
+  "908204591": 4,
+  "514044179": 4,
+  "1448176900": 4,
+  "1448176901": 4
  },
- "way_ratings_note": "30783700 (run 74, Bettmeralp): blue on the resort's 2026-27 Winterplan map (Winterplan_26_27_Web_01.pdf, aletscharena.ch) and blue in the resort's Intermaps data; OpenStreetMap has it intermediate (red). Both resort sources agree, so blue. 473997350, 30777479, 272181405, 1029990360 and 1252982560 are OpenStreetMap's Blausee (the resort's 12a/12b Blausee, blue): the name check cannot rate them, because the not_same entry for Blausee Trail reads the same once 'Trail' is dropped, so they are rated here.",
+ "way_ratings_note": "30783700 (run 74, Bettmeralp): blue on the resort's 2026-27 Winterplan map (Winterplan_26_27_Web_01.pdf, aletscharena.ch) and blue in the resort's Intermaps data; OpenStreetMap has it intermediate (red). Both resort sources agree, so blue. 473997350, 30777479, 272181405, 1029990360 and 1252982560 are OpenStreetMap's Blausee (the resort's 12a/12b Blausee, blue): the name check cannot rate them, because the not_same entry for Blausee Trail reads the same once 'Trail' is dropped, so they are rated here. 908204590, 908204591, 514044179, 1448176900 and 1448176901 are run 79 (Abfahrtsroute Lax ab Galvera Tal): drawn yellow, a ski route, on the resort's 2026-27 Winterplan (Winterplan_26_27_Web_01.pdf) and on the 2026-27 piste map at skimap.org (45265); the Intermaps data lists it red. Both maps agree, so ski route.",
  "kept_harder": {
   "57b alt": "OpenStreetMap draws this stretch as a ski route; the resort lists 57b as red. The harder ski route is kept until the line is confirmed as the red piste.",
-  "Die Abfahrt": "OpenStreetMap draws it as a ski route (kept at the live rating, keep_live); the resort lists a red run of that name. The harder ski route is kept."
+  "Die Abfahrt": "OpenStreetMap draws it as a ski route (kept at the live rating, keep_live); the resort lists a red run of that name. The harder ski route is kept.",
+  "Abfahrtsroute Lax ab Galvera Tal": "Run 79: the resort's 2026-27 Winterplan and the 2026-27 piste map (skimap.org 45265) draw it yellow, a ski route; the Intermaps data lists it red. Shown as a ski route, as both maps show it.",
+  "79 Abfahrtsroute Lax ab Galvera Tal": "Run 79: the resort's 2026-27 Winterplan and the 2026-27 piste map (skimap.org 45265) draw it yellow, a ski route; the Intermaps data lists it red. Shown as a ski route, as both maps show it.",
+  "79": "Run 79: the resort's 2026-27 Winterplan and the 2026-27 piste map (skimap.org 45265) draw it yellow, a ski route; the Intermaps data lists it red. Shown as a ski route, as both maps show it."
  },
  "changes": [
   {
@@ -205,6 +213,30 @@
    "source": "the resort's Intermaps data: number 80 is 'Abfahrtsroute Fiesch ab Heimatt Tal', a ski route; OpenStreetMap way 642621605 carries ref 80",
    "date": "2026-12-22",
    "method": "numbers (ref 80)"
+  },
+  {
+   "run": "79",
+   "from": 2,
+   "to": 4,
+   "source": "Aletsch Arena Winterplan 2026-27 and skimap.org 45265: 79 drawn yellow (ski route); Intermaps lists it red",
+   "date": "2026-12-22",
+   "method": "way_ratings 908204590, 908204591, 514044179, 1448176900, 1448176901"
+  },
+  {
+   "run": "Abfahrtsroute Lax ab Galvera Tal",
+   "from": 2,
+   "to": 4,
+   "source": "Aletsch Arena Winterplan 2026-27 and skimap.org 45265: 79 drawn yellow (ski route); Intermaps lists it red",
+   "date": "2026-12-22",
+   "method": "way_ratings 908204590, 908204591, 514044179, 1448176900, 1448176901"
+  },
+  {
+   "run": "79 Abfahrtsroute Lax ab Galvera Tal",
+   "from": 2,
+   "to": 4,
+   "source": "Aletsch Arena Winterplan 2026-27 and skimap.org 45265: 79 drawn yellow (ski route); Intermaps lists it red",
+   "date": "2026-12-22",
+   "method": "way_ratings 908204590, 908204591, 514044179, 1448176900, 1448176901"
   }
  ],
  "lifts": [
