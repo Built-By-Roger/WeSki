@@ -15,7 +15,7 @@ print(json.dumps([[dkey(n), env['_nkey'](n)] for n in json.loads(sys.argv[1])]))
 
 describe('run names compared by the map build', () => {
   it('keeps names in other alphabets apart', () => {
-    for (const names of [['Шилигарник 1', 'Чалин валог 1', 'Плато 1'], ['ガーデン', 'カーテン', '第1ゲレンデ', '第1コース'], ['레드 파라다이스', '골드 1', '실버 1']]) {
+    for (const names of [['Шилигарник 1', 'Чалин валог 1', 'Плато 1'], ['ガーデン', 'カーテン', '第1ゲレンデ', '第1コース'], ['레드 파라다이스', '골드 1', '실버 1'], ['კუდები 1', 'სოლი 1']]) {
       const keys = run(names);
       expect(new Set(keys.map((k) => k[0])).size).toBe(names.length);
       expect(new Set(keys.map((k) => k[1])).size).toBe(names.length);
