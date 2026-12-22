@@ -1,41 +1,101 @@
 {
- "source": "Mt Baldy trail map 2025 (skimap 49223)",
- "fetched": "2026-12-14",
+ "source": "the resort's own daily report (baldyresort.com, 2026-12-22), which types a sign for each run, and its Alpine Trail Map (baldyresort.com, November 2025); they agree. The map used before (skimap 49223) is an older edition",
+ "fetched": "2026-12-22",
  "runs": {
   "Baldy Trail": 0,
   "Beaver Trail": 0,
   "Big Easy": 0,
   "Borderline": 2,
   "Burn Baby Burn": 1,
-  "C.D.": 2,
+  "C.D.": 3,
   "Cabin Trail": 1,
   "Chix Dig It": 1,
   "Dividend": 1,
   "Fairweather": 0,
-  "Fenwick-Wilson's Prospect": 2,
   "Forney's Glades": 2,
   "Honky Tonk": 2,
   "Hulton's Hollow": 1,
   "J.J. Short Cut": 1,
-  "Jolly Jack": 0,
+  "Jolly Jack": 1,
   "Jones": 1,
   "Lower Cabin Trail": 1,
   "MacLeod's": 1,
   "Maverick": 2,
   "NK'MIP": 0,
-  "Ponderosa": 1,
+  "Ponderosa": 2,
   "Powder Keg": 1,
   "Rock Star": 2,
   "Shaft": 2,
   "Side Door": 2,
   "Smith's Slide": 2,
-  "Southridge": 2,
-  "Southridge Trail": 0,
   "Southwinds": 1,
-  "Stem Winder Trail": 0,
   "Tenning's Trail": 1,
   "The Face": 1,
-  "The Kettle": 1
+  "The Kettle": 1,
+  "F.W. Prospector": 1,
+  "South Ridge": 2,
+  "Stemwinder": 0,
+  "Cascade": 0,
+  "Terrain Park": 0,
+  "Jolly Jack Access": 0,
+  "Haruna's Way": 0,
+  "The Wizard": 1,
+  "Dash": 2,
+  "Shaft (Upper)": 2,
+  "Lower Shaft": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "map_names": {
+  "Fairwather": "Fairweather",
+  "Fourney's Glades": "Forney's Glades",
+  "Hulton's Hallow": "Hulton's Hollow",
+  "J.J.'s Short Cut": "J.J. Short Cut",
+  "South Ridge Trail": "South Ridge",
+  "Stemwinder Trail": "Stemwinder",
+  "Fenwick-Wilson's Prospect": "F.W. Prospector",
+  "Rockstar": "Rock Star",
+  "Cascade Terrain Park": "Terrain Park",
+  "Wizard": "The Wizard",
+  "Shaft": "Shaft (Upper)"
+ },
+ "changes": [
+  {
+   "run": "Jolly Jack",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's daily report (baldyresort.com, 2026-12-22) and its Alpine Trail Map (November 2025)",
+   "date": "2026-12-22",
+   "method": "list by name and map; made harder. Only its last part (Jolly Jack Lower) is green, and our line is one piece"
+  },
+  {
+   "run": "Ponderosa",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's daily report (baldyresort.com, 2026-12-22) and its Alpine Trail Map (November 2025)",
+   "date": "2026-12-22",
+   "method": "list by name and map; made harder"
+  },
+  {
+   "run": "C.D.",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's daily report (baldyresort.com, 2026-12-22) and its Alpine Trail Map (November 2025)",
+   "date": "2026-12-22",
+   "method": "list by name and map, two diamonds; made harder"
+  },
+  {
+   "run": "Fenwick-Wilson's Prospect",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's daily report (baldyresort.com, 2026-12-22) and its Alpine Trail Map (November 2025)",
+   "date": "2026-12-22",
+   "method": "F.W. Prospector: blue square in both; position read twice, the second time blind (first run beside the Sugarlump chair)"
+  }
+ ],
+ "kept_harder": {
+  "Shaft": "The upper part is a black diamond, the lower part (Lower Shaft) blue; our line is one piece and stays black.",
+  "Forney's Glades": "No symbol on the current map; black on the older edition, kept."
+ },
+ "not_on_list_note": "Elevator, Snags, The Chutes and the unnamed Glades have no rating on the resort's map or report and keep OpenStreetMap's. Lower Cabin Trail is now drawn as Strata Access, outside the area boundary and without a rating: blue on the older map, open.",
+ "missing_note": "Not drawn: Haruna's Way (green)."
 }
