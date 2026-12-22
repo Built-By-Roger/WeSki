@@ -68,7 +68,10 @@
   "C-4, Nitro, Detonator, Baa-Da-Bing": "the trail map marks these HIKING REQUIRED, reached by the dotted Hike Access Trail from the top of the Southwest Flyer"
  },
  "way_names": {
-  "776370525": "Upper El Sol"
+  "776370525": "Upper El Sol",
+  "776370487": "Angel Food",
+  "776370485": "Ridge Run",
+  "1317300476": "Angel Food"
  },
  "extra_lifts": [
   {
@@ -95,5 +98,230 @@
    ],
    "why": "new six-seat chair on the 2026-27 trail map (base to the 9,446 ft top); OpenStreetMap still has it as proposed (way 1390584629), whose line is used here"
   }
- ]
+ ],
+ "extra_trails": [
+  {
+   "name": "Heaven Sent",
+   "pts": [
+    [
+     -105.260486,
+     36.379194
+    ],
+    [
+     -105.262043,
+     36.380173
+    ],
+    [
+     -105.263614,
+     36.381059
+    ],
+    [
+     -105.264371,
+     36.381588
+    ]
+   ]
+  },
+  {
+   "name": "Deer Glade",
+   "pts": [
+    [
+     -105.265605,
+     36.381433
+    ],
+    [
+     -105.265874,
+     36.381825
+    ],
+    [
+     -105.266249,
+     36.382075
+    ],
+    [
+     -105.266688,
+     36.382223
+    ]
+   ],
+   "glade": true
+  },
+  {
+   "name": "Corkscrew",
+   "pts": [
+    [
+     -105.262564,
+     36.383058
+    ],
+    [
+     -105.262632,
+     36.383088
+    ],
+    [
+     -105.262778,
+     36.383181
+    ],
+    [
+     -105.262843,
+     36.383281
+    ],
+    [
+     -105.262884,
+     36.383411
+    ],
+    [
+     -105.26299,
+     36.383561
+    ],
+    [
+     -105.263081,
+     36.383644
+    ],
+    [
+     -105.263222,
+     36.38373
+    ],
+    [
+     -105.263393,
+     36.383783
+    ],
+    [
+     -105.263597,
+     36.383828
+    ],
+    [
+     -105.263703,
+     36.383902
+    ],
+    [
+     -105.263796,
+     36.384001
+    ],
+    [
+     -105.263948,
+     36.384113
+    ],
+    [
+     -105.2641,
+     36.384226
+    ]
+   ]
+  },
+  {
+   "name": "The Steeps",
+   "pts": [
+    [
+     -105.235304,
+     36.378442
+    ],
+    [
+     -105.235333,
+     36.378521
+    ],
+    [
+     -105.235421,
+     36.378761
+    ],
+    [
+     -105.235478,
+     36.378969
+    ],
+    [
+     -105.235567,
+     36.379138
+    ],
+    [
+     -105.235678,
+     36.379328
+    ],
+    [
+     -105.235774,
+     36.379501
+    ],
+    [
+     -105.235911,
+     36.37974
+    ],
+    [
+     -105.236054,
+     36.37989
+    ],
+    [
+     -105.236132,
+     36.379944
+    ],
+    [
+     -105.23575,
+     36.380313
+    ]
+   ]
+  },
+  {
+   "name": "Grouse Blitz",
+   "pts": [
+    [
+     -105.23575,
+     36.380313
+    ],
+    [
+     -105.236286,
+     36.380448
+    ],
+    [
+     -105.23697,
+     36.380568
+    ]
+   ]
+  },
+  {
+   "name": "Turbulence",
+   "pts": [
+    [
+     -105.23575,
+     36.380313
+    ],
+    [
+     -105.235464,
+     36.380965
+    ],
+    [
+     -105.235214,
+     36.381713
+    ],
+    [
+     -105.235071,
+     36.382404
+    ],
+    [
+     -105.235006,
+     36.38275
+    ]
+   ],
+   "glade": true
+  },
+  {
+   "name": "Hell's Gate",
+   "pts": [
+    [
+     -105.236232,
+     36.380467
+    ],
+    [
+     -105.236214,
+     36.381253
+    ],
+    [
+     -105.236335,
+     36.381957
+    ]
+   ],
+   "glade": true
+  }
+ ],
+ "extra_note": "Seven runs on the resort's 2026-27 trail map that OpenStreetMap does not have, drawn 2026-12-22 as approximate lines from where the trail map draws them between mapped runs: Heaven Sent (from where Lower Leon's Lane passes under the Angel Express, just below its top, down the lift's east side to Old Bo'), Deer Glade (glade from Old Bo' between the Angel Express line and Lucky #7; the USGS NAIP photo shows unbroken forest there, as a glade would be), Corkscrew (the lower stretch of OpenStreetMap's Gusto Grande below the Lower Bodacious junction, where the map labels Corkscrew; that stretch carries both names), The Steeps (from the Gully Cut-Off and Alley junction past the Lift #3 bottom to the Rake's Rider top, on the top stretch of OpenStreetMap's Hell's Bells), Grouse Blitz (black connector from the Rake's Rider top west to Hell's Bells and Angel's Plunge), Turbulence and Hell's Gate (double black glades below the Rake's Rider top, on the west side of the lift, between Nice Day and Hell's Bells). Kofler's Run is not drawn: see the official file's notes.",
+ "way_names_note": "2026-12-22: OpenStreetMap's 'Valley' (ways 776370487 and its 46 m branch 1317300476 from the Dream Catcher run) runs from the end of Ridge Run down beside the tubing hill and the Polar Express carpet to the base, where the 2026-27 trail map draws and labels Angel Food (green); its 'High Road' (way 776370485) runs from the same point down the west edge to the Lift #1 bottom, where the trail map draws Ridge Run continuing to the base. Neither 'Valley' nor 'High Road' is on the trail map",
+ "shared_runs": [
+  [
+   "Headin' Home",
+   "Lower Leon's Lane"
+  ]
+ ],
+ "shared_runs_note": "Lower Leon's Lane's last 26 m before the Bominable top is drawn along Headin' Home: Headin' Home keeps that stretch and Lower Leon's Lane ends where it joins it, as on the live map before the 2026-12-22 hand check (2026-12-22)"
 }

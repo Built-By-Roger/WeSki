@@ -4,30 +4,30 @@
  "trail_map": {
   "season": "2026-27",
   "year": null,
-  "source": "Angel Fire 2026-27 trail map by James Niehues (skimap.org/skimaps/view/49280), read by hand from enlarged crops",
-  "url": null,
+  "source": "Angel Fire 2026-27 trail map by James Niehues (the resort's own image, byte-identical to skimap.org 49280), read by hand 2026-12-22; the resort's Mountain Stats page",
+  "url": "https://www.angelfireresort.com/wp-content/uploads/2026/11/AFR_mapART_w2627_102826_legend-A60webv3.jpg",
   "skimap_area": "331",
   "skimap_map": "49280",
-  "read_on": "2026-11-23"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Angel Fire 2026-27 trail map by James Niehues (skimap.org/skimaps/view/49280), read by hand from enlarged crops",
-  "fetched": "2026-11-23"
+  "source": "Angel Fire 2026-27 trail map by James Niehues, the resort's own image (angelfireresort.com/wp-content/uploads/2026/11/AFR_mapART_w2627_102826_legend-A60webv3.jpg, 2560x1695, byte-identical to skimap.org/skimaps/view/49280), labels read by hand from enlarged crops on 2026-11-23 and again 2026-12-22; ",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-11-24"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "naip"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "Full hand check 2026-12-22 (#617): 0 ratings different; 7 runs drawn approximately or on their OpenStreetMap stretch (Heaven Sent, Deer Glade, Corkscrew, The Steeps, Grouse Blitz, Turbulence, Hell's Gate); Angel Food and lower Ridge Run named from OpenStreetMap's Valley and High Road; Lift #2 hidden (2 resort sources); Kofler's Run explained; aerial photos (NAIP): 83 of 91 runs measured, only Nice Day clearly off (28 m at its top, in glades), left alone"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

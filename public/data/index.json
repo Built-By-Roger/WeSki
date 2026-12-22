@@ -830,10 +830,10 @@
   "baseLon": -105.27434,
   "top": 3290,
   "base": 2610,
-  "trails": 94,
+  "trails": 97,
   "lifts": 9,
   "zones": false,
-  "bytes": 944330,
+  "bytes": 962548,
   "checked": true,
   "ext": [
    6020,
