@@ -1827,8 +1827,8 @@
   "trails": 18,
   "lifts": 19,
   "zones": false,
-  "bytes": 1493252,
-  "checked": false,
+  "bytes": 1500700,
+  "checked": true,
   "coarse": true,
   "ext": [
    4214,
