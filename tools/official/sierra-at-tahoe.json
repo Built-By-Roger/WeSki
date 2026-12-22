@@ -1,6 +1,6 @@
 {
- "source": "Sierra-at-Tahoe trail map with Backside inset (skimap.org map 43193, 2025) and the 2025 West Bowl close-up with the new Pika and Skipper trails (skimap.org 36233), read by hand from enlarged crops; symbols and line colour",
- "fetched": "2026-11-23",
+ "source": "Sierra-at-Tahoe trail map with Backside inset (skimap.org map 43193, 2025) and the 2025 West Bowl close-up with the new Pika and Skipper trails (skimap.org 36233), read by hand from enlarged crops; symbols and line colour; checked 2026-12-22 against the resort's live Lifts, Trails & Grooming page (sierraattahoe.com/lifts-trails-grooming): all 50 rated trails agree, lifts agree",
+ "fetched": "2026-12-22",
  "runs": {
   "Aspen": 0,
   "Aspen West": 0,
@@ -79,5 +79,6 @@
  },
  "hide": {
   "Chair Line (unofficial)": "named unofficial in OpenStreetMap and not on the resort's trail map"
- }
+ },
+ "notes": "2026-12-22 hand check: the OSM magic carpet named Chili is the resort's Fuego Magic Carpet (the 2025 map's surface-lift key puts A Slider and B Fuego end to end at Easy Street, as OSM's two carpets are); renamed with way_names. Escape (blue, from the West Bowl lift tops down to the top of Middle Sleighride) has no line of its own in OSM; OSM's Upper Sleighride line may follow Escape's path, but it is left named Upper Sleighride (both blue). Escape is not drawn. Upper Castle moved about 14 m onto its cut on the NAIP photo; Pika left as mapped (the strip found is the neighbouring run, and the photo may predate the 2025 cut)."
 }
