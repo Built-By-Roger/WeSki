@@ -1,6 +1,6 @@
 {
- "source": "Grouse Mountain winter trail map with the Blue Grouse Gondola, skimap.org/skimaps/view/32589 (James Niehues), read from enlarged crops",
- "fetched": "2026-11-24",
+ "source": "Grouse Mountain winter trail map with the Blue Grouse Gondola, skimap.org/skimaps/view/32589 (James Niehues), read from enlarged crops; checked 2026-12-22 against the resort's run status list (grousemountain.com/current_conditions, run names with green, blue, diamond and double-diamond icons): all 33 shared names agree",
+ "fetched": "2026-12-22",
  "runs": {
   "Blazes": 2,
   "Blue Face": 1,
@@ -35,6 +35,7 @@
   "Skyline": 1,
   "The Cut": 0,
   "Tyee Chute": 1,
+  "Upper Blazes": 2,
   "Upper Buckhorn": 1
  },
  "blue_black": [],
@@ -54,5 +55,6 @@
   "Red Skyride",
   "Screaming Eagle Chair",
   "Short Cut Handle Tow"
- ]
+ ],
+ "runs_note": "Hand check 2026-12-22: skimap.org's newest Grouse entry (39113, 2026) is the snowshoe trail map, so 32589 stays the newest ski map. The status list names Upper Blazes (black) and not Lower Blazes; both are kept black. Not on the status list and kept with OpenStreetMap's rating, marked a guess: short base-area links (Teddy Bear Lane, Rental Road, Learning Zone), Berm, Toilet Bowl, and the black or double-black lines Peak Cliffs, Coffin Side Entrance, Inferno Chair Lift Line, Olympic Lift Line and Glades; not hidden on one source."
 }
