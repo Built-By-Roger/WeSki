@@ -36,6 +36,12 @@ class AgainstTheList(unittest.TestCase):
         R = dict(a_map(run("A", 1, 0, 1)), scheme="jp")
         self.assertEqual(len(ce.below_list(R, listed(A=2), EU)), 1)
 
+    def test_a_name_the_ratings_file_does_not_have_is_listed(self):
+        R = a_map(run("Main Street", 1, 0, 1), run("Sunrise Road", 2, 0, 1), run("Rated by its way", 3, 0, 1),
+                  run("Shown as a guess", 4, 0, 1), run("Hidden", 5, 0, 1, hide="gone"), run(None, 6, 0, 1))
+        off = dict(listed(**{"Main Street": 1, "Sun Road": 2}), way_ratings={"3": 1}, unconfirmed={"4": "not drawn"})
+        self.assertEqual(ce.not_in_list(R, off), ["Sunrise Road"])
+
 
 class AgainstTheLiveMap(unittest.TestCase):
     def easier(self, live, new, off=None, ok=()):

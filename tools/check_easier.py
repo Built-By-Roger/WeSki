@@ -9,6 +9,9 @@ usage: python3 tools/check_easier.py live [<id> ...]        every live map again
 Reads the published maps only and changes nothing. Leaves with exit code 1 when a run is easier than its ratings file
 ("live") or would get easier ("push"), or when a map could not be compared.
 
+"live" also lists the named runs the ratings file does not have, without counting them: it matches by name, so a run the
+resort calls something else is compared only once somebody has looked.
+
 "push" follows every run by its OpenStreetMap way and by position, because a rebuild renumbers the runs and OpenStreetMap
 splits ways. An easier rating is allowed only when "changes" in tools/official/<id>.json has an entry for that run ("way",
 or "run" when it names no way) whose "to" is the new rating; it is then printed with its source. Named runs that disappear are listed but do not stop the push.
@@ -41,6 +44,14 @@ def below_list(R, off, cfg):
         (d, c, bb), (d2, c2, bb2) = r["old"], r["new"]
         return d2 > d or c is not None and c2 > c or bb2 and not bb and d2 == d
     return [r for r in changes if r["resort"] is not None and r["osm"] not in hidden and harder(r)]
+
+
+def not_in_list(R, off):
+    """Names of the shown runs of R that the ratings file neither rates nor marks as a guess: below_list matches by name
+    and cannot see a run the resort calls something else."""
+    find, guess = o.lookup(off), off.get("unconfirmed") or {}
+    return sorted({T["name"] for T in R["trails"] if T.get("name") and not T.get("hide") and not T.get("own")
+                   and str(T.get("osm")) not in guess and not correct_live.rating_for(T, off, find)})
 
 
 def points(T):
@@ -160,6 +171,9 @@ def one(mode, rid, disk, ok):
             if hits and not (R["sources"].get("ratings") or "").startswith(off["source"]):
                 note = [f"{rid}: the live map was checked against another list than this copy of its ratings file: "
                         "merge main first, or look for a newer file on another branch"]
+            names = not_in_list(R, off)
+            if names:
+                note.append(f"{rid}: not in the ratings file (not counted), look for another name: {', '.join(names)}")
         else:
             if disk:
                 with open(f"{HERE}/../public/data/{rid}/resort.json") as f:
