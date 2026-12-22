@@ -1,6 +1,6 @@
 {
- "source": "Mt Norquay trail map (skimap.org map 45058): printed run list by lift with each run's symbol, read by hand from 300 dpi crops",
- "fetched": "2026-11-23",
+ "source": "Mt Norquay's own typed run list (banffnorquay.com conditions page and its interactive-map data, 2026-12-22), checked against the 2026-27 paper trail map (skimap.org 50754) and the 2025-26 trail map PDF (banffnorquay.com, same as skimap.org 45058). First made 2026-11-23 from skimap.org map 45058",
+ "fetched": "2026-12-22",
  "runs": {
   "40 Mile Gulley": 2,
   "Abracadabra": 1,
@@ -19,7 +19,7 @@
   "Crazy Canuck": 1,
   "Crosby's Run": 1,
   "Crossroads": 0,
-  "Deerfoot Trail": 0,
+  "Deerfoot Trail": 1,
   "EDge Hunter": 0,
   "Easy Out": 0,
   "Elves' Alley": 0,
@@ -31,10 +31,11 @@
   "Gun Run": 2,
   "Henderson's Turn": 2,
   "Hide Away": 2,
+  "Horse Trail": 0,
   "Kapoof": 2,
   "Knight Flight": 1,
   "LPE": 2,
-  "Last Chance": 1,
+  "Last Chance": 2,
   "Lone Pine": 2,
   "Lower Rob's Run": 1,
   "Memorial Bowl": 2,
@@ -68,7 +69,7 @@
   "Sundance": 0,
   "Sunny Side": 2,
   "T10 Pitch": 2,
-  "The Big Easy": 0,
+  "The Big Easy": 1,
   "The Chute": 2,
   "Toni's Trees": 1,
   "Tunnel Traverse": 1,
@@ -80,12 +81,31 @@
   "Zoomer": 0
  },
  "blue_black": [],
+ "way_ratings": {
+  "1347193546": 1
+ },
+ "way_ratings_note": "Mt Norquay has two runs called Last Chance: number 16e in the Norquay Gully group off the North American chair (black diamond on the 2026-27 and 2025-26 maps, 'Advanced' in the resort's data) and number 55 off the Mystic chair (blue square on both maps, 'Intermediate'). The list rates the name black, so any new map run called Last Chance is black. OpenStreetMap way 1347193546 (253 m, 1727 to 1629 m, ending 10 m from the Mystic Express bottom station) is the Mystic one, number 55, and stays blue. Sources: https://banffnorquay.com/conditions/ (Lift and Run Status: every run by lift with a difficulty icon) and https://banffnorquay.com/mtn-xml/map_data.json (the data behind the resort's interactive map at https://banffnorquay.com/standalone-map/: run number, name, rating 1 beginner, 2 intermediate, 3 advanced, 4 expert, public or not), read 2026-12-22; Mt Norquay 2026-27 paper trail map (skimap.org map 50754, a photo of the printed map, uploaded 2026-12-17), run list read by eye from crops 2026-12-22; Mt Norquay 2025-26 trail map PDF (https://banffnorquay.com/wp-content/uploads/2026/01/25-26_trailmap.pdf, dated 2025-12-05; the same map as skimap.org 45058), symbol beside each typed run name classified by pixel colour by script, 2026-12-22",
+ "changes": [
+  {
+   "run": "Deerfoot Trail",
+   "from": 0,
+   "to": 1,
+   "source": "https://banffnorquay.com/conditions/ (Lift and Run Status: every run by lift with a difficulty icon) and https://banffnorquay.com/mtn-xml/map_data.json (the data behind the resort's interactive map at https://banffnorquay.com/standalone-map/: run number, name, rating 1 beginner, 2 intermediate, 3 advanced, 4 expert, public or not), read 2026-12-22: 'Deerfoot Trail' Intermediate (Mystic, number 58). The 2026-27 paper map and the 2025-26 PDF print it green; the resort's sources disagree, so the harder rating is kept",
+   "date": "2026-12-22",
+   "method": "typed list, made harder, never easier: the resort's two sources disagree and the harder one is kept"
+  }
+ ],
  "lifts": [
   "Cascade",
   "Mystic",
   "North American",
   "Rundle",
   "Spirit",
-  "Sundance"
- ]
+  "Sundance",
+  "Tube Park Carpet"
+ ],
+ "lifts_explained": {
+  "Tube Park Carpet": "the tube park's carpet, on the resort's lift list (interactive-map data, 2026-12-22); OpenStreetMap calls it Tubing Carpet and the resort config keeps it apart (isolated_lifts: tubing lift)"
+ },
+ "notes": "Re-checked 2026-12-22. The resort's typed list (conditions page and interactive-map data, one system) and the two printed maps (2026-27 paper map, read by eye; 2025-26 PDF, symbols classified by script) agree on every run except: Express Way (typed green, both maps blue: kept blue), Ray's Run (typed blue, both maps black: kept black), Deerfoot Trail and The Big Easy (typed blue, both maps green: made blue), Abracadabra (typed as 'Abracadabra pitch' blue and 'Abracadabra lower' green, both maps one blue entry: both OpenStreetMap pieces stay blue). Not on the resort's public lists, left out: Big Horn Basin, The Lone Pine lower, Tower 5 circuit, Cheat Creek, Terrain Park, the tube park and its lanes (all marked not public in the interactive-map data). Cheat Creek, a 273 m base link on our map from OpenStreetMap (green), carries 'Expert' in that non-public record; it stays as an unlisted linking piece pending the owner's decision. The resort now spells Gully (40 Mile Gully, Bruno's Gully, Norquay Gully) on its website and on the 2026-27 map; the names here keep Gulley to match the resort config's rename. Horse Trail (beginner, Mystic, number 61) is on the typed list only, on neither printed map, and is not on our map. The resort lists no run as expert (double black) publicly. The 2026-27 map says 77 named runs; the conditions page counts 80."
 }
