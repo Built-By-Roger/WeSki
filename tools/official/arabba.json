@@ -103,7 +103,7 @@
   "Bellunese": "Marmolada glacier: 60 La Bellunese from Punta Rocca to Malga Ciapela, not in this map's area",
   "Finau": "Marmolada glacier: 65 (black), a branch off 60 below Serauta, not in this map's area"
  },
- "left_untraced_note": "Listed runs with no line on this map: the Monte Cherz side (south of Passo Campolongo) and the Marmolada side (Punta Rocca, Malga Ciapela, Padon chair) are on the same printed map and ski pass but outside the OpenStreetMap area this mountain was built from. Extending the map or listing them under \"elsewhere\" is an open decision; until then the check lists them as not on the map.",
+ "left_untraced_note": "Listed runs with no line on this map: the Monte Cherz side (south of Passo Campolongo) and the Marmolada side (Punta Rocca, Malga Ciapela, Padon chair) are on the same printed map and ski pass but outside the OpenStreetMap area this mountain was built from. Extending the map or listing them under \"elsewhere\" is an open decision; until then the check lists them as not on the map. extend map: Monte Cherz and the Marmolada side are Arabba's own terrain on the same map and pass; the map is to be extended to cover them once OpenStreetMap extracts work.",
  "lifts": [
   "Porta Vescovo",
   "Portados",
