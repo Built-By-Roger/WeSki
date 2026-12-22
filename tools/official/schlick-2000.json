@@ -1,6 +1,6 @@
 {
- "source": "resort trail map (skimap.org), printed run list with colours",
- "fetched": "2026-12-15",
+ "source": "Schlick 2000 piste map 2024 (skimap.org map 30626) with its numbered run list, read by hand 2026-12-22 by two independent readers",
+ "fetched": "2026-12-22",
  "runs": {
   "1 - Panorama-Abfahrt-Talschluss": 1,
   "1 Skiroute Kreuzjoch": 4,
@@ -43,5 +43,6 @@
   "Zirmachhang": 2,
   "Übungswiese Schanzlin": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "runs_note": "Hand check 2026-12-22 (PR #641): Both readers agree with every stored rating (21 numbered runs and the ski routes Kreuzjoch and Sennjoch). Sennjoch Ost, Sennjoch West, Sennjoch-Abfahrt, Kreuzjoch-Schlick, Schlick-Froneben, Speed Check and Schlicker Wellenbahn are OpenStreetMap names not printed on the map: for the owner."
 }

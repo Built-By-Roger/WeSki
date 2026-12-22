@@ -1,0 +1,47 @@
+{
+ "source": "Kvitfjell piste map 2026 (skimap.org map 49629) with its numbered run list LØYPER/SLOPES and legend (green very easy, blue easy, red medium, black expert), read by hand 2026-12-22 by two independent readers",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "runs": {
+  "Øvre Olympiabakke": 3,
+  "Nedre Olympiabakke": 3,
+  "Nasjonalanleggsløypa": 3,
+  "Karirenna": 2,
+  "Jumbo": 0,
+  "Tunnelveien": 1,
+  "Turisten": 1,
+  "Gammelseterbakken": 1,
+  "Familiebakken": 1,
+  "Treningsbakken": 1,
+  "Skimestringsområde": 0,
+  "Skiskolebakken": 0,
+  "Bjørnliløypa": 0,
+  "Vestsideløypa": 2,
+  "Seterløypa": 1,
+  "Kvitfjelløypa": 2,
+  "Fjelløypa": 1,
+  "Panoramaløypa": 2,
+  "Segelstadseterløypa": 2,
+  "Blåløypa": 1,
+  "Bruløypa": 1,
+  "Nybegynnerbakken": 0,
+  "StudioH-traversen": 2,
+  "Skivei Vesleseter": 0,
+  "Vesleseterbakken": 0,
+  "Åsendenbakken": 1,
+  "Comfortløypa": 0,
+  "Skivei Varden": 0,
+  "Topptransporten": 0
+ },
+ "runs_note": "Both readers agree on all 40 numbered runs. Names as OpenStreetMap spells them (StudioH-traversen is Studio H-traversen on the map). Left out: 4 Skiveien (a red dashed ski route the legend does not explain; OpenStreetMap's red kept), 33 and 34 Kvitfjellparken (terrain parks, green in the list), 39 Vardenskogen (green in the list, dashed on the map), the Jøkuls children's areas (8, 10, 24; OpenStreetMap names them KIDS) and the freeride areas. Pudderskogen and Skalet are OpenStreetMap names not printed on the map: for the owner. The 2026 map 38939 is the same with the children's areas renamed KIDS.",
+ "changes": [
+  {
+   "run": "Skivei Varden",
+   "from": 1,
+   "to": 0,
+   "source": "Kvitfjell 2026 piste map (skimap.org map 49629): run 40 Skivei Varden is listed and drawn green (very easy); OpenStreetMap rates it easy (blue)",
+   "date": "2026-12-22",
+   "method": "list"
+  }
+ ]
+}

@@ -82,5 +82,6 @@
   "White Pine": 3,
   "Windfall": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "runs_note": "Hand check 2026-12-22 (PR #641): map 30092 (2024, still the newest alpine map) read again by a second reader: all stored ratings agree; 7 Main (green to blue) and 45 Anton's (blue to black) change along the run and carry the harder rating."
 }

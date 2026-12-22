@@ -58,5 +58,6 @@
  "lifts_explained": {
   "Sandia Peak Aerial Tramway": "the public aerial tramway from Albuquerque to the summit, run by the same company; it is not on the ski trail map and its top station is not joined to the runs on our map (kept as a separate lift)",
   "Beginner Chairlift #4": "Chairlift #4 in OpenStreetMap"
- }
+ },
+ "runs_note": "Hand check 2026-12-22 (PR #641): map 44071 (2026, still the newest) read again by a second reader: all stored ratings agree. G.S. and O.S. are printed as short black runs (Cy's O.S. is stored black)."
 }

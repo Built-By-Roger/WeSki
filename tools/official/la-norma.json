@@ -1,6 +1,6 @@
 {
- "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "La Norma piste map 2025-26 (skimap.org map 46140), read by hand 2026-12-22 by two independent readers",
+ "fetched": "2026-12-22",
  "runs": {
   "Adrenaline": 2,
   "Arcosses": 3,
@@ -30,5 +30,6 @@
   "Stade": 2,
   "Tétras": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "runs_note": "Hand check 2026-12-22 (PR #641): Both readers agree with every stored rating. Granges stays unrated (unclear to both: blue or the orange slalom line). Le couloir de la Norma, Les Amis de Timo and the snowpark are OpenStreetMap names not printed on the map (Blanchons carries the Timo scenic run)."
 }
