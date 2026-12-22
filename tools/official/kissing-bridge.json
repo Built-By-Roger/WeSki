@@ -1,11 +1,12 @@
 {
- "source": "Kissing Bridge trail map rev 12-21 (skimap 38285)",
- "fetched": "2026-12-14",
+ "source": "Kissing Bridge trail map rev 12-21 (skimap 38285; still the map on kissingbridge.com on 2026-12-22); the resort's slope report with a difficulty sign per run (www.kissingbridge.com/on-the-slopes/slope-conditions), read 2026-12-22",
+ "fetched": "2026-12-22",
  "runs": {
   "Black Jack": 3,
-  "Candy Lane": 0,
+  "Candy Cane": 0,
   "Coal Chute": 0,
   "Crazy 8's": 1,
+  "Cruisers Corner": 0,
   "Dealers Choice": 1,
   "Devils Funnel": 3,
   "Dream": 0,
@@ -13,6 +14,7 @@
   "Eagle": 2,
   "Eagles Nest": 2,
   "Exhibition": 1,
+  "Freedom 35": 1,
   "Glade": 2,
   "Glen \"Woods\"": 1,
   "Great Northern": 1,
@@ -34,8 +36,26 @@
   "Taco Trail": 1,
   "Thunder Run": 2,
   "Twinkle": 0,
+  "Twist": 1,
+  "Twister": 2,
   "Woods Trail": 2,
   "World Of Your Own": 3
  },
- "blue_black": []
+ "blue_black": [],
+ "map_names": {
+  "Candy Lane": "Candy Cane",
+  "Twister Terrain Park": "Twister"
+ },
+ "runs_note": "Hand check 2026-12-22: the slope report agrees with the map on every run but two. Devils Funnel and Right On have one black diamond in the report and two on the map: the harder is kept. Twister is a black diamond on both; the live map has it as a blue guess. Twist, Freedom 35 and Cruisers Corner are only in the report's table and have no line on our map. Glade, Dealers Choice and E.Z. Rider are not in the report's table and keep the map's rating.",
+ "changes": [
+  {
+   "run": "Twister Terrain Park",
+   "from": 1,
+   "to": 2,
+   "way": "1246301902",
+   "source": "kissingbridge.com slope report 2026-12-22: Twister, black diamond; also a black diamond on the trail map rev 12-21. The live map's blue was a guess.",
+   "date": "2026-12-22",
+   "method": "list"
+  }
+ ]
 }
