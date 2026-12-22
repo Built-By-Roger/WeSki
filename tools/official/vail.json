@@ -236,7 +236,8 @@
   "Ramshorn Road": "a 179 m line added to OpenStreetMap on 2026-12-18 (way 1595418145) that leaves Ramshorn and rejoins it 44 m away, between Ramshorn and The Skipper; not on the resort's list, and the 2026-27 front-side trail map (VistaMap dated 2026-10-14, skimap.org 46353) draws no road there (2026-12-20)"
  },
  "way_ratings": {
-  "1345259406": 2
+  "1345259406": 2,
+  "1564018113": 2
  },
- "way_ratings_note": "Minnie's - Middle lies between the listed Upper Minnie's and Lower Minnie's, both black diamond."
+ "way_ratings_note": "Minnie's - Middle lies between the listed Upper Minnie's and Lower Minnie's, both black diamond. Safari - West starts beside Safari - East and runs straight into Safari, both black diamond, so it is the same run by position."
 }

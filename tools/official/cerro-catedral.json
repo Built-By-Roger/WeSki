@@ -50,9 +50,10 @@
   "331766638": 1,
   "331812641": 2,
   "989247543": 1,
-  "331812652": 2
+  "331812652": 2,
+  "331812636": 1
  },
- "way_ratings_note": "2026 winter piste map (skimap 42882): Del Bosque is blue (thin camino) from La Roca to sign 11 (way 331766638) and red from 11 down to the base (way 331812641); Panorámica is blue from Nubes (13) to Punta Nevada (16/17, way 989247543) and red from Refugio Lynch (18) to sign 20 (way 331812652). Both pieces read the same by a second independent reader.",
+ "way_ratings_note": "2026 winter piste map (skimap 42882): Del Bosque is blue (thin camino) from La Roca to sign 11 (way 331766638) and red from 11 down to the base (way 331812641); Panorámica is blue from Nubes (13) to Punta Nevada (16/17, way 989247543) and red from Refugio Lynch (18) to sign 20 (way 331812652). Both pieces read the same by a second independent reader. Condor Sud, beside the Condor I lift: the resort's 2026 map draws every run between the top and the bottom of that lift blue, none green.",
  "changes": [
   {
    "run": "2000",
