@@ -1,6 +1,7 @@
 {
  "source": "skimap 42548 (resort's 2025 trail map, run codes with level symbols)",
  "fetched": "2026-12-15",
+ "rechecked": "2026-12-22: no newer resort source with ratings. skimap.org area 1179 still lists 42548 as its newest trail map; the operator's pages (ctgii.com/scenic/holiday/1233, ctg.cn/article/20181 of 2026-11-20) give totals only. Ratings unchanged.",
  "runs": {
   "A1": 0,
   "A10": 0,
@@ -33,7 +34,39 @@
   "G1": 2,
   "G2": 2,
   "G3": 2,
-  "G4": 2
+  "G4": 2,
+  "C3": 0
  },
- "blue_black": []
+ "blue_black": [],
+ "way_ratings": {
+  "896035826": 1
+ },
+ "way_ratings_note": "C3 is drawn green (初级雪道, green circle C3) on the resort's 2025 map, read by eye on 2026-12-15 and again on 2026-12-22. OpenStreetMap has two C3 ways: 896035829 (374 m, 395 to 344 m, green) and 896035826 (270 m, 413 to 395 m, the upper piece from the bottom of D1, blue). One resort source, read by eye, may not make a run easier, so the upper piece keeps OpenStreetMap's blue; the lower piece is green on both. No map rating changes.",
+ "changes": [],
+ "lifts": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+  "G",
+  "M1",
+  "M2",
+  "M3",
+  "M4"
+ ],
+ "lifts_source": "the resort's 2025 trail map (skimap 42548), lift boxes: A 8-seat gondola 2,455 m, B 4-seat bubble chair 771 m (night skiing), C 4-seat bubble chair 1,383 m, D 4-seat bubble chair 1,376 m, E 2-seat chair 440 m, F 4-seat bubble chair 984 m, G 4-seat bubble chair 1,616 m; carpets M1 to M4. Read by eye, 2026-12-22",
+ "lifts_explained": {
+  "A": "on the map as A route (gondola)",
+  "B": "on the map as B route",
+  "C": "on the map as C route",
+  "D": "on the map as D route",
+  "F": "on the map as F route",
+  "G": "on the map as G route",
+  "E": "not on our map: the 2-seat E chair (440 m) runs up the east side between E1 and E3 to the top of C3 and D7. The operator's page counts 6 imported high-speed lifts (A, B, C, D, F, G), so the slow E chair may not be counted, or may be gone; E1 to E3 are on the map",
+  "H索": "on our map (OpenStreetMap 1564657038, gondola, 8 seats, 919 m), not on the 2025 map: the west area (西区) opened for 2026-27 with 'one new 6-person high-speed lift and 5 carpets' (ctg.cn/article/20181, 2026-11-20). The resort has not published its name; OpenStreetMap calls it a gondola, the operator a 6-person lift",
+  "M5 to M8": "on our map from OpenStreetMap, not drawn on the 2025 map; the operator counted 8 carpets before 2026-27 (ctgii.com) and 13 after (5 new in the west area)"
+ },
+ "notes": "Re-checked 2026-12-22 against the newest sources found: skimap.org area 1179 (newest map 42548, published 2025, 1280 x 980 px), the operator's page ctgii.com/scenic/holiday/1233 (50 runs, 55 km, 6 high-speed lifts, 8 carpets, green:blue:black 4:4:2, no run list) and China Tourism Group's opening notice ctg.cn/article/20181 (2026-11-20: west area of 300,000 m2 opened, one new 6-person high-speed lift, 5 carpets). No typed run list and no 2026-27 trail map was found. All 32 coded runs read by eye from map 42548 agree with the file. F2 is drawn green on the 2025 map but OpenStreetMap has it blue (one way, 1097141810); it stays off the list so it keeps the harder blue until a second resort source agrees. C4 (blue), F1 and F3 (green) are on the resort's map but not on ours: C4 runs from below A7/A8 down the west side of the C chair to its base; F1 from the top of the F chair down its north side to the F base; F3 below F2 along the mountain park (山地公园) strip to the F base. H1 to H5 and D8日落大道 are the new west area, beyond the D chair, which the 2025 map shows as planned land (规划用地): no resort rating source yet, so they keep OpenStreetMap's ratings (H1 to H4 blue, H5 black, D8 green); the operator says 80% of the west area is beginner and intermediate. The other unlisted map names (27A, A-F connect, A-G连接道, A1-2, A10-2, A3-A6, A3-G3, A9-2, C/A zone connecting trail, F2-F1, 山顶连接路, 连接路, 魔毯雪道) are connectors the resort does not name; they keep OpenStreetMap's ratings."
 }
