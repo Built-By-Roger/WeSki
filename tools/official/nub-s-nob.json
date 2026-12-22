@@ -78,5 +78,17 @@
  "lifts_explained": {
   "JB Arena Rope Tow": "rope tow on the resort's lift list; OpenStreetMap draws a lift named 'Race Arena' at JB Arena, probably this one",
   "Space Worm": "beginner conveyor on the resort's list; not in OpenStreetMap"
- }
+ },
+ "changes": [
+  {
+   "run": "Goosebumps",
+   "way": "778607689",
+   "resort_run": "Goose Bumps",
+   "from": 3,
+   "to": 2,
+   "source": "Nub's Nob conditions page (nubsnob.com/conditions-tables), typed list with one diamond for Goose Bumps, and the resort's 2026 south side trail map, also one diamond",
+   "date": "2026-12-22",
+   "method": "typed list, unique name, and the map; OpenStreetMap has it double black"
+  }
+ ]
 }
