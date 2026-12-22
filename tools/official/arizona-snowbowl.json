@@ -101,10 +101,16 @@
   "Upper Casino": "Casino"
  },
  "hide": {
-  "Old Hart Prarie Liftline": "not on the resort's snow report (61 trails) or its 25-26 trail map (fall 2026 update)"
+  "Old Hart Prarie Liftline": {
+   "reason": "on neither the resort's run list nor its trail map",
+   "sources": [
+    "Arizona Snowbowl's snow report (snowbowl.ski, weather conditions page), read 2026-12-22: 61 trails, this one not among them",
+    "its 25-26 trail map with the fall 2026 update, read 2026-12-22: not named and not drawn"
+   ]
+  }
  },
  "lifts_explained": {
   "Sunshine": "150 ft conveyor in the beginner area; OpenStreetMap has no line for it, not drawn"
  },
- "notes": "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): all 56 trails on both the snow report and the stored list agree, 0 different. New on the snow report: Upper White Lightning (double black) and Lower Northstar (green), not drawn; Upper Casino (black) is part of OpenStreetMap's Casino line. Fort Valley Glades, North Rim Glades and Glades are on the 2026 trail map though not on the snow report, and stay. Old Hart Prarie Liftline is hidden from the next rebuild."
+ "notes": "2026-12-22 hand check (map rebuilt 2026-12-22): all 56 trails on both the snow report and the stored list agree, 0 different. New on the snow report: Upper White Lightning (double black) and Lower Northstar (green), not drawn; Upper Casino (black) is part of OpenStreetMap's Casino line. Fort Valley Glades, North Rim Glades and Glades are on the 2026 trail map though not on the snow report, and stay. Old Hart Prarie Liftline is hidden from the next rebuild."
 }
