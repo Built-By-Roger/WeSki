@@ -55,5 +55,10 @@
  "notes": [
   "2026-12-22 changes use the resort's own pages and trail map only; the resort's site has no typed piste or lift list (only totals and an embedded panorama), so no lift list is stored",
   "Fun Line Hochfügen, DSL Pfaffenbühel Berg zu Tal and OpenStreetMap's numbered unnamed pieces keep OpenStreetMap's ratings"
- ]
+ ],
+ "way_ratings": {
+  "748405241": 4,
+  "563462049": 3
+ },
+ "way_ratings_note": "2026-12-22: the same two runs as in `changes`, by way id, so that the live map can be corrected while it still has OpenStreetMap's names: 748405241 is the resort's Talabfahrt Skiroute Aschau (a ski route), 563462049 the lowest piece of the Stephan Eberharter Goldpiste (black)."
 }
