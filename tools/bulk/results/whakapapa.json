@@ -1,8 +1,8 @@
 {
  "id": "whakapapa",
  "reachable": [
-  64,
-  64
+  67,
+  67
  ],
  "auto_joins": 1,
  "rule_joins": [
@@ -11,7 +11,11 @@
  "stuck_lift_ends": [],
  "climbing_runs": 0,
  "raised": 0,
- "official": null,
+ "official": [
+  58,
+  102,
+  0
+ ],
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
@@ -19,7 +23,7 @@
  "notes": [
   "the resort's outline relation/11082908 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)"
  ],
- "seconds": 32,
+ "seconds": 19,
  "failed": null,
- "built": "2026-12-13"
+ "built": "2026-12-22"
 }

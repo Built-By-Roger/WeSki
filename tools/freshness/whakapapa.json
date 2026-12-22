@@ -3,31 +3,31 @@
  "name": "Whakapapa",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
-  "url": null,
+  "year": 2026,
+  "source": "Whakapapa 2026 winter map PDF (the resort's own, linked from whakapapa.com/winter), read by hand 2026-12-22; the resort's report list (whakapapa.com/report, off-season, typed difficulties)",
+  "url": "https://media.whakapapa.com/Whakapapa_Winter_Map_2026_d17a081a1a.pdf",
   "skimap_area": "1094",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
-  "fetched": "2026-12-15"
+  "source": "Two resort sources, 2026-12-22: (1) the resort's own 2026 winter map (media.whakapapa.com/Whakapapa_Winter_Map_2026_d17a081a1a.pdf, made 2026-06-09, linked from whakapapa.com/winter), symbols beside each label read by eye from 400 dpi crops on 2026-12-22; (2) the resort's own snow report list (whaka",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
  },
  "aerial": {
-  "date": null,
-  "source": null
+  "date": "2026-12-22",
+  "source": "aerial check not possible (no photo source for New Zealand)"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "Full hand check 2026-12-22 (#617): 0 ratings different; 12 runs made harder from the resort's report list where it is harder than the 2026 map (the whole Far West T-bar area except Milk Run and Turner's Gully is expert on the list: re-check with the 2027 season report); First Waterfall, Chute and Chimney drawn approximately; Haensil Face renamed Haensli Face; lift list added (12 of 12); aerial check not possible (no photo source for New Zealand)"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

@@ -28089,10 +28089,10 @@
   "baseLon": 175.55584,
   "top": 2302,
   "base": 1577,
-  "trails": 57,
+  "trails": 60,
   "lifts": 13,
   "zones": false,
-  "bytes": 431395,
+  "bytes": 440306,
   "checked": true,
   "coarse": true,
   "ext": [

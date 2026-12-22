@@ -27,7 +27,8 @@
   -39.2314
  ],
  "dem": {
-  "source": "copernicus"
+  "source": "copernicus",
+  "epsg": 32760
  },
  "openskimap": {
   "id": "650eebed3cbc4d95ec15ed68c8266794c735683d",
@@ -42,5 +43,70 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "rename": {
+  "Haensil Face": "Haensli Face"
+ },
+ "extra_trails": [
+  {
+   "name": "First Waterfall",
+   "pts": [
+    [
+     175.563313,
+     -39.249698
+    ],
+    [
+     175.56295,
+     -39.24915
+    ],
+    [
+     175.56265,
+     -39.24855
+    ],
+    [
+     175.562455,
+     -39.247843
+    ]
+   ]
+  },
+  {
+   "name": "Chute",
+   "pts": [
+    [
+     175.559932,
+     -39.247918
+    ],
+    [
+     175.56012,
+     -39.24762
+    ],
+    [
+     175.56018,
+     -39.2473
+    ]
+   ]
+  },
+  {
+   "name": "Chimney",
+   "pts": [
+    [
+     175.56018,
+     -39.2473
+    ],
+    [
+     175.56012,
+     -39.24695
+    ],
+    [
+     175.5603,
+     -39.24665
+    ],
+    [
+     175.560605,
+     -39.246417
+    ]
+   ]
+  }
+ ],
+ "extra_note": "First Waterfall (black), Chute and Chimney (double black) are on Whakapapa's 2026 winter map and its report list (2026-12-22) but not in OpenStreetMap. Drawn as approximate lines from the 2026 map: First Waterfall from The Terraces just below the Delta Quad base, down between the Sky Waka line and High Traverse, to the top of Third Waterfall; Chute from Steve's Bowl below the McKenzie's Mistake junction across the Delta face, continued by Chimney down to the lower part of High Traverse above Yankee Face. No aerial photo source for New Zealand; terrain is 30 m."
 }
