@@ -16435,13 +16435,13 @@
   "baseLon": -74.53083,
   "top": 447,
   "base": 139,
-  "trails": 41,
+  "trails": 45,
   "lifts": 11,
   "zones": true,
-  "bytes": 836592,
+  "bytes": 847992,
   "checked": true,
   "ext": [
-   3822,
+   3794,
    4088
   ]
  },

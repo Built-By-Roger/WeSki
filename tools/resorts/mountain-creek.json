@@ -40,28 +40,31 @@
  "terrain_shares": {
   "1m": 100.0
  },
- "isolated_lifts": [
-  "Surface lift"
- ],
- "isolated_notes": {
-  "Surface lift": "rule: not joined to the rest of the lifts on the map"
- },
  "rename": {
   "Graden State": "Garden State",
   "GrandPrix": "Grand Prix",
   "Sliver Fox": "Silver Fox",
-  "Tail Spin": "Tailspin"
+  "Tail Spin": "Tailspin",
+  "Bear Paw": "Al's Alley",
+  "Bird's Eye": "Wacky Way",
+  "Lions Den": "Arena",
+  "Cliff Run": "Lift Line",
+  "Bear Claw": "Halley's Comet"
  },
  "as_runs": [
   "80572295",
   "80572296",
-  "80572316",
   "80572300",
+  "80572316",
+  "80572317",
   "206006368",
+  "206006369",
+  "206006373",
   "206006374",
   "206006377",
   "206006383",
-  "1253121892"
+  "1253121892",
+  "20206006373"
  ],
  "as_runs_note": "South Peak's freestyle trails are mapped in OpenStreetMap as snow_park lines; the trail map draws each as a blue trail with park features, and they are the only way down from the South Peak Express",
  "links": [
@@ -69,5 +72,128 @@
    "trail:Southern Sojourn (bottom)",
    "trail:Gorge Run"
   ]
- ]
+ ],
+ "split_ways": {
+  "206006373": [
+   [
+    -74.5268051,
+    41.1681883
+   ],
+   "Drivet's Drop",
+   "Buddy's Way"
+  ]
+ },
+ "way_names": {
+  "1199291408": "Snowtubing carpet"
+ },
+ "isolated_lifts": [
+  "Snowtubing carpet"
+ ],
+ "isolated_notes": {
+  "Snowtubing carpet": "rule: tubing or sledding lift"
+ },
+ "way_pts": {
+  "80568911": {
+   "pts": [
+    [
+     -74.500904,
+     41.183303
+    ],
+    [
+     -74.500589,
+     41.183419
+    ],
+    [
+     -74.500378,
+     41.183498
+    ],
+    [
+     -74.500109,
+     41.183658
+    ],
+    [
+     -74.499949,
+     41.183772
+    ],
+    [
+     -74.499758,
+     41.183959
+    ],
+    [
+     -74.49968,
+     41.184109
+    ],
+    [
+     -74.499658,
+     41.184347
+    ],
+    [
+     -74.499641,
+     41.184592
+    ],
+    [
+     -74.499665,
+     41.184762
+    ],
+    [
+     -74.499728,
+     41.185012
+    ],
+    [
+     -74.499767,
+     41.185182
+    ],
+    [
+     -74.49981,
+     41.185435
+    ],
+    [
+     -74.49983,
+     41.185598
+    ],
+    [
+     -74.499889,
+     41.185832
+    ],
+    [
+     -74.499981,
+     41.185979
+    ],
+    [
+     -74.500193,
+     41.186167
+    ],
+    [
+     -74.500431,
+     41.186357
+    ],
+    [
+     -74.500595,
+     41.186481
+    ],
+    [
+     -74.500846,
+     41.186661
+    ],
+    [
+     -74.501016,
+     41.186778
+    ],
+    [
+     -74.501281,
+     41.186954
+    ],
+    [
+     -74.501478,
+     41.187054
+    ],
+    [
+     -74.501798,
+     41.187171
+    ]
+   ],
+   "len": 596,
+   "why": "naip photo: drawn 14.8 m beside the cut run"
+  }
+ }
 }
