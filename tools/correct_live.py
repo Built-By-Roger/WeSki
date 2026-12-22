@@ -80,6 +80,8 @@ def correct(R, off, cfg):
                 T["ok"] = True
                 T.pop("u", None)
                 checked += 1
+        if o.mark_unconfirmed(T, off) and hit and not easier:
+            checked -= 1
         if c is not None:
             c = o.colour_at_least(c, d)
             T["c"] = c
@@ -151,6 +153,9 @@ def main(argv):
                       f"| {sign(r['new'])} | {r['old'][0]} | {r['new'][0]} "
                       f"| {names[r['resort']] if r['resort'] is not None else 'not on its list'} |")
             print()
+        for T in R["trails"]:
+            if str(T.get("osm")) in ((off or {}).get("unconfirmed") or {}):
+                print(f"Shown as a guess: {T['name'] or 'unnamed'} ({T['osm']}): {off['unconfirmed'][str(T['osm'])]}\n")
         for T in gone:
             print(f"Hidden: {T['name'] or 'unnamed'} ({T['osm']}): {T['hide']}\n")
         if write:

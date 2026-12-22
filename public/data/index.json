@@ -15578,7 +15578,7 @@
   "lifts": 9,
   "zones": false,
   "bytes": 819015,
-  "checked": false,
+  "checked": true,
   "ext": [
    3976,
    3892

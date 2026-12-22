@@ -263,6 +263,7 @@ for T in R["trails"]:
     if SCHEME != "us":
         T["c"] = keep_c if keep_c is not None else official_ratings.colour_at_least(
             (JP_CLASS if SCHEME == "jp" else EU_CLASS).get(t.get("piste:difficulty"), [1, 2, 3, 4][T["d"]]), T["d"])
+    official_ratings.mark_unconfirmed(T, official)
     T.pop("z", None)
     T.pop("lit", None)
     if z:

@@ -25,6 +25,18 @@ def levels(blue_black=(), **runs):
 EU = {"scheme": "eu"}
 
 
+class NotSettled(unittest.TestCase):
+    def test_a_rating_the_resorts_map_does_not_settle_is_shown_as_a_guess(self):
+        R = live(run("A", 0, 1), run("B", 1, 2, ok=True), run("C", 1, 3))
+        R["trails"].append(run("D", 3, 4))
+        off = dict(levels(C=1), way_ratings={"1": 1, "2": 1},
+                   unconfirmed={"1": "no line of its own", "2": "not drawn", "4": "not on the map, keeps its level"})
+        changes, _ = cl.correct(R, off, {})
+        self.assertEqual([(t["d"], t.get("ok"), t.get("u")) for t in R["trails"]],
+                         [(1, None, True), (1, None, True), (1, True, None), (3, None, True)])
+        self.assertEqual([c["osm"] for c in changes], [1])
+
+
 class SwitchToColours(unittest.TestCase):
     def test_runs_take_the_resorts_colour_when_it_is_not_easier(self):
         R = live(run("A", 0, 1), run("B", 1, 2), run("C", 2, 3))

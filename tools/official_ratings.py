@@ -190,6 +190,16 @@ def colour_at_least(c, d):
     return max(c, LEVEL_COLOUR[d])
 
 
+def mark_unconfirmed(T, official):
+    """Show a run as a guess when the ratings file lists its way under "unconfirmed" {way id: reason}: the resort's map
+    does not settle it, so it keeps the harder reading without counting as checked. Returns whether it is listed."""
+    if str(T.get("osm")) not in ((official or {}).get("unconfirmed") or {}):
+        return False
+    T.pop("ok", None)
+    T["u"] = True
+    return True
+
+
 def rate_shared(T, hit, off, mapped):
     """Rate a stretch two runs share, drawn once with both names, from its second name's listed rating. The harder of
     the two counts. T is the run (changed in place), hit the rating (value, is blue-black), mapped the colour class of

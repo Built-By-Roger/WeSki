@@ -181,3 +181,9 @@ refused by the proxy for that host): every Orelle run already matched OpenStreet
 `"keep_live": {"<OpenStreetMap way id>": colour class}` in `tools/official/<id>.json` (colour scheme only) keeps one
 run at the rating the live map has, for a run the resort's list does not cover that a fresh OpenStreetMap download
 would make easier. `build_zones.py` applies it after the list; put the reason in `keep_live_note`.
+
+## A rating the resort's map does not settle (2026-12-22)
+
+`"unconfirmed": {"<OpenStreetMap way id>": "reason"}` beside a `way_ratings` entry keeps the harder reading but shows the
+run as a guess (`u`) instead of confirmed: the app says so, and directions count it one level harder. Use it when the
+map does not draw the run, or draws it between two colours; without a `way_ratings` entry the run keeps its level. `build_zones.py` and `correct_live.py` both apply it.
