@@ -310,6 +310,8 @@ export function weatherCard(r, wx, hist, { day: forceDay } = {}) {
     summit: site(s), base: site(b), topFt: Math.round(r.top * 3.28084), baseFt: Math.round(r.base * 3.28084),
     wind: { mph: mph(s.daily.wind_speed_10m_max?.[day]), kmh: kmh(s.daily.wind_speed_10m_max?.[day]), gust: mph(s.daily.wind_gusts_10m_max?.[day]) },
     past: { in: inch(past), cm: cmOf(past) }, next: { in: inch(next), cm: cmOf(next) },
+    // the day's own snowfall, as the app's 7-day view shows it (the captions lead with it)
+    daySnow: { in: inch(s.daily.snowfall_sum?.[day]), cm: cmOf(s.daily.snowfall_sum?.[day]) },
     // the raw source ids, for captions.json (the posting tool picks the credits from them)
     sources: { forecast: wx.source || null, fill: wx.fillSource || null, measured },
     credit: `Weather: ${sources.join(' · ')}, adjusted to summit and base heights`,
@@ -966,10 +968,17 @@ export function caption(job) {
 // stats, groups, directions and weather, with what is free and what needs the pass as in docs/PAID_TIER.md
 function captionText(job) {
   if (job.kind === 'weather') {
-    const w = job.card, when = w.today ? 'Today' : 'Tomorrow';
-    const facts = [w.summit.hiF !== '—' && `${w.summit.hiF}°F up top`, w.past.in !== '—' && `${w.past.in}" of new snow in the last 3 days`,
-      w.next.in !== '—' && `${w.next.in}" more on the way`].filter(Boolean);
-    return `${when} at ${w.name}${facts.length ? `: ${facts.join(', ')}` : ''}. Who's heading up? Tag the friend you're skiing with 👇\n`
+    // the lead (owner, 2026-12-21): the day's snowfall as the 7-day view shows it ("dry" when none), the summit's high,
+    // the next 3 days, then the day's ski score with its word; the last 3 days only after that
+    const w = job.card, when = w.today ? 'Today' : 'Tomorrow', v = (x) => parseFloat(String(x).replace('−', '-'));
+    const snowy = v(w.daySnow?.in) > 0, temp = w.summit.hiF !== '—' && `${w.summit.hiF}°F up top`;
+    const facts = [snowy ? `${w.daySnow.in}" of snow expected` : w.daySnow && w.daySnow.in !== '—' && 'dry', temp,
+      v(w.next.in) > 0 && `${w.next.in}" over the next 3 days`].filter(Boolean);
+    if (!snowy && temp && facts[0] === 'dry') [facts[0], facts[1]] = [facts[1], facts[0]];     // dry: the temperature first
+    const list = facts.length > 1 ? `${facts.slice(0, -1).join(', ')} and ${facts.at(-1)}` : facts[0] || '';
+    const sc = job.days?.find((d) => d.date === w.date)?.score;
+    const past = v(w.past.in) >= 1 ? ` ${w.past.in}" fell in the last 3 days.` : '';
+    return `${when} at ${w.name}${list ? `: ${list}` : ''}.${sc ? ` Ski score ${sc.n}, ${sc.word}` : ''} ${snowy ? '❄️' : '🏔️'}${past} Who's heading up? Tag the friend you're skiing with 👇\n`
       + `Plan your day with the mountain weather and ${w.today ? "today's" : "tomorrow's"} ski score, then track your runs, your ski stats and your friends live on the 3D map, all in SkiWithMe. `
       + 'The map, tracking, stats and weather are free; the full week\'s forecast, directions and creating a group come with a SkiWithMe Pass. Link in bio.\n'
       + `#skiing #snowboarding #skiforecast #${tagOf(w.name)} #powderday`;

@@ -168,6 +168,19 @@ describe('CLI parsing, planning, overlays, captions, and loudnorm', () => {
     for (const c of all) expect(c).not.toMatch(/(forecast|directions)[^.;]* (are|is) free/i);
   });
 
+  it('leads weather captions with the day\'s snow, the summit, the next 3 days and the ski score', () => {
+    const wx = makeWx({ now: '2026-12-19T16:00' });
+    wx.summit.daily.snowfall_sum = [2, 22.86];
+    const card = weatherCard(STOWE, wx, makeHist('2026-12-19T16:00', 24, 0.5));
+    const days = [{ date: '2026-12-20', score: { n: 91, band: 5, word: 'Epic' } }];
+    const text = caption({ kind: 'weather', resort: STOWE, card, days });
+    expect(text).toMatch(/^Tomorrow at Stowe: 9" of snow expected, 30°F up top and \d+(\.\d)?" over the next 3 days\. Ski score 91, Epic ❄️ /);
+    expect(text.indexOf('over the next 3 days')).toBeLessThan(text.indexOf('last 3 days'));
+    wx.summit.daily.snowfall_sum = [2, 0];
+    const dry = caption({ kind: 'weather', resort: STOWE, card: weatherCard(STOWE, wx, makeHist('2026-12-19T16:00', 24, 0.5)), days });
+    expect(dry).toMatch(/^Tomorrow at Stowe: 30°F up top, dry and /);
+  });
+
   it('ends captions with the licence credits only', () => {
     const us = weatherCard(STOWE, { ...makeWx(), fillSource: null }, makeHist('2026-12-19T08:00', 24, 0.5));
     expect(caption({ kind: 'weather', resort: STOWE, card: us }).split('\n\n').at(-1)).toBe('Map data © OpenStreetMap contributors');

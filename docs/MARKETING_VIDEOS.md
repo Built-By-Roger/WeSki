@@ -39,6 +39,13 @@ take as they are.
   rest is made.
 - **Captions** are in the brand's voice (SkiWithMe, by Built By Roger LLC), short and friendly, with a question or a
   call to comment where it fits, then the hashtags, then the credits last.
+- **A weather caption leads with the day's snow** (owner, 2026-12-22): the day's snowfall as the app's 7-day view shows
+  it (that day's `snowfall_sum`), then the summit's high, then the next 3 days ("over the next 3 days"), then the ski
+  score with its word, for example "Tomorrow at Whistler Blackcomb: 9" of snow expected, 15°F up top and 21" over the
+  next 3 days. Ski score 91, Epic ❄️". With no snow that day it says "dry" and leads with the temperature. The last 3
+  days come only after the score.
+- **Never say a mountain or a lift is open** on Dec 24 and 25 (and in general) unless the resort's own site says so.
+  The tools never claim it; a caption written by hand must not either.
 - **Every caption sells the whole app** (owner, 2026-12-21), not only the video's subject, so nobody thinks SkiWithMe is
   only a map: one added sentence naming its main uses (live tracking of you and your friends in 3D, ski stats, groups,
   directions, weather), plus the free / pass line. Weather: "Plan your day with the mountain weather and tomorrow's ski
