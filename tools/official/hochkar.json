@@ -168,9 +168,10 @@
  "way_ratings": {
   "1347541217": 2,
   "561687865": 2,
-  "1347541210": 2
+  "1347541210": 2,
+  "135169693": 1
  },
- "way_ratings_note": "2026-12-22, from the resort's piste map: the link from run 9 to the Kinderland (561687865) and the short link from 9.1 to car park P2 (1347541210) are red. 1347541217 (Familienabfahrt, oberer Teil, along the ridge) lies where the map draws the blue run 1; it is red on our map and is kept red, because the map gives no name to match.",
+ "way_ratings_note": "2026-12-22, from the resort's piste map: the link from run 9 to the Kinderland (561687865) and the short link from 9.1 to car park P2 (1347541210) are red. 1347541217 (Familienabfahrt, oberer Teil, along the ridge) lies where the map draws the blue run 1; it is red on our map and is kept red, because the map gives no name to match. 135169693 (4a, Carvingstrecke) is blue on the resort's map and on our live map; OpenStreetMap has it as red since this rebuild, and the resort's own rating, matched by its number 4a, is kept.",
  "lifts": [
   "Hochkarbahn",
   "Almlift",
@@ -222,7 +223,7 @@
   }
  ],
  "notes": [
-  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract). This replaces a list from Intermaps, which is no longer used. The resort's map numbers the runs without names, so each number was matched to our lines by position. Four short pieces get harder (`changes`); nothing gets easier.",
+  "2026-12-22 hand check (map rebuilt 2026-12-22). This replaces a list from Intermaps, which is no longer used. The resort's map numbers the runs without names, so each number was matched to our lines by position. Four short pieces get harder (`changes`); nothing gets easier.",
   "9 (Leckerplanabfahrt) is red on the map and black on ours. The map gives it only a number, so there is no name to match, and the harder rating is kept. Ask or look again when the resort publishes a list.",
   "7c (black) and 9a (red) have their number in a diamond, which the legend does not explain. Both are rated as ski routes, the harder reading.",
   "Unnamed pieces the map does not clearly draw keep their colour: 1344800752, 1344800753, 1344800754, 28914706, 1345414963, 1345414964 and 561686116, all red, and 564223767, black. 1125691510 and 1370312444 beside the Kinderland are blue on both.",
