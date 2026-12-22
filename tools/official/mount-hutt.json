@@ -1,0 +1,52 @@
+{
+ "runs": {
+  "Highway 72": 0,
+  "Back Paddock": 0,
+  "Hoods Hollow": 0,
+  "Morning Glory": 1,
+  "Wylie's Way": 1,
+  "Chair Bowl": 1,
+  "International Express": 1,
+  "Wayleggo": 1,
+  "Lex's Way": 1,
+  "Broadway": 1,
+  "Virgin Mile": 1,
+  "Fascination": 2,
+  "Huirapa": 2,
+  "International": 2,
+  "Free Dive": 2,
+  "Platter Splatter": 2,
+  "Log Chute": 2,
+  "Bobs Knob": 2,
+  "Mid Towers 1": 2,
+  "Mid Towers 2": 2,
+  "Mid Towers 3": 2,
+  "Saddle Face": 3,
+  "Main Chute": 3,
+  "1st Chute": 3,
+  "The Ramp": 3,
+  "Jans Face": 3,
+  "Whistle Bowl": 3,
+  "Chute 3": 3,
+  "Dog Leg": 3
+ },
+ "source": "Mt Hutt trail map 2026 (mthutt.co.nz, PDF of June 2026), with its legend: green Beginner, blue Intermediate, red Advanced, one black diamond Expert, two black diamonds Extreme; the same colours on the 2025 map (skimap.org 34268)",
+ "fetched": "2026-12-22",
+ "signs_note": "Red (Advanced) is drawn as a black diamond here, the harder reading, as on the other New Zealand mountains; Expert is one diamond, Extreme two.",
+ "map_names": {
+  "Hubers Run": "Huirapa",
+  "Low Dive": "Free Dive"
+ },
+ "open_note": "Fascination is one line on ours: red above, blue (Lower Fascination) below, so all of it is rated by the red part. The South Face and Top Towers are areas with two diamonds and no run names: Saddle Face, Main Chute, 1st Chute, The Ramp, Jans Face, Whistle Bowl, Chute 3 and Dog Leg lie in them. The Ramp starts inside the South Face but ends in Muesli Bowl, which the map leaves without a rating: the harder reading. Mid Towers has one diamond.",
+ "not_on_list_note": "Diggers Road, Learners, Muesli Bowl and the unnamed links have no rating on the map and keep what they had. The map's Race Hill, Hydro Slide, Exhibition Bowl, Wilson's Way, Bondy's Drop, Jonny Doles, Reservoir Dogs and the Rakaia Saddle Chutes are not on ours under those names.",
+ "changes": [
+  {
+   "run": "Virgin Mile",
+   "from": 2,
+   "to": 1,
+   "source": "Mt Hutt trail map 2026 (mthutt.co.nz, PDF of June 2026) and the 2025 map: blue, Intermediate, as is No Dive, its lower end",
+   "date": "2026-12-22",
+   "method": "read twice, the second time by someone who did not know the first result"
+  }
+ ]
+}
