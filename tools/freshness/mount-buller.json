@@ -3,20 +3,20 @@
  "name": "Mount Buller",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
-  "url": null,
+  "year": 2026,
+  "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15; Mt Buller 2026 trail map (James Niehues, skimap.org map 42489, files.skimap.org/adrlobhk2a2o12yciauw0y4ed2rc.pdf, made 2026-06-01), read by hand 2026-12-22",
+  "url": "https://files.skimap.org/adrlobhk2a2o12yciauw0y4ed2rc.pdf",
   "skimap_area": "1168",
-  "skimap_map": null,
-  "read_on": "2026-12-15"
+  "skimap_map": "42489",
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
-  "fetched": "2026-12-15"
+  "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15; Mt Buller 2026 trail map (James Niehues, skimap.org map 42489, files.skimap.org/adrlobhk2a2o12yciauw0y4ed2rc.pdf, made 2026-06-01), read by hand 2026-12-22",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
@@ -26,7 +26,7 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
+  "date": "2026-12-22",
   "note": null
  },
  "questions": [],
