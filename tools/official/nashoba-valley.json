@@ -1,6 +1,6 @@
 {
- "source": "Nashoba Valley trail map, skimap.org map 30402, read by hand",
- "fetched": "2026-11-24",
+ "source": "Nashoba Valley's own trail status list (skinashoba.com/snow_report/, all 17 trails with their level) and its trail map (skinashoba.com/trail-map/, file Nashoba-Trail-Map-2015.jpg, still the one the resort shows), both read 2026-12-22; earlier skimap.org map 30402",
+ "fetched": "2026-12-22",
  "runs": {
   "Big Bow": 1,
   "Bull Run": 2,
@@ -42,5 +42,8 @@
  },
  "lifts_explained": {
   "Tahu": "conveyor H on the resort's map, beside Peacepipe; not in OpenStreetMap, so it is not drawn (nor its short green run Tahu)"
- }
+ },
+ "notes": [
+  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): the list and the map agree with each other and with all 17 ratings; no run changes. The resort's status page does not list the Wow rope tow (F on its map); it stays, because the map shows it. The map marks a terrain park beside the Sundance lift, which our map does not show."
+ ]
 }
