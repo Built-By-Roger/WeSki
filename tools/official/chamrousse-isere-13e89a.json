@@ -1,0 +1,109 @@
+{
+ "source": "the resort's own 2026-27 piste map, read by eye: chamrousse.com/medias/images/info_pages/alpin-2627-hd-3645.pdf (HD print, made 2026-10-21) and plan-alpin-2627-web-3644.pdf (web version with the Croix de Chamrousse and Sunset Park insets), both linked from chamrousse.com/plan-pistes-alpin.html. Each run's name is printed in its piste colour beside its line (green, blue, red, black); read from 500 dpi tiles of the HD print and checked against the web print. The resort's typed piste list (a Digisnow widget, chamrousse.digisnow.app, on chamrousse.com/ouverture-piste-remontee-alpin-nordique.html) was not read: that host's robots.txt disallows everything",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "runs": {
+  "Aiguille": 0,
+  "Arolles": 2,
+  "Bachat Bouloud": 0,
+  "Bascule": 3,
+  "Boardercross": 2,
+  "Bérangère": 1,
+  "Casserousse": 2,
+  "Chemin des Demoiselles": 1,
+  "Col de Balme": 1,
+  "Coqs": 1,
+  "Couloir de Casserousse": 3,
+  "Crêtes": 1,
+  "Eterlou": 0,
+  "Fusée": 1,
+  "Gaboureaux": 2,
+  "Grive": 1,
+  "Jallabres": 3,
+  "Lac": 1,
+  "Lacs Robert": 2,
+  "Lauze": 0,
+  "Liaison Casserousse": 1,
+  "Liaison Recoin": 1,
+  "Liaison Roche": 1,
+  "Liaison Roche - Recoin": 1,
+  "Liason Recoin - Roche": 1,
+  "Liason Roche - Recoin": 1,
+  "Loups et Jardins": 2,
+  "Marmottes": 3,
+  "Mur du Téléski": 3,
+  "Niverolles": 2,
+  "Olympique Dames": 2,
+  "Olympique Hommes": 3,
+  "Ours": 1,
+  "Ourson": 2,
+  "Perche": 1,
+  "Retour P2": 1,
+  "Schuss des Dames": 2,
+  "Simond": 2,
+  "Soldanelles": 3,
+  "Stade Aiguille": 2,
+  "Stade du Col de Balme": 2,
+  "Traversée du Rat": 1,
+  "Vallons": 3,
+  "Variante des Gaboureaux": 2,
+  "Variante Jallabres": 3,
+  "Variante Perche": 1
+ },
+ "runs_note": "Names as printed on the map. Map spellings: 'Stade de L'Aiguille' is the printed red 'Stade Aiguille', 'Variante Gaboureaux' the red 'Variante des Gaboureaux', 'La Traversée du Rat' the blue 'Traversée du Rat', 'Éterlou' the green 'Eterlou'. The map's links between Recoin and Roche Béranger ('Liaison Roche - Recoin', 'Liason Roche - Recoin', 'Liason Recoin - Roche') are the printed 'Liaison Roche' and 'Liaison Recoin'; both are blue on the print and every map piece is blue, so they are listed under the map's own spellings as blue without deciding which is which. Left out on purpose: the race stadiums drawn as hatching with no colour (Stade Florence Masnada, Stade de la Bérangère), the snowpark lines, the Luge Park and snow-luge tracks, and the ski-touring itineraries (brown). Map runs with no name on the print (Loups, Jardins, Variante Loups et Jardins, Perchette, Balmette, Passage Krieg, Anthracite, Totem 1, Stade F. Masnada) keep their OpenStreetMap rating.",
+ "map_names": {
+  "Stade de L'Aiguille": "Stade Aiguille",
+  "Variante Gaboureaux": "Variante des Gaboureaux",
+  "La Traversée du Rat": "Traversée du Rat",
+  "Éterlou": "Eterlou"
+ },
+ "lifts": [
+  "TC de la Croix",
+  "TS des Lacs Robert",
+  "TK de l'Infernet",
+  "TSD des Amoureux",
+  "TSD des Gaboureaux",
+  "TSD de Casserousse",
+  "TK de l'Aiguille",
+  "TK du Schuss des Dames",
+  "TK de la Perche",
+  "TSD de la Bérangère",
+  "TK Croisette",
+  "TSD de l'Écrin",
+  "TS de Bachat Bouloud",
+  "TK du Totem",
+  "Lauze"
+ ],
+ "lifts_source": "the same 2026-27 piste map (lift names printed on each line: TC gondola, TSD/TS chairs, TK drag lifts, and a 'TAPIS' beside the green Lauze piste); the mini-domaine page (chamrousse.com/mini-domaine-ski-alpin.html) names the beginner lifts: the Bachat Bouloud chair (formerly the Arselle chair) with a carpet, and the drag lifts Aiguille, Croisette, Lauze and Totem",
+ "lifts_explained": {
+  "TK du Totem": "two parallel tows drawn under one label; Totem 1 and Totem 2 on the map",
+  "Lauze": "printed 'TAPIS' at the Lauze beginner piste; the mini-domaine page calls it a drag lift (téléski Lauze): the map's 'Lauze' surface lift",
+  "TS de Bachat Bouloud": "the mini-domaine page says it was the Arselle chair and has a carpet at it: the map's 'Arselle' carpet is probably that carpet (not confirmed)",
+  "TSD de l'Écrin": "the lifts page calls it 'l'Écrin (ex Bachat-Bouloud)'; the map has both Écrin and Bachat-Bouloud chairs, matching the two printed chairs",
+  "TK de l'Infernet": "the map's 'Infernet' surface lift",
+  "TK de l'Aiguille": "the map's 'Aiguille' surface lift"
+ },
+ "way_ratings": {
+  "153259948": 1
+ },
+ "way_ratings_note": "Éterlou: the print shows Eterlou green; the map's long piece (296167153) is already green. Its 55 m piece 153259948 by the Bérangère is blue in OpenStreetMap and stays blue, because a name match would make it easier and the print cannot show that short link apart. Never made easier.",
+ "changes": [
+  {
+   "run": "Bascule",
+   "from": 2,
+   "to": 3,
+   "source": "Chamrousse's 2026-27 piste map (chamrousse.com/medias/images/info_pages/alpin-2627-hd-3645.pdf and plan-alpin-2627-web-3644.pdf): Bascule printed in black lettering on a black line, from the Crêtes below the Liaison Recoin down to the Niverolles",
+   "date": "2026-12-22",
+   "method": "read by eye from a 500 dpi tile of the HD print, line pixels sampled (RGB 35,31,32, no red), and read again on the web print at 300 dpi: black on both; by name, the map's one Bascule piece (210617631)"
+  }
+ ],
+ "same_as": {
+  "Liaison Recoin": "Liason Recoin - Roche",
+  "Liaison Roche": "Liason Roche - Recoin"
+ },
+ "left_untraced": {
+  "Lac": "printed blue on the resort's piste map; probably one of the map's unnamed blue pieces, not tied to a line yet (owner item)",
+  "Mur du Téléski": "printed black on the resort's piste map; probably the unnamed black piece 675669939, already black, not tied by name yet (owner item)"
+ },
+ "left_untraced_note": "Both are short pieces whose map line could not be told for certain from the print; neither would change colour."
+}
