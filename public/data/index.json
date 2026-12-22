@@ -209,11 +209,11 @@
   "baseLon": 7.45706,
   "top": 2196,
   "base": 1072,
-  "trails": 63,
+  "trails": 64,
   "lifts": 21,
   "zones": true,
-  "bytes": 2234461,
-  "checked": false,
+  "bytes": 2245723,
+  "checked": true,
   "ext": [
    8904,
    6958
