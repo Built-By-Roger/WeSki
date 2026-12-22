@@ -29,6 +29,9 @@ import rasterio
 from rasterio.enums import Resampling
 from rasterio.windows import from_bounds
 
+if os.environ.get("WESKI_OFFLINE"):   # tools/pipeline.py --offline: this step downloads, so it must not run
+    raise SystemExit("build_landcover.py: refused with --offline (WESKI_OFFLINE is set): it downloads land cover")
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URL = "/vsicurl/https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_{}_Map.tif"
 ENV = {"GDAL_HTTP_USERAGENT": "weski-build", "GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR", "GDAL_HTTP_MAX_RETRY": "4",
