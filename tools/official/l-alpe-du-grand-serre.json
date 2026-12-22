@@ -1,0 +1,72 @@
+{
+ "source": "L'Alpe du Grand Serre's piste map 2026, 'plan_piste_ags_2026_web.pdf' (Alpe du Grand Serre and Matheysine Tourisme logos; PDF made 2026-02-23), https://media.matheysine-tourisme.com/filer_public/4a/da/4ada741c-3ff1-4a98-a58e-6b4c7c0ce1d2/plan_piste_ags_2026_web.pdf, linked from the resort's brochures page (alpedugrandserre.info redirects to www.matheysine-tourisme.com/fr/, whose pages /fr/alpedugrandserre/ are the resort's site); line colour per named run (legend 'Balisage des pistes': black Très difficile, red Difficile, blue Difficulté moyenne, green Facile), rendered at 400 dpi and read by eye in tiles, 2026-12-22. Totals read: 3 green, 16 blue, 11 red, 3 black; the resort's page 'Infos neige / pistes' (same site, 2026-12-22) gives 3 green, 15 blue, 11 red, 2 black. The www host (www.alpedugrandserre.info) did not answer; no Lumiplan bulletin found for the resort",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "runs": {
+  "Mollaret": 0,
+  "Bambins": 0,
+  "Baby": 0,
+  "Grand Vent": 1,
+  "Jas": 1,
+  "Laudent": 1,
+  "Garcine": 1,
+  "Marais": 1,
+  "Marmottes": 1,
+  "Combe Belle": 1,
+  "Crêtes": 1,
+  "Les Lacs": 1,
+  "45e parallèle": 1,
+  "Samby": 1,
+  "Bergers": 1,
+  "Clots": 1,
+  "Fayards": 1,
+  "Gentianes": 1,
+  "J. Morel": 1,
+  "Puits": 2,
+  "Rhodos": 2,
+  "Fontaine Froide": 2,
+  "Lava": 2,
+  "Tétras": 2,
+  "Serriou": 2,
+  "Blanche": 2,
+  "Auche": 2,
+  "Vallons": 2,
+  "Grand Pré": 2,
+  "Cytrières": 2,
+  "Roue": 3,
+  "Le Mur": 3,
+  "Rifs": 3
+ },
+ "runs_note": "The map writes names in lower case ('45 ème parallèle', 'le mur', 'J. Morel'); kept under OpenStreetMap's spellings where they are the same run. Le Mur, Rifs and Cytrières are drawn dashed: 'parcours de neige susceptibles d'être ouverts en piste en fonction des conditions d'enneigement et de sécurité' (opened as pistes when snow and safety allow); their colour is read from the dash colour (black, black, red). The one-source count differs from the resort's page by one blue and one black; no run on the map is left without a colour. 'Espace Louis Desmoulins' is an orange slow/beginner zone over the red line beside Gentianes, not a separate run.",
+ "map_names": {
+  "Jean Morel": "J. Morel"
+ },
+ "not_runs": {},
+ "left_untraced": {
+  "Cytrières": "red, dashed, from the Grand Serre summit down to Les Portes; no line of that name in OpenStreetMap"
+ },
+ "left_untraced_note": "Listed runs with no named line on the map; placing them from the resort's piste map is left for a later pass.",
+ "changes": [],
+ "lifts": [
+  "Ollière",
+  "Pâtres",
+  "Perollier",
+  "Parche",
+  "Cloutons",
+  "Portes Sud",
+  "Serriou",
+  "Blache",
+  "Rinnes",
+  "Bambins",
+  "Baby B",
+  "Cochettes I",
+  "Cochettes II"
+ ],
+ "lifts_source": "the same piste map: lift lines labelled OLLIERE, PÂTRES, PEROLLIER, PARCHE, CLOUTONS, PORTES SUD, SERRIOU, BLACHE, RINNES, BAMBINS, BABY B and COCHETTES I.II (two parallel tows); the resort's page gives 14 lifts, 3 chairlifts (Blache, Serriou and Portes Sud, drawn with a chair symbol) and 11 surface lifts; read 2026-12-22",
+ "lifts_explained": {
+  "Baby B": "the map's 'Baby Blache' surface lift",
+  "Cochettes I": "the map's 'Cochettes 1'",
+  "Cochettes II": "the map's 'Cochettes 2'",
+  "Bambins": "the map's 'Bambins 1' and 'Bambins 2' (the piste map draws one BAMBINS line)"
+ }
+}

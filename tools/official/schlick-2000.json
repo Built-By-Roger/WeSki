@@ -60,5 +60,6 @@
   "BIG Ron's Tellerlift": "the map's 'Ron's Tellerlift'",
   "Zauberteppich 1-4": "the map's unnamed 'Magic carpet' pieces in BIG Ron's Kinderland",
   "Schneekarussell": "a children's snow carousel in the Kinderland, not a lift to draw"
- }
+ },
+ "routes_note": "OpenStreetMap's red '2 Sennjoch Ost' (way of 300 m), '2 Sennjoch-Abfahrt' (760 m) and '3 Sennjoch West' (29 m) start at the Sennjoch top station. The resort's lists name no run 'Sennjoch'; there is only the ski route 'Skiroute Sennjoch'. On the built map these three lines leave the top on the opposite side from the route and stay 60-340 m away from it, so they do not follow the route's line and are not turned into ski route. On the resort's 2024 panorama every marked line leaving the Sennjoch top is red (4 and 5) or the dashed ski route, so they stay red, as unlisted runs to check by line at the rebuild (checked 2026-12-22)."
 }
