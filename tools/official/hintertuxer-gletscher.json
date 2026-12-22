@@ -95,5 +95,40 @@
    ],
    "kind": "not_on_list"
   }
- }
+ },
+ "held_changes": [
+  {
+   "run": "Tuxerjoch (way 4388466, 17 Tuxerjoch)",
+   "from": 2,
+   "to": 0,
+   "source": "Pistenplan 2026/27 legend: '17 Tuxerjoch' blue icon (script), line drawn blue past the Tuxerjochhaus; zillertal.at 2026-12-22: '17 Tuxerjoch beschneit' Leicht; 2025/26 pocket plan: 17 blue. The old file (skimap.org reading of 2026-12-14) had the whole Tuxerjoch black",
+   "date": "2026-12-22",
+   "method": "way_ratings 4388466 = 1 (blue); made easier on two agreeing current resort sources (typed legend with icon, zillertal.at typed list); piece tied by position by eye: NEEDS A SECOND BLIND READING before merging"
+  },
+  {
+   "run": "Tuxerjoch (way 107405340, 17a Tuxerjoch)",
+   "from": 2,
+   "to": 1,
+   "source": "Pistenplan 2026/27 legend: '17a Tuxerjoch' red icon (script), red line nearest the 4er Tuxerjoch; zillertal.at 2026-12-22: '17a Tuxerjoch beschneit' Mittelschwer; 2025/26 pocket plan: 17a red",
+   "date": "2026-12-22",
+   "method": "way_ratings 107405340 = 2 (red); two agreeing typed resort sources, piece by position by eye: NEEDS A SECOND BLIND READING"
+  },
+  {
+   "run": "Schlegeis (way 29159898, red 6)",
+   "from": 2,
+   "to": 1,
+   "source": "Pistenplan 2026/27 legend: '6 Schlegeis' twice, one black and one red icon (script); inset draws the 6 from the Olperer lift bottoms red; zillertal.at 2026-12-22: '6' Mittelschwer and '6' Schwer",
+   "date": "2026-12-22",
+   "method": "way_ratings 29159898 = 2 (red); two agreeing typed sources that a red 6 exists; which line is red read by eye on the inset (a different view from the main panorama): NEEDS A SECOND BLIND READING"
+  },
+  {
+   "run": "Schlegeis (way 1459391240, red 6)",
+   "from": 2,
+   "to": 1,
+   "source": "as for 29159898: the red 6 from the 3er Schlegeis top crossing under the chair and looping down to the 2750 m bottom",
+   "date": "2026-12-22",
+   "method": "way_ratings 1459391240 = 2 (red); by eye on the inset: NEEDS A SECOND BLIND READING"
+  }
+ ],
+ "held_changes_note": "NOT APPLIED (2026-12-22). Drafted easier ratings for four pieces; the colours are typed resort text (2026/27 legend plus zillertal.at), but which OpenStreetMap way is which numbered piece was read by eye. A blind second reading (a fresh reader given only the plan images and run names) must confirm each placement; then move the confirmed entries to 'changes' and set their way_ratings (colour class: 1 blue, 2 red). Schlegeis is the weaker reading (from the plan's inset)."
 }
