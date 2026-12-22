@@ -1,6 +1,6 @@
 {
- "source": "Pamporovo - Mechi Chal winter piste map (skimap.org 29648, 2016 edition by Appla Design): numbered badges and its name legend",
- "fetched": "2026-12-15",
+ "source": "the resort's own slope list (pamporovo.me/en/winter/show/slopes: Absolute Beginners green, Beginners and advanced blue, Advanced red, Professional black) and its winter 2026 interactive map (map.pamporovo.me), 2026-12-22; before that the 2016 piste map (skimap 29648)",
+ "fetched": "2026-12-22",
  "runs": {
   "Arch. Peter Petrov (European)": 3,
   "Bypass Malina": 3,
@@ -13,7 +13,38 @@
   "Snezhanka": 3,
   "Stenata": 3,
   "Stoykite": 1,
-  "Yazovira (Small Wall)": 2
+  "Yazovira (Small Wall)": 2,
+  "Snezhanka 4a": 2,
+  "Perelik (South)": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "98519388": 1
+ },
+ "kept_harder": {
+  "Delyovo Dere (Ladies Slalom)": "Slope 10 is blue and its lower branch 10a red (with a short black section) on the 2026 map; our upper piece also carries the black slope 2, so all pieces stay red.",
+  "Bypass Malina": "5a is drawn red with a black section on the 2026 map, but the slope list says Professional (black): kept black."
+ },
+ "changes": [
+  {
+   "way": 694499488,
+   "run": "Snezhanka 4a",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's slope list and winter 2026 interactive map",
+   "date": "2026-12-22",
+   "method": "list by name (Snezhanka 4A: Advanced) and map; position read twice, the second time blind: the branch from the fork below 5a to slope 6 near Malina. Slope 4 itself stays black"
+  },
+  {
+   "way": 98519388,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's winter 2026 interactive map",
+   "date": "2026-12-22",
+   "method": "the link from slope 6 to the top of the Malina-Studenets lift is slope 6b, blue; it was a green guess; made harder"
+  }
+ ],
+ "signs_note": "Bulgarian piste colours: green, blue, red, black.",
+ "open_note": "The 2026 map draws steeper sections inside some runs, marked with '!': black in the upper half of 5 Malina (red), red near the top and near the end of 12 Stoykite (blue), black in 10a. The resort's rating of the whole run is used; showing the sections needs the ways cut, and a rebuild.",
+ "missing_note": "Not drawn: 6a, 8 Perelik (south), 13 (all blue). Mechi Chal is a separate area."
 }
