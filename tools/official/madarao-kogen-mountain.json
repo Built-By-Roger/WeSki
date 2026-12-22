@@ -63,10 +63,11 @@
  ],
  "changes": [
   {
-   "run": "Giant, middle and lower part",
+   "run": "Giant",
+   "way": "1558726968 993979194",
+   "resort_run": "Giant, middle and lower part",
    "from": 3,
    "to": 2,
-   "way": "1558726968",
    "source": "the resort's own course page (madarao.jp/ski/course), which gives each course its level in words: top advanced (ungroomed), middle intermediate (ungroomed), bottom intermediate (groomed); on the 2026/27 map the line of 9 is black above the Traverse (12) and red below it",
    "date": "2026-12-22",
    "method": "the resort's words for each part, then the line's colour read by eye; we showed all of it black",
@@ -79,10 +80,11 @@
    }
   },
   {
-   "run": "Giant, middle and lower part",
+   "run": "Giant",
+   "resort_run": "Giant, middle and lower part",
+   "way": "993979194",
    "from": 3,
    "to": 2,
-   "way": "993979194",
    "source": "the resort's own course page (madarao.jp/ski/course), which gives each course its level in words: top advanced (ungroomed), middle intermediate (ungroomed), bottom intermediate (groomed); on the 2026/27 map the line of 9 is black above the Traverse (12) and red below it",
    "date": "2026-12-22",
    "method": "the resort's words for each part, then the line's colour read by eye; we showed all of it black",
@@ -93,13 +95,134 @@
     "date": "2026-12-22",
     "read": "run 9 black down to the green line of run 12, red from there to the bottom, no black below"
    }
+  },
+  {
+   "run": "Adventure Aisle",
+   "way": "995347748",
+   "from": 3,
+   "to": 3,
+   "sign": "two diamonds to one, still black",
+   "source": "the resort's own course page (madarao.jp/ski/course) gives this course by number and name as 上級 (advanced), the highest of its three levels; the 2026/27 trail map draws it black",
+   "date": "2026-12-22",
+   "method": "typed list, unique name; OpenStreetMap has it as expert"
+  },
+  {
+   "run": "Kamoshika Family Adventure",
+   "way": "1374134128",
+   "from": 3,
+   "to": 3,
+   "sign": "two diamonds to one, still black",
+   "source": "the resort's own course page (madarao.jp/ski/course) gives this course by number and name as 上級 (advanced), the highest of its three levels; the 2026/27 trail map draws it black",
+   "date": "2026-12-22",
+   "method": "typed list, unique name; OpenStreetMap has it as expert"
+  },
+  {
+   "run": "Crystal Bowl",
+   "way": "1374134129",
+   "from": 3,
+   "to": 3,
+   "sign": "two diamonds to one, still black",
+   "source": "the resort's own course page (madarao.jp/ski/course) gives this course by number and name as 上級 (advanced), the highest of its three levels; the 2026/27 trail map draws it black",
+   "date": "2026-12-22",
+   "method": "typed list, unique name; OpenStreetMap has it as expert"
+  },
+  {
+   "run": "River Line",
+   "way": "1374134131",
+   "from": 3,
+   "to": 3,
+   "sign": "two diamonds to one, still black",
+   "source": "the resort's own course page (madarao.jp/ski/course) gives this course by number and name as 上級 (advanced), the highest of its three levels; the 2026/27 trail map draws it black",
+   "date": "2026-12-22",
+   "method": "typed list, unique name; OpenStreetMap has it as expert"
+  },
+  {
+   "run": "Powder Theater",
+   "way": "1374134133",
+   "from": 3,
+   "to": 3,
+   "sign": "two diamonds to one, still black",
+   "source": "the resort's own course page (madarao.jp/ski/course) gives this course by number and name as 上級 (advanced), the highest of its three levels; the 2026/27 trail map draws it black",
+   "date": "2026-12-22",
+   "method": "typed list, unique name; OpenStreetMap has it as expert"
+  },
+  {
+   "run": "Powder Wave 2",
+   "way": "1374134134",
+   "from": 3,
+   "to": 3,
+   "sign": "two diamonds to one, still black",
+   "source": "the resort's own course page (madarao.jp/ski/course) gives this course by number and name as 上級 (advanced), the highest of its three levels; the 2026/27 trail map draws it black",
+   "date": "2026-12-22",
+   "method": "typed list, unique name; OpenStreetMap has it as expert"
+  },
+  {
+   "run": "NINJA",
+   "way": "1374134135",
+   "from": 3,
+   "to": 3,
+   "sign": "two diamonds to one, still black",
+   "source": "the resort's own course page (madarao.jp/ski/course) gives this course by number and name as 上級 (advanced), the highest of its three levels; the 2026/27 trail map draws it black",
+   "date": "2026-12-22",
+   "method": "typed list, unique name; OpenStreetMap has it as expert"
+  },
+  {
+   "run": "Bear Family Adventure",
+   "way": "1374134130",
+   "from": 3,
+   "to": 3,
+   "sign": "two diamonds to one, still black",
+   "source": "the resort's own course page (madarao.jp/ski/course) gives this course by number and name as 上級 (advanced), the highest of its three levels; the 2026/27 trail map draws it black",
+   "date": "2026-12-22",
+   "method": "typed list, unique name; OpenStreetMap has it as expert"
+  },
+  {
+   "run": "SAWA 2",
+   "way": "1374134136",
+   "from": 3,
+   "to": 3,
+   "sign": "two diamonds to one, still black",
+   "source": "the resort's own course page (madarao.jp/ski/course) gives this course by number and name as 上級 (advanced), the highest of its three levels; the 2026/27 trail map draws it black",
+   "date": "2026-12-22",
+   "method": "typed list, unique name; OpenStreetMap has it as expert"
+  },
+  {
+   "run": "SAWA1",
+   "way": "1374134137",
+   "from": 3,
+   "to": 3,
+   "sign": "two diamonds to one, still black",
+   "source": "the resort's own course page (madarao.jp/ski/course) gives this course by number and name as 上級 (advanced), the highest of its three levels; the 2026/27 trail map draws it black",
+   "date": "2026-12-22",
+   "method": "typed list, unique name; OpenStreetMap has it as expert"
+  },
+  {
+   "run": "SAWA 3",
+   "way": "1374134138",
+   "from": 3,
+   "to": 3,
+   "sign": "two diamonds to one, still black",
+   "source": "the resort's own course page (madarao.jp/ski/course) gives this course by number and name as 上級 (advanced), the highest of its three levels; the 2026/27 trail map draws it black",
+   "date": "2026-12-22",
+   "method": "typed list, unique name; OpenStreetMap has it as expert"
+  },
+  {
+   "run": "Rabbit Family Adventure",
+   "way": "1374134132",
+   "from": 3,
+   "to": 3,
+   "sign": "two diamonds to one, still black",
+   "source": "the resort's own course page (madarao.jp/ski/course) gives this course by number and name as 上級 (advanced), the highest of its three levels; the 2026/27 trail map draws it black",
+   "date": "2026-12-22",
+   "method": "typed list, unique name; OpenStreetMap has it as expert"
   }
  ],
  "notes": [
-  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract). Easier at the rebuild: Giant below the Traverse, black to red. Nothing else changes; Crystal and Sky Love keep the colours they have, part by part.",
+  "2026-12-22 hand check (map rebuilt 2026-12-22). Easier at the rebuild: Giant below the Traverse, black to red. Nothing else changes; Crystal and Sky Love keep the colours they have, part by part.",
   "The Giant piece that leads across to Carving (1558726969) has no line of its own on the resort's map, and the short piece at the Super Quad top (997050607) lies in the black part: both keep black.",
   "Champion is beginner and intermediate on the resort's list (gentle below lift 5's top); its map draws the lines of 6 red: all red, the harder.",
   "Path to No.5 Lift is not a numbered course; the resort's map draws that link green.",
-  "The resort's page says 10 lifts, its map shows nine on the Madarao side; the Tangram side is a separate resort."
+  "The resort's page says 10 lifts, its map shows nine on the Madarao side; the Tangram side is a separate resort.",
+  "Twelve tree runs stay black and lose only the extra expert sign OpenStreetMap gave them: the resort has three levels and calls all twelve advanced."
  ]
 }
