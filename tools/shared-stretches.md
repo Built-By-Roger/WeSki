@@ -29,3 +29,7 @@ when it is done, and this file with the last row.
 | vail | 1595791343 | Grand Junction Catwalk | green circle | Mill Creek Road: green circle | - | 278 m, 2° |
 | zermatt | 49884627 | Bardoney | red piste | Ventina-Cieloalto: red | red piste | 27 m, 8° |
 | zermatt | 440764607 | Bontadini | red piste | Plateau Rosa - Bontadini: red | red piste | 62 m, 14° |
+
+One more to look at, for another reason: at **kranjska-gora** the run 45821357 (red 8) starts at the middle station of
+Vitranc 2, where the resort's map has the black link to slopes 10 and 11 leave as well. At the next rebuild see whether
+its first metres belong to the black link; if so, that piece is black.
