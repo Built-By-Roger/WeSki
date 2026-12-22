@@ -1,6 +1,6 @@
 {
- "source": "Romme Alpin piste map (skimap.org map 23208, 2022); numbered markers matched to OpenStreetMap ref tags",
- "fetched": "2026-12-15",
+ "source": "Romme Alpin's own piste map (rommealpin.se/media/3154/romme_piste_264_print_hson.jpg, on the 'Romme idag' page, uploaded about autumn 2026) and the run and lift status list on rommealpin.se/sv/romme-idag (read 2026-12-22: 'Öppna nedfarter 34 av 34, liftar 14 av 14'), which gives each number's name and difficulty",
+ "fetched": "2026-12-22",
  "runs": {
   "Bo´s": 2,
   "Brömses": 3,
@@ -17,12 +17,16 @@
   "Lenas Svarta": 3,
   "Lisas Hage": 0,
   "Lätta Löpet": 0,
+  "Lätta Vägen": 1,
   "Mattas gröna": 0,
   "Mossen": 1,
   "Nordpassagen": 0,
+  "Omvägen": 1,
   "Premiären": 0,
   "Prästslingan": 1,
   "Ravinen": 2,
+  "Reyiers Fall": 0,
+  "Sandins": 0,
   "Se på mig!": 3,
   "Skogsriskan": 2,
   "Spraxkya": 1,
@@ -31,6 +35,7 @@
   "Tallbacken": 1,
   "Torkels Brott": 1,
   "Transportvägen": 0,
+  "Utsikten": 1,
   "Velodromen": 2,
   "Vintergatan": 1
  },
@@ -55,5 +60,6 @@
   "Åkes dröm": "no. 20: the map gives this number different colours on its upper and lower parts, matching OpenStreetMap's piece-by-piece ratings, so those are kept",
   "Avenyn": "no. 28: the map gives this number different colours on its upper and lower parts, matching OpenStreetMap's piece-by-piece ratings, so those are kept",
   "Calles kurvor": "no. 30: the map gives this number different colours on its upper and lower parts, matching OpenStreetMap's piece-by-piece ratings, so those are kept"
- }
+ },
+ "notes": "2026-12-22: the resort's 2026 piste map and its status list agree with every numbered run on the map (the list gives the hardest colour of a run: VeryEasy green, Easy blue, Medium red, Hard black). Runs 1, 2, 15, 20, 28 and 30 change colour along the way on the printed map (1 black then green; 2 black, red, then blue; 15 black then red; 20 blue then black; 28 blue then red below the Esset branch, although the list calls Avenyn Easy, so the harder red is kept; 30 blue then green as Juniorparken Calles), matching OpenStreetMap's piece-by-piece ratings, which are kept (see confirm). Added from the list: 9 Reyiers Fall (green; OSM has it without a number, from the top of Långa Knappen to the base, as the map draws 9), 12 Omvägen (blue; OSM has only a 38 m piece of it), 19 Lätta Vägen (blue), 31 Utsikten (blue) and 42 Sandins (green), which OSM lacks. Utsikten is drawn as an approximate line (extra_trails) halfway between 30 Calles kurvor and 32 Gläntan, where the map draws it, from the Snöberget top to Romme Nord. Not drawn: 19 Lätta Vägen, a short blue link between the Solklinten lift tops, and 42 Sandins, a short green from the summit hut that rejoins 25 Hemvägen; their lines would lie on top of runs already drawn. Lifts: the list names A 'Knappliftarna i Premiären' (two OSM tows named Premiären), B 'Korta Knapparna' (two tows), C Solklinten Express, D Långa knappen, E Tvillingarna (twin tows), F Transporten, G Götes Express, H Syd Express, I Snöberget Express, J Nord Express, N Snöberget Direkt and M 'Skidband - 3st' (the three carpets, K, L and M on the map): all 17 OSM lifts are the resort's."
 }
