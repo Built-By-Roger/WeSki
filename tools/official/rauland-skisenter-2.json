@@ -1,24 +1,77 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "Rauland Skisenter's own piste map, edition 5.2, from its Løypekart page (visitrauland.com/rauland-skisenter/loypekart/, Rauland_pistemap_5.2_web2524px_1790942633.jpg, uploaded October 2026) with a printed list of every run's number, name, colour and length; compared with edition 4.4 (November 2024) on its Skiområdene page. Both read 2026-12-22 from enlarged crops",
+ "fetched": "2026-12-22",
  "runs": {
   "Akebakken": 1,
+  "Familieløypa": 2,
   "Fjellrupa": 3,
+  "Fjellsteggen": 2,
   "Fjelløypa": 3,
   "Gromguten": 3,
+  "Holtar barneområde": 0,
   "Holtarbakken": 2,
-  "Hotelbakken": 2,
+  "Hotellbakken": 2,
   "Kappleiken": 2,
+  "Kattepina": 2,
   "Kirkebakken": 1,
   "Nordsia": 2,
   "Orre": 1,
+  "Ringerike": 1,
   "Rugde": 1,
   "Rupa": 2,
+  "Selftimerløypa": 2,
   "Silkedalen": 2,
+  "Silkedalstunet": 1,
+  "Skileiken": 0,
   "Skiløypa": 1,
   "Snarvegen": 2,
   "Tilbringeren": 1,
-  "Tiur": 3
+  "Tiur": 3,
+  "Tiur barneområde": 1,
+  "Tverrli": 1,
+  "Vierli barneområde": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "lifts": [
+  "Tilbringerheisen",
+  "T-kroken",
+  "Tiurheisen",
+  "Knøtteheisen",
+  "Rugde",
+  "Fjellrupa",
+  "Hotellheisen",
+  "Tverrliheisen",
+  "Holtarheisen",
+  "Hytteheisen",
+  "Skibånd",
+  "Vierli barneheis"
+ ],
+ "lifts_explained": {
+  "Vierli barneheis": "a 170 m children's lift at Vierli, a separate area reached by bus or car; not on our map",
+  "Fjellrupa": "on the map as Fjellrupeheisen",
+  "Rugde": "on the map as Rugdeheisen",
+  "Tverrliheisen": "on the map as Tverliheisen",
+  "Knøtteheisen": "on the map as Knotteheisen"
+ },
+ "map_names": {
+  "Hotelbakken": "Hotellbakken",
+  "Leirgravrenna": "Fjellsteggen",
+  "Luringen": "Tiur",
+  "Myrslepa": "Skileiken",
+  "Spurven": "Tiur barneområde",
+  "Tverrbakken": "Snarvegen",
+  "Støylsrenna": "Snarvegen",
+  "Tverrlibakken": "Tverrli"
+ },
+ "way_ratings": {
+  "678213435": 2,
+  "678213440": 3,
+  "678213441": 1,
+  "676666165": 2
+ },
+ "way_ratings_note": "2026-12-22, by position on the resort's map (each piece's start, end and neighbours). OpenStreetMap's three Erling pieces are not one run there: the ridge piece from the top of Holtarheisen (678213435, blue in OpenStreetMap) is part of run 21 Familieløypa, red in both editions; the steep piece (678213440) is the black, unprepared part of run 20 Fjelløypa and the last piece (678213441) its blue end, as OpenStreetMap already has them. The unnamed green piece 676666165 from the Rupa fork to the top of the Fjellrupa lift is part of run 13 Fjellsteggen, red.",
+ "notes": [
+  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract). Harder at the rebuild: the Erling ridge piece (blue to red), Spurven (green to blue: run 2 beside the Knøtteheisen) and the link to the top of the Fjellrupa lift (green to red). Easier: the lower piece of Kattepina goes from black to red. The resort lists one Kattepina (17, 510 m), red, and draws all of it red, in both editions; our two pieces are that run. Runs the map colours in two parts (Holtarbakken, Nordsia, Snarvegen, Fjelløypa, Silkedalen, Silkedalstunet, Skiløypa) keep the harder colour.",
+  "OpenStreetMap's names lag the resort's: its Fjelløypa (678213442, to the top of the Hytteheisen) is now the lower part of the red Familieløypa and keeps black, the harder, until it is renamed at a rebuild (way_names). Not in OpenStreetMap: Selftimerløypa's lower part (red, beside the Rugde lift), Ringerike (blue), Silkedalstunet, most of Silkedalen and the Vierli children's area."
+ ]
 }
