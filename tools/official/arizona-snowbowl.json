@@ -1,6 +1,6 @@
 {
- "source": "Arizona Snowbowl trail map 2025 (skimap.org map 45907), read by hand from 2x crops",
- "fetched": "2026-11-24",
+ "source": "Arizona Snowbowl's own snow report, https://www.snowbowl.ski/the-mountain/weather-conditions-webcams/ (read 2026-12-22: all 61 trails with their difficulty class, and 9 lifts), and its 25-26 trail map with the fall 2026 update, https://www.snowbowl.ski/wp-content/uploads/sites/9/2026/09/AZSBTrailMap_25-26_-Print_Fall-26-update-scaled.png; earlier: trail map 2025 (skimap.org map 45907)",
+ "fetched": "2026-12-22",
  "runs": {
   "Agassiz": 1,
   "Aspen Meadows": 0,
@@ -60,7 +60,12 @@
   "Volcano": 1,
   "White Lightning": 2,
   "Wild Turkey": 1,
-  "Yogi Catwalk": 1
+  "Yogi Catwalk": 1,
+  "Upper White Lightning": 3,
+  "Upper Casino": 2,
+  "Lower Northstar": 0,
+  "Big Spruce": 0,
+  "Little Spruce": 0
  },
  "blue_black": [],
  "lifts": [
@@ -69,7 +74,9 @@
   "Grand Canyon Express",
   "Hart Prairie",
   "Humphreys Peak Chair",
-  "Sunset Triple"
+  "Sunset Triple",
+  "Big Spruce Conveyor",
+  "Little Spruce Conveyor"
  ],
  "left_untraced": {
   "Fort Valley Glades": "on the 2025 trail map; not in OpenStreetMap and not traced",
@@ -79,7 +86,25 @@
   "Mo's Bowl": "on the 2025 trail map; not in OpenStreetMap and not traced",
   "North Rim Glades": "on the 2025 trail map; not in OpenStreetMap and not traced",
   "Round Up": "on the 2025 trail map; not in OpenStreetMap and not traced",
-  "Sunset Boulevard": "on the 2025 trail map; not in OpenStreetMap and not traced"
+  "Sunset Boulevard": "on the 2025 trail map; not in OpenStreetMap and not traced",
+  "Upper White Lightning": "double black on the resort's snow report, above Spur Catwalk; OpenStreetMap's White Lightning line (3469 m down to Midway Catwalk) is the black lower part; not drawn",
+  "Lower Northstar": "green on the resort's snow report (Grand Canyon Express area); OpenStreetMap has one North Star line from the Sunset top to the base, kept blue (the harder); not drawn separately",
+  "Big Spruce": "beginner slope at the Big Spruce conveyor; no separate run in OpenStreetMap",
+  "Little Spruce": "beginner slope at the Little Spruce conveyor; no separate run in OpenStreetMap"
  },
- "lifts_note": "map names Humphreys Peak and Sunset; OpenStreetMap's Humphreys Peak Chair and Sunset Triple"
+ "lifts_note": "the resort lists 9 lifts; names Humphrey's Peak and Sunset are OpenStreetMap's Humphreys Peak Chair and Sunset Triple",
+ "same_as": {
+  "Rt 66": "Route 66",
+  "Boo Boo Catwalk": "Boo Boo",
+  "Northstar": "North Star",
+  "Shiprocks": "Ship Rocks",
+  "Upper Casino": "Casino"
+ },
+ "hide": {
+  "Old Hart Prarie Liftline": "not on the resort's snow report (61 trails) or its 25-26 trail map (fall 2026 update)"
+ },
+ "lifts_explained": {
+  "Sunshine": "150 ft conveyor in the beginner area; OpenStreetMap has no line for it, not drawn"
+ },
+ "notes": "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): all 56 trails on both the snow report and the stored list agree, 0 different. New on the snow report: Upper White Lightning (double black) and Lower Northstar (green), not drawn; Upper Casino (black) is part of OpenStreetMap's Casino line. Fort Valley Glades, North Rim Glades and Glades are on the 2026 trail map though not on the snow report, and stay. Old Hart Prarie Liftline is hidden from the next rebuild."
 }
