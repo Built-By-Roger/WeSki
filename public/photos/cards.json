@@ -220,7 +220,7 @@
   "lifts": 4
  },
  "antelope-butte": {
-  "made": "2026-12-13",
+  "made": "2026-12-22",
   "runs": 40,
   "lifts": 3
  },
@@ -1320,7 +1320,7 @@
   "lifts": 8
  },
  "czarna-gora": {
-  "made": "2026-12-13",
+  "made": "2026-12-22",
   "runs": 7,
   "lifts": 13
  },
@@ -1380,7 +1380,7 @@
   "lifts": 8
  },
  "diamond-peak": {
-  "made": "2026-12-13",
+  "made": "2026-12-22",
   "runs": 29,
   "lifts": 6
  },
@@ -1425,7 +1425,7 @@
   "lifts": 4
  },
  "du-col-de-rousset": {
-  "made": "2026-12-13",
+  "made": "2026-12-22",
   "runs": 20,
   "lifts": 9
  },
@@ -1565,7 +1565,7 @@
   "lifts": 8
  },
  "estacio-d-esqui-i-muntanya-vallter-2000": {
-  "made": "2026-12-13",
+  "made": "2026-12-22",
   "runs": 20,
   "lifts": 9
  },
@@ -1685,7 +1685,7 @@
   "lifts": 26
  },
  "font-d-urle-chaud-clapier": {
-  "made": "2026-12-13",
+  "made": "2026-12-22",
   "runs": 14,
   "lifts": 11
  },
@@ -4105,7 +4105,7 @@
   "lifts": 12
  },
  "oc-bjelasnica-zoi-84": {
-  "made": "2026-12-13",
+  "made": "2026-12-22",
   "runs": 19,
   "lifts": 9
  },
@@ -4710,7 +4710,7 @@
   "lifts": 6
  },
  "resort-leningrad": {
-  "made": "2026-12-13",
+  "made": "2026-12-22",
   "runs": 7,
   "lifts": 13
  },
@@ -4870,8 +4870,8 @@
   "lifts": 4
  },
  "roundtop-mountain": {
-  "made": "2026-11-25",
-  "runs": 21,
+  "made": "2026-12-22",
+  "runs": 20,
   "lifts": 9
  },
  "royal-mountain": {
@@ -5435,7 +5435,7 @@
   "lifts": 7
  },
  "skiarena-steibis": {
-  "made": "2026-12-13",
+  "made": "2026-12-22",
   "runs": 6,
   "lifts": 14
  },
