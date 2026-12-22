@@ -142,5 +142,9 @@
   "Easy Acres",
   "Boom Front"
  ],
- "left_untraced_note": "Not drawn yet (checked 2026-12-22): Upper Tyee (black, from below Eagle down to Lower Tyee; OpenStreetMap has only the lower part), Boom Front (black, from the top of the Boomerang chair down the front side), and Easy Acres (the green beginner area with its three carpets)"
+ "left_untraced_note": "Not drawn yet (checked 2026-12-22): Upper Tyee (black, from below Eagle down to Lower Tyee; OpenStreetMap has only the lower part), Boom Front (black, from the top of the Boomerang chair down the front side), and Easy Acres (the green beginner area with its three carpets)",
+ "way_ratings": {
+  "1448121213": 1
+ },
+ "way_ratings_note": "Way 1448121213 is the map's Sun Road, blue on the resort's 2024-25 trail map. The live map still calls it Sunrise Road and shows it green, so the rating is given by way as well (2026-12-22)."
 }
