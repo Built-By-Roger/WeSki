@@ -29,6 +29,9 @@ import rasterio
 from pyproj import Transformer
 from rasterio.merge import merge
 
+if os.environ.get("WESKI_OFFLINE"):   # tools/pipeline.py --offline: this step downloads, so it must not run
+    raise SystemExit("build_canopy.py: refused with --offline (WESKI_OFFLINE is set): it downloads tree heights")
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHM = "/vsicurl/https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/chm/{}.tif"
 TREE_M = 3.0          # taller than this counts as a tree
