@@ -1,0 +1,86 @@
+{
+ "source": "Kvitfjell's own site (kvitfjell.no redirects to www.alpinco.com/no/kvitfjell, the operator Alpinco's site): (1) the resort's piste map 'Kvitfjell skimap 5.0', https://www.alpinco.com/sites/cb_alpincoweb/files/Kvitfjell_skimap_symbol_logo_5.0_web2000px.jpg (2000 px, on the page /no/kvitfjell/loypekart), its printed list 'LØYPER/SLOPES' with a coloured number badge per run (legend: Meget lett green, Lett blue, Middels red, Ekspert black, Skivei dotted green), read by eye 2026-12-22; (2) the live snow report, https://www.alpinco.com/no/kvitfjell/snorapport, every run by number and name under 'Very easy' (green), 'Easy' (blue), 'Intermediate' (red) and 'Difficult' (black), with the lifts, read 2026-12-22. The two agree on every run",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "runs": {
+  "Øvre Olympiabakke": 3,
+  "Nedre Olympiabakke": 3,
+  "Nasjonalanleggsløypa": 3,
+  "Karirenna": 2,
+  "Skiveien": 2,
+  "Jumbo": 0,
+  "Tunnelveien": 1,
+  "Turisten": 1,
+  "Jøkuls barneområde øst": 0,
+  "Gammelseterbakken": 1,
+  "Jøkuls Funslope": 1,
+  "Familiebakken": 1,
+  "Treningsbakken": 1,
+  "Skimestringsområde": 0,
+  "Skiskolebakken": 0,
+  "Bjørnliløypa": 0,
+  "Vestsideløypa": 2,
+  "Seterløypa": 1,
+  "Kvitfjelløypa": 2,
+  "Jøkuls barneområde vest": 0,
+  "Fjelløypa": 1,
+  "Panoramaløypa": 2,
+  "Topptransporten": 0,
+  "Segelstadseterløypa": 2,
+  "Blåløypa": 1,
+  "Bruløypa": 1,
+  "Nybegynnerbakken": 0,
+  "Studio H-traversen": 2,
+  "Skivei Vesleseter": 0,
+  "Vesleseterbakken": 0,
+  "Åsendenbakken": 1,
+  "Comfortløypa": 0,
+  "Vardenskogen": 0,
+  "Skivei Varden": 0
+ },
+ "runs_note": "The map's ski roads are drawn as outlined badges: 4 Skiveien with a red outline and a red dotted line, 27 Topptransporten and 40 Skivei Varden with a green outline and a green dotted line; the snow report puts Skiveien under Intermediate and the other two under Very easy, so they take those colours, not the ski-route class (they are groomed ski roads, 'skivei'). 10 Jøkuls Funslope has a blue badge on the map and is 'Ukjent' (unknown) on the snow report: blue from the map. 33 and 34 Kvitfjellparken are terrain parks (green badges on the map, 'Ukjent' on the report) and are not rated here. The report spells 6 'Tunnellveien', the map 'Tunnelveien'; the map writes 'Studio H-traversen', the report 'StudioH-traversen'. The resort numbers its runs (1a to 40, as printed); no 'numbers' key, because the built map's runs carry no numbers: matching is by name only.",
+ "map_names": {
+  "StudioH-traversen": "Studio H-traversen"
+ },
+ "not_runs": {},
+ "left_untraced": {
+  "Tunnelveien": "6, blue; no line of that name in OpenStreetMap",
+  "Jøkuls barneområde øst": "8, green (children's area at the Tunnelheisen øst); no line of that name in OpenStreetMap",
+  "Jøkuls Funslope": "10, blue on the map; no line of that name in OpenStreetMap",
+  "Jøkuls barneområde vest": "24, green (children's area at Skitorget, Vestsiden); no line of that name in OpenStreetMap",
+  "Topptransporten": "27, green ski road at the top of the Kvitfjell Express; no line of that name in OpenStreetMap",
+  "Vardenskogen": "39, green, Varden; no line of that name in OpenStreetMap"
+ },
+ "left_untraced_note": "Listed runs with no named line on the map; placing them from the resort's piste map is left for a later pass. OpenStreetMap's 'KIDS-parken', 'KIDS GudbrandsGard', 'KIDS Skitorget' and 'KIDS World Cup' may be the children's areas, but the names do not match, so they are not tied to them.",
+ "changes": [
+  {
+   "run": "Skivei Varden",
+   "from": 1,
+   "to": 0,
+   "source": "the resort's piste map (Kvitfjell_skimap_symbol_logo_5.0_web2000px.jpg on alpinco.com/no/kvitfjell/loypekart): '40 Skivei Varden', green-outlined badge, green dotted line from Varden to Vesleseter; the live snow report alpinco.com/no/kvitfjell/snorapport, 2026-12-22: '40. Skivei Varden' under 'Very easy' (icon-green)",
+   "date": "2026-12-22",
+   "method": "easier change, two separate resort-owned reads that agree (the printed map's badge and line colour, read by eye; the snow report's colour group) and the same name on both and in OpenStreetMap ('Skivei Varden', way 1120657795, 426 m, the only run of that name)"
+  }
+ ],
+ "lifts": [
+  "Olympic Express",
+  "Kvitfjell Express",
+  "Vestsiden Express",
+  "Hotellheisen",
+  "Familieheisen",
+  "Tunnelheisen øst",
+  "Barne-/skiskoleheisen",
+  "Fjellheisen",
+  "Barnetrekket vestsiden",
+  "Jøkulbåndet",
+  "Oleheisen",
+  "Jøkultunnelen vest",
+  "Gondolen",
+  "Vesleseter Express"
+ ],
+ "lifts_source": "the piste map's list 'HEISER/LIFTS' (A to N) and the live snow report, 14 lifts, the same on both: chairs Olympic Express, Kvitfjell Express, Vestsiden Express, Vesleseter Express; gondola Gondolen; platter or T-bar lifts Hotellheisen, Familieheisen, Barne-/skiskoleheisen, Fjellheisen, Barnetrekket Vestsiden, Oleheisen; magic carpets Tunnelheisen øst, Jøkulbåndet, Jøkultunnelen vest; read 2026-12-22",
+ "lifts_explained": {
+  "Tunnelheisen øst": "by position, the map's 'Jøkultunnelen' carpet beside the Barne-/skiskoleheisen at Mellomstasjon (the resort's F, next to G); OpenStreetMap's name is the other way round",
+  "Jøkultunnelen vest": "by position, the map's 'Tunnelheisen (vest)' carpet at Vestsiden by the Gondolen and Barnetrekket Vestsiden (the resort's L at Skitorget)"
+ }
+}
