@@ -23,7 +23,7 @@
   "Vallon": 1,
   "Échelette": 0,
   "Éterlou": 1,
-  "Bordercross": 2,
+  "Bordercross": 1,
   "Panoramique": 1,
   "Ourson": 0,
   "Bambi": 0,
@@ -31,7 +31,7 @@
  },
  "scheme": "colour",
  "second_source": "The resort's own piste map of 2023 (skimap.org 28664), read by hand",
- "runs_note": "Marmotte is green on the map of 2023 and blue on the list: the harder counts. Bordercross is red on the map and blue on the list: the harder counts. Econdus and Marcel Algoud are each on the list twice, red and blue: the map draws the upper halves red and the lower halves blue.",
+ "runs_note": "Marmotte is green on the map of 2023 and blue on the list: the harder counts. Bordercross is blue on the list; the map draws it in pink dashes, with no difficulty colour. Econdus and Marcel Algoud are each on the list twice, red and blue: the map draws the upper halves red and the lower halves blue.",
  "map_names": {
   "Border Cross": "Bordercross"
  },
@@ -76,6 +76,14 @@
    "source": "opening list and piste map of 2023",
    "date": "2026-12-22",
    "method": "lower half: blue on both"
+  },
+  {
+   "run": "Border Cross",
+   "from": 2,
+   "to": 1,
+   "source": "opening list of 22 December 2026: blue",
+   "date": "2026-12-22",
+   "method": "clear, unique name on the typed list; the map gives it no colour"
   }
  ]
 }
