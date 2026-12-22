@@ -62,6 +62,12 @@ describe('weatherCard', () => {
     expect(pm.today).toBe(false);
     expect(pm.date).toBe('2026-12-20');
     expect(pm.past.in).toBe('0');
+    // --tomorrow: tomorrow in the morning too
+    const early = weatherCard(STOWE, makeWx({ now: '2026-12-19T08:00' }), makeHist('2026-12-19T08:00', 24, 0.5), { day: 1 });
+    expect(early.today).toBe(false);
+    expect(early.date).toBe('2026-12-20');
+    expect(parseArgs(['--weather', 'stowe', '--tomorrow']).tomorrow).toBe(true);
+    expect(parseArgs(['--weather', 'stowe']).tomorrow).toBe(false);
   });
 
   it('ignores history rows older than the 72 h window instead of slicing sparse indices', () => {

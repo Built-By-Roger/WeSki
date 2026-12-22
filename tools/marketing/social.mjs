@@ -13,7 +13,8 @@
 // Options: --out <folder> (default marketing-videos/, not in git), --guess <real>[:<other>] (other left out: a similar
 // mountain nearby is picked), --music <file> (default design/store/music.m4a; --no-music for silence), --stills (a few
 // pictures of each video instead of the video, to check a layout quickly), --safe (the zone words must stay in,
-// SAFE, drawn on the picture; words outside it are reported whether or not it is drawn).
+// SAFE, drawn on the picture; words outside it are reported whether or not it is drawn), --tomorrow (the weather card
+// shows tomorrow whatever the time at the mountain, so a western mountain can be made before 3 pm there).
 //
 // How it stays smooth and sharp: the page runs on a fake clock and every frame is drawn on purpose (camera set, clock
 // moved on 1/30 s, picture taken), so nothing depends on the machine's speed. The app's own speed-saving is switched off
@@ -196,11 +197,11 @@ export function captionCredits(resorts, sources = null) {
 
 // ---------- the weather card's numbers
 
-function live(p) {
+export function live(p) {
   if (!/^https?:\/\//.test(LIVE)) throw new Error(`SHOTS_LIVE must be an http(s) URL: ${LIVE}`);
   return JSON.parse(execFileSync('curl', ['-sf', '--max-time', '60', '-A', 'weski-build', '--', LIVE + p], { maxBuffer: 1 << 26 }).toString());
 }
-const weatherUrl = (r) => `/api/weather?lat=${r.lat}&lon=${r.lon}&blat=${r.baseLat ?? r.lat}&blon=${r.baseLon ?? r.lon}`
+export const weatherUrl = (r) => `/api/weather?lat=${r.lat}&lon=${r.lon}&blat=${r.baseLat ?? r.lat}&blon=${r.baseLon ?? r.lon}`
   + `&top=${Math.round(r.top)}&base=${Math.round(r.base)}&tz=${encodeURIComponent(r.tz)}&id=${encodeURIComponent(r.id)}`;
 const num = (x) => typeof x === 'number' && Number.isFinite(x);
 const minus = (n) => String(n).replace('-', '−');
@@ -247,12 +248,13 @@ export async function fiveDays(r, wx, hist, status, from) {
 }
 
 /** The card for one mountain: the day shown (today, or tomorrow once it is 3 pm there), its highs and lows. */
-export function weatherCard(r, wx, hist) {
+export function weatherCard(r, wx, hist, { day: forceDay } = {}) {
   const s = wx?.summit, b = wx?.base, now = s?.current?.time;                      // local time at the mountain, "YYYY-MM-DDTHH:00"
   if (!s?.daily?.time?.length || !b?.daily || !s?.hourly?.time?.length || typeof now !== 'string') {
     throw new Error(`incomplete weather data for ${r.id}`);
   }
-  const day = Number(now.slice(11, 13)) >= 15 && s.daily.time.length > 1 ? 1 : 0;
+  // --tomorrow always shows tomorrow, so a mountain in a later time zone can be made before 3 pm there
+  const day = s.daily.time.length > 1 && (forceDay ?? (Number(now.slice(11, 13)) >= 15 ? 1 : 0)) ? 1 : 0;
   const date = s.daily.time[day];
   const parsedDate = new Date(`${date}T12:00:00Z`);
   if (!date || Number.isNaN(parsedDate.getTime())) throw new Error(`invalid forecast date "${date}" for ${r.id}`);
@@ -896,7 +898,7 @@ export function encode(dir, frames, out, music, { fadeAt, db = 0 } = {}) {
 // ---------- the command
 
 export function parseArgs(argv) {
-  const o = { weather: [], guess: [], flyover: [], out: 'marketing-videos', music: existsSync('design/store/music.m4a') ? 'design/store/music.m4a' : null, stills: false, safe: false };
+  const o = { weather: [], guess: [], flyover: [], out: 'marketing-videos', music: existsSync('design/store/music.m4a') ? 'design/store/music.m4a' : null, stills: false, safe: false, tomorrow: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     const v = () => {
@@ -911,6 +913,7 @@ export function parseArgs(argv) {
     else if (a === '--no-music') o.music = null;
     else if (a === '--stills') o.stills = true;
     else if (a === '--safe') o.safe = true;
+    else if (a === '--tomorrow') o.tomorrow = true;
     else throw new Error(`unknown option ${a}`);
   }
   return o;
@@ -997,7 +1000,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
   const { chromium } = createRequire(import.meta.url)('playwright');
   const o = parseArgs(process.argv.slice(2));
   const jobs = plan(o);
-  if (!jobs.length) { console.log('usage: node tools/marketing/social.mjs --weather stowe,killington --flyover jay-peak --guess stowe:jay-peak [--out folder] [--music file | --no-music] [--stills] [--safe]'); process.exit(1); }
+  if (!jobs.length) { console.log('usage: node tools/marketing/social.mjs --weather stowe,killington --flyover jay-peak --guess stowe:jay-peak [--out folder] [--music file | --no-music] [--stills] [--safe] [--tomorrow]'); process.exit(1); }
   const out = path.resolve(o.out), raw = path.join(out, '.frames');
   mkdirSync(out, { recursive: true });
   for (const j of jobs) if (j.kind === 'weather') {
@@ -1005,7 +1008,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
     j.wx = live(weatherUrl(j.resort));
     try { j.hist = live(`/api/history/${id}`); } catch (e) { console.warn(`history fetch failed for ${j.resort.id}:`, e?.message || e); j.hist = null; }
     try { j.status = live(`/api/resort-status/${id}`); } catch { j.status = null; }
-    j.card = weatherCard(j.resort, j.wx, j.hist);
+    j.card = weatherCard(j.resort, j.wx, j.hist, o.tomorrow ? { day: 1 } : {});
     j.days = await fiveDays(j.resort, j.wx, j.hist, j.status, j.card.date);
     j.name = `weather-${j.resort.id}-${j.card.date}`;
     console.log(j.name, JSON.stringify(j.days));

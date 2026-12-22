@@ -1,0 +1,440 @@
+{
+  "about": "Mountains the audience knows, for tools/marketing/pick.mjs. tier 1: the best known (and the Northeast favourites), 2: well known, 3: known. source: where the standing comes from (for example published skier visits, with a link); \"hand-made\" when it is the owner's and Claude's judgement. See docs/MARKETING_VIDEOS.md.",
+  "mountains": [
+    {
+      "id": "killington",
+      "tier": 1,
+      "source": "hand-made"
+    },
+    {
+      "id": "stowe",
+      "tier": 1,
+      "source": "hand-made"
+    },
+    {
+      "id": "sunday-river",
+      "tier": 1,
+      "source": "hand-made"
+    },
+    {
+      "id": "sugarbush",
+      "tier": 1,
+      "source": "hand-made"
+    },
+    {
+      "id": "jay-peak",
+      "tier": 1,
+      "source": "hand-made"
+    },
+    {
+      "id": "okemo",
+      "tier": 1,
+      "source": "hand-made"
+    },
+    {
+      "id": "sugarloaf",
+      "tier": 1,
+      "source": "hand-made"
+    },
+    {
+      "id": "loon",
+      "tier": 1,
+      "source": "hand-made"
+    },
+    {
+      "id": "mount-snow",
+      "tier": 1,
+      "source": "hand-made"
+    },
+    {
+      "id": "stratton",
+      "tier": 1,
+      "source": "hand-made"
+    },
+    {
+      "id": "vail",
+      "tier": 1,
+      "source": "hand-made"
+    },
+    {
+      "id": "breckenridge",
+      "tier": 1,
+      "source": "hand-made"
+    },
+    {
+      "id": "park-city",
+      "tier": 1,
+      "source": "hand-made"
+    },
+    {
+      "id": "alta-snowbird",
+      "tier": 1,
+      "source": "hand-made"
+    },
+    {
+      "id": "jackson-hole",
+      "tier": 1,
+      "source": "hand-made"
+    },
+    {
+      "id": "big-sky",
+      "tier": 1,
+      "source": "hand-made"
+    },
+    {
+      "id": "mammoth",
+      "tier": 1,
+      "source": "hand-made"
+    },
+    {
+      "id": "palisades-tahoe",
+      "tier": 1,
+      "source": "hand-made"
+    },
+    {
+      "id": "whistler-blackcomb",
+      "tier": 1,
+      "source": "hand-made"
+    },
+    {
+      "id": "aspen-snowmass",
+      "tier": 1,
+      "source": "hand-made"
+    },
+    {
+      "id": "smugglers-notch",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "whiteface",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "bretton-woods",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "cannon-mountain",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "mad-river-glen",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "gore-mountain",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "hunter-mountain",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "windham-mountain",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "waterville-valley",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "wildcat-mountain",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "saddleback",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "mont-tremblant-mont-tremblant",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "keystone",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "copper-mountain",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "steamboat",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "telluride",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "winter-park",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "arapahoe-basin",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "crested-butte-mountain",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "deer-valley",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "brighton",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "solitude",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "heavenly",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "northstar-at-tahoe",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "kirkwood-mountain",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "mt-bachelor",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "crystal-mountain",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "stevens-pass",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "taos-valley",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "sun-valley-bald-mountain",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "grand-targhee",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "revelstoke-mountain",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "lake-louise",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "banff-sunshine-village",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "big-white",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "sun-peaks",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "kicking-horse",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "fernie-alpine",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "zermatt",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "4-vallees-verbier-la-tzoumaz-nendaz-veys",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "st-anton-st-christoph-stuben",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "tignes-val-disere",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "courchevel-meribel",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "val-thorens",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "niseko-united",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "hakuba-happo-one",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "kitzski",
+      "tier": 2,
+      "source": "hand-made"
+    },
+    {
+      "id": "attitash-mountain",
+      "tier": 3,
+      "source": "hand-made"
+    },
+    {
+      "id": "bromley-mountain-bromley-mountain",
+      "tier": 3,
+      "source": "hand-made"
+    },
+    {
+      "id": "jiminy-peak",
+      "tier": 3,
+      "source": "hand-made"
+    },
+    {
+      "id": "holiday-valley",
+      "tier": 3,
+      "source": "hand-made"
+    },
+    {
+      "id": "belleayre-mountain-center",
+      "tier": 3,
+      "source": "hand-made"
+    },
+    {
+      "id": "le-massif",
+      "tier": 3,
+      "source": "hand-made"
+    },
+    {
+      "id": "loveland-basin",
+      "tier": 3,
+      "source": "hand-made"
+    },
+    {
+      "id": "powder-mountain",
+      "tier": 3,
+      "source": "hand-made"
+    },
+    {
+      "id": "aspen-highlands",
+      "tier": 3,
+      "source": "hand-made"
+    },
+    {
+      "id": "aspen-mountain",
+      "tier": 3,
+      "source": "hand-made"
+    },
+    {
+      "id": "red-mountain",
+      "tier": 3,
+      "source": "hand-made"
+    },
+    {
+      "id": "saas-fee",
+      "tier": 3,
+      "source": "hand-made"
+    },
+    {
+      "id": "les-arcs",
+      "tier": 3,
+      "source": "hand-made"
+    },
+    {
+      "id": "la-plagne",
+      "tier": 3,
+      "source": "hand-made"
+    },
+    {
+      "id": "alpe-d-huez-grand-domaine",
+      "tier": 3,
+      "source": "hand-made"
+    },
+    {
+      "id": "silvretta-arena-ischgl-samnaun",
+      "tier": 3,
+      "source": "hand-made"
+    },
+    {
+      "id": "solden",
+      "tier": 3,
+      "source": "hand-made"
+    },
+    {
+      "id": "arosa-lenzerheide",
+      "tier": 3,
+      "source": "hand-made"
+    },
+    {
+      "id": "engelberg-titlis",
+      "tier": 3,
+      "source": "hand-made"
+    },
+    {
+      "id": "alta-badia",
+      "tier": 3,
+      "source": "hand-made"
+    }
+  ]
+}

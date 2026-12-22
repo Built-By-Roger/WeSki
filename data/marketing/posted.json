@@ -1,0 +1,4 @@
+{
+  "about": "What was posted: {date (YYYY-MM-DD, the posting evening in New York time), kind (weather, flyover, guess, story, feature), id, slot (for example 19:30)}. See docs/MARKETING_VIDEOS.md.",
+  "posts": []
+}
