@@ -1,6 +1,6 @@
 {
  "source": "Sundance 2025 trail map (skimap.org map 42894, the resort's own map), rated by line and label colour, read by hand from enlarged crops, 2026-11-23",
- "fetched": "2026-11-23",
+ "fetched": "2026-12-22",
  "runs": {
   "Amy's Ridge": 1,
   "Aperture": 0,
@@ -22,7 +22,7 @@
   "Cassidy's Traverse": 1,
   "Center Aisle": 0,
   "Cotton Mouth": 2,
-  "DiamondBack": 1,
+  "DiamondBack": 2,
   "Draw": 0,
   "Drop Out": 2,
   "Expedition": 2,
@@ -33,9 +33,9 @@
   "Hawkeye": 2,
   "Hill's Headwall": 2,
   "Holman's Hollow": 2,
-  "Honey Butter": 0,
+  "Honey Butter": 1,
   "Hot Bread": 1,
-  "Jaime's": 2,
+  "Jaime's": 3,
   "Junior's": 2,
   "Last Chance": 1,
   "Lone Pine": 1,
@@ -62,8 +62,8 @@
   "Stampede": 0,
   "Storyteller": 1,
   "Sunnyside Cat Track": 0,
-  "Tango": 2,
-  "The Sting": 2,
+  "Tango": 3,
+  "The Sting": 3,
   "Tombstone": 2,
   "Top Gun": 2,
   "Top Gun Bowl": 2,
@@ -82,5 +82,83 @@
   "Red's Lift",
   "Stairway Lift",
   "Wildwood Lift"
- ]
+ ],
+ "changes": [
+  {
+   "run": "The Sting",
+   "from": 2,
+   "to": 3,
+   "way": "769441073",
+   "source": "https://files.skimap.org/5kqe0mgn36v25n6a7g3v5nleo784.pdf (Sundance 2026-27 trail map, layout of 2026-10-15, skimap.org 49551): double black diamond",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 3,
+    "by": "independent general-purpose agent given only the crops and the legend",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Tango",
+   "from": 2,
+   "to": 3,
+   "way": "769441074",
+   "source": "https://files.skimap.org/5kqe0mgn36v25n6a7g3v5nleo784.pdf (Sundance 2026-27 trail map, layout of 2026-10-15, skimap.org 49551): double black diamond",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 3,
+    "by": "independent general-purpose agent given only the crops and the legend",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Jaime's",
+   "from": 2,
+   "to": 3,
+   "way": "769441072",
+   "source": "https://files.skimap.org/5kqe0mgn36v25n6a7g3v5nleo784.pdf (Sundance 2026-27 trail map, layout of 2026-10-15, skimap.org 49551): double black diamond (labelled Jamie's Run)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 3,
+    "by": "independent general-purpose agent given only the crops and the legend",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "DiamondBack",
+   "from": 1,
+   "to": 2,
+   "way": "1039811251",
+   "source": "https://files.skimap.org/5kqe0mgn36v25n6a7g3v5nleo784.pdf (Sundance 2026-27 trail map, layout of 2026-10-15, skimap.org 49551): black diamond; the separate Diamondback Cat Track is blue, all three OpenStreetMap pieces take the harder",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 2,
+    "by": "independent general-purpose agent given only the crops and the legend",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Honey Butter",
+   "from": 0,
+   "to": 1,
+   "way": "1113199536",
+   "source": "https://files.skimap.org/5kqe0mgn36v25n6a7g3v5nleo784.pdf (Sundance 2026-27 trail map, layout of 2026-10-15, skimap.org 49551): blue square",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 1,
+    "by": "independent general-purpose agent given only the crops and the legend",
+    "date": "2026-12-22"
+   }
+  }
+ ],
+ "runs_note": "Checked 2026-12-22 against the new 2026-27 map (skimap.org 49551): 63 stored runs agree; five are harder on the new map (changes). Black Forest and Slingshot are not labelled on it and keep their stored ratings. 'Mandan' on our map is only the name of Mandan Summit on the resort's map (no run of that name); OpenStreetMap's short piece of that name stays a linking piece until a second source settles it. The Phased Expansion area (from 2027-28) holds no drawn runs. The green uphill route shares the line of green runs (Outlaw Trail, Stampede, Lower Stampede)."
 }

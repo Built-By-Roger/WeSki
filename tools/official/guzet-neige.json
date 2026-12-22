@@ -1,6 +1,6 @@
 {
- "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "resort's own piste map for winter 2025-26 (guzet.ski/media/v/c4028385a3/image/guzetb2c/cms/media/hiver%2025-26/Plan_pistes_Guzet_2025.jpg, on the resort's 'La station' page; guzet.fr now redirects to guzet.ski): each run's line colour beside its name, legend Facile/Difficulté moyenne/Difficile/Très difficile",
+ "fetched": "2026-12-22",
  "runs": {
   "Arrech Noire": 3,
   "Arrech Rouge": 2,
@@ -23,7 +23,12 @@
   "Souleillous 2": 1,
   "Tobogan": 1,
   "Vallon Blanc": 2,
-  "Zig": 1
+  "Zig": 1,
+  "Muscadet": 0,
+  "Schuss": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "notes": [
+  "2026-12-22: re-read from the resort's own 2025-26 map instead of skimap.org; every earlier rating agrees. Added Muscadet (green) and Schuss (blue). The live status on the resort's page is a Digisnow widget whose host forbids all crawling, so it was not used. Left off: Picou (one red and one blue line of that name, and mixed pieces in OSM), Gérac (drawn dashed), Baby (the map names the beginner run Bamby and the lifts Baby 1 and 2). The map has two lines named La Trappe, one blue and one red; OSM's single La Trappe keeps red, the harder."
+ ]
 }

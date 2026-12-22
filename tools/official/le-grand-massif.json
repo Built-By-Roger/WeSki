@@ -129,7 +129,10 @@
   "Vieille": 1,
   "Zéolite": 1,
   "Zizi Panpan": 1,
-  "Zorta": 2
+  "Zorta": 2,
+  "Chemin à Moccand": 1,
+  "Pré carré": 1,
+  "Stade Soleil": 2
  },
  "scheme": "colour",
  "way_ratings": {
@@ -189,7 +192,7 @@
    "kind": "not_on_map"
   }
  },
- "notes_2026_27": "Checked 2026-12-20 against the bulletin and the 2026-27 map. Every bulletin colour matches the list except Chamois (two runs, see way_ratings) and the fun zones. Names the bulletin splits into BAS/HAUT or spells differently are one run on our map with the same colour (Aigle noir, Aouïa, Babuches, Charnia, Châlet, Corne, Crête, Fontaine, Les 7 Frères, Les Chars, Marmotte, Marvel, Méphisto = MEPHISTO INF., Méphisto supérieure = MEPHISTO SUP., Oratoire, Traversée Diamant Noir, Véroce). Calcite and Diable are the bottom red pieces into Flaine Forum that OpenStreetMap draws as the ends of Faust and Diablotin (same colour). Listed but not placed yet (to be drawn approximately in a later pass): Lac (red), Chemin à Moccand, Verosse direct and Zone pédagogique (blue) at Samoëns; Essertoux and Débutant (green), Étoiles (blue), Itinéraire Lanche (black) at Morillon; Pré carré (blue) at Les Carroz; Stade de slalom (red) at Flaine; Stade Plateau and Stade Soleil (red) at Samoëns; the Stade pieces on our map are red like every bulletin stade.",
+ "notes_2026_27": "Checked 2026-12-20 against the bulletin and the 2026-27 map. Every bulletin colour matches the list except Chamois (two runs, see way_ratings) and the fun zones. Names the bulletin splits into BAS/HAUT or spells differently are one run on our map with the same colour (Aigle noir, Aouïa, Babuches, Charnia, Châlet, Corne, Crête, Fontaine, Les 7 Frères, Les Chars, Marmotte, Marvel, Méphisto = MEPHISTO INF., Méphisto supérieure = MEPHISTO SUP., Oratoire, Traversée Diamant Noir, Véroce). Calcite and Diable are the bottom red pieces into Flaine Forum that OpenStreetMap draws as the ends of Faust and Diablotin (same colour). Listed but not placed yet (to be drawn approximately in a later pass): Lac (red), Chemin à Moccand, Verosse direct and Zone pédagogique (blue) at Samoëns; Essertoux and Débutant (green), Étoiles (blue), Itinéraire Lanche (black) at Morillon; Pré carré (blue) at Les Carroz; Stade de slalom (red) at Flaine; Stade Plateau and Stade Soleil (red) at Samoëns; the Stade pieces on our map are red like every bulletin stade. Pass 2026-12-21 (2026-27 map read at 10000 px): Chemin à Moccand, Pré carré and Stade Soleil are now on the map with the bulletin's colours (OpenStreetMap lines, named in config way_names). Left off: Lac (a short red link the map draws between two loops of Dahu by the Gouilles lakes; OpenStreetMap draws Dahu as one line with no loop and no red piece, so there is no place to draw it with any confidence); Stade Plateau (the map draws one red line beside the Plateau drag, labelled plateau, which is the bulletin's red Plateau); Verosse direct, Zone pédagogique, Débutant, Étoiles and Itinéraire Lanche (not on the 2026-27 map; its run names are text and none of these appears); Essertoux (on the map only as the name of a carpet lift); Stade de slalom at Flaine (the map labels the red beside the Stade drag stade, which OpenStreetMap already draws as red Stade pieces).",
  "lifts": [
   "TC MORILLON",
   "TSD COULOUVRIER",

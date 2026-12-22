@@ -1,14 +1,55 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "cimapiazzi.eu: piste map winter 2026-27 (Ski_MAPPA-SITO-2027.jpg, same as skimap 50787) and the list of 22 entries with their colour on /it/inverno/ski-area/impianti/",
+ "fetched": "2026-12-22",
  "runs": {
   "Campo Scuola": 1,
   "Cunalta": 1,
-  "Dei Cembri": 2,
   "Doss Alt": 2,
+  "Dei Cembri": 2,
   "Fochin": 2,
   "Masucco": 2,
-  "Palancana": 2
+  "Palancana": 2,
+  "Monte Masucco": 2,
+  "Costa Rossa": 2,
+  "La Sposina": 2,
+  "Adler": 2,
+  "Dei Cervi": 2,
+  "Dei Caprioli": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "second_source": "Alta Valtellina area map 2023-24 (skimap 46899), the newest one that draws the pistes as coloured lines; used to place letters on our lines",
+ "way_ratings": {
+  "389113708": 2,
+  "116652372": 2,
+  "116652361": 2,
+  "116652371": 2,
+  "389113719": 2,
+  "389113720": 2,
+  "116652370": 2,
+  "389113714": 2,
+  "389113716": 2,
+  "772534922": 2,
+  "389113702": 1,
+  "767643068": 1,
+  "116652360": 1,
+  "1377796314": 1
+ },
+ "runs_note": "The resort writes Fochino (M) for Fochin and Sposina (E) for La Sposina. Cervi is A1, A2, A3 red and A4 (the bottom) blue: the harder colour throughout. Dei Caprioli is no name on the list (Cervi - Forte Tadè, B, is close by); its line is red on the 2023-24 map. Monte Masucco (V) is red on the list. Our line of that name lies where the 2026-27 map puts La Casina (F, blue), but the 2023-24 map draws that line red, so it takes the harder colour until the rebuild can settle which of the two names it carries.",
+ "way_ratings_note": "Unnamed pieces, placed on the 2023-24 map's lines: 389113708 is the second start of the Monte Masucco line (red); 389113702 La Chiesetta, 767643068 Ginepro, 116652360 and 1377796314 Marmotte are blue on the list; the rest are red pieces of Costa Rossa, Cervi, Fochino, Adler and Palancana.",
+ "hide": {
+  "Della Mota": {
+   "reason": "no longer one of the resort's pistes",
+   "sources": [
+    "cimapiazzi.eu piste list on /it/inverno/ski-area/impianti/: 22 entries, none of this name and none black (2026-12-22)",
+    "cimapiazzi.eu piste map winter 2026-27: not drawn, no black piste; it was a black line on the 2023-24 area map (2026-12-22)"
+   ],
+   "kind": "not_on_map"
+  }
+ },
+ "left_untraced": {
+  "Animal Fun Slope": "on the resort's list and map, no line in the source data",
+  "Rododendri": "on the resort's list and map, no line in the source data",
+  "Ski Wegg Cima Piazzi": "on the resort's list and map, no line in the source data",
+  "Prà Vegl": "on the resort's list and map, no line in the source data"
+ }
 }

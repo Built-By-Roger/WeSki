@@ -132,7 +132,8 @@
   "Tubs": 1,
   "Voltor": 3,
   "Xicoia": 1,
-  "Àliga": 3
+  "Àliga": 3,
+  "Variant Tamarro": 1
  },
  "scheme": "colour",
  "lifts": [
@@ -214,5 +215,6 @@
   "TLC Estany": "a rope tow in Soldeu's Espiolets beginner area (Estany), not in OpenStreetMap",
   "Tapís Guarderia Espiolets": "the kindergarten carpet at Espiolets, not in OpenStreetMap"
  },
- "lifts_explained_note": "2026-12-20: both are small beginner lifts in the bulletin's list that OpenStreetMap does not draw. TK Bordes (P2 at Peretol) is on the 2025-26 map though not in the bulletin's lift list"
+ "lifts_explained_note": "2026-12-20: both are small beginner lifts in the bulletin's list that OpenStreetMap does not draw. TK Bordes (P2 at Peretol) is on the 2025-26 map though not in the bulletin's lift list",
+ "runs_note": "Variant Tamarro is not in the bulletin; the resort's own 2026 piste map (MAPA_GV_ANG.pdf) labels and draws it blue (read 2026-12-22)"
 }

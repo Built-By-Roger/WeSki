@@ -1,6 +1,6 @@
 {
- "source": "Snowy Range trail map (skimap.org, the resort's own map)",
- "fetched": "2026-12-14",
+ "source": "Snowy Range's own Lifts & Trails Report (snowyrangeski.com/lifts-and-trails-report), every trail with its difficulty in words and a symbol, and the trail map on the same page (trailmap.jpg, uploaded 2022); the two agree on every run. Gun Barrel and Old 30 Meter are on the map only",
+ "fetched": "2026-12-22",
  "runs": {
   "Arapahoe": 1,
   "Autobahn": 0,
@@ -47,5 +47,10 @@
   "Sundance Lift",
   "The Colt",
   "Virginian Lift"
- ]
+ ],
+ "map_names": {
+  "Med Bow Ski Area Road": "Centennial",
+  "Calamity": "Calamity Jane"
+ },
+ "runs_note": "OpenStreetMap's 'Med Bow Ski Area Road' (353290988, 1652 m, top of the Virginian lift to the base past Round Up's foot) is the green Centennial of the trail map. 'Crazy Woman' (673743291, 122 m) is on neither the report nor the map: it is the short start of Geronimo at the Sundance lift, black like Geronimo (checked 2026-12-22)."
 }

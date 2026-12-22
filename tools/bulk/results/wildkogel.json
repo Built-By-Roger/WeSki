@@ -1,25 +1,27 @@
 {
  "id": "wildkogel",
  "reachable": [
-  166,
-  171
+  165,
+  170
  ],
  "auto_joins": 4,
  "rule_joins": [],
  "stuck_lift_ends": [],
  "climbing_runs": 0,
  "raised": 0,
- "official": null,
+ "official": [
+  26,
+  50,
+  0
+ ],
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
  },
  "notes": [
-  "the resort's outline relation/15023775 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
-  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [12.2585, 47.241, 12.3638, 47.2978] to [12.2442, 47.2365, 12.3706, 47.3053]",
-  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Preimis, Wennsergletscher I, Wennsergletscher II"
+  "the resort's outline relation/15023775 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)"
  ],
- "seconds": 103,
+ "seconds": 144,
  "failed": null,
- "built": "2026-12-13"
+ "built": "2026-12-22"
 }

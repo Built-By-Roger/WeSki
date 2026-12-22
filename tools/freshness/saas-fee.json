@@ -2,21 +2,21 @@
  "id": "saas-fee",
  "name": "Saas Fee",
  "trail_map": {
-  "season": null,
+  "season": "2023-24",
   "year": null,
-  "source": "Saas-Fee interactive piste map data (winter.intermaps.com/saas_fee/data, the map behind saas-fee.ch's open-lifts page): piste number, name and difficulty (easy blue, medium red, difficult black, ski routes)",
+  "source": "Saas-Fee's own pages on saas-fee.ch: the open-lifts page www.saas-fee.ch/de/offene-anlagen/saas-fee (every piste with its number and name, marked Skipiste or Skiroute = ski route) and the piste map image on www.saas-fee.ch/de/winter-im-saastal/pistenplan (fileadmin/user_upload/documents/Fahrplaene/P",
   "url": null,
   "skimap_area": "993",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Saas-Fee interactive piste map data (winter.intermaps.com/saas_fee/data, the map behind saas-fee.ch's open-lifts page): piste number, name and difficulty (easy blue, medium red, difficult black, ski routes)",
-  "fetched": "2026-12-15"
+  "source": "Saas-Fee's own pages on saas-fee.ch: the open-lifts page www.saas-fee.ch/de/offene-anlagen/saas-fee (every piste with its number and name, marked Skipiste or Skiroute = ski route) and the piste map image on www.saas-fee.ch/de/winter-im-saastal/pistenplan (fileadmin/user_upload/documents/Fahrplaene/P",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "swisstopo swissALTI3D 2 m (other 100%)"

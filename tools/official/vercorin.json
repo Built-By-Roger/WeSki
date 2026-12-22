@@ -1,0 +1,25 @@
+{
+ "runs": {
+  "Crêt": 1,
+  "Les Planards": 1,
+  "Sigeroulaz": 1,
+  "Vercorin": 1,
+  "Lavioz": 1,
+  "Bisse": 2,
+  "Route du Bisse": 2,
+  "Brentaz": 2,
+  "Cabanon": 2,
+  "Canyon": 2,
+  "La Rouge de Sigeroulaz": 2,
+  "Mont-Major": 2,
+  "Mont-Major - Cabanon": 2,
+  "La Noire de Sigeroulaz": 3,
+  "Tracui": 3
+ },
+ "source": "the resort's piste map as published in its snow report at Switzerland Tourism (snow.myswitzerland.com/snow_reports/vercorin-7, image picture-221), read 2026-12-22. The plan carries no year; the resort's own site refuses automated visitors, so its newest edition was not seen",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "runs_note": "The plan names lifts and places, not runs. Each run was found by where it starts and ends: Crêt and Les Chardons blue; everything from Mont-Major to the Cabanon lift red (Mont-Major, Brentaz, Canyon, Cabanon); black from the Mont-Major lift down to Tracuit; Crêt-du-Midi to Sigeroulaz red (La Rouge) and, by Les Planards, blue; black beside the Sigeroulaz lift (La Noire); red by Santa Maria and the Refuge du Bisse (Bisse, Route du Bisse); Sigeroulaz to the village blue; Lavioz blue.",
+ "not_on_list_note": "The ski route Sigeroulaz - Tracui is not drawn on this plan; it keeps its ski-route rating. Short unnamed links are not told apart on the plan and keep their ratings.",
+ "signs_note": "Red runs are drawn red; no red run is a blue square."
+}

@@ -44,5 +44,18 @@
  "rename": {
   "High Spirit": "High Spirits",
   "Mad House": "Madhouse"
- }
+ },
+ "extra_trails": [
+  {
+   "name": "T-Bar Slope",
+   "pts": [
+    [-117.825677, 49.097242],
+    [-117.82445, 49.09842],
+    [-117.823208, 49.099605],
+    [-117.82208, 49.10069],
+    [-117.820959, 49.101754]
+   ]
+  }
+ ],
+ "extra_note": "T-Bar Slope is on the 2025/26 trail map (skimap.org 36741, and RED-Trail-Map-25-26-Web.pdf on redresort.com) as the open blue slope just east of the T-Bar, between the T-Bar and Face of Red, from the top of the T-Bar to the base, but not in OpenStreetMap: drawn by hand about 70 m beside the T-Bar line, approximate."
 }

@@ -1,9 +1,10 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "resort map (skimap.org); checked 2026-12-22 against the 2026-27 piste map (skimap.org 49435)",
+ "fetched": "2026-12-22",
  "runs": {
   "Alpages": 1,
   "Baisse": 1,
+  "Baudric": 1,
   "Blainon": 1,
   "Bois Gaston": 2,
   "Bouchiet": 1,
@@ -41,5 +42,6 @@
   "Ubac": 1,
   "Vallons": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "runs_note": "Checked 2026-12-22 against the 2026-27 piste map (skimap.org 49435), read by a second reader: 37 of the 38 agree, and Baudric (blue on the map) is added. Vallons: the 2026-27 map labels a blue piste 'vallons' beside the PRES chair; OpenStreetMap's Vallons is a longer black line on the other side of the lift, and its blue line beside the chair is named Prés after the lift. The match is not clear, so Vallons stays black and Prés stays a linking piece. La Croix: the map draws the upper part black and the lower part to the Télécorde red; both stay black. Colombier is red on the map; its OpenStreetMap pieces carry mixed ratings (one is a ski route), so it is not added to the list. Yellow lines are ski-touring routes and the Espace Freeride is not a piste."
 }

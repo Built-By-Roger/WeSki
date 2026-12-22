@@ -2,31 +2,31 @@
  "id": "loveland-basin",
  "name": "Loveland Basin",
  "trail_map": {
-  "season": null,
+  "season": "2025-26",
   "year": 2025,
-  "source": "Loveland trail maps 2022 and 2025 (skimap.org 22903, 35275)",
-  "url": null,
+  "source": "Loveland trail maps 2022 and 2025 (skimap.org 22903, 35275; 35275 is still the newest listed), read again in full 2026-12-22",
+  "url": "https://files.skimap.org/dmo3jazl1jm0dhlqz4322glwql36.jpg",
   "skimap_area": "515",
-  "skimap_map": "22903",
-  "read_on": "2026-12-14"
+  "skimap_map": "35275",
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Loveland trail maps 2022 and 2025 (skimap.org 22903, 35275)",
-  "fetched": "2026-12-14"
+  "source": "Loveland trail maps 2022 and 2025 (skimap.org 22903, 35275; 35275 is still the newest listed), read again in full 2026-12-22",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-14"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "naip"
  },
  "hand_check": {
-  "date": null,
+  "date": "2026-12-22",
   "note": null
  },
  "questions": [],

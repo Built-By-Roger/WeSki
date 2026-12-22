@@ -1,8 +1,11 @@
 {
- "source": "resort piste map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "Bydalsfjällen's own lift and piste status page (bydalsfjallen.se/liftar-pister-vader, a difficulty icon per piste: green very easy, blue easy, red medium, black difficult), 2026-12-22, with the resort's 2026 piste map (bydalsfjallen.se/pistkarta, Bydalsfjallen_pistkarta_2.8). Earlier read: the piste map via skimap.org",
+ "fetched": "2026-12-22",
  "runs": {
   "Barnbacken": 0,
+  "Barnbacken Bydalen": 0,
+  "Barnbacken Drommen": 0,
+  "Barnbacken Lill-Arne": 0,
   "Bussvängen": 2,
   "Bydalsleden": 1,
   "Drombacken": 2,
@@ -10,6 +13,7 @@
   "Edmundpisten": 3,
   "Fjällhalsleden nedre": 0,
   "Fjällhalsleden övre": 1,
+  "Fäbobacken": 2,
   "Fäbodleden": 1,
   "Fäbodstigen": 1,
   "Hovde specialen": 2,
@@ -35,14 +39,25 @@
   "Stora Backen": 2,
   "Stora Pisten": 2,
   "Tallbacken": 1,
+  "Tallvägen": 1,
   "Toppbranten": 3,
   "Topphanget": 3,
   "Toppspecialen": 2,
+  "Transporten (Ån)": 1,
   "Vargrännnan": 2,
   "Västra leden": 1,
   "Y:et": 3,
   "Östra leden": 1,
   "Övre Hovdesvängen": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "elsewhere": {
+  "Ravinen": "Gräftåvallen, a separate small area listed on the same status page",
+  "Skogen": "Gräftåvallen, a separate small area listed on the same status page",
+  "Transporten": "Gräftåvallen, a separate small area listed on the same status page",
+  "Familjen": "Gräftåvallen, a separate small area listed on the same status page",
+  "Hanget": "Gräftåvallen, a separate small area listed on the same status page",
+  "Lätten": "Gräftåvallen, a separate small area listed on the same status page"
+ },
+ "runs_note": "Every piste on the status page has the colour of the earlier map read (the page spells Busvängen, Fäboleden, Paralellbacken, Vargrännan, Ostkroken). Added from the page: Barnbacken Drommen, Barnbacken Bydalen and Barnbacken Lill-Arne (green), Tallvägen and Transporten (Ån) (blue), Fäbobacken (red). The page's Gräftåvallen block is a separate area. OpenStreetMap's black 'Fäbodbacken' is probably the listed red Fäbobacken; not tied, since that would make it easier on a spelling match alone (held black, needs a second read). Falkfångarbacken and Skogsbacken are not on the status page"
 }

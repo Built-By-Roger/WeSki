@@ -1,21 +1,25 @@
 # Pra-Loup 1600 (pra-loup-1600)
 
-Built 2026-12-13 by tools/pipeline.py. Terrain: reused from the work folder.
+Built 2026-12-22 by tools/pipeline.py. Terrain: reused from the work folder.
 
-**252 runs (121 named, 99.6 km), 21 lifts. 3 things to look at.**
+**154 runs (80 named, 73.7 km), 23 lifts. 2 things to look at.**
 
-- **LOOK**: ratings NOT checked: not ready to go live  
-  make tools/official/<id>.json (a feed if there is one, else the trail map: see docs/ADDING_MOUNTAINS.md)
-- **LOOK**: reachable from the base: 247 of 259 run pieces  
-  not reachable: ['Seregnier', 'Seregnier - Chemin', 'Seregnier Hors Piste', 'Sources du Verdon', 'Sources du Verdon Grand Hors Piste', 'Sources du Verdon Hors Piste', 'Vallon de Seregnier Hors Piste']
-- **LOOK**: 1 runs climb more than 12 m  
-  Grande Rouge Hors Piste 17 m
+- **LOOK**: 1 runs on the resort's list are not on the map  
+  Coqs (draw them, or explain them in the official json: same_as / not_runs / elsewhere)
+- **LOOK**: reachable from the base: 263 of 267 run pieces  
+  not reachable: ['Fouines', "Hors Piste du Col d'Allos", 'Vallon de Chancelaye Hors Piste']
 - info: 17 joins made automatically (look at the longest ones on the map)  
-  Chemin des Agneliers top ski 93 m; Chemin des Agneliers bottom walk 74 m; None top ski 41 m; Chemin des Agneliers bottom ski 240 m; Sources du Verdon Hors Piste top walk 46 m; Seregnier top ski 51 m; Vallon de Seregnier Hors Piste top walk 225 m; Vallon de Seregnier Hors Piste top ski 100 m; Vallon de Seregnier Hors Piste top ski 58 m; Lac Hors Piste top ski 92 m; TSD6 Bergeries Hors Piste top ski 54 m; Bois Hors Piste bottom ski 72 m; None top ski 53 m; Retour Clos Sorel Hors Piste bottom ski 188 m; Grande Rouge - Freeride walk 117 m; unnamed#6 ski 228 m; unnamed#6 ski 41 m
-- info: 7 run pieces hidden (not on the resort's list and not a link)  
-  (no name) (1424223409, 340 m): OpenStreetMap: backcountry, no name (not a resort run); (no name) (1417939782, 127 m): OpenStreetMap: backcountry, no name (not a resort run); (no name) (1422921169, 86 m): OpenStreetMap: backcountry, no name (not a resort run); (no name) (1422921168, 80 m): OpenStreetMap: backcountry, no name (not a resort run); (no name) (1417613060, 76 m): OpenStreetMap: backcountry, no name (not a resort run); (no name) (1424223410, 70 m): OpenStreetMap: backcountry, no name (n
-- info: audit: dead end: 1, flat black: 3, run climbs: 2, run missing: 1
+  Pouret Hors Piste bottom ski 41 m; Lac Hors Piste top ski 92 m; TSD6 Bergeries Hors Piste top ski 54 m; Bois Hors Piste bottom ski 72 m; None top walk 59 m; Fouines bottom ski 94 m; Hors Piste du Col d'Allos top walk 151 m; None top ski 53 m; Retour Clos Sorel Hors Piste bottom ski 188 m; Vallon du Pouret - Secteur Freeride walk 57 m; Grande Rouge - Freeride walk 117 m; Agneaux ski 11 m; Fouines - Bas ski 383 m; Chemin des Agneliers ski 25 m; unnamed#140 ski 109 m; unnamed#255 ski 12 m; Sources du Verdon ski 71 m
+- info: 113 run pieces hidden (not on the resort's list and not a link)  
+  Hors Piste du Col d'Allos (1415009651, 4368 m): hidden by hand: an off-piste (freeride) line or sector in OpenStreetMap on the La Foux d'Allos side; the resort's maps draw only the pistes there (TS Pouret with Génépy and Buse, Seregnier, Sources du Verdon); Vallon de Seregnier Hors Piste (1413123967, 1734 m): hidden by hand: an off-piste (freeride) line in OpenStreetMap; the resort's maps draw only its pistes, and the resort's own run pages name no such line; Vallon du Pouret - Secteur Freeride 
+- info: 2 lifts flagged for review were already on the previous build (checked then)
+- info: audit: dead end: 1, flat black: 3, run climbs: 3, run missing: 5, stub: 1
 - info: same counts as the previous build
 - info: the resort's outline relation/19325185 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)
+- pass: ratings checked against the resort's own list  
+  50 on the list, 68 matched, 1 corrected from OpenStreetMap
+- pass: lifts on the resort's list: 21 of 21 on the map
+- pass: height gate: summit and base against the live map (limit 25 m)
 - pass: 0 shown runs rated by guess
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)
+- pass: 0 runs climb more than 12 m

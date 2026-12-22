@@ -11,5 +11,10 @@
     "Sella": 2,
     "Valletta": 3
   },
-  "scheme": "colour"
+  "scheme": "colour",
+  "way_ratings": {
+    "465409555": 2,
+    "915416518": 2
+  },
+  "way_ratings_note": "The two Bondolero variants are not named on the resort's map (skimap.org 49659), but it draws only red and black lines around the Bondolero lift, none blue: red is the least they can be."
 }

@@ -1,8 +1,10 @@
 {
- "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "resort's own sources, read 2026-12-22: (1) live piste and lift bulletin on isola2000.com/informations-meteo-et-etat-des-pistes/ (Lumiplan bulletin embedded by the resort: bulletinv3.lumiplan.pro/bulletin.php?station=isola-2000), every piste with its colour icon; (2) printed trail map 'ISOLA 2000 V10 2023-2024 HD' (isola2000.com/wp-content/uploads/2023/10/isola-2000-v10-2023-2024-hd.pdf, linked from isola2000.com/domaine-skiable/, PDF dated 2023-11-21), line colours read by hand at 300 dpi; (3) the same artwork in the resort's 'Guide pratique hiver 2026-2027' pp. 10-11 (isola2000.com/wp-content/uploads/2026/12/guide-pratique-hiver-web.pdf, PDF dated 2026-12-06, 830 px per page), checked where readable. Where the bulletin and the map disagree the harder rating is kept (Chapelle).",
+ "fetched": "2026-12-22",
+ "trail_map": "ISOLA 2000 V10 2023-2024 (newest high-resolution edition on the resort's site); same artwork reprinted in the Guide pratique hiver 2026-2027",
  "runs": {
   "Access Geniserie": 0,
+  "Acces Chalets Mercantour": 1,
   "Avenue": 1,
   "Bartavelle Bas": 2,
   "Bartavelle Haut": 2,
@@ -19,12 +21,14 @@
   "Combe": 1,
   "Cuggia": 1,
   "Ecureuil": 1,
+  "Front de Neige": 0,
   "Grand Tour": 0,
   "Grizli": 1,
   "Gypaète": 2,
   "Géant": 2,
   "Jo Martin": 1,
   "Le Lac": 1,
+  "Levant": 0,
   "Lou Mesclun": 3,
   "Louveteau": 0,
   "Marano": 1,
@@ -47,5 +51,57 @@
   "Vallon": 1,
   "Verps": 1
  },
- "scheme": "colour"
+ "map_names": {
+  "Coq": "Piste de compétition",
+  "Access Mene": "Access Geniserie"
+ },
+ "map_names_note": "Coq (OSM ways 23100301, 1200809430, piste:difficulty intermediate) runs from the Mercantour gondola top down beside it to the base, the line the resort's map labels 'piste de compétition' (red); the name Coq is on no resort source. Access Mene (OSM 31398974, novice) is the green base line from the Valette bottom to the Méné bottom, drawn on the resort's map as the continuation of the green 'accès génisserie'. Resort spellings for map names kept as keys: Boulevarde = BOULEVARD, Cabane = BAISSE CABANE (b.cabane), Cuggia = COLONEL CUGGIA, Grizli = GRIZZLI, Géant = PISTE A GEANTS, Access Geniserie = ACCES GENISSERIE, Bartavelle Bas / Haut = BARTAVELLE (red), SuperVallon = SUPER VALLON.",
+ "notes": "Chapelle: Lumiplan bulletin icon green (DOWNHILL_SKIING_GREEN), printed map (2023-24 V10 and the 2026-27 guide reprint) draws it blue; the harder, blue, is kept. Front de Neige (green) and Acces Chalets Mercantour (blue) are on the bulletin only; neither is a labelled line on the printed map. Parks (Family Park green, Medium Park blue, Snowpark red, Jib Zone red, Boardercross red), the Espace freeride Méné (black, off-piste area), snowshoe, touring and Nordic itineraries are on the bulletin but carry no piste rating here. Guide 2026-27 counts 45 pistes: 7 green, 22 blue, 13 red, 3 black; the bulletin's icons give 9 green, 20 blue, 13 red, 3 black (Chapelle is one of the two greens the guide counts blue).",
+ "lifts": [
+  "TSD Combe Grosse",
+  "TSF Lombarde",
+  "TK Belvédère",
+  "TK Chastillon",
+  "TK Front de Neige",
+  "TK Grande Combe",
+  "Tapis Front de Neige",
+  "TC Mercantour",
+  "TC Pelevos",
+  "TSF Marmottes",
+  "TK Parcs",
+  "TK Plateau",
+  "TK Roubines",
+  "TSD Valette",
+  "TSF Méné",
+  "TSF Merlier",
+  "TSF Sistron",
+  "TK Saint Sauveur",
+  "Funi Express"
+ ],
+ "lifts_explained": {
+  "Funi Express": "the village funicular (FUNICULAIRE on the printed map, UNDEF type on the bulletin); not on the built map",
+  "Front de neige 2": "second beginner carpet on the built map; the bulletin lists one Tapis Front de Neige, the 2026-27 guide counts 2 tapis"
+ },
+ "scheme": "colour",
+ "hide": {
+  "Levant (OpenStreetMap freeride line)": {
+   "reason": "OpenStreetMap's way 1201701723 (piste:name Levant, freeride) down the Combe slope from the Grande Combe drag top: the resort's printed map (V10 2023-24 and its 2026-27 reprint) draws only the blue Combe there and no route, and the bulletin's Levant is a green piste elsewhere (Grande Combe bottom to the Belvédère top)",
+   "sources": [
+    "printed trail map ISOLA 2000 V10 2023-2024, isola2000.com",
+    "Guide pratique hiver 2026-2027 pp. 10-11, isola2000.com",
+    "Lumiplan bulletin on isola2000.com, read 2026-12-22"
+   ],
+   "kind": "not_on_list"
+  }
+ },
+ "changes": [
+  {
+   "run": "Levant",
+   "from": 4,
+   "to": 0,
+   "source": "the resort's printed trail map ISOLA 2000 V10 2023-2024 (isola2000.com) and its reprint in the Guide pratique hiver 2026-2027; the Lumiplan bulletin on isola2000.com (read 2026-12-22)",
+   "date": "2026-12-22",
+   "method": "the live map's Levant was OpenStreetMap's freeride line down the Combe slope (way 1201701723), which the resort does not show: it is now hidden. The resort's green levant, from the Grande Combe drag bottom down to the Belvédère drag top, is the upper part of OpenStreetMap's Louveteau (way 23100153, green), split off under that name. Both the bulletin and the printed map rate Levant green"
+  }
+ ]
 }

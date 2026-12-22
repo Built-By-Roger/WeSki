@@ -160,6 +160,7 @@ import os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import official_ratings
 official = official_ratings.load(R["id"])
+official_ratings.check_scheme(R["id"], official, SCHEME)
 official_n = 0
 for T in R["trails"]:
     T.pop("bb", None)
@@ -200,16 +201,9 @@ if official:
             hit = find(n)
             if not hit:
                 continue
-            if official.get("scheme") == "colour":
-                d = official_ratings.COLOUR_LEVEL[hit[0]]
-                if not T.get("ok") or d > T["d"] or (d == T["d"] and hit[0] > T.get("c", -1)):
-                    T["c"], T["d"] = hit[0], d
-            elif not T.get("ok") or hit[0] > T["d"] or (hit[0] == T["d"] and hit[1] and not T.get("bb")):
-                T["d"] = hit[0]
-                T.pop("bb", None)
-                if hit[1]:
-                    T["bb"] = True
-            T["ok"] = True
+            _pd = tags.get(T.get("osm"), {}).get("piste:difficulty")
+            official_ratings.rate_shared(T, hit, official, mapped=_pd and (
+                JP_CLASS if SCHEME == "jp" else EU_CLASS).get(_pd, [1, 2, 3, 4][T["d"]]))
     # Two runs of one name with different ratings (Palisades Tahoe's Rock Garden: blue at Alpine Meadows, double
     # black off KT-22). The list holds one rating per name, so "way_ratings" {OpenStreetMap way id: level, or colour
     # class on a colour map} in the official json rates one way on its own. Each entry needs its source in
@@ -267,7 +261,9 @@ for T in R["trails"]:
         T["u"] = True           # no rating in the map data: the level shown is a guess
         count["unrated"] = count.get("unrated", 0) + 1
     if SCHEME != "us":
-        T["c"] = keep_c if keep_c is not None else (JP_CLASS if SCHEME == "jp" else EU_CLASS).get(t.get("piste:difficulty"), [1, 2, 3, 4][T["d"]])
+        T["c"] = keep_c if keep_c is not None else official_ratings.colour_at_least(
+            (JP_CLASS if SCHEME == "jp" else EU_CLASS).get(t.get("piste:difficulty"), [1, 2, 3, 4][T["d"]]), T["d"])
+    official_ratings.mark_unconfirmed(T, official)
     T.pop("z", None)
     T.pop("lit", None)
     if z:
@@ -385,8 +381,9 @@ src = [cfg["zones_source"]] if cfg.get("zones_source") else []
 if any(k not in ("unrated", "loose ends trimmed") for k in count):
     src.append("OpenStreetMap piste tags")
 R["sources"].pop("ratings", None)
-if official:
-    R["sources"]["ratings"] = f"{official['source']}, {official['fetched']}: {official_n} runs checked"
+checked = official_ratings.checked_mark(official, official_n)
+if checked:
+    R["sources"]["ratings"] = checked
     count["official ratings"] = official_n
 R["sources"].pop("zones", None)
 if src:

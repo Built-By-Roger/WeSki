@@ -2,32 +2,32 @@
  "id": "isola-2000",
  "name": "Isola 2000",
  "trail_map": {
-  "season": null,
-  "year": null,
-  "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
-  "url": null,
+  "season": "2023-24",
+  "year": 2027,
+  "source": "resort trail map V10 (reprinted in the 2026-27 guide) and Lumiplan bulletin",
+  "url": "https://www.isola2000.com/wp-content/uploads/2023/10/isola-2000-v10-2023-2024-hd.pdf",
   "skimap_area": "698",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
-  "fetched": "2026-12-15"
+  "source": "resort's own sources, read 2026-12-22: (1) live piste and lift bulletin on isola2000.com/informations-meteo-et-etat-des-pistes/ (Lumiplan bulletin embedded by the resort: bulletinv3.lumiplan.pro/bulletin.php?station=isola-2000), every piste with its colour icon; (2) printed trail map 'ISOLA 2000 V10",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "IGN RGE ALTI 1 m (other 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "checked against the resort's bulletin and printed map; aerial photos compared"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

@@ -41,5 +41,8 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "drop_ways": {
+  "389113703": "Della Mota: not on the resort's list of 22 entries and not on its 2026-27 map (both read 2026-12-22)"
  }
 }

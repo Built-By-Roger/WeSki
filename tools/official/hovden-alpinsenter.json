@@ -1,6 +1,6 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "Hovden Alpinsenter's own piste map (hovden.com/hovden-alpinsenter/loypekart, PDF dated 17 Dec 2026): numbered list of runs with a colour for each",
+ "fetched": "2026-12-22",
  "runs": {
   "Bratthenget": 3,
   "Breivelia": 2,
@@ -24,7 +24,44 @@
   "Tussebakken": 0,
   "Vestbakken": 2,
   "Vesthenget": 3,
-  "Ytre Simlene": 0
+  "Ytre Simlene": 0,
+  "Jasebakken": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "second_source": "Resort map on skimap.org: the list this file started from; the same colours",
+ "way_ratings": {
+  "82569848": 1
+ },
+ "way_ratings_note": "82569848 is the unnamed piece from the foot of our Kalvedansen towards the bottom of Skogstrekket. The resort draws it as the lower part of run 9 Kalvedansen, blue.",
+ "runs_note": "Every named run on our map agrees with the list except Jasebakken (20), which was black from OpenStreetMap and is red in the resort's list; its upper part is dashed there, meaning not groomed. Not matched on purpose: our 'Bukkerittet - Blåparken' stays red although the list has 16A Blåparken in blue and 16B Rødparken in red (terrain parks beside the T-bar); Breiveskaret (32) is a transport track without a level and stays red. On the resort's map but not named on ours: Hakkebakkeskogen (8, blue), Tusseparken (12, green), Rødparken (16B, red), Lirypa (26, red), Avstikkeren (27, red), Hovdenutløypa (28, blue), Skarsløypa (29, blue), Hytteløypa (31, green).",
+ "changes": [
+  {
+   "run": "Jasebakken",
+   "from": 3,
+   "to": 2,
+   "source": "Hovden Alpinsenter's own piste map (hovden.com/hovden-alpinsenter/loypekart, PDF dated 17 Dec 2026)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "second reader given only crops of the map",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "unnamed, lower part of Kalvedansen (way 82569848)",
+   "from": 0,
+   "to": 1,
+   "source": "Hovden Alpinsenter's own piste map (hovden.com/hovden-alpinsenter/loypekart, PDF dated 17 Dec 2026)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 1,
+    "by": "second reader given only crops of the map",
+    "date": "2026-12-22"
+   }
+  }
+ ]
 }

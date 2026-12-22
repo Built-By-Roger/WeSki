@@ -1,6 +1,6 @@
 {
- "source": "Seilbahnen Sulden interactive piste map data (winter.intermaps.com/sulden/data, linked from seilbahnensulden.it), fetched 2026-12-15, with the site's piste table",
- "fetched": "2026-12-15",
+ "source": "Seilbahnen Sulden's own piste table (seilbahnensulden.it, Lifts & slopes): number, name, description and difficulty icon, read 2026-12-22",
+ "fetched": "2026-12-22",
  "runs": {
   "1": 1,
   "10": 2,
@@ -17,11 +17,34 @@
   "7": 3,
   "8": 2,
   "9": 3,
-  "Abfahrt Kanzel": 1,
+  "Abfahrt Kanzel": 2,
   "Rosim": 3,
   "Skiweg Seilbahn": 1,
   "Steilhang": 2,
-  "Zayabfahrt": 1
+  "Zayabfahrt": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "source_note": "Until 2026-12-22 this list came from the Intermaps map the resort embeds. The resort's own table gives the same colour icon for every run, so no rating rests on Intermaps any more.",
+ "runs_note": "12 Kanzel and 13 Zayabfahrt: the table's icon is blue but its text says medium difficulty ('Mittelschwere Talabfahrt', 'Mittelschwere Variante'), the word it uses for its red pistes. The harder is kept, so both are red. 5, 6 and 11 are ungroomed alpine descents, stored as ski routes.",
+ "confirm": {
+  "Madritsch": "the black pieces named Madritsch are taken to be 1c Kanonenrohr, black in the resort's table (by place, not by name)"
+ },
+ "changes": [
+  {
+   "run": "Abfahrt Kanzel",
+   "from": 1,
+   "to": 2,
+   "source": "Seilbahnen Sulden's own piste table (seilbahnensulden.it, Lifts & slopes): number, name, description and difficulty icon",
+   "date": "2026-12-22",
+   "method": "typed table on the resort's own page; icon and text disagree, the harder kept"
+  },
+  {
+   "run": "Zayabfahrt",
+   "from": 1,
+   "to": 2,
+   "source": "Seilbahnen Sulden's own piste table (seilbahnensulden.it, Lifts & slopes): number, name, description and difficulty icon",
+   "date": "2026-12-22",
+   "method": "typed table on the resort's own page; icon and text disagree, the harder kept"
+  }
+ ]
 }

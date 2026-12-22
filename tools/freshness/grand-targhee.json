@@ -12,11 +12,11 @@
  },
  "feed": [],
  "ratings": {
-  "source": "Grand Targhee 2026-27 alpine trail map (skimap.org map 45570), read by hand from enlarged tiles",
-  "fetched": "2026-11-23"
+  "source": "Grand Targhee Resort's own Lifts & Trails Report, https://www.grandtarghee.com/mountain/reports-hours/lifts-trails-report (each run with a Beginner / Intermediate / Advanced / Expert level, server-rendered by the resort's site, no third-party feed), checked against the resort's 2026-27 alpine trail ",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-11-23"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"

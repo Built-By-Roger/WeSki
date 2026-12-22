@@ -78,5 +78,41 @@
  "isolated_notes": {
   "Håvi 2": "rule: not joined to the rest of the lifts on the map",
   "Rullebånd": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "way_names": {
+  "1583739580": "17",
+  "1583739587": "25",
+  "1583739582": "26",
+  "1583739585": "26",
+  "1583739586": "26",
+  "1481580494": "14",
+  "32905549": "36",
+  "102001048": "39",
+  "102001070": "39"
+ },
+ "way_names_notes": "OpenStreetMap carries these runs' numbers only as ref (piste:ref for 36), which the build does not read as a name; each number checked against SkiStar's slope list (2026-12-22) and the 2026-27 trail map (skimap.org 49631): 17 green from the Høgekspressen top, 25 and 26 blue past Knettsetra, 14 green below the Liekspressen top, 36 green, 39 green to Tussi",
+ "skip_pois": [
+  "Bjønngropa",
+  "Bjønnhiet 1",
+  "Bjønnhiet 2",
+  "Bjønnhiet 3",
+  "Bjønnhula",
+  "Bjønnhølet",
+  "Bjønnstua",
+  "ENS08800",
+  "Fjellblik",
+  "Fjellro",
+  "Gjøken",
+  "Idrettshytta",
+  "Kårstuer",
+  "Marryhaugen",
+  "Marrystua",
+  "Nye Fjellstua",
+  "Per Anders",
+  "Single Trail Map",
+  "Tiuren",
+  "Trysil Bike Arena",
+  "Trysilfjellet"
+ ],
+ "skip_pois_note": "2026-12-22: private holiday cabins and apartment blocks named in OpenStreetMap (building=cabin or apartments, private underground parking), a service building known only by its code, mountain-bike information boards, and the guidepost named Trysilfjellet (the peak of that name stays)"
 }

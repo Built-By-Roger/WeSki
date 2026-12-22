@@ -1,0 +1,57 @@
+{
+ "source": "live slope and lift status for Thollon-les-Mémises on the area's official tourist office site (leman-mountains-explore.com/en/live-info/live-news-thollon-les-memises/, updated 22 December 2026): each piste listed as Piste verte/bleue/rouge/noire",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "runs": {
+  "Les Perces Neiges": 0,
+  "Ludo Park": 0,
+  "Piste débutant": 0,
+  "Les Bleuets": 1,
+  "Les Chardons Bleus": 1,
+  "Les Myrtilles Bleue": 1,
+  "Dré Speed": 2,
+  "L'Azalée": 2,
+  "La Frasse": 2,
+  "Les Fées": 2,
+  "Les Iris": 2,
+  "Les Lys": 2,
+  "Les Soldanelles": 2,
+  "Les Vieilles Cases": 2,
+  "Les Gentianes": 3
+ },
+ "map_names": {
+  "Drè Speed": "Dré Speed",
+  "Ludopark": "Ludo Park",
+  "Les Perce-neige": "Les Perces Neiges",
+  "Les Perce-Neiges (facile)": "Les Perces Neiges",
+  "Piste débutants": "Piste débutant"
+ },
+ "lifts": [
+  "Télécabine des Mémises",
+  "Frasse",
+  "Bambi",
+  "Télésiège du Parchet",
+  "Accès",
+  "Choucas 1",
+  "Choucas 2",
+  "Cornien",
+  "École",
+  "Tétras",
+  "Mottet 1",
+  "Mottet 2",
+  "Phébus",
+  "Télécorde",
+  "Tapis des Mémises"
+ ],
+ "lifts_explained": {
+  "Télécabine des Mémises": "the list's Télécabine",
+  "Frasse": "La Frasse",
+  "Bambi": "Le Bambi",
+  "Télésiège du Parchet": "Le Parchet",
+  "Tétras": "Le Tétras",
+  "École": "Ecole"
+ },
+ "notes": [
+  "2026-12-22: the resort's own site (thollon-les-memises.com) did not answer from here. The tourist office lists 4 green, 3 blue, 10 red and 1 black piste. Drè Speed is red there and blue in OSM: raised to red. Les Campanules and Les Myrtilles have pieces of mixed ratings in OSM and are left off the list until the pieces are checked (the tourist office has Les Campanules red) (the list has Les Myrtilles red and Les Myrtilles Bleue blue). Piste de luge is a sledge run, not a ski piste. Les Lanches (OSM black) and the beginner areas Espace ludique, Espace d'initiation and Espace apprentissage télécorde are not in the list; they are not hidden on one source."
+ ]
+}

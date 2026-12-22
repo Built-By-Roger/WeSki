@@ -1,11 +1,12 @@
 {
- "source": "Mission Ridge trail map 2022 (VistaMap; skimap.org map 24738), rendered at 400 dpi and read by hand",
- "fetched": "2026-11-24",
+ "source": "Mission Ridge trail map 2022 (VistaMap), the resort's own PDF at missionridge.com/maps (file dated 2022-12-13, the same map read on 2026-11-24 from skimap.org), and the resort's mountain report table of runs with difficulty icons, missionridge.com/mountain-report, read 2026-12-22",
+ "fetched": "2026-12-22",
  "runs": {
   "Aces": 2,
   "Alah": 3,
   "Bathtub": 2,
   "Bear Scat": 2,
+  "Bomber Access Road": 1,
   "Bomber Bowl": 1,
   "Bomber Chute": 2,
   "Bomber Cliffs": 3,
@@ -21,9 +22,9 @@
   "Diving Board": 3,
   "Elip": 1,
   "Gary's": 3,
-  "Hertz": 2,
   "Hidden Valley": 1,
   "High Voltage": 3,
+  "Hot Dog Hill": 1,
   "Hour Glass": 3,
   "Jackson's": 3,
   "Java": 1,
@@ -40,7 +41,9 @@
   "Lip Lip": 2,
   "Lip Lip Face": 2,
   "Lower Chak Chak": 1,
+  "Lower Tumwater": 1,
   "Lower Tyee": 2,
+  "Lower WaWa": 1,
   "Lowmax": 2,
   "Maggi": 3,
   "Main Bowl": 3,
@@ -51,12 +54,16 @@
   "Microwave": 3,
   "Mimi": 0,
   "Nastar": 1,
+  "Nertz": 2,
   "No Name": 2,
   "North Bomber": 1,
   "Otto's Outback": 2,
   "Paradise Bowl": 3,
+  "Pika Peak": 0,
   "Pyramid Park": 1,
   "Queens": 2,
+  "Road to Chair 3": 1,
+  "Road to Chair 4": 1,
   "Seldom Seen": 3,
   "Shot 6": 3,
   "Sitkum": 1,
@@ -69,7 +76,11 @@
   "The Humps": 3,
   "Tillikum": 1,
   "Toketie": 1,
+  "Tower 10": 1,
   "Tumwater": 1,
+  "Tumwater 2": 1,
+  "Tumwater 3": 1,
+  "Tumwater 4": 1,
   "Tyee": 2,
   "Upper Chak Chak": 1,
   "Upper Toketie": 2,
@@ -79,9 +90,12 @@
   "Windy 4": 2,
   "Windy 5": 2,
   "Windy 6": 2,
-  "Windy Ridge": 3
+  "Windy Ridge": 3,
+  "Windy Ridge Road": 1
  },
- "blue_black": [],
+ "blue_black": [
+  "Tillikum"
+ ],
  "lifts": [
   "Chair 1",
   "Chair 2 - Wenatchee Express",
@@ -105,15 +119,34 @@
  "left_untraced": {
   "Bathtub": "on the 2022 trail map; not in OpenStreetMap and not traced",
   "Bear Scat": "on the 2022 trail map; not in OpenStreetMap and not traced",
+  "Bomber Access Road": "in the resort's mountain report (2026-12-22); no line of that name in the built map yet",
   "Bomber Chute": "on the 2022 trail map; not in OpenStreetMap and not traced",
-  "Hertz": "on the 2022 trail map; not in OpenStreetMap and not traced",
+  "Hot Dog Hill": "in the resort's mountain report (2026-12-22); no line of that name in the built map yet",
   "Hour Glass": "on the 2022 trail map; not in OpenStreetMap and not traced",
   "Lip Lip Face": "on the 2022 trail map; not in OpenStreetMap and not traced",
+  "Nertz": "on the 2022 trail map; not in OpenStreetMap and not traced (read as Hertz on the map; the resort's trail report spells it Nertz)",
   "No Name": "on the 2022 trail map; not in OpenStreetMap and not traced",
+  "Pika Peak": "in the resort's mountain report (2026-12-22); no line of that name in the built map yet",
   "Pyramid Park": "on the 2022 trail map; not in OpenStreetMap and not traced",
   "Squirrel Chute": "on the 2022 trail map; not in OpenStreetMap and not traced",
   "Strawberry Short Cut": "on the 2022 trail map; not in OpenStreetMap and not traced",
-  "Upper Upper Toke": "on the 2022 trail map; not in OpenStreetMap and not traced"
+  "Tower 10": "in the resort's mountain report (2026-12-22); no line of that name in the built map yet",
+  "Tumwater 2": "in the resort's mountain report (2026-12-22); the map draws one Tumwater line, so these may be its parts: tie them at the rebuild",
+  "Tumwater 3": "in the resort's mountain report (2026-12-22); the map draws one Tumwater line, so these may be its parts: tie them at the rebuild",
+  "Tumwater 4": "in the resort's mountain report (2026-12-22); the map draws one Tumwater line, so these may be its parts: tie them at the rebuild",
+  "Upper Upper Toke": "on the 2022 trail map; not in OpenStreetMap and not traced",
+  "Windy Ridge Road": "in the resort's mountain report (2026-12-22); no line of that name in the built map yet"
  },
- "note": "Bowl 4 and Microwave are drawn in OpenStreetMap as one line each; the chutes the map names inside them (all double black except Main Chute, black) are listed under same_as. Named areas without a symbol (Otto's Outback, Paradise Bowl, Ka-Wham Chutes, Bomber Cliffs, Windy Ridge) keep OpenStreetMap's rating. Windy 2, 4, 5 and 6 carry a single diamond on the map (OpenStreetMap: double). Lip Lip is blue low down and black at the top: the whole run is black."
+ "note": "Bowl 4 and Microwave are drawn in OpenStreetMap as one line each; the chutes the map names inside them (all double black except Main Chute, black) are listed under same_as. Named areas without a symbol (Otto's Outback, Paradise Bowl, Ka-Wham Chutes, Bomber Cliffs, Windy Ridge) keep OpenStreetMap's rating. Windy 2, 4, 5 and 6 carry a single diamond on the map (OpenStreetMap: double). Lip Lip is blue low down and black at the top: the whole run is black.",
+ "changes": [
+  {
+   "run": "Tillikum",
+   "from": "blue",
+   "to": "blue-black",
+   "source": "the resort's mountain report, missionridge.com/mountain-report",
+   "date": "2026-12-22",
+   "method": "the report's difficulty icon is blue-black (the 2022 map shows a blue square): harder reading applied"
+  }
+ ],
+ "runs_note": "Added from the resort's mountain report (2026-12-22): Pika Peak, Tumwater 2, 3 and 4, Lower Tumwater, Hot Dog Hill, Bomber Access Road, Windy Ridge Road, Tower 10, Lower WaWa, Road to Chair 3 and Road to Chair 4. The report spells some map names differently: Chilli Fries (Chilli Frys), Sun Spot (Sunspot), Bypass (The Bypass), WaWa (Wawa), KaWham (Ka-Wham), Lomax (Lowmax). Held harder where the two disagree: Lip Lip stays black (report blue; the map shows black at the top), Lomax stays black (report blue-black, map black)."
 }

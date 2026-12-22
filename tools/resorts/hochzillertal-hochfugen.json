@@ -63,5 +63,10 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "563462049": "Stephan Eberharter Goldpiste",
+  "748405241": "Skiroute Aschau"
+ },
+ "way_names_notes": "From the resort's own pages (read 2026-12-22) and its trail map: the valley run to Kaltenbach is the Stephan Eberharter Goldpiste (OpenStreetMap's unnamed lowest piece of ref 1, from below the mid-station to Kaltenbach), and OpenStreetMap's Skiroute 17 blau is the resort's Talabfahrt Skiroute Aschau"
 }

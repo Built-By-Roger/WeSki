@@ -17,5 +17,9 @@
   "Snake Course": 2,
   "Warabidaira Slope": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "454962214": 3
+ },
+ "way_ratings_note": "Warabidaira Course is the direct line under Cortina lift 6, from the same top to the same bottom as Warabidaira Slope. The resort's map draws one line there black in its upper part and one green, and which is which cannot be told for certain: the harder is taken."
 }

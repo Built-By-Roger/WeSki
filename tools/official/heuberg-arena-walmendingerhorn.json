@@ -1,0 +1,76 @@
+{
+ "source": "Oberstdorf · Kleinwalsertal Bergbahnen, Anlagen- & Pistenstatus (ok-bergbahnen.com/info-service/anlagen-pistenstatus/), Skiraum Heuberg/Ifen/Walmendingerhorn, read 2026-12-22: piste number (H1-H13, W1a-W6), name and difficulty badge (leicht blue, mittel red, schwer black)",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "runs": {
+  "Burmi-Abfahrt": 1,
+  "Doppelsessellift-Abfahrt": 2,
+  "Heuberg-Abfahrt": 2,
+  "Heuberg-Parsenn-Piste": 1,
+  "Heubergmulde-Piste": 2,
+  "Hirschegg-Mittelberg-Gleitweg": 1,
+  "Hubertus-Piste": 2,
+  "Jedermannpiste": 1,
+  "Luggi-Leitner-Abfahrt": 3,
+  "Mittelberg-Hirschegg Gleitweg": 1,
+  "Muttelberg-Abfahrt": 2,
+  "Parsenn-Abfahrt": 1,
+  "Parsenn-Heuberg-Piste": 1,
+  "Route Lüchlemulde": 2,
+  "Route Muttelberg": 3,
+  "Route Steilhang": 3,
+  "Schlössle Abfahrt": 2,
+  "Schöntal-Piste": 1,
+  "Sonnenhang-Piste": 1,
+  "Talabfahrt Walmendingerhorn": 2,
+  "Walmendingerhorn-Abfahrt": 2
+ },
+ "map_names": {
+  "Sonnenhang Piste": "Sonnenhang-Piste",
+  "Heubergmulde Piste": "Heubergmulde-Piste",
+  "Schöntal Piste": "Schöntal-Piste",
+  "Heuberg-Parsenn Piste": "Heuberg-Parsenn-Piste",
+  "Luggi-Leitner-Piste": "Luggi-Leitner-Abfahrt",
+  "Doppelsessellift Abfahrt": "Doppelsessellift-Abfahrt",
+  "Muttelberg Abfahrt": "Muttelberg-Abfahrt",
+  "Walmendingerhorn Abfahrt": "Walmendingerhorn-Abfahrt"
+ },
+ "changes": [
+  {
+   "run": "Heuberg-Abfahrt",
+   "from": 1,
+   "to": 2,
+   "source": "Operator's piste status 2026-12-22: H4 Heuberg-Abfahrt, mittel (red); OpenStreetMap had some of its pieces blue",
+   "date": "2026-12-22",
+   "method": "list"
+  },
+  {
+   "run": "Schöntal Piste",
+   "from": 2,
+   "to": 1,
+   "source": "Operator's piste status 2026-12-22: H6 Schöntal-Piste, leicht (blue), at the Schöntal lift; OpenStreetMap had it red",
+   "date": "2026-12-22",
+   "method": "list"
+  }
+ ],
+ "lifts": [
+  "Parsennbahn",
+  "Ski-Kuli Parsenn",
+  "Heubergbahn",
+  "Heubergmuldenlift",
+  "Schöntallift",
+  "Zafernabahn",
+  "Förderband Schützabühl",
+  "Hubertuslift",
+  "Schlösslelift",
+  "Mooslift",
+  "Walmendingerhornbahn",
+  "Doppelsessellift Walmendingerhorn",
+  "Muttelberg",
+  "Jedermannlift"
+ ],
+ "lifts_explained": {
+  "Wildentallift": "on the operator's status list (Walmendingerhorn); OpenStreetMap has no lift of this name (the map has one unnamed surface lift, not matched to it), checked 2026-12-22 on the live map"
+ },
+ "runs_note": "W4 Route Bühlalpe - Heudohle is schwer on the status list; OpenStreetMap has it as a ski route, kept as a route: the app counts a route as harder than black, so listing it black would make it easier. The new Walmendingerhornbahn (rebuilt summer 2026) is due to open 2026-12-24. Not matched by name: Skiweg pieces (Skiweg Heuberg Zaferna, Skiweg Zaferna Heuberg, Skiweg Mittelberg Zaferna, Skiweg Parsenn Heuberg) are probably the list's H8-H11 Gleitwege, all blue on both."
+}

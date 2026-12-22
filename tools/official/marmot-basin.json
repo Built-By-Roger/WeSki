@@ -1,6 +1,6 @@
 {
- "source": "Marmot Basin 2025 trail map (skimap.org map 36744, the resort's own map)",
- "fetched": "2026-12-14",
+ "source": "Marmot Basin 2025 trail map (skimap.org map 36744, the resort's own map, still the newest listed); read again in full 2026-12-22",
+ "fetched": "2026-12-22",
  "runs": {
   "Basin Run": 1,
   "Birthday Bowl": 3,
@@ -89,7 +89,7 @@
   "Upper Basin": 2,
   "Upper Eagle Flight": 2,
   "Wallow": 1,
-  "Wallow Traverse": 1,
+  "Wallow Traverse": 0,
   "Wendy's Choice": 2,
   "Whyte Avenue": 2,
   "Willi's Way": 1,
@@ -107,5 +107,41 @@
   "Magic Carpet",
   "Paradise Quad Chair",
   "School House Chair"
- ]
+ ],
+ "changes": [
+  {
+   "run": "Wallow Traverse",
+   "from": 1,
+   "to": 0,
+   "way": "1341205980",
+   "source": "https://skimap.org/SkiMaps/view/36744 (Marmot Basin 2025 trail map, files.skimap.org/769onu0h7flefgkjb4rh0gmyc9c1.jpg): the label Wallow Traverse lies on a green line ending at green circle 17; the blue lines beside it are Wallow (18), Roll Out (71) and Wolverine",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 0,
+    "by": "independent general-purpose agent given only the map tiles and legend",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "S-Turns",
+   "from": 0,
+   "to": 1,
+   "way": "1341205999",
+   "source": "OpenStreetMap now carries Basin Run (blue on the list, the harder of its two printed colours) on the S-Turns way; the shared stretch takes the harder of the two (build rule for a run drawn on another run). The 2025 map prints S-Turns green (31).",
+   "date": "2026-12-22",
+   "method": "shared stretch"
+  },
+  {
+   "run": "Sleepy Hollow",
+   "from": 0,
+   "to": 2,
+   "way": "1341205971",
+   "source": "a 14 m stretch where OpenStreetMap draws Upper Eagle Flight (black) on Sleepy Hollow; the shared stretch takes the harder of the two (build rule for a run drawn on another run)",
+   "date": "2026-12-22",
+   "method": "shared stretch"
+  }
+ ],
+ "runs_note": "Checked 2026-12-22 against the 2025 map. Spillway, Lift Line and Dromedary are black at the top and green near the base under the same number; Tranquilizer and Basin Run are blue above and green below. Each keeps its harder rating over its whole length."
 }

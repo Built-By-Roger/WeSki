@@ -1,6 +1,6 @@
 {
  "source": "Afton Alps trail map (skimap.org/skimaps/view/37396), read by hand",
- "fetched": "2026-11-23",
+ "fetched": "2026-12-22",
  "runs": {
   "Amy's Lane": 1,
   "Andrea's Highlands": 1,
@@ -35,5 +35,6 @@
   "Tucker's Trench": 2,
   "Vicky's Valley": 0
  },
- "blue_black": []
+ "blue_black": [],
+ "runs_note": "Re-read 2026-12-22 by a second reader against the same 2025 map (still the newest listed): 31 of 32 agree; Meadows Maze is a tree patch inside the beginner area with no symbol of its own, stored green."
 }

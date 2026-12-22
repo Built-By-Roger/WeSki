@@ -6,8 +6,8 @@
   "Caris I": 2,
   "Ceñidor": 3,
   "Eros II - Minerva": 1,
-  "Itinerario Luna": 4,
-  "Itinerario Paraiso - Cascada": 4,
+  "Itinerario Luna": 3,
+  "Itinerario Paraiso - Cascada": 3,
   "Minerva - Eros": 1,
   "Minerva III": 2,
   "Minerva III - Vulcanito": 2,
@@ -20,5 +20,6 @@
   "Vulcano": 2,
   "Vulcano -Minerva": 1
  },
- "scheme": "colour"
+ "runs_note": "Levels, not colours (2026-12-22): the resort's own map (laslenas.com, 2024) reads green Fácil, blue Intermedia, red Difícil, black Muy difícil. Blue is intermediate here, and a colour file would put it in the lowest level for directions, so green is stored as 0, blue 1, red 2 (shown as a black diamond) and black 3 (double black). Ski routes are 3 as well: Itinerario Luna, Itinerario Paraiso - Cascada.",
+ "blue_black": []
 }

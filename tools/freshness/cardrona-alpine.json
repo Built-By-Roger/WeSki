@@ -3,28 +3,31 @@
  "name": "Cardrona Alpine",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": null,
-  "url": null,
+  "year": 2026,
+  "source": "Cardrona's own 2026 winter trail map (painted, no legend; colours read by eye), with the 2025 map (skimap.org 33403) and the resort's beginners' guide",
+  "url": "https://images.ctfassets.net/2atbvuhykqrn/3Qt5U84xf6cWPwC4TfoCX8/bdba29ff63d6df2660609a5c5aa64893/W26-Cardrona-NewTrailMap-Artwork.webp",
   "skimap_area": "1112",
-  "skimap_map": null,
-  "read_on": null
+  "skimap_map": "33403",
+  "read_on": "2026-12-22"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "Resort sources, 2026-12-22: (1) the resort's own 2026 winter trail map, a painting with line and label colours and no legend (images.ctfassets.net asset W26-Cardrona-NewTrailMap-Artwork.webp, shown on cardrona-treblecone.com/mountains/maps; cardrona.com now redirects there; asset updated 2026-04-29)",
+  "fetched": "2026-12-22"
+ },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
  },
  "aerial": {
-  "date": null,
-  "source": null
+  "date": "2026-12-22",
+  "source": "aerial check not possible (no photo source for New Zealand)"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "Full hand check 2026-12-22 (#617), rebuilt with --offline: new ratings file from the resort's 2026 and 2025 maps and beginners' guide; 26 runs made harder, none easier (red read as black); a blind second reading agrees with all 26; doubled unnamed lead-in at Valley View dropped; WTC and Mr. Anderson joined by approximate walks; lifts 10 of 10; aerial check not possible (no photo source for New Zealand)"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

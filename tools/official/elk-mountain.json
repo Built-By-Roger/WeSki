@@ -1,6 +1,6 @@
 {
- "source": "Elk Mountain trail map, skimap.org map 20069 (printed trail list), read by hand; lift names from OpenStreetMap, letters A-G as printed on the map",
- "fetched": "2026-11-24",
+ "source": "Elk Mountain's trail map on its own site (elkskier.com/trail-map, read 2026-12-22), printed trail list with signs: all 27 numbers agree with the earlier reading of skimap.org map 20069. Lift names from OpenStreetMap, letters A-G as printed on the map",
+ "fetched": "2026-12-22",
  "runs": {
   "Beginner's Slope": 0,
   "Chippewa": 3,

@@ -4,11 +4,11 @@
  "trail_map": {
   "season": "2026-27",
   "year": null,
-  "source": "Alta: Alta Ski Area trail map (skimap.org map 36318), read from tiles; Snowbird: Snowbird 2026-27 winter trail map (skimap.org map 45644), read from tiles",
+  "source": "Alta: Alta Ski Area 2026-27 trail map (skimap.org map 49251; same run lines and rating symbols as map 36318 read 2026-11-21, compared pixel by pixel: only caption text changed); Snowbird: Snowbird 2026-27 winter trail map (skimap.org map 45644), read from tiles",
   "url": null,
-  "skimap_area": null,
-  "skimap_map": "36318",
-  "read_on": "2026-11-21"
+  "skimap_area": "224",
+  "skimap_map": "49251",
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
@@ -16,18 +16,18 @@
   "fetched": "2026-11-21"
  },
  "osm": {
-  "built": "2026-12-14"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "USGS 3DEP 1 m LiDAR DEM (public domain)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "naip"
  },
  "hand_check": {
-  "date": "2026-12-15",
-  "note": "docs/MOUNTAIN_CHECKLIST.md row"
+  "date": "2026-12-22",
+  "note": "Rebuilt with 12-22 OSM, runs unchanged; Alta's 2026-27 map compared with the 2025 one (same runs and symbols); aerial moved Lower Bassackwards, Chip's Bypass and Strawberry"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

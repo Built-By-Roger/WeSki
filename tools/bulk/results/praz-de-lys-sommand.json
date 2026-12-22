@@ -1,8 +1,8 @@
 {
  "id": "praz-de-lys-sommand",
  "reachable": [
-  84,
-  84
+  82,
+  82
  ],
  "auto_joins": 6,
  "rule_joins": [
@@ -11,17 +11,19 @@
  "stuck_lift_ends": [],
  "climbing_runs": 0,
  "raised": 0,
- "official": null,
+ "official": [
+  72,
+  69,
+  0
+ ],
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
  },
  "notes": [
-  "the resort's outline relation/5757942 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
-  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [6.5341, 46.1265, 6.601, 46.166] to [6.5276, 46.122, 6.6142, 46.1731]",
-  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Piou Piou"
+  "the resort's outline relation/5757942 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)"
  ],
- "seconds": 77,
+ "seconds": 45,
  "failed": null,
- "built": "2026-12-13"
+ "built": "2026-12-22"
 }

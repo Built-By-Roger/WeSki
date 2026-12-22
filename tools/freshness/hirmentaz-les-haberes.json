@@ -2,28 +2,31 @@
  "id": "hirmentaz-les-haberes",
  "name": "Hirmentaz - Les Habères",
  "trail_map": {
-  "season": null,
-  "year": null,
-  "source": null,
-  "url": null,
+  "season": "2024-25",
+  "year": 2024,
+  "source": "Hirmentaz - Les Habères piste map (skimap.org map 49871)",
+  "url": "https://skimap.org/maps/view/49871",
   "skimap_area": "817",
-  "skimap_map": null,
-  "read_on": null
+  "skimap_map": "49871",
+  "read_on": "2026-12-22"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "Hirmentaz - Les Habères piste map (skimap.org map 49871), read by hand by two readers",
+  "fetched": "2026-12-22"
+ },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "IGN RGE ALTI 1 m (other 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
+  "date": "2026-12-22",
   "note": null
  },
  "questions": [],

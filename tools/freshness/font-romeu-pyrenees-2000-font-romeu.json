@@ -2,31 +2,31 @@
  "id": "font-romeu-pyrenees-2000-font-romeu",
  "name": "Font-Romeu Pyrénées 2000, Font-Romeu",
  "trail_map": {
-  "season": null,
-  "year": null,
-  "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
-  "url": null,
+  "season": "2025-26",
+  "year": 2025,
+  "source": "Font-Romeu Pyrénées 2000 2025-26 piste map (skimap.org map 41643, files.skimap.org/rd9ja1omc3llv8k6k67ac5yv6dds.pdf, made 2025-11), the newest winter map listed; all 32 read again 2026-12-22 and agree (colours from the run lines)",
+  "url": "https://files.skimap.org/rd9ja1omc3llv8k6k67ac5yv6dds.pdf",
   "skimap_area": "859",
-  "skimap_map": null,
-  "read_on": "2026-12-15"
+  "skimap_map": "41643",
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
-  "fetched": "2026-12-15"
+  "source": "Font-Romeu Pyrénées 2000 2025-26 piste map (skimap.org map 41643, files.skimap.org/rd9ja1omc3llv8k6k67ac5yv6dds.pdf, made 2025-11), the newest winter map listed; all 32 read again 2026-12-22 and agree (colours from the run lines)",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "IGN RGE ALTI 1 m (other 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
+  "date": "2026-12-22",
   "note": null
  },
  "questions": [],

@@ -3,17 +3,17 @@
  "name": "Lookout Pass",
  "trail_map": {
   "season": null,
-  "year": null,
+  "year": 2024,
   "source": "Lookout Pass trail map (skimap.org map 37853, the resort's own map)",
-  "url": null,
+  "url": "https://skilookout.com/wp-content/uploads/2025/08/Lookout-Trail-Map-Foldable-Brochure-12x18-1.pdf",
   "skimap_area": "482",
   "skimap_map": "37853",
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
   "source": "Lookout Pass trail map (skimap.org map 37853, the resort's own map)",
-  "fetched": "2026-12-14"
+  "fetched": "2026-12-22"
  },
  "osm": {
   "built": "2026-12-13"
@@ -22,12 +22,12 @@
   "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "naip"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "Hand check 2026-12-22 against the resort's current map"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

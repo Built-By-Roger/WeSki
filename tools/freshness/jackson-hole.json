@@ -2,13 +2,13 @@
  "id": "jackson-hole",
  "name": "Jackson Hole",
  "trail_map": {
-  "season": null,
+  "season": "2025-26",
   "year": null,
   "source": "Jackson Hole trail map (skimap.org map 37233, painted panorama with label colours and no symbols), read from tiles. Green and blue labels as printed; black labels mean black or harder: black, or double black where OpenStreetMap rates the run double",
   "url": null,
   "skimap_area": "151",
   "skimap_map": "37233",
-  "read_on": "2026-11-21"
+  "read_on": "2026-12-21"
  },
  "feed": [],
  "ratings": {
@@ -16,18 +16,18 @@
   "fetched": "2026-11-21"
  },
  "osm": {
-  "built": "2026-12-15"
+  "built": "2026-12-21"
  },
  "terrain": {
   "source": "USGS 3DEP 1 m LiDAR DEM (public domain)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-21",
   "source": "naip"
  },
  "hand_check": {
-  "date": "2026-12-15",
-  "note": "docs/MOUNTAIN_CHECKLIST.md row"
+  "date": "2026-12-21",
+  "note": "Rebuilt with 12-21 OSM; U.P. Connection split back off Tram Line as the trail map shows; Upper Werner's new top and Teewinot Face accepted; aerial moved Eagle's Rest and Wide Open"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

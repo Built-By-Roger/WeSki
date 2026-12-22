@@ -2,31 +2,31 @@
  "id": "val-cenis",
  "name": "Val Cenis",
  "trail_map": {
-  "season": null,
-  "year": null,
-  "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
-  "url": null,
+  "season": "2026-27",
+  "year": 2026,
+  "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15; and the resort's 2026-27 plan des pistes PDF (MICMAP, hmvt.download/VC_SEM/SEM-VC-Plan-des-pistes.pdf, dated 2026-11-09, linked from valcenis.com) read by eye 2026-12-22, harder colour where two differ",
+  "url": "https://hmvt.download/VC_SEM/SEM-VC-Plan-des-pistes.pdf",
   "skimap_area": "788",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
-  "fetched": "2026-12-15"
+  "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15; and the resort's 2026-27 plan des pistes PDF (MICMAP, hmvt.download/VC_SEM/SEM-VC-Plan-des-pistes.pdf, dated 2026-11-09, linked from valcenis.com) read by eye 2026-12-22, harder colour where two differ",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "IGN RGE ALTI 1 m (other 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
+  "date": "2026-12-22",
   "note": null
  },
  "questions": [],

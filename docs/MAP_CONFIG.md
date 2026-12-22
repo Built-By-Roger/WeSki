@@ -121,6 +121,13 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   `seasonal=summer;spring`, private pistes). It now drops only clear cases. After changing it, rebuild a French resort
   and compare lift and run counts. A resort config can force a way back in with `keep_ways`.
 - `dem_from_built.py` detects the map's projection (European and Japanese rebuilds used to fail).
+- `building_places: "tagged"` (2026-12-22): a named building becomes a place on the map only when it is tagged as
+  one (restaurant, hotel, shop, shelter and the other kinds in `poi_kind`) or has "Lodge" in its name. For villages
+  where OpenStreetMap names every chalet (Aletsch Arena had 735 such places of 741). Without the key every named
+  building is a place, as before. Say why in `building_places_note`.
+- `info_places: "offices"` (2026-12-22): of OpenStreetMap's information points (`tourism=information`) only tourist
+  offices and visitor centres become places; walking guideposts, boards and maps are left out (Galibier-Thabor had 139).
+  Without the key every named information point is a place, as before. Say why in `info_places_note`.
 
 ## Only what the resort itself shows (existence check, 2026-11-20)
 

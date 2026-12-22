@@ -1,12 +1,12 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "the resort's printed piste map of 2022-23 with its table of runs (skimap.org, map 30954)",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
  "runs": {
   "11 Green Run": 0,
   "11a Green Run Goldeckbahn": 0,
   "11b Green Run Wald": 0,
   "2a Ochsenalmpiste": 2,
-  "3b Zubringer Gipfelbahn": 1,
   "5a Glocknerblick": 3,
   "5b Glocknerblick": 2,
   "7 Seeblickpiste": 1,
@@ -16,7 +16,43 @@
   "9": 1,
   "S1 Kälberriegel": 3,
   "S1 Talabfahrt": 3,
-  "Skiroute": 4
+  "Rennstrecke": 2,
+  "Eggeralm": 2,
+  "Skiroute Eggeralm": 4,
+  "Familienabfahrt": 2,
+  "4b Fichtenschleuse": 2,
+  "Übungshang": 1
  },
- "scheme": "colour"
+ "runs_note": "'Rennstrecke' on our map is number 1, Moosboden, on the resort's; 'S1 Talabfahrt' is the lower part (Nord) of S1; the 'Übungshang' is number 10, Kinderland.",
+ "blue_black": [],
+ "way_ratings": {
+  "1418401676": 2
+ },
+ "way_ratings_note": "1418401676 is the red link without a number from run 1 to the top of the Bärnbiss, matched by position.",
+ "second_read": "A second reader, given only the resort's map and a plain plan without names or colours, reads the same colour for 5b Glocknerblick (red, sure) and for the runs that can be told apart. Where several runs are drawn side by side (the summit ridge with 7 and S1, the top of 11, the start of 7a) the reader could not say which piece is which: there our names and the table of runs decide.",
+ "unconfirmed": {
+  "328854961": "Bärnbissabfahrt: blue on the map of 2022-23, but the resort has numbered and split its runs anew since; kept blue",
+  "1418411766": "3a Mostweg: blue in the table of 2022-23, the line on the map is not clear; kept at our harder red",
+  "1418411767": "3b Zubringer Gipfelbahn: blue in the table of 2022-23, the line on the map is not clear; kept blue",
+  "1418408641": "end of the Green Run at the base of the Gipfelbahn: not drawn on the resort's map; kept green",
+  "1592482984": "Skiroute without a name: not drawn on the resort's map; kept a ski route",
+  "674547124": "link between the two practice lifts: not drawn on the resort's map; kept blue",
+  "674547125": "link: not drawn on the resort's map; kept blue",
+  "674547126": "link: not drawn on the resort's map; kept green",
+  "674754163": "link: not drawn on the resort's map; kept blue",
+  "1418401662": "link: not drawn on the resort's map; kept blue",
+  "1418420643": "link: not drawn on the resort's map; kept blue",
+  "1418999587": "link: not drawn on the resort's map; kept red"
+ },
+ "changes": [
+  {
+   "run": "5b Glocknerblick",
+   "way": 328854963,
+   "from": 3,
+   "to": 2,
+   "source": "the resort's map of 2022-23: 5b Glocknerblick is red in the table and on the map, 5a Glocknerblick is black",
+   "date": "2026-12-22",
+   "method": "eye, second reader"
+  }
+ ]
 }

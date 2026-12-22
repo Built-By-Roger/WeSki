@@ -4,19 +4,19 @@
  "trail_map": {
   "season": "2024-25",
   "year": null,
-  "source": "Mount Washington Alpine 2024-25 trail map (skimap.org map 30655, the resort's own map; newest on skimap)",
+  "source": "Mount Washington Alpine 2024-25 trail map (skimap.org map 30655, the resort's own map; the same map, alpine-2025-trail-map.pdf made 2024-12-05, is still the one on mountwashington.ca/the-mountain/maps-guides, read 2026-12-22, including its Outback inset)",
   "url": null,
   "skimap_area": "29",
   "skimap_map": "30655",
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Mount Washington Alpine 2024-25 trail map (skimap.org map 30655, the resort's own map; newest on skimap)",
-  "fetched": "2026-12-14"
+  "source": "Mount Washington Alpine 2024-25 trail map (skimap.org map 30655, the resort's own map; the same map, alpine-2025-trail-map.pdf made 2024-12-05, is still the one on mountwashington.ca/the-mountain/maps-guides, read 2026-12-22, including its Outback inset)",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-11-23"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (30 m 100%, 1 m lidar 0%)"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "docs/MOUNTAIN_CHECKLIST.md row"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

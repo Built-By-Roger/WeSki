@@ -1,0 +1,51 @@
+{
+ "source": "The resort's own slope map (skimap.org 29532, 2022), read by hand",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "runs": {
+  "Öxlin": 1,
+  "Æfingarbakkinn": 2,
+  "Gilið": 2,
+  "Gosinn": 2
+ },
+ "runs_note": "The map colours areas, not named runs: green for beginners, blue for easy slopes, red for medium and hard ones. The four names are placed by position. Gilið and Gosinn are black on our map and stay so: red here includes hard slopes.",
+ "keep_live": {
+  "337459209": 3,
+  "1348058298": 3
+ },
+ "way_ratings": {
+  "667628669": 2,
+  "667628670": 2,
+  "337459206": 0,
+  "337459208": 0,
+  "1034551349": 0,
+  "1348056507": 0,
+  "1348056508": 0,
+  "337459200": 1,
+  "337459204": 1,
+  "337459207": 1,
+  "1034551337": 1,
+  "667628672": 1
+ },
+ "way_ratings_note": "By position: 667628669 is in the red area south of the lift Jón Bjarni; 667628670 crosses from the blue area at Jón Oddur into the red one towards Kóngurinn: the harder counts. Green: beside Hérastubbur, Amma mús, Patti broddgöltur and the carpet. Blue: south of Lilli klifurmús, and beside Mikki refur, Bangsadrengur and Jón Oddur. A blind second reading agreed, and found 667628670 red or blue depending on where it starts: the harder counts.",
+ "changes": [
+  {
+   "run": "unnamed, south of Jón Bjarni",
+   "way": 667628669,
+   "from": 1,
+   "to": 2,
+   "source": "The resort's own slope map (skimap.org 29532, 2022), read by hand",
+   "date": "2026-12-22",
+   "method": "red area; harder"
+  },
+  {
+   "run": "unnamed, from Jón Oddur to Kóngurinn",
+   "way": 667628670,
+   "from": 1,
+   "to": 2,
+   "source": "The resort's own slope map (skimap.org 29532, 2022), read by hand",
+   "date": "2026-12-22",
+   "method": "partly in the red area; harder"
+  }
+ ]
+}

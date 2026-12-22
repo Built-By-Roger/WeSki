@@ -1,6 +1,6 @@
 {
- "source": "Chestnut Mountain trail map 2024 (skimap 30519)",
- "fetched": "2026-12-14",
+ "source": "chestnutmtn.com trail map (the 2024 map, same as skimap 30519)",
+ "fetched": "2026-12-22",
  "runs": {
   "Acorn": 0,
   "Apache": 1,
@@ -21,5 +21,11 @@
   "Rookie's Ridge": 0,
   "Warpath": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "second_source": "chestnutmtn.com/slope-report, runs listed under beginner, intermediate and advanced slopes (2026-12-22); all 18 runs agree with the map",
+ "not_runs": {
+  "Farside Terrain Park": "terrain park with no level on either source; it keeps the source data's black, as a guess",
+  "Terrain Park": "freestyle piece beside Old Main (Rail Garden on the slope report); no level on either source",
+  "Rail Garden": "terrain park"
+ }
 }

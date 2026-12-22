@@ -1,6 +1,6 @@
 {
- "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15; Mt Buller 2026 trail map (James Niehues, skimap.org map 42489, files.skimap.org/adrlobhk2a2o12yciauw0y4ed2rc.pdf, made 2026-06-01), read by hand 2026-12-22",
+ "fetched": "2026-12-22",
  "runs": {
   "Baldy": 0,
   "Bloody Hell": 2,
@@ -12,6 +12,8 @@
   "Brumby": 1,
   "Bunn Run": 1,
   "Burnt Hut Spur": 0,
+  "Canyon Trail": 1,
+  "Canyons": 3,
   "Cattleman's Trail": 2,
   "Chalet Creek": 2,
   "Chamois Lower": 2,
@@ -28,6 +30,7 @@
   "Fast One": 2,
   "Federation": 2,
   "Funnel": 2,
+  "Hangmans Drop": 3,
   "Hogg's Back": 2,
   "Home Trail": 1,
   "Howqua": 2,
@@ -35,6 +38,7 @@
   "Little Buller Spur": 1,
   "Lower Boggy Creek Trail": 1,
   "Lower Men’s": 2,
+  "Lydia’s Access": 1,
   "Men's Downhill": 2,
   "Outer Edge": 2,
   "Plug Hole": 3,
@@ -48,6 +52,7 @@
   "SCV Hut Run": 2,
   "Shakey Knees": 1,
   "Skyline": 1,
+  "Skyline Racecourse": 1,
   "Slalom Gully": 2,
   "St Christopher's": 2,
   "Standard": 1,
@@ -74,5 +79,27 @@
   "Yurredla": 2,
   "Zwier's Zig Zag": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "map_names": {
+  "Rossignol Racecourse": "Skyline Racecourse",
+  "Cross Cut Drop": "Cross Cut"
+ },
+ "changes": [
+  {
+   "run": "Hangmans Drop",
+   "from": 2,
+   "to": 3,
+   "way": "1332530766",
+   "source": "Mt Buller 2026 trail map (James Niehues, skimap.org map 42489, files.skimap.org/adrlobhk2a2o12yciauw0y4ed2rc.pdf, made 2026-06-01): the run lies in the zone between Cut 73 and lower Chamois that the map marks Expert Only, Extremely Difficult (double black diamond)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 3,
+    "by": "independent reader agent given only the map crop and legend (Expert Only zone between Cut 73 and Chamois, 90% sure)",
+    "date": "2026-12-22"
+   }
+  }
+ ],
+ "runs_note": "Canyons and Hangmans Drop are unlabelled lines in the map's Expert Only zone between Cut 73 and lower Chamois, so both are double black. Lydia's Access is the unlabelled blue run along the bottom to the foot of Lydia's; Rossignol Racecourse in OpenStreetMap is the map's blue Skyline Racecourse, and Cross Cut Drop is the map's blue Cross Cut (same place, by Family Run and Boomerang). Chute 1, Chute 2 and Frenchmans (OpenStreetMap double black, off the summit) and the access tracks (Village Access, Gliders, Shakey Knees Access, Windless Marissa, Little Downhill, Wombat, Summit Nature Walk, Lower Men's Traverse, Fall Line, Lois Run) are not named on the map and keep their OpenStreetMap rating. Happy Feet Carpet is not drawn on the 2026 map (a learners' carpet by the Northside ski school icons); kept, for the owner to decide."
 }

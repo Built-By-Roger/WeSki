@@ -4,19 +4,19 @@
  "trail_map": {
   "season": "2026-27",
   "year": null,
-  "source": "La Thuile piste report (lathuile.it, get-impianti per sector, winter 2026-27): Facile blue, Media red, Difficile black",
+  "source": "La Thuile's own piste and lift report on lathuile.it (www.lathuile.it/get-impianti?sector=1..4, the data behind www.lathuile.it/it/piste-impianti, winter 2026-27): every Italian-side piste with number, name and a colour (Facile #0000ff blue, Media #ff0000 red, Difficile #000000 black); the same list",
   "url": null,
   "skimap_area": "762",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "La Thuile piste report (lathuile.it, get-impianti per sector, winter 2026-27): Facile blue, Media red, Difficile black",
-  "fetched": "2026-12-15"
+  "source": "La Thuile's own piste and lift report on lathuile.it (www.lathuile.it/get-impianti?sector=1..4, the data behind www.lathuile.it/it/piste-impianti, winter 2026-27): every Italian-side piste with number, name and a colour (Facile #0000ff blue, Media #ff0000 red, Difficile #000000 black); the same list",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"

@@ -59,7 +59,7 @@
   "Le Mur": 2,
   "Le Renard": 2,
   "Le Rimolard": 1,
-  "Le Soleil": 0,
+  "Le Soleil": 1,
   "Le lièvre": 0,
   "LeRocher": 0,
   "Les Coqs": 2,
@@ -89,7 +89,8 @@
   "Tête Montolivet": 1,
   "Woualand Cross": 3,
   "la Route du Tour": 0,
-  "le Mollaret": 1
+  "le Mollaret": 1,
+  "La Longchamp": 1
  },
  "changes": [
   {
@@ -177,7 +178,21 @@
     "by": "second reader given only the map crops",
     "date": "2026-12-20"
    }
+  },
+  {
+   "run": "Le Soleil",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's 2026-27 piste map PDF (skipass.valmorel.com, dsv-plandespistes-rectoverso.pdf, made 2026-12-14, read 2026-12-21): the line labelled le soleil beside the Lune Bleue chair, past Opoua Land down to the Lune Bleue bottom, is drawn blue; the Saint-François-Longchamp Lumiplan bulletin lists Le Soleil green. The two resort sources disagree, so the harder blue is kept, as for the other runs where they differ",
+   "date": "2026-12-21",
+   "method": "eye",
+   "first_read_by": "this session",
+   "second_read": {
+    "to": 1,
+    "by": "second reader given only the map crops",
+    "date": "2026-12-21"
+   }
   }
  ],
- "notes_2026_27": "Valmorel has no typed piste list (its status page loads pistes over a live connection), so its runs are read by eye from the 2026-27 map; Saint-François-Longchamp's come from its Lumiplan bulletin, which the map agrees with. Rated names not on the map at all: the bulletin's Variante Soleil, La Longchamp (probably drawn as part of Le Mollaret or Le Col), the beginner areas La Tanière de Boris, Le Jardin de Boris and Opoualand, and the Rail Park; left for the approximate-line pass where the map shows them. Runs on our map whose names the resort's map does not print (for example Competition, Stade Competition, ValmoCross, Les guillots, Combe du Séchat, Passage de la Cascade, Retour Combelouvière, the Malatrai and Piou Piou beginner pieces) are kept only as unlisted links with their OpenStreetMap colour; the map's retour Doucy (green) is probably Retour Combelouvière. Woualand Cross is matched to the bulletin's black Waouland boardercross by name; it is the only boardercross OpenStreetMap draws in Saint-François-Longchamp (checked 2026-12-20)."
+ "notes_2026_27": "Valmorel has no typed piste list (its status page loads pistes over a live connection), so its runs are read by eye from the 2026-27 map; Saint-François-Longchamp's come from its Lumiplan bulletin, which the map agrees with. Rated names not on the map at all: the bulletin's Variante Soleil, the beginner areas La Tanière de Boris, Le Jardin de Boris and Opoualand, and the Rail Park. 2026-12-21: the map prints BORIS and OPOUA LAND only as area badges and RAILPARK as a park bar, with no run line, and has no Variante Soleil, so they stay off; La Longchamp is the blue the map labels longchamp from the Frêne bottom to the Mollaret bottom (OpenStreetMap's Le Mollaret piece there, config way_names); Le Soleil is drawn blue on the map and listed green, and the harder blue is kept (changes). Runs on our map whose names the resort's map does not print (for example Competition, Stade Competition, ValmoCross, Les guillots, Combe du Séchat, Passage de la Cascade, Retour Combelouvière, the Malatrai and Piou Piou beginner pieces) are kept only as unlisted links with their OpenStreetMap colour; the map's retour Doucy (green) is probably Retour Combelouvière. Woualand Cross is matched to the bulletin's black Waouland boardercross by name; it is the only boardercross OpenStreetMap draws in Saint-François-Longchamp (checked 2026-12-20)."
 }

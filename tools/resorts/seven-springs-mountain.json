@@ -49,7 +49,7 @@
   "Magic carpet"
  ],
  "isolated_notes": {
-  "Magic carpet": "rule: not joined to the rest of the lifts on the map"
+  "Magic carpet": "rule: not joined to the rest of the lifts on the map; the two carpets serve the snowtubing park, which the trail map draws with no lift"
  },
  "rename": {
   "Little North Face Glades": "Little Northface Glades",
@@ -57,5 +57,73 @@
   "Yodeler By Pass": "Yodeler Bypass",
   "Soutwind Village Trail": "Southwind Village Trail",
   "E Southwind Village Trail": "Southwind Village Trail"
+ },
+ "drop_ways": {
+  "256469170": "a 12 m two-point stub named Goosebumps Slope (easy) where Goosebumps leaves Village Trail; it lies on Village Trail, so the build gave the whole 1.9 km green Village Trail Goosebumps' double-black rating. Goosebumps itself is way 391686906"
+ },
+ "as_runs": [
+  "391686901"
+ ],
+ "way_names": {
+  "248396960": "Southwind Lift"
+ },
+ "extra_trails": [
+  {
+   "name": "Helen's Trail",
+   "pts": [
+    [-79.30138, 40.02262],
+    [-79.30047, 40.02265],
+    [-79.29995, 40.0232],
+    [-79.29978, 40.0238],
+    [-79.2996, 40.0244],
+    [-79.29952, 40.02475]
+   ]
+  }
+ ],
+ "extra_note": "Helen's Trail is on the 2025-26 trail map (skimap.org 41939) as a green run from below Phillip's Run past Helen's to the bottom of the Blitzen lift, but not in OpenStreetMap: drawn by hand from the trail map over the NAIP photo, approximate.",
+ "way_pts": {
+  "256495556": {
+   "pts": [
+    [-79.31057, 40.024013],
+    [-79.310505, 40.024186],
+    [-79.310406, 40.024448],
+    [-79.310294, 40.024709],
+    [-79.31024, 40.024888],
+    [-79.310223, 40.025072],
+    [-79.310194, 40.02535],
+    [-79.310189, 40.025622],
+    [-79.310195, 40.025802],
+    [-79.310201, 40.02598],
+    [-79.310197, 40.026248],
+    [-79.31019, 40.026517],
+    [-79.310184, 40.026697],
+    [-79.310187, 40.026878],
+    [-79.31019, 40.027148],
+    [-79.310192, 40.027418],
+    [-79.310194, 40.027599],
+    [-79.310197, 40.02778],
+    [-79.310205, 40.02805],
+    [-79.310213, 40.02832],
+    [-79.310218, 40.028499],
+    [-79.310224, 40.028679],
+    [-79.310222, 40.028947],
+    [-79.31022, 40.029215],
+    [-79.310223, 40.029394],
+    [-79.310227, 40.029573],
+    [-79.310207, 40.02984],
+    [-79.310173, 40.030107],
+    [-79.310155, 40.03028],
+    [-79.310157, 40.030453],
+    [-79.310153, 40.030713],
+    [-79.310072, 40.030969],
+    [-79.309985, 40.031134],
+    [-79.309917, 40.031306],
+    [-79.309808, 40.031563],
+    [-79.309684, 40.031815],
+    [-79.309601, 40.031983]
+   ],
+   "len": 906,
+   "why": "naip photo: drawn 14.0 m beside the cut run"
+  }
  }
 }

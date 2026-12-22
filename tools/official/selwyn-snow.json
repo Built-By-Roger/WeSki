@@ -1,0 +1,52 @@
+{
+ "source": "The resort's own trail map (selwynsnow.com.au, SSR-Trail-Map-2025), read by hand",
+ "fetched": "2026-12-22",
+ "runs": {
+  "Beginner Bliss": 0,
+  "Easy Street": 0,
+  "Forget Me Not": 0,
+  "Home Run": 0,
+  "Long Arm": 0,
+  "Sunny Side": 0,
+  "The Lookout": 0,
+  "Boomerang": 1,
+  "Brumby's Rush": 1,
+  "Emu's Chase": 1,
+  "Kangaroo Ridge": 1,
+  "Matilda's Maze": 1,
+  "Meadows": 1,
+  "Mystery Pass": 1,
+  "Plum Pine": 1,
+  "Short Circuit": 1,
+  "Summit": 1,
+  "Tantangara Drive": 1,
+  "The Connector": 1,
+  "Tunnel Run": 1,
+  "Pig Gully": 2,
+  "Race Course": 2,
+  "Gallah's Gully": 2
+ },
+ "way_ratings": {
+  "1359237926": 1,
+  "1359237927": 1,
+  "1359237923": 1,
+  "1359237924": 1,
+  "1359237925": 1
+ },
+ "way_ratings_note": "Unnamed on the map too, blue there, matched by position: 1359237926 runs beside the Powerline Poma on the car park side, 1359237927 beside the Township chair, the other three link Kangaroo Ridge and Matilda's Maze.",
+ "left_untraced": [
+  "Gallah's Gully"
+ ],
+ "left_untraced_note": "Not in OpenStreetMap.",
+ "changes": [
+  {
+   "run": "unnamed, beside the Powerline Poma",
+   "way": 1359237926,
+   "from": 0,
+   "to": 1,
+   "source": "The resort's own trail map (selwynsnow.com.au, SSR-Trail-Map-2025), read by hand",
+   "date": "2026-12-22",
+   "method": "blue line beside the lift; harder"
+  }
+ ]
+}

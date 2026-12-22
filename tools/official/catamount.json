@@ -1,6 +1,6 @@
 {
- "source": "Catamount 2024-25 printed trail map (skimap.org map 33104), checked against the 2025-26 map (map 37806), read by hand",
- "fetched": "2026-11-18",
+ "source": "Catamount's own 2025-26 trail map, catamountski.com/winter/the-mountain/trail-map (Catamount Trail Map 25.26.png), symbols beside each label read by eye 2026-12-22; it agrees with the earlier readings of the 2024-25 and 2025-26 maps on every rating. No 2026-27 map is out yet and the resort's conditions page has no run list",
+ "fetched": "2026-12-22",
  "runs": {
   "Ali's Alley": 0,
   "Birch Cathedral": 0,
@@ -17,9 +17,10 @@
   "Echo's Run": 0,
   "Esplanade": 0,
   "Expressway": 2,
-  "Fisher's Flume": 1,
+  "Fisher's Fluke": 1,
   "Holiday": 0,
   "Homeward Bound": 0,
+  "Kelli's Run": 0,
   "Lauren's Run": 0,
   "Lookout": 1,
   "Lower Alley Cat": 2,
@@ -47,7 +48,7 @@
   "Walter's Way": 1
  },
  "blue_black": [],
- "note": "Race Slope was renamed Toni Matt on the 2024-25 map. Kelli's Run shows no rating symbol and keeps its OpenStreetMap rating. Panther Park (a terrain park) was removed on the 2025-26 map but is still in OpenStreetMap. The Birch Glades (East and West) on the 2025-26 map are not in OpenStreetMap yet. Terrain on the New York side comes from the NY Hudson 2022 survey.",
+ "note": "Race Slope was renamed Toni Matt on the 2024-25 map. Kelli's Run has a green circle on the resort's 2025-26 map (an earlier reading found no symbol); it was already shown green. Panther Park (a terrain park) is not on the 2025-26 map but is still in OpenStreetMap; one source is not enough to hide it. Colonel's Caper has an upper and a lower part, both green. Terrain on the New York side comes from the NY Hudson 2022 survey.",
  "not_runs": {
   "Birch Glade": "The resort's list has this line besides Birch Glades (East) and (West); the trail map shows only those two glades, which are on the map."
  },
@@ -59,8 +60,12 @@
   "Ridge Quad",
   "Tubing Lift"
  ],
- "lifts_source": "Catamount 2025-26 trail map (skimap.org map 37806), lift labels read by hand ('Lifts: 8, 2 Quads, 3 Triples, and 3 Wonder Carpets'; the carpets are not named); the snow-tubing park's lift is listed too",
+ "lifts_source": "Catamount 2025-26 trail map (catamountski.com, read 2026-12-22): 'Lifts: 8, 2 Quads, 3 Triples, and 3 Wonder Carpets'; the carpets are not named; the snow-tubing park's lift is listed too",
  "lifts_explained": {
   "Tubing Lift": "the snow-tubing park's lift, not a ski lift; not on the map"
- }
+ },
+ "map_names": {
+  "Fisher's Flume": "Fisher's Fluke"
+ },
+ "map_names_note": "The resort's map prints Fisher's Fluke, as OpenStreetMap does. The resort config renames it to Fisher's Flume: take that rename out at the next rebuild."
 }

@@ -1,6 +1,6 @@
 {
- "source": "Pajarito Mountain trail map by James Niehues (skimap.org map 34939, 2024; lift list from the same map's 2023 PDF edition, skimap.org 45703), read by hand from enlarged crops; symbols and line colour",
- "fetched": "2026-11-23",
+ "source": "Pajarito's own live trail list (www.pajarito.ski/weather-conditions-webcams/lifts-and-trails/, read 2026-12-22): name and typed difficulty of each trail, checked against Pajarito's own winter trail map 2024 (Pajarito-Trail-Map_2024.pdf on www.pajarito.ski/trail-maps/) with its legend (green circle, blue square, black diamond, double diamond). Where the two differ the harder is kept.",
+ "fetched": "2026-12-22",
  "runs": {
   "Aspen": 2,
   "Because": 0,
@@ -12,7 +12,7 @@
   "Breathless": 3,
   "Bruce's Blvd East": 0,
   "Bruce's Blvd West": 1,
-  "Compromise": 3,
+  "Compromise": 2,
   "Daisy Mae": 1,
   "Dogpatch": 1,
   "East Beginner": 0,
@@ -33,7 +33,6 @@
   "Mal's Run": 2,
   "Mid Confusion": 1,
   "Milt's Meadow": 1,
-  "Mushroom": 2,
   "Nuther Mother": 3,
   "One More Time": 1,
   "Oxbow Road": 0,
@@ -51,7 +50,9 @@
   "West Mushroom": 2,
   "West Road": 0,
   "Why Not": 1,
-  "Wildcat": 2
+  "Wildcat": 2,
+  "Three Fingers": 2,
+  "Oops": 2
  },
  "blue_black": [],
  "not_runs": {
@@ -65,5 +66,43 @@
   "Mother",
   "Spruce",
   "Townsight"
- ]
+ ],
+ "way_ratings": {
+  "331240153": 1
+ },
+ "way_ratings_note": "331240153 is the part of Lumberyard below the top of the Beginner chair (2899 to 2818 m): the resort lists it as Lower Lumberyard, blue, under the Beginner lift, and its map draws the line blue from there down. The upper part stays black.",
+ "changes": [
+  {
+   "run": "Compromise",
+   "from": 3,
+   "to": 2,
+   "source": "Pajarito's own live trail list (www.pajarito.ski/weather-conditions-webcams/lifts-and-trails/, read 2026-12-22): black under both the Mother and the Aspen lift (the double blacks are typed 'double-black'); Pajarito's own winter trail map 2024 (Pajarito-Trail-Map_2024.pdf on www.pajarito.ski/trail-maps/): one black diamond.",
+   "date": "2026-12-22",
+   "method": "typed list, exact name match; made easier"
+  },
+  {
+   "run": "Lumberyard (way 331240153)",
+   "from": 2,
+   "to": 1,
+   "source": "Pajarito's own live trail list (www.pajarito.ski/weather-conditions-webcams/lifts-and-trails/, read 2026-12-22): Lower Lumberyard, blue; Pajarito's own winter trail map 2024 (Pajarito-Trail-Map_2024.pdf on www.pajarito.ski/trail-maps/): blue line from the top of the Beginner lift down.",
+   "date": "2026-12-22",
+   "method": "typed list with its own name for this part, and the map's line; made easier"
+  }
+ ],
+ "held_changes": [
+  {
+   "run": "Bruce's Blvd West",
+   "from": 1,
+   "to": 0,
+   "reason": "green on the live list, blue square and blue line on the resort's map: the harder is kept"
+  },
+  {
+   "run": "Aspen (way 331240131)",
+   "from": 2,
+   "to": 1,
+   "reason": "the map seems to draw the last 205 m below West Road blue, but the list has only Aspen, black: the harder is kept"
+  }
+ ],
+ "missing_note": "On both resort sources, not named on our map: Bob's Bowl, Porcupine Park, Three Fingers and Oops (black; tree and glade areas; Oops has no symbol on the map), Milt's Meadow (blue), Bread & Butter, East Road, Oxbow Road and West Road (green). Some may be unnamed lines we already have (331240120 lies where the map draws Bread & Butter, green on both). Lower East Mushroom (blue) is on the list only. The map's 'Mushroom' is the shared lower part of East and West Mushroom, not a run of its own. Learning Zone (green) is the Magic Carpet slope.",
+ "lifts_source": "Pajarito's own live trail list (www.pajarito.ski/weather-conditions-webcams/lifts-and-trails/, read 2026-12-22)"
 }

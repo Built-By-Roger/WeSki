@@ -1,6 +1,6 @@
 {
- "source": "Wisp Resort trail map, skimap.org map 43999, read by hand",
- "fetched": "2026-11-24",
+ "source": "the resort's mountain report, wispresort.com/mountain-report-cams/ (its trail table, each run with a green, blue or black icon), read 2026-12-22; the earlier list (from the resort's trail map, read from a skimap.org copy) agrees on every rating",
+ "fetched": "2026-12-22",
  "runs": {
   "Ace's Run": 1,
   "Backbone Pass": 0,
@@ -9,6 +9,7 @@
   "Big Dipper": 0,
   "Bobcat Bowl": 2,
   "Boulder Run": 1,
+  "Central Park": 2,
   "Deer Run": 1,
   "Devil's Drop": 2,
   "Down Under": 1,
@@ -23,19 +24,26 @@
   "Main Street": 2,
   "Muskrat": 1,
   "Odin's Chute": 2,
-  "Over the Edge": 2,
+  "Over The Edge": 2,
   "Possum": 0,
-  "Randal's Run": 1,
+  "Randall's Run": 1,
   "Ridge Run": 0,
-  "Road Runner": 1,
+  "Roadrunner": 1,
   "Slider": 1,
   "Squirrel Cage": 2,
-  "Sunset Blvd.": 0,
+  "Sunset Boulevard": 0,
   "The Face": 2,
   "Whip Saw": 1,
   "Wisp Trail": 1
  },
+ "runs_note": "36 runs on the report; every one the earlier list shared has the same rating. The report has no double-black icon. Names now follow the report (Over The Edge, Randall's Run, Roadrunner, Sunset Boulevard).",
  "blue_black": [],
+ "map_names": {
+  "Randal's Run": "Randall's Run",
+  "Road Runner": "Roadrunner",
+  "Sunset Blvd.": "Sunset Boulevard",
+  "Over the Edge": "Over The Edge"
+ },
  "not_runs": {
   "Central Park Terrain Park": "terrain park (freestyle terrain, no trail rating)"
  },
@@ -47,5 +55,10 @@
   "Chair 5",
   "Chair 6",
   "Chair 7"
- ]
+ ],
+ "changes": [],
+ "left_untraced": [
+  "Central Park"
+ ],
+ "left_untraced_note": "The report lists Central Park as a black run beside its 'Central Park Terrain' park; OpenStreetMap draws only the park, so the run is left to trace at the rebuild."
 }

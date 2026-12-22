@@ -61,6 +61,7 @@
   "Lait": 1,
   "Le p'tit coin": 1,
   "Les 3 Louveteaux": 1,
+  "Les Deux Croix": 1,
   "Les Jardins": 0,
   "Les Trios": 3,
   "Liaison Bellard": 1,
@@ -166,7 +167,7 @@
    "method": "list"
   }
  ],
- "notes_2026_27": "Checked 2026-12-20. Names on our map from OpenStreetMap that the bulletins list: Ormet is 'L'ormet rouge' (red) and Ormet 2 'Ormet inférieur B' (blue) at Saint-Colomban; the bulletins split Boulevards, Chardon, Combe, Frite, Grande Vadrouille and Panoramique into 'bas' and 'haut' with the colours stored here, except Chardon bas (red), which stays black with the rest of Chardon as the part is not placed. Kept harder than the bulletin: Combe du Coin (red in OpenStreetMap, blue in the bulletin), Techette's red piece (bulletin blue), Baby Baiko (blue, bulletin 'Baïko' green), the blue piece of Vachers. Listed but not on our map as named runs: Choucas, Mollard, Les Deux Croix, Liaison Coin, Piste Verte, the beginner areas and race stadiums, Boardercross La Toussuire.",
+ "notes_2026_27": "Checked 2026-12-20. Names on our map from OpenStreetMap that the bulletins list: Ormet is 'L'ormet rouge' (red) and Ormet 2 'Ormet inférieur B' (blue) at Saint-Colomban; the bulletins split Boulevards, Chardon, Combe, Frite, Grande Vadrouille and Panoramique into 'bas' and 'haut' with the colours stored here, except Chardon bas (red), which stays black with the rest of Chardon as the part is not placed. Kept harder than the bulletin: Combe du Coin (red in OpenStreetMap, blue in the bulletin), Techette's red piece (bulletin blue), Baby Baiko (blue, bulletin 'Baïko' green), the blue piece of Vachers. Listed but not on our map as named runs: Choucas, Mollard, Liaison Coin, Piste Verte, the beginner areas and race stadiums, Boardercross La Toussuire. 2026-12-21: Les Deux Croix (blue) is now on the map: the 2026-27 map labels the blue beside the 2 Croix lifts '2 croix', which OpenStreetMap names Pierre du Turc (config way_names). Choucas and Mollard are the green beginner slopes inside the shaded beginner zone at Saint-Sorlin, where the map prints only the lift names; Liaison Coin and Piste Verte (Saint-Colomban bulletin, blue) are not on the 2026-27 map; they stay off.",
  "hide": {
   "Hors Piste de La Turraz": {
    "reason": "off-piste route that OpenStreetMap draws between Le Corbier and Saint-Jean-d'Arves; the resort marks no off-piste routes there",

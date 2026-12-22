@@ -2,18 +2,21 @@
  "id": "la-molina",
  "name": "La Molina",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": null,
-  "url": null,
+  "source": "La Molina printed trail map 2026-27 (PDF created 2026-11-02) and the live bulletin, api.pirineu365.cat station 15",
+  "url": "https://pirineu365.cat/wp-content/uploads/2026/12/planol_hivern_molina_digital_2027.pdf",
   "skimap_area": "1974",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-22"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "La Molina's own sources (FGC, the resort operator; lamolina.cat now redirects to pirineu365.cat), read 2026-12-22: (1) the live piste and lift bulletin on pirineu365.cat/ca/lamolina/en-directe/infoneu/ (the resort's own report, served by api.pirineu365.cat/api/v1/web/stations/15/report?format=json, ",
+  "fetched": "2026-12-22"
+ },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
@@ -23,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "67 listed runs, all 67 ratings match; 5 Alp 2500 runs added from OpenStreetMap, 8 short runs drawn approximately, 4 not drawn (Isards, La Connexió, El Llac, Slàlom Tecnològic); 16 of 16 lifts; no aerial source for Spain"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

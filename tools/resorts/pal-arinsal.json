@@ -67,5 +67,31 @@
   "els Orriols"
  ],
  "isolated_lifts": [],
- "isolated_notes": {}
+ "isolated_notes": {},
+ "skip_pois": [
+  "Casa A1",
+  "Casa A2",
+  "Casa A3",
+  "Casa A4",
+  "old Credit Andorra Building",
+  "Caseta magatzem",
+  "Camí de Percanela (cartell a la paret)",
+  "Camí de Percanela",
+  "Itinerari dels oficis",
+  "Anella verda de la Massana",
+  "Bordes de Percanela",
+  "La metalúrgia",
+  "Heliport Nacional d’Andorra"
+ ],
+ "poi_names": {
+  "Vallnord: Sector Pal": "Pal sector",
+  "Vallnord: Sector Arinsal": "Arinsal sector"
+ },
+ "pois_note": "Dropped: building blocks (Casa A1 to A4), an old bank building, a storage hut, a wall sign, walking and heritage routes, old barns, a heritage site and the national heliport, none of them a skier's place. The two base areas keep the resort's sector names without the old Vallnord brand (2026-12-22).",
+ "way_names": {
+  "42014211": "Josep Serra"
+ },
+ "way_names_notes": {
+  "42014211": "OpenStreetMap calls this 6-seat chair Arinsal; the resort's status page and interactive map call their only other 6-seat Arinsal chair Josep Serra (Les Fonts and Port Negre, the other two 6-seaters, are mapped under their own names) (2026-12-22)"
+ }
 }

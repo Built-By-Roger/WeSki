@@ -2,21 +2,21 @@
  "id": "nakiska",
  "name": "Nakiska",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": 2025,
-  "source": "Nakiska 2025 trail map, skimap.org/skimaps/view/45426; printed numbered trail list read by eye from enlarged crops",
+  "source": "the resort's own 2026-27 trail map on skinakiska.com (https://skinakiska.com/wp-content/uploads/2026/11/Nakiska-Trail-Map-2026-1.png, linked from its snow report pages): the numbered trail list printed on it, each number in its rating badge (green circle, blue square, black diamond, double black dia",
   "url": null,
   "skimap_area": "9",
   "skimap_map": "45426",
-  "read_on": "2026-11-24"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Nakiska 2025 trail map, skimap.org/skimaps/view/45426; printed numbered trail list read by eye from enlarged crops",
-  "fetched": "2026-11-24"
+  "source": "the resort's own 2026-27 trail map on skinakiska.com (https://skinakiska.com/wp-content/uploads/2026/11/Nakiska-Trail-Map-2026-1.png, linked from its snow report pages): the numbered trail list printed on it, each number in its rating badge (green circle, blue square, black diamond, double black dia",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-11-24"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (30 m 100%, 1 m lidar 0%)"

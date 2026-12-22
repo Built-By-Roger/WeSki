@@ -1,6 +1,6 @@
 {
- "source": "Alpine Valley (WI) trail map 2022 (skimap 22909)",
- "fetched": "2026-12-14",
+ "source": "Alpine Valley Resort snow report (www.alpinevalleyresort.com/snow-report/): every trail with a beginner, intermediate or expert icon; agrees with the resort's trail map (wp-content/uploads/2024/02/AV_TrailMap.jpg, still the one on its trail-map page; first read from skimap 22909)",
+ "fetched": "2026-12-22",
  "runs": {
   "Alpine": 1,
   "Baby Steps": 0,
@@ -22,7 +22,12 @@
   "Soft Landing": 0,
   "Timber Gulch": 1,
   "Timber Trail": 1,
-  "Valley View": 0
+  "Valley View": 0,
+  "Lower Tracks": 0,
+  "Upper Tracks": 0
  },
- "blue_black": []
+ "blue_black": [],
+ "notes": [
+  "2026-12-22: all 22 trails on the snow report agree with the earlier map reading (0 different); Easy Does It is the map's EZ Does It. Lower Tracks and Upper Tracks (beginner) added. Snowdrift (blue) is on the map but not the report."
+ ]
 }

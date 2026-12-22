@@ -1,10 +1,10 @@
 {
- "source": "resort trail map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "resort trail map on fallscreek.com.au (line and label colour: green circle beginners, blue square intermediate, black diamond advanced; no double black on the map)",
+ "fetched": "2026-12-22",
  "runs": {
   "Apres Vous": 2,
   "Bee Sting": 2,
-  "Big Dipper": 2,
+  "Big Dipper": 1,
   "Black & Blue": 2,
   "Boomerang": 1,
   "Britt Cox's Cut Through": 1,
@@ -20,6 +20,7 @@
   "Fast Hoot": 1,
   "Father Fosters": 1,
   "Final Muster": 1,
+  "Funnel": 1,
   "Grand Couer": 2,
   "Gully Glades": 2,
   "Hi Five": 0,
@@ -33,12 +34,15 @@
   "Milky Way": 1,
   "Nastar Race Course": 1,
   "Oest Wand": 2,
+  "Ory's": 1,
+  "Powderkeg": 1,
   "Quartz Ridge": 1,
   "Race Course": 1,
   "Rapunzel's": 1,
   "Rock Garden": 2,
   "Rollercoaster": 2,
   "Rudi's": 0,
+  "Ruined Castle": 1,
   "Scotty's": 1,
   "Shadow Ridge": 1,
   "Short & Curly": 1,
@@ -47,6 +51,7 @@
   "South Face": 1,
   "South Gully": 2,
   "St Elmos Slide": 2,
+  "Sundown": 1,
   "The Hollow": 2,
   "The Knolls": 2,
   "The Slot": 2,
@@ -61,5 +66,58 @@
   "Yeti": 2,
   "Zipper": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "changes": [
+  {
+   "run": "Big Dipper",
+   "from": 2,
+   "to": 1,
+   "source": "https://www.fallscreek.com.au/winter-maps/ski-snowboard-trail-map/ (16695_FC_FA_OnMountain_TrailMaps_LEGEND_A3_DIGITAL_LR_Mar22.jpg) and https://www.fallscreek.com.au/winter-maps/ (Falls-Creek-Skiing-Snowboarding-Trail-Map-scaled.jpg, 2021): blue line and blue label between South Face (blue) and St Elmos Slide (black) on the Ruined Castle side, the same on both maps",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "ratings draft helper",
+   "second_read": {
+    "to": 1,
+    "by": "hand check session, from its own crop of the 2021 map (also checked that the map line named Big Dipper is the second line west of the Ruined Castle chair, as on the resort map)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Ory's",
+   "from": 0,
+   "to": 1,
+   "source": "2021 map: blue line and blue label from Village Bowl down past the village; the 2022 map draws the same blue line without a label",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "ratings draft helper",
+   "second_read": {
+    "to": 1,
+    "by": "hand check session, from its own crop of the 2021 map",
+    "date": "2026-12-22"
+   }
+  }
+ ],
+ "lifts": [
+  "Ruined Castle",
+  "Scott",
+  "Eagle Express",
+  "Monkey Bar",
+  "Gully",
+  "Summit",
+  "International",
+  "The Tube",
+  "Towers",
+  "Halley's Comet",
+  "Drover's Dream",
+  "Mouse Trap",
+  "Boardwalk",
+  "Lakeside",
+  "Pete's Train",
+  "Snowsports School"
+ ],
+ "lifts_source": "the resort's snow-report feed (fallscreek.com.au/wp-content/uploads/FCSnowReport_2021.json, loaded by its /snowreport/ page; season ended 2026-09-03) lists 15 lifts, read 2026-12-22; The Tube is drawn on the resort's trail map as a carpet but missing from the feed, so it is added here. Names written as the map spells them (Drovers Dream = Drover's Dream)",
+ "lifts_explained": {
+  "Pete's Train": "a ski school carpet (school use only in the feed), not drawn on the trail map or in OpenStreetMap",
+  "Snowsports School": "the ski school's carpet, not drawn on the trail map or in OpenStreetMap"
+ }
 }

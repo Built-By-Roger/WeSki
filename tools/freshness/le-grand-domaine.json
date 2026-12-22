@@ -2,18 +2,21 @@
  "id": "le-grand-domaine",
  "name": "Le Grand Domaine",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": null,
+  "source": "Saint-François-Longchamp: the resort's Lumiplan piste bulletin (https://bulletinv3.lumiplan.pro/bulletin.php?station=saint-francois-longchamp&lang=fr, every piste with its colour, read 2026-12-20); Valmorel, which has no typed list (its status page loads its pistes over a live connection): the resor",
   "url": null,
   "skimap_area": "793",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-20"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "Saint-François-Longchamp: the resort's Lumiplan piste bulletin (https://bulletinv3.lumiplan.pro/bulletin.php?station=saint-francois-longchamp&lang=fr, every piste with its colour, read 2026-12-20); Valmorel, which has no typed list (its status page loads its pistes over a live connection): the resor",
+  "fetched": "2026-12-20"
+ },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-21"
  },
  "terrain": {
   "source": "IGN RGE ALTI 1 m (other 100%)"
@@ -23,8 +26,8 @@
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-20",
+  "note": "docs/MOUNTAIN_CHECKLIST.md row"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

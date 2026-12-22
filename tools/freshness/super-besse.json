@@ -2,29 +2,32 @@
  "id": "super-besse",
  "name": "Super Besse",
  "trail_map": {
-  "season": null,
-  "year": null,
-  "source": null,
-  "url": null,
+  "season": "2025-26",
+  "year": 2026,
+  "source": "Plan des pistes hiver 2025-2026 Super-Besse and the 2026 Le Mont-Dore and secteur liaison plan (superbesse.com), line colours read by hand",
+  "url": "https://superbesse.com/domaine-skiable/",
   "skimap_area": "972",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-22"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "Plan des pistes hiver 2025-2026 Super-Besse (superbesse.com, 'plan_pistes_hiver_2025_2026_superbesse-web-2', the 'Télécharger le plan' link on superbesse.com/domaine-skiable), line colours read by hand 2026-12-22; Plan des pistes 2026 Le Mont-Dore and secteur liaison (superbesse.com, 'Super-besse-st",
+  "fetched": "2026-12-22"
+ },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "IGN RGE ALTI 1 m (other 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "docs/MOUNTAIN_CHECKLIST.md row; aerial check with IGN photos: no tree cuts to align to, no lines moved"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

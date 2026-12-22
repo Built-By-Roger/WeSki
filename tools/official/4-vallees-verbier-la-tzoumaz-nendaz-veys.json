@@ -191,5 +191,54 @@
  },
  "hide": {
   "Course Ancienne Speedski": "an 'old' (ancienne) speed-skiing course added to OpenStreetMap, tagged backcountry; not a run on the resort's list (2026-12-15 hand check)"
- }
+ },
+ "way_ratings": {
+  "1375779129": 4,
+  "1519056897": 4,
+  "1519056898": 4,
+  "1578280900": 4
+ },
+ "way_ratings_note": "2026-12-22, 4 Vallées piste maps 2026-27 (skimap.org 50798 and 50674): Jean Blanc is on neither the maps nor the resort's report; its own name says itinerary, so the harder is kept.",
+ "changes": [
+  {
+   "run": "Jean Blanc (itineraire)",
+   "way": 1375779129,
+   "from": 2,
+   "to": 4,
+   "source": "4 Vallées piste maps 2026-27 (skimap.org 50798 and 50674)",
+   "date": "2026-12-22",
+   "method": "rule: no readable resort source shows this run; its own name says itinerary, so the harder is kept"
+  },
+  {
+   "run": "Jean Blanc (itineraire)",
+   "way": 1519056897,
+   "from": 2,
+   "to": 4,
+   "source": "4 Vallées piste maps 2026-27 (skimap.org 50798 and 50674)",
+   "date": "2026-12-22",
+   "method": "rule: no readable resort source shows this run; its own name says itinerary, so the harder is kept"
+  },
+  {
+   "run": "Jean Blanc (itineraire)",
+   "way": 1519056898,
+   "from": 2,
+   "to": 4,
+   "source": "4 Vallées piste maps 2026-27 (skimap.org 50798 and 50674)",
+   "date": "2026-12-22",
+   "method": "rule: no readable resort source shows this run; its own name says itinerary, so the harder is kept"
+  },
+  {
+   "run": "Jean Blanc (itineraire)",
+   "way": 1578280900,
+   "from": 2,
+   "to": 4,
+   "source": "4 Vallées piste maps 2026-27 (skimap.org 50798 and 50674)",
+   "date": "2026-12-22",
+   "method": "rule: no readable resort source shows this run; its own name says itinerary, so the harder is kept"
+  }
+ ],
+ "map_names": {
+  "Piste Les Planards": "Planards"
+ },
+ "map_names_note": "Piste Les Planards (1416936109), the 286 m to the base of the Les Esserts - Les Planards lift: the report has Planards and Planards - Esserts, both red. Which of the two this piece belongs to cannot be told; it is red either way."
 }

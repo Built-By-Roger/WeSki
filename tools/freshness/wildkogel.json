@@ -2,31 +2,31 @@
  "id": "wildkogel",
  "name": "Wildkogel",
  "trail_map": {
-  "season": null,
-  "year": null,
+  "season": "2025-26",
+  "year": 2025,
   "source": "Intermaps piste map data (winter.intermaps.com/wildkogel_arena/data?lang=de, the interactive map on the resort's website): every slope with number, name and colour (ski routes stored as ski route)",
-  "url": null,
+  "url": "https://skimap.org/maps/view/41569",
   "skimap_area": "12433",
-  "skimap_map": null,
-  "read_on": "2026-12-15"
+  "skimap_map": "41569",
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
   "source": "Intermaps piste map data (winter.intermaps.com/wildkogel_arena/data?lang=de, the interactive map on the resort's website): every slope with number, name and colour (ski routes stored as ski route)",
-  "fetched": "2026-12-15"
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "at"
  },
  "hand_check": {
-  "date": null,
+  "date": "2026-12-22",
   "note": null
  },
  "questions": [],

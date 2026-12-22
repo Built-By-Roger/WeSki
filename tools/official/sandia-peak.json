@@ -1,10 +1,11 @@
 {
- "source": "Sandia Peak Ski Area trail map (skimap.org map 44071, 2026), read by hand from enlarged crops; line colour",
- "fetched": "2026-11-23",
+ "source": "Sandia Peak Ski Area's own site, sandia.ski (the ski area; the tram company's sandiapeak.com is a separate business): its snow report trail table with a difficulty for each of 36 runs, read 2026-12-22, and its trail map image sandia.ski/wp-content/uploads/2026/10/sandiapeak_Trail_map-small.jpg (950 x 1306, uploaded 2026-10-20), read enlarged",
+ "fetched": "2026-12-22",
  "runs": {
   "Aspen": 1,
   "Aspen Bowl": 1,
   "Aspen Narrows": 1,
+  "Bambino": 0,
   "Burn": 2,
   "Cibola": 0,
   "Cibola Cut Off": 1,
@@ -34,10 +35,12 @@
   "Little Suicide": 2,
   "Lower Slalom": 1,
   "Over-Easy": 0,
+  "Panorama": 1,
   "Prohibition": 1,
   "Race Arena": 2,
   "Rob's Run": 2,
   "Sandia": 1,
+  "Sandia Ridge": 1,
   "Short Swing": 1,
   "Silver Arrow": 1,
   "Slalom": 2,
@@ -58,5 +61,11 @@
  "lifts_explained": {
   "Sandia Peak Aerial Tramway": "the public aerial tramway from Albuquerque to the summit, run by the same company; it is not on the ski trail map and its top station is not joined to the runs on our map (kept as a separate lift)",
   "Beginner Chairlift #4": "Chairlift #4 in OpenStreetMap"
- }
+ },
+ "runs_note": "Every run the report shares with the earlier list matches except two, which keep the harder rating because the resort's map disagrees with its report: Dipsey stays black (report blue, map a black line), Foster Murphy Lower stays blue (report 'Lower Foster Murphy' green, map blue to the bottom). Added from the report: Panorama (blue), Bambino (green), Sandia Ridge (blue). The report also spells Cibola Cut (Cibola Cut Off), Double Eagle 2 (Double Eagle II) and Race Area (Race Arena), and lists the Beginner Area and Moving Carpet Area, which are learning areas, not runs.",
+ "left_untraced": [
+  "Panorama",
+  "Sandia Ridge"
+ ],
+ "left_untraced_note": "on the resort's snow report (2026-12-22) with no line of that name yet; Sandia Ridge may be OpenStreetMap's 'Sandia Ridge Road': tie it at the rebuild"
 }

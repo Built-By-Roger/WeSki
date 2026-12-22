@@ -1,12 +1,13 @@
 {
- "source": "Ruka's own slope list (ruka.fi/en/slopes), levels mapped to colours by the Finnish scheme",
- "fetched": "2026-12-15",
+ "source": "Ruka's own slope list (ruka.fi/en/slopes, season 2 Oct 2026 - 2 May 2027, 41 graded slopes: very easy, easy, intermediate, challenging), levels mapped to colours by the Finnish scheme",
+ "fetched": "2026-12-22",
  "runs": {
   "Ahonlaita": 1,
   "Easy way down": 1,
   "FIS-slope": 3,
   "Freestyle mogul skiing area": 3,
   "Front Slope no. 1": 2,
+  "Front Slope no. 2": 2,
   "Gondola slope": 1,
   "Kelo": 3,
   "Kelo unmaintained": 3,
@@ -35,5 +36,17 @@
   "Vuosseli FreeRide": 3,
   "Vuosseli blue": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "changes": [
+  {
+   "run": "Front Slope no. 2",
+   "from": 3,
+   "to": 2,
+   "way": "1332885055",
+   "source": "https://www.ruka.fi/en/slopes (slope 2, Front slope no. 2, 1 - Intermediate; fetched 2026-12-22); the 2024-25 trail map (skimap 36903) prints slope 2 red",
+   "date": "2026-12-22",
+   "method": "list"
+  }
+ ],
+ "runs_note": "Checked 2026-12-22. The resort's list has three slopes called Treeride area (11c challenging, 17 easy, 25a intermediate); the name is not unique, so OpenStreetMap's red and black for the two drawn tree areas are kept. Ruka Park lines and the SuperPipe are parks, not drawn as runs. Finnish-named duplicates (Helppo reitti kylään, Reitti Kelolle, Reitti Mastolta) carry the same rating as their English names."
 }

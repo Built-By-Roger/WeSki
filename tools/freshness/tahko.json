@@ -13,7 +13,7 @@
  "feed": [],
  "ratings": {
   "source": "Tahko's own slope feed behind its interactive piste map (panoraama.com/tahko, number, name, colour), 2026-12-15",
-  "fetched": "2026-12-15"
+  "fetched": "2026-12-22"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "Hand check 2026-12-22: resort's slope table agrees; Lännen Kierros to red at the next build"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

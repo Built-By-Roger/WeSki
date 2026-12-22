@@ -1,6 +1,6 @@
 {
  "source": "Intermaps piste map data (winter.intermaps.com/bad_kleinkirchheim/data?lang=de, the interactive map on the resort's website): every slope with number, name and colour (ski routes stored as ski route)",
- "fetched": "2026-12-15",
+ "fetched": "2026-12-22",
  "scheme": "colour",
  "runs": {
   "1 Kaiserburgabfahrt": 2,
@@ -119,12 +119,43 @@
   "14T": 2,
   "1T": 1
  },
- "runs_note": "Names the resort gives to numbered pieces of different colours are matched by number only: Muldenabfahrt",
+ "runs_note": "Names the resort gives to numbered pieces of different colours are matched by number only: Muldenabfahrt. Read again 2026-12-22: the same 37 slopes with the same colours as on 2026-12-15 (no rating changed). One open question for the owner: OpenStreetMap's piece of Muldenabfahrt tagged number 2 (way 368375277, 657 m) is black, while the resort lists 2 Muldenabfahrt as red and 3 Muldenabfahrt as black; the resort's data has no lines, so which piste that piece is could not be settled and it stays black (never made easier on an unclear reading). Second open question: the resort lists 16/a Priedröfabfahrt as a red piste and 17 Priedröfabfahrt as a ski route, but OpenStreetMap draws its Priedröfabfahrt pieces tagged 16 and 16a as a ski route, so the map shows them as a ski route (harder than the resort's red); left as they are until a trail map shows which line is the piste (the newest map on skimap.org, 2022, shows lifts only)",
  "map_names": {
   "Radentheiner Steif": "21 Radentheiner Streif",
   "Talabfahrt Sonnwiesn": "13T Talabfahrt Sonnwiesen",
   "Weltcupabfahrt Franz Klammer": "8 Weltcupabfahrt",
   "Spitzeggabfahrt": "24 Spitzeckabfahrt"
  },
- "map_names_note": "OpenStreetMap spells these runs differently (map name: the resort's name); each pair checked by hand"
+ "map_names_note": "OpenStreetMap spells these runs differently (map name: the resort's name); each pair checked by hand",
+ "lifts": [
+  "Bach-Förderbänder",
+  "Bachlift",
+  "Biosphärenparkbahn Brunnach",
+  "Höhenlift",
+  "Kaiserburgbahn I",
+  "Kaiserburgbahn II",
+  "Maibrunnbahn",
+  "Millstätter See Bahn",
+  "Muldenlift",
+  "Nockalmbahn",
+  "Ottinger-Förderband",
+  "Panoramalift",
+  "Priedröflift",
+  "Schartenbahn",
+  "Skischullift I St. Oswald",
+  "Sonnenhanglift",
+  "Sonnleitenlift",
+  "Sonnwiesenbahn I",
+  "Sonnwiesenbahn II",
+  "Spitzeckbahn",
+  "Strohsackbahn",
+  "Trattniglift",
+  "Wiesernockbahn"
+ ],
+ "lifts_source": "Intermaps data (winter.intermaps.com/bad_kleinkirchheim/data?lang=de), read 2026-12-22: 23 lifts, numbers left off",
+ "lifts_explained": {
+  "Ottinger-Förderband": "OpenStreetMap: Ottinger Förderband",
+  "Bach-Förderbänder": "the magic carpets at the Bach area; OpenStreetMap: Bach Starlift and a magic carpet there (not confirmed one by one)",
+  "Skischullift I St. Oswald": "the ski-school tow at St. Oswald; taken to be OpenStreetMap's unnamed surface lift there (not confirmed)"
+ }
 }

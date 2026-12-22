@@ -1,6 +1,6 @@
 {
- "source": "Mt. Brighton trail map 2025-26 (VistaMap; skimap.org map 46038), read by hand",
- "fetched": "2026-11-24",
+ "source": "Mt. Brighton trail map 2025-26 (VistaMap; skimap.org map 46038), read by hand; read again in full 2026-12-22",
+ "fetched": "2026-12-22",
  "runs": {
   "Big Riskey": 2,
   "Blue Sky": 1,
@@ -41,5 +41,9 @@
   "Chair 4",
   "Chair 5"
  ],
- "lifts_note": "The map numbers its lifts: chairs 1 to 5 (quad and triple chairs), rope tows and carpets 6 to 13; OpenStreetMap names most of them only 'Lift' or 'Surface lift', so they cannot be matched by name. Five chairs drawn on the map; five chairlifts on our map."
+ "lifts_note": "The map numbers its lifts: chairs 1 to 5 (quad and triple chairs), rope tows and carpets 6 to 13; OpenStreetMap names most of them only 'Lift' or 'Surface lift', so they cannot be matched by name. Five chairs drawn on the map; five chairlifts on our map.",
+ "notes": [
+  "2026-12-22 hand check (map not rebuilt): every run on our map has the same symbol on the 2025-26 map; nothing changes. No newer map was found: mtbrighton.com refuses automated clients (its robots.txt answers with an error page), so it was not opened, and a web search found no 2026-27 map.",
+  "Ryan's Run, Gasoline Alley and Sawtooth Ridge are drawn as blue runs with terrain-park features. They are not on our map; look at them again at the rebuild."
+ ]
 }

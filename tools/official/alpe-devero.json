@@ -1,0 +1,22 @@
+{
+ "source": "Alpe Devero piste map 2023 (skimap.org 28633). PARTIAL: only the runs named here were checked (quick check of ski routes, 2026-12-22); the resort's other runs still carry OpenStreetMap's rating",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "partial": "PARTIAL: only the runs named here were checked (quick check of ski routes, 2026-12-22); the resort's other runs still carry OpenStreetMap's rating",
+ "runs": {},
+ "way_ratings": {
+  "867331260": 4
+ },
+ "way_ratings_note": "2026-12-22, Alpe Devero piste map 2023 (skimap.org 28633): 'Percorsi Freeride Misanco' is a class of its own on the map, orange.",
+ "changes": [
+  {
+   "run": "Pista Freeride Misanco",
+   "way": 867331260,
+   "from": 2,
+   "to": 4,
+   "source": "Alpe Devero piste map 2023 (skimap.org 28633)",
+   "date": "2026-12-22",
+   "method": "name on the map; harder"
+  }
+ ]
+}

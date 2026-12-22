@@ -71,5 +71,11 @@
  ],
  "isolated_notes": {
   "TS Esquirós": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "way_names": {
+  "334317806": "Shivau",
+  "334316786": "Ta Dossau",
+  "329171130": "Glacièr"
+ },
+ "way_names_note": "Resort names from its 2026-27 map, placed by two independent readers (2026-12-22): OpenStreetMap's Egua 3 is Shivau, Cabanes is Ta Dossau, Lenhadors is Glacièr."
 }

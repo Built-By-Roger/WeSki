@@ -63,5 +63,13 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "1006118212": "Casses"
+ },
+ "way_names_notes": "1006118212: the unnamed 190 m green piece running the length of the Casses tow at Valmeinier 1800, the resort's green Casses (bulletin; the resort's map draws a green run beside the tow).",
+ "building_places": "tagged",
+ "building_places_note": "Valloire and Valmeinier: OpenStreetMap names almost every chalet, holiday residence and farm (662 'service' places of 827 on the live map before 2026-12-22); only buildings tagged as a restaurant, hotel, shop or other place are kept.",
+ "info_places": "offices",
+ "info_places_note": "OpenStreetMap has 139 named walking guideposts, boards and maps around Valloire and Valmeinier (mostly summer hiking signs); only the tourist offices are kept as places."
 }

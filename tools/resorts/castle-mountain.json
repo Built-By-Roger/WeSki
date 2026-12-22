@@ -57,5 +57,16 @@
   "Clinch Traverse": "Cinch Traverse",
   "Ski-Daddle Trail": "Skidaddle Traverse",
   "Mid Traverse": "Mid-Traverse"
- }
+ },
+ "way_names": {
+  "151441595": "Skyline Traverse South",
+  "1465389182": "Skyline Traverse South",
+  "151454456": "Skyline Traverse North",
+  "1338097084": "Skyline Traverse North",
+  "1465230894": "Chinook Upper",
+  "151454545": "Chinook Lower",
+  "1465230892": "Skyline Traverse North",
+  "1465421913": "North Road"
+ },
+ "way_names_notes": "checked 2026-12-22 against the 25-26 maps and the resort's run list: the list splits the Skyline Traverse into North (from the Tamarack top past North Peak and down to the Tamarack base, blue; OpenStreetMap's High North Traverse is its stretch out to North Star, Northern Exposure, Wammy and the other north runs) and South (from the Tamarack top to the Chutes and Far Chutes gates, black; OpenStreetMap's Far Chutes traverse is its last stretch); OpenStreetMap's Chinook Bowl and Chinook Middle are the pieces between Chinook Upper and Chinook Lower; OpenStreetMap's 'The Meadows (Noth Run)' (way 1465421913) is the stretch of North Road between its two ways"
 }

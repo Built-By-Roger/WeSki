@@ -54,5 +54,31 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "160841901": "Valle 1",
+  "160841890": "Valle 2",
+  "1418376808": "Fjellnest 1",
+  "1418376809": "Fjellnest 2"
+ },
+ "drop_ways": {
+  "1360116323": "Gaupa (H) carpet drawn twice in OpenStreetMap, both ways marked 'position uncertain'; this older one (2025-02) is dropped and the newer one (way 1580068349, 2026-11) kept"
+ },
+ "extra_lifts": [
+  {
+   "name": "Totteskogheisen",
+   "kind": "platter",
+   "pts": [
+    [
+     8.5338,
+     60.8594
+    ],
+    [
+     8.5196,
+     60.8586
+    ]
+   ],
+   "why": "button lift R on the resort's 2026-27 map and lift list, from Fyri Resort up beside 50 Totteskogen Inn; not in OpenStreetMap, so drawn approximately"
+  }
+ ]
 }

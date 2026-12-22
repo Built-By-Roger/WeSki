@@ -1,21 +1,30 @@
 {
- "source": "Alto Sangro Skipass winter map 2025 (skimap.org 44891): numbered piste list with colour dots",
- "fetched": "2026-12-15",
+ "source": "Alto Sangro Skipass winter map 2025 (skimap.org 44891): numbered piste list with colour dots; read again by hand 2026-12-22 with the Skipass Alto Sangro map of October 2021 (skimap.org map 21675), whose list gives the older run names OpenStreetMap uses",
+ "fetched": "2026-12-22",
  "runs": {
   "7 Bis": 2,
   "Azzurra": 1,
   "Azzurrina": 1,
+  "Biancaneve": 1,
   "Camposcuola": 1,
+  "Canale": 1,
   "Capriolo": 2,
+  "Carving": 2,
   "Collegamento Aremogna - Pratello": 1,
   "Del Bosco": 3,
   "Direttissima": 3,
   "Esse": 2,
   "Fontanile": 1,
   "Gran Pista": 3,
+  "Gravare": 1,
   "La Monica": 1,
   "Lago D'avoli": 3,
+  "Le Aquile": 2,
   "Lupo": 3,
+  "Lupo Bis": 3,
+  "Mammellone": 2,
+  "Monte Greco": 1,
+  "Napoli": 1,
   "Nordica": 2,
   "Orso Dx": 3,
   "Orso Sx": 3,
@@ -23,10 +32,17 @@
   "Paridiso Sx": 2,
   "Pizzalto Pratello": 1,
   "Pratelletto": 3,
+  "Principessa Giovanna": 1,
   "Raccordo": 1,
   "Raccordo Pizzalto - Aremogna": 1,
+  "Rocce Bianche": 3,
   "Rossa": 2,
+  "Stazzo": 1,
   "Super Esse": 3,
+  "Super Esse 1": 3,
+  "Tornante Raccordo": 2,
+  "V.d.G. Costa Fredda": 2,
+  "Valico": 1,
   "Valloncello": 2,
   "Variante Crete Rosse": 1,
   "Variante Lago D'Avoli": 2,
@@ -57,5 +73,64 @@
   "C4 Paradiso 1 e 2",
   "T1 Gravare - Toppe del Tesoro",
   "T2 Pizzalto - Gravare"
- ]
+ ],
+ "changes": [
+  {
+   "run": "V.d.G. Costa Fredda",
+   "from": 1,
+   "to": 2,
+   "way": "297367866",
+   "source": "Skipass Alto Sangro map of October 2021 (skimap.org map 21675): piste 3 \"V.d.G. - Costa Fredda\" has a red dot (pista media); the Alto Sangro Skipass winter map 2025 (skimap.org map 44891, files.skimap.org/rovia7tu4ghp4tx53o52009m7jpb.jpg) lists the same piste 3, now \"Valle delle Gravare Sx\" (1380 m), also red",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 2,
+    "by": "independent reader agent given only the two lists and the legend (red dot and number = pista media in both editions, 95% sure)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Tornante Raccordo",
+   "from": 1,
+   "to": 2,
+   "way": "156615869",
+   "source": "Skipass Alto Sangro map of October 2021 (skimap.org map 21675): piste 10 \"Tornante Racc.\" has a red dot (pista media); the Alto Sangro Skipass winter map 2025 (skimap.org map 44891, files.skimap.org/rovia7tu4ghp4tx53o52009m7jpb.jpg) lists the same piste 10, now \"Variante Macchione\" (1310 m), also red",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 2,
+    "by": "independent reader agent given only the two lists and the legend (red dot and number = pista media in both editions, 95% sure)",
+    "date": "2026-12-22"
+   }
+  }
+ ],
+ "hide": {
+  "Heidi": {
+   "reason": "a lift south of the Valle delle Gravare base in OpenStreetMap; not on the resort's map or its lift list",
+   "sources": [
+    "Alto Sangro Skipass winter map 2025 (skimap.org map 44891, files.skimap.org/rovia7tu4ghp4tx53o52009m7jpb.jpg), read 2026-12-22: no lift or run south of the Valle delle Gravare base, only cross-country loops; the lift is not in its lift list (A1-A9, B1-B9, C2-C4, T1-T2)",
+    "Skipass Alto Sangro map of October 2021 (skimap.org map 21675), read 2026-12-22: the same, no such lift or runs drawn or listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Peter": {
+   "reason": "a run along the Heidi lift in OpenStreetMap; not on the resort's map (the map's 78 Peter Pan is a different, blue run along the Pizzalto - Gravare lift)",
+   "sources": [
+    "Alto Sangro Skipass winter map 2025 (skimap.org map 44891, files.skimap.org/rovia7tu4ghp4tx53o52009m7jpb.jpg), read 2026-12-22: no lift or run south of the Valle delle Gravare base, only cross-country loops; the lift is not in its lift list (A1-A9, B1-B9, C2-C4, T1-T2)",
+    "Skipass Alto Sangro map of October 2021 (skimap.org map 21675), read 2026-12-22: the same, no such lift or runs drawn or listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Furetto": {
+   "reason": "a run along the Heidi lift in OpenStreetMap; not on the resort's map or its list",
+   "sources": [
+    "Alto Sangro Skipass winter map 2025 (skimap.org map 44891, files.skimap.org/rovia7tu4ghp4tx53o52009m7jpb.jpg), read 2026-12-22: no lift or run south of the Valle delle Gravare base, only cross-country loops; the lift is not in its lift list (A1-A9, B1-B9, C2-C4, T1-T2)",
+    "Skipass Alto Sangro map of October 2021 (skimap.org map 21675), read 2026-12-22: the same, no such lift or runs drawn or listed"
+   ],
+   "kind": "not_on_map"
+  }
+ },
+ "runs_note": "The 2025 list renamed many runs; the 2021 list shows the older names OpenStreetMap still uses (V.d.G. - Costa Fredda for 3, Tornante Racc. for 10, Nera Rocce Bianche for 14, Azzurra M. Greco for 15, Rossa Le Aquile for 18, Valle Verde 1 Dx - Napoli, 2 Dx - Canale, 2 Sx - Stazzo, T.Tesoro - Mammellone, and so on), and every number keeps its colour between the two editions. Two OpenStreetMap blues are red on both lists and are made red: V.d.G. Costa Fredda (3) and Tornante Raccordo (10). Other runs checked by position on the map agree with OpenStreetMap's colour, or OpenStreetMap is harder (Cielo Azzurro, the map's red 71 Cielo Alto). Diga (red in OpenStreetMap, by Monte Pratello) may be the service route Del Lago; kept as it is. Orsetto and the Baby Orsetto lift lie north of Lago d'Avoli, where the map's restaurant box covers the picture: kept, for the owner to look at. Deviazione Tunnel is a short link at the Valle delle Gravare base. The Heidi lift and its runs Peter and Furetto are on neither map: hidden."
 }

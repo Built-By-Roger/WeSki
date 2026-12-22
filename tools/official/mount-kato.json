@@ -1,0 +1,38 @@
+{
+ "source": "Mount Kato's own interactive trail map on mountkato.com (2025-2026 season), whose key gives a sign for every run, read 2026-12-22",
+ "fetched": "2026-12-22",
+ "runs": {
+  "Little Beaver": 0,
+  "Timberwolf Trail": 0,
+  "Wolf Chute": 2,
+  "Wolf Ridge": 1,
+  "Big Brave": 2,
+  "Brave Chute": 2,
+  "Little Brave": 2,
+  "Wild Deer": 1,
+  "Eagle Ridge": 1,
+  "Sundance": 1,
+  "Big Hawk Ridge": 1,
+  "Little Forest": 1,
+  "Sleepy Creek Cutoff": 1,
+  "Birch Coulee": 1,
+  "Birch Pass": 0,
+  "Sleepy Hollow": 0,
+  "Little Crow": 1,
+  "Tommahawk Chute": 2,
+  "Big Bear": 2
+ },
+ "map_names": {
+  "Timber Wolf Trail": "Timberwolf Trail",
+  "Sleepy Creek": "Sleepy Creek Cutoff"
+ },
+ "not_runs": {
+  "Tubing Park": "the snow tubing lanes"
+ },
+ "notes": [
+  "First check (map not rebuilt yet: no local OpenStreetMap extract): the resort's 19 trails are our 19 trails and every sign agrees.",
+  "The key is text with a printed sign for each run (Easiest, More Difficult, Most Difficult), so no colour had to be judged from the drawing. The positions of our lines fit the resort's descriptions of which lift each run starts from.",
+  "The resort calls Tommahawk Chute expert-only in its text and signs it Most Difficult, a single black diamond.",
+  "Lifts: all eight chairs and the Ski Conveyor of the resort's key are on our map as Chair 1 to 8 and Little Beaver Conveyor; no lift list is stored because the names differ."
+ ]
+}

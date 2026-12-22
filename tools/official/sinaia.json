@@ -1,6 +1,6 @@
 {
- "source": "Sinaia piste map 2023-24 (skimap.org 31813): numbered legend",
- "fetched": "2026-12-15",
+ "source": "SinaiaGo's own run table (sinaiago.ro/partiile-de-schi/, read 2026-12-22): 22 runs by number and name, the number sign in the run's colour (measured); and the resort's piste map linked there, with the same runs, numbers and colours in its key",
+ "fetched": "2026-12-22",
  "runs": {
   "Carp": 3,
   "Cocora": 2,
@@ -39,5 +39,24 @@
   "Teleschi Călugărul",
   "Teleschi Gondola",
   "Teleschi Valea Soarelui"
- ]
+ ],
+ "runs_note": "Both sources agree on all 22 runs, and our map agrees with them. Key: blue easy, red medium, black difficult, orange diamond ski route (1 Pârtia Nouă). There is no green. Numbers 7 to 9 are not used.",
+ "way_ratings": {
+  "1487307800": 2,
+  "1468906890": 1
+ },
+ "way_ratings_note": "1487307800 (281 m, no name): the link from the top of the Carp gondola to the head of the Valea Dorului runs. The resort's map draws it red; ours had blue. 1468906890 (83 m, beside the beginner carpet) was green, a colour the resort does not use: blue.",
+ "changes": [
+  {
+   "run": "unnamed link from the Carp gondola top",
+   "way": "1487307800",
+   "from": 1,
+   "to": 2,
+   "source": "SinaiaGo's piste map (sinaiago.ro, read 2026-12-22): drawn red",
+   "date": "2026-12-22",
+   "method": "read by hand; made harder"
+  }
+ ],
+ "lifts_source": "the lift list on the resort's piste map; 13 to 15 on it are projects",
+ "signs_note": "Colours as in the resort's key; no red run is drawn as a blue square."
 }

@@ -1,6 +1,6 @@
 {
- "source": "Whitecap Mountains trail map (skimap.org map 23071, the resort's own map)",
- "fetched": "2026-12-14",
+ "source": "Whitecap Mountains trail map (skimap.org map 23071, the resort's own map); checked 2026-12-22: the resort still serves the same file (whitecapresort.com/images/WhitecapMountains-Big.pdf, made 2022-11-01), the newest",
+ "fetched": "2026-12-22",
  "runs": {
   "Alpine Junction": 1,
   "Arch": 0,
@@ -12,6 +12,7 @@
   "Cortina": 1,
   "Courchevel": 0,
   "Courchevel-Switchback": 0,
+  "Dagger": 3,
   "Davos": 0,
   "Edelweiss": 1,
   "Garmisch": 2,
@@ -34,9 +35,13 @@
   "Navigator-Crossover": 0,
   "Schwartzwald": 2,
   "Snowboard": 2,
+  "Southern Cross": 3,
+  "St. George": 3,
   "St. Moritz": 1,
+  "Stardust": 3,
   "Sud-Bowl": 0,
   "Sundance": 0,
+  "The Dragon": 3,
   "Tyroll": 1,
   "Val-d'Isere": 2,
   "Zermatt": 2,
@@ -50,5 +55,15 @@
   "North Pole (2)",
   "South Pole (2)",
   "Tow Rope (1)"
- ]
+ ],
+ "map_names": {
+  "Ach": "Arch",
+  "Courcevel Switchback": "Courchevel-Switchback",
+  "Grindewald": "Grindelwald",
+  "Tyrol": "Tyroll"
+ },
+ "lifts_explained": {
+  "Tow Rope (1)": "rope tow by Mountain Meadows at the base on the trail map; OpenStreetMap has no lift there (checked 2026-12-22 on the live map), so it is not drawn"
+ },
+ "runs_note": "Hand check 2026-12-22: St. George, Dagger, Star-Dust, Southern Cross and The Dragon (the South Pole glades) are drawn on the map with a double black line, as the map draws its hardest runs (single black: Balzano, Kitzbuhel and others); OpenStreetMap rates them double black too. Four OpenStreetMap spellings are matched to the list (same ratings). Ore Chute, Schatzy's Way and South Pole Slide are in OpenStreetMap but not on the 2022 map; they keep OpenStreetMap's ratings (double black, blue, green), marked a guess, and are not hidden on one source."
 }

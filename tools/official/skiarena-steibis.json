@@ -1,0 +1,49 @@
+{
+ "source": "The resort's own piste map with its list of runs by number, name and colour (huendle-imberg.de, Imberg, Pistenplan, pistenplan_imberg.jpg, January 2026)",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "runs": {
+  "Imberg - Tal": 1,
+  "Imberg - Langholz": 2,
+  "Zum Kirchhang": 2,
+  "Nordlift": 1,
+  "Gleitweg zum Hohenegg - Muldenabfahrt": 1,
+  "Hohenegg": 1,
+  "zum Nordlift": 1,
+  "Fluh": 3,
+  "Bärenloch": 2,
+  "Steinegund": 2,
+  "Fuchskar": 2,
+  "Birkenhang": 2,
+  "Hochbühl": 3,
+  "zum Imberg": 1,
+  "Skiroute 13": 4,
+  "Skiroute 14": 4,
+  "Imbiliftabfahrt": 1,
+  "Tellerliftabfahrt": 1
+ },
+ "runs_note": "zum Imberg is 10 zur Imbergbahn on the resort's list; Zum Kirchhang is 1b, zum Kirchhang - Meisburgerabfahrt.",
+ "way_ratings": {
+  "331366755": 4,
+  "905602339": 2,
+  "331366761": 2,
+  "331366760": 2,
+  "331366753": 2
+ },
+ "way_ratings_note": "Unnamed in OpenStreetMap, matched by position: 331366755 is ski route 14, 905602339 is 1a Langholz, 331366761 is 8 Birkenhang, 331366760 and 331366753 are 7 Fuchskar. All as on the live map.",
+ "left_untraced": [
+  "Imbiliftabfahrt",
+  "Skiroute 13"
+ ],
+ "left_untraced_note": "Skiroute 13 past Vordere Fluh and the short run beside the Imbilift are not in OpenStreetMap.",
+ "changes": [
+  {
+   "run": "Fluh",
+   "from": 4,
+   "to": 3,
+   "source": "piste map and its list: run 5, black (schwer); ski routes are 13 and 14",
+   "date": "2026-12-22",
+   "method": "list and map marker agree"
+  }
+ ]
+}

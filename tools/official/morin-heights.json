@@ -1,6 +1,6 @@
 {
- "source": "Morin Heights trail map 2025 (skimap 35787)",
- "fetched": "2026-12-14",
+ "source": "the resort's typed trail list (sommets.com, trail conditions, 2026-12-22) and its trail map PDF of October 2025 (sommets.com, sommet-morin-heights-carte-piste-legende.pdf); before that the same map from skimap 35787",
+ "fetched": "2026-12-22",
  "runs": {
   "329": 1,
   "Accès": 0,
@@ -33,7 +33,12 @@
   "Sous-bois Sept-Îles": 1,
   "Tour du Soleil": 0,
   "Viking": 0,
-  "Watchorn": 1
+  "Watchorn": 1,
+  "Skiwi": 0
  },
- "blue_black": []
+ "blue_black": [],
+ "kept_harder": {
+  "La Forêt de Skiwi": "Easy in the typed list, blue square on the map: kept blue."
+ },
+ "not_on_list_note": "The unnamed ways are short links; 1448368407 joins Rivière Simon near the upper snow park and has no rating of its own. The two snow parks (SNOPRK) have no level in the list and blue squares on the map; they are not drawn on ours."
 }

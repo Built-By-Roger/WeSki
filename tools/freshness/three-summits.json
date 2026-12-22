@@ -3,20 +3,20 @@
  "name": "Three Summits",
  "trail_map": {
   "season": null,
-  "year": 2025,
-  "source": "The Summit at Snoqualmie 2025 trail maps, West/Central/East (skimap.org 40854, 40855, 40856)",
+  "year": 2026,
+  "source": "The Summit at Snoqualmie 2026 trail maps, Summit West, Central and East (art signed 2026), from the resort's own trail map page (summitatsnoqualmie.com/trail-maps, read 2026-12-22); the 2025 maps (skimap.org 40854, 40855, 40856) read for comparison",
   "url": null,
   "skimap_area": "16643",
   "skimap_map": "40854",
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "The Summit at Snoqualmie 2025 trail maps, West/Central/East (skimap.org 40854, 40855, 40856)",
-  "fetched": "2026-12-14"
+  "source": "The Summit at Snoqualmie 2026 trail maps, Summit West, Central and East (art signed 2026), from the resort's own trail map page (summitatsnoqualmie.com/trail-maps, read 2026-12-22); the 2025 maps (skimap.org 40854, 40855, 40856) read for comparison",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-14"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"

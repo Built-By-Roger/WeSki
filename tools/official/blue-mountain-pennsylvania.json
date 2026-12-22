@@ -1,14 +1,19 @@
 {
- "source": "Blue Mountain (PA) paper trail map 2025 (skimap 44658)",
- "fetched": "2026-12-14",
+ "source": "Blue Mountain 2025 paper trail map (skimap.org map 44658), the same art, and Blue Mountain 2023-24 trail map (skibluemt.com/winter-sports/skiing-snowboarding/trail-map, Trail-Map-23-24, still the one the resort publishes, read 2026-12-22), read by hand (symbols beside each name; parks drawn orange with a difficulty symbol)",
+ "fetched": "2026-12-22",
  "runs": {
   "Barb's Way": 0,
   "Barney's Bumps": 2,
+  "Blue Baumer Glade": 2,
   "Burma Road": 0,
+  "Central Park": 2,
   "Challenge": 3,
+  "Comearound Park": 1,
   "Connector": 0,
   "Crossover": 2,
   "Curzi's Cabin": 2,
+  "Dream Weaver": 1,
+  "Easy Out": 0,
   "Falls": 3,
   "Free Fall": 2,
   "Frontier Alley": 0,
@@ -17,12 +22,16 @@
   "Little Gap": 0,
   "Lower Main Street": 2,
   "Lower Sidewinder": 2,
+  "Midway": 2,
+  "Nightmare": 3,
   "Paradise": 0,
+  "Pioneer Park": 1,
   "Razor's Edge": 3,
   "School Hill": 0,
   "Shuttle": 0,
   "Sidewinder": 1,
   "Skytop": 0,
+  "Sleepy Hollow Glade": 2,
   "Switchback": 1,
   "The Chute": 2,
   "Tut's Lane": 1,
@@ -30,7 +39,51 @@
   "Valley School East": 0,
   "Valley School West": 0,
   "Vista": 0,
-  "X-ing": 2
+  "X-ing": 2,
+  "Yeti": 0
  },
- "blue_black": []
+ "blue_black": [],
+ "hide": {
+  "Scoliogeddon": {
+   "reason": "a mountain-bike trail that local skiers use (OpenStreetMap's own note says so); not on the resort's trail map",
+   "sources": [
+    "Blue Mountain 2023-24 trail map (skibluemt.com/winter-sports/skiing-snowboarding/trail-map, Trail-Map-23-24, still the one the resort publishes, read 2026-12-22)",
+    "Blue Mountain 2025 paper trail map (skimap.org map 44658), the same art",
+    "the resort's Bike Park Trail Report of 29 October 2026 (skibluemt.com/mountain-biking/trail-map, PDF), which does not name it either"
+   ],
+   "kind": "not_on_list"
+  },
+  "Shot 720": {
+   "reason": "a short line OpenStreetMap notes as found by local skiers; not on the resort's trail map",
+   "sources": [
+    "Blue Mountain 2023-24 trail map (skibluemt.com/winter-sports/skiing-snowboarding/trail-map, Trail-Map-23-24, still the one the resort publishes, read 2026-12-22)",
+    "Blue Mountain 2025 paper trail map (skimap.org map 44658), the same art",
+    "the resort's Bike Park Trail Report of 29 October 2026 (skibluemt.com/mountain-biking/trail-map, PDF), which does not name it either"
+   ],
+   "kind": "not_on_list"
+  },
+  "Valley Conveyor": {
+   "reason": "a fourth carpet mapped beside the Valley conveyors; both maps draw only the three Valley Conveyor Lifts (Lower, Mid, Upper), which are shown",
+   "sources": [
+    "Blue Mountain 2023-24 trail map (skibluemt.com/winter-sports/skiing-snowboarding/trail-map, Trail-Map-23-24, still the one the resort publishes, read 2026-12-22)",
+    "Blue Mountain 2025 paper trail map (skimap.org map 44658), the same art"
+   ],
+   "kind": "not_on_list"
+  }
+ },
+ "lifts": [
+  "Comet Quad",
+  "Challenge Express",
+  "Main Street Express",
+  "Valley School Triple",
+  "Vista Chair",
+  "School Hill Lift",
+  "Valley Conveyor Lifts Lower",
+  "Valley Conveyor Lifts Mid",
+  "Valley Conveyor Lifts Upper",
+  "Frontier Conveyor Lifts Lower",
+  "Frontier Conveyor Lifts Mid",
+  "Frontier Conveyor Lifts Upper"
+ ],
+ "lifts_source": "the lift names on both trail maps; the three Tubing Conveyor Lifts serve the tubing park and are left out"
 }

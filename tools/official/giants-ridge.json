@@ -1,6 +1,6 @@
 {
- "source": "Giants Ridge trail map 2024 (skimap 37132)",
- "fetched": "2026-12-14",
+ "source": "Giants Ridge's live Mountain Report (www.giantsridge.com/mountain-report/, updated 2026-12-22), which shows a difficulty icon for every run, and the trail map on the same page (2024-Alpine-Map-FInal-scaled.jpg, uploaded 2025-03, the newest it publishes); both read 2026-12-22. Earlier: skimap.org's copy of the same 2024 map (37132)",
+ "fetched": "2026-12-22",
  "runs": {
   "2002": 2,
   "Alta": 2,
@@ -27,13 +27,33 @@
   "Sarajevo Pass": 1,
   "Snowbasin": 2,
   "Snowbird": 0,
-  "Sochi": 0,
+  "Sochi": 1,
   "Solitude": 1,
   "Sunshine": 0,
   "Upper Cat Track": 0,
   "Valdisere": 0,
   "Whistler": 1,
-  "Whiteface": 2
+  "Whiteface": 2,
+  "St. Moritz": 0,
+  "Insbruck Race": 1,
+  "Helsinki Race": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "lifts": [
+  "Chamonix",
+  "Helsinki",
+  "Calgary",
+  "Sarajevo Express",
+  "Rocky Top",
+  "St. Moritz Conveyor",
+  "Greely's Way Conveyor",
+  "Placid Rope Tow"
+ ],
+ "lifts_explained": {
+  "St. Moritz Conveyor": "on the map as Covered Conveyor, the name the trail map prints (7)",
+  "Greely's Way Conveyor": "on the map as Conveyor, the name the trail map prints (6)"
+ },
+ "notes": [
+  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): Sochi goes from green to blue at the rebuild; both the report and the map's symbol show it blue, so the earlier reading was wrong. Every other rating agrees. Added from the report: Helsinki Race (black), Innsbruck Race (blue) and St. Moritz (green). Upper Cat Track (green) is on the map only. OpenStreetMap spells Innsbruck 'Insbruck': a rename for the rebuild. Garmisch is a terrain park on the map and a green run in the report; it is not on our map. The Snow Tubing Lift is the tubing park's, not a ski lift."
+ ]
 }

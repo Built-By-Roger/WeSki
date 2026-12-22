@@ -2,31 +2,31 @@
  "id": "santa-fe-santa-fe-q38555",
  "name": "Ski Santa Fe, Santa Fe, Q38555",
  "trail_map": {
-  "season": null,
+  "season": "2025-26",
   "year": 2025,
   "source": "Ski Santa Fe trail map by James Niehues (skimap.org map 38250, 2025), read by hand from enlarged crops; symbols and line colour",
-  "url": null,
+  "url": "https://skimap.org/maps/view/38250",
   "skimap_area": "335",
   "skimap_map": "38250",
-  "read_on": "2026-11-23"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
   "source": "Ski Santa Fe trail map by James Niehues (skimap.org map 38250, 2025), read by hand from enlarged crops; symbols and line colour",
-  "fetched": "2026-11-23"
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-11-23"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "naip"
  },
  "hand_check": {
-  "date": null,
+  "date": "2026-12-22",
   "note": null
  },
  "questions": [],

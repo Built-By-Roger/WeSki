@@ -1,6 +1,6 @@
 {
- "source": "Intermaps piste map data (winter.intermaps.com/wildkogel_arena/data?lang=de, the interactive map on the resort's website): every slope with number, name and colour (ski routes stored as ski route)",
- "fetched": "2026-12-15",
+ "source": "The resort's own list of open pistes (www.wildkogel-arena.at/de/bergbahnen-wildkogel/anlagen-pisten.html): 34 pistes with number, name and difficulty, page dated 2026-12-22, read the same day. Numbers with two levels (2, 3, 7, 14a, 14b) were placed with the resort's 2025 panorama (skimap.org 41569): on 14b the winding way is blue and the short direct cuts are red, on 3 the line under the lift is red and the one beside it blue, on 7 the line by the lift is red",
+ "fetched": "2026-12-22",
  "scheme": "colour",
  "runs": {
   "1 Wildkogelbahn Berg - Mitte": 2,
@@ -53,9 +53,11 @@
   "17a": 1,
   "18": 1,
   "19": 3,
-  "32": 4
+  "32": 4,
+  "17b": 2,
+  "5a": 1
  },
- "runs_note": "Names the resort gives to numbered pieces of different colours are matched by number only: Braunkogel, Ganzeralm, Gensbichlalm, Neukirchen Talabfahrt",
+ "runs_note": "Names the resort gives to numbered pieces of different colours are matched by number only: Braunkogel, Ganzeralm, Gensbichlalm, Neukirchen Talabfahrt. Re-read 2026-12-22 by a second reader against the 2025 panorama (skimap.org 41569): every stored colour agrees (5 is marked 5a/5b on the panorama and 17a only 17, both blue as stored). The resort's own list also has 3, 6, 6b, 7, 9, 16 and 17b; it agrees with every number stored here. A few spellings of names come from an earlier read.",
  "numbers_note": "numbers whose pieces carry different colours are matched by name only: 2, 3, 7, 14a, 14b",
  "map_names": {
   "Peifferköpfl": "2 Pfeifferköpfl",
@@ -63,5 +65,16 @@
   "Wilkogelbahn Berg - Gensbichlalm": "6a Wildkogelbahn Berg - Gensbichlalm",
   "Wilkogelbahn Berg - Mitte": "1 Wildkogelbahn Berg - Mitte"
  },
- "map_names_note": "OpenStreetMap spells these runs differently (map name: the resort's name); each pair checked by hand"
+ "map_names_note": "OpenStreetMap spells these runs differently (map name: the resort's name); each pair checked by hand",
+ "changes": [
+  {
+   "run": "Pfeifferköpfl (\"Autobahn\")",
+   "from": 1,
+   "to": 3,
+   "way": "48214568",
+   "source": "Shared stretch: OpenStreetMap now draws Pfeifferköpfl (the resort's black 2 Pfeifferköpfl, on its own list of pistes and on the 2025 panorama, skimap.org 41569) on the top 355 m of the blue 5 Autobahn, so the build gives that stretch the harder rating",
+   "date": "2026-12-22",
+   "method": "list"
+  }
+ ]
 }

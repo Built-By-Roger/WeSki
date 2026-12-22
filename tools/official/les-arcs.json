@@ -91,7 +91,8 @@
   "Vallée de l'Arc 2": 1,
   "Vallée de l'Arc 3": 1,
   "Villaroger": 1,
-  "Écureuils": 3
+  "Écureuils": 3,
+  "Vallée de l'Arc 4": 1
  },
  "blue_black": [],
  "lifts": [
@@ -224,7 +225,7 @@
  "notes_trace": {
   "Ninja, Pré": "2026-12-20: both were on the stored list but are not on the resort's live list nor labelled on the 2026-27 map. Ninja is hidden (see hide); OpenStreetMap's Pré is the lower part of the blue loop the map labels Lys at Villaroger, so it carries that name (config way_names)",
   "Aiguille Rouge": "2026-12-20: the live list has it twice, black (Arc 2000) and red (Villaroger, the lower part); the harder black is kept for the whole run",
-  "Vallée de l'Arc 4": "2026-12-20: blue on the live list and the map, from the Varet top across to the Grand Col chair bottom; OpenStreetMap draws it as unnamed pieces, shown as connecting pieces",
+  "Vallée de l'Arc 4": "2026-12-21: drawn. The 2026-27 map labels the blue from the Varet top across to the Grand Col chair bottom Vallée de l'Arc 4 and the part below that chair Vallée de l'Arc 3; OpenStreetMap numbers them one lower, so its ways carry the map's names (config way_names). The short unnamed blue pieces between this run and Arandelières stay connecting pieces",
   "L'Alpage, Lac des Combes, Bosse de la Flamme, Perdrix, Parchey, Cabri, Vezaille, Piste des Animaux, Piste des Minis": "2026-12-20: on the resort's live list (Perdrix red, the beginner areas green, the rest blue) but not named in OpenStreetMap and not labelled on the 2026-27 map; not drawn",
   "Arpette, Belvédère, La Forêt, Rêches, Arandelières, Traversée": "2026-12-20: the live list numbers their parts (Arpette 1 to 3 and so on), all with the run's colour; the map keeps one name"
  }

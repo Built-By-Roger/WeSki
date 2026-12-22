@@ -1,6 +1,6 @@
 {
- "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "Les Orres 2026-27 piste map (skimap.org 49439, PDF made 2026-10-19; prints 36 pistes: 9 green, 5 blue, 17 red, 5 black), read in full 2026-12-22; earlier: the resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "fetched": "2026-12-22",
  "runs": {
   "Bergerie": 2,
   "Blanchon": 3,
@@ -37,5 +37,6 @@
   "Vallon des Fontaines": 2,
   "Écureuil": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "runs_note": "Checked 2026-12-22: all 34 listed colours agree with the 2026-27 map. The map also names Coqs (blue) and Fontaines (green); OpenStreetMap draws each in two pieces, the upper Coqs blue and the lower Fontaines green as on the map, and the middle pieces between 2137 m and 1874 m red. The map's red runs near there (Le Guet) make that reading unclear, so the two names are left off the list and OpenStreetMap's harder red is kept for the middle pieces."
 }

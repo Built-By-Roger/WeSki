@@ -1,6 +1,6 @@
 {
- "source": "resort piste map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "resort piste map (skimap.org), 2026-12-14; Branäs 2026-27 piste map (both sides, made October 2026, skimap.org map 49649), whose legend lists every numbered run with its colour, read by hand 2026-12-22",
+ "fetched": "2026-12-22",
  "runs": {
   "Björnbacken": 1,
   "Ekorrbacken": 2,
@@ -21,6 +21,7 @@
   "Nordpolen 2": 0,
   "Nordpolen 3": 0,
   "Nordsjöbacken": 1,
+  "Nötbacken": 0,
   "Ovansjöbacken (SIA Funslope)": 1,
   "Ravinen": 4,
   "Sidvinden": 1,
@@ -44,5 +45,6 @@
   "Vargbacken": 2,
   "Västersjöbacken": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "runs_note": "Every run in the map's legend matches this list. Nötbacken (18, green) is the run OpenStreetMap names after the hamlet Nötåsen (renamed in the resort config), from Nötknappen 1 down to Nötknappen 2. Four runs are drawn in two colours: Säterbacken (10) and Ekorrbacken (11) red above, blue below; Mattesgapet (16) black at the top, blue below; Långsvängen (33) blue and green. Each keeps its harder colour along its whole length until the split points are placed on the right pieces. Speedski, STIGA Snowracerland (the map's Branäs Snowracerland), Elan Skicross and Kvdbil Vrålåket Air Bag are attractions marked on the map."
 }

@@ -53,5 +53,18 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "154207524": "2",
+  "396378571": "2",
+  "395161113": "8",
+  "1123982418": "8",
+  "1123982419": "8",
+  "395161112": "8",
+  "559509263": "61",
+  "1133494697": "67",
+  "774715425": "Baby SX bis",
+  "395164446": "Bd Cit Roc"
+ },
+ "way_names_notes": "names from the resort's 2026/27 trail map (read 2026-12-22) on OpenStreetMap pieces that carry the run number only in ref or have no name: 2 (ref 2, between Kandahar Agnelli and the Cit Roc chair), 8 (ref 8, from the Bimbo alta / 8 bassa junction to the lower 32), 61 (ref 61, off run 10 between 62 and the Nuova Nube chair), 67 (off run 10 to 68 alta above the Nube d'Argento top), Baby SX bis (the east line by the Baby drag lifts), Bd Cit Roc (from the Garnel 2 top to run 1)"
 }

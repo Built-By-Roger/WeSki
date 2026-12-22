@@ -2,31 +2,31 @@
  "id": "le-sauze-1400-le-super-sauze-1700",
  "name": "Le Sauze 1400 / Le Super-Sauze 1700",
  "trail_map": {
-  "season": null,
-  "year": null,
-  "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station sauze), 2026-12-17",
-  "url": null,
+  "season": "2024-25",
+  "year": 2024,
+  "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station sauze), 2026-12-17; re-read 2026-12-22, all 35 the same",
+  "url": "https://files.skimap.org/fjh1frpxwlneyqouic9mmk6w9pff.jpg",
   "skimap_area": "667",
-  "skimap_map": null,
-  "read_on": "2026-12-17"
+  "skimap_map": "41648",
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station sauze), 2026-12-17",
-  "fetched": "2026-12-17"
+  "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station sauze), 2026-12-17; re-read 2026-12-22, all 35 the same",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "IGN RGE ALTI 1 m (other 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
+  "date": "2026-12-22",
   "note": null
  },
  "questions": [],

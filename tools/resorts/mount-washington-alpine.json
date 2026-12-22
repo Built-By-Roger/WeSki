@@ -93,5 +93,15 @@
    "trail:Dingo"
   ]
  ],
- "links_notes": "2024-25 trail map (skimap.org 30655): Gold Rush Glades (Gold Digger, Paydirt) lie west of the summit and are skied to from the top of Eagle Express; D1 Trees from the same top; the Outback glades (Copper Glades) from the top of Boomerang; the run Boomerang stops 48 m short of Crikey; the other Gold Rush glades (Slag Heap, Hot Shots, Tailings) and Fools Gold start along the same ridge as Paydirt, a little lower; West Basin stops 53 m above Dingo"
+ "links_notes": "2024-25 trail map (skimap.org 30655): Gold Rush Glades (Gold Digger, Paydirt) lie west of the summit and are skied to from the top of Eagle Express; D1 Trees from the same top; the Outback glades (Copper Glades) from the top of Boomerang; the run Boomerang stops 48 m short of Crikey; the other Gold Rush glades (Slag Heap, Hot Shots, Tailings) and Fools Gold start along the same ridge as Paydirt, a little lower; West Basin stops 53 m above Dingo",
+ "way_names": {
+  "66362475": "Upper Rick's Ride",
+  "66362479": "Lower Rick's Ride",
+  "66362535": "Upper Schum's Delight",
+  "66362541": "Lower Schum's Delight",
+  "66344936": "Upper Exhibition",
+  "66344941": "Lower Exhibition",
+  "66344960": "Lower Tyee",
+  "1448121213": "Sun Road"
+ }
 }

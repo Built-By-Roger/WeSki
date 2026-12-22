@@ -32,5 +32,12 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
+ },
+ "rename": {
+  "Bozai": "Bonzai",
+  "C'est La Via": "C'est La Vie",
+  "Ricochette": "Ricochet",
+  "Irvine's Ravine": "Irving's Ravine",
+  "Freds Folly": "Fred's Folly"
  }
 }

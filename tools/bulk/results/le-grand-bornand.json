@@ -1,15 +1,19 @@
 {
  "id": "le-grand-bornand",
  "reachable": [
-  111,
-  111
+  107,
+  107
  ],
  "auto_joins": 3,
  "rule_joins": [],
  "stuck_lift_ends": [],
  "climbing_runs": 0,
  "raised": 0,
- "official": null,
+ "official": [
+  51,
+  85,
+  0
+ ],
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
@@ -17,7 +21,7 @@
  "notes": [
   "the resort's outline relation/5994252 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)"
  ],
- "seconds": 94,
+ "seconds": 208,
  "failed": null,
- "built": "2026-12-13"
+ "built": "2026-12-22"
 }

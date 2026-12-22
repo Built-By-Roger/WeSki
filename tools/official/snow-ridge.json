@@ -1,6 +1,6 @@
 {
- "source": "Snow Ridge trail map 2022",
- "fetched": "2026-12-14",
+ "source": "Snow Ridge's own trail map on its Trail Map/Stats page (snowridge.com/trail-mapstats, Trail-Map_MapOnly_101022.jpg, October 2022, still the one the resort shows), with the numbered trail list on the same page; the symbols were confirmed by a second reader who was not shown the first reading",
+ "fetched": "2026-12-22",
  "runs": {
   "Black River": 1,
   "Bunny Bowl": 0,
@@ -26,7 +26,31 @@
   "South Slope": 1,
   "Sugar Bush Glades": 2,
   "Upper Pocket Glades": 2,
-  "Von Allmen": 2
+  "Von Allmen": 2,
+  "Amazing Grace": 3,
+  "Challenger": 3,
+  "One Way Out": 3,
+  "Lower Gulf Glade": 3,
+  "Old T-Alley": 2,
+  "Snowy Meadows": 0
  },
- "blue_black": []
+ "blue_black": [],
+ "changes": [
+  {
+   "run": "Lower Gulf Glade",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's trail map: number 25, a double black diamond, like 24, 26 and 27 beside it",
+   "date": "2026-12-22",
+   "method": "read by eye from the enlarged map"
+  }
+ ],
+ "confirm": {
+  "South Park": "a terrain park (orange 12 on the map) with no difficulty; OpenStreetMap's green kept",
+  "North Park": "a terrain park (orange 15 on the map) with no difficulty; OpenStreetMap's blue kept"
+ },
+ "left_untraced": [
+  "Snowy Meadows"
+ ],
+ "left_untraced_note": "Snowy Meadows (28, green), the foot of Easy Rider, is on the map but has no line of its own in OpenStreetMap (checked 2026-12-22)"
 }

@@ -1,6 +1,6 @@
 {
- "source": "Bogus Basin day map by James Niehues (skimap.org/skimaps/view/40248), read by hand at 200 dpi",
- "fetched": "2026-11-23",
+ "source": "Bogus Basin day map by James Niehues (skimap.org/skimaps/view/40248), read by hand at 200 dpi; checked again 2026-12-22 against the 2026-27 Niehues map (skimap.org map 49552, files.skimap.org/m4ygm56bmi3h11r8e0q35jn3db1i.pdf, made 2026-11-24)",
+ "fetched": "2026-12-22",
  "runs": {
   "Alpine": 1,
   "B-2": 1,
@@ -73,6 +73,7 @@
   "Smuggler": 1,
   "Smuggler Cut-Off": 1,
   "Snoozer": 1,
+  "Sourdough": 1,
   "Stewart's Bowl": 1,
   "Stump Bowl": 2,
   "Sunbeam": 2,
@@ -108,5 +109,6 @@
  },
  "hide": {
   "Waterfall": "a line in OpenStreetMap that the Bogus Basin day map does not show, and no lift reaches its top"
- }
+ },
+ "runs_note": "The 2026-27 map is the same picture as the day map with three additions: Sourdough (blue, beside Bowl under Deer Point Express; already in OpenStreetMap as a blue piece, now listed), Utopia (expert, double diamond, parallel to and above Wildcat on the Pine Creek side) and the Explorer conveyor at Bogus Creek Lodge, plus a dashed 'future new chairlift' line by Tiger. Utopia looks like the unnamed OpenStreetMap line 1239788716 (expert, tagged backcountry, so it stays hidden): not drawn until it is named in OpenStreetMap or matched by hand."
 }

@@ -2,21 +2,21 @@
  "id": "civetta",
  "name": "Ski Civetta",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": "Ski Civetta live piste list with difficulty, skicivetta.com/it/live/impianti-e-piste, fetched 2026-12-15",
-  "url": null,
+  "source": "Ski Civetta live piste list with difficulty, skicivetta.com/it/live/impianti-e-piste, fetched 2026-12-15; rechecked 2026-12-22 against the same live list (updated 2026-12-21, 22 lifts and 47 pistes) and the 2026-27 trail map (skimap.org 47597)",
+  "url": "https://www.skicivetta.com/it/live/impianti-e-piste",
   "skimap_area": "4407",
-  "skimap_map": null,
-  "read_on": "2026-12-15"
+  "skimap_map": "47597",
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Ski Civetta live piste list with difficulty, skicivetta.com/it/live/impianti-e-piste, fetched 2026-12-15",
-  "fetched": "2026-12-15"
+  "source": "Ski Civetta live piste list with difficulty, skicivetta.com/it/live/impianti-e-piste, fetched 2026-12-15; rechecked 2026-12-22 against the same live list (updated 2026-12-21, 22 lifts and 47 pistes) and the 2026-27 trail map (skimap.org 47597)",
+  "fetched": "2026-12-21"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "Hand check 2026-12-22: resort live list (updated 2026-12-21, 22 lifts, 47 pistes) and 2026-27 trail map; 8 unlisted runs rated from the list and map (Palma red 34, Campo Scuola blue 35, 40 blue, Pelmetto blue 48, Baby blue, 2000 black above and blue below, Rientro red, two links); Rientro's black piece now red (list and map agree); 22 of 22 lifts; 10 non-places dropped; no aerial source for Italy"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

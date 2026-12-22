@@ -1,23 +1,25 @@
 {
  "id": "adelboden-lenk",
  "reachable": [
-  200,
-  200
+  194,
+  194
  ],
  "auto_joins": 8,
  "rule_joins": [],
  "stuck_lift_ends": [],
  "climbing_runs": 0,
  "raised": 0,
- "official": null,
+ "official": [
+  56,
+  95,
+  0
+ ],
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
  },
- "notes": [
-  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Kleinskilift Norro, Surface lift"
- ],
- "seconds": 190,
+ "notes": [],
+ "seconds": 69,
  "failed": null,
- "built": "2026-12-13"
+ "built": "2026-12-22"
 }

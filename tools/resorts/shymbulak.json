@@ -4,6 +4,7 @@
  "region": "Almaty, KZ",
  "tz": "Asia/Almaty",
  "auto": true,
+ "scheme": "eu",
  "area_osm": "way/1254871130",
  "include_ways": [
   167106523,

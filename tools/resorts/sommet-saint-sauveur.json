@@ -13,16 +13,7 @@
   208140481,
   258795596,
   258795597,
-  887681739,
-  1328446295,
-  1328446296,
-  1331248264,
-  1437072785,
-  1437072786,
-  1437072787,
-  1437072788,
-  1437072789,
-  1437072790
+  887681739
  ],
  "osm_bbox": [
   -74.1594,
@@ -47,18 +38,15 @@
  "terrain_shares": {
   "1m": 100.0
  },
- "isolated_lifts": [
-  "Surface lift",
-  "Tapis roulant versant Bobsleigh + Vortex360",
-  "Tapis roulant versant Tube",
-  "Télérafting",
-  "Télésiège"
- ],
- "isolated_notes": {
-  "Surface lift": "rule: not joined to the rest of the lifts on the map",
-  "Tapis roulant versant Bobsleigh + Vortex360": "rule: not joined to the rest of the lifts on the map",
-  "Tapis roulant versant Tube": "rule: tubing or sledding lift",
-  "Télérafting": "rule: not joined to the rest of the lifts on the map",
-  "Télésiège": "rule: not joined to the rest of the lifts on the map"
+ "drop_ways": {
+  "1328446295": "tube park lift (glissades sur tube): not on the resort's ski lift list (trail conditions page, 2026-12-22) and no ski run on its 2026 trail map uses it",
+  "1328446296": "tube park lift (glissades sur tube): not on the resort's ski lift list (trail conditions page, 2026-12-22) and no ski run on its 2026 trail map uses it",
+  "1331248264": "tube park lift (glissades sur tube): not on the resort's ski lift list (trail conditions page, 2026-12-22) and no ski run on its 2026 trail map uses it",
+  "1437072785": "tube park lift (glissades sur tube): not on the resort's ski lift list (trail conditions page, 2026-12-22) and no ski run on its 2026 trail map uses it",
+  "1437072786": "tube park lift (glissades sur tube): not on the resort's ski lift list (trail conditions page, 2026-12-22) and no ski run on its 2026 trail map uses it",
+  "1437072787": "tube park lift (glissades sur tube): not on the resort's ski lift list (trail conditions page, 2026-12-22) and no ski run on its 2026 trail map uses it",
+  "1437072788": "tube park lift (glissades sur tube): not on the resort's ski lift list (trail conditions page, 2026-12-22) and no ski run on its 2026 trail map uses it",
+  "1437072789": "tube park lift (glissades sur tube): not on the resort's ski lift list (trail conditions page, 2026-12-22) and no ski run on its 2026 trail map uses it",
+  "1437072790": "tube park lift (glissades sur tube): not on the resort's ski lift list (trail conditions page, 2026-12-22) and no ski run on its 2026 trail map uses it"
  }
 }

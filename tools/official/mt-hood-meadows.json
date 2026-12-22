@@ -144,5 +144,8 @@
   "Stadium Express",
   "Vista Express"
  ],
- "notes_trace": "2026-12-20: Lucky Lady, Jigsaw, I Hear Cars, Endor, Elk Cliffs, Picnic Rock, Hinterlands and Super Bowl drawn by hand (approximate, extra_trails); Outrigger and Lower Outrigger are OpenStreetMap's Park Place and Boardwalk (way_names)"
+ "notes_trace": "2026-12-20: Lucky Lady, Jigsaw, I Hear Cars, Endor, Elk Cliffs, Picnic Rock, Hinterlands and Super Bowl drawn by hand (approximate, extra_trails); Outrigger and Lower Outrigger are OpenStreetMap's Park Place and Boardwalk (way_names)",
+ "map_names": {
+  "Heater Canyon": "Heather Canyon"
+ }
 }

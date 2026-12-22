@@ -2,32 +2,32 @@
  "id": "keystone",
  "name": "Keystone",
  "trail_map": {
-  "season": "2025-26",
+  "season": "2026-27",
   "year": null,
-  "source": "Keystone Resort 2025-26 trail map (PDF supplied by the owner, 2026-11-17), symbols read by hand",
+  "source": "Keystone Resort 2025-26 trail map (PDF supplied by the owner, 2026-11-17), symbols read by hand; checked again against the 2026-27 trail map (skimap.org map 46357) on 2026-12-21",
   "url": null,
   "skimap_area": "519",
-  "skimap_map": null,
-  "read_on": "2026-11-17"
+  "skimap_map": "46357",
+  "read_on": "2026-12-21"
  },
  "feed": [],
  "ratings": {
-  "source": "Keystone Resort 2025-26 trail map (PDF supplied by the owner, 2026-11-17), symbols read by hand",
-  "fetched": "2026-11-17"
+  "source": "Keystone Resort 2025-26 trail map (PDF supplied by the owner, 2026-11-17), symbols read by hand; checked again against the 2026-27 trail map (skimap.org map 46357) on 2026-12-21",
+  "fetched": "2026-12-21"
  },
  "osm": {
-  "built": "2026-12-15"
+  "built": "2026-12-21"
  },
  "terrain": {
   "source": "USGS 3DEP 1 m LiDAR DEM (public domain)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-21",
   "source": "naip"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-21",
+  "note": "#487 aerial pass (PR #617)"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

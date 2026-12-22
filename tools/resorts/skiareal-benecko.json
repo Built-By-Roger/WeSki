@@ -50,5 +50,9 @@
  "isolated_notes": {
   "Barka": "rule: not joined to the rest of the lifts on the map",
   "Jerie snowtubing": "rule: tubing or sledding lift"
- }
+ },
+ "way_names": {
+  "397679665": "Liška"
+ },
+ "way_names_notes": "397679665 runs down beside the Liška drag lift: the black upper part of the resort's run 2 Liška (benecko.info map, read 2026-12-22). 1480638097 below it is the part the map draws blue; it stays without a name so that it is not rated black."
 }

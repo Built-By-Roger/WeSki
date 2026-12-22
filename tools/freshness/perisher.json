@@ -2,21 +2,21 @@
  "id": "perisher",
  "name": "Perisher",
  "trail_map": {
-  "season": null,
-  "year": null,
-  "source": "resort trail map (skimap.org)",
+  "season": "2026-27",
+  "year": 2026,
+  "source": "Perisher trail status & grooming report (typed list, 2026 season, fetched 2026-12-21) and the resort's trail maps: 2026 web map (UpdatedTrailMap26.jpg, (c) 2026), 2025 A0 main map (skimap 33354) and 2025 Guthega and Double Trouble maps",
   "url": null,
   "skimap_area": "1173",
   "skimap_map": null,
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "resort trail map (skimap.org)",
-  "fetched": "2026-12-14"
+  "source": "Perisher trail status & grooming report (typed list, 2026 season, fetched 2026-12-21) and the resort's trail maps: 2026 web map (UpdatedTrailMap26.jpg, (c) 2026), 2025 A0 main map (skimap 33354) and 2025 Guthega and Double Trouble maps",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
@@ -26,7 +26,7 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
+  "date": "2026-12-22",
   "note": null
  },
  "questions": [],

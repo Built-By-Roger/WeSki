@@ -2,13 +2,13 @@
  "id": "obergurgl-hochgurgl",
  "name": "Obergurgl-Hochgurgl",
  "trail_map": {
-  "season": null,
-  "year": null,
+  "season": "2025-26",
+  "year": 2025,
   "source": "https://winter.intermaps.com/obergurgl_hochgurgl/data (fetched 2026-12-15) interactive map data: piste number, name and difficulty (easy blue, medium red, difficult black, ski routes); one name over runs of two colours takes the harder",
-  "url": null,
+  "url": "https://files.skimap.org/lcjspnt6f02bih46u4is6bme402y.pdf",
   "skimap_area": "2564",
-  "skimap_map": null,
-  "read_on": "2026-12-15"
+  "skimap_map": "36026",
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
@@ -16,17 +16,17 @@
   "fetched": "2026-12-15"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "at"
  },
  "hand_check": {
-  "date": null,
+  "date": "2026-12-22",
   "note": null
  },
  "questions": [],

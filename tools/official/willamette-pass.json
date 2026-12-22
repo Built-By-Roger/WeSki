@@ -1,17 +1,25 @@
 {
- "source": "Willamette Pass trail map (skimap.org map 34863, the resort's own map)",
- "fetched": "2026-12-14",
+ "source": "the resort's own trail report (willamettepass.ski, Weather, Conditions & Webcams, read 2026-12-22): every trail with its difficulty; and the trail map on its site, which agrees. Before that: skimap.org map 34863 (2025)",
+ "fetched": "2026-12-22",
  "runs": {
   "Amber's Way": 1,
+  "Boundary Pass": 1,
   "By George": 1,
   "Chaser": 0,
+  "Destiny": 2,
+  "Down Under": 2,
   "Duck Soup": 0,
   "Eagle's Flight": 2,
+  "Escalator": 2,
   "Good Time Charlie": 2,
   "High Lead": 2,
+  "June's Run": 2,
   "Kaleidoscope": 1,
+  "Kris Kross": 1,
+  "Northern Exposure": 2,
   "Peakaboo": 0,
-  "Perserverance": 1,
+  "Perseverance": 1,
+  "RTS": 2,
   "Rosary Run": 1,
   "Rough Cut": 1,
   "Sally's Way": 0,
@@ -21,7 +29,9 @@
   "Swoosh": 1,
   "Timburr": 2,
   "Timburr Glades": 1,
-  "West Rough Cut": 1
+  "Upper Rosary Run": 1,
+  "West Rough Cut": 1,
+  "Where's Waldo": 1
  },
  "blue_black": [],
  "lifts": [
@@ -30,5 +40,21 @@
   "Midway",
   "Sleepy Hollow",
   "Twilight"
+ ],
+ "map_names": {
+  "Perseverence": "Perseverance"
+ },
+ "map_names_note": "OpenStreetMap spells it Perseverence; the resort writes Perseverance.",
+ "not_on_list_note": "Backside trees, Bermuda triangle, Dragon's Back and SDN are on neither the resort's list nor its map: they keep OpenStreetMap's harder ratings.",
+ "changes": [
+  {
+   "run": "RTS",
+   "way": "130939398",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's own trail report (willamettepass.ski, read 2026-12-22): RTS advanced, black; also black (Most Difficult) on its trail map",
+   "date": "2026-12-22",
+   "method": "typed list, one run of that name"
+  }
  ]
 }

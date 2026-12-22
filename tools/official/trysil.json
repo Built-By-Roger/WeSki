@@ -1,6 +1,6 @@
 {
- "source": "resort's slope status list (skistar.com, weather and slopes, 2026-12-15)",
- "fetched": "2026-12-15",
+ "source": "SkiStar's slope and lift status list for Trysil (skistar.com, weather and slopes, four area pages: Turistsenteret, Høgegga, Skihytta, Høyfjellssenteret/Fageråsen; number and grade: Very easy green, Easy blue, Intermediate red, Difficult black), read 2026-12-15 and again 2026-12-22; checked against the 2026-27 trail map (skimap.org 49631)",
+ "fetched": "2026-12-22",
  "runs": {
   "1": 3,
   "10": 0,
@@ -80,12 +80,80 @@
   "82": 3,
   "9": 1,
   "Eventyr": 0,
-  "Fun Ride": 1,
+  "Fun Ride": 3,
   "Snowpark black, red and blue": 3,
   "Vihammerskogen": 1
  },
  "scheme": "colour",
  "confirm": {
   "Ekspert'n": "black on the SkiStar slope list (75); kept as a ski route as OpenStreetMap has it"
- }
+ },
+ "map_names": {
+  "Fun Ride": "81",
+  "Snowpark": "Snowpark black, red and blue"
+ },
+ "notes": {
+  "Fun Ride": "the list's 'Fun Ride, 20' is in Turistsenteret beside the Oddtrekket T-bar; it moved from Easy (2026-12-15) to Other, with no grade (2026-12-22) while the 2026-27 map paints 20 blue: the harder rating is kept. Not drawn on our map (OpenStreetMap has only a 47 m piece tagged ref 20, left unnamed)",
+  "map_names": "OpenStreetMap's 'Fun Ride' line is the Fun Ride at Høyfjellssenteret, which the list files as 81 (Easy) and the map paints blue 81 beside its Fun Ride sign; 'Snowpark' is the park line 79 (the list's 'Snowpark black, red and blue', under Other)",
+  "not drawn": "21 Eventyr, 24 and 60 are short green runs in the Turistsenteret base area, where OpenStreetMap has several unnamed green pieces that cannot be told apart from the 1920-pixel 2026-27 map; not drawn twice"
+ },
+ "changes": [
+  {
+   "run": "Fun Ride",
+   "from": 1,
+   "to": 3,
+   "source": "SkiStar slope list, Turistsenteret page, 2026-12-22: 'Fun Ride, 20' listed under Other, with no grade (it was under Easy on 2026-12-15); the 2026-27 map paints 20 blue. Black is kept as the harder choice: the list no longer grades it, and the run is not drawn (OpenStreetMap has a 47 m piece only)",
+   "date": "2026-12-22",
+   "method": "list"
+  },
+  {
+   "run": "Snowpark",
+   "from": 1,
+   "to": 3,
+   "source": "SkiStar slope list, Turistsenteret page, 2026-12-22: 'Snowpark black, red and blue, 79' listed under Other (same on 2026-12-15); the name and the 2026-27 map give it black, red and blue park lines: OpenStreetMap's park line takes the hardest",
+   "date": "2026-12-22",
+   "method": "list"
+  }
+ ],
+ "lifts": [
+  "Brynbekken",
+  "Eventyr",
+  "Eventyr 2",
+  "Familietrekket",
+  "Fjellekspressen",
+  "Fryvil",
+  "Hesten",
+  "Hyggloheisene",
+  "Hytteheis",
+  "Håvi 1",
+  "Håvi 2",
+  "Håvitrekket",
+  "Høgegga",
+  "Høgekspressen",
+  "Isiz",
+  "Kanken",
+  "Liekspressen",
+  "Myrsnipa",
+  "Oddtrekket",
+  "Oletrekket",
+  "Rullebånd Barneområdet",
+  "Rullebånd Eventyr",
+  "Rullebånd Hytteheis 2",
+  "Rullebånd Skihytta Ekspress",
+  "Rullebånd Skiskole",
+  "Rullebånd Skistar Lodge",
+  "S4 Tolver'n",
+  "Skarven",
+  "Skihytta Ekspress",
+  "Smotten",
+  "Stjerna",
+  "Stormyra",
+  "Stormyra 2",
+  "Toppekspressen",
+  "Trysilgondolen",
+  "Tunnelbåndet Eventyr",
+  "Tussi",
+  "Valleheisen"
+ ],
+ "lifts_source": "SkiStar's lift status list for Trysil, the same four area pages, 2026-12-22 (names in our map's spelling where they differ: Hygglo and Hygglo 2 are OpenStreetMap's two Hyggloheisene lines, Tolver´n is S4 Tolver'n)"
 }

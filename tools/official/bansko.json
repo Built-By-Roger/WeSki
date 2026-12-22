@@ -1,0 +1,47 @@
+{
+ "source": "Bansko ski resort's own Lifts and ski slopes page, https://www.banskoski.com/bg/page/lifts-and-ski-slopes (Bulgarian; every piste with its number and colour icon, read 2026-12-22), and the same list on https://www.banskoski.com/bg/map",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "runs": {
+  "Коларски": 1,
+  "Banderitza": 2,
+  "Плато 1": 1,
+  "Балканиада": 2,
+  "Тодорка": 2,
+  "Старата писта": 2,
+  "Юлен": 2,
+  "Алберто Томба": 3,
+  "Шилигарник 2": 1,
+  "Плато 2": 2,
+  "Стражите": 2,
+  "Църна могила": 2,
+  "Chalin Valog 1": 2
+ },
+ "lifts": [
+  "Bansko-Chalin Valog",
+  "Chalin Valog-Bunderishka Polyana",
+  "Kolarski",
+  "Mosta",
+  "Banderitza 1",
+  "Banderitza 2",
+  "Shiligarnik",
+  "Chalin valog",
+  "Plato",
+  "Todorka",
+  "Stare kotva",
+  "Detska kotva",
+  "Lift Chalin",
+  "Panica B",
+  "Baby Drag"
+ ],
+ "lifts_source": "https://www.banskoski.com/bg/page/lifts-and-ski-slopes (lift table, read 2026-12-22), written in OpenStreetMap's spellings: the gondola Банско is OpenStreetMap's two sections Bansko-Chalin Valog and Chalin Valog-Bunderishka Polyana; Коларски Kolarski, Моста Mosta, Бъндерица 1 and 2 Banderitza 1 and 2, Шилигарник Shiligarnik, Чалин Валог Chalin valog, Плато Plato, Тодорка Todorka, Стара котва Stare kotva, Детска котва Detska kotva, Влек Чалин Lift Chalin, Паница Б Panica B, children's drag Baby Drag",
+ "lifts_explained": {
+  "Църна могила": "2-seat chair serving piste 14, closed this season; OpenStreetMap has no line for it",
+  "Banderischka Polyana": "OpenStreetMap lift at Banderishka Polyana, not named on the resort's list; kept",
+  "Panica A": "drag at Panica; the resort lists only Паница Б and a children's area with three drags; kept",
+  "Panica C": "as Panica A",
+  "Panica D": "as Panica A"
+ },
+ "notes": "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract). The resort lists 21 pistes: blue 1 Коларски, 3 Плато 1, 5 Шилигарник 1, 5a, 10 Шилигарник 2, 10a; red 2 Бъндерица, 4 Балканиада, 4a, 6 Тодорка, 7 Стара писта, 8 Юлен, 11 Плато 2, 12 Стражите, 14 Църна могила, 15 Чалин Валог 2, 16 Чалин Валог 1; black 9 Томба, 9a; ski roads 17 and 18. At the next rebuild, these OpenStreetMap pieces become harder: a 451 m blue piece of Балканиада, Плато 2 (blue in OpenStreetMap), a 298 m blue piece of Стражите and the 568 m blue Chalin Valog 1 all become red. Left off the list on purpose, so OpenStreetMap's harder pieces stay: Шилигарник 1 (blue on the resort's list; four high OpenStreetMap pieces of that name are red and may belong to other pistes) and the Cyrillic Чалин валог 1 and 2 (red on the resort's list; OpenStreetMap has black pieces of 591 m and 212 m). The ski roads keep OpenStreetMap's easy rating. Not on the map: Коларски, Тодорка and Църна могила have no OpenStreetMap line of that name.",
+ "changes": []
+}

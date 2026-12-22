@@ -86,5 +86,9 @@
  "rename": {
   "Chemin des 1450m": "Chemin des Inversaires"
  },
- "rename_note": "OpenStreetMap's 'Chemin des 1450m' is the green chemin des inversaires the resort's bulletin and 2026-27 map name, from Longchamp down along the Clochettes chair to 1450 m (checked 2026-12-20)"
+ "rename_note": "OpenStreetMap's 'Chemin des 1450m' is the green chemin des inversaires the resort's bulletin and 2026-27 map name, from Longchamp down along the Clochettes chair to 1450 m (checked 2026-12-20)",
+ "way_names": {
+  "47512339": "La Longchamp"
+ },
+ "way_names_note": "2026-12-21, from the resort's 2026-27 map (dsv-plandespistes-rectoverso.pdf): the blue from the Frêne chair bottom to the Mollaret chair bottom, which OpenStreetMap names Le Mollaret, is the map's longchamp (bulletin La Longchamp, blue); the map's le mollaret is the blue beside the Mollaret chair"
 }

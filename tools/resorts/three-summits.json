@@ -54,5 +54,18 @@
  ],
  "isolated_notes": {
   "Magic carpet": "rule: not joined to the rest of the lifts on the map"
+ },
+ "rename": {
+  "East Crossover": "Central to East",
+  "Lower Crossover": "East to Central",
+  "Dino's Revenge.": "Dino's Revenge",
+  "Freefall": "Free Fall",
+  "Chickamin": "Chikamin"
+ },
+ "way_names": {
+  "399150129": "Racer's Row",
+  "1326369676": "Sarrah's",
+  "1326369678": "Lower Sarrah's",
+  "391450606": "Reggie's"
  }
 }

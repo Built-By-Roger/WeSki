@@ -1,0 +1,80 @@
+{
+ "source": "resort's own piste map, September 2024 (skiportillo.com, Mapa de pistas), read by hand, 2026-12-22",
+ "fetched": "2026-12-22",
+ "runs": {
+  "Bajada Del Tren": 0,
+  "El Puma": 0,
+  "Las Lomas": 1,
+  "Canarios": 1,
+  "Juncalillo": 1,
+  "Descenso": 1,
+  "La Olla": 1,
+  "Los Zorros": 1,
+  "David's Run": 1,
+  "Primavera": 1,
+  "Conejo": 1,
+  "Plateau": 2,
+  "Roca Jack": 3,
+  "El Caracara": 3,
+  "Cóndor": 3,
+  "Garganta": 3,
+  "Lake Run": 3,
+  "Las Vizcachas": 3
+ },
+ "runs_note": "Levels, not colours: the map draws green, blue, red and black and prints no words beside them. Its blue is read as intermediate, the harder reading, so green is stored as 0, blue 1, red 2 (shown as a black diamond) and black 3 (double black). Super C is not on the map and stays as it is.",
+ "blue_black": [],
+ "way_ratings": {
+  "26597825": 1,
+  "26597807": 1,
+  "26597855": 2,
+  "26597845": 1,
+  "1577716054": 1,
+  "1577716055": 1,
+  "1577716056": 1,
+  "1577716060": 1,
+  "26598316": 1,
+  "294766129": 3,
+  "294766133": 3,
+  "294766136": 3,
+  "294766137": 3,
+  "294766132": 3,
+  "294766135": 3,
+  "28277532": 3,
+  "294766131": 3,
+  "294766130": 0,
+  "26598560": 1,
+  "1577716037": 1,
+  "1577716038": 1,
+  "1577716042": 2
+ },
+ "way_ratings_note": "Unnamed on OpenStreetMap, matched by position on the resort's map, read twice. Blue: 26597825 (Juncalillo), 26597807 (Los Zorros), 26597845 (Conejo), 26598560 (the link from Las Lomas to El Puma), the short ways joining them at the tops of La Laguna, Juncalillo and Conejo (1577716054, 1577716055, 1577716056, 1577716060), and 26598316 (Canarios). Red: 26597855 (David's Run from the top of La Laguna: a short red piece at the top, then blue; the harder part counts). Black: both sides of Roca Jack (294766129, 294766133), El Caracara (294766136, 294766137), Las Vizcachas (294766132, 294766135) and Cóndor (28277532, 294766131). Green: 294766130 (El Puma). Not settled by the map and shown as guesses (\"unconfirmed\"): 1577716043 and 1577716049, left green, and, at the harder of two colours, 1577716042, 1577716037, 1577716038.",
+ "second_read": "A second reader, given only the resort's map and a plain plan without colours (2026-12-22), agrees on every run that has a line of its own on the map, except two that are now harder: 26597855 and 26598560. Not drawn as lines of their own: Super C, 1577716049, 1577716055, 1577716056, 1577716043. Not settled: 1577716037 and 1577716038 at the base (blue or green), and 1577716042 between Plateau (red) and Las Lomas (blue).",
+ "changes": [
+  {
+   "run": "David's Run, from the top of La Laguna",
+   "way": "26597855",
+   "from": 1,
+   "to": 2,
+   "source": "resort's own piste map, September 2024 (skiportillo.com, Mapa de pistas): a short red piece at the top, then blue",
+   "date": "2026-12-22",
+   "method": "eye, second reader"
+  },
+  {
+   "run": "link from Las Lomas to El Puma",
+   "way": "26598560",
+   "from": 0,
+   "to": 1,
+   "source": "resort's own piste map, September 2024 (skiportillo.com, Mapa de pistas): drawn blue",
+   "date": "2026-12-22",
+   "method": "eye, second reader"
+  }
+ ],
+ "unconfirmed": {
+  "1577716042": "between Plateau (red) and Las Lomas (blue), with no line of its own on the resort's map: kept at the harder red",
+  "1577716037": "at the base by El Corralito: a side of the blue Las Lomas triangle or a green line beside the carpet: kept at the harder blue",
+  "1577716038": "at the base by El Corralito: a side of the blue Las Lomas triangle or a green line beside the carpet: kept at the harder blue",
+  "1495487246": "Super C is not on the resort's map: keeps OpenStreetMap's double black",
+  "1577716049": "no line of its own beside Bajada del Tren on the resort's map: keeps OpenStreetMap's green",
+  "1577716043": "no line of its own between Las Lomas (blue) and Bajada del Tren (green) at the base: keeps OpenStreetMap's green"
+ }
+}

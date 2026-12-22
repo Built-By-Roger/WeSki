@@ -1,21 +1,25 @@
 {
  "id": "branas",
  "reachable": [
-  81,
-  81
+  80,
+  80
  ],
  "auto_joins": 9,
  "rule_joins": [],
  "stuck_lift_ends": [],
  "climbing_runs": 1,
  "raised": 0,
- "official": null,
+ "official": [
+  42,
+  56,
+  0
+ ],
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
  },
  "notes": [],
- "seconds": 60,
+ "seconds": 36,
  "failed": null,
- "built": "2026-12-13"
+ "built": "2026-12-22"
 }

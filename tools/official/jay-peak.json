@@ -103,5 +103,9 @@
   "Taxi Quad",
   "Village Double Chair"
  ],
- "lifts_source": "Jay Peak 2025-26 printable trail map (skimap.org map 45607, the resort's PDF): lift names in the map's text and its stats box ('Lifts: 9'); the two moving carpets are not named on the map"
+ "lifts_source": "Jay Peak 2025-26 printable trail map (skimap.org map 45607, the resort's PDF): lift names in the map's text and its stats box ('Lifts: 9'); the two moving carpets are not named on the map",
+ "way_ratings": {
+  "1486314344": 2
+ },
+ "way_ratings_note": "Middle Can Am: the resort's map names only Upper Can Am (black diamond) and Lower Can Am (green circle). The middle part's rating cannot be read, so it takes the harder."
 }

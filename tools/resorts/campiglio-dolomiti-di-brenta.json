@@ -74,11 +74,27 @@
  "isolated_lifts": [],
  "isolated_notes": {},
  "two_way_lifts": [
-  "Pinzolo Campiglio express I",
-  "Pinzolo Campiglio express II",
-  "Pinzolo Campiglio express III"
+  "Plaza-Puza dai Fò - Pinzolo Campiglio express I",
+  "Colarin-Plaza - Pinzolo Campiglio express II",
+  "Colarin-Patascoss - Pinzolo Campiglio express III"
  ],
  "drop_ways": {
   "38939495": "8.1 km mountain road (highway=unclassified) from Pinzolo up to Prà Rodont, beside the Pinzolo - Prà Rodont gondola: not a walk a skier would take, and directions could send people on an hour-long walk"
+ },
+ "way_names": {
+  "168515230": "Fevri",
+  "1595276917": "Carlo Magno",
+  "1390568909": "Tulot A",
+  "243640142": "Tulot A",
+  "1353356436": "Tulot B",
+  "1595283686": "Tulot B"
+ },
+ "way_names_notes": {
+  "168515230": "OpenStreetMap's Spinale II (ref 38) is the resort's Fevri chair (trail map lift 38, live lift list), 2026-12-22",
+  "1595276917": "unnamed 306 m drag lift at Campo Carlo Magno: the resort's Carlo Magno (trail map lift 42, 304 m), 2026-12-22",
+  "1390568909": "Tulot from Malga Cioca: the resort lists Tulot A (100A) down to Variante Tulot's join, Tulot B (100B) below it, 2026-12-22",
+  "243640142": "see 1390568909",
+  "1353356436": "Tulot below Variante Tulot's join: Tulot B (100B on the 2026-27 trail map)",
+  "1595283686": "OpenStreetMap's '100b', 48 m at the Tulot base: Tulot B"
  }
 }

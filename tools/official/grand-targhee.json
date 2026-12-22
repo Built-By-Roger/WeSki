@@ -1,6 +1,7 @@
 {
- "source": "Grand Targhee 2026-27 alpine trail map (skimap.org map 45570), read by hand from enlarged tiles",
- "fetched": "2026-11-23",
+ "source": "Grand Targhee Resort's own Lifts & Trails Report, https://www.grandtarghee.com/mountain/reports-hours/lifts-trails-report (each run with a Beginner / Intermediate / Advanced / Expert level, server-rendered by the resort's site, no third-party feed), checked against the resort's 2026-27 alpine trail map PDF from https://www.grandtarghee.com/mountain/mountain-info/trail-maps",
+ "fetched": "2026-12-22",
+ "runs_note": "Levels: Beginner 0, Intermediate 1, Advanced 2, Expert 3. Runs the report splits into Upper / Middle / Lower parts (Jack Straw, Rendezvous, Rolling Thunder, Beaver Dick's, Pierre's Hole, Silver Jae, Dreamweaver, Snowdancer) have one level for every part and are listed as whole runs. Screaming Cheetah is Intermediate on the report but a black diamond on the resort's trail map: kept black (the harder of the two). Thunder Trees is not on the report; the resort's trail map shows it as a black diamond. North Pole is a terrain park (report: North Pole Terrain Park, no level; no symbol on the map): kept green as before. Sweetwater Terrain Park, Uphill Access and the Nordic trails are left out. Earlier source: the 2026-27 trail map from skimap.org (map 45570), read by hand.",
  "runs": {
   "Alley Oop Alley": 0,
   "Arrowhead": 2,
@@ -9,6 +10,7 @@
   "Big Thunder": 1,
   "Bird Woman": 1,
   "Blackfoot Traverse": 1,
+  "Blackfoot Traverse Trees": 2,
   "Bobcat": 3,
   "Bobsled": 0,
   "Chief Joseph Bowl": 1,
@@ -32,7 +34,7 @@
   "Huckleberry": 0,
   "Instructor Chute": 2,
   "Jack Straw": 1,
-  "K-1": 2,
+  "K1": 2,
   "Ladies Waist": 2,
   "Lightning Trees": 2,
   "Little Beaver Traverse": 0,
@@ -41,10 +43,11 @@
   "Lost Warrior": 2,
   "Lower Exhibition": 0,
   "Mark's Meadow": 0,
+  "Mary's Nipple": 2,
   "Medicine Bowl": 1,
   "Middle Earth": 2,
   "Midway Traverse": 1,
-  "Millcreek Traverse": 1,
+  "Mill Creek Traverse": 1,
   "Nasty Gash": 2,
   "North Boundary Traverse": 1,
   "North Pole": 0,
@@ -72,10 +75,11 @@
   "Shadow Woman": 1,
   "Shaman": 1,
   "Silver Jae": 2,
-  "Sitting Bull": 1,
+  "Sitting Bull Ridge": 1,
   "Six Shooter": 1,
   "Slim's Shot": 1,
   "Snowdancer": 1,
+  "South Beach": 0,
   "Steamvent": 1,
   "Sweetwater": 1,
   "Tanglefoot": 2,
@@ -97,6 +101,9 @@
   "Wolverine": 1
  },
  "blue_black": [],
+ "map_names": {
+  "Sitting Bull": "Sitting Bull Ridge"
+ },
  "lifts": [
   "Blackfoot Lift",
   "Colter Lift",
@@ -105,5 +112,14 @@
   "Sacajawea Lift",
   "Shoshone Lift"
  ],
- "lifts_source": "Grand Targhee 2026-27 alpine trail map (skimap.org map 45570): lift names printed on the map"
+ "lifts_source": "Grand Targhee Lifts & Trails Report (Blackfoot, Colter, Dreamcatcher, Sacajawea, Shoshone, Huckleberry) and the resort's 2026-27 trail map PDF",
+ "left_untraced": [
+  "Blackfoot Traverse Trees",
+  "Mary's Nipple",
+  "South Beach"
+ ],
+ "left_untraced_note": "On the resort's report but not on the map: Blackfoot Traverse Trees (advanced, tree skiing off the Blackfoot traverse), Mary's Nipple (advanced, a hike-to area above the lifts) and South Beach (beginner). The report gives no line, so they are not drawn yet (owner item: place them from the trail map)",
+ "confirm": {
+  "Screaming Cheetah": "Intermediate on the resort's Lifts & Trails Report, but a black diamond on the resort's 2026-27 trail map; kept black, the harder of the two (owner item: ask the resort which is right)"
+ }
 }

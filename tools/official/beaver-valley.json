@@ -1,6 +1,6 @@
 {
- "source": "Beaver Valley trail map 2026 (skimap 45563), legend",
- "fetched": "2026-12-14",
+ "source": "Beaver Valley trail map 2026 (skimap 44902 and 45563), legend and lift board",
+ "fetched": "2026-12-22",
  "runs": {
   "Avalanche": 3,
   "Bear Trap": 1,
@@ -28,7 +28,10 @@
   "The Pipe": 1,
   "Thruway": 1,
   "Ups & Downs": 1,
-  "Veronica's Run": 1
+  "Veronica's Run": 1,
+  "Glades": 2,
+  "True North": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "runs_note": "Every run read again on the 2026 map, 2026-12-22. Glades: black diamonds on each of the three glades. True North X-Course is freestyle terrain (orange symbol) with no level of its own; the lift board gives the North Quad blue and freestyle terrain only, so it is stored as blue and not as the green OpenStreetMap has. Paradise and Long John are blue runs on the map; the source data has them only as terrain parks. Hutchinson Highway (blue) has no line in the source data."
 }

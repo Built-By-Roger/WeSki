@@ -1,0 +1,183 @@
+{
+ "source": "Glencoe Mountain's own piste map (glencoemountain.co.uk, A4-PisteMapdownload.pdf, October 2026): named key with a colour per run, read by eye 2026-12-22, second reading agrees",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "runs": {
+  "Plateau Run": 0,
+  "The Low Road": 0,
+  "Access Return": 0,
+  "Mugs Alley": 0,
+  "Bunny Run": 1,
+  "The High Road": 1,
+  "Thrombosis": 2,
+  "Canyon": 3,
+  "The Wall": 2,
+  "Wall Crossover": 2,
+  "Etive Glades": 1,
+  "Happy Valley": 1,
+  "Main Basin": 1,
+  "Rannoch Glades": 2,
+  "Spring Run": 2,
+  "Fly Paper": 3,
+  "Old Mugs Alley": 0,
+  "Coire Pollach Run": 0,
+  "Rankins Returns": 0
+ },
+ "map_names": {
+  "The Canyon": "Canyon",
+  "Flypaper": "Fly Paper",
+  "Acsess Return Route": "Access Return",
+  "Corie Pollach Run": "Coire Pollach Run",
+  "Rankins Return": "Rankins Returns"
+ },
+ "map_names_note": "OpenStreetMap spells these runs differently (map name: the resort's name); each pair checked by hand",
+ "runs_note": "The map's scale is green easy, blue intermediate, red difficult, black very difficult. Our map joins D Mugs Alley (green) and E Bunny Run (blue) in one line, 'Bunny Run / Mugs Alley', which keeps the harder blue.",
+ "way_ratings": {
+  "21043974": 2
+ },
+ "way_ratings_note": "21043974 is the unnamed 287 m line from the lift tops at the summit to the top of Spring Run and Fly Paper; the map draws it red.",
+ "confirm": {
+  "Bunny Run / Mugs Alley": "D and E on the map in one line; the harder of the two, blue, is kept",
+  "Haggis Trap": "the map writes the name beside M Main Basin (blue) without a rating; OpenStreetMap's red is kept",
+  "Blue Ski Descent Route": "the map's blue itinerary run; OpenStreetMap's red is kept",
+  "Red Downhill Ski Route": "the map's red itinerary run",
+  "Black Downhill Ski Route": "the map's black itinerary run, kept as a ski route",
+  "Cliffhanger": "not on the map as a run (it is a chairlift's name); OpenStreetMap's red is kept",
+  "Rannoch Wall": "not on the map; OpenStreetMap's red is kept",
+  "Ski Tow Gully": "not on the map; OpenStreetMap's red is kept",
+  "Sunset - Route to Black Run": "not on the map; OpenStreetMap's red is kept",
+  "Dry Ski Slope": "the dry slope at the base, drawn on the map without a rating"
+ },
+ "left_untraced": [
+  "The High Road"
+ ],
+ "left_untraced_note": "F on the map, blue; no line of ours carries the name.",
+ "changes": [
+  {
+   "run": "The Canyon",
+   "from": 2,
+   "to": 3,
+   "source": "Glencoe Mountain's own piste map (glencoemountain.co.uk, A4-PisteMapdownload.pdf, October 2026)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 3,
+    "by": "second reader given only crops of the map",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "unnamed line at the summit, way 21043974",
+   "from": 1,
+   "to": 2,
+   "source": "Glencoe Mountain's own piste map (glencoemountain.co.uk, A4-PisteMapdownload.pdf, October 2026)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "second reader given only crops of the map",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Etive Glades",
+   "from": 2,
+   "to": 1,
+   "source": "Glencoe Mountain's own piste map (glencoemountain.co.uk, A4-PisteMapdownload.pdf, October 2026)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 1,
+    "by": "second reader given only crops of the map",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Acsess Return Route",
+   "from": 1,
+   "to": 0,
+   "source": "Glencoe Mountain's own piste map (glencoemountain.co.uk, A4-PisteMapdownload.pdf, October 2026)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 0,
+    "by": "second reader given only crops of the map",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Corie Pollach Run",
+   "from": 1,
+   "to": 0,
+   "source": "Glencoe Mountain's own piste map (glencoemountain.co.uk, A4-PisteMapdownload.pdf, October 2026)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 0,
+    "by": "second reader given only crops of the map",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Old Mugs Alley",
+   "from": 1,
+   "to": 0,
+   "source": "Glencoe Mountain's own piste map (glencoemountain.co.uk, A4-PisteMapdownload.pdf, October 2026)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 0,
+    "by": "second reader given only crops of the map",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Plateau Run",
+   "from": 1,
+   "to": 0,
+   "source": "Glencoe Mountain's own piste map (glencoemountain.co.uk, A4-PisteMapdownload.pdf, October 2026)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 0,
+    "by": "second reader given only crops of the map",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Rankins Return",
+   "from": 1,
+   "to": 0,
+   "source": "Glencoe Mountain's own piste map (glencoemountain.co.uk, A4-PisteMapdownload.pdf, October 2026)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 0,
+    "by": "second reader given only crops of the map",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "The Low Road",
+   "from": 1,
+   "to": 0,
+   "source": "Glencoe Mountain's own piste map (glencoemountain.co.uk, A4-PisteMapdownload.pdf, October 2026)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 0,
+    "by": "second reader given only crops of the map",
+    "date": "2026-12-22"
+   }
+  }
+ ]
+}

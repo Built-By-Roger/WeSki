@@ -6,5 +6,7 @@
  "outside_core": {},
  "lift_end": {},
  "uphill": {},
- "doubled": {}
+ "doubled": {
+  "G1 Lewa ~ G3 Prawa": "two runs on the resort's map (20 G1 Lewa and 18 G3 Prawa, both red) that meet at the foot of the G1 and G3 lifts; OpenStreetMap draws their last 160 m on the same ground. Flagged since the 2026-12-22 rebuild cut G3 Prawa in two at a join (hand check, PR #641)"
+ }
 }

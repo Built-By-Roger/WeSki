@@ -2,13 +2,13 @@
  "id": "blue-mountain-ontario",
  "name": "Blue Mountain",
  "trail_map": {
-  "season": null,
+  "season": "2025-26",
   "year": null,
-  "source": null,
-  "url": null,
+  "source": "Blue Mountain's own winter trail map bmr-winter-26-mountain-web.pdf (created 2025-11-24, the newest it publishes) and its trail report feed (mtnpowder.com resortId 3)",
+  "url": "https://www.bluemountain.ca/about-us/maps",
   "skimap_area": "113",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-22"
  },
  "feed": [
   {
@@ -22,7 +22,7 @@
   "fetched": "2026-11-23"
  },
  "osm": {
-  "built": "2026-11-24"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 98%, 30 m 2%)"
@@ -32,8 +32,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "feed unchanged; 55 rated runs agree with the printed map; Hell's Half Acre added (map); Burner drawn approximately; 6 glade areas and Yahoo Trail not drawn (labels only); North Rope, Road Runner and an extra carpet left out (not the resort's); 11 of 11 lifts; no aerial source for Canada"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

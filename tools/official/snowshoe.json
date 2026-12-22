@@ -1,6 +1,6 @@
 {
  "source": "Snowshoe trail report (resort feed, mtnpowder.com resortId 2)",
- "fetched": "2026-11-21",
+ "fetched": "2026-12-22",
  "runs": {
   "Ballhooter": 1,
   "Bear Claw": 2,
@@ -63,7 +63,10 @@
   "Upper Whistlepunk": 0,
   "Whiffletree": 0,
   "Whistlepunk": 0,
-  "Widowmaker": 2
+  "Widowmaker": 2,
+  "Sawmill Glades": 2,
+  "Flying Eagle Glades": 2,
+  "SunSet Glades": 2
  },
  "blue_black": [],
  "same_as": {
@@ -170,5 +173,6 @@
   "Cubb Run Ext.": "2026-11-23: the 2026 trail map (skimap.org 45725) draws Cubb Run as one line from the top of Silver Creek round to the Black Run base and labels it twice; the feed's 'Ext.' is the lower part past the Cubb Run chair, which OpenStreetMap maps as part of Cubb Run.",
   "Shamrock": "2026-11-23: traced (config extra_trails): condo ski-in/ski-out connector.",
   "Black Bear": "2026-11-23: traced (config extra_trails): condo connector, approximate."
- }
+ },
+ "runs_note": "Checked 2026-12-22: the feed (mtnpowder resortId 2) read again, all its ratings the same; it no longer lists Ballhooter, Cupp Run, Shay's Revenge or Whistlepunk under those plain names, which stay as before. The 2025 winter trail map (skimap.org 48746) read by a second reader agrees with every rating except Knot Bumper Glades: one black diamond on the map, double black in the feed; the harder is kept. Sawmill Glades, Flying Eagle Glades and Sunset Glades are not in the feed; the map marks them black diamond, as OpenStreetMap does."
 }

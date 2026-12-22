@@ -1,6 +1,6 @@
 {
- "source": "resort trail map (skimap.org)",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste map (skigebiet-balderschwang.de: PDF for 2021/22 dated November 2021, and the November 2022 edition shown on its home page today), whose list and lines agree; read 2026-12-22. Earlier: resort trail map (skimap.org)",
+ "fetched": "2026-12-22",
  "runs": {
   "1 FIS Standardstrecke": 3,
   "10 Waldabfahrt": 2,
@@ -19,7 +19,28 @@
   "7 Fuchshang-Rennstrecke": 2,
   "8 Wellenabfahrt": 2,
   "9 Sommwiesabfahrt": 1,
-  "Lappbach-Abfahrt": 1
+  "Lappbach-Abfahrt": 1,
+  "15 Kreuzlesteilhang": 4,
+  "16 Kreuzleabfahrt": 4
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "lifts": [
+  "Schelpenbahn",
+  "Hochschelpenbahn",
+  "Schwarzenberglift",
+  "Gelbhansekopflift",
+  "Riedbergerhornbahn",
+  "Höflealplift",
+  "Gschwendlift I",
+  "Gschwendlift II",
+  "Raubachlift",
+  "Angerlift",
+  "Schwabenhoflift"
+ ],
+ "notes": [
+  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract). Runs 1 to 14 agree with the resort's list; nothing gets easier.",
+  "Harder at the rebuild, on the Riedbergerhornbahn: 16 Kreuzleabfahrt, red to ski route, and the short top piece of 15 Kreuzlesteilhang (151662699), black to ski route. The resort now draws only ski routes (15 and 17, \"gesicherte Variantenabfahrt\", red diamonds, dotted) down from that lift's top.",
+  "The numbers 16 and 17 on our map are older than the resort's: its 16 is Raubachabfahrt, a short blue run beside the Raubachlift, and its 17 a ski route. So those numbers are not matched, and our 17 Langeneggabfahrt, beside the Raubachlift where the map has one red and one blue line, stays red.",
+  "Also on the resort's map and not ours under that name: 5b Familienabfahrt. Its 9 is Sonnenwiesabfahrt (ours Sommwiesabfahrt) and its 4 Lappachabfahrt (ours Lappbach-Abfahrt)."
+ ]
 }

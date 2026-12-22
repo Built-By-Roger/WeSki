@@ -1,6 +1,6 @@
 {
- "source": "Blue Knob trail map (skimap.org, the resort's own map)",
- "fetched": "2026-12-14",
+ "source": "Blue Knob's own trail map, 2026 edition (Alex Tait; skimap.org 39212), read 2026-12-22; the resort's site refuses automated clients, so its pages were not read",
+ "fetched": "2026-12-22",
  "runs": {
   "Beginner's Area": 0,
   "Burma": 1,
@@ -13,6 +13,7 @@
   "Forever Glades": 1,
   "Jack Rabbit": 1,
   "Knee Bend": 0,
+  "Laurel Run Glades": 1,
   "Lower Expressway": 1,
   "Lower Extrovert": 3,
   "Lower High Hopes": 2,
@@ -41,10 +42,21 @@
  },
  "blue_black": [
   "Forever Glades",
+  "Laurel Run Glades",
   "Skyline Glades",
   "Triple Glades"
  ],
  "not_runs": {
   "Terrain Park": "terrain park"
- }
+ },
+ "way_ratings": {
+  "862440848": 2
+ },
+ "way_ratings_note": "862440848 (the lower piece of Laurel Run Glades): black diamond in OpenStreetMap, blue square with a black diamond on the resort's map; the harder is kept",
+ "notes": [
+  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): every sign on the resort's 2026 map was compared with ours by name and position. One change: Laurel Run Glades was missing from this list; the map gives it a blue square with a black diamond, so its upper piece (862440851), plain blue before, becomes blue-black.",
+  "A blind second reading (2026-12-22, our lines without names or colours beside the resort's map) found no line of ours easier than on the map. It could not place the short upper pieces of Skyline Glades and Laurel Run Glades (391658733, 391658734, 862440851), which carry no sign of their own; they keep the sign of their glade's name.",
+  "The unnamed green link 862440854 from Lower Mambo Alley to Jack Rabbit is drawn on the map without a sign. Burma, Road, Stembogan Bowl, Trail and Field and Beginner's Area are parts of other runs on our map.",
+  "Lift 6 on the map serves the Snow Tube Park; ours shows it as a magic carpet. The map numbers the lifts 1 to 6 (there is no 5) without names, so no lift list is stored."
+ ]
 }

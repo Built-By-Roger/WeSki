@@ -2,29 +2,32 @@
  "id": "adelboden-lenk",
  "name": "Adelboden - Lenk",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": null,
-  "url": null,
+  "source": "the resort's 2026-27 brochure piste map, its interactive piste map and live piste and lift report (infosnow.ch id 62)",
+  "url": "https://www.adelboden-lenk.ch/Dokumente/rz_IGSAL_Prospekt_26-27_web.pdf",
   "skimap_area": "1002",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-22"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "The resort's own interactive piste map on infosnow.ch (infosnow.ch/~apgmontagne/?id=62&tab=map-wi, embedded on adelboden-lenk.ch/de/Service/Interaktive-Karte; fetched 2026-12-22): each piste's number, name and colour icon read from the map's tooltip data (icon 13 blue, 14 red, 15 black, 16 yellow = ",
+  "fetched": "2026-12-22"
+ },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "swisstopo swissALTI3D 2 m (other 100%)"
  },
  "aerial": {
-  "date": null,
-  "source": "swiss"
+  "date": "2026-12-22",
+  "source": "swisstopo SWISSIMAGE (align_trails.py swiss): 124 runs scored, no shift (0.68 to 0.74 at 11 m, not set), no line moved"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "docs/MOUNTAIN_CHECKLIST.md row; new ratings file from the resort's own map, live report and 2026-27 brochure; 20 of 20 lifts; 6 listed runs explained, not drawn"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

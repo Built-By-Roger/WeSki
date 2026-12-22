@@ -11,8 +11,10 @@
  "uphill": {},
  "doubled": {
   "(unnamed run 41) ~ Belle Étoile": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "(unnamed run 69) ~ Demoiselles": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
+  "(unnamed run 70) ~ Demoiselles": "the same pair the 2026-12-13 build listed as (unnamed run 69): its number moved when short unnamed pieces were hidden on 2026-12-22; left as mapped",
   "Bellecombe ~ Whoops de Bellecombe": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "(unnamed run 325) ~ (unnamed run 341)": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
+  "(unnamed run 316) ~ (unnamed run 332)": "the same pair the 2026-12-13 build listed as (unnamed run 325) and (unnamed run 341): the numbers moved when short unnamed pieces were hidden on 2026-12-22; left as mapped",
+  "(unnamed run 69) ~ Demoiselles": "the live map's number for the pair now listed as (unnamed run 70); kept until the rebuilt map is live",
+  "(unnamed run 325) ~ (unnamed run 341)": "the live map's numbers for the pair now listed as (unnamed run 316) ~ (unnamed run 332); kept until the rebuilt map is live"
  }
 }

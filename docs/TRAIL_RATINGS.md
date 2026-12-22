@@ -12,7 +12,8 @@ A wrong rating can send someone down a run above their level, so:
   differences, official runs missing from the map, and map runs the resort does not list.
 - **A resort counts as rating-checked only when `tools/official/<id>.json` exists.** Do this for every new
   resort before it goes live. Mountains from the automatic builder may go live without one; the app then says their
-  ratings are not checked.
+  ratings are not checked. A file that covers only some runs says so with `"partial": "<what was checked>"`: its ratings
+  are applied, but the mountain does not get the rating-checked mark. Take the key out once the whole list is in.
 - Runs with no rating anywhere are flagged `u` (guess). Directions count them one level harder.
   Blue-black runs (`bb`) count as half a level above blue.
 
@@ -21,16 +22,68 @@ resort's own list" for the others.
 
 ## Official lists: schemes, numbers, upper and lower parts
 
-European and Japanese ratings use `"scheme": "colour"` in the official json (0 green, 1 blue, 2 red, 3 black,
-4 ski route; Japan 0, 2, 3). Resorts that number their runs instead of naming them (Saalbach, Pizol) add
-`"numbers": {"30": 1, ...}`; `build_zones.py` matches them against the OpenStreetMap `ref` tag or a number at the
-start of the name, but a match by number alone never makes a run easier than OpenStreetMap rates it (an OSM number
-can be wrong: Saalbach's "Zwölferkogel - Nordabfahrt" carries 14 instead of 40). SkiWelt is matched by name only,
-because its numbers repeat between areas. `build_zones.py` now resets each run to its OpenStreetMap rating before
-applying the official list, so taking a run off the list really undoes it; it also applies the config `rename`.
+European and Japanese ratings use `"scheme": "colour"` in the official json (0 green, 1 blue, 2 red, 3 black, 4 ski
+route; Japan 0, 2, 3). A ski route (4) counts above black in directions (level 3; the app shows it yellow as "Freeride
+/ ski route"), so a route the resort calls black stays 4: listing it as 3 would make it easier. Resorts that number
+their runs instead of naming them (Saalbach, Pizol) add `"numbers": {"30": 1, ...}`; `build_zones.py` matches them
+against the OpenStreetMap `ref` tag or a number at the start of the name, but a match by number alone never makes a
+run easier than OpenStreetMap rates it (an OSM number can be wrong: Saalbach's "Zwölferkogel - Nordabfahrt" carries 14
+instead of 40). SkiWelt is matched by name only, because its numbers repeat between areas. `build_zones.py` now resets
+each run to its OpenStreetMap rating before applying the official list, so taking a run off the list really undoes it;
+it also applies the config `rename`.
+
+**Outside Europe, read what the resort's blue means before choosing the scheme.** In a colour file blue is an easy
+run, the lowest level for directions. Where the resort's legend calls blue intermediate (green easy, blue intermediate,
+red difficult, black very difficult: Cerro Catedral, La Parva, Las Leñas, Cerro Bayo, Antillanca, Cerro Castor,
+Chapelco, Valdelén), store levels instead and draw the map with North American symbols: green 0, blue 1, red 2, black 3, ski routes 3. A red run then shows as a black
+diamond and a black one as a double diamond. A blue with no words beside it counts as intermediate, the harder reading.
+The same holds in China, Korea and anywhere else outside Europe; where there is no red (Beidahu, Muju: green, blue,
+black) the levels are 0, 1 and 2. In Asia the config then needs `"scheme": "us"`, because the build draws Asian maps in
+colours. Two Chinese files (Dongbeiya, Fulong) are colour files that store the intermediate blue as class 2, red, which
+gives the same level for directions. Say in `runs_note` what the legend reads.
+
+A colour file needs a map drawn in colours. The build takes that from the time zone (Europe and Asia in colours, all
+others with North American symbols), so a resort elsewhere whose blue does mean easy needs `"scheme": "eu"` in
+`tools/resorts/<id>.json`; without it a red run shows as a blue square. `build_zones.py` stops on that clash. It also
+never draws a run in an easier colour than its level (`LEVEL_COLOUR` in `tools/official_ratings.py`): a list that gives
+levels on a colour map leaves the colour to OpenStreetMap, which had drawn an intermediate run green. The resort test
+checks every built map for it.
+
+**Correcting a live map without a rebuild:** `python3 tools/correct_live.py <id>` (after `node tools/maps_r2.mjs pull
+<id>`) raises a built map's levels and colours to `tools/official/<id>.json` and switches it from symbols to colours
+when the config says so. It needs no OpenStreetMap data, prints every change, and writes only with `--write`. It never
+makes a run easier: those runs are listed as left alone and wait for a normal rebuild. A run the config leaves out
+(`drop_ways`) that is still on the live map is hidden with the config's reason; directions then skip it, so check first
+that the run before it still has a way on. Show the result on the preview
+(`node tools/preview/maps.mjs <id>`) before it goes live.
+
+**Before every live push:** `python3 tools/check_easier.py push <id> [<id> ...]` compares the preview's copy of each map
+with the live one and lists every run that would get easier. It fails unless `changes` in `tools/official/<id>.json`
+records that run with the new rating and the resort's source, so record an easier rating there first. A run nobody can
+record a resort source for stays at its live rating; `--ok <way id>` is for one looked at by hand and found right. Run
+it on the branch that holds the newest ratings file. Runs that are no longer on the map are listed, not counted: look at
+them too. `python3 tools/check_easier.py live` checks every live map against its ratings file; on a branch, maps pushed
+from another branch show up until both are merged, and the output says so. `live` also lists the named runs a ratings file does not have: it compares by name, so look there for a run the resort
+calls something else (`map_names` gives it the listed run's rating; `same_as` only explains the name, it does not rate the run).
+`python3 tools/check_easier.py names` shortens that listing to the runs shown easier than the most similar name in the
+same file, or than its run of the same number. Look at both runs, position included, before giving one the other's rating.
 
 When one map run covers an upper and a lower part with different official ratings, the checker leaves it alone unless
 the official json names the whole run. Give the whole run the harder rating (see the note in `cannon-mountain.json`).
+
+**One colour on the list, several on the map.** A list that names a run's hardest part does not contradict a map that
+draws the same run part by part. A part may stay easier than the list's colour only when all four hold; otherwise the
+harder colour is kept:
+
+1. The resort's current map draws the *line* itself in that colour there. A number badge in two colours is not enough.
+2. The colour changes at a place that can be found on our map (a junction, lift or road). Where it is unclear, the
+   harder colour runs down to the next clear junction.
+3. At least one part carries the list's colour. If none does, the sources disagree: keep the harder.
+4. Nothing else from the resort says otherwise.
+
+Such parts go in `way_ratings`, and `way_ratings_note` gives the map's year and where the colour changes. Each part
+easier than the list needs a blind second reading. Example: `bjornrike.json`.
+
 Misspelled run names from OpenStreetMap are corrected with a `rename` entry in the resort config (see `saddleback.json`).
 
 ## Numbered runs (resorts whose maps number their runs)
@@ -146,3 +199,9 @@ refused by the proxy for that host): every Orelle run already matched OpenStreet
 `"keep_live": {"<OpenStreetMap way id>": colour class}` in `tools/official/<id>.json` (colour scheme only) keeps one
 run at the rating the live map has, for a run the resort's list does not cover that a fresh OpenStreetMap download
 would make easier. `build_zones.py` applies it after the list; put the reason in `keep_live_note`.
+
+## A rating the resort's map does not settle (2026-12-22)
+
+`"unconfirmed": {"<OpenStreetMap way id>": "reason"}` beside a `way_ratings` entry keeps the harder reading but shows the
+run as a guess (`u`) instead of confirmed: the app says so, and directions count it one level harder. Use it when the
+map does not draw the run, or draws it between two colours; without a `way_ratings` entry the run keeps its level. `build_zones.py` and `correct_live.py` both apply it.

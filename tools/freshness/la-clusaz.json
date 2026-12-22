@@ -2,31 +2,31 @@
  "id": "la-clusaz",
  "name": "La Clusaz",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": "La Clusaz and Manigod piste bulletins (Lumiplan, bulletinv3.lumiplan.pro stations la-clusaz and manigod), 2026-12-15",
+  "source": "La Clusaz and Manigod piste bulletins (Lumiplan, bulletinv3.lumiplan.pro stations la-clusaz and manigod), read 2026-12-15 and again 2026-12-22",
   "url": null,
   "skimap_area": "806",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "La Clusaz and Manigod piste bulletins (Lumiplan, bulletinv3.lumiplan.pro stations la-clusaz and manigod), 2026-12-15",
-  "fetched": "2026-12-15"
+  "source": "La Clusaz and Manigod piste bulletins (Lumiplan, bulletinv3.lumiplan.pro stations la-clusaz and manigod), read 2026-12-15 and again 2026-12-22",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "IGN RGE ALTI 1 m (other 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
+  "date": "2026-12-22",
   "note": null
  },
  "questions": [],

@@ -1,6 +1,6 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "Gargellen piste map with the 2025/2026 Vorarlberg piste seal (skimap 36119), typed key of 21 numbered runs, read again 2026-12-22; the resort's own list of open runs (montafon.at/gargellen, 2026-12-22) has the same 21 names and numbers",
+ "fetched": "2026-12-22",
  "runs": {
   "Birkenegg": 1,
   "Direkte": 2,
@@ -23,7 +23,12 @@
   "Verbindung Schnapfelwald": 1,
   "Verbindung Schnapfenwald": 1,
   "Verbindung Schwefeltobel": 2,
-  "Verbindung Vergalden": 1
+  "Verbindung Vergalden": 1,
+  "Trainingsstrecke": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "map_names": {
+  "Trainigsstrecke": "Trainingsstrecke"
+ },
+ "not_on_list_note": "Vergalden (practice lift F) and the link Valzifenz - Kristallbahn are drawn blue on the map without a number. Madrisa Steilhang and Nidla are only area names on the map, with no line, and not on the list: kept as ski routes, the hardest class, until it is decided whether to show them."
 }

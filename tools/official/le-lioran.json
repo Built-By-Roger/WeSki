@@ -1,6 +1,6 @@
 {
- "source": "Le Lioran piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station le-lioran), 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "Le Lioran piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station le-lioran), 2026-12-15, read again 2026-12-22 (unchanged); colours also checked against the 2025 piste map (skimap.org 41616)",
+ "fetched": "2026-12-22",
  "runs": {
   "AIGUILLON": 3,
   "BOIS DE VEYRIERE": 1,
@@ -72,5 +72,39 @@
   "TS ROMBIERE",
   "TSD BURON DU BAGUET",
   "TSD DU PLOMB"
- ]
+ ],
+ "hide": {
+  "La Combe": {
+   "reason": "an OpenStreetMap off-piste line; the resort's bulletin and piste map show no run here (checked 2026-12-22)",
+   "sources": [
+    "Le Lioran piste bulletin (Lumiplan, station le-lioran), 2026-12-22: every alpine piste with its colour",
+    "Le Lioran 2025 piste map (skimap.org 41616, files.skimap.org/w5ucugjha0fz9itpqjca17rfy1dz.jpg), read 2026-12-22"
+   ],
+   "kind": "not_on_list"
+  },
+  "Mur des Alpins": {
+   "reason": "an OpenStreetMap off-piste line; the resort's bulletin and piste map show no run here (checked 2026-12-22)",
+   "sources": [
+    "Le Lioran piste bulletin (Lumiplan, station le-lioran), 2026-12-22: every alpine piste with its colour",
+    "Le Lioran 2025 piste map (skimap.org 41616, files.skimap.org/w5ucugjha0fz9itpqjca17rfy1dz.jpg), read 2026-12-22"
+   ],
+   "kind": "not_on_list"
+  },
+  "Hors piste de l'ancienne piste de la Variante": {
+   "reason": "an OpenStreetMap off-piste line; the resort's bulletin and piste map show no run here (checked 2026-12-22)",
+   "sources": [
+    "Le Lioran piste bulletin (Lumiplan, station le-lioran), 2026-12-22: every alpine piste with its colour",
+    "Le Lioran 2025 piste map (skimap.org 41616, files.skimap.org/w5ucugjha0fz9itpqjca17rfy1dz.jpg), read 2026-12-22"
+   ],
+   "kind": "not_on_list"
+  },
+  "Georges Bouvet": {
+   "reason": "a ski-touring route, not an alpine run: the bulletin lists it as ski touring (SKI_TOURING_YELLOW) and the map draws it yellow under ski de randonnée; OpenStreetMap had a 198 m piece as a red downhill run (checked 2026-12-22)",
+   "sources": [
+    "Le Lioran piste bulletin (Lumiplan, station le-lioran), 2026-12-22: every alpine piste with its colour",
+    "Le Lioran 2025 piste map (skimap.org 41616, files.skimap.org/w5ucugjha0fz9itpqjca17rfy1dz.jpg), read 2026-12-22"
+   ],
+   "kind": "other"
+  }
+ }
 }

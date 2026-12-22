@@ -1,6 +1,11 @@
 {
  "id": "perfect-north-slopes",
  "name": "Perfect North Slopes",
+ "shift_m": [
+  -15,
+  -6
+ ],
+ "shift_note": "OpenStreetMap lines here sit beside the cut runs on aerial photos (tools/align_trails.py --shift with NAIP photos, 2026-12-22: share of run points on open ground 0.486 with no shift, 0.587 at 15 m west and 6 m south): the whole map is moved this many metres east and north. Not yet built: check the photo median again after the next rebuild",
  "region": "Indiana, USA",
  "tz": "America/New_York",
  "auto": true,

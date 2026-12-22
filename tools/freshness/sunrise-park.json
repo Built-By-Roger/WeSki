@@ -2,18 +2,18 @@
  "id": "sunrise-park",
  "name": "Sunrise Park",
  "trail_map": {
-  "season": null,
-  "year": null,
+  "season": "2024-25",
+  "year": 2024,
   "source": "Sunrise Park trail map (skimap.org 30558)",
-  "url": null,
+  "url": "https://sunrise.ski/wp-content/uploads/2024/11/Trail-Map-Sunrise-Park-Resort-2024-25-VistaMap.jpg",
   "skimap_area": "549",
   "skimap_map": "30558",
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
   "source": "Sunrise Park trail map (skimap.org 30558)",
-  "fetched": "2026-12-14"
+  "fetched": "2026-12-22"
  },
  "osm": {
   "built": "2026-12-14"
@@ -22,12 +22,12 @@
   "source": "USGS 3DEP elevation (public domain) (10 m national model 81%, 1 m lidar 19%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "naip"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "json only (no OpenStreetMap extract in the session): 9 listed runs added from the 2024-25 map, Thunder to double black at the next rebuild"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

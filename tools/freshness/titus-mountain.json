@@ -4,19 +4,19 @@
  "trail_map": {
   "season": null,
   "year": 2019,
-  "source": "Titus Mountain trail map 2019-27 (skimap 21543)",
+  "source": "Titus Mountain trail map (titusmountain.com/trail-map, the resort's own, made 2019, still the one it publishes; skimap.org 21543 is the same map), read again 2026-12-22",
   "url": null,
   "skimap_area": "316",
-  "skimap_map": null,
-  "read_on": "2026-12-14"
+  "skimap_map": "21543",
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Titus Mountain trail map 2019-27 (skimap 21543)",
-  "fetched": "2026-12-14"
+  "source": "Titus Mountain trail map (titusmountain.com/trail-map, the resort's own, made 2019, still the one it publishes; skimap.org 21543 is the same map), read again 2026-12-22",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"

@@ -1,22 +1,27 @@
 {
- "source": "Tenney Mountain trail map 2026",
- "fetched": "2026-12-14",
+ "source": "Tenney Mountain's own trail map, skitenney.com/trail-map (picture uploaded December 2024, still the one shown), read by eye 2026-12-22. Every run of the earlier list (read 2026-12-14) agrees with it.",
+ "fetched": "2026-12-22",
  "runs": {
   "10E Highway": 1,
+  "Black Fly": 2,
   "Black Sheep": 2,
   "Blizzard Bailout": 0,
   "Boomerang": 1,
   "Cheryl’s Chute": 0,
+  "Deuce's Wild": 2,
   "EZ Street": 0,
   "Eclipse": 1,
   "Edelweiss": 0,
   "Escape Route": 1,
   "Fisher Cat": 2,
+  "Gardner's Gauntlet Glades": 2,
+  "Grizzlies Glades": 2,
   "Half Moon": 1,
   "Hall’s Meadow": 1,
   "Hardhack": 1,
   "Jackie's Junction": 0,
   "Jacob’s Ladder": 1,
+  "Kel's Kamikaze": 2,
   "Last Chance": 1,
   "Lights Out": 2,
   "Lower Hornet": 2,
@@ -28,17 +33,51 @@
   "Pitcher": 0,
   "Rachel's Run": 1,
   "Roller Coaster": 1,
+  "Screaming Eagle": 2,
   "Shooting Star": 1,
+  "Ski's Chute": 2,
   "Snowshoe Hare": 1,
   "Sunflower": 2,
+  "Supernova": 2,
   "Sweet William": 2,
   "Switchback": 1,
   "Trillium": 0,
+  "Upper Hornet": 1,
   "Upper Racer": 2,
   "Venus Fly Trap": 1,
   "White Out": 1,
   "Widow Maker": 3,
   "Witch Hazel": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "map_names": {
+  "Hornet": "Upper Hornet",
+  "Skis Chutes Glade": "Ski's Chute",
+  "Black Fly Glade": "Black Fly",
+  "Deuce's Wild Glade": "Deuce's Wild",
+  "Kel's Kamikaze Glade": "Kel's Kamikaze",
+  "Screaming Eagle Glades": "Screaming Eagle"
+ },
+ "notes": {
+  "JT's Slide": "'JJ's Slide' on the resort's map, the tubing lane, with no level. Shown green from OpenStreetMap; kept, because hiding it needs a second resort source.",
+  "John’s Park": "the map draws a terrain park called PLN Park, probably this one; no level printed.",
+  "Base Camp, Blushing Bunny, Buttercup, Chickadee": "not on the resort's map; OpenStreetMap's ratings kept.",
+  "Zig Zag, Cub's Corner": "green on the resort's map, with no line of that name in the built map."
+ },
+ "changes": [
+  {
+   "run": "Gardner's Gauntlet Glades (ways 1474776066 and 1474776067)",
+   "from": 1,
+   "to": 2,
+   "source": "skitenney.com trail map, 2026-12-22: labelled twice, each with one black diamond",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "second reader given only the map crop",
+    "date": "2026-12-22"
+   }
+  }
+ ]
 }

@@ -26,13 +26,14 @@
   446250954,
   472647099,
   475945537,
-  1462362374
+  1462362374,
+  1514626685
  ],
  "osm_bbox": [
-  7.4531,
-  46.4327,
-  7.5667,
-  46.4944
+  7.4466,
+  46.4302,
+  7.5808,
+  46.4989
  ],
  "dem": {
   "source": "swiss"
@@ -55,10 +56,29 @@
  },
  "isolated_lifts": [
   "Kleinskilift Norro",
-  "Surface lift"
+  "Kleinskilift Schärmtanne"
  ],
  "isolated_notes": {
   "Kleinskilift Norro": "rule: not joined to the rest of the lifts on the map",
-  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+  "Kleinskilift Schärmtanne": "rule: not joined to the rest of the lifts on the map"
+ },
+ "split_ways": {
+  "475945482": [
+   [7.50777, 46.47075],
+   "Sillerenbühl - Rosshubel",
+   "Sandige Boden - Aebi"
+  ]
+ },
+ "way_names": {
+  "237303383": "Sandige Boden - Aebi",
+  "475945491": "Sandige Boden - Aebi",
+  "475945475": "Sandige Boden - Aebi",
+  "475945473": "Sandige Boden - Aebi",
+  "148806182": "Förderband Bühlberg",
+  "397784101": "Kleinskilift Schärmtanne"
+ },
+ "way_names_notes": "2026-12-22: the pieces of 'Sillerenbühl - Sandige Boden - Aebi' below Sandige Boden are the resort's 63b Sandige Boden - Aebi (black); the unnamed carpet at the Bühlberg base is B07 Förderband Bühlberg; the unnamed 119 m surface lift below Aebi is the resort's only small lift there, G06 Kleinskilift Schärmtanne",
+ "drop_ways": {
+  "1514626685": "E07 Kleinskilift, a 303 m rope tow at 1954-2005 m 2.7 km from the nearest lift of this map: it belongs to the resort's separate Elsigen-Metsch area (E lifts on the live report), not to this map"
  }
 }

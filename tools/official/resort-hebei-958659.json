@@ -1,39 +1,148 @@
 {
- "source": "skimap 43408 (Fulong's 2025 map with legend, run codes with level symbols)",
- "fetched": "2026-12-15",
+ "source": "Fulong's 2025 general layout map (skimap.org 43408, legend, a level symbol on every run code, and a printed night-skiing list by level)",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
  "runs": {
   "A1": 0,
-  "A10": 1,
+  "A10": 2,
   "A2": 0,
   "A3": 0,
+  "A5": 0,
   "A6": 0,
-  "A7": 1,
-  "A8": 1,
-  "A9": 1,
-  "B1": 2,
-  "B10": 1,
-  "B11": 1,
-  "B12": 2,
-  "B13": 2,
-  "B15": 2,
-  "B3": 2,
-  "B5": 2,
-  "B6": 1,
-  "B7": 2,
-  "B8": 2,
-  "B9": 2,
-  "C1": 2,
-  "C10": 1,
-  "C2": 2,
-  "C5": 2,
-  "C6": 2,
-  "C7": 1,
-  "C8": 1,
-  "C9": 1,
+  "A7": 2,
+  "A8": 2,
+  "A9": 2,
+  "B1": 3,
+  "B10": 2,
+  "B11": 2,
+  "B12": 3,
+  "B13": 3,
+  "B15": 3,
+  "B2": 3,
+  "B3": 3,
+  "B5": 3,
+  "B6": 3,
+  "B7": 3,
+  "B8": 3,
+  "B9": 3,
+  "C1": 3,
+  "C10": 3,
+  "C13": 2,
+  "C2": 3,
+  "C5": 3,
+  "C6": 3,
+  "C7": 3,
+  "C8": 2,
+  "C9": 3,
   "D1": 0,
   "D2": 0
  },
- "blue_black": [
-  "C10"
- ]
+ "way_ratings": {
+  "832037034": 3,
+  "832037035": 0
+ },
+ "way_ratings_note": "C3 has two badges on the map: a black diamond (ungroomed) from the summit to the junction where C5 and C13 also end (way 832037034, 1724 to 1437 m) and a green circle from there to the L3 base (way 832037035). OpenStreetMap splits it at the same junction and has the same two levels.",
+ "changes": [
+  {
+   "run": "A5",
+   "from": 1,
+   "to": 0,
+   "way": "832037070",
+   "source": "Fulong's 2025 general layout map (skimap.org 43408), read 2026-12-22: green circle in the beginners' area, and the printed night-skiing list names A5 as 初级道 (beginner); OpenStreetMap gives no rating, the live level is a guess",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 0,
+    "by": "independent general-purpose agent given only the map image",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "B2",
+   "from": 0,
+   "to": 2,
+   "way": "832037055",
+   "source": "Fulong's 2025 general layout map (skimap.org 43408), read 2026-12-22: black diamond at the top, green circle in the middle, blue square at the bottom; OpenStreetMap draws it as one line, so all of it takes the hardest",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 2,
+    "by": "independent general-purpose agent given only the map image",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "B6",
+   "from": 1,
+   "to": 2,
+   "way": "832037059",
+   "source": "Fulong's 2025 general layout map (skimap.org 43408), read 2026-12-22: half blue, half black diamond (中高级), and the printed night-skiing list names it 高级道 (advanced)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 2,
+    "by": "independent general-purpose agent given only the map image",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "C7",
+   "from": 1,
+   "to": 2,
+   "way": "832037036",
+   "source": "Fulong's 2025 general layout map (skimap.org 43408), read 2026-12-22: half blue, half black diamond (中高级), black line",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 2,
+    "by": "independent general-purpose agent given only the map image",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "C9",
+   "from": 1,
+   "to": 2,
+   "way": "832037039",
+   "source": "Fulong's 2025 general layout map (skimap.org 43408), read 2026-12-22: half blue, half black diamond (中高级), blue line then black",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 2,
+    "by": "independent general-purpose agent given only the map image",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "C10",
+   "from": 1,
+   "to": 2,
+   "way": "832037038",
+   "source": "Fulong's 2025 general layout map (skimap.org 43408), read 2026-12-22: half blue, half black diamond (中高级), blue line then black",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 2,
+    "by": "independent general-purpose agent given only the map image",
+    "date": "2026-12-22"
+   }
+  }
+ ],
+ "lifts": [
+  "L1",
+  "L2",
+  "L3",
+  "L5",
+  "L8"
+ ],
+ "lifts_explained": {
+  "L8": "Urban airbus (城市空中客车), a cabin lift from the town on the 2025 map; the live map has no line for it, checked 2026-12-22"
+ },
+ "runs_note": "Hand check 2026-12-22. Now in the piste-colour scheme, because the map is drawn in piste colours: with the older level list the app used the right level in directions but kept OpenStreetMap's easier colour on screen (A10 green, C1, C2, B7 and lower B8 red). Green circle = 0; blue square (intermediate) = 2, red, as Asian maps in the app show intermediate (class 1 would count as beginner); black diamond = 3; the half blue, half black diamond (B6, B8, C1, C2, C7, C9, C10) takes the harder, 3. A4 is in OpenStreetMap but not on the map (one source, not hidden). A6 and C13 have no OpenStreetMap line of that name; the unnamed way 1333157627 lies where the map draws C13 (blue), not renamed yet. C11, C12 and E1 are planned. For the next rebuild: the map shows L5 as a cabin lift and L1 with chairs and cabins; OpenStreetMap has both as chairlifts."
 }

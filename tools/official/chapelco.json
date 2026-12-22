@@ -1,0 +1,43 @@
+{
+ "source": "resort's own piste map 2026 (skimap.org 46374), read by hand, 2026-12-22",
+ "fetched": "2026-12-22",
+ "runs": {
+  "Camino": 0,
+  "Pioneros": 1,
+  "La Silla": 1,
+  "Del Bosque": 1,
+  "La Triple": 1,
+  "Travesia Baja": 1,
+  "Pradera": 1,
+  "Perímetro": 1,
+  "Conexión Ombligo": 1,
+  "27 Curvas": 1,
+  "Italianos": 2,
+  "Doña Berta": 2,
+  "Balcones": 2,
+  "La Brava": 2,
+  "Slalom": 2,
+  "Del Filo": 2,
+  "Del Palito": 2,
+  "Del T-Bar": 2,
+  "Panamericana": 2,
+  "Travesía Alta": 2,
+  "Basaltos": 2,
+  "Las Tablas": 2,
+  "Norte": 3,
+  "Directa": 3,
+  "Del Mocho": 3
+ },
+ "runs_note": "Levels, not colours: the map's own key reads green Fácil, blue Medio, red Difícil, black Muy difícil. Blue is intermediate here, so green is stored as 0, blue 1, red 2 (shown as a black diamond) and black 3 (double black). Not on the map, so not listed and left as they are: Patrulla, Conexión A La 63, Conexión Lift Puente Mallin.",
+ "blue_black": [],
+ "way_ratings": {
+  "294549973": 2,
+  "1360810857": 2,
+  "1360810859": 2,
+  "1360810860": 2,
+  "1360810861": 2,
+  "294549981": 2,
+  "294549967": 1
+ },
+ "way_ratings_note": "Unnamed on OpenStreetMap, matched by position on the resort's 2026 map, one reading: 294549973 is Travesía Alta (red), and 1360810859, 1360810860 and 1360810861 are the short ways onto it from the tops of Silla del Mallín and Silla del Mocho, where the map draws only red and black; 1360810857 joins Slalom and Del Palito (both red); 294549981 is the top of Italianos (red); 294549967 is 27 Curvas (blue), from the gondola to El Balcón."
+}

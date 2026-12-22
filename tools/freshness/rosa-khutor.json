@@ -2,29 +2,32 @@
  "id": "rosa-khutor",
  "name": "Rosa Khutor",
  "trail_map": {
-  "season": null,
+  "season": "2024-25",
   "year": null,
-  "source": null,
-  "url": null,
+  "source": "the resort's 2024-25 trail map PDF (still the one rosaski.com/maps/ links; no newer edition), its live piste and lift lists (rosaski.com/skiing/trails/, /skiing/lifts/) and its interactive map (map.rosakhutor.ru)",
+  "url": "https://rosaski.com/maps/",
   "skimap_area": "2678",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-22"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "Rosa Khutor's own sources. Ratings: the resort's live piste status page, rosaski.com/skiing/trails/ (fetched 2026-12-22): 72 entries with name, length, drop and a difficulty icon (green лёгкая, blue средней сложности, red сложная, grey очень сложная = black); every section checked against the resort",
+  "fetched": "2026-12-22"
+ },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
  },
  "aerial": {
-  "date": null,
-  "source": null
+  "date": "2026-12-22",
+  "source": "aerial check not possible (no photo source for Russia)"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "docs/MOUNTAIN_CHECKLIST.md row; new ratings file from the resort's live lists and interactive map, checked with the 2024-25 map; the Роза Долина area, its lifts and Oryel added; Mogul and Хаф-пайп hidden; 5 listed runs explained"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

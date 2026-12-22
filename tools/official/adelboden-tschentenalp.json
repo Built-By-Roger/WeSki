@@ -6,5 +6,20 @@
   "74 Skilift rot": 2,
   "75 Weltcup (Trainingspiste)": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "949439185": 4
+ },
+ "way_ratings_note": "2026-12-22, Adelboden-Lenk piste map (skimap.org 44969): 97 is on neither the resort's report nor the map: no readable resort source shows this run; its own name says ski route, so the harder is kept.",
+ "changes": [
+  {
+   "run": "Skiroute 97 Talabfahrt Tschentenalp",
+   "way": 949439185,
+   "from": 2,
+   "to": 4,
+   "source": "Adelboden-Lenk piste map (skimap.org 44969)",
+   "date": "2026-12-22",
+   "method": "rule: no readable resort source shows this run; its own name says ski route, so the harder is kept"
+  }
+ ]
 }

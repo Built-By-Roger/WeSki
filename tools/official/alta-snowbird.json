@@ -1,5 +1,5 @@
 {
- "source": "Alta: Alta Ski Area trail map (skimap.org map 36318), read from tiles; Snowbird: Snowbird 2026-27 winter trail map (skimap.org map 45644), read from tiles",
+ "source": "Alta: Alta Ski Area trail map (skimap.org map 36318), read from tiles; the 2026-27 map (skimap.org 49251) has the same run lines and rating symbols, compared 2026-12-22; Snowbird: Snowbird 2026-27 winter trail map (skimap.org map 45644), read from tiles",
  "fetched": "2026-11-21",
  "runs": {
   "2nd S. On-Ramp": 1,
@@ -332,5 +332,10 @@
  ],
  "lifts_explained": {
   "Big Griz": "beginner carpet at Albion base; OpenStreetMap names the two carpets Little GMZ and MG GMZ"
- }
+ },
+ "way_ratings": {
+  "328647083": 1,
+  "978281032": 2
+ },
+ "way_ratings_note": "Found 2026-12-22 by the listing of names that are almost the same. Big Emma (328647083) is the lower part of the listed Upper Big Emma, blue square: the list has no easier Big Emma run. Cirque Trail (978281032) continues its other piece (976137517, black diamond) into Cirque Traverse, black diamond: the list has no easier Cirque run."
 }

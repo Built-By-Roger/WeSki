@@ -1,6 +1,6 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "the resort's trail map with its run list (norwaysbest.com, løypekart, read 2026-12-22) and its typed run descriptions on the same page; the same on the 2025 map (skimap.org 41507)",
+ "fetched": "2026-12-22",
  "runs": {
   "Badnabakken": 0,
   "Botnaløypo": 2,
@@ -17,7 +17,45 @@
   "Overland": 2,
   "Skaret": 1,
   "Storhaugen": 2,
-  "Strandaløypo": 2
+  "Strandaløypo": 2,
+  "Myrkdalsløypo": 1,
+  "Fessarholeløypo": 1,
+  "Eventyrskogen": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "200810451": 2,
+  "323007731": 1
+ },
+ "way_ratings_note": "200810451 is the short piece from the Vetlebotn lodge down to the main run: red on the map, at the top of run 5. The rest of Myrkdalsløypo is blue.",
+ "map_names": {
+  "Huldreskogen": "Eventyrskogen"
+ },
+ "not_on_list_note": "Skogscrossen and the unnamed ways are not on the list by name. Storhaugcrossen, Hyrtacrossen, Mørkvestøl and Transporten are not on ours.",
+ "changes": [
+  {
+   "way": "323007731",
+   "from": 3,
+   "to": 1,
+   "source": "the resort's trail map with its run list (norwaysbest.com, løypekart, read 2026-12-22) (run 1, blue), the typed description on the same page (\"Blå løype\") and the 2025 map",
+   "date": "2026-12-22",
+   "method": "typed text and maps of two years; read twice, the second time by someone who did not know the first result"
+  },
+  {
+   "way": "200810451",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's trail map with its run list (norwaysbest.com, løypekart, read 2026-12-22): red",
+   "date": "2026-12-22",
+   "method": "map; read twice, the second time by someone who did not know the first result"
+  },
+  {
+   "run": "Fessarholeløypo",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's trail map with its run list (norwaysbest.com, løypekart, read 2026-12-22) (run 8, blue) and the 2025 map",
+   "date": "2026-12-22",
+   "method": "run list and map; read twice, the second time by someone who did not know the first result"
+  }
+ ]
 }

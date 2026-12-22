@@ -2,32 +2,32 @@
  "id": "skiarena-andermatt-sedrun",
  "name": "Skiarena Andermatt-Sedrun",
  "trail_map": {
-  "season": null,
-  "year": null,
-  "source": "SkiArena Andermatt-Sedrun-Disentis interactive piste map data (winter.intermaps.com/andermatt_sedrun_disentis/data, the resorts' own map): piste number, name and difficulty (easy blue, medium red, difficult black, ski routes)",
-  "url": null,
+  "season": "2026-27",
+  "year": 2027,
+  "source": "resort's printed piste map (skimap.org 47227)",
+  "url": "https://skimap.org/skimaps/view/47227",
   "skimap_area": "1014",
-  "skimap_map": null,
-  "read_on": "2026-12-15"
+  "skimap_map": "47227",
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "SkiArena Andermatt-Sedrun-Disentis interactive piste map data (winter.intermaps.com/andermatt_sedrun_disentis/data, the resorts' own map): piste number, name and difficulty (easy blue, medium red, difficult black, ski routes)",
-  "fetched": "2026-12-15"
+  "source": "Andermatt+Sedrun+Disentis piste map 'Season 2026 - 2027' (the resorts' own printed map: Andermatt Sedrun Disentis Marketing AG with Andermatt-Sedrun Sport AG and Bergbahnen Disentis AG; skimap.org map 47227, https://skimap.org/skimaps/view/47227, PDF made 2026-10-09; page 1: piste number badges colo",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "swisstopo swissALTI3D 2 m (other 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "swiss"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "checked against the resort's printed 2026/27 piste map, by number; aerial photos compared"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

@@ -1,0 +1,66 @@
+{
+ "runs": {
+  "Skiweg Fortino": 1,
+  "Orscellera": 2,
+  "Orscellera Centrale": 3,
+  "Pesciola": 2,
+  "Campelli": 2,
+  "Camosci": 2,
+  "Baite": 1,
+  "Fortino": 1,
+  "Chiesetta": 1,
+  "Nube Bianca": 2,
+  "Tre Signori": 3,
+  "Piani di Bobbio - Valtorta": 2,
+  "Valtorta - Piani di Bobbio": 1,
+  "Cedrino": 3,
+  "Ceresola": 2,
+  "Variante Tre Signori": 2,
+  "Ongania": 2
+ },
+ "source": "the resort's piste map PDF (https://pianidibobbio.com/images/Mappa_Bobbio_2022_definitivo.pdf, made 2022-11-17, the map linked on https://pianidibobbio.com/it/ski-area/mappa/bobbio-valtorta today; same file as skimap.org 23326): the legend prints every piste's number and name beside a badge in its colour, read 2026-12-22. the resort's live list (https://pianidibobbio.com/it/ski-area/mappa/bobbio-valtorta, read 2026-12-22) gives the same numbers and names, without colours.",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "map_names": {
+  "Variante Piero Busi": "Variante Tre Signori"
+ },
+ "map_names_note": "The live list calls 16 'Variante Piero Busi', as our map does; the 2022 legend prints 'Variante Tre Signori'. The same red link between 10 and 11. The live list also calls 3 'Orscellera Super' (Orscellera Centrale on the map).",
+ "not_runs": {
+  "Area Bob e Slittino": "sledging area",
+  "Piste di Fondo": "cross-country",
+  "Snowpark": "snow park",
+  "Percorso Ciaspole": "snowshoe trail"
+ },
+ "not_on_list_note": "The unnamed pieces are short links between the listed runs; each has the colour of the runs it joins, or a harder one. Way 1021937008 is the second top branch of 11 Tre Signori (black).",
+ "lifts": [
+  "Barzio-Bobbio",
+  "Nuova Orscellera",
+  "Nuova Ongania",
+  "Camosci",
+  "Capanno",
+  "Fortino",
+  "Chiesetta",
+  "Chiavello",
+  "Tapis Valtorta",
+  "Area Bob e Slittino 1",
+  "Area Bob e Slittino 2",
+  "Collegamento Valtorta"
+ ],
+ "lifts_source": "the resort's piste map PDF (https://pianidibobbio.com/images/Mappa_Bobbio_2022_definitivo.pdf, made 2022-11-17, the map linked on https://pianidibobbio.com/it/ski-area/mappa/bobbio-valtorta today; same file as skimap.org 23326): 12 lifts, A to N",
+ "signs_note": "The resort uses European piste colours and our map draws them that way: red as red, blue as blue.",
+ "way_ratings": {
+  "125239647": 1,
+  "127008976": 1,
+  "128146484": 1,
+  "467801142": 2,
+  "847533099": 1,
+  "1123076448": 1,
+  "1123076449": 1,
+  "1123076451": 1,
+  "1123076452": 1,
+  "1123115395": 2,
+  "1123115396": 2,
+  "1360725068": 2
+ },
+ "way_ratings_note": "12 'Piani di Bobbio - Valtorta' (red) and 13 'Valtorta - Piani di Bobbio' (blue) are two runs whose names hold the same words, which the name match confuses; each piece is pinned to its own colour in the map's legend."
+}

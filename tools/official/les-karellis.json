@@ -1,6 +1,7 @@
 {
- "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "the resort's piste map, karellis.com/wp-content/uploads/Plan-des-pistes-2023-compresse.pdf (the one its plan-des-pistes page links, made 2023-09-25; key très facile green, facile blue, difficile red, très difficile black), read 2026-12-22 from a 400 dpi render. The resort's live map (leskarellis.digisnow.app) is closed to automated clients by its robots.txt and was not used.",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
  "runs": {
   "Achères": 2,
   "Arpons": 1,
@@ -29,7 +30,12 @@
   "Vé": 2,
   "lac": 0
  },
- "scheme": "colour",
+ "runs_note": "Replaces the source of the earlier list (a skimap.org copy of the same map): every rating read again from the resort's own PDF, and all agree. Mottes is red: the map has a red 'mottes' from the Pointe des Chaudannes and a blue 'mottes' under the Arpons drag; the harder colour is kept for the name. The map's 'les chamois' is Combe des Chamois. 'lac' and 'Lac' are both the green Lac.",
+ "left_untraced": [
+  "Talière"
+ ],
+ "left_untraced_note": "Talière (blue, from the Bec de l'Aigle to the Plateau de Vinouve) has no OpenStreetMap line of that name; to trace at the rebuild.",
+ "changes": [],
  "keep_ways": {
   "136124200": "unnamed piece the lift network needs (hiding it failed the connection tests)"
  }

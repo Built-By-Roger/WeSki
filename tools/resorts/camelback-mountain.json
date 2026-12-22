@@ -58,6 +58,77 @@
   "Cool Moor": "Coolmoor",
   "Julius Caeser": "Julius Caesar",
   "Little Ceasar": "Little Caesar",
-  "Old Main Lane": "Old Main Line"
- }
+  "Old Main Lane": "Old Main Line",
+  "Oak Groove": "Oak Grove"
+ },
+ "as_runs": [
+  "389487908",
+  "389556918",
+  "389556920"
+ ],
+ "split_ways": {
+  "52014466": [
+   [-75.3457427, 41.0492533],
+   "Nile Mile",
+   "Trails End"
+  ],
+  "389484360": [
+   [-75.3522301, 41.0453498],
+   "Kartrite's Connection",
+   "Honeymoon"
+  ],
+  "389556929": [
+   [-75.3541076, 41.0493045],
+   "Lower Cleopatra",
+   "Home Again"
+  ]
+ },
+ "extra_trails": [
+  {
+   "name": "Pokawachne Pass",
+   "pts": [
+    [-75.347608, 41.043927],
+    [-75.347525, 41.0448],
+    [-75.347465, 41.04534],
+    [-75.347436, 41.045699]
+   ]
+  },
+  {
+   "name": "Racer's Edge",
+   "pts": [
+    [-75.350026, 41.050171],
+    [-75.349876, 41.050507],
+    [-75.349629, 41.050763],
+    [-75.349431, 41.050789]
+   ]
+  },
+  {
+   "name": "Evergreen Alley",
+   "pts": [
+    [-75.356065, 41.047156],
+    [-75.356327, 41.047722],
+    [-75.356415, 41.048289],
+    [-75.356621, 41.04859]
+   ]
+  },
+  {
+   "name": "Rabbit Hole",
+   "pts": [
+    [-75.352853, 41.044395],
+    [-75.353295, 41.044889],
+    [-75.353633, 41.045286],
+    [-75.353868, 41.045494]
+   ]
+  },
+  {
+   "name": "Cold Shoulder",
+   "pts": [
+    [-75.360373, 41.046337],
+    [-75.359998, 41.046731],
+    [-75.359685, 41.047061],
+    [-75.359473, 41.047164]
+   ]
+  }
+ ],
+ "extra_note": "Five runs on the 2026-27 trail map and the resort's snow report are not in OpenStreetMap and are drawn by hand from the trail map over the aerial photo (approximate): Pokawachne Pass (beside the Stevenson Express lift from the summit to Pharaoh), Racer's Edge (from the foot of Pocono Raceway to the Raceway lift's base), Evergreen Alley (between Sullivan Trail and the Black Bear 6 lift, down to John Bailey), Rabbit Hole (from Upper Cleopatra down to Big Pocono) and Cold Shoulder (from Birches to Laurel Glade on the outer edge). Three map names are parts of longer OpenStreetMap runs, split where the trail map's markers sit: Trails End (the last part of Nile Mile, to the base), Kartrite's Connection (the top of Honeymoon, from the Julius Caesar and Upper Marc Antony junction past the start of Lower Marc Antony) and Home Again (the lower part of Lower Cleopatra, from its turn above the pond to the base)."
 }

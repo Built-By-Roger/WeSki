@@ -50,5 +50,8 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "rename": {
+  "Aiglr royal": "Aigle Royal"
  }
 }

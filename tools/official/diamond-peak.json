@@ -1,6 +1,6 @@
 {
- "source": "Diamond Peak trail map (skimap.org, the resort's own map)",
- "fetched": "2026-12-14",
+ "source": "Diamond Peak's own mountain report (diamondpeak.com/the-mountain/mountain-report, every trail typed as Easier, More Difficult or Most Difficult) and its 2023-24 trail map PDF, the one the resort shows (diamondpeak.com/the-mountain/trail-map); the two agree on every trail",
+ "fetched": "2026-12-22",
  "runs": {
   "Battleborn": 2,
   "Chute": 2,
@@ -28,7 +28,9 @@
   "The Great Flume": 1,
   "Thunder": 2,
   "Upper Show Off": 2,
-  "Wiggle": 1
+  "Wiggle": 1,
+  "Golden Eagle Bowl": 2,
+  "Solitude Canyon": 3
  },
  "blue_black": [],
  "lifts": [
@@ -38,5 +40,16 @@
   "Red Fox",
   "Ridge",
   "School House"
+ ],
+ "runs_note": "The resort has one black diamond level. Solitude Canyon has a black diamond on the map, but the report lists it among the off-piste tree runs, so it keeps the live map's double black. The 13 glade zones (advanced or expert) are only letters on the map and are not traced. Battleborn, Corkshrew, O. God are Battle Born, Corkscrew, O God on the report.",
+ "changes": [
+  {
+   "run": "Golden Eagle Bowl",
+   "from": 3,
+   "to": 2,
+   "source": "mountain report (typed: Most Difficult) and trail map (one black diamond)",
+   "date": "2026-12-22",
+   "method": "two resort sources"
+  }
  ]
 }

@@ -2,32 +2,32 @@
  "id": "red-river",
  "name": "Red River",
  "trail_map": {
-  "season": null,
+  "season": "2025-26",
   "year": 2025,
-  "source": "Red River Ski Area trail maps, front side with map key and backside (skimap.org maps 45701 and 45702, 2025), read by hand from enlarged crops; line colour",
-  "url": null,
+  "source": "Red River Ski Area's own trail map (2025 edition, still current on its site) and its snow report",
+  "url": "https://www.redriverskiarea.com/upload/photos/page_70_rr_winter_2025_trailmap_final_combo.pdf",
   "skimap_area": "333",
-  "skimap_map": null,
-  "read_on": "2026-11-23"
+  "skimap_map": "45701",
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Red River Ski Area trail maps, front side with map key and backside (skimap.org maps 45701 and 45702, 2025), read by hand from enlarged crops; line colour",
-  "fetched": "2026-11-23"
+  "source": "Red River Ski Area's own trail map 2025 (redriverskiarea.com/upload/photos/page_70_rr_winter_2025_trailmap_final_combo.pdf, made 2025-10-21, still the map on the resort's interactive trail map page on 2026-12-22; the same map as skimap.org 45701 and 45702), read by hand from enlarged crops, line col",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-11-23"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "naip"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "all 63 rated trails on the resort's snow report agree; Little Blue named (way 331312352); Purkapiles Secret Trail is one trail"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

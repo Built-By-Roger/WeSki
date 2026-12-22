@@ -1,6 +1,6 @@
 {
- "source": "Buck Hill trail map 2025 (skimap 44048)",
- "fetched": "2026-12-14",
+ "source": "Buck Hill trail map 2025-26 on the resort's own site (buckhill.com, Winter Trail Map, read 2026-12-22), trail list with signs; Deer Run from the resort's 2022 map on the same site",
+ "fetched": "2026-12-22",
  "runs": {
   "Crossroads": 2,
   "Milk Run": 2,
@@ -12,7 +12,14 @@
   "Teacher's Pet": 1,
   "The Knob": 1,
   "Warner's Way": 1,
-  "Woodchuck Way": 0
+  "Woodchuck Way": 0,
+  "Deer Run": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "runs_note": "Teacher's Pet was green on the 2022 map and is blue now. Deer Run (blue) is on the 2022 map only.",
+ "missing_note": "Dash's Drop (7, blue) and Coyote Cutoff (14, green) are on the resort's map but not in OpenStreetMap.",
+ "kept_harder": {
+  "Little Jibber": "The 2025-26 list signs run 12 green, but the map draws the Little Jibber terrain park (small to large features) over it, and in 2022 it was a park only. The harder rating is kept.",
+  "Redtail Ridge": "Run 10 is blue, and so is the upper piece. The lower piece (749919241) lies under the Redtail Ridge terrain park (medium and large features), so its harder rating is kept."
+ }
 }

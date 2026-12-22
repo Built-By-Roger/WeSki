@@ -1,6 +1,6 @@
 {
- "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "resort's own piste map 2025-26 (skimap.org map 39099, files.skimap.org/xv5whizq804a6xvckots33b47nt8.pdf, made 2025-10-01), read by hand 2026-12-15 and again in full 2026-12-22; names missing from it taken from the 2021-22 map (skimap.org map 22758)",
+ "fetched": "2026-12-22",
  "runs": {
   "Aigles": 1,
   "Aiglons": 1,
@@ -10,14 +10,16 @@
   "Cabane": 1,
   "Cap de Pales": 2,
   "Cap des Hittes": 3,
+  "Chevriers": 2,
   "Col": 1,
   "Col de la Flamme": 1,
-  "Combe de Magnéras": 1,
   "Combe de la Flamme": 1,
+  "Combe de Magnéras": 1,
   "Courbes de Serre Doumenge": 1,
   "Courbes de Serre Doumenges": 1,
   "Crêtes du Boum": 1,
   "Descente": 2,
+  "Dos du Géant": 2,
   "Estives de Serre Doumenge": 2,
   "Faucons": 3,
   "Faucons Bas": 2,
@@ -26,18 +28,21 @@
   "Grande Traverse Haut": 0,
   "Lumière basse": 2,
   "Lumière haute": 2,
+  "Lumières": 2,
   "Marmottes": 2,
   "Palombes": 1,
   "Perdrix": 1,
   "Piste 007": 1,
+  "Pla de l'Hourgade": 1,
   "Prat": 2,
   "Privilège": 0,
   "Pène Nère": 3,
+  "retour Privilège": 1,
   "Solène": 3,
   "Sources": 1,
   "Stade de Slalom": 2,
-  "Traverse Rouge": 2,
   "Traverse des Estives": 2,
+  "Traverse Rouge": 2,
   "Traverse vive": 1,
   "Traversée des Isards": 1,
   "Val de Montségu 1": 3,
@@ -45,8 +50,29 @@
   "Val des Agudes": 1,
   "Val des Lumières": 2,
   "Vallée Blanche": 2,
-  "retour Privilège": 1,
   "Éperviers": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "map_names": {
+  "Circuit des Palombes Haut": "Palombes",
+  "Carroussel": "Privilège"
+ },
+ "runs_note": "Checked in full 2026-12-22 against the 2025-26 map. Every listed run's colour matches OpenStreetMap or is harder. Solène is red on the 2021-22 map and black inside the marked off-piste (freeride) zone on 2025-26: black kept. Val de Montségu 1 and 2 are black lines in that freeride zone. Dos du Géant (OpenStreetMap blue) is red on the 2021-22 map: red. Chevriers is red on 2021-22 next to the blue Alouette: red. Lumières and Pla de l'Hourgade take their 2021-22 colours (red, blue); 2025-26 prints Lumière haute and basse and runs Traverse Vive down to the Fun Slope there. Not drawn on the 2025-26 map, kept for the owner because only one source shows them gone: Chevriers, Dos du Géant (both on 2021-22), Soulit and Petite Vallée (on neither map), and Lagopèdes (black on 2021-22, not in OpenStreetMap). Isards is the slope of the map's Snowcross area. Barbioules, Blanche-Neige, Carroussel and Front de Neige are the beginner zones at the two villages (lifts of those names); OpenStreetMap's Carroussel along the Carrousel lift is the map's green Privilège, Circuit des Palombes Haut the blue Palombes (Palombes Haut on 2021-22). The Snowcross, Family Park, Fun Slope and Snow Park are attractions.",
+ "changes": [
+  {
+   "run": "Dos du Géant",
+   "from": 1,
+   "to": 2,
+   "way": 217589664,
+   "source": "2021-22 piste map (skimap.org map 22758): red line labelled Dos du Géant (Difficile); not drawn on the 2025-26 map",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 2,
+    "by": "independent reader given only the map crop and legend (95%)",
+    "date": "2026-12-22"
+   }
+  }
+ ]
 }

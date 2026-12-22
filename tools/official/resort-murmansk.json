@@ -1,6 +1,6 @@
 {
- "source": "skimap 49634 (resort's 2026-27 map, runs numbered as on the map, colours in the legend)",
- "fetched": "2026-12-15",
+ "source": "Bolshoy Vudyavr 2026-27 trail map (skimap.org 49634; the same season's map is on bigwood.ru/map/), printed run list with number, colour and length; bigwood.ru/map/ run table (numbers, lengths, heights), read 2026-12-22",
+ "fetched": "2026-12-22",
  "runs": {
   "1": 1,
   "10": 2,
@@ -27,7 +27,40 @@
   "7": 1,
   "8": 1,
   "9": 2,
-  "У": 0
+  "У": 0,
+  "19": 1,
+  "33": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "changes": [
+  {
+   "run": "19",
+   "from": 1,
+   "to": 0,
+   "way": "1339917334",
+   "source": "Printed run list on the 2026-27 map: 19 is blue, 350 m; bigwood.ru/map/ run table: 19, north side, 425 to 390 m. The map's run 19 lies beside lift K7, 430 to 387 m.",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 0,
+    "by": "independent general-purpose agent given only the printed run list",
+    "date": "2026-12-22"
+   }
+  }
+ ],
+ "lifts": [
+  "К1",
+  "К2",
+  "К3",
+  "К4",
+  "К5",
+  "K6",
+  "К7",
+  "Ленточный подъемник К8",
+  "К9",
+  "К10",
+  "Подъёмник СШОР"
+ ],
+ "runs_note": "Hand check 2026-12-22: all 28 printed runs read by two readers; the 26 stored colours agree. Added 19 (blue) and 33 (black, new, 1800 m from the summit; OpenStreetMap has no line for it). Lift K1 is not on the 2026-27 map but is on the resort's lift status page (bigwood.ru/cablecar/), so it stays. K6 is a combined gondola and chairlift; OpenStreetMap has it as a chairlift. The unnamed way 396356615 (1217 m, blue) lies where the map draws the upper part of 17: to name at the next rebuild. The red dashed line by the СШОР chair is a race slope, open when there is no training."
 }

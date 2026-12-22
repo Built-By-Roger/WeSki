@@ -1,24 +1,21 @@
 {
- "checked": "2026-12-13",
+ "checked": "2026-12-22",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
  "unreachable": {},
  "dead_end": {
-  "(unnamed run 154)": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Abfahrtsroute Lax ab Galvera Tal": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "79 Abfahrtsroute Lax ab Galvera Tal": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "(unnamed run 157)": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "(unnamed run 158)": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
+  "79": "the valley run down to Lax village; the resort's lift list has no lift at Lax, so it ends there (the way back is by train or bus)",
+  "Abfahrtsroute Lax ab Galvera Tal": "the resort's valley ski route to Lax (number 79 on its list); the resort's lift list has no lift at Lax, so it ends there (the way back is by train or bus)",
+  "79 Abfahrtsroute Lax ab Galvera Tal": "the short top piece of the same valley route to Lax; the resort's lift list has no lift at Lax, so it ends there (the way back is by train or bus)"
  },
  "outside_core": {},
  "lift_end": {
-  "Mörel - Ried Mörel (top)": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Mörel - Ried Mörel (base)": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Betten Talstation - Betten Dorf (top)": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Betten Talstation - Betten Dorf (base)": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
+  "Mörel - Ried Mörel (top)": "valley cable car between Mörel and Ried-Mörel, below the ski area; no run reaches either station",
+  "Mörel - Ried Mörel (base)": "valley cable car between Mörel and Ried-Mörel, below the ski area; no run reaches either station",
+  "Betten Talstation - Betten Dorf (top)": "valley cable car between Betten station and Betten village, below the ski area; no run reaches either station",
+  "Betten Talstation - Betten Dorf (base)": "valley cable car between Betten station and Betten village, below the ski area; no run reaches either station"
  },
  "uphill": {},
  "doubled": {
-  "Fotostart (Skiline) ~ Riederfurka": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Die Abfahrt ~ frühere rote Piste Brunnegga Grat": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
+  "Fotostart (Skiline) ~ Riederfurka": "the Skiline photo start is a marked stretch on the Riederfurka run itself, mapped as its own way in OpenStreetMap"
  }
 }

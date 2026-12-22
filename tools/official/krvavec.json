@@ -1,0 +1,87 @@
+{
+ "runs": {
+  "Ror": 2,
+  "Luža za začetnike": 1,
+  "Hanek": 2,
+  "Dom - Gospinca (freeride)": 4,
+  "Dom - Tiha dolina": 2,
+  "Otroška": 1,
+  "Dom - Kriška planina": 1,
+  "Vrh Krvavca - Gradišče - Tiha dolina": 1,
+  "Njivice - Gradišče": 2,
+  "Spomladanska proga": 1,
+  "Zvoh": 2,
+  "Gradišče - Tiha dolina": 2,
+  "Njivice 1": 3,
+  "Poligon Triglav: FIS race course": 2,
+  "Proga Jureta Koširja": 2,
+  "Vrh Krvavca - plato - Tiha dolina": 2,
+  "INTERSPORT proga": 2,
+  "Njivice 2": 3,
+  "Kržišče A": 1,
+  "Kržišče B": 2,
+  "Neteptana Gospinca (freeride)": 2
+ },
+ "source": "RTC Krvavec's live run list (www.rtc-krvavec.si/krvavec-live, read 2026-12-22, updated that morning): number, name and colour circle of each run; checked against the Krvavec winter piste map (www.rtc-krvavec.si/assets/img/ski-map-krvavec.webp, on the same page), which has numbers and colours only. Both give the same colour for every run they share.",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "runs_note": "Colours: blue, red, black. 4 Dom - Gospinca (freeride) is black on the list and a broken black line on the map: kept as a ski route (class 4), as our map has it.",
+ "piste_numbers": {
+  "Ror": "1",
+  "Luža za začetnike": "2",
+  "Hanek": "3",
+  "Dom - Gospinca (freeride)": "4",
+  "Dom - Tiha dolina": "5",
+  "Otroška": "7",
+  "Dom - Kriška planina": "9",
+  "Vrh Krvavca - Gradišče - Tiha dolina": "10",
+  "Njivice - Gradišče": "11",
+  "Spomladanska proga": "12",
+  "Zvoh": "13",
+  "Gradišče - Tiha dolina": "15",
+  "Njivice 1": "16",
+  "Poligon Triglav: FIS race course": "17, 17b",
+  "Proga Jureta Koširja": "17a",
+  "Vrh Krvavca - plato - Tiha dolina": "18",
+  "INTERSPORT proga": "18a",
+  "Njivice 2": "19",
+  "Kržišče A": "21",
+  "Kržišče B": "22"
+ },
+ "map_names": {
+  "Kržišče 1": "Kržišče A",
+  "Kržišče 2": "Kržišče B",
+  "Gradišče - Tiha dolina (odcep)": "Gradišče - Tiha dolina"
+ },
+ "map_names_note": "Kržišče 1 (blue) and 2 (red) are 21 Kržišče A (blue) and 22 Kržišče B (red). Gradišče - Tiha dolina is 15, red on the resort's map but not on the live list. Its branch (odcep, way 1116078651) lies where the map draws 15a in orange, the Krvavec snow park, which the live list has as a red 'Snežni park': kept red; whether to show it as a park is for the rebuild. The unnamed black way 32547344 under the Zvoh chair is 14, black on both (the list calls 14 and 20 only 'Smučarska proga', ski run).",
+ "changes": [
+  {
+   "run": "INTERSPORT proga (way 1116078658)",
+   "from": 2,
+   "to": 1,
+   "source": "RTC Krvavec's live run list (www.rtc-krvavec.si/krvavec-live, read 2026-12-22, updated that morning): 18a INTERSPORT proga, red circle, the only run of that name; Krvavec winter piste map (www.rtc-krvavec.si/assets/img/ski-map-krvavec.webp, on the same page): 18a and 18b both red, and every line from the plateau to Tiha dolina is red. The other half of the run (way 1116078659) was already red on our map.",
+   "date": "2026-12-22",
+   "method": "typed list, exact name match; made easier"
+  }
+ ],
+ "not_runs": {
+  "Loacker park": "8, snow park at the Luža drag",
+  "Snežni park": "snow park"
+ },
+ "missing_note": "On the resort's list, not on our map: 6 Neteptana Gospinca (red, ungroomed freeride), 12 Spomladanska proga (blue, the outer loop from Gradišče to Tiha dolina; our one blue loop there carries the name of 10) and 20 (red, from the top of Krvavec). To draw at the rebuild.",
+ "not_on_list_note": "Panorama (way 1116080845, red, 819 m) is on neither resort source under that name; it runs down the Gospinca slope and may be 6 Neteptana Gospinca (red). Panorama is also the name of a summer bike trail there. Kept red until that is settled.",
+ "lifts": [
+  "Kabinska žičnica Krvavec",
+  "Gospinca",
+  "Tiha dolina",
+  "Vrh Krvavca",
+  "Njivice 1",
+  "Njivice 2",
+  "Zvoh",
+  "Kriška planina",
+  "Luža",
+  "Križišče 1",
+  "Križišče 2"
+ ],
+ "lifts_source": "live lift list (13, the two others are the children's belts K Gospinca and L Kriška planina, on our map as Magic carpet) and the map's legend"
+}

@@ -372,5 +372,20 @@
   "Brunellenfeld": "the map's Brunelle chair (ref H5)",
   "Streiteckmulde": "the map's 'B6 Förderband / magic carpet' (ref B6), a moving carpet",
   "Pulverturm": "a moving carpet in the Hahnenkamm children's area (resort's A7); OpenStreetMap's carpets there are named Starthaus (A6) and Märchenwald (A7), so it is one of those"
- }
+ },
+ "way_ratings": {
+  "1577194172": 4
+ },
+ "way_ratings_note": "2026-12-22, KitzSki piste map 2024 (skimap.org 34909): 1577194172 is one of the orange dashed ski routes at the Maierlbahn, Kirchberg. 32a Hieslegg (90647712) has 'Skiroute' in OpenStreetMap only: the resort's map draws it as an ordinary red piste and its list pairs it with 32, red. It stays red.",
+ "changes": [
+  {
+   "run": "Skiroute",
+   "way": 1577194172,
+   "from": 2,
+   "to": 4,
+   "source": "KitzSki piste map 2024 (skimap.org 34909)",
+   "date": "2026-12-22",
+   "method": "position on the map; harder"
+  }
+ ]
 }

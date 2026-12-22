@@ -1,6 +1,6 @@
 {
- "source": "Ski Area San Pellegrino live piste list with difficulty, skiareasanpellegrino.it/skiarea/piste-e-impianti, fetched 2026-12-15; checked against the 2026-27 piste map legend (skimap.org 47421)",
- "fetched": "2026-12-15",
+ "source": "Ski Area San Pellegrino live piste and lift status table with a difficulty icon per piste (skiareasanpellegrino.it/skiarea/piste-e-impianti, classes difficolta_a/r/n = blue/red/black), and the same page's piste descriptions, 2026-12-22. Earlier read: the same table, 2026-12-15, checked against the 2026-27 piste map legend via skimap.org 47421, which is no longer used as a source",
+ "fetched": "2026-12-22",
  "runs": {
   "Campagnola": 1,
   "Campigol": 1,
@@ -13,8 +13,9 @@
   "Col Margherita - Lago Cavia": 2,
   "Costabella": 2,
   "Del Passo": 1,
+  "Falcade X-Cross": 2,
   "Fuchiade": 1,
-  "Innamorati": 1,
+  "Innamorati": 2,
   "La Volata": 3,
   "Laresei": 2,
   "Le Buse - Molino (Rossignol)": 3,
@@ -28,18 +29,36 @@
   "Panoramica (Cyber)": 2,
   "Paradiso": 1,
   "Plateau": 2,
+  "Rabbit Skicross": 1,
   "Raccordo Ciadin": 2,
   "Raccordo Costabella": 2,
   "Raccordo Del Passo": 1,
+  "Raccordo Monzoni": 2,
   "Raccordo Pradazzo - Zingari": 1,
+  "Raccordo Zingari - Lago Cavia": 2,
   "Saline": 1,
   "Saline - Lago Cavia": 2,
+  "Skicross Monzoni": 2,
   "Variante Cima Uomo": 2,
   "Variante del Gigio": 2,
   "Zingari": 2
  },
  "scheme": "colour",
  "not_runs": {
-  "Snowpark Ciadin": "terrain park"
- }
+  "Snowpark Ciadin": "terrain park",
+  "Blanco Funslope": "fun slope (park), blue on the status table",
+  "Blanco Funpark": "terrain park",
+  "Falcade Funpark": "terrain park"
+ },
+ "runs_note": "The 2026-12-22 table shows 40 Col Margherita and 30 Le Buse - Molino (Rossignol) as red; both stay black. The same page's description calls Col Margherita black (\"Col Margherita (Nera)\", race-approved, three steep pitches), and an easier change for Le Buse - Molino needs a second read (owner item). Added from the table: Rabbit Skicross (blue), Skicross Monzoni, Raccordo Monzoni, Raccordo Zingari - Lago Cavia and Falcade X-Cross (red). Matinet is kept from the earlier read. Innamorati (11.5 km, Col Margherita to Falcade) is described by the resort as red/blue: shown red, the harder",
+ "changes": [
+  {
+   "run": "Innamorati",
+   "from": 1,
+   "to": 2,
+   "source": "skiareasanpellegrino.it piste page: description 'Innamorati, Difficoltà: Rossa/Blu' (the status table shows blue)",
+   "date": "2026-12-22",
+   "method": "where the resort gives a run two colours, the harder is kept; one read is enough for a harder change"
+  }
+ ]
 }

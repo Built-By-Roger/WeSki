@@ -3,20 +3,20 @@
  "name": "Whitewater",
  "trail_map": {
   "season": "2026-27",
-  "year": null,
-  "source": "Whitewater 2026-27 trail map (skimap.org map 48860, the resort's own map): its printed trail lists for Raven, Summit and Glory, 2026-11-23",
-  "url": null,
+  "year": 2026,
+  "source": "Whitewater 2026-27 trail map (skimap.org map 48860, the resort's own map): its printed trail lists for Raven, Summit and Glory, 2026-11-23; read again in full 2026-12-22 (all 118 printed names agree)",
+  "url": "https://files.skimap.org/0u9ae9kne3lry6nlxsip2mp16pjk.png",
   "skimap_area": "59",
   "skimap_map": "48860",
-  "read_on": "2026-11-23"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Whitewater 2026-27 trail map (skimap.org map 48860, the resort's own map): its printed trail lists for Raven, Summit and Glory, 2026-11-23",
-  "fetched": "2026-11-23"
+  "source": "Whitewater 2026-27 trail map (skimap.org map 48860, the resort's own map): its printed trail lists for Raven, Summit and Glory, 2026-11-23; read again in full 2026-12-22 (all 118 printed names agree)",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-11-23"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (30 m 59%, 1 m lidar 41%)"
@@ -26,7 +26,7 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
+  "date": "2026-12-22",
   "note": null
  },
  "questions": [],

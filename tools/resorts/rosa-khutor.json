@@ -31,7 +31,13 @@
   490758508,
   781636085,
   1021393395,
-  1021393402
+  1021393402,
+  451858277,
+  329346916,
+  549162052,
+  404919882,
+  404919883,
+  467819348
  ],
  "osm_bbox": [
   40.276,
@@ -59,5 +65,12 @@
  "two_way_lifts": [
   "Olympia",
   "Strela"
- ]
+ ],
+ "include_ways_note": "2026-12-22: 451858277 Тироль (gondola), 329346916 Соло (carpet), 549162052 Дафна (chair), 404919882 and 404919883 the two snowpark drag lifts: on the resort's live lift list and in OpenStreetMap, but not drawn before; 467819348 Орёл (Oryel), a black run on the resort's list that ends beside Ozernaya without sharing a node, so the build did not reach it",
+ "isolated_lifts": [
+  "Tirol"
+ ],
+ "isolated_notes": {
+  "Tirol": "rule: not joined to the rest of the lifts on the map"
+ }
 }

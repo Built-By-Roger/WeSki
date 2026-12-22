@@ -1,25 +1,36 @@
 {
- "source": "resort trail map (skimap.org 49857), colour scheme",
- "fetched": "2026-12-15",
+ "source": "piste list of Ski Center Lavarone on alpecimbra.it (Piste Ski Center Lavarone, 157-0), the Alpe Cimbra ski area's site that the resort's own lavaroneski.it links to for its pistes: code, type Azzurra/Rossa/Nera, name, length and drop of each piste",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
  "runs": {
-  "Avez del Prinzep": 3,
-  "Baby": 1,
-  "Bertoldi": 1,
-  "Fratelle": 1,
-  "Le Cogole": 1,
-  "Le Stock": 1,
-  "Prack": 1,
-  "Rivetta": 2,
-  "Skiweg Laghetto": 1,
-  "Skiweg Nannufaro": 1,
-  "Skiweg Ninfea": 1,
-  "Skiweg Vivaio": 1,
-  "Sonneck": 1,
-  "Tablat": 2,
-  "Torion": 1,
-  "Ust": 2,
   "Vesan Primi Passi": 1,
-  "Vezzena": 1
+  "Vezzena": 1,
+  "Campo Scuola Basson": 1,
+  "Fratelle": 1,
+  "Rivetta": 2,
+  "Torion": 1,
+  "Avez del Prinzep": 3,
+  "Nannufaro - skiweg collegamento": 1,
+  "Ninfea - skiweg collegamento": 1,
+  "Vivaio - skiweg collegamento": 1,
+  "Laghetto - skiweg collegamento": 1,
+  "Le Cogole": 1,
+  "Ust": 2,
+  "Prack": 1,
+  "Sonneck": 1,
+  "Bertoldi": 1,
+  "Le Stock": 1,
+  "Tablat": 2,
+  "Cisk 1-2": 1,
+  "Masador 1-2": 1
  },
- "scheme": "colour"
+ "map_names": {
+  "Skiweg Nannufaro": "Nannufaro - skiweg collegamento",
+  "Skiweg Ninfea": "Ninfea - skiweg collegamento",
+  "Skiweg Vivaio": "Vivaio - skiweg collegamento",
+  "Skiweg Laghetto": "Laghetto - skiweg collegamento"
+ },
+ "notes": [
+  "2026-12-22: replaces the skimap.org reading; every rating on our map agrees (0 different). The list has no green: beginner areas are Azzurra. Tubing 1-2 and Moos (pista slitte) are tubing and sledge runs, not ski pistes. OSM's Baby (blue) and Lait primi passi 1-2 (green) are not in the list by those names and are left as drawn. No lift list set."
+ ]
 }

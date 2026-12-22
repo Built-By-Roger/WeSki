@@ -1,11 +1,13 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "Hemavan's own 2026-27 piste map (hemavan.nu/pistkartor, Hemavan_Pist_3.5, December 2026), its printed run list read by hand 2026-12-22 and again by a second reader; earlier the 2021 map (skimap.org)",
+ "fetched": "2026-12-22",
  "runs": {
   "Björkbacken": 1,
   "Bäcken": 0,
+  "Bäckravinen": 1,
   "Carl Philip": 0,
   "Centrumbacken": 2,
+  "Direkten": 0,
   "Drottningen": 2,
   "Familjebacken": 0,
   "Fjällforsbacken": 1,
@@ -14,18 +16,54 @@
   "Gnagaren": 0,
   "Hemresan": 1,
   "Hotellbacken": 2,
+  "Hotellstråket": 0,
   "Jungfrurännan": 1,
+  "Kungspassagen": 0,
   "Lenny": 0,
+  "Lilla Skogis": 1,
+  "Madeleine": 0,
   "Mellanbacken": 2,
   "Mortsen": 2,
   "Mossan": 0,
+  "Myrstigen": 0,
   "Norrstråket": 0,
   "Orren": 1,
   "Prinsen": 2,
+  "Ripslaget": 0,
   "Rödingen": 2,
   "Skistreeten": 0,
+  "Snabbrännan": 1,
+  "Snedspåret": 0,
   "Snobben": 3,
-  "Träningspasset": 2
+  "Syterbacken": 2,
+  "Sytervyn": 1,
+  "Träningspasset": 2,
+  "Victoriafallet": 2,
+  "Videstigen": 0,
+  "Västlöpan": 0,
+  "Woodstock": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "map_names": {
+  "Viktoriafallet": "Victoriafallet",
+  "Lila skogis": "Lilla Skogis"
+ },
+ "changes": [
+  {
+   "run": "Viktoriafallet",
+   "from": 3,
+   "to": 1,
+   "way": "1359398194",
+   "source": "Hemavan's own piste map, December 2026 (hemavan.nu/pistkartor): 16 Victoriafallet, red in the list and on the drawing, from the summit down the left side; one run of this name. OpenStreetMap has it as a freeride route.",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 1,
+    "by": "independent reader agent given only the map",
+    "date": "2026-12-22"
+   }
+  }
+ ],
+ "runs_note": "Hand check 2026-12-22: all 40 runs of the new map are here; the 24 rated before all agree with it. Mortsen (red above, blue below) and Snobben (black above, blue below) carry two colours: the harder is kept for the whole run. Hotellstråket is green on the map, blue in OpenStreetMap (same level in directions). New and not in OpenStreetMap: lift Syterliften with run Syterbacken. The unnumbered lit red line from the gondola top to Snobben has no name on the map."
 }

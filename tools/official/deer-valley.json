@@ -1,6 +1,6 @@
 {
- "source": "Deer Valley trail report (resort feed, mtnpowder.com resortId 49)",
- "fetched": "2026-11-21",
+ "source": "Deer Valley trail report (resort feed, mtnpowder.com resortId 49) 2026-11-21, re-read 2026-12-22: the feed's BlueBlueSquare is the 2026-27 trail map's Advanced Intermediate (two blue squares, skimap.org 48005), kept as blue and marked blue-black (half a level above blue); Big Stick's lower part is advanced intermediate, so the whole run is marked; Viola left the feed and Pirate King joined it on the same line (Neptune Express top to its base, as the 2026-27 map labels it)",
+ "fetched": "2026-12-22",
  "runs": {
   "Age of Reason": 1,
   "Age of Reason (Lower)": 1,
@@ -73,6 +73,7 @@
   "Fortune Teller": 2,
   "Four Ply": 2,
   "Free Thinker": 2,
+  "Free Will": 1,
   "Gemini": 1,
   "Gilt Edge": 0,
   "Glencoe": 2,
@@ -99,6 +100,7 @@
   "Homeward Bound (Upper)": 0,
   "Humbug": 1,
   "Joker": 1,
+  "Jordanelle": 1,
   "June Bug": 0,
   "Kebob": 2,
   "Keno": 1,
@@ -168,23 +170,28 @@
   "Ophelia": 2,
   "Ore Cart": 1,
   "Orient Express": 2,
+  "Orion": 1,
   "Ottobahn": 1,
   "Overlooked": 1,
   "Papa Joe": 2,
   "Paradise": 2,
   "Pay Rock": 1,
   "Pearl": 0,
+  "Peeler": 1,
   "Peerless": 2,
+  "Perseverance": 1,
   "Perseverance Bowl": 2,
   "Persistance": 1,
   "Pinafore": 1,
   "Pinto": 1,
   "Pioche Access": 1,
+  "Pirate King": 0,
   "Primrose": 1,
   "Prospect": 0,
   "Quincy Knoll": 2,
   "Rattler": 2,
   "Rebellion": 2,
+  "Redemption": 1,
   "Reliance": 1,
   "Reward": 2,
   "Rising Star": 1,
@@ -231,26 +238,38 @@
   "Tug of War": 0,
   "Tug of War (Lower)": 0,
   "Tug of War (Upper)": 0,
+  "Tycoon": 1,
   "U Bet": 0,
   "Uno": 0,
-  "Viola": 0,
   "Walker": 0,
   "Waterloo": 1,
   "Webster": 0,
   "Welcome Stranger": 2,
   "White Owl": 2,
   "Wide West": 0,
+  "Wizard": 1,
   "Woodside": 0,
   "X-Files": 2,
   "Yaup": 1,
   "Yes You Do": 2,
   "Zebra Trees": 2
  },
- "blue_black": [],
+ "blue_black": [
+  "Big Stick",
+  "Free Will",
+  "Jordanelle",
+  "Orion",
+  "Peeler",
+  "Perseverance",
+  "Redemption",
+  "Tycoon",
+  "Wizard"
+ ],
  "same_as": {
   "Age of Reason (Lower)": "Age of Reason",
   "Age of Reason (Mid)": "Age of Reason",
   "Age of Reason (Upper)": "Age of Reason",
+  "Big Stick (Lower)": "Big Stick",
   "Big Stick (Upper)": "Big Stick",
   "Carbenite (Lower)": "Carbenite",
   "Carbenite (Upper)": "Carbenite",
@@ -258,6 +277,7 @@
   "Catch All (Upper)": "Catch All",
   "Clipper (Lower)": "Clipper",
   "Clipper (Upper)": "Clipper",
+  "Daly Chutes": "Daly Chute 1",
   "Deer Hollow (Lower)": "Deer Hollow",
   "Deer Hollow (Upper)": "Deer Hollow",
   "Green Monster (Lower)": "Green Monster",
@@ -268,6 +288,7 @@
   "Homeward Bound (Lower)": "Homeward Bound",
   "Homeward Bound (Mid)": "Homeward Bound",
   "Homeward Bound (Upper)": "Homeward Bound",
+  "Lily (Lower)": "Lily",
   "Lily (Upper)": "Lily",
   "Little Stick (Lower)": "Little Stick",
   "Little Stick (Mid)": "Little Stick",
@@ -286,8 +307,7 @@
   "Supreme (Lower)": "Supreme",
   "Supreme (Upper)": "Supreme",
   "Tug of War (Lower)": "Tug of War",
-  "Tug of War (Upper)": "Tug of War",
-  "Daly Chutes": "Daly Chute 1"
+  "Tug of War (Upper)": "Tug of War"
  },
  "lifts": [
   "Aurora",
@@ -596,5 +616,23 @@
   "Gumby Glade": "2026-11-23: traced, approximate.",
   "Four Ply": "2026-11-23: traced, approximate.",
   "Son of Rattler": "2026-11-23: traced, approximate."
+ },
+ "hide": {
+  "American Flag": {
+   "reason": "runs below the Snow Park base, outside the painted ski area boundary, to a surface lift the trail map does not paint; not on the resort's run list",
+   "sources": [
+    "Deer Valley 2026-27 trail map, skimap.org map 48005 (read 2026-12-22): not drawn",
+    "Deer Valley trail report feed, mtnpowder.com resortId 49 (2026-12-22): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Surface lift": {
+   "reason": "unnamed platter (OpenStreetMap way 1210150101) at the bottom of American Flag, below the Snow Park base and outside the painted boundary; not one of the resort's 33 lifts",
+   "sources": [
+    "Deer Valley 2026-27 trail map, skimap.org map 48005 (read 2026-12-22): not drawn",
+    "Deer Valley trail report feed, mtnpowder.com resortId 49 (2026-12-22): not in the lift list"
+   ],
+   "kind": "not_on_map"
+  }
  }
 }

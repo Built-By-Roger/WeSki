@@ -2,21 +2,21 @@
  "id": "jasna-low-tatras",
  "name": "Jasna Low Tatras",
  "trail_map": {
-  "season": null,
-  "year": null,
-  "source": "skimap.org trail map",
-  "url": null,
+  "season": "2026-27",
+  "year": 2026,
+  "source": "Jasná 2026-27 winter trail map (FIS Ski World Cup Jasná 2027 edition, skimap.org map 47892, files.skimap.org/c5f6g5yv9wx65sxe8unxjcsrmhzr.jpg), runs table 1 to 36a with colour dots and lift table A1 to C7, read by hand 2026-12-22",
+  "url": "https://files.skimap.org/c5f6g5yv9wx65sxe8unxjcsrmhzr.jpg",
   "skimap_area": "1955",
-  "skimap_map": null,
-  "read_on": "2026-12-15"
+  "skimap_map": "47892",
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "skimap.org trail map",
-  "fetched": "2026-12-15"
+  "source": "Jasná 2026-27 winter trail map (FIS Ski World Cup Jasná 2027 edition, skimap.org map 47892, files.skimap.org/c5f6g5yv9wx65sxe8unxjcsrmhzr.jpg), runs table 1 to 36a with colour dots and lift table A1 to C7, read by hand 2026-12-22",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
@@ -26,7 +26,7 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
+  "date": "2026-12-22",
   "note": null
  },
  "questions": [],

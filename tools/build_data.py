@@ -29,6 +29,8 @@ from pyproj import Transformer
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import substring
 
+from run_names import dkey as _dkey
+
 CELL = 14.0          # terrain grid spacing, metres
 MARGIN = 450.0       # margin around the resort features, metres
 
@@ -574,6 +576,9 @@ def main():
             return "peak"
         if t.get("amenity") == "parking":
             return "parking"
+        if t.get("tourism") == "information" and cfg.get("info_places") == "offices" \
+                and t.get("information") not in ("office", "visitor_centre"):
+            return None   # walking guideposts, boards and maps: not places on a ski map
         if t.get("shop") or t.get("leisure") or t.get("amenity") in ("cinema", "childcare") or t.get("tourism") == "information":
             return "service"
         if t.get("amenity") == "shelter":
@@ -585,6 +590,8 @@ def main():
         if "building" in t and t.get("name"):
             if t["name"] in lift_names and not poi_kind(t):
                 continue   # a lift's station building: its "(base)" and "(top)" places already name it
+            if cfg.get("building_places") == "tagged" and not poi_kind(t) and "Lodge" not in t["name"]:
+                continue   # car-free villages where every chalet carries a name: only buildings tagged as a place
             k = "lodge" if "Lodge" in t["name"] else (poi_kind(t) or "service")
             c = Polygon([loc(i) for i in nd]).centroid
             add_poi(t["name"], k, (c.x, c.y))
@@ -1288,7 +1295,7 @@ def drop_duplicates(trails, ways, elev, on_list=lambda n: None, separate=(), sha
         if t["name"] and on_list(t["name"]) is not None:
             listed.setdefault(_dkey(t["name"]), t["name"])
     for k in kept:
-        if k["name"] and on_list(k["name"]) is None and _dkey(k["name"]) in listed:
+        if k["name"] and on_list(k["name"]) is None and _dkey(k["name"]) and _dkey(k["name"]) in listed:
             k["name"] = listed[_dkey(k["name"])]
     # 3. stretches the config says two runs share: B is cut back to where it leaves A
     for an, bn in shared:
@@ -1334,16 +1341,6 @@ def drop_duplicates(trails, ways, elev, on_list=lambda n: None, separate=(), sha
         print(f"duplicate parts cut off ({len(trimmed)}): {', '.join(sorted(trimmed))}")
         print(f"runs drawn on another run, drawn once ({len(merged)}): {'; '.join(sorted(merged))}")
     return kept, new_ways
-
-
-def _dkey(name):
-    """A run's name for spotting duplicates: no accents, no leading article, "St." read as Saint
-    (OpenStreetMap has both "Emile Allais" and "Émile Allais", "Ours" and "Les Ours")."""
-    import unicodedata
-    s = unicodedata.normalize("NFKD", name or "").encode("ascii", "ignore").decode().lower()
-    s = re.sub(r"^(?:(?:les|le|la|the|der|die|das)\s+|l')", "", s.strip())
-    s = re.sub(r"\bst\b\.?\s*", "saint", s)
-    return re.sub(r"[^a-z0-9]+", "", s)
 
 
 def _densify(pts, step=10.0):

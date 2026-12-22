@@ -1,6 +1,6 @@
 {
- "source": "Trollhaugen trail map 2023-25 (skimap 24709)",
- "fetched": "2026-12-14",
+ "source": "Trollhaugen's own trail map (trollhaugen.com/trail-map, file of September 2024, current on 2026-12-22), read by eye",
+ "fetched": "2026-12-22",
  "runs": {
   "Bjorkedahl": 0,
   "Fall Line": 3,
@@ -30,5 +30,7 @@
   "Troll's End": 2,
   "Vesterdahl": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "second_source": "Trollhaugen trail map 2023-25 (skimap 24709)",
+ "runs_note": "All 27 rated trails agree with the map, and the counts match its key: 6 green, 10 blue, 10 black, 1 double black. The other three of its 30 trails are the parks Tomtebakken, Valhalla and Valgrind, which have no difficulty."
 }
