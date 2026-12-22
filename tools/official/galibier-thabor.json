@@ -1,6 +1,6 @@
 {
- "source": "Valloire and Valmeinier piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station galibier-thabor), 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "Valloire and Valmeinier piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station galibier-thabor), read 2026-12-15 and 2026-12-22; Moraine (red) and Primevère (green) added on 2026-12-22; runs on the 12-15 list but not on the 12-22 one are kept",
+ "fetched": "2026-12-22",
  "runs": {
   "AIRELLES": 2,
   "ANCOLIE": 0,
@@ -96,21 +96,29 @@
   "Violettes": 1,
   "Églantiers": 2,
   "Épilobes": 1,
-  "Éterlou": 2
+  "Éterlou": 2,
+  "Moraine": 2,
+  "Primevère": 0,
+  "Chamois": 2,
+  "Edelweiss": 2
  },
  "scheme": "colour",
  "lifts": [
+  "Arméra",
+  "Crête",
+  "Girodière",
+  "Lac de la Vieille",
+  "Sandonière",
+  "Saucette",
   "TAPIS DEBUTANT THIMEL",
   "TC BRIVE 1",
   "TC SETAZ",
   "TK CASSES",
   "TK CHATEAU RIPAILLE",
-  "TK CRETE",
   "TK GD PLATEAU",
   "TK PLAN PALAIS 1",
   "TK PLAN PALAIS 2",
   "TK PRE VAREL",
-  "TK SAUSSETTE",
   "TK SÉA",
   "TK VERNEYS",
   "TSD BRIVE 2",
@@ -119,16 +127,39 @@
   "TSD INVERSINS",
   "TSD JEUX",
   "TSD MONTISSOT",
-  "TSD SANDONIERE",
   "TSD VERNEYS",
-  "TSF ARMERA",
-  "TSF GIRODIERE",
   "TSF GROS CREY",
-  "TSF LAC VIEILLE",
   "TSF MONEUL",
   "TSF MOULIN BENJAMIN",
   "TSF PRE AYNARD",
   "TSF ROI",
   "TSF THIMEL"
- ]
+ ],
+ "lifts_source": "the Lumiplan bulletin's lift list (30 lifts, read 2026-12-22); six written in the map's spelling, where the bulletin adds the lift type (TK, TSD, TSF) and spells Saucette 'Saussette'",
+ "changes": [
+  {
+   "run": "Moraine",
+   "from": 3,
+   "to": 2,
+   "source": "Lumiplan bulletin 2026-12-22 (Moraine red) and the resort's piste map (static.valloire.net/app/uploads/2026/10/galibier-thabor.png), which draws Moraine red from the top of Sandonière to Rhodonière; OpenStreetMap had its 329 m lower piece (way 1006108168) black",
+   "date": "2026-12-22",
+   "method": "runs (bulletin name)"
+  }
+ ],
+ "notes": "Chamois and Edelweiss are not on the bulletin; both are drawn and labelled red on the resort's piste map (static.valloire.net/app/uploads/2026/10/galibier-thabor.png, uploaded 2026-10), above Valloire on either side of the Crêt de la Brive gondola, and added from it.",
+ "same_as": {
+  "AIRELLES": "Les Airelles",
+  "CHOULET": "Grand Choulet",
+  "LA MINE": "Mine",
+  "LES ARCOSSES": "Arcosses",
+  "PLAN PALAIS": "Stade de Plan Palais",
+  "SAUSSETTE": "Saucette",
+  "JOUBARBE": "Jourbarbe",
+  "GENEVRIERS": "Genévrier",
+  "NEUVACHE BAS": "Neuvache",
+  "NEUVACHE HAUT": "Neuvache",
+  "STADE THIMEL": "Stade Sétaz",
+  "STADE SLALOM 1800": "Stade"
+ },
+ "same_as_note": "The bulletin of 2026-12-15 lists closed runs in capitals under slightly different names; each pair has the same colour. Joubarbe is OpenStreetMap's Jourbarbe; Neuvache bas and haut are the two halves of the one Neuvache; Stade Thimel is the stadium at Thimel that OpenStreetMap names Stade Sétaz (blue, beside the boardercross, as on the resort's map); Stade Slalom 1800 is the Ph. Baudin stadium at Valmeinier 1800 beside Pré Aynard, OpenStreetMap's Stade (red)."
 }

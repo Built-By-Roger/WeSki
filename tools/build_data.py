@@ -574,6 +574,9 @@ def main():
             return "peak"
         if t.get("amenity") == "parking":
             return "parking"
+        if t.get("tourism") == "information" and cfg.get("info_places") == "offices" \
+                and t.get("information") not in ("office", "visitor_centre"):
+            return None   # walking guideposts, boards and maps: not places on a ski map
         if t.get("shop") or t.get("leisure") or t.get("amenity") in ("cinema", "childcare") or t.get("tourism") == "information":
             return "service"
         if t.get("amenity") == "shelter":
