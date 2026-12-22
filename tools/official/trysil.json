@@ -1,6 +1,6 @@
 {
- "source": "resort's slope status list (skistar.com, weather and slopes, 2026-12-15)",
- "fetched": "2026-12-15",
+ "source": "SkiStar's own slope lists for Hogegga, Høyfjellssenteret/Fageråsen, Skihytta and Turistsenteret (skistar.com, Trysil weather and slopes: name, number, category), read 2026-12-15 and again 2026-12-22; Fun Ride and the snow park are listed under Other; the 2026-27 piste map (skimap 49631) read by eye 2026-12-22",
+ "fetched": "2026-12-22",
  "runs": {
   "1": 3,
   "10": 0,
@@ -87,5 +87,20 @@
  "scheme": "colour",
  "confirm": {
   "Ekspert'n": "black on the SkiStar slope list (75); kept as a ski route as OpenStreetMap has it"
- }
+ },
+ "map_names": {
+  "Snowpark": "Snowpark black, red and blue"
+ },
+ "runs_note": "42 and 67 (green) are on the 2026-27 map but not on the slope lists; L2 is a transport link.",
+ "changes": [
+  {
+   "run": "Snowpark",
+   "from": 1,
+   "to": 3,
+   "way": "1583751282",
+   "source": "SkiStar Trysil slope list, Turistsenteret: Snowpark black, red and blue (79), 2026-12-22",
+   "date": "2026-12-22",
+   "method": "list"
+  }
+ ]
 }

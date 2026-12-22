@@ -9,6 +9,7 @@
  "lift_end": {},
  "uphill": {},
  "doubled": {
-  "(unnamed run 181) ~ 39": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
+  "(unnamed run 181) ~ 39": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
+  "(unnamed run 170) ~ 39": "same pair as (unnamed run 181) ~ 39, renumbered in the 2026-12-22 rebuild"
  }
 }
