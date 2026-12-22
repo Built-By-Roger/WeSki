@@ -71,5 +71,8 @@
  },
  "unconfirmed": {
   "1469487541": "Perekhod Chimby: kept red as before. The resort's 2026 slopes map draws it green, but two steps easier needs a second resort source and there is none: the older resort map (skimap.org 28799) does not draw it, and shymbulak.com has no list of runs"
+ },
+ "confirm": {
+  "Perekhod Chimby": "drawn and named on the resort's 2026 slopes map (skimap.org 50762)"
  }
 }

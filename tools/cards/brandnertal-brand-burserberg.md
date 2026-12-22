@@ -12,7 +12,6 @@ Built 2026-12-22 by tools/pipeline.py. Terrain: reused from the work folder.
   Loischbahn Berg - Tal 15 m
 - info: 2 joins made automatically (look at the longest ones on the map)  
   unnamed#49 ski 63 m; unnamed#8 ski 290 m
-- info: 6 lifts flagged for review were already on the previous build (checked then)
 - info: audit: flat black: 1, no rating: 1, run climbs: 2
 - info: same counts as the previous build
 - info: --offline: surround terrain, trees, land cover and lift and building details kept from the built map

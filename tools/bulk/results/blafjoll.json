@@ -18,8 +18,10 @@
  "terrain_shares": {
   "30m": 100.0
  },
- "notes": [],
- "seconds": 43,
+ "notes": [
+  "--offline: surround terrain, trees, land cover and lift and building details kept from the built map"
+ ],
+ "seconds": 2,
  "failed": null,
  "built": "2026-12-22"
 }

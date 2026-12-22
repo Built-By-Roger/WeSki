@@ -1,13 +1,20 @@
 {
- "source": "Alpe Devero piste map 2023 (skimap.org 28633). PARTIAL: only the runs named here were checked (quick check of ski routes, 2026-12-22); the resort's other runs still carry OpenStreetMap's rating",
+ "source": "Alpe Devero piste map 2023 (skimap.org 28633), the whole mountain read by hand",
  "fetched": "2026-12-22",
  "scheme": "colour",
- "partial": "PARTIAL: only the runs named here were checked (quick check of ski routes, 2026-12-22); the resort's other runs still carry OpenStreetMap's rating",
  "runs": {},
  "way_ratings": {
-  "867331260": 4
+  "867331260": 4,
+  "299986717": 3,
+  "299986722": 2,
+  "299986726": 2,
+  "299986727": 2,
+  "299986728": 1,
+  "299986718": 3,
+  "299986720": 2,
+  "299986721": 2
  },
- "way_ratings_note": "2026-12-22, Alpe Devero piste map 2023 (skimap.org 28633): 'Percorsi Freeride Misanco' is a class of its own on the map, orange.",
+ "way_ratings_note": "2026-12-22, Alpe Devero piste map 2023 (skimap.org 28633): 'Percorsi Freeride Misanco' is a class of its own on the map, orange. The rest was read on the same day. The outer of the two runs at the Cazzola 3 (299986717) is the black Pista Cervandone; OpenStreetMap and our map had it red. The one beside the lift (299986722) is the red Pista Locciaronda. The black run without a name below Pista Cazzola is 299986718, the second red ends 299986720 and 299986721. The practice slope is marked without a colour and keeps OpenStreetMap's green. The regional map (skimap.org 28634) agrees.",
  "changes": [
   {
    "run": "Pista Freeride Misanco",
@@ -17,6 +24,16 @@
    "source": "Alpe Devero piste map 2023 (skimap.org 28633)",
    "date": "2026-12-22",
    "method": "name on the map; harder"
+  },
+  {
+   "run": "Pista Cervandone (unnamed in OpenStreetMap)",
+   "way": 299986717,
+   "from": 2,
+   "to": 3,
+   "source": "Alpe Devero piste map 2023 (skimap.org 28633) and the regional map (28634)",
+   "date": "2026-12-22",
+   "method": "position on both maps; harder"
   }
- ]
+ ],
+ "second_source": "Neveazzurra regional map (skimap.org 28634): the same runs in the same colours, the outer run at the Cazzola 3 black"
 }

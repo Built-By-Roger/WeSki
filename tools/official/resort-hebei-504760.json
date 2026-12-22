@@ -73,5 +73,13 @@
    "date": "2026-12-22",
    "method": "same level; only the sign changes, from a black piste to a black diamond, our sign for the resort's Advanced"
   }
- ]
+ ],
+ "confirm": {
+  "D1": "area D is drawn on the resort's own overview map, marked as phase 2 construction; its numbers there differ from OpenStreetMap's",
+  "D2": "area D is drawn on the resort's own overview map, marked as phase 2 construction; its numbers there differ from OpenStreetMap's",
+  "D3": "area D is drawn on the resort's own overview map, marked as phase 2 construction; its numbers there differ from OpenStreetMap's",
+  "D4": "area D is drawn on the resort's own overview map, marked as phase 2 construction; its numbers there differ from OpenStreetMap's",
+  "D5": "area D is drawn on the resort's own overview map, marked as phase 2 construction; its numbers there differ from OpenStreetMap's",
+  "D6": "area D is drawn on the resort's own overview map, marked as phase 2 construction; its numbers there differ from OpenStreetMap's"
+ }
 }

@@ -1,13 +1,41 @@
 {
- "source": "Hochkössen piste map (skimap.org 47720). PARTIAL: only the runs named here were checked (quick check of ski routes, 2026-12-22); the resort's other runs still carry OpenStreetMap's rating",
+ "source": "Hochkössen piste map (skimap.org 47720), the whole mountain read by hand",
  "fetched": "2026-12-22",
  "scheme": "colour",
- "partial": "PARTIAL: only the runs named here were checked (quick check of ski routes, 2026-12-22); the resort's other runs still carry OpenStreetMap's rating",
  "runs": {},
  "way_ratings": {
-  "1589878279": 4
+  "1589878279": 4,
+  "47450605": 1,
+  "47450606": 2,
+  "27858533": 2,
+  "38571292": 1,
+  "47450609": 3,
+  "47450612": 1,
+  "455176441": 1,
+  "1071907911": 1,
+  "1071907912": 2,
+  "1071907913": 2,
+  "1071907915": 1,
+  "1071907916": 2,
+  "1071907917": 1,
+  "1354372607": 1,
+  "1354372610": 2,
+  "1589878280": 2,
+  "1589878364": 1,
+  "1589878365": 1,
+  "1589878366": 1,
+  "47450607": 2,
+  "47450608": 3,
+  "1071907904": 1,
+  "1071907905": 1,
+  "1071907906": 1,
+  "1071907907": 1,
+  "1071907908": 1,
+  "1071907909": 1,
+  "1354372608": 1,
+  "1354372609": 2
  },
- "way_ratings_note": "2026-12-22, Hochkössen piste map (skimap.org 47720): A dashed red line on the map, ending at the top of the training lift.",
+ "way_ratings_note": "2026-12-22, Hochkössen piste map (skimap.org 47720): A dashed red line on the map, ending at the top of the training lift. The rest was read on the same day, by lifts, joins and heights. Red: 47450606 along the Brandllift, 47450607 along the Karlift, 1354372609 the short cut between the two blue bends, 27858533, 1071907912, 1071907913, 1354372610 and 1589878280 round the training lift, 1071907916 down to the valley station. Black: 47450608 to the bottom of the Almlift and 47450609 below the blue bends. The rest is blue, the children's lift (47450612) too, which OpenStreetMap has green. 1071907914 (279 m, black in OpenStreetMap) cuts across the blue bends below the Brandllift; the map does not draw it, so it stays black and is not listed. The map's short black cut inside the red run at the Brandllift is not in OpenStreetMap.",
  "changes": [
   {
    "run": "Skiroute",
@@ -17,6 +45,15 @@
    "source": "Hochkössen piste map (skimap.org 47720)",
    "date": "2026-12-22",
    "method": "position on the map; harder"
+  },
+  {
+   "run": "unnamed, Kinderlift I",
+   "way": 47450612,
+   "from": 0,
+   "to": 1,
+   "source": "Hochkössen piste map (skimap.org 47720)",
+   "date": "2026-12-22",
+   "method": "position on the map; blue instead of green, same level"
   }
  ]
 }

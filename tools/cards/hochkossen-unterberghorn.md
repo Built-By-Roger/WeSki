@@ -6,7 +6,6 @@ Built 2026-12-22 by tools/pipeline.py. Terrain: reused from the work folder.
 
 - **LOOK**: no lift list from the resort: put the trail map's lift names in the official json as "lifts"  
   without it a missing chair or area cannot be noticed (map_read.py notes: lines "Lift: <name>")
-- info: 7 lifts flagged for review were already on the previous build (checked then)
 - info: same counts as the previous build
 - info: --offline: surround terrain, trees, land cover and lift and building details kept from the built map
 - pass: ratings checked against the resort's own list  

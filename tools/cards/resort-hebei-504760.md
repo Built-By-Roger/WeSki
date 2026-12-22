@@ -12,7 +12,6 @@ Built 2026-12-22 by tools/pipeline.py. Terrain: reused from the work folder.
   D1, D2, D3, D4, D5, D6
 - info: 2 joins made automatically (look at the longest ones on the map)  
   C2 ski 27 m; Magic carpet (bottom) ski 117 m
-- info: 1 lifts flagged for review were already on the previous build (checked then)
 - info: same counts as the previous build
 - info: --offline: surround terrain, trees, land cover and lift and building details kept from the built map
 - pass: ratings checked against the resort's own list  
