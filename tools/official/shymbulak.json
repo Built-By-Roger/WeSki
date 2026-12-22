@@ -18,7 +18,7 @@
   "Green glade": 1,
   "Konus trail": 1,
   "Professor": 1,
-  "Perekhod Chimby": 0,
+  "Perekhod Chimby": 2,
   "Belyi  Mishka": 0,
   "Zmeika": 0,
   "Ak Barsik": 0,
@@ -64,14 +64,12 @@
    "source": "The resort's own slopes map (skimap.org 50762, 2026), read by hand",
    "date": "2026-12-22",
    "method": "the resort draws it blue; same level, harder colour"
-  },
-  {
-   "run": "Perekhod Chimby",
-   "from": 2,
-   "to": 0,
-   "source": "The resort's own slopes map (skimap.org 50762, 2026): green, clear name",
-   "date": "2026-12-22",
-   "method": "map read by hand, blind second reading agrees"
   }
- ]
+ ],
+ "keep_ways": {
+  "1319235119": "the link from the top of the Left Talgar lift that Green glade and Uncle Bogdanovich start from; without it no lift reaches them"
+ },
+ "unconfirmed": {
+  "1469487541": "Perekhod Chimby: kept red as before. The resort's 2026 slopes map draws it green, but two steps easier needs a second resort source and there is none: the older resort map (skimap.org 28799) does not draw it, and shymbulak.com has no list of runs"
+ }
 }

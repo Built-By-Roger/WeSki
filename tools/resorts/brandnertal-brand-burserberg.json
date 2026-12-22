@@ -49,5 +49,16 @@
  ],
  "isolated_notes": {
   "Schedlerhoflift": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "split_ways": {
+  "31693513": [
+   [
+    9.7200968,
+    47.1155587
+   ],
+   "Lorenzital",
+   "Natursprünge-Weg"
+  ]
+ },
+ "split_ways_note": "Ski route 9 ends where it meets blue 25 (resort maps 2025-26 and 2026-27, skimap.org 36856 and 49771); OpenStreetMap draws both as one line down to Parpfienz."
 }

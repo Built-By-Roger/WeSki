@@ -14,11 +14,9 @@
   "Piste Schabell": 2,
   "Talabfahrt Stalden": 2,
   "Talabfahrt Steinibach": 3,
-  "Talabfahrt Steinibach;Talabfahrt Berg": 3,
   "Trainings- und Rennpiste Bischof": 2,
   "Verbindungspiste": 1,
-  "Vreni Schneider Piste": 2,
-  "Piste Mattbödeli": 2
+  "Vreni Schneider Piste": 2
  },
  "scheme": "colour",
  "second_source": "Elm piste report on infosnow.ch (id 65, linked from the resort's live-status page), last changed 22.12.2026 17:55: the same 13 pistes by number and name",
@@ -57,5 +55,23 @@
  "way_ratings": {
   "151074357": 2
  },
- "way_ratings_note": "The top of the valley run at the Ämpächli station: the 2026-27 map draws only the red Talabfahrt Stalden (12) there. OpenStreetMap names it Talabfahrt Berg, blue. Where Stalden turns off, the way is split at the next rebuild (split_ways) and the rest left out. Leave the Berg pieces out only together with the split, or Talabfahrt Stalden is cut off."
+ "way_ratings_note": "The top of the valley run at the Ämpächli station: the 2026-27 map draws only the red Talabfahrt Stalden (12) there. OpenStreetMap names it Talabfahrt Berg, blue. The way is split where Stalden turns off (split_ways), and the rest of Berg is left out. Leave the Berg pieces out only together with the split, or Talabfahrt Stalden is cut off.",
+ "changes": [
+  {
+   "run": "Talabfahrt Stalden",
+   "from": 1,
+   "to": 2,
+   "source": "Sportbahnen Elm piste map 2026-27 and the piste report on infosnow.ch, changed 22.12.2026 17:55",
+   "date": "2026-12-22",
+   "method": "the top of the valley run (151074357), before named Talabfahrt Berg, is the red Stalden (12)"
+  },
+  {
+   "run": "Piste Lachen",
+   "from": 1,
+   "to": 2,
+   "source": "Sportbahnen Elm piste map 2026-27 and the piste report on infosnow.ch, changed 22.12.2026 17:55",
+   "date": "2026-12-22",
+   "method": "29 m it shares with the red Stalden take the harder colour; the rest stays blue"
+  }
+ ]
 }

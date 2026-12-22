@@ -41,5 +41,30 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "split_ways": {
+  "507322337": [
+   [
+    142.3298013,
+    43.338269
+   ],
+   "",
+   "K3"
+  ],
+  "20507322337": [
+   [
+    142.3306539,
+    43.3388901
+   ],
+   "",
+   "Ladies Downhill"
+  ]
+ },
+ "way_names": {
+  "667069894": "K3",
+  "667050297": "Prince"
+ },
+ "drop_ways": {
+  "667078042": "a second copy of Rinkan (way 667099043): the same line from end to end, without a name"
  }
 }
