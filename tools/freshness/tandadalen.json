@@ -2,21 +2,21 @@
  "id": "tandadalen",
  "name": "Tandådalen",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": "resort map (skimap.org)",
-  "url": null,
+  "source": "SkiStar's own 2026-27 Tandådalen piste map (pistkartor-2627) with its typed piste and lift lists",
+  "url": "https://www.skistar.com/sv/vara-skidorter/salen/vinter-i-salen/pistkartor/",
   "skimap_area": "2027",
   "skimap_map": null,
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "resort map (skimap.org)",
-  "fetched": "2026-12-14"
+  "source": "SkiStar's own 2026-27 piste map of Tandådalen (skistar.com/sv/vara-skidorter/salen/vinter-i-salen/pistkartor/, file 1920_1400px_salen_tandadalen_2627_ny.jpg in the folder pistkartor-2627), read 2026-12-22: its typed list of pistes 1 to 27 with colour badges and its lift list T1 to T18 and TR1 to TR3",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "25 listed pistes: 24 agree, Snösvängen red to blue; Snow Parks 12 and 13 are terrain parks; 22 of 22 lifts (list kept as lifts_printed, see the official json); no aerial source for Sweden"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
