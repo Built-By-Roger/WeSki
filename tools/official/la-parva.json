@@ -86,6 +86,294 @@
     "by": "independent general-purpose agent given the map image and its legend",
     "date": "2026-12-22"
    }
+  },
+  {
+   "run": "La Paloma",
+   "from": 1,
+   "to": 2,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Agua Viva",
+   "from": 1,
+   "to": 2,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Pioneros",
+   "from": 2,
+   "to": 3,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "A Telesilla Fabres",
+   "from": 1,
+   "to": 2,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "La parva Chica",
+   "from": 0,
+   "to": 1,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Quebrada las Flores",
+   "from": 1,
+   "to": 2,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Lomo flores",
+   "from": 1,
+   "to": 2,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Las vegas",
+   "from": 2,
+   "to": 3,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Vegas Norte",
+   "from": 2,
+   "to": 3,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Hoya Vegas",
+   "from": 1,
+   "to": 2,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Valle Amarillo",
+   "from": 1,
+   "to": 2,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Estadio Franciscano",
+   "from": 1,
+   "to": 2,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Travesía",
+   "from": 0,
+   "to": 1,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Estadio Piuquenes",
+   "from": 1,
+   "to": 2,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Piuquenes",
+   "from": 0,
+   "to": 1,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Tubo Barros Negros",
+   "from": 1,
+   "to": 2,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Camino Mirador",
+   "from": 1,
+   "to": 2,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Capacho",
+   "from": 1,
+   "to": 2,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Barros Negros",
+   "from": 1,
+   "to": 2,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Camino Fabres",
+   "from": 1,
+   "to": 2,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "La Muela",
+   "from": 0,
+   "to": 1,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Nevada Bajo",
+   "from": 1,
+   "to": 2,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Camino La Bandera",
+   "from": 0,
+   "to": 1,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Quebrada Verde",
+   "from": 2,
+   "to": 3,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Cresta del Gallo",
+   "from": 1,
+   "to": 2,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Pioneros Alto",
+   "from": 2,
+   "to": 3,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Franciscano",
+   "from": 0,
+   "to": 1,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Nevada Media",
+   "from": 1,
+   "to": 2,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Nevada Alto",
+   "from": 1,
+   "to": 2,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Vegas Sur",
+   "from": 2,
+   "to": 3,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Alpha",
+   "from": 2,
+   "to": 3,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Estadio Flores",
+   "from": 1,
+   "to": 2,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Autopista del Sol",
+   "from": 0,
+   "to": 1,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Lomo Flores",
+   "from": 1,
+   "to": 2,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Tórtolas",
+   "from": 0,
+   "to": 1,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Estadio Tórtolas",
+   "from": 0,
+   "to": 1,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
   }
  ],
  "runs_note": "Levels, not colours (2026-12-22): the resort's run list and map read green Principiante, blue Intermedio, red Avanzado, black Experto. Blue is intermediate here, and a colour file would put it in the lowest level for directions, so green is stored as 0, blue 1, red 2 (shown as a black diamond) and black 3 (double black). Ski routes are 3 as well: Choroy, Picaflor. First rating file, 2026-12-22. Levels from the resort's run list mapped to colours (P green, I blue, A red, E black), as the resort's own map colours them; where the list and the map differ the harder is kept: La Paloma (list P, map red) and Quebrada Verde (list A, map black). Names only on the map (Vegas Norte, Vegas Sur, Travesía, the Camino runs, A Telesilla Fabres, Tórtolas Sur, La Muela Baja) take the map's colour. Picaflor and Choroy are the map's off-piste zones (Zona Fuera de Pista) and stay ski routes. Nevada Bajo, Media and Alto are OpenStreetMap's pieces of Nevada; Pioneros Alto of Pioneros. Not drawn, as OpenStreetMap has no line for them: Camino La Muela, Estadio Nevada, Estadio Quebrada Verde, Estadio Vegas Norte, Estadio Vegas Sur, Golondrina, La Muela Baja, Tórtolas Sur. OpenStreetMap runs on neither the list nor the map (58, Conejito, El Don, Escape, Esperanza, Estadio 3.100, JC, La Muela Sur, Las Flores, Mahuida, Manantiales, Súper Amarillo) are shown only as linking pieces or faded as unofficial, by the build's existence rule.",

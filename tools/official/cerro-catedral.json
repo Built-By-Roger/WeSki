@@ -458,6 +458,174 @@
     "by": "independent reader agent given only the map crops and legend (70 to 95% sure)",
     "date": "2026-12-22"
    }
+  },
+  {
+   "run": "A Punta",
+   "from": 0,
+   "to": 1,
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): legend green Fácil, blue Intermedio, red Difícil, black Muy difícil; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "FIS",
+   "from": 1,
+   "to": 2,
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): legend green Fácil, blue Intermedio, red Difícil, black Muy difícil; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Frey",
+   "from": 0,
+   "to": 1,
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): legend green Fácil, blue Intermedio, red Difícil, black Muy difícil; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Paralela",
+   "from": 1,
+   "to": 2,
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): legend green Fácil, blue Intermedio, red Difícil, black Muy difícil; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Patrulla",
+   "from": 2,
+   "to": 3,
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): legend green Fácil, blue Intermedio, red Difícil, black Muy difícil; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Nubes",
+   "from": 1,
+   "to": 2,
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): legend green Fácil, blue Intermedio, red Difícil, black Muy difícil; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Garganta",
+   "from": 1,
+   "to": 2,
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): legend green Fácil, blue Intermedio, red Difícil, black Muy difícil; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "ABC Sur",
+   "from": 0,
+   "to": 1,
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): legend green Fácil, blue Intermedio, red Difícil, black Muy difícil; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "El Atajo",
+   "from": 1,
+   "to": 2,
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): legend green Fácil, blue Intermedio, red Difícil, black Muy difícil; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Amancay",
+   "from": 2,
+   "to": 3,
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): legend green Fácil, blue Intermedio, red Difícil, black Muy difícil; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Bajador",
+   "from": 0,
+   "to": 1,
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): legend green Fácil, blue Intermedio, red Difícil, black Muy difícil; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Banana",
+   "from": 1,
+   "to": 2,
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): legend green Fácil, blue Intermedio, red Difícil, black Muy difícil; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Barrilete",
+   "from": 2,
+   "to": 3,
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): legend green Fácil, blue Intermedio, red Difícil, black Muy difícil; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Centro",
+   "from": 0,
+   "to": 1,
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): legend green Fácil, blue Intermedio, red Difícil, black Muy difícil; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Copper Mountain",
+   "from": 1,
+   "to": 2,
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): legend green Fácil, blue Intermedio, red Difícil, black Muy difícil; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Cóndor III",
+   "from": 1,
+   "to": 2,
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): legend green Fácil, blue Intermedio, red Difícil, black Muy difícil; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Del Duende",
+   "from": 1,
+   "to": 2,
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): legend green Fácil, blue Intermedio, red Difícil, black Muy difícil; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Del Mallin",
+   "from": 0,
+   "to": 1,
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): legend green Fácil, blue Intermedio, red Difícil, black Muy difícil; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Tronador",
+   "from": 2,
+   "to": 3,
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): legend green Fácil, blue Intermedio, red Difícil, black Muy difícil; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "Cascada",
+   "from": 0,
+   "to": 1,
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): legend green Fácil, blue Intermedio, red Difícil, black Muy difícil; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
+  },
+  {
+   "run": "23",
+   "from": 0,
+   "to": 1,
+   "source": "Cerro Catedral 2026 winter piste map (skimap.org map 42882, files.skimap.org/8pa1ud1751omd57mc7e2nv6ovnmi.webp): legend green Fácil, blue Intermedio, red Difícil, black Muy difícil; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
+   "date": "2026-12-22",
+   "method": "legend"
   }
  ],
  "runs_note": "Levels, not colours (2026-12-22): the resort's 2026 map legend reads green Fácil/principiantes, blue Intermedio/intermedios, red Difícil/avanzados, black Muy difícil/expertos. Blue is intermediate here, and a colour file would put it in the lowest level for directions, so green is stored as 0, blue 1, red 2 (shown as a black diamond) and black 3 (double black). Kept as OpenStreetMap has them: Lucky, Dinko and Estadio are hatched training or event areas with no colour; Cóndor III kept red from the 2026-12-15 read (the 2026 map draws it as a hatched training area); La hoya kept as a route (a small dark label that may be the lift's; the second reader was 55% sure it is a black run); Carlitos, Circuito Bosque encantado, Condor Sud and La Hoyita not found by name on the map (left at the OpenStreetMap rating, marked as guesses). The hatched Zona La Laguna is the resort's unpatrolled ski-touring area, so the La laguna route stays.",

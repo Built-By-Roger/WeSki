@@ -45,7 +45,7 @@
    "kind": "other"
   }
  },
- "runs_note": "Checked 2026-12-22 by a second reader against the same map and its run table: all 30 stored levels agree. D24 is plain 初级 (beginner) in the table and is added. Runs with mixed levels in the table (H5, H13, D4, D9, D11 中高级; H18, D13, D14 初中级; D8 halfpipe) stay as OpenStreetMap rates them, unrated by the resort. D23 is under construction and hidden. 直9 has a small blue label on the map but is not in the table: left as it is.",
+ "runs_note": "Checked 2026-12-22 by a second reader against the same map and its run table: all 30 stored levels agree. D24 is plain 初级 (beginner) in the table and is added. Runs with mixed levels in the table (H5, H13, D4, D9, D11 中高级; H18, D13, D14 初中级; D8 halfpipe) stay as OpenStreetMap rates them, unrated by the resort. D23 is under construction and hidden. 直9 has a small blue label on the map but is not in the table: left as it is. North American signs and levels (2026-12-22): the map's legend has three colours, 初级 green, 中级 blue (intermediate) and 高级 black, the North American set, so the map is drawn with green circles, blue squares and black diamonds (\"scheme\": \"us\" in the config) and the file stores levels 0, 1, 2.",
  "changes": [
   {
    "run": "D24",

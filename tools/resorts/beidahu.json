@@ -3,6 +3,7 @@
  "name": "Beidahu Ski Resort, 北大湖滑雪度假区",
  "region": "Jilin, China",
  "tz": "Asia/Shanghai",
+ "scheme": "us",
  "auto": true,
  "area_osm": "way/1232164322",
  "include_ways": [
