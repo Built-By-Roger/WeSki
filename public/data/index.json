@@ -1955,10 +1955,10 @@
   "baseLon": -120.05166,
   "top": 2585,
   "base": 2018,
-  "trails": 97,
+  "trails": 101,
   "lifts": 9,
   "zones": true,
-  "bytes": 823307,
+  "bytes": 838029,
   "checked": true,
   "ext": [
    3542,

@@ -2,32 +2,32 @@
  "id": "bear-valley",
  "name": "Bear Valley",
  "trail_map": {
-  "season": null,
+  "season": "2025-26",
   "year": 2025,
-  "source": "Bear Valley trail map 2025 (skimap.org/skimaps/view/45900), read by hand at 450 dpi",
-  "url": null,
+  "source": "Bear Valley 2025-26 trail map (resort PDF, skimap.org/skimaps/view/45900); no 2026-27 map published as of 2026-12-22",
+  "url": "https://files.skimap.org/amb18a47qb20h9x9pc5ezfcpjf05.pdf",
   "skimap_area": "534",
   "skimap_map": "45900",
-  "read_on": "2026-11-23"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Bear Valley trail map 2025 (skimap.org/skimaps/view/45900), read by hand at 450 dpi",
-  "fetched": "2026-11-23"
+  "source": "Bear Valley 2025-26 trail map (resort site PDF, the same file as skimap.org/skimaps/view/45900), read by hand at 450 dpi on 2026-11-23 and re-read 2026-12-22; checked 2026-12-22 against the resort's live lift and trail status (bearvalley.com/lift-and-trail-status, feed weather.te2.io CP_BV, trail ic",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-11-24"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "naip"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "ratings checked against the trail map and the live status page (East Ridge kept black where they disagree); Hank's, Australia St, Cliff Run, Goat Trails and Grizzly Road drawn as approximate lines; aerial photos: no run off by more than 15 m"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
