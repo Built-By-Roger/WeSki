@@ -2215,16 +2215,16 @@
   "lon": 11.80775,
   "baseLat": 46.47449,
   "baseLon": 11.7467,
-  "top": 2857,
+  "top": 2856,
   "base": 1415,
-  "trails": 32,
-  "lifts": 21,
+  "trails": 35,
+  "lifts": 22,
   "zones": true,
-  "bytes": 1648358,
-  "checked": false,
+  "bytes": 1808138,
+  "checked": true,
   "coarse": true,
   "ext": [
-   7224,
+   7882,
    6146
   ]
  },
