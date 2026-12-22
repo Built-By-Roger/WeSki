@@ -33,10 +33,13 @@ it also applies the config `rename`.
 
 **Outside Europe, read what the resort's blue means before choosing the scheme.** In a colour file blue is an easy
 run, the lowest level for directions. Where the resort's legend calls blue intermediate (green easy, blue intermediate,
-red difficult, black very difficult: Cerro Catedral, La Parva, Las Leñas, Cerro Bayo, Antillanca, Cerro Castor), store levels instead and
-leave the map on North American symbols: green 0, blue 1, red 2, black 3, ski routes 3. A red run then shows as a black
+red difficult, black very difficult: Cerro Catedral, La Parva, Las Leñas, Cerro Bayo, Antillanca, Cerro Castor,
+Chapelco, Valdelén), store levels instead and draw the map with North American symbols: green 0, blue 1, red 2, black 3, ski routes 3. A red run then shows as a black
 diamond and a black one as a double diamond. A blue with no words beside it counts as intermediate, the harder reading.
-Say in `runs_note` what the legend reads. In China blue is stored as class 2 for the same reason.
+The same holds in China, Korea and anywhere else outside Europe; where there is no red (Beidahu, Muju: green, blue,
+black) the levels are 0, 1 and 2. In Asia the config then needs `"scheme": "us"`, because the build draws Asian maps in
+colours. Two Chinese files (Dongbeiya, Fulong) are colour files that store the intermediate blue as class 2, red, which
+gives the same level for directions. Say in `runs_note` what the legend reads.
 
 A colour file needs a map drawn in colours. The build takes that from the time zone (Europe and Asia in colours, all
 others with North American symbols), so a resort elsewhere whose blue does mean easy needs `"scheme": "eu"` in
