@@ -176,7 +176,7 @@
   "Écrins": 1
  },
  "scheme": "colour",
- "runs_note": "Côte Borel, Grand Couloir, Lavanche, Selle and L'Y are freeride itineraries on the resort's map (kept as routes; the bulletin lists them black or red)",
+ "runs_note": "Côte Borel, Grand Couloir, Lavanche, Selle and L'Y are freeride itineraries on the resort's map (kept as routes; the bulletin lists them black or red). Chalmette is not on the list: a black off-piste line in OpenStreetMap. Its middle piece (way 30483356, 236 m, 114 m drop) is drawn once for it and for the blue Accès Thuit-Crêtes, and stays black (2026-12-22: a rebuild had made it blue).",
  "lifts": [
   "FUNICULAIRE",
   "Grand Plan",
@@ -230,6 +230,24 @@
    "to": 2,
    "way": "643786913",
    "source": "a 5 m stretch Baucé shares with Fée (red on the Lumiplan bulletin, 2026-12-22, and on the 2026-27 map) is drawn once, with Fée's colour",
+   "date": "2026-12-22",
+   "method": "list"
+  },
+  {
+   "run": "Petites Crêtes",
+   "from": 1,
+   "to": 0,
+   "way": "219397414",
+   "source": "Lumiplan bulletin for Les 2 Alpes, read 2026-12-22: PETITES CRETES green; the other pieces of the run were green on the map already (OpenStreetMap had this one blue)",
+   "date": "2026-12-22",
+   "method": "list"
+  },
+  {
+   "run": "Accès Vallée Blanche",
+   "from": 1,
+   "to": 0,
+   "way": "219409066",
+   "source": "Lumiplan bulletin for Les 2 Alpes, read 2026-12-22: ACCES VALLEE BLANCHE green; the other pieces of the run were green on the map already (OpenStreetMap had this one blue)",
    "date": "2026-12-22",
    "method": "list"
   }

@@ -190,6 +190,29 @@ def colour_at_least(c, d):
     return max(c, LEVEL_COLOUR[d])
 
 
+def rate_shared(T, hit, off, mapped):
+    """Rate a stretch two runs share, drawn once with both names, from its second name's listed rating. The harder of
+    the two counts. T is the run (changed in place), hit the rating (value, is blue-black), mapped the colour class of
+    OpenStreetMap's own rating, None when it has none and T's level is a guess. A first name the list does not have
+    keeps OpenStreetMap's rating where that is harder."""
+    colour = off.get("scheme") == "colour"
+    level = COLOUR_LEVEL[hit[0]] if colour else hit[0]
+    if T.get("ok"):
+        harder = level > T["d"] or level == T["d"] and (hit[0] > T.get("c", -1) if colour else hit[1] and not T.get("bb"))
+    else:
+        harder = mapped is None or level >= T["d"]
+        if not harder and colour:
+            T["c"] = colour_at_least(mapped, T["d"])
+    if harder:
+        T["d"] = level
+        T.pop("bb", None)
+        if colour:
+            T["c"] = hit[0]
+        elif hit[1]:
+            T["bb"] = True
+    T["ok"] = True
+
+
 def check_scheme(rid, off, scheme):
     """Stop when the ratings file holds piste colours and the map is drawn with North American symbols: every red run
     would show as a blue square, every black one as a single diamond (Las Leñas, 2026-12-22)."""

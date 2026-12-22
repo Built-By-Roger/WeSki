@@ -201,16 +201,9 @@ if official:
             hit = find(n)
             if not hit:
                 continue
-            if official.get("scheme") == "colour":
-                d = official_ratings.COLOUR_LEVEL[hit[0]]
-                if not T.get("ok") or d > T["d"] or (d == T["d"] and hit[0] > T.get("c", -1)):
-                    T["c"], T["d"] = hit[0], d
-            elif not T.get("ok") or hit[0] > T["d"] or (hit[0] == T["d"] and hit[1] and not T.get("bb")):
-                T["d"] = hit[0]
-                T.pop("bb", None)
-                if hit[1]:
-                    T["bb"] = True
-            T["ok"] = True
+            _pd = tags.get(T.get("osm"), {}).get("piste:difficulty")
+            official_ratings.rate_shared(T, hit, official, mapped=_pd and (
+                JP_CLASS if SCHEME == "jp" else EU_CLASS).get(_pd, [1, 2, 3, 4][T["d"]]))
     # Two runs of one name with different ratings (Palisades Tahoe's Rock Garden: blue at Alpine Meadows, double
     # black off KT-22). The list holds one rating per name, so "way_ratings" {OpenStreetMap way id: level, or colour
     # class on a colour map} in the official json rates one way on its own. Each entry needs its source in
