@@ -1,6 +1,6 @@
 {
- "source": "Le Valinouet trail map 2026 (skimap 45253), numbered key",
- "fetched": "2026-12-14",
+ "source": "Le Valinouët's own trail map with its numbered key (valinouet.qc.ca, valinouet_mapdespistes_grandformat_vf_8x11_2026.pdf, March 2026), read 2026-12-22; earlier the same map on skimap.org (45253)",
+ "fetched": "2026-12-22",
  "runs": {
   "Accès Nord-Ouest": 0,
   "La Bellevue": 1,
@@ -39,5 +39,83 @@
   "Le Ruisseau": 2,
   "Secteur Crook": 3
  },
- "blue_black": []
+ "blue_black": [],
+ "map_names": {
+  "04 - La Dufresn": "La Dufresne",
+  "21 - La Lynx": "Le Lynx",
+  "22 - Bosses - La Péribonca": "La Péribonka",
+  "23 - Bosses - La Façade": "La Façade",
+  "5 - Bosses - La Maltais": "La Maltais",
+  "5A - Bosses - La Maltais": "La Maltais",
+  "6 - Bosses - La Gagnon": "La Gagnon",
+  "7 - Bosses - La Dufour": "La Dufour",
+  "7A - Bosses - La Dufour": "La Dufour",
+  "8 - Bosses - La Perron": "La Perron",
+  "10 - Jumps - La Turcotte": "La Turcotte",
+  "La Gautier": "La Gauthier",
+  "La Ruisseau": "Le Ruisseau"
+ },
+ "changes": [
+  {
+   "run": "La Maltais",
+   "from": 3,
+   "to": 2,
+   "source": "the numbered key and the signs on the resort's own 2026 trail map (valinouet.qc.ca): 5 La Maltais, one black diamond",
+   "date": "2026-12-22",
+   "method": "printed key, unique name and number; line position checked; OpenStreetMap has it one level harder"
+  },
+  {
+   "run": "La Dufour",
+   "from": 3,
+   "to": 2,
+   "source": "the numbered key and the signs on the resort's own 2026 trail map (valinouet.qc.ca): 7 La Dufour, one black diamond",
+   "date": "2026-12-22",
+   "method": "printed key, unique name and number; line position checked; OpenStreetMap has it one level harder"
+  },
+  {
+   "run": "La Perron",
+   "from": 3,
+   "to": 2,
+   "source": "the numbered key and the signs on the resort's own 2026 trail map (valinouet.qc.ca): 8 La Perron, one black diamond",
+   "date": "2026-12-22",
+   "method": "printed key, unique name and number; line position checked; OpenStreetMap has it one level harder"
+  },
+  {
+   "run": "La Gauthier",
+   "from": 3,
+   "to": 2,
+   "source": "the numbered key and the signs on the resort's own 2026 trail map (valinouet.qc.ca): 27 La Gauthier, one black diamond",
+   "date": "2026-12-22",
+   "method": "printed key, unique name and number; line position checked; OpenStreetMap has it one level harder"
+  },
+  {
+   "run": "Le Ruisseau",
+   "from": 3,
+   "to": 2,
+   "source": "the numbered key and the signs on the resort's own 2026 trail map (valinouet.qc.ca): 25 Le Ruisseau, one black diamond",
+   "date": "2026-12-22",
+   "method": "printed key, unique name and number; line position checked; OpenStreetMap has it one level harder"
+  },
+  {
+   "run": "La Turcotte",
+   "from": 2,
+   "to": 1,
+   "source": "the numbered key and the signs on the resort's own 2026 trail map (valinouet.qc.ca): 10 La Turcotte, blue square",
+   "date": "2026-12-22",
+   "method": "printed key, unique name and number; line position checked; OpenStreetMap has it one level harder"
+  }
+ ],
+ "way_ratings": {
+  "1242256742": 3,
+  "260475210": 3,
+  "260475212": 3
+ },
+ "way_ratings_note": "2026-12-22, kept at the harder level: 1242256742 (named 5A, a 129 m side branch of La Maltais) lies where the map also draws the two extreme glades La Sans-Nom (31) and La Machette (32); 260475210 and 260475212 are short side branches of La Gauthier that carry no sign of their own on the map.",
+ "notes": [
+  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): La Dufresne (4) was green on the live map and is blue in the resort's key. OpenStreetMap spells it '04 - La Dufresn', so the check by name had missed it; the same goes for ten more runs, now tied to the resort's names in map_names.",
+  "260475199, named La Blackburn on our map, is the beginner slope La Deschênes (2, green) beside the T-bar by position; it stays blue, the harder. Give it the right name at the rebuild.",
+  "Le Boulevard (two pieces) is 17a and 17b of La Desjardins, green. La Crook, 83 m, is an unnamed link on the map, not the Secteur Crook (36).",
+  "On the trail map but not on ours: La Deschênes under its own name, La Dany, La Yéti, La Sans-Nom, La Machette, Le Bras Louis, La So-So, La Okami, Secteur Crook.",
+  "Lifts by position: the T-bar, both quads, the triple and the magic carpet are on our map (four of them without a name); the rope tow (5) is at the tube park and is not."
+ ]
 }
