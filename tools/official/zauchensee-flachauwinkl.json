@@ -1,0 +1,82 @@
+{
+ "source": "Zauchensee Liftgesellschaft's own site (zauchensee.at, 'Zauchensee-Flachauwinkl'): the live piste and lift status behind the page 'Lifte & Pisten', https://www.zauchensee.at/de/winter/lifte-pisten.html, loaded by the page's own 'mski-piststate' block from https://www.zauchensee.at/SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api?lang=de&region=altenmarkt-zauchensee&client=https://ski.salzburgersportwelt.com/&type=piste (and type=lift): 27 piste entries with number, name, difficulty ('leicht' easy-piste, 'mittel' medium-piste, 'schwer' difficult-piste2, 'Skiroute') and length, and 16 lifts with kind, region 'Zauchensee', read 2026-12-22. The page's interactive piste map is Intermaps (winter.intermaps.com/salzburger_sportwelt), not used (its robots.txt closes it); the site offers no piste-map PDF, so this list is the only resort read.",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "runs": {
+  "Höchalmrinne": 1,
+  "Rosskopfabfahrt": 1,
+  "Rosskopfabfahrt Mitte": 2,
+  "Kuchlberg-Rinne": 2,
+  "Kuchlberg-Leit´n": 3,
+  "Unterberg-Steilhang": 3,
+  "Gamskogel Weltcup-Abfahrt oberer Teil": 2,
+  "Gamskogel Weltcup-Abfahrt (Kälberloch)": 2,
+  "Gamskogel II Standard": 2,
+  "Gamskogel Standard": 2,
+  "Gamskogel Ostabfahrt": 2,
+  "Tauernkar Familienabfahrt": 1,
+  "Tauernkar Zwölferhang": 2,
+  "Tauernkar": 3,
+  "Tauernkarlift Abfahrt": 1,
+  "Kogelalm": 2,
+  "Flachauwinkl 6er-Highliner II": 2,
+  "Schiweg 8er-Highliner I": 1,
+  "Piste 8er-Highliner I": 2,
+  "Skiroute Flachauwinkl": 4,
+  "Skiroute Rosskopf": 4,
+  "Skiroute Gamskogel Ost": 4,
+  "Skiroute Panoramahang": 4
+ },
+ "runs_note": "The live list, 2026-12-22: 1 Höchalmrinne leicht 4500 m; 2 Rosskopfabfahrt leicht 2500 m; 2 Rosskopfabfahrt Mitte mittel 800 m; 3 Kuchlberg-Rinne mittel; 3 Kuchlberg-Leit´n schwer; 4 Unterberg-Steilhang schwer; 5 Gamskogel Weltcup-Abfahrt oberer Teil mittel; 5a Gamskogel Weltcup-Abfahrt (Kälberloch) mittel; 6 Gamskogel II Standard mittel; 7 Gamskogel Standard mittel; 9 Gamskogel Ostabfahrt twice, leicht 4500 m and mittel 4500 m; 10 Tauernkar Familienabfahrt leicht, 10 Tauernkar Zwölferhang mittel, 10 Tauernkar schwer; 11 Tauernkarlift Abfahrt leicht; 12 Kogelalm mittel 650 m; 13 Kogelalm leicht 500 m and mittel 550 m; 14 Flachauwinkl 6er-Highliner II leicht 1500 m and mittel 150 m; 15 Schiweg 8er-Highliner I leicht; 15 Piste 8er-Highliner I mittel; ski routes 1 Skiroute Flachauwinkl, 2 Skiroute Rosskopf, 3 Skiroute Gamskogel Ost, 4 Skiroute Panoramahang. Names the resort lists in both colours (Gamskogel Ostabfahrt, Kogelalm, Flachauwinkl 6er-Highliner II) take the harder one by name, and the OpenStreetMap pieces that are blue keep blue through way_ratings, since the resort lists a leicht section of that same name; the one red OpenStreetMap piece of the Rosskopfabfahrt (listed leicht only) is held red through way_ratings, because only one resort read is available and an easier change needs two. With these, no line on the map changes colour.",
+ "map_names": {
+  "Kuchlberg-Leit'n": "Kuchlberg-Leit´n",
+  "Unterberg Steilhang": "Unterberg-Steilhang",
+  "Gamskogel Weltcup-Abfhart oberer Teil": "Gamskogel Weltcup-Abfahrt oberer Teil",
+  "Schiweg 8-er Highliner I": "Schiweg 8er-Highliner I",
+  "Piste 8-er Highliner I": "Piste 8er-Highliner I"
+ },
+ "map_names_note": "Spelling only: OpenStreetMap writes an apostrophe for the resort's ´, '8-er' for '8er', and misspells 'Abfhart' on one 140 m piece of the upper World Cup run; each map line has the listed colour already.",
+ "not_runs": {},
+ "not_same": {},
+ "way_ratings": {
+  "449492463": 2
+ },
+ "way_ratings_note": "Rosskopfabfahrt is listed blue only, but its top piece (449492463, 249 m) is red in OpenStreetMap; one resort read, so it is held red. Gamskogel Ostabfahrt, Kogelalm and Flachauwinkl 6er-Highliner II are listed by the resort both blue and red, and the list does not say which section is which, so every piece takes the harder red until a resort map shows the sections.",
+ "left_untraced": {
+  "Skiroute Flachauwinkl": "ski route 1, 1000 m; no named line in OpenStreetMap",
+  "Skiroute Rosskopf": "ski route 2, 650 m; no named line in OpenStreetMap",
+  "Skiroute Gamskogel Ost": "ski route 3, 1500 m; no named line in OpenStreetMap",
+  "Skiroute Panoramahang": "ski route 4, 1000 m; no named line in OpenStreetMap"
+ },
+ "left_untraced_note": "The four ski routes have no named line; the map's unnamed route pieces may be some of them, but nothing ties them by name. Placing them needs the resort's piste map, which the site only offers through Intermaps.",
+ "changes": [],
+ "lifts": [
+  "8er Rosskopfbahn",
+  "Unterbergbahn I",
+  "Unterbergbahn II",
+  "Gamskogelbahn I",
+  "Gamskogelbahn II",
+  "Seekarlift",
+  "10er Schwarzwandbahn",
+  "Tauernkarbahn",
+  "Tauernkarlift",
+  "ÜL Kinderland",
+  "ÜL See",
+  "Kogelalmlift",
+  "Highliner II",
+  "8er Highliner I",
+  "Weltcupexpress",
+  "Zauberteppich Kinderland"
+ ],
+ "lifts_source": "the same live list with type=lift, 16 lifts with kind, read 2026-12-22: 1 8er Rosskopfbahn, 7 10er Schwarzwandbahn and 15 8er Highliner I 'Einseil-Umlauf-Bahn' (gondolas); 2 Unterbergbahn I four-seat, 3 Unterbergbahn II two-seat, Gamskogelbahn I, 5 Gamskogelbahn II, 8 Tauernkarbahn and 14 Highliner II six-seat chairs; 6 Seekarlift (1240 m), 9 Tauernkarlift, 11 ÜL Kinderland, 12 ÜL See and 13 Kogelalmlift drag lifts; 16 Weltcupexpress 'Schrägaufzug' (inclined lift, 120 m); Zauberteppich Kinderland conveyor (69 m)",
+ "lifts_explained": {
+  "8er Rosskopfbahn": "the map's 'Rosskopfbahn' gondola",
+  "10er Schwarzwandbahn": "the map's 'Schwarzwandbahn' gondola",
+  "8er Highliner I": "the map's 'Highliner I' gondola",
+  "ÜL Kinderland": "the map's 'Übungslift Kinderland'",
+  "ÜL See": "the map's 'Übungslift See'",
+  "Seekarlift": "on the map as a 176 m surface lift; the resort gives it 1240 m, so the map's line may be only part of it (for a later look)",
+  "Weltcupexpress": "a 120 m inclined lift (Schrägaufzug) at the World Cup area; not on the map",
+  "Zauberteppich Kinderland": "a 69 m children's carpet; not on the map"
+ }
+}

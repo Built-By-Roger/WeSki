@@ -1,0 +1,78 @@
+{
+ "source": "the resort's own data, the 3D map SkiResort ČERNÁ HORA – PEC publishes and embeds on skiresort.cz/informace/Mapa/: mapa.skiresort.cz/data/map3d.json (generated 2026-10-23), each piste with its code, name and difficulty (lehká / střední / těžká, the Czech blue / red / black), area cerna-hora, read 2026-12-22",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "runs": {
+  "Anděl": 2,
+  "Ford Černohorská": 2,
+  "Formánek 1+2": 1,
+  "Formánek 3": 1,
+  "Freeride": 2,
+  "Hofmanky": 2,
+  "Idyla": 1,
+  "Košťálka": 1,
+  "Pod kabinou": 2,
+  "Protěž": 2,
+  "Přejezdová": 1,
+  "SkiTour": 1,
+  "Spojka": 1,
+  "Sport 1": 1,
+  "Sport 2": 1,
+  "Sport 3": 1,
+  "Zalomená": 2
+ },
+ "runs_note": "18 pistes in the Černá hora area (codes 1a1 to 17a); Ford Černohorská is two pistes (1a1, 1a2), both střední. Pod kabinou (4a) is 'střední až těžká' (red to black): it is listed red, and OpenStreetMap's black piece of it (way 99006700, 712 m) keeps its black (keep_live). Formánek 1+2, Formánek 3 and Košťálka are OpenStreetMap's '10a', '11a' and '13a'.",
+ "map_names": {
+  "10a": "Formánek 1+2",
+  "11a": "Formánek 3",
+  "13a": "Košťálka"
+ },
+ "keep_live": {
+  "99006700": 3
+ },
+ "keep_live_note": "Pod kabinou's black OpenStreetMap piece (way 99006700, 712 m): the resort rates the run 'střední až těžká', red to black, so the black piece is not made easier on that reading.",
+ "left_untraced": [],
+ "changes": [
+  {
+   "run": "Ford Černohorská",
+   "from": 1,
+   "to": 2,
+   "source": "mapa.skiresort.cz/data/map3d.json (the resort's 3D map data, generated 2026-10-23), read 2026-12-22: 1a1 and 1a2 Ford Černohorská, both 'střední'",
+   "date": "2026-12-22",
+   "method": "harder change on one clear read: OpenStreetMap's four blue pieces (ways 99006698, 99006701, 99006707, 99006711) become red like its two red ones"
+  },
+  {
+   "run": "Pod kabinou",
+   "from": 1,
+   "to": 2,
+   "source": "mapa.skiresort.cz/data/map3d.json (the resort's 3D map data, generated 2026-10-23), read 2026-12-22: 4a Pod kabinou, 'střední až těžká'",
+   "date": "2026-12-22",
+   "method": "harder change on one clear read: OpenStreetMap's three blue pieces (ways 238362464, 238362481, 300959381) become red; the black piece is kept black"
+  }
+ ],
+ "lifts": [
+  "Černohorský Express",
+  "Protěž",
+  "Anděl",
+  "Hofmanky Express",
+  "Sport 1",
+  "Sport 2",
+  "Formánek 1",
+  "Formánek 2 - pojízdný pás",
+  "Formánek 3",
+  "Idyla",
+  "Košťálka 1",
+  "Košťálka 2",
+  "Panorama - pojízdný pás"
+ ],
+ "lifts_source": "the same file's lift list, area cerna-hora (A1 to A13)",
+ "lifts_explained": {
+  "Black Mountain Express": "OpenStreetMap's name for A1 Černohorský Express",
+  "Sport Formánek 1": "A7 Formánek 1",
+  "Sport Formánek 3": "A9 Formánek 3",
+  "Pojízdný pás": "A13 Panorama - pojízdný pás and a carpet at the LIVE park",
+  "Lučiny": "not on the resort's lift list (a separate drag near the area)",
+  "Kolínská bouda": "not on the resort's lift list",
+  "Černá bouda": "not on the resort's lift list"
+ }
+}
