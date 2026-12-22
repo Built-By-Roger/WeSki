@@ -130,5 +130,9 @@
   "Tubbo": "a 150 m carpet in the Passo Tonale village beginner area: not in OpenStreetMap, not drawn",
   "Discovery": "a 105 m carpet (new for 2026-27) in the Passo Tonale beginner area: not in OpenStreetMap, not drawn",
   "Atlantis": "an 80 m carpet in the Passo Tonale beginner area: not in OpenStreetMap, not drawn"
- }
+ },
+ "map_names": {
+  "(40) Presena Paradiso": "Variante Presena Paradiso"
+ },
+ "map_names_note": "OpenStreetMap's 34 m piece 1143699300 is labelled (40). 40 is Variante Presena Paradiso, blue on the resort's live list and on the 2026-27 trail map; 39 Presena Paradiso is the red one. Blue is right, on purpose."
 }
