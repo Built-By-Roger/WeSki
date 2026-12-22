@@ -223,6 +223,6 @@
   "Champion is beginner and intermediate on the resort's list (gentle below lift 5's top); its map draws the lines of 6 red: all red, the harder.",
   "Path to No.5 Lift is not a numbered course; the resort's map draws that link green.",
   "The resort's page says 10 lifts, its map shows nine on the Madarao side; the Tangram side is a separate resort.",
-  "Twelve tree runs stay black and lose only the extra expert sign OpenStreetMap gave them: the resort has three levels and calls all twelve advanced."
+  "Twelve tree and powder runs (995347748, 1374134128 to 1374134138) are black on the resort's list, its hardest of three levels, and expert in OpenStreetMap. The live map keeps them black at level 3, so directions stay as careful with them as before. A rebuild gives every listed black level 2 and would lower them: put level 3 back on these twelve before the map is pushed, until a ratings file can hold a level above its colour."
  ]
 }
