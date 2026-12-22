@@ -1,6 +1,6 @@
 {
- "source": "resort's own run list (skirelais.com, pistes et conditions de neige, 2026-12-15)",
- "fetched": "2026-12-15",
+ "source": "Le Relais's own run list with a level symbol per run (skirelais.com, Pistes et conditions), read 2026-12-22",
+ "fetched": "2026-12-22",
  "runs": {
   "Audrey-Robichaud": 2,
   "Conrad-Delisle (Parc débutant-Intermédiaire)": 2,
@@ -41,5 +41,7 @@
  "blue_black": [],
  "same_as": {
   "La fougerole": "La Fougerolle"
- }
+ },
+ "second_source": "Le Relais's own trail map (skirelais.com, carte-pistes.jpg, current on 2026-12-22), read by eye and matched by run number",
+ "runs_note": "All 35 runs have the same level on the page as here. The map agrees on every number it prints; it leaves out 1F Le petit détour and 15D La ligne secrète."
 }
