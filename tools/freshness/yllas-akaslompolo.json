@@ -3,17 +3,20 @@
  "name": "Ylläs Ski Resort, Äkäslompolo",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": null,
-  "url": null,
+  "year": 2026,
+  "source": "Ylläs piste map 2026 (skimap.org map 48264), runs numbered with no names, line colours read by hand 2026-12-22 by two independent readers (the map has no legend; colours are the usual green, blue, red, black)",
+  "url": "https://skimap.org/maps/view/48264",
   "skimap_area": "1835",
-  "skimap_map": null,
-  "read_on": null
+  "skimap_map": "48264",
+  "read_on": "2026-12-22"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "Ylläs piste map 2026 (skimap.org map 48264), runs numbered with no names, line colours read by hand 2026-12-22 by two independent readers (the map has no legend; colours are the usual green, blue, red, black)",
+  "fetched": "2026-12-22"
+ },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
@@ -23,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "#641"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
