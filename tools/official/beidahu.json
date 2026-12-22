@@ -1,6 +1,6 @@
 {
  "source": "skimap 43409 (resort's 2025-26 trail map with its run table; only plain levels used, mixed levels left unrated)",
- "fetched": "2026-12-15",
+ "fetched": "2026-12-22",
  "runs": {
   "D10": 1,
   "D12": 2,
@@ -31,7 +31,30 @@
   "挑战者之路": 2,
   "星光大道": 0,
   "追光道": 1,
-  "阳光大道": 1
+  "阳光大道": 1,
+  "D24": 0
  },
- "blue_black": []
+ "blue_black": [],
+ "hide": {
+  "D23": {
+   "reason": "a run still being built; the resort's map draws it grey dashed as under construction",
+   "sources": [
+    "https://files.skimap.org/p5jkqh13jnspsw2qlu7cc9uz65jr.webp (Beidahu 2025-26 trail map, skimap.org 43409, read 2026-12-22): drawn as a grey dashed line labelled 'D23建设中' (being built)",
+    "the same map's run table (雪道概况), read 2026-12-22: D23 not listed"
+   ],
+   "kind": "other"
+  }
+ },
+ "runs_note": "Checked 2026-12-22 by a second reader against the same map and its run table: all 30 stored levels agree. D24 is plain 初级 (beginner) in the table and is added. Runs with mixed levels in the table (H5, H13, D4, D9, D11 中高级; H18, D13, D14 初中级; D8 halfpipe) stay as OpenStreetMap rates them, unrated by the resort. D23 is under construction and hidden. 直9 has a small blue label on the map but is not in the table: left as it is.",
+ "changes": [
+  {
+   "run": "D24",
+   "from": 1,
+   "to": 0,
+   "way": "1313129888",
+   "source": "https://files.skimap.org/p5jkqh13jnspsw2qlu7cc9uz65jr.webp (Beidahu 2025-26 trail map, skimap.org 43409): run table 雪道概况 lists D24 as 初级 (beginner), one level, and the map draws it green",
+   "date": "2026-12-22",
+   "method": "list"
+  }
+ ]
 }
