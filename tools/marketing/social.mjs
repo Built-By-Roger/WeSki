@@ -997,6 +997,24 @@ function captionText(job) {
   return `Story (the reveal of yesterday's guess): the answer is ${job.resort.name}. Add a link sticker to the app.`;
 }
 
+/** Adds videos' captions to the out folder without losing the ones already there (social.mjs and features.mjs share one
+ *  folder): captions.json keeps one entry per video file (a new one replaces an old one), captions.txt is rebuilt from it,
+ *  and each video also gets its own `<video>.txt`. */
+export function saveCaptions(out, add) {
+  const jf = path.join(out, 'captions.json');
+  let list = [];
+  try { list = JSON.parse(readFileSync(jf, 'utf8')); } catch { /* none yet, or unreadable: start again */ }
+  if (!Array.isArray(list)) list = [];
+  for (const e of add) {
+    const at = list.findIndex((x) => x.file === e.file);
+    if (at >= 0) list[at] = e; else list.push(e);
+    writeFileSync(path.join(out, e.file.replace(/\.mp4$/, '') + '.txt'), e.caption + '\n');
+  }
+  writeFileSync(jf, JSON.stringify(list, null, 2) + '\n');
+  writeFileSync(path.join(out, 'captions.txt'), list.map((e) => `== ${e.file}\n${e.caption}\n`).join('\n'));
+  return list;
+}
+
 /** The entry of captions.json for one video: what the posting tool needs, with the weather's raw source ids. */
 export function captionEntry(job, file, cover) {
   return {
@@ -1023,12 +1041,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
     console.log(j.name, JSON.stringify(j.days));
   }
   const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const notes = [], entries = [];
-  const save = () => {
-    if (!notes.length) return;
-    writeFileSync(path.join(out, 'captions.txt'), notes.join('\n'));
-    writeFileSync(path.join(out, 'captions.json'), JSON.stringify(entries, null, 2) + '\n');
-  };
+  const entries = [];
+  const save = () => { if (entries.length) saveCaptions(out, entries); };
   try {
     for (const j of jobs) {
       const dir = path.join(raw, j.name);
@@ -1038,7 +1052,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
         if (o.stills) { console.log('stills:', dir); continue; }
         const file = `${j.name}.mp4`;
         encode(dir, frames, path.join(out, file), o.music, j.kind === 'flyover' ? { fadeAt: frames / FPS - 1.4, db: -4 } : {});
-        notes.push(`== ${file}\n${caption(j)}\n`);
         entries.push(captionEntry(j, file, cover));
         save();
         console.log('saved', path.join(out, file));

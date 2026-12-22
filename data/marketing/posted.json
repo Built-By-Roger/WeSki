@@ -1,4 +1,54 @@
 {
-  "about": "What was posted: {date (YYYY-MM-DD, the posting evening in New York time), kind (weather, flyover, guess, story, feature), id, slot (for example 19:30)}. See docs/MARKETING_VIDEOS.md.",
-  "posts": []
+  "about": "What was posted: {date (YYYY-MM-DD, New York time), kind (weather, flyover, guess, story, feature), id (the mountain), slot (for example 19:30), feature (the feature video's name, for kind feature)}. See docs/MARKETING_VIDEOS.md.",
+  "posts": [
+    {
+      "date": "2026-12-20",
+      "kind": "weather",
+      "id": "killington",
+      "slot": "19:30"
+    },
+    {
+      "date": "2026-12-21",
+      "kind": "flyover",
+      "id": "jay-peak",
+      "slot": "12:30"
+    },
+    {
+      "date": "2026-12-21",
+      "kind": "weather",
+      "id": "stowe",
+      "slot": "19:30"
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "flyover",
+      "id": "pico-mountain",
+      "slot": "12:30"
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "weather",
+      "id": "killington",
+      "slot": "19:30"
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "weather",
+      "id": "whistler-blackcomb",
+      "slot": "20:15"
+    },
+    {
+      "date": "2026-12-23",
+      "kind": "feature",
+      "id": "killington",
+      "feature": "crew",
+      "slot": "12:30"
+    },
+    {
+      "date": "2026-12-23",
+      "kind": "flyover",
+      "id": "stowe",
+      "slot": "17:00"
+    }
+  ]
 }

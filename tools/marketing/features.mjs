@@ -9,10 +9,10 @@
 /* global window, document, getComputedStyle */
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
+import { readFileSync, mkdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
-import { CSS, endCard, endAnim, encode, captionCredits, FPS, W, H, SCALE, SAFE_OUTLINE, safeWatch } from './social.mjs';
+import { CSS, endCard, endAnim, encode, captionCredits, saveCaptions, FPS, W, H, SCALE, SAFE_OUTLINE, safeWatch } from './social.mjs';
 import { crewInit } from './crew.mjs';
 import { Geo } from '../../src/geo.js';
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -433,14 +433,6 @@ if (!opt.stills) {
   // the credits last, only those a licence asks for (docs/MARKETING_VIDEOS.md); the mountains are in the US, whose
   // weather and terrain need none
   const text = (n) => `${FEATURES[n].caption}\n\n${captionCredits([index.find((r) => r.id === FEATURES[n].id)])}`;
-  const file = path.resolve(opt.out, 'captions.txt'), old = existsSync(file) ? readFileSync(file, 'utf8') : '';
-  writeFileSync(file, (old ? old + '\n' : '') + opt.which.map((n) => `== feature-${n}.mp4\n${text(n)}\n`).join('\n'));
-  const jf = path.resolve(opt.out, 'captions.json'), list = existsSync(jf) ? JSON.parse(readFileSync(jf, 'utf8')) : [];
-  for (const n of opt.which) {
-    const e = { file: `feature-${n}.mp4`, kind: 'feature', id: FEATURES[n].id, caption: text(n), cover: `feature-${n}-cover.jpg`, sources: { forecast: null, fill: null, measured: [] } };
-    const at = list.findIndex((x) => x.file === e.file);
-    if (at >= 0) list[at] = e; else list.push(e);
-  }
-  writeFileSync(jf, JSON.stringify(list, null, 2) + '\n');
-  console.log('captions:', file, jf);
+  saveCaptions(path.resolve(opt.out), opt.which.map((n) => ({ file: `feature-${n}.mp4`, kind: 'feature', id: FEATURES[n].id, caption: text(n), cover: `feature-${n}-cover.jpg`, sources: { forecast: null, fill: null, measured: [] } })));
+  console.log('captions:', path.resolve(opt.out, 'captions.txt'));
 }

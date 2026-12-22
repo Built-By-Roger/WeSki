@@ -99,8 +99,10 @@ side at the same height (`design/store/badges/`, unaltered; Google's clear space
 After every video the words fade out and the card fades in softly over 1 s over the blurred picture. `feature.mjs` still has the older 3 s card. Its small print names the trademarks and says SkiWithMe is
 not affiliated with the resorts shown.
 
-`captions.txt` in the same folder has a caption to paste with each video. `captions.json` has the same for the
-posting tool, one entry per video: `{file, kind, id, caption, cover, sources}`, where `sources` holds the weather's raw
+`captions.txt` in the same folder has a caption to paste with each video, and each video also gets its own
+`<video>.txt` (`flyover-jay-peak.txt`). `social.mjs` and `features.mjs` can share one folder: each adds its videos and
+keeps the others' (a video made again replaces its old caption). `captions.json` has the same for the posting tool, one
+entry per video: `{file, kind, id, caption, cover, sources}`, where `sources` holds the weather's raw
 source ids (`{"forecast": "nws", "fill": null, "measured": ["snotel"]}`; empty for the other kinds). Forecast ids:
 `nws`, `met`, `meteoswiss`, `geosphere`; measured ids: `nws-obs`, `snotel`, `ghcn`, `swob`, `amedas`, `tawes`, `inca`,
 `snowgrid`, `smn`, `imis`, `meteofrance`, `frost`.
@@ -163,7 +165,8 @@ and prints each pick with its score and reasons. `--date` is the posting evening
   known). Each entry has a `source`: published skier visits with a link where one can be cited, "hand-made" otherwise
   (all of them so far).
 - **What commenters asked for:** `data/marketing/requests.json` (`{date, id, note}`), counted for 14 days.
-- **What went out:** `data/marketing/posted.json` (`{date, kind, id, slot}`, for example `"slot": "19:30"`). Add each
+- **What went out:** `data/marketing/posted.json` (`{date, kind, id, slot}`, for example `"slot": "19:30"`; a feature video
+  adds `feature`, its name, with `id` the mountain on screen). Add each
   post when it goes out.
 - **How posts did:** `data/marketing/results.json` (`{date, kind, id, views, …}`) from the owner's numbers: a mountain
   whose weather posts did better than average gets a small lift.
@@ -206,7 +209,7 @@ Each video takes about 4 minutes on a cloud session (software 3D drawing).
 **The feature videos:** `PW_CHROMIUM=/opt/pw-browsers/chromium node tools/marketing/features.mjs <names> --music <track>
 [--out folder] [--stills] [--safe]`, the names as in the table; the tracks come with `git show
 origin/claude/promo-videos:design/promo/music/<track>.m4a > <file>` (never committed elsewhere). Captions with the
-credits are added to `<out>/captions.txt`. What to know:
+credits are added to `<out>/captions.txt` and `captions.json`, next to any made by `social.mjs`. What to know:
 
 - The app runs locally with every `/api` call refused except the weather ones (from the live site), so it shows what a
   pass holder sees (the 7-day forecast, directions). The one test-only wording in the More tab is swapped for the
