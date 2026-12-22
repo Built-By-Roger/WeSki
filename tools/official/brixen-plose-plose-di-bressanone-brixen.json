@@ -125,6 +125,22 @@
     "date": "2026-12-22",
     "read": "blue 12 from the junction down to Skihütte (sure)"
    }
+  },
+  {
+   "run": "Pfannspitz Gablervariante - Variante di Monte Fana Monte Forca",
+   "way": "103429374",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own winter piste map (plose.org/bilder/winterkarte_de.pdf, file made 2026-08-13)",
+   "date": "2026-12-22",
+   "method": "by its place only: the map draws no line of its own here; raised because it leads into red 11 beside the top of black 18",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": null,
+    "by": "a helper given only the map image and our lines without names or colours",
+    "date": "2026-12-22",
+    "read": "no clear match; red 11 and black 18 start there (unsure)"
+   }
   }
  ],
  "lifts": [
@@ -142,5 +158,10 @@
   "Kept harder than the map: Rossalm (three pieces red here, blue 10 on the map), Trainingspiste - CAI and Trametschzufahrt (black here, not drawn on the map), 678145046 as a whole until the map is cut at the junction.",
   "674402660 is red 11 (it ends at the Rossalm hut, where only 11 arrives); the blind reading leaned to 11 but could not rule out black 18.",
   "18 Crazy Horse (black, from the Pfannspitze top) is on neither our map nor OpenStreetMap, except perhaps its last part (678145048). A short red loop at Speedcheck beside blue 2 is not on ours either."
- ]
+ ],
+ "lifts_explained": {
+  "Plose I": "on the map as Plosebahn I",
+  "Palmschoss": "on the map as Palmschoß - Plancios",
+  "Pfannspitze": "on the map as Pfannspitz - Monte Fana"
+ }
 }
