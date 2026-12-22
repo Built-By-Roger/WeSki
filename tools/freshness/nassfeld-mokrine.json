@@ -3,20 +3,20 @@
  "name": "Nassfeld, Mokrine",
  "trail_map": {
   "season": null,
-  "year": 2025,
-  "source": "Nassfeld interactive piste map data (winter.intermaps.com/nassfeld/data, the map on nassfeld.at), fetched again 2026-12-22, and the 2025 panorama trail map (skimap.org map 37142): every slope with number, name and difficulty",
+  "year": null,
+  "source": "Nassfeld interactive piste map data (winter.intermaps.com/nassfeld/data, the map on nassfeld.at), fetched 2026-12-15: every slope with number, name and difficulty",
   "url": null,
   "skimap_area": "587",
-  "skimap_map": "37142",
-  "read_on": "2026-12-22"
+  "skimap_map": null,
+  "read_on": "2026-12-15"
  },
  "feed": [],
  "ratings": {
-  "source": "Nassfeld interactive piste map data (winter.intermaps.com/nassfeld/data, the map on nassfeld.at), fetched again 2026-12-22, and the 2025 panorama trail map (skimap.org map 37142): every slope with number, name and difficulty",
-  "fetched": "2026-12-22"
+  "source": "Nassfeld interactive piste map data (winter.intermaps.com/nassfeld/data, the map on nassfeld.at), fetched 2026-12-15: every slope with number, name and difficulty",
+  "fetched": "2026-12-15"
  },
  "osm": {
-  "built": "2026-12-22"
+  "built": "2026-12-13"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"

@@ -1,25 +1,23 @@
 {
  "id": "planai-hochwurzen",
  "reachable": [
-  147,
-  147
+  152,
+  152
  ],
  "auto_joins": 2,
  "rule_joins": [],
  "stuck_lift_ends": [],
  "climbing_runs": 0,
  "raised": 0,
- "official": [
-  38,
-  58,
-  0
- ],
+ "official": null,
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
  },
- "notes": [],
- "seconds": 53,
+ "notes": [
+  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Planai West I (rides both ways)"
+ ],
+ "seconds": 160,
  "failed": null,
- "built": "2026-12-22"
+ "built": "2026-12-13"
 }

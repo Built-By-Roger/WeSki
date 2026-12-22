@@ -159,5 +159,8 @@
  "lifts_explained": {
   "Belvedere": "the map's Belvédére (OpenStreetMap spelling)",
   "Edelweiss": "a carpet on the resort's list; the map's one unnamed Magic carpet may be it, not confirmed (owner item)"
+ },
+ "unconfirmed": {
+  "918215949": "Variante Diretta: not on the resort's list; it lies beside the black Diretta (piste 2)"
  }
 }

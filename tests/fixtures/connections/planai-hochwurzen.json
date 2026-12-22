@@ -10,8 +10,8 @@
  "lift_end": {},
  "uphill": {},
  "doubled": {
-  "Rittiserhang ~ WM Herrenstrecke oben": "looked at 2026-12-22 on the aerial photo (Austria): both lines lie on one wide open slope with WM Herrenstrecke oben, as the runs share it; left as drawn",
-  "(unnamed run 44) ~ Skiweg zur Jagerabfahrt": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Märchenwieseabfahrt ~ WM Herrenstrecke oben": "looked at 2026-12-22 on the aerial photo (Austria): both lines lie on one wide open slope with WM Herrenstrecke oben, as the runs share it; left as drawn"
+  "(unnamed run 45) ~ Skiweg zur Jagerabfahrt": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
+  "Rittiserhang ~ WM Herrenstrecke oben": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
+  "Märchenwiesenabfahrt ~ WM Herrenstrecke oben": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
  }
 }

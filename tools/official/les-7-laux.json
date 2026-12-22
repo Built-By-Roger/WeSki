@@ -82,7 +82,7 @@
   "Variante": 3,
   "Oursière": 1
  },
- "runs_note": "Names with no upper or lower part (Armillaire, Chamois, Chanterelle, Clapierre, Coulemelle, Girolle, Mataru, Pouta, Souchette) are the map's whole runs and take the harder of their parts. Map spellings (Crêt Garnier, Clapière, Biche, La Jasse, L'Évêque, Les Vallons du Pra, Les P'tits Loups, Roche Noire, Rosée des Prés, Jas du Lièvre) carry the listed run's colour. The seven Freeski runs (Combe de Bédina, Faucons, Lagopède, Le Pas du Chien, Noisette, Plagnes, Variante) are black on both lists (Lumiplan type ZL-N, sector Freeski): freeride runs, not groomed pistes. Oursière is left out on purpose: the resort lists a blue Oursière and red Oursière inférieure and supérieure, and the map names all three pieces Oursière, so a name match would turn the red pieces blue.",
+ "runs_note": "Names with no upper or lower part (Armillaire, Chamois, Chanterelle, Clapierre, Coulemelle, Girolle, Mataru, Pouta, Souchette) are the map's whole runs and take the harder of their parts. Map spellings (Crêt Garnier, Clapière, Biche, La Jasse, L'Évêque, Les Vallons du Pra, Les P'tits Loups, Roche Noire, Rosée des Prés, Jas du Lièvre) carry the listed run's colour. The seven Freeski runs (Combe de Bédina, Faucons, Lagopède, Le Pas du Chien, Noisette, Plagnes, Variante) are black on both lists (Lumiplan type ZL-N, sector Freeski): freeride runs, not groomed pistes. Oursière: the resort lists a blue Oursière and red Oursière inférieure and supérieure, and the map names all three pieces Oursière: the long piece takes the blue, the two shorter ones are kept red by way_ratings.",
  "map_names": {
   "Les Plagnes": "Plagnes",
   "Vallons du Pra 2ème entrée": "Vallons du Pra",
