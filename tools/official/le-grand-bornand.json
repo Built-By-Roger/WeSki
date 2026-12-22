@@ -82,7 +82,10 @@
   "TOLAR"
  ],
  "left_untraced": [
-  "Espace débutants Le Castor"
+  "Espace débutants Le Castor",
+  "La Pitchoune",
+  "Les Languières",
+  "Stade de Prarian"
  ],
- "left_untraced_note": "New on the 2026-12-22 bulletin and not in OpenStreetMap: Espace débutants Le Castor (beginner area at the Castor rope tow, Chinaillon). The bulletin gives only sector and colour, not a line, so it is not drawn yet (owner item). La Pitchoune, Les Languières and Stade de Prarian, also new on the bulletin, were added to OpenStreetMap this week and are on the map. The bulletin's 'Espace Débutants' in the Rosay - Lachat sector is taken to be the map's Espace débutant Rosay. Les Mousserons is not on the bulletin by that name and stays shown (one source)"
+ "left_untraced_note": "Pistes on the 2026-12-22 bulletin that the map does not draw yet: Espace débutants Le Castor (beginner area at the Castor rope tow, Chinaillon; not in OpenStreetMap), and La Pitchoune (blue, Chinaillon), Les Languières (red, Rosay - Lachat) and Stade de Prarian (red, Maroly), which OpenStreetMap added in a remap of Chinaillon after 2026-12-13. That remap also moves 16 other runs by up to 194 m with nothing to confirm it on the aerial photo, so the map is built from OpenStreetMap as it was on 2026-12-13 (the live map's lines) and the three pistes come in once the remap is checked. The bulletin's 'Espace Débutants' in the Rosay - Lachat sector is taken to be the map's Espace débutant Rosay. Les Mousserons is not on the bulletin by that name and stays shown (one source)"
 }
