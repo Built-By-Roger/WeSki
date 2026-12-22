@@ -1,11 +1,12 @@
 {
- "source": "Hudson Bay Mountain trail map (skimap 45451)",
- "fetched": "2026-12-14",
+ "source": "Hudson Bay Mountain's own trail map (skimap 45451, a PDF made December 2025), read again 2026-12-22; lifts and grooming from the resort's snow report (hudsonbaymountain.com)",
+ "fetched": "2026-12-22",
  "runs": {
   "Alpenhorn": 2,
   "Alpine Meadows": 0,
   "Alpine Way": 0,
   "Bob's Your Uncle": 2,
+  "Cabin Runs": 0,
   "Cannonball": 1,
   "Chapman's Challenge": 2,
   "Cinderella": 1,
@@ -75,5 +76,11 @@
   "Prairie T-Bar",
   "Rug Rat Carpet Lift",
   "Skyline Triple Chair"
+ ],
+ "lifts_source": "the trail map and the snow report's lift status",
+ "notes": [
+  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): every sign on the trail map was compared with our runs by name and position; all agree and no run changes. Cabin Runs (green) was missing from this list and is added.",
+  "Name That Run (two black lines between Footloose and Ptarmigan) is not named on the trail map; it lies where the map has Seven Sisters Glades, one black diamond, so the level is the same.",
+  "On the trail map but not on ours: Whitefang, Bob's Your Uncle, Smoke Chaser (all black) and Twinkle Bowl (blue)."
  ]
 }
