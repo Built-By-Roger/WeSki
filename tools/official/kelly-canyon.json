@@ -1,6 +1,6 @@
 {
- "source": "Kelly Canyon trail map (skimap.org map 39235, the resort's own map)",
- "fetched": "2026-12-14",
+ "source": "Kelly Canyon trail map (the resort's own PDF, kellycanyonresort.com/trail-map.pdf, made 2026-01-17, linked from its home page), read by hand 2026-12-22; earlier list from skimap.org map 39235",
+ "fetched": "2026-12-22",
  "runs": {
   "Bear": 1,
   "Black Powder": 2,
@@ -57,5 +57,23 @@
   "Lost Treasure",
   "Mule Train",
   "Rope Tow"
+ ],
+ "map_names": {
+  "Boundary": "Broadway"
+ },
+ "same_as": {
+  "Figure 8": "Traverse"
+ },
+ "lifts_explained": {
+  "Mule Train": "the carpet at the learners' area: OpenStreetMap's 'Bunny Hill' lift",
+  "Rope Tow": "the tow beside the Feature Park; not in the map built so far"
+ },
+ "notes": [
+  "2026-12-22: all 47 listed names have the same rating on the resort's January 2026 map.",
+  "Stoney Mountain Ridge: green on the resort's map, but only down to the top of Ernie's and Slithery Dee; OpenStreetMap's one line goes on down the part the resort draws as the blue Slithery Dee. It stays blue (the harder); at a rebuild the upper part can be green if the line is split there.",
+  "Boundary in OpenStreetMap is the resort's Broadway (same line, both green); the top piece of Traverse is the resort's Figure 8 (green too). way_names at the next rebuild.",
+  "Sage Ridge (blue) is the short run from the top of Gold Rush to Sage and Waterfall; OpenStreetMap has it without a name.",
+  "Old Man's Flats, Box Park, Jump Park and Rail Park are not named on the resort's map, which shows one Feature Park beside a rope tow. Only one resort source, so nothing is hidden.",
+  "The dotted lines on the map are Nordic 'shred trails', not ski runs."
  ]
 }
