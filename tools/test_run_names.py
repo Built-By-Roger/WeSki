@@ -1,11 +1,11 @@
-"""Run-name keys used to spot duplicate runs (tools/build_data.py _dkey).
+"""Run-name keys used to spot duplicate runs (tools/run_names.py).
 Run: python3 -m unittest discover -s tools -p 'test_*.py'"""
 import os
 import sys
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_data import _dkey  # noqa: E402
+from run_names import dkey as _dkey  # noqa: E402
 
 
 class RunNameKeyTest(unittest.TestCase):
