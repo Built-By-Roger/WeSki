@@ -1,6 +1,6 @@
 {
- "source": "Boreal Mountain trail map (skimap.org map 48040, the resort's own map)",
- "fetched": "2026-12-14",
+ "source": "Boreal's own typed list of all trails with their difficulty (api.rideboreal.com, the trail list its lift and trail status page links to); every one of the 35 ratings here agrees with it and with the trail map",
+ "fetched": "2026-12-22",
  "runs": {
   "Adventure Trail": 0,
   "Blizzard Ridge": 2,
@@ -36,7 +36,14 @@
   "Walt's Run": 0,
   "Waterfall": 2,
   "Westward Ho": 2,
-  "Yours": 2
+  "Yours": 2,
+  "Radyahs": 1,
+  "Granite Falls": 2,
+  "Low Down Trail": 0,
+  "River Trail": 0,
+  "Little Mills": 0,
+  "EZPZ West": 0,
+  "Lane's Lane": 0
  },
  "blue_black": [],
  "not_runs": {
@@ -57,5 +64,7 @@
   "Cedar Ridge",
   "Dutchman",
   "Magic Carpet"
- ]
+ ],
+ "second_source": "Boreal Mountain trail map (skimap.org map 48040, the resort's own map)",
+ "runs_note": "Kangroo Cornice is OpenStreetMap's spelling of Kangaroo Cornice; Ptarmigan is Ptarmigam on the list. Radyahs, Granite Falls and the five green Castle Peak trails are on the list but not on the trail map read earlier, and not traced. The list types the Halfpipe as more difficult; it stays a park, and the live map's double black is not lowered on one source."
 }

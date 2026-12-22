@@ -1,24 +1,27 @@
 {
  "id": "la-thuile",
  "reachable": [
-  145,
-  145
+  140,
+  140
  ],
  "auto_joins": 2,
  "rule_joins": [],
  "stuck_lift_ends": [],
  "climbing_runs": 4,
  "raised": 0,
- "official": null,
+ "official": [
+  53,
+  79,
+  6
+ ],
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
  },
  "notes": [
-  "the resort's outline relation/5752851 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)",
-  "FOUND MORE: the resort reaches beyond its download box; the box was widened from [6.8824, 45.6752, 6.9546, 45.7152] to [6.8756, 45.6705, 6.9652, 45.7197]"
+  "the resort's outline relation/5752851 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)"
  ],
- "seconds": 53,
+ "seconds": 33,
  "failed": null,
- "built": "2026-12-13"
+ "built": "2026-12-22"
 }

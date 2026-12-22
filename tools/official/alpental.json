@@ -1,6 +1,6 @@
 {
- "source": "Alpental trail map 2025-26 (skimap.org map 38150, The Summit at Snoqualmie), read by hand at full size",
- "fetched": "2026-11-24",
+ "source": "Alpental trail map linked on the resort's own site (summitatsnoqualmie.com/trail-maps), read by eye 2026-12-22",
+ "fetched": "2026-12-22",
  "runs": {
   "Adrenalin": 3,
   "Breakover": 3,
@@ -26,7 +26,10 @@
   "Snake Dance": 3,
   "The Fan": 3,
   "Upper Internationale": 3,
-  "Lower Return to Lifts": 1
+  "Lower Return to Lifts": 1,
+  "Edelweiss Valley": 2,
+  "Poma": 2,
+  "Strawberry": 2
  },
  "blue_black": [],
  "lifts": [
@@ -42,5 +45,12 @@
   "Snot Couloir": "Snoqualmie Mountain backcountry line across the valley, outside Alpental's ski area boundary (tagged piste:grooming=backcountry in OpenStreetMap; not on the resort's trail map; reached only by the Snoqualmie Mountain ski tour)",
   "Crooked Couloir": "Snoqualmie Mountain backcountry line across the valley, outside Alpental's ski area boundary (tagged piste:grooming=backcountry in OpenStreetMap; not on the resort's trail map; reached only by the Snoqualmie Mountain ski tour)"
  },
- "note": "Powder Bowl, Breakover, Shot Six and Felsen are named on the map in orange with no symbol: they keep OpenStreetMap's rating. The Alpental Back Bowls have 'no designated trails or runs' (beacon, shovel, probe and partner required, per the map), so OpenStreetMap's named lines there (Brownie Bowl, Hoadleys, Pumpkin Patch, Upper Snake Dance, What's That Trees, Bluffs, Chicken Shot, High Traverse, Homework, Shot 4, Shot 5, Alpental Goat Trail) are not on the resort's list and are hidden unless they link listed runs. Lower Return to Lifts is the map's 'Return Route from Back Bowls' (orange line, no symbol), kept at OpenStreetMap's blue."
+ "note": "Powder Bowl, Breakover, Shot Six and Felsen are named on the map in orange with no symbol: they keep OpenStreetMap's rating. The Alpental Back Bowls have 'no designated trails or runs' (beacon, shovel, probe and partner required, per the map), so OpenStreetMap's named lines there (Brownie Bowl, Hoadleys, Pumpkin Patch, Upper Snake Dance, What's That Trees, Bluffs, Chicken Shot, High Traverse, Homework, Shot 4, Shot 5, Alpental Goat Trail) are not on the resort's list and are hidden unless they link listed runs. Lower Return to Lifts is the map's 'Return Route from Back Bowls' (orange line, no symbol), kept at OpenStreetMap's blue.",
+ "second_source": "Alpental trail map 2025-26 (skimap.org map 38150, The Summit at Snoqualmie), read by hand at full size",
+ "left_untraced": [
+  "Edelweiss Valley",
+  "Poma",
+  "Strawberry"
+ ],
+ "left_untraced_note": "Single black diamonds on the resort's map with no line of that name in the source data."
 }

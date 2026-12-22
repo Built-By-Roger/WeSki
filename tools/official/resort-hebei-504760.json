@@ -1,0 +1,57 @@
+{
+ "source": "The resort's own overview map 'Overview of Snow Ruyi Ski Resort' with its table of runs by level, as shown by the Chongli ski travel centre (chonglihuaxue.com, info.asp?id=165)",
+ "second_source": "The typed run table on the same page, dated 11 June 2026, which names the resort as its source: the same level for all 24 runs of areas A, B and C that it lists",
+ "fetched": "2026-12-22",
+ "runs": {
+  "A1": 0,
+  "A2": 1,
+  "A3": 2,
+  "A5": 2,
+  "A6": 1,
+  "B1": 1,
+  "B2": 0,
+  "B3": 0,
+  "B5": 1,
+  "B6": 1,
+  "B7": 1,
+  "B8": 1,
+  "B9": 2,
+  "B10": 0,
+  "B11": 0,
+  "B12": 1,
+  "C1": 1,
+  "C2": 0,
+  "C3": 0,
+  "C5": 2,
+  "C6": 1,
+  "C7": 1,
+  "C8": 1,
+  "C9": 1,
+  "C10": 0,
+  "D7": 0
+ },
+ "runs_note": "The legend reads green Easiest, blue Intermediate, red Advanced, black Expert, so the levels are stored on North American signs: green 0, blue 1, red 2, black 3.",
+ "way_ratings": {
+  "1313133980": 3,
+  "1313133979": 3,
+  "1313133978": 3,
+  "1313133982": 0,
+  "1313133977": 1,
+  "1313133981": 1
+ },
+ "way_ratings_note": "Area D is numbered differently in OpenStreetMap than on the resort's map, so its runs are matched by position, length and drop, not by name: OpenStreetMap D1 (1313133980) is the map's D5, D4 (1313133979) and D5 (1313133978) are the map's D3 and D2, all black Expert; D2 (1313133982) is the green D7, D3 (1313133977, 1,598 m) is the blue D1 (1,616 m), D6 is D6 (blue). The map marks the whole of area D, and A2, as 'Phase 2 construction', and the typed table leaves them out. Drop settles the two that are not Expert: the map's Expert runs drop 280 to 319 m, but OpenStreetMap's D2 starts at 1,861 m and drops only 65 m; its D3 drops 354 m from the summit to the base, as the blue D1 does (363 m). The six runs and lift D stay on the map until a second resort source settles it.",
+ "left_untraced": [
+  "A2",
+  "B11",
+  "C10"
+ ],
+ "left_untraced_note": "A2 is phase 2; B11 and C10 are the short learners' slopes beside the magic carpets.",
+ "unconfirmed": {
+  "1313133980": "The resort's overview map shows area D as 'Phase 2 construction', and no newer source of the resort's has been found",
+  "1313133979": "The resort's overview map shows area D as 'Phase 2 construction', and no newer source of the resort's has been found",
+  "1313133978": "The resort's overview map shows area D as 'Phase 2 construction', and no newer source of the resort's has been found",
+  "1313133982": "The resort's overview map shows area D as 'Phase 2 construction', and no newer source of the resort's has been found",
+  "1313133977": "The resort's overview map shows area D as 'Phase 2 construction', and no newer source of the resort's has been found",
+  "1313133981": "The resort's overview map shows area D as 'Phase 2 construction', and no newer source of the resort's has been found"
+ }
+}

@@ -1,9 +1,10 @@
 {
- "source": "Antelope Butte trail map (skimap.org map 45575, the resort's own map)",
- "fetched": "2026-12-14",
+ "source": "Antelope Butte's own trail map of November 2025 (skiantelopebutte.com/maps, Mapv1.jpg), read by eye and again by a second reader who was not shown the first reading",
+ "fetched": "2026-12-22",
  "runs": {
   "Ashley's Alley": 1,
   "Big Horn Trail": 2,
+  "Boomerang": 0,
   "Buckhorn Roll": 2,
   "Cowboy Cannon": 2,
   "Crazy Bones": 2,
@@ -23,28 +24,45 @@
   "J9": 2,
   "Last Tango": 1,
   "No Wahala": 1,
+  "Paloma": 1,
   "Papa's Paradise": 2,
   "Pilunge": 2,
   "Reimer's Run": 2,
   "Sadie's Way": 0,
   "Scott's Bluff": 2,
   "Shassetz Chute": 2,
+  "Shawammy's Way": 2,
   "Shiney's Slope": 1,
   "Speed Goat": 2,
   "Suz' Moose": 1,
+  "W-Zero": 3,
   "W1": 3,
   "W2": 3,
   "W3": 3,
   "W4": 3,
-  "W5": 3
+  "W5": 3,
+  "Wild Bill": 1
  },
  "blue_black": [],
- "not_runs": {
-  "W-Zero": "terrain park"
- },
  "lifts": [
   "Park Lift",
   "Pole'R Express Carpet Lift",
   "Summit Lift"
+ ],
+ "second_source": "The resort's earlier map (skimap.org map 45575)",
+ "way_ratings": {
+  "1468142655": 2
+ },
+ "way_ratings_note": "1468142655 is the lower piece of Wild Bill. The map prints the name in blue but draws no marker beside it, and OpenStreetMap has this piece black, so the harder stands.",
+ "runs_note": "Pilunge is printed in blue with a black diamond at its start, and Hot Dog is black on the main map and blue on the inset: both stay black, the harder. E1 to E6, W1 to W5 and W-Zero have no marker of their own; both sides carry two black diamonds and 'expert only'. Shawammy's Way is Schwammy's Way on the map. Enchanted Forest is not on the map.",
+ "changes": [
+  {
+   "run": "Boomerang",
+   "from": 1,
+   "to": 0,
+   "source": "trail map of November 2025: green name and green circle",
+   "date": "2026-12-22",
+   "method": "two separate readings"
+  }
  ]
 }

@@ -1,6 +1,6 @@
 {
  "source": "Cherry Peak trail map (skimap.org map 47640, the resort's own map)",
- "fetched": "2026-12-14",
+ "fetched": "2026-12-22",
  "runs": {
   "Bentley Bypass": 0,
   "Black Hole": 2,
@@ -25,7 +25,10 @@
   "To Vista": 0,
   "True Blue": 1,
   "Velocity": 2,
-  "Wild Bill": 1
+  "Wild Bill": 1,
+  "Chimney": 1,
+  "Yard Sale": 3,
+  "Upper Chimney": 2
  },
  "blue_black": [],
  "not_runs": {
@@ -38,5 +41,27 @@
   "Stout Heart",
   "Summit Lift",
   "Vista Lift"
+ ],
+ "second_source": "Cherry Peak's own trail map, winter 2023-24, as published by Visit Utah (visitutah.com, cherry-peak-map_2023-24.jpg, read 22 Dec 2026). The resort's site (skicherrypeak.com) served only an empty folder on 22 Dec 2026, so no newer map could be read.",
+ "runs_note": "Of the runs drawn on both, every level in this list agrees with the 2023-24 map except Yard Sale. Upper Chimney has a label there but no coloured line, so it is held at the level our map already had (black). Clutch (green on that map) may be our Gulch, also green; not renamed. Plant Face and Bypass are not on that map and stay unlisted at their present levels; The Glade and Bentley Bypass are not on it either and rest on the first source. The off-piste runs added since (Boulder Crest, Eye of Ra, Peak Bowl and others, double black on our map) are not in this list and not on the 2023-24 map.",
+ "changes": [
+  {
+   "run": "Chimney, lowest piece (way 770898947)",
+   "from": 0,
+   "to": 1,
+   "source": "Cherry Peak's own trail map, winter 2023-24, as published by Visit Utah (visitutah.com, cherry-peak-map_2023-24.jpg, read 22 Dec 2026)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 1,
+    "by": "second reader given only crops of the map",
+    "date": "2026-12-22"
+   }
+  }
+ ],
+ "open": [
+  "Look again when the resort's site is back: Cherry Peak is said to have 38 runs, more than this list or that map shows.",
+  "Yard Sale is a single black diamond on the 2023-24 map (two readers agree) but is kept at double black, the level our map had: a map three winters old is not enough to make a run easier. Decide from the resort's next current map."
  ]
 }

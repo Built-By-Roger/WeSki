@@ -1,6 +1,6 @@
 {
- "source": "the resort's piste status page (ordinoarcalis.com/es/estacion/estado-pistas), 2026-12-17",
- "fetched": "2026-12-17",
+ "source": "the resort's slope status PDF and page (ordinoarcalis.com/es/estacion/estado-pistas), 27 slopes counted by colour (8 green, 6 blue, 11 red, 2 black), read 2026-12-22",
+ "fetched": "2026-12-22",
  "runs": {
   "ECOA": 1,
   "El Bosc": 2,
@@ -44,7 +44,37 @@
   "la Coma": 1,
   "la Portella del Mig": 2,
   "les Canals": 1,
-  "les Congestes": 2
+  "les Congestes": 2,
+  "La Font": 1,
+  "Les Tarteres": 2,
+  "Creussans": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "second_source": "winter map 2025-26 on the resort's own site (ordinoarcalis.com/es/estacion/mapa-pistas), read by eye 2026-12-22",
+ "runs_note": "Les Tarteres and Creussans are not in the status list; the map draws both red.",
+ "way_ratings": {
+  "371470859": 4
+ },
+ "way_ratings_note": "371470859 la Portella d'Arcalis: the resort lists the name twice, as a black slope and as a freeride area, so the harder (freeride) is kept.",
+ "open": "Our l'Estany (way 52697948) lies along the Creussans chairlift, where the map prints Creussans; both red. Our Freeride (way 98005844) starts at the top of the Feixans lift, where the map also draws a blue run, Feixans, that is not traced.",
+ "left_untraced": [
+  "El Clot",
+  "El Pont",
+  "Feixans",
+  "Jardí de Neu",
+  "L'Escola",
+  "La Pleta",
+  "Megaverda",
+  "Mur - Orris"
+ ],
+ "changes": [
+  {
+   "run": "la Font",
+   "from": 2,
+   "to": 1,
+   "source": "ordinoarcalis.com slope status PDF of 2026-12-22 (La Font is one of the 6 blue slopes); the 2025-26 map draws it blue",
+   "date": "2026-12-22",
+   "method": "typed list on the resort's page"
+  }
+ ]
 }

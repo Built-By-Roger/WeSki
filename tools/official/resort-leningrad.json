@@ -1,0 +1,85 @@
+{
+ "source": "The resort's own map (zoldol.ru, skimap.org 34203, 2025) for Zolotaya Dolina and Snezhny's own slope map (snegny.ru, 22 December 2026) for the neighbouring Snezhny, both read by hand",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "runs": {
+  "Детский склон": 0,
+  "Основной склон": 1,
+  "Крокодил": 2,
+  "Спортивный склон": 3,
+  "Эдельвейс": 1,
+  "Новый склон": 2,
+  "Молния": 3
+ },
+ "runs_note": "Both resorts number their runs and give no names; matched by position beside the lifts. Snezhny is the southern half: Детский 1, Основной 2 and 3, Крокодил 4 and 5, Спортивный 6 and 7, Эдельвейс 8 and 9, Новый 10 to 12, Молния 13 and 14.",
+ "way_ratings": {
+  "270868982": 3,
+  "270868987": 3,
+  "270868988": 3,
+  "270868985": 2,
+  "270868986": 2,
+  "1351201938": 2,
+  "1360649968": 2,
+  "1349101325": 2,
+  "328517056": 2,
+  "328517160": 2
+ },
+ "way_ratings_note": "270868982, 270868987 and 270868988 are the black runs 4 and 5 of Zolotaya Dolina, south of its lifts 3 and 4; 270868986 is its red 3; 270868985 and 1351201938 are its red 1 and 2; 1360649968 and 1349101325 are the end and the start of Snezhny's red 12; 328517056 and 328517160 are the starts of its red 4 and 5. 270868981, north of lifts 3 and 4, runs out and back like the blue 7 and 8, but the black 6 is beside it: it stays a guess. A blind second reading agreed on all but 270868988 (black, or the thin blue line beside it: the harder counts).",
+ "unconfirmed": {
+  "270868981": "blue 7 or 8 by its shape; the black 6 runs between it and the lift and is not on our map"
+ },
+ "changes": [
+  {
+   "run": "Новый склон",
+   "from": 1,
+   "to": 2,
+   "source": "Snezhny's own slope map (snegny.ru, 22 December 2026)",
+   "date": "2026-12-22",
+   "method": "runs 10 to 12, position; harder"
+  },
+  {
+   "run": "unnamed (4 and 5)",
+   "way": 270868982,
+   "from": 2,
+   "to": 3,
+   "source": "The resort's own map (zoldol.ru, skimap.org 34203, 2025)",
+   "date": "2026-12-22",
+   "method": "position; harder"
+  },
+  {
+   "run": "unnamed (4 and 5), start",
+   "way": 270868987,
+   "from": 2,
+   "to": 3,
+   "source": "The resort's own map (zoldol.ru, skimap.org 34203, 2025)",
+   "date": "2026-12-22",
+   "method": "position; harder"
+  },
+  {
+   "run": "unnamed (4 and 5), start",
+   "way": 270868988,
+   "from": 1,
+   "to": 3,
+   "source": "The resort's own map (zoldol.ru, skimap.org 34203, 2025)",
+   "date": "2026-12-22",
+   "method": "position; harder"
+  },
+  {
+   "run": "unnamed (end of 12)",
+   "way": 1360649968,
+   "from": 1,
+   "to": 2,
+   "source": "Snezhny's own slope map (snegny.ru, 22 December 2026)",
+   "date": "2026-12-22",
+   "method": "position; harder"
+  },
+  {
+   "run": "Эдельвейс",
+   "from": 2,
+   "to": 1,
+   "source": "Snezhny's own slope map (snegny.ru, 22 December 2026): runs 8 and 9 blue",
+   "date": "2026-12-22",
+   "method": "map read by hand, blind second reading agrees"
+  }
+ ]
+}

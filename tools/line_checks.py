@@ -36,6 +36,11 @@ UPHILL_TOL = 2.0        # metres of extra climb allowed when a line moves (noise
 FALL_TOL = 0.10         # the fall-line score may not drop by more than this
 JOIN_R = 12.0           # an end touches another run or lift within this many metres
 TREE_WORDS = ("glade", "woods", "trees", "forest", "wald", "bois", "gully", "chute")
+# "chute" and "gully" name a run's shape, not its trees: in the east many are ordinary cut trails (Holiday Valley's
+# Chute). A run named so, with nothing else marking it a tree run, counts as one only when the photo shows no clear cut
+# under its new line (photo-cut score below NAME_CUT); with one, it gets the ordinary checks (owner, 2026-12-22)
+SHAPE_WORDS = ("gully", "chute")
+NAME_CUT = 0.6
 
 
 # ------------------------------------------------------------------ files
@@ -162,10 +167,17 @@ def joins(R, t):
     return ends_touch(R, t, a[0]), ends_touch(R, t, a[-1])
 
 
-def is_tree_run(t, cfg):
+def is_tree_run(t, cfg, cut_after=None):
+    """cut_after: the new line's photo-cut score, when known. A run marked only by "chute" or "gully" in its name is
+    not a tree run when that score shows a clear cut (NAME_CUT)."""
     name = (t.get("name") or "").lower()
     listed = {r for o in cfg.get("run_order", []) for r in o.get("runs", [])}
-    return bool(t.get("glade")) or any(w in name for w in TREE_WORDS) or t.get("name") in listed
+    if t.get("glade") or t.get("name") in listed:
+        return True
+    words = [w for w in TREE_WORDS if w in name]
+    if words and all(w in SHAPE_WORDS for w in words) and cut_after is not None and cut_after >= NAME_CUT:
+        return False
+    return bool(words)
 
 
 def key(t):
@@ -454,7 +466,7 @@ def moves(B, A, cfg, elev, cut=None):
                           if any(d is not None and tb.get("d") is not None and d < tb["d"] for _, d in rest) else ""))
             rows.append(r)
             continue
-        if is_tree_run(ta, cfg):
+        if is_tree_run(ta, cfg, c.get("cut_after")):
             name = ta.get("name")
             if name in oa and ob.get(name, {}).get("status") == "wrong" and oa[name]["status"] == "ok":
                 why.append("tree run: was in the wrong order or at the wrong start or end, now in order: kept")

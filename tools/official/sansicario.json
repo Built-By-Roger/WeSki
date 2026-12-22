@@ -30,5 +30,23 @@
   "41 SG4F Baby Sansicario",
   "42 TP Campo Scuola Sansicario",
   "43 TC8 Cesana - Ski Lodge"
- ]
+ ],
+ "second_source": "Regione Piemonte, Determinazione Dirigenziale 130/A2106B/2023 of 2023-05-19, 'Classificazione delle piste da sci di discesa del comprensorio sciistico Vialattea', area of Sansicario (57 pistes with name, colour, top and bottom height, length), https://www.regione.piemonte.it/governo/bollettino/abbonati/2023/22/attach/dda2100000130_11100.pdf, read 2026-12-22. The operator proposed the classes and the region approved them. The operator's own sites (vialattea.it, lagirandola.it) refuse automated clients, so its 2026-27 map is read from skimap.org.",
+ "notes": "Where the act and the operator's map differ, the harder is kept, and nothing was made easier: 21 upper part 'Nera' and next part 'Rossa' in the act, black throughout here; 76 lower part (2161 to 2055 m) 'Rossa', black here; the last part of Olimpica bassa 'Blu', red here. The run parts named only alta, media, bassa or bis are rated from the act (way_ratings) and all agree with the colour already shown. The unnamed pieces with the heights of 72 bassa (red), 74 (black), 76 nera (black) and 78 (black) show the same colours too.",
+ "way_ratings": {
+  "1543073355": 1,
+  "770920382": 2,
+  "403896771": 2,
+  "100875589": 2,
+  "100887633": 2,
+  "330892680": 2,
+  "403896770": 2,
+  "403896772": 2,
+  "770921547": 1,
+  "770921549": 1,
+  "770921550": 1,
+  "770921552": 2,
+  "44400604": 2
+ },
+ "way_ratings_note": "From the region's act, matched by name and by top and bottom height, all the colour already shown: 21 alta, 21 media, 71 alta, 71 bis, 79 alta and 79 bassa red; 21 bassa and 70 alta blue. They are rated by way and not listed under runs, because the name matching mixes up such short names (70 alta with 71 alta). 71 bassa: the act has '71 bassa' red (1969 to 1556 m) and '71 bassa blu' blue (1556 to 1546 m, 142 m). 1543073355 is the last piece (1559 to 1549 m), blue as OpenStreetMap; the two pieces above it are red."
 }

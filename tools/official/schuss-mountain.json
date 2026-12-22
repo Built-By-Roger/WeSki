@@ -1,0 +1,82 @@
+{
+ "source": "Shanty Creek's own site: (1) the trail table on its conditions page, https://www.shantycreek.com/ski/conditions-cams/ (42 trails, each with a green, blue, black or terrain park symbol named in the page), read 2026-12-22; (2) its trail map PDF of December 2021, https://www.shantycreek.com/wp-content/uploads/2021/12/Schuss-Mountain-and-Nordic-Trails-Online.pdf (Easiest, More Difficult, Most Difficult), read by eye 2026-12-22.",
+ "fetched": "2026-12-22",
+ "runs": {
+  "Belle's Bottom": 0,
+  "Bigford's Bluebird Day": 2,
+  "Boulevard": 0,
+  "Brent's Paradise": 1,
+  "Chick's Choice": 0,
+  "Concourse": 0,
+  "Double Dip": 2,
+  "Dungeon's Dip": 2,
+  "Elf Buster": 0,
+  "Elf Buster II": 0,
+  "Espresso": 0,
+  "Forest Jump Glades": 2,
+  "Good Knight": 1,
+  "Goosebumps": 2,
+  "Hunchback": 1,
+  "Ivan's Alley": 1,
+  "Java": 0,
+  "Kershner's Red Hot Sauce": 1,
+  "King's Canyon": 1,
+  "Kingdom Come": 2,
+  "Little Red Riding Woods": 2,
+  "Nagano": 1,
+  "Natty Glades": 2,
+  "Over": 0,
+  "Pink Schussycat": 2,
+  "Purple Daze": 2,
+  "Queen's Corner": 0,
+  "Red Fox": 1,
+  "River Run": 1,
+  "Run, Forster, Run": 2,
+  "Sally's Alley": 1,
+  "Sally's Valley Glades": 2,
+  "Salsa": 2,
+  "Sapporo": 2,
+  "Sarajevo": 2,
+  "Snowbourn Glades": 2,
+  "Suprise": 2,
+  "Torino Glades": 2,
+  "Under": 0,
+  "Village Way": 0
+ },
+ "runs_note": "0 Easiest (green), 1 Intermediate (blue), 2 Expert (black); the resort has no double black. The table and the older map agree except on two, where the harder is held: Sapporo, black in the table and blue on the 2021 map; Purple Daze, blue in the table and black on the 2021 map.",
+ "map_names": {
+  "Blue Skidoo": "Bigford's Bluebird Day",
+  "Red Hot": "Kershner's Red Hot Sauce",
+  "Sarejevo": "Sarajevo",
+  "Forest Jump Glade": "Forest Jump Glades",
+  "Run, Forester, Run": "Run, Forster, Run",
+  "Snowbourn": "Snowbourn Glades",
+  "Sally's Valley": "Sally's Valley Glades"
+ },
+ "map_names_note": "The 2021 map prints Blue Skidoo beside the Blue lift where the table now has Bigford's Bluebird Day (both black), and Red Hot where it has Kershner's Red Hot Sauce (both blue). The rest is spelling.",
+ "way_ratings": {
+  "1113457105": 3
+ },
+ "way_ratings_note": "1113457105 Natty Park stays double black, as OpenStreetMap: the 2021 map shows 'Natty Park' black with a terrain park, the table has 'Natty Glades' black. The names differ, so it is not made easier.",
+ "confirm": {
+  "Mellow Yellow": "'Mellow Yellow Terrain Park' in the table, with the terrain park symbol and no colour; green on the 2021 map, as here"
+ },
+ "left_untraced": {
+  "Purple Daze": "blue in the table, black on the 2021 map: black held",
+  "River Run": "blue",
+  "Sally's Alley": "blue",
+  "Torino Glades": "black",
+  "Little Red Riding Woods": "black"
+ },
+ "left_untraced_note": "In the table and on the 2021 map, but with no line of that name in the built map. The Low Rider terrain park has none either.",
+ "changes": [
+  {
+   "run": "Sapporo",
+   "from": 1,
+   "to": 2,
+   "source": "shantycreek.com conditions page trail table, 2026-12-22: black; the 2021 map has it blue",
+   "date": "2026-12-22",
+   "method": "list; harder change"
+  }
+ ]
+}

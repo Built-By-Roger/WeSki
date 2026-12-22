@@ -1,6 +1,6 @@
 {
- "source": "Stoneham trail map, skimap.org/skimaps/view/31670 (2023), read by eye from enlarged crops",
- "fetched": "2026-11-24",
+ "source": "Station touristique Stoneham's own trail map, https://ski-stoneham.com/wp-content/uploads/2020/11/sto_carte_sto_2021.pdf, the PDF linked from its trail map page (https://ski-stoneham.com/montagne/carte-des-pistes/), its list of 43 trails with number, name and symbol, read by eye 2026-12-22. Replaces the 2023 copy from skimap.org read on 2026-11-24.",
+ "fetched": "2026-12-22",
  "runs": {
   "Blondeau": 2,
   "Bon Vivant": 1,
@@ -8,18 +8,18 @@
   "Harfang-des-Neiges": 0,
   "Jacques-Cartier": 2,
   "L'Orignal": 1,
-  "L'Urubu": 2,
+  "L'Urubu": 3,
   "La Biche": 1,
-  "La Bomba": 2,
+  "La Bomba": 3,
   "La Boréale": 2,
   "La Bossue": 2,
   "La Casimir": 0,
   "La Chouette": 0,
   "La Chûte": 2,
-  "La Dubé": 2,
+  "La Dubé": 3,
   "La Gonnet": 1,
   "La Grande-Virée": 1,
-  "La JP Auclair": 2,
+  "La JP Auclair": 3,
   "La Laurentienne": 0,
   "La Marquis": 2,
   "La Passerelle": 0,
@@ -31,7 +31,7 @@
   "La Stoneham": 2,
   "La Traverse": 1,
   "Le Détour": 2,
-  "Le Monstre": 2,
+  "Le Monstre": 3,
   "Le Petit-Champlain": 1,
   "Les Cantons": 1,
   "Les Merisiers": 2,
@@ -43,7 +43,7 @@
   "Walter Moisan": 2,
   "Wapiti": 1,
   "Yéti": 2,
-  "Zipper": 2
+  "Zipper": 3
  },
  "blue_black": [],
  "not_runs": {
@@ -62,5 +62,92 @@
  "lifts_explained": {
   "La Montée Magique": "magic carpet at the base: on the map as one of the two 'Tapis magique' (OpenStreetMap's name)",
   "Le Mille-Pattes": "magic carpet at the base: on the map as one of the two 'Tapis magique' (OpenStreetMap's name)"
- }
+ },
+ "runs_note": "0 Facile (green), 1 Difficile (blue), 2 Très difficile (black), 3 Extrême (double black). The map's key counts 8 green, 11 blue, 17 black and 7 double black; the list here has the same, with Parc XL (10, double black, a snow park) under not_runs. The first reading had taken the overlapping double diamonds for single ones.",
+ "changes": [
+  {
+   "run": "L'Urubu",
+   "from": 2,
+   "to": 3,
+   "source": "ski-stoneham.com trail map PDF (2020-21, still the one linked on the site 2026-12-22): 'Extrême', two overlapping black diamonds; its key counts 7 such trails, these six and Parc XL",
+   "date": "2026-12-22",
+   "method": "eye; harder change",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 3,
+    "by": "second reader given only the map crop",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "La Dubé",
+   "from": 2,
+   "to": 3,
+   "source": "ski-stoneham.com trail map PDF (2020-21, still the one linked on the site 2026-12-22): 'Extrême', two overlapping black diamonds; its key counts 7 such trails, these six and Parc XL",
+   "date": "2026-12-22",
+   "method": "eye; harder change",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 3,
+    "by": "second reader given only the map crop",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "La Bomba",
+   "from": 2,
+   "to": 3,
+   "source": "ski-stoneham.com trail map PDF (2020-21, still the one linked on the site 2026-12-22): 'Extrême', two overlapping black diamonds; its key counts 7 such trails, these six and Parc XL",
+   "date": "2026-12-22",
+   "method": "eye; harder change",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 3,
+    "by": "second reader given only the map crop",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Zipper",
+   "from": 2,
+   "to": 3,
+   "source": "ski-stoneham.com trail map PDF (2020-21, still the one linked on the site 2026-12-22): 'Extrême', two overlapping black diamonds; its key counts 7 such trails, these six and Parc XL",
+   "date": "2026-12-22",
+   "method": "eye; harder change",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 3,
+    "by": "second reader given only the map crop",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "La JP Auclair",
+   "from": 2,
+   "to": 3,
+   "source": "ski-stoneham.com trail map PDF (2020-21, still the one linked on the site 2026-12-22): 'Extrême', two overlapping black diamonds; its key counts 7 such trails, these six and Parc XL",
+   "date": "2026-12-22",
+   "method": "eye; harder change",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 3,
+    "by": "second reader given only the map crop",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Le Monstre",
+   "from": 2,
+   "to": 3,
+   "source": "ski-stoneham.com trail map PDF (2020-21, still the one linked on the site 2026-12-22): 'Extrême', two overlapping black diamonds; its key counts 7 such trails, these six and Parc XL",
+   "date": "2026-12-22",
+   "method": "eye; harder change",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 3,
+    "by": "second reader given only the map crop",
+    "date": "2026-12-22"
+   }
+  }
+ ]
 }

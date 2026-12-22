@@ -1,7 +1,9 @@
 {
- "source": "Mt. Holly trail map 2025 (skimap 37626)",
- "fetched": "2026-12-14",
+ "source": "Mt. Holly trail map on the resort's own site (skimtholly.com/trail-map, uploaded December 2025), read by eye",
+ "fetched": "2026-12-22",
  "runs": {
+  "Aurora Pass": 2,
+  "Baby Face": 0,
   "Bugs Bunny": 0,
   "Canyon": 2,
   "Glacier Gap": 2,
@@ -10,12 +12,28 @@
   "Mogul Mania": 2,
   "Mozart": 1,
   "North Face": 1,
+  "North Pass": 1,
   "Pine Run": 1,
   "Rabbit Ridge": 0,
+  "Slalom": 2,
+  "Snow White": 2,
   "Snowstream": 1,
+  "Snowway": 1,
   "Thunderbolt": 2,
   "White Lightning": 2,
+  "White Out": 2,
   "Woodward": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "second_source": "Mt. Holly trail map 2025 (skimap 37626)",
+ "left_untraced": [
+  "Aurora Pass",
+  "Baby Face",
+  "North Pass",
+  "Slalom",
+  "Snow White",
+  "Snowway",
+  "White Out"
+ ],
+ "left_untraced_note": "On the resort's map with no line in the source data."
 }

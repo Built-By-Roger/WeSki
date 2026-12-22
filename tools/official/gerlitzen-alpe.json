@@ -47,5 +47,30 @@
   "27a": 1,
   "27b": 1,
   "28a": 1
- }
+ },
+ "way_ratings": {
+  "1426375596": 4,
+  "1426390165": 4
+ },
+ "way_ratings_note": "2026-12-22, Gerlitzen piste map and list 2026 (skimap.org 45934): Neither run is on the resort's map or list of 2026, which has ski routes 29 to 31 and connecting ways 32 and 33. no readable resort source shows this run; its own name says ski route, so the harder is kept.",
+ "changes": [
+  {
+   "run": "Skiroute",
+   "way": 1426375596,
+   "from": 1,
+   "to": 4,
+   "source": "Gerlitzen piste map and list 2026 (skimap.org 45934)",
+   "date": "2026-12-22",
+   "method": "rule: no readable resort source shows this run; its own name says ski route, so the harder is kept"
+  },
+  {
+   "run": "Skiroute Verbindungsweg",
+   "way": 1426390165,
+   "from": 1,
+   "to": 4,
+   "source": "Gerlitzen piste map and list 2026 (skimap.org 45934)",
+   "date": "2026-12-22",
+   "method": "rule: no readable resort source shows this run; its own name says ski route, so the harder is kept"
+  }
+ ]
 }

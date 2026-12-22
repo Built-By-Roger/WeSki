@@ -263,6 +263,39 @@
    "source": "Skicircus Intermaps piste map data (winter.intermaps.com/saalbach_hinterglemm_leogang_fieberbrunn/data, read 2026-12-20): number 213 is a ski route (Skirouten, 2.2 km); OpenStreetMap now tags this way piste:ref 213",
    "date": "2026-12-20",
    "method": "list"
+  },
+  {
+   "run": "Skiroute Eibing",
+   "way": 664986364,
+   "from": 1,
+   "to": 4,
+   "source": "Skicircus piste map 2026-27 (skimap.org 43838)",
+   "date": "2026-12-22",
+   "method": "position on the map; harder"
+  },
+  {
+   "run": "Skiroute zum Wallegghof",
+   "way": 334660426,
+   "from": 2,
+   "to": 4,
+   "source": "Skicircus piste map 2026-27 (skimap.org 43838)",
+   "date": "2026-12-22",
+   "method": "position on the map; harder"
+  },
+  {
+   "run": "Skiroute",
+   "way": 1551695833,
+   "from": 2,
+   "to": 4,
+   "source": "Skicircus piste map 2026-27 (skimap.org 43838)",
+   "date": "2026-12-22",
+   "method": "position on the map; harder"
   }
- ]
+ ],
+ "way_ratings": {
+  "664986364": 4,
+  "334660426": 4,
+  "1551695833": 4
+ },
+ "way_ratings_note": "2026-12-22, Skicircus piste map 2026-27 (skimap.org 43838): Drawn as orange dashed ski routes (Skiroute in the legend) at Eibing, below Walleggalm and at Leogang, where 1551695833 joins ski route 209."
 }

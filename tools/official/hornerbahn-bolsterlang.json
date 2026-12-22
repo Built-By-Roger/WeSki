@@ -1,0 +1,72 @@
+{
+ "source": "Hörnerdörfer piste map 2024-25 (skimap.org 30807). PARTIAL: only the runs named here were checked (quick check of ski routes, 2026-12-22); the resort's other runs still carry OpenStreetMap's rating",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "partial": "PARTIAL: only the runs named here were checked (quick check of ski routes, 2026-12-22); the resort's other runs still carry OpenStreetMap's rating",
+ "runs": {},
+ "way_ratings": {
+  "52103673": 4,
+  "203120848": 4,
+  "202511606": 4,
+  "202487432": 4,
+  "202645280": 4,
+  "1481209564": 4
+ },
+ "way_ratings_note": "2026-12-22, Hörnerdörfer piste map 2024-25 (skimap.org 30807): Both are dashed on the map, unlike the pistes. The map's three black lines at the Hörnerbahn are dashed in the same way: from the Weiherkopf summit (Gipfelhang), from the bottom of the Stuibeneckbahn to the valley station (Farnrücken) and from the middle down to the Dorflifte (Kölle, ending in the 22 m of FIS Herrenabfahrt).",
+ "changes": [
+  {
+   "run": "Skiroute Laubbrunnen",
+   "way": 52103673,
+   "from": 2,
+   "to": 4,
+   "source": "Hörnerdörfer piste map 2024-25 (skimap.org 30807)",
+   "date": "2026-12-22",
+   "method": "position on the map; harder"
+  },
+  {
+   "run": "Skiroute Märchenwiese",
+   "way": 203120848,
+   "from": 2,
+   "to": 4,
+   "source": "Hörnerdörfer piste map 2024-25 (skimap.org 30807)",
+   "date": "2026-12-22",
+   "method": "position on the map; harder"
+  },
+  {
+   "run": "Weiherkopf Gipfelhang",
+   "way": 202511606,
+   "from": 3,
+   "to": 4,
+   "source": "Hörnerdörfer piste map 2024-25 (skimap.org 30807)",
+   "date": "2026-12-22",
+   "method": "position on the map; harder"
+  },
+  {
+   "run": "Farnrücken Direttissima",
+   "way": 202487432,
+   "from": 3,
+   "to": 4,
+   "source": "Hörnerdörfer piste map 2024-25 (skimap.org 30807)",
+   "date": "2026-12-22",
+   "method": "position on the map; harder"
+  },
+  {
+   "run": "Weiherkopf Kölle",
+   "way": 202645280,
+   "from": 3,
+   "to": 4,
+   "source": "Hörnerdörfer piste map 2024-25 (skimap.org 30807)",
+   "date": "2026-12-22",
+   "method": "position on the map; harder"
+  },
+  {
+   "run": "FIS Herrenabfahrt",
+   "way": 1481209564,
+   "from": 3,
+   "to": 4,
+   "source": "Hörnerdörfer piste map 2024-25 (skimap.org 30807)",
+   "date": "2026-12-22",
+   "method": "position on the map; harder"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 {
- "source": "Mt. Ashland 2025-26 trail map by James Niehues (skimap.org map 45672), symbols on each label read by hand",
- "fetched": "2026-11-23",
+ "source": "the resort's own Mountain Report, mtashland.com/mountain-report (Ski Trail Status Report: every run with a green circle, blue square, black diamond or double diamond icon; updated 2026-12-21), read 2026-12-22, checked against the resort's own trail map by James Niehues, mtashland.com/trail-maps (WF71555 ... TrailMapUpdates2024_WebsiteMap.jpg), read by eye the same day",
+ "fetched": "2026-12-22",
  "runs": {
   "Blossom": 0,
   "Sonnet": 0,
@@ -12,7 +12,7 @@
   "Lower Juliet": 1,
   "Upper Juliet": 2,
   "Mercutio": 2,
-  "Upper Romeo": 1,
+  "Upper Romeo": 2,
   "Lower Romeo": 1,
   "Dan's Slot": 1,
   "Lower Bottom": 1,
@@ -46,7 +46,9 @@
   "West Dream": 1,
   "Caliban": 1,
   "Moraine Glade": 2,
-  "Rodger's Way": 1
+  "Rodger's Way": 1,
+  "Aisle Two": 1,
+  "Learning Center": 0
  },
  "blue_black": [],
  "lifts": [
@@ -57,5 +59,19 @@
   "Ariel",
   "First Act"
  ],
- "lifts_source": "the same map: chairs Sonnet, Lithia, Comer, Windsor, Ariel and the First Act carpet (6 lifts, as its stats say)"
+ "lifts_source": "the Mountain Report's Chairlift Status (First Act Learning Carpet; Sonnet, Lithia and Comer triple chairs; Windsor and Ariel double chairs), read 2026-12-22; the trail map draws the same six",
+ "note": "The report and the map agree on every run both show except Upper Romeo: black diamond in the report, blue square on the map; the harder is kept. Circe (black), All's Well (blue), Aisle Two (blue) and the Learning Center (green) are on the map only. The report's Lower Tempest, Lower Dream, Rodgers Way and Chute 1 to 5 are the map's Tempest, Dream, Rodger's Way and 1st to 5th Chute. The map also draws an unnamed green run below Lithia, 'proposed run coming winter 25-26': not on the report, so not listed.",
+ "changes": [
+  {
+   "run": "Upper Romeo",
+   "from": 1,
+   "to": 2,
+   "source": "mtashland.com/mountain-report, Ski Trail Status Report, black diamond icon (the trail map prints a blue square)",
+   "date": "2026-12-22",
+   "method": "harder change; the resort's two sources disagree, the harder is kept"
+  }
+ ],
+ "left_untraced": {
+  "Aisle Two": "blue on the trail map, below Aisle One and the lodge; no line of that name in OpenStreetMap"
+ }
 }

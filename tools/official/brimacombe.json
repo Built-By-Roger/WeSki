@@ -1,0 +1,35 @@
+{
+ "source": "brimacombe.ca/at-the-brim/snow-conditions-and-trails, trail list with a difficulty symbol for each run (2026-27)",
+ "second_source": "Brimacombe trail map 2018 (skimap 14468), the same 23 numbers with their symbols; every run has the same level on both",
+ "fetched": "2026-12-22",
+ "runs": {
+  "Park Avenue": 0,
+  "Pete's Elbow": 0,
+  "Snow Bowl": 0,
+  "Standard": 1,
+  "Bambi": 0,
+  "Ladies' Downhill": 1,
+  "Ben's Bump": 2,
+  "Bowl": 2,
+  "Tower Run": 2,
+  "Timberline": 2,
+  "Flyer": 1,
+  "Promenade": 0,
+  "Cowpath": 0,
+  "Kids' Stuff": 0,
+  "Club House Run": 1,
+  "West Ridge": 2,
+  "Rutherford's Cut": 2,
+  "Richard's Landing": 2,
+  "Challenger": 2,
+  "Whistler": 1,
+  "Sunny Side": 1,
+  "Nice & Easy": 0,
+  "Farmer's Field": 0
+ },
+ "not_runs": {
+  "Snow Cross Course": "freestyle course",
+  "Piggy Bank": "terrain park",
+  "Vault": "terrain park"
+ }
+}

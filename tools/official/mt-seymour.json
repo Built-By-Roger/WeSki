@@ -1,6 +1,6 @@
 {
- "source": "Mt Seymour trail map 2024 by James Niehues (skimap.org map 30094): printed list of marked runs with symbols, read by hand from 400 dpi crops",
- "fetched": "2026-11-23",
+ "source": "Mt Seymour's own run list with levels (mtseymour.ca, Today's Conditions & Hours)",
+ "fetched": "2026-12-22",
  "runs": {
   "Backdoor": 1,
   "Boomerang": 1,
@@ -52,9 +52,15 @@
   "Mystery Peak Express"
  ],
  "confirm": {
-  "Mystery Glades": "gladed area drawn and named on the 2024 trail map (no rating given; OpenStreetMap rating kept)",
-  "Pete's Glades": "gladed area drawn and named on the 2024 trail map (no rating given; OpenStreetMap rating kept)",
-  "Uncle Al's Glades": "gladed area drawn and named on the 2024 trail map (no rating given; OpenStreetMap rating kept)",
-  "Unicorn Glades": "gladed area drawn and named on the 2024 trail map (no rating given; OpenStreetMap rating kept)"
- }
+  "Mystery Glades": "gladed area drawn and named on the 2024-25 trail map (no rating given; OpenStreetMap rating kept)",
+  "Pete's Glades": "gladed area drawn and named on the 2024-25 trail map (no rating given; OpenStreetMap rating kept)",
+  "Uncle Al's Glades": "gladed area drawn and named on the 2024-25 trail map (no rating given; OpenStreetMap rating kept)",
+  "Unicorn Glades": "gladed area drawn and named on the 2024-25 trail map (no rating given; OpenStreetMap rating kept)"
+ },
+ "second_source": "Mt Seymour's own 2024-25 trail map (mtseymour.ca, numbered run list), read by eye 2026-12-22; same list as: Mt Seymour trail map 2024 by James Niehues (skimap.org map 30094): printed list of marked runs with symbols, read by hand from 400 dpi crops",
+ "runs_note": "Boomerang: the conditions page says Beginner, the resort's map prints it blue; the harder is kept. Every other run has the same level in both. The page splits Trapper John's into Upper and Lower, both Intermediate.",
+ "left_untraced": [
+  "Towerline"
+ ],
+ "left_untraced_note": "Intermediate at the resort, on no line of our map."
 }

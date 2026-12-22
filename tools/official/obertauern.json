@@ -1,7 +1,8 @@
 {
- "source": "interactive piste map of the resort (winter.intermaps.com/obertauern)",
- "fetched": "2026-12-15",
+ "source": "the lift company's own piste map for 2026-27 (Bergbahnen Obertauern panorama, ski-obertauern.at/fileadmin/user_upload/PDF/OT-PANORAMA_A3_2026.pdf, dated 25.08.26), read by hand at 300 dpi on 2026-12-22: every piste number (1a to 26b) is printed in its colour (blue easy, red medium, black difficult, red dotted line with diamonds a ski route)",
+ "fetched": "2026-12-22",
  "scheme": "colour",
+ "runs_note": "The list (numbers and colours) was first taken from the resort's interactive map on 2026-12-15 and was checked number by number against the 2026-27 printed map on 2026-12-22: every number read matches. Five numbers are printed in two colours on different pieces (3e black above and red below, 14a blue and red, 14b red and blue, 15b red and blue, 16b blue and red); each keeps the harder colour here. 4c and 3f were not legible by number on the print and keep their listed black. 25a (Kirchbühellift, blue) is drawn as the unnamed way with ref 25a.",
  "runs": {
   "10a Panorama": 2,
   "10b Panorama": 3,
@@ -200,5 +201,37 @@
   "9b": 2,
   "9c": 1,
   "9d": 1
+ },
+ "lifts": [
+  "Zehnerkarbahn",
+  "Schaidbergbahn",
+  "Plattenkarbahn",
+  "Hundskogelbahn",
+  "Seekarspitzbahn",
+  "Monte Flu-Bahn",
+  "Kehrkopfbahn",
+  "Grünwaldkopfbahn",
+  "Seekareckbahn",
+  "Panoramabahn",
+  "Schönalmbahn",
+  "Angerbahn",
+  "Achenrainbahn",
+  "Gamsleitenbahn I",
+  "Sonnenlift 1",
+  "Zentralbahn",
+  "Pernerlift",
+  "Edelweissbahn",
+  "Übungslift",
+  "Gamskarlift",
+  "Kringsalmbahn",
+  "Hochalmbahn",
+  "Sonnenlift 3",
+  "Schrotteralmlift",
+  "Kirchbühellift",
+  "Gamsleitenbahn 2"
+ ],
+ "lifts_source": "the lift company's open-lifts page (ski-obertauern.at/lifte-pisten/offene-lifte) and the 2026-27 map's lift table, read 2026-12-22: 26 lifts, numbered 01 Zehnerkar to 26 Gamsleiten 2, written here with the map's names (Zehnerkar = Zehnerkarbahn, Gamsleiten 1 = Gamsleitenbahn I, Anger = Angerbahn, and so on). The map's Skischule Koch lift is not on either list; it is drawn on the panorama as a short unnumbered tow (lifts_explained)",
+ "lifts_explained": {
+  "Skischule Koch": "not on the open-lifts page or the map's lift table (a ski school's own tow), but the 2026 panorama draws a short unnumbered tow beside the Zehnerkar valley station (Die Talstation), where OpenStreetMap has this 33 m lift; shown, as the resort draws it (checked 2026-12-22)"
  }
 }

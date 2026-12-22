@@ -1,11 +1,13 @@
 {
- "source": "Hoodoo trail map (skimap.org map 32787, the resort's own map)",
- "fetched": "2026-12-14",
+ "source": "Hoodoo's trail status table (hoodoo.com/the-mountain/mountain-lift-status, 40 trails, difficulty in words and symbol), read 2026-12-22",
+ "fetched": "2026-12-22",
  "runs": {
   "Angel's Flight": 2,
   "Art's Alley": 1,
   "Big Dipper": 2,
+  "Blue Valley": 0,
   "Catch Line": 1,
+  "Chuck's Backside": 2,
   "Crater": 2,
   "Dante's Vision": 1,
   "Dive": 2,
@@ -25,11 +27,14 @@
   "Midway": 1,
   "Midway Flats": 0,
   "Midway Road": 0,
+  "Midway Valley": 1,
   "Mirkwood": 2,
   "Over Easy": 0,
   "Powder Valley 1": 1,
   "Powder Valley 2": 1,
   "Powder Valley 3": 1,
+  "Powder Valley Road": 0,
+  "RV Row": 0,
   "Rabbit Run": 1,
   "Red Road": 1,
   "Red Valley": 1,
@@ -49,5 +54,43 @@
   "Harold's Carpet Lift",
   "Hodag Chair",
   "Manzanita Chair"
+ ],
+ "second_source": "Hoodoo trail map on the resort's own site (hoodoo.com/explore/trail-map, uploaded February 2025), read by eye 2026-12-22; earlier list from skimap.org map 32787",
+ "runs_note": "The table and the map agree on every run both name. The table writes 'Difficult' instead of 'Most difficult' for Dive, Crater and Chuck's Backside, with the same single black diamond; the map also gives all three a single black diamond and its key has no double. Midway Valley in the table is Midway on the map (both blue).",
+ "way_ratings": {
+  "1206505296": 1
+ },
+ "way_ratings_note": "1206505296 Catch Road lies where the resort's map prints Catch Line (blue in both sources), round the far side to the foot of Tiny Treat, so it is raised from green to blue. The name is left alone.",
+ "left_untraced": [
+  "Mirkwood",
+  "RV Row",
+  "Todd's Trees"
+ ],
+ "open": "Hayrick is on neither resort source; it keeps OpenStreetMap's black. Upper and Lower Midway Chute lie where the map prints Midway Road (green).",
+ "changes": [
+  {
+   "run": "Blue Valley",
+   "from": 1,
+   "to": 0,
+   "source": "hoodoo.com trail status table and trail map: 'Easier', green circle",
+   "date": "2026-12-22",
+   "method": "typed list on the resort's page"
+  },
+  {
+   "run": "Chuck's Backside",
+   "from": 3,
+   "to": 2,
+   "source": "hoodoo.com trail status table and trail map: single black diamond in both",
+   "date": "2026-12-22",
+   "method": "typed list on the resort's page"
+  },
+  {
+   "run": "Catch Road",
+   "from": 0,
+   "to": 1,
+   "source": "hoodoo.com trail status table and trail map: Catchline, 'More difficult'",
+   "date": "2026-12-22",
+   "method": "typed list, matched by place; harder change"
+  }
  ]
 }

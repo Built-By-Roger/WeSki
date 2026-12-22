@@ -4,19 +4,19 @@
  "trail_map": {
   "season": null,
   "year": null,
-  "source": "Latemar lifts and pistes page (latemar.it/impianti-e-piste): every piste with number, name and colour",
+  "source": "Latemar lifts and pistes page (https://www.latemar.it/impianti-e-piste/, the resort's own site): every piste by lift with number, name, length and a colour square (CSS difficolta_a blue, difficolta_r red, difficolta_n black)",
   "url": null,
   "skimap_area": "2094",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Latemar lifts and pistes page (latemar.it/impianti-e-piste): every piste with number, name and colour",
-  "fetched": "2026-12-15"
+  "source": "Latemar lifts and pistes page (https://www.latemar.it/impianti-e-piste/, the resort's own site): every piste by lift with number, name, length and a colour square (CSS difficolta_a blue, difficolta_r red, difficolta_n black)",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"

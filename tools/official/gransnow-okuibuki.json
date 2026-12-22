@@ -13,5 +13,13 @@
   "ファミリーゲレンデ": 0,
   "天狗岩コース": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "second_source": "Gransnow Okuibuki Japanese map of the advanced courses 2026-27 (skimap.org map 49614): Mont Blanc, Champion, Heavenly46° and the top of Tenguiwa black, the rest of Tenguiwa red",
+ "way_ratings": {
+  "452328490": 3,
+  "452328491": 3,
+  "452328492": 2
+ },
+ "way_ratings_note": "Unnamed on the map. The resort draws one course down from the top of the Mont Blanc lift to the base, Mont Blanc, black on both maps, on the Paradise side of the lift: 452328491 runs there (it was red). 452328490 runs straight along the lift and stays black, the harder reading. 452328492 is the red link from the top of the lift across to the Technical Course. Tenguiwa is black at the top and red below; both pieces have the one name and stay black.",
+ "changes": "2026-12-22: 452328491 (Mont Blanc Course) from red to black. Heavenly46° checked: black on both maps."
 }

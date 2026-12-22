@@ -57,5 +57,8 @@
   "Morning Star Quad",
   "Rocket Triple",
   "Sunset Double"
- ]
+ ],
+ "lifts_explained": {
+  "Lunar Launch 2": "the trail map (skimap.org 31617, 2024, the newest there) draws two conveyor carpets, Lunar Launch 1 and 2, side by side in the Launching Pad learning area by Sunset Lodge; OpenStreetMap maps one carpet, Lunar Launch, which stands for both (checked 2026-12-22)"
+ }
 }

@@ -1,40 +1,63 @@
 {
- "source": "resort's own piste list (Lumiplan interactive map, public.lumiplay.link map la-bresse-hohneck), 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "La Bresse-Hohneck's own site (operator Labellemontagne), 'Plan des pistes et ouvertures en direct', https://labresse.labellemontagne.com/fr/ouverture-des-pistes/ (linked from the tourist office's page for the area, labresse.net): the live piste list embedded in the page (Lumiplan data, resort 456), 29 downhill pistes with name and level GREEN/BLUE/RED/BLACK by sector (Artimont, Chitelet-Goulet, La Lande-Kastelberg, Vologne) and 15 lifts with kind; totals 5 green, 12 blue, 11 red, 1 black, the same totals the tourist office's bulletin gives; read 2026-12-22. Checked against the resort's 2026-27 printed piste map linked from the same page, https://files.ublo.app/production/LBM%20LA%20BRESSE/Plans/LBH_plan-des-pistes_H2026-27.pdf (PDF made 2026-11-17), rendered at 400 dpi and read by eye, line colours also counted by pixel: every listed run is drawn in the listed colour. First list 2026-12-15 from the resort's Lumiplan interactive map (public.lumiplay.link, map la-bresse-hohneck)",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
  "runs": {
-  "Blanchemer": 1,
-  "Bourvil": 1,
-  "Bourvil Haute": 1,
   "Casquette": 0,
-  "Chaume": 1,
-  "Chitelet Bleu": 1,
-  "Chitelet Rouge": 2,
   "Crête": 0,
-  "Duchesse": 1,
-  "Feigne": 2,
-  "Gaby Curien": 2,
-  "Goulet Bleu": 1,
-  "Goulet Rouge": 2,
-  "Goutte": 1,
-  "Grandes Gueules": 1,
-  "Jonction": 2,
-  "Kastelberg": 1,
-  "Kastelberg Variante": 1,
+  "Liaison": 0,
+  "Opoualand": 0,
+  "École": 0,
+  "Belle Hutte": 1,
+  "Blanchemer": 1,
   "L'Anicé": 1,
   "La Bascule": 1,
+  "Bourvil Haute": 1,
+  "Chitelet Bleu": 1,
+  "Goulet Bleu": 1,
+  "Duchesse": 1,
+  "Goutte": 1,
+  "Kastelberg": 1,
+  "Bourvil": 1,
+  "Grandes Gueules": 1,
+  "Gaby Curien": 2,
+  "Chitelet Rouge": 2,
+  "Goulet Rouge": 2,
+  "Jonction": 2,
+  "Feigne": 2,
   "Lande": 2,
-  "Le Schuss": 2,
-  "Liaison": 0,
-  "Mur": 2,
-  "Noire": 3,
-  "Opoualand": 0,
   "Petit Artimont": 2,
   "Stade de Slalom": 2,
   "Surplombante": 2,
-  "Traversée": 2,
-  "École": 0
+  "Mur": 2,
+  "Le Schuss": 2,
+  "Noire": 3
  },
- "scheme": "colour",
+ "runs_note": "Spellings: the live list writes 'Gaby Curlen', 'Crete', 'Ecole', 'Bascule' and 'Schuss'; the printed map writes 'Gaby-Curien', 'Crête', 'École', 'Bascule', 'Schuss'; kept under the names already used here (OpenStreetMap's spellings) where they are the same run. The list also gives 'OPOUALAND' as a green snow park, 'LABELL'GLISSE' (sledging hill), 'Labell'Balade' (snowshoe trail) and 'THE FLYING DONUTS' (tubing): not ski runs, not listed here. OpenStreetMap's 'Snow tubing' (7 m) and 'École 2' (green, beginner area at Le Slalom) are not on the list and keep OpenStreetMap's rating.",
+ "map_names": {
+  "Belle-Hutte": "Belle Hutte"
+ },
+ "not_runs": {},
+ "left_untraced": {},
+ "left_untraced_note": "Every run on the resort's list has a line on this map.",
+ "changes": [
+  {
+   "run": "Belle-Hutte",
+   "from": 2,
+   "to": 1,
+   "source": "labresse.labellemontagne.com/fr/ouverture-des-pistes/ live piste list 2026-12-22 (Artimont sector: 'Belle Hutte', BLUE); resort's 2026-27 printed piste map (LBH_plan-des-pistes_H2026-27.pdf): 'Belle Hutte' drawn and labelled in blue from the L'Anicé / Blanchemer junction down to the Belle Hutte base, east of the Belle Hutte chair",
+   "date": "2026-12-22",
+   "method": "easier change, two separate reads that agree: (1) the level field of the resort's live list, (2) the printed map read by eye at 400 dpi with the line colour counted by pixel (blue). OpenStreetMap's red 'Belle-Hutte' (ways 630629982, 1043636149, 48066481, 549921506, 719 m) runs from 1010 m to the Belle Hutte chair's bottom station beside the chair, the same line"
+  },
+  {
+   "run": "Chaume, Kastelberg Variante, Traversée",
+   "from": "drawn",
+   "to": "hidden",
+   "source": "the operator's live piste list, labresse.labellemontagne.com/fr/ouverture-des-pistes (2026-12-22); the resort's 2026-27 printed piste map, LBH_plan-des-pistes_H2026-27.pdf (read 2026-12-22)",
+   "date": "2026-12-22",
+   "method": "two resort sources leave them out (existence rule)"
+  }
+ ],
  "lifts": [
   "Belle Hutte",
   "Chitelet 1",
@@ -51,5 +74,37 @@
   "Tapis Gretel",
   "Tapis Hansel",
   "Vologne Express"
- ]
+ ],
+ "lifts_source": "the same live list, 15 lifts with kind (chairlifts Belle Hutte, Grand Artimont, Chitelet 1, La Lande, Petit Artimont 1, Vologne Express; surface lifts La Casquette, Chitelet 2, Goulet 1, Goulet 2, Kastelberg 1, Kastelberg 2, Les Feignes; carpets Tapis Gretel, Tapis Hansel), 2026-12-22; the printed map draws the same 15",
+ "lifts_explained": {
+  "Chitelet 1": "the map's 'Le Chitelet' chairlift",
+  "Chitelet 2": "the map's 'Chitelet' surface lift",
+  "Petit Artimont 1": "the map's 'Petit Artimont' chairlift"
+ },
+ "hide": {
+  "Chaume": {
+   "reason": "on the resort's map of 2026-12-15 but on neither its current piste list nor its 2026-27 piste map",
+   "kind": "not_on_list",
+   "sources": [
+    "the operator's live piste list, labresse.labellemontagne.com/fr/ouverture-des-pistes (2026-12-22)",
+    "the resort's 2026-27 printed piste map, LBH_plan-des-pistes_H2026-27.pdf (read 2026-12-22)"
+   ]
+  },
+  "Kastelberg Variante": {
+   "reason": "on the resort's map of 2026-12-15 but on neither its current piste list nor its 2026-27 piste map",
+   "kind": "not_on_list",
+   "sources": [
+    "the operator's live piste list, labresse.labellemontagne.com/fr/ouverture-des-pistes (2026-12-22)",
+    "the resort's 2026-27 printed piste map, LBH_plan-des-pistes_H2026-27.pdf (read 2026-12-22)"
+   ]
+  },
+  "Traversée": {
+   "reason": "on the resort's map of 2026-12-15 but on neither its current piste list nor its 2026-27 piste map",
+   "kind": "not_on_list",
+   "sources": [
+    "the operator's live piste list, labresse.labellemontagne.com/fr/ouverture-des-pistes (2026-12-22)",
+    "the resort's 2026-27 printed piste map, LBH_plan-des-pistes_H2026-27.pdf (read 2026-12-22)"
+   ]
+  }
+ }
 }

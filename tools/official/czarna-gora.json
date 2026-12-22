@@ -1,6 +1,6 @@
 {
- "source": "skimap.org trail map",
- "fetched": "2026-12-15",
+ "source": "The resort's own trail page (czarnagora.pl/trasy, typed tables per colour, 22 December 2026) and its winter map of 2026 (skimap.org 50874)",
+ "fetched": "2026-12-22",
  "runs": {
   "A": 3,
   "B FIS": 2,
@@ -21,5 +21,72 @@
   "N": 1,
   "Saneczkowa Polana": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "runs_note": "A is black above the crossing at 991 m and red below it, down to the Luxtorpeda lift. Access trails (dojazdowa) are green on the map.",
+ "map_names": {
+  "Jędrusiowa Polana": "N",
+  "G H": "G"
+ },
+ "way_ratings": {
+  "668090702": 3,
+  "668090703": 2,
+  "1364298882": 2,
+  "668090704": 2,
+  "1364298884": 2,
+  "1364298885": 2,
+  "102619434": 2,
+  "1364298886": 1,
+  "1364298887": 1,
+  "613920492": 1,
+  "480214660": 1,
+  "480353067": 1
+ },
+ "way_ratings_note": "Unnamed in OpenStreetMap, matched by position: 668090702, 668090703 and 1364298882 are A; 668090704, 1364298884 and 1364298885 are B; 102619434 is C; 1364298886 and 1364298887 are M (B runs beside it to the lift); 480353067 is N; 613920492 and 480214660 are the blue link between the lifts Biba and Jędruś.",
+ "changes": [
+  {
+   "run": "A, lowest part",
+   "way": 1364298882,
+   "from": 1,
+   "to": 2,
+   "source": "trail map of 2026",
+   "date": "2026-12-22",
+   "method": "position beside the Luxtorpeda lift; harder"
+  },
+  {
+   "run": "B, link at the top of the Biba lift",
+   "way": 1364298884,
+   "from": 1,
+   "to": 2,
+   "source": "trail map of 2026",
+   "date": "2026-12-22",
+   "method": "position; harder"
+  },
+  {
+   "run": "B, last metres to the lift",
+   "way": 1364298885,
+   "from": 1,
+   "to": 2,
+   "source": "trail map of 2026",
+   "date": "2026-12-22",
+   "method": "position; harder"
+  },
+  {
+   "run": "N (Jędrusiowa Polana)",
+   "way": 480353067,
+   "from": 0,
+   "to": 1,
+   "source": "trail page and map: blue",
+   "date": "2026-12-22",
+   "method": "position beside the Jędruś lift; harder"
+  },
+  {
+   "run": "link from Biba to Jędruś",
+   "way": 480214660,
+   "from": 0,
+   "to": 1,
+   "source": "trail map of 2026: blue",
+   "date": "2026-12-22",
+   "method": "position; harder"
+  }
+ ]
 }

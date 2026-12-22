@@ -4,19 +4,19 @@
  "trail_map": {
   "season": "2026-27",
   "year": null,
-  "source": "Camelback 2026-27 trail map (skimap.org map 49253), read by hand (line colours and symbols)",
+  "source": "Camelback 2026-27 trail map (skimap.org map 49253), read by hand, and the resort's snow report at conditions.camelbackresort.com/conditions/snow-report (read 2026-12-22), which lists every run under its rating section; the two agree on every rating",
   "url": null,
   "skimap_area": "13602",
   "skimap_map": "49253",
-  "read_on": "2026-11-23"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Camelback 2026-27 trail map (skimap.org map 49253), read by hand (line colours and symbols)",
-  "fetched": "2026-11-23"
+  "source": "Camelback 2026-27 trail map (skimap.org map 49253), read by hand, and the resort's snow report at conditions.camelbackresort.com/conditions/snow-report (read 2026-12-22), which lists every run under its rating section; the two agree on every rating",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-11-23"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"

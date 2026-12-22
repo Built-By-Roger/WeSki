@@ -1,6 +1,6 @@
 {
- "source": "SkiStar piste map Björnrike 2026 (skimap.org map 49654)",
- "fetched": "2026-12-15",
+ "source": "SkiStar's own site (the operator): (1) the live list 'Väder och backar, Björnrike', https://www.skistar.com/sv/vara-skidorter/vemdalen/vinter-i-vemdalen/vader-och-backar/bjornrike/ (number, name, one difficulty per run); (2) its 2026-27 piste map, https://www.skistar.com/globalassets/bilder-nya-skistar.com/kartor/pistkartor-2627/1920x1080/vemdalen_bjornrike_1920x1080_2627.jpg (line colours and badges). Both read 2026-12-22. Replaces the 2026 map from skimap.org used on 2026-12-15; every rating taken from it agrees.",
+ "fetched": "2026-12-22",
  "runs": {
   "Bamseland": 0,
   "Dalbacken": 2,
@@ -29,14 +29,37 @@
   "Torgliften"
  ],
  "confirm": {
-  "Solsvängen": "no. 1: red upper part, green lower part on the map, as OpenStreetMap rates its pieces",
-  "Gråhogna": "no. 2: red upper part, blue lower part, as OpenStreetMap rates its pieces",
-  "Storslalom": "no. 7: black upper part, red lower part, as OpenStreetMap rates its pieces",
-  "Snobben": "no. 8: black upper part, blue lower part, as OpenStreetMap rates its pieces",
-  "Björnstigen": "no. 10: blue, green at the bottom, as OpenStreetMap rates its pieces",
-  "Riket": "no. 15: black top, blue middle, green bottom, as OpenStreetMap rates its pieces",
-  "Övre Störtloppet": "no. 11: red, with a short blue top piece, as OpenStreetMap rates its pieces",
-  "Övre störtloppet": "no. 11, the short blue top piece",
-  "Snobben Skicross": "ski cross beside pistes 7 and 8"
- }
+  "Snobben Skicross": "ski cross beside pistes 7 and 8, 'Other' on the live list with no colour; OpenStreetMap's rating kept"
+ },
+ "runs_note": "The live list: very easy 1 Solsvängen, 9 Långsvängen, 13 Bamseland, 14 Nallesvängen; easy 3 Hotellsvängen, 6 Mittbacken, 10 Björnstigen, 12 Nedre störtloppet; medium 4 Lillbacken, 5 Dalbacken, 11 Övre störtloppet, 16 Kodiak; difficult 7 Storslalom, 8 Snobben, 15 Riket; other 2 SkiStar Snowpark Gråhogna, 8 Skicross, 14 SkiStar Snowpark Nallesvängen, Valles skogsbana. The list gives a run one colour; the map draws seven of them in two or three colours, so those are rated piece by piece in way_ratings. 4 Lillbacken is red above and blue at the very bottom on the map, one piece here: red throughout.",
+ "way_ratings": {
+  "1369388229": 3,
+  "1242758442": 3,
+  "1369388230": 0,
+  "47736556": 3,
+  "47736560": 2,
+  "47735420": 3,
+  "47735421": 1,
+  "144302761": 1,
+  "1349023097": 1,
+  "390620041": 0,
+  "47735286": 1,
+  "628065953": 2,
+  "195911354": 2,
+  "195911353": 0,
+  "144302757": 2,
+  "195911358": 1
+ },
+ "way_ratings_note": "SkiStar's 2026-27 piste map of Björnrike draws the line itself in these colours, read twice (second reader given only the crops). Where the colour changes: Riket (list black) black at the top; the map turns blue where an unnumbered link from 9 Långsvängen joins, a place our map does not have, so the middle piece 1242758442 is held black; green 1369388230 starts where the green links from both sides join (195911357), 556 m. Storslalom (list black) black, then red 47736560 from the cross-link beside Snobben, 731 m. Snobben (list black) black, then blue 47735421 from where the green link 628065974 leaves, 726 m. Björnstigen (list blue) blue, then green 390620041 just below where the two blue strands have joined, 570 m. Övre störtloppet (list red) blue 47735286 from the top of Björnliften to where Långsvängen turns off, 886 m, then red. Solsvängen (list green) red 195911354 at the top, then green, 750 m: the map's red is held. Gråhogna (snow park on the list, no colour) red, then blue, 743 m.",
+ "open": "Riket: split 1242758442 at the red link 1349023096 (about 206 m below its top, 766 m), the first clear junction under the map's change of colour. Then the part below can be blue, as the map draws it. Needs split_ways in the config and a rebuild.",
+ "changes": [
+  {
+   "run": "Riket (middle, OpenStreetMap 1242758442, 1261 m, 811 to 556 m)",
+   "from": 1,
+   "to": 3,
+   "source": "skistar.com live list 2026-12-22: 15 Riket, difficult; SkiStar's 2026-27 piste map of Björnrike draws this part blue, but from a place that cannot be found on our map",
+   "date": "2026-12-22",
+   "method": "list; harder change; held until the piece is split"
+  }
+ ]
 }

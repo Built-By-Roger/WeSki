@@ -1,6 +1,6 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "Voss Resort's own 2025 piste map (vossresort.no, Løypekart, reintzmap2025), with a legend that lists every slope by number, name and colour; read by eye and again by a second reader who was not shown the first reading",
+ "fetched": "2026-12-22",
  "runs": {
   "10 Tråstølen": 1,
   "16 Slettafjell": 1,
@@ -11,7 +11,52 @@
   "6 Storslalåmløypa / FIS GS, The World Cup Course": 3,
   "7 Alphaløypa": 2,
   "Hangursløypa": 1,
-  "Horgaletten": 1
+  "Horgaletten": 1,
+  "12 Grebbesbakken": 0,
+  "14 Panoramaløypa": 0,
+  "22 Transporten": 1,
+  "8b Family Slope": 0,
+  "9 Vossatassan": 0,
+  "Utforbakken": 3,
+  "Hangurscrossen": 1,
+  "Tealøypa": 2,
+  "Badnakrokjen": 0,
+  "Grevlesløypa": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "runs_note": "Utforbakken is slope 19 Utforløype on the map, 12 Grebbesbakken is now slope 5. 21 Grevlesløypa and 22 Transporten are drawn dashed ('ski route') with a blue square. Not in OpenStreetMap: 2 Hangurscrossen, 15 Tealøypa, 20 Badnakrokjen. Vetlebakken is not on the map.",
+ "way_ratings": {
+  "1066643078": 1,
+  "1066643079": 1,
+  "1066643099": 1,
+  "1066643100": 1,
+  "828989668": 1
+ },
+ "way_ratings_note": "Unnamed pieces below the end of slope 19, green in OpenStreetMap: they are the lower part of 21 Grevlesløypa, blue on the map.",
+ "changes": [
+  {
+   "run": "14 Panoramaløypa",
+   "from": 1,
+   "to": 0,
+   "source": "2025 piste map: green in the legend, on the marker and on the line",
+   "date": "2026-12-22",
+   "method": "two separate readings"
+  },
+  {
+   "run": "8b Family Slope",
+   "from": 1,
+   "to": 0,
+   "source": "2025 piste map: green in the legend, on the marker and on the line",
+   "date": "2026-12-22",
+   "method": "two separate readings"
+  },
+  {
+   "run": "9 Vossatassan",
+   "from": 1,
+   "to": 0,
+   "source": "2025 piste map: green in the legend, on the marker and on the line",
+   "date": "2026-12-22",
+   "method": "two separate readings"
+  }
+ ]
 }

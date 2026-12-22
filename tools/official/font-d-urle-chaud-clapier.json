@@ -1,6 +1,6 @@
 {
- "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "The resort's own opening page, typed list with a colour per run (lesstationsdeladrome.fr/ouverture, 22 December 2026)",
+ "fetched": "2026-12-22",
  "runs": {
   "Combe": 2,
   "Dolomie": 2,
@@ -17,7 +17,33 @@
   "lutins": 0,
   "parking": 0,
   "renardeau": 0,
-  "retour caisse": 0
+  "retour caisse": 0,
+  "Boarder Cross": 2,
+  "Donf d'Urle": 3,
+  "Brudour": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "second_source": "The resort's own piste map of January 2025 (skimap.org 43089), read by hand",
+ "runs_note": "Dolomie is red on the map and blue on the list: the harder counts. Brudour is a link run on the map and green on the list. The live map's Variante, between Les mouflons and Marmotte, is not the resort's green Variante Renardeau in the beginners' area: it stays a guess.",
+ "map_names": {
+  "Border Cross": "Boarder Cross"
+ },
+ "changes": [
+  {
+   "run": "Border Cross",
+   "from": 3,
+   "to": 2,
+   "source": "opening list and piste map of January 2025",
+   "date": "2026-12-22",
+   "method": "red on both"
+  },
+  {
+   "run": "Donf d'Urle",
+   "from": 4,
+   "to": 3,
+   "source": "opening list and piste map of January 2025",
+   "date": "2026-12-22",
+   "method": "black on both, not a ski route"
+  }
+ ]
 }

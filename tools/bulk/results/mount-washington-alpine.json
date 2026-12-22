@@ -1,17 +1,21 @@
 {
  "id": "mount-washington-alpine",
  "failed": null,
- "built": "2026-11-23",
+ "built": "2026-12-22",
  "reachable": [
-  217,
-  217
+  211,
+  211
  ],
  "auto_joins": 11,
  "rule_joins": [],
  "stuck_lift_ends": [],
  "climbing_runs": 1,
  "raised": 0,
- "official": null,
+ "official": [
+  86,
+  137,
+  0
+ ],
  "terrain_res": 30,
  "terrain_shares": {
   "1m": 0.0,
@@ -20,5 +24,5 @@
  "notes": [],
  "first_build_seconds": 22,
  "rebuild_seconds": 40,
- "seconds": 23
+ "seconds": 35
 }

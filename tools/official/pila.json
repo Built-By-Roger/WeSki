@@ -1,9 +1,8 @@
 {
- "source": "Pila 2025 piste map (skimap.org 46938): numbered colour badges read from the PDF, names from its printed piste list",
- "fetched": "2026-12-15",
+ "source": "Pila's own piste and lift report on pila.it (https://pila.it/tempo-reale/apertura-piste-impianti/, 'Ultimo aggiornamento 22-12-2026 08:30'): every piste with number, name and a colour badge (cdh-slope-difficult-blue/red/black), and every lift with number, name and kind; cross-read against the interactive skirama list on https://pila.it/comprensorio-sciistico/cartina-delle-piste/ (the same 37 pistes, number and colour icon, the same colours) and the resort's 2025-26 piste map PDF linked there (https://pila.it/p12021l4/wp-content/uploads/2017/08/skirama_web.pdf, title skirama_2025-2026, made 2025-11-03: printed piste and lift lists, names and lengths, the same numbers). Replaces the earlier reading of the same 2025 map from skimap.org (46938)",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
  "runs": {
-  "16 Couis 2": 2,
-  "8 Tsa Creusia": 3,
   "9a": 3,
   "9b": 3,
   "Alpage": 2,
@@ -15,26 +14,116 @@
   "Du Bois (Renato Rosa)": 2,
   "Du Lac (Luciano Poli)": 2,
   "Gorraz": 2,
+  "Grimod": 1,
   "Grimondet": 2,
   "La Chatelaine": 1,
-  "La Châtelaine": 1,
   "La Nouva": 2,
   "Leissé": 2,
   "Lo Goil": 2,
-  "Pista Gare Alto": 2,
-  "Pista Gare Basso": 2,
+  "Pista gare alto": 2,
+  "Pista gare basso": 2,
+  "Plan de l'Eyvie": 1,
   "Plan Perdu": 2,
   "Plan Praz": 2,
   "Platta de Grevon": 3,
-  "Prè Noir": 2,
+  "Pré Noir": 2,
+  "Raccordo 15-14": 2,
   "Resselin": 3,
-  "Rientro Villaggio": 1,
+  "Rientro villaggio": 1,
+  "Snowpark": 2,
   "Tsa Creuisa": 3,
   "Variante Grimondet": 2,
-  "Variante Lo Goli": 2
+  "Variante Lo Goil": 2
  },
- "scheme": "colour",
+ "numbers": {
+  "1": 2,
+  "2": 2,
+  "3": 2,
+  "4": 2,
+  "5": 1,
+  "6": 2,
+  "7": 1,
+  "8": 3,
+  "9": 2,
+  "9a": 3,
+  "9b": 3,
+  "10": 3,
+  "11": 3,
+  "12": 2,
+  "13": 2,
+  "14": 2,
+  "15": 1,
+  "16": 2,
+  "17": 2,
+  "18": 2,
+  "19": 2,
+  "19a": 2,
+  "20": 1,
+  "22": 2,
+  "23": 2,
+  "24": 2,
+  "25": 2,
+  "26": 2,
+  "27": 3,
+  "28": 1,
+  "29": 1,
+  "30": 2
+ },
+ "map_names": {
+  "8 Tsa Creusia": "Tsa Creuisa",
+  "La Châtelaine": "La Chatelaine",
+  "Prè Noir": "Pré Noir",
+  "Variante Lo Goli": "Variante Lo Goil",
+  "Raccordo Grimod-Prè Noir": "Raccordo 15-14"
+ },
+ "runs_note": "The report writes the piste number in the colour badge; numbers are kept under \"numbers\" (piste 21 is on none of the three resort sources). 7 is 'Plan de L'Eve' on the report and skirama list and 'Plan de l’Eyvie' on the printed map and in OpenStreetMap (ref 7): the same piste. OpenStreetMap spellings: 8 Tsa Creusia = 8 Tsa Creuisa, Prè Noir = 14 Pré Noir, Variante Lo Goli = 19a Variante Lo Goil, La Châtelaine = 5 La Chatelaine (the printed map spells it La Châtelaine). 'Raccordo Grimod-Prè Noir' (refs R) is the report's 'Raccordo 15-14' (red), the link from 15 Grimod to 14 Pré Noir. The other listed links ('Raccordo n. 2-3' red, 'Raccordo n. 2-3-4-5' blue, 'Raccordo n. 6-27-9-7' blue, 'Skiweg 9-10-19' red) cannot be tied to one OpenStreetMap 'Raccordo' piece by name, so they are not on \"runs\" and the map's connectors keep their OpenStreetMap colour (left_untraced).",
  "not_runs": {
-  "Snowpark": "terrain park"
+  "Fun Park Chacard": "28 on the report (blue): the freestyle area served by its own carpet (lift 15), not a run line; not in OpenStreetMap"
+ },
+ "hide": {
+  "Half Pipe": {
+   "reason": "a 248 m OpenStreetMap run (ref 21) beside the Snowpark; there is no piste 21 and no half pipe on the resort's report, its skirama list or its 2025-26 printed map",
+   "sources": [
+    "pila.it/tempo-reale/apertura-piste-impianti/ piste table, 2026-12-22",
+    "pila.it/comprensorio-sciistico/cartina-delle-piste/ skirama list, 2026-12-22",
+    "pila.it skirama_2025-2026 PDF printed piste list"
+   ],
+   "kind": "not_on_list"
+  }
+ },
+ "way_ratings": {
+  "107695188": 2,
+  "917788085": 2
+ },
+ "way_ratings_note": "pieces held at the map's (OpenStreetMap's) red, harder than the resort's blue, until a second read: Plan de l'Eyvie 107695188 (ref 7; the report and skirama list both show 7 Plan de L'Eve blue) and the 68 m top piece of Grimod 917788085 (no ref, at about 2360 m; the report shows 15 Grimod blue, the other Grimod pieces are blue in OpenStreetMap too). Never made easier on one reading.",
+ "left_untraced": {
+  "Raccordo n. 2-3": "red on the report; a link between 2 Du Bois and 3 Gorraz, not tied to one OpenStreetMap piece",
+  "Raccordo n. 2-3-4-5": "blue on the report; links 2, 3, 4 and 5; the map's 'Gorraz-Plan Perdu' and 'Plan Perdu-Gorraz' (red, ref R) may be part of it, not matched since that would make them easier",
+  "Raccordo n. 6-27-9-7": "blue on the report; links 6 La Nouva, 27 Platta de Grevon, 9 Couis 1 and 7; the map's red 'Raccordo Couis 1' may be it, not matched since that would make it easier",
+  "Skiweg 9-10-19": "red on the report; a ski way linking 9 Couis 1, 10 Bellevue and 19 Lo Goil, not tied to a piece",
+  "Fun Slope": "30 on the report (red, 379 m on the printed list); no line of that name or number in OpenStreetMap"
+ },
+ "left_untraced_note": "listed pieces with no single OpenStreetMap line to match; none would make a map run harder.",
+ "lifts": [
+  "Aosta - Pila",
+  "Pila - Gorraz",
+  "Gorraz - Couis",
+  "Couis - Platta de Grevon",
+  "Baby Gorraz",
+  "Baby Pila 1",
+  "Baby Pila 2",
+  "Chamolé",
+  "La Nouva",
+  "Leissé",
+  "Gorraz Gran Grimod",
+  "Grimod",
+  "Couis 2",
+  "Grimondet",
+  "Fun Park Chacard"
+ ],
+ "lifts_source": "the same pila.it report, 'Impianti' table (15 lifts, numbered 1 to 15, with kind: gondola, cablecar, chairlift, tapis); the printed 2025-26 list splits 1 Aosta - Pila into its three sections (Aosta - Les Fleurs, Les-Fleurs - Plan Praz, Plan Praz - Pila)",
+ "lifts_explained": {
+  "Aosta - Pila": "drawn as its three sections, as the printed map lists them: Aosta / Aoste - Les Fleurs, Les Fleurs - Plan Praz, Plan Praz - Pila",
+  "Fun Park Chacard": "the park's carpet (15, tapis); not in OpenStreetMap"
  }
 }

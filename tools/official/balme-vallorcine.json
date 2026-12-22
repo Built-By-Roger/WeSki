@@ -1,6 +1,6 @@
 {
  "source": "Chamonix Balme - Le Tour - Vallorcine piste map 2026-27 (skimap.org map 46150, the resort's PDF): run labels are real text printed in the run's colour; matched to map runs by script, disagreements with OpenStreetMap read by eye from enlarged crops",
- "fetched": "2026-11-24",
+ "fetched": "2026-12-22",
  "scheme": "colour",
  "runs": {
   "Aiguillette": 2,
@@ -10,23 +10,24 @@
   "Belle Place Haut": 2,
   "Béchat": 1,
   "Caisets": 2,
-  "Les Caisets": 2,
   "Col": 1,
   "Ecuries": 2,
   "Esserts Haut": 1,
+  "Les Caisets": 2,
+  "Les Crèches": 1,
   "Les Posettes": 1,
   "Liaison Balme": 1,
   "Liaison Esserts": 1,
+  "Marmottes": 3,
   "Retour Charamillon": 1,
   "Solonges": 2,
   "Solonges Haut": 2,
   "Stade Balme": 2,
   "Variante Esserts": 2
  },
- "names_note": "Map labels: Les Alpages = Alpages (red on the map, OpenStreetMap blue), Béchat is blue on the map (OpenStreetMap red), Stade (red, beside the TK Col) = Stade Balme (OpenStreetMap blue), Le Col = Col, Les Esserts = Esserts Haut, Charamillon = Retour Charamillon, Belle Place = Belle Place Haut and Bas, Écuries = Ecuries.",
+ "names_note": "Map labels: Les Alpages = Alpages (red on the map, OpenStreetMap blue), Béchat is blue on the map (OpenStreetMap red), Stade (red, beside the TK Col) = Stade Balme (OpenStreetMap blue), Le Col = Col, Les Esserts = Esserts Haut, Charamillon = Retour Charamillon, Belle Place = Belle Place Haut and Bas, Écuries = Ecuries. Marmottes (black, from the top of the Tête de Balme chair to Les Esserts) is OpenStreetMap's Béchat Esserts. Forêt Verte (red) = Belle Place Bas. Liaison Ecuries (red) is part of Ecuries. La Louve is an unnamed blue line on the map.",
  "not_runs": {
-  "Snow Park": "terrain park at Balme",
-  "Marmottes": "black line printed on the map near the Tête de Balme chair with no run of that name in OpenStreetMap; not placed"
+  "Snow Park": "terrain park at Balme"
  },
  "lifts": [
   "Vallorcine",
@@ -39,5 +40,11 @@
   "Autannes",
   "Charamillon"
  ],
- "lifts_source": "lift names printed on the same map (TC Vallorcine, TSD Tête de Balme, TK Plan des Reines, TK des Posettes, TK Aiguillette, TK Col, TK Arve, TSD Autannes, TC Charamillon)"
+ "lifts_source": "lift names printed on the same map (TC Vallorcine, TSD Tête de Balme, TK Plan des Reines, TK des Posettes, TK Aiguillette, TK Col, TK Arve, TSD Autannes, TC Charamillon)",
+ "map_names": {
+  "Béchat Esserts": "Marmottes"
+ },
+ "left_untraced": [
+  "Les Crèches"
+ ]
 }

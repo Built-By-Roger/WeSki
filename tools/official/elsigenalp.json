@@ -1,6 +1,6 @@
 {
- "source": "infosnow.ch (the resort's piste report: infosnow.ch/~apgmontagne/?id=112&tab=map-wi): piste number, name and colour icon (13 blue, 14 red, 15 black, 16 itinerary = ski route; half blue/red icons taken as red)",
- "fetched": "2026-12-15",
+ "source": "Elsigen-Metsch's own interactive piste map (linked from elsigen-metsch.ch/pistenplan, served by infosnow.ch/~apgmontagne/?id=112&tab=map-wi; state of 22 Dec 2026): piste number, name and colour icon (13 blue, 14 red, 15 black)",
+ "fetched": "2026-12-22",
  "runs": {
   "109 Trainingspiste": 2,
   "110 Carvingpiste": 2,
@@ -21,5 +21,6 @@
   "Metschegge": 1,
   "Senggi": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "runs_note": "Read a second time on 22 Dec 2026: every listed run has the same colour as on 15 Dec, and no run carries a half blue, half red icon now. The race courses 115 Rennpiste Parsenn and 121 Rennpiste Elsigenalp carry a race symbol without a colour, and Auto-Jump is a park, so they stay unlisted at their present level (red)."
 }

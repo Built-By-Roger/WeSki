@@ -1,6 +1,6 @@
 {
- "source": "Intermaps piste map data (winter.intermaps.com/lachtal/data?lang=de, the interactive map on the resort's website): every slope with number, name and colour (ski routes stored as ski route)",
- "fetched": "2026-12-15",
+ "source": "Lachtal's own winter brochure 2026-27 (lachtal.at, LS_Winterprospekt_2026-27_DE_Low.pdf, page 2: piste map with a numbered legend 'Pisten und Abfahrten', read 22 Dec 2026)",
+ "fetched": "2026-12-22",
  "scheme": "colour",
  "runs": {
   "1 Nici-Hang": 2,
@@ -87,5 +87,7 @@
   "267944523": 3,
   "267944524": 3
  },
- "keep_live_note": "kept at live rating: OSM-only change, not on the resort's list: Skiweg Lachtal, four pieces (black)"
+ "keep_live_note": "kept at live rating: OSM-only change, not on the resort's list: Skiweg Lachtal, four pieces (black)",
+ "second_source": "Until 22 Dec 2026 this list came from the interactive map on the resort's website (Intermaps). The brochure gives the same number, name and colour for every run, so the list no longer rests on it.",
+ "runs_note": "The legend shows Kinder-Lachtal only as a children's symbol; the map draws its slopes blue. The ski route Großlachtal has a red diamond and a dashed black line, stored as a ski route. Lärchenschuss (2a, black) and Kanonenrohr (2, red) carry each other's numbers in OpenStreetMap; their names lie where the resort's map draws them. The four black pieces of Skiweg Lachtal lie at the foot of the Grossa run, where the brochure seems to draw blue; kept black, the harder."
 }

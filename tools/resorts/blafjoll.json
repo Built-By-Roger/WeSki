@@ -4,6 +4,7 @@
  "region": "South, IS",
  "tz": "Atlantic/Reykjavik",
  "auto": true,
+ "scheme": "eu",
  "include_ways": [
   259104852,
   259104986,
