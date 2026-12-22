@@ -1,6 +1,6 @@
 {
- "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station queyras, sector Abriès), 2026-12-17",
- "fetched": "2026-12-17",
+ "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station queyras, sector Abriès), 2026-12-17; runs the bulletin does not name from the resort's own piste map (Domaines Skiables du Queyras, 'Plan des pistes', PDF made 2026-01-06; copies on skimap.org 45232 and 48412), read 2026-12-22",
+ "fetched": "2026-12-22",
  "runs": {
   "Brune": 3,
   "Colette": 2,
@@ -39,5 +39,73 @@
   "TK Ruibon",
   "TSD Gilly",
   "Tk Tempanel"
+ ],
+ "map_names": {
+  "Le Raccord": "Raccord bas"
+ },
+ "way_ratings": {
+  "128073097": 1,
+  "191270787": 1,
+  "1417688735": 2,
+  "1428538024": 2,
+  "698922430": 2,
+  "277056365": 2,
+  "322735393": 2,
+  "324022516": 2,
+  "1040342337": 3,
+  "1234852679": 2,
+  "1423942406": 2
+ },
+ "way_ratings_note": "Ponsole is blue on the map (128073097, 191270787); 1417688735 and 1428538024, which OpenStreetMap also calls Ponsole, are the red link above it from La Colette to Le Raccord. 698922430, called Drayette, starts at the end of La Brune as part of red La Rousine, is not drawn in the middle and ends on blue La Drayette: it takes the harder, red; the blue Drayette from the top of lift La Brune is 1423942398. 277056365 is Le Raccord, 322735393 the red link from Le Vallon, 324022516 a red link (the bulletin's Jonction de l'étang is another line, blue). 1040342337 is the lower end of black La Brune. 1234852679 and 1423942406 are Valpréveyre at the hamlet.",
+ "changes": [
+  {
+   "run": "Ponsole",
+   "way": "128073097",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own piste map (Domaines Skiables du Queyras, 'Plan des pistes', PDF made 2026-01-06; copies on skimap.org 45232 and 48412)",
+   "date": "2026-12-22",
+   "method": "line colour, matched by position",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 1,
+    "by": "a helper given only the map images and our lines without names or colours",
+    "date": "2026-12-22",
+    "read": "ponsole, upper part, blue (sure)"
+   }
+  },
+  {
+   "run": "Ponsole",
+   "way": "191270787",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own piste map (Domaines Skiables du Queyras, 'Plan des pistes', PDF made 2026-01-06; copies on skimap.org 45232 and 48412)",
+   "date": "2026-12-22",
+   "method": "line colour, matched by position",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 1,
+    "by": "a helper given only the map images and our lines without names or colours",
+    "date": "2026-12-22",
+    "read": "ponsole, middle part, blue (sure)"
+   }
+  },
+  {
+   "run": "Drayette (from the end of La Brune)",
+   "way": "698922430",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own piste map (Domaines Skiables du Queyras, 'Plan des pistes', PDF made 2026-01-06; copies on skimap.org 45232 and 48412)",
+   "date": "2026-12-22",
+   "method": "line colour, matched by position",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the map images and our lines without names or colours",
+    "date": "2026-12-22",
+    "read": "la rousine, red, at its start; not drawn in the middle; la drayette, blue, at its end (likely)"
+   },
+   "note": "one line of ours follows two runs: the harder is kept"
+  }
  ]
 }
