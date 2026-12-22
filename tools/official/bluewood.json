@@ -1,6 +1,6 @@
 {
- "source": "Bluewood trail map (skimap.org map 40831, the resort's own map)",
- "fetched": "2026-12-14",
+ "source": "Bluewood's own trail map (bluewood.com, trail-map-optimized-scaled.jpg, October 2025, the one its site shows), read 2026-12-22; earlier the same map on skimap.org (40831)",
+ "fetched": "2026-12-22",
  "runs": {
   "Baby Face": 1,
   "Baby Sweet": 1,
@@ -21,12 +21,25 @@
   "Tamarack Trail": 1,
   "Two Cannon": 1,
   "Wallas Wallas Sweets": 1,
-  "Waterworks": 0
+  "Waterworks": 0,
+  "Velcro": 1,
+  "Manockums": 2
  },
  "blue_black": [],
  "lifts": [
   "Easy Rider Platterpull",
   "Skyline Express Triple Chair",
   "Triple Nickel Triple Chair"
+ ],
+ "map_names": {
+  "Walla Walla Sweets": "Wallas Wallas Sweets"
+ },
+ "lifts_source": "the trail map (the Skyline Express is drawn as a triple there; its site also has a page about a high-speed quad, not looked into)",
+ "notes": [
+  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): every line and sign on the resort's map was compared with ours by name and position; no run changes. Velcro (blue) and Manockums (black line, no diamond) were missing from this list and are added.",
+  "The resort prints Champagne, Stump Farm, Green Giant, 'Rayed R' (Rated R), Alderon and Vinters's Ridge in purple boxes without a level; they keep the double black sign from OpenStreetMap.",
+  "The unnamed blue run beside the Triple Nickel chair lies where we have Race Training Course (blue).",
+  "Look at these in the rebuild, because the resort's map does not show them: 'Proposed Lift Line' (1254508477, a lift that was planned, drawn as a double black run), Vinter Bowl, Vinters 1, Tamarack Trees, Rated PG-13, No Name Ridge, Land Mine. The resort publishes no list of runs, so there is only one source and none is hidden yet.",
+  "Blind second reading 2026-12-22 (a second reader matched our lines to the resort's map without seeing names or ratings): the drawn runs agree; Scorpio, Jackhammer and Daytona could not be told apart for certain from the picture (black, black, blue; the names and the order of their tops fit ours). Baby Sweet and Walla Walla Sweets, and Nickel Bowl and Nickel Ridge, lie too close together to separate by position."
  ]
 }
