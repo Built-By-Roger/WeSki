@@ -2,41 +2,39 @@
  "id": "deer-valley",
  "name": "Deer Valley",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": null,
+  "source": "skimap.org",
   "url": null,
   "skimap_area": "223",
-  "skimap_map": null,
-  "read_on": null
+  "skimap_map": "48005",
+  "read_on": "2026-12-22"
  },
  "feed": [
   {
    "kind": "mtnpowder",
    "id": "49",
-   "read_on": "2026-11-21"
+   "read_on": "2026-12-22"
   }
  ],
  "ratings": {
-  "source": "Deer Valley trail report (resort feed, mtnpowder.com resortId 49)",
-  "fetched": "2026-11-21"
+  "source": "Deer Valley trail report (resort feed, mtnpowder.com resortId 49) 2026-11-21, re-read 2026-12-22: the feed's BlueBlueSquare is the 2026-27 trail map's Advanced Intermediate (two blue squares, skimap.org 48005), kept as blue and marked blue-black (half a level above blue); Big Stick's lower part is a",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-15"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "USGS 3DEP 1 m LiDAR DEM (public domain)"
  },
  "aerial": {
-  "date": "2026-12-15",
+  "date": "2026-12-22",
   "source": "naip"
  },
  "hand_check": {
-  "date": "2026-12-15",
-  "note": "docs/MOUNTAIN_CHECKLIST.md row"
+  "date": "2026-12-22",
+  "note": "docs/MOUNTAIN_CHECKLIST.md row; full aerial hand check 2026-12-22 (#487)"
  },
- "questions": [
-  "Georgeanna, Flat Iron, Molly's no longer drawn (not on the resort list; owner to look)"
- ],
+ "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
 }

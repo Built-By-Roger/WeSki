@@ -39,7 +39,7 @@ import unicodedata
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ICON = {"GreenCircle": 0, "BlueSquare": 1, "BlueBlackSquare": 1, "BlackDiamond": 2, "DoubleBlackDiamond": 3, "ExtremeTerrain": 3}
+ICON = {"GreenCircle": 0, "BlueSquare": 1, "BlueBlackSquare": 1, "BlueBlueSquare": 1, "BlackDiamond": 2, "DoubleBlackDiamond": 3, "ExtremeTerrain": 3}
 NAMES = ["green", "blue", "black", "double black"]
 COLOURS = ["green", "blue", "red", "black", "ski route"]
 # colour class -> difficulty level used by directions (matches build_data.py DIFF and build_zones.py EU_CLASS)
@@ -266,7 +266,7 @@ def fetch_mtnpowder(resort_id, rid):
         for t in a["Trails"]:
             if t.get("TrailIcon") in ICON:
                 runs[t["Name"].strip()] = ICON[t["TrailIcon"]]
-                if t["TrailIcon"] == "BlueBlackSquare":
+                if t["TrailIcon"] in ("BlueBlackSquare", "BlueBlueSquare"):
                     bb.append(t["Name"].strip())
             else:
                 skipped[t.get("Difficulty")] = skipped.get(t.get("Difficulty"), 0) + 1
