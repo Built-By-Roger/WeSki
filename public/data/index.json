@@ -26631,10 +26631,10 @@
   "baseLon": -74.23477,
   "top": 608,
   "base": 320,
-  "trails": 46,
+  "trails": 48,
   "lifts": 9,
   "zones": false,
-  "bytes": 419910,
+  "bytes": 426166,
   "checked": true,
   "ext": [
    1946,
