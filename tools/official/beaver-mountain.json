@@ -1,6 +1,6 @@
 {
- "source": "Beaver Mountain trail map (skimap.org map 32608, the resort's own map)",
- "fetched": "2026-12-14",
+ "source": "Beaver Mountain trail map (skimap.org map 32608, the resort's own map); checked 2026-12-22 against the resort's live conditions page (www.skithebeav.com/mountain/conditions/), which lists every run by lift with a CSS class green, blue or black",
+ "fetched": "2026-12-22",
  "runs": {
   "Beaver's Powder": 2,
   "Blackforest": 2,
@@ -53,7 +53,9 @@
   "Upper Bypass": 1,
   "Upper Red Tail": 1,
   "Waterfall": 1,
-  "Whooziwatzit": 0
+  "Whooziwatzit": 0,
+  "Eezy-Peezy": 0,
+  "Wee Beav": 0
  },
  "blue_black": [],
  "not_runs": {
@@ -67,5 +69,8 @@
   "Little Beaver",
   "Little Eezy",
   "Marge's Triple"
+ ],
+ "notes": [
+  "2026-12-22: the conditions page agrees with every rating here except Little Beaver and Tunnel of Love, which it lists green; the resort's map reading has them blue, so the harder blue is kept until a second resort source agrees. The page has no double-black class, so Canyon View and Sour Grapes (black there, double black in OSM) are not listed and keep double black. Added from it: the conveyor runs Eezy-Peezy and Wee Beav (green). The trail map on the resort's site is still the 2020 edition."
  ]
 }
