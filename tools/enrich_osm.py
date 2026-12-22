@@ -71,7 +71,7 @@ def get(url, data=None, tries=4):
             if k == tries - 1:
                 raise
             print(f"  retry after {e}")
-            time.sleep(5 * (k + 1))
+            time.sleep(60)                      # at most one attempt a minute after an error
 
 
 def basis(a, b):
