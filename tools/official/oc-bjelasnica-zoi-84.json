@@ -1,0 +1,79 @@
+{
+ "source": "The resort's own interactive map (mapa.ocbjelasnica.com, 22 December 2026): each run's number and colour are written in the drawing",
+ "second_source": "The resort's own map with its list of runs by number and name (2025, skimap.org 39047)",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "runs": {
+  "Olimpijski spust /Vrh": 3,
+  "Olimpijski spust/s": 3,
+  "Olimpijski spust": 2,
+  "Olimpijski spust/cilj": 1,
+  "Olipmijski spust/Spojna": 1,
+  "Olimpijski SL/Gornji": 2,
+  "Olimpijski SL/Donji": 3,
+  "Crni vrh": 1,
+  "Kotlovi/Vrh": 3,
+  "Kolijevka/Gornja": 2,
+  "Kolijevka/Donja": 1,
+  "Heliodrom": 1,
+  "Kolijevka/Spojna": 1,
+  "Vučko/Gornja": 3,
+  "Vučko/Donja": 2,
+  "Vučko/Spojna": 3,
+  "Trening staza/Gornja": 2,
+  "Trening staza/Donja": 1,
+  "Groodvy": 1,
+  "Snowpark": 3,
+  "Lisica": 2,
+  "Štinji do": 1
+ },
+ "runs_note": "The list of 2025 joins number and name; the interactive map gives the colour of each number: 1v, 1 (S), 2 (Donji), 3v, 4 (Gornja), 4a and 5a (Snowpark) black; 1, 2 (Gornji), 3 (Gornja), 4 (Donja), 5 (Gornja) and 5b red; the rest blue. The private site bjelasnica.ba draws Crni vrh and the end of 1 red; it is not the resort's.",
+ "way_ratings": {
+  "898527237": 1,
+  "898535090": 1,
+  "294195289": 1
+ },
+ "way_ratings_note": "Unnamed in OpenStreetMap, matched by position and height: 898527237 is 3a Heliodrom, 898535090 is 3b Kolijevka/Spojna, 294195289 is 5 Trening staza/Donja.",
+ "left_untraced": [
+  "Heliodrom",
+  "Kolijevka/Spojna",
+  "Trening staza/Donja"
+ ],
+ "left_untraced_note": "On our map without a name.",
+ "changes": [
+  {
+   "run": "Olimpijski spust/s",
+   "from": 2,
+   "to": 3,
+   "source": "The resort's own interactive map (mapa.ocbjelasnica.com, 22 December 2026): each run's number and colour are written in the drawing",
+   "date": "2026-12-22",
+   "method": "number and colour in the drawing; harder"
+  },
+  {
+   "run": "Lisica",
+   "from": 1,
+   "to": 2,
+   "source": "The resort's own interactive map (mapa.ocbjelasnica.com, 22 December 2026): each run's number and colour are written in the drawing",
+   "date": "2026-12-22",
+   "method": "number and colour in the drawing; harder"
+  },
+  {
+   "run": "Trening staza/Gornja, lowest part",
+   "way": 1121650307,
+   "from": 1,
+   "to": 2,
+   "source": "The resort's own interactive map (mapa.ocbjelasnica.com, 22 December 2026): each run's number and colour are written in the drawing",
+   "date": "2026-12-22",
+   "method": "the upper run is red down to 1,425 m; harder"
+  },
+  {
+   "run": "Olimpijski spust/cilj",
+   "way": 1121650304,
+   "from": 2,
+   "to": 1,
+   "source": "The resort's own interactive map (mapa.ocbjelasnica.com, 22 December 2026): each run's number and colour are written in the drawing; blue on the map of 2025 too",
+   "date": "2026-12-22",
+   "method": "clear name and number on both maps of the resort"
+  }
+ ]
+}
