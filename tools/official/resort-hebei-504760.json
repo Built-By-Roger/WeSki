@@ -30,7 +30,7 @@
   "C10": 0,
   "D7": 0
  },
- "runs_note": "The legend reads green Easiest, blue Intermediate, red Advanced, black Expert, so the levels are stored on North American signs: green 0, blue 1, red 2, black 3.",
+ "runs_note": "The legend reads green Easiest, blue Intermediate, red Advanced, black Expert, so the levels are stored on North American signs: green 0, blue 1, red 2, black 3. The live map of December 2026 drew piste colours instead. With the resort's own signs 14 runs change from red to a blue square and 4 from a black piste to a black diamond, all at the same level.",
  "way_ratings": {
   "1313133980": 3,
   "1313133979": 3,
@@ -53,5 +53,25 @@
   "1313133982": "The resort's overview map shows area D as 'Phase 2 construction', and no newer source of the resort's has been found",
   "1313133977": "The resort's overview map shows area D as 'Phase 2 construction', and no newer source of the resort's has been found",
   "1313133981": "The resort's overview map shows area D as 'Phase 2 construction', and no newer source of the resort's has been found"
- }
+ },
+ "changes": [
+  {
+   "run": "B5, B8, B7, B6, B1, A6, D3, D6, C6, C9, C1, B12, C7, C8",
+   "way": "1313133091, 1313133094, 1313133095, 1313133096, 1313133097, 1313133098, 1313133977, 1313133981, 1313133989, 1313133990, 1460179689, 1460179690, 1460179691, 1460179692",
+   "from": 1,
+   "to": 1,
+   "source": "The resort's own overview map 'Overview of Snow Ruyi Ski Resort' (chonglihuaxue.com, info.asp?id=165): its legend reads green Easiest, blue Intermediate, red Advanced, black Expert",
+   "date": "2026-12-22",
+   "method": "same level; only the sign changes, from a red piste to a blue square, the resort's own colour for Intermediate"
+  },
+  {
+   "run": "B9, A5, A3, C5",
+   "way": "1313133093, 1313133099, 1313133100, 1313133988",
+   "from": 2,
+   "to": 2,
+   "source": "The resort's own overview map 'Overview of Snow Ruyi Ski Resort' (chonglihuaxue.com, info.asp?id=165): its legend reads green Easiest, blue Intermediate, red Advanced, black Expert",
+   "date": "2026-12-22",
+   "method": "same level; only the sign changes, from a black piste to a black diamond, our sign for the resort's Advanced"
+  }
+ ]
 }
