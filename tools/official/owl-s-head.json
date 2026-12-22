@@ -77,7 +77,8 @@
  },
  "notes": [
   "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): the new map and the status page agree with each other on every run. One change, harder: Porc-Épic (23) is blue in both; it was read as green from the 2026 map. All other ratings stay.",
-  "Upward Trail (25) is blue at the top and green below on the map; our one line keeps blue, the harder, as the status page lists it. Cindy's Slip is drawn green on our map from OpenStreetMap; the resort gives it no rating (snow park). Home Run, Link and Peak are OpenStreetMap's names, not on the resort's map or status page; look at them at the rebuild."
+  "Upward Trail (25) is blue at the top and green below on the map; our one line keeps blue, the harder, as the status page lists it. Cindy's Slip is drawn green on our map from OpenStreetMap; the resort gives it no rating (snow park). Home Run, Link and Peak are OpenStreetMap's names, not on the resort's map or status page; look at them at the rebuild.",
+  "Blind second reading 2026-12-22 (a second reader matched our lines to the resort's map without seeing names or ratings): no difference on the rated runs. Our one line for Porc-Épic (355286608) goes on into the top of Chouette and Old Road, both green on the map; it keeps blue, the harder. The glades have no drawn line on the map and were only matched by area."
  ],
  "map_names": {
   "Kamikaze": "Kamikazee"

@@ -53,6 +53,7 @@
  },
  "notes": [
   "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): both maps agree with each other and with every rating here; no run changes. Run 17, Happy Hooker on the 2020 map, is Coagi's on the 2025 map, same line and rating (rename way 374403552 at the rebuild with way_names).",
-  "The Face, Angel and Kitchen Wall are double black on our map from OpenStreetMap; the resort's maps have only one black grade (Expert) and draw all three with it. They keep the harder sign and are left out of the list above for that reason. The unnamed blue piece 365582267 from the top of the Sasquatch Triple lies where the resort draws Bigfoot (blue)."
+  "The Face, Angel and Kitchen Wall are double black on our map from OpenStreetMap; the resort's maps have only one black grade (Expert) and draw all three with it. They keep the harder sign and are left out of the list above for that reason. The unnamed blue piece 365582267 from the top of the Sasquatch Triple lies where the resort draws Bigfoot (blue).",
+  "Blind second reading 2026-12-22 (a second reader matched our lines to the resort's map without seeing names or ratings): no difference. Baby Bowl Hike, North Line and Runout (990999521 to 990999523, all black) lie where the map draws nothing."
  ]
 }

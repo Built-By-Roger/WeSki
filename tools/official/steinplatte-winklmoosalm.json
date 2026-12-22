@@ -128,6 +128,7 @@
  },
  "notes": [
   "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): every line on the resort's map was compared with ours by position, unnamed pieces included. All colours agree or ours is harder; nothing gets easier or harder.",
-  "Kept harder than one of the two sources: Scheiblberg (19) is red on our map, because the trail map draws one of its two arms red, while the snow report lists it as easy. The top of the north slope (8) is a ski route in both sources and black below. 559425400 beside the Kapellen chair is a guess (red) that the resort does not show there as a piste; 4 is drawn blue beside it."
+  "Kept harder than one of the two sources: Scheiblberg (19) is red on our map, because the trail map draws one of its two arms red, while the snow report lists it as easy. The top of the north slope (8) is a ski route in both sources and black below. 559425400 beside the Kapellen chair is a guess (red) that the resort does not show there as a piste; 4 is drawn blue beside it.",
+  "Blind second reading 2026-12-22 (a second reader matched our lines to the resort's map without seeing names or ratings): 58 of 83 pieces placed for certain and 24 probably; no piece is easier on our map than the resort draws it. 1354281110 and 1354284074 lie where the map draws nothing."
  ]
 }

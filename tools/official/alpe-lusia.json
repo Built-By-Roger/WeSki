@@ -39,7 +39,8 @@
   "Skiweg Moena (10) is on the trail map but not in the slope list of 2026-12-22; its blue comes from the map.",
   "Aquile Fun Slope (2e) is drawn in orange, the resort's colour for parks and fun slopes, so it has no rating from the resort; our blue is not the resort's.",
   "Malga Pozza, raccordo Cune, Discesa sci principianti and Variante Fiamme Oro II are not named by the resort; they are short links, a beginner patch and a second end of run 2.",
-  "19 Fraina is a sledge run and is not on our map."
+  "19 Fraina is a sledge run and is not on our map.",
+  "Blind second reading 2026-12-22 (a second reader matched our lines to the resort's map without seeing names or ratings): no difference on the numbered runs. The first metres of 2c Alfa Fischer are drawn blue; ours is red throughout. 1035143056 (85 m, red) is where the black run 7 meets the red run 6; it was read as the last metres of 7, so it becomes black at the rebuild."
  ],
  "lifts": [
   "Castelir - Le Fassane",
@@ -51,5 +52,9 @@
   "Campo - Le Cune",
   "Campo - Lastè"
  ],
- "lifts_source": "the lift table on the resort's trail map"
+ "lifts_source": "the lift table on the resort's trail map",
+ "way_ratings": {
+  "1035143056": 3
+ },
+ "way_ratings_note": "2026-12-22: the last 85 m of run 7 (black) before it joins run 6; no name in OpenStreetMap"
 }

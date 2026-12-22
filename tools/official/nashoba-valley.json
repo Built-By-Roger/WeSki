@@ -44,6 +44,7 @@
   "Tahu": "conveyor H on the resort's map, beside Peacepipe; not in OpenStreetMap, so it is not drawn (nor its short green run Tahu)"
  },
  "notes": [
-  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): the list and the map agree with each other and with all 17 ratings; no run changes. The resort's status page does not list the Wow rope tow (F on its map); it stays, because the map shows it. The map marks a terrain park beside the Sundance lift, which our map does not show."
+  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): the list and the map agree with each other and with all 17 ratings; no run changes. The resort's status page does not list the Wow rope tow (F on its map); it stays, because the map shows it. The map marks a terrain park beside the Sundance lift, which our map does not show.",
+  "Blind second reading 2026-12-22 (a second reader matched our lines to the resort's map without seeing names or ratings): no difference in colour. The resort's map puts Sundance between the Snowdance and Sundance lifts; our line named Sundance (1154839165) is the first one outside the Sundance lift, where the map has Indian Run or the terrain park. All of these are blue. Look at the names in the rebuild."
  ]
 }
