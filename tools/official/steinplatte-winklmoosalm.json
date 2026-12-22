@@ -1,6 +1,6 @@
 {
- "source": "Steinplatte snow report PDF (steinplatte.tirol/schneebericht.pdf, 2026-12-15): piste number, name and difficulty, placed with the 2026/27 panorama with legend",
- "fetched": "2026-12-15",
+ "source": "Steinplatte's own snow report (steinplatte.tirol/schneebericht.pdf, dated 2026-12-22: number, name and difficulty of every piste) and its trail map (steinplatte-winklmoosalm-pistenplan-1.jpg on its Pistenplan page), both read 2026-12-22; numbers matched to our lines by position",
+ "fetched": "2026-12-22",
  "runs": {
   "Roßalmabfahrt": 1,
   "Scheiblberg": 2,
@@ -9,5 +9,125 @@
   "Talabfahrt": 4,
   "Zigeunerberg": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "numbers": {
+  "1": 1,
+  "2": 2,
+  "3": 2,
+  "4": 1,
+  "6": 2,
+  "7": 2,
+  "9": 2,
+  "9A": 2,
+  "10": 2,
+  "11": 2,
+  "12": 1,
+  "13": 3,
+  "14": 1,
+  "16": 1,
+  "17": 1,
+  "18": 1,
+  "20": 1,
+  "21": 4
+ },
+ "ways": {
+  "1354281106": [
+   "1"
+  ],
+  "54568303": [
+   "2"
+  ],
+  "30730279": [
+   "3"
+  ],
+  "30730291": [
+   "4"
+  ],
+  "30730698": [
+   "9"
+  ],
+  "51739247": [
+   "9"
+  ],
+  "1354281103": [
+   "9A"
+  ],
+  "1354281107": [
+   "10"
+  ],
+  "1354281104": [
+   "11"
+  ],
+  "554844627": [
+   "11"
+  ],
+  "47330720": [
+   "12"
+  ],
+  "54568308": [
+   "12"
+  ],
+  "54568309": [
+   "12"
+  ],
+  "51739242": [
+   "12"
+  ],
+  "1354281102": [
+   "13"
+  ],
+  "554844629": [
+   "13"
+  ],
+  "47330722": [
+   "14"
+  ],
+  "759899178": [
+   "14"
+  ],
+  "759899177": [
+   "14"
+  ],
+  "759899174": [
+   "14"
+  ],
+  "47330726": [
+   "16"
+  ]
+ },
+ "way_ratings": {
+  "54568305": 2,
+  "559425391": 2,
+  "1354281109": 1,
+  "30730288": 1,
+  "30730688": 2,
+  "1354281105": 1
+ },
+ "way_ratings_note": "2026-12-22, from the resort's trail map: runs 5 and 15 have two colours. Run 5 is red from the Kammerkör down to where it turns off (54568305, 559425391) and blue below (1354281109, 30730288); run 15 is red from the Mösern chair (30730688) and blue below (1354281105). OpenStreetMap has the same.",
+ "numbers_note": "runs 5, 8, 15 and 19 are left out: the map draws each of them in two colours, so they are matched by name or by piece",
+ "lifts": [
+  "Gondelbahn Steinplatte",
+  "Kammerkör",
+  "Steinplattenbahn",
+  "Plattenkogelbahn",
+  "Bäreckbahn",
+  "Kapellenbahn",
+  "Mösernbahn",
+  "Schwarzloferbahn",
+  "Dorflift Waidring",
+  "Roßalmbahn",
+  "Roßalmlift",
+  "Kurvenlift",
+  "Scheiblbergbahn",
+  "Winklmoosalmbahn"
+ ],
+ "lifts_source": "the snow report's lift list, written in OpenStreetMap's spellings",
+ "lifts_explained": {
+  "Dorflift Waidring": "the village drag lift at Waidring, a separate area in the valley; not on our map",
+  "Winklmoosalmbahn": "on the map as Gondelbahn Seegatterl"
+ },
+ "notes": [
+  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): every line on the resort's map was compared with ours by position, unnamed pieces included. All colours agree or ours is harder; nothing gets easier or harder.",
+  "Kept harder than one of the two sources: Scheiblberg (19) is red on our map, because the trail map draws one of its two arms red, while the snow report lists it as easy. The top of the north slope (8) is a ski route in both sources and black below. 559425400 beside the Kapellen chair is a guess (red) that the resort does not show there as a piste; 4 is drawn blue beside it."
+ ]
 }
