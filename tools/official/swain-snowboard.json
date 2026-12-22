@@ -1,6 +1,6 @@
 {
- "source": "Swain trail map 2019",
- "fetched": "2026-12-14",
+ "source": "Swain's own trail report (swain.com/trail-report), every trail listed under Green Circle, Blue Square or Black Diamond, and its trail map (swain.com/trail-map, Swain-Trail-Map-2019web.jpg, the one the resort shows); the two agree on every run",
+ "fetched": "2026-12-22",
  "runs": {
   "80 Acres": 1,
   "Allegany Glades": 1,
@@ -35,7 +35,8 @@
   "Upper Maverick": 1,
   "Upper Mile Sweep": 0,
   "Upper Robinson Run": 2,
-  "Wheel's Run": 2
+  "Wheel's Run": 2,
+  "Shadow Mountain": 0
  },
  "blue_black": []
 }
