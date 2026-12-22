@@ -45,5 +45,18 @@
  },
  "drop_ways": {
   "184273124": "unnamed green lead-in into the Valley View base drawn on the same ground as the blue unnamed way 1394831466 (89% of its 147 m); the harder one is kept (hand check 2026-12-22)"
- }
+ },
+ "links": [
+  [
+   "Soho Express (top)",
+   "trail:Mr. Anderson",
+   "hike"
+  ],
+  [
+   "trail:Shady Lady",
+   "trail:WTC",
+   "hike"
+  ]
+ ],
+ "links_note": "Mr. Anderson and WTC are off-piste areas the resort's 2026 map shows only as black labels with no line, so no lift reaches OpenStreetMap's lines: Mr. Anderson starts at the 1908 m summit, a 660 m walk along the ridge from the Soho Express top (1864 m); WTC starts 420 m across from Shady Lady (36 m above it). Both joins are approximate walks (hand check 2026-12-22)"
 }

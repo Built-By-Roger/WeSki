@@ -1,15 +1,10 @@
 {
  "checked": "2026-12-22",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
- "unreachable": {
-  "WTC": "off-piste area, shown on the resort's 2026 map only as a black label with no line; OpenStreetMap's line starts about 340 m from the nearest run, reached on foot (hand check 2026-12-22)",
-  "Mr. Anderson": "off-piste area below the summit ridge, shown on the resort's 2026 map only as a black label with no line; OpenStreetMap's line starts about 540 m from the nearest run, reached on foot (hand check 2026-12-22)"
- },
+ "unreachable": {},
  "dead_end": {},
  "outside_core": {},
  "lift_end": {},
  "uphill": {},
- "doubled": {
-  "(unnamed run 23) ~ (unnamed run 32)": "two unnamed OpenStreetMap lead-ins on the same ground into the Valley View base (green 184273124 and blue 1394831466); looked at 2026-12-22: the green one is to be dropped at the next rebuild so the harder blue one stays"
- }
+ "doubled": {}
 }
