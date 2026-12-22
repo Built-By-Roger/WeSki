@@ -41,7 +41,7 @@
    "to": 3,
    "source": "https://www.hochzillertal.com/skiregion/lifte-und-pisten and https://www.hochzillertal.com/ (the resort's own pages, read 2026-12-22: \"Talabfahrt Kaltenbach Stephan Eberharter Goldpiste\", \"Talabfahrt Skiroute Aschau\"); the resort's trail map (sitour artwork, skimap.org 44169): run 1 black down to Kaltenbach, 17 drawn as a dashed ski route with a diamond beside the black Talabfahrt Aschau",
    "date": "2026-12-22",
-   "method": "OpenStreetMap's two unnamed lower pieces of run 1 down to Kaltenbach (ways 563462049 and 30326642, ref 1, intermediate there) are the resort's valley run to Kaltenbach, the Stephan Eberharter Goldpiste (black on this list since 2026-12-15 and on the trail map): named and rated with the rest of it"
+   "method": "OpenStreetMap's unnamed lowest piece of run 1, from below the mid-station down to Kaltenbach (way 563462049, ref 1, intermediate there), is the resort's valley run to Kaltenbach, the Stephan Eberharter Goldpiste (black on this list since 2026-12-15 and on the trail map): named and rated with the rest of it. The short unnamed link at the mid-station (way 30326642) stays as OpenStreetMap has it"
   },
   {
    "run": "Skiroute Aschau",
