@@ -42,5 +42,11 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "way_names": {
+  "849308405": "Teufelsegg 1",
+  "245191314": "Teufelsegg 2",
+  "1321681979": "Teufelsegg 2",
+  "245191315": "Teufelsegg 3"
  }
 }
