@@ -2,16 +2,18 @@
  "id": "brigels-waltensburg-andiast-brigels-walt",
  "name": "Brigels-Waltensburg-Andiast, Brigels-Waltenburg-Andiast, Breil-Vuorz-Andiast",
  "trail_map": {
-  "season": null,
-  "year": null,
+  "season": "2025-26",
+  "year": 2025,
   "source": null,
-  "url": null,
+  "url": "https://www.brigels-bergbahnen.ch/sites/default/files/2025-09/nurplan.jpg",
   "skimap_area": "1018",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-22"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "fetched": "2026-12-22"
+ },
  "osm": {
   "built": "2026-12-13"
  },
@@ -23,8 +25,8 @@
   "source": "swiss"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "json only: first official list, from the resort's piste report (SISControl); Parli to red at the next rebuild; index stays unchecked until a rebuild"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
