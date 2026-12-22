@@ -36,11 +36,11 @@
  },
  "lifts_source": "the trail map (the Skyline Express is drawn as a triple there; its site also has a page about a high-speed quad, not looked into)",
  "notes": [
-  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): every line and sign on the resort's map was compared with ours by name and position; no run changes. Velcro (blue) and Manockums (black line, no diamond) were missing from this list and are added.",
+  "2026-12-22 hand check (map rebuilt 2026-12-22): every line and sign on the resort's map was compared with ours by name and position; no run changes. Velcro (blue) and Manockums (black line, no diamond) were missing from this list and are added.",
   "The resort prints Champagne, Stump Farm, Green Giant, 'Rayed R' (Rated R), Alderon and Vinters's Ridge in purple boxes without a level; they keep the double black sign from OpenStreetMap.",
   "The unnamed blue run beside the Triple Nickel chair lies where we have Race Training Course (blue).",
   "Look at these in the rebuild, because the resort's map does not show them: Vinter Bowl, Vinters 1, Tamarack Trees, Rated PG-13, No Name Ridge, Land Mine. None of them is hidden.",
   "Blind second reading 2026-12-22 (a second reader matched our lines to the resort's map without seeing names or ratings): the drawn runs agree; Scorpio, Jackhammer and Daytona could not be told apart for certain from the picture (black, black, blue; the names and the order of their tops fit ours). Baby Sweet and Walla Walla Sweets, and Nickel Bowl and Nickel Ridge, lie too close together to separate by position.",
-  "'Proposed Lift Line' (1254508477, drawn as a double black run) should come off at the rebuild: its name says it is a lift that was only planned, and the resort's trail maps of 2025 (bluewood.com), 2023 and 2017 (skimap.org 29262 and 13683, read 2026-12-22) all leave it out. The three are editions of the same drawing, and the resort publishes no typed run list. It is still shown, because hiding the whole line cuts off the runs that end on it: its last 80 m (graph nodes 60 to 54) are how Vinter Bowl and the unnamed run 1282020022 reach Tamarack Trail, and tests/connections.test.js then fails (run 1282020022 unreachable). At the rebuild, remove the part above 1282020022 and keep the last 80 m as those runs' way out."
+  "'Proposed Lift Line' (1254508477, drawn as a double black run) came off at the rebuild of 2026-12-22: its name says it is a lift that was only planned, and the resort's trail maps of 2025 (bluewood.com), 2023 and 2017 (skimap.org 29262 and 13683, read 2026-12-22) all leave it out. Its last 80 m stay, without a name, as the way out of Vinter Bowl and the unnamed run 1282020022 (config `split_ways`, `drop_ways`)."
  ]
 }

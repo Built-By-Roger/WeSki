@@ -30,5 +30,20 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
+ },
+ "way_tags": {
+  "1254508477": {
+   "name": ""
+  }
+ },
+ "split_ways": {
+  "1254508477": [
+   [-117.8607711, 46.0752171],
+   "",
+   ""
+  ]
+ },
+ "drop_ways": {
+  "1254508477": "OpenStreetMap's 'Proposed Lift Line': a lift that was only planned. The resort's trail maps of 2025, 2023 and 2017 all leave it out. Only the part above way 1282020022 is dropped; its last 80 m stay, without a name, as the way out of 1282020022 and Vinter Bowl (split_ways)."
  }
 }
