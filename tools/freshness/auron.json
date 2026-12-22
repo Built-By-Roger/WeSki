@@ -2,31 +2,31 @@
  "id": "auron",
  "name": "Auron",
  "trail_map": {
-  "season": null,
-  "year": null,
-  "source": "resort map (skimap.org)",
-  "url": null,
+  "season": "2026-27",
+  "year": 2026,
+  "source": "resort map (skimap.org); checked 2026-12-22 against the 2026-27 piste map (skimap.org 49435)",
+  "url": "https://skimap.org/maps/view/49435",
   "skimap_area": "694",
-  "skimap_map": null,
-  "read_on": "2026-12-14"
+  "skimap_map": "49435",
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "resort map (skimap.org)",
-  "fetched": "2026-12-14"
+  "source": "resort map (skimap.org); checked 2026-12-22 against the 2026-27 piste map (skimap.org 49435)",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "IGN RGE ALTI 1 m (other 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
+  "date": "2026-12-22",
   "note": null
  },
  "questions": [],
