@@ -16,9 +16,9 @@
   "绅士（F1）": 1,
   "青龙（L2）": 2,
   "黑龙（L4）": 2,
-  "小帅（S1）": 1,
   "三将军": 2,
-  "统帅道": 0
+  "统帅道": 0,
+  "小帅（S1）": 1
  },
  "blue_black": [],
  "signs_note": "The legend is the North American one: green Primary, blue square Intermediate, black diamond Senior. Our map draws it with the Japanese colours, so its blue squares show as red. The config now says scheme us, which the next rebuild uses.",
@@ -38,7 +38,7 @@
    "to": 1,
    "source": "the resort's 2024-25 trail map (skimap.org 37922): 小帅 Marshal V has a blue square after its name and a blue line",
    "date": "2026-12-22",
-   "method": "sign colour measured on the full-size map (56, 105, 187); one run of that name"
+   "method": "sign colour measured on the full-size map (56, 105, 187); one run of that name; a blind second reading on 2026-12-22 also gave a blue square on a blue line"
   }
  ]
 }
