@@ -125,22 +125,10 @@
  "lifts_explained": {
   "Magic carpet": "an unnamed carpet beside the Tressdorfer Alm learning area (OpenStreetMap gives no name or number); probably the resort's carpet 'Lift 41', whose place the resort's data does not give (checked 2026-12-22)"
  },
- "changes": [
-  {
-   "run": "Zweikofel-Abfahrt",
-   "from": 2,
-   "to": 1,
-   "source": "the resort's interactive map data (winter.intermaps.com/nassfeld/data: '77. Zweikofel-Abfahrt', Pisten, mittel) and the 2025 trail map (skimap.org 37142), which draws 77 red",
-   "date": "2026-12-22",
-   "method": "one OpenStreetMap piece was tagged advanced; the resort lists the whole run as red"
-  },
-  {
-   "run": "Bobo-Skiweg Lärchenboden",
-   "from": 1,
-   "to": 0,
-   "source": "the resort's interactive map data (winter.intermaps.com/nassfeld/data: '29. BOBO-Skiweg Lärchenboden', Pisten, leicht) and the 2025 trail map (skimap.org 37142), which draws 29 blue",
-   "date": "2026-12-22",
-   "method": "one OpenStreetMap piece was tagged intermediate; the resort lists the whole run as blue"
-  }
- ]
+ "changes": [],
+ "way_ratings": {
+  "31118554": 3,
+  "31112858": 2
+ },
+ "way_ratings_note": "Kept at the harder rating the live map shows: Zweikofel-Abfahrt (31118554) black, where the Intermaps data says red, and Bobo-Skiweg Lärchenboden (31112858) red, where it says blue. The easier ratings rest on the Intermaps data, which is not to be used until the owner decides; the 2025 trail map as copied on skimap.org (map 37142) draws 77 red and 29 blue, but the resort's own site has not been read for them (2026-12-22)"
 }

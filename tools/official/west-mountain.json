@@ -24,7 +24,7 @@
   "Gleason's Road": 1,
   "Connection": 1,
   "Melon Patch": 0,
-  "Bannister": 0,
+  "Bannister": 3,
   "Inchworm": 0,
   "Brandt Pass": 0,
   "Race Face": 0,
@@ -70,57 +70,50 @@
    "run": "The Cure",
    "from": 3,
    "to": 2,
-   "source": "westmountain.com/trail-conditions (the resort's trail list with a Difficulty column, read 2026-12-22): Black; the trail map shows one black diamond; OpenStreetMap had expert",
+   "source": "westmountain.com/trail-conditions (the resort's trail list with a Difficulty column) and the 2023-24 winter trail map, both read again 2026-12-22: Black on the list, one black diamond on the map; OpenStreetMap had expert",
    "date": "2026-12-22",
-   "method": "list"
+   "method": "list and trail map agree"
   },
   {
    "run": "Holy Mackerel",
    "from": 1,
    "to": 0,
-   "source": "westmountain.com/trail-conditions (the resort's trail list with a Difficulty column, read 2026-12-22): Green (Holy Mackerel upper, middle and lower all Green); the trail map shows green circles; OpenStreetMap had intermediate",
+   "source": "westmountain.com/trail-conditions (the resort's trail list with a Difficulty column) and the 2023-24 winter trail map, both read again 2026-12-22: Upper, Middle and Lower all Green on the list, green circles on all three on the map; OpenStreetMap had intermediate",
    "date": "2026-12-22",
-   "method": "list"
+   "method": "list and trail map agree"
   },
   {
    "run": "Chute",
    "from": 1,
    "to": 0,
-   "source": "westmountain.com/trail-conditions (the resort's trail list with a Difficulty column, read 2026-12-22): Green (Holy Mackerel upper, middle and lower all Green); the trail map shows green circles; OpenStreetMap had intermediate",
+   "source": "westmountain.com/trail-conditions (the resort's trail list with a Difficulty column) and the 2023-24 winter trail map, both read again 2026-12-22: Green on the list, green circle on the map; OpenStreetMap had intermediate",
    "date": "2026-12-22",
-   "method": "list"
+   "method": "list and trail map agree"
   },
   {
    "run": "Turtle Back",
    "from": 1,
    "to": 0,
-   "source": "westmountain.com/trail-conditions (the resort's trail list with a Difficulty column, read 2026-12-22): Green (Holy Mackerel upper, middle and lower all Green); the trail map shows green circles; OpenStreetMap had intermediate",
+   "source": "westmountain.com/trail-conditions (the resort's trail list with a Difficulty column) and the 2023-24 winter trail map, both read again 2026-12-22: Green on the list, green circle on the map; OpenStreetMap had intermediate",
    "date": "2026-12-22",
-   "method": "list"
+   "method": "list and trail map agree"
   },
   {
    "run": "Race Face",
    "from": 1,
    "to": 0,
-   "source": "westmountain.com/trail-conditions (the resort's trail list with a Difficulty column, read 2026-12-22): Green (Holy Mackerel upper, middle and lower all Green); the trail map shows green circles; OpenStreetMap had intermediate",
+   "source": "westmountain.com/trail-conditions (the resort's trail list with a Difficulty column) and the 2023-24 winter trail map, both read again 2026-12-22: Green on the list ('The Race Face (South)'), green circle on the map; OpenStreetMap had intermediate",
    "date": "2026-12-22",
-   "method": "list"
+   "method": "list and trail map agree"
   },
   {
    "run": "Gnar Wall",
    "from": 2,
    "to": 1,
-   "source": "westmountain.com/trail-conditions (the resort's trail list with a Difficulty column, read 2026-12-22): Gnarwall and Gnarwall North both Blue; the trail map shows blue squares on Gnarwall Race and Gnarwall North; OpenStreetMap had advanced",
+   "source": "westmountain.com/trail-conditions (the resort's trail list with a Difficulty column) and the 2023-24 winter trail map, both read again 2026-12-22: Gnarwall and Gnarwall North both Blue on the list, blue squares on Gnarwall Race and Gnarwall North on the map; OpenStreetMap had advanced",
    "date": "2026-12-22",
-   "method": "list"
-  },
-  {
-   "run": "Bannister",
-   "from": 3,
-   "to": 0,
-   "source": "westmountain.com/trail-conditions (the resort's trail list with a Difficulty column, read 2026-12-22): Bannister Green; the trail map shows it as freestyle terrain with no rating symbol; OpenStreetMap had freeride",
-   "date": "2026-12-22",
-   "method": "list"
+   "method": "list and trail map agree"
   }
- ]
+ ],
+ "runs_note": "Bannister is kept double black, as OpenStreetMap has it (freeride) and the live map shows it: only the resort's trail list says Green, and the trail map draws it as freestyle terrain with no difficulty symbol. One source is not enough to make it easier (checked 2026-12-22)."
 }

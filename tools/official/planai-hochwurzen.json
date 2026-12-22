@@ -79,14 +79,6 @@
  "numbers_note": "numbers whose pieces carry different colours are matched by name only: 1 (WM Herrenstrecke oben red, unten black), 37 (Abfahrt bis Schladming red, Rohrmooser-Plateau blue)",
  "changes": [
   {
-   "run": "Golden Line",
-   "from": 2,
-   "to": 1,
-   "source": "Schladming-Dachstein Intermaps data (winter.intermaps.com/schladming_dachstein), read 2026-12-22: 38 Golden Line, easy",
-   "date": "2026-12-22",
-   "method": "read by hand; OpenStreetMap had a 182 m piece of it red, the rest blue"
-  },
-  {
    "run": "Skiroute 43",
    "from": 3,
    "to": 4,
@@ -129,5 +121,9 @@
   "Hopsi Express": "listed as a funicular in the Planai area; taken to be the map's WM Shuttle (the funicular by the Planai finish area), not confirmed on a trail map",
   "Hochwurzen I": "OpenStreetMap: Hochwurzen 1",
   "Hochwurzen II": "OpenStreetMap: Hochwurzen 2"
- }
+ },
+ "way_ratings": {
+  "91486806": 2
+ },
+ "way_ratings_note": "Kept red, as the live map shows it: Golden Line (91486806, 182 m), where the Intermaps data says blue for the whole run. The easier rating rests on the Intermaps data alone, which is not to be used until the owner decides (2026-12-22)"
 }

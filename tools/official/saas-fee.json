@@ -99,5 +99,11 @@
   "Allalin 5": "the map's Mittelallalin 5",
   "Metro Alpin": "the underground funicular from Felskinn to Mittelallalin, inside the mountain; not drawn as a lift",
   "Spielboden 2. Sektion": "the second section of the Spielboden gondola; the map draws both sections as Spielbodenbahn"
- }
+ },
+ "way_ratings": {
+  "30724106": 2,
+  "31727906": 2,
+  "779855681": 2
+ },
+ "way_ratings_note": "Ritzi (04a, three pieces) stays red, as OpenStreetMap had it and the live map shows it: the resort lists it without a colour and its line cannot be told apart from the blue and red lines beside it on the 2023-24 piste map (checked 2026-12-22). A rebuild had made it blue"
 }

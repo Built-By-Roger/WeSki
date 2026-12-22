@@ -38,7 +38,7 @@
   "Läger": 3,
   "Horneggli Verbingungspiste": 2
  },
- "runs_note": "Only the live list's entries for this map's lifts (Rinderberg, Saanersloch, Horneggli: from 'Piste 1' to 'Horneggli Verbingungspiste') are kept; the Wasserngrat, Wispile, Eggli, La Videmanette, Lauenen and Gsteig entries and 'Stand-Eggli' (listed among them, no Stand on this map) are other areas of the same company. Three names are listed twice: Parwengesattel-Lengebrand blue and red, Hornberg-Lochstafel blue and red, Horneggli-Schönried blue and red; each takes the harder colour by name, and OpenStreetMap's blue 'Parwengesattel - Lengebrand' (34485994, 2946 m) keeps blue through way_ratings: the panorama draws a blue 1 and a red 2 from Parwengesattel to Lengebrand, and that long line is the blue one. 'Saanerslochgrat - Chaltebrunne (Verbindungspiste)' is blue on the live list, but the panorama draws its top beside the Saanerslochgrat chair in red before the blue 22, so the red OpenStreetMap line (34375130) is held red through way_ratings. 'Piste 1' (blue) has no name to match; it may be the panorama's blue 1. Panorama numbers seen on lines OpenStreetMap names only by number agree with OpenStreetMap's colour: 5 red, 28 red (Hüenerspil), 34 blue, 36 red (Hornfluh), 37 red (Horneggli); OpenStreetMap's black '39' by the Horneggli lift lies where the panorama draws a black 35. No numbers key: the live list has no numbers, and the panorama is too small to read every badge.",
+ "runs_note": "Only the live list's entries for this map's lifts (Rinderberg, Saanersloch, Horneggli: from 'Piste 1' to 'Horneggli Verbingungspiste') are kept; the Wasserngrat, Wispile, Eggli, La Videmanette, Lauenen and Gsteig entries and 'Stand-Eggli' (listed among them, no Stand on this map) are other areas of the same company. Three names are listed twice: Parwengesattel-Lengebrand blue and red, Hornberg-Lochstafel blue and red, Horneggli-Schönried blue and red; each takes the harder colour by name, and 'Parwengesattel - Lengebrand' (34485994, 2946 m) is red, also through way_ratings: the panorama draws a blue 1 and a red 2 from Parwengesattel to Lengebrand, and which one this line is rests on position only. 'Saanerslochgrat - Chaltebrunne (Verbindungspiste)' is blue on the live list, but the panorama draws its top beside the Saanerslochgrat chair in red before the blue 22, so the red OpenStreetMap line (34375130) is held red through way_ratings. 'Piste 1' (blue) has no name to match; it may be the panorama's blue 1. Panorama numbers seen on lines OpenStreetMap names only by number agree with OpenStreetMap's colour: 5 red, 28 red (Hüenerspil), 34 blue, 36 red (Hornfluh), 37 red (Horneggli); OpenStreetMap's black '39' by the Horneggli lift lies where the panorama draws a black 35. No numbers key: the live list has no numbers, and the panorama is too small to read every badge.",
  "map_names": {
   "Parwengesattel - Lengebrand": "Parwengesattel-Lengebrand",
   "Parwengesattel - Chalberweid": "Parwengesattel-Chalberweid",
@@ -57,7 +57,8 @@
  },
  "way_ratings": {
   "34375130": 2,
-  "34411741": 2
+  "34411741": 2,
+  "34485994": 2
  },
  "way_ratings_note": "Held red: Saanerslochgrat - Chaltebrunne (Verbindungspiste) (34375130): the list says blue, the panorama shows a red start at Saanerslochgrat. Parwengesattel - Chaltebrunne (Verbindungspiste) (34411741): the live list rates the Verbindungspiste blue and the panorama shows a blue 21 on a longer line beside the red 20; OpenStreetMap's line is tied to 21 only by position, so it stays red until that tie is confirmed (recheck with the full piste-map PDF). Parwengesattel - Lengebrand is listed both blue and red; every piece takes red, as the panorama tie to the blue 1 is by position only.",
  "left_untraced": {
