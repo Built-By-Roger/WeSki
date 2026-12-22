@@ -57,7 +57,9 @@
  },
  "changes": [
   {
-   "run": "La Maltais",
+   "run": "5 - Bosses - La Maltais",
+   "way": "260475226",
+   "resort_run": "La Maltais",
    "from": 3,
    "to": 2,
    "source": "the numbered key and the signs on the resort's own 2026 trail map (valinouet.qc.ca): 5 La Maltais, one black diamond",
@@ -72,7 +74,9 @@
    }
   },
   {
-   "run": "La Dufour",
+   "run": "7A - Bosses - La Dufour",
+   "way": "260475204",
+   "resort_run": "La Dufour",
    "from": 3,
    "to": 2,
    "source": "the numbered key and the signs on the resort's own 2026 trail map (valinouet.qc.ca): 7 La Dufour, one black diamond",
@@ -87,7 +91,26 @@
    }
   },
   {
-   "run": "La Perron",
+   "run": "7 - Bosses - La Dufour",
+   "way": "260475205",
+   "resort_run": "La Dufour",
+   "from": 3,
+   "to": 2,
+   "source": "the numbered key and the signs on the resort's own 2026 trail map (valinouet.qc.ca): 7 La Dufour, one black diamond",
+   "date": "2026-12-22",
+   "method": "printed key, unique name and number; line position checked; OpenStreetMap has it one level harder",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the map image and our lines without names or colours",
+    "date": "2026-12-22",
+    "read": "7 and 7a, one black diamond (sure)"
+   }
+  },
+  {
+   "run": "8 - Bosses - La Perron",
+   "way": "260475229",
+   "resort_run": "La Perron",
    "from": 3,
    "to": 2,
    "source": "the numbered key and the signs on the resort's own 2026 trail map (valinouet.qc.ca): 8 La Perron, one black diamond",
@@ -102,7 +125,9 @@
    }
   },
   {
-   "run": "Le Ruisseau",
+   "run": "La Ruisseau",
+   "way": "260475230",
+   "resort_run": "Le Ruisseau",
    "from": 3,
    "to": 2,
    "source": "the numbered key and the signs on the resort's own 2026 trail map (valinouet.qc.ca): 25 Le Ruisseau, one black diamond",
@@ -117,7 +142,9 @@
    }
   },
   {
-   "run": "La Turcotte",
+   "run": "10 - Jumps - La Turcotte",
+   "way": "260475233",
+   "resort_run": "La Turcotte",
    "from": 2,
    "to": 1,
    "source": "the numbered key and the signs on the resort's own 2026 trail map (valinouet.qc.ca): 10 La Turcotte, blue square",
@@ -140,7 +167,7 @@
  },
  "way_ratings_note": "2026-12-22, kept at the harder level: 1242256742 (named 5A, a 129 m side branch of La Maltais) lies where the map also draws the two extreme glades La Sans-Nom (31) and La Machette (32); 260475210 and 260475212 are short side branches of La Gauthier that carry no sign of their own on the map. 2026-12-22: the three pieces named La Gautier keep double black. The resort's key gives La Gauthier (27) one black diamond, but the blind second reader was not sure our line is that run: it crosses La Simard and ends higher than the map draws it.",
  "notes": [
-  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): La Dufresne (4) was green on the live map and is blue in the resort's key. OpenStreetMap spells it '04 - La Dufresn', so the check by name had missed it; the same goes for ten more runs, now tied to the resort's names in map_names.",
+  "2026-12-22 hand check (map rebuilt 2026-12-22): La Dufresne (4) was green on the live map and is blue in the resort's key. OpenStreetMap spells it '04 - La Dufresn', so the check by name had missed it; the same goes for ten more runs, now tied to the resort's names in map_names.",
   "260475199, named La Blackburn on our map, is the beginner slope La Deschênes (2, green) beside the T-bar by position; it stays blue, the harder. Give it the right name at the rebuild.",
   "Le Boulevard (two pieces) is 17a and 17b of La Desjardins, green. La Crook, 83 m, is an unnamed link on the map, not the Secteur Crook (36).",
   "On the trail map but not on ours: La Deschênes under its own name, La Dany, La Yéti, La Sans-Nom, La Machette, Le Bras Louis, La So-So, La Okami, Secteur Crook.",
