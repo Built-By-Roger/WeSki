@@ -62,5 +62,25 @@
  },
  "two_way_lifts": [
   "Village"
+ ],
+ "way_names": {
+  "774866292": "Sundog"
+ },
+ "way_names_notes": {
+  "774866292": "one of two side by side OpenStreetMap lines named Sunburst: the one next to Sunset is the maps' Sundog (2026-12-22)"
+ },
+ "extra_trails": [
+  {
+   "name": "Liftline",
+   "pts": [
+    [-116.218701, 50.437831],
+    [-116.220826, 50.439012],
+    [-116.222951, 50.440192],
+    [-116.225076, 50.441373],
+    [-116.227201, 50.442553],
+    [-116.229007, 50.443557]
+   ],
+   "why": "approximate: OpenStreetMap lacks this listed run; a black run beside the Champagne Express on the 2024 and 2026-27 maps and on the resort's report; not in OpenStreetMap; approximate, 15 m off the lift line on the side away from Skyline, from World Cup Way's crossing to Cow's Face (2026-12-22)"
+  }
  ]
 }
