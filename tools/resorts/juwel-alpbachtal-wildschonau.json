@@ -3,6 +3,8 @@
  "name": "Ski Juwel Alpbachtal-Wildschönau",
  "region": "Tyrol, Austria",
  "tz": "Europe/Vienna",
+ "shift_m": [-9, 0],
+ "shift_note": "OpenStreetMap lines here sit beside the cut runs on aerial photos (tools/align_trails.py --shift with basemap.at photos, 2026-12-22: share of run points on open ground 0.51 with no shift, 0.62 at 9 m west; strong lines a median 10 m off): the whole map is moved this many metres east and north",
  "auto": true,
  "area_osm": "relation/14300493",
  "include_ways": [
