@@ -3,6 +3,7 @@
  "name": "무주덕유산리조트 (Muju Deogyusan Resort), Muju Deogyusan Resort, 무주덕유산리조트",
  "region": "Jeollabuk-Do, South Korea",
  "tz": "Asia/Seoul",
+ "scheme": "us",
  "auto": true,
  "area_osm": "relation/9075171",
  "include_ways": [

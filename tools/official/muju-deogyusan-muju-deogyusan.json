@@ -1,21 +1,20 @@
 {
- "source": "skimap 41388 (resort's trail map with legend)",
- "fetched": "2026-12-15",
+ "source": "the resort's typed slope list (www.mdysresort.com/ski/slope_lift.asp, read 2026-12-22): every slope with its group (beginner, intermediate, advanced, expert); the resort's Slope Map download (www.mdysresort.com/images/contents/ski/map.jpg, read 2026-12-22), legend green circle, blue square, black diamond, double diamond; and the 2025 map (skimap.org 41388). Where they disagree the harder is kept.",
+ "fetched": "2026-12-22",
  "runs": {
-  "Spieß Lowest": 0,
   "레이더스 상단": 3,
   "레이더스 하단": 2,
   "루키힐": 1,
-  "모차르트": 2,
+  "모차르트": 3,
   "미뉴에트": 2,
   "서역기행 상단": 0,
   "서역기행 하단": 0,
   "실크로드 상단": 1,
   "실크로드 하단": 1,
-  "썬다운": 1,
-  "알레그로": 2,
+  "썬다운": 2,
+  "알레그로": 3,
   "야마가": 2,
-  "왈츠": 2,
+  "왈츠": 3,
   "웨스턴": 1,
   "이스턴 상단": 0,
   "이스턴 하단": 0,
@@ -23,7 +22,68 @@
   "터보": 1,
   "파노라마": 2,
   "폴카": 3,
-  "프리웨이": 2
+  "프리웨이": 2,
+  "카덴자": 3,
+  "스피츠 하단": 0
  },
- "blue_black": []
+ "map_names": {
+  "Spieß Lowest": "스피츠 하단",
+  "카텐챠": "카덴자"
+ },
+ "map_names_note": "Spieß Lowest is 스피츠 하단 (Spitch Lowest on the resort's map) and 카텐챠 is a misspelling of 카덴자 (Cadenza): to rename at the next rebuild.",
+ "way_ratings": {
+  "1324578759": 3
+ },
+ "not_on_list_note": "필그림 (way 1324578759, 160 m at the top of the mountain, green in OpenStreetMap) is on neither resort source. It leads only into Mozart, an expert run, so it is shown as expert, not green. The unnamed way 975335083 is a loop of 실크로드 상단 (blue) and stays blue. The resort's Andante (double diamond) is not in OpenStreetMap.",
+ "signs_note": "The resort signs its slopes the North American way (green circle, blue square, black diamond, double diamond). Our map draws it with the Japanese colours, so its blue squares show as red. The config now says scheme us, which the next rebuild uses.",
+ "lifts": 14,
+ "lifts_source": "the resort's typed lift list (www.mdysresort.com/ski/slope_lift.asp, read 2026-12-22): 14 lifts",
+ "lifts_explained": {
+  "에코": "on the map as '에코' (Echo)",
+  "카누": "Canoe: on the typed list, not drawn on the resort's map nor ours",
+  "멜로디": "Melody: on the typed list, not drawn on the resort's map nor ours",
+  "점프": "Jump: on the typed list, not drawn on the resort's map nor ours"
+ },
+ "changes": [
+  {
+   "run": "모차르트 (Mozart)",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's typed slope list (www.mdysresort.com/ski/slope_lift.asp, read 2026-12-22): expert; the resort's Slope Map download (www.mdysresort.com/images/contents/ski/map.jpg, read 2026-12-22): double diamond",
+   "date": "2026-12-22",
+   "method": "made harder; the 2025 map shows one diamond"
+  },
+  {
+   "run": "알레그로 (Allegro)",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's typed slope list (www.mdysresort.com/ski/slope_lift.asp, read 2026-12-22): expert",
+   "date": "2026-12-22",
+   "method": "made harder; the maps show one diamond"
+  },
+  {
+   "run": "왈츠 (Waltz)",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's typed slope list (www.mdysresort.com/ski/slope_lift.asp, read 2026-12-22): expert",
+   "date": "2026-12-22",
+   "method": "made harder; the maps show one diamond"
+  },
+  {
+   "run": "썬다운 (Sundown)",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's Slope Map download (www.mdysresort.com/images/contents/ski/map.jpg, read 2026-12-22): black diamond",
+   "date": "2026-12-22",
+   "method": "made harder; the typed list and the 2025 map say intermediate, so the resort disagrees with itself"
+  },
+  {
+   "run": "필그림 (way 1324578759)",
+   "from": 0,
+   "to": 3,
+   "source": "on neither resort source; it leads only into Mozart (expert)",
+   "date": "2026-12-22",
+   "method": "made harder"
+  }
+ ]
 }
