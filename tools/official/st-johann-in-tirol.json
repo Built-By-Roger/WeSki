@@ -58,7 +58,8 @@
    "to": 2,
    "source": "the resort's piste panorama bergbahnen-stjohann.at/media/pistenplan.pdf (2022): red badge 3 and a red line from the Jodlalm down to the Jodlalm lift bottom; the live list (same site, 2026-12-22) says 3 'leicht'",
    "date": "2026-12-22",
-   "method": "the two resort sources disagree, so the harder colour is held; matched by OpenStreetMap's number 3"
+   "method": "the two resort sources disagree, so the harder colour is held; matched by OpenStreetMap's number 3",
+   "recheck": "the live list says easy, the 2022 piste map red; recheck when a piste map drawn after the Jodlalm gondola appears"
   },
   {
    "run": "6 Penzing",
@@ -66,7 +67,8 @@
    "to": 2,
    "source": "the resort's piste panorama bergbahnen-stjohann.at/media/pistenplan.pdf (2022): red badge 6 and a red line beside the 4 SB Penzing chair down to its bottom station, where the blue 6a starts; the live list (same site, 2026-12-22) says 6 'leicht'",
    "date": "2026-12-22",
-   "method": "the two resort sources disagree, so the harder colour is held; matched by OpenStreetMap's number 6, whose line runs beside the Penzing chair from 1466 to 918 m"
+   "method": "the two resort sources disagree, so the harder colour is held; matched by OpenStreetMap's number 6, whose line runs beside the Penzing chair from 1466 to 918 m",
+   "recheck": "the live list says easy, the 2022 piste map red; recheck when a piste map drawn after the Jodlalm gondola appears"
   },
   {
    "run": "1b Tannlift",
