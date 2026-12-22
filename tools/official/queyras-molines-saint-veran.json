@@ -1,10 +1,11 @@
 {
- "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15; re-checked 2026-12-22 against the piste map on the Queyras tourist office's own Molines - Saint-Véran page (lequeyras.com, image plan-des-pistes-ski-alpin-molines-st-veran-queyras.jpg uploaded 2026-10, season 18/12/2026 to 21/03/2027), whose labels are printed in each run's colour",
+ "fetched": "2026-12-22",
  "runs": {
   "Barrigart": 2,
   "Bouticari Bleu": 1,
   "Bouticari Rouge": 2,
+  "Forest Bleu": 1,
   "Jonction Basse": 0,
   "L'Ousselat": 2,
   "L'inglin": 1,
@@ -30,5 +31,8 @@
   "Les lampions": 1,
   "Pré Méan": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "notes": [
+  "2026-12-22: every run above has the same colour on the 2026-27 map; 'Forest bleu' (blue, the Saint-Véran beginner area link) added. The resort's interactive map and snow bulletin are on Lumiplan/Lumiplay hosts and were not read. OSM's Bouticari Vert, L'Arbre and Les Rhodos are not on this map; only one resort source was read, so they are not hidden (left for the owner's two-source check)."
+ ]
 }
