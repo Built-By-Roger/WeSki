@@ -1,6 +1,6 @@
 {
- "source": "Shahdag's 2026 winter trail map (skimap.org map 38590, uploaded 2026; the resort's own map, Şahdağ Turizm Mərkəzi): the legend lists every slope by colour with its length. Green Asan (easy), blue Çətin (difficult), red Çox Çətin (very difficult), black Peşəkarlar Üçün (experts only).",
- "fetched": "2026-12-15",
+ "source": "the resort's current ski map (www.shahdag.az/az/xizek-xeritesi, file shahdag-map_20261203023418.webp, read 2026-12-22); and the earlier 2026 map, whose legend lists every slope by colour with its length (skimap.org 38590). Green Asan (easy), blue Çətin (difficult), red Çox Çətin (very difficult), black Peşəkarlar Üçün (experts only). Every colour on our map agrees with one or both; where they differ (№10) the harder is kept.",
+ "fetched": "2026-12-22",
  "scheme": "colour",
  "runs": {
   "Palaz": 0,
@@ -37,10 +37,26 @@
   "13": 2,
   "Merker 1": 3,
   "Merker 2": 3,
-  "10B": 3
+  "10B": 3,
+  "7A": 1,
+  "14": 1,
+  "14A": 1,
+  "14B": 3
  },
  "not_runs": {
   "Yarış": "FIS stadium: only for training and competition (the map's own note)"
  },
- "notes": "Həsir is listed blue in the legend but drawn red on the map: kept red, the harder reading. The legend writes 7, 8, 9 and 10; the map's labels and OpenStreetMap say №7, №8, №9, №10. Yamani 5 is 115 m in the legend and Yamani 5A 2595 m; OpenStreetMap calls the long run Yamani 5; both are blue."
+ "notes": "Həsir is listed blue in the legend but drawn red on the map: kept red, the harder reading. The legend writes 7, 8, 9 and 10; the map's labels and OpenStreetMap say №7, №8, №9, №10. Yamani 5 is 115 m in the legend and Yamani 5A 2595 m; OpenStreetMap calls the long run Yamani 5; both are blue.",
+ "signs_note": "The resort uses European piste colours and our map draws them that way: blue as blue, red as red.",
+ "missing_note": "New on the December 2026 map and not in OpenStreetMap: 7A, 14 and 14A (blue), 14B (black), lifts 25 and 27.",
+ "held_changes": [
+  {
+   "run": "№10 (ways 1481092990, 1481092991, 1480567555)",
+   "from": 1,
+   "to": 0,
+   "source": "the resort's current ski map (www.shahdag.az/az/xizek-xeritesi, file shahdag-map_20261203023418.webp, read 2026-12-22): drawn blue from the top to the base, except a red stretch beside 10A",
+   "date": "2026-12-22",
+   "method": "not applied: the earlier 2026 map, whose legend lists every slope by colour with its length (skimap.org 38590) has the whole of 10 red, so it stays red"
+  }
+ ]
 }
