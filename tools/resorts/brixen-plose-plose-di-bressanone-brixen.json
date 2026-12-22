@@ -39,5 +39,15 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "split_ways": {
+  "678145046": [
+   [
+    11.7367076,
+    46.6810566
+   ],
+   "Pfannspitze",
+   "Familienabfahrt"
+  ]
  }
 }
