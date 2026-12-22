@@ -2,31 +2,31 @@
  "id": "peyragudes",
  "name": "Peyragudes",
  "trail_map": {
-  "season": null,
-  "year": null,
-  "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
-  "url": null,
+  "season": "2025-26",
+  "year": 2025,
+  "source": "resort's own piste map 2025-26 (skimap.org map 39099, files.skimap.org/xv5whizq804a6xvckots33b47nt8.pdf, made 2025-10-01), read by hand 2026-12-15 and again in full 2026-12-22; names missing from it taken from the 2021-22 map (skimap.org map 22758)",
+  "url": "https://files.skimap.org/xv5whizq804a6xvckots33b47nt8.pdf",
   "skimap_area": "874",
-  "skimap_map": null,
-  "read_on": "2026-12-15"
+  "skimap_map": "39099",
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
-  "fetched": "2026-12-15"
+  "source": "resort's own piste map 2025-26 (skimap.org map 39099, files.skimap.org/xv5whizq804a6xvckots33b47nt8.pdf, made 2025-10-01), read by hand 2026-12-15 and again in full 2026-12-22; names missing from it taken from the 2021-22 map (skimap.org map 22758)",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "IGN RGE ALTI 1 m (other 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
+  "date": "2026-12-22",
   "note": null
  },
  "questions": [],
