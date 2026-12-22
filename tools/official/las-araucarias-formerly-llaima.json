@@ -1,0 +1,20 @@
+{
+ "source": "resort's own piste map 2026 (skimap.org 46384), read by hand, 2026-12-22",
+ "fetched": "2026-12-22",
+ "runs": {
+  "Gran Bajada": 1,
+  "Bajada del Medio": 1,
+  "Corniza": 1,
+  "Araucaria": 1,
+  "Zanjón Norte": 2,
+  "Congullío": 2,
+  "Sierra Nevada": 2,
+  "Valparaiso": 2,
+  "Monton De Trigo": 3
+ },
+ "runs_note": "Levels, not colours: the map's own key reads green Principiante, blue Intermedio, red Avanzado, black Experto. Blue is intermediate here, so green is stored as 0, blue 1, red 2 (shown as a black diamond) and black 3 (double black). Gran Bajada is drawn green and is kept at blue square, as OpenStreetMap has it, until a second reading agrees. The lower parts of Zanjón Norte and Araucaria are drawn green; the harder part counts for the whole run. Not on the map, so left as they are: Pino Mocho, EL A.S.O, Rucio, Vulcún, Ñirre, Alemán.",
+ "blue_black": [],
+ "map_names": {
+  "Zanójn": "Zanjón Norte"
+ }
+}
