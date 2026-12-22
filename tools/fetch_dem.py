@@ -24,10 +24,14 @@ usage: fetch_dem.py <swiss|ign|gsi> <out.tif> <west> <south> <east> <north>   (d
 import io
 import json
 import math
+import os
 import sys
 import time
 import urllib.parse
 import urllib.request
+
+if os.environ.get("WESKI_OFFLINE"):   # tools/pipeline.py --offline: this step downloads, so it must not run
+    raise SystemExit("fetch_dem.py: refused with --offline (WESKI_OFFLINE is set): it downloads terrain")
 
 import numpy as np
 import rasterio
@@ -36,10 +40,6 @@ from rasterio.merge import merge
 from rasterio.transform import from_origin
 from rasterio.warp import Resampling, calculate_default_transform, reproject
 from pyproj import Transformer
-
-import os
-if os.environ.get("WESKI_OFFLINE"):   # tools/pipeline.py --offline: this step downloads, so it must not run
-    raise SystemExit("fetch_dem.py: refused with --offline (WESKI_OFFLINE is set): it downloads terrain")
 
 NODATA = -999999.0
 
