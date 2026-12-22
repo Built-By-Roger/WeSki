@@ -38,6 +38,12 @@ never draws a run in an easier colour than its level (`LEVEL_COLOUR` in `tools/o
 levels on a colour map leaves the colour to OpenStreetMap, which had drawn an intermediate run green. The resort test
 checks every built map for it.
 
+**Correcting a live map without a rebuild:** `python3 tools/correct_live.py <id>` (after `node tools/maps_r2.mjs pull
+<id>`) raises a built map's levels and colours to `tools/official/<id>.json` and switches it from symbols to colours
+when the config says so. It needs no OpenStreetMap data, prints every change, and writes only with `--write`. It never
+makes a run easier: those runs are listed as left alone and wait for a normal rebuild. Show the result on the preview
+(`node tools/preview/maps.mjs <id>`) before it goes live.
+
 When one map run covers an upper and a lower part with different official ratings, the checker leaves it alone unless
 the official json names the whole run. Give the whole run the harder rating (see the note in `cannon-mountain.json`).
 Misspelled run names from OpenStreetMap are corrected with a `rename` entry in the resort config (see `saddleback.json`).
