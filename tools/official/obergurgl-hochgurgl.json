@@ -33,5 +33,27 @@
   "42": 2,
   "43": 1,
   "44": 2
- }
+ },
+ "way_ratings": {
+  "871957816": 4,
+  "1552088360": 4
+ },
+ "changes": [
+  {
+   "run": "Verwall",
+   "from": 3,
+   "to": 4,
+   "way": "871957816, 1552088360",
+   "source": "https://skimap.org/SkiMaps/view/36026 (Obergurgl-Hochgurgl trail map, season 2025/2026, files.skimap.org/lcjspnt6f02bih46u4is6bme402y.pdf): piste 14 below Ferwalltal is a red-edged diamond on a dashed line, a ski route; the Intermaps list rates the name Verwall black from piste 13",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 4,
+    "by": "independent general-purpose agent given only the map tiles",
+    "date": "2026-12-22"
+   }
+  }
+ ],
+ "runs_note": "Checked 2026-12-22 against the 2025/26 trail map (skimap 36026): every piste number agrees in colour (35 is printed blue above Kirchenkarhütte and black below; black kept). Piste 7 (red) has no line in OpenStreetMap. Weltcuphang is a magenta race slope beside red 42 on the map; OpenStreetMap's black is kept."
 }
