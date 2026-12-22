@@ -6,6 +6,8 @@
  "auto": true,
  "area_osm": "relation/19325185",
  "include_ways": [
+  62201347,
+  62201351,
   218801804,
   218802155,
   218802156,
@@ -66,7 +68,16 @@
   "1444592941": "freeride sector outline (area) lying on the 'Hors Piste' route line of the same name: the route is kept, the outline is left out so the run is not drawn twice",
   "1478591465": "freeride sector outline (area) lying on the 'Hors Piste' route line of the same name: the route is kept, the outline is left out so the run is not drawn twice",
   "1481624558": "freeride sector outline (area) lying on the 'Hors Piste' route line of the same name: the route is kept, the outline is left out so the run is not drawn twice",
-  "1412603651": "freeride sector outline (area) lying on the 'Hors Piste' route line of the same name: the route is kept, the outline is left out so the run is not drawn twice"
+  "1412603651": "freeride sector outline (area) lying on the 'Hors Piste' route line of the same name: the route is kept, the outline is left out so the run is not drawn twice",
+  "551043362": "an unnamed off-piste (freeride) piece in OpenStreetMap; the resort's 2026-27 Pra-Loup plan and its 2026 Espace Lumière map draw no line there (checked 2026-12-22)",
+  "1443028906": "an unnamed off-piste (freeride) piece in OpenStreetMap; the resort's 2026-27 Pra-Loup plan and its 2026 Espace Lumière map draw no line there (checked 2026-12-22)",
+  "1444581387": "an unnamed off-piste (freeride) piece in OpenStreetMap; the resort's 2026-27 Pra-Loup plan and its 2026 Espace Lumière map draw no line there (checked 2026-12-22)",
+  "1444581388": "an unnamed off-piste (freeride) piece in OpenStreetMap; the resort's 2026-27 Pra-Loup plan and its 2026 Espace Lumière map draw no line there (checked 2026-12-22)",
+  "1422921168": "an unnamed off-piste (freeride) piece in OpenStreetMap; the resort's 2026-27 Pra-Loup plan and its 2026 Espace Lumière map draw no line there (checked 2026-12-22)",
+  "1422921169": "an unnamed off-piste (freeride) piece in OpenStreetMap; the resort's 2026-27 Pra-Loup plan and its 2026 Espace Lumière map draw no line there (checked 2026-12-22)",
+  "1417613059": "an unnamed off-piste (freeride) piece in OpenStreetMap; the resort's 2026-27 Pra-Loup plan and its 2026 Espace Lumière map draw no line there (checked 2026-12-22)",
+  "1417613060": "an unnamed off-piste (freeride) piece in OpenStreetMap; the resort's 2026-27 Pra-Loup plan and its 2026 Espace Lumière map draw no line there (checked 2026-12-22)",
+  "1411011286": "OpenStreetMap's 131 m freeride line named 'Bergers' beside the blue Bergers piste; not on the resort's 2026-27 Pra-Loup plan or its 2026 Espace Lumière map (checked 2026-12-22). Left out by way, because hiding by name would also hide the blue Bergers."
  },
  "links": [
   [
@@ -76,5 +87,14 @@
  ],
  "links_notes": {
   "trail:Chemin des Agneliers (bottom) -> TSF3 Agneliers (base)": "the Chemin des Agneliers ends at the Refuge des Agneliers, about 350 m short of the base of the TSF3 Agneliers chair, which stands 37 m lower; without the join the chair could not be reached and the run led nowhere"
- }
+ },
+ "two_way_lifts": [
+  "TCD6 Molanès"
+ ],
+ "two_way_lifts_note": "TCD6 Molanès links Pra-Loup Molanès 1500 to the slopes at Le Petit Chaperon Rouge (1820 m); no piste comes down to 1500 on the resort's 2026-27 plan, so skiers ride it down as well as up (the plan's Molanès gondola with its 'Gare intermédiaire'; checked 2026-12-22).",
+ "building_places": "tagged",
+ "building_places_note": "Pra-Loup's named apartment residences and chalets (Chaumont 1, Cheverny 3, Les Myrtilles and others) are not places on a ski map: only buildings tagged as a place (restaurant, shop, hotel, service) are kept.",
+ "info_places": "offices",
+ "info_places_note": "walking guideposts and boards are left out; the tourist office stays.",
+ "include_ways_note": "62201351 (TSF3 Pouret) and 62201347 (TSF4 Ubaguets) are La Foux d'Allos chairs on both resort maps: Seregnier starts at the top of the Pouret chair (hand check 2026-12-22)."
 }

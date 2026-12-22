@@ -1,6 +1,6 @@
 {
- "source": "Ishiuchi Maruyama official lift and course table (ishiuchi.or.jp/winter/ski/lift-course/, level colour per course; connecting courses unrated); Japanese scheme: green, red, black",
- "fetched": "2026-12-15",
+ "source": "https://ishiuchi.or.jp/winter/ski/lift-course/ (course and lift tables, 2026-27, read 2026-12-22), level colour per course; checked against the Ishiuchi Maruyama course map 2025-26 (PDF linked from the same page, 25-26_ysl＆ishiuchi_マップ.pdf), which gives every numbered course the same symbol. Japanese scheme: green circle, red square, black diamond; brown circles are connecting courses without a level.",
+ "fetched": "2026-12-22",
  "runs": {
   "Angel Course": 2,
   "Chuo Shakakko Course": 0,
@@ -25,5 +25,70 @@
   "山頂ゲレンデ": 3,
   "源五郎コース": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "runs_note": "Every rated course is on both. The one difference between the two is 24 林間コース (Rinkan): a connecting course in the table, green in the page's course descriptions and on the map. Connecting courses (7, 19, 20, 23) are left out of the list.",
+ "map_names": {
+  "エリートゲレンデ": "カモシカゲレンデ"
+ },
+ "map_names_note": "エリートゲレンデ (way 504529024, 220 m, green) is the slope at the Hatsukaishi No.1 lift, which the resort calls 27 カモシカゲレンデ (180 m, green). Unnamed on our map, matched by position, all with the resort's colour: 504529030 尾根コース (4, red), 504529033 大丸山ゲレンデ (5, red), 504529040 パラダイスコース (3, green). 504529064 (red) lies where 14 スポーツマンコース and 18 源五郎コース are, both red. 504529032 (black) is the ungroomed slope at the Kanko No.3 lift, dotted on the map; it stays black.",
+ "piste_numbers": {
+  "メルヘンコース": "1",
+  "山頂ゲレンデ": "2",
+  "パラダイスコース": "3",
+  "尾根コース": "4",
+  "大丸山ゲレンデ": "5",
+  "Kita Maruyama Family Course": "6",
+  "Green Course": "8",
+  "Angel Course": "9",
+  "Ginza Course": "10",
+  "Sunrise Line": "11",
+  "Sailer Course": "12",
+  "Hoppichler Course": "13",
+  "スポーツマンコース": "14",
+  "Devil Down Course": "15",
+  "Dynamic A Course": "16",
+  "Dynamic B Course": "17",
+  "源五郎コース": "18",
+  "Chuo Shakakko Course": "21",
+  "Giant Course": "22",
+  "Cruiser Course": "25",
+  "Hatsukaishi Family Course": "26",
+  "カモシカゲレンデ": "27"
+ },
+ "hide": {
+  "Kokutai Course": {
+   "reason": "a black line from the foot of the Sancho lift down to the top of the Hatsukaishi Super lift; the resort lists no such course and draws no course there, only a white gap between two areas marked permanently closed",
+   "sources": [
+    "https://ishiuchi.or.jp/winter/ski/lift-course/ (course and lift tables, 2026-27, read 2026-12-22)",
+    "Ishiuchi Maruyama course map 2025-26 (PDF linked from the same page, 25-26_ysl＆ishiuchi_マップ.pdf)"
+   ],
+   "kind": "not_on_list"
+  }
+ },
+ "hide_note": "At the rebuild draw 23 ハツカ石バイパス first: without it or the Kokutai line our map has no way from the main side to the Hatsukaishi side.",
+ "missing_note": "On the resort's map, not on ours: 24 林間コース (Rinkan, green, 850 m) from the foot of the Chuo high speed lift to the Hatsukaishi base; the connecting courses 7, 20 and 23. 19 ダイナミックバイパス is the last part of the line our map calls Sunrise Line.",
+ "lifts": [
+  "Sunrise Express",
+  "Chuo Family Lift",
+  "Tirol Triple Lift",
+  "Chuo High Speed Triple Lift",
+  "Sancho High Speed Lift",
+  "Kanko No.1 Express",
+  "Kanko No.2 Express",
+  "Kanko No.3 Express",
+  "Kita Maruyama Family Pair Lift",
+  "Green Lift",
+  "Hatsukaishi No.1 Triple Lift",
+  "Hatsukaishi Family Pair Lift",
+  "Hatsukaishi Family Triple Lift",
+  "Hatsukaishi Super Lift"
+ ],
+ "lifts_source": "lift tables on the course page and on the course map",
+ "lifts_explained": {
+  "Kanko No.3 Express": "on the map as 観光第3エクスプレス",
+  "Chuo High Speed Triple Lift": "on the map as 中央第3高速リフト",
+  "Hatsukaishi No.1 Triple Lift": "on the map as ハツカ石入口リフト",
+  "Chuo Family Lift": "A-2, a two-seat chair beside the lower part of the Sunrise Express; missing from our map, to add at the rebuild"
+ },
+ "lifts_note": "Our map has an unnamed chair (way 592152120, 'Lift', 277 m, joined to no run) west of the Hatsukaishi Super lift. It is on neither resort list and lies by the ski jump: take it off at the rebuild."
 }

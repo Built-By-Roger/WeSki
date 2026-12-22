@@ -51,5 +51,31 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "727138463": "Treska",
+  "148899643": "Sunčana dolina",
+  "44225634": "Krčmar BMW",
+  "44225628": "Karaman greben",
+  "44225629": "Pančićev vrh",
+  "44225630": "Malo jezero",
+  "44225633": "Duboka 1",
+  "44225635": "Duboka 2",
+  "44225636": "Mali karaman A",
+  "44225637": "Mali karaman",
+  "44225638": "Kneževske bare",
+  "44225646": "Mašinac",
+  "47867550": "Marine vode A",
+  "727150342": "Marine vode",
+  "50891342": "Vučak 2",
+  "100376415": "Krst",
+  "471488615": "Gvozdac",
+  "828223514": "Brzeće-Mali karaman",
+  "44225642": "Karaman",
+  "44225643": "Gobelja relej",
+  "44225644": "Gobelja",
+  "44225645": "Jaram",
+  "727150345": "Pokretna traka Jaram"
+ },
+ "way_names_notes": "2026-12-22: lifts named as on the resort's live lift list (skijalistasrbije.rs), which writes Latin; OpenStreetMap has them in Cyrillic. The gondola OpenStreetMap calls Бела река is the list's Brzeće-Mali karaman; the T-bar of the two Марине воде lines (way 47867550) is Marine vode A"
 }

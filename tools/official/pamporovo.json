@@ -1,19 +1,55 @@
 {
- "source": "Pamporovo - Mechi Chal winter piste map (skimap.org 29648, 2016 edition by Appla Design): numbered badges and its name legend",
- "fetched": "2026-12-15",
+ "source": "the resort's own slope list (pamporovo.me/en/winter/show/slopes: Absolute Beginners green, Beginners and advanced blue, Advanced red, Professional black) and its winter 2026 interactive map (map.pamporovo.me), 2026-12-22; before that the 2016 piste map (skimap 29648)",
+ "fetched": "2026-12-22",
  "runs": {
   "Arch. Peter Petrov (European)": 3,
   "Bypass Malina": 3,
   "Bypass Malkata Stena": 0,
   "Delyovo Dere (Ladies Slalom)": 2,
   "Kartola": 2,
-  "Malina": 2,
+  "Malina": 3,
   "Orlovetz": 1,
   "Ski Road Pamporovo (Tourist Slope)": 0,
   "Snezhanka": 3,
   "Stenata": 3,
   "Stoykite": 1,
-  "Yazovira (Small Wall)": 2
+  "Yazovira (Small Wall)": 2,
+  "Snezhanka 4a": 2,
+  "Perelik (South)": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "98519388": 1,
+  "303748576": 3,
+  "98519404": 2
+ },
+ "kept_harder": {
+  "Delyovo Dere (Ladies Slalom)": "Slope 10 is blue on the 2026 map; its upper piece also carries the start of the black slope 2 and stays red. The lower branch 10a (way 303748576) is red with a black section: the whole piece is black.",
+  "Bypass Malina": "5a is drawn red with a black section on the 2026 map, but the slope list says Professional (black): kept black.",
+  "Malina": "Slope 5 is red (list and map) with a black section in its upper half on the 2026 map. Our line is one piece, so all of it is black.",
+  "Stoykite": "Slope 12 is blue (list and map) with two red sections on the 2026 map, near the top and near the end. Both are on way 98519404, one piece, so all of it is red; 12a (ways 694499491 and 788295325) is drawn blue throughout."
+ },
+ "changes": [
+  {
+   "way": 694499488,
+   "run": "Snezhanka 4a",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's slope list and winter 2026 interactive map",
+   "date": "2026-12-22",
+   "method": "list by name (Snezhanka 4A: Advanced) and map; position read twice, the second time blind: the branch from the fork below 5a to slope 6 near Malina. Slope 4 itself stays black"
+  },
+  {
+   "way": 98519388,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's winter 2026 interactive map",
+   "date": "2026-12-22",
+   "method": "the link from slope 6 to the top of the Malina-Studenets lift is slope 6b, blue; it was a green guess; made harder"
+  }
+ ],
+ "signs_note": "Bulgarian piste colours: green, blue, red, black.",
+ "open_note": "At the next rebuild from OpenStreetMap cut 694499490 (5 Malina), 303748576 (10a) and 98519404 (12 Stoykite) where the 2026 map changes colour ('!' beside the number), rate the steep sections black, black and red, and give the rest back its own rating: 5 and 10a red, 12 blue. Beside 98519364 the map draws two lines, blue 10 and the start of black 2; ours has one there, red. Give black 2 its own start if OpenStreetMap has it.",
+ "missing_note": "Not drawn: 6a, 8 Perelik (south), 13 (all blue). Mechi Chal is a separate area.",
+ "way_ratings_note": "98519388 is slope 6b, blue. 303748576 (10a) and 98519404 (12) take the rating of their hardest section, see open_note."
 }

@@ -1,0 +1,45 @@
+{
+ "runs": {
+  "Мусса-Ачитара": 2,
+  "Домбайская поляна": 1,
+  "Сулахат": 1,
+  "Старый Домбай": 2,
+  "Домбай 2": 2,
+  "Аманауз": 3,
+  "Солнечная": 2,
+  "Лесная": 1,
+  "Учебный склон": 0
+ },
+ "source": "the ski area's own piste map with a numbered run list (skimap.org map 38992, 2024), read 2026-12-22. The resort's site did not answer",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "runs_note": "Numbers on the map: 1 Мусса-Ачитара, 2 Домбайская поляна, 3 Сулахат, 4 Старый Домбай, 5 Домбай 2, 6 Аманауз, 7 Солнечная, 8 Лесная, 9 Учебный склон.",
+ "not_on_list_note": "Выезд на лесную, the two Лягушатник nursery slopes and the unnamed links are not on the list and keep their ratings. The unnamed blue link from Старый Домбай to Солнечная (66156693, 469940502, 469940505) runs between two red runs.",
+ "signs_note": "Red runs are drawn red; no red run is a blue square.",
+ "changes": [
+  {
+   "run": "Старый Домбай",
+   "from": 1,
+   "to": 2,
+   "source": "the ski area's piste map 2024 (skimap.org 38992), numbered list",
+   "date": "2026-12-22",
+   "method": "list by name; made harder"
+  },
+  {
+   "run": "Солнечная",
+   "from": 1,
+   "to": 2,
+   "source": "the ski area's piste map 2024 (skimap.org 38992), numbered list",
+   "date": "2026-12-22",
+   "method": "list by name; made harder"
+  },
+  {
+   "run": "Аманауз",
+   "from": 2,
+   "to": 3,
+   "source": "the ski area's piste map 2024 (skimap.org 38992), numbered list",
+   "date": "2026-12-22",
+   "method": "list by name; made harder"
+  }
+ ]
+}

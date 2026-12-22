@@ -1,21 +1,25 @@
 {
  "id": "montgenevre",
  "reachable": [
-  129,
-  132
+  125,
+  128
  ],
  "auto_joins": 6,
  "rule_joins": [],
  "stuck_lift_ends": [],
  "climbing_runs": 0,
  "raised": 0,
- "official": null,
+ "official": [
+  44,
+  73,
+  0
+ ],
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
  },
  "notes": [],
- "seconds": 100,
+ "seconds": 51,
  "failed": null,
- "built": "2026-12-13"
+ "built": "2026-12-22"
 }

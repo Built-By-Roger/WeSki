@@ -59,5 +59,32 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "rename": {
+  "Guiliana": "Giuliana",
+  "Sarodine II": "Serodine II",
+  "Scoiatollo": "Scoiattolo",
+  "(16) Campo Scuola Cida": "Campo Scuola Cida",
+  "(17) Pegrà": "Pegrà",
+  "(23) Tre Larici": "Tre Larici",
+  "(31) Alpe Alta": "Alpe Alta",
+  "(36) Contrabbandieri": "Contrabbandieri",
+  "(40) Presena Paradiso": "Variante Presena Paradiso"
+ },
+ "way_names": {
+  "59204384": "Presena Paradiso",
+  "473904706": "Vittoria I",
+  "206985806": "Valena I",
+  "767865147": "Cadì Carosello I",
+  "52057896": "Tonale occidentale",
+  "52057897": "Contrabbandieri",
+  "52072654": "Corno d'Aola-Angelo",
+  "52302203": "Ponte di Legno - Stazione intermedia (Colonia Vigili)",
+  "52057885": "Stazione intermedia (Colonia Vigili) - Tonale",
+  "32873521": "Presena",
+  "52302204": "Presena",
+  "320483518": ""
+ },
+ "way_names_notes": "Runs: 59204384 is ref 39 Presena Paradiso though OpenStreetMap names it Variante; 473904706, 206985806 and 767865147 are the second lines (29A, 33A, 32A) of runs OpenStreetMap maps twice under one name. Lifts: OpenStreetMap's names are replaced by the resort's (Malga Valbiolo chair 2225-2427 m is Tonale occidentale; Passo Contrabbandieri is Contrabbandieri; the two Ghiacciaio Presena sections are the Presena gondola). 320483518 carries only the name '(' in OpenStreetMap: a red link from the Serodine top to the Bleis base, shown unnamed",
+ "rename_note": "misspellings and map numbers in OpenStreetMap's names, spelled as on the resort's list (2026-12-22)"
 }

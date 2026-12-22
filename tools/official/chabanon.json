@@ -1,6 +1,6 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "Chabanon's own piste map (skimap.org map 41659, 2025), compared line by line with the resort's earlier edition (skimap.org 21711, made 2019-12-29). The two have different drawings; where they disagree on a colour the newer map is used, which is the harder one every time.",
+ "fetched": "2026-12-22",
  "runs": {
   "Chabane vieille rouge": 3,
   "Chemin des Amoureux": 0,
@@ -21,7 +21,51 @@
   "Les Trois Loups": 3,
   "Pra Long": 0,
   "Pra Vert": 1,
-  "Tête Grosse": 2
+  "Tête Grosse": 2,
+  "L'Ubarguet Noire": 3,
+  "L'Ubarguet Rouge": 3,
+  "Retour Télésiège": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "runs_note": "Read by hand 2026-12-22 from enlarged crops of both maps. Every name of the first list was confirmed on both, with the same colour, except Chabane Vieille (red on the 2019 map, black on the 2025 map) and L'Ubarguet Rouge (red on the 2019 map; on the 2025 map the two lines there are both black and carry one name, Espace Ubarguet). The resort's own web address on the map (www.chabanon-selonnet.com, .fr) did not answer and no typed piste list was found.",
+ "map_names_note": "Names on our map and on the 2025 map: Chabane vieille rouge = Chabane Vieille; L'Ubarguet Noire and L'Ubarguet Rouge = Espace Ubarguet; Retour Télésiège = Les Monges; Chemin des Amoureux = Les Amoureux; La Crête des Mélèzes = Crête des Mélèzes. Unnamed on our map: way 276649857 is Le Berguet (green), 276649870 Retour Tête Grosse (blue), 276649859 Les Bailles (green), 276649864 and 276649866 Tomples and Les Sarrières (both red).",
+ "way_ratings": {
+  "276649874": 3
+ },
+ "way_ratings_note": "276649874 is an unnamed 312 m branch off the lower part of Chabane Vieille to the foot of Pra Long (the 2019 map draws it as part of that run). It can only be reached from Chabane Vieille, which is black on the 2025 map.",
+ "changes": [
+  {
+   "run": "L'Ubarguet Rouge",
+   "from": 1,
+   "to": 2,
+   "source": "2025 resort map: both lines under the Ubarguet drag (Espace Ubarguet) are black; red on the 2019 map",
+   "date": "2026-12-22",
+   "method": "map read by eye; harder"
+  },
+  {
+   "run": "276649874 (unnamed end of Chabane Vieille)",
+   "from": 1,
+   "to": 2,
+   "source": "2025 resort map: Chabane Vieille black",
+   "date": "2026-12-22",
+   "method": "map read by eye; harder"
+  }
+ ],
+ "missing_note": "On the resort's maps, not on ours, to draw at the rebuild: La Source (espace liberté) beside the Valanchasses drag, black on the 2025 map and red on the 2019 map (rate it black); La Combe (espace liberté), red, from Le Serre down to Les Monges.",
+ "not_applied_note": "Mur d'ici is blue on both maps; our unnamed way 276649877 looks like it but is red in OpenStreetMap. The run has no name on our map, so it stays red.",
+ "lifts": [
+  "Monges",
+  "Tête Grosse",
+  "Valanchasses",
+  "Combes",
+  "Les Gagniayes",
+  "Fontfroide",
+  "Ubarguet",
+  "Cabane",
+  "Pra Milan",
+  "Clots",
+  "Bassin",
+  "Les Marmottons"
+ ],
+ "lifts_source": "both resort maps; Monges is the only chair, the others are drags or carpets"
 }

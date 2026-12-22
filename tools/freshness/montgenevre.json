@@ -2,32 +2,32 @@
  "id": "montgenevre",
  "name": "Montgenèvre",
  "trail_map": {
-  "season": null,
+  "season": "2025-26",
   "year": null,
-  "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
-  "url": null,
+  "source": "the resort's 2025-26 piste map (still the one montgenevre.com/hiver/ski/plan-des-pistes links for 2026-27; no 2026-27 edition) and its live piste and lift list (Digisnow bulletin on montgenevre.com, 22/12/26)",
+  "url": "https://montgenevre.com/wp-content/uploads/2025/12/plan_mtg_compressed-2.pdf",
   "skimap_area": "2096",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
-  "fetched": "2026-12-15"
+  "source": "the resort's own live piste and lift list (montgenevre.com/hiver/en-direct/infos-neige/, Digisnow bulletin, MONTGENEVRE section: 49 pistes with colour V/B/R/N and 22 lifts, plus its CLAVIERE section; updated 22/12/26 07h39, read 2026-12-22); checked run by run against the resort's piste map linked f",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "IGN RGE ALTI 1 m (other 100%)"
  },
  "aerial": {
-  "date": null,
-  "source": "ign"
+  "date": "2026-12-22",
+  "source": "IGN orthophotos (align_trails.py ign): 93 runs scored, no shift (0.195 to 0.202 at 6 m, not set), no line moved; the large offsets (an unnamed piece by Pré Charé, Combe du Loup) follow dark bands beside open snow fields, not clear enough to move"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "docs/MOUNTAIN_CHECKLIST.md row; ratings file re-read against the live list and 2025-26 map (0 different, Col added), resort lift list added (22), Chaberton overlap piece dropped"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

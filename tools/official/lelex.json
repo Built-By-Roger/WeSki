@@ -1,6 +1,6 @@
 {
- "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station monts-jura, sector Lélex - Crozet), 2026-12-17",
- "fetched": "2026-12-17",
+ "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station monts-jura, sector Lélex - Crozet), read again 2026-12-22: all 21 downhill pistes unchanged since 2026-12-17",
+ "fetched": "2026-12-22",
  "runs": {
   "Ancienne Bleue": 2,
   "Anemones": 0,
@@ -43,5 +43,10 @@
   "TK Source",
   "TS Loges",
   "TSCD Bergers"
- ]
+ ],
+ "map_names": {
+  "Rodhos": "Rhodos"
+ },
+ "map_names_note": "'Rodhos' is OpenStreetMap's misspelling of Rhodos (red in the bulletin and red on our map); no rating changes.",
+ "missing_note": "In the bulletin but not drawn: Ancienne Bleue and Oeillets (both red). Mijoux and La Faucille (Monts Jura's other sector) are not part of this mountain."
 }

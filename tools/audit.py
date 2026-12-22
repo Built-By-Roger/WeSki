@@ -145,6 +145,7 @@ if boundary and all(n in nodes for n in boundary):
 built_t = {T.get("osm") for T in R["trails"]}
 built_names = {T["name"] for T in R["trails"]} | {a["name"] for a in R.get("areas", [])}
 built_l = {L["name"] for L in R["lifts"]}
+built_lw = {L.get("osm") for L in R["lifts"]}   # a lift renamed by way_names is found by its way id
 net = np.array([(T["pts"][i], T["pts"][i + 1]) for T in R["trails"] for i in range(0, len(T["pts"]), 8)])
 for wid, (nd, t) in ways.items():
     t = {**t, **cfg.get("way_tags", {}).get(str(wid), {})}   # the same tag fixes build_data.py applies
@@ -161,7 +162,7 @@ for wid, (nd, t) in ways.items():
     if t.get("piste:type") == "downhill" and wid not in built_t and name and name not in built_names and near < 150 and t.get("area") != "yes":
         flag("run missing", f"{name} (way {wid}) is in the map data but not on the built map")
     if t.get("aerialway") in ("chair_lift", "gondola", "cable_car", "mixed_lift", "drag_lift", "t-bar", "platter", "magic_carpet", "rope_tow", "j-bar") \
-            and name and name not in built_l and RENAMED.get(name, name) not in built_l and near < 250:
+            and name and wid not in built_lw and name not in built_l and RENAMED.get(name, name) not in built_l and near < 250:
         flag("lift missing", f"{name} (way {wid}, {t['aerialway']}) is in the map data but not on the built map")
 
 # --- duplicates: two runs lying on top of each other

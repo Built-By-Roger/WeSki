@@ -8,7 +8,7 @@
   "url": null,
   "skimap_area": "361",
   "skimap_map": null,
-  "read_on": "2026-11-21"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
@@ -16,18 +16,18 @@
   "fetched": "2026-11-21"
  },
  "osm": {
-  "built": "2026-12-15"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "USGS 3DEP 1 m LiDAR DEM (public domain)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "naip"
  },
  "hand_check": {
-  "date": "2026-12-15",
-  "note": "docs/MOUNTAIN_CHECKLIST.md row"
+  "date": "2026-12-22",
+  "note": "Rebuilt with 12-21 OSM; Class 6 and Final Final drawn (approximate), Class 5 and Half Moon named, Oxbow split off Rips, Beargrass rated from the South Face map; aerial moved Mule Skinner"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

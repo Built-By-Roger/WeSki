@@ -1,28 +1,43 @@
 {
- "source": "skimap.org trail map",
- "fetched": "2026-12-15",
+ "source": "the resort's typed piste list (trillevallen.se, liftar, pister, leder och väder, read 2026-12-22) and its trail map 2024 on the same page",
+ "fetched": "2026-12-22",
  "runs": {
-  "Björnbranten": 3,
+  "Hotellöpan": 0,
+  "Lymmelbacken": 0,
+  "Kaninbacken": 1,
+  "Mullebacken": 1,
+  "Älgbranten": 2,
   "Björnsvängen": 2,
-  "Juniorbacken": 0,
-  "Järvbranten": 3,
+  "Habbebacken": 2,
   "Järvlöpan": 2,
   "Järvsvängen": 2,
-  "Kaninbacken": 1,
-  "Kvällssvängen": 2,
   "Kärringsvängen": 2,
+  "Kvällssvängen": 2,
   "Lillbranten": 2,
-  "Mullebacken": 1,
-  "Mullesvängen": 1,
-  "Ripbranten": 3,
   "Ripsvängen": 2,
+  "Skicross": 2,
   "Skogssvängen": 2,
+  "Trickrännan": 2,
+  "Björnbranten": 3,
+  "Järvbranten": 3,
+  "Ripbranten": 3,
   "Snobbranten": 3,
-  "Teknikbacken": 0,
-  "Trickbacken": 2,
-  "Trickrännan": 3,
-  "Ulven": 2,
-  "Älgbranten": 2
+  "Stolsbranten": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "786584442": 2
+ },
+ "way_ratings_note": "Stolsbranten is black in the list. The map draws it black down to the traverse and red below; ours is cut there, so the lower part is red. Björnbranten and Ripbranten are drawn the same way, but stay black all the way down.",
+ "not_on_list_note": "Lymmelbacken (green, by the Larven and Hjulben lifts) is not on ours. The unnamed ways are links.",
+ "changes": [
+  {
+   "run": "Trickrännan",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's typed piste list (trillevallen.se, liftar, pister, leder och väder, read 2026-12-22) and the 2024 map (run 17): red",
+   "date": "2026-12-22",
+   "method": "typed list and map; read twice, the second time by someone who did not know the first result"
+  }
+ ]
 }

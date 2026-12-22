@@ -1,6 +1,6 @@
 {
- "source": "Jackson Creek Summit trail map 2025",
- "fetched": "2026-12-14",
+ "source": "the resort's own trail map 2025-26 (snowriver.com, PDF of 2025-09-29, the same file as skimap 41902), symbols read by eye 2026-12-22; the resort's trail status picture of 2026-12-19 uses the same map",
+ "fetched": "2026-12-22",
  "runs": {
   "Alpenglow": 1,
   "Borealis": 2,
@@ -16,7 +16,65 @@
   "Sundance": 1,
   "Superior": 1,
   "Torrent": 2,
-  "Voyageur's Highway": 0
+  "Voyageur's Highway": 0,
+  "Kodiak Crossing": 1,
+  "Artesian Alley": 3,
+  "Voyageur's Headwall": 3,
+  "Capsize": 3,
+  "Chute": 3,
+  "Stratus Wall": 3,
+  "Bear": 2,
+  "Buffalo": 2,
+  "Grizzly": 2,
+  "U.S.2": 2,
+  "Supercell": 2,
+  "Deer Track": 0,
+  "Running Bear": 0,
+  "Bear Creek Access": 0,
+  "Sugar Hills": 0
  },
- "blue_black": []
+ "blue_black": [],
+ "map_names": {
+  "East Voyager's Headwall": "Voyageur's Headwall",
+  "Kodiak": "Kodiak Crossing",
+  "Huskey": "U.S.2",
+  "Antler Alley": "Buffalo",
+  "Whitetail": "Bear Creek Access",
+  "Sugarhill Learning Area": "Sugar Hills"
+ },
+ "map_names_note": "OpenStreetMap has older names here. Antler Alley is the upper part of Buffalo, Huskey part of the U.S.2 traverse, Whitetail the Bear Creek Access traverse (positions read twice, the second time blind).",
+ "changes": [
+  {
+   "run": "Kodiak",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's trail maps 2023 (skimap 25446), 2024 (skimap 30462) and 2025-26 (snowriver.com, PDF of 2025-09-29)",
+   "date": "2026-12-22",
+   "method": "Kodiak Crossing, printed once on each map with a blue square: the traverse from above Cloudfront across U.S.2 to the start of Grizzly, where our line runs; symbol and position read twice on the 2025-26 map, the second time blind. The 2022 map, before the names and signs were redrawn, had a black diamond"
+  },
+  {
+   "run": "Artesian Alley",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's trail map 2025-26 (snowriver.com, PDF of 2025-09-29)",
+   "date": "2026-12-22",
+   "method": "symbol by eye, two diamonds; made harder"
+  },
+  {
+   "run": "East Voyager's Headwall",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's trail map 2025-26 (snowriver.com, PDF of 2025-09-29)",
+   "date": "2026-12-22",
+   "method": "Voyageur's Headwall, two diamonds; made harder"
+  }
+ ],
+ "not_on_list_note": "Flow Park (green on our map from OpenStreetMap) has no name or rating on the resort's map, only an unexplained teal line beside Voyageur's Highway: open. The black cut-across from Torrent to Stratus Wall has no line on the resort's map either.",
+ "missing_note": "Not drawn: Supercell and the glades Densow's Dream, Catamaran Cliffs, Bowline Bluff, River Ridge, U.P. A Creek, Gitche Gumee Gulch, Coriolis Effect, Gully Washer, Hailstrike, Flash Flood, Papa's and Goldi's Glade.",
+ "way_ratings": {
+  "997277252": 3
+ },
+ "unconfirmed": {
+  "997277252": "Elkhorn: blue square on the 2025-26 map only. The 2022 map has a black diamond, the 2023 and 2024 maps the cross course Family X here without a rating. A change of two levels needs a second resort source, so the double diamond of the live map stays, shown as a guess."
+ }
 }

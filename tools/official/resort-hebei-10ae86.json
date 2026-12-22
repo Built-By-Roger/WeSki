@@ -1,0 +1,40 @@
+{
+ "runs": {
+  "4J - salsa": 1,
+  "4I - Disco": 3,
+  "10A - Baroque": 2,
+  "10B - Samba": 2,
+  "10C - Mambo": 2,
+  "10D - Modern Dancing": 3,
+  "4G - Lambada": 3,
+  "4F - Jitterbug": 1,
+  "4C - Waltz": 1,
+  "3 - Fox Trot": 0,
+  "4E - 自由式": 1,
+  "4D - Can Can": 1,
+  "7": 1,
+  "9A - Swing": 1,
+  "9B - Cumbia": 1,
+  "9C - Ballet": 1,
+  "9E - Para Para": 0,
+  "9D - Cha Cha": 0,
+  "8 - Shuffle": 0,
+  "8A": 0,
+  "4B - Polka": 1,
+  "4A - Rhumba": 2
+ },
+ "source": "Thaiwoo's own trail map (太舞滑雪场, winter 2018, skimap.org 14563): every run printed with its number, name and symbol; legend green circle easiest, blue square intermediate, black diamond advanced, double diamond professional",
+ "fetched": "2026-12-22",
+ "runs_note": "Levels as on the resort's legend: 0 green, 1 blue, 2 black diamond, 3 double diamond. Each run is matched by the number and name printed on the map. All 22 agree with our map.",
+ "source_note": "The newest map found: the resort's website did not answer on 2026-12-22, and the newer entry on skimap.org (43425, 2021) is an architect's plan of the village.",
+ "signs_note": "The resort signs its runs the North American way. Our map draws it with the Japanese colours, so its blue squares show as red. The config now says scheme us, which the next rebuild uses.",
+ "missing_note": "On the resort's map but not in OpenStreetMap: 9 (green, a short link by the bottom of chair 8) and Running Dancer (奔跑的舞者, double diamond, on its own small slope across the road from the village).",
+ "not_on_list_note": "Two short unnamed pieces stay green as OpenStreetMap has them: 886038976 (120 m, by the 4E run-out) and 1333157630 (beside the magic carpet at the bottom of chair 9).",
+ "lifts": [
+  "Time Warp Express",
+  "Light Speed Express",
+  "Galaxy Express",
+  "Express 8"
+ ],
+ "lifts_source": "the same map: 4 Time Warp (gondola), 8, 9 Galaxy and 10 Light Speed (chairs), and moving carpets"
+}

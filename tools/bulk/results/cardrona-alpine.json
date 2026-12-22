@@ -1,21 +1,27 @@
 {
  "id": "cardrona-alpine",
  "reachable": [
-  75,
-  77
+  76,
+  76
  ],
  "auto_joins": 2,
  "rule_joins": [],
  "stuck_lift_ends": [],
  "climbing_runs": 1,
  "raised": 0,
- "official": null,
+ "official": [
+  56,
+  96,
+  0
+ ],
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
  },
- "notes": [],
- "seconds": 39,
+ "notes": [
+  "--offline: surround terrain, trees, land cover and lift and building details kept from the built map"
+ ],
+ "seconds": 6,
  "failed": null,
- "built": "2026-12-13"
+ "built": "2026-12-22"
 }

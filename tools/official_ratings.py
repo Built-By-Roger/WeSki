@@ -39,7 +39,7 @@ import unicodedata
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ICON = {"GreenCircle": 0, "BlueSquare": 1, "BlueBlackSquare": 1, "BlackDiamond": 2, "DoubleBlackDiamond": 3, "ExtremeTerrain": 3}
+ICON = {"GreenCircle": 0, "BlueSquare": 1, "BlueBlackSquare": 1, "BlueBlueSquare": 1, "BlackDiamond": 2, "DoubleBlackDiamond": 3, "ExtremeTerrain": 3}
 NAMES = ["green", "blue", "black", "double black"]
 COLOURS = ["green", "blue", "red", "black", "ski route"]
 # colour class -> difficulty level used by directions (matches build_data.py DIFF and build_zones.py EU_CLASS)
@@ -79,9 +79,17 @@ LIFT_WORDS = {"express", "chair", "chairlift", "lift", "gondola", "quad", "tripl
 SURFACE_WORDS = ("carpet", "conveyor", "tow", "rope", "handle", "platter", "poma", "t-bar", "tbar", "j-bar", "wonder")
 
 
+def _fold(name):
+    """Lower case without accents ("Crête" -> "crete"); letters of other scripts (Cyrillic, Japanese) are kept."""
+    s = unicodedata.normalize("NFKD", name.lower())
+    return unicodedata.normalize("NFC", "".join(c for c in s if not unicodedata.combining(c)))
+
+
 def lift_key(name):
-    s = re.sub(r"\(.*?\)", " ", name.lower()).replace("-", "").replace("&", " and ").replace("'", "").replace("’", "")
-    toks = [t for t in re.split(r"[^a-z0-9]+", s) if t and t not in LIFT_WORDS and not re.fullmatch(r"\d{1,2}|#\d+", t)]
+    # letters of other scripts are kept: a lift list written in Cyrillic (Rosa Khutor) once gave every lift an empty
+    # key, and a lift with an empty key was never reported missing
+    s = re.sub(r"\(.*?\)", " ", _fold(name)).replace("-", "").replace("&", " and ").replace("'", "").replace("’", "")
+    toks = [t for t in re.split(r"[\W_]+", s) if t and t not in LIFT_WORDS and not re.fullmatch(r"\d{1,2}|#\d+", t)]
     return " ".join(toks)
 
 
@@ -91,11 +99,11 @@ def missing_lifts(listed, on_map):
     one name may contain the other."""
     import difflib
     keys = [lift_key(m) for m in on_map]
-    bare = {re.sub(r"[^a-z0-9]", "", m.lower()) for m in on_map}
+    bare = {re.sub(r"[\W_]", "", _fold(m)) for m in on_map}
     out = []
     for n in listed:
         k = lift_key(n)
-        if not k or re.sub(r"[^a-z0-9]", "", n.lower()) in bare:
+        if not k or re.sub(r"[\W_]", "", _fold(n)) in bare:
             continue
         hit = any(k == m or k.replace(" ", "") == m.replace(" ", "") or (m and (f" {k} " in f" {m} " or f" {m} " in f" {k} ")) or
                   difflib.SequenceMatcher(None, k, m).ratio() >= 0.8 for m in keys)
@@ -316,7 +324,7 @@ def fetch_mtnpowder(resort_id, rid):
         for t in a["Trails"]:
             if t.get("TrailIcon") in ICON:
                 runs[t["Name"].strip()] = ICON[t["TrailIcon"]]
-                if t["TrailIcon"] == "BlueBlackSquare":
+                if t["TrailIcon"] in ("BlueBlackSquare", "BlueBlueSquare"):
                     bb.append(t["Name"].strip())
             else:
                 skipped[t.get("Difficulty")] = skipped.get(t.get("Difficulty"), 0) + 1
@@ -377,7 +385,8 @@ def check(rid):
             have = T.get("c", COLOURS.index("blue")) if colour else T["d"]
             # a stretch carrying a second name ("also") rightly takes the harder of the two ratings
             harder = max([hit[0]] + [find(n)[0] for n in T.get("also") or [] if find(n)])
-            if hit[0] != have and harder != have:
+            by_way = (off.get("way_ratings") or {}).get(str(T.get("osm")))   # one way rated apart (build_zones)
+            if hit[0] != have and harder != have and by_way != have:
                 diff[T["name"]] = (have, hit[0])
         else:
             extra.add(T["name"])

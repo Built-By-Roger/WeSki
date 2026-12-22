@@ -1,8 +1,8 @@
 {
  "id": "panorama-mountain",
  "reachable": [
-  173,
-  173
+  178,
+  178
  ],
  "auto_joins": 2,
  "rule_joins": [],
@@ -10,8 +10,8 @@
  "climbing_runs": 4,
  "raised": 0,
  "official": [
-  137,
-  204,
+  143,
+  215,
   0
  ],
  "terrain_res": 30,
@@ -21,8 +21,8 @@
  },
  "notes": [],
  "failed": null,
- "built": "2026-11-24",
+ "built": "2026-12-22",
  "first_build_seconds": 105,
  "rebuild_seconds": 22,
- "seconds": 28
+ "seconds": 37
 }

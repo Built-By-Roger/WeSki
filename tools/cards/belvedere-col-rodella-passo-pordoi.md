@@ -1,19 +1,22 @@
 # Belvedere - Col Rodella - Passo Pordoi (belvedere-col-rodella-passo-pordoi)
 
-Built 2026-12-13 by tools/pipeline.py. Terrain: copernicus.
+Built 2026-12-22 by tools/pipeline.py. Terrain: reused from the work folder.
 
-**84 runs (32 named, 33.5 km), 21 lifts. 2 things to look at.**
+**82 runs (35 named, 34.0 km), 22 lifts. 2 things to look at.**
 
-- **LOOK**: ratings NOT checked: not ready to go live  
-  make tools/official/<id>.json (a feed if there is one, else the trail map: see docs/ADDING_MOUNTAINS.md)
-- **LOOK**: reachable from the base: 83 of 84 run pieces  
-  not reachable: ['unnamed#2']
-- info: 9 joins made automatically (look at the longest ones on the map)  
-  Martinelli top ski 130 m; collegamento Col Rodella bottom ski 112 m; Pian Frataces bottom ski 47 m; None top ski 39 m; Pian Frataces top ski 69 m; Pian Frataces top ski 47 m; Pian Frataces bottom ski 69 m; Canazei bottom walk 196 m; Martinelli ski 42 m
+- **LOOK**: reachable from the base: 80 of 82 run pieces  
+  not reachable: ['Avisio Fraina', 'Col de Lin']
+- **LOOK**: 1 new lifts to review (no listed run at the top, or no listed terrain at the bottom)  
+  Alba - Col dei Rossi (Dolèda) (366561435, tram, 2104 m): no run on the resort's list reaches its bottom
+- info: 10 joins made automatically (look at the longest ones on the map)  
+  Canazei bottom walk 196 m; Martinelli top ski 130 m; collegamento Col Rodella bottom ski 112 m; Pian Frataces bottom ski 47 m; None top ski 39 m; Pian Frataces top ski 69 m; Pian Frataces top ski 47 m; Pian Frataces bottom ski 69 m; Col de Lin ski 6 m; Martinelli ski 42 m
+- info: 4 lifts flagged for review were already on the previous build (checked then)
 - info: audit: stub: 1
-- info: lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Col Rodella (rides both ways)
-- info: lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Avisio, Magic carpet, Sass Pordoi
+- info: same counts as the previous build
+- pass: ratings checked against the resort's own list  
+  33 on the list, 55 matched, 0 corrected from OpenStreetMap
+- pass: lifts on the resort's list: 22 of 22 on the map
+- pass: height gate: summit and base against the live map (limit 25 m)
 - pass: 0 shown runs rated by guess
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)
 - pass: 0 runs climb more than 12 m
-- **LOOK**: no mountain card made (belvedere-col-rodella-passo-pordoi: not made (page.waitForFunction: Timeout 120000ms exceeded.)): run node tools/mountain_cards.mjs belvedere-col-rodella-passo-pordoi

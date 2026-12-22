@@ -2,21 +2,21 @@
  "id": "castle-mountain",
  "name": "Castle Mountain",
  "trail_map": {
-  "season": null,
+  "season": "2025-26",
   "year": 2026,
-  "source": "Castle Mountain 2026 trail maps, Gravenstafel Peak and Mount Haig (skimap.org maps 38072 and 38071), read by hand",
-  "url": null,
+  "source": "Castle Mountain 25-26 trail maps, Gravenstafel Peak and Mount Haig (skicastle.ca), read by hand; checked against the resort's run list on its snow report",
+  "url": "https://www.skicastle.ca/wintermaps/",
   "skimap_area": "18",
   "skimap_map": null,
-  "read_on": "2026-11-23"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Castle Mountain 2026 trail maps, Gravenstafel Peak and Mount Haig (skimap.org maps 38072 and 38071), read by hand",
-  "fetched": "2026-11-23"
+  "source": "Castle Mountain 2026 trail maps, Gravenstafel Peak and Mount Haig (skimap.org maps 38072 and 38071), read by hand; checked 2026-12-22 against Castle Mountain 25-26 trail maps, Gravenstafel Peak and Mount Haig (skicastle.ca/wintermaps, '25-26-Gravenstafel-Peak-Med-Res-Web' and '25-26-Mount-Haig-Med-R",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-11-23"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 78%, 30 m 22%)"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "docs/MOUNTAIN_CHECKLIST.md row; aerial check not possible (no photo source for Canada)"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

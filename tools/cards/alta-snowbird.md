@@ -1,8 +1,8 @@
 # Alta – Snowbird (alta-snowbird)
 
-Built 2026-12-14 by tools/pipeline.py. Terrain: reused from the work folder.
+Built 2026-12-22 by tools/pipeline.py. Terrain: reused from the work folder.
 
-**375 runs (310 named, 180.4 km), 25 lifts. 2 things to look at.**
+**375 runs (310 named, 180.5 km), 25 lifts. 2 things to look at.**
 
 - **LOOK**: 9 shown runs rated by guess  
   (no name)
@@ -14,9 +14,11 @@ Built 2026-12-14 by tools/pipeline.py. Terrain: reused from the work folder.
   (no name) (1038897159, 118 m): OpenStreetMap: backcountry, no name (not a resort run); (no name) (1335849267, 58 m): unnamed piece, not on the resort's list, leads nowhere on it
 - info: 1 lifts flagged for review were already on the previous build (checked then)
 - info: audit: dead end: 3, flat black: 12, no rating: 13, run climbs: 6, stub: 1
-- info: change from the previous build: km 180.7 -> 180.4
+- info: change from the previous build: km 180.4 -> 180.5
 - pass: ratings checked against the resort's own list  
   278 on the list, 498 matched, 0 corrected from OpenStreetMap
 - pass: lifts on the resort's list: 23 of 23 on the map
+- pass: height gate: summit and base against the live map (limit 25 m)
+- pass: 3 runs have a moved line against the live map; 0 must go back
 - pass: reachable from the base: 377 of 377 run pieces
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)

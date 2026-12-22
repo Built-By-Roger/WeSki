@@ -1,53 +1,76 @@
 {
- "source": "Lost Trail Powder Mountain 2022 trail map (skimap.org 45770, 28671)",
- "fetched": "2026-12-14",
+ "source": "Lost Trail Powder Mountain trail map, the resort's own PDF (https://losttrail.com/wp-content/uploads/20221014-LT-Map-R1-V7.pdf, file made 2023-10-30, the 'Download Map' link on https://losttrail.com/trail-map/), read 2026-12-22 with its White House inset; compared with the December 2022 edition (skimap.org 23278) and the page's Trail-Map.jpeg (the same file as skimap.org 45770): the same symbols on all three",
+ "fetched": "2026-12-22",
  "runs": {
   "A": 3,
   "A Chute": 3,
   "Area 51": 3,
   "B": 3,
+  "B-2": 0,
+  "Bear Claw": 2,
+  "Big Spruce Trail": 3,
+  "Bob's Run": 1,
+  "Bobcat": 1,
+  "Boomer": 0,
+  "Bottle Neck": 3,
   "Bunny Hill": 0,
   "Burnt Trees": 3,
   "C": 3,
   "Candy Stick": 0,
+  "Chicken Out": 0,
+  "Cork Screw": 2,
   "Darwin Chutes": 3,
+  "Dog Leg": 1,
   "Drifter": 0,
   "Easy Street": 0,
+  "Elk Basin": 1,
   "Far Out": 2,
   "Femur Ridge": 2,
   "Grouse Shot": 3,
   "Gun Smoke": 0,
+  "Hideout": 1,
   "Hollywood Bowl": 3,
   "Lewis and Clark": 1,
+  "Lightening": 1,
   "Lost Woods": 3,
   "Lower Hollywood": 3,
+  "Lower Oreo": 1,
   "Main Street": 1,
   "Meadow Run": 0,
   "Meadow Trail": 0,
   "Moose Creek": 2,
   "Moose Creek Glades": 2,
+  "Moose Creek Trail": 2,
+  "North Bowl": 1,
   "North Face": 2,
   "Odyssey": 1,
   "Oreo": 1,
+  "Outlaw": 3,
+  "Pop-Out": 3,
   "Popcorn Rocks": 3,
+  "Popcorn Rocks Exit": 3,
+  "Powder Bowl": 1,
   "Raven": 0,
   "Ripper": 2,
-  "Sacajawea": 2,
+  "Sacajawea": 1,
   "Sacjac Trees": 2,
   "Salmon": 2,
   "Shark Fin": 3,
+  "Side Street": 1,
+  "Slide": 3,
+  "Slog Flats": 3,
+  "Sneaker": 1,
   "South Face": 2,
   "Southern Comfort": 1,
   "Super G": 1,
   "The Play Ground": 3,
+  "Thunder": 2,
   "Two Dot": 1,
-  "Wall Of Fame": 3
+  "Wall Of Fame": 3,
+  "Wapiti": 1
  },
  "blue_black": [],
  "not_runs": {
-  "Big Spruce Trail": "black out-trail line",
-  "Pop-Out": "black out-trail line",
-  "Popcorn Rocks Exit": "black out-trail line",
   "To Chair 5": "catwalk"
  },
  "lifts": [
@@ -57,9 +80,69 @@
   "Huckleberry Lift Chair 3",
   "O-Tow",
   "Saddle Mountain Lift Chair 4",
-  "Transfer Tow"
+  "Transfer Tow",
+  "Rope Tow"
  ],
- "left_untraced": [
-  "Easy Street"
+ "lifts_source": "the 2023 map PDF; the resort's stats page (losttrail.com/trail-map, read 2026-12-22): 5 double chairs, 3 rope tows",
+ "lifts_explained": {
+  "O-Tow": "on the map as '0-Tow' (OpenStreetMap writes a zero)",
+  "Rope Tow": "the Bunny Hill rope tow, on the map as 'Surface lift' (114 m)"
+ },
+ "map_names": {
+  "Lightning": "Lightening"
+ },
+ "map_names_note": "The resort's map prints Lightening. It also prints Bill's Bluff where our map has Bill's Run: a spelling to correct with a config rename at the next rebuild.",
+ "runs_note": "Read twice, the second time by a fresh reader given only the map. Bear Claw and Far Out carry a blue square at the top and a black diamond at the bottom: whole run black. Slog Flats, Big Spruce Trail, Pop-Out and Popcorn Rocks Exit have no symbol of their own; they lie inside the White House, marked 'Experts Only' with double diamonds, and take the area's rating. No symbol of their own, so not listed and left at OpenStreetMap's blue: Ice Tea (and Bill's Bluff, listed nowhere with a rating), Lynx, Speedway, Elk Point Trail; a blue square stands at the foot of Ice Tea and Bill's Bluff, but it may be Elk Basin's.",
+ "missing_note": "Cork Screw (black, between Chair 2 and Thunder) is on the resort's map and not on ours: to be drawn at the next rebuild. Easy Street (green, between Candy Stick and Main Street) likewise. Moose Creek Trail is the bottom of our Moose Creek, black too.",
+ "not_on_list_note": "A Chute (way 1489803655) and an unnamed black run (1489803656) beside Outlaw are not on the resort's map: one source only, so not hidden; both stay expert.",
+ "changes": [
+  {
+   "run": "Elk Basin",
+   "from": 2,
+   "to": 1,
+   "source": "losttrail.com map PDF (made 2023-10-30), read 2026-12-22; the 2022 edition (skimap.org 23278) shows the same",
+   "date": "2026-12-22",
+   "method": "made easier: two blue squares on the run on the main map and one beside its name on the inset; blind second reading agrees, clear"
+  },
+  {
+   "run": "Sacajawea",
+   "from": 2,
+   "to": 1,
+   "source": "losttrail.com map PDF (made 2023-10-30), read 2026-12-22; the 2022 edition (skimap.org 23278) shows the same",
+   "date": "2026-12-22",
+   "method": "made easier: two blue squares on the run; the black diamond nearby stands at the top of a separate out trail; blind second reading agrees, clear"
+  },
+  {
+   "run": "Slog Flats",
+   "from": 2,
+   "to": 3,
+   "source": "losttrail.com map PDF (made 2023-10-30), read 2026-12-22; the 2022 edition (skimap.org 23278) shows the same",
+   "date": "2026-12-22",
+   "method": "made harder: inside the White House, 'Experts Only' (area rating)"
+  },
+  {
+   "run": "Big Spruce Trail",
+   "from": 2,
+   "to": 3,
+   "source": "losttrail.com map PDF (made 2023-10-30), read 2026-12-22; the 2022 edition (skimap.org 23278) shows the same",
+   "date": "2026-12-22",
+   "method": "made harder: inside the White House, 'Experts Only' (area rating)"
+  },
+  {
+   "run": "Pop-Out",
+   "from": 2,
+   "to": 3,
+   "source": "losttrail.com map PDF (made 2023-10-30), read 2026-12-22; the 2022 edition (skimap.org 23278) shows the same",
+   "date": "2026-12-22",
+   "method": "made harder: inside the White House, 'Experts Only' (area rating)"
+  },
+  {
+   "run": "Popcorn Rocks Exit",
+   "from": 2,
+   "to": 3,
+   "source": "losttrail.com map PDF (made 2023-10-30), read 2026-12-22; the 2022 edition (skimap.org 23278) shows the same",
+   "date": "2026-12-22",
+   "method": "made harder: inside the White House, 'Experts Only' (area rating)"
+  }
  ]
 }

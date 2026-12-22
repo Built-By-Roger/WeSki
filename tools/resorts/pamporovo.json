@@ -50,5 +50,8 @@
  ],
  "isolated_notes": {
   "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "way_names": {
+  "694499488": "Snezhanka 4a"
  }
 }

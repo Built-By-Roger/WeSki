@@ -1,30 +1,136 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "Pistenplan Hintertuxer Gletscher 2026/27 (resort PDF 'Pano_Gletscher_2026-27_LegendeNeu', made 2026-11-04, https://www.hintertuxergletscher.at/uploads/tx_bh/7024/pano_gletscher_2026-27_mitlegende.pdf, the 'PDF downloaden' link on www.hintertuxergletscher.at/de/skifahren/skigebietsinfo/pistenplaene/; byte-identical to skimap.org map 48158 'Legend adjusted'), read 2026-12-22: the printed legend '64 Kilometer Pisten' lists every piste with number, name and a difficulty icon (blue, red, black circle; red diamond = Skiroute), icons classified by script (pixel colour and fill); checked against Zillertal Tourismus lift and piste status, www.zillertal.at/lifte, section 'Ski & Gletscherwelt Zillertal 3000', sub-area 'Hintertuxer Gletscher' ('Letztes Update: 22.12.2026 um 12:30'), read 2026-12-22: every piste with number and Schwierigkeitsgrad (Leicht, Mittelschwer, Schwer, Skiroute / Freeride). The two agree on every colour.",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
  "runs": {
   "1 Schwarze Pfanne": 2,
-  "Eissattel": 1,
-  "Gefrorene Wand": 2,
-  "Gletscherzunge": 4,
-  "Haxenbrecher": 3,
-  "Höllscharte": 1,
-  "Kaserer": 2,
-  "Kaserereck": 2,
+  "Schwarze Pfanne": 2,
+  "Waldabfahrt (manchmal präpariert)": 4,
+  "Spannagelabfahrt": 2,
+  "Unterm Eisbruch": 4,
   "Keesboden": 2,
-  "Mahlgrube": 1,
-  "Olperer": 1,
-  "Olperer 2": 1,
-  "Ramsmoos": 1,
+  "Durchstich": 3,
+  "Tuxer Fernerhaus": 2,
+  "Eisbruch": 1,
+  "Gefrorene Wand": 2,
   "Riepensattel": 2,
   "Schlegeis": 3,
-  "Schwarze Pfanne": 2,
   "Slalomhang": 2,
+  "Buggelpiste": 3,
+  "Olperer": 1,
+  "Olperer innen": 2,
+  "Olperer 2": 1,
+  "Eissattel": 1,
+  "Kaserer": 2,
+  "Kaserer 1": 2,
+  "Kaserereck": 2,
   "Sonnenhang": 4,
-  "Spannagelabfahrt": 2,
-  "Tuxer Fernerhaus": 2,
-  "Tuxerjoch": 3,
-  "Unterm Eisbruch": 4,
-  "Waldabfahrt (manchmal präpariert)": 4
+  "Kaserer 2": 1,
+  "Lärmstange": 3,
+  "Gletscherzunge": 4,
+  "Höllscharte": 1,
+  "Ramsmoos": 1,
+  "Mahlgrube": 1,
+  "Tuxerjoch": 3
  },
- "scheme": "colour"
+ "runs_note": "Resort numbers and colours (2026/27 legend; the same on zillertal.at): 1a Waldabfahrt ski route; 1 Schwarze Pfanne red; 2 Unterm Eisbruch ski route; 2 Spannagelabfahrt red; 2a Keesboden red (zillertal.at '2a Moräne'); 2b Durchstich black; 3 Tuxer Fernerhaus red AND 3 Tuxer Fernerhaus blue; 3a Eisbruch blue; 4 Gefrorene Wand red; 5 Riepensattel red; 6 Schlegeis black AND 6 Schlegeis red; 8 Slalomhang red; 8a Buggelpiste black (zillertal.at 'Bugglpiste'); 9 Olperer blue (zillertal.at '9 Olperer I' leicht); 9 Olperer innen red; 9a Olperer 2 blue; 10 Eissattel blue; 11 Kaserer 1 red (zillertal.at '11 Kaserer'); 11a Kaserereck red; 11b Sonnenhang ski route; 12 Kaserer 2 blue; 13 Kaserer 2 blue; 13 Lärmstange black; 13a Gletscherzunge ski route; 14 Höllscharte blue (zillertal.at numbers it 12); 15 Ramsmoos, 16 Mahlgrube, 17 Tuxerjoch blue; 17a Tuxerjoch red; 17b Tuxerjoch black. The list is keyed by name without the number, because 17/17a/17b and the two 3s and two 6s share a name. A name shared by pieces of different colours carries the harder colour (Tuxer Fernerhaus red, Schlegeis black, Tuxerjoch black); the easier pieces are rated one way at a time under way_ratings, only where the piece is placed with confidence. 'Kaserer' is kept for OpenStreetMap's name of 11 Kaserer 1 (zillertal.at writes '11 Kaserer').",
+ "map_names": {
+  "Haxenbrecher": "Lärmstange"
+ },
+ "map_names_note": "Haxenbrecher (OpenStreetMap ways 796573638, 1136727114, 1574928491, 1574928492; black, 2753 to 2120 m beside the 6er Lärmstange 1 chair) is the resort's 13 Lärmstange: the 2026/27 map draws the black 13 beside Lärmstange 1 from its top to the 2100 m base. The first 2026/27 legend (skimap.org 47643, made 2026-10-14) still printed '13a Haxenbrecher' (black) and the 2025/26 pocket plan (skimap.org 45421) '13a Haxenbrecher' as a ski route; the adjusted 2026/27 legend (2026-11-04) and zillertal.at call it '13 Lärmstange', black. Black on our map already: no change.",
+ "way_ratings": {
+  "4388466": 1,
+  "107405340": 2,
+  "1106528374": 3,
+  "29159898": 3,
+  "1459391240": 3,
+  "28523419": 2,
+  "97871916": 1,
+  "1458657041": 1,
+  "4388484": 3,
+  "1328584170": 3
+ },
+ "way_ratings_note": "Placed by position on the 2026/27 Pistenplan, by eye (lifts, huts and junctions as anchors). TUXERJOCH (three runs from the 2460 m Tuxer Joch top of the 4er Tuxerjoch): 4388466 'Tuxerjoch' (1808 m, 2388 to 2033 m) is the outer line that passes the Tuxerjochhaus (2319 m) and runs on to the Sommerberg base: the blue 17, which the map also draws blue (badges '17') down to the 2100 m base; 107405340 'Tuxerjoch' (2381 to 2216 m) is the line nearest the chair: the red 17a; 1106528374 'Tuxerjoch' (2334 to 2241 m) is the short link from the outer line across to the inner one: the black 17b (the map draws 17b leaving 17 halfway down and joining 17a). The 2025/26 pocket plan draws the same three lines in the same colours. SCHLEGEIS (inset 'Ausschnitt Schlegeis Gletscher'): 29159898 (3048 to 3010 m) is probably the red 6 from the Olperer lift bottoms to the junction, kept black; 1459391240 (3040 to 2767 m) is probably the red 6 from the top of the 3er Schlegeis that crosses under the chair and loops down to its 2750 m bottom on the far side; 4388485 (3010 to 2769 m), the direct line on the Olperer side of the chair, is the black 6 and stays black. 1319225844 and 1459391241 (short wiggly Schlegeis pieces next to the chair) are not placed and stay black. OLPERER (map name 'Olperer 1', not on the resort's list by that name): 28523419 (beside the Olperer T-bars on the Olperer 2 side) is the red 9 Olperer innen; 1458657041 (the other side of the T-bars) and 97871916 (from the top towards Kaserereck) are the blue 9 Olperer; same colours as OpenStreetMap, listed so the pieces count as checked. UNNAMED: 4388484 (black, 2492 to 2285 m, beside the Gletscherbus 2 below the Spannagelhaus) is 2b Durchstich; 1328584170 (black, 3212 to 2982 m, along the Gefrorene Wand 1+2 T-bars to the Olperer lift bottoms) is 8a Buggelpiste; both black already. SECOND READING 2026-12-22: a fresh reader, given only the plan and an uncoloured ground map, placed 4388466 (17, blue) and 107405340 (17a, red) the same way: applied, see changes. 29159898 (probably the red 6) and 1459391240 (lower half not certain) stay black (held_changes).",
+ "missing_note": "Listed by the resort, not on our map by name: Durchstich (2b) and Buggelpiste (8a) are unnamed black ways 4388484 and 1328584170 (see way_ratings_note); Lärmstange (13) is OpenStreetMap's Haxenbrecher (map_names); Olperer innen (9) is way 28523419 of 'Olperer 1'; Kaserer 1 (11) is OpenStreetMap's 'Kaserer'. Kaserer 2 (12, 13, blue) are the blue runs from the Kaserer 2 T-bar top (3030 m): our map has blue 'Höllscharte' pieces there (97871932, 97871938, 1459379401), and OpenStreetMap's 'Gletscherzunge' way 4388480 (ski route, 2991 to 2770 m) runs down beside that T-bar where the 2026/27 map draws only blue runs (12, 13, 14) and starts the 13a route at the T-bar bottom: left as a ski route (open question). Eisbruch (3a, blue) is not drawn: the plan draws two blue lines (10 Eissattel and 3a Eisbruch) through the icefall above the Tuxer Fernerhaus, our map one ('Eissattel', 202867173 and 1459379422). The blue 3 Tuxer Fernerhaus is drawn from the Olperer lift bottoms (our unnamed blue 390192445, 390192442) and from the Kaserer 2 top across to the Lärmstange 2 bottom and on to the Fernerhaus; the second line is probably OpenStreetMap's red 'Kaserer' 97871920 and red 'Tuxer Fernerhaus' 1459379393 / 1459379412, but not sure enough to make them easier: left red.",
+ "not_on_list_note": "Map runs the resort lists nowhere: 'Olperer 1' (the Olperer T-bar runs, rated one way at a time, see way_ratings_note). No run is proposed for hiding: no run is shown missing by two sources.",
+ "routes_note": "The plan's legend: 'Skiroute: markiert und nur vor Lawinengefahren gesichert, aber weder präpariert noch kontrolliert' (red diamond, red dashed line): 1a Waldabfahrt, 2 Unterm Eisbruch, 11b Sonnenhang, 13a Gletscherzunge; zillertal.at lists the same four as 'Skiroute / Freeride'.",
+ "lifts": [
+  "8er Sommerberg",
+  "Gletscherbus 1",
+  "Gletscherbus 2",
+  "10er Tuxer Ferner",
+  "Gletscherbus 3",
+  "10er Gefrorene Wand",
+  "Gefrorene Wand 1",
+  "Gefrorene Wand 2",
+  "3er Schlegeis",
+  "Olperer 1",
+  "Olperer 2",
+  "6er Lärmstange 1",
+  "6er Lärmstange 2",
+  "Kaserer 2",
+  "6er Sommerberg",
+  "Ramsmoos",
+  "4er Tuxerjoch",
+  "Babylift Hintertux",
+  "Kaserer 1"
+ ],
+ "lifts_source": "hintertuxergletscher.at 'Geöffnete Anlagen' (www.hintertuxergletscher.at/de/informationen/aktuelles/geoeffnete-anlagen/), read 2026-12-22, section 'Hintertuxer Gletscher, Anlagen': 19 lifts. zillertal.at (22.12.2026 12:30) lists the same 19 plus 'Gefrorene Wand 3b' (2er Sesselbahn, closed) and 'Babylift Gletscherboden' (closed); the 2026/27 map draws Gefrorene Wand 3b.",
+ "lifts_explained": {
+  "10er Gefrorene Wand": "on the map as 'Gefrorene Wand' (gondola, way 4388476)",
+  "3er Schlegeis": "on the map as 'Schlegeis' (chair, way 4388472)",
+  "6er Lärmstange 1": "on the map as 'Lärmstange 1' (way 1054061897)",
+  "6er Lärmstange 2": "on the map as 'Lärmstange 2' (way 390185349)",
+  "6er Sommerberg": "on the map as 'Sommerberg' (chair, way 4388468)",
+  "4er Tuxerjoch": "on the map as 'Tuxerjoch' (chair, way 4388465)"
+ },
+ "lifts_note": "Map lifts the resort's own list does not name: 'Gefrorene Wand 3b' (chair, way 4388477): on zillertal.at (closed) and drawn on the 2026/27 map, kept; 'Babylift Gletscherboden' (carpet, 777171487): on zillertal.at (closed), kept; '4er Fernerhaus' (gondola, 4388470): on neither list nor the 2026/27 map, proposed for hiding (hide); 'Surface lift' (1536770200, 57 m at the Gefrorene Wand top, 3224 m): on no resort source, kept for now as a short surface lift (open question). 4er Fernerhaus (gondola, way 4388470) hidden 2026-12-22 under the existence rule: the resort's lift list and its 2026/27 plan both leave it out (see hide); zillertal.at's full list, closed lifts included, also has none.",
+ "notes": "Re-check of 2026-12-22 against the newest resort sources. The interactive piste map the resort links (an Intermaps map) was not used. The status list on hintertuxergletscher.at names only the valley runs (Spannagelabfahrt (2), Talabfahrt Schwarze Pfanne (1), Waldabfahrt (1a)), with no difficulty. Earlier sources compared: Pistenplan 2026/27 first version (skimap.org 47643, made 2026-10-14; same colours, but '13 Gletscherzunge' route and '13a Haxenbrecher' black) and the 2025/26 pocket plan (skimap.org 45421, made 2025-10-01; same colours except 13a Haxenbrecher drawn as a ski route). zillertal.at's typed list was used only as a second source agreeing with the resort's own typed legend; whether it is fed from Intermaps is not known.",
+ "hide": {
+  "4er Fernerhaus": {
+   "reason": "lift (OpenStreetMap way 4388470, gondola 2025 to 2607 m beside the Gletscherbus 2 and the 10er Tuxer Ferner): no longer run by the resort; the 2025/26 pocket plan still drew it, the 2026/27 map does not",
+   "sources": [
+    "hintertuxergletscher.at 'Geöffnete Anlagen' (www.hintertuxergletscher.at/de/informationen/aktuelles/geoeffnete-anlagen/), read 2026-12-22: the full lift list (19 lifts) has no 4er Fernerhaus",
+    "the resort's Pistenplan 2026/27 (www.hintertuxergletscher.at/uploads/tx_bh/7024/pano_gletscher_2026-27_mitlegende.pdf, file made 2026-11-04, read 2026-12-22): the gondola is no longer drawn; the 2025/26 pocket plan (skimap.org 45421) still drew it"
+   ],
+   "kind": "not_on_list"
+  }
+ },
+ "held_changes": [
+  {
+   "run": "Schlegeis (way 29159898, red 6)",
+   "from": 2,
+   "to": 1,
+   "source": "Pistenplan 2026/27 legend: '6 Schlegeis' twice, one black and one red icon (script); inset draws the 6 from the Olperer lift bottoms red; zillertal.at 2026-12-22: '6' Mittelschwer and '6' Schwer",
+   "date": "2026-12-22",
+   "method": "way_ratings 29159898 stays 3 (black). Both readings (2026-12-22) put the red 6 here, but the first marked it the weaker one and the second only probable. The resort uses '6 Schlegeis' for a black and a red run, so the name does not settle it; that the piece starts on 'Olperer 2' (way 28523418, the resort's 9a) settles where it starts, not which 6 it is"
+  },
+  {
+   "run": "Schlegeis (way 1459391240, red 6)",
+   "from": 2,
+   "to": 1,
+   "source": "as for 29159898: the red 6 from the 3er Schlegeis top crossing under the chair and looping down to the 2750 m bottom",
+   "date": "2026-12-22",
+   "method": "way_ratings 1459391240 stays 3 (black). Blind second reading 2026-12-22: the top piece and the traverse under the chair are clearly the red 6, but the part below the eastern bend only probably; it stops short of the lift base in a hook the plan does not draw and criss-crosses way 1319225844, which may be the real lower red 6"
+  }
+ ],
+ "held_changes_note": "NOT APPLIED: one piece left. 1459391240 needs its lower half settled (redrawn or split at the eastern bend) before it can be red; until then the whole way stays black.",
+ "changes": [
+  {
+   "run": "Tuxerjoch (way 4388466, 17 Tuxerjoch)",
+   "from": 2,
+   "to": 0,
+   "source": "Pistenplan 2026/27 legend: '17 Tuxerjoch' blue icon (script), line drawn blue past the Tuxerjochhaus; zillertal.at 2026-12-22: '17 Tuxerjoch beschneit' Leicht; 2025/26 pocket plan: 17 blue. The old file (skimap.org reading of 2026-12-14) had the whole Tuxerjoch black",
+   "date": "2026-12-22",
+   "method": "way_ratings 4388466 = 1 (blue); blind second reading 2026-12-22 (fresh reader, plan images and an uncoloured ground map only): clear, the outer line past the Tuxerjochhaus, with the run 1 turn-off, the 17a join and the crossing under the chair in the plan's order"
+  },
+  {
+   "run": "Tuxerjoch (way 107405340, 17a Tuxerjoch)",
+   "from": 2,
+   "to": 1,
+   "source": "Pistenplan 2026/27 legend: '17a Tuxerjoch' red icon (script), red line nearest the 4er Tuxerjoch; zillertal.at 2026-12-22: '17a Tuxerjoch beschneit' Mittelschwer; 2025/26 pocket plan: 17a red",
+   "date": "2026-12-22",
+   "method": "way_ratings 107405340 = 2 (red); blind second reading 2026-12-22: clear, the branch nearest the chair with the S-bend, joined by 17b before it meets 17"
+  }
+ ]
 }

@@ -25,13 +25,14 @@
   326020523,
   326020524,
   366561435,
-  1464345944
+  1464345944,
+  326021879
  ],
  "osm_bbox": [
-  11.7379,
-  46.4543,
-  11.8298,
-  46.5098
+  11.7234,
+  46.4505,
+  11.839,
+  46.513
  ],
  "dem": {
   "source": "copernicus"
@@ -53,16 +54,63 @@
   "30m": 100.0
  },
  "two_way_lifts": [
-  "Col Rodella"
+  "Campitello - Col Rodella"
  ],
  "isolated_lifts": [
   "Avisio",
   "Magic carpet",
-  "Sass Pordoi"
+  "Sass Pordoi",
+  "Col de Lin"
  ],
  "isolated_notes": {
   "Avisio": "rule: not joined to the rest of the lifts on the map",
   "Magic carpet": "rule: not joined to the rest of the lifts on the map",
-  "Sass Pordoi": "Public cable car from Passo Pordoi to the Sass Pordoi summit; no marked piste joins its top (off-piste route only)."
- }
+  "Sass Pordoi": "Public cable car from Passo Pordoi to the Sass Pordoi summit; no marked piste joins its top (off-piste route only).",
+  "Col de Lin": "rule: not joined to the rest of the lifts on the map (Campitello village school drag, Col de Lin 161 on the resort's lift list)"
+ },
+ "way_names": {
+  "475335393": "Avisio Fraina"
+ },
+ "way_names_note": "Way 475335393 (unnamed, easy) at the Avisio drag in Canazei is the resort's Avisio Fraina (blue, 220 m).",
+ "extra_trails": [
+  {
+   "name": "Variante Gare",
+   "pts": [
+    [
+     11.7919,
+     46.48225
+    ],
+    [
+     11.7907,
+     46.4825
+    ],
+    [
+     11.7894,
+     46.48175
+    ],
+    [
+     11.788427,
+     46.480934
+    ]
+   ]
+  },
+  {
+   "name": "Col de Lin",
+   "pts": [
+    [
+     11.73408,
+     46.47581
+    ],
+    [
+     11.7353,
+     46.4749
+    ],
+    [
+     11.73655,
+     46.47398
+    ]
+   ]
+  }
+ ],
+ "extra_note": "5b Variante Gare (red, 257 m on the resort's list) is on the resort's 2026-27 piste map and its lift and piste list but not in OpenStreetMap: drawn as an approximate line, a short loop off the last stretch of 5 Col dei Rossi down to Pecol, as the piste map draws it. Col de Lin (blue, 300 m), Campitello's village school piste at the Col de Lin drag, has no OpenStreetMap line: drawn beside the drag as an approximate line."
 }

@@ -576,6 +576,9 @@ def main():
             return "peak"
         if t.get("amenity") == "parking":
             return "parking"
+        if t.get("tourism") == "information" and cfg.get("info_places") == "offices" \
+                and t.get("information") not in ("office", "visitor_centre"):
+            return None   # walking guideposts, boards and maps: not places on a ski map
         if t.get("shop") or t.get("leisure") or t.get("amenity") in ("cinema", "childcare") or t.get("tourism") == "information":
             return "service"
         if t.get("amenity") == "shelter":
@@ -587,6 +590,8 @@ def main():
         if "building" in t and t.get("name"):
             if t["name"] in lift_names and not poi_kind(t):
                 continue   # a lift's station building: its "(base)" and "(top)" places already name it
+            if cfg.get("building_places") == "tagged" and not poi_kind(t) and "Lodge" not in t["name"]:
+                continue   # car-free villages where every chalet carries a name: only buildings tagged as a place
             k = "lodge" if "Lodge" in t["name"] else (poi_kind(t) or "service")
             c = Polygon([loc(i) for i in nd]).centroid
             add_poi(t["name"], k, (c.x, c.y))

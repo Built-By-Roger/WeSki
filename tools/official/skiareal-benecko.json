@@ -1,6 +1,6 @@
 {
- "source": "benecko.info slope table (Mapa skiareálu), difficulty icons read",
- "fetched": "2026-12-15",
+ "source": "the resort's own slope table (benecko.info, Mapa skiareálu, read 2026-12-22): every run with its number, name and difficulty sign; and the piste map on the same page, which agrees",
+ "fetched": "2026-12-22",
  "runs": {
   "Cinkáč 1": 3,
   "Cinkáč 2": 2,
@@ -15,5 +15,29 @@
   "Liška": 3,
   "Zvon": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "map_names": {
+  "Zvon 1": "Zvon",
+  "Zvon 2": "Zvon",
+  "Family aréna Krakonoš": "Family aréna"
+ },
+ "map_names_note": "Zvon 1 and 2 are 9a and 9b, both blue. Family aréna Krakonoš is run 5 (Family aréna - Krakonoš), blue.",
+ "runs_note": "Numbers in the table: 1 Kejnos red, 2 Liška and 11 Cinkáč I red-black (kept black, as the map draws them), 4 HSK, 5 Krakonoš, 6 Havrland, 7 Barka, 8 Sychrov, 9a and 9b Zvon, 10 Kid park, 13 Cinkáč III and 14 Kejnos - Kid Park blue, 12 Cinkáč II red. The short table on the page gives 11 to 13 one blue sign; the full table and the map are used.",
+ "missing_note": "7 Barka (blue, 150 m, beside the Barka drag lift) and 8 Sychrov (blue, 144 m, with its drag lift H) are on the resort's map but not in OpenStreetMap.",
+ "lifts": [
+  "Liška",
+  "Kejnos",
+  "HSK",
+  "Family aréna - Krakonoš",
+  "Havrland - Pepek",
+  "Family aréna - Zvon",
+  "Sychrov",
+  "Barka",
+  "Family aréna - lyžařský pás",
+  "Family aréna - Cinkáč",
+  "Havrland - lyžařský pás Béďa",
+  "Kejnos - lyžařský pás"
+ ],
+ "lifts_source": "the lift table on the same page: 13 lifts, two of them the Family aréna carpets",
+ "signs_note": "Blue, red and black pistes as on the resort's map; no red run is drawn as a blue square."
 }

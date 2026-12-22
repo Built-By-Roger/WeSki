@@ -1,6 +1,6 @@
 {
- "source": "Schweitzer trail maps by James Niehues, front side (South Bowl) and back side (Outback Bowl) (skimap.org maps 45838 and 36247, 2025), read by hand from enlarged crops; symbols",
- "fetched": "2026-11-23",
+ "source": "Schweitzer's own lift and trail status (schweitzer.com/mountain-info/mountain-report, fed by mtnpowder.com resortId 168; read 2026-12-22, feed updated 2026-12-21) and the resort's 2025-26 trail maps by James Niehues, front side (Schweitzer Bowl, schweitzer.com, letter size 3300 px) and back side (Outback Bowl, schweitzer.com, 1920 px; also skimap.org maps 45838 and 36247), symbols read by hand from enlarged crops. No 2026-27 winter map on the resort's site or skimap.org on 2026-12-22. The two are independent: a typed feed and a printed map",
+ "fetched": "2026-12-22",
  "runs": {
   "A Chute": 2,
   "Abracadabra": 2,
@@ -102,13 +102,38 @@
   "D Chute": 3,
   "E Chute": 3,
   "H Chute": 3,
-  "K Chute": 3
+  "K Chute": 3,
+  "Dogleg": 3,
+  "F Chute": 3,
+  "G Chute": 3,
+  "North Bowl Chutes": 3,
+  "Glade-iator": 2,
+  "Headwall Runout": 2,
+  "Jimmy's Run (lower)": 2,
+  "Jimmy's Run (upper)": 2,
+  "Kaniksu (lower)": 1,
+  "Kaniksu Woods": 2,
+  "No Joke Runout": 2,
+  "Phineas' Runout": 2,
+  "R Chutes (1-3)": 2,
+  "Sam's Alley (upper)": 2,
+  "Siberia Runout": 2,
+  "Stiles (upper)": 2,
+  "Toomey's Runout": 2,
+  "Upper Siberia Road": 2
  },
  "blue_black": [],
  "not_runs": {
   "Stomping Grounds Terrain Park": "terrain park",
   "Southside Park": "terrain park",
-  "Bermuda": "terrain park"
+  "Bermuda": "terrain park",
+  "Bunny Hills": "terrain park (beginner park beside the Musical Carpet)"
+ },
+ "same_as": {
+  "Glade-iator": "Glade-iater",
+  "Jimmy's Run (lower)": "Jimmie's Run (J.R.)",
+  "Jimmy's Run (upper)": "Jimmie's Run (J.R.)",
+  "Siberia Runout": "Siberia Run Out"
  },
  "lifts": [
   "Basin Express",
@@ -119,10 +144,18 @@
   "Idyle Our T-Bar",
   "Lakeview Triple",
   "Musical Carpet",
-  "Stella",
-  "Sunnyside"
+  "Stella Express",
+  "Sunnyside Double"
  ],
+ "lifts_source": "resort feed 2026-12-21 (mtnpowder.com resortId 168): Schweitzer Bowl 6 lifts, Outback Bowl 4; kinds there (high-speed quad, triple, double, 6 chair, T-bar, magic carpet) match the map's lifts",
  "notes": {
-  "D Chute, E Chute, H Chute, K Chute": "unlabelled chutes inside the area the front-side map marks South Bowl Chutes (double diamond); they take the area's rating"
+  "D Chute, E Chute, H Chute, K Chute": "unlabelled chutes inside the area the front-side map marks South Bowl Chutes (double diamond); they take the area's rating. The resort feed (2026-12-21) lists E, F, G and H Chute and Dogleg as double black, A, Bud's (B), C and K-MAC's (D) as black, and R Chutes (1-3) as black; it has no K Chute",
+  "D Chute": "kept double black. The feed names K-Mac's as the D chute ('K-MAC's (D)', black, and the front map marks K-Mac's with one diamond); OpenStreetMap draws a separate 'D Chute' about 70 m from K-Mac's, starting nearer South Bowl Chutes. Whether it is the same line as K-Mac's is unclear, and the two sources then disagree (black against the area's double), so the harder rating stays",
+  "K Chute": "not in the resort feed or on the map by name; it lies past H Chute inside South Bowl Chutes, so it keeps the area's double black",
+  "Kaniksu, Upper Kaniksu": "feed 2026-12-21: Kaniksu (upper) black, Kaniksu (lower) blue; the map's 'Kaniksu' (OSM way 328737072) starts at 1758 m where 'Upper Kaniksu' ends, so it is the lower part",
+  "Glade-iater / Glade-iator": "the printed map spells Glade-iater, the feed Glade-iator; both kept so either OpenStreetMap spelling matches",
+  "Runouts and chutes in the feed only": "Headwall Runout, No Joke Runout, Phineas' Runout, Toomey's Runout, Upper Siberia Road, Dogleg, F Chute, G Chute, North Bowl Chutes and R Chutes (1-3) are in the resort feed (2026-12-21) but not labelled on the 2025-26 maps or named on our map; listed so a future OpenStreetMap name matches the resort's rating",
+  "Britt's Bowl, To Outback Bowl, Lower Gypsy": "on the 2025-26 front map but not in the 2026-12-21 feed; kept at the map's rating",
+  "Outback Bowl runs not drawn": "On the 2025-26 Outback Bowl map and in the feed, not in OpenStreetMap, and not drawn (2026-12-22), because OpenStreetMap probably already has their ground under another name and a second line would double it: Right On (blue), Triple Bypass, Slapshot and Roller Ghoster (black glades) lie in the tree area between Will's Runout and the Cedar Park Express, where OpenStreetMap draws one black glade, 'Tower 19 Trees'; Know Fun (blue) lies between Kaniksu and Have Fun, where OpenStreetMap added the black glade outline 'Kaniksu Trees' on 2026-12-08 (kept black, the harder). Not placed closely enough to draw: Casper (blue, a short link by Colburn Lake), Gitback (blue, a traverse below Have Fun towards Hall Pass), Home School (blue, from lower Snow Ghost to Little Blue Ridge Run) and Cat Track to Village (the cat track from the Rowdy Grouse back to the village). Misfortune and North Ridge are drawn as approximate lines (resort config extra_trails)."
  }
 }

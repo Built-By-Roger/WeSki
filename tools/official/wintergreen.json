@@ -1,6 +1,6 @@
 {
- "source": "Wintergreen Resort trail map, skimap.org map 48788 (2026), read by hand",
- "fetched": "2026-11-24",
+ "source": "the resort's own mountain report (wintergreenresort.com), which types a sign for each run, 2026-12-22; the same as the resort's trail map PDF (dated 2024-12-30) and the map read before (skimap 48788, 2026)",
+ "fetched": "2026-12-22",
  "runs": {
   "Big Acorn": 2,
   "Cliffhanger": 3,
@@ -30,7 +30,8 @@
   "Upper Sunrise": 2,
   "Upper Tyro": 1,
   "Upper Wild Turkey": 2,
-  "Wild Turkey": 2
+  "Wild Turkey": 2,
+  "Ridgely's Hideaway": 1
  },
  "blue_black": [],
  "not_runs": {
@@ -53,5 +54,7 @@
   "Lower Sunrise": "Sunrise",
   "Lower Wild Turkey": "Wild Turkey",
   "Upper Wild Turkey": "Wild Turkey"
- }
+ },
+ "not_on_list_note": "Upper Diamond Terrain Park is the map's orange Terrain Park, which has no trail rating: kept at the hardest rating. Loggers Alley Exit is a 22 m link kept as it is.",
+ "missing_note": "Not drawn: Tequila (blue, beside Sunrise Glades) and Ridgely's Hideaway (blue in the report, not on the resort's map; not the same as Ridgely's Fun Park, a flat play area)."
 }

@@ -34,7 +34,12 @@
   "Wichita": "Witchita",
   "Jacques St. James": "St. James",
   "South bowl": "South Bowl",
-  "wombat chutes": "Wombat Chutes"
+  "wombat chutes": "Wombat Chutes",
+  "bullet glades": "Bullet Glades",
+  "lost mine": "Lost Mine",
+  "murpheys mine": "Murphy's Mine",
+  "ripperoo's forest": "Ripperoo's Forest",
+  "ripperoo's glade": "Ripperoo's Glade"
  },
  "extra_trails": [
   {
@@ -276,5 +281,15 @@
    "trail:Midnight Ride"
   ]
  ],
- "links_note": "Hike-to terrain, as the official trail map shows it: the ridge east of the Dercum summit (Summit House) to the North Peak double blacks; Independence, Erickson and Bergman bowls and Wapiti Peak from the Bergman Express; North and South Bowl from the Outback Express. Directions show these joins as a walk. The Outback Express joins to Wolverine, The Trap, Mr. Toad's Wild Ride, Wildfire, Conquest, Pika Glades, Victory Chutes, Puma Bowl, The Stadium and South Bowl Trees, and Bighorn to Porcupine, were removed on 2026-11-23: OpenStreetMap's own Outback runs start at the lift top and join each other, and the old joins made straight 160-500 m cuts through the trees."
+ "links_note": "Hike-to terrain, as the official trail map shows it: the ridge east of the Dercum summit (Summit House) to the North Peak double blacks; Independence, Erickson and Bergman bowls and Wapiti Peak from the Bergman Express; North and South Bowl from the Outback Express. Directions show these joins as a walk. The Outback Express joins to Wolverine, The Trap, Mr. Toad's Wild Ride, Wildfire, Conquest, Pika Glades, Victory Chutes, Puma Bowl, The Stadium and South Bowl Trees, and Bighorn to Porcupine, were removed on 2026-11-23: OpenStreetMap's own Outback runs start at the lift top and join each other, and the old joins made straight 160-500 m cuts through the trees.",
+ "way_names": {
+  "129282978": "Oh, Bob"
+ },
+ "way_names_notes": {
+  "129282978": "2026-12-21: OpenStreetMap renamed the lower 179 m of Oh, Bob (below the Wildcat junction, down to Elk Run) 'Escape'; the resort's 2025-26 and 2026-27 trail maps (skimap.org 35939 and 46357) draw it as part of Oh, Bob and name no 'Escape' run, so it keeps the name Oh, Bob"
+ },
+ "poi_names": {
+  "Steep Brewing + Coffee Rostary": "Steep Brewing + Coffee Roastery"
+ },
+ "way_pts": {}
 }

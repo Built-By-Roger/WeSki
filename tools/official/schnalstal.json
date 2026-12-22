@@ -1,0 +1,81 @@
+{
+ "source": "the resort's winter flyer 2026/27, typed slope list with colours and piste map (www.schnalstal.com, Winterflyer_2026_27_online_.pdf); compared with its piste map 2025/26 (Pistenplan_2025_26Winterflyer.pdf)",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "runs": {
+  "Grawand 1": 2,
+  "Grawand 2": 2,
+  "Grawand 3": 1,
+  "Finail 1": 1,
+  "Finail 2": 1,
+  "Gletschersee 1": 1,
+  "Leo Gurschler": 3,
+  "Hintereis 1": 2,
+  "Hintereis 2": 2,
+  "Teufelsegg 1": 2,
+  "Teufelsegg 2": 3,
+  "Teufelsegg 3": 3,
+  "Talabfahrt 1": 2,
+  "Talabfahrt 2": 2,
+  "Transhumanz": 3,
+  "Hasen": 1,
+  "Glocken 1": 1,
+  "Glocken 2": 1,
+  "Lazaun 1": 2,
+  "Lazaun 2": 2
+ },
+ "map_names": {
+  "G1": "Grawand 1",
+  "G2": "Grawand 2",
+  "G3": "Grawand 3",
+  "F1": "Finail 1",
+  "F2": "Finail 2",
+  "S1 Gletschersee 1": "Gletschersee 1",
+  "S3 Leo Gurschler": "Leo Gurschler",
+  "Schmugglerabfahrt - Pista dei Contrabbandieri": "Talabfahrt 1",
+  "T2 Schmugglerabfahrt - Pista dei Contrabbandieri": "Talabfahrt 2",
+  "Hasen-Abfahrt": "Hasen",
+  "Familienpiste Lazaun": "Lazaun 1",
+  "Rennpiste Lazaun": "Lazaun 2"
+ },
+ "way_ratings": {
+  "849308405": 2,
+  "245191314": 3,
+  "245191944": 3,
+  "1321681979": 3,
+  "245191315": 3,
+  "1321681981": 3,
+  "849308407": 3,
+  "245195685": 2,
+  "849308409": 2,
+  "387739793": 1,
+  "387739794": 1
+ },
+ "way_ratings_note": "Teufelsegg: OpenStreetMap numbers these runs differently from the resort, so each is matched by its line. 849308405, named Teufelsegg 2 there, is the long red loop the resort calls R1 Teufelsegg 1; its R2 (black) is 1321681979 and its R3 (black) is 245191315. The upper pieces 245191314 and 1321681981 are drawn red by the resort but stay black here, the harder. Hintereis 2 is red in the list and on both maps. 387739793 and 387739794 lead from the Grawand top station, where the resort has no green runs and draws blue.",
+ "not_on_list_note": "S2 Gletschersee 2 (390539962) is not in the list; both maps draw a second branch of S1 near its lower half, so it is not hidden and stays red. Teufelsegg 2 Variante (849308407) and the lower Teufelsegg R1 (245191944), both black, are on neither map nor list by those names: kept black and left for the owner.",
+ "changes": [
+  {
+   "run": "Hintereis 2",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's typed slope list 2026/27 (www.schnalstal.com, winter flyer 2026/27) and its piste maps 2025/26 and 2026/27: red, H2",
+   "date": "2026-12-22",
+   "method": "made harder"
+  }
+ ],
+ "lifts": [
+  "Gletscherbahn",
+  "Grawand",
+  "Finail 1",
+  "Finail 2",
+  "Gletschersee",
+  "Hintereis",
+  "Teufelsegg",
+  "Roter Kofel",
+  "Glocken 1",
+  "Glocken 2",
+  "Lazaun",
+  "Kinderland"
+ ],
+ "signs_note": "The resort uses blue, red and black pistes and the map draws the same signs (checked 2026-12-22)."
+}

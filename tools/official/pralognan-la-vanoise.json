@@ -1,6 +1,6 @@
 {
- "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "Pralognan's live run list (www.pralognan.com/remontees-mecaniques/, read 2026-12-22): name and typed colour of every run; checked against the resort's 2026-27 piste map (skimap.org 49461). The two agree.",
+ "fetched": "2026-12-22",
  "runs": {
   "Arcelin": 0,
   "Arolles": 2,
@@ -20,17 +20,30 @@
   "Lanches": 2,
   "Marmottes": 1,
   "Monchus": 0,
-  "Moriond": 4,
-  "Parlettes": 3,
   "Poucet": 0,
   "Retour centre": 0,
-  "Rosset": 4,
   "Stade de Slalom": 2,
   "Torches": 2,
-  "Épena": 3
+  "Épena": 3,
+  "Combe des Pariettes": 3,
+  "Campanules": 0
  },
  "scheme": "colour",
  "keep_ways": {
   "1550319770": "unnamed piece the lift network needs (hiding it failed the connection tests)"
- }
+ },
+ "map_names": {
+  "Epena": "Épena",
+  "Les Pariettes": "Combe des Pariettes"
+ },
+ "map_names_note": "The list writes Epéna and Combe des Pariettes, the map Épena and Pariettes: the same black runs. The earlier file had misread it as Parlettes.",
+ "not_runs": {
+  "Moriond": "ski touring route up (red, 'randonnée')",
+  "Rosset": "ski touring route up (blue, 'randonnée')",
+  "Boarder Cross": "fun area",
+  "L'Pik à Boué": "fun area",
+  "Prali-Pralo": "fun area"
+ },
+ "missing_note": "On both resort sources, not named on our map: Crocus (green, at the Crocus drag) and Derotchu (green, the short link from Flottes to Retour centre).",
+ "not_on_list_note": "Route des Fontanettes (way 30763797, green, 218 m) is on neither source under that name. It lies where the map draws Derotchu, green too: probably the same link, to rename at the rebuild once checked. Stade de slalom is a fun area on the list and an orange area on the map; kept red."
 }

@@ -1,30 +1,7 @@
 {
- "source": "Savognin Bivio Albula interactive map data (winter.intermaps.com/savognin_bivio_albula/data, linked from savogninbergbahnen.ch): piste number, name and difficulty",
- "fetched": "2026-12-15",
+ "source": "Savognin's winter leaflet 2026/27 (www.valsurses.ch/sites/valsurses/files/2025-12/Mountainguide_winter_low.pdf, file made 2026-11-11, linked from the Savognin Bergbahnen winter page, read 2026-12-22; the same leaflet as skimap.org 50377): the piste map draws each run in blue (easy), red (intermediate) or black (difficult) but prints no names or numbers, so each run was matched by its lift, place and joins. This replaces the earlier list, whose source may not be used.",
+ "fetched": "2026-12-22",
  "runs": {
-  "1 Leo Jeker Piste": 2,
-  "10a Lai Lung (bis Laritg)": 2,
-  "10b Lai Lung (bis Piste 6)": 1,
-  "13a Tigia (bis Naladas)": 1,
-  "13b Tigia (bis Tigignas)": 1,
-  "16 Traumpiste": 2,
-  "1a Standard oben": 2,
-  "1b Standart oben": 2,
-  "1c Standart unten": 2,
-  "1d Standart unten": 2,
-  "2a Pustiva": 1,
-  "2b Pustiva": 1,
-  "3 Crap-Fess": 1,
-  "3 Parsonz-Riom": 1,
-  "5a Tua oben": 3,
-  "5c Tua unten": 1,
-  "6a Columban oben": 1,
-  "6a Monas (Somtgant-Monas)": 1,
-  "6b Columban unten": 1,
-  "6b Monas (Somtgant-Tigignas)": 1,
-  "6c Monas (Kinderpiste Flurin)": 1,
-  "7 Valetta": 3,
-  "8 Giarding": 2,
   "Cartas": 2,
   "Colms": 2,
   "Crest'Ota": 3,
@@ -32,16 +9,50 @@
   "Fops": 1,
   "Heidipiste": 2,
   "Laritg": 2,
+  "Lass": 2,
   "Martegnas": 2,
+  "Monas": 1,
   "Naladas": 2,
-  "Rennpiste": 2,
   "Scargneras": 1,
   "Somtgant": 1,
-  "Somtgant;Naladas": 2,
-  "Tgavretga": 2,
   "Tiem": 2,
+  "Tigia": 1,
   "Traumpiste": 2,
-  "Tua unten": 1
+  "16 Traumpiste": 2,
+  "Somtgant;Naladas": 2,
+  "Traumpiste;Scargneras": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "runs_note": "The names are our map's (OpenStreetMap); the colours are the leaflet's, except where held_changes says the harder was kept.",
+ "way_ratings": {
+  "31977042": 1,
+  "558620164": 1,
+  "100534409": 2,
+  "558620162": 2,
+  "558620163": 2,
+  "558620165": 2
+ },
+ "way_ratings_note": "Lai Lung: red from Piz Martegnas round to the Laritg slope, blue below it to the Flurin children's slope and on the short link from the Laritg lift top.",
+ "not_on_list_note": "3 Parsonz-Riom (ways 902107486 and 1040574151, blue, 2.1 km from Tigignas): the leaflet draws no ski run there. It lists winter walk 3 'Tigignas – Parsonz – Riom', 2 km, so this is probably the walking trail. One resort document only, so it is not hidden yet.",
+ "lifts": 12,
+ "lifts_source": "the leaflet: 9 lifts and 3 children's lifts",
+ "signs_note": "The resort uses European piste colours and our map draws them that way: red as red, blue as blue.",
+ "held_changes": [
+  {
+   "run": "Heidipiste below the Radons lift top, to Radons",
+   "from": 1,
+   "to": 0,
+   "source": "Savognin's winter leaflet 2026/27 (www.valsurses.ch/sites/valsurses/files/2025-12/Mountainguide_winter_low.pdf, file made 2026-11-11, linked from the Savognin Bergbahnen winter page, read 2026-12-22; the same leaflet as skimap.org 50377): drawn blue",
+   "date": "2026-12-22",
+   "method": "not applied: the leaflet prints no names, so there is no clear name match; red kept"
+  },
+  {
+   "run": "Traumpiste from Piz Martegnas to the Cartas lifts and past them",
+   "from": 1,
+   "to": 0,
+   "source": "Savognin's winter leaflet 2026/27 (www.valsurses.ch/sites/valsurses/files/2025-12/Mountainguide_winter_low.pdf, file made 2026-11-11, linked from the Savognin Bergbahnen winter page, read 2026-12-22; the same leaflet as skimap.org 50377): drawn blue",
+   "date": "2026-12-22",
+   "method": "not applied: the leaflet prints no names and draws red pieces beside it; red kept"
+  }
+ ]
 }

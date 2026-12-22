@@ -1,6 +1,7 @@
 {
- "source": "Hakuba Happo-one trail map 2026-27 (skimap.org map 49577), line colours read by hand; Japanese scheme",
- "fetched": "2026-12-15",
+ "source": "Hakuba Happo-one 2026-27 trail map (the resort's own image, happo-one.jp/wp2019/wp-content/themes/happo-one2020/img/info/pamphlet/2026-2027/course_map.jpg and eng2026-2027/course_map.jpg, the same artwork as skimap.org map 49577), line colours and symbols read by hand; and the resort's typed course guide (happo-one.jp/gelande/ and /en/gelande/course/, 難易度 per course). Japanese scheme: 初級者 green, 中級者 red, 上級者 and 超上級者 black. Read 2026-12-22",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
  "runs": {
   "オリンピックコースI": 3,
   "オリンピックコースII": 3,
@@ -9,7 +10,70 @@
   "パブリックコース": 2,
   "リーゼングラートコース": 3,
   "リーゼンスラロームコース": 2,
-  "北尾根コース": 3
+  "北尾根コース": 3,
+  "パノラマコース": 2,
+  "兎平ゲレンデ": 3,
+  "うさぎ新コース": 3,
+  "黒菱ゲレンデ": 3,
+  "裏黒コース": 3,
+  "おむすびコース": 3,
+  "展望コース": 3,
+  "名木山ゲレンデ": 2,
+  "ウスバ下部": 2,
+  "黒菱林道": 0,
+  "パノラマ林道": 0,
+  "ウスバ迂回路": 0,
+  "咲花ゲレンデ北": 0,
+  "咲花ゲレンデ南": 0,
+  "咲花ウェーブ": 0,
+  "国際下部": 0
  },
- "scheme": "colour"
+ "map_names": {
+  "Kurobishi": "黒菱ゲレンデ",
+  "Urakuro": "裏黒コース",
+  "Omusubi": "おむすびコース",
+  "Kurobishi Rindō": "黒菱林道"
+ },
+ "way_ratings": {
+  "454576789": 3
+ },
+ "way_ratings_note": "454576789 is the upper of OpenStreetMap's two 名木山ゲレンデ ways (899 to 821 m, ending at the top of the Nakiyama No.2 Pair): the resort's 2026-27 map draws that short wall above the No.2 Pair as a black 上級者 line (◆), and its status list names it 名木山ゲレンデ壁; the course guide (happo-one.jp/gelande/) rates 名木山ゲレンデ as a whole 中級 with a 35° maximum, and the English guide calls the wall 'Nakikabe'. The lower way (1560753382) is the red 中級者 line along the No.2 Pair. Read by eye on 2026-12-22, so the black stays as OpenStreetMap already has it.",
+ "not_runs": {
+  "グランピングエリア": "glamping area on the resort's status list (happo-one.jp/gelande/condition/), not a ski run",
+  "なきやまスノーランド": "snow play area for children at the Nakiyama base, not a ski run",
+  "HAPPO PARKS": "terrain park (NATURES HAPPO PARKS by the Kitaone No.3 Pair); park features carry no rating, so the OpenStreetMap rating stays"
+ },
+ "lifts": [
+  "Grat Quad",
+  "Alpen Quad",
+  "Usagidaira Pair",
+  "Kurobishi No.2 Quad",
+  "Kurobishi No.3 Pair",
+  "Skyline No.2 Pair",
+  "Happo-one Gondola Adam",
+  "Panorama Pair",
+  "Kokusai No.1 Pair",
+  "Kokusai No.3 Pair",
+  "Happo Riesen Quad",
+  "Nakiyama No.2 Pair",
+  "Nakiyama No.3 Triple",
+  "Shirakaba No.1 Pair",
+  "Shirakaba No.2 Pair",
+  "Sakka No.2 Pair",
+  "Sakka No.3 Triple",
+  "Sakka Kitaone Quad",
+  "Kitaone No.3 Pair"
+ ],
+ "lifts_source": "the resort's lift status page (happo-one.jp/gelande/lift/ and /en/gelande/lift-report/, 19 lifts, read 2026-12-22), English names as printed on the resort's 2026-27 English trail map",
+ "lifts_explained": {
+  "Shirakaba No.1 Pair": "on the map as Shirababa 1 (OpenStreetMap misspelling of 白樺第1ペア)",
+  "Shirakaba No.2 Pair": "on the map as Shirababa 2 (OpenStreetMap misspelling of 白樺第2ペア)",
+  "Kurobishi No.2 Quad": "on the map as Kurobishi Quad (黒菱第2クワッド)",
+  "Kurobishi No.3 Pair": "on the map as Kurobishi No.3 Quad; the resort lists 黒菱第3ペア, a pair lift",
+  "Kokusai No.3 Pair": "on the map as two lines, Kokusai No.3 (A Line) and (B Line); the resort lists one lift, 国際第3ペア, and its map draws two lines",
+  "Nakiyama No.3 Triple": "on the map as two lines, Nakiyama No 3 Triple A Line and B Line; the resort lists one lift, 名木山第3トリプル, and its map draws two lines",
+  "Sakka Kitaone Quad": "on the map as Sakka Kita One Quad (咲花北尾根クワッド)",
+  "Kitaone No.3 Pair": "on the map as Kita One No.3 Pair (北尾根第3ペア)"
+ },
+ "notes": "Two resort sources, both current: the 2026-27 trail map (one artwork in Japanese and English; legend 超上級者 ◆◆ black, 上級者 ◆ black, 中級者 ■ red, 初・中級者 green dashed, 初級者 green) and the typed course guide. Where they differ the harder is kept: the guide puts 北尾根コース with スカイライン as 中級, the map draws Kitaone Course black; the guide gives リーゼングラートコース, セントラルコース and 黒菱ゲレンデ as 中級・上級, the map draws them black. うさぎ新コース is named in the guide under 兎平ゲレンデ (上級) and drawn black. The forest-road detours (黒菱林道, パノラマ林道, ウスバ迂回路) are drawn green dashed, 初・中級者; the Japanese scheme has no level between green and red, the guide calls 黒菱林道 初級, so they stay green as OpenStreetMap has them. 展望コース (Tenbo, ◆◆ on the map, 上級 in the guide, 250 m) is not on our map: it drops from the top of the Usagidaira area beside the ski-area boundary, west of the top of リーゼンスラロームコース, and rejoins that run above Usagidaira. 白樺ゲレンデ北 and 白樺ゲレンデ南 are not listed: the guide calls 白樺 初級 with an intermediate bottom, the map draws two red lines and one green dashed line there, and OpenStreetMap's 白樺ゲレンデ北 has a green and a red piece, so neither name has one rating. The status list's 北尾根林道, 北尾根急斜面 上段・中段, 北尾根急斜面 下段 and 北尾根新コース are pieces of the Kitaone slope that OpenStreetMap does not name; the map draws the steep pieces black and OpenStreetMap already has the unnamed way 454576765 black. Olympic DH women (OpenStreetMap, red) is not on the resort's lists. Jumping Stadium Chair (OpenStreetMap) is the Hakuba ski-jump stadium lift, not on the resort's lift list."
 }

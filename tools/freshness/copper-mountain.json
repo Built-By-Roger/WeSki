@@ -16,18 +16,18 @@
   "fetched": "2026-11-18"
  },
  "osm": {
-  "built": "2026-11-23"
+  "built": "2026-12-21"
  },
  "terrain": {
   "source": "USGS 3DEP 1 m LiDAR DEM (public domain)"
  },
  "aerial": {
-  "date": "2026-12-15",
+  "date": "2026-12-21",
   "source": "naip"
  },
  "hand_check": {
-  "date": "2026-12-15",
-  "note": "docs/MOUNTAIN_CHECKLIST.md row"
+  "date": "2026-12-21",
+  "note": "#487 aerial pass (PR #617)"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

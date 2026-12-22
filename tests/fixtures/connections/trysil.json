@@ -1,14 +1,14 @@
 {
- "checked": "2026-12-13",
+ "checked": "2026-12-22",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
  "unreachable": {
-  "67": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
+  "67": "looked at 2026-12-22: OpenStreetMap's 67 starts about 475 m from any other run or lift (west of Skihytta, down to the Håvitrekket S7 bottom); the 2026-27 trail map draws 67 as a link from the Skihytta side, too small at 1920 pixels to place its top; left as mapped"
  },
  "dead_end": {},
  "outside_core": {},
  "lift_end": {},
  "uphill": {},
  "doubled": {
-  "(unnamed run 181) ~ 39": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
+  "(unnamed run 170) ~ 39": "looked at 2026-12-22: an unnamed green (OpenStreetMap way 1482018793) beside 39 in the Tussi beginner area at Turistsenteret; the base area has several short greens (21 Eventyr, 24, 60 on the resort's list) that the 1920-pixel map cannot tell apart, so it is left as mapped rather than hidden"
  }
 }

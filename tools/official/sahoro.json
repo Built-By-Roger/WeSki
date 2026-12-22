@@ -1,6 +1,6 @@
 {
  "source": "Sahoro Resort official course list (sahoro-resort.com/winter/ski/course-info, 21 courses with level); Japanese scheme: 初級者 green, 中級者 red, 上級者 black",
- "fetched": "2026-12-15",
+ "fetched": "2026-12-22",
  "runs": {
   "Center Bowl Way": 3,
   "Central Avenue": 2,
@@ -24,5 +24,6 @@
   "South Way": 3,
   "The Skirts Road": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "not_on_list_note": "Read again 2026-12-22: all 21 courses as before. Thrilling Course is not on the list and keeps its easy colour. The long unnamed ways 327565014 and 327565015 look like the rest of South Street (beginner) and North Avenue (intermediate) and have those colours already."
 }

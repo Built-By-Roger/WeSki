@@ -1,6 +1,6 @@
 {
- "source": "Castle Mountain 2026 trail maps, Gravenstafel Peak and Mount Haig (skimap.org maps 38072 and 38071), read by hand",
- "fetched": "2026-11-23",
+ "source": "Castle Mountain 2026 trail maps, Gravenstafel Peak and Mount Haig (skimap.org maps 38072 and 38071), read by hand; checked 2026-12-22 against Castle Mountain 25-26 trail maps, Gravenstafel Peak and Mount Haig (skicastle.ca/wintermaps, '25-26-Gravenstafel-Peak-Med-Res-Web' and '25-26-Mount-Haig-Med-Res-Web'), read by hand 2026-12-22 and the resort's own run list on its snow report (skicastle.ca/snowreport, Trail Status, 119 runs with difficulty icons, read 2026-12-22), which agrees with the maps on every run both name except Goat Glades (double black on the list) and rates the traverses the maps draw without a symbol",
+ "fetched": "2026-12-22",
  "runs": {
   "-1": 3,
   "-2": 3,
@@ -21,7 +21,9 @@
   "Centre": 1,
   "Chinook Lower": 2,
   "Chinook Upper": 2,
+  "Cinch Fork": 0,
   "Cinch Sluffs": 2,
+  "Cinch Traverse": 1,
   "Coach": 2,
   "Dawn": 1,
   "Deputy": 2,
@@ -32,6 +34,7 @@
   "Duke": 2,
   "Dusk": 2,
   "Easy Out": 2,
+  "Easy Ramp": 1,
   "Easy Street": 1,
   "Easy Way": 0,
   "Enchanted Forest": 2,
@@ -43,7 +46,7 @@
   "Ghost Rider Glades": 2,
   "Giddy Up": 1,
   "Goat Bowl": 2,
-  "Goat Glades": 2,
+  "Goat Glades": 3,
   "Goat Run": 2,
   "Haavy's Dream": 3,
   "Haig Bowl": 2,
@@ -72,6 +75,7 @@
   "North Star": 2,
   "Northern Delight": 2,
   "Northern Exposure": 2,
+  "Off Ramp": 2,
   "OK Corral": 2,
   "Outlaw": 2,
   "Outrider": 1,
@@ -84,6 +88,7 @@
   "Rabbit Flats": 0,
   "Ricochet": 2,
   "Rock-It": 2,
+  "Round-Up Traverse": 0,
   "S. Shotgun": 2,
   "Saddle Up": 2,
   "Sheriff": 2,
@@ -92,6 +97,9 @@
   "Showdown": 2,
   "Side Show": 2,
   "Sidewinder": 1,
+  "Skidaddle Traverse": 0,
+  "Skyline Traverse North": 1,
+  "Skyline Traverse South": 2,
   "South Bowl": 1,
   "Stage": 1,
   "Stagecoach Alley": 0,
@@ -126,14 +134,7 @@
   "Tamarack (Red) Chair"
  ],
  "confirm": {
-  "Skyline Traverse": "traverse drawn in red on the 2026 trail maps (no rating symbol)",
-  "Cinch Traverse": "traverse drawn in red on the 2026 trail maps (no rating symbol)",
-  "Cinch Fork": "traverse drawn in red on the 2026 trail maps (no rating symbol)",
-  "Round-Up Traverse": "traverse drawn in red on the 2026 Mount Haig map (no rating symbol)",
-  "Skidaddle Traverse": "traverse drawn in red on the 2026 Mount Haig map (no rating symbol)",
-  "Mid-Traverse": "traverse drawn in red on the 2026 Gravenstafel map (no rating symbol)",
-  "Off Ramp": "drawn in red at the top of the Tamarack chair on the 2026 Gravenstafel map (no rating symbol)",
-  "Easy Ramp": "drawn in red at the top of the Tamarack chair on the 2026 Gravenstafel map (no rating symbol)"
+  "Mid-Traverse": "traverse drawn in red on the 2026 Gravenstafel map (no rating symbol)"
  },
  "lifts_source": "Castle Mountain 2026 trail maps, Gravenstafel Peak and Mount Haig (skimap.org maps 38072 and 38071): lift names printed on the maps",
  "lifts_explained": {
@@ -142,5 +143,171 @@
   "Huckleberry Chair": "OpenStreetMap: Huckleberry Triple Chair",
   "Buckaroo": "OpenStreetMap: Buckaroo Carpet",
   "T-Rex T-Bar": "same name in OpenStreetMap"
+ },
+ "map_names": {
+  "Skidaddle Traverse": "Ski Daddle Traverse"
+ },
+ "changes": [
+  {
+   "run": "Goat Glades",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own run list on its snow report (skicastle.ca/snowreport, Trail Status, 119 runs with difficulty icons, read 2026-12-22): double black diamond; the 25-26 maps print a single diamond, and the harder rating is kept",
+   "date": "2026-12-22",
+   "method": "official list"
+  },
+  {
+   "run": "Cinch Traverse",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own run list on its snow report (skicastle.ca/snowreport, Trail Status, 119 runs with difficulty icons, read 2026-12-22): blue square (the maps draw it in red without a symbol)",
+   "date": "2026-12-22",
+   "method": "official list"
+  },
+  {
+   "run": "Easy Ramp",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own run list on its snow report (skicastle.ca/snowreport, Trail Status, 119 runs with difficulty icons, read 2026-12-22): blue square",
+   "date": "2026-12-22",
+   "method": "official list"
+  },
+  {
+   "run": "Off Ramp",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own run list on its snow report (skicastle.ca/snowreport, Trail Status, 119 runs with difficulty icons, read 2026-12-22): black diamond",
+   "date": "2026-12-22",
+   "method": "official list"
+  },
+  {
+   "run": "Skyline Traverse North",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own run list on its snow report (skicastle.ca/snowreport, Trail Status, 119 runs with difficulty icons, read 2026-12-22): Skyline Traverse North blue square, Skyline Traverse South black diamond; OpenStreetMap's one Skyline Traverse is split by way (north of the Tamarack top to North Peak and down; south to the Chutes and Far Chutes gates)",
+   "date": "2026-12-22",
+   "method": "way_names"
+  },
+  {
+   "run": "Skyline Traverse South",
+   "from": 0,
+   "to": 2,
+   "source": "as above",
+   "date": "2026-12-22",
+   "method": "way_names"
+  }
+ ],
+ "hide": {
+  "Low Roller": {
+   "reason": "a double black line beside Mountainside Road in OpenStreetMap; not on the 25-26 trail maps and not on the resort's run list",
+   "sources": [
+    "Castle Mountain 25-26 trail maps, Gravenstafel Peak and Mount Haig (skicastle.ca/wintermaps, '25-26-Gravenstafel-Peak-Med-Res-Web' and '25-26-Mount-Haig-Med-Res-Web'), read by hand 2026-12-22: no line of that name",
+    "the resort's own run list on its snow report (skicastle.ca/snowreport, Trail Status, 119 runs with difficulty icons, read 2026-12-22): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "High Roller": {
+   "reason": "a blue line beside Mountainside Road in OpenStreetMap; not on the 25-26 trail maps and not on the resort's run list",
+   "sources": [
+    "Castle Mountain 25-26 trail maps, Gravenstafel Peak and Mount Haig (skicastle.ca/wintermaps, '25-26-Gravenstafel-Peak-Med-Res-Web' and '25-26-Mount-Haig-Med-Res-Web'), read by hand 2026-12-22: no line of that name",
+    "the resort's own run list on its snow report (skicastle.ca/snowreport, Trail Status, 119 runs with difficulty icons, read 2026-12-22): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Hollywood": {
+   "reason": "a blue line from Mountainside Road down to Bronco in OpenStreetMap; not on the 25-26 trail maps and not on the resort's run list",
+   "sources": [
+    "Castle Mountain 25-26 trail maps, Gravenstafel Peak and Mount Haig (skicastle.ca/wintermaps, '25-26-Gravenstafel-Peak-Med-Res-Web' and '25-26-Mount-Haig-Med-Res-Web'), read by hand 2026-12-22: no line of that name",
+    "the resort's own run list on its snow report (skicastle.ca/snowreport, Trail Status, 119 runs with difficulty icons, read 2026-12-22): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Bandito Trees": {
+   "reason": "a double black tree line between Skyline Traverse and Mid-Traverse beside Bandito in OpenStreetMap; not on the 25-26 trail maps and not on the resort's run list",
+   "sources": [
+    "Castle Mountain 25-26 trail maps, Gravenstafel Peak and Mount Haig (skicastle.ca/wintermaps, '25-26-Gravenstafel-Peak-Med-Res-Web' and '25-26-Mount-Haig-Med-Res-Web'), read by hand 2026-12-22: no line of that name",
+    "the resort's own run list on its snow report (skicastle.ca/snowreport, Trail Status, 119 runs with difficulty icons, read 2026-12-22): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "4-5-6": {
+   "reason": "a blue line onto the Skidaddle Traverse near Bear's Paw in OpenStreetMap; not on the 25-26 trail maps and not on the resort's run list",
+   "sources": [
+    "Castle Mountain 25-26 trail maps, Gravenstafel Peak and Mount Haig (skicastle.ca/wintermaps, '25-26-Gravenstafel-Peak-Med-Res-Web' and '25-26-Mount-Haig-Med-Res-Web'), read by hand 2026-12-22: no line of that name",
+    "the resort's own run list on its snow report (skicastle.ca/snowreport, Trail Status, 119 runs with difficulty icons, read 2026-12-22): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Tower 5 Road": {
+   "reason": "a 36 m blue piece at the top of 4-5-6 in OpenStreetMap; not on the 25-26 trail maps and not on the resort's run list",
+   "sources": [
+    "Castle Mountain 25-26 trail maps, Gravenstafel Peak and Mount Haig (skicastle.ca/wintermaps, '25-26-Gravenstafel-Peak-Med-Res-Web' and '25-26-Mount-Haig-Med-Res-Web'), read by hand 2026-12-22: no line of that name",
+    "the resort's own run list on its snow report (skicastle.ca/snowreport, Trail Status, 119 runs with difficulty icons, read 2026-12-22): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "5-2": {
+   "reason": "a black line from 9-5 down to Whiskey Jack in OpenStreetMap; not on the 25-26 trail maps and not on the resort's run list",
+   "sources": [
+    "Castle Mountain 25-26 trail maps, Gravenstafel Peak and Mount Haig (skicastle.ca/wintermaps, '25-26-Gravenstafel-Peak-Med-Res-Web' and '25-26-Mount-Haig-Med-Res-Web'), read by hand 2026-12-22: no line of that name",
+    "the resort's own run list on its snow report (skicastle.ca/snowreport, Trail Status, 119 runs with difficulty icons, read 2026-12-22): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "TamShow": {
+   "reason": "a black link from Huckleberry Ridge to Tamarack in OpenStreetMap; not on the 25-26 trail maps and not on the resort's run list",
+   "sources": [
+    "Castle Mountain 25-26 trail maps, Gravenstafel Peak and Mount Haig (skicastle.ca/wintermaps, '25-26-Gravenstafel-Peak-Med-Res-Web' and '25-26-Mount-Haig-Med-Res-Web'), read by hand 2026-12-22: no line of that name",
+    "the resort's own run list on its snow report (skicastle.ca/snowreport, Trail Status, 119 runs with difficulty icons, read 2026-12-22): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Luko's Lane": {
+   "reason": "a black line onto the Skyline Traverse near Tamarack in OpenStreetMap; not on the 25-26 trail maps and not on the resort's run list",
+   "sources": [
+    "Castle Mountain 25-26 trail maps, Gravenstafel Peak and Mount Haig (skicastle.ca/wintermaps, '25-26-Gravenstafel-Peak-Med-Res-Web' and '25-26-Mount-Haig-Med-Res-Web'), read by hand 2026-12-22: no line of that name",
+    "the resort's own run list on its snow report (skicastle.ca/snowreport, Trail Status, 119 runs with difficulty icons, read 2026-12-22): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Turtleshell": {
+   "reason": "a blue line onto South Bowl in OpenStreetMap; not on the 25-26 trail maps and not on the resort's run list",
+   "sources": [
+    "Castle Mountain 25-26 trail maps, Gravenstafel Peak and Mount Haig (skicastle.ca/wintermaps, '25-26-Gravenstafel-Peak-Med-Res-Web' and '25-26-Mount-Haig-Med-Res-Web'), read by hand 2026-12-22: no line of that name",
+    "the resort's own run list on its snow report (skicastle.ca/snowreport, Trail Status, 119 runs with difficulty icons, read 2026-12-22): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Joe's Cafe": {
+   "reason": "a blue link from South Bowl to Easy Street in OpenStreetMap; not on the 25-26 trail maps and not on the resort's run list",
+   "sources": [
+    "Castle Mountain 25-26 trail maps, Gravenstafel Peak and Mount Haig (skicastle.ca/wintermaps, '25-26-Gravenstafel-Peak-Med-Res-Web' and '25-26-Mount-Haig-Med-Res-Web'), read by hand 2026-12-22: no line of that name",
+    "the resort's own run list on its snow report (skicastle.ca/snowreport, Trail Status, 119 runs with difficulty icons, read 2026-12-22): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Lockey's Getaway": {
+   "reason": "a blue line from Shotgun to the freestyle site in OpenStreetMap; not on the 25-26 trail maps and not on the resort's run list",
+   "sources": [
+    "Castle Mountain 25-26 trail maps, Gravenstafel Peak and Mount Haig (skicastle.ca/wintermaps, '25-26-Gravenstafel-Peak-Med-Res-Web' and '25-26-Mount-Haig-Med-Res-Web'), read by hand 2026-12-22: no line of that name",
+    "the resort's own run list on its snow report (skicastle.ca/snowreport, Trail Status, 119 runs with difficulty icons, read 2026-12-22): not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Schusse": {
+   "reason": "a blue line from The Meadows to North Road in OpenStreetMap; not on the 25-26 trail maps and not on the resort's run list",
+   "sources": [
+    "Castle Mountain 25-26 trail maps, Gravenstafel Peak and Mount Haig (skicastle.ca/wintermaps, '25-26-Gravenstafel-Peak-Med-Res-Web' and '25-26-Mount-Haig-Med-Res-Web'), read by hand 2026-12-22: no line of that name",
+    "the resort's own run list on its snow report (skicastle.ca/snowreport, Trail Status, 119 runs with difficulty icons, read 2026-12-22): not listed"
+   ],
+   "kind": "not_on_map"
+  }
+ },
+ "notes": {
+  "Shotgun and Shotgun Lower": "OpenStreetMap's names for the stretch N. Shotgun and S. Shotgun share down to North Road; black like both, left as drawn",
+  "connectors": "1st Cutoff, 2nd Cutoff, Q-tip, Funk's Bowl exit, Whiskey Jack access, the two Sideshow accesses and the sled access are short OpenStreetMap links between listed runs, left as drawn",
+  "Freestyle Competition Site": "shown in the 25-26 map legend and on the Gravenstafel map",
+  "Mid-Traverse": "drawn in red without a symbol on the 25-26 Gravenstafel map and not on the run list; OpenStreetMap's green kept (see confirm)",
+  "Minus 3": "the 25-26 Gravenstafel map draws the Skyline Traverse on past -2 to one more double black line at the far end of the Far Chutes, without a name; the run list names only Zero, Minus One and Minus Two, so OpenStreetMap's Minus 3 is kept, double black, unlisted"
  }
 }

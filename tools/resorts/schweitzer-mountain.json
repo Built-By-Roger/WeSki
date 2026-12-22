@@ -58,5 +58,66 @@
  "links_notes": {
   "trail:Phineas Forest (bottom) -> trail:Springboard": "2026-11-24: Phineas Forest (glade) ends about 500 m short of the run-out the Outback Bowl map shows it flowing into; joined downhill (1289 m to 1262 m) to the bottom of Springboard, which leads to the Outback Inn base",
   "Colburn Triple (top) -> Great Escape Quad (top)": "2026-11-24: both lifts end at the Sky House on the summit (about 180 m apart); from the Great Escape top the Great Divide leads back to the village, so the Outback Bowl lifts (Colburn, Cedar Park, Stella, Idyle Our T-Bar) are joined to the front side here; before, no way led back from the back side"
- }
+ },
+ "extra_trails": [
+  {
+   "name": "Misfortune",
+   "pts": [
+    [
+     -116.633136,
+     48.379759
+    ],
+    [
+     -116.632453,
+     48.380196
+    ],
+    [
+     -116.631692,
+     48.380564
+    ],
+    [
+     -116.630902,
+     48.380909
+    ],
+    [
+     -116.630103,
+     48.381246
+    ],
+    [
+     -116.629251,
+     48.381526
+    ],
+    [
+     -116.628338,
+     48.381726
+    ]
+   ]
+  },
+  {
+   "name": "North Ridge",
+   "pts": [
+    [
+     -116.634103,
+     48.381332
+    ],
+    [
+     -116.63551,
+     48.383642
+    ],
+    [
+     -116.6372,
+     48.3858
+    ],
+    [
+     -116.638152,
+     48.387668
+    ],
+    [
+     -116.638249,
+     48.388954
+    ]
+   ]
+  }
+ ],
+ "extra_note": "Two runs on the resort's 2025-26 Outback Bowl trail map and its live status feed that OpenStreetMap does not have, drawn 2026-12-22 as approximate lines: Misfortune (double black) between Whiplash and Lakeside Chutes, where the trail map draws it, and North Ridge (blue) along the ridge from the top of the Colburn Triple to the foot of the Idyle Our T-Bar. Not checked on the ground; replace them when OpenStreetMap maps these runs."
 }

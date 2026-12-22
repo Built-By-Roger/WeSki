@@ -1,6 +1,6 @@
 {
- "source": "Pine Mountain trail map 2025",
- "fetched": "2026-12-14",
+ "source": "Pine Mountain trail map (the PDF on pinemountainresort.com, read 2026-12-22)",
+ "fetched": "2026-12-22",
  "runs": {
   "Birch": 0,
   "Birch Access": 0,
@@ -15,7 +15,28 @@
   "Off The Grid": 1,
   "Spruce": 0,
   "Trepp's Trip": 1,
-  "Upper Oak": 2
+  "Upper Oak": 2,
+  "Here to There": 1,
+  "Kiwanis": 1,
+  "East Glade": 1,
+  "Panorama": 0,
+  "Irving's Ravine": 0,
+  "Meadows Learning Area": 0,
+  "Open Slope": 2,
+  "Hematite": 2,
+  "West Wall": 2,
+  "Turbulence": 3,
+  "C'est La Vie": 3,
+  "Ying": 3,
+  "Yang": 3,
+  "Adrenaline": 3,
+  "Compromise": 3,
+  "Ricochet": 3,
+  "Bonzai": 3
  },
- "blue_black": []
+ "blue_black": [],
+ "kept_harder": {
+  "Here to There": "Green circle on the map; ours is blue and stays so."
+ },
+ "not_on_list_note": "Boneyard and Fred's Folly are freestyle runs without a level and keep blue. Bulldozer Hill is the ski jump. Cub's Corner and Cut Across are not on ours under those names."
 }

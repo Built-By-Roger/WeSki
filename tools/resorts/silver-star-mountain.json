@@ -54,6 +54,24 @@
   "Abbot's Gulch": "Abbott's Gulch",
   "Freefall": "Free Fall",
   "Rusty Whistle": "Russty Whistle",
-  "FIS": "F.I.S."
- }
+  "FIS": "F.I.S.",
+  "Cloud Nine": "Cloud 9"
+ },
+ "way_names": {
+  "66207990": "Bronco's Pitch",
+  "66210585": "Jimmie's Home Run",
+  "101479152": "Jimmie's Home Run",
+  "101479140": "Jimmie's Home Run",
+  "66110760": "Spirit Bowl",
+  "874484356": "The Beginner Zone",
+  "874484357": "The Beginner Zone"
+ },
+ "way_names_notes": "OpenStreetMap's Bucked Off is the trail map's blue Bronco's Pitch (from the foot of U2 down beside Nirvana to Putnam Creek, 237 m against the feed's 225 m); three unnamed blue pieces from Ridge Run down between Solitude and Ridge Run to Attridge Run Out are Jimmie's Home Run (feed: blue, 250 m); Spirit Bowl West is the lower branch of Spirit Bowl from Holy Smokes; Zone North and Zone South are the slopes of The Beginner Zone by the Discovery Carpet, named so on the trail map (checked 2026-12-22)",
+ "links": [
+  [
+   "trail:#1027262811 (bottom)",
+   "trail:#101479153"
+  ]
+ ],
+ "links_note": "the trail map draws Attridge Run Out as one green line down to the Attridge Chair base; OpenStreetMap leaves an 80 m gap between two of its pieces, which only the unlisted Lonestar line (hidden: not on the trail map or the resort's feed) bridged (checked 2026-12-22)"
 }

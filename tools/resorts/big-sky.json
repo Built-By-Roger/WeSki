@@ -41,12 +41,14 @@
  ],
  "isolated_lifts_note": "Two platters south-east of the Lewis and Clark area with no mapped run from their tops (OpenStreetMap 773673147, 773673148); likely private club lifts. Check against the resort's lift list.",
  "way_names": {
-  "770562277": "Lady Yaya",
+  "770562277": "Half Moon",
   "1461440208": "Three Forks 1",
   "1461440214": "Three Forks 2",
   "1461440218": "Three Forks 3",
   "1461440220": "Three Forks 1",
-  "1461982318": "Secret Meadow"
+  "1461982318": "Secret Meadow",
+  "1461440226": "Lady Yaya",
+  "1467806478": "Class 5"
  },
  "extra_trails": [
   {
@@ -192,6 +194,37 @@
     [-111.42272, 45.27925]
    ],
    "why": "Big Sky 2026-27 trail map (skimap.org 48804): placed from 13 control points (median error 186 m), then moved onto the open strip in the 1 m canopy height map (Meta/WRI) not taken by another run: tree cover on the line 1% (29% before), moved 27 m on average"
+  },
+  {
+   "name": "Class 6",
+   "pts": [
+    [-111.442527, 45.283785],
+    [-111.442294, 45.28394],
+    [-111.442067, 45.284112],
+    [-111.441881, 45.284307],
+    [-111.44177, 45.284524],
+    [-111.441738, 45.284746],
+    [-111.441675, 45.284972],
+    [-111.441556, 45.285193],
+    [-111.441424, 45.285411],
+    [-111.441309, 45.285633],
+    [-111.441207, 45.285857],
+    [-111.441124, 45.286085],
+    [-111.441047, 45.286313],
+    [-111.440978, 45.286456]
+   ],
+   "why": "Big Sky 2026-27 trail map (skimap.org 48804): the chute painted between Class 5 and Rock Creek (order east to west: Rock Creek, Class 6, Class 5, Class 4). Drawn midway between Rock Creek (1467806476) and the unnamed chute 1467806478 (Class 5), about 33-49 m from each, from the ridge traverse 1461440207 down to the traverse 1461440209; placed with a local fit through 33 lift-end ties and 37 named-run label pairs (median leave-one-out error about 47 px, roughly 60-130 m), then checked on the 17 m terrain (never climbs more than 2 m) and kept 15 m or more from other runs. Approximate (about 40 m across the chute). Crosses only the area outlines Headwaters Hiking Area, Stillwater Bowl and A-Z Chutes, as its neighbours do."
+  },
+  {
+   "name": "Final Final",
+   "pts": [
+    [-111.448536, 45.290505],
+    [-111.44862, 45.2911],
+    [-111.4486, 45.2918],
+    [-111.44858, 45.2923],
+    [-111.44853, 45.292629]
+   ],
+   "why": "Big Sky 2026-27 trail map (skimap.org 48804): short run painted from Jack Rabbit down to White Bark, beside Clark's, west of Trembler. Drawn from Jackrabbit (672805070) to Whitebark (672805478), about 21 m from Trembler at its closest; placed with a local fit through 33 lift-end ties and 37 named-run label pairs (median leave-one-out error about 47 px, roughly 60-130 m), then checked on the 17 m terrain (never climbs more than 2 m) and kept 15 m or more from other runs. Approximate (about 60 m)."
   }
  ],
  "links_notes": {
@@ -201,7 +234,9 @@
   "Employee Housing",
   "Alpenglow Home",
   "Gateway Condos",
-  "Lone Moose Meadows"
+  "Lone Moose Meadows",
+  "The Huntley Lodge",
+  "Moonlight Gate"
  ],
  "links": [
   [
@@ -212,5 +247,39 @@
    "trail:Summit Direct (bottom)",
    "trail:Deepwater Bowl"
   ]
- ]
+ ],
+ "way_names_notes": {
+  "770562277": "2026-12-21: the 2026-27 trail map (skimap.org 48804) paints Half Moon from Blue Moon to the Challenger base, which is this way; Lady Yaya is the way that joins it from higher on Blue Moon (1461440226). Both rated black by the resort.",
+  "1467806478": "2026-12-21: unnamed extreme chute in the slot the trail map paints Class 5 (east to west: Rock Creek, Class 6, Class 5, Class 4)."
+ },
+ "split_ways": {
+  "614048971": [
+   [-111.45187, 45.28625],
+   "",
+   "Oxbow"
+  ]
+ },
+ "split_ways_notes": {
+  "614048971": "2026-12-21: the 2026-27 trail map ends Rips (double black) where the Great Falls Gully connector meets it, and labels the line below Oxbow (black diamond) down to Horseshoe."
+ },
+ "way_pts": {
+  "1462099835": {
+   "pts": [
+    [-111.447919, 45.267899],
+    [-111.447658, 45.267696],
+    [-111.447485, 45.267563],
+    [-111.447246, 45.267356],
+    [-111.447105, 45.267209],
+    [-111.446904, 45.266982],
+    [-111.446778, 45.266824],
+    [-111.446603, 45.266577],
+    [-111.446512, 45.266401],
+    [-111.446376, 45.266141],
+    [-111.446265, 45.26598],
+    [-111.446136, 45.265727]
+   ],
+   "len": 282,
+   "why": "naip photo: drawn 12.3 m beside the cut run"
+  }
+ }
 }

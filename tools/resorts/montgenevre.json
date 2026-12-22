@@ -55,5 +55,8 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "drop_ways": {
+  "1033917563": "2026-12-22: a short Chaberton piece (2022) lying on the last stretch of the blue Ch. du Rocher Rouge and ending on its last two nodes; the two other Chaberton ways carry the black run. Drawn on top, it made 17 m of the blue track black, so directions for a blue skier would avoid the whole track. The live map left it out too"
  }
 }

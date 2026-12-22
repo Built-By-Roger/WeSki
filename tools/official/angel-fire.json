@@ -1,6 +1,6 @@
 {
- "source": "Angel Fire 2026-27 trail map by James Niehues (skimap.org/skimaps/view/49280), read by hand from enlarged crops",
- "fetched": "2026-11-23",
+ "source": "Angel Fire 2026-27 trail map by James Niehues, the resort's own image (angelfireresort.com/wp-content/uploads/2026/11/AFR_mapART_w2627_102826_legend-A60webv3.jpg, 2560x1695, byte-identical to skimap.org/skimaps/view/49280), labels read by hand from enlarged crops on 2026-11-23 and again 2026-12-22; the resort's Mountain Stats page (angelfireresort.com/activities/winter-activities/skiing-and-snowboarding/mountain-stats/, read 2026-12-22): lift counts by kind, glade areas rated Most Difficult, Hell's Gate and Turbulence rated Most Difficult, use extra caution",
+ "fetched": "2026-12-22",
  "runs": {
   "Alley": 1,
   "Angel Food": 0,
@@ -33,6 +33,7 @@
   "Free Flight": 1,
   "Glory Hole": 2,
   "Go Round": 0,
+  "Grouse Blitz": 2,
   "Gully Cut-Off": 1,
   "Gusto Grande": 1,
   "Hallelujah": 0,
@@ -41,6 +42,7 @@
   "Heaven Sent": 1,
   "Heck No": 1,
   "Hell's Bells": 2,
+  "Hell's Gate": 3,
   "Highway": 0,
   "Hully Gully": 1,
   "I-25": 1,
@@ -94,6 +96,7 @@
   "Upper Domingo": 2,
   "Upper El Sol": 2
  },
+ "changes": [],
  "blue_black": [],
  "not_runs": {
   "Liberation Park": "terrain park",
@@ -111,18 +114,79 @@
   "Southwest Flyer"
  ],
  "lifts_explained": {
-  "Lift #1": "a chair labelled Lift #1 near Dream Catcher at the east base; OpenStreetMap has two short chairs there, Dream Catcher and Lift #2, so the names are not matched one to one",
+  "Lift #1": "a double chair labelled Lift #1 beside the Dream Catcher run at the east base; OpenStreetMap's 'Dream Catcher' chair (way 63707920, 310 m) lies along the Dream Catcher run, so it is this lift. OpenStreetMap's second base chair, 'Lift #2' (way 257379456), is hidden: see hide",
   "Polar Express Carpet": "carpet at the base (OpenStreetMap: Lower Magic Carpet #1)",
   "Ski School Carpet": "carpet at the base (OpenStreetMap: Upper Magic Carpet #2)"
  },
  "hide": {
-  "Abandonded Ski Run": "marked abandoned in OpenStreetMap; not on the 2026-27 trail map",
-  "Ridge Road (Abandonded)": "marked abandoned in OpenStreetMap; not on the 2026-27 trail map",
-  "Short Chute (Abandonded)": "marked abandoned in OpenStreetMap; not on the 2026-27 trail map",
-  "Tea Time (Abandonded)": "marked abandoned in OpenStreetMap; not on the 2026-27 trail map",
-  "Thumper (Abandonded)": "marked abandoned in OpenStreetMap; not on the 2026-27 trail map"
+  "Abandonded Ski Run": {
+   "reason": "marked abandoned in OpenStreetMap; not on the 2026-27 trail map",
+   "sources": [
+    "Angel Fire 2026-27 trail map by James Niehues, the resort's own image (angelfireresort.com/wp-content/uploads/2026/11/AFR_mapART_w2627_102826_legend-A60webv3.jpg, 2560x1695, byte-identical to skimap.org/skimaps/view/49280), labels read by hand from enlarged crops on 2026-11-23 and again 2026-12-22: not drawn or labelled",
+    "OpenStreetMap, downloaded 2026-12-22: the way's own name marks it abandoned (\"Abandonded\")"
+   ],
+   "kind": "not_on_map"
+  },
+  "Ridge Road (Abandonded)": {
+   "reason": "marked abandoned in OpenStreetMap; not on the 2026-27 trail map",
+   "sources": [
+    "Angel Fire 2026-27 trail map by James Niehues, the resort's own image (angelfireresort.com/wp-content/uploads/2026/11/AFR_mapART_w2627_102826_legend-A60webv3.jpg, 2560x1695, byte-identical to skimap.org/skimaps/view/49280), labels read by hand from enlarged crops on 2026-11-23 and again 2026-12-22: not drawn or labelled",
+    "OpenStreetMap, downloaded 2026-12-22: the way's own name marks it abandoned (\"Abandonded\")"
+   ],
+   "kind": "not_on_map"
+  },
+  "Short Chute (Abandonded)": {
+   "reason": "marked abandoned in OpenStreetMap; not on the 2026-27 trail map",
+   "sources": [
+    "Angel Fire 2026-27 trail map by James Niehues, the resort's own image (angelfireresort.com/wp-content/uploads/2026/11/AFR_mapART_w2627_102826_legend-A60webv3.jpg, 2560x1695, byte-identical to skimap.org/skimaps/view/49280), labels read by hand from enlarged crops on 2026-11-23 and again 2026-12-22: not drawn or labelled",
+    "OpenStreetMap, downloaded 2026-12-22: the way's own name marks it abandoned (\"Abandonded\")"
+   ],
+   "kind": "not_on_map"
+  },
+  "Tea Time (Abandonded)": {
+   "reason": "marked abandoned in OpenStreetMap; not on the 2026-27 trail map",
+   "sources": [
+    "Angel Fire 2026-27 trail map by James Niehues, the resort's own image (angelfireresort.com/wp-content/uploads/2026/11/AFR_mapART_w2627_102826_legend-A60webv3.jpg, 2560x1695, byte-identical to skimap.org/skimaps/view/49280), labels read by hand from enlarged crops on 2026-11-23 and again 2026-12-22: not drawn or labelled",
+    "OpenStreetMap, downloaded 2026-12-22: the way's own name marks it abandoned (\"Abandonded\")"
+   ],
+   "kind": "not_on_map"
+  },
+  "Thumper (Abandonded)": {
+   "reason": "marked abandoned in OpenStreetMap; not on the 2026-27 trail map",
+   "sources": [
+    "Angel Fire 2026-27 trail map by James Niehues, the resort's own image (angelfireresort.com/wp-content/uploads/2026/11/AFR_mapART_w2627_102826_legend-A60webv3.jpg, 2560x1695, byte-identical to skimap.org/skimaps/view/49280), labels read by hand from enlarged crops on 2026-11-23 and again 2026-12-22: not drawn or labelled",
+    "OpenStreetMap, downloaded 2026-12-22: the way's own name marks it abandoned (\"Abandonded\")"
+   ],
+   "kind": "not_on_map"
+  },
+  "Upper Lucky #7 (Closed)": {
+   "reason": "an 85 m piece above Lucky #7 that OpenStreetMap names as closed; the 2026-27 trail map draws Lucky #7 only from Old Bo' down, with nothing above it",
+   "sources": [
+    "Angel Fire 2026-27 trail map by James Niehues, the resort's own image (angelfireresort.com/wp-content/uploads/2026/11/AFR_mapART_w2627_102826_legend-A60webv3.jpg, 2560x1695, byte-identical to skimap.org/skimaps/view/49280), labels read by hand from enlarged crops on 2026-11-23 and again 2026-12-22: Lucky #7 starts at Old Bo', no upper part drawn",
+    "OpenStreetMap, downloaded 2026-12-22: the way's own name marks it closed (\"Upper Lucky #7 (Closed)\", grooming backcountry)"
+   ],
+   "kind": "not_on_map"
+  },
+  "Lift #2": {
+   "reason": "a double chair in OpenStreetMap (way 257379456) from the east base to the top of Exhibition that the resort no longer shows: the 2026-27 trail map draws no lift there, and the resort's Mountain Stats page counts two double chairs, which the trail map names Lift #1 and Lift #3",
+   "sources": [
+    "Angel Fire 2026-27 trail map by James Niehues, the resort's own image (angelfireresort.com/wp-content/uploads/2026/11/AFR_mapART_w2627_102826_legend-A60webv3.jpg), read 2026-12-22: no lift between the east base and the Exhibition top; the only base double is Lift #1 beside Dream Catcher",
+    "the resort's Mountain Stats page (angelfireresort.com/activities/winter-activities/skiing-and-snowboarding/mountain-stats/, read 2026-12-22): 2 double chairs in all, and Lift #3 (the trail map's double at Liberation Park) is one of them"
+   ],
+   "kind": "not_on_map"
+  }
  },
  "kept_harder": {
-  "Bominable": "the trail map read green on one look and OpenStreetMap says blue; not confirmed on a close look, so the harder rating is kept"
+  "Bominable": "the 2026-27 trail map labels it green (checked again on an enlarged crop 2026-12-22: a green label, no blue); OpenStreetMap says blue. Only one resort source names it (the trail map; skimap.org's copy is the same file), so the harder rating is kept until the resort's trail status list confirms green"
+ },
+ "notes_2026_12_22": {
+  "Grouse Blitz": "a short black connector under the 10,500 ft label at the Rake's Rider top, plain label with no symbol, rated by its black line. OpenStreetMap has no way by that name; the line drawn for it 2026-12-22 (extra_trails) lies on OpenStreetMap's short Hell's Bells piece at the Rake's Rider top (way 1352385828), which now carries both names (both black). The unnamed black way 800290552 lies above the Lift #3 bottom, and 'Rakes Rider Gully Cut' (1469348586) runs beside the Lift #3 bottom, so neither is where the map draws Grouse Blitz; both keep their ratings",
+  "Hell's Gate": "glade between Turbulence and Grouse Blitz, double diamond on the map, and named as Most Difficult, use extra caution on the Mountain Stats page; not in OpenStreetMap, drawn 2026-12-22 as an approximate glade line (extra_trails)",
+  "trail status list": "angelfireresort.com/trail-and-lift-status/ showed 'Pending update. Updates are made at 5 a.m. MST' for lifts and trails when read (2026-12-22 07:50 UTC). Not needed for this check: Bominable keeps the harder rating, and the hides of Upper Lucky #7 and Lift #2 have two sources each. Reading it later could settle Bominable (green on the trail map)",
+  "Kofler's Run": "blue on the 2026-27 trail map, between Deer Glade and Lucky #7 below Old Bo'. Not drawn: OpenStreetMap's Lucky #7 crosses under the new Angel Express line about 100 m below Old Bo', so the strip where the map puts Kofler's Run is about 100 m wide and closes within about 110 m, and the USGS NAIP photo (taken before the 2026 lift) shows no cut run there, only forest. A line would be a guess on top of Lucky #7 and Deer Glade",
+  "Angel Food, Ridge Run": "Angel Food is OpenStreetMap's 'Valley' (way 776370487) and the lower part of Ridge Run is its 'High Road' (776370485), renamed by way_names in the config: same place on the trail map",
+  "Corkscrew": "the trail map labels Corkscrew on the line below the Gusto Grande / Lower Bodacious junction down to Lower Domingo; OpenStreetMap draws that stretch as the end of Gusto Grande, which now carries both names (both blue)",
+  "Lift #2": "hidden with two resort sources (trail map and Mountain Stats page). Exhibition and Park Avenue are still reached from Old Bo' and Ridge Run",
+  "The Steeps": "the trail map draws it from the Gully Cut-Off and Alley junction past the Lift #3 bottom to the Rake's Rider top; OpenStreetMap draws that stretch as the top of Hell's Bells, which now carries both names (blue and black: the stretch takes the harder)"
  }
 }

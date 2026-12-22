@@ -1,6 +1,6 @@
 {
- "source": "Camp Fortune trail map 2025 (skimap 36686), legend",
- "fetched": "2026-12-14",
+ "source": "the resort's typed conditions list with a level sign for each run (campfortune.com, read 2026-12-22); before that its 2025 trail map (skimap 36686)",
+ "fetched": "2026-12-22",
  "runs": {
   "Alexander": 1,
   "Allen's Alley": 0,
@@ -26,7 +26,8 @@
   "Skyway": 1,
   "Slalom": 2,
   "Sparks": 1,
-  "Swan Dive": 3
+  "Swan Dive": 3,
+  "Off-Piste": 1
  },
  "blue_black": []
 }

@@ -1,6 +1,6 @@
 {
- "source": "Brentonico Ski piste map 2022-25 (skimap.org 34153): numbered list with names in run colours",
- "fetched": "2026-12-15",
+ "source": "Brentonico Ski's typed piste list (www.brentonicoski.com/it/skislopes/index, read 2026-12-22): number, name and colour of the pistes open to this season's list; and the resort's ski map (www.brentonicoski.com/images/skimapHD.jpg, read 2026-12-22), whose legend prints every piste's number and name in its colour. The two agree wherever both have a piste.",
+ "fetched": "2026-12-22",
  "runs": {
   "Bellavista": 1,
   "Collegamento Momo - Polsa": 1,
@@ -13,7 +13,18 @@
   "Polsa 1": 2,
   "Rosa del sole": 3,
   "San Valentino Nord": 2,
-  "Variante Rosa del sole": 2
+  "Variante Rosa del sole": 2,
+  "Malga Vignola": 4,
+  "Mosee": 4,
+  "Momo": 3,
+  "San Valentino Sud": 2,
+  "Collegamento Momo - Montagnola": 2,
+  "Collegamento Montagnola - Momo": 4,
+  "Campeggio": 2,
+  "Cronel": 2,
+  "Vallette": 2,
+  "Diretta Bucaneve": 2,
+  "Polsa 2": 2
  },
  "scheme": "colour",
  "lifts": [
@@ -24,5 +35,70 @@
   "Momo (skilift)",
   "Montagnola (seggiovia 4p)",
   "Rosa del sole (seggiovia 4p)"
+ ],
+ "way_ratings": {
+  "1341472668": 2,
+  "197898880": 2,
+  "1047165602": 3,
+  "1047170987": 1,
+  "187161118": 1,
+  "1047165601": 4
+ },
+ "way_ratings_note": "1341472668 is the resort's 15 Raccordo Montagnola-Momo (red); 197898880 (San Valentino Sud) is one of the two red pistes 24 and 25 towards the Passo; 1047165602 is 18 Momo (black). 1047170987 and 187161118 are the beginner slopes at Polsa and San Valentino: green on the map, blue on the typed list, blue kept.",
+ "not_on_list_note": "Names on our map that the resort does not use: Campeggio, Cronel, Vallette, Diretta Bucaneve, Polsa 2 and San Valentino Sud. They lie among the resort's red pistes 9, 10, 12 and 24 to 33 and are red (San Valentino Sud from the next build). Which is which needs the rebuild's position check. Mosee (28, black), Malga Vignola (17, red) and Raccordo Montagnola-Momo (15, red) are on the map but not on this season's typed list.",
+ "lifts_source": "the resort's ski map (www.brentonicoski.com/images/skimapHD.jpg, read 2026-12-22): 4 lifts and 3 beginner conveyors",
+ "lifts_note": "Ancora (surface lift, way 67883209, 920 m) is not on the resort's map: one source, so not hidden.",
+ "signs_note": "The resort uses European piste colours and our map draws them that way: red as red, blue as blue.",
+ "changes": [
+  {
+   "run": "Collegamento Momo - Montagnola (way 1341472668)",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's ski map (www.brentonicoski.com/images/skimapHD.jpg, read 2026-12-22): 15 Raccordo Montagnola-Momo, red",
+   "date": "2026-12-22",
+   "method": "made harder"
+  },
+  {
+   "run": "San Valentino Sud (way 197898880)",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's ski map (www.brentonicoski.com/images/skimapHD.jpg, read 2026-12-22) and Brentonico Ski's typed piste list (www.brentonicoski.com/it/skislopes/index, read 2026-12-22): 24 San Valentino Nord and 25 Postemon, the only pistes there, are both red",
+   "date": "2026-12-22",
+   "method": "made harder"
+  },
+  {
+   "run": "Momo (way 1047165602)",
+   "from": 3,
+   "to": 2,
+   "source": "Brentonico Ski's typed piste list (www.brentonicoski.com/it/skislopes/index, read 2026-12-22): 18 Momo, black; the map legend prints 18 Pista Momo in black too",
+   "date": "2026-12-22",
+   "method": "typed list, exact name, the only piste of that name; drawn as an unprepared route until now, black from the next build"
+  }
+ ],
+ "held_changes": [
+  {
+   "run": "Malga Vignola (way 1047419046)",
+   "from": 3,
+   "to": 1,
+   "source": "the resort's ski map (www.brentonicoski.com/images/skimapHD.jpg, read 2026-12-22): 17 Malga vignola, red",
+   "date": "2026-12-22",
+   "method": "not applied: missing from this season's typed list, so it may not be prepared; ski route kept"
+  },
+  {
+   "run": "Collegamento Montagnola - Momo (way 1047165601)",
+   "from": 3,
+   "to": 1,
+   "source": "the resort's ski map (www.brentonicoski.com/images/skimapHD.jpg, read 2026-12-22): 15 Raccordo Montagnola-Momo, red",
+   "date": "2026-12-22",
+   "method": "not applied: missing from this season's typed list; ski route kept"
+  },
+  {
+   "run": "Mosee (way 88222209)",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's ski map (www.brentonicoski.com/images/skimapHD.jpg, read 2026-12-22): 28 Mosee, black",
+   "date": "2026-12-22",
+   "method": "not applied: missing from this season's typed list; ski route kept"
+  }
  ]
 }
