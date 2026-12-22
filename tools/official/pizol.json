@@ -1,6 +1,6 @@
 {
- "source": "Pizol piste report (infosnow.ch, the resort status page): piste number, name and colour icon",
- "fetched": "2026-11-18",
+ "source": "Pizol piste report (infosnow.ch/~apgmontagne/?lang=de&id=47&tab=web-wi, the resort's status page, 'Letzte Änderung: 22.12.2026 12:46'): piste number, name and colour icon (13 blue, 14 red, 15 black, 16 yellow = ski route). Earlier read 2026-11-18",
+ "fetched": "2026-12-22",
  "scheme": "colour",
  "runs": {
   "Prodboden": 1,
@@ -40,7 +40,9 @@
   "Schwarzwald": 4,
   "Kappeler": 1,
   "Obersäss": 1,
-  "Mittelsäss": 1
+  "Mittelsäss": 1,
+  "Tritt - Zanuz": 2,
+  "See Egg - Tritt": 2
  },
  "blue_black": [],
  "numbers": {
@@ -105,5 +107,11 @@
   "6er - Sessel Schwamm": "the map's Schwammbahn (six-seat chair, OpenStreetMap way 555311975)",
   "Gondelbahn Wangs - Maienberg - Furt": "the map's Wangs-Maienberg-Furt gondola",
   "Riderlift Riderpark": "the map's Riderslift (rope tow at the Riderpark, Pardiel)"
- }
+ },
+ "runs_note": "The 2026-12-22 report adds two red pistes, 12b Tritt - Zanuz and 13b See Egg - Tritt; every other piste has the same colour as on 2026-11-18.",
+ "left_untraced": {
+  "Tritt - Zanuz": "12b, red, new on the 2026-12-22 report; no line of that name in OpenStreetMap",
+  "See Egg - Tritt": "13b, red, new on the 2026-12-22 report; no line of that name in OpenStreetMap"
+ },
+ "left_untraced_note": "Listed runs with no named line in OpenStreetMap; placing them from the resort's drawn map is left for a later pass (owner item)."
 }
