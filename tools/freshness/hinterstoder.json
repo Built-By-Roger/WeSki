@@ -3,12 +3,12 @@
  "name": "Skigebiet Hinterstoder",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": "https://winter.intermaps.com/hinterstoder/data (fetched 2026-12-15) interactive map data: piste number, name and difficulty (easy blue, medium red, difficult black, ski routes); one name over runs of two colours takes the harder",
-  "url": null,
+  "year": 2023,
+  "source": "Hinterstoder (Höss) piste map 2023 (skimap.org map 26949), runs numbered on coloured discs, read by hand 2026-12-22 by two independent readers; the map has no legend, colours read by the Austrian scheme (blue easy, red medium, black difficult, red diamond with dashed line ski route)",
+  "url": "https://skimap.org/skimaps/view/26949",
   "skimap_area": "650",
-  "skimap_map": null,
-  "read_on": "2026-12-15"
+  "skimap_map": "26949",
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
@@ -26,8 +26,8 @@
   "source": "at"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "#641; rating file only, applies at the next build"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

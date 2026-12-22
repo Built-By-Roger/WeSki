@@ -3,12 +3,12 @@
  "name": "L'Alpe du Grand Serre",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": null,
-  "url": null,
+  "year": 2026,
+  "source": "L'Alpe du Grand Serre piste map 2026-27 (skimap.org map 47226), read by hand 2026-12-22 by two independent readers; legend green facile, blue moyen, difficile (orange in the legend, drawn red on the map), black très difficile",
+  "url": "https://skimap.org/skimaps/view/47226",
   "skimap_area": "728",
-  "skimap_map": null,
-  "read_on": null
+  "skimap_map": "47226",
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": null,
@@ -23,8 +23,8 @@
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "#641; rating file only, applies at the next build"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

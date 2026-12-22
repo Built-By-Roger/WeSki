@@ -3,12 +3,12 @@
  "name": "Skiareál Klínovec",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": null,
-  "url": null,
+  "year": 2022,
+  "source": "Klínovec piste map 2022 (skimap.org map 44466), runs numbered on coloured discs with no names, read by hand 2026-12-22 by two independent readers; the map has no legend, colours read by the usual European scheme",
+  "url": "https://skimap.org/skimaps/view/44466",
   "skimap_area": "4310",
-  "skimap_map": null,
-  "read_on": null
+  "skimap_map": "44466",
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": null,
@@ -23,8 +23,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "#641; rating file only, applies at the next build"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
