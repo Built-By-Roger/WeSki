@@ -41,5 +41,8 @@
   "Warrens": 3,
   "Yockies": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "notes": [
+  "2026-12-22: not re-read: nevisrange.co.uk's robots.txt disallows all crawling (User-agent: * / Disallow: /), and the site gives only counts by colour (7 green, 12 blue, 11 red, 5 black), not a run list."
+ ]
 }
