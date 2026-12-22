@@ -1,6 +1,6 @@
 {
- "source": "resort trail map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "resort trail map (skimap.org), 2026-12-14; Mt Hotham 2025 trail map (James Niehues, skimap.org map 34265, files.skimap.org/w8e5o6i7ewnmabkuiedvfmuen4th.webp), with the 2026 Epic edition (skimap.org map 47243), read by hand 2026-12-22",
+ "fetched": "2026-12-22",
  "runs": {
   "Australia Drift": 1,
   "Beauchamps": 2,
@@ -8,6 +8,7 @@
   "Boondoo": 2,
   "CSIR Trail": 1,
   "Davenport Access": 1,
+  "Drift Return": 0,
   "Easy Street": 0,
   "Frosty Drop": 2,
   "Gully Catwalk": 1,
@@ -40,10 +41,10 @@
   "Sundowner": 1,
   "Swindlers Trail": 1,
   "The Basin": 1,
+  "The basin": 1,
   "The Canyon": 2,
   "The Funnel": 2,
   "The Pipeline": 2,
-  "The basin": 1,
   "Upper Blue Ribbon": 2,
   "Upper Hogg's Back": 1,
   "Upper Varsity Drag": 1,
@@ -53,5 +54,38 @@
   "Wood Run Middle": 2,
   "Wood Run Right": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "changes": [
+  {
+   "run": "Drift Return",
+   "from": 1,
+   "to": 0,
+   "way": "777261574",
+   "source": "Mt Hotham 2025 trail map (James Niehues, skimap.org map 34265, files.skimap.org/w8e5o6i7ewnmabkuiedvfmuen4th.webp), with the 2026 Epic edition (skimap.org map 47243): Drift Return, from the top of The Drift past Summit Park, is drawn and labelled green (Beginner) on both editions",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 0,
+    "by": "independent reader agent given only the map crop and legend (green line and label = Beginner, 95% sure)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Drift Return",
+   "from": 1,
+   "to": 0,
+   "way": "215035964",
+   "source": "Mt Hotham 2025 trail map (James Niehues, skimap.org map 34265, files.skimap.org/w8e5o6i7ewnmabkuiedvfmuen4th.webp), with the 2026 Epic edition (skimap.org map 47243): Drift Return, from the top of The Drift past Summit Park, is drawn and labelled green (Beginner) on both editions",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 0,
+    "by": "independent reader agent given only the map crop and legend (green line and label = Beginner, 95% sure)",
+    "date": "2026-12-22"
+   }
+  }
+ ],
+ "runs_note": "Every other run named on the 2025 map and missing from this list keeps its OpenStreetMap rating, which matches the colour drawn on the map. Playground Trail is blue on the map, but the built map keeps OpenStreetMap's red for it (the harder rating, left as it is). Golden Point (OpenStreetMap expert backcountry line east of the ski area) is not drawn on the 2025 map and lies outside its ski-area boundary; only one map was found that shows the area, so it is kept for the owner to decide rather than hidden. To Spargo's And One Tree Hill is the dashed unpatrolled route to One Tree Hill. Inititation in OpenStreetMap is spelt Initiation."
 }
