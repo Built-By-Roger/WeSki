@@ -160,6 +160,7 @@ import os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import official_ratings
 official = official_ratings.load(R["id"])
+official_ratings.check_scheme(R["id"], official, SCHEME)
 official_n = 0
 for T in R["trails"]:
     T.pop("bb", None)
@@ -267,7 +268,8 @@ for T in R["trails"]:
         T["u"] = True           # no rating in the map data: the level shown is a guess
         count["unrated"] = count.get("unrated", 0) + 1
     if SCHEME != "us":
-        T["c"] = keep_c if keep_c is not None else (JP_CLASS if SCHEME == "jp" else EU_CLASS).get(t.get("piste:difficulty"), [1, 2, 3, 4][T["d"]])
+        T["c"] = keep_c if keep_c is not None else official_ratings.colour_at_least(
+            (JP_CLASS if SCHEME == "jp" else EU_CLASS).get(t.get("piste:difficulty"), [1, 2, 3, 4][T["d"]]), T["d"])
     T.pop("z", None)
     T.pop("lit", None)
     if z:
