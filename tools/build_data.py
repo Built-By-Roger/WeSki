@@ -1348,6 +1348,10 @@ def _dkey(name):
     s = unicodedata.normalize("NFKD", name or "").encode("ascii", "ignore").decode().lower()
     s = re.sub(r"^(?:(?:les|le|la|the|der|die|das)\s+|l')", "", s.strip())
     s = re.sub(r"\bst\b\.?\s*", "saint", s)
+    # a name with letters of another script (Cyrillic, Japanese) keeps its own letters: with them dropped, every
+    # such name would match every other (Kopaonik's Cyrillic runs all took the name Треска)
+    if any(c.isalpha() and "LATIN" not in unicodedata.name(c, "") for c in name or ""):
+        return re.sub(r"\W+", "", unicodedata.normalize("NFKC", name).casefold())
     return re.sub(r"[^a-z0-9]+", "", s)
 
 

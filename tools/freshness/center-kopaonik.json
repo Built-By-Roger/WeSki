@@ -2,29 +2,32 @@
  "id": "center-kopaonik",
  "name": "Ski Center Kopaonik",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": null,
-  "url": null,
+  "source": "the resort's own trail map image (undated, linked from skijalistasrbije.rs/sr/mapa-skijalista-kopaonik) and its live piste and lift list, changed December 2026",
+  "url": "https://www.skijalistasrbije.rs/sites/default/files/strane/skijalista_mapa_kopaonik_1600x1200px_0_0.jpg",
   "skimap_area": "1056",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-22"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "the resort's own live piste and lift list (Skijališta Srbije, skijalistasrbije.rs/sr/prohodnost-staza-i-rad-zicara-kopaonik, read 2026-12-22): 49 numbered pistes with number, name and difficulty (Laka = blue, Srednja = red, Teška = black, as the legend of the resort's trail map shows), 30 ski routes",
+  "fetched": "2026-12-22"
+ },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
  },
  "aerial": {
-  "date": null,
-  "source": null
+  "date": "2026-12-22",
+  "source": "aerial check not possible (no photo source for Serbia)"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "docs/MOUNTAIN_CHECKLIST.md row; new ratings file from the resort's live list (49 numbered pistes) and trail map; 23 of 23 lifts, named in Latin as the resort writes them; build fix: Cyrillic names no longer all match each other"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
