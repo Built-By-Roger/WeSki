@@ -1,0 +1,21 @@
+{
+ "source": "resort's own piste map 2024 (valdelen.com, Mapa de pistas), read by hand, 2026-12-22",
+ "fetched": "2026-12-22",
+ "runs": {},
+ "runs_note": "Levels, not colours: the map's own key reads green Principiantes, blue Intermedios, red Avanzados, black Expertos. Blue is intermediate here, so green is stored as 0, blue 1, red 2 (shown as a black diamond) and black 3 (double black). The map names no runs, and neither does OpenStreetMap, so every run is rated by its way.",
+ "blue_black": [],
+ "way_ratings": {
+  "331931987": 0,
+  "331931981": 1,
+  "331931982": 1,
+  "331931984": 1,
+  "331931989": 1,
+  "331931980": 1,
+  "331931979": 2,
+  "331931983": 2,
+  "331931986": 2,
+  "331931985": 2,
+  "331931988": 3
+ },
+ "way_ratings_note": "Matched by position on the resort's 2024 map, one reading. The map looks west with the T-bar in the middle. Green is drawn only beside the beginners' lift (331931987). Everything from the top of the T-bar down to its base is blue (331931981, 331931982, 331931984, 331931989) and so is the lowest link from the left (331931980). The runs on the left are red (331931979 the long outer one, 331931983 and 331931986 through the clearing), and so are those behind the ridge at the Poma de atrás (331931985). The way between that ridge and the T-bar (331931988) is drawn black for most of its length and red at its end: it takes the harder."
+}
