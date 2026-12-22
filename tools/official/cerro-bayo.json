@@ -1,19 +1,32 @@
 {
- "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "resort's own 'Estado de Pistas' page (cerrobayo.com.ar/montana/estado/: every piste with a difficulty icon, d1 FACIL green, d2 INTERMEDIO blue, d3 DIFICIL red, d4 MUY DIFICIL black, from the page's own legend and icon sprite), with the resort's piste map (skimap.org) read by hand 2026-12-15",
+ "fetched": "2026-12-22",
  "runs": {
+  "18": 1,
   "4": 1,
+  "9": 1,
+  "Bosque": 2,
+  "Camino Provinciales": 1,
+  "Central": 1,
+  "Conexión 1200": 1,
+  "Conexión 18": 1,
   "Cornisa": 2,
   "Cóndor": 2,
   "Del Sargento": 2,
   "Embudo": 2,
   "Estadio": 2,
+  "Fuga": 1,
   "Isaias": 2,
   "Los Lagos": 3,
+  "Media Luna": 1,
   "Principal": 2,
   "Pudú": 2,
   "Silita": 2,
+  "T-Bar": 3,
   "Tren Fantasma": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "notes": [
+  "2026-12-22: the live page agrees with every rating read from the map before (Pista 4 blue; Cornisa, Del Sargento, Embudo, Estadio, Isaias, Principal, Pudú, Tren Fantasma red; Los Lagos black). Added from the page: Pista 18, Pista 9 (OSM '18', '9'), Conexión 18, Conexión 1200, Media Luna, Fuga, Central, Camino Provinciales (blue); Bosque (red, not named in OSM); T-Bar black (MUY DIFICIL; red in OSM, so it becomes harder at the rebuild). Cóndor and Silita are on the map but not on the page (kept red from the map). Principiantes 1 to 3 are green on the page; OSM's '1' and '2' are not matched, as the page does not number them that way. Lifts on the page (it is out of season now): Magic Carpet 1 to 3, TC Cumbre, TC Jean Pierre, TS Bosque, TS Chaltén, TS Lagos, TS Lenga, TS Panorámico, TS Principal; OSM also has Telesilla Sillita and four Principiantes lifts, so no lift list is set until the next ski season's page can be read. Held: the page shows Conexión 1500, Camino Panorámico and Panorámico Inferior green, but the map shows OSM's Conexión 1500 and Panorámico blue and only one resort source names them, so they are not on the list and keep the harder blue."
+ ]
 }
