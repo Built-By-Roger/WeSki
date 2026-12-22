@@ -1,6 +1,6 @@
 {
  "source": "Silver Mountain trail map by James Niehues (skimap.org map 49306, 2026), read by hand from enlarged crops; symbols and line colour",
- "fetched": "2026-11-23",
+ "fetched": "2026-12-22",
  "runs": {
   "16 to 1": 2,
   "Access Road": 2,
@@ -86,5 +86,6 @@
   "Chair 4",
   "Chair 5",
   "Gondola"
- ]
+ ],
+ "runs_note": "Re-read 2026-12-22 by a second reader against the same 2026 Niehues map: 71 of 72 agree. Silver Basin Traverse has no symbol of its own (black line); its stored double black is kept. SOB Cat Track is a blue line with no symbol."
 }
