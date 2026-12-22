@@ -43,6 +43,38 @@ class AgainstTheList(unittest.TestCase):
         self.assertEqual(ce.not_in_list(R, off), ["Sunrise Road"])
 
 
+class AlikeNames(unittest.TestCase):
+    def found(self, off, *trails):
+        return [(h["name"], h["listed"]) for h in ce.easier_than_alike(a_map(*trails), off)]
+
+    def test_a_run_easier_than_a_name_like_its_own(self):
+        for mine, theirs in (("Vran Ola", "Vrang Ola"), ("Piste Les Planards", "Planards"), ("Forêt", "La Foret"),
+                             ("Snake Creek Access", "Racecourse (Snake Creek Access)"), ("Upper Sunrise", "Lower Sunrise"),
+                             ("Kaltenbach (Nord)", "12 Kaltenbacher"), ("高原コース", "高原コ一ス")):
+            self.assertEqual(self.found(listed(**{theirs: 2}), run(mine, 1, 0, 1)), [(mine, theirs)])
+
+    def test_the_same_number_under_another_name(self):
+        for mine, ref in (("(12) Comasnè", None), ("Skiroute 12 Bergrose", None), ("Comasnè", "12")):
+            self.assertEqual(self.found(listed(**{"12 Talabfahrt": 2}), run(mine, 1, 0, 1, ref=ref)), [(mine, "12 Talabfahrt")])
+
+    def test_not_easier_not_alike_or_rated_already(self):
+        off = dict(listed(**{"Planards": 2, "Rated": 2}), unconfirmed={"4": "not drawn"})
+        self.assertEqual(self.found(off, run("Les Planards", 1, 1, 2), run("Sunrise", 2, 0, 1), run("Rated", 3, 0, 1),
+                                    run("Planard", 4, 0, 1), run("Planard", 5, 0, 1, hide="gone")), [])
+
+    def test_short_names_must_be_the_same(self):
+        self.assertEqual(self.found(listed(Col=2, Ost=2), run("Cola", 1, 0, 1), run("Osa", 2, 0, 1), run("7", 3, 0, 1)), [])
+
+    def test_the_most_alike_name_counts(self):
+        self.assertEqual(self.found(listed(**{"Le Planard": 1, "Planarde": 2}), run("Planard", 1, 0, 1)), [])
+        self.assertEqual(self.found(listed(**{"Rock Chute 3": 1, "Rock Chute 4": 2}), run("The Rock Chutes 3", 1, 0, 1)), [])
+
+    def test_every_easier_way_of_the_name_is_given(self):
+        got = ce.easier_than_alike(a_map(run("Vran Ola", 1, 0, 1), run("Vran Ola", 2, 2, 3), run("Vran Ola", 3, 0, 0)),
+                                   listed(**{"Vrang Ola": 1}))
+        self.assertEqual([h["osm"] for h in got], [[3]])
+
+
 class AgainstTheLiveMap(unittest.TestCase):
     def easier(self, live, new, off=None, ok=()):
         return [h["osm"] for h in ce.gets_easier(a_map(*live), a_map(*new), off, ok) if not h["why"]]

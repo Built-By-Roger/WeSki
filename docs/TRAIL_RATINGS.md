@@ -64,6 +64,8 @@ it on the branch that holds the newest ratings file. Runs that are no longer on 
 them too. `python3 tools/check_easier.py live` checks every live map against its ratings file; on a branch, maps pushed
 from another branch show up until both are merged, and the output says so. `live` also lists the named runs a ratings file does not have: it compares by name, so look there for a run the resort
 calls something else (`map_names` gives it the listed run's rating; `same_as` only explains the name, it does not rate the run).
+`python3 tools/check_easier.py names` shortens that listing to the runs shown easier than the most similar name in the
+same file, or than its run of the same number. Look at both runs, position included, before giving one the other's rating.
 
 When one map run covers an upper and a lower part with different official ratings, the checker leaves it alone unless
 the official json names the whole run. Give the whole run the harder rating (see the note in `cannon-mountain.json`).

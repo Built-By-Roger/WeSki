@@ -3,6 +3,7 @@
 
 usage: python3 tools/check_easier.py live [<id> ...]        every live map against its ratings file
        python3 tools/check_easier.py push <id> [<id> ...]   the preview's copy of a map against the live one
+       python3 tools/check_easier.py names [<id> ...]       the names "live" lists, only where the run looks too easy
              --disk                                         public/data/<id> instead of the preview's copy
              --ok <way id>                                  a run looked at by hand and found right (repeat as needed)
 
@@ -11,6 +12,10 @@ Reads the published maps only and changes nothing. Leaves with exit code 1 when 
 
 "live" also lists the named runs the ratings file does not have, without counting them: it matches by name, so a run the
 resort calls something else is compared only once somebody has looked.
+
+"names" goes through those names and lists the runs shown easier than the most similar name in the same file, or than its
+run of the same number. Nothing is counted: look at both runs first, position included. The same run goes under
+"map_names" in the ratings file, another run with a like name under "not_same".
 
 "push" follows every run by its OpenStreetMap way and by position, because a rebuild renumbers the runs and OpenStreetMap
 splits ways. An easier rating is allowed only when "changes" in tools/official/<id>.json has an entry for that run ("way",
@@ -21,7 +26,9 @@ import copy
 import json
 import math
 import os
+import re
 import sys
+import unicodedata
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -52,6 +59,71 @@ def not_in_list(R, off):
     find, guess = o.lookup(off), off.get("unconfirmed") or {}
     return sorted({T["name"] for T in R["trails"] if T.get("name") and not T.get("hide") and not T.get("own")
                    and str(T.get("osm")) not in guess and not correct_live.rating_for(T, off, find)})
+
+
+FILLER = set("the a an le la les l de du des d di del della dello degli il lo gli i el los las die der das den zum zur of to "
+             "and und et y e piste pista pist run trail slope upper lower middle top bottom ober unter obere untere "
+             "superieur superieure inferieur inferieure haut bas skiroute abfahrt nedre ovre".split())
+
+
+def bare_names(name):
+    """What is left of a name to compare: no accents, brackets, numbers, articles, Upper or Lower. Text in brackets
+    counts as a name of its own: 'Racecourse (Snake Creek Access)' gives 'racecourse' and 'snakecreekaccess'."""
+    s = unicodedata.normalize("NFKD", unicodedata.normalize("NFKC", name).casefold())
+    s = unicodedata.normalize("NFC", "".join(ch for ch in s if not unicodedata.combining(ch)))
+    parts = [re.sub(r"[(\[].*?[)\]]", " ", s)] + re.findall(r"[(\[](.*?)[)\]]", s)
+    out = {"".join(w for w in re.split(r"[\W\d_]+", part) if w and w not in FILLER) for part in parts}
+    return out - {""}
+
+
+def letters_apart(a, b):
+    row = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        last, row[0] = row[0], i
+        for j, y in enumerate(b, 1):
+            last, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, last + (x != y))
+    return row[-1]
+
+
+def apart(a, b):
+    """Letters between two names, None when they are not alike: one letter from four on, two from seven on."""
+    best = min((letters_apart(x, y) + (0 if min(len(x), len(y)) >= 7 else 1) * (x != y), x, y)
+               for x in bare_names(a) or {""} for y in bare_names(b) or {""})
+    n = min(len(best[1]), len(best[2]))
+    return best[0] if n and (best[0] == 0 or n >= 4 and best[0] <= 2) else None
+
+
+def piste_number(name, ref=None):
+    """The piste number of a run: its ref, or the number its name starts with, as in '(12) Comasnè' and 'Piste 12'."""
+    m = re.match(r"\W*(?:(?:piste|pista|skiroute|route|slope|run|trail|no|nr)\W+)?0*(\d+[a-z]?)\b", (ref or name or "").lower())
+    return m and m.group(1)
+
+
+def easier_than_alike(R, off):
+    """The names of not_in_list that are shown easier than the most similar name of the ratings file, or than its run of
+    the same number: [{name, osm, old, listed, value}]. Only a list to look at: names alike may be two runs."""
+    colour = off.get("scheme") == "colour"
+    listed = {**{n: v for n, v in (off.get("numbers") or {}).items()}, **off["runs"]}
+    skip, runs = {o.key(n) for n in off.get("not_same", [])}, {}
+    for T in R["trails"]:
+        if T.get("name") and not T.get("hide") and str(T.get("osm")) not in (off.get("unconfirmed") or {}):
+            runs.setdefault(T["name"], []).append(T)
+
+    def harder(T, v):
+        return (o.COLOUR_LEVEL[v], v) > (T["d"], T.get("c", v)) if colour else v > T["d"]
+    out = []
+    for name in not_in_list(R, off):
+        if o.key(name) in skip:
+            continue
+        digits, refs = re.findall(r"\d+", name), {piste_number(name, T.get("ref")) for T in runs[name]} - {None}
+        close = [(apart(name, n), re.findall(r"\d+", n) != digits, -v, n) for n, v in listed.items()]
+        close = [m for m in close if m[0] is not None]
+        same = [(-v, n) for n, v in listed.items() if piste_number(n) in refs]
+        for v, n in [min(close)[2:]] if close else sorted(same)[:1]:
+            low = [T for T in runs[name] if harder(T, -v)]
+            if low:
+                out.append({"name": name, "osm": [T["osm"] for T in low], "old": rank(min(low, key=rank)), "listed": n, "value": -v})
+    return out
 
 
 def points(T):
@@ -165,7 +237,12 @@ def one(mode, rid, disk, ok):
     note = []
     try:
         R = fetch(LIVE, rid)
-        if mode == "live":
+        if mode == "names":
+            off, hits = o.load(rid), []
+            words = o.COLOURS if off.get("scheme") == "colour" else o.NAMES
+            note = [f"{rid}: {h['name']} ({', '.join(map(str, h['osm']))}): {sign(h['old'])}, but the list has "
+                    f"{h['listed']}: {words[h['value']]}" for h in easier_than_alike(R, off)]
+        elif mode == "live":
             off = o.load(rid)
             hits = [(h, "looked at by hand" if str(h["osm"]) in ok else None) for h in below_list(R, off, config(rid))]
             if hits and not (R["sources"].get("ratings") or "").startswith(off["source"]):
@@ -202,7 +279,7 @@ def main(argv):
             disk = True
         else:
             ids.append(a)
-    if mode not in ("live", "push") or any(a.startswith("-") for a in ids) or mode == "push" and not ids:
+    if mode not in ("live", "names", "push") or any(a.startswith("-") for a in ids) or mode == "push" and not ids:
         sys.exit(__doc__)
     if not ids:
         with open(f"{HERE}/../public/data/index.json") as f:
@@ -213,7 +290,7 @@ def main(argv):
             bad += n
             for line in lines:
                 print(line)
-    what = "easier than the ratings file, or not compared" if mode == "live" else "would get easier without a reason, or not compared"
+    what = "not compared" if mode == "names" else "easier than the ratings file, or not compared" if mode == "live" else "would get easier without a reason, or not compared"
     print(f"{len(ids)} maps read: {bad} {what}")
     return 1 if bad else 0
 
