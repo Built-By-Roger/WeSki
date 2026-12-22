@@ -1,0 +1,64 @@
+{
+ "source": "the resort's own piste map 2026 (corralco.com, 'Mapa-de-Pistas_2026', PDF made 2026-06-04), read 2026-12-22: each run's name and line are drawn in its level's colour",
+ "fetched": "2026-12-22",
+ "runs": {
+  "Aguilas": 2,
+  "Aguilucho Alto": 1,
+  "Aguilucho Bajo": 1,
+  "Bandurrias": 0,
+  "Cachañas Este": 0,
+  "Cachañas Oeste": 0,
+  "Canaleta": 0,
+  "Carpinteros": 1,
+  "Chichimoyes": 1,
+  "Chingues": 2,
+  "Chucao": 0,
+  "Coruros": 3,
+  "Cóndor Este": 3,
+  "Cóndor Oeste": 3,
+  "Escuelita Este Niños": 0,
+  "Escuelita Oeste Adultos": 0,
+  "Guiñas Alto": 2,
+  "Liebre Este": 0,
+  "Liebre Oeste": 0,
+  "Mirador Navidad": 1,
+  "Nueva Bandurrias": 0,
+  "Pudúes": 0,
+  "Pumas Este": 3,
+  "Pumas Oeste": 3,
+  "Pumitas": 3,
+  "Tunducos Este": 1,
+  "Tunducos Oeste": 1,
+  "Zorritos": 2,
+  "Zorros": 2,
+  "Zorros Bajos": 1
+ },
+ "blue_black": [],
+ "map_names": {
+  "Liebres Este": "Liebre Este",
+  "Liebres Oeste": "Liebre Oeste",
+  "Nueva Bandurria": "Nueva Bandurrias",
+  "Zorros Bajo": "Zorros Bajos"
+ },
+ "not_same": [
+  "Güiñas"
+ ],
+ "lifts": [
+  "Cumbre",
+  "Navidad",
+  "Volcán Express",
+  "Volcán",
+  "Cruce",
+  "Coloradito",
+  "Cornisa",
+  "Escuelita"
+ ],
+ "runs_note": "The resort uses green (Principiante), blue (Intermedio), red (Difícil) and black (Experto). Its red is stored here as our black and its black as our double black, on purpose, as for Coronet Peak: do not read the stored black back as a mistake for red.",
+ "notes": [
+  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract). First check of this mountain; 19 named runs get harder at the rebuild and none easier.",
+  "Green to blue: Aguilucho Alto, Aguilucho Bajo, Carpinteros, Chichimoyes, Mirador Navidad, Tunducos Este, Tunducos Oeste, Zorros Bajos. Blue to black: Aguilas, Chingues, Guiñas Alto, Zorritos, Zorros. Black to double black: Cóndor Este, Cóndor Oeste, Coruros, Pumas Este, Pumas Oeste, Pumitas.",
+  "Güiñas (black on our map), Traro and Condorito (green) are not named on the resort's 2026 map: they keep their class and are not hidden. Traro lies beside the green Canaleta, which our map lacks and which may be the same run: settle at the rebuild. Look at Condorito first, because the runs around the Volcán Express top are harder than green.",
+  "Traverse is drawn in a colour of its own (a link, no level).",
+  "The map's freeride areas (patrolled and not patrolled) are not runs and are not drawn as such."
+ ]
+}
