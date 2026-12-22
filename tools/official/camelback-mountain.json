@@ -1,6 +1,6 @@
 {
- "source": "Camelback 2026-27 trail map (skimap.org map 49253), read by hand (line colours and symbols)",
- "fetched": "2026-11-23",
+ "source": "Camelback 2026-27 trail map (skimap.org map 49253), read by hand, and the resort's snow report at conditions.camelbackresort.com/conditions/snow-report (read 2026-12-22), which lists every run under its rating section; the two agree on every rating",
+ "fetched": "2026-12-22",
  "runs": {
   "Asp": 2,
   "Bactrian": 1,
@@ -10,6 +10,7 @@
   "Cliffhanger": 3,
   "Cold Shoulder": 1,
   "Coolmoor": 0,
+  "Dromedary": 0,
   "Evergreen Alley": 2,
   "Home Again": 0,
   "Honeymoon": 0,
@@ -23,41 +24,36 @@
   "Little Caesar": 0,
   "Lower Cleopatra": 1,
   "Lower Marc Antony": 0,
+  "Lower Moore's Ramble": 1,
   "Marjie's Delight": 2,
   "Meadows": 0,
   "Near East": 1,
   "Nile Mile": 1,
+  "Oak Grove": 0,
   "Old Main Line": 1,
   "Pharaoh": 2,
   "Pocono Raceway": 1,
   "Pokawachne Pass": 3,
   "Rabbit Hole": 1,
   "Racer's Edge": 1,
+  "Rhododendron Glen": 1,
   "Rocket": 2,
   "Scarab": 1,
   "Sphinx": 0,
   "Sullivan Trail": 2,
   "Sunbowl": 0,
   "Trails End": 1,
+  "Turkey Trot": 0,
   "Uncle Bill's Way": 1,
   "Upper Cleopatra": 1,
-  "Upper Marc Antony": 0
+  "Upper Marc Antony": 0,
+  "Upper Moore's Ramble": 0
  },
  "blue_black": [],
  "not_runs": {
-  "Terrain Park": "the terrain park area (Dromedary, Rhododendron Glen, Moore's Ramble, Oak Grove, Turkey Trot)"
- },
- "confirm": {
-  "Dromedary": "progression terrain park (orange) on the 2026-27 trail map; terrain parks carry no rating",
-  "Lower Moore's Ramble": "in the terrain park (orange) on the 2026-27 trail map; terrain parks carry no rating",
-  "Upper Moore's Ramble": "in the terrain park (orange) on the 2026-27 trail map; terrain parks carry no rating",
-  "Turkey Trot": "in the terrain park (orange) on the 2026-27 trail map; terrain parks carry no rating",
-  "Rhododendron Glen": "in the terrain park (orange) on the 2026-27 trail map; terrain parks carry no rating",
-  "Oak Grove": "in the terrain park (orange) on the 2026-27 trail map; terrain parks carry no rating"
+  "Terrain Park": "the label on the terrain park area; its runs (Dromedary, Rhododendron Glen, Upper and Lower Moore's Ramble, Oak Grove, Turkey Trot) are listed by name with their ratings in the snow report"
  },
  "lifts": [
-  "Marc Antony",
-  "Cleopatra",
   "Black Bear 6",
   "Bailey",
   "Meadows",
@@ -70,5 +66,38 @@
   "The Glen",
   "Kids Learning Center I"
  ],
- "lifts_source": "The 2026-27 trail map (skimap.org map 49253) numbers its lifts L1 to L16 without names (L3 and L4 are not used; L15 and L16 serve the tubing park). The names are OpenStreetMap's for the 13 ski lifts on the map at those places; the two tubing lifts are left out."
+ "lifts_source": "The 2026-27 trail map (skimap.org map 49253) numbers its lifts L1 to L16 without names (L3 and L4 are not used; L15 and L16 serve the tubing park). The resort's snow report names them: Bailey, Black Bear 6, Meadows, Raceway, Stevenson Express, Sunbowl, The Glen, Coolmoor Carpet, Beginner Carpet I, Beginner Carpet 3 and Beginner Carpet 4, plus Tubing I and II. The two tubing lifts are left out. The Marc Antony and Cleopatra chairs are on neither and are hidden.",
+ "lifts_explained": {
+  "Kids Learning Center Carpet II": "one of the resort's three beginner carpets (Beginner Carpet I, 3 and 4 in the snow report); OpenStreetMap's name is kept because the report does not say which carpet is which (checked 2026-12-22)",
+  "Ski & Ride Academy Carpet": "one of the resort's three beginner carpets (Beginner Carpet I, 3 and 4 in the snow report); OpenStreetMap's name is kept because the report does not say which carpet is which (checked 2026-12-22)",
+  "Kids Learning Center I": "one of the resort's three beginner carpets (Beginner Carpet I, 3 and 4 in the snow report); OpenStreetMap's name is kept because the report does not say which carpet is which (checked 2026-12-22)"
+ },
+ "hide": {
+  "Marc Antony": {
+   "reason": "the Marc Antony chair is not drawn on the 2026-27 trail map (its lifts are L1, L2 and L5 to L14; the only lifts to the summit are L5, L6 and L8, which are Black Bear 6, Bailey and Stevenson Express) and is not in the resort's lift status, which lists every other chair",
+   "sources": [
+    "Camelback 2026-27 trail map (skimap.org map 49253)",
+    "conditions.camelbackresort.com snow report, read 2026-12-22 (updated 2026-12-21; trails listed under Easiest, More Difficult, Most Difficult and Expert Only)"
+   ],
+   "kind": "not_on_list"
+  },
+  "Cleopatra": {
+   "reason": "the Cleopatra chair is not drawn on the 2026-27 trail map (its lifts are L1, L2 and L5 to L14; the only lifts to the summit are L5, L6 and L8, which are Black Bear 6, Bailey and Stevenson Express) and is not in the resort's lift status, which lists every other chair",
+   "sources": [
+    "Camelback 2026-27 trail map (skimap.org map 49253)",
+    "conditions.camelbackresort.com snow report, read 2026-12-22 (updated 2026-12-21; trails listed under Easiest, More Difficult, Most Difficult and Expert Only)"
+   ],
+   "kind": "not_on_list"
+  }
+ },
+ "changes": [
+  {
+   "run": "Home Again",
+   "from": 1,
+   "to": 0,
+   "source": "the resort's snow report (conditions.camelbackresort.com, read 2026-12-22) lists Home Again under Easiest, and the 2026-27 trail map draws it green from the green dot at the foot of Lower Cleopatra (blue) to the base. OpenStreetMap drew it as the lower part of Lower Cleopatra (blue); the line is cut at the node just below Lower Cleopatra's turn above the pond, a little below the dot, so no more is shown green than the map shows",
+   "date": "2026-12-22",
+   "method": "list"
+  }
+ ]
 }
