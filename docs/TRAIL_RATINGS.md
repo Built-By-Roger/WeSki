@@ -56,6 +56,14 @@ makes a run easier: those runs are listed as left alone and wait for a normal re
 that the run before it still has a way on. Show the result on the preview
 (`node tools/preview/maps.mjs <id>`) before it goes live.
 
+**Before every live push:** `python3 tools/check_easier.py push <id> [<id> ...]` compares the preview's copy of each map
+with the live one and lists every run that would get easier. It fails unless `changes` in `tools/official/<id>.json`
+records that run with the new rating and the resort's source, so record an easier rating there first. A run nobody can
+record a resort source for stays at its live rating; `--ok <way id>` is for one looked at by hand and found right. Run
+it on the branch that holds the newest ratings file. Runs that are no longer on the map are listed, not counted: look at
+them too. `python3 tools/check_easier.py live` checks every live map against its ratings file; on a branch, maps pushed
+from another branch show up until both are merged, and the output says so.
+
 When one map run covers an upper and a lower part with different official ratings, the checker leaves it alone unless
 the official json names the whole run. Give the whole run the harder rating (see the note in `cannon-mountain.json`).
 Misspelled run names from OpenStreetMap are corrected with a `rename` entry in the resort config (see `saddleback.json`).
