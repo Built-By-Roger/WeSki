@@ -1,8 +1,8 @@
 {
  "id": "estacion-de-esqui-y-montana-de-sierra-ne",
  "reachable": [
-  169,
-  169
+  168,
+  168
  ],
  "auto_joins": 3,
  "rule_joins": [
@@ -11,13 +11,17 @@
  "stuck_lift_ends": [],
  "climbing_runs": 1,
  "raised": 0,
- "official": null,
+ "official": [
+  142,
+  215,
+  0
+ ],
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
  },
  "notes": [],
- "seconds": 49,
+ "seconds": 24,
  "failed": null,
- "built": "2026-12-13"
+ "built": "2026-12-22"
 }
