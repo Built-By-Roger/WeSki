@@ -112,5 +112,10 @@
  "notes": "2026-12-22 hand check: the earlier list came from Intermaps, which is no longer used; this list is read from the resort's own 2026-27 panorama map (all 28 numbered pistes, and the five freeride routes X1 to X5) and its piste page. Names of the freeride routes (Ice Age, Westside Story, West Wing, Jump Run, Pipeline) are OpenStreetMap's; the map shows them by number only, rated as freeride routes. Piste 40 (Lechnerberg) is a separate area in Kaprun village, outside this map. Abfahrt Gipfel (OpenStreetMap, black, Top of Salzburg down to the glacier) is hidden: it is on neither the panorama map nor the live piste status page. One check result is known and kept: way 1354862208 at the Maiskogel top carries ref 31 (blue) but the name 32 (red) in OpenStreetMap; it leads straight into piste 32, so it stays red (the harder of the two).",
  "hide": {
   "Abfahrt Gipfel": "not a marked piste on the resort's 2026-27 panorama map and not on its live piste status page (Ski Map & Opening Times, 24 pistes, read 2026-12-22): two resort sources"
- }
+ },
+ "way_ratings": {
+  "1159051697": 4,
+  "1354862208": 2
+ },
+ "way_ratings_note": "2026-12-22, 1159051697 (Black Mamba, a second line of 140 m beside the top of the run): kept as a ski route, as on the live map. The resort's panorama map gives piste 14 one black line and its piste page does not name Black Mamba, so no resort source rates this second line, and it is not made easier. 1354862208 (name 32, number 31, at the Maiskogel top): red like piste 32, which it leads into, the harder of the two."
 }
