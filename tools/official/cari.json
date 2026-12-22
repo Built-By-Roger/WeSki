@@ -1,17 +1,29 @@
 {
- "source": "Carì interactive map data (winter.intermaps.com/cari/data): piste name and colour",
- "fetched": "2026-12-15",
+ "source": "the resort's own interactive map on cari.swiss/mappa: colour of each piste (cari-mappa/mappa.json) and its number and name (wp-json/cari/v1/mappa, updated 2026-12-21)",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
  "runs": {
   "Betulin": 3,
   "Bosco": 2,
   "Brüsada": 3,
   "Canalone": 1,
   "Collegamento": 1,
-  "Lago": 3,
+  "Lago (Nero)": 3,
+  "Lago (Rosso)": 2,
   "Pista Eva": 3,
   "Pista FIS": 3,
   "Stabbio": 1,
   "Valletta": 2
  },
- "scheme": "colour"
+ "changes": [
+  {
+   "run": "Lago (Rosso)",
+   "way": 620653344,
+   "from": 3,
+   "to": 2,
+   "source": "cari.swiss/mappa, piste 14 Lago, red, beside the lift (piste 15 Lago, the outer line, is black)",
+   "date": "2026-12-22",
+   "method": "feed"
+  }
+ ]
 }
