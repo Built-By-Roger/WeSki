@@ -43,5 +43,221 @@
   "Mineshaft": "Mine Shaft",
   "Silver Drife": "Silver Drift",
   "Wolf Den": "Wolf's Den"
- }
+ },
+ "split_ways": {
+  "772029800": [
+   [
+    -117.55562,
+    48.29554
+   ],
+   "",
+   "Gambit"
+  ],
+  "20772029800": [
+   [
+    -117.55496,
+    48.29802
+   ],
+   "Gambit",
+   "Portal"
+  ]
+ },
+ "split_ways_note": "OpenStreetMap's Portal (way 772029800) also runs the traverse from the Knight top past the Bishop and Rook tops and back along the bottom to the Knight bottom; the resort's 2026-27 trail map draws that loop as the blue Gambit, with Bishop and Rook leaving it, and Portal going straight down from the Knight top. The loop is split off as Gambit (read 2026-12-22)",
+ "extra_trails": [
+  {
+   "name": "Gambler",
+   "pts": [
+    [
+     -117.567002,
+     48.291613
+    ],
+    [
+     -117.565988,
+     48.292373
+    ],
+    [
+     -117.564974,
+     48.293133
+    ],
+    [
+     -117.56396,
+     48.293893
+    ],
+    [
+     -117.562947,
+     48.294653
+    ],
+    [
+     -117.561933,
+     48.295413
+    ],
+    [
+     -117.560919,
+     48.296173
+    ]
+   ],
+   "glade": false
+  },
+  {
+   "name": "Tin Star",
+   "pts": [
+    [
+     -117.561765,
+     48.29013
+    ],
+    [
+     -117.561647,
+     48.290678
+    ],
+    [
+     -117.561528,
+     48.291226
+    ],
+    [
+     -117.56141,
+     48.291774
+    ],
+    [
+     -117.561292,
+     48.292322
+    ],
+    [
+     -117.561807,
+     48.292829
+    ],
+    [
+     -117.562322,
+     48.293336
+    ],
+    [
+     -117.562837,
+     48.293842
+    ],
+    [
+     -117.563352,
+     48.294349
+    ]
+   ],
+   "glade": false
+  },
+  {
+   "name": "Gunslinger",
+   "pts": [
+    [
+     -117.561457,
+     48.290529
+    ],
+    [
+     -117.561153,
+     48.291021
+    ],
+    [
+     -117.560848,
+     48.291514
+    ],
+    [
+     -117.560544,
+     48.292007
+    ],
+    [
+     -117.56024,
+     48.292499
+    ],
+    [
+     -117.560668,
+     48.293224
+    ],
+    [
+     -117.561096,
+     48.293949
+    ],
+    [
+     -117.561525,
+     48.294673
+    ],
+    [
+     -117.561953,
+     48.295398
+    ]
+   ],
+   "glade": false
+  },
+  {
+   "name": "Alpine Steel",
+   "pts": [
+    [
+     -117.560954,
+     48.29109
+    ],
+    [
+     -117.560658,
+     48.291456
+    ],
+    [
+     -117.560362,
+     48.291822
+    ],
+    [
+     -117.560066,
+     48.292189
+    ],
+    [
+     -117.55977,
+     48.292555
+    ],
+    [
+     -117.560057,
+     48.293459
+    ],
+    [
+     -117.560345,
+     48.294364
+    ],
+    [
+     -117.560632,
+     48.295268
+    ],
+    [
+     -117.560919,
+     48.296173
+    ]
+   ],
+   "glade": false
+  },
+  {
+   "name": "Double Jack",
+   "pts": [
+    [
+     -117.57211,
+     48.29156
+    ],
+    [
+     -117.57264,
+     48.291657
+    ],
+    [
+     -117.57317,
+     48.291753
+    ],
+    [
+     -117.5737,
+     48.29185
+    ],
+    [
+     -117.574213,
+     48.291787
+    ],
+    [
+     -117.574727,
+     48.291723
+    ],
+    [
+     -117.57524,
+     48.29166
+    ]
+   ],
+   "glade": false
+  }
+ ],
+ "extra_note": "Approximate lines (2026-12-22) for runs on the resort's 2026-27 trail map that OpenStreetMap lacks, placed from the map against OpenStreetMap's neighbours and the terrain (each descends all the way): Gambler (green) from Beaver Slide just above Tamarack to Silver King; Tin Star, Gunslinger and Alpine Steel (black) from Silver Ridge across Beaver Slide down to Gambler and Silver King, in that order from Carpet Bagger's side; Double Jack (blue) from the Mahre's Gold / Single Jack junction to the Virtue end and Temptation top. Positions could be 50 m or more off."
 }

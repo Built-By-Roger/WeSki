@@ -2,32 +2,32 @@
  "id": "49-north-mountain",
  "name": "49° North Mountain",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": "49 Degrees North trail map (skimap.org/skimaps/view/45104), read by hand from enlarged crops",
-  "url": null,
+  "source": "resort trail map (ski49n.com; skimap.org 45104)",
+  "url": "https://ski49n.com/images/uploads/files/2026-27-TrailMap49North_1.jpg",
   "skimap_area": "195",
   "skimap_map": "45104",
-  "read_on": "2026-11-23"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "49 Degrees North trail map (skimap.org/skimaps/view/45104), read by hand from enlarged crops",
-  "fetched": "2026-11-23"
+  "source": "49° North 2026-27 trail map (ski49n.com/images/uploads/files/2026-27-TrailMap49North_1.jpg, linked as 'Download trail map' on ski49n.com/mountain-info/trail-map-stats; byte-identical to skimap.org/skimaps/view/45104), read by hand from enlarged crops; checked against the resort's interactive map on ",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-11-24"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "naip"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "checked against the resort's 2026-27 trail map and interactive map; aerial photos compared"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

@@ -1,16 +1,17 @@
 {
- "source": "49 Degrees North trail map (skimap.org/skimaps/view/45104), read by hand from enlarged crops",
- "fetched": "2026-11-23",
+ "source": "49° North 2026-27 trail map (ski49n.com/images/uploads/files/2026-27-TrailMap49North_1.jpg, linked as 'Download trail map' on ski49n.com/mountain-info/trail-map-stats; byte-identical to skimap.org/skimaps/view/45104), read by hand from enlarged crops; checked against the resort's interactive map on the same page (49north.sgfclients.com 49N-Map-BG.jpg + 49N-Map-Overlay.gif, 4572 px label layer) and the trail-status page drawing (ski49n.com/mountain-info/trail-status, SVG layers Easy / More_difficult / Most_difficult) and its run list of 2026-12-21",
+ "fetched": "2026-12-22",
  "runs": {
   "4800 Road": 0,
   "Alpine Road": 1,
   "Alpine Steel": 2,
   "Angel Heart": 1,
+  "Asgard": 3,
   "Bakken": 2,
   "Beaver Slide": 0,
   "Ben-Andras Way": 1,
   "Big Bear": 0,
-  "Bishop": 1,
+  "Bishop": 0,
   "Blastface": 2,
   "Boothill": 2,
   "Broadway": 1,
@@ -53,6 +54,7 @@
   "New Prospector": 1,
   "Northeast Ridge": 1,
   "Outer Dutchman": 1,
+  "Peacemaker": 2,
   "Pipeline": 2,
   "Portal": 0,
   "Powder Keg": 3,
@@ -61,6 +63,7 @@
   "Roller Coaster": 2,
   "Rook": 1,
   "Sabre": 1,
+  "Sara's Lane": 1,
   "Scimitar": 2,
   "Separate Reality": 2,
   "Silver Dollar": 0,
@@ -92,6 +95,21 @@
   "Wolf's Den": 2
  },
  "blue_black": [],
+ "map_names": {
+  "Gold Pan": "Gold Pan Alley",
+  "Tatanka": "Asgard",
+  "Flying Dutchman": "Lost Dutchman"
+ },
+ "map_names_note": "Checked 2026-12-22. Gold Pan (OSM way 772029784): starts at the Mine Shaft / Ben-Andras Way / Silver Dollar junction and runs beside Grubstake #2 to the base, where the 2026-27 map draws the black Gold Pan Alley. Tatanka (OSM way 772029831): a glade from Huckleberry Ridge between Valhalla and Sunrise; the resort's older status drawing (trail-status page) names this line Tatanka at M409.9,150.7 to 318,308, and its newer drawing (trail-map-stats page) names the same line Asgard (M423.9,150.1 to 331,267); the 2026-27 map shows only Asgard there, a dashed glade with a double diamond, and the 2026-12-21 status list has Asgard and no Tatanka. Flying Dutchman (OSM way 772029837): the blue run along the top boundary from the Chewelah Peak lift tops to the 4800 Road / Outer Dutchman / Quartzite Ridge junction, which the 2026-27 map labels Lost Dutchman; no Flying Dutchman on any resort source.",
+ "harder_of_two": {
+  "Gold Pan Alley": "2026-27 trail map: black line and black label (no own symbol, like Mine Shaft); interactive map: black label. The trail-status page drawing (older, still served) puts 'Golden_pan_alley' in its Easy layer with a green line. Harder rating kept: black."
+ },
+ "not_runs": {
+  "Silver Spur": "on the 2026-12-21 trail-status list (Central Basin) only; on no resort map and given no rating there",
+  "Central Basin Glades": "status-list area name (2026-12-21), not a drawn run",
+  "West Basin Glades": "status-list area name (2026-12-21), not a drawn run"
+ },
+ "notes": "US levels: 0 green circle, 1 blue square, 2 black diamond, 3 double black ('Expert Only - Use extreme caution!' in the map key). Glades are dashed black lines on the map: Asgard, Right Wing, Left Wing, Stockholder's, Ursula's Alley; Powder Keg, Upper and Lower Cy's Glades are labelled tree areas. Peacemaker: Upper Peacemaker carries a double diamond, Lower Peacemaker meets it at a single diamond and the joined run below is labelled Peacemaker (single). Ursula's Alley: single diamond beside its label (whether it marks Ursula's dashed line or the Tombstone line next to it, both are single black). Hobbit Forest: blue label on a tree area, no symbol. Freestyle Terrain (orange pills) along Claim Jumper and on Silver Ridge carries no rating. Map date: the file is named 2026-27 and is the one the resort's page links today; the page's stats say 90 marked trails. Gold Fever #7 is a conveyor on the resort's map key; the map draws it as a surface lift from OpenStreetMap, which changes no run or direction. Sara's Lane (blue) is a link of about 50 m at the summit, from the Northern Spirit and Silver Lode tops to Lost Dutchman; the map already joins those, so it is not drawn separately.",
  "lifts": [
   "Angel Peak #6",
   "Dreamer #3",
@@ -101,7 +119,43 @@
   "Silver Lode #4",
   "Sunrise Quad #5"
  ],
+ "lifts_source": "2026-27 trail map lift table (Northern Spirit Express #1, Grubstake #2, Dreamer #3, Silver Lode #4, Sunrise Quad #5, Angel Peak #6, Gold Fever #7) and icons (quad: #1, #3, #5; dual: #2, #4, #6; #7 Gold Fever Conveyor); conditions report 2026-12-21 names 'Dreamer Quad' and 'Silver Lode Double'. The stats page says 7 lifts: 1 high speed quad, 3 quads, 2 double chairlifts, 1 conveyor (one more quad than the map icons show).",
  "lifts_explained": {
-  "Dreamer #3": "the trail map names chair #3 Dreamer; OpenStreetMap names the same chair (#3, beside Grubstake #2) Payday #3"
- }
+  "Dreamer #3": "the trail map names chair #3 Dreamer (a quad on its icon and in the conditions report); OpenStreetMap names the same chair (#3, beside Grubstake #2) Payday #3 with 2 seats",
+  "Gold Fever #7": "a conveyor (carpet) on the resort's map key; OpenStreetMap's lift is built as 'surface'"
+ },
+ "changes": [
+  {
+   "run": "Gold Pan",
+   "from": 0,
+   "to": 2,
+   "source": "49° North 2026-27 trail map (ski49n.com 'Download trail map'), with the resort's interactive map on the same page",
+   "date": "2026-12-22",
+   "method": "OpenStreetMap's Gold Pan (way 772029784) is the line beside Grubstake #2 that the trail map labels Gold Pan Alley in black; the interactive map's label is black too. The older drawing on the trail-status page has it green: the harder black is taken"
+  },
+  {
+   "run": "Tatanka",
+   "from": 2,
+   "to": 3,
+   "source": "49° North 2026-27 trail map (ski49n.com 'Download trail map'), with the resort's interactive map on the same page",
+   "date": "2026-12-22",
+   "method": "OpenStreetMap's Tatanka glade (way 772029831), between Valhalla and Sunrise, is the line the trail map labels Asgard with a double diamond; the interactive map agrees; Tatanka is on no current resort source"
+  },
+  {
+   "run": "Bishop",
+   "from": 1,
+   "to": 0,
+   "source": "49° North 2026-27 trail map (ski49n.com 'Download trail map'), with the resort's interactive map on the same page",
+   "date": "2026-12-22",
+   "method": "green label and green circle on the trail map, green on the interactive map, and in the Easy layer of the trail-status drawing: all three resort sources agree. The earlier reading (blue) was a misread of the small map"
+  },
+  {
+   "run": "Gambit",
+   "from": 0,
+   "to": 1,
+   "source": "49° North 2026-27 trail map (ski49n.com 'Download trail map')",
+   "date": "2026-12-22",
+   "method": "the traverse from the Knight top past the Bishop and Rook tops and back to the Knight bottom, which OpenStreetMap includes in its green Portal, is labelled Gambit in blue on the trail map; split off with split_ways and shown blue"
+  }
+ ]
 }
