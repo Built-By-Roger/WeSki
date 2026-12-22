@@ -2,16 +2,16 @@
 
 Built 2026-12-22 by tools/pipeline.py. Terrain: reused from the work folder.
 
-**85 runs (22 named, 48.1 km), 21 lifts. 2 things to look at.**
+**84 runs (21 named, 47.8 km), 21 lifts. 1 things to look at.**
 
-- **LOOK**: 1 ratings changed against the live map  
-  Black Mamba: rating 3 -> 2 with no source and date in the official json "changes"
-- **LOOK**: change from the previous build: runs 88 -> 85, lifts 22 -> 21, km 48.3 -> 48.1  
+- **LOOK**: change from the previous build: runs 85 -> 84, named 22 -> 21, km 48.1 -> 47.8  
   fewer lifts or named runs than before: compare before pushing
+- info: 1 named runs are hidden on one plain-text source  
+  Abfahrt Gipfel
 - info: 1 joins made automatically (look at the longest ones on the map)  
   None bottom ski 60 m
-- info: 3 run pieces hidden (not on the resort's list and not a link)  
-  (no name) (1558318230, 76 m): unnamed piece, not on the resort's list, leads nowhere on it; (no name) (1558318231, 73 m): unnamed piece, not on the resort's list, leads nowhere on it; (no name) (1354969553, 56 m): unnamed piece, not on the resort's list, leads nowhere on it
+- info: 4 run pieces hidden (not on the resort's list and not a link)  
+  Abfahrt Gipfel (953542405, 319 m): hidden by hand: not a marked piste on the resort's 2026-27 panorama map and not on its live piste status page (Ski Map & Opening Times, 24 pistes, read 2026-12-22): two resort sources; (no name) (1558318230, 76 m): unnamed piece, not on the resort's list, leads nowhere on it; (no name) (1558318231, 73 m): unnamed piece, not on the resort's list, leads nowhere on it; (no name) (1354969553, 56 m): unnamed piece, not on the resort's list, leads nowhere on it
 - info: 5 lifts flagged for review were already on the previous build (checked then)
 - info: the resort's outline relation/14346576 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)
 - info: --offline: surround terrain, trees, land cover and lift and building details kept from the built map
