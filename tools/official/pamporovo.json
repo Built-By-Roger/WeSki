@@ -7,7 +7,7 @@
   "Bypass Malkata Stena": 0,
   "Delyovo Dere (Ladies Slalom)": 2,
   "Kartola": 2,
-  "Malina": 2,
+  "Malina": 3,
   "Orlovetz": 1,
   "Ski Road Pamporovo (Tourist Slope)": 0,
   "Snezhanka": 3,
@@ -19,11 +19,15 @@
  },
  "scheme": "colour",
  "way_ratings": {
-  "98519388": 1
+  "98519388": 1,
+  "303748576": 3,
+  "98519404": 2
  },
  "kept_harder": {
-  "Delyovo Dere (Ladies Slalom)": "Slope 10 is blue and its lower branch 10a red (with a short black section) on the 2026 map; our upper piece also carries the black slope 2, so all pieces stay red.",
-  "Bypass Malina": "5a is drawn red with a black section on the 2026 map, but the slope list says Professional (black): kept black."
+  "Delyovo Dere (Ladies Slalom)": "Slope 10 is blue on the 2026 map; its upper piece also carries the start of the black slope 2 and stays red. The lower branch 10a (way 303748576) is red with a black section: the whole piece is black.",
+  "Bypass Malina": "5a is drawn red with a black section on the 2026 map, but the slope list says Professional (black): kept black.",
+  "Malina": "Slope 5 is red (list and map) with a black section in its upper half on the 2026 map. Our line is one piece, so all of it is black.",
+  "Stoykite": "Slope 12 is blue (list and map) with two red sections on the 2026 map, near the top and near the end. Both are on way 98519404, one piece, so all of it is red; 12a (ways 694499491 and 788295325) is drawn blue throughout."
  },
  "changes": [
   {
@@ -45,6 +49,7 @@
   }
  ],
  "signs_note": "Bulgarian piste colours: green, blue, red, black.",
- "open_note": "The 2026 map draws steeper sections inside some runs, marked with '!': black in the upper half of 5 Malina (red), red near the top and near the end of 12 Stoykite (blue), black in 10a. The resort's rating of the whole run is used; showing the sections needs the ways cut, and a rebuild.",
- "missing_note": "Not drawn: 6a, 8 Perelik (south), 13 (all blue). Mechi Chal is a separate area."
+ "open_note": "At the next rebuild from OpenStreetMap cut 694499490 (5 Malina), 303748576 (10a) and 98519404 (12 Stoykite) where the 2026 map changes colour ('!' beside the number), rate the steep sections black, black and red, and give the rest back its own rating: 5 and 10a red, 12 blue.",
+ "missing_note": "Not drawn: 6a, 8 Perelik (south), 13 (all blue). Mechi Chal is a separate area.",
+ "way_ratings_note": "98519388 is slope 6b, blue. 303748576 (10a) and 98519404 (12) take the rating of their hardest section, see open_note."
 }
