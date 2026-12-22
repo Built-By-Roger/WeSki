@@ -1,23 +1,25 @@
 {
  "id": "goldeck",
  "reachable": [
-  45,
-  45
+  42,
+  42
  ],
  "auto_joins": 0,
  "rule_joins": [],
  "stuck_lift_ends": [],
  "climbing_runs": 0,
  "raised": 0,
- "official": null,
+ "official": [
+  19,
+  25,
+  1
+ ],
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
  },
- "notes": [
-  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Magic carpet"
- ],
- "seconds": 54,
+ "notes": [],
+ "seconds": 32,
  "failed": null,
- "built": "2026-12-13"
+ "built": "2026-12-22"
 }
