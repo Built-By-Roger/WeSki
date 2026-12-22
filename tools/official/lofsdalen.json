@@ -50,6 +50,6 @@
  "notes": [
   "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract). All 24 runs on our map have the colour the resort's 2026/27 map prints; nothing gets easier or harder. Before, the list came from a map on skimap.org.",
   "Parken (7, green, a park below Rännan) is on the resort's list and not on our map: look for it at the next rebuild.",
-  "Three long unnamed green lines west of the pistes (677706320, 677706321 and 508281999, 0.5 to 1.8 km) lie about where the resort draws a dashed 'Skidled', a marked ski trail and not a piste. They keep OpenStreetMap's rating. For the owner: show them or leave them out? The resort's map is the only source so far, so they are not hidden."
+  "Three long unnamed green lines west of the pistes (677706320, 677706321 and 508281999, 0.5 to 1.8 km) lie about where the resort draws a dashed 'Skidled', a marked ski trail and not a piste. They keep OpenStreetMap's rating. They stay visible for now. Open for the rebuild: hide them only if two resort sources show they are Nordic or connecting tracks; so far the map is the only one."
  ]
 }
