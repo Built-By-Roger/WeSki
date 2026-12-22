@@ -1,6 +1,6 @@
 {
- "source": "skimap 37922 (resort's 2024-25 trail map with legend)",
- "fetched": "2026-12-15",
+ "source": "the resort's 2024-25 trail map with legend (skimap.org map 37922), read again 2026-12-22. The resort's site (www.china-cbs.com) did not answer",
+ "fetched": "2026-12-22",
  "runs": {
   "二将军（G2）": 2,
   "四将军（G6）": 1,
@@ -15,7 +15,30 @@
   "白龙（L3）": 2,
   "绅士（F1）": 1,
   "青龙（L2）": 2,
-  "黑龙（L4）": 2
+  "黑龙（L4）": 2,
+  "小帅（S1）": 1,
+  "三将军": 2,
+  "统帅道": 0
  },
- "blue_black": []
+ "blue_black": [],
+ "signs_note": "The legend is the North American one: green Primary, blue square Intermediate, black diamond Senior. Our map draws it with the Japanese colours, so its blue squares show as red. The config now says scheme us, which the next rebuild uses.",
+ "kept_harder": {
+  "大帅（S2）": "Black diamond on an orange backcountry line; the double diamond is kept.",
+  "次帅（S4）": "Black diamond on an orange backcountry line; the double diamond is kept.",
+  "三帅（S5）": "Black diamond on an orange backcountry line; the double diamond is kept.",
+  "四帅（S6）": "Black diamond on an orange backcountry line; the double diamond is kept."
+ },
+ "not_on_list_note": "The tunnel (隧道 E1) and the link 绅士白虎连接道 have no sign on the map and keep their ratings.",
+ "missing_note": "大太子 (Eldest Prince) and 二太子 (Second Prince), both blue, are on the map beside a lift marked not yet open; they are not in OpenStreetMap.",
+ "changes": [
+  {
+   "run": "小帅（S1）",
+   "way": "669443671",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's 2024-25 trail map (skimap.org 37922): 小帅 Marshal V has a blue square after its name and a blue line",
+   "date": "2026-12-22",
+   "method": "sign colour measured on the full-size map (56, 105, 187); one run of that name"
+  }
+ ]
 }
