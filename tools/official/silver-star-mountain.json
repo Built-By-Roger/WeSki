@@ -1,6 +1,6 @@
 {
- "source": "SilverStar trail map by James Niehues, front side, back side and Alder Point inset (skimap.org map 36748, 2025), read by hand from 400 dpi tiles; symbols and line colour",
- "fetched": "2026-11-23",
+ "source": "SilverStar trail map by James Niehues, front side, back side and Alder Point inset (skimap.org map 36748, 2025), read by hand from 400 dpi tiles; symbols and line colour; checked 2026-12-22 against SilverStar 25-26 Web Map V2 (the resort's trail map PDF, skisilverstar.com winter maps page), front and back read by hand 2026-12-22 and the resort's own lift and trail feed (api.skisilverstar.com dor/drupal/trails, alpine trails with their difficulty), fetched 2026-12-22 (the feed's rating agrees with the trail map on every run both name)",
+ "fetched": "2026-12-22",
  "runs": {
   "25 North": 1,
   "Aabye Road": 3,
@@ -9,7 +9,6 @@
   "Attridge Face": 2,
   "Attridge Run Out": 0,
   "Aunt Gladys": 0,
-  "BX Express": 1,
   "Baker's Acres": 1,
   "Bergerstrasse": 0,
   "Bib's Bumps": 2,
@@ -21,6 +20,7 @@
   "Bon Diablo": 2,
   "Bronco's Pitch": 1,
   "Busback": 2,
+  "BX Express": 1,
   "Caliper Ridge": 2,
   "Campbell's Loop": 1,
   "Canntastic": 2,
@@ -30,15 +30,17 @@
   "Christmas Bowl": 1,
   "Chute": 2,
   "Chute 5": 3,
+  "Cloud 9": 1,
   "Coaches": 1,
   "Comet Trail": 0,
   "Constellation": 1,
   "Creekside": 0,
   "Criss Cross": 0,
-  "DRS Express": 1,
+  "Dandy Glades": 1,
   "Davidson's Delight": 2,
   "Deer Park": 2,
   "Doognog": 3,
+  "DRS Express": 1,
   "Easy Street": 0,
   "Eldorado": 1,
   "Eldorado Bumps": 2,
@@ -150,15 +152,134 @@
   "Silver Queen",
   "Silver Woods Express"
  ],
- "confirm": {
-  "Dandy Glades": "named on the 2025 trail map (marked NEW) without a rating symbol; OpenStreetMap rating kept"
- },
  "hide": {
-  "After You": "not on the resort's 2025 trail map (unnamed lines in the limited access area beyond Alder Point at most); no lift reaches them",
-  "After Me": "not on the resort's 2025 trail map (unnamed lines in the limited access area beyond Alder Point at most); no lift reaches them",
-  "Cougar Run": "not on the resort's 2025 trail map (unnamed lines in the limited access area beyond Alder Point at most); no lift reaches them",
-  "Bear Claw": "not on the resort's 2025 trail map (unnamed lines in the limited access area beyond Alder Point at most); no lift reaches them",
-  "Valhalla Ridge Access (Hike)": "not on the resort's 2025 trail map (unnamed lines in the limited access area beyond Alder Point at most); no lift reaches them",
-  "Alder Point": "reached only by the Alder Point Access Traverse into a limited access area (follow posted signage), which OpenStreetMap does not map; hidden until that traverse is traced (the map rates it double black)"
+  "After You": {
+   "reason": "an unnamed line in the limited access area beyond Alder Point at most; no lift reaches it; no line of this name on the trail map, and the resort's feed does not list it",
+   "sources": [
+    "SilverStar 25-26 Web Map V2 (the resort's trail map PDF, skisilverstar.com winter maps page), front and back read by hand 2026-12-22: no line there",
+    "the resort's own lift and trail feed (api.skisilverstar.com dor/drupal/trails, alpine trails with their difficulty), fetched 2026-12-22: not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "After Me": {
+   "reason": "an unnamed line in the limited access area beyond Alder Point at most; no lift reaches it; no line of this name on the trail map, and the resort's feed does not list it",
+   "sources": [
+    "SilverStar 25-26 Web Map V2 (the resort's trail map PDF, skisilverstar.com winter maps page), front and back read by hand 2026-12-22: no line there",
+    "the resort's own lift and trail feed (api.skisilverstar.com dor/drupal/trails, alpine trails with their difficulty), fetched 2026-12-22: not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Cougar Run": {
+   "reason": "an unnamed line in the limited access area beyond Alder Point at most; no lift reaches it; no line of this name on the trail map, and the resort's feed does not list it",
+   "sources": [
+    "SilverStar 25-26 Web Map V2 (the resort's trail map PDF, skisilverstar.com winter maps page), front and back read by hand 2026-12-22: no line there",
+    "the resort's own lift and trail feed (api.skisilverstar.com dor/drupal/trails, alpine trails with their difficulty), fetched 2026-12-22: not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Bear Claw": {
+   "reason": "an unnamed line in the limited access area beyond Alder Point at most; no lift reaches it; no line of this name on the trail map, and the resort's feed does not list it",
+   "sources": [
+    "SilverStar 25-26 Web Map V2 (the resort's trail map PDF, skisilverstar.com winter maps page), front and back read by hand 2026-12-22: no line there",
+    "the resort's own lift and trail feed (api.skisilverstar.com dor/drupal/trails, alpine trails with their difficulty), fetched 2026-12-22: not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Valhalla Ridge Access (Hike)": {
+   "reason": "an unnamed line in the limited access area beyond Alder Point at most; no lift reaches it; no line of this name on the trail map, and the resort's feed does not list it",
+   "sources": [
+    "SilverStar 25-26 Web Map V2 (the resort's trail map PDF, skisilverstar.com winter maps page), front and back read by hand 2026-12-22: no line there",
+    "the resort's own lift and trail feed (api.skisilverstar.com dor/drupal/trails, alpine trails with their difficulty), fetched 2026-12-22: not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Alder Point": {
+   "reason": "reached only by the Alder Point Access Traverse into a limited access area (follow posted signage), which OpenStreetMap does not map; hidden until that traverse is traced",
+   "sources": [
+    "SilverStar 25-26 Web Map V2 (the resort's trail map PDF, skisilverstar.com winter maps page), front and back read by hand 2026-12-22: Alder Point drawn double black at the end of the red Alder Point Access Traverse",
+    "the resort's own lift and trail feed (api.skisilverstar.com dor/drupal/trails, alpine trails with their difficulty), fetched 2026-12-22: Alder Point listed as extreme, reached by the traverse; OpenStreetMap has no traverse line, so no lift would reach the run in the app"
+   ],
+   "kind": "other"
+  },
+  "Dirt Chute": {
+   "reason": "an unmarked expert line off Gowabunga in OpenStreetMap; no line of this name on the trail map, and the resort's feed does not list it",
+   "sources": [
+    "SilverStar 25-26 Web Map V2 (the resort's trail map PDF, skisilverstar.com winter maps page), front and back read by hand 2026-12-22: no line there",
+    "the resort's own lift and trail feed (api.skisilverstar.com dor/drupal/trails, alpine trails with their difficulty), fetched 2026-12-22: not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Dirt Gulley": {
+   "reason": "an unmarked expert gully between Caliper Ridge and Gowabunga in OpenStreetMap; no line of this name on the trail map, and the resort's feed does not list it",
+   "sources": [
+    "SilverStar 25-26 Web Map V2 (the resort's trail map PDF, skisilverstar.com winter maps page), front and back read by hand 2026-12-22: no line there",
+    "the resort's own lift and trail feed (api.skisilverstar.com dor/drupal/trails, alpine trails with their difficulty), fetched 2026-12-22: not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Eldorado Gulley": {
+   "reason": "an unmarked expert gully off Eldorado in OpenStreetMap; no line of this name on the trail map, and the resort's feed does not list it",
+   "sources": [
+    "SilverStar 25-26 Web Map V2 (the resort's trail map PDF, skisilverstar.com winter maps page), front and back read by hand 2026-12-22: no line there",
+    "the resort's own lift and trail feed (api.skisilverstar.com dor/drupal/trails, alpine trails with their difficulty), fetched 2026-12-22: not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Tower 20 Trail": {
+   "reason": "an unmarked expert line from tower 20 of the Putnam Express in OpenStreetMap; no line of this name on the trail map, and the resort's feed does not list it",
+   "sources": [
+    "SilverStar 25-26 Web Map V2 (the resort's trail map PDF, skisilverstar.com winter maps page), front and back read by hand 2026-12-22: no line there",
+    "the resort's own lift and trail feed (api.skisilverstar.com dor/drupal/trails, alpine trails with their difficulty), fetched 2026-12-22: not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Snake Pit": {
+   "reason": "a freeride line in OpenStreetMap (the resort's Snake Pit is a bike trail); no line of this name on the trail map, and the resort's feed does not list it",
+   "sources": [
+    "SilverStar 25-26 Web Map V2 (the resort's trail map PDF, skisilverstar.com winter maps page), front and back read by hand 2026-12-22: no line there",
+    "the resort's own lift and trail feed (api.skisilverstar.com dor/drupal/trails, alpine trails with their difficulty), fetched 2026-12-22: not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Black Pine Street": {
+   "reason": "a backcountry line beside lower Eldorado in OpenStreetMap; no line of this name on the trail map, and the resort's feed does not list it",
+   "sources": [
+    "SilverStar 25-26 Web Map V2 (the resort's trail map PDF, skisilverstar.com winter maps page), front and back read by hand 2026-12-22: no line there",
+    "the resort's own lift and trail feed (api.skisilverstar.com dor/drupal/trails, alpine trails with their difficulty), fetched 2026-12-22: not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Lonestar": {
+   "reason": "a blue line below Ridge Run at Attridge in OpenStreetMap; no line of this name on the trail map, and the resort's feed does not list it",
+   "sources": [
+    "SilverStar 25-26 Web Map V2 (the resort's trail map PDF, skisilverstar.com winter maps page), front and back read by hand 2026-12-22: no line there",
+    "the resort's own lift and trail feed (api.skisilverstar.com dor/drupal/trails, alpine trails with their difficulty), fetched 2026-12-22: not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Village Return Hike": {
+   "reason": "a short hike from Southern Cross to Chute in OpenStreetMap; no line of this name on the trail map, and the resort's feed does not list it",
+   "sources": [
+    "SilverStar 25-26 Web Map V2 (the resort's trail map PDF, skisilverstar.com winter maps page), front and back read by hand 2026-12-22: no line there",
+    "the resort's own lift and trail feed (api.skisilverstar.com dor/drupal/trails, alpine trails with their difficulty), fetched 2026-12-22: not listed"
+   ],
+   "kind": "not_on_map"
+  },
+  "Silverwoods Skiway": {
+   "reason": "a cross-country track (Night Loop) in OpenStreetMap; no line of this name on the trail map, and the resort's feed does not list it",
+   "sources": [
+    "SilverStar 25-26 Web Map V2 (the resort's trail map PDF, skisilverstar.com winter maps page), front and back read by hand 2026-12-22: no line there",
+    "the resort's own lift and trail feed (api.skisilverstar.com dor/drupal/trails, alpine trails with their difficulty), fetched 2026-12-22: not listed"
+   ],
+   "kind": "not_on_map"
+  }
+ },
+ "same_as": {
+  "Campbell's Loop": "Sunny Ridge"
+ },
+ "same_as_note": "Campbell's Loop (blue, 75 m on the feed) is a short loop on Sunny Ridge on the back of the trail map; OpenStreetMap draws it as part of the blue Sunny Ridge line",
+ "notes": {
+  "Dandy Glades": "marked NEW on the trail map without a rating symbol; the resort's feed rates it more difficult (blue)",
+  "Cloud 9": "the feed lists Cloud 9 as a blue run in Silver Woods; the trail map draws the same slope as the Cloud 9 Race Centre; OpenStreetMap calls it Cloud Nine"
  }
 }
