@@ -3,17 +3,20 @@
  "name": "Thredbo",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": null,
-  "url": null,
+  "year": 2026,
+  "source": "Thredbo 2026 winter trail map (James Niehues, skimap.org map 42368, files.skimap.org/5ie9bwn8x0g06dn0vi9yl2ottw7c.pdf, made 2026-04-21), read by hand 2026-12-22",
+  "url": "https://files.skimap.org/5ie9bwn8x0g06dn0vi9yl2ottw7c.pdf",
   "skimap_area": "1121",
-  "skimap_map": null,
-  "read_on": null
+  "skimap_map": "42368",
+  "read_on": "2026-12-22"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "Thredbo 2026 winter trail map (James Niehues, skimap.org map 42368, files.skimap.org/5ie9bwn8x0g06dn0vi9yl2ottw7c.pdf, made 2026-04-21), read by hand 2026-12-22",
+  "fetched": "2026-12-22"
+ },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
@@ -23,7 +26,7 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
+  "date": "2026-12-22",
   "note": null
  },
  "questions": [],
