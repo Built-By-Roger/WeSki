@@ -22557,10 +22557,10 @@
   "baseLon": 6.91823,
   "top": 2785,
   "base": 1600,
-  "trails": 39,
+  "trails": 45,
   "lifts": 22,
   "zones": true,
-  "bytes": 1348238,
+  "bytes": 1354879,
   "checked": true,
   "coarse": true,
   "ext": [

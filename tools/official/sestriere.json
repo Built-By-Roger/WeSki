@@ -1,5 +1,5 @@
 {
- "source": "Vialattea piste map 'Edizione 2026/2027' (the resort's own map, Sestrieres S.p.A.; skimap.org map 45162, https://skimap.org/skimaps/view/45162, PDF made 2026-10-12, the same file the resort links as www.vialattea.it/wp-content/uploads/2026/10/Skimap-26-27_WEB_1.pdf; page 2: coloured piste badges and the 'Impianti di risalita / Lifts 2026/2027' table, read 2026-12-22); Vialattea piste map 2025/26 (the resort's own map; skimap.org map 36684, https://skimap.org/skimaps/view/36684, PDF made 2025-10-31; page 2, read 2026-12-22 as a second look at the same badges). www.vialattea.it (piste and lift status page, piste map page and its PDF) refuses automated clients (HTTP 403 from the site to the weski-build User-Agent and to the fetch tool, 2026-12-22), so the resort's printed map is the only source; the 2025/26 edition was read as a second look and agrees on every badge read here",
+ "source": "Vialattea piste map 'Edizione 2026/2027' (the resort's own map, Sestrieres S.p.A.; skimap.org map 45162, https://skimap.org/skimaps/view/45162, PDF made 2026-10-12, the same file the resort links as www.vialattea.it/wp-content/uploads/2026/10/Skimap-26-27_WEB_1.pdf; page 2: coloured piste badges and the 'Impianti di risalita / Lifts 2026/2027' table, read 2026-12-22, every changed badge read twice from enlarged crops). www.vialattea.it (piste and lift status page, piste map page and its PDF) refuses automated clients (HTTP 403 from the site to the weski-build User-Agent and to the fetch tool, 2026-12-22), so the resort's printed map is the only source. (The file skimap.org lists as the 2025/26 Vialattea map, map 36684, is Montgenèvre's map and was not used.)",
  "fetched": "2026-12-22",
  "scheme": "colour",
  "runs": {
@@ -100,30 +100,78 @@
    "run": "Kandahar Nasi bis",
    "from": 3,
    "to": 2,
-   "source": "Vialattea piste map 'Edizione 2026/2027' (the resort's own map, Sestrieres S.p.A.; skimap.org map 45162, https://skimap.org/skimaps/view/45162, PDF made 2026-10-12, the same file the resort links as www.vialattea.it/wp-content/uploads/2026/10/Skimap-26-27_WEB_1.pdf; page 2: coloured piste badges and the 'Impianti di risalita / Lifts 2026/2027' table, read 2026-12-22); Vialattea piste map 2025/26 (the resort's own map; skimap.org map 36684, https://skimap.org/skimaps/view/36684, PDF made 2025-10-31; page 2, read 2026-12-22 as a second look at the same badges)",
+   "source": "Vialattea piste map 'Edizione 2026/2027' (the resort's own map, Sestrieres S.p.A.; skimap.org map 45162, the same file the resort links as www.vialattea.it/wp-content/uploads/2026/10/Skimap-26-27_WEB_1.pdf; page 2, read 2026-12-22)",
    "date": "2026-12-22",
-   "method": "the trail map labels this piece 'KN bis' in a red badge (2026/27 and 2025/26 editions alike; 'KN alta' and 'KN bassa' are black). It runs from the Chisonetto - Banchetta top at Banchetta east to the La Motta bottom, which is where OpenStreetMap's 'Kandahar Nasi bis' (way 561073273) lies. Name and place both match, so the resort's red is taken over OpenStreetMap's black"
+   "method": "the trail map labels this piece 'KN bis' in a red badge ('KN alta' and 'KN bassa' are black). It runs from the Chisonetto - Banchetta top at Banchetta east to the La Motta bottom, which is where OpenStreetMap's 'Kandahar Nasi bis' (way 561073273) lies. Name and place both match, so the resort's red is taken over OpenStreetMap's black"
   },
   {
    "run": "62",
    "from": 3,
    "to": 2,
-   "source": "Vialattea piste map 'Edizione 2026/2027' (the resort's own map, Sestrieres S.p.A.; skimap.org map 45162, https://skimap.org/skimaps/view/45162, PDF made 2026-10-12, the same file the resort links as www.vialattea.it/wp-content/uploads/2026/10/Skimap-26-27_WEB_1.pdf; page 2: coloured piste badges and the 'Impianti di risalita / Lifts 2026/2027' table, read 2026-12-22); Vialattea piste map 2025/26 (the resort's own map; skimap.org map 36684, https://skimap.org/skimaps/view/36684, PDF made 2025-10-31; page 2, read 2026-12-22 as a second look at the same badges)",
+   "source": "Vialattea piste map 'Edizione 2026/2027' (the resort's own map, Sestrieres S.p.A.; skimap.org map 45162, the same file the resort links as www.vialattea.it/wp-content/uploads/2026/10/Skimap-26-27_WEB_1.pdf; page 2, read 2026-12-22)",
    "date": "2026-12-22",
-   "method": "the trail map labels the upper part '62 alta' in a black badge and the lower part '62' in a red badge (both editions). OpenStreetMap has the same split: '62 alta' (way 49300164, 2497-2372 m, stays black, not listed) and '62' (way 535134304, 2372-2108 m, from the Orsiera top down to the Pattemouche funicular top, where the trail map draws the red 62). The previous file gave '62' black; read again from enlarged crops, the badge is red"
+   "method": "the trail map labels the upper part '62 alta' in a black badge and the lower part '62' in a red badge. OpenStreetMap has the same split: '62 alta' (way 49300164, 2497-2372 m, stays black, not listed) and '62' (way 535134304, 2372-2108 m, from the Orsiera top down to the Pattemouche funicular top, where the trail map draws the red 62). The previous file gave '62' black; read again from enlarged crops, the badge is red"
+  },
+  {
+   "run": "8",
+   "from": 1,
+   "to": 3,
+   "source": "Vialattea piste map 'Edizione 2026/2027' (the resort's own map, Sestrieres S.p.A.; skimap.org map 45162, the same file the resort links as www.vialattea.it/wp-content/uploads/2026/10/Skimap-26-27_WEB_1.pdf; page 2, read 2026-12-22)",
+   "date": "2026-12-22",
+   "method": "OpenStreetMap's way 395161112 (ref 8, easy) is the first stretch of the black 8 below the junction where Bimbo alta meets 8 bassa (the blue Bimbo bassa shares it until 8 splits off at way 395161113); named 8 and shown black, the harder of the two runs on it"
+  },
+  {
+   "run": "Baby SX bis",
+   "from": 1,
+   "to": 2,
+   "source": "Vialattea piste map 'Edizione 2026/2027' (the resort's own map, Sestrieres S.p.A.; skimap.org map 45162, the same file the resort links as www.vialattea.it/wp-content/uploads/2026/10/Skimap-26-27_WEB_1.pdf; page 2, read 2026-12-22)",
+   "date": "2026-12-22",
+   "method": "OpenStreetMap's way 774715425 (named 'Baby sx', easy) is the line nearest the Baby drag lifts on their east side, from the drag-lift top; the trail map draws that line as the red Baby SX bis (the blue Baby SX is the other 'Baby sx' way, 560549289, from run 3)"
+  },
+  {
+   "run": "#1124246139",
+   "from": 0,
+   "to": 1,
+   "source": "Vialattea piste map 'Edizione 2026/2027' (the resort's own map, Sestrieres S.p.A.; skimap.org map 45162, the same file the resort links as www.vialattea.it/wp-content/uploads/2026/10/Skimap-26-27_WEB_1.pdf; page 2, read 2026-12-22)",
+   "date": "2026-12-22",
+   "method": "unnamed links (ways 1124246139 and 1124246140, green in OpenStreetMap) from run 3 near the Capret top down to the Jolly and Baby lift bottoms: the trail map draws only blue runs there and no green: shown blue"
+  },
+  {
+   "run": "#1124246140",
+   "from": 0,
+   "to": 1,
+   "source": "Vialattea piste map 'Edizione 2026/2027' (the resort's own map, Sestrieres S.p.A.; skimap.org map 45162, the same file the resort links as www.vialattea.it/wp-content/uploads/2026/10/Skimap-26-27_WEB_1.pdf; page 2, read 2026-12-22)",
+   "date": "2026-12-22",
+   "method": "see #1124246139"
+  },
+  {
+   "run": "#1124246129",
+   "from": 1,
+   "to": 2,
+   "source": "Vialattea piste map 'Edizione 2026/2027' (the resort's own map, Sestrieres S.p.A.; skimap.org map 45162, the same file the resort links as www.vialattea.it/wp-content/uploads/2026/10/Skimap-26-27_WEB_1.pdf; page 2, read 2026-12-22)",
+   "date": "2026-12-22",
+   "method": "unnamed link (way 1124246129, blue in OpenStreetMap) among the red links at the Garnel 2 top at Alpette, where the trail map draws only red: shown red"
   }
  ],
  "notes": [
-  "2026-12-22: redrafted from the resort's own piste maps only (2026/27, with 2025/26 as a second look); no Intermaps or aggregator data. vialattea.it could not be read (it refuses automated clients)",
+  "2026-12-22: redrafted from the resort's own piste maps only (the 2026/27 map); no Intermaps or aggregator data. vialattea.it could not be read (it refuses automated clients)",
   "Numbers are left out: the resort's badges number the pistes, but one number covers parts of different colours (31 alta black / 31 bassa red; 62 alta black / 62 red; 3 red above Sestriere / '3 blu' blue below; 32 alta and 32 bassa red / '32 Blu' blue; 9 alta red / 9 bis black), and OpenStreetMap carries the number only in the name, so matching by number would be wrong",
   "Parts named '<number> alta / bassa / bis / blu' are not listed on purpose: the checker strips a leading number before a word of three letters or more, so '31 alta', '68 alta' and '32 alta' would all become the same name 'alta' (and '3 bis', '4 bis', '68 bis', '87 bis' 'bis'). Their resort colours, all matching the map: 31 alta black, 32 alta red, 32 bassa red, 62 alta black, 68 alta, 68 bassa and 68 bis blue, 87 bis blue, 4 bis red, 3 bis (OpenStreetMap way 774715421, at the Capret top) blue. The trail map also has a red '3 bis' high up below Alpette, which is a different run with no line on the map",
   "One piece of OpenStreetMap's '32 alta' (way 721760500, from the La Motta 2 top, freeride zone, black) lies where the trail map draws only 31 alta (black) from the top of La Motta; it stays black",
   "'3' (OpenStreetMap way 395164447, Trebials top 2117 m to Trebials bottom 1853 m) lies where the trail map draws the blue '3 blu' / '3 Blu' below Sestriere; the red '3' badge is on the upper part above Sestriere, which OpenStreetMap does not name. Kept red (the harder) because the match is by place only",
   "'32' (OpenStreetMap way 44402416, 2092-1902 m) is probably the lower part the trail map labels '32 Blu' (blue) below where Bimbo bassa joins; kept red (the harder) because the match is unsure",
-  "'64' (OpenStreetMap way 770919958, freeride zone, black, Orsiera top to the Pattemouche funicular top) is on neither the 2026/27 nor the 2025/26 trail map; not hidden, because the resort's own run list on vialattea.it could not be read as a second kind of source",
+  "'64' (OpenStreetMap way 770919958, freeride zone, black, Orsiera top to the Pattemouche funicular top) is not on the 2026/27 trail map; not hidden, because the resort's own run list on vialattea.it could not be read as a second kind of source",
   "'Combetta' (OpenStreetMap way 322162954, drag lift at Borgata) is not on the 2026/27 lift table or drawn on the map; left as it is",
   "Runs the resort draws that have no named line on the map (probably among the unnamed OpenStreetMap pieces): 2 black, 8 black, 61 red, 67 red, Alpina red, Bimbo bassa blue, Variante Edoardo red, ST Baby red, Baby SX bis red, Var. Baby SX blue (2026/27 only), Bd Cit Roc red, Racc Uovo d'Oro black, and 1 bis, 1 tris, 5 alta, 5 bassa, 8 alta, 8 bassa, 9 alta, 9 bassa, 9 bis, 10 alta, 10 bassa, 31 bassa, 3 (upper), 3 bis (upper), 3 blu, 4 blu, 32 Blu",
-  "The resort's 2026/27 lift numbers moved by one from 2025/26 (La Motta 21 to 22, Orsiera 17 to 18): the 2026/27 numbers are used",
-  "35 TC8 Sestriere - Fraiteve, the gondola up to Fraiteve and the Sansicario side, is at this map's edge as OpenStreetMap's Sestriere - Fraiteve 1; it is left off the lift list here because the Fraiteve lifts beyond it belong to the next sector"
- ]
+  "35 TC8 Sestriere - Fraiteve, the gondola up to Fraiteve and the Sansicario side, is at this map's edge as OpenStreetMap's Sestriere - Fraiteve 1; it is left off the lift list here because the Fraiteve lifts beyond it belong to the next sector",
+  "Alpina (red on the trail map) is probably OpenStreetMap's black '10 bis' (ways 1123982404, 1123874846) beside La Blu, and ST Baby (red) the lower part of OpenStreetMap's black 'Standard' (way 155527589) below the Baby drag-lift top; both readings rest on position only, so they keep OpenStreetMap's black (harder) and are not renamed",
+  "Bimbo bassa (blue) shares its first stretch with the black 8 and then runs on OpenStreetMap's red '32' (way 44402416, which also carries 32 Blu): both shown harder than the resort's blue, left as they are",
+  "Three listed runs have no OpenStreetMap line and are not drawn, because the resort's panorama does not fix where they run closely enough for an approximate line: Variante Edoardo (red, a short link from 8 alta across the Chisonetto-Banchetta chair to Bimbo alta), Var. Baby SX (blue, new for 2026/27 beside Baby SX) and Racc Uovo d'Oro (black, a short link below Cit Roc)"
+ ],
+ "way_ratings": {
+  "1124246139": 1,
+  "1124246140": 1,
+  "1124246129": 2
+ },
+ "way_ratings_note": "unnamed OpenStreetMap links rated from the resort's 2026/27 trail map, which draws only blue runs below the Capret top to the Jolly and Baby bottoms (1124246139, 1124246140, green in OpenStreetMap) and only red links at the Garnel 2 top (1124246129, blue in OpenStreetMap)"
 }
