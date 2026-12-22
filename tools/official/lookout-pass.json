@@ -8,6 +8,7 @@
   "Bigfoot Skiway": 1,
   "Black Bear": 1,
   "Bonanza": 1,
+  "Buffalo Gulch Glades": 3,
   "Cloud 9": 1,
   "Copper": 2,
   "Copper Spur": 1,
@@ -67,5 +68,14 @@
  ],
  "confirm": {
   "Rolling Thunder": "terrain park on the resort's trail map (skimap.org map 37853), no rating symbol"
+ },
+ "lifts_explained": {
+  "Success (Chair 4)": "drawn as Chair 4 in OpenStreetMap: the same chair",
+  "Future Chair 6 (dashed, future; digit uncertain)": "drawn dashed as a future lift on the resort's map; not built, so not shown"
+ },
+ "runs_note": "Hand check 2026-12-22: the resort's trail map page (skilookout.com/trail-map) still links the 2024 brochure (PDF made 2024-11-14, the same map as skimap 37853). Buffalo Gulch Glades added as double black (two diamonds on the map, as drawn); Meadow is Meadows Glades. Rolling Thunder is a terrain park. Cimarron (blue, from Eagle's Flight and Skadi) and Midway (blue, between Copper and Huckleberry Ridge) match unlabeled blue lines on the map, kept. Listed glades and short runs with no OpenStreetMap line stay unshown.",
+ "map_names": {
+  "Buffalo Gulch": "Buffalo Gulch Glades",
+  "Meadow": "Meadows Glades"
  }
 }
