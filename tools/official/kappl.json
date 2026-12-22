@@ -1,6 +1,6 @@
 {
- "source": "Kappl-See interactive map data (winter.intermaps.com/kappl_see/data), Kappl part: piste number, name and difficulty",
- "fetched": "2026-12-15",
+ "source": "The resort's own slope list, kappl-see.com/de/winter/skigebiet/geoeffnete-anlagen?type=slope, the 23 entries for Kappl: number, name and difficulty; and its piste map 2020 (skimap.org 35491) for where each number runs",
+ "fetched": "2026-12-22",
  "runs": {
   "Oberhaus Hof": 4
  },
@@ -16,7 +16,7 @@
   "303923919": 4,
   "303923917": 4
  },
- "way_ratings_note": "2026-12-22, Kappl-See piste map 2020 (skimap.org 35491): The map draws ski routes in Kappl as dashed diamonds numbered up to 19 and has no 20 there (20 in See is another, red piste): no readable resort source shows this run; its own name says ski route, so the harder is kept. 16 is the outer loop 146220016, 17 is 303923918 at the summit, 18 is 303923919 beside the Alblittkopfbahn, 19 is the crossing 303923917 (black): all dashed with diamonds. 15 is Kappl's lower ski route, already rated so.",
+ "way_ratings_note": "2026-12-22, Kappl-See piste map 2020 (skimap.org 35491): The map draws ski routes in Kappl as dashed diamonds numbered up to 19 and has no 20 there (20 in See is another, red piste): no resort source shows this run (the list of 2026-12-22 has no 20 in Kappl either); its own name says ski route, so the harder is kept. 16 is the outer loop 146220016, 17 is 303923918 at the summit, 18 is 303923919 beside the Alblittkopfbahn, 19 is the crossing 303923917 (black): all dashed with diamonds. 15 is Kappl's lower ski route, already rated so.",
  "changes": [
   {
    "run": "Skiroute 20",
@@ -99,5 +99,6 @@
    "date": "2026-12-22",
    "method": "position on the map; harder"
   }
- ]
+ ],
+ "notes": "OpenStreetMap gives Kappl's pistes no name or number, so they keep its colours. Read by eye against the 2020 map on 2026-12-22, one reading: black 3, 7a, 8 and 10, red 1, 2, 2a, 4, 5a, 7, 9 and 12 and blue 5, 6, 9a and 11 all have the colour the resort gives them, and today's list has the same difficulties. No rating was changed by that reading."
 }
