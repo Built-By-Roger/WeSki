@@ -2,21 +2,21 @@
  "id": "romme-alpin",
  "name": "Romme Alpin",
  "trail_map": {
-  "season": null,
-  "year": 2022,
-  "source": "Romme Alpin piste map (skimap.org map 23208, 2022); numbered markers matched to OpenStreetMap ref tags",
-  "url": null,
+  "season": "2026-27",
+  "year": 2026,
+  "source": "Romme Alpin's own piste map and run status list (rommealpin.se/sv/romme-idag)",
+  "url": "https://www.rommealpin.se/media/3154/romme_piste_264_print_hson.jpg",
   "skimap_area": "2022",
   "skimap_map": "23208",
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Romme Alpin piste map (skimap.org map 23208, 2022); numbered markers matched to OpenStreetMap ref tags",
-  "fetched": "2026-12-15"
+  "source": "Romme Alpin's own piste map (rommealpin.se/media/3154/romme_piste_264_print_hson.jpg, on the 'Romme idag' page, uploaded about autumn 2026) and the run and lift status list on rommealpin.se/sv/romme-idag (read 2026-12-22: 'Öppna nedfarter 34 av 34, liftar 14 av 14'), which gives each number's name a",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "all 42 numbered runs read from the map and the resort's status list, 0 different; 5 added (Reyiers Fall, Omvägen, Lätta Vägen, Utsikten, Sandins); Utsikten drawn approximately; no aerial source for Sweden"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

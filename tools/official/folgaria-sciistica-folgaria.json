@@ -1,6 +1,6 @@
 {
- "source": "resort trail map (skimap.org 49857), colour scheme",
- "fetched": "2026-12-15",
+ "source": "resort trail map (skimap.org 49857), colour scheme; rechecked 2026-12-22 against the Alpe Cimbra lift and piste list for Folgaria-Fiorentini (alpecimbra.it, 26 lifts, 64 pistes with numbers and colours; folgariaski.com did not answer)",
+ "fetched": "2026-12-22",
  "runs": {
   "Baby Coe": 1,
   "Baby Fondo Grande": 1,
@@ -19,7 +19,7 @@
   "Martinella Nord": 3,
   "Maso Spilzi": 1,
   "Ortesino": 2,
-  "Panoramica": 1,
+  "Panoramica": 2,
   "Passo Coe": 1,
   "Pioverna": 2,
   "Pra Grant": 2,
@@ -32,7 +32,74 @@
   "Tre Sassi": 3,
   "Trugalait": 2,
   "Variante Rainer": 3,
-  "Variante Tre Sassi": 1
+  "Variante Tre Sassi": 1,
+  "Val delle Lanze": 2,
+  "Val delle Lanze facile": 1,
+  "Coston": 2,
+  "Coston - Fiorentini": 2,
+  "Fondo Piccolo 4": 2,
+  "Mazinga Snowpark": 1,
+  "Campo Scuola Costa": 1,
+  "Primi Passi Fondo Grande": 1,
+  "Stella d'Italia facile": 1,
+  "Collegamento Mora-Ortesino": 1,
+  "Rainer": 2,
+  "Plaut - Bus de la Nef": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "hide": {
+  "Jurassic snowpark": "no park of that name on the resort's 2026 trail map or the Alpe Cimbra piste list (read 2026-12-22); it was not on the live map either. The map draws only a short blue beginner run at the Baby Coston lift"
+ },
+ "lifts": [
+  "Fondo Grande - Dosso Martinella",
+  "Fondo Grande - Sommo Alto",
+  "Campo Scuola Fondo Grande",
+  "Baby Fondo Grande",
+  "Collegamento Ortesino - Moreta",
+  "Malga Ortesino - Sommo Alto",
+  "Costa - Dosso della Madonna",
+  "Baby Costa",
+  "Costa - Moreta",
+  "Fiorentini",
+  "Coston - Monte Coston",
+  "Tre Sassi - Monte Coston",
+  "Val delle Lanze - Costa d'Agra",
+  "Malga Piovernetta - Monte Pioverna",
+  "Malga Piovernetta - Termental",
+  "Baby Passo Coe",
+  "Passo Coe - Plaut",
+  "Fondo Piccolo - Plaut",
+  "Baby Fondo Piccolo",
+  "Fondo Piccolo - Cengio Rosso",
+  "Fondo Piccolo - Cargaore",
+  "Fondo Piccolo - Trugalait",
+  "Fondo Piccolo - Cima Spill",
+  "Baby Serrada",
+  "Serrada - Dosso Martinella",
+  "Francolini - Sommo Alto"
+ ],
+ "changes": [
+  {
+   "run": "Panoramica",
+   "from": 1,
+   "to": 2,
+   "source": "https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/piste-skiarea-folgaria-fiorentini/48-0.html (read 2026-12-22): 9 Panoramica rossa; the 2026 trail map (skimap.org 49857) shows it blue. The two resort sources disagree, so the harder one",
+   "date": "2026-12-22",
+   "method": "list"
+  },
+  {
+   "run": "Skiweg Costa D'Agra",
+   "from": 2,
+   "to": 1,
+   "source": "way 182261363, the stretch below where Val delle Lanze (26, red) meets the Skiweg: the 2026 trail map draws only blue lines there (25b and 26b), OpenStreetMap tags it ref 25b easy, and the Alpe Cimbra list has 25b Skiweg Costa d'Agra blue. It was red only because OpenStreetMap had it under the name Rives Rosso with the red 26",
+   "date": "2026-12-22",
+   "method": "map"
+  }
+ ],
+ "notes": {
+  "Mora-Ortesino": "1c: green on the 2026 trail map, blue on the Alpe Cimbra list; blue kept (the harder)",
+  "Larici and Fiorentini": "OpenStreetMap's refs (Fiorentini 29, Larici 30) are the other way round from the map's legend (29 Larici, 30 Fiorentini); both are red, so the names are left as OpenStreetMap has them",
+  "list": "the Alpe Cimbra list adds beginner and 'facile' variants not drawn separately on the trail map (Primi Passi, Agonistica, Cargaore facile...); those OpenStreetMap does not have are not drawn",
+  "not drawn": "10b Agonistica is drawn on the trail map as the second black line beside Martinella Nord, where OpenStreetMap has two black Martinella Nord ways; 20 Baby F. Piccolo and 23 Plaut are short blue runs by the beginner carpet and the Passo Coe chairs, covered by unnamed blue OpenStreetMap pieces"
+ }
 }

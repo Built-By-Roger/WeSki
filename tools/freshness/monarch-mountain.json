@@ -2,32 +2,32 @@
  "id": "monarch-mountain",
  "name": "Monarch Mountain",
  "trail_map": {
-  "season": null,
+  "season": "2025-26",
   "year": 2025,
-  "source": "Monarch Mountain 2025 trail maps (skimap.org 36835, 36837, 36836)",
-  "url": null,
+  "source": "Monarch Mountain's own trail maps (Frontside, No Name Basin, Mirkwood; PDFs created 2025-09-16, the newest the resort publishes) and its conditions page",
+  "url": "https://skimonarch.com/mountain-maps/",
   "skimap_area": "511",
   "skimap_map": "36835",
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Monarch Mountain 2025 trail maps (skimap.org 36835, 36837, 36836)",
-  "fetched": "2026-12-14"
+  "source": "Monarch Mountain's own trail maps on skimonarch.com/mountain-maps/ (Frontside.pdf, No-NAME.pdf, Mirkwood.pdf, uploaded 2025-09, PDFs created 2025-09-16; the newest the resort publishes, with no season printed), every symbol re-read from 200 dpi renders on 2026-12-22; checked against the resort's liv",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-14"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "naip"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "76 rated runs read from the resort's three maps: 75 agree, Elation Ridge black to double black; Kaleidoscope (tubing lift) explained; 9 of 9 lifts; NAIP aerial compared, nothing moved"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

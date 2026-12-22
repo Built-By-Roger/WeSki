@@ -1,22 +1,105 @@
 {
- "source": "Madarao Kogen trail map 2025 (skimap.org map 41155), badge colours read by hand; Japanese scheme",
- "fetched": "2026-12-15",
+ "source": "the resort's own course page (madarao.jp/ski/course), which gives each course its level in words, and its 2026/27 trail map (PDF made 2026-10-08), whose list and lines agree; both read 2026-12-22. Earlier: trail map 2025 (skimap.org map 41155)",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
  "runs": {
-  "Begginer:A": 0,
-  "Begginer:B": 0,
+  "Adventure Aisle": 3,
+  "Bear Family Adventure": 3,
+  "Beginner:A": 0,
+  "Beginner:B": 0,
   "Carving": 2,
   "Champion": 2,
+  "Crystal": 3,
+  "Crystal Bowl": 3,
   "Giant": 3,
+  "Kamoshika Family Adventure": 3,
+  "NINJA": 3,
   "Ocean View": 2,
   "Paradise": 2,
   "Path to Heidi Restaurant": 0,
   "Pole Slope A": 0,
   "Powder Line": 3,
+  "Powder Theater": 3,
+  "Powder Wave 2": 3,
+  "Rabbit Family Adventure": 3,
+  "River Line": 3,
+  "SAWA 2": 3,
+  "SAWA 3": 3,
+  "SAWA1": 3,
   "Shirakaba": 0,
+  "Sky Love": 3,
   "Sky View": 0,
   "Traverse": 0,
   "Utopia": 0,
   "World Cup": 3
  },
- "scheme": "colour"
+ "map_names": {
+  "Begginer:A": "Beginner:A",
+  "Begginer:B": "Beginner:B"
+ },
+ "way_ratings": {
+  "1558726968": 2,
+  "993979194": 2,
+  "995347749": 2,
+  "993979198": 2,
+  "997072030": 2,
+  "997072038": 2,
+  "997072043": 2,
+  "993979199": 0,
+  "997072045": 0,
+  "1558729337": 0
+ },
+ "way_ratings_note": "Courses the resort gives several levels, part by part in its own words, with the same colours drawn on its map. Giant: top ungroomed and advanced, middle and lower part intermediate; the colour changes where the Traverse crosses. Crystal: advanced beside lift 13, intermediate beside lift 12, beginner beside lift 11. Sky Love: ungroomed top advanced, intermediate below lift 15.",
+ "lifts": [
+  "No.1",
+  "No.2",
+  "No.3",
+  "No.5",
+  "No.11",
+  "No.12",
+  "No.13",
+  "No.15",
+  "Super Quad"
+ ],
+ "changes": [
+  {
+   "run": "Giant, middle and lower part",
+   "from": 3,
+   "to": 2,
+   "way": "1558726968",
+   "source": "the resort's own course page (madarao.jp/ski/course), which gives each course its level in words: top advanced (ungroomed), middle intermediate (ungroomed), bottom intermediate (groomed); on the 2026/27 map the line of 9 is black above the Traverse (12) and red below it",
+   "date": "2026-12-22",
+   "method": "the resort's words for each part, then the line's colour read by eye; we showed all of it black",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the map image, not told the first reading or our colours",
+    "date": "2026-12-22",
+    "read": "run 9 black down to the green line of run 12, red from there to the bottom, no black below"
+   }
+  },
+  {
+   "run": "Giant, middle and lower part",
+   "from": 3,
+   "to": 2,
+   "way": "993979194",
+   "source": "the resort's own course page (madarao.jp/ski/course), which gives each course its level in words: top advanced (ungroomed), middle intermediate (ungroomed), bottom intermediate (groomed); on the 2026/27 map the line of 9 is black above the Traverse (12) and red below it",
+   "date": "2026-12-22",
+   "method": "the resort's words for each part, then the line's colour read by eye; we showed all of it black",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the map image, not told the first reading or our colours",
+    "date": "2026-12-22",
+    "read": "run 9 black down to the green line of run 12, red from there to the bottom, no black below"
+   }
+  }
+ ],
+ "notes": [
+  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract). Easier at the rebuild: Giant below the Traverse, black to red. Nothing else changes; Crystal and Sky Love keep the colours they have, part by part.",
+  "The Giant piece that leads across to Carving (1558726969) has no line of its own on the resort's map, and the short piece at the Super Quad top (997050607) lies in the black part: both keep black.",
+  "Champion is beginner and intermediate on the resort's list (gentle below lift 5's top); its map draws the lines of 6 red: all red, the harder.",
+  "Path to No.5 Lift is not a numbered course; the resort's map draws that link green.",
+  "The resort's page says 10 lifts, its map shows nine on the Madarao side; the Tangram side is a separate resort."
+ ]
 }

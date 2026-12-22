@@ -1,217 +1,170 @@
 {
- "source": "interactive piste map of the resort (winter.intermaps.com/schladming_dachstein)",
- "fetched": "2026-12-15",
+ "source": "the resort's own winter panorama map (hauser-kaibling.at downloads, hauser-kaibling-winterpanorama.pdf, made 2026-10-28), number and line colour of every run read from enlarged crops 2026-12-22; its four-mountain map for 2026/27 (SD Panorama Winter 2026_27 4 Berge.pdf, made 2026-09-22) has the same colours",
+ "fetched": "2026-12-22",
  "scheme": "colour",
  "runs": {
-  "1 FIS-Abfahrt": 2,
-  "1 Forstau, Talabfahrt": 2,
-  "1 Gasselhöhe Abfahrt, Weltcupstrecke": 2,
-  "12 Almweg": 2,
-  "1A FIS-Talabfahrt": 3,
-  "1B Skiweg Markt Haus": 1,
-  "1a Gleiming-Talabfahrt": 2,
-  "1a Talabfahrt, Skiweg": 1,
-  "1a Waldabfahrt": 1,
-  "1b Waldabfahrt": 1,
-  "2 Ennslingalm-Abfahrt": 2,
-  "2 Hahn'l Steilhang": 4,
-  "2 Jägerlift-Abfahrt": 2,
-  "2 Reiteralm-Abfahrt": 2,
-  "24a Rauner Skiweg": 1,
-  "25 Preunegg Abfahrt": 2,
-  "25a Skiweg Bänklinger zu Preunegg Jet Talstation": 1,
-  "2A Prenner-Talabfahrt": 2,
-  "2B Skiweg Ennsling": 2,
-  "2C Wollis Piste": 1,
-  "2D Blöckis Piste": 1,
-  "2a Jägerlift-Skiweg": 1,
-  "2a Pichl Talabfahrt": 2,
-  "2a Pichl Talabfahrt - Mitte": 2,
-  "3 Muldenlift-Abfahrt": 2,
-  "3 Vorderfager I": 1,
-  "3A Skiweg Höfi-Express": 1,
-  "3B Skiweg Seilbahn": 1,
-  "3C Skiweg Prenner-Talabfahrt": 2,
-  "3a Gasselhöhe Steilhang": 3,
-  "3a Vorderfager II": 1,
-  "3b": 1,
-  "4 Finale Grande - Talabfahrt": 2,
-  "4 Finale Grande Steilhang": 3,
-  "4 Finale Grande über Schnepfen": 2,
-  "4 Mitterfager": 1,
-  "4 Skiweg Finale Grande": 2,
-  "5 Hinterfager": 2,
-  "5 Holzer Abfahrt": 2,
-  "5*****": 2,
-  "6 Hüttenabfahrt": 1,
-  "6 Schober Abfahrt": 1,
-  "6A Skiweg Kaiblingalm": 1,
-  "6er Schwung": 1,
-  "7 Haseckpiste": 1,
-  "7 Panorama-Abfahrt": 3,
-  "7 permanente Rennstrecke": 2,
-  "7er Umfahrung": 2,
-  "8 Kaiblingalm-Abfahrt": 1,
-  "8 Übungsgelände": 1,
-  "8 Übungsgelände - Bereich Haseck Abfahrt": 1,
-  "8 Übungspiste": 1,
-  "9 Kinderland": 1,
-  "9 Mitterfagerroute": 4,
-  "9A Osthang": 3,
-  "Abfahrt Pichl": 2,
-  "Abfahrt bis Schladming": 2,
-  "Almweg": 2,
-  "Areal Ski-Kindergarten": 1,
-  "Bergkristall.-Lift": 1,
-  "Blöckis Piste": 1,
-  "Buckelpiste": 3,
-  "Burgstallalm Ostabfahrt": 2,
-  "Burgstallalmabfahrt": 2,
-  "CROSS RIDE TRACK": 2,
-  "Chilly Joe": 4,
-  "Die Rennpiste": 2,
-  "Die Schneidige": 2,
-  "Die Sonnige": 2,
-  "Die Versteckte": 3,
-  "Dornbusch Traverse": 1,
-  "Drachenlift 1": 1,
-  "Drachenlift 2": 1,
-  "Eck Leitn": 3,
-  "Ennslingalm-Abfahrt": 2,
-  "Europacup-Hang": 3,
-  "FIS-Abfahrt": 2,
-  "FIS-Talabfahrt": 3,
-  "FIS-Vorderkar-Abfahrt": 3,
-  "Familienschuss": 2,
-  "Finale Grande - Talabfahrt": 2,
-  "Finale Grande Steilhang": 3,
-  "Finale Grande über Schnepfen": 2,
-  "Forstau, Talabfahrt": 2,
-  "Funny Fox": 4,
-  "Gasselhöhe Abfahrt, Weltcupstrecke": 2,
-  "Gasselhöhe Steilhang": 3,
-  "Gleiming-Talabfahrt": 2,
-  "Gläser Leitn": 3,
-  "Gläserboden Piste": 2,
-  "Golden Line": 1,
-  "Gratpiste": 2,
-  "Gstemmer Schleife": 2,
-  "Gstemmer Schleife klein": 2,
-  "Hahn'l Steilhang": 4,
-  "Haseckpiste": 1,
-  "Hexenwald Traverse": 1,
-  "Hinterfager": 2,
-  "Holzer Abfahrt": 2,
-  "Häuslrücken": 2,
-  "Hüttenabfahrt": 1,
-  "Jagerabfahrt": 3,
-  "Jet Leitn": 3,
-  "Jet Traverse": 1,
-  "Jägerlift-Abfahrt": 2,
-  "Jägerlift-Skiweg": 1,
-  "Kaiblingalm-Abfahrt": 1,
-  "Kalilift": 1,
-  "Kid´s Rodeo": 1,
-  "Kinderland": 1,
-  "Kinderskischaukel - Bereich KRISPINI Express": 1,
-  "Kinderskischaukel - Bereich TELLERBLITZ": 1,
-  "Kinderskischaukel – Bereich KISI-JET": 1,
-  "Kraiterabfahrt": 2,
-  "Krispenleit'n": 2,
-  "Leichte Umfahrung Mauthang": 1,
-  "Luna Loop": 4,
-  "Lärchkogel Südabfahrt": 1,
-  "Lärchkogelabfahrt": 2,
-  "Maresihang": 2,
-  "Mittelabfahrt": 2,
-  "Mitterfager": 1,
-  "Mitterfagerroute": 4,
-  "Mitterhausabfahrt": 2,
-  "Muldenlift-Abfahrt": 2,
-  "Märchenwieseabfahrt": 2,
-  "Obertalabfahrt": 2,
-  "Ostabfahrt": 2,
-  "Osthang": 3,
-  "Panorama Piste": 1,
-  "Panorama Swing": 2,
-  "Panorama-Talabfahrt": 1,
-  "Pichl Talabfahrt": 2,
-  "Pichl Talabfahrt - Mitte": 2,
-  "Plannereck Piste": 2,
-  "Plannereck Traverse": 1,
-  "Prenner-Talabfahrt": 2,
-  "Preunegg Abfahrt": 2,
-  "Primpsabfahrt": 1,
-  "Rauner Skiweg": 1,
-  "Reiteralm-Abfahrt": 2,
-  "Rittisbahn (3)": 2,
-  "Rittisberg Märchenabfahrt": 1,
-  "Rittisberg Nordabfahrt (2)": 3,
-  "Rittiserhang": 2,
-  "Rittislift (4)": 2,
-  "Rohrmooser Weide": 1,
-  "Rohrmooser-Plateau": 1,
-  "Rotbühel Piste kl.": 2,
-  "Rotbühel-Piste": 2,
-  "S Skiweg Holzerabfahrt zu Seppn Jet": 1,
-  "S Skiweg Reiteralmabfahrt zur Weltcupstrecke Gasselhöhe": 1,
-  "S Skiweg zum Preunegg Jet ab Pichl Talabfahrt": 1,
-  "Schneemandl-Lift": 1,
-  "Schober Abfahrt": 1,
-  "Seekar-Piste": 2,
-  "Sepp Walcher-Abfahrt": 2,
-  "Skiroute Burgstallalm": 4,
-  "Skiroute Mitterhaus": 4,
-  "Skiroute Untertal": 4,
-  "Skischaukel Hauser Kaibling - Planai": 4,
-  "Skiweg Berg Tellerlift - Vorderkar": 1,
-  "Skiweg Bottinghaus-Talabfahrt": 1,
-  "Skiweg Bänklinger zu Preunegg Jet Talstation": 1,
-  "Skiweg Ennsling": 2,
-  "Skiweg Finale Grande": 2,
-  "Skiweg Holzerabfahrt zu Seppn Jet": 1,
-  "Skiweg Höfi-Express": 1,
-  "Skiweg Kaiblingalm": 1,
-  "Skiweg Markt Haus": 1,
-  "Skiweg Prenner-FIS": 2,
-  "Skiweg Prenner-Talabfahrt": 2,
-  "Skiweg Reiteralmabfahrt zur Weltcupstrecke Gasselhöhe": 1,
-  "Skiweg Seilbahn": 1,
-  "Skiweg Vorderkar - Berg Tellerlift": 1,
-  "Skiweg zum Preunegg Jet ab Pichl Talabfahrt": 1,
-  "Skiweg zur Jagerabfahrt": 3,
-  "Sonneckabfahrt": 2,
-  "Sonnige West": 2,
-  "Streicherabfahrt": 2,
-  "Talabfahrt Mauthang": 2,
-  "Talabfahrt, Skiweg": 1,
-  "Talfahrt": 1,
-  "Tellerlift": 2,
-  "Verbindungsabfahrt": 1,
-  "Vorderfager I": 1,
-  "Vorderfager II": 1,
-  "Vorderkar": 2,
-  "Vorderkarabfahrt": 2,
-  "WM Damenstrecke mitte": 2,
-  "WM Damenstrecke oben": 2,
-  "WM Damenstrecke unten": 2,
-  "WM Herrenstrecke oben": 2,
-  "WM Herrenstrecke unten": 3,
-  "WM Startstrecke": 2,
-  "Waldabfahrt": 1,
-  "Waldfriedenhang": 2,
-  "Weitmoosabfahrt": 1,
-  "Weitmoosmittelabfahrt": 1,
-  "Wieslechnerwiese": 1,
-  "Wollis Piste": 1,
-  "Wollis Waldweg": 1,
-  "Zauberlift": 1,
-  "permanente Rennstrecke": 2,
-  "Österreichs Nationalskitour-Dachsteinüberquerung": 4,
-  "Übungsgelände": 1,
-  "Übungsgelände - Bereich Haseck Abfahrt": 1,
-  "Übungspiste": 1,
-  "Übungspiste / Kinderland": 1
+  "1": 2,
+  "1A": 3,
+  "1B": 1,
+  "2": 2,
+  "2A": 2,
+  "2B": 2,
+  "2C": 1,
+  "2D": 1,
+  "3": 1,
+  "3A": 1,
+  "3B": 1,
+  "3C": 2,
+  "3D": 2,
+  "4": 1,
+  "6": 1,
+  "6A": 1,
+  "6B": 1,
+  "7": 3,
+  "8": 1,
+  "9A": 3
  },
- "blue_black": []
+ "blue_black": [],
+ "numbers": {
+  "1": 2,
+  "1A": 3,
+  "1B": 1,
+  "2": 2,
+  "2A": 2,
+  "2B": 2,
+  "2C": 1,
+  "2D": 1,
+  "3": 1,
+  "3A": 1,
+  "3B": 1,
+  "3C": 2,
+  "3D": 2,
+  "4": 1,
+  "6": 1,
+  "6A": 1,
+  "6B": 1,
+  "7": 3,
+  "8": 1,
+  "9A": 3
+ },
+ "ways": {
+  "32654790": [
+   "1"
+  ],
+  "32654782": [
+   "1A"
+  ],
+  "449605637": [
+   "1A"
+  ],
+  "1474119121": [
+   "1A"
+  ],
+  "198970325": [
+   "1B"
+  ],
+  "198970326": [
+   "1B"
+  ],
+  "1350751251": [
+   "1B"
+  ],
+  "32654807": [
+   "2"
+  ],
+  "147993058": [
+   "2"
+  ],
+  "32654784": [
+   "2A"
+  ],
+  "449607530": [
+   "2A"
+  ],
+  "1355829640": [
+   "2B"
+  ],
+  "32654800": [
+   "3"
+  ],
+  "32654788": [
+   "3A"
+  ],
+  "147993039": [
+   "3B"
+  ],
+  "198970322": [
+   "3C"
+  ],
+  "1023628373": [
+   "3C"
+  ],
+  "1043464590": [
+   "3C"
+  ],
+  "32654808": [
+   "4"
+  ],
+  "147993067": [
+   "4"
+  ],
+  "1126490391": [
+   "6"
+  ],
+  "1126524403": [
+   "6"
+  ],
+  "32654796": [
+   "6A"
+  ],
+  "1591332778": [
+   "6A"
+  ],
+  "32654797": [
+   "7"
+  ],
+  "32654814": [
+   "8"
+  ],
+  "1126524409": [
+   "8"
+  ],
+  "198970296": [
+   "9A"
+  ]
+ },
+ "way_ratings": {
+  "32654801": 2,
+  "147993043": 2,
+  "147948709": 3,
+  "449605634": 3,
+  "1483885716": 3
+ },
+ "way_ratings_note": "2026-12-22, from the resort's two maps: the short cut of run 3 between Höfi-Express I and the blue run (32654801) and the top piece of run 4 (147993043) are red, the last piece of run 6 down to the Senderbahn (147948709) is black; the rest of runs 3, 4 and 6 is blue. 449605634 (Skiroute 3 in OpenStreetMap, black) lies about where the resort draws the red 3D; the two maps do not agree on where 3D ends, so the black is kept. 1483885716 (Skiroute 9) is on neither map: black kept, and hidden.",
+ "hide": {
+  "Skiroute 9": "on neither the resort's own winter panorama map (2026-10-28) nor its four-mountain map for 2026/27 (2026-09-22): two resort sources"
+ },
+ "lifts": [
+  "Hauser Kaiblingbahn",
+  "Senderbahn",
+  "Schladminger Tauern Seilbahn",
+  "Kaiblinggrat",
+  "Kaibling 6er",
+  "Gipfelbahn",
+  "Alm 6er",
+  "Höfi-Express I",
+  "Höfi-Express II",
+  "Übungslift",
+  "Wollis Tellerlift",
+  "Ennslingalm-Lift"
+ ],
+ "lifts_source": "both resort maps, written in OpenStreetMap's spellings (Tauern Seilbahn = Schladminger Tauern Seilbahn; the drag lift in Wollis Kids Park = Wollis Tellerlift)",
+ "lifts_explained": {
+  "Ennslingalm-Lift": "a drag lift on both resort maps, not on our map; look for it at the next rebuild"
+ },
+ "notes": [
+  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract). This replaces a list from Intermaps, which is no longer used and which covered the whole Schladming area. The resort's maps number the runs without names, so each number was matched to our lines by position. Every colour on our map agrees, or ours is harder; nothing gets easier or harder.",
+  "1A (FIS-Talabfahrt) is red on both maps down to where 1B leaves it, and black below. Our map has all of it black. The maps give it only a number, so there is no name to match, and the harder rating is kept.",
+  "Not on our map: 2C and 2D (the beginner runs of Wollis Kids Park) and 6B (Wollis Waldweg), all blue. Short links without a number keep their colour."
+ ]
 }

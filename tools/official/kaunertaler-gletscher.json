@@ -1,11 +1,12 @@
 {
- "source": "resort trail map (skimap.org 45972), colour scheme",
- "fetched": "2026-12-15",
+ "source": "the resort's live run list with a level for every run (kaunertaler-gletscher.at/kaunertaler-gletscher/nowbox.html, updated 2026-12-21), and its own 2025/26 piste map (2025_2026_kt_fo_winter_de_kleiner_lo8.pdf, the newest it publishes), whose printed run list and lines agree with it for all 21 runs; both read 2026-12-22. Earlier: resort trail map (skimap.org 45972)",
+ "fetched": "2026-12-22",
  "runs": {
   "14": 1,
   "15": 1,
   "16 Karles-Expert": 2,
   "18 Wiesejaggl": 2,
+  "7": 1,
   "Adlerpiste": 3,
   "Black Ibex": 3,
   "Eisschwung": 2,
@@ -16,6 +17,8 @@
   "Karles-Easy": 1,
   "Karles-Expert": 2,
   "Murmel": 1,
+  "Nörder Ost": 1,
+  "Nörder West": 1,
   "Promenade": 1,
   "Schmugglerin": 2,
   "Südtiroler Weg": 1,
@@ -26,5 +29,46 @@
   "Weissseegenuss": 2,
   "Wiesejaggl": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "lifts": [
+  "Fernerlift",
+  "Karlesjochbahn",
+  "Sonnenlift",
+  "Nörderjoch",
+  "Ochsenalmbahn I",
+  "Ochsenalmbahn II",
+  "Weißseejochbahn",
+  "Falginjochbahn",
+  "Zauberteppich"
+ ],
+ "lifts_explained": {
+  "Nörderjoch": "on the map as Nörderjoch I",
+  "Ochsenalmbahn I": "on the map as Ochsenalmbahn 1",
+  "Ochsenalmbahn II": "on the map as Ochsenalmbahn 2",
+  "Zauberteppich": "on the map as Magic carpet"
+ },
+ "changes": [
+  {
+   "run": "Nörder West",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's live run list with a level for every run (kaunertaler-gletscher.at/kaunertaler-gletscher/nowbox.html, updated 2026-12-21): 3 Nörder West, 'Leicht'; blue number, blue line and blue list entry on the 2025/26 piste map",
+   "date": "2026-12-22",
+   "method": "list, unique name; OpenStreetMap has it red"
+  },
+  {
+   "run": "Nörder Ost",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's live run list with a level for every run (kaunertaler-gletscher.at/kaunertaler-gletscher/nowbox.html, updated 2026-12-21): 4 Nörder Ost, 'Leicht'; blue number, blue line and blue list entry on the 2025/26 piste map",
+   "date": "2026-12-22",
+   "method": "list, unique name; OpenStreetMap has it red"
+  }
+ ],
+ "notes": [
+  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract). Easier at the rebuild: Nörder West and Nörder Ost, red to blue. Nothing else changes.",
+  "The short red piece OpenStreetMap calls only '3' (202093301, 2726 to 2671 m) is not Nörder West, which ends at 2715 m: it keeps red.",
+  "Ferner West, Steinbockwand, Kaunipiste and Parkplatz are on our map but not in the live list. The 2025/26 legend has the Kaunipiste (easy beginner slope); the others are not on that map either: not hidden, look again at the rebuild.",
+  "The Dorflift in Feichten and the Fendels slopes (Winterberg Fendels) are separate areas outside this map. The live list also has the snow-covered glacier road as two easy runs (x and z): not drawn as runs."
+ ]
 }

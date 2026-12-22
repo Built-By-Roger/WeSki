@@ -1,0 +1,69 @@
+{
+ "source": "the resort's own slope introduction page (yongpyong.co.kr, 전체슬로프소개), which gives every slope a level with its Korean and English name, and its slope status page, which has the same levels; and its 2026/27 slope map (PDF, version 2026-12), whose colours and symbols agree; all read 2026-12-22",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "runs": {
+  "Blue": 3,
+  "Gold Fantastic": 3,
+  "Gold Paradise": 2,
+  "Gold Valley": 3,
+  "Mega Green": 2,
+  "New Gold": 3,
+  "New Red": 3,
+  "New Yellow": 0,
+  "Pink": 2,
+  "Rainbow": 3,
+  "Rainbow I": 3,
+  "Rainbow II": 3,
+  "Rainbow III": 3,
+  "Rainbow IV": 3,
+  "Rainbow Paradise": 2,
+  "Red": 3,
+  "Red Paradise": 2,
+  "Red to Gold": 2,
+  "Silver": 3,
+  "Silver Paradise": 2,
+  "Yellow": 0
+ },
+ "runs_note": "The resort's own colours are green (beginner), blue (intermediate), black (advanced) and red (expert, the hardest). Our map draws this mountain in green, red and black, as in Japan, so the resort's levels are stored, not its colours: beginner green, beginner-intermediate and intermediate red, upper-intermediate, advanced and expert black. Do not read a red line on the resort's map as our red.",
+ "lifts": [
+  "Gold",
+  "New Gold",
+  "Bridge",
+  "Red",
+  "New Red",
+  "Blue",
+  "Pink",
+  "Yellow",
+  "New Yellow",
+  "Silver",
+  "New Green",
+  "Green",
+  "Balwangsan cable car",
+  "Rainbow"
+ ],
+ "lifts_explained": {
+  "New Red": "on the map as 뉴레드",
+  "New Green": "on the map as Mega Green (the resort calls it the Mega Green (New Green) lift)",
+  "Balwangsan cable car": "on the map as Rainbow Gondola"
+ },
+ "changes": [
+  {
+   "run": "Silver Paradise",
+   "from": 3,
+   "to": 2,
+   "way": "533239980",
+   "source": "the resort's own slope introduction page (yongpyong.co.kr, 전체슬로프소개), which gives every slope a level with its Korean and English name, and its slope status page, which has the same levels: 실버파라다이스 Silver Paradise, 중급 (intermediate); blue square, intermediate, on the 2026/27 slope map",
+   "date": "2026-12-22",
+   "method": "list, unique name; OpenStreetMap has it black"
+  }
+ ],
+ "notes": [
+  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract). First check of this mountain. Harder at the rebuild: Pink (green to red), Gold Fantastic upper part (533191528) and Gold Valley lower part (533192156), red to black. Easier: Silver Paradise, black to red.",
+  "Pink and Mega Green are 'beginner to intermediate' on the resort's list and intermediate on its map: the harder is kept. Gold Fantastic is 'upper intermediate' on the list and advanced on the map: the harder is kept.",
+  "Green (533401531) is on our map but not on the resort's list or map as a run of its own (its map draws Mega Green over the whole slope): keeps red, not hidden; look again at the rebuild.",
+  "Red to Gold is the resort's Red Gold Bridge (레드골드브릿지, intermediate on the status page).",
+  "Our map has one chairlift called only 'Lift'; it is one of Pink, Yellow and New Yellow, and the other two are missing. Settle at the rebuild.",
+  "Silver, New Gold and the top of Rainbow II are marked on the 2026/27 map as not open this season. The Dragon Park terrain park is not drawn on ours."
+ ]
+}

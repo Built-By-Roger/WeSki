@@ -28,6 +28,7 @@
   470203911,
   1330246222,
   1415491997,
+  1442828931,
   1453747784,
   1453747785,
   1453747786
@@ -60,5 +61,51 @@
  ],
  "isolated_notes": {
   "Übungslift Sunnegg": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "way_names": {
+  "49272469": "Dorfabfahrt Mellau",
+  "1575161481": "Dorfabfahrt Mellau",
+  "1432279961": "Dorfabfahrt Mellau"
+ },
+ "way_names_notes": "OpenStreetMap's Talabfahrt and Talabfahrt Zufahrt (ref 35) carry the resort's name, 35 Dorfabfahrt Mellau (interactive map data and printed map 2026/27, read 2026-12-22)",
+ "extra_trails": [
+  {
+   "name": "Skiroute Wannenkopf",
+   "pts": [
+    [
+     9.89951,
+     47.313
+    ],
+    [
+     9.8986,
+     47.3123
+    ],
+    [
+     9.898,
+     47.311
+    ],
+    [
+     9.8976,
+     47.3092
+    ],
+    [
+     9.8975,
+     47.3074
+    ],
+    [
+     9.8977,
+     47.3058
+    ],
+    [
+     9.8979,
+     47.3047
+    ],
+    [
+     9.89806,
+     47.30436
+    ]
+   ]
+  }
+ ],
+ "extra_note": "Skiroute Wannenkopf (6) is not in OpenStreetMap: drawn by hand, approximately, from the resort's printed map 2026/27 (dashed line from the top of the Hohe Wacht chair down just west of it to its bottom station)"
 }

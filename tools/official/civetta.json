@@ -1,6 +1,6 @@
 {
- "source": "Ski Civetta live piste list with difficulty, skicivetta.com/it/live/impianti-e-piste, fetched 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "Ski Civetta live piste list with difficulty, skicivetta.com/it/live/impianti-e-piste, fetched 2026-12-15; rechecked 2026-12-22 against the same live list (updated 2026-12-21, 22 lifts and 47 pistes) and the 2026-27 trail map (skimap.org 47597)",
+ "fetched": "2026-12-21",
  "runs": {
   "21: Salere": 2,
   "23 Fertazza": 2,
@@ -43,7 +43,75 @@
   "Ru de Porta": 2,
   "Salere": 2,
   "Santa Fosca": 1,
-  "Valgranda": 2
+  "Valgranda": 2,
+  "2000": 3,
+  "Rientro": 2,
+  "Campo Scuola Baby": 1,
+  "Palma": 2,
+  "Campo Scuola": 1,
+  "Pelmetto": 1,
+  "40": 1,
+  "Collegamento Cb. Alleghe -Piani Pezzè": 1,
+  "Raccordo Salere - Bait": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "lifts": [
+  "Pecol/Pian del Crep",
+  "Delle Coste",
+  "Cristelin",
+  "Valgranda-Col de la Grava",
+  "Campetto",
+  "Casot di Pecol",
+  "Casot di Pecol-Col de la Grava",
+  "Pioda",
+  "Palafavera",
+  "Pelmetto",
+  "Pescul - Fertazza",
+  "Fertazza",
+  "Lastie",
+  "Rio Canedo",
+  "Santa Fosca",
+  "Alleghe/Piani di Pezzè",
+  "Piani di Pezzè/Col dei Baldi",
+  "Baby - Piani di Pezzè",
+  "Pelmo",
+  "Col Fioret",
+  "Belamont",
+  "Campo Scuola Mariaz"
+ ],
+ "notes": {
+  "2000, Rientro": "on the resort's live list 2026-12-21 as red (rossa)",
+  "Campo Scuola Baby": "the live list's 'Baby' (blue), the run beside the Baby - Piani di Pezzè chair",
+  "Palma, Campo Scuola": "Val di Zoldo above Mareson: the 2026-27 trail map (skimap 47597) draws run 34 red and 35 blue with lift 37, the same refs OpenStreetMap gives Palma (34), Campo Scuola (35) and the Palma lift (37). Not on the live list of 2026-12-21, which covers the main lifts only; kept because the resort's map shows them",
+  "40": "run 40 on the 2026-27 map, blue; OpenStreetMap names it by its number",
+  "Pelmetto": "run 48 on the 2026-27 map, blue, beside the Pelmetto lift (23) at Palafavera; the lift is on the live list",
+  "Collegamento Cb. Alleghe -Piani Pezzè": "short link at Piani di Pezzè, not named on the live list; every Alleghe link there is blue, so blue",
+  "Raccordo Salere - Bait": "short link between Salere and Bait, both red on the live list; not named there, rated red, never easier than the runs it joins"
+ },
+ "way_ratings": {
+  "677243158": 1
+ },
+ "way_ratings_note": "2000 is run 31 on the 2026-27 trail map (skimap.org 47597; OpenStreetMap ref 31): black from Col di Dof down to 1660 m (way 666433740), then blue 31 beside lift 22 to Palafavera (way 677243158). The resort's live list of 2026-12-21 gives one rating for 2000, red; the map's black is kept for the upper part (never easier on a disagreement), as the live map already had it",
+ "lifts_explained": {
+  "Valgranda-Col de la Grava": "on the map as Valgranda (OpenStreetMap way 49246983, 2-seat chair; the list says Seggiovia 2)",
+  "Casot di Pecol-Col de la Grava": "on the map as Col de la Grava (OpenStreetMap way 49246977, 4-seat chair, ref 39; the list says Seggiovia 4)"
+ },
+ "changes": [
+  {
+   "run": "Rientro",
+   "from": 3,
+   "to": 2,
+   "source": "https://www.skicivetta.com/it/live/impianti-e-piste (updated 2026-12-21): Rientro and Variante S Rientro both red (rossa); the 2026-27 trail map (skimap.org 47597) draws both Alleghe descents (2 and 3) red. Piece 931366792 was black from OpenStreetMap 'advanced'",
+   "date": "2026-12-22",
+   "method": "list"
+  },
+  {
+   "run": "2000",
+   "from": 3,
+   "to": 3,
+   "source": "no change for skiers: upper part black, lower part blue (way_ratings), as on the 2026-27 trail map and the live map",
+   "date": "2026-12-22",
+   "method": "map"
+  }
+ ]
 }

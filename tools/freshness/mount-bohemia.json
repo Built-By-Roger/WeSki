@@ -2,32 +2,32 @@
  "id": "mount-bohemia",
  "name": "Mount Bohemia",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": 2026,
-  "source": "Mount Bohemia 2026 trail maps (skimap.org 43893, 43892, 43891, 45804)",
-  "url": null,
+  "source": "Mount Bohemia 2026 trail maps (skimap.org 43893, 43892, 43891, 45804; the same maps the resort's site serves, uploaded 2026-06), ratings by the diamonds beside each name; names also checked against https://www.mtbohemia.com/current-conditions/ (the resort's run list by section, last updated 2026-04-",
+  "url": "https://www.mtbohemia.com/trail-maps/",
   "skimap_area": "428",
   "skimap_map": "43893",
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Mount Bohemia 2026 trail maps (skimap.org 43893, 43892, 43891, 45804)",
-  "fetched": "2026-12-14"
+  "source": "Mount Bohemia 2026 trail maps (skimap.org 43893, 43892, 43891, 45804; the same maps the resort's site serves, uploaded 2026-06), ratings by the diamonds beside each name; names also checked against https://www.mtbohemia.com/current-conditions/ (the resort's run list by section, last updated 2026-04-",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-14"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "naip"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "hand check 116-125: 2026 trail maps and the resort's run list; 7 glades drawn, 3 hidden, 7 runs added to the list, 15 back-side glades left undrawn (OpenStreetMap's unnamed lines do not match)"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

@@ -1,6 +1,6 @@
 {
- "source": "Davos Klosters Mountains piste map 2026/27 (davos.ch), piste list with colours",
- "fetched": "2026-12-15",
+ "source": "Davos Klosters Mountains piste map 2026/27 (api.davos.ch/fileadmin/user_upload/dokumente/informieren/Karte_Broschueren/Pistenplan-DKM.pdf, made 2026-11-13, linked as 'Slope map' from davos.ch's lifts and piste report): the Jakobshorn piste list, each name beside its coloured number",
+ "fetched": "2026-12-22",
  "runs": {
   "Bräma (rot)": 2,
   "Bräma (schwarz/rot)": 3,
@@ -17,5 +17,8 @@
   "Traverse": 1,
   "Waldabfahrt": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "notes": [
+  "2026-12-22: re-checked on the same 2026/27 map: every rating agrees (0 different). Usser Isch is two pistes on the map, 6 red and 7 black, and its OSM pieces mix colours, so it is left as drawn; 16 Usser Isch | Abfahrt is a yellow ski route. The live report on davos.ch lists lifts but gives no piste colours."
+ ]
 }

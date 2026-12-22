@@ -2,13 +2,13 @@
  "id": "hochzillertal-hochfugen",
  "name": "Hochzillertal-Hochfügen",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": "Hochzillertal-Hochfügen-Spieljoch interactive map data (winter.intermaps.com/hochzillertal_spieljoch/data, from hochzillertal.com's piste panorama): piste number, name and difficulty; three numbered runs matched by position near lifts",
-  "url": null,
+  "source": "the resort's runs and lifts page and home page (hochzillertal.com), with its trail map (skimap.org 44169, artwork sitour 03/16); run list of 2026-12-15 kept",
+  "url": "https://www.hochzillertal.com/skiregion/lifte-und-pisten",
   "skimap_area": "12306",
-  "skimap_map": null,
-  "read_on": "2026-12-15"
+  "skimap_map": "44169",
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
@@ -16,18 +16,18 @@
   "fetched": "2026-12-15"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "at"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "checked against the resort's own site and trail map; Goldpiste lowest piece named and black, Skiroute Aschau a ski route; no lift list on the resort's site"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

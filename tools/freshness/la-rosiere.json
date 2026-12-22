@@ -2,32 +2,32 @@
  "id": "la-rosiere",
  "name": "La Rosière",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": "the lift company's openings page (larosiere.ski/fr/ouvertures), 2026-12-17",
-  "url": null,
+  "source": "the lift company's openings page (larosiere.ski/fr/ouvertures), 2026-12-17; rechecked 2026-12-22 against the same page (data of 2026-12-22 05:50, 91 alpine pistes, every colour unchanged; 20 French lifts) and the 2026-27 Espace San Bernardo trail map (skimap.org 49971)",
+  "url": "https://www.larosiere.ski/fr/ouvertures",
   "skimap_area": "762",
-  "skimap_map": null,
-  "read_on": "2026-12-17"
+  "skimap_map": "49971",
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "the lift company's openings page (larosiere.ski/fr/ouvertures), 2026-12-17",
-  "fetched": "2026-12-17"
+  "source": "the lift company's openings page (larosiere.ski/fr/ouvertures), 2026-12-17; rechecked 2026-12-22 against the same page (data of 2026-12-22 05:50, 91 alpine pistes, every colour unchanged; 20 French lifts) and the 2026-27 Espace San Bernardo trail map (skimap.org 49971)",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "IGN RGE ALTI 1 m (other 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "Hand check 2026-12-22: the lift company's openings page (data of 2026-12-22, 91 alpine pistes, all colours unchanged) and the 2026-27 trail map (skimap.org 49971); 20 French lifts listed, all on the map; La Thuile's 51 runs marked as its own map; Clarines and Marmottes Petit-Bois named on OpenStreetMap lines; Cabri not placed; 34 non-places dropped; aerial check (ign) no shift"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

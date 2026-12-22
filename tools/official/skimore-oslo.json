@@ -1,6 +1,6 @@
 {
- "source": "Skimore Oslo's own slope status list (skimore.no/oslo/status), 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "Skimore Oslo's own slope status list (skimore.no/oslo/status), read 2026-12-15 and again 2026-12-22, and its trail map of 2022 (looked up on skimap.org as map 23546)",
+ "fetched": "2026-12-22",
  "runs": {
   "Ekornbakken": 0,
   "Elgløypa": 0,
@@ -11,7 +11,7 @@
   "Knøttesletta": 0,
   "Murstadbakken": 2,
   "Revekneika": 0,
-  "Skiveien": 0,
+  "Skiveien": 1,
   "Tryvannskleiva": 2,
   "Tyr": 2,
   "Tårnbakken": 0,
@@ -26,5 +26,18 @@
   "Blåparken": "terrain park",
   "Halfpipe": "terrain park",
   "Big Air Arena": "terrain park"
- }
+ },
+ "way_ratings": {
+  "102866327": 1,
+  "129625316": 3,
+  "103270732": 1,
+  "53238664": 1
+ },
+ "way_ratings_note": "2026-12-22: 102866327 has no name in OpenStreetMap; by its position on the 2022 map it is 9 Skiveien, from the top of the Tryvann Ekspress to the junction at the top of the Kleivaheisen. The status list has it green, the map blue: blue is kept, the harder. 129625316 is Heimdal: red in the list and on the map down to the junction with Tyr, but the 2022 map draws the shared last part (about 400 m of 750 m, down to Wyllerstua) black. It is one line on our map, so the whole line takes the harder colour until a rebuild can cut it at the junction with Tyr (split_ways). 103270732 (94 m) is the last piece of Skiveien at the Kleivaheisen. 53238664 runs beside 102866327 from Hyttlibakken to Skiveien; the map draws one blue line there, which could be either, so both are blue.",
+ "notes": [
+  "Compared by position as well as by name; map not rebuilt yet (no local OpenStreetMap extract). Murstadbakken is red in the list and blue on the 2022 map: red is kept, the harder. The map spells Heimdal as Heimdall.",
+  "Wyllerlinken is green in both sources; our lines there (49801726, 53238674) have no name and stay blue, the harder.",
+  "Not named by the resort, left as they are: Sørsvingen (blue), the green links 102959957 and 53238673, and 53238669, a ski route on our map.",
+  "A blind second reading (2026-12-22, our lines without names or colours beside the resort's map) found the same: Skiveien blue, and Heimdal red down to the junction with Tyr at 241 m and black below it."
+ ]
 }

@@ -11,13 +11,11 @@
   91657926,
   91658171,
   91658172,
-  91658173,
   309721885,
   309721886,
   309721887,
   309721888,
   309721889,
-  309721890,
   309721891,
   309721894,
   309721895,
@@ -48,5 +46,20 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "drop_ways": {
+  "91658173": "Karasawa Double: not on the resort's 2027 map list (no. 20 skipped) and commented out on its lift-status page, marked 休止 (suspended)",
+  "309721890": "Utopia Pair: not on the resort's 2027 map list (no. 11 skipped) and commented out on its lift-status page"
+ },
+ "way_names": {
+  "1498397674": "Rinkan",
+  "163525741": "Rinkan",
+  "163525723": "Rinkan",
+  "163525732": "Rinkan",
+  "1499174255": "Rinkan",
+  "1499174256": "Rinkan",
+  "1499174257": "Rinkan",
+  "503404972": "Challenge-39°Kabe",
+  "503280485": "Hikage B"
  }
 }

@@ -42,5 +42,8 @@
  },
  "lifts_explained": {
   "1": "chairs are numbered 1 to 6 on the map and in OpenStreetMap"
- }
+ },
+ "notes": [
+  "2026-12-22: not re-read: wilmotmountain.com refuses automated clients (its robots.txt answers with a block page), and no 2026-27 map was found by web search (the resort's trail-map page still lists the 2025-26 map). The 2025-26 list stays; all 21 runs in it match the map in the app."
+ ]
 }

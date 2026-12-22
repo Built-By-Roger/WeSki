@@ -1,14 +1,38 @@
 {
- "source": "Nub's Nob trail map 2024 (skimap 29855)",
- "fetched": "2026-12-14",
+ "source": "Nub's Nob live conditions page https://www.nubsnob.com/conditions-tables/ (difficulty icon per trail: beginner-icon circle, intermediate-icon square, expert-icon diamond, expert-icon double-diamond), checked against the resort's 2026 trail maps (nubsnob.com trail-maps page, front and south side images)",
+ "fetched": "2026-12-22",
  "runs": {
   "Arena Glades": 3,
+  "Bark Biter": 0,
+  "Bayview": 1,
+  "Bayview Glade": 2,
+  "Big Time": 0,
   "Birch Run": 1,
+  "Blue Line": 1,
+  "Borderline": 1,
+  "Brownie": 1,
+  "CatTrack": 0,
+  "Chips": 1,
   "Chute": 2,
+  "Dogleg": 0,
   "Dories Bowl": 1,
+  "Duck Soup": 0,
+  "EZ4U": 0,
   "Easy Mile": 0,
+  "Foo Foo Land": 0,
+  "Foo Land": 0,
   "Fun Bowl": 0,
-  "Pleasant View": 0,
+  "Gator's Alley": 1,
+  "Goose Bumps": 2,
+  "Home Run": 0,
+  "Hot Flash": 1,
+  "JB Arena": 1,
+  "One Moore": 1,
+  "Outback Jack": 1,
+  "Outback Jack Glade": 2,
+  "Panda Land": 0,
+  "Pintail Glade": 3,
+  "Pleasantview": 0,
   "Powerline Glades": 3,
   "Ramblewood": 0,
   "Revelry": 1,
@@ -16,9 +40,43 @@
   "Smokey": 2,
   "Smooth Sailing": 1,
   "Sno Pro": 1,
+  "Southern Comfort": 1,
+  "Southern Comfort Glade": 2,
+  "Southwest Passage": 1,
+  "The Big 4-0": 1,
   "The Ridge": 0,
+  "Tower Glades": 3,
   "Twilight Zone": 2,
-  "Valley": 1
+  "Valley": 1,
+  "Whitefish": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "map_names": {
+  "Cat Track": "CatTrack",
+  "Pleasant View": "Pleasantview",
+  "Foo-foo Land": "Foo Foo Land",
+  "Goosebumps": "Goose Bumps",
+  "Outback Jack Glades": "Outback Jack Glade",
+  "S.C. Glade": "Southern Comfort Glade"
+ },
+ "lifts": [
+  "Green Lift",
+  "Red Lift",
+  "Brown Lift",
+  "JB Arena Rope Tow",
+  "Orange Lift",
+  "Black Lift",
+  "Purple Lift",
+  "Yellow Lift",
+  "Gray Lift",
+  "Space Worm"
+ ],
+ "notes": [
+  "2026-12-22: 47 trails on the resort's conditions page; every name above is the resort's. Goose Bumps is one diamond (black) on both the conditions page and the 2026 south-side map, so it lowers from double black at the next rebuild. Tower Glades is one diamond on the conditions page but two on the 2026 map: the harder, double black, is kept. 'Terrain Parks' on the page is a note (a small hike-in park at the bottom of Sno Pro), not a rated trail. Map pieces not listed by the resort: Jane O. Trail, Race Arena (possibly JB Arena, both blue; left as drawn), Terrain Garden and Terrain Park. The map's 'Race Arena' lift is probably the JB Arena Rope Tow; the Space Worm conveyor is not drawn. Not drawn in OpenStreetMap: JB Arena, One Moore, Panda Land."
+ ],
+ "lifts_source": "the resort's conditions page lift list",
+ "lifts_explained": {
+  "JB Arena Rope Tow": "rope tow on the resort's lift list; OpenStreetMap draws a lift named 'Race Arena' at JB Arena, probably this one",
+  "Space Worm": "beginner conveyor on the resort's list; not in OpenStreetMap"
+ }
 }

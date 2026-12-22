@@ -49,5 +49,20 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "1201701723": "Levant (OpenStreetMap freeride line)"
+ },
+ "way_names_notes": "1201701723 carries piste:name Levant in OpenStreetMap but is not the resort's Levant (see hide in tools/official/isola-2000.json)",
+ "split_ways": {
+  "23100153": [
+   [
+    7.1703985,
+    44.1828495
+   ],
+   "Levant",
+   "Louveteau"
+  ]
+ },
+ "split_ways_note": "OpenStreetMap's Louveteau (way 23100153) runs from the Grande Combe drag bottom down past the Belvédère drag top and on west; the resort's printed map (V10 2023-24, reprinted in the 2026-27 guide) labels the stretch from the Grande Combe bottom to the Belvédère top 'levant' (green) and only the part below the Belvédère top 'louveteau' (green). Split at the Belvédère top (read 2026-12-22)"
 }

@@ -1,6 +1,6 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "SkiStar's own 2026-27 piste map of Tandådalen (skistar.com/sv/vara-skidorter/salen/vinter-i-salen/pistkartor/, file 1920_1400px_salen_tandadalen_2627_ny.jpg in the folder pistkartor-2627), read 2026-12-22: its typed list of pistes 1 to 27 with colour badges and its lift list T1 to T18 and TR1 to TR3",
+ "fetched": "2026-12-22",
  "runs": {
   "Albacken": 1,
   "Barnbacken": 0,
@@ -25,7 +25,75 @@
   "Stjärnfallet": 3,
   "Stora backen": 3,
   "Svansen": 3,
-  "Åsbacken": 2
+  "Åsbacken": 2,
+  "Snösvängen": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "numbers": {
+  "1": 0,
+  "2": 0,
+  "3": 3,
+  "4": 1,
+  "5": 1,
+  "6": 1,
+  "7": 1,
+  "8": 2,
+  "9": 2,
+  "10": 2,
+  "11": 2,
+  "14": 1,
+  "15": 0,
+  "16": 1,
+  "17": 2,
+  "18": 3,
+  "19": 3,
+  "20": 3,
+  "21": 0,
+  "22": 0,
+  "23": 3,
+  "24": 3,
+  "25": 1,
+  "26": 1,
+  "27": 3
+ },
+ "not_runs": {
+  "Snow Park": "pistes 12 (red) and 13 (blue) on the 2026-27 map are SkiStar Snow Parks, terrain parks"
+ },
+ "lifts_source": "the lift list on the 2026-27 map; 'Östliften 1, 2', 'Norrliften 1, 2', 'Parliften 1, 2' and 'Teknikliften 1, 2' are two lifts each. TR1 to TR3 'Rullband' are conveyor belts, drawn as magic carpets",
+ "notes": "2026-12-22 hand check: all 24 listed ratings that were here agree with the 2026-27 map; Snösvängen (7, blue) added from the map. 'Kröken (Funslope)' is 'Kröken' (14, blue) on the map, a fun ride. The green dashed 'Transportsträcka' links on the map are transport paths, drawn green. Hundfjället, reached by Förbindelseliften and Tunnelliften, is a separate area of SkiStar Sälen. verify_exists notes, both expected: Förbindelseliften's top is on the way to Hundfjället (its runs there are Hundfjället's), and Teknikliften 1 (T12) is a short lift in the base area whose top meets transport paths, not a named piste. #1586458244 is a short unnamed easy piece (94 m) whose OpenStreetMap line was redrawn by up to 13 m since the live build; with no aerial photos for Sweden the move is kept back (REVERT), as the check requires.",
+ "changes": [
+  {
+   "run": "Snösvängen",
+   "from": 2,
+   "to": 1,
+   "source": "SkiStar's 2026-27 Tandådalen piste map: piste 7 Snösvängen has a blue badge in the typed list and on the slope (pistkartor-2627/1920_1400px_salen_tandadalen_2627_ny.jpg)",
+   "date": "2026-12-22",
+   "method": "hand check of the resort map"
+  }
+ ],
+ "lifts_printed": [
+  "Barnliften östra",
+  "Transportliften östra",
+  "Östliften 1",
+  "Östliften 2",
+  "Pulsen Express",
+  "Kvilliften",
+  "Norrliften 1",
+  "Norrliften 2",
+  "Kalvenliften",
+  "Skidskoleliften 1",
+  "Skidskoleliften 2",
+  "Parliften 1",
+  "Parliften 2",
+  "Tandådalen Express",
+  "Teknikliften 1",
+  "Teknikliften 2",
+  "Barnliften",
+  "Solliften",
+  "Topplänken",
+  "Tunnelliften",
+  "Förbindelseliften",
+  "Kotten"
+ ],
+ "lifts_printed_note": "2026-12-22: the 22 lifts on the 2026-27 map, all on the built map (checked by hand, and by recheck.py while the list was under 'lifts'). The list is kept under this key, not 'lifts', on purpose: OpenStreetMap's 'Sälen' outline covers Tandådalen and part of Hundfjället, and with a 'lifts' list most lifts in it match Tandådalen's names, so tools/extent.py takes the whole outline as Tandådalen's and whole_check.py then reports Hundfjället's and Lindvallen's lifts as missing. Hundfjället and Lindvallen are separate mountains in the app."
 }

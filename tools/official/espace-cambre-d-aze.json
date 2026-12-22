@@ -1,0 +1,41 @@
+{
+ "source": "Espace Cambre d'Aze piste map 2026-27 (trio-pyrenees.com/wp-content/uploads/2026/09/Cambre-d_Aze-26-27-web.pdf, made 2026-09-08, linked from the resort's 'Plan des pistes' page): each run's line colour beside its name; its counts (7 green, 6 blue, 8 red, 3 black) match the resort's domaine skiable page",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "runs": {
+  "Le Roc Rouge": 0,
+  "Le Château d'Eau": 0,
+  "La Promenade en Forêt": 0,
+  "Sapinière": 0,
+  "Fount": 0,
+  "Le Roc": 0,
+  "Levant": 0,
+  "La Petite Fontaine": 1,
+  "La Combe": 1,
+  "Le Mur Électrique": 1,
+  "Les Marmottes": 1,
+  "La Liaison": 1,
+  "Plan École": 1,
+  "Le Record": 2,
+  "Roc Long": 2,
+  "Retour Pla": 2,
+  "Paul Ribeil": 2,
+  "Les Rhodos": 2,
+  "La Mogul": 2,
+  "Jacques Solère": 2,
+  "La Coulée D'Eyne": 2,
+  "La Petite Noire": 3,
+  "La Coulée de Font Frède": 3,
+  "La Noire d'Eyne": 3
+ },
+ "map_names": {
+  "Coulée d'Eyne": "La Coulée D'Eyne",
+  "Noire d'Eyne": "La Noire d'Eyne",
+  "Petite Noire": "La Petite Noire",
+  "Record": "Le Record",
+  "Roc Rouge": "Le Roc Rouge"
+ },
+ "notes": [
+  "2026-12-22: read from the 2026-27 map; no per-piste list with colours on the resort's site. Plan École is drawn as a blue line through the beginner zone and is taken as the sixth blue run in the resort's count (OSM also has it blue). OSM runs not on the map: La Marmotte, La Petite Verte, Pré Guillaume (lift and run). Lifts on the map: Pla, Font Petite, Font Frède, El Mouli, Bois d'Eyne, Coulée, Liaison, Fount, Roc, Baby, Orée; OSM's Sapinière, Grand Baby, Eyne, Saint-Pierre 1 and 2 and Pré Guillaume are not named on it, so no lift list is set."
+ ]
+}

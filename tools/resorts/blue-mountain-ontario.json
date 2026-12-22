@@ -52,5 +52,111 @@
  "rename": {
   "Hell;s Half Acre": "Hell's Half Acre",
   "Senator/Laraway": "Senator / Larway"
+ },
+ "extra_trails": [
+  {
+   "name": "Burner",
+   "pts": [
+    [
+     -80.32452,
+     44.502159
+    ],
+    [
+     -80.324361,
+     44.502251
+    ],
+    [
+     -80.324202,
+     44.502344
+    ],
+    [
+     -80.323945,
+     44.50249
+    ],
+    [
+     -80.323689,
+     44.502635
+    ],
+    [
+     -80.323458,
+     44.502777
+    ],
+    [
+     -80.323226,
+     44.502919
+    ],
+    [
+     -80.32306,
+     44.503017
+    ],
+    [
+     -80.322893,
+     44.503114
+    ],
+    [
+     -80.322725,
+     44.503218
+    ],
+    [
+     -80.322557,
+     44.503323
+    ],
+    [
+     -80.322498,
+     44.50336
+    ],
+    [
+     -80.322439,
+     44.503396
+    ],
+    [
+     -80.32231,
+     44.503538
+    ],
+    [
+     -80.322182,
+     44.503679
+    ],
+    [
+     -80.321943,
+     44.503844
+    ],
+    [
+     -80.321704,
+     44.504008
+    ],
+    [
+     -80.321138,
+     44.504383
+    ],
+    [
+     -80.320572,
+     44.504757
+    ],
+    [
+     -80.320381,
+     44.504925
+    ],
+    [
+     -80.32019,
+     44.505094
+    ],
+    [
+     -80.31912,
+     44.5054
+    ],
+    [
+     -80.31805,
+     44.505706
+    ]
+   ],
+   "glade": false
+  }
+ ],
+ "extra_note": "2026-12-22: Burner (black, Valley Express list on the resort's map) is not in OpenStreetMap; drawn approximately halfway between the Valley Express chair and Willy's, where Blue Mountain's own winter trail map 'bmr-winter-26-mountain-web.pdf' (bluemountain.ca/about-us/maps, created 2025-11-24, the newest it publishes) draws it, from the chair's top to near its bottom; it descends all the way on the terrain",
+ "drop_ways": {
+  "203682385": "North Rope (rope tow at the North base): not on Blue Mountain's own winter trail map 'bmr-winter-26-mountain-web.pdf' (bluemountain.ca/about-us/maps, created 2025-11-24, the newest it publishes) and not among the 11 lifts in the resort's trail and lift report (mtnpowder.com resortId 3, read 2026-12-22): 11 lifts",
+  "203682392": "Road Runner (48 m beside the North Rope): not on the resort's map or in its run list",
+  "203678534": "the OpenStreetMap carpet named 'Enchanted Forest' in the South Learning Centre: the resort's map draws only the Explorer and Little Ripper carpets there, and Enchanted Forest is a green run; the feed's 11 lifts do not include it"
  }
 }

@@ -1,6 +1,6 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "the resort's own piste page (stations-greolieres-audibergue.com, Gréolières, ski alpin, plan des pistes): its list of 26 runs, each with a coloured number, and its piste map (image of September 2025); both read 2026-12-22. Earlier: resort map (skimap.org)",
+ "fetched": "2026-12-22",
  "runs": {
   "Aigle": 2,
   "Airelles": 2,
@@ -28,5 +28,26 @@
   "Stade": 2,
   "Écureuils": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "30070616": 2,
+  "30069515": 2
+ },
+ "way_ratings_note": "From the lines of the resort's map, 2026-12-22. 30070616 (Promenade on ours) starts at the top of the Cheiron lift, where the resort draws the red run Biches; only its lower part, from the Belette on, is the blue Promenade. One piece on our map, so all of it takes the harder colour. 30069515 (Liaison Promenade - Combes) is the red link from the same lift top to Les Combes.",
+ "lifts": [
+  "Cheiron",
+  "Mounte Cala",
+  "Cime",
+  "Ecureuils",
+  "Deux Etoiles",
+  "Huskies",
+  "Bambi",
+  "Crêtes",
+  "Jas"
+ ],
+ "notes": [
+  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract). All 25 runs we list agree with the resort's own list by name; nothing gets easier.",
+  "Harder at the rebuild: the Promenade line from the top of the Cheiron lift and the link from there to Les Combes, blue to red (see way_ratings_note). Splitting Promenade at the Belette would let its lower part be blue again.",
+  "Jas Loup (red) is the first part of our Le Loup. Gréo Parc is not on the resort's list or map: colour left as it is."
+ ]
 }

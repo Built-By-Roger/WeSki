@@ -1,6 +1,6 @@
 {
- "source": "Snow Summit trail report (resort feed, mtnpowder.com resortId 58)",
- "fetched": "2026-11-23",
+ "source": "Snow Summit trail report (resort feed, mtnpowder.com resortId 58); checked against the resort's 2026 Snow Summit winter trail map (bigbearmountainresort.com trail-maps page)",
+ "fetched": "2026-12-22",
  "runs": {
   "7 Down": 1,
   "Bear Bottom Beginner Area": 0,
@@ -86,5 +86,14 @@
    "Westridge Park (Upper)",
    "ZZYZX Park"
   ]
- }
+ },
+ "map_names": {
+  "7-Down": "7 Down",
+  "Westridge": "Westridge Park (Upper)",
+  "Begginner's Bottom": "Bear Bottom Beginner Area",
+  "Miracle Mile": "Miracle Mile (Upper)"
+ },
+ "notes": [
+  "2026-12-22: the feed is unchanged since 2026-11-23 and agrees with the 2026 trail map. OpenStreetMap draws Miracle Mile as one blue way (330977781, 1684 m) although the resort rates the upper part black and the lower part blue: until the way is split at a rebuild, the whole way is read as Miracle Mile (Upper), black, the harder. Log Chute is already split in OSM (upper way 330954806 blue, lower way 330954807 black), matching the resort, so its name is not matched. Westridge (one blue way) is both Westridge Park parts, both blue. 6 Road Trail, Log Road Trail and Comeback Trail are on the map as cat tracks (Log Road and Comeback Trail named on it) but not in the feed; Summit Connection (feed, green) is not drawn."
+ ]
 }

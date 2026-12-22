@@ -2,21 +2,21 @@
  "id": "sommet-saint-sauveur",
  "name": "Sommet Saint-Sauveur",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": 2026,
-  "source": "Sommet Saint-Sauveur trail map 2026 (skimap 42100)",
-  "url": null,
+  "source": "resort's own trail map PDF (made 2026-11-02) and trail conditions list",
+  "url": "https://www.sommets.com/media/ylcgknc0/sommet-saint-sauveur-carte-piste-legende.pdf",
   "skimap_area": "15836",
   "skimap_map": null,
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Sommet Saint-Sauveur trail map 2026 (skimap 42100)",
-  "fetched": "2026-12-14"
+  "source": "the resort's own trail conditions list (sommets.com/fr/quoi-faire/ski-et-planche/conditions-des-pistes/, read 2026-12-22: Facile green, Difficile blue, Très difficile black, Extrême double black) and its trail map PDF (sommets.com/media/ylcgknc0/sommet-saint-sauveur-carte-piste-legende.pdf, made 202",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-11-23"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "resort's trail conditions list and 2026-11-02 map: 0 different; Sous-bois and two Transit runs added; nine tube-park lifts dropped; 9 of 9 listed lifts (La Grosse Corde not in OSM)"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

@@ -1,6 +1,6 @@
 {
- "source": "Sugar Mountain winter trail map (James Niehues), skimap.org map 29869 (2024; the newer skimap.org maps are summer maps), read by hand: symbols and label colours",
- "fetched": "2026-11-24",
+ "source": "Sugar Mountain's own lists of slopes by level and of lifts on skisugar.com (updated 2026-12-22 16:06) and its winter trail map (WinterTrailmap2024-v4.jpg, June 2024, the one its site shows), read 2026-12-22; the two agree on every slope",
+ "fetched": "2026-12-22",
  "runs": {
   "Big Birch": 1,
   "Boulder Dash": 3,
@@ -30,10 +30,17 @@
   "Easy Street Express",
   "GW Lift",
   "Little Gray",
+  "Magic Carpet",
   "Oma's Express",
   "Summit Express"
  ],
  "lifts_explained": {
   "Big Birch Lift": "OpenStreetMap calls it Green Lift (it rises beside Big Birch and Sugar Bear, where the map draws the Big Birch Lift)"
- }
+ },
+ "notes": [
+  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): every named run on our map has the level the resort's typed list and its map give it.",
+  "'Load Off' (392519706, blue on ours) lies where the resort has Crossover (green). The name does not match, so it stays blue.",
+  "Laurel Lane (blue), from the Flying Mile to the foot of the GW Lift above Easy Street Extension, is not on our map: look for it at the rebuild. 'Ski School Yard' on the list is Play Yard on the map.",
+  "Unnamed links (565055156 blue, 565055159 green) and Zoom Yang (565055157, blue) are not named by the resort; they keep OpenStreetMap's level. The Handle Tow on our map is on neither the lift list nor the map: look at it at the rebuild."
+ ]
 }

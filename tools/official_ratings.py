@@ -393,8 +393,10 @@ def check(rid):
             have = T.get("c", COLOURS.index("blue")) if colour else T["d"]
             # a stretch carrying a second name ("also") rightly takes the harder of the two ratings
             harder = max([hit[0]] + [find(n)[0] for n in T.get("also") or [] if find(n)])
-            by_way = (off.get("way_ratings") or {}).get(str(T.get("osm")))   # one way rated apart (build_zones)
-            if hit[0] != have and harder != have and by_way != have:
+            own = (off.get("way_ratings") or {}).get(str(T.get("osm")))   # rated on its own (build_zones)
+            if own is not None:
+                hit, harder = (own,), own
+            if hit[0] != have and harder != have:
                 diff[T["name"]] = (have, hit[0])
         else:
             extra.add(T["name"])
@@ -414,7 +416,7 @@ def check(rid):
         named = {number_of(o) for o in off["runs"] if key(o) in seen or loose(o) in seen
                  or o in same or o in notr or o in away}
         lost = sorted((k for k in off["numbers"] if (k.lower().lstrip("0") or "0") not in got and k.lower() not in named
-                       and k not in same and k not in notr and k not in away), key=lambda k: (int(re.match(r"\d+", k).group()), k))
+                       and k not in same and k not in notr and k not in away), key=lambda k: (int(re.match(r"\d*", k).group() or 10**6), k))
         print(f"  numbered runs on the resort's list: {len(off['numbers'])}, numbers not found on the map "
               f"({len(lost)}): {', '.join(lost)}")
     print(f"{rid}: {len(off['runs'])} official runs, {len(seen)} matched on the map, {len(diff)} with a different rating")

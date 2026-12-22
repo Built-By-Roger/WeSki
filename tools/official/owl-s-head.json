@@ -1,6 +1,6 @@
 {
- "source": "Owl's Head trail map 2026 (skimap 48786), numbered key",
- "fetched": "2026-12-14",
+ "source": "Owl's Head's winter map 2026/27 with its numbered key (owlshead.com, Carte-hiver2027_OH_v13-scaled.png, December 2026) and its daily status page with every run's level (owlshead.com/conditions-de-ski/), both read 2026-12-22; earlier the 2026 map (skimap 48786)",
+ "fetched": "2026-12-22",
  "runs": {
   "Abîme": 3,
   "Allée": 2,
@@ -42,7 +42,7 @@
   "Panorama": 0,
   "Petite Allée": 0,
   "Ponsoon": 3,
-  "Porc-Épic": 0,
+  "Porc-Épic": 1,
   "Rabbit Run": 0,
   "Rodéo": 3,
   "Shady Lady": 1,
@@ -55,5 +55,32 @@
   "Winker": 0,
   "Wood pile": 0
  },
- "blue_black": []
+ "blue_black": [],
+ "not_runs": {
+  "Cindy's Slip": "the snow park (run 16, orange on the map; Owl's Parc on the status page), no rating of its own"
+ },
+ "lifts": [
+  "Sommet",
+  "Familiale",
+  "Bleue",
+  "Panorama",
+  "Du Lac",
+  "Tapis Magique"
+ ],
+ "lifts_explained": {
+  "Sommet": "on the map as Main Quad",
+  "Familiale": "on the map as Little Quad",
+  "Bleue": "on the map as Blue Chair",
+  "Panorama": "on the map as Black Chair",
+  "Du Lac": "on the map as Lake Chair",
+  "Tapis Magique": "on the map as the carpet 9"
+ },
+ "notes": [
+  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): the new map and the status page agree with each other on every run. One change, harder: Porc-Épic (23) is blue in both; it was read as green from the 2026 map. All other ratings stay.",
+  "Upward Trail (25) is blue at the top and green below on the map; our one line keeps blue, the harder, as the status page lists it. Cindy's Slip is drawn green on our map from OpenStreetMap; the resort gives it no rating (snow park). Home Run, Link and Peak are OpenStreetMap's names, not on the resort's map or status page; look at them at the rebuild.",
+  "Blind second reading 2026-12-22 (a second reader matched our lines to the resort's map without seeing names or ratings): no difference on the rated runs. Our one line for Porc-Épic (355286608) goes on into the top of Chouette and Old Road, both green on the map; it keeps blue, the harder. The glades have no drawn line on the map and were only matched by area."
+ ],
+ "map_names": {
+  "Kamikaze": "Kamikazee"
+ }
 }

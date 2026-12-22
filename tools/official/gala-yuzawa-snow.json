@@ -1,6 +1,6 @@
 {
- "source": "gala.co.jp/winter/gelande (resort course page, 2026-12-15)",
- "fetched": "2026-12-15",
+ "source": "the resort's own course page (gala.co.jp/winter/gelande: status list, course descriptions and table of levels) and its trail map (the jpg and the PDF on that page), all read 2026-12-22",
+ "fetched": "2026-12-22",
  "runs": {
   "$2,600,000": 3,
   "Broadway": 2,
@@ -23,5 +23,28 @@
  "scheme": "colour",
  "not_runs": {
   "林道湯の沢線": "forest road, not a run"
- }
+ },
+ "lifts": [
+  "Diligence",
+  "Barouche",
+  "Sociable",
+  "Phaeton",
+  "Coach",
+  "Landau",
+  "Waggonette",
+  "Victoria",
+  "Chariot",
+  "Tilbury",
+  "Buggy"
+ ],
+ "lifts_source": "the lift table on the resort's trail map",
+ "notes": [
+  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): every course has the trail map's colour or a harder one; no run changes.",
+  "The resort's own sources differ on five courses and ours keeps the harder level: Batman (map red, status list and table beginner), Falcon (map and table beginner/intermediate, status list intermediate), $2,600,000 and Bronco (map and status list advanced, table intermediate), Entertainment (map, status list and table beginner/intermediate; kept red).",
+  "Grenoble (C5) is red: the trail map, the status list and the table all say intermediate. The description says it is a course for intermediate and advanced skiers; that names who it suits, and no source rates it advanced. Open question for the reviewer.",
+  "Bronco B (S5) has no line of its own on our map: by position it is the lower end of the $2,600,000 line, which is black too.",
+  "To look at in the rebuild: 1364267710 (unnamed, unrated, 1656 m) runs beside Edelweiss almost all the way and looks like a second drawing of it; 1235756714 (unnamed green, 228 m, drops 76 m) between Entertainment and Edelweiss is steeper than Edelweiss and is not on the trail map.",
+  "The course page says the whole southern area (Eliza, Batman, $2,600,000, Bronco) is closed for the 2026-27 winter; our map still shows it.",
+  "Blind second reading 2026-12-22 (a second reader matched our lines to the resort's map without seeing names or ratings): no difference; no run is easier on our map than on the trail map."
+ ]
 }

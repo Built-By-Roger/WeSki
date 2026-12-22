@@ -1,21 +1,27 @@
 # Skigebiet Damüls-Mellau (damuls-mellau)
 
-Built 2026-12-13 by tools/pipeline.py. Terrain: copernicus.
+Built 2026-12-22 by tools/pipeline.py. Terrain: reused from the work folder.
 
-**152 runs (58 named, 75.8 km), 25 lifts. 3 things to look at.**
+**132 runs (58 named, 74.9 km), 25 lifts. 3 things to look at.**
 
-- **LOOK**: ratings NOT checked: not ready to go live  
-  make tools/official/<id>.json (a feed if there is one, else the trail map: see docs/ADDING_MOUNTAINS.md)
+- **LOOK**: 1 runs have a moved line against the live map; 1 must go back  
+  2b - Rennstrecke: no photo-cut score (no photo, or --cut missing): the move has no visible-cut evidence; joins changed: run:Zilla (no photo-cut scores: run align_trails.py <id> <src> --review)
 - **LOOK**: 4 shown runs rated by guess  
   Funsloipe, Parallelslalom, Speed-Strecke (Geschwindigkeitsmessung)
 - **LOOK**: 1 runs climb more than 12 m  
   Giebler Eck 16 m
-- info: 11 joins made automatically (look at the longest ones on the map)  
-  Uga bottom ski 127 m; Halde bottom walk 93 m; Skiweg top walk 139 m; None top walk 211 m; None bottom ski 128 m; None top ski 133 m; None bottom walk 127 m; Funsloipe bottom ski 100 m; Talabfahrt Zufahrt bottom ski 111 m; Funsloipe ski 17 m; unnamed#35 ski 12 m
-- info: audit: flat black: 1, no rating: 4, run climbs: 1, run missing: 1, stub: 4
+- info: 9 joins made automatically (look at the longest ones on the map)  
+  Halde bottom walk 93 m; None top walk 211 m; None bottom ski 128 m; None top ski 133 m; None bottom walk 127 m; Uga bottom ski 127 m; Funsloipe bottom ski 122 m; Dorfabfahrt Mellau bottom ski 111 m; Funsloipe ski 17 m
+- info: 11 run pieces hidden (not on the resort's list and not a link)  
+  Ragazer Blanken (1378748418, 2586 m): hidden by hand: OpenStreetMap's own tags call it an approximate freeride line (informal, backcountry); the resort shows no run there; (no name) (1456276230, 163 m): unnamed piece, not on the resort's list, not joined to it; (no name) (1459817767, 113 m): unnamed piece, not on the resort's list, leads nowhere on it; (no name) (1458266871, 32 m): unnamed piece, not on the resort's list, leads nowhere on it; (no name) (1569861929, 27 m): unnamed piece, not on t
+- info: 1 lifts flagged for review were already on the previous build (checked then)
+- info: audit: flat black: 1, lift missing: 1, no rating: 4, run climbs: 1, stub: 4
+- info: same counts as the previous build
 - info: the resort's outline relation/19792988 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)
-- info: FOUND MORE: the resort reaches beyond its download box; the box was widened from [9.8515, 47.2778, 9.9035, 47.3501] to [9.8363, 47.2731, 9.912, 47.3546]
-- info: lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Übungslift Sunnegg
-- pass: reachable from the base: 152 of 152 run pieces
+- pass: ratings checked against the resort's own list  
+  50 on the list, 69 matched, 0 corrected from OpenStreetMap
+- pass: lifts on the resort's list: 28 of 28 on the map
+- pass: height gate: summit and base against the live map (limit 25 m)
+- pass: 1 ratings changed against the live map
+- pass: reachable from the base: 143 of 143 run pieces
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)
-- **LOOK**: no mountain card made (Node.js v22.23.5): run node tools/mountain_cards.mjs damuls-mellau

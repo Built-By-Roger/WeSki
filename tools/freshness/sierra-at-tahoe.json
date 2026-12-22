@@ -2,32 +2,32 @@
  "id": "sierra-at-tahoe",
  "name": "Sierra-at-Tahoe",
  "trail_map": {
-  "season": null,
+  "season": "2025-26",
   "year": 2025,
-  "source": "Sierra-at-Tahoe trail map with Backside inset (skimap.org map 43193, 2025) and the 2025 West Bowl close-up with the new Pika and Skipper trails (skimap.org 36233), read by hand from enlarged crops; symbols and line colour",
-  "url": null,
+  "source": "2025 trail map (skimap.org 43193) and West Bowl close-up (skimap.org 36233); resort's live Lifts, Trails & Grooming page",
+  "url": "https://sierraattahoe.com/lifts-trails-grooming/",
   "skimap_area": "525",
   "skimap_map": "43193",
-  "read_on": "2026-11-23"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Sierra-at-Tahoe trail map with Backside inset (skimap.org map 43193, 2025) and the 2025 West Bowl close-up with the new Pika and Skipper trails (skimap.org 36233), read by hand from enlarged crops; symbols and line colour",
-  "fetched": "2026-11-23"
+  "source": "Sierra-at-Tahoe trail map with Backside inset (skimap.org map 43193, 2025) and the 2025 West Bowl close-up with the new Pika and Skipper trails (skimap.org 36233), read by hand from enlarged crops; symbols and line colour; checked 2026-12-22 against the resort's live Lifts, Trails & Grooming page (s",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-11-24"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "naip"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "51 listed runs, 0 different from the resort's live page; Chili carpet renamed Fuego; Escape not drawn; Upper Castle moved onto its cut"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

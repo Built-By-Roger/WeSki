@@ -1,6 +1,6 @@
 {
- "source": "The Highlands trail map 2024-25 (skimap.org map 30770, 'fixed errors in previous 2024 map'), read by hand at 200 dpi",
- "fetched": "2026-11-24",
+ "source": "The Highlands' own winter trail map image on its Resort Maps page, https://www.highlandsharborsprings.com/resort-maps (image cdn.sanity.io/images/ud45da4u/the-highlands/f8dacd44ca62cd525807f9eea21a612c3d4eb0cf-2500x1485.jpg, read 2026-12-22 from enlarged crops; the resort says its paper map was last updated October 2026); earlier: trail map 2024-25 (skimap.org map 30770)",
+ "fetched": "2026-12-22",
  "runs": {
   "Ablaze": 0,
   "Ambush": 0,
@@ -79,5 +79,5 @@
   "Molly's Way": "on the 2024-25 trail map; not in OpenStreetMap and not traced",
   "Sugar & Spice": "on the 2024-25 trail map; not in OpenStreetMap and not traced"
  },
- "note": "Loren's Lollapalooza Glade carries a single diamond on this map (OpenStreetMap: double); Sendelhofer's Legacy is the only double black."
+ "note": "Loren's Lollapalooza Glade carries a single diamond on this map (OpenStreetMap: double); Sendelhofer's Legacy is the only double black. 2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): all 53 runs on the resort's current map agree with this list, 0 different; lifts as in the map's legend. The resort's live trail status loads from a feed whose robots.txt disallows everything, and the PDF host disallows PDFs, so the map image was used."
 }

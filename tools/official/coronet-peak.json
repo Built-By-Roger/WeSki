@@ -1,0 +1,86 @@
+{
+ "source": "Coronet Peak trail map 2026 (coronetpeak.co.nz weather-report page, 'CP_2026 FINAL' PDF) with the resort's own trail list by level on the same page, both read 2026-12-22; the resort's red (Advanced) is read as black and its black (Expert) as double black, the harder reading, as for The Remarkables, whose map is by the same company",
+ "fetched": "2026-12-22",
+ "runs": {
+  "Arnold's Way": 1,
+  "Back Bowls": 3,
+  "Big Easy": 0,
+  "Brough's Lane": 1,
+  "Dirty Four": 2,
+  "Donkey Serenade": 2,
+  "Duncan's Dance": 2,
+  "Easy Rider": 1,
+  "Ego Alley": 3,
+  "Eighth Basin": 1,
+  "Exchange Drop": 3,
+  "Express Way": 1,
+  "Fun Zone": 1,
+  "Gentle Annie": 1,
+  "Greengates": 1,
+  "Little Easy": 0,
+  "Lower Walkabout": 3,
+  "Lunch Rocks": 2,
+  "M1": 1,
+  "Mid Gully": 2,
+  "Million Dollar": 1,
+  "Out Wide": 2,
+  "Overrun": 2,
+  "Powder Run": 3,
+  "Pro Am": 2,
+  "Race Arena": 3,
+  "Rocky Return": 1,
+  "Sarah Sue": 2,
+  "Shirt Front": 1,
+  "Sugar's Run": 3,
+  "Summer Road": 1,
+  "The Chimney": 3,
+  "The Hurdle": 3,
+  "Tuck": 1,
+  "Upper Walkabout": 2,
+  "Wall Street": 2,
+  "Wishing Well": 0
+ },
+ "blue_black": [],
+ "map_names": {
+  "Expressway": "Express Way",
+  "Launch Rocks": "Lunch Rocks",
+  "Million Dollars": "Million Dollar"
+ },
+ "way_ratings": {
+  "1301049183": 0,
+  "1301049184": 0
+ },
+ "way_ratings_note": "the two short unnamed slopes beside the magic carpets, in the map's green Beginners Area (listed as 'Dual Carpet slopes', Beginner)",
+ "lifts": [
+  "Coronet Express",
+  "Greengates Express",
+  "Meadows Learner Express",
+  "Rocky Gully T-bar",
+  "Magic Carpet Conveyor",
+  "Beginner Carpet Conveyor",
+  "Kidszone carpet",
+  "Skiwiland Conveyor"
+ ],
+ "notes": [
+  "Gentle Annie and Fun Zone: the resort's list says Beginner, its map draws them blue (Intermediate). The harder, blue, is kept.",
+  "Lower Walkabout and Back Bowls: Lower Walkabout is named only on the map (black, Expert); Back Bowls is an Expert zone on both.",
+  "Westgates (West Gates), Way Out Wide, Mid Donkey and Lower Donkey are Advanced areas on the resort's map with a name but no line; the app does not draw them.",
+  "At the next rebuild: Launch Rocks is Lunch Rocks, Million Dollars is Million Dollar and Expressway is Express Way on the resort's map (way_names)."
+ ],
+ "lifts_explained": {
+  "Beginner Carpet Conveyor": "one of the two unnamed magic carpets in OpenStreetMap",
+  "Kidszone carpet": "one of the two unnamed magic carpets in OpenStreetMap",
+  "Skiwiland Conveyor": "the children's centre carpet; OpenStreetMap's 'Kaiser Ski Conveyor' may be the same one, not settled"
+ },
+ "runs_note": "The resort uses green, blue, red (Advanced) and black (Expert). Its red is stored here as our black and its black as our double black, on purpose, as for The Remarkables: do not read the stored black back as a mistake for red.",
+ "changes": [
+  {
+   "run": "Duncan's Dance",
+   "from": 3,
+   "to": 2,
+   "source": "Coronet Peak trail map 2026 (coronetpeak.co.nz weather-report page): red, Advanced; and the resort's own trail list by level on the same page: Advanced",
+   "date": "2026-12-22",
+   "method": "list and map agree, unique name; OpenStreetMap had double black"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 {
- "source": "https://winter.intermaps.com/damuels_mellau_faschina/data (fetched 2026-12-15) interactive map data: piste number, name and difficulty (easy blue, medium red, difficult black, ski routes); one name over runs of two colours takes the harder",
- "fetched": "2026-12-15",
+ "source": "https://winter.intermaps.com/damuels_mellau_faschina/data (the resort's interactive map data, lastUpdate 2026-12-22T06:53, read 2026-12-22); Pistenplan 2026/27 (the resort's printed trail map, DAMÜLS. MELLAU. FASCHINA. SONNTAG, skimap.org map 47844, file dated 2026-10-11, read 2026-12-22): piste number, name and difficulty (leicht blue, mittel red, schwierig black, Skirouten); where the two differ the harder is taken",
+ "fetched": "2026-12-22",
  "runs": {
   "28 - Schnimösle": 1,
   "2b - Rennstrecke": 2,
@@ -8,8 +8,10 @@
   "Abfahrt Grüsch": 2,
   "Abfahrt Nühof": 1,
   "Achtergraben": 1,
+  "Dorfabfahrt Mellau": 4,
   "FIS Rennstrecke Ulfern": 2,
   "Furka": 2,
+  "Giebler Eck": 2,
   "Glaubicht": 2,
   "Grüsch": 2,
   "Halde": 1,
@@ -35,6 +37,8 @@
   "Skiroute Sunnegg Nord": 4,
   "Skiroute Sunnegg Steilhang": 4,
   "Skiroute Sünserjoch": 4,
+  "Skiroute Wannenkopf": 4,
+  "Skiroute Züdmaje": 4,
   "Sonnenheim": 1,
   "Spitzgrätli": 2,
   "Steilhang Suttis": 3,
@@ -46,10 +50,107 @@
   "Walisgaden": 2,
   "Wannen": 2,
   "Wildgunten": 2,
-  "Wäldle": 2
+  "Wäldle": 2,
+  "Zilla": 2
  },
  "scheme": "colour",
  "numbers": {
   "1800": 1
- }
+ },
+ "changes": [
+  {
+   "run": "Dorfabfahrt Mellau",
+   "from": 3,
+   "to": 4,
+   "source": "https://winter.intermaps.com/damuels_mellau_faschina/data (the resort's interactive map data, lastUpdate 2026-12-22T06:53, read 2026-12-22); Pistenplan 2026/27 (the resort's printed trail map, DAMÜLS. MELLAU. FASCHINA. SONNTAG, skimap.org map 47844, file dated 2026-10-11, read 2026-12-22)",
+   "date": "2026-12-22",
+   "method": "OpenStreetMap's Talabfahrt and Talabfahrt Zufahrt (ref 35, ways 49272469, 1575161481, 1432279961) are the resort's 35 Dorfabfahrt Mellau, listed as a Skiroute (mittel) in the interactive map and as Talabfahrt mittel on the printed map; the map had it black with no resort source. The harder of the two resort readings, a ski route, is taken"
+  },
+  {
+   "run": "Skiroute Züdmaje",
+   "from": 3,
+   "to": 4,
+   "source": "Pistenplan 2026/27 (the resort's printed trail map, DAMÜLS. MELLAU. FASCHINA. SONNTAG, skimap.org map 47844, file dated 2026-10-11, read 2026-12-22)",
+   "date": "2026-12-22",
+   "method": "the printed map lists Skiroute Züdmaje as a ski route (schwierig); the map had it black from OpenStreetMap"
+  }
+ ],
+ "hide": {
+  "Ragazer Blanken": {
+   "reason": "OpenStreetMap's own tags call it an approximate freeride line (informal, backcountry); the resort shows no run there",
+   "sources": [
+    "https://winter.intermaps.com/damuels_mellau_faschina/data (the resort's interactive map data, lastUpdate 2026-12-22T06:53, read 2026-12-22): not among its slopes or ski routes",
+    "Pistenplan 2026/27 (the resort's printed trail map, DAMÜLS. MELLAU. FASCHINA. SONNTAG, skimap.org map 47844, file dated 2026-10-11, read 2026-12-22): not drawn, only the peak is named"
+   ],
+   "kind": "not_on_map"
+  }
+ },
+ "lifts": [
+  "Mellaubahn",
+  "Furka",
+  "Uga-Express",
+  "Elsenkopf",
+  "Hasenbühel",
+  "Hohe Wacht",
+  "Hohes Licht",
+  "Oberdamüls",
+  "Ragaz",
+  "Sunnegg",
+  "Suttis",
+  "Wildgunten",
+  "Gipfelbahn",
+  "Roßstelle",
+  "Walisgaden",
+  "Hasenlift",
+  "Übungslift Sunnegg",
+  "Kinderwelt Bunny 1",
+  "Kinderwelt Bunny 2",
+  "Kinderwelt Bunny 3",
+  "Easy Cheesy Lift",
+  "Skikindergarten",
+  "Skikindergarten 2",
+  "Skikindergarten 3",
+  "Glatthorn",
+  "Stafelalpe",
+  "Guggernülli",
+  "Übungslift Faschina"
+ ],
+ "lifts_source": "https://winter.intermaps.com/damuels_mellau_faschina/data (the resort's interactive map data, lastUpdate 2026-12-22T06:53, read 2026-12-22) (lift names without the 4er/6er/8er Sesselbahn and Gondelbahn prefix)",
+ "lifts_explained": {
+  "Kinderwelt Bunny 1": "OpenStreetMap's Indianer 1 to 3 carpets at the Bunny children's area in Damüls beside Übungslift Sunnegg (the printed map labels them Bunny 1, 2 and 3 there); the names do not match one to one",
+  "Kinderwelt Bunny 2": "see Kinderwelt Bunny 1",
+  "Kinderwelt Bunny 3": "see Kinderwelt Bunny 1",
+  "Easy Cheesy Lift": "the children's lift at the Rossstelle bottom (1400 m, printed map: Easy Cheesy Übungslift), mapped in OpenStreetMap as an unnamed surface lift and two carpets",
+  "Skikindergarten": "ski-school carpets; OpenStreetMap's unnamed carpets at Mellau's Kinderwelt (700 m) and at Rossstelle",
+  "Skikindergarten 2": "see Skikindergarten",
+  "Skikindergarten 3": "see Skikindergarten",
+  "Glatthorn": "Faschina: a separate area on the same pass, drawn as its own inset on the printed map (Liftanlagen Faschina) and reached by ski bus; not part of this map",
+  "Stafelalpe": "Faschina: a separate area on the same pass, drawn as its own inset on the printed map (Liftanlagen Faschina) and reached by ski bus; not part of this map",
+  "Guggernülli": "Faschina: a separate area on the same pass, drawn as its own inset on the printed map (Liftanlagen Faschina) and reached by ski bus; not part of this map",
+  "Übungslift Faschina": "Faschina: a separate area on the same pass, drawn as its own inset on the printed map (Liftanlagen Faschina) and reached by ski bus; not part of this map"
+ },
+ "confirm_lifts": {
+  "Indianer 1": "the resort's Kinderwelt Bunny carpets in Damüls (printed map: Bunny 1 to 3 beside Übungslift Sunnegg)",
+  "Indianer 2": "as Indianer 1",
+  "Indianer 3": "as Indianer 1",
+  "Magic carpet": "children's carpets at Mellau's Kinderwelt and at Rossstelle (the resort's Kinderwelt and Skikindergarten lifts)",
+  "Surface lift": "the resort's Easy Cheesy children's lift at the Rossstelle bottom (printed map, 1400 m)"
+ },
+ "elsewhere": {
+  "1 Abfahrt Glatthorn": "Faschina: a separate area on the same pass, drawn as its own inset on the printed map (Liftanlagen Faschina) and reached by ski bus; not part of this map",
+  "2 Abfahrt Glatthorn": "Faschina: a separate area on the same pass, drawn as its own inset on the printed map (Liftanlagen Faschina) and reached by ski bus; not part of this map",
+  "3 Abfahrt Stafelalpe": "Faschina: a separate area on the same pass, drawn as its own inset on the printed map (Liftanlagen Faschina) and reached by ski bus; not part of this map",
+  "3a Skiroute Stafelalpe - Weg": "Faschina: a separate area on the same pass, drawn as its own inset on the printed map (Liftanlagen Faschina) and reached by ski bus; not part of this map",
+  "4 Abfahrt Guggernülli 2": "Faschina: a separate area on the same pass, drawn as its own inset on the printed map (Liftanlagen Faschina) and reached by ski bus; not part of this map",
+  "5 Abfahrt Guggernülli 1": "Faschina: a separate area on the same pass, drawn as its own inset on the printed map (Liftanlagen Faschina) and reached by ski bus; not part of this map",
+  "6 Abfahrt Faschinajoch": "Faschina: a separate area on the same pass, drawn as its own inset on the printed map (Liftanlagen Faschina) and reached by ski bus; not part of this map"
+ },
+ "notes": [
+  "Skiweg Mühlewald (red), Skiweg Uga and Skiweg Sunnegg (blue) are the resort's connecting paths; OpenStreetMap's four pieces named Skiweg keep their OpenStreetMap ratings (red, red, green, blue), since which piece is which cannot be told from the two sources and a blue reading would make a red piece easier",
+  "Funsloipe, Parallelslalom and the Speed-Strecke pieces are the resort's fun slope, parallel slalom (at the Furka chair) and speed-measuring lanes (at the Hohes Licht and Suttis chairs, printed map); the resort gives them no difficulty, so the map marks their rating as a guess",
+  "Bunny Line, Funsloipe Rossstelle, Wäldeletunnel and 1800 are OpenStreetMap names for pieces the printed map draws as parts of its runs, its Bunny Line or its All-Mountain-Line; they keep their OpenStreetMap ratings",
+  "Skiroute Wannenkopf (6) is not in OpenStreetMap: drawn by hand from the printed map, beside the Hohe Wacht chair",
+  "Zilla (4) was left out of the built map because its OpenStreetMap way lay outside the resort outline; it is now included by way id",
+  "Skiroute Hohes Licht is in the interactive map but not in the printed map's legend; kept as a ski route"
+ ]
 }

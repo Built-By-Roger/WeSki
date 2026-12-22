@@ -51,5 +51,8 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "drop_ways": {
+  "1558318229": "51 m magic carpet at 2904 m: not on the resort's lift list or its panorama map"
  }
 }

@@ -20,9 +20,18 @@
   259999836,
   260000026,
   260002330,
+  312370632,
+  312370637,
+  312370651,
+  312370654,
+  312372621,
+  312372627,
   589088066,
   589089033,
-  767694201
+  767694201,
+  1482300561,
+  1482300562,
+  1585573135
  ],
  "osm_bbox": [
   1.8898,
@@ -48,11 +57,270 @@
   "30m": 100.0
  },
  "isolated_lifts": [
-  "CT Comabella",
-  "TQ Set Fonts"
+  "CT Comabella"
  ],
  "isolated_notes": {
   "CT Comabella": "rule: not joined to the rest of the lifts on the map",
   "TQ Set Fonts": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "include_ways_note": "2026-12-22: Olímpica (22), Boulevard (63), Alpina (43), La Coma (44) and Dues Estacions (21) are La Molina's numbered runs on its 2026-27 map and bulletin, on the Alp 2500 slope below La Tosa outside OpenStreetMap's area relation",
+ "extra_trails": [
+  {
+   "name": "Aperitiu",
+   "pts": [
+    [
+     1.948885,
+     42.31559
+    ],
+    [
+     1.948821,
+     42.315912
+    ],
+    [
+     1.948757,
+     42.316234
+    ],
+    [
+     1.948693,
+     42.316556
+    ],
+    [
+     1.948629,
+     42.316878
+    ],
+    [
+     1.948565,
+     42.3172
+    ]
+   ],
+   "glade": false
+  },
+  {
+   "name": "Mainadera II",
+   "pts": [
+    [
+     1.946835,
+     42.31966
+    ],
+    [
+     1.946413,
+     42.319766
+    ],
+    [
+     1.945991,
+     42.319873
+    ],
+    [
+     1.945569,
+     42.319979
+    ],
+    [
+     1.945147,
+     42.320086
+    ],
+    [
+     1.944725,
+     42.320192
+    ],
+    [
+     1.944072,
+     42.320147
+    ],
+    [
+     1.943419,
+     42.320101
+    ],
+    [
+     1.942766,
+     42.320055
+    ],
+    [
+     1.942113,
+     42.320009
+    ],
+    [
+     1.941461,
+     42.319963
+    ]
+   ],
+   "glade": false
+  },
+  {
+   "name": "Els Plans",
+   "pts": [
+    [
+     1.942979,
+     42.309459
+    ],
+    [
+     1.944012,
+     42.311033
+    ],
+    [
+     1.943992,
+     42.312632
+    ],
+    [
+     1.943763,
+     42.314298
+    ],
+    [
+     1.943385,
+     42.315903
+    ],
+    [
+     1.942984,
+     42.317469
+    ],
+    [
+     1.942627,
+     42.318831
+    ],
+    [
+     1.941461,
+     42.319963
+    ]
+   ],
+   "glade": false
+  },
+  {
+   "name": "Polvorí",
+   "pts": [
+    [
+     1.938789,
+     42.324242
+    ],
+    [
+     1.939408,
+     42.324507
+    ],
+    [
+     1.940026,
+     42.324771
+    ],
+    [
+     1.940644,
+     42.325036
+    ],
+    [
+     1.941263,
+     42.325301
+    ],
+    [
+     1.941384,
+     42.325749
+    ],
+    [
+     1.941506,
+     42.326196
+    ],
+    [
+     1.941628,
+     42.326644
+    ],
+    [
+     1.94175,
+     42.327092
+    ]
+   ],
+   "glade": false
+  },
+  {
+   "name": "El Pou",
+   "pts": [
+    [
+     1.942765,
+     42.331685
+    ],
+    [
+     1.942802,
+     42.332365
+    ],
+    [
+     1.942839,
+     42.333045
+    ],
+    [
+     1.942876,
+     42.333725
+    ],
+    [
+     1.942913,
+     42.334405
+    ]
+   ],
+   "glade": false
+  },
+  {
+   "name": "Debutants I",
+   "pts": [
+    [
+     1.940372,
+     42.334253
+    ],
+    [
+     1.940211,
+     42.334608
+    ],
+    [
+     1.94005,
+     42.334964
+    ],
+    [
+     1.939889,
+     42.335319
+    ],
+    [
+     1.939728,
+     42.335675
+    ]
+   ],
+   "glade": false
+  },
+  {
+   "name": "Debutants II",
+   "pts": [
+    [
+     1.941063,
+     42.334427
+    ],
+    [
+     1.940902,
+     42.334782
+    ],
+    [
+     1.940741,
+     42.335137
+    ],
+    [
+     1.94058,
+     42.335493
+    ],
+    [
+     1.940419,
+     42.335848
+    ]
+   ],
+   "glade": false
+  },
+  {
+   "name": "Parc Infantil Pista Llarga",
+   "pts": [
+    [
+     1.94145,
+     42.335827
+    ],
+    [
+     1.941577,
+     42.336086
+    ],
+    [
+     1.941704,
+     42.336345
+    ]
+   ],
+   "glade": false
+  }
+ ],
+ "extra_note": "2026-12-22: approximate lines for listed La Molina runs that OpenStreetMap lacks, placed from the resort's printed 2026-27 map (planol_hivern_molina_digital_2027.pdf) between the lifts and runs it shows them beside: Aperitiu (67) from the TSD Alabaus top down to Pleta; Mainadera II (30) between Mainadera I and Ponent to S4; Els Plans (36) between Solell and Passeig from the TSC Torrent Negre top to S4; Polvorí (23) from the TSD Cap de Comella top to Comella I; El Pou (62) from the TSC Pista Llarga top to Coll Sisè; Debutants I and II (57, 58) either side of CT Debutants; Parc Infantil Pista Llarga (55) beside CT Pista Llarga. Every line descends on the terrain. Not drawn, because the map does not fix where they run: Isards (47), La Connexió (66, the La Tosa link to Masella), El Llac (65, the short access to the TSC El Llac bottom) and Slàlom Tecnològic (64, a timed course in its own zone). Olímpica (22) is drawn only from Pla de la Corda down (OpenStreetMap 312370637); its top part from the gondola mid station is not in OpenStreetMap and runs between Boulevard and Dues Estacions on the printed map, too close to draw apart from them, and both of those are drawn from the mid station area. TQ Set Fonts is no longer listed as isolated: La Coma now starts at its top and Boulevard beside its bottom"
 }

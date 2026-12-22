@@ -1,6 +1,6 @@
 {
- "source": "Mount Bohemia 2026 trail maps (skimap.org 43893, 43892, 43891, 45804)",
- "fetched": "2026-12-14",
+ "source": "Mount Bohemia 2026 trail maps (skimap.org 43893, 43892, 43891, 45804; the same maps the resort's site serves, uploaded 2026-06), ratings by the diamonds beside each name; names also checked against https://www.mtbohemia.com/current-conditions/ (the resort's run list by section, last updated 2026-04-30, read 2026-12-22; it gives no ratings)",
+ "fetched": "2026-12-22",
  "runs": {
   "12 Dwarfs": 3,
   "Apex Chute": 3,
@@ -12,12 +12,15 @@
   "Black Bart": 3,
   "Black Bear": 2,
   "Black Beard": 3,
+  "Black Cat": 3,
+  "Black Hole": 3,
   "Blackbeard": 3,
   "Blasting Cap": 3,
   "Blazing Sun": 3,
   "Bohemia Bluffs": 3,
   "Bony Skeleton": 3,
   "Brother Bear": 3,
+  "Brown Beagle": 3,
   "Brown Bear": 1,
   "Bull Moose": 3,
   "Bumbling Bee": 3,
@@ -29,6 +32,7 @@
   "Comet": 3,
   "Copper Plunge": 3,
   "Copper Vein": 2,
+  "Crocodile": 3,
   "Crypt": 3,
   "Cursing Werewolf": 3,
   "Dark Forest": 3,
@@ -116,6 +120,7 @@
   "Sleepy Hollow": 3,
   "Sleepy Possum": 3,
   "Slide Path": 3,
+  "Sly Fox": 3,
   "Spaceman": 3,
   "Sunspot": 3,
   "TNT": 3,
@@ -126,6 +131,7 @@
   "The Beast": 3,
   "Thirsty Vampire": 3,
   "Three Little Bears": 3,
+  "Tiny Bear": 3,
   "To Grandmothers House": 3,
   "Tombstone": 3,
   "Tommyknocker's Plunge": 3,
@@ -140,33 +146,66 @@
   "Widow Maker": 3,
   "Wild Bill": 3,
   "Winow Maker": 3,
-  "Witch's Brew": 3
+  "Witch's Brew": 3,
+  "Woodpeckers Hollow": 3
  },
  "blue_black": [],
  "left_untraced": [
-  "Big Dipper",
   "Bony Skeleton",
   "Cobweb",
   "Crypt",
   "Dundee",
-  "Fireball",
   "Ghoul",
-  "Gobi Bear",
   "Goblin",
   "Grim Reaper",
-  "Gummy Bear",
   "Hades",
   "Kangaroo",
   "Macaw",
-  "Martian",
   "Orion",
   "Phantom",
-  "Spaceman",
-  "Three Little Bears",
   "Tombstone",
   "Toucan",
-  "Vega",
-  "Widow Maker",
   "Witch's Brew"
+ ],
+ "same_as": {
+  "Widow Maker": "Winow Maker"
+ },
+ "hide": {
+  "One Eyed Jack": {
+   "reason": "OpenStreetMap names a glade the resort does not show",
+   "sources": [
+    "https://www.mtbohemia.com/current-conditions/ (the resort's run list by section, last updated 2026-04-30, read 2026-12-22; it gives no ratings): not listed",
+    "the resort's 2026 trail maps on https://www.mtbohemia.com/trail-maps/ (uploaded 2026-06; the same as skimap.org 43893 main, 43891 Haunted Valley, 43892 Middle Earth, 45804 Little Boho), read 2026-12-22: not drawn"
+   ],
+   "kind": "not_on_map"
+  },
+  "Sleeping Canary": {
+   "reason": "OpenStreetMap names a glade the resort does not show",
+   "sources": [
+    "https://www.mtbohemia.com/current-conditions/ (the resort's run list by section, last updated 2026-04-30, read 2026-12-22; it gives no ratings): not listed",
+    "the resort's 2026 trail maps on https://www.mtbohemia.com/trail-maps/ (uploaded 2026-06; the same as skimap.org 43893 main, 43891 Haunted Valley, 43892 Middle Earth, 45804 Little Boho), read 2026-12-22: not drawn"
+   ],
+   "kind": "not_on_map"
+  },
+  "Smiling Zombie": {
+   "reason": "OpenStreetMap names a glade the resort does not show",
+   "sources": [
+    "https://www.mtbohemia.com/current-conditions/ (the resort's run list by section, last updated 2026-04-30, read 2026-12-22; it gives no ratings): not listed",
+    "the resort's 2026 trail maps on https://www.mtbohemia.com/trail-maps/ (uploaded 2026-06; the same as skimap.org 43893 main, 43891 Haunted Valley, 43892 Middle Earth, 45804 Little Boho), read 2026-12-22: not drawn"
+   ],
+   "kind": "not_on_map"
+  }
+ },
+ "lifts": [
+  "Mountain Dew Hoist",
+  "Honey Pot Hoist"
+ ],
+ "lifts_source": "the trail maps draw two chairlifts from the base to the summit and do not name them; the names are OpenStreetMap's",
+ "notes": [
+  "Black Cat, Crocodile (double diamond, Haunted Valley map), Black Hole and Tiny Bear (double diamond, main map) and Brown Beagle, Woodpeckers Hollow and Sly Fox (the Extreme Back Country triple diamond) were on the map but missing from this list: added 2026-12-22, all already shown double black",
+  "The Plank and Taconite are on the resort's run list but carry no diamond on the maps: they keep OpenStreetMap's black",
+  "Widow Maker is OpenStreetMap's Winow Maker (misspelt there)",
+  "Drawn by hand 2026-12-22, approximate, between their neighbours on the maps: Three Little Bears, Gobi Bear, Martian, Spaceman, Gummy Bear, Fireball, Big Dipper (resort config extra_trails). Vega's drawn line falls on the lower part of OpenStreetMap's Asteroid (below Shooting Star, where the map paints Vega), so that stretch is drawn once and carries both names",
+  "Not drawn: Bony Skeleton, Cobweb, Crypt, Dundee, Ghoul, Goblin, Grim Reaper, Hades, Kangaroo, Macaw, Orion, Phantom, Tombstone, Toucan, Witch's Brew. On the back side OpenStreetMap already has unnamed glades between the Ghost Trail and the Long Traverse, fewer than the map's names (three lines between Crocodile and Screaming Banshee where the map paints eight runs; Down Under and Crocodile 25 m apart where the map paints Dundee and Kangaroo between them), so a drawn line would double one of those or cross it, and which unnamed line is which run cannot be told. Orion's place beside Neptune does not fit OpenStreetMap's lines either"
  ]
 }

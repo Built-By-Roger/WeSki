@@ -2,32 +2,32 @@
  "id": "kaprun-kitzsteinhorn-maiskogel",
  "name": "Kaprun - Kitzsteinhorn/Maiskogel",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": "https://winter.intermaps.com/kitzsteinhorn/data (fetched 2026-12-15) interactive map data: piste number, name and difficulty (easy blue, medium red, difficult black, ski routes); one name over runs of two colours takes the harder",
-  "url": null,
+  "source": "Kitzsteinhorn winter panorama map (PDF made 2026-07-15) and the resort's Ski Map & Opening Times page",
+  "url": "https://www.kitzsteinhorn.at/pdfs/panorama-winter.pdf",
   "skimap_area": "614",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "https://winter.intermaps.com/kitzsteinhorn/data (fetched 2026-12-15) interactive map data: piste number, name and difficulty (easy blue, medium red, difficult black, ski routes); one name over runs of two colours takes the harder",
-  "fetched": "2026-12-15"
+  "source": "Kitzsteinhorn's own winter panorama map, https://www.kitzsteinhorn.at/pdfs/panorama-winter.pdf (made 2026-07-15, the 2026-27 map), every piste number read from its sign colour (blue easy, red intermediate, black expert, red diamond X = freeride route); names from the resort's Ski Map & Opening Times",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "at"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "ratings re-read from the resort's own 2026-27 map (Intermaps list replaced); 3a, 11 and 34 pieces made harder; unlisted magic carpet dropped; 21 of 21 lifts"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
