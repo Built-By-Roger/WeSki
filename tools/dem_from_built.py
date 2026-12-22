@@ -51,9 +51,10 @@ if len(sys.argv) > 3:
     epsg = int(sys.argv[3])
 else:
     zone = int((P["lon0"] + 180) // 6) + 1
-    # a resort near a zone edge can have been built in the next zone (Telluride: USGS tiles in zone 12)
+    # a resort near a zone edge can have been built in the next zone (Telluride: USGS tiles in zone 12);
+    # 327xx is UTM south (Falls Creek, Australia: 32755)
     zones = [zone, zone - 1, zone + 1]
-    cands = ([26900 + z for z in zones if z <= 23] + [32600 + z for z in zones] + [25800 + z for z in zones]
+    cands = ([26900 + z for z in zones if z <= 23] + [32600 + z for z in zones] + [32700 + z for z in zones] + [25800 + z for z in zones]
              + [2154, 2056, 3035, 31287])
     res = sorted((residual(c), c) for c in cands)
     epsg = res[0][1]
