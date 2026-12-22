@@ -1,0 +1,57 @@
+{
+ "source": "Cerro Castor's own run list (www.cerrocastor.com, Estado de pistas y medios: number, name, level; read 2026-12-22); colours checked against the resort's own piste map (MAPA2025_CC_OUT-media.jpg, linked from the same page)",
+ "fetched": "2026-12-22",
+ "runs": {
+  "Albatros": 2,
+  "Avutarda": 1,
+  "Bandurrias": 0,
+  "Caminito del Bosque": 1,
+  "Castor Cross": 2,
+  "Castorcitos I": 0,
+  "Castorcitos II": 0,
+  "Castorcitos III": 0,
+  "Chimango": 3,
+  "Chulengo": 2,
+  "Cormoranes": 0,
+  "El Cóndor": 3,
+  "Gaviota Austral": 2,
+  "Gran Castor": 3,
+  "Halcón Peregrino": 3,
+  "Halcón Peregrino II": 3,
+  "La Brecha": 2,
+  "Las Lajas": 2,
+  "Las Rocas": 2,
+  "Liquen": 2,
+  "Liquen II": 2,
+  "Los Castores": 0,
+  "Los Cauquenes": 1,
+  "Los Ñires": 1,
+  "Petrel": 2,
+  "Piedra Negra": 2,
+  "Pájaro Carpintero": 0,
+  "Senda Guanaco": 0,
+  "Zorro Colorado": 3,
+  "Águila Mora": 1
+ },
+ "scheme": "colour",
+ "map_names": {
+  "Aguila Mora": "Águila Mora",
+  "Los Nires": "Los Ñires",
+  "Bandurria": "Bandurrias"
+ },
+ "not_runs": {
+  "Snowpark": "park, not a run (33)"
+ },
+ "changes": [
+  {
+   "run": "Gaviota Austral",
+   "from": 2,
+   "to": 1,
+   "way": "942757378",
+   "source": "cerrocastor.com run list, 2026-12-22: 29 Gaviota Austral, Difícil (red); the resort's piste map (MAPA2025) draws it red too. One run of this name on both.",
+   "date": "2026-12-22",
+   "method": "list"
+  }
+ ],
+ "runs_note": "First rating file, 2026-12-22. The resort has four levels and draws them green (Fácil), blue (Intermedio), red (Difícil) and black (Muy difícil). Its list and its map agree on every run. Connecting roads carry no level there and are left as OpenStreetMap has them: Lobitos, Zorrito Gris, Chingolito, La Lenga. Ratoncitos is on neither (its place looks like Cormoranes, green, on the map): kept as it is. The config sets the scheme to eu so that a red run is drawn red, not as a blue square."
+}
