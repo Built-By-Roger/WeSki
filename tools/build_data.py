@@ -1293,7 +1293,7 @@ def drop_duplicates(trails, ways, elev, on_list=lambda n: None, separate=(), sha
         if t["name"] and on_list(t["name"]) is not None:
             listed.setdefault(_dkey(t["name"]), t["name"])
     for k in kept:
-        if k["name"] and on_list(k["name"]) is None and _dkey(k["name"]) in listed:
+        if k["name"] and on_list(k["name"]) is None and _dkey(k["name"]) and _dkey(k["name"]) in listed:
             k["name"] = listed[_dkey(k["name"])]
     # 3. stretches the config says two runs share: B is cut back to where it leaves A
     for an, bn in shared:
@@ -1345,13 +1345,14 @@ def _dkey(name):
     """A run's name for spotting duplicates: no accents, no leading article, "St." read as Saint
     (OpenStreetMap has both "Emile Allais" and "Émile Allais", "Ours" and "Les Ours")."""
     import unicodedata
+    if any(c.isalpha() and ord(c) > 0x24F for c in name or ""):
+        # a name in another script (Japanese, Chinese, Korean, Cyrillic, Greek): folding it to ASCII would leave
+        # nothing, and every such name would count as the same run (Zao Onsen's runs all took one name, 2026-12-22)
+        s = "".join(c for c in unicodedata.normalize("NFKC", name) if not unicodedata.combining(c)).lower()
+        return re.sub(r"[\W_]+", "", s)
     s = unicodedata.normalize("NFKD", name or "").encode("ascii", "ignore").decode().lower()
     s = re.sub(r"^(?:(?:les|le|la|the|der|die|das)\s+|l')", "", s.strip())
     s = re.sub(r"\bst\b\.?\s*", "saint", s)
-    # a name with letters of another script (Cyrillic, Japanese) keeps its own letters: with them dropped, every
-    # such name would match every other (Kopaonik's Cyrillic runs all took the name Треска)
-    if any(c.isalpha() and "LATIN" not in unicodedata.name(c, "") for c in name or ""):
-        return re.sub(r"\W+", "", unicodedata.normalize("NFKC", name).casefold())
     return re.sub(r"[^a-z0-9]+", "", s)
 
 
