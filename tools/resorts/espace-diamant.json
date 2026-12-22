@@ -114,5 +114,49 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "rename": {
+  "Bouqetins": "Bouquetin",
+  "Liaison Légette": "Liaison Chardons-Légette",
+  "Liaison Saisie - Crest Voland/Cohennoz": "Liaison Crest Voland Le Cernix",
+  "Liaison Saisie - Crest Voland": "Liaison Crest Voland Le Cernix",
+  "Piste ancienne rouge Petite Caste": "Petite Caste",
+  "Plan Dessert": "Plans"
+ },
+ "rename_note": "2026-12-20, from the Lumiplan bulletin and the 2026-27 piste map: Bouqetins is a typo of Bouquetin(s); Liaison Légette is the bulletin's 'Liaison Chardons-Legette'; the Saisies-Crest Voland link is 'Liaison Crest Voland Le Cernix'; the old-named Petite Caste is the current Petite Caste; the runs OpenStreetMap names after the Plan Dessert drags are the map's Plans",
+ "way_names": {
+  "31424819": "Mans",
+  "1457175185": "Petite Caste",
+  "910794255": "Vores"
+ },
+ "way_names_note": "2026-12-20, by position on the 2026-27 piste map: OpenStreetMap's Lièvre runs from the top of the Planet drag to its bottom, where the map prints Mans; way 1457175185 ('Piste ancienne bleue Chamois') is the lower Petite Caste, down to the bottom of the Évettes chair; way 910794255 is the top of the blue Vores",
+ "extra_trails": [
+  {
+   "name": "Piste de l'Enfant",
+   "pts": [
+    [6.55698, 45.81391],
+    [6.55627, 45.81487],
+    [6.55555, 45.81583],
+    [6.55484, 45.81678],
+    [6.55412, 45.81774],
+    [6.55341, 45.8187]
+   ],
+   "why": "approximate (2026-12-20): listed red in the Lumiplan bulletin and drawn red on the 2026-27 piste map just beside the Lac drag at Flumet, from its top to its bottom, on the side away from the Évettes chair; not in OpenStreetMap; the build finds it on the upper part of OpenStreetMap's Chevreuil (also red), so that stretch carries both names"
+  },
+  {
+   "name": "Montagnette",
+   "pts": [
+    [6.5585, 45.8145],
+    [6.55747, 45.81534],
+    [6.55655, 45.81622],
+    [6.55563, 45.8171],
+    [6.55472, 45.81797],
+    [6.5538, 45.81885]
+   ],
+   "why": "approximate (2026-12-20): listed blue in the Lumiplan bulletin and drawn blue on the 2026-27 piste map from the Dahu junction at the top of the Lac drag at Flumet, down between Dahu and the Lac drag to its bottom; not in OpenStreetMap"
+  }
+ ],
+ "drop_ways": {
+  "1457172569": "2026-12-20: a 193 m second branch of the old-named Petite Caste, ending on the hidden 'Piste ancienne verte'; the 2026-27 piste map draws Petite Caste as one line down to the bottom of the Évettes chair (ways 1457172568 and 1457175185)"
  }
 }

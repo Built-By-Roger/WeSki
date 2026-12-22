@@ -1,0 +1,40 @@
+{
+ "id": "mt-norquay",
+ "name": "Mt Norquay",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": "Mt Norquay trail map (skimap.org map 45058): printed run list by lift with each run's symbol, read by hand from 300 dpi crops",
+  "url": null,
+  "skimap_area": "16",
+  "skimap_map": "45058",
+  "read_on": "2026-11-23"
+ },
+ "feed": [
+  {
+   "kind": "mtnpowder",
+   "id": "75",
+   "read_on": null
+  }
+ ],
+ "ratings": {
+  "source": "Mt Norquay trail map (skimap.org map 45058): printed run list by lift with each run's symbol, read by hand from 300 dpi crops",
+  "fetched": "2026-11-23"
+ },
+ "osm": {
+  "built": "2026-11-23"
+ },
+ "terrain": {
+  "source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (30 m 100%, 1 m lidar 0%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": null
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

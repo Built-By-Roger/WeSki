@@ -1,0 +1,65 @@
+{
+ "source": "Ramundberget piste map and legend, https://www.ramundberget.se/sv/information/pistkarta",
+ "fetched": "2026-12-19",
+ "scheme": "colour",
+ "runs": {
+  "Myhrsvängen": 2,
+  "Korkskruven": 2,
+  "Pucklarna": 2,
+  "Kvarnbäcksleden": 1,
+  "Ängarna": 0,
+  "Lagårdssvängen": 1,
+  "Björnstigen": 2,
+  "Ravinen": 3,
+  "Slalombacken": 2,
+  "Prima": 3,
+  "Nordvästleden": 1,
+  "Kortsvängen": 2,
+  "Kejsaren": 3,
+  "Crossbanan": 1,
+  "Rännan": 3,
+  "Västhangsbranten": 3,
+  "Douresbakte": 2,
+  "Harsprånget": 2,
+  "Lillåssvängen": 2,
+  "Osthangsbranten": 3,
+  "Solliftsbacken": 1,
+  "Ostlöpan": 3,
+  "Älgstråket": 1,
+  "Ekorrpasset": 1,
+  "Stupet": 3,
+  "Glidarbacken": 0,
+  "Skaftet": 3,
+  "Stormparken": 2
+ },
+ "map_names": {
+  "Laggårdssvängen": "Lagårdssvängen",
+  "Västhang": "Västhangsbranten"
+ },
+ "confirm": {
+  "K2": "2, double black. Keep the map's highest difficulty.",
+  "Svarte Petter": "1, double black. Keep the map's highest difficulty.",
+  "Ostlänksleden": "Osthangsleden 10, from Osthang. Keep the existing red.",
+  "Helags": "11, red above and blue below. Preserve the separate ratings.",
+  "Pelikanen": "36, red above and blue below. Keep red on the single mapped line.",
+  "Genvägen": "5, green on the drawing. Keep the harder blue.",
+  "Gruvleden": "3, blue on the drawing. Keep the harder red.",
+  "Lillh-Ramis": "42, Lilramis beginner area."
+ },
+ "notes": "Read the coloured markers beside the names. Pucklarna 21 is red, Kejsaren 38 is black, Solliftsbacken 22 is blue. Double black is outside the standard four piste colours, so those runs retain their existing expert rating.",
+ "lifts": [
+  "Osthangsbanan",
+  "Fjällgårdsbanan",
+  "Solliftarna",
+  "Stjärnliftarna",
+  "Glidarliften",
+  "Lillramisliften",
+  "Rullband",
+  "Skarsliften"
+ ],
+ "lifts_explained": {
+  "Solliftarna": "3 and 4 on the resort map. Solliften 1 and Solliften 2 in OpenStreetMap.",
+  "Stjärnliftarna": "5 and 6. Both lines are named Stjärnliften 1 in OpenStreetMap (49159075 and 261152516).",
+  "Rullband": "9, the Magic carpet by Lilramis (1017797282)."
+ }
+}

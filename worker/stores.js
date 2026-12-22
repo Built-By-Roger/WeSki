@@ -28,6 +28,9 @@ export const GROUP_MISSES_ALL_PER_HOUR = 500;
 export const GROUP_MISSES_BEFORE_ALL = 2;
 export const MAP_HELP_PER_NETWORK_PER_DAY = K_ANON - 1;
 export const SIGN_IN_MAILS = { hour: 3, day: 6, dayAll: 30 };
+/** How long a sign-in nonce (Apple, Google) can be used: a sign-in page left open longer starts again. */
+export const NONCE_TTL_MS = 10 * 60 * 1000;
+export const HANDOFF_TTL_MS = 5 * 60 * 1000;
 export const GROUPS_PER_ACCOUNT = 3;
 export const GROUPS_PER_DAY = 10;
 export const MAX_LINK_SOURCES = 200;   // different marketing sources stored a day (worker/links.js); more count as get:other
@@ -109,6 +112,23 @@ export class Accounts extends DurableObject {
     }
     if (this.rows('PRAGMA table_info(reminders)').length && !this.rows('PRAGMA table_info(reminders)').some((c) => c.name === 'plan')) this.sql.exec('DROP TABLE reminders');
     this.sql.exec('CREATE TABLE IF NOT EXISTS reminders (account TEXT, renews INTEGER, plan TEXT, at INTEGER, PRIMARY KEY (account, renews, plan))');
+    // Sign in with Apple and Google (#625): each Apple or Google identity (its stable `sub`) that may sign in to an
+    // account, the email it came with, and for Apple the token kept only to tell Apple when the link ends (revoke).
+    // Email sign-in is the account's own address while `email_login` is 1. `link_offer` is 1 on an account just made from
+    // an Apple "Hide my email" address, until "Link an existing account" is used or dismissed. Nonces: the single-use
+    // values a sign-in token must carry (only their hash is kept, for 10 minutes).
+    this.sql.exec(`
+      CREATE TABLE IF NOT EXISTS identities (provider TEXT, sub TEXT, account TEXT, email TEXT, added INTEGER, refresh TEXT, client TEXT, PRIMARY KEY (provider, sub));
+      CREATE INDEX IF NOT EXISTS idx_identities_account ON identities(account);
+      CREATE TABLE IF NOT EXISTS nonces (hash TEXT PRIMARY KEY, expires INTEGER);
+      CREATE TABLE IF NOT EXISTS handoffs (hash TEXT PRIMARY KEY, v TEXT, expires INTEGER);
+    `);
+    for (const col of ['email_login INTEGER DEFAULT 1', 'link_offer INTEGER DEFAULT 0']) {
+      if (!this.rows('PRAGMA table_info(accounts)').some((c) => c.name === col.split(' ')[0])) this.sql.exec(`ALTER TABLE accounts ADD COLUMN ${col}`);
+    }
+    // how each device signed in (email, apple, google): the family consent names it (#625)
+    if (!this.rows('PRAGMA table_info(sessions)').some((c) => c.name === 'way')) this.sql.exec("ALTER TABLE sessions ADD COLUMN way TEXT DEFAULT 'email'");
+    if (!this.rows('PRAGMA table_info(family_consents)').some((c) => c.name === 'method')) this.sql.exec('ALTER TABLE family_consents ADD COLUMN method TEXT');
   }
 
   /** Record that the signed-in person agreed to terms version v (the phone sends it after sign-in and after agreeing). */
@@ -128,7 +148,8 @@ export class Accounts extends DurableObject {
     const had = this.familyOf(id);
     if (had?.v === v) return { ok: true, consent: this.consentView(had) };
     const at = Date.now(), due = at + confirmDelay(this.env);
-    this.sql.exec('INSERT OR REPLACE INTO family_consents (account, v, at, mail_due, site) VALUES (?, ?, ?, ?, ?)', id, v, at, due, /^https:\/\/[a-z0-9.-]+$/.test(site) ? site : null);
+    const way = this.one('SELECT way FROM sessions WHERE hash = ?', await sha256(session))?.way || 'email';
+    this.sql.exec('INSERT OR REPLACE INTO family_consents (account, v, at, mail_due, site, method) VALUES (?, ?, ?, ?, ?, ?)', id, v, at, due, /^https:\/\/[a-z0-9.-]+$/.test(site) ? site : null, way);
     await this.familyAlarm();
     return { ok: true, consent: this.consentView(this.familyOf(id)) };
   }
@@ -309,6 +330,9 @@ export class Accounts extends DurableObject {
     // signs in with the fixed 6-digit code in the secret REVIEW_CODE (both set by the owner in Cloudflare, given to the
     // stores in the review notes). It is an ordinary free account; wrong tries are capped like any other (#265).
     const review = this.reviewCode(email);
+    // an account whose owner removed email as a way to sign in (#625): no code, the email says how to sign in instead
+    const off = this.one('SELECT email_login FROM accounts WHERE email = ?', email);
+    if (off && off.email_login === 0 && !review) return { closed: true };
     const token = randomToken(), code = review || String(randomBelow(1e6, fill)).padStart(6, '0');
     this.sql.exec('DELETE FROM logins WHERE expires < ?', Date.now());
     this.sql.exec('INSERT INTO logins VALUES (?, ?, ?, ?, 0)', await sha256(token), email, Date.now() + LOGIN_TTL_MS, await sha256(email + ':' + code));
@@ -330,9 +354,17 @@ export class Accounts extends DurableObject {
    *  network (netKey: a hash of it, never the address) has tried 30 codes in an hour. */
   async finishCode(email, code, device, netKey) {
     email = normEmail(email);
+    const ok = await this.checkCode(email, code, netKey);
+    if (ok !== true) return ok;
+    return this.openSession(email, device);
+  }
+
+  /** Is this the right code for the email's newest sign-in email? Uses the code up when it is. Returns true, null
+   *  (wrong or expired) or {limited: true}. Shared by sign-in and by "Link an existing account" (#625). */
+  async checkCode(email, code, netKey) {
     const given = await sha256(email + ':' + String(code));
     if (netKey && !this.allow('codenet:' + netKey, 30, 3600e3)) return { limited: true };
-    const row = this.one('SELECT hash, code, tries, expires FROM logins WHERE email = ? ORDER BY expires DESC LIMIT 1', email);
+    const row = this.one('SELECT hash, code, tries, expires FROM logins WHERE email = ? ORDER BY expires DESC, rowid DESC LIMIT 1', email);
     if (!row || row.expires < Date.now()) return null;
     // wrong codes are also capped per email per day (10), so guessing never pays
     const fails = this.one('SELECT n, until FROM limits WHERE k = ?', 'codefail:' + email);
@@ -344,7 +376,7 @@ export class Accounts extends DurableObject {
       return null;
     }
     this.sql.exec('DELETE FROM logins WHERE email = ?', email);
-    return this.openSession(email, device);
+    return true;
   }
 
   /** Use a sign-in link (once). Returns {session, account} or null. */
@@ -365,16 +397,17 @@ export class Accounts extends DurableObject {
   /** Sign in: make the account if new, open a session, keep only the MAX_SESSIONS devices used most recently.
    *  For an account that already existed, also returns `notice`: {email, token, device} for the new-sign-in email,
    *  whose token signs out every device (revokeAll). */
-  async openSession(email, device) {
+  async openSession(email, device, way = 'email', known = null) {
     const now = Date.now();
-    let acc = this.one('SELECT id FROM accounts WHERE email = ?', email);
-    const isNew = !acc;
-    if (isNew) {
+    // `known`: {id, isNew} when the caller already found or made the account (Apple, Google, linking)
+    let acc = known ? { id: known.id } : this.one('SELECT id FROM accounts WHERE email = ?', email);
+    const isNew = known ? !!known.isNew : !acc;
+    if (!acc) {
       acc = { id: randomToken(12) };
       this.sql.exec('INSERT INTO accounts (id, email, created) VALUES (?, ?, ?)', acc.id, email, now);
     }
     const session = randomToken();
-    this.sql.exec('INSERT INTO sessions VALUES (?, ?, ?, ?, ?)', await sha256(session), acc.id, now, now, String(device || '').slice(0, 80));
+    this.sql.exec('INSERT INTO sessions (hash, account, created, seen, device, way) VALUES (?, ?, ?, ?, ?, ?)', await sha256(session), acc.id, now, now, String(device || '').slice(0, 80), way);
     // the new session counts as the most recently used, whatever the clock says about the others
     const all = this.rows('SELECT hash FROM sessions WHERE account = ? ORDER BY created = ? DESC, seen DESC', acc.id, now);
     for (const s of all.slice(MAX_SESSIONS)) this.sql.exec('DELETE FROM sessions WHERE hash = ?', s.hash);
@@ -383,6 +416,164 @@ export class Accounts extends DurableObject {
     this.sql.exec('DELETE FROM revokes WHERE expires < ?', now);
     this.sql.exec('INSERT INTO revokes VALUES (?, ?, ?)', await sha256(token), acc.id, now + REVOKE_TTL_MS);
     return { session, account: acc.id, notice: { email, token, device: deviceName(device) } };
+  }
+
+  // ---------- Sign in with Apple and Google (#625)
+
+  /** A single-use value for one Apple or Google sign-in (the token must carry it): 10 minutes, at most 30 per network
+   *  an hour. Only its hash is kept. Returns null when asked too often. */
+  async newNonce(netKey) {
+    if (netKey && !this.allow('nonce:' + netKey, 30, 3600e3)) return null;
+    const now = Date.now(), nonce = randomToken(16);
+    this.sql.exec('DELETE FROM nonces WHERE expires < ?', now);
+    this.sql.exec('INSERT INTO nonces VALUES (?, ?)', await sha256(nonce), now + NONCE_TTL_MS);
+    return nonce;
+  }
+
+  /** Keep a checked Apple or Google identity for a few minutes under a single-use code (the website and Android flows:
+   *  the provider posts to our server, which then sends the browser or app back with this code). Only its hash is kept. */
+  async putHandoff(data) {
+    const now = Date.now(), code = randomToken();
+    this.sql.exec('DELETE FROM handoffs WHERE expires < ?', now);
+    this.sql.exec('INSERT INTO handoffs VALUES (?, ?, ?)', await sha256(code), JSON.stringify(data), now + HANDOFF_TTL_MS);
+    return code;
+  }
+
+  /** Use a handoff code (once): the identity it holds, or null. */
+  async takeHandoff(code) {
+    if (!/^[0-9a-f]{64}$/.test(String(code || ''))) return null;
+    const h = await sha256(code), r = this.one('SELECT v, expires FROM handoffs WHERE hash = ?', h);
+    this.sql.exec('DELETE FROM handoffs WHERE hash = ?', h);
+    if (!r || r.expires < Date.now()) return null;
+    try { return JSON.parse(r.v); } catch { return null; }
+  }
+
+  /** Use up a nonce: true only once, and only while it is valid. */
+  async useNonce(nonce) {
+    if (!nonce || String(nonce).length > 200) return false;
+    const h = await sha256(String(nonce)), r = this.one('SELECT expires FROM nonces WHERE hash = ?', h);
+    this.sql.exec('DELETE FROM nonces WHERE hash = ?', h);
+    return !!r && r.expires >= Date.now();
+  }
+
+  /** Sign in with a checked Apple or Google identity {provider, sub, email, relay} (worker/signin.js). The account is the
+   *  one this identity already belongs to; else the one with the same (provider-verified) email, which the identity
+   *  joins; else a new account with that email. A new account made from an Apple relay address offers "Link an existing
+   *  account" once. `refresh`/`client`: Apple's token, kept only to revoke it later. Returns openSession's answer plus
+   *  {linkOffer}, or {error}. */
+  async providerSignIn(id, device, { refresh = null, client = null } = {}) {
+    const now = Date.now();
+    const known = this.one('SELECT i.account, a.email FROM identities i JOIN accounts a ON a.id = i.account WHERE i.provider = ? AND i.sub = ?', id.provider, id.sub);
+    let acc, isNew = false;
+    if (known) {
+      acc = { id: known.account, email: known.email };
+      if (refresh) this.sql.exec('UPDATE identities SET refresh = ?, client = ? WHERE provider = ? AND sub = ?', refresh, client, id.provider, id.sub);
+    } else {
+      const email = normEmail(id.email);
+      if (!email) return { error: 'no_email' };
+      this.sql.exec('DELETE FROM identities WHERE provider = ? AND sub = ?', id.provider, id.sub); // left by a deleted account
+      const byEmail = this.one('SELECT id, email FROM accounts WHERE email = ?', email);
+      if (byEmail) acc = byEmail;
+      else {
+        acc = { id: randomToken(12), email };
+        isNew = true;
+        this.sql.exec('INSERT INTO accounts (id, email, created, link_offer) VALUES (?, ?, ?, ?)', acc.id, email, now, id.relay ? 1 : 0);
+      }
+      this.sql.exec('INSERT INTO identities (provider, sub, account, email, added, refresh, client) VALUES (?, ?, ?, ?, ?, ?, ?)', id.provider, id.sub, acc.id, email, now, refresh, client);
+    }
+    const out = await this.openSession(acc.email, device, id.provider, { id: acc.id, isNew });
+    return { ...out, linkOffer: !!this.one('SELECT link_offer FROM accounts WHERE id = ?', acc.id)?.link_offer };
+  }
+
+  /** The ways that can sign in to an account: [{way: 'email'|'apple'|'google', email}]. */
+  waysOf(id) {
+    const acc = this.one('SELECT email, email_login FROM accounts WHERE id = ?', id);
+    if (!acc) return [];
+    const out = acc.email_login === 0 ? [] : [{ way: 'email', email: acc.email }];
+    for (const r of this.rows('SELECT provider, email FROM identities WHERE account = ? ORDER BY added', id)) out.push({ way: r.provider, email: r.email });
+    return out;
+  }
+
+  /** Add an Apple or Google identity to the signed-in account (Account → Ways to sign in). One of each per account; an
+   *  identity that already signs in to another account is refused. */
+  async addIdentity(session, id, { refresh = null, client = null } = {}) {
+    const acc = await this.accountFor(session);
+    if (!acc) return { error: 'signed_out' };
+    const other = this.one('SELECT account FROM identities WHERE provider = ? AND sub = ?', id.provider, id.sub);
+    if (other?.account === acc) return { ok: true, ways: this.waysOf(acc) };
+    if (other && this.one('SELECT id FROM accounts WHERE id = ?', other.account)) return { error: 'in_use' };
+    if (this.one('SELECT sub FROM identities WHERE account = ? AND provider = ?', acc, id.provider)) return { error: 'have_one' };
+    this.sql.exec('DELETE FROM identities WHERE provider = ? AND sub = ?', id.provider, id.sub);
+    this.sql.exec('INSERT INTO identities (provider, sub, account, email, added, refresh, client) VALUES (?, ?, ?, ?, ?, ?, ?)', id.provider, id.sub, acc, normEmail(id.email) || null, Date.now(), refresh, client);
+    return { ok: true, ways: this.waysOf(acc) };
+  }
+
+  /** Turn email sign-in (a code to the account's address) back on for the signed-in account. */
+  async addEmailWay(session) {
+    const acc = await this.accountFor(session);
+    if (!acc) return { error: 'signed_out' };
+    this.sql.exec('UPDATE accounts SET email_login = 1 WHERE id = ?', acc);
+    return { ok: true, ways: this.waysOf(acc) };
+  }
+
+  /** Remove one way to sign in, never the last one. Devices already signed in stay signed in. For Apple, returns the
+   *  token to revoke ({revoke: {refresh, client}}). */
+  async removeWay(session, way) {
+    const acc = await this.accountFor(session);
+    if (!acc) return { error: 'signed_out' };
+    const ways = this.waysOf(acc);
+    if (!ways.some((w) => w.way === way)) return { ok: true, ways };
+    if (ways.length <= 1) return { error: 'last' };
+    let revoke = null;
+    if (way === 'email') this.sql.exec('UPDATE accounts SET email_login = 0 WHERE id = ?', acc);
+    else {
+      const r = this.one('SELECT refresh, client FROM identities WHERE account = ? AND provider = ?', acc, way);
+      if (r?.refresh) revoke = { refresh: r.refresh, client: r.client };
+      this.sql.exec('DELETE FROM identities WHERE account = ? AND provider = ?', acc, way);
+    }
+    return { ok: true, ways: this.waysOf(acc), revoke };
+  }
+
+  /** "Link an existing account" after signing in with an Apple relay address that matched no account: the code emailed
+   *  to the existing account's address proves it. The relay account (new, with nothing bought) is folded into it: its
+   *  Apple identity moves over, the relay account is deleted, and this device is signed in to the existing account.
+   *  Returns openSession's answer, or {error}: 'no_offer', 'code' (wrong or expired), 'limited', 'no_account', 'has_data'. */
+  async linkExisting(session, email, code, device, netKey) {
+    const from = await this.accountFor(session);
+    if (!from) return { error: 'signed_out' };
+    const me = this.one('SELECT id, email, link_offer FROM accounts WHERE id = ?', from);
+    if (!me?.link_offer) return { error: 'no_offer' };
+    email = normEmail(email);
+    const ok = await this.checkCode(email, code, netKey);
+    if (ok?.limited) return { error: 'limited' };
+    if (ok !== true) return { error: 'code' };
+    const to = this.one('SELECT id, email FROM accounts WHERE email = ?', email);
+    if (!to) return { error: 'no_account' };
+    if (to.id === from) return { error: 'no_offer' };
+    const busy = ['SELECT 1 FROM purchases WHERE account = ?', 'SELECT 1 FROM crew WHERE owner = ?', 'SELECT 1 FROM made_groups WHERE account = ?', 'SELECT 1 FROM family_consents WHERE account = ?']
+      .some((q) => this.one(q, from));
+    if (busy) return { error: 'has_data' };
+    for (const r of this.rows('SELECT provider, sub FROM identities WHERE account = ?', from)) {
+      if (this.one('SELECT 1 FROM identities WHERE account = ? AND provider = ?', to.id, r.provider)) this.sql.exec('DELETE FROM identities WHERE provider = ? AND sub = ?', r.provider, r.sub);
+      else this.sql.exec('UPDATE identities SET account = ? WHERE provider = ? AND sub = ?', to.id, r.provider, r.sub);
+    }
+    for (const q of ['DELETE FROM sessions WHERE account = ?', 'DELETE FROM revokes WHERE account = ?', 'DELETE FROM consents WHERE account = ?', 'DELETE FROM settings WHERE account = ?', 'DELETE FROM reminders WHERE account = ?', 'DELETE FROM accounts WHERE id = ?']) this.sql.exec(q, from);
+    return this.openSession(to.email, device, 'apple', { id: to.id, isNew: false });
+  }
+
+  /** "Not now" on the link offer: it is not shown again. */
+  async dismissLink(session) {
+    const acc = await this.accountFor(session);
+    if (!acc) return false;
+    this.sql.exec('UPDATE accounts SET link_offer = 0 WHERE id = ?', acc);
+    return true;
+  }
+
+  /** Apple tokens of the signed-in account, to revoke when it is deleted: [{refresh, client}]. */
+  async appleTokens(session) {
+    const acc = await this.accountFor(session);
+    if (!acc) return [];
+    return this.rows("SELECT refresh, client FROM identities WHERE account = ? AND provider = 'apple' AND refresh IS NOT NULL", acc);
   }
 
   /** Is this "sign out everywhere" link still good? (Looking does not use it up.) */
@@ -453,6 +644,7 @@ export class Accounts extends DurableObject {
       devices: this.rows('SELECT hash, created, seen, device FROM sessions WHERE account = ? ORDER BY seen DESC', id)
         .map((d) => ({ created: d.created, seen: d.seen, name: deviceName(d.device), current: d.hash === mine })),
       terms: this.rows('SELECT v, at FROM consents WHERE account = ? ORDER BY at', id),
+      ways: this.waysOf(id), linkOffer: !!acc.link_offer,
     };
   }
 
@@ -736,7 +928,7 @@ export class Accounts extends DurableObject {
       const day = Date.parse(new Date().toISOString().slice(0, 10));
       this.sql.exec('INSERT OR REPLACE INTO trial_gone VALUES (?, ?)', await this.trialCode(acc.trial_key || trialEmail(acc.email)), day);
     }
-    for (const q of ['DELETE FROM sessions WHERE account = ?', 'DELETE FROM revokes WHERE account = ?', 'DELETE FROM purchases WHERE account = ?', 'DELETE FROM crew WHERE owner = ?', 'DELETE FROM consents WHERE account = ?', 'DELETE FROM reminders WHERE account = ?', 'DELETE FROM made_groups WHERE account = ?', 'DELETE FROM family_consents WHERE account = ?', 'DELETE FROM settings WHERE account = ?', 'DELETE FROM accounts WHERE id = ?']) this.sql.exec(q, id);
+    for (const q of ['DELETE FROM sessions WHERE account = ?', 'DELETE FROM revokes WHERE account = ?', 'DELETE FROM purchases WHERE account = ?', 'DELETE FROM crew WHERE owner = ?', 'DELETE FROM consents WHERE account = ?', 'DELETE FROM reminders WHERE account = ?', 'DELETE FROM made_groups WHERE account = ?', 'DELETE FROM family_consents WHERE account = ?', 'DELETE FROM settings WHERE account = ?', 'DELETE FROM identities WHERE account = ?', 'DELETE FROM accounts WHERE id = ?']) this.sql.exec(q, id);
     this.sql.exec('DELETE FROM crew WHERE email = ?', acc.email);
     this.sql.exec('DELETE FROM logins WHERE email = ?', acc.email);
     return true;

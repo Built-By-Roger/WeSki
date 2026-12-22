@@ -1,20 +1,15 @@
 {
- "checked": "2026-12-13",
+ "checked": "2026-12-20",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
  "unreachable": {},
- "dead_end": {
-  "Piste ancienne rouge Epervier": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Ancienne piste noire Aigle": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Piste ancienne rouge GBU": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "Les Pres": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
- },
+ "dead_end": {},
  "outside_core": {},
  "lift_end": {},
  "uphill": {},
  "doubled": {
+  "(unnamed run 127) ~ Crestera": "the same unnamed piece as run 137 on the live map (numbered 127 once 2026-12-20's hidden runs are left out): automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
+  "(unnamed run 127) ~ Les Déserts": "the same unnamed piece as run 137 on the live map (numbered 127 once 2026-12-20's hidden runs are left out): automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
   "(unnamed run 36) ~ Grande Combe": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "(unnamed run 137) ~ Les Déserts": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "(unnamed run 137) ~ Crestera": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
   "Chenavelle ~ Chenavelles": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
  }
 }

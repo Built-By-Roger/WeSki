@@ -59,5 +59,95 @@
    "hike"
   ]
  ],
- "links_notes": "Lightning, KGF and Jeff's Line are in Palisades and Reuter Bowls (2025-26 trail map, skimap.org 38415), reached along the boundary ridge from the top of Cornice Express (chair 6) past Sentinel Bowl; drawn as walks, since no lift reaches their tops"
+ "links_notes": "Lightning, KGF and Jeff's Line are in Palisades and Reuter Bowls (2025-26 trail map, skimap.org 38415), reached along the boundary ridge from the top of Cornice Express (chair 6) past Sentinel Bowl; drawn as walks, since no lift reaches their tops",
+ "extra_trails": [
+  {
+   "name": "Scott's Run",
+   "pts": [
+    [-120.0503, 38.6732],
+    [-120.0515, 38.6737],
+    [-120.053, 38.674],
+    [-120.0545, 38.6742],
+    [-120.056, 38.6745],
+    [-120.0573, 38.6746]
+   ],
+   "why": "Listed on the resort's 2025-26 map (20251202_KW_winter-trail_map_001); OpenStreetMap does not have it. Drawn approximately from where the map puts it, checked downhill on the terrain, 2026-12-20. Above Bark Shanty from the Vista T-bar top to Thunder Saddle's foot."
+  },
+  {
+   "name": "Juniper",
+   "pts": [
+    [-120.05467, 38.6813],
+    [-120.056, 38.68],
+    [-120.0575, 38.6786],
+    [-120.0597, 38.6778]
+   ],
+   "why": "Listed on the resort's 2025-26 map (20251202_KW_winter-trail_map_001); OpenStreetMap does not have it. Drawn approximately from where the map puts it, checked downhill on the terrain, 2026-12-20. From Whiskey Slide down to the Caples Crest bottom, joining Low Whiskey."
+  },
+  {
+   "name": "Low Whiskey",
+   "pts": [
+    [-120.0592, 38.6772],
+    [-120.0597, 38.6778],
+    [-120.0606, 38.6787],
+    [-120.0615, 38.6796],
+    [-120.0625, 38.6805],
+    [-120.06355, 38.68133]
+   ],
+   "why": "Listed on the resort's 2025-26 map (20251202_KW_winter-trail_map_001); OpenStreetMap does not have it. Drawn approximately from where the map puts it, checked downhill on the terrain, 2026-12-20. From the Caples Crest bottom down beside the closed area along the Snowkirk chair to Whiskey Slide."
+  },
+  {
+   "name": "High Whiskey",
+   "pts": [
+    [-120.05741, 38.6815],
+    [-120.058, 38.6803],
+    [-120.0595, 38.6803],
+    [-120.061, 38.6806],
+    [-120.06213, 38.68072]
+   ],
+   "why": "Listed on the resort's 2025-26 map (20251202_KW_winter-trail_map_001); OpenStreetMap does not have it. Drawn approximately from where the map puts it, checked downhill on the terrain, 2026-12-20. Between Low Whiskey and Whiskey Slide, off and back onto Whiskey Slide."
+  },
+  {
+   "name": "Jane's Jaunt",
+   "pts": [
+    [-120.0752, 38.68075],
+    [-120.0745, 38.6812],
+    [-120.0737, 38.6818],
+    [-120.07272, 38.68216]
+   ],
+   "why": "Listed on the resort's 2025-26 map (20251202_KW_winter-trail_map_001); OpenStreetMap does not have it. Drawn approximately from where the map puts it, checked downhill on the terrain, 2026-12-20. The link from the TC Express top to Home Run ('to chairs 5&6')."
+  },
+  {
+   "name": "Jambi's Jaunt",
+   "pts": [
+    [-120.07206, 38.68158],
+    [-120.0725, 38.6821],
+    [-120.07283, 38.68264]
+   ],
+   "why": "Listed on the resort's 2025-26 map (20251202_KW_winter-trail_map_001); OpenStreetMap does not have it. Drawn approximately from where the map puts it, checked downhill on the terrain, 2026-12-20. From Lower Olympic across to Home Run ('to Timber Creek')."
+  },
+  {
+   "name": "Trench of Terror",
+   "pts": [
+    [-120.0768, 38.6822],
+    [-120.0767, 38.683],
+    [-120.0766, 38.6838],
+    [-120.0764, 38.6845]
+   ],
+   "why": "Listed on the resort's 2025-26 map (20251202_KW_winter-trail_map_001); OpenStreetMap does not have it. Drawn approximately from where the map puts it, checked downhill on the terrain, 2026-12-20. The gully between Free 'N' Easy and Squirrel Ridge, from the Easiest Way Down."
+  },
+  {
+   "name": "Ditch of Doom",
+   "pts": [
+    [-120.07846, 38.68312],
+    [-120.0782, 38.684],
+    [-120.0779, 38.6847],
+    [-120.07705, 38.68448]
+   ],
+   "why": "Listed on the resort's 2025-26 map (20251202_KW_winter-trail_map_001); OpenStreetMap does not have it. Drawn approximately from where the map puts it, checked downhill on the terrain, 2026-12-20. The gully on the other side of Squirrel Ridge, from Lightning's foot back to Squirrel Ridge."
+  }
+ ],
+ "way_names": {
+  "249138285": ""
+ },
+ "way_names_note": "OSM's 'Shaffers Chute' is not named on the resort's map (2025-26 and 2025): the name is dropped and the piece kept as an unnamed link (keep_ways), because Saddle Chute and Cliff Chute run out over it into Wagon Wheel Bowl."
 }

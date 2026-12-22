@@ -83,5 +83,13 @@
    "Giggijochbahn (base)"
   ]
  ],
- "links_note": "21a ends in the village south of the Giggijochbahn; skiers walk the last 400 m to the gondola"
+ "links_note": "21a ends in the village south of the Giggijochbahn; skiers walk the last 400 m to the gondola",
+ "way_names": {
+  "1576732235": "19a",
+  "1584455498": "19a",
+  "1584456755": "21",
+  "1584456756": "22",
+  "148184148": "1b"
+ },
+ "way_names_note": "Added 2026-12-20: OpenStreetMap's unnamed ways tagged ref 19a (Hochsölden down along the Rotkogl gondola to the Rotkogl I base, as the resort's 2026-27 map draws 19a) and the short unnamed ways tagged ref 21 and 22 at the Rotkogl I base. Way 148184148 (unnamed, tagged ref 1b, from the Gratl top) named 1b."
 }

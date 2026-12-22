@@ -69,12 +69,48 @@
   [
    "trail:The Palisades (bottom)",
    "trail:Hidden Gully"
+  ],
+  [
+   "Crow's Peak (top)",
+   "trail:The Other One"
+  ],
+  [
+   "Crow's Peak (top)",
+   "trail:Crow's Nest Glades"
+  ],
+  [
+   "trail:Crow's Face (bottom)",
+   "trail:Strawberry Fields"
   ]
  ],
  "links_notes": {
   "Summit Chair (top) -> trail:Century Club (hike)": "2026-11-23: on the 2025 trail map Century Club, Roller Pass and Judah Bowl drop off the Mt. Judah ridge, reached along the ridge from the Summit Chair top (about 20 m higher); no lift reaches their tops",
   "Summit Chair (top) -> trail:Roller Pass (hike)": "2026-11-23: see Century Club",
   "Summit Chair (top) -> trail:Judah Bowl (hike)": "2026-11-23: see Century Club; the map marks Judah Bowl 'open as conditions permit'",
-  "trail:The Palisades (bottom) -> trail:Hidden Gully": "2026-11-23: the Palisades cliffs sit between The '58 and Hidden Gully on Mt. Lincoln's face (2025 trail map); OpenStreetMap's run-out below them is an unnamed piece the resort does not show (hidden), so the bottom is joined to Hidden Gully 130 m away"
- }
+  "trail:The Palisades (bottom) -> trail:Hidden Gully": "2026-11-23: the Palisades cliffs sit between The '58 and Hidden Gully on Mt. Lincoln's face (2025 trail map); OpenStreetMap's run-out below them is an unnamed piece the resort does not show (hidden), so the bottom is joined to Hidden Gully 130 m away",
+  "Crow's Peak (top) -> trail:The Other One": "2026-12-20: on the resort's 2026-27 map The Other One and Crow's Nest Glades drop from the Crow's Peak top on the far side of the chair; OpenStreetMap reaches them only over 'Beyond Bowl' and 'Beyond Gully', backcountry ways the resort does not show (hidden), so the tops are joined to the chair's top (about 190 and 250 m)",
+  "Crow's Peak (top) -> trail:Crow's Nest Glades": "2026-12-20: see The Other One",
+  "trail:Crow's Face (bottom) -> trail:Strawberry Fields": "2026-12-20: Crow's Face ran out onto OpenStreetMap's 'Beyond Gully' (hidden, not on the resort's map); on the map the Crow's Face and Strawberry Fields slopes meet below, so its foot is joined to Strawberry Fields about 110 m east"
+ },
+ "way_names": {
+  "1570560151": "Hannes Schroll",
+  "1474498003": "The Palisades",
+  "1474498004": "The Palisades",
+  "1474498006": "The Palisades",
+  "1474495169": "The Palisades"
+ },
+ "way_names_note": "From the resort's 2026-27 trail map (SugarBowl_Map_sm_2526.pdf, made 2026-11-18) and the aerial photo, 2026-12-20: OpenStreetMap's 'Disney Nose' (way 1570560151) runs west of the Mount Disney chair below Disney Ridge, where the map draws Hannes Schroll (both black); the map's Disney Nose is east of the chair and is drawn by hand. 23 Foot Gully, Perco's, Middle Palisades and Rock Garden are chutes inside The Palisades, which the map labels as one double-black zone with no named chutes.",
+ "extra_trails": [
+  {
+   "name": "Disney Nose",
+   "pts": [
+    [-120.33912, 39.29859],
+    [-120.3389, 39.3],
+    [-120.3386, 39.3012],
+    [-120.3383, 39.3024],
+    [-120.33785, 39.3034]
+   ],
+   "why": "Listed black on the resort's 2026-27 map, on the east side of the Mount Disney chair from Market Street to the chair's bottom; OpenStreetMap's line of that name is the map's Hannes Schroll. Drawn approximately, checked downhill on the terrain, 2026-12-20."
+  }
+ ]
 }

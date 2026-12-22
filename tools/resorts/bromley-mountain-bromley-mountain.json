@@ -36,5 +36,30 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "split_ways": {
+  "235726125": [[-72.9343178, 43.218723], "", "Finish Line"]
+ },
+ "extra_trails": [
+  {
+   "name": "Lower East Meadow",
+   "pts": [
+    [-72.9343178, 43.218723],
+    [-72.93434, 43.218324],
+    [-72.934316, 43.217897],
+    [-72.934276, 43.217505],
+    [-72.934267, 43.217006],
+    [-72.934276, 43.216472],
+    [-72.934306, 43.215937],
+    [-72.934364, 43.21551],
+    [-72.934462, 43.215047],
+    [-72.934536, 43.214512],
+    [-72.93457, 43.214085]
+   ]
+  }
+ ],
+ "keep_traced": [
+  "Lower East Meadow"
+ ],
+ "extra_note": "2026-12-20 (#487), from the resort's 2026-27 trail map (skimap.org map 47589): the map puts Finish Line (green) between the Alpine chair and the tree island above the base, and Lower East Meadow (green) next to the East Meadow chair. OpenStreetMap has no Finish Line and draws Lower East Meadow down the island's west side, Finish Line's slope. So that line is split where Upper East Meadow ends: the lower part is named Finish Line (split_ways), and the lower part of Lower East Meadow is drawn by hand, approximate, down the open strip between the island and the East Meadow chair on the NAIP aerial photo."
 }

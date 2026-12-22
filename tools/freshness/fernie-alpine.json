@@ -1,0 +1,34 @@
+{
+ "id": "fernie-alpine",
+ "name": "Fernie Alpine",
+ "trail_map": {
+  "season": null,
+  "year": 2025,
+  "source": "Fernie Alpine Resort 2025 trail map (skimap.org map 41906): the printed 'Bowls, trails and zones' list, number and symbol per run; extreme (triple diamond) stored as double black",
+  "url": null,
+  "skimap_area": "30",
+  "skimap_map": "41906",
+  "read_on": "2026-11-23"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Fernie Alpine Resort 2025 trail map (skimap.org map 41906): the printed 'Bowls, trails and zones' list, number and symbol per run; extreme (triple diamond) stored as double black",
+  "fetched": "2026-11-23"
+ },
+ "osm": {
+  "built": "2026-11-23"
+ },
+ "terrain": {
+  "source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 81%, 30 m 19%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": null
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

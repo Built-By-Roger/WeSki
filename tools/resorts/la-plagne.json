@@ -55,5 +55,14 @@
  "include_ways_note": "Lifts outside the OpenStreetMap outline that belong to the resort (found by tools/whole_check.py, 2026-11-21).",
  "dem": {
   "source": "ign"
- }
+ },
+ "way_names": {
+  "733981342": "Tetras",
+  "1128274195": "Tetras",
+  "227635037": "Rossa",
+  "146351716": "Rossa",
+  "157005785": "Mouflon",
+  "1227846188": "Mouflon"
+ },
+ "way_names_note": "2026-12-20, from the 2026-27 piste map and the resort's openings feed: OpenStreetMap's 'Rossa Bas' from the Champagny gondola top west to the Borseliers chair is the resort's red Tetras (456 m listed, 458 m drawn); 'Rossa Haut' and 'Rossa bas' together are the blue Rossa (2322 m listed); 'La Jaccotaz' (two side-by-side ways) below Stade de la Buffette down to Les Coches is the resort's Mouflon (1510 to 1440 m listed, 1501 to 1438 m drawn)"
 }

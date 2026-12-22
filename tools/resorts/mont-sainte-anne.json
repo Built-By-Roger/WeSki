@@ -40,5 +40,14 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
+ },
+ "rename": {
+  "Domino": "La Domino",
+  "La Buissonnière": "La Buissonière",
+  "La Familliale": "La Familiale",
+  "La Gondoleuse": "La Gondoleuse-Bas",
+  "Espresso": "L'Espresso",
+  "Sentier des Bouleaux": "Le Sentier des Bouleaux",
+  "La Férréolaise": "La Ferréolaise"
  }
 }

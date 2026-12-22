@@ -51,5 +51,81 @@
  ],
  "isolated_notes": {
   "Elk Highlands Chair (Private Homeowner Lift)": "2026-11-23: a private homeowners lift (its OpenStreetMap name says so); no public run comes down to its base"
- }
+ },
+ "extra_trails": [
+  {
+   "name": "Bad Medicine",
+   "pts": [
+    [-114.3519, 48.4931],
+    [-114.3517, 48.4921],
+    [-114.3514, 48.4911],
+    [-114.3511, 48.4901],
+    [-114.3507, 48.4893],
+    [-114.35, 48.4886]
+   ],
+   "why": "approximate (2026-12-20, traced from the 2026-27 trail maps, NAIP aerial photos and the terrain): trees below Good Medicine between Big Ravine and Toni Matt (Frontside map label and diamond), down to the top of Head Wall"
+  },
+  {
+   "name": "Powder Bowl",
+   "pts": [
+    [-114.3469, 48.4934],
+    [-114.3467, 48.4928],
+    [-114.3466, 48.4922],
+    [-114.3465, 48.4916]
+   ],
+   "why": "approximate (2026-12-20, traced from the 2026-27 trail maps, NAIP aerial photos and the terrain): between Larch and Heep Steep below Bench Run (Frontside map label and diamond)"
+  },
+  {
+   "name": "Little Bavaria",
+   "pts": [
+    [-114.3462, 48.4959],
+    [-114.346, 48.4958],
+    [-114.3458, 48.4951],
+    [-114.3457, 48.4944],
+    [-114.3456, 48.4938]
+   ],
+   "why": "approximate (2026-12-20, traced from the 2026-27 trail maps, NAIP aerial photos and the terrain): east of the upper Bench Run, west of the Snow Ghost Express, down to the top of Heep Steep (Frontside map label and diamond)"
+  },
+  {
+   "name": "Chappy Hour",
+   "pts": [
+    [-114.3389, 48.4899],
+    [-114.3388, 48.4892],
+    [-114.3388, 48.4886],
+    [-114.339, 48.4878],
+    [-114.3392, 48.4871],
+    [-114.3395, 48.4862]
+   ],
+   "why": "approximate (2026-12-20, traced from the 2026-27 trail maps, NAIP aerial photos and the terrain): between the lower Inspiration and Hogan's, down to Russ's Street (Frontside map label and diamond)"
+  },
+  {
+   "name": "Teepee",
+   "pts": [
+    [-114.348, 48.4988],
+    [-114.3493, 48.4993],
+    [-114.3506, 48.4996],
+    [-114.352, 48.4999],
+    [-114.3535, 48.5003],
+    [-114.355, 48.5007],
+    [-114.3562, 48.5007]
+   ],
+   "why": "approximate (2026-12-20, traced from the 2026-27 trail maps, NAIP aerial photos and the terrain): between Chet's Stache and Wing and a Prayer, from the top of the Hellroaring chair down to Glory Hole (Hellroaring map label and diamond)"
+  },
+  {
+   "name": "The Back 9",
+   "pts": [
+    [-114.3531, 48.5062],
+    [-114.3545, 48.506],
+    [-114.3558, 48.5058],
+    [-114.357, 48.5057],
+    [-114.3582, 48.5056],
+    [-114.3599, 48.5055]
+   ],
+   "why": "approximate (2026-12-20, traced from the 2026-27 trail maps, NAIP aerial photos and the terrain): trees inside the Hell Fire loop west of Rad Jack, from Hell Fire's east side down to its west side (Hellroaring map label and diamond)"
+  }
+ ],
+ "way_names": {
+  "460628557": "Big Twig"
+ },
+ "way_names_note": "2026-12-20: 460628557, an unnamed advanced piece below Heep Steep, lies where the 2026-27 Frontside map labels Big Twig (black, between the Easiest Route and Corkscrew)."
 }

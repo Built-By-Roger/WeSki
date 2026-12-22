@@ -1,0 +1,34 @@
+{
+ "id": "brevent-flegere-chamonix",
+ "name": "Chamonix: Brévent-Flégère",
+ "trail_map": {
+  "season": "2026-27",
+  "year": null,
+  "source": "Chamonix Brévent-Flégère piste map 2026-27 (skimap.org map 46151, the resort's PDF): run labels are real text printed in the run's colour (green, blue, red, black); each map run name was matched to its label's colour by script, and the labels that script could not place were read by eye from enlarge",
+  "url": null,
+  "skimap_area": "799",
+  "skimap_map": "46151",
+  "read_on": "2026-11-24"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Chamonix Brévent-Flégère piste map 2026-27 (skimap.org map 46151, the resort's PDF): run labels are real text printed in the run's colour (green, blue, red, black); each map run name was matched to its label's colour by script, and the labels that script could not place were read by eye from enlarge",
+  "fetched": "2026-11-24"
+ },
+ "osm": {
+  "built": "2026-12-15"
+ },
+ "terrain": {
+  "source": "IGN RGE ALTI 1 m (other 100%)"
+ },
+ "aerial": {
+  "date": "2026-12-15",
+  "source": "ign"
+ },
+ "hand_check": {
+  "date": "2026-12-15",
+  "note": "docs/MOUNTAIN_CHECKLIST.md row"
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

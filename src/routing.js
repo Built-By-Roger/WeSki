@@ -243,7 +243,8 @@ export class Router {
     const T = TOLERANCE[opts.tol] || TOLERANCE.normal;
     if (e.k === 'l') {
       if (rev && !e.bi) return null;
-      const L = this.resort.lifts[e.r], t = this.waitOf(e.r, opts) + L.dur * (len / e.len);
+      // e.f: a boarding edge partway up a lift (config lift_boarding) rides only that share of the lift
+      const L = this.resort.lifts[e.r], t = this.waitOf(e.r, opts) + L.dur * (e.f ?? 1) * (len / e.len);
       // a group asked to ride together: a lift that cannot seat everyone is still allowed, but one that can is preferred
       return { t, c: t + (this.splits(e.r, opts) ? SPLIT_COST : 0), up: 0, band: -1 };
     }

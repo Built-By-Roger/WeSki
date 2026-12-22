@@ -139,12 +139,13 @@ document for that subject, and dated notes in the log. Where a note and the code
 | Config keys, missing or doubled runs, joins, what is hidden | `docs/MAP_CONFIG.md` |
 | A run drawn beside its real line, or climbing | `docs/LINE_ACCURACY.md` |
 | Check a map against the resort's own data, confidence per run | "Checking a map against the resort's own data" in `docs/LINE_ACCURACY.md` |
+| Keeping maps current: freshness records, the re-check queue, change detectors, the check runner | `docs/MAP_FRESHNESS.md` |
 | Zones, uphill rules, code layout | `docs/MAPS.md` |
 | The owners' map editor | `docs/MAP_STUDIO.md` |
 | Skiers' map reports and the daily email | `docs/MAP_REPORTS.md` |
 | Start screen, globe, languages, SOS button, lift waits, ski pass filter, motion lock | `docs/APP_SCREENS.md` |
 | How the 3D map looks (trees, buildings, lifts), and its speed | `docs/VISUALS_PLAN.md`, `docs/PERFORMANCE_PLAN.md` |
-| The pass, sign-in, accounts, checkout, terms screen | `docs/PAID_TIER.md`, `docs/PAYMENTS_SETUP.md` |
+| The pass, sign-in, accounts, checkout, terms screen | `docs/PAID_TIER.md`, `docs/PAYMENTS_SETUP.md`; Apple, Google and backup email setup: `docs/SIGN_IN_SETUP.md` |
 | What is stored about skiers, privacy labels | `docs/PRIVACY_DATA.md`, `docs/DATA_PROTECTION_ASSESSMENT.md` |
 | A child under 13 in a parent's group (family groups), its store forms | `docs/FAMILY_SHARING_PLAN.md`, `docs/FAMILY_STORE_STEPS.md` |
 | App Store and Google Play | `docs/STORE_RELEASE.md`, `docs/APP_STORE_COMPLIANCE.md`, `docs/APP_STORE_EULA.txt` |

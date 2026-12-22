@@ -1,0 +1,34 @@
+{
+ "id": "st-anton-st-christoph-stuben",
+ "name": "St. Anton am Arlberg",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": "Ski Arlberg interactive piste map data (winter.intermaps.com/skiarlberg/data?lang=de, the map on skiarlberg.at): every slope with number, name and colour (blue, red, black; yellow and orange ski routes stored as ski route)",
+  "url": null,
+  "skimap_area": null,
+  "skimap_map": null,
+  "read_on": "2026-11-24"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Ski Arlberg interactive piste map data (winter.intermaps.com/skiarlberg/data?lang=de, the map on skiarlberg.at): every slope with number, name and colour (blue, red, black; yellow and orange ski routes stored as ski route)",
+  "fetched": "2026-11-24"
+ },
+ "osm": {
+  "built": "2026-12-15"
+ },
+ "terrain": {
+  "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
+ },
+ "aerial": {
+  "date": "2026-12-15",
+  "source": "at"
+ },
+ "hand_check": {
+  "date": "2026-12-15",
+  "note": "docs/MOUNTAIN_CHECKLIST.md row"
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

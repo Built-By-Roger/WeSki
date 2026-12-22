@@ -1,0 +1,34 @@
+{
+ "id": "ishiuchi-maruyama",
+ "name": "Ishiuchi Maruyama",
+ "trail_map": {
+  "season": null,
+  "year": null,
+  "source": "Ishiuchi Maruyama official lift and course table (ishiuchi.or.jp/winter/ski/lift-course/, level colour per course; connecting courses unrated); Japanese scheme: green, red, black",
+  "url": null,
+  "skimap_area": "1485",
+  "skimap_map": null,
+  "read_on": "2026-12-15"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Ishiuchi Maruyama official lift and course table (ishiuchi.or.jp/winter/ski/lift-course/, level colour per course; connecting courses unrated); Japanese scheme: green, red, black",
+  "fetched": "2026-12-15"
+ },
+ "osm": {
+  "built": "2026-12-13"
+ },
+ "terrain": {
+  "source": "GSI Japan 5 m DEM (other 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "gsi"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

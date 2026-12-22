@@ -38,5 +38,98 @@
  ],
  "isolated_notes": {
   "Tube Town Carpet": "rule: tubing or sledding lift"
+ },
+ "rename": {
+  "Blue Chair (Double)": "Blue Chair",
+  "Yellow Chair (Triple)": "Yellow Chair",
+  "Learning Area Carpet": "Beginner Area Carpet"
+ },
+ "way_names": {
+  "643540367": "Easy Rider"
+ },
+ "split_ways": {
+  "643540374": [
+   [-73.27913, 42.41721],
+   "Upper Main Street",
+   "Lower Main Street"
+  ]
+ },
+ "extra_trails": [
+  {
+   "name": "Upper West Grand",
+   "pts": [
+    [-73.28256, 42.41488],
+    [-73.28277, 42.41535],
+    [-73.28272, 42.41543],
+    [-73.28267, 42.41551],
+    [-73.28262, 42.41558],
+    [-73.28257, 42.41566],
+    [-73.28252, 42.41574],
+    [-73.28246, 42.41582],
+    [-73.28242, 42.4159],
+    [-73.28237, 42.41598],
+    [-73.28231, 42.41606],
+    [-73.28226, 42.41614],
+    [-73.28221, 42.41621],
+    [-73.28216, 42.41629],
+    [-73.28211, 42.41637],
+    [-73.28207, 42.41644]
+   ],
+   "note": "Drawn by hand from the Bousquet Mountain trail map (PDF made 2025-10-30): OpenStreetMap does not have this run. Approximate line; the aerial photo (undated NAIP) shows one wide cut holding Grand Slalom and no separate strip, and the photo check's snap lands on Grand Slalom's own line, so it is placed from the trail map instead, about 60 m out from Grand Slalom at the edge of the trees. From the foot of Icicles down the far side of Grand Slalom from the Yellow Chair."
+  },
+  {
+   "name": "Lower West Grand",
+   "pts": [
+    [-73.28207, 42.41644],
+    [-73.28203, 42.4165],
+    [-73.28199, 42.41658],
+    [-73.28195, 42.41666],
+    [-73.2819, 42.41674],
+    [-73.28186, 42.41682],
+    [-73.28182, 42.4169],
+    [-73.28179, 42.41694],
+    [-73.28177, 42.417],
+    [-73.28174, 42.41709],
+    [-73.2817, 42.41717],
+    [-73.28167, 42.41726],
+    [-73.28164, 42.41735],
+    [-73.28161, 42.41743],
+    [-73.28158, 42.41752],
+    [-73.28154, 42.4176],
+    [-73.28149, 42.41775],
+    [-73.28139, 42.41788],
+    [-73.28134, 42.41795],
+    [-73.28129, 42.41802],
+    [-73.28123, 42.4181],
+    [-73.28118, 42.41817],
+    [-73.28113, 42.41824]
+   ],
+   "note": "Drawn by hand from the Bousquet Mountain trail map (PDF made 2025-10-30): OpenStreetMap does not have this run. Approximate line; the aerial photo (undated NAIP) shows one wide cut holding Grand Slalom and no separate strip, and the photo check's snap lands on Grand Slalom's own line, so it is placed from the trail map instead, about 60 m out from Grand Slalom at the edge of the trees. Continues Upper West Grand to the foot of the slope beside the end of Grand Slalom."
+  },
+  {
+   "name": "Cindy's Way",
+   "pts": [
+    [-73.27705, 42.41768],
+    [-73.27692, 42.41797],
+    [-73.2768, 42.41826]
+   ],
+   "note": "Drawn by hand: OpenStreetMap does not have this run. The site's trail list names it \"Cindy's Way - Beginner Area\"; the trail map (PDF made 2025-10-30) shows the beginner area beside the Beginner Area Carpet. Approximate line, about 15 m beside the carpet."
+  }
+ ],
+ "way_pts": {
+  "643540366": {
+   "pts": [
+    [-73.283925, 42.413313],
+    [-73.283951, 42.413557],
+    [-73.283934, 42.413707],
+    [-73.283851, 42.413904],
+    [-73.283722, 42.413997],
+    [-73.28343, 42.414043],
+    [-73.283203, 42.414022],
+    [-73.282851, 42.413979]
+   ],
+   "len": 180,
+   "why": "naip photo: drawn 12.8 m beside the cut run"
+  }
  }
 }

@@ -1,0 +1,34 @@
+{
+ "id": "zermatt",
+ "name": "Zermatt – Cervinia",
+ "trail_map": {
+  "season": "2026-27",
+  "year": null,
+  "source": "Cervino Ski Paradise piste map 2026-27 (cervinia.it): Zermatt, Breuil-Cervinia and Valtournenche, coloured number badges read automatically and checked against the printed piste list",
+  "url": null,
+  "skimap_area": null,
+  "skimap_map": null,
+  "read_on": "2026-11-18"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Cervino Ski Paradise piste map 2026-27 (cervinia.it): Zermatt, Breuil-Cervinia and Valtournenche, coloured number badges read automatically and checked against the printed piste list",
+  "fetched": "2026-11-18"
+ },
+ "osm": {
+  "built": "2026-12-15"
+ },
+ "terrain": {
+  "source": "swisstopo swissALTI3D 2 m (Switzerland); TINITALY 10 m, INGV, CC BY 4.0 (Italy)"
+ },
+ "aerial": {
+  "date": null,
+  "source": null
+ },
+ "hand_check": {
+  "date": "2026-12-15",
+  "note": "docs/MOUNTAIN_CHECKLIST.md row"
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

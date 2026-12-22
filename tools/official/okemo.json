@@ -150,5 +150,39 @@
   "Sunburst Six",
   "Sunshine Quad"
  ],
- "lifts_source": "Okemo 2025-26 trail map (skimap.org map 36372, the resort's PDF): the printed Lift Stats table"
+ "lifts_source": "Okemo 2025-26 trail map (skimap.org map 36372, the resort's PDF): the printed Lift Stats table",
+ "hide": {
+  "Bobcat's Prowl": {
+   "reason": "named in OpenStreetMap on 2026-12-05 on a summer hiking path (Moose Trek Trail), probably a kids' adventure trail; not on Okemo's trail maps or website. No 2026-27 map yet (checked 2026-12-20): look again when it is out",
+   "sources": [
+    "Okemo Winter 2025-26 trail map (skimap.org map 36372, file made 2025-11-03): its Kids Adventure Zones are Fisher Cat's Slide, Red Fox Woods and Black Bear Alley only, checked 2026-12-19",
+    "Okemo 2024-25 trail map (skimap.org map 30593): no such run, checked 2026-12-19",
+    "okemo.com (home, mountain and trail-map pages, read 2026-12-19): no such name; the site offers the trail map only in the Epic app"
+   ],
+   "kind": "not_on_list"
+  },
+  "Marten's Mischief": {
+   "reason": "named in OpenStreetMap on 2026-12-05 on a summer hiking path (Moose Trek Trail), probably a kids' adventure trail; not on Okemo's trail maps or website. No 2026-27 map yet (checked 2026-12-20): look again when it is out",
+   "sources": [
+    "Okemo Winter 2025-26 trail map (skimap.org map 36372, file made 2025-11-03): its Kids Adventure Zones are Fisher Cat's Slide, Red Fox Woods and Black Bear Alley only, checked 2026-12-19",
+    "Okemo 2024-25 trail map (skimap.org map 30593): no such run, checked 2026-12-19",
+    "okemo.com (home, mountain and trail-map pages, read 2026-12-19): no such name; the site offers the trail map only in the Epic app"
+   ],
+   "kind": "not_on_list"
+  },
+  "Wiggling Weasel": {
+   "reason": "named in OpenStreetMap on 2026-12-05 on a summer hiking path (Moose Trek Trail), probably a kids' adventure trail; not on Okemo's trail maps or website. No 2026-27 map yet (checked 2026-12-20): look again when it is out",
+   "sources": [
+    "Okemo Winter 2025-26 trail map (skimap.org map 36372, file made 2025-11-03): its Kids Adventure Zones are Fisher Cat's Slide, Red Fox Woods and Black Bear Alley only, checked 2026-12-19",
+    "Okemo 2024-25 trail map (skimap.org map 30593): no such run, checked 2026-12-19",
+    "okemo.com (home, mountain and trail-map pages, read 2026-12-19): no such name; the site offers the trail map only in the Epic app"
+   ],
+   "kind": "not_on_list"
+  }
+ },
+ "confirm": {
+  "Fisher Cat's Slide": "drawn on the Okemo Winter 2025-26 trail map (skimap.org 36372) as a Kids Adventure Zone (smiley symbol, no level), checked 2026-12-20; the resort gives no level, so OpenStreetMap's rating is kept, or a guess where it has none",
+  "Red Fox Woods": "drawn on the Okemo Winter 2025-26 trail map (skimap.org 36372) as a Kids Adventure Zone (smiley symbol, no level), checked 2026-12-20; the resort gives no level, so OpenStreetMap's rating is kept, or a guess where it has none",
+  "Black Bear Alley": "drawn on the Okemo Winter 2025-26 trail map (skimap.org 36372) as a Kids Adventure Zone (smiley symbol, no level), checked 2026-12-20; the resort gives no level, so OpenStreetMap's rating is kept, or a guess where it has none"
+ }
 }

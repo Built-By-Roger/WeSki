@@ -1,0 +1,34 @@
+{
+ "id": "perfect-north-slopes",
+ "name": "Perfect North Slopes",
+ "trail_map": {
+  "season": null,
+  "year": 2024,
+  "source": "Perfect North Slopes trail map 2024 (skimap.org map 30452), read by hand with enlarged crops",
+  "url": null,
+  "skimap_area": "470",
+  "skimap_map": "30452",
+  "read_on": "2026-11-24"
+ },
+ "feed": [],
+ "ratings": {
+  "source": "Perfect North Slopes trail map 2024 (skimap.org map 30452), read by hand with enlarged crops",
+  "fetched": "2026-11-24"
+ },
+ "osm": {
+  "built": "2026-11-24"
+ },
+ "terrain": {
+  "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"
+ },
+ "aerial": {
+  "date": null,
+  "source": "naip"
+ },
+ "hand_check": {
+  "date": null,
+  "note": null
+ },
+ "questions": [],
+ "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
+}

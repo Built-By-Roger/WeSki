@@ -52,5 +52,21 @@
  "rename": {
   "Ax Handle": "Axe Handle",
   "Timberline": "Timber Line"
- }
+ },
+ "way_names": {
+  "1350387155": "Bearly",
+  "1593917601": "Why Not"
+ },
+ "way_names_note": "Named by position from the resort's 2025-26 trail map (scene7 20241120_NS_winter-trail_map_001, read 2026-12-20): Bearly is the green from the Vista Express bottom to The Big Easy bottom (Mid-Mountain inset); Why Not is the black from Drifter across the Promised Land chair to the Backside Express bottom (OSM had it unnamed and blue; the resort's black is kept).",
+ "extra_trails": [
+  {
+   "name": "Woodcutter",
+   "pts": [
+    [-120.1267, 39.26421],
+    [-120.12676, 39.26445],
+    [-120.12683, 39.26474]
+   ],
+   "why": "Listed green on the resort's 2025-26 map (Mid-Mountain inset: Wood Cutter from The Gulch foot to The Big Easy bottom); OSM's old Woodcutter way 216078143 is now Easy Street, which the map also shows. Drawn approximately, 2026-12-20."
+  }
+ ]
 }

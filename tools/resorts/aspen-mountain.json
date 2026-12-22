@@ -51,5 +51,84 @@
   "West 5th Ave": "W 5th Ave",
   "Cutoff": "Buckhorn Cutoff",
   "Powerline II": "Powerline"
+ },
+ "way_names": {
+  "423526666": "Gentlemen's Ridge",
+  "1049271292": "Sunrise/Sunset"
+ },
+ "way_names_note": "2026-12-20: OpenStreetMap names the long ridge line from the North Star bottom past the tops of Glades #1 to #3 \"Gent's Ridge\" (way 423526666); the resort's 2026-27 map draws that ridge as Gentlemen's Ridge and Gent's Ridge as the short run below Glade #3 (way 423966025, kept). OpenStreetMap's \"Sunrise\" (way 1049271292) is the run the map and the resort's grooming list call Sunrise/Sunset.",
+ "extra_trails": [
+  {
+   "name": "Tower 7 Road",
+   "pts": [
+    [-106.82473, 39.18312],
+    [-106.8246, 39.18293],
+    [-106.8244, 39.18281],
+    [-106.82414, 39.18276],
+    [-106.82393, 39.18274],
+    [-106.82367, 39.1827],
+    [-106.82336, 39.18267],
+    [-106.82307, 39.18264],
+    [-106.82291, 39.18262],
+    [-106.82257, 39.1826],
+    [-106.82227, 39.1826],
+    [-106.82204, 39.18254],
+    [-106.82183, 39.18241],
+    [-106.82163, 39.18236],
+    [-106.82138, 39.18237],
+    [-106.82111, 39.1824],
+    [-106.82087, 39.18241],
+    [-106.82062, 39.18241],
+    [-106.82044, 39.1825],
+    [-106.82029, 39.18271],
+    [-106.82014, 39.1829],
+    [-106.82, 39.18305],
+    [-106.81981, 39.18321],
+    [-106.81958, 39.18329],
+    [-106.81933, 39.18337],
+    [-106.81912, 39.18341]
+   ],
+   "why": "2026-12-20: on the resort's 2026-27 map and its grooming list (blue); the map draws it along the road from the Corkscrew bottoms east to Little Nell, which OpenStreetMap carries as the lower end of Summer Road, so it is drawn on that line"
+  },
+  {
+   "name": "Beattie Way",
+   "pts": [
+    [-106.82524, 39.18178],
+    [-106.82522, 39.18194],
+    [-106.82521, 39.18211],
+    [-106.82531, 39.18231],
+    [-106.82547, 39.18251],
+    [-106.82563, 39.18269],
+    [-106.82571, 39.1829],
+    [-106.82576, 39.18308],
+    [-106.82587, 39.18322],
+    [-106.82601, 39.18338],
+    [-106.82607, 39.18353],
+    [-106.82587, 39.18368],
+    [-106.82564, 39.18377]
+   ],
+   "why": "2026-12-20: on the resort's 2026-27 map and its grooming list (blue), the short run from the end of Tower Ten Road down to W 5th Ave east of Strawpile; OpenStreetMap carries it as the last stretch of Tower Ten Road, so it is drawn on that line"
+  }
+ ],
+ "separate_runs": [
+  [
+   "Strawpile",
+   "America's Downhill"
+  ]
+ ],
+ "separate_runs_note": "2026-12-20: OpenStreetMap draws Strawpile's lower 200 m on the same line as \"America's Downhill\", a race-course name the resort's map does not show (hidden); the two are kept apart so it is not hidden with it",
+ "links": [
+  [
+   "trail:Silver Queen Ridge",
+   "trail:Bonnie Bell"
+  ],
+  [
+   "trail:W 5th Ave (bottom)",
+   "trail:Summer Road"
+  ]
+ ],
+ "links_notes": {
+  "trail:Silver Queen Ridge -> trail:Bonnie Bell": "2026-12-20: the resort's 2026-27 map draws Bonnie Bell (gated, expert) from Silver Queen Ridge down to Spar Gulch; OpenStreetMap has only its lower 126 m, whose top stops about 140 m short of the ridge",
+  "trail:W 5th Ave (bottom) -> trail:Summer Road": "2026-12-20: OpenStreetMap's W 5th Ave stops 39 m short of the road it meets on the resort's 2026-27 map (the line on to Tower 7 Road and Little Nell)"
  }
 }
