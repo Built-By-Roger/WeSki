@@ -2,11 +2,11 @@
 
 Built 2026-12-22 by tools/pipeline.py. Terrain: reused from the work folder.
 
-**87 runs (8 named, 49.9 km), 12 lifts. 3 things to look at.**
+**88 runs (8 named, 49.9 km), 12 lifts. 3 things to look at.**
 
 - **LOOK**: no lift list from the resort: put the trail map's lift names in the official json as "lifts"  
   without it a missing chair or area cannot be noticed (map_read.py notes: lines "Lift: <name>")
-- **LOOK**: reachable from the base: 86 of 87 run pieces  
+- **LOOK**: reachable from the base: 87 of 88 run pieces  
   not reachable: ['Schedlerhoflift Berg - Schedlerhoflift Tal']
 - **LOOK**: 1 runs climb more than 12 m  
   Loischbahn Berg - Tal 15 m

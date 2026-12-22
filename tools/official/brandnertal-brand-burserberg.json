@@ -68,6 +68,7 @@
   "49926656": 1,
   "96586076": 1,
   "122579309": 1,
+  "20122579309": 2,
   "122579311": 1,
   "1446368980": 2,
   "1584204146": 2,
@@ -80,7 +81,7 @@
   "1446368976": 1,
   "1584204149": 1
  },
- "way_ratings_note": "Ski routes: 9 Lorenzital (31693513), 11a (93026281), 15a (1128075580), 15b (1128075581), 17 (1584204152), lower 18 (48868129), 27 (1584204150). Red: 6a (1038054342, 47628053), 6b (30584477), their common end (1584204156, 47628017) and the short pieces beside it (47628056, 47628066, 1584204154), which the map does not draw apart and which take the harder colour; 5 (1170506106, 1170506107, 31693102) and the link to 11 (30584893); 11, 19 in two pieces, 21, 20, 4. Blue: 7 (31693829, 142190194), the common top of 7 and 8 (1584204155), 8 (47460764), 26 (47460762, 49942240). Upper 18 (96586450) is a black piste on the map; it stays a ski route, as on the live map, the harder reading. 31693513 is split where route 9 meets blue 25 (its join with 1301834485); the rest down to Parpfienz (20031693513) is blue 25 on both seasons' maps. Both sources are the resort's own maps of two seasons, 2025-26 (skimap.org 36856) and 2026-27 (49771), compared side by side on 2026-12-22: on each, dashed route 9 ends where it meets blue 25. 1584204152 is route 17 in OpenStreetMap along its whole length; the resort's map draws route 17 only as far as car park P3 and no ski run after it, so the whole line stays a ski route. Route 16 (black dashed, from 8 into the Lorenzital) is not on our map. On 2026-12-22 the rest of the map was read as well, by lifts, joins and heights; every run already had the map's colour. Blue: 10 at the Melkbodenlift (30584615, 30584693, 31693058), 1 (1446368989 from the Niggenkopf, 47460766 below Parpfienz), 3 and the slopes at the Tannlegerlift (47627997, 47628008, 47628039, 1446368985, 1446368986), 13 Schedlerhof (155436936), 28 at the Faregglift (1038054340, 1301834486, 1301834487), 23, 23a and 23b from the Loischkopf (the pieces called Loischbahn Berg - Tal, 47460751, 96586076) and 23 and 24 round the Rufana Alp (1128075576, 1446368976, 1584204149). Red: 2 from the Gulma (31693250, 1128075579, 1446368982, 1446368983) and down to the Niggenkopfbahn II (1128075578), the end of 19 at the Faregglift (123383299), 22 (48868125, 1584204146, 1446368980, 47460752, 48868624). Short joins that the map does not draw apart are not listed.",
+ "way_ratings_note": "Ski routes: 9 Lorenzital (31693513), 11a (93026281), 15a (1128075580), 15b (1128075581), 17 (1584204152), lower 18 (48868129), 27 (1584204150). Red: 6a (1038054342, 47628053), 6b (30584477), their common end (1584204156, 47628017) and the short pieces beside it (47628056, 47628066, 1584204154), which the map does not draw apart and which take the harder colour; 5 (1170506106, 1170506107, 31693102) and the link to 11 (30584893); 11, 19 in two pieces, 21, 20, 4. Blue: 7 (31693829, 142190194), the common top of 7 and 8 (1584204155), 8 (47460764), 26 (47460762, 49942240). Upper 18 (96586450) is a black piste on the map; it stays a ski route, as on the live map, the harder reading. 31693513 is split where route 9 meets blue 25 (its join with 1301834485); the rest down to Parpfienz (20031693513) is blue 25 on both seasons' maps. Both sources are the resort's own maps of two seasons, 2025-26 (skimap.org 36856) and 2026-27 (49771), compared side by side on 2026-12-22: on each, dashed route 9 ends where it meets blue 25. 1584204152 is route 17 in OpenStreetMap along its whole length; the resort's map draws route 17 only as far as car park P3 and no ski run after it, so the whole line stays a ski route. Route 16 (black dashed, from 8 into the Lorenzital) is not on our map. On 2026-12-22 the rest of the map was read as well, by lifts, joins and heights; every run already had the map's colour. Blue: 10 at the Melkbodenlift (30584615, 30584693, 31693058), 1 (1446368989 from the Niggenkopf, 47460766 below Parpfienz), 3 and the slopes at the Tannlegerlift (47627997, 47628008, 47628039, 1446368985, 1446368986), 13 Schedlerhof (155436936), 28 at the Faregglift (1038054340, 1301834486, 1301834487), 23, 23a and 23b from the Loischkopf (the pieces called Loischbahn Berg - Tal, 47460751, 96586076) and 23 and 24 round the Rufana Alp (1128075576, 1446368976, 1584204149). Red: 2 from the Gulma (31693250, 1128075579, 1446368982, 1446368983) and down to the Niggenkopfbahn II (1128075578), the end of 19 at the Faregglift (123383299), 22 (48868125, 1584204146, 1446368980, 47460752, 48868624). Short joins that the map does not draw apart are not listed. 122579309 is split just below the Loischkopfbahn's mid station: above is blue 23, the rest (20122579309) is the start of red 22, as a third reading found on 2026-12-22, made without knowing the first two and on a plan checked against true north and east.",
  "changes": [
   {
    "run": "Lorenzital",
@@ -113,6 +114,15 @@
    "source": "Two of the resort's own maps, of two seasons: 2025-26 (skimap.org map 36856) and 2026-27 (map 49771, read twice, the second time blind), compared side by side",
    "date": "2026-12-22",
    "method": "the lower end of the old Lorenzital line is blue 25"
+  },
+  {
+   "run": "Loischbahn Berg - Tal",
+   "from": 1,
+   "to": 2,
+   "source": "Brandnertal winter panorama map 2026-27 (skimap.org map 49771), read blind a third time on a plan checked against true north and east",
+   "date": "2026-12-22",
+   "method": "start of red 22 at the Loischkopfbahn's mid station (the lower end of 122579309); blue 23 leaves to the left there",
+   "way": "20122579309"
   }
  ],
  "second_source": "Brandnertal winter panorama map 2025-26 (skimap.org map 36856): the same numbers and colours round Glattjoch, Lorenzital and Parpfienz"
