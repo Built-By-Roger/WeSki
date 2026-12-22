@@ -1,0 +1,40 @@
+{
+ "source": "Aillons-Margériaz's own opening list (reservation.chamberymontagnes.com/pistes-iframe.html, state of 22 Dec 2026): every piste with its name and colour",
+ "second_source": "The piste plan on the same page (plan_HD_nov_2022.png): the same colours",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "runs": {
+  "Karst": 0,
+  "L'Aigle": 2,
+  "L'Ourson": 1,
+  "La Forêt": 1,
+  "La Martre": 0,
+  "La Musaraigne": 1,
+  "La Paco Rassat": 3,
+  "Le Chamois": 1,
+  "Le Chemin du Berger": 1,
+  "Le Grand Glacier": 1,
+  "Le Grand Tétras": 2,
+  "Le Lapiaz": 1,
+  "Le Mur des Biolles": 3,
+  "Le Mur du Golet": 2,
+  "Le Mur du Goupil": 1,
+  "Le P'tiou": 0,
+  "Le P'tit Lynx": 1,
+  "Le Tasson": 1,
+  "Les Choucas": 1,
+  "Les Coqs": 1,
+  "Les Gentianes": 1,
+  "Les Gélinottes": 1,
+  "Les Marmottes": 0
+ },
+ "runs_note": "The list has some runs in parts (haut, milieu, bas) with one colour each. Karst is the green play piste 'Karst et le monde souterrain'. Le Blanchot is a play piste (Piste ludique de Blanchot) without a colour in the list, so it stays unlisted at its present blue. On the list but not named on our map: Le P'tiou (green, beside its covered carpet) and Le Chemin du Berger (blue).",
+ "map_names": {
+  "La Pacot Rassat": "La Paco Rassat",
+  "Les Gelinottes": "Les Gélinottes"
+ },
+ "map_names_note": "OpenStreetMap spells these differently (map name: the resort's name)",
+ "open": [
+  "L'Échappade (two pieces along the ridge between Le Golet and Le Roc de Balme, blue on our map) is not in the resort's list, and its plan shows only a walking path there (Sentier panoramique). To decide with the next rebuild: hide it, or keep it as the way along the ridge."
+ ]
+}
