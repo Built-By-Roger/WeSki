@@ -71,7 +71,6 @@
   "1578282560": 2,
   "1583685951": 2,
   "30752561": 2,
-  "508236926": 1,
   "95137649": 3
  },
  "changes": [
@@ -164,23 +163,8 @@
     "by": "independent general-purpose agent given only the map and an unlabelled plan of the lines",
     "date": "2026-12-22"
    }
-  },
-  {
-   "run": "35",
-   "way": "508236926",
-   "from": 3,
-   "to": 1,
-   "source": "resort's winter 2026/27 piste map (Pisteninfo Gurgl, www.gurgl.com, PDF made 2026-09-07): 35 above Kirchenkarhütte is drawn blue; resort's typed piste list (https://www.gurgl.com/de/live-infos/status, read 2026-12-22): a separate entry 'Piste 35' blue, 0.7 km, beside the black 35",
-   "date": "2026-12-22",
-   "method": "eye",
-   "first_read_by": "hand-check session (PR #642)",
-   "second_read": {
-    "to": 1,
-    "by": "independent general-purpose agent given only the map and an unlabelled plan of the lines",
-    "date": "2026-12-22"
-   }
   }
  ],
- "runs_note": "Checked 2026-12-22 against the resort's winter 2026/27 map and its typed piste list, with a blind second reading of every line. 35 is blue above Kirchenkarhütte and black below: the number keeps black, the upper line has its own rating. Weltcuphang is a magenta race slope beside red 42 on the map; OpenStreetMap's black is kept. The name Plattach is also on black 8 (way 95137649), which keeps black.",
+ "runs_note": "Checked 2026-12-22 against the resort's winter 2026/27 map and its typed piste list, with a blind second reading of every line. The map draws 35 blue above Kirchenkarhütte and black below; the upper line (way 508236926) keeps black, because two levels easier needs two independent resort sources and the entries of the typed list link to an outside map service, so it may not be independent. Weltcuphang is a magenta race slope beside red 42 on the map; OpenStreetMap's black is kept. The name Plattach is also on black 8 (way 95137649), which keeps black.",
  "second_source": "https://www.gurgl.com/de/live-infos/status (the resort's own piste list with number, colour and length, read 2026-12-22)"
 }
