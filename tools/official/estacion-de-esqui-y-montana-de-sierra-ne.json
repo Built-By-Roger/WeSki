@@ -238,5 +238,6 @@
    ],
    "kind": "not_on_map"
   }
- }
+ },
+ "not_on_list_note": "Gone from the map since OpenStreetMap was redrawn from the resort's 2026-27 plan (changesets 193278101 and 193320456, 2026-12-14 and 12-15): El Bosque (660217613), Slalom (660217604), Enlace (1122956099, still drawn without a name), Principiantes 8, the old line of Principiantes 6 (379990730) and a doubled 50 m piece of Paralelo (665368656). Two resort sources leave out El Bosque, Slalom, Enlace and Principiantes 8: the interactive map and the typed run table of the 2026-27 plan (both read 2026-12-22; El Bosque is only a conveyor there). Principiantes 6 and 7 and Paralelo (B-34, B-35, B-28) are on the map: 660217616, 660217618, and 660217608, which covers Paralelo from top to bottom."
 }

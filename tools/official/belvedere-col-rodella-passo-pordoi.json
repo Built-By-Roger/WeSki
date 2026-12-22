@@ -88,19 +88,21 @@
  "changes": [
   {
    "run": "3-Tre",
-   "from": 2,
-   "to": 1,
+   "from": 3,
+   "to": 2,
    "source": "11 3-Tre red on the Val di Fassa Lift piste list (read 2026-12-22), red in the piste table of the Val di Fassa Lift 2026-27 piste map (badge colour classified by script) and drawn red over its whole line on that map, red on the fassa.com lift and piste list (read 2026-12-22). Our map had one 504 m piece (OpenStreetMap way 1337140555, tagged advanced since 2026-07-30) black; every other 3-Tre piece is red",
    "date": "2026-12-22",
-   "method": "list; made easier on three agreeing resort sources (two typed lists and the printed map)"
+   "method": "list; made easier on three agreeing resort sources (two typed lists and the printed map)",
+   "way": "1337140555"
   },
   {
    "run": "Raccordo 1",
-   "from": 1,
-   "to": 0,
+   "from": 2,
+   "to": 1,
    "source": "43 Raccordo 1 blue on the Val di Fassa Lift piste list (read 2026-12-22) and blue in the piste table of the Val di Fassa Lift 2026-27 piste map (badge colour classified by script); OpenStreetMap way 1014605484 carries name Raccordo 1 and ref 43, tagged intermediate (red). fassa.com does not list it",
    "date": "2026-12-22",
-   "method": "list; made easier on two agreeing resort sources, matched by name and number"
+   "method": "list; made easier on two agreeing resort sources, matched by name and number",
+   "way": "1014605484"
   }
  ],
  "lifts": [
@@ -135,5 +137,6 @@
  },
  "not_runs": {
   "Campo scuola Col da Faè": "Campitello village school area (blue, 130 m on the resort's list) at a carpet beside the Col de Lin drag; a learning area with no piste line"
- }
+ },
+ "changes_note": "from and to are colour classes: 1 blue, 2 red, 3 black, 4 ski route"
 }

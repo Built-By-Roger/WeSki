@@ -239,64 +239,64 @@
  "changes": [
   {
    "run": "Альпика",
-   "from": 0,
-   "to": 1,
+   "from": 1,
+   "to": 2,
    "source": "the live piste list rosaski.com/skiing/trails/ and the interactive map map.rosakhutor.ru, both 2026-12-22: Альпика выше 2224 м and ниже 2224 м both red (also red on the 2024-25 trail map)",
    "date": "2026-12-22",
    "method": "both ways (329622187, 916372669) blue in OpenStreetMap; made harder, red"
   },
   {
    "run": "Men's olympic downhill",
-   "from": 0,
-   "to": 2,
+   "from": 1,
+   "to": 3,
    "source": "the live piste list rosaski.com/skiing/trails/ and the interactive map map.rosakhutor.ru, both 2026-12-22: Мужской Олимпийский Спуск both sections black",
    "date": "2026-12-22",
    "method": "way 405067650 (200 m, easy in OpenStreetMap) made harder, black"
   },
   {
    "run": "Men's olympic downhill",
-   "from": 3,
-   "to": 2,
+   "from": 4,
+   "to": 3,
    "source": "the live piste list rosaski.com/skiing/trails/ and the interactive map map.rosakhutor.ru, both 2026-12-22: Мужской Олимпийский Спуск both sections black (очень сложная, the resort's hardest class)",
    "date": "2026-12-22",
    "method": "way 394907665 (369 m, expert in OpenStreetMap) shown black; same name, both sources agree"
   },
   {
    "run": "Muzhskoy Olimpiyskiy Spusk",
-   "from": 3,
-   "to": 2,
+   "from": 4,
+   "to": 3,
    "source": "the live piste list rosaski.com/skiing/trails/ and the interactive map map.rosakhutor.ru, both 2026-12-22: Мужской Олимпийский Спуск both sections black",
    "date": "2026-12-22",
    "method": "ways 145079397, 401450737, 468282232, 542664648 (expert in OpenStreetMap) shown black; same run, both sources agree"
   },
   {
    "run": "Women's olympic downhill",
-   "from": 0,
-   "to": 2,
+   "from": 1,
+   "to": 3,
    "source": "the live piste list rosaski.com/skiing/trails/ and the interactive map map.rosakhutor.ru, both 2026-12-22: Женский Олимпийский спуск both sections black",
    "date": "2026-12-22",
    "method": "way 404919897 (308 m, easy in OpenStreetMap) made harder, black"
   },
   {
    "run": "Women's olympic downhill",
-   "from": 3,
-   "to": 2,
+   "from": 4,
+   "to": 3,
    "source": "the live piste list rosaski.com/skiing/trails/ and the interactive map map.rosakhutor.ru, both 2026-12-22: Женский Олимпийский спуск both sections black",
    "date": "2026-12-22",
    "method": "way 467819347 (331 m, freeride in OpenStreetMap) shown black; both sources agree"
   },
   {
    "run": "Aibga",
-   "from": 3,
-   "to": 2,
+   "from": 4,
+   "to": 3,
    "source": "the live piste list rosaski.com/skiing/trails/ and the interactive map map.rosakhutor.ru, both 2026-12-22: Аибга black",
    "date": "2026-12-22",
    "method": "way 1263654454 (72 m, expert in OpenStreetMap) shown black like the rest of Аибга"
   },
   {
    "run": "Virazh",
-   "from": 2,
-   "to": 1,
+   "from": 3,
+   "to": 2,
    "source": "the live piste list rosaski.com/skiing/trails/ and the interactive map map.rosakhutor.ru, both 2026-12-22: Вираж выше 1800 (1260 m, 240 m drop) and ниже 1800 both red; red along the Кабан chair on the 2024-25 map too",
    "date": "2026-12-22",
    "method": "way 145079399 (984 m, 233 m drop, advanced in OpenStreetMap) is the wiggly line beside Кабан that all three resort sources draw red; made red. Same name, unique, two current sources agree"
@@ -324,5 +324,6 @@
   "Соло": "Solo on our map (OpenStreetMap way 329346916; the map shows OpenStreetMap's English name); drawn from 2026-12-22",
   "Тироль": "Tirol on our map (OpenStreetMap way 451858277; the map shows OpenStreetMap's English name); drawn from 2026-12-22",
   "Дафна": "Dafna on our map (OpenStreetMap way 549162052; the map shows OpenStreetMap's English name); drawn from 2026-12-22"
- }
+ },
+ "changes_note": "from and to are colour classes: 1 blue, 2 red, 3 black, 4 ski route"
 }
