@@ -1,17 +1,20 @@
 # Holimont (holimont)
 
-Built 2026-12-13 by tools/pipeline.py. Terrain: USGS NY Southwest B2 2017 (gaps filled from NY Southwest B2 TL 2017, NY Southwest East 2017, 10 m national elevation model (1/3 arc-second)).
+Built 2026-12-22 by tools/pipeline.py. Terrain: reused from the work folder.
 
-**42 runs (41 named, 16.3 km), 6 lifts. 2 things to look at.**
+**55 runs (54 named, 19.4 km), 6 lifts. Ready.**
 
-- **LOOK**: ratings NOT checked: not ready to go live  
-  make tools/official/<id>.json (a feed if there is one, else the trail map: see docs/ADDING_MOUNTAINS.md)
-- **LOOK**: 1 shown runs rated by guess  
-  Grasshopper
-- info: 8 joins made automatically (look at the longest ones on the map)  
-  Half Moon bottom ski 48 m; West Connection bottom ski 48 m; Slow Poke Extension bottom ski 49 m; Last Chance ski 90 m; Meadow ski 81 m; Snow Bird ski 43 m; Slow Poke Extension ski 92 m; Chipmunk Triple (bottom) ski 114 m
+- info: 5 joins made automatically (look at the longest ones on the map)  
+  West Connection bottom ski 47 m; Slow Poke Extension bottom ski 49 m; Last Chance ski 118 m; Meadow ski 81 m; Snow Bird ski 43 m
 - info: audit: no rating: 1
-- pass: reachable from the base: 42 of 42 run pieces
+- info: change from the previous build: runs 42 -> 55, named 41 -> 54, km 16.3 -> 19.4
+- pass: ratings checked against the resort's own list  
+  54 on the list, 89 matched, 0 corrected from OpenStreetMap
+- pass: lifts on the resort's list: 8 of 8 on the map
+- pass: height gate: summit and base against the live map (limit 25 m)
+- pass: 3 runs have a moved line against the live map; 0 must go back
+- pass: 2 ratings changed against the live map
+- pass: 0 shown runs rated by guess
+- pass: reachable from the base: 55 of 55 run pieces
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)
 - pass: 0 runs climb more than 12 m
-- **LOOK**: no mountain card made (Node.js v22.23.5): run node tools/mountain_cards.mjs holimont
