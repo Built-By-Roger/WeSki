@@ -1,6 +1,7 @@
 {
- "source": "https://winter.intermaps.com/zugspitz_arena/data (fetched 2026-12-15) interactive map data: piste number, name and difficulty (easy blue, medium red, difficult black, ski routes); one name over runs of two colours takes the harder",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste list (bergbahnen-langes.at, winter, lifts and pistes: number, name, level) and its own map",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
  "runs": {
   "Almabfahrt": 2,
   "Familienabfahrt": 1,
@@ -16,8 +17,30 @@
   "Standardtalabfahrt": 2,
   "Waldabfahrt": 1
  },
- "scheme": "colour",
+ "runs_note": "Where the list has one number at two levels the harder counts: the Hochmoostalabfahrt (10) is listed easy and, lower down, medium.",
+ "blue_black": [],
+ "way_ratings": {
+  "33760204": 2,
+  "1235869473": 1,
+  "100652863": 1,
+  "33759668": 1
+ },
+ "way_ratings_note": "Liftle, number 11, runs down both sides of the Family Jet lift. The list says easy; the map draws the east side (33760204) red and the other side blue. The two disagree on the east side, so it is red, the harder. The two unnamed or link pieces are matched by position.",
+ "second_read": "A second reader, given only the resort's map and a plain plan without names or colours, is sure of blue on 33759668 and thinks 100652863 blue. On Liftle the reader is not sure how much of the east side is red (the upper half, probably) and reads the other side as blue without being sure. The reader sees blue 8 in the lower part of our Almabfahrt; the list says medium, so it stays red.",
  "numbers": {
   "11": 1
+ },
+ "unconfirmed": {
+  "151643474": "Untere Sportabfahrt - Buckelpiste: neither on the resort's list nor on its map; kept black",
+  "405875838": "Ausfahrt Kessel Skiroute: the resort's map draws one ski route here, number 12, without this name; kept red",
+  "1235869470": "Ausfahrt Kessel Skiroute: the resort's map draws one ski route here, number 12, without this name; kept red",
+  "1018770523": "21 m at the top of number 2: too short to read on the resort's map; kept black",
+  "100652859": "link: not drawn on the resort's map; kept blue",
+  "204049919": "link: not drawn on the resort's map; kept blue",
+  "204049921": "link: not drawn on the resort's map; kept blue",
+  "204049922": "link: not drawn on the resort's map; kept blue",
+  "204049925": "link: not drawn on the resort's map; kept blue",
+  "204049926": "link: not drawn on the resort's map; kept blue",
+  "204049929": "link: not drawn on the resort's map; kept blue"
  }
 }
