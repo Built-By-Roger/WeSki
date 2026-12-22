@@ -1,6 +1,6 @@
 # Loveland Basin (loveland-basin)
 
-Built 2026-12-14 by tools/pipeline.py. Terrain: reused from the work folder.
+Built 2026-12-22 by tools/pipeline.py. Terrain: rebuilt from the existing map (no download).
 
 **118 runs (86 named, 57.1 km), 7 lifts. 2 things to look at.**
 
@@ -15,6 +15,7 @@ Built 2026-12-14 by tools/pipeline.py. Terrain: reused from the work folder.
 - pass: ratings checked against the resort's own list  
   71 on the list, 116 matched, 0 corrected from OpenStreetMap
 - pass: lifts on the resort's list: 2 of 2 on the map
+- pass: height gate: summit and base against the live map (limit 25 m)
 - pass: 0 shown runs rated by guess
 - pass: reachable from the base: 118 of 118 run pieces
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)

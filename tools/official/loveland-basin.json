@@ -1,6 +1,6 @@
 {
- "source": "Loveland trail maps 2022 and 2025 (skimap.org 22903, 35275)",
- "fetched": "2026-12-14",
+ "source": "Loveland trail maps 2022 and 2025 (skimap.org 22903, 35275; 35275 is still the newest listed), read again in full 2026-12-22",
+ "fetched": "2026-12-22",
  "runs": {
   "Avalanche Bowl": 3,
   "Awesome": 1,
@@ -97,5 +97,6 @@
   "Switchback",
   "Tunnel Face",
   "Twist"
- ]
+ ],
+ "runs_note": "Checked 2026-12-22: 67 of 71 listed ratings agree on both maps; the four Ungroomed names are on neither map (the groomed runs of the same names agree). Extreme Terrain (EX) runs are kept as double black: Wild Child, Super Bowl, Super Nova, Rock Chutes, West Ropes, Tunnel Face, Cat's Nix Trees. Challenger, Jelly Roll, North Star and Velvet Hammer are black lines on the 2025 map and are drawn black or harder."
 }
