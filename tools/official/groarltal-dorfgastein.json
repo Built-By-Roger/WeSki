@@ -40,5 +40,6 @@
  "scheme": "colour",
  "numbers": {
   "11": 2
- }
+ },
+ "runs_note": "Checked 2026-12-22 against the resort's own piste map (grossarltal.info Skipanorama Großarltal-Dorfgastein PDF, made 2023-09), read by a second reader by piste number: every numbered piste on our map has the map's colour (3a is blue on the map; one short OpenStreetMap piece of it is red and stays red). The map draws 12 and D13 dashed as ski routes; D13 (Adrenalin) stays black. The green, purple and yellow dotted lines from Fulseck towards Dorfgastein are not pistes."
 }
