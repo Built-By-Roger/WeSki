@@ -11,8 +11,24 @@
  ],
  "way_ratings": {
   "750029188": 2,
-  "750928518": 2,
-  "753408120": 2
+  "750928518": 1,
+  "753408120": 1
  },
- "way_ratings_note": "The pieces that OpenStreetMap numbers \"1, 2\" are shared by runs 1 (red) and 2, and take the harder of the two."
+ "way_ratings_note": "OpenStreetMap numbers three pieces \"1, 2\". The map draws two of them blue only, as part of Okuke (753408120, 750928518). The topmost (750029188) stays red: the map draws the first metres below the top station black and does not separate them. Read 2026-12-22, twice, once blind.",
+ "changes": [
+  {
+   "run": "1, 2",
+   "way": "753408120",
+   "from": 2,
+   "to": 1,
+   "source": "Ravna Planina piste map 2025 (skimap.org 41397) draws this piece blue, read twice, once blind"
+  },
+  {
+   "run": "1, 2",
+   "way": "750928518",
+   "from": 2,
+   "to": 1,
+   "source": "Ravna Planina piste map 2025 (skimap.org 41397) draws this piece blue, read twice, once blind"
+  }
+ ]
 }
