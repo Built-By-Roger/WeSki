@@ -1,0 +1,58 @@
+{
+ "source": "Portes du Soleil's own piste and lift status page for Roc d'Enfer (https://www.portesdusoleil.com/en-hiver/pistes-et-remontees-mecaniques/saint-jean-daulps/, sectors Saint-Jean-d'Aulps and La Chèvrerie; colour as 'Piste verte/bleue/rouge/noire' text and icon class per piste), season 2026-27; checked against the 2026-27 Roc d'Enfer sector piste map (portesdusoleil.com PDS_PLAN-HIVER-2026-27_ROC-DENFER.pdf, made 2026-10-27), whose numbered key gives the same colours",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "runs": {
+  "La Bray": 0,
+  "Terchette": 0,
+  "Graydon bis": 1,
+  "Chanterelles": 1,
+  "Chargeau": 2,
+  "La Grande Terche": 2,
+  "Le Lac": 2,
+  "Eterlou": 2,
+  "Follys": 2,
+  "L'Aigle": 3,
+  "Les Sapins": 0,
+  "Les Sapins Bis": 1,
+  "Alpages": 1,
+  "École 1": 0,
+  "École 2": 1,
+  "Les Étangs": 0,
+  "Le Chal": 2,
+  "Savine": 2,
+  "Le Mur": 2,
+  "Les Vous": 3
+ },
+ "map_names": {
+  "La Chanterelle": "Chanterelles",
+  "Aigle": "L'Aigle",
+  "Les Alpages": "Alpages",
+  "Étangs": "Les Étangs",
+  "Le Châl": "Le Chal",
+  "La Savine": "Savine"
+ },
+ "lifts": [
+  "Grande Terche",
+  "Graydon",
+  "Têtes",
+  "Chargeau",
+  "Esserailloux",
+  "Bray",
+  "Terchette",
+  "Lac",
+  "Lanches",
+  "Torchon",
+  "Follys 1",
+  "Follys 2",
+  "Cabri",
+  "École 2",
+  "École 1",
+  "Étangs"
+ ],
+ "lifts_source": "the same Portes du Soleil status page (15 lifts; Les Follys is two drag lifts, 'TK Follys I et II' on the resort's own opening-times page rocdenfer.com)",
+ "notes": [
+  "2026-12-22: the resort's own site (rocdenfer.com) lists lifts and opening times but no piste colours; the Portes du Soleil area's status page gives all 32 pistes with colour. Graydon (bleue, rouge, bis), Les Lanches (verte, bleue, rouge), Les Têtes (bleue, rouge) and Les Favières (verte, bleue) are split by colour there, and OSM's pieces of those names carry mixed ratings, so they are left off: matching them by name would give every piece one colour. OSM's Aigle and L'Aigle pieces are both read as the black L'aigle (the harder). Not in OSM by name: La Terche, Esserailloux and Grand-Souvroz (all red). OSM's Chemin de la Chèvrerie à Foron is not on the list.",
+  "At the next rebuild L'Aigle (red in OSM) becomes black and Le Lac (blue in OSM) red, as both resort sources show; Les Sapins (24, blue in OSM) becomes green, also on both sources."
+ ]
+}
