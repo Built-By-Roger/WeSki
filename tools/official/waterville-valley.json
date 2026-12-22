@@ -64,7 +64,8 @@
   "Utter Abandon": 2,
   "Valley Run": 0,
   "Wayne Wong Way": 3,
-  "White Caps": 1
+  "White Caps": 1,
+  "True Grit Trees": 2
  },
  "blue_black": [],
  "note": "The map prints 'Pysched' for the run between Psyched Out and The Chute (OpenStreetMap 'Psycho'); it is stored as Psyched. Unlabelled glades (Psycho Glades, Old T Trees, True Grit Trees, Furgal's Forest) keep their OpenStreetMap rating: the map marks glades only with tree symbols.",
@@ -85,5 +86,6 @@
   "Exhibition T-Bar": "on the map as an unnamed surface lift (Surface lift) beside the Tecumseh Express",
   "Lower Pasture Carpet": "on the map as Pasture J-Bar / Kinder Park Lift (the base-area beginner lifts)",
   "Upper Pasture Carpet": "see Lower Pasture Carpet"
- }
+ },
+ "runs_note": "True Grit Trees has no name on the 2025-26 map (skimap.org 36609): the woods between True Grit's lift and Lower Bobby's Run carry the black tree sign, very difficult tree skiing (read 2026-12-22)"
 }

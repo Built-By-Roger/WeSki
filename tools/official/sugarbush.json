@@ -330,5 +330,8 @@
   "Witch Hazel": "on the resort's trail report (mtnpowder.com feed 70, 'Wooded Areas', read 2026-12-20) and drawn as a glade on the 2025-26 trail map; missing from OpenStreetMap, drawn by hand (extra_trails); the resort gives glades no level ('Glades'), so its level is a guess",
   "Wood Lot": "on the resort's trail report (mtnpowder.com feed 70, 'Wooded Areas', read 2026-12-20) and drawn as a glade on the 2025-26 trail map; missing from OpenStreetMap, drawn by hand (extra_trails); the resort gives glades no level ('Glades'), so its level is a guess",
   "Grand Stand": "on the resort's trail report (mtnpowder.com feed 70, 'Wooded Areas', read 2026-12-20) and drawn as a glade on the 2025-26 trail map; missing from OpenStreetMap, drawn by hand (extra_trails); the resort gives glades no level ('Glades'), so its level is a guess"
+ },
+ "unconfirmed": {
+  "235493842": "Stein's Woods: the resort's 2025-26 map (skimap.org 36317) marks it as woods with a tree sign and no level, and the trail report does not rate it"
  }
 }

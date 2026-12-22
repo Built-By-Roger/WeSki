@@ -4,5 +4,9 @@
  "runs": {
   "Natten": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "103812132": 1
+ },
+ "way_ratings_note": "103812132 (last part of Nattenløypa): the resort's own map (nesfjellet.com, Nesfjellet_1.7.2_pist.jpg, 2022) draws piste 3 Natten red down to the Tusseparken and blue from there to the lifts (read 2026-12-22)"
 }

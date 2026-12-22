@@ -124,5 +124,16 @@
   "475654710": 2,
   "763235981": 2
  },
- "way_ratings_note": "The resort lists Oursière blue and its lower and upper parts red (Oursière inférieure, Oursière supérieure). The map's long piece (559878028) takes the blue; its two shorter pieces stay red as on the live map, since which part is which could not be tied to the names. Never made easier."
+ "way_ratings_note": "The resort lists Oursière blue and its lower and upper parts red (Oursière inférieure, Oursière supérieure). The map's long piece (559878028) takes the blue; its two shorter pieces stay red as on the live map, since which part is which could not be tied to the names. Never made easier.",
+ "changes": [
+  {
+   "run": "Oursière",
+   "way": "559878028",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own piste status page (infomontagne.les7laux.com/infos-pistes.php) and the Lumiplan bulletin its piste-map page embeds, read 2026-12-22: Oursière is blue, only its lower and upper parts (Oursière inférieure, Oursière supérieure) are red",
+   "date": "2026-12-22",
+   "method": "list"
+  }
+ ]
 }
