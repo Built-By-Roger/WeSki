@@ -58,5 +58,50 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "skip_pois": [
+  "3G",
+  "A",
+  "C",
+  "D",
+  "Aiguille Rouge A",
+  "Chalet de La Rosiere A",
+  "Chalet de La Rosiere B",
+  "Edelweiss E",
+  "Flocon F",
+  "Hélianthe H",
+  "La Bouche B",
+  "Montvalezan B",
+  "Roc Noir C",
+  "Les Balcons - Chalet 7",
+  "Les Balcons - Chalet 8",
+  "Les Balcons Chalet 1",
+  "Les Balcons Chalet 2",
+  "Les Balcons Chalet 3",
+  "Les Balcons Chalet 4",
+  "Les Balcons Chalet 6",
+  "Les Balcons Chalet 9",
+  "Les Balcons Chalets 5",
+  "Les Balcons de Tarentaise (A)",
+  "Les Balcons de Tarentaise (B)",
+  "Dameuse",
+  "Services Techniques",
+  "usine a neige",
+  "playboy mansion",
+  "Télésiège des Écudets",
+  "Charlotte Garriga",
+  "M. Halliday",
+  "M. Jousse / L'Éterlou",
+  "EARL Empereur",
+  "Border Italy France"
+ ],
+ "pois_note": "2026-12-22 hand check: dropped lettered and numbered building blocks, technical buildings, a groomer, the snow-making plant, a lift station, the border marker, a farm company, private persons' names and a joke name; the hotels, restaurants, shops and chapels stay",
+ "way_names": {
+  "1223734603": "Marmottes Petit-Bois",
+  "1250920228": "Clarines"
+ },
+ "way_names_notes": {
+  "1223734603": "2026-12-22: the stretch of Marmottes that ends at the Petit Bois chair's bottom station is the openings page's MARMOTTES PETIT-BOIS (red, as Marmottes)",
+  "1250920228": "2026-12-22: the unnamed easy piste beside the Clarines drag lift, on its Lièvre Blanc side, is the green clarines of the 2026-27 trail map and the openings page"
  }
 }

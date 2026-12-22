@@ -12718,10 +12718,10 @@
   "baseLon": 6.82324,
   "top": 2799,
   "base": 1191,
-  "trails": 48,
+  "trails": 50,
   "lifts": 29,
   "zones": true,
-  "bytes": 1988178,
+  "bytes": 1988284,
   "checked": true,
   "ext": [
    8880,
