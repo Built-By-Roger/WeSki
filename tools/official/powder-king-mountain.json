@@ -56,7 +56,14 @@
    "to": 0,
    "source": "the run report of 2026-12-22 (16, green dot) and the key of the trail map (16, green circle)",
    "date": "2026-12-22",
-   "method": "unique name match in both resort sources"
+   "method": "unique name match in both resort sources",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 0,
+    "by": "a helper given only the map image and our lines without names or colours",
+    "date": "2026-12-22",
+    "read": "Roll Over Beethoven, lower (16), green (sure)"
+   }
   }
  ],
  "notes": [
