@@ -1,6 +1,6 @@
 {
- "source": "Red River Ski Area trail maps, front side with map key and backside (skimap.org maps 45701 and 45702, 2025), read by hand from enlarged crops; line colour",
- "fetched": "2026-11-23",
+ "source": "Red River Ski Area's own trail map 2025 (redriverskiarea.com/upload/photos/page_70_rr_winter_2025_trailmap_final_combo.pdf, made 2025-10-21, still the map on the resort's interactive trail map page on 2026-12-22; the same map as skimap.org 45701 and 45702), read by hand from enlarged crops, line colour; checked 2026-12-22 against the resort's snow report (redriverskiarea.com/winter/winter-mountain/snow-report/), which gives every trail's difficulty: all 63 rated trails agree",
+ "fetched": "2026-12-22",
  "runs": {
   "Airplane": 2,
   "Backslider": 1,
@@ -51,11 +51,10 @@
   "Popo": 2,
   "Powder Keg": 2,
   "Prospectors Lane": 0,
-  "Purkapiles": 0,
+  "Purkapiles Secret Trail": 0,
   "Rainbow's End": 2,
   "Re-Run": 0,
   "Ricochet": 1,
-  "Secret Trail": 0,
   "Sidewinder": 1,
   "Silverado": 1,
   "Sluice Box Glades": 2,
@@ -80,10 +79,24 @@
   "Gold Chair",
   "Little Blue",
   "Platinum Chair",
-  "Silver Chair"
+  "Silver Chair",
+  "Rug Rat"
  ],
  "confirm": {
   "Hollywood": "terrain park (orange) on the 2025 trail map; no rating",
   "Pot O' Gold": "terrain park (orange) on the 2025 trail map; no rating"
+ },
+ "map_names": {
+  "Purkapiles": "Purkapiles Secret Trail"
+ },
+ "notes": [
+  "The snow report names one trail Purkapiles Secret Trail (easiest, 1327 ft); OpenStreetMap's Purkapiles (427 m) is that trail, and the map's two labels Purkapiles and Secret Trail are one run.",
+  "Little Blue is the short green run beside the Little Blue carpet at the Youth Center, as the trail map's Base Camp inset draws it; OpenStreetMap has it as an unnamed novice piece (way 331312352), named with way_names. The snow report lists Little Blue only as a lift.",
+  "Sluice Box Glades is 'glades' on the snow report and black on the trail map: kept black.",
+  "Lifts on the snow report: Platinum, Silver, Emerald, Gold, Copper, Little Blue and Rug Rat. Rug Rat is not labelled on the trail map; it is most likely OpenStreetMap's Magic carpet (28 m, beside the Youth Center next to Little Blue), which is kept because the resort's own report lists a second carpet there."
+ ],
+ "lifts_source": "the resort's snow report (lift list, 2026-12-22) and the 2025 trail map",
+ "lifts_explained": {
+  "Rug Rat": "the snow report's Rug Rat lift; on our map as OpenStreetMap's Magic carpet (28 m) beside the Youth Center"
  }
 }
