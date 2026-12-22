@@ -1,6 +1,6 @@
 {
- "source": "the resort's piste status page (palarinsal.com/es/estacion/parte-nieve), 2026-12-17",
- "fetched": "2026-12-17",
+ "source": "the resort's piste status page (palarinsal.com/es/estacion/parte-nieve), read 2026-12-22 (updated 21/12/2026); the resort's interactive piste map data (palarinsal-2dmap.grandvaliraresorts.com, lastUpdate 2025-10-02)",
+ "fetched": "2026-12-22",
  "runs": {
   "Bony": 2,
   "Bony Vaques": 3,
@@ -69,5 +69,119 @@
   "les Fonts": 1,
   "les Marrades": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "same_as": {
+  "Camí del mig": "Cami del Mig",
+  "Camí inferior": "Cami Inferior",
+  "Camí superior": "Cami Superior",
+  "Comellada": "La Comellada",
+  "Cóms": "Coms",
+  "Margarita": "Margarida",
+  "Eslàlom": "Estadi Eslalom",
+  "Fontanals de les roques": "Les Roques",
+  "El Cortal": "el Cortalet",
+  "Escola I": "Beginner Area",
+  "Escola II": "Beginner Area",
+  "La Serra superior": "la Serra",
+  "La Serra inferior": "la Serra"
+ },
+ "way_ratings": {
+  "152826454": 1,
+  "1242377782": 1,
+  "152826456": 1
+ },
+ "way_ratings_note": "la Serra: OpenStreetMap gives one name to two pieces. The upper one (way 152826453, along the 'Serra Superior' ski-touring line) is La Serra superior, red; the lower one (ways 152826454 and 1242377782, down to the Serra I and II chairs) is La Serra inferior, blue on the resort's status page and its interactive map, and easy in OpenStreetMap. Tossa (way 152826456, beside the La Tossa I and II drags in the Pal sector): the status page lists La Tossa blue under Pal and red under Arinsal; the interactive map has a blue La Tossa I; OpenStreetMap has it easy. The Arinsal la Tossa (way 52692962, under the la Tossa chair) stays red.",
+ "changes": [
+  {
+   "run": "la Serra",
+   "from": 2,
+   "to": 1,
+   "source": "https://www.palarinsal.com/es/estacion/parte-nieve (the resort's piste status page, updated 21/12/2026, read 2026-12-22); https://palarinsal-2dmap.grandvaliraresorts.com/assets/maps/pal/json/pal-es.json (data behind the resort's own interactive piste map, linked from palarinsal.com/es/estacion/mapa-estacion, lastUpdate 2025-10-02, read 2026-12-22)",
+   "date": "2026-12-22",
+   "method": "lower piece only (ways 152826454 and 1242377782, La Serra inferior): the resort's two lists name La Serra inferior blue and La Serra superior red; the map had both pieces red under one OpenStreetMap name"
+  },
+  {
+   "run": "Tossa",
+   "from": 2,
+   "to": 1,
+   "source": "https://www.palarinsal.com/es/estacion/parte-nieve (the resort's piste status page, updated 21/12/2026, read 2026-12-22); https://palarinsal-2dmap.grandvaliraresorts.com/assets/maps/pal/json/pal-es.json (data behind the resort's own interactive piste map, linked from palarinsal.com/es/estacion/mapa-estacion, lastUpdate 2025-10-02, read 2026-12-22)",
+   "date": "2026-12-22",
+   "method": "the status page lists La Tossa blue in the Pal sector and red in the Arinsal sector; the map had the Pal one red after the two were matched by name"
+  }
+ ],
+ "hide": {
+  "Snow Park": {
+   "reason": "OpenStreetMap draws a snow park on the Arinsal side; the resort lists no snow park",
+   "sources": [
+    "https://www.palarinsal.com/es/estacion/parte-nieve (the resort's piste status page, updated 21/12/2026, read 2026-12-22): not listed",
+    "https://palarinsal-2dmap.grandvaliraresorts.com/assets/maps/pal/json/pal-es.json (data behind the resort's own interactive piste map, linked from palarinsal.com/es/estacion/mapa-estacion, lastUpdate 2025-10-02, read 2026-12-22): not among its 51 pistes"
+   ],
+   "kind": "not_on_list"
+  },
+  "Route to Snow Park": {
+   "reason": "OpenStreetMap's link to that snow park; the resort lists neither",
+   "sources": [
+    "https://www.palarinsal.com/es/estacion/parte-nieve (the resort's piste status page, updated 21/12/2026, read 2026-12-22): not listed",
+    "https://palarinsal-2dmap.grandvaliraresorts.com/assets/maps/pal/json/pal-es.json (data behind the resort's own interactive piste map, linked from palarinsal.com/es/estacion/mapa-estacion, lastUpdate 2025-10-02, read 2026-12-22): not listed"
+   ],
+   "kind": "not_on_list"
+  },
+  "Magic carpet": {
+   "reason": "an unnamed carpet OpenStreetMap draws in the Pal beginner area; the resort lists six carpets in Pal and all six are drawn under their own names",
+   "sources": [
+    "https://www.palarinsal.com/es/estacion/parte-nieve (the resort's piste status page, updated 21/12/2026, read 2026-12-22): six Pal carpets, not this one",
+    "https://palarinsal-2dmap.grandvaliraresorts.com/assets/maps/pal/json/pal-es.json (data behind the resort's own interactive piste map, linked from palarinsal.com/es/estacion/mapa-estacion, lastUpdate 2025-10-02, read 2026-12-22): the same six"
+   ],
+   "kind": "not_on_list"
+  }
+ },
+ "lifts": [
+  "Teleférico Pal Arinsal",
+  "Cinta El Planell",
+  "Cinta El Planell II",
+  "Cinta Pedres Blanques",
+  "Cinta Pedres Blanques II",
+  "Cinta Pla de la Cot I",
+  "Cinta Pla de la Cot II",
+  "Telesilla El Cubil",
+  "Telesilla La Botella",
+  "Telesilla La Carbonera",
+  "Telesilla La Caubella",
+  "Telecabina de la Massana",
+  "Telesquí La Serra",
+  "Telesilla La Serra II",
+  "Telesquí La Tossa I",
+  "Telesquí La Tossa II",
+  "Telesilla Setúria",
+  "Telecadira Serra I",
+  "Cinta Esquirol I",
+  "Cinta Esquirol II",
+  "Cinta Tapís jardí",
+  "Telesilla El Cortal",
+  "Telesilla Josep Serra",
+  "Telesilla Les Fonts",
+  "Telesilla Port Negre",
+  "Telecabina Els Orriols"
+ ],
+ "notes": [
+  "Runs read from the status page (47 with colour, two sectors) and checked against the resort's interactive map (51 pistes, 32 lifts). Every colour on the two agrees.",
+  "Coll de la Botella appears twice in the Pal sector, blue and red; OpenStreetMap has one line, kept red (the harder).",
+  "Not drawn, because OpenStreetMap has no line and the resort's map gives no position: Cubil (red, Pal; probably the unnamed red piece beside the El Cubil chair, which is already drawn red), Setúria (blue, the far Setúria chair), Jardí de neu (green, Pal beginner area) and Jardí (green, Arinsal beginner area). Els Planells (blue) is on the interactive map only.",
+  "Escola I and II are the Arinsal beginner slopes beside the two carpets OpenStreetMap calls l'Escola I and II (the resort's Cinta Esquirol I and II); OpenStreetMap draws them as one 'Beginner Area'.",
+  "Old School, Web Tube, Maxi Inferior, Commençal inferior and Best World DHI 2019 are winter bike park trails, not ski runs. Pekepark and Pal Pekepark are children's areas.",
+  "Lifts not on the status page but on the resort's interactive map, so kept: the El Cubil, Els Coms, Els Planells and La Capa drags and the Tossa I chair (OpenStreetMap la Tossa, 4 seats, as on the interactive map). OpenStreetMap's 6-seat Arinsal chair is the resort's 6-seat Josep Serra and is named so."
+ ],
+ "lifts_explained": {
+  "Cinta Pedres Blanques": "OpenStreetMap's Pedres Blanques I",
+  "Telesilla La Botella": "OpenStreetMap's Coll de la Botella chair",
+  "Telecadira Serra I": "OpenStreetMap's la Serra I chair",
+  "Cinta Esquirol I": "OpenStreetMap's l'Escola I carpet, at the Escola beginner slopes in Arinsal",
+  "Cinta Esquirol II": "OpenStreetMap's l'Escola II carpet, beside it",
+  "Cinta Tapís jardí": "a small carpet at the Arinsal beginner area that OpenStreetMap does not map; not drawn",
+  "Teleférico Pal Arinsal": "OpenStreetMap's Arinsal-Pal cable car, the link between the two sectors"
+ },
+ "confirm_lifts": {
+  "La Massana gondola": "the resort's Telecabina de la Massana, from La Massana village up to the Pal sector (status page and interactive map)",
+  "els Orriols": "the resort's Telecabina Els Orriols, from Arinsal village up to the Arinsal sector (status page and interactive map)"
+ }
 }
