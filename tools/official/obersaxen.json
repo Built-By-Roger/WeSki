@@ -165,6 +165,14 @@
    "source": "https://www.infosnow.ch/~apgmontagne/?lang=de&id=53&tab=web-wi (the resort's piste report, embedded on its site: number, name, colour icon 13 blue, 14 red, 15 black; 'Letzte Änderung: 22.12.2026 09:20', read 2026-12-22); https://www.obersaxen-mundaun.ch/de/betriebszeiten-berichte/wintersportbericht (the resort's Wintersport- & Anlagenbericht, its own piste and lift list with number, name and difficulty Leicht/Mittel/Schwer; newest entry updated 2026-12-22, read 2026-12-22); Pistenplan Saison 2024/2025 (the resort's printed trail map, Kettler artwork, skimap.org map 32174, file dated 2024-11-21, read 2026-12-22; the newest trail map found: the resort's site has no trail map page or 2025/26 or 2026/27 Pistenplan)",
    "date": "2026-12-22",
    "method": "number 47 (OpenStreetMap ref 47, 'Piz Sezner - Vella' / 'Piz Sezner-Vella', easy there): the resort's site lists 47 'Piz Sezner - Vella' Leicht and the 2024/25 trail map draws 47 blue, but the resort's infosnow report lists 47 'Piz Sezner – Crusch' with the red icon. The resort's own sources disagree, so the harder, red, is taken"
+  },
+  {
+   "run": "Piz Sezner-Vella",
+   "from": 1,
+   "to": 2,
+   "source": "https://www.infosnow.ch/~apgmontagne/?lang=de&id=53&tab=web-wi (the resort's piste report, embedded on its site: number, name, colour icon 13 blue, 14 red, 15 black; 'Letzte Änderung: 22.12.2026 09:20', read 2026-12-22); https://www.obersaxen-mundaun.ch/de/betriebszeiten-berichte/wintersportbericht (the resort's Wintersport- & Anlagenbericht, its own piste and lift list with number, name and difficulty Leicht/Mittel/Schwer; newest entry updated 2026-12-22, read 2026-12-22); Pistenplan Saison 2024/2025 (the resort's printed trail map, Kettler artwork, skimap.org map 32174, file dated 2024-11-21, read 2026-12-22; the newest trail map found: the resort's site has no trail map page or 2025/26 or 2026/27 Pistenplan)",
+   "date": "2026-12-22",
+   "method": "the other OpenStreetMap spelling of run 47 (ways 1036105114 and 1036105122 carry name 'Piz Sezner-Vella'); see 'Piz Sezner - Vella'"
   }
  ],
  "notes": [
