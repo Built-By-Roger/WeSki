@@ -1,13 +1,79 @@
 {
- "source": "https://winter.intermaps.com/galtuer/data (fetched 2026-12-15) interactive map data: piste number, name and difficulty (easy blue, medium red, difficult black, ski routes); one name over runs of two colours takes the harder",
- "fetched": "2026-12-15",
- "runs": {
-  "Ballunspitze": 4,
-  "Variante": 4
- },
+ "source": "Silvapark Galtür's own slope list, galtuer.com/de/winter/skigebiet-silvapark/geoeffnete-anlagen?type=slope (27 entries): number, name and difficulty (leicht blue, mittel red, schwer black, Skiroute)",
+ "fetched": "2026-12-22",
  "scheme": "colour",
+ "runs": {
+  "Ballunspitze": 4
+ },
  "numbers": {
+  "1": 3,
+  "R1": 4,
+  "2": 2,
+  "R2": 4,
+  "3": 1,
+  "3a": 1,
+  "4": 2,
+  "5": 2,
+  "6": 3,
+  "7": 2,
+  "8": 2,
+  "10a": 2,
+  "10": 2,
+  "11": 2,
+  "13": 2,
+  "14": 2,
+  "15": 1,
+  "17": 2,
+  "18": 1,
+  "R3": 4,
+  "R4": 4,
+  "9": 2,
+  "12a": 3,
+  "12": 3,
   "16": 2,
-  "18": 1
- }
+  "19": 3
+ },
+ "numbers_note": "The list numbers its four ski routes 1 to 4 beside pistes 1 to 4; OpenStreetMap writes the routes as R1 to R4, so they stand here as R1 (Ballunspitze), R2 (Zeinisroute), R3 (Kopser Jöchl) and R4 (Sigis Freerideroute).",
+ "way_ratings": {
+  "135325089": 4
+ },
+ "way_ratings_note": "135325089, OpenStreetMap's 'Variante' beside ski route 2: the list has no run of that name; kept as a ski route, the harder reading, as on the live map.",
+ "changes": [
+  {
+   "run": "unnamed (R1)",
+   "way": 1243556472,
+   "from": 3,
+   "to": 4,
+   "source": "Silvapark Galtür's own slope list, galtuer.com/de/winter/skigebiet-silvapark/geoeffnete-anlagen?type=slope (27 entries)",
+   "date": "2026-12-22",
+   "method": "number on the resort's own list; harder"
+  },
+  {
+   "run": "unnamed (R2)",
+   "way": 1161400264,
+   "from": 3,
+   "to": 4,
+   "source": "Silvapark Galtür's own slope list, galtuer.com/de/winter/skigebiet-silvapark/geoeffnete-anlagen?type=slope (27 entries)",
+   "date": "2026-12-22",
+   "method": "number on the resort's own list; harder"
+  },
+  {
+   "run": "unnamed (R4)",
+   "way": 1161400261,
+   "from": 2,
+   "to": 4,
+   "source": "Silvapark Galtür's own slope list, galtuer.com/de/winter/skigebiet-silvapark/geoeffnete-anlagen?type=slope (27 entries)",
+   "date": "2026-12-22",
+   "method": "number on the resort's own list; harder"
+  },
+  {
+   "run": "unnamed (1)",
+   "way": 1161400257,
+   "from": 2,
+   "to": 3,
+   "source": "Silvapark Galtür's own slope list, galtuer.com/de/winter/skigebiet-silvapark/geoeffnete-anlagen?type=slope (27 entries)",
+   "date": "2026-12-22",
+   "method": "number on the resort's own list; harder"
+  }
+ ]
 }
