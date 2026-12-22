@@ -1,0 +1,109 @@
+{
+ "source": "Mythenregion winter map 2026-27, printed October 2026 (skimap.org 48929). PARTIAL: only the runs named here were checked (quick check of ski routes, 2026-12-22); the resort's other runs still carry OpenStreetMap's rating",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "partial": "PARTIAL: only the runs named here were checked (quick check of ski routes, 2026-12-22); the resort's other runs still carry OpenStreetMap's rating",
+ "runs": {
+  "Holzegg-Rätigs": 2,
+  "43": 1,
+  "45": 1
+ },
+ "way_ratings": {
+  "45673298": 4,
+  "328471741": 4,
+  "328471742": 4,
+  "366656857": 4,
+  "540162974": 4,
+  "540167437": 4,
+  "1390235774": 4,
+  "1390235775": 4,
+  "723894023": 4,
+  "328471748": 2,
+  "919409930": 3,
+  "332933147": 2
+ },
+ "way_ratings_note": "2026-12-22, Mythenregion winter map 2026-27, printed October 2026 (skimap.org 48929): 22 Zwäckentobel and 41 to Rickenbach are yellow 'Abfahrten' on the map, a class of their own beside blue, red and black pistes, so ski routes. 36 is red above and black below; 30 is red. 328471740 (10 m, unnamed) is the link at the top of 22 and stays unlisted. The Brunni-Alpthal piste plan (brunnialpthal.ch) draws 30 red and does not show 22 as a piste.",
+ "changes": [
+  {
+   "run": "Skiroute 22 Zwäcken-Brunni",
+   "way": 45673298,
+   "from": 1,
+   "to": 4,
+   "source": "Mythenregion winter map 2026-27, printed October 2026 (skimap.org 48929)",
+   "date": "2026-12-22",
+   "method": "number and position on the map; harder"
+  },
+  {
+   "run": "Skiroute 22 Zwäcken-Brunni",
+   "way": 328471741,
+   "from": 1,
+   "to": 4,
+   "source": "Mythenregion winter map 2026-27, printed October 2026 (skimap.org 48929)",
+   "date": "2026-12-22",
+   "method": "number and position on the map; harder"
+  },
+  {
+   "run": "Skiroute 22 Zwäcken-Brunni",
+   "way": 328471742,
+   "from": 1,
+   "to": 4,
+   "source": "Mythenregion winter map 2026-27, printed October 2026 (skimap.org 48929)",
+   "date": "2026-12-22",
+   "method": "number and position on the map; harder"
+  },
+  {
+   "run": "Skiroute 22 Zwäcken-Brunni",
+   "way": 366656857,
+   "from": 1,
+   "to": 4,
+   "source": "Mythenregion winter map 2026-27, printed October 2026 (skimap.org 48929)",
+   "date": "2026-12-22",
+   "method": "number and position on the map; harder"
+  },
+  {
+   "run": "Skiroute 22 Zwäcken-Brunni",
+   "way": 540162974,
+   "from": 1,
+   "to": 4,
+   "source": "Mythenregion winter map 2026-27, printed October 2026 (skimap.org 48929)",
+   "date": "2026-12-22",
+   "method": "number and position on the map; harder"
+  },
+  {
+   "run": "Skiroute 22 Zwäcken-Brunni",
+   "way": 540167437,
+   "from": 1,
+   "to": 4,
+   "source": "Mythenregion winter map 2026-27, printed October 2026 (skimap.org 48929)",
+   "date": "2026-12-22",
+   "method": "number and position on the map; harder"
+  },
+  {
+   "run": "Skiroute 22 Zwäcken-Brunni",
+   "way": 1390235774,
+   "from": 1,
+   "to": 4,
+   "source": "Mythenregion winter map 2026-27, printed October 2026 (skimap.org 48929)",
+   "date": "2026-12-22",
+   "method": "number and position on the map; harder"
+  },
+  {
+   "run": "Skiroute 22 Zwäcken-Brunni",
+   "way": 1390235775,
+   "from": 1,
+   "to": 4,
+   "source": "Mythenregion winter map 2026-27, printed October 2026 (skimap.org 48929)",
+   "date": "2026-12-22",
+   "method": "number and position on the map; harder"
+  },
+  {
+   "run": "Talabfahrt Rickenbach",
+   "way": 723894023,
+   "from": 3,
+   "to": 4,
+   "source": "Mythenregion winter map 2026-27, printed October 2026 (skimap.org 48929)",
+   "date": "2026-12-22",
+   "method": "number and position on the map; harder"
+  }
+ ]
+}
