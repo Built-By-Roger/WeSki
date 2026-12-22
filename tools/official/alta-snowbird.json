@@ -1,5 +1,5 @@
 {
- "source": "Alta: Alta Ski Area trail map (skimap.org map 36318), read from tiles; Snowbird: Snowbird 2026-27 winter trail map (skimap.org map 45644), read from tiles",
+ "source": "Alta: Alta Ski Area trail map (skimap.org map 36318), read from tiles; the 2026-27 map (skimap.org 49251) has the same run lines and rating symbols, compared 2026-12-22; Snowbird: Snowbird 2026-27 winter trail map (skimap.org map 45644), read from tiles",
  "fetched": "2026-11-21",
  "runs": {
   "2nd S. On-Ramp": 1,
