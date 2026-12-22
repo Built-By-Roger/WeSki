@@ -1,0 +1,107 @@
+{
+ "source": "the resort's own winter map (#GO_GU, 2024; copy on skimap.org 34247, the same picture in lenta.ru's article of 2025-12-17, credited to the resort) and the older map on www.gubaha.com/Slope_Map (picture of 2010), line colours, read 2026-12-22; where they differ the harder is kept",
+ "fetched": "2026-12-22",
+ "runs": {
+  "Гигант": 1,
+  "Лесная": 2,
+  "Скоростной спуск": 3,
+  "Слалом": 2,
+  "Сюрприз": 1,
+  "Турист": 1,
+  "Чегет": 3
+ },
+ "scheme": "colour",
+ "way_ratings": {
+  "30181038": 3,
+  "1061038772": 1
+ },
+ "way_ratings_note": "Турист and Гигант are blue on both maps. Сюрприз is blue on the 2024 map and green on the old one, Лесная red and blue: the harder. Скоростной спуск is black on the old map and dotted, without a colour, on the new one: black. 30181038, called Гигант in OpenStreetMap, lies where both maps draw the last part of Скоростной спуск: black. Блиц (1061038772) is dotted on the new map; its lower end is a blue branch on the old one.",
+ "notes": [
+  "The 2024 map draws Таёжная, Свечка, Обратка Чегета, Сноупарк, Блиц, Дай пять, Диагональ, Каменная гряда 1 and 2 and Фрирайд dotted, with no difficulty: they keep OpenStreetMap's rating and are marked as a guess, except Блиц (see above).",
+  "Учебная, the practice slope, is green on the 2024 map (likely, a very short line) and yellow on the old one; ours stays red until a clearer source shows it.",
+  "The resort's site go-gu.ru refuses automated clients (robots.txt answers 403), so it was not read. www.gubaha.com is an information site about the place, not the resort."
+ ],
+ "changes": [
+  {
+   "run": "Турист",
+   "way": "30181102",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own winter map (#GO_GU, 2024; copy on skimap.org 34247, the same picture in lenta.ru's article of 2025-12-17, credited to the resort) and the older map on www.gubaha.com/Slope_Map (picture of 2010)",
+   "date": "2026-12-22",
+   "method": "line colour, matched by position",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 1,
+    "by": "a helper given only the map images and our lines without names or colours",
+    "date": "2026-12-22",
+    "read": "blue on both maps (sure)"
+   }
+  },
+  {
+   "run": "Сюрприз",
+   "way": "320474335",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own winter map (#GO_GU, 2024; copy on skimap.org 34247, the same picture in lenta.ru's article of 2025-12-17, credited to the resort) and the older map on www.gubaha.com/Slope_Map (picture of 2010)",
+   "date": "2026-12-22",
+   "method": "line colour, matched by position",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 1,
+    "by": "a helper given only the map images and our lines without names or colours",
+    "date": "2026-12-22",
+    "read": "navy blue on the newer map, green on the older (sure)"
+   }
+  },
+  {
+   "run": "Гигант",
+   "way": "30180987",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own winter map (#GO_GU, 2024; copy on skimap.org 34247, the same picture in lenta.ru's article of 2025-12-17, credited to the resort) and the older map on www.gubaha.com/Slope_Map (picture of 2010)",
+   "date": "2026-12-22",
+   "method": "line colour, matched by position",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 1,
+    "by": "a helper given only the map images and our lines without names or colours",
+    "date": "2026-12-22",
+    "read": "blue on both maps (likely)"
+   }
+  },
+  {
+   "run": "Гигант (last part of Скоростной спуск)",
+   "way": "30181038",
+   "from": 0,
+   "to": 3,
+   "source": "the resort's own winter map (#GO_GU, 2024; copy on skimap.org 34247, the same picture in lenta.ru's article of 2025-12-17, credited to the resort) and the older map on www.gubaha.com/Slope_Map (picture of 2010)",
+   "date": "2026-12-22",
+   "method": "line colour, matched by position",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 3,
+    "by": "a helper given only the map images and our lines without names or colours",
+    "date": "2026-12-22",
+    "read": "older map: black 3 with blue 2 beside it (likely); newer map: Скоростной спуск, last part (likely)"
+   }
+  },
+  {
+   "run": "Блиц",
+   "way": "1061038772",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own winter map (#GO_GU, 2024; copy on skimap.org 34247, the same picture in lenta.ru's article of 2025-12-17, credited to the resort) and the older map on www.gubaha.com/Slope_Map (picture of 2010)",
+   "date": "2026-12-22",
+   "method": "line colour, matched by position",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 1,
+    "by": "a helper given only the map images and our lines without names or colours",
+    "date": "2026-12-22",
+    "read": "older map: blue branch of run 4 (likely); newer map: dotted, no colour"
+   },
+   "note": "the harder of the two readings that give a colour"
+  }
+ ]
+}
