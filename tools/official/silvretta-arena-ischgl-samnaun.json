@@ -1,6 +1,6 @@
 {
- "source": "Silvretta Arena Ischgl-Samnaun interactive piste map data (winter.intermaps.com/silvretta_arena/data?lang=de, the map on ischgl.com): every slope with number, name and colour (blue, red, black; ski routes stored as ski route)",
- "fetched": "2026-11-24",
+ "source": "The resort's own slope list, ischgl.com/de/winter/silvretta-arena/geoeffnete-anlagen?type=slope (88 entries): every slope with number, name and difficulty (leicht blue, mittel red, schwer black, Skiroute and schwere Skiroute stored as ski route)",
+ "fetched": "2026-12-22",
  "scheme": "colour",
  "runs": {
   "1 Idalp - Mittelstation Silvrettabahn A1": 2,
@@ -27,12 +27,13 @@
   "26 Höllkar": 4,
   "26a Höllkar": 4,
   "2a Idalp - Nachtweide Tal": 2,
-  "2b ideal für Anfänger": 1,
+  "2b Idalp - Nachtweide Tal": 1,
   "3 Idalp - Mittelstation Fimba": 2,
   "30 Sassgalun - Paznauner Thaya": 2,
   "31 Sassgalun - Paznauner Thaya": 2,
   "32 Höllspitz - Restaurant Schwarzwand": 2,
   "33 Palinkopf - Paznauner Thaya": 3,
+  "34 Bodenalpbahn Bergstation - Paznauner Thaya": 2,
   "34 Höllspitz - Bodenalpbahn Bergstation": 3,
   "35 Höllspitz - Paznauner Thaya": 3,
   "36 Paznauner Thaya - Bodenalp": 2,
@@ -40,7 +41,7 @@
   "38 Höllspitzbahn Berg - Gampen": 2,
   "39 Palinkopf - Gampenalp": 4,
   "3a Idalp - Mittelstation A3": 4,
-  "4 F1 Berg - Mittelstation A2": 3,
+  "4 Velilleckbahn Berg - Talstation Pardoramabahn": 3,
   "40 Palinkopf - Gampenalp": 2,
   "40a Gampenalp": 4,
   "40a Palinkopf - Gampenalp": 2,
@@ -49,7 +50,7 @@
   "41 Palinkopf - Piz Val Gronda Tal": 4,
   "42 Val Gronda Berg - Val Gronda Tal": 4,
   "4a Velilleckbahn Berg - Velilleckbahn Tal": 3,
-  "5 Pardatschgrat Westabf. - Mittelstation A2": 2,
+  "5 Pardatschgrat Westabf. - Talstation Pardoramabahn": 2,
   "5a Pardatschgrat": 2,
   "6 Pardatschgrat - Idalp": 1,
   "60 Alp Trida - Samnaun Laret": 1,
@@ -87,8 +88,7 @@
   "81 Zeblasbahn Berg - Samnaun": 3,
   "9 Flimjoch Berg - Idalp": 4,
   "Übungspisten Mathon": 1,
-  "Übungspisten Samnaun Dorf - Musella": 1,
-  "Neue rote Piste (80-41)": 2
+  "Übungspisten Samnaun Dorf - Musella": 1
  },
  "blue_black": [],
  "numbers": {
@@ -221,13 +221,12 @@
   "Förderband Musella 2",
   "Twinliner"
  ],
- "lifts_source": "winter.intermaps.com/silvretta_arena/data (lifts), lift numbers removed, fetched 2026-11-24",
+ "lifts_source": "ischgl.com/de/winter/silvretta-arena/geoeffnete-anlagen (46 lifts), 2026-12-22; the list calls the Twinliner Doppelstöckige Pendelbahn and the Milolift (Babylift) Milolift (Übungslift)",
  "numbers_note": "Numbers the resort uses twice: 34 (listed twice, black and red: black kept, OpenStreetMap draws it black), 40a, 41, 42 and 7a (a piste and a ski route share the number: the number gives the piste's colour, and a match by number never makes a run easier than OpenStreetMap rates it, so the ski-route pieces OpenStreetMap tags as freeride stay ski routes)",
  "same_as": {
   "13a": "13"
  },
  "same_as_note": "13a is the resort's number for the start of run 13 ('13 Beginn Piste Eleven'), drawn as part of 13 on the map.",
- "runs_note": "'Neue rote Piste (80-41)' is listed under ski routes but named a new red piste and coloured red: stored as red.",
  "missing_note": "Übungspisten Mathon (blue): the practice slope beside the Übungslift Mathon is not drawn in OpenStreetMap; drawn by hand in the config (extra_trails) on 2026-12-20.",
  "hide": {
   "way 1460267741": "an unnamed OpenStreetMap piece lying on run 3 (the same ground drawn twice)",
@@ -238,7 +237,8 @@
  },
  "way_ratings": {
   "32346258": 3,
-  "32346259": 3
+  "32346259": 3,
+  "1382956341": 2
  },
- "way_ratings_note": "32346258 and 32346259 (about 750 m of run 1 between 1950 and 1675 m, a drop of about 280 m, average about 37%): OpenStreetMap tags them advanced (black) and the live map showed them black. The resort's list (winter.intermaps.com/silvretta_arena/data, fetched 2026-12-20) gives one colour, red, for the whole 17 km run 1, and the 2026 piste map (skimap.org 44164) is too small to read this stretch's colour. Since the live build OpenStreetMap gives these pieces the run's full name, which would have made them red; kept black (hand check 2026-12-20, #487): a rating is never made easier on an unclear reading."
+ "way_ratings_note": "32346258 and 32346259 (about 750 m of run 1 between 1950 and 1675 m, a drop of about 280 m, average about 37%): OpenStreetMap tags them advanced (black) and the live map showed them black. The resort's list (ischgl.com, 2026-12-22) gives one colour, red, for the whole 17 km run 1, and the 2026 piste map (skimap.org 44164) is too small to read this stretch's colour. Since the live build OpenStreetMap gives these pieces the run's full name, which would have made them red; kept black (hand check 2026-12-20, #487): a rating is never made easier on an unclear reading. 1382956341, 'Neue rote Piste (80-41)' in OpenStreetMap: the list has no entry of that name; its own name says red piste, kept red as on the live map."
 }
