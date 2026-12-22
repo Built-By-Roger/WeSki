@@ -2,21 +2,21 @@
  "id": "zillertal-arena",
  "name": "Zillertal Arena",
  "trail_map": {
-  "season": null,
+  "season": "2025-26",
   "year": null,
-  "source": "Zillertal Arena interactive piste map data (zillertal.intermaps.com/zillertalarena/data, linked from zillertalarena.com's piste map page): piste number, name and difficulty (easy blue, medium red, difficult black, ski routes); numbered runs matched by number",
-  "url": null,
+  "source": "the resort's winter panorama PDF (file named 2627, made 2025-06-25) and its interactive map data, read 2026-12-21",
+  "url": "https://www.zillertalarena.com/fileadmin/userdaten/bilder/panorama-plaene/ZilleralArena-Winterpanorama-2627.pdf",
   "skimap_area": "643",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-21"
  },
  "feed": [],
  "ratings": {
-  "source": "Zillertal Arena interactive piste map data (zillertal.intermaps.com/zillertalarena/data, linked from zillertalarena.com's piste map page): piste number, name and difficulty (easy blue, medium red, difficult black, ski routes); numbered runs matched by number",
-  "fetched": "2026-12-15"
+  "source": "Zillertal Arena interactive piste map data (zillertal.intermaps.com/zillertalarena/data, linked from zillertalarena.com's piste map page): piste number, name and difficulty (easy blue, medium red, difficult black, ski routes); numbered runs matched by number; read again 2026-12-21 (first read 2026-1",
+  "fetched": "2026-12-21"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-21"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
@@ -26,8 +26,8 @@
   "source": "at"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-21",
+  "note": "#487"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

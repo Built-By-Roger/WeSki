@@ -29157,15 +29157,15 @@
   "baseLon": 11.90031,
   "top": 2499,
   "base": 573,
-  "trails": 82,
-  "lifts": 55,
+  "trails": 87,
+  "lifts": 61,
   "zones": true,
-  "bytes": 2855231,
+  "bytes": 3089658,
   "checked": true,
   "coarse": true,
   "ext": [
-   20260,
-   5700
+   20592,
+   8088
   ]
  },
  {

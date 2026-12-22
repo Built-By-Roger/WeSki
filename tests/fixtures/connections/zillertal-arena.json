@@ -11,6 +11,11 @@
   "(unnamed run 107) ~ 31b": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
   "(unnamed run 112) ~ 33a": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
   "(unnamed run 129) ~ Kinderland Isskogelbahn": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "(unnamed run 192) ~ (unnamed run 218)": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
+  "(unnamed run 192) ~ (unnamed run 218)": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
+  "(unnamed run 109) ~ 33": "the same doubles as on the live map under new run numbers (the Gerlossteinwand runs added 2026-12-21 shift the numbering): OpenStreetMap draws 33, 31b and 33a twice, once by name and once by number only, and two unnamed nursery pieces overlap; checked 2026-12-21",
+  "(unnamed run 112) ~ 31b": "the same doubles as on the live map under new run numbers (the Gerlossteinwand runs added 2026-12-21 shift the numbering): OpenStreetMap draws 33, 31b and 33a twice, once by name and once by number only, and two unnamed nursery pieces overlap; checked 2026-12-21",
+  "(unnamed run 120) ~ 33a": "the same doubles as on the live map under new run numbers (the Gerlossteinwand runs added 2026-12-21 shift the numbering): OpenStreetMap draws 33, 31b and 33a twice, once by name and once by number only, and two unnamed nursery pieces overlap; checked 2026-12-21",
+  "(unnamed run 138) ~ Kinderland Isskogelbahn": "the same doubles as on the live map under new run numbers (the Gerlossteinwand runs added 2026-12-21 shift the numbering): OpenStreetMap draws 33, 31b and 33a twice, once by name and once by number only, and two unnamed nursery pieces overlap; checked 2026-12-21",
+  "(unnamed run 271) ~ (unnamed run 282)": "the same doubles as on the live map under new run numbers (the Gerlossteinwand runs added 2026-12-21 shift the numbering): OpenStreetMap draws 33, 31b and 33a twice, once by name and once by number only, and two unnamed nursery pieces overlap; checked 2026-12-21"
  }
 }

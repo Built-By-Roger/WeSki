@@ -33,7 +33,9 @@
   46766448,
   48240933,
   50805837,
+  76424905,
   88513134,
+  124453894,
   124679409,
   130857918,
   132105166,
@@ -41,15 +43,19 @@
   138959928,
   138962464,
   138964869,
+  138971755,
+  138971759,
   344386575,
   344388795,
   344889632,
   344889633,
   344895260,
+  344895857,
   443168176,
   444437080,
   776227468,
   776227469,
+  956559545,
   991919362,
   1016663869,
   1016734459,
@@ -64,7 +70,7 @@
  ],
  "osm_bbox": [
   11.892,
-  47.2191,
+  47.195,
   12.1627,
   47.269
  ],
@@ -88,9 +94,20 @@
   "30m": 100.0
  },
  "isolated_lifts": [
+  "Arbiskogel",
+  "Gerlossteinbahn",
+  "Larchkopf",
+  "Magic carpet",
+  "Sonnalm",
   "Surface lift"
  ],
  "isolated_notes": {
-  "Surface lift": "rule: not joined to the rest of the lifts on the map"
- }
+  "Surface lift": "rule: not joined to the rest of the lifts on the map",
+  "Arbiskogel": "rule: not joined to the rest of the lifts on the map",
+  "Gerlossteinbahn": "rule: not joined to the rest of the lifts on the map",
+  "Larchkopf": "rule: not joined to the rest of the lifts on the map",
+  "Magic carpet": "rule: not joined to the rest of the lifts on the map",
+  "Sonnalm": "rule: not joined to the rest of the lifts on the map"
+ },
+ "include_note": "2026-12-21 hand check: the Gerlossteinwand above Hainzenberg (Gerlossteinbahn, the Arbiskogel and Sonnalm chairs, the Larchkopf t-bar, two beginner carpets, runs 1, 1a, 2, 3 and 4) is in the resort's own piste and lift data and on its winter panorama (\"Gerlosstein\"), but lay south of the map's box; added with the box moved south to 47.195. It is a separate area reached by road, not joined to the rest by any run or lift."
 }
