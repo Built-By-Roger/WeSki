@@ -69,9 +69,9 @@
    "first_read_by": "the hand-check session",
    "second_read": {
     "to": 1,
-    "by": "a helper given only the map images and our lines without names or colours",
+    "by": "a helper given only the map image and our lines without names or colours, on a plan drawn the right way round (an earlier reading used a mirrored plan and does not count)",
     "date": "2026-12-22",
-    "read": "ponsole, upper part, blue (sure)"
+    "read": "Ponsole, blue (sure)"
    }
   },
   {
@@ -85,9 +85,9 @@
    "first_read_by": "the hand-check session",
    "second_read": {
     "to": 1,
-    "by": "a helper given only the map images and our lines without names or colours",
+    "by": "a helper given only the map image and our lines without names or colours, on a plan drawn the right way round (an earlier reading used a mirrored plan and does not count)",
     "date": "2026-12-22",
-    "read": "ponsole, middle part, blue (sure)"
+    "read": "Ponsole, across the Ruibon lift to Draye, blue (sure)"
    }
   },
   {
@@ -101,9 +101,9 @@
    "first_read_by": "the hand-check session",
    "second_read": {
     "to": 2,
-    "by": "a helper given only the map images and our lines without names or colours",
+    "by": "a helper given only the map image and our lines without names or colours, on a plan drawn the right way round (an earlier reading used a mirrored plan and does not count)",
     "date": "2026-12-22",
-    "read": "la rousine, red, at its start; not drawn in the middle; la drayette, blue, at its end (likely)"
+    "read": "red La Rousine at its start, not drawn in the middle, blue La Drayette at its end (likely)"
    },
    "note": "one line of ours follows two runs: the harder is kept",
    "resort_run": "La Rousine at its start, La Drayette at its end"
@@ -111,5 +111,8 @@
  ],
  "lifts_explained": {
   "TK La Brune": "on the map as TKE1 Brune A6, OpenStreetMap's name for the same drag lift"
- }
+ },
+ "notes": [
+  "2026-12-22: the blind second reading was done again on a plan drawn the right way round, because the first plan was mirrored. It agrees with every rating here; Ponsole was read blue and sure both times."
+ ]
 }

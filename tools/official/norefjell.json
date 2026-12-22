@@ -50,10 +50,10 @@
    "method": "line colour, matched by position",
    "first_read_by": "the hand-check session",
    "second_read": {
-    "to": 4,
-    "by": "a helper given only the map image and our lines without names or colours",
+    "to": "ski route",
+    "by": "a helper given only the map image and our lines without names or colours, on a plan drawn the right way round (an earlier reading used a mirrored plan and does not count)",
     "date": "2026-12-22",
-    "read": "3, black dashes with a white diamond, off-piste at your own risk (likely)"
+    "read": "3, black dashed, off-piste at your own risk (likely)"
    }
   },
   {
@@ -66,8 +66,8 @@
    "method": "line colour, matched by position",
    "first_read_by": "the hand-check session",
    "second_read": {
-    "to": 1,
-    "by": "a helper given only the map image and our lines without names or colours",
+    "to": "blue",
+    "by": "a helper given only the map image and our lines without names or colours, on a plan drawn the right way round (an earlier reading used a mirrored plan and does not count)",
     "date": "2026-12-22",
     "read": "16, blue (sure)"
    }
@@ -82,10 +82,10 @@
    "method": "line colour, matched by position",
    "first_read_by": "the hand-check session",
    "second_read": {
-    "to": 2,
-    "by": "a helper given only the map image and our lines without names or colours",
+    "to": "red",
+    "by": "a helper given only the map image and our lines without names or colours, on a plan drawn the right way round (an earlier reading used a mirrored plan and does not count)",
     "date": "2026-12-22",
-    "read": "the end of 10, red (likely)"
+    "read": "bottom of 10, red (likely)"
    }
   }
  ],
@@ -93,6 +93,7 @@
   "2026-12-22 hand check, the first for this mountain. Three pieces get harder (`changes`), nothing gets easier. A blind second reading of 43 lines agreed (30 sure, 12 likely, 1 unsure).",
   "Not drawn on the resort's map, kept with OpenStreetMap's colour: 256548948 and 674396099 on the Bøseter side of Fjellekspressen (blue), and the short links 674370500, 1479062604, 1482030783 and 1484425022. None is hidden: one map alone is not enough.",
   "674410341 (Toseter top to Fjellekspressen) is a green dashed ski road on the map and stays blue. 256444517 carries the black branch of 6 above and red 5 below; the whole line stays black.",
-  "Off-piste 31 and 32 on the resort's map are not on ours. The map calls the long chairlift to the valley Norefjellheisen; OpenStreetMap calls it Hotellheisen. The resort has no typed run list."
+  "Off-piste 31 and 32 on the resort's map are not on ours. The map calls the long chairlift to the valley Norefjellheisen; OpenStreetMap calls it Hotellheisen. The resort has no typed run list.",
+  "2026-12-22: the blind second reading was done again on a plan drawn the right way round, because the first plan was mirrored. It agrees with every rating here."
  ]
 }

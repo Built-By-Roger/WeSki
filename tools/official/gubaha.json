@@ -20,7 +20,8 @@
   "The 2024 map draws Таёжная, Свечка, Обратка Чегета, Сноупарк, Блиц, Дай пять, Диагональ, Каменная гряда 1 and 2 and Фрирайд dotted, with no difficulty: they keep OpenStreetMap's rating and are marked as a guess, except Блиц (see above).",
   "Учебная, the practice slope, is green on the 2024 map (likely, a very short line) and yellow on the old one; ours stays red until a clearer source shows it.",
   "The resort's site go-gu.ru refuses automated clients (robots.txt answers 403), so it was not read. www.gubaha.com is an information site about the place, not the resort.",
-  "The ends of the runs added on 2026-12-22 rest on the resort's map alone."
+  "The ends of the runs added on 2026-12-22 rest on the resort's map alone.",
+  "2026-12-22: the blind second reading was done again on a plan drawn the right way round, because the first plan was mirrored. It agrees with every rating here."
  ],
  "changes": [
   {
@@ -34,7 +35,7 @@
    "first_read_by": "the hand-check session",
    "second_read": {
     "to": 1,
-    "by": "a helper given only the map images and our lines without names or colours",
+    "by": "a helper given only the map image and our lines without names or colours, on a plan drawn the right way round (an earlier reading used a mirrored plan and does not count)",
     "date": "2026-12-22",
     "read": "blue on both maps (sure)"
    }
@@ -50,9 +51,9 @@
    "first_read_by": "the hand-check session",
    "second_read": {
     "to": 1,
-    "by": "a helper given only the map images and our lines without names or colours",
+    "by": "a helper given only the map image and our lines without names or colours, on a plan drawn the right way round (an earlier reading used a mirrored plan and does not count)",
     "date": "2026-12-22",
-    "read": "navy blue on the newer map, green on the older (sure)"
+    "read": "dark blue on the newer map, green on the older (sure)"
    }
   },
   {
@@ -66,7 +67,7 @@
    "first_read_by": "the hand-check session",
    "second_read": {
     "to": 1,
-    "by": "a helper given only the map images and our lines without names or colours",
+    "by": "a helper given only the map image and our lines without names or colours, on a plan drawn the right way round (an earlier reading used a mirrored plan and does not count)",
     "date": "2026-12-22",
     "read": "blue on both maps (likely)"
    }
@@ -82,9 +83,9 @@
    "first_read_by": "the hand-check session",
    "second_read": {
     "to": 3,
-    "by": "a helper given only the map images and our lines without names or colours",
+    "by": "a helper given only the map image and our lines without names or colours, on a plan drawn the right way round (an earlier reading used a mirrored plan and does not count)",
     "date": "2026-12-22",
-    "read": "older map: black 3 with blue 2 beside it (likely); newer map: Скоростной спуск, last part (likely)"
+    "read": "older map: black 3 and blue 2 side by side (likely); newer map: end of Скоростной спуск, dotted (likely)"
    },
    "resort_run": "Скоростной спуск, last part"
   },
@@ -99,9 +100,9 @@
    "first_read_by": "the hand-check session",
    "second_read": {
     "to": 1,
-    "by": "a helper given only the map images and our lines without names or colours",
+    "by": "a helper given only the map image and our lines without names or colours, on a plan drawn the right way round (an earlier reading used a mirrored plan and does not count)",
     "date": "2026-12-22",
-    "read": "older map: blue branch of run 4 (likely); newer map: dotted, no colour"
+    "read": "older map: blue, lower part of the right branch of 4 (likely); newer map: dotted"
    },
    "note": "the harder of the two readings that give a colour"
   }

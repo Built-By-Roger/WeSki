@@ -57,9 +57,9 @@
    "first_read_by": "the hand-check session",
    "second_read": {
     "to": 2,
-    "by": "a helper given only the 2026 map and our lines without names or colours",
+    "by": "a helper given only the map image and our lines without names or colours, on a plan drawn the right way round (an earlier reading used a mirrored plan and does not count)",
     "date": "2026-12-22",
-    "read": "unnumbered, red (sure); blue 5 begins only at its lower end"
+    "read": "no number, red (likely); a short blue piece begins only at its lower end"
    }
   },
   {
@@ -73,9 +73,9 @@
    "first_read_by": "the hand-check session",
    "second_read": {
     "to": 3,
-    "by": "a helper given only the 2026 map and our lines without names or colours",
+    "by": "a helper given only the map image and our lines without names or colours, on a plan drawn the right way round (an earlier reading used a mirrored plan and does not count)",
     "date": "2026-12-22",
-    "read": "thin black arc from beside the Pfaffenbühel III label to the Shuttle bottom (likely)"
+    "read": "link to the Shuttle base, black (likely)"
    }
   },
   {
@@ -89,9 +89,9 @@
    "first_read_by": "the hand-check session",
    "second_read": {
     "to": 3,
-    "by": "a helper given only the 2026 map and our lines without names or colours",
+    "by": "a helper given only the map image and our lines without names or colours, on a plan drawn the right way round (an earlier reading used a mirrored plan and does not count)",
     "date": "2026-12-22",
-    "read": "16, lower branch, black (likely)"
+    "read": "lower part of 16, running into 7, black (likely)"
    }
   }
  ],
@@ -100,7 +100,8 @@
   "Harder on ours than on the map, and kept, because the map gives no name to match: run 1 below the mid-station (563462049) and its outer loop (149583416), black here and red there; Fun Line Hochfügen (564077147, 1145433612), black and red here and blue there; the top part of Mizunbahn schwer (1052013664), black here and red there down to the Wimbachexpress.",
   "Not clearly drawn on the map, OpenStreetMap's rating kept: 30123837 (blue) and 1466714708 (red).",
   "The Spieljoch is on the same leaflet but is not on this map.",
-  "The resort's site has no typed piste or lift list (only totals and an embedded Intermaps panorama, which is not used), so no lift list is stored."
+  "The resort's site has no typed piste or lift list (only totals and an embedded Intermaps panorama, which is not used), so no lift list is stored.",
+  "2026-12-22: the blind second reading was done again on a plan drawn the right way round, because the first plan was mirrored. All fourteen lines read agree but the lower part of Krössbichl (30284878), read there as black 7 (likely). It stays red: OpenStreetMap numbers it 6, black 6 leaves it where the map draws black 6 leaving red 6, it stays on the north side of the Wimbachexpress below run Z as red 6 does, and red 6 goes on from its end; the two black 7 lines are ours at 30284767 and below it."
  ],
  "way_ratings": {
   "748405241": 4,

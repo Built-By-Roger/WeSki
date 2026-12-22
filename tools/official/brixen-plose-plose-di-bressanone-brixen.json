@@ -24,11 +24,11 @@
   "103430792": 2,
   "678145050": 2,
   "678145046": 2,
-  "20678145046": 1,
+  "20678145046": 2,
   "103429374": 2,
   "678145048": 3
  },
- "way_ratings_note": "772989525 is 3 Randötsch, blue; 772989524 and 772989526 are its links to the Plose valley station (dashed blue ski path or not drawn), blue too: the map has no green run. 674402659 is the last piece of 10 to the saddle, blue. 103430792 is a dashed red link to the Palmschoss lift. 678145050 is the end of red 2. 678145046 is red 11 from the Rossalm hut to the junction with 12, blue 12 below it (20678145046, cut there with split_ways). 678145048 ends where black 18 (Crazy Horse) ends and has its last bend: black, the harder. 103429374 has no line of its own on the map; it leads into red 11 near the top of black 18, so it is red, not blue.",
+ "way_ratings_note": "772989525 is 3 Randötsch, blue; 772989524 and 772989526 are its links to the Plose valley station (dashed blue ski path or not drawn), blue too: the map has no green run. 674402659 is the last piece of 10 to the saddle, blue. 103430792 is a dashed red link to the Palmschoss lift. 678145050 is the end of red 2. 678145046 is red 11 from the Rossalm hut to the junction with 12, most likely blue 12 below it (20678145046, cut there with split_ways); that lower part stays red, because the match with 12 is likely and not sure. 678145048 ends where black 18 (Crazy Horse) ends and has its last bend: black, the harder. 103429374 has no line of its own on the map; it leads into red 11 near the top of black 18, so it is red, not blue.",
  "changes": [
   {
    "run": "3 Randötsch",
@@ -41,7 +41,7 @@
    "first_read_by": "the hand-check session",
    "second_read": {
     "to": 1,
-    "by": "a helper given only the map image and our lines without names or colours",
+    "by": "a helper given only the map image and our lines without names or colours, on a plan drawn the right way round (an earlier reading used a mirrored plan and does not count)",
     "date": "2026-12-22",
     "read": "3, blue (sure)"
    }
@@ -57,7 +57,7 @@
    "first_read_by": "the hand-check session",
    "second_read": {
     "to": 1,
-    "by": "a helper given only the map image and our lines without names or colours",
+    "by": "a helper given only the map image and our lines without names or colours, on a plan drawn the right way round (an earlier reading used a mirrored plan and does not count)",
     "date": "2026-12-22",
     "read": "10, blue (sure)"
    }
@@ -73,7 +73,7 @@
    "first_read_by": "the hand-check session",
    "second_read": {
     "to": 2,
-    "by": "a helper given only the map image and our lines without names or colours",
+    "by": "a helper given only the map image and our lines without names or colours, on a plan drawn the right way round (an earlier reading used a mirrored plan and does not count)",
     "date": "2026-12-22",
     "read": "dashed red link (likely)"
    }
@@ -89,9 +89,9 @@
    "first_read_by": "the hand-check session",
    "second_read": {
     "to": 2,
-    "by": "a helper given only the map image and our lines without names or colours",
+    "by": "a helper given only the map image and our lines without names or colours, on a plan drawn the right way round (an earlier reading used a mirrored plan and does not count)",
     "date": "2026-12-22",
-    "read": "2, last red metres (likely)"
+    "read": "lower end of the red branch of 2 (likely)"
    }
   },
   {
@@ -105,25 +105,9 @@
    "first_read_by": "the hand-check session",
    "second_read": {
     "to": 2,
-    "by": "a helper given only the map image and our lines without names or colours",
+    "by": "a helper given only the map image and our lines without names or colours, on a plan drawn the right way round (an earlier reading used a mirrored plan and does not count)",
     "date": "2026-12-22",
-    "read": "red 11 from the hut to the junction with 12, then blue 12 (sure)"
-   }
-  },
-  {
-   "run": "Familienabfahrt",
-   "way": "20678145046",
-   "from": 2,
-   "to": 1,
-   "source": "the resort's own winter piste map (plose.org/bilder/winterkarte_de.pdf, file made 2026-08-13)",
-   "date": "2026-12-22",
-   "method": "line colour, matched by position",
-   "first_read_by": "the hand-check session",
-   "second_read": {
-    "to": 1,
-    "by": "a helper given only the map image and our lines without names or colours",
-    "date": "2026-12-22",
-    "read": "blue 12 from the junction down to Skihütte (sure)"
+    "read": "red 11 from the hut to the junction with 12, then blue 12 (likely)"
    }
   },
   {
@@ -137,9 +121,9 @@
    "first_read_by": "the hand-check session",
    "second_read": {
     "to": null,
-    "by": "a helper given only the map image and our lines without names or colours",
+    "by": "a helper given only the map image and our lines without names or colours, on a plan drawn the right way round (an earlier reading used a mirrored plan and does not count)",
     "date": "2026-12-22",
-    "read": "no clear match; red 11 and black 18 start there (unsure)"
+    "read": "upper half blue 10 (likely); lower half not clear, perhaps the top of black 18 (unsure)"
    }
   }
  ],
@@ -154,10 +138,11 @@
   "Randötsch"
  ],
  "notes": [
-  "2026-12-22 hand check. A blind second reading of 38 lines: 21 sure, 11 likely, 6 unsure.",
+  "2026-12-22 hand check.",
   "Kept harder than the map: Rossalm (three pieces red here, blue 10 on the map), Trainingspiste - CAI and Trametschzufahrt (black here, not drawn on the map), 678145046 as a whole until the map is cut at the junction.",
   "674402660 is red 11 (it ends at the Rossalm hut, where only 11 arrives); the blind reading leaned to 11 but could not rule out black 18.",
-  "18 Crazy Horse (black, from the Pfannspitze top) is on neither our map nor OpenStreetMap, except perhaps its last part (678145048). A short red loop at Speedcheck beside blue 2 is not on ours either."
+  "18 Crazy Horse (black, from the Pfannspitze top) is on neither our map nor OpenStreetMap, except perhaps its last part (678145048). A short red loop at Speedcheck beside blue 2 is not on ours either.",
+  "2026-12-22: the blind second reading was done again on a plan drawn the right way round, because the first plan was mirrored. It read nothing harder than our ratings."
  ],
  "lifts_explained": {
   "Plose I": "on the map as Plosebahn I",
