@@ -60,7 +60,7 @@
  "changes": [
   {
    "run": "Ponsole",
-   "way": "128073097",
+   "way": "128073097 191270787",
    "from": 2,
    "to": 1,
    "source": "the resort's own piste map (Domaines Skiables du Queyras, 'Plan des pistes', PDF made 2026-01-06; copies on skimap.org 45232 and 48412)",
@@ -91,7 +91,7 @@
    }
   },
   {
-   "run": "Drayette (from the end of La Brune)",
+   "run": "Drayette",
    "way": "698922430",
    "from": 1,
    "to": 2,
@@ -105,7 +105,11 @@
     "date": "2026-12-22",
     "read": "la rousine, red, at its start; not drawn in the middle; la drayette, blue, at its end (likely)"
    },
-   "note": "one line of ours follows two runs: the harder is kept"
+   "note": "one line of ours follows two runs: the harder is kept",
+   "resort_run": "La Rousine at its start, La Drayette at its end"
   }
- ]
+ ],
+ "lifts_explained": {
+  "TK La Brune": "on the map as TKE1 Brune A6, OpenStreetMap's name for the same drag lift"
+ }
 }
