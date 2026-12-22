@@ -244,9 +244,10 @@
   "97412302": 1,
   "211918784": 1,
   "568767864": 1,
-  "568767865": 1
+  "568767865": 1,
+  "97412282": 4
  },
- "way_ratings_note": "2026-12-22, pieces the resort draws in a colour but without a number, from the 2026/27 piste map: red link from the Vogelsanglift top to the Kitzlahner top (986995890), black link from 15 down to 16 (660728218), blue links 660706791, 97412302 and 211918784 with 568767864 and 568767865. 329326356 (Waldkopf chair top to the start of run 3): the two readings disagree. One has all of it as red run 3, the other has its lower half as the unnumbered blue line; the harder one is kept.",
+ "way_ratings_note": "2026-12-22, pieces the resort draws in a colour but without a number, from the 2026/27 piste map: red link from the Vogelsanglift top to the Kitzlahner top (986995890), black link from 15 down to 16 (660728218), blue links 660706791, 97412302 and 211918784 with 568767864 and 568767865. 329326356 (Waldkopf chair top to the start of run 3): the two readings disagree. One has all of it as red run 3, the other has its lower half as the unnumbered blue line; the harder one is kept. 97412282 (8, Stockhang): dashed black line with a red diamond that the legend does not explain. The reading is unclear, so the harder one, ski route, is used.",
  "lifts": [
   "A Schwebelift Bayrischzell",
   "B Kitzlahner",
@@ -267,7 +268,7 @@
   "Harder at the rebuild, blue to red: run 3 from the Waldkopf chair top down to the valley of that chair, the link 9a, the Sudelfeldkopf to Schöngrat link of 17a, the start of 10 at the Wallerlift, and the end of 15 at the Schöngrat bottom. Nothing is easier.",
   "264960125 joins the end of 15 to the Oswaldlift top as well: one line in OpenStreetMap. The first reading had it blue, the second had its larger part as the end of 15; run 15 stops where it joins this line, so all of it takes the red of 15. 1038260179 is taken as red 10 for the same kind of reason: it lies above the point where 11 joins.",
   "Where the resort draws a red and a blue line side by side (10 with 11 below the Wallerlift, 17 with 11 below the Sudelfeldkopf, 17 with 18 at its bottom station) our map has one line. It keeps the blue number, because the resort draws the blue run as its own unbroken line there.",
-  "8 (Stockhang) is a dashed black line with a red diamond that the legend does not explain: kept black.",
+  "8 (Stockhang) is a dashed black line with a red diamond that the legend does not explain: rated as a ski route, the harder reading (way_ratings).",
   "The Oswaldlift is on the August 2024 map and not on the 2026/27 one: one source only, so it is not hidden. Ask or look again at the next check.",
   "Pieces the resort does not clearly draw keep their OpenStreetMap colour: the hut links at Waller Alm and Speck Alm, 319672926, 660728226, 97260080, 112402768, 779305902, the short variants of 4 and 18, Freeridecross and Kinderland."
  ]
