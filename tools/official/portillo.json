@@ -26,7 +26,7 @@
  "way_ratings": {
   "26597825": 1,
   "26597807": 1,
-  "26597855": 1,
+  "26597855": 2,
   "26597845": 1,
   "1577716054": 1,
   "1577716055": 1,
@@ -41,7 +41,29 @@
   "294766135": 3,
   "28277532": 3,
   "294766131": 3,
-  "294766130": 0
+  "294766130": 0,
+  "26598560": 1
  },
- "way_ratings_note": "Unnamed on OpenStreetMap, matched by position on the resort's map, one reading. Blue: 26597825 (Juncalillo), 26597807 (Los Zorros), 26597855 and 26597845 (David's Run and Conejo), the short ways joining them at the tops of La Laguna, Juncalillo and Conejo (1577716054, 1577716055, 1577716056, 1577716060), and 26598316 (Canarios). Black: both sides of Roca Jack (294766129, 294766133), El Caracara (294766136, 294766137), Las Vizcachas (294766132, 294766135) and Cóndor (28277532, 294766131). Green: 294766130 (El Puma). Left as they are, because the map does not settle them: 26598560, 1577716043, 1577716049, 1577716037, 1577716038."
+ "way_ratings_note": "Unnamed on OpenStreetMap, matched by position on the resort's map, read twice. Blue: 26597825 (Juncalillo), 26597807 (Los Zorros), 26597845 (Conejo), 26598560 (the link from Las Lomas to El Puma), the short ways joining them at the tops of La Laguna, Juncalillo and Conejo (1577716054, 1577716055, 1577716056, 1577716060), and 26598316 (Canarios). Red: 26597855 (David's Run from the top of La Laguna: a short red piece at the top, then blue; the harder part counts). Black: both sides of Roca Jack (294766129, 294766133), El Caracara (294766136, 294766137), Las Vizcachas (294766132, 294766135) and Cóndor (28277532, 294766131). Green: 294766130 (El Puma). Left as they are, because the map does not settle them: 1577716043, 1577716049, 1577716037, 1577716038.",
+ "second_read": "A second reader, given only the resort's map and a plain plan without colours (2026-12-22), agrees on every run that has a line of its own on the map, except two that are now harder: 26597855 and 26598560. Not drawn as lines of their own: Super C, 1577716049, 1577716055, 1577716056, 1577716043. Not settled: 1577716037 and 1577716038 at the base (blue or green), and 1577716042 between Plateau (red) and Las Lomas (blue).",
+ "changes": [
+  {
+   "run": "David's Run, from the top of La Laguna",
+   "way": "26597855",
+   "from": 1,
+   "to": 2,
+   "source": "resort's own piste map, September 2024 (skiportillo.com, Mapa de pistas): a short red piece at the top, then blue",
+   "date": "2026-12-22",
+   "method": "eye, second reader"
+  },
+  {
+   "run": "link from Las Lomas to El Puma",
+   "way": "26598560",
+   "from": 0,
+   "to": 1,
+   "source": "resort's own piste map, September 2024 (skiportillo.com, Mapa de pistas): drawn blue",
+   "date": "2026-12-22",
+   "method": "eye, second reader"
+  }
+ ]
 }
