@@ -29,13 +29,13 @@ import urllib.request
 import subprocess
 import xml.etree.ElementTree as ET
 
+if os.environ.get("WESKI_OFFLINE"):   # tools/pipeline.py --offline: this step downloads, so it must not run
+    raise SystemExit("enrich_osm.py: refused with --offline (WESKI_OFFLINE is set): it downloads from api.openstreetmap.org and overpass-api.de")
+
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import building_style  # noqa: E402  (tools/building_style.py: the building looks)
-
-if os.environ.get("WESKI_OFFLINE"):   # tools/pipeline.py --offline: this step downloads, so it must not run
-    raise SystemExit("enrich_osm.py: refused with --offline (WESKI_OFFLINE is set): it downloads from api.openstreetmap.org and overpass-api.de")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = {"User-Agent": "weski-build"}

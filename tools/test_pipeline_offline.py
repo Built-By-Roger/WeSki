@@ -69,9 +69,10 @@ class Args(unittest.TestCase):
 
 class Guards(unittest.TestCase):
     def test_download_steps_refuse(self):
+        # -S: without numpy, rasterio and the rest (as in CI): a step refuses before it loads them
         env = {**os.environ, "WESKI_OFFLINE": "1"}
         for f in ("dev/osmget.py", "enrich_osm.py", "fetch_names.py", "build_extras.py", "build_canopy.py", "build_landcover.py", "fetch_dem.py"):
-            p = subprocess.run([sys.executable, f"{HERE}/{f}", "x"], env=env, capture_output=True, text=True, timeout=60)
+            p = subprocess.run([sys.executable, "-S", f"{HERE}/{f}", "x"], env=env, capture_output=True, text=True, timeout=60)
             self.assertNotEqual(p.returncode, 0, f)
             self.assertIn("refused with --offline", p.stderr, f)
 
