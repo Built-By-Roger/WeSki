@@ -142,7 +142,13 @@
  },
  "way_ratings_note": "2026-12-22, from the resort's two maps: the short cut of run 3 between Höfi-Express I and the blue run (32654801) and the top piece of run 4 (147993043) are red, the last piece of run 6 down to the Senderbahn (147948709) is black; the rest of runs 3, 4 and 6 is blue. 449605634 (Skiroute 3 in OpenStreetMap, black) lies about where the resort draws the red 3D; the two maps do not agree on where 3D ends, so the black is kept. 1483885716 (Skiroute 9) is on neither map: black kept, and hidden.",
  "hide": {
-  "Skiroute 9": "on neither the resort's own winter panorama map (2026-10-28) nor its four-mountain map for 2026/27 (2026-09-22): two resort sources"
+  "Skiroute 9": {
+   "reason": "on neither of the resort's two current maps",
+   "sources": [
+    "the resort's own winter panorama map (file made 2026-10-28), read 2026-12-22: no line and no number there",
+    "the four-mountain map for 2026/27 (file made 2026-09-22), read 2026-12-22: no line and no number there"
+   ]
+  }
  },
  "lifts": [
   "Hauser Kaiblingbahn",
@@ -163,8 +169,17 @@
   "Ennslingalm-Lift": "a drag lift on both resort maps, not on our map; look for it at the next rebuild"
  },
  "notes": [
-  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract). This replaces a list from Intermaps, which is no longer used and which covered the whole Schladming area. The resort's maps number the runs without names, so each number was matched to our lines by position. Every colour on our map agrees, or ours is harder; nothing gets easier or harder.",
+  "2026-12-22 hand check (map rebuilt 2026-12-22). This replaces a list from Intermaps, which is no longer used and which covered the whole Schladming area. The resort's maps number the runs without names, so each number was matched to our lines by position. Every colour on our map agrees, or ours is harder; nothing gets easier or harder.",
   "1A (FIS-Talabfahrt) is red on both maps down to where 1B leaves it, and black below. Our map has all of it black. The maps give it only a number, so there is no name to match, and the harder rating is kept.",
-  "Not on our map: 2C and 2D (the beginner runs of Wollis Kids Park) and 6B (Wollis Waldweg), all blue. Short links without a number keep their colour."
- ]
+  "Not on our map: 2C and 2D (the beginner runs of Wollis Kids Park) and 6B (Wollis Waldweg), all blue. Short links without a number keep their colour.",
+  "The names above are matched to the map's numbers by position; each has the same colour on every one of our pieces, so nothing changes by it. Höfi-Abfahrt and Weltcup-Abfahrt have pieces of two colours on our map and are left unmatched: they keep what they have. The lifts Mitterhausalm I and II belong to the Planai, not to this resort's lift list."
+ ],
+ "map_names": {
+  "FIS-Abfahrt": "1",
+  "Ennslingalm-Abfahrt": "2",
+  "FIS-Talabfahrt": "1A",
+  "Prenner-Talabfahrt": "2A",
+  "Kaiblingalm-Abfahrt": "8",
+  "Panorama-Abfahrt": "7"
+ }
 }
