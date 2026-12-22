@@ -227,5 +227,8 @@
   "State Street": "2026-12-20: shown on OpenStreetMap's unnamed green way 1305308277 from the foot of Backdoor to Main Street, matched to the 2025-26 trail map against the aerial photos",
   "Waterfall": "2026-12-20: shown on the part of OpenStreetMap's Main Street past the Canyon junction, matched to the 2025-26 trail map against the aerial photos",
   "Zane's": "2026-12-20: drawn by hand as an approximate line from the 2025-26 trail map, the aerial photos and the terrain (extra_trails in the config); rated as the resort rates it"
+ },
+ "map_names": {
+  "Snake Creek Access": "Racecourse (Snake Creek Access)"
  }
 }

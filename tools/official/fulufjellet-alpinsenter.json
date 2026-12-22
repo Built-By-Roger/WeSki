@@ -12,5 +12,8 @@
   "Syndal": 3,
   "Vrang Ola": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "map_names": {
+  "Vran Ola": "Vrang Ola"
+ }
 }

@@ -191,5 +191,9 @@
  },
  "hide": {
   "Course Ancienne Speedski": "an 'old' (ancienne) speed-skiing course added to OpenStreetMap, tagged backcountry; not a run on the resort's list (2026-12-15 hand check)"
- }
+ },
+ "map_names": {
+  "Piste Les Planards": "Planards"
+ },
+ "map_names_note": "Piste Les Planards (1416936109), the 286 m to the base of the Les Esserts - Les Planards lift: the report has Planards and Planards - Esserts, both red. Which of the two this piece belongs to cannot be told; it is red either way."
 }
