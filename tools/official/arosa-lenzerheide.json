@@ -433,7 +433,7 @@
  "notes_2026_27": [
   "20, 23 and 26 were changed from blue to red for 2026/27: the map's page on skimap.org says so and the 2024 map still shows the pieces blue (2026-12-22).",
   "Five unnamed, unrated OpenStreetMap lines (ways 1363845816 to 1363845820) run from the foot of Totälpli over the ridge to the Schwellisee and Innerarosa; the resort's map draws no run there, so they are left out with drop_ways (2026-12-20).",
-  "The first 190 m or so of Crapera (way 30421076), from the foot of 21b to the Scharmoin station, are red 21b on the map; the rest is blue 21c. OpenStreetMap has it as one line, so it needs a cut at the next rebuild (2026-12-22).",
+  "The first 340 m or so of Crapera (way 30421076), from the foot of 21b to the Scharmoin station, are red 21b on the map; the rest is blue 21c. OpenStreetMap has it as one line, so it needs a cut at the next rebuild (2026-12-22).",
   "Kill Bill (black) and Rot zur Alp (red) in Churwalden match the colours the map draws there (82 black, 81a red) and are kept (2026-12-22)."
  ]
 }
