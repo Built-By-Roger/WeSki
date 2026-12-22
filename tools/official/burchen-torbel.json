@@ -1,0 +1,70 @@
+{
+ "source": "the resort's own piste map (moosalpregion.ch/winter/pistenplan, drawn 9/2025) and its snow report (the infosnow.ch list shown on moosalpregion.ch/winter/schneebericht: number, name and colour of all 30 pistes), both read 2026-12-22",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "runs": {
+  "Kinderparadies Bodmen": 1,
+  "Ried": 1,
+  "Brandegga": 2,
+  "Ober Niw Güät": 1,
+  "Unter Niw Güät": 2,
+  "Ronalpa": 1,
+  "Schwinggistall": 1,
+  "Riegetschgrabo": 1,
+  "Moospletsche": 1,
+  "Arb-Chalte Bodo": 3,
+  "Verbindung Ronalp-Unterrat": 1,
+  "Verbindung Ronalp-Moosalp": 1,
+  "Verbindung Gross Läger-Moosbodo": 1,
+  "Z'Niiwu": 2,
+  "Trainingspiste SCBB": 2,
+  "Zäppfuböimji": 2,
+  "Tola": 1,
+  "Grosse Stei": 1,
+  "Unterrat blau": 1,
+  "Unterrat schwarz": 3,
+  "Piste Ramon Zenhäusern": 3,
+  "Kriz": 3,
+  "Verbindung Unterrat-Moosalp": 2,
+  "Üssichts Pischta": 1,
+  "Danihang Traverse": 2,
+  "Danihang": 3,
+  "Panorama Pischta": 2,
+  "Schwenni": 3,
+  "Lüsegga": 3,
+  "Bach": 3
+ },
+ "map_names": {
+  "Unterrat": "Verbindung Ronalp-Unterrat",
+  "Verbindung Gross Lager-Moosbodo": "Verbindung Gross Läger-Moosbodo",
+  "Piste Ramon Zernhäusern": "Piste Ramon Zenhäusern",
+  "Üssichts Pista": "Üssichts Pischta",
+  "Bachpiste": "Bach"
+ },
+ "way_ratings": {
+  "1150148260": 2,
+  "1149526827": 2
+ },
+ "way_ratings_note": "2026-12-22. 1150148260 (259 m, 2075 to 2046 m, from the junction of 12, 13 and 23 down to Moosalp) carries the name of run 12 in OpenStreetMap, but the resort's map draws it red, as the start of run 14: 12 ends at the junction (0.5 km in the resort's list, 405 m on ours without this piece) and 14 is 1.2 km long there against 669 m of Z'Niiwu on ours. 1149526827 (67 m at the chair's bottom station, named Ried) is red on our map and stays red: it lies where the red run 3 comes in.",
+ "not_runs": {
+  "MoosAlbi's Kinderparadies Bodmen": "the children's fun park, not a piste; on our map as MoosAlbis's Kinderparadies Bodmen, blue"
+ },
+ "lifts": [
+  "Ramon Zenhäusern Kinderlift",
+  "Riedlift",
+  "Ronalplift",
+  "Unterratlift",
+  "Moosalplift",
+  "Törbeltallift",
+  "Moosalp Express",
+  "Pinocchio-Lift"
+ ],
+ "lifts_source": "the snow report's lift list",
+ "lifts_explained": {
+  "Pinocchio-Lift": "a small lift for the ski school only; not on our map"
+ },
+ "notes": [
+  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): map and list agree with each other, and every run was also compared by position. One piece is easier on the live map than the resort draws it: 1150148260, blue there and red at the resort.",
+  "The run numbers are not used in `ways`: every run matches by name."
+ ]
+}
