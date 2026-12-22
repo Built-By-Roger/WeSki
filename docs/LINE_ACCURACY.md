@@ -97,6 +97,9 @@ live one) and puts the results on the score card; a failed height gate also stop
    good OpenStreetMap line (Stowe's Townhouse: 0.94 to 0.69), so a lower score means "look", not "the photo is right".
 4. **Tree runs (glades, narrow, overhung; no visible cut): never moved on photo evidence.** A run counts as a tree run
    with `glade`, a name with glade, woods, trees, forest, wald, bois, gully or chute, or a place in a `run_order` list.
+   "Chute" and "gully" name a run's shape, not its trees, and many eastern chutes are ordinary cut trails: a run marked
+   only by one of those two words counts as a tree run only while the photo-cut score of its new line is below 0.6. With a
+   clear cut under the new line it gets the ordinary checks above (owner, 2026-12-22; Holiday Valley's Chute, 0.11 to 0.88).
    `moves` sends every photo-based move of one back ("no visible cut"). Use **neighbour order** instead. From the
    resort's trail map (not to scale) write, in the resort config, one list per group of side by side runs:
    `"run_order": [{"area": "Spruce Peak glades", "source": "2026-27 trail map", "runs": ["A", "B", "C"], "anchors": ["A", "C"],

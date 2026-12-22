@@ -184,6 +184,20 @@ describe('moved lines', () => {
     expect(r.out.rows[0].tree).toBe('no visible cut');
     expect(r.out.problems[0]).toMatch(/not moved on photo evidence/);
   });
+  it('moves a run named "chute" like any cut run when the photo shows a clear cut under its new line', () => {
+    const C = (pts) => run(1, 'Chute', pts);
+    const cutC = (b, a) => [{ osm: 1001, name: 'Chute', cut_before: b, cut_after: a }];
+    const go2 = (c) => check('moves', { before: resort([C(straight(300)), base]), after: resort([C(straight(308)), base]), cut: c });
+    const clear = go2(cutC(0.11, 0.88));
+    expect(clear.out.rows[0].tree).toBeUndefined();
+    expect(clear.out.rows[0].keep).toBe(true);
+    // no clear cut under the new line: still a tree run
+    expect(go2(cutC(0.1, 0.5)).out.rows[0].tree).toBe('no visible cut');
+    // a glade keeps the tree rule whatever the photo says
+    const g = check('moves', { before: resort([run(1, 'Chute Glade', straight(300)), base]),
+      after: resort([run(1, 'Chute Glade', straight(308)), base]), cut: [{ osm: 1001, name: 'Chute Glade', cut_before: 0.1, cut_after: 0.9 }] });
+    expect(g.out.rows[0].tree).toBe('no visible cut');
+  });
   it('lets a tree run move only from a wrong order into its gap', () => {
     const config = { run_order: [{ area: 'Glades', runs: ['Alpha', 'Beta', 'Gamma'] }] };
     const mk = (xb) => [run(1, 'Alpha', straight(300)), run(2, 'Beta', straight(xb)), run(3, 'Gamma', straight(215))];
