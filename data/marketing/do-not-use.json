@@ -1,4 +1,140 @@
 {
   "about": "Mountains the controller has not cleared for posting (a map problem or a held rating): {id, reason, date}. pick.mjs never picks them. See docs/MARKETING_VIDEOS.md.",
-  "mountains": []
+  "mountains": [
+    {
+      "id": "coronet-peak",
+      "reason": "not cleared by the controller (map safety)",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "corralco",
+      "reason": "not cleared by the controller (map safety)",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "touristique-stoneham",
+      "reason": "not cleared by the controller (map safety)",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "pebble-creek",
+      "reason": "not cleared by the controller (map safety)",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "lost-trail",
+      "reason": "not cleared by the controller (map safety)",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "cerro-catedral",
+      "reason": "not cleared by the controller (map safety)",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "la-parva",
+      "reason": "not cleared by the controller (map safety)",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "las-lenas",
+      "reason": "not cleared by the controller (map safety)",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "estacion-esqui-antillanca",
+      "reason": "not cleared by the controller (map safety)",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "cerro-bayo",
+      "reason": "not cleared by the controller (map safety)",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "cerro-castor",
+      "reason": "not cleared by the controller (map safety)",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "chapelco",
+      "reason": "not cleared by the controller (map safety)",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "beidahu",
+      "reason": "not cleared by the controller (map safety)",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "mt-norquay",
+      "reason": "not cleared by the controller (map safety)",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "bansko",
+      "reason": "not cleared by the controller (map safety)",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "engelberg-titlis",
+      "reason": "not cleared by the controller (map safety)",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "reiteralm",
+      "reason": "not cleared by the controller (map safety)",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "muju-deogyusan-muju-deogyusan",
+      "reason": "not cleared by the controller (map safety)",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "pamporovo",
+      "reason": "not cleared by the controller (map safety)",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "alpe-lusia",
+      "reason": "not cleared by the controller (map safety)",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "hochkar",
+      "reason": "not cleared by the controller (map safety)",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "mission-ridge",
+      "reason": "not cleared by the controller (map safety)",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "le-valinouet",
+      "reason": "not cleared by the controller (map safety)",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "folgarida-marilleva",
+      "reason": "not cleared by the controller (map safety)",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "zillertal-arena",
+      "reason": "not cleared by the controller (map safety)",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "planai-hochwurzen",
+      "reason": "not cleared by the controller (map safety)",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "resort-hebei-504760",
+      "reason": "not cleared by the controller (map safety)",
+      "date": "2026-12-22"
+    }
+  ]
 }
