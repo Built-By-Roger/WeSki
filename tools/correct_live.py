@@ -96,7 +96,9 @@ def correct(R, off, cfg):
     for a in R.get("areas") or []:              # the outline of a wide slope is drawn like its run
         if a.get("name") in hardest:
             a["d"] = max(a["d"], hardest[a["name"]])
-    if off:
+    # a map without this mark is listed as not rating-checked in public/data/index.json, and the two must agree: the next
+    # rebuild sets both, so a correction can go live without waiting for a merge
+    if off and R["sources"].get("ratings"):
         R["sources"]["ratings"] = f"{off['source']}, {off['fetched']}: {checked} runs checked"
     return changes, refused
 

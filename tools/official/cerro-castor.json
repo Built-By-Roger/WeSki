@@ -33,7 +33,6 @@
   "Zorro Colorado": 3,
   "Águila Mora": 1
  },
- "scheme": "colour",
  "map_names": {
   "Aguila Mora": "Águila Mora",
   "Los Nires": "Los Ñires",
@@ -53,5 +52,6 @@
    "method": "list"
   }
  ],
- "runs_note": "First rating file, 2026-12-22. The resort has four levels and draws them green (Fácil), blue (Intermedio), red (Difícil) and black (Muy difícil). Its list and its map agree on every run. Connecting roads carry no level there and are left as OpenStreetMap has them: Lobitos, Zorrito Gris, Chingolito, La Lenga. Ratoncitos is on neither (its place looks like Cormoranes, green, on the map): kept as it is. The config sets the scheme to eu so that a red run is drawn red, not as a blue square."
+ "runs_note": "Levels, not colours (2026-12-22): the resort's list and map read green Fácil, blue Intermedio, red Difícil, black Muy difícil. Blue is intermediate here, and a colour file would put it in the lowest level for directions, so green is stored as 0, blue 1, red 2 (shown as a black diamond) and black 3 (double black). First rating file, 2026-12-22. The resort has four levels and draws them green (Fácil), blue (Intermedio), red (Difícil) and black (Muy difícil). Its list and its map agree on every run. Connecting roads carry no level there and are left as OpenStreetMap has them: Lobitos, Zorrito Gris, Chingolito, La Lenga. Ratoncitos is on neither (its place looks like Cormoranes, green, on the map): kept as it is. The config sets the scheme to eu so that a red run is drawn red, not as a blue square.",
+ "blue_black": []
 }

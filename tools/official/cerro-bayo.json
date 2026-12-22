@@ -1,6 +1,6 @@
 {
- "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15; the resort's own run list (cerrobayo.com.ar, estado de pistas), read 2026-12-22",
+ "fetched": "2026-12-22",
  "runs": {
   "4": 1,
   "Cornisa": 2,
@@ -13,7 +13,18 @@
   "Principal": 2,
   "Pudú": 2,
   "Silita": 2,
-  "Tren Fantasma": 2
+  "Tren Fantasma": 2,
+  "T-Bar": 3,
+  "Fuga": 1,
+  "Central": 1,
+  "Media Luna": 1,
+  "9": 1,
+  "18": 1,
+  "Conexión 1200": 1,
+  "Conexión 18": 1,
+  "Camino Provinciales": 1,
+  "Conexión 1500": 0
  },
- "scheme": "colour"
+ "runs_note": "Levels, not colours (2026-12-22): the resort's own run list (cerrobayo.com.ar, read 2026-12-22) has Fácil, Intermedio, Difícil and Muy difícil, and calls Pista 4 Intermedio, which its map draws blue. Blue is intermediate here, and a colour file would put it in the lowest level for directions, so green is stored as 0, blue 1, red 2 (shown as a black diamond) and black 3 (double black). Added from that list: T-Bar (Muy difícil), Fuga, Central, Media Luna, 9, 18, Conexión 1200, Conexión 18 and Camino Provinciales (Intermedio), Conexión 1500 (Fácil).",
+ "blue_black": []
 }

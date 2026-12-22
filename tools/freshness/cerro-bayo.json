@@ -4,16 +4,16 @@
  "trail_map": {
   "season": null,
   "year": null,
-  "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
+  "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15; the resort's own run list (cerrobayo.com.ar, estado de pistas), read 2026-12-22",
   "url": null,
   "skimap_area": "1123",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
-  "fetched": "2026-12-15"
+  "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15; the resort's own run list (cerrobayo.com.ar, estado de pistas), read 2026-12-22",
+  "fetched": "2026-12-22"
  },
  "osm": {
   "built": "2026-12-13"

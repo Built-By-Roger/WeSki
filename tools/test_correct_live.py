@@ -146,13 +146,19 @@ class WholeMap(unittest.TestCase):
                         self.assertEqual(again, R)
 
     def test_only_ratings_change(self):
-        R = live(run("A", 1, pts=[1, 2], len=50))
+        R = live(run("A", 1, pts=[1, 2], len=50), sources={"ratings": "old"})
         before = copy.deepcopy(R)
         cl.correct(R, colours(A=3), EU)
         self.assertEqual(R["graph"], before["graph"])
         self.assertEqual({k: R["trails"][0][k] for k in ("pts", "len", "name", "osm")},
                          {k: before["trails"][0][k] for k in ("pts", "len", "name", "osm")})
         self.assertIn("1 runs checked", R["sources"]["ratings"])
+
+    def test_a_map_without_the_rating_checked_mark_does_not_get_it(self):
+        # public/data/index.json must agree with the map, and only a merge changes it: a correction must not wait for one
+        R = live(run("A", 1))
+        cl.correct(R, levels(A=2), {})
+        self.assertNotIn("ratings", R["sources"])
 
 
 if __name__ == "__main__":

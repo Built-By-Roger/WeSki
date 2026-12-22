@@ -3,7 +3,6 @@
  "name": "Las Leñas",
  "region": "Mendoza, Argentina",
  "tz": "America/Argentina/Mendoza",
- "scheme": "eu",
  "auto": true,
  "area_osm": "way/934103782",
  "include_ways": [

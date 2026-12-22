@@ -4,7 +4,6 @@
  "region": "Tierra del Fuego, Argentina",
  "tz": "America/Argentina/Ushuaia",
  "auto": true,
- "scheme": "eu",
  "area_osm": "way/934046989",
  "include_ways": [
   222220883,

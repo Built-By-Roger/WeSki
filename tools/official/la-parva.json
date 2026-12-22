@@ -1,7 +1,6 @@
 {
  "source": "https://laparva.cl/es/reporte-de-montana/pistas-y-andariveles/ (the resort's run list, levels P principiante, I intermedio, A avanzado, E experto; read 2026-12-22); colours checked against https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map, green principiante, blue intermedio, red difícil, black experto; read 2026-12-22)",
  "fetched": "2026-12-22",
- "scheme": "colour",
  "runs": {
   "A Telesilla Fabres": 2,
   "Agua Viva": 2,
@@ -14,7 +13,7 @@
   "Camino Mirador": 2,
   "Camino la Bandera": 1,
   "Capacho": 2,
-  "Choroy": 4,
+  "Choroy": 3,
   "Cresta del Gallo": 2,
   "Descenso": 3,
   "Estadio Flores": 2,
@@ -36,7 +35,7 @@
   "Nevada": 2,
   "Osito": 0,
   "Parva Chica": 1,
-  "Picaflor": 4,
+  "Picaflor": 3,
   "Pioneros": 3,
   "Piuquenes": 1,
   "Quebrada Flores": 2,
@@ -89,5 +88,6 @@
    }
   }
  ],
- "runs_note": "First rating file, 2026-12-22. Levels from the resort's run list mapped to colours (P green, I blue, A red, E black), as the resort's own map colours them; where the list and the map differ the harder is kept: La Paloma (list P, map red) and Quebrada Verde (list A, map black). Names only on the map (Vegas Norte, Vegas Sur, Travesía, the Camino runs, A Telesilla Fabres, Tórtolas Sur, La Muela Baja) take the map's colour. Picaflor and Choroy are the map's off-piste zones (Zona Fuera de Pista) and stay ski routes. Nevada Bajo, Media and Alto are OpenStreetMap's pieces of Nevada; Pioneros Alto of Pioneros. Not drawn, as OpenStreetMap has no line for them: Camino La Muela, Estadio Nevada, Estadio Quebrada Verde, Estadio Vegas Norte, Estadio Vegas Sur, Golondrina, La Muela Baja, Tórtolas Sur. OpenStreetMap runs on neither the list nor the map (58, Conejito, El Don, Escape, Esperanza, Estadio 3.100, JC, La Muela Sur, Las Flores, Mahuida, Manantiales, Súper Amarillo) are shown only as linking pieces or faded as unofficial, by the build's existence rule."
+ "runs_note": "Levels, not colours (2026-12-22): the resort's run list and map read green Principiante, blue Intermedio, red Avanzado, black Experto. Blue is intermediate here, and a colour file would put it in the lowest level for directions, so green is stored as 0, blue 1, red 2 (shown as a black diamond) and black 3 (double black). Ski routes are 3 as well: Choroy, Picaflor. First rating file, 2026-12-22. Levels from the resort's run list mapped to colours (P green, I blue, A red, E black), as the resort's own map colours them; where the list and the map differ the harder is kept: La Paloma (list P, map red) and Quebrada Verde (list A, map black). Names only on the map (Vegas Norte, Vegas Sur, Travesía, the Camino runs, A Telesilla Fabres, Tórtolas Sur, La Muela Baja) take the map's colour. Picaflor and Choroy are the map's off-piste zones (Zona Fuera de Pista) and stay ski routes. Nevada Bajo, Media and Alto are OpenStreetMap's pieces of Nevada; Pioneros Alto of Pioneros. Not drawn, as OpenStreetMap has no line for them: Camino La Muela, Estadio Nevada, Estadio Quebrada Verde, Estadio Vegas Norte, Estadio Vegas Sur, Golondrina, La Muela Baja, Tórtolas Sur. OpenStreetMap runs on neither the list nor the map (58, Conejito, El Don, Escape, Esperanza, Estadio 3.100, JC, La Muela Sur, Las Flores, Mahuida, Manantiales, Súper Amarillo) are shown only as linking pieces or faded as unofficial, by the build's existence rule.",
+ "blue_black": []
 }

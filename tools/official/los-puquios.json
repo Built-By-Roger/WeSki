@@ -9,5 +9,6 @@
   "Slalom alto": 1,
   "Slalom medio": 1
  },
- "scheme": "colour"
+ "runs_note": "Levels, not colours (2026-12-22): the resort's 2025 map (skimap.org 34511) draws green, blue and red without words, so its blue is taken as intermediate, the harder reading. Blue is intermediate here, and a colour file would put it in the lowest level for directions, so green is stored as 0, blue 1, red 2 (shown as a black diamond) and black 3 (double black).",
+ "blue_black": []
 }

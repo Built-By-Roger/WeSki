@@ -4,7 +4,7 @@
  "runs": {
   "El Coipo": 3,
   "El Cóndor": 2,
-  "El Lobo": 4,
+  "El Lobo": 3,
   "El Peuco": 1,
   "El Puma": 3,
   "El Zorro": 1,
@@ -12,6 +12,6 @@
   "La Loma": 1,
   "Variante La Loma": 2
  },
- "scheme": "colour",
- "runs_note": "El Puma raised from red to black 2026-12-22: the resort's piste report (antillanca.cl/reporte-de-pistas/) lists Puma as Negra, its 2026 map (antillanca.cl/ski-y-montana/mapa-de-pistas/) draws it red; the harder is kept. The report lists Coipo as blue and Variante Loma as blue where the map draws black and red, and Lobo as red where the map marks it off-piste for experts: the harder is kept for all three."
+ "runs_note": "Levels, not colours (2026-12-22): the resort's own map page (antillanca.cl, 2026) reads green Principiante, blue Intermedia, red Avanzada, black Experto. Blue is intermediate here, and a colour file would put it in the lowest level for directions, so green is stored as 0, blue 1, red 2 (shown as a black diamond) and black 3 (double black). Ski routes are 3 as well: El Lobo. El Puma raised from red to black 2026-12-22: the resort's piste report (antillanca.cl/reporte-de-pistas/) lists Puma as Negra, its 2026 map (antillanca.cl/ski-y-montana/mapa-de-pistas/) draws it red; the harder is kept. The report lists Coipo as blue and Variante Loma as blue where the map draws black and red, and Lobo as red where the map marks it off-piste for experts: the harder is kept for all three.",
+ "blue_black": []
 }
