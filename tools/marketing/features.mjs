@@ -158,13 +158,21 @@ const FEATURES = {
     caption: 'Where should we ski this weekend? 🤔 SkiWithMe scores every mountain for every day, so the best pick comes first. Today\'s and tomorrow\'s score are free; the full 7-day forecast for every mountain comes with a SkiWithMe Pass. Where are you skiing this weekend? 👇 Plus live tracking of you and your friends on the 3D map and your ski stats, all in one app. Link in bio.\n#skiing #snowboarding #skiforecast #vermont #newengland',
     cover: 6.2,
     weather: true,
-    caps: [{ from: 2.2, to: 6.6, h: 'Every mountain, <b>scored</b>', p: 'Sort by any day: the top pick comes first', small: 'Full 7-day forecast with a SkiWithMe Pass' }],
+    caps: [
+      { from: 2.2, to: 6.6, h: 'Every mountain, <b>scored</b>', p: 'Sort by any day: the top pick comes first', small: 'Full 7-day forecast with a SkiWithMe Pass' },
+      // the day's figures are a forecast: say so, with the date (from the app's "Sorted by" line); gone before the end-card fade (8.5 s)
+      { from: 6.9, to: 8.5, low: true, h: 'Forecast for <b class="fcday">the weekend</b>' },
+    ],
     steps: [
       { at: 1.6, tap: '#tabs [data-tab="forecast"]' },
       // the weekend's next day (tomorrow when today is Saturday): the app sorts the list by it
       { at: 4.2, tap: async (page) => ({ sel: '#sheet [data-act="fc-sort"]', nth: await page.evaluate(weekendCol) }) },
       // the top pick's score on that day (the first row now): the day's detail opens
-      { at: 6.8, tap: async (page) => ({ sel: '#sheet [data-act="fc-day"]', nth: await page.evaluate(weekendCol) }) },
+      { at: 6.8, tap: async (page) => ({ sel: '#sheet [data-act="fc-day"]', nth: await page.evaluate(() => {
+        const m = /Sorted by ([A-Z][a-z]{2}, [A-Z][a-z]{2} \d{1,2})/.exec(document.querySelector('#sheet').textContent);
+        if (!m) throw new Error('forecast: no "Sorted by" date on screen');
+        document.querySelectorAll('#mk .fcday').forEach((b) => { b.textContent = m[1]; });
+      }).then(() => page.evaluate(weekendCol)) }) },
     ],
   },
   offline: {
