@@ -1422,6 +1422,8 @@ def repair_edges(h, depth=3):
 
 def coarse_elev(xs, ys, crs, Z=12):
     """Elevation at projected points from the Mapzen/AWS Terrarium tiles (about 30 m)."""
+    if os.environ.get("WESKI_OFFLINE"):   # tools/pipeline.py --offline
+        raise SystemExit("build_data.py: the terrain has holes and filling them downloads Terrarium tiles: refused with --offline")
     import io
     import urllib.request
     from PIL import Image
