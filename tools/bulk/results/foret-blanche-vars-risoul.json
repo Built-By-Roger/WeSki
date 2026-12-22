@@ -12,7 +12,7 @@
  "official": [
   179,
   159,
-  2
+  0
  ],
  "terrain_res": 1,
  "terrain_shares": {
@@ -21,7 +21,7 @@
  "notes": [
   "the resort's outline relation/17247901 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)"
  ],
- "seconds": 83,
+ "seconds": 106,
  "failed": null,
  "built": "2026-12-22"
 }
