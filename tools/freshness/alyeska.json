@@ -2,13 +2,13 @@
  "id": "alyeska",
  "name": "Alyeska",
  "trail_map": {
-  "season": null,
-  "year": null,
+  "season": "2024-25",
+  "year": 2024,
   "source": "Alyeska winter trail map by James Niehues (skimap.org/skimaps/view/27953, page 2), read by hand at 250 dpi",
-  "url": null,
+  "url": "https://files.skimap.org/9ivf128tdjfs9r0quu75yplfd2by.pdf",
   "skimap_area": "552",
   "skimap_map": "27953",
-  "read_on": "2026-11-23"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
@@ -16,17 +16,17 @@
   "fetched": "2026-11-23"
  },
  "osm": {
-  "built": "2026-11-24"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "USGS 3DEP elevation (public domain) (10 m national model 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "naip"
  },
  "hand_check": {
-  "date": null,
+  "date": "2026-12-22",
   "note": null
  },
  "questions": [],
