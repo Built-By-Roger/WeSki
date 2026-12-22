@@ -1,6 +1,6 @@
 {
- "source": "Hochzillertal-Hochfügen-Spieljoch interactive map data (winter.intermaps.com/hochzillertal_spieljoch/data, from hochzillertal.com's piste panorama): piste number, name and difficulty; three numbered runs matched by position near lifts",
- "fetched": "2026-12-15",
+ "source": "the resorts' own leaflet 'Pisten- & Skibusplan Winter 2024/25' (PDF, sitour, copy on skimap.org 30894) and the same map as published in 2026 (skimap.org 44169): number and line colour of every run, matched to our lines by run number (OpenStreetMap's ref) and position, 2026-12-22",
+ "fetched": "2026-12-22",
  "runs": {
   "6 KSB Holzalm Berg zu Tal": 2,
   "6er Neuhütten": 2,
@@ -29,36 +29,93 @@
   "Zirbenlift - leicht": 1
  },
  "scheme": "colour",
- "numbers": {
-  "13": 1,
-  "15": 1,
-  "5": 2
- },
  "changes": [
   {
    "run": "Stephan Eberharter Goldpiste",
    "from": 2,
    "to": 3,
-   "source": "https://www.hochzillertal.com/skiregion/lifte-und-pisten and https://www.hochzillertal.com/ (the resort's own pages, read 2026-12-22: \"Talabfahrt Kaltenbach Stephan Eberharter Goldpiste\", \"Talabfahrt Skiroute Aschau\"); the resort's trail map (sitour artwork, skimap.org 44169): run 1 black down to Kaltenbach, 17 drawn as a dashed ski route with a diamond beside the black Talabfahrt Aschau",
+   "source": "https://www.hochzillertal.com/skiregion/lifte-und-pisten and https://www.hochzillertal.com/ (the resort's own pages, read 2026-12-22: \"Talabfahrt Kaltenbach Stephan Eberharter Goldpiste\", \"Talabfahrt Skiroute Aschau\"); the resort's trail map (sitour artwork, skimap.org 44169): run 1 black above the mid-station and red below it, 17 drawn as a dashed ski route with a diamond beside the black Talabfahrt Aschau",
    "date": "2026-12-22",
-   "method": "OpenStreetMap's unnamed lowest piece of run 1, from below the mid-station down to Kaltenbach (way 563462049, ref 1, intermediate there), is the resort's valley run to Kaltenbach, the Stephan Eberharter Goldpiste (black on this list since 2026-12-15 and on the trail map): named and rated with the rest of it. The short unnamed link at the mid-station (way 30326642) stays as OpenStreetMap has it"
+   "method": "OpenStreetMap's unnamed lowest piece of run 1, from below the mid-station down to Kaltenbach (way 563462049, ref 1, intermediate there), is the resort's valley run to Kaltenbach, the Stephan Eberharter Goldpiste (black on this list since 2026-12-15 and on the trail map): named and rated with the rest of it. The short unnamed link at the mid-station (way 30326642) stays as OpenStreetMap has it. Corrected 2026-12-22: the trail map draws run 1 red below the mid-station, not black; black is kept, because the resort's page gives the whole valley run one name and the upper part is black"
   },
   {
    "run": "Skiroute Aschau",
    "from": 1,
    "to": 4,
-   "source": "https://www.hochzillertal.com/skiregion/lifte-und-pisten and https://www.hochzillertal.com/ (the resort's own pages, read 2026-12-22: \"Talabfahrt Kaltenbach Stephan Eberharter Goldpiste\", \"Talabfahrt Skiroute Aschau\"); the resort's trail map (sitour artwork, skimap.org 44169): run 1 black down to Kaltenbach, 17 drawn as a dashed ski route with a diamond beside the black Talabfahrt Aschau",
+   "source": "https://www.hochzillertal.com/skiregion/lifte-und-pisten and https://www.hochzillertal.com/ (the resort's own pages, read 2026-12-22: \"Talabfahrt Kaltenbach Stephan Eberharter Goldpiste\", \"Talabfahrt Skiroute Aschau\"); the resort's trail map (sitour artwork, skimap.org 44169): run 1 black above the mid-station and red below it, 17 drawn as a dashed ski route with a diamond beside the black Talabfahrt Aschau",
    "date": "2026-12-22",
    "method": "OpenStreetMap's Skiroute 17 blau (way 748405241, easy there) is the resort's Talabfahrt Skiroute Aschau, a ski route: named as the resort names it and shown as a ski route"
+  },
+  {
+   "run": "unnamed run from 1+2 under the Holzalm lift to the start of blue 5",
+   "way": "50286475",
+   "from": 1,
+   "to": 2,
+   "source": "the resorts' own leaflet 'Pisten- & Skibusplan Winter 2024/25' (PDF, sitour, copy on skimap.org 30894) and the same map as published in 2026 (skimap.org 44169): number and line colour of every run",
+   "date": "2026-12-22",
+   "method": "line colour, matched by position",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the 2026 map and our lines without names or colours",
+    "date": "2026-12-22",
+    "read": "unnumbered, red (sure); blue 5 begins only at its lower end"
+   }
+  },
+  {
+   "run": "unnamed link from red 8 under the 8er Jet to the bottom of the Zillertal Shuttle",
+   "way": "48094819",
+   "from": 1,
+   "to": 3,
+   "source": "the resorts' own leaflet 'Pisten- & Skibusplan Winter 2024/25' (PDF, sitour, copy on skimap.org 30894) and the same map as published in 2026 (skimap.org 44169): number and line colour of every run",
+   "date": "2026-12-22",
+   "method": "line colour, matched by position; both editions of the map draw it black",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 3,
+    "by": "a helper given only the 2026 map and our lines without names or colours",
+    "date": "2026-12-22",
+    "read": "thin black arc from beside the Pfaffenbühel III label to the Shuttle bottom (likely)"
+   }
+  },
+  {
+   "run": "unnamed run from blue 7 to run Z and the black 7",
+   "way": "30284767",
+   "from": 2,
+   "to": 3,
+   "source": "the resorts' own leaflet 'Pisten- & Skibusplan Winter 2024/25' (PDF, sitour, copy on skimap.org 30894) and the same map as published in 2026 (skimap.org 44169): number and line colour of every run",
+   "date": "2026-12-22",
+   "method": "line colour, matched by position: it leaves blue 7 and leads into both black 7 lines, as the lower branch of black 16 does; red 7 does not touch blue 7 there. OpenStreetMap has it as red 7",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 3,
+    "by": "a helper given only the 2026 map and our lines without names or colours",
+    "date": "2026-12-22",
+    "read": "16, lower branch, black (likely)"
+   }
   }
  ],
  "notes": [
-  "2026-12-22 changes use the resort's own pages and trail map only; the resort's site has no typed piste or lift list (only totals and an embedded panorama), so no lift list is stored",
-  "Fun Line Hochfügen, DSL Pfaffenbühel Berg zu Tal and OpenStreetMap's numbered unnamed pieces keep OpenStreetMap's ratings"
+  "2026-12-22 hand check. This replaces a list from Intermaps, which is no longer used. The names in `runs` are OpenStreetMap's; each rating is the colour the resorts' own map gives that run's number. Three unnamed pieces get harder (`changes`); nothing gets easier.",
+  "Harder on ours than on the map, and kept, because the map gives no name to match: run 1 below the mid-station (563462049) and its outer loop (149583416), black here and red there; Fun Line Hochfügen (564077147, 1145433612), black and red here and blue there; the top part of Mizunbahn schwer (1052013664), black here and red there down to the Wimbachexpress.",
+  "Not clearly drawn on the map, OpenStreetMap's rating kept: 30123837 (blue) and 1466714708 (red).",
+  "The Spieljoch is on the same leaflet but is not on this map.",
+  "The resort's site has no typed piste or lift list (only totals and an embedded Intermaps panorama, which is not used), so no lift list is stored."
  ],
  "way_ratings": {
   "748405241": 4,
-  "563462049": 3
+  "563462049": 3,
+  "50286475": 2,
+  "48094819": 3,
+  "30284767": 3,
+  "31893362": 1,
+  "1466714710": 1,
+  "1466714711": 1,
+  "1466714719": 1,
+  "381123925": 1,
+  "381123926": 1,
+  "777324297": 2,
+  "777324298": 2
  },
- "way_ratings_note": "2026-12-22: the same two runs as in `changes`, by way id, so that the live map can be corrected while it still has OpenStreetMap's names: 748405241 is the resort's Talabfahrt Skiroute Aschau (a ski route), 563462049 the lowest piece of the Stephan Eberharter Goldpiste (black)."
+ "way_ratings_note": "2026-12-22: the runs in `changes`, by way id. the same two runs as in `changes`, by way id, so that the live map can be corrected while it still has OpenStreetMap's names: 748405241 is the resort's Talabfahrt Skiroute Aschau (a ski route), 563462049 the lowest piece of the Stephan Eberharter Goldpiste (black). The runs called only 13, 15 and 5 on our map are rated by way id too, because the leaflet uses 13 and 5 in more than one colour (13 is red and black at the Wedelexpress, blue in Hochfügen); ratings unchanged."
 }
