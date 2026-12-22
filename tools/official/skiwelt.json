@@ -387,5 +387,110 @@
   "Babylift Kelchsau": "Kelchsau: a separate small lift area reached by road, outside this map (as for its runs under elsewhere)",
   "Hochfeld": "Schwoich: a separate village lift area (Hochfeld) reached by road, outside this map (as for its runs under elsewhere)",
   "Übungslift Hochfeld": "Schwoich: a separate village lift area (Hochfeld) reached by road, outside this map (as for its runs under elsewhere)"
- }
+ },
+ "way_ratings": {
+  "329578560": 4,
+  "391480866": 4,
+  "325799561": 4,
+  "127000123": 4,
+  "155182814": 4,
+  "196812687": 4,
+  "196812688": 4,
+  "448478286": 4,
+  "1390216831": 4,
+  "400070716": 4
+ },
+ "way_ratings_note": "2026-12-22, SkiWelt piste map 2026-27 (skimap.org 49343): 31, 80c and 80d are ski routes on the map (red dashed, Skiroute in the legend), and so are the two unnumbered ones at Westendorf, Hampfer and Schrandl, which the KitzSki list also has as ski routes.",
+ "changes": [
+  {
+   "run": "Skiroute 31",
+   "way": 329578560,
+   "from": 2,
+   "to": 4,
+   "source": "SkiWelt piste map 2026-27 (skimap.org 49343)",
+   "date": "2026-12-22",
+   "method": "number or position on the map; harder"
+  },
+  {
+   "run": "Skiroute Schrandl",
+   "way": 391480866,
+   "from": 2,
+   "to": 4,
+   "source": "SkiWelt piste map 2026-27 (skimap.org 49343)",
+   "date": "2026-12-22",
+   "method": "number or position on the map; harder"
+  },
+  {
+   "run": "Skiroute Hampfer",
+   "way": 325799561,
+   "from": 2,
+   "to": 4,
+   "source": "SkiWelt piste map 2026-27 (skimap.org 49343)",
+   "date": "2026-12-22",
+   "method": "number or position on the map; harder"
+  },
+  {
+   "run": "Skiroute 80c nach Ellmau",
+   "way": 127000123,
+   "from": 2,
+   "to": 4,
+   "source": "SkiWelt piste map 2026-27 (skimap.org 49343)",
+   "date": "2026-12-22",
+   "method": "number or position on the map; harder"
+  },
+  {
+   "run": "Skiroute 80c nach Ellmau",
+   "way": 155182814,
+   "from": 2,
+   "to": 4,
+   "source": "SkiWelt piste map 2026-27 (skimap.org 49343)",
+   "date": "2026-12-22",
+   "method": "number or position on the map; harder"
+  },
+  {
+   "run": "Skiroute 80c nach Ellmau",
+   "way": 196812687,
+   "from": 2,
+   "to": 4,
+   "source": "SkiWelt piste map 2026-27 (skimap.org 49343)",
+   "date": "2026-12-22",
+   "method": "number or position on the map; harder"
+  },
+  {
+   "run": "Skiroute 80c nach Ellmau",
+   "way": 196812688,
+   "from": 2,
+   "to": 4,
+   "source": "SkiWelt piste map 2026-27 (skimap.org 49343)",
+   "date": "2026-12-22",
+   "method": "number or position on the map; harder"
+  },
+  {
+   "run": "Skiroute 80c nach Ellmau",
+   "way": 448478286,
+   "from": 2,
+   "to": 4,
+   "source": "SkiWelt piste map 2026-27 (skimap.org 49343)",
+   "date": "2026-12-22",
+   "method": "number or position on the map; harder"
+  },
+  {
+   "run": "Skiroute 80c nach Ellmau",
+   "way": 1390216831,
+   "from": 2,
+   "to": 4,
+   "source": "SkiWelt piste map 2026-27 (skimap.org 49343)",
+   "date": "2026-12-22",
+   "method": "number or position on the map; harder"
+  },
+  {
+   "run": "Skiroute 80d Jägerhütte bis Einmüdnung 80c",
+   "way": 400070716,
+   "from": 2,
+   "to": 4,
+   "source": "SkiWelt piste map 2026-27 (skimap.org 49343)",
+   "date": "2026-12-22",
+   "method": "number or position on the map; harder"
+  }
+ ]
 }
