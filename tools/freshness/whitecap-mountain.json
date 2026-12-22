@@ -2,13 +2,13 @@
  "id": "whitecap-mountain",
  "name": "Whitecap Mountain",
  "trail_map": {
-  "season": null,
-  "year": null,
+  "season": "2022-23",
+  "year": 2022,
   "source": "Whitecap Mountains trail map (skimap.org map 23071, the resort's own map)",
-  "url": null,
+  "url": "https://whitecapresort.com/images//WhitecapMountains-Big.pdf",
   "skimap_area": "158",
   "skimap_map": "23071",
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
@@ -26,8 +26,8 @@
   "source": "naip"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "json only: the five South Pole glades listed (double black, as drawn); four spellings matched; no rating changes"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
