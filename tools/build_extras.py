@@ -9,8 +9,12 @@ usage: build_extras.py <public/data/<resort id> dir>
 import io
 import json
 import math
+import os
 import sys
 import urllib.request
+
+if os.environ.get("WESKI_OFFLINE"):   # tools/pipeline.py --offline: this step downloads, so it must not run
+    raise SystemExit("build_extras.py: refused with --offline (WESKI_OFFLINE is set): it downloads terrain tiles")
 
 import numpy as np
 from PIL import Image

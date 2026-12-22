@@ -24,6 +24,9 @@ import os
 import struct
 import sys
 
+if os.environ.get("WESKI_OFFLINE"):   # tools/pipeline.py --offline: this step downloads, so it must not run
+    raise SystemExit("build_landcover.py: refused with --offline (WESKI_OFFLINE is set): it downloads land cover")
+
 import numpy as np
 import rasterio
 from rasterio.enums import Resampling
