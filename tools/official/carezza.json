@@ -23,5 +23,9 @@
   "55a Variante Latemarwiesen - 55a Variante Prati di Latemar": 1,
   "56 Le Pope": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "329615098": 2
+ },
+ "way_ratings_note": "23 Variante Monte Coronelle carries the number of the listed 23 Monte Coronelle, red. The list has no rating of its own for the variant, so it takes that of its number."
 }

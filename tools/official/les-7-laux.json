@@ -73,5 +73,9 @@
   "Souchette supérieure": 1,
   "Vallons du Pra": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "559878028": 2
+ },
+ "way_ratings_note": "Oursière without a part name: the resort lists Oursière supérieure and Oursière inférieure, both red, so it is red whichever part it is."
 }

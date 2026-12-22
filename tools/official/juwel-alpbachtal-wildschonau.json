@@ -148,7 +148,8 @@
   "Skiroute 27 Thierbach": "Skiroute Thierbach",
   "Skiroute 28 Mühltal": "Skiroute Mühltal",
   "Skiroute 68": "Skiroute Steilhang",
-  "Gernalmabfahrt": "Gernalm Abfahrt"
+  "Gernalmabfahrt": "Gernalm Abfahrt",
+  "Schatzberg": "Schatzberg Abfahrt"
  },
  "runs_note": "First rating file, 2026-12-22, from the resort's own piste list (numbers, names, leicht blue / mittel red / schwer black, Skiroute). OpenStreetMap names most runs only by their number, so the list is keyed by number as well as by name; where one name covers numbers of two levels (Hahnkopf Abfahrt 7 and 8, Horn Abfahrt 53 and 54, Mulden Abfahrt 62 and 62b) it is matched by number only. OpenStreetMap's Baumgarten covers the list's 56 Baumgarten Abfahrt I and 57 Baumgarten Abfahrt II, both mittel, so it is rated red under that name; its Gernalmabfahrt is the list's 12 Gernalm Abfahrt. OpenStreetMap's 'Schatzberg' and 'Gipfelabfahrt' pieces are not matched to one number (the list has 2 Schatzberg Abfahrt, and Gipfel Abfahrt I, II and I+II (9 to 11, red) beside the black 16 Gipfel Abfahrt; Gipfelabfahrt lies by 10 and 11, so it is not taken for 16: not_same), and they keep OpenStreetMap's ratings. The 2025 panorama (skimap.org 41547) carries no numbers; it was used only to see that the lines exist.",
  "not_same": [

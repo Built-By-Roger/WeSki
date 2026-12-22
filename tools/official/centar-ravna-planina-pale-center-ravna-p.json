@@ -8,5 +8,11 @@
  "lifts": [
   "Gondola (G1 polazna - G2 izlazna)",
   "Ski lift (L1 polazna - L2 izlazna)"
- ]
+ ],
+ "way_ratings": {
+  "750029188": 2,
+  "750928518": 2,
+  "753408120": 2
+ },
+ "way_ratings_note": "The pieces that OpenStreetMap numbers \"1, 2\" are shared by runs 1 (red) and 2, and take the harder of the two."
 }

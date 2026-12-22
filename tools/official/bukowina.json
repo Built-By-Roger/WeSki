@@ -107,5 +107,10 @@
    "method": "feed"
   }
  ],
- "runs_note": "The feed lists 71 runs by lift. Its difficultyLevel field says BLUE for every run, so the rating is read from its type field (EASY, MEDIUM, HARD), which matches OpenStreetMap on every numbered run. 12C and 12D are marked as freeride trails (rated MEDIUM). Not in OpenStreetMap: D (lift 5, 245 m), S and 14B (lift 14), the playground slopes 1D, 2D, 7E and the training slopes 17A, 7D. OpenStreetMap's Z (384 m) is not on the feed. The feed has no piste map: the resort's published maps (bukovel.com/uk/information/maps, skimap 46857 and 46858) are summer and village maps."
+ "runs_note": "The feed lists 71 runs by lift. Its difficultyLevel field says BLUE for every run, so the rating is read from its type field (EASY, MEDIUM, HARD), which matches OpenStreetMap on every numbered run. 12C and 12D are marked as freeride trails (rated MEDIUM). Not in OpenStreetMap: D (lift 5, 245 m), S and 14B (lift 14), the playground slopes 1D, 2D, 7E and the training slopes 17A, 7D. OpenStreetMap's Z (384 m) is not on the feed. The feed has no piste map: the resort's published maps (bukovel.com/uk/information/maps, skimap 46857 and 46858) are summer and village maps.",
+ "way_ratings": {
+  "407472549": 1,
+  "247673996": 1
+ },
+ "way_ratings_note": "Stretches that two runs share take the harder of the two: 12A (red) with 12B (blue), and 15A (red) with 15E (blue)."
 }
