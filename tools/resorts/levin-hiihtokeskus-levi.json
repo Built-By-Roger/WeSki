@@ -31,7 +31,6 @@
   1101784316,
   1378406779,
   1378406780,
-  1378406781,
   1574240098
  ],
  "osm_bbox": [
@@ -58,5 +57,8 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "drop_ways": {
+  "1378406781": "Gondola Magic Carpet: a carpet lift at the Gondola 2000 base (Race Point) that is neither on the resort's 2026-2027 slope map nor in its lift table (children's lifts there: Taalo, Leevilandia, Utsu, Front slopes)"
  }
 }

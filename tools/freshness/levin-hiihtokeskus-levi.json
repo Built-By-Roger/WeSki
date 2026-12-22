@@ -2,18 +2,21 @@
  "id": "levin-hiihtokeskus-levi",
  "name": "Levin hiihtokeskus, Levi",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": null,
-  "url": null,
+  "source": "Levi Ski Resort's own SLOPE MAP 2026-2027 (pocket map PDF)",
+  "url": "https://skiresort.levi.fi/hubfs/assets/WinterMaps/LEVItaskurinnekartta_2025-26.pdf",
   "skimap_area": null,
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-22"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "Levi Ski Resort's own SLOPE MAP 2026-2027 (pocket map PDF skiresort.levi.fi/hubfs/assets/WinterMaps/LEVItaskurinnekartta_2025-26.pdf, page 1; the PDF was made 2026-10-26 and changed 2026-11-20, and the _2026-27 address serves the same file)",
+  "fetched": "2026-12-22"
+ },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"
@@ -23,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-22",
+  "note": "every numbered slope sign and the lift table read from the resort's 2026-2027 slope map; ratings matched by number (OSM ref); 7.3, 1-5 and 8.3 pieces made harder; Gondola Magic Carpet hidden"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

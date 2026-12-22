@@ -350,7 +350,7 @@ def check(rid):
         named = {number_of(o) for o in off["runs"] if key(o) in seen or loose(o) in seen
                  or o in same or o in notr or o in away}
         lost = sorted((k for k in off["numbers"] if (k.lower().lstrip("0") or "0") not in got and k.lower() not in named
-                       and k not in same and k not in notr and k not in away), key=lambda k: (int(re.match(r"\d+", k).group()), k))
+                       and k not in same and k not in notr and k not in away), key=lambda k: (int(re.match(r"\d*", k).group() or 10**6), k))
         print(f"  numbered runs on the resort's list: {len(off['numbers'])}, numbers not found on the map "
               f"({len(lost)}): {', '.join(lost)}")
     print(f"{rid}: {len(off['runs'])} official runs, {len(seen)} matched on the map, {len(diff)} with a different rating")

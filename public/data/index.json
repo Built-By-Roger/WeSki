@@ -13719,10 +13719,10 @@
   "top": 528,
   "base": 198,
   "trails": 8,
-  "lifts": 27,
+  "lifts": 26,
   "zones": true,
-  "bytes": 1342134,
-  "checked": false,
+  "bytes": 1353925,
+  "checked": true,
   "coarse": true,
   "ext": [
    4830,
