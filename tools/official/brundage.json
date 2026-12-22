@@ -1,6 +1,6 @@
 {
  "source": "Brundage Mountain trail maps 2025-26 frontside and Beartopia, 2024-25 Hidden Valley and Lakeview Bowl (brundage.com/winter-maps), read by hand",
- "fetched": "2026-11-18",
+ "fetched": "2026-12-22",
  "runs": {
   "45th Parallel": 1,
   "Alpine": 1,
@@ -79,5 +79,6 @@
   "Easy Rider Conveyor",
   "Easy Street Triple Chair"
  ],
- "lifts_source": "Brundage Mountain 2025-26 front side map (skimap.org map 45848) and Beartopia map (skimap.org map 43963), lift labels read by hand; the Lakeview Bowl lift is on the separate Lakeview Bowl map, not read for this list"
+ "lifts_source": "Brundage Mountain 2025-26 front side map (skimap.org map 45848) and Beartopia map (skimap.org map 43963), lift labels read by hand; the Lakeview Bowl lift is on the separate Lakeview Bowl map, not read for this list",
+ "runs_note": "Re-read 2026-12-22 by a second reader against the 2025-26 frontside map (skimap.org 45848): 42 runs found there all agree. Hidden Valley shows one black diamond each side of its label on the frontside map; the Hidden Valley map rates it double black, and the harder is kept. The Beartopia, Hidden Valley and Lakeview Bowl runs are not on the frontside map."
 }
