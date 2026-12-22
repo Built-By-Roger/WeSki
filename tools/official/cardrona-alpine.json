@@ -1,0 +1,298 @@
+{
+ "source": "Resort sources, 2026-12-22: (1) the resort's own 2026 winter trail map, a painting with line and label colours and no legend (images.ctfassets.net asset W26-Cardrona-NewTrailMap-Artwork.webp, shown on cardrona-treblecone.com/mountains/maps; cardrona.com now redirects there; asset updated 2026-04-29), read by eye from 2x and 4x crops; (2) the resort's 2025 trail map (skimap.org map 33403, same painted series, earlier season) read separately; it agrees on every run but Snow Farmer (red in 2025, blue in 2026: harder kept); (3) typed ratings on the resort's own beginners' guide (cardrona-treblecone.com/blog/cardrona-beginners-guide): Weston's Trail, Skyline, Footrot Flats easy (green); Shaun's Way and A Real Journey intermediate (blue), all agreeing. The resort's snow report (cardrona-treblecone.com/snow-report, read 2026-12-22, off-season: 'Closed for our 2026 Winter season', last updated 18 October) lists only lifts, parks and nine terrain areas, with no run list or difficulty. The two maps are one painted series, so they are not fully independent; every change here is an eye reading. The maps have no legend: green is read as 0, blue 1, red 2 and black 3 (the harder reading, as for The Remarkables, whose maps share the convention).",
+ "fetched": "2026-12-22",
+ "runs": {
+  "A Real Journey": 1,
+  "All Nations": 1,
+  "Arcadia Basin": 1,
+  "Arcadia Chutes": 3,
+  "Arcadia Valley": 1,
+  "Big Willow's": 3,
+  "Bowling Alley": 2,
+  "Branchline": 1,
+  "Broadway": 3,
+  "Comeback Trail": 0,
+  "Cooper's": 1,
+  "Creekside": 2,
+  "Drift": 2,
+  "Drop In": 3,
+  "Exhibition Bowl": 2,
+  "Falcon Cliffs": 3,
+  "Footrot Flats": 0,
+  "Gecko's Chase": 1,
+  "Gin & Raspberry": 2,
+  "Goldrush": 1,
+  "Gun Shot": 2,
+  "Highway 89": 1,
+  "In The Schist": 1,
+  "Last Shot Bowl": 3,
+  "Lower Paradise": 1,
+  "Mineshaft": 3,
+  "Mondo Rocks": 1,
+  "Mr Anderson": 3,
+  "Outer Limits": 2,
+  "Over Run": 0,
+  "Paradise": 1,
+  "Pioneers": 1,
+  "Powder Keg": 2,
+  "Prospector": 2,
+  "Quartz Ridge": 1,
+  "Queenstown Return": 0,
+  "Racecourse": 1,
+  "Ridge Rider": 2,
+  "Road to Nowhere": 1,
+  "Secret Bowl": 3,
+  "Shady Lady": 3,
+  "Shaun's Way": 1,
+  "Short Black": 3,
+  "Showtime": 1,
+  "Skinks": 1,
+  "Skyline": 0,
+  "Sluice Box": 1,
+  "Snow Farmer": 2,
+  "Sunny Side": 1,
+  "Switch": 1,
+  "Tail Race": 2,
+  "Tulips": 3,
+  "Under Run": 1,
+  "Upper Goldrush": 1,
+  "WTC": 3,
+  "Weston's Trail": 0
+ },
+ "blue_black": [],
+ "map_names": {
+  "Goldrush Downhill": "Goldrush"
+ },
+ "names_note": "OpenStreetMap's 'Goldrush Downhill' is the map's 'Goldrush' (blue, from the Comeback Trail junction to the Valley View base). 'Gin and Raspberry' and 'Mr. Anderson' match the map's 'Gin & Raspberry' and 'Mr Anderson' by the checker's name rules.",
+ "scale_note": "No legend on the 2026 or 2025 map, and none found on the resort's site. Black labels with no line (Mr Anderson, Shady Lady, WTC, Broadway, Tulips, Arcadia Chutes, Big Willow's, Falcon Cliffs) are off-piste areas, rated 3 with their black label. The resort's site calls Cardrona's terrain 'beginners to advanced' and Treble Cone's lifts lead to 'green, blue and red trails', so red is the resort's own grade; whether it means advanced (2) or something easier is not stated, and the harder reading is kept.",
+ "unlisted_note": "Map runs the resort's map does not name: the terrain parks (Antlers Alley, Big Air, Big Bucks, Gravity X, International Pipe, Lil' Bucks, Olympic Pipe, Stag Lane), drawn as orange park areas with size badges and listed under PARK on the snow report (Gravity Cross, Peoples Pipe, Little Bucks), carry no run rating and are left off the list; Willows Lift Run (OpenStreetMap, black, 713 m below Willow's Quad) is not drawn or named on either resort map; no hide proposed, it keeps its OpenStreetMap rating.",
+ "missing_note": "Every run named on the 2026 map is on our map. Not on our map: an unnamed red line in Soho Basin on the 2026 map, from the top of Mondo Rocks (near Drop In, below the 1894 m top of Soho Express and Captain's Express) west across the slope between Mondo Rocks and In The Schist, ending at Mondo Rocks above Switch (it has no name, so it is not added); and Bridget's Way, named only in the resort's beginners' guide (a gentle switchback through a fence gap from the McDougall's Chondola top onto Weston's Trail), not on either map.",
+ "lifts": [
+  "Soho Express",
+  "Willow's Quad",
+  "McDougall's Chondola",
+  "Valley View",
+  "Captains Express",
+  "Whitestar Express",
+  "T-Bar",
+  "Wells Pipe Platter",
+  "Kindy Conveyor",
+  "Learner Conveyors"
+ ],
+ "lifts_source": "the resort's snow report lift list (cardrona-treblecone.com/snow-report, 2026-12-22, off-season: all ten Closed), the same lifts drawn on the 2026 map",
+ "lifts_note": "Kinds from the resort's skiing page and the 2026 map: McDougall's Chondola (8-person cabins and 6-seat chairs; our map: chair, 6 seats); Soho Express six-seat chair; Whitestar Express, Captain's Express, Valley View and Willow's quad chairs; T-Bar; Wells Pipe Platter (surface); Kindy Conveyor and the Learner Conveyors (carpets: 'three learner conveyors, including a kids' conveyor by the base ... the main area boasts two more, with a covered tunnel on the long Learner Conveyor'). OpenStreetMap names: Willows Quad, Captain's Express, Wells Pipe, Covered Conveyor Lift (the long covered Learner Conveyor).",
+ "lifts_explained": {
+  "Learner Conveyors": "the resort lists two learner conveyors in the main beginners' area; our map has one, 'Covered Conveyor Lift' (165 m, the long covered one). The second, shorter conveyor is not in OpenStreetMap"
+ },
+ "changes": [
+  {
+   "run": "Exhibition Bowl",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own 2026 winter trail map (W26-Cardrona-NewTrailMap-Artwork.webp, 2500x1685, shown on cardrona-treblecone.com/mountains/maps, asset updated 2026-04-29), label and line colour read by eye from 2x crops on 2026-12-22: line and label red; the 2025 map (skimap.org 33403) shows the same colour. Colours read as green 0, blue 1, red 2, black 3 (the maps have no legend; the harder reading, as for The Remarkables)",
+   "date": "2026-12-22",
+   "method": "read by eye from crops, made harder, never easier; label pixel colour counted by script on the 2026 map agrees; eye-read: needs a second blind reading"
+  },
+  {
+   "run": "Bowling Alley",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own 2026 winter trail map (W26-Cardrona-NewTrailMap-Artwork.webp, 2500x1685, shown on cardrona-treblecone.com/mountains/maps, asset updated 2026-04-29), label and line colour read by eye from 2x crops on 2026-12-22: line and label red; the 2025 map (skimap.org 33403) shows the same colour. Colours read as green 0, blue 1, red 2, black 3 (the maps have no legend; the harder reading, as for The Remarkables)",
+   "date": "2026-12-22",
+   "method": "read by eye from crops, made harder, never easier; label pixel colour counted by script on the 2026 map agrees; eye-read: needs a second blind reading"
+  },
+  {
+   "run": "Gin and Raspberry",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own 2026 winter trail map (W26-Cardrona-NewTrailMap-Artwork.webp, 2500x1685, shown on cardrona-treblecone.com/mountains/maps, asset updated 2026-04-29), label and line colour read by eye from 2x crops on 2026-12-22: line and label red; the 2025 map (skimap.org 33403) shows the same colour. Colours read as green 0, blue 1, red 2, black 3 (the maps have no legend; the harder reading, as for The Remarkables)",
+   "date": "2026-12-22",
+   "method": "read by eye from crops, made harder, never easier; label pixel colour counted by script on the 2026 map agrees; eye-read: needs a second blind reading"
+  },
+  {
+   "run": "Ridge Rider",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own 2026 winter trail map (W26-Cardrona-NewTrailMap-Artwork.webp, 2500x1685, shown on cardrona-treblecone.com/mountains/maps, asset updated 2026-04-29), label and line colour read by eye from 2x crops on 2026-12-22: line and label red; the 2025 map (skimap.org 33403) shows the same colour. Colours read as green 0, blue 1, red 2, black 3 (the maps have no legend; the harder reading, as for The Remarkables)",
+   "date": "2026-12-22",
+   "method": "read by eye from crops, made harder, never easier; label pixel colour counted by script on the 2026 map agrees; eye-read: needs a second blind reading"
+  },
+  {
+   "run": "Powder Keg",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own 2026 winter trail map (W26-Cardrona-NewTrailMap-Artwork.webp, 2500x1685, shown on cardrona-treblecone.com/mountains/maps, asset updated 2026-04-29), label and line colour read by eye from 2x crops on 2026-12-22: line and label red; the 2025 map (skimap.org 33403) shows the same colour. Colours read as green 0, blue 1, red 2, black 3 (the maps have no legend; the harder reading, as for The Remarkables)",
+   "date": "2026-12-22",
+   "method": "read by eye from crops, made harder, never easier; label pixel colour counted by script on the 2026 map agrees; eye-read: needs a second blind reading"
+  },
+  {
+   "run": "Gun Shot",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own 2026 winter trail map (W26-Cardrona-NewTrailMap-Artwork.webp, 2500x1685, shown on cardrona-treblecone.com/mountains/maps, asset updated 2026-04-29), label and line colour read by eye from 2x crops on 2026-12-22: line and label red; the 2025 map (skimap.org 33403) shows the same colour. Colours read as green 0, blue 1, red 2, black 3 (the maps have no legend; the harder reading, as for The Remarkables)",
+   "date": "2026-12-22",
+   "method": "read by eye from crops, made harder, never easier; label pixel colour counted by script on the 2026 map agrees; eye-read: needs a second blind reading"
+  },
+  {
+   "run": "Outer Limits",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own 2026 winter trail map (W26-Cardrona-NewTrailMap-Artwork.webp, 2500x1685, shown on cardrona-treblecone.com/mountains/maps, asset updated 2026-04-29), label and line colour read by eye from 2x crops on 2026-12-22: line and label red; the 2025 map (skimap.org 33403) shows the same colour. Colours read as green 0, blue 1, red 2, black 3 (the maps have no legend; the harder reading, as for The Remarkables)",
+   "date": "2026-12-22",
+   "method": "read by eye from crops, made harder, never easier; label pixel colour counted by script on the 2026 map agrees; eye-read: needs a second blind reading"
+  },
+  {
+   "run": "Drift",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own 2026 winter trail map (W26-Cardrona-NewTrailMap-Artwork.webp, 2500x1685, shown on cardrona-treblecone.com/mountains/maps, asset updated 2026-04-29), label and line colour read by eye from 2x crops on 2026-12-22: line and label red; the 2025 map (skimap.org 33403) shows the same colour. Colours read as green 0, blue 1, red 2, black 3 (the maps have no legend; the harder reading, as for The Remarkables)",
+   "date": "2026-12-22",
+   "method": "read by eye from crops, made harder, never easier; label pixel colour counted by script on the 2026 map agrees; eye-read: needs a second blind reading"
+  },
+  {
+   "run": "Creekside",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own 2026 winter trail map (W26-Cardrona-NewTrailMap-Artwork.webp, 2500x1685, shown on cardrona-treblecone.com/mountains/maps, asset updated 2026-04-29), label and line colour read by eye from 2x crops on 2026-12-22: line and label red; the 2025 map (skimap.org 33403) shows the same colour. Colours read as green 0, blue 1, red 2, black 3 (the maps have no legend; the harder reading, as for The Remarkables)",
+   "date": "2026-12-22",
+   "method": "read by eye from crops, made harder, never easier; label pixel colour counted by script on the 2026 map agrees; eye-read: needs a second blind reading"
+  },
+  {
+   "run": "Prospector",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own 2026 winter trail map (W26-Cardrona-NewTrailMap-Artwork.webp, 2500x1685, shown on cardrona-treblecone.com/mountains/maps, asset updated 2026-04-29), label and line colour read by eye from 2x crops on 2026-12-22: line and label red; the 2025 map (skimap.org 33403) shows the same colour. Colours read as green 0, blue 1, red 2, black 3 (the maps have no legend; the harder reading, as for The Remarkables)",
+   "date": "2026-12-22",
+   "method": "read by eye from crops, made harder, never easier; label pixel colour counted by script on the 2026 map agrees; eye-read: needs a second blind reading"
+  },
+  {
+   "run": "Tail Race",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own 2026 winter trail map (W26-Cardrona-NewTrailMap-Artwork.webp, 2500x1685, shown on cardrona-treblecone.com/mountains/maps, asset updated 2026-04-29), label and line colour read by eye from 2x crops on 2026-12-22: line and label red; the 2025 map (skimap.org 33403) shows the same colour. Colours read as green 0, blue 1, red 2, black 3 (the maps have no legend; the harder reading, as for The Remarkables)",
+   "date": "2026-12-22",
+   "method": "read by eye from crops, made harder, never easier; label pixel colour counted by script on the 2026 map agrees; eye-read: needs a second blind reading"
+  },
+  {
+   "run": "Snow Farmer",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's 2025 trail map (skimap.org 33403) draws Snow Farmer red with a red label; the 2026 map (cardrona-treblecone.com, asset updated 2026-04-29) draws it blue. The resort's two maps disagree and the harder is kept",
+   "date": "2026-12-22",
+   "method": "read by eye from crops (2025 and 2026 maps), made harder, never easier; eye-read: needs a second blind reading"
+  },
+  {
+   "run": "Drop In",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own 2026 winter trail map (W26-Cardrona-NewTrailMap-Artwork.webp, 2500x1685, shown on cardrona-treblecone.com/mountains/maps, asset updated 2026-04-29), label and line colour read by eye from 2x crops on 2026-12-22: line and label black; the 2025 map (skimap.org 33403) shows the same colour. Colours read as green 0, blue 1, red 2, black 3 (the maps have no legend; the harder reading, as for The Remarkables)",
+   "date": "2026-12-22",
+   "method": "read by eye from crops, made harder, never easier; label pixel colour counted by script on the 2026 map agrees; eye-read: needs a second blind reading"
+  },
+  {
+   "run": "Mr. Anderson",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own 2026 winter trail map (W26-Cardrona-NewTrailMap-Artwork.webp, 2500x1685, shown on cardrona-treblecone.com/mountains/maps, asset updated 2026-04-29), label and line colour read by eye from 2x crops on 2026-12-22: no line, label only (off-piste area) black; the 2025 map (skimap.org 33403) shows the same colour. Colours read as green 0, blue 1, red 2, black 3 (the maps have no legend; the harder reading, as for The Remarkables)",
+   "date": "2026-12-22",
+   "method": "read by eye from crops, made harder, never easier; label pixel colour counted by script on the 2026 map agrees; eye-read: needs a second blind reading"
+  },
+  {
+   "run": "Shady Lady",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own 2026 winter trail map (W26-Cardrona-NewTrailMap-Artwork.webp, 2500x1685, shown on cardrona-treblecone.com/mountains/maps, asset updated 2026-04-29), label and line colour read by eye from 2x crops on 2026-12-22: no line, label only (off-piste area) black; the 2025 map (skimap.org 33403) shows the same colour. Colours read as green 0, blue 1, red 2, black 3 (the maps have no legend; the harder reading, as for The Remarkables)",
+   "date": "2026-12-22",
+   "method": "read by eye from crops, made harder, never easier; label pixel colour counted by script on the 2026 map agrees; eye-read: needs a second blind reading"
+  },
+  {
+   "run": "WTC",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own 2026 winter trail map (W26-Cardrona-NewTrailMap-Artwork.webp, 2500x1685, shown on cardrona-treblecone.com/mountains/maps, asset updated 2026-04-29), label and line colour read by eye from 2x crops on 2026-12-22: no line, label only (off-piste area) black; the 2025 map (skimap.org 33403) shows the same colour. Colours read as green 0, blue 1, red 2, black 3 (the maps have no legend; the harder reading, as for The Remarkables)",
+   "date": "2026-12-22",
+   "method": "read by eye from crops, made harder, never easier; label pixel colour counted by script on the 2026 map agrees; eye-read: needs a second blind reading"
+  },
+  {
+   "run": "Broadway",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own 2026 winter trail map (W26-Cardrona-NewTrailMap-Artwork.webp, 2500x1685, shown on cardrona-treblecone.com/mountains/maps, asset updated 2026-04-29), label and line colour read by eye from 2x crops on 2026-12-22: no line, label only (off-piste area) black; the 2025 map (skimap.org 33403) shows the same colour. Colours read as green 0, blue 1, red 2, black 3 (the maps have no legend; the harder reading, as for The Remarkables)",
+   "date": "2026-12-22",
+   "method": "read by eye from crops, made harder, never easier; label pixel colour counted by script on the 2026 map agrees; eye-read: needs a second blind reading"
+  },
+  {
+   "run": "Secret Bowl",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own 2026 winter trail map (W26-Cardrona-NewTrailMap-Artwork.webp, 2500x1685, shown on cardrona-treblecone.com/mountains/maps, asset updated 2026-04-29), label and line colour read by eye from 2x crops on 2026-12-22: line and label black; the 2025 map (skimap.org 33403) shows the same colour. Colours read as green 0, blue 1, red 2, black 3 (the maps have no legend; the harder reading, as for The Remarkables)",
+   "date": "2026-12-22",
+   "method": "read by eye from crops, made harder, never easier; label pixel colour counted by script on the 2026 map agrees; eye-read: needs a second blind reading"
+  },
+  {
+   "run": "Tulips",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own 2026 winter trail map (W26-Cardrona-NewTrailMap-Artwork.webp, 2500x1685, shown on cardrona-treblecone.com/mountains/maps, asset updated 2026-04-29), label and line colour read by eye from 2x crops on 2026-12-22: no line, label only (off-piste area) black; the 2025 map (skimap.org 33403) shows the same colour. Colours read as green 0, blue 1, red 2, black 3 (the maps have no legend; the harder reading, as for The Remarkables)",
+   "date": "2026-12-22",
+   "method": "read by eye from crops, made harder, never easier; label pixel colour counted by script on the 2026 map agrees; eye-read: needs a second blind reading"
+  },
+  {
+   "run": "Short Black",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own 2026 winter trail map (W26-Cardrona-NewTrailMap-Artwork.webp, 2500x1685, shown on cardrona-treblecone.com/mountains/maps, asset updated 2026-04-29), label and line colour read by eye from 2x crops on 2026-12-22: line and label black; the 2025 map (skimap.org 33403) shows the same colour. Colours read as green 0, blue 1, red 2, black 3 (the maps have no legend; the harder reading, as for The Remarkables)",
+   "date": "2026-12-22",
+   "method": "read by eye from crops, made harder, never easier; label pixel colour counted by script on the 2026 map agrees; eye-read: needs a second blind reading"
+  },
+  {
+   "run": "Arcadia Chutes",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own 2026 winter trail map (W26-Cardrona-NewTrailMap-Artwork.webp, 2500x1685, shown on cardrona-treblecone.com/mountains/maps, asset updated 2026-04-29), label and line colour read by eye from 2x crops on 2026-12-22: no line, label only (off-piste area) black; the 2025 map (skimap.org 33403) shows the same colour. Colours read as green 0, blue 1, red 2, black 3 (the maps have no legend; the harder reading, as for The Remarkables)",
+   "date": "2026-12-22",
+   "method": "read by eye from crops, made harder, never easier; label pixel colour counted by script on the 2026 map agrees; eye-read: needs a second blind reading"
+  },
+  {
+   "run": "Last Shot Bowl",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own 2026 winter trail map (W26-Cardrona-NewTrailMap-Artwork.webp, 2500x1685, shown on cardrona-treblecone.com/mountains/maps, asset updated 2026-04-29), label and line colour read by eye from 2x crops on 2026-12-22: line and label black; the 2025 map (skimap.org 33403) shows the same colour. Colours read as green 0, blue 1, red 2, black 3 (the maps have no legend; the harder reading, as for The Remarkables)",
+   "date": "2026-12-22",
+   "method": "read by eye from crops, made harder, never easier; label pixel colour counted by script on the 2026 map agrees; eye-read: needs a second blind reading"
+  },
+  {
+   "run": "Big Willow's",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own 2026 winter trail map (W26-Cardrona-NewTrailMap-Artwork.webp, 2500x1685, shown on cardrona-treblecone.com/mountains/maps, asset updated 2026-04-29), label and line colour read by eye from 2x crops on 2026-12-22: no line, label only (off-piste area) black; the 2025 map (skimap.org 33403) shows the same colour. Colours read as green 0, blue 1, red 2, black 3 (the maps have no legend; the harder reading, as for The Remarkables)",
+   "date": "2026-12-22",
+   "method": "read by eye from crops, made harder, never easier; label pixel colour counted by script on the 2026 map agrees; eye-read: needs a second blind reading"
+  },
+  {
+   "run": "Mineshaft",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own 2026 winter trail map (W26-Cardrona-NewTrailMap-Artwork.webp, 2500x1685, shown on cardrona-treblecone.com/mountains/maps, asset updated 2026-04-29), label and line colour read by eye from 2x crops on 2026-12-22: line and label black; the 2025 map (skimap.org 33403) shows the same colour. Colours read as green 0, blue 1, red 2, black 3 (the maps have no legend; the harder reading, as for The Remarkables)",
+   "date": "2026-12-22",
+   "method": "read by eye from crops, made harder, never easier; label pixel colour counted by script on the 2026 map agrees; eye-read: needs a second blind reading"
+  },
+  {
+   "run": "Branchline",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own 2026 winter trail map (W26-Cardrona-NewTrailMap-Artwork.webp, 2500x1685, shown on cardrona-treblecone.com/mountains/maps, asset updated 2026-04-29), label and line colour read by eye from 2x crops on 2026-12-22: line and label blue; the 2025 map (skimap.org 33403) shows the same colour. Colours read as green 0, blue 1, red 2, black 3 (the maps have no legend; the harder reading, as for The Remarkables)",
+   "date": "2026-12-22",
+   "method": "read by eye from 4x crops (blue label and line, not green), made harder, never easier; eye-read: needs a second blind reading"
+  },
+  {
+   "run": "Racecourse",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own 2026 winter trail map (W26-Cardrona-NewTrailMap-Artwork.webp, 2500x1685, shown on cardrona-treblecone.com/mountains/maps, asset updated 2026-04-29), label and line colour read by eye from 2x crops on 2026-12-22: line and label blue; the 2025 map (skimap.org 33403) shows the same colour. Colours read as green 0, blue 1, red 2, black 3 (the maps have no legend; the harder reading, as for The Remarkables)",
+   "date": "2026-12-22",
+   "method": "read by eye from 4x crops (blue label and line, not green), made harder, never easier; eye-read: needs a second blind reading"
+  }
+ ],
+ "notes_2026_12_22": "Hand check 2026-12-22. The resort's own guide to its snow report lists its marked trails as 'blue, green, red, and groomed black', so red is a grade between blue and black; it is read as 2 (black on our map), the harder reading, as for The Remarkables. Every change is an eye reading of the 2026 map and the 2025 map by the helper that drafted this file, with a label colour count by script on the 2026 map. The session that checked the draft looked again at Powder Keg, Prospector, Tail Race (red), Mineshaft (black), Branchline, Racecourse (blue) and Snow Farmer (blue on the 2026 map) on 3x crops after reading the draft, so not blind, and saw the same colours. A blind second reading of all 26 changes is still needed. Snow Farmer is blue on the 2026 map and red on the 2025 map: the harder is kept until a newer resort source settles it. WTC and Mr. Anderson are off-piste areas the resort's map shows as black labels with no line; OpenStreetMap's lines start 340 to 540 m from any lift or run, reached on foot. Big Willow's (way 1394841140, off-piste, black label) climbs about 26 m in its last 400 m, where it traverses out of the gully to the Willows Quad base. The terrain is Copernicus 30 m, coarser than the gully, and there is no aerial photo source for New Zealand to check the line against."
+}

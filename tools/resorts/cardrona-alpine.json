@@ -24,7 +24,8 @@
   -44.8494
  ],
  "dem": {
-  "source": "copernicus"
+  "source": "copernicus",
+  "epsg": 32759
  },
  "openskimap": {
   "id": "1209bcfb58cb3d991a96242f16753aae27d9aa1e",
@@ -41,5 +42,8 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "drop_ways": {
+  "184273124": "unnamed green lead-in into the Valley View base drawn on the same ground as the blue unnamed way 1394831466 (89% of its 147 m); the harder one is kept (hand check 2026-12-22)"
  }
 }
