@@ -16,6 +16,10 @@ import numpy as np
 from PIL import Image
 from pyproj import Transformer
 
+import os
+if os.environ.get("WESKI_OFFLINE"):   # tools/pipeline.py --offline: this step downloads, so it must not run
+    raise SystemExit("build_extras.py: refused with --offline (WESKI_OFFLINE is set): it downloads terrain tiles")
+
 out = sys.argv[1]
 resort = json.load(open(f"{out}/resort.json"))
 g, p = resort["grid"], resort["proj"]

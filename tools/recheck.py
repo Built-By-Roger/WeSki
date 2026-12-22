@@ -2,11 +2,14 @@
 """Run every automatic step of a mountain's full check, in the fixed order of tools/bulk/hand-check-method.md, and
 print a pass/fail summary. The judgement steps are listed at the end for the session to do by hand.
 
-usage: python3 tools/recheck.py <id> [--work DIR] [--no-build] [--aerial] [--keep-osm] [--json OUT]
+usage: python3 tools/recheck.py <id> [--work DIR] [--no-build] [--aerial] [--keep-osm] [--offline] [--json OUT]
 
   --no-build   do not rebuild: check the map on disk as it is (after a config change, rebuild first)
   --keep-osm   rebuild from the OpenStreetMap extract already in the work folder (default: download today's)
   --aerial     also run the aerial-photo check (tools/align_trails.py; 30 to 60 minutes on a big mountain)
+  --offline    download nothing: rebuild with tools/pipeline.py --offline from the extract in the work folder, compare
+               with the map on disk before the rebuild (not the live site's copy), and run the whole-resort check
+               on <work>/whole/<id>.osm, or on the build's own extract when that is missing. Not with --aerial
 
 It never uploads anything: the map stays on disk, nothing goes to R2. Statuses: PASS, FAIL (fix before the map can
 count as checked), LOOK (a person must read the lines shown), SKIP (not run, with why), HAND (always a person's job).
@@ -15,6 +18,7 @@ Exit 1 when a step FAILs. Docs: docs/MAP_FRESHNESS.md and tools/bulk/hand-check-
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import urllib.request
@@ -115,6 +119,12 @@ def main(argv=None):
     work = a[a.index("--work") + 1] if "--work" in a else os.environ.get("PIPE_WORK", "/tmp/weski-pipe")
     out_json = a[a.index("--json") + 1] if "--json" in a else None
     build, aerial, keep_osm = "--no-build" not in a, "--aerial" in a, "--keep-osm" in a
+    offline = "--offline" in a
+    if offline and aerial:
+        raise SystemExit("--offline cannot be used with --aerial: the aerial photos are downloaded")
+    if offline:
+        keep_osm = True
+        os.environ["WESKI_OFFLINE"] = "1"   # every step run below refuses to download (tools/pipeline.py --offline)
     data = os.path.join(ROOT, "public", "data", rid)
     cfg_p = os.path.join(HERE, "resorts", f"{rid}.json")
     cfg = load(cfg_p)
@@ -125,21 +135,24 @@ def main(argv=None):
     print(f"Full check of {rid}: automatic steps (tools/bulk/hand-check-method.md)\n")
 
     # 1. newest trail map first
-    try:
-        import freshness_detect as D
-        sk = D.check_skimap(rid, rec, {})
-        tm = rec.get("trail_map") or {}
-        nw = sk.get("newest")
-        have = tm.get("season") or tm.get("year")
-        if sk.get("error"):
-            R.add("1 newest trail map", "LOOK", f"{sk['error']}: find it with tools/skimap.py find, and on the resort's own site")
-        else:
-            msg = f"ours: {have or 'no season recorded'} ({tm.get('source') or 'no trail map recorded'})\n" \
-                  f"newest winter map on skimap.org area {sk['area']}: {nw[0]} map {nw[1]} {nw[2]}" if nw else "skimap.org lists no winter map"
-            newer = nw and (D.map_start(tm) is None or int(nw[0]) > D.map_start(tm))
-            R.add("1 newest trail map", "LOOK" if newer else "PASS", msg + ("\nalso look on the resort's own site: it is often newer" if newer else ""))
-    except Exception as e:     # noqa: BLE001
-        R.add("1 newest trail map", "SKIP", f"skimap.org not read ({e}); look on the resort's site")
+    if offline:
+        R.add("1 newest trail map", "SKIP", "--offline: skimap.org not read; look for the newest map on the resort's site")
+    else:
+        try:
+            import freshness_detect as D
+            sk = D.check_skimap(rid, rec, {})
+            tm = rec.get("trail_map") or {}
+            nw = sk.get("newest")
+            have = tm.get("season") or tm.get("year")
+            if sk.get("error"):
+                R.add("1 newest trail map", "LOOK", f"{sk['error']}: find it with tools/skimap.py find, and on the resort's own site")
+            else:
+                msg = f"ours: {have or 'no season recorded'} ({tm.get('source') or 'no trail map recorded'})\n" \
+                      f"newest winter map on skimap.org area {sk['area']}: {nw[0]} map {nw[1]} {nw[2]}" if nw else "skimap.org lists no winter map"
+                newer = nw and (D.map_start(tm) is None or int(nw[0]) > D.map_start(tm))
+                R.add("1 newest trail map", "LOOK" if newer else "PASS", msg + ("\nalso look on the resort's own site: it is often newer" if newer else ""))
+        except Exception as e:     # noqa: BLE001
+            R.add("1 newest trail map", "SKIP", f"skimap.org not read ({e}); look on the resort's site")
 
     # 2. no Map Studio pull request open for it
     code, txt = sh(["git", "ls-remote", "origin", f"refs/heads/studio/{rid}"], timeout=60)
@@ -150,25 +163,33 @@ def main(argv=None):
               "studio/<id> branch open: merge or close it first (CLAUDE.md)" if txt.strip() else "")
 
     # 3. the map on disk, and a copy of the live one
-    if not os.path.exists(os.path.join(data, "resort.json")):
+    if not os.path.exists(os.path.join(data, "resort.json")) and offline:
+        R.add("3 map on disk", "FAIL", f"--offline: public/data/{rid}/resort.json is not on disk (node tools/maps_r2.mjs pull {rid})")
+    elif not os.path.exists(os.path.join(data, "resort.json")):
         code, txt = sh(["node", "tools/maps_r2.mjs", "pull", rid], timeout=600)
         R.add("3 map on disk", "PASS" if code == 0 else "FAIL", tail(txt, 2))
     else:
         R.add("3 map on disk", "PASS")
     live_p = os.path.join(work, "live", rid, "resort.json")
     os.makedirs(os.path.dirname(live_p), exist_ok=True)
-    try:
-        req = urllib.request.Request(f"{LIVE}/data/{rid}/resort.json", headers={"User-Agent": UA})
-        open(live_p, "wb").write(urllib.request.urlopen(req, timeout=120).read())
-        R.add("3 copy of the live map", "PASS", os.path.relpath(live_p, ROOT) if live_p.startswith(ROOT) else live_p)
-    except Exception as e:     # noqa: BLE001
+    if offline and os.path.exists(os.path.join(data, "resort.json")):   # the map on disk before this rebuild stands in
+        shutil.copy(os.path.join(data, "resort.json"), live_p)
+        R.add("3 copy of the live map", "LOOK", f"--offline: the map on disk before the rebuild, not the live site's ({live_p})")
+    elif offline:
         live_p = None
-        R.add("3 copy of the live map", "SKIP", f"not downloaded ({e}): a new mountain, or the site did not answer")
+    else:
+        try:
+            req = urllib.request.Request(f"{LIVE}/data/{rid}/resort.json", headers={"User-Agent": UA})
+            open(live_p, "wb").write(urllib.request.urlopen(req, timeout=120).read())
+            R.add("3 copy of the live map", "PASS", os.path.relpath(live_p, ROOT) if live_p.startswith(ROOT) else live_p)
+        except Exception as e:     # noqa: BLE001
+            live_p = None
+            R.add("3 copy of the live map", "SKIP", f"not downloaded ({e}): a new mountain, or the site did not answer")
 
     # 4. rebuild with today's OpenStreetMap
     osm = os.path.join(work, f"{rid}.osm")
     if build:
-        cmd = [PY, "tools/pipeline.py", rid, "--no-index", "--work", work] + ([] if keep_osm else ["--fresh-osm"])
+        cmd = [PY, "tools/pipeline.py", rid, "--no-index", "--work", work] + (["--offline"] if offline else [] if keep_osm else ["--fresh-osm"])
         code, txt = sh(cmd, timeout=7200)
         R.add("4 rebuild with today's OpenStreetMap", "PASS" if code == 0 else "FAIL",
               tail(txt, 4) + f"\nlog: {work}/{rid}.log; card: tools/cards/{rid}.md")
@@ -221,6 +242,11 @@ def main(argv=None):
               + "\ncheck the kinds by hand (chair, gondola, surface, carpet)")
 
     # 9. the whole resort
+    whole = os.path.join(work, "whole", f"{rid}.osm")
+    if offline and not os.path.exists(whole) and os.path.exists(osm):   # no wider extract: check against the build's own
+        os.makedirs(os.path.dirname(whole), exist_ok=True)
+        shutil.copy(osm, whole)
+        R.add("9 whole resort: extract", "LOOK", "--offline: no wider extract, so lifts just outside the build's box are not seen")
     code, txt = sh([PY, "tools/whole_check.py", rid, "--work", os.path.join(work, "whole")], timeout=1800)
     R.add("9 whole resort (whole_check)", "PASS" if code == 0 and f"{rid}: ok" in txt else "FAIL", tail(txt, 4))
 
