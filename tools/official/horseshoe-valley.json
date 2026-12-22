@@ -1,6 +1,6 @@
 {
- "source": "Horseshoe Valley trail map (skimap.org, the resort's own map)",
- "fetched": "2026-12-14",
+ "source": "The resort's own trail map of 2025 with its typed list (skimap.org 49240)",
+ "fetched": "2026-12-22",
  "runs": {
   "Bronco": 1,
   "Bushwacker": 1,
@@ -25,7 +25,9 @@
   "Stampede": 1,
   "Steeplechase": 1,
   "The Wave": 1,
-  "The Zipper": 1
+  "The Zipper": 1,
+  "Saddleback": 1,
+  "Rodeo": 1
  },
  "blue_black": [],
  "not_runs": {
@@ -39,5 +41,27 @@
   "Highland Express Quad",
   "Kimbles Carpet",
   "Snow School Express"
+ ],
+ "second_source": "The resort's own trail report, typed list (horseshoeresort.com, 22 December 2026)",
+ "map_names": {
+  "Bushwhacker": "Bushwacker"
+ },
+ "changes": [
+  {
+   "run": "Saddleback",
+   "from": 2,
+   "to": 1,
+   "source": "list on the trail map of 2025 and the trail report of 22 December 2026",
+   "date": "2026-12-22",
+   "method": "blue square on both; clear, unique name"
+  },
+  {
+   "run": "Rodeo",
+   "from": 2,
+   "to": 1,
+   "source": "list on the trail map of 2025 and the trail report of 22 December 2026",
+   "date": "2026-12-22",
+   "method": "blue square on both; clear, unique name"
+  }
  ]
 }
