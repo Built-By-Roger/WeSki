@@ -57,7 +57,7 @@
   "Ostlänksleden": "Osthangleden",
   "Lillh-Ramis": "Lillramisbacken"
  },
- "notes": "The status page and the piste map agree on every run except where one name has two colours on the map: 11 Helags and 36 Pelikanen are drawn red above and blue below, the status page rates each 'medium' (red) as a whole, so the harder is kept for the whole run. The three double-black runs (1 Svarte Petter, 2 K2, 9 Stupet; the page also says '3 dubbelsvarta') take class 4, the hardest this scheme has, as K2 and Svarte Petter already did. 49 Guldgruvan and 50 Fallet are ski routes on the map and have no difficulty on the page. The page's cross-country tracks of the same names (Kvarnbäcksleden, veryEasy, 2200 m) are a separate list.",
+ "notes": "The status page and the piste map agree on every run except where one name has two colours on the map: 11 Helags and 36 Pelikanen are drawn red above and blue below, the status page rates each 'medium' (red) as a whole. Helags is two pieces here and keeps the map's colours (way_ratings_note); Pelikanen is one piece, so it is red throughout. The three double-black runs (1 Svarte Petter, 2 K2, 9 Stupet; the page also says '3 dubbelsvarta') take class 4, the hardest this scheme has, as K2 and Svarte Petter already did. 49 Guldgruvan and 50 Fallet are ski routes on the map and have no difficulty on the page. The page's cross-country tracks of the same names (Kvarnbäcksleden, veryEasy, 2200 m) are a separate list.",
  "lifts": [
   "Osthangsbanan",
   "Fjällgårdsbanan",
@@ -98,14 +98,6 @@
    "method": "list; harder change"
   },
   {
-   "run": "Helags",
-   "from": 1,
-   "to": 2,
-   "source": "ramundberget.se/sv/information/liftstatus-vinter (typed difficulty) and the resort's piste map, both 2026-12-22: medium for the whole run; the map draws the lower part blue",
-   "date": "2026-12-22",
-   "method": "list; harder change; only way 204838106, the upper part was red already"
-  },
-  {
    "run": "Genvägen",
    "from": 1,
    "to": 0,
@@ -122,5 +114,9 @@
    "method": "list; EASIER; both resort sources agree, the name is unique, steepest part about 10 degrees"
   }
  ],
- "lifts_source": "the status page lists ten: Fjällgårdsbanan, Glidarliften, Lillramisliften, Osthangbanan, Rullband Lillramis, Skarsliften, Solliften 1 and 2, Stjärnliften 1 and 2, read 2026-12-22"
+ "lifts_source": "the status page lists ten: Fjällgårdsbanan, Glidarliften, Lillramisliften, Osthangbanan, Rullband Lillramis, Skarsliften, Solliften 1 and 2, Stjärnliften 1 and 2, read 2026-12-22",
+ "way_ratings": {
+  "204838106": 1
+ },
+ "way_ratings_note": "204838106 Helags lower part (627 m, 815 to 705 m) blue: the resort's current piste map (read 2026-12-22) draws the line red down past the crossing with 5 Genvägen and blue from where 19 Kvarnbäcksleden joins, which is where this piece starts. The status page's one rating, medium, is the upper part's. Read twice, the second reader given only the crop."
 }

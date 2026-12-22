@@ -31,6 +31,20 @@ applying the official list, so taking a run off the list really undoes it; it al
 
 When one map run covers an upper and a lower part with different official ratings, the checker leaves it alone unless
 the official json names the whole run. Give the whole run the harder rating (see the note in `cannon-mountain.json`).
+
+**One colour on the list, several on the map.** A list that names a run's hardest part does not contradict a map that
+draws the same run part by part. A part may stay easier than the list's colour only when all four hold; otherwise the
+harder colour is kept:
+
+1. The resort's current map draws the *line* itself in that colour there. A number badge in two colours is not enough.
+2. The colour changes at a place that can be found on our map (a junction, lift or road). Where it is unclear, the
+   harder colour runs down to the next clear junction.
+3. At least one part carries the list's colour. If none does, the sources disagree: keep the harder.
+4. Nothing else from the resort says otherwise.
+
+Such parts go in `way_ratings`, and `way_ratings_note` gives the map's year and where the colour changes. Each part
+easier than the list needs a blind second reading. Example: `bjornrike.json`.
+
 Misspelled run names from OpenStreetMap are corrected with a `rename` entry in the resort config (see `saddleback.json`).
 
 ## Numbered runs (resorts whose maps number their runs)
