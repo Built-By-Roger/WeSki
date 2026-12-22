@@ -1,0 +1,45 @@
+{
+ "source": "Le Semnoz's own piste map (semnoz.fr, PDF of July 2026)",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "runs": {
+  "Bûcherons": 0,
+  "Gentianes": 0,
+  "Canyon": 0,
+  "Aiglons": 2,
+  "Combettes": 2,
+  "Violettes": 2,
+  "Abbaye": 0,
+  "Golet": 1,
+  "Chatillon": 2,
+  "Belvédère": 1,
+  "Baby": 0,
+  "Bamby": 0,
+  "Les Sapinettes": 1,
+  "Dahu": 3,
+  "Flocon Jardin d'enfants": 0
+ },
+ "runs_note": "'Les Sapinettes' on our map is 'Sapinettes' on the resort's.",
+ "blue_black": [],
+ "second_read": "A second reader, given only the resort's map and a plain plan without names or colours, reads the same colour for every run listed here. Unsure only which of our two Combettes pieces is the drawn line, and how far up Canyon reaches (green on both).",
+ "unconfirmed": {
+  "257123699": "Vernettes: the resort's map draws one red line, Combettes, where we have two runs; kept red",
+  "257123702": "link between the runs at Combettes: not drawn on the resort's map; kept red",
+  "257005872": "Ourson, beginner area: no line of its own on the resort's map; kept green",
+  "1551981245": "P'tits Loups, beginner area: no line of its own on the resort's map; kept green",
+  "257007065": "La Chevrette: the resort's map draws one green line for this run and Les Faons; kept green",
+  "257121193": "Les Faons: the resort's map draws one green line for this run and La Chevrette; kept green",
+  "257007064": "Lutins: the resort's map has green beginner lines here without this name; kept at our harder blue"
+ },
+ "changes": [
+  {
+   "run": "Dahu",
+   "way": 902151322,
+   "from": 4,
+   "to": 3,
+   "source": "the resort's piste map: solid black line and black name, no ski route",
+   "date": "2026-12-22",
+   "method": "eye, second reader"
+  }
+ ]
+}
