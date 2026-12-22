@@ -66,14 +66,6 @@
    "source": "the resort's live piste list, pontedilegnotonale.com/it/ponte-di-legno-tonale-sci/piste/ (2026-12-22) and the 2026-27 Pontedilegno-Tonale trail map (skimap.org map 49726): 40 Variante Presena Paradiso blue, 39 Presena Paradiso red",
    "date": "2026-12-22",
    "method": "no line is made easier: the red line OpenStreetMap called Variante Presena Paradiso carries ref 39 and is now named Presena Paradiso and stays red; the Variante's own lines were blue already"
-  },
-  {
-   "run": "Pegrà",
-   "from": 1,
-   "to": 2,
-   "source": "OpenStreetMap way 1359790204 (86 m, ref 17), tagged expert; both resort sources rate Pegrà red",
-   "date": "2026-12-22",
-   "method": "only that short steep piece: the colour scheme has no level above black, so the expert piece shows black (way_ratings); the rest of Pegrà is red as before"
   }
  ],
  "lifts": [
@@ -131,9 +123,9 @@
   }
  },
  "way_ratings": {
-  "1359790204": 3
+  "1359790204": 4
  },
- "way_ratings_note": "1359790204: an 86 m steep parallel piece of Pegrà (ref 17), tagged expert in OpenStreetMap (2025-02-14). Both resort sources rate Pegrà red but it is not clear that this short piece is part of the official line, so it is kept black, the harder reading",
+ "way_ratings_note": "1359790204: an 86 m steep piece beside Pegrà (ref 17), tagged expert in OpenStreetMap (2025-02-14) and shown yellow, the hardest sign, on the live map. Both resort sources rate Pegrà red, but it is not clear that this short piece is part of the official line, so it keeps the live map's harder sign.",
  "lifts_explained": {
   "Tubbo": "a 150 m carpet in the Passo Tonale village beginner area: not in OpenStreetMap, not drawn",
   "Discovery": "a 105 m carpet (new for 2026-27) in the Passo Tonale beginner area: not in OpenStreetMap, not drawn",
