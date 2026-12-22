@@ -3,6 +3,7 @@
  "name": "Cerro Bayo",
  "region": "Neuquen, Argentina",
  "tz": "America/Argentina/Salta",
+ "scheme": "eu",
  "auto": true,
  "area_osm": "way/934033486",
  "include_ways": [

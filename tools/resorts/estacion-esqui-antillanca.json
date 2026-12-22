@@ -3,6 +3,7 @@
  "name": "Estación Esquí Antillanca",
  "region": "De Los Lagos, Chile",
  "tz": "America/Santiago",
+ "scheme": "eu",
  "auto": true,
  "area_osm": "way/1388302700",
  "include_ways": [

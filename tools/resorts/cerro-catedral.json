@@ -3,6 +3,7 @@
  "name": "Cerro Catedral",
  "region": "Rio Negro, Argentina",
  "tz": "America/Argentina/Salta",
+ "scheme": "eu",
  "auto": true,
  "area_osm": "way/28707473",
  "include_ways": [

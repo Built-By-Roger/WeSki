@@ -3,6 +3,7 @@
  "name": "Los Puquios",
  "region": "Mendoza, Argentina",
  "tz": "America/Argentina/Mendoza",
+ "scheme": "eu",
  "auto": true,
  "area_osm": "way/934289257",
  "include_ways": [
