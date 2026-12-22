@@ -1,0 +1,34 @@
+{
+ "source": "Szczyrk Mountain Resort's own winter map 2026/27 (szczyrkowski.pl, PDF)",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "runs": {},
+ "runs_note": "The resort numbers its slopes and gives them no names, so every run is rated by its way. The map has blue, red and black slopes, no green.",
+ "blue_black": [],
+ "way_ratings": {
+  "44974904": 1,
+  "44974906": 1,
+  "44974908": 1,
+  "135420836": 2,
+  "44974902": 2,
+  "135420835": 2,
+  "202733799": 1,
+  "600794857": 1,
+  "135420823": 1,
+  "135420833": 3,
+  "202733801": 1,
+  "202737304": 2,
+  "327339448": 1,
+  "548465261": 1,
+  "667640880": 1,
+  "759907642": 1,
+  "760467756": 1
+ },
+ "way_ratings_note": "Matched by position; the map looks south. Slope 1 = Sportowa, 2 = Świerkowa, 3 = Szczyrkowska II, 3a = Kopa, 3b = Szczyrkowska I, 3c = Zbójnicka, 4 = Szumarjanka and Suche (4a, the Action Slope, is the loop), 5 = Bieńkula, 7 = Malinowa, 8 = Sielska, 9 = Juliany, 9a = Pośrednia, 10 = Salmopolska, 11 = Golgota.",
+ "second_read": "A second reader, given only the resort's map and a plain plan without colours, agrees on every slope.",
+ "unconfirmed": {
+  "600794856": "link between slopes 7 and 4 under lift B1: not drawn on the resort's map; kept red",
+  "1575993477": "Maxiland learning area: the resort's map shows it as a ski school zone without a colour; kept green",
+  "768307403": "last metres between Bieńkula, Maxiland and slope 1: not drawn on the resort's map; kept red"
+ }
+}

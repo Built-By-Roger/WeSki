@@ -1,0 +1,59 @@
+{
+ "source": "Eaglecrest's own trail map (skieaglecrest.com, Map-Key-Only.pdf, 2019, the one on the site in December 2026), colour of each trail's line and name",
+ "fetched": "2026-12-22",
+ "runs": {
+  "Barrel Roll": 1,
+  "Bear Trap": 2,
+  "Black Bear Access": 0,
+  "Cheechacko": 1,
+  "Dolly Varden": 0,
+  "Drifter": 1,
+  "East Bowl Chutes": 2,
+  "Ego": 1,
+  "Face": 2,
+  "Hang Ten": 2,
+  "Hillary's": 1,
+  "Insane": 2,
+  "Inside Passage": 1,
+  "Log Jam": 1,
+  "Lower Hillary's": 1,
+  "Marmot": 1,
+  "Most": 2,
+  "Motherlode": 1,
+  "Muskeg": 0,
+  "Nugget": 1,
+  "Otter Slide": 0,
+  "Platter Chutes": 0,
+  "Raven": 1,
+  "Sluice Box": 0,
+  "Sneaky": 0,
+  "Sourdough": 0,
+  "Spruce Chutes": 2,
+  "Steep Chutes": 3,
+  "Stickleback": 0,
+  "Sundance": 1,
+  "Trickster": 0,
+  "Vertigo": 1,
+  "Waterfall": 2,
+  "Williwaw": 0,
+  "Wolverine": 2
+ },
+ "runs_note": "Read by eye, then by a second reader who had only the resort's map and a plain plan: the same colour for every name. The resort spells two trails Hilary's and Cheechako. On the map or in the trail report but not on ours: Grubstake, Easy Bowl, Breakfast Bowl, West Bowl, and the Black Bear chair.",
+ "blue_black": [],
+ "unconfirmed": {
+  "1010413006": "Benches Glades: named on the map without a level",
+  "1010413007": "Troll Glades: named on the map without a level",
+  "1593034327": "Hilda Glades: named on the map without a level ('requires hike out')",
+  "1010413016": "Super G: neither on the resort's map nor in its trail report"
+ },
+ "changes": [
+  {
+   "run": "Otter Slide",
+   "from": 1,
+   "to": 0,
+   "source": "the resort's trail map: green line and green name; its trail report lists it among the greens, between Williwaw and Upper Sluice Box",
+   "date": "2026-12-22",
+   "method": "eye, second reader"
+  }
+ ]
+}
