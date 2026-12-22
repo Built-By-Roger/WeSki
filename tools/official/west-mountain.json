@@ -1,18 +1,126 @@
 {
- "source": "West Mountain trail map 2023-24",
- "fetched": "2026-12-14",
+ "source": "westmountain.com/trail-conditions (the resort's trail list with a Difficulty column, read 2026-12-22), and the 2023-24 winter trail map (westmountain.com/trail-maps, WM23-24-WinterTrailMap-Web.jpg, still the one published); the resort's list wins where they differ (Shortcut: blue on the list, green on the map, taken as blue)",
+ "fetched": "2026-12-22",
  "runs": {
-  "A.O.A": 2,
-  "Alley": 1,
-  "Brandt Pass": 0,
-  "Connection": 1,
-  "Coy Dog": 1,
+  "The Cure": 2,
+  "Holy Mackerel": 0,
+  "Frolic": 0,
   "Crossover": 1,
+  "Shortcut": 1,
+  "Slip Thru": 1,
+  "Northwest Passage": 0,
+  "Alley": 1,
+  "Chute": 0,
+  "Turtle Back": 0,
+  "Mach": 1,
+  "Go-Go": 1,
+  "Evergreen Pass": 0,
+  "A.O.A": 2,
+  "Gnar Wall": 1,
+  "Coy Dog": 1,
+  "The Meadows": 0,
+  "Midway": 0,
   "Front Yard": 1,
   "Gleason's Road": 1,
-  "Go-Go": 1,
-  "Mach": 1,
-  "Slip Thru": 1
+  "Connection": 1,
+  "Melon Patch": 0,
+  "Bannister": 0,
+  "Inchworm": 0,
+  "Brandt Pass": 0,
+  "Race Face": 0,
+  "North Face": 0,
+  "Northwest Glades": 2,
+  "Voltage Glades": 2,
+  "Hot Glades": 2,
+  "Insanity Glades": 2,
+  "Liability Glades": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "same_as": {
+  "Gnarwall": "Gnar Wall",
+  "Gnarwall Race": "Gnar Wall",
+  "Gnarwall North": "Gnar Wall",
+  "Upper Holy Mackerel": "Holy Mackerel",
+  "Middle Holy Mackerel": "Holy Mackerel",
+  "Lower Holy Mackerel": "Holy Mackerel",
+  "The Frolic": "Frolic",
+  "The Alley": "Alley",
+  "AOA": "A.O.A",
+  "Melon Patch (North)": "Melon Patch",
+  "Melon Patch (South)": "Melon Patch",
+  "The Race Face (South)": "Race Face",
+  "The North Face": "North Face",
+  "The North Face Terrain Park": "North Face"
+ },
+ "lifts": [
+  "Apex Triple Chairlift",
+  "Face Quad Chairlift",
+  "West Express Triple Chairlift",
+  "Learning Area Surface Lift",
+  "Tubing Park Surface Lift",
+  "Learning Area Rope Tow"
+ ],
+ "lifts_explained": {
+  "Learning Area Surface Lift": "one of the two beginner carpets at the Melon Patch (trail map, trail-conditions page); drawn from OpenStreetMap as 'Magic carpet' (checked 2026-12-22)",
+  "Learning Area Rope Tow": "the second beginner lift at the Melon Patch, for the kids' terrain park (trail-conditions page); drawn from OpenStreetMap as 'Magic carpet' (checked 2026-12-22)",
+  "Tubing Park Surface Lift": "the tubing park's lift, 'Tubing Carpet' on the trail map and in OpenStreetMap; tubing is not a ski run (checked 2026-12-22)"
+ },
+ "changes": [
+  {
+   "run": "The Cure",
+   "from": 3,
+   "to": 2,
+   "source": "westmountain.com/trail-conditions (the resort's trail list with a Difficulty column, read 2026-12-22): Black; the trail map shows one black diamond; OpenStreetMap had expert",
+   "date": "2026-12-22",
+   "method": "list"
+  },
+  {
+   "run": "Holy Mackerel",
+   "from": 1,
+   "to": 0,
+   "source": "westmountain.com/trail-conditions (the resort's trail list with a Difficulty column, read 2026-12-22): Green (Holy Mackerel upper, middle and lower all Green); the trail map shows green circles; OpenStreetMap had intermediate",
+   "date": "2026-12-22",
+   "method": "list"
+  },
+  {
+   "run": "Chute",
+   "from": 1,
+   "to": 0,
+   "source": "westmountain.com/trail-conditions (the resort's trail list with a Difficulty column, read 2026-12-22): Green (Holy Mackerel upper, middle and lower all Green); the trail map shows green circles; OpenStreetMap had intermediate",
+   "date": "2026-12-22",
+   "method": "list"
+  },
+  {
+   "run": "Turtle Back",
+   "from": 1,
+   "to": 0,
+   "source": "westmountain.com/trail-conditions (the resort's trail list with a Difficulty column, read 2026-12-22): Green (Holy Mackerel upper, middle and lower all Green); the trail map shows green circles; OpenStreetMap had intermediate",
+   "date": "2026-12-22",
+   "method": "list"
+  },
+  {
+   "run": "Race Face",
+   "from": 1,
+   "to": 0,
+   "source": "westmountain.com/trail-conditions (the resort's trail list with a Difficulty column, read 2026-12-22): Green (Holy Mackerel upper, middle and lower all Green); the trail map shows green circles; OpenStreetMap had intermediate",
+   "date": "2026-12-22",
+   "method": "list"
+  },
+  {
+   "run": "Gnar Wall",
+   "from": 2,
+   "to": 1,
+   "source": "westmountain.com/trail-conditions (the resort's trail list with a Difficulty column, read 2026-12-22): Gnarwall and Gnarwall North both Blue; the trail map shows blue squares on Gnarwall Race and Gnarwall North; OpenStreetMap had advanced",
+   "date": "2026-12-22",
+   "method": "list"
+  },
+  {
+   "run": "Bannister",
+   "from": 3,
+   "to": 0,
+   "source": "westmountain.com/trail-conditions (the resort's trail list with a Difficulty column, read 2026-12-22): Bannister Green; the trail map shows it as freestyle terrain with no rating symbol; OpenStreetMap had freeride",
+   "date": "2026-12-22",
+   "method": "list"
+  }
+ ]
 }

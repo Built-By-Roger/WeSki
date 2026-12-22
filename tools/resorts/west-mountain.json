@@ -40,5 +40,96 @@
  ],
  "isolated_notes": {
   "Tubing Carpet": "rule: tubing or sledding lift"
- }
+ },
+ "rename": {
+  "Banister": "Bannister"
+ },
+ "extra_trails": [
+  {
+   "name": "North Face",
+   "pts": [
+    [-73.730397, 43.286266],
+    [-73.728505, 43.286198],
+    [-73.7272, 43.286198],
+    [-73.726307, 43.286094]
+   ]
+  },
+  {
+   "name": "Shortcut",
+   "pts": [
+    [-73.731047, 43.285811],
+    [-73.730716, 43.2859],
+    [-73.730459, 43.28605],
+    [-73.730397, 43.286266]
+   ]
+  },
+  {
+   "name": "Northwest Glades",
+   "pts": [
+    [-73.740064, 43.287255],
+    [-73.7403, 43.2878],
+    [-73.7405, 43.2884],
+    [-73.7406, 43.289],
+    [-73.74073, 43.289581]
+   ],
+   "glade": true
+  },
+  {
+   "name": "Voltage Glades",
+   "pts": [
+    [-73.7405, 43.2884],
+    [-73.739381, 43.288776],
+    [-73.73886, 43.288919],
+    [-73.737847, 43.289323],
+    [-73.737061, 43.28972],
+    [-73.736323, 43.290076],
+    [-73.735527, 43.290449],
+    [-73.734752, 43.290784],
+    [-73.733887, 43.291108],
+    [-73.733, 43.291398],
+    [-73.732116, 43.291671],
+    [-73.73141, 43.291936],
+    [-73.731034, 43.29171]
+   ],
+   "glade": true
+  },
+  {
+   "name": "Hot Glades",
+   "pts": [
+    [-73.741332, 43.289899],
+    [-73.741193, 43.289998],
+    [-73.739381, 43.290918],
+    [-73.738755, 43.291107],
+    [-73.737559, 43.291388],
+    [-73.736687, 43.291587],
+    [-73.735929, 43.29177],
+    [-73.734912, 43.292068],
+    [-73.733641, 43.292315],
+    [-73.732653, 43.2924],
+    [-73.732537, 43.292664]
+   ],
+   "glade": true
+  },
+  {
+   "name": "Insanity Glades",
+   "pts": [
+    [-73.739636, 43.285789],
+    [-73.73878, 43.28558],
+    [-73.737681, 43.28534],
+    [-73.736087, 43.285227]
+   ],
+   "glade": true
+  },
+  {
+   "name": "Liability Glades",
+   "pts": [
+    [-73.735456, 43.285113],
+    [-73.734821, 43.28538],
+    [-73.734161, 43.28546],
+    [-73.7336, 43.285715]
+   ],
+   "glade": true
+  }
+ ],
+ "extra_note": "North Face, Shortcut, Northwest Glades, Voltage Glades, Hot Glades, Insanity Glades and Liability Glades (on the resort's 2023-24 winter trail map, still the one on westmountain.com/trail-maps, and its trail-conditions page, missing from OpenStreetMap) are drawn by hand on 2026-12-22, approximate: each placed between the runs the trail map shows on either side, from the run it leaves to the run it joins, against the USGS NAIP aerial photo. North Face follows the open slope north of West Express; the glades and Shortcut do not show on the photo, so only the runs beside them could be matched."
 }
