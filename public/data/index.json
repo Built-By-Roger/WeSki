@@ -2865,13 +2865,13 @@
   "top": 451,
   "base": 231,
   "trails": 51,
-  "lifts": 13,
+  "lifts": 11,
   "zones": true,
-  "bytes": 650242,
+  "bytes": 649848,
   "checked": true,
   "ext": [
    3416,
-   3430
+   3402
   ]
  },
  {
