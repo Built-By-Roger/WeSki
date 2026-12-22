@@ -1,17 +1,99 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "the resort's own 2026-27 piste plan (https://www.soerenberg.ch/fileadmin/Mediendatenbank/Soerenberg/PDF/Bergbahnen/Pistenplaene/Pistenplan_Soerenberg_2026-27_komprimiert.pdf, made 2026-12-02), line colour and number read from enlarged crops, and its live piste report with number, name and colour of each run (https://www.siscontrol.ch/report/soerenberg-winter (the live piste report the resort links from soerenberg.ch/pistenbericht)); both read 2026-12-22, and they agree. Earlier: resort map (skimap.org)",
+ "fetched": "2026-12-22",
  "runs": {
-  "10": 1,
-  "11": 2,
-  "11c": 1,
-  "21": 2,
+  "1": 2,
+  "2": 2,
   "3": 3,
+  "4": 1,
+  "4b": 1,
+  "5": 2,
   "6": 2,
   "6b": 2,
   "6c": 2,
   "7": 2,
-  "8b": 1
+  "8": 1,
+  "8b": 1,
+  "9": 2,
+  "9b": 2,
+  "10": 1,
+  "11": 2,
+  "11c": 1,
+  "18": 2,
+  "19": 1,
+  "20": 1,
+  "21": 2,
+  "22": 1,
+  "Rossweidli": 1,
+  "Hundsknubel": 3,
+  "Hundsknubel - Schwarzenegg": 2,
+  "Verbindung Rothorn": 1,
+  "Verbindung Sörenberg Platz": 2,
+  "11b": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "784508731": 1,
+  "1427314901": 1,
+  "1427314900": 1,
+  "198666089": 1,
+  "198666090": 1,
+  "198666098": 1,
+  "198666091": 1,
+  "198666096": 1,
+  "784508734": 2,
+  "137681412": 2,
+  "1427314896": 2,
+  "1427314897": 2,
+  "784508733": 2
+ },
+ "way_ratings_note": "2026-12-22, by position on the 2026-27 plan and by name in the report. The unnamed pieces from the Habchegg lift top down to Sörenberg-Platz are 'Verbindung Sörenberg Platz', red in both sources (blue in OpenStreetMap). The unnamed pieces from the Steinetli lift past Schwand to Schönenboden are 'Verbindung Rothorn', blue in both (green in OpenStreetMap; the resort has no green runs).",
+ "hide": {
+  "Rischli-Brunnenboden": {
+   "reason": "closed: the Rischli-Brunnenboden T-bar no longer runs, and the resort's 2026-27 plan and live report show neither the lift nor its slope",
+   "sources": [
+    "the resort's 2026-27 piste plan (Pistenplan_Soerenberg_2026-27_komprimiert.pdf): no lift and no run drawn at Rischli, read 2026-12-22",
+    "the resort's live lift and piste report (siscontrol.ch/report/soerenberg-winter): neither the lift nor a run there is listed, read 2026-12-22",
+    "soerenberg.ch/de/sehen-erleben/winter/skifahren: 'Die Skilifte Rischli & Brunnenboden werden in der kommenden Wintersaison 2025/26 nicht betrieben', read 2026-12-22"
+   ]
+  },
+  "way 46736927": {
+   "reason": "closed: the Rischli-Brunnenboden T-bar no longer runs, and the resort's 2026-27 plan and live report show neither the lift nor its slope",
+   "sources": [
+    "the resort's 2026-27 piste plan (Pistenplan_Soerenberg_2026-27_komprimiert.pdf): no lift and no run drawn at Rischli, read 2026-12-22",
+    "the resort's live lift and piste report (siscontrol.ch/report/soerenberg-winter): neither the lift nor a run there is listed, read 2026-12-22",
+    "soerenberg.ch/de/sehen-erleben/winter/skifahren: 'Die Skilifte Rischli & Brunnenboden werden in der kommenden Wintersaison 2025/26 nicht betrieben', read 2026-12-22"
+   ]
+  },
+  "way 46736947": {
+   "reason": "closed: the Rischli-Brunnenboden T-bar no longer runs, and the resort's 2026-27 plan and live report show neither the lift nor its slope",
+   "sources": [
+    "the resort's 2026-27 piste plan (Pistenplan_Soerenberg_2026-27_komprimiert.pdf): no lift and no run drawn at Rischli, read 2026-12-22",
+    "the resort's live lift and piste report (siscontrol.ch/report/soerenberg-winter): neither the lift nor a run there is listed, read 2026-12-22",
+    "soerenberg.ch/de/sehen-erleben/winter/skifahren: 'Die Skilifte Rischli & Brunnenboden werden in der kommenden Wintersaison 2025/26 nicht betrieben', read 2026-12-22"
+   ]
+  }
+ },
+ "lifts": [
+  "Luftseilbahn Sörenberg-Brienzer Rothorn",
+  "Eisee - Brienzer Rothorn",
+  "Skilift Schönboden-Habchegg",
+  "Sessellift Sörenbergplatz-Steinetli",
+  "Steinetli",
+  "Gondelbahn Rossweid",
+  "Rossweid 1",
+  "Rossweid 2",
+  "Skilift Schönisei-Rossweid",
+  "Skilift Dorf",
+  "Skilift Schwarzenegg 1",
+  "Skilift Schwarzenegg 2",
+  "Hundsknubel",
+  "Skilift Ochsenweid"
+ ],
+ "lifts_explained": {
+  "Steinetli": "the four-seat chair to Hinter Schwarzenegg (48554861), named only 'Lift' in OpenStreetMap: rename at the rebuild"
+ },
+ "notes": [
+  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): every numbered run agrees with the plan and the report. Harder at the rebuild: the link down to Sörenberg-Platz (blue to red) and the link towards the Rothorn cable car (green to blue). Nothing is easier. The slopes around the Rossweid drag lifts that OpenStreetMap has red (49023744, 784508747) stay red, although the report's Rossweidli is blue: they have no name to match. 11b is on neither the plan nor the report, but the report leaves out 11 and 11c too, so only one source speaks against it: kept, red. Most runs have no name on our map: the plan's numbers can be given to them at the rebuild (way_names)."
+ ]
 }
