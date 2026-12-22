@@ -2,21 +2,21 @@
  "id": "sasquatch-mountain",
  "name": "Sasquatch Mountain",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": 2025,
-  "source": "Sasquatch Mountain 2025 ski map (skimap 45481)",
+  "source": "Sasquatch Mountain's ski map (sasquatchmountain.ca, SMR-Ski-Map.png, September 2025, still the one linked for 2026/27) and its older numbered map with a printed list (Trail-Map.pdf, 2020, on its trail map page), both read 2026-12-22; earlier skimap.org 45481",
   "url": null,
   "skimap_area": "56",
-  "skimap_map": null,
-  "read_on": "2026-12-14"
+  "skimap_map": "45481",
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Sasquatch Mountain 2025 ski map (skimap 45481)",
-  "fetched": "2026-12-14"
+  "source": "Sasquatch Mountain's ski map (sasquatchmountain.ca, SMR-Ski-Map.png, September 2025, still the one linked for 2026/27) and its older numbered map with a printed list (Trail-Map.pdf, 2020, on its trail map page), both read 2026-12-22; earlier skimap.org 45481",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)"
