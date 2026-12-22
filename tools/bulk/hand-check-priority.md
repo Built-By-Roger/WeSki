@@ -466,3 +466,5 @@ list; "size" is the fallback.
 | 118 | Ski Civetta (`civetta`) | size | 51 | 28 | yes |
 | 119 | Folgaria, Area sciistica Folgaria (`folgaria-sciistica-folgaria`) | size | 39 | 32 | yes |
 | 120 | La Rosière (`la-rosiere`) | size | 48 | 29 | yes |
+
+Being checked now on `claude/hand-check-aerial`, claimed 2026-12-22, ratings files only (Intermaps replaced by the resorts' own maps and lists, maps not rebuilt yet), in this order: Weinebene (`weinebene`), Bad Kleinkirchheim (`bad-kleinkirchheim`), Turracher Höhe (`turracher-hohe`), Katschberg-Aineck (`katschberg-aineck`), Embergeralm (`embergeralm`).
