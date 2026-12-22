@@ -1,0 +1,40 @@
+{
+ "source": "Stoos's own winter map 2025/26 (pistenplan_winter_2025_26, PDF made 2025-09-19, looked up on skimap.org as map 37149) and the resort's page on its slopes (stoos.ch, Skifahren), which rates the named runs in words",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
+ "runs": {
+  "Sonnenpiste": 2,
+  "Panoramapiste": 2,
+  "Chruterenpiste": 2,
+  "Mauri's Carvingpiste": 2,
+  "Franz Heinzer-Piste": 3,
+  "Gätterlipiste": 3
+ },
+ "numbers": {
+  "1": 1,
+  "2": 1,
+  "3": 1,
+  "4": 2,
+  "5": 2,
+  "6": 2,
+  "7": 2,
+  "8": 2,
+  "10": 2,
+  "11": 2,
+  "12": 3,
+  "13": 2,
+  "14": 3,
+  "15": 3
+ },
+ "way_ratings": {
+  "593712196": 2,
+  "785139704": 1
+ },
+ "way_ratings_note": "2026-12-22: 593712196 is the red run 4 by its position on the map: from the top of the Sternegg lift down the east side of the Maggiweid lift to its bottom station (the blue run 3 is on the west side, our 399308515). 785139704, the practice slope at the small lift below the Maggiweid, has no run drawn on the map; the resort's lowest class is blue, so it is blue, not green.",
+ "notes": [
+  "First check (map not rebuilt yet: no local OpenStreetMap extract). The named runs have the resort's own class in words (mittel = red, schwer = black). Run 14 Die Gääch is black on the map too.",
+  "Our Gätterlipiste is black over its whole length. On the map its lower part (15) is black and its upper part, from the Franz Heinzer-Piste to Spälten, is the red 13. The page calls the Gätterlipiste schwer, so the whole line stays black, the harder. 399308510 and 399308524 are also black on our map and look like parts of the red 13; without a name of their own they keep black.",
+  "48368939, from the bottom of the Sternegg lift past the village to the Mettlen chairlift, is red on our map and looks like the blue run 1 on the resort's map. It has no name, so it keeps red, the harder.",
+  "The page names the Sternegg and Maggiweid lifts as beginner lifts; the runs there are the blue 2 and 3 and the red 4."
+ ]
+}
