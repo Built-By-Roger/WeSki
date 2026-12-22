@@ -65,5 +65,33 @@
  ],
  "isolated_notes": {
   "Skyway Monte Bianco": "Tourist cable car from Courmayeur up to Punta Helbronner on the glacier; it does not join the resort pistes, and nothing else uses its top."
- }
+ },
+ "extra_trails": [
+  {
+   "name": "Raccordo 19-20",
+   "pts": [
+    [
+     6.91414,
+     45.77985
+    ],
+    [
+     6.9151,
+     45.78096
+    ],
+    [
+     6.91606,
+     45.78206
+    ],
+    [
+     6.91701,
+     45.78316
+    ],
+    [
+     6.91797,
+     45.78427
+    ]
+   ]
+  }
+ ],
+ "extra_note": "Raccordo 19-20: approximate line from the resort's trail map 2026/27, which draws the link leaving 19 Comba Moretta about halfway down and crossing under the Gabba chair to 20 Lazey; OpenStreetMap has no line for it"
 }
