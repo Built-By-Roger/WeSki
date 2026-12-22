@@ -1,7 +1,9 @@
 {
  "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station les-angles), 2026-12-17",
- "fetched": "2026-12-17",
+ "fetched": "2026-12-22",
  "runs": {
+  "AIGLE ROYALE": 3,
+  "Aigle Royal": 3,
   "BALCERE": 2,
   "BALIU": 1,
   "BIGORRE BLEUE": 1,
@@ -29,13 +31,17 @@
   "DEL CERF": 2,
   "Delcerf": 2,
   "ECUREUIL": 0,
+  "EPERVIER": 3,
   "ESQUIROL": 3,
+  "Epervier": 3,
   "Esquirol": 3,
   "FAON": 0,
   "FOUNTANALS": 2,
   "Fountanals": 2,
   "GRAND TETRAS": 2,
+  "GYPAETE": 3,
   "Grand Tétras": 2,
+  "Gypaète": 3,
   "ISARD": 2,
   "Isard": 2,
   "LAGOPEDE": 2,
@@ -104,5 +110,6 @@
   "TS ROC D'AUDE",
   "TSD JASSETTE EXPRESS",
   "TSD PLA DEL MIR"
- ]
+ ],
+ "runs_note": "Checked 2026-12-22 against the bulletin (41 pistes, all the same) and the piste map (skimap.org 41928, 2025). Aigle Royal(e), Epervier and Gypaète are the Costa Verde freeride area, black in the bulletin (FREERIDE_AREA_OFF_PIST_BLACK) and drawn as dark lines on the map; Roc de Peborny is the Balcère freeride area. OpenStreetMap's 'Aiglr royal' is renamed Aigle Royal in the config."
 }
