@@ -1,14 +1,18 @@
 {
- "source": "Timberline 2025 trail map (skimap.org map 45658, the resort's own map), read by hand from enlarged crops, 2026-11-23",
- "fetched": "2026-11-23",
+ "source": "Timberline's own winter trail map (timberlinelodge.com, timberline_winter_trail_map.pdf, Sep 2025; upper area and Summit Pass pages), read by hand from enlarged crops, and the typed run table of the resort's conditions page (timberlinelodge.com/conditions), both 2026-12-22. Earlier read: 2025 trail map via skimap.org map 45658, 2026-11-23",
+ "fetched": "2026-12-22",
  "runs": {
   "Alpine": 1,
   "Back Way": 1,
   "Bean's Run": 2,
+  "Blossom": 1,
   "Bob Elmer": 2,
   "Brother Beau": 1,
+  "Bruno's": 0,
+  "Bumblebee": 0,
   "Buzz Cut": 2,
   "Coffel's run": 1,
+  "Conway's": 1,
   "Cut Off": 2,
   "EZ Way": 0,
   "Glade": 0,
@@ -24,11 +28,13 @@
   "Main Run Pucci": 1,
   "Molly's Run": 2,
   "Mustang Sally": 2,
+  "Nona's Bologna": 0,
   "Norm's": 1,
   "Otto Lang": 1,
   "Outer West": 2,
   "Pete's Plunder": 1,
   "Phlox": 1,
+  "Schoolyard": 0,
   "Thunder": 1,
   "Uncle Jon's Band": 1,
   "Vicky's Run": 1,
@@ -38,8 +44,9 @@
   "West Pitch": 2,
   "West Run": 1,
   "Willis": 2,
-  "Wingel's Wiggle": 2,
-  "Wy'East": 2
+  "Wingle's Wiggle": 2,
+  "Wy'East": 2,
+  "Yellow Jacket": 1
  },
  "blue_black": [],
  "lifts": [
@@ -62,10 +69,30 @@
   "Palmer Snowfield": "the Palmer lift's snowfield, open when conditions permit (typically spring and summer) per the 2025 trail map"
  },
  "hide": {
-  "Sand Canyon": "outside Timberline's area boundary on the 2025 trail map (backcountry; the map warns that canyons lead away from the ski area); OpenStreetMap only",
-  "Zigzag Glacier": "outside Timberline's area boundary on the 2025 trail map (backcountry; the map warns that canyons lead away from the ski area); OpenStreetMap only",
-  "West Crater Rim": "outside Timberline's area boundary on the 2025 trail map (backcountry; the map warns that canyons lead away from the ski area); OpenStreetMap only",
-  "Old Chute": "outside Timberline's area boundary on the 2025 trail map (backcountry; the map warns that canyons lead away from the ski area); OpenStreetMap only",
-  "Zigzag Side Country": "outside Timberline's area boundary on the 2025 trail map (backcountry; the map warns that canyons lead away from the ski area); OpenStreetMap only"
- }
+  "Sand Canyon": "outside Timberline's area boundary on the 2025 trail map and the resort's Sep 2025 winter trail map (backcountry; the map warns that canyons lead away from the ski area); OpenStreetMap only",
+  "Zigzag Glacier": "outside Timberline's area boundary on the 2025 trail map and the resort's Sep 2025 winter trail map (backcountry; the map warns that canyons lead away from the ski area); OpenStreetMap only",
+  "West Crater Rim": "outside Timberline's area boundary on the 2025 trail map and the resort's Sep 2025 winter trail map (backcountry; the map warns that canyons lead away from the ski area); OpenStreetMap only",
+  "Old Chute": "outside Timberline's area boundary on the 2025 trail map and the resort's Sep 2025 winter trail map (backcountry; the map warns that canyons lead away from the ski area); OpenStreetMap only",
+  "Zigzag Side Country": "outside Timberline's area boundary on the 2025 trail map and the resort's Sep 2025 winter trail map (backcountry; the map warns that canyons lead away from the ski area); OpenStreetMap only"
+ },
+ "runs_note": "Where the conditions table splits a run, the harder part is kept for the whole run: Main Run Pucci (upper green, lower blue) stays blue; Mustang Sally (upper blue, lower and last pitch black) stays black. Conway's is blue in the conditions table (an orange park line on the trail map). Blossom is an orange small-features park on the trail map and blue in the conditions table: shown blue (the harder). Paintbrush and Spraypaint are blue in the conditions table and orange large-features parks on the trail map; they stay black as before, since an easier change needs a second read. Bumblebee (green) and Yellow Jacket (blue) are on the Summit Pass page. Bruno's (green, by Bruno's chair) and Schoolyard (green, a small-features park by Walt's Baby) are in the conditions table.",
+ "map_names": {
+  "Wingel's Wiggle": "Wingle's Wiggle"
+ },
+ "left_untraced": {
+  "Nona's Bologna": "green on the trail map, a short link from Glade down to Alpine and West Leg Road west of Mustang Sally; green in the conditions table. No run of that name in OpenStreetMap, probably one of the short unnamed pieces there",
+  "Schoolyard": "green in the conditions table (with a Schoolyard terrain park); drawn on the trail map as an orange small-features park line beside Walt's Baby down to the Pucci base. Not named in OpenStreetMap",
+  "Bruno's": "green in the conditions table; the beginner run of Bruno's chair (lift 1) by the lodge, not named on the trail map or in OpenStreetMap"
+ },
+ "left_untraced_note": "Three listed runs with no named line in OpenStreetMap; placing them from the drawn map alone is left for a later pass (owner item).",
+ "changes": [
+  {
+   "run": "Blossom",
+   "from": 0,
+   "to": 1,
+   "source": "Timberline conditions page run table (Blossom: blue square) and the winter trail map (orange S park line)",
+   "date": "2026-12-22",
+   "method": "harder rating from the resort's typed table; one read is enough for a harder change"
+  }
+ ]
 }
