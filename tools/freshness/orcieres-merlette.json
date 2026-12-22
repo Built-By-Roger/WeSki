@@ -2,31 +2,31 @@
  "id": "orcieres-merlette",
  "name": "Orcières Merlette",
  "trail_map": {
-  "season": null,
-  "year": null,
-  "source": "resort trail map (skimap.org)",
-  "url": null,
+  "season": "2026-27",
+  "year": 2026,
+  "source": "Orcières Merlette 2026-27 piste map (skimap.org map 49440, files.skimap.org/e71yfl8lfire18lu8pv64r4d36b7.jpg), read by hand 2026-12-22; Montagnou from the 2025 map (skimap.org map 46018)",
+  "url": "https://files.skimap.org/e71yfl8lfire18lu8pv64r4d36b7.jpg",
   "skimap_area": "685",
-  "skimap_map": null,
-  "read_on": "2026-12-15"
+  "skimap_map": "49440",
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "resort trail map (skimap.org)",
-  "fetched": "2026-12-15"
+  "source": "Orcières Merlette 2026-27 piste map (skimap.org map 49440, files.skimap.org/e71yfl8lfire18lu8pv64r4d36b7.jpg), read by hand 2026-12-22; Montagnou from the 2025 map (skimap.org map 46018)",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-15"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "IGN RGE ALTI 1 m (other 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-22",
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
+  "date": "2026-12-22",
   "note": null
  },
  "questions": [],
