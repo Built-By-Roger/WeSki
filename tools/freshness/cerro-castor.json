@@ -3,8 +3,8 @@
  "name": "Cerro Castor",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": null,
+  "year": 2025,
+  "source": "resort's own piste map MAPA2025 (www.cerrocastor.com)",
   "url": null,
   "skimap_area": "1125",
   "skimap_map": null,
@@ -12,7 +12,8 @@
  },
  "feed": [],
  "ratings": {
-  "fetched": "2026-12-22"
+  "fetched": "2026-12-22",
+  "source": "resort's own run list (www.cerrocastor.com), 2026-12-22"
  },
  "osm": {
   "built": "2026-12-13"
