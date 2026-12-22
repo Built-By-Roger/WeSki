@@ -1,10 +1,12 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "Kungsberget piste map 4.8 (the resort's own PDF, made 2026-10-09, kungsberget.se/pistkarta) with the live list of runs and their level symbols on the resort's page 'Backar och liftar', both read 2026-12-22; earlier list from the resort map on skimap.org",
+ "fetched": "2026-12-22",
  "runs": {
   "Björnbuseland": 0,
+  "Busan": 0,
   "Busbacken": 0,
   "Familjebacken": 1,
+  "Fikasvängen": 1,
   "Gammelbacken": 3,
   "Gammelflacken": 0,
   "Johans backe": 2,
@@ -13,15 +15,46 @@
   "Kungens kurva": 2,
   "Mittbacken": 2,
   "Nintendo Land": 0,
-  "Norens": 3,
+  "Noréns": 3,
   "Prinsbacken": 0,
   "Restaurangbacken": 1,
   "Rundturen": 0,
   "Sara Hector-backen": 2,
   "Skidskolebacken": 0,
   "Solstinget": 1,
+  "Solsvängen": 1,
   "Stefans backe": 1,
-  "Träningsbacken": 2
+  "Träningsområde": 2,
+  "Vesslan": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "map_names": {
+  "Norens": "Noréns",
+  "Träningsbacken": "Träningsområde"
+ },
+ "lifts": [
+  "Sydlift 1",
+  "Sydlift 2",
+  "Trestolen",
+  "Kungs8:an",
+  "Skidskoleliften",
+  "Lillknappen",
+  "Västliften ankare",
+  "Västliften knapp",
+  "Lilla Björn",
+  "Busliften",
+  "Prinsknappen",
+  "Stora Björn",
+  "Björnbusens åkband",
+  "Busbandet",
+  "Kungslodge åkband"
+ ],
+ "notes": [
+  "Vesslan (17) is green and Solsvängen (18) blue on both the map (number and line) and the live list; the app had blue from OpenStreetMap and a guessed red.",
+  "Noréns: red on the map, black on the live list. The harder, black, is kept.",
+  "Restaurangbacken: blue on the live list and in the map's legend, but drawn green on the map. Blue is kept.",
+  "Sara Hector-backen, Träningsområde and Kungens kurva are red at the top and blue (Kungens kurva then green) lower down on the map; the live list has them red. Red is kept for the whole run.",
+  "Fikasvängen (23, blue, from Rundturen across Johans backe, Familjebacken and Mittbacken) and Busan (10, green, in the children's area) are not in the map built so far: look for them at the next rebuild. Skidväg 1 to 3 are unrated transport ways.",
+  "Lifts at the next rebuild: the one called 'Surface lift' beside Prinsbacken is Prinsknappen (I)."
+ ]
 }
