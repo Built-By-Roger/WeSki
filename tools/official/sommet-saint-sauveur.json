@@ -1,6 +1,6 @@
 {
- "source": "Sommet Saint-Sauveur trail map 2026 (skimap 42100)",
- "fetched": "2026-12-14",
+ "source": "the resort's own trail conditions list (sommets.com/fr/quoi-faire/ski-et-planche/conditions-des-pistes/, read 2026-12-22: Facile green, Difficile blue, Très difficile black, Extrême double black) and its trail map PDF (sommets.com/media/ylcgknc0/sommet-saint-sauveur-carte-piste-legende.pdf, made 2026-11-02)",
+ "fetched": "2026-12-22",
  "runs": {
   "Avenue des Champions": 0,
   "Babalou": 0,
@@ -33,9 +33,37 @@
   "Red Bird": 0,
   "Saint-Sauveur": 2,
   "Ski de Chalet": 1,
+  "Sous-bois": 3,
   "Tom Barbeau": 2,
+  "Transit La Plagne": 0,
+  "Transit Sommet Saint-Sauveur": 1,
   "Épervier": 2,
   "Étoile": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "map_names": {
+  "L'Étoile": "Étoile",
+  "Transit versant Sommet St-Sauveur": "Transit Sommet Saint-Sauveur"
+ },
+ "not_runs": {
+  "SNOPRK (secteur Silver Park)": "terrain park",
+  "SNOPRK (secteur Express Ouest)": "terrain park",
+  "SNOPRK (secteur La Laurentides)": "terrain park"
+ },
+ "lifts": [
+  "Flèche d'Argent",
+  "Sommet Express",
+  "L'Étoile",
+  "Petit Viking",
+  "Côte 71",
+  "Le Piedmont",
+  "Avila Express",
+  "Babalou",
+  "La Grosse Corde"
+ ],
+ "lifts_source": "the 'Sommet Saint-Sauveur' lift list on the resort's trail conditions page (9 lifts), which matches the lifts drawn on its trail map",
+ "lifts_explained": {
+  "La Grosse Corde": "a rope tow, drawn on the trail map as 'Fil neige' beside Jack Rabbit; not in OpenStreetMap, so not drawn"
+ },
+ "notes": "2026-12-22: the resort's trail conditions list agrees with every run already on the list (34, from the 2026 trail map) and with the trail map PDF of 2026-11-02. Added from the list: Sous-bois (Extrême, double black, a glade), Transit La Plagne (green) and Transit Sommet Saint-Sauveur (blue; OpenStreetMap spells it 'Transit versant Sommet St-Sauveur'). The list's 'Côte 70' is the map's 'Côte 70 Ouest' (both black). Étoile is OpenStreetMap's 127 m 'L'Étoile' piece below the SNOPRK. Transit versant Avila is left off the list on purpose: the resort calls it Facile (green) and draws only its top along the summit in green, while OpenStreetMap (checked 2025-10-21) rates its lower pieces blue and black; the harder piece ratings are kept until the lower part's colour is clear. OpenStreetMap's 46 m 'Flèche D'Argent' piece at the bottom of that chair is a connector named after the lift. Left out with drop_ways: the nine lifts of the tube park (glissades sur tube) east of Le Piedmont (Tapis Magique 1 and 2, Parc des Neiges, Télérafting, a rope tow, the Bobsleigh + Vortex360 carpet, two tube carpets, a chair): they are not on the resort's ski lift list and no ski run on its map uses them. Four short unnamed OpenStreetMap connectors were redrawn since the live build (#1443885764, #1443885765, #1443885767, #1443885768; up to 43 m) with no aerial photo source for Canada; check_connections finds nothing new, so the new lines are kept."
 }

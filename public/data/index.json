@@ -24468,12 +24468,12 @@
   "top": 408,
   "base": 198,
   "trails": 39,
-  "lifts": 17,
+  "lifts": 8,
   "zones": true,
-  "bytes": 508397,
+  "bytes": 457218,
   "checked": true,
   "ext": [
-   3696,
+   2884,
    1960
   ]
  },
