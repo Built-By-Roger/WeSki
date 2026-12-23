@@ -1,0 +1,460 @@
+{
+ "4-vallees-verbier-la-tzoumaz-nendaz-veys": [
+  {"osm":1551944419,"name":"","m":66,"judged":"fine"},
+  {"osm":1396775985,"name":"L'Eteygeon","m":58,"judged":"unclear"}
+ ],
+ "49-north-mountain": [
+  {"osm":772029832,"name":"Boothill","m":118,"judged":"unclear"}
+ ],
+ "adelboden-lenk": [
+  {"osm":475945504,"name":"Route 12","m":94,"judged":"last piece missing"},
+  {"osm":608016420,"name":"Sillerenbühl - Geils","m":61,"judged":"last piece missing"}
+ ],
+ "adneram-skitrekk": [
+  {"osm":1246618033,"name":"","m":42,"judged":"unclear"}
+ ],
+ "alpental": [
+  {"osm":893957292,"name":"High Traverse","m":29,"judged":"too far"},
+  {"osm":1357896474,"name":"Homework","m":22,"judged":"too far"}
+ ],
+ "alta-snowbird": [
+  {"osm":261414374,"name":"Alice Avenue","m":76,"judged":"last piece missing"},
+  {"osm":265142735,"name":"Wilbere Cutoff","m":29,"judged":"last piece missing"},
+  {"osm":557342077,"name":"Thunder Junction","m":61,"judged":"last piece missing"},
+  {"osm":557342100,"name":"Lower Chip's","m":100,"judged":"last piece missing"},
+  {"osm":994105784,"name":"Miner's Road","m":51,"judged":"unclear"},
+  {"osm":1304917769,"name":"Crooked Mile","m":94,"judged":"last piece missing"},
+  {"osm":9000000003,"name":"Old Same Place","m":91,"judged":"last piece missing"},
+  {"osm":9000000004,"name":"Old Hollywood","m":50,"judged":"last piece missing"}
+ ],
+ "ancelle": [
+  {"osm":1174255404,"name":"","m":27,"judged":"unclear"}
+ ],
+ "anzere": [
+  {"osm":1235839790,"name":"Les Masques supérieur","m":53,"judged":"unclear"}
+ ],
+ "apex-mountain": [
+  {"osm":374339421,"name":"Westbank","m":105,"judged":"unclear"}
+ ],
+ "aprica": [
+  {"osm":1125730337,"name":"Collegamento Magnolta - B","m":19,"judged":"last piece missing"}
+ ],
+ "arapahoe-basin": [
+  {"osm":1561869960,"name":"Grand Portage","m":137,"judged":"unclear"},
+  {"osm":403551012,"name":"East Wall Traverse","m":117,"judged":"unclear"}
+ ],
+ "aspen-mountain": [
+  {"osm":423694118,"name":"W 5th Ave","m":79,"judged":"unclear"},
+  {"osm":1049271286,"name":"Niagra","m":84,"judged":"last piece missing"},
+  {"osm":1443980876,"name":"Here's To...","m":86,"judged":"last piece missing"},
+  {"osm":1443980879,"name":"First Tracks","m":82,"judged":"last piece missing"}
+ ],
+ "aspen-snowmass": [
+  {"osm":1566844038,"name":"Cabin","m":54,"judged":"too far"}
+ ],
+ "attitash-mountain": [
+  {"osm":255926723,"name":"Blueberry Boulevard","m":60,"judged":"fine"}
+ ],
+ "banff-sunshine-village": [
+  {"osm":23302080,"name":"Corral Cut-off","m":86,"judged":"fine"},
+  {"osm":23302133,"name":"Kid's Play","m":89,"judged":"unclear"},
+  {"osm":51863597,"name":"Banff Avenue","m":31,"judged":"unclear"},
+  {"osm":155155535,"name":"Engler's","m":147,"judged":"last piece missing"},
+  {"osm":686216627,"name":"Kid's Play","m":146,"judged":"last piece missing"},
+  {"osm":842327925,"name":"Hayes Hill","m":116,"judged":"unclear"},
+  {"osm":842327926,"name":"Hayes Hill","m":142,"judged":"last piece missing"},
+  {"osm":842327942,"name":"Sugar Bowl","m":43,"judged":"last piece missing"}
+ ],
+ "bansko": [
+  {"osm":945029796,"name":"Ski Road 1","m":47,"judged":"unclear"},
+  {"osm":1149307771,"name":"Ski Road 1A","m":85,"judged":"unclear"}
+ ],
+ "bardonecchia": [
+  {"osm":44410256,"name":"Campo Smith","m":38,"judged":"fine"}
+ ],
+ "bear-valley": [
+  {"osm":9000000001,"name":"Australia St","m":117,"judged":"last piece missing"}
+ ],
+ "beech-mountain": [
+  {"osm":1249783581,"name":"Oz Road","m":30,"judged":"unclear"}
+ ],
+ "beitostlen-skisenter": [
+  {"osm":1360097807,"name":"Parkløypa","m":30,"judged":"too far"}
+ ],
+ "bellwald": [
+  {"osm":372636702,"name":"","m":107,"judged":"unclear"}
+ ],
+ "big-powderhorn-mountain": [
+  {"osm":181549263,"name":"Cannonball","m":54,"judged":"last piece missing"},
+  {"osm":181549082,"name":"Reindeer","m":43,"judged":"last piece missing"}
+ ],
+ "big-sky": [
+  {"osm":9000000000,"name":"Orbit","m":28,"judged":"too far"},
+  {"osm":9000000001,"name":"Trident","m":61,"judged":"too far"},
+  {"osm":9000000005,"name":"Kastle Rock (A-Z)","m":78,"judged":"unclear"},
+  {"osm":9000000009,"name":"Mr. Ed","m":75,"judged":"last piece missing"}
+ ],
+ "bike-spicak": [
+  {"osm":87365665,"name":"","m":118,"judged":"unclear"}
+ ],
+ "bluewood": [
+  {"osm":1282016587,"name":"","m":110,"judged":"last piece missing"}
+ ],
+ "bogus-basin-mountain-recreation": [
+  {"osm":1299308382,"name":"To Superior","m":60,"judged":"unclear"}
+ ],
+ "boreal-mountain": [
+  {"osm":332415930,"name":"Juniper","m":39,"judged":"too far"},
+  {"osm":332415932,"name":"Mariposa","m":45,"judged":"last piece missing"},
+  {"osm":332415933,"name":"Ponderosa","m":35,"judged":"too far"},
+  {"osm":1042765280,"name":"Halfpipe","m":133,"judged":"unclear"}
+ ],
+ "bormio": [
+  {"osm":1133560990,"name":"Stella Alpina 3","m":33,"judged":"unclear"}
+ ],
+ "borovets": [
+  {"osm":895659859,"name":"","m":111,"judged":"unclear"}
+ ],
+ "boyne-highlands": [
+  {"osm":778125124,"name":"Valley View","m":63,"judged":"fine"},
+  {"osm":778125132,"name":"North Tournament","m":58,"judged":"fine"}
+ ],
+ "boyne-mountain": [
+  {"osm":780730254,"name":"Traveler's Station Park","m":29,"judged":"unclear"}
+ ],
+ "brantling-slopes": [
+  {"osm":1358231780,"name":"Zig Zag","m":48,"judged":"last piece missing"}
+ ],
+ "breckenridge": [
+  {"osm":1389436190,"name":"lake chutes","m":21,"judged":"last piece missing"},
+  {"osm":1391285384,"name":"Cucumber #1","m":128,"judged":"last piece missing"},
+  {"osm":1389341777,"name":"Whiff","m":101,"judged":"fine"}
+ ],
+ "bretton-woods": [
+  {"osm":9000000004,"name":"Peppersass","m":66,"judged":"too far"}
+ ],
+ "bromont-montagne-d-experience": [
+  {"osm":439493481,"name":"Edmonton","m":69,"judged":"fine"},
+  {"osm":1343237649,"name":"Sudbury","m":64,"judged":"last piece missing"}
+ ],
+ "brundage": [
+  {"osm":13719649,"name":"Red Fox","m":82,"judged":"last piece missing"}
+ ],
+ "buena-vista": [
+  {"osm":1318025020,"name":"South Ridge","m":109,"judged":"unclear"}
+ ],
+ "burke": [
+  {"osm":235742407,"name":"Enchanted Forest","m":120,"judged":"unclear"}
+ ],
+ "camelback-mountain": [
+  {"osm":20389556929,"name":"Home Again","m":139,"judged":"fine"}
+ ],
+ "cannon-mountain": [
+  {"osm":253643254,"name":"Rocket","m":89,"judged":"unclear"},
+  {"osm":253645839,"name":"Gary's","m":139,"judged":"unclear"},
+  {"osm":253827808,"name":"Lower Ravine","m":71,"judged":"unclear"}
+ ],
+ "canyon-red-deer": [
+  {"osm":971533250,"name":"Short Lived","m":147,"judged":"unclear"}
+ ],
+ "castle-mountain": [
+  {"osm":366522687,"name":"Sheriff","m":127,"judged":"last piece missing"},
+  {"osm":1465230902,"name":"Huckleberry Bowl","m":97,"judged":"last piece missing"}
+ ],
+ "centre-vorlage": [
+  {"osm":30904327,"name":"Cream Puff","m":144,"judged":"fine"}
+ ],
+ "chamrousse-isere-13e89a": [
+  {"osm":210617648,"name":"La Traversée du Rat","m":26,"judged":"last piece missing"}
+ ],
+ "christie-mountain": [
+  {"osm":1339944210,"name":"Chipmunk","m":80,"judged":"unclear"}
+ ],
+ "cima-piazzi-san-colombano": [
+  {"osm":116652372,"name":"","m":72,"judged":"unclear"}
+ ],
+ "courchevel-meribel": [
+  {"osm":103026175,"name":"Mur","m":36,"judged":"last piece missing"},
+  {"osm":976733663,"name":"Cave des Creux","m":54,"judged":"last piece missing"},
+  {"osm":1437156523,"name":"Praméruel","m":135,"judged":"unclear"}
+ ],
+ "crested-butte-mountain": [
+  {"osm":549384200,"name":"Fish Bowl","m":122,"judged":"last piece missing"},
+  {"osm":543411484,"name":"Headwall Upper Triangle","m":113,"judged":"last piece missing"},
+  {"osm":546203790,"name":"Morning Glory","m":121,"judged":"last piece missing"},
+  {"osm":546204606,"name":"Solar Glaze","m":72,"judged":"last piece missing"},
+  {"osm":547150266,"name":"Land of Little Giants","m":21,"judged":"unclear"},
+  {"osm":547150268,"name":"Many Names Traverse","m":100,"judged":"unclear"},
+  {"osm":1046111372,"name":"Teo 2","m":91,"judged":"last piece missing"},
+  {"osm":1046111489,"name":"Headwall Ridge Traverse","m":109,"judged":"unclear"},
+  {"osm":543550706,"name":"Sunsteps","m":45,"judged":"last piece missing"},
+  {"osm":546201648,"name":"Keyhole","m":136,"judged":"last piece missing"},
+  {"osm":546202641,"name":"North Face Cliffs","m":108,"judged":"unclear"},
+  {"osm":546377586,"name":"Avery","m":37,"judged":"unclear"},
+  {"osm":547137155,"name":"Robel's","m":72,"judged":"last piece missing"},
+  {"osm":1046111395,"name":"Spellbound Traverse","m":48,"judged":"last piece missing"}
+ ],
+ "crystal-mountain": [
+  {"osm":1169790772,"name":"Hamburger","m":40,"judged":"last piece missing"},
+  {"osm":1170420246,"name":"SE Right","m":124,"judged":"last piece missing"},
+  {"osm":129727068,"name":"Blazing Elk","m":126,"judged":"last piece missing"},
+  {"osm":1170380961,"name":"Divider Chute","m":105,"judged":"unclear"},
+  {"osm":1170380962,"name":"Lower Field","m":121,"judged":"unclear"}
+ ],
+ "damuls-mellau": [
+  {"osm":1446893654,"name":"Halde","m":104,"judged":"fine"}
+ ],
+ "de-mont-edouard": [
+  {"osm":997221443,"name":"La Cache","m":40,"judged":"last piece missing"}
+ ],
+ "detroit-mountain": [
+  {"osm":774713498,"name":"Thunder Road","m":56,"judged":"fine"}
+ ],
+ "dombay": [
+  {"osm":418460740,"name":"Учебный склон","m":124,"judged":"unclear"}
+ ],
+ "espace-diamant": [
+  {"osm":9000000001,"name":"Montagnette","m":50,"judged":"too far"}
+ ],
+ "estacio-d-esqui-i-muntanya-vallter-2000": [
+  {"osm":296573912,"name":"El Xalet","m":19,"judged":"unclear"}
+ ],
+ "fernie-alpine": [
+  {"osm":1513226008,"name":"Corner Pocket","m":137,"judged":"unclear"}
+ ],
+ "galibier-thabor": [
+  {"osm":448553696,"name":"Églantiers","m":16,"judged":"last piece missing"}
+ ],
+ "garmisch-classic": [
+  {"osm":202429912,"name":"Längenfelder Abfahrt I","m":33,"judged":"unclear"}
+ ],
+ "gore-mountain": [
+  {"osm":1218310835,"name":"Lower Darby","m":141,"judged":"unclear"},
+  {"osm":252218954,"name":"2B","m":120,"judged":"last piece missing"}
+ ],
+ "gorny-vozdukh-mountain-air": [
+  {"osm":568679986,"name":"Ски-кросс","m":56,"judged":"unclear"}
+ ],
+ "great-divide": [
+  {"osm":1213976966,"name":"Bonanza","m":46,"judged":"unclear"}
+ ],
+ "greek-peak-mountain": [
+  {"osm":1465226568,"name":"Keres","m":19,"judged":"too far"},
+  {"osm":1465226571,"name":"Spartan","m":30,"judged":"unclear"}
+ ],
+ "gulmarg": [
+  {"osm":1479259468,"name":"","m":79,"judged":"unclear"}
+ ],
+ "hafjell": [
+  {"osm":1347793202,"name":"Bøygen","m":57,"judged":"last piece missing"}
+ ],
+ "hakusan-senjo-onsen-seymour": [
+  {"osm":226107349,"name":"","m":38,"judged":"unclear"}
+ ],
+ "hidden-valley-pennsylvania": [
+  {"osm":391691646,"name":"Jaguar","m":28,"judged":"unclear"}
+ ],
+ "hilltop": [
+  {"osm":938218283,"name":"","m":114,"judged":"unclear"}
+ ],
+ "hintertuxer-gletscher": [
+  {"osm":1459379422,"name":"Eissattel","m":110,"judged":"last piece missing"},
+  {"osm":1459379402,"name":"Höllscharte","m":20,"judged":"last piece missing"}
+ ],
+ "hirmentaz-les-haberes": [
+  {"osm":315497111,"name":"","m":96,"judged":"last piece missing"}
+ ],
+ "hochkar": [
+  {"osm":1347541210,"name":"","m":84,"judged":"unclear"}
+ ],
+ "hohwald-beatenberg": [
+  {"osm":1081798357,"name":"","m":48,"judged":"too far"}
+ ],
+ "holiday-valley": [
+  {"osm":256631106,"name":"Explorer","m":23,"judged":"too far"},
+  {"osm":256639525,"name":"Champagne","m":139,"judged":"fine"}
+ ],
+ "holimont": [
+  {"osm":1030813743,"name":"West Connection","m":79,"judged":"last piece missing"},
+  {"osm":1030813751,"name":"Corkscrew","m":91,"judged":"fine"},
+  {"osm":1030813755,"name":"Snow Bird","m":29,"judged":"fine"}
+ ],
+ "horseshoe-valley": [
+  {"osm":275134148,"name":"Roundup","m":92,"judged":"unclear"}
+ ],
+ "hovden-alpinsenter": [
+  {"osm":82568186,"name":"Setesdølen","m":28,"judged":"last piece missing"}
+ ],
+ "ishiuchi-maruyama": [
+  {"osm":1364266085,"name":"","m":109,"judged":"unclear"}
+ ],
+ "jackson-creek-summit": [
+  {"osm":997277243,"name":"Torrent","m":66,"judged":"unclear"}
+ ],
+ "jakobshorn": [
+  {"osm":551029608,"name":"","m":90,"judged":"unclear"}
+ ],
+ "janske-lazne-cerna-hora": [
+  {"osm":99006707,"name":"Ford Černohorská","m":116,"judged":"last piece missing"}
+ ],
+ "jiminy-peak": [
+  {"osm":205006649,"name":"The Mogul Thing","m":30,"judged":"last piece missing"},
+  {"osm":205007454,"name":"Left Bank","m":92,"judged":"last piece missing"}
+ ],
+ "juwel-alpbachtal-wildschonau": [
+  {"osm":779706831,"name":"","m":87,"judged":"too far"},
+  {"osm":1472492761,"name":"","m":73,"judged":"unclear"}
+ ],
+ "kartepe": [
+  {"osm":294037578,"name":"","m":67,"judged":"unclear"}
+ ],
+ "kelly-canyon": [
+  {"osm":1106950887,"name":"","m":68,"judged":"last piece missing"}
+ ],
+ "kicking-horse": [
+  {"osm":1548176969,"name":"140","m":63,"judged":"unclear"},
+  {"osm":1548176970,"name":"141","m":45,"judged":"unclear"},
+  {"osm":1548176971,"name":"142","m":33,"judged":"unclear"},
+  {"osm":1548176972,"name":"143","m":25,"judged":"unclear"}
+ ],
+ "killington": [
+  {"osm":1092907192,"name":"Sunrise Trail","m":88,"judged":"fine"}
+ ],
+ "kirkwood-mountain": [
+  {"osm":249135816,"name":"Lightning","m":96,"judged":"last piece missing"},
+  {"osm":130099933,"name":"Button Bowl","m":86,"judged":"last piece missing"}
+ ],
+ "kittelfjall": [
+  {"osm":1110121919,"name":"Transport","m":121,"judged":"unclear"},
+  {"osm":1110121952,"name":"Transport","m":26,"judged":"too far"}
+ ],
+ "kusatsu-onsen": [
+  {"osm":487389706,"name":"夏道コース","m":131,"judged":"unclear"}
+ ],
+ "la-molina": [
+  {"osm":312370632,"name":"Dues Estacions","m":125,"judged":"unclear"}
+ ],
+ "la-parva": [
+  {"osm":696792708,"name":"","m":62,"judged":"unclear"},
+  {"osm":1358899188,"name":"Estadio Tórtolas","m":63,"judged":"last piece missing"}
+ ],
+ "la-plagne": [
+  {"osm":805795418,"name":"Retour Lagrange Vacances - Aspen","m":121,"judged":"fine"},
+  {"osm":263344681,"name":"Belle Plagne","m":57,"judged":"unclear"}
+ ],
+ "la-thuile": [
+  {"osm":257135175,"name":"Var Bellecombe","m":118,"judged":"last piece missing"},
+  {"osm":257132904,"name":"Chalets","m":72,"judged":"last piece missing"}
+ ],
+ "labrador-mountain": [
+  {"osm":1333332806,"name":"Upper Crossover","m":52,"judged":"last piece missing"}
+ ],
+ "lake-louise": [
+  {"osm":1577535107,"name":"North Cornice","m":41,"judged":"fine"}
+ ],
+ "le-lioran": [
+  {"osm":88279985,"name":"Piquet","m":54,"judged":"last piece missing"},
+  {"osm":551913647,"name":"","m":53,"judged":"unclear"}
+ ],
+ "le-semnoz": [
+  {"osm":1551981245,"name":"P'tits Loups","m":56,"judged":"unclear"}
+ ],
+ "lelex": [
+  {"osm":1544866380,"name":"Anémones","m":123,"judged":"last piece missing"}
+ ],
+ "les-arcs": [
+  {"osm":820205614,"name":"La Forêt","m":142,"judged":"last piece missing"},
+  {"osm":970386255,"name":"Marmottes","m":128,"judged":"last piece missing"},
+  {"osm":1150161332,"name":"Dou de l'Homme","m":45,"judged":"unclear"}
+ ],
+ "les-deux-alpes": [
+  {"osm":48429617,"name":"Toura","m":26,"judged":"too far"}
+ ],
+ "les-paccots": [
+  {"osm":1473439905,"name":"La Cierne intermédiaire","m":108,"judged":"unclear"}
+ ],
+ "leysin": [
+  {"osm":48740074,"name":"","m":131,"judged":"unclear"},
+  {"osm":48740095,"name":"","m":85,"judged":"unclear"}
+ ],
+ "loon": [
+  {"osm":461623138,"name":"","m":116,"judged":"fine"}
+ ],
+ "loveland-basin": [
+  {"osm":1467918862,"name":"South Traverse of Continental Divide","m":55,"judged":"unclear"}
+ ],
+ "madarao-kogen-mountain": [
+  {"osm":995347748,"name":"Adventure Aisle","m":24,"judged":"too far"}
+ ],
+ "mammoth": [
+  {"osm":87096644,"name":"St. Anton","m":84,"judged":"last piece missing"},
+  {"osm":87217740,"name":"Dry Creek","m":81,"judged":"last piece missing"},
+  {"osm":87096642,"name":"Ralphie's","m":55,"judged":"too far"},
+  {"osm":87096652,"name":"Broadway","m":136,"judged":"fine"},
+  {"osm":87208054,"name":"Roller Coaster","m":56,"judged":"unclear"},
+  {"osm":87276366,"name":"Paranoid Flats","m":118,"judged":"last piece missing"},
+  {"osm":9000000002,"name":"Sliver","m":66,"judged":"unclear"},
+  {"osm":9000000005,"name":"Ricardo Bluffs","m":138,"judged":"fine"}
+ ],
+ "manning-park": [
+  {"osm":538424267,"name":"","m":123,"judged":"unclear"}
+ ],
+ "marble-mountain": [
+  {"osm":1370751503,"name":"Old Sam","m":146,"judged":"fine"}
+ ],
+ "marmolada": [
+  {"osm":1421584040,"name":"Serrai di Sottoguda","m":63,"judged":"unclear"}
+ ],
+ "marmot-basin": [
+  {"osm":1341205973,"name":"Old Road","m":63,"judged":"unclear"}
+ ],
+ "martinske-hole-zilina-065bb4": [
+  {"osm":557535696,"name":"Ratračka","m":148,"judged":"last piece missing"}
+ ],
+ "mayrhofen-hippach": [
+  {"osm":141195981,"name":"","m":61,"judged":"last piece missing"}
+ ],
+ "mission-ridge": [
+  {"osm":1484807628,"name":"Windy 6","m":30,"judged":"too far"},
+  {"osm":1484808112,"name":"Windy Ridge","m":130,"judged":"last piece missing"}
+ ],
+ "mont-orford": [
+  {"osm":408436786,"name":"Magnum","m":145,"judged":"last piece missing"}
+ ],
+ "mont-ripley": [
+  {"osm":997586592,"name":"Certified","m":81,"judged":"last piece missing"}
+ ],
+ "mont-sainte-anne": [
+  {"osm":200085528,"name":"Le Canyon","m":65,"judged":"unclear"}
+ ],
+ "mont-sutton": [
+  {"osm":397730095,"name":"Starlet","m":122,"judged":"unclear"}
+ ],
+ "monte-pora": [
+  {"osm":1116082738,"name":"Raccordo Cima Pora - Vareno","m":110,"judged":"unclear"}
+ ],
+ "montgenevre": [
+  {"osm":665685407,"name":"100 alta bis","m":52,"judged":"unclear"}
+ ],
+ "morin-heights": [
+  {"osm":903187921,"name":"Accès","m":146,"judged":"unclear"},
+  {"osm":1448133556,"name":"Accès","m":137,"judged":"fine"},
+  {"osm":1448133557,"name":"Accès","m":83,"judged":"unclear"}
+ ],
+ "mount-bohemia": [
+  {"osm":564133993,"name":"Asteroid","m":116,"judged":"unclear"},
+  {"osm":564158170,"name":"Mordor","m":86,"judged":"fine"},
+  {"osm":564158178,"name":"Gollum","m":136,"judged":"unclear"},
+  {"osm":1283824378,"name":"Tiny Bear","m":53,"judged":"unclear"},
+  {"osm":1283824380,"name":"Meteor","m":88,"judged":"unclear"},
+  {"osm":9000000004,"name":"Gummy Bear","m":57,"judged":"unclear"},
+  {"osm":9000000005,"name":"Fireball","m":75,"judged":"unclear"}
+ ],
+ "mount-kato": [
+  {"osm":1415487847,"name":"Birch Pass","m":65,"judged":"last piece missing"}
+ ],
+ "mount-rose-tahoe": [
+  {"osm":662529028,"name":"High Traverse","m":109,"judged":"unclear"},
+  {"osm":1280641270,"name":"Mystic","m":86,"judged":"last piece missing"}
+ ]
+}
