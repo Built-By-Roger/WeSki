@@ -104,7 +104,7 @@ def sort_joins(links, pts, elev):
             d = max(math.dist(pa, pb), 1.0)
             rise = elev(*pb) - elev(*pa)
             if rise > max(3.0, 0.05 * d):
-                if rise <= 20 and rise / d <= WALK_GRADE:
+                if rise <= 20 and rise / d <= WALK_GRADE and usable(elev, pa, pb):
                     kept.append((a, b, "w", True))
                     walked += 1
                 else:

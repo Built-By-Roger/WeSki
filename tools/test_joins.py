@@ -70,6 +70,9 @@ class Sort(unittest.TestCase):
         kept, walked, dropped = self.sort(high, (900, 0))
         self.assertEqual((kept, walked, dropped), ([], 0, 1))
 
+    def test_nor_does_a_far_end_that_is_a_little_higher_make_a_ridge_a_walk(self):
+        self.assertEqual(self.sort(lambda x, y: 1000 + x * 0.08 + 80 * (1 - abs(x - 50) / 50), (100, 0)), ([], 0, 1))
+
     def test_a_join_over_a_low_ridge_stays_for_the_directions_to_judge(self):
         self.assertEqual(self.sort(ridge, (300, 0))[0], [(0, 1, "x", False)])
 

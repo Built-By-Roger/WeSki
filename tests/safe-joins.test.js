@@ -373,6 +373,36 @@ describe('a walk of the map counts with the steepness of what goes down on it (#
   });
 });
 
+describe('only the part of a walk that is still ahead counts (#657)', () => {
+  // 200 m, level but for a bank between 100 and 148 m
+  const path = (deg) => { const x = hill(200, (s) => Math.min(48, Math.max(0, s - 100)) * Math.tan((deg * Math.PI) / 180)); x.R.graph.edges[1].k = 'w'; x.R.graph.edges[1].bi = true; return new Router(x.R, x.router.geo); };
+  const from = (deg, s) => path(deg).route({ x: 0, y: -s }, { node: 3 }, upTo(0));
+  it('all of the steep part for someone who stands just before it', () => {
+    const whole = path(30).route({ node: 0 }, { node: 3 }, upTo(0)).hard[0];
+    expect(whole).toBeGreaterThan(40);
+    expect(from(30, 70).hard[0]).toBeCloseTo(whole, 0);
+    expect(from(-30, 70).steepUp).toBeCloseTo(path(-30).route({ node: 0 }, { node: 3 }, upTo(0)).steepUp, 0);
+  });
+  it('nothing for someone who has passed it, or who stops before it', () => {
+    expect(from(30, 175)).toMatchObject({ over: [], steepUp: 0 });
+    expect(from(-30, 175)).toMatchObject({ over: [], steepUp: 0 });
+    expect(path(30).route({ node: 0 }, { x: 0, y: -60 }, upTo(0)).over).toEqual([]);
+    expect(path(-30).route({ node: 3 }, { x: 0, y: -170 }, upTo(0)).over).toEqual([]);
+  });
+  it('nor is a stretch counted as down and as up at the bottom of a dip', () => {
+    const dip = hill(120, (s) => Math.min(s, 120 - s) * Math.tan(Math.PI / 6)); dip.R.graph.edges[1].k = 'w'; dip.R.graph.edges[1].bi = true;
+    const r = new Router(dip.R, dip.router.geo).route({ node: 0 }, { node: 3 }, upTo(0));
+    expect(r.hard[0]).toBeGreaterThan(50);
+    expect(r.steepUp).toBeGreaterThan(50);
+    expect(r.hard[0] + r.steepUp).toBeLessThanOrEqual(120.01);
+  });
+  it('nor is the climb of a join told as steep when all of the join is told as above the limit', () => {
+    const r = go(hill(100, (s) => (s < 30 ? -s * 0.5 : -15 + (s - 30) * 0.6)), 1);
+    expect(r.steps[1]).toMatchObject({ kind: 'walk', over: true, steepUp: 0 });
+    expect(r.hard[0]).toBeCloseTo(100, 0);
+  });
+});
+
 describe('a steep climb on foot is said in plain words (#657)', () => {
   const path = (len, h) => { const x = hill(len, h); x.R.graph.edges[1].k = 'w'; x.R.graph.edges[1].bi = true; return new Router(x.R, x.router.geo); };
   const walk = (len, deg, max = 0) => path(len, (s) => -slope(deg)(s)).route({ node: 0 }, { node: 3 }, upTo(max));

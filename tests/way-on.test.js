@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { Router } from '../src/routing.js';
-import { wayOnWarning } from '../src/routesteps.js';
+import { wayOnWarning, deadEndWarning } from '../src/routesteps.js';
 import { Guide } from '../src/voice.js';
 
 // #665: a route that ends on a place whose only way on is harder than the limit says so before the start.
@@ -52,6 +52,21 @@ describe('the way on from a destination (#665)', () => {
   });
   it('a place off the network has no answer', () => {
     expect(router.wayOn({ x: 9000, y: 9000 }, green)).toBe(null);
+  });
+  it('a way on that starts with a walk over 700 m is judged too (#657)', () => {
+    // from the end of Meadow: 900 m of level walk, then the black to the lift
+    const N = [[0, 0, 1400], [0, -400, 1360], [0, -1300, 1360], [0, -1700, 1200]];
+    const e = (a, b, k, r) => ({ a, b, k, r, len: N[a][1] - N[b][1] || 1, pts: [...N[a].slice(0, 2), ...N[b].slice(0, 2)] });
+    const R3 = { trails: [{ id: 0, name: 'Meadow', d: 0 }, { id: 1, name: 'Wall', d: 2 }], lifts: [{ id: 0, name: 'Chair', dur: 400 }],
+      graph: { nodes: N, edges: [e(0, 1, 'p', 0), e(1, 2, 'x', -1), e(2, 3, 'p', 1), { ...e(0, 3, 'l', 0), a: 3, b: 0 }] } };
+    const far = new Router(R3, { elev: (x, y) => (y > -400 ? 1360 + (400 + y) * 0.1 : y > -1300 ? 1360 + 12 * Math.sin((Math.PI * (-400 - y)) / 900) : 1360 + (y + 1300) * 0.4) });
+    expect(wayOnWarning(R3, far.wayOn({ node: 1 }, green), 0, metres).text).toContain('Wall (Black)');
+    expect(far.wayOn({ node: 1 }, { ...green, closed: new Set(['l0']) })).toBe(null);
+  });
+  it('spoken directions say when no way back is known, once (#657)', () => {
+    const g = new Guide(metres), nav = { route: router.route({ node: 1 }, { node: 2 }, green), name: 'Hut', fresh: true, trap: deadEndWarning({ noWayOut: true }) };
+    expect(g.update(nav, 5).join(' ')).toContain('Our map shows no lift you can reach from there. Ask ski patrol how to get back before you go.');
+    expect(g.update({ ...nav, fresh: true }, 5).join(' ')).not.toContain('no lift');
   });
   it('spoken directions say it once, when they start', () => {
     const g = new Guide(metres), route = router.route({ node: 1 }, { node: 2 }, green);

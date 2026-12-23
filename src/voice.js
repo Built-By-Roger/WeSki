@@ -67,6 +67,7 @@ export class Guide {
       out.push(`${nav.rerouted ? t('Rerouting.') + ' ' : ''}${what} ${time}${caution(cur)}`);
       // the way on from the destination is above the limit (#665): said once, when spoken directions start
       if (nav.wayOn && once('way on:' + nav.name)) out.push(t('Caution: the way on from {0} is above your limit.', nav.name));
+      if (nav.trap && once('no way out:' + nav.name)) out.push(t(nav.trap.text));   // no way known from there to any lift (#657)
       return out;
     }
     const lead = Math.min(160, Math.max(35, v * LEAD_S + GPS_SLACK));
