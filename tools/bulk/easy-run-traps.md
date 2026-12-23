@@ -731,9 +731,9 @@ and the resorts' lists we already have. aerial has rows 1 to 22. "True" means tr
 | kasprowy-wierch | unnamed 972650489 | true: a traverse between two black runs; no ratings source | nothing |
 | paljakan-matkailu-ja-hiihtokeskus | unnamed 104105499 | true on our map; no ratings source | nothing |
 | skiwelt | Skiweg Hartkaiser Talabfahrt 443355651 | **live too hard:** the list has 80 blue, 80a red, 80b black, all with the same name, so all are black here | rebuild: rate by number |
-| zermatt | Kuhbodmen 54070470 | **missing stop:** the gondola Furi - Schwarzsee (46715051) is boarded at Aroleid, 2,324 m, where this run and Aroleid end | rebuild: `lift_boarding` at Aroleid |
+| zermatt | Kuhbodmen 54070470 | **missing stop:** the gondola Furi - Schwarzsee (46715051) is boarded at Aroleid, 2,324 m, where this run and Aroleid end (remontees-mecaniques.net; not confirmed by the resort) | rebuild: `lift_boarding` at Aroleid |
 | taos-valley | Bambi Glade 1039923618 | true: a glade that ends 44 m from Powderhorn at the same height | nothing |
-| trysil | 55 1242184820 | not settled: the green run ends 48 m below the top of black 28 | look at the resort's map |
+| trysil | 55 1242184820 | **open:** the green run ends 48 m below the top of black 28 | look at the resort's map |
 | mont-sutton | Paisible 771661571 | **perhaps too hard:** the 360 m on from its end (Fantaisie 1483912004) fall 9 % at most, double black by name only | look at the resort's map; rebuild |
 | mont-sutton | Relais 874460835 | true: a link between expert runs | nothing |
 | resort-xinjiang-uyghur-6230ab | 连接道 1127891912, 1127891913 | true: links between red and black runs | nothing |

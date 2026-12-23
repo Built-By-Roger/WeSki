@@ -112,5 +112,20 @@
  "lifts_explained": {
   "Sunshine": "150 ft conveyor in the beginner area; OpenStreetMap has no line for it, not drawn"
  },
- "notes": "2026-12-22 hand check (map rebuilt 2026-12-22): all 56 trails on both the snow report and the stored list agree, 0 different. New on the snow report: Upper White Lightning (double black) and Lower Northstar (green), not drawn; Upper Casino (black) is part of OpenStreetMap's Casino line. Fort Valley Glades, North Rim Glades and Glades are on the 2026 trail map though not on the snow report, and stay. Old Hart Prarie Liftline is hidden from the next rebuild."
+ "notes": "2026-12-22 hand check (map rebuilt 2026-12-22): all 56 trails on both the snow report and the stored list agree, 0 different. New on the snow report: Upper White Lightning (double black) and Lower Northstar (green), not drawn; Upper Casino (black) is part of OpenStreetMap's Casino line. Fort Valley Glades, North Rim Glades and Glades are on the 2026 trail map though not on the snow report, and stay. Old Hart Prarie Liftline is hidden from the next rebuild.",
+ "way_ratings": {
+  "330789136": 3
+ },
+ "changes": [
+  {
+   "run": "White Lightning",
+   "way": "330789136",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's snow report (read 2026-12-22): White Lightning black, Upper White Lightning double black; the trail map draws one line, black",
+   "date": "2026-12-23",
+   "method": "two current resort sources disagree, the harder counts; 51 to 57 % over the whole line"
+  }
+ ],
+ "way_ratings_note": "2026-12-23: 330789136 is the whole of White Lightning, from Spur Catwalk to Lower Bowl. The snow report rates its upper part double black, the trail map draws no parts, and our line is equally steep from top to bottom (51 to 57 %): double black, the harder."
 }

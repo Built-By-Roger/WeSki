@@ -152,5 +152,20 @@
  "lifts_explained": {
   "Colorado Couloir": "the 2026 maps name this new lift Colorado Couloir; OpenStreetMap still calls it Gelande",
   "Columbine Carpet": "the map's carpet 11 in the Columbine beginner area (OpenStreetMap called it Ski School Magic Carpet #10; renamed 2026-12-22)"
- }
+ },
+ "way_ratings": {
+  "52174208": 2
+ },
+ "changes": [
+  {
+   "run": "Deadspike",
+   "way": "52174208",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own 2026-27 trail map (Purgatory_Winter26-27_TrailMap_Website.pdf): Deadspike blue square, Lower Deadspike black diamond",
+   "date": "2026-12-23",
+   "method": "position on the map, read by two readers, one blind; harder"
+  }
+ ],
+ "way_ratings_note": "2026-12-23: 52174208 is Deadspike (blue) and Lower Deadspike (black) in one line: it ends by the foot of Grizzly Lift, where only the black part goes; the blue one swings away to Hermosa Parkway. Black, the harder, until a rebuild splits it (about 800 m from the top)."
 }
