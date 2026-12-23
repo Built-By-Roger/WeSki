@@ -24,31 +24,6 @@
       "kind": "flyover",
       "id": "pico-mountain",
       "slot": "12:30"
-    },
-    {
-      "date": "2026-12-22",
-      "kind": "weather",
-      "id": "killington",
-      "slot": "19:30"
-    },
-    {
-      "date": "2026-12-22",
-      "kind": "weather",
-      "id": "whistler-blackcomb",
-      "slot": "20:15"
-    },
-    {
-      "date": "2026-12-23",
-      "kind": "feature",
-      "id": "killington",
-      "feature": "crew",
-      "slot": "12:30"
-    },
-    {
-      "date": "2026-12-23",
-      "kind": "flyover",
-      "id": "stowe",
-      "slot": "17:00"
     }
   ]
 }
