@@ -11,6 +11,7 @@ Rule: a source is **live** when the Worker calls it (`LIVE_SOURCES` in `worker/r
 | Source | Verdict |
 | --- | --- |
 | mtnpowder.com resort feeds | **Live**, switched on by the owner without explicit permission |
+| LiftRadar (liftradar.eu), CC BY 4.0 | **Live** for lift and run status in Europe, switched on by the owner 2026-12-23 (caveat below) |
 | OpenStreetMap `opening_hours` | Candidate (almost no data) |
 | Resorts' own pages | Not used (refuse automated clients; terms forbid it) |
 
@@ -20,7 +21,7 @@ Rule: a source is **live** when the Worker calls it (`LIVE_SOURCES` in `worker/r
 | --- | --- |
 | Provider | Alterra Mountain Company's snow-report service, the same data its resorts' own apps and sites show |
 | Endpoint | `https://mtnpowder.com/feed?resortId=<n>`, JSON, no key. Sent with User-Agent `weski-build` only |
-| Coverage | 10 of our resorts: Stratton 1, Snowshoe 2, Winter Park 5, Steamboat 6, Deer Valley 49, Mammoth 60, Palisades Tahoe 61, Solitude 65, Sugarbush 70, Crystal Mountain 80 (mapping in `worker/resort-status-feeds.js`). The feed also answers for Blue 3, Tremblant 4, Bear 57 and June 59, which are not in the app yet. Alta 63, Snowbird 64, Jackson Hole 67, Big Sky 68 and Taos 78 return weather only, with no lift or trail data |
+| Coverage | 16 of our resorts: Stratton 1, Snowshoe 2, Blue Mountain (Ontario) 3, Mont Tremblant 4, Winter Park 5, Steamboat 6, Deer Valley 49, Bear Mountain 57, Snow Summit 58, June Mountain 59, Mammoth 60, Palisades Tahoe 61, Solitude 65, Sugarbush 70, Crystal Mountain 80, Arapahoe Basin 93 (mapping in `worker/resort-status-feeds.js`; the last six added by #674). Numbers 1 to 120 were tried on 2026-12-23: the other names the feed lists (Aspen's four, Copper, Eldora, Alta, Snowbird, Brighton, Jackson Hole, Big Sky, Killington, Loon, Sugarloaf, Sunday River, the Banff three, Revelstoke, Taos, Snoqualmie, Cypress, the Boynes, Niseko's four, Pico, Mt Bachelor, Windham, RED) return no lifts or runs, and the "Summer" numbers are summer operations. A resort that has not opened yet may list every lift as `closed_for_season` (Blue Mountain, December 2026), so the app says "Out of season", not "closed for the season" |
 | Fields we use | `LastUpdate` (resort local time with offset), `OperatingStatus`, per lift: `StatusEnglish` (`open`, `delayed`, `open_to_mid_station_only`, `closed`, `closed_for_season`), `Hours` (open and close for each weekday), `UpdateDate`; per trail: `Grooming` (`Yes`, `Nightly`, `No`), `StatusEnglish`, `UpdateDate`; the snow report (Score 2.0, issue #564): `SnowReport.LastUpdate`, `BaseArea.BaseCm`, `SummitArea.BaseCm`, `BaseArea.Last24HoursCm`, `Last48HoursCm`, `Last72HoursCm`, `Last7DaysCm` |
 | Fields it does not have | Season open and close dates. A hold reason (wind or otherwise). The time a hold lasts. A real grooming time: `UpdateDate` is when the resort last edited the trail record |
 | Licence and terms | **Unclear.** The site's only terms page (`/terms-of-use`) covers the text-alert sign-up and ends "All Rights Reserved". Nothing is published about the JSON feed, an API, automated access or commercial reuse. `robots.txt` blocks only some summer pages and does not mention `/feed` |
@@ -76,18 +77,19 @@ No free, commercially licensed source of season open and close dates or of lift 
 ### Live lift and run status (#656)
 
 `GET /api/lift-status/<id>` (`liftStatusResponse` in `worker/resort-status.js`, cached 5 minutes like the forecast's
-status) gives each lift and run the feed lists, for the mtnpowder resorts only (Stratton, Snowshoe, Steamboat, Winter
-Park, Deer Valley, Mammoth, Palisades Tahoe, Solitude, Sugarbush, Crystal Mountain):
+status) gives each lift and run the feed lists, for the 16 mtnpowder resorts (listed under Coverage above) and the
+European mountains LiftRadar covers (below):
 
 ```
-{ id, source: 'mtnpowder' | 'assumed', fetchedAt, updatedAt, local,      // local: the feed's own time, 'YYYY-MM-DDTHH:MM'
+{ id, source: 'mtnpowder' | 'liftradar' | 'assumed', fetchedAt, updatedAt, local,   // local: the feed's own time, or null (LiftRadar)
   lifts:  [{ name, area, state, raw, at }],
   trails: [{ name, area, state, raw, at, groomed }],
+  credit?: [{ name, url }],                                          // LiftRadar only
   assumed }
 ```
 
 - `state` is one of `open`, `partial`, `school`, `hold`, `expected`, `closed`, `season`, `unknown` (`ITEM_STATE`; an
-  unseen value falls back by its first word, else `unknown`, shown as "Status not clear", never as open). `raw` keeps
+  unseen value (`work_in_progress`, seen on terrain parks, counts as closed) falls back by its first word, else `unknown`, shown as "Status not clear", never as open). `raw` keeps
   the feed's own word.
 - `groomed` only when the grooming value is Yes, First Shift, Second Shift or Nightly, the run is not closed for the
   season, and it changed within 24 hours of the feed's time.
@@ -104,6 +106,37 @@ Park, Deer Valley, Mammoth, Palisades Tahoe, Solitude, Sugarbush, Crystal Mounta
   dashed with "(reported closed)" (More → Lift & run status, "Show the resort’s closures on the map", on by default);
   directions only avoid them with "Plan directions around the resort’s closures" switched on (off by default), because
   a feed can lag behind the mountain.
+
+### LiftRadar: live lift and run status at European mountains (2026-12-23)
+
+`liftradar.eu` collects the lift and run reports of about 1,000 European resorts and publishes them as JSON under
+CC BY 4.0. We use only its per-resort lists of lifts and runs (`json/<country>/<id>.details.json`), for live status;
+nothing from it goes into forecast scores, ratings or the map's lines.
+
+- **The owner's decision, 2026-12-23:** switched on knowing that LiftRadar's licence covers only LiftRadar's own rights,
+  that the resorts and providers it reads (Lumiplan, Infosnow, Fnugg, Open Data Hub, resort sites) "may have rights in
+  the values they publish", and that LiftRadar asks commercial users to write to them (address on liftradar.eu/api).
+  That email has not been sent. To switch it off: remove `'liftradar'` from `LIVE_SOURCES` in
+  `worker/resort-status-feeds.js`; those mountains then say "No live status for this mountain".
+- **Not used where our own rule says no:** a LiftRadar resort whose source is Intermaps, and Courchevel (courchevel.com
+  closes `/api/`), are left out, because we do not read those sources ourselves (robots.txt rule in
+  `docs/LINE_ACCURACY.md`). Reading the same data through LiftRadar would get round that rule.
+- **Which mountains:** `worker/liftradar-ids.json`, `{ "<our id>": ["<country>/<liftradar id>", ...] }`, made by
+  `node tools/liftradar_ids.mjs <cache folder> [--report]`. A LiftRadar resort within 25 km is kept when at least two
+  of its lifts, and at least 40% of them, match our map's lifts by name (the app's own matching). A big linked area can
+  keep several. On 2026-12-23: 167 of our 695 European mountains, from 188 LiftRadar resorts. A mountain with the
+  resort's own mtnpowder feed never uses LiftRadar. Rerun the tool after adding European mountains.
+- **Freshness:** LiftRadar reads its sources about three times a day (about 08:20, 09:40 and 13:40 Central European
+  time), so a lift closed for wind at 11:00 may show open until the afternoon. The sheet says so. Each file is read at
+  most once an hour (`cachedLiftRadar`, Cloudflare's cache, User-Agent `weski-build`), as LiftRadar asks. The per-resort
+  files are marked experimental by LiftRadar and may change without notice: a file that fails is left out, and if all
+  of a mountain's files fail the endpoint answers 502 and the app says the status could not be loaded.
+- **States:** `open` is open, `closed` is closed, `preparation` (being got ready, not running) counts as closed with the
+  word kept in `raw`, anything else is `unknown`. Stale after 36 hours from the resort's report time (`updated_at`).
+- **Names:** European lists put numbers and lift kinds in front ("14 Priedröflift", "TK Grand Frémoux", "8er
+  Sommerberg", "C01 • Geils"); `prefixless` in `src/livestatus.js` drops them before the looser comparisons.
+- **Credit:** the response carries `credit: [{ name, url }]` (LiftRadar and the file's own `source`), shown as links
+  under the list. `public/legal/credits.html` credits LiftRadar and its main sources.
 
 ## Resort catalog source (#4)
 

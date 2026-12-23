@@ -9,7 +9,7 @@ export const STATES = ['open', 'partial', 'school', 'hold', 'expected', 'closed'
 /** The words shown for each state (src/i18n/en.js); never colour alone. */
 export const STATE_LABEL = {
   open: 'Open', partial: 'Partly open', school: 'Ski school only', hold: 'On hold', expected: 'Expected to open',
-  closed: 'Closed', season: 'Closed for the season', unknown: 'Status not clear',
+  closed: 'Closed', season: 'Out of season', unknown: 'Status not clear',
 };
 /** States drawn on the map as closed by the resort. A hold (wind, a stop) is shown on the card only. */
 export const SHUT = new Set(['closed', 'season']);
@@ -28,7 +28,11 @@ export async function loadLiveStatus(id, fetchImpl = globalThis.fetch) {
     const s = await res.json();
     if (!s || s.id !== id || !Array.isArray(s.lifts) || !Array.isArray(s.trails)) return noLiveStatus(id, true);
     if (s.assumed) return noLiveStatus(id);
-    return { ...s, lifts: s.lifts.filter(validItem), trails: s.trails.filter(validItem) };
+    // credits are shown as links: only https addresses and short plain names get through
+    const credit = (Array.isArray(s.credit) ? s.credit : [])
+      .filter((c) => c && typeof c.name === 'string' && c.name.length <= 80 && typeof c.url === 'string' && /^https:\/\/[^\s"<>]+$/.test(c.url))
+      .map((c) => ({ name: c.name, url: c.url }));
+    return { ...s, credit, lifts: s.lifts.filter(validItem), trails: s.trails.filter(validItem) };
   } catch {
     return noLiveStatus(id, true);
   }
@@ -40,10 +44,20 @@ const ROMAN = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6 };
 const LIFT_WORDS = /\s+(express|high speed|detachable|quad|triple|double|six pack|6 pack|eight pack|8 pack|sixer|chairlift|chair|lift|surface lift|tow|rope tow|carpet|magic carpet|conveyor|t bar|platter|poma|gondola|\d+)$/;
 const PART_WORDS = /\b(upper|lower|mid|middle|top|bottom)\b/g;
 
-/** Lower case, no accents or punctuation, "&" as "and", no leading "the". */
+/** Lower case, no accents or punctuation, "&" as "and", no leading "the"; a French "l'" or "d'" is dropped. */
 export function plainName(s) {
   return String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-    .replace(/&/g, ' and ').replace(/['’`]/g, '').replace(/[^a-z0-9]+/g, ' ').trim().replace(/^the /, '');
+    .replace(/(^|[^a-z])[ld]['’](?=[a-z])/g, '$1').replace(/&/g, ' and ').replace(/['’`]/g, '').replace(/[^a-z0-9]+/g, ' ').trim().replace(/^the /, '');
+}
+// What European lists put before a name (LiftRadar, #674 follow-up): the piste or lift number ("14 Priedröflift",
+// "1 • Anzère", "B1 Marienbergbahn I", "C01 • Geils"), the seats ("8er Sommerberg") and the kind of lift ("TK Follys", "TC de l'Essert", "Sesselbahn X").
+const KIND_CODES = 'tk|tc|ts|tsd|tsf|tsdb|tsdb|tph|tpf|tb|tr|tapis(?: roulant| magique| magic)?|teleski|telesiege|telecabine|telepherique|telemix|funitel|'
+  + 'sesselbahn|sessellift|schlepplift|gondelbahn|kabinenbahn|kombibahn|pendelbahn|seilbahn|zauberteppich|forderband|skilift|tellerlift|'
+  + 'seggiovia|sciovia|skilift|cabinovia|funivia|ovovia|tappeto(?: mobile)?';
+const LEADING = new RegExp(`^(?:[a-z]?\\d+[a-z]?|\\d+er|(?:${KIND_CODES})(?: (?:de la|de|du|des|la|le|les))?) `);
+function prefixless(p) {
+  for (let prev = null; prev !== p;) { prev = p; const t = p.replace(LEADING, ''); if (t) p = t; }
+  return p;
 }
 /** Numbers written as words or Roman numerals made digits, spaces dropped: "KT-22" = "KT22", "Powderhorn II" = "Powderhorn 2". */
 const compact = (s) => s.split(' ').map((w) => NUMBER_WORDS[w] ?? ROMAN[w] ?? w).join('');
@@ -61,9 +75,9 @@ const generic = (s) => s.split(' ').map((w) => (w.length > 3 ? w.replace(/s$/, '
  *  or drop a lift's kind ("Heaven's Gate Quad" = "Heaven's Gate"). */
 export const CLOSE_TIERS = 4;
 function keys(name, kind) {
-  const p = plainName(name), byWord = p.split(' ').sort().join(' ');
+  const p0 = plainName(name), p = prefixless(p0), byWord = p.split(' ').sort().join(' ');
   const core = kind === 'lift' ? liftCore(p) : partCore(p);
-  return [p, compact(p), compact(byWord), compact(generic(byWord)), compact(core), compact(generic(core))];
+  return [p0, compact(p), compact(byWord), compact(generic(byWord)), compact(core), compact(generic(core))];
 }
 
 /** When several feed entries land on one map item (a run the feed reports in parts): one state for it. */
@@ -145,4 +159,30 @@ export const LIVE_ALIASES = {
     Funitel: 'Gold Coast Funitel', 'Summit Express': 'Summit Six',
     'Base to Base Gondola to Alpine': 'Base to Base Gondola', 'Base to Base Gondola to Palisades': 'Base to Base Gondola',
   },
+  'mont-tremblant-mont-tremblant': {
+    'Télécabine Casino Express': 'Casino Express', 'Le Soleil': 'Soleil Express', 'Tapis Magique Onésime': 'Onésime',
+    'Tapis Magique Orée': 'Orée', 'Tapis Magique Équilibre 1': 'Équilibre I', 'Tapis Magique Équilibre 2': 'Équilibre II',
+    'St-Bernard': 'Saint-Bernard',
+  },
+  'bear-mountain': { 'Chair 5': 'Midway Chair 5' },
+  'snow-summit': { 'Chair 1': 'Chair 1 East-Mountain Xpress', 'Chair 2': 'Chair 2 All-Mountain Xpress' },
+  'june-mountain': { Bodie: 'Bodle' },   // the map's spelling is a typo of the resort's
+  'arapahoe-basin': {
+    '4th Alley (West Alley)': '4th Alley', "1st Alley - David's Run": "David's Run",
+    'SG 1': 'Steep Gully 1', 'SG 2': 'Steep Gully 2', 'SG 3': 'Steep Gully 3', 'SG 4': 'Steep Gully 4', 'SG 5': 'Steep Gully 5',
+    'Tree Chutes 1-8': ['1st Tree Chute', '2nd Tree Chute', '3rd Tree Chute', '4th Tree Chute', '5th Tree Chute', '6th Tree Chute', '7th Tree Chute', '8th Tree Chute'],
+  },
 };
+
+/** 'YYYY-MM-DDTHH:MM' at the mountain: the feed's own local time, or else its update time in the mountain's time zone. */
+export function liveLocalTime(status, tz) {
+  if (status?.local) return status.local;
+  const ms = Date.parse(status?.updatedAt);
+  if (!Number.isFinite(ms)) return '';
+  try {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: tz || 'UTC', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(ms)).map((x) => [x.type, x.value]));
+    return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
+  } catch {
+    return new Date(ms).toISOString().slice(0, 16);
+  }
+}
