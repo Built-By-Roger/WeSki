@@ -592,3 +592,19 @@ Sillian (`sillian-hochpustertal`) has no replacement on any branch. 42 others ar
 (`embergeralm`, `riesneralm-donnersbachwald`) had no permitted source, so they keep live ratings without a list.
 Sillian's own site (www.hochpustertal-ski.at, robots.txt open) shows its pistes only through Intermaps and gives
 no list or map with levels, so there is no permitted source for it yet.
+
+Files that still rest on Intermaps on main, and the branch whose version replaces them (use that one when merging):
+
+- `claude/hand-check-aerial`: arosa-lenzerheide, bad-kleinkirchheim, bergbahnen-disentis, cari, damuls-mellau,
+  embergeralm, galsterberg, golm, grachen, kristberg-silbertal, malbun, san-bernadino-pian-cales, turracher-hohe,
+  weinebene.
+- `claude/hand-check-ne1`: groarltal-dorfgastein, kitzski, planai-hochwurzen, saalbach, skiwelt, snow-space-salzburg,
+  zillertal-arena.
+- `claude/hand-check-ny`: glungezer, nassfeld-mokrine, obergurgl-hochgurgl.
+- `claude/hand-check-ne2`: ehrwalder-alm, feldberg, galtur, hochzillertal-hochfugen, kappl,
+  kronplatz-plan-de-corones-kronplatz-plan, mayrhofen-hippach, monte-popolo-eben-im-pongau,
+  riesneralm-donnersbachwald, see, serlesbahnen, shuttleberg-flachauwinkl-kleinarl,
+  silvretta-arena-ischgl-samnaun, solden, sonnenkopf, spieljoch-fugen, st-anton-st-christoph-stuben, vent.
+
+Claimed 2026-12-23 (ne2), from the A to E list: dalirnir-tveir, de-du-mont-bellevue, degersheim,
+divisadero-formerly-cerro-el-fraile, echo-valley-nagano-prefecture, edelweis, elatohori, eschenlohe-auf-der-rieder.
