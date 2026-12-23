@@ -10,5 +10,50 @@
   "La Pastorale": 2,
   "Le Chiesso": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "828192274": 2,
+  "918328527": 2,
+  "918328529": 2,
+  "971378929": 2
+ },
+ "way_ratings_note": "Unnamed on OpenStreetMap, by place: all four are drawn solid red, like every piste on the map. Baby Dzorniva (918328530) and its lift are not drawn on the current map: left as they are.",
+ "changes": [
+  {
+   "run": "Traverse du Chiesso",
+   "from": 1,
+   "to": 2,
+   "way": "828192274",
+   "source": "Nax Mont-Noble piste map 11/2026 (naxmontnoble.ch, PDF)",
+   "date": "2026-12-23",
+   "method": "solid red line at this place; read twice, the second time blind"
+  },
+  {
+   "run": "unnamed, below Chiesso",
+   "from": 1,
+   "to": 2,
+   "way": "918328527",
+   "source": "Nax Mont-Noble piste map 11/2026 (naxmontnoble.ch, PDF)",
+   "date": "2026-12-23",
+   "method": "solid red line at this place; read twice, the second time blind"
+  },
+  {
+   "run": "unnamed, Chiesso to Dzorniva",
+   "from": 1,
+   "to": 2,
+   "way": "918328529",
+   "source": "Nax Mont-Noble piste map 11/2026 (naxmontnoble.ch, PDF)",
+   "date": "2026-12-23",
+   "method": "solid red line at this place; read twice, the second time blind"
+  },
+  {
+   "run": "unnamed, last bit to the bottom station",
+   "from": 1,
+   "to": 2,
+   "way": "971378929",
+   "source": "Nax Mont-Noble piste map 11/2026 (naxmontnoble.ch, PDF)",
+   "date": "2026-12-23",
+   "method": "solid red line at this place; read twice, the second time blind"
+  }
+ ]
 }

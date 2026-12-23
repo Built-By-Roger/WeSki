@@ -13,7 +13,7 @@ Made 2026-12-23 from the live maps of all 938 rating-checked mountains: 387 miss
 that is rated above easy, and 168 of those have a suspect. On 106 of them a suspect is shown as easy (green
 circle, green or blue piste).
 
-Looked at on the resort's own map so far: 48. Wrong: Sunrise Park (how this began) Mt. Baldy and Vars, all corrected. Right: 45,
+Looked at on the resort's own map so far: 48. Wrong: Sunrise Park (how this began), Mt. Baldy and Vars, all corrected. Right: 45,
 marked below; only the runs named there were compared.
 A stricter sign (steep over the whole length) was tried and dropped: it would have missed Mt. Baldy.
 
@@ -104,7 +104,7 @@ the maps that are opened anyway: most are a real piste beside a flat traverse or
 | Saint-Luc - Chandolin (`saint-luc-chandolin`) | Itinéraire La Caille (double black), Rouge de l'Epaule (red) | Panorama (easy, 26%), Observatoire (easy, 25%), Ombrintzes (easy, 24%), Championnats Suisse (red, 39%), Col (red, 35%) and 5 more |  |
 | White Pass (`white-pass`) | PCT (blue), Rib Eye (blue) | Near Side (easy, 26%), Far Side (easy, 25%), Basin Boulevard (easy, 25%) | Not possible: the host of the map file refuses robots.txt |
 | Eldora (`eldora`) | Mary's Way (black) | La Belle Dame (blue, 37%) |  |
-| Ski Area San Pellegrino - Falcade (`san-pellegrino-falcade`) | Falcade X-Cross (red), Raccordo Monzoni (red), Raccordo Zingari - Lago Cavia (red), Skicross Monzoni (red) | Campo Scuola Le Buse (easy, 24%) | Right: Campo Scuola Le Buse. **Found beside it, copy on the preview:** the branch Panoramica - Le Buse is red, not blue (2026-27 map, skiareasanpellegrino.it) |
+| Ski Area San Pellegrino - Falcade (`san-pellegrino-falcade`) | Falcade X-Cross (red), Raccordo Monzoni (red), Raccordo Zingari - Lago Cavia (red), Skicross Monzoni (red) | Campo Scuola Le Buse (easy, 24%) | Right: Campo Scuola Le Buse. **Found beside it, corrected and live since 2026-12-23:** the branch Panoramica - Le Buse is red, not blue (2026-27 map, skiareasanpellegrino.it) |
 | Mt. Spokane (`mt-spokane`) | Kevin's Cut (black) | Caren's Colors (blue, 42%), Allison's Way (blue, 40%), Secret Squirrel (blue, 40%) |  |
 | Cypress Mountain (`cypress-mountain`) | Detention Glades (double black), Cascade (blue), Fork (blue), Lower Fork (blue), PGS (blue) | Bowen Face (black, 56%), Moons (black, 50%) |  |
 | Mont Sutton (`mont-sutton`) | Sous-bois IV B (black) | Youppe-Youppe (blue, 37%) |  |
@@ -132,7 +132,7 @@ the maps that are opened anyway: most are a real piste beside a flat traverse or
 | L'Alpe du Grand Serre (`l-alpe-du-grand-serre`) | Cytrières (red) | Gentianes (easy, 41%), Jean Morel (easy, 32%), 45e parallèle (easy, 31%), Bergers (easy, 31%), Samby (easy, 30%) | Right: Gentianes, J. Morel, 45e parallèle, Bergers, Samby (the resort's 2026 map) |
 | Apex Mountain (`apex-mountain`) | Mini-Colorado (double black), Sweet Sue (double black), Tooth/Tusk (double black), Any Which Way Glades (black), Crusher (black) and 11 more | Whipsaw (easy, 30%), Juniper (blue, 44%) | Right: Whipsaw (checked by the closed-areas session) |
 | Arizona Snowbowl (`arizona-snowbowl`) | Larry's Line (double black), Mo's Bowl (double black), Frontier (black), North Rim Glades (black), Fort Valley Glades (blue) and 2 more | Volcano (blue, 43%), Volcano (blue, 39%) |  |
-| Bardonecchia (`bardonecchia`) | Beauvoir (black), Belcotte (red), Belvedere (red), Challier (red), Gialla (red) and 8 more | Planà (easy, 31%) | Right: Planà. **Found beside it, copy on the preview:** 24 Snowpark is a red line with a blue number, so red, not blue (map of October 2026, bardonecchiaski.com) |
+| Bardonecchia (`bardonecchia`) | Beauvoir (black), Belcotte (red), Belvedere (red), Challier (red), Gialla (red) and 8 more | Planà (easy, 31%) | Right: Planà. **Found beside it, corrected and live since 2026-12-23:** 24 Snowpark is a red line with a blue number, so red, not blue (map of October 2026, bardonecchiaski.com) |
 | Gérardmer (`gerardmer`) | Le Cabri (red) | Les Chevreuils (easy, 31%), Le Lièvre (easy, 24%) |  |
 | Hafjell (`hafjell`) | Bukkespranget (red), Lystraversen (red) | Bøygen (easy, 36%) |  |
 | Chapelco (`chapelco`) | Basaltos (black), Las Tablas (black), Travesía Alta (black), 27 Curvas (blue) | Pradera (blue, 27%) |  |

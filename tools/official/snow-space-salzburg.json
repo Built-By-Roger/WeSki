@@ -274,6 +274,8 @@
   "1469066971": 1
  },
  "way_ratings_note": "Each piece by place on the panorama. Pieces it does not settle are not listed and keep the level of the live map: the Gernkogel red pieces (49225046, 547259385), where it draws only blue 35, stay red; so do the two pieces at the top and foot of starjet 3's plateau and the last piece of 34 above the valley. 1558572107 and 1579210114 at the top of Grafenberg keep the harder red 22 beside blue 23a. 28848602 is the direct lower branch, red 11; the winding one beside it is blue 11a. Hahnbaum has no run number: blue, by lifts 66 and 67.",
+ "keep_live": {"49225046": 2, "547259385": 2, "1579210114": 2},
+ "keep_live_note": "Looked at and not settled by the resort's panorama, so they keep the red of the live map: 49225046 and 547259385 (Gernkogel), where it draws only the blue 35; 1579210114 (top of Grafenberg), where the red 22 and the blue 23a run side by side.",
  "left_untraced": [
   "2",
   "1a",
