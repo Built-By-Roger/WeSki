@@ -28,6 +28,7 @@ export const NOT_FOR_SKIERS = /tubing|\btubes?\s+(tow|lift|carpet|park|hill|conv
 const ALSO_SKIERS = /ski|connect|beginner|verbindung|anfänger|übungs/i;
 const SURFACE_KINDS = new Set(['carpet', 'surface']);
 const DRAG_DOWN_GRADE = 0.1;
+const LEVEL_RISE = 25, LEVEL_GRADE = 0.05;   // a two-way chairlift below both is a link (Park City's Flatiron), not a ride down
 // a way inside the limit takes the "way on" warning away only when it asks for no more than this (metres)
 const EASY_CLIMB = 10, EASY_WALK = 100;
 export function notForSkiers(L) {
@@ -251,6 +252,12 @@ export class Router {
     return opts.group > 1 && seats > 0 && seats < opts.group;
   }
 
+  /** Does going back along this lift mean riding a chairlift down? Not on a nearly level one: that is a link between two places. */
+  chairDown(e) {
+    const rise = Math.abs(this.nodes[e.b][2] - this.nodes[e.a][2]);
+    return this.resort.lifts[e.r].kind === 'chair' && (rise >= LEVEL_RISE || rise > LEVEL_GRADE * e.len);
+  }
+
   /** Is this edge a trail harder than the skier's chosen maximum? */
   over(e, opts) {
     return e.k === 'p' && this.level(e.r) > (opts.maxDiff ?? 3);
@@ -470,11 +477,11 @@ export class Router {
         via(e.b, this.leg(e, true, e.len - s.along, opts), e.len);
       });
     } else if (to.anyLift) {
-      // any lift that is not closed: its bottom station, or either end of a two-way one. Not the top of a two-way chair:
-      // few let skiers ride down, so it is no easy way on.
+      // any lift that is not closed: its bottom station, or either end of a two-way one. Not the top of a two-way chair
+      // (unless it is nearly level): few let skiers ride down, so it is no easy way on.
       for (const e of this.edges) {
         if (e.k !== 'l' || this.blocked(e, opts)) continue;
-        for (const n of e.bi && this.resort.lifts[e.r].kind !== 'chair' ? [e.a, e.b] : [e.a]) {
+        for (const n of e.bi && !this.chairDown(e) ? [e.a, e.b] : [e.a]) {
           const at = settled[n]?.[0];
           if (at) offer({ at, cost: at.c, up: at.up, tail: null });
         }

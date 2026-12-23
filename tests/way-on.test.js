@@ -86,9 +86,10 @@ describe('the way on from a destination (#665)', () => {
     expect(at(11).text).toContain('11 m above your limit');
   });
   it('riding a two-way chair down is no easy way on, riding a gondola down is', () => {
-    const two = (kind) => { const M = map(false); Object.assign(M.lifts[0], { kind }); M.graph.edges[0].bi = true; return new Router(M).wayOn({ node: 1 }, green).over.map((s) => s.name); };
+    const two = (kind, rise) => { const M = map(false); if (rise) M.graph.nodes[1][2] = M.graph.nodes[0][2] + rise; Object.assign(M.lifts[0], { kind }); M.graph.edges[0].bi = true; return new Router(M).wayOn({ node: 1 }, green).over.map((s) => s.name); };
     expect(two('chair')).toEqual(['Wall']);
     expect(two('gondola')).toEqual([]);
+    expect(two('chair', 5)).toEqual([]);                                        // nearly level: a link, as Park City's Flatiron
   });
   it('the panel keeps the warning at the destination, where the skier has to leave', () => {
     expect(readFileSync('src/main.js', 'utf8')).toMatch(/if \(nav\.wayOn && r\) html \+=/);
