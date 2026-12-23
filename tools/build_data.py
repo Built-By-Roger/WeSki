@@ -800,6 +800,46 @@ def main():
     if boarding:
         raise SystemExit(f"lift_boarding names lifts not on the map: {', '.join(boarding)}")
 
+    # Getting off partway along a lift (config "lift_unloading", #658): a middle station, or a ridge where a chair lets
+    # skiers off. The counterpart of lift_boarding: a second, one-way edge of the same lift runs from the bottom station
+    # to that point ("f" its share of the ride, "off" for the step text), and runs within "reach" metres of the point
+    # (default 110, like a lift top) can be skied from it. "both": true also lets skiers coming from the top station off
+    # there (a gondola over a ridge, higher in the middle than at either end).
+    unloading = {str(k): v for k, v in cfg.get("lift_unloading", {}).items()}
+    for w in ls:
+        b = unloading.pop(str(lift_out[w["ref"]]["osm"]), None)
+        if b is None:
+            continue
+        line, name = w["line"], lift_out[w["ref"]]["name"]
+        e_, n_ = tf.transform(*b["at"])
+        q = Point(e_ - x0, n_ - y0)
+        d = line.project(q)
+        if line.distance(q) > 60 or d < 20 or line.length - d < 20:
+            raise SystemExit(f"lift_unloading {name}: the point is {line.distance(q):.0f} m from the lift line, {d:.0f} m "
+                             "along it: put it on the line, away from the stations")
+        if b.get("both") and not w.get("bi"):
+            raise SystemExit(f"lift_unloading {name}: \"both\" on a lift that carries skiers one way only")
+        spot = line.interpolate(d)
+        at = (spot.x, spot.y)
+        mid = G.node(at)
+        rides = [(substring(line, 0, d), "bottom")]
+        if b.get("both"):
+            rides.append((substring(line, line.length, d), "top"))
+        for part, start in rides:
+            if elev(*part.coords[0][:2]) >= elev(*at):
+                raise SystemExit(f"lift_unloading {name}: the point is not above the {start} station")
+            gw.append({"k": "l", "ref": w["ref"], "line": part, "nd": [], "bridge": True, "bi": False, "off": True,
+                       "f": round(part.length / line.length, 4),
+                       "cuts": [(0.0, G.node(part.coords[0][:2])), (part.length, mid)]})
+        joined = []
+        for o in ps:
+            if o["line"].distance(Point(at)) < b.get("reach", 110):
+                links.append((mid, cut(o, at), "x", False))
+                joined.append(trails[o["ref"]]["name"] or f"run {o['ref']}")
+        print(f"lift unloading: {name} {d:.0f} m along, joined to {', '.join(joined) or 'nothing'}")
+    if unloading:
+        raise SystemExit(f"lift_unloading names lifts not on the map: {', '.join(unloading)}")
+
     # Rule-based joins for lift ends nothing reached above (issue #45, phase 4; replaces a hand-written `links`
     # line): a lift top with no run within 110 m skis onto the nearest run below it within 150 m, else walks to
     # the nearest run within 100 m; a lift bottom no run reaches is skied into from the nearest run above it
@@ -867,7 +907,9 @@ def main():
             edges.append({"a": n1, "b": n2, "k": w["k"], "r": w["ref"], "len": round(d2 - d1, 1),
                           "bi": w["k"] == "w" or bool(w.get("bi")), "pts": flat(pts)})
             if w.get("f"):
-                edges[-1]["f"] = w["f"]   # a boarding edge partway up a lift: its share of the ride
+                edges[-1]["f"] = w["f"]   # boarding or getting off partway: its share of the ride
+            if w.get("off"):
+                edges[-1]["off"] = True   # it ends where skiers get off partway
     # POIs join the network through a short walk
     all_lines = [(w, w["line"]) for w in gw if w["k"] != "l"]
     # lift ends first: they are the lift's own graph nodes, and a marker mapped on the same
@@ -1000,7 +1042,9 @@ def main():
             edges.append({"a": n1, "b": n2, "k": w["k"], "r": w["ref"], "len": round(d2 - d1, 1),
                           "bi": w["k"] == "w" or bool(w.get("bi")), "pts": flat(pts)})
             if w.get("f"):
-                edges[-1]["f"] = w["f"]   # a boarding edge partway up a lift: its share of the ride
+                edges[-1]["f"] = w["f"]   # boarding or getting off partway: its share of the ride
+            if w.get("off"):
+                edges[-1]["off"] = True   # it ends where skiers get off partway
     seen_l = set()
     for a, b_, k, bi in links:
         if a == b_ or (a, b_) in seen_l or (bi and (b_, a) in seen_l):

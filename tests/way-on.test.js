@@ -99,6 +99,12 @@ describe('the way on from a destination (#665)', () => {
     expect(w.over.map((s) => s.name)).toEqual(['Wall']);
     expect(wayOnWarning(M, w, 0, metres).text).toContain('Wall');
   });
+  it('a middle station where a two-way chair lets off those coming down (#658) does not make its top an easy way on', () => {
+    const M = map(false), off = { k: 'l', r: 0, len: 500, bi: false, f: 0.5, off: true, pts: [0, 1000, 0, 500] };
+    M.lifts[0].kind = 'chair'; M.graph.edges[0].bi = true;
+    M.graph.nodes.push([0, 500, 1200]); M.graph.edges.push({ ...off, a: 1, b: 3 });
+    expect(new Router(M).wayOn({ node: 1 }, green).over.map((s) => s.name)).toEqual(['Wall']);
+  });
   // the way on is a made-up join (#657), 70 m long and as steep as a black
   const joined = (easy, extra = {}, drop = 50) => {
     const M = map(false), n = M.graph.nodes;

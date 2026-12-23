@@ -15,7 +15,8 @@ const dist = (m) => String(m);
 const step = (o) => ({ kind: 'ski', name: '7', ref: 0, d: 0, lvl: 0, dist: 90, time: 20, climb: 0, grade: -1, turn: 0, ...o });
 const ENGLISH = new Set(`the your you you're and off on limit above link marked walk trail connector route includes everything only way
   there green blue black double red rating unconfirmed take ski ride climb skate sidestep cut bear turn continue dropped pin meeting point
-  caution minute minutes arrived ahead at top in then level run`.split(/\s+/));
+  caution minute minutes arrived ahead at top in then level run
+  get station middle`.split(/\s+/));
 // the same word in both languages, used as it should be
 const SHARED = { de: ['in', 'limit', 'minute', 'route', 'skate'], nl: ['in', 'route', 'ski'], it: ['in'], fr: ['continue', 'double', 'minute', 'minutes', 'route', 'point'] };
 const english = (code, s) => (s.match(/[\p{L}']+/gu) || []).filter((w) => ENGLISH.has(w.toLowerCase()) && !SHARED[code]?.includes(w.toLowerCase()));
@@ -32,7 +33,7 @@ function texts() {
     }
   }
   const names = ['7', 'Connector trail', 'the trail', null];
-  const steps = [step({ kind: 'lift' }), ...names.slice(0, 2).flatMap((name) => [0, 30, -30, 90, -90].map((turn) => step({ name, turn }))),
+  const steps = [step({ kind: 'lift' }), step({ kind: 'lift', off: true }), ...names.slice(0, 2).flatMap((name) => [0, 30, -30, 90, -90].map((turn) => step({ name, turn }))),
     ...names.flatMap((name) => [0, 1, 2].map((grade) => step({ kind: 'up', name, grade }))),
     ...names.flatMap((to) => [0, 90, -90].map((turn) => step({ kind: 'cross', name: null, to, turn }))),
     ...names.map((to) => step({ kind: 'offwalk', name: null, to })), step({ kind: 'walk', name: null }), step({ kind: 'join', name: null }), step({ kind: 'link', name: null })];
@@ -46,7 +47,7 @@ function texts() {
     say({ route: { time: 30, steps: [step({ dist: 10 })] } });
     say({ route: { time: 30, steps: [step({ dist: 10 }), two[1]] } });
     say({ route: { time: 30, steps: [step({ dist: 140 }), two[1]] } }, 1);
-    say({ route: { time: 30, steps: [step({ kind: 'lift', dist: 90 }), two[1]] } });
+    for (const off of [false, true]) say({ route: { time: 30, steps: [step({ kind: 'lift', dist: 90, off }), two[1]] } });
   }
   return out;
 }

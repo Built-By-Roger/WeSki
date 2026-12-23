@@ -1102,4 +1102,6 @@ export default {
   2748: "Collegamento di {0} fuori dalle piste segnalate",
   2749: "collegamento di {0} fuori dalle piste segnalate",
   2750: "un collegamento fuori dalle piste segnalate",
+  2764: "{0}, scendi alla stazione intermedia",
+  2765: "Alla stazione intermedia, {0}.",
 };

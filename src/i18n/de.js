@@ -1102,4 +1102,6 @@ export default {
   2748: "{0} Verbindung abseits der markierten Pisten",
   2749: "{0} Verbindung abseits der markierten Pisten",
   2750: "eine Verbindung abseits der markierten Pisten",
+  2764: "{0}, steig an der Mittelstation aus",
+  2765: "An der Mittelstation: {0}.",
 };
