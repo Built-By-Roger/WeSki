@@ -100,7 +100,7 @@ Checked on every live map: 80 of 1,346 have a lift this rule touches. On 41, dir
 toboggans. The copies below hide only that lift; nothing else on the map changes. The hide is `drop_ways` in the config
 and comes out when the app version with #662 is released. With the lift hidden, no sampled trip lost its route.
 Le Semnoz (Remonte Luge, 257006499) is the 41st: another session's rebuild is waiting on the preview, so it has no copy.
-Selwyn's waiting rebuild (196cca0b2a64) still shows the lift and must hide it before it is pushed.
+Selwyn's waiting rebuild hides it too (75e5d33d2a3a, which replaces 196cca0b2a64).
 Least certain, by name only: Kreischberg Tubinglift, Todtnauberg Rodellift and Snow Space Salzburg Rodelbahn Jet.
 
 | Map | Copy | Lift hidden (way) |
@@ -145,3 +145,127 @@ Least certain, by name only: Kreischberg Tubinglift, Todtnauberg Rodellift and S
 | west-mountain | 90e3cef19dce | Tubing Carpet (256443056) |
 | willard-mountain | f6bb7bc5ba6e | Tube Lift (256617628) |
 | winsport-canada-olympic-park | 2b5ba5f28a13 | Tubing Carpet (1469627127) |
+
+## Chairlifts ridden down (2026-12-23, #662)
+
+**Cause:** the two-way mark comes from OpenStreetMap's tag `oneway=no`; no build rule adds it for chairs. Only the two chairs
+of Biwako Valley have it from our own config (`two_way_lifts`). It is on 448 chairlifts on 235 of the 1,346 live maps.
+**Permission:** no resort page on this machine says that skiers may ride a chairlift down, or that they may not.
+**Before the fix:** 10,689 sampled trips on 108 maps ride a chairlift down. In about 3,700 of them there is a way on skis
+within the skier's level; the app only found the chair quicker.
+**Fix on the local branch `claude/lift-kinds`:** a chairlift is ridden down only when there is no other way, or the other way
+goes onto a run above the skier's level or climbs more. After it: 6,975 trips on 75 maps, listed below (a skier limited to
+greens in nearly all). Whether the resort allows the ride is still open for each. Gondolas and cable cars are not limited.
+
+The six maps asked about: Mount Washington (Boomerang) and Shiga Yokoteyama: marked two-way, never ridden down in the
+sample. Bristol: once, gone with the fix. Latemar (La Residenza - Passo Feudo) and Shymbulak (Combi-1, Combi-2): a green
+skier only, to avoid a blue run. Voss: see the list.
+
+| Map | Chairlift (way) | Trips riding it down after the fix | Why |
+| --- | --- | --- | --- |
+| sugarbush | Slide Brook Express Quad (44992147) | 540 of 2436 | no run leads to its foot |
+| arosa-lenzerheide | Obertor (388035152) | 448 of 1776 | no run leads to its foot |
+| alta-badia | Colz (30074442) | 360 of 2436 | no run leads to its foot |
+| hida-nagareha | Meteor (102916474) | 324 of 2268 | avoids a run above the level |
+| zillertal-arena | Krummbach X-Press (46766438) | 280 of 1478 | avoids a run above the level |
+| pontechianale | Seggiovia Maddalena-Serviero (124068033) | 228 of 2436 | avoids a run above the level |
+| schnalstal | Grawand (189033631) | 199 of 2268 | avoids a run above the level |
+| sahdag-xizk-kompleksi-shahdag-mountain | 2 (448257943) | 193 of 2436 | avoids a run above the level |
+| kranjska-gora | Vitranc 1 (36732459) | 164 of 2112 | avoids a run above the level |
+| obersaxen | Wali - Stein (30705357) | 162 of 2268 | avoids a run above the level |
+| alta-badia | Pradüc (20853825) | 162 of 2436 | no run leads to its foot |
+| shymbulak | Combi-1 (173568370) | 160 of 2436 | avoids a run above the level |
+| sorochany | Lift (261939643) | 156 of 2268 | avoids a run above the level |
+| skiareal-horni-domky-lysa-hora | Horní domky (23590512) | 156 of 2268 | no run leads to its foot |
+| biwako-valley | Lift (452284900) | 152 of 2436 | avoids a run above the level |
+| shymbulak | Combi-2 (167106523) | 147 of 2436 | avoids a run above the level |
+| colere | Malga Polzone - Cima Bianca (251403955) | 128 of 2268 | avoids a run above the level |
+| queyras-ceillac | Pré Girardin (191597178) | 120 of 1956 | avoids a run above the level |
+| les-7-laux | Grand Cerf (4776074) | 113 of 2268 | avoids a run above the level |
+| stoos | Sesselbahn Stoos-Mettlen (4766409) | 105 of 2268 | avoids a run above the level |
+| spitzingsee-tegernsee | Stümpflingbahn (25189348) | 105 of 2268 | avoids a run above the level |
+| zermatt | Findelbahn (Eja-Breitenboden) (28541394) | 95 of 524 | avoids a run above the level |
+| alpe-d-huez-grand-domaine | Alpauris (23424099) | 94 of 1441 | avoids a run above the level |
+| engelberg-titlis | Trübsee – Jochpass (40399282) | 92 of 2436 | avoids a run above the level |
+| brigels-waltensburg-andiast-brigels-walt | Brigels - Crest Falla (22920532) | 92 of 2436 | avoids a run above the level |
+| engelberg-titlis | Sessellift Trübsee-Hopper (14968159) | 84 of 2436 | avoids a run above the level |
+| mount-buller | Northside Express (25795704) | 81 of 2268 | no run leads to its foot |
+| familienparadies-kranzberg | Kranzbergbahn (27285844) | 81 of 2268 | no run leads to its foot |
+| sinaia | Telescaun Expres (242343794) | 80 of 2268 | avoids a run above the level |
+| nesselwang-alpspitzbahnen | Alpspitz-Kombibahn II (90453347) | 76 of 2268 | avoids a run above the level |
+| latemar-dolomites | La Residenza - Passo Feudo (25626086) | 74 of 2436 | avoids a run above the level |
+| golm | Außergolmbahn (98506582) | 74 of 2352 | avoids a run above the level |
+| loon | Tote Road Quad (242368822) | 73 of 2268 | avoids a run above the level |
+| park-snow-donovaly | Telemix Nová hoľa (99893664) | 69 of 2268 | avoids a run above the level |
+| ofterschwang-gunzesried | Weltcup-Express (25794159) | 69 of 2436 | avoids a run above the level |
+| geikopf | Geißkopfbahn (Sommer + Winter) (921350116) | 67 of 2436 | avoids a run above the level |
+| schnalstal | Roter Kofel (189033633) | 57 of 2268 | avoids a run above the level |
+| vivaldi-park-skiworld | Lift (1427700386) | 56 of 2268 | avoids a run above the level |
+| vent | Wildspitze (26950678) | 55 of 1512 | avoids a run above the level |
+| kralicak | Stříbrnice D-line (206970850) | 55 of 2352 | avoids a run above the level |
+| vail | Cascade Village Lift (190560472) | 54 of 2268 | avoids a run above the level |
+| park-city | Timberline (32205939) | 54 of 413 | avoids a run above the level |
+| karpacz-arena | 1 - Wyciąg "Zbyszek" (4614882) | 52 of 2268 | avoids a run above the level |
+| 4-vallees-verbier-la-tzoumaz-nendaz-veys | TSCD6/10 Prarion Telemixt (29289944) | 52 of 1094 | avoids a run above the level |
+| zillertal-arena | Teufeltal (31895940) | 51 of 1478 | avoids a run above the level |
+| tignes-val-disere | Leissières (30676445) | 50 of 1238 | avoids a run above the level |
+| skiarea-san-domenico | Seggiovia San Domenico - Casa Rossa (1548786194) | 50 of 2268 | avoids a run above the level |
+| graukogel | Graukogel II (187922256) | 48 of 2268 | avoids a run above the level |
+| val-gardena-groden-gherdeina | Piza Pranseies (28461149) | 47 of 347 | avoids a run above the level |
+| riserva-bianca | Morel Limonetto (44640096) | 47 of 2268 | avoids a run above the level |
+| cerro-bayo | Telesilla del Bosque (259067303) | 47 of 2268 | avoids a run above the level |
+| see | Zeinisbahn (51842454) | 42 of 2268 | avoids a run above the level |
+| chamois | Corgnolaz - Lago Lod (322756823) | 42 of 2268 | avoids a run above the level |
+| solden | Langeggbahn (24189367) | 41 of 2268 | avoids a run above the level |
+| wildhaus | Gamsalpbahn (4960991) | 40 of 2109 | avoids a run above the level |
+| tengendai-kogen | Tsugamori Lift (363485100) | 37 of 2268 | avoids a run above the level |
+| skiareal-klinovec | Mapy.com Express (186975104) | 36 of 2436 | avoids a run above the level |
+| les-orres | Pousterle (161021887) | 35 of 2268 | avoids a run above the level |
+| mount-hutt | Summit Six Chair (26059141) | 32 of 2436 | avoids a run above the level |
+| cerro-catedral | Telesilla Séxtuple Express (259063008) | 32 of 2268 | avoids a run above the level |
+| vivaldi-park-skiworld | Lift (1427700392) | 27 of 2268 | avoids a run above the level |
+| skiregion-dachstein-west | Hornspitz Express II (29223512) | 27 of 2268 | avoids a run above the level |
+| la-clusaz | Combe des Juments (30245442) | 27 of 2268 | avoids a run above the level |
+| dombay | D3 (33750404) | 27 of 2268 | avoids a run above the level |
+| sahdag-xizk-kompleksi-shahdag-mountain | Kanat yolu Zirvə Otel (448257712) | 26 of 2436 | avoids a run above the level |
+| lackenhof-otscher | Großer Ötscher - Sessellift (5083194) | 26 of 2436 | avoids a run above the level |
+| arosa-lenzerheide | Pedra Grossa (23366873) | 26 of 1776 | avoids a run above the level |
+| zauchensee-flachauwinkl | Gamskogelbahn I (23037873) | 25 of 2268 | avoids a run above the level |
+| vivaldi-park-skiworld | Lift (1427700389) | 25 of 2268 | avoids a run above the level |
+| dynaland | γライナー (365228911) | 25 of 2436 | avoids a run above the level |
+| val-d-aveto | Rocca d'Aveto - Prato della Cipolla (38089609) | 23 of 2436 | avoids a run above the level |
+| resort-bogovinje-municipality | Sin Vrv (ex Ceripasina) (49162971) | 23 of 2268 | avoids a run above the level |
+| oi-qaragai | Jer-sy (1124608924) | 21 of 2268 | avoids a run above the level |
+| graukogel | Graukogel I (443576005) | 21 of 2268 | avoids a run above the level |
+| marmolada | Padon (24310341) | 19 of 2187 | avoids a run above the level |
+| javorovy-vrch | Lanovka na Javorový vrch (42944440) | 19 of 2268 | avoids a run above the level |
+| nax-mont-noble | Dzorniva (31265813) | 18 of 2268 | avoids a run above the level |
+| la-clusaz | Croix Fry (30821580) | 18 of 2268 | avoids a run above the level |
+| arosa-lenzerheide | Weisshorn Speed (30421318) | 18 of 1776 | avoids a run above the level |
+| kiental | Sesselbahn Kiental-Ramslauenen (4809574) | 17 of 1656 | avoids a run above the level |
+| jaun-gastlosen-bergbahnen | Gastlosenexpress (169071998) | 12 of 2436 | avoids a run above the level |
+| cerro-catedral | Lynch (132765200) | 10 of 2268 | avoids a run above the level |
+| mount-st-louis-moonstone | Josl Huter6 Express (205687396) | 9 of 2436 | avoids a run above the level |
+| immenstadt | Mittagbahn II (26518755) | 9 of 36 | no run leads to its foot |
+| immenstadt | Mittagbahn I (26259252) | 9 of 36 | no run leads to its foot |
+| vivaldi-park-skiworld | Lift (1427700387) | 7 of 2268 | avoids a run above the level |
+| arabba | Arabba Fly (388035231) | 6 of 2268 | avoids a run above the level |
+| 4-vallees-verbier-la-tzoumaz-nendaz-veys | Chaux-Express (23154718) | 6 of 1094 | avoids a run above the level |
+| wiriehorn | Wiriehornbahn (220862536) | 5 of 2268 | avoids a run above the level |
+| val-gardena-groden-gherdeina | Tramans (29980640) | 4 of 347 | avoids a run above the level |
+| cerro-bayo | Telesilla Principal (257328030) | 4 of 2268 | avoids a run above the level |
+| val-d-aveto | Prato della Cipolla - Monte Bue (170065168) | 2 of 2436 | avoids a run above the level |
+| thredbo | Kosciusko (16357479) | 1 of 2268 | avoids a run above the level |
+| cerro-catedral | Esquiadores (259061659) | 1 of 2268 | avoids a run above the level |
+| cerro-catedral | Cóndor I (30829511) | 1 of 2268 | avoids a run above the level |
+| bristol-mountain | Galaxy Express Quad (143024816) | 1 of 2436 | avoids a run above the level |
+
+## Lifts with other names that suggest they are closed to the public
+
+- **resort-heilongjiang-c1de4b, 893821930** ("For training only. Not open to the public"): directions used it in 1,573 of
+  24,030 trips started near it. Hidden in the live copy 22e617c87e47 and by the rule on `claude/lift-kinds`.
+- **oberwiesenthal Nachtskilauflift (31101727):** the name says night skiing, which does not mean it stands still by day.
+  No source on this machine; left as it is.
+- **killington Alpine Training Venue Poma (751412809):** not among the lifts of the resort's 2025-26 map
+  (`tools/official/killington.json`) nor, as another session read it, of the 2026 map. The run beside it is on the map.
+  Suggested for hiding at the next rebuild, by the session that has the map.
