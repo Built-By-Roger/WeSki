@@ -74,3 +74,8 @@ reserved for training (Schwemmalm).
 | Windham, Sapporo Bankei | only an interactive map, no picture |
 | Tenney, Winter Park, Mt Hood Meadows, Pleasant Mountain, Sunday River, Hotham, Mijoux-La Faucille, Monte Popolo, Tannheim, Minami Furano | no map file found on the resort's own pages |
 | Saint-Léger-les-Mélèzes | no permitted source |
+
+## Queue
+
+- **Schwemmalm**, run 3 "Training Schwemmalm" (reserved for training on the resort's 2026 map): find out whether it is our
+  "Schwemmalm - Malga Guazza" (way 33684019), and hide that line if so. No change until then.

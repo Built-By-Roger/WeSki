@@ -44,5 +44,25 @@
   "Chair 2",
   "Chair 3",
   "Chair 4"
+ ],
+ "left_untraced": {
+  "Bifurcate": "blue, a short run between Spring Ridge and the traverse below Chair 4; not drawn in OpenStreetMap, which gives its name to Sugarpine (way 330997476)"
+ },
+ "changes": [
+  {
+   "run": "Sugarpine",
+   "from": 1,
+   "to": 2,
+   "way": "330997476",
+   "source": "Mt. Baldy winter trail map (mtbaldyresort.com/trail-map-and-mountain-stats, read 2026-12-23): the only run printed beside Chair 1 is Sugarpine, black diamond; OpenStreetMap calls the line Bifurcate",
+   "date": "2026-12-23",
+   "method": "eye",
+   "first_read_by": "hand check session",
+   "second_read": {
+    "to": 2,
+    "by": "second reader given only the map, sure of name and symbol",
+    "date": "2026-12-23"
+   }
+  }
  ]
 }
