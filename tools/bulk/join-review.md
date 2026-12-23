@@ -24,6 +24,16 @@ Repeat it with `tools/bulk/join_review.mjs` (how, at its top).
 - 81 fixture lines are for problems the live maps no longer have (34 unreached runs, 24 dead ends, 19 doubles, 2 lift ends, 2 lifts outside). They can go when the fixtures are next touched.
 - The third column for made-up joins holds those that are too steep or climb, but that no route from a lift used in this test.
 
+## First of all: two walks of over 700 m that are the only way (controller, 2026-12-23)
+
+Both are straight lines nobody confirmed. With #657 directions use them only when nothing else leads there, only for a
+skier whose limit covers them, and say "way not confirmed". The real way has to be drawn from the resort's own map.
+
+| Mountain | Line | What hangs on it |
+| --- | --- | --- |
+| Crystal Mountain (`crystal-mountain`) | Silver Basin to Easy Street, 1,218 m, climbs 34 m, black ground, made by the build | the only way from the top of Chair 6 to every other lift; green and blue skiers get "no route" there. No permitted source yet: the resort's site answers with a bot-protection page |
+| Mount Washington Alpine (`mount-washington-alpine`) | Eagle Express to Gold Digger and Paydirt, 1,014 m, climbs 57 m, double black ground, config `links` | the only way into 17 runs, for double black skiers |
+
 ## The worst twenty
 
 | No. | Mountain | What happens to the skier |
