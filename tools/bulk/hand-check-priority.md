@@ -488,5 +488,5 @@ Arai (`arai-snow`, done), Lagazuoi - 5 Torri (`lagazuoi-5-torri`, done), Großer
 Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Jinshanling (`resort-hebei-c5960e`), Hillberg
 (`hillberg`), Kolašin 1600 (`kolasin-1600`, done), Fanpark Bobrovy Log (`fanpark-bobrovy-log`), Gorny Vozdukh
 (`gorny-vozdukh-mountain-air`, done), Blåsjöns Fjällanläggning (`blasjons-fjallanlaggning`), Huaibei
-(`beijing-huaibei-international`), Lagorai (`lagorai`), Khabarskoye (`resort-nizhny-novgorod`, done) and Le Chazelet
+(`beijing-huaibei-international`), Lagorai (`lagorai`, done, no change), Khabarskoye (`resort-nizhny-novgorod`, done) and Le Chazelet
 (`le-chazelet`, done, no change).
