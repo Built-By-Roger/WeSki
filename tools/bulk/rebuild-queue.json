@@ -187,7 +187,13 @@
    "61732908": 2
   },
   "pins": {},
-  "names": {}
+  "names": {},
+  "shared": [
+   [
+    "404709495",
+    "404709535"
+   ]
+  ]
  },
  "mount-hotham": {
   "splits": [],
@@ -524,7 +530,13 @@
    "20776931422": 1
   },
   "pins": {},
-  "names": {}
+  "names": {},
+  "shared": [
+   [
+    "767912672",
+    "776931422"
+   ]
+  ]
  },
  "snow-king-mountain": {
   "splits": [],
@@ -766,7 +778,13 @@
     "1130588557"
    ]
   },
-  "comes_with": "claude/hand-check-ne2"
+  "comes_with": "claude/hand-check-ne2",
+  "shared": [
+   [
+    "1027700518",
+    "1027700522"
+   ]
+  ]
  },
  "borovets": {
   "splits": [],
@@ -892,7 +910,13 @@
     "trail:Ruby Bowl"
    ]
   ],
-  "comes_with": "claude/hand-check-ne1"
+  "comes_with": "claude/hand-check-ne1",
+  "shared": [
+   [
+    "48083145",
+    "48083089"
+   ]
+  ]
  },
  "mount-washington-alpine": {
   "splits": [],
@@ -1019,5 +1043,165 @@
   "names": {
    "1579893415": "Rhodos"
   }
+ },
+ "saalbach": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "shared": [
+   [
+    "29831452",
+    "1422714336"
+   ]
+  ]
+ },
+ "deer-valley": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "shared": [
+   [
+    "10160059",
+    "261447174"
+   ]
+  ]
+ },
+ "4-vallees-verbier-la-tzoumaz-nendaz-veys": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "shared": [
+   [
+    "130309764",
+    "256810884"
+   ]
+  ]
+ },
+ "le-grand-domaine": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "shared": [
+   [
+    "662888687",
+    "1221952337"
+   ]
+  ]
+ },
+ "mammoth": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "shared": [
+   [
+    "87096639",
+    "87096658"
+   ]
+  ]
+ },
+ "three-summits": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "shared": [
+   [
+    "1357899169",
+    "391450591"
+   ],
+   [
+    "1357899169",
+    "1464263524"
+   ]
+  ]
+ },
+ "hafjell": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "shared": [
+   [
+    "1249512781",
+    "264023309"
+   ]
+  ]
+ },
+ "kals-matrei": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "shared": [
+   [
+    "1576745449",
+    "31185494"
+   ]
+  ]
+ },
+ "brandnertal-brand-burserberg": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "shared": [
+   [
+    "47460764",
+    "31693250"
+   ]
+  ]
+ },
+ "riesneralm-donnersbachwald": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "shared": [
+   [
+    "398009943",
+    "100071738"
+   ]
+  ]
+ },
+ "nax-mont-noble": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "shared": [
+   [
+    "918328530",
+    "524504409"
+   ]
+  ]
+ },
+ "mayrhofen-hippach": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "shared": [
+   [
+    "829729693",
+    "331853332"
+   ]
+  ]
+ },
+ "les-marecottes": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "shared": [
+   [
+    "465038002",
+    "465038003"
+   ]
+  ]
  }
 }

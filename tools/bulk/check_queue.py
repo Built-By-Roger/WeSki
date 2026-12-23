@@ -7,7 +7,8 @@ usage: python3 tools/bulk/check_queue.py [<id> ...]           before the rebuild
        python3 tools/bulk/check_queue.py --built <id> [...]   after the rebuild, on public/data/<id>: both parts are there,
                                                               the upper part is really the upper one, every rating and
                                                               name came out as planned, doubled lines are gone, and
-                                                              the runs that led nowhere lead on
+                                                              the runs that led nowhere lead on, and no easier line
+                                                              still lies on a harder run it shares the ground with
 
 Why --built matters: a cut gives the first part the way's own number, in the order OpenStreetMap drew the way. If a way
 is drawn uphill, the first part is the lower one and the two ratings would be the wrong way round. That cannot be seen
@@ -22,6 +23,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 SECOND = 20_000_000_000     # build_data.py: the second part of a cut way gets this plus the way's number
 ON_LINE, END = 15, 25       # metres: how far a cut may lie from the run, and how near to its end
 sys.path.insert(0, os.path.join(ROOT, "tools"))
+SAME, SHARED = 9, 40       # metres: an easier line this near a harder run for this long shares its ground
 COVERED = 0.9               # share of a doubled line that must lie on the runs that stay (within 20 m)
 
 
@@ -76,6 +78,33 @@ def doubled(runs, way, keep, colour):
     if runs[way].get("u"):      # its own level is only a guess
         return bad
     return bad + [f"{way}: {w}, which stays, is easier" for w in keep if shown(runs[w], colour) < shown(runs[way], colour)]
+
+
+def easier_on(R, way, on, colour):
+    """Longest unbroken stretch, in metres, of the line `way` (both parts, once cut) on the harder run `on` with an easier level."""
+    def parts(w):
+        return [T for T in R["trails"] if T.get("osm") in (int(w), SECOND + int(w)) and not T.get("hide")]
+    def places(T):
+        line = list(zip(T["pts"][::2], T["pts"][1::2]))
+        for (ax, ay), (bx, by) in zip(line, line[1:]):
+            n = max(1, math.ceil(math.dist((ax, ay), (bx, by)) / 5))
+            for i in range(n):
+                yield (ax + (bx - ax) * (i + .5) / n, ay + (by - ay) * (i + .5) / n), math.dist((ax, ay), (bx, by)) / n
+    def near(p, T):
+        line = list(zip(T["pts"][::2], T["pts"][1::2]))
+        for (ax, ay), (bx, by) in zip(line, line[1:]):
+            dx, dy = bx - ax, by - ay
+            t = max(0, min(1, ((p[0] - ax) * dx + (p[1] - ay) * dy) / ((dx * dx + dy * dy) or 1)))
+            if math.hypot(ax + t * dx - p[0], ay + t * dy - p[1]) <= SAME:
+                return True
+        return False
+    longest = 0
+    for T in parts(way):
+        harder, here = [H for H in parts(on) if shown(T, colour) < shown(H, colour)], 0
+        for p, m in places(T):
+            here = here + m if any(near(p, H) for H in harder) else 0
+            longest = max(longest, here)
+    return longest
 
 
 def plain(end):
@@ -133,6 +162,12 @@ def before(rid, q):
                 f"{way}: not in drop_ways" + (f" yet: comes with the merge of {later}" if later else ""))
         if R:
             bad += doubled(runs, way, keep, off.get("scheme") == "colour")
+    for way, on in q.get("shared", []) if R else []:
+        gone = [w for w in (way, on) if w not in runs]
+        if gone:
+            bad += [f"{w}: not on the map" for w in gone]
+        elif easier_on(R, way, on, off.get("scheme") == "colour") < SHARED:
+            note.append(f"{way}: no longer easier than {on} where they share the ground")
     return bad, note
 
 
@@ -170,6 +205,12 @@ def after(rid, q):
     for way, keep in q.get("drops", {}).items():
         bad += [f"{way}: still on the rebuilt map"] if way in runs else []
         bad += [f"{w}: should have stayed, not on the rebuilt map" for w in keep if w not in runs]
+    for way, on in q.get("shared", []):
+        m = easier_on(R, way, on, colour)
+        if m >= SHARED:
+            bad.append(f"{way}: still easier than {on} for {m:.0f} m where they share the ground")
+        if not any(w in runs for w in (on, str(SECOND + int(on)))):
+            bad.append(f"{on}: not on the rebuilt map")
     out = [plain(j[0]) for j in q.get("joins", []) if j[0].endswith(" (bottom)")] + q.get("way_out", [])
     if out:
         import check_connections
