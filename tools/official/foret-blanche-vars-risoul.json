@@ -180,7 +180,8 @@
   "Vautours": 3,
   "ZAKOPANE": 2,
   "Zakopane": 2,
-  "Le Pré": 0
+  "Le Pré": 0,
+  "Eyrette": 2
  },
  "scheme": "colour",
  "lifts": [
@@ -268,6 +269,16 @@
    "source": "Lumiplan Risoul bulletin (2026-12-22): Ecureuil blue; 2026-27 piste map: écureuil blue at Risoul 1850. The black came from Vars's Ecureuils, a different run",
    "date": "2026-12-22",
    "method": "list"
+  },
+  {
+   "run": "Eyrette",
+   "from": 1,
+   "to": 2,
+   "way": "20022935299",
+   "date": "2026-12-23",
+   "method": "map",
+   "source": "The resort's 2026-27 piste map (vars.com, Vars-Risoul-Fond2027BD.pdf): below the junction with Cembros the line is the red Eyrette, down to the Bois Noir base. OpenStreetMap calls the whole line Peynier, which the map uses only for a lift; the bulletin of 2026-12-23 lists a blue PEYNIER and no Eyrette, so the harder one is kept for the lower part. The part above stays blue: the map draws it blue (Cembros).",
+   "second_read": "blind, 2026-12-23: red on every piece below the junction, no piste named Peynier"
   }
  ],
  "way_ratings": {
