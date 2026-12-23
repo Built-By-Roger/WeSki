@@ -480,5 +480,5 @@ at a time, best known and most runs first (ratings files only, maps not rebuilt 
 Buchensteinwand (`buchensteinwand-pillersee`, done), Bald Mountain, Idaho (`bald-mountain`, stays as live, not checked: no trail map or run list found on the resort's site), Champorcher (`champorcher`, done), McCauley
 Mountain (`mccauley-mountain`, done), Mount Cheeseman (`mount-cheeseman`, done), Ovronnaz (`ovronnaz`, done). Then ten more, claimed 2026-12-23, in
 this order: Fanningberg (`fanningberg`, done), Loup Loup (`loup-loup-bowl`, done), Fageralm (`fageralm`, done), Kreischberg (`kreischberg`, done),
-Großeck-Speiereck (`groeck-speiereck`), Leysin (`leysin`), Gulmarg (`gulmarg`), Kasprowy Wierch (`kasprowy-wierch`),
+Großeck-Speiereck (`groeck-speiereck`), Leysin (`leysin`, done), Gulmarg (`gulmarg`), Kasprowy Wierch (`kasprowy-wierch`),
 Detroit Mountain (`detroit-mountain`, done), Howelson Hill (`howelson-hill`, done).
