@@ -15,20 +15,71 @@
   "190758916": 1,
   "343728030": 3,
   "759325400": 3,
-  "759311459": 2
+  "759311459": 2,
+  "759318387": 0,
+  "343728033": 1
  },
  "way_ratings_note": "The key gives most runs several colours along the way, and our map has them in pieces: P1 Oenone red then blue; P2 Echo blue, black, red, blue, green; P3 Erato red, blue, black, blue, green; P6 Philyra green, red, blue; P7 Eurydice blue, green. Each piece on our map is at least as hard as the hardest colour it can have, so nothing is too easy. The black pieces are 759325400 (P2, where it crosses under the chairlift) and 343728030 (P3, a ski route on our map: kept).",
- "held_changes": "Easier than live, for the rebuild, after a second reading of the map: P4 Avra (343728033, 298 m) blue instead of red; P5 Daphne (759318387, 686 m) green instead of blue; the lower parts of P1 and P2 blue instead of red; the upper parts of P1 and P2 red instead of black; the main part of P6 (759311459, 259 m) red instead of black; the beginners' runs green.",
  "not_on_map_note": "P8 Myrto, P9 Alcmene and P10 Sofia, on the other side of the top (lift L4 Anilio), are not on our map; nor are two of the three beginners' runs.",
- "changes": [],
+ "changes": [
+  {
+   "run": "P3 Erato (steep part)",
+   "way": "343728030",
+   "from": 4,
+   "to": 3,
+   "source": "Anilio Park map 2026 (www.aniliopark.gr, map-anilio-full-size-2026.jpg): black from the ridge down to the crossing with the green P5",
+   "date": "2026-12-23",
+   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign."
+  },
+  {
+   "run": "P1 Oenone (upper part)",
+   "way": "343728034",
+   "from": 3,
+   "to": 2,
+   "source": "Anilio Park map 2026 (www.aniliopark.gr, map-anilio-full-size-2026.jpg): red from the top; it turns blue only further down",
+   "date": "2026-12-23",
+   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign."
+  },
+  {
+   "run": "P5 Daphne",
+   "way": "759318387",
+   "from": 1,
+   "to": 0,
+   "source": "Anilio Park map 2026 (www.aniliopark.gr, map-anilio-full-size-2026.jpg): green all the way",
+   "date": "2026-12-23",
+   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign."
+  },
+  {
+   "run": "P3 Erato (lower part)",
+   "way": "190758916",
+   "from": 2,
+   "to": 1,
+   "source": "Anilio Park map 2026 (www.aniliopark.gr, map-anilio-full-size-2026.jpg): blue from the crossing with P5, then green; the harder for this piece",
+   "date": "2026-12-23",
+   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign."
+  },
+  {
+   "run": "P4 Avra",
+   "way": "343728033",
+   "from": 2,
+   "to": 1,
+   "source": "Anilio Park map 2026 (www.aniliopark.gr, map-anilio-full-size-2026.jpg): blue all the way",
+   "date": "2026-12-23",
+   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign."
+  },
+  {
+   "run": "P6 Philyra (main part)",
+   "way": "759311459",
+   "from": 3,
+   "to": 2,
+   "source": "Anilio Park map 2026 (www.aniliopark.gr, map-anilio-full-size-2026.jpg): red, then blue; the harder for this piece",
+   "date": "2026-12-23",
+   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign."
+  }
+ ],
  "keep_live": {
-  "343728030": 4,
-  "343728034": 3,
-  "759318387": 1,
-  "759325398": 3,
-  "190758916": 2,
-  "343728033": 2,
-  "759311459": 3
+  "759325398": 3
  },
- "keep_live_note": "2026-12-23: pinned at the rating the live map has. A plain rebuild from OpenStreetMap could have shown them easier, and no source allows that (tools/bulk/easier_at_rebuild.py). Take a pin out only with a clear reading of the resort's own map or list. These seven have an easier reading in way_ratings that waits for a second reader (held_changes). Ways: 343728030, 343728034, 759318387, 759325398, 190758916, 343728033, 759311459."
+ "keep_live_note": "2026-12-23: 759325398 (called P2 in OpenStreetMap, beside P1 at the top) matches no line on the resort map, so it stays black as on the live map. The other six pins were taken out after a second, blind reading of the map (changes).",
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

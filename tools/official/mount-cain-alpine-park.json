@@ -24,5 +24,20 @@
   "Volunteer": 2
  },
  "blue_black": [],
- "kept_note": "2026-12-23: Ridge is blue above and green below; blue stays."
+ "kept_note": "2026-12-23: Ridge is blue above and green below; the upper piece (310121266) stays blue.",
+ "way_ratings": {
+  "310113617": 0
+ },
+ "changes": [
+  {
+   "run": "Ridge (lower part)",
+   "way": "310113617",
+   "from": 1,
+   "to": 0,
+   "source": "Mount Cain trail map 2025-26 (www.mountcain.com, Sharpened-Trail-Map-scaled.jpg): 1 Ridge is blue down to the top of the Lower T-Bar, green from there; our two pieces meet at that place",
+   "date": "2026-12-23",
+   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign."
+  }
+ ],
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

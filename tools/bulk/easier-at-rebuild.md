@@ -10,9 +10,9 @@ mountains would become easier without a reason, most of them corrections that ar
 
 | | Runs | Mountains |
 | --- | --- | --- |
-| No reason noted, pinned on this branch | 68 | 15 |
+| No reason noted, pinned on this branch | 62 | 15 |
 | No reason noted, in files only another branch changed (below) | 83 | 24 |
-| Permission noted (`changes` with a source) | 137 | 74 |
+| Permission noted (`changes` with a source) | 158 | 82 |
 
 Pinned here: aletsch-arena, ancelle, anilio-metsovo, apache, hochzeiger, kranjska-gora, la-thuile, le-semnoz, lermoos-grubigstein,
 massanutten, portillo, reiteralm, savognin, sugarbush, szczyrk-mountain. On maps with piste colours the pin is a `keep_live` entry, on

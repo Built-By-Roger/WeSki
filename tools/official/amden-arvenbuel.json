@@ -3,8 +3,21 @@
  "fetched": "2026-12-23",
  "scheme": "colour",
  "runs": {},
- "way_ratings": {},
- "held_changes": "422718879 (644 m), the run on the Arven lift, is red on our map and blue on the panorama: easier, so only at the rebuild and after a second reading.",
+ "way_ratings": {
+  "422718879": 1
+ },
  "runs_note": "Read once; no line on our map is easier than on the panorama. The links 422718880 and 422718881 are red near Sell and blue near Arven, and stay red.",
- "changes": []
+ "changes": [
+  {
+   "run": "unnamed run at the Arven lift",
+   "way": "422718879",
+   "from": 2,
+   "to": 1,
+   "source": "Amden-Weesen winter panorama (amden-weesen.ch, Amden-Winter-20-Web.jpg, dated 11/2023): both lines from the top of Arven to its foot are blue",
+   "date": "2026-12-23",
+   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign."
+  }
+ ],
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
+ "kept_note": "2026-12-23: the links 422718880 and 422718881 are partly red on the panorama and stay red."
 }

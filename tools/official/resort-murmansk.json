@@ -71,6 +71,6 @@
   "К10",
   "Подъёмник СШОР"
  ],
- "runs_note": "Hand check 2026-12-22: all 28 printed runs read by two readers; the 26 stored colours agree. Added 19 (blue) and 33 (black, new, 1800 m from the summit; OpenStreetMap has no line for it). Lift K1 is not on the 2026-27 map but is on the resort's lift status page (bigwood.ru/cablecar/), so it stays. K6 is a combined gondola and chairlift; OpenStreetMap has it as a chairlift. The unnamed way 396356615 (1217 m, blue) lies where the map draws the upper part of 17: to name at the next rebuild. The red dashed line by the СШОР chair is a race slope, open when there is no training.",
+ "runs_note": "Hand check 2026-12-22: all 28 printed runs read by two readers; the 26 stored colours agree. Added 19 (blue) and 33 (black, new, 1800 m from the summit; OpenStreetMap has no line for it). Lift K1 is not on the 2026-27 map but is on the resort's lift status page (bigwood.ru/cablecar/), so it stays. K6 is a combined gondola and chairlift; OpenStreetMap has it as a chairlift. The unnamed way 396356615 (1217 m, blue) lies where the map draws the upper part of 17: named 17 in the config for the next rebuild after a second, blind reading; 1217 m and the 621 m below it make the printed 1860 m. The red dashed line by the СШОР chair is a race slope, open when there is no training.",
  "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }
