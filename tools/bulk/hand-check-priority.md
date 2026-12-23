@@ -763,3 +763,18 @@ and two black diamonds); the words differ at Garceau (Intermédiaire is the blue
 
 Open: at Belle Neige the upper half of our Blizzard line (360610273) runs about where the resort's map draws Cabosse,
 double black. Two OpenStreetMap lines carry the name Blizzard there. Needs an aerial photo.
+
+## Rebuilds from #631 that were still waiting (compared with live 2026-12-23)
+
+None changes a rating against live.
+
+| Mountain | Build | Change |
+| --- | --- | --- |
+| mont-orford | b0a21eec09af | L'Initiation named on the last stretch of La 4 km |
+| bromont-montagne-d-experience | 5bce3f7090c8 | Black Lake and Drummondville hidden (map 2025 and current list) |
+| gunstock-recreation | aea9420d3456 | nine places not for skiers gone |
+| alpe-d-huez-grand-domaine | a1cc947e8509 | nothing a skier sees |
+| le-massif | 339773a65d89 | five lift names |
+| ragged | fd60befed371 | unnamed 739 m line through the forest gone |
+| cranmore-mountain | f1ebaaeb1cb1 | tubing carpet gone; needs `lifts` 8 to 7 in the index with the push |
+| black-mountain | c25133859291 | on hold: drops Drop Off (773007177) and Sweet (773007193) without two resort sources; its four double blacks are live as b042ce30788a |
