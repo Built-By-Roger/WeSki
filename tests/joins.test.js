@@ -51,7 +51,7 @@ describe('ski joins measured on the terrain (#657)', () => {
     expect(r.steps.some((s) => s.kind === 'join')).toBe(false);
   });
 
-  it('a long join steeper than the limit is left out for that skier, and used at a limit that allows it', () => {
+  it('a join over 100 m steeper than the limit is left out for that skier, and used at a limit that allows it', () => {
     const { router } = map({ len: 200, drop: 160 });  // about 39 degrees: black
     expect(joinLevel(deg(160, 200))).toBe(2);
     expect(router.route({ node: 2 }, { node: 0 }, at(0)).ok).toBe(false);
@@ -87,7 +87,7 @@ describe('ski joins measured on the terrain (#657)', () => {
     expect(r.over).toEqual([]);
   });
 
-  it('a join filling a gap in one run counts as that run, however steep the gap reads (SkiWelt, practice slope)', () => {
+  it('a join filling a gap in one run counts as that run, however steep the gap reads', () => {
     // the run before and after the join is the same green run: a 39 degree gap in its line stays green
     const { R } = map({ len: 200, drop: 160 });
     R.trails[1].name = 'Top Run';
@@ -102,6 +102,13 @@ describe('ski joins measured on the terrain (#657)', () => {
     const r = router.route({ node: 2 }, { node: 0 }, at(0));
     expect(r.ok).toBe(true);
     expect(r.steps.map((s) => s.name)).toEqual(['Long Way']);
+  });
+
+  it('an 80 m steep join from a lift top to its run is a last resort, not left out (SkiWelt, Tellerlift Salvista)', () => {
+    const { router } = map({ len: 80, drop: 43 });     // about 28 degrees: above a green limit
+    const r = router.route({ node: 2 }, { node: 0 }, at(0));
+    expect(r.ok).toBe(true);
+    expect(r.steps.find((s) => s.kind === 'join').over).toBe(true);
   });
 
   it('a short steep join (a lift ending beside its run) is a last resort, with the above-your-limit warning', () => {

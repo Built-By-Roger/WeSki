@@ -124,8 +124,8 @@ edge `k: 'x'`). Directions measure each join on the terrain along its whole line
   nothing else works, costed like a run above the limit, and the route's "above your limit" warning names it "a link
   off the marked runs". The comparison showed why: at Telluride a 72 m join as steep as the blue runs at both ends was
   the only way on for a green skier already sent down those blues; at Sölden a 53 m join of 21° on green run 50
-  is no steeper than run 50 itself; and at SkiWelt a 79 m gap in the practice slope "33 Übungslift Salvista" reads
-  28° on the terrain but is the only way down from that practice lift.
+  is no steeper than run 50 itself; and at SkiWelt the 79 m join from the top of Tellerlift Salvista to its practice
+  slope reads 28° on the terrain but is the only way down from that practice lift (hence 100 m, not 50 m).
 - Comparison on the 120 busiest mountains (`tools/bulk/hand-check-priority.md`), every lift top to every lift bottom
   at all four limits, 658,471 routes: see the PR for #657.
 - A join of 50 m or more, or one above the limit, is its own step: "Link 200 m off the marked runs", spoken the same

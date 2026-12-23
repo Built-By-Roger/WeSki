@@ -41,7 +41,7 @@ const JOIN_STEP = 5;                // metres between height samples along a joi
 const JOIN_WINDOW = 30;             // steepness of a join: its steepest 30 m, as tools/steepness.py measures a run's
 export const JOIN_WALK_UP = 5;      // a join climbing more than this (metres, the way it is travelled) is walked
 export const JOIN_MAX_UP = 40;      // ... and one climbing more than this is not used at all
-export const JOIN_LONG = 50;        // longer than this, above the skier's level and steeper than its runs: left out
+export const JOIN_LONG = 100;       // longer than this, above the skier's level and steeper than its runs: left out
 export const JOIN_MENTION = 50;     // a join this long, or above the limit, is its own step ("link off the marked runs")
 export const JOIN_DEG = [25, 35, 45];   // steepest 30 m (degrees) a join may have at the first, second or third level
 
