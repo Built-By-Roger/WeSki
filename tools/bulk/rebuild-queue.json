@@ -107,18 +107,6 @@
  "champorcher": {
   "splits": [
    {
-    "way": 910512594,
-    "cut": [
-     7.58659,
-     45.611396
-    ],
-    "at_m": 198,
-    "len_m": 304,
-    "upper": 3,
-    "lower": 1,
-    "run": "Competizione Variante 3 (upper end of 19)"
-   },
-   {
     "way": 298433876,
     "cut": [
      7.590269,
@@ -132,7 +120,6 @@
    }
   ],
   "easier": {
-   "20910512594": 1,
    "298433876": 1
   },
   "pins": {},

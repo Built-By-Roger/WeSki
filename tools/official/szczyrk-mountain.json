@@ -30,5 +30,10 @@
   "600794856": "link between slopes 7 and 4 under lift B1: not drawn on the resort's map; kept red",
   "1575993477": "Maxiland learning area: the resort's map shows it as a ski school zone without a colour; kept green",
   "768307403": "last metres between Bieńkula, Maxiland and slope 1: not drawn on the resort's map; kept red"
- }
+ },
+ "keep_live": {
+  "600794856": 2,
+  "768307403": 2
+ },
+ "keep_live_note": "2026-12-23: pinned at the rating the live map has. A plain rebuild from OpenStreetMap could have shown them easier, and no source allows that (tools/bulk/easier_at_rebuild.py). Take a pin out only with a clear reading of the resort's own map or list."
 }

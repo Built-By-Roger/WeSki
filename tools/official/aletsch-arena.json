@@ -187,10 +187,11 @@
  ],
  "keep_live": {
   "1462727316": 4,
-  "473997348": 4
+  "473997348": 4,
+  "473997351": 1
  },
  "not_same_note": "Blausee Trail is a winter path of its own in OpenStreetMap; the plan does not name it, so it is not taken for run 12 Blausee.",
- "keep_live_note": "Kept at the live rating (ski route): 1462727316 and 473997348 changed only in OpenStreetMap, and the plan does not settle them.",
+ "keep_live_note": "Kept at the live rating (ski route): 1462727316 and 473997348 changed only in OpenStreetMap, and the plan does not settle them. 2026-12-23: pinned at the rating the live map has. A plain rebuild from OpenStreetMap could have shown it easier, and no source allows that (tools/bulk/easier_at_rebuild.py). Take a pin out only with a clear reading of the resort's own map or list. Ways: 473997351.",
  "kept_harder": {
   "Verbindung Heimatt-Jungfrau": "74a has a blue label on the 2026-27 plan; our map has red (OpenStreetMap). Red is kept until a second resort source says blue.",
   "Hohbalm": "The lower branch 55b is blue on the plan; the piece 30774824 is not clearly that branch, so it stays red.",

@@ -20,5 +20,15 @@
  "way_ratings_note": "The key gives most runs several colours along the way, and our map has them in pieces: P1 Oenone red then blue; P2 Echo blue, black, red, blue, green; P3 Erato red, blue, black, blue, green; P6 Philyra green, red, blue; P7 Eurydice blue, green. Each piece on our map is at least as hard as the hardest colour it can have, so nothing is too easy. The black pieces are 759325400 (P2, where it crosses under the chairlift) and 343728030 (P3, a ski route on our map: kept).",
  "held_changes": "Easier than live, for the rebuild, after a second reading of the map: P4 Avra (343728033, 298 m) blue instead of red; P5 Daphne (759318387, 686 m) green instead of blue; the lower parts of P1 and P2 blue instead of red; the upper parts of P1 and P2 red instead of black; the main part of P6 (759311459, 259 m) red instead of black; the beginners' runs green.",
  "not_on_map_note": "P8 Myrto, P9 Alcmene and P10 Sofia, on the other side of the top (lift L4 Anilio), are not on our map; nor are two of the three beginners' runs.",
- "changes": []
+ "changes": [],
+ "keep_live": {
+  "343728030": 4,
+  "343728034": 3,
+  "759318387": 1,
+  "759325398": 3,
+  "190758916": 2,
+  "343728033": 2,
+  "759311459": 3
+ },
+ "keep_live_note": "2026-12-23: pinned at the rating the live map has. A plain rebuild from OpenStreetMap could have shown them easier, and no source allows that (tools/bulk/easier_at_rebuild.py). Take a pin out only with a clear reading of the resort's own map or list. These seven have an easier reading in way_ratings that waits for a second reader (held_changes). Ways: 343728030, 343728034, 759318387, 759325398, 190758916, 343728033, 759311459."
 }

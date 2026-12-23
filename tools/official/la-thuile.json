@@ -175,5 +175,9 @@
   "918215949": "Variante Diretta: not on the resort's list; it lies beside the black Diretta (piste 2)"
  },
  "rebuild_pins_note": "47796078 Fourclaz: it carries number 19 (blue) in OpenStreetMap but may be 19a Fourclaz Bassa, red on the list; pinned at the harder rating so that a rebuild does not make it easier. 242846674 Raccordo Ponteilles: not on the list under this name; only its OpenStreetMap number 20 would make it blue; pinned at the harder rating so that a rebuild does not make it easier.",
- "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
+ "keep_live": {
+  "918215949": 2
+ },
+ "keep_live_note": "2026-12-23: pinned at the rating the live map has. A plain rebuild from OpenStreetMap could have shown it easier, and no source allows that (tools/bulk/easier_at_rebuild.py). Take a pin out only with a clear reading of the resort's own map or list."
 }

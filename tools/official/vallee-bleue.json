@@ -28,5 +28,16 @@
   "Ziggy-Doo": 2
  },
  "blue_black": [],
- "kept_note": "2026-12-23: La Débarque is a single black diamond there; live shows it as double black, easier with the next rebuild. Forêt des Frimousses is 18A blue and 18B green; blue stays for both."
+ "kept_note": "2026-12-23: La Débarque is a single black diamond there; live shows it as double black, easier with the next rebuild. Forêt des Frimousses is 18A blue and 18B green; blue stays for both.",
+ "changes": [
+  {
+   "run": "La Débarque",
+   "way": 1432491554,
+   "from": 3,
+   "to": 2,
+   "source": "Ski Vallée Bleue trail map 2025 (valleebleue.com, conditions page): single black diamond",
+   "date": "2026-12-23",
+   "method": "easier with the next rebuild: unique name in the numbered key; live shows double black"
+  }
+ ]
 }

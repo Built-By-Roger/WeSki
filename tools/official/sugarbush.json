@@ -333,5 +333,9 @@
  },
  "unconfirmed": {
   "235493842": "Stein's Woods: the resort's 2025-26 map (skimap.org 36317) marks it as woods with a tree sign and no level, and the trail report does not rate it"
- }
+ },
+ "way_ratings": {
+  "235493842": 2
+ },
+ "way_ratings_note": "2026-12-23: pinned at the rating the live map has. A plain rebuild from OpenStreetMap could have shown it easier, and no source allows that (tools/bulk/easier_at_rebuild.py). Take a pin out only with a clear reading of the resort's own map or list. Ways: 235493842."
 }

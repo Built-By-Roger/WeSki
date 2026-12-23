@@ -217,6 +217,8 @@ def gone(live, new):
 
 def reason(T, Q, off):
     for c in (off or {}).get("changes") or []:
+        if not isinstance(c, dict):         # a plain sentence allows nothing
+            continue
         mine = str(Q.get("osm")) in str(c["way"]).replace(",", " ").split() if c.get("way") else \
             c.get("run") and c["run"] in (T.get("name"), Q.get("name")) and Q.get("osm") == T.get("osm")
         if mine and c.get("to") == (Q.get("c") if off.get("scheme") == "colour" else Q["d"]):

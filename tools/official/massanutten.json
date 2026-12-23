@@ -51,5 +51,9 @@
  "unconfirmed": {
   "1241838548": "Lower Nutten-To-It: a terrain park the resort lists as freestyle terrain, without a level",
   "392347503": "Pacesetter: a terrain park the resort lists as freestyle terrain, without a level"
- }
+ },
+ "way_ratings": {
+  "392347503": 1
+ },
+ "way_ratings_note": "2026-12-23: pinned at the rating the live map has. A plain rebuild from OpenStreetMap could have shown it easier, and no source allows that (tools/bulk/easier_at_rebuild.py). Take a pin out only with a clear reading of the resort's own map or list. Ways: 392347503."
 }

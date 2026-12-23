@@ -40,16 +40,14 @@
   "30m": 100.0
  },
  "split_ways": {
-  "910512594": [
-   [7.58659, 45.611396],
-   "",
-   ""
-  ],
   "298433876": [
-   [7.590269, 45.611925],
+   [
+    7.590269,
+    45.611925
+   ],
    "",
    ""
   ]
  },
- "split_ways_note": "910512594 Competizione Variante 3 (upper end of 19): a black link at the top, blue past the top of the moving carpet. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built champorcher\" after the rebuild. 298433876 Baby Laris: blue Campo Scuola, its last hook to the Laris chair red. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built champorcher\" after the rebuild."
+ "split_ways_note": "298433876 Baby Laris: blue Campo Scuola, its last hook to the Laris chair red. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built champorcher\" after the rebuild."
 }
