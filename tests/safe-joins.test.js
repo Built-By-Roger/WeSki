@@ -141,6 +141,21 @@ describe('a join with a level given by hand (config join_levels, #657)', () => {
     expect(r.over).toHaveLength(1);
     expect(r.over[0].lvl).toBe(3);
   });
+  // until the app reads a level on the join itself, live maps carry it as a nameless run of one point with "join"
+  it('reads the one-point runs of the live maps as the same thing', () => {
+    const h = hill(200, slope(5)), e = h.R.graph.edges.find((x) => x.k === 'x');
+    h.R.trails.push({ id: h.R.trails.length, name: null, d: 3, len: 200, pts: [0, 0], join: 'only carries the level' });
+    Object.assign(e, { k: 'p', r: h.R.trails.length - 1 });
+    const before = JSON.stringify(h.R), elev = (x, y) => (y >= 0 ? 1000 + y * 0.1 : y >= -200 ? 1000 + y * Math.tan(5 * Math.PI / 180) : 982.5 + (y + 200) * 0.1);
+    const live = new Router(h.R, { elev }), own = given(200, 5, 3);
+    expect(down(live, 2)).toEqual(down(own, 2));
+    expect(kinds(down(live, 3))).toEqual(['ski', 'join', 'ski']);
+    expect(down(live, 3).steps[1]).toMatchObject({ d: 3, lvl: 3, over: false });
+    expect(JSON.stringify(h.R)).toBe(before);   // the map itself is left as it is
+  });
+  it('says so where the map build looks for it (tools/join_edits.py)', () => {
+    expect(readFileSync(new URL('../src/routing.js', import.meta.url), 'utf8')).toContain('join_levels');
+  });
   it('counts on the way down only, whichever way round the join is stored', () => {
     const up = given(60, 5, 3, { bi: true }), e = up.edges.find((x) => x.k === 'x');
     expect(up._join(e)).toMatchObject({ fall: 3, rise: 0 });
@@ -472,4 +487,26 @@ describe('one rule in both languages (#657)', () => {
       else expect(b?.up).toBeCloseTo(p.back, 0);
     });
   }
+});
+
+describe('the directions stay quick on a big map (#657)', () => {
+  // Zermatt took 520 ms a route for a green skier (43 before the joins were judged): every way with ground above the limit
+  // was searched again three times over, even where no easier way exists.
+  const lift = { trails: [{ id: 0, name: 'Face', d: 2 }], lifts: [{ id: 0, name: 'Chair', dur: 600 }], pois: [], graph: { nodes: [[0, 0, 1000], [0, 900, 1300]], edges: [
+    { a: 0, b: 1, k: 'l', r: 0, bi: false, len: 948, pts: [0, 0, 0, 900] }, { a: 1, b: 0, k: 'p', r: 0, bi: false, len: 948, pts: [0, 900, 0, 0] }] } };
+  const searches = (router, from, to, maxDiff) => {
+    const kinds = [], real = router._route;
+    router._route = function (f, t, o, ...rest) { kinds.push(rest[0] + (o.easyJoins ? '+joins' : '') + (o.climb ? '+climb' : '')); return real.call(this, f, t, o, ...rest); };
+    const r = router.route(from, to, upTo(maxDiff));
+    return { r, kinds };
+  };
+  it('does not look for an easier way where there is none', () => {
+    const { r, kinds } = searches(new Router(lift), { node: 1 }, { node: 0 }, 0);
+    expect(r.hard[0]).toBeCloseTo(948, 0);
+    expect(kinds).toEqual(['quick', 'hard0', 'hard1']);
+  });
+  it('counts only metres on the snow as hard ground, not the rest of a lift ride', () => {
+    const r = new Router(lift)._route({ lift: 0, frac: 0 }, { node: 0 }, upTo(0), 'hard0');
+    expect(r.hard).toBeCloseTo(948, 0);
+  });
 });

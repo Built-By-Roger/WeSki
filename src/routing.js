@@ -123,6 +123,8 @@ export class Router {
     for (const e of resort.graph.edges) {
       // runs and lifts that are not on the resort's own map are never used in directions
       if ((e.k === 'p' && resort.trails[e.r]?.hide) || (e.k === 'l' && resort.lifts[e.r]?.hide)) continue;
+      // a join whose level is carried by a nameless run of one point (live maps, until a rebuild writes it on the join)
+      if (e.k === 'p' && resort.trails[e.r]?.join) { this._addPieces({ ...e, k: 'x', r: -1, d: resort.trails[e.r].d }); continue; }
       if (e.k === 'l' && notForSkiers(resort.lifts[e.r])) continue;
       if (e.k === 'l' && e.bi && SURFACE_KINDS.has(resort.lifts[e.r]?.kind)) {
         const rise = Math.abs(this.nodes[e.b][2] - this.nodes[e.a][2]);
@@ -493,12 +495,25 @@ export class Router {
    */
   _withinClimb(from, to, opts) {
     let best = this._withinCap(from, to, opts);
+    if (!best.ok || !this._couldSave(best, from, to, opts)) return best;
     for (const more of [{ easyJoins: true }, { climb: EASIER_CLIMB }, { climb: EASIER_CLIMB, easyJoins: true }]) {
       if (!best.ok || !best.hard.some(Boolean)) break;
       const b = this._withinCap(from, to, { ...opts, ...more });
       if (b.ok && saves(best, b)) best = b;
     }
     return best;
+  }
+
+  /** Is there any way at all, however slow and however much it climbs, that saves enough hard ground? Rules out the longer searches. */
+  _couldSave(best, from, to, opts) {
+    return best.hard.some((m, i) => m >= JOIN_SAVES && m - this._route(from, to, opts, 'hard' + i).hard >= JOIN_SAVES);
+  }
+
+  /** Metres of one move that lie more than `i` levels above the limit. */
+  _hardOf(e, m, len, i, opts) {
+    if (m.hard) return m.hard[i];
+    const lvl = e.k === 'p' ? this.level(e.r) : e.k === 'x' ? m.lvl ?? 0 : -1;
+    return lvl > (opts.maxDiff ?? 3) + i ? len : 0;
   }
 
   _withinCap(from, to, opts) {
@@ -533,7 +548,20 @@ export class Router {
     const N = this.nodes.length, T = TOLERANCE[opts.tol] || TOLERANCE.normal, least = mode === 'least';
     const best = new Float64Array(N).fill(Infinity), bestOther = new Float64Array(N);
     const leastUp = new Float64Array(N).fill(Infinity), settled = new Array(N).fill(null);
-    const upOf = (m) => (mode === 'quick' ? 0 : m.up);
+    const upOf = (m) => (mode === 'quick' || mode.startsWith('hard') ? 0 : m.up);
+    // what counts in this search: the usual cost, or only the metres above the limit (_couldSave)
+    const above = mode.startsWith('hard') ? +mode[4] : -1;
+    const hopC = (h) => (above >= 0 ? 0 : h.c);
+    const leg = (e, rev, len) => {
+      const m = this.leg(e, rev, len, opts);
+      return m && above >= 0 ? { ...m, c: this._hardOf(e, m, len, above, opts) } : m;
+    };
+    const moves = new Array(2 * this.edges.length);   // whole pieces come up many times in one search
+    const move = (o) => {
+      const k = 2 * o.e + (o.rev ? 1 : 0), e = this.edges[o.e];
+      if (moves[k] === undefined) moves[k] = this.blocked(e, opts) ? null : leg(e, o.rev, e.len);
+      return moves[k];
+    };
     // Riding a lift: the route starts where it lets you off (falls back to your position if the lift is unknown).
     const ride = from.lift != null ? this.edges.findIndex((e) => e.k === 'l' && e.r === from.lift) : -1;
     const sFrom = ride >= 0 || from.node != null ? null : this._snaps(from.x, from.y, NEAR_START, WALK_MAX, opts);
@@ -558,26 +586,39 @@ export class Router {
         const hop = this._hop(from, s, i === 0, true, T);
         if (!hop) return;
         starts.push({ s, hop });
-        const f = this.leg(e, false, e.len - s.along, opts), b = this.leg(e, true, s.along, opts);
-        if (f) seed(e.b, hop.c + f.c, hop.up + upOf(f), { start: [s.e, s.along, e.len], hop });
-        if (b) seed(e.a, hop.c + b.c, hop.up + upOf(b), { start: [s.e, s.along, 0], hop });
+        const f = leg(e, false, e.len - s.along), b = leg(e, true, s.along);
+        if (f) seed(e.b, hopC(hop) + f.c, hop.up + upOf(f), { start: [s.e, s.along, e.len], hop });
+        if (b) seed(e.a, hopC(hop) + b.c, hop.up + upOf(b), { start: [s.e, s.along, 0], hop });
       });
     } else if (ride >= 0) {
       const e = this.edges[ride], at = e.len * Math.min(1, Math.max(0, from.frac ?? 0)), down = !!from.down && e.bi;
       const left = this.resort.lifts[e.r].dur * ((down ? at : e.len - at) / e.len);
-      seed(down ? e.a : e.b, left, 0, { start: [ride, at, down ? 0 : e.len, true], hop: { pts: null } });
+      seed(down ? e.a : e.b, above >= 0 ? 0 : left, 0, { start: [ride, at, down ? 0 : e.len, true], hop: { pts: null } });
     } else seed(from.node, 0, 0, null);
 
+    // The last pieces to the destination, so that the search can stop when nothing still open can beat an arrival it has.
+    const last = new Map(), arrive = (n, c, up) => { if (!last.has(n)) last.set(n, []); last.get(n).push({ c, up }); };
+    for (const [i, s] of (sTo ?? []).entries()) {
+      const e = this.edges[s.e], hop = !this.blocked(e, opts) && this._hop(to, s, i === 0, false, T);
+      if (!hop) continue;
+      const f = leg(e, false, s.along), b = leg(e, true, e.len - s.along);
+      if (f) arrive(e.a, f.c + hopC(hop), upOf(f) + hop.up);
+      if (b) arrive(e.b, b.c + hopC(hop), upOf(b) + hop.up);
+    }
+    if (to.anyLift) for (const e of this.edges) if (e.k === 'l' && !this.blocked(e, opts)) for (const n of e.bi ? [e.a, e.b] : [e.a]) arrive(n, 0, 0);
+    if (!sTo && !to.anyLift) arrive(to.node, 0, 0);
+    let found = Infinity;
+
     while (heap.size) {
-      const at = heap.pop()[1];
+      const [key, at] = heap.pop();
+      if (key > found + 1e-6) break;
       if (at.up >= leastUp[at.n]) continue;
       leastUp[at.n] = at.up;
       (settled[at.n] ??= []).push(at);
+      for (const a of last.get(at.n) ?? []) if (at.up + a.up <= cap) found = Math.min(found, key + (least ? a.up : a.c));
       for (const o of this.out[at.n]) {
         if (at.up >= leastUp[o.to]) continue;
-        const e = this.edges[o.e];
-        if (this.blocked(e, opts)) continue;
-        const m = this.leg(e, o.rev, e.len, opts);
+        const m = move(o);
         if (m) seed(o.to, at.c + m.c, at.up + upOf(m), { from: at, e: o.e, rev: o.rev });
       }
     }
@@ -593,15 +634,15 @@ export class Router {
         const e = this.edges[s.e];
         for (const st of starts) {   // start and finish on the same piece of trail
           if (st.s.e !== s.e) continue;
-          const m = this.leg(e, s.along < st.s.along, Math.abs(s.along - st.s.along), opts);
-          if (m) offer({ cost: st.hop.c + m.c + hop.c, up: st.hop.up + upOf(m) + hop.up, tail: [s.e, st.s.along, s.along], hop, start: st.hop });
+          const m = leg(e, s.along < st.s.along, Math.abs(s.along - st.s.along));
+          if (m) offer({ cost: hopC(st.hop) + m.c + hopC(hop), up: st.hop.up + upOf(m) + hop.up, tail: [s.e, st.s.along, s.along], hop, start: st.hop });
         }
         if (this.blocked(e, opts)) return;
         const via = (n, m, a0) => {
-          if (m) for (const at of settled[n] || []) offer({ at, cost: at.c + m.c + hop.c, up: at.up + upOf(m) + hop.up, tail: [s.e, a0, s.along], hop });
+          if (m) for (const at of settled[n] || []) offer({ at, cost: at.c + m.c + hopC(hop), up: at.up + upOf(m) + hop.up, tail: [s.e, a0, s.along], hop });
         };
-        via(e.a, this.leg(e, false, s.along, opts), 0);
-        via(e.b, this.leg(e, true, e.len - s.along, opts), e.len);
+        via(e.a, leg(e, false, s.along), 0);
+        via(e.b, leg(e, true, e.len - s.along), e.len);
       });
     } else if (to.anyLift) {
       // any lift that is not closed: its bottom station, or either end of a two-way lift
@@ -615,6 +656,7 @@ export class Router {
     } else if (settled[to.node]) end = { at: settled[to.node][0], up: settled[to.node][0].up, tail: null };
     if (!end) return { ok: false, reason: 'no_route' };
     if (least) return { ok: true, climb: end.up };
+    if (above >= 0) return { ok: true, hard: end.cost ?? end.at.c };
 
     // Walk back through prev to build the list of parts: [edgeIdx, fromAlong, toAlong] or {hop}.
     const parts = [];
