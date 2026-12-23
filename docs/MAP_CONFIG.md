@@ -7,7 +7,8 @@ adds, and `docs/LINE_ACCURACY.md` the ones that move a line (`shift_m`, `way_pts
 ## Trail fields in `resort.json`
 
 - Trail fields in `resort.json`: `d` 0 green, 1 blue, 2 black, 3 double black; `u` rating is a guess; `ok` confirmed
-  against the resort's list; `bb` blue-black; `c` the European or Japanese colour class; `z` zone; `lit` night skiing.
+  against the resort's list; `bb` blue-black; `c` the European or Japanese colour class; `z` zone; `lit` night skiing;
+  `end` the run really ends away from any lift (`real_ends`).
   `src/routing.js` `level()` turns these into the difficulty directions use.
 
 ## Every run on the resort's list, on the map
@@ -92,6 +93,17 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
 - Two runs, `["trail:A", "trail:B"]`: for a run whose top stops short of the run it leaves from (2026-11-18). A run's
   bottom: `["trail:A (bottom)", "trail:B" | "<lift> (base)"]`.
 - Config `links` that name a lift which no longer exists crash the build: remove the link.
+- `drop_joins` takes out a ski join the build made up and that is not there on the mountain (down a cliff, across a
+  valley), so that a rebuild does not bring it back (`tools/join_edits.py`):
+  `"drop_joins": [{"ends": [[<way>, [lon, lat]], [<way>, [lon, lat]]], "reason": "...", "source": "date and resort map"}]`.
+  Each end is the OpenStreetMap number of a run or lift there and the place, within 15 m, in either order. It is applied
+  last, so no rule makes the join again. The build stops when a join is not found (take the entry out if the build no
+  longer makes it), when reason or source is missing, and when the join is the only way between its two ends: draw or
+  link the real way first. Only ski joins: a road or path is left out with `drop_ways`.
+- `real_ends` ["run name" or "#<way>"] lists runs that really end away from any lift (a village, a bus stop). They get
+  `end: 1` in `resort.json`, for the app to say "No lift from the end of this run" (the app does not read it yet). Each
+  needs its reason and source under the same name in `dead_end_notes`. That key alone does not mark a run: it also
+  explains ends that are only a gap in our map. The build stops when the run is gone or does lead to a lift.
 - An unnamed OpenStreetMap run is named in `links` by its way id: `"trail:#1479259464 (bottom)"`, `"trail:#1479259463"`
   (2026-12-15, Gulmarg, whose in-bounds runs have no names). Give a name with `way_names` instead only when the resort's
   own map gives one.

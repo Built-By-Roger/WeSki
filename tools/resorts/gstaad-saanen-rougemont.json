@@ -41,5 +41,12 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "drop_joins": [
+  {"ends": [[82714880, [7.204579, 46.459744]], [95407370, [7.204656, 46.459182]]], "reason": "from the top of Les Gouilles - La Videmanette at La Videmanette straight down to 84, 63 m, up to 45 degrees; 84 starts at the station and goes round", "source": "2026-12-23, session aerial: the terrain and our own line of 84; no resort map read"},
+  {"ends": [[49070881, [7.204656, 46.459863]], [95407370, [7.204656, 46.459182]]], "reason": "from the top of La Videmanette at La Videmanette straight down to 84, 76 m, up to 45 degrees; 84 starts at the station and goes round", "source": "2026-12-23, session aerial: the terrain and our own line of 84; no resort map read"},
+  {"ends": [[82714880, [7.204579, 46.459744]], [1314726633, [7.204786, 46.459318]]], "reason": "from the top of Les Gouilles - La Videmanette at La Videmanette straight down to 84 and 88, 50 m, up to 45 degrees; 84 starts at the station and goes round", "source": "2026-12-23, session aerial: the terrain and our own line of 84; no resort map read"},
+  {"ends": [[49070881, [7.204656, 46.459863]], [1314726633, [7.204786, 46.459318]]], "reason": "from the top of La Videmanette at La Videmanette straight down to 84 and 88, 62 m, up to 45 degrees; 84 starts at the station and goes round", "source": "2026-12-23, session aerial: the terrain and our own line of 84; no resort map read"},
+  {"ends": [[82714880, [7.204579, 46.459744]], [95407327, [7.204946, 46.459484]]], "reason": "from the top of Les Gouilles - La Videmanette at La Videmanette straight down to 84, 41 m, up to 45 degrees; 84 starts at the station and goes round", "source": "2026-12-23, session aerial: the terrain and our own line of 84; no resort map read"}
+ ]
 }

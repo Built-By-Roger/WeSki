@@ -93,5 +93,10 @@
    ]
   }
  ],
- "extra_note": "Raccordo 19-20: approximate line from the resort's trail map 2026/27, which draws the link leaving 19 Comba Moretta about halfway down and crossing under the Gabba chair to 20 Lazey; OpenStreetMap has no line for it"
+ "extra_note": "Raccordo 19-20: approximate line from the resort's trail map 2026/27, which draws the link leaving 19 Comba Moretta about halfway down and crossing under the Gabba chair to 20 Lazey; OpenStreetMap has no line for it",
+ "drop_joins": [
+  {"ends": [[23267265, [6.939609, 45.798803]], [71127448, [6.93985, 45.79969]]], "reason": "from the top of Zerotta straight down to Val Veny, 100 m, up to 43 degrees; run 2 starts beside the lift tops", "source": "2026-12-23, session aerial: the resort's map 2026/27 (courmayeur-montblanc.com), read twice: not straight down is clear, the exact start of run 2 probable"},
+  {"ends": [[23267265, [6.939609, 45.798803]], [93377475, [6.939086, 45.799108]]], "reason": "from the top of Zerotta straight down to Val Veny, 53 m, up to 43 degrees; run 2 starts beside the lift tops", "source": "2026-12-23, session aerial: the resort's map 2026/27 (courmayeur-montblanc.com), read twice: not straight down is clear, the exact start of run 2 probable"},
+  {"ends": [[96468252, [6.939878, 45.798517]], [93377475, [6.938996, 45.799032]]], "reason": "from the top of Dzeleuna straight down to Val Veny, 89 m, up to 43 degrees; run 2 starts beside the lift tops", "source": "2026-12-23, session aerial: the resort's map 2026/27 (courmayeur-montblanc.com), read twice: not straight down is clear, the exact start of run 2 probable"}
+ ]
 }

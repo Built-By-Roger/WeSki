@@ -174,5 +174,8 @@
   386837390,
   386837391
  ],
- "rail_ways_note": "OpenSkiMap's railway pieces of the Raschötz funicular and the Ronda Express: build_data.py never takes railways as lifts, so they are drawn by extra_lifts (rail: true) along these tracks instead"
+ "rail_ways_note": "OpenSkiMap's railway pieces of the Raschötz funicular and the Ronda Express: build_data.py never takes railways as lifts, so they are drawn by extra_lifts (rail: true) along these tracks instead",
+ "drop_joins": [
+  {"ends": [[41990867, [11.75339, 46.538615]], [690523953, [11.754021, 46.537768]]], "reason": "from the top of the Ciampinoi lift straight down to the red run 690523953, 106 m at up to 43 degrees; the runs lead round by Ciampinoi 4 and 5", "source": "2026-12-23, session aerial: the terrain and our own lines; no resort map that names runs"}
+ ]
 }

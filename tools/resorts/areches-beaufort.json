@@ -127,5 +127,8 @@
    ],
    "why": "upward half of OpenStreetMap way 48440643 (drawn as a loop): base to La Forclaz 2320 m, where the resort's trail map starts Grand Rognoux, Forclaz and Perdrix"
   }
+ ],
+ "drop_joins": [
+  {"ends": [[23555959, [6.534137, 45.657651]], [48495201, [6.535348, 45.657276]]], "reason": "from the top of the Piapolay chair straight down to Papillon, 103 m at up to 40 degrees; the runs lead round by the Grande Combe", "source": "2026-12-23, session aerial: the terrain and our own lines; no resort map read"}
  ]
 }

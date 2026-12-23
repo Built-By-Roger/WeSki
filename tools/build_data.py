@@ -29,6 +29,7 @@ from pyproj import Transformer
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import substring
 
+import join_edits
 from run_names import dkey as _dkey
 
 CELL = 14.0          # terrain grid spacing, metres
@@ -1009,6 +1010,12 @@ def main():
     join_cut_off(G, edges, trails, elev)
     if cfg.get("auto"):
         join_dead_ends(G, edges, trails, elev)
+    # last, so that no rule above makes a join again that was taken out by hand
+    def place(lon, lat):
+        px, py = tf.transform(lon, lat)
+        return px - x0, py - y0
+
+    join_edits.apply(cfg, G.pts, edges, trails, lift_out, place, lambda n: elev(*G.pts[n]))
     report(G, edges, trails, lift_out, pois)
 
     # ---- parks (geometry derived from the trail they sit on)

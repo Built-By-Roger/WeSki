@@ -49,5 +49,8 @@
  ],
  "isolated_notes": {
   "Poucet": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "drop_joins": [
+  {"ends": [[30743736, [6.730291, 45.38627]], [1286670467, [6.730562, 45.385562]]], "reason": "from the top of the Mont Bochor cable car straight down to a lower part of Monchus, 81 m at up to 52 degrees; Monchus starts at the station and goes round", "source": "2026-12-23, session aerial: the terrain and our own line of Monchus; no resort map read"}
+ ]
 }

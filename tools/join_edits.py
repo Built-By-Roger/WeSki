@@ -1,0 +1,82 @@
+"""Corrections by hand to the graph build_data.py makes, kept in the resort config (docs/MAP_CONFIG.md, "Joins"):
+
+  drop_joins   made-up ski joins that are not there on the mountain
+  real_ends    runs that really end away from any lift, for the app to say so
+
+Both stop the build when they no longer fit the map, so that a rebuild never loses a correction without a word.
+"""
+import math
+
+NEAR = 15.0   # metres an end may lie from the place given: a line redrawn a little is still the same join
+
+
+def reach(edges, starts, back=False):
+    """The places that can be got to from `starts`, or (back) from which one of them can be got to."""
+    out = {}
+    for e in edges:
+        for a, b in ((e["a"], e["b"]), (e["b"], e["a"]))[:2 if e["bi"] else 1]:
+            out.setdefault(b if back else a, []).append(a if back else b)
+    seen, todo = set(starts), list(starts)
+    while todo:
+        for n in out.get(todo.pop(), ()):
+            if n not in seen:
+                seen.add(n)
+                todo.append(n)
+    return seen
+
+
+def drop_joins(entries, pts, edges, trails, lifts, place):
+    """Take the listed ski joins out of `edges`. place(lon, lat) gives metres on the map."""
+    touch = {}      # place on the graph: the OpenStreetMap numbers of the runs and lifts there
+    for e in edges:
+        if e["k"] in ("p", "l"):
+            osm = str((trails if e["k"] == "p" else lifts)[e["r"]].get("osm"))
+            touch.setdefault(e["a"], set()).add(osm)
+            touch.setdefault(e["b"], set()).add(osm)
+    gone = []
+    for x in entries:
+        for k in ("reason", "source"):
+            if not str(x.get(k) or "").strip():
+                raise SystemExit(f"drop_joins {x.get('ends')}: no {k}")
+        (w1, p1), (w2, p2) = x["ends"]
+
+        def is_at(n, way, p):
+            return str(way) in touch.get(n, ()) and math.dist(pts[n], place(*p)) <= NEAR
+        hit = [e for e in edges if e["k"] == "x" and (is_at(e["a"], w1, p1) and is_at(e["b"], w2, p2)
+                                                      or is_at(e["a"], w2, p2) and is_at(e["b"], w1, p1))]
+        if not hit:
+            raise SystemExit(f"drop_joins: no made-up ski join between {w1} at {p1} and {w2} at {p2}. Look at the new map: "
+                             "if the join is no longer made, take the entry out; if it moved, correct the places")
+        gone += [(e, x) for e in hit]
+    ids = {id(e) for e, _ in gone}
+    edges[:] = [e for e in edges if id(e) not in ids]
+    for e, x in gone:
+        for a, b in ((e["a"], e["b"]), (e["b"], e["a"]))[:2 if e["bi"] else 1]:
+            if b not in reach(edges, [a]):
+                (w1, _), (w2, _) = x["ends"]
+                raise SystemExit(f"drop_joins: the join between {w1} and {w2} is the only way there. "
+                                 "Draw or link the real way first (extra_trails, links)")
+    if entries:
+        print(f"ski joins taken out by hand: {len(ids)} ({len(entries)} entries)")
+
+
+def mark_real_ends(names, notes, edges, trails, height):
+    """Mark ("end": 1) the runs listed as really ending away from any lift. height(node) gives metres."""
+    ok = reach(edges, [e["a"] for e in edges if e["k"] == "l"] + [e["b"] for e in edges if e["k"] == "l" and e["bi"]], back=True)
+    low = {}
+    for e in edges:
+        if e["k"] == "p" and (e["r"] not in low or height(e["b"]) < height(low[e["r"]])):
+            low[e["r"]] = e["b"]
+    for name in names:
+        if not str(notes.get(name) or "").strip():
+            raise SystemExit(f"real_ends {name!r}: say why in dead_end_notes, with the source")
+        ends = [T for T in trails if name in (T["name"], f"#{T.get('osm')}") and low.get(T["id"], -1) not in ok and T["id"] in low]
+        if not ends:
+            raise SystemExit(f"real_ends {name!r}: no run of that name ends away from the lifts on this map")
+        for T in ends:
+            T["end"] = 1
+
+
+def apply(cfg, pts, edges, trails, lifts, place, height):
+    drop_joins(cfg.get("drop_joins", []), pts, edges, trails, lifts, place)
+    mark_real_ends(cfg.get("real_ends", []), cfg.get("dead_end_notes", {}), edges, trails, height)

@@ -43,5 +43,8 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "drop_joins": [
+  {"ends": [[100663079, [8.783493, 46.701587]], [150960348, [8.784386, 46.701139]]], "reason": "from the top of the Parlets chair straight down to Coligiaziun ost, 84 m at up to 44 degrees; the run leaves the chair round by the top of the Cuolm da Vi drag lift", "source": "2026-12-23, session aerial: the resort's map 2026/27 (skimap.org 47227), read twice"}
+ ]
 }

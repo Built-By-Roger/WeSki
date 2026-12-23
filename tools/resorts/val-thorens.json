@@ -1086,5 +1086,8 @@
   "Lavoirs",
   "Passerelle",
   "Point Tri Carton"
+ ],
+ "drop_joins": [
+  {"ends": [[22462908, [6.560287, 45.263872]], [1013509789, [6.561178, 45.264403]]], "reason": "from the top of the Cime Caron cable car straight down to Cime, 92 m at up to 47 degrees; Cime leaves with Col de l'Audzin behind the station and turns back along the ridge", "source": "2026-12-23, session aerial: the resort's map (les3vallees.com, plan-val-thorens.pdf), read twice"}
  ]
 }
