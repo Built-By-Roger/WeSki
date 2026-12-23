@@ -523,3 +523,14 @@ Ski centrum Drozdovo (`centrum-drozdovo`, stays as live, no permitted source (th
 Imajo 365 (`365-imajo-365`, one part harder, corrected copy on the preview),
 Brunni-Haggenegg (`brunni-haggenegg`, harder in places, corrected copy on the preview),
 Col de Marcieu (`col-de-marcieu`, checked against the resort's plan, no change).
+
+Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Fajtův kopec (`fajtuv-kopec`),
+Long Lake (`long-lake`),
+Brunnalm / St. Jakob (`brunnalm-st-jakob`),
+Ådneram Skitrekk (`adneram-skitrekk`),
+Ankogel Mallnitz (`ankogel-mallnitz`),
+Charmant Hiuchi Snow (`charmant-hiuchi-snow`),
+Dalirnir tveir (`dalirnir-tveir`),
+Station de ski du Mont-Bellevue (`de-du-mont-bellevue`),
+Elatohori (`elatohori`),
+Hohwald Beatenberg (`hohwald-beatenberg`).
