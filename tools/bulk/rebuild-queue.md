@@ -6,8 +6,8 @@ something is unclear, so the errors in the first two parts are on the safe side.
 
 ## How to use it
 
-- **Every row marked "ready"** has its entries written (46 mountains; the first forty are named so): cuts (`split_ways`) and names (`way_names`) in
-  `tools/resorts/<id>.json`, ratings and permission to become easier (`way_ratings`, `changes`) in `tools/official/<id>.json`.
+- **Every row marked "ready"** has its entries written (50 mountains; the first forty are named so):
+  cuts (`split_ways`) and names (`way_names`) in `tools/resorts/<id>.json`, ratings and permission to become easier (`way_ratings`, `changes`) in `tools/official/<id>.json`.
   `tools/bulk/rebuild-queue.json` holds the same plan for the checker.
 - Before a rebuild: `python3 tools/bulk/check_queue.py <id>`. After it: `python3 tools/bulk/check_queue.py --built <id>`.
   The second is not optional for a cut run: a way that OpenStreetMap draws uphill would get its two ratings the wrong way
@@ -65,7 +65,7 @@ something is unclear, so the errors in the first two parts are on the safe side.
 | 35 | La Bresse - Hohneck (`la-bresse-hohneck`) | Belle-Hutte (48066481, 36 m), Belle-Hutte (549921506, 50 m), Belle-Hutte (630629982, 615 m), Belle-Hutte (1043636149, 18 m): shows red | blue | ratings file | Vosges, France | the extract | ready already, nothing to write |
 | 36 | Pico Mountain (`pico-mountain`) | A Slope, lower part (267910961) shows double black | blue | resort's list | Vermont, USA | two levels: a second resort source | needs a check |
 | 37 | Kvitfjell (`kvitfjell`) | Skivei Varden (1120657795, 426 m): shows blue | green | ratings file | Innlandet, Norway | the extract | ready already, nothing to write |
-| 38 | Mad River Glen (`mad-river-glen`) | Periwinkle, Robin, Wren and Snail show blue all the way | green above, blue below | resort map | Vermont, USA | rate piece by piece, no cut; a second reading | needs a check |
+| 38 | Mad River Glen (`mad-river-glen`) | Periwinkle, Robin, Wren and Snail show blue all the way | upper Periwinkle, upper Snail (cut 25 m above the Birdland Chair), lower Robin and lower Wren green; the rest blue | resort map 2026-27, read twice | Vermont, USA | the extract | **ready** |
 | 39 | Snow Summit (`snow-summit`) | Miracle Mile (330977781, 1684 m) shows black all the way | black Upper, blue Lower | resort's run list | California, USA | the place where Lower begins | needs the place |
 | 40 | Roc d'Enfer (`roc-d-enfer`) | Les Sapins (331376898, 340 m), Les Sapins (331495771, 214 m): shows blue | green | ratings file | Haute-Savoie, France | a "changes" entry | after the merge (ne2) |
 | 41 | Oppdal Skisenter (`oppdal-skisenter`) | Elvekanten (313401351, 59 m): shows red | blue | ratings file | Trøndelag, Norway | the extract | ready already, nothing to write |
@@ -126,7 +126,7 @@ something is unclear, so the errors in the first two parts are on the safe side.
 | 96 | Filzmoos-Neuberg (`filzmoos-neuberg`) | unnamed (190800144) shows red all the way | red 4, blue 5, red 5 | map 2021 | Salzburg, Austria | two cuts | after the merge (ny) |
 | 97 | Gorny Vozdukh Mountain Air (`gorny-vozdukh-mountain-air`) | Динамо (529075605, 1785 m) shows black all the way | cut 667 m from the top: black above, red below. Black while it shares the top with Армейка, red (сложная) from where the two part | ratings file | Sakhalin, RU | the extract | **ready** (one of the forty) |
 | 98 | Gorny Vozdukh Mountain Air (`gorny-vozdukh-mountain-air`) | Юг (529075585, 126 m): shows black | red | the resort's own typed run list: Юг is сложная (red) | Sakhalin, RU | the extract | **ready** (one of the forty) |
-| 99 | Mont Serein (`mont-serein`) | Vallon and Loubatière show the harder colour in all pieces | Vallon blue and red, Loubatière black above and red below | resort map | Vaucluse, France | rate piece by piece | needs a check |
+| 99 | Mont Serein (`mont-serein`) | Vallon and Loubatière show the harder colour in all pieces | Vallon blue and red, Loubatière black above and red below | resort map | Vaucluse, France | rate piece by piece; the resort map is not on disk any more | needs a check |
 | 100 | Khabarskoye (`resort-nizhny-novgorod`) | 0 (476941889, 197 m); 1 (476941887, 357 m); 4 (476941890, 558 m): shows red | blue | the resort's own run map with its printed list: number 0 is blue; the resort's own run map with its printed list: number 1 is blue; the resort's own run map with its printed list: number 4 is blue | Nizhny Novgorod, RU | the extract | **ready** (one of the forty) |
 | 101 | Khabarskoye (`resort-nizhny-novgorod`) | 3 (476941891, 551 m); 9 (1243584834, 652 m); 2 (link to lift БКД 2) (476941892, 276 m): shows blue | green | the resort's own run map with its printed list: number 3 is green; the resort's own run map with its printed list: number 9 is green; the resort's own run map: the link from run 2 to lift БКД 2 is drawn green, as its number | Nizhny Novgorod, RU | the extract | **ready** (one of the forty) |
 | 102 | Khabarskoye (`resort-nizhny-novgorod`) | 5 (476941883, 294 m); 8 (1243584836, 123 m); 10 (1243584835, 434 m): shows black | red | the resort's own run map with its printed list: number 5 is red; the resort's own run map with its printed list: number 8 is red; the resort's own run map with its printed list: number 10 is red | Nizhny Novgorod, RU | the extract | **ready** (one of the forty) |
@@ -138,12 +138,12 @@ something is unclear, so the errors in the first two parts are on the safe side.
 | 108 | Bugnenets-Savagnières (`bugnenets-savagnieres`) | unnamed (331593239) shows the harder colour | split off its last part; settle with an aerial photo | resort map | Neuchatel, Switzerland | aerial photo | after the merge (ne2) |
 | 109 | Mount Cain Alpine Park (`mount-cain-alpine-park`) | Ridge (310113617) shows blue all the way | green below | resort map | British Columbia, Canada | a second reading | needs a check |
 | 110 | Porcupine Mountains Winter Sports Complex (`porcupine-mountains-winter-sports-comple`) | Cut-Over (1219076323, 388 m): shows black | blue | the resort's run list and its trail map PDF: blue, More Difficult | Michigan, USA | the extract | **ready** (one of the forty) |
-| 111 | Ski Saariselkä, Laskuttelukeskus Ski & Sport Resort Saariselkä (`saariselka-laskuttelukeskus-sport-saaris`) | 6, 8, 9 (upper parts) and 19 show harder than they are | 6, 8, 9 blue above, 19 green | resort map | Lapland, Finland | a second reading | needs a check |
+| 111 | Ski Saariselkä, Laskuttelukeskus Ski & Sport Resort Saariselkä (`saariselka-laskuttelukeskus-sport-saaris`) | 6 shows red all the way; 8, 9 black | 6 blue down to where 7 turns off (cut 24 m above). 8 and 9 stay black: blue to black is two levels and the list says black. 19 is green | resort map 2025 and list, read twice | Lapland, Finland | the extract | **ready** |
 | 112 | Ål skisenter (`al-skisenter`) | Svartebergløypa (267731873, 601 m); Kuleløypa (267731875, 736 m): shows ski route | black | the ski centre's typed run list: black, not a ski route | Viken, Norway | the extract | **ready** (one of the forty) |
 | 113 | Mount Cheeseman (`mount-cheeseman`) | Shamus' Way (491843949, 331 m) shows black all the way | cut 43 m from the top: black above, blue below. Black from the foot of A Basin to where the blue line past Lunch Rock joins it, blue below | ratings file | Canterbury Region, New Zealand | the extract | **ready** (one of the forty) |
 | 114 | ARAI SNOW RESORT (`arai-snow`) | レジェンダリー (226631706, 1328 m); エキサイター (1531338344, 1218 m): shows black, one level too hard | black, one level easier | the resort's course map and table: Legendary, advanced, a single black diamond; the resort's course map and table: Exciter, advanced, a single black diamond | Niigata Prefecture, Japan | the extract | **ready** (one of the forty) |
 | 115 | ARAI SNOW RESORT (`arai-snow`) | ベアバレー (Bear Valley, 934895755, 1139 m) shows black all the way | intermediate, only about the middle third black | resort map 2026 | Niigata Prefecture, Japan | both ends of the black stretch: no run meets it there | needs the place |
-| 116 | Martinské Hole (`martinske-hole-zilina-065bb4`) | Nový Floch, lower part (557089292) shows red | blue | resort map | Zilina, Slovakia | a second reading | needs a check |
+| 116 | Martinské Hole (`martinske-hole-zilina-065bb4`) | Nový Floch, lower part (557089292) shows red | blue | leaflet 2023, read twice | Zilina, Slovakia | the extract | **ready** |
 | 117 | Didveli (`didveli`) | Slalom (1253645539, 508 m): shows black | red | the operator's run list: Slalom, Advanced (red) | Samtskhe-Javakheti, GE | the extract | **ready** (one of the forty) |
 | 118 | Didveli (`didveli`) | Panorama 1 (1476597708, 659 m): shows black, one level too hard | black, one level easier | the operator's run list and map: Panorama 1, black | Samtskhe-Javakheti, GE | the extract | **ready** (one of the forty) |
 | 119 | Galsterberg (`galsterberg`) | Tellerlift (400303481, 237 m): shows red | blue | ratings file | Styria, Austria | the extract | ready already, nothing to write |
@@ -199,7 +199,7 @@ something is unclear, so the errors in the first two parts are on the safe side.
 | 164 | Bánkút síklub (`bankut-siklub`) | no numbers | the numbers of the map | the resort's own map or list | Borsod-Abauj Zemplen, HU | the way numbers | after the merge (ne2) |
 | 165 | Cieńków (`cienkow`) | no numbers | the numbers of the map | the resort's own map or list | Silesian Voivodeship, Poland | the way numbers | after the merge (ne2) |
 | 166 | Chateraise Ski Valley Koumi (`chateraise-valley-koumi`) | no names | the names of the map | the resort's own map or list | Nagano Prefecture, Japan | the way numbers | after the merge (ne2) |
-| 167 | Rotarun (`rotarun`) | Logan's Run stands one line too far west | move the name to the unnamed line beside the lift | the resort's own map or list | Idaho, USA | a second reading | needs a check |
+| 167 | Rotarun (`rotarun`) | Logan's Run stands one line too far west | the name moves to the two lines beside the lift (1213963134, 1213963129); the lower one goes from green to blue, because it begins in the blue part; the old line stays black without a name | resort map 2026, read twice | Idaho, USA | the extract | **ready** |
 | 168 | Buron (`buron`) | no names | 1 Buron east, 2 Reutele, 3 Schanzbach west; Reutele then blue | the resort's own map or list | Bavaria, Germany | the way numbers | after the merge (ne2) |
 
 ## 3. The rest: hidden, missing or to be looked at

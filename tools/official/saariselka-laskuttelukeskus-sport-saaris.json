@@ -16,5 +16,21 @@
   "9 -1200 m - vaativa": 3
  },
  "scheme": "colour",
- "kept_note": "2026-12-23: slopes 6, 8 and 9 have a blue upper part on the map and 19 is green; live keeps the harder sign, easier with the next rebuild."
+ "kept_note": "2026-12-23: slopes 6, 8 and 9 have a blue upper part on the map and 19 is green. 6 is prepared for the rebuild. 8 and 9 turn from blue to black (two levels) and the list rates both black, so they stay black all the way.",
+ "way_ratings": {
+  "18642793": 1,
+  "20018642793": 2
+ },
+ "changes": [
+  {
+   "run": "6 (upper part)",
+   "way": "18642793",
+   "from": 2,
+   "to": 1,
+   "source": "Ski Saariselkä slope map 2025 (skisaariselka.com/slopes/): 6 is blue down to where 7 turns off, red below; the resort's list also rates 7, the 1500 m way down that begins on this part, easy",
+   "date": "2026-12-23",
+   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign."
+  }
+ ],
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

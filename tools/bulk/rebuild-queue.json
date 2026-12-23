@@ -557,5 +557,72 @@
   "names": {
    "895351678": "Fisher's Fluke"
   }
+ },
+ "mad-river-glen": {
+  "splits": [
+   {
+    "way": 31480541,
+    "cut": [
+     -72.929528,
+     44.204087
+    ],
+    "at_m": 150,
+    "len_m": 245,
+    "upper": 0,
+    "lower": 1,
+    "run": "Snail"
+   }
+  ],
+  "easier": {
+   "31480710": 0,
+   "236348575": 0,
+   "236348576": 0,
+   "31480541": 0
+  },
+  "pins": {},
+  "names": {}
+ },
+ "saariselka-laskuttelukeskus-sport-saaris": {
+  "splits": [
+   {
+    "way": 18642793,
+    "cut": [
+     27.448482,
+     68.428908
+    ],
+    "at_m": 535,
+    "len_m": 959,
+    "upper": 1,
+    "lower": 2,
+    "run": "6"
+   }
+  ],
+  "easier": {
+   "18642793": 1
+  },
+  "pins": {},
+  "names": {}
+ },
+ "martinske-hole-zilina-065bb4": {
+  "splits": [],
+  "easier": {
+   "557089292": 1
+  },
+  "pins": {},
+  "names": {}
+ },
+ "rotarun": {
+  "splits": [],
+  "easier": {},
+  "pins": {
+   "1213963133": 2,
+   "1213963129": 1,
+   "1213963134": 2
+  },
+  "names": {
+   "1213963134": "Logan's Run",
+   "1213963129": "Logan's Run",
+   "1213963133": ""
+  }
  }
 }

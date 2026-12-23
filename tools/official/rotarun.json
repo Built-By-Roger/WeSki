@@ -19,11 +19,23 @@
    "source": "Rotarun trail map 2026 (rotarun.org/trail-map/): it leaves the summit beside the lift; every run on the map is black from the summit, and Logan's Run is the one drawn here",
    "date": "2026-12-23",
    "method": "list"
+  },
+  {
+   "run": "Logan's Run (lower part)",
+   "way": "1213963129",
+   "from": 0,
+   "to": 1,
+   "source": "Rotarun trail map 2026 (rotarun.org/trail-map/): Logan's Run is black, then blue, and green only in its last third; this piece begins in the blue part",
+   "date": "2026-12-23",
+   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Harder; prepared for the rebuild, the map is not rebuilt yet."
   }
  ],
  "way_ratings": {
-  "1213963134": 2
+  "1213963134": 2,
+  "1213963133": 2,
+  "1213963129": 1
  },
  "way_ratings_note": "2026-12-23: unnamed 1213963134: it leaves the summit beside the lift; every run on the map is black from the summit, and Logan's Run is the one drawn here",
- "kept_note": "2026-12-23: the map draws Logan's Run next to the lift, where live has this unnamed line; live's Logan's Run is one line further west."
+ "kept_note": "2026-12-23: the map draws Logan's Run next to the lift, where live has an unnamed line; the name moves there with the rebuild. The line further west that has the name today is probably Shadow Bowl, but no crossing proves it: it loses the name and stays black.",
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

@@ -83,5 +83,51 @@
    "kind": "not_on_list"
   }
  },
- "kept_note": "2026-12-23: this edition prints Periwinkle, Robin, Wren and Snail green in their upper parts and blue below; the harder stays."
+ "kept_note": "2026-12-23: this edition prints Periwinkle and Snail green above and blue below, Robin and Wren blue above and green below Periwinkle; prepared piece by piece for the rebuild, live keeps blue until then.",
+ "way_ratings": {
+  "31480710": 0,
+  "236348575": 0,
+  "236348576": 0,
+  "31480541": 0,
+  "20031480541": 1
+ },
+ "changes": [
+  {
+   "run": "Periwinkle (upper part)",
+   "way": "31480710",
+   "from": 1,
+   "to": 0,
+   "source": "Mad River Glen 2026-27 trail map on the resort's own site: green from the Nature Center to the crossing with Wren, blue below",
+   "date": "2026-12-23",
+   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign."
+  },
+  {
+   "run": "Robin (lower part)",
+   "way": "236348575",
+   "from": 1,
+   "to": 0,
+   "source": "Mad River Glen 2026-27 trail map on the resort's own site: blue above Periwinkle, green below it",
+   "date": "2026-12-23",
+   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign."
+  },
+  {
+   "run": "Wren (lower part)",
+   "way": "236348576",
+   "from": 1,
+   "to": 0,
+   "source": "Mad River Glen 2026-27 trail map on the resort's own site: blue above Periwinkle, green below it",
+   "date": "2026-12-23",
+   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign."
+  },
+  {
+   "run": "Snail (upper part)",
+   "way": "31480541",
+   "from": 1,
+   "to": 0,
+   "source": "Mad River Glen 2026-27 trail map on the resort's own site: green from the top to the Birdland Chair, blue below",
+   "date": "2026-12-23",
+   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign."
+  }
+ ],
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }
