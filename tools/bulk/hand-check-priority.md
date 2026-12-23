@@ -467,3 +467,10 @@ without a claim or ratings file on another branch, ratings only, maps not rebuil
 Valley (`loveland-valley`), Krasnaya Glinka (`krasnaya-glinka`), Geißkopf (`geikopf`), Les Pléiades (`les-pleiades`),
 Goulier Neige (`goulier-neige`), Les Paccots (`les-paccots`), Graukogel (`graukogel`), Fendels (`fendels`) and Little
 Ski Hill (`little-hill`).
+
+State, 2026-12-23: eight of the ten are checked, each with its `tools/official/<id>.json`. Two stay as live, not checked:
+
+- Krasnaya Glinka: the resort's site (glksok.ru) has no run map or list with grades any more. Its page "tracks" is gone,
+  and the timetable gives only the numbers of the runs.
+- Little Ski Hill: the resort's page (payettelakesskiclub.org) has no trail map of the hill, only one of the cross-country
+  trails.
