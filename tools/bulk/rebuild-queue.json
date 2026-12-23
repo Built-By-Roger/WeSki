@@ -910,7 +910,30 @@
     "1479807782"
    ]
   },
-  "comes_with": "claude/hand-check-ne2"
+  "comes_with": "claude/hand-check-ne2",
+  "join_levels": [
+   {
+    "ends": [
+     [
+      139014983,
+      [
+       12.287021,
+       47.243665
+      ]
+     ],
+     [
+      139014984,
+      [
+       12.286566,
+       47.244319
+      ]
+     ]
+    ],
+    "reason": "steep ground; the only way on",
+    "source": "the terrain and our own lines, no resort map (ne2)",
+    "level": 3
+   }
+  ]
  },
  "levin-hiihtokeskus-levi": {
   "splits": [],
@@ -1312,27 +1335,6 @@
    {
     "ends": [
      [
-      9000000028,
-      [
-       -120.243454,
-       39.149641
-      ]
-     ],
-     [
-      909851430,
-      [
-       -120.24321,
-       39.150461
-      ]
-     ]
-    ],
-    "reason": "28 of 94 m on ground over 35 degrees, up to 39; part of the only way on",
-    "source": "the terrain and our own lines, no resort map",
-    "level": 3
-   },
-   {
-    "ends": [
-     [
       452731566,
       [
        -120.243249,
@@ -1349,71 +1351,6 @@
     ],
     "reason": "27 of 62 m on ground over 35 degrees, up to 43; part of the only way on",
     "source": "the terrain and our own lines, no resort map",
-    "level": 3
-   },
-   {
-    "ends": [
-     [
-      9000000028,
-      [
-       -120.243454,
-       39.149641
-      ]
-     ],
-     [
-      452731582,
-      [
-       -120.2428,
-       39.149474
-      ]
-     ]
-    ],
-    "reason": "51 of 60 m on ground over 35 degrees, up to 40; part of the only way on",
-    "source": "the terrain and our own lines, no resort map",
-    "level": 3
-   },
-   {
-    "ends": [
-     [
-      9000000028,
-      [
-       -120.243472,
-       39.149556
-      ]
-     ],
-     [
-      452731582,
-      [
-       -120.2428,
-       39.149474
-      ]
-     ]
-    ],
-    "reason": "50 of 59 m on ground over 35 degrees, up to 42; part of the only way on",
-    "source": "the terrain and our own lines, no resort map",
-    "kind": "walk, level downhill only",
-    "level": 3
-   },
-   {
-    "ends": [
-     [
-      452731578,
-      [
-       -120.24428,
-       39.148871
-      ]
-     ],
-     [
-      9000000028,
-      [
-       -120.243488,
-       39.148905
-      ]
-     ]
-    ],
-    "reason": "43 of 69 m on ground over 35 degrees, up to 51; part of the only way on",
-    "source": "the terrain and our own lines, no resort map",
-    "kind": "walk, level downhill only",
     "level": 3
    }
   ]
@@ -1839,6 +1776,38 @@
      39.183839
     ]
    ]
+  ],
+  "no_join": [
+   [
+    [
+     -106.819494,
+     39.163567
+    ],
+    [
+     -106.820386,
+     39.163308
+    ]
+   ],
+   [
+    [
+     -106.819494,
+     39.163567
+    ],
+    [
+     -106.820447,
+     39.164079
+    ]
+   ],
+   [
+    [
+     -106.819494,
+     39.163567
+    ],
+    [
+     -106.820094,
+     39.164418
+    ]
+   ]
   ]
  },
  "holiday-valley": {
@@ -2066,6 +2035,50 @@
      65.257179
     ]
    ]
+  ],
+  "join_levels": [
+   {
+    "ends": [
+     [
+      261008629,
+      [
+       15.469288,
+       65.258008
+      ]
+     ],
+     [
+      907868727,
+      [
+       15.470469,
+       65.257507
+      ]
+     ]
+    ],
+    "reason": "steep ground; the only way on",
+    "source": "the terrain and our own lines, no resort map (ne2)",
+    "level": 3
+   },
+   {
+    "ends": [
+     [
+      261008629,
+      [
+       15.469288,
+       65.258008
+      ]
+     ],
+     [
+      1110121919,
+      [
+       15.470284,
+       65.25745
+      ]
+     ]
+    ],
+    "reason": "steep ground; the only way on",
+    "source": "the terrain and our own lines, no resort map (ne2)",
+    "level": 3
+   }
   ]
  },
  "beitostlen-skisenter": {
@@ -2150,6 +2163,92 @@
    "557342100",
    "265142735",
    "994105784"
+  ],
+  "join_levels": [
+   {
+    "ends": [
+     [
+      776839667,
+      [
+       -111.630117,
+       40.586136
+      ]
+     ],
+     [
+      776839663,
+      [
+       -111.628634,
+       40.58592
+      ]
+     ]
+    ],
+    "reason": "steep ground; the only way on",
+    "source": "the terrain and our own lines, no resort map (ne2)",
+    "level": 3
+   },
+   {
+    "ends": [
+     [
+      1593695350,
+      [
+       -111.60313,
+       40.575277
+      ]
+     ],
+     [
+      1593557153,
+      [
+       -111.603783,
+       40.575492
+      ]
+     ]
+    ],
+    "reason": "steep ground; the only way on",
+    "source": "the terrain and our own lines, no resort map (ne2)",
+    "level": 3
+   },
+   {
+    "ends": [
+     [
+      776839655,
+      [
+       -111.62116,
+       40.567594
+      ]
+     ],
+     [
+      776839656,
+      [
+       -111.621821,
+       40.568634
+      ]
+     ]
+    ],
+    "reason": "steep ground; the only way on",
+    "source": "the terrain and our own lines, no resort map (ne2)",
+    "level": 3
+   },
+   {
+    "ends": [
+     [
+      564198995,
+      [
+       -111.630459,
+       40.577937
+      ]
+     ],
+     [
+      564198996,
+      [
+       -111.631011,
+       40.578193
+      ]
+     ]
+    ],
+    "reason": "steep ground; the only way on",
+    "source": "the terrain and our own lines, no resort map (ne2)",
+    "level": 3
+   }
   ]
  },
  "les-arcs": {
@@ -2425,6 +2524,29 @@
   "names": {},
   "gaps": [
    "129727068"
+  ],
+  "join_levels": [
+   {
+    "ends": [
+     [
+      1457205130,
+      [
+       -121.485591,
+       46.938594
+      ]
+     ],
+     [
+      1170385765,
+      [
+       -121.484885,
+       46.938282
+      ]
+     ]
+    ],
+    "reason": "steep ground; the only way on",
+    "source": "the terrain and our own lines, no resort map (ne2)",
+    "level": 2
+   }
   ]
  },
  "castle-mountain": {
@@ -3305,6 +3427,29 @@
     "reason": "18 of 101 m on ground over 35 degrees, up to 37; a drawn way goes round",
     "source": "the terrain and our own lines, no resort map"
    }
+  ],
+  "join_levels": [
+   {
+    "ends": [
+     [
+      22941645,
+      [
+       7.800597,
+       45.98916
+      ]
+     ],
+     [
+      296199299,
+      [
+       7.800597,
+       45.990792
+      ]
+     ]
+    ],
+    "reason": "steep ground; the only way on",
+    "source": "the terrain and our own lines, no resort map (ne2)",
+    "level": 2
+   }
   ]
  },
  "areches-beaufort": {
@@ -3359,6 +3504,16 @@
     [
      6.938996,
      45.799032
+    ]
+   ],
+   [
+    [
+     6.927669,
+     45.793701
+    ],
+    [
+     6.926491,
+     45.79413
     ]
    ]
   ]
@@ -4138,7 +4293,7 @@
   "easier": {},
   "pins": {},
   "names": {},
-  "drop_joins": [
+  "join_levels": [
    {
     "ends": [
      [
@@ -4156,21 +4311,10 @@
       ]
      ]
     ],
-    "reason": "27 of 98 m on ground over 35 degrees, up to 37; a drawn way goes round",
-    "source": "the terrain and our own lines, no resort map"
+    "reason": "27 of 98 m on ground over 35 degrees, up to 37; part of the only way on",
+    "source": "the terrain and our own lines, no resort map",
+    "level": 3
    }
-  ],
-  "no_join": [
-   [
-    [
-     14.163828,
-     47.691265
-    ],
-    [
-     14.164943,
-     47.691718
-    ]
-   ]
   ]
  },
  "jasna-low-tatras": {
@@ -4479,6 +4623,16 @@
      6.676728,
      46.032975
     ]
+   ],
+   [
+    [
+     6.697967,
+     46.00538
+    ],
+    [
+     6.697258,
+     46.004605
+    ]
    ]
   ]
  },
@@ -4646,6 +4800,29 @@
      47.050001
     ]
    ]
+  ],
+  "join_levels": [
+   {
+    "ends": [
+     [
+      138021839,
+      [
+       10.679238,
+       47.049278
+      ]
+     ],
+     [
+      254379470,
+      [
+       10.678872,
+       47.049545
+      ]
+     ]
+    ],
+    "reason": "steep ground; the only way on",
+    "source": "the terrain and our own lines, no resort map (ne2)",
+    "level": 3
+   }
   ]
  },
  "branas": {
@@ -4664,6 +4841,29 @@
      60.656654
     ]
    ]
+  ],
+  "join_levels": [
+   {
+    "ends": [
+     [
+      49993804,
+      [
+       12.956287,
+       60.656742
+      ]
+     ],
+     [
+      264923382,
+      [
+       12.956827,
+       60.656913
+      ]
+     ]
+    ],
+    "reason": "steep ground; the only way on",
+    "source": "the terrain and our own lines, no resort map (ne2)",
+    "level": 3
+   }
   ]
  },
  "raggal": {
@@ -4682,6 +4882,136 @@
      47.204372
     ]
    ]
+  ]
+ },
+ "civetta": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "no_join": [
+   [
+    [
+     12.094389,
+     46.381497
+    ],
+    [
+     12.093295,
+     46.380936
+    ]
+   ]
+  ]
+ },
+ "feldberg": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "no_join": [
+   [
+    [
+     8.006656,
+     47.855748
+    ],
+    [
+     8.005867,
+     47.856386
+    ]
+   ]
+  ]
+ },
+ "liftanlagen-oberwilhams": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "join_levels": [
+   {
+    "ends": [
+     [
+      175898477,
+      [
+       10.120194,
+       47.609892
+      ]
+     ],
+     [
+      899645120,
+      [
+       10.119164,
+       47.610496
+      ]
+     ]
+    ],
+    "reason": "steep ground; the only way on",
+    "source": "the terrain and our own lines, no resort map (ne2)",
+    "level": 3
+   }
+  ]
+ },
+ "shiga-kogen-yokoteyama": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "no_join": [
+   [
+    [
+     138.51944,
+     36.671423
+    ],
+    [
+     138.520393,
+     36.671952
+    ]
+   ]
+  ]
+ },
+ "tarvisio-tarvis": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "no_join": [
+   [
+    [
+     13.524596,
+     46.479732
+    ],
+    [
+     13.52318,
+     46.480584
+    ]
+   ]
+  ]
+ },
+ "pra-loup-1600": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "join_levels": [
+   {
+    "ends": [
+     [
+      330679011,
+      [
+       6.579946,
+       44.328805
+      ]
+     ],
+     [
+      330679026,
+      [
+       6.584734,
+       44.329098
+      ]
+     ]
+    ],
+    "reason": "steep ground; the only way on",
+    "source": "the terrain and our own lines, no resort map (ne2)",
+    "level": 2
+   }
   ]
  }
 }
