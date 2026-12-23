@@ -419,6 +419,15 @@
     "by": "blind reader given only the map and a plan without ratings",
     "date": "2026-12-23"
    }
+  },
+  {
+   "run": "(unnamed, beside Manantiales)",
+   "way": "696792695",
+   "from": 1,
+   "to": 2,
+   "source": "on neither the resort's list nor its 2026 map; it falls 30 % on average (51 % at its start) and only red runs lead to it and on from it",
+   "date": "2026-12-23",
+   "method": "rule"
   }
  ],
  "runs_note": "Levels, not colours (2026-12-22): the resort's run list and map read green Principiante, blue Intermedio, red Avanzado, black Experto. Blue is intermediate here, and a colour file would put it in the lowest level for directions, so green is stored as 0, blue 1, red 2 (shown as a black diamond) and black 3 (double black). Ski routes are 3 as well: Choroy, Picaflor. First rating file, 2026-12-22. Levels from the resort's run list mapped to colours (P green, I blue, A red, E black), as the resort's own map colours them; where the list and the map differ the harder is kept: La Paloma (list P, map red) and Quebrada Verde (list A, map black). Names only on the map (Vegas Norte, Vegas Sur, Travesía, the Camino runs, A Telesilla Fabres, Tórtolas Sur, La Muela Baja) take the map's colour. Picaflor and Choroy are the map's off-piste zones (Zona Fuera de Pista) and stay ski routes. Nevada Bajo, Media and Alto are OpenStreetMap's pieces of Nevada; Pioneros Alto of Pioneros. Not drawn, as OpenStreetMap has no line for them: Camino La Muela, Estadio Nevada, Estadio Quebrada Verde, Estadio Vegas Norte, Estadio Vegas Sur, Golondrina, La Muela Baja, Tórtolas Sur. OpenStreetMap runs on neither the list nor the map (58, Conejito, El Don, Escape, Esperanza, Estadio 3.100, JC, La Muela Sur, Las Flores, Mahuida, Manantiales, Súper Amarillo) are shown only as linking pieces or faded as unofficial, by the build's existence rule.",
@@ -426,7 +435,11 @@
  "way_ratings": {
   "696792154": 1,
   "20696792154": 2,
-  "793489668": 2
+  "793489668": 2,
+  "696792695": 2
  },
- "way_ratings_note": "2026-12-23: Manantiales 696792154 is on neither the resort's list nor its map by name, but by place it is the upper part of red Barros Negros: the map draws one red line west from the top of lifts 1 and 6, from which two red loops go down (our 793489668 and 696792693). The line is cut at 143 m, where blue Piuquenes leaves it (split_ways in the config): the first part is blue, as the way to Piuquenes (one reader sees red there too), the rest (20696792154) is red. The map draws nothing beyond the start of the outer loop at 779 m, nor the runs that go on from there (696792695, 793489670): that last part keeps red, the harder reading, until the rebuild."
+ "way_ratings_note": "2026-12-23: Manantiales 696792154 is on neither the resort's list nor its map by name, but by place it is the upper part of red Barros Negros: the map draws one red line west from the top of lifts 1 and 6, from which two red loops go down (our 793489668 and 696792693). The line is cut at 143 m, where blue Piuquenes leaves it (split_ways in the config): the first part is blue, as the way to Piuquenes (one reader sees red there too), the rest (20696792154) is red. The map draws nothing beyond the start of the outer loop at 779 m, nor the runs that go on from there (696792695, 793489670): that last part keeps red, the harder reading, until the rebuild. 696792695 was blue and takes red too, as a guess: on neither the resort's list nor its 2026 map; it falls 30 % on average (51 % at its start) and only red runs lead to it and on from it.",
+ "unconfirmed": {
+  "696792695": "on neither the resort's list nor its 2026 map; it falls 30 % on average (51 % at its start) and only red runs lead to it and on from it"
+ }
 }

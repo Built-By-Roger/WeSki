@@ -33,11 +33,12 @@ and 1 is not on the resort's map (16).
 | 21 | Zuoz | unnamed 1147919586 and others | true | the track along the top to Spih, Pista d'Immez and Fopps; the resort's list has no blue run from there |
 | 22 | Patscherkofel | Familienabfahrt 300095076, 893446838, 893446839 | **harder, as a guess**, and a way onto the lift missing | the rest of the run is red and nothing we may read settles it. 893446839 ends on the gondola's line, where the line bends, so probably at a middle station: our map lets nobody get on there |
 
-## Corrected copies (on the test site, not live)
+## Corrected copies (all three live since 23 December)
 
 | Mountain | Build | Live build it replaces | What changes |
 | --- | --- | --- | --- |
 | La Parva | 393ba2f00fe8 | ad94f5e4638d | Manantiales: 143 m green to blue, 1,128 m green to red; 793489668 blue to red (red shows as a black diamond on this map) |
+| La Parva, second copy | ec9e3f7e6a80 | 393ba2f00fe8 | 696792695: blue to red, as a guess (waiting on the preview) |
 | Beidahu | fd870e168cee | 24e7c3290db0 | D13, H18 and 老闪电道 green to blue |
 | Patscherkofel | 8fa7b83dbc4d | 9ac35ea67582 | three pieces of Familienabfahrt blue to red |
 
@@ -46,6 +47,7 @@ Routes from every lift top to every lift bottom, at each level a skier can choos
 ## Left open
 
 - La Parva beyond 779 m: the resort's map draws nothing (the end of Manantiales, 696792695, 793489670 and the runs after them).
-  696792695 is blue on live and 30 % steep; only red leads to it now. Hiding needs a second resort source.
+  696792695 was blue, 30 % steep, with only red leading to it: red now, as a guess, in a second copy. Hiding needs a second
+  resort source.
 - Patscherkofel: getting on at the middle station (`lift_boarding`) once a source confirms it.
 - `hand-check-priority.md` still says "live rating kept" for La Parva's Manantiales (row 3 of the names with two levels): change it after the merge.
