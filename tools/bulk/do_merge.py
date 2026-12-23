@@ -257,6 +257,30 @@ def doubles():
         edit(rid, put)
 
 
+def closed():
+    """Whistler Bowl is closed in 2026-27 (whistler-bowl-ne2.md): a rebuild leaves its line and its outline out. The copy with
+    the bowl hidden needs new entries in tests/fixtures/connections/whistler-blackcomb.json; those are not written here."""
+    path = "tools/resorts/whistler-blackcomb.json"
+    s = read(path)
+    cfg = json.loads(s)
+    cfg.setdefault("drop_ways", {})["255941587"] = ("Whistler Bowl: the resort's 2026-27 map marks the whole bowl 'Closed for 2027'. "
+                                                    "Take this entry out when the bowl opens again (tools/bulk/whistler-bowl-ne2.md)")
+    write(path, json.dumps(cfg, ensure_ascii=False, indent=1) + ("\n" if s.endswith("\n") else ""))
+
+    def put(o):
+        for name in ("Whistler Bowl", "West Cirque"):
+            o["hide"][name] = {"reason": "closed for 2026-27: inside the area the resort's map marks 'Closed for 2027'",
+                               "sources": ["Whistler Blackcomb 2026-27 trail map (skimap 49838, page 2), read 2026-12-15",
+                                           "OpenStreetMap: '(CLOSED FOR 2027)', access=no, read 2026-12-15"]}
+        old = re.search(r"Whistler Bowl and West Cirque are named on the map .*? no other way to them\.", o["hide_note"])
+        if not old:
+            stop("whistler-blackcomb: the note on the closed bowl has changed")
+        o["hide_note"] = o["hide_note"].replace(old[0], (
+            "Whistler Bowl and West Cirque are named on the map, inside the closed area: hidden since 2026-12-23, although 20 runs lose "
+            "their way in, because no way found is a smaller error than a way into a closed area (tools/bulk/whistler-bowl-ne2.md)."))
+    edit("whistler-blackcomb", put)
+
+
 # --- the checks ---
 
 def tree(ref):
@@ -346,6 +370,7 @@ def main(argv):
     run(sys.executable, "tools/bulk/merge_sources.py")
     twelve()
     doubles()
+    closed()
     say(f"merge_sources.py run, {pins()} pins and the twelve open runs written")
     git("rm", "-q", "--ignore-unmatch", *ONCE, "tools/bulk/do_merge.json")
     check_json()
