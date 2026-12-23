@@ -226,12 +226,14 @@ Lift ends (13): village links, railway stops and mid-stations. The other doubles
 With #657 directions measure a made-up join on the ground. These runs then lose their only way in or out, so each needs the resort's own map (or list) looked at next: a real way goes into the config as a link, otherwise it stays closed.
 
 - **Kronplatz**: Ried to the lift Ried (251 m, up to 33 degrees, climbs 23 m). Green and blue skiers get no route; black and expert skiers get a walk. First in the queue.
-- **Mount Washington**: 20 runs behind Eagle Express to Paydirt (1,014 m, climbs 57 m). Closed for everyone but experts.
-- **Zermatt**: Hohtälli to White Hare (181 m, up to 24 degrees). Closed for green and blue; probably a real way.
+- **Mount Washington**: 20 runs behind Eagle Express to Paydirt (1,014 m, climbs 57 m). Closed for everyone but experts. Looked up on 2026-12-23 on the resort's own 2024-25 trail map (mountwashington.ca, alpine-2025-trail-map.pdf): that join is in the wrong place. The Gold Rush Glades (Paydirt, Gold Digger, The Miner, Midas, Bonanza) start on the ridge at the top of the Boomerang chair, which the map puts at 1,495 m. Our chair runs on over the ridge to its far station by Sunset (1,359 m) with no place to get off on top. At the next rebuild: a stop where the chair crosses the ridge (75% of the way from the Outback base, 1,482 m on our terrain; Dingo, Gateway Glades and Boomerang start within 40 m of it), a link from there to Paydirt as a hike (346 m, climbs 18 m), and `Eagle Express (top)` to Paydirt and to Gold Digger taken out. Still to confirm from the resort: that skiers get off on the ridge, from both sides.
+- **Zermatt**: Hohtälli to White Hare (181 m, up to 24 degrees). Closed for green and blue. Looked up on 2026-12-23 on the 2026-27 Cervino Ski Paradise map (cervinia.it): a real way. One red piste comes down from the Hohtälli station and splits into 44 and 28 with no gap; 28 fits White Hare in place and colour, but the map does not print the name. At the next rebuild: draw the missing top of White Hare up to the split, as part of the run, instead of a straight join.
 - **Big Sky**: in: Horseshoe Bowl, Headwaters Hiking Area, Upper A-Z Chutes, Orbit, Trident, 0-3 Cache Trees, 1-3 Little Gullies; out: Deepwater Bowl, Orbit, Trident, Double Direct, Summit Direct, Tears.
 - **Kirkwood**: in: Cliff, Saddle, Sisters', One Man and False Peak Chutes, way 249138285.
 - **One run each**: Mammoth (Starr Chute, in), Crested Butte (Tropicana, in), Snowbasin (Mt. Ogden Bowl, in), Solitude (Prince Of Wales, in), Crystal Mountain (O-Meadows, in), Wolf Creek (Alberta Peak, out).
 - **For the easier limits only**: Pra Loup (Fouines - Bas and way 330678997, in, green and blue), Mammoth (Spring Canyon, Round Robin, Ginger Bread, out, green), Beaver Creek (Rihubarb Skiway, in, green).
+
+With "runs not on the resort's own map" turned on, more runs are cut off, because their only way in was such a join: Telluride (Westlake, Lakeview, Dihedral Face, Dihedral Chute, Pee-Wee's Big Adventure, Mountain Quail), Crystal Mountain (A-Basin) and about 20 more at Big Sky.
 
 ## Mountains covered (150)
 
