@@ -98,7 +98,9 @@ that mountain (a1cc947e8509) is in preview/saved/alpe-d-huez-grand-domaine-a1cc9
 
 ### Taken back the same day: the resort's own list settles them
 
-Another branch had read the resort's list, which was not looked at before the raise. Compare all branches first, not only this one.
+Another branch had read the resort's list, which was not looked at before the raise. **Before changing any rating, run
+`python3 tools/bulk/on_lists.py <id>:<way>:<name>`:** it asks main and all four branches. `do_merge.py` asks the same of the merged
+files and stops when a list settles a raised line. All four are back on live since 2026-12-23.
 
 | Mountain | Way | Name | Raised to | The resort's own | Copy with it put back |
 | --- | --- | --- | --- | --- | --- |

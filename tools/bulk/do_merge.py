@@ -21,9 +21,12 @@ import subprocess
 import sys
 import time
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import on_lists  # noqa: E402
+
 BRANCHES = ["ne2", "ne1", "ny", "aerial"]                       # in this order
 SHORT = {b: f"origin/claude/hand-check-{b}" for b in BRANCHES} | {"main": "origin/main"}
-ONCE = ["tools/bulk/merge_sources.py", "tools/bulk/do_merge.py"]
+ONCE = ["tools/bulk/merge_sources.py", "tools/bulk/do_merge.py", "tools/bulk/on_lists.py"]
 START = time.time()
 
 # The files that were looked at by hand: which side they take, and the versions (git blob) that were looked at, per branch.
@@ -308,7 +311,8 @@ def raised():
         table = json.load(f)
     for rid, ways in table.items():
         def put(o, rid=rid, ways=ways):
-            twice = [w for w in ways if w in o.get("way_ratings", {})]
+            # all four branches are together here: a list read on any of them wins over the guess
+            twice = [w for w, v in ways.items() if w in o.get("way_ratings", {}) or on_lists.rating(o, w, v["name"]) is not None]
             if twice:
                 stop(f"{rid}: {twice} has a rating of its own by now. Look again, then correct raised-ne2.json")
             o.setdefault("way_ratings", {}).update({w: v["to"] for w, v in ways.items()})
