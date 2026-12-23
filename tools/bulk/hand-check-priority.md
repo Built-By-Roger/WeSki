@@ -535,14 +535,14 @@ Station de ski du Mont-Bellevue (`de-du-mont-bellevue`, done by ne2),
 Elatohori (`elatohori`, done by ne2),
 Hohwald Beatenberg (`hohwald-beatenberg`, two carpet pieces green to blue, on the preview).
 
-Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Yawata Highland 191 (`191-yawata-highland-191`),
+Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Yawata Highland 191 (`191-yawata-highland-191`, stays as live, the resort's course map has no key to its colours),
 3-5 Pigadia (`3-5-3-5-pigadia`, checked against the resort's list and map, no run too easy),
 Hakuba 47 (`47-hakuba-47`, checked against the resort's map, no change),
 Aeschiallmend (`aeschiallmend`, checked against the resort's map, no change),
 Aizukogen Nango (`aizukogen-nango`, one long run harder, on the preview),
-Altay Alps (`altay-alps`),
+Altay Alps (`altay-alps`, stays as live, no permitted source (no resort site found that answers)),
 Amden Arvenbüel (`amden-arvenbuel`, checked against the tourist office's panorama, no run too easy),
-Amihari Onsen (`amihari-onsen`),
+Amihari Onsen (`amihari-onsen`, stays as live, no permitted source (the operator's robots.txt answers 403)),
 Ski areál Přemyslov (`areal-premyslov`, checked against the resort's list of three runs, no change),
 Bald Mountain (`bald-mountain`, checked against the hill's map, no change),
-Ski base Chunkurchak (`base-chunkurchak`).
+Ski base Chunkurchak (`base-chunkurchak`, stays as live, no permitted source (a web page came back in place of robots.txt)).
