@@ -131,5 +131,8 @@
    "glade": true
   }
  ],
- "extra_note": "North Face, Shortcut, Northwest Glades, Voltage Glades, Hot Glades, Insanity Glades and Liability Glades (on the resort's 2023-24 winter trail map, still the one on westmountain.com/trail-maps, and its trail-conditions page, missing from OpenStreetMap) are drawn by hand on 2026-12-22, approximate: each placed between the runs the trail map shows on either side, from the run it leaves to the run it joins, against the USGS NAIP aerial photo. North Face follows the open slope north of West Express; the glades and Shortcut do not show on the photo, so only the runs beside them could be matched."
+ "extra_note": "North Face, Shortcut, Northwest Glades, Voltage Glades, Hot Glades, Insanity Glades and Liability Glades (on the resort's 2023-24 winter trail map, still the one on westmountain.com/trail-maps, and its trail-conditions page, missing from OpenStreetMap) are drawn by hand on 2026-12-22, approximate: each placed between the runs the trail map shows on either side, from the run it leaves to the run it joins, against the USGS NAIP aerial photo. North Face follows the open slope north of West Express; the glades and Shortcut do not show on the photo, so only the runs beside them could be matched.",
+ "drop_ways": {
+  "256443056": "Tubing Carpet: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
+ }
 }

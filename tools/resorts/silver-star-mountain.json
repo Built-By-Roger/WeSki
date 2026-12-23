@@ -73,5 +73,8 @@
    "trail:#101479153"
   ]
  ],
- "links_note": "the trail map draws Attridge Run Out as one green line down to the Attridge Chair base; OpenStreetMap leaves an 80 m gap between two of its pieces, which only the unlisted Lonestar line (hidden: not on the trail map or the resort's feed) bridged (checked 2026-12-22)"
+ "links_note": "the trail map draws Attridge Run Out as one green line down to the Attridge Chair base; OpenStreetMap leaves an 80 m gap between two of its pieces, which only the unlisted Lonestar line (hidden: not on the trail map or the resort's feed) bridged (checked 2026-12-22)",
+ "drop_ways": {
+  "874484360": "Tube Town Carpet: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
+ }
 }

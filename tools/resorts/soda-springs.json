@@ -40,5 +40,8 @@
  "isolated_notes": {
   "Surface lift": "rule: not joined to the rest of the lifts on the map",
   "Tube Express": "rule: tubing or sledding lift"
+ },
+ "drop_ways": {
+  "236772145": "Tube Express: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
  }
 }

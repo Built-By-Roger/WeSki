@@ -61,8 +61,8 @@ All five chairlifts at Bristol Mountain are marked two-way, which looks like a m
 
 Nobody rides a drag lift down. No tested route did, but directions allow it: schonried-saanenmoser-zweisimmen Birrmoos
 (95409407), saalbach Zillstattlift (31990057), katschberg-aineck Bärenwiesenlift (29188403), skiwelt Poldangerlift
-(155865306), pitztaler-gletscher Brunnenkogellift (23511343). Suggested fix: the build never makes a drag lift two-way
-unless the config says so (the flat conveyor Sonnenband at SkiWelt does).
+(155865306), pitztaler-gletscher Brunnenkogellift (23511343). Fix (#662): a drag lift climbing more than 10% of its length is
+never ridden down. Flat connecting tows (Alta's Transfer Tow, 4%) stay two-way.
 
 ### 5. Summer lifts on winter maps
 
@@ -93,3 +93,55 @@ changed since it was saved.
   Bruce Mound's night session use lifts that, as far as the pages say, also run by
   day. The other way round matters more: Bruce Mound's chairlifts
   do not run in the night session, and directions do not know the hour.
+
+## Copies that hide the lifts directions use now (2026-12-23)
+
+Checked on every live map: 80 of 1,346 have a lift this rule touches. On 41, directions sent skiers up a lift for tubes or
+toboggans. The copies below hide only that lift; nothing else on the map changes. The hide is `drop_ways` in the config
+and comes out when the app version with #662 is released. With the lift hidden, no sampled trip lost its route.
+Le Semnoz (Remonte Luge, 257006499) is the 41st: another session's rebuild is waiting on the preview, so it has no copy.
+Selwyn's waiting rebuild (196cca0b2a64) still shows the lift and must hide it before it is pushed.
+Least certain, by name only: Kreischberg Tubinglift, Todtnauberg Rodellift and Snow Space Salzburg Rodelbahn Jet.
+
+| Map | Copy | Lift hidden (way) |
+| --- | --- | --- |
+| andes-tower-hills | e672758a6ccb | Tube Lifts (313009493) |
+| big-boulder | ed5539a93d85 | Tubing Only Carpet, Tubing Only Carpet (1128429577, 1128429578) |
+| brule | d2f7851704b8 | Whitewater Tube Tow (756340753) |
+| butternut | 79d2b32c4f3b | Tubing Carpet (255836217) |
+| china-peak-mountain | af3c4bb8a6bd | Tubing Hill Carpet (1190054662) |
+| dry-hill | f8d9ed7df6b3 | Snowtube tow (1546783317) |
+| giants-ridge | 5339b878268c | Snow Tubing Lift (1202110117) |
+| granite-gorge | c11e55358563 | Tubing Carpet (242365867) |
+| harper-mountain | 38ccbe07452f | Tube Tow (1100753271) |
+| heavenly | 44e369c82ab3 | Tubing Hill (313466728) |
+| hundle-thalkirchdorf | 4da219eb1701 | Sommerrodelbahn Hündle (26821856) |
+| kreischberg | 098416182545 | Tubinglift (404696395) |
+| magic-mountain | fc3c100632b8 | Tubing Park Tow (233126116) |
+| mcintyre | b15540d7adef | Tubing Carpet (361567289) |
+| mijanes-donezan | ad6e72157dd1 | Luges (265426327) |
+| mount-peter | e404e16bfab0 | Tubing Carpet (910570203) |
+| mount-washington-alpine | 0807981c175d | Tube Carpet (66339693) |
+| mount-zion | fa867aa4a3b1 | Tubing Tow (1218935298) |
+| mt-norquay | 57b3c5837b64 | Tubing Carpet (1347196860) |
+| paul-bunyan | 4203397c6e73 | Tubing Tow (1251391828) |
+| piani-di-bobbio-valtorta-skiarea | 738df54e4456 | Area Bob e Slittino 1 (277247834) |
+| powder-ridge | e9f8f276f8ca | Tubing Lift #1, Tubing Lift #2 (661408181, 1322562337) |
+| resort-khanty-mansi | 12b8118bbde2 | №6 тюбинговый, №6 тюбинговый (141177589, 141307927) |
+| roundtop-mountain | f85deb0a051f | Snow Tubing Lift (256717306) |
+| sawmill-family | 397e57e9edf9 | Tall Tale Tubing Park (1222877294) |
+| selwyn-snow | 02519ee169c6 | Snowflake Tube Lift (258825570) |
+| silver-star-mountain | 0b7e09951097 | Tube Town Carpet (874484360) |
+| snow-king-mountain | 2bf9f9f62841 | King Tubes tow (1285965652) |
+| snow-space-salzburg | 4f883ae94847 | Rodelbahn Jet (1077895653) |
+| snow-trails | 09618024ed28 | Tubing Carpet (256777325) |
+| soda-springs | 9c4df0a8f702 | Tube Express (236772145) |
+| spirit-mountain | 815c28831484 | Tubing Hill Handle Tow (1470101407) |
+| stratton | 7107b091dc2c | Slider (Tube Park Lift) (1032762041) |
+| szczyrk-mountain | aaae6d876167 | Snowtubing (333498168) |
+| tegelbergbahn | 72568c46bbad | Sommerrodelbahn, Sommerrodelbahn (30159694, 262898270) |
+| todtnauberg | 0f848989d788 | Rodellift (554995656) |
+| vail | 57f42d3beb36 | Tubing Hill Lift (444879005) |
+| west-mountain | 90e3cef19dce | Tubing Carpet (256443056) |
+| willard-mountain | f6bb7bc5ba6e | Tube Lift (256617628) |
+| winsport-canada-olympic-park | 2b5ba5f28a13 | Tubing Carpet (1469627127) |
