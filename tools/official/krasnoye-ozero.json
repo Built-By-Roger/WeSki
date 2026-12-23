@@ -1,0 +1,37 @@
+{
+ "source": "the resort's own drawn map on intermap.krasnoeozero.ru and its run pages on krasnoeozero.ru/winter/trails-and-slopes/, read 2026-12-23; robots.txt open (none on the map's host)",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "270877818": 2,
+  "270877820": 2,
+  "270877821": 2,
+  "270877824": 0,
+  "272820716": 3,
+  "555469369": 2,
+  "555469370": 1,
+  "555469371": 1,
+  "555469372": 1,
+  "555469373": 0,
+  "648080299": 2,
+  "648080300": 3,
+  "648080301": 4,
+  "648080302": 3,
+  "648080304": 4,
+  "913456831": 2,
+  "913456837": 2
+ },
+ "changes": [
+  "270877818: blue to red",
+  "555469370: green to blue",
+  "555469371: green to blue",
+  "555469372: green to blue"
+ ],
+ "way_ratings_note": "270877818 is 4, the main slope: blue on the map, but its page says it is for experienced skiers, 18 degrees at the top; the harder. 555469371, 555469370 and 555469372 are 11, the New Couloir, with its links to 1: blue on the map. 270877820 is 3 and 648080299 with its links 2, red; 270877824 and 555469373 are 1 Couloir, green; 555469369 is 13, red. The slalom and mogul runs are red or black on the map and black or freestyle on live.",
+ "runs_note": "The page on harder runs also lists 2 and 3, with no colour named; the map says red, as on live.",
+ "unconfirmed": {
+  "559100769": "One of the runs 14 (blue), 15 (red) and 16 (blue) east of the lifts; the map shows three, ours two. Kept blue as on live.",
+  "559100768": "As 559100769; kept red as on live."
+ }
+}

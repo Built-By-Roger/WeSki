@@ -539,3 +539,16 @@ familienparadies-kranzberg, fideriser-heuberge, javorovy-vrch, litmanova, hohwal
 Sixth ten, claimed 2026-12-23 (ne2): krasnoye-ozero, long-lake, hakodate-nanae-snowpark, iwate-kogen-snow-park,
 hachimantai-panorama-are, hachimantai-shimokura, katashina-ogna-hotaka-snow, geihoku-kokusai, fukui-izumi,
 iizuna-higashi-kogen.
+
+- Iwate Kogen: E2, E4, E5, W2 and W4 (six ways) green to red; preview copy 97f135b7974d.
+- Fukui Izumi: Paradise B green to red, Paradise A and Panorama A and B red to black; preview copy e4794e912613.
+- Hachimantai Panorama: ways 871518225 (its first part is red) and 871518220 (not fully clear, the harder) green to
+  red; preview copy 84de70f31fe6. Next rebuild: split 871518225 where Panorama B turns off.
+- Iizuna: both ends of course 5 and course 6 Forest green to red; preview copy 3b71c338d5bd.
+- Krasnoye Ozero: the main slope blue to red, the New Couloir (three ways) green to blue; preview copy 85eb1ab17127.
+- Hakodate Nanae and Hachimantai Shimokura: live agrees with the resort's map.
+- Not checked, live ratings stay:
+  - Long Lake: skilonglake.com sends on to the county's site, which was not followed.
+  - Ogna Hotaka: the resort's own site was not found.
+  - Geihoku Kokusai: no site found. A search result says its last season was 2019-20 (not confirmed): look at whether
+    it should be on the app at all.
