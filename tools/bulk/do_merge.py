@@ -245,11 +245,15 @@ def twelve():
 def doubles():
     """Second lines of a harder run, raised on the live map (double-lines-ne2.md): kept at that level."""
     for rid, ways, run in (("planai-hochwurzen", {"172672379": 3, "1009649559": 3}, "Skiweg zur Jagerabfahrt (1583795215, black)"),
-                           ("rifflsee", {"133135169": 2}, "Rifflsee Talabfahrt (712552152, red)")):
-        def put(o, ways=ways, run=run):
+                           ("rifflsee", {"133135169": 2}, "Rifflsee Talabfahrt (712552152, red)"),
+                           ("whistler-blackcomb", {"1314954226": 2, "1314954228": 2, "1319372385": 2},
+                            "Zudrell's, Wolverine Trees and Coyote Trees (black on the live map, not on the resort's list)")):
+        def put(o, rid=rid, ways=ways, run=run):
             o.setdefault("way_ratings", {}).update(ways)
             text = f"{', '.join(ways)}: second line of {run}, matched by position (double-lines-ne2.md, 2026-12-23)"
             o["way_ratings_note"] = f"{o['way_ratings_note']} {text}" if o.get("way_ratings_note") else text
+            if rid == "whistler-blackcomb":         # no list settles them: still marked as a guess
+                o.setdefault("unconfirmed", {}).update(dict.fromkeys(ways, "second line of a glade the resort does not list"))
         edit(rid, put)
 
 

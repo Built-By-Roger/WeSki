@@ -5,7 +5,7 @@ All live maps were searched by script for two shown lines within 9 m of each oth
 
 ## Corrected: the easier line is a copy of the harder run
 
-Each lies on the harder run for its whole length, within about 3 m. Harder only. Each copy on the preview is the live map with nothing but these ratings changed.
+Each lies on the harder run for its whole length, within about 4 m unless the last column says otherwise. Harder only. Each copy on the preview is the live map with nothing but these ratings changed.
 
 | mountain | line | length | was | now | the run it copies | what decides it |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -14,8 +14,18 @@ Each lies on the harder run for its whole length, within about 3 m. Harder only.
 | planai-hochwurzen | 1009649559 | 61 m | blue | black | the same run | the same |
 | rifflsee | 133135169 | 133 m | blue | red | Rifflsee Talabfahrt 712552152 | the resort's status report: red |
 | skilift-altenberg | 470848538 | 369 m | green | red, marked as a guess | unnamed 153915909 and 243815312 | no resort list; the two red lines cover it from top to bottom |
+| whistler-blackcomb | Zurdell's Glades 1314954226 | 528 m | blue (guess) | black (guess) | Zudrell's 1170354184 | the same glade by name, about 12 m apart; not on the resort's list |
+| whistler-blackcomb | Wolverine Trees Glades 1314954228 | 475 m | blue (guess) | black (guess) | Wolverine Trees 1283358048 | the same, about 8 m |
+| whistler-blackcomb | Coyote Trees Glades Area 1319372385 | 258 m | blue (guess) | black (guess) | Coyote Trees 1171599257 | the same, about 9 m |
 
-So that a rebuild keeps them: anzere in its ratings file; planai-hochwurzen and rifflsee are written by `do_merge.py`, because other branches changed those files; skilift-altenberg has no ratings file, so its config leaves the green copy out at the next rebuild (look at the join between the two red lines then).
+The three at Whistler came from the review of the 150 busiest mountains. The first search left them out because directions
+count a guess one level harder. A second search took in guesses, and runs of the same name up to 25 m apart: nothing more.
+
+Two others from that review are not copies. Adelboden: "Chatzenhubel - Bergläger" only meets "Sillerenbühl - Bergläger" at
+its foot. Le Grand Domaine: "Pierrafort" (1463898332, green, 243 m, not listed) runs mostly 9 to 25 m beside the foot of the red
+Combe du Mottet; look at the resort's map at the rebuild.
+
+So that a rebuild keeps them: anzere in its ratings file; planai-hochwurzen, rifflsee and whistler-blackcomb are written by `do_merge.py`, because other branches changed those files; skilift-altenberg has no ratings file, so its config leaves the green copy out at the next rebuild (look at the join between the two red lines then).
 
 ## Open: a line without a listed level that lies on a harder run for part of its way
 
