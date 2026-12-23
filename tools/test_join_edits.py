@@ -132,5 +132,46 @@ class NothingAsked(unittest.TestCase):
         self.assertEqual(m, was)
 
 
+class PathJoins(unittest.TestCase):
+    """path_joins: the end of a run is joined on foot to the footpath that passes it."""
+    RUNS = [(7, [(0, 0), (0, -300)]), (8, [(50, 0), (50, -300)])]
+    WALKS = [[(-40, 100), (40, 100)], [(-40, 4), (-4, 4), (-4, 60)]]
+
+    def join(self, runs=None, walks=None, height=lambda *p: 0, **over):
+        x = {"run": 7, "at": [1, 2], "reason": "r", "source": "s", **over}
+        return join_edits.path_joins([x], runs or self.RUNS, walks or self.WALKS, lambda lon, lat: (lon, lat), height)
+
+    def test_joins_the_end_of_the_run_to_the_nearest_footpath(self):
+        self.assertEqual(self.join(), [(0, (0, 0), 1, (-4, 4))])
+
+    def test_works_part_way_along_a_footpath(self):
+        self.assertEqual(self.join(walks=[[(-40, 6), (40, 6)]]), [(0, (0, 0), 0, (0, 6))])
+
+    def test_stops_when_the_run_is_gone(self):
+        with self.assertRaisesRegex(SystemExit, "path_joins.*99"):
+            self.join(run=99)
+
+    def test_stops_when_no_end_of_the_run_is_at_the_place(self):
+        with self.assertRaisesRegex(SystemExit, "path_joins.*7"):
+            self.join(at=[0, -150])
+
+    def test_stops_when_no_footpath_passes(self):
+        with self.assertRaisesRegex(SystemExit, "no footpath"):
+            self.join(walks=[[(-40, 100), (40, 100)]])
+
+    def test_stops_when_there_are_no_footpaths_at_all(self):
+        with self.assertRaisesRegex(SystemExit, "no footpath"):
+            join_edits.path_joins([{"run": 7, "at": [0, 0], "reason": "r", "source": "s"}], self.RUNS, [], lambda *p: p, lambda *p: 0)
+
+    def test_stops_at_a_drop(self):
+        with self.assertRaisesRegex(SystemExit, "higher or lower"):
+            self.join(height=lambda x, y: 20 if x < 0 else 0)
+
+    def test_needs_a_reason_and_a_source(self):
+        for k in ("reason", "source"):
+            with self.assertRaisesRegex(SystemExit, k):
+                self.join(**{k: " "})
+
+
 if __name__ == "__main__":
     unittest.main()

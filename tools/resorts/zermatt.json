@@ -2076,5 +2076,11 @@
   "Pompaggio Technoalpin PS100",
   "Sagen zu Entstehung des Matterhorns",
   "Vegetation: Sukzession"
+ ],
+ "path_joins": [
+  {"run": 803858804, "at": [7.729503, 45.937389], "reason": "the head of Gobba di Rollin lies 5 m from the footpath from the station, which is the way there", "source": "2026-12-23, session hand-check-aerial: measured on the terrain, and the footpaths between station and piste on OpenStreetMap; no resort map read"}
+ ],
+ "drop_joins": [
+  {"ends": [[618950310, [7.729145, 45.938218]], [803858804, [7.729503, 45.937389]]], "reason": "from the top of the Matterhorn Glacier Ride II straight to the head of Gobba di Rollin, 96 m at up to 48 degrees, told as skiing both ways; skiers walk there on the footpaths", "source": "2026-12-23, session hand-check-aerial: measured on the terrain, and the footpaths between station and piste on OpenStreetMap; no resort map read"}
  ]
 }

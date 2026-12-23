@@ -296,5 +296,6 @@
  "dead_end_notes": {
   "Homeward Bound Run": "ends at the car park P4 on the access road: skiers take the shuttle back (resort trail map)",
   "Outward Bound Run": "ends at the car park P4 on the access road: skiers take the shuttle back (resort trail map)"
- }
+ },
+ "real_ends": ["Homeward Bound Run", "Outward Bound Run"]
 }

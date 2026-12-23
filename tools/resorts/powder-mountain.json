@@ -144,5 +144,6 @@
    "why": "approximate (2026-12-20, traced from the Powder Mountain 2026-27 trail map, NAIP aerial photos and the terrain): blue off-piste run from Lightning Ridge (the blue run) down to Sundown Lodge, between Lightning Ridge and Doglandia; not in OpenStreetMap"
   }
  ],
- "rename_note": "2026-12-20, by position on the 2026-27 trail map (drawn turned round: north at the bottom), all black in both: OpenStreetMap's Silver Horn is the map's Silver Bowl and Powder Puff is Powder Horn (below Paradise, east of Paradise Express); Squirrely Early is Angus, one of the two black lines from the top of Timberline to Burntwood (the other is Short Snort; which name is on which of the two is not certain from the painting)"
+ "rename_note": "2026-12-20, by position on the 2026-27 trail map (drawn turned round: north at the bottom), all black in both: OpenStreetMap's Silver Horn is the map's Silver Bowl and Powder Puff is Powder Horn (below Paradise, east of Paradise Express); Squirrely Early is Angus, one of the two black lines from the top of Timberline to Burntwood (the other is Short Snort; which name is on which of the two is not certain from the painting)",
+ "real_ends": ["Baldy Face", "Cut Run", "Dakine", "Eden View", "Faceshot", "Freeride", "Moose Hollow", "Powder Country Boundary", "Powder Hog", "Pumphouse", "Sounder Ridge", "Southface", "Dead Horse Point"]
 }

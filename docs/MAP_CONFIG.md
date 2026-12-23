@@ -93,6 +93,11 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
 - Two runs, `["trail:A", "trail:B"]`: for a run whose top stops short of the run it leaves from (2026-11-18). A run's
   bottom: `["trail:A (bottom)", "trail:B" | "<lift> (base)"]`.
 - Config `links` that name a lift which no longer exists crash the build: remove the link.
+- `path_joins` joins the end of a run on foot to a footpath that passes it without touching it:
+  `"path_joins": [{"run": <way>, "at": [lon, lat], "reason": "...", "source": "..."}]`, `at` being the end of the run. The
+  build stops when the run has no end within 15 m of the place, when no footpath on the map passes within 15 m of that
+  end, or when the two differ by more than 5 m in height. First used for Gobba di Rollin at Zermatt, which is reached on
+  foot from the station; a `"hike"` link would draw a straight walk down the cliff.
 - `drop_joins` takes out a ski join the build made up and that is not there on the mountain (down a cliff, across a
   valley), so that a rebuild does not bring it back (`tools/join_edits.py`):
   `"drop_joins": [{"ends": [[<way>, [lon, lat]], [<way>, [lon, lat]]], "reason": "...", "source": "date and resort map"}]`.

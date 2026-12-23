@@ -984,6 +984,15 @@ def main():
             links.append((A["n"], cut(w, (A["x"], A["y"])), "x", False))
         else:
             links.append((A["n"], ends[b_name]["n"], "w", True))
+
+    def place(lon, lat):
+        px, py = tf.transform(lon, lat)
+        return px - x0, py - y0
+
+    # a run whose end lies beside a footpath it is not joined to (config, checked by hand)
+    for i, p, j, q in join_edits.path_joins(cfg.get("path_joins", []), [(trails[w["ref"]].get("osm"), list(w["line"].coords)) for w in ps],
+                                            [list(w["line"].coords) for w in ww], place, elev):
+        links.append((cut(ps[i], p), cut(ww[j], q), "w", True))
     # (re)build edges once more now POI cuts exist
     edges = []
     for w in gw:
@@ -1011,10 +1020,6 @@ def main():
     if cfg.get("auto"):
         join_dead_ends(G, edges, trails, elev)
     # last, so that no rule above makes a join again that was taken out by hand
-    def place(lon, lat):
-        px, py = tf.transform(lon, lat)
-        return px - x0, py - y0
-
     join_edits.apply(cfg, G.pts, edges, trails, lift_out, place, lambda n: elev(*G.pts[n]))
     report(G, edges, trails, lift_out, pois)
 

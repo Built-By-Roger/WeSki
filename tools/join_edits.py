@@ -1,9 +1,10 @@
 """Corrections by hand to the graph build_data.py makes, kept in the resort config (docs/MAP_CONFIG.md, "Joins"):
 
+  path_joins   a run whose end lies beside a footpath it is not joined to
   drop_joins   made-up ski joins that are not there on the mountain
   real_ends    runs that really end away from any lift, for the app to say so
 
-Both stop the build when they no longer fit the map, so that a rebuild never loses a correction without a word.
+All stop the build when they no longer fit the map, so that a rebuild never loses a correction without a word.
 """
 import math
 
@@ -25,6 +26,45 @@ def reach(edges, starts, back=False):
     return seen
 
 
+def _named(key, x, what):
+    for k in ("reason", "source"):
+        if not str(x.get(k) or "").strip():
+            raise SystemExit(f"{key} {what}: no {k}")
+
+
+def _nearest(line, p):
+    """The point of a line ([(x, y), ...]) nearest to p."""
+    best = line[0]
+    for a, b in zip(line, line[1:]):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        t = max(0, min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / ((dx * dx + dy * dy) or 1)))
+        q = (a[0] + t * dx, a[1] + t * dy)
+        if math.dist(q, p) < math.dist(best, p):
+            best = q
+    return best
+
+
+def path_joins(entries, runs, walks, place, height):
+    """The short walks to add: [(index in runs, end of the run, index in walks, place on the footpath)].
+    runs: [(OpenStreetMap number, line)], walks: [line], height(x, y) in metres."""
+    out = []
+    for x in entries:
+        way, at = x["run"], place(*x["at"])
+        _named("path_joins", x, way)
+        ends = [(math.dist(p, at), i, tuple(p[:2])) for i, (osm, line) in enumerate(runs) if str(osm) == str(way) for p in (line[0], line[-1])]
+        if not ends or min(ends)[0] > NEAR:
+            raise SystemExit(f"path_joins: run {way} has no end at {x['at']}. Look at the new map and correct the entry")
+        _, i, p = min(ends)
+        near = [(math.dist(q, p), j, q) for j, line in enumerate(walks) for q in [_nearest([c[:2] for c in line], p)]]
+        if not near or min(near)[0] > NEAR:
+            raise SystemExit(f"path_joins: no footpath within {NEAR:.0f} m of the end of run {way} at {x['at']}")
+        _, j, q = min(near)
+        if abs(height(*p) - height(*q)) > 5:
+            raise SystemExit(f"path_joins: the footpath by run {way} is more than 5 m higher or lower than the run's end")
+        out.append((i, p, j, q))
+    return out
+
+
 def drop_joins(entries, pts, edges, trails, lifts, place):
     """Take the listed ski joins out of `edges`. place(lon, lat) gives metres on the map."""
     touch = {}      # place on the graph: the OpenStreetMap numbers of the runs and lifts there
@@ -35,9 +75,7 @@ def drop_joins(entries, pts, edges, trails, lifts, place):
             touch.setdefault(e["b"], set()).add(osm)
     gone = []
     for x in entries:
-        for k in ("reason", "source"):
-            if not str(x.get(k) or "").strip():
-                raise SystemExit(f"drop_joins {x.get('ends')}: no {k}")
+        _named("drop_joins", x, x.get("ends"))
         (w1, p1), (w2, p2) = x["ends"]
 
         def is_at(n, way, p):
