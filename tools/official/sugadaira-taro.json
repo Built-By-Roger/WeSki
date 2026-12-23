@@ -6,5 +6,30 @@
   "Taro Long course": 0,
   "シーハイルコース": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "1476917823": 3,
+  "1476917819": 3
+ },
+ "changes": [
+  {
+   "run": "Taro course",
+   "way": "1476917823",
+   "from": 2,
+   "to": 3,
+   "source": "https://sugadaira-snowresort.com/condition/ (the resort's own course list with levels, read 2026-12-23): 太郎・上部 (Taro upper part) 上級 = advanced",
+   "date": "2026-12-23",
+   "method": "list"
+  },
+  {
+   "run": "天狗ゲレンデ",
+   "way": "1476917819",
+   "from": 2,
+   "to": 3,
+   "source": "https://sugadaira-snowresort.com/condition/ (the resort's own course list with levels, read 2026-12-23): 天狗A 中級・上級 = intermediate and advanced; the harder counts",
+   "date": "2026-12-23",
+   "method": "list"
+  }
+ ],
+ "way_ratings_note": "2026-12-23, from the resort's own course list: 太郎・上部 (upper part of Taro, 1476917823) is advanced and 太郎・下部 (lower part, 1476917822) intermediate; OpenStreetMap has them the other way round. The upper part is now black; the lower stays black until a rebuild can look at where the two parts meet. 天狗A (1476917818, 1476917819) is listed as intermediate and advanced, so both pieces are black. シュワルツコース at Shirogane is also intermediate and advanced; it is probably the unnamed red 1476917824, not matched for certain."
 }

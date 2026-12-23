@@ -55,6 +55,39 @@
    "source": "https://files.skimap.org/p5jkqh13jnspsw2qlu7cc9uz65jr.webp (Beidahu 2025-26 trail map, skimap.org 43409): run table 雪道概况 lists D24 as 初级 (beginner), one level, and the map draws it green",
    "date": "2026-12-22",
    "method": "list"
+  },
+  {
+   "run": "H5",
+   "way": "1245451195",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's 2025-26 run table: H5 中高级 (intermediate to advanced); the harder counts",
+   "date": "2026-12-23",
+   "method": "list"
+  },
+  {
+   "run": "D4",
+   "way": "1245451198",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's 2025-26 run table: D4 中高级 (intermediate to advanced); the harder counts",
+   "date": "2026-12-23",
+   "method": "list"
+  },
+  {
+   "run": "D4",
+   "way": "1354334459",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's 2025-26 run table: D4 中高级 (intermediate to advanced); the harder counts",
+   "date": "2026-12-23",
+   "method": "list"
   }
- ]
+ ],
+ "way_ratings": {
+  "1245451195": 2,
+  "1245451198": 2,
+  "1354334459": 2
+ },
+ "way_ratings_note": "2026-12-23: H5 1245451195: the resort's run table rates H5 中高级 (intermediate to advanced), and OpenStreetMap draws its other piece black, so the whole run is black. D4 (1245451198, 1354334459) has the same level 中高级 in the table and is black too, like D9, D11 and H13, which already were."
 }
