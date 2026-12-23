@@ -15,5 +15,8 @@
   "ビギナーズコース": 0
  },
  "scheme": "colour",
- "kept_note": "2026-12-23: the unnamed 452698886 is the Challenge course (advanced), black already."
+ "kept_note": "2026-12-23: the unnamed 452698886 is the Challenge course (advanced), black already.",
+ "way_ratings": {
+  "452698886": 3
+ }
 }

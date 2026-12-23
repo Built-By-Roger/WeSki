@@ -2,6 +2,7 @@
  "source": "the tourist office's own winter panorama (https://www.amden-weesen.ch/en/winter/skiing-amden, picture of 11/2023), read 2026-12-23: red on the Sell lift, blue on the Arven and Leistkamm lifts. robots.txt leaves it open; www.arvenbuel.ch names Claude in robots.txt and was not opened",
  "fetched": "2026-12-23",
  "scheme": "colour",
+ "partial": "only the run in way_ratings is rated from here; the other runs were compared by place, read once, and none is easier than the resort's (runs_note)",
  "runs": {},
  "way_ratings": {
   "422718879": 1

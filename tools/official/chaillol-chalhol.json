@@ -23,5 +23,9 @@
  "runs_note": "Every named run has the same colour on the list as on live.",
  "partial": "The map is from 2014, so this is not enough for the rating-checked mark.",
  "not_on_map_note": "277246491 is Les Pétètes (blue, as on live). Above it, 539997657 carries both Le Chemin (green) and Les Pétètes (blue) side by side; it is the resort's green way down from the chairlift and stays green. 539997654 (683 m, red on live), from the ridge down to Le Forest, is not on the resort's map: Le Forest starts from Clots Chenu there.",
- "changes": []
+ "changes": [],
+ "way_ratings": {
+  "277246491": 1,
+  "539997657": 0
+ }
 }

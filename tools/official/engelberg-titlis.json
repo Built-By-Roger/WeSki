@@ -52,7 +52,8 @@
   "49998525": 2,
   "106059242": 2,
   "31889228": 2,
-  "29385234": 2
+  "29385234": 2,
+  "899511609": 1
  },
  "way_ratings_note": "One way at a time, because the name is shared with a black piece. 49998525 '3b Laubersgrat - Rindertitlis' (the lower part, 2305 to 2090 m, after 3a 495219650 from the Laubersgrat top): engelberg.ch lists 3a black, 3b red; the 2026/27 map draws 3 black from the top and red below, with a black and a red '3' badge (script), and the 2025/26 map draws the same black-then-red line. 106059242 '4b Erika Laubersgrat - Rindertitlis' (lower part, 2263 to 2073 m, after 4a 31889234): engelberg.ch 4a black, 4b red; both maps draw 4 black at the top and red below, badges black and red on 2026/27. 31889228 '9b Graustock Jochpass - Trübsee' (lower part, ends at Trübsee 1772 m; 9a 29385232 starts at the Jochpass top): engelberg.ch 9a black, 9b red; both maps draw 9 black from Jochpass past the Graustock and red on the lower part to Trübsee, one black and one red '9' badge. 29385234 '10 Jochstock - Jochpass' (from the Jochstock Xpress top, 2507 m): engelberg.ch 10 red, 11 black; both maps draw 10 red from the Jochstock top with a red '10' badge and 11 black. In each case the map's letters a/b are not printed, so the piece is tied by position: OpenStreetMap's a is the upper and b the lower piece, and the maps' red badge is on the lower piece. The black '10b Jochstock - Jochpass' (106096686, from 2389 m beside the Jochstock lift) is on neither resort source; it keeps black (the name check gives it the harder of 10 and 11).",
  "changes": [

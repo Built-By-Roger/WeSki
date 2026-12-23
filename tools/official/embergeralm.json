@@ -2,5 +2,6 @@
  "source": "No permitted source: the lift company's page (www.embergeralm.info/familienskigebiet_D.html) and the hotel page (www.embergeralm.at) show the pistes only through Intermaps, which is not used. No run is rated from here; the map keeps its live ratings. The lift company gives totals only: 3 km blue, 3.5 km red, 0.5 km black, 3 km ungroomed variants",
  "fetched": "2026-12-22",
  "runs": {},
- "scheme": "colour"
+ "scheme": "colour",
+ "partial": "no permitted source for the runs; no run is rated from here"
 }

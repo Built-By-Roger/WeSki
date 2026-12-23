@@ -68,7 +68,8 @@
   "Townsight"
  ],
  "way_ratings": {
-  "331240153": 1
+  "331240153": 1,
+  "331240120": 0
  },
  "way_ratings_note": "331240153 is the part of Lumberyard below the top of the Beginner chair (2899 to 2818 m): the resort lists it as Lower Lumberyard, blue, under the Beginner lift, and its map draws the line blue from there down. The upper part stays black.",
  "changes": [

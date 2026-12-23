@@ -93,5 +93,8 @@
   "Križišče 2"
  ],
  "lifts_source": "live lift list (13, the two others are the children's belts K Gospinca and L Kriška planina, on our map as Magic carpet) and the map's legend",
- "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
+ "way_ratings": {
+  "32547344": 3
+ }
 }

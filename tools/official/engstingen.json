@@ -19,5 +19,10 @@
  },
  "runs_note": "Every named run has the same colour on the list as on live. Schanze (1a and 8a), Ziehweg (2 and 10) and Waldabfahrt (4 and 9) each appear twice, with the same colour both times. The two green links, 669090135 and 669090165, are drawn green, and the blue one beside the children's lift is Skippy's Kinderland.",
  "not_on_map_note": "TSV Route is drawn dashed as a Ski-Tour. Below the ski hut the map draws it on the same line as the green link and the blue Ziehweg 10; our Ziehweg 669090159 keeps the resort's own blue for its number.",
- "changes": []
+ "changes": [],
+ "way_ratings": {
+  "669090135": 0,
+  "669090165": 0,
+  "669090159": 1
+ }
 }

@@ -2,6 +2,7 @@
  "source": "the lift company's piste plan 2025/26 (www.tlml.ch, Plan du domaine page): blue Pistes faciles, red difficulté moyenne, black difficiles; no green in the legend",
  "fetched": "2026-12-23",
  "scheme": "colour",
+ "partial": "only the practice slope in way_ratings is rated from here; the other runs were compared by place, read once, and match the live map except where noted (runs_note, unconfirmed)",
  "runs": {},
  "way_ratings": {
   "404548826": 1
@@ -21,5 +22,15 @@
    "method": "map, by place; made harder",
    "first_read_by": "hand-check session"
   }
- ]
+ ],
+ "unconfirmed": {
+  "30286609": "upper way from Brion to Leysin: not drawn as a piste on the resort's plan; stays as live until the rebuild",
+  "30286619": "upper way from Brion to Leysin: not drawn as a piste on the resort's plan; stays as live until the rebuild"
+ },
+ "keep_live": {
+  "48740089": 2,
+  "1080790165": 2,
+  "1080790167": 2
+ },
+ "keep_live_note": "48740089 is blue on the resort's plan, but read once only, so it stays red until a second reading. No colour of their own was read for the two boarder-cross pieces."
 }

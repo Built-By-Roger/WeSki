@@ -21,5 +21,8 @@
  },
  "runs_note": "Every named run has the same colour as on live. The list marks 'Šance 1. úsek + Spojka Slalomová (4a)' easy, but the map draws 4a black: the harder one is kept for Šance, as on live. The link to Slalomová, 87365664, is blue on the map (4c) and on live. Turistická is red above (1a) and blue below (1b).",
  "not_on_map_note": "Turistická (1a and 1b, about 1.8 km) is not on our map. Weissova louka is another small area and is not on the resort's list.",
- "changes": []
+ "changes": [],
+ "way_ratings": {
+  "87365664": 1
+ }
 }

@@ -2,8 +2,16 @@
  "source": "the resort's own trail map (https://hakuba47.co.jp/ja/trail-map/, Map_JA.pdf of October 2026), read 2026-12-23. Double diamond expert, black advanced, red intermediate, green beginner. robots.txt leaves it open",
  "fetched": "2026-12-23",
  "scheme": "colour",
+ "partial": "Routes 1 to 3 are rated by way; Routes 5 to 8 and the panorama course were compared by place, read once, and are green as on the live map (runs_note)",
  "runs": {},
- "way_ratings": {},
+ "way_ratings": {
+  "454570729": 2,
+  "454570726": 2,
+  "454570727": 2,
+  "454570723": 3,
+  "454570722": 3
+ },
  "runs_note": "Read once and the same as live: Route 1 (454570729 with its links 454570726 and 454570727) red, Route 2 (454570723) black, Route 3 (454570722) black with a double diamond, Routes 5 to 8 and the panorama course green. For the rebuild: the red Route 4 beside the pair lifts is not on our map.",
- "changes": []
+ "changes": [],
+ "way_ratings_note": "Matched by place on the resort's map: Route 1 with its links red, Route 2 black, Route 3 black."
 }

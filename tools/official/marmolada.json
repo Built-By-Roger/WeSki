@@ -24,5 +24,9 @@
  },
  "runs_note": "Our Sass del Mul is the resort's 65 Finau, by position: the only black run, leaving the Bellunese just below Serauta and joining it again lower down. The unnamed red pieces 696532895 and 1248786561 at the Serauta station are the red link the map draws from there to the Bellunese. Every colour agrees with the live map.",
  "not_on_map_note": "Serrai di Sottoguda (the gorge below Malga Ciapela, shown as a ski route on live) is not drawn on this map; its rating stays as on live.",
- "changes": []
+ "changes": [],
+ "way_ratings": {
+  "1248786561": 2,
+  "696532895": 2
+ }
 }

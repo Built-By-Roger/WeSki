@@ -22,18 +22,17 @@
   "548465261": 1,
   "667640880": 1,
   "759907642": 1,
-  "760467756": 1
+  "760467756": 1,
+  "768307403": 2
  },
- "way_ratings_note": "Matched by position; the map looks south. Slope 1 = Sportowa, 2 = Świerkowa, 3 = Szczyrkowska II, 3a = Kopa, 3b = Szczyrkowska I, 3c = Zbójnicka, 4 = Szumarjanka and Suche (4a, the Action Slope, is the loop), 5 = Bieńkula, 7 = Malinowa, 8 = Sielska, 9 = Juliany, 9a = Pośrednia, 10 = Salmopolska, 11 = Golgota.",
+ "way_ratings_note": "Matched by position; the map looks south. Slope 1 = Sportowa, 2 = Świerkowa, 3 = Szczyrkowska II, 3a = Kopa, 3b = Szczyrkowska I, 3c = Zbójnicka, 4 = Szumarjanka and Suche (4a, the Action Slope, is the loop), 5 = Bieńkula, 7 = Malinowa, 8 = Sielska, 9 = Juliany, 9a = Pośrednia, 10 = Salmopolska, 11 = Golgota. 768307403 is the last 27 m of slope 1 and carries its name, Sportowa, so it takes slope 1's red; the map does not draw this end separately.",
  "second_read": "A second reader, given only the resort's map and a plain plan without colours, agrees on every slope.",
  "unconfirmed": {
   "600794856": "link between slopes 7 and 4 under lift B1: not drawn on the resort's map; kept red",
-  "1575993477": "Maxiland learning area: the resort's map shows it as a ski school zone without a colour; kept green",
-  "768307403": "last metres between Bieńkula, Maxiland and slope 1: not drawn on the resort's map; kept red"
+  "1575993477": "Maxiland learning area: the resort's map shows it as a ski school zone without a colour; kept green"
  },
  "keep_live": {
-  "600794856": 2,
-  "768307403": 2
+  "600794856": 2
  },
  "keep_live_note": "2026-12-23: pinned at the rating the live map has. A plain rebuild from OpenStreetMap could have shown them easier, and no source allows that (tools/bulk/easier_at_rebuild.py). Take a pin out only with a clear reading of the resort's own map or list."
 }

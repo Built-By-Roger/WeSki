@@ -220,7 +220,9 @@
   "Kadjar": "OpenStreetMap draws an outline called Kadjar mostly over Anemone; no run of that name is on the resort's interactive map (Lumiplay, Val-d-isere-Tignes, 249 runs read 2026-12-15) or its 2026-27 piste list, so none of it is shown (owner, 2026-12-15)"
  },
  "way_ratings": {
-  "23139905": 1
+  "23139905": 1,
+  "1589619167": 2,
+  "1589619168": 2
  },
  "way_ratings_note": "Two runs are called Génépy: the green one at Val d'Isère (Borsat top to Fontaine Froide, in the list) and the blue one at Tignes (Grande Motte 3,015 m to Val Claret, way 23139905), blue on both pages of the resort's map. The same map prints Glacier red from the Grande Motte top station down to Rimaye, which backs the red of ways 1589619167 and 1589619168.",
  "changes": [
