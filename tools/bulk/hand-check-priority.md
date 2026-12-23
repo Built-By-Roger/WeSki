@@ -679,7 +679,7 @@ Files whose `source` text mentions it (as replaced or not used; Sillian still re
 ### The 44 waiting maps that must go live directly before the four branches are merged
 
 Checked 2026-12-23. The branches' list entries describe these rebuilt maps, so the pull request's checks fail until they
-are live, and main's checks fail from then until the merge. Order, once the owner has said yes: push the 43, run the
+are live, and main's checks fail from then until the merge. Order, once the owner has said yes: push the 44, run the
 checks again, merge at once. With these builds the resorts and connections tests passed on the trial merge
 (cranmore-mountain and kals-matrei were added after it; cranmore passed both tests alone on ne2).
 
