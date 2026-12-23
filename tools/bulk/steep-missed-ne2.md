@@ -28,7 +28,7 @@ of 45 %.** Moving a line 10 or 15 m in any direction takes at most 8 points off 
 ## Raised one colour, as a guess: copies on the preview
 
 No resort source was read for these. "As a guess" means that the app says the rating is unconfirmed and directions count the line one level harder still.
-Marks such as "not on the resort's list" are kept. A rebuild would lose these: they need `way_levels` (or the official file) first.
+Marks such as "not on the resort's list" are kept. What a rebuild does to them: see below.
 
 | Mountain | Build | Way | Name | Length m | Average % | Steepest 50 / 100 m % | Old | New |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -68,25 +68,42 @@ Marks such as "not on the resort's list" are kept. A rebuild would lose these: t
 | yuzawa-park-yuzawa-paku-suki-ba | 65ff4e3a5a9a | 504416210 |  | 360 | 30.3 | 46 / 42 | green | red |
 | yuzawa-park-yuzawa-paku-suki-ba | 65ff4e3a5a9a | 504416211 |  | 601 | 29.8 | 53 / 45 | green | red |
 
+### Ten more, decided by the controller later that day
+
+Named runs. The first nine are on mountains whose own list nobody has read: raised one level as a guess until somebody reads it, and
+**the resort's own rating then replaces the guess.** Variante Poutran is on the live map plus this one change; the controller's own copy of
+that mountain (a1cc947e8509) is in preview/saved/alpe-d-huez-grand-domaine-a1cc947e8509.
+
+| Mountain | Build | Way | Name | Length m | Average % | Steepest 50 / 100 m % | Old | New |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| estacio-de-muntanya-vall-de-nuria | ac4243ded00b | 296950381 | Coma del Clot | 353 | 30.8 | 41 / 37 | blue | red |
+| macugnaga-moro | c9830ca5c431 | 467792569 | Meccia | 2782 | 33.2 | 65 / 61 | red | black |
+| minowa | 112e4efd4b33 | 257209493 | サンダンス | 344 | 39.5 | 62 / 61 | red | black |
+| miyagi-zao-shiroishi | 70dcc1271ded | 481606076 | Dコース | 492 | 40.0 | 65 / 60 | red | black |
+| mount-lyford-alpine | fadc21f08ed0 | 296388590 | Thriller | 553 | 37.0 | 62 / 61 | blue | black |
+| resort-heilongjiang-c1de4b | 3845d210d6c1 | 640840697 | Crystal | 638 | 31.5 | 42 / 41 | green | red |
+| rosskopf | d210705ff85b | 672331477 | Talabfahrt - Discesa valle | 1843 | 27.6 | 80 / 62 | red | black |
+| sun-valley-dollar-mountain | ceca05aaabad | 776091016 | Joint Venture | 389 | 32.7 | 47 / 40 | green | blue |
+| tarmaby | 15ed60220f81 | 662450306 | Granbacken | 1088 | 27.6 | 58 / 56 | blue | red |
+| alpe-d-huez-grand-domaine | 44aac55bef8e | 1219500862 | Variante Poutran | 277 | 19.3 | 53 / 48 | blue | red |
+
+### Keeping them at a rebuild
+
+- 25 lines on 23 mountains with a ratings file: `do_merge.py` writes them from `raised-ne2.json` as `way_ratings` with `unconfirmed`. `way_levels`
+  would keep the old colour, and here the colour changes too.
+- 20 lines on 18 mountains without one: pigadia, leysin, meraker, prali, rldal, strandafjellet, sunnmrsalpane, togari-onsen, yuzawa-park and the
+  nine above. **Do not write a small ratings file for them:** `verify_exists.py` takes any file as the resort's full list, also one marked
+  `"partial"`, and would hide unlisted runs. Until that is changed, a rebuild loses these raises; put them back by hand.
+
 ## Steep enough, but not changed
 
 | Mountain | Way | Name | Length m | Average % | Steepest 50 / 100 m % | Colour | Why |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| alpe-d-huez-grand-domaine | 1219500862 | Variante Poutran | 277 | 19.3 | 53 / 48 | blue | the preview holds another waiting copy of this map (2026-12-21), not touched; to be raised with it |
-| estacio-de-muntanya-vall-de-nuria | 296950381 | Coma del Clot | 353 | 30.8 | 41 / 37 | blue | a named run on a mountain whose own list nobody has read yet: read that first |
 | goldeck | 328854961 | Bärnbissabfahrt | 1284 | 31.5 | 42 / 40 | blue | stays blue, already a guess: blue on the resort's map of 2022-23 |
 | groarltal-dorfgastein | 179001992 | Familien | 904 | 27.3 | 50 / 48 | blue | stays: the resort lists four runs "Familienabfahrt …", all blue; which one this is needs its map |
 | les-contamines | 29181728 | Variante Boulevard | 820 | 16.7 | 71 / 47 | blue | stays: the resort lists a blue "Variante"; whether it is this one needs its map |
-| macugnaga-moro | 467792569 | Meccia | 2782 | 33.2 | 65 / 61 | red | a named run on a mountain whose own list nobody has read yet: read that first |
-| minowa | 257209493 | サンダンス | 344 | 39.5 | 62 / 61 | red | a named run on a mountain whose own list nobody has read yet: read that first |
-| miyagi-zao-shiroishi | 481606076 | Dコース | 492 | 40.0 | 65 / 60 | red | a named run on a mountain whose own list nobody has read yet: read that first |
-| mount-lyford-alpine | 296388590 | Thriller | 553 | 37.0 | 62 / 61 | blue | a named run on a mountain whose own list nobody has read yet: read that first |
 | murren-schilthorn | 373695816 |  | 3877 | 20.0 | 68 / 67 | red | right: the resort's no. 3, red (`tools/official`) |
-| resort-heilongjiang-c1de4b | 640840697 | Crystal | 638 | 31.5 | 42 / 41 | green | a named run on a mountain whose own list nobody has read yet: read that first |
-| rosskopf | 672331477 | Talabfahrt - Discesa valle | 1843 | 27.6 | 80 / 62 | red | a named run on a mountain whose own list nobody has read yet: read that first |
 | saalbach | 31865569 | Bergeralmabfahrt | 411 | 33.2 | 41 / 38 | blue | stays: the pieces above and below are the resort's own blue run of the same name |
-| sun-valley-dollar-mountain | 776091016 | Joint Venture | 389 | 32.7 | 47 / 40 | green | a named run on a mountain whose own list nobody has read yet: read that first |
-| tarmaby | 662450306 | Granbacken | 1088 | 27.6 | 58 / 56 | blue | a named run on a mountain whose own list nobody has read yet: read that first |
 
 ## Steep for their colour, below the limit: where to look next
 
