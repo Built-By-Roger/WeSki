@@ -1,6 +1,8 @@
 """Tests for tools/join_edits.py: python3 -m unittest discover -s tools -p 'test_*.py'"""
 import os, sys, unittest
 
+from shapely.geometry import LineString
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import join_edits  # noqa: E402
 
@@ -282,6 +284,27 @@ class JoinLevels(unittest.TestCase):
         m = mountain()
         with self.assertRaisesRegex(SystemExit, "join_levels"):
             join_edits.apply({"drop_joins": [ENTRY], "join_levels": [{**ENTRY, "level": 2}]}, *m, same, lambda n: 0, app="reads join_levels")
+
+
+class HikeFromATop(unittest.TestCase):
+    """A walk along a ridge goes from the top of one run to the top of the next, not from partway down it."""
+    # A falls away from the ridge and bends back under B's top, so its nearest point to B is halfway down
+    A = {"line": LineString([(0, 0), (50, -60), (100, -60)])}
+    B = {"line": LineString([(120, 0), (120, -200)])}
+
+    def test_from_the_nearest_point_as_before(self):
+        wa, at, wb, top = join_edits.hike([self.A], [self.B])
+        self.assertEqual((wa, wb, top), (self.A, self.B, (120, 0)))
+        self.assertEqual(at, top)      # the build cuts A where it is nearest to this place
+
+    def test_from_the_top(self):
+        wa, at, wb, top = join_edits.hike([self.A], [self.B], from_top=True)
+        self.assertEqual((at, top), ((0, 0), (120, 0)))
+
+    def test_the_pieces_whose_tops_are_nearest(self):
+        far = {"line": LineString([(-500, 0), (110, -10)])}
+        wa, at, _, _ = join_edits.hike([far, self.A], [self.B], from_top=True)
+        self.assertIs(wa, self.A)
 
 
 if __name__ == "__main__":

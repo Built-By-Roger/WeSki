@@ -923,16 +923,16 @@ def main():
             # reached on foot along a ridge. Directions show it as a walk, in both directions.
             cb = [w for w in gw if w["k"] == "p" and run_is(w, b_name[6:])]
             assert b_name.startswith("trail:") and cb, f"links: no trail named {b_name[6:]!r}"
-            if a_name.startswith("trail:"):       # from the point of run A nearest to where B starts
-                ca = [w for w in gw if w["k"] == "p" and run_is(w, a_name[6:])]
-                assert ca, f"links: no trail named {a_name[6:]!r}"
-                fa = lambda w, p: w["line"].distance(p)
+            if a_name.startswith("trail:"):       # from the point of run A nearest to where B starts, or "(top)" from A's top
+                an = a_name[6:].removesuffix(" (top)")
+                ca = [w for w in gw if w["k"] == "p" and run_is(w, an)]
+                assert ca, f"links: no trail named {an!r}"
+                wa, at, wb, top = join_edits.hike(ca, cb, from_top=a_name.endswith(" (top)"))
+                start = cut(wa, at)
             else:
                 A = ends[a_name]
-                ca, fa = [None], lambda w, p: Point(A["x"], A["y"]).distance(p)
-            wb, wa = min(((b, a) for b in cb for a in ca), key=lambda ba: fa(ba[1], Point(ba[0]["line"].coords[0][:2])))
-            top = wb["line"].coords[0][:2]
-            start = cut(wa, top) if wa else A["n"]
+                wb = min(cb, key=lambda w: Point(A["x"], A["y"]).distance(Point(w["line"].coords[0][:2])))
+                top, start = wb["line"].coords[0][:2], A["n"]
             links.append((start, cut(wb, top), "w", True))
             continue
         if a_name.startswith("trail:") and a_name.endswith(" (bottom)"):

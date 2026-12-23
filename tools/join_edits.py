@@ -10,6 +10,8 @@ All stop the build when they no longer fit the map, so that a rebuild never lose
 import math
 import os
 
+from shapely.geometry import Point
+
 NEAR = 15.0   # metres an end may lie from the place given: a line redrawn a little is still the same join
 SAME = 5.0    # metres two joins of the same runs may lie apart and still be the same one
 SHORT = 25.0  # metres of made-up join that are only the gap between two lines, not a way down of its own,
@@ -29,6 +31,16 @@ def reach(edges, starts, back=False):
                 seen.add(n)
                 todo.append(n)
     return seen
+
+
+def hike(ca, cb, from_top=False):
+    """A walk (config `links`, "hike") from run A to the top of run B, as (piece of A, place on it, piece of B, its top).
+    From the point of A nearest to that top, or from the top of A: along a ridge the runs start one after another, and the
+    nearest point of A is partway down it. The lines are drawn from the top."""
+    top = lambda w: w["line"].coords[0][:2]
+    away = lambda a, b: Point(top(a)).distance(Point(top(b))) if from_top else a["line"].distance(Point(top(b)))
+    wa, wb = min(((a, b) for b in cb for a in ca), key=lambda ab: away(*ab))
+    return wa, top(wa) if from_top else top(wb), wb, top(wb)
 
 
 def _named(key, x, what):

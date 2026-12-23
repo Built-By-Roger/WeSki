@@ -51,22 +51,6 @@
  },
  "links": [
   [
-   "Eagle Express (top)",
-   "trail:Gold Digger"
-  ],
-  [
-   "Eagle Express (top)",
-   "trail:Paydirt"
-  ],
-  [
-   "Eagle Express (top)",
-   "trail:D1 Trees"
-  ],
-  [
-   "Boomerang (top)",
-   "trail:Copper Glades"
-  ],
-  [
    "trail:Boomerang (bottom)",
    "trail:Crikey"
   ],
@@ -91,9 +75,32 @@
   [
    "trail:West Basin (bottom)",
    "trail:Dingo"
+  ],
+  [
+   "trail:Boomerang (top)",
+   "trail:Billabong",
+   "hike"
+  ],
+  [
+   "trail:Billabong (top)",
+   "trail:Copper",
+   "hike"
+  ],
+  [
+   "trail:Copper (top)",
+   "trail:Paydirt",
+   "hike"
   ]
  ],
- "links_notes": "2024-25 trail map (skimap.org 30655): Gold Rush Glades (Gold Digger, Paydirt) lie west of the summit and are skied to from the top of Eagle Express; D1 Trees from the same top; the Outback glades (Copper Glades) from the top of Boomerang; the run Boomerang stops 48 m short of Crikey; the other Gold Rush glades (Slag Heap, Hot Shots, Tailings) and Fools Gold start along the same ridge as Paydirt, a little lower; West Basin stops 53 m above Dingo",
+ "links_notes": {
+  "why": "Mount Washington 2024-25 trail map (mountwashington.ca, alpine-2025-trail-map.pdf), read 2026-12-23 by two readers, one of them blind. Nothing is drawn to any of these runs from the top of Eagle Express: the earlier note that they are reached from there was wrong, and those links are out.",
+  "trail:Boomerang (top) -> trail:Billabong": "Billabong starts on the crest a short way along from the chair. 174 m, up 25 m, no ground over 30 degrees. The chair and the runs are sure; the walk itself has no line on the map.",
+  "trail:Billabong (top) -> trail:Copper": "Copper is the next on the crest: 106 m, down 10 m.",
+  "trail:Copper (top) -> trail:Paydirt": "a black line runs along the crest to Paydirt and Gold Digger: 76 m, down 18 m.",
+  "trail:Paydirt": "Slag Heap, Hot Shots and Tailings start one after another further along the same crest; the map draws Fools Gold from the bottom of Paydirt.",
+  "not joined": "The Miner, Midas and Bonanza have a cliff area marked right above them and no way in is drawn; the app reaches them by cutting across from Billabong. D1 Trees and Beggars Canyon are not printed on the map: no way to them. Copper Glades: no way shown.",
+  "older": "the run Boomerang stops 48 m short of Crikey; West Basin stops 53 m above Dingo"
+ },
  "way_names": {
   "66362475": "Upper Rick's Ride",
   "66362479": "Lower Rick's Ride",
@@ -105,12 +112,98 @@
   "1448121213": "Sun Road"
  },
  "join_levels": [
-  {"ends": [[1560744208, [-125.301751, 49.758285]], [769199967, [-125.30099, 49.75787]]], "level": 3, "reason": "Sucker Chutes straight to Boomerang, 72 m, falling at up to 13 degrees on a hillside of up to 37: harder than the runs it joins, but the only way on there that we have", "source": "2026-12-23, session hand-check-aerial: measured on the terrain; no resort map read"},
-  {"ends": [[769199968, [-125.296255, 49.760904]], [1562608183, [-125.295808, 49.760761]]], "level": 3, "reason": "Crikey straight to Head Wall, 36 m, falling at up to 22 degrees on a hillside of up to 36: harder than the runs it joins, but the only way on there that we have", "source": "2026-12-23, session hand-check-aerial: measured on the terrain; no resort map read"},
-  {"ends": [[66339684, [-125.296209, 49.752443]], [894671701, [-125.304241, 49.759935]]], "level": 3, "reason": "Eagle Express (top) straight to Gold Digger, 1014 m, falling at up to 39 degrees on a hillside of up to 41: harder than the runs it joins, but the only way on there that we have", "source": "2026-12-23, session hand-check-aerial: measured on the terrain; no resort map read"},
-  {"ends": [[66339684, [-125.296209, 49.752443]], [1368457985, [-125.292891, 49.756318]]], "level": 3, "reason": "Eagle Express (top) straight to D1 Trees, 493 m, falling at up to 41 degrees on a hillside of up to 42: harder than the runs it joins, but the only way on there that we have", "source": "2026-12-23, session hand-check-aerial: measured on the terrain; no resort map read"},
-  {"ends": [[66339704, [-125.304616, 49.755136]], [1359488020, [-125.299, 49.762914]]], "level": 3, "reason": "Boomerang (top) straight to Copper Glades, 955 m, falling at up to 34 degrees on a hillside of up to 36: harder than the runs it joins, but the only way on there that we have", "source": "2026-12-23, session hand-check-aerial: measured on the terrain; no resort map read"},
-  {"ends": [[769199967, [-125.296792, 49.761222]], [769199968, [-125.296511, 49.760828]]], "level": 3, "reason": "Boomerang straight to Crikey, 48 m, falling at up to 11 degrees on a hillside of up to 38: harder than the runs it joins, but the only way on there that we have", "source": "2026-12-23, session hand-check-aerial: measured on the terrain; no resort map read"},
-  {"ends": [[1359468009, [-125.295054, 49.752698]], [1560744562, [-125.29477, 49.753986]]], "level": 3, "reason": "Harry's Trees straight to North Bowl, 145 m, falling at up to 38 degrees on a hillside of up to 42: harder than the runs it joins, but the only way on there that we have", "source": "2026-12-23, session hand-check-aerial: measured on the terrain; no resort map read"}
- ]
+  {
+   "ends": [
+    [
+     1560744208,
+     [
+      -125.301751,
+      49.758285
+     ]
+    ],
+    [
+     769199967,
+     [
+      -125.30099,
+      49.75787
+     ]
+    ]
+   ],
+   "level": 3,
+   "reason": "Sucker Chutes straight to Boomerang, 72 m, falling at up to 13 degrees on a hillside of up to 37: harder than the runs it joins, but the only way on there that we have",
+   "source": "2026-12-23, session hand-check-aerial: measured on the terrain; no resort map read"
+  },
+  {
+   "ends": [
+    [
+     769199968,
+     [
+      -125.296255,
+      49.760904
+     ]
+    ],
+    [
+     1562608183,
+     [
+      -125.295808,
+      49.760761
+     ]
+    ]
+   ],
+   "level": 3,
+   "reason": "Crikey straight to Head Wall, 36 m, falling at up to 22 degrees on a hillside of up to 36: harder than the runs it joins, but the only way on there that we have",
+   "source": "2026-12-23, session hand-check-aerial: measured on the terrain; no resort map read"
+  },
+  {
+   "ends": [
+    [
+     769199967,
+     [
+      -125.296792,
+      49.761222
+     ]
+    ],
+    [
+     769199968,
+     [
+      -125.296511,
+      49.760828
+     ]
+    ]
+   ],
+   "level": 3,
+   "reason": "Boomerang straight to Crikey, 48 m, falling at up to 11 degrees on a hillside of up to 38: harder than the runs it joins, but the only way on there that we have",
+   "source": "2026-12-23, session hand-check-aerial: measured on the terrain; no resort map read"
+  },
+  {
+   "ends": [
+    [
+     1359468009,
+     [
+      -125.295054,
+      49.752698
+     ]
+    ],
+    [
+     1560744562,
+     [
+      -125.29477,
+      49.753986
+     ]
+    ]
+   ],
+   "level": 3,
+   "reason": "Harry's Trees straight to North Bowl, 145 m, falling at up to 38 degrees on a hillside of up to 42: harder than the runs it joins, but the only way on there that we have",
+   "source": "2026-12-23, session hand-check-aerial: measured on the terrain; no resort map read"
+  }
+ ],
+ "lift_unloading": {
+  "66339704": {
+   "at": [
+    -125.302117,
+    49.757053
+   ],
+   "why": "Mount Washington 2024-25 trail map (mountwashington.ca, alpine-2025-trail-map.pdf), read 2026-12-23 by two readers, one of them blind: both sheets end the Boomerang chair on the ridge, where Boomerang, Dingo, Boom Glades, Gateway Glades and Mangroves start (11 to 78 m on our lines). The chair loads at both feet: at the lake and on the front side. Needs the build change \"get off here\" (#658): do not rebuild this mountain before it."
+  }
+ }
 }

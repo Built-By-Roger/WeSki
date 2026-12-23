@@ -83,6 +83,9 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
 - Config `links` take a third element `"hike"`: `["<lift> (top)", "trail:X", "hike"]` walks from the lift end to the
   top of X (both ways), for hike-to terrain (Keystone's bowls, Park City's Jupiter and Pinecone ridges, Whiteface's
   Slides). Directions show it as a walk.
+  From a run, `["trail:A", "trail:X", "hike"]` starts at the point of A nearest X's top, and
+  `["trail:A (top)", "trail:X", "hike"]` at A's top: for runs that start one after another along a ridge (James Peak at
+  Powder Mountain), where the nearest point lies partway down A and the walk would cross the steep side.
 - `two_way_lifts` in a resort config marks a lift that carries skiers both ways (Zermatt's Rote Nase). OpenStreetMap's
   `oneway=no` counts too, except with `oneway:conditional=yes @ winter` (Kappl's Alblittbahn: one-way in winter).
 - Lifts directions never use as drawn (#662, `src/routing.js`, on live maps without a rebuild): a carpet or surface lift
