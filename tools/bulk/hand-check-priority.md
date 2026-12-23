@@ -489,4 +489,4 @@ Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Jinshanl
 (`hillberg`), Kolašin 1600 (`kolasin-1600`, done), Fanpark Bobrovy Log (`fanpark-bobrovy-log`), Gorny Vozdukh
 (`gorny-vozdukh-mountain-air`), Blåsjöns Fjällanläggning (`blasjons-fjallanlaggning`), Huaibei
 (`beijing-huaibei-international`), Lagorai (`lagorai`), Khabarskoye (`resort-nizhny-novgorod`) and Le Chazelet
-(`le-chazelet`).
+(`le-chazelet`, done, no change).
