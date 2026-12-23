@@ -42,6 +42,21 @@ describe('what directions keep between questions', () => {
     expect(r.wayOn({ node: 0 }, opts).steps.map((s) => s.name)).toContain('Long Way');
   });
 
+  it('gives someone standing on a left-out link a way, also after it was left out for someone else', () => {
+    // a 200 m link at about 39 degrees between two green runs, and the lift below them
+    const nodes = [[0, 0, 1160], [200, 0, 1000], [200, 1600, 900], [200, 3000, 1500]];
+    const edges = [{ a: 0, b: 1, k: 'x', r: -1, len: 200 }, { a: 1, b: 2, k: 'p', r: 0, len: 1600 }, { a: 2, b: 3, k: 'l', r: 0, len: 1500 }]
+      .map((e) => ({ bi: false, ...e, pts: [...nodes[e.a].slice(0, 2), ...nodes[e.b].slice(0, 2)] }));
+    const small = { trails: [{ id: 0, name: 'Home', d: 0 }], lifts: [{ id: 0, name: 'Chair', dur: 400 }], graph: { nodes, edges } };
+    const r = new Router(small, { elev: (x) => 1160 - 0.8 * Math.min(200, Math.max(0, x)) });
+    const opts = { maxDiff: 0, closed: new Set(), tol: 'none' };
+    for (let again = 0; again < 2; again++) {
+      expect(r.route({ node: 0 }, { node: 2 }, opts).ok).toBe(false);
+      const on = r.route({ x: 100, y: 0 }, { node: 2 }, opts), to = r.route({ node: 0 }, { x: 100, y: 0 }, opts);
+      expect([on.ok, on.over.length, to.ok, to.over.length]).toEqual([true, 1, true, 1]);
+    }
+  });
+
   it('finds the nearest runs as a look at every edge does', () => {
     const r = new Router(R, geo), all = new Router(R, geo);
     all.boxes = new Float64Array(4 * all.edges.length).map((_, i) => (i % 2 ? Infinity : -Infinity));   // no edge is skipped for being far
