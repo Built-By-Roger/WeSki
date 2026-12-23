@@ -60,14 +60,31 @@ describe('ski joins measured on the terrain (#657)', () => {
     expect(black.ok && black.over).toEqual([]);
   });
 
-  it('a long steep join no harder than the runs it links counts like them: above the limit, not left out', () => {
-    // the runs at both ends are black: the 33 degree join is as hard as they are
+  it('a long steep join no steeper than the runs it links counts as their level: above the limit, not left out', () => {
+    // run "Home" (black) is given a line of its own that falls at 35 degrees: the 33 degree join counts black, like it
     const { R } = map({ len: 200, drop: 130 });
-    R.trails[0].d = 2; R.trails[1].d = 2;
-    const geo = { elev: (x, y) => (Math.abs(y - 1500) < 1 && x >= 0 && x <= 200 ? 1300 - (130 * x) / 200 : 1300) };
+    R.trails[1].d = 2;
+    R.trails[1].pts = [300, 1400, 300, 1200];
+    const geo = (k) => ({
+      elev: (x, y) => (Math.abs(y - 1500) < 1 && x >= 0 && x <= 200 ? 1300 - (130 * x) / 200 : Math.abs(x - 300) < 1 ? 1000 + k * (y - 1200) : 1300),
+    });
+    const r = new Router(R, geo(0.7)).route({ node: 2 }, { node: 0 }, at(0));
+    expect(r.ok).toBe(true);
+    const j = r.steps.find((s) => s.kind === 'join');
+    expect(j.over).toBe(true);
+    expect(j.lvl).toBe(2);
+    // the same black run, but gentle: the join is steeper than every run it links, so it is left out
+    expect(new Router(R, geo(0.1)).route({ node: 2 }, { node: 0 }, at(0)).ok).toBe(false);
+  });
+
+  it('a join just steeper than its threshold, on a run as steep as itself, counts as that run (Sölden, run 50)', () => {
+    // green runs on both sides fall at 25 degrees; the 21 degree join between them is green like them
+    const { R } = map({ len: 60, drop: 23 });
+    R.trails[0].pts = [0, 1600, 0, 1500];
+    const geo = { elev: (x, y) => (Math.abs(y - 1500) < 1 && x >= 0 && x <= 60 ? 1300 - (23 * x) / 60 : x === 0 && y > 1500 ? 1300 + 0.47 * (y - 1500) : 1300) };
     const r = new Router(R, geo).route({ node: 2 }, { node: 0 }, at(0));
     expect(r.ok).toBe(true);
-    expect(r.steps.find((s) => s.kind === 'join').over).toBe(true);
+    expect(r.over).toEqual([]);
   });
 
   it('… and the route takes a listed run instead when there is one', () => {

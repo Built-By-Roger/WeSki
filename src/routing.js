@@ -34,14 +34,14 @@ export function notForSkiers(L) {
 
 // ---- ski joins (#657): the straight lines the map build adds where a run stops short of the next run or lift ----
 // Measured on the terrain along their whole line, never treated as a listed run: one that climbs is walked (or not used),
-// and one steeper than the skier's level is left out when it is long and harder than the runs it links; otherwise
-// (a short one where a lift ends beside its run, or one no steeper than its runs) it is used only as a last resort,
-// with the usual "above your limit" warning.
+// and one no steeper than a run it links counts as that run's level. One steeper than every run it links is rated by
+// its own steepness: left out above the skier's level when it is long, and when short (where a lift ends beside its
+// run) used only as a last resort with the usual "above your limit" warning.
 const JOIN_STEP = 5;                // metres between height samples along a join
 const JOIN_WINDOW = 30;             // steepness of a join: its steepest 30 m, as tools/steepness.py measures a run's
 export const JOIN_WALK_UP = 5;      // a join climbing more than this (metres, the way it is travelled) is walked
 export const JOIN_MAX_UP = 40;      // ... and one climbing more than this is not used at all
-export const JOIN_LONG = 50;        // longer than this, above the skier's level and harder than its runs: left out
+export const JOIN_LONG = 50;        // longer than this, above the skier's level and steeper than its runs: left out
 export const JOIN_MENTION = 50;     // a join this long, or above the limit, is its own step ("link off the marked runs")
 export const JOIN_DEG = [20, 30, 38];   // steepest 30 m (degrees) a join may have at a green, blue or black limit
 
@@ -137,10 +137,18 @@ export class Router {
       this._addPieces(e.k === 'x' && geo ? { ...e, jp: this._joinProfile(e) } : e);
     }
     if (geo) {
-      // the level of the hardest run at each end of a join: a join no steeper than the runs it links is skied like them
-      const lvl = new Map(), mark = (n, v) => lvl.set(n, Math.max(lvl.get(n) ?? -1, v));
-      for (const e of this.edges) if (e.k === 'p') { mark(e.a, this.level(e.r)); mark(e.b, this.level(e.r)); }
-      for (const e of this.edges) if (e.k === 'x' && e.jp) e.jp.ends = Math.max(lvl.get(e.a) ?? -1, lvl.get(e.b) ?? -1);
+      // A join no steeper than a run it links counts as that run's level (the easiest such run); one steeper than every
+      // run it links is rated by its own steepness (JOIN_DEG) and marked `harder`.
+      const runs = new Map(), mark = (n, r) => (runs.get(n) || runs.set(n, new Set()).get(n)).add(r);
+      for (const e of this.edges) if (e.k === 'p') { mark(e.a, e.r); mark(e.b, e.r); }
+      for (const e of this.edges) {
+        if (e.k !== 'x' || !e.jp) continue;
+        const like = [...new Set([...(runs.get(e.a) || []), ...(runs.get(e.b) || [])])]
+          .filter((r) => this._runPitch(r) >= e.jp.pitch).map((r) => this.level(r));
+        const own = joinLevel(e.jp.pitch);
+        e.jp.lvl = like.length ? Math.min(own, ...like) : own;
+        e.jp.harder = !like.length;
+      }
       this._addCrossings();
     }
     this.out = this.nodes.map(() => []);
@@ -185,6 +193,16 @@ export class Router {
       steep = Math.max(steep, Math.abs(z[j] - z[i]) / (s[j] - s[i]));
     }
     return { up, down, pitch: (Math.atan(steep) * 180) / Math.PI, len: total };
+  }
+
+  /** A run's steepest 30 m in degrees, measured like a join's (memoised). */
+  _runPitch(r) {
+    this._pitch ??= new Map();
+    if (!this._pitch.has(r)) {
+      const t = this.resort.trails[r];
+      this._pitch.set(r, t?.pts?.length >= 4 ? this._joinProfile({ pts: t.pts }).pitch : 0);
+    }
+    return this._pitch.get(r);
   }
 
   /** Terrain along a straight line: climb pieces, steepest side slope (degrees) and how far it strays from an even grade. */
@@ -334,10 +352,10 @@ export class Router {
         const tw = len / WALK_SPEED + up * WALK_CLIMB;
         return { t: tw, c: tw * WALK_COST, up, band: -1, walk: true };
       }
-      const level = joinLevel(j.pitch), over = level - (opts.maxDiff ?? 3);
+      const over = (j.lvl ?? joinLevel(j.pitch)) - (opts.maxDiff ?? 3);
       if (over <= 0) return { t, c: t, up: 0, band: -1 };
-      // a long join harder than the runs it links is left out; one no harder than them counts like a run above the limit
-      if (j.len > JOIN_LONG && level > (j.ends ?? -1)) return null;
+      // a long join steeper than every run it links is left out; any other counts like a run above the limit
+      if (j.len > JOIN_LONG && j.harder !== false) return null;
       return { t, c: t * OVER_PENALTY * 4 ** (over - 1), up: 0, band: -1 };
     }
     // a trail
@@ -589,7 +607,7 @@ export class Router {
       else if (e.k === 'x' && m.walk) { walk.push(seg.slice()); push('walk', null, -1, -1, len, m, seg); }
       else if (e.k === 'x' && m.up > 1) push('up', null, -1, -1, len, m, seg);
       // a long join, or one above the limit, is said: it is not a listed run (#657)
-      else if (e.k === 'x' && e.jp && (e.jp.len >= JOIN_MENTION || joinLevel(e.jp.pitch) > max)) push('join', null, -1, -1, len, m, seg, joinLevel(e.jp.pitch));
+      else if (e.k === 'x' && e.jp && (e.jp.len >= JOIN_MENTION || (e.jp.lvl ?? joinLevel(e.jp.pitch)) > max)) push('join', null, -1, -1, len, m, seg, e.jp.lvl ?? joinLevel(e.jp.pitch));
       else if (e.k === 'x' && last) { last.dist += len; last.time += m.t; last.end = [seg[seg.length - 2], seg[seg.length - 1]]; }
       else if (e.k === 'x') push('link', null, -1, -1, len, m, seg);
       else if (e.k === 'p') push('ski', this.resort.trails[e.r].name || 'Connector trail', e.r, this.resort.trails[e.r].d, len, m, seg);
