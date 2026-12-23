@@ -533,7 +533,7 @@ Charmant Hiuchi Snow (`charmant-hiuchi-snow`, three runs harder, on the preview)
 Dalirnir tveir (`dalirnir-tveir`, done by ne2),
 Station de ski du Mont-Bellevue (`de-du-mont-bellevue`, done by ne2),
 Elatohori (`elatohori`, done by ne2),
-Hohwald Beatenberg (`hohwald-beatenberg`, done by ne2).
+Hohwald Beatenberg (`hohwald-beatenberg`, two carpet pieces green to blue, on the preview).
 
 Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Yawata Highland 191 (`191-yawata-highland-191`),
 3-5 Pigadia (`3-5-3-5-pigadia`),
