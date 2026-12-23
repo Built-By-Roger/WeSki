@@ -16,7 +16,7 @@ Which runs does no lift lead to, from which runs does no lift follow, and which 
 - **About half are plainly true.** The biggest group by far (177) starts above the lifts and is reached on foot, and 47 end in a village or at a car park. For these the map is right.
 - **Nine mountains have a clear fault**, with 27 runs and 2 lifts. They are in the rebuild queue (rows 404 to 412), each with a check.
 - **Directions still answer in most cases.** When nothing better exists, the app offers the way with the least climbing, so the skier sees a long walk rather than "no way". At Park City it proposes a walk of 2,986 m to runs that a gondola station serves.
-- **The 367 runs on long joins** are counted only. They look reachable today and stop being so if ne1's change (#657) stops those joins from counting. They stay out of the queue.
+- **The 367 runs on long joins** are counted only (list: `reach-long-joins.txt`). They look reachable today and stop being so if ne1's change (#657) stops those joins from counting. They stay out of the queue.
 - **Lifts:** 99 are beginner carpets or tubing lifts under 300 m (fine), 37 are lifts without a run on our map, 5 have a run near them that is not joined.
 
 ## The nine clear faults
