@@ -88,8 +88,5 @@
   "Hahnbaumlift": "rule: not joined to the rest of the lifts on the map",
   "Tellerlift Hetzenbichl": "rule: not joined to the rest of the lifts on the map",
   "speedyjet": "rule: not joined to the rest of the lifts on the map"
- },
- "drop_ways": {
-  "1077895653": "Rodelbahn Jet: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
  }
 }

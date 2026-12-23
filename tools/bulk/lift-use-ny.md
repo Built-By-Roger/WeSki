@@ -101,7 +101,9 @@ toboggans. The copies below hide only that lift; nothing else on the map changes
 and comes out when the app version with #662 is released. With the lift hidden, no sampled trip lost its route.
 Le Semnoz (Remonte Luge, 257006499) is the 41st: another session's rebuild is waiting on the preview, so it has no copy.
 Selwyn's waiting rebuild hides it too (75e5d33d2a3a, which replaces 196cca0b2a64).
-Least certain, by name only: Kreischberg Tubinglift, Todtnauberg Rodellift and Snow Space Salzburg Rodelbahn Jet.
+Withdrawn: Kreischberg Tubinglift (404696395), Todtnauberg Rodellift (554995656) and Snow Space Salzburg Rodelbahn Jet
+(1077895653). The name was the only reason, no resort source says skiers may not use them, so their hide is out of the config
+again and their copies (098416182545, 0f848989d788, 4f883ae94847) must not go live.
 
 | Map | Copy | Lift hidden (way) |
 | --- | --- | --- |
@@ -116,7 +118,6 @@ Least certain, by name only: Kreischberg Tubinglift, Todtnauberg Rodellift and S
 | harper-mountain | 38ccbe07452f | Tube Tow (1100753271) |
 | heavenly | 44e369c82ab3 | Tubing Hill (313466728) |
 | hundle-thalkirchdorf | 4da219eb1701 | Sommerrodelbahn Hündle (26821856) |
-| kreischberg | 098416182545 | Tubinglift (404696395) |
 | magic-mountain | fc3c100632b8 | Tubing Park Tow (233126116) |
 | mcintyre | b15540d7adef | Tubing Carpet (361567289) |
 | mijanes-donezan | ad6e72157dd1 | Luges (265426327) |
@@ -133,14 +134,12 @@ Least certain, by name only: Kreischberg Tubinglift, Todtnauberg Rodellift and S
 | selwyn-snow | 02519ee169c6 | Snowflake Tube Lift (258825570) |
 | silver-star-mountain | 0b7e09951097 | Tube Town Carpet (874484360) |
 | snow-king-mountain | 2bf9f9f62841 | King Tubes tow (1285965652) |
-| snow-space-salzburg | 4f883ae94847 | Rodelbahn Jet (1077895653) |
 | snow-trails | 09618024ed28 | Tubing Carpet (256777325) |
 | soda-springs | 9c4df0a8f702 | Tube Express (236772145) |
 | spirit-mountain | 815c28831484 | Tubing Hill Handle Tow (1470101407) |
 | stratton | 7107b091dc2c | Slider (Tube Park Lift) (1032762041) |
 | szczyrk-mountain | aaae6d876167 | Snowtubing (333498168) |
 | tegelbergbahn | 72568c46bbad | Sommerrodelbahn, Sommerrodelbahn (30159694, 262898270) |
-| todtnauberg | 0f848989d788 | Rodellift (554995656) |
 | vail | 57f42d3beb36 | Tubing Hill Lift (444879005) |
 | west-mountain | 90e3cef19dce | Tubing Carpet (256443056) |
 | willard-mountain | f6bb7bc5ba6e | Tube Lift (256617628) |
