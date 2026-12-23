@@ -1156,7 +1156,20 @@
   ]
  },
  "mammoth": {
-  "splits": [],
+  "splits": [
+   {
+    "way": 87096654,
+    "cut": [
+     -119.035698,
+     37.649318
+    ],
+    "at_m": 623,
+    "len_m": 706,
+    "upper": 3,
+    "lower": 1,
+    "run": "Main Park"
+   }
+  ],
   "easier": {},
   "pins": {},
   "names": {},

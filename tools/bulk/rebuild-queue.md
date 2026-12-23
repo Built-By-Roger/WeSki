@@ -173,6 +173,7 @@ something is unclear, so the errors in the first two parts are on the safe side.
 | 143 | Amden Arvenbüel (`amden-arvenbuel`) | unnamed (422718879, 644 m) at the Arven lift shows red | blue | tourist office's panorama, read twice | Saint Gallen, Switzerland | the extract | **ready** |
 | 144 | Station de ski du Mont-Bellevue (`de-du-mont-bellevue`) | 2 (355931431) and 4 (355931428, 355931424) show blue all the way | 2: blue to where 1A joins, green below; 4: green where it shares the arm of 3 | resort map 2024 | Quebec, Canada | two cuts | after the merge (ne2) |
 | 145 | Fukui Izumi (`fukui-izumi`) | unnamed (452684370) shows black all the way | the lower end carries no other level | resort map | Fukui Prefecture, Japan | a look; black stays without a source | after the merge (ne2) |
+| 418 | Mammoth Mountain (`mammoth`) | Main Park (87096654, 706 m) shows double black to its foot, so black skiers are warned on the last 83 m, which everyone uses to reach Unbound Express | cut 83 m above the foot: double black above, blue below, as Broadway and Forest Trail, which come out there. St. Moritz (green) comes in only beside the lift, and the 83 m fall about 20 %, so not green | the resort's 2026-27 brochure | California, USA | the extract | **ready** |
 
 ## 2. Wrong or missing names
 
