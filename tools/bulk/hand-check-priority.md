@@ -492,8 +492,8 @@ Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Jinshanl
 (`le-chazelet`, done, no change).
 
 Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Chaillol, Chalhòl (`chaillol-chalhol`, done, no change),
-Divisadero (Formerly Cerro El Fraile) (`divisadero-formerly-cerro-el-fraile`),
-Grand Sunpia Inawashiro (`grand-sunpia-inawashiro`),
+Divisadero (Formerly Cerro El Fraile) (`divisadero-formerly-cerro-el-fraile`, stays as live, not checked: the resort's own address does not answer and no other permitted source was found),
+Grand Sunpia Inawashiro (`grand-sunpia-inawashiro`, stays as live, not checked: no permitted source found; other sites say its lifts last ran in 2020),
 Cuiyunshan Galaxy (`resort-hebei-aad9d1`, stays as live, not checked: no permitted source found),
 Beijing Yuyang International (`beijing-yuyang-international`, stays as live, not checked: no permitted source found),
 Dry Hill (`dry-hill`, stays as live, not checked: the resort's site shows no trail map or run list),
@@ -501,3 +501,14 @@ Engstingen (`engstingen`, done, no change),
 Laiyuan Qishan Ski Resort (`resort-hebei-b2201b`, stays as live, not checked: no permitted source found),
 Duolemeidi Ski Resort (`resort-hebei-d6b4a4`, stays as live, not checked: no permitted source found),
 Kamenny Mys (`resort-khanty-mansi`, stays as live, not checked: no permitted source found).
+
+Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Anilio-Metsovo (`anilio-metsovo`),
+Arena Platoș (`arena-platos`),
+Brusson (`brusson`),
+Chamois (`chamois`),
+Didveli (`didveli`),
+Auronzo (`auronzo`),
+Ski&Bike Špičák (`bike-spicak`),
+Bílá, Bila (`bila-bila`),
+Bublava (`bublava`),
+Ski Center Stara planina (`center-stara-planina`).
