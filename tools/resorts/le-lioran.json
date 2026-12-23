@@ -50,5 +50,16 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "extra_trails": [
+  {
+   "name": "Piquet",
+   "pts": [
+    [2.718026, 45.090365],
+    [2.7186, 45.090225]
+   ],
+   "why": "48 m between ways 88279985 and 120324943: the resort's 2025-26 plan draws Piquet as one blue line from the top of the Rombière lift (read 2026-12-23). Leave out if OpenStreetMap has the piece"
+  }
+ ],
+ "keep_traced": ["Piquet"]
 }

@@ -106,6 +106,20 @@ A drawn piece is a stopgap: at the rebuild, look in the extract first and take t
 | Queyras – Arvieux | Les Grangettes (952761807) | 395 | not opened | | the map's host refuses automated clients |
 | Mont-Édouard | La Cache (997221443) | 394 | not opened | | robots.txt refuses us by name |
 | Christie Mountain, Boyne Mountain | their open ends | | not opened | | robots.txt refuses us, or the map does |
+| Zillertal Arena | 55b (1016657374) | 331 | confirmed, after the merge (ne1) | one blue line down to Gerlospass | 2026-27 plan, zillertalarena.com |
+| Zillertal Arena | Skiweg Zell am Ziller (1408555980) | 332 | not shown | no run of this name | same |
+| Snow Space Salzburg | Hirschkogel – blaue Abfahrt (125073196) | 336 | confirmed, after the merge (ne1) | one wide blue slope | 2026-27 plan, snow-space.com |
+| Snow Space Salzburg | Großunterbergabfahrt (550664427) | | fine | ends in the wide blue Hahnbaum slope | same |
+| Mount Washington | Crikey (769199968) | 362 | confirmed, after the merge (ne1) | opens into the slope beside Boomerang; the closed patches lie left and right of it | 2025 map, mountwashington.ca |
+| Le Lioran | Piquet (88279985) | 371 | confirmed, entry written | one blue line from the top of the Rombière lift | 2025-26 plan, lelioran.com |
+| Le Lioran | unnamed (551913647) | | not shown | no run there | same |
+| Hirmentaz | unnamed (315497111) | 377 | confirmed, entry written | 13 La Combe, red, down to the foot of the Frastaz chair. That chair is missing on our map: row 421 | 2024-25 plan, hirmentaz-bellevaux.com |
+| Jakobshorn | unnamed (551029608) | | not shown | the Bolgen slopes are not drawn one by one | plan of November 2026, davos.ch |
+| Mont Ripley | Certified (997586592) | 392 | confirmed, entry written | opens into Center Bowl. The T-Bar has a "Midway unload": row 422 | 2022 map, mtu.edu |
+| Breckenridge, Crested Butte, Kirkwood, Perisher, Mt. Brighton, Whistler | their open ends | 308 to 311, 322 to 330, 334, 368, 369, 389 | not opened | | Epic sites refuse us |
+| Big Sky, Taos, Crystal Mountain, Mt. Bachelor, Gore, La Thuile, Thredbo, Mt. Spokane, Poley, Anzère, Monte Pora, Hilltop | their open ends | 313, 345, 358, 359, 370, 376, 396 | not opened | | the site or the map's host refuses automated clients |
+| SkiWelt, Alpbachtal, Mayrhofen, Sölden, Zermatt | their open ends | 314, 335, 344 | not opened | | only an interactive map on another host, no plan to download |
+| Labrador | Upper Crossover (1333332806) | 393 | not opened | | the site does not answer |
 
 ## Stations partway, seen on the same maps
 
