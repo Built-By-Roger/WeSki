@@ -40,7 +40,9 @@ Mount Washington Alpine are ne1's (at Mount Washington up to 19 min).
 
 ## Not covered
 
-- `liftanlagen-oberwilhams` (103 m join) and `yuzawa-kogen` (125 m join out): no copy of the morning's directions found.
+- `yuzawa-kogen` (125 m join out): no copy of the morning's directions found.
+- `liftanlagen-oberwilhams` (103 m join) was compared later, with ne2's copy of 02:20 UTC: no trip gone, none much longer. The only change from lift to lift is
+  113 s to 129 s; trips to two unnamed blue runs now warn green and blue skiers, since they go over a red run.
 - `meraker-alpinsenter`, `strandafjellet-skisenter`, `sunnmrsalpane-skiarena-fjellseter`, `togari-onsen`, `yuzawa-park`: the same, but
   their lists of runs and lifts differ only by one or two unnamed runs raised one level.
 - `beijing-huaibei-international`, `kashimayari-snow`, `zao-onsen`: compared with the evening's ratings in both, the morning's are missing.
