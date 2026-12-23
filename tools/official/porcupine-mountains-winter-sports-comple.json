@@ -1,0 +1,41 @@
+{
+ "source": "the resort's run list (michigan.gov/skitheporkies, Trail status and snow report, read 2026-12-23) and its trail map PDF (same site, file changed 2025-08-22): green Easiest, blue More Difficult, black Most Difficult, double black Expert",
+ "fetched": "2026-12-23",
+ "runs": {
+  "Hidden Valley": 0,
+  "Sunset": 0,
+  "Bunny Slope": 0,
+  "Ridge Run": 1,
+  "Snow Valley": 1,
+  "Timber Trail": 1,
+  "Hiawatha": 1,
+  "Copper Run": 1,
+  "Cut-Over": 1,
+  "Superior View": 1,
+  "Hemlock": 1,
+  "Agate Run": 2,
+  "Cuyahoga": 2,
+  "Ojibway": 2,
+  "Porcupine Plunge": 3,
+  "The Jungle": 3,
+  "Crying Eagle (Agate Glades)": 3,
+  "Porcupine Glades": 3,
+  "Hemlock Glades": 3,
+  "Freeheel Life Glades (Hemlock Glades)": 3
+ },
+ "runs_note": "List and map agree on every run. Superior View is the resort's Superior Plunge (the only run between Porcupine Plunge and Hemlock). The map draws Ridge Run with a blue square on a black line; the typed list says blue as well",
+ "held_changes": "Cut-Over (1219076323) is black on the live map and blue in both sources: easier, so it comes with the rebuild",
+ "not_on_map_note": "The unnamed links 1219076306, 1219076320 (chairlift top to the foot of the Timber Trail lift), 1444377687, 1444377688 and 1449904590 are in neither source and keep the live rating",
+ "changes": [
+  {
+   "run": "Timber Trail",
+   "way": 1219076319,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's run list (michigan.gov/skitheporkies, Trail status and snow report, read 2026-12-23) and its trail map PDF (same site, file changed 2025-08-22): green Easiest, blue More Difficult, black Most Difficult, double black Expert",
+   "date": "2026-12-23",
+   "method": "typed list, same on the map; made harder",
+   "first_read_by": "hand-check session"
+  }
+ ]
+}
