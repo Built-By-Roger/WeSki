@@ -203,5 +203,15 @@
   "777215219": 2
  },
  "way_ratings_note": "Ridge Run (778217876, blue) and The Ridge (777215219, black) are two runs in the resort's list; the loose name match takes one for the other, so each is pinned to its line.",
- "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
+ "hide": {
+  "Golden Point": {
+   "reason": "a backcountry line east of the ski area, outside its boundary",
+   "kind": "outside_boundary",
+   "sources": [
+    "the resort's own lift and terrain list (www.mthotham.com.au/mountain/conditions/lifts-terrain, read 2026-12-23): not on it",
+    "Mt Hotham 2025 trail map, read 2026-12-22: not drawn, and outside the ski-area boundary it draws"
+   ]
+  }
+ }
 }

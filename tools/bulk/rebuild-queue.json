@@ -2237,5 +2237,17 @@
   "gaps": [
    "23940435"
   ]
+ },
+ "brigels-waltensburg-andiast-brigels-walt": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "boards": [
+   "22920536"
+  ],
+  "reach": [
+   "22932918"
+  ]
  }
 }

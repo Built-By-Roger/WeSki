@@ -148,8 +148,15 @@ mountains count as not checked for this.
 | Castle Mountain | "Permanently closed area" between Cinch Traverse and Buffalo Flats | none; the two runs on its edge are open. A second one below North Road: none seen |
 | Mount Washington Alpine | small "Permanently closed" patches in the trees | none seen. The patch between McKay Glades and the lower part of Copper is too small on the map to tell from McKay Glades (1359443777, 1560743871), double black |
 | Mammoth Mountain | "Danger: cliffs" bands | none crosses one. Sign Line (1509690953), double black, runs along the top edge of the one between Climax and Hangman's Hollow, and neither the brochure nor the trail report has that run |
-| Hakuba Iwatake | a wood shown as closed | one unnamed green line (454682865, 335 m), likely, one reader only: a second source is needed |
-| Jeunesse Kurikoma | the area of the closed 4th lift | one source only: a second one is needed |
+| Hakuba Iwatake | fifteen or so woods between the runs, 閉鎖区域 (closed area), 2025-26 plan (`2025_JAP_A4_ol_t_s.pdf`) and the 2026-27 web map | the unnamed green line 454682865 (335 m) crosses the one below Sunny Valley, and its spur 454682854 (69 m) starts in it: both left out (`drop_ways`). All our other lines, laid over the plan by the lift ends, keep to the open runs |
+| Jeunesse Kurikoma | the area of the closed 4th lift, 2025-26 map | 505797383 and 505797381, reached by 505797382. Last season's map and not a checked mountain: left open, for its check |
+| Alpental | the areas beside Edelweiss Bowl and the Back Bowls boundary, "Permanently closed", 2026 map | six runs, left out on live. High Traverse (893957292) runs along the lower edge, What's That Trees (388130583) near the boundary: both kept |
+| GALA Yuzawa Snow Resort | the whole southern area, closed for winter 2026-27 (gala.co.jp) | four runs and two lifts, hidden on live; the ropeway on Yuzawa Kogen's map too |
+| Ishiuchi Maruyama | two areas marked permanently closed, 2025-26 map | Kokutai Course (504529026) runs in the gap between them and is no course of the resort: hidden |
+| Yongpyong | Silver, New Gold and the upper part of Rainbow II "not operated in the 26/27 season", 2026/27 map | the three runs, hidden. The status page also marks Silver Paradise so, the map does not: kept, to look at again |
+| Montana Snowbowl | Point Six Road, a closed road, 2024 map | two pieces (5773327, 1522887950). Not hidden yet: Mission Magic, on the resort's list, is reached only by it, so the reading of the map has to be confirmed first |
+| Mount Hotham | the ski-area boundary, 2025 map | Golden Point (1087639576) lies outside: hidden. To Spargo's And One Tree Hill (1088397351) starts on it, 439 m from the nearest other run: to decide |
+| Brigels | two wildlife zones (skiers stop), panorama map 2025-09; the Cauma chair is closed for winter 2026/27 (resort news) | no run in the zones. The chair is hidden; the runs below it stay |
 
 Mount Washington's Crikey (row 362): the map ends its line in the open above Head Wall, as ours does.
 
