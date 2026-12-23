@@ -113,16 +113,55 @@ def missing_lifts(listed, on_map):
 
 
 def loose(name):
-    """A looser form for a second try: no Upper / Lower / Middle, no spaces, no plural s."""
+    """A looser form for a second try: no Upper / Lower / Middle, no spaces, no plural s. Never empty for a name with
+    letters: a name made only of such words ("The Run") keeps them, so it does not share a rating with every other."""
     s = re.sub(r"\(.*?\)", " ", unicodedata.normalize("NFKC", unnumbered(name)).lower()).replace("&", "and").replace("’", "").replace("'", "")
-    toks = [t for t in re.split(r"[\W_]+", s) if t and t not in ("the", "trail", "run", "upper", "lower", "middle", "top", "bottom", "half")]
+    every = [t for t in re.split(r"[\W_]+", s) if t]
+    toks = [t for t in every if t not in ("the", "trail", "run", "upper", "lower", "middle", "top", "bottom", "half")] or every
     return re.sub(r"s$", "", "".join(toks).replace("saint", "st"))
+
+
+# The part of a run a name in brackets gives, in the languages of our mountains: "X (bas)" on a list is the lower part
+# of X and must not rate "X (haut)" (#664). Only words in brackets count: "Obere X" outside them stays its own name,
+# as loose() keeps it. English part words count anywhere, as before.
+_PART_WORDS = {
+    "upper": ("haut", "haute", "hauts", "hautes", "superieur", "superieure", "sup", "amont",              # French
+              "ober", "obere", "oberer", "oberes", "oberen", "oben",                                      # German
+              "alta", "alto", "alte", "alti", "superiore", "superiori", "superior",              # Italian, Spanish, Portuguese
+              "boven", "bovenste", "ovre", "øvre", "øverste", "overst", "ylempi", "yla",            # Dutch, Nordic
+              "gorna", "gorny", "horni", "horna", "zgornja", "felso"),                                    # Central Europe
+    "lower": ("bas", "basse", "basses", "inferieur", "inferieure", "inf", "aval",
+              "unter", "untere", "unterer", "unteres", "unteren", "unten",
+              "bassa", "basso", "basse", "bassi", "inferiore", "inferiori", "inferior", "baja", "bajo", "baixa", "baixo",
+              "beneden", "onder", "onderste", "nedre", "nederste", "alempi",
+              "dolna", "dolny", "dolni", "spodnja"),
+    "middle": ("milieu", "mittel", "mittlere", "mittlerer", "mittleres", "mitte", "media", "medio", "mezzo", "meio",
+               "midden", "midtre", "mellersta", "mellanste", "srednia", "stredni", "srednja", "kozep"),
+}
+_PART = {w: k for k, ws in _PART_WORDS.items() for w in ws}
+# words that may stand beside a part word in the brackets ("partie haute", "unterer Teil", "tratto alto")
+_PART_FILL = {"part", "partie", "teil", "tratto", "parte", "tramo", "section", "troncon", "stuck", "abschnitt", "piste",
+              "pista", "abfahrt", "de", "du", "la", "le", "der", "die", "das", "il", "lo", "el", "di", "da", "van", "het"}
+_PART_CJK = {"上部": "upper", "上段": "upper", "下部": "lower", "下段": "lower", "中部": "middle", "中段": "middle"}
+
+
+def _plain(s):
+    """Lower case, accents off (supérieur -> superieur), full-width brackets as plain ones."""
+    s = unicodedata.normalize("NFKD", unicodedata.normalize("NFKC", s or "").lower())
+    return "".join(c for c in s if not unicodedata.combining(c))
 
 
 def qual(name):
     """Upper / Lower / Middle / Top / Bottom part named in a run name, '' when none."""
-    t = [w for w in re.split(r"[^a-z]+", (name or "").lower()) if w in ("upper", "lower", "middle", "top", "bottom")]
-    return " ".join(sorted(t))
+    s = _plain(name)
+    t = [w for w in re.split(r"[^a-z]+", s) if w in ("upper", "lower", "middle", "top", "bottom")]
+    for inside in re.findall(r"\((.*?)\)", s):
+        # only brackets that say nothing but the part: "(Alta Badia)" is a place, not the upper part
+        words = [w for w in re.split(r"[\W_]+", inside) if w]
+        if words and all(w in _PART or w in _PART_FILL for w in words):
+            t += [_PART[w] for w in words if w in _PART]
+        t += [v for k, v in _PART_CJK.items() if inside.strip() in (k, k + "コース")]
+    return " ".join(sorted(set(t)))
 
 
 def lookup(off):
