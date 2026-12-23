@@ -57,13 +57,27 @@ Each read once, by eye.
 | Kappl (`kappl`) | Oberhaus Hof (15) | To the road in the hamlet of Hof; the bus line is drawn in the valley below | the Kappl and See map (skimap.org 35491, already on disk; season not printed) | Right as it is |
 | Kittelfjäll (`kittelfjall`) | 34 Konsumravinen | To the main road, 200 m from the food shop by the map's sign | the resort's map (kittelfjall.com, January 2025) | Right as it is |
 
+Read by aerial and ne1 on maps on their own machines (once, no second reader):
+
+| Mountain | Run | What the resort's map shows | Source | What to do |
+| --- | --- | --- | --- | --- |
+| Courchevel - Méribel (`courchevel-meribel`) | Jérusalem | Goes on to Saint-Martin-de-Belleville, a side our map of this mountain does not cover | the Méribel map (les3vallees.com, read 23 December 2026) | A real end for this map. Cherferie is printed there as a lift, not a run, and Verdet is not named: both open |
+| Tignes - Val d'Isère (`tignes-val-disere`) | Leisse (236562466, 1390576817) | No run of that name is drawn; "Col de la Leisse" is only a place name | the resort's 2026-27 map (22 October 2026) | Open. A named run is hidden only on two resort sources |
+| Alta (`alta-snowbird`) | Greeley Hill | A black area name with no line, beside green Home Run | Alta's map (alta.com) | Way out by Home Run is likely from where the name stands, not drawn: no entry yet |
+| Kronplatz (`kronplatz-plan-de-corones-kronplatz-plan`) | 0 Lumen (1580241667), 0 (150413423, 1580241670) | **Not a dead end.** Both, and blue 2d, meet at a station partway up a gondola | the resort's 2026-27 map (kronplatz.com, 14 October 2026), read by ne1 | On our map 0 Lumen ends on the line of Kronplatz I (29188093), 61% of the way up, at [11.948389, 46.758008]. Likely `lift_boarding` there at the rebuild. First a second reading of which of the two gondolas has the station: Kronplatz 2000 (29203383) passes 49 m beside it |
+
 Already in the rebuild queue or with another session: Keystone (row 240), Kronplatz (241), Peyragudes (243), Auron
-(218), Galtür (254), Vallter's walk (255), Mount Washington (411 and 456); Whistler's The Bite and Playland have
+(218), Galtür (254), Vallter's walk (255), Mount Washington (411 and 456; the entry for Billabong is
+written in our config); Whistler's The Bite and Playland have
 entries written on ne1's branch.
 
 **Live copies: none.** The only missing exit a map here shows clearly is Nassfeld's, and it gives no position for it.
 
 ## The 55 that look like gaps
+
+All three sessions have looked through the maps they hold (2026-12-23). For Keystone, Rosa Khutor, Belvedere, Whistler,
+Sansicario, Whiteface, Stelvio, Breckenridge, Saint-Luc, Peyragudes, Ceillac, Bad Kleinkirchheim, Galtür and
+Zinkenlifte none was found.
 
 Keystone (9: Independence Bowl and the bowls beside it), Rosa Khutor (Crazy Khutor, Gorizont, Ober Khutor and
 467819318), Belvedere (Canazei, Mortic, Rodella 3 / Tre), Tignes (Leisse and three unnamed glacier pieces), Whistler
