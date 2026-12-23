@@ -948,5 +948,76 @@
    "Marmot",
    "Bridges"
   ]
+ },
+ "ancelle": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "drops": {
+   "229596718": [
+    "306843226"
+   ],
+   "251498001": [
+    "306830306"
+   ]
+  }
+ },
+ "la-fouly": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "drops": {
+   "267085679": [
+    "267085717"
+   ],
+   "267085694": [
+    "1026009324"
+   ]
+  }
+ },
+ "mount-hermon-centro-de-esqui-monte-hermo": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "drops": {
+   "161222658": [
+    "161222652"
+   ]
+  }
+ },
+ "platak": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "drops": {
+   "1349813326": [
+    "444689696"
+   ]
+  }
+ },
+ "skilift-altenberg": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "drops": {
+   "470848538": [
+    "153915909",
+    "243815312"
+   ]
+  },
+  "comes_with": "claude/hand-check-ne2"
+ },
+ "lelex": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {
+   "1579893415": "Rhodos"
+  }
  }
 }

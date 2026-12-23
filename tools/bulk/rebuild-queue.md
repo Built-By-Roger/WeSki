@@ -6,7 +6,7 @@ something is unclear, so the errors in the first two parts are on the safe side.
 
 ## How to use it
 
-- **Every row marked "ready"** has its entries written (72 mountains; the first forty are named so):
+- **Every row marked "ready"** has its entries written (78 mountains; the first forty are named so):
   cuts (`split_ways`) and names (`way_names`) in `tools/resorts/<id>.json`, ratings and permission to become easier (`way_ratings`, `changes`) in `tools/official/<id>.json`.
   `tools/bulk/rebuild-queue.json` holds the same plan for the checker.
 - Before a rebuild: `python3 tools/bulk/check_queue.py <id>`. After it: `python3 tools/bulk/check_queue.py --built <id>`.
@@ -298,3 +298,25 @@ branch). The one at Palisades Tahoe is listed because its entry is written.
 | 243 | Peyragudes (`peyragudes`) | Vallée Blanche and Petite Vallée (blue) end 195 m below the nearest lift base | join them, or say there is no lift | the lines themselves | Hautes-Pyrénées, France | a resort source | needs a check |
 | 244 | Bad Kleinkirchheim; Beaver Creek; Alta - Snowbird; Mount Bohemia; Mount Washington Alpine; Whistler Blackcomb (six maps) | FIS K70; McCoy's Skiway; Greeley Hill; Wild Bill; a green cat track above Copper Glades; Sapphire Chutes: no way on | join each, or leave it | the lines themselves | Carinthia; Colorado; Utah; Michigan; British Columbia | the resort's map for each | needs a check |
 | 245 | Park City; Snowbasin (two maps) | Lite's Out runs on 76 m and Middle Bowl Cirque 103 m past the last junction | cut the end off | the lines themselves | Utah, USA | the resort's map | needs a check |
+
+## 6. Lines drawn twice and joins (places 451 to the end)
+
+From `join-review-aerial.md`. Six more runs that stop on the slope (Kittelfjäll, Himos, Ceillac, Feuerkogel, Szczyrk, Passo Stelvio) are only listed there: each needs the resort's map.
+
+| No. | Mountain | What the skier sees today | What changes | Source | Region of the extract | Still needed | State |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 246 | Ancelle (`ancelle`) | Goulet and Sapet (red) are each drawn a second time without a name | leave out 229596718 and 251498001 | the lines themselves | Hautes-Alpes, France | the extract | **ready** |
+| 247 | La Fouly (`la-fouly`) | La Route and the top of Le Chemin du Loup (blue) are each drawn twice | leave out 267085694 and 267085679 | the lines themselves | Valais, Switzerland | the extract; look at how 267085675 joins La Route | **ready** |
+| 248 | Mount Hermon ski resort (`mount-hermon-centro-de-esqui-monte-hermo`) | 533 m of a red run are drawn twice | leave out 161222658 | the lines themselves | Northern, IL | the extract | **ready** |
+| 249 | Platak (`platak`) | the lower part of an easy run is drawn twice | leave out 1349813326 | the lines themselves | Primorsko-goranska, HR | the extract | **ready** |
+| 250 | Skilift Altenberg (`skilift-altenberg`) | one slope is drawn twice | leave out 470848538 | the lines themselves | Saxony, Germany | the extract; entry comes with ne2's files | **ready** after the merge (ne2) |
+| 251 | Lélex (`lelex`) | Rhodos is drawn twice, once as Rodhos | name 1579893415 Rhodos | resort's bulletin | Ain, France | the extract; leaving one line out needs a look | **ready** (the name) |
+| 252 | Leukerbad (Torrent) (`leukerbad-torrent`) | Feuillerette (black) ends 145 m from a path that leads to the lifts | join its foot to the path | terrain of the live map | Valais, Switzerland | the extract, for the path | open |
+| 253 | Monte Pora (`monte-pora`) | Raccordo Cima Pora - Vareno (blue) ends 123 m from a path that leads on | join its foot to the path | terrain of the live map | Bergamo, Italy | the extract, for the path | open |
+| 254 | Galtür (`galtur`) | Ballunspitze (ski route) ends 232 m from a path that leads to the lift | join its foot to the path | terrain of the live map | Tyrol, Austria | the extract, for the path | open |
+| 255 | Estació d'esquí i muntanya Vallter 2000 (`estacio-d-esqui-i-muntanya-vallter-2000`) | El Xalet ends 157 m from a path back to the lifts | a walk from its foot | terrain of the live map | Girona, Spain | the extract, for the path | open |
+| 256 | Dundret / Gallivare (`dundret-gallivare`) | Soldalen ends 400 m from Stugbacken with no way on | draw the missing piece | the lines themselves | Norrbotten, Sweden | the resort's map | needs a check |
+| 257 | Scopello / Alpe di Mera (`scopello-alpe-di-mera`) | Rientro Capricorno (green) ends 377 m from the next run with no way on | draw the missing piece | the lines themselves | Vercelli, Italy | the resort's map | needs a check |
+| 258 | Chamonix: Balme – Le Tour – Vallorcine (`balme-vallorcine`) | Caisets and Les Caisets (red) look like one run | leave one out? | both are in the ratings file | Haute-Savoie, France | the resort's map | needs a check |
+| 259 | Kubínská hola (`kubinska-hola`) | Turistická lies along 3a (blue), perhaps a way up on foot | leave out? | the lines themselves | Zilina, Slovakia | the resort's map | needs a check |
+| 260 | Javorový Vrch (`javorovy-vrch`) | 288 m of an easy run are drawn twice | leave out 1047221776? The base of LV300 sits on it | the lines themselves | Moravian-Silesian, Czechia | a look at the rebuild | needs a check |

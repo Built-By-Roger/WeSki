@@ -88,8 +88,9 @@ def before(rid, q):
     bad, note = [], []
     off, cfg, R = load("tools", "official", f"{rid}.json"), load("tools", "resorts", f"{rid}.json"), \
         load("public", "data", rid, "resort.json")
-    if not off or not cfg:
+    if not cfg or not off and any(q[k] for k in ("splits", "easier", "pins")):
         return [f"no ratings file or no config for {rid}"], note
+    off = off or {}
     rated, changes = off.get("way_ratings") or {}, [c for c in off.get("changes") or [] if isinstance(c, dict)]
     runs = {str(T.get("osm")): T for T in R["trails"]} if R else {}
     if not R:
