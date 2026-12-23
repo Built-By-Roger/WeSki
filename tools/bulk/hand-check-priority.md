@@ -474,3 +474,8 @@ State, 2026-12-23: eight of the ten are checked, each with its `tools/official/<
   and the timetable gives only the numbers of the runs.
 - Little Ski Hill: the resort's page (payettelakesskiclub.org) has no trail map of the hill, only one of the cross-country
   trails.
+
+Claimed next, 2026-12-23, same job: Grand Sunpia Inawashiro (`grand-sunpia-inawashiro`), Figura - Praděd
+(`figura-praded`), Harghita (`harghita`), Kraličák (`kralicak`), Gerlosstein (`gerlosstein-hainzenberg`), Kiental
+(`kiental`), La Quillane (`la-quillane`), Juwel Reith (`juwel-reith`), Karpacz (`karpacz-arena`) and Kusatsu Onsen
+(`kusatsu-onsen`).
