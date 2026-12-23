@@ -6,14 +6,15 @@ as "Combes 1".) 361 listed lifts on about 166 mountains had no partner. Most are
 carpets, or valley areas outside the map, and are explained in the files. What is left is below. The 897 mountains
 without a list were not compared.
 
-**Only a list for the rebuilds. No map, setting or rating was changed.** "Measured" = an even sample of routes (every lift foot to
+**A list for the rebuilds.** Only Saas-Fee has a corrected copy (0aa5bec6b584, at `preview/saved/saas-fee-metro/`, made
+from the live build dc8a93430ee1); it goes live with the four-branch merge, because the lift count in the index changes. "Measured" = an even sample of routes (every lift foot to
 runs up to red), worked out by the app's own router with and without the lift. Nothing was tried on a real phone.
 
 ## A skier gets a wrong answer now (measured)
 
 | Mountain | Lift | Effect | At the rebuild |
 |---|---|---|---|
-| Saas-Fee (`saas-fee`) | **Metro Alpin**, underground funicular Felskinn (2,983 m) - Mittelallalin (about 3,450 m). On the resort's open-lifts page, "Offen" on 2026-12-23 | 380 of 2,075 routes would use it; half of those are 18 minutes or more too long, the worst 49 (Alpin Express II to the run Metro: 71 instead of 23 minutes). Nothing is unreachable: we send people round by the T-bars | `extra_lifts`, funicular with `rail`, from about 46.06876, 7.91592 (Felskinn, top of Alpin Express II) to about 46.05735, 7.90444 (start of the run Metro). Both ends are read from our map, not from a survey; ride time to be taken from the resort |
+| Saas-Fee (`saas-fee`) | **Metro Alpin**, underground funicular Felskinn (2,983 m) - Mittelallalin (about 3,450 m). On the resort's open-lifts page, "Offen" on 2026-12-23 | 380 of 2,075 routes would use it; half of those are 18 minutes or more too long, the worst 49 (Alpin Express II to the run Metro: 71 instead of 23 minutes). Nothing is unreachable: we send people round by the T-bars | done in the config (`extra_lifts`). It runs up and down: the resort's winter timetable gives a last ascent and a last descent. A straight line, all of it marked as tunnel; the ride of 4.5 minutes is our estimate, the resort gives none. In the copy 879 of 4,992 routes get faster, none slower, none lost |
 | Courchevel-Méribel (`courchevel-meribel`) | **Combes 2**, chair at Mottaret from the top of Combes 1 (1,960 m) to the foot of Roc de Tougne (2,164 m). On the live lift list and on the Méribel piste map | 26 of 1,489 routes would use it; half are 4 minutes or more too long, the worst 11, 12 of them 5 or more. Nothing is unreachable | find its way in OpenStreetMap; about 45.36844, 6.57305 to 45.36528, 6.56744 |
 
 ## Really missing, and measured without effect
@@ -73,4 +74,4 @@ maps, lists or not; besides Saas-Fee, Les Deux Alpes and Saint-Luc this leaves:
   glacier are not affected.
 - Andermatt: the train over the Oberalp Pass is not on the map. Whether the resort counts it as a lift was not checked.
 
-This check was made from memory of which resorts have a funicular, so it can have missed small ones.
+The cause is issue #663. This check was made from memory of which resorts have a funicular, so it can have missed small ones.
