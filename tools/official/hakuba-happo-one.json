@@ -35,9 +35,10 @@
   "Kurobishi Rindō": "黒菱林道"
  },
  "way_ratings": {
-  "454576789": 3
+  "454576789": 3,
+  "454576793": 2
  },
- "way_ratings_note": "454576789 is the upper of OpenStreetMap's two 名木山ゲレンデ ways (899 to 821 m, ending at the top of the Nakiyama No.2 Pair): the resort's 2026-27 map draws that short wall above the No.2 Pair as a black 上級者 line (◆), and its status list names it 名木山ゲレンデ壁; the course guide (happo-one.jp/gelande/) rates 名木山ゲレンデ as a whole 中級 with a 35° maximum, and the English guide calls the wall 'Nakikabe'. The lower way (1560753382) is the red 中級者 line along the No.2 Pair. Read by eye on 2026-12-22, so the black stays as OpenStreetMap already has it.",
+ "way_ratings_note": "454576789 is the upper of OpenStreetMap's two 名木山ゲレンデ ways (899 to 821 m, ending at the top of the Nakiyama No.2 Pair): the resort's 2026-27 map draws that short wall above the No.2 Pair as a black 上級者 line (◆), and its status list names it 名木山ゲレンデ壁; the course guide (happo-one.jp/gelande/) rates 名木山ゲレンデ as a whole 中級 with a 35° maximum, and the English guide calls the wall 'Nakikabe'. The lower way (1560753382) is the red 中級者 line along the No.2 Pair. Read by eye on 2026-12-22, so the black stays as OpenStreetMap already has it. 454576793 is an unnamed 1,192 m line (1353 to 1111 m) that is not drawn on the resort's 2026-27 map at all (two readers, 2026-12-23). Its last part runs on the Riesen Slalom slope, which the resort draws red, so it is red, not green.",
  "not_runs": {
   "グランピングエリア": "glamping area on the resort's status list (happo-one.jp/gelande/condition/), not a ski run",
   "なきやまスノーランド": "snow play area for children at the Nakiyama base, not a ski run",

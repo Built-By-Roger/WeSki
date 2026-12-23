@@ -818,10 +818,10 @@ easy on live. A run was only ever made harder; what is easier on the resort's pa
 | idre-fjall | 76f1509086eb | Gondolsvängen: green to blue (blue in the resort's list, green in its drawing) |
 | banff-sunshine-village | 74c67a46091b | Standish, three lines: blue to black |
 | loveland-basin | 747aae5795bc | Porcupine Saddle: black to double black |
-| canyon-red-deer | 5f8d062cc53f | Deerfoot (971533251): green to black; the resort's map contradicts itself |
+| canyon-red-deer | withdrawn | Deerfoot (971533251) stays green: the printed list says black, the drawing green, and it is 21 % at its steepest 50 m |
 | alta-snowbird, bogus-basin-mountain-recreation, bretton-woods, gunstock-recreation, burke, lookout-pass, brian-head, crystal-mountain-michigan | 9d8b5fc5af0a, 8b870482082b, 28c3efa8d7d0, e4c5e263b074, 232463fd5249, 5c1fde914c19, 8ffdd0496038, adaeac3eee33 | see `changes` in each ratings file |
 
-These are the builds as uploaded; whether each one is live by now was not checked here.
+All but Canyon are live since 2026-12-23.
 
 **Unnamed lines.** Comparing by name misses a run that has no name on our map; that is how Asari's black Blue Course
 stood there green. After that, all 192 maps were searched for unnamed lines of the easiest level, at least 700 m long
