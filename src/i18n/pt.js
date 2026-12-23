@@ -1098,4 +1098,5 @@ export default {
   2744: "Do próprio estado em direto da estância (mtnpowder.com), associado ao mapa pelo nome. Os sinais nos elevadores e a patrulha prevalecem sempre.",
   2745: "fechado segundo a estância",
   2746: "Fechado segundo a estância (cinzento tracejado)",
+  2747: "Do LiftRadar (CC BY 4.0), que recolhe os boletins da própria estância, associado ao mapa pelo nome. É lido poucas vezes por dia, por isso pode estar horas atrasado. Os sinais nos elevadores e a patrulha prevalecem sempre.",
 };

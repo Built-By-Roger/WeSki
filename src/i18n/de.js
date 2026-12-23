@@ -1098,4 +1098,5 @@ export default {
   2744: "Aus dem eigenen Status-Feed des Skigebiets (mtnpowder.com), über den Namen der Karte zugeordnet. Schilder an den Liften und die Pistenrettung gehen immer vor.",
   2745: "als gesperrt gemeldet",
   2746: "Vom Skigebiet als gesperrt gemeldet (grau gestrichelt)",
+  2747: "Von LiftRadar (CC BY 4.0), das die eigenen Berichte des Skigebiets sammelt, über den Namen der Karte zugeordnet. Es wird ein paar Mal am Tag gelesen und kann daher Stunden hinterherhinken. Schilder an den Liften und die Pistenrettung gehen immer vor.",
 };
