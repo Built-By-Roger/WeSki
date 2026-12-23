@@ -472,6 +472,6 @@ resort's own map or list for `weinebene`, `bad-kleinkirchheim`, `turracher-hohe`
 `embergeralm` has no permitted source: the resort shows its pistes only through Intermaps, so its ratings stay as live.
 
 Being checked now on `claude/hand-check-aerial`, claimed 2026-12-22: live mountains with no ratings file on any branch, one
-at a time, best known and most runs first (ratings files only, maps not rebuilt yet): Wolf Creek (`wolf-creek`), Klínovec
+at a time, best known and most runs first (ratings files only, maps not rebuilt yet): Wolf Creek (`wolf-creek`, done), Klínovec
 (`skiareal-klinovec`), Dollar Mountain (`sun-valley-dollar-mountain`), Phoenix Park (`pheonix-park`), Geilo
 (`geilo-viken-5acf20`).
