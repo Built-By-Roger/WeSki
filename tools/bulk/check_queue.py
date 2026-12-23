@@ -8,7 +8,8 @@ usage: python3 tools/bulk/check_queue.py [<id> ...]           before the rebuild
                                                               the upper part is really the upper one, every rating and
                                                               name came out as planned, doubled lines are gone, and
                                                               the runs that led nowhere lead on, and no easier line
-                                                              still lies on a harder run it shares the ground with
+                                                              still lies on a harder run it shares the ground with,
+                                                              and no run in "ends" goes on past its last junction
 
 Why --built matters: a cut gives the first part the way's own number, in the order OpenStreetMap drew the way. If a way
 is drawn uphill, the first part is the lower one and the two ratings would be the wrong way round. That cannot be seen
@@ -78,6 +79,12 @@ def doubled(runs, way, keep, colour):
     if runs[way].get("u"):      # its own level is only a guess
         return bad
     return bad + [f"{way}: {w}, which stays, is easier" for w in keep if shown(runs[w], colour) < shown(runs[way], colour)]
+
+
+def past_junction(R, T, at):
+    """Metres the run T goes on below the junction `at` [lon, lat], or None when it does not pass there."""
+    away, along, length = cut_place(R, T, at)
+    return length - along if away <= ON_LINE else None
 
 
 def easier_on(R, way, on, colour):
@@ -162,6 +169,10 @@ def before(rid, q):
                 f"{way}: not in drop_ways" + (f" yet: comes with the merge of {later}" if later else ""))
         if R:
             bad += doubled(runs, way, keep, off.get("scheme") == "colour")
+    for way, at in q.get("ends", []) if R else []:
+        m = past_junction(R, runs[way], at) if way in runs else None
+        if m is None or m < 10:
+            bad.append(f"{way}: " + ("not on the map, or not at this junction" if m is None else f"goes on only {m:.0f} m past it"))
     for way, on in q.get("shared", []) if R else []:
         gone = [w for w in (way, on) if w not in runs]
         if gone:
@@ -205,6 +216,10 @@ def after(rid, q):
     for way, keep in q.get("drops", {}).items():
         bad += [f"{way}: still on the rebuilt map"] if way in runs else []
         bad += [f"{w}: should have stayed, not on the rebuilt map" for w in keep if w not in runs]
+    for way, at in q.get("ends", []):
+        m = past_junction(R, runs[way], at) if way in runs else None
+        if m is None or m >= 10:
+            bad.append(f"{way}: " + ("no longer reaches its last junction, or gone" if m is None else f"still goes on {m:.0f} m past its last junction"))
     for way, on in q.get("shared", []):
         m = easier_on(R, way, on, colour)
         if m >= SHARED:
