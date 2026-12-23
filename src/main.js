@@ -17,7 +17,7 @@ import { MotionLock } from './motionlock.js';
 import { TEST_TOOLS, savedTestMode, savedSimFree } from './testtools.js';
 import { esc, hexColor, groupCode } from './safetext.js';
 import { avatarSvg } from './riderpic.js';
-import { stepColor, stepLevel, overWarning, wayOnWarning } from './routesteps.js';
+import { stepColor, stepLevel, overWarning, wayOnWarning, noWayOnWarning } from './routesteps.js';
 import { pocketOffered, removePocket } from './pocket.js';
 import { inPhoneApp } from './platform.js';
 import { ticksDue } from './ticks.js';
@@ -2148,17 +2148,17 @@ function navDest() {
   return { friend: f, name: f.name, place: f.has ? { x: f.x, y: f.y } : null, x: f.x, y: f.y };
 }
 
-/** Is the only way on from the destination to a lift above the limit (#665)? Asked again only when the destination
- *  (to about 25 m, for a friend who moves), the limit, the closures, the uphill setting or the unofficial-runs setting
- *  change. */
+/** Is the only way on from the destination to a lift above the limit (#665), or is there none? Asked again only when the
+ *  destination (to about 25 m, for a friend who moves), the limit, the closures, the uphill setting or the unofficial-runs
+ *  setting change. */
 function wayOnFor(dest) {
   const nav = S.nav, p = dest.place;
   if (!p) return null;
   const key = [p.node ?? `${Math.round(p.x / 25)},${Math.round(p.y / 25)}`, S.maxDiff, [...(routeClosed() || [])].sort().join(' '), S.uphill, S.unofficial].join('|');
   if (nav.wayOnKey !== key) {
     nav.wayOnKey = key;
-    const o = routeOpts();
-    nav.wayOnWarn = wayOnWarning(S.resort, S.router.wayOn(p, { maxDiff: o.maxDiff, closed: o.closed, tol: o.tol, unofficial: o.unofficial }), S.maxDiff, fmtDist);
+    const { maxDiff, closed, tol, unofficial } = routeOpts(), o = { maxDiff, closed, tol, unofficial }, w = S.router.wayOn(p, o);
+    nav.wayOnWarn = w ? wayOnWarning(S.resort, w, S.maxDiff, fmtDist) : noWayOnWarning(S.router.whyNoWayOn(p, o));
   }
   return nav.wayOnWarn;
 }

@@ -483,6 +483,19 @@ export class Router {
     return easy.ok && !easy.over.length && easy.climb <= EASY_CLIMB && walk <= EASY_WALK ? easy : r;
   }
 
+  /**
+   * Why wayOn() found nothing: 'closed' (with nothing closed there is a way), 'settings' (there is one with a harder
+   * limit, more uphill or unofficial runs, or with that and nothing closed), 'none' (the map has no way at all).
+   * null when there is nothing to say: the place is off the network, or the map has no lifts.
+   */
+  whyNoWayOn(place, opts = {}) {
+    if (!this.edges.some((e) => e.k === 'l')) return null;
+    const open = { ...opts, closed: new Set() };
+    if (this.wayOn(place, open)) return 'closed';
+    if (this.wayOn(place, { ...open, maxDiff: 3, tol: 'high', unofficial: true })) return 'settings';
+    return this._withinClimb(place, { anyLift: true }, open).reason === 'no_route' ? 'none' : null;
+  }
+
   _withinClimb(from, to, opts) {
     // kept for the searches of this one question: the runs beside a place, what is closed, the bounds of _left()
     opts = { ...opts, known: { snaps: new Map(), shut: new Uint8Array(this.edges.length) } };
