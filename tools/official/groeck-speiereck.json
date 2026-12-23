@@ -5,9 +5,13 @@
  "runs": {
   "Almabfahrt St. Michael": 2
  },
+ "way_ratings": {
+  "497596671": 2
+ },
+ "way_ratings_note": "The unnamed valley way 497596671 (3.3 km, 1,817 to 1,519 m) runs into Almabfahrt St. Michael. Blue 2a is 1.2 km, too short to hold it; red 2b is 7.2 km. The longer blue runs on the list belong elsewhere by name: 3a Grosseck Abfahrt 3.8 km and 6a Trogautobahn 4.0 km. By elimination from the list's lengths, not read from a map; the harder is taken",
  "partial": "PARTIAL: only the runs named here were checked (no map we may use, 2026-12-23); the resort's other runs still carry OpenStreetMap's rating",
  "runs_note": "Both lists have two runs named Almabfahrt St. Michael: 2a blue (1.2 km) and 2b red (7.2 km). Which of our pieces is which needs the map, so every piece with that name takes the harder. Our map has 2.7 km of it in blue, more than the resort's 1.2 km",
- "not_on_map_note": "No other run on our map has a name to match. The resort's own map opens only after a cookie consent and was not used, so all unnamed runs keep the live rating. The lengths suggest that the unnamed valley way 497596671 (3.3 km, blue) is part of red 2b, and that the links above 1,619 m towards Mauterndorf (1303415523, 1303417962, 1303417963, 1303417965, 1355253138, blue) are part of red 1b Direttissima; not proven",
+ "not_on_map_note": "No other run on our map has a name to match. The resort's own map opens only after a cookie consent and was not used, so all other unnamed runs keep the live rating. The links above 1,619 m towards Mauterndorf (1303415523, 1303417962, 1303417963, 1303417965, 1355253138, blue, 1.9 km together) may be part of red 1b Direttissima (5.7 km), but blue 3a Grosseck Abfahrt (3.8 km) could hold them, so they stay as live: look at them at the rebuild",
  "changes": [
   {
    "run": "Almabfahrt St. Michael",
@@ -57,6 +61,16 @@
    "source": "the resort's typed run list (speiereck.at, 19 runs with colours) and the tourist office's list (lungau.at, Skigebiet Speiereck, updated 2026-12-21)",
    "date": "2026-12-23",
    "method": "name match; two runs share the name, the harder is kept",
+   "first_read_by": "hand-check session"
+  },
+  {
+   "run": "unnamed valley run to St. Michael",
+   "way": 497596671,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's typed run list (speiereck.at, 19 runs with colours) and the tourist office's list (lungau.at, Skigebiet Speiereck, updated 2026-12-21)",
+   "date": "2026-12-23",
+   "method": "by elimination from the list's lengths; harder",
    "first_read_by": "hand-check session"
   }
  ]
