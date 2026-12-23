@@ -4,7 +4,7 @@ Follows `steep-joins.md` (branch `claude/hand-check-aerial`) and `steep-joins-ne
 whose straight line crosses 20 m or more of ground over 35°, told to a black skier without a warning. Measured on the 1,278 live maps
 the other two lists do not treat; the remaining 68 of the 1,346 are theirs.
 
-- **Corrected: 42 joins on 26 maps** (22 taken out, 20 with a level of their own). Coordinates (longitude, latitude), builds and live builds:
+- **Corrected: 42 joins on 26 maps** (23 taken out, 19 with a level of their own). Coordinates (longitude, latitude), builds and live builds:
   `steep-joins-ny.json`, in the form of ne2's list.
 - **Taken out:** another way exists and no way is lost at any level. Nearly always a drawn run, sometimes after a gentle link. Not so at
   Yuzawa Kogen (a path of 262 m goes round, up to 33°), at Klínovec (the join climbed 31 m from the lift foot; the lift goes there),
@@ -16,9 +16,12 @@ the other two lists do not treat; the remaining 68 of the 1,346 are theirs.
   each). Where a reader was stricter, the stricter answer was taken for Aspen Highlands, Kirkwood (Boylermaker to Bogie's Slide),
   Crystal Mountain (Lower Field to Divider Chute) and Jackson Hole (South Hoback). Where a reader could not see a way round in the
   picture, it was looked up in the map's own directions.
-- **Runs cut off** (`tools/check_lost_runs.mjs`): none on any of the 26.
-- **To look at with a resort map:** Snowbasin, Mt. Ogden Chute to Mt. Ogden Bowl (57°, 114 m of drop), and Crystal Mountain, Otto Bahn to
-  O-Meadows (56°). Both readers would take these out altogether, but then no way leads to those two runs. They warn as expert now.
+- **Runs cut off** (`tools/check_lost_runs.mjs`): none on 25 of the 26. At Snowbasin, Mt. Ogden Bowl loses its way (see below).
+- **Snowbasin, Mt. Ogden Chute to Mt. Ogden Bowl (57°, 114 m of drop): taken out** (build 517da7304c7b). The resort's 2025-26 map, read by
+  two readers in ne1's session, draws no line into the bowl, only control gates on its edge. The run stays on the map without directions
+  ("no way" in `tests/fixtures/connections/snowbasin.json`; the test that accepts this note is on `claude/hand-check-ne1`).
+- **To look at with a resort map:** Crystal Mountain, Otto Bahn to O-Meadows (56°). No session has a map of it. Both readers of the pictures
+  would take it out, but then no way leads to that run. It warns as expert now.
 - **Left as they are:** Jay Peak (edge of a plateau; the reader was unsure), Kranjska Gora 2, Madarao and Schlick 2000 (level along a bank).
   Joins that lead only to hidden runs: Crystal Mountain (Greg's Gulch), Jackson Hole (1293308186), Pra Loup (one).
 
@@ -55,7 +58,7 @@ the other two lists do not treat; the remaining 68 of the 1,346 are theirs.
 | `whitewater` | Goat Trees | Jann's Gully | 318 m | 47° | 266 m | 21 % | own level: expert |
 | `kirkwood-mountain` | Larry's Lip | One Man Chute | 58 m | 45° | 48 m | 94 % | own level: expert |
 | `kirkwood-mountain` | Boylermaker | Bogie's Slide | 198 m | 36° | 44 m | 18 % | own level: black |
-| `snowbasin` | Mt. Ogden Chute | Mt. Ogden Bowl | 193 m | 57° | 137 m | 120 % | own level: expert |
+| `snowbasin` | Mt. Ogden Chute | Mt. Ogden Bowl | 193 m | 57° | 137 m | 120 % | taken out |
 | `sugarloaf` | top of Timberline | Hard Track, High Rigger (Back Side), Adrenaline Rush | 458 m | 40° | 30 m | 79 % | taken out |
 | `sugarloaf` | top of Timberline | Hard Track, Awesome | 529 m | 38° | 56 m | 78 % | taken out |
 | `damuls-mellau` | top of Sunnegg | Skiroute Sunnegg Nord | 109 m | 40° | 28 m | 78 % | taken out |

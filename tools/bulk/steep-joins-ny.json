@@ -908,10 +908,9 @@
  {
   "id": "snowbasin",
   "name": "Snowbasin",
-  "build": "5e06e8596db9",
+  "build": "517da7304c7b",
   "before": "b5d04f59333c",
-  "no_join": [],
-  "level": [
+  "no_join": [
    {
     "from": "Mt. Ogden Chute",
     "to": "Mt. Ogden Bowl",
@@ -933,10 +932,10 @@
      [
       773903369
      ]
-    ],
-    "level": "hardest (expert)"
+    ]
    }
-  ]
+  ],
+  "level": []
  },
  {
   "id": "sugarloaf",
