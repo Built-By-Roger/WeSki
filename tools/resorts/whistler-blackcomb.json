@@ -62,6 +62,9 @@
   "web": "https://www.whistlerblackcomb.com"
  },
  "area_name": "Whistler Blackcomb",
+ "drop_ways": {
+  "255941587": "Whistler Bowl: the resort's 2026-27 map marks the whole bowl 'Closed for 2027'. Take this entry out when the bowl opens again"
+ },
  "area_buffer": 300,
  "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (30 m 92%, 1 m lidar 8%)",
  "terrain_res": 30,
