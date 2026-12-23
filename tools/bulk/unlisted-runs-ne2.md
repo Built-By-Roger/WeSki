@@ -27,6 +27,33 @@ les-monts-d-olmes, madarao-kogen-mountain, asarigawa-onsen, alpe-lusia (10081738
 queyras-molines-saint-veran (Les Rhodos 426726991, 1483797774, the upper Bouticari Vert), riesneralm-donnersbachwald
 (398009943 is blue 1, 922010940 the second arm of blue 5; the map carries no date).
 
+## One level up as a guess, by steepness (23 December, later)
+
+Standing rule: a green line without a resort level that has 25 % or more over 50 m goes one level up, with the guess mark.
+Before each raise: the lists of all four branches, and whether a green skier loses a way from any lift top to any lift
+bottom. Copies on the preview only, each compared with live on every field.
+
+| Mountain | Line | Length | Steepest over 50 m | Now | Copy |
+| --- | --- | --- | --- | --- | --- |
+| brundage | Lakeview Return |
+| brundage | Bear Terrain Park 342388431 | 267 m | 27 % | green to blue | bca8bf05c52e |
+| gala-yuzawa-snow | 1235756714 | 228 m | 47 % | green to red | 6a9df6cee318 |
+| gala-yuzawa-snow | 1238347532 | 154 m | 37 % | green to red | 6a9df6cee318 |
+| sahoro | 327565016 | 232 m | 35 % | green to red | cb075ff31b86 |
+| sahoro | 327566837 | 266 m | 34 % | green to red | cb075ff31b86 |
+| sahoro | 327566824 | 170 m | 34 % | green to red | cb075ff31b86 |
+| sahoro | Thrilling Course 327566835 | 1,745 m | 25 % | green to red | cb075ff31b86 |
+
+Not raised, because it is the only easy way (the owners decide):
+
+| Mountain | Line | Length | Steepest over 50 m | What a green skier would lose |
+| --- | --- | --- | --- | --- |
+| quechee | Terrain Park 966251836 | 329 m | 29 % | every green way from the top of the T-Bar; then only over 204 m of Plateau, blue |
+| sahoro | 327565019 | 248 m | 31 % | every easy way from the top of #4 Lift; then only over this line and 186 m of red (786502736) |
+
+Left green: sahoro 327565014 (35 %, looks like the rest of South Street, beginner on the resort's list) and gala-yuzawa-snow
+592107657 (40 %, agrees with the resort's map).
+
 ## Not settled, left as they are
 
 The map does not draw the line, not clearly, or gives it no level:
@@ -35,9 +62,8 @@ The map does not draw the line, not clearly, or gives it no level:
 | --- | --- |
 | alpe-lusia | Aquile Funslope 654261088 (fun slope), Malga Pozza 1126244317 |
 | brixen-plose | 678145047 |
-| brundage | Jammer 342388447 (green, 32 %), Bear Terrain Park 342388431 (green, 27 %), Lakeview Return |
+| brundage | Lakeview Return |
 | feldberg | Wolfsgrübleweg 35830935 |
-| gala-yuzawa-snow | 1235756714 (green, about 33 %), 1238347532 (green, about 29 %) |
 | greolieres | Gréo Parc 1207112111 |
 | hakuba-cortina | 1453336420 |
 | hakuba-iwatake | 1453651798 (green, about 20 %, beside printed red lines) |
@@ -48,12 +74,11 @@ The map does not draw the line, not clearly, or gives it no level:
 | lofsdalen | 677706320, 508281999, 677706321 (probably the dashed "Skidled") |
 | montagnes-de-lans | Rhodos 331655173, 674082618, 674081361 |
 | owl-s-head | Cindy's Slip (snow park) |
-| quechee | Terrain Park 966251836 (green, 29 %) |
 | queyras-molines-saint-veran | L'Arbre 426725646 |
 | riesneralm-donnersbachwald | the children's area: 201390937, 336971374, 1561662297 |
 | serlesbahnen | 670942821 (loop at the top station) |
 
-No piste map at hand: bridger-bowl (810028923, 810046693), sahoro (seven lines).
+No piste map at hand: bridger-bowl (810028923, 810046693), sahoro (the lines not named above).
 
 ## For the next rebuild
 

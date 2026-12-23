@@ -80,5 +80,34 @@
   "Easy Street Triple Chair"
  ],
  "lifts_source": "Brundage Mountain 2025-26 front side map (skimap.org map 45848) and Beartopia map (skimap.org map 43963), lift labels read by hand; the Lakeview Bowl lift is on the separate Lakeview Bowl map, not read for this list",
- "runs_note": "Re-read 2026-12-22 by a second reader against the 2025-26 frontside map (skimap.org 45848): 42 runs found there all agree. Hidden Valley shows one black diamond each side of its label on the frontside map; the Hidden Valley map rates it double black, and the harder is kept. The Beartopia, Hidden Valley and Lakeview Bowl runs are not on the frontside map."
+ "runs_note": "Re-read 2026-12-22 by a second reader against the 2025-26 frontside map (skimap.org 45848): 42 runs found there all agree. Hidden Valley shows one black diamond each side of its label on the frontside map; the Hidden Valley map rates it double black, and the harder is kept. The Beartopia, Hidden Valley and Lakeview Bowl runs are not on the frontside map.",
+ "way_ratings": {
+  "342388447": 1,
+  "342388431": 1
+ },
+ "unconfirmed": {
+  "342388447": "no level from the resort; steeper than a green run (32 % over 50 m)",
+  "342388431": "terrain park without a level from the resort; steeper than a green run (27 % over 50 m)"
+ },
+ "changes": [
+  {
+   "run": "Jammer",
+   "way": "342388447",
+   "from": 0,
+   "to": 1,
+   "source": "not on the resort's maps with a level; steepness of our line",
+   "date": "2026-12-23",
+   "method": "a guess by steepness, made harder only"
+  },
+  {
+   "run": "Bear Terrain Park",
+   "way": "342388431",
+   "from": 0,
+   "to": 1,
+   "source": "not on the resort's maps with a level; steepness of our line",
+   "date": "2026-12-23",
+   "method": "a guess by steepness, made harder only"
+  }
+ ],
+ "way_ratings_note": "2026-12-23: Rule for a green line without a resort level: 25 % or more over 50 m puts it one level up, as a guess. Jammer (342388447, 618 m) reaches 32 %, Bear Terrain Park (342388431, 267 m) 27 %. Neither is on the resort's maps with a level. No green way between the lifts is lost."
 }

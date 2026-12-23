@@ -46,5 +46,34 @@
   "To look at in the rebuild: 1364267710 (unnamed, unrated, 1656 m) runs beside Edelweiss almost all the way and looks like a second drawing of it; 1235756714 (unnamed green, 228 m, drops 76 m) between Entertainment and Edelweiss is steeper than Edelweiss and is not on the trail map.",
   "The course page says the whole southern area (Eliza, Batman, $2,600,000, Bronco) is closed for the 2026-27 winter; our map still shows it.",
   "Blind second reading 2026-12-22 (a second reader matched our lines to the resort's map without seeing names or ratings): no difference; no run is easier on our map than on the trail map."
- ]
+ ],
+ "way_ratings": {
+  "1235756714": 2,
+  "1238347532": 2
+ },
+ "unconfirmed": {
+  "1235756714": "not on the resort's trail map; much steeper than a green run (47 % over 50 m)",
+  "1238347532": "not on the resort's trail map; much steeper than a green run (37 % over 50 m)"
+ },
+ "changes": [
+  {
+   "run": "unnamed, between Entertainment and Edelweiss",
+   "way": "1235756714",
+   "from": 0,
+   "to": 2,
+   "source": "not on the resort's trail map; steepness of our line",
+   "date": "2026-12-23",
+   "method": "a guess by steepness, made harder only"
+  },
+  {
+   "run": "unnamed",
+   "way": "1238347532",
+   "from": 0,
+   "to": 2,
+   "source": "not on the resort's trail map; steepness of our line",
+   "date": "2026-12-23",
+   "method": "a guess by steepness, made harder only"
+  }
+ ],
+ "way_ratings_note": "2026-12-23: Rule for a green line without a resort level: 25 % or more over 50 m puts it one level up, as a guess. The unnamed lines 1235756714 (228 m, 47 %) and 1238347532 (154 m, 37 %) are not on the trail map and are red as a guess. No green way between the lifts is lost."
 }
