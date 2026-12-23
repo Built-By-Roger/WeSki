@@ -53,6 +53,7 @@ def correct(R, off, cfg):
     rid, tz, have = R["id"], R.get("tz", ""), R.get("scheme", "us")
     want = cfg.get("scheme") or ("eu" if tz.startswith("Europe/") else "jp" if tz.startswith("Asia/") else "us")
     o.check_scheme(rid, off, want)
+    o.check_way_levels(rid, R["trails"], off)
     if have != want and have != "us":
         sys.exit(f"{rid}: the live map is drawn as '{have}' and the config says '{want}': that needs a rebuild")
     colour_list = bool(off) and off.get("scheme") == "colour"

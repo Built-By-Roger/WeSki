@@ -244,6 +244,15 @@ def way_level(T, off):
     return True
 
 
+def check_way_levels(rid, trails, off):
+    """Stop when a way in "way_levels" is not on the map: OpenStreetMap gives a run a new number when it is split or drawn
+    again, and the run would lose its harder level without a word."""
+    gone = sorted(set((off or {}).get("way_levels") or {}) - {str(T.get("osm")) for T in trails})
+    if gone:
+        sys.exit(f'{rid}: "way_levels" in tools/official/{rid}.json names ways that are not on the map: {", ".join(gone)}. '
+                 "Find the run's new number and enter it, or take the entry out if the run is gone")
+
+
 def colour_at_least(c, d):
     """The colour class to draw a run of level d in: c, or harder where c is easier than the level. A resort list that
     gives levels sets d, while c comes from OpenStreetMap, so a run listed as intermediate could be drawn green."""
