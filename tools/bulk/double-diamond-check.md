@@ -14,6 +14,8 @@ downloaded. How to read such symbols: "One or two diamonds" in `hand-check-metho
 | the same reader | Red River, Sandia Peak | cannot be seen: runs are plain black lines and the legend has one black level |
 | one reader | Bluewood, Kelly Canyon, Sasquatch Mountain, Powder King, Swain, Mt. Holly, Hoodoo, West Mountain, Horseshoe Valley, Canaan Valley, Cherry Peak, Brimacombe | none |
 | one reader | Pine Knob, Hudson Bay Mountain | The Wall; Cold Smoke, Which Way, Holy Smoke: double black already |
+| the aerial session | Bromley, Lookout Pass, Bristol Mountain, Holiday Valley, Brian Head | as on our maps |
+| the aerial session | Mad River Glen, Beech Mountain, Buttermilk, Mount Cain, Cannon, Crystal Mountain (Michigan), Falls Creek, Jay Peak, Rotarun, Wachusett | the map has one black level |
 | one reader, legend only | Diamond Peak, Roundhill, Selwyn | none in the legend |
 
 247 runs printed with one diamond, or as a black line where the map gives runs no diamond, are black or harder on our maps too. Two names look easier
@@ -21,5 +23,7 @@ and are right: Last Chance at Mt. Norquay (number 55, blue; number 16e is anothe
 the resort's list; Pete's Glades is black).
 
 Not checked: the other files of the 211, whose map is not at hand. To look at first, because they have ten or more black
-runs and at most one double black: Attitash, Wildcat, Mount Snow, Three Summits, Northstar, Mt. Spokane, Mad River Glen,
-Beaver Mountain, Showdown, Pine Creek, Buttermilk, Tenney, Crotched Mountain, White Pine, Blacktail, Cascade Mountain.
+runs and at most one double black: Attitash, Wildcat, Mount Snow, Three Summits, Northstar, Mt. Spokane,
+Beaver Mountain, Showdown, Pine Creek, Tenney, Crotched Mountain, White Pine, Blacktail, Cascade Mountain.
+
+Looked at without a clear answer: Cranmore, Berkshire East, Gunstock.
