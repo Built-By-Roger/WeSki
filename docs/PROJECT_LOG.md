@@ -6,20 +6,25 @@ Newest first. Day-to-day changes are in the git history and the merged pull requ
 
 ## 2026-12-23: directions measure the links the build made up (#657)
 
-Rule: "Ski joins" in `docs/MAPS.md`. Compared with the directions before it on 1,351 live maps (copied 13:57 UTC),
-333,053 trips from a lift's top to another lift's bottom at each limit. "Before" is the old way measured by the new rule:
+Rule: "Ski joins" in `docs/MAPS.md`. Compared with the directions on `main` on 1,351 live maps (copied 13:57 UTC): up to 60
+trips a map from a lift's top to another lift's bottom, 54,487 at each limit, both measured by the new rule. "Km above" is
+the distance on runs, links and walks above the skier's limit, all trips together; "unwarned" the part nobody was told of.
 
-| Limit | Before: above the limit without a word | Fewer metres above the limit, or easier ones | More | No way any more | Much longer | Warning where there was none |
+| Limit | Km above | Unwarned km | Trips with some unwarned | No route any more | Much longer | Much shorter |
 | --- | --- | --- | --- | --- | --- | --- |
-| Green | 29,031 | 57,404 | 1,494 | 47 | 666 | 1,850 |
-| Blue | 16,140 | 15,475 | 88 | 47 | 213 | 1,271 |
-| Black | 4,799 | 4,812 | 8 | 0 | 87 | 6 |
-| Double black | 75 | 75 | 0 | 0 | 79 | 0 |
+| Green | 18,624 → 17,857 | 1,462 → 0 | 11,057 → 0 | 3 | 416 | 629 |
+| Blue | 1,808 → 1,642 | 147 → 0 | 1,901 → 0 | 3 | 107 | 28 |
+| Black | 281 → 237 | 13 → 0 | 177 → 0 | 0 | 41 | 0 |
+| Double black | 1 → 0 | 1 → 0 | 23 → 0 | 0 | 34 | 0 |
 
-"More": the old way is closed now, really climbs over 25 m, or takes much longer. Of the 47 without a way 35 lead to the
-lift Ried at Kronplatz and 12 leave Chair 6 at Crystal Mountain, whose only way out on our map is a walk of 1,218 m over
-black ground that nobody confirmed. It and the 1,014 m at Mount Washington Alpine (Eagle Express to Gold Digger) come
-first among the links to replace by the real way.
+"Much longer" or shorter: by half and by 5 minutes; the average trip takes the same time. 399 trips have over 30 m more
+above the limit and nothing easier in return, most of them for a much quicker way; in 46 the old way was closed or really
+climbs more than was told. The trips without a route all lead to the lift Ried at Kronplatz (35 of all its trips at each of
+the two limits). Chair 6 at Crystal Mountain has only a walk of 1,218 m over black ground that nobody confirmed. It and
+the 1,014 m at Mount Washington Alpine (Eagle Express to Gold Digger) come first among the links to replace by the real way.
+
+The hillside across a link was measured and left out. Held over 40 m, over 25° was found on 8.9% of confirmed green run
+(104 m pieces), 9.4% of blue, 28.7% of black: it does not tell green from blue. It would raise 938 of 87,331 links.
 
 Three things were tried and changed on the way: a short steep link priced so high that green skiers got more real runs
 above their level, then a rule that never let runs get harder and so sent green skiers over black links to save metres of

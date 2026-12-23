@@ -115,17 +115,28 @@ level: up to 14° counts as green, 22° blue, 35° black, 45° double black.
   steeper), and not used beyond. What goes down on a walk or on the way back over a join still counts at its level, with
   the warning. Its climb counts towards the climb limit below.
 - A walk over 700 m (`JOIN_WALK_MAX`; the longest hike to a bowl is 683 m, at Telluride) is the last resort: used only
-  when nothing else leads there, open or closed today, and only by a skier whose limit covers its level. Everyone else
-  gets "no route". It is told with its length, climb and level and the words "way not confirmed".
+  when nothing else leads there, open or closed today, and only by a skier whose limit covers its level, or by one who is
+  already standing where nothing else leads to a lift. Everyone else gets "no route". It is told with its length, climb
+  and level and the words "way not confirmed".
 - Over 50 m, or above the limit: a step of its own, "Short link off the marked runs". Under 25 m, the width of a run, a
   join is not judged.
+
+- The hillside across a join is not judged: on the terrain grid a green road cut across a steep slope reads as steep as
+  the slope (measured 2026-12-23, `docs/PROJECT_LOG.md`).
+
+**Walks of the map** are never closed, but what goes down on them has a level too, by the same angles. Only the steep
+metres count and are told as above the limit, not the whole path (`_path`).
+
+**A place without a way out:** when our map shows no way for this skier from the destination to any lift (`noWayOut`,
+whatever is closed today), directions lead there but say so, and such a place is not suggested to meet at.
 
 Walking links and hikes count too: a walk uphill takes 6 seconds more per metre climbed, its climb is part of the
 route's total, and it counts toward the "Total climb per route" limit. The search takes the quickest route when that is
 within the limit, and otherwise looks for the quickest one that is, even where a quicker way to a junction along it
 climbs more. When no route keeps within the limit (hike-to terrain, a lodge up a footpath), it takes the quickest of
 the routes that climb least, so one unavoidable walk never opens the way to more climbing elsewhere; the steps show
-the climb.
+the climb. One exception: a way that climbs up to 50 m (`EASIER_CLIMB`) is taken when it saves at least 30 m above the
+skier's limit, on the terms of `saves`.
 
 In the steps list, pieces in a row with the same name are one step only while they have the same colour and count as
 the same level; a harder piece is its own step, so its "above your limit" warning and colour are never folded into an

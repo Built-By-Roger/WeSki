@@ -25,7 +25,7 @@ export function brokenJoinTrips(router) {
     const name = (e) => router.resort.lifts[e.r].name, trip = `${name(from)} -> ${name(to)} (limit ${opts.maxDiff})`;
     if (a.ok !== b.ok) broken.push(`${trip}: ${b.ok ? 'a way' : 'no way'} before, ${a.ok ? 'a way' : 'no way'} now`);
     if (!a.ok || !b.ok) continue;
-    const said = a.over.reduce((sum, s) => sum + s.dist, 0);
+    const said = a.over.reduce((sum, s) => sum + s.hard, 0);
     if (b.climb <= Math.max(CAP, a.climb) && b.time <= a.time && a.hard.every((m, k) => b.hard[k] <= m + 1) && a.hard.some((m, k) => m - b.hard[k] > SAVES + 2)) {
       broken.push(`${trip}: harder than need be, ${b.hard.map(Math.round)} -> ${a.hard.map(Math.round)}`);
     }

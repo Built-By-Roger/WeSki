@@ -173,19 +173,26 @@ export class Router {
     return (e.join = { d, fall, rise, cliff, up, down, runs, near });
   }
 
-  /** The level of what goes down on a walking path, along its bends, forwards (fall) and backwards (rise). */
+  /** What goes down on a walking path, along its bends, forwards (fall) and backwards (rise): the metres of it above each level. */
   _path(e) {
     if (e.path) return e.path;
-    if (e.len < JOIN_FREE) return (e.path = { fall: 0, rise: 0 });
-    const total = lineLength(e.pts), n = Math.max(1, Math.ceil(total / 8)), z = [];
-    if (this.geo) for (let i = 0, k = 0, at = 0; i <= n; i++) {
-      const want = (total * i) / n;
+    if (e.len < JOIN_FREE) return (e.path = { fall: [0, 0, 0, 0], rise: [0, 0, 0, 0] });
+    const total = lineLength(e.pts), parts = Math.max(1, Math.ceil(total / 8)), z = [];
+    if (this.geo) for (let i = 0, k = 0, at = 0; i <= parts; i++) {
+      const want = (total * i) / parts;
       let d;
       while (at + (d = Math.hypot(e.pts[k + 2] - e.pts[k], e.pts[k + 3] - e.pts[k + 1])) < want && k + 5 < e.pts.length) { at += d; k += 2; }
       const f = d ? Math.min(1, (want - at) / d) : 0;
       z.push(this.geo.elev(e.pts[k] + (e.pts[k + 2] - e.pts[k]) * f, e.pts[k + 1] + (e.pts[k + 3] - e.pts[k + 1]) * f));
     } else z.push(this.nodes[e.a][2], this.nodes[e.b][2]);
-    return (e.path = steepest(z, total || e.len));
+    const n = z.length - 1, span = Math.min(3, n), piece = e.len / n, path = { fall: [0, 0, 0, 0], rise: [0, 0, 0, 0] };
+    const fall = new Array(n).fill(0), rise = new Array(n).fill(0);   // the steepest 24 m each piece is part of
+    for (let i = 0; i + span <= n; i++) {
+      const g = steepest(z.slice(i, i + span + 1), (span * (total || e.len)) / n);
+      for (let k = i; k < i + span; k++) { fall[k] = Math.max(fall[k], g.fall); rise[k] = Math.max(rise[k], g.rise); }
+    }
+    for (let k = 0; k < n; k++) for (let l = 0; l < 4; l++) { if (fall[k] > l) path.fall[l] += piece; if (rise[k] > l) path.rise[l] += piece; }
+    return (e.path = path);
   }
 
   /** Effort of crossing open ground along a profile, in the given direction. */
@@ -302,8 +309,11 @@ export class Router {
     const za = this.nodes[e.a][2], zb = this.nodes[e.b][2];
     if (e.k === 'w') {
       const up = Math.max(0, ((rev ? za - zb : zb - za) * len) / (e.len || 1)), t = len / WALK_SPEED + up * WALK_CLIMB;
-      const lvl = this._path(e)[rev ? 'rise' : 'fall'];   // a steep path is never closed, but counts and is told as steep as it is
-      return { t, c: t * this._penalty(lvl - (opts.maxDiff ?? 3)), up, band: -1, lvl };
+      // a steep path is never closed, but its steep metres count as much as a run of their level, and are told
+      const steep = this._path(e)[rev ? 'rise' : 'fall'].map((m) => (m * len) / (e.len || 1)), max = opts.maxDiff ?? 3;
+      const hard = [0, 1, 2, 3].map((i) => steep[max + i] ?? 0);
+      const extra = hard.reduce((sum, m, i) => sum + ((m - (hard[i + 1] ?? 0)) * (this._penalty(i + 1) - 1)) / SKI_SPEED[Math.min(3, max + i + 1)], 0);
+      return { t, c: t + extra, up, band: -1, lvl: steep.filter((m) => m > 0).length, hard };
     }
     if (e.k === 'v') {
       const key = (opts.tol || 'normal') + (rev ? 'r' : 'f');
@@ -329,7 +339,7 @@ export class Router {
       if (onFoot) {   // more than 3 to 5.5 m of climb is not skiing: a walk, or not used
         if (climb > JOIN_WALK_UP || climb > Math.max(JOIN_WALK_STEEP_UP, JOIN_WALK_GRADE * e.len)) return null;
         const up = (climb * len) / e.len, t = len / WALK_SPEED + up * WALK_CLIMB;
-        return { t, c: (opts.easyJoins ? len / LINK_SPEED : t) * pen, up, band: -1, foot: true, lvl: down, ...far };
+        return { t, c: opts.easyJoins ? len / LINK_SPEED + (len * (pen - 1)) / SKI_SPEED[Math.min(3, down)] : t * pen, up, band: -1, foot: true, lvl: down, ...far };
       }
       const t = len / LINK_SPEED;
       return { t, c: (opts.easyJoins ? len / SKI_SPEED[Math.min(3, j.d)] : t) * this._penalty(levels), up: 0, band: -1, lvl: j.d };
@@ -387,6 +397,7 @@ export class Router {
    * Returns {ok:true, time, dist, pts, steps, vertDown, vertUp, climb, over, overNow} or {ok:false, reason}.
    *   climb:   metres gained under your own power (lifts excluded)
    *   over:    steps on trails above opts.maxDiff (empty when the route stays within the limit)
+   *            (hard: the metres of the step that are above it; on a walking path only its steep part)
    *   overNow: the route starts on such a trail (the skier is standing on it)
    *   noWayOut: our map shows no way for this skier from the destination to any lift
    * reason: 'from_off_network' | 'to_off_network' | 'no_route' | 'no_route_closures'
@@ -584,8 +595,8 @@ export class Router {
     let at = 0;   // index in pts where the piece being added starts
     const push = (kind, name, ref, d, len, m, seg, lvl = d < 0 ? -1 : this.level(ref)) => {
       const last = steps[steps.length - 1], end = [seg[seg.length - 2], seg[seg.length - 1]];
-      if (last && last.kind === kind && last.name === name && last.d === d && last.lvl === lvl) { last.dist += len; last.time += m.t; last.climb += m.up; last.grade = Math.max(last.grade, m.band); last.end = end; }
-      else steps.push({ kind, ref, name, d, lvl, dist: len, time: m.t, climb: m.up, grade: m.band, start: [seg[0], seg[1]], end, i0: at });
+      if (last && last.kind === kind && last.name === name && last.d === d && last.lvl === lvl) { last.dist += len; last.hard += m.hard?.[0] ?? len; last.time += m.t; last.climb += m.up; last.grade = Math.max(last.grade, m.band); last.end = end; }
+      else steps.push({ kind, ref, name, d, lvl, dist: len, hard: m.hard?.[0] ?? len, time: m.t, climb: m.up, grade: m.band, start: [seg[0], seg[1]], end, i0: at });
     };
     for (const part of parts) {
       if (part.hop) {
@@ -612,7 +623,7 @@ export class Router {
       if (riding) m = { ...m, t: m.t - this.waitOf(e.r, opts) };   // already on it: no queue
       time += m.t; climb += m.up;
       const lvl = e.k === 'p' ? this.level(e.r) : e.k === 'x' || e.k === 'w' ? m.lvl ?? 0 : -1;
-      hard.forEach((_, i) => { if (lvl > max + i) hard[i] += len; });
+      hard.forEach((_, i) => { hard[i] += m.hard ? m.hard[i] : lvl > max + i ? len : 0; });
       const last = steps[steps.length - 1];
       const told = lvl > max || m.far ? [Math.min(3, lvl), len, m, seg, lvl] : [-1, len, m, seg];   // on foot: with its level where that matters
       if (e.k === 'v') push('cross', null, -1, -1, len, m, seg);

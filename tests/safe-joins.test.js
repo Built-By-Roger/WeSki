@@ -294,6 +294,20 @@ describe('a walk of the map counts with the steepness of what goes down on it (#
     expect(r.steps[1]).toMatchObject({ d: 2, over: true });
     expect(overWarning({ ...h.R, sources: {} }, r, 1, (m) => `${Math.round(m)} m`).text).toContain('200 m above your limit: walk on foot (Black)');
   });
+  it('counts only the metres that are steep', () => {
+    // as the path through Mürren: 800 m, level but for 48 m at 18 degrees, against a way round with more of blue run
+    const steep = (s) => Math.min(48, Math.max(0, s - 400)) * Math.tan((18 * Math.PI) / 180);
+    for (const more of [{}, { detour: true, width: 100, detourLevel: 1 }]) {
+      const h = path(800, steep, more), r = walked(h, 0);
+      expect(r.steps[1].dist).toBeCloseTo(800, 0);
+      expect(r.hard[0]).toBeGreaterThan(40);
+      expect(r.hard[0]).toBeLessThan(80);
+      expect(r.hard[1]).toBe(0);
+      expect(overWarning({ ...h.R, sources: {} }, r, 0, (m) => (m > 40 && m < 80 ? 'right' : `${m} m`)).text).toContain('right above your limit: walk on foot (Blue)');
+    }
+    // 48 m of blue on the path against 20 m of blue run
+    expect(kinds(go(path(800, steep, { detour: true, width: 20, detourLevel: 0, firstLevel: 1 }), 0))).not.toContain('walk');
+  });
   it('gives way to a way round within the limit', () => {
     expect(kinds(go(path(200, slope(30), { detour: true }), 1))).not.toContain('walk');
   });
