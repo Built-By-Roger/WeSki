@@ -1004,10 +1004,6 @@
    "trail:The Hump"
   ],
   [
-   "trail:Sign Line (bottom)",
-   "trail:Upper Dry Creek"
-  ],
-  [
    "trail:Patrolmens (bottom)",
    "trail:Knee Deep"
   ],
@@ -1085,7 +1081,6 @@
   "trail:Climax (bottom) -> trail:Upper Dry Creek": "2026-11-23: the run stops short; the terrain falls from its end to Upper Dry Creek (73 m, 0 m of climb) (tools/check_connections.py dead end)",
   "trail:Wipeout Chutes (bottom) -> trail:St. Anton": "2026-11-23: the run stops short; the terrain falls from its end to St. Anton (139 m, 0 m of climb) (tools/check_connections.py dead end)",
   "trail:Wipeout Chutes (bottom) -> trail:The Hump": "2026-11-23: the run stops short; the terrain falls from its end to The Hump (101 m, 0 m of climb) (tools/check_connections.py dead end)",
-  "trail:Sign Line (bottom) -> trail:Upper Dry Creek": "2026-11-23: the run stops short; the terrain falls from its end to Upper Dry Creek (126 m, 0 m of climb) (tools/check_connections.py dead end)",
   "trail:Patrolmens (bottom) -> trail:Knee Deep": "2026-11-23: the run stops short; the terrain falls from its end to Knee Deep (146 m, 0 m of climb) (tools/check_connections.py dead end)",
   "trail:Easy Over (bottom) -> trail:Knee Deep": "2026-11-23: the run stops short; the terrain falls from its end to Knee Deep (140 m, 0 m of climb) (tools/check_connections.py dead end)",
   "trail:Lodgepole (bottom) -> trail:Comin' Thru": "2026-11-23: the run stops short; the terrain falls from its end to Comin' Thru (79 m, 0 m of climb) (tools/check_connections.py dead end)",
@@ -1107,5 +1102,8 @@
  },
  "skip_pois": [
   "Village Gondola Building"
- ]
+ ],
+ "drop_ways": {
+  "1509690953": "Sign Line, not on the resort's 2026-27 trail map nor in its trail report (mammothmountain.com, read 2026-12-23); it runs along cliffs the map marks"
+ }
 }
