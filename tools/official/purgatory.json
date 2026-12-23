@@ -154,7 +154,8 @@
   "Columbine Carpet": "the map's carpet 11 in the Columbine beginner area (OpenStreetMap called it Ski School Magic Carpet #10; renamed 2026-12-22)"
  },
  "way_ratings": {
-  "52174208": 2
+  "52174208": 2,
+  "20052174208": 2
  },
  "changes": [
   {
@@ -167,5 +168,5 @@
    "method": "position on the map, read by two readers, one blind; harder"
   }
  ],
- "way_ratings_note": "2026-12-23: 52174208 is Deadspike (blue) and Lower Deadspike (black) in one line: it ends by the foot of Grizzly Lift, where only the black part goes; the blue one swings away to Hermosa Parkway. Black, the harder, until a rebuild splits it (about 800 m from the top)."
+ "way_ratings_note": "2026-12-23: on the live map 52174208 is Deadspike (blue) and Lower Deadspike (black) in one line, so all of it is black, the harder. The config now cuts it (split_ways) at the next rebuild: then take 52174208 out here, so that the upper part gets the resort's blue, and keep 20052174208 (the lower part) black."
 }

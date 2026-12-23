@@ -711,7 +711,7 @@ checks again, merge at once. With these builds the resorts and connections tests
 | kiroro | ne2 | c339bd1147d6 | preview/saved/kiroro-c339 | 13ed461f2915 |
 | kittelfjall | ny | b9ad32bc0d09 | preview/data | f8b68af4554a |
 | las-araucarias-formerly-llaima | ne1 | 169a09dd477c | preview/data | 3a7fa670e74b |
-| le-semnoz | ne1 | 565e3f7b3eeb | preview/data | 53fce2bd968b |
+| le-semnoz | ne1 | 1f6633c8c13a | preview/data | 53fce2bd968b |
 | leukerbad-torrent | ne2 | 52f2e2a5beaa | preview/data | 025dd8b6e632 |
 | meiringen-hasliberg | ne2 | 2e2058d51d13 | preview/data | a8d9ffb630de |
 | montcalm | ne2 | f9cb92324111 | preview/data | 80dcb7e63f1f |
@@ -723,11 +723,16 @@ checks again, merge at once. With these builds the resorts and connections tests
 | resort-leningrad | ny | a810c5d7fa63 | preview/data | 9637bd21065c |
 | roc-d-enfer | ne2 | 6199d5b6ff80 | preview/data | be922aa65716 |
 | saas-fee | aerial | 0aa5bec6b584 | preview/saved/saas-fee-metro | dc8a93430ee1 |
-| selwyn-snow | ny | 196cca0b2a64 | preview/data | 623ecaffc512 |
+| selwyn-snow | ny | 75e5d33d2a3a | preview/saved | 02519ee169c6 |
 | shymbulak | ny | bb9f7f179ba3 | preview/data | 848300bb1f7c |
 | skiarena-steibis | ny | f93e13f63a9c | preview/data | 5b19298c7061 |
-| szczyrk-mountain | ne1 | c2a9af885cf7 | preview/saved | 0667c02f942c |
+| szczyrk-mountain | ne1 | 8d61ff4e472d | preview/saved | aaae6d876167 |
 | yongpyong | ne2 | 2a0b89de6ee3 | preview/saved | 9cc13ced014e |
+
+Compared with live again on 2026-12-23, 14:55 UTC, run by run and lift by lift on all fields. Only the tubing lifts hidden on
+live today were missing: Selwyn has the hide (ny), Szczyrk and Le Semnoz got it (new builds above; Le Semnoz's Remonte Luge
+is still shown on live). No level is lower than live beyond the list of nineteen pieces below, plus Furano's 952153903, which is
+harder.
 
 saas-fee adds the Metro Alpin funicular, so its line in public/data/index.json (lifts 26 to 27, from aerial's branch) goes
 live with it. If the live map is no longer dc8a93430ee1 then, stop: aerial makes the copy again.
