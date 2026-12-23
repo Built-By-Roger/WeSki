@@ -978,7 +978,12 @@
   "comes_with": "claude/hand-check-ne1",
   "gaps": [
    "769199968"
-  ]
+  ],
+  "reach": [
+   "66344921",
+   "876334345"
+  ],
+  "needs": "getting off a lift partway (the counterpart of lift_boarding)"
  },
  "palisades-tahoe": {
   "splits": [],
@@ -1591,7 +1596,17 @@
   "names": {},
   "gaps": [
    "9000000000"
-  ]
+  ],
+  "reach": [
+   "844809433",
+   "844809434",
+   "906390975",
+   "990515735",
+   "1020440522",
+   "1036083683",
+   "9000000009"
+  ],
+  "needs": "getting off a lift partway (the counterpart of lift_boarding)"
  },
  "skiwelt": {
   "splits": [],
@@ -1721,7 +1736,11 @@
   "names": {},
   "gaps": [
    "432769132"
-  ]
+  ],
+  "reach": [
+   "41749537"
+  ],
+  "needs": "the height of a run through a tunnel (now read from the mountain above it)"
  },
  "crystal-mountain": {
   "splits": [],
@@ -2093,5 +2112,93 @@
   "gaps": [
    "1488531082"
   ]
+ },
+ "mount-buller": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "reach": [
+   "167582938",
+   "167582945",
+   "167582955",
+   "397959605",
+   "1415621948"
+  ],
+  "boards": [
+   "25795704"
+  ]
+ },
+ "sorochany": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "reach": [
+   "261939644",
+   "261939679"
+  ],
+  "boards": [
+   "261939643"
+  ]
+ },
+ "bergbahnen-werfenweng": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "reach": [
+   "472653191"
+  ],
+  "needs": "getting off a lift partway (the counterpart of lift_boarding)"
+ },
+ "marmot-basin": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "reach": [
+   "1228899307",
+   "1518362712",
+   "1518367920",
+   "1518367921",
+   "1518367922",
+   "1518367923",
+   "1518367924"
+  ],
+  "joins": [
+   [
+    "Knob Quad (top)",
+    "trail:McCready's Choice",
+    "hike"
+   ]
+  ]
+ },
+ "narvikfjellet": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "reach": [
+   "83872189"
+  ],
+  "joins": [
+   [
+    "trail:Holstkleiva (bottom)",
+    "Nordlysheisen (base)"
+   ]
+  ]
+ },
+ "brevent-flegere-chamonix": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "reach": [
+   "217804671",
+   "1556405680",
+   "4821092"
+  ],
+  "needs": "the real height of the Brévent cable car's top station (2459 m on our terrain, the run beside it 2499 m)"
  }
 }

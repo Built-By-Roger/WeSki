@@ -10,7 +10,9 @@ usage: python3 tools/bulk/check_queue.py [<id> ...]           before the rebuild
                                                               the runs that led nowhere lead on, and no easier line
                                                               still lies on a harder run it shares the ground with,
                                                               and no run in "ends" goes on past its last junction,
-                                                              and every run in "gaps" reaches another run or a lift
+                                                              and every run in "gaps" reaches another run or a lift,
+                                                              and every run and lift in "reach" can be reached and left
+                                                              (tools/bulk/reach.mjs, by the app's own directions)
 
 Why --built matters: a cut gives the first part the way's own number, in the order OpenStreetMap drew the way. If a way
 is drawn uphill, the first part is the lower one and the two ratings would be the wrong way round. That cannot be seen
@@ -19,6 +21,7 @@ without an OpenStreetMap extract, so it is checked on the rebuilt map. Reads fil
 import json
 import math
 import os
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -199,7 +202,42 @@ def before(rid, q):
             bad += [f"{w}: not on the map" for w in gone]
         elif easier_on(R, way, on, off.get("scheme") == "colour") < SHARED:
             note.append(f"{way}: no longer easier than {on} where they share the ground")
+    if R:
+        there = {str(x.get("osm")) for x in R["trails"] + R["lifts"]}
+        bad += [f"{w}: not on the map" for w in q.get("reach", []) if w not in there]
+        for lift in q.get("boards", []):
+            bad += boarding_faults(R, cfg, lift, [runs[w] for w in q["reach"] if w in runs])
+    if q.get("needs"):
+        note.append(f"needs a change to the build first: {q['needs']}")
     return bad, note
+
+
+def boarding_faults(R, cfg, lift, runs):
+    """Problems with a "lift_boarding" entry, by the build's own limits, seen from the map as it is now."""
+    b = (cfg.get("lift_boarding") or {}).get(lift)
+    L = next((x for x in R["lifts"] if str(x.get("osm")) == lift), None)
+    if not b or not L:
+        return [f"{lift}: " + ("not in lift_boarding" if L else "not on the map")]
+    off, along, length = cut_place(R, L, b["at"])
+    bad = [] if off <= 60 and 20 <= along <= length - 20 else [f"{lift}: boarding point {off:.0f} m off the lift, {along:.0f} m along it"]
+    if not any(cut_place(R, T, b["at"])[0] < b.get("reach", 110) for T in runs):
+        bad.append(f"{lift}: no run passes near the boarding point")
+    return bad
+
+
+def out_of_reach(rid, ways):
+    """Which of these runs and lifts (OpenStreetMap numbers) a skier still cannot reach or leave on the built map."""
+    out = subprocess.run(["node", os.path.join(ROOT, "tools", "bulk", "reach.mjs"), rid], capture_output=True, text=True, check=True)
+    found = json.loads(out.stdout)[rid]
+    bad = []
+    for w in ways:
+        run, lift = found["runs"].get(w), found["lifts"].get(w)
+        for key, text in (("in", "no lift leads to it"), ("out", "no lift can be reached from it")):
+            if run and run[key] >= min(100, max(30, run["len"] / 2)):
+                bad.append(f"{w}: {text} ({run[key]} of {run['len']} m)")
+        if lift:
+            bad.append(f"{w}: no run " + ("can be reached from its top" if lift["top"] else "leads to its foot"))
+    return bad
 
 
 def still_skied(R, lift, run):
@@ -261,6 +299,9 @@ def after(rid, q):
         lift = a.removesuffix(" (top)").removesuffix(" (base)")
         if how == ["hike"] and still_skied(R, lift, plain(b)):
             bad.append(f"{a} -> {b}: still a ski join, should be a walk")
+    if q.get("reach"):
+        there = {str(x.get("osm")) for x in R["trails"] + R["lifts"]}
+        bad += [f"{w}: not on the rebuilt map" for w in q["reach"] if w not in there] + out_of_reach(rid, q["reach"])
     return bad, []
 
 

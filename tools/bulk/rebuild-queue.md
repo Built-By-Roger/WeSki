@@ -501,3 +501,23 @@ The skier sees a gap. Directions cross it on a made-up join, or say "walk" where
 | 401 | Prali (`prali`) | an unnamed run (298234716) stops 30 m before an unnamed run (298234731) | the last piece to an unnamed run (298234731) | the lines themselves | Turin, Italy | the extract: is the piece there? | open |
 | 402 | Woodward (`woodward`) | Front Line (1219604057) stops 57 m before Main Line (1219604049); directions say walk | the last piece to Main Line (1219604049) | the lines themselves | Utah, USA | the extract: is the piece there? | open |
 | 403 | Wispile – Gstaad (`wispile-gstaad`) | Moosfangstrasse (1488531082) stops 37 m before an unnamed run (95407380) | the last piece to an unnamed run (95407380) | the lines themselves | Bern, Switzerland | the extract: is the piece there? | open |
+
+## 10. Runs and lifts a skier cannot reach
+
+From `reach-aerial.md`: no lift leads to the run, no lift follows from it, or no run leads to the lift, by the app's own directions.
+
+- Only the clear ones. Long made-up joins stay out.
+- "after the build change": the build has no way yet to get off a lift partway, to give a station its height, or to run a line through a tunnel.
+- `check_queue.py --built <id>` fails while one of the runs or lifts still cannot be reached. It asks `reach.mjs`, which needs Node.
+
+| No. | Mountain | What the skier sees today | What changes | Source | Region of the extract | Still needed | State |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 404 | Park City (`park-city`) | seven runs from the ridge (The Highway, Blaise's Way, Off Ramp, Mimi's Way, Lite's Out and an unnamed one) have no lift; directions propose a walk of 2,986 m | Quicksilver Gondola (398430290) gets its middle station on the ridge, about 0.58 of the way, at about 2743 m | the lines themselves | Utah, USA | a build change: getting off a lift partway; the station's place | open, after the build change |
+| 405 | Mount Buller (`mount-buller`) | Dam Run, Chalet Creek, Cattleman's Trail and Wattle Wiggle lead to no lift | boarding the Northside Express (25795704) at [146.450514, -37.140246] | the lines themselves, two buildings there | Victoria, Australia | the extract; confirm that skiers board there | **ready** |
+| 406 | Sorochany (`sorochany`) | runs 9 and 10 lead to no lift | boarding the chair (261939643) at its station C3, [37.560637, 56.26809] | the lines themselves, the station on our map | Moscow Oblast, Russia | the extract | **ready** |
+| 407 | Marmot Basin (`marmot-basin`) | no lift leads to McCready's Choice, 10 m from the top of the Knob Quad | a short walk from the lift top to the run | the lines themselves | Alberta, Canada | the extract | **ready** |
+| 408 | Narvikfjellet (`narvikfjellet`) | no run leads to the T-bar Nordlysheisen (83872189), 14 m from the foot of Holstkleiva | a short walk from the run's foot to the lift; the lift is no longer marked as standing alone | the lines themselves | Nordland, Norway | the extract | **ready** |
+| 409 | Brévent-Flégère (`brevent-flegere-chamonix`) | no lift leads to the black Charles Bozon, 32 m from the top of the Brévent cable car (4821092) | the station gets its real height: our terrain says 2459 m (a cliff), the run beside it 2499 m | the lines themselves | Haute-Savoie, France | a way to give a station its height; the station's height | open, after the build change |
+| 410 | Werfenweng (`bergbahnen-werfenweng`) | no lift leads to the Rosnerköpfl Talabfahrt | getting off the 8er-Kabinenbahn Rosnerköpfl (247041880) at its middle station, [13.258511, 47.456524] | the station on our map | Salzburg, Austria | a build change: getting off a lift partway | open, after the build change |
+| 411 | Mount Washington Alpine (`mount-washington-alpine`) | no lift leads to Dingo and Boom Glades | getting off the Boomerang chair (66339704) on the ridge, [-125.302117, 49.757053] | the lines themselves | British Columbia, Canada | a build change: getting off a lift partway; confirm that skiers get off there | open, after the merge (ne1) and the build change |
+| 412 | Sölden (`solden`) | the Skitunnel (41749537) between the two glaciers counts as a 55 m climb | its height runs straight from one mouth to the other | our heights: 3229, 3284 and 3219 m | Tyrol, Austria | a build change: heights in a tunnel | open, after the merge (ne2) and the build change |
