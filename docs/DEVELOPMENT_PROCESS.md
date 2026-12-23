@@ -264,7 +264,7 @@ On since 2026-12-13 (GitHub → Settings → Branches → the rule for `main`, #
 
 - A pull request is required before merging. GitHub does not ask for an approval (the rule is set to 0): the review in
   step 7 is still our agreement.
-- The branch must have the latest `main`, and these status checks must pass (all seven jobs in `.github/workflows/checks.yml`): "Checks / test-and-build",
+- The branch must have the latest `main`, and these status checks must pass (in `.github/workflows/checks.yml`; "smoke-test" stands for the three `smoke-part` jobs, which share out the scripts of `npm run smoke`): "Checks / test-and-build",
   "Checks / ios-prepare", "Checks / android-prepare", "Checks / lint", "Checks / python-syntax",
   "Checks / worker-dry-run" and "Checks / smoke-test".
 - Admins can still override in an emergency. A new job in `checks.yml` must be added to the rule by hand, and a renamed
