@@ -117,6 +117,18 @@ Only the mountains the branches touch were on disk, so the map tests of the othe
 | the 42, aerial at `e98418c23`, live maps of 06:20 UTC, Heimalm's line added | clean | 3232 passed, 1 skipped |
 | the script's own tree, aerial at `251d35d0c` | clean | 3232 passed, 1 skipped; 86 Python tests pass |
 
+### Rehearsal of 2026-12-23, 18:25 UTC, with every live map
+
+Main `b06408e6a` with the closed-runs branch (`cda068fb9`) in front, ne2 `3a0231acd`, ne1 `4b885aaf2`, ny `2523c5b53`, aerial `98d78bf2f`. This
+time all 1,345 mountains of the index were on disk: today's live maps, the 44 waiting ones over them (Kittelfjäll as `055de5f3fa6b`), and
+the closed-runs copies of Whistler and Mount Hotham. Lint is clean. The full run gave 4,864 passed; the run before it had one failure:
+
+- **Two tests get in each other's way, now and then.** Main's `partial-ratings.test.js` writes `tools/official/zz-partial-ratings-test.json`
+  and removes it; ny's `verify-exists.test.js` reads every file in that folder at the same time. Repeated on purpose it fails 5 times
+  of 6. With files starting with `zz-` left out of ny's list, 0 of 6. The line belongs in ny's branch, before the merge.
+- **A permission taken back stays out.** ne1 set four Mount Washington runs back to double black and removed their "changes" entries;
+  aerial added three other entries. The script now keeps what either side added and leaves out what either side removed.
+
 ### 1. Does a later rebuild undo a live correction?
 
 The 486 maps changed on live since 2026-12-21 22:00 UTC were taken, which includes the 122. For 451 of them an older copy

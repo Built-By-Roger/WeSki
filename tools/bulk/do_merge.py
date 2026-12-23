@@ -167,8 +167,9 @@ def by_key(base, ours, theirs, at=""):
             v = t
         elif isinstance(o, dict) and isinstance(t, dict):
             v = by_key(b if isinstance(b, dict) else {}, o, t, f"{at}{k}.")
-        elif k == "changes" and all(x in o and x in t for x in b or []):    # both only added entries: keep them all
-            v = o + [x for x in t if x not in o]
+        elif k == "changes" and all(x in (o or []) or x in (t or []) for x in b or []):     # what either side added is kept, what one
+            o, t, b = o or [], t or [], b or []                                         # side took out stays out: a permission taken back
+            v = [x for x in o if x in t or x not in b] + [x for x in t if x not in o and x not in b] or None
         elif k.endswith("_note") and b is None:                             # both wrote a new note: one after the other
             v = f"{o.rstrip('.')}. {t}"
         else:
