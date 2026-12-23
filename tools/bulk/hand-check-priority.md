@@ -620,3 +620,56 @@ divisadero-formerly-cerro-el-fraile, echo-valley-nagano-prefecture, edelweis, el
   - Edelweis (Kamchatka): no official site found. It is stored with the Japanese colour scheme; look at that in the rebuild.
   - Elatohori: www.elatohori-ski.gr has an invalid security certificate, so it was not read.
   - Eschenlohe: the municipality's page on the lift gives no levels and no map.
+
+Ten more from the A to C list, 2026-12-23 (ne2):
+
+- Raised in preview copies: chateraise-valley-koumi 9744f93831a9 (F Mönch and H, green to red), avers e35b4e19ceb9
+  (Tscheischa to Cavetta, red to black), bugnenets-savagnieres 44f57546b782 (lower Stade, red to black; way 331593239 is
+  Savagnières or Perrotte, not certain, so black).
+- Agree with live: bankut-siklub, cienkow, centrum-kozinec. Buron: live is as hard as the resort or harder.
+- Not checked, live ratings stay:
+  - Brezovica: the resort's page www.brezovica-ski.net/cable-cars-and-slopes redirects to a "construction" page.
+  - Budor: visitbudor.no says five easy runs, with no level per run and no downhill map.
+  - Bortelid: www.bortelid.no says 14 runs "of varying difficulty"; its map page shows cross-country tracks only.
+
+Files that still name Intermaps in a side field once the four hand-check branches are together (`source` itself is
+another one), to clean in the same pull request:
+
+- courmayeur: `notes`
+- grindelwald-first: `notes`
+- hauser-kaibling: `notes`
+- hintertuxer-gletscher: `notes`
+- hochkar: `notes`
+- hochzillertal-hochfugen: `notes`
+- kaprun-kitzsteinhorn-maiskogel: `notes`
+- lachtal: `second_source`
+- obersaxen: `notes`
+- raurisertal: `notes`
+- reiteralm: `notes`
+- sestriere: `notes`
+- skiarena-andermatt-sedrun: `notes`
+- snapshot_sources: `_note`
+- snow-space-salzburg: `notes_2026_27`
+- spieljoch-fugen: `notes`
+- sulden: `source_note`
+- zillertal-arena: `notes_2026_27`
+
+Files whose `source` text mentions it (as replaced or not used; Sillian still rests on it):
+
+- bad-kleinkirchheim
+- brunnalm-st-jakob
+- embergeralm
+- garmisch-classic
+- hinterstoder
+- hochoetz-kuhtai
+- katschberg-aineck
+- kronplatz-plan-de-corones-kronplatz-plan
+- monte-popolo-eben-im-pongau
+- shuttleberg-flachauwinkl-kleinarl
+- sillian-hochpustertal: also `replace_source_note`
+- skiregion-dachstein-west: also `way_ratings_note`
+- solden: also `lifts_source`
+- turracher-hohe
+- vent
+- weinebene
+- zauchensee-flachauwinkl: also `left_untraced_note`
