@@ -1,0 +1,23 @@
+{
+ "source": "the resort's own map (http://www.skilift-engstingen.de/wp-content/uploads/2018/01/Skigebiet_Kohltal_20171229_klein.png, on the home page), drawn with south at the top, with a printed list of runs 1 to 11 in their colours and a key: einfach green, leicht blue, mittelschwer red. The site's robots.txt leaves it open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Kohltalabfahrt": 2,
+  "Schanze": 2,
+  "Ziehweg": 1,
+  "Gipfelabfahrt": 1,
+  "Waldabfahrt": 2,
+  "Skippy's Kinderland": 1,
+  "TSV Route": 2,
+  "Übungshang": 1,
+  "Weinbergpiste": 2,
+  "TSV Übungshang": 1
+ },
+ "map_names": {
+  "Weinbergabfahrt": "Weinbergpiste"
+ },
+ "runs_note": "Every named run has the same colour on the list as on live. Schanze (1a and 8a), Ziehweg (2 and 10) and Waldabfahrt (4 and 9) each appear twice, with the same colour both times. The two green links, 669090135 and 669090165, are drawn green, and the blue one beside the children's lift is Skippy's Kinderland.",
+ "not_on_map_note": "TSV Route is drawn dashed as a Ski-Tour. Below the ski hut the map draws it on the same line as the green link and the blue Ziehweg 10; our Ziehweg 669090159 keeps the resort's own blue for its number.",
+ "changes": []
+}

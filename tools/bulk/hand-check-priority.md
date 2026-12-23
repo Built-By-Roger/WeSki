@@ -497,7 +497,7 @@ Grand Sunpia Inawashiro (`grand-sunpia-inawashiro`),
 Cuiyunshan Galaxy (`resort-hebei-aad9d1`),
 Beijing Yuyang International (`beijing-yuyang-international`),
 Dry Hill (`dry-hill`),
-Engstingen (`engstingen`),
+Engstingen (`engstingen`, done, no change),
 Laiyuan Qishan Ski Resort (`resort-hebei-b2201b`),
 Duolemeidi Ski Resort (`resort-hebei-d6b4a4`),
 Kamenny Mys (`resort-khanty-mansi`).
