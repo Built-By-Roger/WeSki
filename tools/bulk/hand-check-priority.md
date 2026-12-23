@@ -502,7 +502,7 @@ Laiyuan Qishan Ski Resort (`resort-hebei-b2201b`, stays as live, not checked: no
 Duolemeidi Ski Resort (`resort-hebei-d6b4a4`, stays as live, not checked: no permitted source found),
 Kamenny Mys (`resort-khanty-mansi`, stays as live, not checked: no permitted source found).
 
-Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Anilio-Metsovo (`anilio-metsovo`),
+Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Anilio-Metsovo (`anilio-metsovo`, done, no change),
 Arena Platoș (`arena-platos`),
 Brusson (`brusson`, done, corrected copy on the preview (Estoul Gigante red)),
 Chamois (`chamois`, done, corrected copy on the preview (green to blue by Lago Lod)),

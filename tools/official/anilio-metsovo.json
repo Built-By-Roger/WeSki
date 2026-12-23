@@ -1,0 +1,24 @@
+{
+ "source": "the resort's own piste map (https://www.aniliopark.gr/wp-content/uploads/2026/01/map-anilio-full-size-2026.jpg, on https://www.aniliopark.gr/anilio-park-map/), whose key gives each run its number, name and colours along the way, read by eye 2026-12-23. The site's robots.txt leaves everything open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "P4": 1,
+  "P5": 0,
+  "P7": 1
+ },
+ "way_ratings": {
+  "343728034": 2,
+  "759320177": 2,
+  "759325398": 2,
+  "343728031": 2,
+  "190758916": 1,
+  "343728030": 3,
+  "759325400": 3,
+  "759311459": 2
+ },
+ "way_ratings_note": "The key gives most runs several colours along the way, and our map has them in pieces: P1 Oenone red then blue; P2 Echo blue, black, red, blue, green; P3 Erato red, blue, black, blue, green; P6 Philyra green, red, blue; P7 Eurydice blue, green. Each piece on our map is at least as hard as the hardest colour it can have, so nothing is too easy. The black pieces are 759325400 (P2, where it crosses under the chairlift) and 343728030 (P3, a ski route on our map: kept).",
+ "held_changes": "Easier than live, for the rebuild, after a second reading of the map: P4 Avra (343728033, 298 m) blue instead of red; P5 Daphne (759318387, 686 m) green instead of blue; the lower parts of P1 and P2 blue instead of red; the upper parts of P1 and P2 red instead of black; the main part of P6 (759311459, 259 m) red instead of black; the beginners' runs green.",
+ "not_on_map_note": "P8 Myrto, P9 Alcmene and P10 Sofia, on the other side of the top (lift L4 Anilio), are not on our map; nor are two of the three beginners' runs.",
+ "changes": []
+}
