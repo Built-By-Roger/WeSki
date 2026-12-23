@@ -116,8 +116,9 @@ edge `k: 'x'`). Directions measure each join on the terrain along its whole line
 - A join that climbs more than 5 m the way it is travelled is walked (a walk step, drawn as walking, 6 s per metre
   climbed); one that climbs more than 40 m is not used.
 - A join no steeper (steepest 30 m) than a run at either end counts as that run's level, the easiest such run.
-  One steeper than every run it links is rated by its own steepness: up to 20° green, 30° blue, 38° black, steeper
-  double black (`JOIN_DEG`). Such a join longer than 50 m above the skier's limit is left out for that skier. Any other
+  One steeper than every run it links is rated by its own steepness: up to 25° the easiest level (green, or blue on
+  a European map), 35° the next, 45° the third, steeper the hardest (`JOIN_DEG`; 20/30/38 cut off a green run at La
+  Clusaz in the comparison). Such a join longer than 50 m above the skier's limit is left out for that skier. Any other
   join above the limit (a short one where a lift ends beside its run, or one rated like its runs) is used only when
   nothing else works, costed like a run above the limit, and the route's "above your limit" warning names it "a link
   off the marked runs". The comparison showed why: at Telluride a 72 m join as steep as the blue runs at both ends was

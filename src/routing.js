@@ -43,7 +43,7 @@ export const JOIN_WALK_UP = 5;      // a join climbing more than this (metres, t
 export const JOIN_MAX_UP = 40;      // ... and one climbing more than this is not used at all
 export const JOIN_LONG = 50;        // longer than this, above the skier's level and steeper than its runs: left out
 export const JOIN_MENTION = 50;     // a join this long, or above the limit, is its own step ("link off the marked runs")
-export const JOIN_DEG = [20, 30, 38];   // steepest 30 m (degrees) a join may have at a green, blue or black limit
+export const JOIN_DEG = [25, 35, 45];   // steepest 30 m (degrees) a join may have at the first, second or third level
 
 /** The level a join counts as, from its steepest 30 m: 0 green to 3 double black. */
 export function joinLevel(pitch) {
