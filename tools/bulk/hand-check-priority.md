@@ -536,7 +536,7 @@ Elatohori (`elatohori`, done by ne2),
 Hohwald Beatenberg (`hohwald-beatenberg`, two carpet pieces green to blue, on the preview).
 
 Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Yawata Highland 191 (`191-yawata-highland-191`),
-3-5 Pigadia (`3-5-3-5-pigadia`),
+3-5 Pigadia (`3-5-3-5-pigadia`, checked against the resort's list and map, no run too easy),
 Hakuba 47 (`47-hakuba-47`),
 Aeschiallmend (`aeschiallmend`),
 Aizukogen Nango (`aizukogen-nango`, one long run harder, on the preview),
