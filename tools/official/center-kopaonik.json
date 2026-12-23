@@ -188,7 +188,22 @@
  "way_ratings": {
   "727157705": 4,
   "727157706": 4,
-  "44225706": 2
+  "44225706": 2,
+  "727150348": 2
  },
- "way_ratings_note": "727157705 and 727157706 (refs 19a and 19b, Gvozdac): the resort's list marks them f.ride, Teška, and OpenStreetMap tags them expert (freeride), so they stay ski routes, the harder reading, rather than black. 44225706 (ref 12a, Gobelja relej): the list says 12a is blue, but OpenStreetMap seems to carry 12 and 12a the other way round from the trail map, and the 1600 px trail map is too small to settle which piece is blue, so it is kept red, the harder reading (2026-12-22)"
+ "way_ratings_note": "727157705 and 727157706 (refs 19a and 19b, Gvozdac): the resort's list marks them f.ride, Teška, and OpenStreetMap tags them expert (freeride), so they stay ski routes, the harder reading, rather than black. 44225706 (ref 12a, Gobelja relej): the list says 12a is blue, but OpenStreetMap seems to carry 12 and 12a the other way round from the trail map, and the 1600 px trail map is too small to settle which piece is blue, so it is kept red, the harder reading (2026-12-22)",
+ "unconfirmed": {
+  "727150348": "not on the resort's list; steeper than a blue run (27 % on average over its 88 m, 39 % over 50 m)"
+ },
+ "changes": [
+  {
+   "run": "unnamed",
+   "way": "727150348",
+   "from": 1,
+   "to": 2,
+   "source": "no level from the resort; steepness of our line",
+   "date": "2026-12-23",
+   "method": "link between red 13a and black 13: a guess by steepness, made harder only"
+  }
+ ]
 }

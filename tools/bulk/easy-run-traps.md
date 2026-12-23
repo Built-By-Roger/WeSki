@@ -715,3 +715,42 @@ first. Ways on foot through a village count as an easy way out.
 | tottis-vigla * | 0 | unnamed 170363053 | blue | 695 m | 613 m | 170363052 red 552 m | warns already on the way in |
 | winghills-shiratori * | 0 | unnamed 257625742 | green | 352 m | 314 m | 257625743 red 926 m | leads in, no warning (2 lifts) |
 | yuzawa-park-yuzawa-paku-suki-ba * | 0 | unnamed 504416206 | green | 162 m | 122 m | 504416208 red 160 m | leads in, no warning (2 lifts) |
+
+## Checked, rows 23 to 44 of section 1 (2026-12-23)
+
+The last seven "easy to reach" rows and the fifteen "both ends" rows, on the live maps, with our heights, the ratings files
+and the resorts' lists we already have. aerial has rows 1 to 22. "True" means true on our map; nobody stood there.
+
+| Mountain | Easy run | Result | What to do |
+| --- | --- | --- | --- |
+| sogn-skisenter | Sognefjordløypa 1120033168 | true; a longer red way (Tvangenløypa) exists too | nothing |
+| brandnertal-brand-burserberg | Natursprünge-Weg 49942241, 1301834485 | **wrong on live:** the way out is blue 25. The waiting build has the split (20031693513) and starts at this very point | solved by the merge |
+| miyagi-zao-shichikashuku | unnamed 481591191 | true; and too easy itself (24 % on average, 29 % over 50 m, no level from the resort) | red as a guess: copy bf8c2ba08c15 |
+| novy-hrozenkov-vranca | Kondrk 1046576108 | true: the last 144 m to the lift are on Trojúhelník; the mountain has no ratings source | nothing |
+| minami-furano | unnamed 666887435 | true: an 84 m link into Downhill (48 %) | nothing |
+| kasprowy-wierch | unnamed 972650489 | true: a traverse between two black runs; no ratings source | nothing |
+| paljakan-matkailu-ja-hiihtokeskus | unnamed 104105499 | true on our map; no ratings source | nothing |
+| skiwelt | Skiweg Hartkaiser Talabfahrt 443355651 | **live too hard:** the list has 80 blue, 80a red, 80b black, all with the same name, so all are black here | rebuild: rate by number |
+| zermatt | Kuhbodmen 54070470 | **missing stop:** the gondola Furi - Schwarzsee (46715051) is boarded at Aroleid, 2,324 m, where this run and Aroleid end | rebuild: `lift_boarding` at Aroleid |
+| taos-valley | Bambi Glade 1039923618 | true: a glade that ends 44 m from Powderhorn at the same height | nothing |
+| trysil | 55 1242184820 | not settled: the green run ends 48 m below the top of black 28 | look at the resort's map |
+| mont-sutton | Paisible 771661571 | **perhaps too hard:** the 360 m on from its end (Fantaisie 1483912004) fall 9 % at most, double black by name only | look at the resort's map; rebuild |
+| mont-sutton | Relais 874460835 | true: a link between expert runs | nothing |
+| resort-xinjiang-uyghur-6230ab | 连接道 1127891912, 1127891913 | true: links between red and black runs | nothing |
+| center-kopaonik | unnamed 727150348 | true; and too easy itself (27 % on average, 39 % over 50 m, not on the list) | red as a guess: copy 34e7232d3d3a |
+| bergbahnen-disentis | Val Segnas 856748812, Segnas 856748813 | **perhaps too hard:** the last 663 m (263541299, 15 % at most) are called Val Segnas, blue on the list, but black on live | look at the resort's map; rebuild |
+| obertauern | Geisterwald 57739049, 427776814 | **live too hard:** the way out, 2c, is blue on the resort's map | rebuild: rate by number, see below |
+| gubaha | Гигант 30180987 | true: 75 m of Скоростной спуск, already checked on both maps | nothing |
+| kolasin-1600 | unnamed 1446758554 | true: a link into black 14; no ratings source | nothing |
+| saariselka-laskuttelukeskus-sport-saaris | 7 - 1500 m 237490565 | **run missing in part:** the resort's "easy way down" is 1,500 m by its name, we have 350 m | rebuild: find the rest |
+| divisadero-formerly-cerro-el-fraile | Callejon 447930461 | true; the area does not operate | nothing |
+| 3-5-3-5-pigadia | unnamed 170305657 | true; no ratings source | nothing |
+
+### One name for several numbers: shown harder than the resort rates it
+
+Obertauern prints a colour for each number, but OpenStreetMap names every piece after its lift ("Schaidberg" for 2a to 2e).
+The ratings file has both the numbers and a plain "Schaidberg": 3, and the name is looked up first. So **96 of its 224
+numbered pieces (27.5 km) are one or more levels too hard on live**, among them 2b, 2c, 3b, 8a, 9c, 9d, 10d, 13a, 15a, 16c to
+16f, 18a, 18d and 21a. SkiWelt has the same with 28 pieces (25.7 km; Hartkaiser 80, 80a), KitzSki 21, Arosa Lenzerheide 18;
+some of those are kept hard on purpose. No run is too easy because of it. The way to mend it is known: leave the plain name
+out of `runs`, as Arosa Lenzerheide does for Crestas. It makes runs easier, so it needs the usual two readings and a rebuild.
