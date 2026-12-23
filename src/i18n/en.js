@@ -1581,6 +1581,7 @@ export default {
   2720: "Sign in with Apple or Google is not set up yet.",
   2721: "Too many sign-ins from this network. Try again in an hour.",
   2722: "Email",
+  2723: "Not named on the resort’s trail list",
   2724: "The way on from there is above your {0} limit",
   2725: "From there to the nearest lift, the way on includes {0} above your limit: {1}.",
   2726: "Caution: the way on from {0} is above your limit.",

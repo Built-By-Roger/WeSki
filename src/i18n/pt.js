@@ -1074,6 +1074,7 @@ export default {
   2720: "O início de sessão com a Apple ou o Google ainda não está configurado.",
   2721: "Demasiados inícios de sessão a partir desta rede. Tente novamente dentro de uma hora.",
   2722: "Email",
+  2723: "Sem nome na lista de pistas da estância",
   2724: "O caminho a partir dali está acima do teu limite {0}",
   2725: "Dali até ao teleférico mais próximo, o caminho inclui {0} acima do teu limite: {1}.",
   2726: "Atenção: o caminho a partir de {0} está acima do teu limite.",
