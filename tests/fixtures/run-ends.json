@@ -152,7 +152,7 @@
  "cannon-mountain": [
   {"osm":253643254,"name":"Rocket","m":89,"judged":"unclear"},
   {"osm":253645839,"name":"Gary's","m":139,"judged":"unclear"},
-  {"osm":253827808,"name":"Lower Ravine","m":71,"judged":"unclear"}
+  {"osm":253827808,"name":"Lower Ravine","m":71,"judged":"fine"}
  ],
  "canyon-red-deer": [
   {"osm":971533250,"name":"Short Lived","m":147,"judged":"unclear"}
@@ -198,8 +198,8 @@
   {"osm":1169790772,"name":"Hamburger","m":40,"judged":"last piece missing"},
   {"osm":1170420246,"name":"SE Right","m":124,"judged":"last piece missing"},
   {"osm":129727068,"name":"Blazing Elk","m":126,"judged":"last piece missing"},
-  {"osm":1170380961,"name":"Divider Chute","m":105,"judged":"unclear"},
-  {"osm":1170380962,"name":"Lower Field","m":121,"judged":"unclear"}
+  {"osm":1170380961,"name":"Divider Chute","m":105,"judged":"last piece missing"},
+  {"osm":1170380962,"name":"Lower Field","m":121,"judged":"last piece missing"}
  ],
  "damuls-mellau": [
   {"osm":1446893654,"name":"Halde","m":104,"judged":"fine"}
@@ -306,7 +306,7 @@
   {"osm":1472492761,"name":"","m":73,"judged":"unclear"}
  ],
  "kartepe": [
-  {"osm":294037578,"name":"","m":67,"judged":"unclear"}
+  {"osm":294037578,"name":"","m":67,"judged":"last piece missing"}
  ],
  "kelly-canyon": [
   {"osm":1106950887,"name":"","m":68,"judged":"last piece missing"}
@@ -456,5 +456,237 @@
  "mount-rose-tahoe": [
   {"osm":662529028,"name":"High Traverse","m":109,"judged":"unclear"},
   {"osm":1280641270,"name":"Mystic","m":86,"judged":"last piece missing"}
+ ],
+ "mt-bachelor": [
+  {"osm":1559265631,"name":"Enchanted Forest","m":137,"judged":"last piece missing"}
+ ],
+ "mt-brighton": [
+  {"osm":1057669076,"name":"Cheetah","m":36,"judged":"last piece missing"}
+ ],
+ "mt-hood-meadows": [
+  {"osm":152946193,"name":"Reservoir Hill","m":109,"judged":"fine"}
+ ],
+ "mt-seymour": [
+  {"osm":1052533615,"name":"Pete's Glades","m":67,"judged":"last piece missing"}
+ ],
+ "mt-spokane": [
+  {"osm":386396282,"name":"Smuggler's Notch","m":93,"judged":"last piece missing"}
+ ],
+ "nordic-mountain": [
+  {"osm":736284361,"name":"Tubing Lanes","m":115,"judged":"fine"}
+ ],
+ "novinki": [
+  {"osm":97284755,"name":"","m":40,"judged":"last piece missing"}
+ ],
+ "osorakan-snow-park": [
+  {"osm":451793212,"name":"堀割コース","m":30,"judged":"unclear"}
+ ],
+ "owl-s-head": [
+  {"osm":355196809,"name":"Panorama","m":79,"judged":"too far"}
+ ],
+ "palisades-tahoe": [
+  {"osm":452731582,"name":"Keyhole Slopes","m":123,"judged":"unclear"},
+  {"osm":248622079,"name":"Fingers","m":148,"judged":"last piece missing"},
+  {"osm":9000000008,"name":"Paris Glades","m":81,"judged":"last piece missing"}
+ ],
+ "park-city": [
+  {"osm":9000000000,"name":"Tube","m":115,"judged":"last piece missing"}
+ ],
+ "perisher": [
+  {"osm":705711265,"name":"","m":68,"judged":"last piece missing"}
+ ],
+ "poley-mountain": [
+  {"osm":320037766,"name":"","m":68,"judged":"last piece missing"}
+ ],
+ "pra-loup-1600": [
+  {"osm":330679026,"name":"Fouines","m":104,"judged":"unclear"}
+ ],
+ "prali": [
+  {"osm":298234716,"name":"","m":130,"judged":"last piece missing"}
+ ],
+ "purgatory": [
+  {"osm":378472005,"name":"McCormack's Maze","m":50,"judged":"unclear"},
+  {"osm":52174214,"name":"Snag","m":106,"judged":"fine"}
+ ],
+ "queyras-arvieux": [
+  {"osm":952761807,"name":"Les Grangettes","m":128,"judged":"last piece missing"}
+ ],
+ "ragged": [
+  {"osm":1472374187,"name":"Miss Behavin'","m":92,"judged":"last piece missing"},
+  {"osm":1472374194,"name":"Rags to Riches","m":114,"judged":"last piece missing"}
+ ],
+ "resort-hebei-10ae86": [
+  {"osm":738105358,"name":"4B - Polka","m":149,"judged":"fine"}
+ ],
+ "resort-hebei-b2201b": [
+  {"osm":1347762376,"name":"M5","m":110,"judged":"unclear"}
+ ],
+ "revelstoke-mountain": [
+  {"osm":172832480,"name":"Stihl Life Glades","m":113,"judged":"last piece missing"}
+ ],
+ "rifflsee": [
+  {"osm":712552152,"name":"Rifflsee Talabfahrt","m":148,"judged":"fine"}
+ ],
+ "rosa-khutor": [
+  {"osm":404919907,"name":"Triton","m":50,"judged":"last piece missing"},
+  {"osm":467819319,"name":"Ozernaya","m":79,"judged":"unclear"}
+ ],
+ "sansicario": [
+  {"osm":54611718,"name":"25","m":134,"judged":"unclear"}
+ ],
+ "sawmill-family": [
+  {"osm":392534881,"name":"Forester Trail","m":65,"judged":"last piece missing"}
+ ],
+ "schuss-mountain": [
+  {"osm":1113396722,"name":"Over","m":43,"judged":"unclear"},
+  {"osm":1113472304,"name":"Salsa","m":122,"judged":"unclear"}
+ ],
+ "schweitzer-mountain": [
+  {"osm":328737068,"name":"Happy Trails","m":88,"judged":"last piece missing"}
+ ],
+ "scopello-alpe-di-mera": [
+  {"osm":1582412236,"name":"Rientro Capricorno","m":43,"judged":"unclear"}
+ ],
+ "serre-chevalier": [
+  {"osm":1104022103,"name":"Tetras","m":38,"judged":"fine"},
+  {"osm":1100587546,"name":"Stde","m":37,"judged":"last piece missing"},
+  {"osm":1238802942,"name":"Vallons","m":120,"judged":"last piece missing"}
+ ],
+ "severni-svahy": [
+  {"osm":1049126540,"name":"Žlutá","m":48,"judged":"unclear"}
+ ],
+ "shijinglong": [
+  {"osm":880068896,"name":"4","m":131,"judged":"fine"}
+ ],
+ "silver-star-mountain": [
+  {"osm":66210589,"name":"Soreback","m":87,"judged":"fine"},
+  {"osm":101143423,"name":"Main Street Skiway","m":116,"judged":"last piece missing"},
+  {"osm":1027262811,"name":"Attridge Run Out","m":94,"judged":"last piece missing"}
+ ],
+ "skiareal-klinovec": [
+  {"osm":150407531,"name":"","m":60,"judged":"unclear"}
+ ],
+ "skiwelt": [
+  {"osm":331499742,"name":"Südhang - Abfahrt II","m":87,"judged":"last piece missing"}
+ ],
+ "snow-space-salzburg": [
+  {"osm":125073196,"name":"Hirschkogel - blaue Abfahrt","m":52,"judged":"last piece missing"},
+  {"osm":550664427,"name":"Großunterbergabfahrt","m":65,"judged":"unclear"},
+  {"osm":449713484,"name":"starjet 2","m":28,"judged":"too far"}
+ ],
+ "solden": [
+  {"osm":432769132,"name":"6","m":51,"judged":"last piece missing"}
+ ],
+ "song-mountain": [
+  {"osm":1333662144,"name":"Old Smoothie","m":76,"judged":"fine"}
+ ],
+ "sorenberg": [
+  {"osm":784508731,"name":"","m":143,"judged":"last piece missing"}
+ ],
+ "stowe": [
+  {"osm":85361188,"name":"Lower Liftline","m":121,"judged":"fine"}
+ ],
+ "sudelfeld-bayrischzell": [
+  {"osm":97412280,"name":"Freeridecross","m":53,"judged":"last piece missing"}
+ ],
+ "sugar-bowl": [
+  {"osm":879926766,"name":"Lonesome Pine","m":98,"judged":"unclear"}
+ ],
+ "sugarbush": [
+  {"osm":32220999,"name":"Way Back","m":139,"judged":"last piece missing"}
+ ],
+ "sugarloaf": [
+  {"osm":372778061,"name":"Burnt Mountain","m":69,"judged":"last piece missing"},
+  {"osm":1510205579,"name":"Edger 1","m":98,"judged":"unclear"},
+  {"osm":1510195780,"name":"Adroscoggin Glade","m":127,"judged":"unclear"},
+  {"osm":1510195782,"name":"Little Androscoggin Glade","m":134,"judged":"unclear"}
+ ],
+ "taos-valley": [
+  {"osm":53770181,"name":"Edelweiss","m":78,"judged":"last piece missing"},
+  {"osm":1038018188,"name":"Lower Inferno","m":116,"judged":"unclear"},
+  {"osm":1348416807,"name":"Lower Inferno","m":97,"judged":"unclear"}
+ ],
+ "telluride": [
+  {"osm":1165240589,"name":"The Fans","m":22,"judged":"last piece missing"},
+  {"osm":9000000000,"name":"Silver Glade","m":122,"judged":"last piece missing"}
+ ],
+ "thredbo": [
+  {"osm":822598216,"name":"Golf Course Bowl Entry (Lower)","m":94,"judged":"unclear"}
+ ],
+ "three-summits": [
+  {"osm":1314733653,"name":"Milwaukee Ridge","m":57,"judged":"too far"},
+  {"osm":1357927954,"name":"Rampart","m":127,"judged":"unclear"},
+  {"osm":130428426,"name":"Beaver Lake","m":50,"judged":"unclear"}
+ ],
+ "tignes-val-disere": [
+  {"osm":89751998,"name":"","m":30,"judged":"unclear"},
+  {"osm":1390576813,"name":"","m":43,"judged":"unclear"},
+  {"osm":1382225842,"name":"Couloir de petite balme","m":146,"judged":"fine"}
+ ],
+ "touristique-stoneham": [
+  {"osm":271649889,"name":"La Laurentienne","m":136,"judged":"fine"}
+ ],
+ "val-thorens": [
+  {"osm":734896960,"name":"Alpage","m":89,"judged":"last piece missing"}
+ ],
+ "varingskollen": [
+  {"osm":676289909,"name":"Terrengparken","m":48,"judged":"last piece missing"}
+ ],
+ "west-mountain": [
+  {"osm":256446312,"name":"A.O.A","m":18,"judged":"fine"}
+ ],
+ "whistler-blackcomb": [
+  {"osm":1314954229,"name":"Enchanted Forest Adventure Zone Glades","m":56,"judged":"last piece missing"},
+  {"osm":1173784971,"name":"Flute Bowls Access","m":73,"judged":"too far"},
+  {"osm":45884513,"name":"Nintendo Terrain Park","m":51,"judged":"last piece missing"},
+  {"osm":48427915,"name":"Blackcomb Home Run","m":128,"judged":"unclear"},
+  {"osm":1169399416,"name":"Blackcomb Home Run","m":41,"judged":"unclear"},
+  {"osm":1304534124,"name":"Blackcomb Home Run","m":66,"judged":"unclear"},
+  {"osm":1314921768,"name":"Renegade Glade Area","m":64,"judged":"last piece missing"},
+  {"osm":1165666980,"name":"Secret Bowl","m":26,"judged":"too far"},
+  {"osm":1167734532,"name":"Garnet Bowl","m":91,"judged":"last piece missing"},
+  {"osm":1168308425,"name":"Cafe Chute","m":109,"judged":"last piece missing"},
+  {"osm":1314921771,"name":"Jersey Cream Bowl","m":88,"judged":"last piece missing"},
+  {"osm":1354986264,"name":"Sapphire Traverse","m":66,"judged":"unclear"}
+ ],
+ "whiteface": [
+  {"osm":9000000002,"name":"High County Road","m":64,"judged":"last piece missing"}
+ ],
+ "whitefish-mountain": [
+  {"osm":1006226414,"name":"Wing and a Prayer","m":141,"judged":"last piece missing"}
+ ],
+ "wild-mountain": [
+  {"osm":503901873,"name":"You Asked For It","m":91,"judged":"last piece missing"}
+ ],
+ "winter-park": [
+  {"osm":1160225954,"name":"Spirit Chute","m":97,"judged":"fine"},
+  {"osm":9000000002,"name":"Freeriders","m":98,"judged":"too far"}
+ ],
+ "wispile-gstaad": [
+  {"osm":1488531082,"name":"Moosfangstrasse","m":39,"judged":"last piece missing"}
+ ],
+ "wolf-creek": [
+  {"osm":1563629998,"name":"Prospector Traverse","m":58,"judged":"last piece missing"},
+  {"osm":1583568494,"name":"Waterfall Gate 4","m":51,"judged":"unclear"},
+  {"osm":1583568496,"name":"Waterfall Gate 4A","m":87,"judged":"unclear"}
+ ],
+ "woodward": [
+  {"osm":1219604057,"name":"Front Line","m":125,"judged":"last piece missing"}
+ ],
+ "zao-onsen": [
+  {"osm":27089384,"name":"竜山ゲレンデ","m":63,"judged":"last piece missing"}
+ ],
+ "zermatt": [
+  {"osm":54070470,"name":"Kuhbodmen","m":95,"judged":"unclear"},
+  {"osm":1132496344,"name":"Landtunnel","m":43,"judged":"fine"}
+ ],
+ "zieleniec": [
+  {"osm":1362013708,"name":"","m":135,"judged":"fine"},
+  {"osm":1557845881,"name":"","m":55,"judged":"last piece missing"}
+ ],
+ "zillertal-arena": [
+  {"osm":1408555980,"name":"Skiweg Zell am Ziller","m":84,"judged":"last piece missing"},
+  {"osm":1016646274,"name":"31b","m":65,"judged":"last piece missing"},
+  {"osm":1016657374,"name":"55b","m":147,"judged":"last piece missing"}
  ]
 }
