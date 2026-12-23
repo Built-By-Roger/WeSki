@@ -1,0 +1,99 @@
+{
+ "source": "the ski area's map with a named legend (Monterosa Ski, linked by the regional tourist office lovevda.it as Cartina delle piste da sci, file changed 2022-10-20, no season printed): blue, red and black",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Campo scuola": 1,
+  "Principianti": 1,
+  "Debuttanti": 2,
+  "Competizione variante 1": 2,
+  "Competizione Variante 2": 2,
+  "Bosco": 2,
+  "Bosco Variante 1": 2,
+  "Cimetta Rossa SX": 2,
+  "Cimetta Rossa DX": 2,
+  "Cimetta Rossa Variante 1": 2,
+  "Cimetta Rossa Panoramica": 2,
+  "Gran Comba": 2,
+  "Gran Comba Variante 2": 3,
+  "Rientro": 3
+ },
+ "way_ratings": {
+  "298433890": 2,
+  "910512597": 3,
+  "910512609": 2,
+  "910512594": 3,
+  "298433876": 2
+ },
+ "way_ratings_note": "298433890 is named Bosco Variante 3 but is the loop above Bosco, 15 Bosco Var.2 on the map (red, as live); 910512597 is the real 19 Bosco Var.3 (black). 910512609 is 18 Competizione Var.3 (red). 910512594 has that name too, but runs from 19 past the top of the moving carpet: a short black link, then blue; the harder is kept. Baby Laris 298433876 is 1 Campo Scuola (blue), and its last hook to the Laris chair is the red end of 2; the harder is kept. The rebuild can cut both",
+ "runs_note": "Gran Comba Variante 2 is the map's 17 Gran Comba Var.1 (the only black branch there)",
+ "unconfirmed": "This season's list (15 pistes: 4 blue, 8 red, 3 black, lovevda.it) uses new numbers L1 to L12 and gives no colour per piste, so two pistes may be easier now than on this map. Nothing is made easier from that. The map is too old alone for the rating-checked mark",
+ "not_on_map_note": "L5 (black on the live map; L5 Laris Nera on this season's list, without a colour), the snow park (no colour in the legend) and the unnamed links keep the live rating",
+ "changes": [
+  {
+   "run": "Principianti",
+   "way": 910512601,
+   "from": 0,
+   "to": 1,
+   "source": "the ski area's map with a named legend (Monterosa Ski, linked by the regional tourist office lovevda.it as Cartina delle piste da sci, file changed 2022-10-20, no season printed): blue, red and black",
+   "date": "2026-12-23",
+   "method": "legend and map; made harder",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 1,
+    "by": "blind reader",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Principianti",
+   "way": 910512602,
+   "from": 0,
+   "to": 1,
+   "source": "the ski area's map with a named legend (Monterosa Ski, linked by the regional tourist office lovevda.it as Cartina delle piste da sci, file changed 2022-10-20, no season printed): blue, red and black",
+   "date": "2026-12-23",
+   "method": "legend and map; made harder",
+   "first_read_by": "hand-check session"
+  },
+  {
+   "run": "Campo scuola",
+   "way": 910512595,
+   "from": 0,
+   "to": 1,
+   "source": "the ski area's map with a named legend (Monterosa Ski, linked by the regional tourist office lovevda.it as Cartina delle piste da sci, file changed 2022-10-20, no season printed): blue, red and black",
+   "date": "2026-12-23",
+   "method": "legend name; made harder",
+   "first_read_by": "hand-check session"
+  },
+  {
+   "run": "Competizione Variante 3",
+   "way": 910512594,
+   "from": 2,
+   "to": 3,
+   "source": "the ski area's map with a named legend (Monterosa Ski, linked by the regional tourist office lovevda.it as Cartina delle piste da sci, file changed 2022-10-20, no season printed): blue, red and black",
+   "date": "2026-12-23",
+   "method": "map, by place; made harder",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 3,
+    "by": "blind reader",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Baby Laris",
+   "way": 298433876,
+   "from": 1,
+   "to": 2,
+   "source": "the ski area's map with a named legend (Monterosa Ski, linked by the regional tourist office lovevda.it as Cartina delle piste da sci, file changed 2022-10-20, no season printed): blue, red and black",
+   "date": "2026-12-23",
+   "method": "map, by place; made harder",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "blind reader",
+    "date": "2026-12-23"
+   }
+  }
+ ]
+}
