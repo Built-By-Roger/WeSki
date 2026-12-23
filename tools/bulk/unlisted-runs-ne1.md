@@ -60,3 +60,9 @@ Marble) 166 green and blue runs have such a name. Nearly all are spelling ("Li'l
 "Lower" that the list rates the same. Four that could have hidden something were placed on the resort's map and are right:
 Caboose at Sipapu (blue Loose Caboose, not the black No Caboose), Lower Barriers at Red Lodge, Upper Mully's at Whitefish,
 Valbelle at Vars - Risoul. **None was wrong.** Names alone do not show whether a longer line changes colour part way.
+
+## Mount Washington: two runs the resort's map does not print
+
+D1 Trees (OpenStreetMap ways 1368457985 and 1560744773) and Beggars Canyon (1368457986): **not on the resort's map, second
+source missing.** Two readers looked for them on the resort's 2025-26 map on 2026-12-23. They stay as they are, because
+hiding a named run needs two of the resort's own sources.

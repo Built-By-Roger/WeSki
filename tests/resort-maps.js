@@ -65,10 +65,11 @@ export function testMountains(part) {
           while (stack.length) for (const v of adj.get(stack.pop()) || []) if (!seen.has(v)) { seen.add(v); stack.push(v); }
           const top = new Map();
           for (const e of edges) if (e.k === 'p' && (!top.has(e.r) || nodes[e.a][2] > nodes[top.get(e.r)][2])) top.set(e.r, e.a);
-          // left out: a run that starts at a neighbouring resort's lift, written down with "neighbour: ..." after a look at the map
+          // left out: a run that starts at a neighbouring resort's lift, written down with "neighbour: ..." after a look at the map,
+          // and one the resort's map shows no way to ("no way: ..."): it is drawn, and directions say there is none
           const list = `tests/fixtures/connections/${entry.id}.json`;
           const known = existsSync(list) ? JSON.parse(readFileSync(list, 'utf8')).unreachable || {} : {};
-          const cut = resort.trails.filter((t) => t.ok && !t.hide && top.has(t.id) && !seen.has(top.get(t.id)) && !known[t.name]?.startsWith('neighbour:')).map((t) => t.name);
+          const cut = resort.trails.filter((t) => t.ok && !t.hide && top.has(t.id) && !seen.has(top.get(t.id)) && !/^(neighbour|no way):/.test(known[t.name] || '')).map((t) => t.name);
           expect(cut).toEqual([]);
         }
         // existence check (tools/verify_exists.py): every run shown is on the resort's list, confirmed by hand,
