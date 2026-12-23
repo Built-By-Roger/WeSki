@@ -1,0 +1,154 @@
+// #657: a made-up ski join (where a run stops short of the next run or lift) is measured on the terrain and never
+// skied as if it were a listed run.
+import { describe, it, expect } from 'vitest';
+import { Router, joinLevel, JOIN_DEG } from '../src/routing.js';
+import { overWarning } from '../src/routesteps.js';
+import { Guide, phrase } from '../src/voice.js';
+
+//   lift bottom B (0) --lift--> top T (1) --green "Top Run"--> end E (2) ==join==> J (3) --green "Home"--> B (0)
+// The join E→J is `len` metres long, falling `drop` metres overall; `bump` raises its middle (a climb on the way).
+function map({ len = 200, drop = 20, bump = 0, other = false } = {}) {
+  const nodes = [[0, 0, 1000], [0, 3000, 1600], [0, 1500, 1300], [len, 1500, 1300 - drop]];
+  const edges = [
+    { a: 0, b: 1, k: 'l', r: 0, len: 3000 },
+    { a: 1, b: 2, k: 'p', r: 0, len: 1500 },
+    { a: 2, b: 3, k: 'x', r: -1, len, bi: false },
+    { a: 3, b: 0, k: 'p', r: 1, len: 1600 },
+    ...(other ? [{ a: 2, b: 0, k: 'p', r: 2, len: 2500 }] : []),
+  ].map((e) => ({ ...e, pts: [...nodes[e.a].slice(0, 2), ...nodes[e.b].slice(0, 2)] }));
+  const R = {
+    trails: [{ id: 0, name: 'Top Run', d: 0 }, { id: 1, name: 'Home', d: 0 }, { id: 2, name: 'Long Way', d: 0 }],
+    lifts: [{ id: 0, name: 'Chair', dur: 400 }], graph: { nodes, edges },
+  };
+  // terrain: the join falls evenly from E to J, with a bump of `bump` metres in its middle; elsewhere the node heights
+  const geo = {
+    elev(x, y) {
+      if (Math.abs(y - 1500) < 1 && x >= 0 && x <= len) return 1300 - (drop * x) / len + bump * Math.sin((Math.PI * x) / len);
+      return 1300;
+    },
+  };
+  return { R, router: new Router(R, geo) };
+}
+const at = (lim) => ({ maxDiff: lim, closed: new Set(), tol: 'none' });
+const deg = (rise, run) => (Math.atan(rise / run) * 180) / Math.PI;
+const metres = (m) => `${Math.round(m)} m`;
+
+describe('ski joins measured on the terrain (#657)', () => {
+  it('a gentle long join is used and said as a link off the marked runs', () => {
+    const { router } = map({ len: 200, drop: 20 });   // under 6 degrees
+    const r = router.route({ node: 2 }, { node: 0 }, at(0));
+    expect(r.ok).toBe(true);
+    const j = r.steps.find((s) => s.kind === 'join');
+    expect(j).toBeTruthy();
+    expect(Math.round(j.dist)).toBe(200);
+    expect(j.over).toBe(false);
+    expect(phrase(j, metres)).toBe('link 200 m off the marked runs');
+  });
+
+  it('a short gentle join is folded into the step before, as before', () => {
+    const { router } = map({ len: 20, drop: 2 });
+    const r = router.route({ node: 1 }, { node: 0 }, at(0));
+    expect(r.steps.some((s) => s.kind === 'join')).toBe(false);
+  });
+
+  it('a join over 100 m steeper than the limit is left out for that skier, and used at a limit that allows it', () => {
+    const { router } = map({ len: 200, drop: 160 });  // about 39 degrees: black
+    expect(joinLevel(deg(160, 200))).toBe(2);
+    expect(router.route({ node: 2 }, { node: 0 }, at(0)).ok).toBe(false);
+    expect(router.route({ node: 2 }, { node: 0 }, at(1)).ok).toBe(false);
+    const black = router.route({ node: 2 }, { node: 0 }, at(2));
+    expect(black.ok && black.over).toEqual([]);
+  });
+
+  it('a long steep join no steeper than the runs it links counts as their level: above the limit, not left out', () => {
+    // run "Home" (black) is given a line of its own that falls at 42 degrees: the 39 degree join counts black, like it
+    const { R } = map({ len: 200, drop: 160 });
+    R.trails[1].d = 2;
+    R.trails[1].pts = [300, 1400, 300, 1200];
+    const geo = (k) => ({
+      elev: (x, y) => (Math.abs(y - 1500) < 1 && x >= 0 && x <= 200 ? 1300 - (160 * x) / 200 : Math.abs(x - 300) < 1 ? 1000 + k * (y - 1200) : 1300),
+    });
+    const r = new Router(R, geo(0.9)).route({ node: 2 }, { node: 0 }, at(0));
+    expect(r.ok).toBe(true);
+    const j = r.steps.find((s) => s.kind === 'join');
+    expect(j.over).toBe(true);
+    expect(j.lvl).toBe(2);
+    // the same black run, but gentle: the join is steeper than every run it links, so it is left out
+    expect(new Router(R, geo(0.1)).route({ node: 2 }, { node: 0 }, at(0)).ok).toBe(false);
+  });
+
+  it('a join just steeper than its threshold, beside a run as steep as itself, counts as that run (Sölden, run 50)', () => {
+    // the green run above falls at 30 degrees; the 27 degree join below it is green like it
+    const { R } = map({ len: 60, drop: 31 });
+    R.trails[0].pts = [0, 1600, 0, 1500];
+    const geo = { elev: (x, y) => (Math.abs(y - 1500) < 1 && x >= 0 && x <= 60 ? 1300 - (31 * x) / 60 : x === 0 && y > 1500 ? 1300 + 0.58 * (y - 1500) : 1300) };
+    const r = new Router(R, geo).route({ node: 2 }, { node: 0 }, at(0));
+    expect(r.ok).toBe(true);
+    expect(r.over).toEqual([]);
+  });
+
+  it('a join filling a gap in one run counts as that run, however steep the gap reads', () => {
+    // the run before and after the join is the same green run: a 39 degree gap in its line stays green
+    const { R } = map({ len: 200, drop: 160 });
+    R.trails[1].name = 'Top Run';
+    const geo = { elev: (x, y) => (Math.abs(y - 1500) < 1 && x >= 0 && x <= 200 ? 1300 - (160 * x) / 200 : 1300) };
+    const r = new Router(R, geo).route({ node: 2 }, { node: 0 }, at(0));
+    expect(r.ok).toBe(true);
+    expect(r.over).toEqual([]);
+  });
+
+  it('… and the route takes a listed run instead when there is one', () => {
+    const { router } = map({ len: 200, drop: 160, other: true });
+    const r = router.route({ node: 2 }, { node: 0 }, at(0));
+    expect(r.ok).toBe(true);
+    expect(r.steps.map((s) => s.name)).toEqual(['Long Way']);
+  });
+
+  it('an 80 m steep join from a lift top to its run is a last resort, not left out (SkiWelt, Tellerlift Salvista)', () => {
+    const { router } = map({ len: 80, drop: 43 });     // about 28 degrees: above a green limit
+    const r = router.route({ node: 2 }, { node: 0 }, at(0));
+    expect(r.ok).toBe(true);
+    expect(r.steps.find((s) => s.kind === 'join').over).toBe(true);
+  });
+
+  it('a short steep join (a lift ending beside its run) is a last resort, with the above-your-limit warning', () => {
+    const { R, router } = map({ len: 40, drop: 32 });   // about 39 degrees
+    const r = router.route({ node: 2 }, { node: 0 }, at(0));
+    expect(r.ok).toBe(true);
+    const j = r.steps.find((s) => s.kind === 'join');
+    expect(j.over).toBe(true);
+    const w = overWarning(R, r, 0, metres);
+    expect(w.text).toContain('a link off the marked runs (Black)');
+    // with a listed run beside it, the run is taken instead
+    const r2 = map({ len: 40, drop: 32, other: true }).router.route({ node: 2 }, { node: 0 }, at(0));
+    expect(r2.over).toEqual([]);
+  });
+
+  it('a join that climbs on the way is walked, and one that climbs a lot is not used', () => {
+    const walked = map({ len: 200, drop: 0, bump: 12 }).router.route({ node: 2 }, { node: 0 }, at(3));
+    const w = walked.steps.find((s) => s.kind === 'walk');
+    expect(w).toBeTruthy();
+    expect(w.climb).toBeGreaterThan(5);
+    expect(walked.walk.length).toBe(1);
+    expect(map({ len: 600, drop: 0, bump: 60 }).router.route({ node: 2 }, { node: 0 }, at(3)).ok).toBe(false);
+  });
+
+  it('the steepness levels follow tools/steepness.py: a join is judged on its steepest 30 m', () => {
+    expect(JOIN_DEG).toEqual([25, 35, 45]);
+    expect([10, 25, 30, 35, 40, 45, 50].map(joinLevel)).toEqual([0, 0, 1, 1, 2, 2, 3]);
+  });
+
+  it('without terrain a join is treated as before (no profile, no step of its own)', () => {
+    const { R } = map({ len: 200, drop: 160 });
+    const r = new Router(R).route({ node: 2 }, { node: 0 }, at(0));
+    expect(r.ok).toBe(true);
+    expect(r.steps.some((s) => s.kind === 'join')).toBe(false);
+  });
+
+  it('the voice guide says the link', () => {
+    const { router } = map({ len: 200, drop: 20 });
+    const r = router.route({ node: 2 }, { node: 0 }, at(0));
+    expect(r.steps.map((s) => phrase(s, metres))).toContain('link 200 m off the marked runs');
+    expect(typeof Guide).toBe('function');
+  });
+});
