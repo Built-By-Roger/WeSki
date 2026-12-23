@@ -1,6 +1,6 @@
 {
- "source": "Crystal Mountain trail map 2026-27 (skimap.org map 48870, the resort's PDF; ratings by line colour), read by hand at 200 dpi",
- "fetched": "2026-11-24",
+ "source": "the resort's own mountain report, www.crystalmountain.com/ski/cams-conditions/mountain-report (typed list with the level of each run), read 2026-12-23; 53 of 58 runs agree with it. The rest from: Crystal Mountain trail map 2026-27 (skimap.org map 48870, the resort's PDF; ratings by line colour), read by hand at 200 dpi",
+ "fetched": "2026-12-23",
  "runs": {
   "Abbey Road": 1,
   "Abendroth's Trail": 1,
@@ -32,7 +32,7 @@
   "Kim's Korner": 0,
   "Lake View": 1,
   "Last Call Glades": 2,
-  "Last Chance": 0,
+  "Last Chance": 1,
   "Leo's Legacy": 0,
   "Little Vincent": 1,
   "Loki": 2,
@@ -81,5 +81,14 @@
  "confirm": {
   "The Learning Center": "beginner area at the base (the map's Mountain Adventure Zone / Crystal Carpets area); shown with OpenStreetMap's green"
  },
- "note": "The map rates runs by line colour; glades carry a diamond. Buck Glades and Gorge Glades carry a small dark square that is not in the legend: OpenStreetMap's black kept."
+ "note": "The map rates runs by line colour; glades carry a diamond. Buck Glades and Gorge Glades carry a small dark square that is not in the legend: OpenStreetMap's black kept.",
+ "changes": [
+  {
+   "run": "Last Chance",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own mountain report, www.crystalmountain.com/ski/cams-conditions/mountain-report (typed list with the level of each run), read 2026-12-23",
+   "date": "2026-12-23"
+  }
+ ]
 }

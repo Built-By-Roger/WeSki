@@ -1,6 +1,6 @@
 {
- "source": "Alta: Alta Ski Area trail map (skimap.org map 36318), read from tiles; the 2026-27 map (skimap.org 49251) has the same run lines and rating symbols, compared 2026-12-22; Snowbird: Snowbird 2026-27 winter trail map (skimap.org map 45644), read from tiles",
- "fetched": "2026-11-21",
+ "source": "the resorts' own typed run lists, read 2026-12-23: www.alta.com/lift-terrain-status (128 runs) and Snowbird's trail list for assistants, api.snowbird.com/api/v1/dor/agent-friendly/trails (201 runs); 262 of 278 runs agree with it. The rest from: Alta: Alta Ski Area trail map (skimap.org map 36318), read from tiles; the 2026-27 map (skimap.org 49251) has the same run lines and rating symbols, compared 2026-12-22; Snowbird: Snowbird 2026-27 winter trail map (skimap.org map 45644), read from tiles",
+ "fetched": "2026-12-23",
  "runs": {
   "2nd S. On-Ramp": 1,
   "Adager": 2,
@@ -71,7 +71,7 @@
   "High Stakes": 2,
   "Hoop's": 2,
   "Hot Foot Gully": 2,
-  "Hot Lips Gully": 1,
+  "Hot Lips Gully": 2,
   "Hubba Bubba": 1,
   "Jack Dog": 2,
   "Jones Avenue": 3,
@@ -112,7 +112,7 @@
   "Niagara": 3,
   "Not Quite Corn": 2,
   "Oh My God": 2,
-  "Old Hollywood": 2,
+  "Old Hollywood": 3,
   "Old Ladies": 2,
   "Old Same Place": 2,
   "Organ Grinder": 3,
@@ -143,7 +143,7 @@
   "Temptation Chutes": 3,
   "Thanks for the Memories": 3,
   "The Endoras": 3,
-  "The Fin": 2,
+  "The Fin": 3,
   "The Keyhole": 3,
   "Thunder Alley": 2,
   "Thunder Bowl": 3,
@@ -279,7 +279,9 @@
   "West Rustler": 2,
   "Wildcat Bowl": 2,
   "Wildcat Face": 2,
-  "Yellow Trail": 2
+  "Yellow Trail": 2,
+  "Peruvian Gulch Road": 2,
+  "Dick Bass Highway": 1
  },
  "blue_black": [],
  "not_runs": {
@@ -335,7 +337,49 @@
  },
  "way_ratings": {
   "328647083": 1,
-  "978281032": 2
+  "978281032": 2,
+  "976137517": 2,
+  "564199044": 2
  },
- "way_ratings_note": "Found 2026-12-22 by the listing of names that are almost the same. Big Emma (328647083) is the lower part of the listed Upper Big Emma, blue square: the list has no easier Big Emma run. Cirque Trail (978281032) continues its other piece (976137517, black diamond) into Cirque Traverse, black diamond: the list has no easier Cirque run."
+ "way_ratings_note": "Found 2026-12-22 by the listing of names that are almost the same. Big Emma (328647083) is the lower part of the listed Upper Big Emma, blue square: the list has no easier Big Emma run. Cirque Trail (978281032) continues its other piece (976137517, black diamond) into Cirque Traverse, black diamond: the list has no easier Cirque run. 976137517: matched by place, not by name, to the resort's own map or list; the reason is in the notes of this file, source and date as above. 564199044 is Upper Sleepy Hollow and Sleepy Hollow in one line: Alta's 2026-27 trail map (alta.com, 26_27_Alta_Trailmap_WEB.pdf) draws the upper part black down to where No. 9 Express and Challenger join, about 460 m from the start, and only the rest blue; two readers, 2026-12-23. The first 120 m fall 47 to 57 %. Until the way is split at a rebuild, the whole line takes the harder rating.",
+ "changes": [
+  {
+   "run": "Hot Lips Gully",
+   "from": 1,
+   "to": 2,
+   "source": "the resorts' own typed run lists, read 2026-12-23: www.alta.com/lift-terrain-status (128 runs) and Snowbird's trail list for assistants, api.snowbird.com/api/v1/dor/agent-friendly/trails (201 runs)",
+   "date": "2026-12-23"
+  },
+  {
+   "run": "Old Hollywood",
+   "from": 2,
+   "to": 3,
+   "source": "the resorts' own typed run lists, read 2026-12-23: www.alta.com/lift-terrain-status (128 runs) and Snowbird's trail list for assistants, api.snowbird.com/api/v1/dor/agent-friendly/trails (201 runs)",
+   "date": "2026-12-23"
+  },
+  {
+   "run": "The Fin",
+   "from": 2,
+   "to": 3,
+   "source": "the resorts' own typed run lists, read 2026-12-23: www.alta.com/lift-terrain-status (128 runs) and Snowbird's trail list for assistants, api.snowbird.com/api/v1/dor/agent-friendly/trails (201 runs)",
+   "date": "2026-12-23"
+  },
+  {
+   "run": "Peruvian Gulch Road",
+   "from": 1,
+   "to": 2,
+   "source": "the resorts' own typed run lists, read 2026-12-23: www.alta.com/lift-terrain-status (128 runs) and Snowbird's trail list for assistants, api.snowbird.com/api/v1/dor/agent-friendly/trails (201 runs)",
+   "date": "2026-12-23"
+  },
+  {
+   "run": "Dick Bass Highway",
+   "from": 0,
+   "to": 1,
+   "source": "the resorts' own typed run lists, read 2026-12-23: www.alta.com/lift-terrain-status (128 runs) and Snowbird's trail list for assistants, api.snowbird.com/api/v1/dor/agent-friendly/trails (201 runs)",
+   "date": "2026-12-23"
+  }
+ ],
+ "notes": [
+  "2026-12-23 easier on the resort's page than here, kept: Lower Rustler (blue, here black), Sugar Way (green, here blue)."
+ ]
 }

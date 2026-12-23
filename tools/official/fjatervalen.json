@@ -1,6 +1,6 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "the resort's own course list with levels, https://fjatervalen.se/nedfarter/, read 2026-12-23; 6 of 8 runs agree with it. The rest from: resort map (skimap.org)",
+ "fetched": "2026-12-23",
  "runs": {
   "Falken": 2,
   "Höken": 3,
@@ -11,5 +11,8 @@
   "Tjädern": 3,
   "Örnen": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "notes": [
+  "2026-12-23 easier on the resort's page than here, kept: Ripan (red, here black)."
+ ]
 }

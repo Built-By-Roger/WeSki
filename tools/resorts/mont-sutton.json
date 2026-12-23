@@ -71,5 +71,16 @@
    "I (base)"
   ]
  ],
- "links_notes": "Starlet and Coucou end at the bottom of the old I OW chair, which is not on the 2026-27 trail map (hidden); on the map they run out to the base of chair I (about 140 m across the base area)"
+ "links_notes": "Starlet and Coucou end at the bottom of the old I OW chair, which is not on the 2026-27 trail map (hidden); on the map they run out to the base of chair I (about 140 m across the base area)",
+ "split_ways": {
+  "874460842": [
+   [
+    -72.546675,
+    45.089491
+   ],
+   "Bou-Bou",
+   "Bou-Bou"
+  ]
+ },
+ "split_ways_note": "874460842 Bou-Bou: the first 69 m are a link from Intrépide that the map does not draw; from where 54 comes in it is a single diamond; cut 26 m below that place. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built mont-sutton\" after the rebuild."
 }

@@ -42,5 +42,8 @@
  ],
  "isolated_notes": {
   "Вейк-парк": "rule: not joined to the rest of the lifts on the map"
+ },
+ "drop_ways": {
+  "963423588": "2026-12-23: \"Вейк-парк\" is a wakeboard cable on the water, not a ski lift; the resort's slope map (silichy.by, read 2026-12-23) has no lift there"
  }
 }

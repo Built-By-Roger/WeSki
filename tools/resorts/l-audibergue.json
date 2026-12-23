@@ -38,5 +38,13 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "split_ways": {
+  "549563250": [
+   [6.785406, 43.757312],
+   "",
+   ""
+  ]
+ },
+ "split_ways_note": "549563250 L'Aiglon: red J down to the foot of the Lavandes lift line, blue E below it. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built l-audibergue\" after the rebuild."
 }

@@ -12,5 +12,17 @@
   "9 红宝石高级道": 3,
   "7 白银高级道": 2
  },
- "runs_note": "Now in the piste-colour scheme (2026-12-22), because the map is drawn in piste colours: with the older level list the app kept OpenStreetMap's easier colour on screen (10 蓝宝石高级道, black on the resort's map, was drawn green). Green on the resort's map = 0, blue (中级, intermediate) = 2, red, as Asian maps in the app show intermediate (class 1 would count as beginner), black = 3. 7 白银高级道 is added: the map's 白银道 is intermediate, OpenStreetMap has it as beginner. The map numbers its runs differently from OpenStreetMap, so runs are matched by gem name. Kept harder than the map: 4 绿水晶中级道 (the map has 绿水晶 as beginner). 8 绿宝石高级道 is not on the map and stays black."
+ "runs_note": "Now in the piste-colour scheme (2026-12-22), because the map is drawn in piste colours: with the older level list the app kept OpenStreetMap's easier colour on screen (10 蓝宝石高级道, black on the resort's map, was drawn green). Green on the resort's map = 0, blue (中级, intermediate) = 2, red, as Asian maps in the app show intermediate (class 1 would count as beginner), black = 3. 7 白银高级道 is added: the map's 白银道 is intermediate, OpenStreetMap has it as beginner. The map numbers its runs differently from OpenStreetMap, so runs are matched by gem name. Kept harder than the map: 4 绿水晶中级道 (the map has 绿水晶 as beginner). 8 绿宝石高级道 is not on the map and stays black.",
+ "changes": [
+  {
+   "run": "1 粉水晶初级道",
+   "way": "1354183486",
+   "from": 1,
+   "to": 0,
+   "source": "the resort's 2024 trail map: beginner; the run's own name says beginner run (初级道)",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  }
+ ],
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

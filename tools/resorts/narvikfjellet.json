@@ -38,10 +38,11 @@
  "terrain_shares": {
   "30m": 100.0
  },
- "isolated_lifts": [
-  "Nordlysheisen"
+ "links": [
+  [
+   "trail:Holstkleiva (bottom)",
+   "Nordlysheisen (base)"
+  ]
  ],
- "isolated_notes": {
-  "Nordlysheisen": "rule: not joined to the rest of the lifts on the map"
- }
+ "links_notes": "Holstkleiva ends 14 m from the foot of the T-bar but 5 m lower on our terrain, so the build made no join"
 }

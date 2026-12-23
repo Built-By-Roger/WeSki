@@ -1,0 +1,43 @@
+{
+ "source": "the resort's own piste map (https://media.blasjon.se/2020/01/Pistkarta-Blåsjönliten.jpg, shown on https://www.blasjon.se/), with a colour key: Mycket lätt green, Lätt blue, Medelsvår red, Transportväg dashed light blue. Uploaded January 2020, still on the resort's page in December 2026",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Ankis backe": 1,
+  "Bäckravinen": 1,
+  "Hotellbacken": 2,
+  "Knattepisten": 0,
+  "Långbacken": 2,
+  "Långsvängen": 0,
+  "Riplutan": 2,
+  "Solpisten": 2,
+  "Spagettibacken": 2,
+  "Tyskbacken": 2,
+  "Varglöpan": 1,
+  "Vägen": 0,
+  "Västhanget": 1
+ },
+ "way_ratings": {
+  "1577198756": 1
+ },
+ "way_ratings_note": "1577198756 is the unnamed link from the cabins to the restaurant at the foot of Hotellbacksliften. The map draws it as a dashed light-blue Transportväg, the same style as Varglöpan, so it takes blue; live had it green.",
+ "runs_note": "All thirteen named runs agree with live. Riplutan and Spagettibacken are dashed red: Opistad (not groomed). The label Knattepisten stands between a blue and a green line; the piste beside Pick-up liften, where ours is, is drawn green.",
+ "not_on_map_note": "1577198775 (Solliften foot to Pick-up liften foot, 275 m, green on live) is not drawn on the resort's map. 1577198776 may not be drawn either: the map shows one green line there where we have two.",
+ "changes": [
+  {
+   "run": "(link from the cabins)",
+   "way": "1577198756",
+   "from": "green",
+   "to": "blue",
+   "source": "the resort's own piste map (https://media.blasjon.se/2020/01/Pistkarta-Blåsjönliten.jpg, shown on https://www.blasjon.se/)",
+   "date": "2026-12-23",
+   "method": "read by eye: line style and place on the drawing",
+   "first_read_by": "map-check session",
+   "second_read": {
+    "to": "dashed light blue, Transportväg",
+    "by": "blind reader (did not see the live ratings)",
+    "date": "2026-12-23"
+   }
+  }
+ ]
+}

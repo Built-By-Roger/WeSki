@@ -1,11 +1,108 @@
 {
- "source": "skimap 45235 (resort's 2026 map, colour legend)",
- "fetched": "2026-12-15",
+ "source": "Solnechnaya Dolina run list (dolina.su/sitemap/gornolyzhnye-trassy), compared run by run 2026-12-23: 14 runs with a colour in words; Учебная is harder than ours, the rest agree or ours is harder. First read from: skimap 45235 (resort's 2026 map, colour legend)",
+ "fetched": "2026-12-23",
  "runs": {
   "Детская": 0,
+  "Известная": 1,
   "Ильмен-Тау": 3,
   "Новая": 2,
-  "Тургояк": 1
+  "Нулевая": 2,
+  "Северная 1": 1,
+  "Северная 2": 1,
+  "Солнечная": 1,
+  "Тургояк": 1,
+  "Учебная": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "changes": [
+  {
+   "run": "Учебная",
+   "way": "144790077",
+   "from": 0,
+   "to": 1,
+   "source": "Solnechnaya Dolina run list (dolina.su/sitemap/gornolyzhnye-trassy): No. 9 Учебная, 300 m, is blue",
+   "date": "2026-12-23",
+   "method": "list"
+  },
+  {
+   "run": "Учебная",
+   "way": "304216564",
+   "from": 0,
+   "to": 1,
+   "source": "Solnechnaya Dolina run list (dolina.su/sitemap/gornolyzhnye-trassy): No. 9 Учебная, 300 m, is blue",
+   "date": "2026-12-23",
+   "method": "list"
+  },
+  {
+   "run": "Учебная",
+   "way": "304966020",
+   "from": 0,
+   "to": 1,
+   "source": "Solnechnaya Dolina run list (dolina.su/sitemap/gornolyzhnye-trassy): No. 9 Учебная, 300 m, is blue",
+   "date": "2026-12-23",
+   "method": "list"
+  },
+  {
+   "run": "Солнечная",
+   "way": "139831520",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's run list in words: blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "Солнечная",
+   "way": "1355359817",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's run list in words: blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "Известная",
+   "way": "139831522",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's run list in words: blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "Северная 1",
+   "way": "1355359824",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's run list in words: blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "Северная 2",
+   "way": "1355359823",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's run list in words: blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "Нулевая",
+   "way": "1355416012",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's run list in words: red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  }
+ ],
+ "way_ratings": {
+  "144790077": 1,
+  "304216564": 1,
+  "304966020": 1
+ },
+ "way_ratings_note": "2026-12-23: Учебная 144790077: No. 9 Учебная, 300 m, is blue; Учебная 304216564: No. 9 Учебная, 300 m, is blue; Учебная 304966020: No. 9 Учебная, 300 m, is blue",
+ "kept_note": "2026-12-23: the list has Нулевая red, Известная, Солнечная, Северная 1 and Северная 2 blue; live shows them one step harder, easier with the next rebuild. Ильмен-Тау is not in the list and stays black.",
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

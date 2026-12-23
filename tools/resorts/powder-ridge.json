@@ -75,5 +75,9 @@
    "len": 494,
    "why": "naip photo: drawn 14.5 m beside the cut run"
   }
+ },
+ "drop_ways": {
+  "661408181": "Tubing Lift #1: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released",
+  "1322562337": "Tubing Lift #2: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
  }
 }

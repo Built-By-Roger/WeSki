@@ -160,5 +160,6 @@
    }
   }
  ],
- "runs_note": "Checked 2026-12-22 against the new 2026-27 map (skimap.org 49551): 63 stored runs agree; five are harder on the new map (changes). Black Forest and Slingshot are not labelled on it and keep their stored ratings. 'Mandan' on our map is only the name of Mandan Summit on the resort's map (no run of that name); OpenStreetMap's short piece of that name stays a linking piece until a second source settles it. The Phased Expansion area (from 2027-28) holds no drawn runs. The green uphill route shares the line of green runs (Outlaw Trail, Stampede, Lower Stampede)."
+ "runs_note": "Checked 2026-12-22 against the new 2026-27 map (skimap.org 49551): 63 stored runs agree; five are harder on the new map (changes). Black Forest and Slingshot are not labelled on it and keep their stored ratings. 'Mandan' on our map is only the name of Mandan Summit on the resort's map (no run of that name); OpenStreetMap's short piece of that name stays a linking piece until a second source settles it. The Phased Expansion area (from 2027-28) holds no drawn runs. The green uphill route shares the line of green runs (Outlaw Trail, Stampede, Lower Stampede).",
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (the resort's site refuses Claude by name in robots.txt); the ratings stay as they are"
 }

@@ -39,5 +39,8 @@
  ],
  "isolated_notes": {
   "Tall Tale Tubing Park": "rule: tubing or sledding lift"
+ },
+ "drop_ways": {
+  "1222877294": "Tall Tale Tubing Park: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
  }
 }

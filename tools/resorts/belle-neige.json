@@ -33,5 +33,13 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "split_ways": {
+  "360610273": [
+   [-74.219759, 46.00238],
+   "Cabosse",
+   ""
+  ]
+ },
+ "split_ways_note": "360610273 Blizzard: Cabosse (11, double black) down to where the line passes under the La Fenster chair, Blizzard (10, blue) below; blue on the resort's 2026 map and in its run list. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built belle-neige\" after the rebuild."
 }

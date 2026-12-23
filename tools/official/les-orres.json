@@ -1,6 +1,6 @@
 {
- "source": "Les Orres 2026-27 piste map (skimap.org 49439, PDF made 2026-10-19; prints 36 pistes: 9 green, 5 blue, 17 red, 5 black), read in full 2026-12-22; earlier: the resort's own piste map (skimap.org), read by hand, 2026-12-15",
- "fetched": "2026-12-22",
+ "source": "the resort's own piste status, www.lesorres.com/infos-pratiques/infos-neige-et-ouverture-des-pistes (typed list with the level of each run), read 2026-12-23; 33 of 34 runs agree with it. The rest from: Les Orres 2026-27 piste map (skimap.org 49439, PDF made 2026-10-19; prints 36 pistes: 9 green, 5 blue, 17 red, 5 black), read in full 2026-12-22; earlier: the resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "fetched": "2026-12-23",
  "runs": {
   "Bergerie": 2,
   "Blanchon": 3,

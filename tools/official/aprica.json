@@ -1,56 +1,84 @@
 {
-  "source": "Aprica winter piste map 2022 (skimap.org 40346, SITA): letter badges matched to names through its key; re-checked 2026-12-22 against the same SITA map on the resort site (apricaonline.com/files/01-Aprica_WEB.jpg, linked from the 'Situazione neve e piste' page) and that page's live slope and lift tables (codes A to Z, 2026-27 season)",
-  "fetched": "2026-12-22",
-  "runs": {
-    "B del Palabione": 2,
-    "Benedetti": 3,
-    "C del Palabione": 3,
-    "Campetti": 1,
-    "Coll. \"B\"-Magnolta": 1,
-    "Collegamento A Palabione - Baradello": 1,
-    "Collegamento B - Magnolta": 1,
-    "Collegamento Baradello - Campetti": 1,
-    "Collegamento Campetti - Palabione": 1,
-    "Collegamento Granvia del Gallo Magnolta - Palabione": 1,
-    "Collegamento Granvia del Gallo Palabione - Magnolta": 1,
-    "Collegamento Magnolta - B": 1,
-    "Collegamento alto Palabione - Baradello - Palabione": 2,
-    "Direttissima": 3,
-    "Dosso Pasò (Valletta)": 2,
-    "K": 2,
-    "Lago Palabione": 2,
-    "Magnolta Inferiore": 3,
-    "Medici": 1,
-    "Piana dei Galli": 1,
-    "Puncera": 2,
-    "Roccolo": 2,
-    "Salina": 2,
-    "Superpanoramica": 1,
-    "Valscesa Est": 2,
-    "Valscesa Ovest": 3,
-    "Variante dell'Orso": 2
-  },
-  "scheme": "colour",
-  "lifts": [
-    "1 Magnolta",
-    "10 Cucciolo",
-    "11 Quadri",
-    "12 San Pietro",
-    "13 Fantaski",
-    "14 Babylift",
-    "15 Baradello - P. Galli",
-    "16 Kip Baradello",
-    "17 Pippo",
-    "2 Piana Galli",
-    "3 Puncera",
-    "4 Palabione",
-    "5 Quadrifoglio",
-    "6 Dosso Pasò",
-    "7 Salina",
-    "8 Palabione",
-    "9 Alpe Vago"
-  ],
-  "notes": [
-    "2026-12-22: the resort's snow page still links the SITA map (dated 01/21); its key agrees with every rating here. Added V Valscesa Est (red), listed open on the live table. The live table also splits G1 Benedetti Inferiore and U1 Direttissima inferiore (both black on the map's key with their letters), and lists lifts Stella Alpina (chair) and Cucciolo, Palabione, Baby Lift, Fantaski (carpets). OSM tags Valscesa Est as a ski route; both resort sources show it as an ordinary red piste (letter V, red badge), so it will show red at the next rebuild."
-  ]
+ "source": "Aprica winter piste map 2022 (skimap.org 40346, SITA): letter badges matched to names through its key; re-checked 2026-12-22 against the same SITA map on the resort site (apricaonline.com/files/01-Aprica_WEB.jpg, linked from the 'Situazione neve e piste' page) and that page's live slope and lift tables (codes A to Z, 2026-27 season)",
+ "fetched": "2026-12-22",
+ "runs": {
+  "B del Palabione": 2,
+  "Benedetti": 3,
+  "C del Palabione": 3,
+  "Campetti": 1,
+  "Coll. \"B\"-Magnolta": 1,
+  "Collegamento A Palabione - Baradello": 1,
+  "Collegamento B - Magnolta": 1,
+  "Collegamento Baradello - Campetti": 1,
+  "Collegamento Campetti - Palabione": 1,
+  "Collegamento Granvia del Gallo Magnolta - Palabione": 1,
+  "Collegamento Granvia del Gallo Palabione - Magnolta": 1,
+  "Collegamento Magnolta - B": 1,
+  "Collegamento alto Palabione - Baradello - Palabione": 2,
+  "Direttissima": 3,
+  "Dosso Pasò (Valletta)": 2,
+  "K": 2,
+  "Lago Palabione": 2,
+  "Magnolta Inferiore": 3,
+  "Medici": 1,
+  "Piana dei Galli": 1,
+  "Puncera": 2,
+  "Roccolo": 2,
+  "Salina": 2,
+  "Superpanoramica": 1,
+  "Valscesa Est": 2,
+  "Valscesa Ovest": 3,
+  "Variante dell'Orso": 2
+ },
+ "scheme": "colour",
+ "lifts": [
+  "1 Magnolta",
+  "10 Cucciolo",
+  "11 Quadri",
+  "12 San Pietro",
+  "13 Fantaski",
+  "14 Babylift",
+  "15 Baradello - P. Galli",
+  "16 Kip Baradello",
+  "17 Pippo",
+  "2 Piana Galli",
+  "3 Puncera",
+  "4 Palabione",
+  "5 Quadrifoglio",
+  "6 Dosso Pasò",
+  "7 Salina",
+  "8 Palabione",
+  "9 Alpe Vago"
+ ],
+ "notes": [
+  "2026-12-22: the resort's snow page still links the SITA map (dated 01/21); its key agrees with every rating here. Added V Valscesa Est (red), listed open on the live table. The live table also splits G1 Benedetti Inferiore and U1 Direttissima inferiore (both black on the map's key with their letters), and lists lifts Stella Alpina (chair) and Cucciolo, Palabione, Baby Lift, Fantaski (carpets). OSM tags Valscesa Est as a ski route; both resort sources show it as an ordinary red piste (letter V, red badge), so it shows red now."
+ ],
+ "changes": [
+  {
+   "run": "Valscesa Est",
+   "way": "151169524",
+   "resort_run": "V Valscesa Est",
+   "from": 4,
+   "to": 2,
+   "source": "the live slope table on Aprica's snow page (V, Valscesa Est, red) and the resort's own SITA map (apricaonline.com/files/01-Aprica_WEB.jpg), key letter V, both read 2026-12-22: two resort sources",
+   "date": "2026-12-22",
+   "method": "typed list, unique name, and the map key; OpenStreetMap has it as a ski route",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the map image, not told the first reading or our colours",
+    "date": "2026-12-22",
+    "read": "V: red badge in the key and on the map, solid red line all the way; the legend has no ski routes (sure)"
+   }
+  }
+ ],
+ "way_ratings": {
+  "1464579325": 2
+ },
+ "way_ratings_note": "1464579325 (48 m) is a piece of B del Palabione that OpenStreetMap now has black; the resort lists the whole run red, and it is red on the live map.",
+ "lifts_explained": {
+  "14 Babylift": "carpet for beginners on the list; not in OpenStreetMap",
+  "17 Pippo": "small beginner lift on the list; not in OpenStreetMap",
+  "5 Quadrifoglio": "the chairlift between Magnolta and Palabione, on our map as Stella Alpina"
+ }
 }

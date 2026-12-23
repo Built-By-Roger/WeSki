@@ -1,13 +1,32 @@
 {
- "source": "Filzmoos winter map 2021 (skimap.org 40938). PARTIAL: only the runs named here were checked (quick check of ski routes, 2026-12-22); the resort's other runs still carry OpenStreetMap's rating",
+ "source": "The resort's own list of pistes with their level (filzmoos.ski, Unsere Skipisten, December 2026)",
  "fetched": "2026-12-22",
  "scheme": "colour",
- "partial": "PARTIAL: only the runs named here were checked (quick check of ski routes, 2026-12-22); the resort's other runs still carry OpenStreetMap's rating",
  "runs": {},
  "way_ratings": {
-  "1011496111": 4
+  "1011496111": 4,
+  "190800140": 1,
+  "190800145": 1,
+  "190800146": 2,
+  "190800144": 2,
+  "93867626": 1,
+  "93869219": 1,
+  "190800136": 1,
+  "190800141": 2,
+  "190800142": 1,
+  "190800143": 1,
+  "251550451": 1,
+  "449726390": 2,
+  "449726391": 3,
+  "449726392": 1,
+  "449726393": 1,
+  "449726394": 1,
+  "449726395": 1,
+  "449726397": 1,
+  "93869217": 2,
+  "454276124": 2
  },
- "way_ratings_note": "2026-12-22, Filzmoos winter map 2021 (skimap.org 40938): The map shows no ski route here: no readable resort source shows this run; its own name says ski route, so the harder is kept.",
+ "way_ratings_note": "2026-12-22, Filzmoos winter map 2021 (skimap.org 40938): The map shows no ski route here: no readable resort source shows this run; its own name says ski route, so the harder is kept. On 2026-12-22 the list was read in full (leicht blue, mittel red, schwer black). It gives 1a and 1b Papageno mittel, 1c Verbindungspiste leicht, 2 Grossberg Rote Abfahrt and 2b mittel, 2 Grossberg Schwarze Abfahrt schwer, the Familienabfahrten, 2a, 3 Halsegg, 4a sixpack, Bögrain and Verbindung Geierberg-Schwaigalm leicht, 4b sixpack mittel, 6 Geierberg mittel. It has two Schwaigalm runs, blau leicht and rot mittel. Way 190800144 is one line from the top of the Schwaigalmlift to the bottom: on the 2021 map its first metres are red 4, its middle blue 5 and its last part red 5, because it reaches the bottom on the north side without crossing the lift again, as only the red one does. The whole line is red until a rebuild splits it. The list has Skiroute Halsegg as leicht; it is a ski route by name and is kept as one, the harder reading.",
  "changes": [
   {
    "run": "Skiroute Halsegg",
@@ -17,6 +36,16 @@
    "source": "Filzmoos winter map 2021 (skimap.org 40938)",
    "date": "2026-12-22",
    "method": "rule: no readable resort source shows this run; its own name says ski route, so the harder is kept"
+  },
+  {
+   "run": "Schwaigalm (lift top to lift bottom)",
+   "way": 190800144,
+   "from": 1,
+   "to": 2,
+   "source": "The resort's list of pistes (filzmoos.ski) and its winter map 2021 (skimap.org 40938)",
+   "date": "2026-12-22",
+   "method": "position on the map, two readings; harder"
   }
- ]
+ ],
+ "second_source": "Filzmoos winter map 2021 (skimap.org 40938): the same colours, read twice, the second time without knowing the first reading"
 }

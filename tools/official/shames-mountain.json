@@ -1,6 +1,6 @@
 {
- "source": "Shames Mountain trail map (skimap 27575), by line colour",
- "fetched": "2026-12-14",
+ "source": "My Mountain Co-op trail map 2024 (mymountaincoop.ca/shames-mountain/our-mountain/trail-map), compared run by run 2026-12-23: line colours read again; all agree. First read from: Shames Mountain trail map (skimap 27575), by line colour",
+ "fetched": "2026-12-23",
  "runs": {
   "AOT": 2,
   "Backeddy": 1,
@@ -31,5 +31,6 @@
   "Tossed Salad": 1,
   "Wee One": 0
  },
- "blue_black": []
+ "blue_black": [],
+ "kept_note": "2026-12-23: the map has only green, blue and black; Hangover and Junior's Jungle are black there and stay at double black as live has them. The Boundary Trail is blue above and green below; blue stays."
 }

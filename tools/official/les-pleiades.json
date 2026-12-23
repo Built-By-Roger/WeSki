@@ -1,0 +1,16 @@
+{
+ "source": "the resort's own map of the lifts and runs, December 2021, still the one on its site (lespleiades.ch, domaine_plan_installations.pdf); a true plan with coloured lines, no run names",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "La Châ bleue": 1,
+  "La Châ rouge": 2,
+  "La Cuvette": 1,
+  "Les Motalles bleue": 1,
+  "Les Motalles rouge": 2,
+  "Prantin": 2
+ },
+ "runs_note": "Matched by course on the plan: every line on it agrees with live",
+ "not_on_map_note": "Variante Prantin (red), the Jardin des neiges Les Motalles (blue) and the unnamed links are not on the resort's plan and keep the live rating",
+ "changes": []
+}

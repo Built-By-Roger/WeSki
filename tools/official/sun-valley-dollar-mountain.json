@@ -1,0 +1,30 @@
+{
+ "source": "the resort's mountain report (sunvalley.com/the-mountain/mountain-report, trails of Dollar Mountain with their symbols), the same on its 2026-27 Dollar Mountain trail map (sunvalley.com/the-mountain/maps-guides)",
+ "fetched": "2026-12-23",
+ "partial": "the terrain parks (Mineshaft, Motherlode, Trestles, Sunny's Adventure Park and others) have a park size, not a difficulty",
+ "runs": {
+  "Arrowhead Way": 0,
+  "Cabin Practice": 0,
+  "Elkhorn Bowl": 0,
+  "Forbidden Fruit": 0,
+  "Hidden Valley": 0,
+  "Joint Venture": 0,
+  "Poverty Flats": 0,
+  "Sepp's Bowl": 0,
+  "Dollar Face": 1,
+  "Elkhorn Face": 1,
+  "New Bowl": 1,
+  "Old Bowl": 1,
+  "Otto's Run": 1,
+  "Bitterroot Bowl": 2,
+  "Dragon's Back": 2
+ },
+ "way_ratings": {
+  "776091006": 0,
+  "776091019": 1,
+  "1305837567": 2
+ },
+ "way_ratings_note": "spelled differently on our map: Sepp (Sepp's Bowl), Elhorn Face (Elkhorn Face), Bitteroot Bowl (Bitterroot Bowl)",
+ "runs_note": "List and map agree on every run, and the live map already shows these ratings. Not in either: Graduation, Upper Trestles, Prospector Park and the unnamed links. They and the parks keep the live rating",
+ "changes": []
+}

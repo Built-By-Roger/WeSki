@@ -4,19 +4,19 @@
  "trail_map": {
   "season": null,
   "year": null,
-  "source": "Jungfrau Ski Region interactive piste map (Intermaps, winter.intermaps.com/jungfrau): number, name and colour of every slope",
+  "source": "Jungfrau Railways' own piste report PDF (www.jungfrau.ch/api/live-data/pistendaten/pdf?locale=en, linked from jungfrau.ch's slope report, made 2026-12-22): the Grindelwald-First column, which lists every piste by number and name under Blaue, Rote, Schwarze and Gelbe Pisten (yellow = Skiroute)",
   "url": null,
   "skimap_area": "17207",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Jungfrau Ski Region interactive piste map (Intermaps, winter.intermaps.com/jungfrau): number, name and colour of every slope",
-  "fetched": "2026-12-15"
+  "source": "Jungfrau Railways' own piste report PDF (www.jungfrau.ch/api/live-data/pistendaten/pdf?locale=en, linked from jungfrau.ch's slope report, made 2026-12-22): the Grindelwald-First column, which lists every piste by number and name under Blaue, Rote, Schwarze and Gelbe Pisten (yellow = Skiroute)",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "swisstopo swissALTI3D 2 m (other 100%)"

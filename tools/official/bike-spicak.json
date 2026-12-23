@@ -1,0 +1,28 @@
+{
+ "source": "the resort's own list of runs with a difficulty mark for each (https://lyzovani.spicak.cz/cz/sekce/vleky-a-sjezdovky-29/, read 2026-12-23) and the piste map it shows on https://lyzovani.spicak.cz/cz/lyzovani-spicak/interaktivni-mapa/. Neither host has a robots.txt",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Turistická": 2,
+  "U zalomeného": 2,
+  "Horní objížďka": 1,
+  "Dolní objížďka": 1,
+  "Slalomová": 2,
+  "Šance": 3,
+  "Spojka Slalomová": 1,
+  "Spodní Šance": 1,
+  "Lubák": 1,
+  "Sirotek I.": 1,
+  "Sirotek II.": 1,
+  "K parkovišti": 1
+ },
+ "map_names": {
+  "Od parkoviště": "K parkovišti"
+ },
+ "runs_note": "Every named run has the same colour as on live. The list marks 'Šance 1. úsek + Spojka Slalomová (4a)' easy, but the map draws 4a black: the harder one is kept for Šance, as on live. The link to Slalomová, 87365664, is blue on the map (4c) and on live. Turistická is red above (1a) and blue below (1b).",
+ "not_on_map_note": "Turistická (1a and 1b, about 1.8 km) is not on our map. Weissova louka is another small area and is not on the resort's list.",
+ "changes": [],
+ "way_ratings": {
+  "87365664": 1
+ }
+}

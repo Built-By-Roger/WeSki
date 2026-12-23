@@ -2,18 +2,21 @@
  "id": "leukerbad-torrent",
  "name": "Leukerbad (Torrent)",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": null,
+  "source": "the resort's own map of winter activities 2026/27 (My Leukerbad AG, PDF made 2026-11-09; copy on skimap.org 50437), piste numbers and line colours, read 2026-12-22",
   "url": null,
   "skimap_area": "996",
-  "skimap_map": null,
-  "read_on": null
+  "skimap_map": "50437",
+  "read_on": "2026-12-22"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "the resort's own map of winter activities 2026/27 (My Leukerbad AG, PDF made 2026-11-09; copy on skimap.org 50437), piste numbers and line colours, read 2026-12-22",
+  "fetched": "2026-12-22"
+ },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "swisstopo swissALTI3D 2 m (other 100%)"

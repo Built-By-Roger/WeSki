@@ -38,5 +38,8 @@
  "changes": [],
  "keep_ways": {
   "136124200": "unnamed piece the lift network needs (hiding it failed the connection tests)"
+ },
+ "confirm": {
+  "Route du Lac": "way 1081067304, 44 m between two pieces of Lac: the resort's own piste map (www.karellis.com) draws the green lac through it without a gap; read by two readers 2026-12-23"
  }
 }

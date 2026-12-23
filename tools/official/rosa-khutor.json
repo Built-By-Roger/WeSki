@@ -300,6 +300,24 @@
    "source": "the live piste list rosaski.com/skiing/trails/ and the interactive map map.rosakhutor.ru, both 2026-12-22: Вираж выше 1800 (1260 m, 240 m drop) and ниже 1800 both red; red along the Кабан chair on the 2024-25 map too",
    "date": "2026-12-22",
    "method": "way 145079399 (984 m, 233 m drop, advanced in OpenStreetMap) is the wiggly line beside Кабан that all three resort sources draw red; made red. Same name, unique, two current sources agree"
+  },
+  {
+   "run": "Yavor",
+   "way": "556477374",
+   "from": 1,
+   "to": 0,
+   "source": "the resort's status page: Явор, green",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "Yavor",
+   "way": "556477378",
+   "from": 1,
+   "to": 0,
+   "source": "the resort's status page: Явор, green",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
   }
  ],
  "lifts_explained": {
@@ -325,5 +343,6 @@
   "Тироль": "Tirol on our map (OpenStreetMap way 451858277; the map shows OpenStreetMap's English name); drawn from 2026-12-22",
   "Дафна": "Dafna on our map (OpenStreetMap way 549162052; the map shows OpenStreetMap's English name); drawn from 2026-12-22"
  },
- "changes_note": "from and to are colour classes: 1 blue, 2 red, 3 black, 4 ski route"
+ "changes_note": "from and to are colour classes: 1 blue, 2 red, 3 black, 4 ski route",
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

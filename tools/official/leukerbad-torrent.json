@@ -1,0 +1,34 @@
+{
+ "source": "the resort's own map of winter activities 2026/27 (My Leukerbad AG, PDF made 2026-11-09; copy on skimap.org 50437), piste numbers and line colours, read 2026-12-22",
+ "fetched": "2026-12-22",
+ "runs": {
+  "Alter Stafel FIS": 3,
+  "Direttissima": 4,
+  "Feuillerette": 3,
+  "Flachenhalde": 3,
+  "Flaschenhalde": 3,
+  "Gonenstein": 2,
+  "Kumme": 1,
+  "Lingelen": 2,
+  "Plampulet": 2,
+  "Planedri": 2,
+  "Reservoir": 3,
+  "Rennpiste": 2,
+  "Rinderhalde": 2,
+  "Schwalbennest": 1,
+  "Talstation Luftseilbahn": 3,
+  "Torrentalp": 2,
+  "Torrenthotel": 2,
+  "Torrentstafel": 4,
+  "Tschantamaria": 4,
+  "Waldpiste FIS": 2
+ },
+ "scheme": "colour",
+ "way_ratings": {
+  "779909436": 1
+ },
+ "way_ratings_note": "The map gives numbers, not names; matched by position: Gonenstein is 1, Rennpiste 1a, Kumme 2, Rinderhalde 3, Reservoir 3a, Alter Stafel 4, Schwalbennest 5, Torrenthotel 7, Plampulet 8, Lingelen the unnumbered red run beside it, Torrentalp 11, Planedri 12 and the end of 13, Waldpiste 13, Flaschenhalde 14, Feuillerette 15, Talstation 16, Direttissima 20, Tschantamaria 21, Torrentstafel 22 (20 to 22 are yellow: not groomed). 779909436 is the blue line from Rinderhütte to lift D. A blind second reading found no run easier on our map than on the resort's.",
+ "notes": [
+  "2026-12-22: the blind second reading was done again on a plan drawn the right way round, because the first plan was mirrored. It agrees with every rating here."
+ ]
+}

@@ -2,21 +2,21 @@
  "id": "furano",
  "name": "Furano ski resort",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": "resort map (skimap.org 47083, matched by code and position)",
+  "source": "Furano Ski Resort map 2026-27 on the resort's own site (princehotels.com/en/ski/furano), read by eye 2026-12-22, matched by course code and position",
   "url": null,
   "skimap_area": "1240",
   "skimap_map": "47083",
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "resort map (skimap.org 47083, matched by code and position)",
-  "fetched": "2026-12-15"
+  "source": "Furano Ski Resort map 2026-27 on the resort's own site (princehotels.com/en/ski/furano), read by eye 2026-12-22, matched by course code and position",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "GSI Japan 5 m DEM (other 100%)"

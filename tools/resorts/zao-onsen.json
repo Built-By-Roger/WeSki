@@ -72,5 +72,16 @@
  ],
  "isolated_notes": {
   "パラダイス第３ペア": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "split_ways": {
+  "888270067": [
+   [
+    140.393999,
+    38.154379
+   ],
+   "",
+   ""
+  ]
+ },
+ "split_ways_note": "the side branch of the Omori Giant Course changes from red to green at the bend on the resort's trail map; the lower part is rated by way 20888270067 in tools/official/zao-onsen.json (read 2026-12-23)"
 }

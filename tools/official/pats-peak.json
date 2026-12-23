@@ -52,6 +52,9 @@
   "1492450665": 2
  },
  "way_ratings_note": "OpenStreetMap splits lower Tempest into two lines side by side, 'Tempest (Black)' (way 1492450665, 205 m) and 'Tempest (Blue)' (way 1464505799). The resort lists one Tempest, blue. The loose name match made the black half blue; one entry does not clearly cover it, so it is held at black.",
+ "unconfirmed": {
+  "1492450665": "the resort lists one Tempest, blue; black is only what the run's OpenStreetMap name says"
+ },
  "changes": [
   {
    "run": "Tempest (Black)",

@@ -1,6 +1,6 @@
 {
- "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "Charlotte Pass's own 2026 trail map (charlottepass.com.au/on-mountain), read by eye 2026-12-23; 24 of 24 runs agree with it. The rest from: resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "fetched": "2026-12-23",
  "runs": {
   "Ash Alley": 1,
   "Avalanche": 2,
@@ -25,7 +25,25 @@
   "The Equaliser": 2,
   "The Pass": 1,
   "Top of the World": 0,
-  "Waterfall": 0
+  "Waterfall": 0,
+  "Elliott's Edge": 2,
+  "Kangaroo Ridge Cornice": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "changes": [
+  {
+   "run": "Elliott's Edge",
+   "from": null,
+   "to": 2,
+   "source": "Charlotte Pass's own 2026 trail map (charlottepass.com.au/on-mountain), read by eye 2026-12-23",
+   "date": "2026-12-23"
+  },
+  {
+   "run": "Kangaroo Ridge Cornice",
+   "from": null,
+   "to": 2,
+   "source": "Charlotte Pass's own 2026 trail map (charlottepass.com.au/on-mountain), read by eye 2026-12-23",
+   "date": "2026-12-23"
+  }
+ ]
 }

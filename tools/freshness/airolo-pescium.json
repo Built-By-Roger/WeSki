@@ -4,19 +4,19 @@
  "trail_map": {
   "season": null,
   "year": null,
-  "source": "Airolo-Pesciüm winter trail map (skimap.org 49846), piste numbers and colours",
+  "source": "the resort's own winter map (airolo.ch/images/mappa-inverno.jpg, file of 2024-11-12, linked as the current map on 2026-12-22), piste numbers and line colours, read 2026-12-22; earlier list from skimap.org 49846",
   "url": null,
   "skimap_area": "3169",
   "skimap_map": "49846",
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Airolo-Pesciüm winter trail map (skimap.org 49846), piste numbers and colours",
-  "fetched": "2026-12-15"
+  "source": "the resort's own winter map (airolo.ch/images/mappa-inverno.jpg, file of 2024-11-12, linked as the current map on 2026-12-22), piste numbers and line colours, read 2026-12-22; earlier list from skimap.org 49846",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "swisstopo swissALTI3D 2 m (other 100%)"

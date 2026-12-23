@@ -81,5 +81,11 @@
   "1336632590": "link to the bottom of Serre de l'Homme: not drawn on the resort's map; kept blue",
   "1336835009": "short cut at the bottom of Zénith: not drawn on the resort's map; kept green",
   "1336835010": "link along the front: not drawn on the resort's map; kept green"
- }
+ },
+ "keep_live": {
+  "306753052": 2,
+  "1172620246": 2,
+  "229596736": 1
+ },
+ "keep_live_note": "2026-12-23: pinned at the rating the live map has. A plain rebuild from OpenStreetMap could have shown them easier, and no source allows that (tools/bulk/easier_at_rebuild.py). Take a pin out only with a clear reading of the resort's own map or list."
 }

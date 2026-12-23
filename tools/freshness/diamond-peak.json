@@ -2,21 +2,21 @@
  "id": "diamond-peak",
  "name": "Diamond Peak",
  "trail_map": {
-  "season": null,
+  "season": "2023-24",
   "year": null,
-  "source": "Diamond Peak trail map (skimap.org, the resort's own map)",
+  "source": "Diamond Peak's own mountain report (diamondpeak.com/the-mountain/mountain-report, every trail typed as Easier, More Difficult or Most Difficult) and its 2023-24 trail map PDF, the one the resort shows (diamondpeak.com/the-mountain/trail-map); the two agree on every trail",
   "url": null,
   "skimap_area": "359",
   "skimap_map": null,
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Diamond Peak trail map (skimap.org, the resort's own map)",
-  "fetched": "2026-12-14"
+  "source": "Diamond Peak's own mountain report (diamondpeak.com/the-mountain/mountain-report, every trail typed as Easier, More Difficult or Most Difficult) and its 2023-24 trail map PDF, the one the resort shows (diamondpeak.com/the-mountain/trail-map); the two agree on every trail",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"

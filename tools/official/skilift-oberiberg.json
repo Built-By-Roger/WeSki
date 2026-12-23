@@ -1,10 +1,64 @@
 {
- "source": "Hoch-Ybrig piste report on infosnow.ch (xid=75, 2026-12-15), Oberiberg pistes (all blue); runs placed with the Intermaps piste paths (hoch_ybrig) and the resort's winter panorama, and named in the config",
- "fetched": "2026-12-15",
+ "source": "Hoch-Ybrig winter panorama map (hoch-ybrig.ch, Winterpanoramakarte.pdf, drawing 9/2025): the run right of the Roggen lift is red from where it crosses under the lift down to the bottom station, every other Oberiberg run is blue. Read twice, the second time by a reader given only the picture",
+ "second_source": "Hoch-Ybrig piste report on infosnow.ch (xid=75, 2026-12-15): Roggen, Schwändi and St. Johannesberg, all blue. Where the two differ (the red run right of the lift) the harder is kept. Neither prints a name beside a line, so which line is Roggen and which Schwändi is not confirmed; the ratings do not depend on it, because they go by the line",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
  "runs": {
   "Roggen": 1,
   "Schwändi": 1,
   "St. Johannesberg": 1
  },
- "scheme": "colour"
+ "way_ratings": {
+  "46869248": 2,
+  "46869277": 2,
+  "46869242": 2
+ },
+ "changes": [
+  {
+   "run": "Schwändi",
+   "way": 46869248,
+   "from": 1,
+   "to": 2,
+   "source": "Hoch-Ybrig winter panorama map (hoch-ybrig.ch, Winterpanoramakarte.pdf, drawing 9/2025)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "reading of the map at high zoom",
+   "second_read": {
+    "to": 2,
+    "by": "second reader given only the map picture",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Schwändi",
+   "way": 46869277,
+   "from": 1,
+   "to": 2,
+   "source": "Hoch-Ybrig winter panorama map (hoch-ybrig.ch, Winterpanoramakarte.pdf, drawing 9/2025)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "reading of the map at high zoom",
+   "second_read": {
+    "to": 2,
+    "by": "second reader given only the map picture",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "unnamed, right of the Roggen lift",
+   "way": 46869242,
+   "from": 1,
+   "to": 2,
+   "source": "Hoch-Ybrig winter panorama map (hoch-ybrig.ch, Winterpanoramakarte.pdf, drawing 9/2025)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "reading of the map at high zoom",
+   "second_read": {
+    "to": 2,
+    "by": "second reader given only the map picture",
+    "date": "2026-12-22"
+   },
+   "note": "this line holds both the red crossing under the lift and the blue main run below it, so all of it takes the harder; split it at a rebuild"
+  }
+ ]
 }

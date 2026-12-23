@@ -13,5 +13,8 @@
   "ブルーハイウェイコース": 0,
   "レッドコース": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "notes": [
+  "2026-12-23 the resort's own page (www.takahata-ski.net/gelande) lists the same ten courses with length and steepness, without levels; nothing there speaks against this file (Super Black 34 degrees, Blue Center 32, Safety Way and Blue Highway 16)."
+ ]
 }

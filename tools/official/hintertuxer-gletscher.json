@@ -131,6 +131,25 @@
    "source": "Pistenplan 2026/27 legend: '17a Tuxerjoch' red icon (script), red line nearest the 4er Tuxerjoch; zillertal.at 2026-12-22: '17a Tuxerjoch beschneit' Mittelschwer; 2025/26 pocket plan: 17a red",
    "date": "2026-12-22",
    "method": "way_ratings 107405340 = 2 (red); blind second reading 2026-12-22: clear, the branch nearest the chair with the S-bend, joined by 17b before it meets 17"
+  },
+  {
+   "run": "Tuxerjoch (17)",
+   "way": "4388466",
+   "from": 3,
+   "to": 1,
+   "source": "two resort sources: the 2026/27 plan (17, blue) and the operator's run list on zillertal.at (17 Tuxerjoch, leicht); placed the same by a blind second reader on 2026-12-22",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "Tuxerjoch (17a)",
+   "way": "107405340",
+   "from": 3,
+   "to": 2,
+   "source": "two resort sources: the 2026/27 plan (17a, red) and the operator's run list on zillertal.at (17a Tuxerjoch, mittelschwer); placed the same by a blind second reader on 2026-12-22",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
   }
- ]
+ ],
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

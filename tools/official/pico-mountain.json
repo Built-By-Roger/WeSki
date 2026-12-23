@@ -1,6 +1,6 @@
 {
- "source": "Pico Mountain trail map by James Niehues (skimap.org map 45638, 2026), read by hand from 300 dpi crops; label colour and diamonds",
- "fetched": "2026-11-23",
+ "source": "Pico Mountain lifts and trails status (www.picomountain.com/lifts-and-trails-status), compared run by run 2026-12-23: 60 names; every run both name agrees but one. First read from: Pico Mountain trail map by James Niehues (skimap.org map 45638, 2026), read by hand from 300 dpi crops; label colour and diamonds",
+ "fetched": "2026-12-23",
  "runs": {
   "A Slope": 3,
   "A Slope Cutoff": 1,
@@ -22,7 +22,7 @@
   "Fools Gold": 1,
   "Forty Niner": 1,
   "GLM": 0,
-  "Gold Rush": 0,
+  "Gold Rush": 1,
   "Home Run": 1,
   "Lasso": 2,
   "Lift Line": 1,
@@ -74,5 +74,16 @@
  ],
  "lifts_explained": {
   "Outpost Double Chair": "not drawn: grey (not running) on the resort's 2026 trail map beside the new Outpost Rope Tow; OpenStreetMap (2026-11-20) marks it disused for 2026-27, to be replaced by a quad for 2027-28"
- }
+ },
+ "changes": [
+  {
+   "run": "Gold Rush",
+   "from": 0,
+   "to": 1,
+   "source": "Pico Mountain lifts and trails status (www.picomountain.com/lifts-and-trails-status): the list has Gold Rush - Lower as blue and Gold Rush - Upper as green; where one ends is not shown, so all of it is blue",
+   "date": "2026-12-23",
+   "method": "list"
+  }
+ ],
+ "kept_note": "2026-12-23: the list has A Slope - Lower as blue, ours is double black as its upper part; the harder stays."
 }

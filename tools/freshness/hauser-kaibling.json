@@ -2,21 +2,21 @@
  "id": "hauser-kaibling",
  "name": "Hauser Kaibling",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": "interactive piste map of the resort (winter.intermaps.com/schladming_dachstein)",
+  "source": "the resort's own winter panorama map (hauser-kaibling.at downloads, hauser-kaibling-winterpanorama.pdf, made 2026-10-28), number and line colour of every run read from enlarged crops 2026-12-22; its four-mountain map for 2026/27 (SD Panorama Winter 2026_27 4 Berge.pdf, made 2026-09-22) has the same ",
   "url": null,
   "skimap_area": null,
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "interactive piste map of the resort (winter.intermaps.com/schladming_dachstein)",
-  "fetched": "2026-12-15"
+  "source": "the resort's own winter panorama map (hauser-kaibling.at downloads, hauser-kaibling-winterpanorama.pdf, made 2026-10-28), number and line colour of every run read from enlarged crops 2026-12-22; its four-mountain map for 2026/27 (SD Panorama Winter 2026_27 4 Berge.pdf, made 2026-09-22) has the same ",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"

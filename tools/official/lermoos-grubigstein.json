@@ -42,5 +42,17 @@
   "204049925": "link: not drawn on the resort's map; kept blue",
   "204049926": "link: not drawn on the resort's map; kept blue",
   "204049929": "link: not drawn on the resort's map; kept blue"
- }
+ },
+ "keep_live": {
+  "100652859": 1,
+  "1018770523": 3,
+  "151643474": 3,
+  "204049919": 1,
+  "204049921": 1,
+  "204049922": 1,
+  "204049925": 1,
+  "204049926": 1,
+  "204049929": 1
+ },
+ "keep_live_note": "2026-12-23: pinned at the rating the live map has. A plain rebuild from OpenStreetMap could have shown them easier, and no source allows that (tools/bulk/easier_at_rebuild.py). Take a pin out only with a clear reading of the resort's own map or list."
 }

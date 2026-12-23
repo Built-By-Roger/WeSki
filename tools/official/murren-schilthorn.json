@@ -1,5 +1,5 @@
 {
- "source": "Schilthornbahn's own 2026-27 piste map with its numbered piste list and colour badges (schilthorn.ch/cmsfiles/posts/documents/schilthorn_pistenplan_legende.pdf, Oct 2026), read by hand from an enlarged render and the badge colours sampled, 2026-12-22. Earlier read: the Jungfrau region's Intermaps map, 2026-12-15, no longer used as a source",
+ "source": "Schilthornbahn's own 2026-27 piste map with its numbered piste list and colour badges (schilthorn.ch/cmsfiles/posts/documents/schilthorn_pistenplan_legende.pdf, Oct 2026), read by hand from an enlarged render and the badge colours sampled, 2026-12-22",
  "fetched": "2026-12-22",
  "runs": {
   "1 Winteregg – Oberberg": 2,
@@ -83,5 +83,8 @@
    "method": "harder class from the resort's own map; one read is enough for a harder change"
   }
  ],
- "runs_note": "The 2026-27 map renumbers some pistes against the earlier read: Riggli is 8 and 8a (was 13b), Fis is 17 (was 15b), Finel is 25 (was 23b), the black 9 is named Direttissima (was Buckelpiste); every colour is unchanged except 27, now a yellow downhill route (Abfahrtsroute), shown as ski route. OpenStreetMap's bare-number pistes (8, 17, 15 and others) take the colour of the number. 'Schilt Apollo' in OpenStreetMap is the map's «Apollo» sledge run Schiltgrat - Gimmeln and 'Variante Inferno' the dashed Inferno race course; neither is a listed piste, they stay marked as not listed (a hide needs a second source). Earlier names: 1 Winteregg - Oberberg, 10 Schilthorn Abfahrt, 11 Birg - Engetal, 12 Bond, 13 Stellifluh, 13b Riggli, 14 Muttleren, 15 Bietenhorn, 15b FIS, 16 Kanonenrohr - Mürren, 2 Dreistern, 20 Hindenburg, 21 Kandahar, 22 Suppen / Rad, 23 Gimmel, 23b Finel, 24 Gimmeln, 26 Wintertal, 27 Gimmeln - Gimmelwald, 3 Winteregg - Lauterbrunnen, 4 Maulerhubel, 5 Allmendhubel - Mürren (Palacerun), 6 Allmendhubel - Mürren (Bob-Run), 7 Allmi, 9 Buckelpiste"
+ "runs_note": "The 2026-27 map renumbers some pistes against the earlier read: Riggli is 8 and 8a (was 13b), Fis is 17 (was 15b), Finel is 25 (was 23b), the black 9 is named Direttissima (was Buckelpiste); every colour is unchanged except 27, now a yellow downhill route (Abfahrtsroute), shown as ski route. OpenStreetMap's bare-number pistes (8, 17, 15 and others) take the colour of the number. 'Schilt Apollo' in OpenStreetMap is the map's «Apollo» sledge run Schiltgrat - Gimmeln and 'Variante Inferno' the dashed Inferno race course; neither is a listed piste, they stay marked as not listed (a hide needs a second source). Earlier names: 1 Winteregg - Oberberg, 10 Schilthorn Abfahrt, 11 Birg - Engetal, 12 Bond, 13 Stellifluh, 13b Riggli, 14 Muttleren, 15 Bietenhorn, 15b FIS, 16 Kanonenrohr - Mürren, 2 Dreistern, 20 Hindenburg, 21 Kandahar, 22 Suppen / Rad, 23 Gimmel, 23b Finel, 24 Gimmeln, 26 Wintertal, 27 Gimmeln - Gimmelwald, 3 Winteregg - Lauterbrunnen, 4 Maulerhubel, 5 Allmendhubel - Mürren (Palacerun), 6 Allmendhubel - Mürren (Bob-Run), 7 Allmi, 9 Buckelpiste",
+ "way_ratings": {
+  "373695816": 2
+ }
 }

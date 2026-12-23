@@ -96,9 +96,10 @@
  },
  "same_as_note": "The live piste list's names for runs the printed map names differently (the map still prints retour lay, retour gorge, coins, col-signal and route col-ruelle). Le Col is the Hauteluce-side Col (blue), see way_ratings",
  "way_ratings": {
-  "770896931": 1
+  "770896931": 1,
+  "813176061": 2
  },
- "way_ratings_note": "Two runs are called Col: the red Col on the Roselette side, from the Col du Joly ridge east past Pierres Blanches (ways 228841845, 770919166, 770919167, kept red), and the blue Le Col on the Hauteluce side, branching off Croix at 1901 m down to the Choton and Ruelle drag lifts (way 770896931). The 2026-27 map draws the Hauteluce one blue and the live list gives LE COL, sector Hauteluce, as blue",
+ "way_ratings_note": "Two runs are called Col: the red Col on the Roselette side, from the Col du Joly ridge east past Pierres Blanches (ways 228841845, 770919166, 770919167, kept red), and the blue Le Col on the Hauteluce side, branching off Croix at 1901 m down to the Choton and Ruelle drag lifts (way 770896931). The 2026-27 map draws the Hauteluce one blue and the live list gives LE COL, sector Hauteluce, as blue 813176061: 2026-12-23: far too steep for its colour on our terrain; no resort source read, so one level harder, as a guess (steep-missed-ne2.md)",
  "changes": [
   {
    "run": "Col (Hauteluce side, way 770896931)",
@@ -107,11 +108,23 @@
    "source": "2026-27 piste map and the live piste list (LE COL, Hauteluce, blue)",
    "date": "2026-12-22",
    "method": "read by hand from the map at 200 dpi; the two Col runs told apart by where they lie"
+  },
+  {
+   "run": "",
+   "way": "813176061",
+   "from": 1,
+   "to": 2,
+   "source": "our terrain",
+   "date": "2026-12-23",
+   "method": "steepness, as a guess"
   }
  ],
  "left_untraced": [
   "La Ruelle",
   "Ludopark"
  ],
- "left_untraced_note": "On the live piste list but not drawn as runs: La Ruelle (green, Hauteluce; on the 2026-27 map the short green line at the top of the Ruelle drag lift by the Beaufortine beginner area) and Ludopark (blue, Tierces; the map's Ludo-Park fun slope, shown on our map as the Ludo Park area). Owner item: draw La Ruelle if wanted"
+ "left_untraced_note": "On the live piste list but not drawn as runs: La Ruelle (green, Hauteluce; on the 2026-27 map the short green line at the top of the Ruelle drag lift by the Beaufortine beginner area) and Ludopark (blue, Tierces; the map's Ludo-Park fun slope, shown on our map as the Ludo Park area). Owner item: draw La Ruelle if wanted",
+ "unconfirmed": {
+  "813176061": "too steep for its colour; no resort source read yet"
+ }
 }

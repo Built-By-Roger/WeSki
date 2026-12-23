@@ -1,6 +1,6 @@
 {
- "source": "Alyeska winter trail map by James Niehues (skimap.org/skimaps/view/27953, page 2), read by hand at 250 dpi",
- "fetched": "2026-11-23",
+ "source": "Alyeska's own winter trail map (www.alyeskaresort.com, 2020 edition, still the one on its mountain report page), read by eye with enlarged crops 2026-12-23; two were read one diamond short before, the others agree. The rest from: Alyeska winter trail map by James Niehues (skimap.org/skimaps/view/27953, page 2), read by hand at 250 dpi",
+ "fetched": "2026-12-23",
  "runs": {
   "Alpine": 1,
   "Alyeska Chute": 3,
@@ -36,7 +36,7 @@
   "Ego Flats": 1,
   "Facet": 3,
   "Far Meadows": 3,
-  "Fast Boy": 2,
+  "Fast Boy": 3,
   "Gail's Gully": 2,
   "Gear Jammer": 3,
   "Gummy Worm": 0,
@@ -112,7 +112,7 @@
   "Waterfall": 2,
   "Wedge": 3,
   "Weir": 1,
-  "West Line": 2,
+  "West Line": 3,
   "White Friday": 2,
   "Wick's Knoll": 1,
   "Wyatt's Burp": 3,
@@ -131,5 +131,21 @@
  "confirm": {
   "Eagle Rock": "Eagle Rock is labelled on the trail map at the Glacier Bowl Express top"
  },
- "lifts_source": "lift names from the trail map; Wade's Way is the short lift labelled beside the Daylodge"
+ "lifts_source": "lift names from the trail map; Wade's Way is the short lift labelled beside the Daylodge",
+ "changes": [
+  {
+   "run": "Fast Boy",
+   "from": 2,
+   "to": 3,
+   "source": "Alyeska's own winter trail map (www.alyeskaresort.com, 2020 edition, still the one on its mountain report page), read by eye with enlarged crops 2026-12-23",
+   "date": "2026-12-23"
+  },
+  {
+   "run": "West Line",
+   "from": 2,
+   "to": 3,
+   "source": "Alyeska's own winter trail map (www.alyeskaresort.com, 2020 edition, still the one on its mountain report page), read by eye with enlarged crops 2026-12-23",
+   "date": "2026-12-23"
+  }
+ ]
 }

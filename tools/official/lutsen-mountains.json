@@ -1,6 +1,6 @@
 {
- "source": "Lutsen Mountains 2025 trail maps (skimap.org 35527, 35524, still the newest listed); read again in full 2026-12-22, all 84 agree",
- "fetched": "2026-12-22",
+ "source": "the resort's own mountain report, www.lutsen.com/mountain-info/mountain-report (typed list with the level of each run), read 2026-12-23; 75 of 84 runs agree with it. The rest from: Lutsen Mountains 2025 trail maps (skimap.org 35527, 35524, still the newest listed); read again in full 2026-12-22, all 84 agree",
+ "fetched": "2026-12-23",
  "runs": {
   "Adrenaline": 3,
   "Antler Alley": 1,
@@ -100,5 +100,8 @@
   "Summit Express Gondola",
   "Timberwolf Chair",
   "Ullr Chair"
+ ],
+ "notes": [
+  "2026-12-23 easier on the resort's page than here, kept: Fall Line (black, here double black), Moose Crossing (blue, here black), The Stash (blue, here black), Valley Run (blue, here black), White Wolf (blue, here black)."
  ]
 }

@@ -1,6 +1,6 @@
 {
- "source": "Bromley 2026-27 trail map (skimap.org map 47589), read by hand at 230 dpi",
- "fetched": "2026-11-23",
+ "source": "the resort's own snow report, bromley.com/snow-report (typed list with the level of each run), read 2026-12-23; 46 of 47 runs agree with it. The rest from: Bromley 2026-27 trail map (skimap.org map 47589), read by hand at 230 dpi",
+ "fetched": "2026-12-23",
  "runs": {
   "Avalanche": 2,
   "Avalanche Glade": 2,
@@ -70,5 +70,8 @@
  "lifts_explained": {
   "Kid's Carpet": "beginner carpet by the Sun Lodge; OpenStreetMap has one carpet, named Star Carpet, and not the other",
   "Kirby's Carpet": "beginner carpet by the warming hut; OpenStreetMap has one carpet, named Star Carpet, and not the other"
- }
+ },
+ "notes": [
+  "2026-12-23 easier on the resort's page than here, kept: Yodeler (blue, here black)."
+ ]
 }

@@ -34,5 +34,13 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "split_ways": {
+  "491843949": [
+   [171.667215, -43.154503],
+   "",
+   ""
+  ]
+ },
+ "split_ways_note": "491843949 Shamus' Way: black from the foot of A Basin to where the blue line past Lunch Rock joins it, blue below. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built mount-cheeseman\" after the rebuild."
 }

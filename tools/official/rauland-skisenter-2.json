@@ -71,15 +71,15 @@
  },
  "way_ratings_note": "2026-12-22, by position on the resort's map (each piece's start, end and neighbours). OpenStreetMap's three Erling pieces are not one run there: the ridge piece from the top of Holtarheisen (678213435, blue in OpenStreetMap) is part of run 21 Familieløypa, red in both editions; the steep piece (678213440) is the black, unprepared part of run 20 Fjelløypa and the last piece (678213441) its blue end, as OpenStreetMap already has them. The unnamed green piece 676666165 from the Rupa fork to the top of the Fjellrupa lift is part of run 13 Fjellsteggen, red.",
  "notes": [
-  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract). Harder at the rebuild: the Erling ridge piece (blue to red), Spurven (green to blue: run 2 beside the Knøtteheisen) and the link to the top of the Fjellrupa lift (green to red). Easier: the lower piece of Kattepina goes from black to red. The resort lists one Kattepina (17, 510 m), red, and draws all of it red, in both editions; our two pieces are that run. Runs the map colours in two parts (Holtarbakken, Nordsia, Snarvegen, Fjelløypa, Silkedalen, Silkedalstunet, Skiløypa) keep the harder colour.",
+  "2026-12-22 hand check (map rebuilt 2026-12-22). Harder at the rebuild: the Erling ridge piece (blue to red), Spurven (green to blue: run 2 beside the Knøtteheisen) and the link to the top of the Fjellrupa lift (green to red). Easier: the lower piece of Kattepina goes from black to red. The resort lists one Kattepina (17, 510 m), red, and draws all of it red, in both editions; our two pieces are that run. Runs the map colours in two parts (Holtarbakken, Nordsia, Snarvegen, Fjelløypa, Silkedalen, Silkedalstunet, Skiløypa) keep the harder colour.",
   "OpenStreetMap's names lag the resort's: its Fjelløypa (678213442, to the top of the Hytteheisen) is now the lower part of the red Familieløypa and keeps black, the harder, until it is renamed at a rebuild (way_names). Not in OpenStreetMap: Selftimerløypa's lower part (red, beside the Rugde lift), Ringerike (blue), Silkedalstunet, most of Silkedalen and the Vierli children's area."
  ],
  "changes": [
   {
    "run": "Kattepina",
+   "way": "678213438",
    "from": 3,
    "to": 2,
-   "way": "678213438",
    "source": "Rauland Skisenter's piste map, edition 5.2 (October 2026) and edition 4.4 (November 2024): both list one run 17 Kattepina, 510 m, red, and draw its whole line red; our two pieces of that name are 458 m together",
    "date": "2026-12-22",
    "method": "eye, unique name; OpenStreetMap had the lower piece black",

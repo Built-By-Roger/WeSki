@@ -1,6 +1,6 @@
 {
- "source": "Lookout Pass trail map (skimap.org map 37853, the resort's own map)",
- "fetched": "2026-12-14",
+ "source": "the resort's own snow report, skilookout.com/snow-report/ (typed list with the level of each run), read 2026-12-23; 51 of 54 runs agree with it. The rest from: Lookout Pass trail map (skimap.org map 37853, the resort's own map)",
+ "fetched": "2026-12-23",
  "runs": {
   "Badger": 2,
   "Big Dipper": 2,
@@ -32,7 +32,7 @@
   "K2C2": 0,
   "Keystone": 1,
   "Last Chance Glades": 2,
-  "Lucky Friday Glades": 2,
+  "Lucky Friday Glades": 3,
   "Marmot": 1,
   "Meadows Glades": 2,
   "Montana Face": 2,
@@ -77,5 +77,14 @@
  "map_names": {
   "Buffalo Gulch": "Buffalo Gulch Glades",
   "Meadow": "Meadows Glades"
- }
+ },
+ "changes": [
+  {
+   "run": "Lucky Friday Glades",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own snow report, skilookout.com/snow-report/ (typed list with the level of each run), read 2026-12-23",
+   "date": "2026-12-23"
+  }
+ ]
 }

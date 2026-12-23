@@ -43,5 +43,10 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "way_names": {
+  "533196094": "Red Paradise",
+  "533196095": "Red to Gold",
+  "1562973114": "New Red"
  }
 }

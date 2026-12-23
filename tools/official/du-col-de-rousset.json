@@ -45,11 +45,10 @@
   "Bambi",
   "Ourson",
   "Panoramique",
-  "Parking",
   "Le Boulevard",
   "Échelette"
  ],
- "left_untraced_note": "No line with these names on our map. Lièvre Blanc, which OpenStreetMap names, is on neither the list nor the map: it may be the new Panoramique, so it stays a guess.",
+ "left_untraced_note": "No line with these names on our map. Lièvre Blanc, which OpenStreetMap names, is on neither the list nor the map: it may be the new Panoramique, so it stays a guess. Way 213177127, unnamed in OpenStreetMap, is Parking: the only green run on the piste map from the top of the Abreuvoir lift to the car park between the Abreuvoir and Échelette lift bases.",
  "changes": [
   {
    "run": "Marmotte",

@@ -1,0 +1,25 @@
+{
+ "source": "none: only the pieces in way_ratings, from OpenStreetMap's own two levels",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {},
+ "partial": "only the pieces named in way_ratings; no other rating was checked",
+ "way_ratings": {
+  "136179570": 3
+ },
+ "changes": [
+  {
+   "run": "Κλειώ",
+   "way": "136179570",
+   "from": 2,
+   "to": 3,
+   "source": "no permitted source for this piece; harder of the two levels the run name carries",
+   "date": "2026-12-23",
+   "method": "rule"
+  }
+ ],
+ "unconfirmed": {
+  "136179570": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries"
+ },
+ "way_ratings_note": "2026-12-23: Κλειώ 136179570 585 m: OpenStreetMap gives one run name two levels and nothing we may read settles it, so the easier piece takes the harder level and is shown as a guess. The ski centre's site did not answer. The upper piece 136179567 (895 m) stays blue: 13 % on average, never 25 %, and only the name spoke for black. In the queue for a resort source."
+}

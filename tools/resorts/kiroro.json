@@ -13,7 +13,6 @@
   264453844,
   278755617,
   278755619,
-  278755624,
   327029525,
   1037700107
  ],
@@ -41,5 +40,8 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "drop_ways": {
+  "278755624": "Asari No1 Lift: on neither the resort's 2026 trail map nor its lift status list (9 lifts), read 2026-12-22"
  }
 }

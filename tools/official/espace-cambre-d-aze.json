@@ -36,6 +36,10 @@
   "Roc Rouge": "Le Roc Rouge"
  },
  "notes": [
-  "2026-12-22: read from the 2026-27 map; no per-piste list with colours on the resort's site. Plan École is drawn as a blue line through the beginner zone and is taken as the sixth blue run in the resort's count (OSM also has it blue). OSM runs not on the map: La Marmotte, La Petite Verte, Pré Guillaume (lift and run). Lifts on the map: Pla, Font Petite, Font Frède, El Mouli, Bois d'Eyne, Coulée, Liaison, Fount, Roc, Baby, Orée; OSM's Sapinière, Grand Baby, Eyne, Saint-Pierre 1 and 2 and Pré Guillaume are not named on it, so no lift list is set."
- ]
+  "2026-12-22: read from the 2026-27 map; no per-piste list with colours on the resort's site. Plan École is drawn as a blue line through the beginner zone and is taken as the sixth blue run in the resort's count (OSM also has it blue). OSM runs not on the map by name: La Marmotte (a green line of Sapinière's down to the Baby lift), La Petite Verte (where the map draws the boarder cross) and Pré Guillaume (lift and run). Lifts on the map: Pla, Font Petite, Font Frède, El Mouli, Bois d'Eyne, Coulée, Liaison, Fount, Roc, Baby, Orée; OSM's Sapinière, Grand Baby, Eyne, Saint-Pierre 1 and 2 and Pré Guillaume are not named on it, so no lift list is set."
+ ],
+ "way_ratings": {
+  "1360873453": 0
+ },
+ "way_ratings_note": "1360873453 is Sapinière, the green run from the Orée lift to the end of Les Marmottes (resort's map 2026-27)."
 }

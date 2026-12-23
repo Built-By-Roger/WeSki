@@ -90,5 +90,11 @@
   "Hatsukaishi No.1 Triple Lift": "on the map as ハツカ石入口リフト",
   "Chuo Family Lift": "A-2, a two-seat chair beside the lower part of the Sunrise Express; missing from our map, to add at the rebuild"
  },
- "lifts_note": "Our map has an unnamed chair (way 592152120, 'Lift', 277 m, joined to no run) west of the Hatsukaishi Super lift. It is on neither resort list and lies by the ski jump: take it off at the rebuild."
+ "lifts_note": "Our map has an unnamed chair (way 592152120, 'Lift', 277 m, joined to no run) west of the Hatsukaishi Super lift. It is on neither resort list and lies by the ski jump: take it off at the rebuild.",
+ "way_ratings": {
+  "504529030": 2,
+  "504529033": 2,
+  "504529040": 0,
+  "504529024": 0
+ }
 }

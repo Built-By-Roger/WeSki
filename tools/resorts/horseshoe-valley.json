@@ -44,5 +44,8 @@
  ],
  "isolated_notes": {
   "Magic carpet": "rule: not joined to the rest of the lifts on the map"
+ },
+ "way_names": {
+  "1019743659": "Snow School Express"
  }
 }

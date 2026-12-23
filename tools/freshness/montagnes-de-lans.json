@@ -4,19 +4,19 @@
  "trail_map": {
   "season": null,
   "year": null,
-  "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station lans-en-vercors), 2026-12-17",
+  "source": "the resort's live piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station lans-en-vercors, updated 2026-12-22), and its own piste map PDF, linked from skipass.lansenvercors.com/fr/plandespisteslans (https://skipass.lansenvercors.com/media/v/e5f39c8fd8/download/lansenvercorsb2c/cms/media/S%C3%A9lec",
   "url": null,
   "skimap_area": "727",
   "skimap_map": null,
-  "read_on": "2026-12-17"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station lans-en-vercors), 2026-12-17",
-  "fetched": "2026-12-17"
+  "source": "the resort's live piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station lans-en-vercors, updated 2026-12-22), and its own piste map PDF, linked from skipass.lansenvercors.com/fr/plandespisteslans (https://skipass.lansenvercors.com/media/v/e5f39c8fd8/download/lansenvercorsb2c/cms/media/S%C3%A9lec",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "IGN RGE ALTI 1 m (other 100%)"

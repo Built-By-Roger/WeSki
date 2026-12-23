@@ -1,6 +1,6 @@
 {
- "source": "Airolo-Pesciüm winter trail map (skimap.org 49846), piste numbers and colours",
- "fetched": "2026-12-15",
+ "source": "the resort's own winter map (airolo.ch/images/mappa-inverno.jpg, file of 2024-11-12, linked as the current map on 2026-12-22), piste numbers and line colours, read 2026-12-22; earlier list from skimap.org 49846",
+ "fetched": "2026-12-22",
  "runs": {
   "(01) Ravina-Airolo": 2,
   "(02) Cassinello": 2,
@@ -18,7 +18,71 @@
   "(10) Pesciüm - Airolo": 3,
   "(11) Comasnè": 2,
   "(11a) Comasnè": 2,
-  "(11c) Comasnè": 3
+  "(11c) Comasnè": 3,
+  "(12) Comasnè": 3,
+  "(14) Pesciüm": 1,
+  "(15) Pista La Michi": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "1237794606": 2,
+  "1237794611": 1,
+  "1237794612": 1,
+  "1237794613": 3
+ },
+ "way_ratings_note": "OpenStreetMap's numbers 12, 14 and 15 are 11B (black), 12 (blue) and 13/13A (black) on the resort's map; matched by position. The map has no green run: 1237794611 is the practice strip at the moving carpet H and 1237794612 the strip along the pony lift G, both blue on the map. 1237794613, the flat piece from lift G to the bottom of lift C, has no line of its own; the only piste the map draws to the bottom of C on that side is the end of black 13, so it takes the harder reading, black. 1237794606 is the short red link at the bottom of lift D.",
+ "changes": [
+  {
+   "run": "practice strip at carpet H",
+   "way": "1237794611",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own winter map (airolo.ch/images/mappa-inverno.jpg, file of 2024-11-12, linked as the current map on 2026-12-22)",
+   "date": "2026-12-22",
+   "method": "line colour, matched by position",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 1,
+    "by": "a helper given only the map image and our lines without names or colours",
+    "date": "2026-12-22",
+    "read": "unnumbered practice area at H, blue (likely; red the other reading)"
+   }
+  },
+  {
+   "run": "strip along pony lift G",
+   "way": "1237794612",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own winter map (airolo.ch/images/mappa-inverno.jpg, file of 2024-11-12, linked as the current map on 2026-12-22)",
+   "date": "2026-12-22",
+   "method": "line colour, matched by position",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 1,
+    "by": "a helper given only the map image and our lines without names or colours",
+    "date": "2026-12-22",
+    "read": "blue bar directly along G (likely; end of black 13 the other reading)"
+   }
+  },
+  {
+   "run": "lift G to the bottom of lift C",
+   "way": "1237794613",
+   "from": 0,
+   "to": 3,
+   "source": "the resort's own winter map (airolo.ch/images/mappa-inverno.jpg, file of 2024-11-12, linked as the current map on 2026-12-22)",
+   "date": "2026-12-22",
+   "method": "line colour, matched by position",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 3,
+    "by": "a helper given only the map image and our lines without names or colours",
+    "date": "2026-12-22",
+    "read": "last part of 13, black, or not drawn (unsure)"
+   },
+   "note": "both readers found no easier piste drawn there; unclear, so the harder is kept"
+  }
+ ],
+ "unconfirmed": {
+  "1237794613": "flat piece from pony lift G to the bottom of lift C: the end of black 13, or not drawn on the resort's map; kept black"
+ }
 }

@@ -4,19 +4,19 @@
  "trail_map": {
   "season": null,
   "year": null,
-  "source": "resort map (skimap.org)",
+  "source": "Kungsberget piste map 4.8 (the resort's own PDF, made 2026-10-09, kungsberget.se/pistkarta) with the live list of runs and their level symbols on the resort's page 'Backar och liftar', both read 2026-12-22; earlier list from the resort map on skimap.org",
   "url": null,
   "skimap_area": "14411",
   "skimap_map": null,
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "resort map (skimap.org)",
-  "fetched": "2026-12-14"
+  "source": "Kungsberget piste map 4.8 (the resort's own PDF, made 2026-10-09, kungsberget.se/pistkarta) with the live list of runs and their level symbols on the resort's page 'Backar och liftar', both read 2026-12-22; earlier list from the resort map on skimap.org",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"

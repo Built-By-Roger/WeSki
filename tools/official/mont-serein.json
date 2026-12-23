@@ -1,6 +1,6 @@
 {
- "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "Mont Serein piste list and map (capventouxexperiences.com/nos-pistes), compared run by run 2026-12-23: all agree or ours is harder. First read from: resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "fetched": "2026-12-23",
  "runs": {
   "André Philip": 2,
   "La Chapelle": 0,
@@ -12,5 +12,32 @@
   "Piste en \"V\"": 2,
   "Vallon": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "kept_note": "2026-12-23: Vallon west of the lift (263233817) stays red, the upper 900 m of La Loubatière and its side piece 262387857 stay black. Les Orties (black) is not on our map.",
+ "way_ratings": {
+  "263233947": 1,
+  "262364793": 3,
+  "20262364793": 2
+ },
+ "changes": [
+  {
+   "run": "Vallon (east of the lift)",
+   "way": "263233947",
+   "from": 2,
+   "to": 1,
+   "source": "Mont Serein piste map (capventouxexperiences.com, PISTES-SKI-HIVER-VENTOUX.jpg): the run on the east side of the Vallon lift is blue, the one on the west side red",
+   "date": "2026-12-23",
+   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign."
+  },
+  {
+   "run": "La Loubatière (lower part)",
+   "way": "20262364793",
+   "from": 3,
+   "to": 2,
+   "source": "Mont Serein piste map (capventouxexperiences.com, PISTES-SKI-HIVER-VENTOUX.jpg): 1 is black above and red below the crossing with the traverse; the runs below the top of Gros Pin are red or blue",
+   "date": "2026-12-23",
+   "method": "Read twice, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Way cut in two in the config (split_ways)"
+  }
+ ],
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file and split_ways in the config; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

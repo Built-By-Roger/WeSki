@@ -4,5 +4,6 @@
  "runs": {
   "Offpist-løypa": 4
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (www.sognskisenter.no bars us by name in robots.txt); the ratings stay as they are"
 }

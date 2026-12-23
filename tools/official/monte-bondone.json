@@ -1,6 +1,6 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "Monte Bondone piste map PDF of October 2026 (skimontebondone.it), compared run by run 2026-12-23: run table with letter, name and colour read; 3-Tre Vaneze is harder than ours, the rest agree. First read from: resort map (skimap.org)",
+ "fetched": "2026-12-23",
  "runs": {
   "Boardercross Monte Bondone": 2,
   "Canalon": 2,
@@ -17,5 +17,21 @@
   "Pinot": 2,
   "Topolino": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "changes": [
+  {
+   "run": "3-Tre Vaneze",
+   "way": "184435037",
+   "from": 1,
+   "to": 2,
+   "source": "Monte Bondone piste map PDF of October 2026 (skimontebondone.it): run Q \"3 - Tre\", 1050 m long with 145 m of drop, is red in the table and on the map; our line falls the same 146 m",
+   "date": "2026-12-23",
+   "method": "list"
+  }
+ ],
+ "way_ratings": {
+  "184435037": 2
+ },
+ "way_ratings_note": "2026-12-23: 3-Tre Vaneze 184435037: run Q \"3 - Tre\", 1050 m long with 145 m of drop, is red in the table and on the map; our line falls the same 146 m",
+ "kept_note": "2026-12-23: the blue run M in the table is the 3-Tre Panoramica, another line."
 }

@@ -5,5 +5,24 @@
   "大谷第1コース": 2,
   "小代コース": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (no site of the resort found that answers); the ratings stay as they are",
+ "way_ratings": {
+  "452154521": 2
+ },
+ "way_ratings_note": "2026-12-23: 谷山第1コース is drawn in two pieces, this one green and 1568239001 red; no permitted source settles it, so the harder one is shown",
+ "unconfirmed": {
+  "452154521": "谷山第1コース is drawn in two pieces, this one green and 1568239001 red; no permitted source settles it, so the harder one is shown"
+ },
+ "changes": [
+  {
+   "run": "谷山第1コース",
+   "way": "452154521",
+   "from": 0,
+   "to": 2,
+   "source": "our own rule: 谷山第1コース is drawn in two pieces, this one green and 1568239001 red; no permitted source settles it, so the harder one is shown",
+   "date": "2026-12-23",
+   "method": "list"
+  }
+ ]
 }

@@ -1,6 +1,6 @@
 {
- "source": "Riksgränsen piste map 2021 (skimap.org map 22468; 2023 map 33022 the same)",
- "fetched": "2026-12-15",
+ "source": "Riksgränsen piste status (riksgransen.se/utbud-upplevelser/skidakning-spar/pister-langdspar), compared run by run 2026-12-23: 17 pistes with a colour; all agree. First read from: Riksgränsen piste map 2021 (skimap.org map 22468; 2023 map 33022 the same)",
+ "fetched": "2026-12-23",
  "runs": {
   "Apelsinklyftan": 1,
   "BH-löpan": 1,
@@ -28,6 +28,7 @@
   "Smygarn": 0,
   "Snobben": 4,
   "Sommarstigen": 4,
+  "Transporten": 0,
   "Tullhussvängen": 4,
   "Uffes vägg": 4,
   "Vargtassen": 2,

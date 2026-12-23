@@ -1,0 +1,88 @@
+{
+ "source": "the operator's own ski info page (Skijališta Crne Gore, https://skijalista.me/ski-info, Kolašin 1600), typed list of 17 pistes with difficulty (plava, crvena, crna), length and lift. skijalista.me's robots.txt leaves the page open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "1": 1,
+  "2": 2,
+  "3": 1,
+  "4": 3,
+  "5": 2,
+  "6": 1,
+  "7": 3,
+  "8": 2,
+  "9": 1,
+  "10": 2,
+  "11": 2,
+  "12": 2,
+  "13": 2,
+  "14": 3,
+  "15": 2,
+  "16": 2,
+  "17": 1
+ },
+ "numbers": {
+  "1": 1,
+  "2": 2,
+  "3": 1,
+  "4": 3,
+  "5": 2,
+  "6": 1,
+  "7": 3,
+  "8": 2,
+  "9": 1,
+  "10": 2,
+  "11": 2,
+  "12": 2,
+  "13": 2,
+  "14": 3,
+  "15": 2,
+  "16": 2,
+  "17": 1
+ },
+ "runs_note": "The numbers are the names on our map. Piste 14 is black on the list, 1,050 m, which is our two pieces together (642 + 403 m); live had both red. Every other piste agrees with live except 3.",
+ "held_changes": "Piste 3 (1132602191) is red on live and blue on the resort's list: easier, waits for the rebuild.",
+ "not_on_map_note": "The long unnamed blue line 775733405 (2,712 m, a guess on live) is not on the resort's list; the link 1446758554 between 14 and 15 and the short line 1514381638 have no number and keep the live rating.",
+ "changes": [
+  {
+   "run": "14",
+   "way": "775733416",
+   "from": "red",
+   "to": "black",
+   "source": "the operator's own ski info page (Skijališta Crne Gore, https://skijalista.me/ski-info, Kolašin 1600), typed list of 17 pistes with difficulty (plava, crvena, crna), length and lift",
+   "date": "2026-12-23",
+   "method": "typed list, matched by the piste number",
+   "first_read_by": "typed list"
+  },
+  {
+   "run": "14",
+   "way": "1176247073",
+   "from": "red",
+   "to": "black",
+   "source": "the operator's own ski info page (Skijališta Crne Gore, https://skijalista.me/ski-info, Kolašin 1600), typed list of 17 pistes with difficulty (plava, crvena, crna), length and lift",
+   "date": "2026-12-23",
+   "method": "typed list, matched by the piste number",
+   "first_read_by": "typed list"
+  },
+  {
+   "run": "3",
+   "way": "1132602191",
+   "from": "red",
+   "to": "blue",
+   "source": "the operator's own ski info page (Skijališta Crne Gore, https://skijalista.me/ski-info, Kolašin 1600), typed list of 17 pistes with difficulty (plava, crvena, crna), length and lift",
+   "date": "2026-12-23",
+   "method": "typed list, matched by the piste number",
+   "first_read_by": "typed list"
+  },
+  {
+   "run": "3",
+   "way": "1132602191",
+   "from": 2,
+   "to": 1,
+   "source": "the operator's typed piste list: 3 is plava (blue)",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  }
+ ],
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+}

@@ -1,0 +1,25 @@
+{
+ "source": "no list from the resort read yet",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "partial": "only the runs named here, raised one level as a guess because our terrain is far too steep for their colour. Replace this file when the resort's own list is read",
+ "runs": {},
+ "way_ratings": {
+  "467792569": 3
+ },
+ "way_ratings_note": "2026-12-23, our terrain only: tools/bulk/steep-missed-ne2.md",
+ "unconfirmed": {
+  "467792569": "too steep for its colour; no resort source read yet"
+ },
+ "changes": [
+  {
+   "run": "Meccia",
+   "way": "467792569",
+   "from": 2,
+   "to": 3,
+   "source": "our terrain",
+   "date": "2026-12-23",
+   "method": "steepness, as a guess"
+  }
+ ]
+}

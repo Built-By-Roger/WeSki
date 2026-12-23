@@ -120,6 +120,34 @@ for (const id of ids) {
   console.log(`${id}: ${n} map files uploaded to preview/data/${id}/`);
 }
 
+/** `prev`: the preview's files listed at the start; `list(prefix)` and `del(key)` ask the map storage; a file that could
+ * not be deleted is added to `failed`. It stays in this file, which loads only Node's own modules (#458);
+ * tests/preview-clean.test.js reads it from here. Returns how many files were removed and how many maps were kept. */
+function cleanMaps(prev, list, del, failed) {
+  let gone = 0, kept = 0;
+  const ids = new Set(prev.map((o) => o.key.match(/^preview\/data\/([^/]+)\//)?.[1]).filter(Boolean));
+  for (const id of ids) {
+    const marker = `preview/data/${id}/resort.json`;
+    const live = list(`data/${id}/resort.json`).find((o) => o.key === `data/${id}/resort.json`);
+    const newer = (o) => Date.parse(o.last_modified) >= Date.parse(live.last_modified);
+    const mine = prev.find((o) => o.key === marker);
+    // The clean-up takes minutes, and a session can upload a new copy meanwhile: the copy is listed again just before it is
+    // deleted, and stays if any of its files is newer than the live map (an upload still running has only some of them).
+    const now = live && !(mine && newer(mine)) ? list(`preview/data/${id}/`) : [];
+    if (now.length && !now.some(newer)) {
+      // resort.json goes last: if a delete fails midway, the leftover set still looks older than live and the next run retries it
+      const keys = now.map((o) => o.key).filter((k) => k !== marker);
+      if (now.length > keys.length) keys.push(marker);
+      const before = failed.length;
+      for (const k of keys) {
+        if (k === marker && failed.length > before) failed.push({ k, status: 'skipped: earlier delete failed' });
+        else if (del(k)) gone++;
+      }
+    } else kept++;
+  }
+  return { gone, kept };
+}
+
 // With --main every preview map copy whose live map is newer is removed (live here means in the map storage the live app
 // reads, whether or not a release lists the mountain yet). A preview map newer than the live one is kept: it can be the
 // only copy of a map waiting for the owner's approval (tools/preview/maps.mjs fetch).
@@ -146,25 +174,10 @@ if (MAIN) {
     return false;
   };
   const prev = list('preview/');
-  let gone = 0, kept = 0;
   // card pictures sent by earlier versions of this script; nothing reads them any more
-  for (const o of prev) if (o.key.startsWith('preview/photos/')) { if (del(o.key)) gone++; }
-  const ids = new Set(prev.map((o) => o.key.match(/^preview\/data\/([^/]+)\//)?.[1]).filter(Boolean));
-  for (const id of ids) {
-    const mine = prev.find((o) => o.key === `preview/data/${id}/resort.json`);
-    const live = list(`data/${id}/resort.json`).find((o) => o.key === `data/${id}/resort.json`);
-    if (live && (!mine || Date.parse(live.last_modified) > Date.parse(mine.last_modified))) {
-      const marker = `preview/data/${id}/resort.json`;
-      // resort.json goes last: if a delete fails midway, the leftover set still looks older than live and the next run retries it
-      const keys = prev.map((o) => o.key).filter((k) => k.startsWith(`preview/data/${id}/`) && k !== marker);
-      if (mine) keys.push(marker);
-      const before = failed.length;
-      for (const k of keys) {
-        if (k === marker && failed.length > before) failed.push({ k, status: 'skipped: earlier delete failed' });
-        else if (del(k)) gone++;
-      }
-    } else kept++;
-  }
+  const photos = prev.filter((o) => o.key.startsWith('preview/photos/') && del(o.key)).length;
+  const { gone: files, kept } = cleanMaps(prev, list, del, failed);
+  const gone = photos + files;
   console.log(`preview: ${gone} old copies removed; ${kept} map(s) newer than live kept (awaiting approval)`);
   if (failed.length) {
     const statuses = [...new Set(failed.map((f) => f.status))].join(', ');

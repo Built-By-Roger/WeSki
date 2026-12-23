@@ -60,5 +60,9 @@
  },
  "two_way_lifts": [
   "Planai West I"
- ]
+ ],
+ "rename": {
+  "Weitmoomittelsabfahrt": "Weitmoosmittelabfahrt",
+  "MIttelabfahrt": "Mittelabfahrt"
+ }
 }

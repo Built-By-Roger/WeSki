@@ -1,0 +1,17 @@
+{
+ "source": "the resort's own piste map (station-les-paccots.ch, Plan des pistes, Plan-pistes-2668x1100.jpg); it names the lifts and colours the runs beside them",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Borbuintze": 1,
+  "Corbetta": 1,
+  "La Cierne": 2,
+  "La Cierne intermédiaire": 2,
+  "Le Pralet": 3,
+  "Les Joncs": 1,
+  "Vérollys": 1
+ },
+ "runs_note": "Matched by lift: the only red is the run beside La Cierne with its middle exit, the only blacks are the runs beside Le Pralet and the link to them from the top of Borbuintze, all the rest is blue. Every line agrees with live",
+ "not_on_map_note": "Missing on ours, for the rebuild: the blue way from the middle of the Le Pralet lift across to Borbuintze, and the beginners' runs at Pinocchio and Pikachu",
+ "changes": []
+}

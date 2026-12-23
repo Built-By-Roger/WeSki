@@ -42,5 +42,13 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "split_ways": {
+  "61732908": [
+   [14.057597, 47.064911],
+   "",
+   ""
+  ]
+ },
+ "split_ways_note": "61732908 unnamed, 9 and 11 at the Rosenkranz lift: the right arm of red 9 above; below it a link the map does not draw and the end of black 11, both kept black. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built kreischberg\" after the rebuild."
 }

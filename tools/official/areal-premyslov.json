@@ -1,0 +1,12 @@
+{
+ "source": "the resort's own list of runs (https://www.skipremyslov.cz/cz/sjezdovky), read 2026-12-23: Esíčko blue 1250 m, Dětská I yellow 300 m, Dětská II yellow 50 m. The map picture on that page is in a folder its robots.txt bars, so it was not opened",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "48817589": 1
+ },
+ "partial": "only three runs are on the resort's list",
+ "runs_note": "48817589 is Esíčko and is blue on both. The children's runs are blue on our map. For the rebuild: the black and red run 48817586, 48817587 and 48817588 (677 m together) is no longer on the resort's list; hiding it needs a second source, so it stays as it is.",
+ "changes": []
+}

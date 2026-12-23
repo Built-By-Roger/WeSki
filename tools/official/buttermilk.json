@@ -62,5 +62,10 @@
   "Under My Thumb": "Tom's Thumb",
   "Savo": "Savio"
  },
- "runs_note": "Hand check 2026-12-22 on the 2026-27 map: five OpenStreetMap spellings matched to the map's names (same rating on both sides, placed by where they run). Teaser left unlisted: OpenStreetMap has a black 'Teaser' (way 99961339, where the map draws the black Little Teaser) and a blue one (1049113755, the map's blue Teaser), so listing 'Teaser' would make the black piece easier; both keep their OpenStreetMap colours, which match the map. Jacob's Ladder (black, way 99961337) lies where the map draws Alex's Alley (black); not renamed on position alone. Tiehack Parkway (black) is not a name on the map; it keeps black."
+ "runs_note": "Hand check 2026-12-22 on the 2026-27 map: five OpenStreetMap spellings matched to the map's names (same rating on both sides, placed by where they run). Teaser left unlisted: OpenStreetMap has a black 'Teaser' (way 99961339, where the map draws the black Little Teaser) and a blue one (1049113755, the map's blue Teaser), so listing 'Teaser' would make the black piece easier; both keep their OpenStreetMap colours, which match the map. Jacob's Ladder (black, way 99961337) lies where the map draws Alex's Alley (black); not renamed on position alone. Tiehack Parkway (black) is not a name on the map; it keeps black.",
+ "way_ratings": {
+  "1049113755": 1,
+  "99961339": 2,
+  "99961337": 2
+ }
 }

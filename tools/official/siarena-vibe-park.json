@@ -1,0 +1,36 @@
+{
+ "source": "none: only the pieces in way_ratings, from OpenStreetMap's own two levels",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {},
+ "partial": "only the pieces named in way_ratings; no other rating was checked",
+ "way_ratings": {
+  "148462051": 3,
+  "1469958254": 3
+ },
+ "changes": [
+  {
+   "run": "3-as",
+   "way": "148462051",
+   "from": 1,
+   "to": 3,
+   "source": "no permitted source for this piece; harder of the two levels the run name carries",
+   "date": "2026-12-23",
+   "method": "rule"
+  },
+  {
+   "run": "4-es",
+   "way": "1469958254",
+   "from": 2,
+   "to": 3,
+   "source": "no permitted source for this piece; harder of the two levels the run name carries",
+   "date": "2026-12-23",
+   "method": "rule"
+  }
+ ],
+ "unconfirmed": {
+  "148462051": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries",
+  "1469958254": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries"
+ },
+ "way_ratings_note": "2026-12-23: 3-as 148462051 343 m, 4-es 1469958254 155 m: OpenStreetMap gives one run name two levels and nothing we may read settles it, so the easier piece takes the harder level and is shown as a guess. 4-es 148462042 (260 m) stays blue: 9 % on average, never over 14 %, and only the name spoke for black. In the queue for a resort source."
+}

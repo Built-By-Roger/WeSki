@@ -4,19 +4,19 @@
  "trail_map": {
   "season": null,
   "year": 2024,
-  "source": "Sugar Mountain winter trail map (James Niehues), skimap.org map 29869 (2024; the newer skimap.org maps are summer maps), read by hand: symbols and label colours",
+  "source": "Sugar Mountain's own lists of slopes by level and of lifts on skisugar.com (updated 2026-12-22 16:06) and its winter trail map (WinterTrailmap2024-v4.jpg, June 2024, the one its site shows), read 2026-12-22; the two agree on every slope",
   "url": null,
   "skimap_area": "290",
   "skimap_map": "29869",
-  "read_on": "2026-11-24"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Sugar Mountain winter trail map (James Niehues), skimap.org map 29869 (2024; the newer skimap.org maps are summer maps), read by hand: symbols and label colours",
-  "fetched": "2026-11-24"
+  "source": "Sugar Mountain's own lists of slopes by level and of lifts on skisugar.com (updated 2026-12-22 16:06) and its winter trail map (WinterTrailmap2024-v4.jpg, June 2024, the one its site shows), read 2026-12-22; the two agree on every slope",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-11-24"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"

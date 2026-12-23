@@ -35,5 +35,8 @@
   "685754846": "Abracadabra",
   "231035739": "Rabbit Run"
  },
- "names_note": "From the trail map and NAIP photos: the unnamed western branch of the Little Dipper loop is Rabbit Run, and the short unnamed run beside lower Hocus Pocus is Abracadabra."
+ "names_note": "From the trail map and NAIP photos: the unnamed western branch of the Little Dipper loop is Rabbit Run, and the short unnamed run beside lower Hocus Pocus is Abracadabra.",
+ "drop_ways": {
+  "233126116": "Tubing Park Tow: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
+ }
 }

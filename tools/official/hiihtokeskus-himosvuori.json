@@ -1,6 +1,6 @@
 {
- "source": "Himos piste map 2024 (skimap.org map 43724)",
- "fetched": "2026-12-15",
+ "source": "Himos's own slope maps with run lists (himos.fi/laskettelu/rinnekartta-ja-rinneinfo, west 2024, north 2023-24), read by eye 2026-12-23; 13 of 13 runs agree with it. The rest from: Himos piste map 2024 (skimap.org map 43724)",
+ "fetched": "2026-12-23",
  "runs": {
   "ABC-Rinne": 3,
   "Banaani-rinne": 0,
@@ -14,7 +14,73 @@
   "Murrin rinne": 1,
   "Mökön rinne": 1,
   "Torvinokan rinne": 3,
-  "West Park": 1
+  "West Park": 1,
+  "North Park": 2,
+  "Turistirinne": 1,
+  "Kilparinne": 2,
+  "Hiihtokoulurinne": 0,
+  "Pussilan baana": 2,
+  "Länsiväylä": 2,
+  "Päivin kaarre": 3,
+  "Jussin jyrkkä": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "changes": [
+  {
+   "run": "North Park",
+   "from": null,
+   "to": 2,
+   "source": "Himos's own slope maps with run lists (himos.fi/laskettelu/rinnekartta-ja-rinneinfo, west 2024, north 2023-24), read by eye 2026-12-23",
+   "date": "2026-12-23"
+  },
+  {
+   "run": "Turistirinne",
+   "from": null,
+   "to": 1,
+   "source": "Himos's own slope maps with run lists (himos.fi/laskettelu/rinnekartta-ja-rinneinfo, west 2024, north 2023-24), read by eye 2026-12-23",
+   "date": "2026-12-23"
+  },
+  {
+   "run": "Kilparinne",
+   "from": null,
+   "to": 2,
+   "source": "Himos's own slope maps with run lists (himos.fi/laskettelu/rinnekartta-ja-rinneinfo, west 2024, north 2023-24), read by eye 2026-12-23",
+   "date": "2026-12-23"
+  },
+  {
+   "run": "Hiihtokoulurinne",
+   "from": null,
+   "to": 0,
+   "source": "Himos's own slope maps with run lists (himos.fi/laskettelu/rinnekartta-ja-rinneinfo, west 2024, north 2023-24), read by eye 2026-12-23",
+   "date": "2026-12-23"
+  },
+  {
+   "run": "Pussilan baana",
+   "from": null,
+   "to": 2,
+   "source": "Himos's own slope maps with run lists (himos.fi/laskettelu/rinnekartta-ja-rinneinfo, west 2024, north 2023-24), read by eye 2026-12-23",
+   "date": "2026-12-23"
+  },
+  {
+   "run": "Länsiväylä",
+   "from": null,
+   "to": 2,
+   "source": "Himos's own slope maps with run lists (himos.fi/laskettelu/rinnekartta-ja-rinneinfo, west 2024, north 2023-24), read by eye 2026-12-23",
+   "date": "2026-12-23"
+  },
+  {
+   "run": "Päivin kaarre",
+   "from": null,
+   "to": 3,
+   "source": "Himos's own slope maps with run lists (himos.fi/laskettelu/rinnekartta-ja-rinneinfo, west 2024, north 2023-24), read by eye 2026-12-23",
+   "date": "2026-12-23"
+  },
+  {
+   "run": "Jussin jyrkkä",
+   "from": null,
+   "to": 3,
+   "source": "Himos's own slope maps with run lists (himos.fi/laskettelu/rinnekartta-ja-rinneinfo, west 2024, north 2023-24), read by eye 2026-12-23",
+   "date": "2026-12-23"
+  }
+ ]
 }

@@ -4,19 +4,19 @@
  "trail_map": {
   "season": "2026-27",
   "year": null,
-  "source": "Mt. Baker trail map 2026-27 (skimap.org map 49246, the resort's PDF), rendered at 300 dpi and read by hand",
+  "source": "Mt. Baker trail map 2026-27 (the resort's own PDF, www.mtbaker.us/wp-content/uploads/2026/11/Baker_Map_2026-27.pdf, made 2026-11-07, 'Main map v.26-27'; first read from the skimap.org copy), read by hand",
   "url": null,
   "skimap_area": "191",
   "skimap_map": "49246",
-  "read_on": "2026-11-24"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Mt. Baker trail map 2026-27 (skimap.org map 49246, the resort's PDF), rendered at 300 dpi and read by hand",
-  "fetched": "2026-11-24"
+  "source": "Mt. Baker trail map 2026-27 (the resort's own PDF, www.mtbaker.us/wp-content/uploads/2026/11/Baker_Map_2026-27.pdf, made 2026-11-07, 'Main map v.26-27'; first read from the skimap.org copy), read by hand",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-11-24"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "USGS 3DEP elevation (public domain) (1 m lidar 89%, 10 m national model 11%)"

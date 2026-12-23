@@ -1,0 +1,160 @@
+{
+ "source": "the operator's trail map (stations-greolieres-audibergue.com, plan des pistes, Mouliere-ski-1, uploaded 2022-12 and still the one on its page) with the letters and names on that page: green, blue, red and black",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Le Safran": 0,
+  "Les Campanules": 1,
+  "Les Colchiques": 1,
+  "Salomon": 1,
+  "Le Choucas": 1,
+  "Les Carlines": 1,
+  "Le Marcassin": 1,
+  "L'Aiglon": 2,
+  "Airelles": 2,
+  "Paibre d'Ail": 2,
+  "Ancolie": 2,
+  "Farigouletto": 2,
+  "Sarriette": 2,
+  "L'Écureuil": 2,
+  "La Cervoise": 2,
+  "Lou Rigaou": 2,
+  "Les Pervenches": 2,
+  "Le Blaireau": 2,
+  "Le Cabris": 2,
+  "La Noire": 3
+ },
+ "runs_note": "The page names only A Safran, B Angélique, C Campanules, D Colchiques, H Paibre d'Ail, I Airelles and J Aiglon. The rest are matched by place: Le Choucas E, Les Carlines F, Le Marcassin G, Farigouletto L, Sarriette M, Le Blaireau O, Le Cabris N and P, L'Écureuil Q, La Cervoise R, Lou Rigaou S, Les Pervenches T, La Noire U, Salomon the left branch of D. L'Aiglon is red J down to the top of the Lavandes lift and blue E below it; the piece covers both, so the harder is kept until the rebuild cuts it. The same page's lengths and drops look unreliable and were not used",
+ "not_on_map_note": "Le Faucon and its small lift, B Angélique (not on our map) and the links 580409 and 549563242. Le Tétras (261438648, red on the live map) is either the top of N or the thin black dashed link to the top of the Charbonnière lift; it could not be told, so it stays as live",
+ "changes": [
+  {
+   "run": "Les Campanules",
+   "way": 261438636,
+   "from": 0,
+   "to": 1,
+   "source": "the operator's trail map (stations-greolieres-audibergue.com, plan des pistes, Mouliere-ski-1, uploaded 2022-12 and still the one on its page) with the letters and names on that page: green, blue, red and black",
+   "date": "2026-12-23",
+   "method": "typed name and map; made harder",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 1,
+    "by": "blind reader",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Les Campanules",
+   "way": 1593832811,
+   "from": 0,
+   "to": 1,
+   "source": "the operator's trail map (stations-greolieres-audibergue.com, plan des pistes, Mouliere-ski-1, uploaded 2022-12 and still the one on its page) with the letters and names on that page: green, blue, red and black",
+   "date": "2026-12-23",
+   "method": "typed name and map; made harder",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 1,
+    "by": "blind reader",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Les Campanules",
+   "way": 1593832812,
+   "from": 0,
+   "to": 1,
+   "source": "the operator's trail map (stations-greolieres-audibergue.com, plan des pistes, Mouliere-ski-1, uploaded 2022-12 and still the one on its page) with the letters and names on that page: green, blue, red and black",
+   "date": "2026-12-23",
+   "method": "typed name and map; made harder",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 1,
+    "by": "blind reader",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Les Carlines",
+   "way": 261438646,
+   "from": 0,
+   "to": 1,
+   "source": "the operator's trail map (stations-greolieres-audibergue.com, plan des pistes, Mouliere-ski-1, uploaded 2022-12 and still the one on its page) with the letters and names on that page: green, blue, red and black",
+   "date": "2026-12-23",
+   "method": "map, by place; made harder",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 1,
+    "by": "blind reader",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Le Marcassin",
+   "way": 261580370,
+   "from": 0,
+   "to": 1,
+   "source": "the operator's trail map (stations-greolieres-audibergue.com, plan des pistes, Mouliere-ski-1, uploaded 2022-12 and still the one on its page) with the letters and names on that page: green, blue, red and black",
+   "date": "2026-12-23",
+   "method": "map, by place; made harder",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 1,
+    "by": "blind reader",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "L'Aiglon",
+   "way": 549563250,
+   "from": 1,
+   "to": 2,
+   "source": "the operator's trail map (stations-greolieres-audibergue.com, plan des pistes, Mouliere-ski-1, uploaded 2022-12 and still the one on its page) with the letters and names on that page: green, blue, red and black",
+   "date": "2026-12-23",
+   "method": "typed name and map; made harder",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "blind reader",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "La Cervoise",
+   "way": 261580397,
+   "from": 1,
+   "to": 2,
+   "source": "the operator's trail map (stations-greolieres-audibergue.com, plan des pistes, Mouliere-ski-1, uploaded 2022-12 and still the one on its page) with the letters and names on that page: green, blue, red and black",
+   "date": "2026-12-23",
+   "method": "map, by place; made harder",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "blind reader",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Paibre d'Ail",
+   "way": 549563248,
+   "from": 1,
+   "to": 2,
+   "source": "the operator's trail map (stations-greolieres-audibergue.com, plan des pistes, Mouliere-ski-1, uploaded 2022-12 and still the one on its page) with the letters and names on that page: green, blue, red and black",
+   "date": "2026-12-23",
+   "method": "typed name; made harder",
+   "first_read_by": "hand-check session"
+  },
+  {
+   "run": "L'Aiglon (lower part)",
+   "way": "20549563250",
+   "from": 2,
+   "to": 1,
+   "source": "the operator's trail map (stations-greolieres-audibergue.com, plan des pistes, Mouliere-ski-1, uploaded 2022-12 and still the one on its page) with the letters and names on that page: green, blue, red and black: red J down to the foot of the Lavandes lift line, blue E below it",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Way cut in two in the config (split_ways)"
+  }
+ ],
+ "way_ratings": {
+  "549563250": 2,
+  "20549563250": 1
+ },
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file and split_ways in the config; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+}

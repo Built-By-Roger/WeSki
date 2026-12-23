@@ -52,6 +52,7 @@
  "changes": [
   {
    "run": "Roll Over Beethoven (Lower)",
+   "way": "371529232",
    "from": 1,
    "to": 0,
    "source": "the run report of 2026-12-22 (16, green dot) and the key of the trail map (16, green circle)",
@@ -63,11 +64,17 @@
     "by": "a helper given only the map image and our lines without names or colours",
     "date": "2026-12-22",
     "read": "Roll Over Beethoven, lower (16), green (sure)"
+   },
+   "third_read": {
+    "to": 0,
+    "by": "a second helper given only the map image and our lines without names or colours, on a plan drawn the right way round",
+    "date": "2026-12-22",
+    "read": "16, the lower part, green circle (sure)"
    }
   }
  ],
  "notes": [
-  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): all 38 runs of the report were compared one by one.",
+  "2026-12-22 hand check (map rebuilt 2026-12-22): all 38 runs of the report were compared one by one.",
   "The Drop Off is black in the run report and blue on the trail map; it takes black, the harder. Our map had it blue.",
   "Around the Horn is green in the run report and blue on the trail map; it stays blue, the harder.",
   "Every line was compared with the drawn map by position; the names sit on the right runs.",

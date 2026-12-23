@@ -1,6 +1,6 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "Pitztaler Gletscher & Rifflsee status report (pitztaler-gletscher.at/statusbericht), compared run by run 2026-12-23: 15 numbered Rifflsee runs with a level in words; all agree. First read from: resort map (skimap.org)",
+ "fetched": "2026-12-23",
  "runs": {
   "7b Hirschtal": 1,
   "Almrosen": 3,
@@ -18,5 +18,10 @@
   "Sunna Alm": 2,
   "TalstationMuttenKopf": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "kept_note": "2026-12-23: the Grubenkar route is not in that list and stays a ski route.",
+ "way_ratings": {
+  "133135169": 2
+ },
+ "way_ratings_note": "133135169: second line of Rifflsee Talabfahrt (712552152, red), matched by position (double-lines-ne2.md, 2026-12-23)"
 }

@@ -1,9 +1,25 @@
 {
- "source": "WinSport 2025-26 trail map (skimap 49220)",
- "fetched": "2026-12-14",
+ "source": "WinSport winter trail map 2026-27 (www.winsport.ca), compared run by run 2026-12-23: named runs agree; one unnamed line harder. First read from: WinSport 2025-26 trail map (skimap 49220)",
+ "fetched": "2026-12-23",
  "runs": {
   "East Main": 1,
   "West Main": 0
  },
- "blue_black": []
+ "blue_black": [],
+ "changes": [
+  {
+   "run": "unnamed",
+   "way": "222949671",
+   "from": 0,
+   "to": 1,
+   "source": "WinSport winter trail map 2026-27 (www.winsport.ca): the lower part of this line, below the end of the East Main line, is the foot of East Main (blue square) and the Intermediate Park, so the whole line is blue",
+   "date": "2026-12-23",
+   "method": "list"
+  }
+ ],
+ "way_ratings": {
+  "222949671": 1
+ },
+ "way_ratings_note": "2026-12-23: unnamed 222949671: the lower part of this line, below the end of the East Main line, is the foot of East Main (blue square) and the Intermediate Park, so the whole line is blue",
+ "kept_note": "2026-12-23: World Cup Mogul Pitch lies in the area the map marks \"High Performance Area, no public access\": to be hidden once a second resort source says so. The lower half of Alpine Pitch 222949670 is blue on the map; live shows all of it black. East Main 971527600 stays blue, the map's own rating for that name, but its top quarter runs close to the lift, where the map draws a short unnamed black diamond line and East Main swings wider: compare at the rebuild."
 }

@@ -54,8 +54,17 @@
     [-71.84344, 43.48463]
    ],
    "aligned": "naip photo, moved 18.5 m on average"
+  },
+  {
+   "name": "Rags to Riches",
+   "pts": [
+    [-71.847927, 43.47942],
+    [-71.848258, 43.479683]
+   ],
+   "why": "40 m between ways 1472374194 and 255609683: the resort's map draws the run down to the foot of Showboat (read 2026-12-23). Leave out if OpenStreetMap has the piece"
   }
  ],
+ "keep_traced": ["Rags to Riches"],
  "extra_note": "Double Take and Triple Take are expert glades the trail map shows beside Miss Behavin' below the Spear summit; drawn between the neighbouring runs (within about 150 m). Home Run continues Turnpike to the base.",
  "shift_m": [-15, 0],
  "shift_note": "OpenStreetMap lines here sit beside the cut runs on aerial photos (tools/align_trails.py --shift, 2026-11-20): the whole map is moved this many metres east and north",

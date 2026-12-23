@@ -85,5 +85,8 @@
  "note_same_as": "The feed splits Park Run into Upper, Face (both blue) and Lower (green); OpenStreetMap has the upper part as Park Run (2572 to 2266 m) and the lower part as The Park Run (2266 to 2179 m).",
  "second_source": "Bear Mountain winter trail map (v2) on the resort's own site (bigbearmountainresort.com/mountain-information/trail-maps), read by eye 2026-12-22: every rating agrees with the feed",
  "note_backdoors": "Backdoors is not in the feed; the resort's map prints it with a green circle. OpenStreetMap agrees.",
- "note_park_run": "The Park Run (way 330987513) shows blue on our map although the resort marks Park Run (Lower) green. The harder is kept because the place where Face ends and Lower begins is not marked on the resort's map."
+ "note_park_run": "The Park Run (way 330987513) shows blue on our map although the resort marks Park Run (Lower) green. The harder is kept because the place where Face ends and Lower begins is not marked on the resort's map.",
+ "not_on_list": {
+  "330987502": "on the resort's map, not on its typed list"
+ }
 }

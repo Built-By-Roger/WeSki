@@ -40,5 +40,8 @@
  ],
  "isolated_notes": {
   "Magic carpet": "rule: not joined to the rest of the lifts on the map"
+ },
+ "drop_ways": {
+  "1237430302": "Meadows 2, a second line of Meadow 2 (651084687); the resort has one Meadow 2 (join review 2026-12-23, not rebuilt yet: check its joins at the rebuild)"
  }
 }

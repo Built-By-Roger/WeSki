@@ -171,9 +171,10 @@
   "30242904": 1,
   "30959193": 2,
   "30959199": 1,
-  "551077690": 2
+  "551077690": 2,
+  "1546814336": 3
  },
- "way_ratings_note": "Unlabelled lines on the resort's 2026-27 map, read by two independent readers (2026-12-22): both Grand Choucas pieces are the blue run round the Petit Choucas lift; La Ruade the blue branch of Le Merle beside the Crêt du Merle gondola; juments2000 - la piaz a short red from the Jument 2000 top; loup - juments2000 the blue tail of Jument 2000; Tête Blanche crosses the Col de Balme lift where the map draws a blue Bergerie branch and a red link (the readers chose differently): the harder red is kept.",
+ "way_ratings_note": "Unlabelled lines on the resort's 2026-27 map, read by two independent readers (2026-12-22): both Grand Choucas pieces are the blue run round the Petit Choucas lift; La Ruade the blue branch of Le Merle beside the Crêt du Merle gondola; juments2000 - la piaz a short red from the Jument 2000 top; loup - juments2000 the blue tail of Jument 2000; Tête Blanche crosses the Col de Balme lift where the map draws a blue Bergerie branch and a red link (the readers chose differently): the harder red is kept. 1546814336: 2026-12-23: far too steep for its colour on our terrain; no resort source read, so one level harder, as a guess (steep-missed-ne2.md)",
  "hide": {
   "Sapins": {
    "reason": "not on the resort's map: the slope between Stade and the Grand Choucas lift is drawn empty (2026-27 map, two readers); the piste bulletin does not list it",
@@ -213,6 +214,18 @@
     "by": "independent reader B given only the map crops",
     "date": "2026-12-22"
    }
+  },
+  {
+   "run": "",
+   "way": "1546814336",
+   "from": 2,
+   "to": 3,
+   "source": "our terrain",
+   "date": "2026-12-23",
+   "method": "steepness, as a guess"
   }
- ]
+ ],
+ "unconfirmed": {
+  "1546814336": "too steep for its colour; no resort source read yet"
+ }
 }

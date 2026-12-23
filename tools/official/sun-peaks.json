@@ -133,7 +133,6 @@
  "blue_black": [],
  "not_runs": {
   "Crystal Cat Track": "connector or ski-out line with no run symbol",
-  "7 Mile Road": "connector or ski-out line with no run symbol",
   "Gil's Cat Track": "connector or ski-out line with no run symbol",
   "Gil's Access": "connector or ski-out line with no run symbol",
   "Gil's Hike": "connector or ski-out line with no run symbol",
@@ -219,5 +218,20 @@
   "Learning Zone Carpet": "the carpet at the Learning Zone by the Sunburst Express base (2026-27 map); OpenStreetMap names it Magic carpet",
   "Lower Carpet": "the lower of the two carpets laid end to end beside the Village Platter in the Base Camp area (2026-27 map); OpenStreetMap names it Village Carpet Lift",
   "Upper Carpet": "the upper of those two carpets (2026-27 map); OpenStreetMap names it Tube Time Lift, though the resort's map and lift list show no tube lift there (the names are matched by position only)"
- }
+ },
+ "way_ratings": {
+  "372682766": 2
+ },
+ "way_ratings_note": "7 Mile Road has no run symbol, only the orange ski-out line, but the map prints twice: 'Lift closes at 3:45pm, plan accordingly. 7 Mile Road is a cat track and for advanced skiers or riders.' That is read as black, the harder reading of 'advanced' that still names no expert run. Its last 410 m below the Burfield chair (way 1178206874) are not drawn on the map and keep their level.",
+ "changes": [
+  {
+   "run": "7 Mile Road",
+   "from": 1,
+   "to": 2,
+   "way": "372682766",
+   "source": "Sun Peaks 2026-27 alpine trail map (SPR-Alpine-Map-2026-27-Web.pdf)",
+   "date": "2026-12-23",
+   "method": "the notice on the map: 'Lift closes at 3:45pm, plan accordingly. 7 Mile Road is a cat track and for advanced skiers or riders.' Read twice, the second time blind"
+  }
+ ]
 }

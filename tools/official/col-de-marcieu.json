@@ -1,0 +1,16 @@
+{
+ "source": "the resort's own piste plan (https://col-marcieu.com/wp-content/uploads/2024/12/PLAN-DES-PISTES-COL-DE-MARCIEU.jpg), read by eye 2026-12-23. robots.txt leaves it open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "163436722": 2,
+  "163436727": 2,
+  "163436723": 1,
+  "163436725": 0,
+  "163436731": 0,
+  "163436732": 1,
+  "163436733": 1
+ },
+ "way_ratings_note": "The plan prints no run names. By the lifts: the Grand Essart tow has red on its right (Les Tetras), a red cut-through (La Godille) and blue on its left (Les Fontenettes); the Euilles tow has the green round the outside and two blue runs; the teaching tow is green. All agree with our map, so nothing changes."
+}

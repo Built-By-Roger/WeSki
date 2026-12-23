@@ -66,6 +66,7 @@
   "Holiday": 0,
   "Huevos Grande": 3,
   "Hully Gully": 1,
+  "Jibs & More": 1,
   "Jibs & More (Trail)": 1,
   "Jill's Run": 0,
   "Juniper": 1,
@@ -176,6 +177,7 @@
   "Solitude": 1
  },
  "blue_black": [
+  "Jibs & More",
   "Arriba (Lower)",
   "Arriba (Upper)",
   "Avalanche",
@@ -215,6 +217,21 @@
   "Solitude"
  ],
  "note_whole_runs": "Back for More, Downhill, Roller Coaster and Solitude are one way each in OpenStreetMap; the resort rates the upper part blue-black and the lower part blue (Back for More lower: green), so the whole run takes the harder rating.",
+ "note_parks": "The resort's 2026-27 brochure (mammothmountain.com, read 2026-12-23) rates the Unbound parks: Main Park double black (its 22 ft halfpipe is listed under it), South Park black, Snake Run black, Jibs & More blue-black, Carousel Park and Forest Trail blue, the playgrounds green. It adds: \"Ratings are in relation to our Unbound Terrain Parks and not necessarily representative of the actual trail or surrounding trails.\" The trail report names the parks without a run rating, except the trail beside Jibs & More (blue). No other rating exists for these runs, so the harder reading is kept, and they stay marked as a guess. Jibs & More takes the harder of the two.",
+ "way_ratings": {
+  "87096654": 3,
+  "87096650": 3,
+  "87208034": 2,
+  "87208090": 2,
+  "20087096654": 1
+ },
+ "unconfirmed": {
+  "87096654": "Main Park: double black is the park rating from the resort's 2026-27 brochure, which says park ratings are \"not necessarily representative of the actual trail or surrounding trails\"",
+  "20087096654": "the last 83 m of Main Park, below the park: the run-out it shares with Broadway and Forest Trail, both blue, down to Unbound Express",
+  "87096650": "the halfpipe of Main Park: double black is the park rating from the resort's 2026-27 brochure, which says park ratings are \"not necessarily representative of the actual trail or surrounding trails\"",
+  "87208034": "South Park: black is the park rating from the resort's 2026-27 brochure, which says park ratings are \"not necessarily representative of the actual trail or surrounding trails\"",
+  "87208090": "X-Course: not a name the resort uses now; it lies where the brochure has Snake Run (part x-course), a black park; kept black because we cannot tell which run it is"
+ },
  "same_as": {
   "Antin Alley / Chickadee": "Chickadee",
   "The Snowflakes / Fascination": "Fascination",

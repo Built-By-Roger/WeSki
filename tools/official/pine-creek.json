@@ -38,5 +38,6 @@
  "blue_black": [],
  "lifts": [
   "red line (name not printed)"
- ]
+ ],
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (pinecreekskiresort.com has only a map picture, on a host that refuses us); the ratings stay as they are"
 }

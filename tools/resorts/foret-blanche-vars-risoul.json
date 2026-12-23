@@ -67,5 +67,15 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "split_ways": {
+  "22935299": [
+   [
+    6.694896,
+    44.579093
+   ],
+   "Peynier",
+   "Eyrette"
+  ]
  }
 }

@@ -109,22 +109,6 @@
   "Vista T-Bar",
   "Wonder Carpet"
  ],
- "changes": [
-  {
-   "run": "Devil's Draw",
-   "from": 2,
-   "to": 1,
-   "source": "Kirkwood 2025-26 winter trail map (20251202_KW_winter-trail_map_001): blue square, read by two independent readers",
-   "date": "2026-12-20",
-   "method": "eye",
-   "first_read_by": "hand check session, zoomed crop",
-   "second_read": {
-    "to": 1,
-    "by": "second reader given only the map crop and the legend",
-    "date": "2026-12-20"
-   }
-  }
- ],
  "notes_trace": {
   "Scott's Run": "drawn by hand (extra_trails), approximate",
   "Juniper": "drawn by hand (extra_trails), approximate",
@@ -137,5 +121,27 @@
  },
  "keep_ways": {
   "249138285": "Wagon Wheel Bowl runout under Saddle Chute and Cliff Chute (OSM 'Shaffers Chute', not named by the resort); without it the two chutes cannot be reached (connection check, 2026-12-20)"
- }
+ },
+ "way_ratings": {
+  "249120428": 2,
+  "20249120428": 1
+ },
+ "way_ratings_note": "Way 249120428 is Upper Devil's Draw (black) and Devil's Draw (blue) in one line of 1,574 m; the resort's 2025-26 winter map rates them apart. The first 60 to 420 m fall 34 to 55 % on our terrain. The line is cut at 778 m, at the junction with the blue run Happiness is (split_ways in the config): the part above is black, the part below (20249120428) stays blue, because it is the way down from Happiness is. On 2026-12-20 the whole line had been made blue from the lower part's sign (2026-12-23).",
+ "changes": [
+  {
+   "run": "Devil's Draw",
+   "way": "20249120428",
+   "from": 2,
+   "to": 1,
+   "source": "Kirkwood 2025-26 winter trail map (20251202_KW_winter-trail_map_001): blue square, read by two independent readers; only the part below the junction with Happiness is",
+   "date": "2026-12-20",
+   "method": "eye",
+   "first_read_by": "hand check session, zoomed crop",
+   "second_read": {
+    "to": 1,
+    "by": "second reader given only the map crop and the legend",
+    "date": "2026-12-20"
+   }
+  }
+ ]
 }

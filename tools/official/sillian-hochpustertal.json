@@ -32,5 +32,6 @@
   "8": 1
  },
  "numbers_note": "numbers whose pieces carry different colours are matched by name only: 1a",
- "skipped_note": "Entries with no colour, left out: Zauberteppich (Pisten)"
+ "skipped_note": "Entries with no colour, left out: Zauberteppich (Pisten)",
+ "replace_source_note": "No permitted source, looked 2026-12-22: the resort's site (hochpustertal-ski.at) shows its map only through Intermaps and lists no piste colours itself; the slope list on osttirol.com is marked as Intermaps data. Ratings left as on the live map until the resort's own map or list is found."
 }

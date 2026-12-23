@@ -54,7 +54,7 @@
  },
  "way_ratings_note": "862440848 (the lower piece of Laurel Run Glades): black diamond in OpenStreetMap, blue square with a black diamond on the resort's map; the harder is kept",
  "notes": [
-  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): every sign on the resort's 2026 map was compared with ours by name and position. One change: Laurel Run Glades was missing from this list; the map gives it a blue square with a black diamond, so its upper piece (862440851), plain blue before, becomes blue-black.",
+  "2026-12-22 hand check (map rebuilt 2026-12-22): every sign on the resort's 2026 map was compared with ours by name and position. One change: Laurel Run Glades was missing from this list; the map gives it a blue square with a black diamond, so its upper piece (862440851), plain blue before, becomes blue-black.",
   "A blind second reading (2026-12-22, our lines without names or colours beside the resort's map) found no line of ours easier than on the map. It could not place the short upper pieces of Skyline Glades and Laurel Run Glades (391658733, 391658734, 862440851), which carry no sign of their own; they keep the sign of their glade's name.",
   "The unnamed green link 862440854 from Lower Mambo Alley to Jack Rabbit is drawn on the map without a sign. Burma, Road, Stembogan Bowl, Trail and Field and Beginner's Area are parts of other runs on our map.",
   "Lift 6 on the map serves the Snow Tube Park; ours shows it as a magic carpet. The map numbers the lifts 1 to 6 (there is no 5) without names, so no lift list is stored."

@@ -53,6 +53,15 @@
  "two_way_lifts": [
   "Liaison Brévent - Flégère"
  ],
+ "links": [
+  [
+   "Brévent (top)",
+   "trail:Charles Bozon"
+  ]
+ ],
+ "links_notes": {
+  "Brévent (top) -> trail:Charles Bozon": "The top of the Brévent cable car reads 2459 m because its line ends on the cliff side of the ridge; Charles Bozon starts 32 m away at 2499 m. The 40 m are a reading of the terrain at the cliff, not a climb, so the join is written as a ski join."
+ },
  "skip_pois": [
   "Ancienne gare télésiège de l'Index",
   "Coupole observatoire astronomique",

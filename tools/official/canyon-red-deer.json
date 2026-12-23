@@ -1,6 +1,6 @@
 {
- "source": "Canyon Ski Resort trail map 2021 (skimap 23102)",
- "fetched": "2026-12-14",
+ "source": "Canyon's own trail map (canyonski.ca, its hours and conditions page, 2021 edition, still shown), read by eye 2026-12-23; 20 runs agree with it, Deerfoot is left open (see notes). The rest from: Canyon Ski Resort trail map 2021 (skimap 23102)",
+ "fetched": "2026-12-23",
  "runs": {
   "Blizzard": 2,
   "Cat Track": 0,
@@ -22,7 +22,20 @@
   "Waskasoo": 2,
   "Wineskin": 1,
   "Wish Bone": 0,
-  "X-Course": 1
+  "X-Course": 1,
+  "Karl's Mistake": 3
  },
- "blue_black": []
+ "blue_black": [],
+ "changes": [
+  {
+   "run": "Karl's Mistake",
+   "from": null,
+   "to": 3,
+   "source": "Canyon's own trail map (canyonski.ca, its hours and conditions page, 2021 edition, still shown), read by eye 2026-12-23",
+   "date": "2026-12-23"
+  }
+ ],
+ "notes": [
+  "Deerfoot (22) has no level here: on Canyon's own map the printed list gives it a black diamond, the drawing a green line. The live map keeps it green: it falls 34 m over 350 m (10 %), at most 21 % over 50 m, which fits the drawing (coordinating session's decision, 2026-12-23). The resort does list the run, so its mark 'not named on the list' should go at the next rebuild. A newer map from the resort can settle it."
+ ]
 }

@@ -1,0 +1,25 @@
+{
+ "source": "the resort's own run list and map 2026 (www.buron-familienspass.de/winterspass, pistenplan2026). Read 2026-12-23; robots.txt open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Blässe-Abfahrt": 3,
+  "Buron-Abfahrt": 2,
+  "Reutele-Abfahrt": 1,
+  "Schanzbach-Abfahrt": 2
+ },
+ "way_ratings": {
+  "643065891": 2,
+  "643065889": 2,
+  "643065890": 2,
+  "1355727068": 2,
+  "1355727069": 2,
+  "1355727070": 2,
+  "1355727072": 2,
+  "1355727071": 1,
+  "643065892": 3
+ },
+ "way_ratings_note": "Live is as hard as the resort or harder, nothing is too easy. The list calls Buron and Schanzbach leicht bis mittelschwer and Reutele leicht; the map draws all three as leicht. The harder word is stored, and our unnamed lines keep red as on live, since the match is by position only. 643065892 is the black run at the upper lift: the resort's page speaks of black pistes and the village's page of 1.5 km of them, but the 2026 map no longer shows that lift or run.",
+ "notes": "For the next rebuild: names (map: 1 Buron east, 2 Reutele at the lift, 3 Schanzbach west), Reutele to blue once named, and check whether the Blässe lift and its black run still open; the 2026 list has only the valley lift and the rope tow.",
+ "changes": []
+}

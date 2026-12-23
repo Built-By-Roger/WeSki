@@ -158,5 +158,20 @@
   "Disney Nose": "drawn by hand (extra_trails), approximate",
   "Hannes Schroll": "OSM way 1570560151 (named Disney Nose there) named by position",
   "The Palisades": "four OSM chutes inside the zone carry the zone's name"
- }
+ },
+ "way_ratings": {
+  "879926751": 1
+ },
+ "changes": [
+  {
+   "run": "Disney Return",
+   "way": "879926751",
+   "from": 0,
+   "to": 1,
+   "source": "Sugar Bowl 2026-27 trail map: Disney Traverse, blue line and blue square",
+   "date": "2026-12-23",
+   "method": "read from the resort's map by two readers, the second without our ratings (tools/bulk/unlisted-runs-aerial.md)"
+  }
+ ],
+ "way_ratings_note": "879926751 is OpenStreetMap's Disney Return, from the foot of Overland to the bottom of the Disney Express: the resort's 2026-27 map prints it as Disney Traverse, blue square (read 2026-12-23)."
 }

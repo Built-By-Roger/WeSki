@@ -1,0 +1,34 @@
+{
+ "source": "the resort's own piste map of the alpine runs, dated December 2024, published for 2025-26 (chamberymontagnes.com, Plan-des-pistes-Alpin-Le-Revard PDF)",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Crémaillère": 0,
+  "L'Aigle": 3,
+  "L'Ours": 2,
+  "L'Écureuil": 1,
+  "La Belette": 0,
+  "Le Cabri": 2,
+  "Le Chamois": 2,
+  "Le Lièvre": 1,
+  "Le Renard": 1,
+  "Le Tétras": 1,
+  "Le renardeau": 1
+ },
+ "way_ratings": {
+  "205419250": 1
+ },
+ "way_ratings_note": {
+  "205419250": "the unnamed way from the Crémaillère carpet round to the top of the Tesson lift: green on live, drawn blue on the resort's map"
+ },
+ "runs_note": "Every named run on the map agrees with live",
+ "not_on_map_note": "727050388 (unnamed, red and marked as a guess on live) may be the blue L'Épervier between Le Lièvre and the Tesson lift: it stays red, as the position alone is not enough to make it easier. Look at the rebuild",
+ "changes": [
+  {
+   "run": "unnamed way 205419250",
+   "from": "green",
+   "to": "blue",
+   "why": "the resort's map"
+  }
+ ]
+}

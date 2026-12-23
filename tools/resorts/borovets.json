@@ -43,5 +43,8 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "drop_ways": {
+  "105646083": "an unnamed second line on Markudjik 1 and the unnamed 677997278 (97 % within 15 m), its rating a guess (join review 2026-12-23, not rebuilt yet: check its joins at the rebuild)"
  }
 }

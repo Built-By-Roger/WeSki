@@ -415,5 +415,10 @@
  },
  "lifts_explained": {
   "Cirque Sled": "listed on the resort's feed; not in OpenStreetMap (checked 2026-12-15 hand check #487) and its place is unknown, so it is not drawn"
+ },
+ "confirm": {
+  "G-Face": "Winter Park's own 2026-27 trail map (www.winterparkresort.com, PDF of 2026-10-20), read 2026-12-23 by two readers: printed on the ridge between the Alphabet Chutes and Shadow Chute (both extreme), without a sign of its own. Double black stays, as a guess",
+  "Go-Joe": "Winter Park's own 2026-27 trail map (www.winterparkresort.com, PDF of 2026-10-20), read 2026-12-23 by two readers: printed between G-Face and Shadow Chute, without a sign of its own. Double black stays, as a guess",
+  "Halfpipe": "Winter Park's own 2026-27 trail map (www.winterparkresort.com, PDF of 2026-10-20), read 2026-12-23 by two readers: printed below Rail Yard, without a level. Black stays, as a guess"
  }
 }

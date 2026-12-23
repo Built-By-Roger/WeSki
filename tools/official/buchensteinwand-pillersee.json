@@ -1,0 +1,21 @@
+{
+ "source": "the resort's piste list (bergbahn-pillersee.com/de/anlagen.html, Pistenstatus with Leicht/Mittel/Schwer, updated 19.12.2026), the same colours on its winter panorama (panorama-winter.jpg on that page)",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Familienabfahrt": 1,
+  "Abfahrt Hochfilzen": 1,
+  "Abfahrt Hochleiten Blau": 1,
+  "Abfahrt Kammbergalpe": 2,
+  "Skiweg Abfahrt 2": 2,
+  "Romed Baumann Abfahrt": 2,
+  "Abfahrt Panoramabahn": 2,
+  "Abfahrt Hochleiten Rot": 2,
+  "Abfahrt Hochfilzen II": 2,
+  "Steilhang": 3,
+  "Abfahrt Buchensteinwand": 3
+ },
+ "runs_note": "List and panorama agree on every run, and the live map shows the same. Our names against the list: Abfahrt Hochfilzen is 4a ABFAHRT HOCHFILZEN 1 (Leicht), Abfahrt Hochleiten Rot is 7 (Mittel), Abfahrt Hochleiten Blau is 8 (Leicht), Abfahrt Buchensteinwand is 3 Abfahrt (Schwer)",
+ "not_on_map_note": "In neither source: 1b, 1c, Trainingsstrecke, the unnamed links at the top of Hochfilzen II, and a rating for the children's park and practice lifts. They keep the live rating",
+ "changes": []
+}

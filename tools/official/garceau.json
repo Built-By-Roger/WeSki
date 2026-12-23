@@ -1,6 +1,6 @@
 {
- "source": "Ski Garceau trail map 2024-26 (skimap 31711), numbered table",
- "fetched": "2026-12-14",
+ "source": "the resort's own numbered trail list with a sign per run (skigarceau.com), robots.txt open, read 2026-12-23: every run agrees by name or number; earlier the Ski Garceau trail map 2024-26 (a copy on skimap.org, 31711)",
+ "fetched": "2026-12-23",
  "runs": {
   "Cap Romain 1": 3,
   "Cap Romain 2": 3,
@@ -37,5 +37,8 @@
   "Togo": 2,
   "Électrique Avenue": 3
  },
- "blue_black": []
+ "blue_black": [],
+ "notes": [
+  "2026-12-23 Garceau's words differ from the other Quebec resorts: Facile green circle, Intermédiaire blue square, Difficile black diamond, Extrême double diamond (its own icons looked at). Marcel Gauthier III (15C) is blue in the list; our pieces of Marcel-Gauthier keep black."
+ ]
 }

@@ -1,6 +1,7 @@
 {
- "source": "Golm interactive map data (winter.intermaps.com/golm/data): piste number, name and difficulty, ski routes",
- "fetched": "2026-12-15",
+ "source": "Golm winter folder 2026/27 (golm.at, golm-winter.pdf), panorama map with numbered runs and legend: 1, 2, 4, 5 blue, 3, 6, 7, 8, 9 red, 10 black, 21 to 25 ski routes. Read twice, the second time by a reader given only the picture",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
  "runs": {
   "02 Matschwitz-Latschau": 1,
   "Diaboloabfahrt": 3,
@@ -8,5 +9,40 @@
   "Skiroute 21": 4,
   "Skiroute 23 - Latschau-Tschagguns": 4
  },
- "scheme": "colour"
+ "way_ratings": {
+  "554715800": 2,
+  "98515443": 2
+ },
+ "changes": [
+  {
+   "run": "unnamed, run 3 (shared with blue 4)",
+   "way": 554715800,
+   "from": 1,
+   "to": 2,
+   "source": "Golm winter folder 2026/27 (golm.at, golm-winter.pdf)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "reading of the map at high zoom",
+   "second_read": {
+    "to": 2,
+    "by": "second reader given only the map picture",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "unnamed, run 3 left of the lift",
+   "way": 98515443,
+   "from": 1,
+   "to": 2,
+   "source": "Golm winter folder 2026/27 (golm.at, golm-winter.pdf)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "reading of the map at high zoom",
+   "second_read": {
+    "to": 2,
+    "by": "second reader given only the map picture",
+    "date": "2026-12-22"
+   }
+  }
+ ]
 }

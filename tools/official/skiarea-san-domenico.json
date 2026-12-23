@@ -1,6 +1,6 @@
 {
-  "source": "resort trail map (skimap.org 49659), colour scheme",
-  "fetched": "2026-12-15",
+  "source": "San Domenico winter map 2026-27, PDF with its typed run list (www.san-domenico.com/wp-content/uploads/2026/10/CARTINA-INVERNO-SAN-DOMENICO-2026-27.pdf), compared run by run 2026-12-23: 18 runs; every run both name agrees. First read from: resort trail map (skimap.org 49659), colour scheme",
+  "fetched": "2026-12-23",
   "runs": {
     "Bondolero 1": 3,
     "Bondolero 2": 3,
@@ -14,7 +14,29 @@
   "scheme": "colour",
   "way_ratings": {
     "465409555": 2,
-    "915416518": 2
+    "915416518": 2,
+    "299978774": 3,
+    "1492121058": 3
   },
-  "way_ratings_note": "The two Bondolero variants are not named on the resort's map (skimap.org 49659), but it draws only red and black lines around the Bondolero lift, none blue: red is the least they can be."
+  "way_ratings_note": "The two Bondolero variants are not named on the resort's map (skimap.org 49659), but it draws only red and black lines around the Bondolero lift, none blue: red is the least they can be. 2026-12-23: Casa Rossa 299978774: run 1 Diei uno (black, 315 m of descent on the resort's list) is the only run from the old Casa Rossa station to the village; this line falls 325 m there; unnamed 1492121058: run 2 Diei uno variante (black, 103 m of descent) leaves run 1 above the village and ends at the gondola; this line falls 117 m there",
+  "changes": [
+    {
+      "run": "Casa Rossa",
+      "way": "299978774",
+      "from": 2,
+      "to": 3,
+      "source": "San Domenico winter map 2026-27, PDF with its typed run list (www.san-domenico.com/wp-content/uploads/2026/10/CARTINA-INVERNO-SAN-DOMENICO-2026-27.pdf): run 1 Diei uno (black, 315 m of descent on the resort's list) is the only run from the old Casa Rossa station to the village; this line falls 325 m there",
+      "date": "2026-12-23",
+      "method": "list"
+    },
+    {
+      "run": "unnamed",
+      "way": "1492121058",
+      "from": 2,
+      "to": 3,
+      "source": "San Domenico winter map 2026-27, PDF with its typed run list (www.san-domenico.com/wp-content/uploads/2026/10/CARTINA-INVERNO-SAN-DOMENICO-2026-27.pdf): run 2 Diei uno variante (black, 103 m of descent) leaves run 1 above the village and ends at the gondola; this line falls 117 m there",
+      "date": "2026-12-23",
+      "method": "list"
+    }
+  ]
 }

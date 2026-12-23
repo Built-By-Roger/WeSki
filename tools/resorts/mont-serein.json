@@ -37,5 +37,16 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "split_ways": {
+  "262364793": [
+   [
+    5.272697,
+    44.17901
+   ],
+   "La Loubatière",
+   "La Loubatière"
+  ]
+ },
+ "split_ways_note": "262364793 La Loubatière: black from the top of Crêtes; red from the crossing with the traverse of Piste en V, read at about 700 m (give or take 80); cut at 900 m, just above the runs of Gros Pin. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built mont-serein\" after the rebuild."
 }

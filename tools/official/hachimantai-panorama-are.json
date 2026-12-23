@@ -1,0 +1,25 @@
+{
+ "source": "the resort's 2026-27 course map gerenndemapu.jpg on www.hachimantai.co.jp/winter/panorama/course/, read 2026-12-23; robots.txt open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "871518219": 0,
+  "871518220": 2,
+  "871518221": 0,
+  "871518222": 0,
+  "871518224": 0,
+  "871518227": 2,
+  "871518229": 2,
+  "871518230": 2,
+  "871518225": 2,
+  "871518226": 2,
+  "871518228": 0,
+  "871518231": 0
+ },
+ "changes": [
+  "871518225: green to red",
+  "871518220: green to red"
+ ],
+ "way_ratings_note": "871518226 is the start of Panorama A at the 2nd pair lift, red. The map keeps it red past the green cross track until Panorama B turns off, so the first 160 m or so of 871518225 are red and the rest green; the line is one piece, so all of it is red until it can be split. 871518220 links the top of Konide A with Konide B just by the top of the 1st pair lift, where the map draws a red line; not fully clear, so the harder. 871518224 is the green cross track and Panorama C, 871518228 Panorama B, 871518222 Konide A, 871518219 and 871518221 at Konide B, 871518231 the family slope: green as on live."
+}

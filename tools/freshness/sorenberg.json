@@ -2,21 +2,21 @@
  "id": "sorenberg",
  "name": "Sörenberg",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": "resort map (skimap.org)",
+  "source": "the resort's own 2026-27 piste plan (https://www.soerenberg.ch/fileadmin/Mediendatenbank/Soerenberg/PDF/Bergbahnen/Pistenplaene/Pistenplan_Soerenberg_2026-27_komprimiert.pdf, made 2026-12-02), line colour and number read from enlarged crops, and its live piste report with number, name and colour of ",
   "url": null,
   "skimap_area": "1007",
   "skimap_map": null,
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "resort map (skimap.org)",
-  "fetched": "2026-12-14"
+  "source": "the resort's own 2026-27 piste plan (https://www.soerenberg.ch/fileadmin/Mediendatenbank/Soerenberg/PDF/Bergbahnen/Pistenplaene/Pistenplan_Soerenberg_2026-27_komprimiert.pdf, made 2026-12-02), line colour and number read from enlarged crops, and its live piste report with number, name and colour of ",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "swisstopo swissALTI3D 2 m (other 100%)"

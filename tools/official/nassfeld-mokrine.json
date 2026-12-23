@@ -1,6 +1,6 @@
 {
- "source": "Nassfeld interactive piste map data (winter.intermaps.com/nassfeld/data, the map on nassfeld.at), fetched 2026-12-15: every slope with number, name and difficulty",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste list with number, name and difficulty (https://www.nassfeld.at/de/Winter-World/Sun-Ski-World/Skigebiet-Nassfeld/Pisten, 38 pistes, read 2026-12-22)",
+ "fetched": "2026-12-22",
  "runs": {
   "26": 1,
   "29": 1,
@@ -40,11 +40,205 @@
   "Verbindungsabfahrt-Lärchenboden": 2,
   "Watschiger-Alm-Abfahrt": 2,
   "Wulfenia-Abfahrt": 1,
-  "Übungswiese-Nassfeld": 1
+  "Übungswiese-Nassfeld": 1,
+  "Zweikofel-Abfahrt": 2,
+  "Bobo-Skiweg Rudnig": 1
  },
  "scheme": "colour",
  "not_runs": {
   "The Snake": "terrain park",
   "Blue Day-Park": "terrain park"
- }
+ },
+ "second_source": "the resort's own ski panorama 2025-26 (https://www.nassfeld.at/media-archive/Nassfeld_Ski_Panorama_2025-26.png): every piste number drawn in its colour, read by hand 2026-12-22",
+ "numbers": {
+  "1": 2,
+  "2": 1,
+  "2a": 1,
+  "3": 2,
+  "4": 2,
+  "6": 2,
+  "7": 2,
+  "8": 2,
+  "9": 2,
+  "21": 2,
+  "22": 1,
+  "23": 2,
+  "24": 2,
+  "25": 2,
+  "26": 1,
+  "27": 2,
+  "28": 2,
+  "29": 1,
+  "40": 2,
+  "45": 2,
+  "46": 1,
+  "50": 2,
+  "51": 2,
+  "52": 1,
+  "53": 1,
+  "55": 1,
+  "57": 1,
+  "60": 2,
+  "61": 4,
+  "62": 2,
+  "63": 2,
+  "64": 1,
+  "65": 2,
+  "66": 1,
+  "67": 2,
+  "70": 2,
+  "71": 1,
+  "75": 3,
+  "77": 3,
+  "78": 1,
+  "80": 2,
+  "81": 1
+ },
+ "numbers_note": "77 is drawn both red and black: the number takes black, each line has its own rating. 61 is drawn as a black dotted line and stays a ski route.",
+ "way_ratings": {
+  "30108898": 2,
+  "31118541": 2,
+  "31364577": 2,
+  "1537732846": 2,
+  "31118544": 2,
+  "31118546": 2,
+  "1584292050": 2,
+  "31364567": 2,
+  "1584286347": 3,
+  "29431423": 3,
+  "31118554": 3,
+  "20031112864": 2
+ },
+ "changes": [
+  {
+   "run": "unnamed",
+   "way": "30108898",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own ski panorama 2025-26 (https://www.nassfeld.at/media-archive/Nassfeld_Ski_Panorama_2025-26.png): one of the two strands of red 4",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #642)",
+   "second_read": {
+    "to": 2,
+    "by": "independent general-purpose agent given only the panorama and an unlabelled plan of the lines",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "unnamed",
+   "way": "31118541, 1537732846",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own ski panorama 2025-26 (https://www.nassfeld.at/media-archive/Nassfeld_Ski_Panorama_2025-26.png): red link from Tressdorfer Alm to piste 50; the two shortest pieces are part of the same link by position",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #642)",
+   "second_read": {
+    "by": "independent general-purpose agent given only the panorama and an unlabelled plan of the lines",
+    "date": "2026-12-22",
+    "to": 2
+   }
+  },
+  {
+   "run": "unnamed",
+   "way": "31118544, 31118546",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own ski panorama 2025-26 (https://www.nassfeld.at/media-archive/Nassfeld_Ski_Panorama_2025-26.png): red link from Tressdorfer Alm to piste 50; the two shortest pieces are part of the same link by position",
+   "date": "2026-12-22",
+   "method": "position on the map; harder",
+   "first_read_by": "hand-check session (PR #642)",
+   "second_read": {
+    "by": "independent general-purpose agent given only the panorama and an unlabelled plan of the lines",
+    "date": "2026-12-22",
+    "said": "could not tell"
+   }
+  },
+  {
+   "run": "unnamed",
+   "way": "31364577",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own ski panorama 2025-26 (https://www.nassfeld.at/media-archive/Nassfeld_Ski_Panorama_2025-26.png): red link from piste 50 down to Tressdorfer Alm",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #642)",
+   "second_read": {
+    "to": 2,
+    "by": "independent general-purpose agent given only the panorama and an unlabelled plan of the lines",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "unnamed",
+   "way": "1584292050",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own ski panorama 2025-26 (https://www.nassfeld.at/media-archive/Nassfeld_Ski_Panorama_2025-26.png): the lower of the two lines past the pond at Watschiger Alm is part red, part blue; not clear which of these two lines it is, so both take the harder",
+   "date": "2026-12-22",
+   "method": "position on the map; harder",
+   "first_read_by": "hand-check session (PR #642)",
+   "second_read": {
+    "by": "independent general-purpose agent given only the panorama and an unlabelled plan of the lines",
+    "date": "2026-12-22",
+    "said": "red near Watschiger Alm, blue after it, likely"
+   }
+  },
+  {
+   "run": "unnamed",
+   "way": "31364567",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own ski panorama 2025-26 (https://www.nassfeld.at/media-archive/Nassfeld_Ski_Panorama_2025-26.png): the lower of the two lines past the pond at Watschiger Alm is part red, part blue; not clear which of these two lines it is, so both take the harder",
+   "date": "2026-12-22",
+   "method": "position on the map; harder",
+   "first_read_by": "hand-check session (PR #642)",
+   "second_read": {
+    "by": "independent general-purpose agent given only the panorama and an unlabelled plan of the lines",
+    "date": "2026-12-22",
+    "said": "could not tell"
+   }
+  },
+  {
+   "run": "Skiroute 62",
+   "way": "1584286347",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own ski panorama 2025-26 (https://www.nassfeld.at/media-archive/Nassfeld_Ski_Panorama_2025-26.png): the upper part of 62 is drawn as a black dotted line, the lower part as a red dashed line; the piste list calls 62 medium, the harder is kept",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #642)",
+   "second_read": {
+    "to": 3,
+    "by": "independent general-purpose agent given only the panorama and an unlabelled plan of the lines",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Zweikofel-Abfahrt",
+   "way": "29431423",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own ski panorama 2025-26 (https://www.nassfeld.at/media-archive/Nassfeld_Ski_Panorama_2025-26.png): shared start of black 77 and blue 78 at the top station, drawn black",
+   "date": "2026-12-22",
+   "method": "position on the map; harder",
+   "first_read_by": "hand-check session (PR #642)",
+   "second_read": {
+    "by": "independent general-purpose agent given only the panorama and an unlabelled plan of the lines",
+    "date": "2026-12-22",
+    "said": "could not tell alone: the shared start of black 77 and blue 78, or the red start of 80"
+   }
+  },
+  {
+   "run": "Bobo-Skiweg Tressdorfer Alm",
+   "way": "31112864",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own piste list (nassfeld.at, 38 pistes, read 2026-12-22): 46, blue; and its ski panorama 2025-26: only the last 131 m, cut off as 20031112864, are red too",
+   "date": "2026-12-23",
+   "method": "list and map; red on live only because the line is not cut yet"
+  }
+ ],
+ "runs_note": "Every live line was compared with the panorama and the list on 2026-12-22, with a blind second reading of all 168 lines. The last 131 m of blue 46 (way 31112864) are also the red link from 50 to Tressdorfer Alm; split_ways gives that part red at the next rebuild."
 }

@@ -73,5 +73,8 @@
  ],
  "left_untraced": {
   "Aisle Two": "blue on the trail map, below Aisle One and the lodge; no line of that name in OpenStreetMap"
+ },
+ "not_on_list": {
+  "1579080140": "on the resort's map, not on its typed list"
  }
 }

@@ -1,6 +1,6 @@
 # The Highlands (boyne-highlands)
 
-Built 2026-11-24 by tools/pipeline.py. Terrain: rebuilt from the existing map (no download).
+Built 2026-12-22 by tools/pipeline.py. Terrain: rebuilt from the existing map (no download).
 
 **55 runs (54 named, 23.4 km), 7 lifts. 2 things to look at.**
 
@@ -12,9 +12,11 @@ Built 2026-11-24 by tools/pipeline.py. Terrain: rebuilt from the existing map (n
   North Camelot top ski 45 m; Couloir bottom ski 63 m; Steins Chute Glade bottom ski 39 m; The Sound of Skiing ski 62 m; North Challenger ski 3 m
 - info: audit: flat black: 1, no rating: 1
 - info: same counts as the previous build
+- info: --offline: surround terrain, trees, land cover and lift and building details kept from the built map
 - pass: ratings checked against the resort's own list  
   53 on the list, 86 matched, 0 corrected from OpenStreetMap
 - pass: lifts on the resort's list: 6 of 6 on the map
+- pass: height gate: summit and base against the live map (limit 25 m)
 - pass: reachable from the base: 55 of 55 run pieces
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)
 - pass: 0 runs climb more than 12 m

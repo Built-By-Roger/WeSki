@@ -1,6 +1,6 @@
 {
- "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15; Mt Buller 2026 trail map (James Niehues, skimap.org map 42489, files.skimap.org/adrlobhk2a2o12yciauw0y4ed2rc.pdf, made 2026-06-01), read by hand 2026-12-22",
- "fetched": "2026-12-22",
+ "source": "Mt Buller lifts and trails, winter list (www.mtbuller.com.au/winter/trails), compared run by run 2026-12-23: 85 names; every run both name agrees but one. First read from: resort's own piste map (skimap.org), read by hand, 2026-12-15; Mt Buller 2026 trail map (James Niehues, skimap.org map 42489, files.skimap.org/adrlobhk2a2o12yciauw0y4ed2rc.pdf, made 2026-06-01), read by hand 2026-12-22",
+ "fetched": "2026-12-23",
  "runs": {
   "Baldy": 0,
   "Bloody Hell": 2,
@@ -58,7 +58,7 @@
   "Standard": 1,
   "Summit": 1,
   "Summit Right": 2,
-  "Summit Slide": 1,
+  "Summit Slide": 2,
   "Sun Valley": 2,
   "Thulke's Run": 2,
   "Tirol": 1,
@@ -99,6 +99,14 @@
     "by": "independent reader agent given only the map crop and legend (Expert Only zone between Cut 73 and Chamois, 90% sure)",
     "date": "2026-12-22"
    }
+  },
+  {
+   "run": "Summit Slide",
+   "from": 1,
+   "to": 2,
+   "source": "Mt Buller lifts and trails, winter list (www.mtbuller.com.au/winter/trails): listed as Advanced",
+   "date": "2026-12-23",
+   "method": "list"
   }
  ],
  "runs_note": "Canyons and Hangmans Drop are unlabelled lines in the map's Expert Only zone between Cut 73 and lower Chamois, so both are double black. Lydia's Access is the unlabelled blue run along the bottom to the foot of Lydia's; Rossignol Racecourse in OpenStreetMap is the map's blue Skyline Racecourse, and Cross Cut Drop is the map's blue Cross Cut (same place, by Family Run and Boomerang). Chute 1, Chute 2 and Frenchmans (OpenStreetMap double black, off the summit) and the access tracks (Village Access, Gliders, Shakey Knees Access, Windless Marissa, Little Downhill, Wombat, Summit Nature Walk, Lower Men's Traverse, Fall Line, Lois Run) are not named on the map and keep their OpenStreetMap rating. Happy Feet Carpet is not drawn on the 2026 map (a learners' carpet by the Northside ski school icons); kept, for the owner to decide."

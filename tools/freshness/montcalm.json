@@ -3,17 +3,20 @@
  "name": "Ski Montcalm",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": null,
+  "year": 2024,
+  "source": "Ski Montcalm's own conditions page (29 runs with a sign each, 2026-12-22) and its trail map 2024 on skimontcalm.com",
   "url": null,
   "skimap_area": "2212",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-22"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "Ski Montcalm's own conditions page (29 runs with a sign each, 2026-12-22) and its trail map 2024 on skimontcalm.com",
+  "fetched": "2026-12-22"
+ },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)"

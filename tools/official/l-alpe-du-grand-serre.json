@@ -46,7 +46,17 @@
   "Cytrières": "red, dashed, from the Grand Serre summit down to Les Portes; no line of that name in OpenStreetMap"
  },
  "left_untraced_note": "Listed runs with no named line on the map; placing them from the resort's piste map is left for a later pass.",
- "changes": [],
+ "changes": [
+  {
+   "run": "Stade",
+   "way": "213145942",
+   "from": 1,
+   "to": 2,
+   "source": "our terrain",
+   "date": "2026-12-23",
+   "method": "steepness, as a guess"
+  }
+ ],
  "lifts": [
   "Ollière",
   "Pâtres",
@@ -68,5 +78,12 @@
   "Cochettes I": "the map's 'Cochettes 1'",
   "Cochettes II": "the map's 'Cochettes 2'",
   "Bambins": "the map's 'Bambins 1' and 'Bambins 2' (the piste map draws one BAMBINS line)"
+ },
+ "way_ratings": {
+  "213145942": 2
+ },
+ "way_ratings_note": "213145942: 2026-12-23: far too steep for its colour on our terrain; no resort source read, so one level harder, as a guess (steep-missed-ne2.md)",
+ "unconfirmed": {
+  "213145942": "too steep for its colour; no resort source read yet"
  }
 }

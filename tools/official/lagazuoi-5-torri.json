@@ -1,0 +1,107 @@
+{
+ "source": "the Cortina ski map of 2024-25 with its printed run list (cortina.dolomiti.org, Cortina_Skimap_low PDF)",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Armentarola": 2,
+  "Lagazuoi": 2,
+  "Falzarego": 1,
+  "Col Gallina": 1,
+  "Ovest": 2,
+  "Limedes": 2,
+  "Collegamento Col Gallina - Bai de Dones": 1,
+  "Averau": 1,
+  "Potor": 1,
+  "Cinque Torri": 2,
+  "Scoiattoli": 2,
+  "Lino Lacedelli": 2,
+  "Nuvolau": 2,
+  "Raccordo Nuvolau": 1,
+  "Skiweg Croda Negra": 2
+ },
+ "way_ratings": {
+  "850619615": 2,
+  "850621641": 2,
+  "1249130660": 2
+ },
+ "way_ratings_note": "The list has 10 Potor blue, but the map draws 10 red from the top of the 5 Torri lift to the bottom of the Averau lift (850619615 and the 132 m of 850621641, which carries the name Averau on our map) and blue only below it. 1249130660, called Potor on our map, is the red 12 Scoiattoli near the 5 Torri bottom station, red as live",
+ "runs_note": "7 Limedes is red on the list. The map draws it blue above the top of the Falzarego lift and red below it. The lower part (49436048, 49436052) is red on both. The upper part (32127095) is red on the list and blue on the map: the harder is kept, look at it at the rebuild. 2 Lagazuoi has a blue lower end on the map and is red on the list and on live: it stays red",
+ "not_on_map_note": "The links that have no number (Falzarego - Col Gallina, Lagazuoi - Col Gallina, between the lifts 2 and 3) are blue on the map, as on live. The dolomitisuperski.com slopes page refuses automated clients and was not used",
+ "changes": [
+  {
+   "run": "Limedes",
+   "way": 32127095,
+   "from": 1,
+   "to": 2,
+   "source": "the Cortina ski map of 2024-25 with its printed run list (cortina.dolomiti.org, Cortina_Skimap_low PDF)",
+   "date": "2026-12-23",
+   "method": "name match on the list; the map draws this part blue, the harder is kept",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "blind reader",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Limedes",
+   "way": 49436048,
+   "from": 1,
+   "to": 2,
+   "source": "the Cortina ski map of 2024-25 with its printed run list (cortina.dolomiti.org, Cortina_Skimap_low PDF)",
+   "date": "2026-12-23",
+   "method": "name match and place on the map",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "blind reader",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Limedes",
+   "way": 49436052,
+   "from": 1,
+   "to": 2,
+   "source": "the Cortina ski map of 2024-25 with its printed run list (cortina.dolomiti.org, Cortina_Skimap_low PDF)",
+   "date": "2026-12-23",
+   "method": "name match and place on the map",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "blind reader",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Potor",
+   "way": 850619615,
+   "from": 1,
+   "to": 2,
+   "source": "the Cortina ski map of 2024-25 with its printed run list (cortina.dolomiti.org, Cortina_Skimap_low PDF)",
+   "date": "2026-12-23",
+   "method": "place on the map: red 10; the list has it blue, the harder is kept",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "blind reader",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Averau",
+   "way": 850621641,
+   "from": 1,
+   "to": 2,
+   "source": "the Cortina ski map of 2024-25 with its printed run list (cortina.dolomiti.org, Cortina_Skimap_low PDF)",
+   "date": "2026-12-23",
+   "method": "place on the map: the end of red 10",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "blind reader",
+    "date": "2026-12-23"
+   }
+  }
+ ]
+}

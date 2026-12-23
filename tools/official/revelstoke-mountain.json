@@ -107,10 +107,47 @@
    "source": "2026-27 trail map (27-map.pdf), single black diamond at the top of Metal Health; the 2025-26 map read on 2026-11-23 gave the same",
    "date": "2026-12-20",
    "method": "resort map symbol, read twice from two seasons' maps"
+  },
+  {
+   "run": "Critical Path",
+   "way": 373396434,
+   "from": 1,
+   "to": 2,
+   "source": "Revelstoke Mountain Resort 2026-27 winter trail map (27-map.pdf from revelstokemountainresort.com): black above Greenhorn, blue below",
+   "date": "2026-12-23",
+   "method": "eye; whole line harder",
+   "second_read": {
+    "to": 2,
+    "by": "independent reader given only an unlabelled plan and the map picture",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "unnamed, between Bread & Butter and Critical Path",
+   "way": "1317062099",
+   "from": 1,
+   "to": 2,
+   "source": "not on the resort's 2026-27 trail map; steepness and the black runs on both sides",
+   "date": "2026-12-23",
+   "method": "a guess, made harder only",
+   "second_read": {
+    "to": null,
+    "result": "no line printed there; black on both sides",
+    "by": "independent reader given only an unlabelled plan and the map picture",
+    "date": "2026-12-23"
+   }
   }
  ],
  "notes_trace": {
   "3 Bears": "drawn by hand (extra_trails): no OpenStreetMap line; the 2026-27 inset puts it between Drop In and Unlimited Assets, ending at the Ripper top",
   "Tasty Glades": "drawn by hand (extra_trails): a named tree area on the 2026-27 map with no line, between Critical Path and the Stoke chair"
+ },
+ "way_ratings": {
+  "373396434": 2,
+  "1317062099": 2
+ },
+ "way_ratings_note": "2026-12-23, 2026-27 winter trail map (27-map.pdf): way 373396434 (Critical Path from the Stoke top) is drawn black from the lift top to the first crossing with Greenhorn, about the first 29 %, and blue as Critical Path below; one line here, so the whole line is black. The lower Critical Path (137286053) is blue on the map and stays. At the next rebuild split 373396434 at that crossing: black above, blue below. Way 1317062099 (unnamed, 246 m, between Bread & Butter and Critical Path above Greenhorn) is not printed on the map. It falls 44 % on average and 53 % at its steepest, and the runs printed on both sides of it are black there: shown black, as a guess.",
+ "unconfirmed": {
+  "1317062099": "not printed on the resort's map; the runs on both sides are black there and it is as steep as they are"
  }
 }

@@ -1,0 +1,32 @@
+{
+ "source": "Arabba Fodom Turismo's piste map of area 06 Arabba - Marmolada (https://www.arabba.it/files/content/1376127_55461_3_0/cartina-dss-06-arabba-2025-2026-low.pdf, PDF made 2026-10-07), page 1: the printed list of slopes with coloured number badges, and the drawn lines on the Marmolada side. arabba.it's robots.txt leaves the file open. The same list, read by another reading for tools/official/arabba.json, gives the same colours",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Padon": 2,
+  "Campo Scuola": 1,
+  "Val d'Arei": 1,
+  "Bellunese": 2,
+  "Finau": 3
+ },
+ "numbers": {
+  "50": 2,
+  "52": 1,
+  "53": 1,
+  "60": 2,
+  "65": 3
+ },
+ "map_names": {
+  "Sass del Mul": "Finau",
+  "50 Padon A": "Padon",
+  "Padon 1": "Padon",
+  "Arei II 2": "Campo Scuola"
+ },
+ "runs_note": "Our Sass del Mul is the resort's 65 Finau, by position: the only black run, leaving the Bellunese just below Serauta and joining it again lower down. The unnamed red pieces 696532895 and 1248786561 at the Serauta station are the red link the map draws from there to the Bellunese. Every colour agrees with the live map.",
+ "not_on_map_note": "Serrai di Sottoguda (the gorge below Malga Ciapela, shown as a ski route on live) is not drawn on this map; its rating stays as on live.",
+ "changes": [],
+ "way_ratings": {
+  "1248786561": 2,
+  "696532895": 2
+ }
+}

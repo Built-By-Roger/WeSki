@@ -85,5 +85,8 @@
  "way_ratings": {
   "329615098": 2
  },
- "way_ratings_note": "23 Variante Monte Coronelle carries the number of the listed 23 Monte Coronelle, red. The list has no rating of its own for the variant, so it takes that of its number."
+ "way_ratings_note": "23 Variante Monte Coronelle carries the number of the listed 23 Monte Coronelle, red. The list has no rating of its own for the variant, so it takes that of its number.",
+ "not_on_list": {
+  "768822560": "nothing in this file shows that the resort uses this name; the entry only carries the rating"
+ }
 }

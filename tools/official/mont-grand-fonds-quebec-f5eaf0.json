@@ -1,6 +1,6 @@
 {
- "source": "Mont Grand-Fonds trail map 2026-27 (skimap 49232)",
- "fetched": "2026-12-14",
+ "source": "the resort's own plan with its numbered table and key, montgrandfonds.com/fr/live (NVLCr1-g.jpeg, robots.txt open), read 2026-12-23; all 13 runs read earlier from the Mont Grand-Fonds trail map 2026-27 (a copy on skimap.org, 49232) agree with it",
+ "fetched": "2026-12-23",
  "runs": {
   "Charlevoix": 1,
   "Des Bouleaux": 1,
@@ -14,7 +14,14 @@
   "Menaud": 0,
   "Nagano": 3,
   "Ti-Bé": 0,
-  "Tom": 0
+  "Tom": 0,
+  "Tom-Pit-Chevaux": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "changes": [
+  "2026-12-23 Tom-Pit-Chevaux (way 200662298) green -> blue: it follows run 4 Pit-Cheveaux on the resort's plan (from the lower bend of Ti-Bé down to Menaud), a blue square with moguls; Tom (4A, green) is the separate run beside the T-bar"
+ ],
+ "notes": [
+  "2026-12-23 for the rebuild: Tom-Pit-Chevaux should be named Pit-Cheveaux; on the resort's table but not on our map: P'tit Lynx (5A blue), La Téméraire (9A double black), La Cascadeuse (13 double black), La Claire-toé (18 black), La Faille (19 double black), Les Chevreux (14 black), Les Lions (15 black), Le Nid d'aigle (16 double black), Le Mur (17 double black)"
+ ]
 }

@@ -89,8 +89,17 @@
     [-73.288802, 42.556799]
    ],
    "note": "not in OpenStreetMap; the 2026 trail map draws it as a short beginner slope at the base between the Cricket Triple (lift E) and the Magic Carpet (lift G): drawn ending at the Cricket Triple base (approximate, 2026-12-20)"
+  },
+  {
+   "name": "Left Bank",
+   "pts": [
+    [-73.288221, 42.552478],
+    [-73.28869, 42.552409]
+   ],
+   "why": "39 m between ways 205007454 and 205007365: the resort's 2026 map lets Left Bank run out into the base slope (read 2026-12-23). Leave out if OpenStreetMap has the piece"
   }
  ],
+ "keep_traced": ["Left Bank"],
  "skip_pois": [
   "Jiminy Peak Mountain Resort"
  ]

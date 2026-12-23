@@ -5,10 +5,7 @@
  "tz": "America/Los_Angeles",
  "auto": true,
  "area_osm": "way/923545035",
- "include_ways": [
-  257037156,
-  257037157
- ],
+ "include_ways": [257037156, 257037157],
  "osm_bbox": [
   -115.8799,
   46.5615,
@@ -30,5 +27,8 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
+ },
+ "way_names": {
+  "923545052": "Cliff's Trail"
  }
 }

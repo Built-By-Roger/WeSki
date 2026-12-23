@@ -1,6 +1,6 @@
 {
- "source": "Bretton Woods alpine trail map (https://skimap.org/skimaps/view/45737): glade ratings from the map's printed glade lists, trail ratings from line and label colour, read by hand",
- "fetched": "2026-11-18",
+ "source": "the resort's own snow and trail report, www.brettonwoods.com/snow-trail-report/ (typed list with the sign of each run), read 2026-12-23; 93 of 102 runs agree with it. The rest from: Bretton Woods alpine trail map (https://skimap.org/skimaps/view/45737): glade ratings from the map's printed glade lists, trail ratings from line and label colour, read by hand",
+ "fetched": "2026-12-23",
  "runs": {
   "Abel's Traverse": 0,
   "Aggassiz": 1,
@@ -57,7 +57,7 @@
   "McIntire's Ride": 2,
   "Millennium Maze": 2,
   "Minahan's Ridge": 2,
-  "Mom Said No": 2,
+  "Mom Said No": 3,
   "Mr. Moose": 3,
   "Mt. Road Traverse": 0,
   "Nathan's Smile": 1,
@@ -135,5 +135,14 @@
     }
    ]
   }
- }
+ },
+ "changes": [
+  {
+   "run": "Mom Said No",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own snow and trail report, www.brettonwoods.com/snow-trail-report/ (typed list with the sign of each run), read 2026-12-23",
+   "date": "2026-12-23"
+  }
+ ]
 }

@@ -3,17 +3,20 @@
  "name": "Coronet Peak",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": null,
+  "year": 2026,
+  "source": "Coronet Peak trail map 2026 (coronetpeak.co.nz weather-report page, 'CP_2026 FINAL' PDF) with the resort's own trail list by level on the same page, both read 2026-12-22; the resort's red (Advanced) is read as black and its black (Expert) as double black, the harder reading, as for The Remarkables, ",
   "url": null,
   "skimap_area": "1116",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-22"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "Coronet Peak trail map 2026 (coronetpeak.co.nz weather-report page, 'CP_2026 FINAL' PDF) with the resort's own trail list by level on the same page, both read 2026-12-22; the resort's red (Advanced) is read as black and its black (Expert) as double black, the harder reading, as for The Remarkables, ",
+  "fetched": "2026-12-22"
+ },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"

@@ -1,0 +1,25 @@
+{
+ "source": "the resort's table and map (XKB-Map-2025.jpg) on kaimaktsalan.gr/genikes-plirofories/pistes/, read 2026-12-23; robots.txt open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "pist 7": 1,
+  "pist 8": 2
+ },
+ "way_ratings": {
+  "294873848": 2,
+  "294873852": 1,
+  "294873841": 2,
+  "294873842": 1,
+  "294873844": 1,
+  "294873845": 1,
+  "294873846": 2,
+  "294873847": 2,
+  "294873849": 2,
+  "294873850": 1,
+  "294873851": 1
+ },
+ "way_ratings_note": "294873841 is 2 (medium in the table; its first part is drawn blue on the map, the harder kept) and 294873848 is 4 (red). 294873852 is 10, 294873845 with the top of 294873842 is 5, 294873842 is K1, 294873844 is K2 (all easy), 294873846 is 6 (medium). 294873849 is 8 and 294873847 is R1 (medium), 294873851 is 7 and 294873850 is M1 or B1 (easy). All as on live.",
+ "not_on_map_note": "3 (red) and the two baby lift areas are not on our map.",
+ "changes": []
+}

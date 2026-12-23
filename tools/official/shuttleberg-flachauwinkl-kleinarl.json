@@ -1,6 +1,6 @@
 {
- "source": "Salzburger Sportwelt interactive map data (winter.intermaps.com/salzburger_sportwelt/data, 2026-12-14): Shuttleberg pistes with name and difficulty, checked against shuttleberg.com's piste map",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste map, the \"Reality Map\" on shuttleberg.com/de/skigebiet/pistenplan/ (an aerial view with north at the top; legend: blue easy, red medium, black difficult), read 2026-12-22. It prints no run names, only lifts, so our lines were laid over it with 14 lift ends as fixed points (they land within about 30 of its 2,380 pixels, not mirrored, not turned) and each line's colour was read. Replaces a list from Intermaps, which is no longer used",
+ "fetched": "2026-12-22",
  "runs": {
   "Absolut Panoramapiste": 1,
   "Absolut Piste": 2,
@@ -17,5 +17,22 @@
   "Family Run Sunshine": 1,
   "Sunshine Piste": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "32654088": 2,
+  "1035580811": 2,
+  "32654057": 2,
+  "32654072": 2,
+  "553083877": 2,
+  "449516524": 2
+ },
+ "way_ratings_note": "Pieces that carry an easy run's name but lie, wholly or in part, where the resort prints red, or where it prints no line: the harder colour. 32654088: about 40 % on the red line under \"Speed Course\", the rest blue. 1035580811: blue and red printed side by side, ours is nearest the red. 32654072: the upper third lies on the red line, a blue one runs beside it. 449516524: starts on the red end piece at the Bubble Shuttle, then mostly no printed line. 32654057 and 553083877: links with no printed line, 32654057 leading to the red Family run and 553083877 part of the red Fürstwand run",
+ "second_read": {
+  "by": "an independent second reader (map and our numbered lines, without our colours or names)",
+  "date": "2026-12-22",
+  "read": "18 (32654088): about 40 % red, then blue, sure. 35 (1035580811): blue and red side by side, leans red. 15 (32654072): south third red with a blue beside it, the rest blue. 26 (449516524): 30 % red end piece, 10 % blue, 60 % no printed line. 4 (32654057): no printed line of its own. 32 (553083877): mostly no printed line. Every other line: our colour or an easier one"
+ },
+ "unconfirmed": {
+  "553083877": "a short link the resort's map does not print; red because it is part of the Fürstwand run"
+ }
 }

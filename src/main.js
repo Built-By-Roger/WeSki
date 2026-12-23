@@ -11,7 +11,7 @@ import { daySummary, blockedPlaces, contribBody } from './contrib.js';
 import { liftWaits, waitRows, currentWaits, waitJustNow, liftKey } from './waits.js';
 import { Router, suggestMeetingPoint, DIFF_NAMES, TOLERANCE, GRADE_NAMES } from './routing.js';
 import { loadLiveStatus, matchLive, shutIds, counts as liveCounts, STATE_LABEL, STATES, liveLocalTime } from './livestatus.js';
-import { Guide, Speaker } from './voice.js';
+import { getOff, Guide, Speaker } from './voice.js';
 import { Tracker, LiftSense, computeStats, smoothSpeed, ST } from './tracker.js';
 import { MotionLock } from './motionlock.js';
 import { TEST_TOOLS, savedTestMode, savedSimFree } from './testtools.js';
@@ -2502,7 +2502,7 @@ function renderChrome() {
     if (s && !nav.arrived) html += `<div class="next">${stepIcon(s)}<span>${r.steps[1] ? t('{0}, then {1}', stepText(s), stepText(r.steps[1], true)) : stepText(s)}</span></div>`;
   }
   if (nav.over && r) html += `<div class="warnbox over"><b>⚠ ${esc(nav.over.title)}</b>${esc(nav.over.text)}</div>`;
-  if (nav.wayOn && r && !nav.arrived) html += `<div class="warnbox over"><b>⚠ ${esc(nav.wayOn.title)}</b>${esc(nav.wayOn.text)}</div>`;
+  if (nav.wayOn && r) html += `<div class="warnbox over"><b>⚠ ${esc(nav.wayOn.title)}</b>${esc(nav.wayOn.text)}</div>`;
   if (w) html += box(w);
   if (p) html += box(p);
   html += '<div class="btns">';
@@ -2522,16 +2522,17 @@ function renderChrome() {
 }
 
 function stepIcon(s) {
-  return `<span class="ico step-ico" style="background:${s.kind === 'ski' ? runColor(S.resort, s) : stepColor(s.kind)};width:26px;height:26px;border-radius:8px;display:inline-grid;place-items:center;color:#fff;font-weight:800;flex:none">${s.kind === 'ski' ? runSym(S.resort, s)[0] : s.kind === 'lift' ? '↑' : s.kind === 'up' ? '⇡' : s.kind === 'cross' ? '⇢' : 'W'}</span>`;
+  return `<span class="ico step-ico" style="background:${s.kind === 'ski' ? runColor(S.resort, s) : stepColor(s.kind)};width:26px;height:26px;border-radius:8px;display:inline-grid;place-items:center;color:#fff;font-weight:800;flex:none">${s.kind === 'ski' ? runSym(S.resort, s)[0] : s.kind === 'lift' ? '↑' : s.kind === 'up' ? '⇡' : s.kind === 'cross' || s.kind === 'join' ? '⇢' : 'W'}</span>`;
 }
 function stepText(s, lower) {
   const d = fmtDist(s.dist);
-  const x = s.kind === 'ski' ? t('Ski {0}', s.name) : s.kind === 'lift' ? t('Ride {0}', s.name)
+  const x = s.kind === 'ski' ? t('Ski {0}', s.name) : s.kind === 'lift' ? getOff(s, t('Ride {0}', s.name))
     : s.kind === 'up' ? (s.grade <= 0 ? (s.name ? t('Skate back {0} along {1}', d, s.name) : t('Skate back {0}', d))
       : s.grade === 1 ? (s.name ? t('Climb back {0} on {1}', d, s.name) : t('Climb back {0}', d))
         : (s.name ? t('Sidestep back up {0} on {1}', d, s.name) : t('Sidestep back up {0}', d)))
     : s.kind === 'cross' ? (s.to ? t('Cut across {0} to {1}', d, s.to) : t('Cut across {0}', d))
     : s.kind === 'walk' ? t('Walk {0}', d)
+    : s.kind === 'join' ? t('Link {0} off the marked runs', d)
     : s.kind === 'offwalk' ? (s.to ? t('Walk {0} off the trail to {1}', d, s.to) : t('Walk {0} off the trail to the finish', d)) : t('Continue {0}', d);
   return esc(lower && getLang() !== 'de' ? x[0].toLowerCase() + x.slice(1) : x);
 }

@@ -1,6 +1,6 @@
 {
- "source": "Berkshire East 2024 trail map by E. R. Oyen (skimap.org map 30668; checked against the 2026 version, map 39213), read by hand",
- "fetched": "2026-11-18",
+ "source": "the resort's own run list, https://berkshireeast.com/winter/mountain-conditions, read 2026-12-23; 37 of 40 runs agree with it. The rest from: Berkshire East 2024 trail map by E. R. Oyen (skimap.org map 30668; checked against the 2026 version, map 39213), read by hand",
+ "fetched": "2026-12-23",
  "runs": {
   "Bear Run": 1,
   "Beast": 3,
@@ -63,5 +63,8 @@
    "date": "2026-12-20",
    "method": "eye"
   }
+ ],
+ "notes": [
+  "2026-12-23 easier on the resort's page than here, kept: Little Mohawk (green, here blue)."
  ]
 }

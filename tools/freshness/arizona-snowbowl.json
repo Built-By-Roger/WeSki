@@ -3,20 +3,20 @@
  "name": "Arizona Snowbowl",
  "trail_map": {
   "season": null,
-  "year": 2025,
-  "source": "Arizona Snowbowl trail map 2025 (skimap.org map 45907), read by hand from 2x crops",
+  "year": 2026,
+  "source": "Arizona Snowbowl's own snow report, https://www.snowbowl.ski/the-mountain/weather-conditions-webcams/ (read 2026-12-22: all 61 trails with their difficulty class, and 9 lifts), and its 25-26 trail map with the fall 2026 update, https://www.snowbowl.ski/wp-content/uploads/sites/9/2026/09/AZSBTrailMap",
   "url": null,
   "skimap_area": "548",
   "skimap_map": "45907",
-  "read_on": "2026-11-24"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Arizona Snowbowl trail map 2025 (skimap.org map 45907), read by hand from 2x crops",
-  "fetched": "2026-11-24"
+  "source": "Arizona Snowbowl's own snow report, https://www.snowbowl.ski/the-mountain/weather-conditions-webcams/ (read 2026-12-22: all 61 trails with their difficulty class, and 9 lifts), and its 25-26 trail map with the fall 2026 update, https://www.snowbowl.ski/wp-content/uploads/sites/9/2026/09/AZSBTrailMap",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-11-24"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "USGS 3DEP elevation (public domain) (1 m lidar 97%, 10 m national model 3%)"

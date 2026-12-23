@@ -72,5 +72,8 @@
  ],
  "notes": [
   "2026-12-22: the conditions page agrees with every rating here except Little Beaver and Tunnel of Love, which it lists green; the resort's map reading has them blue, so the harder blue is kept until a second resort source agrees. The page has no double-black class, so Canyon View and Sour Grapes (black there, double black in OSM) are not listed and keep double black. Added from it: the conveyor runs Eezy-Peezy and Wee Beav (green). The trail map on the resort's site is still the 2020 edition."
- ]
+ ],
+ "map_names": {
+  "Grew's Grove": "Grewe's Groove"
+ }
 }

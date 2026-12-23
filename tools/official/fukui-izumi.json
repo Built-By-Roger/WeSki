@@ -1,0 +1,24 @@
+{
+ "source": "the resort's 2025-26 course map gelandemap2025-26.jpg on fukuiizumi.com/gerendemap/, the one shown for 2026-27, read 2026-12-23; robots.txt open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "452684369": 3,
+  "452684370": 3,
+  "452684371": 2,
+  "452684373": 3,
+  "452684374": 0
+ },
+ "changes": [
+  "452684371: green to red",
+  "452684373: red to black",
+  "452684369: red to black",
+  "452684370: red to black"
+ ],
+ "way_ratings_note": "On this resort's map red means advanced, blue intermediate and green beginner. 452684371 is Paradise B, blue, on the right of the quad lift looking up; 452684373 is Paradise A, red, on the left, ending where Paradise C crosses; 452684374 is Paradise C, green, which crosses under the lift. 452684369 and 452684370 are Panorama A and B at the Romance lift, both red. The map draws the Panorama arrows only on the upper part; 452684370 goes on to the foot of that lift with no other level shown, so the whole line is black.",
+ "confirm_note": "Third-party pages call the Panorama runs suitable for beginners; the resort map is the current source and the harder one.",
+ "unconfirmed": {
+  "452684372": "Far left of the quad lift, about where the map shades a wide race slope with no level. Kept green as on live."
+ }
+}

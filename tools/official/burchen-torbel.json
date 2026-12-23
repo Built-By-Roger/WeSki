@@ -64,7 +64,7 @@
   "Pinocchio-Lift": "a small lift for the ski school only; not on our map"
  },
  "notes": [
-  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): map and list agree with each other, and every run was also compared by position. One piece is easier on the live map than the resort draws it: 1150148260, blue there and red at the resort.",
+  "2026-12-22 hand check (map rebuilt 2026-12-22): map and list agree with each other, and every run was also compared by position. One piece is easier on the live map than the resort draws it: 1150148260, blue there and red at the resort.",
   "The run numbers are not used in `ways`: every run matches by name.",
   "Blind second reading 2026-12-22 (a second reader matched our lines to the resort's map without seeing names or ratings): found the same single difference (1150148260). Below the junction with run 6 the map draws the last stretch of Brandegga blue; ours stays red to the end, the harder."
  ]

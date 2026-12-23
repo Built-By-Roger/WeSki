@@ -1,0 +1,48 @@
+{
+ "source": "the resort's own snow bulletin, which gives every run its number and colour (https://monterosaski.eu/bollettino-neve-e-piste/antagnod, read 2026-12-23). monterosaski.eu's robots.txt leaves it open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Miniera": 1,
+  "Ciamp Sec": 1,
+  "Vascotcha": 2,
+  "Boudin": 1,
+  "Baby Snow Park Antagnod": 1,
+  "Fontaney": 2
+ },
+ "way_ratings": {
+  "915802810": 3,
+  "915802811": 1,
+  "915802813": 1
+ },
+ "way_ratings_note": "915802810 is the black variant of Vascotcha (139 m), listed on its own line. The two unnamed pieces (54 and 53 m) lie by the moving carpets of the Baby Snow Park, which is blue; the resort has no green run.",
+ "changes": [
+  {
+   "run": "Baby snow park Antagnod",
+   "way": 915802812,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's snow bulletin, a typed list with a colour for each run",
+   "date": "2026-12-23",
+   "method": "name match"
+  },
+  {
+   "run": "",
+   "way": 915802811,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's snow bulletin, a typed list with a colour for each run",
+   "date": "2026-12-23",
+   "method": "the resort has no green run"
+  },
+  {
+   "run": "",
+   "way": 915802813,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's snow bulletin, a typed list with a colour for each run",
+   "date": "2026-12-23",
+   "method": "the resort has no green run"
+  }
+ ]
+}

@@ -1,9 +1,35 @@
 {
- "source": "Ani (Mt. Moriyoshi) trail map 2024 (skimap.org 32260): legend colours (green beginner, red intermediate)",
- "fetched": "2026-12-15",
+ "source": "Ani's own course list by level (www.aniski.jp/ski: Sunshine, Paradise and Rakuraku beginner, Challenge and Tsukinowa intermediate; read 2026-12-23); 2 of 2 runs agree with it. The rest from: Ani (Mt. Moriyoshi) trail map 2024 (skimap.org 32260): legend colours (green beginner, red intermediate)",
+ "fetched": "2026-12-23",
  "runs": {
   "Challenge Course": 2,
-  "Tsukinowa Course": 2
+  "Tsukinowa Course": 2,
+  "Sunshine Course": 0,
+  "Paradise Course": 0,
+  "Rakuraku Course": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "changes": [
+  {
+   "run": "Sunshine Course",
+   "from": null,
+   "to": 0,
+   "source": "Ani's own course list by level (www.aniski.jp/ski: Sunshine, Paradise and Rakuraku beginner, Challenge and Tsukinowa intermediate; read 2026-12-23)",
+   "date": "2026-12-23"
+  },
+  {
+   "run": "Paradise Course",
+   "from": null,
+   "to": 0,
+   "source": "Ani's own course list by level (www.aniski.jp/ski: Sunshine, Paradise and Rakuraku beginner, Challenge and Tsukinowa intermediate; read 2026-12-23)",
+   "date": "2026-12-23"
+  },
+  {
+   "run": "Rakuraku Course",
+   "from": null,
+   "to": 0,
+   "source": "Ani's own course list by level (www.aniski.jp/ski: Sunshine, Paradise and Rakuraku beginner, Challenge and Tsukinowa intermediate; read 2026-12-23)",
+   "date": "2026-12-23"
+  }
+ ]
 }

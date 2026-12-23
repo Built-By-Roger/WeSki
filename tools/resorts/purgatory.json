@@ -78,6 +78,14 @@
    ],
    "",
    "BC"
+  ],
+  "52174208": [
+   [
+    -107.8456,
+    37.62998
+   ],
+   "",
+   "Lower Deadspike"
   ]
  },
  "split_ways_note": "2026-12-22 (#487): below the Yellow Brick Road crossing, the run OpenStreetMap calls Tinker's Dam is the map's BC (blue), which runs on beside the Purgatory Village Express to the base; from the resort's 2026-27 winter trail map (purgatory.ski Purgatory_Winter26-27_TrailMap_Website.pdf, made 2026-11-17, the same file as skimap.org map 48835), NAIP aerial photos and the 1 m lidar terrain",
@@ -282,5 +290,8 @@
   "Purgatory Resort",
   "Twilight Lift 4"
  ],
- "pois_note": "2026-12-22 (#487): Powderhouse spelled as the 2026-27 trail map prints it; four East Rim condo buildings, the Eolus and Kendall buildings, the resort-name marker and a building named after the Twilight lift are not places a skier looks for"
+ "pois_note": "2026-12-22 (#487): Powderhouse spelled as the 2026-27 trail map prints it; four East Rim condo buildings, the Eolus and Kendall buildings, the resort-name marker and a building named after the Twilight lift are not places a skier looks for",
+ "split_ways_notes": {
+  "52174208": "2026-12-23, not rebuilt yet: blue Deadspike ends and black Lower Deadspike begins beside the top of Elevator Shaft, about 843 m from the top. The place is read from the drawing of the resort's 2026-27 trail map, not measured. There the blue run swings away to Hermosa Parkway; OpenStreetMap lacks that piece, so add it in the same rebuild, or the blue run ends at a black one."
+ }
 }

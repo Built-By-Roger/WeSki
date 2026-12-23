@@ -1,0 +1,28 @@
+{
+ "source": "the resort's own piste map, https://www.auronzomisurina.it/wp-content/uploads/2026/03/ski-area.jpg on its page for alpine skiing (https://www.auronzomisurina.it/cosa-fare/sport-e-attivita-invernali/sci-alpino/), read by eye 2026-12-23. The site's robots.txt leaves both open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {},
+ "numbers": {
+  "6": 2,
+  "7": 2,
+  "8": 2,
+  "9": 2,
+  "10": 3,
+  "11": 2,
+  "12": 1
+ },
+ "way_ratings": {
+  "374172315": 3,
+  "374172313": 1,
+  "374172311": 2,
+  "374172312": 2,
+  "374172316": 2,
+  "374172317": 2,
+  "374172318": 2,
+  "374172319": 2
+ },
+ "way_ratings_note": "The map gives numbers, not names. At Monte Agudo it draws one black run (10, from the Rifugio down into 6: Fedo), one blue (12, beside the Ansiei tow at the bottom) and only red runs otherwise (6, 7, 8, 9, 11), so the colours are certain without matching each red number to a name. All as on live.",
+ "not_on_map_note": "The Misurina side (runs 21 to 25) is another area and not on our map. The 114 m unnamed blue link by Malon (909293313) is not drawn on the resort's map: left as on live.",
+ "changes": []
+}

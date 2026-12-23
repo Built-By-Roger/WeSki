@@ -42,5 +42,8 @@
  ],
  "isolated_notes": {
   "Littlefoot Carpet Lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "way_names": {
+  "374403552": "Coagi's"
  }
 }

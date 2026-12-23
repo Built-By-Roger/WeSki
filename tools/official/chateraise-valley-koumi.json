@@ -1,0 +1,33 @@
+{
+ "source": "the resort's own course page and trail map (koumi.chateraiseski.jp/trails/, map uploaded 2025-12, status updated 2026-12-23). Read 2026-12-23; robots.txt open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Hコース": 2,
+  "Lコース": 2,
+  "アイガー": 3,
+  "ウェンゲン": 0,
+  "ブライトホーン": 0,
+  "メンヒ": 2,
+  "ユングフラウ": 2,
+  "ラバーホーン": 2,
+  "迂回・ホテル前": 0
+ },
+ "way_ratings": {
+  "454070892": 0,
+  "454070891": 0,
+  "454070890": 2,
+  "454070884": 3,
+  "454070887": 2,
+  "454070888": 2,
+  "454070886": 2,
+  "454070889": 0,
+  "454070885": 0
+ },
+ "way_ratings_note": "Matched by position; none of our lines has a name. The resort's map has west at the top and north at the right (its own compass), and its lifts are ours. 454070892 and 454070891 are A Wengen with its two endings (beginner). 454070890 is B Lauberhorn and C Jungfrau in one line (both intermediate). 454070884 is D Eiger (advanced). 454070887 is F Mönch, from the top of the 5th lift to the foot of D (intermediate). 454070886 is L beside the 5th lift, which starts with F (intermediate). 454070888 is H, from the end of B across to the foot of D (intermediate). 454070889 is E Breithorn (beginner). 454070885 is the way round past the hotel (beginner). The map's legend uses green for beginner, orange for intermediate and blue for advanced.",
+ "notes": "For the next rebuild: give the runs their names and split 454070890 into B and C at the top of the 4th lift.",
+ "changes": [
+  "454070887 (F Mönch): green to red, 485 m",
+  "454070888 (H): green to red, 300 m"
+ ]
+}

@@ -25,5 +25,58 @@
   "The Skirts Road": 0
  },
  "scheme": "colour",
- "not_on_list_note": "Read again 2026-12-22: all 21 courses as before. Thrilling Course is not on the list and keeps its easy colour. The long unnamed ways 327565014 and 327565015 look like the rest of South Street (beginner) and North Avenue (intermediate) and have those colours already."
+ "not_on_list_note": "Read again 2026-12-22: all 21 courses as before. Thrilling Course is not on the list (red as a guess since 2026-12-23, see way_ratings_note). The long unnamed ways 327565014 and 327565015 look like the rest of South Street (beginner) and North Avenue (intermediate) and have those colours already.",
+ "way_ratings": {
+  "327565016": 2,
+  "327566837": 2,
+  "327566824": 2,
+  "327566835": 2,
+  "327565019": 0
+ },
+ "unconfirmed": {
+  "327565016": "no course of the resort's list; steeper than a green run (35 % over 50 m)",
+  "327566837": "no course of the resort's list; steeper than a green run (34 % over 50 m)",
+  "327566824": "no course of the resort's list; steeper than a green run (34 % over 50 m)",
+  "327566835": "not on the resort's course list; steeper than a green run (25 % over 50 m)",
+  "327565019": "no course of the resort's list; steeper than a green run (31 % over 50 m)"
+ },
+ "changes": [
+  {
+   "run": "unnamed",
+   "way": "327565016",
+   "from": 0,
+   "to": 2,
+   "source": "not on the resort's course list; steepness of our line",
+   "date": "2026-12-23",
+   "method": "a guess by steepness, made harder only"
+  },
+  {
+   "run": "unnamed",
+   "way": "327566837",
+   "from": 0,
+   "to": 2,
+   "source": "not on the resort's course list; steepness of our line",
+   "date": "2026-12-23",
+   "method": "a guess by steepness, made harder only"
+  },
+  {
+   "run": "unnamed",
+   "way": "327566824",
+   "from": 0,
+   "to": 2,
+   "source": "not on the resort's course list; steepness of our line",
+   "date": "2026-12-23",
+   "method": "a guess by steepness, made harder only"
+  },
+  {
+   "run": "Thrilling Course",
+   "way": "327566835",
+   "from": 0,
+   "to": 2,
+   "source": "not on the resort's course list; steepness of our line",
+   "date": "2026-12-23",
+   "method": "a guess by steepness, made harder only"
+  }
+ ],
+ "way_ratings_note": "2026-12-23: Rule for a green line without a resort level: 25 % or more over 50 m puts it one level up, as a guess. The unnamed lines 327565016 (232 m, 35 %), 327566837 (266 m, 34 %) and 327566824 (170 m, 34 %) and Thrilling Course (327566835, 1,745 m, 25 %) are red as a guess. 327565019 (248 m, 31 %) would go up too, but it is the only easy way from the top of #4 Lift: see below. 327565014 (35 %) looks like the rest of South Street (beginner) and stays. 327565019 therefore stays green, marked as a guess, so directions warn before it."
 }

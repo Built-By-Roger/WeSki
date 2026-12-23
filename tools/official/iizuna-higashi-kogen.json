@@ -1,0 +1,28 @@
+{
+ "source": "the resort's course map map_2025.jpg and course list on iizunaresort.com/gerende/, read 2026-12-23; robots.txt open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "455564540": 3,
+  "455564542": 2,
+  "455564543": 2,
+  "455564545": 2,
+  "455564547": 0,
+  "455564539": 3,
+  "455564541": 3,
+  "455564544": 2,
+  "455564546": 2,
+  "455564536": 0,
+  "455564538": 0,
+  "455564548": 2,
+  "455564549": 2,
+  "455564550": 2
+ },
+ "changes": [
+  "455564548: green to red",
+  "455564549: green to red",
+  "455564550: green to red"
+ ],
+ "way_ratings_note": "455564546 with both its ends 455564548 and 455564549 is course 5 Panorama, intermediate: the map draws it down to both sides of the beginner area. 455564550 is course 6 Forest: drawn with the beginner courses, but its text says beginner to intermediate, which our rule stores as red. 455564541 and 455564540 course 1, 455564539 course 2, advanced; 455564545 course 3, 455564542 and 455564543 course 4, 455564544 the upper part of 5, intermediate; 455564547 and 455564538 course 7, beginner: as on live."
+}

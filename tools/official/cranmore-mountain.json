@@ -1,6 +1,6 @@
 {
- "source": "Cranmore 2026-27 trail map (skimap.org map 49286), read by hand",
- "fetched": "2026-11-23",
+ "source": "the resort's own snow report, cranmore.com/snow-report (typed list with the level of each run), read 2026-12-23; 61 of 63 runs agree with it. The rest from: Cranmore 2026-27 trail map (skimap.org map 49286), read by hand",
+ "fetched": "2026-12-23",
  "runs": {
   "Arlberg": 1,
   "Artist Falls": 1,

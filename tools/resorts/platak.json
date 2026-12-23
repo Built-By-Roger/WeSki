@@ -35,5 +35,8 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "drop_ways": {
+  "1349813326": "an unnamed second line of the lower part of 444689696, which stays: 97 % within 20 m, 5 m on average, both easy (join review 2026-12-23, not rebuilt yet: check its joins at the rebuild)"
  }
 }

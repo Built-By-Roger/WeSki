@@ -1,10 +1,10 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "Riihivuori slope descriptions (riihivuori.fi/rinteet/), compared run by run 2026-12-23: ten slopes with a level in words; slope 2 is harder than ours, the rest agree. First read from: resort map (skimap.org)",
+ "fetched": "2026-12-23",
  "runs": {
   "1-Rinne": 0,
   "10-Rinne": 0,
-  "2-Rinne": 0,
+  "2-Rinne": 1,
   "3A-Rinne": 2,
   "3B-Rinne": 1,
   "4A-Rinne": 2,
@@ -15,5 +15,16 @@
   "8-rinne (lastenrinne)": 0,
   "9-rinne": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "changes": [
+  {
+   "run": "2-Rinne",
+   "from": 0,
+   "to": 1,
+   "source": "Riihivuori slope descriptions (riihivuori.fi/rinteet/): 2-rinne is Helppo (easy), the second of four levels; 1, 8, 9 and 10 are Erittäin helppo (very easy)",
+   "date": "2026-12-23",
+   "method": "list"
+  }
+ ],
+ "kept_note": "2026-12-23: slope 3 is Keskivaikea (intermediate) as a whole, 3B is described as the gentler way round its steepest part; 3B stays blue."
 }

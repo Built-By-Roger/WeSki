@@ -198,5 +198,20 @@
     1327093415
   ],
   "keep_ways_note": "2026-12-15: three unnamed green pieces off Intertwine (63, 53 and 16 m). The live map drew them as connecting pieces; after Lamplighter's line was re-fitted to the terrain (way_pts) their group no longer touched a listed run at two places and the existence check hid them. Nothing about them changed, so they stay drawn.",
-  "left_untraced_note": "2026-12-20 (#487): Gallagher Glade checked against the Beaver Creek Winter 2026-2027 trail map (skimap.org 49310, PDF dated 2026-11-04): it is shown only as a label with a glade symbol at the top of Arrow Bahn (17), above Pow Wow, with no line. The terrain shows Pow Wow's first 450 m on a broad ridge (level or falling on both sides within 100 m), so there is no slope above it to draw the glade down, and OpenStreetMap has no line for it. Its line cannot be placed from these sources, so it is not drawn rather than drawn in a made-up place."
+  "left_untraced_note": "2026-12-20 (#487): Gallagher Glade checked against the Beaver Creek Winter 2026-2027 trail map (skimap.org 49310, PDF dated 2026-11-04): it is shown only as a label with a glade symbol at the top of Arrow Bahn (17), above Pow Wow, with no line. The terrain shows Pow Wow's first 450 m on a broad ridge (level or falling on both sides within 100 m), so there is no slope above it to draw the glade down, and OpenStreetMap has no line for it. Its line cannot be placed from these sources, so it is not drawn rather than drawn in a made-up place.",
+  "way_ratings": {
+    "1560057115": 2
+  },
+  "way_ratings_note": "West Fall Road: the resort's map draws it as a dashed road without a rating. OpenStreetMap cut its upper 615 m off and made it blue while the lower 836 m of the same road stayed black; no resort source supports blue, so the harder is kept for both (2026-12-23).",
+  "changes": [
+    {
+      "run": "West Fall Road",
+      "way": 1560057115,
+      "from": 1,
+      "to": 2,
+      "source": "no permitted resort source rates this road; the lower part of the same road is black",
+      "date": "2026-12-23",
+      "method": "rule: a cut-off piece without a rating of its own keeps the harder level"
+    }
+  ]
 }

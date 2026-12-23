@@ -1,0 +1,26 @@
+{
+ "source": "the resort's own typed list of pistes with level, heights and length (https://www.skilagorai.it/it/inverno/skiarea/impianti-e-piste/: facile, intermedio, difficile). www.skilagorai.it's robots.txt closes only /umbraco/",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Campo scuola e pista slittini": 0,
+  "Piloni": 2,
+  "Bosco": 2,
+  "Matusa": 1,
+  "Strafaiole": 3,
+  "Paradiso": 1,
+  "Variante Paradiso": 2,
+  "Monte Rosso": 2,
+  "Prisco": 2,
+  "Laresè": 2,
+  "Valfontane": 2,
+  "Malga": 1
+ },
+ "map_names": {
+  "5 - Strafaiole": "Strafaiole",
+  "7 - Paradiso (variante)": "Variante Paradiso",
+  "Campo Scuola": "Campo scuola e pista slittini"
+ },
+ "runs_note": "All 12 pistes agree with live, in level, height and length. The list has three levels: facile is blue, intermedio red, difficile black. The school slope is green on live; the list calls it facile with a sign of its own.",
+ "changes": []
+}

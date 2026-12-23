@@ -52,6 +52,23 @@
  "lifts_explained": {
   "Lunnstadheisen": "lift K on the resort's list; OpenStreetMap has no line for it"
  },
- "notes": "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract). Names in OpenStreetMap's spellings where they differ (Fjelløypa = Fjellløypa, Snarvegen = Snarveien, Knerten = Knertenbakken). Every named run on the map agrees with the resort; at the next rebuild an 11 m green piece of Treningsløypa becomes red. Left off the list on purpose: Hafjelløypa (41a and b blue, 41c to e, g, h and i red, 41f Råbølhenget black) and Opheimsløypa (47a red, 47b black); OpenStreetMap already has red and black pieces of both, and one listed rating would make every piece the hardest. Not on the resort's list: Familieløypa, Dessert, Ekspressen, Miniparken, New School and Parkløypa (OpenStreetMap names, mostly park lines; kept). The many ski roads (Skivei 70 to 96) carry no names in OpenStreetMap.",
- "changes": []
+ "notes": [
+  "2026-12-22 hand check (map rebuilt 2026-12-22). Names in OpenStreetMap's spellings where they differ (Fjelløypa = Fjellløypa, Snarvegen = Snarveien, Knerten = Knertenbakken). Every named run on the map agrees with the resort; at the next rebuild an 11 m green piece of Treningsløypa becomes red. Rated by way and not by name: Hafjelløypa (41a and b blue, 41c to e, g, h and i red, 41f Råbølhenget black) and Opheimsløypa (47a red, 47b black); OpenStreetMap already has red and black pieces of both, and one listed rating would make every piece the hardest. Not on the resort's list: Familieløypa, Dessert, Ekspressen and Parkløypa (OpenStreetMap names; kept). The many ski roads (Skivei 70 to 96) carry no names in OpenStreetMap."
+ ],
+ "changes": [],
+ "way_ratings": {
+  "93306406": 2,
+  "268683589": 2,
+  "275057681": 2,
+  "275057683": 2,
+  "275057697": 2,
+  "1446711826": 2,
+  "268683592": 3,
+  "93308844": 3,
+  "264023310": 1,
+  "275057691": 1,
+  "93308846": 1,
+  "997484394": 1
+ },
+ "way_ratings_note": "2026-12-22: rated piece by piece, because the resort lists the name in more than one colour or under another name; placed on the resort's own map, and every piece keeps the colour it had. Hafjelløypa is 41, red here and black on the steep piece below Skogsheisen (41f Råbølhenget, 268683592); Opheimløypa is 47, red above (47a) and black below (47b, 93308844; the 70 m link at its foot is red). Miniparken (264023310) is the blue run 7 Backyard beside the Backyard lift; New School is the top of blue 23."
 }

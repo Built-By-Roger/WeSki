@@ -94,6 +94,6 @@
   "Steinetli": "the four-seat chair to Hinter Schwarzenegg (48554861), named only 'Lift' in OpenStreetMap: rename at the rebuild"
  },
  "notes": [
-  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): every numbered run agrees with the plan and the report. Harder at the rebuild: the link down to Sörenberg-Platz (blue to red) and the link towards the Rothorn cable car (green to blue). Nothing is easier. The slopes around the Rossweid drag lifts that OpenStreetMap has red (49023744, 784508747) stay red, although the report's Rossweidli is blue: they have no name to match. 11b is on neither the plan nor the report, but the report leaves out 11 and 11c too, so only one source speaks against it: kept, red. Most runs have no name on our map: the plan's numbers can be given to them at the rebuild (way_names)."
+  "2026-12-22 hand check (map rebuilt 2026-12-22): every numbered run agrees with the plan and the report. Harder at the rebuild: the link down to Sörenberg-Platz (blue to red) and the link towards the Rothorn cable car (green to blue). Nothing is easier. The slopes around the Rossweid drag lifts that OpenStreetMap has red (49023744, 784508747) stay red, although the report's Rossweidli is blue: they have no name to match. 11b is on neither the plan nor the report, but the report leaves out 11 and 11c too, so only one source speaks against it: kept, red. Most runs have no name on our map: the plan's numbers can be given to them at the rebuild (way_names)."
  ]
 }

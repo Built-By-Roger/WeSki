@@ -46,5 +46,9 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "drop_ways": {
+  "200512292": "Traversée: on neither the resort's current piste list (labresse.labellemontagne.com, 2026-12-22) nor its 2026-27 piste map, which draws no line there",
+  "204515097": "Kastelberg Variante: on neither the resort's current piste list (labresse.labellemontagne.com, 2026-12-22) nor its 2026-27 piste map, which draws no line there"
  }
 }

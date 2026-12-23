@@ -4,19 +4,19 @@
  "trail_map": {
   "season": null,
   "year": 2023,
-  "source": "Stoneham trail map, skimap.org/skimaps/view/31670 (2023), read by eye from enlarged crops",
+  "source": "Station touristique Stoneham's own trail map, https://ski-stoneham.com/wp-content/uploads/2020/11/sto_carte_sto_2021.pdf, the PDF linked from its trail map page (https://ski-stoneham.com/montagne/carte-des-pistes/), its list of 43 trails with number, name and symbol, read by eye 2026-12-22. Replaces",
   "url": null,
   "skimap_area": "100",
   "skimap_map": "31670",
-  "read_on": "2026-11-24"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Stoneham trail map, skimap.org/skimaps/view/31670 (2023), read by eye from enlarged crops",
-  "fetched": "2026-11-24"
+  "source": "Station touristique Stoneham's own trail map, https://ski-stoneham.com/wp-content/uploads/2020/11/sto_carte_sto_2021.pdf, the PDF linked from its trail map page (https://ski-stoneham.com/montagne/carte-des-pistes/), its list of 43 trails with number, name and symbol, read by eye 2026-12-22. Replaces",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-11-24"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)"

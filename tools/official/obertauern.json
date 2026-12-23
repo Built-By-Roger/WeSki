@@ -233,5 +233,1533 @@
  "lifts_source": "the lift company's open-lifts page (ski-obertauern.at/lifte-pisten/offene-lifte) and the 2026-27 map's lift table, read 2026-12-22: 26 lifts, numbered 01 Zehnerkar to 26 Gamsleiten 2, written here with the map's names (Zehnerkar = Zehnerkarbahn, Gamsleiten 1 = Gamsleitenbahn I, Anger = Angerbahn, and so on). The map's Skischule Koch lift is not on either list; it is drawn on the panorama as a short unnumbered tow (lifts_explained)",
  "lifts_explained": {
   "Skischule Koch": "not on the open-lifts page or the map's lift table (a ski school's own tow), but the 2026 panorama draws a short unnumbered tow beside the Zehnerkar valley station (Die Talstation), where OpenStreetMap has this 33 m lift; shown, as the resort draws it (checked 2026-12-22)"
- }
+ },
+ "way_ratings": {
+  "23040143": 1,
+  "31092862": 1,
+  "31279786": 1,
+  "31279787": 1,
+  "31279882": 1,
+  "31422792": 1,
+  "47693397": 1,
+  "201578751": 1,
+  "201578754": 1,
+  "473001230": 1,
+  "761082809": 1,
+  "997999289": 1,
+  "997999293": 1,
+  "997999294": 1,
+  "998025581": 1,
+  "998025596": 1,
+  "1000284132": 1,
+  "1000284137": 1,
+  "1018734171": 1,
+  "1018734177": 1,
+  "23112695": 2,
+  "31243120": 1,
+  "31243565": 1,
+  "31279466": 2,
+  "31279784": 1,
+  "31422795": 1,
+  "31422809": 1,
+  "47513650": 2,
+  "47513651": 1,
+  "47513652": 1,
+  "47513653": 1,
+  "47514976": 2,
+  "47693396": 1,
+  "47693401": 1,
+  "47710027": 1,
+  "256324864": 1,
+  "257351707": 1,
+  "997999295": 2,
+  "997999296": 2,
+  "997999297": 2,
+  "998025593": 2,
+  "998025594": 1,
+  "998025597": 1,
+  "998025598": 1,
+  "1348045314": 1,
+  "1378109273": 1,
+  "1378109275": 1,
+  "1484651861": 2,
+  "1584484295": 2,
+  "23055173": 1,
+  "23112690": 2,
+  "23112693": 2,
+  "31243560": 1,
+  "31243563": 1,
+  "31422812": 1,
+  "31422813": 1,
+  "31422818": 1,
+  "31422819": 1,
+  "31422820": 1,
+  "31422823": 1,
+  "31422825": 1,
+  "31422826": 1,
+  "31812014": 2,
+  "35082994": 1,
+  "47664915": 1,
+  "473001228": 2,
+  "473001236": 1,
+  "477759251": 2,
+  "997999305": 2,
+  "997999306": 2,
+  "997999307": 2,
+  "997999309": 2,
+  "997999311": 1,
+  "997999314": 1,
+  "997999318": 1,
+  "998025583": 1,
+  "998025584": 1,
+  "998025585": 2,
+  "1018734180": 1,
+  "1355492032": 1,
+  "1356173709": 2,
+  "1377889214": 1,
+  "1378099019": 1,
+  "1378099020": 1,
+  "31279303": 1,
+  "31279329": 2,
+  "31812015": 2,
+  "47515498": 2,
+  "431162559": 2,
+  "761082806": 2,
+  "997999303": 2,
+  "998025586": 2,
+  "998025601": 1,
+  "1158007773": 1,
+  "1378099021": 2,
+  "1355943054": 2
+ },
+ "changes": [
+  {
+   "run": "Zehnerkar, number 1a",
+   "way": "23040143",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 1a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Zehnerkar, number 1a",
+   "way": "31092862",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 1a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Grünwaldkopf, number 8a",
+   "way": "31279786",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 8a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Grünwaldkopf, number 8a",
+   "way": "31279787",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 8a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Sonnenlift 1, number 15a",
+   "way": "31279882",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 15a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Sonnenlift 1, number 15a",
+   "way": "31422792",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 15a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Zentralbahn, number 16e",
+   "way": "47693397",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 16e is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Sonnenlift 1, number 15a",
+   "way": "201578751",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 15a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Sonnenlift 1, number 15a",
+   "way": "201578754",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 15a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Sonnenlift 1, number 15e",
+   "way": "473001230",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 15e is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Grünwaldkopf, number 8a",
+   "way": "761082809",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 8a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Grünwaldkopf, number 8a",
+   "way": "997999289",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 8a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Grünwaldkopf, number 8a",
+   "way": "997999293",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 8a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Grünwaldkopf, number 8a",
+   "way": "997999294",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 8a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Sonnenlift 1, number 15a",
+   "way": "998025581",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 15a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Grünwaldkopf, number 8a",
+   "way": "998025596",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 8a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Zehnerkar, number 1a",
+   "way": "1000284132",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 1a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Grünwaldkopf, number 8a",
+   "way": "1000284137",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 8a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Sonnenlift 1, number 15a",
+   "way": "1018734171",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 15a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Sonnenlift 1, number 15a",
+   "way": "1018734177",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 15a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Panorama, number 10a",
+   "way": "23112695",
+   "from": 3,
+   "to": 2,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 10a is printed red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 2,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Kringsalm, number 21a",
+   "way": "31243120",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 21a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Seekareck, number 9d",
+   "way": "31243565",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 9d is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Panorama, number 10a",
+   "way": "31279466",
+   "from": 3,
+   "to": 2,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 10a is printed red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 2,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Grünwaldkopf, number 8a",
+   "way": "31279784",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 8a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Grünwaldkopf, number 8a",
+   "way": "31422795",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 8a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Zentralbahn, number 16c",
+   "way": "31422809",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 16c is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Panorama, number 10a",
+   "way": "47513650",
+   "from": 3,
+   "to": 2,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 10a is printed red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 2,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Panorama, number 10d",
+   "way": "47513651",
+   "from": 3,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 10d is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   },
+   "second_source": "the resort's interactive map, read 2026-12-15, gives the same colour for this number"
+  },
+  {
+   "run": "Seekareck, number 9c",
+   "way": "47513652",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 9c is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Panorama, number 10d",
+   "way": "47513653",
+   "from": 3,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 10d is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   },
+   "second_source": "the resort's interactive map, read 2026-12-15, gives the same colour for this number"
+  },
+  {
+   "run": "Panorama, number 10a",
+   "way": "47514976",
+   "from": 3,
+   "to": 2,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 10a is printed red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 2,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Zentralbahn, number 16c",
+   "way": "47693396",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 16c is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Sonnenlift 1, number 15c",
+   "way": "47693401",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 15c is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Panorama, number 10c",
+   "way": "47710027",
+   "from": 3,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 10c is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   },
+   "second_source": "the resort's interactive map, read 2026-12-15, gives the same colour for this number"
+  },
+  {
+   "run": "Kringsalm, number 21a",
+   "way": "256324864",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 21a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Kringsalm, number 21a",
+   "way": "257351707",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 21a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Panorama, number 10a",
+   "way": "997999295",
+   "from": 3,
+   "to": 2,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 10a is printed red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 2,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Panorama, number 10a",
+   "way": "997999296",
+   "from": 3,
+   "to": 2,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 10a is printed red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 2,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Panorama, number 10a",
+   "way": "997999297",
+   "from": 3,
+   "to": 2,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 10a is printed red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 2,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Panorama, number 10a",
+   "way": "998025593",
+   "from": 3,
+   "to": 2,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 10a is printed red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 2,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Seekareck, number 9d",
+   "way": "998025594",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 9d is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Sonnenlift 1, number 15a",
+   "way": "998025597",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 15a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Sonnenlift 1, number 15a",
+   "way": "998025598",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 15a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Grünwaldkopf, number 8a",
+   "way": "1348045314",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 8a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Grünwaldkopf, number 8a",
+   "way": "1378109273",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 8a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Sonnenlift 1, number 15c",
+   "way": "1378109275",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 15c is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Panorama, number 10a",
+   "way": "1484651861",
+   "from": 3,
+   "to": 2,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 10a is printed red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 2,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Panorama, number 10a",
+   "way": "1584484295",
+   "from": 3,
+   "to": 2,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 10a is printed red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 2,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Schaidberg, number 2b",
+   "way": "23055173",
+   "from": 3,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 2b is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   },
+   "second_source": "the resort's interactive map, read 2026-12-15, gives the same colour for this number"
+  },
+  {
+   "run": "Plattenkar, number 3a",
+   "way": "23112690",
+   "from": 3,
+   "to": 2,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 3a is printed red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 2,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Plattenkar, number 3c",
+   "way": "23112693",
+   "from": 3,
+   "to": 2,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 3c is printed red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 2,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Zentralbahn, number 16f",
+   "way": "31243560",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 16f is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Plattenkar, number 3b",
+   "way": "31243563",
+   "from": 3,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 3b is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   },
+   "second_source": "the resort's interactive map, read 2026-12-15, gives the same colour for this number"
+  },
+  {
+   "run": "Gamsleiten 1, number 14a",
+   "way": "31422812",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 14a is printed blue (the main run; only the loop at the Gamsleitenbahn 2 station is red)",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Gamsleiten 1, number 14a",
+   "way": "31422813",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 14a is printed blue (the main run; only the loop at the Gamsleitenbahn 2 station is red)",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Edelweissbahn, number 18d",
+   "way": "31422818",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 18d is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Edelweissbahn, number 18d",
+   "way": "31422819",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 18d is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Edelweissbahn, number 18d",
+   "way": "31422820",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 18d is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Edelweissbahn, number 18a",
+   "way": "31422823",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 18a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Schaidberg, number 2c",
+   "way": "31422825",
+   "from": 3,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 2c is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   },
+   "second_source": "the resort's interactive map, read 2026-12-15, gives the same colour for this number"
+  },
+  {
+   "run": "Edelweissbahn, number 18a",
+   "way": "31422826",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 18a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Plattenkar, number 3a",
+   "way": "31812014",
+   "from": 3,
+   "to": 2,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 3a is printed red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 2,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Zentralbahn, number 16d",
+   "way": "35082994",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 16d is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Plattenkar, number 3b",
+   "way": "47664915",
+   "from": 3,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 3b is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   },
+   "second_source": "the resort's interactive map, read 2026-12-15, gives the same colour for this number"
+  },
+  {
+   "run": "Plattenkar, number 3a",
+   "way": "473001228",
+   "from": 3,
+   "to": 2,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 3a is printed red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 2,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Zentralbahn, number 16e",
+   "way": "473001236",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 16e is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Gamsleiten 2, number 26b",
+   "way": "477759251",
+   "from": 3,
+   "to": 2,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 26b is printed red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 2,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Plattenkar, number 3a",
+   "way": "997999305",
+   "from": 3,
+   "to": 2,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 3a is printed red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 2,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Plattenkar, number 3a",
+   "way": "997999306",
+   "from": 3,
+   "to": 2,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 3a is printed red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 2,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Plattenkar, number 3a",
+   "way": "997999307",
+   "from": 3,
+   "to": 2,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 3a is printed red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 2,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Plattenkar, number 3c",
+   "way": "997999309",
+   "from": 3,
+   "to": 2,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 3c is printed red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 2,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Plattenkar, number 3b",
+   "way": "997999311",
+   "from": 3,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 3b is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   },
+   "second_source": "the resort's interactive map, read 2026-12-15, gives the same colour for this number"
+  },
+  {
+   "run": "Edelweissbahn, number 13a",
+   "way": "997999314",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 13a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Zehnerkar, number 1a",
+   "way": "997999318",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 1a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Gamsleiten 1, number 14a",
+   "way": "998025583",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 14a is printed blue (the main run; only the loop at the Gamsleitenbahn 2 station is red)",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Edelweissbahn, number 18a",
+   "way": "998025584",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 18a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Plattenkar, number 3c",
+   "way": "998025585",
+   "from": 3,
+   "to": 2,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 3c is printed red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 2,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Edelweissbahn, number 18d",
+   "way": "1018734180",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 18d is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Schaidberg, number 2b",
+   "way": "1355492032",
+   "from": 3,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 2b is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   },
+   "second_source": "the resort's interactive map, read 2026-12-15, gives the same colour for this number"
+  },
+  {
+   "run": "Plattenkar, number 3c",
+   "way": "1356173709",
+   "from": 3,
+   "to": 2,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 3c is printed red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 2,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Edelweissbahn, number 18a",
+   "way": "1377889214",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 18a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Edelweissbahn, number 13a",
+   "way": "1378099019",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 13a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Gamsleiten 1, number 14a",
+   "way": "1378099020",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 14a is printed blue (the main run; only the loop at the Gamsleitenbahn 2 station is red)",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Kringsalm, number 21a",
+   "way": "31279303",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 21a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Hundskogel, number 4a",
+   "way": "31279329",
+   "from": 4,
+   "to": 2,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 4a is printed red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 2,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   },
+   "second_source": "the resort's interactive map, read 2026-12-15, gives the same colour for this number"
+  },
+  {
+   "run": "Hundskogel, number 4e",
+   "way": "31812015",
+   "from": 4,
+   "to": 2,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 4e is printed red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 2,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   },
+   "second_source": "the resort's interactive map, read 2026-12-15, gives the same colour for this number"
+  },
+  {
+   "run": "Hundskogel, number 4b",
+   "way": "47515498",
+   "from": 4,
+   "to": 2,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 4b is printed red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 2,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   },
+   "second_source": "the resort's interactive map, read 2026-12-15, gives the same colour for this number"
+  },
+  {
+   "run": "Hundskogel, number 4a",
+   "way": "431162559",
+   "from": 4,
+   "to": 2,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 4a is printed red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 2,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   },
+   "second_source": "the resort's interactive map, read 2026-12-15, gives the same colour for this number"
+  },
+  {
+   "run": "Hundskogel, number 4a",
+   "way": "761082806",
+   "from": 4,
+   "to": 2,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 4a is printed red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 2,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   },
+   "second_source": "the resort's interactive map, read 2026-12-15, gives the same colour for this number"
+  },
+  {
+   "run": "Hundskogel, number 4a",
+   "way": "997999303",
+   "from": 4,
+   "to": 2,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 4a is printed red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 2,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   },
+   "second_source": "the resort's interactive map, read 2026-12-15, gives the same colour for this number"
+  },
+  {
+   "run": "Hundskogel, number 4a",
+   "way": "998025586",
+   "from": 4,
+   "to": 2,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 4a is printed red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 2,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   },
+   "second_source": "the resort's interactive map, read 2026-12-15, gives the same colour for this number"
+  },
+  {
+   "run": "Kringsalm, number 21c",
+   "way": "998025601",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 21c is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Kringsalm, number 21c",
+   "way": "1158007773",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's own 2026-27 piste map (OT-PANORAMA_A3_2026.pdf, ski-obertauern.at, made 2026-08-25): number 21c is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map at 300 dpi, 2026-12-22",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  }
+ ],
+ "way_ratings_note": "2026-12-23: OpenStreetMap names every piece after its lift, so one name carries numbers of different colours and the name match gave all of them the hardest. These pieces are rated by their number. 1378099021 and 1355943054 (14a at the valley station of Gamsleitenbahn 2) stay red: the map draws a red 14a loop, a short blue link and the start of red 14c there, and which one our pieces are is not clear.",
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

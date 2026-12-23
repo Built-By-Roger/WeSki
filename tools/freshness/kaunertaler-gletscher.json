@@ -2,21 +2,21 @@
  "id": "kaunertaler-gletscher",
  "name": "Kaunertaler Gletscher",
  "trail_map": {
-  "season": null,
+  "season": "2025-26",
   "year": null,
-  "source": "resort trail map (skimap.org 45972), colour scheme",
+  "source": "the resort's live run list with a level for every run (kaunertaler-gletscher.at/kaunertaler-gletscher/nowbox.html, updated 2026-12-21), and its own 2025/26 piste map (2025_2026_kt_fo_winter_de_kleiner_lo8.pdf, the newest it publishes), whose printed run list and lines agree with it for all 21 runs; ",
   "url": null,
   "skimap_area": null,
   "skimap_map": "45972",
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "resort trail map (skimap.org 45972), colour scheme",
-  "fetched": "2026-12-15"
+  "source": "the resort's live run list with a level for every run (kaunertaler-gletscher.at/kaunertaler-gletscher/nowbox.html, updated 2026-12-21), and its own 2025/26 piste map (2025_2026_kt_fo_winter_de_kleiner_lo8.pdf, the newest it publishes), whose printed run list and lines agree with it for all 21 runs; ",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"

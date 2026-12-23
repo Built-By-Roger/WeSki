@@ -93,6 +93,29 @@
    "source": "Timberline conditions page run table (Blossom: blue square) and the winter trail map (orange S park line)",
    "date": "2026-12-22",
    "method": "harder rating from the resort's typed table; one read is enough for a harder change"
+  },
+  {
+   "run": "unnamed, beside Wy'East",
+   "way": "52559093",
+   "from": 1,
+   "to": 2,
+   "source": "the winter trail map: the line is not drawn; Wy'East beside its first part is black",
+   "date": "2026-12-23",
+   "method": "a guess, made harder only: not drawn, and 25 % or steeper over 50 m",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": null,
+    "result": "not drawn; best guess blue",
+    "by": "a helper given only the map and a plan without levels",
+    "date": "2026-12-23"
+   }
   }
- ]
+ ],
+ "way_ratings": {
+  "52559093": 2
+ },
+ "way_ratings_note": "2026-12-23: Not on the resort's map. 52559093 (unnamed, 148 m) starts beside the black Wy'East; 42 % over its steepest 50 m: shown black, as a guess.",
+ "unconfirmed": {
+  "52559093": "not printed on the resort's map; it leaves beside the black Wy'East and falls 42 % over 50 m"
+ }
 }

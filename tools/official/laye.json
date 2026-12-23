@@ -1,0 +1,28 @@
+{
+ "source": "the piste map on the resort's ticket site, www.champsaur3gliss.com/fr/Domaines Skiables (plan-laye), read 2026-12-23; robots.txt open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Le ruisseau": 0
+ },
+ "way_ratings": {
+  "220171664": 2,
+  "241752105": 2,
+  "241752108": 2,
+  "277407143": 3,
+  "277407148": 2,
+  "277407151": 2,
+  "318060519": 2,
+  "1347278399": 2,
+  "1347293025": 3,
+  "1347293026": 2,
+  "277407141": 2,
+  "277407146": 2,
+  "50306482": 0,
+  "277407154": 0,
+  "277407155": 1,
+  "277407157": 1
+ },
+ "way_ratings_note": "277407154 is 1 and 50306482 is 2 (green), 277407157 and 277407155 are 3 and 4 (blue), 277407146 is 5, 318060519 is 6, 241752108 with 277407141 is 7 (red) and 277407143 is 8 (black). All as on live.",
+ "changes": []
+}

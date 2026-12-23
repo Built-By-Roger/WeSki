@@ -1,6 +1,6 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "Orava Snow run list and 3D map (www.oravasnow.sk), compared run by run 2026-12-23: all agree but one. First read from: resort map (skimap.org)",
+ "fetched": "2026-12-23",
  "runs": {
   "Bučina 1": 1,
   "Kohútik 1": 2,
@@ -9,7 +9,21 @@
   "Lehotská 2": 1,
   "Lehotská 3": 1,
   "Lehotská 3a": 2,
-  "Lehotská 3b": 1
+  "Lehotská 3b": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "changes": [
+  {
+   "run": "Lehotská 3b",
+   "from": 1,
+   "to": 2,
+   "source": "Orava Snow run list and 3D map (www.oravasnow.sk): the list rates 3B (1,400 m, the longer way) intermediate; the map draws the longer way blue and the straight one red",
+   "date": "2026-12-23",
+   "method": "list"
+  }
+ ],
+ "unconfirmed": {
+  "1094615663": "the resort's own sources disagree, so the harder one is shown"
+ },
+ "kept_note": "2026-12-23: the list rates 3A easy; 3a stays red because the map draws the straight way red."
 }

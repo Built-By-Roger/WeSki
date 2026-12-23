@@ -38,5 +38,16 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "split_ways": {
+  "298433876": [
+   [
+    7.590269,
+    45.611925
+   ],
+   "",
+   ""
+  ]
+ },
+ "split_ways_note": "298433876 Baby Laris: blue Campo Scuola, its last hook to the Laris chair red. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built champorcher\" after the rebuild."
 }

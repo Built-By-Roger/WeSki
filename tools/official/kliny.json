@@ -1,0 +1,21 @@
+{
+ "source": "the resort's winter map 2025-26 (Sport-areal-Kliny-mapa-zima-2025-26.jpg) and slope table on kliny.cz/en/sjezdovky-eng/, read 2026-12-23; robots.txt open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "145797597": 1,
+  "206524709": 1,
+  "206524868": 1,
+  "562147522": 1,
+  "566043508": 0,
+  "562147528": 1,
+  "863289364": 2,
+  "863289365": 1
+ },
+ "way_ratings_note": "206524709 is 1 Kotva (blue), 145797597 with 863289365 is 2 Centrální and 2a (blue), 863289364 is the red end of 2 at the chairlift, 206524868 is 3 Poma (blue). All as on live.",
+ "unconfirmed": {
+  "566043508": "The ski school area at the moving belt: blue in the table, not drawn as a run on the map. 61 m, kept green as on live; for the next rebuild."
+ },
+ "changes": []
+}

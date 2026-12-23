@@ -42,5 +42,8 @@
  ],
  "isolated_notes": {
   "Tube Tow": "rule: tubing or sledding lift"
+ },
+ "drop_ways": {
+  "1100753271": "Tube Tow: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
  }
 }

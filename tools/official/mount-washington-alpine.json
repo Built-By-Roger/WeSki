@@ -5,11 +5,11 @@
   "Access Trail": 1,
   "Berries": 1,
   "Big Easy": 0,
-  "Billabong": 2,
+  "Billabong": 3,
   "Bonanza": 2,
   "Boom Front": 2,
   "Boom Glades": 2,
-  "Boomerang": 2,
+  "Boomerang": 3,
   "Brumbys": 3,
   "Cassie's Gold": 1,
   "Chimney": 2,
@@ -34,7 +34,7 @@
   "Hawk": 2,
   "Head Wall": 3,
   "Home Run": 0,
-  "Hot Shots": 2,
+  "Hot Shots": 3,
   "Invitation": 1,
   "Jacks": 0,
   "Linton's Loop": 1,
@@ -71,7 +71,7 @@
   "Sun Road": 1,
   "Sunrise": 2,
   "Sunset": 0,
-  "Tailings": 2,
+  "Tailings": 3,
   "The Gully": 1,
   "The Miner": 2,
   "Thunderdome": 3,
@@ -87,7 +87,8 @@
   "West Basin": 3,
   "Whiskey Jack": 1,
   "Whiskey Jack Glades": 2,
-  "White Cap": 2
+  "White Cap": 2,
+  "Lower Retirement": 2
  },
  "blue_black": [],
  "lifts": [
@@ -102,41 +103,7 @@
   "Upper (Easy Acres carpet)",
   "Whiskey Jack Chairlift"
  ],
- "runs_note": "Outback runs read from the trail map's Outback inset on 2026-12-22. 'Lower West Bull' is the map's West Bull (blue square); OpenStreetMap's black Upper West Bull above it is not drawn on the map and keeps its own rating",
- "changes": [
-  {
-   "run": "Boomerang",
-   "from": 3,
-   "to": 2,
-   "source": "Mount Washington 2024-25 trail map, Outback inset: Boomerang, the run beside the Boomerang chair, has one black diamond",
-   "date": "2026-12-22",
-   "method": "read by hand at 500 dpi; OpenStreetMap had it double black"
-  },
-  {
-   "run": "Billabong",
-   "from": 3,
-   "to": 2,
-   "source": "Mount Washington 2024-25 trail map, Outback inset: Billabong has one black diamond",
-   "date": "2026-12-22",
-   "method": "read by hand at 500 dpi; OpenStreetMap had it double black"
-  },
-  {
-   "run": "Hot Shots",
-   "from": 3,
-   "to": 2,
-   "source": "Mount Washington 2024-25 trail map, Outback inset: Hot Shots has one black diamond",
-   "date": "2026-12-22",
-   "method": "read by hand at 500 dpi; OpenStreetMap had it double black"
-  },
-  {
-   "run": "Tailings",
-   "from": 3,
-   "to": 2,
-   "source": "Mount Washington 2024-25 trail map, Outback inset: Tailings has one black diamond",
-   "date": "2026-12-22",
-   "method": "read by hand at 500 dpi; OpenStreetMap had it double black"
-  }
- ],
+ "runs_note": "Outback runs read from the trail map's Outback inset on 2026-12-22. 'Lower West Bull' is the map's West Bull (blue square); OpenStreetMap's black Upper West Bull above it is not drawn on the map and keeps its own rating. Read again at 900 dpi on 2026-12-23 by two readers, one of them blind: Boomerang, Billabong, Hot Shots and Tailings have two black diamonds, printed one over the other so that they look like one at a smaller size; the reading of 2026-12-22 (one diamond) was wrong",
  "left_untraced": [
   "Upper Tyee",
   "Easy Acres",
@@ -144,7 +111,39 @@
  ],
  "left_untraced_note": "Not drawn yet (checked 2026-12-22): Upper Tyee (black, from below Eagle down to Lower Tyee; OpenStreetMap has only the lower part), Boom Front (black, from the top of the Boomerang chair down the front side), and Easy Acres (the green beginner area with its three carpets)",
  "way_ratings": {
-  "1448121213": 1
+  "1448121213": 1,
+  "1357138167": 2,
+  "1448121209": 1,
+  "1464886523": 1
  },
- "way_ratings_note": "Way 1448121213 is the map's Sun Road, blue on the resort's 2024-25 trail map. The live map still calls it Sunrise Road and shows it green, so the rating is given by way as well (2026-12-22)."
+ "way_ratings_note": "Way 1448121213 is the map's Sun Road, blue on the resort's 2024-25 trail map. The live map still calls it Sunrise Road and shows it green, so the rating is given by way as well (2026-12-22). 1357138167 is Lower Retirement, which the map draws as a black line below the terrain park; the list had only Retirement (blue), whose level it had taken over. 1448121209 and 1464886523 are the parts of East Spring Road between the Sunrise chair, Rainbow and Linton's Loop, drawn blue without a name; its last part to Lower Rick's Ride is not drawn and stays as it is (read 2026-12-23).",
+ "changes": [
+  {
+   "run": "Lower Retirement",
+   "way": "1357138167",
+   "from": 1,
+   "to": 2,
+   "source": "2024-25 trail map: black line through the name, black diamond higher up on the same line",
+   "date": "2026-12-23",
+   "method": "read from the resort's map by two readers, the second without our ratings (tools/bulk/unlisted-runs-aerial.md)"
+  },
+  {
+   "run": "East Spring Road (Fantastic to Linton's Loop)",
+   "way": "1448121209",
+   "from": 0,
+   "to": 1,
+   "source": "2024-25 trail map: blue line, no name",
+   "date": "2026-12-23",
+   "method": "read from the resort's map by two readers, the second without our ratings (tools/bulk/unlisted-runs-aerial.md)"
+  },
+  {
+   "run": "East Spring Road (Sunrise chair to Fantastic)",
+   "way": "1464886523",
+   "from": 0,
+   "to": 1,
+   "source": "2024-25 trail map: blue line, no name",
+   "date": "2026-12-23",
+   "method": "read from the resort's map by two readers, the second without our ratings (tools/bulk/unlisted-runs-aerial.md)"
+  }
+ ]
 }

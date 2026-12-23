@@ -1,6 +1,6 @@
 {
- "source": "Hakuba Cortina official trail map 2022-26 (skimap.org map 23385), course colours read by hand; legend: green beginner, dotted green beginner/intermediate (taken as red), red intermediate, black advanced and expert; Giant Course keeps the map's double black",
- "fetched": "2026-12-15",
+ "source": "Hakuba Cortina and Norikura's current common map, as published by Hakuba Valley (www.hakubavalley.com, English map of December 2025, read by eye 2026-12-23); 12 of 14 names agree, 2 are easier there (see notes). The rest from: Hakuba Cortina official trail map 2022-26 (skimap.org map 23385), course colours read by hand; legend: green beginner, dotted green beginner/intermediate (taken as red), red intermediate, black advanced and expert; Giant Course keeps the map's double black",
+ "fetched": "2026-12-23",
  "runs": {
   "Ikenota Slope": 0,
   "Ipponmatsu Course": 2,
@@ -19,7 +19,20 @@
  },
  "scheme": "colour",
  "way_ratings": {
-  "454962214": 3
+  "454962214": 3,
+  "1453336419": 2
  },
- "way_ratings_note": "Warabidaira Course is the direct line under Cortina lift 6, from the same top to the same bottom as Warabidaira Slope. The resort's map draws one line there black in its upper part and one green, and which is which cannot be told for certain: the harder is taken."
+ "way_ratings_note": "Warabidaira Course is the direct line under Cortina lift 6, from the same top to the same bottom as Warabidaira Slope. The resort's map draws one line there black in its upper part and one green, and which is which cannot be told for certain: the harder is taken. 1453336419 (659 m, no name): the branch from Ipponmatsu down to the foot of lift 6, drawn dotted green, beginner to intermediate, which this file rates intermediate everywhere.",
+ "changes": [
+  {
+   "run": "way 1453336419, branch of Ipponmatsu",
+   "from": null,
+   "to": 2,
+   "source": "Hakuba Cortina and Norikura's current common map, as published by Hakuba Valley (www.hakubavalley.com, English map of December 2025, read by eye 2026-12-23)",
+   "date": "2026-12-23"
+  }
+ ],
+ "notes": [
+  "2026-12-23 easier on the resort's map than here, kept: Warabidaira Slope (dotted green, beginner to intermediate; here black), Snake Course (dotted green, then green; here red). The Giant Course is drawn as an ultimate course (double diamond)."
+ ]
 }

@@ -35,5 +35,9 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "drop_ways": {
+  "267085679": "an unnamed copy of the upper 411 m of Le Chemin du Loup (267085717, blue like it, which stays), on the same points (join review 2026-12-23, not rebuilt yet: check its joins at the rebuild)",
+  "267085694": "an unnamed copy of La Route (1026009324, blue like it, which stays), 2 m away on average (join review 2026-12-23, not rebuilt yet: check its joins at the rebuild)"
  }
 }

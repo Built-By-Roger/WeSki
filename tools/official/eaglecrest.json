@@ -44,7 +44,7 @@
   "1010413006": "Benches Glades: named on the map without a level",
   "1010413007": "Troll Glades: named on the map without a level",
   "1593034327": "Hilda Glades: named on the map without a level ('requires hike out')",
-  "1010413016": "Super G: neither on the resort's map nor in its trail report"
+  "1010413016": "Super G: neither on the resort's map nor in its trail report (both read 2026-12-22). Kept as a guess, not hidden: without it Bear Trap, which the resort lists, cannot be reached"
  },
  "changes": [
   {
@@ -55,5 +55,12 @@
    "date": "2026-12-22",
    "method": "eye, second reader"
   }
- ]
+ ],
+ "way_ratings": {
+  "1010413006": 2,
+  "1010413007": 2,
+  "1010413016": 1,
+  "1593034327": 2
+ },
+ "way_ratings_note": "1010413006, 1010413007, 1010413016, 1593034327: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)"
 }

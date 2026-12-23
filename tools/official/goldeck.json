@@ -26,9 +26,20 @@
  "runs_note": "'Rennstrecke' on our map is number 1, Moosboden, on the resort's; 'S1 Talabfahrt' is the lower part (Nord) of S1; the 'Übungshang' is number 10, Kinderland.",
  "blue_black": [],
  "way_ratings": {
-  "1418401676": 2
+  "1418401676": 2,
+  "328854963": 2
  },
- "way_ratings_note": "1418401676 is the red link without a number from run 1 to the top of the Bärnbiss, matched by position.",
+ "way_ratings_note": "1418401676 is the red link without a number from run 1 to the top of the Bärnbiss, matched by position. 328854963 is 5b Glocknerblick, red: matched by its way, because 5a and 5b count as one name and the harder (5a, black) would be used for both.",
+ "keep_live": {
+  "1592482984": 4,
+  "328854961": 1,
+  "1418411766": 2,
+  "1418411767": 1,
+  "674547124": 1,
+  "674754163": 1,
+  "1418401662": 1
+ },
+ "keep_live_note": "1592482984, a ski route without a name, is not on the resort's map; OpenStreetMap changed it to red in December 2026. Kept as the ski route the live map shows. 328854961, 1418411766, 1418411767, 674547124, 674754163, 1418401662: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)",
  "second_read": "A second reader, given only the resort's map and a plain plan without names or colours, reads the same colour for 5b Glocknerblick (red, sure) and for the runs that can be told apart. Where several runs are drawn side by side (the summit ridge with 7 and S1, the top of 11, the start of 7a) the reader could not say which piece is which: there our names and the table of runs decide.",
  "unconfirmed": {
   "328854961": "Bärnbissabfahrt: blue on the map of 2022-23, but the resort has numbered and split its runs anew since; kept blue",

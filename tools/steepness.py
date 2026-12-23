@@ -39,8 +39,8 @@ def height_at(H, cell, x, y):
     return (H[j, i] * (1 - u) * (1 - v) + H[j, i + 1] * u * (1 - v) + H[j + 1, i] * (1 - u) * v + H[j + 1, i + 1] * u * v)
 
 
-def pitch(T, H, cell):
-    """Steepest 30 m stretch of a run, in degrees (0 for runs shorter than 30 m)."""
+def pitch(T, H, cell, window=WINDOW):
+    """Steepest stretch of `window` metres of a run, in degrees (0 for runs shorter than that)."""
     p = T["pts"]
     xy = [(p[i], p[i + 1]) for i in range(0, len(p) - 1, 2)]
     pts = [xy[0]]
@@ -53,7 +53,7 @@ def pitch(T, H, cell):
         z.append(height_at(H, cell, *b))
     best, j = 0.0, 0
     for i in range(len(s)):
-        while j < len(s) and s[j] - s[i] < WINDOW:
+        while j < len(s) and s[j] - s[i] < window:
             j += 1
         if j >= len(s):
             break

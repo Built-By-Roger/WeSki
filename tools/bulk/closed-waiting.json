@@ -1,0 +1,112 @@
+{
+ "about": "Closures ready but waiting for the owner's yes. ne2 puts them into its local branch claude/whistler-bowl-closed, Lutsen Mountains as a commit of its own. 'hide' goes into tools/official/<id>.json, 'allow' into tests/fixtures/connections/<id>.json.",
+ "yongpyong": {
+  "live": "9cc13ced014e",
+  "copy": "preview/saved/yongpyong-closed/",
+  "build": "23e487ded755",
+  "hide": {
+   "Silver": {
+    "reason": "not open in the 2026-27 season. Remove this entry when the resort opens it again",
+    "kind": "closed",
+    "sources": [
+     "Yongpyong slope map 2026/27 (www.yongpyong.co.kr, 슬로프맵.pdf), read 2026-12-23: marked 26/27 시즌 미운영",
+     "the resort's slope status page (www.yongpyong.co.kr/kor/skiNboard/slope/openStatusBoard.do), read 2026-12-23: 미운영 (not operated)"
+    ]
+   },
+   "New Gold": {
+    "reason": "not open in the 2026-27 season. Remove this entry when the resort opens it again",
+    "kind": "closed",
+    "sources": [
+     "Yongpyong slope map 2026/27 (www.yongpyong.co.kr, 슬로프맵.pdf), read 2026-12-23: marked 26/27 시즌 미운영",
+     "the resort's slope status page (www.yongpyong.co.kr/kor/skiNboard/slope/openStatusBoard.do), read 2026-12-23: 미운영 (not operated)"
+    ]
+   },
+   "Rainbow II": {
+    "reason": "its upper part is not open in the 2026-27 season, and our line starts there. Remove this entry when the resort opens it again, or draw only the lower part",
+    "kind": "closed",
+    "sources": [
+     "Yongpyong slope map 2026/27 (www.yongpyong.co.kr, 슬로프맵.pdf), read 2026-12-23: 레인보우Ⅱ 상단부 26/27시즌 미운영 (upper part not operated)"
+    ]
+   }
+  },
+  "allow": {
+   "dead_end": {
+    "Red to Gold": "2026-12-23: leads only to New Gold, which the resort does not open in 2026-27 (hidden). Remove this entry together with that one"
+   }
+  }
+ },
+ "mount-hotham": {
+  "live": "8089c8dbe631",
+  "copy": "preview/saved/mount-hotham-closed/",
+  "build": "ef6922851010",
+  "hide": {
+   "Golden Point": {
+    "reason": "a backcountry line east of the ski area, outside its boundary",
+    "kind": "outside_boundary",
+    "sources": [
+     "the resort's own lift and terrain list (www.mthotham.com.au/mountain/conditions/lifts-terrain, read 2026-12-23): not on it",
+     "Mt Hotham 2025 trail map, read 2026-12-22: not drawn, and outside the ski-area boundary it draws"
+    ]
+   }
+  },
+  "allow": {
+   "unreachable": {
+    "To Spargo's And One Tree Hill": "2026-12-23: starts on Golden Point, a backcountry line outside the resort's boundary (hidden)"
+   }
+  }
+ },
+ "lutsen-mountains": {
+  "live": "d2131074cc68",
+  "copy": "preview/saved/lutsen-mountains-closed/",
+  "build": "0573fbfab0f2",
+  "settled": false,
+  "before_use": "read the mountain report again: if one of the five is open, or the resort has replaced the map, drop it. From 2026-12-25, still closed while the neighbouring runs are open = confirmed",
+  "hide": {
+   "Black Spruce": {
+    "reason": "2026-12-23: inside the area the resort's current trail map outlines in red and marks Temporarily Closed, west of the Mystery Mountain chair; not known when it opens again. Read the mountain report again from 2026-12-25, when the Mystery Mountain chair runs: if this run is open, or the map has been replaced, remove this entry",
+    "kind": "closed",
+    "sources": [
+     "Lutsen Mountains trail map (Moose and Mystery, September 2025), on lutsen.com 2026-12-23",
+     "lutsen.com mountain report 2026-12-22: status Closed (as every run not yet open)"
+    ]
+   },
+   "Maple Glade": {
+    "reason": "2026-12-23: inside the area the resort's current trail map outlines in red and marks Temporarily Closed, west of the Mystery Mountain chair; not known when it opens again. Read the mountain report again from 2026-12-25, when the Mystery Mountain chair runs: if this run is open, or the map has been replaced, remove this entry",
+    "kind": "closed",
+    "sources": [
+     "Lutsen Mountains trail map (Moose and Mystery, September 2025), on lutsen.com 2026-12-23",
+     "lutsen.com mountain report 2026-12-22: status Closed (as every run not yet open)"
+    ]
+   },
+   "Sugar Maple": {
+    "reason": "2026-12-23: inside the area the resort's current trail map outlines in red and marks Temporarily Closed, west of the Mystery Mountain chair; not known when it opens again. Read the mountain report again from 2026-12-25, when the Mystery Mountain chair runs: if this run is open, or the map has been replaced, remove this entry",
+    "kind": "closed",
+    "sources": [
+     "Lutsen Mountains trail map (Moose and Mystery, September 2025), on lutsen.com 2026-12-23",
+     "lutsen.com mountain report 2026-12-22: status Closed (as every run not yet open)"
+    ]
+   },
+   "Tap": {
+    "reason": "2026-12-23: inside the area the resort's current trail map outlines in red and marks Temporarily Closed, west of the Mystery Mountain chair; not known when it opens again. Read the mountain report again from 2026-12-25, when the Mystery Mountain chair runs: if this run is open, or the map has been replaced, remove this entry",
+    "kind": "closed",
+    "sources": [
+     "Lutsen Mountains trail map (Moose and Mystery, September 2025), on lutsen.com 2026-12-23",
+     "lutsen.com mountain report 2026-12-22: status Closed (as every run not yet open)"
+    ]
+   },
+   "Grouse Gully": {
+    "reason": "2026-12-23: inside the area the resort's current trail map outlines in red and marks Temporarily Closed, west of the Mystery Mountain chair; not known when it opens again. Read the mountain report again from 2026-12-25, when the Mystery Mountain chair runs: if this run is open, or the map has been replaced, remove this entry",
+    "kind": "closed",
+    "sources": [
+     "Lutsen Mountains trail map (Moose and Mystery, September 2025), on lutsen.com 2026-12-23",
+     "lutsen.com mountain report 2026-12-22: status Closed (as every run not yet open)"
+    ]
+   }
+  },
+  "allow": {
+   "dead_end": {
+    "Dave's Glade": "2026-12-23: ends on runs in the area the resort marks as temporarily closed (hidden); a way on to White Pine is to be joined at the rebuild"
+   }
+  }
+ }
+}

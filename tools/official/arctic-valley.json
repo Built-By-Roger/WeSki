@@ -13,5 +13,45 @@
   "Rock Garden": 2,
   "Shooter": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "way_ratings": {
+  "932229745": 2,
+  "932229744": 2,
+  "932229749": 2
+ },
+ "changes": [
+  {
+   "run": "Skiers Right T-bar",
+   "way": "932229745",
+   "from": 1,
+   "to": 2,
+   "source": "no permitted source for this piece; harder of the two levels the run name carries",
+   "date": "2026-12-23",
+   "method": "rule"
+  },
+  {
+   "run": "Skiers Right T-bar",
+   "way": "932229744",
+   "from": 0,
+   "to": 2,
+   "source": "no permitted source for this piece; harder of the two levels the run name carries",
+   "date": "2026-12-23",
+   "method": "rule"
+  },
+  {
+   "run": "Thompson Run",
+   "way": "932229749",
+   "from": 1,
+   "to": 2,
+   "source": "no permitted source for this piece; harder of the two levels the run name carries",
+   "date": "2026-12-23",
+   "method": "rule"
+  }
+ ],
+ "way_ratings_note": "2026-12-23: Skiers Right T-bar 932229745 and 932229744, Thompson Run 932229749: OpenStreetMap gives one run name two levels here and the resort's list does not name it, so the easier piece takes the harder level until a resort source is found. The resort's site did not answer.",
+ "unconfirmed": {
+  "932229745": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries",
+  "932229744": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries",
+  "932229749": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries"
+ }
 }

@@ -1,6 +1,6 @@
 {
- "source": "Calabogie Peaks trail map 2025 (skimap 37877)",
- "fetched": "2026-12-14",
+ "source": "the resort's own run list, https://calabogie.com/trail-status/, read 2026-12-23; 18 of 19 runs agree with it. The rest from: Calabogie Peaks trail map 2025 (skimap 37877)",
+ "fetched": "2026-12-23",
  "runs": {
   "Baileys": 1,
   "Barnett's Cooler": 2,
@@ -22,5 +22,8 @@
   "Shantyman": 0,
   "Whistlin' Paddy": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "notes": [
+  "2026-12-23 easier on the resort's page than here, kept: O'Brien's (blue, here black)."
+ ]
 }

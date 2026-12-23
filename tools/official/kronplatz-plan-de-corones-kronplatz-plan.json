@@ -1,5 +1,5 @@
 {
- "source": "Kronplatz interactive piste map data (winter.intermaps.com/kronplatz/data?lang=de, the map on kronplatz.com): every slope with number, name and colour; read again 2026-12-22",
+ "source": "the resort's own printed 2026/27 piste map with its table of slopes (https://www.kronplatz.com/kronplatz/skirama/allgemein/pistenplan/Winterpreisliste_2026-27.pdf, PDF made 2026-10-22) and its own typed list of slopes with number, name and difficulty (https://www.kronplatz.com/de/der-kronplatz/pisten-anlagen/skipisten), both read 2026-12-22. Replaces a list read from Intermaps, which is no longer used",
  "fetched": "2026-12-22",
  "runs": {
   "0 Lumen": 2,
@@ -34,7 +34,7 @@
   "Plateau": 1,
   "Pracken": 1,
   "Pramstall": 2,
-  "Pre da Peres 32": 2,
+  "Pre da Peres 32": 3,
   "Pre da Peres 32R": 3,
   "Puregg": 1,
   "Rara 31": 1,
@@ -57,9 +57,15 @@
  },
  "way_ratings": {
   "886956937": 3,
-  "562020557": 3
+  "31724461": 3,
+  "31724462": 3,
+  "106092253": 3,
+  "562020555": 3,
+  "562020557": 3,
+  "150413423": 2,
+  "1580241670": 2
  },
- "way_ratings_note": "Ried and Pre da Peres 32 are red on the resort's list; OpenStreetMap rates one variant of each black (Ried way 886956937, the steeper of the two lines between 1296 m and 1155 m; Pre da Peres 32 way 562020557, a 48 m piece): those keep the harder black, the rest of each run is red as the resort rates it (checked 2026-12-22)",
+ "way_ratings_note": "2026-12-22: Ried is red on both resort sources; way 886956937, the steeper of two lines between 1296 m and 1155 m, is black in OpenStreetMap and keeps it, the harder. Pre da Peres 32, all pieces and its variant 32 V (31724461): black in the printed table and on the typed list, red on the drawing of the same map: the harder. 150413423 and 1580241670 are called only 0 in OpenStreetMap: they are the lower part of 0 Lumen, red in both sources.",
  "elsewhere": {
   "Riepen": "51 Riepen and the 310 Riepen lift: a separate small lift area of the Kronplatz ski pass, outside this map (its lift is not in this map's OpenStreetMap area either)",
   "Guggenberg": "53 Guggenberg and its lift 403: a separate small lift area of the Kronplatz ski pass, outside this map (its lift is not in this map's OpenStreetMap area either)",
@@ -74,15 +80,7 @@
    "run": "Ried",
    "from": null,
    "to": 2,
-   "source": "Kronplatz piste map data (winter.intermaps.com/kronplatz), read 2026-12-22",
-   "date": "2026-12-22",
-   "method": "read by hand; OpenStreetMap's blue pieces of this run are now red as the resort rates it"
-  },
-  {
-   "run": "Pre da Peres 32",
-   "from": null,
-   "to": 2,
-   "source": "Kronplatz piste map data (winter.intermaps.com/kronplatz), read 2026-12-22",
+   "source": "the resort's own printed 2026/27 piste map with its table of slopes (https://www.kronplatz.com/kronplatz/skirama/allgemein/pistenplan/Winterpreisliste_2026-27.pdf, PDF made 2026-10-22) and its own typed list of slopes with number, name and difficulty (https://www.kronplatz.com/de/der-kronplatz/pisten-anlagen/skipisten), both read 2026-12-22",
    "date": "2026-12-22",
    "method": "read by hand; OpenStreetMap's blue pieces of this run are now red as the resort rates it"
   },
@@ -90,7 +88,7 @@
    "run": "Sonne 10",
    "from": null,
    "to": 1,
-   "source": "Kronplatz piste map data (winter.intermaps.com/kronplatz), read 2026-12-22",
+   "source": "the resort's own printed 2026/27 piste map with its table of slopes (https://www.kronplatz.com/kronplatz/skirama/allgemein/pistenplan/Winterpreisliste_2026-27.pdf, PDF made 2026-10-22) and its own typed list of slopes with number, name and difficulty (https://www.kronplatz.com/de/der-kronplatz/pisten-anlagen/skipisten), both read 2026-12-22",
    "date": "2026-12-22",
    "method": "read by hand; OpenStreetMap's two Sonne runs named by their colour (blue 10 from the top of the Sonne chair, red 11)"
   },
@@ -98,9 +96,29 @@
    "run": "Sonne 11",
    "from": null,
    "to": 2,
-   "source": "Kronplatz piste map data (winter.intermaps.com/kronplatz), read 2026-12-22",
+   "source": "the resort's own printed 2026/27 piste map with its table of slopes (https://www.kronplatz.com/kronplatz/skirama/allgemein/pistenplan/Winterpreisliste_2026-27.pdf, PDF made 2026-10-22) and its own typed list of slopes with number, name and difficulty (https://www.kronplatz.com/de/der-kronplatz/pisten-anlagen/skipisten), both read 2026-12-22",
    "date": "2026-12-22",
    "method": "read by hand; OpenStreetMap's two Sonne runs named by their colour (blue 10 from the top of the Sonne chair, red 11)"
+  },
+  {
+   "run": "Pre da Peres 32",
+   "way": "31724461, 31724462, 106092253, 562020555",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own printed 2026/27 piste map with its table of slopes (https://www.kronplatz.com/kronplatz/skirama/allgemein/pistenplan/Winterpreisliste_2026-27.pdf, PDF made 2026-10-22) and its own typed list of slopes with number, name and difficulty (https://www.kronplatz.com/de/der-kronplatz/pisten-anlagen/skipisten), both read 2026-12-22",
+   "date": "2026-12-22",
+   "method": "unique number and name in the printed table (black badge) and on the typed list (Schwer); the map's drawing shows it red",
+   "first_read_by": "the hand-check session"
+  },
+  {
+   "run": "0 (Lumen, lower part)",
+   "way": "150413423, 1580241670",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own printed 2026/27 piste map with its table of slopes (https://www.kronplatz.com/kronplatz/skirama/allgemein/pistenplan/Winterpreisliste_2026-27.pdf, PDF made 2026-10-22) and its own typed list of slopes with number, name and difficulty (https://www.kronplatz.com/de/der-kronplatz/pisten-anlagen/skipisten), both read 2026-12-22",
+   "date": "2026-12-22",
+   "method": "unique number: 0 Lumen, red (Mittel) on both",
+   "first_read_by": "the hand-check session"
   }
  ],
  "lifts": [
@@ -137,7 +155,7 @@
   "Sonne",
   "Terenten"
  ],
- "lifts_source": "the same Intermaps data, 2026-12-22 (numbers left off)",
+ "lifts_source": "the lift table of the same 2026/27 piste map (numbers left off)",
  "lifts_explained": {
   "Riepen": "a lift of a separate small area of the Kronplatz ski pass, outside this map",
   "Guggenberg": "a lift of a separate small area of the Kronplatz ski pass, outside this map",
@@ -151,5 +169,13 @@
   "Olang 2": "OpenStreetMap's Olang II",
   "Kabinenbahn Ried": "OpenStreetMap's Ried",
   "Prè da Peres": "OpenStreetMap's Pré da Peres"
- }
+ },
+ "notes": [
+  "2026-12-22 hand check: every name and number compared with both resort sources. 2D Weiden is on the printed table only (blue). Nothing gets easier.",
+  "Marchner 2 (143758043) is red on ours; the resort lists only 28 Marchner, blue: red is kept, the harder."
+ ],
+ "keep_live": {
+  "143758043": 2
+ },
+ "keep_live_note": "Marchner 2 stays red as on the live map: the resort lists only 28 Marchner, blue, and does not say that this line is part of it."
 }

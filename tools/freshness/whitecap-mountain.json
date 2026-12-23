@@ -12,11 +12,11 @@
  },
  "feed": [],
  "ratings": {
-  "source": "Whitecap Mountains trail map (skimap.org map 23071, the resort's own map)",
-  "fetched": "2026-12-14"
+  "source": "Whitecap Mountains trail map (skimap.org map 23071, the resort's own map); checked 2026-12-22: the resort still serves the same file (whitecapresort.com/images/WhitecapMountains-Big.pdf, made 2022-11-01), the newest",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"

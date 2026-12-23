@@ -95,6 +95,13 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   the ride, which directions use for the ride time), and joins runs passing within `reach` of the point to it, so a run
   ending there is no longer a dead end. The point must lie within 60 m of the lift line, below the top and away from
   the stations, or the build stops. First used for Alpauris at Alpe d'Huez, boarded at its low point in the Sarenne gorge.
+- `lift_unloading` is the counterpart: a lift that skiers also get off partway, at a middle station or on a ridge (#658).
+  Same form and the same optional `"reach"`; on a lift that carries skiers both ways, `"both": true` also lets those
+  coming from the top station off there. The build adds a one-way piece of that lift from the bottom station to the point
+  (`off` on the edge, `f` its share of the ride) and joins the point to runs within `reach`, by the same rules as a lift
+  top. Directions then say "get off at the middle station". The build stops when the lift is not on the map, the point is
+  more than 60 m from its line or within 20 m of a station, or the point is not above the station the ride starts from.
+  Confirm on the resort's own map that skiers get off there. First written for Park City's Quicksilver Gondola.
 - Two runs, `["trail:A", "trail:B"]`: for a run whose top stops short of the run it leaves from (2026-11-18). A run's
   bottom: `["trail:A (bottom)", "trail:B" | "<lift> (base)"]`.
 - Config `links` that name a lift which no longer exists crash the build: remove the link.
@@ -109,6 +116,10 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   runs no lift reaches, dead ends, loose ends, overshoots, lift ends with no run, lifts outside the network, long made-up
   joins and uphill "ski" joins; `tests/connections*.test.js` fails on anything new beyond each resort's allow-list in
   `tests/fixtures/connections/<id>.json`.
+- `tests/resort-maps.js` fails when a run on the resort's list cannot be reached from any lift without the hidden runs and
+  lifts, which directions never use. After a look at the map, write the reason under `unreachable` in the same file,
+  starting with `climb:` (only over an uphill stretch; the test makes sure that directions find it), `no way:` (none
+  known) or `neighbour:` (it starts at another resort's lift).
 - `build_zones.py` trims run ends that overshoot their last junction by up to 45 m. If the owner still reports
   overshoots, get the run name and look at that junction before changing the limit.
 
@@ -141,7 +152,8 @@ The owner found a lift and runs at Sunday River (Merrill Hill II and runs toward
 The rule: **nothing is shown that the resort itself does not show.** `tools/verify_exists.py <id> <osm>` runs
 after `build_zones.py` and marks `hide: reason` on runs and lifts in resort.json; the app leaves hidden ones off the
 map, out of search, labels, on-trail detection and directions (lift tracking still knows them). Rules:
-- a run on the resort's list (`ok`) or under `confirm` in the official json is shown;
+- a run on the resort's list (`ok`) or under `confirm` {name, or "way <osm id>": where it was seen} in the official
+  json is shown;
 - an unlisted run is shown only as a linking piece (`unl`): its group of touching unlisted pieces joins listed runs or
   lifts at two separate places, or ends at a shown lift's bottom station, or is a park joined at one place. The app's
   run card says "Connecting piece: not named on the resort's trail list". Everything else unlisted is hidden;

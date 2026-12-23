@@ -1,5 +1,5 @@
 {
- "source": "Mont Orford 2025-26 trail map, skimap.org/skimaps/view/44295, read by eye from 300 dpi crops",
+ "source": "the resort's own trail list, montorford.com conditions page (robots.txt open), read 2026-12-23: level of each run in words, 56 of 62 runs agree with the reading of the Mont Orford 2025-26 trail map (the earlier source, a copy on skimap.org/skimaps/view/44295); where the two differ the harder is kept",
  "fetched": "2026-11-24",
  "runs": {
   "Accès": 0,
@@ -33,7 +33,7 @@
   "L'Orignal": 3,
   "L'Écureuil": 3,
   "La 4 km": 0,
-  "La 45": 1,
+  "La 45": 2,
   "Labrecque": 3,
   "Lacroix": 3,
   "Le Lien": 0,
@@ -82,5 +82,12 @@
  "lifts_explained": {
   "Quadruple Alfred-Desrochers": "on the map as '5-Quad Alfred D.' (OpenStreetMap's name)",
   "Tapis magique double couvert": "on the map as the base magic carpets"
- }
+ },
+ "changes": [
+  "2026-12-23 La 45 blue -> black: the resort's own list says Très difficile (one black diamond); the 2025-26 map was read as blue, two sources of the resort differ, the harder is kept"
+ ],
+ "notes": [
+  "2026-12-23 the resort's list is easier than this file for three runs, not changed because the 2025-26 map shows them harder: Super (list Très difficile, here double black), Rochers Jumeaux (list Très difficile, here double black), Forêt Magique (list Facile, here blue)",
+  "2026-12-23 on the list but not in this file: Boisée (Facile), L'Initiation (Facile), Mini-Passe (Facile), Petite ours (Difficile, here Petite Ourse, also blue)"
+ ]
 }

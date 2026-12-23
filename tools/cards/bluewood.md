@@ -1,19 +1,24 @@
 # Bluewood (bluewood)
 
-Built 2026-12-13 by tools/pipeline.py. Terrain: USGS WA 3 County QL2 2017 (gaps filled from OR_UmatillaUnionMorrow_2021_D21, WA 3 County QL1 2017, 10 m national elevation model (1/3 arc-second)).
+Built 2026-12-22 by tools/pipeline.py. Terrain: rebuilt from the existing map (no download).
 
-**43 runs (37 named, 23.6 km), 4 lifts. 2 things to look at.**
+**41 runs (36 named, 21.7 km), 4 lifts. 2 things to look at.**
 
-- **LOOK**: ratings NOT checked: not ready to go live  
-  make tools/official/<id>.json (a feed if there is one, else the trail map: see docs/ADDING_MOUNTAINS.md)
 - **LOOK**: 1 runs climb more than 12 m  
   Vinter's Ridge 15 m
-- info: 8 joins made automatically (look at the longest ones on the map)  
-  Proposed Lift Line top ski 117 m; None top walk 120 m; None top ski 134 m; None top ski 159 m; Vinter Bowl top ski 80 m; Vinters 1 top walk 118 m; Vinter's Ridge walk 178 m; unnamed#36 ski 230 m
+- **LOOK**: change from the previous build: named 37 -> 36, km 22.2 -> 21.7  
+  fewer lifts or named runs than before: compare before pushing
+- info: 7 joins made automatically (look at the longest ones on the map)  
+  None top walk 120 m; None top walk 225 m; None top ski 159 m; Vinter Bowl top ski 80 m; Vinters 1 top walk 118 m; Vinter's Ridge walk 178 m; unnamed#35 ski 230 m
+- info: 2 run pieces hidden (not on the resort's list and not a link)  
+  (no name) (1282016586, 713 m): unnamed piece, not on the resort's list, leads nowhere on it; (no name) (1282020023, 704 m): unnamed piece, not on the resort's list, leads nowhere on it
 - info: audit: flat black: 1, run climbs: 1
 - info: the resort's outline relation/4780217 has no name or is not in the download: the build starts from the resort's lifts instead (include_ways)
-- info: FOUND MORE: the resort reaches beyond its download box; the box was widened from [-117.8607, 46.0678, -117.8451, 46.0858] to [-117.8772, 46.0618, -117.8324, 46.0903]
+- info: --offline: surround terrain, trees, land cover and lift and building details kept from the built map
+- pass: ratings checked against the resort's own list  
+  22 on the list, 33 matched, 0 corrected from OpenStreetMap
+- pass: lifts on the resort's list: 3 of 3 on the map
+- pass: height gate: summit and base against the live map (limit 25 m)
 - pass: 0 shown runs rated by guess
 - pass: reachable from the base: 43 of 43 run pieces
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)
-- **LOOK**: no mountain card made (Node.js v22.23.5): run node tools/mountain_cards.mjs bluewood

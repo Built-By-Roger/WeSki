@@ -1,6 +1,6 @@
 {
- "source": "See piste list in the Kappl-See interactive map data (winter.intermaps.com/kappl_see/data, linked from kappl-see.com's open-slopes page): piste number, name and difficulty; numbered runs matched by number",
- "fetched": "2026-12-15",
+ "source": "The resort's own slope list, kappl-see.com/de/winter/skigebiet/geoeffnete-anlagen?type=slope, the 26 entries for See: number, name and difficulty (leicht blue, mittel red, schwer black, Skiroute)",
+ "fetched": "2026-12-22",
  "runs": {
   "Adrenalin": 4,
   "Almwiese": 1,
@@ -26,13 +26,48 @@
   "Versingabfahrt": 2,
   "Zeinisabfahrt": 2,
   "Zeiniseck": 2,
-  "Übungswiese": 1
+  "Übungswiese": 1,
+  "Zeiniswaldabfahrt": 1
  },
  "scheme": "colour",
  "numbers": {
-  "12": 2,
   "14": 1,
+  "31": 2,
+  "3": 3,
+  "24": 1,
+  "15": 1,
+  "40": 1,
+  "21": 2,
+  "23": 2,
   "20": 2,
-  "25": 3
- }
+  "10": 3,
+  "22": 2,
+  "25": 3,
+  "1": 2,
+  "16": 1,
+  "30": 2,
+  "12": 2,
+  "11": 1,
+  "33": 4,
+  "36": 4,
+  "26": 4,
+  "2": 2,
+  "35": 4,
+  "41": 4,
+  "13": 2,
+  "34": 4
+ },
+ "numbers_note": "Number 32 is left out: the list calls it Skiweg Gratli (easy), OpenStreetMap's run with that number is Pfaffenhofenabfahrt (red), so the harder is kept.",
+ "runs_note": "OpenStreetMap's Übungswiese is the list's 16 Übungsgelände (easy); Adrenalin, Buckelpiste, Zwischenbachroute (34) and Steinbockroute (41) are its ski routes 33, 26, 34 and 41.",
+ "changes": [
+  {
+   "run": "Zeiniswaldabfahrt",
+   "way": 51850503,
+   "from": 2,
+   "to": 1,
+   "source": "The resort's own slope list, kappl-see.com",
+   "date": "2026-12-22",
+   "method": "same name on the resort's own list (11 Zeiniswaldabfahrt, leicht), the only run of that name"
+  }
+ ]
 }

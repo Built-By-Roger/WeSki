@@ -1,0 +1,31 @@
+{
+ "source": "the resort's 2026-27 leaflet map (iwatekogen.jp/pdf/2027/iwate_pamphlet.pdf) and course list on iwatekogen.jp/gelande/, read 2026-12-23; robots.txt open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "871515137": 2,
+  "871515139": 2,
+  "871515143": 2,
+  "871515144": 2,
+  "871515136": 2,
+  "871515138": 3,
+  "871515141": 2,
+  "871515142": 2,
+  "871515146": 2,
+  "871515147": 0,
+  "871515145": 3
+ },
+ "changes": [
+  "871515137: green to red",
+  "871515139: green to red",
+  "871515142: green to red",
+  "871515143: green to red",
+  "871515144: green to red",
+  "871515146: green to red"
+ ],
+ "way_ratings_note": "871515146 is E2, intermediate in the list and on the map (its last part, below the 3rd pair lift, beginner to intermediate). 871515137 is W2, 871515139 W4, 871515142 E4, all beginner to intermediate, which our rule stores as red. 871515143 with 871515144 is E5: beginner to intermediate in the list and on the map, intermediate in the course text; the harder. 871515136 W1 and 871515141 E3 intermediate, 871515138 W3 and 871515145 E1 advanced, 871515147 the family slope, beginner: as on live. On this resort's map red means advanced, green intermediate, blue beginner to intermediate and orange beginner.",
+ "unconfirmed": {
+  "871515140": "The link between the W3 and W1 foot: a dotted line on the map with no level. Kept green as on live."
+ }
+}

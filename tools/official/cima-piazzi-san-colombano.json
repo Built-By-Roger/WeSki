@@ -31,8 +31,8 @@
   "772534922": 2,
   "389113702": 1,
   "767643068": 1,
-  "116652360": 1,
-  "1377796314": 1
+  "116652360": 2,
+  "1377796314": 2
  },
  "runs_note": "The resort writes Fochino (M) for Fochin and Sposina (E) for La Sposina. Cervi is A1, A2, A3 red and A4 (the bottom) blue: the harder colour throughout. Dei Caprioli is no name on the list (Cervi - Forte Tadè, B, is close by); its line is red on the 2023-24 map. Monte Masucco (V) is red on the list. Our line of that name lies where the 2026-27 map puts La Casina (F, blue), but the 2023-24 map draws that line red, so it takes the harder colour until the rebuild can settle which of the two names it carries.",
  "way_ratings_note": "Unnamed pieces, placed on the 2023-24 map's lines: 389113708 is the second start of the Monte Masucco line (red); 389113702 La Chiesetta, 767643068 Ginepro, 116652360 and 1377796314 Marmotte are blue on the list; the rest are red pieces of Costa Rossa, Cervi, Fochino, Adler and Palancana.",
@@ -51,5 +51,25 @@
   "Rododendri": "on the resort's list and map, no line in the source data",
   "Ski Wegg Cima Piazzi": "on the resort's list and map, no line in the source data",
   "Prà Vegl": "on the resort's list and map, no line in the source data"
- }
+ },
+ "changes": [
+  {
+   "run": "unnamed",
+   "way": 116652360,
+   "from": 1,
+   "to": 2,
+   "source": "Cima Piazzi piste map winter 2026-27 (cimapiazzi.eu, Ski_MAPPA-SITO-2027.jpg)",
+   "date": "2026-12-22",
+   "method": "by position on a plan checked for north and east; link between the top of the Le Motte lift and the foot of the Forte - Tadè lift: the only label there is B, red; harder"
+  },
+  {
+   "run": "unnamed",
+   "way": 1377796314,
+   "from": 1,
+   "to": 2,
+   "source": "Cima Piazzi piste map winter 2026-27 (cimapiazzi.eu, Ski_MAPPA-SITO-2027.jpg)",
+   "date": "2026-12-22",
+   "method": "by position on a plan checked for north and east; link right of the Le Motte lift down to the Cervi: the label there is A2, red; harder"
+  }
+ ]
 }

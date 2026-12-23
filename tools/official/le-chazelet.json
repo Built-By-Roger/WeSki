@@ -1,0 +1,18 @@
+{
+ "source": "the resort's piste map, a PDF made 2016-04-05 and linked today from the La Grave tourist office's page of the ski area (https://static.apidae-tourisme.com/filestore/objets-touristiques/documents/106/131/5014378/Domaine-du-Chazelet.pdf, from www.hautesvallees.com/la-grave). It draws the runs in colour but prints no names, so runs are matched by their lifts",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Balmettes": 0,
+  "Rivets": 0,
+  "Martignard": 1,
+  "Le Signal": 1,
+  "Les Plagnes": 2,
+  "Plateau d'Emparis": 2,
+  "Ronfines": 2
+ },
+ "runs_note": "Every run drawn on the map has the colour it has on live: green round the Narcisses and Balmettes lifts, blue from the top of the Signal chair and on the west side of the Plagnes lift, red on its east side and on the whole Emparis side. The page's text also calls the run down from the Plateau d'Emparis red.",
+ "partial": "The map is from 2016 and has no names, so this is not enough for the rating-checked mark.",
+ "not_on_map_note": "Fourel and Gros Tet (black on live) are not drawn on this map; they keep the live rating. Le Gâ (blue) is drawn only as a short blue-green end at the village.",
+ "changes": []
+}

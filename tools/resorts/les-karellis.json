@@ -43,5 +43,14 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "links": [
+  ["trail:#1080712168 (bottom)", "trail:#1080565113"]
+ ],
+ "links_notes": {
+  "trail:#1080712168 (bottom) -> trail:#1080565113": "2026-12-23: Lac is one green run from the Albanne lift to the village on the resort's plan (karellis.com, 2023, read 2026-12-23); 40 m missing between two pieces, 2 m of fall"
+ },
+ "way_names": {
+  "1081067304": "Lac"
  }
 }

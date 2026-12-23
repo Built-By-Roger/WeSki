@@ -52,15 +52,52 @@
   "Mystery Peak Express"
  ],
  "confirm": {
-  "Mystery Glades": "gladed area drawn and named on the 2024-25 trail map (no rating given; OpenStreetMap rating kept)",
-  "Pete's Glades": "gladed area drawn and named on the 2024-25 trail map (no rating given; OpenStreetMap rating kept)",
-  "Uncle Al's Glades": "gladed area drawn and named on the 2024-25 trail map (no rating given; OpenStreetMap rating kept)",
-  "Unicorn Glades": "gladed area drawn and named on the 2024-25 trail map (no rating given; OpenStreetMap rating kept)"
+  "Mystery Glades": "gladed area drawn and named on the 2024-25 trail map; no symbol of its own, its lines are drawn in black",
+  "Pete's Glades": "gladed area drawn and named on the 2024-25 trail map; no symbol of its own, its lines are drawn in black",
+  "Uncle Al's Glades": "gladed area drawn and named on the 2024-25 trail map; no symbol of its own, its lines are drawn in black",
+  "Unicorn Glades": "gladed area drawn and named on the 2024-25 trail map; no symbol of its own, its lines are drawn in black"
  },
  "second_source": "Mt Seymour's own 2024-25 trail map (mtseymour.ca, numbered run list), read by eye 2026-12-22; same list as: Mt Seymour trail map 2024 by James Niehues (skimap.org map 30094): printed list of marked runs with symbols, read by hand from 400 dpi crops",
  "runs_note": "Boomerang: the conditions page says Beginner, the resort's map prints it blue; the harder is kept. Every other run has the same level in both. The page splits Trapper John's into Upper and Lower, both Intermediate.",
  "left_untraced": [
   "Towerline"
  ],
- "left_untraced_note": "Intermediate at the resort, on no line of our map."
+ "left_untraced_note": "Intermediate at the resort, on no line of our map.",
+ "way_ratings": {
+  "1052533617": 2,
+  "1052533618": 2
+ },
+ "way_ratings_note": "1052533617 Unicorn Glades and 1052533618 Mystery Glades: the 2024-25 trail map draws the lines in all four gladed areas in black, as single black runs. They were blue on our map from OpenStreetMap.",
+ "changes": [
+  {
+   "run": "Unicorn Glades",
+   "way": 1052533617,
+   "from": 1,
+   "to": 2,
+   "source": "Mt Seymour's own 2024-25 trail map (mtseymour.ca)",
+   "date": "2026-12-23",
+   "method": "eye",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "by": "blind second reader",
+    "to": 2,
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Mystery Glades",
+   "way": 1052533618,
+   "from": 1,
+   "to": 2,
+   "source": "Mt Seymour's own 2024-25 trail map (mtseymour.ca)",
+   "date": "2026-12-23",
+   "method": "eye",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "by": "blind second reader",
+    "to": 2,
+    "date": "2026-12-23"
+   }
+  }
+ ]
 }

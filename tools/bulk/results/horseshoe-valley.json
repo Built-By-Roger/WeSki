@@ -1,23 +1,28 @@
 {
  "id": "horseshoe-valley",
  "reachable": [
-  27,
-  27
+  26,
+  26
  ],
  "auto_joins": 2,
  "rule_joins": [],
  "stuck_lift_ends": [],
  "climbing_runs": 0,
  "raised": 0,
- "official": null,
+ "official": [
+  26,
+  36,
+  0
+ ],
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
  },
  "notes": [
-  "lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Magic carpet"
+  "--offline: lifts on the resort's list not found nearby (Snow School Express); the wider search needs the network",
+  "--offline: surround terrain, trees, land cover and lift and building details kept from the built map"
  ],
- "seconds": 42,
+ "seconds": 2,
  "failed": null,
- "built": "2026-12-13"
+ "built": "2026-12-22"
 }

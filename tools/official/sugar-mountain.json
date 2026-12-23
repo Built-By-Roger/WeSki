@@ -38,9 +38,19 @@
   "Big Birch Lift": "OpenStreetMap calls it Green Lift (it rises beside Big Birch and Sugar Bear, where the map draws the Big Birch Lift)"
  },
  "notes": [
-  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): every named run on our map has the level the resort's typed list and its map give it.",
+  "2026-12-22 hand check (map rebuilt 2026-12-22): every named run on our map has the level the resort's typed list and its map give it.",
   "'Load Off' (392519706, blue on ours) lies where the resort has Crossover (green). The name does not match, so it stays blue.",
   "Laurel Lane (blue), from the Flying Mile to the foot of the GW Lift above Easy Street Extension, is not on our map: look for it at the rebuild. 'Ski School Yard' on the list is Play Yard on the map.",
   "Unnamed links (565055156 blue, 565055159 green) and Zoom Yang (565055157, blue) are not named by the resort; they keep OpenStreetMap's level. The Handle Tow on our map is on neither the lift list nor the map: look at it at the rebuild."
- ]
+ ],
+ "hide": {
+  "Handle Tow": {
+   "reason": "a tow (OpenStreetMap way 256771703) the resort neither lists nor draws",
+   "kind": "not_on_list",
+   "sources": [
+    "the resort's own lift list (skisugar.com), updated 2026-12-22: not on it",
+    "the resort's winter trail map (WinterTrailmap2024-v4.jpg): not drawn"
+   ]
+  }
+ }
 }

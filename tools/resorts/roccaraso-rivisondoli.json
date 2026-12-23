@@ -74,5 +74,16 @@
   "1445801694": "a walking path that made a join over 1 km (the build joins the runs it passes by walking): left out so no long walk is drawn between runs",
   "1448247950": "a walking path that made a join over 1 km (the build joins the runs it passes by walking): left out so no long walk is drawn between runs",
   "91113584": "a walking path that made a join over 1 km (the build joins the runs it passes by walking): left out so no long walk is drawn between runs"
- }
+ },
+ "split_ways": {
+  "776931422": [
+   [
+    14.035333,
+    41.826104
+   ],
+   "Paradiso",
+   "Paradiso"
+  ]
+ },
+ "split_ways_note": "776931422 Paradiso (64): blue down to 835 m, red to 1175 m, where 69 and 79 join, blue from there to the foot of the Pizzalto lifts. A way can be cut once, so the whole upper part stays red. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built roccaraso-rivisondoli\" after the rebuild."
 }

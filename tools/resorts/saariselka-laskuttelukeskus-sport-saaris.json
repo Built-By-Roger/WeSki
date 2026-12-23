@@ -42,5 +42,16 @@
  ],
  "isolated_notes": {
   "Surface lift": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "split_ways": {
+  "18642793": [
+   [
+    27.448482,
+    68.428908
+   ],
+   "6 - 1100 m – KaamosPark – keskivaikea",
+   "6 - 1100 m – KaamosPark – keskivaikea"
+  ]
+ },
+ "split_ways_note": "18642793 6: blue down to where run 7 turns off (559 m), red below; cut 24 m above that place. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built saariselka-laskuttelukeskus-sport-saaris\" after the rebuild."
 }

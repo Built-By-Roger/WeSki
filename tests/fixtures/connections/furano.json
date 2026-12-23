@@ -6,7 +6,5 @@
  "outside_core": {},
  "lift_end": {},
  "uphill": {},
- "doubled": {
-  "(unnamed run 47) ~ Rinkan": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
- }
+ "doubled": {}
 }

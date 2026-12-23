@@ -150,6 +150,10 @@
   "Window Chute #2": 3
  },
  "blue_black": [],
+ "way_ratings": {
+  "371431361": 1
+ },
+ "way_ratings_note": "Way 371431361 is OpenStreetMap's 'Lizard', from the Bear's Den down the right side of the Great Bear chair to its bottom station. The resort's 2026 map prints 58 Lower Ballet (blue) there; 43 Lizard (green) starts left of the chair and only shares the last part below it (read 2026-12-23).",
  "lifts": [
   "Boomerang Triple Chair",
   "Deer Triple Chair",

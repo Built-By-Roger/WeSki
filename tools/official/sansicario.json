@@ -48,5 +48,6 @@
   "770921552": 2,
   "44400604": 2
  },
- "way_ratings_note": "From the region's act, matched by name and by top and bottom height, all the colour already shown: 21 alta, 21 media, 71 alta, 71 bis, 79 alta and 79 bassa red; 21 bassa and 70 alta blue. They are rated by way and not listed under runs, because the name matching mixes up such short names (70 alta with 71 alta). 71 bassa: the act has '71 bassa' red (1969 to 1556 m) and '71 bassa blu' blue (1556 to 1546 m, 142 m). 1543073355 is the last piece (1559 to 1549 m), blue as OpenStreetMap; the two pieces above it are red."
+ "way_ratings_note": "From the region's act, matched by name and by top and bottom height, all the colour already shown: 21 alta, 21 media, 71 alta, 71 bis, 79 alta and 79 bassa red; 21 bassa and 70 alta blue. They are rated by way and not listed under runs, because the name matching mixes up such short names (70 alta with 71 alta). 71 bassa: the act has '71 bassa' red (1969 to 1556 m) and '71 bassa blu' blue (1556 to 1546 m, 142 m). 1543073355 is the last piece (1559 to 1549 m), blue as OpenStreetMap; the two pieces above it are red.",
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (www.vialattea.it answers 403); the ratings stay as they are"
 }

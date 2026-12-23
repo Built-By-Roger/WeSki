@@ -69,5 +69,8 @@
   "Roseal - Giumela",
   "Orsa Maggiore"
  ],
- "lifts_source": "Val di Fassa Lift lift list and 2026-27 map tables, fassa.com list (all read 2026-12-22): 201, 202, 204 to 207 at Buffaure, 131 to 134, 136 and 137 at Ciampac"
+ "lifts_source": "Val di Fassa Lift lift list and 2026-27 map tables, fassa.com list (all read 2026-12-22): 201, 202, 204 to 207 at Buffaure, 131 to 134, 136 and 137 at Ciampac",
+ "way_ratings": {
+  "261902466": 3
+ }
 }

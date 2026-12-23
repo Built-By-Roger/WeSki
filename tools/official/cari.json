@@ -1,17 +1,50 @@
 {
- "source": "Carì interactive map data (winter.intermaps.com/cari/data): piste name and colour",
- "fetched": "2026-12-15",
+ "source": "the resort's own interactive map on cari.swiss/mappa: colour of each piste (cari-mappa/mappa.json) and its number and name (wp-json/cari/v1/mappa, updated 2026-12-21)",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
  "runs": {
   "Betulin": 3,
   "Bosco": 2,
   "Brüsada": 3,
   "Canalone": 1,
   "Collegamento": 1,
-  "Lago": 3,
+  "Lago (Nero)": 3,
+  "Lago (Rosso)": 2,
   "Pista Eva": 3,
   "Pista FIS": 3,
   "Stabbio": 1,
   "Valletta": 2
  },
- "scheme": "colour"
+ "changes": [
+  {
+   "run": "Lago (Rosso)",
+   "way": 620653344,
+   "from": 3,
+   "to": 2,
+   "source": "cari.swiss/mappa, piste 14 Lago, red, beside the lift (piste 15 Lago, the outer line, is black)",
+   "date": "2026-12-22",
+   "method": "feed",
+   "second_read": {
+    "to": 2,
+    "by": "second reader given only the map picture and an unnamed true plan (not mirrored)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "",
+   "way": "620653348",
+   "from": 1,
+   "to": 2,
+   "source": "our terrain",
+   "date": "2026-12-23",
+   "method": "steepness, as a guess"
+  }
+ ],
+ "way_ratings": {
+  "620653348": 2
+ },
+ "way_ratings_note": "620653348: 2026-12-23: far too steep for its colour on our terrain; no resort source read, so one level harder, as a guess (steep-missed-ne2.md)",
+ "unconfirmed": {
+  "620653348": "too steep for its colour; no resort source read yet"
+ }
 }

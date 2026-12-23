@@ -1,20 +1,22 @@
 # Brandnertal – Brand/​Bürserberg (brandnertal-brand-burserberg)
 
-Built 2026-12-13 by tools/pipeline.py. Terrain: copernicus.
+Built 2026-12-22 by tools/pipeline.py. Terrain: reused from the work folder.
 
-**86 runs (8 named, 50.0 km), 12 lifts. 4 things to look at.**
+**88 runs (8 named, 49.9 km), 12 lifts. 3 things to look at.**
 
-- **LOOK**: ratings NOT checked: not ready to go live  
-  make tools/official/<id>.json (a feed if there is one, else the trail map: see docs/ADDING_MOUNTAINS.md)
-- **LOOK**: 1 shown runs rated by guess  
-  (no name)
-- **LOOK**: reachable from the base: 85 of 86 run pieces  
+- **LOOK**: no lift list from the resort: put the trail map's lift names in the official json as "lifts"  
+  without it a missing chair or area cannot be noticed (map_read.py notes: lines "Lift: <name>")
+- **LOOK**: reachable from the base: 87 of 88 run pieces  
   not reachable: ['Schedlerhoflift Berg - Schedlerhoflift Tal']
 - **LOOK**: 1 runs climb more than 12 m  
   Loischbahn Berg - Tal 15 m
 - info: 2 joins made automatically (look at the longest ones on the map)  
   unnamed#49 ski 63 m; unnamed#8 ski 290 m
-- info: audit: no rating: 1, run climbs: 2
-- info: lifts fixed by rule (two-way gondola, or isolated: not joined to the rest): Schedlerhoflift
+- info: audit: flat black: 1, no rating: 1, run climbs: 2
+- info: same counts as the previous build
+- info: --offline: surround terrain, trees, land cover and lift and building details kept from the built map
+- pass: ratings checked against the resort's own list  
+  2 on the list, 3 matched, 0 corrected from OpenStreetMap
+- pass: height gate: summit and base against the live map (limit 25 m)
+- pass: 0 shown runs rated by guess
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)
-- **LOOK**: no mountain card made (brandnertal-brand-burserberg: not made (page.waitForFunction: Timeout 120000ms exceeded.)): run node tools/mountain_cards.mjs brandnertal-brand-burserberg

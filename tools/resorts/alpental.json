@@ -34,5 +34,13 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
+ },
+ "drop_ways": {
+  "388149045": "Brownie Bowl, not on the resort's 2026 trail map (summitatsnoqualmie.com, read 2026-12-23) nor on its 2025-26 one; it lies in the Back Bowls, of which the 2026 map says \"No designated trails or runs\"",
+  "388130582": "Bluffs, not on the resort's 2026 trail map (summitatsnoqualmie.com, read 2026-12-23) nor on its 2025-26 one; it lies in the Back Bowls, of which the 2026 map says \"No designated trails or runs\"",
+  "892522244": "Chicken Shot, not on the resort's 2026 trail map (summitatsnoqualmie.com, read 2026-12-23) nor on its 2025-26 one, outside Ingrid's Inspiration, where the 2026 map draws the edge of the ski area and a permanently closed area",
+  "893957781": "Shot 4, not on the resort's 2026 trail map (summitatsnoqualmie.com, read 2026-12-23) nor on its 2025-26 one, just below the permanently closed cliff area",
+  "893957780": "Shot 5, not on the resort's 2026 trail map (summitatsnoqualmie.com, read 2026-12-23) nor on its 2025-26 one, just below the permanently closed cliff area",
+  "892524269": "Pumpkin Patch, not on the resort's 2026 trail map (summitatsnoqualmie.com, read 2026-12-23) nor on its 2025-26 one"
  }
 }

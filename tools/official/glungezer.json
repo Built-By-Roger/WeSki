@@ -1,29 +1,32 @@
 {
- "source": "Intermaps piste map data (winter.intermaps.com/glungezer/data?lang=de, the interactive map on the resort's website): every slope with number, name and colour (ski routes stored as ski route)",
- "fetched": "2026-12-15",
+ "source": "https://www.glungezerbahn.at/winter/oeffnungszeiten/ (the resort's own list of runs with number, name and colour, read 2026-12-22, winter 2026/27)",
+ "fetched": "2026-12-22",
  "scheme": "colour",
  "runs": {
   "1 Halsmarterabfahrt": 1,
   "1a Familienabfahrt": 1,
   "1b Trichterabfahrt": 2,
   "2 FIS-Standardabfahrt": 2,
-  "3 Zum Tulfeinalmlift": 2,
+  "3 Zum Schartenkogellift": 2,
   "4 Tulfeinalm-Abfahrt": 2,
   "4a Trainingsstrecke": 2,
   "5 Schäferhüttenabfahrt": 2,
   "6 Skiweg Schartenkogel": 2,
-  "7 Kanonenrohr und Verlängerung": 3,
-  "FIS-Standardabfahrt": 2,
-  "Familienabfahrt": 1,
+  "7 Kanonenrohr & Verlängerung": 3,
   "Halsmarterabfahrt": 1,
-  "Kanonenrohr und Verlängerung": 3,
+  "Familienabfahrt": 1,
+  "Trichterabfahrt": 2,
+  "FIS-Standardabfahrt": 2,
+  "Zum Schartenkogellift": 2,
+  "Tulfeinalm-Abfahrt": 2,
+  "Trainingsstrecke": 2,
   "Schäferhüttenabfahrt": 2,
   "Skiweg Schartenkogel": 2,
-  "Trainingsstrecke": 2,
-  "Trichterabfahrt": 2,
-  "Tulfeinalm-Abfahrt": 2,
+  "Kanonenrohr & Verlängerung": 3,
+  "Kanonenrohr": 3,
   "Zum Tulfeinalmlift": 2,
-  "Kanonenrohr": 3
+  "Tulfeinalm Abfahrt": 2,
+  "FIS Standardabfahrt": 2
  },
  "blue_black": [],
  "numbers": {
@@ -39,7 +42,10 @@
   "7": 3
  },
  "map_names": {
-  "Kanonenrohr": "7 Kanonenrohr und Verlängerung"
+  "Kanonenrohr": "7 Kanonenrohr & Verlängerung",
+  "Zum Tulfeinalmlift": "3 Zum Schartenkogellift",
+  "Tulfeinalm Abfahrt": "4 Tulfeinalm-Abfahrt",
+  "FIS Standardabfahrt": "2 FIS-Standardabfahrt"
  },
- "map_names_note": "OpenStreetMap spells these runs differently (map name: the resort's name); each pair checked by hand"
+ "map_names_note": "OpenStreetMap spells these runs differently (map name: the resort's name); each pair has the same number in both"
 }

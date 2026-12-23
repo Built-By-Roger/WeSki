@@ -135,10 +135,19 @@
     [6.543388, 44.926896]
    ],
    "why": "the resort's 2026-27 map draws traflèche red from Fréjus down to lacets; OpenStreetMap draws its upper part (way 1360688479) and leaves this lower part only as the end of the freeride route Bois (way 194536055), which is hidden, so this follows Bois's own line from the end of 1360688479 to the start of Lacets (checked 2026-12-20)"
+  },
+  {
+   "name": "Vallons",
+   "pts": [
+    [6.570634, 44.916389],
+    [6.57061, 44.916751]
+   ],
+   "why": "the 40 m between the two parts of Vallons (ways 1238802942 and 1238802939): the resort's 2026-27 map (serre-chevalier.com) draws the run blue without a break; take this out if the extract has the piece (checked 2026-12-23)"
   }
  ],
  "keep_traced": [
-  "Traflèche"
+  "Traflèche",
+  "Vallons"
  ],
  "way_names": {
   "254508045": "Michel Canac",

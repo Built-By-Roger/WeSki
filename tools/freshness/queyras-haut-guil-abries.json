@@ -4,19 +4,19 @@
  "trail_map": {
   "season": null,
   "year": null,
-  "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station queyras, sector Abriès), 2026-12-17",
+  "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station queyras, sector Abriès), 2026-12-17; runs the bulletin does not name from the resort's own piste map (Domaines Skiables du Queyras, 'Plan des pistes', PDF made 2026-01-06; copies on skimap.org 45232 and 48412), read 2026-12-22",
   "url": null,
   "skimap_area": "670",
-  "skimap_map": null,
-  "read_on": "2026-12-17"
+  "skimap_map": "45232",
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station queyras, sector Abriès), 2026-12-17",
-  "fetched": "2026-12-17"
+  "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station queyras, sector Abriès), 2026-12-17; runs the bulletin does not name from the resort's own piste map (Domaines Skiables du Queyras, 'Plan des pistes', PDF made 2026-01-06; copies on skimap.org 45232 and 48412), read 2026-12-22",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "IGN RGE ALTI 1 m (other 100%)"

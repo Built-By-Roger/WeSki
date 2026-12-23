@@ -33,5 +33,11 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "lift_boarding": {
+  "261939643": {
+   "at": [37.560637, 56.26809],
+   "why": "runs 9 and 10 end 5 m from the chair line, a quarter of the way up at the station marked C3; without boarding there no lift can be reached from them"
+  }
  }
 }

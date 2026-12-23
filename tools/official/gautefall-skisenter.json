@@ -1,0 +1,35 @@
+{
+ "source": "the resort's trail map Loypekart-2026.pdf on gautefall.no/gautefall-skisenter/loypekart/, read 2026-12-23; robots.txt open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "296353123": 0,
+  "1126006512": 0,
+  "1126006515": 0,
+  "1126006519": 0,
+  "1126006521": 2,
+  "1126006522": 3,
+  "1126006523": 0,
+  "1126006524": 0,
+  "1126006526": 0,
+  "1126006527": 0,
+  "1126006528": 1,
+  "1126006529": 1,
+  "1126006530": 1,
+  "1126006531": 2,
+  "1126006532": 1,
+  "1126006533": 0,
+  "1126006534": 1
+ },
+ "way_ratings_note": "1126006532 with 529 is 7 Hotellfallet (blue on the map, green in the list beside it: the harder kept), 1126006531 is 11 (red), 1126006528 is 4 Gautefallet (blue), 1126006527 with 526 and 296353123 is 12 (green). 1126006534 is 8 Knerten beside the Lillebjørn lift: drawn green on the map, but a blue square in the list, so blue. 1126006521 is the red start shared by runs 1 and 2. 1126006522 is the only line we have where the resort draws 2 Bratthenget (red) and 1 Slalåmen (black) side by side down one open slope; which of the two it is cannot be told from the map, so it has the harder.",
+ "unconfirmed": {
+  "1126006522": "1 Slalåmen (black) or 2 Bratthenget (red): the harder is used until the position is clear."
+ },
+ "changes": [
+  "1126006522: red to black",
+  "1126006534: green to blue"
+ ],
+ "runs_note": "The last flat stretch of 1126006527 to the chairlift is also the end of runs 1 and 2, drawn red there. It is the only way back to the lift from the green 12 and stays green.",
+ "not_on_map_note": "3 Kula (red), one of 1 and 2, 9 Bjørneriket (green), 10 the X-cross (red) and 15 (green) are not on our map."
+}

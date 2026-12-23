@@ -1,5 +1,5 @@
 {
- "source": "Katschberg's own piste panorama (katschberg.at, files/pdf/2024_KBB_PANORAMAKARTE_Schnee_ANSICHT-2.pdf, Oct 2024), piste numbers and colours read by hand from enlarged renders, 2026-12-22; names from the earlier read of the resort's interactive panorama (winter.intermaps.com/katschberg), which is no longer used as a source",
+ "source": "Katschberg's own page (www.katschberg.at/de/skifahren-katschberg.html, read 2026-12-22), table of pistes with number, name and difficulty (leicht blue, mittel red, schwer black), and its own piste panorama (files/pdf/2024_KBB_PANORAMAKARTE_Schnee_ANSICHT-2.pdf, Oct 2024), numbers and colours read by eye: the two agree on every number. No Intermaps data is used",
  "fetched": "2026-12-22",
  "scheme": "colour",
  "runs": {
@@ -20,8 +20,6 @@
   "25 Almenabfahrt": 2,
   "26 Sandrieserabfahrt": 2,
   "27 Hochfeldabfahrt": 2,
-  "28 Kar-Steilhang": 3,
-  "28a Karabfahrt": 3,
   "29 Snowbowle": 2,
   "2a Katschis Kinderwelt": 1,
   "3 Tschaneckpiste": 3,
@@ -52,7 +50,7 @@
   "Hochfeldabfahrt": 2,
   "Kalkmulde": 2,
   "Kar-Steilhang": 3,
-  "Karabfahrt": 3,
+  "Karabfahrt": 2,
   "Katschis Kinderwelt": 1,
   "Nordabfahrt": 3,
   "S1 Piste": 2,
@@ -71,20 +69,36 @@
   "Wildparkabfahrt": 3,
   "Übungshang Aineck": 1,
   "Übungshang Königwiese": 1,
-  "Übungshang Tellerlift": 1
+  "Übungshang Tellerlift": 1,
+  "28 Karabfahrt": 2,
+  "28a Kar-Steilhang": 3,
+  "11a Direttissima I": 3,
+  "11b Direttissima II": 3,
+  "8 Tschaneck - Königswiese": 2,
+  "8a Tschaneck - Gamskogel": 2,
+  "9a Gamskogel - Freiberg": 2,
+  "12a Gamskogel - Sonnleiten": 2,
+  "5/5a Sonnalmpiste Süd": 2
  },
  "blue_black": [],
  "changes": [
   {
-   "run": "Karabfahrt",
-   "from": 2,
-   "to": 3,
-   "source": "Katschberg panorama PDF (Oct 2024): number 28a on a black line from the Aineck top beside lift 11",
+   "run": "28 Karabfahrt",
+   "way": 1577282335,
+   "from": 3,
+   "to": 2,
+   "source": "katschberg.at piste table: 28 Karabfahrt, mittel; the resort's panorama PDF (Oct 2024): 28 on a red line",
    "date": "2026-12-22",
-   "method": "harder rating from the resort's own map; one read is enough for a harder change"
+   "method": "number and name in the list, position on a true plan",
+   "first_read_by": "reading of the map at high zoom",
+   "second_read": {
+    "to": 2,
+    "by": "second reader given only the map picture and an unnamed true plan (not mirrored)",
+    "date": "2026-12-22"
+   }
   }
  ],
- "runs_note": "Every numbered piste on the resort's 2024 panorama has the colour in this file except 28: the panorama draws 28 red and 28a black. 28a Karabfahrt is raised to black. 28 Kar-Steilhang stays black for now: an easier change needs a second read, and which OpenStreetMap line carries which of the two numbers should be checked against the drawn lines (owner item). The panorama also numbers 5a, 8a, 9a and 12a (red); their names are not printed, so they are not listed here. 16, 13, 15 and 17 are lift numbers. A1 is a blue sign by the red A1 piste.",
+ "runs_note": "28 and 28a: the list has 28 Karabfahrt red and 28a Kar-Steilhang black, and the panorama draws 28 red (the branch away from the Gipfelbahn) and 28a black (the branch beside it), which is where OpenStreetMap has Karabfahrt and Karsteilhang. The black 28a Karabfahrt of an earlier read had the two names swapped. The list gives no blue to a piste the map rates harder. 16, 13, 15 and 17 on the panorama are lift numbers. A1 is a blue road sign by the red A1 piste",
  "map_names": {
   "A1": "A1 A1 Piste",
   "Abfahrt Tschaneck-Königswiese": "Abfahrt Tschaneck über Königswiese",

@@ -41,5 +41,16 @@
   "Grass Hopper": "Grasshopper",
   "S-turn": "S-Turn",
   "Slalom hill": "Slalom Hill"
- }
+ },
+ "split_ways": {
+  "31480541": [
+   [
+    -72.929528,
+    44.204087
+   ],
+   "Snail",
+   "Snail"
+  ]
+ },
+ "split_ways_note": "31480541 Snail: green from the top to the Birdland Chair (175 m), blue below; cut 25 m above the chair. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built mad-river-glen\" after the rebuild."
 }

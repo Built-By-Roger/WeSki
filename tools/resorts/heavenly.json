@@ -112,5 +112,8 @@
    "len": 483,
    "why": "naip photo: drawn 20.8 m beside the cut run"
   }
+ },
+ "drop_ways": {
+  "313466728": "Tubing Hill: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
  }
 }

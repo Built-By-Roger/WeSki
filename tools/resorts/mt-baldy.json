@@ -30,5 +30,8 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
+ },
+ "way_names": {
+  "330997476": "Sugarpine"
  }
 }

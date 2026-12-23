@@ -1,0 +1,49 @@
+{
+ "source": "the resort's own piste map (www.chasseral-snow.ch/plan-des-pistes/, plan-des-pistes-web.jpg, uploaded 2026-12). Read 2026-12-23; robots.txt open, crawl delay 10 s kept",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Chasseral": 3,
+  "Citerne": 2,
+  "Combe": 1,
+  "Creux-Joly": 1,
+  "Fornel": 1,
+  "Himelette": 3,
+  "Perrotte": 3,
+  "Plânes": 1,
+  "Pointes": 2,
+  "Rumont": 2,
+  "Savagnières": 2,
+  "Stade": 3,
+  "Égasse": 2
+ },
+ "way_ratings": {
+  "331593240": 1,
+  "151542178": 1,
+  "151542172": 2,
+  "151542180": 3,
+  "331593239": 3,
+  "331593238": 2,
+  "151541358": 2,
+  "151541357": 2,
+  "151541077": 2,
+  "331593241": 2,
+  "151537885": 2,
+  "151541072": 3,
+  "151542174": 3,
+  "151541060": 3,
+  "151541071": 3,
+  "151541076": 1,
+  "151541054": 1,
+  "151541070": 1,
+  "151542176": 1
+ },
+ "way_ratings_note": "Matched by position; none of our lines has a name. The map looks from the north-west, so Les Savagnières (north) is on its left and Les Bugnenets (south) on its right, with the same lifts as ours. 151541072, 151542174, 151541060 and 151541071 together are Stade, drawn black from the top of the Rumont lift, round the hairpin, to Les Bugnenets. 331593239 is Savagnières (red) or Perrotte (black): it leaves the crest where the map starts Savagnières, but lower down it lies by the Savagnières lifts and ends where the map ends Perrotte; not certain, so the harder. Its last part, below 331593238, is red Savagnières. 331593240 and 151542178 are Plânes; 151542172 Égasse; 151542180 Himelette; 151541358 Pointes; 151541077 Citerne; 151537885 Rumont; 151541076, 151541054 and 151541070 Combe. 331593241 looks like Creux-Joly, drawn blue, and the lower part of 151541357 is blue too; both kept red as on live, since the match is by position only.",
+ "notes": "For the next rebuild: Chasseral (black, under the Chasseral lift), Fornel and the runs at Plan-Marmet and Petit-Marmet are not on our map; settle 331593239 with an aerial photo and split off its last part.",
+ "changes": [
+  "151541060 (Stade): red to black, 1085 m",
+  "151541071 (Stade, end): red to black, 224 m",
+  "151542174 (Stade, joining piece): red to black, 28 m",
+  "331593239 (Savagnières or Perrotte): red to black, 1065 m"
+ ]
+}

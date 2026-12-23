@@ -2,18 +2,21 @@
  "id": "brunni-holzegg-rotenflue",
  "name": "Brunni-Holzegg-Rotenflue",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": null,
+  "source": "Mythenregion winter map 2026-27, printed October 2026 (skimap.org 48929). PARTIAL: only the runs named here were checked (quick check of ski routes, 2026-12-22); the resort's other runs still carry OpenStreetMap's rating",
   "url": null,
   "skimap_area": "1004",
-  "skimap_map": null,
-  "read_on": null
+  "skimap_map": "48929",
+  "read_on": "2026-12-22"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "Mythenregion winter map 2026-27, printed October 2026 (skimap.org 48929). PARTIAL: only the runs named here were checked (quick check of ski routes, 2026-12-22); the resort's other runs still carry OpenStreetMap's rating",
+  "fetched": "2026-12-22"
+ },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "swisstopo swissALTI3D 2 m (other 100%)"

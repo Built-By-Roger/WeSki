@@ -32,18 +32,18 @@
   "Volta del Tuc": 2,
   "Bassada": 3,
   "Directa": 3,
-  "Estanyets": 3,
+  "Estanyets": 4,
   "L'Embut": 3,
   "L'Eslàlom": 3,
-  "La Pala": 3,
+  "La Pala": 4,
   "Lluqueta": 3,
   "Marmotes": 3,
-  "Muntanyó": 3,
+  "Muntanyó": 4,
   "Pica": 3,
-  "Raspa Roies": 3,
-  "Roques Altes": 3,
+  "Raspa Roies": 4,
+  "Roques Altes": 4,
   "Tora": 3,
-  "Vista Aneto": 3,
+  "Vista Aneto": 4,
   "Vista Cerví": 3,
   "Vista Taüll": 3
  },
@@ -71,9 +71,21 @@
  "lifts_explained": {
   "Telecadira Resort Exprés": "the feed's Telecadira Resort Express",
   "Telecadira Puig Falcó": "the feed's Telesquí Puig Falcó (a drag lift; OSM names it a chairlift)",
-  "Telesquí Edelweis": "the feed's Teleesqui Edelweiss"
+  "Telesquí Edelweis": "the feed's Teleesqui Edelweiss",
+  "Cinta Neret": "a beginner carpet that OpenStreetMap does not have; not drawn",
+  "Cinta Viuet": "a beginner carpet that OpenStreetMap does not have; not drawn"
  },
  "notes": [
-  "2026-12-22: replaces the skimap.org reading with the operator's own feed (43 pistes: 6 green, 6 blue, 15 red, 16 black) and map. Both name Estanyets, La Pala, Muntanyó, Raspa Roies, Roques Altes and Vista Aneto as black pistes (the map marks them with the double diamond, 'very difficult, high level'); OSM has them as ski routes, so they become black pistes; each name is unique on our map. Neret I, Neret II and Snow Park are not drawn as named runs on our map; the carpets Cinta Neret and Cinta Viuet are not on it either. OSM's Telesquí Transfer is not in the feed; it is not hidden, as the map's lifts at Pla de les Bassetes are not named. Tor Llussà and Mussoles are ski-touring routes (SK1, SK2), not pistes."
- ]
+  "2026-12-22: replaces the skimap.org reading with the operator's own feed (43 pistes: 6 green, 6 blue, 15 red, 16 black) and map. Estanyets, La Pala, Muntanyó, Raspa Roies, Roques Altes and Vista Aneto are 'Negra' in the feed, but the map marks them with the double diamond, 'very difficult, high level', a grade above its plain black. They keep the hardest sign, as on the live map (stored as 4). Neret I, Neret II and Snow Park are not drawn as named runs on our map; the carpets Cinta Neret and Cinta Viuet are not on it either. OSM's Telesquí Transfer is hidden: it is neither in the feed nor drawn on the map (see hide). The unnamed drag the map draws at Pla de les Bassetes is Edelweis. Tor Llussà and Mussoles are ski-touring routes (SK1, SK2), not pistes."
+ ],
+ "hide": {
+  "Telesquí Transfer": {
+   "reason": "a drag lift (OpenStreetMap way 197863355, from Pla de la Carlina to Mulleres) the resort neither lists nor draws",
+   "kind": "not_on_list",
+   "sources": [
+    "the lift company's live report (api.pirineu365.cat, station 20), read 2026-12-23: not on it",
+    "the resort's winter map, read 2026-12-23: not drawn; the drag drawn at Bassetes is Edelweis"
+   ]
+  }
+ }
 }

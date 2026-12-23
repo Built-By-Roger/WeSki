@@ -105,5 +105,8 @@
    "len": 720,
    "why": "naip photo: drawn 69.1 m beside the cut run"
   }
+ },
+ "drop_ways": {
+  "1032762041": "Slider (Tube Park Lift): a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
  }
 }

@@ -1,0 +1,30 @@
+{
+ "source": "the resort's own map on its snow report page (geisskopf.de/winter/schneebericht), read from the drawing itself, where every run carries a name and a grade (Leicht, Mittel, Schwer)",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Familienabfahrt Geißkopf": 2,
+  "Familienabfahrt Riegel": 2,
+  "Forsthausabfahrt I": 1,
+  "Forsthausabfahrt II": 1,
+  "Herrenabfahrt Geißkopf": 2,
+  "Herrenabfahrt Riegel": 3,
+  "Nordhangliftabfahrt I": 2,
+  "Nordhangliftabfahrt II": 2
+ },
+ "way_ratings": {
+  "1193830336": 2
+ },
+ "way_ratings_note": {
+  "1193830336": "unnamed way from the Geißkopf top past the Nordhang lift to the start of the Herrenabfahrt and Nordhang runs: blue guess on live. The resort's map draws the Herrenabfahrt from the top there, and nothing easier than Mittel starts at the top"
+ },
+ "runs_note": "Every named run agrees with live",
+ "changes": [
+  {
+   "run": "unnamed way 1193830336",
+   "from": "blue",
+   "to": "red",
+   "why": "the resort's map"
+  }
+ ]
+}

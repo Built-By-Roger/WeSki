@@ -79,5 +79,12 @@
   "Molly's Way": "on the 2024-25 trail map; not in OpenStreetMap and not traced",
   "Sugar & Spice": "on the 2024-25 trail map; not in OpenStreetMap and not traced"
  },
- "note": "Loren's Lollapalooza Glade carries a single diamond on this map (OpenStreetMap: double); Sendelhofer's Legacy is the only double black. 2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): all 53 runs on the resort's current map agree with this list, 0 different; lifts as in the map's legend. The resort's live trail status loads from a feed whose robots.txt disallows everything, and the PDF host disallows PDFs, so the map image was used."
+ "note": "Loren's Lollapalooza Glade carries a single diamond on this map (OpenStreetMap: double); Sendelhofer's Legacy is the only double black. 2026-12-22 hand check (map rebuilt 2026-12-22): all 53 runs on the resort's current map agree with this list, 0 different; lifts as in the map's legend. The resort's live trail status loads from a feed whose robots.txt disallows everything, and the PDF host disallows PDFs, so the map image was used.",
+ "way_ratings": {
+  "1429083838": 2
+ },
+ "unconfirmed": {
+  "1429083838": "the resort's terrain parks page: Amy's Terrain Park, to challenge intermediate and advanced riders; the harder counts. The map gives no rating, so it shows as a guess"
+ },
+ "note_parks": "2026-12-23, highlandsharborsprings.com/our-terrain/terrain-parks: Amy's Terrain Park 'to challenge intermediate and advanced riders'; Fun Cross and Funland without a level."
 }

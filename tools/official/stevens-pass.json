@@ -92,6 +92,23 @@
     "by": "independent general-purpose agent given only the crop and the legend",
     "date": "2026-12-22"
    }
+  },
+  {
+   "run": "Tye Bowl",
+   "way": "386643799",
+   "from": 1,
+   "to": 2,
+   "source": "our terrain",
+   "date": "2026-12-23",
+   "method": "steepness, as a guess"
   }
- ]
+ ],
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (www.stevenspass.com answers with a web page instead of robots.txt, so it is closed to us); the ratings stay as they are",
+ "way_ratings": {
+  "386643799": 2
+ },
+ "way_ratings_note": "386643799: 2026-12-23: far too steep for its colour on our terrain; no resort source read, so one level harder, as a guess (steep-missed-ne2.md)",
+ "unconfirmed": {
+  "386643799": "too steep for its colour; no resort source read yet"
+ }
 }

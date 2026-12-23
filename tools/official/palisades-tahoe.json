@@ -297,9 +297,10 @@
  },
  "blue_black": [],
  "way_ratings": {
-  "248622082": 3
+  "248622082": 3,
+  "452731663": 1
  },
- "way_ratings_note": "2026-12-15: the resort's trail report (mtnpowder feed 61) lists two runs called Rock Garden: one in the area KT Peak, double black, and one in the area Summit Peak, blue. The list above holds the blue one (the Alpine Meadows run by Roundhouse and Alpine Bowl). Way 248622082 is the one between Headwall and KT-22 (OpenStreetMap: advanced), which the live map showed as blue: it takes the resort's double black.",
+ "way_ratings_note": "2026-12-23: Shooting Star (green) on the resort's report is the beginner slope at High Camp. Way 452731663 is the other Shooting Star, at the Lakeview chair on the Alpine side, 28 % steep: the resort's Alpine back side map (palisadestahoe.com, October 2025) prints it blue. 2026-12-15: the resort's trail report (mtnpowder feed 61) lists two runs called Rock Garden: one in the area KT Peak, double black, and one in the area Summit Peak, blue. The list above holds the blue one (the Alpine Meadows run by Roundhouse and Alpine Bowl). Way 248622082 is the one between Headwall and KT-22 (OpenStreetMap: advanced), which the live map showed as blue: it takes the resort's double black.",
  "changes": [
   {
    "run": "Rock Garden",
@@ -692,7 +693,7 @@
   "Gate 7": "a backcountry-style access gate at High Camp, not a run",
   "Gate 8": "a backcountry-style access gate at High Camp, not a run",
   "South Face Access": "the access traverse from the Sherwood Express top to the South Face entrances (label at the gate on the back-side map), not a run of its own; South Face is on the map",
-  "High Traverse": "the traverse along the ridge from the top of Alpine Bowl to the saddles ('High Traverse to Sherwood' dashed arrow on the trail map), an access route, not a run",
+  "High Traverse": "the traverse along the ridge from the top of Alpine Bowl to the saddles ('High Traverse to Sherwood' dashed arrow on the trail map), an access route told as a traverse. Drawn on the live copy of 2026-12-23 with the resort report's own rating, black; it comes to the built map with the config entry in row 466 of tools/bulk/rebuild-queue.md. Take this line out then",
   "GS Cliffs": "the cliff band at the top of GS Bowl (label only on the trail map); GS Bowl is on the map"
  },
  "notes_trace": {

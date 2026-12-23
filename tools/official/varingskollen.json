@@ -6,5 +6,6 @@
   "Kariløypa": 2,
   "Olaløypa": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (www.skimore.no gives only the number of open slopes; the map is inside an app); the ratings stay as they are"
 }

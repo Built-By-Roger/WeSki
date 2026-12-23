@@ -2,18 +2,21 @@
  "id": "brimacombe",
  "name": "Brimacombe",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": null,
+  "source": "brimacombe.ca/at-the-brim/snow-conditions-and-trails, trail list with a difficulty symbol for each run (2026-27)",
   "url": null,
   "skimap_area": "121",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-22"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "brimacombe.ca/at-the-brim/snow-conditions-and-trails, trail list with a difficulty symbol for each run (2026-27)",
+  "fetched": "2026-12-22"
+ },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)"

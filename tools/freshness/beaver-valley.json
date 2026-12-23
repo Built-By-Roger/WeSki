@@ -4,19 +4,19 @@
  "trail_map": {
   "season": null,
   "year": 2026,
-  "source": "Beaver Valley trail map 2026 (skimap 45563), legend",
+  "source": "Beaver Valley trail map 2026 (skimap 44902 and 45563), legend and lift board",
   "url": null,
   "skimap_area": "134",
   "skimap_map": null,
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Beaver Valley trail map 2026 (skimap 45563), legend",
-  "fetched": "2026-12-14"
+  "source": "Beaver Valley trail map 2026 (skimap 44902 and 45563), legend and lift board",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 100%)"

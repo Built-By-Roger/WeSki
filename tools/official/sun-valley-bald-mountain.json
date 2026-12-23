@@ -1,6 +1,6 @@
 {
- "source": "Sun Valley Bald Mountain 2026 trail map (skimap.org 45002)",
- "fetched": "2026-12-14",
+ "source": "Sun Valley mountain report, Bald Mountain run list (www.sunvalley.com/the-mountain/mountain-report), compared run by run 2026-12-23: every run both name agrees but one. First read from: Sun Valley Bald Mountain 2026 trail map (skimap.org 45002)",
+ "fetched": "2026-12-23",
  "runs": {
   "29 Turns": 2,
   "Arnold's Run": 2,
@@ -189,5 +189,6 @@
     "date": "2026-12-20"
    }
   }
- ]
+ ],
+ "kept_note": "2026-12-23: the list has Fire Trail as difficult (one diamond), the 2026 map as double black; the harder stays. The list has Upper Flying Squirrel as moderate and Lower Flying Squirrel as difficult; our one line stays black."
 }

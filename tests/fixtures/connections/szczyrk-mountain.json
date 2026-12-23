@@ -2,7 +2,7 @@
  "checked": "2026-12-13",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
  "unreachable": {
-  "Kopa": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
+  "Kopa": "neighbour: slope 3a on the resort's own map starts at the top of the neighbouring resort's chairs (Skrzyczne, B4 and B6 in OpenStreetMap), which are not on this map; looked at 2026-12-22"
  },
  "dead_end": {
   "Zbójnicka": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"

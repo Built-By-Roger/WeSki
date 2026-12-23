@@ -123,7 +123,15 @@
   "Thunderbowl"
  ],
  "hide": {
-  "Five Trees": "a chairlift in OpenStreetMap down in the valley east of the Highlands Village, not joined to the ski area and not on the resort trail map (2026-27, skimap.org 49175)"
+  "Five Trees": "a chairlift in OpenStreetMap down in the valley east of the Highlands Village, not joined to the ski area and not on the resort trail map (2026-27, skimap.org 49175)",
+  "Eden": {
+   "reason": "2026-12-23: runs through the Closed Area, Do Not Enter, that the 2026-27 trail map marks between Broadway and No Name; on neither the map nor the grooming list",
+   "kind": "closed",
+   "sources": [
+    "Aspen Highlands 2026-27 trail map, 2627highlands-map-layeredfinalweb.pdf",
+    "aspensnowmass.com GroomingReport feed, mountain=AspenHighlands, read 2026-12-23"
+   ]
+  }
  },
  "kept_harder": {
   "Grand Traverse": "2026-12-20: not on the resort's grooming list; the 2026-27 map draws it as a thin black catwalk line with no symbol, and a second reader could not tell More from Most Difficult from it, so the harder rating is kept",

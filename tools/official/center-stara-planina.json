@@ -1,0 +1,39 @@
+{
+ "source": "the resort's own list of runs with number and difficulty in words (https://www.skijalistasrbije.rs/sr/prohodnost-staza-i-rad-zicara-stara-planina) and its piste map (https://www.skijalistasrbije.rs/sites/default/files/strane/skijalista_mapa_stara_planina_1600x1200px.jpg), both read 2026-12-23. The site's robots.txt leaves them open (Crawl-delay 10)",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Sunčana dolina": 3,
+  "Dečiji park": 1,
+  "Babin zub": 1
+ },
+ "map_names": {
+  "Дечији парк": "Dečiji park"
+ },
+ "way_ratings": {
+  "723823783": 3,
+  "723823782": 2,
+  "723821349": 2,
+  "723821350": 2,
+  "723821351": 1,
+  "723822026": 1,
+  "723823776": 1,
+  "723823775": 1,
+  "723823774": 1,
+  "723823780": 1,
+  "723823779": 4
+ },
+ "way_ratings_note": "Konjarnik is two runs, 1 black (723823783) and 1a red (723823782). Jabučko ravnište is 7 blue, 7a and 7b red, and the blue ski way 7. The ski ways 5, 6 and 7 are blue; ski way 2, from Babin zub to Sunčana dolina, is black and is a ski route on our map, as OpenStreetMap has it: kept.",
+ "runs_note": "The words are laka, srednja and teška, drawn blue, red and black on the map. The resort has no green: the children's park is on the list as laka (blue).",
+ "changes": [
+  {
+   "run": "Дечији парк",
+   "way": 1351616192,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own list",
+   "date": "2026-12-23",
+   "method": "name match"
+  }
+ ]
+}

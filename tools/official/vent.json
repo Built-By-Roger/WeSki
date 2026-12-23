@@ -1,9 +1,14 @@
 {
- "source": "https://winter.intermaps.com/vent/data (fetched 2026-12-15) interactive map data: piste number, name and difficulty (easy blue, medium red, difficult black, ski routes); one name over runs of two colours takes the harder",
- "fetched": "2026-12-15",
+ "source": "the resort's own status page with every slope by number and difficulty (https://www.oetztal.com/de/live-infos/status?region=130508&card=slopes, Blau and Rot; 8 entries), read 2026-12-22. Replaces a list read from Intermaps, which is no longer used; the colours are the same",
+ "fetched": "2026-12-22",
  "runs": {},
  "scheme": "colour",
  "numbers": {
+  "1": 2,
+  "1a": 2,
+  "2": 1,
+  "3": 2,
+  "3a": 1,
   "4": 1,
   "5a": 1,
   "5b": 1

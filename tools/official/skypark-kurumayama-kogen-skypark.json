@@ -1,6 +1,6 @@
 {
- "source": "skypark-kurumayama-kogen-skypark trail map (skimap.org), symbols read by hand; Japanese scheme",
- "fetched": "2026-12-15",
+ "source": "Kurumayama Skypark course map 2026 (winter.kurumayama-skypark.com/skipark-scale/), compared run by run 2026-12-23: all agree or live is harder. First read from: skypark-kurumayama-kogen-skypark trail map (skimap.org), symbols read by hand; Japanese scheme",
+ "fetched": "2026-12-23",
  "runs": {
   "カメさんコース": 0,
   "スポーツマンコース": 3,
@@ -9,5 +9,6 @@
   "ビーナスコース": 2,
   "ファミリーコース": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "kept_note": "2026-12-23: the list on the same page calls Venus advanced over 1,000 m (max 35 degrees); that length includes the steep upper line 454326555, black already, while the map draws the 600 m below it red and green. Panorama is \"beginner/intermediate\" in the list and green on the map; its top is red already."
 }

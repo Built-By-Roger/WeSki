@@ -1,0 +1,19 @@
+{
+ "source": "kouty.cz/sjezdovky/: the winter map 261202-Kouty_Mapa_Zima.webp of December 2026 (runs 1 to 7) and the run list, read 2026-12-23; robots.txt open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "91641419": 1,
+  "91641420": 1,
+  "403637946": 1,
+  "91642128": 2,
+  "91642125": 2,
+  "91641415": 2,
+  "91644358": 1,
+  "310121892": 2
+ },
+ "way_ratings_note": "91641419 is the shared blue top, 91642128 the red 2, 91642125 the red 3, 91641420 and 403637946 the blue 6 and 91644358 the blue 4. 310121892 is 5 Obrázek, which the map draws blue; it is red on live and stays red until a second, blind reading.",
+ "changes": [],
+ "not_on_map_note": "The red 7 (freeride under the cable) is not on our map."
+}

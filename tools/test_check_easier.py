@@ -108,6 +108,28 @@ class AgainstTheLiveMap(unittest.TestCase):
         self.assertEqual(self.easier([run("A", 1, 1, 2)], [run("A", 1, 0, 1, y=80)]), [1])
         self.assertEqual(self.easier([run("A", 1, 1, 2)], [run("A", 1, 1, 2, y=80)]), [])
 
+    def test_a_piece_cut_off_with_a_number_of_its_own_and_an_easier_rating(self):
+        live = [run("A", 1, 2, 3, 0, 400)]
+        kept, cut = run("A", 1, 2, 3, 0, 300), run("A", 20_000_000_001, 0, 1, 300, 400)
+        self.assertEqual(self.easier(live, [kept, cut]), [1])
+        self.assertEqual(self.easier(live, [kept, dict(cut, d=2, c=3)]), [])
+        self.assertEqual(self.easier(live, [kept, dict(cut, d=3, c=4)]), [])
+        self.assertEqual(self.easier(live, [dict(kept, d=1, c=2), dict(cut, d=3, c=4)]), [1])   # the kept part got easier
+        self.assertEqual(self.easier(live, [kept, dict(cut, name="B", osm=9)]), [1])            # cut in OpenStreetMap
+        other = run("B", 5, 0, 1, 300, 400, y=5)                                                # was beside it already
+        self.assertEqual(self.easier(live + [other], [kept, other]), [])
+
+    def test_a_cut_off_piece_needs_a_reason_of_its_own(self):
+        live, piece = [run("A", 1, 2, 3, 0, 400)], 20_000_000_001
+        new = [run("A", 1, 2, 3, 0, 300), run("A", piece, 0, 1, 300, 400)]
+        self.assertEqual(self.easier(live, new, listed([{"run": "A", "way": 1, "from": 3, "to": 1}])), [1])
+        self.assertEqual(self.easier(live, new, listed([{"run": "A", "from": 3, "to": 1}])), [1])
+        self.assertEqual(self.easier(live, new, listed([{"run": "A", "way": piece, "from": 3, "to": 1}])), [])
+        self.assertEqual(self.easier(live, new, ok=("1",)), [1])
+        self.assertEqual(self.easier(live, new, ok=(str(piece),)), [])
+        both = [run("A", 1, 1, 2, 0, 300), new[1]]                          # a reason for one part does not cover the other
+        self.assertEqual(self.easier(live, both, listed([{"run": "A", "way": piece, "from": 3, "to": 1}])), [1])
+
     def test_a_map_against_itself_has_nothing(self):
         two = [run("A", 1, 0, 1, 0, 100), run("A", 1, 1, 2, 100, 108)]
         self.assertEqual(self.easier(two, two), [])

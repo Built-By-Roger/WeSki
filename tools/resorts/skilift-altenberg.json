@@ -37,5 +37,8 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "drop_ways": {
+  "470848538": "the same 369 m as the red 153915909 and 243815312, within 3 m, but green (double lines 2026-12-23, not rebuilt yet: check the join between the two red lines at the rebuild)"
  }
 }
