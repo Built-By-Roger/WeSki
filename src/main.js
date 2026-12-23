@@ -10,7 +10,7 @@ import { matchProblem, problemsAt, sentByMe, reportExtras, replyExtras } from '.
 import { daySummary, blockedPlaces, contribBody } from './contrib.js';
 import { liftWaits, waitRows, currentWaits, waitJustNow, liftKey } from './waits.js';
 import { Router, suggestMeetingPoint, DIFF_NAMES, TOLERANCE, GRADE_NAMES } from './routing.js';
-import { loadLiveStatus, matchLive, shutIds, counts as liveCounts, STATE_LABEL, STATES } from './livestatus.js';
+import { loadLiveStatus, matchLive, shutIds, counts as liveCounts, STATE_LABEL, STATES, liveLocalTime } from './livestatus.js';
 import { Guide, Speaker } from './voice.js';
 import { Tracker, LiftSense, computeStats, smoothSpeed, ST } from './tracker.js';
 import { MotionLock } from './motionlock.js';
@@ -3438,6 +3438,14 @@ function liveSummary() {
   return `${t('{0} of {1} lifts open', c.lifts.open, c.lifts.all)} · ${t('{0} of {1} runs open', c.trails.open, c.trails.all)}`;
 }
 
+/** Where the status comes from, with the credits a source asks for (LiftRadar is CC BY 4.0: it and the site it read). */
+function liveSource(st) {
+  if (st.source !== 'liftradar') return esc(t('From the resort’s own status feed (mtnpowder.com), matched to the map by name. Signs at the lifts and ski patrol always win.'));
+  const credit = st.credit?.length ? st.credit : [{ name: 'LiftRadar', url: 'https://liftradar.eu/' }];
+  const links = credit.map((c) => `<a href="${esc(c.url)}" target="_blank" rel="noopener" translate="no">${esc(c.name)}</a>`).join(', ');
+  return `${esc(t('From LiftRadar (CC BY 4.0), which collects the resort’s own reports, matched to the map by name. It is read a few times a day, so it can be hours behind. Signs at the lifts and ski patrol always win.'))} ${esc(t('Credits'))}: ${links}`;
+}
+
 function sheetLiveStatus() {
   const st = S.live, title = 'Lift & run status';
   const back = '<button class="btn alt" data-act="tab" data-tab="more">Back to More</button>';
@@ -3447,7 +3455,7 @@ function sheetLiveStatus() {
       : 'This mountain does not publish a status feed the app can read, so nothing is marked open or closed by the resort. Check the resort’s own lift board.';
     return [title, `<div class="card"><h3>No live status for this mountain</h3><p class="sub">${why}</p></div>${back}`];
   }
-  const local = st.local || '';
+  const local = liveLocalTime(st, S.place?.tz);
   const when = Date.now() - Date.parse(st.updatedAt) > 12 * 3600e3 ? local.replace('T', ' ') : local.slice(11, 16);
   const list = (items, kind) => {
     const rank = (x) => STATES.indexOf(x.state);
@@ -3458,7 +3466,7 @@ function sheetLiveStatus() {
       <div class="divide"></div>
       <div class="rowf"><div class="grow"><h4>Plan directions around the resort’s closures</h4><div class="sub">Off by default: a lift or run the resort reports closed is drawn grey, but directions still use it unless you switch this on. Your own closures always count.</div></div><label class="switch"><input type="checkbox" id="f-live-route" ${liveInRoutes() ? 'checked' : ''} /><i></i></label></div></div>
     <div class="card"><h3>Lifts</h3>${list(st.lifts, 'lift')}<h3 style="margin-top:14px">Runs</h3>${list(st.trails, 'trail')}</div>
-    <p class="note">From the resort’s own status feed (mtnpowder.com), matched to the map by name. Signs at the lifts and ski patrol always win.</p>${back}`];
+    <p class="note">${liveSource(st)}</p>${back}`];
 }
 
 function sheetLegend() {

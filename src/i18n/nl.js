@@ -1098,4 +1098,5 @@ export default {
   2744: "Uit de eigen live status van het skigebied (mtnpowder.com), op naam aan de kaart gekoppeld. Borden bij de liften en de pistepatrouille gaan altijd voor.",
   2745: "gesloten gemeld",
   2746: "Door het skigebied gesloten gemeld (grijs gestippeld)",
+  2747: "Van LiftRadar (CC BY 4.0), dat de eigen berichten van het skigebied verzamelt, op naam aan de kaart gekoppeld. Het wordt een paar keer per dag gelezen en kan dus uren achterlopen. Borden bij de liften en de pistepatrouille gaan altijd voor.",
 };

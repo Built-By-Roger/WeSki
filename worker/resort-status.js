@@ -1,6 +1,7 @@
 import { LIVE_SOURCES, MTNPOWDER_IDS } from './resort-status-feeds.js';
 import { count } from './usage.js';
 import { assumedStatus } from '../src/forecast/status.js';
+import LIFTRADAR_IDS from './liftradar-ids.json';
 
 export { assumedStatus };
 
@@ -170,12 +171,71 @@ export function normaliseLive(id, feed, now = Date.now()) {
   };
 }
 
+// ---------- LiftRadar (liftradar.eu, CC BY 4.0): European mountains, read three times a day by LiftRadar
+const LIFTRADAR = 'https://liftradar.eu';
+const LIFTRADAR_TTL_S = 3600;   // LiftRadar asks for at most one read of a file an hour; its data changes 3 times a day
+const LR_STATE = { open: 'open', closed: 'closed', preparation: 'closed', unknown: 'unknown' };
+const LR_KEY = /^[a-z]{2}\/[a-z0-9-]{1,60}$/;
+const titleOf = (key) => key.split('/')[1].split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+const httpsUrl = (u) => (typeof u === 'string' && /^https:\/\/[^\s"<>]+$/.test(u) ? u : null);
+
+/** One LiftRadar resort's list of every lift and run, kept an hour in Cloudflare's cache and shared by everyone. */
+export async function cachedLiftRadar(key) {
+  if (!LR_KEY.test(key)) throw new Error('bad LiftRadar key');
+  const url = `${LIFTRADAR}/json/${key}.details.json`;
+  const cache = typeof caches !== 'undefined' ? caches.default : null;
+  const req = new Request(url);
+  const hit = cache && (await cache.match(req));
+  if (hit) return hit.json();
+  count('out:status');
+  const res = await fetch(url, { headers: { 'user-agent': UA, accept: 'application/json' }, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+  if (!res.ok) throw new Error(`LiftRadar ${res.status}`);
+  const body = await res.text();
+  const data = JSON.parse(body);
+  if (cache) await cache.put(req, new Response(body, { headers: { 'content-type': 'application/json', 'cache-control': `public, max-age=${LIFTRADAR_TTL_S}` } }));
+  return data;
+}
+
+/**
+ * Our mountain's lifts and runs from one or more LiftRadar files (a linked area can have several), in the same shape as
+ * normaliseLive. `files` is [{ key, data }], a failed file left out. The resort's own report time decides staleness
+ * (36 hours, as for mtnpowder); LiftRadar's "preparation" (being got ready, not running) counts as closed.
+ */
+export function normaliseLiftRadar(id, files, now = Date.now()) {
+  const good = files.filter((f) => f.data && Array.isArray(f.data.lifts) && f.data.lifts.length);
+  if (!good.length) return noLive(id);
+  const times = good.map((f) => Date.parse(f.data.updated_at || f.data.fetched_at)).filter(Number.isFinite);
+  const newest = Math.max(...times, -Infinity);
+  if (!Number.isFinite(newest) || now - newest > STALE_MS) return noLive(id);
+  const named = (x) => typeof x?.name === 'string' && x.name.trim();
+  const item = (x, area, at) => ({ name: x.name.trim(), area, state: LR_STATE[x.status] || 'unknown', raw: typeof x.status === 'string' ? x.status : null, at });
+  const lifts = [], trails = [], credit = [{ name: 'LiftRadar', url: `${LIFTRADAR}/` }];
+  for (const { key, data } of good) {
+    const area = titleOf(key);   // always named: a linked area may be only partly covered (Méribel without Courchevel)
+    const at = String(data.updated_at || data.fetched_at || '').slice(0, 16) || null;
+    for (const l of data.lifts.filter(named)) lifts.push(item(l, area, at));
+    for (const r of (data.slopes || []).filter(named)) trails.push({ ...item(r, area, at), groomed: false });
+    const src = httpsUrl(data.source);
+    if (src && !credit.some((c) => c.url === src)) credit.push({ name: new URL(src).hostname.replace(/^www\./, ''), url: src });
+  }
+  return { id, source: 'liftradar', fetchedAt: new Date(now).toISOString(), updatedAt: new Date(newest).toISOString(), local: null, lifts, trails, credit, assumed: false };
+}
+
+async function liftRadarStatus(id, keys, fetchLR, now) {
+  const files = await Promise.all(keys.map(async (key) => { try { return { key, data: await fetchLR(key) }; } catch { return { key, data: null }; } }));
+  if (files.every((f) => !f.data)) throw new Error('LiftRadar did not answer');
+  return normaliseLiftRadar(id, files, now);
+}
+
 /** GET /api/lift-status/<id>: from the same cached feed as the forecast's status, so no extra request goes out. */
-export async function liftStatusResponse(id, { live = LIVE_SOURCES, fetchFeed = cachedFeed, now = Date.now() } = {}) {
+export async function liftStatusResponse(id, { live = LIVE_SOURCES, fetchFeed = cachedFeed, fetchLR = cachedLiftRadar, lrIds = LIFTRADAR_IDS, now = Date.now() } = {}) {
   const headers = { 'content-type': 'application/json' };
   const feedId = Object.hasOwn(MTNPOWDER_IDS, id) ? MTNPOWDER_IDS[id] : null;
+  const lrKeys = Object.hasOwn(lrIds, id) ? lrIds[id] : null;
   try {
-    const body = !feedId || !live.includes('mtnpowder') ? noLive(id) : normaliseLive(id, await fetchFeed(feedId), now);
+    const body = feedId && live.includes('mtnpowder') ? normaliseLive(id, await fetchFeed(feedId), now)
+      : lrKeys && live.includes('liftradar') ? await liftRadarStatus(id, lrKeys, fetchLR, now)
+        : noLive(id);
     return new Response(JSON.stringify(body), { headers: { ...headers, 'cache-control': `public, max-age=${FEED_TTL_S}` } });
   } catch {
     return new Response(JSON.stringify({ error: 'The resort status service did not answer.' }), { status: 502, headers: { ...headers, 'cache-control': 'no-store' } });

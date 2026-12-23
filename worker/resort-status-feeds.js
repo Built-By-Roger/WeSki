@@ -18,4 +18,7 @@ export const MTNPOWDER_IDS = {
   'arapahoe-basin': 93,
 };
 
-export const LIVE_SOURCES = ['mtnpowder'];
+// 'liftradar': live lift and run status only (European mountains, worker/liftradar-ids.json), switched on by the owner
+// on 2026-12-23 knowing that LiftRadar's own data is CC BY 4.0 but the providers it reads may have rights of their own
+// (docs/FORECAST_SOURCES.md). Remove it here to switch it off: those mountains then say there is no live status.
+export const LIVE_SOURCES = ['mtnpowder', 'liftradar'];

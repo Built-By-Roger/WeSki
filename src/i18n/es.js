@@ -1098,4 +1098,5 @@ export default {
   2744: "Del propio estado en directo de la estación (mtnpowder.com), asociado al mapa por nombre. Las señales de los remontes y los pisteros siempre mandan.",
   2745: "cerrado según la estación",
   2746: "Cerrado según la estación (gris discontinuo)",
+  2747: "De LiftRadar (CC BY 4.0), que recoge los partes de la propia estación, asociado al mapa por nombre. Se lee unas pocas veces al día, así que puede ir horas por detrás. Las señales de los remontes y los pisteros siempre mandan.",
 };

@@ -1605,4 +1605,5 @@ export default {
   2744: "From the resort’s own status feed (mtnpowder.com), matched to the map by name. Signs at the lifts and ski patrol always win.",
   2745: "reported closed",
   2746: "Reported closed by the resort (grey dashed)",
+  2747: "From LiftRadar (CC BY 4.0), which collects the resort’s own reports, matched to the map by name. It is read a few times a day, so it can be hours behind. Signs at the lifts and ski patrol always win.",
 };

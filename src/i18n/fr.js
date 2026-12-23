@@ -1098,4 +1098,5 @@ export default {
   2744: "D’après l’état en direct de la station elle-même (mtnpowder.com), relié à la carte par le nom. Les panneaux aux remontées et les pisteurs priment toujours.",
   2745: "fermé selon la station",
   2746: "Fermé selon la station (gris en pointillés)",
+  2747: "D’après LiftRadar (CC BY 4.0), qui rassemble les bulletins de la station elle-même, relié à la carte par le nom. Il est lu quelques fois par jour et peut donc avoir des heures de retard. Les panneaux aux remontées et les pisteurs priment toujours.",
 };

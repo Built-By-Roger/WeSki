@@ -1,8 +1,9 @@
 // Live lift and run status (#656): the server's reading of the resort feed, and matching it to the map.
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { itemState, liftStatusResponse, normaliseLive } from '../worker/resort-status.js';
-import { counts, loadLiveStatus, matchLive, shutIds, STATE_LABEL, STATES } from '../src/livestatus.js';
+import { itemState, liftStatusResponse, normaliseLive, normaliseLiftRadar } from '../worker/resort-status.js';
+import { counts, liveLocalTime, loadLiveStatus, matchLive, shutIds, STATE_LABEL, STATES } from '../src/livestatus.js';
+import LIFTRADAR_IDS from '../worker/liftradar-ids.json';
 import en from '../src/i18n/en.js';
 
 const sugarbush = () => JSON.parse(readFileSync(new URL('./fixtures/forecast/status-mtnpowder-sugarbush-live.json', import.meta.url), 'utf8'));
@@ -144,5 +145,96 @@ describe('loading it in the app', () => {
   it('every state has its words in the app’s phrase list', () => {
     const phrases = new Set(Object.values(en));
     for (const k of STATES) expect(phrases.has(STATE_LABEL[k]), STATE_LABEL[k]).toBe(true);
+  });
+});
+
+// LiftRadar (liftradar.eu, CC BY 4.0): a recorded list for Hintertux, shortened to 8 lifts and 10 runs
+const hintertux = () => JSON.parse(readFileSync(new URL('./fixtures/forecast/liftradar-hintertux-details.json', import.meta.url), 'utf8'));
+const LR_NOW = Date.parse('2026-12-23T14:00:00Z');
+
+describe('LiftRadar, for European mountains', () => {
+  it('every lift and run, in the app’s states, with LiftRadar and its own source credited', () => {
+    const s = normaliseLiftRadar('hintertuxer-gletscher', [{ key: 'at/hintertux', data: hintertux() }], LR_NOW);
+    expect(s).toMatchObject({ id: 'hintertuxer-gletscher', source: 'liftradar', assumed: false, local: null, updatedAt: '2026-12-23T07:06:07.000Z' });
+    expect(s.lifts).toHaveLength(8);
+    expect(s.trails).toHaveLength(10);
+    expect(s.lifts[1]).toEqual({ name: 'Gletscherbus 1', area: 'Hintertux', state: 'open', raw: 'open', at: '2026-12-23T08:06' });
+    expect(s.lifts[0].state).toBe('closed');
+    expect(s.credit).toEqual([{ name: 'LiftRadar', url: 'https://liftradar.eu/' }, { name: 'intermaps.com', url: 'https://www.intermaps.com/' }]);
+  });
+
+  it('“preparation” is not running, so closed; an unknown word is “not clear”, never open', () => {
+    const d = hintertux();
+    d.lifts[1].status = 'preparation';
+    d.lifts[2].status = 'something_new';
+    const s = normaliseLiftRadar('x', [{ key: 'at/hintertux', data: d }], LR_NOW);
+    expect(s.lifts[1].state).toBe('closed');
+    expect(s.lifts[2].state).toBe('unknown');
+  });
+
+  it('a linked area: each file’s lifts carry its resort as the area; a failed file is left out', () => {
+    const s = normaliseLiftRadar('x', [{ key: 'at/hintertux', data: hintertux() }, { key: 'at/mayrhofen-zillertal', data: null }, { key: 'at/tux-finkenberg', data: hintertux() }], LR_NOW);
+    expect(s.lifts).toHaveLength(16);
+    expect(s.lifts[0].area).toBe('Hintertux');
+    expect(s.lifts[8].area).toBe('Tux Finkenberg');
+  });
+
+  it('stale (no report for 36 hours), empty or broken: no live status', () => {
+    expect(normaliseLiftRadar('x', [{ key: 'at/hintertux', data: hintertux() }], LR_NOW + 40 * 3600e3).assumed).toBe(true);
+    expect(normaliseLiftRadar('x', [{ key: 'at/hintertux', data: { lifts: [] } }], LR_NOW).assumed).toBe(true);
+    expect(normaliseLiftRadar('x', [{ key: 'at/hintertux', data: null }], LR_NOW).assumed).toBe(true);
+  });
+
+  it('only an https source is credited as a link', () => {
+    const d = hintertux();
+    d.source = 'javascript:alert(1)';
+    expect(normaliseLiftRadar('x', [{ key: 'at/hintertux', data: d }], LR_NOW).credit).toEqual([{ name: 'LiftRadar', url: 'https://liftradar.eu/' }]);
+  });
+
+  it('the endpoint: a mapped mountain reads its LiftRadar files; switched off, or all failing, it does not', async () => {
+    const lrIds = { 'hintertuxer-gletscher': ['at/hintertux'] };
+    const ok = await liftStatusResponse('hintertuxer-gletscher', { lrIds, fetchLR: async () => hintertux(), now: LR_NOW });
+    expect((await ok.json()).source).toBe('liftradar');
+    const off = await liftStatusResponse('hintertuxer-gletscher', { lrIds, live: ['mtnpowder'], fetchLR: async () => hintertux(), now: LR_NOW });
+    expect((await off.json()).assumed).toBe(true);
+    const down = await liftStatusResponse('hintertuxer-gletscher', { lrIds, fetchLR: async () => { throw new Error('down'); }, now: LR_NOW });
+    expect(down.status).toBe(502);
+    expect(down.headers.get('cache-control')).toBe('no-store');
+  });
+
+  it('the mapping file: our ids to LiftRadar files, never a mountain that has the resort’s own feed', async () => {
+    const { MTNPOWDER_IDS } = await import('../worker/resort-status-feeds.js');
+    const places = new Set(JSON.parse(readFileSync(new URL('../public/data/index.json', import.meta.url), 'utf8')).map((p) => p.id));
+    for (const [id, keys] of Object.entries(LIFTRADAR_IDS)) {
+      expect(places.has(id), id).toBe(true);
+      expect(Object.hasOwn(MTNPOWDER_IDS, id), id).toBe(false);
+      for (const k of keys) expect(k).toMatch(/^[a-z]{2}\/[a-z0-9-]{1,60}$/);
+    }
+  });
+
+  it('the update time is shown in the mountain’s own time zone', () => {
+    expect(liveLocalTime({ updatedAt: '2026-12-23T07:06:07.000Z' }, 'Europe/Vienna')).toBe('2026-12-23T08:06');
+    expect(liveLocalTime({ updatedAt: '2026-12-23T07:06:07.000Z' }, 'Europe/Helsinki')).toBe('2026-12-23T09:06');
+    expect(liveLocalTime({ local: '2026-12-23T11:59', updatedAt: 'x' }, 'Europe/Vienna')).toBe('2026-12-23T11:59');
+  });
+
+  it('the app keeps only https credits with short names', async () => {
+    const body = { id: 'x1', source: 'liftradar', assumed: false, lifts: [], trails: [], credit: [{ name: 'ok', url: 'https://a.example/' }, { name: 'bad', url: 'javascript:x' }, { name: 3, url: 'https://b.example/' }] };
+    const s = await loadLiveStatus('x1', async () => ({ ok: true, json: async () => body }));
+    expect(s.credit).toEqual([{ name: 'ok', url: 'https://a.example/' }]);
+  });
+});
+
+
+describe('European list names', () => {
+  it('a leading number, seat count or lift kind is dropped before matching; a different lift stays apart', () => {
+    const R = { id: 'eu', lifts: ['Grand Frémoux', 'Essert', 'Priedröflift', 'Sommerberg', 'Les Luys - Pas de Maimbré', 'Marienbergbahn I', 'Marienbergbahn II'].map((name, id) => ({ id, name })), trails: [{ id: 0, name: 'Talabfahrt' }] };
+    const st = { id: 'eu', assumed: false, lifts: ['TK GRAND FREMOUX', "TC DE L'ESSERT", '14 Priedröflift', '8er Sommerberg', '2 • Les Luys - Pas de Maimbré', 'B1 Marienbergbahn I', 'B2 Marienbergbahn II', 'TK a corde du BRION'].map((name) => ({ name, state: 'open' })), trails: [{ name: '1a Talabfahrt', state: 'closed' }] };
+    const m = matchLive(R, st);
+    expect([...m.lift.keys()].sort()).toEqual([0, 1, 2, 3, 4, 5, 6]);
+    expect(m.lift.get(5).name).toBe('B1 Marienbergbahn I');
+    expect(m.lift.get(6).name).toBe('B2 Marienbergbahn II');
+    expect(m.trail.get(0).state).toBe('closed');
+    expect(m.unmatched).toEqual(['TK a corde du BRION']);
   });
 });
