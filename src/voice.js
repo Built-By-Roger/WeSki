@@ -61,6 +61,8 @@ export class Guide {
       const what = next ? t('{0}, then {1}.', first, phrase(next, this.fmt, true)) : t('{0}.', first);
       const time = mins === 1 ? t('1 minute to {0}.', nav.name) : t('{0} minutes to {1}.', mins, nav.name);
       out.push(`${nav.rerouted ? t('Rerouting.') + ' ' : ''}${what} ${time}${caution(cur)}`);
+      // the way on from the destination is above the limit (#665): said once, when spoken directions start
+      if (nav.wayOn && once('way on:' + nav.name)) out.push(t('Caution: the way on from {0} is above your limit.', nav.name));
       return out;
     }
     const lead = Math.min(160, Math.max(35, v * LEAD_S + GPS_SLACK));

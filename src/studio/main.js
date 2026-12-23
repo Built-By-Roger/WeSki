@@ -10,6 +10,7 @@ import { nameClash } from './apply.js';
 import { publicLayers, ownLayers } from './layers.js';
 import { describeEdit, US_LEVELS, COLOUR_CLASSES, LIFT_KINDS } from './apply.js';
 import { createDraftSaver } from './draft.js';
+import { unlistedNote } from '../ontrail.js';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -283,7 +284,8 @@ function renderSel() {
   if (hidden) flags.push(`<div class="flag grey">Hidden from the app: ${esc(hidden)}</div>`);
   if (!lift && item.ok) flags.push('<div class="flag ok">Rating matches the resort\'s own list</div>');
   if (!lift && item.u) flags.push('<div class="flag warn">No rating anywhere: the map guesses</div>');
-  if (!lift && item.unl) flags.push('<div class="flag">Connecting piece: not on the resort\'s trail list</div>');
+  const unl = lift ? null : unlistedNote({ ...item, name: nameOf(item, false) });
+  if (unl) flags.push(`<div class="flag">${esc(unl)}</div>`);
   if (!lift && (item.own || ratingOf(item))) flags.push('<div class="flag own">Rated in the Map Studio</div>');
 
   let html = `<h3>${esc(name || (lift ? 'Unnamed lift' : 'Unnamed run'))}</h3><p class="facts">${facts.join(' · ')}</p>${flags.join('')}`;

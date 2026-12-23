@@ -82,7 +82,13 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
 - Config `links` take a third element `"hike"`: `["<lift> (top)", "trail:X", "hike"]` walks from the lift end to the
   top of X (both ways), for hike-to terrain (Keystone's bowls, Park City's Jupiter and Pinecone ridges, Whiteface's
   Slides). Directions show it as a walk.
-- `two_way_lifts` in a resort config marks a lift that carries skiers both ways (Zermatt's Rote Nase).
+- `two_way_lifts` in a resort config marks a lift that carries skiers both ways (Zermatt's Rote Nase). OpenStreetMap's
+  `oneway=no` counts too, except with `oneway:conditional=yes @ winter` (Kappl's Alblittbahn: one-way in winter).
+- Lifts directions never use as drawn (#662, `src/routing.js`, on live maps without a rebuild): a carpet or surface lift
+  named for tubing, sledding or tobogganing (`NOT_FOR_SKIERS`, the same words `tools/pipeline.py` marks isolated) is
+  never ridden, unless its name also says skiing, beginners or a connection (a lift shared with sledders), and a drag lift or carpet climbing more than 10% of its length is never ridden down, whatever its tags
+  say. Real ski lifts marked `isolated` for another reason, and flat connecting tows, work as before. The build leaves
+  out summer toboggan runs and alpine coasters drawn as lifts, and lifts tagged `seasonal=summer`.
 - `lift_boarding` in a resort config marks a lift that skiers also board partway along its line (#628):
   `{"<OpenStreetMap way id>": {"at": [lon, lat], "why": "..."}}`, optional `"reach"` (metres, default 110). The build
   adds a one-way piece of that lift from the point on the line nearest `at` to the top (`f` on the edge: its share of
