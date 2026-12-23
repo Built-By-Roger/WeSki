@@ -539,7 +539,7 @@ Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Yawata H
 3-5 Pigadia (`3-5-3-5-pigadia`),
 Hakuba 47 (`47-hakuba-47`),
 Aeschiallmend (`aeschiallmend`),
-Aizukogen Nango (`aizukogen-nango`),
+Aizukogen Nango (`aizukogen-nango`, one long run harder, on the preview),
 Altay Alps (`altay-alps`),
 Amden Arvenbüel (`amden-arvenbuel`),
 Amihari Onsen (`amihari-onsen`),
