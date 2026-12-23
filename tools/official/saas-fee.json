@@ -90,6 +90,22 @@
    "source": "OpenStreetMap (piste:difficulty advanced); the resort's own open-lifts page and piste map do not list a run of this name",
    "date": "2026-12-22",
    "method": "the live map had it red with no resort source behind it; today's build takes OpenStreetMap's black, the harder rating, and it is not made easier without a resort source (owner item: which numbered piste this is)"
+  },
+  {
+   "run": "unnamed link at Mittelallalin",
+   "from": 1,
+   "to": 2,
+   "way": "779858378",
+   "source": "Saas-Fee's own piste map (www.saas-fee.ch, Pistenplan-23-24.jpg)",
+   "date": "2026-12-23",
+   "method": "line colour, placed by the two lift pairs",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the map and a plan without levels, not told the first reading",
+    "date": "2026-12-23",
+    "read": "red (fairly sure)"
+   }
   }
  ],
  "lifts_explained": {
@@ -103,7 +119,8 @@
  "way_ratings": {
   "30724106": 2,
   "31727906": 2,
-  "779855681": 2
+  "779855681": 2,
+  "779858378": 2
  },
- "way_ratings_note": "Ritzi (04a, three pieces) stays red, as OpenStreetMap had it and the live map shows it: the resort lists it without a colour and its line cannot be told apart from the blue and red lines beside it on the 2023-24 piste map (checked 2026-12-22). A rebuild had made it blue"
+ "way_ratings_note": "Ritzi (04a, three pieces) stays red, as OpenStreetMap had it and the live map shows it: the resort lists it without a colour and its line cannot be told apart from the blue and red lines beside it on the 2023-24 piste map (checked 2026-12-22). A rebuild had made it blue. 779858378 (unnamed) is the red link from the top of the lower lift pair at Mittelallalin to the junction with 18."
 }

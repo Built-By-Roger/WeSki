@@ -226,9 +226,10 @@
   "30292339": 4,
   "130857907": 4,
   "846964840": 4,
-  "239913981": 4
+  "239913981": 4,
+  "1311815202": 2
  },
- "way_ratings_note": "Read off the panorama by place. 88218276 (Sportabfahrt at Falschbach): the black line 41. 846964838 and 1016734479: the red lower 18, printed Sportabfahrt; 106413553 and 1016734481: the blue upper 18. 50806024 (Red 20): in the Kapauns bowl, where every line except 20a is red. The two Hochalmkar pieces with number 53, and the one with 52, keep the harder red of their numbers. 30292339, 130857907, 846964840 and 239913981 (unnamed): the dashed line printed Skiroute from Kreuzwiesenalm down to the Funty-Piste, so a ski route. The Funty-Piste is OpenStreetMap's Skiweg Zell am Ziller.",
+ "way_ratings_note": "Read off the panorama by place. 88218276 (Sportabfahrt at Falschbach): the black line 41. 846964838 and 1016734479: the red lower 18, printed Sportabfahrt; 106413553 and 1016734481: the blue upper 18. 50806024 (Red 20): in the Kapauns bowl, where every line except 20a is red. The two Hochalmkar pieces with number 53, and the one with 52, keep the harder red of their numbers. 30292339, 130857907, 846964840 and 239913981 (unnamed): the dashed line printed Skiroute from Kreuzwiesenalm down to the Funty-Piste, so a ski route. The Funty-Piste is OpenStreetMap's Skiweg Zell am Ziller. 1311815202 (unnamed) is the foot of the red race line that comes down to the Gerlosstein top station.",
  "same_as": {
   "18 Sportabfahrt": "Sportabfahrt"
  },
@@ -282,6 +283,22 @@
    "source": "the resort's own winter panorama 2026/27 (zillertalarena.com, ZilleralArena-Winterpanorama-2627.pdf)",
    "date": "2026-12-23",
    "method": "dashed line with the label Skiroute; read twice, the second time blind"
+  },
+  {
+   "run": "unnamed, foot of the race line at Gerlosstein",
+   "from": 1,
+   "to": 2,
+   "way": "1311815202",
+   "source": "the resort's own winter panorama 2026/27 (zillertalarena.com, ZilleralArena-Winterpanorama-2627.pdf)",
+   "date": "2026-12-23",
+   "method": "line colour, placed by the Gerlosstein top station",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the map and a plan without levels, not told the first reading",
+    "date": "2026-12-23",
+    "read": "red (fairly sure)"
+   }
   }
  ],
  "hide": {

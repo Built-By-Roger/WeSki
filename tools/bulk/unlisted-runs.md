@@ -16,6 +16,9 @@ check lists the ones shown green or blue, named and unnamed, and compares each b
    lines beside a suspect too.
 4. The map does not draw the line, or not clearly: change nothing and write it down as not settled.
 
+The script misses a run that takes the level of a similar name ("Lower Retirement" from "Retirement"): it counts as
+covered. Compare by hand the green and blue names that are not on the list word for word.
+
 Two limits:
 - **A blind second reader for every change.** Give the reader the resort's map and a plan with the lines marked by
   letters, without our levels and without your own reading. Where the two readings differ, nothing changes.
@@ -52,7 +55,7 @@ Not settled, left as they are:
 - Sun Peaks: the last 410 m of 7 Mile Road below the Burfield chair (1178206874) are not drawn on the map.
 - Smugglers' Notch: the last 126 m to the Madonna lifts (904498968) are not clearly drawn, and the green Meadowlark
   ends on them too.
-- Nax: Baby Dzorniva (918328530) and its lift are not on the current map.
+- Nax: Baby Dzorniva (918328530): settled later the same day, red (`unlisted-runs-ne1.md`).
 - Mount Ashland (Boundary Line), Powder Mountain (Buckshot), Pebble Creek (Side Track), Nub's Nob (Jane O. Trail) and
   Red Mountain (Eureka!, Molly's): the name is not printed on the resort's map.
 - Zao Onsen: three pieces carry the name "*" (488305000, 488305005, 488305033); drop it at the next rebuild.

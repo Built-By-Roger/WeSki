@@ -64,5 +64,27 @@
   "Téléski secteur débutant base",
   "Téléski secteur débutant sommet"
  ],
- "lifts_source": "lemassif.com/fr/montagne/hiver/remontees-pistes-et-damage, read 2026-12-20 (the 2024 trail map shows the lifts by letter only)"
+ "lifts_source": "lemassif.com/fr/montagne/hiver/remontees-pistes-et-damage, read 2026-12-20 (the 2024 trail map shows the lifts by letter only)",
+ "way_ratings": {
+  "198707290": 2
+ },
+ "way_ratings_note": "Unnamed on OpenStreetMap, read by place: 198707290 lies beside the top of La Misaine and ends on it; everything the map draws there is a single black diamond.",
+ "changes": [
+  {
+   "run": "unnamed, beside the top of La Misaine",
+   "from": 1,
+   "to": 2,
+   "way": "198707290",
+   "source": "Le Massif's own trail map 2024 (lemassif.com, P-7856-LeMassif-Carte des pistes 2024-WEB.pdf)",
+   "date": "2026-12-23",
+   "method": "by place between La Misaine and L'Anguille",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the map and a plan without levels, not told the first reading",
+    "date": "2026-12-23",
+    "read": "black diamond, the top of La Misaine (fairly sure)"
+   }
+  }
+ ]
 }

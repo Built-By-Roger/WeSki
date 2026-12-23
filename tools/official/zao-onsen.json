@@ -17,5 +17,62 @@
  "scheme": "colour",
  "keep_ways": {
   "888270038": "unnamed piece the lift network needs (hiding it failed the connection tests)"
- }
+ },
+ "way_ratings": {
+  "888270048": 3,
+  "888270058": 2,
+  "888270067": 2,
+  "20888270067": 0
+ },
+ "way_ratings_note": "Unnamed on OpenStreetMap, read by place: 888270048 beside Chuo No.2 Pair has the black arrow. 888270058 is the Utopia slope between the two tree islands, red arrow. 888270067 is the side branch at the top of the Omori Giant Course: red arrow down to the bend, green from there; 20888270067 is the green lower part, cut there by split_ways in the config. 888270064 has no arrow of its own and keeps its level.",
+ "changes": [
+  {
+   "run": "unnamed, beside Chuo No.2 Pair",
+   "from": 2,
+   "to": 3,
+   "way": "888270048",
+   "source": "Zao Onsen 2025-26 trail map (the source above)",
+   "date": "2026-12-23",
+   "method": "black arrow, placed by the lift",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 3,
+    "by": "a helper given only the map and a plan without levels, not told the first reading",
+    "date": "2026-12-23",
+    "read": "black (sure)"
+   }
+  },
+  {
+   "run": "unnamed, Utopia slope",
+   "from": 0,
+   "to": 2,
+   "way": "888270058",
+   "source": "Zao Onsen 2025-26 trail map (the source above)",
+   "date": "2026-12-23",
+   "method": "red arrow between the two tree islands",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the map and a plan without levels, not told the first reading",
+    "date": "2026-12-23",
+    "read": "red (fairly sure)"
+   }
+  },
+  {
+   "run": "unnamed, side branch of the Omori Giant Course, above the bend",
+   "from": 0,
+   "to": 2,
+   "way": "888270067",
+   "source": "Zao Onsen 2025-26 trail map (the source above)",
+   "date": "2026-12-23",
+   "method": "red arrow down to the bend",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the map and a plan without levels, not told the first reading",
+    "date": "2026-12-23",
+    "read": "red above the bend, green below (fairly sure)"
+   }
+  }
+ ]
 }
