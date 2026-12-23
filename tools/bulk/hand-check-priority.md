@@ -514,12 +514,12 @@ Bublava (`bublava`, stays as live, no permitted source (the resort's sites do no
 Ski Center Stara planina (`center-stara-planina`, done, corrected copy on the preview (children's park blue)).
 
 Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Antagnod (`antagnod`, done, corrected copy on the preview (carpet runs green to blue)),
-Ski areál Kyčerka (`areal-kycerka`),
+Ski areál Kyčerka (`areal-kycerka`, children's pieces blue, corrected copy on the preview),
 Bouřňák (`bournak`, checked against the resort's table, no change),
-Cerkno (`cerkno`),
+Cerkno (`cerkno`, stays as live, no permitted source (the resort's sites could not be read or refuse AI agents)),
 Deštné v Orlických horách (`destne-v-orlickych-horach`, checked against the resort's map, no change),
 Biberwier - Marienberg (`biberwier-marienberg`, harder in places, corrected copy on the preview),
-Ski centrum Drozdovo (`centrum-drozdovo`),
+Ski centrum Drozdovo (`centrum-drozdovo`, stays as live, no permitted source (the resort's sites do not answer)),
 Imajo 365 (`365-imajo-365`, one part harder, corrected copy on the preview),
 Brunni-Haggenegg (`brunni-haggenegg`, harder in places, corrected copy on the preview),
 Col de Marcieu (`col-de-marcieu`, checked against the resort's plan, no change).
