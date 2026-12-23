@@ -1,6 +1,6 @@
 {
- "source": "Banff Sunshine 2024-26 Lookout Mountain, Mount Standish and Goat's Eye maps (skimap.org 30187, 30239, 30238, the resort's own maps)",
- "fetched": "2026-12-14",
+ "source": "Banff Sunshine's own lifts and trails report (www.skibanff.com, read 2026-12-23); its own Mount Standish map draws the upper part of Standish blue and both lower branches black; 119 of 128 runs agree with it. The rest from: Banff Sunshine 2024-26 Lookout Mountain, Mount Standish and Goat's Eye maps (skimap.org 30187, 30239, 30238, the resort's own maps)",
+ "fetched": "2026-12-23",
  "runs": {
   "Afterburner": 2,
   "Angel Flight": 2,
@@ -99,7 +99,7 @@
   "Springhill": 0,
   "Stampede": 3,
   "Stampeders Way": 1,
-  "Standish": 1,
+  "Standish": 2,
   "Standish Face": 2,
   "Star Trek": 2,
   "Strawberry Face": 1,
@@ -129,7 +129,8 @@
   "Wolverine Liftline": 2,
   "World Cup Downhill": 1,
   "Yellowhead North": 1,
-  "Boutry's Bowl": 1
+  "Boutry's Bowl": 1,
+  "Glade Runner": 2
  },
  "blue_black": [],
  "lifts": [
@@ -144,5 +145,21 @@
   "Teepee Town Luxury Express Quad",
   "Wawa Quad",
   "Wolverine Express Quad"
+ ],
+ "changes": [
+  {
+   "run": "Standish",
+   "from": 1,
+   "to": 2,
+   "source": "Banff Sunshine's own lifts and trails report (www.skibanff.com, read 2026-12-23); its own Mount Standish map draws the upper part of Standish blue and both lower branches black",
+   "date": "2026-12-23"
+  },
+  {
+   "run": "Glade Runner",
+   "from": null,
+   "to": 2,
+   "source": "Banff Sunshine's own lifts and trails report (www.skibanff.com, read 2026-12-23); its own Mount Standish map draws the upper part of Standish blue and both lower branches black",
+   "date": "2026-12-23"
+  }
  ]
 }
