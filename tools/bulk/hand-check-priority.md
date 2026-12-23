@@ -513,7 +513,7 @@ Bílá, Bila (`bila-bila`, done, no change),
 Bublava (`bublava`, stays as live, no permitted source (the resort's sites do not answer)),
 Ski Center Stara planina (`center-stara-planina`, done, corrected copy on the preview (children's park blue)).
 
-Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Antagnod (`antagnod`),
+Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Antagnod (`antagnod`, done, corrected copy on the preview (carpet runs green to blue)),
 Ski areál Kyčerka (`areal-kycerka`),
 Bouřňák (`bournak`),
 Cerkno (`cerkno`),
