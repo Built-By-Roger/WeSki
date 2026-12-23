@@ -513,3 +513,12 @@ Third ten, 2026-12-23:
 
 Fourth ten, claimed 2026-12-23 (ne2): hohenbogen, harpefossen-skisenter, kaimaktsalan, kartepe, laye,
 hallingskarvet-skisenter, heutal, jaunpass, ljosland-skisenter, gautefall-skisenter.
+
+- Harpefossen: way 1119393843 blue to red (its lower part is run 12); preview copy 5cf0c4125215.
+- Gautefall: Knerten green to blue, way 1126006522 red to black (run 1 or 2, not told apart, the harder);
+  preview copy 2e67409fde37.
+- Hallingskarvet, Hohenbogen, Kaimaktsalan, Laye and Jaunpass: live agrees with the resort's map.
+- Not checked, live ratings stay:
+  - Heutal: the resort's own map (www.natursport-heutal.at) shows the ski area in one colour, with no levels.
+  - Ljosland: robots.txt names ClaudeBot.
+  - Kartepe: the address tried is for sale; the resort's own site not found.
