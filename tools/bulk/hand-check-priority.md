@@ -609,8 +609,9 @@ Files that still rest on Intermaps on main, and the branch whose version replace
 Claimed 2026-12-23 (ne2), from the A to E list: dalirnir-tveir, de-du-mont-bellevue, degersheim,
 divisadero-formerly-cerro-el-fraile, echo-valley-nagano-prefecture, edelweis, elatohori, eschenlohe-auf-der-rieder.
 
-- Mont-Bellevue (Sherbrooke): seven ways rated too easy, six of them green where the resort says difficult (runs 2, 3A,
-  3B, 4 and those west of it); raised to black; preview copy 8155a8a33e90. Next rebuild: split 2 and 4 where the green runs join.
+- Mont-Bellevue (Sherbrooke): seven ways rated too easy, six of them green where the resort says difficile (runs 2, 3A,
+  3B, 4 and those west of it). First raised to black (8155a8a33e90) from a misread sign: the map shows a dark blue
+  square, so they are blue; preview copy b4c846d3783a. In Quebec difficile = blue, très difficile = black. Next rebuild: split 2 and 4 where the green runs join.
 - Not checked, live ratings stay:
   - Dalirnir tveir (Ísafjörður): the resort's site describes the slopes but gives no level per run and no map.
   - Degersheim: the resort's robots.txt names Claude, so its site was not used.
@@ -626,7 +627,8 @@ Ten more from the A to C list, 2026-12-23 (ne2):
 - Raised in preview copies: chateraise-valley-koumi 9744f93831a9 (F Mönch and H, green to red), avers e35b4e19ceb9
   (Tscheischa to Cavetta, red to black), bugnenets-savagnieres 44f57546b782 (lower Stade, red to black; way 331593239 is
   Savagnières or Perrotte, not certain, so black).
-- Agree with live: bankut-siklub, cienkow, centrum-kozinec. Buron: live is as hard as the resort or harder.
+- Bankut: run 5 is easy in the list and blue on the drawing but red in the table printed on the map; the harder, red.
+- Agree with live: cienkow, centrum-kozinec. Buron: live is as hard as the resort or harder.
 - Not checked, live ratings stay:
   - Brezovica: the resort's page www.brezovica-ski.net/cable-cars-and-slopes redirects to a "construction" page.
   - Budor: visitbudor.no says five easy runs, with no level per run and no downhill map.

@@ -7,7 +7,7 @@
   "2": 3,
   "3": 2,
   "4": 2,
-  "5": 1,
+  "5": 2,
   "6": 1
  },
  "way_ratings": {
@@ -15,7 +15,7 @@
   "317075731": 3,
   "317075733": 2,
   "317075732": 2,
-  "317075729": 1,
+  "317075729": 2,
   "317075720": 1,
   "317075721": 1,
   "317075730": 1,
@@ -23,7 +23,9 @@
   "964282052": 1,
   "317075723": 1
  },
- "way_ratings_note": "Matched by position. The map is drawn from the north, so west is on its right. 317075735 is run 1 and 317075731 run 2 (nehéz, black); 317075733 is 3 and 317075732 is 4 (közepes, red); 317075729 is 5 (könnyű); the rest is 6, which goes round everything (könnyű, blue). Run 5 is easy in the list and blue on the map, but its row in the table printed on the map is red, next to the red rows of 3 and 4; kept blue as on live.",
+ "way_ratings_note": "Matched by position. The map is drawn from the north, so west is on its right. 317075735 is run 1 and 317075731 run 2 (nehéz, black); 317075733 is 3 and 317075732 is 4 (közepes, red); 317075729 is 5; the rest is 6, which goes round everything (könnyű, blue). Run 5 is easy in the list and blue on the map, but its row in the table printed on the map is red, next to the red rows of 3 and 4; the club's own map disagrees with itself, so the harder, red, is kept.",
  "notes": "For the next rebuild: give the runs their numbers. 7 (sledging and skiing, 170 m) and the practice slope 8 are not on our map.",
- "changes": []
+ "changes": [
+  "317075729 (run 5): blue to red"
+ ]
 }
