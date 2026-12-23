@@ -137,14 +137,17 @@ export class Router {
       this._addPieces(e.k === 'x' && geo ? { ...e, jp: this._joinProfile(e) } : e);
     }
     if (geo) {
-      // A join no steeper than a run it links counts as that run's level (the easiest such run); one steeper than every
-      // run it links is rated by its own steepness (JOIN_DEG) and marked `harder`.
+      // A join no steeper than a run it links, or filling a gap in one run, counts as that run's level (the easiest such
+      // run); one steeper than every run it links is rated by its own steepness (JOIN_DEG) and marked `harder`.
       const runs = new Map(), mark = (n, r) => (runs.get(n) || runs.set(n, new Set()).get(n)).add(r);
       for (const e of this.edges) if (e.k === 'p') { mark(e.a, e.r); mark(e.b, e.r); }
       for (const e of this.edges) {
         if (e.k !== 'x' || !e.jp) continue;
-        const like = [...new Set([...(runs.get(e.a) || []), ...(runs.get(e.b) || [])])]
-          .filter((r) => this._runPitch(r) >= e.jp.pitch).map((r) => this.level(r));
+        const ra = [...(runs.get(e.a) || [])], rb = [...(runs.get(e.b) || [])];
+        // a join filling a gap in one run's line (the same run at both ends) is that run, however steep the gap reads
+        const same = (r, q) => r === q || (!!this.resort.trails[r]?.name && this.resort.trails[r].name === this.resort.trails[q]?.name);
+        const gap = ra.filter((r) => rb.some((q) => same(r, q)));
+        const like = [...new Set([...ra, ...rb])].filter((r) => gap.includes(r) || this._runPitch(r) >= e.jp.pitch).map((r) => this.level(r));
         const own = joinLevel(e.jp.pitch);
         e.jp.lvl = like.length ? Math.min(own, ...like) : own;
         e.jp.harder = !like.length;

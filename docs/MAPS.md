@@ -115,19 +115,22 @@ edge `k: 'x'`). Directions measure each join on the terrain along its whole line
 
 - A join that climbs more than 5 m the way it is travelled is walked (a walk step, drawn as walking, 6 s per metre
   climbed); one that climbs more than 40 m is not used.
-- A join no steeper (steepest 30 m) than a run at either end counts as that run's level, the easiest such run.
+- A join no steeper (steepest 30 m) than a run at either end, or one filling a gap in a single run's line (the same
+  run at both ends), counts as that run's level, the easiest such run.
   One steeper than every run it links is rated by its own steepness: up to 25° the easiest level (green, or blue on
   a European map), 35° the next, 45° the third, steeper the hardest (`JOIN_DEG`; 20/30/38 cut off a green run at La
   Clusaz in the comparison). Such a join longer than 50 m above the skier's limit is left out for that skier. Any other
   join above the limit (a short one where a lift ends beside its run, or one rated like its runs) is used only when
   nothing else works, costed like a run above the limit, and the route's "above your limit" warning names it "a link
   off the marked runs". The comparison showed why: at Telluride a 72 m join as steep as the blue runs at both ends was
-  the only way on for a green skier already sent down those blues, and at Sölden a 53 m join of 21° on green run 50
-  is no steeper than run 50 itself.
+  the only way on for a green skier already sent down those blues; at Sölden a 53 m join of 21° on green run 50
+  is no steeper than run 50 itself; and at SkiWelt a 79 m gap in the practice slope "33 Übungslift Salvista" reads
+  28° on the terrain but is the only way down from that practice lift.
+- Comparison on the 120 busiest mountains (`tools/bulk/hand-check-priority.md`), every lift top to every lift bottom
+  at all four limits, 658,471 routes: see the PR for #657.
 - A join of 50 m or more, or one above the limit, is its own step: "Link 200 m off the marked runs", spoken the same
   way. Shorter ones are folded into the step before, as they were.
-- Without terrain (some tests) joins behave as before. Comparison of routes before and after on the busiest mountains:
-  PR for #657.
+- Without terrain (some tests) joins behave as before.
 
 ## Building a resort by hand
 

@@ -87,6 +87,16 @@ describe('ski joins measured on the terrain (#657)', () => {
     expect(r.over).toEqual([]);
   });
 
+  it('a join filling a gap in one run counts as that run, however steep the gap reads (SkiWelt, practice slope)', () => {
+    // the run before and after the join is the same green run: a 39 degree gap in its line stays green
+    const { R } = map({ len: 200, drop: 160 });
+    R.trails[1].name = 'Top Run';
+    const geo = { elev: (x, y) => (Math.abs(y - 1500) < 1 && x >= 0 && x <= 200 ? 1300 - (160 * x) / 200 : 1300) };
+    const r = new Router(R, geo).route({ node: 2 }, { node: 0 }, at(0));
+    expect(r.ok).toBe(true);
+    expect(r.over).toEqual([]);
+  });
+
   it('… and the route takes a listed run instead when there is one', () => {
     const { router } = map({ len: 200, drop: 160, other: true });
     const r = router.route({ node: 2 }, { node: 0 }, at(0));
