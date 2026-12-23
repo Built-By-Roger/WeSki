@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { Router } from '../src/routing.js';
 import { wayOnWarning } from '../src/routesteps.js';
 import { Guide } from '../src/voice.js';
@@ -50,5 +51,46 @@ describe('the way on from a destination (#665)', () => {
     const nav = { route, name: 'Hut', fresh: true, wayOn: { title: 'x', text: 'y' } };
     expect(g.update(nav, 5).join(' ')).toMatch(/Caution: the way on from Hut is above your limit\./);
     expect(g.update({ ...nav, fresh: true }, 5).join(' ')).not.toMatch(/way on/);
+  });
+  // a short harder piece must not win over a long easy way: Vail's Lionshead Catwalk, 358 m of Born Free against 1.2 km
+  const detour = (wall, extra = {}) => {
+    const M = map(false);
+    M.graph.edges[2].len = wall;
+    M.graph.edges.push({ a: 2, b: 0, k: 'p', r: 2, len: 9000, pts: M.graph.edges[2].pts });
+    Object.assign(M.trails[1], extra);
+    return M;
+  };
+  it('a long easy way counts, even where a short harder one is quicker', () => {
+    const M = detour(60, { d: 1 }), r = new Router(M);
+    expect(r.route({ node: 2 }, { node: 0 }, green).over.length).toBe(1);       // an ordinary route takes the short one
+    const w = r.wayOn({ node: 2 }, green);
+    expect(w.over).toEqual([]);
+    expect(w.steps.map((s) => s.name)).toEqual(['Path']);
+    expect(wayOnWarning(M, w, 0, metres)).toBe(null);
+  });
+  it('the easy way is not counted when it is closed', () => {
+    const M = detour(60, { d: 1 });
+    expect(new Router(M).wayOn({ node: 2 }, { ...green, closed: new Set(['t2']) }).over.map((s) => s.name)).toEqual(['Wall']);
+  });
+  it('a way inside the limit that climbs or is a long walk does not take the warning away', () => {
+    const M = detour(60, { d: 1 }), e = M.graph.edges.at(-1);
+    M.graph.nodes.push([600, 300, 1265]);                                       // 15 m above the place, then down
+    e.a = 3; M.graph.edges.push({ a: 3, b: 2, k: 'p', r: 2, len: 500, pts: [600, 300, 300, 600] });
+    expect(new Router(M).wayOn({ node: 2 }, green).over.map((s) => s.name)).toEqual(['Wall']);
+    const W = map(false), walk = (len) => { W.trails[1].d = 1; W.graph.edges[3] = { a: 2, b: 0, k: 'w', bi: true, len, pts: [300, 600, 0, 0] }; W.graph.edges[2].len = 5; return new Router(W).wayOn({ node: 2 }, green).over.length; };
+    expect([walk(90), walk(400)]).toEqual([0, 1]);
+  });
+  it('less than 10 m above the limit is no warning', () => {
+    const at = (len) => { const M = map(false); M.graph.edges[2].len = len; return wayOnWarning(M, new Router(M).wayOn({ node: 2 }, green), 0, metres); };
+    expect(at(9)).toBe(null);
+    expect(at(11).text).toContain('11 m above your limit');
+  });
+  it('riding a two-way chair down is no easy way on, riding a gondola down is', () => {
+    const two = (kind) => { const M = map(false); Object.assign(M.lifts[0], { kind }); M.graph.edges[0].bi = true; return new Router(M).wayOn({ node: 1 }, green).over.map((s) => s.name); };
+    expect(two('chair')).toEqual(['Wall']);
+    expect(two('gondola')).toEqual([]);
+  });
+  it('the panel keeps the warning at the destination, where the skier has to leave', () => {
+    expect(readFileSync('src/main.js', 'utf8')).toMatch(/if \(nav\.wayOn && r\) html \+=/);
   });
 });

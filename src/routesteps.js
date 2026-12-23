@@ -27,12 +27,16 @@ export function overWarning(R, r, maxDiff, fmtDist) {
   return { title: `No ${lim}-only way there`, text: `The only route includes ${dist} above your limit: ${names.join(', ')}. Everything else stays within it.` };
 }
 
+const WAY_ON_MIN = 10;   // metres above the limit: less is where two lines meet, not a run to ski
+
 /** Warning shown before the start when the only way on from the destination to a lift is above the limit (#665):
- *  w is Router.wayOn() for the destination. null when the way on stays within the limit or there is none. */
+ *  w is Router.wayOn() for the destination. null when the way on stays within the limit (or is above
+ *  it for less than WAY_ON_MIN) or there is none. */
 export function wayOnWarning(R, w, maxDiff, fmtDist) {
-  if (!w?.over?.length) return null;
+  const far = w?.over?.reduce((n, s) => n + s.dist, 0) || 0;
+  if (far < WAY_ON_MIN) return null;
   const names = [...new Set(w.over.map((s) => `${s.name} (${stepLevel(R, s)})`))];
-  const dist = fmtDist(w.over.reduce((n, s) => n + s.dist, 0)), lim = levelName(R, maxDiff);
+  const dist = fmtDist(far), lim = levelName(R, maxDiff);
   return {
     title: `The way on from there is above your ${lim} limit`,
     text: `From there to the nearest lift, the way on includes ${dist} above your limit: ${names.join(', ')}.`,
