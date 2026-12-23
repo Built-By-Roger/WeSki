@@ -1074,4 +1074,6 @@ export default {
   2720: "O início de sessão com a Apple ou o Google ainda não está configurado.",
   2721: "Demasiados inícios de sessão a partir desta rede. Tente novamente dentro de uma hora.",
   2722: "Email",
+  2723: "{0}, sai na estação intermédia",
+  2724: "Na estação intermédia, {0}.",
 };

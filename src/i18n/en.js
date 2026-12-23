@@ -2,7 +2,7 @@
 // {0}, {1}… are filled in by the app (a name, a number). Keep the numbers stable: change the
 // English text of a number only together with every language file.
 // Used only through t() in code (spoken directions, step text): never matched against page text.
-export const CODE_ONLY = [[135, 138], [177, 188], [567, 598], [804, 999]];
+export const CODE_ONLY = [[135, 138], [177, 188], [567, 598], [804, 999], [2723, 2724]];
 export default {
   // home screen
   1: 'Loading…',
@@ -1581,4 +1581,6 @@ export default {
   2720: "Sign in with Apple or Google is not set up yet.",
   2721: "Too many sign-ins from this network. Try again in an hour.",
   2722: "Email",
+  2723: "{0}, get off at the middle station",
+  2724: "At the middle station, {0}.",
 };

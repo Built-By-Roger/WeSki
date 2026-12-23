@@ -89,6 +89,13 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   the ride, which directions use for the ride time), and joins runs passing within `reach` of the point to it, so a run
   ending there is no longer a dead end. The point must lie within 60 m of the lift line, below the top and away from
   the stations, or the build stops. First used for Alpauris at Alpe d'Huez, boarded at its low point in the Sarenne gorge.
+- `lift_unloading` is the counterpart: a lift that skiers also get off partway, at a middle station or on a ridge (#658).
+  Same form and the same optional `"reach"`; on a lift that carries skiers both ways, `"both": true` also lets those
+  coming from the top station off there. The build adds a one-way piece of that lift from the bottom station to the point
+  (`off` on the edge, `f` its share of the ride) and joins the point to runs within `reach`, by the same rules as a lift
+  top. Directions then say "get off at the middle station". The build stops when the lift is not on the map, the point is
+  more than 60 m from its line or within 20 m of a station, or the point is not above the station the ride starts from.
+  Confirm on the resort's own map that skiers get off there. First written for Park City's Quicksilver Gondola.
 - Two runs, `["trail:A", "trail:B"]`: for a run whose top stops short of the run it leaves from (2026-11-18). A run's
   bottom: `["trail:A (bottom)", "trail:B" | "<lift> (base)"]`.
 - Config `links` that name a lift which no longer exists crash the build: remove the link.

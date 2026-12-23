@@ -7,6 +7,9 @@ const PREP_S = 25;       // early "in 300 feet…" heads-up
 
 import { t, speechLang, onLangChange } from './i18n.js';
 
+/** A lift step's text, with where to get off when that is not the top (config lift_unloading). */
+export const getOff = (s, ride) => (s.off ? t('{0}, get off at the middle station', ride) : ride);
+
 /** "ski Upper Northway", "bear left onto Taxi", "ride the Jet Triple"… (whole phrases, so each language can order them its own way) */
 export function phrase(s, fmtDist, withTurn = false) {
   const a = s.turn ?? 0, mag = Math.abs(a), left = a < 0;
@@ -16,7 +19,7 @@ export function phrase(s, fmtDist, withTurn = false) {
     return mag < 60 ? (left ? t('bear left onto {0}', s.name) : t('bear right onto {0}', s.name))
       : (left ? t('turn left onto {0}', s.name) : t('turn right onto {0}', s.name));
   }
-  if (s.kind === 'lift') return /^the /i.test(s.name) ? t('ride {0}', s.name) : t('ride the {0}', s.name);
+  if (s.kind === 'lift') return getOff(s, /^the /i.test(s.name) ? t('ride {0}', s.name) : t('ride the {0}', s.name));
   if (s.kind === 'walk') return t('walk {0}', fmtDist(s.dist));
   if (s.kind === 'offwalk') return s.to ? t('walk {0} off the trail to {1}', fmtDist(s.dist), s.to) : t('walk {0} off the trail to the finish', fmtDist(s.dist));
   if (s.kind === 'up') {
@@ -69,8 +72,11 @@ export class Guide {
       return out;
     }
     if (cur.kind === 'lift') {
-      // riding: say what to do at the top shortly before unloading
-      if (left <= 150 && once('now:' + id(1))) out.push(t('At the top, {0}.', phrase(next, this.fmt, true)) + caution(next));
+      // riding: say what to do at the top (or the middle station) shortly before unloading
+      if (left <= 150 && once('now:' + id(1))) {
+        const then = phrase(next, this.fmt, true);
+        out.push((cur.off ? t('At the middle station, {0}.', then) : t('At the top, {0}.', then)) + caution(next));
+      }
       return out;
     }
     if (left <= lead) {

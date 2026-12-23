@@ -1074,4 +1074,6 @@ export default {
   2720: "L’accesso con Apple o Google non è ancora configurato.",
   2721: "Troppi accessi da questa rete. Riprova tra un’ora.",
   2722: "Email",
+  2723: "{0}, scendi alla stazione intermedia",
+  2724: "Alla stazione intermedia, {0}.",
 };

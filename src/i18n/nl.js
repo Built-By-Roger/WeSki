@@ -1074,4 +1074,6 @@ export default {
   2720: "Inloggen met Apple of Google is nog niet ingesteld.",
   2721: "Te veel inlogpogingen vanaf dit netwerk. Probeer het over een uur opnieuw.",
   2722: "E-mail",
+  2723: "{0}, stap uit bij het middenstation",
+  2724: "Bij het middenstation, {0}.",
 };
