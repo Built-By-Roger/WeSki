@@ -2,7 +2,7 @@
 // {0}, {1}… are filled in by the app (a name, a number). Keep the numbers stable: change the
 // English text of a number only together with every language file.
 // Used only through t() in code (spoken directions, step text): never matched against page text.
-export const CODE_ONLY = [[135, 138], [177, 188], [567, 598], [804, 999], [2795, 2796]];
+export const CODE_ONLY = [[135, 138], [177, 188], [567, 598], [804, 999], [2764, 2765]];
 export default {
   // home screen
   1: 'Loading…',
@@ -1606,6 +1606,6 @@ export default {
   2745: "reported closed",
   2746: "Reported closed by the resort (grey dashed)",
   2747: "From LiftRadar (CC BY 4.0), which collects the resort’s own reports, matched to the map by name. It is read a few times a day, so it can be hours behind. Signs at the lifts and ski patrol always win.",
-  2795: "{0}, get off at the middle station",
-  2796: "At the middle station, {0}.",
+  2764: "{0}, get off at the middle station",
+  2765: "At the middle station, {0}.",
 };

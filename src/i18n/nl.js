@@ -1099,6 +1099,6 @@ export default {
   2745: "gesloten gemeld",
   2746: "Door het skigebied gesloten gemeld (grijs gestippeld)",
   2747: "Van LiftRadar (CC BY 4.0), dat de eigen berichten van het skigebied verzamelt, op naam aan de kaart gekoppeld. Het wordt een paar keer per dag gelezen en kan dus uren achterlopen. Borden bij de liften en de pistepatrouille gaan altijd voor.",
-  2795: "{0}, stap uit bij het middenstation",
-  2796: "Bij het middenstation, {0}.",
+  2764: "{0}, stap uit bij het middenstation",
+  2765: "Bij het middenstation, {0}.",
 };

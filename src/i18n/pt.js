@@ -1099,6 +1099,6 @@ export default {
   2745: "fechado segundo a estância",
   2746: "Fechado segundo a estância (cinzento tracejado)",
   2747: "Do LiftRadar (CC BY 4.0), que recolhe os boletins da própria estância, associado ao mapa pelo nome. É lido poucas vezes por dia, por isso pode estar horas atrasado. Os sinais nos elevadores e a patrulha prevalecem sempre.",
-  2795: "{0}, sai na estação intermédia",
-  2796: "Na estação intermédia, {0}.",
+  2764: "{0}, sai na estação intermédia",
+  2765: "Na estação intermédia, {0}.",
 };
