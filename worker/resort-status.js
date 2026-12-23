@@ -124,6 +124,64 @@ export async function resortStatus(id, { live = LIVE_SOURCES, fetchFeed = cached
   return normaliseMtnpowder(id, await fetchFeed(feedId), now);
 }
 
+// ---------- live lift and run status (#656, src/livestatus.js)
+// The feed's own words for a lift or run, in the few states the app shows. Anything new falls back by its first word.
+const ITEM_STATE = {
+  open: 'open', groomers_choice: 'open',
+  open_to_mid_station_only: 'partial', upper_open: 'partial', lower_open: 'partial',
+  open_ski_ride_school_only: 'school', open_ski_school_only: 'school',
+  delayed: 'hold', wind_closure: 'hold', mechanical_hold: 'hold', pending_mitigation: 'hold',
+  expected: 'expected', scheduled: 'expected',
+  closed: 'closed', closed_opens_tomorrow: 'closed', closed_race_in_progress: 'closed',
+  closed_for_season: 'season',
+};
+const GROOMED = new Set(['Yes', 'First Shift', 'Second Shift', 'Nightly']);
+export function itemState(raw) {
+  const r = String(raw || '').toLowerCase();
+  return ITEM_STATE[r] || (r.startsWith('closed') ? 'closed' : r.startsWith('open') ? 'partial' : 'unknown');
+}
+const noLive = (id) => ({ id, source: 'assumed', fetchedAt: null, updatedAt: null, local: null, lifts: [], trails: [], assumed: true });
+
+/** Every lift and run the feed lists, with its state, its area and when the resort last changed it (resort time). */
+export function normaliseLive(id, feed, now = Date.now()) {
+  const generated = toMs(feed?.LastUpdate);
+  if (!feed || !Array.isArray(feed.MountainAreas) || !Number.isFinite(generated)) return noLive(id);
+  const lifts = feed.MountainAreas.flatMap((a) => (a.Lifts || []).map((l) => ({ ...l, area: a.Name })));
+  const trails = feed.MountainAreas.flatMap((a) => (a.Trails || []).map((t) => ({ ...t, area: a.Name })));
+  // as the forecast's status, a feed nobody has changed for 36 hours in season is not trusted; here a run's change
+  // counts too, because a lift that stays open for days is not touched (Sugarbush's lifts, December 2026)
+  const newest = Math.max(...[...lifts, ...trails].map((x) => toMs(x.UpdateDate)).filter(Number.isFinite), -Infinity);
+  const settled = lifts.length > 0 && lifts.every((l) => l.StatusEnglish === 'closed_for_season');
+  if (!lifts.length || (!settled && now - newest > STALE_MS)) return noLive(id);
+  const at = (x) => (/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(String(x.UpdateDate || '')) ? String(x.UpdateDate).slice(0, 16) : null);
+  const named = (x) => typeof x.Name === 'string' && x.Name.trim();
+  return {
+    id,
+    source: 'mtnpowder',
+    fetchedAt: new Date(now).toISOString(),
+    updatedAt: new Date(generated).toISOString(),
+    local: String(feed.LastUpdate).slice(0, 16),
+    lifts: lifts.filter(named).map((l) => ({ name: l.Name.trim(), area: l.area || null, state: itemState(l.StatusEnglish), raw: l.StatusEnglish || null, at: at(l) })),
+    trails: trails.filter(named).map((t) => ({
+      name: t.Name.trim(), area: t.area || null, state: itemState(t.StatusEnglish), raw: t.StatusEnglish || null, at: at(t),
+      groomed: GROOMED.has(t.Grooming) && itemState(t.StatusEnglish) !== 'season' && generated - toMs(t.UpdateDate) <= GROOMED_WITHIN_MS && toMs(t.UpdateDate) <= generated,
+    })),
+    assumed: false,
+  };
+}
+
+/** GET /api/lift-status/<id>: from the same cached feed as the forecast's status, so no extra request goes out. */
+export async function liftStatusResponse(id, { live = LIVE_SOURCES, fetchFeed = cachedFeed, now = Date.now() } = {}) {
+  const headers = { 'content-type': 'application/json' };
+  const feedId = Object.hasOwn(MTNPOWDER_IDS, id) ? MTNPOWDER_IDS[id] : null;
+  try {
+    const body = !feedId || !live.includes('mtnpowder') ? noLive(id) : normaliseLive(id, await fetchFeed(feedId), now);
+    return new Response(JSON.stringify(body), { headers: { ...headers, 'cache-control': `public, max-age=${FEED_TTL_S}` } });
+  } catch {
+    return new Response(JSON.stringify({ error: 'The resort status service did not answer.' }), { status: 502, headers: { ...headers, 'cache-control': 'no-store' } });
+  }
+}
+
 /** GET /api/resort-status/<id> as a Response; a failed feed is a 502 and is never cached. */
 export async function statusResponse(id, deps) {
   const headers = { 'content-type': 'application/json' };
