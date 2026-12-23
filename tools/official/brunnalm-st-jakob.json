@@ -1,0 +1,28 @@
+{
+ "source": "the resort's own panorama (https://www.stjakob-ski.at/fileadmin/St_Jakob_2023_Jun23_Panorama_Ansicht.jpg), read 2026-12-23. robots.txt leaves it open. The live map on the site comes from Intermaps and was not opened",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "784894127": 2
+ },
+ "way_ratings_note": "784894127 is the piece of the red valley run T between its junction above the St. Leonhardlift and run 16.",
+ "runs_note": "All other lines were read once and have the same colour as on the live map. For the rebuild: T (red) and 16 (blue) are painted side by side along the St. Leonhardlift, but our map has one line there, 784894157, which stays blue as run 16; T is missing beside it. The hidden line 784894155 is the ski route painted as an orange dashed line.",
+ "changes": [
+  {
+   "run": "T",
+   "way": 784894127,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own panorama (https://www.stjakob-ski.at/fileadmin/St_Jakob_2023_Jun23_Panorama_Ansicht.jpg)",
+   "date": "2026-12-23",
+   "method": "read by eye on the resort's map against a true plan of our lines",
+   "first_read_by": "session",
+   "second_read": {
+    "to": 2,
+    "by": "second reader, who was not told the first reading",
+    "date": "2026-12-23"
+   }
+  }
+ ]
+}

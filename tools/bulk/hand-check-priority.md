@@ -526,7 +526,7 @@ Col de Marcieu (`col-de-marcieu`, checked against the resort's plan, no change).
 
 Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Fajtův kopec (`fajtuv-kopec`),
 Long Lake (`long-lake`),
-Brunnalm / St. Jakob (`brunnalm-st-jakob`),
+Brunnalm / St. Jakob (`brunnalm-st-jakob`, one short run harder, on the preview),
 Ådneram Skitrekk (`adneram-skitrekk`),
 Ankogel Mallnitz (`ankogel-mallnitz`),
 Charmant Hiuchi Snow (`charmant-hiuchi-snow`, three runs harder, on the preview),
