@@ -144,6 +144,39 @@ def both(path):
             os.remove(name)
 
 
+def by_key(base, ours, theirs, at=""):
+    """The merge of two versions of a ratings file, key by key. ValueError when both changed the same value differently."""
+    out = {}
+    for k in [*ours, *(k for k in theirs if k not in ours)]:
+        b, o, t = (d.get(k) for d in (base, ours, theirs))
+        if o == t or t == b:
+            v = o
+        elif o == b:
+            v = t
+        elif isinstance(o, dict) and isinstance(t, dict):
+            v = by_key(b if isinstance(b, dict) else {}, o, t, f"{at}{k}.")
+        else:
+            raise ValueError(at + k)
+        if v is not None:                       # None: one side took the key out
+            out[k] = v
+    return out
+
+
+def join_ratings(path):
+    """A clash in a ratings file where the branches wrote different keys: both kept. False when they really differ."""
+    if not path.startswith("tools/official/"):
+        return False
+    base, ours, theirs = (json.loads(git("show", f":{n}:{path}", ok=True) or "{}") for n in (1, 2, 3))
+    try:
+        o = by_key(base, ours, theirs)
+    except ValueError as e:
+        say(f"{path}: both branches changed {e}")
+        return False
+    write(path, json.dumps(o, ensure_ascii=False, indent=1) + "\n")
+    say(f"{path}: different keys on the branches, both kept")
+    return True
+
+
 RECIPES = {"zao": zao, "snow_space": snow_space, "boyne": boyne, "neighbour": neighbour}
 
 
@@ -160,17 +193,20 @@ def merge(b):
     if not os.path.exists(git("rev-parse", "--git-path", "MERGE_HEAD").strip()):
         stop(f"{b}: git did not start the merge")
     clashes = git("diff", "--name-only", "--diff-filter=U").split()
-    strange = [f for f in clashes if f not in SETTLED]
+    joined = [f for f in clashes if f not in SETTLED and join_ratings(f)]
+    strange = [f for f in clashes if f not in SETTLED and f not in joined]
     if strange:
         stop(f"{b}: a clash that is not known: {', '.join(strange)}")
     for path in clashes:
-        if SETTLED[path]["take"] == "both":
+        if path in joined:
+            pass
+        elif SETTLED[path]["take"] == "both":
             both(path)
         else:                                   # a stand-in until all four are merged; settle() writes the real one
             write(path, git("show", f":2:{path}", ok=True) or git("show", f":3:{path}"))
         git("add", path)
     git("commit", "-q", "--no-verify", "-m", f"Merge claude/hand-check-{b}")
-    say(f"{b} merged, {len(clashes)} known clashes")
+    say(f"{b} merged, {len(clashes) - len(joined)} known clashes")
 
 
 def settle():
@@ -262,6 +298,27 @@ def doubles():
             if rid == "whistler-blackcomb":         # no list settles them: still marked as a guess
                 o.setdefault("unconfirmed", {}).update(dict.fromkeys(ways, "second line of a glade the resort does not list"))
         edit(rid, put)
+
+
+def raised():
+    """Lines raised one level as a guess on the live maps, because the ground is far too steep for their colour
+    (steep-missed-ne2.md): kept by a rebuild. The numbers are colours in a ratings file with colours, levels in the others."""
+    why = "2026-12-23: far too steep for its colour on our terrain; no resort source read, so one level harder, as a guess (steep-missed-ne2.md)"
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "raised-ne2.json"), encoding="utf-8") as f:
+        table = json.load(f)
+    for rid, ways in table.items():
+        def put(o, rid=rid, ways=ways):
+            twice = [w for w in ways if w in o.get("way_ratings", {})]
+            if twice:
+                stop(f"{rid}: {twice} has a rating of its own by now. Look again, then correct raised-ne2.json")
+            o.setdefault("way_ratings", {}).update({w: v["to"] for w, v in ways.items()})
+            text = f"{', '.join(ways)}: {why}"
+            o["way_ratings_note"] = f"{o['way_ratings_note']} {text}" if o.get("way_ratings_note") else text
+            o.setdefault("unconfirmed", {}).update(dict.fromkeys(ways, "too steep for its colour; no resort source read yet"))
+            o.setdefault("changes", []).extend({"run": v["name"], "way": w, "from": v["from"], "to": v["to"], "source": "our terrain",
+                                                "date": "2026-12-23", "method": "steepness, as a guess"} for w, v in ways.items())
+        edit(rid, put)
+    return sum(map(len, table.values()))
 
 
 def closed():
@@ -383,8 +440,8 @@ def main(argv):
     twelve()
     doubles()
     closed()
-    say(f"merge_sources.py run, {pins()} pins and the twelve open runs written")
-    git("rm", "-q", "--ignore-unmatch", *ONCE, "tools/bulk/do_merge.json")
+    say(f"merge_sources.py run, {raised()} raised lines, {pins()} pins and the twelve open runs written")
+    git("rm", "-q", "--ignore-unmatch", *ONCE, "tools/bulk/do_merge.json", "tools/bulk/raised-ne2.json")
     check_json()
     git("add", "-A")
     git("commit", "-q", "--no-verify", "-m", "Ratings that a rebuild must not make easier, and their sources")
