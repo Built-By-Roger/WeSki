@@ -461,3 +461,9 @@ list; "size" is the fallback.
 | 118 | Ski Civetta (`civetta`) | size | 51 | 28 | yes |
 | 119 | Folgaria, Area sciistica Folgaria (`folgaria-sciistica-folgaria`) | size | 39 | 32 | yes |
 | 120 | La Rosière (`la-rosiere`) | size | 48 | 29 | yes |
+
+Being checked now on `claude/hand-check-ne2`, claimed 2026-12-23: live mountains F to L without a "checked" mark and
+without a claim or ratings file on another branch, ratings only, maps not rebuilt: Le Revard (`le-revard`), Loveland
+Valley (`loveland-valley`), Krasnaya Glinka (`krasnaya-glinka`), Geißkopf (`geikopf`), Les Pléiades (`les-pleiades`),
+Goulier Neige (`goulier-neige`), Les Paccots (`les-paccots`), Graukogel (`graukogel`), Fendels (`fendels`) and Little
+Ski Hill (`little-hill`).
