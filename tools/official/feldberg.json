@@ -27,5 +27,9 @@
  "way_ratings": {
   "382559218": 4
  },
- "way_ratings_note": "Klusenwald (382559218) stays a ski route, harder than the resort's 2023 map, which draws it as red run 12 (both readers sure). Red would be two steps easier and needs a second source of the resort that says so."
+ "way_ratings_note": "Klusenwald (382559218) stays a ski route, harder than the resort's 2023 map, which draws it as red run 12 (both readers sure). Red would be two steps easier and needs a second source of the resort that says so.",
+ "not_on_list": {
+  "188890146": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "149597306": "nothing in this file shows that the resort uses this name; the entry only carries the rating"
+ }
 }

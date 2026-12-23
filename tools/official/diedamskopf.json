@@ -85,5 +85,8 @@
   "Krüzlelift",
   "Ahornlift"
  ],
- "lifts_source": "printed map, letters A to G; H and J are at Grunholz in Au, outside this map. The three magic carpets in the valley are in OpenStreetMap only."
+ "lifts_source": "printed map, letters A to G; H and J are at Grunholz in Au, outside this map. The three magic carpets in the valley are in OpenStreetMap only.",
+ "not_on_list": {
+  "1557652660": "nothing in this file shows that the resort uses this name; the entry only carries the rating"
+ }
 }
