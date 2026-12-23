@@ -1,6 +1,6 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-15",
+ "source": "Minakami Kogen course list and map of September 2026 (www.minakami-ski.jp/gerande/), compared run by run 2026-12-23: all agree or live is harder. First read from: resort map (skimap.org)",
+ "fetched": "2026-12-23",
  "runs": {
   "おっきりこみコース": 0,
   "すいすいファミリーコース": 0,
@@ -11,5 +11,6 @@
   "トップオブみなかみコース": 2,
   "熊ぼっくすコース": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "kept_note": "2026-12-23: course 8 Kamoshika is green on the map, live shows its line red (503238153, 503238151, beside the red course 9): easier only once the two are told apart at a rebuild."
 }

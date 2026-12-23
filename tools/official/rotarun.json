@@ -1,6 +1,6 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-15",
+ "source": "Rotarun trail map 2026 (rotarun.org/trail-map/), compared run by run 2026-12-23: one harder, the rest agree. First read from: resort map (skimap.org)",
+ "fetched": "2026-12-23",
  "runs": {
   "East Ridge": 1,
   "Larry's Lane": 2,
@@ -9,5 +9,21 @@
   "Upper East Bowl": 2,
   "Upper East Ridge": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "changes": [
+  {
+   "run": "unnamed",
+   "way": "1213963134",
+   "from": 1,
+   "to": 2,
+   "source": "Rotarun trail map 2026 (rotarun.org/trail-map/): it leaves the summit beside the lift; every run on the map is black from the summit, and Logan's Run is the one drawn here",
+   "date": "2026-12-23",
+   "method": "list"
+  }
+ ],
+ "way_ratings": {
+  "1213963134": 2
+ },
+ "way_ratings_note": "2026-12-23: unnamed 1213963134: it leaves the summit beside the lift; every run on the map is black from the summit, and Logan's Run is the one drawn here",
+ "kept_note": "2026-12-23: the map draws Logan's Run next to the lift, where live has this unnamed line; live's Logan's Run is one line further west."
 }

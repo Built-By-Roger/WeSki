@@ -43,5 +43,6 @@
  "unconfirmed": {
   "1133596622": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries",
   "1589112159": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries"
- }
+ },
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (its own site is closed to us); the ratings stay as they are"
 }

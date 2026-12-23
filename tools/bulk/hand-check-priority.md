@@ -371,6 +371,15 @@ resort's own page is now the source, all agree: Valčianska dolina, Martinské h
 source: Sir Sam's, Muikamachi Hakkaisan, Slavske Zakhar Berkut, Shijinglong, Songhua Lake, Sunridge (its trail guide
 picture lies in a folder robots.txt bars).
 
+Result of the sixth batch (2026-12-23), 33 mountains, the rest of the m to z list. Harder: Washigatake (unnamed
+452722835, half of the advanced North Burn course, green to black), Malyovitsa (Stenata and Rajdavitsa 1, red to black:
+list and map differ), Norn Minakami (B and E courses, red to black: list and map differ, E is the weakest reading),
+Orava Snow (Lehotská 3b blue to red: list and map differ), Sjusjøen (unnamed 395387016, mostly Fjelldokka, blue to red),
+Rotarun (unnamed 1213963134 beside the lift, blue to black), WinSport (unnamed 222949671, foot of East Main, green to
+blue). The resort's own page is now the source, all agree: Takasu, Snow Snake, Otis Ridge, Skypark Kurumayama, Pippu,
+Minakami Kogen. No permitted source: the other 20, each named so in its file. To settle at WinSport: the top quarter of
+East Main (38 % steep) lies near a short unnamed black line on the map; the name is blue there, so live stays.
+
 ## One run name, two levels: pieces to settle
 
 Found 2026-12-23 by comparing every live map with itself: OpenStreetMap draws these pieces easier than another piece of
