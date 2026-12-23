@@ -114,7 +114,9 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   the nearest run they can be skied from or onto, and joins run ends lying on another run (2026-11-23).
 - **New run ends** (2026-12-23): `tests/run-ends.test.js` fails when a run goes on 15 to 150 m past the last run or lift it
   meets and stops in the open, and that end is not in `tests/fixtures/run-ends.json`. `node tools/run_ends.mjs <id>`
-  lists them. It is right only about half the time, so look at the place first. The run goes too far: shorten it. Its
+  lists them. It is right only about half the time, so look at the place first. The run goes too far: shorten it
+  (`tools/cut_ends.py <id> <way>` does it on the live map, without a rebuild; it refuses an end that something else needs,
+  and a rebuild from OpenStreetMap draws the end again, so keep its row in `tools/bulk/rebuild-queue.md`). Its
   last piece is missing: draw it, or add the end to the list. The end is real (a run-out, a way to a house): add it. An
   entry is `{"osm", "name", "m", "judged"}`, judged `too far`, `last piece missing`, `fine` or `unclear`; take it out
   again once a rebuild has settled the end. The made-up joins of the build do not count as junctions
