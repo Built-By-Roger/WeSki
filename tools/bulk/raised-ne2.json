@@ -1,4 +1,16 @@
 {
+ "3-5-3-5-pigadia": {
+  "136634095": {
+   "name": "",
+   "from": 1,
+   "to": 2
+  },
+  "136634104": {
+   "name": "",
+   "from": 1,
+   "to": 2
+  }
+ },
  "alpe-d-huez-grand-domaine": {
   "1219500862": {
    "name": "Variante Poutran",
@@ -102,6 +114,13 @@
    "to": 2
   }
  },
+ "leysin": {
+  "48740079": {
+   "name": "",
+   "from": 1,
+   "to": 2
+  }
+ },
  "monte-popolo-eben-im-pongau": {
   "1339586873": {
    "name": "",
@@ -149,13 +168,6 @@
    "to": 2
   }
  },
- "skiwelt": {
-  "155815359": {
-   "name": "Gampenkogelabfahrt II",
-   "from": 1,
-   "to": 2
-  }
- },
  "stevens-pass": {
   "386643799": {
    "name": "Tye Bowl",
@@ -166,6 +178,13 @@
  "superbagneres": {
   "1224722108": {
    "name": "Bigourdan",
+   "from": 1,
+   "to": 2
+  }
+ },
+ "tarmaby": {
+  "662450306": {
+   "name": "Granbacken",
    "from": 1,
    "to": 2
   }

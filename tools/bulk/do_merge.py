@@ -321,6 +321,23 @@ def raised():
     return sum(map(len, table.values()))
 
 
+def raised_partial():
+    """The raised lines on mountains nobody has a list for (raised-partial-ne2.json: id -> the whole ratings file, marked
+    "partial"). Only written when verify_exists.py leaves alone what a partial file does not name (issue #659,
+    claude/partial-ratings); before that a rebuild would hide runs because of them. Until then the list stays in the tree."""
+    path = "tools/bulk/raised-partial-ne2.json"
+    files = json.loads(read(path))
+    if 'O.get("partial")' not in read("tools/verify_exists.py"):
+        return f"{len(files)} partial ratings files wait for issue #659, in {path}"
+    for rid, o in files.items():
+        to = f"tools/official/{rid}.json"
+        if os.path.exists(os.path.join(ROOT, to)):
+            stop(f"{rid} has a ratings file by now. Look whether it settles the raised line, then correct {path}")
+        write(to, json.dumps(o, ensure_ascii=False, indent=1) + "\n")
+    git("rm", "-q", path)
+    return f"{len(files)} partial ratings files written"
+
+
 def closed():
     """Whistler Bowl is closed in 2026-27 (whistler-bowl-ne2.md): a rebuild leaves its line and its outline out. Nothing to do
     when claude/whistler-bowl-closed is on main already. If it is not, the live map still shows the bowl, and the names its
@@ -441,6 +458,7 @@ def main(argv):
     doubles()
     closed()
     say(f"merge_sources.py run, {raised()} raised lines, {pins()} pins and the twelve open runs written")
+    say(raised_partial())
     git("rm", "-q", "--ignore-unmatch", *ONCE, "tools/bulk/do_merge.json", "tools/bulk/raised-ne2.json")
     check_json()
     git("add", "-A")

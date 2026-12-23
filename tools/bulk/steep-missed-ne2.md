@@ -70,7 +70,7 @@ Marks such as "not on the resort's list" are kept. What a rebuild does to them: 
 
 ### Ten more, decided by the controller later that day
 
-Named runs. The first nine are on mountains whose own list nobody has read: raised one level as a guess until somebody reads it, and
+Named runs (three of the ten were taken back the same day, see "Taken back" below). The first nine are on mountains whose own list this branch had not read: raised one level as a guess until somebody reads it, and
 **the resort's own rating then replaces the guess.** Variante Poutran is on the live map plus this one change; the controller's own copy of
 that mountain (a1cc947e8509) is in preview/saved/alpe-d-huez-grand-domaine-a1cc947e8509.
 
@@ -89,11 +89,31 @@ that mountain (a1cc947e8509) is in preview/saved/alpe-d-huez-grand-domaine-a1cc9
 
 ### Keeping them at a rebuild
 
-- 25 lines on 23 mountains with a ratings file: `do_merge.py` writes them from `raised-ne2.json` as `way_ratings` with `unconfirmed`. `way_levels`
-  would keep the old colour, and here the colour changes too.
-- 20 lines on 18 mountains without one: pigadia, leysin, meraker, prali, rldal, strandafjellet, sunnmrsalpane, togari-onsen, yuzawa-park and the
-  nine above. **Do not write a small ratings file for them:** `verify_exists.py` takes any file as the resort's full list, also one marked
-  `"partial"`, and would hide unlisted runs. Until that is changed, a rebuild loses these raises; put them back by hand.
+- 28 lines on 25 mountains with a ratings file on one of the branches: `do_merge.py` writes them from `raised-ne2.json` as `way_ratings` with
+  `unconfirmed`. `way_levels` would keep the old colour, and here the colour changes too.
+- 13 lines on 12 mountains without one: whole ratings files marked `"partial"`, ready in `raised-partial-ne2.json`. Main's
+  `verify_exists.py` would hide unlisted runs because of them (issue #659), so `do_merge.py` writes them only once that is mended
+  (branch `claude/partial-ratings`); until then a rebuild loses these raises. Tried through `build_zones.py` and `verify_exists.py`: each
+  file changes its own lines and nothing else.
+
+### Taken back the same day: the resort's own list settles them
+
+Another branch had read the resort's list, which was not looked at before the raise. Compare all branches first, not only this one.
+
+| Mountain | Way | Name | Raised to | The resort's own | Copy with it put back |
+| --- | --- | --- | --- | --- | --- |
+| estacio-de-muntanya-vall-de-nuria | 296950381 | Coma del Clot | red | blue: piste map with run table | ceaea3d07abb |
+| sun-valley-dollar-mountain | 776091016 | Joint Venture | blue | green: mountain report and 2026-27 trail map | c7718e995807 |
+| rosskopf | 672331477 | Talabfahrt | black | red: ski map 2026-27, no. 9 | 783ea8a75998 |
+| skiwelt | 155815359 | Gampenkogelabfahrt II | red | blue: the resort's list, 119a | a2969b91f27e |
+
+The other 41 are on no list on any branch. Leysin, Pigadia and Tarmaby have a file on aerial's branch that does not settle the line.
+
+### Files without a run list that are not marked partial
+
+46 ratings files on the branches rate by way number only. Rebuilt with them (rating and existence steps, on this morning's maps), six mountains
+lose 13 short or unnamed pieces: javorovy-vrch 3, kandersteg 3 (1,061 m together), kranjska-gora 3, col-de-marcieu 2, familienparadies-kranzberg 1,
+iwappara 1. Look at them at the rebuild; `keep_ways` keeps a piece.
 
 ## Steep enough, but not changed
 
