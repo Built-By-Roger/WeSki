@@ -11,7 +11,7 @@ import { daySummary, blockedPlaces, contribBody } from './contrib.js';
 import { liftWaits, waitRows, currentWaits, waitJustNow, liftKey } from './waits.js';
 import { Router, suggestMeetingPoint, DIFF_NAMES, TOLERANCE, GRADE_NAMES } from './routing.js';
 import { loadLiveStatus, matchLive, shutIds, counts as liveCounts, STATE_LABEL, STATES, liveLocalTime } from './livestatus.js';
-import { Guide, Speaker } from './voice.js';
+import { getOff, Guide, Speaker } from './voice.js';
 import { Tracker, LiftSense, computeStats, smoothSpeed, ST } from './tracker.js';
 import { MotionLock } from './motionlock.js';
 import { TEST_TOOLS, savedTestMode, savedSimFree } from './testtools.js';
@@ -2526,7 +2526,7 @@ function stepIcon(s) {
 }
 function stepText(s, lower) {
   const d = fmtDist(s.dist);
-  const x = s.kind === 'ski' ? t('Ski {0}', s.name) : s.kind === 'lift' ? t('Ride {0}', s.name)
+  const x = s.kind === 'ski' ? t('Ski {0}', s.name) : s.kind === 'lift' ? getOff(s, t('Ride {0}', s.name))
     : s.kind === 'up' ? (s.grade <= 0 ? (s.name ? t('Skate back {0} along {1}', d, s.name) : t('Skate back {0}', d))
       : s.grade === 1 ? (s.name ? t('Climb back {0} on {1}', d, s.name) : t('Climb back {0}', d))
         : (s.name ? t('Sidestep back up {0} on {1}', d, s.name) : t('Sidestep back up {0}', d)))

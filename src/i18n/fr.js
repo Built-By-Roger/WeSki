@@ -1102,4 +1102,6 @@ export default {
   2748: "Liaison de {0} hors des pistes balisées",
   2749: "liaison de {0} hors des pistes balisées",
   2750: "une liaison hors des pistes balisées",
+  2764: "{0}, descends à la gare intermédiaire",
+  2765: "À la gare intermédiaire, {0}.",
 };

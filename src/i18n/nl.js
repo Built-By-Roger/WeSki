@@ -1102,4 +1102,6 @@ export default {
   2748: "Verbinding van {0} buiten de gemarkeerde pistes",
   2749: "verbinding van {0} buiten de gemarkeerde pistes",
   2750: "een verbinding buiten de gemarkeerde pistes",
+  2764: "{0}, stap uit bij het middenstation",
+  2765: "Bij het middenstation, {0}.",
 };

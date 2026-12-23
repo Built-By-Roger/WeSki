@@ -138,6 +138,16 @@
    "trail:Two Goons"
   ]
  ],
+ "lift_unloading": {
+  "398430290": {
+   "at": [
+    -111.543316,
+    40.645745
+   ],
+   "both": true,
+   "why": "The Quicksilver Gondola crosses the ridge between Park City and Canyons, 200 to 300 m above both its ends, and its line bends there: a middle station, where Blaise's Way starts and The Highway and Off Ramp start within 80 m. Without it no lift leads to these runs. Read from the lines only: confirm the station on the resort's own map before the rebuild (#658)."
+  }
+ },
  "links_note": "Hike-to terrain as the official trail map shows it: Jupiter Peak along the ridge from McConkey's, Pinecone Ridge from the Jupiter lift, Murdock Peak from Super Condor. Directions show these approaches as a walk.",
  "two_way_lifts": [
   "Canyons Village Skyway"
