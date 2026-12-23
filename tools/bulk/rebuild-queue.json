@@ -468,5 +468,94 @@
   "names": {
    "923545052": "Cliff's Trail"
   }
+ },
+ "riserva-bianca": {
+  "splits": [
+   {
+    "way": 44643039,
+    "cut": [
+     7.587135,
+     44.195863
+    ],
+    "at_m": 250,
+    "len_m": 584,
+    "upper": 2,
+    "lower": 1,
+    "run": "Gegia (run 7 Maneggio)"
+   },
+   {
+    "way": 401804195,
+    "cut": [
+     7.568165,
+     44.157053
+    ],
+    "at_m": 400,
+    "len_m": 1264,
+    "upper": 3,
+    "lower": 2,
+    "run": "Vallone dei Pastori (30A)"
+   }
+  ],
+  "easier": {
+   "20044643039": 1,
+   "20401804195": 2
+  },
+  "pins": {},
+  "names": {}
+ },
+ "roccaraso-rivisondoli": {
+  "splits": [
+   {
+    "way": 776931422,
+    "cut": [
+     14.035333,
+     41.826104
+    ],
+    "at_m": 1200,
+    "len_m": 2149,
+    "upper": 2,
+    "lower": 1,
+    "run": "Paradiso (64)"
+   }
+  ],
+  "easier": {
+   "20776931422": 1
+  },
+  "pins": {},
+  "names": {}
+ },
+ "snow-king-mountain": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {
+   "353516280": "Wolverine"
+  }
+ },
+ "kelly-canyon": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {
+   "13882627": "Broadway",
+   "13880370": "Figure 8"
+  }
+ },
+ "muju-deogyusan-muju-deogyusan": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {
+   "975335051": "카덴자",
+   "975335056": "스피츠 하단"
+  }
+ },
+ "catamount": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {
+   "895351678": "Fisher's Fluke"
+  }
  }
 }

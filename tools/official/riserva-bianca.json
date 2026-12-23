@@ -87,12 +87,33 @@
    "source": "Riserva Bianca piste map 2026-27 with its typed run list (riservabianca.it/img/skimap-2026-2027.jpg): run 30A Vallone dei Pastori: the upper part is black, the lower part red; one line here, so black",
    "date": "2026-12-23",
    "method": "list"
+  },
+  {
+   "run": "Gegia (run 7 Maneggio) (lower part)",
+   "way": "20044643039",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's piste map 2026-27 with its typed list (read 2026-12-23): 7 Maneggio bassa, blue",
+   "date": "2026-12-23",
+   "method": "Read twice, the second time by a reader who had only the map picture and a plain plan; both agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Way cut in two in the config (split_ways)"
+  },
+  {
+   "run": "Vallone dei Pastori (30A) (lower part)",
+   "way": "20401804195",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's piste map 2026-27 with its typed list (read 2026-12-23): 30A bassa, red",
+   "date": "2026-12-23",
+   "method": "Read twice, the second time by a reader who had only the map picture and a plain plan; both agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Way cut in two in the config (split_ways)"
   }
  ],
  "way_ratings": {
   "44643039": 2,
   "401804209": 3,
-  "401804195": 3
+  "401804195": 3,
+  "20044643039": 1,
+  "20401804195": 2
  },
- "way_ratings_note": "2026-12-23: Gegia 44643039: run 7 Maneggio: the upper part is red, the lower part blue; one line here, so red; Pancani agonistica 401804209: run 22 Pancani Agonistica is black; Vallone dei Pastori 401804195: run 30A Vallone dei Pastori: the upper part is black, the lower part red; one line here, so black"
+ "way_ratings_note": "2026-12-23: Gegia 44643039: run 7 Maneggio: the upper part is red, the lower part blue; one line here, so red; Pancani agonistica 401804209: run 22 Pancani Agonistica is black; Vallone dei Pastori 401804195: run 30A Vallone dei Pastori: the upper part is black, the lower part red; one line here, so black",
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file and split_ways in the config; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

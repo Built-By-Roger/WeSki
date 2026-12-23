@@ -122,6 +122,15 @@
    "source": "Alto Sangro Skipass map, November 2026, with its typed run list (roccaraso.net/wp-content/uploads/skimap_web-skipass-altosangro-2.jpg): run 64 Paradiso is blue on the list, but the map draws its middle part red with a red disc; one line here, so red",
    "date": "2026-12-23",
    "method": "list"
+  },
+  {
+   "run": "Paradiso (64) (lower part)",
+   "way": "20776931422",
+   "from": 2,
+   "to": 1,
+   "source": "the ski area's map of November 2026 with its typed list (read 2026-12-23): 64 Paradiso, blue, drawn blue below the junction with 69 and 79",
+   "date": "2026-12-23",
+   "method": "Read twice, the second time by a reader who had only the map picture and a plain plan; both agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Way cut in two in the config (split_ways)"
   }
  ],
  "hide": {
@@ -153,7 +162,9 @@
  "runs_note": "The 2025 list renamed many runs; the 2021 list shows the older names OpenStreetMap still uses (V.d.G. - Costa Fredda for 3, Tornante Racc. for 10, Nera Rocce Bianche for 14, Azzurra M. Greco for 15, Rossa Le Aquile for 18, Valle Verde 1 Dx - Napoli, 2 Dx - Canale, 2 Sx - Stazzo, T.Tesoro - Mammellone, and so on), and every number keeps its colour between the two editions. Two OpenStreetMap blues are red on both lists and are made red: V.d.G. Costa Fredda (3) and Tornante Raccordo (10). Other runs checked by position on the map agree with OpenStreetMap's colour, or OpenStreetMap is harder (Cielo Azzurro, the map's red 71 Cielo Alto). Diga (red in OpenStreetMap, by Monte Pratello) may be the service route Del Lago; kept as it is. Orsetto and the Baby Orsetto lift lie north of Lago d'Avoli, where the map's restaurant box covers the picture: kept, for the owner to look at. Deviazione Tunnel is a short link at the Valle delle Gravare base. The Heidi lift and its runs Peter and Furetto are on neither map: hidden.",
  "way_ratings": {
   "94136393": 2,
-  "776931422": 2
+  "776931422": 2,
+  "20776931422": 1
  },
- "way_ratings_note": "2026-12-23: unnamed 94136393: run 42 Panoramica (red, 1144 m), the only run from the top of the Del Pratelletto lift to Crete Rosse; this line is 1207 m; Paradiso 776931422: run 64 Paradiso is blue on the list, but the map draws its middle part red with a red disc; one line here, so red"
+ "way_ratings_note": "2026-12-23: unnamed 94136393: run 42 Panoramica (red, 1144 m), the only run from the top of the Del Pratelletto lift to Crete Rosse; this line is 1207 m; Paradiso 776931422: run 64 Paradiso is blue on the list, but the map draws its middle part red with a red disc; one line here, so red",
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file and split_ways in the config; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

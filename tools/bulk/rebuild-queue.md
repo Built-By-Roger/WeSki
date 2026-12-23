@@ -6,7 +6,7 @@ something is unclear, so the errors in the first two parts are on the safe side.
 
 ## How to use it
 
-- **The forty** marked "ready" have their entries written: cuts (`split_ways`) and names (`way_names`) in
+- **Every row marked "ready"** has its entries written (46 mountains; the first forty are named so): cuts (`split_ways`) and names (`way_names`) in
   `tools/resorts/<id>.json`, ratings and permission to become easier (`way_ratings`, `changes`) in `tools/official/<id>.json`.
   `tools/bulk/rebuild-queue.json` holds the same plan for the checker.
 - Before a rebuild: `python3 tools/bulk/check_queue.py <id>`. After it: `python3 tools/bulk/check_queue.py --built <id>`.
@@ -41,7 +41,7 @@ something is unclear, so the errors in the first two parts are on the safe side.
 | 11 | Panorama Mountain (`panorama-mountain`) | Heaven Can Wait and Little Dipper show the harder Lower rating all the way | Upper blue | daily snow report | British Columbia, Canada | the place; neither map marks it | needs the place |
 | 12 | Mount Hotham (`mount-hotham`) | The Ridge (777215219, 471 m); Gotcha Ridge (778513089, 501 m); Valley Trail (upper part) (777215217, 775 m); One Tree Hill (777609333, 415 m): shows double black | black | the resort's typed terrain list: black | Victoria, Australia | the extract | **ready** (one of the forty) |
 | 13 | Rosa Khutor (`rosa-khutor`) | Yavor (556477374, 10 m); Yavor (556477378, 23 m): shows blue | green | the resort's status page: Явор, green | Krasnodar, RU | the extract | **ready** (one of the forty) |
-| 14 | Roccaraso - Rivisondoli (`roccaraso-rivisondoli`) | Paradiso (776931422, 2149 m) shows red all the way | 64 is blue; only the stretch between the turn-off of 68 and the meeting with 69 is red (two cuts, near 330 to 860 m or below that) | resort map November 2026 with typed list | L'Aquila, Italy | a blind second reading of the place | needs the place |
+| 14 | Roccaraso - Rivisondoli (`roccaraso-rivisondoli`) | Paradiso (776931422, 2149 m) shows red all the way | cut 1200 m from the top: red above, blue below. The map: blue to 835 m, red to 1175 m, then blue to the foot; a way can be cut once, so the top stays red | resort map November 2026 with typed list | L'Aquila, Italy | the extract | **ready** |
 | 15 | Stöten i Sälen (`stoten-i-salen`) | lower parts of Halkotrikken, Björnen, World Cup and Parallellen show the upper rating | easier | resort's list | Dalarna, Sweden | rate piece by piece; which piece is the lower part | needs a check |
 | 16 | Nassfeld, Mokrine (`nassfeld-mokrine`) | Bobo-Skiweg Tressdorfer Alm (31112864, 1543 m): shows red | blue | ratings file | Udine, Italy | the cut is already in the config; a "changes" entry | after the merge (ny) |
 | 17 | Cannon Mountain (`cannon-mountain`) | Baron's Run (463133944, 1450 m) shows black all the way | black Upper, blue Lower | resort's run list | New Hampshire, USA | the place | needs the place |
@@ -58,8 +58,8 @@ something is unclear, so the errors in the first two parts are on the safe side.
 | 28 | Revelstoke Mountain (`revelstoke-mountain`) | Critical Path (373396434) shows black all the way | black to the first crossing with Greenhorn (first 29 %), blue below | winter map 2026-27 | British Columbia, Canada | a "changes" entry and the cut | after the merge (ne2) |
 | 29 | Katschberg-Aineck (`katschberg-aineck`) | Karabfahrt (1577282335, 965 m): shows black | red | ratings file | Carinthia, Austria | the extract | ready already, nothing to write |
 | 30 | Mont Sutton (`mont-sutton`) | lower parts of Alleghanys, Alouette, Émotion, Intrépide, Bou-bou and Attraction show the upper rating | one step or more easier | resort's list | Quebec, Canada | rate piece by piece, no cut; two levels need a second source | needs a check |
-| 31 | Riserva Bianca (`riserva-bianca`) | Gegia (44643039, 584 m) shows red all the way | red (7 Maneggio alta) above, blue (Maneggio bassa) below; the change is about level with the top of the Gegia chair, 183 m from the top | resort map 2026-27 with typed list | Cuneo, Italy | a blind second reading of the place | needs the place |
-| 32 | Riserva Bianca (`riserva-bianca`) | Vallone dei Pastori (401804195, 1264 m) shows black all the way | black (30A alta) above, red (bassa) below | resort map 2026-27 with typed list | Cuneo, Italy | the place, read twice | needs the place |
+| 31 | Riserva Bianca (`riserva-bianca`) | Gegia (44643039, 584 m) shows red all the way | cut 250 m from the top: red (7 Maneggio alta) above, blue (Maneggio bassa) below | resort map 2026-27 with typed list | Cuneo, Italy | the extract | **ready** |
+| 32 | Riserva Bianca (`riserva-bianca`) | Vallone dei Pastori (401804195, 1264 m) shows black all the way | cut 400 m from the top: black (30A alta) above, red (30A bassa) below | resort map 2026-27 with typed list | Cuneo, Italy | the extract | **ready** |
 | 33 | Turracher Höhe (`turracher-hohe`) | 1 - Kornock (50492661, 296 m): shows red | blue | the resort's list: 1 Kornockabfahrt, leicht (blue); same number | Carinthia, Austria | the extract | **ready** (one of the forty) |
 | 34 | Mission Ridge (`mission-ridge`) | Lip Lip shows black all the way | black above, blue below | resort map | Washington, USA | the place | needs the place |
 | 35 | La Bresse - Hohneck (`la-bresse-hohneck`) | Belle-Hutte (48066481, 36 m), Belle-Hutte (549921506, 50 m), Belle-Hutte (630629982, 615 m), Belle-Hutte (1043636149, 18 m): shows red | blue | ratings file | Vosges, France | the extract | ready already, nothing to write |
@@ -180,17 +180,17 @@ something is unclear, so the errors in the first two parts are on the safe side.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 146 | Mount Hotham (`mount-hotham`) | "Inititation" (76537011) | "Initiation" | the resort's own map or list | Victoria, Australia | the extract | **ready** (one of the forty) |
 | 147 | Lost Trail (`lost-trail`) | "Bill's Run" (473192008) | "Bill's Bluff" | the resort's own map or list | Idaho, USA | the extract | **ready** (one of the forty) |
-| 148 | Catamount (`catamount`) | the config renames a run to "Fisher's Flume" (895351678) | take the rename out | the resort's own map or list | Massachusetts / New York, USA | the extract | names in hand |
-| 149 | Giants Ridge (`giants-ridge`) | "Insbruck" (1013345203, 1013345204) | "Innsbruck" | the resort's own map or list | Minnesota, USA | the extract | after the merge (ne2) |
+| 148 | Catamount (`catamount`) | the config renames a run to "Fisher's Flume" (895351678) | take the rename out | the resort's own map or list | Massachusetts / New York, USA | the extract | **ready** |
+| 149 | Giants Ridge (`giants-ridge`) | "Insbruck" (1013345203, 1013345204) | "Innsbruck" | the resort's own map or list | Minnesota, USA | the extract; the name in ne2's ratings file must change with it | after the merge (ne2) |
 | 150 | Rauland skisenter (`rauland-skisenter-2`) | Fjelløypa (678213442) | lower part of Familieløypa | the resort's own map or list | Vestfold og Telemark, Norway | a check: black stays until then | after the merge (ne2) |
 | 151 | Sörenberg (`sorenberg`) | most runs have no name | the numbers of the plan | the resort's own map or list | Obwalden, Switzerland | the way numbers | after the merge (ne2) |
 | 152 | Coronet Peak (`coronet-peak`) | Launch Rocks, Million Dollars, Expressway | Lunch Rocks, Million Dollar, Express Way | the resort's own map or list | Otago Region, New Zealand | the extract | after the merge (ne2) |
-| 153 | Kelly Canyon (`kelly-canyon`) | "Boundary" (13882627) and the top piece of "Traverse" (13880370) | "Broadway" and "Figure 8", all green | the resort's own map or list | Idaho, USA | the extract | names in hand |
-| 154 | Snow King Mountain (`snow-king-mountain`) | "Belly Roll" (353516280) | "Wolverine", both double black | the resort's own map or list | Wyoming, USA | the extract | names in hand |
+| 153 | Kelly Canyon (`kelly-canyon`) | "Boundary" (13882627) and the top piece of "Traverse" (13880370) | "Broadway" and "Figure 8", all green | the resort's own map or list | Idaho, USA | the extract | **ready** |
+| 154 | Snow King Mountain (`snow-king-mountain`) | "Belly Roll" (353516280) | "Wolverine", both double black | the resort's own map or list | Wyoming, USA | the extract | **ready** |
 | 155 | Pralognan-la-Vanoise (`pralognan-la-vanoise`) | an unlisted green link | probably Derotchu, green too | the resort's own map or list | Savoie, France | a check of the place | needs a check |
 | 156 | Bolshoy Vudyavr (`resort-murmansk`) | unnamed (396356615, 1217 m) | upper part of 17 | the resort's own map or list | Murmansk, RU | a second reading | needs a check |
-| 157 | Muju Deogyusan Resort (`muju-deogyusan-muju-deogyusan`) | "카텐챠" (975335051), "Spieß Lowest" (975335056) | "카덴자", "Spitch Lowest" | the resort's own map or list | Jeollabuk-Do, South Korea | the extract | names in hand |
-| 158 | Sasquatch Mountain (`sasquatch-mountain`) | Happy Hooker (374403552) | Coagi's | the resort's own map or list | British Columbia, Canada | the extract | after the merge (ne2) |
+| 157 | Muju Deogyusan Resort (`muju-deogyusan-muju-deogyusan`) | "카텐챠" (975335051), "Spieß Lowest" (975335056) | "카덴자", "스피츠 하단" (Spitch Lowest) | the resort's own map or list | Jeollabuk-Do, South Korea | the extract | **ready** |
+| 158 | Sasquatch Mountain (`sasquatch-mountain`) | "Happy Hooker" (374403552) until live | Coagi's | the resort's own map or list | British Columbia, Canada | the extract | done: live shows Coagi's; ne2 has the entry |
 | 159 | Gubaha (`gubaha`) | Гигант (30181038) | last part of Скоростной спуск, black | the resort's own map or list | Perm, RU | the extract | after the merge (ne2) |
 | 160 | Cima Piazzi – San Colombano (`cima-piazzi-san-colombano`) | La Casina and its neighbour may be swapped | settle by place; the harder colour stays | the resort's own map or list | Sondrio, Italy | the place | after the merge (ny) |
 | 161 | Belle Neige (`belle-neige`) | Dynamite | Dynamique (5) | the resort's own map or list | Quebec, Canada | the way number | after the merge (ne2) |
