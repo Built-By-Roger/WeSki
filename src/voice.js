@@ -5,30 +5,31 @@ const LEAD_S = 9;        // say a turn about this many seconds before reaching i
 const GPS_SLACK = 15;    // metres: GPS fixes arrive about a second late and a few metres off
 const PREP_S = 25;       // early "in 300 feet…" heads-up
 
-import { t, speechLang, onLangChange } from './i18n.js';
+import { t, nameText, speechLang, onLangChange } from './i18n.js';
 
 /** "ski Upper Northway", "bear left onto Taxi", "ride the Jet Triple"… (whole phrases, so each language can order them its own way) */
 export function phrase(s, fmtDist, withTurn = false) {
+  const name = nameText(s.name), to = nameText(s.to);   // the app's own stand-in names in the skier's language
   const a = s.turn ?? 0, mag = Math.abs(a), left = a < 0;
   if (s.kind === 'ski') {
-    if (!withTurn) return t('ski {0}', s.name);
-    if (mag < 25) return t('continue onto {0}', s.name);
-    return mag < 60 ? (left ? t('bear left onto {0}', s.name) : t('bear right onto {0}', s.name))
-      : (left ? t('turn left onto {0}', s.name) : t('turn right onto {0}', s.name));
+    if (!withTurn) return t('ski {0}', name);
+    if (mag < 25) return t('continue onto {0}', name);
+    return mag < 60 ? (left ? t('bear left onto {0}', name) : t('bear right onto {0}', name))
+      : (left ? t('turn left onto {0}', name) : t('turn right onto {0}', name));
   }
-  if (s.kind === 'lift') return /^the /i.test(s.name) ? t('ride {0}', s.name) : t('ride the {0}', s.name);
+  if (s.kind === 'lift') return /^the /i.test(name) ? t('ride {0}', name) : t('ride the {0}', name);
   if (s.kind === 'walk') return t('walk {0}', fmtDist(s.dist));
   if (s.kind === 'join') return t('link {0} off the marked runs', fmtDist(s.dist));
-  if (s.kind === 'offwalk') return s.to ? t('walk {0} off the trail to {1}', fmtDist(s.dist), s.to) : t('walk {0} off the trail to the finish', fmtDist(s.dist));
+  if (s.kind === 'offwalk') return to ? t('walk {0} off the trail to {1}', fmtDist(s.dist), to) : t('walk {0} off the trail to the finish', fmtDist(s.dist));
   if (s.kind === 'up') {
     const d = fmtDist(s.dist);
-    if (s.grade <= 0) return s.name ? t('skate back {0} along {1}', d, s.name) : t('skate back {0}', d);
-    if (s.grade === 1) return s.name ? t('climb back {0} on {1}', d, s.name) : t('climb back {0}', d);
-    return s.name ? t('sidestep back up {0} on {1}', d, s.name) : t('sidestep back up {0}', d);
+    if (s.grade <= 0) return name ? t('skate back {0} along {1}', d, name) : t('skate back {0}', d);
+    if (s.grade === 1) return name ? t('climb back {0} on {1}', d, name) : t('climb back {0}', d);
+    return name ? t('sidestep back up {0} on {1}', d, name) : t('sidestep back up {0}', d);
   }
   if (s.kind === 'cross') {
     const d = fmtDist(s.dist), turn = withTurn && mag >= 25 ? (left ? 'left' : 'right') : '';
-    if (s.to) return turn === 'left' ? t('cut across to the left {0} to {1}', d, s.to) : turn ? t('cut across to the right {0} to {1}', d, s.to) : t('cut across {0} to {1}', d, s.to);
+    if (to) return turn === 'left' ? t('cut across to the left {0} to {1}', d, to) : turn ? t('cut across to the right {0} to {1}', d, to) : t('cut across {0} to {1}', d, to);
     return turn === 'left' ? t('cut across to the left {0}', d) : turn ? t('cut across to the right {0}', d) : t('cut across {0}', d);
   }
   return t('continue {0}', fmtDist(s.dist));
@@ -49,8 +50,8 @@ export class Guide {
    * @returns sentences to speak now (usually none)
    */
   update(nav, speed) {
-    const out = [], r = nav.route, once = (k) => (this.said.has(k) ? false : (this.said.add(k), true));
-    if (nav.arrived) { if (once('arrived')) out.push(t('You have arrived at {0}.', nav.name)); return out; }
+    const out = [], r = nav.route, name = nameText(nav.name), once = (k) => (this.said.has(k) ? false : (this.said.add(k), true));
+    if (nav.arrived) { if (once('arrived')) out.push(t('You have arrived at {0}.', name)); return out; }
     if (!r || !r.steps.length) return out;
     const steps = r.steps, id = (i) => `${steps.length - i}:${steps[i].kind}:${steps[i].name}`;
     const cur = steps[0], next = steps[1], left = cur.dist, v = Math.max(speed || 0, 1);
@@ -60,15 +61,15 @@ export class Guide {
       const mins = Math.max(1, Math.round(r.time / 60));
       const first = cap(phrase(cur, this.fmt));
       const what = next ? t('{0}, then {1}.', first, phrase(next, this.fmt, true)) : t('{0}.', first);
-      const time = mins === 1 ? t('1 minute to {0}.', nav.name) : t('{0} minutes to {1}.', mins, nav.name);
+      const time = mins === 1 ? t('1 minute to {0}.', name) : t('{0} minutes to {1}.', mins, name);
       out.push(`${nav.rerouted ? t('Rerouting.') + ' ' : ''}${what} ${time}${caution(cur)}`);
       // the way on from the destination is above the limit (#665): said once, when spoken directions start
-      if (nav.wayOn && once('way on:' + nav.name)) out.push(t('Caution: the way on from {0} is above your limit.', nav.name));
+      if (nav.wayOn && once('way on:' + nav.name)) out.push(t('Caution: the way on from {0} is above your limit.', name));
       return out;
     }
     const lead = Math.min(160, Math.max(35, v * LEAD_S + GPS_SLACK));
     if (!next) {
-      if (left <= lead && once('final')) out.push(t('{0} is just ahead.', nav.name));
+      if (left <= lead && once('final')) out.push(t('{0} is just ahead.', name));
       return out;
     }
     if (cur.kind === 'lift') {

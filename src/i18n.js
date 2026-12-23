@@ -90,6 +90,11 @@ export function t(en, ...args) {
   return fill(en, args);
 }
 
+// names the app itself gives (a run, pin or meeting point without one): translated wherever a name is shown or spoken
+const OWN_NAMES = new Set(['Connector trail', 'the trail', 'Dropped pin', 'Meeting point']);
+/** A name as shown or spoken: the app's own stand-ins in the skier's language, real names as they are. */
+export const nameText = (n) => (OWN_NAMES.has(n) ? t(n) : n);
+
 function one(core) {
   let out = exact.get(core);
   if (out != null) return out;
@@ -128,6 +133,8 @@ export function trText(s) {
   if (!core || !/[A-Za-z]/.test(core)) return s;
   const pre = core.match(/^[—·•]\s+/)?.[0];
   if (pre) { const rest = trText(core.slice(pre.length)); return rest === core.slice(pre.length) ? s : s.replace(core, pre + rest); }
+  const end = core.match(/\s+·$/)?.[0];   // a " · " left at the end: a coloured part follows it
+  if (end) return s.replace(core, () => trText(core.slice(0, -end.length)) + end);
   let out = one(core);
   if (out == null) out = parts(core, ' · ', / · /);
   if (out == null) out = parts(core, ' ', /(?<=[.!?])\s+/);
