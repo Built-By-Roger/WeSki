@@ -719,7 +719,7 @@ checks again, merge at once. With these builds the resorts and connections tests
 | mount-kato | ne2 | df21e82186da | preview/data | 9d459b46e6ad |
 | norefjell | ne2 | 7dad45f6caee | preview/data | 3a8881932443 |
 | oc-bjelasnica-zoi-84 | ny | f338c9ac7435 | preview/data | 88ed4cad2b70 |
-| planai-hochwurzen | ne1 | 54bdfad9bffa | preview/saved | 81de7b9935ec |
+| planai-hochwurzen | ne1 | 54bdfad9bffa | preview/saved | d24116efe045 |
 | resort-hebei-504760 | ny | 3fbc7b1710c1 | preview/saved | 8bb801bebe74 |
 | resort-leningrad | ny | a810c5d7fa63 | preview/data | 9637bd21065c |
 | roc-d-enfer | ne2 | 6199d5b6ff80 | preview/data | be922aa65716 |

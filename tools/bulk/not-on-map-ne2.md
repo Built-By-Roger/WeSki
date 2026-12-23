@@ -25,7 +25,7 @@ run was read on the resort's own map.
 | Mt. Baldy (Oliver) | Glades (773552708, 773552705) | map: "Glades" printed at both places, no level, so black as a guess; only way to Shaft | 1f25aba92a10 |
 | Vallée Bleue | La Débarque (1432491554, 54 m) | map of 2025, read by aerial | ad5d5a521462 |
 | Aletsch Arena | 57 (673729445, 40 m) | list | d6087e2cd756 |
-| Snow Space Salzburg | starjet 2 (170002016) | list | f50462e6fd22 |
+| Snow Space Salzburg | starjet 2 (170002016) | list | fd2427f6071e |
 | Mt. Rose | no mark changed: a way of 273 m from the foot of Jackpot to Tailings | map: open snow the whole way to the Chuter lift. Before, the app knew no way to any lift from the foot of Jackpot and Lowball | f88d41a9837e |
 
 Snow Space Salzburg replaced ny's waiting copy 4f883ae94847 with ny's agreement and holds its change (Rodelbahn Jet hidden).
@@ -34,7 +34,9 @@ text corrections.
 
 Readers: Les Karellis and Mt. Baldy were read by two blind readers besides me; the first had been given plans that were
 mirrored by mistake, the second had correct ones, and they agree. Mt. Rose was read by one blind reader besides me, from
-the resort's map alone. Balme rests on name and place only: its map was not at hand. Where nothing changes, one reading.
+the resort's map alone. Balme rests on name and place only: its map was not at hand.
+Still to do: read Balme on the resort's map, and read seven kept marks again (Kals, Palisades, Jackson Hole, Loveland, Mount
+Washington, Willamette, Pats Peak), whose plans were mirrored. Where nothing changes, one reading.
 
 At a rebuild: the ratings files keep these marks off by themselves or by a `confirm` entry. The way at Mt. Rose is drawn in
 the live copy only: draw it again (foot of Jackpot, 2,520 m, to Tailings, 2,472 m;
