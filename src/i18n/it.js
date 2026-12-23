@@ -1106,4 +1106,8 @@ export default {
   2774: "La nostra mappa non mostra alcun impianto che tu possa raggiungere da lì. Chiedi al soccorso piste come tornare prima di andare.",
   2775: "Breve collegamento fuori dalle piste segnalate, {0}",
   2776: "breve collegamento fuori dalle piste segnalate, {0}",
+  2777: "Salita ripida a piedi",
+  2778: "Questo percorso comprende {0} di salita ripida a piedi.",
+  2779: "{0}, una salita ripida",
+  2780: "salita ripida, {0}",
 };

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { Router, suggestMeetingPoint } from '../src/routing.js';
 import { phrase } from '../src/voice.js';
-import { overWarning, deadEndWarning } from '../src/routesteps.js';
+import { overWarning, deadEndWarning, climbWarning } from '../src/routesteps.js';
 import { readFileSync } from 'node:fs';
 
 // A ski join is a straight line the map build adds where a run stops short of the next one (#657). Nobody marked or
@@ -370,6 +370,47 @@ describe('a walk of the map counts with the steepness of what goes down on it (#
   });
   it('is not judged when it is no longer than a run is wide', () => {
     expect(walked(path(24, slope(30)), 0).over).toEqual([]);
+  });
+});
+
+describe('a steep climb on foot is said in plain words (#657)', () => {
+  const path = (len, h) => { const x = hill(len, h); x.R.graph.edges[1].k = 'w'; x.R.graph.edges[1].bi = true; return new Router(x.R, x.router.geo); };
+  const walk = (len, deg, max = 0) => path(len, (s) => -slope(deg)(s)).route({ node: 0 }, { node: 3 }, upTo(max));
+  const metres = (m) => `${Math.round(m)} m`;
+  it('with the length of what climbs steeper than a blue run, for every skier', () => {
+    for (const max of [0, 1, 2, 3]) {
+      const r = walk(60, 30, max);
+      expect(r.steps[1].kind).toBe('walk');
+      expect(r.steps[1].steepUp).toBeCloseTo(60, 0);
+      expect(climbWarning(r, metres)).toEqual({ title: 'Steep climb on foot', text: 'This way includes 60 m of steep climbing on foot.' });
+    }
+  });
+  it('is not called above the limit', () => {
+    expect(walk(60, 30).over).toEqual([]);
+  });
+  it('is not said of a gentle climb, of a walk down, or of a few steps', () => {
+    for (const r of [walk(60, 18), walk(60, -30, 3), walk(24, 30)]) {
+      expect(r.steepUp).toBe(0);
+      expect(climbWarning(r, metres)).toBe(null);
+    }
+  });
+  it('counts only the steep metres, and follows the direction walked', () => {
+    // 200 m: level, but for 48 m up at 30 degrees
+    const router = path(200, (s) => -Math.min(48, Math.max(0, s - 100)) * Math.tan(Math.PI / 6));
+    const there = router.route({ node: 0 }, { node: 3 }, upTo(0)), back = router.route({ node: 2 }, { node: 1 }, upTo(0));
+    expect(there.steepUp).toBeGreaterThan(40);
+    expect(there.steepUp).toBeLessThan(80);
+    expect(back.steepUp).toBe(0);
+  });
+  it('is said of a made-up join that is climbed on foot too', () => {
+    const r = go(hill(40, (s) => -s * 0.45), 0);   // 24 degrees
+    expect(r.steps[1].kind).toBe('walk');
+    expect(r.steepUp).toBeCloseTo(40, 0);
+  });
+  it('is spoken with the step', () => {
+    const say = (s) => phrase({ kind: 'walk', dist: 60, ...s }, (m) => `${m} metres`);
+    expect(say({ steepUp: 60 })).toBe('walk 60 metres, a steep climb');
+    expect(say({ steepUp: 0 })).toBe('walk 60 metres');
   });
 });
 

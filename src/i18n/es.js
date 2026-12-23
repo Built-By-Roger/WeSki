@@ -1106,4 +1106,8 @@ export default {
   2774: "Nuestro mapa no muestra ningún remonte al que puedas llegar desde allí. Pregunta a los pisteros cómo volver antes de ir.",
   2775: "Enlace corto fuera de las pistas balizadas, {0}",
   2776: "enlace corto fuera de las pistas balizadas, {0}",
+  2777: "Subida empinada a pie",
+  2778: "Este camino incluye {0} de subida empinada a pie.",
+  2779: "{0}, una subida empinada",
+  2780: "subida empinada, {0}",
 };

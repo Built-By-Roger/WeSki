@@ -37,6 +37,11 @@ export function deadEndWarning(r) {
   return r.noWayOut ? { title: 'Check the way back first', text: 'Our map shows no lift you can reach from there. Ask ski patrol how to get back before you go.' } : null;
 }
 
+/** Said when the way climbs on foot over ground steeper than a blue run: not a level the skier lacks, but hard work. */
+export function climbWarning(r, fmtDist) {
+  return r.steepUp >= 1 ? { title: 'Steep climb on foot', text: `This way includes ${fmtDist(r.steepUp)} of steep climbing on foot.` } : null;
+}
+
 /** Warning shown before the start when the only way on from the destination to a lift is above the limit (#665):
  *  w is Router.wayOn() for the destination. null when the way on stays within the limit or there is none. */
 export function wayOnWarning(R, w, maxDiff, fmtDist) {

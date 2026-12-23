@@ -1613,4 +1613,8 @@ export default {
   2774: "Our map shows no lift you can reach from there. Ask ski patrol how to get back before you go.",
   2775: "Short link off the marked runs, {0}",
   2776: "short link off the marked runs, {0}",
+  2777: "Steep climb on foot",
+  2778: "This way includes {0} of steep climbing on foot.",
+  2779: "{0}, a steep climb",
+  2780: "steep climb, {0}",
 };

@@ -1106,4 +1106,8 @@ export default {
   2774: "Notre carte ne montre aucune remontée que tu puisses rejoindre de là-bas. Demande aux pisteurs comment revenir avant d’y aller.",
   2775: "Courte liaison hors des pistes balisées, {0}",
   2776: "courte liaison hors des pistes balisées, {0}",
+  2777: "Montée raide à pied",
+  2778: "Cet itinéraire comprend {0} de montée raide à pied.",
+  2779: "{0}, une montée raide",
+  2780: "montée raide, {0}",
 };

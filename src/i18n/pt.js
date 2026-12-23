@@ -1106,4 +1106,8 @@ export default {
   2774: "O nosso mapa não mostra nenhum teleférico a que possas chegar a partir dali. Pergunta à patrulha como regressar antes de ires.",
   2775: "Ligação curta fora das pistas sinalizadas, {0}",
   2776: "ligação curta fora das pistas sinalizadas, {0}",
+  2777: "Subida íngreme a pé",
+  2778: "Este caminho inclui {0} de subida íngreme a pé.",
+  2779: "{0}, uma subida íngreme",
+  2780: "subida íngreme, {0}",
 };

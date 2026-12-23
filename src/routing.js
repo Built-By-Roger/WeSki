@@ -686,7 +686,7 @@ export class Router {
     const push = (kind, name, ref, d, len, m, seg, lvl = d < 0 ? -1 : this.level(ref)) => {
       const last = steps[steps.length - 1], end = [seg[seg.length - 2], seg[seg.length - 1]];
       if (last && last.kind === kind && last.name === name && last.d === d && last.lvl === lvl) { last.dist += len; last.hard += m.hard?.[0] ?? len; last.time += m.t; last.climb += m.up; last.grade = Math.max(last.grade, m.band); last.end = end; }
-      else steps.push({ kind, ref, name, d, lvl, dist: len, hard: m.hard?.[0] ?? len, time: m.t, climb: m.up, grade: m.band, start: [seg[0], seg[1]], end, i0: at });
+      else steps.push({ kind, ref, name, d, lvl, dist: len, hard: m.hard?.[0] ?? len, steepUp: 0, time: m.t, climb: m.up, grade: m.band, start: [seg[0], seg[1]], end, i0: at });
     };
     for (const part of parts) {
       if (part.hop) {
@@ -734,6 +734,7 @@ export class Router {
       }
       else { walk.push(seg.slice()); push('walk', null, -1, ...told); }
       if (m.far) steps[steps.length - 1].far = true;   // told as not confirmed
+      if (e.k === 'w' || (e.k === 'x' && m.up > 1)) steps[steps.length - 1].steepUp += (this._path(e)[rev ? 'fall' : 'rise'][1] * len) / (e.len || 1);
     }
     // Fold tiny leftover fragments into their neighbours so the list reads cleanly.
     const tidy = steps.filter((s) => ((s.kind === 'ski' || s.kind === 'lift' || s.kind === 'offwalk') && s.dist >= 3) || s.dist >= 15 || s.climb >= 2 || s.lvl > max || steps.length === 1);
@@ -746,9 +747,9 @@ export class Router {
       if (s.kind === 'offwalk') s.to = i === list.length - 1 ? null : list.slice(i + 1).find((n) => n.name)?.name || null;
       s.turn = i ? turnAt(pts, s.i0) : 0;   // degrees, + = right, - = left
     });
-    const over = list.filter((s) => s.over);
+    const over = list.filter((s) => s.over), steepUp = list.reduce((sum, s) => sum + s.steepUp, 0);   // metres climbed on foot steeper than a blue run
     const last = parts.filter(Array.isArray).at(-1), noWayOut = !!last && this._noWayOut(last[0], last[2], opts);
-    return { ok: true, time, dist, pts, walk, steps: list, vertDown, vertUp, climb, over, hard, noWayOut, overNow: !!list[0]?.over && !!list[0].name };   // a join ahead is not where the skier stands
+    return { ok: true, time, dist, pts, walk, steps: list, vertDown, vertUp, climb, steepUp, over, hard, noWayOut, overNow: !!list[0]?.over && !!list[0].name };   // a join ahead is not where the skier stands
   }
 
   _z(e, along) {

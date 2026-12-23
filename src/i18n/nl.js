@@ -1106,4 +1106,8 @@ export default {
   2774: "Onze kaart toont geen lift die je vanaf daar kunt bereiken. Vraag de pistepatrouille hoe je terugkomt voordat je gaat.",
   2775: "Korte verbinding buiten de gemarkeerde pistes, {0}",
   2776: "korte verbinding buiten de gemarkeerde pistes, {0}",
+  2777: "Steile klim te voet",
+  2778: "Deze route bevat {0} steil klimmen te voet.",
+  2779: "{0}, een steile klim",
+  2780: "steile klim, {0}",
 };

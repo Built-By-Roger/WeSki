@@ -1106,4 +1106,8 @@ export default {
   2774: "Unsere Karte zeigt keinen Lift, den du von dort erreichen kannst. Frag die Pistenrettung nach dem Rückweg, bevor du losfährst.",
   2775: "Kurze Verbindung abseits der markierten Pisten, {0}",
   2776: "kurze Verbindung abseits der markierten Pisten, {0}",
+  2777: "Steiler Aufstieg zu Fuß",
+  2778: "Auf diesem Weg geht es {0} steil zu Fuß bergauf.",
+  2779: "{0}, ein steiler Aufstieg",
+  2780: "steiler Aufstieg, {0}",
 };
