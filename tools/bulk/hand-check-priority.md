@@ -522,3 +522,6 @@ hallingskarvet-skisenter, heutal, jaunpass, ljosland-skisenter, gautefall-skisen
   - Heutal: the resort's own map (www.natursport-heutal.at) shows the ski area in one colour, with no levels.
   - Ljosland: robots.txt names ClaudeBot.
   - Kartepe: the address tried is for sale; the resort's own site not found.
+
+Fifth ten, claimed 2026-12-23 (ne2): klimpfjallsbackarna, grong-skisenter, hochlitten-riefensberg,
+familienparadies-kranzberg, fideriser-heuberge, javorovy-vrch, litmanova, hohwald-beatenberg, kliny, lus-la-jarjatte.
