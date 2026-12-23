@@ -18,5 +18,8 @@
    "date": "2026-12-23",
    "method": "rule: touches way 662450312 of the same name, which is harder on the map; no source settles this piece, so the harder is kept"
   }
- ]
+ ],
+ "unconfirmed": {
+  "1389220689": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries"
+ }
 }

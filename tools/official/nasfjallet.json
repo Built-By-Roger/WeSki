@@ -39,5 +39,9 @@
    "method": "rule"
   }
  ],
- "way_ratings_note": "2026-12-23: Lången 1133596622 and 1589112159: the list has \"Längen\" black, very likely this run spelt otherwise, and OpenStreetMap draws its middle piece black; the resort's site did not answer, so the whole run is black."
+ "way_ratings_note": "2026-12-23: Lången 1133596622 and 1589112159: the list has \"Längen\" black, very likely this run spelt otherwise, and OpenStreetMap draws its middle piece black; the resort's site did not answer, so the whole run is black.",
+ "unconfirmed": {
+  "1133596622": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries",
+  "1589112159": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries"
+ }
 }

@@ -100,5 +100,8 @@
  "way_ratings": {
   "777215216": 3
  },
- "way_ratings_note": "2026-12-23: Valley Trail 777215216 (lower part): OpenStreetMap gives one run name two levels here and the resort's list does not name it, so the easier piece takes the harder level until a resort source is found."
+ "way_ratings_note": "2026-12-23: Valley Trail 777215216 (lower part): OpenStreetMap gives one run name two levels here and the resort's list does not name it, so the easier piece takes the harder level until a resort source is found.",
+ "unconfirmed": {
+  "777215216": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries"
+ }
 }
