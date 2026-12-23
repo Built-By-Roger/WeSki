@@ -1077,4 +1077,5 @@ export default {
   2725: "Ligação curta fora das pistas sinalizadas, {0}",
   2726: "ligação curta fora das pistas sinalizadas, {0}",
   2727: "ligação curta fora das pistas sinalizadas",
+  2728: "caminho não confirmado",
 };

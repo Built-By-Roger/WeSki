@@ -6,19 +6,24 @@ Newest first. Day-to-day changes are in the git history and the merged pull requ
 
 ## 2026-12-23: directions measure the links the build made up (#657)
 
-Rule: "Ski joins" in `docs/MAPS.md`. Compared with the directions before it on 1,346 live maps (copied 08:23 to 08:48 UTC),
-329,934 trips from a lift's top to another lift's bottom at each limit:
+Rule: "Ski joins" in `docs/MAPS.md`. Compared with the directions before it on 1,351 live maps (copied 13:57 UTC),
+333,053 trips from a lift's top to another lift's bottom at each limit. "Before" is the old way measured by the new rule:
 
-| Limit | No way any more | Much longer | Over 30 m more on runs above the limit | New warning |
-| --- | --- | --- | --- | --- |
-| Green | 35 | 485 | 213 | 3,957 |
-| Blue | 35 | 167 | 14 | 1,408 |
-| Black | 0 | 93 | 2 | 6 |
-| Double black | 0 | 79 | 0 | 0 |
+| Limit | Before: above the limit without a word | Fewer metres above the limit, or easier ones | More | No way any more | Much longer | Warning where there was none |
+| --- | --- | --- | --- | --- | --- | --- |
+| Green | 29,031 | 57,404 | 1,494 | 47 | 666 | 1,850 |
+| Blue | 16,140 | 15,475 | 88 | 47 | 213 | 1,271 |
+| Black | 4,799 | 4,812 | 8 | 0 | 87 | 6 |
+| Double black | 75 | 75 | 0 | 0 | 79 | 0 |
 
-All 35 lead to the lift Ried at Kronplatz. Two things were tried and changed on the way: a short steep link priced so high
-that green skiers got more real runs above their level (now a link never makes the runs harder), and blue links over 150 m
-closed to green skiers (now 300 m). The runs that lose their only way in or out: `tools/bulk/join-review.md`.
+"More": the old way is closed now, really climbs over 25 m, or takes much longer. Of the 47 without a way 35 lead to the
+lift Ried at Kronplatz and 12 leave Chair 6 at Crystal Mountain, whose only way out on our map is a walk of 1,218 m over
+black ground that nobody confirmed. It and the 1,014 m at Mount Washington Alpine (Eagle Express to Gold Digger) come
+first among the links to replace by the real way.
+
+Three things were tried and changed on the way: a short steep link priced so high that green skiers got more real runs
+above their level, then a rule that never let runs get harder and so sent green skiers over black links to save metres of
+blue (a review found it; now both count alike), and blue links over 150 m closed to green skiers (now 300 m).
 
 ## 2026-12-20: Sign in with Apple and Google, a backup email sender (#625)
 

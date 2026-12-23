@@ -1077,4 +1077,5 @@ export default {
   2725: "Courte liaison hors des pistes balisées, {0}",
   2726: "courte liaison hors des pistes balisées, {0}",
   2727: "courte liaison hors des pistes balisées",
+  2728: "itinéraire non confirmé",
 };

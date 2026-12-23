@@ -9,6 +9,7 @@ import { t, speechLang, onLangChange } from './i18n.js';
 
 /** "ski Upper Northway", "bear left onto Taxi", "ride the Jet Triple"… (whole phrases, so each language can order them its own way) */
 export function phrase(s, fmtDist, withTurn = false) {
+  if (s.far) return `${phrase({ ...s, far: false }, fmtDist, withTurn)}, ${t('way not confirmed')}`;
   const a = s.turn ?? 0, mag = Math.abs(a), left = a < 0;
   if (s.kind === 'ski') {
     if (!withTurn) return t('ski {0}', s.name);

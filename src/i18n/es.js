@@ -1077,4 +1077,5 @@ export default {
   2725: "Enlace corto fuera de las pistas balizadas, {0}",
   2726: "enlace corto fuera de las pistas balizadas, {0}",
   2727: "enlace corto fuera de las pistas balizadas",
+  2728: "camino no confirmado",
 };

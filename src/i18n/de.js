@@ -1077,4 +1077,5 @@ export default {
   2725: "Kurze Verbindung abseits der markierten Pisten, {0}",
   2726: "kurze Verbindung abseits der markierten Pisten, {0}",
   2727: "kurze Verbindung abseits der markierten Pisten",
+  2728: "Weg nicht bestätigt",
 };

@@ -19,7 +19,7 @@ export function stepLevel(R, s) {
 /** Warning text when a route has to use trails above the skier's chosen maximum. fmtDist: metres to text. */
 export function overWarning(R, r, maxDiff, fmtDist) {
   if (!r.over.length) return null;
-  const names = [...new Set(r.over.map((s) => `${s.kind === 'join' ? t('short link off the marked runs') : s.name} (${stepLevel(R, s)})`))];
+  const names = [...new Set(r.over.map((s) => `${s.name || t('short link off the marked runs')} (${stepLevel(R, s)})`))];
   const dist = fmtDist(r.over.reduce((n, s) => n + s.dist, 0)), lim = levelName(R, maxDiff);
   const later = r.over.filter((s) => !(r.overNow && s === r.steps[0]));
   if (r.overNow && !later.length) return { title: `You're on a trail above your ${lim} limit`, text: `This route gets you off ${names.join(', ')} the quickest way (${dist}), then stays within your limit.` };

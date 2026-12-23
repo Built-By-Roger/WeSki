@@ -1077,4 +1077,5 @@ export default {
   2725: "Korte verbinding buiten de gemarkeerde pistes, {0}",
   2726: "korte verbinding buiten de gemarkeerde pistes, {0}",
   2727: "korte verbinding buiten de gemarkeerde pistes",
+  2728: "route niet bevestigd",
 };

@@ -7,7 +7,8 @@
  },
  "dead_end": {
   "99 Golf": "Clavière run ending in Clavière village, whose lifts this map does not draw (looked at 2026-12-22)",
-  "99": "Clavière run ending in Clavière village, whose lifts this map does not draw (looked at 2026-12-22)"
+  "99": "Clavière run ending in Clavière village, whose lifts this map does not draw (looked at 2026-12-22)",
+  "99 tris": "Clavière run that runs into 99, whose lifts this map does not draw; the way back over a link the build made climbs 44 m (#657, 2026-12-23)"
  },
  "outside_core": {},
  "lift_end": {},

@@ -1584,4 +1584,5 @@ export default {
   2725: "Short link off the marked runs, {0}",
   2726: "short link off the marked runs, {0}",
   2727: "short link off the marked runs",
+  2728: "way not confirmed",
 };

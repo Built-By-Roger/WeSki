@@ -170,7 +170,7 @@ or lift station (a missing join), run ends that run on more than 45 m past their
 lift ends directions cannot get to or back from, long made-up joins (over 150 m skied, 300 m walked) and one-way ski
 joins that climb. It moves as `src/routing.js` does (downhill on runs, up on lifts, a short gentle climb back allowed,
 25 m of own-power climbing per route, hidden runs and lifts left out; since #657 a made-up ski join counts only when directions would send somebody over it,
-judged on the map's `terrain.bin`, and a closed one is listed as "closed ski"); only the phone's cut-across moves between
+each way for itself, judged along its whole line on the map's `terrain.bin`, and a closed one is listed as "closed ski"); only the phone's cut-across moves between
 neighbouring runs, which need the terrain, are not counted.
 
 - `tests/connections*.test.js` runs it on every mountain that has `tests/fixtures/connections/<id>.json` and fails on

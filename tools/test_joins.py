@@ -1,5 +1,5 @@
 """Tests for tools/joins.py (#657): python3 -m unittest discover -s tools -p 'test_*.py'"""
-import os, re, sys, unittest
+import json, os, re, sys, unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -32,8 +32,26 @@ class Ground(unittest.TestCase):
             js = f.read()
         num = lambda name: float(re.search(rf"const {name} = ([\d.]+);", js)[1])
         self.assertEqual(joins.STEEP, tuple(map(int, re.search(r"const JOIN_STEEP = \[(.+?)\]", js)[1].split(","))))
-        self.assertEqual((joins.FREE, joins.NEAR, joins.WALK_UP, joins.WALK_GRADE, joins.WALK_STEEP_UP),
-                         (num("JOIN_FREE"), num("JOIN_NEAR"), num("JOIN_WALK_UP"), num("JOIN_WALK_GRADE"), num("JOIN_WALK_STEEP_UP")))
+        self.assertEqual((joins.FREE, joins.NEAR, joins.WALK_UP, joins.WALK_GRADE, joins.WALK_STEEP_UP, joins.STEP),
+                         (num("JOIN_FREE"), num("JOIN_NEAR"), num("JOIN_WALK_UP"), num("JOIN_WALK_GRADE"), num("JOIN_WALK_STEEP_UP"),
+                          num("JUNCTION_RISE")))
+
+    def test_same_answers_as_the_directions(self):
+        """tests/safe-joins.test.js checks src/routing.js on the same ground."""
+        with open(os.path.join(HERE, "..", "tests", "fixtures", "join-profiles.json")) as f:
+            profiles = json.load(f)
+        for p in profiles:
+            def elev(x, y, g=p["ground"]):
+                i = next((k for k, (s, _) in enumerate(g) if k and s >= x), len(g) - 1)
+                (s0, z0), (s1, z1) = g[i - 1], g[i]
+                return 1000 + z0 + (z1 - z0) * (x - s0) / (s1 - s0)
+            with self.subTest(p["what"]):
+                on, back = joins.both_ways(elev, (0, 0), (p["ground"][-1][0], 0), p.get("ok", 0), p.get("bi", False))
+                self.assertEqual("closed" if on is None else "walk" if on else "ski", p["forward"])
+                if p["back"] is None:
+                    self.assertIsNone(back)
+                else:
+                    self.assertAlmostEqual(back, p["back"], delta=0.5)
 
 
 class Sort(unittest.TestCase):
@@ -83,6 +101,14 @@ class Confirmed(unittest.TestCase):
         self.assertEqual(self.read({key: {"reason": self.why, "over_35": True}}), {("trail:A (bottom)", "trail:B"): 2})
         self.assertEqual(self.read({key: {"reason": self.why, "over_35": False}}), {("trail:A (bottom)", "trail:B"): 1})
         self.assertEqual(self.read({key: self.why + ", not over_35"}), {("trail:A (bottom)", "trail:B"): 1})
+
+    def test_a_confirmation_that_reaches_no_link_on_the_map_is_named(self):
+        asked = [(1, 1, "A -> B"), (2, None, "B -> C"), (3, 2, "C -> D")]          # (first of its links, mark, name)
+        links = [(0, 1, "x", False), (4, 5, "x", False), (5, 6, "x", False), (7, 7, "x", False)]
+        edge = lambda a, b, **more: dict(a=a, b=b, k="x", **more)
+        self.assertEqual(joins.unplaced(asked, links, [edge(4, 5, ok=1), edge(5, 6)]), ["C -> D"])   # its two ends are one point
+        self.assertEqual(joins.unplaced(asked, links, [edge(7, 7, ok=2)]), ["A -> B"])
+        self.assertEqual(joins.unplaced(asked[1:2], links, []), [])
 
     def test_no_date_no_source_or_no_such_link_stops_the_build(self):
         for entries in ({"Car (top) -> trail:A": "the resort's map shows it"}, {"Car (top) -> trail:A": "2026-12-23"},

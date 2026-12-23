@@ -22,8 +22,10 @@ Reads public/data/<id>/resort.json (its routing graph) and lists, per resort:
                   chutes, a race course beside a run) are allow-listed with the reason
 
 How it moves, as src/routing.js does (normal tolerance):
-  - a made-up ski join counts only when directions would send somebody over it, an expert included: not over a cliff or
-    a high ridge (tools/joins.py, judged on the map's terrain.bin; on the heights of its two ends without one, #657);
+  - a made-up ski join counts only when directions would send somebody over it, an expert included, judged along
+    its whole line: not over a cliff or a high ridge, nor back over one (tools/joins.py, on the map's terrain.bin; on
+    the heights of its two ends without one, #657). One that is walked counts like a walking path: the climb limit
+    below gives way in directions too where nothing else leads on;
   - runs and links are skied downhill (graph edge a -> b); lifts go up; walking paths go both ways;
   - a run or link can also be climbed back where it is gentle (less than 15% grade, or a step of 2 m or less),
     and one route may climb at most 25 m on its own power (TOLERANCE.normal.cap);
@@ -49,8 +51,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import joins
 CAP = 25.0          # metres a route may climb on its own (TOLERANCE.normal.cap)
-GRADE = 0.15        # steeper than this is not climbed back (UP_BANDS[2] with mult Infinity beyond)
-STEP = 2.0          # ...unless the whole climb is a step this high (JUNCTION_RISE)
+GRADE, STEP = joins.GRADE, joins.STEP   # what is climbed back
 PIECE = 40.0        # routing.js splits runs into pieces this long; the step rule applies per piece
 NEAR = 60.0         # a loose run end this close to something else is a near miss
 OVER = 45.0         # a loose run end this far past its last join is an overshoot (build_zones trims up to 45 m)
@@ -64,6 +65,8 @@ DBL_SHARE = 0.70    # ...for more than this share of its points is drawn twice (
 
 def climb_back(e, nodes):
     """Metres climbed going an edge backwards (b -> a), or None when routing.js would not offer it."""
+    if "climb" in e:
+        return e["climb"][1]
     if e.get("bi"):
         return 0.0
     if e["k"] == "l":
@@ -97,14 +100,14 @@ def terrain(R, path):
     return elev
 
 
-def open_join(e, nodes, elev):
-    """Would directions send anyone over this ski join (either way, for one that goes both ways)?"""
+def join_climb(e, nodes, elev):
+    """Metres climbed over this ski join and back over it, None where directions send nobody that way."""
     a, b = nodes[e["a"]], nodes[e["b"]]
     A, B = a[:2], b[:2]
     if elev is None:   # a straight slope between the heights of the ends
         d = max(math.dist(A, B), 1.0)
         elev = lambda x, y: a[2] + (b[2] - a[2]) * math.dist(A, (x, y)) / d
-    return joins.usable(elev, A, B, e.get("ok", 0)) or bool(e.get("bi")) and joins.usable(elev, B, A)
+    return joins.both_ways(elev, A, B, e.get("ok", 0), bool(e.get("bi")))
 
 
 def load(rid, data):
@@ -117,7 +120,10 @@ def load(rid, data):
              if not ((e["k"] == "p" and e["r"] in hide_t) or (e["k"] == "l" and e["r"] in hide_l))]
     elev = terrain(R, os.path.join(data, rid, "terrain.bin"))
     for e in edges:   # a closed join is still listed under g: the place to look for the real way
-        e["closed"] = e["k"] == "x" and not open_join(e, nodes, elev)
+        if e["k"] == "x":
+            on, back = join_climb(e, nodes, elev)   # what is walked is not counted, as on a walking path
+            e["climb"] = on and 0.0, back and (0.0 if e.get("bi") else back)
+        e["closed"] = e["k"] == "x" and e["climb"][0] is None and not (e.get("bi") and e["climb"][1] is not None)
     return R, nodes, edges
 
 
@@ -125,11 +131,11 @@ def graphs(nodes, edges):
     fwd = [[] for _ in nodes]
     rev = [[] for _ in nodes]
     for i, e in enumerate(edges):
-        if e.get("closed"):
-            continue
         a, b = e["a"], e["b"]
-        fwd[a].append((b, 0.0, i))
-        rev[b].append((a, 0.0, i))
+        c = e.get("climb", (0.0,))[0]
+        if c is not None:
+            fwd[a].append((b, c, i))
+            rev[b].append((a, c, i))
         c = climb_back(e, nodes)
         if c is not None:
             fwd[b].append((a, c, i))

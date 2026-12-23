@@ -13,6 +13,8 @@ NEAR = 150.0               # metres: as far as a lift end is joined to a run
 WALK_UP = 60.0             # metres climbed on the way: more is not used, less is told as a walk
 WALK_GRADE = 0.35          # and this steep on average, except that
 WALK_STEEP_UP = 20.0       # metres may be steeper: up to a station beside a run or lift
+GRADE = 0.15               # steeper than this a run or join is not climbed back (UP_BANDS[2], normal tolerance)
+STEP = 2.0                 # unless the whole climb is a step this high
 
 
 def ground(elev, a, b):
@@ -31,19 +33,35 @@ def few(d):
     return max(3.0, 0.05 * min(d, 110.0))
 
 
-def usable(elev, a, b, ok=0):
-    """Could anyone be sent over this join, on skis or as a walk? ok: the mark of a confirmed link (see confirmed)"""
+def both_ways(elev, a, b, ok=0, bi=False):
+    """(metres climbed on foot from a to b, and back from b to a) for an expert: 0 where the join is skied, None where
+    directions send nobody that way. ok: the mark of a confirmed link (see confirmed); bi: the join goes both ways."""
     d = math.dist(a, b)
-    if d < FREE:
-        return True
-    up, deg = ground(elev, a, b)
-    if ok < 2 and math.degrees(math.atan(abs(elev(*a) - elev(*b)) / d)) > STEEP[2]:
-        return False
-    if ok:
-        return True
-    if d > NEAR and deg > STEEP[3]:
-        return False
-    return up <= few(d) or up <= min(WALK_UP, max(WALK_STEEP_UP, WALK_GRADE * d))
+    up, down, deg = 0.0, 0.0, 0.0
+    if d >= FREE:
+        (up, deg), (down, _) = ground(elev, a, b), ground(elev, b, a)
+        if ok < 2 and math.degrees(math.atan(abs(elev(*a) - elev(*b)) / d)) > STEEP[2]:
+            return None, None
+        if not ok and d > NEAR and deg > STEEP[3]:
+            return None, None
+
+    def across(climb):
+        if climb <= few(d):
+            return 0.0
+        return climb if climb <= min(WALK_UP, max(WALK_STEEP_UP, WALK_GRADE * d)) else None
+
+    if bi:
+        back = across(down)
+    else:
+        back = max(elev(*a) - elev(*b), down, 0.0)
+        if back >= GRADE * d and back > STEP:
+            back = None
+    return 0.0 if ok else across(up), back
+
+
+def usable(elev, a, b, ok=0):
+    """Could anyone be sent over this join, on skis or as a walk?"""
+    return both_ways(elev, a, b, ok)[0] is not None
 
 
 def skiable(elev, a, b, level):
@@ -113,6 +131,15 @@ def confirmed(cfg):
             raise SystemExit(f"links_confirmed: no ski link {key!r} in links")
         marks[link] = 2 if isinstance(entry, dict) and entry.get("over_35") is True else 1
     return marks
+
+
+
+def unplaced(asked, links, edges):
+    """The confirmed links that no ski join of the finished network carries the mark of, which would say nothing while
+    directions go on closing the way. asked: (index in links of its first, mark or None, name) for each config link."""
+    placed = {(e["a"], e["b"]) for e in edges if e["k"] == "x" and e.get("ok")}
+    return [name for (i, mark, name), (j, *_) in zip(asked, asked[1:] + [(len(links),)])
+            if mark and not any((a, b) in placed for a, b, _, _ in links[i:j])]
 
 
 def drop_joins(edges, names, no_join, own):
