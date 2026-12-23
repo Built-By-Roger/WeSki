@@ -754,3 +754,15 @@ numbered pieces (27.5 km) are one or more levels too hard on live**, among them 
 16f, 18a, 18d and 21a. SkiWelt has the same with 28 pieces (25.7 km; Hartkaiser 80, 80a), KitzSki 21, Arosa Lenzerheide 18;
 some of those are kept hard on purpose. No run is too easy because of it. The way to mend it is known: leave the plain name
 out of `runs`, as Arosa Lenzerheide does for Crestas. It makes runs easier, so it needs the usual two readings and a rebuild.
+
+**Prepared on 2026-12-23, maps not rebuilt yet.** Entries (`way_ratings` and `changes`, one per piece) are in both ratings files:
+
+- **Obertauern: 94 pieces, 27.2 km.** Every number was read by hand on the lift company's 2026-27 map and again by a blind helper;
+  all colours agree. The pieces that fall two levels also have the resort's interactive map as a second source. Two short 14a pieces
+  at the lower station of Gamsleitenbahn 2 (1378099021, 1355943054) stay red: red 14a, a blue link and red 14c meet there and the
+  map does not settle which one they are.
+- **SkiWelt: 12 pieces, 13.9 km.** Read on SkiWelt's own 2026-27 map by hand and by a blind helper, and compared with the resort's list:
+  80 and 80a from black to red; 96b, 97b, 97c, 97d, 98 and 100b from red to blue. The map prints 80 blue all the way, but the list also has
+  a red 80 down to the middle station, so 80 falls to red only. Kept hard: 91 (440339176; the list also has a red 91a),
+  102a (570384145, 1469553711; an older list had 102 and 102a the other way round), 117b (400786559; the ne1 session keeps
+  it red on purpose), 66a, 99, 60 and 61.

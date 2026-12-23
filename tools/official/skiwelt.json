@@ -398,7 +398,19 @@
   "196812688": 4,
   "448478286": 4,
   "1390216831": 4,
-  "400070716": 4
+  "400070716": 4,
+  "155182810": 2,
+  "202440080": 2,
+  "155182818": 2,
+  "1246397180": 2,
+  "30072365": 1,
+  "28949114": 1,
+  "155851707": 1,
+  "155182819": 1,
+  "155851709": 1,
+  "154532328": 1,
+  "391480820": 1,
+  "1390224978": 1
  },
  "way_ratings_note": "2026-12-22, SkiWelt piste map 2026-27 (skimap.org 49343): 31, 80c and 80d are ski routes on the map (red dashed, Skiroute in the legend), and so are the two unnumbered ones at Westendorf, Hampfer and Schrandl, which the KitzSki list also has as ski routes.",
  "changes": [
@@ -491,6 +503,187 @@
    "source": "SkiWelt piste map 2026-27 (skimap.org 49343)",
    "date": "2026-12-22",
    "method": "number or position on the map; harder"
+  },
+  {
+   "run": "Hartkaiserbahn Talabfahrt, number 80",
+   "way": "155182810",
+   "from": 3,
+   "to": 2,
+   "source": "SkiWelt's own 2026-27 piste map (SkiWelt-Panorama-26-27-DE.pdf, media.skiwelt.at, made 2026-07-29): number 80 is printed blue all the way; the resort's own list (skimap.skiwelt.at) has one 80 blue and one 80, down to the middle station, red. Red is the harder of the two; black is only 80b",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map, 2026-12-23",
+   "second_read": {
+    "to": 2,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Hartkaiserbahn Talabfahrt, number 80",
+   "way": "202440080",
+   "from": 3,
+   "to": 2,
+   "source": "SkiWelt's own 2026-27 piste map (SkiWelt-Panorama-26-27-DE.pdf, media.skiwelt.at, made 2026-07-29): number 80 is printed blue all the way; the resort's own list (skimap.skiwelt.at) has one 80 blue and one 80, down to the middle station, red. Red is the harder of the two; black is only 80b",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map, 2026-12-23",
+   "second_read": {
+    "to": 2,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Hartkaiserbahn Talabfahrt, number 80a",
+   "way": "155182818",
+   "from": 3,
+   "to": 2,
+   "source": "SkiWelt's own 2026-27 piste map (SkiWelt-Panorama-26-27-DE.pdf, media.skiwelt.at, made 2026-07-29): number 80a is printed red; the resort's own list (skimap.skiwelt.at, read 2026-12-22) grades it the same",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map, 2026-12-23",
+   "second_read": {
+    "to": 2,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Hartkaiserbahn Talabfahrt, number 80a",
+   "way": "1246397180",
+   "from": 3,
+   "to": 2,
+   "source": "SkiWelt's own 2026-27 piste map (SkiWelt-Panorama-26-27-DE.pdf, media.skiwelt.at, made 2026-07-29): number 80a is printed red; the resort's own list (skimap.skiwelt.at, read 2026-12-22) grades it the same",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map, 2026-12-23",
+   "second_read": {
+    "to": 2,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Kaiserexpress, number 96b",
+   "way": "30072365",
+   "from": 2,
+   "to": 1,
+   "source": "SkiWelt's own 2026-27 piste map (SkiWelt-Panorama-26-27-DE.pdf, media.skiwelt.at, made 2026-07-29): number 96b is printed blue; the resort's own list (skimap.skiwelt.at, read 2026-12-22) grades it the same",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map, 2026-12-23",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Köglbahn, number 97b",
+   "way": "28949114",
+   "from": 2,
+   "to": 1,
+   "source": "SkiWelt's own 2026-27 piste map (SkiWelt-Panorama-26-27-DE.pdf, media.skiwelt.at, made 2026-07-29): number 97b is printed blue; the resort's own list (skimap.skiwelt.at, read 2026-12-22) grades it the same",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map, 2026-12-23",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Köglbahn, number 97c",
+   "way": "155851707",
+   "from": 2,
+   "to": 1,
+   "source": "SkiWelt's own 2026-27 piste map (SkiWelt-Panorama-26-27-DE.pdf, media.skiwelt.at, made 2026-07-29): number 97c is printed blue; the resort's own list (skimap.skiwelt.at, read 2026-12-22) grades it the same",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map, 2026-12-23",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Köglbahn, number 97d",
+   "way": "155182819",
+   "from": 2,
+   "to": 1,
+   "source": "SkiWelt's own 2026-27 piste map (SkiWelt-Panorama-26-27-DE.pdf, media.skiwelt.at, made 2026-07-29): number 97d is printed blue; the resort's own list (skimap.skiwelt.at, read 2026-12-22) grades it the same",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map, 2026-12-23",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Almbahn, number 98",
+   "way": "155851709",
+   "from": 2,
+   "to": 1,
+   "source": "SkiWelt's own 2026-27 piste map (SkiWelt-Panorama-26-27-DE.pdf, media.skiwelt.at, made 2026-07-29): number 98 is printed blue; the resort's own list (skimap.skiwelt.at, read 2026-12-22) grades it the same",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map, 2026-12-23",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Astbergbahn Talabfahrt, number 100b",
+   "way": "154532328",
+   "from": 2,
+   "to": 1,
+   "source": "SkiWelt's own 2026-27 piste map (SkiWelt-Panorama-26-27-DE.pdf, media.skiwelt.at, made 2026-07-29): number 100b is printed blue; the resort's own list (skimap.skiwelt.at, read 2026-12-22) grades it the same",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map, 2026-12-23",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Astbergbahn Talabfahrt, number 100b",
+   "way": "391480820",
+   "from": 2,
+   "to": 1,
+   "source": "SkiWelt's own 2026-27 piste map (SkiWelt-Panorama-26-27-DE.pdf, media.skiwelt.at, made 2026-07-29): number 100b is printed blue; the resort's own list (skimap.skiwelt.at, read 2026-12-22) grades it the same",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map, 2026-12-23",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "100b Astbergbahn Talabfahrt, number 100b",
+   "way": "1390224978",
+   "from": 2,
+   "to": 1,
+   "source": "SkiWelt's own 2026-27 piste map (SkiWelt-Panorama-26-27-DE.pdf, media.skiwelt.at, made 2026-07-29): number 100b is printed blue; the resort's own list (skimap.skiwelt.at, read 2026-12-22) grades it the same",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild",
+   "first_read_by": "by hand from the map, 2026-12-23",
+   "second_read": {
+    "to": 1,
+    "by": "a blind helper given only the map and the list of numbers",
+    "date": "2026-12-23"
+   }
   }
- ]
+ ],
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

@@ -166,6 +166,8 @@ def by_key(base, ours, theirs, at=""):
             v = t
         elif isinstance(o, dict) and isinstance(t, dict):
             v = by_key(b if isinstance(b, dict) else {}, o, t, f"{at}{k}.")
+        elif k == "changes" and all(x in o and x in t for x in b or []):    # both only added entries: keep them all
+            v = o + [x for x in t if x not in o]
         else:
             raise ValueError(at + k)
         if v is not None:                       # None: one side took the key out
