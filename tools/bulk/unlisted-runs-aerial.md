@@ -40,7 +40,7 @@ marks 25 runs as easier than another listed part.
 | Os, Grandvalira (four ways); Catwalk - Lower, Killington; Lower Spillway, Sugarloaf; Middle O'Henry, Mount Washington; Latigo-Upper, Beaver Creek; Lower Black Beauty, Black Mountain; Upper Parkway, Winter Park; Broadway, Hunter; Cirque Trail, Alta; East Bowl, Rotarun | runs of their own on our map, beside or below the harder part. Compared by name, place and slope only, not on the resort's map |
 | White Lightning, Arizona Snowbowl; Moonshine, Apache; Spielboden, Saas-Fee | sent to the sessions that have these mountains |
 
-Parts rated by a plain name: 140 runs on all mountains, 45 of them on this branch's 134. The 24 green and blue ones were in the comparison above; the other 21 (red, black, double black) are not compared by hand yet. The rest belongs to the other sessions.
+Parts rated by a plain name: 140 runs on all mountains, 45 of them on this branch's 134. The 24 green and blue ones were in the comparison above; the other 21 (red, black, double black) were measured on our terrain: none is out of line with the one rating the resort's list gives the whole run (steepest: Jackson Hole's Upper Kemmerer, 50 % on average, black). They were not read on the resorts' maps again. The rest belongs to the other sessions.
 
 ## Looked at, right
 
