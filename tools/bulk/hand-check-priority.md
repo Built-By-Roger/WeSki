@@ -520,6 +520,6 @@ Cerkno (`cerkno`),
 Deštné v Orlických horách (`destne-v-orlickych-horach`, checked against the resort's map, no change),
 Biberwier - Marienberg (`biberwier-marienberg`),
 Ski centrum Drozdovo (`centrum-drozdovo`),
-Imajo 365 (`365-imajo-365`),
+Imajo 365 (`365-imajo-365`, one part harder, corrected copy on the preview),
 Brunni-Haggenegg (`brunni-haggenegg`),
 Col de Marcieu (`col-de-marcieu`, checked against the resort's plan, no change).
