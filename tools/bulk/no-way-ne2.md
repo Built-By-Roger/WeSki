@@ -19,6 +19,30 @@ On the resort's own list: 6 in group 1, 43 in group 2, 44 in group 3.
 - **Powder Mountain:** 14 runs around the hidden member lifts are reached only with a climb of 28 m from Sunrise.
 - Most of group 1 is hike-to ground or a neighbour's side at the edge of the map, and noted as such.
 
+## Causes found so far (from files on disk; no map picture read except the two by ne1)
+
+One unlisted run is the only bridge for most of group 2:
+
+| Mountain | Bridge: shown as "not on the resort's map" | Pieces behind it |
+| --- | --- | --- |
+| big-sky | Headwaters Hiking Area 1366303377 | all 26 |
+| breckenridge | Crazy Ivan 1 1384340177 | all 4 |
+| winter-park | G-Face 1455906527 | all 4 |
+| bluewood | Vinter's Ridge 1282022970 | both |
+| mount-rose-tahoe | Divine Line 1270903286 | 1 |
+| banff-sunshine-village | Saddledome 739168526 | 1 of 3; the others need more than one |
+| crystal-mountain | Brain Damage 1357539823; Hourglass 1170420243 or Rabbit Ears 1170356103 | 3; 2 |
+| whistler-blackcomb | Alley Bear 1174287416; any of four chutes by Glacier Bowl | 1; 1 of 3 |
+
+These bridges are double black. What a skier really uses there is probably a walk along the ridge. If the resort's map shows it, a real way (`path_joins`) is the repair, not the setting.
+
+- **camelback-mountain:** Black Bear 6 lets off at 623 m, 234 m from the start of Julius Caesar at 615 m, over nearly level ground (steepest 17 %). Rocket's start is 122 m from the same lift top. The joins were built to the two hidden chairs only. The resort's map has to show that skiers cross there.
+- **snowbasin, Middle Bowl Cirque:** its first 103 m lie 34 to 41 m above the top of Strawberry Express Gondola, 225 m away: hike-to by the look of it. The rest of the run is joined.
+- **mission-ridge, Jackson's:** its first piece (195 m) starts at 1,747 m, 121 m from Bomber Bowl at the same height, climbs about 30 m over a hump and ends at Central 3. No join leads to that start; from Central 3 down the run is reached. Either a join is missing or the first piece is drawn wrongly.
+- **val-d-allos-le-seignus, Champons:** this piece starts at a run hidden by hand, 11 m away.
+- **zermatt, White Hare 296199299:** ne1 read the Cervino Ski Paradise map 2026-27 (one reader): run 28 leaves run 44, Hohtälli, a little below the top of Gant - Hohtälli. Our line starts 182 m from Hohtälli, 40 m lower, steepest 47 %.
+- **pra-loup-1600, Fouines 330679026:** ne1 read the resort's 2026-27 plan: neither drawn nor named, no way shown.
+
 ## 1. No route at all
 
 "Cut off" is the length of the run that no route reaches; the rest is joined from the side.

@@ -99,7 +99,7 @@ Only the mountains the branches touch were on disk, so the map tests of the othe
 | the 42, aerial at `e98418c23`, live maps of 06:20 UTC, Heimalm's line added | clean | 3232 passed, 1 skipped |
 | the script's own tree, aerial at `251d35d0c` | clean | 3232 passed, 1 skipped; 86 Python tests pass |
 
-### Two more waiting maps, 19:00 UTC
+### Two more waiting maps, 18:50 UTC
 
 Wolf Creek `367d76137149` (on live `ecde69c5b8ee`) and Powder Mountain `6429436967f7` (on live `c000fdf4112b`), both ne1's, go live
 with the merge and not before: they need ne1's line in `tests/resort-maps.js` and its "no way: ..." notes. That makes 46 waiting
