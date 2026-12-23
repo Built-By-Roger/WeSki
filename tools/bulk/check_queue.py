@@ -12,7 +12,8 @@ usage: python3 tools/bulk/check_queue.py [<id> ...]           before the rebuild
                                                               and no run in "ends" goes on past its last junction,
                                                               and every run in "gaps" reaches another run or a lift,
                                                               and every run and lift in "reach" can be reached and left
-                                                              (tools/bulk/reach.mjs, by the app's own directions)
+                                                              (tools/bulk/reach.mjs, by the app's own directions),
+                                                              and no made-up join runs between the places in "no_join"
 
 Why --built matters: a cut gives the first part the way's own number, in the order OpenStreetMap drew the way. If a way
 is drawn uphill, the first part is the lower one and the two ratings would be the wrong way round. That cannot be seen
@@ -225,6 +226,16 @@ def boarding_faults(R, cfg, lift, runs):
     return bad
 
 
+def joined(R, a, b):
+    """Whether a made-up ski join runs between these two places ([longitude, latitude]), either way round."""
+    kx, ky = 111_320 * math.cos(math.radians(a[1])), 110_574
+    at = [lonlat(R["proj"], *n[:2]) for n in R["graph"]["nodes"]]
+    def near(n, p):
+        return math.hypot((at[n][0] - p[0]) * kx, (at[n][1] - p[1]) * ky) <= REACHES
+    return any(e["k"] == "x" and (near(e["a"], a) and near(e["b"], b) or near(e["a"], b) and near(e["b"], a))
+               for e in R["graph"]["edges"])
+
+
 def out_of_reach(rid, ways):
     """Which of these runs and lifts (OpenStreetMap numbers) a skier still cannot reach or leave on the built map."""
     out = subprocess.run(["node", os.path.join(ROOT, "tools", "bulk", "reach.mjs"), rid], capture_output=True, text=True, check=True)
@@ -299,6 +310,9 @@ def after(rid, q):
         lift = a.removesuffix(" (top)").removesuffix(" (base)")
         if how == ["hike"] and still_skied(R, lift, plain(b)):
             bad.append(f"{a} -> {b}: still a ski join, should be a walk")
+    for a, b in q.get("no_join", []):
+        if joined(R, a, b):
+            bad.append(f"the made-up join {a} -> {b} is back")
     if q.get("reach"):
         there = {str(x.get("osm")) for x in R["trails"] + R["lifts"]}
         bad += [f"{w}: not on the rebuilt map" for w in q["reach"] if w not in there] + out_of_reach(rid, q["reach"])
