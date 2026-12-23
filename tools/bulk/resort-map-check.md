@@ -102,10 +102,10 @@ A drawn piece is a stopgap: at the rebuild, look in the extract first and take t
 | Ancelle | unnamed (1174255404) | | not shown | the only map found is the cross-country plan | ancelleski.fr |
 | Cima Piazzi | unnamed (116652372) | | not shown | the picture is too small to tell | cimapiazzi.eu |
 | Borovets | unnamed (895659859) | | not shown | no map found on the site | borovets-bg.com |
-| Boreal | Mariposa (332415932) | 351 | not opened | | the map's host closes everything to automated clients |
+| Boreal | Mariposa (332415932), Halfpipe (1042765280) | 351 | not opened | | the map's host closes everything to automated clients |
 | Queyras – Arvieux | Les Grangettes (952761807) | 395 | not opened | | the map's host refuses automated clients |
 | Mont-Édouard | La Cache (997221443) | 394 | not opened | | robots.txt refuses us by name |
-| Christie Mountain, Boyne Mountain | their open ends | | not opened | | robots.txt refuses us, or the map does |
+| Christie Mountain | Chipmunk (1339944210) | | not opened | | robots.txt refuses us |
 | Zillertal Arena | 55b (1016657374) | 331 | confirmed, after the merge (ne1) | one blue line down to Gerlospass | 2026-27 plan, zillertalarena.com |
 | Zillertal Arena | Skiweg Zell am Ziller (1408555980) | 332 | not shown | no run of this name | same |
 | Snow Space Salzburg | Hirschkogel – blaue Abfahrt (125073196) | 336 | confirmed, after the merge (ne1) | one wide blue slope | 2026-27 plan, snow-space.com |
@@ -127,7 +127,6 @@ A drawn piece is a stopgap: at the rebuild, look in the extract first and take t
 | Mammoth | St. Anton and Fascination (87096644, 87096681) | 352 | confirmed, waits for the long joins | both come out on the wide slope above the Main Lodge, where all runs there meet the lifts; about 210 m, so too long for a join today | 2026-27 brochure, mammothmountain.com |
 | Kicking Horse | 141 and 142 (1548176970, 1548176971) | | fine | short chutes that end in the open bowl | 2026-27 folded map, kickinghorseresort.com |
 | Boyne Mountain | Traveler's Station Park (780730254) | | not shown | the park is not on the map | winter map, boynemountain.com |
-| Boreal, Christie Mountain | Halfpipe (1042765280), Chipmunk (1339944210), Mariposa (332415932) | 351 | not opened | | the map's host refuses automated clients |
 
 **This table is complete** for the rating-checked mountains (2026-12-23). Left out, because nobody has checked their
 ratings yet: Hohwald, Černá hora, Sudelfeld, Mount Kato, Novinki, Prali, Woodward, Wispile, Wolf Creek (rows 305, 340, 385, 388,

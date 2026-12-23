@@ -10,7 +10,7 @@ on the resort's 2026-27 map. So a lift is hidden only when a second resort sourc
 "Routes" = routes that ride the lift, out of the routes tried on that map (large maps: an even sample). The routes were
 worked out with the app's own router. Nothing here was tried on a real phone.
 
-## Hidden: two resort sources (corrected copies on the preview, not live)
+## Hidden: two resort sources (all live since 2026-12-23 but Boí Taüll and Kiroro)
 
 | Mountain | Lift | Routes that used it | Live -> corrected build |
 |---|---|---|---|
@@ -20,10 +20,15 @@ worked out with the app's own router. Nothing here was tried on a real phone.
 | Boí Taüll (`boi-taull`) | drag Transfer (197863355) | 24 of 488 | 5d36427c55f0 -> bf69c3c04611 |
 | Roccaraso (`roccaraso-rivisondoli`) | chair Pino Solitario (94132516) and drag Lago d'Avoli - Orso (238165597) | 34 of 1,206 | 5859e6e95f57 -> 7e84ebbab176 |
 | Grand Massif (`le-grand-massif`) | drag Bois at Flaine (55792198) | 16 of 677 | 6806b2f092af -> 33b8948bbdcb |
-| Kiroro (`kiroro`) | Asari No1 Lift (278755624) | 8 of 450 | e52f77d155f5 -> 13ed461f2915 (`preview/saved/kiroro-lift`) |
+| Kiroro (`kiroro`) | Asari No1 Lift (278755624) | 8 of 450 | e52f77d155f5 -> 13ed461f2915 (on the preview) |
 | Ratschings (`ratschings-jaufen`) | chair Blosegg - Maso Blasegger | 2 of 576 | 82e8bd967a48 -> 34647832cf44 |
 | Sugar Mountain (`sugar-mountain`) | Handle Tow (256771703) | 0 of 231 | ae9de773a561 -> bab49977cf9a |
 | Nordic Valley (`nordic-valley-wolf-mountain`) | unnamed surface lift of 169 m (1110626199) | 0 of 180 | ec2c46c27d1a -> e09baf29c7ae |
+
+Boí Taüll's second source is FGC's winter piste map 2025 (`planol-hivern-boi-taull-2025_print_AAFF.jpg` on
+pirineu365.cat). It draws ten lifts, the same ten as the live report. Where Transfer runs, from Pla de la Carlina to near
+the top of Mulleres, it draws only runs (17, 4 and 18). The one unnamed drag it draws, at Pla de les Bassetes beside the
+top of Junior, is Edelweis (259954684), which stays.
 
 No place that could be reached before is lost on any of them.
 
@@ -67,7 +72,7 @@ Poma, Vail Black Forest, Okemo The Pull, Grindelwald Pfingstegg.
 |---|---|---|
 | Brigels | Cauma | done earlier |
 | Gala Yuzawa | the southern lifts | done earlier |
-| Engelberg-Titlis | Titlis Rotair (14968171), 64 of 897 routes | shown closed on engelberg.ch (2026-12-22) while it is rebuilt; TITLIS Connect runs instead. Not hidden: question for the controller |
+| Engelberg-Titlis | Titlis Rotair (14968171), 64 of 897 routes | shown closed on engelberg.ch on 2026-12-22 and 23. Not hidden: a web search shows titlis.ch announcing maintenance from 17 August to 11 December 2026 (titlis.ch refuses us, so only the search result was read), and no source says it is closed for the season. TITLIS Connect (1387051174, 2,424 to 2,983 m) is on our map, so the top can still be reached |
 | Imajo | the upper two lifts | closed on the 2025 map; no source for this winter |
 | Cannon | Aerial Tramway | the resort says no tram this season; our map does not show it, so nothing to do |
 
