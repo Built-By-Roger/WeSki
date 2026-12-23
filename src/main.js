@@ -1261,7 +1261,7 @@ onLangChange((lang) => {
     const card = $('#resort-card');
     if (card && !card.classList.contains('hidden') && placeById(card.dataset.id)) card.innerHTML = resortCard(placeById(card.dataset.id));
   }
-  if (S.nav) recalcNav(true);   // its warnings are written in the skier's language when the route is worked out
+  if (S.nav?.route) recalcNav(true);   // its warnings are written in the skier's language when the route is worked out
   if (!$('#sheet').classList.contains('hidden')) renderSheet();
   if (S.map) { renderChrome(); S.map.overlayDirty = true; }
 });
