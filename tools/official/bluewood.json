@@ -41,6 +41,10 @@
   "The unnamed blue run beside the Triple Nickel chair lies where we have Race Training Course (blue).",
   "Look at these in the rebuild, because the resort's map does not show them: Vinter Bowl, Vinters 1, Tamarack Trees, Rated PG-13, No Name Ridge, Land Mine. None of them is hidden.",
   "Blind second reading 2026-12-22 (a second reader matched our lines to the resort's map without seeing names or ratings): the drawn runs agree; Scorpio, Jackhammer and Daytona could not be told apart for certain from the picture (black, black, blue; the names and the order of their tops fit ours). Baby Sweet and Walla Walla Sweets, and Nickel Bowl and Nickel Ridge, lie too close together to separate by position.",
-  "'Proposed Lift Line' (1254508477, drawn as a double black run) came off at the rebuild of 2026-12-22: its name says it is a lift that was only planned, and the resort's trail maps of 2025 (bluewood.com), 2023 and 2017 (skimap.org 29262 and 13683, read 2026-12-22) all leave it out. Its last 80 m stay, without a name, as the way out of Vinter Bowl and the unnamed run 1282020022 (config `split_ways`, `drop_ways`)."
- ]
+  "'Proposed Lift Line' (1254508477, drawn as a double black run) came off at the rebuild of 2026-12-22: its name says it is a lift that was only planned, and the resort's trail maps of 2025 (bluewood.com), 2023 and 2017 (skimap.org 29262 and 13683, read 2026-12-22) all leave it out. Its last 80 m stay, without a name, as the way out of Vinter Bowl and the unnamed run 1282020022 (config `split_ways`, `drop_ways`).",
+  "2026-12-23: Vinter Bowl (1366381063) and the unnamed line 1282020022 are not printed on the resort's map. They are marked so and directions do not use them; keep that at the next rebuild."
+ ],
+ "confirm": {
+  "Vinter's Ridge": "Bluewood's own trail map (bluewood.com, file of November 2026), read 2026-12-23 by two readers: the area VINTERS'S RIDGE is printed right of Tamarack, inside the area boundary, without a level. Double black stays, as a guess"
+ }
 }

@@ -177,7 +177,8 @@
   }
  ],
  "way_ratings": {
-  "842310497": 1
+  "842310497": 1,
+  "739168526": 3
  },
- "way_ratings_note": "2026-12-23, the resort's own Lookout Mountain and Goat's Eye maps: the link from The Shoulder to Christmas Trees is printed blue on both, labelled 'To Goat's Eye'. It has no name in OpenStreetMap: name it at the next rebuild."
+ "way_ratings_note": "2026-12-23, the resort's own Lookout Mountain and Goat's Eye maps: the link from The Shoulder to Christmas Trees is printed blue on both, labelled 'To Goat's Eye'. It has no name in OpenStreetMap: name it at the next rebuild. 739168526 (241 m, OpenStreetMap's Saddledome, a name the resort does not print): the resort's Goat's Eye map (www.skibanff.com, read 2026-12-23 by two readers) draws the line of Eagle Creek (90, black) from Sunshine Coast across the foot of the South Side chutes, over this piece. Named Eagle Creek; the harder level stays, as a guess, because the map draws that part almost level and ours drops 75 m."
 }
