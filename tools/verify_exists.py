@@ -22,6 +22,8 @@ that serve only private homes, backcountry lines, uphill routes. The resort's ow
         lists it under "hide" {name: reason}.
   keep  "keep_ways" {way id: why} in the official json shows an unnamed piece the rules would hide, when hiding it
         cuts lifts off from each other (the connection tests fail).
+  not_on_list  {way id: why} in the official json: a run it rates although the resort's list does not name it. It is
+        shown and marked "unl" like a kept piece, so the text stays true.
   partial  a file marked "partial" is not the resort's list: only its "hide" applies (runs and lifts), and every
         other run and lift is left as on a mountain without a file (#659).
 
@@ -101,6 +103,7 @@ for f in R["trails"] + R["lifts"]:
 # plain-text form counts as one source written into the reason: it still hides, unless --strict-hide.
 sys.path.insert(0, HERE)
 from line_checks import hide_entry, second_source_ok  # noqa: E402
+from official_ratings import not_on_list  # noqa: E402
 STRICT_HIDE = "--strict-hide" in sys.argv or os.environ.get("WESKI_STRICT_HIDE") == "1"
 
 T, L = R["trails"], R["lifts"]
@@ -231,6 +234,11 @@ for t in T:
     w = str(t.get("osm"))
     if w in {str(k) for k in O.get("keep_ways", {})} and str(t.get("hide", "")).startswith("unnamed piece") and not t["name"]:
         t.pop("hide"); t["unl"] = 1; nhid -= 1; nkept += 1
+
+# "not_on_list" {way id: why}: rated in our file, but the resort's list does not name it, and the app says so
+for t in T:
+    if not_on_list(t, O) and not t.get("hide") and not t.get("unof"):
+        t["unl"] = 1
 
 # 4. the owners' own choices in the Map Studio win over the rules above
 for f in T + L:

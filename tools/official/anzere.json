@@ -122,5 +122,8 @@
  "way_ratings": {
   "1027640246": 3
  },
- "way_ratings_note": "1027640246 is a second line, within 1 m, of Les Masques supérieur (1130588557), which the resort's report has black"
+ "way_ratings_note": "1027640246 is a second line, within 1 m, of Les Masques supérieur (1130588557), which the resort's report has black",
+ "not_on_list": {
+  "28830801": "nothing in this file shows that the resort uses this name; the entry only carries the rating"
+ }
 }

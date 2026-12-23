@@ -488,5 +488,9 @@
   "1354443781": 2,
   "319925856": 2
  },
- "keep_live_note": "2026-12-22: the live map draws these harder than the list. The four Zweitausender pieces (74a, 75, 75a) stay ski routes: the list has a red run and a ski route of the same number 75, and which piece is which has not been settled. The other two are short links that stay red."
+ "keep_live_note": "2026-12-22: the live map draws these harder than the list. The four Zweitausender pieces (74a, 75, 75a) stay ski routes: the list has a red run and a ski route of the same number 75, and which piece is which has not been settled. The other two are short links that stay red.",
+ "not_on_list": {
+  "319921374": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "956695993": "nothing in this file shows that the resort uses this name; the entry only carries the rating"
+ }
 }
