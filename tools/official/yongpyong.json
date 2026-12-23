@@ -68,5 +68,30 @@
   "Red to Gold is the resort's Red Gold Bridge (레드골드브릿지, intermediate on the status page).",
   "Silver, New Gold and the top of Rainbow II are marked on the 2026/27 map as not open this season. The Dragon Park terrain park is not drawn on ours.",
   "OpenStreetMap renamed Red Paradise and Red to Gold to their Korean names; the English names are kept."
- ]
+ ],
+ "hide": {
+  "Silver": {
+   "reason": "not open in the 2026-27 season. Remove this entry when the resort opens it again",
+   "kind": "closed",
+   "sources": [
+    "Yongpyong slope map 2026/27 (www.yongpyong.co.kr, 슬로프맵.pdf), read 2026-12-23: marked 26/27 시즌 미운영",
+    "the resort's slope status page (www.yongpyong.co.kr/kor/skiNboard/slope/openStatusBoard.do), read 2026-12-23: 미운영 (not operated)"
+   ]
+  },
+  "New Gold": {
+   "reason": "not open in the 2026-27 season. Remove this entry when the resort opens it again",
+   "kind": "closed",
+   "sources": [
+    "Yongpyong slope map 2026/27 (www.yongpyong.co.kr, 슬로프맵.pdf), read 2026-12-23: marked 26/27 시즌 미운영",
+    "the resort's slope status page (www.yongpyong.co.kr/kor/skiNboard/slope/openStatusBoard.do), read 2026-12-23: 미운영 (not operated)"
+   ]
+  },
+  "Rainbow II": {
+   "reason": "its upper part is not open in the 2026-27 season, and our line starts there. Remove this entry when the resort opens it again, or draw only the lower part",
+   "kind": "closed",
+   "sources": [
+    "Yongpyong slope map 2026/27 (www.yongpyong.co.kr, 슬로프맵.pdf), read 2026-12-23: 레인보우Ⅱ 상단부 26/27시즌 미운영 (upper part not operated)"
+   ]
+  }
+ }
 }

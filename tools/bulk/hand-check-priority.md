@@ -688,7 +688,7 @@ checks again, merge at once. With these builds the resorts and connections tests
 | bansko | ne2 | 8683ac796dba | preview/data | 8ab2339846e2 |
 | blafjoll | ny | 9929598403f1 | preview/data | 79de0953a8c4 |
 | brandnertal-brand-burserberg | ny | 4cc97bb386e0 | preview/saved | b7b33ce5bc03 |
-| brigels-waltensburg-andiast-brigels-walt | ne1 | 67b4e71cbea3 | preview/data | d61842b71c82 |
+| brigels-waltensburg-andiast-brigels-walt | ne1 | 74be2d5797bb | preview/saved | d61842b71c82 |
 | brimacombe | ny | 6e8a91630c1d | preview/data | f7ed557169d9 |
 | brunni-holzegg-rotenflue | ny | 445f103c6d1e | preview/data | 405473f2abee |
 | burchen-torbel | ne2 | a88d18a69c73 | preview/data | 75f744536b02 |
@@ -726,7 +726,7 @@ checks again, merge at once. With these builds the resorts and connections tests
 | shymbulak | ny | bb9f7f179ba3 | preview/data | 848300bb1f7c |
 | skiarena-steibis | ny | f93e13f63a9c | preview/data | 5b19298c7061 |
 | szczyrk-mountain | ne1 | c2a9af885cf7 | preview/saved | 0667c02f942c |
-| yongpyong | ne2 | 89618c4de1b2 | preview/data | 9cc13ced014e |
+| yongpyong | ne2 | 2a0b89de6ee3 | preview/saved | 9cc13ced014e |
 
 Five have an older second copy in preview/saved (bansko 80267daf9b55, espace-cambre-d-aze ed0186f8111d, gubaha
 be8cbf890bc0, hafjell 066c955dc317, roc-d-enfer 5b47ca52203d): do not push those. Their ratings and lines are the same;

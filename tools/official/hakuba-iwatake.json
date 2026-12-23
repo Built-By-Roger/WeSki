@@ -33,5 +33,5 @@
  "way_ratings": {
   "454682859": 2
  },
- "way_ratings_note": "454682859 (450 m, from the top of the Rai Pair at 855 m, between that lift and Kamo 1) is the red line the resort's own course map draws there; two readers, the second without knowing our colours, 2026-12-23. 454682865 (335 m, 843 to 770 m) is not drawn as a run: it lies on an unmarked strip in the closed forest below the green run (likely, one reader); left as it is, to look at when the map is rebuilt."
+ "way_ratings_note": "454682859 (450 m, from the top of the Rai Pair at 855 m, between that lift and Kamo 1) is the red line the resort's own course map draws there; two readers, the second without knowing our colours, 2026-12-23. 454682865 (335 m, 843 to 770 m) is not drawn as a run: it lies on an unmarked strip in the closed forest below the green run (likely, one reader); confirmed as a closed area on the resort's 2025-26 plan and its 2026-27 web map (閉鎖区域), so left out (`drop_ways` in the config)."
 }
