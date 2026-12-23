@@ -25,7 +25,8 @@ looked at. Both stops were tried. The merged tree does not hold the script, its 
 
 | File | Settlement |
 | --- | --- |
-| `tests/resorts.test.js` | main's file. ne1's "neighbour:" exception goes into `tests/resort-maps.js` (patch below), where #653 moved the test |
+| `tests/resorts.test.js` | main's file; #653 moved the map tests to `tests/resort-maps.js` |
+| `tests/resort-maps.js` | ne1's: main's plus the written exceptions "neighbour:" and "no way:" |
 | `tools/official/las-lenas.json` | ne1's (ny's copy is main's old one) |
 | `tools/official/les-7-laux.json` | ne1's (ny's copy is main's old one) |
 | `tools/dev/robots.mjs` | aerial's, the stricter one |
@@ -42,25 +43,6 @@ the merge, check that every file changed on one branch only is equal to that bra
 No other ratings file, index entry or connection list needs a choice; git joins the rest by itself (checked: every file
 changed on one branch only equals that branch's file). The 42 files that replace Intermaps come from
 the branches named in `hand-check-priority.md`.
-
-```diff
-diff --git a/tests/resort-maps.js b/tests/resort-maps.js
-index f081acb8..f387b718 100644
---- a/tests/resort-maps.js
-+++ b/tests/resort-maps.js
-@@ -64,7 +64,10 @@ export function testMountains(part) {
-           while (stack.length) for (const v of adj.get(stack.pop()) || []) if (!seen.has(v)) { seen.add(v); stack.push(v); }
-           const top = new Map();
-           for (const e of edges) if (e.k === 'p' && (!top.has(e.r) || nodes[e.a][2] > nodes[top.get(e.r)][2])) top.set(e.r, e.a);
--          const cut = resort.trails.filter((t) => t.ok && !t.hide && top.has(t.id) && !seen.has(top.get(t.id))).map((t) => t.name);
-+          // left out: a run that starts at a neighbouring resort's lift, written down with "neighbour: ..." after a look at the map
-+          const list = `tests/fixtures/connections/${entry.id}.json`;
-+          const known = existsSync(list) ? JSON.parse(readFileSync(list, 'utf8')).unreachable || {} : {};
-+          const cut = resort.trails.filter((t) => t.ok && !t.hide && top.has(t.id) && !seen.has(top.get(t.id)) && !known[t.name]?.startsWith('neighbour:')).map((t) => t.name);
-           expect(cut).toEqual([]);
-         }
-         // existence check (tools/verify_exists.py): every run shown is on the resort's list, confirmed by hand,
-```
 
 ## Maps that wait for this merge
 
@@ -117,17 +99,22 @@ Only the mountains the branches touch were on disk, so the map tests of the othe
 | the 42, aerial at `e98418c23`, live maps of 06:20 UTC, Heimalm's line added | clean | 3232 passed, 1 skipped |
 | the script's own tree, aerial at `251d35d0c` | clean | 3232 passed, 1 skipped; 86 Python tests pass |
 
-### Rehearsal of 2026-12-23, 18:25 UTC, with every live map
+### Rehearsal of 2026-12-23, 18:40 UTC, with every live map
 
-Main `b06408e6a` with the closed-runs branch (`cda068fb9`) in front, ne2 `3a0231acd`, ne1 `4b885aaf2`, ny `2523c5b53`, aerial `98d78bf2f`. This
-time all 1,345 mountains of the index were on disk: today's live maps, the 44 waiting ones over them (Kittelfjäll as `055de5f3fa6b`), and
-the closed-runs copies of Whistler and Mount Hotham. Lint is clean. The full run gave 4,864 passed; the run before it had one failure:
+Main `b06408e6a` with the closed-runs branch (`cda068fb9`) in front, ne1 `587758c39`, ny `1395bfd67`, aerial `f5b46c385`. This time all 1,345
+mountains of the index were on disk: today's live maps, the 44 waiting ones over them (Kittelfjäll as `055de5f3fa6b`), and the
+closed-runs copies of Whistler and Mount Hotham. Lint is clean, 4,864 tests passed, none failed or skipped. Found and settled on the way:
 
-- **Two tests get in each other's way, now and then.** Main's `partial-ratings.test.js` writes `tools/official/zz-partial-ratings-test.json`
-  and removes it; ny's `verify-exists.test.js` reads every file in that folder at the same time. Repeated on purpose it fails 5 times
-  of 6. With files starting with `zz-` left out of ny's list, 0 of 6. The line belongs in ny's branch, before the merge.
 - **A permission taken back stays out.** ne1 set four Mount Washington runs back to double black and removed their "changes" entries;
-  aerial added three other entries. The script now keeps what either side added and leaves out what either side removed.
+  aerial added three other entries. The script keeps what either side added and leaves out what either side removed.
+- **Nothing easier than on any branch** (`never_easier`, new): the script stops at a rating that is easier in the merge than on one of the four
+  branches, at a rating a branch added that got lost, and at a permission that came back, unless "changes" has a source for it or the
+  script's list `EASIER` says why. It prints what it lets through: 13 entries on 10 mountains.
+- **Rebuild check on every map** (`rebuild_check`, new, with `--data`): runs `easier_at_rebuild.py` on the merged tree. It found Kranjska Gora's
+  1169192057, raised to black as a guess on live, where an older pin would have made it red again. The pin now follows the raise.
+- **Two tests got in each other's way.** Main's `partial-ratings.test.js` writes a file into `tools/official` for a moment while ny's
+  `verify-exists.test.js` reads that folder. ny's test now leaves out files starting with `zz-`.
+- `tests/resort-maps.js` is now ne1's file: main's plus the exceptions "neighbour:" and "no way:".
 
 ### 1. Does a later rebuild undo a live correction?
 

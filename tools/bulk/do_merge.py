@@ -20,6 +20,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -40,17 +41,22 @@ NASSFELD = ("the resort's own piste list (nassfeld.at, 38 pistes, read 2026-12-2
             "only the last 131 m, cut off as 20031112864, are red too")
 HAPPO = ("the resort's 2026-27 trail map and its typed course guide (happo-one.jp, read 2026-12-22): black. The same sign as on "
          "live; only the inner level differs (3 on live, 2 for a black piste after a rebuild)")
+# Entries easier in the merge than on one of the branches, with no entry under "changes": looked at by hand, and why they are right.
+EASIER = {
+    ("kitzski", "runs", "75 Zweitausender"): "the resort's own list has a red run and a ski route with the number 75; all four pieces stay ski "
+                                             "routes under keep_live until it is settled which is which",
+    ("skiwelt", "numbers", "61"): "the resort's own list (skimap.skiwelt.at): blue. The red piece 400864430 stays red under keep_live and the "
+                                  "ski route 260943597 under way_ratings",
+    ("skiwelt", "numbers", "102a"): "the resort's own list: 102 red, 102a blue, both called Sonnenlift. A rebuild takes the harder by name, so "
+                                    "102a stays red as on live",
+    ("nassfeld-mokrine", "way_ratings", "2031112864"): "the way number was a digit short; it is 20031112864, written by twelve()",
+}
+RATED = ("runs", "numbers", "way_ratings", "way_levels", "keep_live")
+
 VICTORIA = ("Hemavan's own piste map, December 2026 (hemavan.nu/pistkartor): 16 Victoriafallet, red in the list and on the drawing; "
             "and the resort's news of December 2026 (hemavan.nu/2026/12/hemavan-vaxer-upptack-sasongens-nyheter/, read "
             "2026-12-23): \"Den två kilometer långa röda nedfarten Victoriafallet\", a new two-kilometre red run from Kungs. "
             "OpenStreetMap had a freeride route of this name there")
-
-NEIGHBOUR = ("""          const cut = resort.trails.filter((t) => t.ok && !t.hide && top.has(t.id) && !seen.has(top.get(t.id))).map((t) => t.name);
-""", """          // left out: a run that starts at a neighbouring resort's lift, written down with "neighbour: ..." after a look at the map
-          const list = `tests/fixtures/connections/${entry.id}.json`;
-          const known = existsSync(list) ? JSON.parse(readFileSync(list, 'utf8')).unreachable || {} : {};
-          const cut = resort.trails.filter((t) => t.ok && !t.hide && top.has(t.id) && !seen.has(top.get(t.id)) && !known[t.name]?.startsWith('neighbour:')).map((t) => t.name);
-""")
 
 
 def stop(text):
@@ -136,13 +142,6 @@ def boyne(path):
     write(path, json.dumps(o, ensure_ascii=False, indent=1) + "\n")
 
 
-def neighbour(path):
-    s = show("main", path)
-    if s.count(NEIGHBOUR[0]) != 1:
-        stop(f"{path}: the place for ne1's neighbour exception was not found")
-    write(path, s.replace(*NEIGHBOUR))
-
-
 def both(path):
     """The merge with every section of both sides kept."""
     if "<<<<<<< " in read(path):
@@ -194,7 +193,7 @@ def join_ratings(path):
     return True
 
 
-RECIPES = {"zao": zao, "snow_space": snow_space, "boyne": boyne, "neighbour": neighbour}
+RECIPES = {"zao": zao, "snow_space": snow_space, "boyne": boyne}
 
 
 def check_versions():
@@ -342,6 +341,8 @@ def raised():
             if twice:
                 stop(f"{rid}: {twice} has a rating of its own by now. Look again, then correct raised-ne2.json")
             o.setdefault("way_ratings", {}).update({w: v["to"] for w, v in ways.items()})
+            for w in set(ways) & set(o.get("keep_live", {})):       # an older pin at the level before the raise would win
+                o["keep_live"][w] = max(o["keep_live"][w], ways[w]["to"])
             text = f"{', '.join(ways)}: {why}"
             o["way_ratings_note"] = f"{o['way_ratings_note']} {text}" if o.get("way_ratings_note") else text
             o.setdefault("unconfirmed", {}).update(dict.fromkeys(ways, "too steep for its colour; no resort source read yet"))
@@ -456,6 +457,77 @@ def check_json():
                 stop(f"{path}: {e}")
 
 
+def never_easier():
+    """No rating may end up easier than on any of the four branches, unless "changes" allows that rating with a source, or EASIER
+    says why. The same for a rating a branch added that got lost, and for a permission a branch took back that is there again."""
+    said, bad = [], []
+    files = sorted({f for b in BRANCHES for f in git("diff", "--name-only", SHORT["main"], SHORT[b], "--", "tools/official").split()})
+    bases = {b: git("merge-base", SHORT["main"], SHORT[b]).strip() for b in BRANCHES}
+
+    def load(ref, path):
+        return json.loads(git("show", f"{ref}:{path}", ok=True) or "{}")
+
+    def entries(o):
+        return [c for c in o.get("changes") or [] if isinstance(c, dict)]          # an older file has a sentence there
+
+    def flat(o):
+        return {(k, n): v for k in RATED for n, v in (o.get(k) or {}).items() if isinstance(v, int)} if isinstance(o, dict) else {}
+    for path in files:
+        rid = path[len("tools/official/"):-len(".json")]
+        if not os.path.exists(os.path.join(ROOT, path)):
+            bad.append(f"{rid}: the file is gone")
+            continue
+        o = json.loads(read(path))
+        now, allowed = flat(o), entries(o)
+        held = [str(w) for w in o.get("keep_live") or {}]
+        found = collections.defaultdict(list)
+        for b in BRANCHES:
+            theirs, base = load(SHORT[b], path), load(bases[b], path)
+            for (k, n), v in flat(theirs).items():
+                if now.get((k, n), v) < v:
+                    found[k, n, v].append(b)
+                elif (k, n) not in now and flat(base).get((k, n), -1) < v:
+                    if k in ("way_ratings", "way_levels", "keep_live") and n not in held and max(
+                            [now.get((x, n), -1) for x in ("way_ratings", "way_levels", "keep_live")]) < v:
+                        why = EASIER.get((rid, k, n))
+                        (said if why else bad).append(f"{rid}: {k} {n} = {v}, added on {b}, is not in the merge" + (f". {why}" if why else ""))
+            if theirs:
+                for c in allowed:
+                    if c in entries(base) and c not in entries(theirs) and c.get("to", 9) < c.get("from", 0):
+                        bad.append(f"{rid}: {c.get('run')} may become easier again ({c['from']} to {c['to']}), {b} had taken that back")
+        for (k, n, v), who in found.items():
+            to = now[k, n]
+            why = next((c["source"] for c in allowed if c.get("to") == to and c.get("source") and (
+                n in re.findall(r"\d+", str(c.get("way"))) if k.startswith(("way", "keep")) else
+                re.match(rf"{re.escape(n)}(?!\w)", str(c.get("run"))) if k == "numbers" else
+                re.sub(r"^\d+\w? ", "", str(c.get("run"))).lower() == re.sub(r"^\d+\w? ", "", n).lower())), None) or EASIER.get((rid, k, n))
+            (said if why else bad).append(f"{rid}: {k} {n}: {v} on {'/'.join(who)}, {to} in the merge" + (f". {why[:200]}" if why else ""))
+    for x in said:
+        say("easier, allowed: " + x)
+    if bad:
+        stop("easier than on a branch, and nothing allows it:\n  " + "\n  ".join(bad))
+    say(f"{len(files)} ratings files compared with all four branches: nothing easier without a source")
+
+
+def rebuild_check(data):
+    """easier_at_rebuild.py on the merged tree with the maps in data: no run on a map may get easier at its next rebuild."""
+    fine = {"454570722": "Hakuba 47: the same black sign, only the inner level differs",
+            "20087096654": "Mammoth's Main Park: the run-out below the cut of row 418, blue like Broadway",
+            "1333776759": "Snow Ridge's South Park: the ridge above the cut of row 419, blue; the slope below stays black"}
+    with tempfile.TemporaryDirectory() as tmp:
+        for d in os.listdir(data):
+            os.symlink(os.path.join(os.path.realpath(os.path.join(data, d)), "resort.json"), os.path.join(tmp, f"{d}.json"))
+        out = run(sys.executable, "tools/bulk/easier_at_rebuild.py", "--maps", tmp, ok=True).stdout
+    part = re.search(r"^## easier: .*?(?=^## )", out, re.M | re.S)
+    if not part:
+        stop("easier_at_rebuild.py gave no list:\n" + out[-600:])
+    rows = [x for x in part[0].split("\n")[1:] if x.strip()]
+    bad = [x for x in rows if not set(re.findall(r"\((\d+),", x)) & set(fine)]
+    if bad:
+        stop("a rebuild would make these easier:\n  " + "\n  ".join(bad))
+    say(f"rebuild check: nothing easier without a source ({len(rows)} known), " + re.search(r"^## allowed: (.*)$", out, re.M)[1] + " allowed with one")
+
+
 def link_maps(data):
     n = 0
     for d in sorted(os.listdir(data)):
@@ -503,6 +575,7 @@ def main(argv):
     embergeralm()
     say(f"merge_sources.py run, {raised()} raised lines, {pins()} pins and the twelve open runs written")
     say(raised_partial())
+    never_easier()
     git("rm", "-q", "--ignore-unmatch", *ONCE, "tools/bulk/do_merge.json", "tools/bulk/raised-ne2.json")
     check_json()
     git("add", "-A")
@@ -512,6 +585,7 @@ def main(argv):
     run("npm", "run", "lint")
     say("lint clean")
     if opt["--data"]:
+        rebuild_check(opt["--data"])
         link_maps(opt["--data"])
         r = run("npx", "vitest", "run", ok=True)
         text = re.sub(r"\x1b\[[0-9;]*m", "", r.stdout + r.stderr)      # the failed ones are named on stderr
