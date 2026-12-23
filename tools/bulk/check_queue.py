@@ -6,7 +6,8 @@ usage: python3 tools/bulk/check_queue.py [<id> ...]           before the rebuild
                                                               left out as doubled lies on runs at least as hard
        python3 tools/bulk/check_queue.py --built <id> [...]   after the rebuild, on public/data/<id>: both parts are there,
                                                               the upper part is really the upper one, every rating and
-                                                              name came out as planned, doubled lines are gone
+                                                              name came out as planned, doubled lines are gone, and
+                                                              the runs that led nowhere lead on
 
 Why --built matters: a cut gives the first part the way's own number, in the order OpenStreetMap drew the way. If a way
 is drawn uphill, the first part is the lower one and the two ratings would be the wrong way round. That cannot be seen
@@ -20,6 +21,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SECOND = 20_000_000_000     # build_data.py: the second part of a cut way gets this plus the way's number
 ON_LINE, END = 15, 25       # metres: how far a cut may lie from the run, and how near to its end
+sys.path.insert(0, os.path.join(ROOT, "tools"))
 COVERED = 0.9               # share of a doubled line that must lie on the runs that stay (within 20 m)
 
 
@@ -76,6 +78,11 @@ def doubled(runs, way, keep, colour):
     return bad + [f"{way}: {w}, which stays, is easier" for w in keep if shown(runs[w], colour) < shown(runs[way], colour)]
 
 
+def plain(end):
+    """'trail:Billabong (bottom)' -> 'Billabong'"""
+    return end.removeprefix("trail:").removesuffix(" (bottom)")
+
+
 def before(rid, q):
     """Problems in the prepared entries, and notes on what could not be checked."""
     bad, note = [], []
@@ -111,13 +118,30 @@ def before(rid, q):
     for way, name in q["names"].items():
         if (cfg.get("way_names") or {}).get(way) != name:
             bad.append(f"{way}: way_names does not call it {name}")
+    later = q.get("comes_with")
+    for join in q.get("joins", []):
+        if join not in (cfg.get("links") or []):
+            (note if later else bad).append(f"{' -> '.join(join)}: not in links" + (f" yet: comes with the merge of {later}" if later else ""))
+    if R:
+        names = {T.get("name") for T in R["trails"]}
+        want = [plain(e) for j in q.get("joins", []) for e in j if e.startswith("trail:")] + q.get("way_out", [])
+        bad += [f"{n}: no run of that name on the map" for n in dict.fromkeys(want) if n not in names]
     for way, keep in q.get("drops", {}).items():
         if way not in (cfg.get("drop_ways") or {}):
-            (note if q.get("comes_with") else bad).append(
-                f"{way}: not in drop_ways" + (f" yet: comes with the merge of {q['comes_with']}" if q.get("comes_with") else ""))
+            (note if later else bad).append(
+                f"{way}: not in drop_ways" + (f" yet: comes with the merge of {later}" if later else ""))
         if R:
             bad += doubled(runs, way, keep, off.get("scheme") == "colour")
     return bad, note
+
+
+def still_skied(R, lift, run):
+    """Is there a made-up ski join straight from this lift to this run?"""
+    edges = R["graph"]["edges"]
+    def touches(kind, items, name):
+        return {n for e in edges if e["k"] == kind and items[e["r"]].get("name") == name for n in (e["a"], e["b"])}
+    a, b = touches("l", R["lifts"], lift), touches("p", R["trails"], run)
+    return any(e["k"] == "x" and e["a"] in a and e["b"] in b for e in edges)
 
 
 def after(rid, q):
@@ -145,6 +169,17 @@ def after(rid, q):
     for way, keep in q.get("drops", {}).items():
         bad += [f"{way}: still on the rebuilt map"] if way in runs else []
         bad += [f"{w}: should have stayed, not on the rebuilt map" for w in keep if w not in runs]
+    out = [plain(j[0]) for j in q.get("joins", []) if j[0].endswith(" (bottom)")] + q.get("way_out", [])
+    if out:
+        import check_connections
+        dead = check_connections.check(rid, os.path.join(ROOT, "public", "data"))[0]["dead_end"]
+        names = {T.get("name") for T in R["trails"]}
+        bad += [f"{n}: not on the rebuilt map" if n not in names else f"{n}: still leads nowhere"
+                for n in out if n not in names or n in dead]
+    for a, b, *how in q.get("joins", []):
+        lift = a.removesuffix(" (top)").removesuffix(" (base)")
+        if how == ["hike"] and still_skied(R, lift, plain(b)):
+            bad.append(f"{a} -> {b}: still a ski join, should be a walk")
     return bad, []
 
 

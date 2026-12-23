@@ -6,13 +6,14 @@ something is unclear, so the errors in the first two parts are on the safe side.
 
 ## How to use it
 
-- **Every row marked "ready"** has its entries written (67 mountains; the first forty are named so):
+- **Every row marked "ready"** has its entries written (72 mountains; the first forty are named so):
   cuts (`split_ways`) and names (`way_names`) in `tools/resorts/<id>.json`, ratings and permission to become easier (`way_ratings`, `changes`) in `tools/official/<id>.json`.
   `tools/bulk/rebuild-queue.json` holds the same plan for the checker.
 - Before a rebuild: `python3 tools/bulk/check_queue.py <id>`. After it: `python3 tools/bulk/check_queue.py --built <id>`.
   The second is not optional for a cut run: a way that OpenStreetMap draws uphill would get its two ratings the wrong way
   round, and only the rebuilt map shows that.
 - Then `check_easier.py push <id>`, the tests and the preview, as always.
+- Row 25 (Hakuba Happo One) was taken out on 2026-12-23: its four runs keep the harder sign.
 - "after the merge (ne2)" and the like: another branch has changed that mountain's files, so its entries are written once
   the branches are merged. "ready already" needs nothing more than the rebuild.
 - **Extract:** every mountain needs only its own small extract, for the box in its config (`osm_bbox`), about a minute each.
@@ -52,7 +53,6 @@ something is unclear, so the errors in the first two parts are on the safe side.
 | 22 | La Thuile ski (`la-thuile`) | Maison Blanche (262734346, 425 m): shows ski route | black | the resort's list: 37 Maison Blanche, black; same name and number | Valle D'Aosta, Italy | the extract | **ready** (one of the forty) |
 | 23 | Obergurgl-Hochgurgl (`obergurgl-hochgurgl`) | Plattach (30752570, 818 m): shows black | red | ratings file | Tyrol, Austria | the extract | after the merge (ny) |
 | 24 | Engelberg Titlis (`engelberg-titlis`) | 10 Jochstock - Jochpass (29385234, 1070 m); 9b Graustock Jochpass - Trübsee (31889228, 832 m); 3b Laubersgrat - Rindertitlis (49998525, 708 m); 4b Erika Laubersgrat - Rindertitlis (106059242, 695 m): shows black | red | engelberg.ch run list and the piste map: 10 red; engelberg.ch run list and the piste map: 9b red; engelberg.ch run list and the piste map: 3b red; engelberg.ch run list and the piste map: 4b red | Nidwalden, Switzerland | the extract | **ready** (one of the forty) |
-| 25 | Hakuba Happo One (`hakuba-happo-one`) | Urakuro (454576762, 798 m), Kurobishi (454576763, 403 m), Omusubi (822608906, 352 m), うさぎ新コース (822608907, 505 m): shows black, one level too hard | black, one level easier | ratings file | Nagano Prefecture, Japan | a "changes" entry | after the merge (ne2) |
 | 26 | Hintertuxer Gletscher (`hintertuxer-gletscher`) | Tuxerjoch (17) (4388466, 1808 m): shows black | blue | two resort sources: the 2026/27 plan (17, blue) and the operator's run list on zillertal.at (17 Tuxerjoch, leicht); placed the same by a blind second reader on 2026-12-22 | Tyrol, Austria | the extract | **ready** (one of the forty) |
 | 27 | Hintertuxer Gletscher (`hintertuxer-gletscher`) | Tuxerjoch (17a) (107405340, 611 m): shows black | red | two resort sources: the 2026/27 plan (17a, red) and the operator's run list on zillertal.at (17a Tuxerjoch, mittelschwer); placed the same by a blind second reader on 2026-12-22 | Tyrol, Austria | the extract | **ready** (one of the forty) |
 | 28 | Revelstoke Mountain (`revelstoke-mountain`) | Critical Path (373396434) shows black all the way | black to the first crossing with Greenhorn (first 29 %), blue below | winter map 2026-27 | British Columbia, Canada | a "changes" entry and the cut | after the merge (ne2) |
@@ -275,3 +275,26 @@ Look at the joins of every line left out, and at the known-problems file in `tes
 | 228 | Ishiuchi Maruyama (`ishiuchi-maruyama`) | メルヘンコース is drawn twice in part, and 1364262559 (a guess) lies along it | leave out the overlap | the lines themselves | Niigata Prefecture, Japan | a look at the upper part | needs a check |
 | 229 | Disentis (`bergbahnen-disentis`) | Globi-Rennpiste is blue; the list has a red Rennpiste | perhaps red | resort's list | Grisons, Switzerland | the resort's map | needs a check |
 | 230 | Sipapu (`sipapu-and-summer`) | Uno (blue) is drawn about 12 m from No Whiners (black) for most of its 394 m | put the misplaced line right | the lines themselves | New Mexico, USA | the extract | open |
+
+## 5. Lines drawn twice and joins (ne1's join review, the 150 busiest)
+
+Not here on purpose: the 53 long made-up joins the build draws by itself or that a planned code change settles (`tools/bulk/join-review.md` on ne1's
+branch). The one at Palisades Tahoe is listed because its entry is written.
+
+| No. | Mountain | What the skier sees today | What changes | Source | Region of the extract | Still needed | State |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 231 | Whistler Blackcomb (`whistler-blackcomb`) | Cafe Chute, The Bite, Playland and Bad Attitude stop 89 to 130 m short of the run below, so directions end there | join them to Tree Fall, Jersey Cream, Glacier Road and Ruby Bowl | terrain of the live map | British Columbia, Canada | the extract; entry comes with ne1's files | **ready** after the merge (ne1) |
+| 232 | Whistler Blackcomb (`whistler-blackcomb`) | Zudrell's and Wolverine Trees (black) are each drawn a second time, one level easier, on a guess | leave out 1314954226 and 1314954228 (100 % and 98 % on the black line) | the lines themselves | British Columbia, Canada | the extract; two `drop_ways` entries, not written yet: ne1 has changed the config | **ready** after the merge (ne1) |
+| 233 | Mount Washington Alpine (`mount-washington-alpine`) | Billabong stops 125 m short of Boomerang, so directions end there | join it to Boomerang | terrain of the live map | British Columbia, Canada | the extract; entry comes with ne1's files | **ready** after the merge (ne1) |
+| 234 | Palisades Tahoe (`palisades-tahoe`) | directions "ski" 394 m from the Alpine Bowl chair to D7, with 33 m of climb | show it as a walk | terrain of the live map | California, USA | the extract; entry comes with ne1's files | **ready** after the merge (ne1) |
+| 235 | Planai & Hochwurzen (`planai-hochwurzen`) | an unnamed line lies on Skiweg zur Jagerabfahrt. Black like the run on the live map today; ne1 saw it green in the build that waits | leave out 172672379 (100 % on 1583795215) | the lines themselves | Styria, Austria | the extract; one `drop_ways` entry, not written yet: ne1 has changed the config | **ready** after the merge (ne1) |
+| 236 | Telluride (`telluride`) | Lower Galloping Goose, Marmot and Bridges lead nowhere: the join to Meadows is in the config but not on the live map | the rebuild adds it | config | Colorado, USA | the extract | **ready already** |
+| 237 | Whistler Blackcomb (`whistler-blackcomb`) | Coyote Trees is drawn a second time, one level easier, on a guess | leave out 1319372385? Only 75 % of it lies on the black line | the lines themselves | British Columbia, Canada | a look at its lower end, which runs up to 46 m away | needs a check |
+| 238 | Le Grand Domaine (`le-grand-domaine`) | an unlisted blue piece, Pierrafort (1463898332), lies partly on the red Combe du Mottet | leave out? Only 65 % of it lies on the red line, and its ends are 10 m from the top of the Pierrafort lift and 7 m from Roches Blanches | the lines themselves | Savoie, France | a look: it may be the blue way between the lifts | needs a check |
+| 239 | Adelboden - Lenk (`adelboden-lenk`) | an unlisted blue line lies on the red run Chatzenhubel - Bergläger | leave out or rename | the lines themselves | Bern, Switzerland | the resort's map | needs a check |
+| 240 | Keystone (`keystone`) | nine listed bowl runs (Independence Bowl and the Outback bowls) have no way out and no warning | draw the way out | the lines themselves | Colorado, USA | the resort's map | needs a check |
+| 241 | Kronplatz (`kronplatz-plan-de-corones-kronplatz-plan`) | 2d Weiden, 0 Lumen and 0 end at 1,480 m with no lift | draw the way out | the lines themselves | South Tyrol, Italy | the resort's map | needs a check |
+| 242 | Serfaus-Fiss-Ladis (`serfaus-fiss-ladis`) | Südabfahrt (green) stops 610 to 930 m from the village lifts | join it | the lines themselves | Tyrol, Austria | the resort's map | needs a check |
+| 243 | Peyragudes (`peyragudes`) | Vallée Blanche and Petite Vallée (blue) end 195 m below the nearest lift base | join them, or say there is no lift | the lines themselves | Hautes-Pyrénées, France | a resort source | needs a check |
+| 244 | Bad Kleinkirchheim; Beaver Creek; Alta - Snowbird; Mount Bohemia; Mount Washington Alpine; Whistler Blackcomb (six maps) | FIS K70; McCoy's Skiway; Greeley Hill; Wild Bill; a green cat track above Copper Glades; Sapphire Chutes: no way on | join each, or leave it | the lines themselves | Carinthia; Colorado; Utah; Michigan; British Columbia | the resort's map for each | needs a check |
+| 245 | Park City; Snowbasin (two maps) | Lite's Out runs on 76 m and Middle Bowl Cirque 103 m past the last junction | cut the end off | the lines themselves | Utah, USA | the resort's map | needs a check |

@@ -24,16 +24,13 @@ split since, and OpenStreetMap's own rating today. `check_easier.py push` still 
 ## For the merge notes: easier on the list, no entry that allows it
 
 Planned, but `check_easier.py push` will stop them. Either a `changes` entry with its source, or a pin at the live rating.
+Settled 2026-12-23: Hakuba Happo One's four runs (454576762, 454576763, 822608906, 822608907) keep the harder sign, set in `way_levels` right after the merge.
 
 | Mountain | Run | Way | Live | List | Branch |
 | --- | --- | --- | --- | --- | --- |
 | Asarigawa Onsen (`asarigawa-onsen`) | Purple | 506717450 | black | red | ne2 |
 | Brandnertal – Brand/​Bürserberg (`brandnertal-brand-burserberg`) | Natursprünge-Weg | 20031693513 | ski route | blue | ny |
 | Brandnertal – Brand/​Bürserberg (`brandnertal-brand-burserberg`) | Loischbahn Berg - Tal | 122579309 | red | blue | ny |
-| Hakuba Happo One (`hakuba-happo-one`) | Urakuro | 454576762 | black, one level harder | black | ne2 |
-| Hakuba Happo One (`hakuba-happo-one`) | Kurobishi | 454576763 | black, one level harder | black | ne2 |
-| Hakuba Happo One (`hakuba-happo-one`) | Omusubi | 822608906 | black, one level harder | black | ne2 |
-| Hakuba Happo One (`hakuba-happo-one`) | うさぎ新コース | 822608907 | black, one level harder | black | ne2 |
 | Harghita Ski (`harghita`) | Miklós | 901088597 | black | red | ne2 |
 | Hemavan (`hemavan`) | Viktoriafallet | 1359398194 | ski route | red | ne1 |
 | Nassfeld, Mokrine (`nassfeld-mokrine`) | Bobo-Skiweg Tressdorfer Alm | 31112864 | red | blue | ny |

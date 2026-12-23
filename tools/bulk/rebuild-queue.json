@@ -860,5 +860,93 @@
   "names": {
    "1350018314": "Plaunca Lai Alv: La Nera"
   }
+ },
+ "whistler-blackcomb": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "drops": {
+   "1314954226": [
+    "1170354184"
+   ],
+   "1314954228": [
+    "1283358048"
+   ]
+  },
+  "joins": [
+   [
+    "trail:Cafe Chute (bottom)",
+    "trail:Tree Fall"
+   ],
+   [
+    "trail:The Bite (bottom)",
+    "trail:Jersey Cream"
+   ],
+   [
+    "trail:Playland (bottom)",
+    "trail:Glacier Road"
+   ],
+   [
+    "trail:Bad Attitude (bottom)",
+    "trail:Ruby Bowl"
+   ]
+  ],
+  "comes_with": "claude/hand-check-ne1"
+ },
+ "mount-washington-alpine": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "joins": [
+   [
+    "trail:Billabong (bottom)",
+    "trail:Boomerang"
+   ]
+  ],
+  "comes_with": "claude/hand-check-ne1"
+ },
+ "palisades-tahoe": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "joins": [
+   [
+    "Alpine Bowl (top)",
+    "trail:D7",
+    "hike"
+   ]
+  ],
+  "comes_with": "claude/hand-check-ne1"
+ },
+ "planai-hochwurzen": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "drops": {
+   "172672379": [
+    "1583795215"
+   ]
+  },
+  "comes_with": "claude/hand-check-ne1"
+ },
+ "telluride": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "joins": [
+   [
+    "trail:Lower Galloping Goose (bottom)",
+    "trail:Meadows"
+   ]
+  ],
+  "way_out": [
+   "Marmot",
+   "Bridges"
+  ]
  }
 }
