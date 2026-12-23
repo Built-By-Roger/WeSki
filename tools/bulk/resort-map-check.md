@@ -159,6 +159,31 @@ mountains count as not checked for this.
 | Grouse Mountain | "Permanently Closed" patches between Hades and Inferno, beside Inferno under the Olympic Express, between Blue Face and Lower Blazes, and below the Short Cut tow, 2025 map | Inferno Chair Lift Line (1489010536) and Olympic Lift Line (1489013705), both double black, run through the first two: hidden. None in the others |
 | Kicking Horse | "Permanently Closed Area: High Avalanche Hazard" on T2, Terminator 1, the Crystal Bowl ridge, Whitewall and lower Redemption Ridge, 2026-27 map | none seen. Feuz Bowl (870955525), double black, ends near the top of the one on lower Redemption Ridge |
 | Brigels | two wildlife zones (skiers stop), panorama map 2025-09; the Cauma chair is closed for winter 2026/27 (resort news) | no run in the zones. The chair is hidden; the runs below it stay |
+| Aspen Highlands | two "Closed Area, Do Not Enter": between Broadway and No Name, and between Memory Lane and Robinson's Run, 2026-27 map | Eden (1451373494), double black, runs through the first and is on neither the map nor the grooming list: hidden. No Name runs along its edge, as on the map |
+| Lutsen Mountains | everything west of the Mystery Mountain chair "Temporarily closed"; three more on Eagle Mountain; map of September 2025, on the resort's page 2026-12-23 | Grouse Gully, Sugar Maple, Tap, Maple Glade and Black Spruce lie in the first: copy ready, to decide. None in the other three |
+| Aspen Snowmass | "Closed area: Lynx Habitat Conservation Area" beyond the boundary, 2026-27 map | none |
+| Buttermilk | nothing, 2026-27 map | none |
+| Fernie | "Permanent closure" in Siberia Bowl, below the White Pass top and on Polar Peak, map of December 2025 | none seen; Knot Chutes (893953090) runs along the edge of one |
+| Arapahoe Basin | two closed areas on the East Wall, map of September 2025 | none shown (our lines there were hidden already) |
+| Banff Sunshine | "Safety closure" beside Delirium Dive, below Teepee Town, by The Waterfall and in the Wild West, 2025 maps | none for sure. Cannot be told from the map: the short upper arm of The Waterfall and, all double black, 155155533, 155155534, 155155535, 155155537 and 842328287 in the Wild West |
+| Jackson Hole | orange hatching without a key: the cliffs under Hanging Rock and East Ridge, and lower Cheyenne Gully, 2025-26 map | none seen; our Cheyenne Gully leaves to Lower Sublette Ridge above the hatching, as on the map |
+| Grand Targhee | two "Closed area": above Bobcat, and between Reliable and Toilet Bowl, 2026-27 map | none |
+| Big White | ecological reserve beyond the boundary, 2026-27 map | none seen |
+| Alta | two small "Permanently closed" patches between Home Run and High Nowhere, 2026-27 map | none |
+| Bear Valley | "Danger closed area" by Mokelumne West and by Mayan Ruins, 2025-26 map | none |
+| HoliMont | one part "not patrolled" | none closed |
+| Bromont | nothing, 2026-27 map | none |
+| Apex | nothing, 2023 map | none |
+| Kelly Canyon | nothing, current map | none |
+| Beech Mountain | nothing, 2025-26 map | none |
+| Big Powderhorn | nothing, 2022 map | none |
+| Snowriver, Jackson Creek | nothing, September 2025 map | none |
+| Burke | nothing, current map | none |
+| Horseshoe | nothing, current map | none |
+| Jiminy Peak | nothing, current map | none |
+| Falls Creek | nothing, 2022 map | none |
+| Bretton Woods | nothing, 2026-27 map | none |
+| Jay Peak | nothing, 2025-26 map | none |
 
 Mount Washington's Crikey (row 362): the map ends its line in the open above Head Wall, as ours does.
 
