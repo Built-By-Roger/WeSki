@@ -104,7 +104,10 @@ the climb.
 
 In the steps list, pieces in a row with the same name are one step only while they have the same colour and count as
 the same level; a harder piece is its own step, so its "above your limit" warning and colour are never folded into an
-easier one, and a step above the limit is never dropped as too short.
+easier one, and a step above the limit is never dropped as too short. A route that ends on a place whose easiest way on
+to a lift (with the same limit, closures and uphill setting, `Router.wayOn`) is above the limit says so before the start,
+with the metres and the runs, and the voice says it once (#665); it is asked again only when the destination, the limit
+or the closures change.
 
 ## Building a resort by hand
 

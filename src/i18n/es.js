@@ -1074,4 +1074,8 @@ export default {
   2720: "El inicio de sesión con Apple o Google aún no está configurado.",
   2721: "Demasiados inicios de sesión desde esta red. Inténtalo dentro de una hora.",
   2722: "Correo",
+  2723: "Sin nombre en la lista de pistas de la estación",
+  2724: "El camino desde allí supera tu límite {0}",
+  2725: "Desde allí hasta el remonte más cercano, el camino incluye {0} por encima de tu límite: {1}.",
+  2726: "Atención: el camino desde {0} supera tu límite.",
 };

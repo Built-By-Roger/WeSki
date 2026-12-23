@@ -50,6 +50,21 @@
   "1558729337": 0
  },
  "way_ratings_note": "Courses the resort gives several levels, part by part in its own words, with the same colours drawn on its map. Giant: top ungroomed and advanced, middle and lower part intermediate; the colour changes where the Traverse crosses. Crystal: advanced beside lift 13, intermediate beside lift 12, beginner beside lift 11. Sky Love: ungroomed top advanced, intermediate below lift 15.",
+ "way_levels": {
+  "995347748": 3,
+  "1374134128": 3,
+  "1374134129": 3,
+  "1374134130": 3,
+  "1374134131": 3,
+  "1374134132": 3,
+  "1374134133": 3,
+  "1374134134": 3,
+  "1374134135": 3,
+  "1374134136": 3,
+  "1374134137": 3,
+  "1374134138": 3
+ },
+ "way_levels_note": "Twelve tree and powder runs (Adventure Aisle, Powder Theater, Crystal Bowl, River Line, Powder Wave 2, NINJA, SAWA 1 to 3 and the three Family Adventure runs): the resort's hardest class covers both groomed blacks and these ungroomed tree runs, and OpenStreetMap rates them expert. They keep level 3 under the resort's black, as on the live map since the 2026-12-22 hand check (#650).",
  "lifts": [
   "No.1",
   "No.2",

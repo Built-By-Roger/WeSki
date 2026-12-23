@@ -1074,4 +1074,8 @@ export default {
   2720: "L’accesso con Apple o Google non è ancora configurato.",
   2721: "Troppi accessi da questa rete. Riprova tra un’ora.",
   2722: "Email",
+  2723: "Senza nome nell’elenco piste del comprensorio",
+  2724: "La via per proseguire da lì è oltre il tuo limite {0}",
+  2725: "Da lì all’impianto più vicino, la via include {0} oltre il tuo limite: {1}.",
+  2726: "Attenzione: la via per proseguire da {0} è oltre il tuo limite.",
 };
