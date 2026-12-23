@@ -557,3 +557,20 @@ Last of F to L, claimed 2026-12-23 (ne2): fu-s-snow, greenpia-onuma, hakusan-sen
 hida-funayama-snow-arkopia, itoigawa-seaside-valley, jeunesse-kurikoma, koide, kyowa-snow-park, grollerkopf-ubersaxen,
 hagenberg, la-poya-chamonix, liftanlagen-oberwilhams, kirpichiki, fajtuv-kopec, fox-hill, immenstadt, javorinka,
 les-entremonts.
+
+- Itoigawa Seaside Valley: the 6th slope's forest course (ways 455172548 and 455172547) green to red, the list's
+  beginner to intermediate over the map's green; preview copy 0f1616f727a2. Next rebuild: split the ridge link to the
+  3rd slope off 455172548.
+- Jeunesse Kurikoma: 9 Rouge green to red (red name, green line on the map: the harder); preview copy 44722c9ee486.
+  The map marks the 4th quad lift and its slope as closed (ways 505797383, 505797381): hiding needs a second source.
+- Fu's: the lower half of Romance green to red, Crystal red to black (black on the map, intermediate in the list);
+  preview copy cae500d5a743.
+- Koide: Hayabusa green to red; preview copy 2c92c79f508b. Way 627198690 is not on the resort's map.
+- Not checked, live ratings stay:
+  - Oberwilhams: the resort's site has no map or list with levels.
+  - Hida Funayama (Arkopia): the old address now holds an unrelated site.
+  - Greenpia Onuma, Hakusan Senjo Onsen Seymour, Kyowa, Kirpichiki, Hagenberg: no official site found, or no answer.
+  - La Poya: its address sends on to www.valleedutrient.ch, which was not followed.
+  - Übersaxen: only the municipality's site, with no piste map found.
+  - Fajtův kopec, Fox Hill, Javorinka, Les Entremonts: no answer.
+  - Immenstadt: a web page came back in place of robots.txt.
