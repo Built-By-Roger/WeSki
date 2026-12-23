@@ -184,6 +184,44 @@ mountains count as not checked for this.
 | Falls Creek | nothing, 2022 map | none |
 | Bretton Woods | nothing, 2026-27 map | none |
 | Jay Peak | nothing, 2025-26 map | none |
+| Lake Louise | four "Permanently closed" areas: a cliff area in West Bowl, avalanche areas beside Flight Chutes, beside I Gully, and below the Ptarmigan chutes; 2025-26 maps and the resort's 3D map of February 2024 | none. Doughnut Plains and Maintenance Gully pass left and right of the cliff area, as the 3D map draws them |
+| June Mountain | one small "Closed area" between the bottom of J2 and Wall, 2026-27 map | not clear: the lower end of Carson (1056786421) and the walking way from there to The Face end near it, and the map is too rough to place it. No run of ours crosses it as a whole. Left as it is |
+| Loveland | "National Forest Area Closure" east of Over the Rainbow, between Basin and Valley, map of October 2025 | none |
+| Bromley | "Non-skiing area" under the Sun and Alpine chairs below Crackerjack, 2026-27 map | none |
+| 49 Degrees North | private parcels, hatched, crossed by the resort's own runs; nothing closed, 2026-27 map | none |
+| Le Massif | nothing closed; an off-trail sector outside the boundary is not patrolled, 2024 map | none |
+| Lost Trail | nothing closed; White House through gates only, 2022 map | none |
+| Homewood | nothing closed; two striped patches at the carpet and below the gondola top, without a legend, 2026-27 map | none |
+| Killington | nothing, 2026-27 map | none |
+| Brundage | nothing, 2025-26 frontside map | none |
+| Bolton Valley | nothing, 2024-25 map | none |
+| Blue Mountain, Ontario | nothing, map of November 2025 | none |
+| Angel Fire | nothing, 2026-27 map | none |
+| Brian Head | nothing, 2026-27 map | none |
+| Blue Mountain, Pennsylvania | nothing, 2023-24 map | none |
+| Cranmore | nothing, 2026-27 map | none |
+| Gunstock | nothing, 2027 map | none |
+| Beaver Mountain | nothing, 2021 map | none |
+| Holiday Valley | nothing, map of May 2025 | none |
+| Crystal Mountain, Michigan | nothing, 2026-27 map | none |
+| Dodge Ridge | nothing, map of December 2025 | none |
+| Lookout Pass | nothing, map of November 2024 | none |
+| Cardrona | nothing, winter 2026 map | none |
+| Deer Valley | nothing, 2026-27 map | none |
+| Giants Ridge | nothing, 2024 map | none |
+| Bristol Mountain | nothing, 2024-25 map | none |
+| Buck Hill | nothing, 2025-26 map | none |
+| Hoodoo | nothing, map of February 2025 | none |
+| Bluewood | nothing, map of October 2025 | none |
+| Bear Mountain, California | nothing, current winter map | none |
+| Catamount | nothing, 2025-26 map | none |
+| Alpine Valley, Wisconsin | nothing, 2024 map | none |
+
+Not read in this half (ids starting with a digit or a to l, North America, Australia and New Zealand), so nothing is known about closed areas there:
+
+- The site or the map file refuses us: Copper, Eldora, Kimberley, Cherry Peak, Bridger Bowl, Belleayre, Camelback, China Peak, Black Mountain (New Hampshire), Kissing Bridge, Black Mountain of Maine, Antelope Butte, Le Relais, Crabbe Mountain, Big Sky, Brighton, Cypress, Snowbird, Bogus Basin, Crystal Mountain (Washington), Gore, Loon, Hidden Valley (Pennsylvania), Hudson Bay Mountain, and the Epic resorts.
+- No winter map found on the resort's pages: Berkshire East, Greek Peak, Granite Peak, Cooper, Sunrise, Cascade, Cannon, Canaan, Valinouët, Camp Fortune, Great Divide, Ski Brule (only one of 2013).
+- Not looked at: the small hills, mostly under 100 m high.
 
 Mount Washington's Crikey (row 362): the map ends its line in the open above Head Wall, as ours does.
 
