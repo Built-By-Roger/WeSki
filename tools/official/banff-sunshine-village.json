@@ -160,6 +160,24 @@
    "to": 2,
    "source": "Banff Sunshine's own lifts and trails report (www.skibanff.com, read 2026-12-23); its own Mount Standish map draws the upper part of Standish blue and both lower branches black",
    "date": "2026-12-23"
+  },
+  {
+   "run": "To Goat's Eye (unnamed in OpenStreetMap)",
+   "way": "842310497",
+   "from": 0,
+   "to": 1,
+   "source": "Banff Sunshine's own Lookout Mountain and Goat's Eye maps",
+   "date": "2026-12-23",
+   "method": "eye, by place",
+   "second_read": {
+    "to": 1,
+    "by": "independent reader given only an unlabelled plan and the map picture",
+    "date": "2026-12-23"
+   }
   }
- ]
+ ],
+ "way_ratings": {
+  "842310497": 1
+ },
+ "way_ratings_note": "2026-12-23, the resort's own Lookout Mountain and Goat's Eye maps: the link from The Shoulder to Christmas Trees is printed blue on both, labelled 'To Goat's Eye'. It has no name in OpenStreetMap: name it at the next rebuild."
 }
