@@ -4,19 +4,19 @@
  "trail_map": {
   "season": null,
   "year": 2022,
-  "source": "Snow Ridge trail map 2022",
+  "source": "Snow Ridge's own trail map on its Trail Map/Stats page (snowridge.com/trail-mapstats, Trail-Map_MapOnly_101022.jpg, October 2022, still the one the resort shows), with the numbered trail list on the same page; the symbols were confirmed by a second reader who was not shown the first reading",
   "url": null,
   "skimap_area": "312",
   "skimap_map": null,
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Snow Ridge trail map 2022",
-  "fetched": "2026-12-14"
+  "source": "Snow Ridge's own trail map on its Trail Map/Stats page (snowridge.com/trail-mapstats, Trail-Map_MapOnly_101022.jpg, October 2022, still the one the resort shows), with the numbered trail list on the same page; the symbols were confirmed by a second reader who was not shown the first reading",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"

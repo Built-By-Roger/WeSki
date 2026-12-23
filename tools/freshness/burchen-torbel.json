@@ -3,17 +3,20 @@
  "name": "Bürchen - Törbel",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": null,
+  "year": 2025,
+  "source": "the resort's own piste map (moosalpregion.ch/winter/pistenplan, drawn 9/2025) and its snow report (the infosnow.ch list shown on moosalpregion.ch/winter/schneebericht: number, name and colour of all 30 pistes), both read 2026-12-22",
   "url": null,
   "skimap_area": null,
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-22"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "the resort's own piste map (moosalpregion.ch/winter/pistenplan, drawn 9/2025) and its snow report (the infosnow.ch list shown on moosalpregion.ch/winter/schneebericht: number, name and colour of all 30 pistes), both read 2026-12-22",
+  "fetched": "2026-12-22"
+ },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "swisstopo swissALTI3D 2 m (other 100%)"

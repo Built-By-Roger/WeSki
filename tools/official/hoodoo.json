@@ -92,5 +92,9 @@
    "date": "2026-12-22",
    "method": "typed list, matched by place; harder change"
   }
- ]
+ ],
+ "lifts_explained": {
+  "Autobahn Tube Lift": "serves the tubing hill (Autobahn Tubing Park), not a ski lift",
+  "Harold's Carpet Lift": "beginner carpet, not in OpenStreetMap"
+ }
 }

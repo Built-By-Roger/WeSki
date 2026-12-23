@@ -1,0 +1,23 @@
+{
+ "source": "https://www.skijuwel.com/de/winter/lifte-und-pisten (the resort's own list: 71 Familien Abfahrt Reitherkogel mittel, 72 Nord Abfahrt mittel, 73 Nissel Abfahrt leicht, 74 Brandach Abfahrt leicht), read 2026-12-23; robots.txt open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Brandach Abfahrt": 1,
+  "Familien Abfahrt Reitherkogel": 2,
+  "Familienabfahrt Reitherkoel": 2,
+  "Nissel Abfahrt": 1,
+  "Nord Abfahrt": 2
+ },
+ "way_ratings": {
+  "1463401239": 1,
+  "1463401241": 2,
+  "1463401242": 2,
+  "419619061": 1
+ },
+ "way_ratings_note": "1463401239 is the last 396 m of 71 Familien Abfahrt Reitherkogel (red) and also of 74 Brandach Abfahrt (blue), whose own piece 1463401240 ends where it starts, 114 m below the lift top. The resort sends its blue skiers down it to the lift, so it stays blue as on live; for the next rebuild it carries both numbers. The two short unnamed links between Nord Abfahrt and Familien Abfahrt (red) and the unnamed link to Nissel Abfahrt (blue) are not on the list and stay as on live.",
+ "map_names": {
+  "Familienabfahrt Reitherkoel": "Familien Abfahrt Reitherkogel"
+ },
+ "changes": []
+}

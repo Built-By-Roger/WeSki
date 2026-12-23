@@ -1,6 +1,6 @@
 {
- "source": "Mont Ste Marie trail map 2023-26 (skimap 24440)",
- "fetched": "2026-12-14",
+ "source": "the resort's own trail list with a sign per run (montstemarie.com), robots.txt open, read 2026-12-23: all 19 runs agree (Bellevue and Sérénade are one run each in the list, Carroussel is spelled Carrousel, Carroll-Ann Caroll-Ann, Dustin Cook has Outaouais added); earlier the Mont Ste Marie trail map 2023-26 (a copy on skimap.org, 24440)",
+ "fetched": "2026-12-23",
  "runs": {
   "Bellevue Bas": 1,
   "Bellevue Haut": 1,
@@ -22,5 +22,8 @@
   "Walter Boyce": 1,
   "Yodel": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "notes": [
+  "2026-12-23 on the resort's list but not in this file: Liberation, Prestige (both blue), Rue Radar in two parts (blue, as on our map)."
+ ]
 }

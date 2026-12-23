@@ -1,8 +1,7 @@
 {
- "source": "Mythenregion winter map 2026-27, printed October 2026 (skimap.org 48929). PARTIAL: only the runs named here were checked (quick check of ski routes, 2026-12-22); the resort's other runs still carry OpenStreetMap's rating",
+ "source": "Mythenregion winter map 2026-27, printed October 2026 (skimap.org 48929). Read by hand, the whole Holzegg and Rotenflue side.",
  "fetched": "2026-12-22",
  "scheme": "colour",
- "partial": "PARTIAL: only the runs named here were checked (quick check of ski routes, 2026-12-22); the resort's other runs still carry OpenStreetMap's rating",
  "runs": {
   "Holzegg-Rätigs": 2,
   "43": 1,
@@ -20,9 +19,22 @@
   "723894023": 4,
   "328471748": 2,
   "919409930": 3,
-  "332933147": 2
+  "332933147": 2,
+  "328471751": 1,
+  "328471752": 1,
+  "919417398": 1,
+  "328471743": 1,
+  "328471744": 1,
+  "328471747": 1,
+  "328471749": 1,
+  "817923278": 1,
+  "919409928": 1,
+  "919409929": 1,
+  "328471750": 2,
+  "328471745": 2,
+  "332933150": 2
  },
- "way_ratings_note": "2026-12-22, Mythenregion winter map 2026-27, printed October 2026 (skimap.org 48929): 22 Zwäckentobel and 41 to Rickenbach are yellow 'Abfahrten' on the map, a class of their own beside blue, red and black pistes, so ski routes. 36 is red above and black below; 30 is red. 328471740 (10 m, unnamed) is the link at the top of 22 and stays unlisted. The Brunni-Alpthal piste plan (brunnialpthal.ch) draws 30 red and does not show 22 as a piste.",
+ "way_ratings_note": "2026-12-22, Mythenregion winter map 2026-27, printed October 2026 (skimap.org 48929): 22 Zwäckentobel and 41 to Rickenbach are yellow 'Abfahrten' on the map, a class of their own beside blue, red and black pistes, so ski routes. 36 is red above and black below; 30 is red. 328471740 (10 m, unnamed) is the link at the top of 22 and stays unlisted. The Brunni-Alpthal piste plan (brunnialpthal.ch) draws 30 red and does not show 22 as a piste. The rest of the map was read on the same day, by lifts, joins and heights: 21 is 328471738 (under 'confirm', because it starts on the Ibergeregg side), 38 is 328471749 (to Müsliegg, 1,427 m, and Zwäcken, 1,405 m), 31 is 328471743, 35 is 328471747, the run along the Holzegg West lift 328471744 and on to the cabin 817923278, 42 and 43 are 328471751, 919409928 and 919409929, 44 is 328471752, 45 is 919417398: all blue. 30 is 332933147 and 332933150, 34 is 328471745, 40 is 328471750, upper 36 is 328471748: red. Lower 36 is 919409930: black. Every one already had that colour. Red 37, a short run from 38 to Stägleren, is not in OpenStreetMap. Links of 10 to 40 m have no number on the map and are left out.",
  "changes": [
   {
    "run": "Skiroute 22 Zwäcken-Brunni",
@@ -105,5 +117,8 @@
    "date": "2026-12-22",
    "method": "number and position on the map; harder"
   }
- ]
+ ],
+ "confirm": {
+  "way 328471738": "blue 21 on the Mythenregion winter map 2026-27 (skimap.org 48929). It comes in from the neighbouring Ibergeregg side, whose lifts are not on this map, so it cannot count as a listed run that a lift here reaches."
+ }
 }

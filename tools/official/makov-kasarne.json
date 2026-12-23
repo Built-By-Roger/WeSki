@@ -1,0 +1,25 @@
+{
+ "source": "none: only the pieces in way_ratings, from OpenStreetMap's own two levels",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {},
+ "partial": "only the pieces named in way_ratings; no other rating was checked",
+ "way_ratings": {
+  "1242999157": 3
+ },
+ "changes": [
+  {
+   "run": "Hlavná",
+   "way": "1242999157",
+   "from": 2,
+   "to": 3,
+   "source": "no permitted source for this piece; harder of the two levels the run name carries",
+   "date": "2026-12-23",
+   "method": "rule"
+  }
+ ],
+ "unconfirmed": {
+  "1242999157": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries"
+ },
+ "way_ratings_note": "2026-12-23: Hlavná 1242999157 327 m: OpenStreetMap gives one run name two levels and nothing we may read settles it, so the easier piece takes the harder level and is shown as a guess."
+}

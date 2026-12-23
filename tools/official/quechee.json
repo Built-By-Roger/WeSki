@@ -15,5 +15,12 @@
   "Stagecoach": 1,
   "Water Line": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "way_ratings": {
+  "966251836": 0
+ },
+ "unconfirmed": {
+  "966251836": "terrain park without a level from the resort; steeper than a green run (29 % over 50 m)"
+ },
+ "way_ratings_note": "2026-12-23: Terrain Park (966251836) reaches 29 % over 50 m, but is the only green way from the top of the T-Bar: it stays green, marked as a guess, so directions warn before it."
 }

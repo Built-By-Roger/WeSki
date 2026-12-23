@@ -1,0 +1,31 @@
+{
+ "source": "the valley tourist office's copy of the resort's piste map (https://www.champsaur-valgaudemar.com/app/uploads/champsaur-valgaudemar/2019/01/plan-des-pistes-chaillol.jpg, linked as 'Plan des pistes' on its Chaillol page), image saved in December 2014, with a printed list of pistes A to L under Verte, Bleue and Rouge. The site's robots.txt leaves it open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Les Clots": 0,
+  "Le Pinateau": 0,
+  "Le Chemin": 0,
+  "Clots Chenu": 1,
+  "Les Pétètes": 1,
+  "L'Abeil": 1,
+  "Le Jas": 1,
+  "Les Balcons": 1,
+  "Le Forest": 2,
+  "Le Stade": 2,
+  "Les Cognets": 2,
+  "La Lauzière": 2
+ },
+ "map_names": {
+  "Clot Chenu": "Clots Chenu",
+  "Route forestière de la Lauzière": "Le Chemin"
+ },
+ "runs_note": "Every named run has the same colour on the list as on live.",
+ "partial": "The map is from 2014, so this is not enough for the rating-checked mark.",
+ "not_on_map_note": "277246491 is Les Pétètes (blue, as on live). Above it, 539997657 carries both Le Chemin (green) and Les Pétètes (blue) side by side; it is the resort's green way down from the chairlift and stays green. 539997654 (683 m, red on live), from the ridge down to Le Forest, is not on the resort's map: Le Forest starts from Clots Chenu there.",
+ "changes": [],
+ "way_ratings": {
+  "277246491": 1,
+  "539997657": 0
+ }
+}

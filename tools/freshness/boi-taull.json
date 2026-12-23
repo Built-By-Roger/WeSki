@@ -3,20 +3,20 @@
  "name": "Boí Taüll",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": "resort map (skimap.org)",
+  "year": 2026,
+  "source": "FGC's live piste report for Boí Taüll (api.pirineu365.cat/api/v1/web/stations/20/report, behind the Infonieve page of pirineu365.cat, the operator's site that boitaull.cat redirects to): each piste's type Verda/Blava/Vermella/Negra; checked against FGC's winter piste map (pirineu365.cat/wp-content/u",
   "url": null,
   "skimap_area": "1977",
   "skimap_map": null,
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "resort map (skimap.org)",
-  "fetched": "2026-12-14"
+  "source": "FGC's live piste report for Boí Taüll (api.pirineu365.cat/api/v1/web/stations/20/report, behind the Infonieve page of pirineu365.cat, the operator's site that boitaull.cat redirects to): each piste's type Verda/Blava/Vermella/Negra; checked against FGC's winter piste map (pirineu365.cat/wp-content/u",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"

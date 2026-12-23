@@ -1,0 +1,173 @@
+{
+ "source": "the resort operator's own page (M.T.A, the state company that runs the lifts: https://mta.ski/en/resorts/bakuriani, read 2026-12-23): a list of runs with a level for each, and an interactive map that draws every run in its colour. The site says it is still in testing mode; the list, the map lines and the map labels agree with each other. mta.ski's robots.txt leaves everything open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Didveli 1": 1,
+  "Didveli 2": 1,
+  "Nodo": 1,
+  "Shno": 1,
+  "Half Pipe 1": 0,
+  "Half Pipe 2": 1,
+  "Deka": 2,
+  "Slalom": 2,
+  "Ski Cross": 2,
+  "Slope Style": 2,
+  "Lado": 2,
+  "Oto": 2,
+  "Panorama 1": 3,
+  "Panorama 2": 2,
+  "Tsakadze": 3
+ },
+ "map_names": {
+  "Didveli": "Didveli 1"
+ },
+ "way_ratings": {
+  "1252499097": 1,
+  "1252499099": 1,
+  "1079519900": 1,
+  "1253645534": 1,
+  "1254807572": 1,
+  "1253645542": 2,
+  "1253645536": 2,
+  "1349484636": 1
+ },
+ "way_ratings_note": "Five short unnamed links (73 to 105 m) between Didveli 1, Nodo and Shno, green on live: every run they join is blue, and the only green run of this part is Half Pipe 1. 1253645542 lies along the Slope Style lift and 1253645536 is the upper Ski Cross, both red as on live. 1349484636 (566 m, the western of the two runs by the Half Pipe lift) is most likely Half Pipe 2, blue: Half Pipe 2 leaves Half Pipe 1 to the west on the resort's map; a blind second reading said likely, not certain. Harder only.",
+ "runs_note": "The resort's levels are Beginner (green), Intermediate (blue), Advanced (red) and Expert (black), shown in those colours on its map. Half Pipe 1 (1079519899, 872 m) stays green as on live; its lower part, where the western run joins, may be shared with the blue Half Pipe 2: look again at the rebuild.",
+ "changes": [
+  {
+   "run": "Didveli",
+   "way": 442469243,
+   "from": 0,
+   "to": 1,
+   "source": "the resort operator's own list of runs with a level for each and its interactive piste map",
+   "date": "2026-12-23",
+   "method": "name match"
+  },
+  {
+   "run": "Didveli 2",
+   "way": 1253645535,
+   "from": 0,
+   "to": 1,
+   "source": "the resort operator's own list of runs with a level for each and its interactive piste map",
+   "date": "2026-12-23",
+   "method": "name match"
+  },
+  {
+   "run": "Nodo",
+   "way": 550687845,
+   "from": 0,
+   "to": 1,
+   "source": "the resort operator's own list of runs with a level for each and its interactive piste map",
+   "date": "2026-12-23",
+   "method": "name match"
+  },
+  {
+   "run": "Nodo",
+   "way": 1253645543,
+   "from": 0,
+   "to": 1,
+   "source": "the resort operator's own list of runs with a level for each and its interactive piste map",
+   "date": "2026-12-23",
+   "method": "name match"
+  },
+  {
+   "run": "Shno",
+   "way": 1079514226,
+   "from": 0,
+   "to": 1,
+   "source": "the resort operator's own list of runs with a level for each and its interactive piste map",
+   "date": "2026-12-23",
+   "method": "name match"
+  },
+  {
+   "run": "Shno",
+   "way": 1252499096,
+   "from": 0,
+   "to": 1,
+   "source": "the resort operator's own list of runs with a level for each and its interactive piste map",
+   "date": "2026-12-23",
+   "method": "name match"
+  },
+  {
+   "run": "",
+   "way": 1252499097,
+   "from": 0,
+   "to": 1,
+   "source": "the resort operator's own list of runs with a level for each and its interactive piste map",
+   "date": "2026-12-23",
+   "method": "links between blue runs; no green run there on the map"
+  },
+  {
+   "run": "",
+   "way": 1252499099,
+   "from": 0,
+   "to": 1,
+   "source": "the resort operator's own list of runs with a level for each and its interactive piste map",
+   "date": "2026-12-23",
+   "method": "links between blue runs; no green run there on the map"
+  },
+  {
+   "run": "",
+   "way": 1079519900,
+   "from": 0,
+   "to": 1,
+   "source": "the resort operator's own list of runs with a level for each and its interactive piste map",
+   "date": "2026-12-23",
+   "method": "links between blue runs; no green run there on the map"
+  },
+  {
+   "run": "",
+   "way": 1253645534,
+   "from": 0,
+   "to": 1,
+   "source": "the resort operator's own list of runs with a level for each and its interactive piste map",
+   "date": "2026-12-23",
+   "method": "links between blue runs; no green run there on the map"
+  },
+  {
+   "run": "",
+   "way": 1254807572,
+   "from": 0,
+   "to": 1,
+   "source": "the resort operator's own list of runs with a level for each and its interactive piste map",
+   "date": "2026-12-23",
+   "method": "links between blue runs; no green run there on the map"
+  },
+  {
+   "run": "",
+   "way": 1349484636,
+   "from": 0,
+   "to": 1,
+   "source": "the resort operator's own list of runs with a level for each and its interactive piste map",
+   "date": "2026-12-23",
+   "method": "by eye on the resort's map lines",
+   "second_read": {
+    "to": 1,
+    "by": "blind second reader (likely)",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "Slalom",
+   "way": "1253645539",
+   "from": 3,
+   "to": 2,
+   "source": "the operator's run list: Slalom, Advanced (red)",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "Panorama 1",
+   "way": "1476597708",
+   "from": 3,
+   "to": 3,
+   "source": "the operator's run list and map: Panorama 1, black",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  }
+ ],
+ "held_changes": "Easier than live, for the rebuild: Slalom 1253645539 (508 m) is black on live, the resort lists Slalom as Advanced (red).",
+ "not_on_map_note": "Lado, Oto, Tsakadze and the lower Ski Cross are on the resort's list and not on our map by name. Kokhta and Mitarbi, on the same page, are other areas.",
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+}

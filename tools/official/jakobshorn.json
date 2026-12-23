@@ -20,5 +20,23 @@
  "scheme": "colour",
  "notes": [
   "2026-12-22: re-checked on the same 2026/27 map: every rating agrees (0 different). Usser Isch is two pistes on the map, 6 red and 7 black, and its OSM pieces mix colours, so it is left as drawn; 16 Usser Isch | Abfahrt is a yellow ski route. The live report on davos.ch lists lifts but gives no piste colours."
+ ],
+ "way_ratings": {
+  "551029610": 2
+ },
+ "way_ratings_note": "551029610: 2026-12-23: far too steep for its colour on our terrain; no resort source read, so one level harder, as a guess (steep-missed-ne2.md)",
+ "unconfirmed": {
+  "551029610": "too steep for its colour; no resort source read yet"
+ },
+ "changes": [
+  {
+   "run": "",
+   "way": "551029610",
+   "from": 1,
+   "to": 2,
+   "source": "our terrain",
+   "date": "2026-12-23",
+   "method": "steepness, as a guess"
+  }
  ]
 }

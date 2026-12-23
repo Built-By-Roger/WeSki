@@ -60,6 +60,11 @@ class CorrectLive(unittest.TestCase):
         self.assertEqual([r["osm"] for r in refused], [1])
 
 
+    def test_a_way_that_is_no_longer_on_the_map_stops_it(self):
+        with self.assertRaisesRegex(SystemExit, "way_levels.*99"):
+            cl.correct(self.live(), colour_list(way_levels={"1": 3, "99": 3}, way_levels_note=NOTE), {"scheme": "jp"})
+
+
 class Rebuild(unittest.TestCase):
     """build_zones.py on a made-up colour map: the list's black would give level 2, way_levels keeps 3."""
     def setUp(self):
@@ -71,7 +76,7 @@ class Rebuild(unittest.TestCase):
         if os.path.exists(self.offp):
             os.remove(self.offp)
 
-    def build(self, off):
+    def build(self, off, fails=False):
         out = os.path.join(self.tmp, "data")
         os.makedirs(out, exist_ok=True)
         run = lambda i, name, x: {"id": i, "osm": i + 1, "name": name, "d": 1, "glade": i == 0, "len": 300,
@@ -94,6 +99,9 @@ class Rebuild(unittest.TestCase):
         put(self.offp, off)
         r = subprocess.run([sys.executable, os.path.join(HERE, "build_zones.py"), cfg, osm, out],
                            capture_output=True, text=True)
+        if fails:
+            self.assertNotEqual(r.returncode, 0)
+            return r.stderr
         self.assertEqual(r.returncode, 0, r.stderr[-2000:])
         with open(os.path.join(out, "resort.json")) as f:
             return [(t["d"], t.get("c"), t.get("ok")) for t in json.load(f)["trails"]]
@@ -101,6 +109,10 @@ class Rebuild(unittest.TestCase):
     def test_a_rebuild_keeps_the_harder_level_and_the_resorts_colour(self):
         self.assertEqual(self.build(colour_list(way_levels={"1": 3}, way_levels_note=NOTE)),
                          [(3, 3, True), (2, 3, True)])
+
+    def test_a_way_that_is_no_longer_on_the_map_stops_the_build(self):
+        said = self.build(colour_list(way_levels={"1": 3, "99": 3}, way_levels_note=NOTE), fails=True)
+        self.assertRegex(said, "way_levels.*99")
 
     def test_without_it_the_list_lowers_the_tree_run(self):
         self.assertEqual(self.build(colour_list()), [(2, 3, True), (2, 3, True)])

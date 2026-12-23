@@ -74,5 +74,8 @@
  },
  "skip_pois": [
   "Wetlands - No Net Loss!"
- ]
+ ],
+ "drop_ways": {
+  "444879005": "Tubing Hill Lift: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
+ }
 }

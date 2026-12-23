@@ -51,5 +51,9 @@
  "isolated_notes": {
   "Coste-Belle": "rule: not joined to the rest of the lifts on the map",
   "Serreglier": "rule: not joined to the rest of the lifts on the map"
+ },
+ "drop_ways": {
+  "229596718": "an unnamed second line of Goulet (306843226, red like it, which stays): all of it within 20 m, 3 m on average (join review 2026-12-23, not rebuilt yet: check its joins at the rebuild)",
+  "251498001": "an unnamed second line of Sapet (306830306, red like it, which stays): all of it within 11 m, 3 m on average (join review 2026-12-23, not rebuilt yet: check its joins at the rebuild)"
  }
 }

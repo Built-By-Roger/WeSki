@@ -62,6 +62,9 @@
   "web": "https://www.whistlerblackcomb.com"
  },
  "area_name": "Whistler Blackcomb",
+ "drop_ways": {
+  "255941587": "Whistler Bowl: the resort's 2026-27 map marks the whole bowl 'Closed for 2027'. Take this entry out when the bowl opens again"
+ },
  "area_buffer": 300,
  "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (30 m 92%, 1 m lidar 8%)",
  "terrain_res": 30,
@@ -74,7 +77,30 @@
    "Symphony Express (top)",
    "trail:Encore Ridge",
    "hike"
+  ],
+  [
+   "trail:Cafe Chute (bottom)",
+   "trail:Tree Fall"
+  ],
+  [
+   "trail:The Bite (bottom)",
+   "trail:Jersey Cream"
+  ],
+  [
+   "trail:Playland (bottom)",
+   "trail:Glacier Road"
+  ],
+  [
+   "trail:Bad Attitude (bottom)",
+   "trail:Ruby Bowl"
   ]
  ],
- "links_note": "Encore Ridge starts below Flute Bowl, which is reached on foot from the top of the Symphony Express through the Flute Bowl gate (resort map 2026-27, Symphony Amphitheatre inset)."
+ "links_note": "Encore Ridge starts below Flute Bowl, which is reached on foot from the top of the Symphony Express through the Flute Bowl gate (resort map 2026-27, Symphony Amphitheatre inset).",
+ "links_notes": {
+  "trail:Cafe Chute (bottom) -> trail:Tree Fall": "2026-12-23: the run stops short and led nowhere; Tree Fall is 93 m on, 19 m lower, no climb between, and leads on to a lift (terrain of the live map; tools/bulk/join-review.md)",
+  "trail:The Bite (bottom) -> trail:Jersey Cream": "2026-12-23: the run stops short and led nowhere; Jersey Cream is 89 m on, 19 m lower, no climb between, and leads on to a lift (terrain of the live map; tools/bulk/join-review.md)",
+  "trail:Playland (bottom) -> trail:Glacier Road": "2026-12-23: the run stops short and led nowhere; Glacier Road is 129 m on, 31 m lower, no climb between, and leads on to a lift (terrain of the live map; tools/bulk/join-review.md)",
+  "trail:Bad Attitude (bottom) -> trail:Ruby Bowl": "2026-12-23: the run stops short and led nowhere; Ruby Bowl is 130 m on, 2 m lower, no climb between, and leads on to a lift (terrain of the live map; tools/bulk/join-review.md)"
+ },
+ "rebuild_note": "2026-12-23: four joins in links for the next rebuild; the map is not rebuilt yet (tools/bulk/join-review.md)"
 }

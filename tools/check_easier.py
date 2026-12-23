@@ -19,7 +19,8 @@ run of the same number. Nothing is counted: look at both runs first, position in
 
 "push" follows every run by its OpenStreetMap way and by position, because a rebuild renumbers the runs and OpenStreetMap
 splits ways. An easier rating is allowed only when "changes" in tools/official/<id>.json has an entry for that run ("way",
-or "run" when it names no way) whose "to" is the new rating; it is then printed with its source. Named runs that disappear are listed but do not stop the push.
+or "run" when it names no way) whose "to" is the new rating; it is then printed with its source. A piece cut off a run has
+a way number of its own ("now way ..."): the entry, or --ok, must name that number. Named runs that disappear are listed but do not stop the push.
 """
 import concurrent.futures
 import copy
@@ -174,7 +175,7 @@ def on_grid(R, move):
 
 def gets_easier(live, new, off, ok=()):
     """The shown runs of the live map that the new one draws easier, over a quarter of the run or more than 50 m:
-    [{name, osm, old, new, why}], why being the reason that allows it, or None."""
+    [{name, osm, old, new, now, why}], now being the way drawn there on the new map and why the reason that allows it, or None."""
     ways, there, here = {}, on_grid(new, same_ground(new, live)), on_grid(live, lambda x, y: (x, y))
     for T in new["trails"]:
         if not T.get("hide"):
@@ -186,18 +187,25 @@ def gets_easier(live, new, off, ok=()):
         P, low = points(T), []
         for p in P:
             near = there(*p)
-            same = [Q for Q in near if Q.get("osm") == T.get("osm")]
-            if not same and T.get("osm") in ways:             # its line was moved
-                same = [min(ways[T["osm"]], key=rank)]
-            if not same:                                      # it is gone: is a line now here that was not before?
-                before = {Q.get("osm") for Q in here(*p)}
-                same = [Q for Q in near if Q.get("osm") not in before]
-            if same and rank(same[0]) < rank(T):
-                low.append(same[0])
-        if len(low) * STEP > 50 or len(low) > len(P) / 4:
-            Q = min(low, key=rank)
-            out.append({"name": T.get("name"), "osm": T.get("osm"), "len": T["len"], "old": rank(T), "new": rank(Q),
-                        "why": "looked at by hand" if str(T.get("osm")) in ok else reason(T, Q, off)})
+            seen = [Q for Q in near if Q.get("osm") == T.get("osm")][:1]
+            if not seen:                                      # is a line now here that was not before? A piece cut off
+                before = {Q.get("osm") for Q in here(*p)}     # the run has a number of its own
+                seen = [Q for Q in near if Q.get("osm") not in before][:1]
+                if T.get("osm") in ways:                      # or its line was moved
+                    seen.append(min(ways[T["osm"]], key=rank))
+            seen = [Q for Q in seen if rank(Q) < rank(T)]
+            if seen:
+                low.append(min(seen, key=rank))
+
+        def why(Q):
+            mine = {str(Q.get("osm"))} | (set() if T.get("osm") in ways else {str(T.get("osm"))})
+            return "looked at by hand" if mine & set(ok) else reason(T, Q, off)
+        for part in ([Q for Q in low if not why(Q)], low):    # a reason for one part of a run does not cover the others
+            if len(part) * STEP > 50 or len(part) > len(P) / 4:
+                Q = min(part, key=rank)
+                out.append({"name": T.get("name"), "osm": T.get("osm"), "len": T["len"], "old": rank(T), "new": rank(Q),
+                            "now": Q.get("osm"), "why": why(Q)})
+                break
     return out
 
 
@@ -209,9 +217,11 @@ def gone(live, new):
 
 def reason(T, Q, off):
     for c in (off or {}).get("changes") or []:
-        mine = str(T.get("osm")) in str(c["way"]).replace(",", " ").split() if c.get("way") else \
-            c.get("run") and c["run"] in (T.get("name"), Q.get("name"))
-        if mine and c.get("to") == (Q.get("c") if off.get("scheme") == "colour" else Q["d"]) and Q.get("osm") == T.get("osm"):
+        if not isinstance(c, dict):         # a plain sentence allows nothing
+            continue
+        mine = str(Q.get("osm")) in str(c["way"]).replace(",", " ").split() if c.get("way") else \
+            c.get("run") and c["run"] in (T.get("name"), Q.get("name")) and Q.get("osm") == T.get("osm")
+        if mine and c.get("to") == (Q.get("c") if off.get("scheme") == "colour" else Q["d"]):
             return c.get("source") or "in the ratings file"
     return None
 
@@ -265,7 +275,8 @@ def one(mode, rid, disk, ok):
     out = []
     for h, why in hits:
         out.append(f"{rid}: {h['name'] or 'unnamed'} ({h['osm']}): {sign(h['old'])} -> {sign(h['new'])}"
-                   + ("" if mode == "live" else f", {h['len']} m") + (f"  allowed: {why[:140]}" if why else ""))
+                   + ("" if mode == "live" else f", {h['len']} m")
+                   + (f", now way {h['now']}" if h.get("now", h["osm"]) != h["osm"] else "") + (f"  allowed: {why[:140]}" if why else ""))
     return out + note, sum(not why for _, why in hits)
 
 

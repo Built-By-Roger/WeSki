@@ -63,7 +63,8 @@ that the run before it still has a way on. Show the result on the preview
 **Before every live push:** `python3 tools/check_easier.py push <id> [<id> ...]` compares the preview's copy of each map
 with the live one and lists every run that would get easier. It fails unless `changes` in `tools/official/<id>.json`
 records that run with the new rating and the resort's source, so record an easier rating there first. A run nobody can
-record a resort source for stays at its live rating; `--ok <way id>` is for one looked at by hand and found right. Run
+record a resort source for stays at its live rating; `--ok <way id>` is for one looked at by hand and found right. A piece
+cut off a run has a number of its own ("now way ..."): the entry or `--ok` must name that number. Run
 it on the branch that holds the newest ratings file. Runs that are no longer on the map are listed, not counted: look at
 them too. `python3 tools/check_easier.py live` checks every live map against its ratings file; on a branch, maps pushed
 from another branch show up until both are merged, and the output says so. `live` also lists the named runs a ratings file does not have: it compares by name, so look there for a run the resort
@@ -135,6 +136,11 @@ rebuilt map's trail, lift and place counts with the previous build. Runs inside 
 with no symbol of their own take the area's rating. Kids' adventure trails and terrain-park features carry no rating:
 leave them out rather than guessing. The checker only applies a rating listed for "Lower X" to a map run called
 "Lower X", never to "X" or "Upper X".
+
+**Quebec maps in French:** go by the sign, not the word. Facile is a green circle (0), difficile a blue square (1), très
+difficile a black diamond (2) and extrême a double black diamond (3), so "difficile" is blue there, not black. On
+2026-12-23 Mont-Bellevue was shown black for a short time because of that mix-up. Exception: Ski Mont Blanc writes facile, inter,
+diff, expert, and its "diff" has the black diamond. Look at the sign in the map's own key every time.
 
 ## Feeds
 
@@ -209,8 +215,8 @@ On a colour list a black run gets level 2. Where a resort's hardest class also c
 OpenStreetMap rates expert (level 3), `"way_levels": {"<OpenStreetMap way id>": level}` in `tools/official/<id>.json`
 keeps that harder level while the colour stays the resort's: directions read the level, so a skier with the default
 limit is warned. It only ever raises a level. `build_zones.py` applies it after the list and `keep_live`, and
-`tools/correct_live.py` reads it too. Put the reason in `way_levels_note`: the build stops without it, and on a level
-outside 0 to 3. First use: Madarao's twelve tree and powder runs (#650).
+`tools/correct_live.py` reads it too. Put the reason in `way_levels_note`: the build stops without it, on a level
+outside 0 to 3, and on a way that is no longer on the map (a split run gets a new number: enter that one). First use: Madarao's twelve tree and powder runs (#650).
 
 ## A rating the resort's map does not settle (2026-12-22)
 

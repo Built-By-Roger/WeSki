@@ -1,13 +1,13 @@
 {
- "source": "Verena 2000 piste map (skimap.org 17759, 2012-13, old): names in boxes coloured like their runs",
- "fetched": "2026-12-15",
+ "source": "Ski Verena run descriptions (skiverena.com/ski-area/piste/), compared run by run 2026-12-23: nine runs described in words, without a colour; two are harder than on the 2012 map, the rest agree. First read from: Verena 2000 piste map (skimap.org 17759, 2012-13, old): names in boxes coloured like their runs",
+ "fetched": "2026-12-23",
  "runs": {
   "Albi Caprioli": 3,
   "Baby": 1,
   "Canalon": 3,
   "Carbonara": 3,
-  "Civello": 1,
-  "Crinal dei Caprioli": 1,
+  "Civello": 2,
+  "Crinal dei Caprioli": 2,
   "Dente del Diavolo": 3,
   "Direttissima Centrale Vipera": 3,
   "La Chiesetta": 3,
@@ -21,5 +21,24 @@
   "Seggiovia Verenetta (Monte Verena) / Seggiovia Mittelwald / Seggiovia Rowan",
   "Skilift Verenetta Baby",
   "Tapis Roulant"
- ]
+ ],
+ "changes": [
+  {
+   "run": "Civello",
+   "from": 1,
+   "to": 2,
+   "source": "Ski Verena run descriptions (skiverena.com/ski-area/piste/): \"differenti pendenze da facili a medio-difficili\"",
+   "date": "2026-12-23",
+   "method": "list"
+  },
+  {
+   "run": "Crinal dei Caprioli",
+   "from": 1,
+   "to": 2,
+   "source": "Ski Verena run descriptions (skiverena.com/ski-area/piste/): \"dopo la prima parte di pendenza medio-difficile una discesa dolce\"; its first 200 m fall about 30 %",
+   "date": "2026-12-23",
+   "method": "list"
+  }
+ ],
+ "kept_note": "2026-12-23: the site gives no colours; the words and the old map disagree for Civello and Crinal, so the harder is taken."
 }

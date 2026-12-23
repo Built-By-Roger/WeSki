@@ -52,5 +52,9 @@
   "Med Bow Ski Area Road": "Centennial",
   "Calamity": "Calamity Jane"
  },
- "runs_note": "OpenStreetMap's 'Med Bow Ski Area Road' (353290988, 1652 m, top of the Virginian lift to the base past Round Up's foot) is the green Centennial of the trail map. 'Crazy Woman' (673743291, 122 m) is on neither the report nor the map: it is the short start of Geronimo at the Sundance lift, black like Geronimo (checked 2026-12-22)."
+ "runs_note": "OpenStreetMap's 'Med Bow Ski Area Road' (353290988, 1652 m, top of the Virginian lift to the base past Round Up's foot) is the green Centennial of the trail map. 'Crazy Woman' (673743291, 122 m) is on neither the report nor the map: it is the short start of Geronimo at the Sundance lift, black like Geronimo (checked 2026-12-22).",
+ "way_ratings": {
+  "673743291": 2,
+  "353290988": 0
+ }
 }

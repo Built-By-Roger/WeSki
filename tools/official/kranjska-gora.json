@@ -48,16 +48,17 @@
   "53570177": 1,
   "53570178": 1,
   "373928840": 1,
-  "373928858": 1
+  "373928858": 1,
+  "1169192057": 3
  },
- "way_ratings_note": "Matched by position. The link from the middle station of Vitranc 2 to slopes 10 and 11 (558514962, 558514960, 482804028) is black on the map. The map draws one black link between 11 and 12 where we have two pieces (482804028, 482804030): both are black. 482804033 is where black 10 and red 20 meet: black, the harder.",
+ "way_ratings_note": "Matched by position. The link from the middle station of Vitranc 2 to slopes 10 and 11 (558514962, 558514960, 482804028) is black on the map. The map draws one black link between 11 and 12 where we have two pieces (482804028, 482804030): both are black. 482804033 is where black 10 and red 20 meet: black, the harder. 1169192057: 2026-12-23: far too steep for its colour on our terrain; no resort source read, so one level harder, as a guess (steep-missed-ne2.md)",
  "second_read": "A second reader, given only the resort's map and a plain plan without names or colours, reads the same colour except where unsure: the short piece 558514962 at the middle station could also be red 8, 482804033 red 20 instead of black 10, and at the top of the Podkoren lift (563578485, 563578486) several runs meet. These four stay or become black, the harder.",
  "unconfirmed": {
   "36732731": "slope east of the Kekec lift: not drawn on the resort's map; kept blue",
   "451561254": "Slatna: the lift and its slopes are not drawn on the resort's map; kept blue",
   "451561256": "Slatna: the lift and its slopes are not drawn on the resort's map; kept blue",
   "485701870": "Snežna plaža, snow play area: no slope on the resort's map; kept blue",
-  "1169192057": "from the top of Vitranc 2: a pale strip without a line or number on the resort's map; kept red",
+  "1169192057": "too steep for its colour; no resort source read yet",
   "373928860": "end of slopes 3 (blue) and 4 (red): two lines on the resort's map, one piece on ours; kept blue",
   "53570163": "slope 3: the part east of the Mojca 2 lift is not drawn on the resort's map; kept blue",
   "1138115868": "piece not drawn on the resort's map; kept blue",
@@ -85,5 +86,49 @@
   "373928845": "a few metres at a lift base, too short to read on the resort's map; kept red",
   "486400694": "a few metres at a lift base, too short to read on the resort's map; kept red",
   "483518708": "a few metres at a lift base, too short to read on the resort's map; kept blue"
- }
+ },
+ "keep_live": {
+  "451561254": 1,
+  "451561256": 1,
+  "36732731": 1,
+  "53570166": 1,
+  "53570167": 2,
+  "373928780": 2,
+  "373928855": 2,
+  "476112713": 1,
+  "483518707": 2,
+  "484350629": 2,
+  "484350630": 2,
+  "583281480": 1,
+  "1138115862": 2,
+  "1138115863": 2,
+  "1138115865": 2,
+  "1138115868": 1,
+  "1169192057": 3,
+  "53570163": 1,
+  "53570164": 1,
+  "373928788": 1,
+  "373928814": 1,
+  "373928825": 1,
+  "373928837": 1,
+  "373928845": 2,
+  "373928849": 1,
+  "373928860": 1,
+  "483518708": 1,
+  "485701870": 1,
+  "486400694": 2,
+  "1138115867": 1
+ },
+ "keep_live_note": "2026-12-23: pinned at the rating the live map has. A plain rebuild from OpenStreetMap could have shown them easier, and no source allows that (tools/bulk/easier_at_rebuild.py). Take a pin out only with a clear reading of the resort's own map or list.",
+ "changes": [
+  {
+   "run": "",
+   "way": "1169192057",
+   "from": 2,
+   "to": 3,
+   "source": "our terrain",
+   "date": "2026-12-23",
+   "method": "steepness, as a guess"
+  }
+ ]
 }

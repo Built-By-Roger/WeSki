@@ -1,6 +1,6 @@
 {
- "source": "Takasu Snow Park 2024 and 2025 trail maps (skimap.org maps 31010, 36639), course colours read by hand; Japanese scheme: green beginner, red intermediate, black advanced",
- "fetched": "2026-12-15",
+ "source": "Takasu Snow Park course page and 2026-27 course map (www.takasu.gr.jp/gelande/), compared run by run 2026-12-23: all agree; the four courses the page calls upper intermediate are drawn red on the map. First read from: Takasu Snow Park 2024 and 2025 trail maps (skimap.org maps 31010, 36639), course colours read by hand; Japanese scheme: green beginner, red intermediate, black advanced",
+ "fetched": "2026-12-23",
  "runs": {
   "エキサイティングAコース": 3,
   "エキサイティングBコース": 3,
@@ -14,5 +14,9 @@
   "パノラマコース": 2,
   "ビギナーズコース": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "kept_note": "2026-12-23: the unnamed 452698886 is the Challenge course (advanced), black already.",
+ "way_ratings": {
+  "452698886": 3
+ }
 }

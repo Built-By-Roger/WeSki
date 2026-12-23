@@ -36,5 +36,24 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
+ },
+ "extra_trails": [
+  {
+   "name": "Mystic",
+   "pts": [
+    [-119.887258, 39.325649],
+    [-119.88681, 39.325429]
+   ],
+   "why": "46 m between ways 1280641270 and 534348133: the resort's 2025 frontside map lets Mystic run out into the open base beside Ponderosa (read 2026-12-23). Leave out if OpenStreetMap has the piece"
+  }
+ ],
+ "keep_traced": ["Mystic"],
+ "links": [
+  ["trail:#534348107 (bottom)", "trail:#534348120"],
+  ["trail:#534348119 (bottom)", "trail:#534348120"]
+ ],
+ "links_notes": {
+  "trail:#534348107 (bottom) -> trail:#534348120": "2026-12-23: Lowball runs out into the same hollow as El Cap: the resort's trail map (skirose.com, 2019 file, read 2026-12-23); 155 m, 12 m lower, about 1 m of climb",
+  "trail:#534348119 (bottom) -> trail:#534348120": "2026-12-23: Jackpot runs out into the same hollow as El Cap: the resort's trail map (skirose.com, 2019 file, read 2026-12-23); 217 m, 28 m lower, about 1 m of climb"
  }
 }

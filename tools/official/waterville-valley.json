@@ -87,5 +87,6 @@
   "Lower Pasture Carpet": "on the map as Pasture J-Bar / Kinder Park Lift (the base-area beginner lifts)",
   "Upper Pasture Carpet": "see Lower Pasture Carpet"
  },
- "runs_note": "True Grit Trees has no name on the 2025-26 map (skimap.org 36609): the woods between True Grit's lift and Lower Bobby's Run carry the black tree sign, very difficult tree skiing (read 2026-12-22)"
+ "runs_note": "True Grit Trees has no name on the 2025-26 map (skimap.org 36609): the woods between True Grit's lift and Lower Bobby's Run carry the black tree sign, very difficult tree skiing (read 2026-12-22)",
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (the resort's site refuses Claude by name in robots.txt); the ratings stay as they are"
 }

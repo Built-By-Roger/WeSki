@@ -41,5 +41,8 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "drop_ways": {
+  "161222658": "an unnamed copy of the first 533 m of 161222652, which stays, on the same points; both ratings are guesses, both red (join review 2026-12-23, not rebuilt yet: check its joins at the rebuild)"
  }
 }

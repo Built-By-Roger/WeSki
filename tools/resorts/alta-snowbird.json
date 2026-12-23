@@ -449,8 +449,33 @@
     [-111.65885, 40.56859]
    ],
    "why": "Snowbird 2026-27 trail map (skimap.org 45644): intermediate run beside Regulator Gully, on its side away from the lift, from Fields Cut-Off down to The Nest; drawn 40 m from OpenStreetMap's Regulator Gully; its top joins the runs above by itself. Approximate (about 60 m)"
+  },
+  {
+   "name": "Lower Chip's",
+   "pts": [
+    [-111.655082, 40.580489],
+    [-111.655483, 40.580572]
+   ],
+   "why": "last 35 m of way 557342100: the resort's 2026-27 trail map draws Lower Chip's into the easy way at the tram base (read 2026-12-23). Leave out if OpenStreetMap has the piece"
+  },
+  {
+   "name": "Wilbere Cutoff",
+   "pts": [
+    [-111.662256, 40.579361],
+    [-111.66234, 40.5798]
+   ],
+   "why": "last 49 m of way 265142735: the resort's 2026-27 trail map draws Wilbere Cutoff to Creek Road (read 2026-12-23). Leave out if OpenStreetMap has the piece"
+  },
+  {
+   "name": "Miner's Road",
+   "pts": [
+    [-111.658322, 40.579282],
+    [-111.65868, 40.57996]
+   ],
+   "why": "last 81 m of way 994105784: the resort's 2026-27 trail map draws Miner's Road down to Creek Road (read 2026-12-23). Leave out if OpenStreetMap has the piece"
   }
  ],
+ "keep_traced": ["Lower Chip's", "Wilbere Cutoff", "Miner's Road"],
  "way_names": {
   "1336352540": "Mozzarella Bowl"
  },

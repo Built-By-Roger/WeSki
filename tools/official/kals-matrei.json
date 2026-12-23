@@ -40,5 +40,11 @@
  "keep_live_note": "Way 230513347 (784 m, unnamed, falls only 62 m from 1975 to 1913 m at the bottom of Cimaross) carries OpenStreetMap's number 6, and by that number alone it would turn black. The resort's map draws the black 6 lower down the mountain and draws no run on this line, so the number does not belong to it: it keeps the blue it has on the live map. No resort source gives this way a colour of its own. Settled 2026-12-22; look again if a resort map draws it.",
  "map_names": {
   "Skivariante": "Skivariante 16"
- }
+ },
+ "way_ratings": {
+  "31192788": 2,
+  "31192790": 2,
+  "31192799": 2
+ },
+ "way_ratings_note": "Short pieces (45, 6 and 48 m) where two numbered runs share the snow: OpenStreetMap numbers them '2a, 2' and '2a, 3'. 2 and 3 are red on the resort's map, 2a is blue: the harder is kept."
 }

@@ -1,0 +1,28 @@
+{
+ "source": "the resort's trail map (mccauleyny.com/mountain.html, documents/mccauley_trail_map.pdf, made 2016-11-09 and still the one on its site): green circle Easier, blue square More Difficult, black diamond Most Difficult, two diamonds Expert",
+ "fetched": "2026-12-23",
+ "runs": {
+  "Challenger": 0,
+  "Last Run": 0,
+  "Mac's Run": 0,
+  "Mighty Mite": 0,
+  "Rambler": 0,
+  "Bob's Bender": 1,
+  "Hank's Hollow": 1,
+  "Karl's Cutoff": 1,
+  "Lost Trail": 1,
+  "Mac's Back": 1,
+  "Playmate": 1,
+  "Racer": 1,
+  "Sidewinder": 1,
+  "Skyride": 1,
+  "Upper God's Land": 1,
+  "Decamp": 2,
+  "God's Land": 2,
+  "Helmer's": 2,
+  "Olympic": 2
+ },
+ "runs_note": "Read by eye once; every named run has the same rating on the live map, so nothing changes. The map is from 2016, too old on its own for the rating-checked mark",
+ "not_on_map_note": "On the resort's map but not on ours: Barkeater (Expert), Big Dipper (black), Rambler Glades (blue), Jumpin' Jerry's Chalet Chute (green). The unnamed run 881665543 keeps its live rating",
+ "changes": []
+}

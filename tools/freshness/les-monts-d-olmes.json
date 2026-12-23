@@ -3,20 +3,20 @@
  "name": "Les Monts d'Olmes",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": "resort map (skimap.org)",
+  "year": 2024,
+  "source": "Les Monts d'Olmes' own trail map of 2024 (looked up on skimap.org as map 30692); the resort's own site did not answer on 2026-12-22",
   "url": null,
   "skimap_area": "869",
   "skimap_map": null,
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "resort map (skimap.org)",
-  "fetched": "2026-12-14"
+  "source": "Les Monts d'Olmes' own trail map of 2024 (looked up on skimap.org as map 30692); the resort's own site did not answer on 2026-12-22",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "IGN RGE ALTI 1 m (other 100%)"

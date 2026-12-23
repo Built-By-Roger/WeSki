@@ -80,7 +80,7 @@
   "Upper Rumrunner": 1,
   "Waterfall": 1
  },
- "note": "Smugglers' colours each run label: green easier, blue more difficult, black most difficult; expert runs carry diamond marks on the line and are listed as 3. Midway is green on Morse and blue on Madonna, so it is left unlisted (the map data already rates the two parts that way).",
+ "note": "Smugglers' colours each run label: green easier, blue more difficult, black most difficult; expert runs carry diamond marks on the line and are listed as 3. Midway is green on Morse, down to the junction with Curley's Cutback, and blue from there to the Madonna base; its two parts are rated by way, not by name.",
  "lifts": [
   "Madonna I Lift",
   "Madonna II Lift",
@@ -91,5 +91,20 @@
   "The Glider Surface Lift",
   "Village Lift"
  ],
- "lifts_source": "Smugglers' Notch trail map (skimap.org map 30415, the resort's PDF): the printed Lift Key (A to H); the Wonder Carpets are not named"
+ "lifts_source": "Smugglers' Notch trail map (skimap.org map 30415, the resort's PDF): the printed Lift Key (A to H); the Wonder Carpets are not named",
+ "way_ratings": {
+  "20084505600": 1
+ },
+ "way_ratings_note": "Midway from the junction with Curley's Cutback to the end of Meadowlark is printed blue. 20084505600 is the lower part of way 84505600, cut there by split_ways in the config. The last 126 m to the Madonna lifts (way 904498968) are not clearly drawn and are also the end of the green Meadowlark: they keep their level.",
+ "changes": [
+  {
+   "run": "Midway, lower part",
+   "from": 0,
+   "to": 1,
+   "way": "20084505600",
+   "source": "Smugglers' Notch trail map (PDF)",
+   "date": "2026-12-23",
+   "method": "solid blue line with its own label Midway, green above the junction; read twice, the second time blind"
+  }
+ ]
 }

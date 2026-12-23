@@ -1,0 +1,41 @@
+{
+ "source": "Rosskopf's own ski map 2026-27 (rosskopf.com, Rosskopf-Winter-Inverno.pdf, made 2026-11-18), numbers, names and colours in its legend, read by hand 2026-12-23",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "1 Sonne": 1,
+  "2 Panorama": 2,
+  "3 Panorama": 2,
+  "4 Trainingspiste": 3,
+  "5 Telfer": 2,
+  "6 Gringes": 2,
+  "7 Slalom": 1,
+  "8 Favorit": 2,
+  "9 Talabfahrt": 2,
+  "a Variante": 1,
+  "b Variante": 1,
+  "c Variante": 1,
+  "Sonne": 1,
+  "International I": 2,
+  "International II": 2,
+  "Training": 3,
+  "Ramingeralm": 2,
+  "Gringesboden": 2,
+  "Slalom": 1,
+  "Favorit": 2,
+  "Talabfahrt": 2,
+  "Talabfahrt - Discesa valle": 2,
+  "Favorit Varianten - Variante": 1
+ },
+ "blue_black": [],
+ "map_names": {
+  "International I": "3 Panorama",
+  "International II": "2 Panorama",
+  "Training": "4 Trainingspiste",
+  "Ramingeralm": "5 Telfer",
+  "Gringesboden": "6 Gringes",
+  "Talabfahrt - Discesa valle": "9 Talabfahrt",
+  "Favorit Varianten - Variante": "a, b and c Variante"
+ },
+ "map_names_note": "OpenStreetMap's name: the resort's name and number. The two Panorama runs (2 and 3) are both red, so which International is which does not matter. The practice slope at the top station is not on the map: left as on the live map."
+}

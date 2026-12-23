@@ -1,6 +1,6 @@
 {
- "source": "Mt. Rose Ski Tahoe 2025 trail maps (skimap.org 34810, 40152, 40153)",
- "fetched": "2026-12-22",
+ "source": "Mt. Rose snow report, trail list (skirose.com/snow-report/), compared run by run 2026-12-23: 46 names; every run both name agrees. First read from: Mt. Rose Ski Tahoe 2025 trail maps (skimap.org 34810, 40152, 40153)",
+ "fetched": "2026-12-23",
  "runs": {
   "Aida's": 2,
   "Around the World": 0,
@@ -11,8 +11,10 @@
   "Bruce's": 1,
   "Buckboard": 0,
   "Bullwhip": 2,
+  "Bunker": 1,
   "Cardiac Ridge": 3,
   "Central Pacific": 2,
+  "Chaos": 3,
   "Charge": 3,
   "Cutthroat": 2,
   "Detonator": 3,
@@ -30,6 +32,7 @@
   "Jetta": 2,
   "Kit Carson Bowl": 1,
   "Kit Carson Traverse": 1,
+  "Lakeside": 0,
   "Lariat": 0,
   "Log Flume": 1,
   "Lone Tree": 1,
@@ -38,10 +41,12 @@
   "Magic Potion": 0,
   "Main Lodge Return": 1,
   "Merlin": 0,
+  "Miller Time": 2,
   "Mine Train": 1,
   "Mineshaft": 2,
   "Mustang": 0,
   "Mystic": 0,
+  "Nightmare": 3,
   "North Rim": 0,
   "Northwest Passage": 2,
   "Old School": 0,
@@ -58,19 +63,14 @@
   "Spellbound": 0,
   "Sunrise Bowl": 1,
   "Sunset": 2,
+  "Tahoe Vista": 2,
   "Tailings": 2,
   "Warlock": 0,
   "Washoe Zephyr": 2,
   "Waterfall": 2,
   "Wild Card": 2,
   "Witches Brew": 0,
-  "Yellow Jacket": 3,
-  "Nightmare": 3,
-  "Chaos": 3,
-  "Miller Time": 2,
-  "Tahoe Vista": 2,
-  "Bunker": 1,
-  "Lakeside": 0
+  "Yellow Jacket": 3
  },
  "blue_black": [],
  "not_runs": {
@@ -91,5 +91,8 @@
  "left_untraced": [
   "Ore Cart"
  ],
- "runs_note": "Re-read 2026-12-22 by a second reader against the 2025 maps (skimap.org 34810, and 40152 for Macho Bowl): all 63 stored ratings agree. Six runs the map labels with a symbol that the list lacked are added at the map's rating, which is also OpenStreetMap's: Nightmare and Chaos double black, Miller Time and Tahoe Vista black, Bunker blue, Lakeside green. The glades and trees the map names without a symbol stay unrated."
+ "runs_note": "Re-read 2026-12-22 by a second reader against the 2025 maps (skimap.org 34810, and 40152 for Macho Bowl): all 63 stored ratings agree. Six runs the map labels with a symbol that the list lacked are added at the map's rating, which is also OpenStreetMap's: Nightmare and Chaos double black, Miller Time and Tahoe Vista black, Bunker blue, Lakeside green. The glades and trees the map names without a symbol stay unrated.",
+ "confirm": {
+  "Little Red Glade": "Mt. Rose's own front side map (skirose.com, MtROSE-frontside-1.jpg), read 2026-12-23 by two readers: printed between Log Flume and Badlands, without a sign of its own. Black stays, as a guess"
+ }
 }

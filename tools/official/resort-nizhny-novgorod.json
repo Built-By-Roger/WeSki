@@ -1,0 +1,133 @@
+{
+ "source": "the resort's own run map (https://habarskoe.ru/assets/images/info/shema_sklonov.jpg, shown on https://habarskoe.ru/info/22), with a colour key and a printed list of runs 0 to 10 with coloured numbers and lengths. habarskoe.ru's robots.txt leaves both open; the image has no date",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "0": 1,
+  "1": 1,
+  "2": 0,
+  "3": 0,
+  "4": 1,
+  "5": 2,
+  "6": 2,
+  "7": 3,
+  "8": 2,
+  "9": 0,
+  "10": 2
+ },
+ "way_ratings": {
+  "476941888": 2
+ },
+ "way_ratings_note": "Run 2 has a green number, but the map draws its lower half, down to the foot of lift БКД 1, in red. 476941888 is the whole run on our map, so it takes the harder colour; cut it at the rebuild. 476941892 is the green link from there to lift БКД 2.",
+ "runs_note": "Live is one level or colour harder than the resort for most of the other runs.",
+ "held_changes": "Easier than live, for the rebuild: 0, 1 and 4 blue (red on live), 3 and 9 and the link 476941892 green (blue on live), 5, 8 and 10 red (black on live), 7 black (ski route on live).",
+ "not_on_map_note": "The unnamed black line 1243584833 between run 4 and lift БКД 3 is drawn green on the resort's map as the link from БКД 3 to БКД 2; it has no number and keeps the live rating. 11 is the snow park.",
+ "changes": [
+  {
+   "run": "2",
+   "way": "476941888",
+   "from": "blue",
+   "to": "red",
+   "source": "the resort's own run map (https://habarskoe.ru/assets/images/info/shema_sklonov.jpg, shown on https://habarskoe.ru/info/22), with a colour key and a printed list of runs 0 to 10 with coloured numbers and lengths",
+   "date": "2026-12-23",
+   "method": "read by eye: numbered line, colour change on the drawing",
+   "first_read_by": "map-check session",
+   "second_read": {
+    "to": "green above, red for the lower half",
+    "by": "blind reader (did not see the live ratings)",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "0",
+   "way": "476941889",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own run map with its printed list: number 0 is blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "1",
+   "way": "476941887",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own run map with its printed list: number 1 is blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "4",
+   "way": "476941890",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own run map with its printed list: number 4 is blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "3",
+   "way": "476941891",
+   "from": 1,
+   "to": 0,
+   "source": "the resort's own run map with its printed list: number 3 is green",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "9",
+   "way": "1243584834",
+   "from": 1,
+   "to": 0,
+   "source": "the resort's own run map with its printed list: number 9 is green",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "5",
+   "way": "476941883",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's own run map with its printed list: number 5 is red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "8",
+   "way": "1243584836",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's own run map with its printed list: number 8 is red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "10",
+   "way": "1243584835",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's own run map with its printed list: number 10 is red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "7",
+   "way": "1243584831",
+   "from": 4,
+   "to": 3,
+   "source": "the resort's own run map with its printed list: number 7 is black",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "2 (link to lift БКД 2)",
+   "way": "476941892",
+   "from": 1,
+   "to": 0,
+   "source": "the resort's own run map: the link from run 2 to lift БКД 2 is drawn green, as its number",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  }
+ ],
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+}
