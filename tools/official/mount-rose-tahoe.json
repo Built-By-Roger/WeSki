@@ -91,5 +91,8 @@
  "left_untraced": [
   "Ore Cart"
  ],
- "runs_note": "Re-read 2026-12-22 by a second reader against the 2025 maps (skimap.org 34810, and 40152 for Macho Bowl): all 63 stored ratings agree. Six runs the map labels with a symbol that the list lacked are added at the map's rating, which is also OpenStreetMap's: Nightmare and Chaos double black, Miller Time and Tahoe Vista black, Bunker blue, Lakeside green. The glades and trees the map names without a symbol stay unrated."
+ "runs_note": "Re-read 2026-12-22 by a second reader against the 2025 maps (skimap.org 34810, and 40152 for Macho Bowl): all 63 stored ratings agree. Six runs the map labels with a symbol that the list lacked are added at the map's rating, which is also OpenStreetMap's: Nightmare and Chaos double black, Miller Time and Tahoe Vista black, Bunker blue, Lakeside green. The glades and trees the map names without a symbol stay unrated.",
+ "confirm": {
+  "Little Red Glade": "Mt. Rose's own front side map (skirose.com, MtROSE-frontside-1.jpg), read 2026-12-23 by two readers: printed between Log Flume and Badlands, without a sign of its own. Black stays, as a guess"
+ }
 }

@@ -65,5 +65,8 @@
   "Preimis": "rule: not joined to the rest of the lifts on the map",
   "Wennsergletscher I": "rule: not joined to the rest of the lifts on the map",
   "Wennsergletscher II": "rule: not joined to the rest of the lifts on the map"
+ },
+ "drop_ways": {
+  "1104058286": "Autobahn, a second line of Pfeifferkoepfl (\"Autobahn\") (48214568); the resort lists one run 5 (join review 2026-12-23, not rebuilt yet: check its joins at the rebuild)"
  }
 }

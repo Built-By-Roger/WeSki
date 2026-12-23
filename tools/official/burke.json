@@ -1,6 +1,6 @@
 {
- "source": "Burke Mountain 2025 trail map by Senan Gorman (skimap.org map 37220), read by hand",
- "fetched": "2026-11-18",
+ "source": "the resort's own lift and trail status, skiburke.com/lift-trail-status (typed list with the level of each run), read 2026-12-23; 50 of 52 runs agree with it. The rest from: Burke Mountain 2025 trail map by Senan Gorman (skimap.org map 37220), read by hand",
+ "fetched": "2026-12-23",
  "runs": {
   "Big Dipper": 1,
   "Binney Lane": 0,
@@ -37,7 +37,7 @@
   "Mountain Marsh": 1,
   "Open Slope": 1,
   "Powderhorn": 1,
-  "Rerun": 2,
+  "Rerun": 3,
   "Sasquatch": 2,
   "Scooby Doo": 2,
   "The Gap": 1,
@@ -53,7 +53,8 @@
   "Wayne's World": 1,
   "Wilderness": 2,
   "Y-Knot": 2,
-  "Learning Area": 0
+  "Learning Area": 0,
+  "Lew's Leap": 2
  },
  "blue_black": [],
  "note": "Lew's Leap has no symbol on the map and keeps its OpenStreetMap rating. Dashney Mile, Jester and Progression Park are terrain parks. Toll Road, CCC Road, DH Trail, Camptown and Camper's Carry are not on the resort's map and keep their OpenStreetMap ratings. The Learning Area is drawn as a green (easier) run beside the Sherburne Express (checked 2026-12-19).",
@@ -68,5 +69,21 @@
  "confirm": {
   "Condo Connector": "drawn as a purple connector from the condos to the Sherburne base on the 2025 trail map (skimap.org 37220, checked 2026-12-19), no symbol; OpenStreetMap's rating (easy) kept",
   "Lew's Leap": "drawn as a black (most difficult) line between Lee's Loop and Y-Knot on the 2025 trail map (skimap.org 37220, checked 2026-12-19), no symbol; OpenStreetMap's rating (black) kept"
- }
+ },
+ "changes": [
+  {
+   "run": "Rerun",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own lift and trail status, skiburke.com/lift-trail-status (typed list with the level of each run), read 2026-12-23",
+   "date": "2026-12-23"
+  },
+  {
+   "run": "Lew's Leap",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own lift and trail status, skiburke.com/lift-trail-status (typed list with the level of each run), read 2026-12-23",
+   "date": "2026-12-23"
+  }
+ ]
 }

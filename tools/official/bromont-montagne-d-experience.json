@@ -1,5 +1,5 @@
 {
- "source": "Bromont 2025 winter trail map (skimap.org map 39088): the printed trail lists (number, symbol, name) for each side",
+ "source": "the resort's own trail list, www.bromontmontagne.com/conditions-detaillees/ (robots.txt open), read 2026-12-23: number, sign and name of each run, 116 of 124 runs agree with the printed lists on the Bromont 2025 winter trail map (the earlier source, a copy on skimap.org, map 39088)",
  "fetched": "2026-11-23",
  "runs": {
   "Albany": 2,
@@ -69,7 +69,7 @@
   "Miami": 1,
   "Mission": 0,
   "Montréal": 2,
-  "Moose Jaw": 2,
+  "Moose Jaw": 3,
   "Mystic": 1,
   "Napa": 3,
   "New York": 1,
@@ -174,5 +174,8 @@
  "note": "Max Parrot is listed twice: 12 (green, terrain park) and 21 (black); the map has one run of that name, so it takes the harder rating.",
  "keep_ways": {
   "1367116531": "OpenStreetMap's Kananaskis, not on the resort's 2025 map nor its current list, but the way out at the bottom of Regina, Medicine Hat and Vancouver (hiding it left them dead ends): shown unnamed as a linking piece (hand check 2026-12-20)"
- }
+ },
+ "changes": [
+  "2026-12-23 Moose Jaw (102) black -> double black: the resort's own list shows the double diamond and the wood sign; the 2025 map was read as one diamond, the harder is kept"
+ ]
 }

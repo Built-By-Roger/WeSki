@@ -69,6 +69,8 @@ def correct(R, off, cfg):
                 c = hit[0]                      # green circle: green or blue piste, as the resort says
         if hit and T.get("name") and find(T["name"]):
             T.pop("unl", None)                  # the resort's list names it: no "connecting piece"
+            if str(T.get("osm")) not in (off.get("unconfirmed") or {}):
+                T.pop("unof", None)             # and it is on the resort's map: directions may use it
         if hit:
             v = hit[0]
             level = o.COLOUR_LEVEL[v] if colour_list else v

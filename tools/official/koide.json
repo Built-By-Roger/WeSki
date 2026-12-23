@@ -1,0 +1,23 @@
+{
+ "source": "the resort's 2025-26 course map and course list on www.sp-koide.org/ski/trail_map, read 2026-12-23; robots.txt open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "627198683": 2,
+  "627198684": 2,
+  "627198686": 2,
+  "627198682": 3,
+  "627198687": 2,
+  "627198688": 0,
+  "627198689": 2,
+  "627198691": 0
+ },
+ "changes": [
+  "627198687: green to red"
+ ],
+ "way_ratings_note": "627198687 is Hayabusa, on the right of the 2nd lift looking up: red and marked intermediate on the map (the text list leaves it out). 627198682 Kamoshika advanced; 627198684, 627198686 and 627198683 Nousagi, 627198689 Kitsune, intermediate; 627198688 Risu and 627198691 Tanuki, beginner: as on live.",
+ "unconfirmed": {
+  "627198690": "South of the 1st lift: the map has no course there, only the all-season ski jump in a no-skiing area. Kept red as on live."
+ }
+}

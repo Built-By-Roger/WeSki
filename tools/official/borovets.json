@@ -1,6 +1,6 @@
 {
- "source": "Borovets piste map 2026 (skimap.org 46754), read from the image",
- "fetched": "2026-12-15",
+ "source": "Borovets's own piste status list with a level for every run (www.borovets-bg.com/bg/info/status-pisti, read 2026-12-23; Начинаещи green, Лека blue, Средна red, Трудна black); 19 of 19 runs agree with it. The rest from: Borovets piste map 2026 (skimap.org 46754), read from the image",
+ "fetched": "2026-12-23",
  "runs": {
   "Haramia": 1,
   "Iglika": 1,
@@ -37,5 +37,8 @@
   "Sitnyakovo Express",
   "Yastrebets Express"
  ],
- "runs_note": "Hand check 2026-12-22 against the same 2026 map (skimap 46754): every listed rating agrees. Suhar is drawn green on the map but blue in OpenStreetMap; kept blue (never easier on an eye read). Fonfon and Cherveno Zname are drawn as black lines (Experts Only) on the map; OpenStreetMap has them as routes, which the app counts as harder than black, so they stay routes: black would make them easier. The Sitnyakovo Royal Residence Ski Way (way 895949866) climbs 13 m in the built map; to look at in the next rebuild."
+ "runs_note": "Hand check 2026-12-22 against the same 2026 map (skimap 46754): every listed rating agrees. Suhar is drawn green on the map but blue in OpenStreetMap; kept blue (never easier on an eye read). Fonfon and Cherveno Zname are drawn as black lines (Experts Only) on the map; OpenStreetMap has them as routes, which the app counts as harder than black, so they stay routes: black would make them easier. The Sitnyakovo Royal Residence Ski Way (way 895949866) climbs 13 m in the built map; to look at in the next rebuild.",
+ "notes": [
+  "2026-12-23: the resort's list also has Сухар (Suhar), beginner, and Фонфон (Fonfon) and Червено знаме (Cherveno zname), hard: our map has all three marked as not on the list. The next rebuild should drop that mark; Suhar stays blue until its line is checked."
+ ]
 }

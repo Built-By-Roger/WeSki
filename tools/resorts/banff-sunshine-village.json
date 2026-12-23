@@ -60,7 +60,8 @@
  "links_note": "Delirium Dive is reached on foot: from the top of the Great Divide (Lookout) chair, up the ridge to the Dive's gate.",
  "way_names": {
   "1352142028": "Banff Avenue",
-  "1186350071": "Banff Avenue"
+  "1186350071": "Banff Avenue",
+  "739168526": "Eagle Creek"
  },
  "way_names_note": "1352142028 and 1186350071 (a bridge at its foot) are the access road whose ski-out OpenStreetMap calls 'Ski-Out' (access=private is for cars); the resort's Goat's Eye map names the ski-out to the parking lot Banff Ave."
 }

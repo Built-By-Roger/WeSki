@@ -1,0 +1,17 @@
+{
+ "source": "the resort's own piste map with names and colours, on its page Ski et glisse (goulier-neige.fr/c/ski-et-glisse), read 2026-12-23; the page counts 2 green, 2 blue, 2 red and 1 black runs, as on ours",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Baby": 0,
+  "Caudéras": 2,
+  "Dadels": 3,
+  "Endron": 0,
+  "Garbié": 1,
+  "La Montagnette": 1,
+  "Orry de Nam": 2,
+  "Ourson": 0
+ },
+ "runs_note": "Every run on the map agrees with live. The map writes Orri de Nam and Montagnette. The green runs carry no names on it: Baby is green on the board at the ticket office (photo on the same page), Ourson and Endron stand beside the beginners' lifts, where the map shows only green",
+ "changes": []
+}

@@ -1,0 +1,26 @@
+{
+ "source": "the resort's 2026-27 course map gerenndemapu.jpg on www.hachimantai.co.jp/winter/shimokura/course/, read 2026-12-23; robots.txt open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "871517211": 0,
+  "871517212": 0,
+  "871517215": 0,
+  "871517216": 0,
+  "871517217": 2,
+  "871517218": 3,
+  "871517219": 3,
+  "871517221": 2,
+  "871517222": 3,
+  "871517224": 2,
+  "871517213": 0,
+  "871517214": 0
+ },
+ "changes": [],
+ "way_ratings_note": "871517218 Diamond (black), 871517217 White (red) with its steep end 871517219 (black) and the green way round 871517215, 871517221 Silky (red) with its steep part 871517222 (black), 871517224 the red run to the 2nd pair lift, 871517213, 871517214, 871517211 and 871517212 Green A to C. All as on live.",
+ "unconfirmed": {
+  "871517220": "The link from the 2nd pair lift to the Silky course is green on the map; kept red as on live, for the next rebuild.",
+  "871517223": "Silky Powder has a name but no level on the map; kept red as on live."
+ }
+}

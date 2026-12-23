@@ -1,6 +1,6 @@
 {
- "source": "skimap.org trail map",
- "fetched": "2026-12-15",
+ "source": "Liepkalnis's own slope map (liepkalnis.lt, trasu-zemelapis, read by eye 2026-12-23); 7 of 7 runs agree with it. The rest from: skimap.org trail map",
+ "fetched": "2026-12-23",
  "runs": {
   "1": 1,
   "10": 0,
@@ -8,7 +8,17 @@
   "3": 1,
   "7": 1,
   "8": 2,
-  "9": 3
+  "9": 3,
+  "4": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "changes": [
+  {
+   "run": "4",
+   "from": null,
+   "to": 2,
+   "source": "Liepkalnis's own slope map (liepkalnis.lt, trasu-zemelapis, read by eye 2026-12-23)",
+   "date": "2026-12-23"
+  }
+ ]
 }

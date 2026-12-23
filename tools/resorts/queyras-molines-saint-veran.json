@@ -42,5 +42,16 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "split_ways": {
+  "426725639": [
+   [
+    6.867949,
+    44.704805
+   ],
+   "",
+   "Forest Bleu"
+  ]
+ },
+ "split_ways_note": "the resort's map prints the way green from the Bouticari top to the Cassettes base and blue, as 'Forest bleu', from there down to the lower Le Forest; the lower part is rated by its name (read 2026-12-23)"
 }

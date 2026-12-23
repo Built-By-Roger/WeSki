@@ -1,6 +1,6 @@
 {
- "source": "Aletsch Arena's own winter plan 2026-27 (the resort's printed flyer, made 2026-10-09, read from the copy at skimap.org 45265): every run with its number, and the colour of the number label measured from the picture",
- "fetched": "2026-12-22",
+ "source": "Aletsch Arena's own live report, www.aletscharena.ch/hier-jetzt/live/statusbericht/statusbericht-winter (typed list with number and colour), read 2026-12-23; 36 of 44 runs agree with it. The rest from: Aletsch Arena's own winter plan 2026-27 (the resort's printed flyer, made 2026-10-09, read from the copy at skimap.org 45265): every run with its number, and the colour of the number label measured from the picture",
+ "fetched": "2026-12-23",
  "scheme": "colour",
  "runs": {
   "Abfahrtsroute Lax ab Galvera Tal": 4,

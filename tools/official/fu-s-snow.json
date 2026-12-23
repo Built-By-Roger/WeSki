@@ -1,0 +1,26 @@
+{
+ "source": "the resort's 2026 course map map3_2026.jpg and course list on www.fujino-yagai-sports.jp/winter/trailmaps, read 2026-12-23; robots.txt open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "256401230": 2,
+  "430495147": 3,
+  "430495148": 3,
+  "506737544": 2,
+  "1374632792": 3,
+  "1374632793": 2,
+  "1374632796": 3,
+  "506737545": 2,
+  "506737547": 2,
+  "506737548": 0,
+  "506737549": 0,
+  "1374632794": 2,
+  "1374632795": 0
+ },
+ "changes": [
+  "506737547: green to red",
+  "1374632796: red to black"
+ ],
+ "way_ratings_note": "506737547 is the lower half of the Romance slope: the map draws Romance red down to the foot of the 1st Romance lift. 1374632796 is Crystal, by its place between Dynamic and Romance and above the right Family slope: black on the map, intermediate in the list; the harder. 430495148 Dynamic and 430495147 Panorama black; 256401230, 1374632794 and 506737545 Mild, 506737544 Romance, red; 506737548 and 506737549 the two Family slopes, green; the rest are short links: as on live."
+}

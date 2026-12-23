@@ -1,0 +1,192 @@
+{
+ "3-5-3-5-pigadia": {
+  "136634095": {
+   "name": "",
+   "from": 1,
+   "to": 2
+  },
+  "136634104": {
+   "name": "",
+   "from": 1,
+   "to": 2
+  }
+ },
+ "alpe-d-huez-grand-domaine": {
+  "1219500862": {
+   "name": "Variante Poutran",
+   "from": 1,
+   "to": 2
+  }
+ },
+ "artesina": {
+  "1234241789": {
+   "name": "",
+   "from": 1,
+   "to": 2
+  }
+ },
+ "cari": {
+  "620653348": {
+   "name": "",
+   "from": 1,
+   "to": 2
+  }
+ },
+ "corvatsch-furtschellas": {
+  "55888125": {
+   "name": "",
+   "from": 1,
+   "to": 2
+  }
+ },
+ "crevacol": {
+  "1262925737": {
+   "name": "",
+   "from": 1,
+   "to": 2
+  }
+ },
+ "grandeco-snow": {
+  "254090120": {
+   "name": "モーグルC",
+   "from": 0,
+   "to": 2
+  }
+ },
+ "jakobshorn": {
+  "551029610": {
+   "name": "",
+   "from": 1,
+   "to": 2
+  }
+ },
+ "kolasin-1450-kolasin-1450-rezort-1450": {
+  "775733473": {
+   "name": "5",
+   "from": 1,
+   "to": 2
+  },
+  "1245202469": {
+   "name": "3b",
+   "from": 1,
+   "to": 2
+  }
+ },
+ "kranjska-gora": {
+  "1169192057": {
+   "name": "",
+   "from": 2,
+   "to": 3
+  }
+ },
+ "l-alpe-du-grand-serre": {
+  "213145942": {
+   "name": "Stade",
+   "from": 1,
+   "to": 2
+  }
+ },
+ "la-clusaz": {
+  "1546814336": {
+   "name": "",
+   "from": 2,
+   "to": 3
+  }
+ },
+ "la-rosiere": {
+  "257135174": {
+   "name": "Liaison",
+   "from": 1,
+   "to": 2
+  }
+ },
+ "la-thuile": {
+  "23859242": {
+   "name": "Arnouvaz",
+   "from": 2,
+   "to": 3
+  }
+ },
+ "les-contamines": {
+  "813176061": {
+   "name": "",
+   "from": 1,
+   "to": 2
+  }
+ },
+ "leysin": {
+  "48740079": {
+   "name": "",
+   "from": 1,
+   "to": 2
+  }
+ },
+ "monte-popolo-eben-im-pongau": {
+  "1339586873": {
+   "name": "",
+   "from": 1,
+   "to": 2
+  }
+ },
+ "narvikfjellet": {
+  "1095555851": {
+   "name": "",
+   "from": 1,
+   "to": 2
+  }
+ },
+ "park-city": {
+  "1036083683": {
+   "name": "",
+   "from": 1,
+   "to": 2
+  }
+ },
+ "resort-xinjiang-uyghur-6230ab": {
+  "1127891883": {
+   "name": "",
+   "from": 1,
+   "to": 2
+  },
+  "1127891900": {
+   "name": "",
+   "from": 0,
+   "to": 1
+  }
+ },
+ "roccaraso-rivisondoli": {
+  "776875565": {
+   "name": "",
+   "from": 1,
+   "to": 2
+  }
+ },
+ "schonried-saanenmoser-zweisimmen-st-step": {
+  "34560160": {
+   "name": "",
+   "from": 1,
+   "to": 2
+  }
+ },
+ "stevens-pass": {
+  "386643799": {
+   "name": "Tye Bowl",
+   "from": 1,
+   "to": 2
+  }
+ },
+ "superbagneres": {
+  "1224722108": {
+   "name": "Bigourdan",
+   "from": 1,
+   "to": 2
+  }
+ },
+ "tarmaby": {
+  "662450306": {
+   "name": "Granbacken",
+   "from": 1,
+   "to": 2
+  }
+ }
+}

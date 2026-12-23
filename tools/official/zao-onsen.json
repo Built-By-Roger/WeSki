@@ -17,5 +17,16 @@
  "scheme": "colour",
  "keep_ways": {
   "888270038": "unnamed piece the lift network needs (hiding it failed the connection tests)"
- }
+ },
+ "way_ratings": {
+  "488304994": 2,
+  "888270061": 2,
+  "488305002": 2,
+  "888270057": 2,
+  "488304974": 3,
+  "27089380": 2,
+  "888270030": 2,
+  "888270029": 2
+ },
+ "way_ratings_note": "Read 2026-12-23 on the resort's own 2025-26 course map (zaomountainresort.com, green 初級, red 中級, black 上級 arrows), by two readers, the second without knowing our colours. 488304994: Yokokura slope from lift 25 down to the ropeway base, red arrows at the top and the bottom (nothing drawn in the middle, where a green traverse crosses). 888270061: the red line right of lift 25's top that joins it. 488305002: Utopia, then the Hyakumannin slope beside lift 28 (red arrow, about 1340 to 1200 m), green above and below; one line, so red until it is split at the next rebuild. 888270057: the red arrow on the open Utopia slope. 488304974: the narrow black run between two tree islands left of the Sunrise slope (likely, not certain, so the harder). 27089380 (竜山ゲレンデ) and 888270030: long red arrow on the Ryuzan main slope beside lift 8, green only at the very bottom. 888270029: by lift 7, where the map has a red and a green arrow side by side and the upper part cannot be told apart, so the harder. 888270048 (Chuo slope, left of lift 12) is drawn green; the live map has it red and it stays so until a second source agrees."
 }

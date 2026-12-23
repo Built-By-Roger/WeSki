@@ -33,6 +33,23 @@
  },
  "scheme": "colour",
  "notes": [
-  "2026-12-22: every run above has the same colour on the 2026-27 map; 'Forest bleu' (blue, the Saint-Véran beginner area link) added. The resort's interactive map and snow bulletin are on Lumiplan/Lumiplay hosts and were not read. OSM's Bouticari Vert, L'Arbre and Les Rhodos are not on this map; only one resort source was read, so they are not hidden (left for the owner's two-source check)."
+  "2026-12-22: every run above has the same colour on the 2026-27 map; 'Forest bleu' (blue, the Saint-Véran beginner area link) added. The resort's interactive map and snow bulletin are on Lumiplan/Lumiplay hosts and were not read. OSM's Bouticari Vert, L'Arbre and Les Rhodos are not on this map; only one resort source was read, so they are not hidden (left for the owner's two-source check).",
+  "2026-12-23: Forest bleu was drawn as the green end of Bouticari Vert (way 426725639); it is now its own run, way 20426725639 (split_ways in the config). The part above the cut is the thick green line of the map."
+ ],
+ "changes": [
+  {
+   "run": "Forest Bleu",
+   "way": "20426725639",
+   "from": 0,
+   "to": 1,
+   "source": "the Queyras ski areas' own folded piste map (4 areas, page 2, Saint-Véran inset) and the 2026-27 piste map on lequeyras.com",
+   "date": "2026-12-23",
+   "method": "lower part of way 426725639 (OpenStreetMap: Bouticari Vert), cut at the junction by the Cassettes base; blue line with its own label",
+   "second_read": {
+    "to": 1,
+    "by": "independent reader given only an unlabelled plan and the map picture",
+    "date": "2026-12-23"
+   }
+  }
  ]
 }

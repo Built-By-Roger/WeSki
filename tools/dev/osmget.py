@@ -18,9 +18,11 @@ def fetch(b, depth=0):
                 for q in ((b[0], b[1], mx, my), (mx, b[1], b[2], my), (b[0], my, mx, b[3]), (mx, my, b[2], b[3])):
                     r += fetch(q, depth + 1)
                 return r
-            time.sleep(5 * (attempt + 1))
+            if err.code in (403, 429, 509):     # refused or over the download limit: do not ask again
+                raise SystemExit(f"OpenStreetMap refused the download ({err.code}): stop and wait before trying again")
+            time.sleep(60)
         except Exception:
-            time.sleep(5 * (attempt + 1))
+            time.sleep(60)                      # at most one attempt a minute after an error
     raise SystemExit("failed " + url)
 roots = []
 for i in range(k):

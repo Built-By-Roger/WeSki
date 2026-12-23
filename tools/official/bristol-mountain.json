@@ -1,6 +1,6 @@
 {
- "source": "Bristol Mountain trail map, skimap.org map 31617, read by hand",
- "fetched": "2026-11-24",
+ "source": "the resort's own run list, https://www.bristolmountain.com/conditions/, read 2026-12-23; 38 of 39 runs agree with it. The rest from: Bristol Mountain trail map, skimap.org map 31617, read by hand",
+ "fetched": "2026-12-23",
  "runs": {
   "Asteroid": 1,
   "Beta": 1,

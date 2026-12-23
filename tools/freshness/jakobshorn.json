@@ -4,19 +4,19 @@
  "trail_map": {
   "season": "2026-27",
   "year": null,
-  "source": "Davos Klosters Mountains piste map 2026/27 (davos.ch), piste list with colours",
+  "source": "Davos Klosters Mountains piste map 2026/27 (api.davos.ch/fileadmin/user_upload/dokumente/informieren/Karte_Broschueren/Pistenplan-DKM.pdf, made 2026-11-13, linked as 'Slope map' from davos.ch's lifts and piste report): the Jakobshorn piste list, each name beside its coloured number",
   "url": null,
   "skimap_area": "1009",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Davos Klosters Mountains piste map 2026/27 (davos.ch), piste list with colours",
-  "fetched": "2026-12-15"
+  "source": "Davos Klosters Mountains piste map 2026/27 (api.davos.ch/fileadmin/user_upload/dokumente/informieren/Karte_Broschueren/Pistenplan-DKM.pdf, made 2026-11-13, linked as 'Slope map' from davos.ch's lifts and piste report): the Jakobshorn piste list, each name beside its coloured number",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "swisstopo swissALTI3D 2 m (other 100%)"

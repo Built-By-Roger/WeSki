@@ -9,5 +9,22 @@
   "東チャレンジバーン": 3,
   "松の森コース": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "481591191": 2
+ },
+ "unconfirmed": {
+  "481591191": "not on the resort's map with a level; steeper than a green run (24 % on average over its 84 m, 29 % over 50 m)"
+ },
+ "changes": [
+  {
+   "run": "unnamed",
+   "way": "481591191",
+   "from": 0,
+   "to": 2,
+   "source": "no level from the resort; steepness of our line",
+   "date": "2026-12-23",
+   "method": "link into the black 中央コース: a guess by steepness, made harder only"
+  }
+ ]
 }

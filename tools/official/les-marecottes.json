@@ -13,5 +13,23 @@
   "Les Perrons": 1,
   "Tsanté": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "465038002": 2
+ },
+ "way_ratings_note": "465038002: unnamed and not on the resort's list; 120 of its 305 m lie on the red Le Vélard (465038003), so the whole line is red as a guess until a rebuild cuts it (double-lines-ne2.md, 2026-12-23).",
+ "unconfirmed": {
+  "465038002": "120 of its 305 m lie on the red Le Vélard (465038003)"
+ },
+ "changes": [
+  {
+   "run": "(unnamed)",
+   "way": "465038002",
+   "from": 1,
+   "to": 2,
+   "source": "position on the live map: on Le Vélard (465038003), red",
+   "date": "2026-12-23",
+   "method": "harder only, marked as a guess"
+  }
+ ]
 }
