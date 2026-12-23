@@ -1,0 +1,524 @@
+{
+ "4-vallees-verbier-la-tzoumaz-nendaz-veys": [
+  "ch/verbier",
+  "ch/la-tzoumaz",
+  "ch/nendaz",
+  "ch/thyon",
+  "ch/veysonnaz"
+ ],
+ "abondance": [
+  "fr/abondance"
+ ],
+ "adelboden-lenk": [
+  "ch/adelboden"
+ ],
+ "aillon-margeriaz": [
+  "fr/aillons-margeriaz"
+ ],
+ "airolo-pescium": [
+  "ch/airolo-pesciuem"
+ ],
+ "al-skisenter": [
+  "no/aal"
+ ],
+ "alpe-d-huez-grand-domaine": [
+  "fr/alpe-d-huez"
+ ],
+ "alta-badia": [
+  "it/alta-badia"
+ ],
+ "ancelle": [
+  "fr/ancelle"
+ ],
+ "anzere": [
+  "ch/anzere"
+ ],
+ "aprica": [
+  "it/aprica"
+ ],
+ "arolla": [
+  "ch/arolla"
+ ],
+ "artesina": [
+  "it/artesina"
+ ],
+ "aussois": [
+  "fr/aussois"
+ ],
+ "bellwald": [
+  "ch/bellwald"
+ ],
+ "bergbahnen-werfenweng": [
+  "at/werfenweng"
+ ],
+ "bergeralm": [
+  "at/bergeralm"
+ ],
+ "biberwier-marienberg": [
+  "at/biberwier-marienberg"
+ ],
+ "bjorkliden": [
+  "se/bjorkliden"
+ ],
+ "bjorli-skisenter": [
+  "no/bjorli"
+ ],
+ "boi-taull": [
+  "es/boi-taull"
+ ],
+ "bonneval-sur-arc": [
+  "fr/bonneval-sur-arc"
+ ],
+ "bormio": [
+  "it/bormio"
+ ],
+ "brusson": [
+  "it/brusson"
+ ],
+ "burchen-torbel": [
+  "ch/moosalp"
+ ],
+ "campiglio-dolomiti-di-brenta": [
+  "it/madonna-di-campiglio",
+  "it/pinzolo"
+ ],
+ "carezza": [
+  "it/carezza"
+ ],
+ "center-stara-planina": [
+  "rs/stara-planina"
+ ],
+ "champorcher": [
+  "it/champorcher"
+ ],
+ "chamrousse-isere-13e89a": [
+  "fr/chamrousse"
+ ],
+ "civetta": [
+  "it/civetta"
+ ],
+ "courchevel-meribel": [
+  "fr/meribel"
+ ],
+ "courmayeur": [
+  "it/courmayeur"
+ ],
+ "crevoux": [
+  "fr/crevoux"
+ ],
+ "czarna-gora": [
+  "pl/czarna-gora"
+ ],
+ "du-col-de-rousset": [
+  "fr/col-de-rousset"
+ ],
+ "edsasdalen": [
+  "se/edsasdalen"
+ ],
+ "elsigenalp": [
+  "ch/elsigen-metsch"
+ ],
+ "engelberg-titlis": [
+  "ch/engelberg-titlis"
+ ],
+ "espace-diamant": [
+  "fr/les-saisies",
+  "fr/notre-dame-de-bellecombe",
+  "fr/praz-sur-arly",
+  "fr/crest-voland"
+ ],
+ "estacio-d-esqui-baqueira-beret": [
+  "es/baqueira-beret"
+ ],
+ "estacio-d-esqui-i-muntanya-vallter-2000": [
+  "es/vallter"
+ ],
+ "fageralm": [
+  "at/fageralm"
+ ],
+ "familienparadies-kranzberg": [
+  "de/kranzberg-mittenwald"
+ ],
+ "filzmoos-neuberg": [
+  "at/filzmoos"
+ ],
+ "folgarida-marilleva": [
+  "it/folgarida-marilleva"
+ ],
+ "font-romeu-pyrenees-2000-font-romeu": [
+  "fr/font-romeu-pyrenees-2000"
+ ],
+ "formigueres": [
+  "fr/formigueres"
+ ],
+ "galibier-thabor": [
+  "fr/valmeinier",
+  "fr/valloire"
+ ],
+ "gautefall-skisenter": [
+  "no/gautefall"
+ ],
+ "gerardmer": [
+  "fr/gerardmer"
+ ],
+ "grandvalira": [
+  "ad/grandvalira"
+ ],
+ "gressoney-saint-jean": [
+  "it/gressoney-saint-jean"
+ ],
+ "grindelwald-first": [
+  "ch/grindelwald-first"
+ ],
+ "groarltal-dorfgastein": [
+  "at/grossarltal-dorfgastein"
+ ],
+ "groeck-speiereck": [
+  "at/mauterndorf-grosseck-speiereck"
+ ],
+ "grong-skisenter": [
+  "no/grong"
+ ],
+ "guzet-neige": [
+  "fr/guzet"
+ ],
+ "herlikovice": [
+  "cz/herlikovice-bubakov"
+ ],
+ "hochoetz-kuhtai": [
+  "at/kuehtai"
+ ],
+ "hovden-alpinsenter": [
+  "no/hovden"
+ ],
+ "hundle-thalkirchdorf": [
+  "de/huendle-thalkirchdorf"
+ ],
+ "isola-2000": [
+  "fr/isola-2000"
+ ],
+ "janske-lazne-cerna-hora": [
+  "cz/cerna-hora"
+ ],
+ "jasna-low-tatras": [
+  "sk/jasna"
+ ],
+ "karpacz-arena": [
+  "pl/karpacz"
+ ],
+ "kaunertaler-gletscher": [
+  "at/kaunertal"
+ ],
+ "kitzski": [
+  "at/kitzbuehel"
+ ],
+ "kompleks-pilsko-jontek": [
+  "pl/pilsko"
+ ],
+ "kronplatz-plan-de-corones-kronplatz-plan": [
+  "it/kronplatz"
+ ],
+ "la-bresse-hohneck": [
+  "fr/la-bresse-hohneck"
+ ],
+ "la-clusaz": [
+  "fr/la-clusaz",
+  "fr/manigod"
+ ],
+ "la-molina": [
+  "es/la-molina"
+ ],
+ "la-norma": [
+  "fr/la-norma"
+ ],
+ "la-plagne": [
+  "fr/la-plagne"
+ ],
+ "la-rosiere": [
+  "fr/la-rosiere"
+ ],
+ "la-thuile": [
+  "it/la-thuile"
+ ],
+ "latemar-dolomites": [
+  "it/obereggen"
+ ],
+ "laye": [
+  "fr/laye"
+ ],
+ "le-collet-d-allevard": [
+  "fr/le-collet-d-allevard"
+ ],
+ "le-grand-bornand": [
+  "fr/le-grand-bornand"
+ ],
+ "le-grand-domaine": [
+  "fr/saint-francois-longchamp",
+  "fr/valmorel"
+ ],
+ "le-grand-massif": [
+  "fr/flaine",
+  "fr/les-carroz",
+  "fr/sixt-fer-a-cheval",
+  "fr/samoens",
+  "fr/morillon"
+ ],
+ "le-lioran": [
+  "fr/le-lioran"
+ ],
+ "le-sauze-1400-le-super-sauze-1700": [
+  "fr/le-sauze"
+ ],
+ "lelex": [
+  "fr/monts-jura"
+ ],
+ "les-7-laux": [
+  "fr/les-7-laux"
+ ],
+ "les-angles-els-angles": [
+  "fr/les-angles"
+ ],
+ "les-arcs": [
+  "fr/les-arcs"
+ ],
+ "les-contamines": [
+  "fr/les-contamines"
+ ],
+ "les-deux-alpes": [
+  "fr/les-2-alpes"
+ ],
+ "les-karellis": [
+  "fr/les-karellis"
+ ],
+ "les-monts-d-olmes": [
+  "fr/monts-d-olmes"
+ ],
+ "les-orres": [
+  "fr/les-orres"
+ ],
+ "les-sybelles": [
+  "fr/saint-sorlin-d-arves",
+  "fr/le-corbier",
+  "fr/la-toussuire",
+  "fr/saint-colomban-des-villards"
+ ],
+ "leysin": [
+  "ch/leysin"
+ ],
+ "lindvallen": [
+  "se/lindvallen-hogfjallet"
+ ],
+ "metabief-mont-d-or": [
+  "fr/metabief"
+ ],
+ "monte-bondone": [
+  "it/monte-bondone"
+ ],
+ "monte-pora": [
+  "it/monte-pora"
+ ],
+ "murren-schilthorn": [
+  "ch/muerren-schilthorn"
+ ],
+ "nesfjellet-alpinsenter": [
+  "no/nesfjellet"
+ ],
+ "obersaxen": [
+  "ch/obersaxen-mundaun"
+ ],
+ "orava-snow": [
+  "sk/orava-snow"
+ ],
+ "orcieres-merlette": [
+  "fr/orcieres"
+ ],
+ "ordino-arcalis": [
+  "ad/ordino-arcalis"
+ ],
+ "paganella-sciistica-andalo-fai-della-pag": [
+  "it/paganella"
+ ],
+ "pamporovo": [
+  "bg/pamporovo"
+ ],
+ "pelvoux-vallouise": [
+  "fr/pelvoux-vallouise"
+ ],
+ "peyragudes": [
+  "fr/peyragudes"
+ ],
+ "pila": [
+  "it/pila"
+ ],
+ "planai-hochwurzen": [
+  "at/schladming"
+ ],
+ "ponte-di-legno-passo-tonale": [
+  "it/pontedilegno-tonale"
+ ],
+ "pra-loup-1600": [
+  "fr/pra-loup"
+ ],
+ "pralognan-la-vanoise": [
+  "fr/pralognan-la-vanoise"
+ ],
+ "praz-de-lys-sommand": [
+  "fr/praz-de-lys-sommand"
+ ],
+ "puy-saint-vincent": [
+  "fr/puy-saint-vincent"
+ ],
+ "radstadt-altenmarkt": [
+  "at/radstadt-altenmarkt"
+ ],
+ "rhemes-notre-dame": [
+  "it/rhemes-notre-dame"
+ ],
+ "riserva-bianca": [
+  "it/riserva-bianca"
+ ],
+ "roc-d-enfer": [
+  "fr/roc-d-enfer"
+ ],
+ "saas-grund": [
+  "ch/saas-grund"
+ ],
+ "saint-luc-chandolin": [
+  "ch/st-luc-chandolin"
+ ],
+ "sainte-anne-la-condamine": [
+  "fr/sainte-anne-la-condamine"
+ ],
+ "sainte-foy-tarentaise": [
+  "fr/sainte-foy-tarentaise"
+ ],
+ "san-martino-di-castrozza-passo-rolle": [
+  "it/san-martino-di-castrozza"
+ ],
+ "san-pellegrino-falcade": [
+  "it/alpe-lusia-san-pellegrino"
+ ],
+ "schetteregg": [
+  "at/schetteregg"
+ ],
+ "schnalstal": [
+  "it/schnalstal"
+ ],
+ "scopello-alpe-di-mera": [
+  "it/alpe-di-mera"
+ ],
+ "serfaus-fiss-ladis": [
+  "at/serfaus-fiss-ladis"
+ ],
+ "serre-chevalier": [
+  "fr/serre-chevalier"
+ ],
+ "skiarea-san-domenico": [
+  "it/san-domenico"
+ ],
+ "skiareal-strazne": [
+  "cz/strazne"
+ ],
+ "skiwelt": [
+  "at/skiwelt"
+ ],
+ "snow-space-salzburg": [
+  "at/snow-space-salzburg"
+ ],
+ "soszow": [
+  "pl/soszow"
+ ],
+ "st-anton-st-christoph-stuben": [
+  "at/ski-arlberg"
+ ],
+ "stacja-narciarska-laskowa-kamionna": [
+  "pl/laskowa-kamionna"
+ ],
+ "stavtjorn-alpin-aksjeselskap": [
+  "no/stavtjorn"
+ ],
+ "storlien": [
+  "se/storlien"
+ ],
+ "strandafjellet-skisenter": [
+  "no/strandafjellet"
+ ],
+ "strbske-pleso": [
+  "sk/strbske-pleso"
+ ],
+ "sunnmrsalpane-skiarena-fjellseter": [
+  "no/sunnmorsalpane"
+ ],
+ "super-besse": [
+  "fr/super-besse",
+  "fr/mont-dore"
+ ],
+ "tandadalen": [
+  "se/tandadalen-hundfjallet"
+ ],
+ "tanndalen": [
+  "se/tanndalen"
+ ],
+ "tanvaldsky-spicak": [
+  "cz/tanvaldsky-spicak"
+ ],
+ "tarmaby": [
+  "se/tarnaby"
+ ],
+ "thollon-les-memises": [
+  "fr/thollon-les-memises"
+ ],
+ "tignes-val-disere": [
+  "fr/tignes",
+  "fr/val-d-isere"
+ ],
+ "todtnauberg": [
+  "de/todtnauberg"
+ ],
+ "torgnon": [
+  "it/torgnon"
+ ],
+ "trafoi": [
+  "it/trafoi"
+ ],
+ "trysil": [
+  "no/trysil"
+ ],
+ "tyin-filefjell": [
+  "no/tyin-filefjell"
+ ],
+ "val-cenis": [
+  "fr/val-cenis"
+ ],
+ "val-gardena-groden-gherdeina": [
+  "it/val-gardena",
+  "it/seiser-alm"
+ ],
+ "val-thorens": [
+  "fr/val-thorens"
+ ],
+ "valberg": [
+  "fr/valberg"
+ ],
+ "valfrejus": [
+  "fr/valfrejus"
+ ],
+ "varingskollen": [
+  "no/varingskollen"
+ ],
+ "vradal-panorama": [
+  "no/vradal"
+ ],
+ "zacler-arrakis": [
+  "cz/zacler"
+ ],
+ "zauchensee-flachauwinkl": [
+  "at/zauchensee-flachauwinkl"
+ ],
+ "zermatt": [
+  "it/breuil-cervinia"
+ ],
+ "zieleniec": [
+  "pl/zieleniec"
+ ]
+}

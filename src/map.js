@@ -131,6 +131,7 @@ export class SkiMap {
     this.cars = new Map();      // carriers people ride a lift in (seatRiders): key -> Group
     this.rideGroups = new RideGroups();
     this.closed = new Set();
+    this.rclosed = new Set();   // what the resort's live status reports closed (#656), drawn as closures with its own label
     this.hits = [];
     this.tapHandlers = [];
     this.units = 'imperial';
@@ -859,7 +860,7 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
     for (const t of R.trails) {
       if (t.hide) continue;       // not open to the public (tools/verify_exists.py)
       const pts = this.runPts(t);
-      if (closed.has('t' + t.id)) { this.segs(pts, 3.2, shut); continue; }
+      if (closed.has('t' + t.id) || this.rclosed.has('t' + t.id)) { this.segs(pts, 3.2, shut); continue; }
       // a real run the resort's map leaves off: drawn faded, without the white edge
       if (t.unof) { this.segs(pts, 3.2, (faded[cls(R, t)] ||= [])); continue; }
       if (!t.glade) this.segs(pts, 2.7, casing);
@@ -1275,7 +1276,7 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
     for (const p of this.liftPaths) {
       if (!p.chairs || hide) continue;
       if ((is3 && p.mid.distanceTo(cam) > Q.lifts + p.L / 2) || !inView(p.mid, p.L / 2 + 40)) continue;
-      const running = !this.closed.has('l' + p.l.id), k = p.carrier, mesh = this.carriers[k], N = this.carriersNear[k];
+      const running = !this.shut('l' + p.l.id), k = p.carrier, mesh = this.carriers[k], N = this.carriersNear[k];
       const hang = p.chair || k === 'cabin', tow = k === 'bar' || k === 'platter', pad = k === 'pad';
       const tt = running ? t : 0, ph0 = p.l.id * 2.3, ru = p.riderU, half = (p.lineGap || p.gap) * 0.5;
       for (let i = 0; i < p.chairs; i++) {
@@ -1316,7 +1317,7 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
     this.liftsMoved = true;
     // trains and funicular cars shuttle between their two stations, waiting at each end
     for (const car of this.railCars || []) {
-      const p = car.path, running = !this.closed.has('l' + p.l.id);
+      const p = car.path, running = !this.shut('l' + p.l.id);
       if (!all && !inView(p.mid, p.L / 2 + 40)) continue;
       const ride = Math.max(25, p.L / (p.l.kind === 'funicular' ? 16 : 12)), dwell = 10, cyc = 2 * (ride + dwell), ph = running ? (t + p.l.id * 7) % cyc : 0;
       const tri = ph < ride ? ph / ride : ph < ride + dwell ? 1 : ph < 2 * ride + dwell ? 1 - (ph - ride - dwell) / ride : 0;
@@ -1331,7 +1332,7 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
       // Jig-back tram, like the real one: each cabin stays on its own track ropes. As one climbs the other comes
       // down; each speeds up out of its station, cruises, slows into the other one, and both wait there. The
       // cabins lean against the change of speed and swing a little after passing a tower.
-      const p = tram.path, running = !this.closed.has('l' + p.l.id);
+      const p = tram.path, running = !this.shut('l' + p.l.id);
       if (!all && !inView(p.mid, p.L / 2 + 60)) continue;
       const s = shuttle(running ? t + p.l.id * 11 : 0, p.ride, 14, 0.18, A.sh);
       tram.cabins.forEach((c, i) => {
@@ -1588,6 +1589,12 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
   }
 
   setClosures(set) { this.closed = new Set(set); this.buildTrails(); this.overlayDirty = true; }
+  setResortClosed(set) {
+    if ([...set].sort().join() === [...this.rclosed].sort().join()) return;
+    this.rclosed = new Set(set); this.buildTrails(); this.overlayDirty = true;
+  }
+  /** Closed either way: marked by the skier or reported by the resort. */
+  shut(id) { return this.closed.has(id) || this.rclosed.has(id); }
 
   /**
    * Breadcrumbs: a light dotted trail along everything skied. `lists` is an array of recorded
@@ -2277,16 +2284,16 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
     if (near > 1.15) for (const z of this.liftLabels) {
       const s = this.project(z.p);
       if (!s) continue;
-      const shut = this.closed.has('l' + z.l.id), sub = placeTr(z.l.name), a = seen(z, z.p);
-      if (label(z.l.name + (shut ? ` (${t('closed')})` : ''), s, shut ? '#6b7280' : COLORS.liftInk, 11, 700, a) && sub) label(`(${sub})`, { x: s.x, y: s.y + 13 }, shut ? '#6b7280' : COLORS.liftInk, 9.5, 600, a);
+      const shut = this.shut('l' + z.l.id), sub = placeTr(z.l.name), a = seen(z, z.p);
+      if (label(z.l.name + (shut ? ` (${t(this.closed.has('l' + z.l.id) ? 'closed' : 'reported closed')})` : ''), s, shut ? '#6b7280' : COLORS.liftInk, 11, 700, a) && sub) label(`(${sub})`, { x: s.x, y: s.y + 13 }, shut ? '#6b7280' : COLORS.liftInk, 9.5, 600, a);
     }
     if (near > 1.7) {
       for (const z of this.trailLabels) {
         if (z.t.len < 2600 / near && near < 5) continue;
         const s = this.project(z.p);
         if (!s) continue;
-        const shut = this.closed.has('t' + z.t.id);
-        label(`${runSym(this.resort, z.t)} ${runName(z.t)}${shut ? ` (${t('closed')})` : ''}`, s, shut ? '#6b7280' : runColor(this.resort, z.t), 10.5, 600, seen(z, z.p));
+        const shut = this.shut('t' + z.t.id);
+        label(`${runSym(this.resort, z.t)} ${runName(z.t)}${shut ? ` (${t(this.closed.has('t' + z.t.id) ? 'closed' : 'reported closed')})` : ''}`, s, shut ? '#6b7280' : runColor(this.resort, z.t), 10.5, 600, seen(z, z.p));
       }
     }
     seen.done();

@@ -18,6 +18,7 @@
     "https://www.jma.go.jp": "Japanese radar (worker/radar.js)",
     "https://data.geo.admin.ch": "Swiss weather (worker/meteoswiss.js)",
     "https://mtnpowder.com": "lift and trail status feeds (worker/resort-status.js)",
+    "https://liftradar.eu": "European lift and run status (worker/resort-status.js); a credit link in the app",
     "https://s3.amazonaws.com": "terrain heights and radar files (worker/elevation.js, worker/radar.js)",
     "https://frost.met.no": "Measured weather or second forecast models (worker/obs/, worker/sources/, issue #555): asked by the Worker only.",
     "https://www.ncei.noaa.gov": "Measured weather or second forecast models (worker/obs/, worker/sources/, issue #555): asked by the Worker only.",
