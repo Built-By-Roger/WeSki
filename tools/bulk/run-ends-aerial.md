@@ -261,3 +261,33 @@ Metres are from the point where the line is 10 m clear of the junction, so up to
 - 491 more lower ends go on in the same way but stop near a lift station (342) or in a village (149); they were only counted.
 - 879 upper ends start above the first junction (432 of them in the open); only counted. A start above the first junction is often real: a ridge or a traverse.
 - Judged from the live maps alone. No resort map, aerial photo or OpenStreetMap was opened.
+
+## Cut off on corrected copies, without a rebuild (2026-12-23)
+
+`tools/cut_ends.py`, each place looked at again. The run ends at the run it meets and stays joined to it; only its line,
+length and lowest height change. Whole map compared before and after: no run lost, and from no place fewer lifts or runs
+reached, at any level and uphill setting. The copies are in `preview/saved/<id>-ends/`.
+
+| Map | Run | Cut | Length | Live build | Copy build |
+| --- | --- | --- | --- | --- | --- |
+| `juwel-alpbachtal-wildschonau` | unnamed (779706831) | 97 m | 203 to 106 m | 632f3e676afc | 9477a47f1a91 |
+| `three-summits` | Milwaukee Ridge (1314733653) | 65 m | 186 to 121 m | e571ec19a4f4 | d317195f5d11 |
+| `aspen-snowmass` | Cabin (1566844038) | 62 m | 469 to 407 m | fa64e2b563ce | ca5ec83a7160 |
+| `hohwald-beatenberg` | unnamed (1081798357) | 55 m | 863 to 808 m | 4317e91c280d | e6e51b3e12f4 |
+| `boreal-mountain` | Juniper (332415930) | 49 m | 312 to 263 m | a3b977a7cd78 | 4e4ce3d445bc |
+| `boreal-mountain` | Ponderosa (332415933) | 44 m | 329 to 285 m | a3b977a7cd78 | 4e4ce3d445bc |
+| `snow-space-salzburg` | starjet 2 (449713484) | 42 m | 1512 to 1470 m | fd2427f6071e | 67f6ccf9d1a8 |
+| `mission-ridge` | Windy 6 (1484807628) | 41 m | 219 to 178 m | fdc3ba557335 | 085bfe1a3a6a |
+| `beitostlen-skisenter` | Parkløypa (1360097807) | 38 m | 178 to 140 m | b2f71958b8e7 | 4ec99036dabb |
+| `holiday-valley` | Explorer (256631106) | 33 m | 987 to 954 m | 4b2cce2257c6 | f92086a21cc3 |
+| `madarao-kogen-mountain` | Adventure Aisle (995347748) | 32 m | 538 to 506 m | 074c3edb6e5a | cb569f4ea1fc |
+
+Not cut, 14 ends:
+
+- **Something hangs on the end:** Homework at Alpental, Panorama at Owl's Head, Toura at Les Deux Alpes (a mapped path starts
+  there), Orbit and Trident at Big Sky (joined to each other and to Horseshoe Bowl), Secret Bowl at Whistler (joins to
+  Purple Haze), Transport at Kittelfjäll.
+- **No shared point at the junction:** Keres at Greek Peak, Ralphie's at Mammoth. They need a join made first.
+- **The resort's map must be read first, the run may go on:** Peppersass at Bretton Woods, Freeriders at Winter Park,
+  Montagnette at Espace Diamant (all three drawn by us).
+- **May really go on:** High Traverse at Alpental and Flute Bowls Access at Whistler, both ways into open ground.
