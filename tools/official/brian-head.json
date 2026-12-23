@@ -105,5 +105,10 @@
  ],
  "notes": [
   "2026-12-23 easier on the resort's page than here, kept: Race Course (blue, here black)."
- ]
+ ],
+ "way_ratings": {
+  "776593061": 2,
+  "776593060": 1
+ },
+ "way_ratings_note": "776593061, 776593060: matched by place, not by name, to the resort's own map or list; the reason is in the notes of this file, source and date as above."
 }

@@ -21,5 +21,11 @@
   "7": 2
  },
  "runs_note": "Every run on the map agrees with live, the unnamed ones too: 254379166 is 5 Plangger Nord (black), 254374187 is 7 Sattelboden (red), Plangger black with 254373778 is 6a Kanonenrohr (black), 2 is Hammer 2. The names can be set at the rebuild",
- "changes": []
+ "changes": [],
+ "way_ratings": {
+  "254374187": 2,
+  "254379166": 3,
+  "254373778": 3
+ },
+ "way_ratings_note": "254374187, 254379166, 254373778: matched by place, not by name, to the resort's own map or list; the reason is in the notes of this file, source and date as above."
 }

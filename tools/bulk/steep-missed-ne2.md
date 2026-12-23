@@ -113,9 +113,19 @@ The other 41 are on no list on any branch. Leysin, Pigadia and Tarmaby have a fi
 
 ### Files without a run list that are not marked partial
 
-46 ratings files on the branches rate by way number only. Rebuilt with them (rating and existence steps, on this morning's maps), six mountains
-lose 13 short or unnamed pieces: javorovy-vrch 3, kandersteg 3 (1,061 m together), kranjska-gora 3, col-de-marcieu 2, familienparadies-kranzberg 1,
-iwappara 1. Look at them at the rebuild; `keep_ways` keeps a piece.
+46 ratings files on the branches rate by way number only. Read one by one on 2026-12-23: does the file cover everything the resort shows?
+
+- **Not complete, to be marked `partial`:** kandersteg (done here: run 5 Läger is not placed; with its three pieces hidden five runs lose
+  their way down). On the aerial branch: 3-5-3-5-pigadia, 47-hakuba-47, aeschiallmend, aizukogen-nango, amden-arvenbuel, brunnalm-st-jakob,
+  charmant-hiuchi-snow, embergeralm, hohwald-beatenberg, leysin. A rebuild would mark 202 of their runs "not on the resort's list", which is not true.
+- **Complete, and losing the pieces is right** (short links or lines the resort's map does not draw; nothing becomes unreachable): javorovy-vrch
+  868092790, 868101972, 1047221774; iwappara 877916757; familienparadies-kranzberg 113281764; kranjska-gora 476112713, 484350629, 484350630;
+  col-de-marcieu 204132318, 294937385.
+- **Complete, a line on the map was missing in the file:** jasenska-dolina and norefjell (added here); szczyrk-mountain 768307403 and alpe-devero
+  299986723, 299986724 (on the branches that own them).
+- The others are complete.
+
+`partial` works only once #659 is mended. Until then a rebuild of these eleven mountains treats the file as the full list.
 
 ## Steep enough, but not changed
 

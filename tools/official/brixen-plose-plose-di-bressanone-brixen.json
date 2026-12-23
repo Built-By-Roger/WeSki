@@ -26,9 +26,10 @@
   "678145046": 2,
   "20678145046": 2,
   "103429374": 2,
-  "678145048": 3
+  "678145048": 3,
+  "674402660": 2
  },
- "way_ratings_note": "772989525 is 3 Randötsch, blue; 772989524 and 772989526 are its links to the Plose valley station (dashed blue ski path or not drawn), blue too: the map has no green run. 674402659 is the last piece of 10 to the saddle, blue. 103430792 is a dashed red link to the Palmschoss lift. 678145050 is the end of red 2. 678145046 is red 11 from the Rossalm hut to the junction with 12, most likely blue 12 below it (20678145046, cut there with split_ways); that lower part stays red, because the match with 12 is likely and not sure. 678145048 ends where black 18 (Crazy Horse) ends and has its last bend: black, the harder. 103429374 has no line of its own on the map; it leads into red 11 near the top of black 18, so it is red, not blue.",
+ "way_ratings_note": "772989525 is 3 Randötsch, blue; 772989524 and 772989526 are its links to the Plose valley station (dashed blue ski path or not drawn), blue too: the map has no green run. 674402659 is the last piece of 10 to the saddle, blue. 103430792 is a dashed red link to the Palmschoss lift. 678145050 is the end of red 2. 678145046 is red 11 from the Rossalm hut to the junction with 12, most likely blue 12 below it (20678145046, cut there with split_ways); that lower part stays red, because the match with 12 is likely and not sure. 678145048 ends where black 18 (Crazy Horse) ends and has its last bend: black, the harder. 103429374 has no line of its own on the map; it leads into red 11 near the top of black 18, so it is red, not blue. 674402660: matched by place, not by name, to the resort's own map or list; the reason is in the notes of this file, source and date as above.",
  "changes": [
   {
    "run": "3 Randötsch",

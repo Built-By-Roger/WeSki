@@ -13,7 +13,7 @@
  },
  "changes": [],
  "way_ratings_note": "4229323 with 784212585 is 3, the run beside the Wittenen lift, red. 4229321 and 532074408 are the runs down to the foot of the Bire lift, 2, blue. 4229320 with 784212582 goes from the gondola top to the foot of the Bire lift, 4, blue. All as on live.",
- "runs_note": "5 Laeger is not placed. The list has no run down to the valley: our red line below the Wittenen lift (4229324, 532074405 and on) needs a look at the next rebuild. Hiding needs two resort sources.",
+ "runs_note": "5 Laeger is not placed. The list has no run down to the valley: our red line below the Wittenen lift (4229324, 532074405 and on) needs a look at the next rebuild. Hiding needs two resort sources. Candidates for 5 Läger: 532072383 and 532072382, blue, near the foot of the Wittenen lift.",
  "unconfirmed": {
   "40585553": "Not matched to a run on the list (no piste map with run numbers found). Kept as on live.",
   "120924711": "Not matched to a run on the list (no piste map with run numbers found). Kept as on live.",
@@ -42,5 +42,6 @@
   "1422675847": "Not matched to a run on the list (no piste map with run numbers found). Kept as on live.",
   "1422675848": "Not matched to a run on the list (no piste map with run numbers found). Kept as on live.",
   "1422675849": "Not matched to a run on the list (no piste map with run numbers found). Kept as on live."
- }
+ },
+ "partial": "run 5 Läger is not placed and 27 lines are not matched to the resort's four runs; hiding them would cut the way down to the valley (2026-12-23)"
 }

@@ -337,9 +337,10 @@
  },
  "way_ratings": {
   "328647083": 1,
-  "978281032": 2
+  "978281032": 2,
+  "976137517": 2
  },
- "way_ratings_note": "Found 2026-12-22 by the listing of names that are almost the same. Big Emma (328647083) is the lower part of the listed Upper Big Emma, blue square: the list has no easier Big Emma run. Cirque Trail (978281032) continues its other piece (976137517, black diamond) into Cirque Traverse, black diamond: the list has no easier Cirque run.",
+ "way_ratings_note": "Found 2026-12-22 by the listing of names that are almost the same. Big Emma (328647083) is the lower part of the listed Upper Big Emma, blue square: the list has no easier Big Emma run. Cirque Trail (978281032) continues its other piece (976137517, black diamond) into Cirque Traverse, black diamond: the list has no easier Cirque run. 976137517: matched by place, not by name, to the resort's own map or list; the reason is in the notes of this file, source and date as above.",
  "changes": [
   {
    "run": "Hot Lips Gully",

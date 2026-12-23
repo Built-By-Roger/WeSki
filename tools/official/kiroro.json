@@ -47,5 +47,9 @@
   "The short unnamed piece from Center A to Center B (327028784) is black on both.",
   "Asari No1 Lift is on our map but on neither the resort's trail map nor its lift status list (9 lifts): two resort sources. Left out of our map with drop_ways, so directions do not send anyone to it.",
   "Terrain Park (327030390, red) is an OpenStreetMap name that the resort's map does not print; kept, as only one source leaves it out."
- ]
+ ],
+ "way_ratings": {
+  "327028784": 3
+ },
+ "way_ratings_note": "327028784: matched by place, not by name, to the resort's own map or list; the reason is in the notes of this file, source and date as above."
 }

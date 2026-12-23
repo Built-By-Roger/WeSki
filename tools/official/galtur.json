@@ -37,9 +37,10 @@
  "way_ratings": {
   "135325089": 4,
   "1161400253": 4,
-  "1243556470": 4
+  "1243556470": 4,
+  "1161400257": 3
  },
- "way_ratings_note": "135325089, OpenStreetMap's 'Variante' beside ski route 2: the list has no run of that name; kept as a ski route, the harder reading, as on the live map. 1243556470 and 1161400253 are ski route 3 Kopser Jöchl, by position on the resort's 2026/27 map (between 12 and 19 under the Breitspitzbahn).",
+ "way_ratings_note": "135325089, OpenStreetMap's 'Variante' beside ski route 2: the list has no run of that name; kept as a ski route, the harder reading, as on the live map. 1243556470 and 1161400253 are ski route 3 Kopser Jöchl, by position on the resort's 2026/27 map (between 12 and 19 under the Breitspitzbahn). 1161400257: matched by place, not by name, to the resort's own map or list; the reason is in the notes of this file, source and date as above.",
  "changes": [
   {
    "run": "unnamed (R1)",

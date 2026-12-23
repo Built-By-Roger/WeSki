@@ -38,5 +38,13 @@
  "notes": [
   "2026-12-23 the resort's list is easier than live for these, not changed on live, for the rebuild: La Cloche (16A, 200659105) black, live double black; Le Boisé (16B, 200659113) black, live double black; La Planche (12B, 200659107) blue in the list but a dark diamond on the plan: stays black; Forêt du Sasquatch (12C, 200659111 and 666719163) blue in list and plan, live black",
   "2026-12-23 names for the rebuild, by position on the plan: La Chevreuil 200658137 = La Junior (12A green), La Chevreuil 200658138 = Freeride Parc (11 black), 200661207 = La Skinusite (17 black), 200661208 = La Polaire (10B black), 200659108 = La Criminelle (13B black), 200659110 = Pow Pow (16C black, live double black)"
- ]
+ ],
+ "way_ratings": {
+  "200661208": 2,
+  "200661207": 2,
+  "200658138": 2,
+  "200658137": 0,
+  "200659108": 2
+ },
+ "way_ratings_note": "200661208, 200661207, 200658138, 200658137, 200659108: matched by place, not by name, to the resort's own map or list; the reason is in the notes of this file, source and date as above."
 }

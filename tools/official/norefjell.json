@@ -36,9 +36,10 @@
   "256444503": 1,
   "256444513": 1,
   "256444515": 4,
-  "1479062628": 2
+  "1479062628": 2,
+  "674410341": 1
  },
- "way_ratings_note": "2026-12-22: the resort's map numbers its runs and gives no names, and our lines have neither, so each line was matched by position between the lifts and rated by the colour drawn there: 28 and 27 red; 29, 24, 22, 23, 15, 16, 17, 1, 2, 7 and 12 blue; 30, 25, 26, 20, 14 and the dashed ski roads green; 4, 5, 8, 10, 11 and the loop beside 9 red; 6 and 9 black; 3 off-piste.",
+ "way_ratings_note": "2026-12-22: the resort's map numbers its runs and gives no names, and our lines have neither, so each line was matched by position between the lifts and rated by the colour drawn there: 28 and 27 red; 29, 24, 22, 23, 15, 16, 17, 1, 2, 7 and 12 blue; 30, 25, 26, 20, 14 and the dashed ski roads green; 4, 5, 8, 10, 11 and the loop beside 9 red; 6 and 9 black; 3 off-piste. 674410341 is the green dashed ski road from the Toseter top to Fjellekspressen; it stays blue, the harder.",
  "changes": [
   {
    "run": "off-piste 3 (Turistheisen base towards run 6)",

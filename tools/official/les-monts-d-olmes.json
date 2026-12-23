@@ -29,5 +29,10 @@
   "Names that differ from the resort's: our Myrtilles 204099032 (from the top of the Galinat lift) is the resort's Bruyères, our Myrtilles 245533090 is its green Accès Fage-belle and 245533094 its green Pradeilles at the top; all three stay blue, the harder. Our Galinat-Fage-Belle (204099031) is its red Arti-chaud. The unnamed black lines 245533320 and 245533330 are Coq and Coquelet, the unnamed red 245533338 is the top of Bisous.",
   "Open: 1360448050, a green link of 174 m from the Accès Fage-belle to the Planas lift, and 245533337 and the two liaison Escapade pieces (red on our map) are not drawn as runs on the resort's map; its dashed line there is a return route.",
   "A blind second reading (2026-12-22, our lines without names or colours beside the resort's map) found no line of ours easier than on the map."
- ]
+ ],
+ "way_ratings": {
+  "204099031": 2,
+  "245533338": 2
+ },
+ "way_ratings_note": "204099031, 245533338: matched by place, not by name, to the resort's own map or list; the reason is in the notes of this file, source and date as above."
 }
