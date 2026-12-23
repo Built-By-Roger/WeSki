@@ -45,7 +45,7 @@
    "kind": "other"
   }
  },
- "runs_note": "Checked 2026-12-22 by a second reader against the same map and its run table: all 30 stored levels agree. D24 is plain 初级 (beginner) in the table and is added. Runs with mixed levels in the table (H5, H13, D4, D9, D11 中高级; H18, D13, D14 初中级; D8 halfpipe) stay as OpenStreetMap rates them, unrated by the resort. D23 is under construction and hidden. 直9 has a small blue label on the map but is not in the table: left as it is. North American signs and levels (2026-12-22): the map's legend has three colours, 初级 green, 中级 blue (intermediate) and 高级 black, the North American set, so the map is drawn with green circles, blue squares and black diamonds (\"scheme\": \"us\" in the config) and the file stores levels 0, 1, 2.",
+ "runs_note": "Checked 2026-12-22 by a second reader against the same map and its run table: all 30 stored levels agree. D24 is plain 初级 (beginner) in the table and is added. Runs with mixed levels in the table (H5, H13, D4, D9, D11 中高级; H18, D13, D14 初中级) took the harder of the two on 2026-12-23 (way_ratings); D8 is the halfpipe and stays unrated. D23 is under construction and hidden. 直9 has a small blue label on the map but is not in the table: left as it is. North American signs and levels (2026-12-22): the map's legend has three colours, 初级 green, 中级 blue (intermediate) and 高级 black, the North American set, so the map is drawn with green circles, blue squares and black diamonds (\"scheme\": \"us\" in the config) and the file stores levels 0, 1, 2.",
  "changes": [
   {
    "run": "D24",
@@ -82,12 +82,45 @@
    "source": "the resort's 2025-26 run table: D4 中高级 (intermediate to advanced); the harder counts",
    "date": "2026-12-23",
    "method": "list"
+  },
+  {
+   "run": "D13",
+   "way": "917201355",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's 2025-26 run table: D13 初中级 (beginner to intermediate); the harder counts",
+   "date": "2026-12-23",
+   "method": "list"
+  },
+  {
+   "run": "H18",
+   "way": "1245451194",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's 2025-26 run table: H18 初中级 (beginner to intermediate); the harder counts",
+   "date": "2026-12-23",
+   "method": "list"
+  },
+  {
+   "run": "老闪电道",
+   "way": "1313129890",
+   "from": 0,
+   "to": 1,
+   "source": "no source names it; it carries D13's name (闪电道, the old one), falls 23 % on average and ends on the black D12",
+   "date": "2026-12-23",
+   "method": "rule"
   }
  ],
  "way_ratings": {
   "1245451195": 2,
   "1245451198": 2,
-  "1354334459": 2
+  "1354334459": 2,
+  "917201355": 1,
+  "1245451194": 1,
+  "1313129890": 1
  },
- "way_ratings_note": "2026-12-23: H5 1245451195: the resort's run table rates H5 中高级 (intermediate to advanced), and OpenStreetMap draws its other piece black, so the whole run is black. D4 (1245451198, 1354334459) has the same level 中高级 in the table and is black too, like D9, D11 and H13, which already were."
+ "way_ratings_note": "2026-12-23: H5 1245451195: the resort's run table rates H5 中高级 (intermediate to advanced), and OpenStreetMap draws its other piece black, so the whole run is black. D4 (1245451198, 1354334459) has the same level 中高级 in the table and is black too, like D9, D11 and H13, which already were. The same table rates D13 (917201355) and H18 (1245451194) 初中级 (beginner to intermediate), as D14, which was blue already: both are blue now. 老闪电道 (1313129890), the old D13, takes the same level as a guess.",
+ "unconfirmed": {
+  "1313129890": "not in the resort's run table; it takes the level of D13 闪电道, whose name it carries (the old 闪电道)"
+ }
 }

@@ -56,5 +56,8 @@
    "why": "49 m between ways 1358899188 and 793489661: the resort's 2026 map draws the run without a break (read 2026-12-23). Leave out if OpenStreetMap has the piece"
   }
  ],
- "keep_traced": ["Estadio Tórtolas"]
+ "keep_traced": ["Estadio Tórtolas"],
+ "split_ways": {
+  "696792154": [[-70.265858, -33.316908], "", ""]
+ }
 }
