@@ -1,0 +1,25 @@
+{
+ "source": "the resort's own list of runs with their difficulty in words (https://www.skibila.cz/zima/aktualni-stav/, read 2026-12-23) and its own piste map (https://www.skibila.cz/wp-content/uploads/2024/02/Bila_zima_2024.jpg). www.skibila.cz's robots.txt leaves both open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Červená FIS": 2,
+  "Zelená": 2,
+  "Javořinka - Tréninková": 2,
+  "Modrá": 1,
+  "Biskupská": 1,
+  "Jižní": 1,
+  "Jižní TLV": 1,
+  "Snowpark": 1,
+  "Miki": 1
+ },
+ "map_names": {
+  "Tréninková": "Javořinka - Tréninková",
+  "Jižní II.": "Jižní",
+  "Jižní I.": "Jižní TLV",
+  "Lyžařská škola": "Miki"
+ },
+ "runs_note": "Zelená (the green one) is only a name: the resort lists it as středně těžká and draws it red, as on live. Středně těžká is red and lehká is blue.",
+ "held_changes": "Easier than live, for the rebuild: Jižní I. (309933288, 399 m) and Lyžařská škola (668870077, 87 m) are red on live as our own guesses; the resort lists every run on the south side and in the children's park as lehká (blue).",
+ "changes": []
+}

@@ -509,6 +509,6 @@ Chamois (`chamois`),
 Didveli (`didveli`),
 Auronzo (`auronzo`),
 Ski&Bike Špičák (`bike-spicak`),
-Bílá, Bila (`bila-bila`),
+Bílá, Bila (`bila-bila`, done, no change),
 Bublava (`bublava`),
 Ski Center Stara planina (`center-stara-planina`).
