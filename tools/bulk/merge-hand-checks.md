@@ -107,6 +107,10 @@ maps. Compared with live on every field: only made-up joins hidden or replaced, 
 on purpose: Peak Chutes, Step Bowl, Y Chute and K2. Rehearsal with ne1 `c17ba4835`, ny `5ed0e4977` and aerial `f5b46c385`: lint
 clean, 1,345 maps, 4,864 tests passed.
 
+Added at 19:10 UTC, number 47: Snowbasin `517da7304c7b` (on live `5e06e8596db9`), ny's. It takes out the made-up join to the top of
+Mt. Ogden Bowl, which then has no way on purpose. It needs ne1's line in `tests/resort-maps.js` and the note in ny's
+`tests/fixtures/connections/snowbasin.json`. No rehearsal has been run with it yet.
+
 ### Rehearsal of 2026-12-23, 18:40 UTC, with every live map
 
 Main `b06408e6a` with the closed-runs branch (`cda068fb9`) in front, ne1 `587758c39`, ny `1395bfd67`, aerial `f5b46c385`. This time all 1,345
