@@ -71,7 +71,7 @@ check the map on disk without rebuilding. It never uploads. The judgement steps 
 | 17 | Rebuild after any config change; steps 4 to 12 again | A | `recheck.py <id>` again |
 | 18 | Tests with only this map on disk | A | `npm test` (step 12 of "Per mountain") |
 | 19 | Checklist row, done table, freshness record | J | `python3 tools/freshness.py set <id> trail_map.season=... trail_map.read_on=... aerial.date=... hand_check.date=...` |
-| 20 | Commit; the controller session pushes it live once tests pass | J | step 15 of "Per mountain" |
+| 20 | Commit and save to the side branch; to the pull request about every 10 mountains; the controller session pushes it live once tests pass | J | steps 14 and 15 of "Per mountain" |
 
 **Several sources.** Never rate or hide on one picture alone. The resort's newest trail map (PDF or image), its run
 list or feed, its interactive map where robots.txt allows it, skimap.org's maps of other years, OpenStreetMap, aerial
@@ -144,8 +144,17 @@ question+="..."`, and in the row. Never make a rating easier, and never hide a n
     table in `tools/bulk/hand-check-priority.md`. Then the freshness record: every source and its date
     (`python3 tools/freshness.py set <id> ...`, see `docs/MAP_FRESHNESS.md`). That is what takes the mountain off the
     re-check queue.
-14. **Commit and push** to your `claude/...` branch after every mountain. Plain subject, what changed for skiers,
-    no model names.
+14. **Commit and save after every mountain; push to the pull request about every 10.** Plain subject, what changed for
+    skiers, no model names.
+    - After every mountain, commit and save it to a side branch, so nothing is lost if the session ends:
+      `git push origin HEAD:refs/heads/<your branch>-wip`. Never open a pull request from the side branch: without
+      one, no checks start.
+    - Push to your own branch (the one with the pull request) after about 10 mountains, at the end of a list, before
+      you stop, or when the controller wants a map live sooner. Then let its Checks finish (about 6 minutes) before
+      the next push there: a new push cancels the run before it, so no map gets the green Checks it needs to go
+      live. A fix for a failed check goes there straight away.
+    - A session that takes over looks at both branches and carries on from the newer one. Delete the side branch once
+      the pull request is merged.
 15. **Live:** the owner approved pushing checked maps live once tests pass. The controller session does the push
     (`node tools/maps_r2.mjs push <id>`, only if the map changed) once the PR's Checks are green: list the map under
     "Ready to go live" in the PR. A pushed map is live at once.
