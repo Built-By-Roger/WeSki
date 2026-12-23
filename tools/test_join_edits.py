@@ -177,7 +177,7 @@ class JoinLevels(unittest.TestCase):
     """join_levels: a join that is a real way, but harder than the terrain shows."""
     def level(self, level=3, **over):
         m = mountain()
-        join_edits.join_levels([{**ENTRY, "level": level, **over}], *m, same)
+        join_edits.join_levels([{**ENTRY, "level": level, **over}], *m, same, app="reads join_levels")
         return m[1]
 
     def test_writes_the_level_on_that_join_only(self):
@@ -201,13 +201,20 @@ class JoinLevels(unittest.TestCase):
 
     def test_apply_reads_it_from_the_config(self):
         m = mountain()
-        join_edits.apply({"join_levels": [{**ENTRY, "level": 2}]}, *m, same, lambda n: 0)
+        join_edits.apply({"join_levels": [{**ENTRY, "level": 2}]}, *m, same, lambda n: 0, app="reads join_levels")
         self.assertEqual(m[1][4]["d"], 2)
+
+    def test_the_build_stops_while_the_app_beside_it_does_not_read_the_level(self):
+        with self.assertRaisesRegex(SystemExit, "src/routing.js"):
+            join_edits.join_levels([{**ENTRY, "level": 3}], *mountain(), same, app="an older app")
+
+    def test_an_older_app_does_not_stop_a_mountain_without_the_key(self):
+        join_edits.join_levels([], *mountain(), same, app="an older app")
 
     def test_a_join_cannot_be_both_taken_out_and_given_a_level(self):
         m = mountain()
         with self.assertRaisesRegex(SystemExit, "join_levels"):
-            join_edits.apply({"drop_joins": [ENTRY], "join_levels": [{**ENTRY, "level": 2}]}, *m, same, lambda n: 0)
+            join_edits.apply({"drop_joins": [ENTRY], "join_levels": [{**ENTRY, "level": 2}]}, *m, same, lambda n: 0, app="reads join_levels")
 
 
 if __name__ == "__main__":

@@ -56,5 +56,8 @@
   "1234964964": "San Bernardo",
   "322511162": "San Bernardo",
   "955695678": "San Bernardo"
- }
+ },
+ "drop_joins": [
+  {"ends": [[199643742, [6.94312, 45.708565]], [257129518, [6.943967, 45.708545]]], "reason": "Maison Blanche (top) straight to Golette, 66 m, falling at up to 8 degrees on a hillside of up to 42: the runs at its end are reached without it", "source": "2026-12-23, session hand-check-aerial: measured on the terrain; no resort map read"}
+ ]
 }

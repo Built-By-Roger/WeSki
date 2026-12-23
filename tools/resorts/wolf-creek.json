@@ -39,5 +39,10 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "join_levels": [
+  {"ends": [[1563629998, [-106.800645, 37.459045]], [1563630001, [-106.798258, 37.45721]]], "level": 3, "reason": "Prospector Traverse straight to Boundary Bowl, 293 m, falling at up to 15 degrees on a hillside of up to 43: harder than the runs it joins, but the only way on there that we have", "source": "2026-12-23, session hand-check-aerial: measured on the terrain; no resort map read"},
+  {"ends": [[1563630002, [-106.797692, 37.457264]], [1563630003, [-106.795937, 37.456971]]], "level": 3, "reason": "Montezuma Bowl straight to Peak Chutes, 159 m, falling at up to 7 degrees on a hillside of up to 44: harder than the runs it joins, but the only way on there that we have", "source": "2026-12-23, session hand-check-aerial: measured on the terrain; no resort map read"},
+  {"ends": [[1563630003, [-106.795639, 37.457139]], [1563630005, [-106.792759, 37.455744]]], "level": 3, "reason": "Peak Chutes straight to Step Bowl, 298 m, falling at up to 21 degrees on a hillside of up to 45: harder than the runs it joins, but the only way on there that we have", "source": "2026-12-23, session hand-check-aerial: measured on the terrain; no resort map read"}
+ ]
 }

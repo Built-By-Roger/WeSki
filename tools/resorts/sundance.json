@@ -38,5 +38,9 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "drop_joins": [
+  {"ends": [[1039811251, [-111.591195, 40.379504]], [916017075, [-111.590448, 40.379513]]], "reason": "DiamondBack straight to Stairway Lift (base), 63 m, falling at up to 40 degrees on a hillside of up to 46: a drawn run already goes round", "source": "2026-12-23, session hand-check-ne2: the terrain and our own drawn runs, read twice; no resort map read (tools/bulk/steep-joins-ne2.md)"},
+  {"ends": [[769427715, [-111.59073, 40.38032]], [916017075, [-111.590448, 40.379513]]], "reason": "DiamondBack straight to Stairway Lift (base), 93 m, falling at up to 38 degrees on a hillside of up to 39: a drawn run already goes round", "source": "2026-12-23, session hand-check-ne2: the terrain and our own drawn runs, read twice; no resort map read (tools/bulk/steep-joins-ne2.md)"}
+ ]
 }

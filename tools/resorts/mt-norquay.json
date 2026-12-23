@@ -55,5 +55,11 @@
   "Norquay Gully": "Norquay Gulley",
   "Sheep Chutes": "Sheep Chute",
   "Sun Chutes": "Sun Chute"
- }
+ },
+ "drop_joins": [
+  {"ends": [[23302524, [-115.611215, 51.199009]], [23302410, [-115.611286, 51.199313]]], "reason": "North American straight to Memorial Bowl, 34 m, falling at up to 3 degrees on a hillside of up to 39: the runs at its end are reached without it", "source": "2026-12-23, session hand-check-aerial: measured on the terrain; no resort map read"},
+  {"ends": [[23302410, [-115.611286, 51.199313]], [23302524, [-115.611215, 51.199009]]], "reason": "Memorial Bowl straight to North American, 34 m, falling at up to 3 degrees on a hillside of up to 39: the runs at its end are reached without it", "source": "2026-12-23, session hand-check-aerial: measured on the terrain; no resort map read"},
+  {"ends": [[1463601932, [-115.61128, 51.19927]], [23302524, [-115.611215, 51.199009]]], "reason": "run 1463601932 straight to North American, 29 m, falling at up to 3 degrees on a hillside of up to 39: the runs at its end are reached without it", "source": "2026-12-23, session hand-check-aerial: measured on the terrain; no resort map read"},
+  {"ends": [[23259693, [-115.611872, 51.199475]], [23302524, [-115.611215, 51.199009]]], "reason": "North American (top) straight to North American, 69 m, falling at up to 24 degrees on a hillside of up to 39: the runs at its end are reached without it", "source": "2026-12-23, session hand-check-aerial: measured on the terrain; no resort map read"}
+ ]
 }

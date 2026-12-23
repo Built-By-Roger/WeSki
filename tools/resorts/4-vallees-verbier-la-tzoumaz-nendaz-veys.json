@@ -313,5 +313,9 @@
   "Téléski Plan du Fou",
   "Téléskii Les Chottes",
   "Usine de Champsec"
+ ],
+ "drop_joins": [
+  {"ends": [[23153665, [7.272446, 46.098545]], [911831641, [7.271932, 46.098103]]], "reason": "Attelas (top) straight to Attelas, 63 m, falling at up to 35 degrees on a hillside of up to 36: a drawn run already goes round", "source": "2026-12-23, session hand-check-ne2: the terrain and our own drawn runs, read twice; no resort map read (tools/bulk/steep-joins-ne2.md)"},
+  {"ends": [[23153665, [7.272446, 46.098545]], [912695019, [7.27196, 46.098089]]], "reason": "Attelas (top) straight to Attelas, 63 m, falling at up to 36 degrees on a hillside of up to 36: a drawn run already goes round", "source": "2026-12-23, session hand-check-ne2: the terrain and our own drawn runs, read twice; no resort map read (tools/bulk/steep-joins-ne2.md)"}
  ]
 }

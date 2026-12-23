@@ -39,5 +39,8 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "drop_joins": [
+  {"ends": [[29715746, [10.027679, 47.345338]], [1557366349, [10.026387, 47.34492]]], "reason": "Diedamskopfbahn II (top) straight to Trainingspiste, 108 m, falling at up to 24 degrees on a hillside of up to 37: a drawn run already goes round", "source": "2026-12-23, session hand-check-ne2: the terrain and our own drawn runs, read twice; no resort map read (tools/bulk/steep-joins-ne2.md)"}
+ ]
 }

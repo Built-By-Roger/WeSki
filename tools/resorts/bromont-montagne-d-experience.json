@@ -64,5 +64,8 @@
  "way_names": {
   "1367116531": ""
  },
- "way_names_note": "hand check 2026-12-20 (#487): OpenStreetMap's Kananaskis is on neither the resort's 2025 trail map nor its current trail list, but it is the way out at the bottom of Regina, Medicine Hat and Vancouver: shown as an unnamed link"
+ "way_names_note": "hand check 2026-12-20 (#487): OpenStreetMap's Kananaskis is on neither the resort's 2025 trail map nor its current trail list, but it is the way out at the bottom of Regina, Medicine Hat and Vancouver: shown as an unnamed link",
+ "drop_joins": [
+  {"ends": [[332075947, [-72.634675, 45.282548]], [877672077, [-72.635037, 45.283111]]], "reason": "7 (Versant du Midi) (top) straight to Orlando, 69 m, falling at up to 38 degrees on a hillside of up to 39: a drawn run already goes round", "source": "2026-12-23, session hand-check-ne2: the terrain and our own drawn runs, read twice; no resort map read (tools/bulk/steep-joins-ne2.md)"}
+ ]
 }

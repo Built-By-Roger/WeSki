@@ -108,5 +108,10 @@
    "Terrain park",
    "on the resort's 2026 trail map (18b, Snowpark) and the Alpe Cimbra list; OpenStreetMap retagged it from a snow park to a piste before 2026-12-22, so it is placed on its run"
   ]
+ ],
+ "drop_joins": [
+  {"ends": [[96883654, [11.256157, 45.884468]], [262016851, [11.256437, 45.883606]]], "reason": "Coston - Monte Coston (top) straight to Variante Tre Sassi, 98 m, falling at up to 35 degrees on a hillside of up to 40: a drawn run already goes round", "source": "2026-12-23, session hand-check-ne2: the terrain and our own drawn runs, read twice; no resort map read (tools/bulk/steep-joins-ne2.md)"},
+  {"ends": [[97166948, [11.256001, 45.884261]], [262016851, [11.25671, 45.884047]]], "reason": "Tre Sassi - Monte Coston (top) straight to Variante Tre Sassi, 60 m, falling at up to 32 degrees on a hillside of up to 36: a drawn run already goes round", "source": "2026-12-23, session hand-check-ne2: the terrain and our own drawn runs, read twice; no resort map read (tools/bulk/steep-joins-ne2.md)"},
+  {"ends": [[97166948, [11.256001, 45.884261]], [262016851, [11.256437, 45.883606]]], "reason": "Tre Sassi - Monte Coston (top) straight to Variante Tre Sassi, 80 m, falling at up to 39 degrees on a hillside of up to 41: a drawn run already goes round", "source": "2026-12-23, session hand-check-ne2: the terrain and our own drawn runs, read twice; no resort map read (tools/bulk/steep-joins-ne2.md)"}
  ]
 }

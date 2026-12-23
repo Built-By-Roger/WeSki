@@ -85,5 +85,8 @@
   "1486288660": "Schönjochabfahrt West",
   "1071071539": "Verbindungstrecke Plazör"
  },
- "way_names_note": "OpenStreetMap names checked by hand against the resort's 2026-27 map and status page (2026-12-21): 'Extrem' is 9 Frommes Extrem; '110 - Kerbboden' is 110 Kerbabfahrt; the short black piece of 'Schönjochabfahrt' by the Wonnealm is the map's black link from 55 Schönjochabfahrt West; 'Variante' by the Plazörabfahrt is the Verbindung Plazörabfahrt."
+ "way_names_note": "OpenStreetMap names checked by hand against the resort's 2026-27 map and status page (2026-12-21): 'Extrem' is 9 Frommes Extrem; '110 - Kerbboden' is 110 Kerbabfahrt; the short black piece of 'Schönjochabfahrt' by the Wonnealm is the map's black link from 55 Schönjochabfahrt West; 'Variante' by the Plazörabfahrt is the Verbindung Plazörabfahrt.",
+ "drop_joins": [
+  {"ends": [[29462610, [10.540371, 47.033395]], [1016922665, [10.540123, 47.034358]]], "reason": "Lawensbahn (top) straight to Arzköpflabfahrt, 109 m, falling at up to 36 degrees on a hillside of up to 37: a drawn run already goes round", "source": "2026-12-23, session hand-check-ne2: the terrain and our own drawn runs, read twice; no resort map read (tools/bulk/steep-joins-ne2.md)"}
+ ]
 }

@@ -103,5 +103,14 @@
   "66344941": "Lower Exhibition",
   "66344960": "Lower Tyee",
   "1448121213": "Sun Road"
- }
+ },
+ "join_levels": [
+  {"ends": [[1560744208, [-125.301751, 49.758285]], [769199967, [-125.30099, 49.75787]]], "level": 3, "reason": "Sucker Chutes straight to Boomerang, 72 m, falling at up to 13 degrees on a hillside of up to 37: harder than the runs it joins, but the only way on there that we have", "source": "2026-12-23, session hand-check-aerial: measured on the terrain; no resort map read"},
+  {"ends": [[769199968, [-125.296255, 49.760904]], [1562608183, [-125.295808, 49.760761]]], "level": 3, "reason": "Crikey straight to Head Wall, 36 m, falling at up to 22 degrees on a hillside of up to 36: harder than the runs it joins, but the only way on there that we have", "source": "2026-12-23, session hand-check-aerial: measured on the terrain; no resort map read"},
+  {"ends": [[66339684, [-125.296209, 49.752443]], [894671701, [-125.304241, 49.759935]]], "level": 3, "reason": "Eagle Express (top) straight to Gold Digger, 1014 m, falling at up to 39 degrees on a hillside of up to 41: harder than the runs it joins, but the only way on there that we have", "source": "2026-12-23, session hand-check-aerial: measured on the terrain; no resort map read"},
+  {"ends": [[66339684, [-125.296209, 49.752443]], [1368457985, [-125.292891, 49.756318]]], "level": 3, "reason": "Eagle Express (top) straight to D1 Trees, 493 m, falling at up to 41 degrees on a hillside of up to 42: harder than the runs it joins, but the only way on there that we have", "source": "2026-12-23, session hand-check-aerial: measured on the terrain; no resort map read"},
+  {"ends": [[66339704, [-125.304616, 49.755136]], [1359488020, [-125.299, 49.762914]]], "level": 3, "reason": "Boomerang (top) straight to Copper Glades, 955 m, falling at up to 34 degrees on a hillside of up to 36: harder than the runs it joins, but the only way on there that we have", "source": "2026-12-23, session hand-check-aerial: measured on the terrain; no resort map read"},
+  {"ends": [[769199967, [-125.296792, 49.761222]], [769199968, [-125.296511, 49.760828]]], "level": 3, "reason": "Boomerang straight to Crikey, 48 m, falling at up to 11 degrees on a hillside of up to 38: harder than the runs it joins, but the only way on there that we have", "source": "2026-12-23, session hand-check-aerial: measured on the terrain; no resort map read"},
+  {"ends": [[1359468009, [-125.295054, 49.752698]], [1560744562, [-125.29477, 49.753986]]], "level": 3, "reason": "Harry's Trees straight to North Bowl, 145 m, falling at up to 38 degrees on a hillside of up to 42: harder than the runs it joins, but the only way on there that we have", "source": "2026-12-23, session hand-check-aerial: measured on the terrain; no resort map read"}
+ ]
 }

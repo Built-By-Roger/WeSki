@@ -96,5 +96,8 @@
   "243640142": "see 1390568909",
   "1353356436": "Tulot below Variante Tulot's join: Tulot B (100B on the 2026-27 trail map)",
   "1595283686": "OpenStreetMap's '100b', 48 m at the Tulot base: Tulot B"
- }
+ },
+ "drop_joins": [
+  {"ends": [[327013528, [10.80799, 46.173906]], [243640143, [10.809285, 46.173885]]], "reason": "Malga Cioca - Zapel (top) straight to Clump, 100 m, falling at up to 37 degrees on a hillside of up to 38: a drawn run already goes round", "source": "2026-12-23, session hand-check-ne2: the terrain and our own drawn runs, read twice; no resort map read (tools/bulk/steep-joins-ne2.md)"}
+ ]
 }

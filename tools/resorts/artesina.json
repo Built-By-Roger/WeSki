@@ -44,5 +44,8 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "drop_joins": [
+  {"ends": [[697271961, [7.738668, 44.267924]], [1175307909, [7.737459, 44.268558]]], "reason": "A23 Rastello straight to Magic carpet (base), 119 m, falling at up to 42 degrees on a hillside of up to 44: a drawn run already goes round", "source": "2026-12-23, session hand-check-ne2: the terrain and our own drawn runs, read twice; no resort map read (tools/bulk/steep-joins-ne2.md)"}
+ ]
 }

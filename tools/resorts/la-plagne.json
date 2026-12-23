@@ -121,5 +121,8 @@
   "Sapins",
   "Jarsey",
   "Roc"
+ ],
+ "drop_joins": [
+  {"ends": [[23046657, [6.661003, 45.499012]], [1544598001, [6.662265, 45.49859]]], "reason": "Crêtes (top) straight to Grande Pente, 109 m, falling at up to 12 degrees on a hillside of up to 38: a drawn run already goes round", "source": "2026-12-23, session hand-check-ne2: the terrain and our own drawn runs, read twice; no resort map read (tools/bulk/steep-joins-ne2.md)"}
  ]
 }

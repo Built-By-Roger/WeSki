@@ -36,5 +36,12 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "drop_joins": [
+  {"ends": [[261008629, [15.469288, 65.258008]], [1110121923, [15.469875, 65.257179]]], "reason": "Hotelliften (top) straight to Efter dig, 96 m, falling at up to 39 degrees on a hillside of up to 41: a drawn run already goes round", "source": "2026-12-23, session hand-check-ne2: the terrain and our own drawn runs, read twice; no resort map read (tools/bulk/steep-joins-ne2.md)"}
+ ],
+ "join_levels": [
+  {"ends": [[261008629, [15.469288, 65.258008]], [907868727, [15.470469, 65.257507]]], "level": 3, "reason": "Hotelliften (top) straight to Transport, 78 m, falling at up to 39 degrees on a hillside of up to 40: harder than the runs it joins, but the only way on there that we have", "source": "2026-12-23, session hand-check-ne2: the terrain and our own drawn runs, read twice; no resort map read (tools/bulk/steep-joins-ne2.md)"},
+  {"ends": [[261008629, [15.469288, 65.258008]], [1110121919, [15.470284, 65.25745]]], "level": 3, "reason": "Hotelliften (top) straight to Transport, 78 m, falling at up to 40 degrees on a hillside of up to 41: harder than the runs it joins, but the only way on there that we have", "source": "2026-12-23, session hand-check-ne2: the terrain and our own drawn runs, read twice; no resort map read (tools/bulk/steep-joins-ne2.md)"}
+ ]
 }

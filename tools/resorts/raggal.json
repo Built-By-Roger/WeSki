@@ -34,5 +34,11 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "drop_joins": [
+  {"ends": [[128279871, [9.838434, 47.204183]], [132192463, [9.837861, 47.204372]]], "reason": "Pfiffareute (top) straight to run 132192463, 48 m, falling at up to 30 degrees on a hillside of up to 43: a drawn run already goes round", "source": "2026-12-23, session hand-check-ne2: the terrain and our own drawn runs, read twice; no resort map read (tools/bulk/steep-joins-ne2.md)"}
+ ],
+ "join_levels": [
+  {"ends": [[128279871, [9.838434, 47.204183]], [137882868, [9.837679, 47.204301]]], "level": 2, "reason": "Pfiffareute (top) straight to run 137882868, 59 m, falling at up to 20 degrees on a hillside of up to 40: harder than the runs it joins, but the only way on there that we have", "source": "2026-12-23, session hand-check-ne2: the terrain and our own drawn runs, read twice; no resort map read (tools/bulk/steep-joins-ne2.md)"}
+ ]
 }

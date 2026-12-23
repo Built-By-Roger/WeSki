@@ -54,5 +54,10 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "drop_joins": [
+  {"ends": [[323777068, [6.032459, 45.244577]], [352030419, [6.031932, 45.244689]]], "reason": "Gypaète (top) straight to Vallons du Pra 2ème entrée, 43 m, falling at up to 41 degrees on a hillside of up to 47: a drawn run already goes round", "source": "2026-12-23, session hand-check-ne2: the terrain and our own drawn runs, read twice; no resort map read (tools/bulk/steep-joins-ne2.md)"},
+  {"ends": [[323777068, [6.032459, 45.244577]], [1020975903, [6.031464, 45.244723]]], "reason": "Gypaète (top) straight to Pouta, 80 m, falling at up to 44 degrees on a hillside of up to 47: a drawn run already goes round", "source": "2026-12-23, session hand-check-ne2: the terrain and our own drawn runs, read twice; no resort map read (tools/bulk/steep-joins-ne2.md)"},
+  {"ends": [[4776074, [6.030638, 45.257133]], [610553609, [6.031899, 45.257034]]], "reason": "Grand Cerf (top) straight to Coulemelle, 100 m, falling at up to 40 degrees on a hillside of up to 41: a drawn run already goes round", "source": "2026-12-23, session hand-check-ne2: the terrain and our own drawn runs, read twice; no resort map read (tools/bulk/steep-joins-ne2.md)"}
+ ]
 }

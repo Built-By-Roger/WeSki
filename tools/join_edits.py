@@ -8,6 +8,7 @@
 All stop the build when they no longer fit the map, so that a rebuild never loses a correction without a word.
 """
 import math
+import os
 
 NEAR = 15.0   # metres an end may lie from the place given: a line redrawn a little is still the same join
 
@@ -105,8 +106,16 @@ def drop_joins(entries, pts, edges, trails, lifts, place):
         print(f"ski joins taken out by hand: {len(ids)} ({len(entries)} entries)")
 
 
-def join_levels(entries, pts, edges, trails, lifts, place):
+def app_code():
+    """The app's directions beside this script, to see whether they read the level of a join."""
+    return open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "routing.js"), encoding="utf-8").read()
+
+
+def join_levels(entries, pts, edges, trails, lifts, place, app=None):
     """Write the level given by hand ("d") on the listed ski joins, for the directions to count and warn with."""
+    if entries and "join_levels" not in (app_code() if app is None else app):
+        raise SystemExit("join_levels: the app here (src/routing.js) does not read the level of a join yet, so skiers would lose "
+                         "the warning. Merge the change to the directions first (#657)")
     for x in entries:
         if type(x.get("level")) is not int or not 1 <= x["level"] <= 3:
             raise SystemExit(f"join_levels {x.get('ends')}: level must be 1, 2 or 3, not {x.get('level')!r}")
@@ -131,7 +140,7 @@ def mark_real_ends(names, notes, edges, trails, height):
             T["end"] = 1
 
 
-def apply(cfg, pts, edges, trails, lifts, place, height):
+def apply(cfg, pts, edges, trails, lifts, place, height, app=None):
     drop_joins(cfg.get("drop_joins", []), pts, edges, trails, lifts, place)
-    join_levels(cfg.get("join_levels", []), pts, edges, trails, lifts, place)
+    join_levels(cfg.get("join_levels", []), pts, edges, trails, lifts, place, app)
     mark_real_ends(cfg.get("real_ends", []), cfg.get("dead_end_notes", {}), edges, trails, height)

@@ -120,5 +120,8 @@
   "30160804": "Stade Soleil",
   "264202382": "Stade Soleil"
  },
- "way_names_note": "2026-12-21, from the resort's 2026-27 map (Grand_Massif_Plan_2.pdf) and the Lumiplan bulletin: at Samoëns 1600 the blue OpenStreetMap names Soleil between Verosse and Marmotte is the map's moccand (bulletin CHEMIN A MOCCAND, blue; the map's soleil is the blue beside the Soleil drag), and the red OpenStreetMap names Stade beside the Soleil drag is the map's stade there (bulletin STADE SOLEIL, red); at Les Carroz the unnamed blue that leaves Blanchot down to the Plein Soleil drag is the map's pré-carré (bulletin PRE CARRE, blue)"
+ "way_names_note": "2026-12-21, from the resort's 2026-27 map (Grand_Massif_Plan_2.pdf) and the Lumiplan bulletin: at Samoëns 1600 the blue OpenStreetMap names Soleil between Verosse and Marmotte is the map's moccand (bulletin CHEMIN A MOCCAND, blue; the map's soleil is the blue beside the Soleil drag), and the red OpenStreetMap names Stade beside the Soleil drag is the map's stade there (bulletin STADE SOLEIL, red); at Les Carroz the unnamed blue that leaves Blanchot down to the Plein Soleil drag is the map's pré-carré (bulletin PRE CARRE, blue)",
+ "drop_joins": [
+  {"ends": [[1485630693, [6.676595, 46.033703]], [1220025948, [6.676728, 46.032975]]], "reason": "Connexion straight to Marmottes, 81 m, falling at up to 36 degrees on a hillside of up to 37: a drawn run already goes round", "source": "2026-12-23, session hand-check-ne2: the terrain and our own drawn runs, read twice; no resort map read (tools/bulk/steep-joins-ne2.md)"}
+ ]
 }

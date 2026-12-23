@@ -541,5 +541,11 @@
    "len": 350,
    "why": "naip photo: drawn 53.6 m beside the cut run"
   }
- }
+ },
+ "join_levels": [
+  {"ends": [[776839667, [-111.630117, 40.586136]], [776839663, [-111.628634, 40.58592]]], "level": 3, "reason": "Eagle's Nest straight to North Rustler, 128 m, falling at up to 23 degrees on a hillside of up to 51: harder than the runs it joins, but the only way on there that we have", "source": "2026-12-23, session hand-check-ne2: the terrain and our own drawn runs, read twice; no resort map read (tools/bulk/steep-joins-ne2.md)"},
+  {"ends": [[1593695350, [-111.60313, 40.575277]], [1593557153, [-111.603783, 40.575492]]], "level": 3, "reason": "Catherine's Area Traverse straight to Spiney Chutes Area, 60 m, falling at up to 37 degrees on a hillside of up to 42: harder than the runs it joins, but the only way on there that we have", "source": "2026-12-23, session hand-check-ne2: the terrain and our own drawn runs, read twice; no resort map read (tools/bulk/steep-joins-ne2.md)"},
+  {"ends": [[776839655, [-111.62116, 40.567594]], [776839656, [-111.621821, 40.568634]]], "level": 3, "reason": "Devil's Castle straight to Cecret Chutes, 128 m, falling at up to 37 degrees on a hillside of up to 38: harder than the runs it joins, but the only way on there that we have", "source": "2026-12-23, session hand-check-ne2: the terrain and our own drawn runs, read twice; no resort map read (tools/bulk/steep-joins-ne2.md)"},
+  {"ends": [[564198995, [-111.630459, 40.577937]], [564198996, [-111.631011, 40.578193]]], "level": 3, "reason": "Eddie's High Nowhere straight to Gunsight, 55 m, falling at up to 35 degrees on a hillside of up to 41: harder than the runs it joins, but the only way on there that we have", "source": "2026-12-23, session hand-check-ne2: the terrain and our own drawn runs, read twice; no resort map read (tools/bulk/steep-joins-ne2.md)"}
+ ]
 }

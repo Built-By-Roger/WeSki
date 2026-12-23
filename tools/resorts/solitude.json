@@ -105,5 +105,8 @@
    "Cathedral Cirque"
   ]
  },
- "split_ways_note": "Cathedral Cirque (way 618358881): the 2025-26 and 2026-27 trail map (skimap 46359, read 2026-12-20) draws a 'permanent area closure' over the upper cirque, between the Summit Express and the Buckeye Junior and Black Forest trees. The way is cut where Buckeye Junior leaves it (243 m from the top) and where Black Forest and Middle Slope start (572 m); the middle piece runs through the closed cliffs on the aerial photos and is hidden in tools/official/solitude.json. The edge cannot be read to a few metres, so the whole stretch between the two junctions is cut (safe side)."
+ "split_ways_note": "Cathedral Cirque (way 618358881): the 2025-26 and 2026-27 trail map (skimap 46359, read 2026-12-20) draws a 'permanent area closure' over the upper cirque, between the Summit Express and the Buckeye Junior and Black Forest trees. The way is cut where Buckeye Junior leaves it (243 m from the top) and where Black Forest and Middle Slope start (572 m); the middle piece runs through the closed cliffs on the aerial photos and is hidden in tools/official/solitude.json. The edge cannot be read to a few metres, so the whole stretch between the two junctions is cut (safe side).",
+ "drop_joins": [
+  {"ends": [[137770105, [-111.601665, 40.613814]], [618391945, [-111.600979, 40.614622]]], "reason": "Apex Express (top) straight to Blue Spruce, 107 m, falling at up to 29 degrees on a hillside of up to 38: a drawn run already goes round", "source": "2026-12-23, session hand-check-ne2: the terrain and our own drawn runs, read twice; no resort map read (tools/bulk/steep-joins-ne2.md)"}
+ ]
 }

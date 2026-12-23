@@ -77,5 +77,9 @@
   "1148323811": "Vallée de l'Arc 3",
   "1080055030": "Vallée de l'Arc 3"
  },
- "way_names_note": "2026-12-20, from the Paradiski map 2026-27 and the resort's live list: OpenStreetMap's Pré at Villaroger is the lower part of the blue loop the map labels Lys. 2026-12-21, from the same map: OpenStreetMap numbers the Vallée de l'Arc parts one lower than the map does. The part from the Varet top to the Grand Col chair bottom is Vallée de l'Arc 4 on the map (OpenStreetMap: 3), and the part from the Grand Col chair bottom down to where Arandelières joins is Vallée de l'Arc 3 (OpenStreetMap: 2); all parts are blue on the map and the live list"
+ "way_names_note": "2026-12-20, from the Paradiski map 2026-27 and the resort's live list: OpenStreetMap's Pré at Villaroger is the lower part of the blue loop the map labels Lys. 2026-12-21, from the same map: OpenStreetMap numbers the Vallée de l'Arc parts one lower than the map does. The part from the Varet top to the Grand Col chair bottom is Vallée de l'Arc 4 on the map (OpenStreetMap: 3), and the part from the Grand Col chair bottom down to where Arandelières joins is Vallée de l'Arc 3 (OpenStreetMap: 2); all parts are blue on the map and the live list",
+ "drop_joins": [
+  {"ends": [[48229729, [6.811435, 45.572353]], [367871542, [6.81055, 45.571842]]], "reason": "Arpette (top) straight to Clair Blanc, 89 m, falling at up to 32 degrees on a hillside of up to 37: a drawn run already goes round", "source": "2026-12-23, session hand-check-ne2: the terrain and our own drawn runs, read twice; no resort map read (tools/bulk/steep-joins-ne2.md)"},
+  {"ends": [[363932952, [6.807994, 45.569756]], [819163070, [6.806917, 45.56984]]], "reason": "Carreley (top) straight to Arpette, 84 m, falling at up to 42 degrees on a hillside of up to 42: a drawn run already goes round", "source": "2026-12-23, session hand-check-ne2: the terrain and our own drawn runs, read twice; no resort map read (tools/bulk/steep-joins-ne2.md)"}
+ ]
 }

@@ -65,5 +65,8 @@
   "Preimis": "rule: not joined to the rest of the lifts on the map",
   "Wennsergletscher I": "rule: not joined to the rest of the lifts on the map",
   "Wennsergletscher II": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "join_levels": [
+  {"ends": [[139014983, [12.287021, 47.243665]], [139014984, [12.286566, 47.244319]]], "level": 3, "reason": "Preimis (top) straight to run 139014984, 80 m, falling at up to 35 degrees on a hillside of up to 38: harder than the runs it joins, but the only way on there that we have", "source": "2026-12-23, session hand-check-ne2: the terrain and our own drawn runs, read twice; no resort map read (tools/bulk/steep-joins-ne2.md)"}
+ ]
 }
