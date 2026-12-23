@@ -36,7 +36,9 @@
   "896292330": 1,
   "896292331": 3,
   "896292332": 2,
-  "896292333": 3
+  "896292333": 3,
+  "529075605": 3,
+  "20529075605": 2
  },
  "way_ratings_note": "Our Запад is two runs at the resort: Запад верх (529075599, red) and Запад низ (529075608 and 87318521, green). On Mount Krasnaya our lines have no names: 896292329 = Кедровая, 896292330 = Медвежка, 896292331 = Скат, 896292332 = Таёжная, 896292333 = Зубатка. The lower part of 896292330 is drawn as Медвежка (blue) and Скат (black) side by side, and so is the end of 896292329; each keeps the colour of its own run.",
  "runs_note": "The resort rates Динамо, Спортивная and Ски-кросс as whole runs, and its schematic draws them in one colour to the end: the drops (495, 460 and 350 m) reach the lower pieces that live shows green or red.",
@@ -147,6 +149,25 @@
     "by": "blind reader (did not see the live ratings)",
     "date": "2026-12-23"
    }
+  },
+  {
+   "run": "Динамо (lower part)",
+   "way": "20529075605",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's own run pages (https://ski-gv.ru/hills/1/1/, /2/1/, /3/1/, /4/1/ and /hills/tracks/...): a typed list with a level for every run (простая green, средняя blue, сложная red, очень сложная black), its length and drop, and drawn schematics with each run as its own coloured line: black while it shares the top with Армейка, red (сложная) from where the two part",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Way cut in two in the config (split_ways)"
+  },
+  {
+   "run": "Юг",
+   "way": "529075585",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's own typed run list: Юг is сложная (red)",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
   }
- ]
+ ],
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file and split_ways in the config; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

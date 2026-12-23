@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Check the entries prepared for the next rebuild (tools/bulk/rebuild-queue.json, table in rebuild-queue.md).
+
+usage: python3 tools/bulk/check_queue.py [<id> ...]           before the rebuild: the config and ratings files hold every
+                                                              entry, and each cut lies on the run it is meant for
+       python3 tools/bulk/check_queue.py --built <id> [...]   after the rebuild, on public/data/<id>: both parts are there,
+                                                              the upper part is really the upper one, every rating and
+                                                              name came out as planned
+
+Why --built matters: a cut gives the first part the way's own number, in the order OpenStreetMap drew the way. If a way
+is drawn uphill, the first part is the lower one and the two ratings would be the wrong way round. That cannot be seen
+without an OpenStreetMap extract, so it is checked on the rebuilt map. Reads files only, changes nothing.
+"""
+import json
+import math
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SECOND = 20_000_000_000     # build_data.py: the second part of a cut way gets this plus the way's number
+ON_LINE, END = 15, 25       # metres: how far a cut may lie from the run, and how near to its end
+
+
+def load(*path):
+    p = os.path.join(ROOT, *path)
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else None
+
+
+def lonlat(proj, x, y):
+    a, b = x - proj["xm"], y - proj["ym"]
+    v = [1, a, b, a * a, a * b, b * b, a**3, a * a * b, a * b * b, b**3]
+    return (proj["lon0"] + sum(c * z for c, z in zip(proj["clon"], v)),
+            proj["lat0"] + sum(c * z for c, z in zip(proj["clat"], v)))
+
+
+def shown(T, colour):
+    return T.get("c") if colour else T["d"]
+
+
+def cut_place(R, T, cut):
+    """(metres from the cut to the run, metres along the run from its top, length of the run)."""
+    pts = [lonlat(R["proj"], x, y) for x, y in zip(T["pts"][::2], T["pts"][1::2])]
+    kx, ky = 111_320 * math.cos(math.radians(cut[1])), 110_574
+    pts = [((lo - cut[0]) * kx, (la - cut[1]) * ky) for lo, la in pts]
+    along, best = 0, (math.inf, 0)
+    for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+        dx, dy = bx - ax, by - ay
+        n = math.hypot(dx, dy)
+        t = max(0, min(1, -(ax * dx + ay * dy) / (n * n))) if n else 0
+        best = min(best, (math.hypot(ax + t * dx, ay + t * dy), along + t * n))
+        along += n
+    return best[0], best[1], along
+
+
+def before(rid, q):
+    """Problems in the prepared entries, and notes on what could not be checked."""
+    bad, note = [], []
+    off, cfg, R = load("tools", "official", f"{rid}.json"), load("tools", "resorts", f"{rid}.json"), \
+        load("public", "data", rid, "resort.json")
+    if not off or not cfg:
+        return [f"no ratings file or no config for {rid}"], note
+    rated, changes = off.get("way_ratings") or {}, [c for c in off.get("changes") or [] if isinstance(c, dict)]
+    runs = {str(T.get("osm")): T for T in R["trails"]} if R else {}
+    if not R:
+        note.append("map not downloaded: the places of the cuts are not checked")
+    for s in q["splits"]:
+        w, second = str(s["way"]), str(SECOND + s["way"])
+        cut = (cfg.get("split_ways") or {}).get(w)
+        if not cut or cut[0] != s["cut"]:
+            bad.append(f"{w}: the config does not cut it at {s['cut']}")
+        for way, want in ((w, s["upper"]), (second, s["lower"])):
+            if rated.get(way) != want:
+                bad.append(f"{way}: way_ratings has {rated.get(way)}, planned {want}")
+        if R and second not in runs:
+            if w not in runs:
+                bad.append(f"{w}: not on the map")
+                continue
+            away, at, length = cut_place(R, runs[w], s["cut"])
+            if away > ON_LINE or min(at, length - at) < END:
+                bad.append(f"{w}: the cut is {away:.0f} m from the run and {at:.0f} m along its {length:.0f} m")
+    for way, want in q["easier"].items():
+        if not any(str(c.get("way")) == way and c.get("to") == want for c in changes):
+            bad.append(f"{way}: no \"changes\" entry to {want}, so check_easier.py would stop the push")
+    for way, want in q["pins"].items():
+        if rated.get(way) != want:
+            bad.append(f"{way}: must stay at {want}, way_ratings has {rated.get(way)}")
+    for way, name in q["names"].items():
+        if (cfg.get("way_names") or {}).get(way) != name:
+            bad.append(f"{way}: way_names does not call it {name}")
+    return bad, note
+
+
+def after(rid, q):
+    """Problems on the rebuilt map in public/data."""
+    R, off = load("public", "data", rid, "resort.json"), load("tools", "official", f"{rid}.json") or {}
+    if not R:
+        return ["map not in public/data"], []
+    colour, bad = off.get("scheme") == "colour", []
+    runs = {str(T.get("osm")): T for T in R["trails"]}
+    want = {**q["easier"], **q["pins"]}
+    for s in q["splits"]:
+        w, second = str(s["way"]), str(SECOND + s["way"])
+        want.update({w: s["upper"], second: s["lower"]})
+        if w in runs and second in runs and runs[w]["top"] + runs[w]["bot"] <= runs[second]["top"] + runs[second]["bot"]:
+            bad.append(f"{w}: OpenStreetMap draws it uphill, so its first part is the lower one: swap the two ratings (and "
+                       "names, and the \"changes\" entries), then rebuild")
+    for way, v in want.items():
+        if way not in runs:
+            bad.append(f"{way}: not on the rebuilt map")
+        elif shown(runs[way], colour) != v:
+            bad.append(f"{way}: shows {shown(runs[way], colour)}, planned {v}")
+    for way, name in q["names"].items():
+        if way not in runs or runs[way].get("name") != name:
+            bad.append(f"{way}: not called {name}")
+    return bad, []
+
+
+def main(args):
+    built, ids = "--built" in args, [a for a in args if not a.startswith("--")]
+    queue = load("tools", "bulk", "rebuild-queue.json")
+    unknown = [i for i in ids if i not in queue]
+    if unknown or built and not ids:
+        sys.exit(f"not in rebuild-queue.json: {', '.join(unknown)}" if unknown else __doc__)
+    failed = 0
+    for rid in ids or queue:
+        bad, note = (after if built else before)(rid, queue[rid])
+        failed += bool(bad)
+        print(f"{'WRONG' if bad else 'ok   '} {rid}" + "".join(f"\n      {x}" for x in bad + note))
+    print(f"{len(ids or queue) - failed} of {len(ids or queue)} right" + ("" if built else "; the maps are not rebuilt yet"))
+    return failed
+
+
+if __name__ == "__main__":
+    sys.exit(1 if main(sys.argv[1:]) else 0)

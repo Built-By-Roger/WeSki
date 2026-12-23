@@ -1,0 +1,485 @@
+{
+ "arosa-lenzerheide": {
+  "splits": [
+   {
+    "way": 30421076,
+    "cut": [
+     9.573417,
+     46.742613
+    ],
+    "at_m": 350,
+    "len_m": 3278,
+    "upper": 2,
+    "lower": 1,
+    "run": "Crapera"
+   }
+  ],
+  "easier": {
+   "20030421076": 1
+  },
+  "pins": {},
+  "names": {}
+ },
+ "belle-neige": {
+  "splits": [
+   {
+    "way": 360610273,
+    "cut": [
+     -74.219759,
+     46.00238
+    ],
+    "at_m": 282,
+    "len_m": 593,
+    "upper": 3,
+    "lower": 1,
+    "run": "Blizzard"
+   }
+  ],
+  "easier": {
+   "20360610273": 1
+  },
+  "pins": {},
+  "names": {}
+ },
+ "l-audibergue": {
+  "splits": [
+   {
+    "way": 549563250,
+    "cut": [
+     6.785406,
+     43.757312
+    ],
+    "at_m": 326,
+    "len_m": 587,
+    "upper": 2,
+    "lower": 1,
+    "run": "L'Aiglon"
+   }
+  ],
+  "easier": {
+   "20549563250": 1
+  },
+  "pins": {},
+  "names": {}
+ },
+ "charmant-hiuchi-snow": {
+  "splits": [
+   {
+    "way": 455177724,
+    "cut": [
+     138.069218,
+     36.994943
+    ],
+    "at_m": 648,
+    "len_m": 809,
+    "upper": 3,
+    "lower": 2,
+    "run": "メール"
+   }
+  ],
+  "easier": {
+   "20455177724": 2
+  },
+  "pins": {},
+  "names": {}
+ },
+ "brunni-haggenegg": {
+  "splits": [
+   {
+    "way": 723894019,
+    "cut": [
+     8.698895,
+     47.045597
+    ],
+    "at_m": 289,
+    "len_m": 887,
+    "upper": 1,
+    "lower": 2,
+    "run": "MR-Verbindungspiste"
+   }
+  ],
+  "easier": {
+   "723894019": 1
+  },
+  "pins": {},
+  "names": {}
+ },
+ "champorcher": {
+  "splits": [
+   {
+    "way": 910512594,
+    "cut": [
+     7.58659,
+     45.611396
+    ],
+    "at_m": 198,
+    "len_m": 304,
+    "upper": 3,
+    "lower": 1,
+    "run": "Competizione Variante 3 (upper end of 19)"
+   },
+   {
+    "way": 298433876,
+    "cut": [
+     7.590269,
+     45.611925
+    ],
+    "at_m": 294,
+    "len_m": 383,
+    "upper": 1,
+    "lower": 2,
+    "run": "Baby Laris"
+   }
+  ],
+  "easier": {
+   "20910512594": 1,
+   "298433876": 1
+  },
+  "pins": {},
+  "names": {}
+ },
+ "gorny-vozdukh-mountain-air": {
+  "splits": [
+   {
+    "way": 529075605,
+    "cut": [
+     142.78725,
+     46.957748
+    ],
+    "at_m": 667,
+    "len_m": 1785,
+    "upper": 3,
+    "lower": 2,
+    "run": "Динамо"
+   }
+  ],
+  "easier": {
+   "20529075605": 2,
+   "529075585": 2
+  },
+  "pins": {},
+  "names": {}
+ },
+ "mount-cheeseman": {
+  "splits": [
+   {
+    "way": 491843949,
+    "cut": [
+     171.667215,
+     -43.154503
+    ],
+    "at_m": 43,
+    "len_m": 331,
+    "upper": 2,
+    "lower": 1,
+    "run": "Shamus' Way"
+   }
+  ],
+  "easier": {
+   "20491843949": 1
+  },
+  "pins": {},
+  "names": {}
+ },
+ "kreischberg": {
+  "splits": [
+   {
+    "way": 61732908,
+    "cut": [
+     14.057597,
+     47.064911
+    ],
+    "at_m": 298,
+    "len_m": 844,
+    "upper": 2,
+    "lower": 3,
+    "run": "unnamed, 9 and 11 at the Rosenkranz lift"
+   }
+  ],
+  "easier": {
+   "61732908": 2
+  },
+  "pins": {},
+  "names": {}
+ },
+ "mount-hotham": {
+  "splits": [],
+  "easier": {
+   "777215219": 2,
+   "778513089": 2,
+   "777215217": 2,
+   "777609333": 2
+  },
+  "pins": {},
+  "names": {
+   "76537011": "Initiation"
+  }
+ },
+ "les-deux-alpes": {
+  "splits": [],
+  "easier": {},
+  "pins": {
+   "30483356": 3
+  },
+  "names": {}
+ },
+ "la-thuile": {
+  "splits": [],
+  "easier": {
+   "262734346": 3
+  },
+  "pins": {
+   "47796078": 2,
+   "242846674": 2
+  },
+  "names": {}
+ },
+ "rosa-khutor": {
+  "splits": [],
+  "easier": {
+   "556477374": 0,
+   "556477378": 0
+  },
+  "pins": {},
+  "names": {}
+ },
+ "center-kopaonik": {
+  "splits": [],
+  "easier": {
+   "100376466": 1,
+   "1036996992": 1
+  },
+  "pins": {},
+  "names": {}
+ },
+ "pajarito-mountain": {
+  "splits": [],
+  "easier": {
+   "331240153": 1
+  },
+  "pins": {},
+  "names": {}
+ },
+ "turracher-hohe": {
+  "splits": [],
+  "easier": {
+   "50492661": 1
+  },
+  "pins": {},
+  "names": {}
+ },
+ "mont-ripley": {
+  "splits": [],
+  "easier": {
+   "997586590": 0
+  },
+  "pins": {},
+  "names": {}
+ },
+ "obertauern": {
+  "splits": [],
+  "easier": {
+   "1355943054": 1
+  },
+  "pins": {},
+  "names": {}
+ },
+ "hintertuxer-gletscher": {
+  "splits": [],
+  "easier": {
+   "4388466": 1,
+   "107405340": 2
+  },
+  "pins": {},
+  "names": {}
+ },
+ "pralognan-la-vanoise": {
+  "splits": [],
+  "easier": {
+   "30746791": 0
+  },
+  "pins": {},
+  "names": {}
+ },
+ "brentonico": {
+  "splits": [],
+  "easier": {
+   "1047165602": 3
+  },
+  "pins": {},
+  "names": {}
+ },
+ "krvavec": {
+  "splits": [],
+  "easier": {
+   "1116078658": 2
+  },
+  "pins": {},
+  "names": {}
+ },
+ "porcupine-mountains-winter-sports-comple": {
+  "splits": [],
+  "easier": {
+   "1219076323": 1
+  },
+  "pins": {},
+  "names": {}
+ },
+ "marunuma-kogen": {
+  "splits": [],
+  "easier": {
+   "1469809040": 0
+  },
+  "pins": {},
+  "names": {}
+ },
+ "al-skisenter": {
+  "splits": [],
+  "easier": {
+   "267731873": 3,
+   "267731875": 3
+  },
+  "pins": {},
+  "names": {}
+ },
+ "arai-snow": {
+  "splits": [],
+  "easier": {
+   "226631706": 3,
+   "1531338344": 3
+  },
+  "pins": {},
+  "names": {}
+ },
+ "resort-nizhny-novgorod": {
+  "splits": [],
+  "easier": {
+   "476941889": 1,
+   "476941887": 1,
+   "476941890": 1,
+   "476941891": 0,
+   "1243584834": 0,
+   "476941883": 2,
+   "1243584836": 2,
+   "1243584835": 2,
+   "1243584831": 3,
+   "476941892": 0
+  },
+  "pins": {},
+  "names": {}
+ },
+ "solnechnaya-dolina-sunny-valley": {
+  "splits": [],
+  "easier": {
+   "139831520": 1,
+   "1355359817": 1,
+   "139831522": 1,
+   "1355359824": 1,
+   "1355359823": 1,
+   "1355416012": 2
+  },
+  "pins": {},
+  "names": {}
+ },
+ "resort-liaoning-ab0f23": {
+  "splits": [],
+  "easier": {
+   "1354183486": 0
+  },
+  "pins": {},
+  "names": {}
+ },
+ "didveli": {
+  "splits": [],
+  "easier": {
+   "1253645539": 2,
+   "1476597708": 3
+  },
+  "pins": {},
+  "names": {}
+ },
+ "bila-bila": {
+  "splits": [],
+  "easier": {
+   "309933288": 1,
+   "668870077": 1
+  },
+  "pins": {},
+  "names": {}
+ },
+ "kolasin-1600": {
+  "splits": [],
+  "easier": {
+   "1132602191": 1
+  },
+  "pins": {},
+  "names": {}
+ },
+ "resort-murmansk": {
+  "splits": [],
+  "easier": {
+   "1339917334": 1
+  },
+  "pins": {},
+  "names": {}
+ },
+ "engelberg-titlis": {
+  "splits": [],
+  "easier": {
+   "29385234": 2,
+   "31889228": 2,
+   "49998525": 2,
+   "106059242": 2
+  },
+  "pins": {},
+  "names": {}
+ },
+ "tahko": {
+  "splits": [],
+  "easier": {
+   "49782673": 2
+  },
+  "pins": {},
+  "names": {}
+ },
+ "3-5-3-5-pigadia": {
+  "splits": [],
+  "easier": {
+   "136634118": 1
+  },
+  "pins": {},
+  "names": {}
+ },
+ "geilo-viken-5acf20": {
+  "splits": [],
+  "easier": {
+   "1536589024": 0
+  },
+  "pins": {},
+  "names": {}
+ },
+ "fageralm": {
+  "splits": [],
+  "easier": {
+   "196680329": 1
+  },
+  "pins": {},
+  "names": {}
+ },
+ "lost-trail": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {
+   "473192008": "Bill's Bluff"
+  }
+ },
+ "bald-mountain": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {
+   "923545052": "Cliff's Trail"
+  }
+ }
+}

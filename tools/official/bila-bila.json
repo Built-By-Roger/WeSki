@@ -21,5 +21,25 @@
  },
  "runs_note": "Zelená (the green one) is only a name: the resort lists it as středně těžká and draws it red, as on live. Středně těžká is red and lehká is blue.",
  "held_changes": "Easier than live, for the rebuild: Jižní I. (309933288, 399 m) and Lyžařská škola (668870077, 87 m) are red on live as our own guesses; the resort lists every run on the south side and in the children's park as lehká (blue).",
- "changes": []
+ "changes": [
+  {
+   "run": "Jižní I.",
+   "way": "309933288",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's run list: every run on the south side is lehká (blue); the live red was our own guess",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "Lyžařská škola",
+   "way": "668870077",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's run list: every run in the children's park is lehká (blue); the live red was our own guess",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  }
+ ],
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

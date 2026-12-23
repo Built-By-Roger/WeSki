@@ -19,5 +19,19 @@
  "runs_note": "Nothing on the live map is easier than the resort's rating",
  "held_changes": "Skiweg Jägerlift 196680329 is red on the live map and blue (2a) at the resort: easier, so only with the rebuild",
  "not_on_map_note": "Atomic Teststrecke and permanente Rennstrecke are not in the legend and stay red as on live. Indianerland, Tiere im Fagerwald and Wikingerland are taken to be the children's routes 10 to 12 (blue, as live)",
- "changes": []
+ "changes": [
+  {
+   "run": "Skiweg Jägerlift",
+   "way": "196680329",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's panorama with its typed legend: 2a Skiweg Jägerlift, blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  }
+ ],
+ "way_ratings": {
+  "196680329": 1
+ },
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

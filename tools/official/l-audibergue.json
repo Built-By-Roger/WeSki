@@ -141,6 +141,20 @@
    "date": "2026-12-23",
    "method": "typed name; made harder",
    "first_read_by": "hand-check session"
+  },
+  {
+   "run": "L'Aiglon (lower part)",
+   "way": "20549563250",
+   "from": 2,
+   "to": 1,
+   "source": "the operator's trail map (stations-greolieres-audibergue.com, plan des pistes, Mouliere-ski-1, uploaded 2022-12 and still the one on its page) with the letters and names on that page: green, blue, red and black: red J down to the foot of the Lavandes lift line, blue E below it",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Way cut in two in the config (split_ways)"
   }
- ]
+ ],
+ "way_ratings": {
+  "549563250": 2,
+  "20549563250": 1
+ },
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file and split_ways in the config; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

@@ -190,5 +190,26 @@
   "727157706": 4,
   "44225706": 2
  },
- "way_ratings_note": "727157705 and 727157706 (refs 19a and 19b, Gvozdac): the resort's list marks them f.ride, Teška, and OpenStreetMap tags them expert (freeride), so they stay ski routes, the harder reading, rather than black. 44225706 (ref 12a, Gobelja relej): the list says 12a is blue, but OpenStreetMap seems to carry 12 and 12a the other way round from the trail map, and the 1600 px trail map is too small to settle which piece is blue, so it is kept red, the harder reading (2026-12-22)"
+ "way_ratings_note": "727157705 and 727157706 (refs 19a and 19b, Gvozdac): the resort's list marks them f.ride, Teška, and OpenStreetMap tags them expert (freeride), so they stay ski routes, the harder reading, rather than black. 44225706 (ref 12a, Gobelja relej): the list says 12a is blue, but OpenStreetMap seems to carry 12 and 12a the other way round from the trail map, and the 1600 px trail map is too small to settle which piece is blue, so it is kept red, the harder reading (2026-12-22)",
+ "changes": [
+  {
+   "run": "unnamed, number 22",
+   "way": "100376466",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's list: 22 Mašinac, blue; matched by its number",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "unnamed, number 22",
+   "way": "1036996992",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's list: 22 Mašinac, blue; matched by its number",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  }
+ ],
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

@@ -87,6 +87,15 @@
    "source": "Pajarito's own live trail list (www.pajarito.ski/weather-conditions-webcams/lifts-and-trails/, read 2026-12-22): Lower Lumberyard, blue; Pajarito's own winter trail map 2024 (Pajarito-Trail-Map_2024.pdf on www.pajarito.ski/trail-maps/): blue line from the top of the Beginner lift down.",
    "date": "2026-12-22",
    "method": "typed list with its own name for this part, and the map's line; made easier"
+  },
+  {
+   "run": "Lumberyard (Lower Lumberyard)",
+   "way": "331240153",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's list: Lower Lumberyard, blue; its map draws the line blue below the top of the Beginner chair",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
   }
  ],
  "held_changes": [
@@ -104,5 +113,6 @@
   }
  ],
  "missing_note": "On both resort sources, not named on our map: Bob's Bowl, Porcupine Park, Three Fingers and Oops (black; tree and glade areas; Oops has no symbol on the map), Milt's Meadow (blue), Bread & Butter, East Road, Oxbow Road and West Road (green). Some may be unnamed lines we already have (331240120 lies where the map draws Bread & Butter, green on both). Lower East Mushroom (blue) is on the list only. The map's 'Mushroom' is the shared lower part of East and West Mushroom, not a run of its own. Learning Zone (green) is the Magic Carpet slope.",
- "lifts_source": "Pajarito's own live trail list (www.pajarito.ski/weather-conditions-webcams/lifts-and-trails/, read 2026-12-22)"
+ "lifts_source": "Pajarito's own live trail list (www.pajarito.ski/weather-conditions-webcams/lifts-and-trails/, read 2026-12-22)",
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

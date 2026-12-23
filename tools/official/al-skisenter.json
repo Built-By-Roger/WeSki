@@ -34,6 +34,25 @@
    "date": "2026-12-23",
    "method": "name match on the list, length fits; the map of 2015 draws this part red, the harder is kept",
    "first_read_by": "hand-check session"
+  },
+  {
+   "run": "Svartebergløypa",
+   "way": "267731873",
+   "from": 4,
+   "to": 3,
+   "source": "the ski centre's typed run list: black, not a ski route",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "Kuleløypa",
+   "way": "267731875",
+   "from": 4,
+   "to": 3,
+   "source": "the ski centre's typed run list: black, not a ski route",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
   }
- ]
+ ],
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

@@ -3,9 +3,22 @@
  "fetched": "2026-12-23",
  "scheme": "colour",
  "runs": {},
- "way_ratings": {},
+ "way_ratings": {
+  "136634118": 1
+ },
  "held_changes": "136634118 (522 m) is Φίλιππος 2, which the resort lists as easy and paints blue; our map has it red. Both readers agree. Easier, so only at the rebuild.",
  "runs_note": "No line on our map is easier than on the resort's: 136634092 Φίλιππος 1 black, 136634090 Αριστοτέλης red, 136634106 Λούκι red, 136634121 Παράδεισος 1 blue, 136634116 Παράδεισος 2 green, 136634100 the unnamed black link, 136634109 and 136634110 red, the cross links blue. Παράδεισος 1 is listed as easy/difficult (Εύκολη/Δύσκολη) and described as a blue run of medium difficulty. 136634104 beside the chair lift could not be matched to one painted line; everything painted around it is blue, as on our map.",
  "not_on_map_note": "The resort writes that Φίλιππος 1 has been out of use in recent years.",
- "changes": []
+ "changes": [
+  {
+   "run": "unnamed (Φίλιππος 2)",
+   "way": "136634118",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's list calls Φίλιππος 2 easy and its map paints it blue; both readers placed it here",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  }
+ ],
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

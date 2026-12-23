@@ -7,13 +7,14 @@
   "198419775": 2,
   "723894020": 2,
   "723894022": 1,
-  "723894019": 2,
+  "723894019": 1,
   "198419772": 1,
   "198419773": 2,
   "198419774": 1,
   "198419776": 1,
   "198419777": 2,
-  "723894021": 2
+  "723894021": 2,
+  "20723894019": 2
  },
  "way_ratings_note": "The plan prints no run names. MR-Verbindungspiste (723894019, 887 m): its upper part, from the lower station of the Nätschberg tow to where the Gummenpiste turns off, is blue on the plan; the rest, towards the cable car, is red. The whole line takes the harder colour until a rebuild can cut it at that junction.",
  "changes": [
@@ -31,6 +32,16 @@
     "by": "a second reader who did not know the first reading",
     "date": "2026-12-23"
    }
+  },
+  {
+   "run": "MR-Verbindungspiste (upper part)",
+   "way": "723894019",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own piste plan (https://www.brunnialpthal.ch/images/karten/pistenplan-brunni-offeneanlagen.jpg), read by eye 2026-12-23: blue from the Nätschberg tow to where the Gummenpiste turns off, red from there towards the cable car",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Way cut in two in the config (split_ways)"
   }
- ]
+ ],
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file and split_ways in the config; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

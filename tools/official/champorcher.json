@@ -23,7 +23,9 @@
   "910512597": 3,
   "910512609": 2,
   "910512594": 3,
-  "298433876": 2
+  "298433876": 1,
+  "20910512594": 1,
+  "20298433876": 2
  },
  "way_ratings_note": "298433890 is named Bosco Variante 3 but is the loop above Bosco, 15 Bosco Var.2 on the map (red, as live); 910512597 is the real 19 Bosco Var.3 (black). 910512609 is 18 Competizione Var.3 (red). 910512594 has that name too, but runs from 19 past the top of the moving carpet: a short black link, then blue; the harder is kept. Baby Laris 298433876 is 1 Campo Scuola (blue), and its last hook to the Laris chair is the red end of 2; the harder is kept. The rebuild can cut both",
  "runs_note": "Gran Comba Variante 2 is the map's 17 Gran Comba Var.1 (the only black branch there)",
@@ -94,6 +96,25 @@
     "by": "blind reader",
     "date": "2026-12-23"
    }
+  },
+  {
+   "run": "Competizione Variante 3 (upper end of 19) (lower part)",
+   "way": "20910512594",
+   "from": 3,
+   "to": 1,
+   "source": "the ski area's map with a named legend (Monterosa Ski, linked by the regional tourist office lovevda.it as Cartina delle piste da sci, file changed 2022-10-20, no season printed): blue, red and black: a black link at the top, blue past the top of the moving carpet",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Way cut in two in the config (split_ways)"
+  },
+  {
+   "run": "Baby Laris (upper part)",
+   "way": "298433876",
+   "from": 2,
+   "to": 1,
+   "source": "the ski area's map with a named legend (Monterosa Ski, linked by the regional tourist office lovevda.it as Cartina delle piste da sci, file changed 2022-10-20, no season printed): blue, red and black: blue Campo Scuola, its last hook to the Laris chair red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Way cut in two in the config (split_ways)"
   }
- ]
+ ],
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file and split_ways in the config; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

@@ -147,8 +147,27 @@
     "by": "blind second reader (likely)",
     "date": "2026-12-23"
    }
+  },
+  {
+   "run": "Slalom",
+   "way": "1253645539",
+   "from": 3,
+   "to": 2,
+   "source": "the operator's run list: Slalom, Advanced (red)",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "Panorama 1",
+   "way": "1476597708",
+   "from": 3,
+   "to": 3,
+   "source": "the operator's run list and map: Panorama 1, black",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
   }
  ],
  "held_changes": "Easier than live, for the rebuild: Slalom 1253645539 (508 m) is black on live, the resort lists Slalom as Advanced (red).",
- "not_on_map_note": "Lado, Oto, Tsakadze and the lower Ski Cross are on the resort's list and not on our map by name. Kokhta and Mitarbi, on the same page, are other areas."
+ "not_on_map_note": "Lado, Oto, Tsakadze and the lower Ski Cross are on the resort's list and not on our map by name. Kokhta and Mitarbi, on the same page, are other areas.",
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

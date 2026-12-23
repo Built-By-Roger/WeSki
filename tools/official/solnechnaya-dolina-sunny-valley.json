@@ -41,6 +41,60 @@
    "source": "Solnechnaya Dolina run list (dolina.su/sitemap/gornolyzhnye-trassy): No. 9 Учебная, 300 m, is blue",
    "date": "2026-12-23",
    "method": "list"
+  },
+  {
+   "run": "Солнечная",
+   "way": "139831520",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's run list in words: blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "Солнечная",
+   "way": "1355359817",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's run list in words: blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "Известная",
+   "way": "139831522",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's run list in words: blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "Северная 1",
+   "way": "1355359824",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's run list in words: blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "Северная 2",
+   "way": "1355359823",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's run list in words: blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "Нулевая",
+   "way": "1355416012",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's run list in words: red",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
   }
  ],
  "way_ratings": {
@@ -49,5 +103,6 @@
   "304966020": 1
  },
  "way_ratings_note": "2026-12-23: Учебная 144790077: No. 9 Учебная, 300 m, is blue; Учебная 304216564: No. 9 Учебная, 300 m, is blue; Учебная 304966020: No. 9 Учебная, 300 m, is blue",
- "kept_note": "2026-12-23: the list has Нулевая red, Известная, Солнечная, Северная 1 and Северная 2 blue; live shows them one step harder, easier with the next rebuild. Ильмен-Тау is not in the list and stays black."
+ "kept_note": "2026-12-23: the list has Нулевая red, Известная, Солнечная, Северная 1 and Северная 2 blue; live shows them one step harder, easier with the next rebuild. Ильмен-Тау is not in the list and stays black.",
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

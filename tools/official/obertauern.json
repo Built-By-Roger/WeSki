@@ -233,5 +233,17 @@
  "lifts_source": "the lift company's open-lifts page (ski-obertauern.at/lifte-pisten/offene-lifte) and the 2026-27 map's lift table, read 2026-12-22: 26 lifts, numbered 01 Zehnerkar to 26 Gamsleiten 2, written here with the map's names (Zehnerkar = Zehnerkarbahn, Gamsleiten 1 = Gamsleitenbahn I, Anger = Angerbahn, and so on). The map's Skischule Koch lift is not on either list; it is drawn on the panorama as a short unnumbered tow (lifts_explained)",
  "lifts_explained": {
   "Skischule Koch": "not on the open-lifts page or the map's lift table (a ski school's own tow), but the 2026 panorama draws a short unnumbered tow beside the Zehnerkar valley station (Die Talstation), where OpenStreetMap has this 33 m lift; shown, as the resort draws it (checked 2026-12-22)"
- }
+ },
+ "changes": [
+  {
+   "run": "unnamed, number 14a",
+   "way": "1355943054",
+   "from": 2,
+   "to": 1,
+   "source": "the lift company's 2026-27 map: number 14a is printed blue",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  }
+ ],
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

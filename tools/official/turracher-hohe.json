@@ -120,6 +120,16 @@
    "source": "turracherhoehe.at piste table: 13 Ländereckabfahrt, mittel",
    "date": "2026-12-22",
    "method": "number and name"
+  },
+  {
+   "run": "1 - Kornock",
+   "way": "50492661",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's list: 1 Kornockabfahrt, leicht (blue); same number",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
   }
- ]
+ ],
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

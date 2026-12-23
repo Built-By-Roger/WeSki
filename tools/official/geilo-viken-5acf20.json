@@ -18,7 +18,8 @@
  },
  "way_ratings": {
   "574089398": 2,
-  "574089397": 2
+  "574089397": 2,
+  "1536589024": 0
  },
  "way_ratings_note": "Vestlialøypa (53): the two resort sources differ on the lower part. The list has the whole run as Middels (red); the trail map draws it red from the top to the crossing with Eivaløypa (52) and blue below, with a sign of its own in each colour. The harder is kept, so both our pieces are red: 574089398 above the crossing, 574089397 below it",
  "runs_note": "The other named runs have the resort's rating on the live map, except Bjødnastigen, which is harder there (see held_changes). The red line beside Toneløypa (65) on the map is the terrain park, not the run",
@@ -43,6 +44,16 @@
    "source": "run list 53: Middels (red); the trail map draws this lower part blue, the harder kept",
    "date": "2026-12-23",
    "method": "typed list, exact name; made harder"
+  },
+  {
+   "run": "Bjødnastigen",
+   "way": "1536589024",
+   "from": 1,
+   "to": 0,
+   "source": "the resort's run list: 50 Bjødnastigen, meget lett (green), and its trail map: green 50",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
   }
- ]
+ ],
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

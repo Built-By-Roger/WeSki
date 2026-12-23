@@ -6,7 +6,8 @@
  "way_ratings": {
   "455177723": 3,
   "455177724": 3,
-  "455177718": 3
+  "455177718": 3,
+  "20455177724": 2
  },
  "way_ratings_note": "455177723 is スノーマン (black). 455177724 is メール: black from the summit to about where the lower crossing of ヴォレー cuts it, red below. Our one line covers both, so the whole line is black until a rebuild can cut it. 455177718 is クール (black, ungroomed).",
  "runs_note": "Read and the same as live: 455177715 ナチュール red (its last stretch back to スノーマン is painted green), 455177719 レーズン red, 455177720 プリンセス black, 455177725 エビアン red, 455177722 and 455177726 ヴォレー green, 455177729 and 455177731 green. The top of 455177720 has no painted line. The hidden lines 455177714, 455177716, 455177717 and 455177721 are the ungroomed areas and stay hidden.",
@@ -55,6 +56,16 @@
     "by": "second reader, who was not told the first reading",
     "date": "2026-12-23"
    }
+  },
+  {
+   "run": "メール (lower part)",
+   "way": "20455177724",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's own course map (https://charmant-hiuchi.jp/gelande/, picture gelande02.jpg), read 2026-12-23: black 上級 above, red 中級 below the lower crossing of the green traverse ヴォレー",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Way cut in two in the config (split_ways)"
   }
- ]
+ ],
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file and split_ways in the config; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

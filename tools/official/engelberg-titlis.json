@@ -87,6 +87,42 @@
    "source": "engelberg.ch Offene Anlagen 2026-12-22: 10 red, 11 black; Pistenplan 2026/27 and 2025/26: red '10' badge and red line from the Jochstock top, 11 black. Way 29385234 tagged advanced; the earlier file had it black",
    "date": "2026-12-22",
    "method": "way_ratings 29385234; made easier on two agreeing resort sources, matched by name, number and start at the lift top; piece check 2026-12-22: the typed list names this exact piste number as intermediate, and the 2026/27 map draws 10 red from the 2564 m Jochstock top over its whole length with one red 10 badge; 11 beside it is black"
+  },
+  {
+   "run": "10 Jochstock - Jochpass",
+   "way": "29385234",
+   "from": 3,
+   "to": 2,
+   "source": "engelberg.ch run list and the piste map: 10 red. The entry above has the old number scale",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "9b Graustock Jochpass - Trübsee",
+   "way": "31889228",
+   "from": 3,
+   "to": 2,
+   "source": "engelberg.ch run list and the piste map: 9b red. The entry above has the old number scale",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "3b Laubersgrat - Rindertitlis",
+   "way": "49998525",
+   "from": 3,
+   "to": 2,
+   "source": "engelberg.ch run list and the piste map: 3b red. The entry above has the old number scale",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "4b Erika Laubersgrat - Rindertitlis",
+   "way": "106059242",
+   "from": 3,
+   "to": 2,
+   "source": "engelberg.ch run list and the piste map: 4b red. The entry above has the old number scale",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
   }
  ],
  "missing_note": "2 Stand - Rindertitlis (Zubringer) and 2d Stand – Rindertitlis (Skiweg), both red, have no run of their own name on our map; the checker counts them found because they read like '2 Stand - Rindertitlis' once the bracket is dropped. They are probably among the unnamed red pieces between Stand and Rindertitlis (ways 31889236, 152013953, 152013959, 106059241, 106096689, all red already). Listed by the resort and not on our map by name: 'Gerschnialp' (20-23, blue) is the beginner area at the Gerschnialp, Eggen and Ponylift drags, drawn as unnamed pieces (most blue; ways 105068750 and 899511610 are red in OpenStreetMap although the resort draws and lists the whole area blue, left red until checked).",
@@ -135,5 +171,6 @@
   "Magic carpet Trübsee": "not on our map (a beginner carpet at Trübsee; OpenStreetMap's carpet there is 'Kinderskilift \"Snowtubing\"', which the config treats as the tubing lift)",
   "Schmugglis Winterland": "not on our map: the conveyor in the Schmugglis Winterland kids' area at Trübsee, drawn on the 2026/27 map"
  },
- "lifts_note": "Map lifts the resort's list does not name: 'Luftseilbahn Trübsee-Stand' (way 23345217): the 2026/27 map draws a cable-car symbol beside the TITLIS Xpress between Trübsee and Stand, but engelberg.ch does not list it; 'Sessellift Trübsee-Rindertitlis' (way 968150754, 1805 to 2073 m): drawn on neither the 2025/26 nor the 2026/27 map and not on engelberg.ch; 'Luftseilbahn Gerschnialp-Trübsee' (way 330855836): not on engelberg.ch, and the maps draw one line from Gerschnialp to Trübsee, the TITLIS Xpress; 'Gletscherlift Rotegg': not on engelberg.ch's list but drawn on both maps as 'Gletscherlift'; 'Kinderskilift \"Snowtubing\"': the tubing lift (engelberg.ch lists 'Trübsee snow park' under further activities). None is hidden here: that needs the owner's decision and a second source for each."
+ "lifts_note": "Map lifts the resort's list does not name: 'Luftseilbahn Trübsee-Stand' (way 23345217): the 2026/27 map draws a cable-car symbol beside the TITLIS Xpress between Trübsee and Stand, but engelberg.ch does not list it; 'Sessellift Trübsee-Rindertitlis' (way 968150754, 1805 to 2073 m): drawn on neither the 2025/26 nor the 2026/27 map and not on engelberg.ch; 'Luftseilbahn Gerschnialp-Trübsee' (way 330855836): not on engelberg.ch, and the maps draw one line from Gerschnialp to Trübsee, the TITLIS Xpress; 'Gletscherlift Rotegg': not on engelberg.ch's list but drawn on both maps as 'Gletscherlift'; 'Kinderskilift \"Snowtubing\"': the tubing lift (engelberg.ch lists 'Trübsee snow park' under further activities). None is hidden here: that needs the owner's decision and a second source for each.",
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

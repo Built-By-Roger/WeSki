@@ -152,6 +152,42 @@
    "source": "the resort's own lift and terrain list (www.mthotham.com.au/mountain/conditions/lifts-terrain, read 2026-12-23): Leap of Faith, double black",
    "date": "2026-12-23",
    "method": "list"
+  },
+  {
+   "run": "The Ridge",
+   "way": "777215219",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's typed terrain list: black",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "Gotcha Ridge",
+   "way": "778513089",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's typed terrain list: black",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "Valley Trail (upper part)",
+   "way": "777215217",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's typed terrain list: black",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "One Tree Hill",
+   "way": "777609333",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's typed terrain list: black",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
   }
  ],
  "runs_note": "Every other run named on the 2025 map and missing from this list keeps its OpenStreetMap rating, which matches the colour drawn on the map. Playground Trail is blue on the map, but the built map keeps OpenStreetMap's red for it (the harder rating, left as it is). Golden Point (OpenStreetMap expert backcountry line east of the ski area) is not drawn on the 2025 map and lies outside its ski-area boundary; only one map was found that shows the area, so it is kept for the owner to decide rather than hidden. To Spargo's And One Tree Hill is the dashed unpatrolled route to One Tree Hill. Inititation in OpenStreetMap is spelt Initiation. 2026-12-23: compared with the resort's own list, 103 names: Valley Trail's lower part (blue) and Leap of Faith (black) were too easy on our map. Frosty Drop is blue in the list and black on the trail map: black kept. Gotcha Ridge, The Ridge, One Tree Hill and the upper part of Valley Trail are double black on our map and single black in the list: that easier change comes with a rebuild.",
@@ -166,5 +202,6 @@
   "778217876": 1,
   "777215219": 2
  },
- "way_ratings_note": "Ridge Run (778217876, blue) and The Ridge (777215219, black) are two runs in the resort's list; the loose name match takes one for the other, so each is pinned to its line."
+ "way_ratings_note": "Ridge Run (778217876, blue) and The Ridge (777215219, black) are two runs in the resort's list; the loose name match takes one for the other, so each is pinned to its line.",
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

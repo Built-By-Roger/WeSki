@@ -24,7 +24,8 @@
  "way_ratings": {
   "491843949": 2,
   "130730878": 2,
-  "491843970": 2
+  "491843970": 2,
+  "20491843949": 1
  },
  "way_ratings_note": "130730878 (Main T-Bar top to Elephant Holes) and 491843970 (Elephant Holes on to the top of Far Out) are unnamed pieces of the one black traverse on the map. Shamus' Way 491843949 is black from the foot of A Basin to where the blue line past Lunch Rock joins it, then blue; the piece covers both, so the harder is kept. The rebuild can cut it there and make the lower part blue",
  "changes": [
@@ -117,6 +118,16 @@
     "by": "blind reader",
     "date": "2026-12-23"
    }
+  },
+  {
+   "run": "Shamus' Way (lower part)",
+   "way": "20491843949",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's trail map (mtcheeseman.co.nz/trail-map, trail-map.jpg, uploaded 2019-06 and still the one on its site): green Easy, blue Moderate, black Most Difficult: black from the foot of A Basin to where the blue line past Lunch Rock joins it, blue below",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Way cut in two in the config (split_ways)"
   }
- ]
+ ],
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file and split_ways in the config; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

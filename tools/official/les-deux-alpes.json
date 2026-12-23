@@ -262,7 +262,10 @@
   }
  ],
  "way_ratings": {
-  "1586547060": 2
+  "1586547060": 2,
+  "30483356": 3
  },
- "way_ratings_note": "The unnamed piece from the end of Descente (red on the Lumiplan bulletin) to the Viking lifts, way 1586547060, was cut off in OpenStreetMap and made blue. It is on neither the bulletin nor a resort page, so it keeps Descente's red (2026-12-23)."
+ "way_ratings_note": "The unnamed piece from the end of Descente (red on the Lumiplan bulletin) to the Viking lifts, way 1586547060, was cut off in OpenStreetMap and made blue. It is on neither the bulletin nor a resort page, so it keeps Descente's red (2026-12-23).",
+ "rebuild_pins_note": "30483356 Chalmette: the middle piece of a black off-piste line, 114 m of drop in 236 m; a rebuild once made it blue because it shares its name tag with the blue Accès Thuit-Crêtes; pinned at the harder rating so that a rebuild does not make it easier.",
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }
