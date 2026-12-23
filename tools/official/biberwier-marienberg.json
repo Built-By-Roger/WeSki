@@ -1,0 +1,62 @@
+{
+ "source": "the resort's own typed list of runs (https://www.bergbahnen-langes.at/winter/anlagen-pisten/) and its piste plan (https://www.bergbahnen-langes.at/media/pistenplan_hd_pdf_wi280x170.jpg), both read 2026-12-23. robots.txt leaves them open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Talabfahrt": 1,
+  "Standardabfahrt": 2,
+  "Knäbleslochabfahrt": 1,
+  "Marienberg-Gratabfahrt": 1,
+  "Jochliftabfahrt": 2,
+  "Almliftabfahrt": 1
+ },
+ "map_names": {
+  "Gratabfahrt": "Marienberg-Gratabfahrt"
+ },
+ "way_ratings": {
+  "1025940950": 4,
+  "1025940957": 2,
+  "1025940954": 2,
+  "1025940962": 2,
+  "1025940963": 2,
+  "1025940970": 2,
+  "1025940958": 1,
+  "1025940955": 1,
+  "1025940961": 1,
+  "331407127": 1
+ },
+ "way_ratings_note": "2 Standardabfahrt (red) runs 1025940957, 1025940954, 1025940962, 1025940963 and ends at the lower station of Marienbergbahn II (1025940970). 3 Knäbleslochabfahrt (blue) runs beside it: 1025940958, 1025940955, 1025940961, 331407127.",
+ "runs_note": "11 Kreuzbodenroute is a ski route in the resort's list, not prepared and without a level. Its lower piece on our map (1025940959, 199 m) looks like the second strand of red run 2 on the plan; it is black on the live map and stays so. Below 1398 m the plan paints red 2 and blue 1 side by side, while our map has one line (1025940965, 331407128); it is the resort's blue run 1 and stays blue.",
+ "changes": [
+  {
+   "run": "",
+   "way": 1025940962,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste plan",
+   "date": "2026-12-23",
+   "method": "plan read by eye",
+   "first_read_by": "this session",
+   "second_read": {
+    "to": 2,
+    "by": "a second reader who did not know the first reading",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "",
+   "way": 1025940970,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste plan",
+   "date": "2026-12-23",
+   "method": "plan read by eye",
+   "first_read_by": "this session",
+   "second_read": {
+    "to": 2,
+    "by": "a second reader who did not know the first reading",
+    "date": "2026-12-23"
+   }
+  }
+ ]
+}
