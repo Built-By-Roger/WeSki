@@ -42,5 +42,63 @@
   "TK AUTAPIE II",
   "TS FONT FREDE",
   "TSD 6 CLOS BERTRAND"
- ]
+ ],
+ "hide": {
+  "Gros Tapy": {
+   "reason": "the Gros Tapy chair and its run: the resort neither lists nor draws them any more; only ski-touring routes go up there",
+   "kind": "not_on_list",
+   "sources": [
+    "the resort's piste bulletin (bulletinv3.lumiplan.pro station seignus), read 2026-12-17: not on it",
+    "the resort's 2026 map with its lift table (www.seignus-allos.fr, plan-pistes-seignus-2026.jpg), read 2026-12-23: Clos Bertrand, Font Frède and Autapie I and II are the only lifts, no run comes down from Le Gros Tapy"
+   ]
+  },
+  "Honoré Caire": {
+   "reason": "a beginners' drag lift the resort neither lists nor draws",
+   "kind": "not_on_list",
+   "sources": [
+    "the resort's piste bulletin (bulletinv3.lumiplan.pro station seignus), read 2026-12-17: 4 lifts, not on it",
+    "the resort's 2026 map with its lift table (www.seignus-allos.fr, plan-pistes-seignus-2026.jpg), read 2026-12-23: not drawn, not in the lift table"
+   ]
+  },
+  "Combe Leo Lacroix": {
+   "reason": "a run from the top of the former Gros Tapy chair",
+   "kind": "not_on_list",
+   "sources": [
+    "the resort's piste bulletin (bulletinv3.lumiplan.pro station seignus), read 2026-12-17: not on it",
+    "the resort's 2026 map with its lift table (www.seignus-allos.fr, plan-pistes-seignus-2026.jpg), read 2026-12-23: not drawn"
+   ]
+  },
+  "Valcibière": {
+   "reason": "a run from the top of the former Gros Tapy chair",
+   "kind": "not_on_list",
+   "sources": [
+    "the resort's piste bulletin (bulletinv3.lumiplan.pro station seignus), read 2026-12-17: not on it",
+    "the resort's 2026 map with its lift table (www.seignus-allos.fr, plan-pistes-seignus-2026.jpg), read 2026-12-23: no run drawn; a ski-touring route (Voie Lactée) comes down there"
+   ]
+  },
+  "way 1426649537": {
+   "reason": "an unnamed piece from the top of the former Gros Tapy chair",
+   "kind": "not_on_list",
+   "sources": [
+    "the resort's piste bulletin (bulletinv3.lumiplan.pro station seignus), read 2026-12-17: not on it",
+    "the resort's 2026 map with its lift table (www.seignus-allos.fr, plan-pistes-seignus-2026.jpg), read 2026-12-23: not drawn"
+   ]
+  },
+  "way 277427527": {
+   "reason": "an unnamed piece reached only from the former Valcibière run",
+   "kind": "not_on_list",
+   "sources": [
+    "the resort's piste bulletin (bulletinv3.lumiplan.pro station seignus), read 2026-12-17: not on it",
+    "the resort's 2026 map with its lift table (www.seignus-allos.fr, plan-pistes-seignus-2026.jpg), read 2026-12-23: no run drawn"
+   ]
+  },
+  "way 1426649536": {
+   "reason": "an unnamed piece between the former runs from the Gros Tapy chair",
+   "kind": "not_on_list",
+   "sources": [
+    "the resort's piste bulletin (bulletinv3.lumiplan.pro station seignus), read 2026-12-17: not on it",
+    "the resort's 2026 map with its lift table (www.seignus-allos.fr, plan-pistes-seignus-2026.jpg), read 2026-12-23: not drawn"
+   ]
+  }
+ }
 }

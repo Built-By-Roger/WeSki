@@ -172,5 +172,23 @@
   "Schmugglis Winterland": "not on our map: the conveyor in the Schmugglis Winterland kids' area at Trübsee, drawn on the 2026/27 map"
  },
  "lifts_note": "Map lifts the resort's list does not name: 'Luftseilbahn Trübsee-Stand' (way 23345217): the 2026/27 map draws a cable-car symbol beside the TITLIS Xpress between Trübsee and Stand, but engelberg.ch does not list it; 'Sessellift Trübsee-Rindertitlis' (way 968150754, 1805 to 2073 m): drawn on neither the 2025/26 nor the 2026/27 map and not on engelberg.ch; 'Luftseilbahn Gerschnialp-Trübsee' (way 330855836): not on engelberg.ch, and the maps draw one line from Gerschnialp to Trübsee, the TITLIS Xpress; 'Gletscherlift Rotegg': not on engelberg.ch's list but drawn on both maps as 'Gletscherlift'; 'Kinderskilift \"Snowtubing\"': the tubing lift (engelberg.ch lists 'Trübsee snow park' under further activities). None is hidden here: that needs the owner's decision and a second source for each.",
- "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
+ "hide": {
+  "Luftseilbahn Gerschnialp-Trübsee": {
+   "reason": "the old cable car (OpenStreetMap way 330855836): the resort's maps draw one line from Gerschnialp to Trübsee, the TITLIS Xpress",
+   "kind": "not_on_list",
+   "sources": [
+    "the resort's own list of open facilities (www.engelberg.ch/en/open-trails), read 2026-12-22: not on it",
+    "the resort's piste maps 2025/26 and 2026/27, read 2026-12-22: not drawn"
+   ]
+  },
+  "Sessellift Trübsee-Rindertitlis": {
+   "reason": "a chair (OpenStreetMap way 968150754) the resort neither lists nor draws",
+   "kind": "not_on_list",
+   "sources": [
+    "the resort's own list of open facilities (www.engelberg.ch/en/open-trails), read 2026-12-22: not on it",
+    "the resort's piste maps 2025/26 and 2026/27, read 2026-12-22: not drawn"
+   ]
+  }
+ }
 }

@@ -157,6 +157,22 @@
     "Skipass Alto Sangro map of October 2021 (skimap.org map 21675), read 2026-12-22: the same, no such lift or runs drawn or listed"
    ],
    "kind": "not_on_map"
+  },
+  "Seggiovia Pino Solitario": {
+   "reason": "a chair (OpenStreetMap way 94132516) the resort neither lists nor draws; the gondola B2 Vallone - Crete Rosse starts at the same base",
+   "kind": "not_on_list",
+   "sources": [
+    "Alto Sangro Skipass map, November 2026, with its typed lift list (roccaraso.net), read 2026-12-23: neither drawn nor listed",
+    "Alto Sangro Skipass winter map 2025, read 2026-12-15: the same 23 lifts, not this one"
+   ]
+  },
+  "Lago d'Avoli - Orso": {
+   "reason": "a drag lift (OpenStreetMap way 238165597) the resort neither lists nor draws",
+   "kind": "not_on_list",
+   "sources": [
+    "Alto Sangro Skipass map, November 2026, with its typed lift list (roccaraso.net), read 2026-12-23: neither drawn nor listed",
+    "Alto Sangro Skipass winter map 2025, read 2026-12-15: the same 23 lifts, not this one"
+   ]
   }
  },
  "runs_note": "The 2025 list renamed many runs; the 2021 list shows the older names OpenStreetMap still uses (V.d.G. - Costa Fredda for 3, Tornante Racc. for 10, Nera Rocce Bianche for 14, Azzurra M. Greco for 15, Rossa Le Aquile for 18, Valle Verde 1 Dx - Napoli, 2 Dx - Canale, 2 Sx - Stazzo, T.Tesoro - Mammellone, and so on), and every number keeps its colour between the two editions. Two OpenStreetMap blues are red on both lists and are made red: V.d.G. Costa Fredda (3) and Tornante Raccordo (10). Other runs checked by position on the map agree with OpenStreetMap's colour, or OpenStreetMap is harder (Cielo Azzurro, the map's red 71 Cielo Alto). Diga (red in OpenStreetMap, by Monte Pratello) may be the service route Del Lago; kept as it is. Orsetto and the Baby Orsetto lift lie north of Lago d'Avoli, where the map's restaurant box covers the picture: kept, for the owner to look at. Deviazione Tunnel is a short link at the Valle delle Gravare base. The Heidi lift and its runs Peter and Furetto are on neither map: hidden.",
