@@ -1,0 +1,33 @@
+{
+ "source": "karpaczskiarena.pl/routes-and-lifts/ (slope list with descriptions, conditions of 22 December 2026) and its map mapa_zima_stoki_2021_EN.png; robots.txt open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Euro": 2,
+  "Jan": 1,
+  "Kopa": 3,
+  "Łącznik do Jana": 1
+ },
+ "way_ratings": {
+  "391768336": 3,
+  "1480155646": 3,
+  "204580683": 1,
+  "204580685": 1,
+  "204580686": 2,
+  "204580688": 1,
+  "204580689": 1,
+  "410275109": 2,
+  "204580684": 1,
+  "204854601": 1,
+  "204165753": 1,
+  "204404330": 1,
+  "204580690": 1,
+  "1451662162": 1,
+  "1230382663": 1
+ },
+ "way_ratings_note": "Read from the map. N1 Z Kopy is black from the Kopa top station past the top of the Jan lift to the crossing with the blue Euro - Jan link, so its last 120 m (way 1480155646, red on live) is black too. N5 Grosik is red (medium on the map; the page says for skilled skiers), N6 Zlotowka, N3 Liczykrupa and the links are blue.",
+ "changes": [
+  "1480155646 Kopa, 120 m, red to black"
+ ],
+ "not_on_map_note": "The red piece of the resort map from the end of N1 down to the Liczykrupa run is not on our map."
+}

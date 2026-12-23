@@ -1,0 +1,33 @@
+{
+ "source": "the resort's course map course2025-2026.png and course list on www.jeunesse-ski.com/02_grende/, read 2026-12-23; robots.txt open (no robots.txt)",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "505797384": 2,
+  "505797386": 2,
+  "505797387": 2,
+  "505797388": 0,
+  "505797392": 0,
+  "505797393": 0,
+  "505797378": 3,
+  "505797379": 3,
+  "505797380": 2,
+  "505797385": 0,
+  "505797377": 3
+ },
+ "changes": [
+  "505797380: green to red"
+ ],
+ "way_ratings_note": "505797380 is 9 Rouge: its number and name are red (intermediate) and the list gives 10 to 23 degrees, but its line is drawn green; the harder. 505797392 and 505797393 are 2 Rose, 505797388 3 Claire, green; 505797386 4 Bent, 505797387 5 El, 505797384 6 Ami, red; 505797377, 505797378 and 505797379 are 7, 8 and 10, black; 505797385 holds the link courses, green: as on live.",
+ "runs_note": "For the next rebuild: the 4th quad lift and its slope are marked closed on the 2025-26 map. Hiding needs a second source.",
+ "unconfirmed": {
+  "505797383": "On the slope of the 4th quad lift, which the resort's map shows as closed (grey, no-entry signs) with no level. Kept as on live.",
+  "505797381": "As 505797383.",
+  "505797382": "The way from the 3rd lift foot to the closed slope of the 4th lift: not on the map. Kept as on live."
+ },
+ "keep_live": {
+  "505797381": 2
+ },
+ "keep_live_note": "505797381: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)"
+}

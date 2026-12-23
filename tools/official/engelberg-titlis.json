@@ -1,5 +1,5 @@
 {
- "source": "engelberg.ch 'Offene Anlagen' / 'Open trails' (www.engelberg.ch/offene-anlagen and www.engelberg.ch/en/open-trails, Engelberg-Titlis Tourismus, the page the resort's piste map points to for the snow report; read 2026-12-22, 'Letzte Aktualisierung 2026.12.22, 14:48'): every piste with number, name and a difficulty icon (pisteleicht easy blue, pistemittel intermediate red, pisteschwer difficult black, talabfahrt valley run with no colour); checked against Engelberg Pistenplan 2026/27 (Engelberg-Titlis Tourismus, PDF made 2026-08-24; skimap.org map 47588, https://files.skimap.org/j1bnrmadhavzs86zsmkr43e8ah2v.pdf, read 2026-12-22): number badges coloured blue, red or black; badge colours classified by script from the PDF's own number text, line colours read by eye, and against the 2025/26 Pistenplan (skimap.org map 37303, PDF made 2025-09-18). titlis.ch refused automated clients (Vercel security checkpoint, HTTP 429, even for robots.txt), so nothing was read there. Intermaps data was not used.",
+ "source": "engelberg.ch 'Offene Anlagen' / 'Open trails' (www.engelberg.ch/offene-anlagen and www.engelberg.ch/en/open-trails, Engelberg-Titlis Tourismus, the page the resort's piste map points to for the snow report; read 2026-12-22, 'Letzte Aktualisierung 2026.12.22, 14:48'): every piste with number, name and a difficulty icon (pisteleicht easy blue, pistemittel intermediate red, pisteschwer difficult black, talabfahrt valley run with no colour); checked against Engelberg Pistenplan 2026/27 (Engelberg-Titlis Tourismus, PDF made 2026-08-24; skimap.org map 47588, https://files.skimap.org/j1bnrmadhavzs86zsmkr43e8ah2v.pdf, read 2026-12-22): number badges coloured blue, red or black; badge colours classified by script from the PDF's own number text, line colours read by eye, and against the 2025/26 Pistenplan (skimap.org map 37303, PDF made 2025-09-18). titlis.ch refused automated clients (Vercel security checkpoint, HTTP 429, even for robots.txt), so nothing was read there.",
  "fetched": "2026-12-22",
  "scheme": "colour",
  "runs": {
@@ -52,7 +52,8 @@
   "49998525": 2,
   "106059242": 2,
   "31889228": 2,
-  "29385234": 2
+  "29385234": 2,
+  "899511609": 1
  },
  "way_ratings_note": "One way at a time, because the name is shared with a black piece. 49998525 '3b Laubersgrat - Rindertitlis' (the lower part, 2305 to 2090 m, after 3a 495219650 from the Laubersgrat top): engelberg.ch lists 3a black, 3b red; the 2026/27 map draws 3 black from the top and red below, with a black and a red '3' badge (script), and the 2025/26 map draws the same black-then-red line. 106059242 '4b Erika Laubersgrat - Rindertitlis' (lower part, 2263 to 2073 m, after 4a 31889234): engelberg.ch 4a black, 4b red; both maps draw 4 black at the top and red below, badges black and red on 2026/27. 31889228 '9b Graustock Jochpass - Trübsee' (lower part, ends at Trübsee 1772 m; 9a 29385232 starts at the Jochpass top): engelberg.ch 9a black, 9b red; both maps draw 9 black from Jochpass past the Graustock and red on the lower part to Trübsee, one black and one red '9' badge. 29385234 '10 Jochstock - Jochpass' (from the Jochstock Xpress top, 2507 m): engelberg.ch 10 red, 11 black; both maps draw 10 red from the Jochstock top with a red '10' badge and 11 black. In each case the map's letters a/b are not printed, so the piece is tied by position: OpenStreetMap's a is the upper and b the lower piece, and the maps' red badge is on the lower piece. The black '10b Jochstock - Jochpass' (106096686, from 2389 m beside the Jochstock lift) is on neither resort source; it keeps black (the name check gives it the harder of 10 and 11).",
  "changes": [
@@ -60,7 +61,7 @@
    "run": "3b Laubersgrat - Rindertitlis",
    "from": 2,
    "to": 1,
-   "source": "engelberg.ch Offene Anlagen 2026-12-22: 3b red (pistemittel icon), 3a black; Engelberg Pistenplan 2026/27 (skimap.org 47588): red badge and red line on the lower part of 3, black above; the 2025/26 map draws the same colours. OpenStreetMap way 49998525 tagged advanced; the Intermaps-based file had it black",
+   "source": "engelberg.ch Offene Anlagen 2026-12-22: 3b red (pistemittel icon), 3a black; Engelberg Pistenplan 2026/27 (skimap.org 47588): red badge and red line on the lower part of 3, black above; the 2025/26 map draws the same colours. OpenStreetMap way 49998525 tagged advanced; the earlier file had it black",
    "date": "2026-12-22",
    "method": "way_ratings 49998525; made easier on two agreeing resort sources (typed list, printed map), piece tied by position; piece check 2026-12-22: the typed list names this exact piste number as intermediate, and the 2026/27 map (200 dpi crop) draws 3 black from the 2450 m Laubersgrat top with a black 3 badge, turning red lower down with a red 3 badge to Rindertitlis: the red part is the lower piece, OpenStreetMap's 3b (2305 to 2090 m; 3a is 2453 to 2305 m)"
   },
@@ -68,7 +69,7 @@
    "run": "4b Erika Laubersgrat - Rindertitlis",
    "from": 2,
    "to": 1,
-   "source": "engelberg.ch Offene Anlagen 2026-12-22: 4b red, 4a black; Pistenplan 2026/27: red badge and line on the lower part of 4, black above (also on 2025/26). Way 106059242 tagged advanced; the Intermaps-based file had it black",
+   "source": "engelberg.ch Offene Anlagen 2026-12-22: 4b red, 4a black; Pistenplan 2026/27: red badge and line on the lower part of 4, black above (also on 2025/26). Way 106059242 tagged advanced; the earlier file had it black",
    "date": "2026-12-22",
    "method": "way_ratings 106059242; made easier on two agreeing resort sources, piece tied by position; piece check 2026-12-22: the typed list names this exact piste number as intermediate, and the 2026/27 map draws 4 black from the 2450 m top (black 4 badge), then red (red 4 badge) to Rindertitlis: the red part is the lower piece, OpenStreetMap's 4b (2263 to 2073 m; 4a is 2452 to 2263 m)"
   },
@@ -76,7 +77,7 @@
    "run": "9b Graustock Jochpass - Trübsee",
    "from": 2,
    "to": 1,
-   "source": "engelberg.ch Offene Anlagen 2026-12-22: 9b red, 9a black; Pistenplan 2026/27 and 2025/26: 9 black from Jochpass, red on the lower part to Trübsee, one badge of each colour. Way 31889228 tagged advanced; the Intermaps-based file had it black",
+   "source": "engelberg.ch Offene Anlagen 2026-12-22: 9b red, 9a black; Pistenplan 2026/27 and 2025/26: 9 black from Jochpass, red on the lower part to Trübsee, one badge of each colour. Way 31889228 tagged advanced; the earlier file had it black",
    "date": "2026-12-22",
    "method": "way_ratings 31889228; made easier on two agreeing resort sources, piece tied by position; piece check 2026-12-22: the typed list names this exact piste number as intermediate, and the 2026/27 map draws 9 black from below Graustock (black 9 badge), then red (red 9 badge) down to Trübsee: the red part is the lower piece, OpenStreetMap's 9b (2014 to 1772 m; 9a is 2199 to 1962 m)"
   },
@@ -84,9 +85,45 @@
    "run": "10 Jochstock - Jochpass",
    "from": 2,
    "to": 1,
-   "source": "engelberg.ch Offene Anlagen 2026-12-22: 10 red, 11 black; Pistenplan 2026/27 and 2025/26: red '10' badge and red line from the Jochstock top, 11 black. Way 29385234 tagged advanced; the Intermaps-based file had it black",
+   "source": "engelberg.ch Offene Anlagen 2026-12-22: 10 red, 11 black; Pistenplan 2026/27 and 2025/26: red '10' badge and red line from the Jochstock top, 11 black. Way 29385234 tagged advanced; the earlier file had it black",
    "date": "2026-12-22",
    "method": "way_ratings 29385234; made easier on two agreeing resort sources, matched by name, number and start at the lift top; piece check 2026-12-22: the typed list names this exact piste number as intermediate, and the 2026/27 map draws 10 red from the 2564 m Jochstock top over its whole length with one red 10 badge; 11 beside it is black"
+  },
+  {
+   "run": "10 Jochstock - Jochpass",
+   "way": "29385234",
+   "from": 3,
+   "to": 2,
+   "source": "engelberg.ch run list and the piste map: 10 red. The entry above has the old number scale",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "9b Graustock Jochpass - Trübsee",
+   "way": "31889228",
+   "from": 3,
+   "to": 2,
+   "source": "engelberg.ch run list and the piste map: 9b red. The entry above has the old number scale",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "3b Laubersgrat - Rindertitlis",
+   "way": "49998525",
+   "from": 3,
+   "to": 2,
+   "source": "engelberg.ch run list and the piste map: 3b red. The entry above has the old number scale",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "4b Erika Laubersgrat - Rindertitlis",
+   "way": "106059242",
+   "from": 3,
+   "to": 2,
+   "source": "engelberg.ch run list and the piste map: 4b red. The entry above has the old number scale",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
   }
  ],
  "missing_note": "2 Stand - Rindertitlis (Zubringer) and 2d Stand – Rindertitlis (Skiweg), both red, have no run of their own name on our map; the checker counts them found because they read like '2 Stand - Rindertitlis' once the bracket is dropped. They are probably among the unnamed red pieces between Stand and Rindertitlis (ways 31889236, 152013953, 152013959, 106059241, 106096689, all red already). Listed by the resort and not on our map by name: 'Gerschnialp' (20-23, blue) is the beginner area at the Gerschnialp, Eggen and Ponylift drags, drawn as unnamed pieces (most blue; ways 105068750 and 899511610 are red in OpenStreetMap although the resort draws and lists the whole area blue, left red until checked).",
@@ -135,5 +172,24 @@
   "Magic carpet Trübsee": "not on our map (a beginner carpet at Trübsee; OpenStreetMap's carpet there is 'Kinderskilift \"Snowtubing\"', which the config treats as the tubing lift)",
   "Schmugglis Winterland": "not on our map: the conveyor in the Schmugglis Winterland kids' area at Trübsee, drawn on the 2026/27 map"
  },
- "lifts_note": "Map lifts the resort's list does not name: 'Luftseilbahn Trübsee-Stand' (way 23345217): the 2026/27 map draws a cable-car symbol beside the TITLIS Xpress between Trübsee and Stand, but engelberg.ch does not list it; 'Sessellift Trübsee-Rindertitlis' (way 968150754, 1805 to 2073 m): drawn on neither the 2025/26 nor the 2026/27 map and not on engelberg.ch; 'Luftseilbahn Gerschnialp-Trübsee' (way 330855836): not on engelberg.ch, and the maps draw one line from Gerschnialp to Trübsee, the TITLIS Xpress; 'Gletscherlift Rotegg': not on engelberg.ch's list but drawn on both maps as 'Gletscherlift'; 'Kinderskilift \"Snowtubing\"': the tubing lift (engelberg.ch lists 'Trübsee snow park' under further activities). None is hidden here: that needs the owner's decision and a second source for each."
+ "lifts_note": "Map lifts the resort's list does not name: 'Luftseilbahn Trübsee-Stand' (way 23345217): the 2026/27 map draws a cable-car symbol beside the TITLIS Xpress between Trübsee and Stand, but engelberg.ch does not list it; 'Sessellift Trübsee-Rindertitlis' (way 968150754, 1805 to 2073 m): drawn on neither the 2025/26 nor the 2026/27 map and not on engelberg.ch; 'Luftseilbahn Gerschnialp-Trübsee' (way 330855836): not on engelberg.ch, and the maps draw one line from Gerschnialp to Trübsee, the TITLIS Xpress; 'Gletscherlift Rotegg': not on engelberg.ch's list but drawn on both maps as 'Gletscherlift'; 'Kinderskilift \"Snowtubing\"': the tubing lift (engelberg.ch lists 'Trübsee snow park' under further activities). None is hidden here: that needs the owner's decision and a second source for each.",
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
+ "hide": {
+  "Luftseilbahn Gerschnialp-Trübsee": {
+   "reason": "the old cable car (OpenStreetMap way 330855836): the resort's maps draw one line from Gerschnialp to Trübsee, the TITLIS Xpress",
+   "kind": "not_on_list",
+   "sources": [
+    "the resort's own list of open facilities (www.engelberg.ch/en/open-trails), read 2026-12-22: not on it",
+    "the resort's piste maps 2025/26 and 2026/27, read 2026-12-22: not drawn"
+   ]
+  },
+  "Sessellift Trübsee-Rindertitlis": {
+   "reason": "a chair (OpenStreetMap way 968150754) the resort neither lists nor draws",
+   "kind": "not_on_list",
+   "sources": [
+    "the resort's own list of open facilities (www.engelberg.ch/en/open-trails), read 2026-12-22: not on it",
+    "the resort's piste maps 2025/26 and 2026/27, read 2026-12-22: not drawn"
+   ]
+  }
+ }
 }

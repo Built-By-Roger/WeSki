@@ -63,5 +63,8 @@
  "open": [
   "Look again when the resort's site is back: Cherry Peak is said to have 38 runs, more than this list or that map shows.",
   "Yard Sale is a single black diamond on the 2023-24 map (two readers agree) but is kept at double black, the level our map had: a map three winters old is not enough to make a run easier. Decide from the resort's next current map."
- ]
+ ],
+ "lifts_explained": {
+  "Stout Heart": "not a lift: the resort's map prints the name beside the Gateway Lift as a run, without a line or colour of its own. The map's three chairs and its carpet are all on ours"
+ }
 }

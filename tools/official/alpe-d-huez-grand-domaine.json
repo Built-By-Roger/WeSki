@@ -201,6 +201,22 @@
     "by": "independent reader agent given only the map crop (green, about 80% sure; possibly drawn as part of the Les Dolines beginner area)",
     "date": "2026-12-20"
    }
+  },
+  {
+   "run": "Variante Poutran",
+   "way": "1219500862",
+   "from": 1,
+   "to": 2,
+   "source": "our terrain",
+   "date": "2026-12-23",
+   "method": "steepness, as a guess"
   }
- ]
+ ],
+ "way_ratings": {
+  "1219500862": 2
+ },
+ "way_ratings_note": "1219500862: 2026-12-23: far too steep for its colour on our terrain; no resort source read, so one level harder, as a guess (steep-missed-ne2.md)",
+ "unconfirmed": {
+  "1219500862": "too steep for its colour; no resort source read yet"
+ }
 }

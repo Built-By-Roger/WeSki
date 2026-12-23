@@ -40,5 +40,8 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "drop_ways": {
+  "21043129": "a second copy of The Canyon (way 22824317): the same run from the same start, mapped twice in 2008"
  }
 }

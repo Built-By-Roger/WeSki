@@ -80,5 +80,24 @@
  "way_names_notes": "2026-12-22: the pieces of 'Sillerenbühl - Sandige Boden - Aebi' below Sandige Boden are the resort's 63b Sandige Boden - Aebi (black); the unnamed carpet at the Bühlberg base is B07 Förderband Bühlberg; the unnamed 119 m surface lift below Aebi is the resort's only small lift there, G06 Kleinskilift Schärmtanne",
  "drop_ways": {
   "1514626685": "E07 Kleinskilift, a 303 m rope tow at 1954-2005 m 2.7 km from the nearest lift of this map: it belongs to the resort's separate Elsigen-Metsch area (E lifts on the live report), not to this map"
- }
+ },
+ "extra_trails": [
+  {
+   "name": "33 Metsch - Bühlberg",
+   "pts": [
+    [7.484022, 46.449002],
+    [7.483693, 46.448953]
+   ],
+   "why": "26 m between ways 475945504 and 475945507 (Route 12 and Route 11): the resort's 2026-27 brochure draws run 33 as one blue line (read 2026-12-23). Leave out if OpenStreetMap has the piece"
+  },
+  {
+   "name": "Sillerenbühl - Geils",
+   "pts": [
+    [7.505786, 46.460481],
+    [7.505769, 46.460104]
+   ],
+   "why": "42 m between ways 608016420 and 236313488: the resort's 2026-27 brochure draws run 60 as one blue line (read 2026-12-23). Leave out if OpenStreetMap has the piece"
+  }
+ ],
+ "keep_traced": ["33 Metsch - Bühlberg", "Sillerenbühl - Geils"]
 }

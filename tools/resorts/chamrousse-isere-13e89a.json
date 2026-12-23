@@ -57,5 +57,16 @@
  ],
  "isolated_notes": {
   "Surface lift": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "extra_trails": [
+  {
+   "name": "La Traversée du Rat",
+   "pts": [
+    [5.881134, 45.119381],
+    [5.881302, 45.119606]
+   ],
+   "why": "28 m between ways 210617648 and 1374698195: the resort's 2026-27 plan draws the run without a break (read 2026-12-23). Leave out if OpenStreetMap has the piece"
+  }
+ ],
+ "keep_traced": ["La Traversée du Rat"]
 }

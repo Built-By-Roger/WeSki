@@ -1,6 +1,6 @@
 {
- "source": "Silver Mountain trail map by James Niehues (skimap.org map 49306, 2026), read by hand from enlarged crops; symbols and line colour",
- "fetched": "2026-12-22",
+ "source": "Silver Mountain trail map 2026 on the resort's own site (silvermt.com/wp-content/uploads/trail-map-2026.webp), compared run by run 2026-12-23: every name read again from the picture; all agree but one. First read from: Silver Mountain trail map by James Niehues (skimap.org map 49306, 2026), read by hand from enlarged crops; symbols and line colour",
+ "fetched": "2026-12-23",
  "runs": {
   "16 to 1": 2,
   "Access Road": 2,
@@ -41,7 +41,7 @@
   "Midway Chair 4 Traverse": 2,
   "Moonshine": 3,
   "Morning Star": 2,
-  "Noah's": 0,
+  "Noah's": 1,
   "North Star": 1,
   "Northern Lights": 1,
   "Paymaster": 1,
@@ -87,5 +87,15 @@
   "Chair 5",
   "Gondola"
  ],
- "runs_note": "Re-read 2026-12-22 by a second reader against the same 2026 Niehues map: 71 of 72 agree. Silver Basin Traverse has no symbol of its own (black line); its stored double black is kept. SOB Cat Track is a blue line with no symbol."
+ "runs_note": "Re-read 2026-12-22 by a second reader against the same 2026 Niehues map: 71 of 72 agree. Silver Basin Traverse has no symbol of its own (black line); its stored double black is kept. SOB Cat Track is a blue line with no symbol.",
+ "changes": [
+  {
+   "run": "Noah's",
+   "from": 0,
+   "to": 1,
+   "source": "Silver Mountain trail map 2026 on the resort's own site (silvermt.com/wp-content/uploads/trail-map-2026.webp): the map has a green dot on the upper part and a blue square with a blue line on the lower part; where it changes is not marked, so the whole run is blue",
+   "date": "2026-12-23",
+   "method": "list"
+  }
+ ]
 }

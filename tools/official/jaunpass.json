@@ -1,0 +1,19 @@
+{
+ "source": "the winter brochure 2026-27 with the piste map, on www.sportbahnen-jaunpass.ch, read 2026-12-23; robots.txt open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "254427194": 1,
+  "254427195": 1,
+  "313545905": 1,
+  "254427816": 2,
+  "313545907": 1,
+  "313545908": 3,
+  "1462899658": 1,
+  "1462899659": 1,
+  "1462899660": 1
+ },
+ "way_ratings_note": "The two runs at the Zügwegen lift are blue. At the Winteregg lift the map draws a blue, a red and, on the other side of the lift, a black run. All as on live.",
+ "changes": []
+}

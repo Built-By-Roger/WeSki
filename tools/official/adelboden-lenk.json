@@ -207,6 +207,22 @@
    "source": "the resort's interactive piste map (infosnow.ch id 62, 2026-12-22) and the 2026-27 brochure map: 24 Sumpfbach red, in this place",
    "date": "2026-12-22",
    "method": "placed by fitting the map's lifts on the resort's map; made harder, never easier"
+  },
+  {
+   "run": "Chuenisbärgli - Bergläger",
+   "way": "475945566",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's interactive piste map (infosnow.ch id 62) and the 2026-27 brochure map: the line is not drawn; 84 and 86 beside its start are red",
+   "date": "2026-12-23",
+   "method": "a guess, made harder only: not drawn, and 25 % or steeper over 50 m",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": null,
+    "result": "not drawn; best guess red",
+    "by": "a helper given only the map and a plan without levels",
+    "date": "2026-12-23"
+   }
   }
  ],
  "same_as": {
@@ -214,5 +230,12 @@
   "55b Rosshubel - Aebi": "Lavey - Aebi - Rehärti",
   "63a Rosshubel - Sandige Boden": "Sillerenbühl - Rosshubel"
  },
- "same_as_note": "OpenStreetMap draws 55, 55a and 55b (all red, Lavey to Stand to Rosshubel to Aebi) as the upper part of one red run, Lavey - Aebi - Rehärti, whose lower part below Aebi is the resort's blue 69 and stays red, the harder; 63 and 63a (red) are the part of Sillerenbühl - Sandige Boden - Aebi above Sandige Boden"
+ "same_as_note": "OpenStreetMap draws 55, 55a and 55b (all red, Lavey to Stand to Rosshubel to Aebi) as the upper part of one red run, Lavey - Aebi - Rehärti, whose lower part below Aebi is the resort's blue 69 and stays red, the harder; 63 and 63a (red) are the part of Sillerenbühl - Sandige Boden - Aebi above Sandige Boden",
+ "way_ratings": {
+  "475945566": 2
+ },
+ "way_ratings_note": "2026-12-23: Not on the resort's map. 475945566 (Chuenisbärgli - Bergläger, 581 m) starts at Höchsthorn, where only the red 84 and 86 leave; 41 % over its steepest 50 m: shown red, as a guess.",
+ "unconfirmed": {
+  "475945566": "not printed on the resort's map; it starts at Höchsthorn, where only red runs leave, and falls 41 % over 50 m"
+ }
 }

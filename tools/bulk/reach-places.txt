@@ -1,0 +1,892 @@
+# The places behind reach-aerial.md (2026-12-23, live maps, rule on main): 462 runs and 141 lifts.
+# A place is one or more runs or lifts of a mountain that lie together. [n] = the mountain's rank by size. Numbers: OpenStreetMap
+# ways, 9000000000 and up drawn by us, #n = position in the map file where there is no number.
+# in: no lift leads to the run. out: no lift can be reached from it. Lifts: top = no run from the top, foot = no run to the foot.
+# In brackets: the script's cause, not a finding. It was right in 22 to 24 of the 30 places of the sample; every
+# "piece missing" in that sample was wrong. The nine faults already in the queue (rows 404 to 412) are listed here too.
+
+## A. On the script alone, not looked at: 158 places, 135 runs, 105 lifts
+
+[41] killington
+    204609682 Highridge: out (long join needed 110-250 m)
+    204609685 Edgemont/Whiffletree: out (ends in a village or at a car park)
+    204609689 Trail Creek: out (ends in a village or at a car park)
+[43] aletsch-arena
+    lift 7847306 Mörel-Greich-Riederalp: top (lift without a run on our map)
+[44] snow-space-salzburg
+    547259409 Skiweg Buchau: out (cannot be told)
+[45] keystone
+    lift 258685915 Tubing Hill: foot (beginner lift or tubing)
+[45] keystone
+    1208688709 Two If By Sea: in (starts above the lifts: on foot)
+    1208688710 Indy Face: in (starts above the lifts: on foot)
+[47] foret-blanche-vars-risoul
+    1492819838 Caribou: out (ends in a village or at a car park)
+[48] sun-peaks
+    1301524804 Skunk: in (starts above the lifts: on foot)
+[53] banff-sunshine-village
+    739168527 Eagle Creek: in (only over a run marked not on the resort map)
+[54] wolf-creek
+    1563872111 4x4: out (long join needed 110-250 m)
+[57] trysil
+    lift 147192693 Rullebånd: top (beginner lift or tubing)
+[67] aspen-snowmass
+    556749594 Split Tree: in (starts above the lifts: on foot)
+    556749595 Long Shot: in (starts above the lifts: on foot)
+    556749592 Rio: in (starts above the lifts: on foot)
+    556749593 A-Line: in (starts above the lifts: on foot)
+[70] snowbasin
+    1125536339 Squirrel: out (cannot be told)
+[72] solden
+    lift 777561186 Surface lift: top (beginner lift or tubing)
+[73] crystal-mountain
+    lift 127126800 Chair 6: top (lift without a run on our map)
+    1169790771 Double Ought's Right: in (cannot be told)
+    1169790772 Hamburger: in (cannot be told)
+    1169790770 Double Ought's Left: in (only over a run marked not on the resort map)
+    9000000000 Campbell Basin: in (cannot be told)
+[73] crystal-mountain
+    386367219 Silver Basin: in (cannot be told)
+    1170420247 Boxcar: in (starts above the lifts: on foot)
+    9000000001 A-Basin: in (cannot be told); out (cannot be told)
+[73] crystal-mountain
+    147773443 Memorial Forest: out (only over a run marked not on the resort map)
+    1170380968 Upper Arwine's: out (only over a run marked not on the resort map)
+[73] crystal-mountain
+    1170413271 Glory Days: in (starts above the lifts: on foot)
+    1170413272 Penny Dawgs: in (starts above the lifts: on foot)
+    1170413269 Brand X: in (starts above the lifts: on foot)
+    1170413270 Pucker's Gulch: in (starts above the lifts: on foot)
+    1170413273 Lower Brand-X Cliff: in (starts above the lifts: on foot)
+[81] panorama-mountain
+    777349962 Outback Ridge: in (starts above the lifts: on foot)
+    777349967 Stinger: in (starts above the lifts: on foot)
+[88] sugar-bowl
+    lift 1570571115 Magic carpet: top+foot (beginner lift or tubing)
+[88] sugar-bowl
+    880756450 Century Club: in (long join needed 110-250 m)
+    880756454 Sherpa Creek: in (long join needed 110-250 m)
+[91] northstar-at-tahoe
+    1593917995 The Glades: out (ends in a village or at a car park)
+[94] bukowina
+    lift 1177219641 Surface lift: top (beginner lift or tubing)
+    lift 1177219642 Surface lift: top (beginner lift or tubing)
+[96] rosa-khutor
+    lift 451858277 Tirol: top (lift without a run on our map)
+[104] bogus-basin-mountain-recreation
+    lift 1239002101 Tubing Hill: top+foot (beginner lift or tubing)
+[105] la-rosiere
+    257135174 Liaison: in (starts above the lifts: on foot)
+    918626862 Fourdaz: in (starts above the lifts: on foot)
+[112] three-summits
+    lift 257784074 Magic carpet: top (beginner lift or tubing)
+[113] mount-washington-alpine
+    66362527 Silhouette: in (cannot be told)
+[123] aspen-highlands
+    1451373493 Canopy Cruiser: in (starts above the lifts: on foot)
+[126] cannon-mountain
+    463133954 North Slope: out (ends in a village or at a car park)
+    776607935 North Slope: out (ends in a village or at a car park)
+[128] adelboden-lenk
+    lift 397784101 Kleinskilift Schärmtanne: top (beginner lift or tubing)
+[128] adelboden-lenk
+    lift 472647099 Kleinskilift Norro: top (beginner lift or tubing)
+[132] schweitzer-mountain
+    328737132 Phineas Forest: in (starts above the lifts: on foot); out (long join needed 110-250 m)
+[135] praz-de-lys-sommand
+    lift 943581693 Piou Piou: top (beginner lift or tubing)
+[135] praz-de-lys-sommand
+    762927908 Les Terrasse: in (long join needed 110-250 m)
+[138] thredbo
+    lift 258814277 Easy Rider T-Bar: foot (beginner lift or tubing)
+[139] zao-onsen
+    lift 309920442 パラダイス第３ペア: top (lift without a run on our map)
+[141] orcieres-merlette
+    lift 1034006879 ESF: top (beginner lift or tubing)
+    lift 1034006880 Clot: top (beginner lift or tubing)
+    lift 1307265470 jardin des neiges: top (beginner lift or tubing)
+[146] idre-fjall
+    lift 29385491 Askeliften 1: top (lift without a run on our map)
+    lift 29385493 Askeliften 2: top (lift without a run on our map)
+[146] idre-fjall
+    lift 1594060115 Nordtransporten: top (lift without a run on our map)
+[148] alyeska
+    929871231 Saddle: in (starts above the lifts: on foot)
+[148] alyeska
+    932527059 Barnyard: in (starts above the lifts: on foot)
+    932527060 Voluptuous Rolls: in (starts above the lifts: on foot)
+    932527061 Blue Lagoon: in (starts above the lifts: on foot)
+    932527062 Chump Change: in (starts above the lifts: on foot)
+    932527063 Rueben's Shoulder: in (starts above the lifts: on foot)
+    932527064 Money 2: in (starts above the lifts: on foot)
+    932527065 Money 1: in (starts above the lifts: on foot)
+    932527066 Zug's Slide: in (starts above the lifts: on foot)
+[149] kirkwood-mountain
+    470460942 KGF: in (cannot be told)
+    470460941 Jeff's Line: in (cannot be told)
+[149] kirkwood-mountain
+    249127131 Covered Wagon: in (starts above the lifts: on foot)
+[151] obertauern
+    1584487425 Kehrkopf: out (ends in a village or at a car park)
+[152] saas-fee
+    lift 155478239 Hannig: top (lift without a run on our map)
+[152] saas-fee
+    lift 529712575 Surface lift: top (beginner lift or tubing)
+[153] falls-creek
+    lift 258833914 The Tube: top (beginner lift or tubing)
+    25463532 Ory's: out (ends in a village or at a car park)
+[156] la-thuile
+    918626854 Tre alta ( World Cup start): in (starts above the lifts: on foot)
+[158] loon
+    461623138 (unnamed run 62): out (ends in a village or at a car park)
+[160] chamrousse-isere-13e89a
+    lift 1256730818 Surface lift: top (beginner lift or tubing)
+[163] whitewater
+    479973444 Trash Traverse: in (starts above the lifts: on foot)
+    881670810 Faceplant: in (starts above the lifts: on foot)
+    881670811 Trash Glades: in (starts above the lifts: on foot)
+[167] rukatunturi-ruka
+    lift 448857070 Surface lift: top (beginner lift or tubing)
+    lift 448857071 Surface lift: top (beginner lift or tubing)
+[172] klappen
+    lift 222617262 Örnen: top (lift without a run on our map)
+[174] loveland-basin
+    624146733 Porcupine Saddle: in (cannot be told)
+    624146734 Wild Child: in (long join needed 110-250 m)
+[174] loveland-basin
+    624124524 Tickler: in (starts above the lifts: on foot)
+    624124525 Field of Dreams: in (starts above the lifts: on foot)
+    624124526 Marmot: in (starts above the lifts: on foot)
+    1047195420 Tickler: in (starts above the lifts: on foot)
+[176] courmayeur
+    lift 322782738 Skyway Monte Bianco: top (lift without a run on our map)
+[177] gerlitzen-alpe
+    1587206563 Skiweg: out (cannot be told)
+    69132082 Skiweg: out (cannot be told)
+[187] belvedere-col-rodella-passo-pordoi
+    lift 4702284 Sass Pordoi: top (lift without a run on our map)
+[191] la-parva
+    793489679 El Don: out (cannot be told)
+[193] groarltal-dorfgastein
+    1185556357 Ortsabfahrt: out (ends in a village or at a car park)
+[194] mount-rose-tahoe
+    534348107 Lowball: out (cannot be told)
+    534348119 Jackpot: out (cannot be told)
+[195] san-martino-di-castrozza-passo-rolle
+    lift 60638450 Prà Nasse: top (beginner lift or tubing)
+    lift 325845143 Prà Nasse: top (beginner lift or tubing)
+[195] san-martino-di-castrozza-passo-rolle
+    lift 39275727 Funivia Rosetta: top (lift without a run on our map)
+[204] bridger-bowl
+    809976810 Timmy's Road: out (cannot be told)
+[211] cardrona-alpine
+    1394843632 Shady Lady: in (starts above the lifts: on foot)
+[211] cardrona-alpine
+    1394843633 WTC: in (starts above the lifts: on foot)
+[211] cardrona-alpine
+    1394843631 Mr. Anderson: in (starts above the lifts: on foot)
+[214] hakuba-happo-one
+    lift 820099808 Jumping Stadium Chair: top (lift without a run on our map)
+[216] hintertuxer-gletscher
+    394469912 1 Schwarze Pfanne: out (ends in a village or at a car park)
+[223] saint-luc-chandolin
+    50538656 Bella-Tola: out (long join needed 110-250 m)
+[226] camelback-mountain
+    lift 256638605 Tubing II: top+foot (beginner lift or tubing)
+    lift 256638606 Tubing I: top (beginner lift or tubing)
+[231] seven-springs-mountain
+    lift 784106978 Magic carpet: top (beginner lift or tubing)
+    lift 1565570999 Magic carpet: top (beginner lift or tubing)
+[236] brighton
+    618578232 Solbright: in (long join needed 110-250 m)
+[237] cypress-mountain
+    lift 866809044 Magic Carpet: top (beginner lift or tubing)
+[254] bormio
+    lift 322899859 Baby 2000: top (lift without a run on our map)
+[255] greek-peak-mountain
+    lift 1018296169 Magic carpet: top+foot (beginner lift or tubing)
+[271] mission-ridge
+    1330305274 Jackson's: in (long join needed 110-250 m)
+[274] cranmore-mountain
+    lift 1017192436 Magic carpet: top (beginner lift or tubing)
+[286] kimberley-alpine
+    lift 101303238 Owl T-Bar: top (beginner lift or tubing)
+[309] kicking-horse
+    316623711 Crazy Legs: in (starts above the lifts: on foot)
+[309] kicking-horse
+    316623716 Home Run: out (ends in a village or at a car park)
+[331] guzet-neige
+    187642050 Liaison Prat: in (starts above the lifts: on foot)
+    337013414 Liaison Prat: in (starts above the lifts: on foot)
+    1454415881 Cristaux: in (starts above the lifts: on foot)
+[339] janske-lazne-cerna-hora
+    lift 382701062 Lučiny: top (beginner lift or tubing)
+    lift 1280339937 Kolínská bouda: top (beginner lift or tubing)
+[340] les-karellis
+    242820838 Lac: in (only over a run marked not on the resort map)
+    1080394939 Lac: out (only over a run marked not on the resort map)
+    1080729165 Lac: in (only over a run marked not on the resort map)
+    1080565113 Lac: out (only over a run marked not on the resort map)
+    1080712168 Lac: out (only over a run marked not on the resort map)
+[341] metabief-mont-d-or
+    400871219 Bois du Roi: out (ends in a village or at a car park)
+[343] scuol-motta-naluns
+    lift 52829691 Tapet magic Sent: top (beginner lift or tubing)
+[349] center-lavarone
+    lift 278118273 Cisk: top (beginner lift or tubing)
+[350] grindelwald-first
+    lift 25076711 Pfingsteggbahn: top (lift without a run on our map)
+    lift 452379608 Surface lift: top+foot (beginner lift or tubing)
+[351] jakobshorn
+    lift 213404322 Bünda: top (lift without a run on our map)
+[358] bergbahnen-disentis
+    1157697594 Cungieri: out (ends in a village or at a car park)
+[381] sorenberg
+    lift 48923363 Luftseilbahn Sörenberg-Brienzer Rothorn: top (lift without a run on our map)
+[391] ishiuchi-maruyama
+    lift 592152120 Lift: top (lift without a run on our map)
+[408] kissing-bridge
+    lift 256594535 Rope Tow 1: top (beginner lift or tubing)
+[417] canaan-valley-west-virginia-231b2f
+    lift 1149328146 Magic carpet: top (beginner lift or tubing)
+    lift 1149328147 Magic carpet: top (beginner lift or tubing)
+[433] sahdag-xizk-kompleksi-shahdag-mountain
+    lift 1300113450 20: top (lift without a run on our map)
+[434] savognin
+    lift 335305827 Kleinskilift Tigignas: top (beginner lift or tubing)
+    818453116 Tigia: in (starts above the lifts: on foot)
+[437] piani-di-bobbio-valtorta-skiarea
+    lift 127008973 Valtorta: top (beginner lift or tubing)
+[465] sasquatch-mountain
+    lift 1240954638 Littlefoot Carpet Lift: top (beginner lift or tubing)
+[468] steinplatte-winklmoosalm
+    lift 51445007 Magic carpet: top (beginner lift or tubing)
+[475] skiareal-benecko
+    lift 397679666 Barka: top (beginner lift or tubing)
+    lift 560824364 Jerie snowtubing: top (beginner lift or tubing)
+[476] vercorin
+    lift 48517321 Téléphérique Chalais - Vercorin: top (lift without a run on our map)
+[476] vercorin
+    764294961 Bisse: out (ends in a village or at a car park)
+[485] pamporovo
+    lift 550363800 Surface lift: top (beginner lift or tubing)
+[492] june-mountain
+    330816180 Carson: in (starts above the lifts: on foot)
+    330857233 Lower Carson: in (starts above the lifts: on foot)
+    1056786421 Carson: in (starts above the lifts: on foot)
+[497] sapporo-teine
+    lift 506729440 Lift: top (lift without a run on our map)
+[527] massanutten
+    lift 1230203954 Lift 1: top (beginner lift or tubing)
+[532] black-mountain-of-maine
+    1443374092 (unnamed run 24): in (starts above the lifts: on foot)
+    1443374093 (unnamed run 25): in (starts above the lifts: on foot)
+    1443374094 (unnamed run 26): in (starts above the lifts: on foot)
+    9000000005 Duck Trap: in (starts above the lifts: on foot)
+    9000000006 Wilson Stream: in (starts above the lifts: on foot)
+    9000000007 St George: in (starts above the lifts: on foot)
+    9000000008 Mousam: in (starts above the lifts: on foot)
+[541] morin-heights
+    903187921 Accès: out (cannot be told)
+    1448133556 Accès: out (cannot be told)
+    1448133557 Accès: out (cannot be told)
+[547] trillevallen
+    lift 1044772373 Surface lift: top (beginner lift or tubing)
+[552] horseshoe-valley
+    lift 1132614105 Magic carpet: top (beginner lift or tubing)
+[559] whitetail
+    lift 1222392101 Magic carpet: top (beginner lift or tubing)
+[575] cima-piazzi-san-colombano
+    116652361 (unnamed run 28): out (long join needed 110-250 m)
+[580] kappl
+    1134830432 (unnamed run 23): in (starts above the lifts: on foot)
+[588] alpe-cermis
+    lift 317776329 Cavalese - Fondovalle: top (lift without a run on our map)
+[603] canyon-red-deer
+    lift 1547290956 Tubing Carpet: foot (beginner lift or tubing)
+[613] monte-pora
+    847819034 (unnamed run 13): out (ends in a village or at a car park)
+    885984537 Raccordo Pozza: out (ends in a village or at a car park)
+[615] wildhaus
+    lift 1557959979 Magic carpet: top (beginner lift or tubing)
+    lift 1557959980 Magic carpet: top (beginner lift or tubing)
+[650] bear-creek-mountain-slopes
+    lift 140402470 Snowtubing Lift: top (beginner lift or tubing)
+[651] chicopee
+    lift 671587758 Magic carpet: top (beginner lift or tubing)
+    lift 671587760 Magic carpet: top (beginner lift or tubing)
+[659] leysin
+    lift 437273698 Magic carpet: top (beginner lift or tubing)
+[669] arolla
+    1024172876 Chemin des Marmottes: out (ends in a village or at a car park)
+[681] val-d-allos-le-seignus
+    1420828286 L'Adret: out (cannot be told)
+[697] soda-springs
+    lift 472036588 Surface lift: top (beginner lift or tubing)
+[707] nordic-mountain
+    lift 256897937 Tubing Lift: top (beginner lift or tubing)
+[711] bike-spicak
+    lift 261441451 Sirotek II: top (beginner lift or tubing)
+    lift 261441461 Sirotek I: top (beginner lift or tubing)
+[724] milzkalns
+    lift 842170434 Surface lift: top (beginner lift or tubing)
+[727] passo-stelvio-stilfserjoch
+    244928601 Livrio - Trincerone: out (long join needed 110-250 m)
+    1132566669 (unnamed run 7): out (long join needed 110-250 m)
+    1416718194 (unnamed run 8): out (cannot be told)
+[744] brunni-holzegg-rotenflue
+    lift 1037918687 Magic carpet: top (beginner lift or tubing)
+[748] haldenkopfle
+    lift 50829341 Rotlachelift: top (beginner lift or tubing)
+[748] haldenkopfle
+    lift 888437463 Kinderlift I: top (beginner lift or tubing)
+[793] mount-lyford-alpine
+    lift 409218692 Terako Extension: foot (lift without a run on our map)
+[806] silichy
+    lift 963423588 Вейк-парк: top (beginner lift or tubing)
+[824] snow-creek
+    lift 256856827 Twister: top (beginner lift or tubing)
+[842] queyras-arvieux
+    lift 477331019 Magic carpet: top (beginner lift or tubing)
+[845] saariselka-laskuttelukeskus-sport-saaris
+    lift 1360886113 Surface lift: top (lift without a run on our map)
+[849] skiareal-horni-domky-lysa-hora
+    lift 1280008263 Surface lift: top (beginner lift or tubing)
+[872] mount-cheeseman
+    130730875 Cockayne: in (starts above the lifts: on foot)
+[872] mount-cheeseman
+    491843967 Gunbarrel: out (ends in a village or at a car park)
+[885] arai-snow
+    1531305349 ヴィレッジロード: out (long join needed 110-250 m)
+    1531336759 ディスカバリー: out (cannot be told)
+[921] le-revard
+    lift 759464827 Observatoire: top (beginner lift or tubing)
+[943] certov-javorniky
+    lift 255022279 Surface lift: top (beginner lift or tubing)
+[946] mount-gull
+    lift 256877705 Surface lift: top (beginner lift or tubing)
+    lift 1318140688 Magic carpet: top (beginner lift or tubing)
+[957] snow-park-oze-tokura
+    lift 503228257 第4ペアリフト: top (lift without a run on our map)
+[963] winsport-canada-olympic-park
+    1487780542 World Cup Mogul Pitch: out (long join needed 110-250 m)
+[988] gerlosstein-hainzenberg
+    lift 956559545 Magic carpet: top (beginner lift or tubing)
+[992] hochwang
+    614133710 Plongga: out (cannot be told)
+    614133716 Plongga: out (ends in a village or at a car park)
+    614133718 Plongga: out (ends in a village or at a car park)
+    963625439 Plongga: out (cannot be told)
+    1348774975 Plongga: out (ends in a village or at a car park)
+[1015] jeizinen
+    lift 61313084 Luftseilbahn Gampel-Jeizinen: top (lift without a run on our map)
+    916938620 Talabfahrt Jeizinen: out (ends in a village or at a car park)
+    916938621 Talabfahrt Jeizinen: out (long join needed 110-250 m)
+    1037908294 Talabfahrt Jeizinen: out (cannot be told)
+[1016] las-araucarias-formerly-llaima
+    366140817 Alemán: out (cannot be told)
+[1019] malyovitsa
+    1537679150 Rajdavitsa Ski Way: out (ends in a village or at a car park)
+[1020] mont-du-lac
+    lift 1364134675 Magic carpet: top (beginner lift or tubing)
+[1031] sonnenbuhl
+    lift 327400058 Tellerlift Genkingen: foot (beginner lift or tubing)
+[1064] severni-svahy
+    lift 1049126530 SKI-BAG: top (beginner lift or tubing)
+[1084] rldal-skisenter
+    543781516 (unnamed run 24): out (ends in a village or at a car park)
+[1089] skiareal-novako
+    lift 136491244 Surface lift: top (beginner lift or tubing)
+[1096] bellwald
+    1148581579 (unnamed run 41): out (long join needed 110-250 m)
+[1109] adelboden-tschentenalp
+    lift 472647099 Kleinskilift Norro: top (beginner lift or tubing)
+[1140] resort-hebei-b2201b
+    lift 1469185665 Lift: top (lift without a run on our map)
+[1151] centrum-drozdovo
+    1028682528 (unnamed run 0): out (ends in a village or at a car park)
+
+## B. Looked at by eye outside the 40 busiest mountains: 87 places (30 random, 57 with a doubtful cause), 221 runs, 21 lifts
+
+[41] killington
+    204693614 Sunrise Trail: out (ends in a village or at a car park)
+    1092907192 Sunrise Trail: out (ends in a village or at a car park)
+[45] keystone
+    1125539514 Tele Trees: in (piece missing 45-110 m)
+[45] keystone
+    1213732412 Bald Mountain Glades: in (cannot be told)
+    1213732406 Christmas Tree: in (piece missing <=45 m)
+    1213732407 The Corral: in (piece missing 45-110 m)
+[45] keystone
+    1213732411 Eagle's Nest: in (starts above the lifts: on foot)
+[46] copper-mountain
+    464848346 Iron Mask: in (long join needed 110-250 m)
+    464848348 Lallarookn: in (cannot be told)
+    1049628817 West Ridge Traverse: in (cannot be told)
+    1049628820 Schaefer's: in (just over the limit)
+[49] les-deux-alpes
+    lift 44626192 Côte Brune: top (lift without a run on our map)
+[52] heavenly
+    313466657 Outer Limits: in (starts above the lifts: on foot)
+    1389656303 Pipeline: in (piece missing 45-110 m)
+    1389656304 Ramarrah: in (starts above the lifts: on foot)
+    1389656309 The Fingers: in (piece missing <=45 m)
+    1389656310 Meadows: in (piece missing 45-110 m)
+[52] heavenly
+    1386306552 The Burn: in (just over the limit)
+[54] wolf-creek
+    1252160853 The Notch: in (direction)
+    1252160854 Staircase Glaes: in (starts above the lifts: on foot)
+    1252160855 Bristle Cone: in (direction)
+    1252160856 Center Pocket: in (starts above the lifts: on foot)
+    1252160857 King Pin: in (starts above the lifts: on foot)
+    1252160859 Lone Tree: in (starts above the lifts: on foot)
+    1252160860 Big Cornice: in (starts above the lifts: on foot)
+    1252160867 Lonesome Cornice: in (starts above the lifts: on foot)
+    1252158276 Sidewinder: in (starts above the lifts: on foot)
+    1563939272 Spooner Hill: in (piece missing 45-110 m)
+    1252155668 Exit Strategy: in (starts above the lifts: on foot)
+    1252160865 Glade C: in (piece missing 45-110 m)
+    1563939281 Erika's Glades: in (piece missing 45-110 m)
+    1563939282 Keith's Glades: in (starts above the lifts: on foot)
+    1563939283 Keith's Glade: in (starts above the lifts: on foot)
+    1583568501 Glade B: in (starts above the lifts: on foot)
+    1583568502 Glade D: in (starts above the lifts: on foot)
+    1583568503 Glade E: in (starts above the lifts: on foot)
+    1583568504 Glade F: in (starts above the lifts: on foot)
+    1583568505 Glade G: in (starts above the lifts: on foot)
+    1583568506 Glade H: in (starts above the lifts: on foot)
+    1583568507 Glade I: in (starts above the lifts: on foot)
+    1583568508 Glade J: in (starts above the lifts: on foot)
+    1583568509 Glade K: in (starts above the lifts: on foot)
+    1252160869 Dos Bailenos: in (starts above the lifts: on foot)
+    1252160870 Tres Amigos: in (starts above the lifts: on foot)
+    1252160871 Max's: in (starts above the lifts: on foot)
+    1252160872 Jiri's: in (starts above the lifts: on foot)
+    1252160873 Elliott's: in (piece missing <=45 m)
+    1252160874 Chi's: in (piece missing <=45 m)
+    1252160875 Zia's: in (piece missing 45-110 m)
+    1252160876 Hayduke's: in (starts above the lifts: on foot)
+    1563629989 Knife Ridge Traverse: in (starts above the lifts: on foot)
+    1583568500 Glade A: in (starts above the lifts: on foot)
+[56] lake-louise
+    1577535104 Brown Cow 1st: in (starts above the lifts: on foot)
+    1577535105 Brown Cow Main: in (piece missing 45-110 m)
+    1577535106 UNC: in (starts above the lifts: on foot)
+    1577535107 North Cornice: in (starts above the lifts: on foot)
+[58] sugarloaf
+    1510195779 Burnt Mountain Snowfields: in (starts above the lifts: on foot)
+[61] arapahoe-basin
+    1213733500 The Cellar: out (cannot be told)
+    778414395 Christmas Trees: out (piece missing 45-110 m)
+    778414399 Janitors Only: out (long join needed 110-250 m)
+    1561869960 Grand Portage: out (cannot be told)
+[62] telluride
+    530890389 Jackpot: in (starts above the lifts: on foot)
+    530890392 Wildcat: in (starts above the lifts: on foot)
+    530890395 Audrey: in (piece missing 45-110 m)
+[63] jackson-hole
+    445028097 Shot 7: in (piece missing 45-110 m)
+[70] snowbasin
+    773903379 Lower Pyramids: out (piece missing <=45 m)
+[72] solden
+    41749537 Skitunnel: in (piece missing 45-110 m)
+[73] crystal-mountain
+    1357545511 Upper Boondoggle.: in (piece missing 45-110 m)
+[73] crystal-mountain
+    1373900054 Upper Northway: in (piece missing <=45 m)
+    1569896705 Jeremy's Road: in (piece missing 45-110 m)
+[80] stowe
+    684185091 Stowe Derby Trail: out (ends in a village or at a car park)
+    684185092 Stowe Derby Trail: out (just over the limit)
+    204483019 Stowe Derby Trail: out (just over the limit)
+[82] fernie-alpine
+    1356288221 Mars: in (piece missing 45-110 m)
+[83] aspen-mountain
+    423698157 Normandy: out (ends in a village or at a car park)
+    423700004 Lower Corkscrew: out (long join needed 110-250 m)
+    1049271290 Norway: out (direction)
+[83] aspen-mountain
+    1049271325 Bingo Glades: out (piece missing <=45 m)
+[85] big-white
+    lift 269444360 Mega Snow Coaster Tube Ride: top (beginner lift or tubing)
+[87] mount-buller
+    167582938 Cattleman's Trail: out (just over the limit)
+    167582945 Wattle Wiggle: out (middle station possible)
+    167582955 Dam Run: out (middle station possible)
+    397959605 Chalet Creek: out (middle station possible)
+    1415621948 Wattle Wiggle: out (just over the limit)
+[89] taos-valley
+    53769941 Psycho Path: out (piece missing 45-110 m)
+    53769969 Powderhorn: out (long join needed 110-250 m)
+    53770008 Porcupine: out (long join needed 110-250 m)
+    53770181 Edelweiss: out (piece missing 45-110 m)
+    53770183 Edelweiss Glade: out (cannot be told)
+    807942681 (unnamed run 77): out (long join needed 110-250 m)
+    1038018188 Lower Inferno: out (long join needed 110-250 m)
+    580637614 West Basin: in (piece missing 45-110 m)
+    1013180800 West Basin Ridge: in (starts above the lifts: on foot)
+    1038014846 Hidalgo: in (starts above the lifts: on foot)
+    1038014847 Juarez: in (starts above the lifts: on foot)
+    1151027341 Zdarsky: in (starts above the lifts: on foot)
+    1151028855 Billy Sol: in (piece missing 45-110 m)
+    1151028856 Ninos Heroes: in (starts above the lifts: on foot)
+    1151057203 Stauffenberg: in (starts above the lifts: on foot)
+    1151057204 Spitfire: in (piece missing 45-110 m)
+    1151057205 Oster: in (piece missing 45-110 m)
+    1151057206 Fabian: in (piece missing 45-110 m)
+    1256458883 St. Bernard: in (piece missing 45-110 m)
+    1345357003 Bob's: in (starts above the lifts: on foot)
+    1345357004 Bob's: in (starts above the lifts: on foot)
+    1569803342 Highline Ridge: in (starts above the lifts: on foot)
+    846884914 (unnamed run 78): in (piece missing 45-110 m)
+    1039923618 Bambi Glade: out (piece missing 45-110 m)
+    1151028857 Wild West Glade: in (piece missing 45-110 m)
+    1253087996 High Somewhere: in (piece missing 45-110 m)
+    1253087997 Meatball: in (piece missing 45-110 m)
+    1256995761 Jean's Glade: out (long join needed 110-250 m)
+    1328922782 (unnamed run 107): in (starts above the lifts: on foot)
+    1348416807 Lower Inferno: out (cannot be told)
+    1348416810 Thunderbird: in (starts above the lifts: on foot)
+[92] mt-bachelor
+    1305506568 The Moraine: in (just over the limit)
+[95] mount-hotham
+    778995541 CSIR Trail: in (just over the limit)
+[96] rosa-khutor
+    404919899 Ozernaya: in (starts above the lifts: on foot)
+    467819348 Oryel: in (piece missing 45-110 m)
+[111] damuls-mellau
+    lift 332889030 Übungslift Sunnegg: top (beginner lift or tubing)
+[113] mount-washington-alpine
+    66344921 Dingo: in (middle station possible)
+    876334345 Boom Glades: in (middle station possible)
+[131] montgenevre
+    49419283 99 tris: out (just over the limit)
+[132] schweitzer-mountain
+    327164417 Cut Off: out (just over the limit)
+    328737061 Colburn School: in (starts above the lifts: on foot); out (just over the limit)
+    328737063 Study Hall: out (just over the limit)
+    328737073 Little Blue Ridge Run: out (just over the limit)
+    328737103 Cut Off: out (just over the limit)
+    328737055 Hall Pass: out (piece missing 45-110 m)
+    328737079 Hall Pass: out (just over the limit)
+    328737111 Recess: out (just over the limit)
+    328737115 Detention: out (just over the limit)
+    328737152 Hall Pass: out (just over the limit)
+[132] schweitzer-mountain
+    328737091 Caboose: out (just over the limit)
+    328737108 Trial Run: out (cannot be told)
+    328737109 Skid Row: out (cannot be told)
+[133] angel-fire
+    776370551 Nitro: in (starts above the lifts: on foot)
+    776370552 C-4: in (starts above the lifts: on foot)
+    776370553 Detonator: in (piece missing 45-110 m)
+    776370554 Baa-Da-Bing: in (piece missing 45-110 m)
+[145] la-molina
+    1482300562 Dues Estacions: in (just over the limit)
+[148] alyeska
+    929871263 Max's Traverse: in (starts above the lifts: on foot)
+[149] kirkwood-mountain
+    249135815 Stump Run: in (piece missing 45-110 m)
+    1566295174 Sentinel: in (just over the limit)
+[154] grand-targhee
+    781868063 North Boundary Traverse: in (just over the limit)
+[163] whitewater
+    1574321971 Goat's: in (starts above the lifts: on foot)
+    1213727505 Goat's Corner: in (just over the limit)
+    1574321970 Goat Trees: in (starts above the lifts: on foot)
+[169] marmot-basin
+    756334428 Cornice: in (starts above the lifts: on foot)
+    1228899306 Peak Run: in (piece missing 45-110 m)
+    1228899307 McCready's Choice: in (starts above the lifts: on foot)
+    1249360628 Suzie's: in (starts above the lifts: on foot)
+    1518362712 McCready's Choice: in (starts above the lifts: on foot)
+    1518367920 McCready's Choice: in (starts above the lifts: on foot)
+    1518367921 McCready's Choice: in (starts above the lifts: on foot)
+    1518367922 McCready's Choice: in (starts above the lifts: on foot)
+    1518367923 McCready's Choice: in (starts above the lifts: on foot)
+    1518367924 McCready's Choice: in (starts above the lifts: on foot)
+[170] holiday-valley
+    256639533 Reindeer: out (long join needed 110-250 m)
+    1355588171 Firecracker East: out (piece missing 45-110 m)
+[176] courmayeur
+    lift 287196413 Skyway Monte Bianco: top (lift without a run on our map)
+[180] monarch-mountain
+    97020116 Orcs: in (starts above the lifts: on foot)
+    97020122 Southbound: in (starts above the lifts: on foot)
+    96659863 (unnamed run 79): in (starts above the lifts: on foot)
+    97020113 Elation Ridge: in (cannot be told); out (just over the limit)
+    97020114 Lodgeview: in (long join needed 110-250 m)
+    97020115 Mirkwood Trees: in (starts above the lifts: on foot)
+    97020119 East Trees: in (cannot be told)
+    97020121 Staircase: in (cannot be told)
+[187] belvedere-col-rodella-passo-pordoi
+    208293535 Pordoi: in (cannot be told)
+[191] la-parva
+    696788586 58: out (long join needed 110-250 m)
+[204] bridger-bowl
+    lift 98247837 Schlasman's: top (run near, not joined)
+[204] bridger-bowl
+    810027784 Upper Sluice Box: in (hidden lift there)
+[205] brundage
+    1297215870 Terminator: in (piece missing 45-110 m)
+    1370888374 South Nozzle: in (starts above the lifts: on foot)
+    1370888375 North Nozzle: in (piece missing 45-110 m)
+[213] engelberg-titlis
+    lift 1387051174 Titlis Connect: top (run near, not joined)
+[222] revelstoke-mountain
+    392716049 Greely Trail: in (starts above the lifts: on foot)
+    392716050 Powder Assault: in (starts above the lifts: on foot)
+    392716051 Discipline: in (starts above the lifts: on foot)
+    392716052 Mania: in (starts above the lifts: on foot)
+    392716054 Sweet Spot: in (starts above the lifts: on foot)
+    1317062104 Drop In: in (starts above the lifts: on foot)
+    1317062107 Gracias Ridge: in (starts above the lifts: on foot)
+    392716053 (unnamed run 100): in (starts above the lifts: on foot)
+    1317062105 Powder Assault: in (starts above the lifts: on foot)
+    1317062106 (unnamed run 111): in (starts above the lifts: on foot)
+    9000000000 3 Bears: in (piece missing 45-110 m)
+[232] brevent-flegere-chamonix
+    lift 4821092 Brévent: top (run near, not joined)
+    217804671 Charles Bozon: in (starts above the lifts: on foot)
+    1556405680 Charles Bozon: in (starts above the lifts: on foot)
+[258] arabba
+    24310342 Antercrëp: in (just over the limit)
+[265] kayseri-erciyes
+    lift 472415597 10 - Egitim tesisi: top (run near, not joined)
+[296] bardonecchia
+    44410242 Snow Park: out (just over the limit)
+[299] hafjell
+    1346010600 AUDI Ski Run: in (just over the limit)
+[309] kicking-horse
+    316623713 Glory: in (piece missing <=45 m)
+[309] kicking-horse
+    870955523 Feuz Ski-Out: in (just over the limit)
+[324] sunrise-park
+    151385166 Apache Pass: out (long join needed 110-250 m)
+[331] guzet-neige
+    149923529 (unnamed run 5): in (piece missing 45-110 m)
+    1454416141 Picou: in (starts above the lifts: on foot)
+[331] guzet-neige
+    253698506 Arrech Rouge: in (piece missing 45-110 m)
+[338] fellhorn-kanzelwand
+    564225700 Bierenwangpiste: in (piece missing 45-110 m)
+[346] zauchensee-flachauwinkl
+    787223848 (unnamed run 26): in (piece missing 45-110 m)
+[352] mt-baker
+    147076248 Austin: out (middle station possible)
+[359] buttermilk
+    lift 99948692 Ski School Magic Carpet: top (beginner lift or tubing)
+[368] borovets
+    895947779 (unnamed run 36): in (starts above the lifts: on foot)
+    1092275821 (unnamed run 39): in (middle station possible)
+[382] wilmot-mountain
+    lift 798496327 Magic carpet: top+foot (beginner lift or tubing)
+    lift 798496328 Magic carpet: top+foot (beginner lift or tubing)
+[414] sonnenkopf
+    lift 549661081 Fuchslochlift: top (beginner lift or tubing)
+[463] nashoba-valley
+    lift 215698009 Magic carpet: top (beginner lift or tubing)
+    lift 215698013 Magic carpet: top (beginner lift or tubing)
+[471] gala-yuzawa-snow
+    lift 504457840 Landau: top (lift without a run on our map)
+[491] jackson-creek-summit
+    997277243 Torrent: out (just over the limit)
+[520] ancelle
+    803685090 (unnamed run 34): in (piece missing 45-110 m)
+[521] eaglecrest
+    1010412996 Vertigo: in (starts above the lifts: on foot)
+    1010412997 Marmot: in (starts above the lifts: on foot)
+    1010412998 Drifter: in (piece missing 45-110 m)
+[582] mount-timothy
+    372280230 Bull Rider: in (piece missing 45-110 m)
+    372280237 Gun Barrel: in (just over the limit)
+    372280241 Outrider: in (piece missing 45-110 m)
+    372280244 Rodeo Drive: in (just over the limit)
+    372280247 Shotgun: in (piece missing 45-110 m)
+    372280254 Ubatundae: in (just over the limit)
+[638] togakushi
+    455562633 シルバーコース: out (piece missing <=45 m)
+[661] porters
+    353079529 Don't Miss: in (piece missing 45-110 m)
+[684] bergbahnen-werfenweng
+    472653191 Rosnerköpfl Talabfahrt: in (middle station possible)
+[756] shiga-kogen-yokoteyama
+    lift 538112900 Maeyama Summer Lift: top (lift without a run on our map)
+[797] nagyvillam-sipalya-visegrad
+    lift 45745429 Surface lift: top (beginner lift or tubing)
+    lift 45745430 Surface lift: top (beginner lift or tubing)
+[825] tschiertschen
+    405933793 Alpina-Parkplatz: out (ends in a village or at a car park)
+[839] mount-cain-alpine-park
+    647903482 Kokanee: out (just over the limit)
+[840] platak
+    461839055 (unnamed run 10): in (direction)
+[844] resort-xinjiang-uyghur-1d4e49
+    lift 1020111407 Magic carpet: top (lift without a run on our map)
+    lift 1020111408 Magic carpet: top (beginner lift or tubing)
+[931] sorochany
+    261939644 10: out (middle station possible)
+    261939679 9: out (middle station possible)
+[957] snow-park-oze-tokura
+    503228253 ロマンスコース: in (starts above the lifts: on foot)
+    503228248 ハイクアップエリア: in (piece missing 45-110 m)
+[1021] narvikfjellet
+    lift 83872189 Nordlysheisen: foot (run near, not joined)
+[1062] minowa
+    257209492 サニー: in (just over the limit)
+[1074] hoch-imst
+    566382309 (unnamed run 12): out (just over the limit)
+
+## C. The 40 busiest mountains, gone through by mountain: 106 runs, 15 lifts on 29 mountains
+
+[1] whistler-blackcomb
+    1087035020 Kadenwood: in (starts above the lifts: on foot)
+    1587021124 Spearhead Traverse: out (only over a run marked not on the resort map)
+[2] courchevel-meribel
+    lift 1512540587 Magic carpet: top (beginner lift or tubing)
+    lift 1231054491 Olympe 2: top (lift without a run on our map)
+    1544604485 Ibex: in (middle station possible)
+    685013569 Plan du Vah: out (cannot be told)
+[3] park-city
+    266250080 One Hundred Turns: in (starts above the lifts: on foot)
+    445687311 Renny's Ridge: in (starts above the lifts: on foot)
+    445687313 High Peak: in (starts above the lifts: on foot)
+    445687316 Five Trees: in (starts above the lifts: on foot)
+    445687324 Junipers: in (starts above the lifts: on foot)
+    137624954 Dead Tree: in (starts above the lifts: on foot)
+    137624959 Portuguese Gap: out (long join needed 110-250 m)
+    137624966 Rhino: out (cannot be told)
+    137624968 West Face: in (starts above the lifts: on foot)
+    137624969 War Zone: in (starts above the lifts: on foot)
+    137625235 O-Zone: in (starts above the lifts: on foot)
+    1421199909 Pinyon Ridge: in (starts above the lifts: on foot)
+    137625231 East Face: in (piece missing 45-110 m)
+    1421199835 Two Goons: in (starts above the lifts: on foot); out (long join needed 110-250 m)
+    1421199836 Pinecone: in (starts above the lifts: on foot); out (cannot be told)
+    844809433 The Highway: in (middle station possible)
+    844809434 Blaise's Way: in (middle station possible)
+    906390975 Off Ramp: in (cannot be told)
+    990515735 Off Ramp: in (middle station possible)
+    1020440522 Mimi's Way: in (cannot be told)
+    1036083683 (unnamed run 310): in (middle station possible)
+    9000000009 Lite's Out: in (cannot be told)
+[4] big-sky
+    lift 773673148 Homer: top (lift without a run on our map)
+    lift 773673147 Tweener: top (beginner lift or tubing)
+    770680812 Three Moons: in (long join needed 110-250 m)
+    770680813 Upper Pinnacles: in (piece missing 45-110 m)
+    770680815 Lower Pinnacles: in (long join needed 110-250 m)
+    1461961711 (unnamed run 393): out (ends in a village or at a car park)
+    1462077746 (unnamed run 425): in (just over the limit)
+    9000000002 Double Direct: in (starts above the lifts: on foot)
+    9000000003 Summit Direct: in (piece missing 45-110 m)
+    9000000004 Tears: in (starts above the lifts: on foot)
+    9000000005 Kastle Rock (A-Z): in (only over a run marked not on the resort map)
+    9000000012 Class 6: in (only over a run marked not on the resort map)
+[7] tignes-val-disere
+    lift 1104054309 Snowtubing: top (beginner lift or tubing)
+    228825845 Face de Bellevarde: in (starts above the lifts: on foot)
+[8] skiwelt
+    1576927839 (unnamed run 185): out (ends in a village or at a car park)
+[10] palisades-tahoe
+    452731594 Three Sisters: in (starts above the lifts: on foot)
+    452735752 Idiot's Delight: in (cannot be told)
+    9000000015 Broken Arrow: in (starts above the lifts: on foot)
+    9000000016 Mainline Pocket: in (just over the limit)
+    9000000019 Kathmandu: in (starts above the lifts: on foot)
+[11] alta-snowbird
+    557341991 High Ridge 3: in (starts above the lifts: on foot)
+    557341994 High Baldy Traverse: in (starts above the lifts: on foot)
+    994105796 High Baldy Traverse: in (starts above the lifts: on foot)
+    564198995 Eddie's High Nowhere: in (piece missing 45-110 m)
+[12] alpe-d-huez-grand-domaine
+    1462280521 (unnamed run 41): out (ends in a village or at a car park)
+[13] les-arcs
+    lift 1019781486 Club Med: top (beginner lift or tubing)
+[14] grandvalira
+    lift 261577226 TK El Peretol: top (beginner lift or tubing)
+[16] zermatt
+    lift 22341540 Trockener Steg - Matterhorn glacier paradise: top (lift without a run on our map)
+[17] le-grand-massif
+    lift 1491913954 Magic carpet: top (beginner lift or tubing)
+[18] saalbach
+    1017576861 (unnamed run 257): out (ends in a village or at a car park)
+[19] deer-valley
+    1225236380 Quincy Knoll: in (just over the limit)
+    9000000000 DT's Trees: in (starts above the lifts: on foot)
+[21] 4-vallees-verbier-la-tzoumaz-nendaz-veys
+    lift 1357862813 Lift: top (lift without a run on our map)
+    lift 1580239244 Magic carpet: top (beginner lift or tubing)
+[22] breckenridge
+    685758973 Delirium: in (cannot be told)
+    685758974 (unnamed run 133): in (long join needed 110-250 m)
+    723895958 Lowest 4 O'Clock: out (ends in a village or at a car park)
+[23] vail
+    lift 444723454 Rip's Ride Carpet: top (beginner lift or tubing)
+[24] arosa-lenzerheide
+    296980588 Tschuggenweg: out (ends in a village or at a car park)
+    1239974914 Tschuggenweg: out (middle station possible)
+    211968544 Heimfahrtspiste Valsana: out (ends in a village or at a car park)
+    768511052 Heimfahrtspiste Valsana: out (ends in a village or at a car park)
+    768511053 Heimfahrtspiste Valsana: out (ends in a village or at a car park)
+    768511055 Heimfahrtspiste Valsana: out (ends in a village or at a car park)
+    254678124 (unnamed run 367): out (ends in a village or at a car park)
+[25] crested-butte-mountain
+    547150267 Thor's: out (piece missing <=45 m)
+    547150268 Many Names Traverse: out (cannot be told)
+    547150269 Traverse Glade: out (cannot be told)
+    547150271 Digger's: out (piece missing 45-110 m)
+    1046111367 Teo Tongue: out (long join needed 110-250 m)
+    1046111394 Town Park: out (piece missing 45-110 m)
+    1046111489 Headwall Ridge Traverse: out (piece missing <=45 m)
+    547151030 Midway Highlift: in (starts above the lifts: on foot)
+[26] kitzski
+    548403609 Kaser-Fleck: out (ends in a village or at a car park)
+[28] zillertal-arena
+    lift 956559545 Magic carpet: top (beginner lift or tubing)
+    1408555671 Skiweg Zell am Ziller: in (only over a run marked not on the resort map)
+[30] alta-badia
+    lift 24310614 Val Setus: top (lift without a run on our map)
+    621259068 Armentarola: in (starts above the lifts: on foot)
+    919676131 Armentarola: in (just over the limit)
+[32] winter-park
+    lift 1214436867 Tubing: top (beginner lift or tubing)
+    9000000000 Jelly Roll: in (cannot be told)
+    9000000001 Jelly Roll Glades: in (cannot be told)
+[33] powder-mountain
+    1080859841 Horizon Run: out (hidden lift there)
+    1080859842 Horizon Run: out (cannot be told)
+    1279525929 Cloud Kicker: out (cannot be told)
+    1385465333 Spring Creek: out (cannot be told)
+    1385465334 Colt 45: out (cannot be told)
+    1385466291 James Face: in (starts above the lifts: on foot)
+    1385466292 Carpe Diem: in (piece missing 45-110 m)
+    1385466293 Shug's: in (starts above the lifts: on foot)
+    1385466296 K2: in (piece missing 45-110 m)
+    1549000035 Once In A Lifetime: in (starts above the lifts: on foot)
+    1549000036 OOF: in (starts above the lifts: on foot)
+    771502658 Ojeebus: out (hidden lift there)
+    771502659 Lefty's Left: out (cannot be told)
+    778986132 Bluebell: in (just over the limit)
+    778986133 Eden to Paradise: in (hidden lift there)
+    1110669020 Ojeebus: in (hidden lift there); out (cannot be told)
+    1132346824 Lay of the Land: in (hidden lift there)
+    1274751449 (unnamed run 179): in (just over the limit)
+    1274760551 (unnamed run 180): in (hidden lift there)
+[34] mammoth
+    87219956 Wazoo: in (starts above the lifts: on foot)
+    87219958 Dragons Tail: in (starts above the lifts: on foot)
+    1456163732 Dave's Glade: in (starts above the lifts: on foot)
+    87096656 Glades: in (piece missing 45-110 m)
+    87096679 The Wall: in (starts above the lifts: on foot)
+    1509382343 Baby Gravy: in (starts above the lifts: on foot)
+    9000000001 Rusty's: in (starts above the lifts: on foot)
+    9000000010 Dragon's Pass: in (starts above the lifts: on foot)
+[36] beaver-creek-arrowhead-mountain
+    445630450 McCoy Skiway: out (ends in a village or at a car park)
+    445633891 Holden Skiway: out (ends in a village or at a car park)
+[38] st-anton-st-christoph-stuben
+    67924827 Rendl Talabfahrt: out (ends in a village or at a car park)
+[40] silvretta-arena-ischgl-samnaun
+    1157589879 1 Mittelstation Silvrettabahn A1 - Ischgl: out (ends in a village or at a car park)

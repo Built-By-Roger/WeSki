@@ -2,21 +2,21 @@
  "id": "balderschwang-hochschelpen-riedberger-ho",
  "name": "Balderschwang – Hochschelpen/​Riedberger Horn",
  "trail_map": {
-  "season": null,
+  "season": "2021-22",
   "year": null,
-  "source": "resort trail map (skimap.org)",
+  "source": "the resort's own piste map (skigebiet-balderschwang.de: PDF for 2021/22 dated November 2021, and the November 2022 edition shown on its home page today), whose list and lines agree; read 2026-12-22. Earlier: resort trail map (skimap.org)",
   "url": null,
   "skimap_area": "2147",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "resort trail map (skimap.org)",
-  "fetched": "2026-12-15"
+  "source": "the resort's own piste map (skigebiet-balderschwang.de: PDF for 2021/22 dated November 2021, and the November 2022 edition shown on its home page today), whose list and lines agree; read 2026-12-22. Earlier: resort trail map (skimap.org)",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"

@@ -43,11 +43,12 @@
  },
  "map_names_note": "Piste 2b and 2C are the map's red 2b and 2c at the training ground; the typed list calls the two training slopes Trainingspiste I and II, both red.",
  "way_ratings": {
-  "675382786": 1,
+  "675382786": 2,
   "149662329": 2,
-  "149821402": 2
+  "149821402": 2,
+  "20675382786": 1
  },
- "way_ratings_note": "675382786 is called Enzian I in OpenStreetMap but is the blue 12b, Enzian III, which crosses under the Enzian chair. 149662329 and 149821402 are the short links round the foot of the Rinneralm chair, where the map draws only red.",
+ "way_ratings_note": "675382786 is called Enzian I in OpenStreetMap. The resort's map draws its top, the link from 11 down to 12b, red (about 170 m), and the rest, 12b Enzian III, blue. The way is not cut there, so the whole piece is red (corrected 2026-12-22 on a true plan; an earlier reading missed the red link). At a rebuild it can be cut where 12b comes in from under the Enzian chair, and the lower part made blue after a second blind reading. 149662329 and 149821402 are the short links round the foot of the Rinneralm chair, where the map draws only red.",
  "missing_note": "Not in OpenStreetMap under these names: Kalcheralm II, Saxner III, Waldabfahrt II (14a), Abrahamwiese II and III, the upper part of 12b.",
  "lifts": [
   "Abrahamwiese",
@@ -105,6 +106,25 @@
    "source": "the resort's piste map 2026-27 (PDF on the same page, made 2026-10-19): only red there",
    "date": "2026-12-22",
    "method": "made harder"
+  },
+  {
+   "run": "Enzian I (way 675382786), whole piece",
+   "way": 675382786,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste map 2026-27 (PDF, made 2026-10-19): the link from 11 to 12b is red, 12b below it blue; harder kept for the whole piece",
+   "date": "2026-12-22",
+   "method": "eye, compared with a true plan; made harder"
+  },
+  {
+   "run": "Enzian I (lower part)",
+   "way": "20675382786",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's piste map 2026-27 (PDF, made 2026-10-19): the link from 11 to 12b is red, 12b below it blue; its slope table: 12b Enzian III blue",
+   "date": "2026-12-23",
+   "method": "Read twice, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Way cut in two in the config (split_ways)"
   }
- ]
+ ],
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file and split_ways in the config; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

@@ -18,5 +18,8 @@
   "Shirakaba Sun Trap": 0
  },
  "scheme": "colour",
- "runs_note": "North Face (HZ-4, Kitakabe) is 'expert' (最上級) on the course page, one step above advanced, and a black diamond on the map; black is the hardest course colour in Japan. HZ-6, the Olympic Men's and Women's Slalom (advanced), has no name in OpenStreetMap: by position it is the unnamed black line 506729393 (470 m, 720 to 548 m), already black (checked 2026-12-22)."
+ "runs_note": "North Face (HZ-4, Kitakabe) is 'expert' (最上級) on the course page, one step above advanced, and a black diamond on the map; black is the hardest course colour in Japan. HZ-6, the Olympic Men's and Women's Slalom (advanced), has no name in OpenStreetMap: by position it is the unnamed black line 506729393 (470 m, 720 to 548 m), already black (checked 2026-12-22).",
+ "way_ratings": {
+  "506729393": 3
+ }
 }

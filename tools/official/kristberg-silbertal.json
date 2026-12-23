@@ -1,8 +1,28 @@
 {
- "source": "https://winter.intermaps.com/kristberg/data (fetched 2026-12-15) interactive map data: piste number, name and difficulty (easy blue, medium red, difficult black, ski routes); one name over runs of two colours takes the harder",
- "fetched": "2026-12-15",
+ "source": "Kristberg winter map 2025/26 (the resort's folder, skimap.org 41517): 1 Lang Ried red, 2 Sattel- und Kristbergabfahrt blue, 3 ski route to the valley, 4 Skiroute Sattel, 5 Silbis Winterwelt blue. Read twice, the second time by a reader given only the picture",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
  "runs": {
   "Skiroute zur Talstation": 4
  },
- "scheme": "colour"
+ "way_ratings": {
+  "131677003": 4
+ },
+ "changes": [
+  {
+   "run": "unnamed, 4 Skiroute Sattel",
+   "way": 131677003,
+   "from": 1,
+   "to": 4,
+   "source": "Kristberg winter map 2025/26 (the resort's folder, skimap.org 41517)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "reading of the map at high zoom",
+   "second_read": {
+    "to": 4,
+    "by": "second reader given only the map picture",
+    "date": "2026-12-22"
+   }
+  }
+ ]
 }

@@ -1,6 +1,6 @@
 {
- "source": "Grächen piste report on infosnow.ch (xid=52, 2026-12-15): piste number, name and colour icon; runs placed with the Intermaps piste paths (winter.intermaps.com/graechen) and the 2026/27 panorama, and named in the config",
- "fetched": "2026-12-15",
+ "source": "Grächen piste report on infosnow.ch (xid=52, 2026-12-15): piste number, name and colour icon; each run placed by the numbered lines of the 2026/27 panorama",
+ "fetched": "2026-12-22",
  "runs": {
   "1 Seetalhorn-Stafel": 2,
   "11 Härdera": 1,
@@ -16,5 +16,41 @@
   "Family Funslope": 1
  },
  "scheme": "colour",
- "second_source": "The resort's own winter panorama for 2026-27 with its typed list (skimap.org 47338): the same colours, and 5 Paradiesli-Bärgji yellow, unprepared"
+ "second_source": "The resort's own winter panorama for 2026-27 with its typed list (skimap.org 47338): the same colours, and 5 Paradiesli-Bärgji yellow, unprepared",
+ "way_ratings": {
+  "1448233471": 2,
+  "482094352": 2
+ },
+ "changes": [
+  {
+   "run": "unnamed, to the Stafel lift station",
+   "way": 1448233471,
+   "from": 1,
+   "to": 2,
+   "source": "Grächen winter panorama 2026/27 with its typed slope list (skimap.org 47338, drawing 9/2026): every line at the Stafel station is red",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "reading of the map at high zoom",
+   "second_read": {
+    "to": 2,
+    "by": "second reader given only the map picture",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "unnamed, to the Stafel lift station",
+   "way": 482094352,
+   "from": 1,
+   "to": 2,
+   "source": "Grächen winter panorama 2026/27 with its typed slope list (skimap.org 47338, drawing 9/2026): every line at the Stafel station is red",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "reading of the map at high zoom",
+   "second_read": {
+    "to": 2,
+    "by": "second reader given only the map picture",
+    "date": "2026-12-22"
+   }
+  }
+ ]
 }

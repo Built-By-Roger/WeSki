@@ -1,6 +1,6 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-15",
+ "source": "Minakami Kogen course list and map of September 2026 (www.minakami-ski.jp/gerande/), compared run by run 2026-12-23: all agree or live is harder. First read from: resort map (skimap.org)",
+ "fetched": "2026-12-23",
  "runs": {
   "おっきりこみコース": 0,
   "すいすいファミリーコース": 0,
@@ -11,5 +11,45 @@
   "トップオブみなかみコース": 2,
   "熊ぼっくすコース": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "kept_note": "2026-12-23: 503238150 stays black. It may be the upper part of the green course 8 (the map draws a switchback there), but the two readings differ, so nothing at the top is made easier. The red 9 and the black 10 and 11 may not be on our map.",
+ "way_ratings": {
+  "503238153": 3,
+  "20503238153": 0,
+  "503238151": 3
+ },
+ "changes": [
+  {
+   "run": "8 かもしかコース (lower part)",
+   "way": "20503238153",
+   "from": 2,
+   "to": 0,
+   "source": "Minakami Kogen course map (www.minakami-ski.jp/gerande/skimap.pdf): 8 is green; the resort's course page rates 8 かもしかコース 初級 (beginner). Two sources of the resort",
+   "date": "2026-12-23",
+   "method": "Read twice, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Way cut in two in the config (split_ways)"
+  },
+  {
+   "run": "unnamed (upper part of way 503238153)",
+   "way": "503238153",
+   "from": 2,
+   "to": 3,
+   "source": "Minakami Kogen course map (www.minakami-ski.jp/gerande/skimap.pdf): black lines without a number beside the top of 8",
+   "date": "2026-12-23",
+   "method": "The two readings differ (8 or 9, or the two black lines beside 8, which share their start and end as ours do); the harder is kept. Harder; shown as a guess; to go on the live map as a correction (tools/correct_live.py), for 503238153 along its whole length until the rebuild cuts it."
+  },
+  {
+   "run": "unnamed (way 503238151)",
+   "way": "503238151",
+   "from": 2,
+   "to": 3,
+   "source": "Minakami Kogen course map (www.minakami-ski.jp/gerande/skimap.pdf): black lines without a number beside the top of 8",
+   "date": "2026-12-23",
+   "method": "The two readings differ (8 or 9, or the two black lines beside 8, which share their start and end as ours do); the harder is kept. Harder; shown as a guess; to go on the live map as a correction (tools/correct_live.py), for 503238153 along its whole length until the rebuild cuts it."
+  }
+ ],
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
+ "unconfirmed": {
+  "503238153": "The course map does not settle which run this is: the black lines without a number beside the top of course 8, or 8 or 9. Two readings differ, so the harder is shown, as a guess (2026-12-23)",
+  "503238151": "The course map does not settle which run this is: the black lines without a number beside the top of course 8, or 8 or 9. Two readings differ, so the harder is shown, as a guess (2026-12-23)"
+ }
 }

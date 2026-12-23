@@ -3,20 +3,20 @@
  "name": "Giants Ridge",
  "trail_map": {
   "season": null,
-  "year": 2024,
-  "source": "Giants Ridge trail map 2024 (skimap 37132)",
+  "year": 2025,
+  "source": "Giants Ridge's live Mountain Report (www.giantsridge.com/mountain-report/, updated 2026-12-22), which shows a difficulty icon for every run, and the trail map on the same page (2024-Alpine-Map-FInal-scaled.jpg, uploaded 2025-03, the newest it publishes); both read 2026-12-22. Earlier: skimap.org's c",
   "url": null,
   "skimap_area": "388",
   "skimap_map": null,
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Giants Ridge trail map 2024 (skimap 37132)",
-  "fetched": "2026-12-14"
+  "source": "Giants Ridge's live Mountain Report (www.giantsridge.com/mountain-report/, updated 2026-12-22), which shows a difficulty icon for every run, and the trail map on the same page (2024-Alpine-Map-FInal-scaled.jpg, uploaded 2025-03, the newest it publishes); both read 2026-12-22. Earlier: skimap.org's c",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"

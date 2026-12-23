@@ -49,7 +49,12 @@
    "Knob Quad (top)",
    "trail:Marmot 2 Centre",
    "hike"
+  ],
+  [
+   "Knob Quad (top)",
+   "trail:McCready's Choice",
+   "hike"
   ]
  ],
- "links_notes": "Marmot Cirque (opened 2023, skimap.org 24831/24832) is hike-to terrain from the top of the Knob Quad (650-730 m away, about level)"
+ "links_notes": "Marmot Cirque (opened 2023, skimap.org 24831/24832) is hike-to terrain from the top of the Knob Quad (650-730 m away, about level); McCready's Choice starts 10 m from the same lift top but 5 m higher on our terrain, so the build made no join"
 }

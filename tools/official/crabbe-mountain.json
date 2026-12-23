@@ -1,6 +1,6 @@
 {
- "source": "Crabbe Mountain trail guide 2024 (skimap 49839), numbered key",
- "fetched": "2026-12-14",
+ "source": "the resort's own run list, https://www.crabbemountain.com/mountain-report/, read 2026-12-23; 29 of 30 runs agree with it. The rest from: Crabbe Mountain trail guide 2024 (skimap 49839), numbered key",
+ "fetched": "2026-12-23",
  "runs": {
   "Beginners Hill": 0,
   "Chair Line": 2,
@@ -33,5 +33,8 @@
   "War Dance": 2,
   "Whopper": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "notes": [
+  "2026-12-23 easier on the resort's page than here, kept: The Glades (blue, here black)."
+ ]
 }

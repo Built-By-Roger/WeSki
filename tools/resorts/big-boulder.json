@@ -41,5 +41,9 @@
  ],
  "isolated_notes": {
   "Tubing Only Carpet": "rule: tubing or sledding lift"
+ },
+ "drop_ways": {
+  "1128429577": "Tubing Only Carpet: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released",
+  "1128429578": "Tubing Only Carpet: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
  }
 }

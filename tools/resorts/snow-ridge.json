@@ -37,5 +37,15 @@
  ],
  "isolated_notes": {
   "Snow Pocket": "rule: not joined to the rest of the lifts on the map"
+ },
+ "split_ways": {
+  "1333776759": [
+   [
+    -75.427414,
+    43.639983
+   ],
+   "",
+   ""
+  ]
  }
 }

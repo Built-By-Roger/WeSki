@@ -42,10 +42,14 @@
  ],
  "lifts_source": "the lift status list on the resort's pages (9 lifts, read 2026-12-22) and the trail map, in OpenStreetMap's spellings",
  "notes": [
-  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract). All 22 courses already on the list have the same level on the 2026 map and in the page's table (beginner green, intermediate red, advanced black); nothing gets easier or harder. Before, the list came from skimap.org map 45411.",
+  "2026-12-22 hand check (map rebuilt 2026-12-22). All 22 courses already on the list have the same level on the 2026 map and in the page's table (beginner green, intermediate red, advanced black); nothing gets easier or harder. Before, the list came from skimap.org map 45411.",
   "Added from the map: Center C (20, black; not on our map, look for it at the next rebuild) and Powder Ride (drawn with a black arrow, without a number; ours is black already).",
   "The short unnamed piece from Center A to Center B (327028784) is black on both.",
-  "Asari No1 Lift is on our map but on neither the resort's trail map nor its lift status list (9 lifts): two resort sources. Leave it out with drop_ways at the next rebuild. Directions must not send anyone to it.",
+  "Asari No1 Lift is on our map but on neither the resort's trail map nor its lift status list (9 lifts): two resort sources. Left out of our map with drop_ways, so directions do not send anyone to it.",
   "Terrain Park (327030390, red) is an OpenStreetMap name that the resort's map does not print; kept, as only one source leaves it out."
- ]
+ ],
+ "way_ratings": {
+  "327028784": 3
+ },
+ "way_ratings_note": "327028784: matched by place, not by name, to the resort's own map or list; the reason is in the notes of this file, source and date as above."
 }

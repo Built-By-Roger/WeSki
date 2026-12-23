@@ -73,5 +73,9 @@
  },
  "notes": [
   "2026-12-22: replaces an earlier file read from Intermaps that covered the whole Schladming-Dachstein area; now only Reiteralm's own runs, from the resort's panorama. The interactive map on the resort's site is an Intermaps embed and was not used. Every rating on our map agrees except Muldenliftabfahrt, which the resort shows black (3 Muldenlift Abfahrt) and OSM red: raised to black. Not listed, so left as they are: Skiweg Finale Grande (OSM red; the map's S skiways are blue, but no source names it, so the harder rating is kept), Schnepfn-Abfahrt, Almanger, Schoberbahn (Almanger), Märchenpiste, Skiweg Almboden, Verbindungspisten. Almweg (12) is on the resort's map but not on ours."
- ]
+ ],
+ "keep_live": {
+  "197541394": 2
+ },
+ "keep_live_note": "2026-12-23: pinned at the rating the live map has. A plain rebuild from OpenStreetMap could have shown it easier, and no source allows that (tools/bulk/easier_at_rebuild.py). Take a pin out only with a clear reading of the resort's own map or list."
 }

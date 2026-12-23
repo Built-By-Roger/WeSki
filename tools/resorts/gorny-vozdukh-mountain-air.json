@@ -34,5 +34,13 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "split_ways": {
+  "529075605": [
+   [142.78725, 46.957748],
+   "",
+   ""
+  ]
+ },
+ "split_ways_note": "529075605 Динамо: black while it shares the top with Армейка, red (сложная) from where the two part. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built gorny-vozdukh-mountain-air\" after the rebuild."
 }

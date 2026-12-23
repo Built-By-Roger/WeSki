@@ -1,6 +1,6 @@
 {
- "source": "Holiday Valley 2026 winter trail map (skimap.org map 45693), read by hand with enlarged crops",
- "fetched": "2026-11-23",
+ "source": "the resort's own snow report, www.holidayvalley.com/snow-report/ (typed list with the level of each run), read 2026-12-23; 54 of 70 runs agree with it. The rest from: Holiday Valley 2026 winter trail map (skimap.org map 45693), read by hand with enlarged crops",
+ "fetched": "2026-12-23",
  "runs": {
   "Ballet": 1,
   "Bear Cub": 0,
@@ -101,5 +101,8 @@
  "lifts_source": "Holiday Valley 2026 winter trail map (skimap.org map 45693): lift names printed on the map; the Ski School Tow in OpenStreetMap is the Slippery Streets Carpet area",
  "lifts_explained": {
   "Slippery Streets Carpet": "beginner carpet on the trail map; OpenStreetMap maps it as 'Ski School Tow'"
- }
+ },
+ "notes": [
+  "2026-12-23 easier on the resort's page than here, kept: Catwalk (green, here blue), Fiddler's Elbow (green, here blue)."
+ ]
 }

@@ -35,5 +35,13 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "split_ways": {
+  "723894019": [
+   [8.698895, 47.045597],
+   "",
+   ""
+  ]
+ },
+ "split_ways_note": "723894019 MR-Verbindungspiste: blue from the Nätschberg tow to where the Gummenpiste turns off, red from there towards the cable car. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built brunni-haggenegg\" after the rebuild."
 }

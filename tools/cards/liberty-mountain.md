@@ -1,6 +1,6 @@
 # Liberty Mountain (liberty-mountain)
 
-Built 2026-11-24 by tools/pipeline.py. Terrain: reused from the work folder.
+Built 2026-12-22 by tools/pipeline.py. Terrain: rebuilt from the existing map (no download).
 
 **23 runs (20 named, 8.5 km), 8 lifts. Ready.**
 
@@ -12,6 +12,7 @@ Built 2026-11-24 by tools/pipeline.py. Terrain: reused from the work folder.
 - pass: ratings checked against the resort's own list  
   19 on the list, 30 matched, 0 corrected from OpenStreetMap
 - pass: lifts on the resort's list: 7 of 7 on the map
+- pass: height gate: summit and base against the live map (limit 25 m)
 - pass: 0 shown runs rated by guess
 - pass: reachable from the base: 23 of 23 run pieces
 - pass: 0 lift ends cannot be reached or cannot get back to the rest (the tests fail on this)

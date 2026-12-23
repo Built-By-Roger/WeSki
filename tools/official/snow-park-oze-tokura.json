@@ -11,5 +11,6 @@
   "富士見コース": 2,
   "荒山コース": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (oze-tokura.com answers with a web page instead of robots.txt); the ratings stay as they are"
 }

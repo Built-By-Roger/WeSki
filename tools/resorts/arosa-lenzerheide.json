@@ -94,5 +94,13 @@
  },
  "two_way_lifts": [
   "Urdenbahn"
- ]
+ ],
+ "split_ways": {
+  "30421076": [
+   [9.573417, 46.742613],
+   "",
+   ""
+  ]
+ },
+ "split_ways_note": "30421076 Crapera: red 21b from the top to the Scharmoin station, blue 21c below it. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built arosa-lenzerheide\" after the rebuild."
 }

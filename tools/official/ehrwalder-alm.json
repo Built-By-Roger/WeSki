@@ -1,6 +1,7 @@
 {
- "source": "https://winter.intermaps.com/zugspitz_arena/data (fetched 2026-12-15) interactive map data: piste number, name and difficulty (easy blue, medium red, difficult black, ski routes); one name over runs of two colours takes the harder",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste map with legend, dated 08.2026 (Ehrwalder Almbahn, https://www.almbahn.at/uploads/tx_bh/510/eab_pistenplan.jpg), read by eye 2026-12-22; a blind second reading of all 20 numbers gave the same colours, all sure",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
  "runs": {
   "1 - Talabfahrt": 1,
   "10-Abzweiger unter Gaistallift": 1,
@@ -26,5 +27,28 @@
   "9 - Steilhang": 2,
   "Klämmli-Abfahrt": 1
  },
- "scheme": "colour"
+ "blue_black": [],
+ "numbers": {
+  "1": 1,
+  "2": 1,
+  "2a": 2,
+  "2b": 1,
+  "3": 1,
+  "3a": 1,
+  "4": 2,
+  "5": 2,
+  "6": 1,
+  "6a": 1,
+  "7": 2,
+  "8": 3,
+  "9": 2,
+  "9a": 2,
+  "10": 1,
+  "10a": 1,
+  "11": 1,
+  "11a": 2,
+  "12": 1,
+  "13": 2
+ },
+ "notes": "The map prints numbers, not names; the names under runs are OpenStreetMap's, which begin with the resort's number. Klämmli-Abfahrt (63 m at the top of the Klämmli lift) is the start of 3, 10-Abzweiger unter Gaistallift a branch of 10. 3a, 6, 6a and 9a are on the resort's map but not on ours under those numbers."
 }

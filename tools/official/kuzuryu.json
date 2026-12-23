@@ -1,13 +1,26 @@
 {
- "source": "kuzuryu trail map (skimap.org), symbols read by hand; Japanese scheme",
- "fetched": "2026-12-15",
+ "source": "Kuzuryu's own course map and guide (kuzuryu-skiland.com/gelande, read by eye 2026-12-23); 6 of 6 runs agree with it. The rest from: kuzuryu trail map (skimap.org), symbols read by hand; Japanese scheme",
+ "fetched": "2026-12-23",
  "runs": {
   "ダウンヒルコース": 2,
   "チャレンジコースA": 3,
   "チャレンジコースB": 3,
   "パノラマコース": 2,
   "ファミリーゲレンデ": 0,
-  "ホースラインコース": 2
+  "ホースラインコース": 2,
+  "センターゲレンデ": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "changes": [
+  {
+   "run": "センターゲレンデ",
+   "from": null,
+   "to": 2,
+   "source": "Kuzuryu's own course map and guide (kuzuryu-skiland.com/gelande, read by eye 2026-12-23)",
+   "date": "2026-12-23"
+  }
+ ],
+ "notes": [
+  "2026-12-23 センターゲレンデ: green on the resort's map, but its guide calls it beginner to intermediate, up to 28 degrees; the harder kept."
+ ]
 }

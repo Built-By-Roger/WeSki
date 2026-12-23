@@ -1,0 +1,26 @@
+{
+ "source": "the resort's own piste map 'Pistenplan Avers' (Viamala Tourismus), shown on www.graubuenden.ch, page Skilifte Avers. Read 2026-12-23; robots.txt open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Tscheischa": 3
+ },
+ "way_ratings": {
+  "1569649694": 3,
+  "1569649695": 3,
+  "1569649696": 3,
+  "1569649697": 3,
+  "1569649698": 3,
+  "1569649699": 1,
+  "1569649700": 1,
+  "1569649701": 1,
+  "1569649703": 1,
+  "1569649704": 1,
+  "1569649705": 1
+ },
+ "way_ratings_note": "Matched by position. The map is drawn from the north, so it is ours turned half round. Its legend shows pistes in black, red and blue; no piste on it is drawn red. All runs at the Tscheischa lift are black. 1569649698, the way from there across to the Cavetta lift, is drawn in the same black (colour measured at three places). Everything at the Cavetta lift and the pony lift is blue. 1569649695 joins two black runs and is not drawn by itself.",
+ "notes": "The map carries no date. The resort also calls the Tscheischa slopes steep and demanding and those at the Cavetta gentle.",
+ "changes": [
+  "1569649698 (Tscheischa to Cavetta): red to black, 906 m"
+ ]
+}

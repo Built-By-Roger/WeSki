@@ -141,5 +141,10 @@
   "Sierra Blanca",
   "Upper Sierra Blanca"
  ],
- "not_same_note": "OpenStreetMap's 'Sierra Blanca' (way 330869193, 3.2 km) and 'Upper Sierra Blanca' (way 330869201) keep their blue. The resort lists Sierra Blanca Catwalk (blue) beside the green Sierra Blanca Trail and Lower Sierra Blanca Trail, and the name alone does not say which one these lines are, so the easier green is not taken on a name match."
+ "not_same_note": "OpenStreetMap's 'Sierra Blanca' (way 330869193, 3.2 km) and 'Upper Sierra Blanca' (way 330869201) keep their blue. The resort lists Sierra Blanca Catwalk (blue) beside the green Sierra Blanca Trail and Lower Sierra Blanca Trail, and the name alone does not say which one these lines are, so the easier green is not taken on a name match.",
+ "way_ratings": {
+  "330869193": 1,
+  "330869201": 1
+ },
+ "way_ratings_note": "2026-12-23: pinned at the rating the live map has. A plain rebuild from OpenStreetMap could have shown them easier, and no source allows that (tools/bulk/easier_at_rebuild.py). Take a pin out only with a clear reading of the resort's own map or list. Ways: 330869193, 330869201."
 }

@@ -250,6 +250,22 @@
    "source": "Lumiplan bulletin for Les 2 Alpes, read 2026-12-22: ACCES VALLEE BLANCHE green; the other pieces of the run were green on the map already (OpenStreetMap had this one blue)",
    "date": "2026-12-22",
    "method": "list"
+  },
+  {
+   "run": "the last 327 m below Descente",
+   "way": 1586547060,
+   "from": 1,
+   "to": 2,
+   "source": "no resort source names this piece; Descente above it is red on the Lumiplan bulletin, read 2026-12-22",
+   "date": "2026-12-23",
+   "method": "rule: a cut-off piece without a rating of its own keeps the harder level"
   }
- ]
+ ],
+ "way_ratings": {
+  "1586547060": 2,
+  "30483356": 3
+ },
+ "way_ratings_note": "The unnamed piece from the end of Descente (red on the Lumiplan bulletin) to the Viking lifts, way 1586547060, was cut off in OpenStreetMap and made blue. It is on neither the bulletin nor a resort page, so it keeps Descente's red (2026-12-23).",
+ "rebuild_pins_note": "30483356 Chalmette: the middle piece of a black off-piste line, 114 m of drop in 236 m; a rebuild once made it blue because it shares its name tag with the blue Accès Thuit-Crêtes; pinned at the harder rating so that a rebuild does not make it easier.",
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

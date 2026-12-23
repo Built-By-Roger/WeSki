@@ -50,5 +50,15 @@
   "Miret – Fil",
   "Taulift Cumpriva"
  ],
- "runs_note": "The report lists La Nera oben and La Nera unten (2, both schwer); OpenStreetMap draws them as one La Nera. Rennstrecke: the race piste's sponsor changed (OpenStreetMap still has Brack.ch). Denter Vals is OpenStreetMap's name for piste 18: it starts at the top of the Crest Falla chair and runs to Canischauna, blue on both. Not on the report and kept with OpenStreetMap's rating, marked a guess: the ski school pieces at Brigels (Piste Leo, Piste Pauli, Piste Cumpriva, Snowly Piste, Swiss Snow Kids Village, Rennpiste), Funpark and the Funslope (snowpark on the report). Not drawn: 21 Traverse plaun Miret, 23 Parli - Canischauna, 25 Anfängerpiste Curtginet (not in OpenStreetMap under these names). The Cauma chair (Crest Falla - La Cauma) is closed for winter 2026-27 (resort news 2026-10-25) and is not on the report; it stays on the map, as on the resort's panorama map."
+ "runs_note": "The report lists La Nera oben and La Nera unten (2, both schwer); OpenStreetMap draws them as one La Nera. Rennstrecke: the race piste's sponsor changed (OpenStreetMap still has Brack.ch). Denter Vals is OpenStreetMap's name for piste 18: it starts at the top of the Crest Falla chair and runs to Canischauna, blue on both. Not on the report and kept with OpenStreetMap's rating, marked a guess: the ski school pieces at Brigels (Piste Leo, Piste Pauli, Piste Cumpriva, Snowly Piste, Swiss Snow Kids Village, Rennpiste), Funpark and the Funslope (snowpark on the report). Not drawn: 21 Traverse plaun Miret, 23 Parli - Canischauna, 25 Anfängerpiste Curtginet (not in OpenStreetMap under these names). The Cauma chair (Crest Falla - La Cauma) is closed for winter 2026-27 (resort news 2026-10-25) and is not on the report; hidden since 2026-12-23; the runs below it stay.",
+ "hide": {
+  "Crest Falla - La Cauma": {
+   "reason": "the chair is closed for the whole winter 2026-27; the runs below it stay open. Remove this entry when it runs again",
+   "kind": "closed",
+   "sources": [
+    "the resort's news of 2026-10-25 (brigels-bergbahnen.ch/sesselbahn-cauma-winter-2627-geschlossen), read 2026-12-23: the Cauma chair stays out of service for the whole winter season 2026/27",
+    "the resort's lift report (brigels-bergbahnen.ch/offene-anlagen), read 2026-12-22: the chair is not on it"
+   ]
+  }
+ }
 }

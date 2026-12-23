@@ -1,0 +1,20 @@
+{
+ "source": "the resort's typed trail list with a difficulty for each trail (bryceresort.com, Conditions page)",
+ "fetched": "2026-12-23",
+ "runs": {
+  "Bunny": 0,
+  "Little Nip": 0,
+  "Red Eye": 0,
+  "Speak Easy": 0,
+  "Locher Bowl": 1,
+  "Bootlegger": 1,
+  "Revenuer's Run": 1,
+  "White Lightning": 1,
+  "Prost": 1,
+  "80 Proof": 1,
+  "Hangover": 2,
+  "Randy's Remedy": 2
+ },
+ "runs_note": "All 12 trails agree with live. The list calls Bunny \"Bunny Slope\"",
+ "changes": []
+}

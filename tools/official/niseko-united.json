@@ -116,5 +116,6 @@
   "Blueberry Fields": "not on the resort's 2026-27 trail map: one of Hanazono's tree areas outside the marked runs (OpenStreetMap rates it double black); checked 2026-11-24",
   "Strawberry Fields": "not on the resort's 2026-27 trail map: one of Hanazono's tree areas outside the marked runs (OpenStreetMap rates it double black); checked 2026-11-24"
  },
- "note": "Two runs share a name on the map: Dynamic (red at Annupuri, black at Hirafu) and Shirakaba (red at Annupuri/Village, green at Hirafu). The config's way_names call the Annupuri Dynamic 'Dynamic (Annupuri)' and the Hirafu Shirakaba 'Shirakaba (Hirafu)' so each gets its own colour."
+ "note": "Two runs share a name on the map: Dynamic (red at Annupuri, black at Hirafu) and Shirakaba (red at Annupuri/Village, green at Hirafu). The config's way_names call the Annupuri Dynamic 'Dynamic (Annupuri)' and the Hirafu Shirakaba 'Shirakaba (Hirafu)' so each gets its own colour.",
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (www.niseko.ne.jp answers with a web page instead of robots.txt, so it is closed to us; www.niseko-united.com is only a parked address); the ratings stay as they are"
 }

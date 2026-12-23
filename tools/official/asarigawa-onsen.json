@@ -1,13 +1,36 @@
 {
- "source": "asarigawa-onsen trail map (skimap.org), symbols read by hand; Japanese scheme",
- "fetched": "2026-12-15",
+ "source": "Asari's own site (asari-ski.com/slopes: typed course list by level, 9 courses, and the slope map PDF, read by eye 2026-12-23); 6 of 7 names agree. The rest from: asarigawa-onsen trail map (skimap.org), symbols read by hand; Japanese scheme",
+ "fetched": "2026-12-23",
  "runs": {
   "Green A": 3,
   "Green B": 2,
   "Orange": 3,
   "RED A": 2,
   "Red B": 3,
-  "Yellow B": 0
+  "Yellow B": 0,
+  "Blue": 3,
+  "Purple": 2,
+  "Yellow A": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "506717456": 3
+ },
+ "way_ratings_note": "506717456 (1,120 m, no name on OpenStreetMap) is the resort's Blue Course (ブルーコース, 1,500 m, up to 29 degrees): on its slope map it leaves the bend of Green B and runs down the far side of Red A to the base. Listed as advanced.",
+ "changes": [
+  {
+   "run": "Blue (way 506717456)",
+   "from": null,
+   "to": 3,
+   "source": "Asari's own site (asari-ski.com/slopes: typed course list by level, 9 courses, and the slope map PDF, read by eye 2026-12-23)",
+   "date": "2026-12-23"
+  }
+ ],
+ "notes": [
+  "2026-12-23 easier on the resort's page than here, kept: Green B (beginner, here red); Purple (intermediate; live black)."
+ ],
+ "keep_live": {
+  "506717450": 3
+ },
+ "keep_live_note": "506717450: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)"
 }

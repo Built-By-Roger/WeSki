@@ -3,7 +3,7 @@
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
  "unreachable": {},
  "dead_end": {
-  "Transport till stugorna": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
+  "Transportsträcka": "the resort's transport track (green dashes on its map) from the slopes to the cabins: it ends at the cabins, no lift there; OpenStreetMap renamed it on 2026-12-16; looked at 2026-12-22"
  },
  "outside_core": {},
  "lift_end": {},

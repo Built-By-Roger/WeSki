@@ -1,38 +1,31 @@
 {
- "source": "Intermaps piste map data (winter.intermaps.com/feldberg/data?lang=de, the interactive map on the resort's website): every slope with number, name and colour (ski routes stored as ski route)",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste map (Pistenplan Feldberg, Panorama-Atelier Königs, July 2023; copy at skimap.org/skimaps/view/46248, the same picture as on https://www.feldberg-erlebnis.de), numbered runs in blue, red and black, read by eye 2026-12-22 with a blind second reading",
+ "fetched": "2026-12-22",
  "scheme": "colour",
  "runs": {
-  "Ahornbühl": 3,
-  "FIS-Weltcup": 3,
-  "Fahler-Loch": 2,
-  "Fahler-Loch-Slalom": 3,
-  "Familienabfahrt": 1,
-  "Grafenmatt Familienabfahrt": 1,
-  "Leichte Umfahrung": 1,
-  "Seebuck Rennhang": 2,
-  "Seebuck Slalom": 2,
-  "Seebuckabfahrt": 2,
-  "Skiroute Klusenwald": 4,
-  "Skitour Hinterwaldabfahrt": 4,
-  "Wiesenquelle-Abfahrt": 1,
+  "Seebuck": 2,
+  "Seebuck-Slalom": 2,
+  "Standard": 2,
+  "Resiabfahrt": 2,
+  "Familienabfahrt am Seebuck": 1,
   "Zeigerabfahrt": 1,
-  "Zeller I Riesenslalomabfahrt": 2,
-  "Zeller II Slalomabfahrt": 2
+  "Zeller I": 2,
+  "Zeller II": 2,
+  "Grafenmatthang": 1,
+  "Wiesenquelle-Abfahrt": 1,
+  "Fahler Loch I": 3,
+  "Fahler Loch II": 2,
+  "FIS Weltcup Strecke": 3,
+  "Ahornbühl Abfahrt": 3,
+  "Umfahrung FIS Weltcup Strecke": 1,
+  "Rothausabfahrt": 1,
+  "Familienabfahrt": 1
  },
  "blue_black": [],
  "numbers": {},
- "map_names": {
-  "Ahornbühl Abfahrt": "Ahornbühl",
-  "FIS Weltcup Strecke": "FIS-Weltcup",
-  "Klusenwald": "Skiroute Klusenwald",
-  "Zeller I": "Zeller I Riesenslalomabfahrt",
-  "Zeller II": "Zeller II Slalomabfahrt",
-  "Umfahrung FIS Weltcup Strecke": "Leichte Umfahrung",
-  "Grafenmatthang": "Grafenmatt Familienabfahrt",
-  "Familienabfahrt am Seebuck": "Familienabfahrt",
-  "Seebuck": "Seebuckabfahrt",
-  "Seebuck-Slalom": "Seebuck Slalom"
+ "notes": "The map prints numbers, not names, and OpenStreetMap has names, not numbers; each run was matched by its place between the lifts: Seebuck 2, Seebuck-Slalom 1, Standard 3, Resiabfahrt the red branch of 3 beside the Resi lifts, Familienabfahrt am Seebuck 4, Zeigerabfahrt 5, Zeller I 6, Zeller II 7, Grafenmatthang 8, Wiesenquelle-Abfahrt 9, Fahler Loch I 10, Fahler Loch II 11, Klusenwald 12, Ahornbühl Abfahrt 13, FIS Weltcup Strecke 14, Umfahrung FIS Weltcup Strecke 15, Rothausabfahrt the blue valley line from the end of 9 to Fahl. The second reader saw the same colours everywhere (10, 13, 15 and the red branch likely, the rest sure). Familienabfahrt is a 35 m piece where 8 and 5 meet at the Grafenmatt lifts, both blue.",
+ "way_ratings": {
+  "382559218": 4
  },
- "map_names_note": "OpenStreetMap spells these runs differently (map name: the resort's name); each pair checked by hand. Fahler Loch I and II are left unmatched (the resort's Fahler-Loch is red, Fahler-Loch-Slalom black; which is which is not clear)"
+ "way_ratings_note": "Klusenwald (382559218) stays a ski route, harder than the resort's 2023 map, which draws it as red run 12 (both readers sure). Red would be two steps easier and needs a second source of the resort that says so."
 }

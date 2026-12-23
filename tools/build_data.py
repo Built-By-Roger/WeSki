@@ -1401,7 +1401,8 @@ def _densify(pts, step=10.0):
 
 
 def _nkey(name):
-    return re.sub(r"[^a-z0-9]+", "", (name or "").lower())
+    # letters of other scripts stay ("Плато 1" and "Чалин валог 1" at Bansko are not both "1"; see run_names.py)
+    return "".join(c for c in (name or "").lower() if c in "abcdefghijklmnopqrstuvwxyz0123456789" or (ord(c) > 0x24F and c.isalnum()))
 
 
 def flat(pts):

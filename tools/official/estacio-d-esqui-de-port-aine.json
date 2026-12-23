@@ -37,9 +37,10 @@
  "way_ratings": {
   "296776821": 3,
   "296776838": 0,
-  "296776823": 0
+  "296776823": 0,
+  "474358162": 2
  },
- "way_ratings_note": "Unnamed in OpenStreetMap, matched by position: 296776821 is 20 El Tub de l'Olla, 296776838 is 2 Planells de l'Olla, 296776823 is the green part of 16 Baixant de Port-Ainé. All as on the live map.",
+ "way_ratings_note": "Unnamed in OpenStreetMap, matched by position: 296776821 is 20 El Tub de l'Olla, 296776838 is 2 Planells de l'Olla, 296776823 is the green part of 16 Baixant de Port-Ainé. All as on the live map. Except 474358162 (2026-12-23, it was green): the unnamed line from the hut at the S3 lifts down to the green run. The map draws one short line there, 16 Baixant de Port-Ainé, in red; its first 55 m are certainly on this line, and the map does not show a second line beside it.",
  "left_untraced": [
   "Planells de l'Olla",
   "La Font",
@@ -48,5 +49,23 @@
   "El Bosc",
   "Riu Sec"
  ],
- "left_untraced_note": "El Tub de l'Olla and Planells de l'Olla are on our map without a name. The others are not in OpenStreetMap under these names."
+ "left_untraced_note": "El Tub de l'Olla and Planells de l'Olla are on our map without a name. The others are not in OpenStreetMap under these names.",
+ "changes": [
+  {
+   "run": "unnamed, beside Baixant de Port-Ainé",
+   "way": 474358162,
+   "from": 0,
+   "to": 2,
+   "source": "The resort's own piste map 2025 (pirineu365.cat)",
+   "date": "2026-12-23",
+   "method": "position on the map; harder",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "by": "blind second reader",
+    "to": 2,
+    "said": "drawn, red 16, likely",
+    "date": "2026-12-23"
+   }
+  }
+ ]
 }

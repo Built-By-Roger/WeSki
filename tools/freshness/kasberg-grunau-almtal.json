@@ -2,21 +2,21 @@
  "id": "kasberg-grunau-almtal",
  "name": "Kasberg Grünau - Almtal",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": "interactive piste map of the resort (winter.intermaps.com/kasberg_gruenau)",
+  "source": "the resort's own piste map 2026/27 (kasberg.at, pistenplan-kasberg-2027.jpg), whose printed list gives each run's number, name, colour and length, read 2026-12-22",
   "url": null,
   "skimap_area": "645",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "interactive piste map of the resort (winter.intermaps.com/kasberg_gruenau)",
-  "fetched": "2026-12-15"
+  "source": "the resort's own piste map 2026/27 (kasberg.at, pistenplan-kasberg-2027.jpg), whose printed list gives each run's number, name, colour and length, read 2026-12-22",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"

@@ -1,6 +1,6 @@
 {
- "source": "Kashimayari field map 2025 (skimap.org 41141): legend markers (green circle beginner, red square intermediate, black diamond advanced), read by hand",
- "fetched": "2026-12-15",
+ "source": "Kashimayari's own field map (www.kashimayari.net, field_map.pdf, read by eye 2026-12-23); 11 of 11 runs agree with it. The rest from: Kashimayari field map 2025 (skimap.org 41141): legend markers (green circle beginner, red square intermediate, black diamond advanced), read by hand",
+ "fetched": "2026-12-23",
  "runs": {
   "コース5-A": 2,
   "コース5-B": 3,
@@ -12,7 +12,17 @@
   "遠見グランドビューB": 2,
   "遠見グランドビューC": 2,
   "鹿島槍林道コース": 0,
-  "黒沢ゲレンデ": 0
+  "黒沢ゲレンデ": 0,
+  "中綱スーパー林道コース": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "changes": [
+  {
+   "run": "中綱スーパー林道コース",
+   "from": null,
+   "to": 0,
+   "source": "Kashimayari's own field map (www.kashimayari.net, field_map.pdf, read by eye 2026-12-23)",
+   "date": "2026-12-23"
+  }
+ ]
 }

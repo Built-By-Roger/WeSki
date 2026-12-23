@@ -14,7 +14,7 @@ stays as it is and is listed under "left alone": that needs a normal rebuild and
 switched to colours, a run the resort's list does not cover is drawn in the colour of its level: green circle blue,
 blue square red, black diamond black, double black as a ski route (yellow).
 
-A run the config leaves out ("drop_ways") that is still on the live map is hidden, with the config's reason. Look at the
+A run or lift the config leaves out ("drop_ways") that is still on the live map is hidden, with the config's reason. Look at the
 run's joins first: directions stop where it starts.
 
 Nothing else changes. Directions, warnings, the legend and the lift colours read the ratings from the run, so nothing
@@ -69,6 +69,8 @@ def correct(R, off, cfg):
                 c = hit[0]                      # green circle: green or blue piste, as the resort says
         if hit and T.get("name") and find(T["name"]):
             T.pop("unl", None)                  # the resort's list names it: no "connecting piece"
+            if str(T.get("osm")) not in (off.get("unconfirmed") or {}):
+                T.pop("unof", None)             # and it is on the resort's map: directions may use it
         if hit:
             v = hit[0]
             level = o.COLOUR_LEVEL[v] if colour_list else v
@@ -119,10 +121,10 @@ def correct(R, off, cfg):
 
 
 def hide_dropped(R, cfg):
-    """Hide the runs the config leaves out ("drop_ways" {way id: reason}). Returns them. The app neither draws a hidden
-    run nor sends anyone down it, so the connections stay as they are; the next rebuild takes the run off."""
+    """Hide the runs and lifts the config leaves out ("drop_ways" {way id: reason}). Returns them. The app neither draws
+    a hidden one nor sends anyone along it, so the connections stay as they are; the next rebuild takes it off."""
     out = []
-    for T in R["trails"]:
+    for T in R["trails"] + R.get("lifts", []):
         why = (cfg.get("drop_ways") or {}).get(str(T.get("osm")))
         if why and not T.get("hide"):
             T["hide"] = why

@@ -13,5 +13,34 @@
   "Jezerine",
   "Kljuc",
   "Vilina Voda"
+ ],
+ "way_ratings": {
+  "775733473": 2,
+  "1245202469": 2
+ },
+ "way_ratings_note": "775733473, 1245202469: 2026-12-23: far too steep for its colour on our terrain; no resort source read, so one level harder, as a guess (steep-missed-ne2.md)",
+ "unconfirmed": {
+  "775733473": "too steep for its colour; no resort source read yet",
+  "1245202469": "too steep for its colour; no resort source read yet"
+ },
+ "changes": [
+  {
+   "run": "5",
+   "way": "775733473",
+   "from": 1,
+   "to": 2,
+   "source": "our terrain",
+   "date": "2026-12-23",
+   "method": "steepness, as a guess"
+  },
+  {
+   "run": "3b",
+   "way": "1245202469",
+   "from": 1,
+   "to": 2,
+   "source": "our terrain",
+   "date": "2026-12-23",
+   "method": "steepness, as a guess"
+  }
  ]
 }

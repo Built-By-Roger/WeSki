@@ -37,5 +37,14 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "lift_unloading": {
+  "247041880": {
+   "at": [
+    13.258511,
+    47.456524
+   ],
+   "why": "Middle station Rosnerköpfl, 1050 m, on the resort's piste panorama 2025/26 (werfenweng.eu): a red piece of run 12 starts there. Needs the build change of #658."
+  }
  }
 }
