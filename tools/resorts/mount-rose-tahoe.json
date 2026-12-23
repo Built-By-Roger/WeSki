@@ -36,5 +36,16 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "extra_trails": [
+  {
+   "name": "Mystic",
+   "pts": [
+    [-119.887258, 39.325649],
+    [-119.88681, 39.325429]
+   ],
+   "why": "46 m between ways 1280641270 and 534348133: the resort's 2025 frontside map lets Mystic run out into the open base beside Ponderosa (read 2026-12-23). Leave out if OpenStreetMap has the piece"
+  }
+ ],
+ "keep_traced": ["Mystic"]
 }

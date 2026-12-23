@@ -58,6 +58,21 @@ A drawn piece is a stopgap: at the rebuild, look in the extract first and take t
 | Aspen Mountain | Niagra (1049271286) | 355 | fine | ends in the open beside Little Nell | same |
 | Aspen Mountain | E. 5th Ave (423694108) | 357 | left out | it lies in the area closed this winter, row 417 | same |
 | Silver Star, Crystal Mountain, Mt. Bachelor, Taos, Great Divide, Zermatt | seven runs | 343, 345, 359 | not opened | | the sites, or the places their maps are kept, refuse automated clients |
+| Three Summits | Rampart (1357927954) | | confirmed, extract first | goes on past the Rampart lift to Creek Run; a straight piece would climb 3 m | 2026 East map, summitatsnoqualmie.com |
+| Three Summits | Beaver Lake (130428426) | | fine | crosses Inter-Summit and ends in the open bowl above Easy Rider | same |
+| Cannon | Gary's (253645839), Rocket (253643254) | | fine | both meet Tram Cutback and run out in the open base by the Zoomer lift | 2025-26 map, cannonmt.com |
+| 49° North | Boothill (772029832) | | confirmed, extract first | goes on to Portal at the foot of Northern Spirit, several hundred metres: too long to draw | 2026-27 map, ski49n.com |
+| Marmot Basin | Old Road (1341205973) | | fine | the last bit leads towards car park P4 | 2025-26 map, skimarmot.com |
+| Loveland | South Traverse of Continental Divide (1467918862) | | not shown | only the gates along the ridge | skiloveland.com map |
+| Brundage | Red Fox (13719649) | 374 | fine, row closed | ends at Centennial Lane, which our line crosses; below it is the open slow zone | 2025-26 frontside map, brundage.com |
+| Chamrousse | La Traversée du Rat (210617648) | 347 | confirmed, entry written | drawn as one blue line | 2026-27 plan, chamrousse.com |
+| Mount Rose | Mystic (1280641270) | 373 | confirmed, entry written | runs out into the open base beside Ponderosa | 2025 frontside map, skirose.com |
+| Mount Rose | High Traverse (662529028) | | not shown | only the name along the ridge | same |
+| Mission Ridge | Windy Ridge (1484808112) | 379 | confirmed, entry written | open snow down to Skookum; the map has no line of this name | 2022 map, missionridge.com |
+| La Parva | Estadio Tórtolas (1358899188) | 372 | confirmed, entry written | one blue run without a break to the foot of lift 4 | 2026 map, laparva.cl |
+| La Parva | unnamed (696792708) | | not shown | in the children's area | same |
+| Montgenèvre | 100 alta bis (665685407) | | confirmed, a run is missing | goes on towards Clavière as the red 100 alta variante and 100 alta tris, which our map lacks. Our black 100 (44398086) is the map's 100 nera | 2025-26 map, montgenevre.com |
+| Mont-Sainte-Anne | Le Canyon (200085528) | | confirmed, extract first | ends in the open snow at La Traverse; a straight piece would climb 4 m | south side map, mont-sainte-anne.com |
 
 ## Stations partway, seen on the same maps
 

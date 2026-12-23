@@ -45,5 +45,16 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "extra_trails": [
+  {
+   "name": "Estadio Tórtolas",
+   "pts": [
+    [-70.258287, -33.322989],
+    [-70.258517, -33.323382]
+   ],
+   "why": "49 m between ways 1358899188 and 793489661: the resort's 2026 map draws the run without a break (read 2026-12-23). Leave out if OpenStreetMap has the piece"
+  }
+ ],
+ "keep_traced": ["Estadio Tórtolas"]
 }

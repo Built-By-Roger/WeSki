@@ -555,5 +555,16 @@
    "len": 637,
    "why": "terrain: the drawn line climbs 15 m"
   }
- }
+ },
+ "extra_trails": [
+  {
+   "name": "Windy Ridge",
+   "pts": [
+    [-120.409808, 47.276078],
+    [-120.409792, 47.276306]
+   ],
+   "why": "25 m between ways 1484808112 and 62226644: the resort's map shows open snow there, down to Skookum (read 2026-12-23). Leave out if OpenStreetMap has the piece"
+  }
+ ],
+ "keep_traced": ["Windy Ridge"]
 }
