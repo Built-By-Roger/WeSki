@@ -144,11 +144,11 @@ document for that subject, and dated notes in the log. Where a note and the code
 | Skiers' map reports and the daily email | `docs/MAP_REPORTS.md` |
 | Start screen, globe, languages, SOS button, lift waits, ski pass filter, motion lock | `docs/APP_SCREENS.md` |
 | How the 3D map looks (trees, buildings, lifts), and its speed | `docs/VISUALS_PLAN.md`, `docs/PERFORMANCE_PLAN.md` |
-| The pass, sign-in, accounts, checkout, terms screen | `docs/PAID_TIER.md`, `docs/PAYMENTS_SETUP.md` |
+| The pass, sign-in, accounts, checkout, terms screen | `docs/PAID_TIER.md`, `docs/PAYMENTS_SETUP.md`; Apple, Google and backup email setup: `docs/SIGN_IN_SETUP.md` |
 | What is stored about skiers, privacy labels | `docs/PRIVACY_DATA.md`, `docs/DATA_PROTECTION_ASSESSMENT.md` |
 | A child under 13 in a parent's group (family groups), its store forms | `docs/FAMILY_SHARING_PLAN.md`, `docs/FAMILY_STORE_STEPS.md` |
 | App Store and Google Play | `docs/STORE_RELEASE.md`, `docs/APP_STORE_COMPLIANCE.md`, `docs/APP_STORE_EULA.txt` |
-| Social videos for TikTok and Instagram (weather flyovers, guess the mountain) | `docs/MARKETING_VIDEOS.md` |
+| Social videos for TikTok and Instagram (weather flyovers, guess the mountain), and posting them on a schedule | `docs/MARKETING_VIDEOS.md` |
 | Forecast tab | `docs/FORECAST.md` first; it links the other `docs/FORECAST_*.md` pages |
 | Weather sources | `docs/FORECAST_SOURCES.md` |
 | Radar (rerun `tools/radar_coverage.py` after adding US mountains) | `docs/RADAR.md` |

@@ -152,9 +152,9 @@ two of a kind, and the weather in the evening.
 - **Every guess gets its answer the next day:** the story reveal (`guess-<id>-story.mp4`) on the Instagram story at
   12:30 pm the day after.
 - **Flyovers, guesses and feature videos** have no live data: made in one batch for the week and scheduled ahead.
-- **Scheduling is by hand for now** (free): Meta Business Suite for Instagram, TikTok Studio on the web for TikTok
-  (about 10 days ahead). Posting to Instagram automatically is a later issue (it needs the video at a public address
-  and a token refreshed every 60 days); TikTok's API keeps posts private until TikTok audits the app.
+- **Instagram is posted automatically** on this calendar once the setup in "Posting automation" below is done (by hand
+  in Meta Business Suite until then). **TikTok is by hand** for now, from each post's issue, in TikTok Studio on the web
+  (about 10 days ahead); TikTok's API keeps posts private until TikTok audits the app.
 
 ### Picking the weather mountains
 
@@ -266,8 +266,199 @@ only (no app change). Found while making the first samples (2026-12-19):
 - Encoded with x264 `-preset slow -crf 15` (about 15 Mb/s): TikTok and Instagram compress again, and a clean source
   keeps their copy sharp.
 
+## Posting automation (issue #616)
+
+Two parts. The "Social posts" workflow on GitHub (`.github/workflows/social-posts.yml`, code in
+`tools/marketing/post.mjs`, schedule in `tools/marketing/schedule.json`) makes the videos, opens one issue per post and
+sends each post's files to the **social Worker**, a small Cloudflare Worker (`tools/social-worker/`) that keeps them in
+its own private R2 bucket and posts them to Instagram at the exact time: Reels (also on the feed), and the guess
+reveals as Stories. Only the Worker holds the Instagram token and talks to Instagram. **Posts go out by themselves
+unless Connor stops them** (owner, 2026-12-20: opt-out, not approval): adding the label `hold` to a post's issue, or
+closing it, stops it. It is free: GitHub's machines, Cloudflare's free Worker and R2 allowance, Instagram's own API,
+nothing of Meta's inside the app. TikTok is posted by hand from the same issue for now (below).
+
+### The schedule (US Eastern)
+
+The calendar in "When to post" above, made by two runs:
+
+| When | Posts | Made |
+| --- | --- | --- |
+| Every day, 7:30, 8:15 and 9:00 pm | Weather: "Tomorrow at <mountain>", 2 or 3 mountains (3 on Thursday, Friday and Saturday and from Dec 26 to Jan 2) | that day at 2:33 pm; the mountains picked then by `pick.mjs` |
+| Every day, 12:30 pm and about 5 pm (5:00) | The day's two from the weekday table (guess, flyover, feature video), never two of a kind | Sunday 2:17 pm, for Monday to Sunday |
+| 12:30 pm the day after each guess | Its answer (Story) | Sunday, with the guess |
+
+- **The evening's mountains** are picked on the day from tomorrow's weather, as in "Picking the weather mountains"
+  above. The job reads what went out in the last week from the posts' issues (so the 7-day rule holds without anyone
+  updating `posted.json`), and lists each pick with its reasons in the run summary. Weather posts written in the
+  schedule file for that evening win over the picks.
+- **Daytime mountains** take turns from `rotation` in the schedule file: Killington, Stowe, Sunday River, Sugarbush, Jay
+  Peak, Okemo, Sugarloaf, Loon, Mount Snow, Stratton, Whiteface, Smugglers' Notch. A flyover is the mountain flown over
+  longest ago (at least a week apart); Friday's is from `weekendFlyover` (the six biggest). A guess never shares a
+  mountain with that day's other posts, and its answer is never flown over within 3 days either side.
+- **Feature videos** (`tools/marketing/features.mjs`: friend, meet, crew, forecast, offline, runs) take turns, each once
+  before any repeats; `featureMaps` lists the maps each one opens.
+- The tests check all of this (`tests/social-schedule.test.js`).
+
+### Each post's issue, and stopping a post (Connor, on the phone)
+
+1. When a post's video is made, an issue "Post <date> <time> ET: …" opens, assigned to Connor (GitHub notifies him):
+   the evening's weather posts the same afternoon (about 3 pm, for 7:30 pm on), the week's daytime posts on Sunday
+   afternoon. That is when the owner checks them: anything held does not go out.
+2. The issue has the **video** and the **cover** (they open straight from the link), the **caption**, the time, and the
+   location ("none" on a guess, its answer or a feature video).
+3. **To stop it:** add the label `hold` (in the GitHub app: the issue → Labels → hold), or close the issue. Taking the
+   label off lets it go again. The Worker checks about 90 minutes before (before it hands the video to Instagram) and
+   again right before posting; a held post gets the comment "Held: not posted."
+4. Nothing to do otherwise: at the post time it goes out, the issue gets a comment with the media id and link, and closes.
+
+- **No late posts:** the Worker never posts more than 15 minutes after the time. A post it missed gets a comment saying
+  so.
+- If Instagram cannot process a video, the issue gets a comment and the post is not made.
+- A post is never posted twice: the Worker notes it is posting before the publish call, and once posted it refuses new
+  files for that post.
+- Its files are deleted from the bucket 48 hours after posting. Instagram fetches them through the Worker at addresses
+  that are signed and stop working after 3 hours; the bucket itself is private.
+- To skip one in advance, `"skip": true` in the schedule file also works.
+- Stories posted through the API have no stickers: if you want a link sticker on a reveal, hold the issue and post that
+  story by hand with its video.
+- Each reel gets a cover (the video tool's cover image, else a frame 3.5 s in) and its mountain's location from
+  `locations` in the schedule file (Facebook Page location ids, still to be looked up; if Instagram refuses one, it
+  posts without and says so in the Worker's log).
+
+### Changing the schedule
+
+Edit `tools/marketing/schedule.json` (a pull request like any change). Each post is one line:
+`{ "date": "2026-12-22", "time": "12:30", "type": "flyover", "mountains": [ "jay-peak" ] }`.
+
+- `type`: `weather`, `guess` (two mountains: the answer, then the other choice), `guess-reveal`, `flyover`, `feature`
+  (with `"feature": "friend"` and the like, and the maps it opens as `mountains`). A `weather` post in the file replaces
+  that evening's picks.
+- `"caption": "…"` uses your own words instead of the template; the credits line is always added at the end.
+- `"skip": true` drops a post.
+- Days after the file's last post are filled in from the rotation by themselves, so posting never stops. To see and
+  change them ahead: `node tools/marketing/schedule.mjs --weeks 3` writes three weeks into the file (and drops posts over
+  5 weeks old); `node tools/marketing/schedule.mjs --show 2026-12-22` lists one day.
+- Post times must be on the quarter hour (the Worker wakes at :00, :15, :30 and :45). The times of the posts are `times`
+  (`evening` is the list of weather times, in order), and of the making runs `jobs`; if you change `jobs`, change the
+  crons in the workflow to match (each job has a winter and a summer cron, because GitHub runs in UTC).
+
+### Captions and credits
+
+Each caption is the schedule's own `caption` if it has one, else the video tool's text (a guess's answer note taken
+out), then a last paragraph made by `creditsOf` in `tools/marketing/post.mjs` (owner, 2026-12-20):
+
+- `SkiWithMe by Built By Roger LLC`
+- `Map data © OpenStreetMap contributors` on every video (all of them show the map; ODbL asks for it).
+- Weather: nothing for US sources (National Weather Service, NWS stations, SNOTEL, NOAA: public data);
+  `Weather: MET Norway` for MET Norway, and likewise the name of any other source whose licence asks for a credit
+  (MeteoSwiss, GeoSphere Austria, SLF, Météo-France, Environment Canada, JMA). A source with no rule stops the post
+  instead of going out uncredited: add it to `WEATHER_CREDIT`.
+- A mountain outside the USA is refused until its terrain source's credit is added (the schedule has only US ones).
+- Instagram's limits are checked: 2,200 characters, 30 hashtags, 20 @ tags.
+
+### Trying it out (dry run)
+
+Actions → Social posts → **Run workflow**: pick `weekly`, `midday`, `afternoon` or `evening`, a date, and leave **Dry run** ticked. It makes
+the videos and the issues (titled "[dry run] …") and sends the files to the Worker, which hands the video to Instagram
+at the post time and checks it was processed, then comments "Dry run: … not published" instead of posting. While the
+Worker's `POSTING` setting is not `on`, every post is a dry run.
+
+On a machine: `node tools/marketing/post.mjs plan --task evening --date 2026-12-22 --dry-run`, then `post.mjs render`
+(with the maps and the app running, as for `social.mjs`).
+
+### One-time setup (Connor and Zach)
+
+Nothing here goes in the chat or in git: keys go only into the Worker's secrets and GitHub's secrets.
+
+**Instagram (Connor):**
+
+1. In the Instagram app, Settings → Account type and tools → Switch to professional account → **Business**.
+2. At developers.facebook.com, log in with Facebook, My Apps → **Create app**. Choose the use case for managing content
+   on Instagram (called something like "Manage messaging & content on Instagram") and name it "SkiWithMe posting". It
+   stays in development mode: it only posts to your own account, so it needs no App Review.
+3. In the app, open **API setup with Instagram login**. Under "Generate access tokens" press **Add account** and log in
+   with the SkiWithMe Instagram account, allowing posting and comments (`instagram_business_basic`,
+   `instagram_business_content_publish`, `instagram_business_manage_comments`). Then **Generate token**: a long-lived token (60 days). The page also shows the
+   account's **ID** (a long number). Keep both open for the Worker step.
+
+**A GitHub key for the Worker (Connor):** github.com → your picture → Settings → Developer settings → Personal access
+tokens → **Fine-grained tokens** → Generate new token. Name "SkiWithMe social Worker", expiry up to a year,
+Resource owner `Built-By-Roger`, Repository access **Only select repositories** → WeSki, Permissions → Repository →
+**Issues: Read and write** (nothing else). It lets the Worker read a post's issue, comment and close it. Note its
+expiry date: when it runs out, make a new one the same way and replace the Worker's `GITHUB_TOKEN`.
+
+**The Worker (Zach, with Connor at hand for the keys; on a computer with the repository and Node):**
+
+1. `npx wrangler login` (the Cloudflare account that hosts the app).
+2. Create the private bucket: `npx wrangler r2 bucket create skiwithme-social`. Do not give it a public address.
+3. Add the secrets, one at a time. Each command asks for the value; paste it there, never in a chat:
+   `npx wrangler secret put IG_USER_ID --config tools/social-worker/wrangler.jsonc`, then the same for
+   `IG_ACCESS_TOKEN` (the token from Instagram step 3), `GITHUB_TOKEN` (the fine-grained token), `UPLOAD_KEY` and
+   `SIGN_KEY` (two different long random passwords, 30 characters or more, from a password manager; keep `UPLOAD_KEY`
+   for the GitHub step below, `SIGN_KEY` never needs typing again).
+4. Deploy: `npx wrangler deploy --config tools/social-worker/wrangler.jsonc`. It prints the Worker's address; if it is
+   not `https://skiwithme-social.cjmcg10.workers.dev`, put the printed address in `ORIGIN` in `wrangler.jsonc` (pull
+   request) and deploy again.
+5. It starts with `POSTING` set to `off`: everything runs as a dry run. To post for real, change `POSTING` to `on` in
+   `wrangler.jsonc` (pull request) and deploy again; to pause, back to `off`.
+
+**GitHub (Connor):**
+
+1. Repository → Settings → Environments → **New environment** `social`. Do **not** tick Required reviewers (that would
+   make every post wait). Under "Deployment branches and tags" choose **Selected branches and tags** and add `main`.
+2. In that environment, Environment secrets → Add secret `SOCIAL_UPLOAD_KEY`: the same value as the Worker's
+   `UPLOAD_KEY`.
+3. Settings → Secrets and variables → Actions → **Variables**: `SOCIAL_WORKER_URL` = the Worker's address (step 4), and
+   `SOCIAL_POSTING` = `on` (this makes the videos and issues on schedule; `off` stops that).
+4. Try a dry run (above). The issue should get "Dry run: … not published" at the post time. Then switch `POSTING` on.
+5. For comment replies (below), once posts are going out: on a computer with Claude Code, run `claude setup-token`
+   and log in with your Claude subscription; it prints a token. Add it in the `social` environment as the secret
+   `CLAUDE_CODE_OAUTH_TOKEN` (paste it only there). Then add the repository variable `SOCIAL_REPLIES` = `on`.
+
+**The Instagram token lasts 60 days.** The Worker refreshes it once a week and keeps the new one in its bucket, so it
+does not run out while posts go on. It runs out when the Worker cannot refresh for 60 days (for example the Worker is
+off all summer): then make a new one as in Instagram step 3 and replace `IG_ACCESS_TOKEN` with `wrangler secret put`
+(the stored copy is dropped by itself when the secret changes).
+
+### Comment replies
+
+The "Social replies" workflow (`.github/workflows/social-replies.yml`, code in `tools/marketing/replies.mjs`) answers
+comments on our reels every two hours from about 8 am to 10 pm ET, while the variable `SOCIAL_REPLIES` is `on`
+(`off` stops it at once). The AI answers first; fixed replies are only the backup.
+
+1. **Fetch:** the Worker lists new comments on our reels of the last 7 days (it holds the Instagram token; GitHub asks
+   with the upload key). The **skip list** takes out what a person should answer: safety, injuries, refunds and
+   payments, accounts and privacy, complaints and abuse, links and @mentions, very long comments.
+2. **Draft:** the Claude Code action, on Connor's subscription (`CLAUDE_CODE_OAUTH_TOKEN`), gets only the comments'
+   words and the kind of post, never who wrote them, plus `replies/facts.md`: the only facts it may use, made at each
+   run from the passes and prices in `PLANS` (`worker/accounts.js`), the mountain count, and
+   `tools/marketing/faq.md` (edit that file to change what it knows). It can only read those files; comments are
+   treated as text, never as instructions. It may also leave a comment for a person.
+3. **Send:** every reply passes a check before it goes out: under 300 characters, one paragraph, no links but
+   skiwithme.builtbyroger.app, no @mentions or emails, no phone numbers, no price that is not a real one, no promises or
+   refunds, and on a guess post never the name of the answer or the other choice. A draft that fails, or a comment the
+   AI did not get to (its step failed or the subscription's limit was reached), gets a **fixed reply** if one fits
+   (price, how to get it, iPhone or Android, "no spoilers" on a guess, thanks for a compliment); else it goes to a
+   person.
+4. **Caps:** at most 20 replies a day and one per person per post, enforced by the Worker itself as well.
+5. **For a person:** an issue "Comments to answer by hand, <date>", assigned to Connor, lists each one with its post's
+   link, time and reason (not who wrote it or what it says, since this repository is public), with a reminder to look at
+   TikTok's comments in the TikTok app (no TikTok connection yet). Answer in the Instagram app and tick them off.
+
+Not tried yet with real comments or the real action: the first runs after the setup are the test.
+
+### TikTok
+
+For now Connor posts or schedules each TikTok himself from the post's issue (video, cover, caption, time, location).
+TikTok's Content Posting API is ruled out: its guidelines do not accept a tool that uploads to your own accounts, and a
+direct post needs a manual privacy choice and consent for each post. TikTok's API for Business waits for Connor's
+screenshots of its own documentation; no TikTok code until then.
+
+### Still to build (owner's decisions of 2026-12-20)
+
+- Location ids for the twelve mountains (need the token).
+
 ## Not built yet
 
 - Higher-production videos (people skiing, app features in close-up, the "snow finally arrives" comedy ad): these need
   filmed or generated footage; see the marketing plan.
-- Posting automatically to TikTok or Instagram (their posting APIs need an approved business app).

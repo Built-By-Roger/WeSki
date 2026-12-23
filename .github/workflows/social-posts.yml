@@ -1,0 +1,171 @@
+name: Social posts
+# Makes the social videos on the schedule in tools/marketing/schedule.json, opens one issue per post (assigned to Connor)
+# and sends each post to the social Worker (tools/social-worker), which posts it to Instagram at the exact time unless
+# the issue has the label "hold" or is closed. docs/MARKETING_VIDEOS.md, "Posting automation"; issue #616.
+#   Sundays 2:17 pm ET   the daytime posts of Monday to Sunday (12:30 pm and about 5 pm: guesses, their answers,
+#                        flyovers, feature videos): videos, issues, sent to the Worker
+#   daily 2:33 pm ET     the evening's 2 or 3 weather posts about tomorrow (7:30, 8:15, 9:00 pm), mountains picked by
+#                        tools/marketing/pick.mjs from the live site's weather: videos, issues, sent to the Worker
+# GitHub runs schedules in UTC: each job has a winter and a summer cron, and the plan step stops the one that does not
+# match US Eastern time that day. A late start here only delays the issue: the Worker posts at the time, or not at all.
+# Nothing runs by itself until the repository variable SOCIAL_POSTING is "on". GitHub never holds the Instagram token.
+on:
+  schedule:
+    - cron: '17 19 * * 0'       # weekly, winter (EST)
+    - cron: '17 18 * * 0'       # weekly, summer (EDT)
+    - cron: '33 19 * * *'       # evening, winter
+    - cron: '33 18 * * *'       # evening, summer
+  workflow_dispatch:
+    inputs:
+      task:
+        description: 'weekly (the daytime posts of the next 7 days), midday or afternoon (the 12:30 pm or 5 pm posts of one day), evening (the weather posts)'
+        type: choice
+        options: [evening, midday, afternoon, weekly]
+        default: evening
+      date:
+        description: 'Date of the posts, YYYY-MM-DD (empty: today in US Eastern time)'
+        required: false
+        default: ''
+      dry_run:
+        description: 'Dry run: issues marked [dry run]; the Worker makes them ready on Instagram but publishes nothing'
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: social-posts-${{ github.event.schedule || inputs.task }}
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.event_name == 'workflow_dispatch' || vars.SOCIAL_POSTING == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      issues: read              # the evening's picks: which weather posts went out in the last week
+    outputs:
+      go: ${{ steps.plan.outputs.go }}
+      task: ${{ steps.plan.outputs.task }}
+      posts: ${{ steps.render.outputs.posts }}
+    env:
+      SHOTS_ORIGIN: http://localhost:5311
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Which posts
+        id: plan
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CRON: ${{ github.event.schedule }}
+          TASK: ${{ inputs.task }}
+          DATE: ${{ inputs.date }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          if ! [[ "$DATE" =~ ^([0-9]{4}-[0-9]{2}-[0-9]{2})?$ ]]; then echo "date is YYYY-MM-DD"; exit 1; fi
+          if [ -n "$CRON" ]; then node tools/marketing/post.mjs plan --cron "$CRON"
+          elif [ "$DRY" = "true" ]; then node tools/marketing/post.mjs plan --task "$TASK" --date "$DATE" --dry-run
+          else node tools/marketing/post.mjs plan --task "$TASK" --date "$DATE"; fi
+      - name: Browser and video tools
+        if: steps.plan.outputs.go == 'true'
+        run: |
+          npx playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: Download the maps from R2
+        if: steps.plan.outputs.go == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_R2_READ_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          IDS: ${{ steps.plan.outputs.ids }}
+        run: |
+          for try in 1 2 3 4 5; do
+            node tools/maps_r2.mjs pull $IDS && exit 0
+            echo "pull failed, retrying (try $((try + 1)) after a wait)"
+            sleep 90
+          done
+          exit 1
+      - name: Start the app
+        if: steps.plan.outputs.go == 'true'
+        run: |
+          nohup npx vite --port 5311 --strictPort > "$RUNNER_TEMP/vite.log" 2>&1 &
+          for i in $(seq 1 90); do
+            if curl -sf -o /dev/null http://localhost:5311/; then echo "up"; exit 0; fi
+            sleep 2
+          done
+          tail -n 40 "$RUNNER_TEMP/vite.log"
+          exit 1
+      - name: Make the videos
+        id: render
+        if: steps.plan.outputs.go == 'true'
+        run: node tools/marketing/post.mjs render
+      - name: The posts, for the next jobs
+        if: steps.render.outcome == 'success'
+        uses: actions/upload-artifact@v7
+        with:
+          name: posts
+          retention-days: 3
+          path: |
+            posts/*.mp4
+            posts/*.jpg
+            posts/manifest.json
+      - name: Server log
+        if: failure()
+        run: tail -n 60 "$RUNNER_TEMP/vite.log" || true
+
+  # one issue per post, assigned to Connor: the video and cover (unzipped, they open on a phone), caption, time, location
+  issues:
+    needs: prepare
+    if: needs.prepare.outputs.go == 'true' && needs.prepare.outputs.posts != ''
+    runs-on: ubuntu-latest
+    environment: social           # the Worker's upload key; only main may use it, no reviewer (posts go out unless held)
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    strategy:
+      matrix:
+        id: ${{ fromJSON(needs.prepare.outputs.posts) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: posts
+          path: posts
+      - name: Video
+        id: video
+        uses: actions/upload-artifact@v7
+        with:
+          path: posts/${{ matrix.id }}.mp4
+          archive: false
+          retention-days: 10
+      - name: Cover
+        id: cover
+        if: hashFiles(format('posts/{0}.jpg', matrix.id)) != ''
+        uses: actions/upload-artifact@v7
+        with:
+          path: posts/${{ matrix.id }}.jpg
+          archive: false
+          retention-days: 10
+      - name: Open or update the post's issue
+        id: issue
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ID: ${{ matrix.id }}
+          VIDEO: ${{ steps.video.outputs.artifact-url }}
+          COVER: ${{ steps.cover.outputs.artifact-url }}
+        run: node tools/marketing/post.mjs issue --id "$ID" --video-url "$VIDEO" --cover-url "$COVER"
+      - name: Send it to the social Worker
+        env:
+          ID: ${{ matrix.id }}
+          ISSUE: ${{ steps.issue.outputs.issue }}
+          SOCIAL_WORKER_URL: ${{ vars.SOCIAL_WORKER_URL }}
+          SOCIAL_UPLOAD_KEY: ${{ secrets.SOCIAL_UPLOAD_KEY }}
+          DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          if [ "$DRY" = "true" ]; then node tools/marketing/post.mjs send --id "$ID" --issue "$ISSUE" --dry-run
+          else node tools/marketing/post.mjs send --id "$ID" --issue "$ISSUE"; fi
