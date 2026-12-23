@@ -116,5 +116,12 @@
    "date": "2026-12-23",
    "method": "list and map"
   }
- ]
+ ],
+ "way_levels": {
+  "454576762": 3,
+  "454576763": 3,
+  "822608906": 3,
+  "822608907": 3
+ },
+ "way_levels_note": "Urakuro, Kurobishi, Omusubi and うさぎ新コース: the resort draws them black (2026-27 trail map and course guide), and today's live map has them at level 3. The colour list alone would make them level 2 at a rebuild, which is easier for directions; the harder level stays (2026-12-23)"
 }

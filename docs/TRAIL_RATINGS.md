@@ -218,6 +218,14 @@ limit is warned. It only ever raises a level. `build_zones.py` applies it after 
 `tools/correct_live.py` reads it too. Put the reason in `way_levels_note`: the build stops without it, on a level
 outside 0 to 3, and on a way that is no longer on the map (a split run gets a new number: enter that one). First use: Madarao's twelve tree and powder runs (#650).
 
+## A run we rate but the resort's list does not name (2026-12-23)
+
+An entry under `runs` also tells the app that the resort's list names the run. Where the entry only carries a colour (a
+name the resort does not use, or one on its map but not on its typed list), add
+`"not_on_list": {"<OpenStreetMap way id>": "reason"}`: the rating counts, and the app keeps saying "not named on the
+resort's trail list". It changes no level and no directions. `verify_exists.py` and `correct_live.py` apply it; the
+build stops on a way that is no longer on the map, as for `way_levels`.
+
 ## A rating the resort's map does not settle (2026-12-22)
 
 `"unconfirmed": {"<OpenStreetMap way id>": "reason"}` beside a `way_ratings` entry keeps the harder reading but shows the

@@ -21,5 +21,8 @@
  "kept_harder": {
   "Little Jibber": "The 2025-26 list signs run 12 green, but the map draws the Little Jibber terrain park (small to large features) over it, and in 2022 it was a park only. The harder rating is kept.",
   "Redtail Ridge": "Run 10 is blue, and so is the upper piece. The lower piece (749919241) lies under the Redtail Ridge terrain park (medium and large features), so its harder rating is kept."
+ },
+ "not_on_list": {
+  "749919246": "on the resort's 2022 map only, not on its typed list"
  }
 }
