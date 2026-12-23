@@ -109,6 +109,23 @@ to a lift (with the same limit, closures and uphill setting, `Router.wayOn`) is 
 with the metres and the runs, and the voice says it once (#665); it is asked again only when the destination, the limit
 or the closures change.
 
+**Ski joins (#657).** Where a run stops short of the next run or lift, the build adds a straight "ski join" (graph
+edge `k: 'x'`). Directions measure each join on the terrain along its whole line (`Router._joinProfile`: height every
+5 m, climb each way, steepest 30 m as `tools/steepness.py` measures a run) and never treat it as a listed run:
+
+- A join that climbs more than 5 m the way it is travelled is walked (a walk step, drawn as walking, 6 s per metre
+  climbed); one that climbs more than 40 m is not used.
+- Its steepest 30 m gives it a level: up to 20° green, 30° blue, 38° black, steeper double black (`JOIN_DEG`). A join
+  longer than 50 m above the skier's limit, and harder than the hardest run at either end, is left out for that
+  skier. Any other join above the limit (a short one where a lift ends beside its run, or a long one no steeper than
+  the runs it links) is used only when nothing else works, costed like a run above the limit, and the route's "above
+  your limit" warning names it "a link off the marked runs". The first comparison showed why: at Telluride a 72 m join
+  as steep as the blue runs at both ends was the only way on for a green skier already sent down those blues.
+- A join of 50 m or more, or one above the limit, is its own step: "Link 200 m off the marked runs", spoken the same
+  way. Shorter ones are folded into the step before, as they were.
+- Without terrain (some tests) joins behave as before. Comparison of routes before and after on the busiest mountains:
+  PR for #657.
+
 ## Building a resort by hand
 
 `tools/pipeline.py <id>` runs all of this (see [`ADDING_MOUNTAINS.md`](ADDING_MOUNTAINS.md)). The steps underneath:

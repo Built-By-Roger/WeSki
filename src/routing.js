@@ -1,6 +1,6 @@
 // Directions over the verified network: trails (downhill, or a short way back up), lifts,
 // walking connections and short cut-acrosses between neighbouring trails. Honors the skier's maximum difficulty and confirmed closures.
-import { nearestOnLine, lineLength, sliceLine } from './geo.js';
+import { nearestOnLine, lineLength, sliceLine, pointAlong } from './geo.js';
 import { halfWidth } from './ontrail.js';
 
 export const DIFF_NAMES = ['Green', 'Blue', 'Black', 'Double black'];
@@ -30,6 +30,25 @@ const SURFACE_KINDS = new Set(['carpet', 'surface']);
 const DRAG_DOWN_GRADE = 0.1;
 export function notForSkiers(L) {
   return !!L && SURFACE_KINDS.has(L.kind) && NOT_FOR_SKIERS.test(L.name || '') && !ALSO_SKIERS.test(L.name || '');
+}
+
+// ---- ski joins (#657): the straight lines the map build adds where a run stops short of the next run or lift ----
+// Measured on the terrain along their whole line, never treated as a listed run: one that climbs is walked (or not used),
+// and one steeper than the skier's level is left out when it is long and harder than the runs it links; otherwise
+// (a short one where a lift ends beside its run, or one no steeper than its runs) it is used only as a last resort,
+// with the usual "above your limit" warning.
+const JOIN_STEP = 5;                // metres between height samples along a join
+const JOIN_WINDOW = 30;             // steepness of a join: its steepest 30 m, as tools/steepness.py measures a run's
+export const JOIN_WALK_UP = 5;      // a join climbing more than this (metres, the way it is travelled) is walked
+export const JOIN_MAX_UP = 40;      // ... and one climbing more than this is not used at all
+export const JOIN_LONG = 50;        // longer than this, above the skier's level and harder than its runs: left out
+export const JOIN_MENTION = 50;     // a join this long, or above the limit, is its own step ("link off the marked runs")
+export const JOIN_DEG = [20, 30, 38];   // steepest 30 m (degrees) a join may have at a green, blue or black limit
+
+/** The level a join counts as, from its steepest 30 m: 0 green to 3 double black. */
+export function joinLevel(pitch) {
+  const i = JOIN_DEG.findIndex((d) => pitch <= d);
+  return i < 0 ? 3 : i;
 }
 
 // ---- self-powered moves: going back up a trail, or cutting across to a neighbouring one ----
@@ -115,9 +134,15 @@ export class Router {
         const rise = Math.abs(this.nodes[e.b][2] - this.nodes[e.a][2]);
         if (rise > DRAG_DOWN_GRADE * (e.len || lineLength(e.pts || []) || 1)) { this._addPieces({ ...e, bi: false }); continue; }
       }
-      this._addPieces(e);
+      this._addPieces(e.k === 'x' && geo ? { ...e, jp: this._joinProfile(e) } : e);
     }
-    if (geo) this._addCrossings();
+    if (geo) {
+      // the level of the hardest run at each end of a join: a join no steeper than the runs it links is skied like them
+      const lvl = new Map(), mark = (n, v) => lvl.set(n, Math.max(lvl.get(n) ?? -1, v));
+      for (const e of this.edges) if (e.k === 'p') { mark(e.a, this.level(e.r)); mark(e.b, this.level(e.r)); }
+      for (const e of this.edges) if (e.k === 'x' && e.jp) e.jp.ends = Math.max(lvl.get(e.a) ?? -1, lvl.get(e.b) ?? -1);
+      this._addCrossings();
+    }
     this.out = this.nodes.map(() => []);
     this.edges.forEach((e, i) => {
       this.out[e.a].push({ e: i, to: e.b, rev: false });
@@ -143,6 +168,23 @@ export class Router {
       this.edges.push({ a, b, k: 'p', r: e.r, len: (to - from) * k, bi: false, pts });
       a = b; from = to;
     }
+  }
+
+  /** A ski join measured on the terrain: metres climbed going a→b (up) and b→a (down), and its steepest 30 m in degrees. */
+  _joinProfile(e) {
+    const total = lineLength(e.pts || []);
+    if (!(total > 0)) return null;
+    const n = Math.max(1, Math.ceil(total / JOIN_STEP)), s = [], z = [];
+    for (let i = 0; i <= n; i++) { const p = pointAlong(e.pts, (total * i) / n); s.push((total * i) / n); z.push(this.geo.elev(p[0], p[1])); }
+    let up = 0, down = 0, steep = 0;
+    for (let i = 0; i < n; i++) { const dz = z[i + 1] - z[i]; if (dz > 0) up += dz; else down -= dz; }
+    const w = Math.min(JOIN_WINDOW, total);
+    for (let i = 0, j = 0; i <= n; i++) {
+      while (j <= n && s[j] - s[i] < w - 1e-6) j++;
+      if (j > n) break;
+      steep = Math.max(steep, Math.abs(z[j] - z[i]) / (s[j] - s[i]));
+    }
+    return { up, down, pitch: (Math.atan(steep) * 180) / Math.PI, len: total };
   }
 
   /** Terrain along a straight line: climb pieces, steepest side slope (degrees) and how far it strays from an even grade. */
@@ -283,8 +325,20 @@ export class Router {
       return e.memo[key];
     }
     if (e.k === 'x') {
-      if (!rev || e.bi) { const t = len / LINK_SPEED; return { t, c: t, up: 0, band: -1 }; }
-      return effort(len, ((za - zb) * len) / (e.len || 1), T);
+      if (rev && !e.bi) return effort(len, ((za - zb) * len) / (e.len || 1), T);   // climbing back up a join
+      const j = e.jp, t = len / LINK_SPEED;
+      if (!j) return { t, c: t, up: 0, band: -1 };
+      const share = len / (e.len || len || 1), up = (rev ? j.down : j.up) * share;
+      if (up > JOIN_WALK_UP) {
+        if (up > JOIN_MAX_UP) return null;
+        const tw = len / WALK_SPEED + up * WALK_CLIMB;
+        return { t: tw, c: tw * WALK_COST, up, band: -1, walk: true };
+      }
+      const level = joinLevel(j.pitch), over = level - (opts.maxDiff ?? 3);
+      if (over <= 0) return { t, c: t, up: 0, band: -1 };
+      // a long join harder than the runs it links is left out; one no harder than them counts like a run above the limit
+      if (j.len > JOIN_LONG && level > (j.ends ?? -1)) return null;
+      return { t, c: t * OVER_PENALTY * 4 ** (over - 1), up: 0, band: -1 };
     }
     // a trail
     const d = this.resort.trails[e.r].d, levels = this.level(e.r) - (opts.maxDiff ?? 3);
@@ -499,8 +553,9 @@ export class Router {
     const walk = [];   // the parts done on foot, drawn in their own colour
     const add = (seg) => { for (let i = pts.length ? 2 : 0; i < seg.length; i++) pts.push(seg[i]); };
     let at = 0;   // index in pts where the piece being added starts
-    const push = (kind, name, ref, d, len, m, seg) => {
-      const last = steps[steps.length - 1], end = [seg[seg.length - 2], seg[seg.length - 1]], lvl = d < 0 ? -1 : this.level(ref);
+    const max = opts.maxDiff ?? 3;
+    const push = (kind, name, ref, d, len, m, seg, level) => {
+      const last = steps[steps.length - 1], end = [seg[seg.length - 2], seg[seg.length - 1]], lvl = level ?? (d < 0 ? -1 : this.level(ref));
       if (last && last.kind === kind && last.name === name && last.d === d && last.lvl === lvl) { last.dist += len; last.time += m.t; last.climb += m.up; last.grade = Math.max(last.grade, m.band); last.end = end; }
       else steps.push({ kind, ref, name, d, lvl, dist: len, time: m.t, climb: m.up, grade: m.band, start: [seg[0], seg[1]], end, i0: at });
     };
@@ -531,7 +586,10 @@ export class Router {
       const last = steps[steps.length - 1];
       if (e.k === 'v') push('cross', null, -1, -1, len, m, seg);
       else if (e.k === 'p' && rev) push('up', this.resort.trails[e.r].name || 'the trail', e.r, this.resort.trails[e.r].d, len, m, seg);
+      else if (e.k === 'x' && m.walk) { walk.push(seg.slice()); push('walk', null, -1, -1, len, m, seg); }
       else if (e.k === 'x' && m.up > 1) push('up', null, -1, -1, len, m, seg);
+      // a long join, or one above the limit, is said: it is not a listed run (#657)
+      else if (e.k === 'x' && e.jp && (e.jp.len >= JOIN_MENTION || joinLevel(e.jp.pitch) > max)) push('join', null, -1, -1, len, m, seg, joinLevel(e.jp.pitch));
       else if (e.k === 'x' && last) { last.dist += len; last.time += m.t; last.end = [seg[seg.length - 2], seg[seg.length - 1]]; }
       else if (e.k === 'x') push('link', null, -1, -1, len, m, seg);
       else if (e.k === 'p') push('ski', this.resort.trails[e.r].name || 'Connector trail', e.r, this.resort.trails[e.r].d, len, m, seg);
@@ -546,8 +604,7 @@ export class Router {
       else { walk.push(seg.slice()); push('walk', null, -1, -1, len, m, seg); }
     }
     // Fold tiny leftover fragments into their neighbours so the list reads cleanly.
-    const max = opts.maxDiff ?? 3;
-    const tidy = steps.filter((s) => ((s.kind === 'ski' || s.kind === 'lift' || s.kind === 'offwalk') && s.dist >= 3) || s.dist >= 15 || s.climb >= 2 || s.lvl > max || steps.length === 1);
+    const tidy = steps.filter((s) => ((s.kind === 'ski' || s.kind === 'lift' || s.kind === 'offwalk' || s.kind === 'join') && s.dist >= 3) || s.dist >= 15 || s.climb >= 2 || s.lvl > max || steps.length === 1);
     const list = tidy.length ? tidy : steps;
     list.forEach((s, i) => {
       s.over = s.lvl > max;
