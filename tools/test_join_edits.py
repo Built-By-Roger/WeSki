@@ -74,9 +74,68 @@ class DropJoins(unittest.TestCase):
         # Sasquatch Mountain: a cut-across, then up the hiking path; neither is in the graph the build looks at
         def only_way(pts, edges, trails, lifts):
             del edges[1]
-        self.assertNotIn("x", [e["k"] for e in drop({**ENTRY, "way": "up the Hike, tried in the app"}, only_way)])
+        named = {**ENTRY, "way": "up Round, tried in the app", "needs": [11]}
+        self.assertNotIn("x", [e["k"] for e in drop(named, only_way)])
+        for broken in ({"way": " "}, {"needs": []}, {"needs": [99]}):       # no text, no runs, a run that is gone
+            with self.assertRaises(SystemExit):
+                drop({**named, **broken}, only_way)
+
+        def hidden(pts, edges, trails, lifts):
+            only_way(pts, edges, trails, lifts)
+            trails[0]["hide"] = 1
         with self.assertRaises(SystemExit):
-            drop({**ENTRY, "way": " "}, only_way)
+            drop(named, hidden)
+
+    def test_a_hidden_run_is_no_way_round(self):
+        def hidden(pts, edges, trails, lifts):
+            trails.append({"id": 2, "osm": 13, "name": "Closed", "hide": 1})
+            edges[1]["r"] = 2
+        with self.assertRaises(SystemExit):
+            drop(change=hidden)
+
+    def test_another_long_join_is_a_way_round_only_with_its_own_level(self):
+        # Branas: one join straight down the slope out, a second one beside it still there
+        def beside(pts, edges, trails, lifts):
+            del edges[1]
+            pts.append((60, 480))
+            trails.append({"id": 2, "osm": 13, "name": "Beside"})
+            edges += [edge(1, 4, "x"), edge(4, 2, "p", 2)]
+        with self.assertRaises(SystemExit) as e:
+            drop(change=beside)
+        self.assertIn("another made-up join", str(e.exception))
+        m = mountain()
+        beside(*m)
+        level = {**ENTRY, "ends": [[7, [0, 500]], [13, [60, 480]]], "level": 3}
+        join_edits.apply({"drop_joins": [ENTRY], "join_levels": [level]}, *m, same, lambda n: 0, app="join_levels")
+        self.assertEqual([(e["a"], e["b"], e["d"]) for e in m[1] if e["k"] == "x"], [(1, 4, 3)])
+
+    def test_a_few_metres_between_two_runs_are_a_way_round(self):
+        def short(pts, edges, trails, lifts):
+            pts.append((4, 498))
+            edges[1]["a"] = 4
+            edges.append({**edge(1, 4, "x"), "len": 5})
+        self.assertEqual(sum(e["k"] == "x" for e in drop(change=short)), 1)
+
+    def test_a_level_gap_of_up_to_50_metres_is_a_way_round_a_steep_one_is_not(self):
+        # Courmayeur 30 m, Anzere 35 m on level ground; Branas 35 m down the slope itself
+        for drop_m, ok in ((3, True), (20, False)):
+            m = mountain()
+            m[0].append((20, 470))
+            m[1][1]["a"] = 4
+            m[1].append({**edge(1, 4, "x"), "len": 35})
+            go = lambda: join_edits.drop_joins([ENTRY], *m, same, lambda n: 100 - drop_m * (n == 4))
+            if ok:
+                go()
+            else:
+                with self.assertRaises(SystemExit):
+                    go()
+
+    def test_takes_the_join_meant_and_not_its_neighbour(self):
+        def neighbour(pts, edges, trails, lifts):
+            pts.append((308, 208))
+            edges += [edge(2, 4, "p", 0), edge(1, 4, "x")]
+        left = [(e["a"], e["b"]) for e in drop(change=neighbour) if e["k"] == "x"]
+        self.assertEqual(left, [(1, 4)])
 
     def test_two_entries_may_not_lean_on_each_other(self):
         def twin(pts, edges, trails, lifts):      # each join is the way round for the other

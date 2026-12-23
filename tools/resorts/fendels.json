@@ -39,7 +39,7 @@
   "30m": 100.0
  },
  "drop_joins": [
-  {"ends": [[138021839, [10.679238, 47.049278]], [254380013, [10.678386, 47.050001]]], "reason": "Zinggelift (top) straight to run 254380013, 103 m, falling at up to 35 degrees on a hillside of up to 44: a drawn run already goes round", "source": "2026-12-23, session hand-check-ne2: the terrain and our own drawn runs, read twice; no resort map read (tools/bulk/steep-joins-ne2.md)"}
+  {"ends": [[138021839, [10.679238, 47.049278]], [254380013, [10.678386, 47.050001]]], "reason": "Zinggelift (top) straight to run 254380013, 103 m, falling at up to 35 degrees on a hillside of up to 44: the runs there are reached by the shorter join in join_levels, which carries its own level", "source": "2026-12-23, session hand-check-ne2: the terrain and our own drawn runs, read twice; no resort map read (tools/bulk/steep-joins-ne2.md)"}
  ],
  "join_levels": [
   {"ends": [[138021839, [10.679238, 47.049278]], [254379470, [10.678872, 47.049545]]], "level": 3, "reason": "Zinggelift (top) straight to run 254379470, 41 m, falling at up to 35 degrees on a hillside of up to 44: harder than the runs it joins, but the only way on there that we have", "source": "2026-12-23, session hand-check-ne2: the terrain and our own drawn runs, read twice; no resort map read (tools/bulk/steep-joins-ne2.md)"}

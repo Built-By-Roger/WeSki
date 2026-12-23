@@ -11,6 +11,9 @@ import math
 import os
 
 NEAR = 15.0   # metres an end may lie from the place given: a line redrawn a little is still the same join
+SAME = 5.0    # metres two joins of the same runs may lie apart and still be the same one
+SHORT = 25.0  # metres of made-up join that are only the gap between two lines, not a way down of its own,
+LEVEL = (50.0, 0.25)    # and up to so many metres where the ends differ by no more than this share (a blue run's slope)
 
 
 def reach(edges, starts, back=False):
@@ -87,21 +90,55 @@ def _find(key, entries, pts, edges, trails, lifts, place):
         if not hit:
             raise SystemExit(f"{key}: no made-up ski join between {w1} at {p1} and {w2} at {p2}. Look at the new map: "
                              "if the join is no longer made, take the entry out; if it moved, correct the places")
+        def off(e):     # metres its ends lie from the places given
+            return min(math.dist(pts[e["a"]], place(*p)) + math.dist(pts[e["b"]], place(*q)) for p, q in ((p1, p2), (p2, p1)))
+        best = min(map(off, hit))
+        hit = [e for e in hit if off(e) <= best + SAME]     # the join meant, not a neighbour of the same runs
+        print(f"{key}: {w1} to {w2}, " + ", ".join(f"{e['len']:.0f} m" for e in hit))
         found += [(e, x) for e in hit]
     return found
 
 
-def drop_joins(entries, pts, edges, trails, lifts, place):
-    """Take the listed ski joins out of `edges`."""
+def _named_way(x, trails):
+    """Does the entry name the way the app finds, with the runs it needs still on the map and shown?"""
+    if not str(x.get("way") or "").strip():
+        return False
+    shown = {str(T.get("osm")) for T in trails if not T.get("hide")}
+    lost = [n for n in x.get("needs") or ["(none given)"] if str(n) not in shown]
+    if lost:
+        raise SystemExit(f'drop_joins {x["ends"]}: "way" rests on runs that are not on the map ("needs"): {lost}. '
+                         "Try the way in the app again (tools/check_lost_runs.mjs) and correct the entry")
+    return True
+
+
+def _gap(e, height):
+    if e["len"] <= SHORT:
+        return True
+    return bool(height) and e["len"] <= LEVEL[0] and abs(height(e["a"]) - height(e["b"])) <= LEVEL[1] * e["len"]
+
+
+def drop_joins(entries, pts, edges, trails, lifts, place, height=None):
+    """Take the listed ski joins out of `edges`. A way round must be left: over runs and lifts that are shown, short or level
+    gaps, and joins that carry a level given by hand; or one the entry names."""
     gone = _find("drop_joins", entries, pts, edges, trails, lifts, place)
     ids = {id(e) for e, _ in gone}
-    edges[:] = [e for e in edges if id(e) not in ids]
     for e, x in gone:
+        if "d" in e:
+            raise SystemExit(f"drop_joins {x['ends']}: the same join is in join_levels too. Keep one of the two")
+    edges[:] = [e for e in edges if id(e) not in ids]
+    shown = [e for e in edges if e["k"] not in ("p", "l") or not (trails if e["k"] == "p" else lifts)[e["r"]].get("hide")]
+    real = [e for e in shown if e["k"] != "x" or "d" in e or _gap(e, height)]
+    for e, x in gone:
+        named = _named_way(x, trails)
         for a, b in ((e["a"], e["b"]), (e["b"], e["a"]))[:2 if e["bi"] else 1]:
-            if b not in reach(edges, [a]) and not str(x.get("way") or "").strip():
-                (w1, _), (w2, _) = x["ends"]
-                raise SystemExit(f"drop_joins: the join between {w1} and {w2} is the only way there. Draw or link the real way "
-                                 "first (extra_trails, links), or name the way the app finds (\"way\") after trying it")
+            if named or b in reach(real, [a]):
+                continue
+            (w1, _), (w2, _) = x["ends"]
+            if b in reach(shown, [a]):
+                raise SystemExit(f"drop_joins: without the join between {w1} and {w2}, the way there goes over another made-up join. "
+                                 "Look at that one too: take it out or give it a level (join_levels), or name the way (\"way\", \"needs\")")
+            raise SystemExit(f"drop_joins: the join between {w1} and {w2} is the only way there. Draw or link the real way "
+                             "first (extra_trails, links), or name the way the app finds (\"way\", \"needs\") after trying it")
     if entries:
         print(f"ski joins taken out by hand: {len(ids)} ({len(entries)} entries)")
 
@@ -141,6 +178,6 @@ def mark_real_ends(names, notes, edges, trails, height):
 
 
 def apply(cfg, pts, edges, trails, lifts, place, height, app=None):
-    drop_joins(cfg.get("drop_joins", []), pts, edges, trails, lifts, place)
-    join_levels(cfg.get("join_levels", []), pts, edges, trails, lifts, place, app)
+    join_levels(cfg.get("join_levels", []), pts, edges, trails, lifts, place, app)      # first: a join with a level is a way round
+    drop_joins(cfg.get("drop_joins", []), pts, edges, trails, lifts, place, height)
     mark_real_ends(cfg.get("real_ends", []), cfg.get("dead_end_notes", {}), edges, trails, height)

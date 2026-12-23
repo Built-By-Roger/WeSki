@@ -994,9 +994,10 @@ def main():
         return px - x0, py - y0
 
     # a run whose end lies beside a footpath it is not joined to (config, checked by hand)
+    by_hand = []
     for i, p, j, q in join_edits.path_joins(cfg.get("path_joins", []), [(trails[w["ref"]].get("osm"), list(w["line"].coords)) for w in ps],
                                             [list(w["line"].coords) for w in ww], place, elev):
-        links.append((cut(ps[i], p), cut(ww[j], q), "w", True))
+        by_hand.append((cut(ps[i], p), cut(ww[j], q), "w", True))
     # (re)build edges once more now POI cuts exist
     edges = []
     for w in gw:
@@ -1012,7 +1013,7 @@ def main():
             if w.get("f"):
                 edges[-1]["f"] = w["f"]   # a boarding edge partway up a lift: its share of the ride
     seen_l = set()
-    for a, b_, k, bi in links:
+    for a, b_, k, bi in by_hand + links:    # by hand first: an automatic join at the same places must not keep the walk out
         if a == b_ or (a, b_) in seen_l or (bi and (b_, a) in seen_l):
             continue
         seen_l.add((a, b_))
