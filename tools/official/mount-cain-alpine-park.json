@@ -1,6 +1,6 @@
 {
- "source": "Mount Cain trail map 2025 (skimap 45480)",
- "fetched": "2026-12-14",
+ "source": "Mount Cain trail map of December 2025 (mountcain.com/trail-map), compared run by run 2026-12-23: symbols read again; all agree. First read from: Mount Cain trail map 2025 (skimap 45480)",
+ "fetched": "2026-12-23",
  "runs": {
   "Andy's Way": 0,
   "Back Alley": 1,
@@ -23,5 +23,6 @@
   "Traverse": 0,
   "Volunteer": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "kept_note": "2026-12-23: Ridge is blue above and green below; blue stays."
 }

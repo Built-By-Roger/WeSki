@@ -1,6 +1,6 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "Skigebiet Zuoz, run list for winter 2026-27 (zuozski.ch), compared run by run 2026-12-23: 12 runs with a colour in words; all seven named ones on our map agree. First read from: resort map (skimap.org)",
+ "fetched": "2026-12-23",
  "runs": {
   "Buera": 3,
   "Chastlatsch": 1,
@@ -10,5 +10,6 @@
   "Survih": 1,
   "Traversa Albanas": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "kept_note": "2026-12-23: Pista d'Immez and Cotschna do not have these names in the list, so they stay as live has them, red."
 }

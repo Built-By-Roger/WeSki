@@ -357,6 +357,12 @@ Rabbit Hill, Rifflsee, Vallée Bleue, Snow Trails, Riksgränsen, Ceillac, Tahoe 
 Solnechnaya Dolina, イエローB at Marunuma, La Débarque at Vallée Bleue. No permitted source: Monte Pora, Snow Valley, Pine Creek,
 White Pine, Karuizawa Prince, Numajiri, Sky Tavern, Sobolinaya, Popova Shapka; Niseko's www.niseko-united.com is only a parked address.
 
+Result of the fourth batch (2026-12-23), 21 mountains. Harder: Monte Bondone (3-Tre Vaneze, 184435037, blue to red: run Q in
+the resort's table of October 2026). The resort's own page is now the source, all agree or live is harder: Saariselkä,
+Valfjället, Mont Serein, Mount Cain, Ski Sundown, Meiho, Pejo 3000, Straja, Arvieux, Poiana Brașov, Nesfjellet, Zuoz. No
+permitted source: Sapporo Bankei, Torgnon, Tschiertschen, Mystery Mountain, Poley Mountain, Telgárt, Ulricehamn, Myoko
+Suginohara.
+
 ## One run name, two levels: pieces to settle
 
 Found 2026-12-23 by comparing every live map with itself: OpenStreetMap draws these pieces easier than another piece of

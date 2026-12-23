@@ -1,6 +1,6 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-15",
+ "source": "Nesfjellet piste map 1.7.2 (nesfjellet.no/nb/nesfjellet-alpin), compared run by run 2026-12-23: numbered key with colours; all agree. First read from: resort map (skimap.org)",
+ "fetched": "2026-12-23",
  "runs": {
   "Natten": 2
  },
@@ -8,5 +8,6 @@
  "way_ratings": {
   "103812132": 1
  },
- "way_ratings_note": "103812132 (last part of Nattenløypa): the resort's own map (nesfjellet.com, Nesfjellet_1.7.2_pist.jpg, 2022) draws piste 3 Natten red down to the Tusseparken and blue from there to the lifts (read 2026-12-22)"
+ "way_ratings_note": "103812132 (last part of Nattenløypa): the resort's own map (nesfjellet.com, Nesfjellet_1.7.2_pist.jpg, 2022) draws piste 3 Natten red down to the Tusseparken and blue from there to the lifts (read 2026-12-22)",
+ "kept_note": "2026-12-23: the map numbers 1 Tverrlia red, 2 Rodegard black, 3 Natten red with a blue end, 6 Returen red, 7 Søndre and 8 Nordre blue, 10 Turisten green, 12 Syningen blue with a black middle; the live lines without a name have the same colours. The children's runs 4, 13 and 14 are green there and blue on live."
 }

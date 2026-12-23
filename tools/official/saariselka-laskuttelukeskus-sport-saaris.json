@@ -1,6 +1,6 @@
 {
- "source": "skimap.org trail map",
- "fetched": "2026-12-15",
+ "source": "Ski Saariselkä slope list and slope map 2025 (skisaariselka.com/slopes/), compared run by run 2026-12-23: numbered slopes with a level; all agree or ours is harder. First read from: skimap.org trail map",
+ "fetched": "2026-12-23",
  "runs": {
   "10 - 1200 m – helppo": 1,
   "11 – 1600 m – helppo": 1,
@@ -15,5 +15,6 @@
   "8 - 1300 m – vaativa": 3,
   "9 -1200 m - vaativa": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "kept_note": "2026-12-23: slopes 6, 8 and 9 have a blue upper part on the map and 19 is green; live keeps the harder sign, easier with the next rebuild."
 }
