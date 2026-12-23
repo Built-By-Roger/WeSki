@@ -374,24 +374,9 @@
    "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map): legend green principiante, blue intermedio, red difícil, black experto; the run keeps its colour and is now stored at the matching level (green 0, blue 1, red 2, black 3) on North American signs, where the live map had blue at level 0",
    "date": "2026-12-22",
    "method": "legend"
-  },
-  {
-   "run": "Manantiales",
-   "way": "696792154",
-   "from": 0,
-   "to": 2,
-   "source": "no permitted source for this piece; harder of the two levels the run name carries",
-   "date": "2026-12-23",
-   "method": "rule"
   }
  ],
  "runs_note": "Levels, not colours (2026-12-22): the resort's run list and map read green Principiante, blue Intermedio, red Avanzado, black Experto. Blue is intermediate here, and a colour file would put it in the lowest level for directions, so green is stored as 0, blue 1, red 2 (shown as a black diamond) and black 3 (double black). Ski routes are 3 as well: Choroy, Picaflor. First rating file, 2026-12-22. Levels from the resort's run list mapped to colours (P green, I blue, A red, E black), as the resort's own map colours them; where the list and the map differ the harder is kept: La Paloma (list P, map red) and Quebrada Verde (list A, map black). Names only on the map (Vegas Norte, Vegas Sur, Travesía, the Camino runs, A Telesilla Fabres, Tórtolas Sur, La Muela Baja) take the map's colour. Picaflor and Choroy are the map's off-piste zones (Zona Fuera de Pista) and stay ski routes. Nevada Bajo, Media and Alto are OpenStreetMap's pieces of Nevada; Pioneros Alto of Pioneros. Not drawn, as OpenStreetMap has no line for them: Camino La Muela, Estadio Nevada, Estadio Quebrada Verde, Estadio Vegas Norte, Estadio Vegas Sur, Golondrina, La Muela Baja, Tórtolas Sur. OpenStreetMap runs on neither the list nor the map (58, Conejito, El Don, Escape, Esperanza, Estadio 3.100, JC, La Muela Sur, Las Flores, Mahuida, Manantiales, Súper Amarillo) are shown only as linking pieces or faded as unofficial, by the build's existence rule.",
  "blue_black": [],
- "way_ratings": {
-  "696792154": 2
- },
- "unconfirmed": {
-  "696792154": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries"
- },
- "way_ratings_note": "2026-12-23: Manantiales 696792154 1271 m: OpenStreetMap gives one run name two levels and nothing we may read settles it, so the easier piece takes the harder level and is shown as a guess. The resort's list and 2026 map do not name Manantiales."
+ "kept_note": "2026-12-23: Manantiales 696792154 (1,271 m) stays green as on live: another piece of the name is black, but this one is gentle (8 % on average, never over 15 %) and neither the resort's list nor its 2026 map names it. In the queue for a resort source."
 }

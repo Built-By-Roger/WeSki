@@ -15,6 +15,7 @@ merged in that order. A branch that has moved since is merged at its new tip; th
 | `tools/official/les-7-laux.json` | ne1's (ny's copy is main's old one) |
 | `tools/dev/robots.mjs` | aerial's, the stricter one |
 | `tools/official/belle-neige.json` | aerial's: it is ne2's file plus Blizzard (360610273) as double black |
+| `tools/official/snow-space-salzburg.json` | ne1's (it replaces Intermaps); add aerial's two `way_ratings`, `unconfirmed` and `changes` entries for the Familienabfahrt (1527793056, 120952383) |
 | `tools/bulk/hand-check-priority.md` | every section of both sides kept |
 
 The branches share old history from before main's squash, so git has more than one starting point to compare with. After
