@@ -54,6 +54,6 @@
   "Greely's Way Conveyor": "on the map as Conveyor, the name the trail map prints (6)"
  },
  "notes": [
-  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): Sochi goes from green to blue at the rebuild; both the report and the map's symbol show it blue, so the earlier reading was wrong. Every other rating agrees. Added from the report: Helsinki Race (black), Innsbruck Race (blue) and St. Moritz (green). Upper Cat Track (green) is on the map only. OpenStreetMap spells Innsbruck 'Insbruck': a rename for the rebuild. Garmisch is a terrain park on the map and a green run in the report; it is not on our map. The Snow Tubing Lift is the tubing park's, not a ski lift."
+  "2026-12-22 hand check (map rebuilt 2026-12-22): Sochi goes from green to blue at the rebuild; both the report and the map's symbol show it blue, so the earlier reading was wrong. Every other rating agrees. Added from the report: Helsinki Race (black), Innsbruck Race (blue) and St. Moritz (green). Upper Cat Track (green) is on the map only. OpenStreetMap spells Innsbruck 'Insbruck': a rename for the rebuild. Garmisch is a terrain park on the map and a green run in the report; it is not on our map. The Snow Tubing Lift is the tubing park's, not a ski lift."
  ]
 }

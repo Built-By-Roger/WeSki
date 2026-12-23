@@ -50,5 +50,6 @@
   "Learning Conveyor",
   "Payload",
   "Prospector"
- ]
+ ],
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (the resort's site refuses Claude by name in robots.txt); the ratings stay as they are"
 }

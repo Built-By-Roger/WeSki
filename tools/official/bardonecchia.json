@@ -72,5 +72,112 @@
   "8 Baby 4 (carpet)",
   "9 Les Arnauds (2-seat chair)"
  ],
- "notes": "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): every Colomion, Les Arnauds and Melezet piste agrees with the resort's 25-26 map; runs that change colour along the way (Olimpica, Guglia Rossa) keep the harder. The built map leaves out the whole Jafferau sector (lifts Bardonecchia-Frejusia, 6 Gigante, Ban, Challier, Jafferau Baby, and its 13 runs plus 31 Beauvoir, black): the next rebuild needs the map box widened to Jafferau, with a fresh extract. Roccette is black on the built map (OpenStreetMap) but the resort's map shows 4 Roccette red beside a black stretch marked 6 alta; which OpenStreetMap line is which is unclear, so it stays black."
+ "notes": "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): every Colomion, Les Arnauds and Melezet piste agrees with the resort's 25-26 map; runs that change colour along the way (Olimpica, Guglia Rossa) keep the harder. The built map leaves out the whole Jafferau sector (lifts Bardonecchia-Frejusia, 6 Gigante, Ban, Challier, Jafferau Baby, and its 13 runs plus 31 Beauvoir, black): the next rebuild needs the map box widened to Jafferau, with a fresh extract. Roccette is black on the built map (OpenStreetMap) but the resort's map shows 4 Roccette red beside a black stretch marked 6 alta; which OpenStreetMap line is which is unclear, so it stays black.",
+ "way_ratings": {
+  "66404751": 2,
+  "44410242": 2,
+  "44410248": 2,
+  "520798118": 2,
+  "520798124": 2,
+  "520798126": 2
+ },
+ "way_ratings_note": "24 Snowpark: the resort's map (PDF of 2026-10-08, linked on its ski map page) draws the line and the name red and only the number sign blue. Two colours, so the harder is kept. It stays a terrain park, not a listed run. Unnamed on OpenStreetMap, read by place: 44410248 (link to Bucaneve), 520798118 (Bucaneve to Clos), 520798124 (Seba to the Bosco lift) and 520798126 (foot of Seba) are all drawn red.",
+ "changes": [
+  {
+   "run": "Snow Park (the lower end, 222 m)",
+   "from": 1,
+   "to": 2,
+   "way": "66404751",
+   "source": "the resort's own ski map, https://www.bardonecchiaski.com/it/skiarea/skimap (PDF of 2026-10-08)",
+   "date": "2026-12-23",
+   "method": "line colour read by eye, placed by the Melezet-Chesal lift; where the resort shows two colours the harder is kept",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the map image, not told the first reading or our colours",
+    "date": "2026-12-23",
+    "read": "24: line red along its whole length, lettering red, number sign blue (sure)"
+   }
+  },
+  {
+   "run": "Snow Park (the upper end, 165 m)",
+   "from": 1,
+   "to": 2,
+   "way": "44410242",
+   "source": "the resort's own ski map, https://www.bardonecchiaski.com/it/skiarea/skimap (PDF of 2026-10-08)",
+   "date": "2026-12-23",
+   "method": "line colour read by eye, placed by the Melezet-Chesal lift; where the resort shows two colours the harder is kept",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the map image, not told the first reading or our colours",
+    "date": "2026-12-23",
+    "read": "24: line red along its whole length, lettering red, number sign blue (sure)"
+   }
+  },
+  {
+   "run": "unnamed, link to Bucaneve",
+   "from": 1,
+   "to": 2,
+   "way": "44410248",
+   "source": "the resort's own ski map 25-26, https://www.bardonecchiaski.com/it/skiarea/skimap",
+   "date": "2026-12-23",
+   "method": "line colour, placed by the Clos lift and Bucaneve",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the map and a plan without levels, not told the first reading",
+    "date": "2026-12-23",
+    "read": "red (sure)"
+   }
+  },
+  {
+   "run": "unnamed, Bucaneve to Clos",
+   "from": 1,
+   "to": 2,
+   "way": "520798118",
+   "source": "the resort's own ski map 25-26, https://www.bardonecchiaski.com/it/skiarea/skimap",
+   "date": "2026-12-23",
+   "method": "line colour, placed by the Clos lift and Bucaneve",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the map and a plan without levels, not told the first reading",
+    "date": "2026-12-23",
+    "read": "red (sure)"
+   }
+  },
+  {
+   "run": "unnamed, Seba to the Bosco lift",
+   "from": 1,
+   "to": 2,
+   "way": "520798124",
+   "source": "the resort's own ski map 25-26, https://www.bardonecchiaski.com/it/skiarea/skimap",
+   "date": "2026-12-23",
+   "method": "line colour, placed by the Bosco lift and Seba",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the map and a plan without levels, not told the first reading",
+    "date": "2026-12-23",
+    "read": "red (sure)"
+   }
+  },
+  {
+   "run": "unnamed, foot of Seba",
+   "from": 1,
+   "to": 2,
+   "way": "520798126",
+   "source": "the resort's own ski map 25-26, https://www.bardonecchiaski.com/it/skiarea/skimap",
+   "date": "2026-12-23",
+   "method": "line colour, placed by the lifts at Chesal",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the map and a plan without levels, not told the first reading",
+    "date": "2026-12-23",
+    "read": "red (sure)"
+   }
+  }
+ ]
 }

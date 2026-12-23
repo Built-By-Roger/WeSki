@@ -30,5 +30,10 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
+ },
+ "way_names": {
+  "1213963134": "Logan's Run",
+  "1213963129": "Logan's Run",
+  "1213963133": ""
  }
 }

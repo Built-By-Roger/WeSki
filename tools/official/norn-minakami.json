@@ -1,14 +1,36 @@
 {
- "source": "Norn Minakami course map 2026 (skimap.org 46492): legend colours (green beginner, red intermediate, black advanced); C and E have a red upper and green lower part",
- "fetched": "2026-12-15",
+ "source": "Norn Minakami course list and map 2026-27 (norn.co.jp/winter/gerande/), compared run by run 2026-12-23: two harder, the rest agree. First read from: Norn Minakami course map 2026 (skimap.org 46492): legend colours (green beginner, red intermediate, black advanced); C and E have a red upper and green lower part",
+ "fetched": "2026-12-23",
  "runs": {
   "Aコース": 3,
-  "Bコース": 2,
+  "Bコース": 3,
   "Cコース(中級)": 2,
   "Cコース(初級)": 0,
   "Dコース": 0,
-  "Eコース(中級)": 2,
+  "Eコース(中級)": 3,
   "Eコース(初級)": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "changes": [
+  {
+   "run": "Bコース",
+   "from": 2,
+   "to": 3,
+   "source": "Norn Minakami course list and map 2026-27 (norn.co.jp/winter/gerande/): the list rates B advanced and intermediate, its upper part being ungroomed; the map draws it red",
+   "date": "2026-12-23",
+   "method": "list"
+  },
+  {
+   "run": "Eコース(中級)",
+   "from": 2,
+   "to": 3,
+   "source": "Norn Minakami course list and map 2026-27 (norn.co.jp/winter/gerande/): the list rates E advanced, intermediate and beginner without saying where; the map draws its upper part red",
+   "date": "2026-12-23",
+   "method": "list"
+  }
+ ],
+ "unconfirmed": {
+  "503041073": "the resort's own sources disagree, so the harder one is shown",
+  "503041077": "the resort's own sources disagree, so the harder one is shown"
+ }
 }

@@ -39,7 +39,8 @@
  },
  "blue_black": [],
  "way_ratings": {
-  "896035826": 1
+  "896035826": 1,
+  "896035829": 0
  },
  "way_ratings_note": "C3 is drawn green (初级雪道, green circle C3) on the resort's 2025 map, read by eye on 2026-12-15 and again on 2026-12-22. OpenStreetMap has two C3 ways: 896035829 (374 m, 395 to 344 m, green) and 896035826 (270 m, 413 to 395 m, the upper piece from the bottom of D1, blue). One resort source, read by eye, may not make a run easier, so the upper piece keeps OpenStreetMap's blue; the lower piece is green on both. No map rating changes.",
  "changes": [],
@@ -112,5 +113,6 @@
    ],
    "kind": "not_on_list"
   }
- }
+ },
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (no site of the resort with a run list found; the source is already the resort's 2025 map); the ratings stay as they are"
 }

@@ -3,20 +3,20 @@
  "name": "Bluewood",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": "Bluewood trail map (skimap.org map 40831, the resort's own map)",
+  "year": 2025,
+  "source": "Bluewood's own trail map (bluewood.com, trail-map-optimized-scaled.jpg, October 2025, the one its site shows), read 2026-12-22; earlier the same map on skimap.org (40831)",
   "url": null,
   "skimap_area": "185",
   "skimap_map": "40831",
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Bluewood trail map (skimap.org map 40831, the resort's own map)",
-  "fetched": "2026-12-14"
+  "source": "Bluewood's own trail map (bluewood.com, trail-map-optimized-scaled.jpg, October 2025, the one its site shows), read 2026-12-22; earlier the same map on skimap.org (40831)",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"

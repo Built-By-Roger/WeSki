@@ -1,0 +1,24 @@
+{
+ "source": "the resort's piste map Winter-Panorama-2020.png, offered on hohenbogen.de/pistenplan-am-hohenbogen/, read 2026-12-23; robots.txt open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "29025983": 2,
+  "29025984": 2,
+  "29025987": 2,
+  "29420394": 2,
+  "29420395": 3,
+  "29420396": 2,
+  "29421178": 2,
+  "29025986": 1,
+  "29420393": 1,
+  "29421179": 3,
+  "29420392": 1,
+  "29421180": 1,
+  "29421181": 1,
+  "29421182": 1
+ },
+ "way_ratings_note": "29025983 is 3 Ahornriegel and 8 Eckstein (red), 29025984 is 1 Sonnenhang (red), 29025987 is 4 Wartnerweg (red), 29420395 is 2 (black), 29420394 is 7 (red), 29421178 is 6, the FIS run, with the end of 1 (red), 29421179 is 5 Schönblickhang (black, drawn dashed). Everything below the middle station is 9, 10 and 11 (blue). All as on live.",
+ "changes": []
+}

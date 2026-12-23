@@ -1,0 +1,11919 @@
+[
+ {
+  "id": "4-vallees-verbier-la-tzoumaz-nendaz-veys",
+  "made": false,
+  "len": 1031,
+  "m30": 105,
+  "deg": 32,
+  "gr": 21,
+  "fall": 203.3,
+  "at": [
+   7.214693,
+   46.12222
+  ],
+  "to": [
+   7.223457,
+   46.127779
+  ],
+  "sj": [
+   415,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "4-vallees-verbier-la-tzoumaz-nendaz-veys",
+  "made": false,
+  "len": 277,
+  "m30": 31,
+  "deg": 31,
+  "gr": 11,
+  "fall": 20.8,
+  "at": [
+   7.274265,
+   46.084006
+  ],
+  "to": [
+   7.27108,
+   46.083636
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "adelboden-lenk",
+  "made": false,
+  "len": 238,
+  "m30": 27,
+  "deg": 30,
+  "gr": 9,
+  "fall": 29.6,
+  "at": [
+   7.518903,
+   46.484334
+  ],
+  "to": [
+   7.516511,
+   46.485205
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "adelboden-lenk",
+  "made": false,
+  "len": 239,
+  "m30": 194,
+  "deg": 41,
+  "gr": 16,
+  "fall": 29.5,
+  "at": [
+   7.556183,
+   46.485608
+  ],
+  "to": [
+   7.553465,
+   46.486482
+  ],
+  "sj": [
+   32,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "adelboden-lenk",
+  "made": false,
+  "len": 157,
+  "m30": 133,
+  "deg": 34,
+  "gr": 13,
+  "fall": 21.7,
+  "at": [
+   7.554586,
+   46.482018
+  ],
+  "to": [
+   7.554873,
+   46.483394
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "adelboden-lenk",
+  "made": false,
+  "len": 145,
+  "m30": 23,
+  "deg": 30,
+  "gr": 20,
+  "fall": 38.9,
+  "at": [
+   7.553544,
+   46.481313
+  ],
+  "to": [
+   7.554586,
+   46.482018
+  ],
+  "sj": [
+   113,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "airolo-pescium",
+  "made": false,
+  "len": 628,
+  "m30": 73,
+  "deg": 37,
+  "gr": 15,
+  "fall": 22.5,
+  "at": [
+   8.615598,
+   46.513135
+  ],
+  "to": [
+   8.608091,
+   46.513662
+  ],
+  "build": "0cbcb2f20328",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "airolo-pescium",
+  "made": false,
+  "len": 1077,
+  "m30": 516,
+  "deg": 46,
+  "gr": 26,
+  "fall": 15.1,
+  "at": [
+   8.62382,
+   46.508654
+  ],
+  "to": [
+   8.615598,
+   46.513135
+  ],
+  "build": "0cbcb2f20328",
+  "sj": [
+   88,
+   24,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "airolo-pescium",
+  "made": true,
+  "len": 91,
+  "m30": 40,
+  "deg": 36,
+  "gr": 15,
+  "fall": 7.6,
+  "at": [
+   8.613408,
+   46.509437
+  ],
+  "to": [
+   8.614538,
+   46.509682
+  ],
+  "build": "0cbcb2f20328",
+  "sj": [
+   25,
+   0,
+   0,
+   0
+  ],
+  "level": 2,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "aletsch-arena",
+  "made": false,
+  "len": 220,
+  "m30": 77,
+  "deg": 37,
+  "gr": 9,
+  "fall": 0.8,
+  "at": [
+   8.056364,
+   46.384989
+  ],
+  "to": [
+   8.053894,
+   46.384152
+  ],
+  "build": "2351414cbcfa",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "aletsch-arena",
+  "made": false,
+  "len": 24,
+  "m30": 24,
+  "deg": 36,
+  "gr": 9,
+  "fall": 3.8,
+  "at": [
+   8.130291,
+   46.406516
+  ],
+  "to": [
+   8.130466,
+   46.40669
+  ],
+  "build": "2351414cbcfa",
+  "sj": "short",
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "aletsch-arena",
+  "made": false,
+  "len": 71,
+  "m30": 71,
+  "deg": 37,
+  "gr": 8,
+  "fall": 7.1,
+  "at": [
+   8.129758,
+   46.405905
+  ],
+  "to": [
+   8.130229,
+   46.406455
+  ],
+  "build": "2351414cbcfa",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "alpe-d-huez-grand-domaine",
+  "made": false,
+  "len": 218,
+  "m30": 33,
+  "deg": 30,
+  "gr": 6,
+  "fall": 2.4,
+  "at": [
+   6.034258,
+   45.097566
+  ],
+  "to": [
+   6.032407,
+   45.096138
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "alta-badia",
+  "made": false,
+  "len": 536,
+  "m30": 114,
+  "deg": 37,
+  "gr": 33,
+  "fall": 94.7,
+  "at": [
+   11.862675,
+   46.526293
+  ],
+  "to": [
+   11.866338,
+   46.526807
+  ],
+  "build": "ef07fcd9b041",
+  "sj": [
+   280,
+   64,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "alta-badia",
+  "made": false,
+  "len": 116,
+  "m30": 43,
+  "deg": 38,
+  "gr": 38,
+  "fall": 34.7,
+  "at": [
+   11.866338,
+   46.526807
+  ],
+  "to": [
+   11.867616,
+   46.527217
+  ],
+  "build": "ef07fcd9b041",
+  "sj": [
+   66,
+   33,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "alta-snowbird",
+  "made": false,
+  "len": 83,
+  "m30": 65,
+  "deg": 38,
+  "gr": 38,
+  "fall": 53.7,
+  "at": [
+   -111.642484,
+   40.561953
+  ],
+  "to": [
+   -111.642099,
+   40.56127
+  ],
+  "sj": [
+   83,
+   83,
+   66,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "alta-snowbird",
+  "made": false,
+  "len": 108,
+  "m30": 76,
+  "deg": 39,
+  "gr": 39,
+  "fall": 66.7,
+  "at": [
+   -111.642484,
+   40.561953
+  ],
+  "to": [
+   -111.642989,
+   40.562849
+  ],
+  "sj": [
+   108,
+   100,
+   62,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "alta-snowbird",
+  "made": true,
+  "len": 191,
+  "m30": 80,
+  "deg": 36,
+  "gr": 33,
+  "fall": 25.2,
+  "at": [
+   -111.649121,
+   40.579262
+  ],
+  "to": [
+   -111.648049,
+   40.580772
+  ],
+  "sj": [
+   87,
+   48,
+   0,
+   0
+  ],
+  "level": 2,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "alyeska",
+  "made": true,
+  "len": 89,
+  "m30": 25,
+  "deg": 31,
+  "gr": 31,
+  "fall": 42.7,
+  "at": [
+   -149.091227,
+   60.959593
+  ],
+  "to": [
+   -149.092455,
+   60.959062
+  ],
+  "build": "2a9f49d75d74",
+  "sj": [
+   89,
+   81,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "ankogel-mallnitz",
+  "made": false,
+  "len": 825,
+  "m30": 77,
+  "deg": 33,
+  "gr": 28,
+  "fall": 154.8,
+  "at": [
+   13.191295,
+   47.025469
+  ],
+  "to": [
+   13.18851,
+   47.022566
+  ],
+  "build": "21ace371042b",
+  "sj": [
+   377,
+   56,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "anzere",
+  "made": false,
+  "len": 272,
+  "m30": 225,
+  "deg": 38,
+  "gr": 23,
+  "fall": 68.1,
+  "at": [
+   7.410322,
+   46.307278
+  ],
+  "to": [
+   7.4085,
+   46.305255
+  ],
+  "sj": [
+   176,
+   0,
+   0,
+   0
+  ],
+  "level": 2,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "aprica",
+  "made": false,
+  "len": 41,
+  "m30": 23,
+  "deg": 32,
+  "gr": 27,
+  "fall": 18.3,
+  "at": [
+   10.147814,
+   46.148271
+  ],
+  "to": [
+   10.147381,
+   46.148478
+  ],
+  "build": "663f346231f3",
+  "sj": [
+   41,
+   33,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "arai-snow",
+  "made": false,
+  "len": 383,
+  "m30": 125,
+  "deg": 33,
+  "gr": 24,
+  "fall": 89.1,
+  "at": [
+   138.144802,
+   36.997342
+  ],
+  "to": [
+   138.148783,
+   36.997135
+  ],
+  "build": "2e12115039b5",
+  "sj": [
+   255,
+   32,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "arai-snow",
+  "made": false,
+  "len": 638,
+  "m30": 267,
+  "deg": 37,
+  "gr": 10,
+  "fall": 23.2,
+  "at": [
+   138.147273,
+   36.989306
+  ],
+  "to": [
+   138.148015,
+   36.991752
+  ],
+  "build": "2e12115039b5",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "arai-snow",
+  "made": false,
+  "len": 346,
+  "m30": 35,
+  "deg": 33,
+  "gr": 9,
+  "fall": 16.1,
+  "at": [
+   138.148015,
+   36.991752
+  ],
+  "to": [
+   138.148239,
+   36.993812
+  ],
+  "build": "2e12115039b5",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "arai-snow",
+  "made": false,
+  "len": 471,
+  "m30": 115,
+  "deg": 34,
+  "gr": 13,
+  "fall": 32,
+  "at": [
+   138.148783,
+   36.997135
+  ],
+  "to": [
+   138.148239,
+   36.993812
+  ],
+  "build": "2e12115039b5",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "arapahoe-basin",
+  "made": false,
+  "len": 1066,
+  "m30": 323,
+  "deg": 33,
+  "gr": 12,
+  "fall": 22.8,
+  "at": [
+   -105.880115,
+   39.627647
+  ],
+  "to": [
+   -105.878611,
+   39.633885
+  ],
+  "build": "f76f627872bd",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "arapahoe-basin",
+  "made": false,
+  "len": 184,
+  "m30": 93,
+  "deg": 35,
+  "gr": 10,
+  "fall": 18.2,
+  "at": [
+   -105.873308,
+   39.629795
+  ],
+  "to": [
+   -105.871327,
+   39.630115
+  ],
+  "build": "f76f627872bd",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 1
+ },
+ {
+  "id": "arapahoe-basin",
+  "made": true,
+  "len": 65,
+  "m30": 65,
+  "deg": 50,
+  "gr": 49,
+  "fall": 48.4,
+  "at": [
+   -105.863449,
+   39.624968
+  ],
+  "to": [
+   -105.864082,
+   39.625295
+  ],
+  "build": "f76f627872bd",
+  "sj": [
+   65,
+   57,
+   41,
+   33
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "arapahoe-basin",
+  "made": true,
+  "len": 64,
+  "m30": 64,
+  "deg": 45,
+  "gr": 34,
+  "fall": 36,
+  "at": [
+   -105.860739,
+   39.632671
+  ],
+  "to": [
+   -105.861141,
+   39.633159
+  ],
+  "build": "f76f627872bd",
+  "sj": [
+   64,
+   64,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "arapahoe-basin",
+  "made": true,
+  "len": 47,
+  "m30": 42,
+  "deg": 35,
+  "gr": 24,
+  "fall": 19.9,
+  "at": [
+   -105.885091,
+   39.620491
+  ],
+  "to": [
+   -105.884905,
+   39.620093
+  ],
+  "build": "f76f627872bd",
+  "sj": [
+   47,
+   47,
+   0,
+   0
+  ],
+  "level": 2,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "arapahoe-basin",
+  "made": true,
+  "len": 107,
+  "m30": 107,
+  "deg": 43,
+  "gr": 28,
+  "fall": 8.3,
+  "at": [
+   -105.86192,
+   39.626648
+  ],
+  "to": [
+   -105.86099,
+   39.627285
+  ],
+  "build": "f76f627872bd",
+  "sj": [
+   66,
+   25,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "arosa-lenzerheide",
+  "made": false,
+  "len": 562,
+  "m30": 150,
+  "deg": 34,
+  "gr": 22,
+  "fall": 129.6,
+  "at": [
+   9.571407,
+   46.747995
+  ],
+  "to": [
+   9.570184,
+   46.751125
+  ],
+  "build": "745ec2dfde1a",
+  "sj": [
+   385,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "arosa-lenzerheide",
+  "made": false,
+  "len": 341,
+  "m30": 31,
+  "deg": 31,
+  "gr": 16,
+  "fall": 18.8,
+  "at": [
+   9.567287,
+   46.758136
+  ],
+  "to": [
+   9.565014,
+   46.75583
+  ],
+  "build": "745ec2dfde1a",
+  "sj": [
+   32,
+   0,
+   0,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "arosa-lenzerheide",
+  "made": false,
+  "len": 189,
+  "m30": 113,
+  "deg": 33,
+  "gr": 9,
+  "fall": 11.3,
+  "at": [
+   9.664421,
+   46.774234
+  ],
+  "to": [
+   9.662235,
+   46.773557
+  ],
+  "build": "745ec2dfde1a",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "artesina",
+  "made": false,
+  "len": 524,
+  "m30": 160,
+  "deg": 33,
+  "gr": 19,
+  "fall": 37.4,
+  "at": [
+   7.750508,
+   44.251813
+  ],
+  "to": [
+   7.745326,
+   44.254462
+  ],
+  "sj": [
+   79,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "aussois",
+  "made": false,
+  "len": 197,
+  "m30": 138,
+  "deg": 39,
+  "gr": 31,
+  "fall": 54.8,
+  "at": [
+   6.73568,
+   45.243639
+  ],
+  "to": [
+   6.734317,
+   45.243187
+  ],
+  "build": "98041c3751bc",
+  "sj": [
+   110,
+   63,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "aussois",
+  "made": false,
+  "len": 106,
+  "m30": 94,
+  "deg": 42,
+  "gr": 22,
+  "fall": 30,
+  "at": [
+   6.734317,
+   45.243187
+  ],
+  "to": [
+   6.734808,
+   45.242313
+  ],
+  "build": "98041c3751bc",
+  "sj": [
+   98,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "aussois",
+  "made": false,
+  "len": 246,
+  "m30": 190,
+  "deg": 33,
+  "gr": 19,
+  "fall": 50.7,
+  "at": [
+   6.734808,
+   45.242313
+  ],
+  "to": [
+   6.732943,
+   45.242701
+  ],
+  "build": "98041c3751bc",
+  "sj": [
+   151,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "aussois",
+  "made": false,
+  "len": 132,
+  "m30": 62,
+  "deg": 31,
+  "gr": 24,
+  "fall": 29.3,
+  "at": [
+   6.732943,
+   45.242701
+  ],
+  "to": [
+   6.73307,
+   45.241873
+  ],
+  "build": "98041c3751bc",
+  "sj": [
+   66,
+   25,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "bad-kleinkirchheim",
+  "made": false,
+  "len": 58,
+  "m30": 58,
+  "deg": 33,
+  "gr": 4,
+  "fall": 3.5,
+  "at": [
+   13.759469,
+   46.83143
+  ],
+  "to": [
+   13.75953,
+   46.830906
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "bad-kleinkirchheim",
+  "made": false,
+  "len": 36,
+  "m30": 36,
+  "deg": 33,
+  "gr": 10,
+  "fall": 5.6,
+  "at": [
+   13.75953,
+   46.830906
+  ],
+  "to": [
+   13.759561,
+   46.830582
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "bad-kleinkirchheim",
+  "made": false,
+  "len": 539,
+  "m30": 232,
+  "deg": 43,
+  "gr": 21,
+  "fall": 48.4,
+  "at": [
+   13.803795,
+   46.805418
+  ],
+  "to": [
+   13.798749,
+   46.808558
+  ],
+  "sj": [
+   64,
+   0,
+   0,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "bad-kleinkirchheim",
+  "made": false,
+  "len": 979,
+  "m30": 140,
+  "deg": 36,
+  "gr": 20,
+  "fall": 92.6,
+  "at": [
+   13.798749,
+   46.808558
+  ],
+  "to": [
+   13.788741,
+   46.80974
+  ],
+  "sj": [
+   161,
+   0,
+   0,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "balme-vallorcine",
+  "made": false,
+  "len": 57,
+  "m30": 57,
+  "deg": 44,
+  "gr": 21,
+  "fall": 14.7,
+  "at": [
+   6.937964,
+   46.032436
+  ],
+  "to": [
+   6.937518,
+   46.03204
+  ],
+  "sj": [
+   49,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "balme-vallorcine",
+  "made": false,
+  "len": 1026,
+  "m30": 838,
+  "deg": 43,
+  "gr": 39,
+  "fall": 371.7,
+  "at": [
+   6.944737,
+   46.030724
+  ],
+  "to": [
+   6.937964,
+   46.032436
+  ],
+  "sj": [
+   954,
+   529,
+   48,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "balme-vallorcine",
+  "made": false,
+  "len": 242,
+  "m30": 242,
+  "deg": 43,
+  "gr": 33,
+  "fall": 51.6,
+  "at": [
+   6.937518,
+   46.03204
+  ],
+  "to": [
+   6.93564,
+   46.030726
+  ],
+  "sj": [
+   105,
+   48,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "balme-vallorcine",
+  "made": false,
+  "len": 41,
+  "m30": 29,
+  "deg": 32,
+  "gr": 21,
+  "fall": 8.7,
+  "at": [
+   6.93564,
+   46.030726
+  ],
+  "to": [
+   6.935188,
+   46.030554
+  ],
+  "sj": [
+   24,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "banff-sunshine-village",
+  "made": true,
+  "len": 83,
+  "m30": 59,
+  "deg": 38,
+  "gr": 38,
+  "fall": 52.1,
+  "at": [
+   -115.754051,
+   51.074828
+  ],
+  "to": [
+   -115.753675,
+   51.075535
+  ],
+  "sj": [
+   83,
+   83,
+   41,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "banff-sunshine-village",
+  "made": true,
+  "len": 59,
+  "m30": 59,
+  "deg": 37,
+  "gr": 16,
+  "fall": 15.7,
+  "at": [
+   -115.74682,
+   51.092592
+  ],
+  "to": [
+   -115.747666,
+   51.092573
+  ],
+  "sj": [
+   51,
+   0,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "bardonecchia-jafferau",
+  "made": false,
+  "len": 47,
+  "m30": 39,
+  "deg": 34,
+  "gr": 22,
+  "fall": 10.9,
+  "at": [
+   6.714978,
+   45.082187
+  ],
+  "to": [
+   6.714642,
+   45.082433
+  ],
+  "build": "4ee235b016ab",
+  "sj": [
+   31,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "bellwald",
+  "made": false,
+  "len": 376,
+  "m30": 112,
+  "deg": 35,
+  "gr": 11,
+  "fall": 35.4,
+  "at": [
+   8.160249,
+   46.445375
+  ],
+  "to": [
+   8.163762,
+   46.443591
+  ],
+  "build": "d317a56b9713",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "bergbahnen-disentis",
+  "made": false,
+  "len": 705,
+  "m30": 93,
+  "deg": 35,
+  "gr": 20,
+  "fall": 83.8,
+  "at": [
+   8.789222,
+   46.696973
+  ],
+  "to": [
+   8.795064,
+   46.696757
+  ],
+  "sj": [
+   176,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "bergbahnen-werfenweng",
+  "made": false,
+  "len": 571,
+  "m30": 97,
+  "deg": 33,
+  "gr": 16,
+  "fall": 31.7,
+  "at": [
+   13.268173,
+   47.457866
+  ],
+  "to": [
+   13.26217,
+   47.460934
+  ],
+  "build": "ceeea8d292b4",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "bernex",
+  "made": false,
+  "len": 479,
+  "m30": 338,
+  "deg": 36,
+  "gr": 29,
+  "fall": 147.2,
+  "at": [
+   6.708356,
+   46.337136
+  ],
+  "to": [
+   6.703426,
+   46.338415
+  ],
+  "build": "7df78cc331c6",
+  "sj": [
+   295,
+   136,
+   0,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "blacktail-mountain",
+  "made": false,
+  "len": 1029,
+  "m30": 331,
+  "deg": 36,
+  "gr": 16,
+  "fall": 94.7,
+  "at": [
+   -114.377544,
+   48.026133
+  ],
+  "to": [
+   -114.368945,
+   48.02682
+  ],
+  "build": "afc8a525b3e5",
+  "sj": [
+   56,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "bonneval-sur-arc",
+  "made": false,
+  "len": 1223,
+  "m30": 319,
+  "deg": 43,
+  "gr": 26,
+  "fall": 223.8,
+  "at": [
+   7.062668,
+   45.370505
+  ],
+  "to": [
+   7.053025,
+   45.372291
+  ],
+  "build": "72ba3d5b3f62",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "breckenridge",
+  "made": true,
+  "len": 38,
+  "m30": 38,
+  "deg": 35,
+  "gr": 16,
+  "fall": 11.1,
+  "at": [
+   -106.103231,
+   39.470109
+  ],
+  "to": [
+   -106.103281,
+   39.469769
+  ],
+  "build": "350227e542d4",
+  "sj": [
+   38,
+   0,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "breckenridge",
+  "made": true,
+  "len": 746,
+  "m30": 90,
+  "deg": 34,
+  "gr": 26,
+  "fall": 58.3,
+  "at": [
+   -106.101334,
+   39.472729
+  ],
+  "to": [
+   -106.1044,
+   39.479019
+  ],
+  "build": "350227e542d4",
+  "sj": [
+   353,
+   128,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "breckenridge",
+  "made": true,
+  "len": 830,
+  "m30": 80,
+  "deg": 33,
+  "gr": 25,
+  "fall": 78.7,
+  "at": [
+   -106.101334,
+   39.472729
+  ],
+  "to": [
+   -106.104569,
+   39.479771
+  ],
+  "build": "350227e542d4",
+  "sj": [
+   407,
+   183,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 1
+ },
+ {
+  "id": "breckenridge",
+  "made": true,
+  "len": 813,
+  "m30": 95,
+  "deg": 34,
+  "gr": 25,
+  "fall": 70.8,
+  "at": [
+   -106.101334,
+   39.472729
+  ],
+  "to": [
+   -106.104758,
+   39.479552
+  ],
+  "build": "350227e542d4",
+  "sj": [
+   374,
+   135,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "bridger-bowl",
+  "made": false,
+  "len": 129,
+  "m30": 64,
+  "deg": 31,
+  "gr": 29,
+  "fall": 39.4,
+  "at": [
+   -110.924412,
+   45.815995
+  ],
+  "to": [
+   -110.923417,
+   45.816485
+  ],
+  "sj": [
+   56,
+   48,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "buchensteinwand-pillersee",
+  "made": false,
+  "len": 1055,
+  "m30": 61,
+  "deg": 34,
+  "gr": 25,
+  "fall": 224.8,
+  "at": [
+   12.590321,
+   47.482188
+  ],
+  "to": [
+   12.598661,
+   47.478559
+  ],
+  "build": "c300903c3eb6",
+  "sj": [
+   456,
+   48,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "campiglio-dolomiti-di-brenta",
+  "made": false,
+  "len": 386,
+  "m30": 33,
+  "deg": 32,
+  "gr": 22,
+  "fall": 23,
+  "at": [
+   10.797832,
+   46.171144
+  ],
+  "to": [
+   10.80003,
+   46.173925
+  ],
+  "sj": [
+   56,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "castle-mountain",
+  "made": true,
+  "len": 35,
+  "m30": 20,
+  "deg": 31,
+  "gr": 22,
+  "fall": 11.3,
+  "at": [
+   -114.414525,
+   49.298661
+  ],
+  "to": [
+   -114.414319,
+   49.298373
+  ],
+  "build": "9ced93ca7ffb",
+  "sj": [
+   35,
+   0,
+   0,
+   0
+  ],
+  "level": 2,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "catamount",
+  "made": false,
+  "len": 503,
+  "m30": 56,
+  "deg": 30,
+  "gr": 21,
+  "fall": 61.4,
+  "at": [
+   -73.47269,
+   42.163688
+  ],
+  "to": [
+   -73.474126,
+   42.164599
+  ],
+  "build": "c59b9fdaf153",
+  "sj": [
+   160,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "center-brezovica",
+  "made": false,
+  "len": 217,
+  "m30": 62,
+  "deg": 35,
+  "gr": 32,
+  "fall": 78.2,
+  "at": [
+   21.049081,
+   42.169982
+  ],
+  "to": [
+   21.046589,
+   42.169769
+  ],
+  "sj": [
+   145,
+   121,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "center-kopaonik",
+  "made": false,
+  "len": 633,
+  "m30": 222,
+  "deg": 35,
+  "gr": 18,
+  "fall": 74.6,
+  "at": [
+   20.835527,
+   43.303624
+  ],
+  "to": [
+   20.836474,
+   43.298645
+  ],
+  "sj": [
+   88,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "center-kopaonik",
+  "made": false,
+  "len": 130,
+  "m30": 60,
+  "deg": 37,
+  "gr": 20,
+  "fall": 23.8,
+  "at": [
+   20.836474,
+   43.298645
+  ],
+  "to": [
+   20.837285,
+   43.297645
+  ],
+  "sj": [
+   57,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "cerkno",
+  "made": false,
+  "len": 517,
+  "m30": 46,
+  "deg": 32,
+  "gr": 25,
+  "fall": 153.5,
+  "at": [
+   14.057441,
+   46.168064
+  ],
+  "to": [
+   14.058055,
+   46.172311
+  ],
+  "build": "9a6b2c4c6a4f",
+  "sj": [
+   390,
+   159,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "cerro-catedral",
+  "made": false,
+  "len": 708,
+  "m30": 241,
+  "deg": 35,
+  "gr": 16,
+  "fall": 43.8,
+  "at": [
+   -71.483858,
+   -41.173672
+  ],
+  "to": [
+   -71.476151,
+   -41.175444
+  ],
+  "build": "03fcea10feee",
+  "sj": [
+   32,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "cerro-catedral",
+  "made": false,
+  "len": 551,
+  "m30": 56,
+  "deg": 31,
+  "gr": 15,
+  "fall": 36.8,
+  "at": [
+   -71.480739,
+   -41.168593
+  ],
+  "to": [
+   -71.479178,
+   -41.16449
+  ],
+  "build": "03fcea10feee",
+  "sj": [
+   24,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "cerro-catedral",
+  "made": false,
+  "len": 42,
+  "m30": 42,
+  "deg": 34,
+  "gr": 5,
+  "fall": 2.6,
+  "at": [
+   -71.457992,
+   -41.163537
+  ],
+  "to": [
+   -71.45787,
+   -41.163173
+  ],
+  "build": "03fcea10feee",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "cerro-catedral",
+  "made": false,
+  "len": 25,
+  "m30": 25,
+  "deg": 35,
+  "gr": 19,
+  "fall": 8.3,
+  "at": [
+   -71.457248,
+   -41.162552
+  ],
+  "to": [
+   -71.456998,
+   -41.162669
+  ],
+  "build": "03fcea10feee",
+  "sj": "short",
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "cerro-catedral",
+  "made": false,
+  "len": 64,
+  "m30": 64,
+  "deg": 34,
+  "gr": 15,
+  "fall": 6.8,
+  "at": [
+   -71.456998,
+   -41.162669
+  ],
+  "to": [
+   -71.456307,
+   -41.162588
+  ],
+  "build": "03fcea10feee",
+  "sj": [
+   24,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "cerro-catedral",
+  "made": false,
+  "len": 103,
+  "m30": 103,
+  "deg": 35,
+  "gr": 21,
+  "fall": 17.7,
+  "at": [
+   -71.467459,
+   -41.164317
+  ],
+  "to": [
+   -71.467475,
+   -41.163539
+  ],
+  "build": "03fcea10feee",
+  "sj": [
+   55,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "cerro-catedral",
+  "made": false,
+  "len": 126,
+  "m30": 71,
+  "deg": 39,
+  "gr": 32,
+  "fall": 27.3,
+  "at": [
+   -71.467475,
+   -41.163539
+  ],
+  "to": [
+   -71.46652,
+   -41.164322
+  ],
+  "build": "03fcea10feee",
+  "sj": [
+   63,
+   47,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "cerro-catedral",
+  "made": false,
+  "len": 124,
+  "m30": 40,
+  "deg": 31,
+  "gr": 19,
+  "fall": 28.1,
+  "at": [
+   -71.46652,
+   -41.164322
+  ],
+  "to": [
+   -71.466393,
+   -41.163366
+  ],
+  "build": "03fcea10feee",
+  "sj": [
+   78,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "cerro-catedral",
+  "made": false,
+  "len": 237,
+  "m30": 153,
+  "deg": 38,
+  "gr": 16,
+  "fall": 32.9,
+  "at": [
+   -71.466393,
+   -41.163366
+  ],
+  "to": [
+   -71.465405,
+   -41.163799
+  ],
+  "build": "03fcea10feee",
+  "sj": [
+   24,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "cerro-catedral",
+  "made": false,
+  "len": 457,
+  "m30": 29,
+  "deg": 31,
+  "gr": 27,
+  "fall": 164.6,
+  "at": [
+   -71.456308,
+   -41.17772
+  ],
+  "to": [
+   -71.451226,
+   -41.178722
+  ],
+  "build": "03fcea10feee",
+  "sj": [
+   425,
+   225,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "chabanon",
+  "made": true,
+  "len": 26,
+  "m30": 26,
+  "deg": 34,
+  "gr": 6,
+  "fall": 2.1,
+  "at": [
+   6.287373,
+   44.345659
+  ],
+  "to": [
+   6.28755,
+   44.345459
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "chamrousse-isere-13e89a",
+  "made": false,
+  "len": 481,
+  "m30": 194,
+  "deg": 49,
+  "gr": 42,
+  "fall": 150,
+  "at": [
+   5.906328,
+   45.127249
+  ],
+  "to": [
+   5.902896,
+   45.129574
+  ],
+  "build": "514a9bc36610",
+  "sj": [
+   353,
+   208,
+   32,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "confin-san-bernardino",
+  "made": false,
+  "len": 781,
+  "m30": 40,
+  "deg": 36,
+  "gr": 34,
+  "fall": 239,
+  "at": [
+   9.172354,
+   46.460599
+  ],
+  "to": [
+   9.180802,
+   46.46129
+  ],
+  "build": "a2f637de077d",
+  "sj": [
+   622,
+   231,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "copper-mountain",
+  "made": true,
+  "len": 646,
+  "m30": 165,
+  "deg": 37,
+  "gr": 21,
+  "fall": 6.5,
+  "at": [
+   -106.174722,
+   39.468272
+  ],
+  "to": [
+   -106.179863,
+   39.464024
+  ],
+  "build": "e9a753eaf1b4",
+  "sj": [
+   56,
+   0,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "corvatsch-furtschellas",
+  "made": false,
+  "len": 158,
+  "m30": 86,
+  "deg": 33,
+  "gr": 16,
+  "fall": 32.8,
+  "at": [
+   9.785968,
+   46.421186
+  ],
+  "to": [
+   9.784229,
+   46.420533
+  ],
+  "sj": [
+   63,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "courmayeur",
+  "made": false,
+  "len": 663,
+  "m30": 315,
+  "deg": 35,
+  "gr": 19,
+  "fall": 115.2,
+  "at": [
+   6.921453,
+   45.785931
+  ],
+  "to": [
+   6.92806,
+   45.789331
+  ],
+  "sj": [
+   176,
+   0,
+   0,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 1
+ },
+ {
+  "id": "courmayeur",
+  "made": false,
+  "len": 449,
+  "m30": 96,
+  "deg": 34,
+  "gr": 33,
+  "fall": 127.4,
+  "at": [
+   6.930148,
+   45.791177
+  ],
+  "to": [
+   6.926631,
+   45.79241
+  ],
+  "sj": [
+   297,
+   217,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "courmayeur",
+  "made": false,
+  "len": 128,
+  "m30": 55,
+  "deg": 31,
+  "gr": 25,
+  "fall": 38.8,
+  "at": [
+   6.926631,
+   45.79241
+  ],
+  "to": [
+   6.926776,
+   45.793507
+  ],
+  "sj": [
+   104,
+   40,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "courmayeur",
+  "made": false,
+  "len": 93,
+  "m30": 23,
+  "deg": 31,
+  "gr": 30,
+  "fall": 34.4,
+  "at": [
+   6.949543,
+   45.790419
+  ],
+  "to": [
+   6.95055,
+   45.790159
+  ],
+  "sj": [
+   93,
+   39,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "courmayeur",
+  "made": true,
+  "len": 212,
+  "m30": 71,
+  "deg": 38,
+  "gr": 29,
+  "fall": 11.7,
+  "at": [
+   6.946208,
+   45.790927
+  ],
+  "to": [
+   6.945124,
+   45.789178
+  ],
+  "sj": [
+   90,
+   41,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "crested-butte-mountain",
+  "made": true,
+  "len": 37,
+  "m30": 37,
+  "deg": 34,
+  "gr": 8,
+  "fall": 3.2,
+  "at": [
+   -106.924118,
+   38.890615
+  ],
+  "to": [
+   -106.924407,
+   38.890862
+  ],
+  "build": "843166efda54",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "crystal-mountain",
+  "made": false,
+  "len": 1203,
+  "m30": 663,
+  "deg": 39,
+  "gr": 23,
+  "fall": 185.5,
+  "at": [
+   -121.499651,
+   46.937882
+  ],
+  "to": [
+   -121.49383,
+   46.938183
+  ],
+  "sj": [
+   168,
+   48,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "crystal-mountain",
+  "made": true,
+  "len": 50,
+  "m30": 50,
+  "deg": 35,
+  "gr": 22,
+  "fall": 19,
+  "at": [
+   -121.501243,
+   46.917717
+  ],
+  "to": [
+   -121.500641,
+   46.917886
+  ],
+  "sj": [
+   50,
+   25,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "crystal-mountain",
+  "made": true,
+  "len": 57,
+  "m30": 57,
+  "deg": 38,
+  "gr": 34,
+  "fall": 36.8,
+  "at": [
+   -121.50273,
+   46.917104
+  ],
+  "to": [
+   -121.503164,
+   46.917523
+  ],
+  "sj": [
+   57,
+   57,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "crystal-mountain",
+  "made": true,
+  "len": 117,
+  "m30": 117,
+  "deg": 35,
+  "gr": 30,
+  "fall": 53.7,
+  "at": [
+   -121.488553,
+   46.936788
+  ],
+  "to": [
+   -121.488431,
+   46.935742
+  ],
+  "sj": [
+   117,
+   78,
+   0,
+   0
+  ],
+  "level": 2,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "crystal-mountain",
+  "made": true,
+  "len": 121,
+  "m30": 25,
+  "deg": 34,
+  "gr": 32,
+  "fall": 12.8,
+  "at": [
+   -121.490126,
+   46.936633
+  ],
+  "to": [
+   -121.488553,
+   46.936788
+  ],
+  "sj": [
+   48,
+   40,
+   0,
+   0
+  ],
+  "level": 2,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "crystal-mountain",
+  "made": true,
+  "len": 54,
+  "m30": 30,
+  "deg": 33,
+  "gr": 27,
+  "fall": 5.2,
+  "at": [
+   -121.502834,
+   46.927839
+  ],
+  "to": [
+   -121.502526,
+   46.928282
+  ],
+  "sj": [
+   31,
+   23,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "crystal-mountain",
+  "made": true,
+  "len": 54,
+  "m30": 54,
+  "deg": 40,
+  "gr": 28,
+  "fall": 25.5,
+  "at": [
+   -121.502526,
+   46.928282
+  ],
+  "to": [
+   -121.501822,
+   46.928303
+  ],
+  "sj": [
+   54,
+   54,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "crystal-mountain",
+  "made": true,
+  "len": 36,
+  "m30": 26,
+  "deg": 31,
+  "gr": 30,
+  "fall": 20.7,
+  "at": [
+   -121.501956,
+   46.929663
+  ],
+  "to": [
+   -121.501628,
+   46.929902
+  ],
+  "sj": [
+   36,
+   36,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "crystal-mountain",
+  "made": true,
+  "len": 52,
+  "m30": 52,
+  "deg": 38,
+  "gr": 39,
+  "fall": 36.8,
+  "at": [
+   -121.501708,
+   46.929343
+  ],
+  "to": [
+   -121.501261,
+   46.929693
+  ],
+  "sj": [
+   52,
+   52,
+   34,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "crystal-mountain",
+  "made": true,
+  "len": 27,
+  "m30": 27,
+  "deg": 43,
+  "gr": 43,
+  "fall": 25.2,
+  "at": [
+   -121.501036,
+   46.929283
+  ],
+  "to": [
+   -121.500841,
+   46.92949
+  ],
+  "sj": [
+   27,
+   27,
+   27,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "crystal-mountain",
+  "made": true,
+  "len": 780,
+  "m30": 395,
+  "deg": 45,
+  "gr": 45,
+  "fall": 9.1,
+  "at": [
+   -121.500012,
+   46.937794
+  ],
+  "to": [
+   -121.498489,
+   46.944731
+  ],
+  "sj": [
+   201,
+   169,
+   96,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "crystal-mountain",
+  "made": true,
+  "len": 193,
+  "m30": 89,
+  "deg": 35,
+  "gr": 35,
+  "fall": 73.1,
+  "at": [
+   -121.503164,
+   46.917523
+  ],
+  "to": [
+   -121.503781,
+   46.919204
+  ],
+  "sj": [
+   120,
+   112,
+   24,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "deer-valley",
+  "made": false,
+  "len": 80,
+  "m30": 34,
+  "deg": 31,
+  "gr": 7,
+  "fall": 7.2,
+  "at": [
+   -111.455734,
+   40.598373
+  ],
+  "to": [
+   -111.455528,
+   40.597677
+  ],
+  "build": "287cc8b722b0",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "deer-valley",
+  "made": true,
+  "len": 100,
+  "m30": 55,
+  "deg": 32,
+  "gr": 14,
+  "fall": 13,
+  "at": [
+   -111.520263,
+   40.609583
+  ],
+  "to": [
+   -111.519141,
+   40.609304
+  ],
+  "build": "287cc8b722b0",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "dundret-gallivare",
+  "made": false,
+  "len": 69,
+  "m30": 40,
+  "deg": 32,
+  "gr": 33,
+  "fall": 39.2,
+  "at": [
+   20.622913,
+   67.10274
+  ],
+  "to": [
+   20.624372,
+   67.102977
+  ],
+  "build": "8a4298dc7253",
+  "sj": [
+   69,
+   69,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "elm",
+  "made": false,
+  "len": 575,
+  "m30": 62,
+  "deg": 31,
+  "gr": 12,
+  "fall": 71.3,
+  "at": [
+   9.147579,
+   46.923083
+  ],
+  "to": [
+   9.144914,
+   46.920047
+  ],
+  "build": "1ff5f14d6fe7",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "elm",
+  "made": false,
+  "len": 289,
+  "m30": 103,
+  "deg": 38,
+  "gr": 14,
+  "fall": 37.2,
+  "at": [
+   9.141877,
+   46.922443
+  ],
+  "to": [
+   9.138611,
+   46.921887
+  ],
+  "build": "1ff5f14d6fe7",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 1
+ },
+ {
+  "id": "estacio-de-muntanya-vall-de-nuria",
+  "made": false,
+  "len": 643,
+  "m30": 172,
+  "deg": 37,
+  "gr": 8,
+  "fall": 13.7,
+  "at": [
+   2.159727,
+   42.392399
+  ],
+  "to": [
+   2.159459,
+   42.397823
+  ],
+  "build": "ceaea3d07abb",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 1
+ },
+ {
+  "id": "falls-creek",
+  "made": false,
+  "len": 156,
+  "m30": 43,
+  "deg": 31,
+  "gr": 23,
+  "fall": 23.1,
+  "at": [
+   147.275406,
+   -36.865494
+  ],
+  "to": [
+   147.27383,
+   -36.86578
+  ],
+  "build": "c4351f42aedf",
+  "sj": [
+   39,
+   0,
+   0,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 1
+ },
+ {
+  "id": "familienparadies-kranzberg",
+  "made": false,
+  "len": 118,
+  "m30": 45,
+  "deg": 33,
+  "gr": 26,
+  "fall": 40.9,
+  "at": [
+   11.234733,
+   47.450991
+  ],
+  "to": [
+   11.2362,
+   47.450884
+  ],
+  "sj": [
+   110,
+   55,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "fellhorn-kanzelwand",
+  "made": false,
+  "len": 482,
+  "m30": 24,
+  "deg": 31,
+  "gr": 17,
+  "fall": 51.2,
+  "at": [
+   10.226585,
+   47.349054
+  ],
+  "to": [
+   10.222501,
+   47.346239
+  ],
+  "build": "d11d0b242a1b",
+  "sj": [
+   32,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "fernie-alpine",
+  "made": false,
+  "len": 219,
+  "m30": 96,
+  "deg": 33,
+  "gr": 16,
+  "fall": 27.9,
+  "at": [
+   -115.1026,
+   49.442986
+  ],
+  "to": [
+   -115.102576,
+   49.444936
+  ],
+  "sj": [
+   32,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "fernie-alpine",
+  "made": false,
+  "len": 401,
+  "m30": 182,
+  "deg": 35,
+  "gr": 28,
+  "fall": 112.6,
+  "at": [
+   -115.097855,
+   49.44477
+  ],
+  "to": [
+   -115.096029,
+   49.446628
+  ],
+  "sj": [
+   289,
+   225,
+   0,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "fernie-alpine",
+  "made": false,
+  "len": 47,
+  "m30": 47,
+  "deg": 38,
+  "gr": 18,
+  "fall": 13.4,
+  "at": [
+   -115.096029,
+   49.446628
+  ],
+  "to": [
+   -115.095456,
+   49.446428
+  ],
+  "sj": [
+   47,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "fernie-alpine",
+  "made": false,
+  "len": 94,
+  "m30": 58,
+  "deg": 36,
+  "gr": 21,
+  "fall": 23.2,
+  "at": [
+   -115.095456,
+   49.446428
+  ],
+  "to": [
+   -115.094574,
+   49.446516
+  ],
+  "sj": [
+   47,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "fernie-alpine",
+  "made": false,
+  "len": 642,
+  "m30": 125,
+  "deg": 38,
+  "gr": 9,
+  "fall": 3.5,
+  "at": [
+   -115.109624,
+   49.464945
+  ],
+  "to": [
+   -115.112814,
+   49.469621
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "fernie-alpine",
+  "made": false,
+  "len": 1419,
+  "m30": 736,
+  "deg": 40,
+  "gr": 18,
+  "fall": 109.4,
+  "at": [
+   -115.104688,
+   49.450631
+  ],
+  "to": [
+   -115.109886,
+   49.459532
+  ],
+  "sj": [
+   144,
+   0,
+   0,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "fernie-alpine",
+  "made": false,
+  "len": 757,
+  "m30": 367,
+  "deg": 44,
+  "gr": 9,
+  "fall": 11.9,
+  "at": [
+   -115.104053,
+   49.450136
+  ],
+  "to": [
+   -115.1001,
+   49.447077
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "fernie-alpine",
+  "made": false,
+  "len": 345,
+  "m30": 139,
+  "deg": 35,
+  "gr": 35,
+  "fall": 142.1,
+  "at": [
+   -115.106456,
+   49.464026
+  ],
+  "to": [
+   -115.105486,
+   49.466686
+  ],
+  "sj": [
+   305,
+   257,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "fernie-alpine",
+  "made": true,
+  "len": 52,
+  "m30": 52,
+  "deg": 40,
+  "gr": 8,
+  "fall": 4.3,
+  "at": [
+   -115.110624,
+   49.452745
+  ],
+  "to": [
+   -115.110033,
+   49.453005
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "fernie-alpine",
+  "made": true,
+  "len": 22,
+  "m30": 22,
+  "deg": 36,
+  "gr": 38,
+  "fall": 17,
+  "at": [
+   -115.096029,
+   49.446628
+  ],
+  "to": [
+   -115.095837,
+   49.446782
+  ],
+  "sj": "short",
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 1
+ },
+ {
+  "id": "folgarida-marilleva",
+  "made": false,
+  "len": 692,
+  "m30": 115,
+  "deg": 35,
+  "gr": 16,
+  "fall": 10.1,
+  "at": [
+   10.819272,
+   46.285196
+  ],
+  "to": [
+   10.81361,
+   46.289857
+  ],
+  "build": "5e9b7f6ba0d1",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "folgarida-marilleva",
+  "made": false,
+  "len": 347,
+  "m30": 141,
+  "deg": 38,
+  "gr": 37,
+  "fall": 155.4,
+  "at": [
+   10.816847,
+   46.283226
+  ],
+  "to": [
+   10.819272,
+   46.285196
+  ],
+  "build": "5e9b7f6ba0d1",
+  "sj": [
+   330,
+   242,
+   64,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "folgarida-marilleva",
+  "made": false,
+  "len": 133,
+  "m30": 52,
+  "deg": 35,
+  "gr": 29,
+  "fall": 21.2,
+  "at": [
+   10.817817,
+   46.292317
+  ],
+  "to": [
+   10.818347,
+   46.292823
+  ],
+  "build": "5e9b7f6ba0d1",
+  "sj": [
+   62,
+   47,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "folgarida-marilleva",
+  "made": false,
+  "len": 1268,
+  "m30": 388,
+  "deg": 36,
+  "gr": 30,
+  "fall": 89.3,
+  "at": [
+   10.820326,
+   46.289727
+  ],
+  "to": [
+   10.817817,
+   46.292317
+  ],
+  "build": "5e9b7f6ba0d1",
+  "sj": [
+   439,
+   136,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "folgarida-marilleva",
+  "made": false,
+  "len": 96,
+  "m30": 23,
+  "deg": 30,
+  "gr": 16,
+  "fall": 12.8,
+  "at": [
+   10.865395,
+   46.300496
+  ],
+  "to": [
+   10.865924,
+   46.299716
+  ],
+  "build": "5e9b7f6ba0d1",
+  "sj": [
+   24,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "folgarida-marilleva",
+  "made": false,
+  "len": 53,
+  "m30": 53,
+  "deg": 34,
+  "gr": 5,
+  "fall": 1.9,
+  "at": [
+   10.865616,
+   46.297599
+  ],
+  "to": [
+   10.865765,
+   46.297136
+  ],
+  "build": "5e9b7f6ba0d1",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "forni-di-sopra",
+  "made": false,
+  "len": 185,
+  "m30": 101,
+  "deg": 39,
+  "gr": 16,
+  "fall": 7.6,
+  "at": [
+   12.564948,
+   46.450599
+  ],
+  "to": [
+   12.562963,
+   46.450621
+  ],
+  "build": "7a6a2d1c078f",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 1
+ },
+ {
+  "id": "gala-yuzawa-snow",
+  "made": false,
+  "len": 368,
+  "m30": 68,
+  "deg": 32,
+  "gr": 9,
+  "fall": 36.8,
+  "at": [
+   138.777959,
+   36.954815
+  ],
+  "to": [
+   138.78167,
+   36.953453
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "gala-yuzawa-snow",
+  "made": false,
+  "len": 151,
+  "m30": 72,
+  "deg": 32,
+  "gr": 10,
+  "fall": 14.3,
+  "at": [
+   138.78167,
+   36.953453
+  ],
+  "to": [
+   138.782974,
+   36.952583
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "galsterberg",
+  "made": false,
+  "len": 2197,
+  "m30": 205,
+  "deg": 36,
+  "gr": 19,
+  "fall": 203.3,
+  "at": [
+   13.866215,
+   47.391103
+  ],
+  "to": [
+   13.868704,
+   47.396908
+  ],
+  "build": "c1e8798c112a",
+  "sj": [
+   56,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "garmisch-classic",
+  "made": false,
+  "len": 25,
+  "m30": 20,
+  "deg": 33,
+  "gr": 7,
+  "fall": 2.2,
+  "at": [
+   11.076001,
+   47.462212
+  ],
+  "to": [
+   11.076279,
+   47.462326
+  ],
+  "build": "886ac96dcf3c",
+  "sj": "short",
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "garmisch-classic",
+  "made": false,
+  "len": 702,
+  "m30": 548,
+  "deg": 43,
+  "gr": 26,
+  "fall": 94.2,
+  "at": [
+   11.076279,
+   47.462326
+  ],
+  "to": [
+   11.081385,
+   47.46556
+  ],
+  "build": "886ac96dcf3c",
+  "sj": [
+   152,
+   56,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "garmisch-classic",
+  "made": true,
+  "len": 61,
+  "m30": 35,
+  "deg": 32,
+  "gr": 33,
+  "fall": 30.8,
+  "at": [
+   11.073815,
+   47.436154
+  ],
+  "to": [
+   11.074355,
+   47.435748
+  ],
+  "build": "886ac96dcf3c",
+  "sj": [
+   61,
+   53,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "gerlosstein-hainzenberg",
+  "made": false,
+  "len": 40,
+  "m30": 40,
+  "deg": 31,
+  "gr": 3,
+  "fall": 0.3,
+  "at": [
+   11.910097,
+   47.202962
+  ],
+  "to": [
+   11.909581,
+   47.203039
+  ],
+  "build": "5dc23ae9b2a9",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "gerlosstein-hainzenberg",
+  "made": false,
+  "len": 59,
+  "m30": 59,
+  "deg": 35,
+  "gr": 7,
+  "fall": 5.5,
+  "at": [
+   11.908128,
+   47.202957
+  ],
+  "to": [
+   11.907347,
+   47.202969
+  ],
+  "build": "5dc23ae9b2a9",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "gerlosstein-hainzenberg",
+  "made": false,
+  "len": 159,
+  "m30": 74,
+  "deg": 37,
+  "gr": 14,
+  "fall": 14.4,
+  "at": [
+   11.906329,
+   47.20338
+  ],
+  "to": [
+   11.904303,
+   47.203109
+  ],
+  "build": "5dc23ae9b2a9",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "gerlosstein-hainzenberg",
+  "made": false,
+  "len": 410,
+  "m30": 36,
+  "deg": 32,
+  "gr": 15,
+  "fall": 50.3,
+  "at": [
+   11.904303,
+   47.203109
+  ],
+  "to": [
+   11.903354,
+   47.204556
+  ],
+  "build": "5dc23ae9b2a9",
+  "sj": [
+   24,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "gerlosstein-hainzenberg",
+  "made": false,
+  "len": 733,
+  "m30": 448,
+  "deg": 39,
+  "gr": 22,
+  "fall": 68,
+  "at": [
+   11.903354,
+   47.204556
+  ],
+  "to": [
+   11.89969,
+   47.198816
+  ],
+  "build": "5dc23ae9b2a9",
+  "sj": [
+   64,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "gore-mountain",
+  "made": false,
+  "len": 1207,
+  "m30": 34,
+  "deg": 33,
+  "gr": 31,
+  "fall": 240,
+  "at": [
+   -74.017481,
+   43.681207
+  ],
+  "to": [
+   -74.007241,
+   43.67827
+  ],
+  "build": "e535e2ad5d8d",
+  "sj": [
+   480,
+   64,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "grachen",
+  "made": false,
+  "len": 133,
+  "m30": 47,
+  "deg": 35,
+  "gr": 12,
+  "fall": 16.5,
+  "at": [
+   7.857713,
+   46.215272
+  ],
+  "to": [
+   7.856747,
+   46.214319
+  ],
+  "build": "dfdb78e4735f",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "grachen",
+  "made": false,
+  "len": 112,
+  "m30": 26,
+  "deg": 32,
+  "gr": 27,
+  "fall": 20.1,
+  "at": [
+   7.86069,
+   46.190923
+  ],
+  "to": [
+   7.860616,
+   46.191505
+  ],
+  "build": "dfdb78e4735f",
+  "sj": [
+   56,
+   24,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "grachen",
+  "made": false,
+  "len": 440,
+  "m30": 181,
+  "deg": 40,
+  "gr": 27,
+  "fall": 74.5,
+  "at": [
+   7.861108,
+   46.192057
+  ],
+  "to": [
+   7.862977,
+   46.194544
+  ],
+  "build": "dfdb78e4735f",
+  "sj": [
+   192,
+   48,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "grachen",
+  "made": false,
+  "len": 1197,
+  "m30": 970,
+  "deg": 44,
+  "gr": 29,
+  "fall": 195.9,
+  "at": [
+   7.865883,
+   46.210095
+  ],
+  "to": [
+   7.862066,
+   46.213982
+  ],
+  "build": "dfdb78e4735f",
+  "sj": [
+   375,
+   136,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "grachen",
+  "made": false,
+  "len": 505,
+  "m30": 84,
+  "deg": 40,
+  "gr": 22,
+  "fall": 126.9,
+  "at": [
+   7.862066,
+   46.213982
+  ],
+  "to": [
+   7.858131,
+   46.215605
+  ],
+  "build": "dfdb78e4735f",
+  "sj": [
+   337,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "grachen",
+  "made": true,
+  "len": 195,
+  "m30": 25,
+  "deg": 32,
+  "gr": 26,
+  "fall": 68,
+  "at": [
+   7.865855,
+   46.210066
+  ],
+  "to": [
+   7.863337,
+   46.210148
+  ],
+  "build": "dfdb78e4735f",
+  "sj": [
+   186,
+   113,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "grand-sunpia-inawashiro",
+  "made": false,
+  "len": 426,
+  "m30": 64,
+  "deg": 35,
+  "gr": 10,
+  "fall": 33.4,
+  "at": [
+   140.057668,
+   37.585745
+  ],
+  "to": [
+   140.061684,
+   37.584577
+  ],
+  "build": "422918dd78ad",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 1
+ },
+ {
+  "id": "grand-targhee",
+  "made": false,
+  "len": 1055,
+  "m30": 22,
+  "deg": 30,
+  "gr": 13,
+  "fall": 95,
+  "at": [
+   -110.946591,
+   43.799765
+  ],
+  "to": [
+   -110.947473,
+   43.791663
+  ],
+  "build": "d72ce4255f8b",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "gransnow-okuibuki",
+  "made": true,
+  "len": 203,
+  "m30": 30,
+  "deg": 34,
+  "gr": 38,
+  "fall": 75.6,
+  "at": [
+   136.394054,
+   35.517728
+  ],
+  "to": [
+   136.395837,
+   35.51883
+  ],
+  "build": "00c684014edc",
+  "sj": [
+   195,
+   65,
+   24,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "grindelwald-first",
+  "made": false,
+  "len": 170,
+  "m30": 53,
+  "deg": 31,
+  "gr": 18,
+  "fall": 36.6,
+  "at": [
+   8.041587,
+   46.626133
+  ],
+  "to": [
+   8.041368,
+   46.625143
+  ],
+  "build": "eac9b271af85",
+  "sj": [
+   73,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "groarltal-dorfgastein",
+  "made": false,
+  "len": 178,
+  "m30": 57,
+  "deg": 33,
+  "gr": 8,
+  "fall": 7.7,
+  "at": [
+   13.149223,
+   47.230753
+  ],
+  "to": [
+   13.150938,
+   47.229745
+  ],
+  "build": "554a2de79494",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "groarltal-dorfgastein",
+  "made": false,
+  "len": 558,
+  "m30": 174,
+  "deg": 40,
+  "gr": 16,
+  "fall": 1.4,
+  "at": [
+   13.155263,
+   47.226328
+  ],
+  "to": [
+   13.150938,
+   47.229745
+  ],
+  "build": "554a2de79494",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 1
+ },
+ {
+  "id": "groarltal-dorfgastein",
+  "made": false,
+  "len": 738,
+  "m30": 62,
+  "deg": 34,
+  "gr": 11,
+  "fall": 49.8,
+  "at": [
+   13.155263,
+   47.226328
+  ],
+  "to": [
+   13.164117,
+   47.227966
+  ],
+  "build": "554a2de79494",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "groarltal-dorfgastein",
+  "made": false,
+  "len": 669,
+  "m30": 322,
+  "deg": 43,
+  "gr": 37,
+  "fall": 140.1,
+  "at": [
+   13.166406,
+   47.23759
+  ],
+  "to": [
+   13.170546,
+   47.242057
+  ],
+  "build": "554a2de79494",
+  "sj": [
+   295,
+   199,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "grusch-danusa",
+  "made": false,
+  "len": 267,
+  "m30": 21,
+  "deg": 30,
+  "gr": 20,
+  "fall": 54.2,
+  "at": [
+   9.641574,
+   46.945955
+  ],
+  "to": [
+   9.639788,
+   46.94598
+  ],
+  "build": "73d7ffa93db6",
+  "sj": [
+   89,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "gstaad-saanen-rougemont",
+  "made": false,
+  "len": 85,
+  "m30": 83,
+  "deg": 45,
+  "gr": 20,
+  "fall": 8.3,
+  "at": [
+   7.205188,
+   46.459835
+  ],
+  "to": [
+   7.204514,
+   46.459336
+  ],
+  "sj": [
+   31,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "hachikogen",
+  "made": false,
+  "len": 501,
+  "m30": 25,
+  "deg": 32,
+  "gr": 18,
+  "fall": 79.3,
+  "at": [
+   134.531769,
+   35.38277
+  ],
+  "to": [
+   134.531836,
+   35.379172
+  ],
+  "build": "67fb6a4b47bc",
+  "sj": [
+   103,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "hakuba-cortina",
+  "made": false,
+  "len": 1270,
+  "m30": 910,
+  "deg": 38,
+  "gr": 20,
+  "fall": 178.7,
+  "at": [
+   137.874335,
+   36.785782
+  ],
+  "to": [
+   137.876863,
+   36.781455
+  ],
+  "build": "63c9348bf16c",
+  "sj": [
+   128,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "hakuba-cortina",
+  "made": true,
+  "len": 68,
+  "m30": 39,
+  "deg": 39,
+  "gr": 37,
+  "fall": 34,
+  "at": [
+   137.876863,
+   36.781455
+  ],
+  "to": [
+   137.87699,
+   36.782057
+  ],
+  "build": "63c9348bf16c",
+  "sj": [
+   59,
+   51,
+   34,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "hakuba-happo-one",
+  "made": false,
+  "len": 161,
+  "m30": 57,
+  "deg": 31,
+  "gr": 20,
+  "fall": 48.8,
+  "at": [
+   137.805622,
+   36.698633
+  ],
+  "to": [
+   137.807359,
+   36.698482
+  ],
+  "build": "dc6316d7ddcc",
+  "sj": [
+   137,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "hakuba-happo-one",
+  "made": false,
+  "len": 783,
+  "m30": 408,
+  "deg": 39,
+  "gr": 21,
+  "fall": 5.4,
+  "at": [
+   137.819064,
+   36.703058
+  ],
+  "to": [
+   137.81627,
+   36.707619
+  ],
+  "build": "dc6316d7ddcc",
+  "sj": [
+   24,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "hakuba-happo-one",
+  "made": false,
+  "len": 350,
+  "m30": 46,
+  "deg": 32,
+  "gr": 14,
+  "fall": 30.6,
+  "at": [
+   137.818588,
+   36.709096
+  ],
+  "to": [
+   137.816463,
+   36.707958
+  ],
+  "build": "dc6316d7ddcc",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "hakuba-happo-one",
+  "made": false,
+  "len": 486,
+  "m30": 237,
+  "deg": 34,
+  "gr": 11,
+  "fall": 56.6,
+  "at": [
+   137.823254,
+   36.70655
+  ],
+  "to": [
+   137.826046,
+   36.709866
+  ],
+  "build": "dc6316d7ddcc",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 2,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "heavenly",
+  "made": true,
+  "len": 68,
+  "m30": 29,
+  "deg": 38,
+  "gr": 39,
+  "fall": 32.8,
+  "at": [
+   -119.892898,
+   38.929437
+  ],
+  "to": [
+   -119.892565,
+   38.929994
+  ],
+  "sj": [
+   53,
+   46,
+   30,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "hinterstoder",
+  "made": false,
+  "len": 194,
+  "m30": 30,
+  "deg": 31,
+  "gr": 23,
+  "fall": 55.7,
+  "at": [
+   14.169091,
+   47.670134
+  ],
+  "to": [
+   14.170523,
+   47.671543
+  ],
+  "sj": [
+   145,
+   24,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "hochzillertal-hochfugen",
+  "made": false,
+  "len": 675,
+  "m30": 42,
+  "deg": 33,
+  "gr": 28,
+  "fall": 86.9,
+  "at": [
+   11.863634,
+   47.28143
+  ],
+  "to": [
+   11.864166,
+   47.283829
+  ],
+  "build": "65f288656db1",
+  "sj": [
+   241,
+   88,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "hochzillertal-hochfugen",
+  "made": false,
+  "len": 2726,
+  "m30": 909,
+  "deg": 45,
+  "gr": 29,
+  "fall": 294.7,
+  "at": [
+   11.867836,
+   47.283557
+  ],
+  "to": [
+   11.870614,
+   47.289597
+  ],
+  "build": "65f288656db1",
+  "sj": [
+   352,
+   40,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "jackson-hole",
+  "made": false,
+  "len": 37,
+  "m30": 32,
+  "deg": 31,
+  "gr": 4,
+  "fall": 1.9,
+  "at": [
+   -110.849325,
+   43.590962
+  ],
+  "to": [
+   -110.849385,
+   43.591291
+  ],
+  "build": "dc41c809ddf4",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "jackson-hole",
+  "made": false,
+  "len": 25,
+  "m30": 25,
+  "deg": 34,
+  "gr": 6,
+  "fall": 2,
+  "at": [
+   -110.849077,
+   43.591694
+  ],
+  "to": [
+   -110.84893,
+   43.59189
+  ],
+  "build": "dc41c809ddf4",
+  "sj": "short",
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "jackson-hole",
+  "made": false,
+  "len": 28,
+  "m30": 28,
+  "deg": 32,
+  "gr": 7,
+  "fall": 2.5,
+  "at": [
+   -110.848877,
+   43.592211
+  ],
+  "to": [
+   -110.848954,
+   43.592459
+  ],
+  "build": "dc41c809ddf4",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "jackson-hole",
+  "made": false,
+  "len": 32,
+  "m30": 32,
+  "deg": 33,
+  "gr": 7,
+  "fall": 3.5,
+  "at": [
+   -110.848954,
+   43.592459
+  ],
+  "to": [
+   -110.848976,
+   43.592745
+  ],
+  "build": "dc41c809ddf4",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "jackson-hole",
+  "made": false,
+  "len": 1504,
+  "m30": 116,
+  "deg": 33,
+  "gr": 21,
+  "fall": 235,
+  "at": [
+   -110.842448,
+   43.59671
+  ],
+  "to": [
+   -110.836333,
+   43.591606
+  ],
+  "build": "dc41c809ddf4",
+  "sj": [
+   152,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "jackson-hole",
+  "made": false,
+  "len": 1186,
+  "m30": 88,
+  "deg": 35,
+  "gr": 17,
+  "fall": 164.4,
+  "at": [
+   -110.84851,
+   43.597901
+  ],
+  "to": [
+   -110.840038,
+   43.599463
+  ],
+  "build": "dc41c809ddf4",
+  "sj": [
+   80,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "jackson-hole",
+  "made": false,
+  "len": 732,
+  "m30": 70,
+  "deg": 31,
+  "gr": 16,
+  "fall": 117.6,
+  "at": [
+   -110.850223,
+   43.60257
+  ],
+  "to": [
+   -110.849262,
+   43.599056
+  ],
+  "build": "dc41c809ddf4",
+  "sj": [
+   153,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "jackson-hole",
+  "made": false,
+  "len": 24,
+  "m30": 24,
+  "deg": 32,
+  "gr": 5,
+  "fall": 1.8,
+  "at": [
+   -110.847396,
+   43.594471
+  ],
+  "to": [
+   -110.84744,
+   43.594684
+  ],
+  "build": "dc41c809ddf4",
+  "sj": "short",
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "jackson-hole",
+  "made": false,
+  "len": 1336,
+  "m30": 274,
+  "deg": 37,
+  "gr": 12,
+  "fall": 60.3,
+  "at": [
+   -110.845731,
+   43.587847
+  ],
+  "to": [
+   -110.852217,
+   43.579726
+  ],
+  "build": "dc41c809ddf4",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 1
+ },
+ {
+  "id": "jackson-hole",
+  "made": false,
+  "len": 2351,
+  "m30": 301,
+  "deg": 39,
+  "gr": 15,
+  "fall": 142,
+  "at": [
+   -110.841011,
+   43.597629
+  ],
+  "to": [
+   -110.845731,
+   43.587847
+  ],
+  "build": "dc41c809ddf4",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 1
+ },
+ {
+  "id": "jackson-hole",
+  "made": false,
+  "len": 180,
+  "m30": 67,
+  "deg": 33,
+  "gr": 19,
+  "fall": 35.7,
+  "at": [
+   -110.836161,
+   43.591983
+  ],
+  "to": [
+   -110.835462,
+   43.591354
+  ],
+  "build": "dc41c809ddf4",
+  "sj": [
+   98,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "jackson-hole",
+  "made": false,
+  "len": 25,
+  "m30": 25,
+  "deg": 31,
+  "gr": 3,
+  "fall": 1.1,
+  "at": [
+   -110.831305,
+   43.599592
+  ],
+  "to": [
+   -110.831095,
+   43.599758
+  ],
+  "build": "dc41c809ddf4",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "jackson-hole",
+  "made": false,
+  "len": 736,
+  "m30": 48,
+  "deg": 31,
+  "gr": 9,
+  "fall": 41.4,
+  "at": [
+   -110.835613,
+   43.600796
+  ],
+  "to": [
+   -110.827636,
+   43.603061
+  ],
+  "build": "dc41c809ddf4",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 2,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "jackson-hole",
+  "made": false,
+  "len": 190,
+  "m30": 30,
+  "deg": 31,
+  "gr": 7,
+  "fall": 2.1,
+  "at": [
+   -110.839125,
+   43.598432
+  ],
+  "to": [
+   -110.839986,
+   43.597058
+  ],
+  "build": "dc41c809ddf4",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "jackson-hole",
+  "made": true,
+  "len": 38,
+  "m30": 38,
+  "deg": 32,
+  "gr": 33,
+  "fall": 23.9,
+  "at": [
+   -110.835654,
+   43.593084
+  ],
+  "to": [
+   -110.835206,
+   43.592977
+  ],
+  "build": "dc41c809ddf4",
+  "sj": [
+   38,
+   38,
+   0,
+   0
+  ],
+  "level": 2,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "jarvsobacken",
+  "made": false,
+  "len": 649,
+  "m30": 91,
+  "deg": 33,
+  "gr": 26,
+  "fall": 86.2,
+  "at": [
+   16.15798,
+   61.718504
+  ],
+  "to": [
+   16.157851,
+   61.713612
+  ],
+  "build": "66395afab721",
+  "sj": [
+   160,
+   40,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "jasna-low-tatras",
+  "made": true,
+  "len": 60,
+  "m30": 45,
+  "deg": 34,
+  "gr": 13,
+  "fall": 7.9,
+  "at": [
+   19.584699,
+   48.962761
+  ],
+  "to": [
+   19.584395,
+   48.963264
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "juwel-alpbachtal-wildschonau",
+  "made": false,
+  "len": 319,
+  "m30": 25,
+  "deg": 31,
+  "gr": 27,
+  "fall": 47.4,
+  "at": [
+   12.014148,
+   47.403988
+  ],
+  "to": [
+   12.015863,
+   47.403218
+  ],
+  "build": "632f3e676afc",
+  "sj": [
+   80,
+   40,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "kals-matrei",
+  "made": false,
+  "len": 558,
+  "m30": 407,
+  "deg": 44,
+  "gr": 29,
+  "fall": 57,
+  "at": [
+   12.57449,
+   46.992141
+  ],
+  "to": [
+   12.58114,
+   46.99199
+  ],
+  "build": "d632f6b6f9b4",
+  "sj": [
+   191,
+   40,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "kampenwand",
+  "made": false,
+  "len": 361,
+  "m30": 166,
+  "deg": 35,
+  "gr": 24,
+  "fall": 102.1,
+  "at": [
+   12.350236,
+   47.765188
+  ],
+  "to": [
+   12.345763,
+   47.764216
+  ],
+  "sj": [
+   313,
+   48,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "kandersteg",
+  "made": false,
+  "len": 290,
+  "m30": 37,
+  "deg": 33,
+  "gr": 25,
+  "fall": 81.7,
+  "at": [
+   7.686857,
+   46.498668
+  ],
+  "to": [
+   7.68517,
+   46.497241
+  ],
+  "sj": [
+   250,
+   40,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "kandersteg",
+  "made": false,
+  "len": 502,
+  "m30": 270,
+  "deg": 40,
+  "gr": 30,
+  "fall": 136.1,
+  "at": [
+   7.693916,
+   46.500931
+  ],
+  "to": [
+   7.689955,
+   46.499717
+  ],
+  "sj": [
+   351,
+   112,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "kandersteg",
+  "made": false,
+  "len": 326,
+  "m30": 234,
+  "deg": 39,
+  "gr": 23,
+  "fall": 58.9,
+  "at": [
+   7.697897,
+   46.500344
+  ],
+  "to": [
+   7.693916,
+   46.500931
+  ],
+  "sj": [
+   159,
+   24,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "kappl",
+  "made": false,
+  "len": 1697,
+  "m30": 51,
+  "deg": 33,
+  "gr": 18,
+  "fall": 153,
+  "at": [
+   10.364585,
+   47.070452
+  ],
+  "to": [
+   10.369442,
+   47.067805
+  ],
+  "build": "294cd1bb4db8",
+  "sj": [
+   272,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "kappl",
+  "made": false,
+  "len": 399,
+  "m30": 109,
+  "deg": 35,
+  "gr": 18,
+  "fall": 44.5,
+  "at": [
+   10.369442,
+   47.067805
+  ],
+  "to": [
+   10.370101,
+   47.06671
+  ],
+  "build": "294cd1bb4db8",
+  "sj": [
+   104,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "kappl",
+  "made": true,
+  "len": 33,
+  "m30": 29,
+  "deg": 36,
+  "gr": 37,
+  "fall": 23.9,
+  "at": [
+   10.370101,
+   47.06671
+  ],
+  "to": [
+   10.370393,
+   47.066485
+  ],
+  "build": "294cd1bb4db8",
+  "sj": [
+   33,
+   33,
+   25,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "keystone",
+  "made": true,
+  "len": 671,
+  "m30": 130,
+  "deg": 35,
+  "gr": 33,
+  "fall": 29.7,
+  "at": [
+   -105.920134,
+   39.545225
+  ],
+  "to": [
+   -105.91298,
+   39.542809
+  ],
+  "build": "00b2d138ab6d",
+  "sj": [
+   176,
+   144,
+   0,
+   0
+  ],
+  "level": 2,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "kicking-horse",
+  "made": true,
+  "len": 347,
+  "m30": 227,
+  "deg": 46,
+  "gr": 47,
+  "fall": 161.1,
+  "at": [
+   -117.09844,
+   51.283371
+  ],
+  "to": [
+   -117.093537,
+   51.283921
+  ],
+  "sj": [
+   339,
+   315,
+   40,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "kimberley-alpine",
+  "made": false,
+  "len": 883,
+  "m30": 402,
+  "deg": 37,
+  "gr": 23,
+  "fall": 10,
+  "at": [
+   -116.027266,
+   49.691944
+  ],
+  "to": [
+   -116.016112,
+   49.691165
+  ],
+  "build": "a3c92e82333d",
+  "sj": [
+   80,
+   24,
+   0,
+   0
+  ],
+  "level": 2,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "kirkwood-mountain",
+  "made": true,
+  "len": 47,
+  "m30": 47,
+  "deg": 49,
+  "gr": 42,
+  "fall": 24.8,
+  "at": [
+   -120.078762,
+   38.676722
+  ],
+  "to": [
+   -120.079304,
+   38.676762
+  ],
+  "sj": [
+   47,
+   39,
+   32,
+   0
+  ],
+  "level": 2,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "kirkwood-mountain",
+  "made": true,
+  "len": 92,
+  "m30": 56,
+  "deg": 43,
+  "gr": 46,
+  "fall": 25.4,
+  "at": [
+   -120.072242,
+   38.668976
+  ],
+  "to": [
+   -120.072757,
+   38.669695
+  ],
+  "sj": [
+   58,
+   58,
+   33,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "kirkwood-mountain",
+  "made": true,
+  "len": 797,
+  "m30": 331,
+  "deg": 48,
+  "gr": 50,
+  "fall": 43.9,
+  "at": [
+   -120.077273,
+   38.675509
+  ],
+  "to": [
+   -120.084257,
+   38.68015
+  ],
+  "sj": [
+   191,
+   135,
+   48,
+   32
+  ],
+  "level": 2,
+  "told_for_a_run": false,
+  "lowest": 1
+ },
+ {
+  "id": "kirkwood-mountain",
+  "made": true,
+  "len": 1195,
+  "m30": 245,
+  "deg": 49,
+  "gr": 51,
+  "fall": 137,
+  "at": [
+   -120.077273,
+   38.675509
+  ],
+  "to": [
+   -120.085311,
+   38.684232
+  ],
+  "sj": [
+   345,
+   184,
+   72,
+   24
+  ],
+  "level": 2,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "kirkwood-mountain",
+  "made": true,
+  "len": 1552,
+  "m30": 345,
+  "deg": 45,
+  "gr": 49,
+  "fall": 124.8,
+  "at": [
+   -120.077273,
+   38.675509
+  ],
+  "to": [
+   -120.086309,
+   38.687553
+  ],
+  "sj": [
+   544,
+   232,
+   56,
+   32
+  ],
+  "level": 2,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "kitzski",
+  "made": false,
+  "len": 435,
+  "m30": 82,
+  "deg": 39,
+  "gr": 31,
+  "fall": 104.2,
+  "at": [
+   12.378911,
+   47.439558
+  ],
+  "to": [
+   12.381347,
+   47.437833
+  ],
+  "build": "14ce1e5c7765",
+  "sj": [
+   266,
+   64,
+   0,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 1
+ },
+ {
+  "id": "kronplatz-plan-de-corones-kronplatz-plan",
+  "made": false,
+  "len": 191,
+  "m30": 61,
+  "deg": 35,
+  "gr": 22,
+  "fall": 50.8,
+  "at": [
+   11.965204,
+   46.729521
+  ],
+  "to": [
+   11.966729,
+   46.728913
+  ],
+  "build": "3bb93932d379",
+  "sj": [
+   159,
+   0,
+   0,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 1
+ },
+ {
+  "id": "kronplatz-plan-de-corones-kronplatz-plan",
+  "made": true,
+  "len": 52,
+  "m30": 42,
+  "deg": 34,
+  "gr": 25,
+  "fall": 22.4,
+  "at": [
+   11.966729,
+   46.728913
+  ],
+  "to": [
+   11.967232,
+   46.728594
+  ],
+  "build": "3bb93932d379",
+  "sj": [
+   52,
+   45,
+   0,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 1
+ },
+ {
+  "id": "kubinska-hola",
+  "made": false,
+  "len": 201,
+  "m30": 62,
+  "deg": 35,
+  "gr": 33,
+  "fall": 9.9,
+  "at": [
+   19.265825,
+   49.251721
+  ],
+  "to": [
+   19.265109,
+   49.250369
+  ],
+  "build": "6ba7dbb9e647",
+  "sj": [
+   48,
+   48,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "kubinska-hola",
+  "made": false,
+  "len": 109,
+  "m30": 21,
+  "deg": 31,
+  "gr": 26,
+  "fall": 40.4,
+  "at": [
+   19.259831,
+   49.260234
+  ],
+  "to": [
+   19.260454,
+   49.259398
+  ],
+  "build": "6ba7dbb9e647",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "l-audibergue",
+  "made": false,
+  "len": 1352,
+  "m30": 78,
+  "deg": 31,
+  "gr": 7,
+  "fall": 68.7,
+  "at": [
+   6.786497,
+   43.760109
+  ],
+  "to": [
+   6.773785,
+   43.764091
+  ],
+  "build": "74a6fa94ba96",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "la-rosiere",
+  "made": false,
+  "len": 718,
+  "m30": 351,
+  "deg": 35,
+  "gr": 7,
+  "fall": 28.4,
+  "at": [
+   6.885887,
+   45.656723
+  ],
+  "to": [
+   6.877085,
+   45.657083
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "la-rosiere",
+  "made": false,
+  "len": 531,
+  "m30": 33,
+  "deg": 31,
+  "gr": 16,
+  "fall": 57,
+  "at": [
+   6.879096,
+   45.659039
+  ],
+  "to": [
+   6.879279,
+   45.661612
+  ],
+  "sj": [
+   32,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "la-rosiere",
+  "made": false,
+  "len": 125,
+  "m30": 53,
+  "deg": 34,
+  "gr": 8,
+  "fall": 9.7,
+  "at": [
+   6.887456,
+   45.656678
+  ],
+  "to": [
+   6.885887,
+   45.656723
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "la-thuile",
+  "made": false,
+  "len": 1198,
+  "m30": 612,
+  "deg": 42,
+  "gr": 23,
+  "fall": 220.3,
+  "at": [
+   6.952877,
+   45.697875
+  ],
+  "to": [
+   6.950426,
+   45.707615
+  ],
+  "sj": [
+   471,
+   56,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "la-thuile",
+  "made": false,
+  "len": 337,
+  "m30": 128,
+  "deg": 33,
+  "gr": 28,
+  "fall": 40.2,
+  "at": [
+   6.949185,
+   45.708535
+  ],
+  "to": [
+   6.947937,
+   45.711326
+  ],
+  "sj": [
+   64,
+   40,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "la-thuile",
+  "made": false,
+  "len": 148,
+  "m30": 89,
+  "deg": 34,
+  "gr": 11,
+  "fall": 5.9,
+  "at": [
+   6.950426,
+   45.707615
+  ],
+  "to": [
+   6.949185,
+   45.708535
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "latemar-dolomites",
+  "made": false,
+  "len": 1070,
+  "m30": 104,
+  "deg": 32,
+  "gr": 22,
+  "fall": 191.2,
+  "at": [
+   11.54455,
+   46.34702
+  ],
+  "to": [
+   11.5424,
+   46.342517
+  ],
+  "build": "064d05d24265",
+  "sj": [
+   311,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "laye",
+  "made": false,
+  "len": 529,
+  "m30": 265,
+  "deg": 35,
+  "gr": 23,
+  "fall": 64.2,
+  "at": [
+   6.052282,
+   44.631745
+  ],
+  "to": [
+   6.055218,
+   44.635471
+  ],
+  "build": "d29db7d5603f",
+  "sj": [
+   80,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "le-grand-massif",
+  "made": true,
+  "len": 213,
+  "m30": 55,
+  "deg": 32,
+  "gr": 33,
+  "fall": 90.5,
+  "at": [
+   6.698834,
+   46.005185
+  ],
+  "to": [
+   6.696485,
+   46.004179
+  ],
+  "sj": [
+   166,
+   142,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "le-grand-massif",
+  "made": true,
+  "len": 191,
+  "m30": 25,
+  "deg": 31,
+  "gr": 28,
+  "fall": 73.1,
+  "at": [
+   6.696493,
+   46.006217
+  ],
+  "to": [
+   6.695825,
+   46.004557
+  ],
+  "sj": [
+   183,
+   112,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "le-lioran",
+  "made": false,
+  "len": 381,
+  "m30": 66,
+  "deg": 31,
+  "gr": 8,
+  "fall": 8.9,
+  "at": [
+   2.74411,
+   45.084024
+  ],
+  "to": [
+   2.739579,
+   45.084473
+  ],
+  "build": "bb55cf080bf7",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "les-7-laux",
+  "made": false,
+  "len": 618,
+  "m30": 30,
+  "deg": 32,
+  "gr": 23,
+  "fall": 69.5,
+  "at": [
+   6.035033,
+   45.26309
+  ],
+  "to": [
+   6.036688,
+   45.267714
+  ],
+  "sj": [
+   177,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "les-7-laux",
+  "made": true,
+  "len": 67,
+  "m30": 26,
+  "deg": 33,
+  "gr": 30,
+  "fall": 26.8,
+  "at": [
+   6.023495,
+   45.252774
+  ],
+  "to": [
+   6.022649,
+   45.252677
+  ],
+  "sj": [
+   59,
+   42,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "les-arcs",
+  "made": false,
+  "len": 45,
+  "m30": 21,
+  "deg": 33,
+  "gr": 11,
+  "fall": 5.9,
+  "at": [
+   6.793592,
+   45.570396
+  ],
+  "to": [
+   6.793086,
+   45.570245
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "les-arcs",
+  "made": false,
+  "len": 294,
+  "m30": 93,
+  "deg": 31,
+  "gr": 12,
+  "fall": 0.6,
+  "at": [
+   6.794098,
+   45.57527
+  ],
+  "to": [
+   6.793162,
+   45.572807
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "les-arcs",
+  "made": false,
+  "len": 162,
+  "m30": 73,
+  "deg": 37,
+  "gr": 19,
+  "fall": 24.4,
+  "at": [
+   6.794098,
+   45.57527
+  ],
+  "to": [
+   6.794544,
+   45.576628
+  ],
+  "sj": [
+   41,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "les-arcs",
+  "made": false,
+  "len": 300,
+  "m30": 115,
+  "deg": 38,
+  "gr": 19,
+  "fall": 66.9,
+  "at": [
+   6.795208,
+   45.573461
+  ],
+  "to": [
+   6.794098,
+   45.57527
+  ],
+  "sj": [
+   142,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "les-arcs",
+  "made": false,
+  "len": 372,
+  "m30": 38,
+  "deg": 32,
+  "gr": 25,
+  "fall": 70.7,
+  "at": [
+   6.827786,
+   45.559693
+  ],
+  "to": [
+   6.828892,
+   45.562243
+  ],
+  "sj": [
+   111,
+   0,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "les-arcs",
+  "made": false,
+  "len": 61,
+  "m30": 27,
+  "deg": 35,
+  "gr": 15,
+  "fall": 14.9,
+  "at": [
+   6.864418,
+   45.592817
+  ],
+  "to": [
+   6.865194,
+   45.592769
+  ],
+  "sj": [
+   46,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "les-deux-alpes",
+  "made": false,
+  "len": 78,
+  "m30": 78,
+  "deg": 31,
+  "gr": 5,
+  "fall": 5.2,
+  "at": [
+   6.140092,
+   45.017266
+  ],
+  "to": [
+   6.139912,
+   45.017956
+  ],
+  "build": "ad3481a7ce29",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 2,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "les-deux-alpes",
+  "made": false,
+  "len": 100,
+  "m30": 71,
+  "deg": 32,
+  "gr": 33,
+  "fall": 59.8,
+  "at": [
+   6.16979,
+   45.002685
+  ],
+  "to": [
+   6.171051,
+   45.002815
+  ],
+  "build": "ad3481a7ce29",
+  "sj": [
+   100,
+   100,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "les-deux-alpes",
+  "made": true,
+  "len": 37,
+  "m30": 26,
+  "deg": 31,
+  "gr": 13,
+  "fall": 6.9,
+  "at": [
+   6.136347,
+   45.015607
+  ],
+  "to": [
+   6.136483,
+   45.015926
+  ],
+  "build": "ad3481a7ce29",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 2,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "les-grands-montets",
+  "made": false,
+  "len": 458,
+  "m30": 194,
+  "deg": 34,
+  "gr": 15,
+  "fall": 46.1,
+  "at": [
+   6.950306,
+   45.968154
+  ],
+  "to": [
+   6.944864,
+   45.967464
+  ],
+  "build": "f16c96090479",
+  "sj": [
+   24,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "les-sybelles",
+  "made": false,
+  "len": 25,
+  "m30": 25,
+  "deg": 32,
+  "gr": 3,
+  "fall": 1.6,
+  "at": [
+   6.209975,
+   45.246881
+  ],
+  "to": [
+   6.209873,
+   45.247097
+  ],
+  "build": "336102d91f8c",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "les-sybelles",
+  "made": false,
+  "len": 23,
+  "m30": 23,
+  "deg": 32,
+  "gr": 8,
+  "fall": 3.3,
+  "at": [
+   6.209873,
+   45.247097
+  ],
+  "to": [
+   6.209813,
+   45.247303
+  ],
+  "build": "336102d91f8c",
+  "sj": "short",
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "les-sybelles",
+  "made": false,
+  "len": 42,
+  "m30": 31,
+  "deg": 34,
+  "gr": 20,
+  "fall": 11.9,
+  "at": [
+   6.209663,
+   45.247732
+  ],
+  "to": [
+   6.209988,
+   45.24803
+  ],
+  "build": "336102d91f8c",
+  "sj": [
+   33,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "leukerbad-torrent",
+  "made": false,
+  "len": 290,
+  "m30": 81,
+  "deg": 32,
+  "gr": 12,
+  "fall": 28.4,
+  "at": [
+   7.623114,
+   46.357208
+  ],
+  "to": [
+   7.623419,
+   46.359651
+  ],
+  "build": "025dd8b6e632",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "leukerbad-torrent",
+  "made": false,
+  "len": 51,
+  "m30": 22,
+  "deg": 31,
+  "gr": 7,
+  "fall": 3.1,
+  "at": [
+   7.631296,
+   46.36325
+  ],
+  "to": [
+   7.630914,
+   46.36288
+  ],
+  "build": "025dd8b6e632",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "leukerbad-torrent",
+  "made": false,
+  "len": 110,
+  "m30": 100,
+  "deg": 34,
+  "gr": 5,
+  "fall": 5.2,
+  "at": [
+   7.632118,
+   46.364057
+  ],
+  "to": [
+   7.631296,
+   46.36325
+  ],
+  "build": "025dd8b6e632",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "leukerbad-torrent",
+  "made": false,
+  "len": 45,
+  "m30": 39,
+  "deg": 32,
+  "gr": 5,
+  "fall": 3.6,
+  "at": [
+   7.634292,
+   46.363932
+  ],
+  "to": [
+   7.63445,
+   46.364319
+  ],
+  "build": "025dd8b6e632",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "leukerbad-torrent",
+  "made": false,
+  "len": 125,
+  "m30": 60,
+  "deg": 31,
+  "gr": 7,
+  "fall": 11.3,
+  "at": [
+   7.63445,
+   46.364319
+  ],
+  "to": [
+   7.634672,
+   46.365431
+  ],
+  "build": "025dd8b6e632",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "liepkalnis-lipowka",
+  "made": true,
+  "len": 212,
+  "m30": 20,
+  "deg": 31,
+  "gr": 34,
+  "fall": 39.4,
+  "at": [
+   25.307761,
+   54.654642
+  ],
+  "to": [
+   25.310279,
+   54.655868
+  ],
+  "build": "14c43ffbf92d",
+  "sj": [
+   71,
+   55,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "loveland-basin",
+  "made": true,
+  "len": 1291,
+  "m30": 310,
+  "deg": 37,
+  "gr": 23,
+  "fall": 41.1,
+  "at": [
+   -105.926201,
+   39.673468
+  ],
+  "to": [
+   -105.91477,
+   39.665902
+  ],
+  "build": "747aae5795bc",
+  "sj": [
+   104,
+   0,
+   0,
+   0
+  ],
+  "level": 2,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "loveland-basin",
+  "made": true,
+  "len": 1484,
+  "m30": 90,
+  "deg": 33,
+  "gr": 30,
+  "fall": 83.5,
+  "at": [
+   -105.926201,
+   39.673468
+  ],
+  "to": [
+   -105.913326,
+   39.664542
+  ],
+  "build": "747aae5795bc",
+  "sj": [
+   184,
+   40,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "macugnaga-moro",
+  "made": false,
+  "len": 308,
+  "m30": 102,
+  "deg": 36,
+  "gr": 34,
+  "fall": 110.7,
+  "at": [
+   7.965771,
+   45.976779
+  ],
+  "to": [
+   7.965084,
+   45.974421
+  ],
+  "sj": [
+   277,
+   95,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "macugnaga-moro",
+  "made": false,
+  "len": 248,
+  "m30": 248,
+  "deg": 41,
+  "gr": 36,
+  "fall": 103.2,
+  "at": [
+   7.966422,
+   45.974461
+  ],
+  "to": [
+   7.96452,
+   45.973477
+  ],
+  "sj": [
+   248,
+   184,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "macugnaga-moro",
+  "made": false,
+  "len": 509,
+  "m30": 301,
+  "deg": 43,
+  "gr": 31,
+  "fall": 125.1,
+  "at": [
+   7.964525,
+   45.973455
+  ],
+  "to": [
+   7.960832,
+   45.972709
+  ],
+  "sj": [
+   310,
+   159,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "macugnaga-moro",
+  "made": false,
+  "len": 362,
+  "m30": 93,
+  "deg": 32,
+  "gr": 30,
+  "fall": 101,
+  "at": [
+   7.969452,
+   45.98815
+  ],
+  "to": [
+   7.971045,
+   45.985648
+  ],
+  "sj": [
+   265,
+   48,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "madarao-kogen-mountain",
+  "made": false,
+  "len": 428,
+  "m30": 158,
+  "deg": 36,
+  "gr": 10,
+  "fall": 10.4,
+  "at": [
+   138.27654,
+   36.846627
+  ],
+  "to": [
+   138.27938,
+   36.845473
+  ],
+  "build": "454ace1e7b74",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "madarao-kogen-mountain",
+  "made": false,
+  "len": 363,
+  "m30": 223,
+  "deg": 39,
+  "gr": 18,
+  "fall": 40.7,
+  "at": [
+   138.27938,
+   36.845473
+  ],
+  "to": [
+   138.282094,
+   36.844442
+  ],
+  "build": "454ace1e7b74",
+  "sj": [
+   32,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "madarao-kogen-mountain",
+  "made": true,
+  "len": 73,
+  "m30": 73,
+  "deg": 37,
+  "gr": 5,
+  "fall": 0.5,
+  "at": [
+   138.279291,
+   36.846032
+  ],
+  "to": [
+   138.280027,
+   36.84633
+  ],
+  "build": "454ace1e7b74",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "madarao-kogen-mountain",
+  "made": true,
+  "len": 63,
+  "m30": 34,
+  "deg": 32,
+  "gr": 32,
+  "fall": 35,
+  "at": [
+   138.27938,
+   36.845473
+  ],
+  "to": [
+   138.279291,
+   36.846032
+  ],
+  "build": "454ace1e7b74",
+  "sj": [
+   63,
+   63,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "madarao-kogen-mountain",
+  "made": true,
+  "len": 58,
+  "m30": 24,
+  "deg": 33,
+  "gr": 35,
+  "fall": 31.2,
+  "at": [
+   138.272794,
+   36.845952
+  ],
+  "to": [
+   138.27277,
+   36.846476
+  ],
+  "build": "454ace1e7b74",
+  "sj": [
+   58,
+   58,
+   0,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 1
+ },
+ {
+  "id": "malino-brdo",
+  "made": false,
+  "len": 1256,
+  "m30": 71,
+  "deg": 35,
+  "gr": 22,
+  "fall": 224.9,
+  "at": [
+   19.25835,
+   49.060219
+  ],
+  "to": [
+   19.267155,
+   49.069453
+  ],
+  "build": "b142b7d70f01",
+  "sj": [
+   312,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "mammoth",
+  "made": true,
+  "len": 44,
+  "m30": 44,
+  "deg": 48,
+  "gr": 47,
+  "fall": 43,
+  "at": [
+   -119.046349,
+   37.638675
+  ],
+  "to": [
+   -119.046761,
+   37.638897
+  ],
+  "sj": [
+   44,
+   44,
+   44,
+   26
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 1
+ },
+ {
+  "id": "mammoth",
+  "made": true,
+  "len": 71,
+  "m30": 35,
+  "deg": 32,
+  "gr": 21,
+  "fall": 11.5,
+  "at": [
+   -119.045393,
+   37.637279
+  ],
+  "to": [
+   -119.045768,
+   37.63784
+  ],
+  "sj": [
+   39,
+   0,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 1
+ },
+ {
+  "id": "mammoth",
+  "made": true,
+  "len": 175,
+  "m30": 75,
+  "deg": 33,
+  "gr": 10,
+  "fall": 4.5,
+  "at": [
+   -119.040823,
+   37.637557
+  ],
+  "to": [
+   -119.042584,
+   37.638286
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 1
+ },
+ {
+  "id": "mammoth",
+  "made": true,
+  "len": 185,
+  "m30": 100,
+  "deg": 38,
+  "gr": 20,
+  "fall": 31.1,
+  "at": [
+   -119.045661,
+   37.63911
+  ],
+  "to": [
+   -119.04357,
+   37.639061
+  ],
+  "sj": [
+   56,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 1
+ },
+ {
+  "id": "marmot-basin",
+  "made": true,
+  "len": 168,
+  "m30": 113,
+  "deg": 35,
+  "gr": 10,
+  "fall": 21.8,
+  "at": [
+   -118.116581,
+   52.800986
+  ],
+  "to": [
+   -118.114123,
+   52.80076
+  ],
+  "build": "3e7176c3ee32",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 2,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "marmot-basin",
+  "made": true,
+  "len": 651,
+  "m30": 325,
+  "deg": 33,
+  "gr": 27,
+  "fall": 4.5,
+  "at": [
+   -118.123788,
+   52.790893
+  ],
+  "to": [
+   -118.119272,
+   52.785724
+  ],
+  "build": "3e7176c3ee32",
+  "sj": [
+   257,
+   177,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "mayrhofen-hippach",
+  "made": false,
+  "len": 352,
+  "m30": 168,
+  "deg": 41,
+  "gr": 17,
+  "fall": 37.8,
+  "at": [
+   11.728492,
+   47.1719
+  ],
+  "to": [
+   11.724453,
+   47.1731
+  ],
+  "build": "ebcce4c8a206",
+  "sj": [
+   40,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "mayrhofen-hippach",
+  "made": false,
+  "len": 265,
+  "m30": 104,
+  "deg": 36,
+  "gr": 13,
+  "fall": 20,
+  "at": [
+   11.727425,
+   47.173076
+  ],
+  "to": [
+   11.729428,
+   47.171388
+  ],
+  "build": "ebcce4c8a206",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "mayrhofen-hippach",
+  "made": false,
+  "len": 499,
+  "m30": 117,
+  "deg": 36,
+  "gr": 20,
+  "fall": 67.7,
+  "at": [
+   11.853689,
+   47.191514
+  ],
+  "to": [
+   11.855392,
+   47.1919
+  ],
+  "build": "ebcce4c8a206",
+  "sj": [
+   161,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "mayrhofen-hippach",
+  "made": false,
+  "len": 319,
+  "m30": 149,
+  "deg": 41,
+  "gr": 21,
+  "fall": 26.4,
+  "at": [
+   11.850977,
+   47.191139
+  ],
+  "to": [
+   11.850011,
+   47.193077
+  ],
+  "build": "ebcce4c8a206",
+  "sj": [
+   80,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "mayrhofen-hippach",
+  "made": false,
+  "len": 51,
+  "m30": 51,
+  "deg": 39,
+  "gr": 20,
+  "fall": 13.5,
+  "at": [
+   11.850099,
+   47.193129
+  ],
+  "to": [
+   11.850747,
+   47.193217
+  ],
+  "build": "ebcce4c8a206",
+  "sj": [
+   43,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "melchsee-frutt",
+  "made": false,
+  "len": 1116,
+  "m30": 180,
+  "deg": 34,
+  "gr": 29,
+  "fall": 318.3,
+  "at": [
+   8.285259,
+   46.788568
+  ],
+  "to": [
+   8.276517,
+   46.792959
+  ],
+  "build": "ccbdabf8f2d9",
+  "sj": [
+   931,
+   104,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "melchsee-frutt",
+  "made": true,
+  "len": 81,
+  "m30": 25,
+  "deg": 31,
+  "gr": 32,
+  "fall": 33.3,
+  "at": [
+   8.284413,
+   46.78696
+  ],
+  "to": [
+   8.284074,
+   46.787648
+  ],
+  "build": "ccbdabf8f2d9",
+  "sj": [
+   65,
+   57,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "miyagi-zao-shichikashuku",
+  "made": true,
+  "len": 71,
+  "m30": 25,
+  "deg": 31,
+  "gr": 17,
+  "fall": 11.8,
+  "at": [
+   140.377646,
+   37.995204
+  ],
+  "to": [
+   140.377786,
+   37.995835
+  ],
+  "sj": [
+   32,
+   0,
+   0,
+   0
+  ],
+  "level": 2,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "montana-snowbowl",
+  "made": false,
+  "len": 36,
+  "m30": 36,
+  "deg": 31,
+  "gr": 4,
+  "fall": 2.3,
+  "at": [
+   -113.997912,
+   47.015464
+  ],
+  "to": [
+   -113.997894,
+   47.015785
+  ],
+  "build": "dd714e9c5548",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "montana-snowbowl",
+  "made": false,
+  "len": 47,
+  "m30": 29,
+  "deg": 31,
+  "gr": 5,
+  "fall": 2.9,
+  "at": [
+   -113.998005,
+   47.01505
+  ],
+  "to": [
+   -113.997912,
+   47.015464
+  ],
+  "build": "dd714e9c5548",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "montana-snowbowl",
+  "made": false,
+  "len": 70,
+  "m30": 23,
+  "deg": 31,
+  "gr": 7,
+  "fall": 6.6,
+  "at": [
+   -113.996458,
+   47.015012
+  ],
+  "to": [
+   -113.997361,
+   47.014914
+  ],
+  "build": "dd714e9c5548",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "montana-snowbowl",
+  "made": false,
+  "len": 67,
+  "m30": 67,
+  "deg": 34,
+  "gr": 7,
+  "fall": 5.8,
+  "at": [
+   -113.996524,
+   47.014195
+  ],
+  "to": [
+   -113.996098,
+   47.01472
+  ],
+  "build": "dd714e9c5548",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "montana-snowbowl",
+  "made": false,
+  "len": 59,
+  "m30": 35,
+  "deg": 32,
+  "gr": 7,
+  "fall": 5.2,
+  "at": [
+   -113.996905,
+   47.013737
+  ],
+  "to": [
+   -113.996524,
+   47.014195
+  ],
+  "build": "dd714e9c5548",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "montana-snowbowl",
+  "made": false,
+  "len": 4148,
+  "m30": 590,
+  "deg": 33,
+  "gr": 14,
+  "fall": 328.5,
+  "at": [
+   -113.989091,
+   47.021922
+  ],
+  "to": [
+   -113.996852,
+   47.013154
+  ],
+  "build": "dd714e9c5548",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "monte-popolo-eben-im-pongau",
+  "made": false,
+  "len": 275,
+  "m30": 27,
+  "deg": 31,
+  "gr": 23,
+  "fall": 39.2,
+  "at": [
+   13.402218,
+   47.40285
+  ],
+  "to": [
+   13.400502,
+   47.401715
+  ],
+  "sj": [
+   121,
+   32,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "monte-popolo-eben-im-pongau",
+  "made": false,
+  "len": 416,
+  "m30": 209,
+  "deg": 37,
+  "gr": 36,
+  "fall": 153.9,
+  "at": [
+   13.407003,
+   47.40064
+  ],
+  "to": [
+   13.402599,
+   47.40254
+  ],
+  "sj": [
+   360,
+   184,
+   24,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "mount-ashland",
+  "made": false,
+  "len": 430,
+  "m30": 42,
+  "deg": 31,
+  "gr": 18,
+  "fall": 85,
+  "at": [
+   -122.71343,
+   42.082326
+  ],
+  "to": [
+   -122.708638,
+   42.081048
+  ],
+  "build": "00b4d68c1d38",
+  "sj": [
+   135,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "mount-ashland",
+  "made": false,
+  "len": 706,
+  "m30": 47,
+  "deg": 32,
+  "gr": 22,
+  "fall": 136.6,
+  "at": [
+   -122.716579,
+   42.081181
+  ],
+  "to": [
+   -122.71343,
+   42.082326
+  ],
+  "build": "00b4d68c1d38",
+  "sj": [
+   329,
+   24,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "mount-bohemia",
+  "made": true,
+  "len": 34,
+  "m30": 34,
+  "deg": 44,
+  "gr": 43,
+  "fall": 31.3,
+  "at": [
+   -88.012743,
+   47.38762
+  ],
+  "to": [
+   -88.012538,
+   47.387344
+  ],
+  "build": "87a10718dfab",
+  "sj": [
+   34,
+   34,
+   34,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "mount-lyford-alpine",
+  "made": true,
+  "len": 86,
+  "m30": 71,
+  "deg": 34,
+  "gr": 12,
+  "fall": 16.8,
+  "at": [
+   173.148835,
+   -42.44571
+  ],
+  "to": [
+   173.148669,
+   -42.446476
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "mt-t",
+  "made": false,
+  "len": 547,
+  "m30": 72,
+  "deg": 35,
+  "gr": 21,
+  "fall": 139,
+  "at": [
+   138.951464,
+   36.81798
+  ],
+  "to": [
+   138.954025,
+   36.8204
+  ],
+  "sj": [
+   354,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "murren-schilthorn",
+  "made": true,
+  "len": 167,
+  "m30": 76,
+  "deg": 37,
+  "gr": 33,
+  "fall": 22.5,
+  "at": [
+   7.891066,
+   46.557972
+  ],
+  "to": [
+   7.890506,
+   46.556521
+  ],
+  "build": "b35874189a3a",
+  "sj": [
+   56,
+   40,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "nebelhorn",
+  "made": false,
+  "len": 437,
+  "m30": 377,
+  "deg": 52,
+  "gr": 47,
+  "fall": 87.7,
+  "at": [
+   10.343152,
+   47.41463
+  ],
+  "to": [
+   10.340484,
+   47.415462
+  ],
+  "build": "47d4f51a4173",
+  "sj": [
+   286,
+   238,
+   56,
+   32
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "nebelhorn",
+  "made": false,
+  "len": 146,
+  "m30": 102,
+  "deg": 37,
+  "gr": 33,
+  "fall": 73.9,
+  "at": [
+   10.340484,
+   47.415462
+  ],
+  "to": [
+   10.339872,
+   47.414495
+  ],
+  "build": "47d4f51a4173",
+  "sj": [
+   146,
+   146,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "nebelhorn",
+  "made": false,
+  "len": 239,
+  "m30": 122,
+  "deg": 42,
+  "gr": 23,
+  "fall": 58.5,
+  "at": [
+   10.339872,
+   47.414495
+  ],
+  "to": [
+   10.340286,
+   47.41269
+  ],
+  "build": "47d4f51a4173",
+  "sj": [
+   184,
+   24,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "obergurgl-hochgurgl",
+  "made": false,
+  "len": 630,
+  "m30": 91,
+  "deg": 32,
+  "gr": 33,
+  "fall": 243.9,
+  "at": [
+   11.038363,
+   46.858122
+  ],
+  "to": [
+   11.031485,
+   46.859065
+  ],
+  "build": "b61fe7abc3f7",
+  "sj": [
+   590,
+   319,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "obergurgl-hochgurgl",
+  "made": false,
+  "len": 328,
+  "m30": 155,
+  "deg": 34,
+  "gr": 27,
+  "fall": 76.8,
+  "at": [
+   11.028843,
+   46.860054
+  ],
+  "to": [
+   11.027525,
+   46.861258
+  ],
+  "build": "b61fe7abc3f7",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "obergurgl-hochgurgl",
+  "made": false,
+  "len": 357,
+  "m30": 349,
+  "deg": 37,
+  "gr": 27,
+  "fall": 99.5,
+  "at": [
+   11.027525,
+   46.861258
+  ],
+  "to": [
+   11.025173,
+   46.861116
+  ],
+  "build": "b61fe7abc3f7",
+  "sj": [
+   293,
+   32,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "obergurgl-hochgurgl",
+  "made": false,
+  "len": 650,
+  "m30": 197,
+  "deg": 37,
+  "gr": 23,
+  "fall": 144.9,
+  "at": [
+   11.022612,
+   46.853546
+  ],
+  "to": [
+   11.026056,
+   46.857982
+  ],
+  "build": "b61fe7abc3f7",
+  "sj": [
+   409,
+   0,
+   0,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 1
+ },
+ {
+  "id": "obertauern",
+  "made": false,
+  "len": 517,
+  "m30": 165,
+  "deg": 37,
+  "gr": 21,
+  "fall": 38.4,
+  "at": [
+   13.521271,
+   47.256177
+  ],
+  "to": [
+   13.526608,
+   47.253995
+  ],
+  "build": "725658406832",
+  "sj": [
+   95,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "obertauern",
+  "made": false,
+  "len": 160,
+  "m30": 86,
+  "deg": 37,
+  "gr": 24,
+  "fall": 51.2,
+  "at": [
+   13.558771,
+   47.245066
+  ],
+  "to": [
+   13.558983,
+   47.246387
+  ],
+  "build": "725658406832",
+  "sj": [
+   152,
+   24,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "okutadami-maruyama",
+  "made": false,
+  "len": 690,
+  "m30": 24,
+  "deg": 31,
+  "gr": 30,
+  "fall": 88.1,
+  "at": [
+   139.239231,
+   37.161979
+  ],
+  "to": [
+   139.244139,
+   37.162259
+  ],
+  "build": "51f66c45a7de",
+  "sj": [
+   160,
+   32,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "ovronnaz",
+  "made": false,
+  "len": 580,
+  "m30": 413,
+  "deg": 42,
+  "gr": 20,
+  "fall": 64.1,
+  "at": [
+   7.138341,
+   46.197762
+  ],
+  "to": [
+   7.142041,
+   46.201232
+  ],
+  "build": "fafac7ca32ec",
+  "sj": [
+   161,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "owani-onsen-international",
+  "made": false,
+  "len": 363,
+  "m30": 65,
+  "deg": 34,
+  "gr": 34,
+  "fall": 158.2,
+  "at": [
+   140.577436,
+   40.500759
+  ],
+  "to": [
+   140.574438,
+   40.502301
+  ],
+  "sj": [
+   339,
+   258,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "owl-s-head",
+  "made": false,
+  "len": 747,
+  "m30": 26,
+  "deg": 31,
+  "gr": 30,
+  "fall": 167,
+  "at": [
+   -72.298311,
+   45.068146
+  ],
+  "to": [
+   -72.300009,
+   45.07247
+  ],
+  "build": "4c9e66d63b4e",
+  "sj": [
+   410,
+   153,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "paganella-sciistica-andalo-fai-della-pag",
+  "made": false,
+  "len": 772,
+  "m30": 32,
+  "deg": 31,
+  "gr": 28,
+  "fall": 125.8,
+  "at": [
+   11.049845,
+   46.157274
+  ],
+  "to": [
+   11.049875,
+   46.163619
+  ],
+  "build": "7448bdf4a326",
+  "sj": [
+   255,
+   96,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "palisades-tahoe",
+  "made": false,
+  "len": 1293,
+  "m30": 25,
+  "deg": 31,
+  "gr": 21,
+  "fall": 158.4,
+  "at": [
+   -120.262073,
+   39.195556
+  ],
+  "to": [
+   -120.268468,
+   39.200959
+  ],
+  "sj": [
+   231,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "palisades-tahoe",
+  "made": false,
+  "len": 1134,
+  "m30": 316,
+  "deg": 37,
+  "gr": 16,
+  "fall": 27.4,
+  "at": [
+   -120.232065,
+   39.192154
+  ],
+  "to": [
+   -120.221375,
+   39.193871
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "palisades-tahoe",
+  "made": false,
+  "len": 166,
+  "m30": 38,
+  "deg": 32,
+  "gr": 7,
+  "fall": 7.1,
+  "at": [
+   -120.233672,
+   39.191352
+  ],
+  "to": [
+   -120.232065,
+   39.192154
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "palisades-tahoe",
+  "made": true,
+  "len": 37,
+  "m30": 21,
+  "deg": 33,
+  "gr": 38,
+  "fall": 5.6,
+  "at": [
+   -120.241444,
+   39.183011
+  ],
+  "to": [
+   -120.241662,
+   39.182721
+  ],
+  "sj": [
+   30,
+   22,
+   22,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "palisades-tahoe",
+  "made": true,
+  "len": 680,
+  "m30": 225,
+  "deg": 50,
+  "gr": 23,
+  "fall": 9.6,
+  "at": [
+   -120.248224,
+   39.150775
+  ],
+  "to": [
+   -120.250151,
+   39.156709
+  ],
+  "sj": [
+   152,
+   32,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "palisades-tahoe",
+  "made": true,
+  "len": 1141,
+  "m30": 140,
+  "deg": 37,
+  "gr": 27,
+  "fall": 11.1,
+  "at": [
+   -120.248224,
+   39.150775
+  ],
+  "to": [
+   -120.251854,
+   39.160656
+  ],
+  "sj": [
+   152,
+   32,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "palisades-tahoe",
+  "made": true,
+  "len": 922,
+  "m30": 271,
+  "deg": 39,
+  "gr": 29,
+  "fall": 54.4,
+  "at": [
+   -120.246091,
+   39.148932
+  ],
+  "to": [
+   -120.246075,
+   39.140631
+  ],
+  "sj": [
+   289,
+   184,
+   0,
+   0
+  ],
+  "level": 2,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "palisades-tahoe",
+  "made": true,
+  "len": 1573,
+  "m30": 335,
+  "deg": 34,
+  "gr": 32,
+  "fall": 61.5,
+  "at": [
+   -120.246091,
+   39.148932
+  ],
+  "to": [
+   -120.242427,
+   39.135055
+  ],
+  "sj": [
+   479,
+   280,
+   0,
+   0
+  ],
+  "level": 2,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "panorama-mountain",
+  "made": false,
+  "len": 369,
+  "m30": 22,
+  "deg": 30,
+  "gr": 12,
+  "fall": 25.1,
+  "at": [
+   -116.242706,
+   50.449255
+  ],
+  "to": [
+   -116.24212,
+   50.452485
+  ],
+  "build": "68b77ab2158a",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 1
+ },
+ {
+  "id": "panorama-mountain",
+  "made": false,
+  "len": 540,
+  "m30": 35,
+  "deg": 32,
+  "gr": 12,
+  "fall": 5.8,
+  "at": [
+   -116.24212,
+   50.452485
+  ],
+  "to": [
+   -116.244663,
+   50.447984
+  ],
+  "build": "68b77ab2158a",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "park-city",
+  "made": false,
+  "len": 644,
+  "m30": 295,
+  "deg": 33,
+  "gr": 16,
+  "fall": 99.2,
+  "at": [
+   -111.583777,
+   40.687114
+  ],
+  "to": [
+   -111.580054,
+   40.687538
+  ],
+  "sj": [
+   24,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "park-city",
+  "made": false,
+  "len": 202,
+  "m30": 78,
+  "deg": 35,
+  "gr": 13,
+  "fall": 28.2,
+  "at": [
+   -111.579985,
+   40.687538
+  ],
+  "to": [
+   -111.57779,
+   40.688181
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "park-city",
+  "made": false,
+  "len": 39,
+  "m30": 29,
+  "deg": 33,
+  "gr": 10,
+  "fall": 6.3,
+  "at": [
+   -111.576805,
+   40.690822
+  ],
+  "to": [
+   -111.576906,
+   40.691163
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "park-city",
+  "made": false,
+  "len": 830,
+  "m30": 664,
+  "deg": 36,
+  "gr": 11,
+  "fall": 87.9,
+  "at": [
+   -111.584364,
+   40.687141
+  ],
+  "to": [
+   -111.5761,
+   40.690168
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 1
+ },
+ {
+  "id": "park-city",
+  "made": false,
+  "len": 1204,
+  "m30": 457,
+  "deg": 35,
+  "gr": 27,
+  "fall": 225.9,
+  "at": [
+   -111.574546,
+   40.683557
+  ],
+  "to": [
+   -111.569056,
+   40.684764
+  ],
+  "sj": [
+   634,
+   144,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "park-city",
+  "made": false,
+  "len": 1220,
+  "m30": 153,
+  "deg": 37,
+  "gr": 13,
+  "fall": 70.8,
+  "at": [
+   -111.521913,
+   40.651856
+  ],
+  "to": [
+   -111.515084,
+   40.646918
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "park-city",
+  "made": true,
+  "len": 1423,
+  "m30": 434,
+  "deg": 44,
+  "gr": 34,
+  "fall": 142.7,
+  "at": [
+   -111.55318,
+   40.609952
+  ],
+  "to": [
+   -111.552092,
+   40.622747
+  ],
+  "sj": [
+   440,
+   304,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "park-city",
+  "made": true,
+  "len": 1696,
+  "m30": 505,
+  "deg": 40,
+  "gr": 38,
+  "fall": 141.9,
+  "at": [
+   -111.55318,
+   40.609952
+  ],
+  "to": [
+   -111.549218,
+   40.624926
+  ],
+  "sj": [
+   488,
+   304,
+   48,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "park-city",
+  "made": true,
+  "len": 2002,
+  "m30": 495,
+  "deg": 41,
+  "gr": 36,
+  "fall": 142.4,
+  "at": [
+   -111.55318,
+   40.609952
+  ],
+  "to": [
+   -111.546655,
+   40.627286
+  ],
+  "sj": [
+   472,
+   336,
+   24,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "park-city",
+  "made": true,
+  "len": 2086,
+  "m30": 385,
+  "deg": 41,
+  "gr": 35,
+  "fall": 157.9,
+  "at": [
+   -111.55318,
+   40.609952
+  ],
+  "to": [
+   -111.545955,
+   40.62792
+  ],
+  "sj": [
+   535,
+   336,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "park-city",
+  "made": true,
+  "len": 2369,
+  "m30": 675,
+  "deg": 42,
+  "gr": 34,
+  "fall": 189.6,
+  "at": [
+   -111.55318,
+   40.609952
+  ],
+  "to": [
+   -111.543633,
+   40.63002
+  ],
+  "sj": [
+   632,
+   384,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "park-city",
+  "made": true,
+  "len": 2985,
+  "m30": 475,
+  "deg": 40,
+  "gr": 35,
+  "fall": 280.6,
+  "at": [
+   -111.55318,
+   40.609952
+  ],
+  "to": [
+   -111.543711,
+   40.635862
+  ],
+  "sj": [
+   664,
+   328,
+   24,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 1
+ },
+ {
+  "id": "park-snow-donovaly",
+  "made": false,
+  "len": 45,
+  "m30": 23,
+  "deg": 30,
+  "gr": 3,
+  "fall": 1.9,
+  "at": [
+   19.233595,
+   48.877587
+  ],
+  "to": [
+   19.2342,
+   48.87767
+  ],
+  "build": "02ebdfcc16e9",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "pejo-3000",
+  "made": false,
+  "len": 749,
+  "m30": 209,
+  "deg": 36,
+  "gr": 19,
+  "fall": 104.7,
+  "at": [
+   10.668367,
+   46.374942
+  ],
+  "to": [
+   10.662043,
+   46.373306
+  ],
+  "build": "a7f5cbe86cc8",
+  "sj": [
+   104,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "pejo-3000",
+  "made": false,
+  "len": 74,
+  "m30": 74,
+  "deg": 35,
+  "gr": 30,
+  "fall": 26.7,
+  "at": [
+   10.664816,
+   46.378203
+  ],
+  "to": [
+   10.66537,
+   46.378671
+  ],
+  "build": "a7f5cbe86cc8",
+  "sj": [
+   66,
+   33,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "perisher",
+  "made": false,
+  "len": 1023,
+  "m30": 31,
+  "deg": 31,
+  "gr": 14,
+  "fall": 18.5,
+  "at": [
+   148.402485,
+   -36.383047
+  ],
+  "to": [
+   148.408033,
+   -36.388836
+  ],
+  "build": "237d6c3bf860",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "planai-hochwurzen",
+  "made": false,
+  "len": 317,
+  "m30": 28,
+  "deg": 33,
+  "gr": 31,
+  "fall": 82.1,
+  "at": [
+   13.699102,
+   47.391793
+  ],
+  "to": [
+   13.697008,
+   47.392736
+  ],
+  "build": "81de7b9935ec",
+  "sj": [
+   246,
+   135,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "planai-hochwurzen",
+  "made": false,
+  "len": 294,
+  "m30": 48,
+  "deg": 37,
+  "gr": 15,
+  "fall": 39.3,
+  "at": [
+   13.704836,
+   47.386345
+  ],
+  "to": [
+   13.707263,
+   47.38829
+  ],
+  "build": "81de7b9935ec",
+  "sj": [
+   40,
+   0,
+   0,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 1
+ },
+ {
+  "id": "poiana-brasov",
+  "made": false,
+  "len": 251,
+  "m30": 118,
+  "deg": 40,
+  "gr": 14,
+  "fall": 19.8,
+  "at": [
+   25.554313,
+   45.582919
+  ],
+  "to": [
+   25.556168,
+   45.584683
+  ],
+  "build": "1425f203f03c",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 1
+ },
+ {
+  "id": "poiana-brasov",
+  "made": false,
+  "len": 460,
+  "m30": 56,
+  "deg": 32,
+  "gr": 19,
+  "fall": 50.9,
+  "at": [
+   25.556168,
+   45.584683
+  ],
+  "to": [
+   25.557442,
+   45.588541
+  ],
+  "build": "1425f203f03c",
+  "sj": [
+   105,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "ponte-di-legno-passo-tonale",
+  "made": false,
+  "len": 522,
+  "m30": 116,
+  "deg": 36,
+  "gr": 33,
+  "fall": 108.6,
+  "at": [
+   10.543884,
+   46.250169
+  ],
+  "to": [
+   10.541095,
+   46.247729
+  ],
+  "build": "a4d59e0ece0a",
+  "sj": [
+   257,
+   56,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "portillo",
+  "made": false,
+  "len": 598,
+  "m30": 248,
+  "deg": 36,
+  "gr": 18,
+  "fall": 46.3,
+  "at": [
+   -70.134434,
+   -32.831329
+  ],
+  "to": [
+   -70.131912,
+   -32.835651
+  ],
+  "build": "0c9989a29b77",
+  "sj": [
+   80,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "powder-mountain",
+  "made": true,
+  "len": 187,
+  "m30": 141,
+  "deg": 33,
+  "gr": 23,
+  "fall": 59.7,
+  "at": [
+   -111.801692,
+   41.369938
+  ],
+  "to": [
+   -111.803921,
+   41.369989
+  ],
+  "sj": [
+   178,
+   24,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "pralognan-la-vanoise",
+  "made": false,
+  "len": 903,
+  "m30": 602,
+  "deg": 49,
+  "gr": 19,
+  "fall": 48.2,
+  "at": [
+   6.734606,
+   45.379231
+  ],
+  "to": [
+   6.729088,
+   45.37442
+  ],
+  "sj": [
+   104,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "pralognan-la-vanoise",
+  "made": false,
+  "len": 204,
+  "m30": 108,
+  "deg": 33,
+  "gr": 22,
+  "fall": 54.1,
+  "at": [
+   6.729088,
+   45.37442
+  ],
+  "to": [
+   6.728991,
+   45.375452
+  ],
+  "sj": [
+   171,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "queyras-haut-guil-abries",
+  "made": false,
+  "len": 1198,
+  "m30": 242,
+  "deg": 34,
+  "gr": 12,
+  "fall": 50.8,
+  "at": [
+   6.956375,
+   44.812453
+  ],
+  "to": [
+   6.944716,
+   44.818434
+  ],
+  "build": "fb038be1b338",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "raurisertal",
+  "made": false,
+  "len": 270,
+  "m30": 49,
+  "deg": 34,
+  "gr": 27,
+  "fall": 0.8,
+  "at": [
+   12.989917,
+   47.22891
+  ],
+  "to": [
+   12.989844,
+   47.226659
+  ],
+  "sj": [
+   48,
+   40,
+   0,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "raurisertal",
+  "made": false,
+  "len": 318,
+  "m30": 55,
+  "deg": 34,
+  "gr": 12,
+  "fall": 6.6,
+  "at": [
+   12.989917,
+   47.22891
+  ],
+  "to": [
+   12.990586,
+   47.231599
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "reiteralm",
+  "made": false,
+  "len": 238,
+  "m30": 90,
+  "deg": 35,
+  "gr": 17,
+  "fall": 16.4,
+  "at": [
+   13.592711,
+   47.368529
+  ],
+  "to": [
+   13.589828,
+   47.368969
+  ],
+  "build": "3377e7e8b086",
+  "sj": [
+   40,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "reiteralm",
+  "made": false,
+  "len": 1229,
+  "m30": 63,
+  "deg": 33,
+  "gr": 16,
+  "fall": 96.7,
+  "at": [
+   13.602324,
+   47.363186
+  ],
+  "to": [
+   13.592711,
+   47.368529
+  ],
+  "build": "3377e7e8b086",
+  "sj": [
+   96,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "reiteralm",
+  "made": false,
+  "len": 653,
+  "m30": 34,
+  "deg": 34,
+  "gr": 16,
+  "fall": 61.1,
+  "at": [
+   13.589789,
+   47.369726
+  ],
+  "to": [
+   13.585036,
+   47.371435
+  ],
+  "build": "3377e7e8b086",
+  "sj": [
+   32,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "revelstoke-mountain",
+  "made": true,
+  "len": 37,
+  "m30": 37,
+  "deg": 42,
+  "gr": 14,
+  "fall": 7.1,
+  "at": [
+   -118.098907,
+   50.969877
+  ],
+  "to": [
+   -118.098392,
+   50.969961
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "revelstoke-mountain",
+  "made": true,
+  "len": 98,
+  "m30": 98,
+  "deg": 44,
+  "gr": 36,
+  "fall": 57.8,
+  "at": [
+   -118.100857,
+   50.965665
+  ],
+  "to": [
+   -118.100712,
+   50.966546
+  ],
+  "sj": [
+   98,
+   98,
+   25,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "revelstoke-mountain",
+  "made": true,
+  "len": 66,
+  "m30": 20,
+  "deg": 31,
+  "gr": 19,
+  "fall": 17,
+  "at": [
+   -118.104107,
+   50.969401
+  ],
+  "to": [
+   -118.104582,
+   50.969915
+  ],
+  "sj": [
+   41,
+   0,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "saas-almagell-furggstalden-heidbodme",
+  "made": false,
+  "len": 462,
+  "m30": 111,
+  "deg": 33,
+  "gr": 14,
+  "fall": 41.4,
+  "at": [
+   7.969272,
+   46.080346
+  ],
+  "to": [
+   7.966782,
+   46.083617
+  ],
+  "build": "5d469ac397bf",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "saas-almagell-furggstalden-heidbodme",
+  "made": false,
+  "len": 1481,
+  "m30": 160,
+  "deg": 34,
+  "gr": 21,
+  "fall": 162.9,
+  "at": [
+   7.972198,
+   46.083416
+  ],
+  "to": [
+   7.969272,
+   46.080346
+  ],
+  "build": "5d469ac397bf",
+  "sj": [
+   160,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "saas-fee",
+  "made": false,
+  "len": 1423,
+  "m30": 376,
+  "deg": 55,
+  "gr": 28,
+  "fall": 364.9,
+  "at": [
+   7.895047,
+   46.084307
+  ],
+  "to": [
+   7.897617,
+   46.091629
+  ],
+  "sj": [
+   903,
+   184,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "saas-fee",
+  "made": false,
+  "len": 127,
+  "m30": 31,
+  "deg": 33,
+  "gr": 7,
+  "fall": 3.2,
+  "at": [
+   7.900404,
+   46.091351
+  ],
+  "to": [
+   7.899914,
+   46.092251
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "saas-grund",
+  "made": false,
+  "len": 124,
+  "m30": 108,
+  "deg": 38,
+  "gr": 13,
+  "fall": 18.6,
+  "at": [
+   7.936352,
+   46.133952
+  ],
+  "to": [
+   7.937161,
+   46.133005
+  ],
+  "build": "388ae6a7c456",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "saas-grund",
+  "made": false,
+  "len": 77,
+  "m30": 73,
+  "deg": 34,
+  "gr": 8,
+  "fall": 5.3,
+  "at": [
+   7.937047,
+   46.133463
+  ],
+  "to": [
+   7.936352,
+   46.133952
+  ],
+  "build": "388ae6a7c456",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "saint-luc-chandolin",
+  "made": false,
+  "len": 45,
+  "m30": 40,
+  "deg": 33,
+  "gr": 6,
+  "fall": 2.1,
+  "at": [
+   7.602484,
+   46.250573
+  ],
+  "to": [
+   7.602917,
+   46.250305
+  ],
+  "build": "6148005cda15",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "saint-luc-chandolin",
+  "made": false,
+  "len": 299,
+  "m30": 62,
+  "deg": 31,
+  "gr": 17,
+  "fall": 47.9,
+  "at": [
+   7.602917,
+   46.250305
+  ],
+  "to": [
+   7.604281,
+   46.248286
+  ],
+  "build": "6148005cda15",
+  "sj": [
+   97,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "saint-luc-chandolin",
+  "made": false,
+  "len": 894,
+  "m30": 195,
+  "deg": 44,
+  "gr": 19,
+  "fall": 12.3,
+  "at": [
+   7.647645,
+   46.226162
+  ],
+  "to": [
+   7.643758,
+   46.232285
+  ],
+  "build": "6148005cda15",
+  "sj": [
+   80,
+   0,
+   0,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 1
+ },
+ {
+  "id": "sam-hakusan-ichirino",
+  "made": false,
+  "len": 345,
+  "m30": 167,
+  "deg": 37,
+  "gr": 15,
+  "fall": 32.2,
+  "at": [
+   136.706695,
+   36.263249
+  ],
+  "to": [
+   136.704761,
+   36.263981
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "sam-hakusan-ichirino",
+  "made": false,
+  "len": 997,
+  "m30": 547,
+  "deg": 41,
+  "gr": 19,
+  "fall": 80.2,
+  "at": [
+   136.703533,
+   36.264805
+  ],
+  "to": [
+   136.706686,
+   36.267775
+  ],
+  "sj": [
+   80,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "sam-hakusan-ichirino",
+  "made": false,
+  "len": 907,
+  "m30": 287,
+  "deg": 35,
+  "gr": 21,
+  "fall": 84.2,
+  "at": [
+   136.706686,
+   36.267775
+  ],
+  "to": [
+   136.711992,
+   36.26831
+  ],
+  "sj": [
+   96,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "san-martino-di-castrozza-passo-rolle",
+  "made": false,
+  "len": 586,
+  "m30": 50,
+  "deg": 33,
+  "gr": 17,
+  "fall": 73,
+  "at": [
+   11.780474,
+   46.241655
+  ],
+  "to": [
+   11.781418,
+   46.244027
+  ],
+  "build": "5187b7286ba6",
+  "sj": [
+   40,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "schnalstal",
+  "made": false,
+  "len": 2427,
+  "m30": 1073,
+  "deg": 46,
+  "gr": 36,
+  "fall": 411,
+  "at": [
+   10.791934,
+   46.783422
+  ],
+  "to": [
+   10.780654,
+   46.770736
+  ],
+  "build": "5f531698eec9",
+  "sj": [
+   681,
+   136,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "schweitzer-mountain",
+  "made": false,
+  "len": 3376,
+  "m30": 205,
+  "deg": 37,
+  "gr": 18,
+  "fall": 393.1,
+  "at": [
+   -116.633762,
+   48.379879
+  ],
+  "to": [
+   -116.624569,
+   48.372223
+  ],
+  "build": "3863416c32a1",
+  "sj": [
+   216,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "see",
+  "made": false,
+  "len": 888,
+  "m30": 171,
+  "deg": 32,
+  "gr": 26,
+  "fall": 211.9,
+  "at": [
+   10.49909,
+   47.066898
+  ],
+  "to": [
+   10.494859,
+   47.072738
+  ],
+  "build": "a2f9e5e24c46",
+  "sj": [
+   528,
+   56,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "serfaus-fiss-ladis",
+  "made": false,
+  "len": 170,
+  "m30": 30,
+  "deg": 31,
+  "gr": 11,
+  "fall": 19.8,
+  "at": [
+   10.539158,
+   47.033226
+  ],
+  "to": [
+   10.536925,
+   47.033253
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "sillian-hochpustertal",
+  "made": false,
+  "len": 185,
+  "m30": 89,
+  "deg": 37,
+  "gr": 7,
+  "fall": 12.6,
+  "at": [
+   12.421061,
+   46.782582
+  ],
+  "to": [
+   12.42196,
+   46.78412
+  ],
+  "build": "703e5e52b3b8",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 2,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "silver-mountain",
+  "made": false,
+  "len": 320,
+  "m30": 22,
+  "deg": 30,
+  "gr": 9,
+  "fall": 34,
+  "at": [
+   -116.122876,
+   47.492973
+  ],
+  "to": [
+   -116.122167,
+   47.495761
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "silver-mountain",
+  "made": false,
+  "len": 195,
+  "m30": 100,
+  "deg": 31,
+  "gr": 24,
+  "fall": 51.4,
+  "at": [
+   -116.123778,
+   47.496239
+  ],
+  "to": [
+   -116.125846,
+   47.496255
+  ],
+  "sj": [
+   138,
+   32,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "silver-mountain",
+  "made": false,
+  "len": 172,
+  "m30": 70,
+  "deg": 32,
+  "gr": 22,
+  "fall": 50,
+  "at": [
+   -116.123778,
+   47.496239
+  ],
+  "to": [
+   -116.125503,
+   47.496362
+  ],
+  "sj": [
+   164,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "silver-mountain",
+  "made": false,
+  "len": 460,
+  "m30": 140,
+  "deg": 31,
+  "gr": 25,
+  "fall": 132.2,
+  "at": [
+   -116.125503,
+   47.496362
+  ],
+  "to": [
+   -116.128009,
+   47.498349
+  ],
+  "sj": [
+   357,
+   56,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "silvretta-arena-ischgl-samnaun",
+  "made": true,
+  "len": 178,
+  "m30": 49,
+  "deg": 40,
+  "gr": 40,
+  "fall": 53.1,
+  "at": [
+   10.302207,
+   46.996117
+  ],
+  "to": [
+   10.301005,
+   46.997491
+  ],
+  "sj": [
+   97,
+   89,
+   57,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "sinaia",
+  "made": false,
+  "len": 2400,
+  "m30": 150,
+  "deg": 39,
+  "gr": 28,
+  "fall": 385.4,
+  "at": [
+   25.519501,
+   45.355148
+  ],
+  "to": [
+   25.533189,
+   45.351276
+  ],
+  "build": "d66edaff764f",
+  "sj": [
+   928,
+   48,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "skalanka",
+  "made": false,
+  "len": 276,
+  "m30": 46,
+  "deg": 33,
+  "gr": 23,
+  "fall": 37.5,
+  "at": [
+   18.967326,
+   49.493365
+  ],
+  "to": [
+   18.970001,
+   49.492844
+  ],
+  "sj": [
+   71,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "skiwelt",
+  "made": false,
+  "len": 406,
+  "m30": 65,
+  "deg": 34,
+  "gr": 14,
+  "fall": 47.5,
+  "at": [
+   12.18337,
+   47.459469
+  ],
+  "to": [
+   12.184559,
+   47.456783
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "skiwelt",
+  "made": false,
+  "len": 143,
+  "m30": 44,
+  "deg": 34,
+  "gr": 14,
+  "fall": 19.3,
+  "at": [
+   12.18467,
+   47.458734
+  ],
+  "to": [
+   12.18337,
+   47.459469
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "skiwelt",
+  "made": false,
+  "len": 363,
+  "m30": 21,
+  "deg": 31,
+  "gr": 14,
+  "fall": 20.6,
+  "at": [
+   12.25924,
+   47.487937
+  ],
+  "to": [
+   12.262547,
+   47.489668
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "snow-king-mountain",
+  "made": false,
+  "len": 36,
+  "m30": 36,
+  "deg": 33,
+  "gr": 15,
+  "fall": 10.2,
+  "at": [
+   -110.762686,
+   43.464677
+  ],
+  "to": [
+   -110.762876,
+   43.464907
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "snow-king-mountain",
+  "made": false,
+  "len": 70,
+  "m30": 61,
+  "deg": 34,
+  "gr": 16,
+  "fall": 7.8,
+  "at": [
+   -110.763472,
+   43.465961
+  ],
+  "to": [
+   -110.762626,
+   43.466051
+  ],
+  "sj": [
+   23,
+   0,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "snow-king-mountain",
+  "made": false,
+  "len": 98,
+  "m30": 98,
+  "deg": 37,
+  "gr": 37,
+  "fall": 67.7,
+  "at": [
+   -110.762755,
+   43.463829
+  ],
+  "to": [
+   -110.762686,
+   43.464677
+  ],
+  "sj": [
+   98,
+   98,
+   65,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "snow-king-mountain",
+  "made": false,
+  "len": 182,
+  "m30": 38,
+  "deg": 34,
+  "gr": 34,
+  "fall": 26.9,
+  "at": [
+   -110.762623,
+   43.462972
+  ],
+  "to": [
+   -110.762806,
+   43.463668
+  ],
+  "sj": [
+   47,
+   40,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "snow-king-mountain",
+  "made": false,
+  "len": 143,
+  "m30": 116,
+  "deg": 33,
+  "gr": 32,
+  "fall": 80.2,
+  "at": [
+   -110.762876,
+   43.464907
+  ],
+  "to": [
+   -110.762626,
+   43.466051
+  ],
+  "sj": [
+   143,
+   143,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "snow-king-mountain",
+  "made": false,
+  "len": 238,
+  "m30": 22,
+  "deg": 31,
+  "gr": 10,
+  "fall": 27.5,
+  "at": [
+   -110.759874,
+   43.469875
+  ],
+  "to": [
+   -110.757529,
+   43.470963
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "snow-space-salzburg",
+  "made": false,
+  "len": 1315,
+  "m30": 37,
+  "deg": 31,
+  "gr": 22,
+  "fall": 185.2,
+  "at": [
+   13.376305,
+   47.349701
+  ],
+  "to": [
+   13.383802,
+   47.350421
+  ],
+  "build": "1f9a6168cc41",
+  "sj": [
+   353,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "solden",
+  "made": false,
+  "len": 87,
+  "m30": 20,
+  "deg": 34,
+  "gr": 8,
+  "fall": 0.7,
+  "at": [
+   10.989985,
+   46.976146
+  ],
+  "to": [
+   10.989871,
+   46.975451
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 1
+ },
+ {
+  "id": "solitude",
+  "made": true,
+  "len": 133,
+  "m30": 30,
+  "deg": 33,
+  "gr": 32,
+  "fall": 34,
+  "at": [
+   -111.609969,
+   40.598223
+  ],
+  "to": [
+   -111.611243,
+   40.598924
+  ],
+  "sj": [
+   110,
+   78,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "sonnenkopf",
+  "made": false,
+  "len": 409,
+  "m30": 83,
+  "deg": 32,
+  "gr": 23,
+  "fall": 76.8,
+  "at": [
+   10.071949,
+   47.105221
+  ],
+  "to": [
+   10.067827,
+   47.104876
+  ],
+  "build": "69ba401c8bac",
+  "sj": [
+   177,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "sorenberg",
+  "made": true,
+  "len": 350,
+  "m30": 340,
+  "deg": 63,
+  "gr": 39,
+  "fall": 26.3,
+  "at": [
+   8.044484,
+   46.78727
+  ],
+  "to": [
+   8.049003,
+   46.787802
+  ],
+  "build": "74471b6345c0",
+  "sj": [
+   88,
+   48,
+   40,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "spiazzi-di-gromo",
+  "made": false,
+  "len": 617,
+  "m30": 30,
+  "deg": 32,
+  "gr": 30,
+  "fall": 129.3,
+  "at": [
+   9.975908,
+   45.959374
+  ],
+  "to": [
+   9.973095,
+   45.962852
+  ],
+  "build": "d31cace3af26",
+  "sj": [
+   377,
+   96,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "spitzingsee-tegernsee",
+  "made": false,
+  "len": 366,
+  "m30": 28,
+  "deg": 32,
+  "gr": 26,
+  "fall": 48.4,
+  "at": [
+   11.858202,
+   47.656462
+  ],
+  "to": [
+   11.85721,
+   47.659328
+  ],
+  "build": "a97166c9b5ae",
+  "sj": [
+   80,
+   32,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "st-anton-st-christoph-stuben",
+  "made": false,
+  "len": 112,
+  "m30": 31,
+  "deg": 32,
+  "gr": 19,
+  "fall": 16,
+  "at": [
+   10.215867,
+   47.155015
+  ],
+  "to": [
+   10.217303,
+   47.154986
+  ],
+  "sj": [
+   32,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "st-anton-st-christoph-stuben",
+  "made": false,
+  "len": 196,
+  "m30": 120,
+  "deg": 34,
+  "gr": 18,
+  "fall": 12,
+  "at": [
+   10.217303,
+   47.154986
+  ],
+  "to": [
+   10.219773,
+   47.154766
+  ],
+  "sj": [
+   31,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "st-anton-st-christoph-stuben",
+  "made": false,
+  "len": 233,
+  "m30": 170,
+  "deg": 33,
+  "gr": 12,
+  "fall": 17.3,
+  "at": [
+   10.219773,
+   47.154766
+  ],
+  "to": [
+   10.221312,
+   47.153085
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "st-anton-st-christoph-stuben",
+  "made": true,
+  "len": 136,
+  "m30": 65,
+  "deg": 34,
+  "gr": 35,
+  "fall": 10.7,
+  "at": [
+   10.244123,
+   47.134434
+  ],
+  "to": [
+   10.245908,
+   47.13455
+  ],
+  "sj": [
+   72,
+   64,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "st-anton-st-christoph-stuben",
+  "made": true,
+  "len": 84,
+  "m30": 64,
+  "deg": 34,
+  "gr": 16,
+  "fall": 12,
+  "at": [
+   10.265077,
+   47.133904
+  ],
+  "to": [
+   10.266047,
+   47.134268
+  ],
+  "sj": [
+   42,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "st-johann-in-tirol",
+  "made": false,
+  "len": 380,
+  "m30": 30,
+  "deg": 31,
+  "gr": 24,
+  "fall": 99.7,
+  "at": [
+   12.426395,
+   47.488321
+  ],
+  "to": [
+   12.426499,
+   47.491663
+  ],
+  "build": "86307bcaec7c",
+  "sj": [
+   301,
+   40,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "stevens-pass",
+  "made": true,
+  "len": 105,
+  "m30": 95,
+  "deg": 39,
+  "gr": 17,
+  "fall": 15.5,
+  "at": [
+   -121.081886,
+   47.741495
+  ],
+  "to": [
+   -121.082413,
+   47.74062
+  ],
+  "sj": [
+   40,
+   0,
+   0,
+   0
+  ],
+  "level": 2,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "stoos",
+  "made": true,
+  "len": 204,
+  "m30": 30,
+  "deg": 33,
+  "gr": 33,
+  "fall": 43.6,
+  "at": [
+   8.666059,
+   46.973285
+  ],
+  "to": [
+   8.665459,
+   46.97507
+  ],
+  "build": "a2d1d88fd313",
+  "sj": [
+   90,
+   73,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "sulden",
+  "made": false,
+  "len": 421,
+  "m30": 240,
+  "deg": 46,
+  "gr": 34,
+  "fall": 99.8,
+  "at": [
+   10.596317,
+   46.502498
+  ],
+  "to": [
+   10.594883,
+   46.503899
+  ],
+  "build": "4256b7176eb9",
+  "sj": [
+   262,
+   159,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "sulden",
+  "made": false,
+  "len": 97,
+  "m30": 97,
+  "deg": 55,
+  "gr": 33,
+  "fall": 39.5,
+  "at": [
+   10.595794,
+   46.504121
+  ],
+  "to": [
+   10.595933,
+   46.504959
+  ],
+  "build": "4256b7176eb9",
+  "sj": [
+   97,
+   48,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "sulden",
+  "made": false,
+  "len": 40,
+  "m30": 40,
+  "deg": 54,
+  "gr": 9,
+  "fall": 4.4,
+  "at": [
+   10.59549,
+   46.503824
+  ],
+  "to": [
+   10.595794,
+   46.504121
+  ],
+  "build": "4256b7176eb9",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "sundance",
+  "made": false,
+  "len": 733,
+  "m30": 439,
+  "deg": 41,
+  "gr": 23,
+  "fall": 54.8,
+  "at": [
+   -111.590943,
+   40.382203
+  ],
+  "to": [
+   -111.594063,
+   40.380157
+  ],
+  "sj": [
+   143,
+   0,
+   0,
+   0
+  ],
+  "level": 2,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "sundance",
+  "made": false,
+  "len": 315,
+  "m30": 74,
+  "deg": 31,
+  "gr": 6,
+  "fall": 8.6,
+  "at": [
+   -111.581252,
+   40.389749
+  ],
+  "to": [
+   -111.577717,
+   40.390077
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "sundance",
+  "made": false,
+  "len": 119,
+  "m30": 92,
+  "deg": 36,
+  "gr": 13,
+  "fall": 10.6,
+  "at": [
+   -111.576858,
+   40.389388
+  ],
+  "to": [
+   -111.577717,
+   40.390077
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 1
+ },
+ {
+  "id": "sundance",
+  "made": false,
+  "len": 326,
+  "m30": 29,
+  "deg": 30,
+  "gr": 14,
+  "fall": 41.7,
+  "at": [
+   -111.577717,
+   40.390077
+  ],
+  "to": [
+   -111.578996,
+   40.391525
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 1
+ },
+ {
+  "id": "taos-valley",
+  "made": false,
+  "len": 275,
+  "m30": 53,
+  "deg": 30,
+  "gr": 15,
+  "fall": 48.2,
+  "at": [
+   -105.453022,
+   36.594371
+  ],
+  "to": [
+   -105.455739,
+   36.595181
+  ],
+  "build": "b18cfe20fd7d",
+  "sj": [
+   24,
+   0,
+   0,
+   0
+  ],
+  "level": 2,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "telluride",
+  "made": false,
+  "len": 2344,
+  "m30": 52,
+  "deg": 30,
+  "gr": 14,
+  "fall": 228.1,
+  "at": [
+   -107.832683,
+   37.930519
+  ],
+  "to": [
+   -107.827,
+   37.93158
+  ],
+  "sj": [
+   32,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "telluride",
+  "made": false,
+  "len": 360,
+  "m30": 128,
+  "deg": 32,
+  "gr": 13,
+  "fall": 27.3,
+  "at": [
+   -107.817226,
+   37.936007
+  ],
+  "to": [
+   -107.819631,
+   37.937389
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "telluride",
+  "made": true,
+  "len": 361,
+  "m30": 351,
+  "deg": 47,
+  "gr": 27,
+  "fall": 10.3,
+  "at": [
+   -107.826758,
+   37.902031
+  ],
+  "to": [
+   -107.827643,
+   37.898861
+  ],
+  "sj": [
+   104,
+   0,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "tengendai-kogen",
+  "made": false,
+  "len": 647,
+  "m30": 286,
+  "deg": 37,
+  "gr": 32,
+  "fall": 194.3,
+  "at": [
+   140.13605,
+   37.774687
+  ],
+  "to": [
+   140.132313,
+   37.771611
+  ],
+  "build": "10dbb1d73d39",
+  "sj": [
+   424,
+   360,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "thollon-les-memises",
+  "made": false,
+  "len": 42,
+  "m30": 42,
+  "deg": 32,
+  "gr": 28,
+  "fall": 17.6,
+  "at": [
+   6.754068,
+   46.374576
+  ],
+  "to": [
+   6.754549,
+   46.374762
+  ],
+  "build": "b9ac594d7473",
+  "sj": [
+   42,
+   34,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "thollon-les-memises",
+  "made": false,
+  "len": 318,
+  "m30": 233,
+  "deg": 37,
+  "gr": 17,
+  "fall": 51.5,
+  "at": [
+   6.750764,
+   46.372974
+  ],
+  "to": [
+   6.754068,
+   46.374576
+  ],
+  "build": "b9ac594d7473",
+  "sj": [
+   56,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "thredbo",
+  "made": false,
+  "len": 216,
+  "m30": 139,
+  "deg": 36,
+  "gr": 28,
+  "fall": 28.7,
+  "at": [
+   148.301206,
+   -36.49896
+  ],
+  "to": [
+   148.302358,
+   -36.498033
+  ],
+  "build": "d3cba4c95e54",
+  "sj": [
+   80,
+   56,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "thredbo",
+  "made": false,
+  "len": 1377,
+  "m30": 50,
+  "deg": 30,
+  "gr": 18,
+  "fall": 230.4,
+  "at": [
+   148.308121,
+   -36.491321
+  ],
+  "to": [
+   148.305871,
+   -36.498208
+  ],
+  "build": "d3cba4c95e54",
+  "sj": [
+   264,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "three-summits",
+  "made": true,
+  "len": 45,
+  "m30": 40,
+  "deg": 36,
+  "gr": 22,
+  "fall": 14.8,
+  "at": [
+   -121.419954,
+   47.410381
+  ],
+  "to": [
+   -121.419762,
+   47.410763
+  ],
+  "build": "e571ec19a4f4",
+  "sj": [
+   45,
+   0,
+   0,
+   0
+  ],
+  "level": 2,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "tignes-val-disere",
+  "made": false,
+  "len": 440,
+  "m30": 99,
+  "deg": 32,
+  "gr": 18,
+  "fall": 78.5,
+  "at": [
+   6.895492,
+   45.46206
+  ],
+  "to": [
+   6.897959,
+   45.458713
+  ],
+  "build": "d35ba2d38a89",
+  "sj": [
+   112,
+   0,
+   0,
+   0
+  ],
+  "level": 2,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "tignes-val-disere",
+  "made": false,
+  "len": 99,
+  "m30": 21,
+  "deg": 31,
+  "gr": 22,
+  "fall": 28.5,
+  "at": [
+   6.969319,
+   45.445918
+  ],
+  "to": [
+   6.970038,
+   45.445694
+  ],
+  "build": "d35ba2d38a89",
+  "sj": [
+   90,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "tignes-val-disere",
+  "made": false,
+  "len": 98,
+  "m30": 22,
+  "deg": 32,
+  "gr": 30,
+  "fall": 11,
+  "at": [
+   6.973293,
+   45.448122
+  ],
+  "to": [
+   6.973689,
+   45.447998
+  ],
+  "build": "d35ba2d38a89",
+  "sj": [
+   41,
+   24,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "val-cenis",
+  "made": false,
+  "len": 155,
+  "m30": 69,
+  "deg": 32,
+  "gr": 19,
+  "fall": 38.7,
+  "at": [
+   6.935022,
+   45.27731
+  ],
+  "to": [
+   6.933801,
+   45.277236
+  ],
+  "build": "ab3b6b89f4cb",
+  "sj": [
+   131,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "val-cenis",
+  "made": false,
+  "len": 113,
+  "m30": 34,
+  "deg": 31,
+  "gr": 18,
+  "fall": 21.9,
+  "at": [
+   6.933801,
+   45.277236
+  ],
+  "to": [
+   6.932401,
+   45.277053
+  ],
+  "build": "ab3b6b89f4cb",
+  "sj": [
+   41,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "val-gardena-groden-gherdeina",
+  "made": false,
+  "len": 167,
+  "m30": 31,
+  "deg": 35,
+  "gr": 33,
+  "fall": 23,
+  "at": [
+   11.674821,
+   46.576313
+  ],
+  "to": [
+   11.67458,
+   46.574852
+  ],
+  "sj": [
+   103,
+   95,
+   0,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "val-gardena-groden-gherdeina",
+  "made": false,
+  "len": 75,
+  "m30": 24,
+  "deg": 33,
+  "gr": 7,
+  "fall": 1.1,
+  "at": [
+   11.75167,
+   46.538465
+  ],
+  "to": [
+   11.751582,
+   46.537819
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "val-gardena-groden-gherdeina",
+  "made": false,
+  "len": 635,
+  "m30": 89,
+  "deg": 36,
+  "gr": 18,
+  "fall": 100.3,
+  "at": [
+   11.751582,
+   46.537819
+  ],
+  "to": [
+   11.749684,
+   46.535076
+  ],
+  "sj": [
+   80,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "val-thorens",
+  "made": false,
+  "len": 2896,
+  "m30": 209,
+  "deg": 34,
+  "gr": 20,
+  "fall": 84.8,
+  "at": [
+   6.561057,
+   45.293308
+  ],
+  "to": [
+   6.531802,
+   45.293346
+  ],
+  "sj": [
+   64,
+   0,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "valfrejus",
+  "made": false,
+  "len": 81,
+  "m30": 24,
+  "deg": 31,
+  "gr": 19,
+  "fall": 11.5,
+  "at": [
+   6.65246,
+   45.168482
+  ],
+  "to": [
+   6.65283,
+   45.169129
+  ],
+  "build": "128db1522c43",
+  "sj": [
+   24,
+   0,
+   0,
+   0
+  ],
+  "level": 2,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "vercorin",
+  "made": false,
+  "len": 984,
+  "m30": 46,
+  "deg": 32,
+  "gr": 21,
+  "fall": 277.8,
+  "at": [
+   7.531064,
+   46.242959
+  ],
+  "to": [
+   7.523271,
+   46.249141
+  ],
+  "build": "ced89907779e",
+  "sj": [
+   864,
+   0,
+   0,
+   0
+  ],
+  "level": 1,
+  "told_for_a_run": false,
+  "lowest": 1
+ },
+ {
+  "id": "visperterminen",
+  "made": false,
+  "len": 98,
+  "m30": 28,
+  "deg": 32,
+  "gr": 17,
+  "fall": 14.1,
+  "at": [
+   7.924622,
+   46.248951
+  ],
+  "to": [
+   7.924322,
+   46.248132
+  ],
+  "build": "24fcc8192023",
+  "sj": [
+   33,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "visperterminen",
+  "made": false,
+  "len": 460,
+  "m30": 78,
+  "deg": 32,
+  "gr": 23,
+  "fall": 94,
+  "at": [
+   7.923338,
+   46.255595
+  ],
+  "to": [
+   7.920008,
+   46.255034
+  ],
+  "build": "24fcc8192023",
+  "sj": [
+   202,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "visperterminen",
+  "made": false,
+  "len": 154,
+  "m30": 61,
+  "deg": 32,
+  "gr": 22,
+  "fall": 32.3,
+  "at": [
+   7.923906,
+   46.252567
+  ],
+  "to": [
+   7.923604,
+   46.251796
+  ],
+  "build": "24fcc8192023",
+  "sj": [
+   57,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "visperterminen",
+  "made": false,
+  "len": 732,
+  "m30": 203,
+  "deg": 33,
+  "gr": 26,
+  "fall": 134.3,
+  "at": [
+   7.924322,
+   46.248132
+  ],
+  "to": [
+   7.920123,
+   46.251347
+  ],
+  "build": "24fcc8192023",
+  "sj": [
+   209,
+   56,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "weisee-gletscherwelt",
+  "made": false,
+  "len": 608,
+  "m30": 42,
+  "deg": 31,
+  "gr": 21,
+  "fall": 70.6,
+  "at": [
+   12.622475,
+   47.126484
+  ],
+  "to": [
+   12.625682,
+   47.129988
+  ],
+  "sj": [
+   104,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "weisee-gletscherwelt",
+  "made": false,
+  "len": 269,
+  "m30": 269,
+  "deg": 53,
+  "gr": 43,
+  "fall": 91.5,
+  "at": [
+   12.629002,
+   47.133624
+  ],
+  "to": [
+   12.631744,
+   47.134833
+  ],
+  "sj": [
+   150,
+   103,
+   55,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "weisee-gletscherwelt",
+  "made": false,
+  "len": 226,
+  "m30": 178,
+  "deg": 33,
+  "gr": 20,
+  "fall": 34.7,
+  "at": [
+   12.631744,
+   47.134833
+  ],
+  "to": [
+   12.634425,
+   47.135605
+  ],
+  "sj": [
+   81,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "weisee-gletscherwelt",
+  "made": false,
+  "len": 84,
+  "m30": 84,
+  "deg": 52,
+  "gr": 8,
+  "fall": 6.6,
+  "at": [
+   12.628502,
+   47.132951
+  ],
+  "to": [
+   12.629002,
+   47.133624
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "whistler-blackcomb",
+  "made": true,
+  "len": 24,
+  "m30": 24,
+  "deg": 34,
+  "gr": 11,
+  "fall": 4.9,
+  "at": [
+   -122.894212,
+   50.095565
+  ],
+  "to": [
+   -122.894257,
+   50.095348
+  ],
+  "build": "e4ac2e5d572d",
+  "sj": "short",
+  "level": 2,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "whistler-blackcomb",
+  "made": true,
+  "len": 144,
+  "m30": 84,
+  "deg": 38,
+  "gr": 37,
+  "fall": 72.8,
+  "at": [
+   -122.885276,
+   50.104038
+  ],
+  "to": [
+   -122.883545,
+   50.103375
+  ],
+  "build": "e4ac2e5d572d",
+  "sj": [
+   120,
+   112,
+   48,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "whistler-blackcomb",
+  "made": true,
+  "len": 60,
+  "m30": 60,
+  "deg": 41,
+  "gr": 25,
+  "fall": 26.2,
+  "at": [
+   -122.883545,
+   50.103375
+  ],
+  "to": [
+   -122.8831,
+   50.103833
+  ],
+  "build": "e4ac2e5d572d",
+  "sj": [
+   60,
+   53,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "whistler-blackcomb",
+  "made": true,
+  "len": 248,
+  "m30": 159,
+  "deg": 32,
+  "gr": 11,
+  "fall": 28.7,
+  "at": [
+   -122.87611,
+   50.08803
+  ],
+  "to": [
+   -122.876982,
+   50.090189
+  ],
+  "build": "e4ac2e5d572d",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 2
+ },
+ {
+  "id": "whiteface",
+  "made": true,
+  "len": 127,
+  "m30": 127,
+  "deg": 38,
+  "gr": 27,
+  "fall": 37.6,
+  "at": [
+   -73.901371,
+   44.365565
+  ],
+  "to": [
+   -73.90048,
+   44.366516
+  ],
+  "build": "a43cdee6b32c",
+  "sj": [
+   88,
+   32,
+   0,
+   0
+  ],
+  "level": 3,
+  "told_for_a_run": false,
+  "lowest": 3
+ },
+ {
+  "id": "whitefish-mountain",
+  "made": false,
+  "len": 1388,
+  "m30": 119,
+  "deg": 34,
+  "gr": 16,
+  "fall": 120.1,
+  "at": [
+   -114.349398,
+   48.487257
+  ],
+  "to": [
+   -114.354788,
+   48.485344
+  ],
+  "build": "f4091d7270c4",
+  "sj": [
+   24,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "whitefish-mountain",
+  "made": false,
+  "len": 1811,
+  "m30": 720,
+  "deg": 39,
+  "gr": 14,
+  "fall": 163.7,
+  "at": [
+   -114.332726,
+   48.495735
+  ],
+  "to": [
+   -114.346827,
+   48.489217
+  ],
+  "build": "f4091d7270c4",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "wildkogel",
+  "made": false,
+  "len": 431,
+  "m30": 139,
+  "deg": 33,
+  "gr": 21,
+  "fall": 86,
+  "at": [
+   12.300775,
+   47.274096
+  ],
+  "to": [
+   12.302401,
+   47.272942
+  ],
+  "sj": [
+   231,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "winter-park",
+  "made": false,
+  "len": 908,
+  "m30": 209,
+  "deg": 33,
+  "gr": 13,
+  "fall": 98.9,
+  "at": [
+   -105.760828,
+   39.853698
+  ],
+  "to": [
+   -105.756571,
+   39.86043
+  ],
+  "build": "2fe6b312f584",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "yuzawa-kogen",
+  "made": false,
+  "len": 189,
+  "m30": 56,
+  "deg": 33,
+  "gr": 7,
+  "fall": 7.6,
+  "at": [
+   138.787639,
+   36.937712
+  ],
+  "to": [
+   138.786556,
+   36.936382
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "zao-onsen",
+  "made": false,
+  "len": 589,
+  "m30": 30,
+  "deg": 32,
+  "gr": 9,
+  "fall": 33.5,
+  "at": [
+   140.421767,
+   38.159079
+  ],
+  "to": [
+   140.416942,
+   38.15582
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "zermatt",
+  "made": false,
+  "len": 294,
+  "m30": 36,
+  "deg": 32,
+  "gr": 23,
+  "fall": 73,
+  "at": [
+   7.638409,
+   45.93192
+  ],
+  "to": [
+   7.638071,
+   45.933718
+  ],
+  "sj": [
+   159,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "zermatt",
+  "made": false,
+  "len": 1185,
+  "m30": 303,
+  "deg": 50,
+  "gr": 31,
+  "fall": 23.5,
+  "at": [
+   7.667126,
+   45.935474
+  ],
+  "to": [
+   7.657062,
+   45.941695
+  ],
+  "sj": [
+   96,
+   32,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "zermatt",
+  "made": false,
+  "len": 273,
+  "m30": 150,
+  "deg": 36,
+  "gr": 32,
+  "fall": 49.4,
+  "at": [
+   7.698334,
+   46.005828
+  ],
+  "to": [
+   7.695184,
+   46.006053
+  ],
+  "sj": [
+   129,
+   48,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "zermatt",
+  "made": false,
+  "len": 67,
+  "m30": 39,
+  "deg": 46,
+  "gr": 47,
+  "fall": 47.1,
+  "at": [
+   7.729534,
+   45.938133
+  ],
+  "to": [
+   7.729526,
+   45.937532
+  ],
+  "sj": [
+   67,
+   67,
+   42,
+   25
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "zermatt",
+  "made": false,
+  "len": 366,
+  "m30": 250,
+  "deg": 33,
+  "gr": 23,
+  "fall": 55.9,
+  "at": [
+   7.700389,
+   46.004001
+  ],
+  "to": [
+   7.700653,
+   46.005122
+  ],
+  "sj": [
+   111,
+   48,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "zermatt",
+  "made": false,
+  "len": 1540,
+  "m30": 44,
+  "deg": 31,
+  "gr": 25,
+  "fall": 255.8,
+  "at": [
+   7.785108,
+   46.021145
+  ],
+  "to": [
+   7.776858,
+   46.029464
+  ],
+  "sj": [
+   295,
+   32,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "zermatt",
+  "made": true,
+  "len": 101,
+  "m30": 86,
+  "deg": 45,
+  "gr": 45,
+  "fall": 46.6,
+  "at": [
+   7.729145,
+   45.938218
+  ],
+  "to": [
+   7.729637,
+   45.937376
+  ],
+  "sj": [
+   70,
+   62,
+   54,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "zermatt",
+  "made": true,
+  "len": 38,
+  "m30": 24,
+  "deg": 33,
+  "gr": 20,
+  "fall": 12.4,
+  "at": [
+   7.732124,
+   46.001669
+  ],
+  "to": [
+   7.732298,
+   46.001345
+  ],
+  "sj": [
+   38,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "zillertal-arena",
+  "made": false,
+  "len": 40,
+  "m30": 20,
+  "deg": 30,
+  "gr": 3,
+  "fall": 0.4,
+  "at": [
+   11.910097,
+   47.202962
+  ],
+  "to": [
+   11.909581,
+   47.203039
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "zillertal-arena",
+  "made": false,
+  "len": 59,
+  "m30": 59,
+  "deg": 35,
+  "gr": 8,
+  "fall": 6.1,
+  "at": [
+   11.908127,
+   47.202957
+  ],
+  "to": [
+   11.907346,
+   47.202969
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "zillertal-arena",
+  "made": false,
+  "len": 160,
+  "m30": 74,
+  "deg": 36,
+  "gr": 14,
+  "fall": 13.4,
+  "at": [
+   11.906329,
+   47.20338
+  ],
+  "to": [
+   11.904303,
+   47.203109
+  ],
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "zillertal-arena",
+  "made": false,
+  "len": 733,
+  "m30": 454,
+  "deg": 40,
+  "gr": 23,
+  "fall": 68.4,
+  "at": [
+   11.903354,
+   47.204556
+  ],
+  "to": [
+   11.899689,
+   47.198815
+  ],
+  "sj": [
+   56,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ },
+ {
+  "id": "zillertal-arena",
+  "made": false,
+  "len": 344,
+  "m30": 141,
+  "deg": 38,
+  "gr": 31,
+  "fall": 66.1,
+  "at": [
+   12.038736,
+   47.239734
+  ],
+  "to": [
+   12.039293,
+   47.238545
+  ],
+  "sj": [
+   152,
+   88,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "zillertal-arena",
+  "made": false,
+  "len": 378,
+  "m30": 93,
+  "deg": 42,
+  "gr": 27,
+  "fall": 86.8,
+  "at": [
+   12.039293,
+   47.238545
+  ],
+  "to": [
+   12.038878,
+   47.236792
+  ],
+  "sj": [
+   225,
+   72,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "zinkenlifte-durrnberg-hallein",
+  "made": true,
+  "len": 91,
+  "m30": 91,
+  "deg": 43,
+  "gr": 11,
+  "fall": 8.3,
+  "at": [
+   13.090167,
+   47.655503
+  ],
+  "to": [
+   13.088966,
+   47.655412
+  ],
+  "build": "7e298f0e38b9",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": null,
+  "told_for_a_run": true,
+  "lowest": 0
+ },
+ {
+  "id": "zoblen-schattwald",
+  "made": true,
+  "len": 198,
+  "m30": 35,
+  "deg": 33,
+  "gr": 10,
+  "fall": 7,
+  "at": [
+   10.472601,
+   47.506792
+  ],
+  "to": [
+   10.473353,
+   47.505088
+  ],
+  "build": "f348fbcf9c56",
+  "sj": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "level": 0,
+  "told_for_a_run": false,
+  "lowest": 0
+ }
+]

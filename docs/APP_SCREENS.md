@@ -202,3 +202,16 @@ a real phone.
   by `ios-beta/configure.py` and to the Android app by `ios-beta/configure_android.py` (with Google Play services
   location for Activity Recognition, the library the tracking plugin already uses). `ios-beta/test_configure.py` checks
   the Xcode step against Capacitor's templates.
+
+## Lift & run status (2026-12-23, issue #656)
+
+- More → **Lift & run status**: open counts, the feed's time ("local time at the mountain"), every lift and run the
+  resort lists with its state in words (never colour alone) and "Groomed", and two switches: show the resort's closures
+  on the map (`prefs liveMap`, on) and plan directions around them (`prefs liveRoute`, off). Mountains without a feed
+  say "No live status for this mountain" and nothing changes on the map.
+- A tapped run, and a tapped lift base or top, add "Resort reports: Open" (or the state) to their card.
+- Loaded when a mountain opens and again when the app comes back to the front, at most every 5 minutes; a failed
+  reload keeps what is shown. Source, matching and states: "Live lift and run status" in `docs/FORECAST_SOURCES.md`.
+- European mountains get the same screen from LiftRadar (167 on 2026-12-23): the time is the report's in the
+  mountain's time zone, each lift and run names its LiftRadar resort, and the note under the list says it is read a few
+  times a day and links LiftRadar and the resort's source (string 2747).

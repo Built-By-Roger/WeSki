@@ -1,6 +1,6 @@
 {
- "source": "Loveland trail maps 2022 and 2025 (skimap.org 22903, 35275; 35275 is still the newest listed), read again in full 2026-12-22",
- "fetched": "2026-12-22",
+ "source": "Loveland's own trail and lift report (skiloveland.com/trail-lift-report, typed list with levels, read 2026-12-23); 54 of 71 runs agree with it. The rest from: Loveland trail maps 2022 and 2025 (skimap.org 22903, 35275; 35275 is still the newest listed), read again in full 2026-12-22",
+ "fetched": "2026-12-23",
  "runs": {
   "Avalanche Bowl": 3,
   "Awesome": 1,
@@ -39,7 +39,7 @@
   "Patrol Bowl": 3,
   "Perfect Bowl": 1,
   "Poma Line": 1,
-  "Porcupine Saddle": 2,
+  "Porcupine Saddle": 3,
   "Primer Bowl": 2,
   "Rainbow": 3,
   "Richard's Run": 1,
@@ -72,7 +72,22 @@
   "Wild Child": 3,
   "Zip Basin Street": 1,
   "Zip Trail": 1,
-  "Zoom": 3
+  "Zoom": 3,
+  "Zippity Split": 1,
+  "Creek Trail": 0,
+  "Jelly Roll": 2,
+  "Rookie Road": 1,
+  "Apollo": 1,
+  "Velvet Hammer": 3,
+  "Challenger": 2,
+  "Mambo": 0,
+  "Home Run": 0,
+  "Tango Road": 0,
+  "Fail Safe Catwalk": 0,
+  "Turtle Creek": 0,
+  "North Turtle Creek": 0,
+  "South Turtle Creek": 0,
+  "Cat Walk": 0
  },
  "blue_black": [],
  "not_runs": {
@@ -98,5 +113,14 @@
   "Tunnel Face",
   "Twist"
  ],
- "runs_note": "Checked 2026-12-22: 67 of 71 listed ratings agree on both maps; the four Ungroomed names are on neither map (the groomed runs of the same names agree). Extreme Terrain (EX) runs are kept as double black: Wild Child, Super Bowl, Super Nova, Rock Chutes, West Ropes, Tunnel Face, Cat's Nix Trees. Challenger, Jelly Roll, North Star and Velvet Hammer are black lines on the 2025 map and are drawn black or harder."
+ "runs_note": "Checked 2026-12-22: 67 of 71 listed ratings agree on both maps; the four Ungroomed names are on neither map (the groomed runs of the same names agree). Extreme Terrain (EX) runs are kept as double black: Wild Child, Super Bowl, Super Nova, Rock Chutes, West Ropes, Tunnel Face, Cat's Nix Trees. Challenger, Jelly Roll, North Star and Velvet Hammer are black lines on the 2025 map and are drawn black or harder.",
+ "changes": [
+  {
+   "run": "Porcupine Saddle",
+   "from": 2,
+   "to": 3,
+   "source": "Loveland's own trail and lift report (skiloveland.com/trail-lift-report, typed list with levels, read 2026-12-23)",
+   "date": "2026-12-23"
+  }
+ ]
 }

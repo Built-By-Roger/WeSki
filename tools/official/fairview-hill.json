@@ -1,6 +1,6 @@
 {
- "source": "Ski Fairview trail map 2011-17 (skimap 14307)",
- "fetched": "2026-12-14",
+ "source": "Fairview's own interactive trail map (skifairview.com/trail-map, typed list of 15 runs with levels, 2026-12-23); 12 of 12 runs agree with it. The rest from: Ski Fairview trail map 2011-17 (skimap 14307)",
+ "fetched": "2026-12-23",
  "runs": {
   "Black Duck Boggie": 0,
   "Dell Delight": 0,
@@ -13,7 +13,41 @@
   "Little Burnt Bonzi": 2,
   "Red Star Ride": 1,
   "Scotswood Way": 2,
-  "Vanrena Voyage": 1
+  "Vanrena Voyage": 1,
+  "Black Duck Boggle": 0,
+  "Bluesky": 0,
+  "Golden Meadow": 0,
+  "Hines Creek Highway": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "changes": [
+  {
+   "run": "Black Duck Boggle",
+   "from": null,
+   "to": 0,
+   "source": "Fairview's own interactive trail map (skifairview.com/trail-map, typed list of 15 runs with levels, 2026-12-23)",
+   "date": "2026-12-23"
+  },
+  {
+   "run": "Bluesky",
+   "from": null,
+   "to": 0,
+   "source": "Fairview's own interactive trail map (skifairview.com/trail-map, typed list of 15 runs with levels, 2026-12-23)",
+   "date": "2026-12-23"
+  },
+  {
+   "run": "Golden Meadow",
+   "from": null,
+   "to": 0,
+   "source": "Fairview's own interactive trail map (skifairview.com/trail-map, typed list of 15 runs with levels, 2026-12-23)",
+   "date": "2026-12-23"
+  },
+  {
+   "run": "Hines Creek Highway",
+   "from": null,
+   "to": 2,
+   "source": "Fairview's own interactive trail map (skifairview.com/trail-map, typed list of 15 runs with levels, 2026-12-23)",
+   "date": "2026-12-23"
+  }
+ ]
 }

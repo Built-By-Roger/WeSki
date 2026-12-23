@@ -1,6 +1,6 @@
 {
- "source": "Sugadaira Kogen trail map 2024 (skimap.org 32448): Pine Beak area line colours with legend (green beginner, red intermediate, black advanced); White Peak not read,",
- "fetched": "2026-12-15",
+ "source": "Pine Beak map 2022-23 (pinebeak.jp/20map/), the course list with levels on sugadaira-snowresort.com/condition/ and the October 2025 map PDF, compared run by run 2026-12-23: all agree. First read from: Sugadaira Kogen trail map 2024 (skimap.org 32448): Pine Beak area line colours with legend (green beginner, red intermediate, black advanced); White Peak not read,",
+ "fetched": "2026-12-23",
  "runs": {
   "Alpen Course": 3,
   "Champion course": 3,
@@ -12,5 +12,6 @@
   "大松山コース": 3,
   "富士見コース": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "kept_note": "2026-12-23: on the Pine Beak map blue means advanced."
 }

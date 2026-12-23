@@ -4,19 +4,19 @@
  "trail_map": {
   "season": null,
   "year": 2026,
-  "source": "Massanutten trail map, skimap.org map 47818 (2026): printed numbered trail list by difficulty",
+  "source": "Massanutten's own trail list and 2026 winter trail map (massresort.com/snow-sports/conditions-webcams), grouped by difficulty, read 2026-12-22",
   "url": null,
   "skimap_area": "197",
   "skimap_map": "47818",
-  "read_on": "2026-11-24"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Massanutten trail map, skimap.org map 47818 (2026): printed numbered trail list by difficulty",
-  "fetched": "2026-11-24"
+  "source": "Massanutten's own trail list and 2026 winter trail map (massresort.com/snow-sports/conditions-webcams), grouped by difficulty, read 2026-12-22",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-11-24"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"

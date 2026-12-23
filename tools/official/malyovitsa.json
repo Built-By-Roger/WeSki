@@ -1,11 +1,11 @@
 {
- "source": "Malyovitsa piste map 2026 (skimap.org 49097), read from the image",
- "fetched": "2026-12-15",
+ "source": "Malyovitsa run list and map of August 2026 (malyovitsa.com/bg/winter/pisti-i-vlekove/), compared run by run 2026-12-23: two harder, the rest agree. First read from: Malyovitsa piste map 2026 (skimap.org 49097), read from the image",
+ "fetched": "2026-12-23",
  "runs": {
   "Mecha polyana": 0,
   "Rajdavitsa 2": 1,
   "Rajdavitsa Ski Way": 1,
-  "Stenata": 2,
+  "Stenata": 3,
   "Uleya": 3
  },
  "scheme": "colour",
@@ -18,5 +18,32 @@
   "Меча поляна 2",
   "Ръждавица",
   "Четириседалков лифт (new chairlift)"
- ]
+ ],
+ "changes": [
+  {
+   "run": "Stenata",
+   "from": 2,
+   "to": 3,
+   "source": "Malyovitsa run list and map of August 2026 (malyovitsa.com/bg/winter/pisti-i-vlekove/): the list gives \"Uleya - Stenata\" the red and black sign, \"very difficult\"; the map draws Stenata red",
+   "date": "2026-12-23",
+   "method": "list"
+  },
+  {
+   "run": "Rajdavitsa 1",
+   "way": "1219980776",
+   "from": 2,
+   "to": 3,
+   "source": "Malyovitsa run list and map of August 2026 (malyovitsa.com/bg/winter/pisti-i-vlekove/): the list gives \"Rajdavitsa\" the red and black sign, \"very difficult\"; the map draws it red",
+   "date": "2026-12-23",
+   "method": "list"
+  }
+ ],
+ "way_ratings": {
+  "1219980776": 3
+ },
+ "way_ratings_note": "2026-12-23: Rajdavitsa 1 1219980776: the list gives \"Rajdavitsa\" the red and black sign, \"very difficult\"; the map draws it red",
+ "unconfirmed": {
+  "1219991480": "the resort's own sources disagree, so the harder one is shown",
+  "1219980776": "the resort's own sources disagree, so the harder one is shown"
+ }
 }

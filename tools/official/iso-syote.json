@@ -1,0 +1,34 @@
+{
+ "source": "www.isosyote.fi/fi/avoimet-rinteet-ja-hissit: the slope descriptions (Rinnekuvaukset) and the slope map the page embeds from www.panoraama.com/isosyote/rinnekartta (runs 1 to 18 in blue, red, black, green and orange for parks), read 2026-12-23; robots.txt of the first open, the second has none (404)",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "116017805": 1,
+  "116017807": 1,
+  "32563028": 3,
+  "32563022": 1,
+  "32563027": 1,
+  "32563039": 1,
+  "32563030": 2,
+  "32563032": 3,
+  "32563033": 2,
+  "32563036": 2,
+  "32563037": 3,
+  "32563038": 2,
+  "218496299": 2,
+  "218496300": 2,
+  "218496301": 2,
+  "218496304": 1
+ },
+ "way_ratings_note": "116017805 and 116017807 are the two runs at the Lumimaa lifts: 18 and 9 or the park run 10. The page calls 9 and 18 blue, and the only green areas on the map are the small practice areas 14 and 16. 32563028 is two things on the map: down to the blue link 32563039 it is the blue side loop of run 2, and below that it is run 3, black and left ungroomed. One line has one colour, so the whole of it is black until it is split at a rebuild. The rest agrees: 32563022 is 1, 32563027 is 2, 32563030 is 4 (and 12), 32563032 is 5, 32563036 is 6, 32563038 is 7 and 32563037 is 8.",
+ "unconfirmed": {
+  "218496304": "It leaves run 1 half way and joins it again, which fits the park run 13 (orange, no level) between 1 and the black park run 11. Kept blue as on live; if it is 11 it is black."
+ },
+ "changes": [
+  "116017805: green to blue",
+  "116017807: green to blue",
+  "32563028: red to black"
+ ],
+ "not_on_map_note": "11 (black, snow park) and 15 (freeride area) are not on our map."
+}

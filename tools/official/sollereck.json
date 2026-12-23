@@ -1,6 +1,6 @@
 {
- "source": "OK Bergbahnen Pistenplan Söllereck 2026/27 with the status list's names, colours read",
- "fetched": "2026-12-15",
+ "source": "the resort's own interactive piste map (OK Bergbahnen, ok-bergbahnen.tramino.de/api/map/819322/, read 2026-12-22): name, number and colour class of every run as data; agrees with the Pistenplan 2026/27 read 2026-12-15",
+ "fetched": "2026-12-22",
  "runs": {
   "Drückeberger": 1,
   "Familienabfahrt": 1,
@@ -16,5 +16,17 @@
   "Wannebene": 1,
   "Zauberwald": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "map_names": {
+  "Söllis Hoem-Run": "Söllis Home-Run"
+ },
+ "way_ratings": {
+  "328466619": 1,
+  "33244151": 1,
+  "33244506": 2,
+  "1462589772": 2,
+  "52102841": 2,
+  "52102844": 2
+ },
+ "way_ratings_note": "Matched by position on the resort's map, no rating changed: 328466619 is 1 Familienabfahrt, 33244151 the end of 8 Zauberwald, 33244506 and 1462589772 are 6 Höllenritt, 52102841 and 52102844 are the two lines of 5 Himmelfahrt (OpenStreetMap calls all of these Söllereck or Höllwies). The other short pieces named Söllereck are links the map does not draw; they stay guesses."
 }

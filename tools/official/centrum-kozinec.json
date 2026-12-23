@@ -1,0 +1,26 @@
+{
+ "source": "the resort's own piste map 'Ski Centrum Kozinec' as shown by the Hotel Havrania beside it (www.hotelhavrania.sk/sk/zazriva-a-okolie/38-lyziarsky-areal-ski-kozinec); the resort has no site of its own that was found. No date. Read 2026-12-23; robots.txt open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "1174333799": 1,
+  "1174333807": 1,
+  "1174333797": 2,
+  "1174333798": 2,
+  "1174333806": 2,
+  "1174333808": 2,
+  "1174333801": 2,
+  "1174333804": 2,
+  "1174333805": 2,
+  "1584564320": 2,
+  "1174333800": 2,
+  "1174333802": 2,
+  "1174333803": 2,
+  "1584564321": 3,
+  "1174333809": 3
+ },
+ "way_ratings_note": "Matched by position. The map looks south, so the main lift (west) is on its right. The long way round is blue, the short run from the ridge (1584564321) and the lower half beside the main lift (1174333809) are black, everything else red.",
+ "notes": "Agrees with live in every run. The map shows no names or numbers.",
+ "changes": []
+}

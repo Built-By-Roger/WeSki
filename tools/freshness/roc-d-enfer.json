@@ -2,18 +2,21 @@
  "id": "roc-d-enfer",
  "name": "Roc d'Enfer",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": null,
+  "source": "Portes du Soleil's own piste and lift status page for Roc d'Enfer (https://www.portesdusoleil.com/en-hiver/pistes-et-remontees-mecaniques/saint-jean-daulps/, sectors Saint-Jean-d'Aulps and La Chèvrerie; colour as 'Piste verte/bleue/rouge/noire' text and icon class per piste), season 2026-27; checked",
   "url": null,
   "skimap_area": "4756",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-22"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "Portes du Soleil's own piste and lift status page for Roc d'Enfer (https://www.portesdusoleil.com/en-hiver/pistes-et-remontees-mecaniques/saint-jean-daulps/, sectors Saint-Jean-d'Aulps and La Chèvrerie; colour as 'Piste verte/bleue/rouge/noire' text and icon class per piste), season 2026-27; checked",
+  "fetched": "2026-12-22"
+ },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "IGN RGE ALTI 1 m (other 100%)"

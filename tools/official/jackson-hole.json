@@ -1,6 +1,6 @@
 {
- "source": "Jackson Hole trail map (skimap.org map 37233, painted panorama with label colours and no symbols), read from tiles. Green and blue labels as printed; black labels mean black or harder: black, or double black where OpenStreetMap rates the run double",
- "fetched": "2026-11-21",
+ "source": "Jackson Hole's own winter trail map (www.jacksonhole.com/maps/mountain-winter), read by eye 2026-12-23: every green and blue run agrees; the map does not tell black from double black. The rest from: Jackson Hole trail map (skimap.org map 37233, painted panorama with label colours and no symbols), read from tiles. Green and blue labels as printed; black labels mean black or harder: black, or double black where OpenStreetMap rates the run double",
+ "fetched": "2026-12-23",
  "runs": {
   "Alta Chute 1": 3,
   "Alta Chute 2": 3,

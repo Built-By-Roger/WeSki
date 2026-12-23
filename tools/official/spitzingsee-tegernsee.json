@@ -1,6 +1,6 @@
 {
- "source": "Alpenbahnen Spitzingsee Pistenplan 2026/27 (skimap.org 49479), legend read",
- "fetched": "2026-12-15",
+ "source": "Alpenbahnen Spitzingsee piste status list (alpenbahnen-spitzingsee.de/de/pistenstatus.html), compared run by run 2026-12-23: 10 runs with a level in words, all agree. First read from: Alpenbahnen Spitzingsee Pistenplan 2026/27 (skimap.org 49479), legend read",
+ "fetched": "2026-12-23",
  "runs": {
   "Dreitannenhang": 1,
   "FIS Rennstrecke": 3,
@@ -13,5 +13,6 @@
   "Sutten-Talabfahrt": 2,
   "Valepperalm-Übungshang": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "kept_note": "2026-12-23: the FIS race course is not in that list and stays as read from the map."
 }

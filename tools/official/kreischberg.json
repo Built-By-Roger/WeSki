@@ -1,0 +1,65 @@
+{
+ "source": "the resort's winter brochure 2026/27 (www.kreischberg.at, LS_Winterprospekt_2026-27_DE_Low.pdf, page 2, made 2026-07-22): blue, red and black lines with numbers",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "4b": 1,
+  "4c": 1,
+  "Geisterbahn": 2
+ },
+ "way_ratings": {
+  "61732908": 2,
+  "404770785": 3,
+  "404770781": 3,
+  "20061732908": 3
+ },
+ "way_ratings_note": "All at the Rosenkranz lift. 61732908 (blue on live) holds the right arm of red 9, a cross link that is not drawn and the end of black 11 at the bottom station; the harder is kept. 404770785 holds the stretch of black 11 just above that. 404770781 leaves black 11 and is not drawn. 61732909 is red 10 at the resort and stays red as live; its top 290 m or so are possibly on black 11 (30098796 leaves it there), an unclear reading, so look at it at the rebuild. The rebuild should cut 61732908 where red 9 ends",
+ "runs_note": "Most runs have no name on our map and were compared by place on a true plan. Everything outside the Rosenkranz lift agrees with live: 1 to 1c black, 2, 2a, 3 and 4 below, 5, 5a, 6, 12, 13, 14 and 19 blue, 3 and 4 above, 7, 12a, 15, 17, 17a and 18 red, 7a, 8 and 16 black",
+ "changes": [
+  {
+   "run": "unnamed, 9 and 11 at the Rosenkranz bottom station",
+   "way": 61732908,
+   "from": 1,
+   "to": 3,
+   "source": "the resort's winter brochure 2026/27 (www.kreischberg.at, LS_Winterprospekt_2026-27_DE_Low.pdf, page 2, made 2026-07-22): blue, red and black lines with numbers",
+   "date": "2026-12-23",
+   "method": "map, by place; made harder; no blue line is drawn there (blind reader: same)",
+   "first_read_by": "hand-check session"
+  },
+  {
+   "run": "unnamed, end of 11",
+   "way": 404770785,
+   "from": 2,
+   "to": 3,
+   "source": "the resort's winter brochure 2026/27 (www.kreischberg.at, LS_Winterprospekt_2026-27_DE_Low.pdf, page 2, made 2026-07-22): blue, red and black lines with numbers",
+   "date": "2026-12-23",
+   "method": "map, by place; made harder",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 3,
+    "by": "blind reader",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "run": "unnamed branch off 11",
+   "way": 404770781,
+   "from": 2,
+   "to": 3,
+   "source": "the resort's winter brochure 2026/27 (www.kreischberg.at, LS_Winterprospekt_2026-27_DE_Low.pdf, page 2, made 2026-07-22): blue, red and black lines with numbers",
+   "date": "2026-12-23",
+   "method": "map, by place; made harder on an unclear reading (the blind reader found no such line on the map)",
+   "first_read_by": "hand-check session"
+  },
+  {
+   "run": "unnamed, 9 and 11 at the Rosenkranz lift (upper part)",
+   "way": "61732908",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's winter brochure 2026/27 (www.kreischberg.at, LS_Winterprospekt_2026-27_DE_Low.pdf, page 2, made 2026-07-22): blue, red and black lines with numbers: the right arm of red 9 above; below it a link the map does not draw and the end of black 11, both kept black",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Way cut in two in the config (split_ways)"
+  }
+ ],
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file and split_ways in the config; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+}

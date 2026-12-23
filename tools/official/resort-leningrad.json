@@ -26,7 +26,7 @@
  },
  "way_ratings_note": "270868982, 270868987 and 270868988 are the black runs 4 and 5 of Zolotaya Dolina, south of its lifts 3 and 4; 270868986 is its red 3; 270868985 and 1351201938 are its red 1 and 2; 1360649968 and 1349101325 are the end and the start of Snezhny's red 12; 328517056 and 328517160 are the starts of its red 4 and 5. 270868981, north of lifts 3 and 4, runs out and back like the blue 7 and 8, but the black 6 is beside it: it stays a guess. A blind second reading agreed on all but 270868988 (black, or the thin blue line beside it: the harder counts).",
  "unconfirmed": {
-  "270868981": "blue 7 or 8 by its shape; the black 6 runs between it and the lift and is not on our map"
+  "270868981": "blue 7 or 8, or the black 6 beside them: the resort's map does not settle it"
  },
  "changes": [
   {
@@ -72,14 +72,14 @@
    "source": "Snezhny's own slope map (snegny.ru, 22 December 2026)",
    "date": "2026-12-22",
    "method": "position; harder"
-  },
-  {
-   "run": "Эдельвейс",
-   "from": 2,
-   "to": 1,
-   "source": "Snezhny's own slope map (snegny.ru, 22 December 2026): runs 8 and 9 blue",
-   "date": "2026-12-22",
-   "method": "map read by hand, blind second reading agrees"
   }
- ]
+ ],
+ "confirm": {
+  "way 270868981": "one of the runs 6, 7 and 8 on the resort's map (zoldol.ru); which one is not clear"
+ },
+ "keep_live": {
+  "328516932": 2,
+  "270868981": 1
+ },
+ "keep_live_note": "Эдельвейс (328516932) stays red as on our map. Snezhny's own slope map draws runs 8 and 9 blue there, but it gives numbers and no names, so the match is by position only, and that is not enough to make a run easier. 270868981: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)"
 }

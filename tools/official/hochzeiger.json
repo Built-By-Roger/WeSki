@@ -47,5 +47,13 @@
   "47994485": "'zur Panoramabahn', link: not drawn on the resort's map; kept red",
   "1576930827": "link: not drawn on the resort's map; kept black",
   "47994466": "side loop of the Panorama-Abfahrt: not drawn on the resort's map; kept red"
- }
+ },
+ "keep_live": {
+  "47994481": 2,
+  "47994483": 2,
+  "47994485": 2,
+  "1576930829": 3,
+  "1576930827": 3
+ },
+ "keep_live_note": "2026-12-23: pinned at the rating the live map has. A plain rebuild from OpenStreetMap could have shown them easier, and no source allows that (tools/bulk/easier_at_rebuild.py). Take a pin out only with a clear reading of the resort's own map or list."
 }

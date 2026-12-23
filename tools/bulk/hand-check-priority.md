@@ -323,6 +323,110 @@ Being checked now on `claude/hand-check-ne2` (PR #643), claimed 2026-12-22, one 
 
 Being checked now on `claude/hand-check-ne2` (PR #643), claimed 2026-12-22, one at a time in this order (numbers 295 to 306 by size, runs + 3 x lifts, ties by id, on `main`'s index of 2026-12-22 14:00 UTC; 300 and 304 skipped, as they have a hand-check row or a claim on another hand-check branch; mountains with no local OpenStreetMap extract get their rating list only, maps not rebuilt yet): Bansko (`bansko`), Bardonecchia (`bardonecchia`), The Highlands (`boyne-highlands`), Gérardmer (`gerardmer`), Hafjell (`hafjell`), Nub's Nob (`nub-s-nob`), Paganella (`paganella-sciistica-andalo-fai-della-pag`), Snow Summit (`snow-summit`), Roc d'Enfer (`roc-d-enfer`), Aprica (`aprica`). Then ten more, claimed 2026-12-22 (numbers 319 to 337 by size on `main`'s index of 2026-12-22 14:15 UTC, after `claude/hand-check-ny`'s 307 to 318; those with a hand-check row or a claim on any branch skipped), ratings jsons only until an extract is on disk: Corvatsch-Furtschellas (`corvatsch-furtschellas`), Mount St. Louis Moonstone (`mount-st-louis-moonstone`), Thollon-les-Mémises (`thollon-les-memises`), Cerro Bayo (`cerro-bayo`), Espace Cambre d'Aze (`espace-cambre-d-aze`), Guzet-Neige (`guzet-neige`), Idre Himmelfjäll (`idre-himmelfjall`), Queyras - Molines/Saint-Véran (`queyras-molines-saint-veran`), Reiteralm (`reiteralm`), Boí Taüll (`boi-taull`). Then ten more, claimed 2026-12-22 (numbers 349 to 358 by size on `main`'s index of 2026-12-22 14:30 UTC, after `claude/hand-check-ny`'s 338 to 347; those with a hand-check row or a claim on any branch skipped), ratings jsons only until an extract is on disk: Ski Center Lavarone (`center-lavarone`), Grindelwald First (`grindelwald-first`), Jakobshorn (`jakobshorn`), Mt. Baker (`mt-baker`), Nevis Range (`nevis-range`), Puy-Saint-Vincent (`puy-saint-vincent`), Snow Valley Mountain (`snow-valley-mountain`), Alpine Valley (`alpine-valley-wisconsin`), Beaver Mountain (`beaver-mountain`), Bergbahnen Disentis (`bergbahnen-disentis`). Then ten more, claimed 2026-12-22 (the controller's list; none has a hand-check row or a claim on any branch), in this order, ratings jsons only while OpenStreetMap downloads are paused: Montagnes de Lans (`montagnes-de-lans`), Giants Ridge (`giants-ridge`), Rauland skisenter (`rauland-skisenter-2`), Sörenberg (`sorenberg`), Wilmot Mountain (`wilmot-mountain`), Coronet Peak (`coronet-peak`), Kelly Canyon (`kelly-canyon`), Kungsberget (`kungsberget`), Snow King Mountain (`snow-king-mountain`), Sudelfeld - Bayrischzell (`sudelfeld-bayrischzell`). Next on the same branch, claimed 2026-12-22, in this order (rating lists only, maps not rebuilt yet): Kaunertaler Gletscher (`kaunertaler-gletscher`), Le Collet d'Allevard (`le-collet-d-allevard`), Piancavallo (`piancavallo`), Sipapu (`sipapu-and-summer`), Valfréjus (`valfrejus`), Yongpyong (`yongpyong`), Corralco (`corralco`), Kasberg Grünau - Almtal (`kasberg-grunau-almtal`), Madarao Kogen (`madarao-kogen-mountain`), Mt. Brighton (`mt-brighton`). Then ten more, claimed 2026-12-22 (the controller's list; none has a hand-check row or a claim on any branch), in this order (rating lists only, maps not rebuilt yet): Yunding Secret Garden (`yunding-secret-garden`), Meiringen-Hasliberg (`meiringen-hasliberg`), Shawnee Mountain (`shawnee-mountain`), Winterplace (`winterplace`), Balderschwang (`balderschwang-hochschelpen-riedberger-ho`), Gréolières les Neiges (`greolieres-les-neiges`), Hauser Kaibling (`hauser-kaibling`), Hochkar (`hochkar`), Kiroro (`kiroro`), Lofsdalen (`lofsdalen`).
 
+Done on `claude/hand-check-aerial`, 2026-12-22 (maps not rebuilt yet): the ratings that came from Intermaps were replaced
+by the resort's own map or list (ratings files only, maps not rebuilt yet) for `skilift-oberiberg`, `cari`, `golm`,
+`malbun`, `kristberg-silbertal`, `galsterberg`, `san-bernadino-pian-cales`, `grachen`, `engelberg-titlis`,
+`murren-schilthorn`, `damuls-mellau`, `bergbahnen-disentis` and `arosa-lenzerheide`.
+
+Being checked now on `claude/hand-check-aerial`, claimed 2026-12-23: checked mountains whose ratings rest only on a
+skimap copy, ids m to z (`claude/hand-check-ne2` takes a to l), compared with the resort's own current page, list or map.
+Ratings files only, maps not rebuilt yet; harder changes go to the live map as small copies. Closed to us, so the rating
+stays as on live ("no permitted source"): `whistler-blackcomb`, `stevens-pass`, `niseko-united`. In this order:
+`whistler-blackcomb`, `telluride`, `sun-valley-bald-mountain`, `taos-valley`, `mount-buller`, `perisher`, `thredbo`, `niseko-united`, `red-mountain`, `whitefish-mountain`, `windham-mountain`, `wachusett`, `stevens-pass`, `mt-hood-meadows`, `purgatory`, `sun-peaks`, `roccaraso-rivisondoli`, `stoten-i-salen`, `peyragudes`, `zieleniec`, `zao-onsen`, `orcieres-merlette`, `whitewater`, `marmot-basin`, `mount-sunapee`, `sundance`, `santa-fe-santa-fe-q38555`, `mount-rose-tahoe`, `mt-hood-skibowl`, `waterville-valley`, `silver-mountain`, `songhua-lake`, `mont-sutton`, `riserva-bianca`, `yllas-akaslompolo`, `zoncolan-concolan`, `tarvisio-tarvis`, `pico-mountain`, `mad-river-glen`, `mountain-high`, `ragged`, `magic-mountain`, `nevis-range`, `sansicario`, `powderhorn`, `wildcat-mountain`, `wilmot-mountain`, `resort-hebei-958659`, `resort-murmansk`, `mt-brighton`, `the-remarkables`, `pamporovo`, `mohawk-mountain`, `roundtop-mountain`, `showdown`, `whitetail`, `mount-timothy`, `skiarea-san-domenico`, `spirit-mountain`, `wild-mountain`, `saint-leger-les-melezes`, `spitzingsee-tegernsee`, `mont-ripley`, `monte-pora`, `pomerelle-mountain`, `wildhaus`, `marunuma-kogen`, `pelvoux-vallouise`, `snow-valley`, `solnechnaya-dolina-sunny-valley`, `resort-bogovinje-municipality`, `togakushi`, `misery-mountain-hill`, `mt-baldy`, `sobolinaya`, `yuzawa-nakazato`, `shames-mountain`, `snow-trails`, `straja`, `soda-springs`, `pass-powderkeg`, `pine-creek`, `rabbit-hill-snow`, `rifflsee`, `sapporo-bankei`, `sky-tavern`, `white-pine`, `mont-serein`, `prince-hotels-and-resorts-karuizawa`, `queyras-ceillac`, `riksgransen`, `numajiri`, `ski-sundown`, `tahoe-donner-downhill`, `vallee-bleue`, `zuoz`, `mystery-mountain-winter-park`, `nesfjellet-alpinsenter`, `poiana-brasov`, `resort-liaoning-ab0f23`, `shijinglong`, `telgart`, `torgnon`, `ulricehamn-skicenter`, `meiho`, `myoko-suginohara`, `pejo-3000`, `tschiertschen`, `monte-bondone`, `mount-cain-alpine-park`, `queyras-arvieux`, `saariselka-laskuttelukeskus-sport-saaris`, `valfjallet-skicenter`, `poley-mountain`, `sugadaira-taro`, `sugadairakogen-pine-beak`, `martinske-hole-zilina-065bb4`, `riihivuori`, `schwemmalm`, `sunridge`, `valcianska-dolina`, `schetteregg`, `sir-sam-s`, `verena-2000`, `muikamachi-hakkaisan`, `niederalpl`, `otis-ridge`, `slavske-zahar-berkut`, `snow-park-oze-tokura`, `snow-snake`, `takasu-snow-park`, `winsport-canada-olympic-park`, `medicine-lodge`, `skizentrum-pfronten`, `madawaska-mountain`, `pippu-slopes-pippu-sukijo`, `spiazzi-di-gromo`, `malyovitsa`, `narvikfjellet`, `orava-snow`, `phoenix-mountain`, `skypark-kurumayama-kogen-skypark`, `sogn-skisenter`, `sotwiny-arena`, `washigatake`, `minakami-kogen`, `varingskollen`, `norn-minakami`, `miyagi-zao-shichikashuku`, `miyagi-zao-sumikawasu-snow-park`, `ojiro`, `oslo-skisenter`, `serre-eyraud`, `sunne`, `sjusjen-skisenter`, `nasfjallet`, `rotarun`, `minami-furano`, `mount-racey`, `shiga-kogen-terakoya`.
+
+Result of the first sixteen (2026-12-23): run by run against the resort's own page. Harder: Telluride (Stumper, The Fans),
+Mount Buller (Summit Slide), Whitefish (Wing and a Prayer, The Depot), Purgatory (666, Ambassadors' Glade, Upper Catharsis,
+Salvation). All agree or ours is harder: Sun Valley, Taos, Perisher, Wachusett, Red Mountain. No permitted source: Whistler
+Blackcomb, Stevens Pass, Niseko United, Thredbo (try again in its season), Windham, Mt. Hood Meadows. `sunrise-park` already
+used the resort's own map.
+
+Result of the next batch (2026-12-23), down to Wild Mountain in the order of that list. Harder: Mont Sutton (Bo-Réal, Alpine,
+Sous-bois V, Miracle: the upper pieces), Pico (Gold Rush), Stöten (Varulven, Björnspåret, Dvärgen), Riserva Bianca (upper Gegia, Pancani
+agonistica, Vallone dei Pastori), San Domenico (runs 1 and 2), Roccaraso (run 42, middle of 64), Silver Mountain (lower Noah's).
+All agree or ours is harder: Ragged, Powderhorn, Mohawk, Spirit, Wild Mountain, Magic, Mt. Rose, Skibowl, Santa Fe, Mad River
+Glen, Marmot Basin, The Remarkables, Whitewater, Zao Onsen. No permitted source: Peyragudes, Zieleniec, Sundance, Waterville
+Valley, Showdown, Mountain High, Sansicario, Mount Timothy, Mount Sunapee, Wildcat, Wilmot, Mt. Brighton, Roundtop, Whitetail,
+Zoncolan, Tarvisio, Nevis Range, Ylläs, Orcières-Merlette. Sun Peaks, Perisher, Pamporovo and Murmansk already used the
+resort's own map or list.
+
+Result of the third batch (2026-12-23), 32 mountains. Harder: Solnechnaya Dolina (Учебная, three pieces, green to blue; only
+the sign changes) and Soda Springs (Lodge Return, green to blue: the resort's list says More Difficult, its map picture draws
+it green, so the harder is taken). The resort's own page is now the source, all agree: Spitzingsee, Mont Ripley, Pomerelle,
+Wildhaus, Marunuma, Yuzawa Nakazato, Togakushi, Mt Baldy, Saint-Léger, Pelvoux, Misery Mountain, Shames, Pass Powderkeg,
+Rabbit Hill, Rifflsee, Vallée Bleue, Snow Trails, Riksgränsen, Ceillac, Tahoe Donner. Easier in the file only: five runs at
+Solnechnaya Dolina, イエローB at Marunuma, La Débarque at Vallée Bleue. No permitted source: Monte Pora, Snow Valley, Pine Creek,
+White Pine, Karuizawa Prince, Numajiri, Sky Tavern, Sobolinaya, Popova Shapka; Niseko's www.niseko-united.com is only a parked address.
+
+Result of the fourth batch (2026-12-23), 21 mountains. Harder: Monte Bondone (3-Tre Vaneze, 184435037, blue to red: run Q in
+the resort's table of October 2026). The resort's own page is now the source, all agree or live is harder: Saariselkä,
+Valfjället, Mont Serein, Mount Cain, Ski Sundown, Meiho, Pejo 3000, Straja, Arvieux, Poiana Brașov, Nesfjellet, Zuoz. No
+permitted source: Sapporo Bankei, Torgnon, Tschiertschen, Mystery Mountain, Poley Mountain, Telgárt, Ulricehamn, Myoko
+Suginohara.
+
+Result of the fifth batch (2026-12-23), 15 mountains. Harder: Sugadaira Taro (1476135884, the Schwarz course, red to
+black), Schwemmalm (five unnamed lines blue to red: 33684004, 33684005, 33684007, 33684015, 51529759), Schetteregg
+(562063899 blue to red), Niederalpl (Waldrandlift 90674468 blue to red), Riihivuori (2-Rinne green to blue), Verena 2000
+(Civello and Crinal dei Caprioli blue to red, from the resort's words only: the weakest reading of the six). The
+resort's own page is now the source, all agree: Valčianska dolina, Martinské hole, Sugadaira Pine Beak. No permitted
+source: Sir Sam's, Muikamachi Hakkaisan, Slavske Zakhar Berkut, Shijinglong, Songhua Lake, Sunridge (its trail guide
+picture lies in a folder robots.txt bars).
+
+Result of the sixth batch (2026-12-23), 33 mountains, the rest of the m to z list. Harder: Washigatake (unnamed
+452722835, half of the advanced North Burn course, green to black), Malyovitsa (Stenata and Rajdavitsa 1, red to black:
+list and map differ), Norn Minakami (B and E courses, red to black: list and map differ, E is the weakest reading),
+Orava Snow (Lehotská 3b blue to red: list and map differ), Sjusjøen (unnamed 395387016, mostly Fjelldokka, blue to red),
+Rotarun (unnamed 1213963134 beside the lift, blue to black), WinSport (unnamed 222949671, foot of East Main, green to
+blue). The resort's own page is now the source, all agree: Takasu, Snow Snake, Otis Ridge, Skypark Kurumayama, Pippu,
+Minakami Kogen. No permitted source: the other 20, each named so in its file. To settle at WinSport: the top quarter of
+East Main (38 % steep) lies near a short unnamed black line on the map; the name is blue there, so live stays.
+
+Four steep named lines found by comparing slopes (2026-12-23): Ojiro 谷山第1コース 452154521 green to red (its other piece is
+red, nothing settles it); Pippu's Family Course stays green (the resort's own list); Togakushi's 中社中央バーン (no level given by
+the resort) and Sky Tavern's High Five (no permitted source) stay as live.
+
+## One run name, two levels: pieces to settle
+
+Found 2026-12-23 by comparing every live map with itself: OpenStreetMap draws these pieces easier than another piece of
+the same name, and neither our ratings files nor our notes say which is right. Longest and largest gap first. A piece is
+settled by the resort's own list or map; where nothing settles it, it takes the harder level and is listed under
+`unconfirmed`, so the app shows it as a guess. By name alone a piece is raised only when it is at least 15 % steep
+on average, falls 25 % or more somewhere over 50 m, or the jump is one level; otherwise live stays and it waits here. Settled already and not listed: Snow Summit's Log Chute (blue above, black
+below, as the resort has it) and P2 at Anilio (explained in its ratings file).
+
+| # | Mountain | Run | OpenStreetMap way | Length | Shown as | Other piece | Why open | Result |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Whistler Blackcomb (`whistler-blackcomb`) | Glacier Road | 1309517056 | 2354 m | blue | black | run not on our list | harder level, shown as a guess; copy c0a96c9acae3 on the test site |
+| 2 | Bergbahnen Werfenweng (`bergbahnen-werfenweng`) | IKARUS Talabfahrt | 202992052 | 1797 m | red | black | run not on our list | no change: the resort's piste map (PDF of 2026-01-29) draws 1 Talabfahrt red with a short black Steilhang (1A) in it, as ours |
+| 2 | Bergbahnen Werfenweng (`bergbahnen-werfenweng`) | IKARUS Talabfahrt | 1356138356 | 269 m | red | black | run not on our list | no change: the resort's piste map (PDF of 2026-01-29) draws 1 Talabfahrt red with a short black Steilhang (1A) in it, as ours |
+| 3 | La Parva (`la-parva`) | Manantiales | 696792154 | 1271 m | green | black | run not on our list | live rating kept: gentle, and only the name spoke for harder; waits for a resort source |
+| 4 | Okutadami Maruyama (`okutadami-maruyama`) | Course D | 627205976 | 1088 m | green | black | no ratings file; its website waits for the owner | harder level, shown as a guess; copy 51f66c45a7de on the test site |
+| 5 | Patscherkofel Ski (`patscherkofel`) | Olympiaabfahrt | 300095059 | 945 m | red | black | no ratings file; its website waits for the owner | harder level, shown as a guess; copy 9ac35ea67582 on the test site |
+| 6 | Skigebiet Steinplatte Winklmoosalm (`steinplatte-winklmoosalm`) | Nordhang-Abfahrt | 1354283537 | 721 m | black | ski route | run not on our list | no change: both resort sources have the top a ski route and the rest black, as ours (in its ratings file) |
+| 7 | Tanvaldský Špičák (`tanvaldsky-spicak`) | Slalomák | 1350742831 | 611 m | blue | black | no ratings file; its website waits for the owner | harder level, shown as a guess; copy ae09794f065a on the test site |
+| 8 | Elatohori (`elatohori`) | Κλειώ | 136179570 | 585 m | red | black | no ratings file | harder level, shown as a guess; copy db748e0a8b11 on the test site |
+| 9 | Beidahu Ski Resort (`beidahu`) | H5 | 1245451195 | 424 m | blue | black | run not on our list | black: the resort's run table says intermediate to advanced; D4 (2 km) too; copy 24e7c3290db0 on the test site |
+| 10 | Pelion Agriolefkes Ski Centre (`pelion-agriolefkes-centre`) | Πανόραμα | 170305644 | 399 m | red | black | no ratings file; its website waits for the owner | harder level, shown as a guess; copy b5fb3c7d5f8a on the test site |
+| 11 | Ski Saint-Bruno (`saint-bruno`) | Rabastalière | 355183298 | 377 m | green | black | no ratings file; its website waits for the owner | harder level, shown as a guess; copy e7d8d3258c38 on the test site |
+| 12 | Síaréna Vibe Park (`siarena-vibe-park`) | 3-as | 148462051 | 343 m | blue | black | no ratings file; its website waits for the owner | harder level, shown as a guess; copy d9e9bb42b9db on the test site |
+| 12 | Síaréna Vibe Park (`siarena-vibe-park`) | 4-es | 148462042 | 260 m | blue | black | no ratings file; its website waits for the owner | live rating kept: gentle, and only the name spoke for harder; waits for a resort source |
+| 12 | Síaréna Vibe Park (`siarena-vibe-park`) | 4-es | 1469958254 | 155 m | red | black | no ratings file; its website waits for the owner | harder level, shown as a guess; copy d9e9bb42b9db on the test site |
+| 13 | Makov - Kasárne (`makov-kasarne`) | Hlavná | 1242999157 | 327 m | red | black | no ratings file; its website waits for the owner | harder level, shown as a guess; copy 15529ab25e14 on the test site |
+| 14 | Station du Mont Gleason (`du-mont-gleason`) | 1 | 360380369 | 316 m | blue | black | run not on our list | no change: the resort's 2026 map draws the top of run 1 black and the rest blue, as ours |
+| 15 | Sugadaira Taro Area (`sugadaira-taro`) | 天狗ゲレンデ | 1476917819 | 313 m | red | black | run not on our list | black, from the resort's own course list; copy 9e295d74ec23 on the test site |
+| 15 | Sugadaira Taro Area (`sugadaira-taro`) | Taro course | 1476917823 | 218 m | red | black | run not on our list | black, from the resort's own course list; copy 9e295d74ec23 on the test site |
+| 16 | Saas-Almagell - Furggstalden/Heidbodme (`saas-almagell-furggstalden-heidbodme`) | Furggu | 482082757 | 308 m | red | black | no ratings file; its website waits for the owner | harder level, shown as a guess; copy 5d469ac397bf on the test site |
+| 17 | Montgenèvre (`montgenevre`) | Montquitaine | 606605451 | 306 m | blue | ski route | run not on our list | no change: blue in the resort's live list and on its map (in its ratings file) |
+| 17 | Montgenèvre (`montgenevre`) | Montquitaine | 606605448 | 292 m | blue | ski route | run not on our list | no change: blue in the resort's live list and on its map (in its ratings file) |
+| 18 | Station touristique du Massif du Sud (`touristique-du-massif-du-sud`) | La Chevreuil | 200658137 | 306 m | green | black | run not on our list | no change: the resort's 2025 map draws this stretch as La junior (12A), green |
+| 19 | WinSport (Canada Olympic Park) (`winsport-canada-olympic-park`) | Alpine Pitch | 222949668 | 198 m | green | black | run not on our list | no change: the resort's 2026-27 map draws the foot of Alpine Pitch as the beginner area |
+| 20 | Val Cenis (`val-cenis`) | Féma | 49914561 | 193 m | red | black | run not on our list | no change: the 2026-27 map draws Féma red here; the black line below it is Stade |
+| 21 | Ofterschwang/​Gunzesried (`ofterschwang-gunzesried`) | Gaisrücken | 1480403658 | 180 m | blue | black | no ratings file; its website waits for the owner | live rating kept: gentle, and only the name spoke for harder; waits for a resort source |
+| 22 | Ski centrum Drozdovo (`centrum-drozdovo`) | 1 - Hlavná | 1028682530 | 156 m | red | ski route | no ratings file | harder level, shown as a guess; copy c8a2927a870e on the test site |
+| 23 | Wintersport Arena Holzelfingen (`wintersport-arena-holzelfingen`) | Steilhang | 909822096 | 184 m | red | black | no ratings file; its website waits for the owner | harder level, shown as a guess; copy d413faedbc12 on the test site |
+| 23 | Wintersport Arena Holzelfingen (`wintersport-arena-holzelfingen`) | Steilhang | 909822097 | 171 m | red | black | no ratings file; its website waits for the owner | harder level, shown as a guess; copy d413faedbc12 on the test site |
+| 24 | Oi-Qaragai (`oi-qaragai`) | Elik | 1583602233 | 323 m | green | ski route | no ratings file; its website waits for the owner | live rating kept: gentle, and only the name spoke for harder; waits for a resort source |
+| 25 | Elatohori (`elatohori`) | Κλειώ | 136179567 | 895 m | blue | black | no ratings file; its site did not answer | live rating kept: gentle, and only the name spoke for harder; waits for a resort source |
+
 ## How the order was chosen
 
 We wanted to start with the mountains skiers open most. The server keeps a few anonymous totals per mountain (how many
@@ -461,3 +565,511 @@ list; "size" is the fallback.
 | 118 | Ski Civetta (`civetta`) | size | 51 | 28 | yes |
 | 119 | Folgaria, Area sciistica Folgaria (`folgaria-sciistica-folgaria`) | size | 39 | 32 | yes |
 | 120 | La Rosière (`la-rosiere`) | size | 48 | 29 | yes |
+
+Being checked now on `claude/hand-check-ne2`, claimed 2026-12-23: live mountains F to L without a "checked" mark and
+without a claim or ratings file on another branch, ratings only, maps not rebuilt: Le Revard (`le-revard`), Loveland
+Valley (`loveland-valley`), Krasnaya Glinka (`krasnaya-glinka`), Geißkopf (`geikopf`), Les Pléiades (`les-pleiades`),
+Goulier Neige (`goulier-neige`), Les Paccots (`les-paccots`), Graukogel (`graukogel`), Fendels (`fendels`) and Little
+Ski Hill (`little-hill`).
+
+State, 2026-12-23: eight of the ten are checked, each with its `tools/official/<id>.json`. Two stay as live, not checked:
+
+- Krasnaya Glinka: the resort's site (glksok.ru) has no run map or list with grades any more. Its page "tracks" is gone,
+  and the timetable gives only the numbers of the runs.
+- Little Ski Hill: the resort's page (payettelakesskiclub.org) has no trail map of the hill, only one of the cross-country
+  trails.
+
+Claimed next, 2026-12-23, same job: Grand Sunpia Inawashiro (`grand-sunpia-inawashiro`), Figura - Praděd
+(`figura-praded`), Harghita (`harghita`), Kraličák (`kralicak`), Gerlosstein (`gerlosstein-hainzenberg`), Kiental
+(`kiental`), La Quillane (`la-quillane`), Juwel Reith (`juwel-reith-im-alpbachtal`), Karpacz (`karpacz-arena`) and Kusatsu Onsen
+(`kusatsu-onsen`).
+
+Second ten, 2026-12-23:
+
+- Karpacz: the last 120 m of Kopa (way 1480155646) red to black; preview copy 797c62ce274a.
+- Reith im Alpbachtal: live stays as it is. The last 396 m of the red Familienabfahrt (way 1463401239) is also the blue
+  74 Brandach, so it stays blue (controller's rule); preview copy 2d2665b4ee17 withdrawn.
+- Kiental: agrees with the resort's map, no copy needed.
+- Harghita: nothing too easy. Miklós is red, not black, on the resort's list and map: for the next rebuild.
+- Not checked, live ratings stay:
+  - Gerlosstein: the list on zillertalarena.com is fed by Intermaps, so it was not used for a rating.
+  - Kraličák and Kusatsu Onsen: robots.txt could not be read.
+  - Figura - Praděd: figura.cz shows one photo and no list or map; www.praded.cz could not be reached.
+  - La Quillane: the resort's site has no piste list or map with colours.
+  - Grand Sunpia Inawashiro: no resort site found that could be read; it seems to have been closed since 2020 (search
+    result only, not confirmed).
+
+Claimed next, 2026-12-23, same job: Iso-Syöte (`iso-syote`), Lecht 2090 (`lecht-2090`), Gausta (`gausta-skisenter`), Gålå
+(`gala-alpinsenter`), Kampenwand (`kampenwand`), Hochfelln (`hochfelln`), Kandersteg (`kandersteg`), Iwappara
+(`iwappara`), Kouty (`kouty`) and Jasenská dolina (`jasenska-dolina`).
+
+Third ten, 2026-12-23:
+
+- Kampenwand: nine pieces blue to red (the valley run and the lower parts of the red 2 and red 1, where
+  the plan shows the blue runs on lines of their own); preview copy f4278ded6ce1.
+- Iwappara: five pieces green to red (runs 16, 18, 19 and 20); preview copy a2346a158599.
+- Iso-Syöte: the two Lumimaa runs green to blue, way 32563028 red to black; preview copy bb530da140c4.
+- Jasenská dolina and Kouty: nothing too easy. Kouty's Obrázek is blue on the resort's map, red on live: for a rebuild.
+- Not checked, live ratings stay:
+  - Lecht 2090: robots.txt answered 503.
+  - Gausta: the resort's page is open, but its map images are on a host whose robots.txt answered 403.
+  - Gålå: www.gala.no now sends visitors to an unrelated loan site, so it was not used.
+  - Hochfelln: www.hochfelln.eu is only the mountain restaurant's site; no piste list there.
+- Kandersteg: the lift company's list (www.oeschinensee.ch/skifahren/) agrees with live; no copy needed.
+
+Fourth ten, claimed 2026-12-23 (ne2): hohenbogen, harpefossen-skisenter, kaimaktsalan, kartepe, laye,
+hallingskarvet-skisenter, heutal, jaunpass, ljosland-skisenter, gautefall-skisenter.
+
+- Harpefossen: way 1119393843 blue to red (its lower part is run 12); preview copy 5cf0c4125215.
+- Gautefall: Knerten green to blue, way 1126006522 red to black (run 1 or 2, not told apart, the harder);
+  preview copy 2e67409fde37.
+- Hallingskarvet, Hohenbogen, Kaimaktsalan, Laye and Jaunpass: live agrees with the resort's map.
+- Not checked, live ratings stay:
+  - Heutal: the resort's own map (www.natursport-heutal.at) shows the ski area in one colour, with no levels.
+  - Ljosland: robots.txt names ClaudeBot.
+  - Kartepe: the address tried is for sale; the resort's own site not found.
+
+Fifth ten, claimed 2026-12-23 (ne2): klimpfjallsbackarna, grong-skisenter, hochlitten-riefensberg,
+familienparadies-kranzberg, fideriser-heuberge, javorovy-vrch, litmanova, hohwald-beatenberg, kliny, lus-la-jarjatte.
+
+- Kranzberg: way 30027980 red to black (the black run goes on to the base of the Gipfellift); preview copy 616575c438d5.
+- Kliny and Javorový vrch: live agrees with the resort's own map or list.
+- Not checked, live ratings stay:
+  - Klimpfjäll: the resort's site reset the connection.
+  - Grong: the resort's site has no piste map or list, only a link to another service.
+  - Hochlitten: the address found is a restaurant's site with no piste map.
+  - Fideriser Heuberge and Hohwald (Beatenberg): a web page came back in place of robots.txt.
+  - Litmanová: only the municipality's site answers.
+  - Lus-la-Jarjatte: no official site answered.
+
+Sixth ten, claimed 2026-12-23 (ne2): krasnoye-ozero, long-lake, hakodate-nanae-snowpark, iwate-kogen-snow-park,
+hachimantai-panorama-are, hachimantai-shimokura, katashina-ogna-hotaka-snow, geihoku-kokusai, fukui-izumi,
+iizuna-higashi-kogen.
+
+- Iwate Kogen: E2, E4, E5, W2 and W4 (six ways) green to red; preview copy 97f135b7974d.
+- Fukui Izumi: Paradise B green to red, Paradise A and Panorama A and B red to black; preview copy e4794e912613.
+- Hachimantai Panorama: ways 871518225 (its first part is red) and 871518220 (not fully clear, the harder) green to
+  red; preview copy 84de70f31fe6. Next rebuild: split 871518225 where Panorama B turns off.
+- Iizuna: both ends of course 5 and course 6 Forest green to red; preview copy 3b71c338d5bd.
+- Krasnoye Ozero: the main slope blue to red, the New Couloir (three ways) green to blue; preview copy 85eb1ab17127.
+- Hakodate Nanae and Hachimantai Shimokura: live agrees with the resort's map.
+- Not checked, live ratings stay:
+  - Long Lake: the county's page has the run map only in a folder its robots.txt closes (/Portals/).
+  - Ogna Hotaka: the resort's own site was not found.
+  - Geihoku Kokusai: no site found. A search result says its last season was 2019-20 (not confirmed): look at whether
+    it should be on the app at all.
+
+Last of F to L, claimed 2026-12-23 (ne2): fu-s-snow, greenpia-onuma, hakusan-senjo-onsen-seymour,
+hida-funayama-snow-arkopia, itoigawa-seaside-valley, jeunesse-kurikoma, koide, kyowa-snow-park, grollerkopf-ubersaxen,
+hagenberg, la-poya-chamonix, liftanlagen-oberwilhams, kirpichiki, fajtuv-kopec, fox-hill, immenstadt, javorinka,
+les-entremonts.
+
+- Itoigawa Seaside Valley: the 6th slope's forest course (ways 455172548 and 455172547) green to red, the list's
+  beginner to intermediate over the map's green; preview copy 0f1616f727a2. Next rebuild: split the ridge link to the
+  3rd slope off 455172548.
+- Jeunesse Kurikoma: 9 Rouge green to red (red name, green line on the map: the harder); preview copy 44722c9ee486.
+  The map marks the 4th quad lift and its slope as closed (ways 505797383, 505797381): hiding needs a second source.
+- Fu's: the lower half of Romance green to red, Crystal red to black (black on the map, intermediate in the list);
+  preview copy cae500d5a743.
+- Koide: Hayabusa green to red; preview copy 2c92c79f508b. Way 627198690 is not on the resort's map.
+- Not checked, live ratings stay:
+  - Oberwilhams: the resort's site has no map or list with levels.
+  - Hida Funayama (Arkopia): the old address now holds an unrelated site.
+  - Greenpia Onuma, Hakusan Senjo Onsen Seymour, Kyowa, Kirpichiki, Hagenberg: no official site found, or no answer.
+  - La Poya: the tourist office's page has the piste plan only in a folder its robots.txt closes (/UserFiles/).
+  - Übersaxen: only the municipality's site, with no piste map found.
+  - Fajtův kopec, Fox Hill, Javorinka, Les Entremonts: no answer.
+  - Immenstadt: a web page came back in place of robots.txt.
+
+Perhaps closed for good, for the owner to decide (evidence read 2026-12-23):
+
+- Geihoku Kokusai: the operator MacEarth's own list of its snow resorts (www.macearthgroup.jp/snowresorts/) no longer has
+  it, while its neighbour Utopia Saioto is there. A search result quotes the operator's notice of 18 December 2020 that
+  the 2020-21 season is cancelled; the notice's old address now sends on to a general page, so it was not read itself.
+  No statement found that it closed for good.
+- Grand Sunpia Inawashiro: Fukushima prefecture's list of ski areas
+  (www.pref.fukushima.lg.jp/sec/01240a/kanko-ski-link.html) marks it "休止中" (not operating). The page carries the date
+  28 November 2016, so when the mark was added is not known. A ski history site says it last ran in 2020.
+
+Intermaps as the only rating source, checked on 2026-12-23 over the aerial, ne1, ny and ne2 branches: only
+Sillian (`sillian-hochpustertal`) has no replacement on any branch. 42 others are replaced on one branch, not yet on main; two of those
+(`embergeralm`, `riesneralm-donnersbachwald`) had no permitted source, so they keep live ratings without a list.
+Sillian's own site (www.hochpustertal-ski.at, robots.txt open) shows its pistes only through Intermaps and gives
+no list or map with levels, so there is no permitted source for it yet.
+
+Files that still rest on Intermaps on main, and the branch whose version replaces them (use that one when merging):
+
+- `claude/hand-check-aerial`: arosa-lenzerheide, bad-kleinkirchheim, bergbahnen-disentis, cari, damuls-mellau,
+  embergeralm, galsterberg, golm, grachen, kristberg-silbertal, malbun, san-bernadino-pian-cales, turracher-hohe,
+  weinebene.
+- `claude/hand-check-ne1`: groarltal-dorfgastein, kitzski, planai-hochwurzen, saalbach, skiwelt, snow-space-salzburg,
+  zillertal-arena.
+- `claude/hand-check-ny`: glungezer, nassfeld-mokrine, obergurgl-hochgurgl.
+- `claude/hand-check-ne2`: ehrwalder-alm, feldberg, galtur, hochzillertal-hochfugen, kappl,
+  kronplatz-plan-de-corones-kronplatz-plan, mayrhofen-hippach, monte-popolo-eben-im-pongau,
+  riesneralm-donnersbachwald, see, serlesbahnen, shuttleberg-flachauwinkl-kleinarl,
+  silvretta-arena-ischgl-samnaun, solden, sonnenkopf, spieljoch-fugen, st-anton-st-christoph-stuben, vent.
+
+Claimed 2026-12-23 (ne2), from the A to E list: dalirnir-tveir, de-du-mont-bellevue, degersheim,
+divisadero-formerly-cerro-el-fraile, echo-valley-nagano-prefecture, edelweis, elatohori, eschenlohe-auf-der-rieder.
+
+- Mont-Bellevue (Sherbrooke): seven ways rated too easy, six of them green where the resort says difficile (runs 2, 3A,
+  3B, 4 and those west of it). First raised to black (8155a8a33e90) from a misread sign: the map shows a dark blue
+  square, so they are blue; preview copy b4c846d3783a. In Quebec difficile = blue, très difficile = black. Next rebuild: split 2 and 4 where the green runs join.
+- Not checked, live ratings stay:
+  - Dalirnir tveir (Ísafjörður): the resort's site describes the slopes but gives no level per run and no map.
+  - Degersheim: the resort's robots.txt names Claude, so its site was not used.
+  - Divisadero (El Fraile): no answer from www.skielfraile.com. Skiresort.info says it is closed for now (search result only).
+  - Echo Valley: echovalley.co.jp now belongs to a media company. iko-yo.net says the ski area is not operating (search
+    result only, not confirmed).
+  - Edelweis (Kamchatka): no official site found. It is stored with the Japanese colour scheme; look at that in the rebuild.
+  - Elatohori: www.elatohori-ski.gr has an invalid security certificate, so it was not read.
+  - Eschenlohe: the municipality's page on the lift gives no levels and no map.
+
+Ten more from the A to C list, 2026-12-23 (ne2):
+
+- Raised in preview copies: chateraise-valley-koumi 9744f93831a9 (F Mönch and H, green to red), avers e35b4e19ceb9
+  (Tscheischa to Cavetta, red to black), bugnenets-savagnieres 44f57546b782 (lower Stade, red to black; way 331593239 is
+  Savagnières or Perrotte, not certain, so black).
+- Bankut: run 5 is easy in the list and blue on the drawing but red in the table printed on the map; the harder, red.
+- Agree with live: cienkow, centrum-kozinec. Buron: live is as hard as the resort or harder.
+- Not checked, live ratings stay:
+  - Brezovica: the resort's page www.brezovica-ski.net/cable-cars-and-slopes redirects to a "construction" page.
+  - Budor: visitbudor.no says five easy runs, with no level per run and no downhill map.
+  - Bortelid: www.bortelid.no says 14 runs "of varying difficulty"; its map page shows cross-country tracks only.
+
+Files that still name Intermaps in a side field once the four hand-check branches are together (`source` itself is
+another one), to clean in the same pull request:
+
+- courmayeur: `notes`
+- grindelwald-first: `notes`
+- hauser-kaibling: `notes`
+- hintertuxer-gletscher: `notes`
+- hochkar: `notes`
+- hochzillertal-hochfugen: `notes`
+- kaprun-kitzsteinhorn-maiskogel: `notes`
+- lachtal: `second_source`
+- obersaxen: `notes`
+- raurisertal: `notes`
+- reiteralm: `notes`
+- sestriere: `notes`
+- skiarena-andermatt-sedrun: `notes`
+- snapshot_sources: `_note`
+- snow-space-salzburg: `notes_2026_27`
+- spieljoch-fugen: `notes`
+- sulden: `source_note`
+- zillertal-arena: `notes_2026_27`
+
+Files whose `source` text mentions it (as replaced or not used; Sillian still rests on it):
+
+- bad-kleinkirchheim
+- brunnalm-st-jakob
+- embergeralm
+- garmisch-classic
+- hinterstoder
+- hochoetz-kuhtai
+- katschberg-aineck
+- kronplatz-plan-de-corones-kronplatz-plan
+- monte-popolo-eben-im-pongau
+- shuttleberg-flachauwinkl-kleinarl
+- sillian-hochpustertal: also `replace_source_note`
+- skiregion-dachstein-west: also `way_ratings_note`
+- solden: also `lifts_source`
+- turracher-hohe
+- vent
+- weinebene
+- zauchensee-flachauwinkl: also `left_untraced_note`
+
+### The 47 waiting maps that must go live directly before the four branches are merged
+
+Checked 2026-12-23. The branches' list entries describe these rebuilt maps, so the pull request's checks fail until they
+are live, and main's checks fail from then until the merge. Order, once the owner has said yes: push the 47, run the
+checks again, merge at once. With these builds the resorts and connections tests passed on the trial merge
+(cranmore-mountain and kals-matrei were added after it; cranmore passed both tests alone on ne2).
+
+| Mountain | Branch | Build to push | Where | Live on 2026-12-23 |
+| --- | --- | --- | --- | --- |
+| bansko | ne2 | 8683ac796dba | preview/data | 8ab2339846e2 |
+| blafjoll | ny | 9929598403f1 | preview/data | 79de0953a8c4 |
+| brandnertal-brand-burserberg | ny | 4cc97bb386e0 | preview/saved | b7b33ce5bc03 |
+| brigels-waltensburg-andiast-brigels-walt | ne1 | 74be2d5797bb | preview/saved | f06efb707e69 |
+| brimacombe | ny | 6e8a91630c1d | preview/data | f7ed557169d9 |
+| brunni-holzegg-rotenflue | ny | 445f103c6d1e | preview/data | 405473f2abee |
+| burchen-torbel | ne2 | a88d18a69c73 | preview/data | 75f744536b02 |
+| coronet-peak | ne2 | f376bca5cc63 | preview/data | b7c85e83011d |
+| cranmore-mountain | ne2 | f1ebaaeb1cb1 | preview/saved | 85fc017e487f (file of 2026-11-24) |
+| eaglecrest | ne1 | 6caf3307bd3b | preview/data | a2013d1ab45e |
+| embergeralm | ne2 | c3401ce0910f | preview/saved | 315056dedb7d |
+| espace-cambre-d-aze | ne2 | dcd6c5019bb6 | preview/data | a8bc7947283c |
+| estacio-d-esqui-i-muntanya-vallter-2000 | ny | b9dfdbb29c1f | preview/data | 946e50ca9050 |
+| forni-di-sopra | ny | d5a25a9d7582 | preview/data | 7a6a2d1c078f |
+| furano | ny | 67903fea8660 | preview/saved | 8d21a4387244 |
+| gerardmer | ne2 | 45188598d061 | preview/data | 21c0ecff04a5 |
+| glencoe-mountain | ny | 654cf007bbe8 | preview/data | 6eff3f27d1dc |
+| gubaha | ne2 | 1cceee3503f5 | preview/data | 0865c8dd3697 |
+| hafjell | ne2 | d5a704c7b3ce | preview/data | 64dd06e807f3 |
+| hemavan | ne1 | 7a9f9ec17d88 | preview/data | 75c64471d2ed |
+| heuberg-arena-walmendingerhorn | ne1 | 548aca71b988 | preview/data | c34fbeafbda0 |
+| hochkossen-unterberghorn | ny | 2c8deb3e1702 | preview/saved | e284048d92fc |
+| hornerbahn-bolsterlang | ny | 66796b8997de | preview/data | 87bb24313a21 |
+| kals-matrei | ne1 | ea98032aa5d9 | preview/saved | d632f6b6f9b4 |
+| kiroro | ne2 | c339bd1147d6 | preview/saved/kiroro-c339 | 13ed461f2915 |
+| kittelfjall | ny | 055de5f3fa6b | preview/saved | 9a47c20f32d4 |
+| las-araucarias-formerly-llaima | ne1 | 169a09dd477c | preview/data | 3a7fa670e74b |
+| le-semnoz | ne1 | 1f6633c8c13a | preview/data | 53fce2bd968b |
+| leukerbad-torrent | ne2 | 52f2e2a5beaa | preview/data | 025dd8b6e632 |
+| meiringen-hasliberg | ne2 | 2e2058d51d13 | preview/data | a8d9ffb630de |
+| montcalm | ne2 | f9cb92324111 | preview/data | 80dcb7e63f1f |
+| mount-kato | ne2 | df21e82186da | preview/data | 9d459b46e6ad |
+| norefjell | ne2 | 7dad45f6caee | preview/data | 3a8881932443 |
+| oc-bjelasnica-zoi-84 | ny | f338c9ac7435 | preview/data | 88ed4cad2b70 |
+| planai-hochwurzen | ne1 | 54bdfad9bffa | preview/saved | d24116efe045 |
+| resort-hebei-504760 | ny | 3fbc7b1710c1 | preview/saved | 8bb801bebe74 |
+| resort-leningrad | ny | a810c5d7fa63 | preview/data | 9637bd21065c |
+| roc-d-enfer | ne2 | 6199d5b6ff80 | preview/saved | be922aa65716 |
+| saas-fee | aerial | 0aa5bec6b584 | preview/saved/saas-fee-metro | dc8a93430ee1 |
+| selwyn-snow | ny | 75e5d33d2a3a | preview/saved | 02519ee169c6 |
+| shymbulak | ny | bb9f7f179ba3 | preview/data | 848300bb1f7c |
+| skiarena-steibis | ny | f93e13f63a9c | preview/data | 5b19298c7061 |
+| szczyrk-mountain | ne1 | 8d61ff4e472d | preview/saved | aaae6d876167 |
+| yongpyong | ne2 | 2a0b89de6ee3 | preview/saved | 23e487ded755 |
+| wolf-creek | ne1 | 367d76137149 | preview/data | ecde69c5b8ee |
+| powder-mountain | ne1 | d71429983cbf | preview/data | c000fdf4112b |
+| snowbasin | ny | 517da7304c7b | preview/data | 5e06e8596db9 |
+
+Compared with live again on 2026-12-23, 14:55 and 21:15 UTC, run by run and lift by lift on all fields. Only the tubing lifts hidden on
+live today were missing: Selwyn has the hide (ny), Szczyrk and Le Semnoz got it (new builds above; Le Semnoz's Remonte Luge
+is still shown on live). No level is lower than live beyond the list of nineteen pieces below, plus Furano's 952153903, which is
+harder.
+
+saas-fee adds the Metro Alpin funicular, so its line in public/data/index.json (lifts 26 to 27, from aerial's branch) goes
+live with it. If the live map is no longer dc8a93430ee1 then, stop: aerial makes the copy again.
+
+Five have an older second copy in preview/saved (bansko 80267daf9b55, espace-cambre-d-aze ed0186f8111d, gubaha
+be8cbf890bc0, hafjell 066c955dc317, roc-d-enfer 5b47ca52203d): do not push those. Their ratings and lines are the same;
+the newer copies only drop the mark "not on the resort's list" from runs that are on it, and Bansko gets six names.
+
+Nineteen pieces in these maps get one level easier than live, each with its source in the file (compared by colour, on
+the live maps of 2026-12-23 03:20 UTC): brandnertal Loischbahn 122579309; coronet-peak Duncan's Dance; eaglecrest Otter
+Slide; glencoe Etive Glades, Rankins Return, The Low Road, Plateau Run, Old Mugs Alley, Acsess Return Route and Corie
+Pollach Run; hemavan Hotellstråket; heuberg-arena Schöntal Piste; las-araucarias Gran Bajada; le-semnoz Dahu;
+oc-bjelasnica Olimpijski spust/cilj; roc-d-enfer Les Sapins (two pieces); skiarena-steibis Fluh; yongpyong Silver
+Paradise.
+
+Two of them rested on a skimap.org copy. Both are now confirmed by the resort's own
+map, read 2026-12-23, robots.txt open, so the waiting copies stay as they are. At the merge, put these sources in the files:
+
+- las-araucarias-formerly-llaima, Gran Bajada green: skiaraucarias.cl/wp-content/uploads/2026/06/plano.jpeg (June 2026),
+  green "Principiantes" line and labels from top to bottom. The other eight ratings in the file agree with it too.
+- brandnertal-brand-burserberg, 122579309 blue, 818 m: the resort's winter folder 2026-27 (www.vorarlberg-alpenregion.at,
+  PDFs/Brandnertal/Winterfolder/2026-27/ARB-Bergbahnenfolder-Winter-2026-Panorama_PDF_Web.pdf, made 2026-10-22). Blue 23
+  comes down to the middle station of the Loischkopfbahn and red 22 starts there; 20122579309 below it stays red.
+
+## Quebec maps that rested on a skimap.org copy, checked on the resorts' own sites (2026-12-23)
+
+Nineteen maps, robots.txt read first. All keys and lists found use the signs we assumed (green circle, blue square, one
+and two black diamonds); the words differ at Garceau (Intermédiaire is the blue square, Difficile the black diamond).
+
+| Mountain | Result | Copy |
+| --- | --- | --- |
+| mont-orford | La 45 (909023533) blue to black | c2a7911b83b4, replaced by the rebuild b0a21eec09af, live |
+| bromont-montagne-d-experience | Moose Jaw (1451002434) black to double black | 0ad467bd56c3, replaced by the rebuild 5bce3f7090c8, live |
+| mont-grand-fonds-quebec-f5eaf0 | Tom-Pit-Chevaux (200662298) green to blue | c4055ce892bb |
+| touristique-du-massif-du-sud | La Volte-Face (200658129) green to blue | 442d9765be72 |
+| mont-rigaud, belle-neige, mont-cascades, mont-ste-marie, garceau, mont-gabriel, sommet-edelweiss, owl-s-head | nothing harder than live | none |
+| du-mont-gleason, le-massif | some runs easier in the list, kept, named in the file | none |
+| centre-vorlage, chantecler, de-mont-edouard | the site names Claude in robots.txt: no permitted source | none |
+| la-tuque, vallee-bleue | no answering site of the hill found: no permitted source | none |
+
+Belle Neige: the upper half of our Blizzard line (360610273) is Cabosse, double black (settled with the aerial photo on
+`claude/hand-check-aerial`, whose ratings file holds it); the whole line is double black on live since 2026-12-23.
+
+## Rebuilds from #631 that were still waiting (compared with live 2026-12-23)
+
+None changes a rating against live. orford, bromont, gunstock, le-massif and ragged went live on
+2026-12-23; alpe-d-huez is skipped; cranmore waits for the merge, with its index entry on `claude/hand-check-ne2`.
+
+| Mountain | Build | Change |
+| --- | --- | --- |
+| mont-orford | b0a21eec09af | L'Initiation named on the last stretch of La 4 km |
+| bromont-montagne-d-experience | 5bce3f7090c8 | Black Lake and Drummondville hidden (map 2025 and current list) |
+| gunstock-recreation | aea9420d3456 | nine places not for skiers gone |
+| alpe-d-huez-grand-domaine | a1cc947e8509 | nothing a skier sees |
+| le-massif | 339773a65d89 | five lift names |
+| ragged | fd60befed371 | unnamed 739 m line through the forest gone |
+| cranmore-mountain | f1ebaaeb1cb1 | tubing carpet gone; `lifts` 8 to 7 in the index, goes with the merge |
+| black-mountain | c25133859291 | on hold: drops Drop Off (773007177) and Sweet (773007193) without two resort sources; its four double blacks are live as b042ce30788a |
+
+## Every ratings file against the live maps (2026-12-23)
+
+All 954 live maps with a ratings file, read between 03:41 and 03:53 UTC, compared with the files on main (after #617,
+#641, #642 and #643) by level and colour, with the renames in the config applied. That is what missed Black Mountain
+before: its file used names that only the config ties to the live lines. The files on the four working branches were
+compared the same way.
+
+No run needs a new copy. What the comparison showed:
+
+| Mountain | Run | Why no copy |
+| --- | --- | --- |
+| resort-hebei-504760 | D1, D4, D5 (1313133980, 1313133979, 1313133978): black on live, double black in the file | listed as unconfirmed (area D, second building phase); the rebuild 3fbc7b1710c1 in the table above has them |
+| aprica | B del Palabione (1464579325), 48 m: red on live, also carries black C | shared stretch, keeps the easier |
+| goldeck | 5b Glocknerblick (328854963) | false alarm: the comparison took it for 5a; red is right |
+| skimore-oslo | Heimdal (129625316), upper 348 m | live is cut at Tyr, the lower part is black; main's file still has the uncut line, ne2 has the new one |
+| belle-neige | Blizzard (360610273) | was open, now live as double black |
+
+Not covered: runs whose name, number or line id is not in the file under any name we know. Five more maps use another
+sign scheme on live than in the config (changbaishan-international, muju-deogyusan, resort-hebei-10ae86, sahdag,
+shymbulak); compared separately by matched names, nothing easier on live.
+
+## Maps A to L that rested on a skimap.org copy, checked on the resorts' own sites (2026-12-23)
+
+192 mountains (ids a to l) had a ratings file whose only source was a copy of the map on skimap.org. For each, the
+resort's own current map, run list or status page was looked for (robots.txt first, no consent clicks, about 10 minutes
+each). 69 could be compared with a source of the resort's own or of its tourist office; 14 of those had a run too
+easy on live. A run was only ever made harder; what is easier on the resort's page is noted in the ratings file.
+
+| Mountain | Build in preview/data | Run |
+| --- | --- | --- |
+| asarigawa-onsen | 89c2907e72e0 | the Blue Course (506717456), no name on our map: green to black |
+| hakuba-cortina | 63c9348bf16c | branch of Ipponmatsu (1453336419), no name: green to red |
+| idre-fjall | 76f1509086eb | Gondolsvängen: green to blue (blue in the resort's list, green in its drawing) |
+| banff-sunshine-village | 74c67a46091b | Standish, three lines: blue to black |
+| loveland-basin | 747aae5795bc | Porcupine Saddle: black to double black |
+| canyon-red-deer | withdrawn | Deerfoot (971533251) stays green: the printed list says black, the drawing green, and it is 21 % at its steepest 50 m |
+| alta-snowbird, bogus-basin-mountain-recreation, bretton-woods, gunstock-recreation, burke, lookout-pass, brian-head, crystal-mountain-michigan | 9d8b5fc5af0a, 8b870482082b, 28c3efa8d7d0, e4c5e263b074, 232463fd5249, 5c1fde914c19, 8ffdd0496038, adaeac3eee33 | see `changes` in each ratings file |
+
+All but Canyon are live since 2026-12-23.
+
+**Unnamed lines.** Comparing by name misses a run that has no name on our map; that is how Asari's black Blue Course
+stood there green. After that, all 192 maps were searched for unnamed lines of the easiest level, at least 700 m long
+and
+13 % steep: 37 lines on 21 maps. Borovets, Hakuba Iwatake, Hodaigi and Ani were compared with the resort's map and are
+right.
+Still open: feuerkogel 330769243, and the lines on maps without a readable source (hochzillertal-hochfugen,
+gstaad-saanen-rougemont, hochkossen-unterberghorn, kolasin-1450, les-deux-alpes, jasna-low-tatras, las-lenas,
+cerro-catedral, les-monts-d-olmes, hirmentaz-les-haberes, chabanon, bernex, betelberg). Shorter unnamed lines, and
+unnamed
+blue lines on North American maps, were not searched.
+
+**Compared (69):** alta-snowbird, aletsch-arena, banff-sunshine-village, lake-louise, jackson-hole, branas,
+bogus-basin-mountain-recreation, folgarida-marilleva, bretton-woods, idre-fjall, les-orres, holiday-valley, alyeska,
+lutsen-mountains, loveland-basin, dodge-ridge, brian-head, bolton-valley, homewood, crystal-mountain-michigan,
+cranmore-mountain, bromley-mountain-bromley-mountain, apex-mountain, borovets, burke, gunstock-recreation, lookout-pass,
+berkshire-east, bristol-mountain, gransnow-okuibuki, horseshoe-valley, hiihtokeskus-himosvuori, bachledova-dolina,
+hassela, devil-s-head, bradford, alpe-cermis, beaver-valley, liepkalnis-lipowka, canyon-red-deer, bergeralm, feuerkogel,
+espot, crabbe-mountain, dagmar, charlotte-pass, bjorkliden, hodaigi, hakuba-iwatake, beech-mountain, biwako-valley,
+kandatsu-kogen-kandatsu-kogen-suki-ba, hakuba-cortina, isaberg-hestra, dynaland, crevoux, aizu-kogen-daikura,
+fujimi-panorama, grovelfjall, blanche-takayama, calabogie-peaks, kashimayari-snow, fairview-hill,
+kitashiga-komaruyama-kitashiga-komaruyam, fjatervalen, asarigawa-onsen, kuzuryu, hakuba-sanosaka-snow, ani-mt-moriyoshi.
+
+**Only partly confirmed (2):** axalp (the resort gives totals per colour, they fit), aizu-kogen-takahata (the resort
+lists
+the same ten courses with steepness, no levels).
+
+**No run list found, but the copy is the 2025-26 or 2026-27 edition, or the list has no levels (11):** big-sky,
+jasna-low-tatras, hemavan, font-romeu-pyrenees-2000-font-romeu, buttermilk, hachikogen, areches-beaufort,
+black-mountain, brevent-flegere-chamonix, les-grands-montets, balme-vallorcine.
+
+**No permitted or readable source found (110):** les-sybelles, crested-butte-mountain, estacio-d-esqui-baqueira-beret,
+beaver-creek-arrowhead-mountain, les-deux-alpes, keystone, cerro-catedral, gore-mountain, hochzillertal-hochfugen,
+great-divide, auron, beidahu, afton-alps, hunter-mountain, bridger-bowl, attitash-mountain, hirmentaz-les-haberes,
+cypress-mountain, belleayre-mountain-center, cascade-mountain, china-peak-mountain, chapelco, las-lenas, jiminy-peak,
+chabanon, diedamskopf, dombay, les-monts-d-olmes, alpine-valley-michigan, hidden-valley-pennsylvania, blafjoll,
+cherry-peak, goldeck, forni-di-sopra, leukerbad-torrent, domobianca, liberty-mountain, bernex, gstaad-saanen-rougemont,
+blue-knob, betelberg, jack-frost-mountain, chicopee, big-boulder, hidden-valley-missouri, crotched-mountain-ride,
+brandywine, dundret-gallivare, kubinska-hola, kongsberg, brunni-holzegg-rotenflue, lakeridge, lackenhof-otscher,
+laajavuori, filzmoos-neuberg, lemelette, glen-eden, hochkossen-unterberghorn, de-mont-edouard, chantecler,
+blacktail-mountain, aomori-spring, honokidaira, estacion-esqui-antillanca, confin-san-bernardino, boston-mills,
+los-puquios, kolasin-1450-kolasin-1450-rezort-1450, huff-hills, elysian-gangchon, centre-vorlage, bjorli-skisenter,
+bardonecchia-jafferau, grandeco-snow, fox-peak, colere, hornerbahn-bolsterlang, hockley-valley, harper-mountain,
+gressoney-saint-jean, camurac, jochgrimm-passo-oclini, hidden-valley-highlands, badger-pass, arctic-valley, iox-arosa,
+annaboda-storstenshojde, la-bresse-lispach, grasgehren, la-tuque, hochwang, borgafjallbackarna,
+las-araucarias-formerly-llaima, edelweiss, agnasbacken, jiigatake-snow, fairmont-hot-springs, alpe-devero,
+katashina-kogen, hocheck-erlebnisberg-oberaudorf, crevacol, echo-valley-washington, eastlink-park, le-granier, hilltop,
+liptovska-teplicka-smreciny, centar-ravna-planina-pale-center-ravna-p, fulufjellet-alpinsenter, ausblick-hill,
+hornindal-skisenter. Among the reasons: the site refuses automated
+clients or names Claude, robots.txt could not be read, the plan is an Intermaps one, the domain is for sale, or no page
+shows levels. For the smallest hills (among them iox-arosa, lemelette, los-puquios, elysian-gangchon, ausblick-hill,
+edelweiss, grandeco-snow, katashina-kogen) not every one got its own search. Their files stay as they are.
+Live mountains M to Z with no ratings file, checked on `claude/hand-check-ny`, from 2026-12-23: `rosskopf` (done, every named
+run agrees), `roundhill-field` (done, the resort's map is the 2018 one, one run harder), `pitztaler-gletscher` (stays as live:
+table on the resort's page, possibly fed by Intermaps, not used). The rest is not started.
+Done on `claude/hand-check-aerial`, 2026-12-22 (ratings files only, maps not rebuilt yet): Intermaps replaced by the
+resort's own map or list for `weinebene`, `bad-kleinkirchheim`, `turracher-hohe` and `katschberg-aineck`.
+`embergeralm` has no permitted source: the resort shows its pistes only through Intermaps, so its ratings stay as live.
+
+Being checked now on `claude/hand-check-aerial`, claimed 2026-12-22: live mountains with no ratings file on any branch, one
+at a time, best known and most runs first (ratings files only, maps not rebuilt yet): Wolf Creek (`wolf-creek`, done), Klínovec
+(`skiareal-klinovec`, stays as live, no permitted source: klinovec.cz refuses automated requests, neklid.cz's robots.txt bars all, the partner resort shows only an Intermaps plan), Dollar Mountain (`sun-valley-dollar-mountain`, done), Phoenix Park
+(`pheonix-park`, stays as live, not checked: the resort's site phoenixhnr.co.kr is blocked from the session's network), Geilo
+(`geilo-viken-5acf20`, done). Then ten more, claimed 2026-12-23, in this order: L'Audibergue (`l-audibergue`, done), Mount Lemmon
+(`mount-lemmon-valley`, stays as live, not checked: the resort's page says a trail map will be added soon), Porcupine Mountains (`porcupine-mountains-winter-sports-comple`, done), Porters (`porters`, stays as live, not checked: the resort's only map is an image its robots.txt bars),
+Buchensteinwand (`buchensteinwand-pillersee`, done), Bald Mountain, Idaho (`bald-mountain`, stays as live, not checked: no trail map or run list found on the resort's site), Champorcher (`champorcher`, done), McCauley
+Mountain (`mccauley-mountain`, done), Mount Cheeseman (`mount-cheeseman`, done), Ovronnaz (`ovronnaz`, done). Then ten more, claimed 2026-12-23, in
+this order: Fanningberg (`fanningberg`, done), Loup Loup (`loup-loup-bowl`, done), Fageralm (`fageralm`, done), Kreischberg (`kreischberg`, done),
+Großeck-Speiereck (`groeck-speiereck`, done in part: only Almabfahrt St. Michael, the resort's map needs a cookie consent), Leysin (`leysin`, done), Gulmarg (`gulmarg`, stays as live: gulmarg.org shows no run ratings, and the resort's maps have none), Kasprowy Wierch (`kasprowy-wierch`, stays as live, not checked: the lift company's site pkl.pl fails the certificate check from the session, and the national park's page gives no ratings),
+Detroit Mountain (`detroit-mountain`, done), Howelson Hill (`howelson-hill`, done). Then ten more, claimed 2026-12-23, in this order:
+Arai (`arai-snow`, done), Lagazuoi - 5 Torri (`lagazuoi-5-torri`, done), Großer Arber (`groer-arber-velky-javor`, stays as live, not checked: the resort's map is Intermaps only and its pages give no colours but the World Cup run, black as on live), Ifen (`ifen`, done, no change), Vall de Núria
+(`estacio-de-muntanya-vall-de-nuria`, done, no change), La Féclaz (`la-feclaz`, done, no change), Hyland Hills (`hyland-hills`, not checked, the operator's site refuses AI agents), Bryce (`bryce`, done, no change), Ål (`al-skisenter`, done), Ascou (`ascou`, done, no change), and Marmolada (`marmolada`, done, no change), kept by this session as agreed with the controller.
+
+Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Jinshanling (`resort-hebei-c5960e`, stays as live, not checked: no permitted source found), Hillberg
+(`hillberg`, stays as live, not checked: no permitted source; the site shows no trail map or run list), Kolašin 1600 (`kolasin-1600`, done), Fanpark Bobrovy Log (`fanpark-bobrovy-log`, stays as live, not checked: no permitted source; the site loads its map from a path its robots.txt closes), Gorny Vozdukh
+(`gorny-vozdukh-mountain-air`, done), Blåsjöns Fjällanläggning (`blasjons-fjallanlaggning`, done), Huaibei
+(`beijing-huaibei-international`, stays as live, not checked: no permitted source found), Lagorai (`lagorai`, done, no change), Khabarskoye (`resort-nizhny-novgorod`, done) and Le Chazelet
+(`le-chazelet`, done, no change).
+
+Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Chaillol, Chalhòl (`chaillol-chalhol`, done, no change),
+Divisadero (Formerly Cerro El Fraile) (`divisadero-formerly-cerro-el-fraile`, stays as live, not checked: the resort's own address does not answer and no other permitted source was found),
+Grand Sunpia Inawashiro (`grand-sunpia-inawashiro`, stays as live, not checked: no permitted source found; other sites say its lifts last ran in 2020),
+Cuiyunshan Galaxy (`resort-hebei-aad9d1`, stays as live, not checked: no permitted source found),
+Beijing Yuyang International (`beijing-yuyang-international`, stays as live, not checked: no permitted source found),
+Dry Hill (`dry-hill`, stays as live, not checked: the resort's site shows no trail map or run list),
+Engstingen (`engstingen`, done, no change),
+Laiyuan Qishan Ski Resort (`resort-hebei-b2201b`, stays as live, not checked: no permitted source found),
+Duolemeidi Ski Resort (`resort-hebei-d6b4a4`, stays as live, not checked: no permitted source found),
+Kamenny Mys (`resort-khanty-mansi`, stays as live, not checked: no permitted source found).
+
+Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Anilio-Metsovo (`anilio-metsovo`, done, no change),
+Arena Platoș (`arena-platos`, stays as live, not checked: the resort's map draws every run in one blue and has no difficulty key),
+Brusson (`brusson`, done, corrected copy on the preview (Estoul Gigante red)),
+Chamois (`chamois`, done, corrected copy on the preview (green to blue by Lago Lod)),
+Didveli (`didveli`, done, corrected copy on the preview (Didveli 1 and 2, Nodo, Shno blue)),
+Auronzo (`auronzo`, done, no change),
+Ski&Bike Špičák (`bike-spicak`, done, no change),
+Bílá, Bila (`bila-bila`, done, no change),
+Bublava (`bublava`, stays as live, no permitted source (the resort's sites do not answer)),
+Ski Center Stara planina (`center-stara-planina`, done, corrected copy on the preview (children's park blue)).
+
+Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Antagnod (`antagnod`, done, corrected copy on the preview (carpet runs green to blue)),
+Ski areál Kyčerka (`areal-kycerka`, children's pieces blue, corrected copy on the preview),
+Bouřňák (`bournak`, checked against the resort's table, no change),
+Cerkno (`cerkno`, stays as live, no permitted source (the resort's sites could not be read or refuse AI agents)),
+Deštné v Orlických horách (`destne-v-orlickych-horach`, checked against the resort's map, no change),
+Biberwier - Marienberg (`biberwier-marienberg`, harder in places, corrected copy on the preview),
+Ski centrum Drozdovo (`centrum-drozdovo`, stays as live, no permitted source (the resort's sites do not answer)),
+Imajo 365 (`365-imajo-365`, one part harder, corrected copy on the preview),
+Brunni-Haggenegg (`brunni-haggenegg`, harder in places, corrected copy on the preview),
+Col de Marcieu (`col-de-marcieu`, checked against the resort's plan, no change).
+
+Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Fajtův kopec (`fajtuv-kopec`, stays as live, no permitted source (www.skivm.cz lists its runs by length only)),
+Long Lake (`long-lake`, stays as live, no permitted source (the run map is in a folder its robots.txt bars)),
+Brunnalm / St. Jakob (`brunnalm-st-jakob`, one short run harder, on the preview),
+Ådneram Skitrekk (`adneram-skitrekk`, stays as live, no permitted source (the resort's sites do not answer)),
+Ankogel Mallnitz (`ankogel-mallnitz`, stays as live, no permitted source (the site shows its runs only through Intermaps)),
+Charmant Hiuchi Snow (`charmant-hiuchi-snow`, three runs harder, on the preview),
+Dalirnir tveir (`dalirnir-tveir`, done by ne2),
+Station de ski du Mont-Bellevue (`de-du-mont-bellevue`, done by ne2),
+Elatohori (`elatohori`, done by ne2),
+Hohwald Beatenberg (`hohwald-beatenberg`, two carpet pieces green to blue, on the preview).
+
+Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Yawata Highland 191 (`191-yawata-highland-191`, stays as live, the resort's course map has no key to its colours),
+3-5 Pigadia (`3-5-3-5-pigadia`, checked against the resort's list and map, no run too easy),
+Hakuba 47 (`47-hakuba-47`, checked against the resort's map, no change),
+Aeschiallmend (`aeschiallmend`, checked against the resort's map, no change),
+Aizukogen Nango (`aizukogen-nango`, one long run harder, on the preview),
+Altay Alps (`altay-alps`, stays as live, no permitted source (no resort site found that answers)),
+Amden Arvenbüel (`amden-arvenbuel`, checked against the tourist office's panorama, no run too easy),
+Amihari Onsen (`amihari-onsen`, stays as live, no permitted source (the operator's robots.txt answers 403)),
+Ski areál Přemyslov (`areal-premyslov`, checked against the resort's list of three runs, no change),
+Bald Mountain (`bald-mountain`, checked against the hill's map, no change),
+Ski base Chunkurchak (`base-chunkurchak`, stays as live, no permitted source (a web page came back in place of robots.txt)).

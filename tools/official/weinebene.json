@@ -1,12 +1,24 @@
 {
- "source": "resort interactive piste map (winter.intermaps.com/weinebene), lift-named pistes matched to the map's names",
- "fetched": "2026-12-15",
+ "source": "Weinebene's own piste map (www.weinebene.at, images/weinebene/piste_karte.jpg, on its page Pistenzauber; undated, key: black difficult, red medium, blue easy), read 2026-12-22 by position on a true plan against the lifts. Replaces the Intermaps view used before",
+ "fetched": "2026-12-22",
  "runs": {
   "Babylift": 1,
   "Göslerlift II": 1,
   "Schneeloch I": 3,
   "Schneeloch II": 3,
-  "Weinofen": 1
+  "Weinofen": 1,
+  "Waldabfahrt": 2,
+  "Standardabf. I": 2,
+  "Standardabf. II": 2,
+  "Rennstrecke I": 2,
+  "Rennstrecke II": 2,
+  "Parkplatz": 1,
+  "Verbindung Göslerhütte": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "51379756": 2,
+  "51380759": 1
+ },
+ "runs_note": "The map prints no run names: the names are OpenStreetMap's, placed on the map by lift and order. Göslerlift I is red at the top (51379756) and blue below (51380759). The map draws the lower half of both Schneeloch runs red; they stay black throughout. It draws Pabstwiesn and Verbindung Göslerlift blue; they keep their red (harder, one undated source)"
 }

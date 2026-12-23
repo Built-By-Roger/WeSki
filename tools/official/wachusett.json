@@ -1,6 +1,6 @@
 {
- "source": "Wachusett trail map (https://skimap.org/skimaps/view/36785), read by hand; Nastar course has no symbol and is left out",
- "fetched": "2026-11-18",
+ "source": "Wachusett Mountain trail map 2025 (www.wachusett.com/wp-content/uploads/2025/11/Trailmap2025_1296x1256px.jpg), compared run by run 2026-12-23: all 27 ratings agree; the three trails in its live status (axiom-api.wachusett.com) agree too. First read from: Wachusett trail map (https://skimap.org/skimaps/view/36785), read by hand; Nastar course has no symbol and is left out",
+ "fetched": "2026-12-23",
  "runs": {
   "10th Mtn Trail": 2,
   "Balance Rock": 1,

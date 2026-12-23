@@ -2,18 +2,21 @@
  "id": "meiringen-hasliberg",
  "name": "Meiringen - Hasliberg",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": null,
+  "source": "the resort's own daily report (siscontrol.ch/report/meiringen, embedded on meiringen-hasliberg.ch), which lists all 23 runs with number, name and colour, and its piste map for 2026/27 (skimap.org map 50693), whose list and lines agree; both read 2026-12-22",
   "url": null,
   "skimap_area": "1003",
-  "skimap_map": null,
-  "read_on": null
+  "skimap_map": "50693",
+  "read_on": "2026-12-22"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "the resort's own daily report (siscontrol.ch/report/meiringen, embedded on meiringen-hasliberg.ch), which lists all 23 runs with number, name and colour, and its piste map for 2026/27 (skimap.org map 50693), whose list and lines agree; both read 2026-12-22",
+  "fetched": "2026-12-22"
+ },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "swisstopo swissALTI3D 2 m (other 100%)"

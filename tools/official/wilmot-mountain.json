@@ -45,5 +45,6 @@
  },
  "notes": [
   "2026-12-22: not re-read: wilmotmountain.com refuses automated clients (its robots.txt answers with a block page), and no 2026-27 map was found by web search (the resort's trail-map page still lists the 2025-26 map). The 2025-26 list stays; all 21 runs in it match the map in the app."
- ]
+ ],
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (the resort's site gives a web page in place of robots.txt); the ratings stay as they are"
 }

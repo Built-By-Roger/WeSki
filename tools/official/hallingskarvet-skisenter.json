@@ -1,0 +1,25 @@
+{
+ "source": "the resort's own map and list on hallingskarvet-skisenter.no/bakker, read 2026-12-23; robots.txt open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "224950096": 2,
+  "224950097": 3,
+  "224950099": 0,
+  "224950100": 2,
+  "224950101": 2,
+  "224950102": 2,
+  "224950103": 0,
+  "224950104": 2,
+  "224950105": 3,
+  "224950106": 2,
+  "224950108": 0,
+  "224950109": 2,
+  "224950110": 2,
+  "224950111": 3
+ },
+ "way_ratings_note": "1 Nonstølløypa is red above (224950109) and green below (224950108, with 224950103 from the lift). 3 Bitteløypa and the top of 5 Super-G are 224950105 (black), with 224950111 the other black start of 5; 224950101, 100 and 096 are the red lower part of 5. 4 St. Johan is 224950097 (black) and 224950104, 102 and 106 (red). 6, the beginner area, is 224950099 (green). 224950110 is 7 Knuts løype and 8 Livsløpet (red). All as on live.",
+ "not_on_map_note": "2 Parken (terrain park) is not on our map.",
+ "changes": []
+}

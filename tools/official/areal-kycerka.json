@@ -1,0 +1,53 @@
+{
+ "source": "the resort's own page (https://www.resortkycerka.cz/ski-areal-kycerka/, read 2026-12-23): 2480 m of runs, of which 1385 m blue and 1095 m red. robots.txt leaves it open. The run map on www.skiarealkycerka.cz is a picture on a host whose robots.txt answers 403, so it was not opened",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "1046200662": 1,
+  "1046200663": 1,
+  "1046200664": 1,
+  "1046200665": 1
+ },
+ "way_ratings_note": "The resort's blue and red lengths add up to all its runs, so it has no green run; the four children's and teaching pieces are shown blue.",
+ "runs_note": "No level for each run was found. The totals fit our colours: Rekreační and Sportovní red, Vyhlídková and Funpark blue. Those stay as on the live map.",
+ "partial": "only the totals by colour come from the resort, not a colour for each run",
+ "changes": [
+  {
+   "run": "Výuková",
+   "way": 1046200662,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own page, which counts only blue and red runs",
+   "date": "2026-12-23",
+   "method": "the resort has no green run"
+  },
+  {
+   "run": "Dětský park",
+   "way": 1046200663,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own page, which counts only blue and red runs",
+   "date": "2026-12-23",
+   "method": "the resort has no green run"
+  },
+  {
+   "run": "Dětský park",
+   "way": 1046200664,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own page, which counts only blue and red runs",
+   "date": "2026-12-23",
+   "method": "the resort has no green run"
+  },
+  {
+   "run": "Dětský park",
+   "way": 1046200665,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own page, which counts only blue and red runs",
+   "date": "2026-12-23",
+   "method": "the resort has no green run"
+  }
+ ]
+}

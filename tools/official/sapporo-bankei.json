@@ -19,5 +19,6 @@
   "West forest": 0,
   "kinoko": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (the course page of bankei.co.jp shows which courses are open but no levels; our source is already the 2025 map); the ratings stay as they are"
 }

@@ -1,0 +1,24 @@
+{
+ "source": "the resort's own interactive map, which gives every run its number, name and difficulty in words (https://destne.cz/mapa), read 2026-12-23. The site has no robots.txt",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Závodní": 3,
+  "Sportovní": 2,
+  "Spojovací": 1,
+  "Marta": 1,
+  "Slunečná louka": 1,
+  "Nad pekárnou": 1,
+  "Yourpark": 1,
+  "Zákoutí": 3,
+  "Zákoutí - spojovací": 1
+ },
+ "map_names": {
+  "1": "Závodní",
+  "2": "Sportovní",
+  "4": "Marta",
+  "5": "Yourpark",
+  "6": "Zákoutí"
+ },
+ "runs_note": "Every run already had the resort's colour: 1 and 6 black, 2 red, all others blue. Our 3a joins the top traverse and the run along the Marta chairlift; the resort numbers those 3 and 4, both blue, so the number stays unmatched."
+}

@@ -1,0 +1,20 @@
+{
+ "source": "the resort's own winter piste map with its run table, 11 runs (pirineu365.cat, planol_hivern_nuria_2025 PDF)",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Mulleres": 2,
+  "Pala Boja": 3,
+  "Pala Bèstia": 3,
+  "Soleia": 2,
+  "Les Creus": 1,
+  "Del Bac": 2,
+  "Coma del Clot": 1,
+  "Funicular": 1,
+  "Eina": 0,
+  "Finestrelles": 0,
+  "Roc Malé": 0
+ },
+ "runs_note": "All 11 runs agree with live. The unnamed pieces from the top of the La Pala chairlift are the upper part of Les Creus, blue on the map as on live",
+ "changes": []
+}

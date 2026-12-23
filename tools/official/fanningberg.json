@@ -1,0 +1,38 @@
+{
+ "source": "the resort's piste map (www.fanningberg.info, Skigebiet page, pistenplan.jpg, no season printed): blue, red, black and dashed red diamond for a ski route",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Familienabfahrt": 1,
+  "Hainerer-Steilhang": 3,
+  "Hiasla Abfahrt": 2,
+  "Langwiesenabfahrt": 2,
+  "Liebestal Abfahrt": 1,
+  "Mausefalle": 4,
+  "Moserkopf Familienabfahrt": 1,
+  "Moserkopfabfahrt": 1,
+  "Rader Steilhang": 3,
+  "Schmiedabfahrt": 2,
+  "Stöffei Steilhang": 3,
+  "Weißpriacher Hang": 3,
+  "Übungspiste I": 1,
+  "Übungspiste V": 1
+ },
+ "way_ratings": {
+  "405312812": 3
+ },
+ "way_ratings_note": "405312812 is the lower piece of Weißpriacher Hang: it leaves black 13 above the point where ski route 15 joins and ends at the Zirbenjet base. The map draws only black ways off 13 there, and the blind reader could not find this piece for sure, so the harder is kept",
+ "not_on_map_note": "The unnamed links keep the live rating",
+ "changes": [
+  {
+   "run": "Weißpriacher Hang",
+   "way": 405312812,
+   "from": 1,
+   "to": 3,
+   "source": "the resort's piste map (www.fanningberg.info, Skigebiet page, pistenplan.jpg, no season printed): blue, red, black and dashed red diamond for a ski route",
+   "date": "2026-12-23",
+   "method": "map, by place; made harder on an unclear reading (blind reader: unclear, probably not drawn, neighbours black)",
+   "first_read_by": "hand-check session"
+  }
+ ]
+}

@@ -47,5 +47,24 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "split_ways": {
+  "44643039": [
+   [
+    7.587135,
+    44.195863
+   ],
+   "Gegia",
+   "Gegia"
+  ],
+  "401804195": [
+   [
+    7.568165,
+    44.157053
+   ],
+   "Vallone dei Pastori",
+   "Vallone dei Pastori"
+  ]
+ },
+ "split_ways_note": "44643039 Gegia (run 7 Maneggio): red Maneggio alta above, blue Maneggio bassa below. The map changes colour beside the top of the Gegia chair, 150 to 250 m down; the cut is at the lower end of that range. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built riserva-bianca\" after the rebuild. 401804195 Vallone dei Pastori (30A): black 30A alta above, red 30A bassa below. The map changes colour where the link from the 35A hairpin joins, 370 m down; the cut is 30 m below it. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built riserva-bianca\" after the rebuild."
 }

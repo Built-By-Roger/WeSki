@@ -91,9 +91,13 @@
   [
    "trail:West Basin (bottom)",
    "trail:Dingo"
+  ],
+  [
+   "trail:Billabong (bottom)",
+   "trail:Boomerang"
   ]
  ],
- "links_notes": "2024-25 trail map (skimap.org 30655): Gold Rush Glades (Gold Digger, Paydirt) lie west of the summit and are skied to from the top of Eagle Express; D1 Trees from the same top; the Outback glades (Copper Glades) from the top of Boomerang; the run Boomerang stops 48 m short of Crikey; the other Gold Rush glades (Slag Heap, Hot Shots, Tailings) and Fools Gold start along the same ridge as Paydirt, a little lower; West Basin stops 53 m above Dingo",
+ "links_notes": "2024-25 trail map (skimap.org 30655): Gold Rush Glades (Gold Digger, Paydirt) lie west of the summit and are skied to from the top of Eagle Express; D1 Trees from the same top; the Outback glades (Copper Glades) from the top of Boomerang; the run Boomerang stops 48 m short of Crikey; the other Gold Rush glades (Slag Heap, Hot Shots, Tailings) and Fools Gold start along the same ridge as Paydirt, a little lower; West Basin stops 53 m above Dingo; 2026-12-23: Billabong stops 125 m short of Boomerang, 15 m lower with no climb between, and led nowhere",
  "way_names": {
   "66362475": "Upper Rick's Ride",
   "66362479": "Lower Rick's Ride",
@@ -103,5 +107,9 @@
   "66344941": "Lower Exhibition",
   "66344960": "Lower Tyee",
   "1448121213": "Sun Road"
+ },
+ "rebuild_note": "2026-12-23: one join (Billabong) in links for the next rebuild; the map is not rebuilt yet (tools/bulk/join-review.md)",
+ "drop_ways": {
+  "66339693": "Tube Carpet: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
  }
 }

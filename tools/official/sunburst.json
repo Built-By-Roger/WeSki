@@ -4,7 +4,7 @@
  "runs": {
   "Eco Alley": 2,
   "Edelweiss": 1,
-  "Freida's Run": 0,
+  "Frieda's Run": 0,
   "North Park": 1,
   "Ridge Runner": 1,
   "Second Chance": 1,
@@ -19,9 +19,9 @@
   "Tubing Area": "snow tubing chutes, not a ski run (Das Chutes Tubing Area on the resort's trail map; its Snow Tubing page allows only the resort's own tubes there), read 2026-12-22"
  },
  "notes": [
-  "2026-12-22 hand check (map not rebuilt yet: no local OpenStreetMap extract): every run on our map has the level the resort gives it.",
+  "2026-12-22 hand check (map rebuilt 2026-12-22): every run on our map has the level the resort gives it.",
   "Two tubing chutes (736279722, 736279723) were shown as blue ski runs. They are dropped (`drop_ways` in the resort config).",
-  "Ripper's Run (736279710) lies where the resort has Second Chance: from the top of Chair 1 to the start of Zig Zag. Both are blue; the name can be corrected at the rebuild. The resort spells Freida's Run Frieda's Run.",
+  "Ripper's Run (736279710) lies where the resort has Second Chance: from the top of Chair 1 to the start of Zig Zag. Both are blue; our map now uses the resort's name, and its spelling Frieda's Run (way_names).",
   "Ridge Runner, North Park and South Park are terrain parks; the map gives each a blue square."
  ]
 }

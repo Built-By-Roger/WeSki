@@ -1,0 +1,24 @@
+{
+ "source": "the resort's typed run status list with a difficulty for each run (ok-bergbahnen.com, Anlagen- und Pistenstatus, Ifen)",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Hahnenköpfle-Abfahrt (obere Sektion)": 2,
+  "Hahnenköpfle-Abfahrt (untere Sektion)": 2,
+  "Ifen-Abfahrt": 2,
+  "Olympia-Abfahrt": 3,
+  "Olympiahang": 3,
+  "Kellerloch-Abfahrt": 3,
+  "Ski-Gleitweg Gottesacke": 1,
+  "Ski-Gleitweg Küren": 1
+ },
+ "way_ratings": {
+  "183161256": 1,
+  "30101452": 1,
+  "102868571": 2
+ },
+ "way_ratings_note": "The list has Schäfalp-Abfahrt twice (IF4), blue and red. The long line is the blue one, the direct lower line 102868571 the red one, as on live",
+ "runs_note": "Every named run agrees with live. The Gaisbühl runs at the bottom are blue in the resort's text, as on live",
+ "not_on_map_note": "Route Kellerloch (IF3a, black) and Ifenhütte-Abfahrt (IF2c, red) have no named run on our map. The links without a name keep the live rating",
+ "changes": []
+}

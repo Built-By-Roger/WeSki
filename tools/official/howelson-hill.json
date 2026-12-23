@@ -1,0 +1,23 @@
+{
+ "source": "the City of Steamboat Springs' alpine trail map of Howelsen Hill (PDF, DocumentCenter/View/41750, made 2026-01-07)",
+ "fetched": "2026-12-23",
+ "runs": {
+  "Bobsled Run": 0,
+  "Long John": 0,
+  "Mile Run": 0,
+  "Pony Land": 0,
+  "Mountain View": 1,
+  "Ridge Run": 1,
+  "Straight Shot": 1,
+  "Town View": 1,
+  "Wren's Run": 1,
+  "East Side": 2,
+  "Face": 2,
+  "Rolling Pitch": 2,
+  "Timbers": 2,
+  "Winter Chute": 2
+ },
+ "runs_note": "Every named run has the same rating on the live map, so nothing changes. Winter Chute is printed Wither Chute; Face is Upper and Lower Face",
+ "not_on_map_note": "On the city's map but not on ours: Old Barrows Lift Line (black), Electric Avenue and Short Cut (blue), Emerald View",
+ "changes": []
+}

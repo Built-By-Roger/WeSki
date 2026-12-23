@@ -34,5 +34,13 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "split_ways": {
+  "455177724": [
+   [138.069218, 36.994943],
+   "",
+   ""
+  ]
+ },
+ "split_ways_note": "455177724 メール: black 上級 above, red 中級 below the lower crossing of the green traverse ヴォレー. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built charmant-hiuchi-snow\" after the rebuild."
 }

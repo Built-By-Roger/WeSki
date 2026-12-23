@@ -141,7 +141,8 @@ The owner found a lift and runs at Sunday River (Merrill Hill II and runs toward
 The rule: **nothing is shown that the resort itself does not show.** `tools/verify_exists.py <id> <osm>` runs
 after `build_zones.py` and marks `hide: reason` on runs and lifts in resort.json; the app leaves hidden ones off the
 map, out of search, labels, on-trail detection and directions (lift tracking still knows them). Rules:
-- a run on the resort's list (`ok`) or under `confirm` in the official json is shown;
+- a run on the resort's list (`ok`) or under `confirm` {name, or "way <osm id>": where it was seen} in the official
+  json is shown;
 - an unlisted run is shown only as a linking piece (`unl`): its group of touching unlisted pieces joins listed runs or
   lifts at two separate places, or ends at a shown lift's bottom station, or is a park joined at one place. The app's
   run card says "Connecting piece: not named on the resort's trail list". Everything else unlisted is hidden;

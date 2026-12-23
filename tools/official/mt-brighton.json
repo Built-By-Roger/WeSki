@@ -45,5 +45,6 @@
  "notes": [
   "2026-12-22 hand check (map not rebuilt): every run on our map has the same symbol on the 2025-26 map; nothing changes. No newer map was found: mtbrighton.com refuses automated clients (its robots.txt answers with an error page), so it was not opened, and a web search found no 2026-27 map.",
   "Ryan's Run, Gasoline Alley and Sawtooth Ridge are drawn as blue runs with terrain-park features. They are not on our map; look at them again at the rebuild."
- ]
+ ],
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (the resort's site gives a web page in place of robots.txt); the ratings stay as they are"
 }

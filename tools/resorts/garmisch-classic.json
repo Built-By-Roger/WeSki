@@ -53,5 +53,16 @@
  ],
  "isolated_notes": {
   "Hausberg": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "extra_trails": [
+  {
+   "name": "Längenfelder Abfahrt I",
+   "pts": [
+    [11.061372, 47.448064],
+    [11.061965, 47.448059]
+   ],
+   "why": "45 m between ways 23940435 and 62090705: the resort's plan draws run 17 without a break (read 2026-12-23). Leave out if OpenStreetMap has the piece"
+  }
+ ],
+ "keep_traced": ["Längenfelder Abfahrt I"]
 }

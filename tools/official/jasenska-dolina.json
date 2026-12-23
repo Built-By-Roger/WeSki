@@ -1,0 +1,20 @@
+{
+ "source": "www.jasenskadolina.sk, winter map jasenska-dolina-zima-mapa-2025.pdf (runs 1 to 7, blue easy, red medium), read 2026-12-23; robots.txt open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "1095197434": 1,
+  "1095197440": 1,
+  "1237502771": 2,
+  "1237502772": 1,
+  "1095197435": 1,
+  "1095197436": 1,
+  "1095197437": 1,
+  "1095197438": 1,
+  "1095197439": 1
+ },
+ "way_ratings_note": "1095197434 is run 1 (blue), 1237502771 the red top of run 3, 1095197440 its blue lower part, 1237502772 run 4 (blue). The short pieces at the two baby lifts are run 2 (blue). 1095197435 to 1095197439 are pieces of run 2, blue on the resort's map.",
+ "changes": [],
+ "not_on_map_note": "The red runs 5, 6 and 7 at the Lehota lift (F on the map) are not on our map; the lift is."
+}

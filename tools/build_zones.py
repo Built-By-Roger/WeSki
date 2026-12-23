@@ -228,6 +228,7 @@ if official:
                 T["c"], T["d"], T["ok"] = int(c), official_ratings.COLOUR_LEVEL[int(c)], True
     # "way_levels": {"<osm way id>": level}: a harder level the list's colour does not carry (an expert tree run the
     # resort draws black), kept while the colour stays the resort's; only ever raises (official_ratings.way_level)
+    official_ratings.check_way_levels(R["id"], R["trails"], official)
     for T in R["trails"]:
         if official_ratings.way_level(T, official):
             count["level kept by way_levels"] = count.get("level kept by way_levels", 0) + 1

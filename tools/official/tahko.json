@@ -47,7 +47,17 @@
    "source": "tahko.com slope table 2026-12-22: 21 Lännen Kierros, red, 350 m long, 61 m high; the interactive map feed of 2026-12-15 also has it red. OpenStreetMap has it black; one run of this name on both.",
    "date": "2026-12-22",
    "method": "list"
+  },
+  {
+   "run": "Lännen Kierros",
+   "way": "49782673",
+   "from": 3,
+   "to": 2,
+   "source": "tahko.com run table: 21 Lännen Kierros, red. The entry above has the old number scale",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
   }
  ],
- "runs_note": "Hand check 2026-12-22: all 22 coloured runs of the resort's slope table agree with this list. Not on the table but in the map feed: Hukkaputki (now a numbered cross-over s1), Itäväylä, Länsiväylä, Liukuri, Lännen Kuja, Taivaskanava, Villilänsi. Mustapekka (black in OpenStreetMap) is on neither: kept black, not hidden. Several listed runs (Turistirinne, Syöksyrinne, Jehun Jyrkkä, Pitkä Tahko, Mini Mountain, Lännen Lyhyt, Lännen Helppo) have no line of that name; OpenStreetMap draws those slopes unnamed, and they are not named without a clear match."
+ "runs_note": "Hand check 2026-12-22: all 22 coloured runs of the resort's slope table agree with this list. Not on the table but in the map feed: Hukkaputki (now a numbered cross-over s1), Itäväylä, Länsiväylä, Liukuri, Lännen Kuja, Taivaskanava, Villilänsi. Mustapekka (black in OpenStreetMap) is on neither: kept black, not hidden. Several listed runs (Turistirinne, Syöksyrinne, Jehun Jyrkkä, Pitkä Tahko, Mini Mountain, Lännen Lyhyt, Lännen Helppo) have no line of that name; OpenStreetMap draws those slopes unnamed, and they are not named without a clear match.",
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }
