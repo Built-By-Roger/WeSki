@@ -135,5 +135,10 @@
   "777324298": 2,
   "30284878": 3
  },
- "way_ratings_note": "2026-12-22: the runs in `changes`, by way id. the same two runs as in `changes`, by way id, so that the live map can be corrected while it still has OpenStreetMap's names: 748405241 is the resort's Talabfahrt Skiroute Aschau (a ski route), 563462049 the lowest piece of the Stephan Eberharter Goldpiste (black). The runs called only 13, 15 and 5 on our map are rated by way id too, because the leaflet uses 13 and 5 in more than one colour (13 is red and black at the Wedelexpress, blue in Hochfügen); ratings unchanged."
+ "way_ratings_note": "2026-12-22: the runs in `changes`, by way id. the same two runs as in `changes`, by way id, so that the live map can be corrected while it still has OpenStreetMap's names: 748405241 is the resort's Talabfahrt Skiroute Aschau (a ski route), 563462049 the lowest piece of the Stephan Eberharter Goldpiste (black). The runs called only 13, 15 and 5 on our map are rated by way id too, because the leaflet uses 13 and 5 in more than one colour (13 is red and black at the Wedelexpress, blue in Hochfügen); ratings unchanged.",
+ "keep_live": {
+  "564077147": 3,
+  "1145433612": 2
+ },
+ "keep_live_note": "Fun Line Hochfügen stays black and red as on the live map: the resort's map draws blue there but prints no name to match."
 }

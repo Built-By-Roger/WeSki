@@ -173,5 +173,9 @@
  "notes": [
   "2026-12-22 hand check: every name and number compared with both resort sources. 2D Weiden is on the printed table only (blue). Nothing gets easier.",
   "Marchner 2 (143758043) is red on ours; the resort lists only 28 Marchner, blue: red is kept, the harder."
- ]
+ ],
+ "keep_live": {
+  "143758043": 2
+ },
+ "keep_live_note": "Marchner 2 stays red as on the live map: the resort lists only 28 Marchner, blue, and does not say that this line is part of it."
 }

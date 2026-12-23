@@ -6,7 +6,8 @@ usage: python3 tools/bulk/on_lists.py <id>:<way>[:<name on our map>] ... [--no-f
 
 Prints per branch the rating the list gives by name, by number or by way, and every sentence that mentions the way. Exit code 1
 when a list rates one of the runs. "no file" on every branch: nobody has read a list. An unnamed run can still be settled by
-place: read "runs_note" of the file."""
+place: that is written per way in "way_ratings" (source and date: the file's own, or "way_sources"), as a guess in
+"unconfirmed", or in "keep_live" when nothing settles it."""
 import json
 import os
 import re
@@ -21,12 +22,13 @@ REFS = ["main"] + [f"claude/hand-check-{b}" for b in ("ne2", "ne1", "ny", "aeria
 
 
 def rating(o, way, name):
-    """The rating a ratings file gives a run, None when it does not settle it (a way listed as unconfirmed is a guess)."""
+    """The rating a ratings file gives a run, None when it does not settle it: a way under "unconfirmed" is a guess, and one
+    under "keep_live" was looked at and only keeps its live colour."""
     if name:
         hit = official_ratings.lookup(o)(name) or official_ratings.by_number(o, name)
         if hit:
             return hit[0]
-    if way in (o.get("unconfirmed") or {}):
+    if any(way in (o.get(k) or {}) for k in ("unconfirmed", "keep_live")):
         return None
     if way in (o.get("way_ratings") or {}):
         return o["way_ratings"][way]
@@ -59,6 +61,9 @@ def main(argv):
             found += v is not None
             print(f"  {', '.join(where)}: {'not settled' if v is None else f'RATED {v}'} (scheme {o.get('scheme', 'levels')}, "
                   f"{len(o.get('runs', {}))} runs listed{', partial' if o.get('partial') else ''}); {o.get('source', '')[:140]}")
+            for k in ("unconfirmed", "keep_live"):
+                if way in (o.get(k) or {}):
+                    print(f"      {k}: {o[k][way]}")
             for m in re.findall(rf'[^.;"]*\b{re.escape(way)}\b[^.;"]*', text):
                 if m.strip() != way:
                     print(f"      {m.strip()}")
