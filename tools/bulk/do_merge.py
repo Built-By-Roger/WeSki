@@ -242,6 +242,17 @@ def twelve():
     edit("hakuba-happo-one", happo)
 
 
+def doubles():
+    """Second lines of a harder run, raised on the live map (double-lines-ne2.md): kept at that level."""
+    for rid, ways, run in (("planai-hochwurzen", {"172672379": 3, "1009649559": 3}, "Skiweg zur Jagerabfahrt (1583795215, black)"),
+                           ("rifflsee", {"133135169": 2}, "Rifflsee Talabfahrt (712552152, red)")):
+        def put(o, ways=ways, run=run):
+            o.setdefault("way_ratings", {}).update(ways)
+            text = f"{', '.join(ways)}: second line of {run}, matched by position (double-lines-ne2.md, 2026-12-23)"
+            o["way_ratings_note"] = f"{o['way_ratings_note']} {text}" if o.get("way_ratings_note") else text
+        edit(rid, put)
+
+
 # --- the checks ---
 
 def tree(ref):
@@ -330,6 +341,7 @@ def main(argv):
     check_one_sided()
     run(sys.executable, "tools/bulk/merge_sources.py")
     twelve()
+    doubles()
     say(f"merge_sources.py run, {pins()} pins and the twelve open runs written")
     git("rm", "-q", "--ignore-unmatch", *ONCE, "tools/bulk/do_merge.json")
     check_json()

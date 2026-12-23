@@ -88,6 +88,15 @@
    "source": "infosnow.ch Anzère report 2026-12-22: 42 Les Masques inférieur, black icon",
    "date": "2026-12-22",
    "method": "OpenStreetMap's 105 m 'Les Masques' piece starts at the bottom of 'Les Masques inférieur' and runs on to the base; matched to it by position; harder, one read is enough"
+  },
+  {
+   "run": "Les Masques supérieur",
+   "way": "1027640246",
+   "from": 2,
+   "to": 3,
+   "source": "infosnow.ch Anzère report 2026-12-22: Les Masques supérieur, black icon",
+   "date": "2026-12-23",
+   "method": "second line of the same run, matched by position; harder"
   }
  ],
  "lifts": [
@@ -109,5 +118,9 @@
   "Anzère - Tsalan - Pas de Maimbré": "the map's 'Anzère - Intermédiaire - Pas de Maimbré' gondola (OpenStreetMap names the middle station Intermédiaire)",
   "Tapis Pas de Maimbré": "one of the map's two La Cuvette carpets at Pas de Maimbré (La Cuvette 1 / 2); which is which is not settled",
   "Tapis Magic La Cuvette Red": "the other La Cuvette carpet at Pas de Maimbré (La Cuvette 1 / 2)"
- }
+ },
+ "way_ratings": {
+  "1027640246": 3
+ },
+ "way_ratings_note": "1027640246 is a second line, within 1 m, of Les Masques supérieur (1130588557), which the resort's report has black"
 }

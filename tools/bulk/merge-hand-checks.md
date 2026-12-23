@@ -64,8 +64,9 @@ index f081acb8..f387b718 100644
 The pull request's checks read the live maps, so they stay red until these maps are live. Once they are live, main's own
 checks fail until the merge: push and merge directly after each other.
 
-- Forty-two maps; the builds are in the table in `hand-check-priority.md`. In `preview/data` (37): cranmore-mountain, bansko, blafjoll, brigels-waltensburg-andiast-brigels-walt, brimacombe, brunni-holzegg-rotenflue, burchen-torbel, coronet-peak, eaglecrest, espace-cambre-d-aze, estacio-d-esqui-i-muntanya-vallter-2000, forni-di-sopra, gerardmer, glencoe-mountain, gubaha, hafjell, hemavan, heuberg-arena-walmendingerhorn, hochkossen-unterberghorn, hornerbahn-bolsterlang, kiroro, kittelfjall, las-araucarias-formerly-llaima, le-semnoz, leukerbad-torrent, meiringen-hasliberg, montcalm, mount-kato, norefjell, oc-bjelasnica-zoi-84, planai-hochwurzen, resort-leningrad, roc-d-enfer, selwyn-snow, shymbulak, skiarena-steibis, yongpyong.
-- Only in `preview/saved` (5), to be copied to `preview/data` first: brandnertal-brand-burserberg, furano, kals-matrei,
+- Forty-two maps; the builds are in the table in `hand-check-priority.md`. In `preview/data` (36): cranmore-mountain, bansko, blafjoll, brigels-waltensburg-andiast-brigels-walt, brimacombe, brunni-holzegg-rotenflue, burchen-torbel, coronet-peak, eaglecrest, espace-cambre-d-aze, estacio-d-esqui-i-muntanya-vallter-2000, forni-di-sopra, gerardmer, glencoe-mountain, gubaha, hafjell, hemavan, heuberg-arena-walmendingerhorn, hochkossen-unterberghorn, hornerbahn-bolsterlang, kiroro, kittelfjall, las-araucarias-formerly-llaima, le-semnoz, leukerbad-torrent, meiringen-hasliberg, montcalm, mount-kato, norefjell, oc-bjelasnica-zoi-84, resort-leningrad, roc-d-enfer, selwyn-snow, shymbulak, skiarena-steibis, yongpyong.
+- Only in `preview/saved` (6), to be copied to `preview/data` first: brandnertal-brand-burserberg, furano, kals-matrei,
+  planai-hochwurzen (`preview/data` holds the corrected live map meanwhile),
   resort-hebei-504760, szczyrk-mountain.
 - Do not push the `preview/saved` copies of alta-snowbird, black-mountain (on hold), lookout-pass, nassfeld-mokrine,
   brixen-plose-plose-di-bressanone-brixen, cima-piazzi-san-colombano,
