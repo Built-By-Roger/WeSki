@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { Router } from '../src/routing.js';
 import { wayOnWarning } from '../src/routesteps.js';
 import { Guide } from '../src/voice.js';
@@ -17,7 +18,7 @@ const map = (withPath) => {
   ].map((e) => ({ ...e, pts: [...nodes[e.a].slice(0, 2), ...nodes[e.b].slice(0, 2)] }));
   return {
     trails: [{ id: 0, name: 'Meadow', d: 0 }, { id: 1, name: 'Wall', d: 2 }, { id: 2, name: 'Path', d: 0 }],
-    lifts: [{ id: 0, name: 'Summit Chair', dur: 400 }], graph: { nodes, edges },
+    lifts: [{ id: 0, name: 'Summit Chair', dur: 400 }], graph: { nodes: nodes.map((n) => [...n]), edges },
   };
 };
 const metres = (m) => `${Math.round(m)} m`;
@@ -50,5 +51,88 @@ describe('the way on from a destination (#665)', () => {
     const nav = { route, name: 'Hut', fresh: true, wayOn: { title: 'x', text: 'y' } };
     expect(g.update(nav, 5).join(' ')).toMatch(/Caution: the way on from Hut is above your limit\./);
     expect(g.update({ ...nav, fresh: true }, 5).join(' ')).not.toMatch(/way on/);
+  });
+  // a short harder piece must not win over a long easy way: Vail's Lionshead Catwalk, 358 m of Born Free against 1.2 km
+  const detour = (wall, extra = {}) => {
+    const M = map(false);
+    M.graph.edges[2].len = wall;
+    M.graph.edges.push({ a: 2, b: 0, k: 'p', r: 2, len: 9000, pts: M.graph.edges[2].pts });
+    Object.assign(M.trails[1], extra);
+    return M;
+  };
+  it('a long easy way counts, even where a short harder one is quicker', () => {
+    const M = detour(60, { d: 1 }), r = new Router(M);
+    expect(r.route({ node: 2 }, { node: 0 }, green).over.length).toBe(1);       // an ordinary route takes the short one
+    const w = r.wayOn({ node: 2 }, green);
+    expect(w.over).toEqual([]);
+    expect(w.steps.map((s) => s.name)).toEqual(['Path']);
+    expect(wayOnWarning(M, w, 0, metres)).toBe(null);
+  });
+  it('the easy way is not counted when it is closed', () => {
+    const M = detour(60, { d: 1 });
+    expect(new Router(M).wayOn({ node: 2 }, { ...green, closed: new Set(['t2']) }).over.map((s) => s.name)).toEqual(['Wall']);
+  });
+  it('a way inside the limit that climbs or is a long walk does not take the warning away', () => {
+    const M = detour(60, { d: 1 }), e = M.graph.edges.at(-1);
+    M.graph.nodes.push([600, 300, 1265]);                                       // 15 m above the place, then down
+    e.a = 3; M.graph.edges.push({ a: 3, b: 2, k: 'p', r: 2, len: 500, pts: [600, 300, 300, 600] });
+    expect(new Router(M).wayOn({ node: 2 }, green).over.map((s) => s.name)).toEqual(['Wall']);
+    const W = map(false), walk = (len) => { W.trails[1].d = 1; W.graph.edges[3] = { a: 2, b: 0, k: 'w', bi: true, len, pts: [300, 600, 0, 0] }; W.graph.edges[2].len = 5; return new Router(W).wayOn({ node: 2 }, green).over.length; };
+    expect([walk(90), walk(400)]).toEqual([0, 1]);
+  });
+  it('less than 10 m above the limit is no warning', () => {
+    const at = (len) => { const M = map(false); M.graph.edges[2].len = len; return wayOnWarning(M, new Router(M).wayOn({ node: 2 }, green), 0, metres); };
+    expect(at(9)).toBe(null);
+    expect(at(11).text).toContain('11 m above your limit');
+  });
+  it('riding a two-way chair down is no easy way on, riding a gondola down is', () => {
+    const two = (kind, rise) => { const M = map(false); if (rise) M.graph.nodes[1][2] = M.graph.nodes[0][2] + rise; Object.assign(M.lifts[0], { kind }); M.graph.edges[0].bi = true; return new Router(M).wayOn({ node: 1 }, green).over.map((s) => s.name); };
+    expect(two('chair')).toEqual(['Wall']);
+    expect(two('gondola')).toEqual([]);
+    expect(two('chair', 5)).toEqual([]);                                        // nearly level: a link, as Park City's Flatiron
+  });
+  it('the warning stays when the only way on ends at the top of a two-way chair', () => {
+    const M = map(false);                                                       // Hut's black run now ends at the chair's top
+    M.graph.nodes[2][2] = 1450; M.graph.edges.splice(1, 1);
+    M.lifts[0].kind = 'chair'; M.graph.edges[0].bi = true; M.graph.edges[1].b = 1;
+    const w = new Router(M).wayOn({ node: 2 }, green);
+    expect(w.over.map((s) => s.name)).toEqual(['Wall']);
+    expect(wayOnWarning(M, w, 0, metres).text).toContain('Wall');
+  });
+  // the way on is a made-up join (#657), 70 m long and as steep as a black
+  const joined = (easy, extra = {}, drop = 50) => {
+    const M = map(false), n = M.graph.nodes;
+    n.push([300, 530, 1200]);
+    Object.assign(M.trails[1], { d: 0 }, extra);
+    M.graph.edges[2] = { a: 3, b: 0, k: 'p', r: 1, len: 600, pts: [300, 530, 0, 0] };
+    M.graph.edges.push({ a: 2, b: 3, k: 'x', r: -1, len: 70, bi: false, pts: [300, 600, 300, 530] });
+    if (easy) M.graph.edges.push({ a: 2, b: 0, k: 'p', r: 2, len: 9000, pts: [300, 600, 0, 0] });
+    const geo = { elev: (x, y) => (Math.abs(x - 300) < 1 && y >= 530 && y <= 600 ? 1200 + (y - 530) * (drop / 70)
+      : 1200 + 300 * Math.sin(x / 7)) };                                         // the rest too rough to cut across
+    return { M, r: new Router(M, geo) };
+  };
+  it('a steep link is named as one, on the screen and aloud', () => {
+    const { M, r } = joined(false), w = r.wayOn({ node: 2 }, green), W = wayOnWarning(M, w, 0, metres);
+    expect(w.over.map((s) => s.kind)).toEqual(['join']);
+    expect(W.text).toBe('From there to the nearest lift, the way on includes 70 m above your limit: a link off the marked runs (Black).');
+    const said = new Guide(metres).update({ route: r.route({ node: 1 }, { node: 2 }, green), name: 'Hut', fresh: true, wayOn: W }, 5).join(' ');
+    expect(said).toContain('the way on from Hut is above your limit');
+    expect(said).not.toMatch(/null|undefined/);
+  });
+  it('a steep link that counts as the blue-black run beside it has a level too', () => {
+    const { M, r } = joined(false, { d: 1, bb: true });
+    const w = r.wayOn({ node: 2 }, { ...green, maxDiff: 1 });
+    w.over = w.over.concat({ kind: 'join', name: null, lvl: 1.5, dist: 20 });
+    expect(wayOnWarning(M, w, 1, metres).text).toContain('a link off the marked runs (Black)');
+  });
+  it('a steep link is no way inside the limit: a longer easy run counts', () => {
+    const { M, r } = joined(true, {}, 40), w = r.wayOn({ node: 2 }, green);
+    expect(r.route({ node: 2 }, { node: 0 }, green).over.map((s) => s.kind)).toEqual(['join']);   // an ordinary route takes the link
+    expect(w.over).toEqual([]);
+    expect(w.steps.map((s) => s.name)).toEqual(['Path']);
+    expect(wayOnWarning(M, w, 0, metres)).toBe(null);
+  });
+  it('the panel keeps the warning at the destination, where the skier has to leave', () => {
+    expect(readFileSync('src/main.js', 'utf8')).toMatch(/if \(nav\.wayOn && r\) html \+=/);
   });
 });

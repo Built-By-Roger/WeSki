@@ -28,6 +28,9 @@ export const NOT_FOR_SKIERS = /tubing|\btubes?\s+(tow|lift|carpet|park|hill|conv
 const ALSO_SKIERS = /ski|connect|beginner|verbindung|anfänger|übungs/i;
 const SURFACE_KINDS = new Set(['carpet', 'surface']);
 const DRAG_DOWN_GRADE = 0.1;
+const LEVEL_RISE = 25, LEVEL_GRADE = 0.05;   // a two-way chairlift below both is a link (Park City's Flatiron), not a ride down
+// a way inside the limit takes the "way on" warning away only when it asks for no more than this (metres)
+const EASY_CLIMB = 10, EASY_WALK = 100;
 export function notForSkiers(L) {
   return !!L && SURFACE_KINDS.has(L.kind) && NOT_FOR_SKIERS.test(L.name || '') && !ALSO_SKIERS.test(L.name || '');
 }
@@ -285,6 +288,7 @@ export class Router {
     if (e.k === 'l' && opts.closed?.has('l' + e.r)) return 'closed';
     // runs not on the resort's own map (often ungroomed, unpatrolled) only when the skier asks for them
     if (e.k === 'p' && !opts.unofficial && this.resort.trails[e.r]?.unof) return 'unofficial';
+    if (opts.within && this.over(e, opts)) return 'above the limit';   // only wayOn() asks for this
     return null;
   }
 
@@ -310,6 +314,12 @@ export class Router {
   splits(r, opts) {
     const seats = this.resort.lifts[r].seats;
     return opts.group > 1 && seats > 0 && seats < opts.group;
+  }
+
+  /** Does going back along this lift mean riding a chairlift down? Not on a nearly level one: that is a link between two places. */
+  chairDown(e) {
+    const rise = Math.abs(this.nodes[e.b][2] - this.nodes[e.a][2]);
+    return this.resort.lifts[e.r].kind === 'chair' && (rise >= LEVEL_RISE || rise > LEVEL_GRADE * e.len);
   }
 
   /** Is this edge a trail harder than the skier's chosen maximum? */
@@ -359,8 +369,9 @@ export class Router {
       }
       const over = (j.lvl ?? joinLevel(j.pitch)) - (opts.maxDiff ?? 3);
       if (over <= 0) return { t, c: t, up: 0, band: -1 };
-      // a long join steeper than every run it links is left out; any other counts like a run above the limit
-      if (j.len > JOIN_LONG && j.harder !== false) return null;
+      // a long join steeper than every run it links is left out; any other counts like a run above the limit, which
+      // wayOn() leaves out when it asks for a way inside the limit
+      if (opts.within || (j.len > JOIN_LONG && j.harder !== false)) return null;
       return { t, c: t * OVER_PENALTY * 4 ** (over - 1), up: 0, band: -1 };
     }
     // a trail
@@ -434,7 +445,16 @@ export class Router {
    */
   wayOn(place, opts = {}) {
     const r = this._withinClimb(place, { anyLift: true }, opts);
-    return r.ok ? r : null;
+    if (!r.ok) {
+      // only the top of a chairlift is left: still no easy way on, but the runs to it must not go unsaid
+      const top = this._withinClimb(place, { anyLift: true, chairTops: true }, opts);
+      return top.ok ? top : null;
+    }
+    if (!r.over.length) return r;
+    // the quickest way can take a short harder run where a long easy one goes round: ask once more for that one
+    const easy = this._withinClimb(place, { anyLift: true }, { ...opts, within: true });
+    const walk = easy.ok ? easy.steps.reduce((n, s) => n + (s.kind === 'walk' || s.kind === 'offwalk' ? s.dist : 0), 0) : 0;
+    return easy.ok && !easy.over.length && easy.climb <= EASY_CLIMB && walk <= EASY_WALK ? easy : r;
   }
 
   _withinClimb(from, to, opts) {
@@ -519,7 +539,7 @@ export class Router {
       for (const o of this.out[at.n]) {
         if (at.up >= leastUp[o.to]) continue;
         const e = this.edges[o.e];
-        if (this.blocked(e, opts)) continue;
+        if (this.blocked(e, opts) || (to.anyLift && e.k === 'l')) continue;   // the way on ends at the first lift
         const m = this.leg(e, o.rev, e.len, opts);
         if (m) seed(o.to, at.c + m.c, at.up + upOf(m), { from: at, e: o.e, rev: o.rev });
       }
@@ -547,10 +567,11 @@ export class Router {
         via(e.b, this.leg(e, true, e.len - s.along, opts), e.len);
       });
     } else if (to.anyLift) {
-      // any lift that is not closed: its bottom station, or either end of a two-way lift
+      // any lift that is not closed: its bottom station, or either end of a two-way one. Not the top of a two-way chair
+      // (unless it is nearly level): few let skiers ride down, so it counts only when wayOn() finds nothing else.
       for (const e of this.edges) {
         if (e.k !== 'l' || this.blocked(e, opts)) continue;
-        for (const n of e.bi ? [e.a, e.b] : [e.a]) {
+        for (const n of e.bi && (to.chairTops || !this.chairDown(e)) ? [e.a, e.b] : [e.a]) {
           const at = settled[n]?.[0];
           if (at) offer({ at, cost: at.c, up: at.up, tail: null });
         }
