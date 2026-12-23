@@ -1109,4 +1109,8 @@ export default {
   2772: "Todos los caminos desde allí hasta un remonte usan un remonte o una pista marcados como cerrados.",
   2773: "Con tus ajustes y cierres actuales no hay camino desde allí hasta un remonte.",
   2774: "Atención: la app no encuentra camino desde {0} hasta un remonte.",
+  2775: "tramo a pie empinado",
+  2776: "puede ser empinado en algunos puntos",
+  2777: "Atención: tramo a pie empinado.",
+  2778: "Este camino puede ser empinado en algunos puntos.",
 };

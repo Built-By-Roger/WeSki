@@ -116,6 +116,11 @@ the warning stays on screen at the destination; it is asked again only when the 
 or the closures change. When no lift can be reached at all (a run that ends in a valley, say) it says that instead, with
 the reason `Router.whyNoWayOn` finds: closures alone, the skier's settings (perhaps with closures), or the map itself.
 
+**Steep walks.** A walk inside a route is measured along its line (`Router._steepOn`, steepest 30 m, up or down, walks of
+20 m and more). From 30 degrees on, or 25 with a green limit, the step says so in the list and aloud: "steep walk" when
+the steep part lies on a straight link the build made up, "may be steep in places" when it lies on a mapped path only,
+because the heights beside a building or a road cut can deceive. No way is refused or changed for it.
+
 **Ski joins (#657).** Where a run stops short of the next run or lift, the build adds a straight "ski join" (graph
 edge `k: 'x'`). Directions measure each join on the terrain along its whole line (`Router._joinProfile`: height every
 5 m, climb each way, steepest 30 m as `tools/steepness.py` measures a run) and never treat it as a listed run:

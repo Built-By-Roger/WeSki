@@ -58,3 +58,10 @@ export function noWayOnWarning(why) {
   }[why];
   return text ? { title: t('No way on from there'), text: text(), none: true } : null;   // none: for the voice, see Guide
 }
+
+/** What a steep walk (Router: step.steepOn) says in the list of steps and aloud, or null. strong: shown as a warning. */
+export function walkNote(s) {
+  if (s.steepOn === 'link') return { text: t('steep walk'), say: t('Caution: steep walk.'), strong: true };
+  if (s.steepOn === 'path') return { text: t('may be steep in places'), say: t('This path may be steep in places.'), strong: false };
+  return null;
+}

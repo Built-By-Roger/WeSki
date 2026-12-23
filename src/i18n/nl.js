@@ -1109,4 +1109,8 @@ export default {
   2772: "Elke weg van daar naar een lift gaat over een lift of piste die als gesloten is gemarkeerd.",
   2773: "Met je huidige instellingen en afsluitingen is er geen weg van daar naar een lift.",
   2774: "Let op: de app vindt geen weg van {0} naar een lift.",
+  2775: "steil stuk lopen",
+  2776: "kan plaatselijk steil zijn",
+  2777: "Let op: steil stuk lopen.",
+  2778: "Dit pad kan plaatselijk steil zijn.",
 };

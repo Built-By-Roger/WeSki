@@ -6,6 +6,7 @@ const GPS_SLACK = 15;    // metres: GPS fixes arrive about a second late and a f
 const PREP_S = 25;       // early "in 300 feet…" heads-up
 
 import { t, speechLang, onLangChange } from './i18n.js';
+import { walkNote } from './routesteps.js';
 
 /** A lift step's text, with where to get off when that is not the top (config lift_unloading). */
 export const getOff = (s, ride) => (s.off ? t('{0}, get off at the middle station', ride) : ride);
@@ -57,7 +58,7 @@ export class Guide {
     if (!r || !r.steps.length) return out;
     const steps = r.steps, id = (i) => `${steps.length - i}:${steps[i].kind}:${steps[i].name}`;
     const cur = steps[0], next = steps[1], left = cur.dist, v = Math.max(speed || 0, 1);
-    const caution = (s) => (s.over ? ' ' + t('Caution: that is above your limit.') : '');
+    const caution = (s) => { const w = walkNote(s); return (s.over ? ' ' + t('Caution: that is above your limit.') : '') + (w ? ' ' + w.say : ''); };
     if (nav.fresh) {
       this.said.add('now:' + id(0));
       const mins = Math.max(1, Math.round(r.time / 60));
