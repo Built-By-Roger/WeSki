@@ -223,7 +223,7 @@ Lift ends (13): village links, railway stops and mid-stations. The other doubles
 
 ## Rebuild queue: joins to check once directions judge them (#657)
 
-With #657 directions measure a made-up join on the ground. These runs then lose their only way in or out, so each needs the resort's own map (or list) looked at next: a real way goes into the config as a link, otherwise it stays closed.
+With #657 directions measure a made-up join on the ground. These runs then lose their only way in or out, so each needs the resort's own map (or list) looked at next: where the map shows a run, draw the run; otherwise a link in the config with a written confirmation (`links_confirmed`: date and map); with no way on the map it stays closed.
 
 - **Kronplatz**: Ried to the lift Ried (251 m, up to 33 degrees, climbs 23 m). Green and blue skiers get no route; black and expert skiers get a walk. First in the queue.
 - **Mount Washington**: 20 runs behind Eagle Express to Paydirt (1,014 m, climbs 57 m). Closed for everyone but experts. Looked up on 2026-12-23 on the resort's own 2024-25 trail map (mountwashington.ca, alpine-2025-trail-map.pdf): that join is in the wrong place. The Gold Rush Glades (Paydirt, Gold Digger, The Miner, Midas, Bonanza) start on the ridge at the top of the Boomerang chair, which the map puts at 1,495 m. Our chair runs on over the ridge to its far station by Sunset (1,359 m) with no place to get off on top. At the next rebuild: a stop where the chair crosses the ridge (75% of the way from the Outback base, 1,482 m on our terrain; Dingo, Gateway Glades and Boomerang start within 40 m of it), a link from there to Paydirt as a hike (346 m, climbs 18 m), and `Eagle Express (top)` to Paydirt and to Gold Digger taken out. Still to confirm from the resort: that skiers get off on the ridge, from both sides.
@@ -239,6 +239,28 @@ All 1,346 mountains were compared on 2026-12-23 (live maps copied at 08:23 to 08
 - **Up to black**: Sierra-at-Tahoe (Rerun, in: the link from Castle in our config, 599 m, climbs 45 m; OpenStreetMap starts Rerun 600 m short of its real start, so draw the missing part).
 - **Green and blue**: Leysin (way 98297884, in, 167 m), Obersaxen (Surcuolm - Valata, in, 330 m), Kampenwand (way 29384170, in: from the lift Steinlinglift, 193 m).
 - **Longer or harder trips, no run lost**: Les 7 Laux (La biche to Coulemelle was skied uphill, 46 m of climb in 100 m; green skiers now get 1.3 km above their level instead) and Saint-Léger-les-Mélèzes (Les Champets to Noire de Tanchit, 28 m of climb in 78 m; 92 m above the level). Look for the real way back.
+
+### Looked up on the resorts' own maps (2026-12-23)
+
+Rating-checked mountains only. Wolf Creek, Leysin and Kampenwand are not checked yet and wait; Kirkwood, Crested Butte and Big Sky refuse us. Read by eye once, except Mission Ridge (twice).
+
+| Mountain | Map read | A real way? | At the next rebuild |
+| --- | --- | --- | --- |
+| Kronplatz | 2026-27, kronplatz.com | Yes: run 16 (Ried) is printed right up to lift 112 (Ried) at Percha | Draw the last 250 m of Ried to the lift at Ried's own level (red). If it cannot be traced, a confirmed link from Ried to the lift. The 23 m climb is probably the ground model at the road or railway: check it |
+| Solitude | 2026-27, solitudemountain.com | Yes: a marked traverse, "access to expert terrain only, no hiking above traverse", from the gate by the Summit Express top to Prince of Wales and on to Boundary Chutes | Draw the traverse, double black, marked approximate |
+| Pra Loup | 2026-27, praloup.ski | Yes: the red Perdrix runs from the top of the Ubaguets chair to Les Agneliers, in two branches low down. Our Fouines starts in mid-slope, 280 m below that lift top | Draw the missing upper part, red. The Pra Loup map says Perdrix where OpenStreetMap says Fouines: settle the name first |
+| Alyeska | 2020, alyeskaresort.com | Partly: High Traverse goes through a gate into Max's Traverse, with open double black slopes below (The Fan, Marshall's Meadows, Hourglass) and no printed line down | Draw The Fan as an approximate double black run from Max's Traverse. Not the straight join to Corkscrew. Until then the end stays closed |
+| Les 7 Laux | 2022 file, les7laux.com | Yes, and already on our map: blue Coulemelle from the top of the Grand Cerf lift | Nothing. The closed join only led uphill |
+| Obersaxen | the resort's live map (infosnow.ch) | No: run 34 (Surcuolm - Valata) starts at Surcuolm village, joined to no other run | Nothing. Really cut off, right as it is |
+| Snowbasin | 2025-26, snowbasin.com | No: Mt. Ogden Bowl is expert terrain entered through gates from Mt. Ogden Bowl Road; nothing is printed into its top 164 m | Nothing. The rest of the bowl is still reached from the road |
+| Arizona Snowbowl | 2025-26, snowbowl.ski | No: only a dotted hiking route up the ridge | Nothing. Rustler, Upper Sundance and Ship Rocks stay closed |
+| Mission Ridge | 2022, missionridge.com | No: the ridge is a hiking route from the Windy Ridge gate to the mast on Microwave and ends there | Cut Windy Ridge/Microwave Traverse back to the top of Bowl 4 (the last 1,040 m go). Level raised from black to double black, see its file in `tools/official` |
+| Sierra-at-Tahoe | 2024, sierraattahoe.com | No: Rerun starts alone below Huckleberry Bowl, which is unpatrolled, double black and entered through gates | Take the link from Castle to Rerun out of the config |
+| Crystal Mountain | none | Not known: the site answers with a bot-protection page | No permitted source. Stays closed |
+| Saint-Léger-les-Mélèzes | none | Not known: one site refuses automated readers in robots.txt, the other two could not be reached | No permitted source. Stays closed |
+| Mammoth | not read yet | Waiting for the address of the 2026-27 brochure | Starr Chute; and the green way from Round Robin, Spring Canyon and Ginger Bread to Canyon Express |
+
+As far as the eye can tell, no run of ours is drawn inside an area these maps mark as closed. At Alyeska, Solitude and Mission Ridge they mark some; Solitude's closure by Cathedral Cirque is already hidden.
 
 With "runs not on the resort's own map" turned on, more runs are cut off, because their only way in was such a join: Telluride (Westlake, Lakeview, Dihedral Face, Dihedral Chute, Pee-Wee's Big Adventure, Mountain Quail), Crystal Mountain (A-Basin) and about 20 more at Big Sky.
 
