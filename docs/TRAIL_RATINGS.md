@@ -200,6 +200,15 @@ refused by the proxy for that host): every Orelle run already matched OpenStreet
 run at the rating the live map has, for a run the resort's list does not cover that a fresh OpenStreetMap download
 would make easier. `build_zones.py` applies it after the list; put the reason in `keep_live_note`.
 
+## Keeping a harder level under the resort's colour (2026-12-23)
+
+On a colour list a black run gets level 2. Where a resort's hardest class also covers ungroomed tree runs that
+OpenStreetMap rates expert (level 3), `"way_levels": {"<OpenStreetMap way id>": level}` in `tools/official/<id>.json`
+keeps that harder level while the colour stays the resort's: directions read the level, so a skier with the default
+limit is warned. It only ever raises a level. `build_zones.py` applies it after the list and `keep_live`, and
+`tools/correct_live.py` reads it too. Put the reason in `way_levels_note`: the build stops without it, and on a level
+outside 0 to 3. First use: Madarao's twelve tree and powder runs (#650).
+
 ## A rating the resort's map does not settle (2026-12-22)
 
 `"unconfirmed": {"<OpenStreetMap way id>": "reason"}` beside a `way_ratings` entry keeps the harder reading but shows the
