@@ -25,13 +25,40 @@
    "to": 2,
    "source": "Iwatake's own snow field course map (iwatake-mountain-resort.com, 2025-26 edition) and its course list with levels 1 to 5, read 2026-12-23; the map draws View A and View B with two black diamonds, North green (list: 2 of 5, kept intermediate), and the unnamed long Sunny Valley green (list: 5 of 5, not settled, so not named here)",
    "date": "2026-12-23"
+  },
+  {
+   "run": "unnamed (Sunny Valley)",
+   "way": "454682853",
+   "from": 0,
+   "to": 2,
+   "source": "the resort's course list, level 5 of 5 (its map draws it green)",
+   "date": "2026-12-23",
+   "method": "two current resort sources disagree and the line is steep for green; marked as a guess"
+  },
+  {
+   "run": "unnamed (Sunny Valley)",
+   "way": "454682867",
+   "from": 0,
+   "to": 2,
+   "source": "the resort's course list, level 5 of 5 (its map draws it green)",
+   "date": "2026-12-23",
+   "method": "two current resort sources disagree and the line is steep for green; marked as a guess"
   }
  ],
  "notes": [
-  "2026-12-23: Sunny Valley (サニーバレー, 3,300 m, no name on our map: 454682853 upper part to 454682867 lower part) is level 5 in the resort's list but green on its map, whose text calls it a \"3300m long beginner course\". Green kept."
+  "2026-12-23: Sunny Valley (サニーバレー, 3,300 m, no name on our map: 454682853 upper part, 454682867 lower part). The list's numbers are difficulty: they rise with the steepest slope it prints (East 1 and North 2 at 17 degrees, White Ribbon 4 at 26), and its 5 is the odd one (24 degrees, 11 on average). The map draws it green and calls it a \"3300m long beginner course\". The number may be a slip, but the line has 29 % and 31 % over 50 m, so both parts are red, one level harder, as a guess."
  ],
  "way_ratings": {
   "454682859": 2
  },
- "way_ratings_note": "454682859 (450 m, from the top of the Rai Pair at 855 m, between that lift and Kamo 1) is the red line the resort's own course map draws there; two readers, the second without knowing our colours, 2026-12-23. 454682865 (335 m, 843 to 770 m) is not drawn as a run: it lies on an unmarked strip in the closed forest below the green run (likely, one reader); confirmed as a closed area on the resort's 2025-26 plan and its 2026-27 web map (閉鎖区域), so left out (`drop_ways` in the config)."
+ "way_ratings_note": "454682859 (450 m, from the top of the Rai Pair at 855 m, between that lift and Kamo 1) is the red line the resort's own course map draws there; two readers, the second without knowing our colours, 2026-12-23. 454682865 (335 m, 843 to 770 m) is not drawn as a run: it lies on an unmarked strip in the closed forest below the green run (likely, one reader); confirmed as a closed area on the resort's 2025-26 plan and its 2026-27 web map (閉鎖区域), so left out (`drop_ways` in the config).",
+ "keep_live": {
+  "454682853": 2,
+  "454682867": 2
+ },
+ "unconfirmed": {
+  "454682853": "Sunny Valley: green on the course map ('beginner course'), 5 of 5 on the course list; 29 % and 31 % over 50 m on our terrain, so shown one level harder as a guess",
+  "454682867": "Sunny Valley: green on the course map ('beginner course'), 5 of 5 on the course list; 29 % and 31 % over 50 m on our terrain, so shown one level harder as a guess"
+ },
+ "keep_live_note": "454682853 and 454682867 (Sunny Valley): see unconfirmed. Red until the resort says what is right."
 }
