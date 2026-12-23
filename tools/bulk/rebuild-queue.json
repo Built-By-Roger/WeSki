@@ -237,6 +237,40 @@
   "names": {},
   "gaps": [
    "257132904"
+  ],
+  "drop_joins": [
+   {
+    "ends": [
+     [
+      242846662,
+      [
+       6.94312,
+       45.708565
+      ]
+     ],
+     [
+      257129518,
+      [
+       6.943967,
+       45.708545
+      ]
+     ]
+    ],
+    "reason": "50 of 66 m on ground over 35 degrees, up to 42; a drawn way goes round",
+    "source": "the terrain and our own lines, no resort map"
+   }
+  ],
+  "no_join": [
+   [
+    [
+     6.94312,
+     45.708565
+    ],
+    [
+     6.943967,
+     45.708545
+    ]
+   ]
   ]
  },
  "rosa-khutor": {
@@ -812,6 +846,18 @@
     "1027700518",
     "1027700522"
    ]
+  ],
+  "no_join": [
+   [
+    [
+     7.401954,
+     46.326273
+    ],
+    [
+     7.400917,
+     46.32609
+    ]
+   ]
   ]
  },
  "borovets": {
@@ -999,7 +1045,156 @@
    "66344921",
    "876334345"
   ],
-  "needs": "getting off a lift partway (the counterpart of lift_boarding)"
+  "needs": "getting off a lift partway (the counterpart of lift_boarding)",
+  "join_levels": [
+   {
+    "ends": [
+     [
+      1357135028,
+      [
+       -125.296209,
+       49.752443
+      ]
+     ],
+     [
+      1368457985,
+      [
+       -125.292891,
+       49.756318
+      ]
+     ]
+    ],
+    "reason": "89 of 493 m on ground over 35 degrees, up to 42; part of the only way on",
+    "source": "the terrain and our own lines, no resort map",
+    "level": 3
+   },
+   {
+    "ends": [
+     [
+      1357135028,
+      [
+       -125.296209,
+       49.752443
+      ]
+     ],
+     [
+      894671700,
+      [
+       -125.304241,
+       49.759935
+      ]
+     ]
+    ],
+    "reason": "70 of 1014 m on ground over 35 degrees, up to 41; part of the only way on",
+    "source": "the terrain and our own lines, no resort map",
+    "level": 3
+   },
+   {
+    "ends": [
+     [
+      66339704,
+      [
+       -125.304616,
+       49.755136
+      ]
+     ],
+     [
+      1359488020,
+      [
+       -125.299,
+       49.762914
+      ]
+     ]
+    ],
+    "reason": "80 of 955 m on ground over 35 degrees, up to 36; part of the only way on",
+    "source": "the terrain and our own lines, no resort map",
+    "level": 3
+   },
+   {
+    "ends": [
+     [
+      1359468009,
+      [
+       -125.295054,
+       49.752698
+      ]
+     ],
+     [
+      1560744562,
+      [
+       -125.29477,
+       49.753986
+      ]
+     ]
+    ],
+    "reason": "48 of 145 m on ground over 35 degrees, up to 41; part of the only way on",
+    "source": "the terrain and our own lines, no resort map",
+    "level": 3
+   },
+   {
+    "ends": [
+     [
+      1560744208,
+      [
+       -125.301751,
+       49.758285
+      ]
+     ],
+     [
+      769199967,
+      [
+       -125.30099,
+       49.75787
+      ]
+     ]
+    ],
+    "reason": "54 of 72 m on ground over 35 degrees, up to 37; part of the only way on",
+    "source": "the terrain and our own lines, no resort map",
+    "level": 3
+   },
+   {
+    "ends": [
+     [
+      769199968,
+      [
+       -125.296255,
+       49.760904
+      ]
+     ],
+     [
+      1562608183,
+      [
+       -125.295808,
+       49.760761
+      ]
+     ]
+    ],
+    "reason": "36 of 36 m on ground over 35 degrees, up to 36; part of the only way on",
+    "source": "the terrain and our own lines, no resort map",
+    "level": 3
+   },
+   {
+    "ends": [
+     [
+      769199967,
+      [
+       -125.296792,
+       49.761222
+      ]
+     ],
+     [
+      769199968,
+      [
+       -125.296511,
+       49.760828
+      ]
+     ]
+    ],
+    "reason": "48 of 48 m on ground over 35 degrees, up to 38; part of the only way on",
+    "source": "the terrain and our own lines, no resort map",
+    "level": 3
+   }
+  ]
  },
  "palisades-tahoe": {
   "splits": [],
@@ -1028,6 +1223,199 @@
      39.148622
     ]
    ]
+  ],
+  "join_levels": [
+   {
+    "ends": [
+     [
+      249144529,
+      [
+       -120.238495,
+       39.184386
+      ]
+     ],
+     [
+      9000000002,
+      [
+       -120.237462,
+       39.183952
+      ]
+     ]
+    ],
+    "reason": "65 of 101 m on ground over 35 degrees, up to 41; part of the only way on",
+    "source": "the terrain and our own lines, no resort map",
+    "level": 3
+   },
+   {
+    "ends": [
+     [
+      1572074652,
+      [
+       -120.255061,
+       39.191471
+      ]
+     ],
+     [
+      9000000013,
+      [
+       -120.255205,
+       39.190476
+      ]
+     ]
+    ],
+    "reason": "56 of 111 m on ground over 35 degrees, up to 37; part of the only way on",
+    "source": "the terrain and our own lines, no resort map",
+    "level": 3
+   },
+   {
+    "ends": [
+     [
+      9000000002,
+      [
+       -120.23713,
+       39.185396
+      ]
+     ],
+     [
+      1572074657,
+      [
+       -120.237653,
+       39.185602
+      ]
+     ]
+    ],
+    "reason": "51 of 51 m on ground over 35 degrees, up to 45; part of the only way on",
+    "source": "the terrain and our own lines, no resort map",
+    "level": 3
+   },
+   {
+    "ends": [
+     [
+      9000000013,
+      [
+       -120.254739,
+       39.190004
+      ]
+     ],
+     [
+      9000000012,
+      [
+       -120.25518,
+       39.189502
+      ]
+     ]
+    ],
+    "reason": "34 of 67 m on ground over 35 degrees, up to 43; part of the only way on",
+    "source": "the terrain and our own lines, no resort map",
+    "level": 3
+   },
+   {
+    "ends": [
+     [
+      9000000028,
+      [
+       -120.243454,
+       39.149641
+      ]
+     ],
+     [
+      909851430,
+      [
+       -120.24321,
+       39.150461
+      ]
+     ]
+    ],
+    "reason": "28 of 94 m on ground over 35 degrees, up to 39; part of the only way on",
+    "source": "the terrain and our own lines, no resort map",
+    "level": 3
+   },
+   {
+    "ends": [
+     [
+      452731566,
+      [
+       -120.243249,
+       39.148273
+      ]
+     ],
+     [
+      452731582,
+      [
+       -120.242547,
+       39.148384
+      ]
+     ]
+    ],
+    "reason": "27 of 62 m on ground over 35 degrees, up to 43; part of the only way on",
+    "source": "the terrain and our own lines, no resort map",
+    "level": 3
+   },
+   {
+    "ends": [
+     [
+      9000000028,
+      [
+       -120.243454,
+       39.149641
+      ]
+     ],
+     [
+      452731582,
+      [
+       -120.2428,
+       39.149474
+      ]
+     ]
+    ],
+    "reason": "51 of 60 m on ground over 35 degrees, up to 40; part of the only way on",
+    "source": "the terrain and our own lines, no resort map",
+    "level": 3
+   },
+   {
+    "ends": [
+     [
+      9000000028,
+      [
+       -120.243472,
+       39.149556
+      ]
+     ],
+     [
+      452731582,
+      [
+       -120.2428,
+       39.149474
+      ]
+     ]
+    ],
+    "reason": "50 of 59 m on ground over 35 degrees, up to 42; part of the only way on",
+    "source": "the terrain and our own lines, no resort map",
+    "kind": "walk, level downhill only",
+    "level": 3
+   },
+   {
+    "ends": [
+     [
+      452731578,
+      [
+       -120.24428,
+       39.148871
+      ]
+     ],
+     [
+      9000000028,
+      [
+       -120.243488,
+       39.148905
+      ]
+     ]
+    ],
+    "reason": "43 of 69 m on ground over 35 degrees, up to 51; part of the only way on",
+    "source": "the terrain and our own lines, no resort map",
+    "kind": "walk, level downhill only",
+    "level": 3
+   }
   ]
  },
  "planai-hochwurzen": {
@@ -1168,6 +1556,28 @@
    [
     "130309764",
     "256810884"
+   ]
+  ],
+  "no_join": [
+   [
+    [
+     7.272446,
+     46.098545
+    ],
+    [
+     7.271932,
+     46.098103
+    ]
+   ],
+   [
+    [
+     7.272446,
+     46.098545
+    ],
+    [
+     7.27196,
+     46.098089
+    ]
    ]
   ]
  },
@@ -1495,6 +1905,63 @@
   ],
   "reach": [
    "1330305274"
+  ],
+  "join_levels": [
+   {
+    "ends": [
+     [
+      62226909,
+      [
+       -120.418101,
+       47.284426
+      ]
+     ],
+     [
+      1330305275,
+      [
+       -120.415307,
+       47.287225
+      ]
+     ]
+    ],
+    "reason": "48 of 376 m on ground over 35 degrees, up to 36; part of the only way on",
+    "source": "the terrain and our own lines, no resort map",
+    "level": 3
+   }
+  ],
+  "drop_joins": [
+   {
+    "ends": [
+     [
+      42016931,
+      [
+       -120.411833,
+       47.27651
+      ]
+     ],
+     [
+      63849498,
+      [
+       -120.410958,
+       47.277276
+      ]
+     ]
+    ],
+    "reason": "36 of 108 m on ground over 35 degrees, up to 36; a drawn way goes round",
+    "source": "the terrain and our own lines, no resort map"
+   }
+  ],
+  "no_join": [
+   [
+    [
+     -120.411833,
+     47.27651
+    ],
+    [
+     -120.410958,
+     47.277276
+    ]
+   ]
   ]
  },
  "alpental": {
@@ -1585,6 +2052,18 @@
     [
      15.503132,
      65.26391
+    ]
+   ]
+  ],
+  "no_join": [
+   [
+    [
+     15.469288,
+     65.258008
+    ],
+    [
+     15.469875,
+     65.257179
     ]
    ]
   ]
@@ -1681,6 +2160,28 @@
   "gaps": [
    "820205614",
    "970386255"
+  ],
+  "no_join": [
+   [
+    [
+     6.807994,
+     45.569756
+    ],
+    [
+     6.806917,
+     45.56984
+    ]
+   ],
+   [
+    [
+     6.811435,
+     45.572353
+    ],
+    [
+     6.81055,
+     45.571842
+    ]
+   ]
   ]
  },
  "serre-chevalier": {
@@ -1755,6 +2256,71 @@
   "names": {},
   "gaps": [
    "1563629998"
+  ],
+  "join_levels": [
+   {
+    "ends": [
+     [
+      1563629998,
+      [
+       -106.800645,
+       37.459045
+      ]
+     ],
+     [
+      1563630001,
+      [
+       -106.798258,
+       37.45721
+      ]
+     ]
+    ],
+    "reason": "59 of 293 m on ground over 35 degrees, up to 40; part of the only way on",
+    "source": "the terrain and our own lines, no resort map",
+    "level": 3
+   },
+   {
+    "ends": [
+     [
+      1563630002,
+      [
+       -106.797692,
+       37.457264
+      ]
+     ],
+     [
+      1563630003,
+      [
+       -106.795937,
+       37.456971
+      ]
+     ]
+    ],
+    "reason": "47 of 159 m on ground over 35 degrees, up to 38; part of the only way on",
+    "source": "the terrain and our own lines, no resort map",
+    "level": 3
+   },
+   {
+    "ends": [
+     [
+      1563630003,
+      [
+       -106.795639,
+       37.457139
+      ]
+     ],
+     [
+      1563630005,
+      [
+       -106.792759,
+       37.455744
+      ]
+     ]
+    ],
+    "reason": "38 of 298 m on ground over 35 degrees, up to 44; part of the only way on",
+    "source": "the terrain and our own lines, no resort map",
+    "level": 3
+   }
   ]
  },
  "galibier-thabor": {
@@ -1786,7 +2352,71 @@
   "reach": [
    "41749537"
   ],
-  "needs": "a link from the foot of 30247772 to the Skitunnel, after the merge (ne2)"
+  "needs": "a link from the foot of 30247772 to the Skitunnel, after the merge (ne2)",
+  "drop_joins": [
+   {
+    "ends": [
+     [
+      28523291,
+      [
+       10.925811,
+       46.924396
+      ]
+     ],
+     [
+      30247772,
+      [
+       10.926921,
+       46.925011
+      ]
+     ]
+    ],
+    "reason": "27 of 109 m on ground over 35 degrees, up to 40; a drawn way goes round",
+    "source": "the terrain and our own lines, no resort map"
+   },
+   {
+    "ends": [
+     [
+      28523291,
+      [
+       10.925811,
+       46.924396
+      ]
+     ],
+     [
+      30247775,
+      [
+       10.926807,
+       46.925086
+      ]
+     ]
+    ],
+    "reason": "27 of 108 m on ground over 35 degrees, up to 40; a drawn way goes round",
+    "source": "the terrain and our own lines, no resort map"
+   }
+  ],
+  "no_join": [
+   [
+    [
+     10.925811,
+     46.924396
+    ],
+    [
+     10.926921,
+     46.925011
+    ]
+   ],
+   [
+    [
+     10.925811,
+     46.924396
+    ],
+    [
+     10.926807,
+     46.925086
+    ]
+   ]
+  ]
  },
  "crystal-mountain": {
   "splits": [],
@@ -1874,6 +2504,18 @@
   "names": {},
   "gaps": [
    "1343237649"
+  ],
+  "no_join": [
+   [
+    [
+     -72.634675,
+     45.282548
+    ],
+    [
+     -72.635037,
+     45.283111
+    ]
+   ]
   ]
  },
  "whiteface": {
@@ -1902,6 +2544,40 @@
   "names": {},
   "gaps": [
    "27089384"
+  ],
+  "drop_joins": [
+   {
+    "ends": [
+     [
+      309920436,
+      [
+       140.415775,
+       38.167926
+      ]
+     ],
+     [
+      488304957,
+      [
+       140.414975,
+       38.168661
+      ]
+     ]
+    ],
+    "reason": "45 of 108 m on ground over 35 degrees, up to 39; a drawn way goes round",
+    "source": "the terrain and our own lines, no resort map"
+   }
+  ],
+  "no_join": [
+   [
+    [
+     140.415775,
+     38.167926
+    ],
+    [
+     140.414975,
+     38.168661
+    ]
+   ]
   ]
  },
  "kirkwood-mountain": {
@@ -1973,6 +2649,50 @@
   "reach": [
    "534348107",
    "534348119"
+  ],
+  "join_levels": [
+   {
+    "ends": [
+     [
+      662529036,
+      [
+       -119.878168,
+       39.320222
+      ]
+     ],
+     [
+      534348112,
+      [
+       -119.878607,
+       39.32052
+      ]
+     ]
+    ],
+    "reason": "25 of 50 m on ground over 35 degrees, up to 38; part of the only way on",
+    "source": "the terrain and our own lines, no resort map",
+    "level": 3
+   },
+   {
+    "ends": [
+     [
+      534348120,
+      [
+       -119.883152,
+       39.319834
+      ]
+     ],
+     [
+      534348119,
+      [
+       -119.883854,
+       39.320022
+      ]
+     ]
+    ],
+    "reason": "64 of 64 m on ground over 35 degrees, up to 42; part of the only way on",
+    "source": "the terrain and our own lines, no resort map",
+    "level": 3
+   }
   ]
  },
  "revelstoke-mountain": {
@@ -1982,6 +2702,29 @@
   "names": {},
   "gaps": [
    "172832480"
+  ],
+  "join_levels": [
+   {
+    "ends": [
+     [
+      392716058,
+      [
+       -118.104582,
+       50.969915
+      ]
+     ],
+     [
+      373396441,
+      [
+       -118.104532,
+       50.971545
+      ]
+     ]
+    ],
+    "reason": "38 of 181 m on ground over 35 degrees, up to 44; part of the only way on",
+    "source": "the terrain and our own lines, no resort map",
+    "level": 3
+   }
   ]
  },
  "mt-spokane": {
@@ -2009,6 +2752,70 @@
   "names": {},
   "gaps": [
    "408436786"
+  ],
+  "drop_joins": [
+   {
+    "ends": [
+     [
+      256851149,
+      [
+       -72.222845,
+       45.309306
+      ]
+     ],
+     [
+      406210441,
+      [
+       -72.222722,
+       45.31021
+      ]
+     ]
+    ],
+    "reason": "37 of 101 m on ground over 35 degrees, up to 42; a drawn way goes round",
+    "source": "the terrain and our own lines, no resort map"
+   },
+   {
+    "ends": [
+     [
+      256851149,
+      [
+       -72.222845,
+       45.309306
+      ]
+     ],
+     [
+      406210441,
+      [
+       -72.223159,
+       45.310149
+      ]
+     ]
+    ],
+    "reason": "35 of 97 m on ground over 35 degrees, up to 44; a drawn way goes round",
+    "source": "the terrain and our own lines, no resort map"
+   }
+  ],
+  "no_join": [
+   [
+    [
+     -72.222845,
+     45.309306
+    ],
+    [
+     -72.222722,
+     45.31021
+    ]
+   ],
+   [
+    [
+     -72.222845,
+     45.309306
+    ],
+    [
+     -72.223159,
+     45.310149
+    ]
+   ]
   ]
  },
  "ragged": {
@@ -2375,7 +3182,129 @@
      7.729503,
      45.937389
     ]
+   ],
+   [
+    [
+     7.770062,
+     46.017294
+    ],
+    [
+     7.770014,
+     46.016468
+    ]
+   ],
+   [
+    [
+     7.770917,
+     46.016882
+    ],
+    [
+     7.770655,
+     46.016352
+    ]
+   ],
+   [
+    [
+     7.770917,
+     46.016882
+    ],
+    [
+     7.770689,
+     46.015968
+    ]
+   ],
+   [
+    [
+     7.769861,
+     46.016472
+    ],
+    [
+     7.769914,
+     46.017378
+    ]
    ]
+  ],
+  "drop_joins": [
+   {
+    "ends": [
+     [
+      null,
+      [
+       7.770062,
+       46.017294
+      ]
+     ],
+     [
+      28541393,
+      [
+       7.770014,
+       46.016468
+      ]
+     ]
+    ],
+    "reason": "28 of 92 m on ground over 35 degrees, up to 37; a drawn way goes round",
+    "source": "the terrain and our own lines, no resort map"
+   },
+   {
+    "ends": [
+     [
+      171854364,
+      [
+       7.770917,
+       46.016882
+      ]
+     ],
+     [
+      28541393,
+      [
+       7.770655,
+       46.016352
+      ]
+     ]
+    ],
+    "reason": "27 of 62 m on ground over 35 degrees, up to 45; a drawn way goes round",
+    "source": "the terrain and our own lines, no resort map"
+   },
+   {
+    "ends": [
+     [
+      171854364,
+      [
+       7.770917,
+       46.016882
+      ]
+     ],
+     [
+      28541393,
+      [
+       7.770689,
+       46.015968
+      ]
+     ]
+    ],
+    "reason": "19 of 103 m on ground over 35 degrees, up to 45; a drawn way goes round",
+    "source": "the terrain and our own lines, no resort map"
+   },
+   {
+    "ends": [
+     [
+      28541393,
+      [
+       7.769861,
+       46.016472
+      ]
+     ],
+     [
+      171854366,
+      [
+       7.769914,
+       46.017378
+      ]
+     ]
+    ],
+    "reason": "18 of 101 m on ground over 35 degrees, up to 37; a drawn way goes round",
+    "source": "the terrain and our own lines, no resort map"
+   }
   ]
  },
  "areches-beaufort": {
@@ -2506,6 +3435,1251 @@
     [
      11.754021,
      46.537768
+    ]
+   ]
+  ]
+ },
+ "bridger-bowl": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "join_levels": [
+   {
+    "ends": [
+     [
+      810027782,
+      [
+       -110.926897,
+       45.815079
+      ]
+     ],
+     [
+      810373243,
+      [
+       -110.927636,
+       45.813786
+      ]
+     ]
+    ],
+    "reason": "97 of 155 m on ground over 35 degrees, up to 42; part of the only way on",
+    "source": "the terrain and our own lines, no resort map",
+    "level": 3
+   }
+  ]
+ },
+ "st-anton-st-christoph-stuben": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "join_levels": [
+   {
+    "ends": [
+     [
+      441154331,
+      [
+       10.259341,
+       47.135861
+      ]
+     ],
+     [
+      92734999,
+      [
+       10.259615,
+       47.135065
+      ]
+     ]
+    ],
+    "reason": "64 of 91 m on ground over 35 degrees, up to 47; part of the only way on",
+    "source": "the terrain and our own lines, no resort map",
+    "level": 3
+   }
+  ]
+ },
+ "powder-mountain": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "join_levels": [
+   {
+    "ends": [
+     [
+      1385466291,
+      [
+       -111.791817,
+       41.391231
+      ]
+     ],
+     [
+      1385466292,
+      [
+       -111.790194,
+       41.393954
+      ]
+     ]
+    ],
+    "reason": "49 of 331 m on ground over 35 degrees, up to 37; part of the only way on",
+    "source": "the terrain and our own lines, no resort map",
+    "level": 3
+   }
+  ]
+ },
+ "mt-norquay": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "drop_joins": [
+   {
+    "ends": [
+     [
+      23259693,
+      [
+       -115.611872,
+       51.199475
+      ]
+     ],
+     [
+      23302524,
+      [
+       -115.611215,
+       51.199009
+      ]
+     ]
+    ],
+    "reason": "52 of 69 m on ground over 35 degrees, up to 39; a drawn way goes round",
+    "source": "the terrain and our own lines, no resort map"
+   },
+   {
+    "ends": [
+     [
+      23302524,
+      [
+       -115.611215,
+       51.199009
+      ]
+     ],
+     [
+      23302401,
+      [
+       -115.611286,
+       51.199313
+      ]
+     ]
+    ],
+    "reason": "20 of 34 m on ground over 35 degrees, up to 39; a drawn way goes round",
+    "source": "the terrain and our own lines, no resort map"
+   },
+   {
+    "ends": [
+     [
+      1463601932,
+      [
+       -115.61128,
+       51.19927
+      ]
+     ],
+     [
+      23302524,
+      [
+       -115.611215,
+       51.199009
+      ]
+     ]
+    ],
+    "reason": "23 of 29 m on ground over 35 degrees, up to 39; a drawn way goes round",
+    "source": "the terrain and our own lines, no resort map"
+   }
+  ],
+  "no_join": [
+   [
+    [
+     -115.611872,
+     51.199475
+    ],
+    [
+     -115.611215,
+     51.199009
+    ]
+   ],
+   [
+    [
+     -115.611215,
+     51.199009
+    ],
+    [
+     -115.611286,
+     51.199313
+    ]
+   ],
+   [
+    [
+     -115.61128,
+     51.19927
+    ],
+    [
+     -115.611215,
+     51.199009
+    ]
+   ]
+  ]
+ },
+ "sasquatch-mountain": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "drop_joins": [
+   {
+    "ends": [
+     [
+      894701602,
+      [
+       -121.933677,
+       49.39122
+      ]
+     ],
+     [
+      990999521,
+      [
+       -121.931876,
+       49.393292
+      ]
+     ]
+    ],
+    "reason": "49 of 265 m on ground over 35 degrees, up to 40; a drawn way goes round",
+    "source": "the terrain and our own lines, no resort map"
+   }
+  ],
+  "no_join": [
+   [
+    [
+     -121.933677,
+     49.39122
+    ],
+    [
+     -121.931876,
+     49.393292
+    ]
+   ]
+  ]
+ },
+ "sierra-at-tahoe": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "join_levels": [
+   {
+    "ends": [
+     [
+      256671378,
+      [
+       -120.062997,
+       38.800404
+      ]
+     ],
+     [
+      256671420,
+      [
+       -120.057107,
+       38.8032
+      ]
+     ]
+    ],
+    "reason": "49 of 599 m on ground over 35 degrees, up to 42; part of the only way on",
+    "source": "the terrain and our own lines, no resort map",
+    "level": 3
+   }
+  ]
+ },
+ "l-alpe-du-grand-serre": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "drop_joins": [
+   {
+    "ends": [
+     [
+      213145947,
+      [
+       5.845389,
+       45.008289
+      ]
+     ],
+     [
+      1442204438,
+      [
+       5.845881,
+       45.009145
+      ]
+     ]
+    ],
+    "reason": "47 of 103 m on ground over 35 degrees, up to 45; a drawn way goes round",
+    "source": "the terrain and our own lines, no resort map"
+   }
+  ],
+  "no_join": [
+   [
+    [
+     5.845389,
+     45.008289
+    ],
+    [
+     5.845881,
+     45.009145
+    ]
+   ]
+  ]
+ },
+ "peyragudes": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "drop_joins": [
+   {
+    "ends": [
+     [
+      49845521,
+      [
+       0.456176,
+       42.774657
+      ]
+     ],
+     [
+      217589650,
+      [
+       0.457446,
+       42.774904
+      ]
+     ]
+    ],
+    "reason": "45 of 108 m on ground over 35 degrees, up to 42; a drawn way goes round",
+    "source": "the terrain and our own lines, no resort map"
+   }
+  ],
+  "no_join": [
+   [
+    [
+     0.456176,
+     42.774657
+    ],
+    [
+     0.457446,
+     42.774904
+    ]
+   ]
+  ]
+ },
+ "kicking-horse": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "drop_joins": [
+   {
+    "ends": [
+     [
+      31289145,
+      [
+       -117.06964,
+       51.289993
+      ]
+     ],
+     [
+      86573420,
+      [
+       -117.069524,
+       51.290824
+      ]
+     ]
+    ],
+    "reason": "37 of 93 m on ground over 35 degrees, up to 40; a drawn way goes round",
+    "source": "the terrain and our own lines, no resort map"
+   }
+  ],
+  "no_join": [
+   [
+    [
+     -117.06964,
+     51.289993
+    ],
+    [
+     -117.069524,
+     51.290824
+    ]
+   ]
+  ]
+ },
+ "wildcat-mountain": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "join_levels": [
+   {
+    "ends": [
+     [
+      250194059,
+      [
+       -71.229473,
+       44.259618
+      ]
+     ],
+     [
+      9000000001,
+      [
+       -71.228338,
+       44.260717
+      ]
+     ]
+    ],
+    "reason": "38 of 152 m on ground over 35 degrees, up to 36; part of the only way on",
+    "source": "the terrain and our own lines, no resort map",
+    "level": 3
+   }
+  ]
+ },
+ "mountain-high": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "join_levels": [
+   {
+    "ends": [
+     [
+      26663265,
+      [
+       -117.679395,
+       34.370911
+      ]
+     ],
+     [
+      330801163,
+      [
+       -117.680853,
+       34.371266
+      ]
+     ]
+    ],
+    "reason": "37 of 140 m on ground over 35 degrees, up to 37; part of the only way on",
+    "source": "the terrain and our own lines, no resort map",
+    "level": 3
+   }
+  ]
+ },
+ "courchevel-meribel": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "drop_joins": [
+   {
+    "ends": [
+     [
+      254838887,
+      [
+       6.61376,
+       45.408378
+      ]
+     ],
+     [
+      103163759,
+      [
+       6.612516,
+       45.40829
+      ]
+     ]
+    ],
+    "reason": "36 of 98 m on ground over 35 degrees, up to 38; a drawn way goes round",
+    "source": "the terrain and our own lines, no resort map"
+   }
+  ],
+  "no_join": [
+   [
+    [
+     6.61376,
+     45.408378
+    ],
+    [
+     6.612516,
+     45.40829
+    ]
+   ]
+  ]
+ },
+ "fernie-alpine": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "drop_joins": [
+   {
+    "ends": [
+     [
+      35035190,
+      [
+       -115.112574,
+       49.444635
+      ]
+     ],
+     [
+      893953092,
+      [
+       -115.112843,
+       49.445549
+      ]
+     ]
+    ],
+    "reason": "28 of 103 m on ground over 35 degrees, up to 37; a drawn way goes round",
+    "source": "the terrain and our own lines, no resort map"
+   },
+   {
+    "ends": [
+     [
+      1512765008,
+      [
+       -115.118814,
+       49.462042
+      ]
+     ],
+     [
+      1512765009,
+      [
+       -115.118807,
+       49.462937
+      ]
+     ]
+    ],
+    "reason": "27 of 100 m on ground over 35 degrees, up to 40; a drawn way goes round",
+    "source": "the terrain and our own lines, no resort map"
+   }
+  ],
+  "no_join": [
+   [
+    [
+     -115.112574,
+     49.444635
+    ],
+    [
+     -115.112843,
+     49.445549
+    ]
+   ],
+   [
+    [
+     -115.118814,
+     49.462042
+    ],
+    [
+     -115.118807,
+     49.462937
+    ]
+   ]
+  ]
+ },
+ "mt-hood-meadows": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "drop_joins": [
+   {
+    "ends": [
+     [
+      51654098,
+      [
+       -121.671879,
+       45.343909
+      ]
+     ],
+     [
+      159605468,
+      [
+       -121.671227,
+       45.344624
+      ]
+     ]
+    ],
+    "reason": "28 of 94 m on ground over 35 degrees, up to 36; a drawn way goes round",
+    "source": "the terrain and our own lines, no resort map"
+   }
+  ],
+  "no_join": [
+   [
+    [
+     -121.671879,
+     45.343909
+    ],
+    [
+     -121.671227,
+     45.344624
+    ]
+   ]
+  ]
+ },
+ "raurisertal": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "drop_joins": [
+   {
+    "ends": [
+     [
+      244628743,
+      [
+       12.979578,
+       47.229137
+      ]
+     ],
+     [
+      472322822,
+      [
+       12.980661,
+       47.229699
+      ]
+     ]
+    ],
+    "reason": "28 of 103 m on ground over 35 degrees, up to 36; a drawn way goes round",
+    "source": "the terrain and our own lines, no resort map"
+   }
+  ],
+  "no_join": [
+   [
+    [
+     12.979578,
+     47.229137
+    ],
+    [
+     12.980661,
+     47.229699
+    ]
+   ]
+  ]
+ },
+ "bad-kleinkirchheim": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "drop_joins": [
+   {
+    "ends": [
+     [
+      102685317,
+      [
+       13.745128,
+       46.849298
+      ]
+     ],
+     [
+      248905942,
+      [
+       13.745982,
+       46.84873
+      ]
+     ]
+    ],
+    "reason": "27 of 91 m on ground over 35 degrees, up to 39; a drawn way goes round",
+    "source": "the terrain and our own lines, no resort map"
+   },
+   {
+    "ends": [
+     [
+      102685320,
+      [
+       13.745569,
+       46.849223
+      ]
+     ],
+     [
+      248905942,
+      [
+       13.746088,
+       46.848791
+      ]
+     ]
+    ],
+    "reason": "27 of 62 m on ground over 35 degrees, up to 38; a drawn way goes round",
+    "source": "the terrain and our own lines, no resort map"
+   }
+  ],
+  "no_join": [
+   [
+    [
+     13.745128,
+     46.849298
+    ],
+    [
+     13.745982,
+     46.84873
+    ]
+   ],
+   [
+    [
+     13.745569,
+     46.849223
+    ],
+    [
+     13.746088,
+     46.848791
+    ]
+   ]
+  ]
+ },
+ "hinterstoder": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "drop_joins": [
+   {
+    "ends": [
+     [
+      1182112307,
+      [
+       14.163828,
+       47.691265
+      ]
+     ],
+     [
+      1366278381,
+      [
+       14.164943,
+       47.691718
+      ]
+     ]
+    ],
+    "reason": "27 of 98 m on ground over 35 degrees, up to 37; a drawn way goes round",
+    "source": "the terrain and our own lines, no resort map"
+   }
+  ],
+  "no_join": [
+   [
+    [
+     14.163828,
+     47.691265
+    ],
+    [
+     14.164943,
+     47.691718
+    ]
+   ]
+  ]
+ },
+ "jasna-low-tatras": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "join_levels": [
+   {
+    "ends": [
+     [
+      202740834,
+      [
+       19.584802,
+       48.962297
+      ]
+     ],
+     [
+      776359672,
+      [
+       19.584435,
+       48.962867
+      ]
+     ]
+    ],
+    "reason": "26 of 69 m on ground over 35 degrees, up to 40; part of the only way on",
+    "source": "the terrain and our own lines, no resort map",
+    "level": 3
+   }
+  ]
+ },
+ "valcianska-dolina": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "drop_joins": [
+   {
+    "ends": [
+     [
+      1094615648,
+      [
+       18.799653,
+       49.011566
+      ]
+     ],
+     [
+      1094615645,
+      [
+       18.799889,
+       49.012173
+      ]
+     ]
+    ],
+    "reason": "26 of 70 m on ground over 35 degrees, up to 37; a drawn way goes round",
+    "source": "the terrain and our own lines, no resort map"
+   },
+   {
+    "ends": [
+     [
+      1094615646,
+      [
+       18.79967,
+       49.011645
+      ]
+     ],
+     [
+      1094615645,
+      [
+       18.799889,
+       49.012173
+      ]
+     ]
+    ],
+    "reason": "17 of 61 m on ground over 35 degrees, up to 37; a drawn way goes round",
+    "source": "the terrain and our own lines, no resort map"
+   }
+  ],
+  "no_join": [
+   [
+    [
+     18.799653,
+     49.011566
+    ],
+    [
+     18.799889,
+     49.012173
+    ]
+   ],
+   [
+    [
+     18.79967,
+     49.011645
+    ],
+    [
+     18.799889,
+     49.012173
+    ]
+   ]
+  ]
+ },
+ "alpe-d-huez-grand-domaine": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "no_join": [
+   [
+    [
+     6.102966,
+     45.093844
+    ],
+    [
+     6.103741,
+     45.093212
+    ]
+   ]
+  ]
+ },
+ "artesina": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "no_join": [
+   [
+    [
+     7.738668,
+     44.267924
+    ],
+    [
+     7.737459,
+     44.268558
+    ]
+   ]
+  ]
+ },
+ "beijing-huaibei-international": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "no_join": [
+   [
+    [
+     116.645805,
+     40.446954
+    ],
+    [
+     116.646322,
+     40.44783
+    ]
+   ]
+  ]
+ },
+ "campiglio-dolomiti-di-brenta": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "no_join": [
+   [
+    [
+     10.80799,
+     46.173906
+    ],
+    [
+     10.809285,
+     46.173885
+    ]
+   ]
+  ]
+ },
+ "corvatsch-furtschellas": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "no_join": [
+   [
+    [
+     9.821388,
+     46.418034
+    ],
+    [
+     9.822699,
+     46.417979
+    ]
+   ]
+  ]
+ },
+ "diedamskopf": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "no_join": [
+   [
+    [
+     10.027679,
+     47.345338
+    ],
+    [
+     10.026387,
+     47.34492
+    ]
+   ]
+  ]
+ },
+ "folgaria-sciistica-folgaria": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "no_join": [
+   [
+    [
+     11.256157,
+     45.884468
+    ],
+    [
+     11.256437,
+     45.883606
+    ]
+   ],
+   [
+    [
+     11.256001,
+     45.884261
+    ],
+    [
+     11.256437,
+     45.883606
+    ]
+   ],
+   [
+    [
+     11.256001,
+     45.884261
+    ],
+    [
+     11.25671,
+     45.884047
+    ]
+   ]
+  ]
+ },
+ "hunter-mountain": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "no_join": [
+   [
+    [
+     -74.230371,
+     42.200617
+    ],
+    [
+     -74.229942,
+     42.199741
+    ]
+   ],
+   [
+    [
+     -74.230371,
+     42.200617
+    ],
+    [
+     -74.229632,
+     42.20036
+    ]
+   ]
+  ]
+ },
+ "la-plagne": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "no_join": [
+   [
+    [
+     6.661003,
+     45.499012
+    ],
+    [
+     6.662265,
+     45.49859
+    ]
+   ]
+  ]
+ },
+ "le-grand-massif": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "no_join": [
+   [
+    [
+     6.676595,
+     46.033703
+    ],
+    [
+     6.676728,
+     46.032975
+    ]
+   ]
+  ]
+ },
+ "les-7-laux": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "no_join": [
+   [
+    [
+     6.032459,
+     45.244577
+    ],
+    [
+     6.031464,
+     45.244723
+    ]
+   ],
+   [
+    [
+     6.030638,
+     45.257133
+    ],
+    [
+     6.031899,
+     45.257034
+    ]
+   ],
+   [
+    [
+     6.032459,
+     45.244577
+    ],
+    [
+     6.031932,
+     45.244689
+    ]
+   ]
+  ]
+ },
+ "serfaus-fiss-ladis": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "no_join": [
+   [
+    [
+     10.540371,
+     47.033395
+    ],
+    [
+     10.540123,
+     47.034358
+    ]
+   ]
+  ]
+ },
+ "silvretta-arena-ischgl-samnaun": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "no_join": [
+   [
+    [
+     10.311336,
+     46.95072
+    ],
+    [
+     10.312266,
+     46.950334
+    ]
+   ]
+  ]
+ },
+ "solitude": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "no_join": [
+   [
+    [
+     -111.601665,
+     40.613814
+    ],
+    [
+     -111.600979,
+     40.614622
+    ]
+   ]
+  ]
+ },
+ "stevens-pass": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "no_join": [
+   [
+    [
+     -121.079003,
+     47.739139
+    ],
+    [
+     -121.078262,
+     47.739483
+    ]
+   ],
+   [
+    [
+     -121.078892,
+     47.738958
+    ],
+    [
+     -121.078262,
+     47.739483
+    ]
+   ]
+  ]
+ },
+ "sundance": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "no_join": [
+   [
+    [
+     -111.59073,
+     40.38032
+    ],
+    [
+     -111.590448,
+     40.379513
+    ]
+   ],
+   [
+    [
+     -111.591195,
+     40.379504
+    ],
+    [
+     -111.590448,
+     40.379513
+    ]
+   ]
+  ]
+ },
+ "fendels": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "no_join": [
+   [
+    [
+     10.679238,
+     47.049278
+    ],
+    [
+     10.678386,
+     47.050001
+    ]
+   ]
+  ]
+ },
+ "branas": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "no_join": [
+   [
+    [
+     12.956287,
+     60.656742
+    ],
+    [
+     12.957288,
+     60.656654
+    ]
+   ]
+  ]
+ },
+ "raggal": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "no_join": [
+   [
+    [
+     9.838434,
+     47.204183
+    ],
+    [
+     9.837861,
+     47.204372
     ]
    ]
   ]

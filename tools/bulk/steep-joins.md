@@ -8,8 +8,9 @@ Measured on the 1,187 of the 1,346 live maps whose terrain was on disk, with the
   Tried from the lifts within 2.5 km, to the run at the join's end and to the lifts within 2.5 km, at level black only.
 - Below: the worst of the 107, with 40 m or more over 35° and a fall of 70 % or more over 30 m. First the 13 that lead only to
   easy runs (or red ones in Europe), then the rest. Palisades Tahoe (Keyhole Slopes to South Face) is left out: it has a corrected copy.
-- The straight line is what was measured. The first eight mountains were looked at: in each a drawn run goes round, and corrected
-  copies without the join are on the preview (section 11 of `rebuild-queue.md`). The others have not been looked at.
+- The straight line is what was measured. All 107 have since been looked at (this session and ne2): where a drawn
+  run goes round, a corrected copy has no join; where the join is the only way on, it keeps a level of its own, so that
+  directions warn. Mountain by mountain: section 11 of `rebuild-queue.md`; ne2's part and the 11 left alone: `steep-joins-ne2.md`.
 - All 107 with their coordinates: `steep-joins.json`.
 - The cure is the planned change to the directions (made-up joins measured on the ground, issue #657).
 
