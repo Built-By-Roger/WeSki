@@ -36,7 +36,9 @@ skier whose limit covers them, and say "way not confirmed". The real way has to 
 
 Measure a join's climb on the way over the ground that climbs least before removing it for its climb: aerial found
 Deer Valley's 50 m to be 9 m, Alta's 18 m to be 2 m and Wolf Creek's 18 to 28 m to be 8 to 11 m; Montgenèvre's 34 m stays.
-The Palisades Tahoe joins are judged in rows 465 to 469 of the same queue.
+The Palisades Tahoe joins are judged in rows 465 to 469 of the same queue. Two of them are the only way in today, so
+neither is simply taken out: Lone Pine to Knob Hill is replaced by the way over 906204551, as a walk (Knob Hill is
+reached from Lake View), and Keyhole Slopes to South Face by the High Traverse, which is in the config now.
 
 ## The worst twenty
 

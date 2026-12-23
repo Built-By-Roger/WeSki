@@ -42,6 +42,11 @@
  ],
  "links": [
   [
+   "trail:High Traverse (bottom)",
+   "trail:South Face",
+   "hike"
+  ],
+  [
    "Alpine Bowl (top)",
    "trail:D7",
    "hike"
@@ -665,6 +670,23 @@
     [-120.243454, 39.149641]
    ],
    "why": "2026-12-15: on the resort's own trail report (mtnpowder feed, black) but removed from OpenStreetMap that day (changeset 193338861, one mapper, hours old). A named run the resort shows is not dropped on one source: the line is the one OpenStreetMap had until then (way 452731580), kept by hand until the edit is reviewed."
+  },
+  {
+   "name": "High Traverse",
+   "pts": [
+    [-120.246091, 39.148932],
+    [-120.245507, 39.148679],
+    [-120.244985, 39.148526],
+    [-120.244418, 39.148336],
+    [-120.24387, 39.148193],
+    [-120.243283, 39.148185],
+    [-120.242706, 39.148103],
+    [-120.242027, 39.148076],
+    [-120.241334, 39.14806],
+    [-120.240766, 39.148147],
+    [-120.240528, 39.148344]
+   ],
+   "why": "2026-12-23: the resort's Alpine front side map (October 2025) draws it with arrows from the top of the Alpine Bowl chair ('High Traverse to Sherwood'), the back side map marks 'High Traverse Entry', and the resort's report rates it black. It is the way to South Face; the build's own join from Keyhole Slopes is not. Line along the ridge by the hand-check, row 466 of the rebuild queue."
   }
  ],
  "skip_pois": [
@@ -690,5 +712,5 @@
   "Solitude upper lifthouse"
  ],
  "skip_pois_note": "2026-12-15 hand check (#487): lift buildings called 'lifthouse' and staff-only buildings (maintenance, employee, members locker room) are not places skiers go to",
- "rebuild_note": "2026-12-23: one join changed to a walk (Alpine Bowl to D7) in links for the next rebuild; the map is not rebuilt yet (tools/bulk/join-review.md)"
+ "rebuild_note": "2026-12-23: one join changed to a walk (Alpine Bowl to D7) and the High Traverse added as the way to South Face, for the next rebuild: check that the link lands at the top of South Face and that the join from Keyhole Slopes does not come back, then take High Traverse out of not_runs in tools/official; the map is not rebuilt yet (tools/bulk/join-review.md)"
 }
