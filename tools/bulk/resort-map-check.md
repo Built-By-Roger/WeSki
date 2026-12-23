@@ -118,8 +118,12 @@ A drawn piece is a stopgap: at the rebuild, look in the extract first and take t
 | Mont Ripley | Certified (997586592) | 392 | confirmed, entry written | opens into Center Bowl. The T-Bar has a "Midway unload": row 422 | 2022 map, mtu.edu |
 | Breckenridge, Crested Butte, Kirkwood, Perisher, Mt. Brighton, Whistler | their open ends | 308 to 311, 322 to 330, 334, 368, 369, 389 | not opened | | Epic sites refuse us |
 | Big Sky, Taos, Crystal Mountain, Mt. Bachelor, Gore, La Thuile, Thredbo, Mt. Spokane, Poley, Anzère, Monte Pora, Hilltop | their open ends | 313, 345, 358, 359, 370, 376, 396 | not opened | | the site or the map's host refuses automated clients |
-| SkiWelt, Alpbachtal, Mayrhofen, Sölden, Zermatt | their open ends | 314, 335, 344 | not opened | | only an interactive map on another host, no plan to download |
+| SkiWelt, Alpbachtal, Mayrhofen, Sölden, Zermatt | their open ends | 314, 335, 344 | not opened | | only an interactive map on another host, no plan to download (Mayrhofen: a picture too small to read) |
 | Labrador | Upper Crossover (1333332806) | 393 | not opened | | the site does not answer |
+| Grouse Mountain | Coffin (39838257) | 423 | confirmed, comes with the rebuild | ends on the blue Mountain Highway, which our map lacks and the config already names | 2025 map, grousemountain.com |
+| Osorakan | 堀割コース (451793212) | 303 | fine | ends on the open slope above the Rest House | plan on osorakan.co.jp |
+| Great Divide, Rosa Khutor, Sansicario, Zao Onsen | their open ends | 360, 367 | not opened | | the site or the map's host refuses automated clients, or does not answer |
+| SilverStar, Lélex, Brantling, Varingskollen, Hochkar, Canyon, Buena Vista, Bellwald, Greek Peak, Manning Park | their open ends | 343, 350, 397, 400 | not opened | | no map to read found on the resort's own site |
 
 ## Stations partway, seen on the same maps
 
