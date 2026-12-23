@@ -525,3 +525,17 @@ hallingskarvet-skisenter, heutal, jaunpass, ljosland-skisenter, gautefall-skisen
 
 Fifth ten, claimed 2026-12-23 (ne2): klimpfjallsbackarna, grong-skisenter, hochlitten-riefensberg,
 familienparadies-kranzberg, fideriser-heuberge, javorovy-vrch, litmanova, hohwald-beatenberg, kliny, lus-la-jarjatte.
+
+- Kranzberg: way 30027980 red to black (the black run goes on to the base of the Gipfellift); preview copy 616575c438d5.
+- Kliny and Javorový vrch: live agrees with the resort's own map or list.
+- Not checked, live ratings stay:
+  - Klimpfjäll: the resort's site reset the connection.
+  - Grong: the resort's site has no piste map or list, only a link to another service.
+  - Hochlitten: the address found is a restaurant's site with no piste map.
+  - Fideriser Heuberge and Hohwald (Beatenberg): a web page came back in place of robots.txt.
+  - Litmanová: only the municipality's site answers.
+  - Lus-la-Jarjatte: no official site answered.
+
+Sixth ten, claimed 2026-12-23 (ne2): krasnoye-ozero, long-lake, hakodate-nanae-snowpark, iwate-kogen-snow-park,
+hachimantai-panorama-are, hachimantai-shimokura, katashina-ogna-hotaka-snow, geihoku-kokusai, fukui-izumi,
+iizuna-higashi-kogen.

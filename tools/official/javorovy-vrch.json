@@ -1,0 +1,20 @@
+{
+ "source": "the resort's own page on its slopes, javorovy-vrch.eu/sjezdovky-a-vleky-na-javorovem/, read 2026-12-23; robots.txt open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "309917577": 2,
+  "1047221777": 2,
+  "207421666": 2,
+  "309917586": 2,
+  "1047221776": 1,
+  "125038370": 1
+ },
+ "way_ratings_note": "The page lists two slopes: a red one of 750 m (the drag lift LV700) and a blue one of 300 m (the drag lift LV300). All as on live.",
+ "unconfirmed": {
+  "218977368": "The long run down to the bottom of the chairlift: the page names it with the red slope but gives it no colour. Kept red as on live.",
+  "309917585": "Lower part of the same long run. Kept red as on live."
+ },
+ "changes": []
+}
