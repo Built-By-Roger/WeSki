@@ -570,7 +570,7 @@ export class Router {
       // any lift that is not closed: its bottom station, or either end of a two-way one. Not the top of a two-way chair
       // (unless it is nearly level): few let skiers ride down, so it counts only when wayOn() finds nothing else.
       for (const e of this.edges) {
-        if (e.k !== 'l' || this.blocked(e, opts)) continue;
+        if (e.k !== 'l' || e.off || this.blocked(e, opts)) continue;   // off: a part of the lift, whose own edge counts
         for (const n of e.bi && (to.chairTops || !this.chairDown(e)) ? [e.a, e.b] : [e.a]) {
           const at = settled[n]?.[0];
           if (at) offer({ at, cost: at.c, up: at.up, tail: null });
