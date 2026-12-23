@@ -35,5 +35,8 @@
    "method": "position on both maps; harder"
   }
  ],
- "second_source": "Neveazzurra regional map (skimap.org 28634): the same runs in the same colours, the outer run at the Cazzola 3 black"
+ "second_source": "Neveazzurra regional map (skimap.org 28634): the same runs in the same colours, the outer run at the Cazzola 3 black",
+ "confirm": {
+  "Campo Scuola": "the practice slope, drawn on the 2023 piste map (skimap.org 28633) without a colour, so OpenStreetMap's green is kept"
+ }
 }

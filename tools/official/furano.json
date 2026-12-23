@@ -26,7 +26,8 @@
   "Wide G": 0,
   "ロマンス": 2,
   "連絡C": 2,
-  "K3": 3
+  "K3": 3,
+  "Ladies Downhill": 2
  },
  "scheme": "colour",
  "second_source": "resort map (skimap.org 47083, matched by code and position)",
@@ -36,10 +37,11 @@
   "Premium Zone": "ungroomed area named on the 2026-27 map with no difficulty; OpenStreetMap's level is kept"
  },
  "way_ratings": {
-  "667069894": 3
+  "667069894": 3,
+  "20507322337": 3
  },
  "way_ratings_note": "667069894 is the straight line to the right of the bends of K1; the map draws K3 there, black. The straight piece between the ends of the first bend (cut from way 507322337) is the top of K3.",
- "open": "The lower part of Spies is B1, green on the map; it stays at the harder intermediate because the map does not show clearly where A1 ends. K1 is Ladies Downhill, held at intermediate by its OpenStreetMap rating. The short stretch that K1 and K3 share between the two bends stays with K1.",
+ "open": "The lower part of Spies is B1, green on the map; it stays at the harder intermediate because the map does not show clearly where A1 ends. K1 is Ladies Downhill, intermediate (blue square) on the 2026-27 map, as on the live map. The short stretch that K1 and K3 share between the two bends stays with K1.",
  "colour_check": "Checked 2026-12-22: no run's colour on our map is easier than its level or than the resort's colour, apart from the K3 piece above.",
  "changes": [
   {

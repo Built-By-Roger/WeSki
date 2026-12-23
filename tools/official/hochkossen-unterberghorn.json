@@ -55,5 +55,8 @@
    "date": "2026-12-22",
    "method": "position on the map; blue instead of green, same level"
   }
- ]
+ ],
+ "unconfirmed": {
+  "1071907914": "not drawn on the resort's map; it cuts across the blue bends below the Brandllift and keeps OpenStreetMap's black"
+ }
 }
