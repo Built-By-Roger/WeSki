@@ -1,6 +1,6 @@
 {
- "source": "Idre Fjäll 2026-27 trail map (skimap.org map 49651, files.skimap.org/xcrcyt3zebd9ixms0ls0k79p14ah.pdf), printed slope list 1 to 41 with symbols; read again in full 2026-12-22",
- "fetched": "2026-12-22",
+ "source": "Idre Fjäll's own piste map (www.idrefjall.se, idrefjall_pistkarta_2026.pdf, its printed slope list read by eye 2026-12-23; the list prints 40 Gondolsvängen blue, the drawing green: the harder kept); 37 of 38 runs agree with it. The rest from: Idre Fjäll 2026-27 trail map (skimap.org map 49651, files.skimap.org/xcrcyt3zebd9ixms0ls0k79p14ah.pdf), printed slope list 1 to 41 with symbols; read again in full 2026-12-22",
+ "fetched": "2026-12-23",
  "runs": {
   "Askes skidområde": 0,
   "Askestigen": 0,
@@ -14,7 +14,7 @@
   "Familjeparken": 0,
   "Fäbodsvängen": 0,
   "Glidaren": 0,
-  "Gondolsvängen": 0,
+  "Gondolsvängen": 1,
   "Gröngölingen 1": 0,
   "Gröngölingen 2": 0,
   "Lymmeln": 0,
@@ -53,5 +53,14 @@
   "Äventyret": "kids' adventure trail in the Snowpark area",
   "Snowpark": "terrain park (green, blue and red lines)"
  },
- "runs_note": "Chocken (extrem nedfart, no. 24) is printed with two black diamonds and is drawn as an expert run from OpenStreetMap; it is left off this colour list on purpose, because black here would make it easier."
+ "runs_note": "Chocken (extrem nedfart, no. 24) is printed with two black diamonds and is drawn as an expert run from OpenStreetMap; it is left off this colour list on purpose, because black here would make it easier.",
+ "changes": [
+  {
+   "run": "Gondolsvängen",
+   "from": 0,
+   "to": 1,
+   "source": "Idre Fjäll's own piste map (www.idrefjall.se, idrefjall_pistkarta_2026.pdf, its printed slope list read by eye 2026-12-23; the list prints 40 Gondolsvängen blue, the drawing green: the harder kept)",
+   "date": "2026-12-23"
+  }
+ ]
 }

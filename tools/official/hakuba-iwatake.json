@@ -1,12 +1,30 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-15",
+ "source": "Iwatake's own snow field course map (iwatake-mountain-resort.com, 2025-26 edition) and its course list with levels 1 to 5, read 2026-12-23; the map draws View A and View B with two black diamonds, North green (list: 2 of 5, kept intermediate), and the unnamed long Sunny Valley green (list: 5 of 5, not settled, so not named here); 5 of 5 runs agree with it. The rest from: resort map (skimap.org)",
+ "fetched": "2026-12-23",
  "runs": {
   "ViewA": 3,
   "ViewB": 3,
   "ViewC": 2,
   "ViewD": 3,
-  "イースト": 0
+  "イースト": 0,
+  "ホワイトリボン": 3,
+  "ノース": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "changes": [
+  {
+   "run": "ホワイトリボン",
+   "from": null,
+   "to": 3,
+   "source": "Iwatake's own snow field course map (iwatake-mountain-resort.com, 2025-26 edition) and its course list with levels 1 to 5, read 2026-12-23; the map draws View A and View B with two black diamonds, North green (list: 2 of 5, kept intermediate), and the unnamed long Sunny Valley green (list: 5 of 5, not settled, so not named here)",
+   "date": "2026-12-23"
+  },
+  {
+   "run": "ノース",
+   "from": null,
+   "to": 2,
+   "source": "Iwatake's own snow field course map (iwatake-mountain-resort.com, 2025-26 edition) and its course list with levels 1 to 5, read 2026-12-23; the map draws View A and View B with two black diamonds, North green (list: 2 of 5, kept intermediate), and the unnamed long Sunny Valley green (list: 5 of 5, not settled, so not named here)",
+   "date": "2026-12-23"
+  }
+ ]
 }
