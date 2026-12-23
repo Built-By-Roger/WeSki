@@ -40,6 +40,24 @@ class MissingRuns(unittest.TestCase):
         off = dict(self.OFF, changes=[{"run": "Apache Pass", "way": "103"}])
         self.assertEqual(self.found(self.map(), off), [("Power Line", 1, [])])
 
+    def pairs(self, *lines):
+        """lines: name, level, drop, distance to the west; all 1000 m long, side by side"""
+        t = [run(i, n, d, drop, pts=[v for k in range(0, 1001, 50) for v in (x, k)]) for i, (n, d, drop, x) in enumerate(lines)]
+        base = self.map()["trails"]
+        for T in base:
+            T["id"] += 50
+            T["pts"] = [9000 + 1000 * T["id"], 0, 9000 + 1000 * T["id"], 1000]
+        off = {"runs": dict(self.OFF["runs"], Lane=0, Wall=1)}
+        return [(a["name"], b["name"]) for a, b in m.swapped({"trails": t + base}, off)]
+
+    def test_neighbours_where_the_steeper_line_has_the_easier_name_are_a_pair(self):
+        self.assertEqual(self.pairs(("Lane", 0, 260, 0), ("Wall", 1, 100, 100)), [("Lane", "Wall")])
+
+    def test_no_pair_when_far_apart_or_nearly_as_steep_or_the_right_way_round(self):
+        self.assertEqual(self.pairs(("Lane", 0, 260, 0), ("Wall", 1, 100, 900)), [])
+        self.assertEqual(self.pairs(("Lane", 0, 230, 0), ("Wall", 1, 200, 100)), [])
+        self.assertEqual(self.pairs(("Lane", 0, 100, 0), ("Wall", 1, 260, 100)), [])
+
 
 if __name__ == "__main__":
     unittest.main()

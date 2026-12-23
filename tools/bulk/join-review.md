@@ -232,6 +232,7 @@ With #657 directions measure a made-up join on the ground. These runs then lose 
 - **Kirkwood**: in: Cliff, Saddle, Sisters', One Man and False Peak Chutes, way 249138285.
 - **One run each**: Mammoth (Starr Chute, in), Crested Butte (Tropicana, in), Snowbasin (Mt. Ogden Bowl, in), Solitude (Prince Of Wales, in), Crystal Mountain (O-Meadows, in), Wolf Creek (Alberta Peak, out).
 - **For the easier limits only**: Pra Loup (Fouines - Bas and way 330678997, in, green and blue), Mammoth (Spring Canyon, Round Robin, Ginger Bread, out, green: the link from Round Robin to Canyon Express is 309 m, the limit for a blue link is 300 m).
+- **Aprica** (a rating, not a join): way 1464579325, 48 m, is shared by the red B and the black C del Palabione. The live map shows it red, its record black. Black at the next rebuild.
 
 All 1,346 mountains were compared on 2026-12-23 (live maps copied at 08:23 to 08:48 UTC). Outside the 150 above these come on top, all likely a missing real way:
 

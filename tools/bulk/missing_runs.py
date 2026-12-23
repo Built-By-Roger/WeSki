@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Runs on the resort's list that the map does not show, and lines of ours that may be them under another name.
 
-usage: python3 tools/bulk/missing_runs.py [--maps=<dir>] [<id> ...]     (default public/data, every rating-checked map)
+usage: python3 tools/bulk/missing_runs.py [--maps=<dir>] [--swapped] [<id> ...]     (default public/data, every rating-checked map)
 
 Why: at Sunrise Park the green "Apache Pass" was really the blue Power Line. The check went by name: Apache Pass is on
 the resort's list as green, so it passed, and Power Line was only noted as "not drawn". A wrong name in OpenStreetMap
@@ -11,10 +11,14 @@ For each listed run that is not shown, rated blue or harder, the candidates are 
   steep   a run with a listed name that is steeper than usual for its rating on this mountain, and at least as steep as
           the runs of the missing run's rating (the Sunrise case)
   guess   a run the resort's list does not have, or without a name, 150 m or longer
+
+--swapped lists something else: two listed runs side by side where the steeper line has the easier name and colour, so
+that the two names may be the wrong way round. Also only hints of where to look.
 """
 import json
 import os
 import sys
+from math import hypot
 from statistics import median
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -90,6 +94,25 @@ def candidates(R, off):
     return out
 
 
+def apart(A, B):
+    """How far line A lies from line B on average: from each point of A to the nearest point of B, in metres."""
+    p, q = (list(zip(T["pts"][::2], T["pts"][1::2])) for T in (A, B))
+    return sum(min(hypot(x - u, y - v) for u, v in q) for x, y in p) / len(p)
+
+
+def swapped(R, off):
+    """[(easier run, harder run)] side by side (150 m or less) where the easier one is clearly the steeper: over its whole
+    length and at its steepest at least 1.4 times, and as steep as the harder rating usually is on this mountain."""
+    listed, steep = matched(R, off), steepness(R)
+    runs = [T for T in R["trails"] if listed.get(T["id"]) and T["len"] >= 250 and T.get("pts")]
+    whole = {T["id"]: (T["top"] - T["bot"]) / T["len"] for T in runs}
+    usual = {d: median(s) for d in range(4) if len(s := [steep[T["id"]] for T in runs if T["d"] == d]) >= 3}
+    return [(A, B) for A in runs for B in runs
+            if A["d"] < B["d"] and A["name"] != B["name"] and steep[A["id"]] >= usual.get(B["d"], 9)
+            and min(steep[A["id"]] / max(steep[B["id"]], 0.01), whole[A["id"]] / max(whole[B["id"]], 0.01)) >= 1.4
+            and min(apart(A, B), apart(B, A)) <= 150]
+
+
 def main(argv):
     root = next((a[7:] for a in argv if a.startswith("--maps=")), f"{HERE}/../../public/data")
     ids = [a for a in argv if not a.startswith("--")] or sorted(f[:-5] for f in os.listdir(f"{HERE}/../official"))
@@ -102,6 +125,11 @@ def main(argv):
         if not R.get("graph") and os.path.exists(f"{root}/{rid}/graph.json"):
             with open(f"{root}/{rid}/graph.json") as f:
                 R["graph"] = json.load(f)
+        if "--swapped" in argv:
+            for A, B in swapped(R, off):
+                print(f"{rid}: {A['name']} ({A['osm']}, level {A['d']}, {round(100 * steepness(R)[A['id']])}%) beside "
+                      f"{B['name']} ({B['osm']}, level {B['d']}, {round(100 * steepness(R)[B['id']])}%)")
+            continue
         rows = candidates(R, off)
         if not rows:
             continue
