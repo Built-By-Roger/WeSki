@@ -209,8 +209,8 @@ On a colour list a black run gets level 2. Where a resort's hardest class also c
 OpenStreetMap rates expert (level 3), `"way_levels": {"<OpenStreetMap way id>": level}` in `tools/official/<id>.json`
 keeps that harder level while the colour stays the resort's: directions read the level, so a skier with the default
 limit is warned. It only ever raises a level. `build_zones.py` applies it after the list and `keep_live`, and
-`tools/correct_live.py` reads it too. Put the reason in `way_levels_note`: the build stops without it, and on a level
-outside 0 to 3. First use: Madarao's twelve tree and powder runs (#650).
+`tools/correct_live.py` reads it too. Put the reason in `way_levels_note`: the build stops without it, on a level
+outside 0 to 3, and on a way that is no longer on the map (a split run gets a new number: enter that one). First use: Madarao's twelve tree and powder runs (#650).
 
 ## A rating the resort's map does not settle (2026-12-22)
 
