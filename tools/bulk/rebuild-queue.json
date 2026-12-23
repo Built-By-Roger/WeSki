@@ -1740,7 +1740,7 @@
   "reach": [
    "41749537"
   ],
-  "needs": "the height of a run through a tunnel (now read from the mountain above it)"
+  "needs": "a link from the foot of 30247772 to the Skitunnel, after the merge (ne2)"
  },
  "crystal-mountain": {
   "splits": [],
@@ -2199,6 +2199,6 @@
    "1556405680",
    "4821092"
   ],
-  "needs": "the real height of the Brévent cable car's top station (2459 m on our terrain, the run beside it 2499 m)"
+  "needs": "a link from the Brévent cable car's top to Charles Bozon, or the station's real height (2459 m on our terrain, the run beside it 2499 m)"
  }
 }

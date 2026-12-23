@@ -28,10 +28,10 @@ Which runs does no lift lead to, from which runs does no lift follow, and which 
 | 406 | Sorochany | Runs 9 and 10 end at the chair's middle station; no way out | written (`lift_boarding`) |
 | 407 | Marmot Basin | McCready's Choice (7 pieces) starts 10 m from the top of the Knob Quad, but no join was made | written (`links`) |
 | 408 | Narvikfjellet | The T-bar Nordlysheisen is 14 m from the foot of Holstkleiva, but no join was made | written (`links`) |
-| 409 | Brévent-Flégère (Chamonix) | The Brévent cable car's top is taken 40 m too low (a cliff), so the black Charles Bozon has no lift | build change: a station's real height |
+| 409 | Brévent-Flégère (Chamonix) | The Brévent cable car's top is taken 40 m too low (a cliff), so the walk to the black Charles Bozon climbs more than directions allow | a config link, or a build change for a station's height |
 | 410 | Werfenweng | The gondola's middle station is on our map as a place, but nobody can get off there; the Talabfahrt starts at it | build change: getting off partway |
 | 411 | Mount Washington Alpine | The Boomerang chair crosses the ridge where Dingo and Boom Glades start; nobody can get off there | build change, after the merge (ne1) |
-| 412 | Sölden | The Skitunnel between the two glaciers takes its height from the mountain above it, so it counts as a 55 m climb | build change: height in a tunnel, after the merge (ne2) |
+| 412 | Sölden | Nothing leads into the Skitunnel between the two glaciers: its mouth is read 9 m too high, so the 15 m join to it is left out | a config link, after the merge (ne2) |
 
 **One small build change settles three of them:** `lift_boarding` lets skiers get on partway; the same is needed for getting off. That skiers may get off at Boomerang and get on at the Northside Express is read from our map (runs and buildings at the line), not from the resorts. Confirm it before the rebuild.
 
@@ -43,7 +43,7 @@ By how much is affected and how likely it is a fault of the map. True hikes are 
 | --- | --- | --- | --- |
 | 1 | Park City | 7 runs, 4.8 km | missing middle station (row 404) |
 | 2 | Taos | about 14 runs on the west of the front side (Powderhorn, Porcupine, Lower Inferno, Edelweiss) | the run back to the base is missing; the only way out is a walk of 885 to 1,080 m |
-| 3 | Schweitzer | 10 runs | all hang on the foot of Little Blue Ridge Run: 26 m of climb against a limit of 25, then a 218 m walk to Cedar Park Express |
+| 3 | Schweitzer | 10 runs | all hang on the foot of Little Blue Ridge Run: 26 m of climb against a limit of 25, then a 218 m walk. The height is right (1 m laser terrain). A link down to the lower Cedar Park (328737050, 293 m, 33 m lower), which ends at the Stella lift, frees 9 of them on a copy of the map; to be confirmed on the resort's map |
 | 4 | Mount Buller | 5 runs, 2.8 km | boarding partway (row 405) |
 | 5 | Brévent-Flégère | 2 runs, 2.2 km, and the cable car | wrong station height (row 409) |
 | 6 | Mount Timothy | 6 runs, 3.1 km | start 94 m or more from the lift tops and 31 to 47 m higher on our terrain: cannot be told |
@@ -57,7 +57,7 @@ By how much is affected and how likely it is a fault of the map. True hikes are 
 | 14 | Mt Baker | Austin and The Chute | end at a stream, the way on is missing |
 | 15 | Sorochany | runs 9 and 10, 0.8 km | boarding partway (row 406) |
 | 16 | Werfenweng | Rosnerköpfl Talabfahrt, 0.4 km | missing middle station (row 410) |
-| 17 | Sölden | Skitunnel, the link between the glaciers | height of a tunnel (row 412) |
+| 17 | Sölden | Skitunnel, the link between the glaciers | the join into it is missing (row 412) |
 | 18 | Togakushi | シルバーコース, 0.5 km | ends beside the top of 第2リフト; the slope under that lift is missing |
 | 19 | Narvikfjellet | T-bar Nordlysheisen | missing join (row 408) |
 | 20 | Schweitzer | Caboose, Trial Run, Skid Row | end on a road, 329 m from the lift: cannot be told |
