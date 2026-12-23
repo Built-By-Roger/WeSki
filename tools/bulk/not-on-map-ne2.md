@@ -35,8 +35,9 @@ text corrections.
 Readers: Les Karellis and Mt. Baldy were read by two blind readers besides me; the first had been given plans that were
 mirrored by mistake, the second had correct ones, and they agree. Mt. Rose was read by one blind reader besides me, from
 the resort's map alone. Balme rests on name and place only: its map was not at hand.
-Still to do: read Balme on the resort's map, and read seven kept marks again (Kals, Palisades, Jackson Hole, Loveland, Mount
-Washington, Willamette, Pats Peak), whose plans were mirrored. Where nothing changes, one reading.
+Still to do: read Balme on the resort's map.
+Seven kept marks (Kals, Palisades, Jackson Hole, Loveland, Mount Washington, Willamette, Pats Peak) had been read on mirrored
+plans. Read again on correct plans on 2026-12-23 by one reader: all seven stay as they are, no level changes. Where nothing changes, one reading.
 
 At a rebuild: the ratings files keep these marks off by themselves or by a `confirm` entry. The way at Mt. Rose is drawn in
 the live copy only: draw it again (foot of Jackpot, 2,520 m, to Tailings, 2,472 m;
@@ -78,7 +79,7 @@ them. Only the text is wrong, directions are not affected, and the next rebuild 
 | Steamboat (`steamboat`) | Ski-in/ski-out access trail (397898190, 0) | - | not read: no map at hand |
 | Mammoth Mountain (`mammoth`) | Gretel (87208078, 0); Waterfall (87217723, 2) | - | neither name is in the resort's list or in the text of its 2025-26 map. Marks stay |
 | Killington (`killington`) | Fall Line (204609681, 1) | - | not read: no map at hand |
-| Mount Washington Alpine (`mount-washington-alpine`) | North Bowl (1560744562, 3) | - | the resort's map prints North Bowl there, but a permanently closed area touches it. Mark kept on purpose until the closed edge is placed |
+| Mount Washington Alpine (`mount-washington-alpine`) | North Bowl (1560744562, 3) | - | the resort's map prints North Bowl in this place, left of Thunderdome on the Outback inset, directly below a permanently closed area. Mark kept on purpose until the closed edge is placed |
 | Banff Sunshine Village (`banff-sunshine-village`) | Morain Gully (842327924, 3); Diamond Back (842327929, 3); Sugar Cubes (842327939, 3); Practice Cliffs (842327940, 3); Buffalo Jump (842327943, 3); Star $$ (842327944, 3); Bre X (842327945, 3); Delirium (842327946, 3); Luxton's (155155533, 3); Kain Cliffs (155155534, 3 / 155155537, 3); Engler's (155155535, 3); Wheeler's (155155536, 3); Peyto's (155155538, 3); Hayes Hill (842327925, 3 / 842327926, 3); Java Hill (842327928, 3); Fat Boy (842327949, 3); Wild West (842328287, 3); G4 Enterance (842327930, 3); Galaxy Chutes Traverse (842327931, 3); Z Gully (842327932, 3); G6 (842327933, 3); G5 (842327934, 3); G4 (842327935, 3); G3 (842327936, 3); G2 (842327937, 3); G1 (842327938, 3); Steel Pipe (842327947, 3); Milky Way (842327948, 3) | - | resort's maps: The Wild West and Delirium Dive are printed as zones with special restrictions, their single chutes are not. Marks kept; owner's or controller's choice for the two zones |
 | Jackson Hole (`jackson-hole`) | Cody Bowl (1297464831, 3 / 1297464832, 3); Pucker Face (1297466408, 3); Four Shadows (1297466409, 3); Powder 8 (1297466410, 3); No Shadows (1297466411, 3); Rock Springs Bowl (318672230, 3 / 1293309745, 3 / 1293309746, 3 / 1297464829, 3) | - | resort's map: all lie outside the ski area boundary. Cody Bowl and Rock Springs Bowl are printed as areas, 'exit through gates only'; the others are not printed. Marks right |
 | Telluride (`telluride`) | Westlake (1123255222, 3); Lakeview (1123255223, 3); Dihedral Face (1123255224, 3); Dihedral Chute (1123255225, 3); Pee-Wee's Big Adventure (1123255226, 3); Mountain Quail (1123255227, 3); Jello's Bowl (1123255228, 3); Review (1123255229, 3); Nice Chute (1123255230, 3); Way Easy (1123255231, 3); Palmyra Basin (1123255232, 2); Senior's (1123255233, 3); Roy Boy (1123255234, 3); Tram Shot (1123255235, 3); Sunrise (1123255236, 3); Electric Shock (1123255237, 3); Capitol (1123255238, 3); Sweet Martha (1123255243, 2); Zipper Rock (1123255244, 3); Snowslide Cabin (1123255245, 3); Easy Chute (1165240588, 3) | - | not read: the names are not on the front of the 2024-25 map, which sends the reader to its back for this ground, and nobody has the back |
@@ -107,7 +108,7 @@ them. Only the text is wrong, directions are not affected, and the next rebuild 
 | Gore Mountain (`gore-mountain`) | Joes Run (1218310861, 2) | - | not read: no map at hand |
 | La Rosière (`la-rosiere`) | Retour Seez et Villard-Dessus (242705461, 0) | - | not read: no map at hand |
 | Mount Snow (`mount-snow`) | One More Time Glades (1152973639, 1) | - | not read: no map at hand |
-| Loveland Basin (`loveland-basin`) | South Traverse of Continental Divide (1467918862, 2) | - | resort's map: South Traverse is not printed and follows the area boundary between two closure gates. Mark right |
+| Loveland Basin (`loveland-basin`) | South Traverse of Continental Divide (1467918862, 2) | - | resort's map: South Traverse is not printed. It follows the area boundary past ridge closure gates, between the top of Wild Child and Porcupine Saddle. Mark right |
 | Stevens Pass (`stevens-pass`) | Orion Chules (386641918, 2); Schim 3 Meadows (386644007, 3); Tye Bowl Exit (386644175, 1); Cowboy Cliffs (386648841, 3) | - | site closed to us |
 | Three Summits (`three-summits`) | Chicken Nugget (1357555938, 1); Nugget Trail (1357555939, 1) | - | not read: no map at hand |
 | Mount Buller (`mount-buller`) | Frenchmans (397959607, 3); Chute 1 (1489664520, 3); Chute 2 (1489664521, 3); Chute 3 (1595924050, 3); Shakey Knees Access (397959600, 1) | - | 2026 map: none is printed. Marks right (read by aerial, one reader) |
@@ -143,7 +144,7 @@ them. Only the text is wrong, directions are not affected, and the next rebuild 
 | 松花湖滑雪场, Songhua Lake (`songhua-lake`) | A-F connect (1245468909, 1) | - | not read: no map at hand |
 | Mt. Baldy Family (`mt-baldy-family`) | Elevator (1084525247, 2); The Chutes (1088629737, 2) | - | not read: no map at hand |
 | Hemavan (`hemavan`) | Transport till stugorna (1360834042, 0); Viktoriafallet (1359398194, 3) | - | not read: no map at hand |
-| Pats Peak (`pats-peak`) | Hurricane Glades (256057692, 3) | - | resort's map: a double black glade is drawn there without a name, with 'no skiing' ground below it. Mark stays |
+| Pats Peak (`pats-peak`) | Hurricane Glades (256057692, 3) | - | resort's map: a double black glade without a name is printed in this place, between Tornado and Hurricane. A 'no skiing' patch lies on the Hurricane lift line just beside its foot, and our line ends about 30 m from that lift. Mark stays until a second reader has placed the foot |
 | Sillian - Hochpustertal (`sillian-hochpustertal`) | Skiroute Außervillgraten (1246935797, 2 / 1246935798, 2) | - | not read: no map at hand |
 | Powder King Mountain (`powder-king-mountain`) | Elevator Shaft (out of bounds) (1357902262, 3) | - | not read: no map at hand |
 | Bluewood (`bluewood`) | unnamed (1282020022, 3); Vinter Bowl (1366381063, 3); Vinters 1 (1368845318, 2) | - | marks kept, read for the way to Vinter's Ridge |
