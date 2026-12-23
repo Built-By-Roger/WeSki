@@ -250,6 +250,19 @@
    "source": "Lumiplan bulletin for Les 2 Alpes, read 2026-12-22: ACCES VALLEE BLANCHE green; the other pieces of the run were green on the map already (OpenStreetMap had this one blue)",
    "date": "2026-12-22",
    "method": "list"
+  },
+  {
+   "run": "the last 327 m below Descente",
+   "way": 1586547060,
+   "from": 1,
+   "to": 2,
+   "source": "no resort source names this piece; Descente above it is red on the Lumiplan bulletin, read 2026-12-22",
+   "date": "2026-12-23",
+   "method": "rule: a cut-off piece without a rating of its own keeps the harder level"
   }
- ]
+ ],
+ "way_ratings": {
+  "1586547060": 2
+ },
+ "way_ratings_note": "The unnamed piece from the end of Descente (red on the Lumiplan bulletin) to the Viking lifts, way 1586547060, was cut off in OpenStreetMap and made blue. It is on neither the bulletin nor a resort page, so it keeps Descente's red (2026-12-23)."
 }
