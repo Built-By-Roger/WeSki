@@ -40,7 +40,18 @@
  "terrain_shares": {
   "1m": 100.0
  },
- "join_levels": [
+ "links": [
+  [
+   "trail:Prospector Traverse",
+   "trail:Boundary Bowl",
+   "hike"
+  ]
+ ],
+ "links_notes": {
+  "trail:Prospector Traverse -> trail:Boundary Bowl": "Wolf Creek 2026 trail map (wolfcreekski.com, WolfCreekTrailMap_2026_small.pdf), read 2026-12-23 by two readers, one of them blind: a gate (G) stands on the ridge right above Boundary Bowl, the next place along the ridge after the runs from the traverse; the ridge itself has no line. 204 m from the end of the traverse, up 9 m, no ground over 30 degrees. Close Call and Montezuma Bowl start 21 and 33 m from there.",
+  "not joined": "Wolf Creek 2026 trail map (wolfcreekski.com, WolfCreekTrailMap_2026_small.pdf), read 2026-12-23 by two readers, one of them blind: Step Bowl lies beside the top of the Alberta Lift, but a gate line without a gate is drawn between them; Peak Chutes has no gate or line of its own. No way is shown to either."
+ },
+ "drop_joins": [
   {
    "ends": [
     [
@@ -58,9 +69,9 @@
      ]
     ]
    ],
-   "level": 3,
-   "reason": "Montezuma Bowl straight to Peak Chutes, 159 m, falling at up to 7 degrees on a hillside of up to 44: harder than the runs it joins, but the only way on there that we have",
-   "source": "2026-12-23, session hand-check-aerial: measured on the terrain; no resort map read"
+   "no_way": 1563630003,
+   "reason": "Montezuma Bowl to Peak Chutes, 159 m on a hillside of up to 44 degrees: the map shows no gate and no way to Peak Chutes; taken out by the controller's decision of 2026-12-23",
+   "source": "Wolf Creek 2026 trail map (wolfcreekski.com), read 2026-12-23 by two readers"
   },
   {
    "ends": [
@@ -79,20 +90,9 @@
      ]
     ]
    ],
-   "level": 3,
-   "reason": "Peak Chutes straight to Step Bowl, 298 m, falling at up to 21 degrees on a hillside of up to 45: harder than the runs it joins, but the only way on there that we have",
-   "source": "2026-12-23, session hand-check-aerial: measured on the terrain; no resort map read"
+   "no_way": 1563630005,
+   "reason": "Peak Chutes to Step Bowl, 298 m on a hillside of up to 45 degrees: the map draws a boundary line without a gate beside Step Bowl; taken out by the controller's decision of 2026-12-23",
+   "source": "Wolf Creek 2026 trail map (wolfcreekski.com), read 2026-12-23 by two readers"
   }
- ],
- "links": [
-  [
-   "trail:Prospector Traverse",
-   "trail:Boundary Bowl",
-   "hike"
-  ]
- ],
- "links_notes": {
-  "trail:Prospector Traverse -> trail:Boundary Bowl": "Wolf Creek 2026 trail map (wolfcreekski.com, WolfCreekTrailMap_2026_small.pdf), read 2026-12-23 by two readers, one of them blind: a gate (G) stands on the ridge right above Boundary Bowl, the next place along the ridge after the runs from the traverse; the ridge itself has no line. 204 m from the end of the traverse, up 9 m, no ground over 30 degrees. Close Call and Montezuma Bowl start 21 and 33 m from there.",
-  "not joined": "Wolf Creek 2026 trail map (wolfcreekski.com, WolfCreekTrailMap_2026_small.pdf), read 2026-12-23 by two readers, one of them blind: Step Bowl lies beside the top of the Alberta Lift, but a gate line without a gate is drawn between them; Peak Chutes has no gate or line of its own. No way is shown to either."
- }
+ ]
 }

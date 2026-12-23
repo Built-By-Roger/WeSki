@@ -195,6 +195,153 @@
    "level": 3,
    "reason": "Harry's Trees straight to North Bowl, 145 m, falling at up to 38 degrees on a hillside of up to 42: harder than the runs it joins, but the only way on there that we have",
    "source": "2026-12-23, session hand-check-aerial: measured on the terrain; no resort map read"
+  },
+  {
+   "ends": [
+    [
+     769199970,
+     [
+      -125.303344,
+      49.758553
+     ]
+    ],
+    [
+     1448342880,
+     [
+      -125.303461,
+      49.75854
+     ]
+    ]
+   ],
+   "level": 3,
+   "reason": "Billabong to Midas, 9 m: the map marks a cliff area right above it",
+   "source": "Mount Washington 2024-25 trail map (mountwashington.ca, alpine-2025-trail-map.pdf), read 2026-12-23 by two readers"
+  },
+  {
+   "ends": [
+    [
+     769199970,
+     [
+      -125.303319,
+      49.758714
+     ]
+    ],
+    [
+     1448342879,
+     [
+      -125.30363,
+      49.758848
+     ]
+    ]
+   ],
+   "level": 3,
+   "reason": "Billabong to The Miner, 27 m: the map marks a cliff area right above it",
+   "source": "Mount Washington 2024-25 trail map (mountwashington.ca, alpine-2025-trail-map.pdf), read 2026-12-23 by two readers"
+  },
+  {
+   "ends": [
+    [
+     769199970,
+     [
+      -125.30331,
+      49.758416
+     ]
+    ],
+    [
+     1448342881,
+     [
+      -125.303094,
+      49.758084
+     ]
+    ]
+   ],
+   "level": 3,
+   "reason": "Billabong to Bonanza, 40 m: the map marks a cliff area right above it",
+   "source": "Mount Washington 2024-25 trail map (mountwashington.ca, alpine-2025-trail-map.pdf), read 2026-12-23 by two readers"
+  },
+  {
+   "ends": [
+    [
+     1376351221,
+     [
+      -125.303603,
+      49.759062
+     ]
+    ],
+    [
+     1448342879,
+     [
+      -125.30363,
+      49.758848
+     ]
+    ]
+   ],
+   "level": 3,
+   "reason": "the unnamed run beside Billabong to The Miner, 24 m: the map marks a cliff area right above it",
+   "source": "Mount Washington 2024-25 trail map (mountwashington.ca, alpine-2025-trail-map.pdf), read 2026-12-23 by two readers"
+  },
+  {
+   "ends": [
+    [
+     1448342880,
+     [
+      -125.303461,
+      49.75854
+     ]
+    ],
+    [
+     769199970,
+     [
+      -125.30331,
+      49.758416
+     ]
+    ]
+   ],
+   "level": 3,
+   "reason": "Midas to Billabong, 18 m: the map marks a cliff area right above it",
+   "source": "Mount Washington 2024-25 trail map (mountwashington.ca, alpine-2025-trail-map.pdf), read 2026-12-23 by two readers"
+  },
+  {
+   "ends": [
+    [
+     1448342880,
+     [
+      -125.303461,
+      49.75854
+     ]
+    ],
+    [
+     1448342879,
+     [
+      -125.30363,
+      49.758848
+     ]
+    ]
+   ],
+   "level": 3,
+   "reason": "Midas to The Miner, 36 m, both ways: the map marks a cliff area right above it",
+   "source": "Mount Washington 2024-25 trail map (mountwashington.ca, alpine-2025-trail-map.pdf), read 2026-12-23 by two readers"
+  },
+  {
+   "ends": [
+    [
+     1448342881,
+     [
+      -125.303094,
+      49.758084
+     ]
+    ],
+    [
+     1560744208,
+     [
+      -125.302271,
+      49.758043
+     ]
+    ]
+   ],
+   "level": 3,
+   "reason": "Bonanza to Sucker Chutes, 59 m: the map marks a cliff area right above it",
+   "source": "Mount Washington 2024-25 trail map (mountwashington.ca, alpine-2025-trail-map.pdf), read 2026-12-23 by two readers"
   }
  ],
  "lift_unloading": {

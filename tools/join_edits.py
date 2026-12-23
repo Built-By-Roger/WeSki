@@ -123,6 +123,15 @@ def _named_way(x, trails):
     return True
 
 
+def _no_way(x):
+    """Does the entry say that one of its two runs stays on the map without a way to it?"""
+    if "no_way" not in x:
+        return False
+    if str(x["no_way"]) not in [str(w) for w, _ in x["ends"]]:
+        raise SystemExit(f'drop_joins {x["ends"]}: "no_way" is the number of the run left without a way, one of the two ends')
+    return True
+
+
 def _gap(e, height):
     if e["len"] <= SHORT:
         return True
@@ -131,7 +140,8 @@ def _gap(e, height):
 
 def drop_joins(entries, pts, edges, trails, lifts, place, height=None):
     """Take the listed ski joins out of `edges`. A way round must be left: over runs and lifts that are shown, short or level
-    gaps, and joins that carry a level given by hand; or one the entry names."""
+    gaps, and joins that carry a level given by hand; or one the entry names. Unless it says "no_way": the resort's own map
+    shows none, and the run stays without directions."""
     gone = _find("drop_joins", entries, pts, edges, trails, lifts, place)
     ids = {id(e) for e, _ in gone}
     for e, x in gone:
@@ -141,7 +151,7 @@ def drop_joins(entries, pts, edges, trails, lifts, place, height=None):
     shown = [e for e in edges if e["k"] not in ("p", "l") or not (trails if e["k"] == "p" else lifts)[e["r"]].get("hide")]
     real = [e for e in shown if e["k"] != "x" or "d" in e or _gap(e, height)]
     for e, x in gone:
-        named = _named_way(x, trails)
+        named = _no_way(x) or _named_way(x, trails)
         for a, b in ((e["a"], e["b"]), (e["b"], e["a"]))[:2 if e["bi"] else 1]:
             if named or b in reach(real, [a]):
                 continue

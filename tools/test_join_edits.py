@@ -88,6 +88,14 @@ class DropJoins(unittest.TestCase):
         with self.assertRaises(SystemExit):
             drop(named, hidden)
 
+    def test_a_run_the_resort_shows_no_way_to_may_be_left_without_one(self):
+        def only_way(pts, edges, trails, lifts):
+            del edges[1]
+        self.assertNotIn("x", [e["k"] for e in drop({**ENTRY, "no_way": 11}, only_way)])
+        with self.assertRaises(SystemExit) as e:        # it must be one of the two ends, not some other run
+            drop({**ENTRY, "no_way": 12}, only_way)
+        self.assertIn("no_way", str(e.exception))
+
     def test_a_hidden_run_is_no_way_round(self):
         def hidden(pts, edges, trails, lifts):
             trails.append({"id": 2, "osm": 13, "name": "Closed", "hide": 1})

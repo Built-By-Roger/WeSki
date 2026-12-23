@@ -213,5 +213,70 @@
   "Sounder Ridge",
   "Southface",
   "Dead Horse Point"
+ ],
+ "drop_joins": [
+  {
+   "ends": [
+    [
+     1385466293,
+     [
+      -111.788076,
+      41.395576
+     ]
+    ],
+    [
+     1385466294,
+     [
+      -111.787105,
+      41.39653
+     ]
+    ]
+   ],
+   "no_way": 1385466294,
+   "reason": "Shug's to Y Chute, 133 m on ground of up to 48 degrees: the map shows no way along there; taken out by the controller's decision of 2026-12-23",
+   "source": "Powder Mountain 2026-27 trail map (powdermountain.com/trail-map), read 2026-12-23 by two readers"
+  },
+  {
+   "ends": [
+    [
+     1385466292,
+     [
+      -111.789799,
+      41.393826
+     ]
+    ],
+    [
+     1385466294,
+     [
+      -111.787105,
+      41.39653
+     ]
+    ]
+   ],
+   "no_way": 1385466294,
+   "reason": "Carpe Diem to Y Chute, 375 m on ground of up to 48 degrees: the map shows no way along there; taken out by the controller's decision of 2026-12-23",
+   "source": "Powder Mountain 2026-27 trail map (powdermountain.com/trail-map), read 2026-12-23 by two readers"
+  },
+  {
+   "ends": [
+    [
+     1385466294,
+     [
+      -111.778554,
+      41.393696
+     ]
+    ],
+    [
+     1385466296,
+     [
+      -111.775696,
+      41.396458
+     ]
+    ]
+   ],
+   "no_way": 1385466296,
+   "reason": "Y Chute to K2, 389 m: the map draws K2 far below with no way to it; taken out by the controller's decision of 2026-12-23",
+   "source": "Powder Mountain 2026-27 trail map (powdermountain.com/trail-map), read 2026-12-23 by two readers"
+  }
  ]
 }

@@ -117,7 +117,9 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   to 50 m on ground no steeper than a blue run) and joins with a level of their own, not over another steep join: draw
   or link the real way first. Where the app finds a way the build cannot see (a cut-across, a path climbed back), try it
   with `tools/check_lost_runs.mjs` and name it: `"way": "...", "needs": [<way>, ...]`. The build stops when a run in
-  `needs` is gone or hidden. Runs hidden after the build (`tools/verify_exists.py`) are only seen by
+  `needs` is gone or hidden. Where the resort's own map shows no way at all, `"no_way": <way>` (one of the two ends)
+  leaves that run on the map without directions; write it down with "no way: ..." in
+  `tests/fixtures/connections/<id>.json` too. Runs hidden after the build (`tools/verify_exists.py`) are only seen by
   `tools/check_lost_runs.mjs`, so run it on the finished map. Only ski joins: a road or path is left out with `drop_ways`.
 - `join_levels` gives a ski join its own level, for one that is a real way but harder than the terrain shows:
   `"join_levels": [{"ends": [...], "level": 3, "reason": "...", "source": "..."}]`, with ends, reason and source as in
