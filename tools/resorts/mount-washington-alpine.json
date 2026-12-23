@@ -108,5 +108,8 @@
   "66344960": "Lower Tyee",
   "1448121213": "Sun Road"
  },
- "rebuild_note": "2026-12-23: one join (Billabong) in links for the next rebuild; the map is not rebuilt yet (tools/bulk/join-review.md)"
+ "rebuild_note": "2026-12-23: one join (Billabong) in links for the next rebuild; the map is not rebuilt yet (tools/bulk/join-review.md)",
+ "drop_ways": {
+  "66339693": "Tube Carpet: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
+ }
 }

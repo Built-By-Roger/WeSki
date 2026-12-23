@@ -2,21 +2,21 @@
  "id": "elm",
  "name": "Elm",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": "resort map (skimap.org)",
+  "source": "Sportbahnen Elm piste map 2026-27 (sportbahnenelm.ch/de/winter/pistenplan.html; the same picture is skimap 44999)",
   "url": null,
   "skimap_area": "4392",
   "skimap_map": null,
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "resort map (skimap.org)",
-  "fetched": "2026-12-14"
+  "source": "Sportbahnen Elm piste map 2026-27 (sportbahnenelm.ch/de/winter/pistenplan.html; the same picture is skimap 44999)",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "swisstopo swissALTI3D 2 m (other 100%)"

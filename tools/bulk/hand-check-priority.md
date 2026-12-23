@@ -887,3 +887,6 @@ hornindal-skisenter. Among the reasons: the site refuses automated
 clients or names Claude, robots.txt could not be read, the plan is an Intermaps one, the domain is for sale, or no page
 shows levels. For the smallest hills (among them iox-arosa, lemelette, los-puquios, elysian-gangchon, ausblick-hill,
 edelweiss, grandeco-snow, katashina-kogen) not every one got its own search. Their files stay as they are.
+Live mountains M to Z with no ratings file, checked on `claude/hand-check-ny`, from 2026-12-23: `rosskopf` (done, every named
+run agrees), `roundhill-field` (done, the resort's map is the 2018 one, one run harder), `pitztaler-gletscher` (stays as live:
+table on the resort's page, possibly fed by Intermaps, not used). The rest is not started.
