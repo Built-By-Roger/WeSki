@@ -117,6 +117,13 @@ def snow_space(path):
     write(path, json.dumps(o, ensure_ascii=False, indent=1) + "\n")
 
 
+def boyne(path):
+    """aerial's file (it adds a terrain park), with ne2's note, which says that the map has been rebuilt."""
+    o = json.loads(show("aerial", path))
+    o["note"] = json.loads(show("ne2", path))["note"]
+    write(path, json.dumps(o, ensure_ascii=False, indent=1) + "\n")
+
+
 def neighbour(path):
     s = show("main", path)
     if s.count(NEIGHBOUR[0]) != 1:
@@ -137,7 +144,7 @@ def both(path):
             os.remove(name)
 
 
-RECIPES = {"zao": zao, "snow_space": snow_space, "neighbour": neighbour}
+RECIPES = {"zao": zao, "snow_space": snow_space, "boyne": boyne, "neighbour": neighbour}
 
 
 def check_versions():
@@ -258,14 +265,18 @@ def doubles():
 
 
 def closed():
-    """Whistler Bowl is closed in 2026-27 (whistler-bowl-ne2.md): a rebuild leaves its line and its outline out. The copy with
-    the bowl hidden needs new entries in tests/fixtures/connections/whistler-blackcomb.json; those are not written here."""
+    """Whistler Bowl is closed in 2026-27 (whistler-bowl-ne2.md): a rebuild leaves its line and its outline out. Nothing to do
+    when claude/whistler-bowl-closed is on main already. If it is not, the live map still shows the bowl, and the names its
+    copy needs in tests/fixtures/connections/whistler-blackcomb.json come with that branch, not from here."""
     path = "tools/resorts/whistler-blackcomb.json"
     s = read(path)
-    cfg = json.loads(s)
-    cfg.setdefault("drop_ways", {})["255941587"] = ("Whistler Bowl: the resort's 2026-27 map marks the whole bowl 'Closed for 2027'. "
-                                                    "Take this entry out when the bowl opens again (tools/bulk/whistler-bowl-ne2.md)")
-    write(path, json.dumps(cfg, ensure_ascii=False, indent=1) + ("\n" if s.endswith("\n") else ""))
+    if "255941587" in json.loads(s).get("drop_ways", {}):
+        return
+    here = ' "area_buffer": 300,\n'
+    if s.count(here) != 1:
+        stop(f"{path}: the place for drop_ways was not found")
+    why = "Whistler Bowl: the resort's 2026-27 map marks the whole bowl 'Closed for 2027'. Take this entry out when the bowl opens again"
+    write(path, s.replace(here, f' "drop_ways": {{\n  "255941587": "{why}"\n }},\n{here}'))
 
     def put(o):
         for name in ("Whistler Bowl", "West Cirque"):
@@ -277,7 +288,8 @@ def closed():
             stop("whistler-blackcomb: the note on the closed bowl has changed")
         o["hide_note"] = o["hide_note"].replace(old[0], (
             "Whistler Bowl and West Cirque are named on the map, inside the closed area: hidden since 2026-12-23, although 20 runs lose "
-            "their way in, because no way found is a smaller error than a way into a closed area (tools/bulk/whistler-bowl-ne2.md)."))
+            "their way in, because no way found is a smaller error than a way into a closed area. When the bowl opens again, take out "
+            "both and the config's drop_ways entry."))
     edit("whistler-blackcomb", put)
 
 

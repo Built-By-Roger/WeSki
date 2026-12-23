@@ -94,5 +94,15 @@
  },
  "tools/bulk/hand-check-priority.md": {
   "take": "both"
+ },
+ "tools/official/boyne-highlands.json": {
+  "take": "boyne",
+  "seen": {
+   "main": "2d7439d75e",
+   "ne2": "f94c98c92d",
+   "ne1": "2d7439d75e",
+   "ny": "2d7439d75e",
+   "aerial": "87229bd6b6"
+  }
  }
 }

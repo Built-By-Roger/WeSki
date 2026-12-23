@@ -45,5 +45,6 @@ under `unreachable`, in the same pull request: Shale Slope, Grande Finale, Left 
 Everglades, Chris's Drop, Monkey's Butt Backside, Key West, Waterfall Cliffs Drop, Air Jordan Drop, Frog Hollow, Doom, Shale Chute,
 Sunrise, Alley Bear, West Bowl, Bonsai, Tiger's Terrace, Everglades Glades, Bonsai Glades, Come Chute.
 
-For a rebuild `do_merge.py` writes `drop_ways` in the config and `hide` with both sources in the ratings file. When the bowl opens
-again, take out both, and the 24 names.
+They are ready, with the hide, on the branch claude/whistler-bowl-closed. Decided by the controller: Doom, Gloom and Grande Finale
+stay visible. If that branch is not on main at the merge of the hand-check branches, `do_merge.py` writes `drop_ways` in the config
+and `hide` with both sources in the ratings file. When the bowl opens again, take out both, and the 24 names.
