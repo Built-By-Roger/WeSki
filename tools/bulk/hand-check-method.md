@@ -134,6 +134,11 @@ question+="..."`, and in the row. Never make a rating easier, and never hide a n
      the found strip is usually the neighbouring run: leave it. Move a line (`--write --osm`) only under the safety
      rules in `docs/LINE_ACCURACY.md`. Say in the row how many runs had no photo.
 10. **Rebuild** after any config change (`pipeline.py <id> --no-index`), and run steps 2, 6 and 8 again.
+    Then compare with the copy skiers have now, also after a correction of a live copy and before sending any copy on:
+    `node tools/check_lost_runs.mjs <folder of the live map> <folder of the new map>` (each with `resort.json`,
+    `graph.json` when the graph is not inside, and `terrain.bin`). It lists every run whose top could be reached from the
+    lifts before and cannot now, by level and uphill setting. The trips between lifts can all work and a run still be cut
+    off (Sasquatch Mountain, 2026-12-23). A lost run needs its real way, or a word to the controller why it is right.
 11. **Mountain card:** the pipeline makes it. If the card says "no mountain card", run
     `node tools/mountain_cards.mjs <id>`. If the map did not change, revert the card diff, but keep a new card when
     the old one showed other counts than the map (Park City).
