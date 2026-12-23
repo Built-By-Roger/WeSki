@@ -57,5 +57,11 @@
  },
  "not_on_list_note": "Seen on the resort's 2024 map without a line in the bulletin: Liaison Plan sec (red link from the Plan Sec drag lift to the Eterlou lift), Retour Côtes (green link to Ortet), Marmot Park (the fun run) and the race stadium beside Plan Sec (stade de compétition). Praz Carraz lies in the ski school's children's garden, which the map draws as an area. None is hidden.",
  "missing_note": "La Cochette (red) is the upper part of the line named La Choulière here. Le Jeu (green) runs beside the lower Armoise from the top of the Eterlou lift; the unnamed blue pieces there stay blue.",
- "signs_note": "The resort uses green, blue, red and black pistes and the map draws the same signs (checked 2026-12-22)."
+ "signs_note": "The resort uses green, blue, red and black pistes and the map draws the same signs (checked 2026-12-22).",
+ "not_on_list": {
+  "112052072": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "1367884257": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "93257619": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "93257623": "nothing in this file shows that the resort uses this name; the entry only carries the rating"
+ }
 }

@@ -59,5 +59,8 @@
   "The bulletin itself was last read on 2026-12-17 and not again on the 22nd; the resort's site now shows its open runs through another company's widget.",
   "Banked Slalom (red in the bulletin, pink on the map) and Lagopède (blue in the bulletin; not named on the map) are not on our map: look for them at the rebuild.",
   "The unnamed 916 m ski route from 2122 to 1846 m (1343101070) is not on the resort's piste map: it keeps the hardest class, not hidden; look again at the rebuild."
- ]
+ ],
+ "not_on_list": {
+  "252887824": "nothing in this file shows that the resort uses this name; the entry only carries the rating"
+ }
 }

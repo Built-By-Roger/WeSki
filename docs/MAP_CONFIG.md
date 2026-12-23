@@ -116,6 +116,10 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   runs no lift reaches, dead ends, loose ends, overshoots, lift ends with no run, lifts outside the network, long made-up
   joins and uphill "ski" joins; `tests/connections*.test.js` fails on anything new beyond each resort's allow-list in
   `tests/fixtures/connections/<id>.json`.
+- `tests/resort-maps.js` fails when a run on the resort's list cannot be reached from any lift without the hidden runs and
+  lifts, which directions never use. After a look at the map, write the reason under `unreachable` in the same file,
+  starting with `climb:` (only over an uphill stretch; the test makes sure that directions find it), `no way:` (none
+  known) or `neighbour:` (it starts at another resort's lift).
 - `build_zones.py` trims run ends that overshoot their last junction by up to 45 m. If the owner still reports
   overshoots, get the run name and look at that junction before changing the limit.
 
