@@ -16,16 +16,20 @@ export function stepLevel(R, s) {
   return name;
 }
 
+/** What the warnings call the steps above the limit, each once. A join (#657) is not a run: it is named as a link off the
+ *  marked runs, with the level its steepness counts as (between two levels, as beside a blue-black run: the harder). */
+const overNames = (R, over) => [...new Set(over.map((s) => (s.kind === 'join'
+  ? `${t('a link off the marked runs')} (${levelName(R, Math.ceil(s.lvl))})` : `${s.name} (${stepLevel(R, s)})`)))].join(', ');
+
 /** Warning text when a route has to use trails above the skier's chosen maximum. fmtDist: metres to text. */
 export function overWarning(R, r, maxDiff, fmtDist) {
   if (!r.over.length) return null;
-  // a join (#657) is not a run: it is named as a link off the marked runs, with the level its steepness counts as
-  const names = [...new Set(r.over.map((s) => (s.kind === 'join' ? `${t('a link off the marked runs')} (${levelName(R, s.lvl)})` : `${s.name} (${stepLevel(R, s)})`)))];
+  const names = overNames(R, r.over);
   const dist = fmtDist(r.over.reduce((n, s) => n + s.dist, 0)), lim = levelName(R, maxDiff);
   const later = r.over.filter((s) => !(r.overNow && s === r.steps[0]));
-  if (r.overNow && !later.length) return { title: `You're on a trail above your ${lim} limit`, text: `This route gets you off ${names.join(', ')} the quickest way (${dist}), then stays within your limit.` };
-  if (r.overNow) return { title: `Above your ${lim} limit`, text: `You're on a harder trail now, and there is no other way from here: ${dist} on ${names.join(', ')}. Take it slow or ask patrol for help.` };
-  return { title: `No ${lim}-only way there`, text: `The only route includes ${dist} above your limit: ${names.join(', ')}. Everything else stays within it.` };
+  if (r.overNow && !later.length) return { title: `You're on a trail above your ${lim} limit`, text: `This route gets you off ${names} the quickest way (${dist}), then stays within your limit.` };
+  if (r.overNow) return { title: `Above your ${lim} limit`, text: `You're on a harder trail now, and there is no other way from here: ${dist} on ${names}. Take it slow or ask patrol for help.` };
+  return { title: `No ${lim}-only way there`, text: `The only route includes ${dist} above your limit: ${names}. Everything else stays within it.` };
 }
 
 const WAY_ON_MIN = 10;   // metres above the limit: less is where two lines meet, not a run to ski
@@ -36,10 +40,10 @@ const WAY_ON_MIN = 10;   // metres above the limit: less is where two lines meet
 export function wayOnWarning(R, w, maxDiff, fmtDist) {
   const far = w?.over?.reduce((n, s) => n + s.dist, 0) || 0;
   if (far < WAY_ON_MIN) return null;
-  const names = [...new Set(w.over.map((s) => `${s.name} (${stepLevel(R, s)})`))];
+  const names = overNames(R, w.over);
   const dist = fmtDist(far), lim = levelName(R, maxDiff);
   return {
     title: `The way on from there is above your ${lim} limit`,
-    text: `From there to the nearest lift, the way on includes ${dist} above your limit: ${names.join(', ')}.`,
+    text: `From there to the nearest lift, the way on includes ${dist} above your limit: ${names}.`,
   };
 }

@@ -367,8 +367,9 @@ export class Router {
       }
       const over = (j.lvl ?? joinLevel(j.pitch)) - (opts.maxDiff ?? 3);
       if (over <= 0) return { t, c: t, up: 0, band: -1 };
-      // a long join steeper than every run it links is left out; any other counts like a run above the limit
-      if (j.len > JOIN_LONG && j.harder !== false) return null;
+      // a long join steeper than every run it links is left out; any other counts like a run above the limit, which
+      // wayOn() leaves out when it asks for a way inside the limit
+      if (opts.within || (j.len > JOIN_LONG && j.harder !== false)) return null;
       return { t, c: t * OVER_PENALTY * 4 ** (over - 1), up: 0, band: -1 };
     }
     // a trail

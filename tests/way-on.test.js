@@ -99,6 +99,39 @@ describe('the way on from a destination (#665)', () => {
     expect(w.over.map((s) => s.name)).toEqual(['Wall']);
     expect(wayOnWarning(M, w, 0, metres).text).toContain('Wall');
   });
+  // the way on is a made-up join (#657), 70 m long and as steep as a black
+  const joined = (easy, extra = {}, drop = 50) => {
+    const M = map(false), n = M.graph.nodes;
+    n.push([300, 530, 1200]);
+    Object.assign(M.trails[1], { d: 0 }, extra);
+    M.graph.edges[2] = { a: 3, b: 0, k: 'p', r: 1, len: 600, pts: [300, 530, 0, 0] };
+    M.graph.edges.push({ a: 2, b: 3, k: 'x', r: -1, len: 70, bi: false, pts: [300, 600, 300, 530] });
+    if (easy) M.graph.edges.push({ a: 2, b: 0, k: 'p', r: 2, len: 9000, pts: [300, 600, 0, 0] });
+    const geo = { elev: (x, y) => (Math.abs(x - 300) < 1 && y >= 530 && y <= 600 ? 1200 + (y - 530) * (drop / 70)
+      : 1200 + 300 * Math.sin(x / 7)) };                                         // the rest too rough to cut across
+    return { M, r: new Router(M, geo) };
+  };
+  it('a steep link is named as one, on the screen and aloud', () => {
+    const { M, r } = joined(false), w = r.wayOn({ node: 2 }, green), W = wayOnWarning(M, w, 0, metres);
+    expect(w.over.map((s) => s.kind)).toEqual(['join']);
+    expect(W.text).toBe('From there to the nearest lift, the way on includes 70 m above your limit: a link off the marked runs (Black).');
+    const said = new Guide(metres).update({ route: r.route({ node: 1 }, { node: 2 }, green), name: 'Hut', fresh: true, wayOn: W }, 5).join(' ');
+    expect(said).toContain('the way on from Hut is above your limit');
+    expect(said).not.toMatch(/null|undefined/);
+  });
+  it('a steep link that counts as the blue-black run beside it has a level too', () => {
+    const { M, r } = joined(false, { d: 1, bb: true });
+    const w = r.wayOn({ node: 2 }, { ...green, maxDiff: 1 });
+    w.over = w.over.concat({ kind: 'join', name: null, lvl: 1.5, dist: 20 });
+    expect(wayOnWarning(M, w, 1, metres).text).toContain('a link off the marked runs (Black)');
+  });
+  it('a steep link is no way inside the limit: a longer easy run counts', () => {
+    const { M, r } = joined(true, {}, 40), w = r.wayOn({ node: 2 }, green);
+    expect(r.route({ node: 2 }, { node: 0 }, green).over.map((s) => s.kind)).toEqual(['join']);   // an ordinary route takes the link
+    expect(w.over).toEqual([]);
+    expect(w.steps.map((s) => s.name)).toEqual(['Path']);
+    expect(wayOnWarning(M, w, 0, metres)).toBe(null);
+  });
   it('the panel keeps the warning at the destination, where the skier has to leave', () => {
     expect(readFileSync('src/main.js', 'utf8')).toMatch(/if \(nav\.wayOn && r\) html \+=/);
   });
