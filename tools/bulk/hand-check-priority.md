@@ -504,7 +504,7 @@ Kamenny Mys (`resort-khanty-mansi`, stays as live, not checked: no permitted sou
 
 Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Anilio-Metsovo (`anilio-metsovo`),
 Arena Platoș (`arena-platos`),
-Brusson (`brusson`),
+Brusson (`brusson`, done, corrected copy on the preview (Estoul Gigante red)),
 Chamois (`chamois`),
 Didveli (`didveli`),
 Auronzo (`auronzo`, done, no change),
