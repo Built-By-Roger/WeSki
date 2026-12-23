@@ -73,6 +73,30 @@
     "Grouse Mountain trail map 2025 on the resort's own site (files.grousemountain.com), read 2026-12-23: red hatching, \"Permanently Closed\"; no run drawn there",
     "the resort's run status list (grousemountain.com/current_conditions), read 2026-12-23: not on it"
    ]
+  },
+  "Glades": {
+   "reason": "not a run the resort shows",
+   "kind": "not_on_list",
+   "sources": [
+    "Grouse Mountain trail map 2025 on the resort's own site (files.grousemountain.com), read 2026-12-23: not drawn",
+    "the resort's run status list (grousemountain.com/current_conditions), read 2026-12-23: not on it"
+   ]
+  },
+  "Peak Cliffs": {
+   "reason": "not a run the resort shows",
+   "kind": "not_on_list",
+   "sources": [
+    "Grouse Mountain trail map 2025 on the resort's own site (files.grousemountain.com), read 2026-12-23: not drawn",
+    "the resort's run status list (grousemountain.com/current_conditions), read 2026-12-23: not on it"
+   ]
+  },
+  "Coffin Side Entrance": {
+   "reason": "not a run the resort shows",
+   "kind": "not_on_list",
+   "sources": [
+    "Grouse Mountain trail map 2025 on the resort's own site (files.grousemountain.com), read 2026-12-23: not drawn",
+    "the resort's run status list (grousemountain.com/current_conditions), read 2026-12-23: not on it"
+   ]
   }
  }
 }
