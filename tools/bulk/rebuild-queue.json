@@ -941,6 +941,12 @@
      50.09813
     ]
    ]
+  ],
+  "gaps": [
+   "1167734532",
+   "1314921768",
+   "1314954229",
+   "45884513"
   ]
  },
  "mount-washington-alpine": {
@@ -968,7 +974,10 @@
     "hike"
    ]
   ],
-  "comes_with": "claude/hand-check-ne1"
+  "comes_with": "claude/hand-check-ne1",
+  "gaps": [
+   "9000000008"
+  ]
  },
  "planai-hochwurzen": {
   "splits": [],
@@ -997,14 +1006,8 @@
    "Marmot",
    "Bridges"
   ],
-  "ends": [
-   [
-    "1165240589",
-    [
-     -107.83186,
-     37.899688
-    ]
-   ]
+  "gaps": [
+   "9000000000"
   ]
  },
  "ancelle": {
@@ -1076,7 +1079,10 @@
   "pins": {},
   "names": {
    "1579893415": "Rhodos"
-  }
+  },
+  "gaps": [
+   "1544866380"
+  ]
  },
  "saalbach": {
   "splits": [],
@@ -1145,6 +1151,13 @@
      37.648287
     ]
    ]
+  ],
+  "gaps": [
+   "87217740"
+  ],
+  "way_out": [
+   "St. Anton",
+   "Fascination"
   ]
  },
  "three-summits": {
@@ -1242,6 +1255,9 @@
     "829729693",
     "331853332"
    ]
+  ],
+  "gaps": [
+   "141195981"
   ]
  },
  "les-marecottes": {
@@ -1253,21 +1269,6 @@
    [
     "465038002",
     "465038003"
-   ]
-  ]
- },
- "courchevel-meribel": {
-  "splits": [],
-  "easier": {},
-  "pins": {},
-  "names": {},
-  "ends": [
-   [
-    "103026175",
-    [
-     6.640262,
-     45.395347
-    ]
    ]
   ]
  },
@@ -1283,7 +1284,17 @@
      -111.44826,
      45.2856
     ]
+   ],
+   [
+    "9000000001",
+    [
+     -111.447543,
+     45.28557
+    ]
    ]
+  ],
+  "gaps": [
+   "9000000009"
   ]
  },
  "espace-diamant": {
@@ -1301,21 +1312,6 @@
    ]
   ]
  },
- "alta-snowbird": {
-  "splits": [],
-  "easier": {},
-  "pins": {},
-  "names": {},
-  "ends": [
-   [
-    "9000000004",
-    [
-     -111.662895,
-     40.578836
-    ]
-   ]
-  ]
- },
  "snow-space-salzburg": {
   "splits": [],
   "easier": {},
@@ -1329,6 +1325,9 @@
      47.336773
     ]
    ]
+  ],
+  "gaps": [
+   "125073196"
   ]
  },
  "aspen-snowmass": {
@@ -1458,21 +1457,6 @@
    ]
   ]
  },
- "hovden-alpinsenter": {
-  "splits": [],
-  "easier": {},
-  "pins": {},
-  "names": {},
-  "ends": [
-   [
-    "82568186",
-    [
-     7.335716,
-     59.571024
-    ]
-   ]
-  ]
- },
  "owl-s-head": {
   "splits": [],
   "easier": {},
@@ -1508,6 +1492,9 @@
      39.333269
     ]
    ]
+  ],
+  "gaps": [
+   "332415932"
   ]
  },
  "kittelfjall": {
@@ -1521,21 +1508,6 @@
     [
      15.503132,
      65.26391
-    ]
-   ]
-  ]
- },
- "osorakan-snow-park": {
-  "splits": [],
-  "easier": {},
-  "pins": {},
-  "names": {},
-  "ends": [
-   [
-    "451793212",
-    [
-     132.141459,
-     34.600136
     ]
    ]
   ]
@@ -1568,6 +1540,205 @@
      46.711049
     ]
    ]
+  ]
+ },
+ "winter-park": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "ends": [
+   [
+    "9000000002",
+    [
+     -105.764941,
+     39.864556
+    ]
+   ]
+  ]
+ },
+ "park-city": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "9000000000"
+  ]
+ },
+ "skiwelt": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "331499742"
+  ]
+ },
+ "alta-snowbird": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "557342100",
+   "265142735"
+  ]
+ },
+ "les-arcs": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "820205614",
+   "970386255"
+  ]
+ },
+ "serre-chevalier": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "1238802942",
+   "1100587546"
+  ]
+ },
+ "breckenridge": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "1391285384",
+   "1389436190"
+  ]
+ },
+ "crested-butte-mountain": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "546201648",
+   "549384200",
+   "543411484",
+   "1046111372",
+   "547137155",
+   "1046111395",
+   "543550706"
+  ]
+ },
+ "zillertal-arena": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "1016657374",
+   "1408555980"
+  ]
+ },
+ "perisher": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "705711265"
+  ]
+ },
+ "banff-sunshine-village": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "155155535",
+   "686216627",
+   "842327942"
+  ]
+ },
+ "wolf-creek": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "1563629998"
+  ]
+ },
+ "galibier-thabor": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "448553696"
+  ]
+ },
+ "silver-star-mountain": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "1027262811"
+  ]
+ },
+ "solden": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "432769132"
+  ]
+ },
+ "crystal-mountain": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "129727068"
+  ]
+ },
+ "castle-mountain": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "1465230902"
+  ]
+ },
+ "chamrousse-isere-13e89a": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "210617648"
+  ]
+ },
+ "big-powderhorn-mountain": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "181549082"
+  ]
+ },
+ "holimont": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "1030813743"
   ]
  }
 }

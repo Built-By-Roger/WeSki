@@ -9,7 +9,8 @@ usage: python3 tools/bulk/check_queue.py [<id> ...]           before the rebuild
                                                               name came out as planned, doubled lines are gone, and
                                                               the runs that led nowhere lead on, and no easier line
                                                               still lies on a harder run it shares the ground with,
-                                                              and no run in "ends" goes on past its last junction
+                                                              and no run in "ends" goes on past its last junction,
+                                                              and every run in "gaps" reaches another run or a lift
 
 Why --built matters: a cut gives the first part the way's own number, in the order OpenStreetMap drew the way. If a way
 is drawn uphill, the first part is the lower one and the two ratings would be the wrong way round. That cannot be seen
@@ -25,6 +26,7 @@ SECOND = 20_000_000_000     # build_data.py: the second part of a cut way gets t
 ON_LINE, END = 15, 25       # metres: how far a cut may lie from the run, and how near to its end
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 SAME, SHARED = 9, 40       # metres: an easier line this near a harder run for this long shares its ground
+REACHES = 15                # metres: a run this near another run or a lift station reaches it
 COVERED = 0.9               # share of a doubled line that must lie on the runs that stay (within 20 m)
 
 
@@ -85,6 +87,19 @@ def past_junction(R, T, at):
     """Metres the run T goes on below the junction `at` [lon, lat], or None when it does not pass there."""
     away, along, length = cut_place(R, T, at)
     return length - along if away <= ON_LINE else None
+
+
+def short_of(R, T):
+    """Metres from the lower end of the run T to the nearest other shown run or lift station."""
+    x, y = T["pts"][-2:]
+    lines = [list(zip(t["pts"][::2], t["pts"][1::2])) for t in R["trails"] if t is not T and not t.get("hide")]
+    ends = [tuple(L["pts"][k:k + 2]) for L in R["lifts"] if not L.get("hide") for k in (0, len(L["pts"]) - 2)]
+    best = min((math.dist((x, y), e) for e in ends), default=math.inf)
+    for (ax, ay), (bx, by) in (pair for line in lines for pair in zip(line, line[1:])):
+        dx, dy = bx - ax, by - ay
+        t = max(0, min(1, ((x - ax) * dx + (y - ay) * dy) / ((dx * dx + dy * dy) or 1)))
+        best = min(best, math.hypot(ax + t * dx - x, ay + t * dy - y))
+    return best
 
 
 def easier_on(R, way, on, colour):
@@ -173,6 +188,11 @@ def before(rid, q):
         m = past_junction(R, runs[way], at) if way in runs else None
         if m is None or m < 10:
             bad.append(f"{way}: " + ("not on the map, or not at this junction" if m is None else f"goes on only {m:.0f} m past it"))
+    for way in q.get("gaps", []) if R else []:
+        if way not in runs:
+            bad.append(f"{way}: not on the map")
+        elif short_of(R, runs[way]) <= REACHES:
+            note.append(f"{way}: already reaches another run or a lift")
     for way, on in q.get("shared", []) if R else []:
         gone = [w for w in (way, on) if w not in runs]
         if gone:
@@ -220,6 +240,10 @@ def after(rid, q):
         m = past_junction(R, runs[way], at) if way in runs else None
         if m is None or m >= 10:
             bad.append(f"{way}: " + ("no longer reaches its last junction, or gone" if m is None else f"still goes on {m:.0f} m past its last junction"))
+    for way in q.get("gaps", []):
+        m = short_of(R, runs[way]) if way in runs else None
+        if m is None or m > REACHES:
+            bad.append(f"{way}: " + ("not on the rebuilt map" if m is None else f"still stops {m:.0f} m short of the next run"))
     for way, on in q.get("shared", []):
         m = easier_on(R, way, on, colour)
         if m >= SHARED:

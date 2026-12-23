@@ -5,10 +5,12 @@ Why: "some trails extend past where they connect". No test guards it. All 1,188 
 ## Result
 
 - **314 lower ends on 186 mountains** go on 15 to 150 m past the last run or lift they touch and stop in the open: no other run within 25 m, no lift station within 60 m, no parking, restaurant or lodge within 100 m, no group of buildings within 50 m.
-- **Most of them are not too long, but too short.** Thirty drawn at random and looked at on the plan: 6 go on too far, 11 lack the last piece to the next run, 8 are fine (a run-out, a way to a house, a ski route), 5 cannot be told from the plan.
-- **28 are clear and are in the rebuild queue** (section 8), on 25 mountains. They were found by looking at all 74 runs whose end has nothing nearer than the junction they came from (27 of the 74), and one more in the sample.
-- About 40 in all is a rough estimate: of the 240 other ends, 21 were looked at and one was too long. The other 219 were not looked at.
-- Directions are little affected: the build joins nearly every end to something with a made-up join. It is mostly a drawing fault.
+- **Most of them are not too long, but too short.** Looked at on the plan so far, busiest mountains first: 179 of the 314. 25 go on too far, 76 lack the last piece to the next run, 28 are fine (a run-out, a way to a house, a ski route), 50 cannot be told from the plan. 135 are still to be looked at.
+- **In the rebuild queue:** 25 that go on too far (section 8) and 44 of the 76 that stop short (section 9), where it is clear which run they lead to.
+- **Can directions go on from the end?** Of all 314: 234 yes, on skis (mostly over a made-up join), 68 only with a walk, 12 not at all. The worst of the 12 is St. Anton at Mammoth, 2.1 km of blue run: it stops 210 m above the lifts at the base (row 352). Cafe Chute at Whistler is in the queue already. The other ten are small ends, among them Alpage at Val Thorens and L'Eteygeon at 4 Vallées.
+- **Corrected:** the first list had 28 that go on too far. Five were wrong: Mur, Old Hollywood, The Fans, Setesdølen and 堀割コース. The run they meet stops at the same place, so cutting them would only make a dead end. Since then every cut is checked for that. Two were added: Freeriders at Winter Park and Trident at Big Sky, both drawn by us.
+
+**Job after the merge:** a test of its own that fails when a new run goes on too far, with the ends known then on an allow-list. Not before: the maps that wait for the merge change the ends.
 
 ## Would a new limit for the trimming settle it? No
 
@@ -23,10 +25,12 @@ Why: "some trails extend past where they connect". No test guards it. All 1,188 
 
 - A higher limit changes 9 ends and none of the faults.
 - Letting the trimming ignore made-up joins would cut thousands of good ends that stop just short of the next run or lift.
-- The narrow rule used here (nothing nearer than the junction, nothing at the end) would still be wrong about as often as right: 24 of 46 ends up to 60 m are clear. It would cut real run-outs, traverses and lines whose last piece is missing.
+- The narrow rule used here (nothing nearer than the junction, nothing at the end) would still be wrong about as often as right: at most 24 of 46 ends up to 60 m are clear. It would cut real run-outs, traverses and lines whose last piece is missing.
 - **Suggestion:** leave the limit, cut the clear ones by hand, and let a test compare this list with an allow-list, as `tests/connections.test.js` does for doubled runs. `check_connections.py` has a kind "overshoot", but it has the same blind spot (made-up joins), and the test does not read it.
 
-## The worst twenty
+## The worst twenty (first list)
+
+Mur, Old Hollywood and 堀割コース are no longer on it, see above.
 
 Metres from the junction to the end of the line.
 
@@ -53,9 +57,9 @@ Metres from the junction to the end of the line.
 | 19 | Osorakan Snow Park (`osorakan-snow-park`) | 堀割コース (451793212) | 39 m | 連絡道 |
 | 20 | Big Sky (`big-sky`) | Orbit (9000000000) | 38 m | Deepwater Bowl |
 
-## Last piece missing (from the 95 looked at)
+## Last piece missing (from the first 95 looked at)
 
-The opposite fault: the line stops short of the run or lift it leads to. The made-up join leads on, but the skier sees a gap. Not in the queue; the extract would show whether the piece exists. Distance to the nearest other run:
+The opposite fault: the line stops short of the run or lift it leads to. The made-up join leads on, but the skier sees a gap. The clear ones are in the queue, section 9; the extract would show whether the piece exists. Distance to the nearest other run:
 Alta – Snowbird: Crooked Mile (1304917769, 100 m short); Alta – Snowbird: Wilbere Cutoff (265142735, 38 m short); Breckenridge: lake chutes (1389436190, 26 m short); Sugarloaf: Burnt Mountain (372778061, 73 m short); Galibier-Thabor: Églantiers (448553696, 25 m short); Crystal Mountain: Hamburger (1169790772, 49 m short); Taos Ski Valley: Edelweiss (53770181, 87 m short); Schweitzer Mountain: Happy Trails (328737068, 91 m short); Chamrousse: La Traversée du Rat (210617648, 28 m short); Hintertuxer Gletscher: Höllscharte (1459379402, 28 m short); Big Powderhorn Mountain: Reindeer (181549082, 45 m short); Mt Seymour: Pete's Glades (1052533615, 50 m short); Boreal Mountain: Mariposa (332415932, 54 m short); Zillertal Arena: 31b (1016646274, 39 m short); Mount Washington Alpine: Boomerang (769199967, 48 m short); La Thuile ski: Var Bellecombe (257135175, 103 m short); Lélex: Anémones (1544866380, 41 m short); Sölden: 6 (432769132, 42 m short); Perisher: unnamed (705711265, 44 m short); Silver Star Mountain: Attridge Run Out (1027262811, 81 m short); Whitefish Mountain: Wing and a Prayer (1006226414, 94 m short); Banff Sunshine Village: Sugar Bowl (842327942, 27 m short); Silver Star Mountain: Main Street Skiway (101143423, 74 m short); Holimont: West Connection (1030813743, 47 m short).
 
 ## All 314, busiest mountain first
@@ -64,48 +68,48 @@ Metres are from the point where the line is 10 m clear of the junction, so up to
 
 | Mountain | Ends |
 | --- | --- |
-| Whistler Blackcomb (`whistler-blackcomb`) | Blackcomb Home Run 48427915: 128 m; Cafe Chute 1168308425: 109 m; Garnet Bowl 1167734532: 91 m; Jersey Cream Bowl 1314921771: 88 m; Flute Bowls Access 1173784971: 73 m, **goes on too far**; Blackcomb Home Run 1304534124: 66 m; Sapphire Traverse 1354986264: 66 m; Renegade Glade Area 1314921768: 64 m; Enchanted Forest Adventure Zone Glades 1314954229: 56 m; Nintendo Terrain Park 45884513: 51 m; Blackcomb Home Run 1169399416: 41 m; Secret Bowl 1165666980: 26 m, **goes on too far** |
-| Courchevel – Méribel (`courchevel-meribel`) | Praméruel 1437156523: 135 m; Cave des Creux 976733663: 54 m; Mur 103026175: 36 m, **goes on too far** |
-| Park City (`park-city`) | Tube 9000000000: 115 m |
-| Big Sky (`big-sky`) | Kastle Rock (A-Z) 9000000005: 78 m, needs a look; Mr. Ed 9000000009: 75 m; Trident 9000000001: 61 m; Orbit 9000000000: 28 m, **goes on too far** |
+| Whistler Blackcomb (`whistler-blackcomb`) | Blackcomb Home Run 48427915: 128 m, needs a look; Cafe Chute 1168308425: 109 m, last piece missing; Garnet Bowl 1167734532: 91 m, last piece missing; Jersey Cream Bowl 1314921771: 88 m, last piece missing; Flute Bowls Access 1173784971: 73 m, **goes on too far**; Blackcomb Home Run 1304534124: 66 m, needs a look; Sapphire Traverse 1354986264: 66 m, needs a look; Renegade Glade Area 1314921768: 64 m, last piece missing; Enchanted Forest Adventure Zone Glades 1314954229: 56 m, last piece missing; Nintendo Terrain Park 45884513: 51 m, last piece missing; Blackcomb Home Run 1169399416: 41 m, needs a look; Secret Bowl 1165666980: 26 m, **goes on too far** |
+| Courchevel – Méribel (`courchevel-meribel`) | Praméruel 1437156523: 135 m, needs a look; Cave des Creux 976733663: 54 m, last piece missing; Mur 103026175: 36 m, last piece missing |
+| Park City (`park-city`) | Tube 9000000000: 115 m, last piece missing |
+| Big Sky (`big-sky`) | Kastle Rock (A-Z) 9000000005: 78 m, needs a look; Mr. Ed 9000000009: 75 m, last piece missing; Trident 9000000001: 61 m, **goes on too far**; Orbit 9000000000: 28 m, **goes on too far** |
 | La Plagne (`la-plagne`) | Retour Lagrange Vacances - Aspen 805795418: 121 m, fine; Belle Plagne 263344681: 57 m, needs a look |
-| Tignes – Val d'Isère (`tignes-val-disere`) | Couloir de petite balme 1382225842: 146 m, fine; an unnamed run 1390576813: 43 m; an unnamed run 89751998: 30 m |
-| SkiWelt (`skiwelt`) | Südhang - Abfahrt II 331499742: 87 m |
+| Tignes – Val d'Isère (`tignes-val-disere`) | Couloir de petite balme 1382225842: 146 m, fine; an unnamed run 1390576813: 43 m, needs a look; an unnamed run 89751998: 30 m, needs a look |
+| SkiWelt (`skiwelt`) | Südhang - Abfahrt II 331499742: 87 m, last piece missing |
 | Espace Diamant (`espace-diamant`) | Montagnette 9000000001: 50 m, **goes on too far** |
-| Palisades Tahoe (`palisades-tahoe`) | Fingers 248622079: 148 m; Paris Glades 9000000008: 81 m |
-| Alta – Snowbird (`alta-snowbird`) | Lower Chip's 557342100: 100 m; Crooked Mile 1304917769: 94 m, last piece missing; Old Same Place 9000000003: 91 m; Alice Avenue 261414374: 76 m; Thunder Junction 557342077: 61 m; Miner's Road 994105784: 51 m, needs a look; Old Hollywood 9000000004: 50 m, **goes on too far**; Wilbere Cutoff 265142735: 29 m, last piece missing |
-| Les Arcs (`les-arcs`) | La Forêt 820205614: 142 m; Marmottes 970386255: 128 m; Dou de l'Homme 1150161332: 45 m |
-| Zermatt – Cervinia (`zermatt`) | Kuhbodmen 54070470: 95 m, needs a look; Landtunnel 1132496344: 43 m |
-| Serre-Chevalier (`serre-chevalier`) | Vallons 1238802942: 120 m; Tetras 1104022103: 38 m; Stde 1100587546: 37 m |
-| Verbier – 4 Vallées (`4-vallees-verbier-la-tzoumaz-nendaz-veys`) | an unnamed run 1551944419: 66 m; L'Eteygeon 1396775985: 58 m |
-| Breckenridge (`breckenridge`) | Cucumber #1 1391285384: 128 m; Whiff 1389341777: 101 m, fine; lake chutes 1389436190: 21 m, last piece missing |
-| Crested Butte Mountain (`crested-butte-mountain`) | Keyhole 546201648: 136 m; Fish Bowl 549384200: 122 m; Morning Glory 546203790: 121 m; Headwall Upper Triangle 543411484: 113 m; Headwall Ridge Traverse 1046111489: 109 m; Many Names Traverse 547150268: 100 m; Teo 2 1046111372: 91 m; Solar Glaze 546204606: 72 m; Robel's 547137155: 72 m; Spellbound Traverse 1046111395: 48 m; Sunsteps 543550706: 45 m; Avery 546377586: 37 m; Land of Little Giants 547150266: 21 m, needs a look |
-| Zillertal Arena (`zillertal-arena`) | 55b 1016657374: 147 m; Skiweg Zell am Ziller 1408555980: 84 m; 31b 1016646274: 65 m, last piece missing |
-| Winter Park (`winter-park`) | Freeriders 9000000002: 98 m; Spirit Chute 1160225954: 97 m |
-| Mammoth Mountain (`mammoth`) | Ricardo Bluffs 9000000005: 138 m; Broadway 87096652: 136 m; Paranoid Flats 87276366: 118 m; St. Anton 87096644: 84 m; Dry Creek 87217740: 81 m; Sliver 9000000002: 66 m; Roller Coaster 87208054: 56 m; Ralphie's 87096642: 55 m, **goes on too far** |
+| Palisades Tahoe (`palisades-tahoe`) | Fingers 248622079: 148 m, last piece missing; Paris Glades 9000000008: 81 m, last piece missing |
+| Alta – Snowbird (`alta-snowbird`) | Lower Chip's 557342100: 100 m, last piece missing; Crooked Mile 1304917769: 94 m, last piece missing; Old Same Place 9000000003: 91 m, last piece missing; Alice Avenue 261414374: 76 m, last piece missing; Thunder Junction 557342077: 61 m, last piece missing; Miner's Road 994105784: 51 m, needs a look; Old Hollywood 9000000004: 50 m, last piece missing; Wilbere Cutoff 265142735: 29 m, last piece missing |
+| Les Arcs (`les-arcs`) | La Forêt 820205614: 142 m, last piece missing; Marmottes 970386255: 128 m, last piece missing; Dou de l'Homme 1150161332: 45 m, needs a look |
+| Zermatt – Cervinia (`zermatt`) | Kuhbodmen 54070470: 95 m, needs a look; Landtunnel 1132496344: 43 m, fine |
+| Serre-Chevalier (`serre-chevalier`) | Vallons 1238802942: 120 m, last piece missing; Tetras 1104022103: 38 m, fine; Stde 1100587546: 37 m, last piece missing |
+| Verbier – 4 Vallées (`4-vallees-verbier-la-tzoumaz-nendaz-veys`) | an unnamed run 1551944419: 66 m, fine; L'Eteygeon 1396775985: 58 m, needs a look |
+| Breckenridge (`breckenridge`) | Cucumber #1 1391285384: 128 m, last piece missing; Whiff 1389341777: 101 m, fine; lake chutes 1389436190: 21 m, last piece missing |
+| Crested Butte Mountain (`crested-butte-mountain`) | Keyhole 546201648: 136 m, last piece missing; Fish Bowl 549384200: 122 m, last piece missing; Morning Glory 546203790: 121 m, last piece missing; Headwall Upper Triangle 543411484: 113 m, last piece missing; Headwall Ridge Traverse 1046111489: 109 m, needs a look; Many Names Traverse 547150268: 100 m, needs a look; Teo 2 1046111372: 91 m, last piece missing; Solar Glaze 546204606: 72 m, last piece missing; Robel's 547137155: 72 m, last piece missing; Spellbound Traverse 1046111395: 48 m, last piece missing; Sunsteps 543550706: 45 m, last piece missing; Avery 546377586: 37 m, needs a look; Land of Little Giants 547150266: 21 m, needs a look |
+| Zillertal Arena (`zillertal-arena`) | 55b 1016657374: 147 m, last piece missing; Skiweg Zell am Ziller 1408555980: 84 m, last piece missing; 31b 1016646274: 65 m, last piece missing |
+| Winter Park (`winter-park`) | Freeriders 9000000002: 98 m, **goes on too far**; Spirit Chute 1160225954: 97 m, fine |
+| Mammoth Mountain (`mammoth`) | Ricardo Bluffs 9000000005: 138 m, fine; Broadway 87096652: 136 m, fine; Paranoid Flats 87276366: 118 m, last piece missing; St. Anton 87096644: 84 m, last piece missing; Dry Creek 87217740: 81 m, last piece missing; Sliver 9000000002: 66 m, needs a look; Roller Coaster 87208054: 56 m, needs a look; Ralphie's 87096642: 55 m, **goes on too far** |
 | Perisher (`perisher`) | an unnamed run 705711265: 68 m, last piece missing |
-| Killington (`killington`) | Sunrise Trail 1092907192: 88 m |
-| Mayrhofen Hippach (`mayrhofen-hippach`) | an unnamed run 141195981: 61 m |
-| Snow Space Salzburg (`snow-space-salzburg`) | Großunterbergabfahrt 550664427: 65 m; Hirschkogel - blaue Abfahrt 125073196: 52 m; starjet 2 449713484: 28 m, **goes on too far** |
+| Killington (`killington`) | Sunrise Trail 1092907192: 88 m, fine |
+| Mayrhofen Hippach (`mayrhofen-hippach`) | an unnamed run 141195981: 61 m, last piece missing |
+| Snow Space Salzburg (`snow-space-salzburg`) | Großunterbergabfahrt 550664427: 65 m, needs a look; Hirschkogel - blaue Abfahrt 125073196: 52 m, last piece missing; starjet 2 449713484: 28 m, **goes on too far** |
 | Les Deux Alpes (`les-deux-alpes`) | Toura 48429617: 26 m, **goes on too far** |
-| Banff Sunshine Village (`banff-sunshine-village`) | Engler's 155155535: 147 m; Kid's Play 686216627: 146 m; Hayes Hill 842327926: 142 m; Hayes Hill 842327925: 116 m; Kid's Play 23302133: 89 m, needs a look; Corral Cut-off 23302080: 86 m; Sugar Bowl 842327942: 43 m, last piece missing; Banff Avenue 51863597: 31 m |
-| Wolf Creek (`wolf-creek`) | Waterfall Gate 4A 1583568496: 87 m; Prospector Traverse 1563629998: 58 m; Waterfall Gate 4 1583568494: 51 m, needs a look |
-| Pra-Loup 1600 (`pra-loup-1600`) | Fouines 330679026: 104 m |
-| Lake Louise (`lake-louise`) | North Cornice 1577535107: 41 m |
-| Sugarloaf (`sugarloaf`) | Little Androscoggin Glade 1510195782: 134 m; Adroscoggin Glade 1510195780: 127 m; Edger 1 1510205579: 98 m; Burnt Mountain 372778061: 69 m, last piece missing |
-| Val Thorens (`val-thorens`) | Alpage 734896960: 89 m |
+| Banff Sunshine Village (`banff-sunshine-village`) | Engler's 155155535: 147 m, last piece missing; Kid's Play 686216627: 146 m, last piece missing; Hayes Hill 842327926: 142 m, last piece missing; Hayes Hill 842327925: 116 m, needs a look; Kid's Play 23302133: 89 m, needs a look; Corral Cut-off 23302080: 86 m, fine; Sugar Bowl 842327942: 43 m, last piece missing; Banff Avenue 51863597: 31 m, needs a look |
+| Wolf Creek (`wolf-creek`) | Waterfall Gate 4A 1583568496: 87 m, needs a look; Prospector Traverse 1563629998: 58 m, last piece missing; Waterfall Gate 4 1583568494: 51 m, needs a look |
+| Pra-Loup 1600 (`pra-loup-1600`) | Fouines 330679026: 104 m, needs a look |
+| Lake Louise (`lake-louise`) | North Cornice 1577535107: 41 m, fine |
+| Sugarloaf (`sugarloaf`) | Little Androscoggin Glade 1510195782: 134 m, needs a look; Adroscoggin Glade 1510195780: 127 m, needs a look; Edger 1 1510205579: 98 m, needs a look; Burnt Mountain 372778061: 69 m, last piece missing |
+| Val Thorens (`val-thorens`) | Alpage 734896960: 89 m, last piece missing |
 | Arapahoe Basin (`arapahoe-basin`) | Grand Portage 1561869960: 137 m, needs a look; East Wall Traverse 403551012: 117 m, needs a look |
-| Telluride (`telluride`) | Silver Glade 9000000000: 122 m; The Fans 1165240589: 22 m, **goes on too far** |
+| Telluride (`telluride`) | Silver Glade 9000000000: 122 m, last piece missing; The Fans 1165240589: 22 m, last piece missing |
 | Galibier-Thabor (`galibier-thabor`) | Églantiers 448553696: 16 m, last piece missing |
-| Sugarbush (`sugarbush`) | Way Back 32220999: 139 m |
+| Sugarbush (`sugarbush`) | Way Back 32220999: 139 m, last piece missing |
 | Aspen Snowmass (`aspen-snowmass`) | Cabin 1566844038: 54 m, **goes on too far** |
-| Silver Star Mountain (`silver-star-mountain`) | Main Street Skiway 101143423: 116 m, last piece missing; Attridge Run Out 1027262811: 94 m, last piece missing; Soreback 66210589: 87 m |
+| Silver Star Mountain (`silver-star-mountain`) | Main Street Skiway 101143423: 116 m, last piece missing; Attridge Run Out 1027262811: 94 m, last piece missing; Soreback 66210589: 87 m, fine |
 | Sölden (`solden`) | 6 432769132: 51 m, last piece missing |
-| Crystal Mountain (`crystal-mountain`) | Blazing Elk 129727068: 126 m; SE Right 1170420246: 124 m; Hamburger 1169790772: 40 m, last piece missing |
-| Castle Mountain (`castle-mountain`) | Sheriff 366522687: 127 m; Huckleberry Bowl 1465230902: 97 m |
+| Crystal Mountain (`crystal-mountain`) | Blazing Elk 129727068: 126 m, last piece missing; SE Right 1170420246: 124 m, last piece missing; Hamburger 1169790772: 40 m, last piece missing |
+| Castle Mountain (`castle-mountain`) | Sheriff 366522687: 127 m, last piece missing; Huckleberry Bowl 1465230902: 97 m, last piece missing |
 | Whitefish Mountain (`whitefish-mountain`) | Wing and a Prayer 1006226414: 141 m, last piece missing |
-| Mt. Hood Meadows (`mt-hood-meadows`) | Reservoir Hill 152946193: 109 m |
-| Stowe (`stowe`) | Lower Liftline 85361188: 121 m |
+| Mt. Hood Meadows (`mt-hood-meadows`) | Reservoir Hill 152946193: 109 m, fine |
+| Stowe (`stowe`) | Lower Liftline 85361188: 121 m, fine |
 | Fernie Alpine (`fernie-alpine`) | Corner Pocket 1513226008: 137 m |
 | Aspen Mountain (`aspen-mountain`) | Here's To... 1443980876: 86 m; Niagra 1049271286: 84 m; First Tracks 1443980879: 82 m; E. 5th Ave 423694108: 47 m; W 5th Ave 423694118: 31 m, **goes on too far** |
 | Gore Mountain (`gore-mountain`) | Lower Darby 1218310835: 141 m; 2B 252218954: 120 m |
@@ -190,7 +194,7 @@ Metres are from the point where the line is 10 m clear of the junction, so up to
 | Madarao Kogen Mountain (`madarao-kogen-mountain`) | Adventure Aisle 995347748: 24 m, **goes on too far** |
 | Mt. Brighton (`mt-brighton`) | Cheetah 1057669076: 36 m |
 | Hochkar (`hochkar`) | an unnamed run 1347541210: 84 m |
-| Hovden Alpinsenter (`hovden-alpinsenter`) | Setesdølen 82568186: 28 m, **goes on too far** |
+| Hovden Alpinsenter (`hovden-alpinsenter`) | Setesdølen 82568186: 28 m, last piece missing |
 | Owl's Head (`owl-s-head`) | Panorama 355196809: 79 m, **goes on too far** |
 | Thaiwoo (`resort-hebei-10ae86`) | 4B - Polka 738105358: 149 m |
 | Dombay (`dombay`) | Учебный склон 418460740: 124 m |
@@ -214,7 +218,7 @@ Metres are from the point where the line is 10 m clear of the junction, so up to
 | Christie Mountain (`christie-mountain`) | Chipmunk 1339944210: 80 m |
 | Mont Ripley (`mont-ripley`) | Certified 997586592: 81 m |
 | Monte Pora (`monte-pora`) | Raccordo Cima Pora - Vareno 1116082738: 110 m |
-| Osorakan Snow Park (`osorakan-snow-park`) | 堀割コース 451793212: 30 m, **goes on too far** |
+| Osorakan Snow Park (`osorakan-snow-park`) | 堀割コース 451793212: 30 m, needs a look |
 | Labrador Mountain (`labrador-mountain`) | Upper Crossover 1333332806: 52 m |
 | Leysin (`leysin`) | an unnamed run 48740074: 131 m; an unnamed run 48740095: 85 m |
 | Beitostølen Skisenter (`beitostlen-skisenter`) | Parkløypa 1360097807: 30 m, **goes on too far** |
