@@ -1,12 +1,12 @@
 {
- "source": "Purgatory Resort 2026 trail map and Colorado Couloir Lift & Terrain Expansion map (skimap.org maps 48835 and 48836), read by hand from 300 dpi tiles; line colour and symbols (EX extreme terrain stored as double black); checked again 2026-12-22 against the resort's own 2026-27 PDF (Purgatory_Winter26-27_TrailMap_Website.pdf, made 2026-11-17), byte for byte the same file as skimap.org map 48835",
- "fetched": "2026-11-23",
+ "source": "Purgatory conditions page, trail list (www.purgatory.ski/mountain/weather-conditions-webcams/), compared run by run 2026-12-23: 114 names; every run both name agrees but five; the 2026-27 map and the list differ on them and the harder is used. First read from: Purgatory Resort 2026 trail map and Colorado Couloir Lift & Terrain Expansion map (skimap.org maps 48835 and 48836), read by hand from 300 dpi tiles; line colour and symbols (EX extreme terrain stored as double black); checked again 2026-12-22 against the resort's own 2026-27 PDF (Purgatory_Winter26-27_TrailMap_Website.pdf, made 2026-11-17), byte for byte the same file as skimap.org map 48835",
+ "fetched": "2026-12-23",
  "runs": {
-  "666": 2,
+  "666": 3,
   "777": 2,
   "Abandon Hope": 3,
   "Airmail": 1,
-  "Ambassadors' Glade": 2,
+  "Ambassadors' Glade": 3,
   "Angels Tread": 0,
   "Apprentice": 0,
   "BC": 1,
@@ -84,7 +84,7 @@
   "Redemption": 3,
   "Sa's Psyche": 0,
   "Sally's Run": 1,
-  "Salvation": 0,
+  "Salvation": 1,
   "Sheol": 2,
   "Sicklicious": 3,
   "Siegele Street": 2,
@@ -100,7 +100,7 @@
   "Upper BD&M": 1,
   "Upper Bank": 1,
   "Upper Bull Run": 2,
-  "Upper Catharsis": 2,
+  "Upper Catharsis": 3,
   "Upper Demon": 1,
   "Upper Hades": 1,
   "Upper Pandemonium": 3,
@@ -152,5 +152,40 @@
  "lifts_explained": {
   "Colorado Couloir": "the 2026 maps name this new lift Colorado Couloir; OpenStreetMap still calls it Gelande",
   "Columbine Carpet": "the map's carpet 11 in the Columbine beginner area (OpenStreetMap called it Ski School Magic Carpet #10; renamed 2026-12-22)"
- }
+ },
+ "changes": [
+  {
+   "run": "666",
+   "from": 2,
+   "to": 3,
+   "source": "Purgatory conditions page, trail list (www.purgatory.ski/mountain/weather-conditions-webcams/): listed as '666 (formerly No Mercy)', double black",
+   "date": "2026-12-23",
+   "method": "list"
+  },
+  {
+   "run": "Ambassadors' Glade",
+   "from": 2,
+   "to": 3,
+   "source": "Purgatory conditions page, trail list (www.purgatory.ski/mountain/weather-conditions-webcams/): listed as double black",
+   "date": "2026-12-23",
+   "method": "list"
+  },
+  {
+   "run": "Upper Catharsis",
+   "from": 2,
+   "to": 3,
+   "source": "Purgatory conditions page, trail list (www.purgatory.ski/mountain/weather-conditions-webcams/): listed as double black",
+   "date": "2026-12-23",
+   "method": "list"
+  },
+  {
+   "run": "Salvation",
+   "from": 0,
+   "to": 1,
+   "source": "Purgatory conditions page, trail list (www.purgatory.ski/mountain/weather-conditions-webcams/): listed as blue",
+   "date": "2026-12-23",
+   "method": "list"
+  }
+ ],
+ "kept_note": "2026-12-23: the list has Lil' Toot as black, the map as double black; the harder stays."
 }

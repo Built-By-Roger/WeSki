@@ -1,6 +1,6 @@
 {
- "source": "Telluride 2024-25 winter trail map (skimap.org map 45884), read from tiles",
- "fetched": "2026-11-21",
+ "source": "Telluride Ski & Golf snow report, trail list (tellurideskiresort.com/snow-report/), compared run by run 2026-12-23: 130 names; every run both lists name agrees but four; Stumper harder. First read from: Telluride 2024-25 winter trail map (skimap.org map 45884), read from tiles",
+ "fetched": "2026-12-23",
  "runs": {
   "Allais Alley": 3,
   "Alta": 1,
@@ -96,12 +96,13 @@
   "Spiral Stairs": 3,
   "Stella": 1,
   "Stormin' Norman": 1,
-  "Stumper": 2,
+  "Stumper": 3,
   "Sully's": 3,
   "Sundance (lower, green)": 0,
   "Sundance (upper, blue)": 1,
   "Teddy's Way": 0,
   "Telluride Trail": 1,
+  "The Fans": 3,
   "The Peaks": 0,
   "The Roll": 3,
   "Village Bypass": 0,
@@ -152,5 +153,29 @@
   "Gold Hill 9": "trail map: Gold Hill Chutes 6-10 (double black)",
   "Gold Hill 10": "trail map: Gold Hill Chutes 6-10 (double black)"
  },
- "same_as_note": "Gold Hill Chutes 6-10 is one label on the trail map for the five chutes OpenStreetMap draws as Gold Hill 6 to Gold Hill 10 (listed under confirm, double black as the label)."
+ "same_as_note": "Gold Hill Chutes 6-10 is one label on the trail map for the five chutes OpenStreetMap draws as Gold Hill 6 to Gold Hill 10 (listed under confirm, double black as the label).",
+ "changes": [
+  {
+   "run": "Stumper",
+   "from": 2,
+   "to": 3,
+   "source": "Telluride Ski & Golf snow report, trail list (tellurideskiresort.com/snow-report/): listed as extreme",
+   "date": "2026-12-23",
+   "method": "list"
+  },
+  {
+   "run": "The Fans",
+   "way": "1165240589",
+   "from": 2,
+   "to": 3,
+   "source": "Telluride Ski & Golf snow report, trail list (tellurideskiresort.com/snow-report/): listed as extreme; not in our earlier list",
+   "date": "2026-12-23",
+   "method": "list"
+  }
+ ],
+ "way_ratings": {
+  "1165240589": 3
+ },
+ "way_ratings_note": "2026-12-23: The Fans 1165240589: listed as extreme; not in our earlier list",
+ "kept_note": "2026-12-23: the list has Rock & Roll, Rockslide, The Roll and Lower Plunge as expert (one diamond), the 2024-25 map as double black; the harder stays. The list gives Sundance as one blue run; the map draws its lower part green, so that part stays green."
 }

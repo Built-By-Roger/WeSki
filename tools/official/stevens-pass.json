@@ -93,5 +93,6 @@
     "date": "2026-12-22"
    }
   }
- ]
+ ],
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (www.stevenspass.com answers with a web page instead of robots.txt, so it is closed to us); the ratings stay as they are"
 }

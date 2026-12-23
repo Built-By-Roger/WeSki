@@ -259,5 +259,6 @@
  ],
  "unconfirmed": {
   "1309517056": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries"
- }
+ },
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (www.whistlerblackcomb.com answers with a web page instead of robots.txt, so it is closed to us); the ratings stay as they are"
 }
