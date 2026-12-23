@@ -17,7 +17,7 @@ Hard limits (a map that fails one can send a skier wrong, or fails the app's own
   - the build finished;
   - lifts: at least 80% of OpenSkiMap's lift count for the area is on the map, and at least 80% of the lifts
     OpenSkiMap assigns to it (by OpenStreetMap id) are on it;
-  - every lift end can be reached from the rest and can get back (tests/resorts.test.js fails otherwise);
+  - every lift end can be reached from the rest and can get back (tests/resort-maps.js fails otherwise);
   - runs reachable from a lift: at least 90% of run pieces (build_data's count) and connection check "unreachable"
     at most 5% of the shown runs;
   - dead ends (a run whose bottom leads to no lift) at most 5% of shown runs, not counting those a person explained
@@ -28,7 +28,7 @@ Hard limits (a map that fails one can send a skier wrong, or fails the app's own
   - runs that climb more than 12 m at most 3% of shown runs;
   - runs rated by guess (no rating in OpenStreetMap) at most 15% of the shown run length;
   - the resort's OpenStreetMap outline is not private (a members' club);
-  - more than 7 runs on the map (tests/resorts.test.js);
+  - more than 7 runs on the map (tests/resort-maps.js);
   - with a resort list (feed): no chair or gondola on it missing from the map.
 Soft notes (shown in the table, do not hold): 30 m terrain, ratings not checked against the resort, rule-based
 lift-end joins, automatic joins, runs raised by the steepness check.
@@ -95,7 +95,7 @@ def judge(rid, conn):
     have = {l.get("osm") for l in lifts + by_hand}
     want = cfg.get("include_ways", [])
     row["osk_lift_ids_on_map"] = [len([w for w in want if w in have]), len(want)]
-    # tests/resorts.test.js wants more than 7 runs on every published map (Boston Mills, 2026-11-24: OpenStreetMap
+    # tests/resort-maps.js wants more than 7 runs on every published map (Boston Mills, 2026-11-24: OpenStreetMap
     # has 7 of its runs)
     # a small hill whose own complete list has 7 runs or fewer may show them all (Boston Mills: exactly 7 on its map)
     if len(R["trails"]) <= 7 and len(R["trails"]) < small_hill_runs(rid):

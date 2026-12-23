@@ -455,7 +455,7 @@ def snapshot(rid):
 
 
 def lift_ends_stuck(R):
-    """Lift ends the routing cannot reach from, or get back to, the best-connected lift end (as tests/resorts.test.js checks)."""
+    """Lift ends the routing cannot reach from, or get back to, the best-connected lift end (as tests/resort-maps.js checks)."""
     g = R.get("graph") or {}
     adj = {}
     for e in g.get("edges", []):

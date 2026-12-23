@@ -171,11 +171,23 @@ jobs:
   # Opens the built app in a real (headless) Chrome at phone size: accepts the first-run agreement, opens Jay Peak
   # and waits for the 3D map to draw; then tests/smoke/start.mjs checks the start screen's search field (with an
   # imitated keyboard) and that picking a mountain does not build its map while the globe turns. Fails on any error
-  # in the page. Last, tests/smoke/server.mjs does what needs the server, with the Worker running on the runner itself
-  # (pass needed, sign-in, groups, weather figures). About 9 minutes.
-  smoke-test:
+  # in the page. tests/smoke/server.mjs does what needs the server, with the Worker running on the runner itself
+  # (pass needed, sign-in, groups, weather figures).
+  # The scripts of `npm run smoke` are shared out over three jobs of about equal length, side by side (about 4 minutes
+  # instead of 10). tests/deploy-config.test.js fails when a script of `npm run smoke` is in none of them.
+  smoke-part:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: 1
+            scripts: server freetier
+          - part: 2
+            scripts: motionlock start
+          - part: 3
+            scripts: smoke a11y sheet csp
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -200,12 +212,34 @@ jobs:
       - name: Install only the system pieces (Chrome itself came from the cache)
         if: steps.browser-cache.outputs.cache-hit == 'true'
         run: npx playwright install-deps chromium
-      - run: npm run smoke
+      - name: Run this part's scripts
+        env:
+          SCRIPTS: ${{ matrix.scripts }}
+        run: |
+          for s in $SCRIPTS; do
+            echo "== tests/smoke/$s.mjs"
+            node "tests/smoke/$s.mjs"
+          done
       # if the smoke test fails, a picture of the screen at that moment is attached to the run
       - name: Keep a screenshot of the failure
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: smoke-test-screenshot
+          name: smoke-test-screenshot-${{ matrix.part }}
           path: smoke-output/
           if-no-files-found: ignore
+
+  # The one result the rule for main asks for ("smoke-test"): passes only when every part above passed. It always runs,
+  # because GitHub counts a skipped check as passed.
+  smoke-test:
+    needs: smoke-part
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every part passed
+        env:
+          RESULT: ${{ needs.smoke-part.result }}
+        run: |
+          echo "browser tests: $RESULT"
+          test "$RESULT" = success

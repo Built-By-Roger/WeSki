@@ -172,7 +172,7 @@ joins that climb. It moves as `src/routing.js` does (downhill on runs, up on lif
 25 m of own-power climbing per route, hidden runs and lifts left out); only the phone's cut-across moves between
 neighbouring runs, which need the terrain, are not counted.
 
-- `tests/connections.test.js` runs it on every mountain that has `tests/fixtures/connections/<id>.json` and fails on
+- `tests/connections*.test.js` runs it on every mountain that has `tests/fixtures/connections/<id>.json` and fails on
   any problem in the guarded kinds (unreachable, dead end, outside the network, lift end with no run, uphill join)
   that the file does not list with a reason. A run that really ends at a road or among homes (Stowe's Home Run) is
   written there with why; anything else is fixed. Give every mountain a file when it is next rebuilt.

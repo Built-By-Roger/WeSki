@@ -1,43 +1,21 @@
-// Runs and lifts stay joined the way directions use them (tools/check_connections.py).
-// Each mountain checked here has an allow-list in tests/fixtures/connections/<id>.json: the problems known when it
-// was last rebuilt and looked at, each with the reason it is left. A rebuild that adds a new run no lift reaches, a new
-// dead end, a lift cut off from the rest, a lift end with no run, a ski join that climbs, or a run drawn twice on the
-// same ground ("doubled": one run mapped twice, or a hand-drawn run OpenStreetMap now maps too) fails here.
-// Update an allow-list only after looking at the new problem on the map (and say why in its "why").
+// The connections check itself. Each mountain is checked in connections-part1.test.js and on (connection-maps.js): to run
+// them all, `npx vitest run tests/connections`.
 import { describe, it, expect } from 'vitest';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-
-const DIR = 'tests/fixtures/connections';
-const GUARDED = ['unreachable', 'dead_end', 'outside_core', 'lift_end', 'uphill', 'doubled'];
-// maps kept in R2 are only checked where they have been downloaded (node tools/maps_r2.mjs pull --all)
-const ids = readdirSync(DIR).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5))
-  .filter((id) => existsSync(`public/data/${id}/resort.json`));
+import { PARTS, guardedIds, idsIn } from './connection-maps.js';
 
 describe('connections', () => {
-  let found = {};
-  if (ids.length) {
-    const tmp = mkdtempSync(join(tmpdir(), 'conn-'));
-    try {
-      execFileSync('python3', ['tools/check_connections.py', ...ids, '--quiet', '--json', join(tmp, 'c.json')], { stdio: 'ignore' });
-      found = JSON.parse(readFileSync(join(tmp, 'c.json'), 'utf8'));
-    } finally {
-      rmSync(tmp, { recursive: true, force: true });
-    }
-  }
-  it.skipIf(!ids.length)('the checker ran on every mountain with an allow-list', () => {
-    expect(Object.keys(found).sort()).toEqual([...ids].sort());
+  it('every mountain with an allow-list is in exactly one part, and every part has its test file', () => {
+    const ids = guardedIds(), parts = Array.from({ length: PARTS }, (_, i) => idsIn(i + 1, ids));
+    expect(ids.length).toBeGreaterThan(0);
+    expect(parts.flat().sort()).toEqual([...ids].sort());
+    const files = readdirSync('tests').filter((f) => /^connections-part\d+\.test\.js$/.test(f)).sort();
+    expect(files).toEqual(parts.map((_, i) => `connections-part${i + 1}.test.js`).sort());
+    for (const i of parts.keys()) expect(readFileSync(`tests/connections-part${i + 1}.test.js`, 'utf8')).toMatch(new RegExp(`^testConnections\\(${i + 1}\\);$`, 'm'));
   });
-  for (const id of ids) {
-    it(`${id}: no new connection problems`, () => {
-      const allow = JSON.parse(readFileSync(join(DIR, `${id}.json`), 'utf8'));
-      const fresh = [];
-      for (const k of GUARDED) for (const p of found[id][k]) if (!(allow[k] || {})[p]) fresh.push(`${k}: ${p}`);
-      expect(fresh).toEqual([]);
-    });
-  }
 });
 
 // The "doubled" check itself, on a made-up map: a 300 m run, a copy of it 6 m to the side (drawn twice: listed), a
