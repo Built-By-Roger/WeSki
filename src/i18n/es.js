@@ -1074,4 +1074,5 @@ export default {
   2720: "El inicio de sesión con Apple o Google aún no está configurado.",
   2721: "Demasiados inicios de sesión desde esta red. Inténtalo dentro de una hora.",
   2722: "Correo",
+  2723: "Sin nombre en la lista de pistas de la estación",
 };

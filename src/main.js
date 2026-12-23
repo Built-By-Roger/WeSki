@@ -5,7 +5,7 @@ import { fetchHeights, fetchCanopy, fetchLandcover } from './heights.js';
 import { sameBuild, gridChanged, sharedClosures, takeClosures } from './mapstamp.js';
 import { repairEdges } from './seam.js';
 const noZ16 = new Set();
-import { trailAt, hereNow } from './ontrail.js';
+import { trailAt, hereNow, unlistedNote } from './ontrail.js';
 import { matchProblem, problemsAt, sentByMe, reportExtras, replyExtras } from './reportmatch.js';
 import { daySummary, blockedPlaces, contribBody } from './contrib.js';
 import { liftWaits, waitRows, currentWaits, waitJustNow, liftKey } from './waits.js';
@@ -2356,7 +2356,8 @@ function describeSpot(x, y, acc) {
     if (best.t.u) bits.push('Rating not in the map data: shown as a guess');
     if (best.t.raised) bits.push('Rating raised: steeper than its OpenStreetMap rating');
     else if (!best.t.ok && !S.resort.sources.ratings) bits.push('Rating not yet checked against the resort’s own list');
-    if (best.t.unl) bits.push('Connecting piece: not named on the resort’s trail list');
+    const unl = unlistedNote(best.t);
+    if (unl) bits.push(esc(unl));
     if (best.t.unof) bits.push('Not on the resort’s trail map: rating unconfirmed, may be ungroomed or unpatrolled');
     const tag = (k, name) => `<span class="zn" style="--zn-l:${ZONES[k].ink};--zn-d:rgb(${ZONES[k].rgb})">${ZONES[k].sym} ${esc(name || ZONES[k].name)}</span>`;
     const tz = best.t.z || (best.t.slow ? 'slow' : null);

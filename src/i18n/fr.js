@@ -1074,4 +1074,5 @@ export default {
   2720: "La connexion avec Apple ou Google n’est pas encore configurée.",
   2721: "Trop de connexions depuis ce réseau. Réessayez dans une heure.",
   2722: "E-mail",
+  2723: "Sans nom sur la liste des pistes de la station",
 };

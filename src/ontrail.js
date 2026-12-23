@@ -67,3 +67,11 @@ export function hereNow(resort, me, riding, prev = null) {
   const on = trailAt(resort, me.x, me.y, { acc: me.acc, prev });
   return on ? { run: on.t } : null;
 }
+
+/** What to say about a run the resort's trail list does not name (`unl`), or null. A run with a name, or one longer
+ *  than 100 m, is a real run the list leaves out; only a short piece without a name is a connecting piece (#649). */
+export function unlistedNote(t) {
+  if (!t?.unl) return null;
+  return (t.name && String(t.name).trim()) || (t.len || 0) > 100 ? 'Not named on the resort’s trail list'
+    : 'Connecting piece: not named on the resort’s trail list';
+}
