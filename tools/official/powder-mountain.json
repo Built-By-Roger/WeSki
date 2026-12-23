@@ -1,6 +1,6 @@
 {
  "source": "Powder Mountain 2026-27 trail map (https://images.prismic.io/powdermountain/ps1zaf5sDX0Bq3ki_PM_2627_TrailMap_Web.jpg, shown on powdermountain.com/trail-map), read by eye 2026-12-23 by a reader who did not know our ratings (label and line colour, one or two diamonds), with the resort's conditions page (powdermountain.com/conditions, 'Updated 05:50 AM MST' 2026-12-20) for which names the resort lists today. See picture_check. Earlier: the 2026 trail map (skimap.org map 42540) with its Lefty's Canyon inset.",
- "picture_check": "2026-12-23: the picture on powdermountain.com/trail-map is the source. The ratings were first read on 2026-12-20 from a PDF of the same map, at an address that asks automated readers not to fetch PDFs; it is not used any more. A reader who did not know our ratings read the picture, and a script compared the two: 138 of the 147 runs agree, and so do the two levels each of Sunrise and Burntwood (way_ratings). Not confirmed by the picture, left as they were: Horizon Run, Cloud Kicker, Spring Creek, Colt 45 (blue) and Lefty's Left (green), because the map draws Lefty's Canyon without run names, so their ratings rest on the 2026 map alone; Sun Catcher (green), which is not on the picture; Ojeebus, which has a green circle on a black dashed line with arrows.",
+ "picture_check": "2026-12-23: the picture on powdermountain.com/trail-map is the source. The ratings were first read on 2026-12-20 from a PDF of the same map, at an address that asks automated readers not to fetch PDFs; it is not used any more. A reader who did not know our ratings read the picture, and a script compared the two: 138 of the 147 runs agree, and so do the two levels each of Sunrise and Burntwood (way_ratings). Not confirmed by the picture, left as they were: Horizon Run, Cloud Kicker, Spring Creek, Colt 45 (blue) and Lefty's Left (green), because the map draws Lefty's Canyon without run names, so their ratings rest on the 2026 map alone; Sun Catcher (green), which is not on the picture and has no other source noted, so it is shown as a guess (unconfirmed); Ojeebus, which has a green circle on a black dashed line with arrows.",
  "fetched": "2026-12-20",
  "runs": {
   "Ambush": 1,
@@ -150,6 +150,9 @@
   "Y Chute": 3,
   "Yang": 1,
   "Yin": 1
+ },
+ "unconfirmed": {
+  "1274639934": "Sun Catcher: not on the resort's 2026-27 trail map picture (read 2026-12-23), and no resort source is noted for its green rating"
  },
  "blue_black": [],
  "not_runs": {
