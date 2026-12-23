@@ -105,6 +105,9 @@ level: up to 14° counts as green, 22° blue, 35° black, 45° double black.
   limit, it never sends anyone down harder runs (`tests/join-trips.js` checks this on every downloaded map).
 - A blue join (no 24 m of it steeper than 22°) stays open to a green skier, with the warning, up to 300 m, and at any
   length between two pieces of the same named run.
+- A link of our own that a resort's map confirms (`links_confirmed` in `docs/MAP_CONFIG.md`) is not closed for its
+  steepness or for a climb the terrain reads on it. The warning above the limit stays, and so does the 35° limit unless
+  the entry lifts it.
 - Averaging over 35°, more than a black run has: never used, at any length from 25 m.
 - Climbing more than a few metres on the way: a walk, up to 60 m of climb and a 35% grade (the first 20 m may be
   steeper), and not used beyond.

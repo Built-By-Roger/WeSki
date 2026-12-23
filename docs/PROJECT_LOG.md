@@ -4,6 +4,22 @@
 then. Some of it has been replaced since. For what holds now read `CLAUDE.md` and the document for the job.
 Newest first. Day-to-day changes are in the git history and the merged pull requests.
 
+## 2026-12-23: directions measure the links the build made up (#657)
+
+Rule: "Ski joins" in `docs/MAPS.md`. Compared with the directions before it on 1,346 live maps (copied 08:23 to 08:48 UTC),
+329,934 trips from a lift's top to another lift's bottom at each limit:
+
+| Limit | No way any more | Much longer | Over 30 m more on runs above the limit | New warning |
+| --- | --- | --- | --- | --- |
+| Green | 35 | 485 | 213 | 3,957 |
+| Blue | 35 | 167 | 14 | 1,408 |
+| Black | 0 | 93 | 2 | 6 |
+| Double black | 0 | 79 | 0 | 0 |
+
+All 35 lead to the lift Ried at Kronplatz. Two things were tried and changed on the way: a short steep link priced so high
+that green skiers got more real runs above their level (now a link never makes the runs harder), and blue links over 150 m
+closed to green skiers (now 300 m). The runs that lose their only way in or out: `tools/bulk/join-review.md`.
+
 ## 2026-12-20: Sign in with Apple and Google, a backup email sender (#625)
 
 Owner decision: one sign-in card everywhere (Apple, then Google, then "Use email instead"); a confirmed email that

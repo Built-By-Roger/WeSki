@@ -67,6 +67,38 @@ class Sort(unittest.TestCase):
         self.assertEqual(joins.sort_joins([(0, 1, "w", True)], [(0, 0), (300, 0)], wall)[0], [(0, 1, "w", True)])
 
 
+class Confirmed(unittest.TestCase):
+    cfg = {"links": [["Car (top)", "trail:A"], ["trail:A (bottom)", "trail:B"], ["Car (top)", "trail:C", "hike"]]}
+    why = "2026-12-23: the resort's 2026-27 map shows the run leaving the station"
+
+    def read(self, entries):
+        return joins.confirmed({**self.cfg, "links_confirmed": entries})
+
+    def test_a_dated_source_confirms_the_link_it_names(self):
+        self.assertEqual(joins.confirmed(self.cfg), {})
+        self.assertEqual(self.read({"Car (top) -> trail:A": self.why}), {("Car (top)", "trail:A"): 1})
+
+    def test_over_35_degrees_only_where_the_entry_says_so(self):
+        key = "trail:A (bottom) -> trail:B"
+        self.assertEqual(self.read({key: {"reason": self.why, "over_35": True}}), {("trail:A (bottom)", "trail:B"): 2})
+        self.assertEqual(self.read({key: {"reason": self.why, "over_35": False}}), {("trail:A (bottom)", "trail:B"): 1})
+        self.assertEqual(self.read({key: self.why + ", not over_35"}), {("trail:A (bottom)", "trail:B"): 1})
+
+    def test_no_date_no_source_or_no_such_link_stops_the_build(self):
+        for entries in ({"Car (top) -> trail:A": "the resort's map shows it"}, {"Car (top) -> trail:A": "2026-12-23"},
+                        {"Car (top) -> trail:A": True}, {"Car (top) -> trail:X": self.why},
+                        {"Car (top) -> trail:C": self.why}):   # a hike is a walk already
+            with self.assertRaises(SystemExit):
+                self.read(entries)
+
+    def test_is_open_like_in_the_directions(self):
+        steep, cliff = (lambda x, y: 1000 - x * 1.2 if x < 100 else 880), (lambda x, y: 1000 - x * 0.75)
+        far, high = ((0, 0), (300, 0)), (lambda x, y: 1000 + 80 * (1 - abs(x - 150) / 150))
+        self.assertEqual([joins.usable(steep, *far, ok) for ok in (0, 1, 2)], [False, True, True])
+        self.assertEqual([joins.usable(high, *far, ok) for ok in (0, 1, 2)], [False, True, True])
+        self.assertEqual([joins.usable(cliff, *far, ok) for ok in (0, 1, 2)], [False, False, True])
+
+
 class Usable(unittest.TestCase):
     def test_a_short_steep_climb_is_a_walk_a_longer_one_is_not(self):
         up = lambda x, y: 1000 + x * 0.4

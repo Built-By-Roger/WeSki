@@ -165,9 +165,10 @@ export class Router {
     const deg = (Math.atan(steep) * 180) / Math.PI, d = JOIN_STEEP.findIndex((max) => deg <= max);
     const runs = Math.max(0, ...[e.a, e.b].map((n) => Math.min(...this.out[n].map((o) => this.edges[o.e])
       .filter((o) => o.k === 'p').map((o) => this.level(o.r)))).filter(Number.isFinite));
-    const cliff = (Math.atan(Math.abs(z[n] - z[0]) / len) * 180) / Math.PI > JOIN_STEEP[2];
+    const cliff = e.ok !== 2 && (Math.atan(Math.abs(z[n] - z[0]) / len) * 180) / Math.PI > JOIN_STEEP[2];
     const [from, to] = [e.a, e.b].map((n) => this.out[n].map((o) => this.edges[o.e]).filter((o) => o.k === 'p').map((o) => this.resort.trails[o.r].name));
-    const near = e.len <= JOIN_NEAR || (d >= 0 && d <= 1 && (e.len <= JOIN_BLUE || from.some((name) => name && to.includes(name))));
+    // ok: a resort's map shows this way (config links_confirmed); 2: although it averages over 35 degrees
+    const near = !!e.ok || e.len <= JOIN_NEAR || (d >= 0 && d <= 1 && (e.len <= JOIN_BLUE || from.some((name) => name && to.includes(name))));
     return (e.join = { d: d < 0 ? JOIN_STEEP.length : d, cliff, up, down, runs, near });
   }
 
@@ -303,7 +304,7 @@ export class Router {
         const m = effort(len, (Math.max(za - zb, climb) * len) / (e.len || 1), T);
         return m && opts.easyJoins ? effort(len, ((za - zb) * len) / (e.len || 1), T) : m;
       }
-      if (climb > Math.max(3, 0.05 * Math.min(e.len, 110))) {   // more than 3 to 5.5 m of climb is not skiing: a walk, or not used
+      if (!(e.ok && !rev) && climb > Math.max(3, 0.05 * Math.min(e.len, 110))) {   // more than 3 to 5.5 m of climb is not skiing: a walk, or not used
         if (climb > JOIN_WALK_UP || climb > Math.max(JOIN_WALK_STEEP_UP, JOIN_WALK_GRADE * e.len)) return null;
         const up = (climb * len) / e.len, t = len / WALK_SPEED + up * WALK_CLIMB;
         return opts.easyJoins ? { t, c: len / LINK_SPEED, up: 0, band: -1 } : { t, c: t, up, band: -1, foot: true };

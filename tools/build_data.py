@@ -902,7 +902,9 @@ def main():
         return T["name"] == ref or (ref.startswith("#") and T.get("osm") is not None and str(T["osm"]) == ref[1:])
 
     ends = {P["name"]: P for P in pois if P["kind"] in ("lift", "lifttop")}
+    marks, asked = joins.confirmed(cfg), []      # config "links_confirmed": a resort's map shows this way
     for a_name, b_name, *how in cfg.get("links", []):
+        asked.append((len(links), marks.get((a_name, b_name)) if not how else None))
         if how == ["hike"]:
             # hike-to terrain: walk from a lift end (or a run's top) to where a run starts, e.g. a bowl
             # reached on foot along a ridge. Directions show it as a walk, in both directions.
@@ -974,6 +976,8 @@ def main():
         else:
             links.append((A["n"], ends[b_name]["n"], "w", True))
     own = {(a, b_) for a, b_, _, _ in links[automatic:]}
+    confirmed = {(a, b_): ok for (i, ok), (j, _) in zip(asked, asked[1:] + [(len(links), None)]) if ok
+                 for a, b_, k, _ in links[i:j] if k == "x"}
     for a, b_, k, bi in links[automatic:]:
         if k == "x" and not joins.skiable(elev, G.pts[a], G.pts[b_], 2):
             up, deg = joins.ground(elev, G.pts[a], G.pts[b_])
@@ -1002,6 +1006,8 @@ def main():
         pa, pb = G.pts[a], G.pts[b_]
         edges.append({"a": a, "b": b_, "k": k, "r": -1, "len": round(max(math.dist(pa, pb), 1), 1), "bi": bi,
                       "pts": flat([pa, pb])})
+        if k == "x" and (a, b_) in confirmed:
+            edges[-1]["ok"] = confirmed[a, b_]   # directions do not close it (src/routing.js)
 
     # config "no_join": joins the build made by itself that the ground or the resort's map rules out. Taken out before
     # the two passes below (so they can find a better one) and after them (they may make the same one again).

@@ -91,6 +91,14 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   the stations, or the build stops. First used for Alpauris at Alpe d'Huez, boarded at its low point in the Sarenne gorge.
 - Two runs, `["trail:A", "trail:B"]`: for a run whose top stops short of the run it leaves from (2026-11-18). A run's
   bottom: `["trail:A (bottom)", "trail:B" | "<lift> (base)"]`.
+- `links_confirmed`: directions measure every ski link on the ground and close one that is too steep or climbs (#657,
+  `docs/MAPS.md`). Where the resort's own map or list shows the way and the terrain reads wrong (a station on a summit),
+  confirm the link, with the date and the source:
+  `"links_confirmed": {"Cable Car A (top) -> trail:X": "2026-12-23: the resort's 2026-27 map shows run X leaving the station"}`.
+  The key is the link as in `links_notes`. The warning above the skier's limit stays. A link that averages over 35° stays
+  closed even so, unless the entry is `{"reason": "...", "over_35": true}`. An entry without date and source, or for no
+  ski link, stops the build. Draw the run itself (`extra_trails`) where the map shows a run; "hike" links and links
+  between two lift ends are walks and need no confirmation.
 - Config `links` that name a lift which no longer exists crash the build: remove the link.
 - An unnamed OpenStreetMap run is named in `links` by its way id: `"trail:#1479259464 (bottom)"`, `"trail:#1479259463"`
   (2026-12-15, Gulmarg, whose in-bounds runs have no names). Give a name with `way_names` instead only when the resort's

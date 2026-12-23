@@ -5,6 +5,7 @@ a cliff, so it is judged along its whole line. The limits are those of src/routi
 the build leaves out what no skier would be sent over, and the directions judge the rest for each skier's level.
 """
 import math
+import re
 
 STEEP = (14, 22, 35, 45)   # steepest degrees that go with a green, blue, black and double black run
 FREE = 25.0                # metres: shorter is the width of a run, not judged
@@ -30,13 +31,17 @@ def few(d):
     return max(3.0, 0.05 * min(d, 110.0))
 
 
-def usable(elev, a, b):
-    """Could anyone be sent over this join, on skis or as a walk?"""
+def usable(elev, a, b, ok=0):
+    """Could anyone be sent over this join, on skis or as a walk? ok: the mark of a confirmed link (see confirmed)"""
     d = math.dist(a, b)
     if d < FREE:
         return True
     up, deg = ground(elev, a, b)
-    if (d > NEAR and deg > STEEP[3]) or math.degrees(math.atan(abs(elev(*a) - elev(*b)) / d)) > STEEP[2]:
+    if ok < 2 and math.degrees(math.atan(abs(elev(*a) - elev(*b)) / d)) > STEEP[2]:
+        return False
+    if ok:
+        return True
+    if d > NEAR and deg > STEEP[3]:
         return False
     return up <= few(d) or up <= min(WALK_UP, max(WALK_STEEP_UP, WALK_GRADE * d))
 
@@ -92,6 +97,22 @@ def sort_joins(links, pts, elev):
                 continue
         kept.append((a, b, k, bi))
     return kept, walked, dropped
+
+
+def confirmed(cfg):
+    """Config "links_confirmed": the links of our own that a resort's map or list shows as a real way, {(from, to): mark}.
+    An entry is a text with the date and the source, or {"reason": text, "over_35": true} for ground over 35 degrees on
+    average. Mark 1: directions never close it for its steepness or for a climb the terrain reads. 2: nor over 35."""
+    ours, marks = {(a, b) for a, b, *how in cfg.get("links", []) if how != ["hike"]}, {}
+    for key, entry in cfg.get("links_confirmed", {}).items():
+        reason = entry.get("reason") if isinstance(entry, dict) else entry
+        if not isinstance(reason, str) or not re.match(r"\d{4}-\d\d-\d\d: \S.{15,}", reason):
+            raise SystemExit(f'links_confirmed: {key!r} needs "YYYY-MM-DD: which map or source of the resort shows it"')
+        link = tuple(key.split(" -> "))
+        if link not in ours:
+            raise SystemExit(f"links_confirmed: no ski link {key!r} in links")
+        marks[link] = 2 if isinstance(entry, dict) and entry.get("over_35") is True else 1
+    return marks
 
 
 def drop_joins(edges, names, no_join, own):

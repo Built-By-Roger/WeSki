@@ -104,7 +104,7 @@ def open_join(e, nodes, elev):
     if elev is None:   # a straight slope between the heights of the ends
         d = max(math.dist(A, B), 1.0)
         elev = lambda x, y: a[2] + (b[2] - a[2]) * math.dist(A, (x, y)) / d
-    return joins.usable(elev, A, B) or bool(e.get("bi")) and joins.usable(elev, B, A)
+    return joins.usable(elev, A, B, e.get("ok", 0)) or bool(e.get("bi")) and joins.usable(elev, B, A)
 
 
 def load(rid, data):
