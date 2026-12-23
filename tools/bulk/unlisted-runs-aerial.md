@@ -25,6 +25,23 @@ their list word for word (163 on the 134 mountains) were compared with the lists
 map: only Lower Retirement was found wrong. Mammoth's Lower Dry Creek
 and Lagazuoi - Col Gallina looked wrong and are right (the first has its own entry, the second is blue on the map).
 
+**Second check, same day, all levels** (`tools/bulk/part_names.py`, every live map with a ratings file): the match itself never
+gave one part the level of another part; it refuses Upper against Lower. Two other causes were found: a part that is missing from
+the list takes the level of the plain name (Lower Retirement), and one line of ours can hold two runs of the list. The script
+marks 25 runs as easier than another listed part.
+
+| Run | Result |
+| --- | --- |
+| Sleepy Hollow, Alta (564199044) | wrong: the first 460 m are Upper Sleepy Hollow, black (Alta's own map, two readers); whole line black in the copy. The entry goes into the file on claude/hand-check-ne2 |
+| Devil's Draw, Kirkwood (249120428) | wrong: holds Upper Devil's Draw, black on the resort's list; 34 to 55 % near the top; whole line black in the copy |
+| Deadspike, Purgatory (52174208) | right: the line bends to Hermosa Parkway like the resort's blue run. Black Lower Deadspike is not on our map |
+| Alpine Bowl, Palisades (909851433 and its two branches) | right: the blue run starts at the chair, Top Alpine Bowl is above it |
+| Lower Road Runner, Mammoth; Log Chute, Snow Summit | right: the list or the file's note covers each half |
+| Os, Grandvalira (four ways); Catwalk - Lower, Killington; Lower Spillway, Sugarloaf; Middle O'Henry, Mount Washington; Latigo-Upper, Beaver Creek; Lower Black Beauty, Black Mountain; Upper Parkway, Winter Park; Broadway, Hunter; Cirque Trail, Alta; East Bowl, Rotarun | runs of their own on our map, beside or below the harder part. Compared by name, place and slope only, not on the resort's map |
+| White Lightning, Arizona Snowbowl; Moonshine, Apache; Spielboden, Saas-Fee | sent to the sessions that have these mountains |
+
+Parts rated by a plain name: 140 runs on all mountains, 45 of them on this branch's 134. The 24 green and blue ones were in the comparison above; the other 21 (red, black, double black) are not compared by hand yet. The rest belongs to the other sessions.
+
 ## Looked at, right
 
 - Beaver Mountain 317588784; Golm 554715801, 98515388 and the blue 1; Fernie's branches of Meadow; Jay Peak 236340584
