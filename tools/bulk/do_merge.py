@@ -1,0 +1,353 @@
+#!/usr/bin/env python3
+"""Merge the four hand-check branches into one local branch, without hand work (see merge-hand-checks.md).
+
+usage: python3 tools/bulk/do_merge.py <new folder> [--branch <name>] [--no-fetch] [--data <folder>]
+         <new folder>  where the merged tree goes, a new git worktree outside this one
+         --branch      its branch (default local/hand-checks); must not exist yet
+         --no-fetch    take the branches as they were last fetched
+         --data        a folder with the maps, one folder per mountain (live, with the waiting maps laid over): link them in
+                       and run all the tests. Without it only the checks of the files and lint are run.
+
+Starts from origin/main, merges the branches, settles the clashes, adds what the merge notes ask for and commits.
+It stops, and leaves the folder to look at, when a file clashes that is not in SETTLED, when a branch has changed one of
+those files since it was settled, or when a check fails. It never pushes. Remove it, with merge_sources.py, once the
+merge is on main: the merged tree does not hold either.
+"""
+import collections
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+
+BRANCHES = ["ne2", "ne1", "ny", "aerial"]                       # in this order
+SHORT = {b: f"origin/claude/hand-check-{b}" for b in BRANCHES} | {"main": "origin/main"}
+ONCE = ["tools/bulk/merge_sources.py", "tools/bulk/do_merge.py"]
+START = time.time()
+
+# The files that were looked at by hand: which side they take, and the versions (git blob) that were looked at, per branch.
+# "-": the file was not there. A new version on any branch stops the merge until somebody has looked again.
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "do_merge.json"), encoding="utf-8") as f:
+    SETTLED = json.load(f)
+
+HELD = "held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)"
+NASSFELD = ("the resort's own piste list (nassfeld.at, 38 pistes, read 2026-12-22): 46, blue; and its ski panorama 2025-26: "
+            "only the last 131 m, cut off as 20031112864, are red too")
+HAPPO = ("the resort's 2026-27 trail map and its typed course guide (happo-one.jp, read 2026-12-22): black. The same sign as on "
+         "live; only the inner level differs (3 on live, 2 for a black piste after a rebuild)")
+VICTORIA = ("Hemavan's own piste map, December 2026 (hemavan.nu/pistkartor): 16 Victoriafallet, red in the list and on the drawing; "
+            "and the resort's news of December 2026 (hemavan.nu/2026/12/hemavan-vaxer-upptack-sasongens-nyheter/, read "
+            "2026-12-23): \"Den två kilometer långa röda nedfarten Victoriafallet\", a new two-kilometre red run from Kungs. "
+            "OpenStreetMap had a freeride route of this name there")
+
+NEIGHBOUR = ("""          const cut = resort.trails.filter((t) => t.ok && !t.hide && top.has(t.id) && !seen.has(top.get(t.id))).map((t) => t.name);
+""", """          // left out: a run that starts at a neighbouring resort's lift, written down with "neighbour: ..." after a look at the map
+          const list = `tests/fixtures/connections/${entry.id}.json`;
+          const known = existsSync(list) ? JSON.parse(readFileSync(list, 'utf8')).unreachable || {} : {};
+          const cut = resort.trails.filter((t) => t.ok && !t.hide && top.has(t.id) && !seen.has(top.get(t.id)) && !known[t.name]?.startsWith('neighbour:')).map((t) => t.name);
+""")
+
+
+def stop(text):
+    sys.exit(f"STOPPED after {time.time() - START:.0f} s: {text}")
+
+
+def say(text):
+    print(f"[{time.time() - START:4.0f} s] {text}", flush=True)
+
+
+def run(*args, ok=False, cwd=None):
+    r = subprocess.run(args, cwd=cwd or ROOT, capture_output=True, text=True)
+    if r.returncode and not ok:
+        stop(f"{' '.join(args)}\n{r.stdout[-3000:]}{r.stderr[-3000:]}")
+    return r
+
+
+def git(*args, ok=False):
+    return run("git", *args, ok=ok).stdout
+
+
+def blob(ref, path):
+    return git("rev-parse", "-q", "--verify", f"{ref}:{path}", ok=True).strip()
+
+
+def show(b, path):
+    return git("show", f"{SHORT[b]}:{path}")
+
+
+def write(path, text):
+    with open(os.path.join(ROOT, path), "w", encoding="utf-8") as f:
+        f.write(text)
+
+
+def read(path):
+    with open(os.path.join(ROOT, path), encoding="utf-8") as f:
+        return f.read()
+
+
+def edit(rid, change):
+    """Change tools/official/<id>.json in place, with the indent it has."""
+    path = f"tools/official/{rid}.json"
+    s = read(path)
+    o, indent = json.loads(s), re.match(r"\{\n( +)", s)
+    change(o)
+    write(path, json.dumps(o, ensure_ascii=False, indent=len(indent[1]) if indent else None) + ("\n" if s.endswith("\n") else ""))
+
+
+# --- the clashes ---
+
+def zao(path):
+    """aerial's file, plus what only ne2's has."""
+    a, m = json.loads(show("aerial", path)), json.loads(show("ne2", path))
+    for k, v in m.items():
+        if k not in a:
+            a[k] = v
+    write(path, json.dumps(a, ensure_ascii=False, indent=1) + "\n")
+
+
+def snow_space(path):
+    """ne1's file (it replaces Intermaps), plus aerial's two pieces of the Familienabfahrt."""
+    o, b = json.loads(show("ne1", path)), json.loads(show("aerial", path))
+    ways = ("1527793056", "120952383")
+    for w in ways:
+        o["way_ratings"][w] = b["way_ratings"][w]
+        o.setdefault("unconfirmed", {})[w] = b["unconfirmed"][w]
+    o["changes"] += [c for c in b["changes"] if any(w in str(c.get("way")) for w in ways)]
+    write(path, json.dumps(o, ensure_ascii=False, indent=1) + "\n")
+
+
+def neighbour(path):
+    s = show("main", path)
+    if s.count(NEIGHBOUR[0]) != 1:
+        stop(f"{path}: the place for ne1's neighbour exception was not found")
+    write(path, s.replace(*NEIGHBOUR))
+
+
+def both(path):
+    """The merge with every section of both sides kept."""
+    if "<<<<<<< " in read(path):
+        parts = [git("show", f":{n}:{path}", ok=True) for n in (2, 1, 3)]
+        names = [os.path.join(ROOT, f".do_merge.{n}") for n in "abc"]
+        for name, text in zip(names, parts):
+            with open(name, "w", encoding="utf-8") as f:
+                f.write(text)
+        write(path, run("git", "merge-file", "--union", "-p", *names, ok=True).stdout)
+        for name in names:
+            os.remove(name)
+
+
+RECIPES = {"zao": zao, "snow_space": snow_space, "neighbour": neighbour}
+
+
+def check_versions():
+    """Every hand-settled file is still the version that was looked at."""
+    new = [f"{path} on {b}: {was} then, {blob(SHORT[b], path)[:10] or '-'} now" for path, s in SETTLED.items()
+           for b, was in s.get("seen", {}).items() if (blob(SHORT[b], path)[:10] or "-") != was]
+    if new:
+        stop("changed since the clash was settled. Look again, then correct do_merge.json:\n  " + "\n  ".join(new))
+
+
+def merge(b):
+    run("git", "merge", "--no-commit", "--no-ff", SHORT[b], ok=True)
+    if not os.path.exists(git("rev-parse", "--git-path", "MERGE_HEAD").strip()):
+        stop(f"{b}: git did not start the merge")
+    clashes = git("diff", "--name-only", "--diff-filter=U").split()
+    strange = [f for f in clashes if f not in SETTLED]
+    if strange:
+        stop(f"{b}: a clash that is not known: {', '.join(strange)}")
+    for path in clashes:
+        if SETTLED[path]["take"] == "both":
+            both(path)
+        else:                                   # a stand-in until all four are merged; settle() writes the real one
+            write(path, git("show", f":2:{path}", ok=True) or git("show", f":3:{path}"))
+        git("add", path)
+    git("commit", "-q", "--no-verify", "-m", f"Merge claude/hand-check-{b}")
+    say(f"{b} merged, {len(clashes)} known clashes")
+
+
+def settle():
+    for path, s in SETTLED.items():
+        if s["take"] in RECIPES:
+            RECIPES[s["take"]](path)
+        elif s["take"] != "both":
+            write(path, show(s["take"], path))
+
+
+# --- what the merge notes ask for ---
+
+def pins():
+    """The table "nothing holds the live rating" of easier-at-rebuild.md, written into the ratings files."""
+    rows = re.findall(r"^\| .*\(`([a-z0-9-]+)`\) \| \w+ \| (keep_live|way_ratings) \| (\d.*?) \|$",
+                      read("tools/bulk/easier-at-rebuild.md"), re.M)
+    n = 0
+    for rid, key, text in rows:
+        ways = {w: int(v) for w, v in (p.split(": ") for p in text.split(", "))}
+
+        def put(o, key=key, ways=ways, rid=rid):
+            if key == "keep_live" and o.get("scheme") != "colour":
+                stop(f"{rid}: keep_live only works with piste colours")
+            for w, v in ways.items():
+                if o.get(key, {}).get(w, v) != v:
+                    stop(f"{rid}: {key} already has {w} at {o[key][w]}, the table says {v}")
+                o.setdefault(key, {})[w] = v
+            note(o, key, ways)
+        edit(rid, put)
+        n += len(ways)
+    if (len(rows), n) != (17, 71):
+        stop(f"easier-at-rebuild.md: {n} pins on {len(rows)} mountains, 71 on 17 were expected")
+    return n
+
+
+def note(o, key, ways):
+    text = f"{', '.join(ways)}: {HELD}"
+    o[f"{key}_note"] = f"{o[f'{key}_note']} {text}" if o.get(f"{key}_note") else text
+
+
+def hold(rid, way, colour):
+    def put(o):
+        o.setdefault("keep_live", {})[way] = colour
+        note(o, "keep_live", {way: colour})
+    edit(rid, put)
+
+
+def twelve():
+    """The twelve runs the ratings file has easier than live with no entry that allows it: an entry where the resort's
+    source is in the file, else the live rating. Brandnertal's two get theirs from merge_sources.py."""
+    hold("asarigawa-onsen", "506717450", 3)                     # Purple: no permission written down
+    hold("obergurgl-hochgurgl", "20508236939", 3)               # black to blue is two levels, and there is one source
+
+    def hemavan(o):
+        c = next(c for c in o["changes"] if c.get("way") == "1359398194")
+        c.update({"from": 4, "to": 2, "way": "1359398194, 1595134059", "source": VICTORIA})
+        c["second_read"]["to"] = 2
+    edit("hemavan", hemavan)
+
+    def nassfeld(o):
+        o["way_ratings"]["20031112864"] = o["way_ratings"].pop("2031112864")        # the number was a digit short
+        o["changes"].append({"run": "Bobo-Skiweg Tressdorfer Alm", "way": "31112864", "from": 2, "to": 1, "source": NASSFELD,
+                             "date": "2026-12-23", "method": "list and map; red on live only because the line is not cut yet"})
+    edit("nassfeld-mokrine", nassfeld)
+
+    def harghita(o):
+        o["changes"] = [{"run": "Miklós", "way": "901088597", "from": 3, "to": 2, "source": o["source"], "date": "2026-12-23",
+                         "method": "list and map agree and the name is unique; easier only at the next rebuild"}]
+    edit("harghita", harghita)
+
+    def happo(o):
+        o.setdefault("changes", []).extend(
+            {"run": name, "way": way, "from": 3, "to": 3, "source": HAPPO, "date": "2026-12-23", "method": "list and map"}
+            for name, way in (("Urakuro", "454576762"), ("Kurobishi", "454576763"), ("Omusubi", "822608906"),
+                              ("うさぎ新コース", "822608907")))
+    edit("hakuba-happo-one", happo)
+
+
+# --- the checks ---
+
+def tree(ref):
+    return {path: info.split()[2] for info, path in (x.split("\t") for x in git("ls-tree", "-r", ref).splitlines())}
+
+
+def check_one_sided():
+    """A file only one branch changed must be that branch's file; one that several changed must not have lost anything
+    git could not tell us about, so they are listed."""
+    base = git("merge-base", *SHORT.values(), "--octopus").strip()
+    old, now, trees = tree(base), tree("HEAD"), {b: tree(r) for b, r in SHORT.items()}
+    versions = collections.defaultdict(set)
+    for t in trees.values():
+        for f in set(t) | set(old):
+            if t.get(f) != old.get(f):
+                versions[f].add(t.get(f))
+    wrong = [f for f, v in versions.items() if len(v) == 1 and now.get(f) not in v and f not in SETTLED]
+    wrong += [f for f in set(now) | set(old) if now.get(f) != old.get(f) and f not in versions]
+    if wrong:
+        stop(f"changed on one branch, but the merge has another version: {', '.join(sorted(wrong))}")
+    say(f"{len(versions)} changed files; put together by git: "
+        + ", ".join(sorted(f for f, v in versions.items() if len(v) > 1 and f not in SETTLED)))
+
+
+def check_priority():
+    path = "tools/bulk/hand-check-priority.md"
+    lines = read(path).splitlines()
+    have = set(lines)
+    heads = [n for n, c in collections.Counter(x for x in lines if x.startswith("## ")).items() if c > 1]
+    lost = [x for b in BRANCHES for x in set(show(b, path).splitlines()) - have if x.startswith("#")]
+    if heads or lost or any(x.startswith(("<<<<<<<", ">>>>>>>")) for x in lines):
+        stop(f"{path}: headings twice {heads}, headings lost {lost}")
+
+
+def check_json():
+    def once(pairs):
+        twice = [k for k, n in collections.Counter(k for k, _ in pairs).items() if n > 1]
+        if twice:
+            raise ValueError(f"twice in one place: {twice}")
+        return dict(pairs)
+    for path in git("ls-files", "*.json").splitlines():
+        if path.startswith(("tools/", "tests/")) or path == "public/data/index.json":
+            try:
+                json.loads(read(path), object_pairs_hook=once)
+            except ValueError as e:
+                stop(f"{path}: {e}")
+
+
+def link_maps(data):
+    n = 0
+    for d in sorted(os.listdir(data)):
+        src, dst = os.path.join(os.path.abspath(data), d), os.path.join(ROOT, "public/data", d)
+        if os.path.exists(os.path.join(src, "resort.json")) and not os.path.exists(dst):
+            os.symlink(src, dst)
+            n += 1
+    say(f"{n} maps linked in")
+
+
+def main(argv):
+    global ROOT
+    opt, args, rest = {"--branch": "local/hand-checks", "--data": None}, [], iter(argv)
+    fetch = "--no-fetch" not in argv
+    for a in rest:
+        if a in opt:
+            opt[a] = next(rest, None)
+        elif a.startswith("-") and a != "--no-fetch":
+            sys.exit(__doc__)
+        elif a != "--no-fetch":
+            args.append(a)
+    if len(args) != 1:
+        sys.exit(__doc__)
+    ROOT = here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    if fetch:
+        for ref in SHORT.values():
+            git("fetch", "-q", "origin", f"+refs/heads/{ref[7:]}:refs/remotes/{ref}")
+    say("tips: " + ", ".join(f"{b} {git('rev-parse', '--short=9', r).strip()}" for b, r in SHORT.items()))
+    check_versions()
+    git("worktree", "add", "-q", "-b", opt["--branch"], os.path.abspath(args[0]), "origin/main")
+    ROOT = os.path.abspath(args[0])
+    for b in BRANCHES:
+        merge(b)
+    settle()
+    check_priority()
+    git("add", "-A")
+    git("commit", "-q", "--no-verify", "-m", "Settle the clashes of the hand-check branches")
+    check_one_sided()
+    run(sys.executable, "tools/bulk/merge_sources.py")
+    twelve()
+    say(f"merge_sources.py run, {pins()} pins and the twelve open runs written")
+    git("rm", "-q", "--ignore-unmatch", *ONCE, "tools/bulk/do_merge.json")
+    check_json()
+    git("add", "-A")
+    git("commit", "-q", "--no-verify", "-m", "Ratings that a rebuild must not make easier, and their sources")
+    if not os.path.exists(os.path.join(ROOT, "node_modules")):
+        os.symlink(os.path.join(here, "node_modules"), os.path.join(ROOT, "node_modules"))
+    run("npm", "run", "lint")
+    say("lint clean")
+    if opt["--data"]:
+        link_maps(opt["--data"])
+        r = run("npx", "vitest", "run", ok=True)
+        text = re.sub(r"\x1b\[[0-9;]*m", "", r.stdout)
+        say("tests: " + "; ".join(x.strip() for x in re.findall(r"^ *(?:Test Files|Tests) .*$", text, re.M)))
+        if r.returncode:
+            stop("tests failed:\n" + "\n".join(sorted(set(re.findall(r"^ *FAIL .*$", text, re.M)))[:60]))
+    say(f"done: {ROOT}, branch {opt['--branch']}, {git('rev-parse', '--short=9', 'HEAD').strip()}. Nothing was pushed")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

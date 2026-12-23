@@ -1,0 +1,98 @@
+{
+ "tests/resorts.test.js": {
+  "take": "main",
+  "seen": {
+   "main": "bb44b23db7",
+   "ne2": "e84f598e8e",
+   "ne1": "799fcfe6f5",
+   "ny": "e84f598e8e",
+   "aerial": "e84f598e8e"
+  }
+ },
+ "tests/resort-maps.js": {
+  "take": "neighbour",
+  "seen": {
+   "main": "f081acb853",
+   "ne2": "-",
+   "ne1": "-",
+   "ny": "-",
+   "aerial": "-"
+  }
+ },
+ "tools/dev/robots.mjs": {
+  "take": "aerial",
+  "seen": {
+   "main": "-",
+   "ne2": "899a318bbe",
+   "ne1": "-",
+   "ny": "-",
+   "aerial": "80a8ac7cb5"
+  }
+ },
+ "tools/official/las-lenas.json": {
+  "take": "ne1",
+  "seen": {
+   "main": "3e3be5ffb1",
+   "ne2": "3e3be5ffb1",
+   "ne1": "3b92efc9db",
+   "ny": "3e3be5ffb1",
+   "aerial": "3e3be5ffb1"
+  }
+ },
+ "tools/official/les-7-laux.json": {
+  "take": "ne1",
+  "seen": {
+   "main": "504d230bf0",
+   "ne2": "504d230bf0",
+   "ne1": "bc99200a60",
+   "ny": "504d230bf0",
+   "aerial": "504d230bf0"
+  }
+ },
+ "tools/official/belle-neige.json": {
+  "take": "aerial",
+  "seen": {
+   "main": "f77a968111",
+   "ne2": "713fac7968",
+   "ne1": "f77a968111",
+   "ny": "f77a968111",
+   "aerial": "8a794d8efe"
+  }
+ },
+ "tools/official/vallee-bleue.json": {
+  "take": "aerial",
+  "seen": {
+   "main": "9d4b5d1e54",
+   "ne2": "73322ee76c",
+   "ne1": "9d4b5d1e54",
+   "ny": "9d4b5d1e54",
+   "aerial": "55816ac920"
+  }
+ },
+ "tools/official/zao-onsen.json": {
+  "take": "zao",
+  "seen": {
+   "main": "db21a47497",
+   "ne2": "7c47f3f947",
+   "ne1": "db21a47497",
+   "ny": "db21a47497",
+   "aerial": "d84556fe28"
+  }
+ },
+ "tools/official/snow-space-salzburg.json": {
+  "take": "snow_space",
+  "seen": {
+   "main": "823d2c2560",
+   "ne2": "823d2c2560",
+   "ne1": "b34d85c6a7",
+   "ny": "823d2c2560",
+   "aerial": "256a2dae51"
+  }
+ },
+ "tools/bulk/merge-hand-checks.md": {
+  "take": "ne2"
+ },
+ "tools/bulk/hand-check-priority.md": {
+  "take": "both"
+ }
+}

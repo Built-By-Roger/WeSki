@@ -3,10 +3,20 @@
 Tried on 2026-12-23, locally only. The merge itself is not in this branch. It waits for the owner's yes, and goes up as
 one pull request.
 
-Tips used in the second rehearsal (2026-12-23, 05:40 to 07:00 UTC): main `eacff7be6`, `claude/hand-check-ne2` `b9d568b19`,
-`-ne1` `d3e1ac449`, `-ny` `f27bd832a`, `-aerial` `e98418c23`, merged in that order. A branch that has moved since is merged
-at its new tip; then look at the new commits for clashes. This copy of the page (`claude/hand-check-ne2`) is newer than the
+Tips of the last run (2026-12-23): main `eacff7be6`, `claude/hand-check-ne2` `16e1e5a8e` plus the script, `-ne1`
+`d3e1ac449`, `-ny` `f27bd832a`, `-aerial` `251d35d0c`, merged in that order. This copy of the page (`claude/hand-check-ne2`) is newer than the
 one on `claude/hand-check-aerial`: keep this one.
+
+## The script
+
+`python3 tools/bulk/do_merge.py <new folder> --branch <name> --data <folder with the maps>`, run from a checkout of
+`claude/hand-check-ne2`, goes from the newest origin/main to the finished local branch without hand work. It merges the four
+branches, settles the clashes below, makes the additions below, checks the result, runs lint and, with `--data`, all tests.
+It never pushes. About 10 seconds without the tests, 90 seconds with them; downloading the maps comes before that (about 20
+minutes for 510 live maps, then the 42 waiting ones laid over them).
+
+It stops at a clash that is not in `do_merge.json`, and when a branch has changed one of the files settled there since it was
+looked at. Both stops were tried. The merged tree does not hold the script, its list or `merge_sources.py`.
 
 ## Clashes and how each was settled
 
@@ -70,15 +80,26 @@ Settled: Brandnertal's lower 866 m of the old Lorenzital line (way 20031693513) 
 Tannlegerlift. On our map 25 meets the line at 2,619 m and the piece starts at 2,733 m. The status page lists 9 down to the
 Tannlegerlift and 25 to the Dorfbahn, so both numbers belong to the first 526 m, and the resort's drawing there is blue.
 
-## To apply in the merge itself
+## Added in the merge itself (the script does it)
 
-- `python3 tools/bulk/merge_sources.py`, once, in the merged tree: puts the resorts' own sources, instead of skimap.org
-  copies, on Gran Bajada (las-araucarias-formerly-llaima) and on Brandnertal's 122579309 and 20031693513, with the way
-  numbers `check_easier.py` asks for. Tried on the merged tree: both maps then pass `check_easier.py push`.
-- `git rm tools/bulk/merge_sources.py` in the same merge.
-- One ratings file gets one line, so that a later rebuild cannot show the run easier than live (tried in the rehearsal,
-  tests pass): `groarltal-dorfgastein.json`, `"1324991883": 4` in `keep_live`. The file says that Heimalm (1,538 m) keeps
-  "ski route", but no entry holds it.
+- `merge_sources.py`: the resorts' own sources, instead of skimap.org copies, on Gran Bajada
+  (las-araucarias-formerly-llaima) and on Brandnertal's 122579309 and 20031693513.
+- The 71 pins on 17 mountains from the last table of `easier-at-rebuild.md`, Heimalm (groarltal-dorfgastein) among them.
+- The 12 runs of the table before it, easier in the file than on live with no entry that allows it:
+
+| Mountain | Run | In the merge |
+| --- | --- | --- |
+| brandnertal | 20031693513, 122579309 | may become blue; sources from `merge_sources.py` |
+| hemavan | Viktoriafallet 1359398194 | may become red: the map of December 2026 and the resort's news of December 2026 ("den två kilometer långa röda nedfarten Victoriafallet"). ne1's entry said "to 1", which is blue; corrected to red |
+| nassfeld-mokrine | 31112864, upper part | may become blue: the resort's list and panorama |
+| nassfeld-mokrine | 20031112864, last 131 m | stays red. The file had the way number a digit short (2031112864), so a rebuild would have made it blue |
+| harghita | Miklós 901088597 | may become red: the resort's list and map |
+| hakuba-happo-one | 454576762, 454576763, 822608906, 822608907 | black as on live; only the inner level differs |
+| asarigawa-onsen | Purple 506717450 | held black: no permission written down |
+| obergurgl-hochgurgl | 20508236939 | held black: black to blue is two levels and there is one source, the 2026/27 map |
+
+After this, `easier_at_rebuild.py` finds no run on any of the 1,086 mountains with a ratings file that a rebuild would make
+easier without a reason; 140 runs have a permission with a source.
 
 ## Result of the second rehearsal
 
@@ -89,6 +110,7 @@ Only the mountains the branches touch were on disk, so the map tests of the othe
 | live maps as they are (aerial at `919cb87b6`) | clean | 42 failed, 3098 passed, 1 skipped. All 42 are on waiting maps: 41 of the 42 fail, kals-matrei passes both ways |
 | the 42 laid over them (aerial at `919cb87b6`) | same tree | 3140 passed, 1 skipped |
 | the 42, aerial at `e98418c23`, live maps of 06:20 UTC, Heimalm's line added | clean | 3232 passed, 1 skipped |
+| the script's own tree, aerial at `251d35d0c` | clean | 3232 passed, 1 skipped; 86 Python tests pass |
 
 ### 1. Does a later rebuild undo a live correction?
 
@@ -96,7 +118,7 @@ The 486 maps changed on live since 2026-12-21 22:00 UTC were taken, which includ
 was at hand: 540 runs on 163 maps are harder on live than in an older copy. The merged files hold them all except:
 
 - nassfeld-mokrine, Bobo-Skiweg Tressdorfer Alm (31112864): no fix needed. The config cuts it, the lower 131 m stay red and
-  the rest is the resort's blue 46. At the rebuild that needs a `changes` entry (number 16 in `rebuild-queue.md`).
+  the rest is the resort's blue 46. The merge adds the entry that allows it.
 - brandnertal, coronet-peak, roc-d-enfer, yongpyong: the accepted easier pieces in part 3.
 - madarao-kogen-mountain, 12 runs: black on both; only the inner level differs (3 on live, 2 after a rebuild).
 
@@ -124,7 +146,7 @@ and none of the 42 needs a fix first. Everything that gets easier:
 - Two more that the list of 19 does not name, because the run has a new way number:
   - brandnertal, the lower 866 m of the old Lorenzital line (20031693513): ski route to blue; settled above.
   - hemavan, Viktoriafallet (way 1359398194, 893 m): ski route to red. OpenStreetMap redrew it as 1595134059, 1,769 m. The
-    file has the resort's map of December 2026 and a blind second reading. `check_easier.py` does not see this one: the
+    file has the resort's map of December 2026 and a blind second reading, and the resort's news calls it a new red run. `check_easier.py` does not see this one: the
     new line is mostly more than 15 m from the old.
 - resort-hebei-504760: 18 runs change sign at the same level, 14 from a red piste to a blue square and 4 from a black
   piste to a black diamond, as on the resort's own map. To a skier red to blue looks easier.
