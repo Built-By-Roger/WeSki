@@ -1099,4 +1099,7 @@ export default {
   2745: "fermé selon la station",
   2746: "Fermé selon la station (gris en pointillés)",
   2747: "D’après LiftRadar (CC BY 4.0), qui rassemble les bulletins de la station elle-même, relié à la carte par le nom. Il est lu quelques fois par jour et peut donc avoir des heures de retard. Les panneaux aux remontées et les pisteurs priment toujours.",
+  2748: "Liaison de {0} hors des pistes balisées",
+  2749: "liaison de {0} hors des pistes balisées",
+  2750: "une liaison hors des pistes balisées",
 };
