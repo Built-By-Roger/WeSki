@@ -11,7 +11,7 @@ Why: "some trails extend past where they connect". No test guards it. All 1,188 
 - **Corrected:** the first list had 28 that go on too far. Five were wrong: Mur, Old Hollywood, The Fans, Setesdølen and 堀割コース. The run they meet stops at the same place, so cutting them would only make a dead end. Since then every cut is checked for that. Three were added: Freeriders at Winter Park, Trident at Big Sky and Peppersass at Bretton Woods, all drawn by us.
 - **Among the 117 that cannot be told:** at Mount Bohemia five runs (Asteroid, Meteor, Fireball, Gummy Bear, Tiny Bear) stop side by side in the open below Shooting Star, and Gollum stops alone further along, so there may be a road or a way out that the map lacks. La Cierne intermédiaire at Les Paccots and Rientro Capricorno at Scopello end on a lift line, perhaps at a middle station that the map lacks. At Morin-Heights two pieces of Accès stop 45 m from each other. The resorts' maps would tell.
 
-**Job after the merge:** a test of its own that fails when a new run goes on too far, with the ends known then on an allow-list. Not before: the maps that wait for the merge change the ends.
+**The test:** `tests/run-ends.test.js` (since 2026-12-23) fails on a new one. The 318 ends on the maps after the big merge are its allow-list, `tests/fixtures/run-ends.json`: 25 too far, 132 last piece missing, 41 fine, 120 unclear. Ten of them were judged later than the list below, on the plan in the same way. Among them W 5th Ave at Aspen Mountain, "too far" before, is now unclear: it crossed Norway, which is hidden since the resort closed that area for the winter 2026-27. W 5th Ave now leads nowhere but to that area (rows 289 and 417 of the queue).
 
 ## Would a new limit for the trimming settle it? No
 
