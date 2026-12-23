@@ -73,6 +73,39 @@ A drawn piece is a stopgap: at the rebuild, look in the extract first and take t
 | La Parva | unnamed (696792708) | | not shown | in the children's area | same |
 | Montgenèvre | 100 alta bis (665685407) | | confirmed, a run is missing | goes on towards Clavière as the red 100 alta variante and 100 alta tris, which our map lacks. Our black 100 (44398086) is the map's 100 nera | 2025-26 map, montgenevre.com |
 | Mont-Sainte-Anne | Le Canyon (200085528) | | confirmed, extract first | ends in the open snow at La Traverse; a straight piece would climb 4 m | south side map, mont-sainte-anne.com |
+| Bear Valley | Australia St (9000000001) | 364 | fine, row closed | ends in the beginner slope; our line already crosses Ego Alley | trail map, bearvalley.com |
+| Adelboden – Lenk | Route 12 (475945504) | 365 | confirmed, entry written | run 33 Metsch – Bühlberg is one blue line | 2026-27 brochure, adelboden-lenk.ch |
+| Adelboden – Lenk | Sillerenbühl – Geils (608016420) | 366 | confirmed, entry written | run 60 is one blue line | same |
+| Jiminy Peak | Left Bank (205007454) | 383 | confirmed, entry written | runs out into the base slope | 2026 map, jiminypeak.com |
+| Jiminy Peak | The Mogul Thing (205006649) | 384 | not shown | no such name | same |
+| HoliMont | West Connection (1030813743) | 349 | confirmed, extract first | opens onto Sunset; a straight piece would climb 3 m | 2025 map, holimont.com |
+| Garmisch-Classic | Längenfelder Abfahrt I (23940435) | 420 | confirmed, entry written | run 17 without a break. The piece above it (202429912) already passes its junction | Pistenplan, zugspitze.de |
+| Bormio | Stella Alpina 3 (1133560990) | | fine | black K ends at Pian dei Larici | 2025 map, bormioski.eu |
+| Revelstoke | Stihl Life Glades (172832480) | 375 | not shown | only the name of an area between Pitch Black and Snow Rodeo | 2027 map, revelstokemountainresort.com |
+| La Molina | Dues Estacions (312370632) | | fine | the last 125 m lead to the Masella link | 2027 map, pirineu365.cat |
+| Big Powderhorn | Cannonball (181549263) | 380 | confirmed, entry written | ends together with Trigger at lift 4 | 2022 map, bigpowderhorn.net |
+| Big Powderhorn | Reindeer (181549082) | 348 | confirmed, extract first | ends at the foot of lift 3; a straight piece would climb 2 m | same |
+| Kicking Horse | 140 to 143 (1548176969 to 1548176972) | | fine | chutes into Rudi's Bowl, whose line they cross | December 2026 map, kickinghorseresort.com |
+| Morin Heights | Accès (903187921, 1448133557) | | fine | both end at a road or car park | sommets.com |
+| Mont Orford | Magnum (408436786) | 378 | confirmed, after the merge (ne2) | joins Pente Douce | 2026-27 map, montorford.com |
+| Burke | Enchanted Forest (235742407) | | not shown | only the name | 2025-26 map, skiburke.com |
+| Ragged | Rags to Riches (1472374194) | 381 | confirmed, entry written | goes down to the foot of Showboat | 2020-21 map (still the one shown), raggedmountainresort.com |
+| Ragged | Miss Behavin' (1472374187) | 382 | not shown | not clear between Double Take and Rags to Riches | same |
+| Horseshoe Valley | Roundup (275134148) | | fine | ends in the open base by lift 3 | 2025-26 map, horseshoeresort.com |
+| Wild Mountain | You Asked For It (503901873) | 391 | confirmed, extract first | goes on down to the base, not to The Wall | 2024 map, wildmountain.com |
+| Sörenberg | unnamed (784508731) | 386 | fine, row closed | one blue line; the live map already has the 32 m (137684075) | 2026-27 plan, soerenberg.ch |
+| Kelly Canyon | unnamed (1106950887) | 387 | not shown | no separate run there | kellycanyonresort.com map |
+| Ishiuchi Maruyama | unnamed (1364266085) | | not shown | no numbered course there, near the foot of the Sunrise Express | 2025-26 map, ishiuchi.or.jp |
+| Jackson Creek Summit | Torrent (997277243) | | fine | runs out into the open flat at the bottom | snowriver.com map |
+| Beech Mountain | Oz Road (1249783581) | | not shown | no such name | beechmountainresort.com map |
+| Martinské Hole | Ratračka (557535696) | 398 | not so | bends back past the car park to the foot of the Rekreačný tow; it does not join Flochova | 2009 map (still the one shown), martinky.com |
+| Ancelle | unnamed (1174255404) | | not shown | the only map found is the cross-country plan | ancelleski.fr |
+| Cima Piazzi | unnamed (116652372) | | not shown | the picture is too small to tell | cimapiazzi.eu |
+| Borovets | unnamed (895659859) | | not shown | no map found on the site | borovets-bg.com |
+| Boreal | Mariposa (332415932) | 351 | not opened | | the map's host closes everything to automated clients |
+| Queyras – Arvieux | Les Grangettes (952761807) | 395 | not opened | | the map's host refuses automated clients |
+| Mont-Édouard | La Cache (997221443) | 394 | not opened | | robots.txt refuses us by name |
+| Christie Mountain, Boyne Mountain | their open ends | | not opened | | robots.txt refuses us, or the map does |
 
 ## Stations partway, seen on the same maps
 

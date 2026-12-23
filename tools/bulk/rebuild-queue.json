@@ -1848,15 +1848,6 @@
    "9000000002"
   ]
  },
- "bear-valley": {
-  "splits": [],
-  "easier": {},
-  "pins": {},
-  "names": {},
-  "gaps": [
-   "9000000001"
-  ]
- },
  "adelboden-lenk": {
   "splits": [],
   "easier": {},
@@ -1976,15 +1967,6 @@
   "names": {},
   "gaps": [
    "99006707"
-  ]
- },
- "sorenberg": {
-  "splits": [],
-  "easier": {},
-  "pins": {},
-  "names": {},
-  "gaps": [
-   "784508731"
   ]
  },
  "sudelfeld-bayrischzell": {
@@ -2246,5 +2228,14 @@
   "ends": [],
   "gaps": [],
   "way_out": []
+ },
+ "garmisch-classic": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "23940435"
+  ]
  }
 }
