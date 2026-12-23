@@ -6,7 +6,7 @@ something is unclear, so the errors in the first two parts are on the safe side.
 
 ## How to use it
 
-- **Every row marked "ready"** has its entries written (58 mountains; the first forty are named so):
+- **Every row marked "ready"** has its entries written (67 mountains; the first forty are named so):
   cuts (`split_ways`) and names (`way_names`) in `tools/resorts/<id>.json`, ratings and permission to become easier (`way_ratings`, `changes`) in `tools/official/<id>.json`.
   `tools/bulk/rebuild-queue.json` holds the same plan for the checker.
 - Before a rebuild: `python3 tools/bulk/check_queue.py <id>`. After it: `python3 tools/bulk/check_queue.py --built <id>`.
@@ -243,3 +243,35 @@ something is unclear, so the errors in the first two parts are on the safe side.
 | 203 | Aizukogen Nango (`aizukogen-nango`) | 1546557352: its last 130 m fall 25 to 27 degrees | look whether the line leaves the road; さゆりA to D and 日向A and B missing | ratings file | Fukushima Prefecture, Japan | the extract | open |
 | 204 | Ski areál Přemyslov (`areal-premyslov`) | 48817586, 48817587 and 48817588 (677 m) are shown, no longer on the list | hide | ratings file | Olomouc, Czechia | a second resort source | needs a check |
 | 205 | Buron (`buron`) | the Blässe lift and its black run are shown | the 2026 list has only the valley lift and the rope tow | ratings file | Bavaria, Germany | a second resort source | after the merge (ne2) |
+
+## 4. Lines drawn twice and joins (ne2's join review, places 151 to 450)
+
+Look at the joins of every line left out, and at the known-problems file in `tests/fixtures/connections/`, at the rebuild.
+
+| No. | Mountain | What the skier sees today | What changes | Source | Region of the extract | Still needed | State |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 206 | Anzère (`anzere`) | 133 m of Les Masques supérieur are drawn twice, black and, without a name, red; directions for a red skier use the red copy | leave out 1027640246 | resort's report: black | Valais, Switzerland | the extract; entry comes with ne2's files | **ready** after the merge (ne2) |
+| 207 | Borovets (`borovets`) | an unnamed line (guess) lies on Markudjik 1 and 677997278 | leave out 105646083 | the lines themselves | Sofia, Bulgaria | the extract; entry comes with ne2's files | **ready** after the merge (ne2) |
+| 208 | Canaan Valley (`canaan-valley-west-virginia-231b2f`) | Meadow 2 is shown twice, once as Meadows 2 | leave out 1237430302 | ratings file | West Virginia, USA | the extract; entry comes with ne2's files | **ready** after the merge (ne2) |
+| 209 | Andermatt-Sedrun (`skiarena-andermatt-sedrun`) | the pass road is drawn twice | leave out 554703558 | the lines themselves | Uri, Switzerland | the extract; entry comes with ne2's files | **ready** after the merge (ne2) |
+| 210 | Wildkogel (`wildkogel`) | run 5 (Autobahn) is drawn twice | leave out 1104058286; the first 250 m lie on 1479807782 | resort's list | Salzburg, Austria | the extract; entry comes with ne2's files | **ready** after the merge (ne2) |
+| 211 | Levi (`levin-hiihtokeskus-levi`) | a black line and a flat link are each drawn twice | leave out 1378406764 and 33514504 | the lines themselves | Lapland, Finland | the extract | **ready** |
+| 212 | Melchsee-Frutt (`melchsee-frutt`) | an unnamed 652 m line lies on Bonistock - Melchsee-Frutt | leave out 1493264630; the short 1052661069 stays, a lift ends on it | the lines themselves | Obwalden, Switzerland | the extract | **ready** |
+| 213 | Saint-Luc / Chandolin (`saint-luc-chandolin`) | the last part of Prilet is called Prilett | name 28092561 Prilet | resort's list | Valais, Switzerland | the extract | **ready** |
+| 214 | Disentis (`bergbahnen-disentis`) | one of the La Nera lines is spelled Plauca | name 1350018314 Plaunca Lai Alv: La Nera | the other lines of the run | Grisons, Switzerland | the extract; which of the two La Nera lines is right needs a source | **ready** (the name) |
+| 215 | Hafjell (`hafjell`) | Bøygen has an 89 m gap, so directions leave it out | show the joining piece 93306390 (`keep_ways`) | the lines themselves | Innlandet, Norway | an entry in the official file | after the merge (ne2) |
+| 216 | Anzère (`anzere`) | Route des Foués (blue) runs on Les Luys (red) for 80 m | `shared_runs` | the lines themselves | Valais, Switzerland | a look at the rebuild | after the merge (ne2) |
+| 217 | Saint-Luc / Chandolin (`saint-luc-chandolin`) | directions know no way back up from Saint-Luc | add the funicular Saint-Luc - Tignousa | resort's report | Valais, Switzerland | the extract, for its track | open |
+| 218 | Auron (`auron`) | Le Puy ends in the village with no way on (the Riou lift is 474 m away) | join it to the street beside it | the lines themselves | Alpes-Maritimes, France | the extract, for the street | open |
+| 219 | Belvedere / Col Rodella (`belvedere-col-rodella-passo-pordoi`) | Canazei and Mortic end in the village with no way on (the Pecol gondola is 435 m away) | a walk to the gondola | piste map 2026-27 | Trento, Italy | the extract, for the street | open |
+| 220 | Savognin (`savognin`) | Tigia has a 387 m gap | draw the missing piece | the lines themselves | Grisons, Switzerland | the extract or a source | open |
+| 221 | Brigels (`brigels-waltensburg-andiast-brigels-walt`) | two runs end under the Alp Dado chair at Canischauna | `lift_boarding` on 22920536 if skiers may board there | the lines themselves | Grisons, Switzerland | a resort source | needs a check |
+| 222 | Schönried / Zweisimmen (`schonried-saanenmoser-zweisimmen-st-step`) | the former piste Parwengesattel - Lengebrand is shown | hide | OpenStreetMap's own name | Bern, Switzerland | a second resort source | needs a check |
+| 223 | Bormio (`bormio`) | an unnamed red line lies on the blue Variante Praimont 1 | leave out the red line | resort's list | Lombardy, Italy | the resort's map: the line to go is the harder one | needs a check |
+| 224 | Sansicario (`sansicario`) | 25, Canale Colò and 27 alta stop on the open slope | widen the map | resort's list | Piedmont, Italy | the extract | open |
+| 225 | Artesina (`artesina`) | 14 Gavo ends 1.1 km past its last junction | hide or join | not on the resort's list | Piedmont, Italy | a second resort source | needs a check |
+| 226 | Wildkogel (`wildkogel`) | Stockenbaum, Neuhaus and 1A / 6B stop short of the valley or the lift | draw the rest | resort's list | Salzburg, Austria | a source for the lines | needs a check |
+| 227 | Métabief (`metabief-mont-d-or`) | Liaison ends at 974 m, 820 m from the next lift | join it | resort's list | Doubs, France | the resort's map | needs a check |
+| 228 | Ishiuchi Maruyama (`ishiuchi-maruyama`) | メルヘンコース is drawn twice in part, and 1364262559 (a guess) lies along it | leave out the overlap | the lines themselves | Niigata Prefecture, Japan | a look at the upper part | needs a check |
+| 229 | Disentis (`bergbahnen-disentis`) | Globi-Rennpiste is blue; the list has a red Rennpiste | perhaps red | resort's list | Grisons, Switzerland | the resort's map | needs a check |
+| 230 | Sipapu (`sipapu-and-summer`) | Uno (blue) is drawn about 12 m from No Whiners (black) for most of its 394 m | put the misplaced line right | the lines themselves | New Mexico, USA | the extract | open |

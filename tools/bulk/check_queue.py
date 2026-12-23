@@ -2,10 +2,11 @@
 """Check the entries prepared for the next rebuild (tools/bulk/rebuild-queue.json, table in rebuild-queue.md).
 
 usage: python3 tools/bulk/check_queue.py [<id> ...]           before the rebuild: the config and ratings files hold every
-                                                              entry, and each cut lies on the run it is meant for
+                                                              entry, each cut lies on the run it is meant for, and a line
+                                                              left out as doubled lies on runs at least as hard
        python3 tools/bulk/check_queue.py --built <id> [...]   after the rebuild, on public/data/<id>: both parts are there,
                                                               the upper part is really the upper one, every rating and
-                                                              name came out as planned
+                                                              name came out as planned, doubled lines are gone
 
 Why --built matters: a cut gives the first part the way's own number, in the order OpenStreetMap drew the way. If a way
 is drawn uphill, the first part is the lower one and the two ratings would be the wrong way round. That cannot be seen
@@ -19,6 +20,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SECOND = 20_000_000_000     # build_data.py: the second part of a cut way gets this plus the way's number
 ON_LINE, END = 15, 25       # metres: how far a cut may lie from the run, and how near to its end
+COVERED = 0.9               # share of a doubled line that must lie on the runs that stay (within 20 m)
 
 
 def load(*path):
@@ -50,6 +52,28 @@ def cut_place(R, T, cut):
         best = min(best, (math.hypot(ax + t * dx, ay + t * dy), along + t * n))
         along += n
     return best[0], best[1], along
+
+
+def doubled(runs, way, keep, colour):
+    """Problems with leaving out a line drawn twice: the runs that stay must lie under it and be at least as hard."""
+    gone = [w for w in [way, *keep] if w not in runs or runs[w].get("hide")]
+    if gone:
+        return [f"{w}: not on the map, or hidden" for w in gone]
+    def points(T):
+        return list(zip(T["pts"][::2], T["pts"][1::2]))
+    def away(p, line):
+        best = math.inf
+        for (ax, ay), (bx, by) in zip(line, line[1:]):
+            dx, dy = bx - ax, by - ay
+            t = max(0, min(1, ((p[0] - ax) * dx + (p[1] - ay) * dy) / ((dx * dx + dy * dy) or 1)))
+            best = min(best, math.hypot(ax + t * dx - p[0], ay + t * dy - p[1]))
+        return best
+    lines, pts = [points(runs[w]) for w in keep], points(runs[way])
+    on = sum(min(away(p, line) for line in lines) <= 20 for p in pts) / len(pts)
+    bad = [] if on >= COVERED else [f"{way}: only {on:.0%} of it lies on {', '.join(keep)}"]
+    if runs[way].get("u"):      # its own level is only a guess
+        return bad
+    return bad + [f"{way}: {w}, which stays, is easier" for w in keep if shown(runs[w], colour) < shown(runs[way], colour)]
 
 
 def before(rid, q):
@@ -87,6 +111,12 @@ def before(rid, q):
     for way, name in q["names"].items():
         if (cfg.get("way_names") or {}).get(way) != name:
             bad.append(f"{way}: way_names does not call it {name}")
+    for way, keep in q.get("drops", {}).items():
+        if way not in (cfg.get("drop_ways") or {}):
+            (note if q.get("comes_with") else bad).append(
+                f"{way}: not in drop_ways" + (f" yet: comes with the merge of {q['comes_with']}" if q.get("comes_with") else ""))
+        if R:
+            bad += doubled(runs, way, keep, off.get("scheme") == "colour")
     return bad, note
 
 
@@ -112,6 +142,9 @@ def after(rid, q):
     for way, name in q["names"].items():
         if way not in runs or runs[way].get("name") != name:
             bad.append(f"{way}: not called {name}")
+    for way, keep in q.get("drops", {}).items():
+        bad += [f"{way}: still on the rebuilt map"] if way in runs else []
+        bad += [f"{w}: should have stayed, not on the rebuilt map" for w in keep if w not in runs]
     return bad, []
 
 

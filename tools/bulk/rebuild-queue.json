@@ -755,5 +755,110 @@
   },
   "pins": {},
   "names": {}
+ },
+ "anzere": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "drops": {
+   "1027640246": [
+    "1130588557"
+   ]
+  },
+  "comes_with": "claude/hand-check-ne2"
+ },
+ "borovets": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "drops": {
+   "105646083": [
+    "152312804",
+    "677997278"
+   ]
+  },
+  "comes_with": "claude/hand-check-ne2"
+ },
+ "canaan-valley-west-virginia-231b2f": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "drops": {
+   "1237430302": [
+    "651084687"
+   ]
+  },
+  "comes_with": "claude/hand-check-ne2"
+ },
+ "skiarena-andermatt-sedrun": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "drops": {
+   "554703558": [
+    "554703556",
+    "554703557",
+    "554703562"
+   ]
+  },
+  "comes_with": "claude/hand-check-ne2"
+ },
+ "wildkogel": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "drops": {
+   "1104058286": [
+    "48214568",
+    "1479807782"
+   ]
+  },
+  "comes_with": "claude/hand-check-ne2"
+ },
+ "levin-hiihtokeskus-levi": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "drops": {
+   "1378406764": [
+    "33513170"
+   ],
+   "33514504": [
+    "1378406740"
+   ]
+  }
+ },
+ "melchsee-frutt": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "drops": {
+   "1493264630": [
+    "1369342870"
+   ]
+  }
+ },
+ "saint-luc-chandolin": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {
+   "28092561": "Prilet"
+  }
+ },
+ "bergbahnen-disentis": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {
+   "1350018314": "Plaunca Lai Alv: La Nera"
+  }
  }
 }
