@@ -204,11 +204,23 @@ def check_versions():
         stop("changed since the clash was settled. Look again, then correct do_merge.json:\n  " + "\n  ".join(new))
 
 
+def old_main(b, path):
+    """The branch holds a version that main has had and has moved on from: the branch itself changed nothing in it."""
+    was = blob(SHORT[b], path)
+    commits = git("log", "--format=%H", SHORT["main"], "--", path).split()
+    return was and any(blob(c, path) == was for c in commits[1:])
+
+
 def merge(b):
     run("git", "merge", "--no-commit", "--no-ff", SHORT[b], ok=True)
     if not os.path.exists(git("rev-parse", "--git-path", "MERGE_HEAD").strip()):
         stop(f"{b}: git did not start the merge")
     clashes = git("diff", "--name-only", "--diff-filter=U").split()
+    for path in [f for f in clashes if f not in SETTLED and old_main(b, f)]:
+        write(path, git("show", f":2:{path}"))
+        git("add", path)
+        clashes.remove(path)
+        say(f"{path}: {b} has an older version of main's, the newer one kept")
     joined = [f for f in clashes if f not in SETTLED and join_ratings(f)]
     strange = [f for f in clashes if f not in SETTLED and f not in joined]
     if strange:
