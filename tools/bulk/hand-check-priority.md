@@ -730,7 +730,7 @@ checks again, merge at once. With these builds the resorts and connections tests
 | szczyrk-mountain | ne1 | 8d61ff4e472d | preview/saved | aaae6d876167 |
 | yongpyong | ne2 | 2a0b89de6ee3 | preview/saved | 9cc13ced014e |
 | wolf-creek | ne1 | 367d76137149 | preview/data | ecde69c5b8ee |
-| powder-mountain | ne1 | 6429436967f7 | preview/data | c000fdf4112b |
+| powder-mountain | ne1 | d71429983cbf | preview/data | c000fdf4112b |
 
 Compared with live again on 2026-12-23, 14:55 UTC, run by run and lift by lift on all fields. Only the tubing lifts hidden on
 live today were missing: Selwyn has the hide (ny), Szczyrk and Le Semnoz got it (new builds above; Le Semnoz's Remonte Luge

@@ -101,7 +101,7 @@ Only the mountains the branches touch were on disk, so the map tests of the othe
 
 ### Two more waiting maps, 18:50 UTC
 
-Wolf Creek `367d76137149` (on live `ecde69c5b8ee`) and Powder Mountain `6429436967f7` (on live `c000fdf4112b`), both ne1's, go live
+Wolf Creek `367d76137149` (on live `ecde69c5b8ee`) and Powder Mountain `d71429983cbf` (on live `c000fdf4112b`; it replaced `6429436967f7`, which differed only in Sun Catcher's guess mark and a source text), both ne1's, go live
 with the merge and not before: they need ne1's line in `tests/resort-maps.js` and its "no way: ..." notes. That makes 46 waiting
 maps. Compared with live on every field: only made-up joins hidden or replaced, no rating changed. Four runs lose their only way
 on purpose: Peak Chutes, Step Bowl, Y Chute and K2. Rehearsal with ne1 `c17ba4835`, ny `5ed0e4977` and aerial `f5b46c385`: lint
