@@ -156,6 +156,8 @@ mountains count as not checked for this.
 | Yongpyong | Silver, New Gold and the upper part of Rainbow II "not operated in the 26/27 season", 2026/27 map | the three runs, hidden. The status page also marks Silver Paradise so, the map does not: kept, to look at again |
 | Montana Snowbowl | Point Six Road, a closed road, 2024 map | two pieces (5773327, 1522887950). Not hidden yet: Mission Magic, on the resort's list, is reached only by it, so the reading of the map has to be confirmed first |
 | Mount Hotham | the ski-area boundary, 2025 map | Golden Point (1087639576) lies outside: hidden. To Spargo's And One Tree Hill (1088397351) starts on it, 439 m from the nearest other run: to decide |
+| Grouse Mountain | "Permanently Closed" patches between Hades and Inferno, beside Inferno under the Olympic Express, between Blue Face and Lower Blazes, and below the Short Cut tow, 2025 map | Inferno Chair Lift Line (1489010536) and Olympic Lift Line (1489013705), both double black, run through the first two: hidden. None in the others |
+| Kicking Horse | "Permanently Closed Area: High Avalanche Hazard" on T2, Terminator 1, the Crystal Bowl ridge, Whitewall and lower Redemption Ridge, 2026-27 map | none seen. Feuz Bowl (870955525), double black, ends near the top of the one on lower Redemption Ridge |
 | Brigels | two wildlife zones (skiers stop), panorama map 2025-09; the Cauma chair is closed for winter 2026/27 (resort news) | no run in the zones. The chair is hidden; the runs below it stay |
 
 Mount Washington's Crikey (row 362): the map ends its line in the open above Head Wall, as ours does.

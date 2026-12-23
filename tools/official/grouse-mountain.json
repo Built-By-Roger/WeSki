@@ -56,5 +56,23 @@
   "Screaming Eagle Chair",
   "Short Cut Handle Tow"
  ],
- "runs_note": "Hand check 2026-12-22: skimap.org's newest Grouse entry (39113, 2026) is the snowshoe trail map, so 32589 stays the newest ski map. The status list names Upper Blazes (black) and not Lower Blazes; both are kept black. Not on the status list and kept with OpenStreetMap's rating, marked a guess: short base-area links (Teddy Bear Lane, Rental Road, Learning Zone), Berm, Toilet Bowl, and the black or double-black lines Peak Cliffs, Coffin Side Entrance, Inferno Chair Lift Line, Olympic Lift Line and Glades; not hidden on one source."
+ "runs_note": "Hand check 2026-12-22: skimap.org's newest Grouse entry (39113, 2026) is the snowshoe trail map, so 32589 stays the newest ski map. The status list names Upper Blazes (black) and not Lower Blazes; both are kept black. Not on the status list and kept with OpenStreetMap's rating, marked a guess: short base-area links (Teddy Bear Lane, Rental Road, Learning Zone), Berm, Toilet Bowl, and the black or double-black lines Peak Cliffs, Coffin Side Entrance, Inferno Chair Lift Line, Olympic Lift Line and Glades. The two lift lines are hidden since 2026-12-23 (permanently closed areas); the resort's own 2025 map does not draw the others either.",
+ "hide": {
+  "Inferno Chair Lift Line": {
+   "reason": "runs through an area the resort marks as permanently closed, between Hades and Inferno",
+   "kind": "closed",
+   "sources": [
+    "Grouse Mountain trail map 2025 on the resort's own site (files.grousemountain.com), read 2026-12-23: red hatching, \"Permanently Closed\"; no run drawn there",
+    "the resort's run status list (grousemountain.com/current_conditions), read 2026-12-23: not on it"
+   ]
+  },
+  "Olympic Lift Line": {
+   "reason": "runs through an area the resort marks as permanently closed, beside Inferno under the Olympic Express",
+   "kind": "closed",
+   "sources": [
+    "Grouse Mountain trail map 2025 on the resort's own site (files.grousemountain.com), read 2026-12-23: red hatching, \"Permanently Closed\"; no run drawn there",
+    "the resort's run status list (grousemountain.com/current_conditions), read 2026-12-23: not on it"
+   ]
+  }
+ }
 }
