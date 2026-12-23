@@ -328,6 +328,46 @@ by the resort's own map or list (ratings files only, maps not rebuilt yet) for `
 `malbun`, `kristberg-silbertal`, `galsterberg`, `san-bernadino-pian-cales`, `grachen`, `engelberg-titlis`,
 `murren-schilthorn`, `damuls-mellau`, `bergbahnen-disentis` and `arosa-lenzerheide`.
 
+## One run name, two levels: pieces to settle
+
+Found 2026-12-23 by comparing every live map with itself: OpenStreetMap draws these pieces easier than another piece of
+the same name, and neither our ratings files nor our notes say which is right. Longest and largest gap first. A piece is
+settled by the resort's own list or map; where nothing settles it, it takes the harder level and is listed under
+`unconfirmed`, so the app shows it as a guess. Settled already and not listed: Snow Summit's Log Chute (blue above, black
+below, as the resort has it) and P2 at Anilio (explained in its ratings file).
+
+| # | Mountain | Run | OpenStreetMap way | Length | Shown as | Other piece | Why open | Result |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Whistler Blackcomb (`whistler-blackcomb`) | Glacier Road | 1309517056 | 2354 m | blue | black | run not on our list | |
+| 2 | Bergbahnen Werfenweng (`bergbahnen-werfenweng`) | IKARUS Talabfahrt | 202992052 | 1797 m | red | black | run not on our list | |
+| 2 | Bergbahnen Werfenweng (`bergbahnen-werfenweng`) | IKARUS Talabfahrt | 1356138356 | 269 m | red | black | run not on our list | |
+| 3 | La Parva (`la-parva`) | Manantiales | 696792154 | 1271 m | green | black | run not on our list | |
+| 4 | Okutadami Maruyama (`okutadami-maruyama`) | Course D | 627205976 | 1088 m | green | black | no ratings file; its website waits for the owner | |
+| 5 | Patscherkofel Ski (`patscherkofel`) | Olympiaabfahrt | 300095059 | 945 m | red | black | no ratings file; its website waits for the owner | |
+| 6 | Skigebiet Steinplatte Winklmoosalm (`steinplatte-winklmoosalm`) | Nordhang-Abfahrt | 1354283537 | 721 m | black | ski route | run not on our list | |
+| 7 | Tanvaldský Špičák (`tanvaldsky-spicak`) | Slalomák | 1350742831 | 611 m | blue | black | no ratings file; its website waits for the owner | |
+| 8 | Elatohori (`elatohori`) | Κλειώ | 136179570 | 585 m | red | black | no ratings file | |
+| 9 | Beidahu Ski Resort (`beidahu`) | H5 | 1245451195 | 424 m | blue | black | run not on our list | |
+| 10 | Pelion Agriolefkes Ski Centre (`pelion-agriolefkes-centre`) | Πανόραμα | 170305644 | 399 m | red | black | no ratings file; its website waits for the owner | |
+| 11 | Ski Saint-Bruno (`saint-bruno`) | Rabastalière | 355183298 | 377 m | green | black | no ratings file; its website waits for the owner | |
+| 12 | Síaréna Vibe Park (`siarena-vibe-park`) | 3-as | 148462051 | 343 m | blue | black | no ratings file; its website waits for the owner | |
+| 12 | Síaréna Vibe Park (`siarena-vibe-park`) | 4-es | 148462042 | 260 m | blue | black | no ratings file; its website waits for the owner | |
+| 12 | Síaréna Vibe Park (`siarena-vibe-park`) | 4-es | 1469958254 | 155 m | red | black | no ratings file; its website waits for the owner | |
+| 13 | Makov - Kasárne (`makov-kasarne`) | Hlavná | 1242999157 | 327 m | red | black | no ratings file; its website waits for the owner | |
+| 14 | Station du Mont Gleason (`du-mont-gleason`) | 1 | 360380369 | 316 m | blue | black | run not on our list | |
+| 15 | Sugadaira Taro Area (`sugadaira-taro`) | 天狗ゲレンデ | 1476917819 | 313 m | red | black | run not on our list | |
+| 15 | Sugadaira Taro Area (`sugadaira-taro`) | Taro course | 1476917823 | 218 m | red | black | run not on our list | |
+| 16 | Saas-Almagell - Furggstalden/Heidbodme (`saas-almagell-furggstalden-heidbodme`) | Furggu | 482082757 | 308 m | red | black | no ratings file; its website waits for the owner | |
+| 17 | Montgenèvre (`montgenevre`) | Montquitaine | 606605451 | 306 m | blue | ski route | run not on our list | |
+| 17 | Montgenèvre (`montgenevre`) | Montquitaine | 606605448 | 292 m | blue | ski route | run not on our list | |
+| 18 | Station touristique du Massif du Sud (`touristique-du-massif-du-sud`) | La Chevreuil | 200658137 | 306 m | green | black | run not on our list | |
+| 19 | WinSport (Canada Olympic Park) (`winsport-canada-olympic-park`) | Alpine Pitch | 222949668 | 198 m | green | black | run not on our list | |
+| 20 | Val Cenis (`val-cenis`) | Féma | 49914561 | 193 m | red | black | run not on our list | |
+| 21 | Ofterschwang/​Gunzesried (`ofterschwang-gunzesried`) | Gaisrücken | 1480403658 | 180 m | blue | black | no ratings file; its website waits for the owner | |
+| 22 | Ski centrum Drozdovo (`centrum-drozdovo`) | 1 - Hlavná | 1028682530 | 156 m | red | ski route | no ratings file | |
+| 23 | Wintersport Arena Holzelfingen (`wintersport-arena-holzelfingen`) | Steilhang | 909822096 | 184 m | red | black | no ratings file; its website waits for the owner | |
+| 23 | Wintersport Arena Holzelfingen (`wintersport-arena-holzelfingen`) | Steilhang | 909822097 | 171 m | red | black | no ratings file; its website waits for the owner | |
+
 ## How the order was chosen
 
 We wanted to start with the mountains skiers open most. The server keeps a few anonymous totals per mountain (how many
