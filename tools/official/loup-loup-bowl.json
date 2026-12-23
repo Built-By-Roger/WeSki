@@ -1,0 +1,23 @@
+{
+ "source": "the resort's typed run list (skitheloup.org, Alpine Skiing & Snowboarding page) and its trail map (updated January 2024)",
+ "fetched": "2026-12-23",
+ "runs": {
+  "Bunny Hill": 0,
+  "Double Z": 0,
+  "Loup Run": 0,
+  "Junior Poma": 0,
+  "Ridge": 0,
+  "Tube Hill": 0,
+  "Stairway": 1,
+  "Terminator": 2,
+  "Raceface": 2,
+  "Exterminator": 2,
+  "Park": 2,
+  "Volunteer": 2,
+  "Bulldog": 2,
+  "Hugh's": 2
+ },
+ "runs_note": "Every named run has the same rating on the live map, so nothing changes",
+ "not_on_map_note": "On the resort's list but not on our map: Terrain Park (12, blue). The short unnamed links keep the live rating",
+ "changes": []
+}
