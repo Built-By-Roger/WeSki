@@ -38,9 +38,9 @@ the hand-check work, after an owner says yes. Each was compared with the map tha
 
 | Mountain | What changes |
 | --- | --- |
-| Powder Mountain | The made-up way over steep ground becomes the real walk from James Peak; Y Chute has no way any more, on purpose; Sun Catcher is marked as a guess |
+| Powder Mountain | The made-up way over steep ground becomes the real walk from James Peak; Y Chute and K2 have no way any more, on purpose; Sun Catcher is marked as a guess |
 | Snowbasin | The made-up way to the top of Mt. Ogden Bowl is gone, so directions no longer lead there |
-| Wolf Creek | Made-up ways over steep ground are gone; one becomes a real walk along the ridge; Peak Chutes, Step Bowl and K2 have no way any more, on purpose |
+| Wolf Creek | Made-up ways over steep ground are gone; one becomes a real walk along the ridge; Peak Chutes and Step Bowl have no way any more, on purpose |
 
 ## Lifts, names and lines (9)
 
