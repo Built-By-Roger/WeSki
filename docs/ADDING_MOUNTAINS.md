@@ -176,6 +176,10 @@ neighbouring runs, which need the terrain, are not counted.
   any problem in the guarded kinds (unreachable, dead end, outside the network, lift end with no run, uphill join)
   that the file does not list with a reason. A run that really ends at a road or among homes (Stowe's Home Run) is
   written there with why; anything else is fixed. Give every mountain a file when it is next rebuilt.
+- **Run ends, for every new or rebuilt mountain:** run `node tools/run_ends.mjs <id>`. It lists runs that go on past the
+  last run or lift they meet and stop in the open. `tests/run-ends.test.js` fails on each one until someone has looked at
+  the place and either corrected the run or added it to `tests/fixtures/run-ends.json` with a judgement. The gate does
+  not do this, and nothing may be added unseen ("New run ends" in `docs/MAP_CONFIG.md`).
 - Fix with the config: `links` (lift end to run, run to run top, `"hike"`, and since 2026-11-23
   `["trail:A (bottom)", "trail:B"]` for a run whose bottom stops short of the run it runs out onto), `way_pts`,
   `split_ways` or `extra_trails` only with evidence; an old or lost trail OpenStreetMap still lists goes under `hide`

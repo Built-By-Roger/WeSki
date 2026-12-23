@@ -112,6 +112,13 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   joining the network.
 - `build_data.py` turns automatic ski joins that climb into short walks (≤20 m) or drops them, joins outline glades only to
   the nearest run they can be skied from or onto, and joins run ends lying on another run (2026-11-23).
+- **New run ends** (2026-12-23): `tests/run-ends.test.js` fails when a run goes on 15 to 150 m past the last run or lift it
+  meets and stops in the open, and that end is not in `tests/fixtures/run-ends.json`. `node tools/run_ends.mjs <id>`
+  lists them. It is right only about half the time, so look at the place first. The run goes too far: shorten it. Its
+  last piece is missing: draw it, or add the end to the list. The end is real (a run-out, a way to a house): add it. An
+  entry is `{"osm", "name", "m", "judged"}`, judged `too far`, `last piece missing`, `fine` or `unclear`; take it out
+  again once a rebuild has settled the end. The made-up joins of the build do not count as junctions
+  (`tools/bulk/run-ends-aerial.md` says why).
 - `tools/check_connections.py <ids|--all>` moves the way `src/routing.js` does and lists
   runs no lift reaches, dead ends, loose ends, overshoots, lift ends with no run, lifts outside the network, long made-up
   joins and uphill "ski" joins; `tests/connections*.test.js` fails on anything new beyond each resort's allow-list in
