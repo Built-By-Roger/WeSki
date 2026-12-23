@@ -24,5 +24,6 @@
   "Teknikern": 4,
   "Utforløypa": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (narvikfjellet.no bars all automated clients in robots.txt); the ratings stay as they are"
 }

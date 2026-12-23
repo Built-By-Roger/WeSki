@@ -73,5 +73,6 @@
  "not_same": [
   "Upper Traverse",
   "The Traverse (To Cruiser)"
- ]
+ ],
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (the winter map lies on cdn.thredbo.com.au, whose robots.txt answers 403; the lifts and trails page of www.thredbo.com.au shows no winter runs in December); the ratings stay as they are"
 }

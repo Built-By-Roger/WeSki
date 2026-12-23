@@ -67,5 +67,24 @@
  "isolated_notes": {
   "Hannig": "rule: not joined to the rest of the lifts on the map",
   "Surface lift": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "extra_lifts": [
+  {
+   "name": "Metro Alpin",
+   "kind": "funicular",
+   "both": true,
+   "minutes": 4.5,
+   "pts": [
+    [
+     7.9156141,
+     46.06836
+    ],
+    [
+     7.9044394,
+     46.0573582
+    ]
+   ]
+  }
+ ],
+ "extra_lifts_note": "Metro Alpin: underground funicular Felskinn - Mittelallalin, on the resort's open-lifts page and winter timetable (last ascent and last descent given, so it runs both ways). Drawn as a straight line between the stations, their places read from our map. The corrected copy marks the whole line as tunnel; at a rebuild set \"rail\": true if OpenStreetMap has the track, else mark the tunnel again. The ride time is our estimate (4.5 minutes, from bahndampf.de): the resort gives none."
 }

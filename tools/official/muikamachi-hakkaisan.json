@@ -15,5 +15,6 @@
   "Suisui Trail": 0,
   "Usagi-daira Trail": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (its course map is on princehotels.co.jp, which turns automated readers away; the source is already the printed course list of 2025); the ratings stay as they are"
 }

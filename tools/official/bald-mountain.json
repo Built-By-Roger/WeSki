@@ -1,0 +1,30 @@
+{
+ "source": "the ski hill's own map (https://skibaldmountain.com/about-us/, picture map_big.jpg of 2019), read 2026-12-23. Black most difficult, blue more difficult, green easy; each name is printed in its colour. robots.txt leaves it open",
+ "fetched": "2026-12-23",
+ "runs": {
+  "Allen's Alley": 2,
+  "Bonsai": 2,
+  "Bunny Hill": 0,
+  "Cliff's Trail": 2,
+  "Cowlick": 1,
+  "Cross Over Road": 1,
+  "Easy Out": 0,
+  "Face": 1,
+  "Granny's Knob": 1,
+  "Piker's Peak": 1,
+  "Powder Puff": 2,
+  "Road": 0,
+  "Roller Coaster": 2,
+  "Slingshot": 2,
+  "Spring": 2,
+  "Sunshine": 0,
+  "The Gut": 0,
+  "West Boundary Road": 0
+ },
+ "map_names": {
+  "Clidd's Trail": "Cliff's Trail"
+ },
+ "runs_note": "All 18 names on both maps have the same level as on the live map. May's Way is not on the hill's map and keeps its live green. The name Clidd's Trail on our map should be Cliff's Trail.",
+ "not_on_map_note": "Meadow and Play Pen (both black) are on the hill's map but not on ours.",
+ "changes": []
+}

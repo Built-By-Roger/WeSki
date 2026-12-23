@@ -256,7 +256,23 @@
  },
  "hide_note": "Checked 2026-12-15 against the 2026-27 map (skimap 49838, page 2): the whole Whistler Bowl below Peak Lookout, with West Cirque, is hatched red and labelled 'Closed for 2027'; OpenStreetMap marks the same runs '(CLOSED FOR 2027)' with access=no. East Ridge, Sneaky Pete, The Coffin, Whistler Bowl Access and Whistler Bowl Shoulder are not named on the resort's map at all, so they stay hidden. Whistler Bowl and West Cirque are named on the map, inside the closed area: hidden since 2026-12-23, although 20 runs lose their way in (tests/fixtures/connections/whistler-blackcomb.json), because no way found is a smaller error than a way into a closed area. When the bowl opens again, take out both, the config's drop_ways entry and those 24 names. The Couloir, The Cirque, West Ridge, Doom and Shale Slope are labelled outside the closed area.",
  "way_ratings": {
-  "1314901289": 2
+  "1314901289": 2,
+  "1309517056": 2
  },
- "way_ratings_note": "Little Whistler Bowl lies beside Little Whistler, black diamond; the resort's map names no easier run in that bowl."
+ "way_ratings_note": "Little Whistler Bowl lies beside Little Whistler, black diamond; the resort's map names no easier run in that bowl. 2026-12-23: Glacier Road 1309517056 2354 m: OpenStreetMap gives one run name two levels and nothing we may read settles it, so the easier piece takes the harder level and is shown as a guess. The 2026-27 trail map read for this file does not list Glacier Road, and the resort's site refuses automated readers.",
+ "changes": [
+  {
+   "run": "Glacier Road",
+   "way": "1309517056",
+   "from": 1,
+   "to": 2,
+   "source": "no permitted source for this piece; harder of the two levels the run name carries",
+   "date": "2026-12-23",
+   "method": "rule"
+  }
+ ],
+ "unconfirmed": {
+  "1309517056": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries"
+ },
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (www.whistlerblackcomb.com answers with a web page instead of robots.txt, so it is closed to us); the ratings stay as they are"
 }

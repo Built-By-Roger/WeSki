@@ -1,0 +1,87 @@
+{
+ "source": "the resort's own snow bulletin, which gives every run its number and colour (https://monterosaski.eu/bollettino-neve-e-piste/brusson, read 2026-12-23). monterosaski.eu's robots.txt leaves it open. The regional tourist board (www.lovevda.it) counts the same: 9 slopes, 3 blue and 6 red",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Snow Park": 1,
+  "Baby Fenilietaz": 1,
+  "Fontane": 1,
+  "Estoul Gigante": 2,
+  "Arpet": 2,
+  "Palasinaz": 2,
+  "Champeille": 2,
+  "Pelletsira": 2,
+  "Gomba": 2
+ },
+ "way_ratings": {
+  "769119992": 1,
+  "915802814": 1
+ },
+ "way_ratings_note": "Two short unnamed pieces by the moving carpet at Estoul, green on live. The resort has no green run at all: its nine runs are blue or red, and the beginners' runs E1 and E2 beside these pieces are blue.",
+ "runs_note": "Estoul Gigante (E4) is red on the resort's list with no blue part. Its upper pieces on our map (915802815, 915802816, 915802817, 915802818) were blue. The lower ones may also be the way to the blue Fontane (E3); no piste map of Brusson was found to settle that, so they follow the name they carry, on the safe side. Look again if the resort publishes a map.",
+ "changes": [
+  {
+   "run": "Estoul Gigante",
+   "way": 915802815,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's snow bulletin, a typed list with a colour for each run",
+   "date": "2026-12-23",
+   "method": "name match"
+  },
+  {
+   "run": "Estoul Gigante",
+   "way": 915802816,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's snow bulletin, a typed list with a colour for each run",
+   "date": "2026-12-23",
+   "method": "name match"
+  },
+  {
+   "run": "Estoul Gigante",
+   "way": 915802817,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's snow bulletin, a typed list with a colour for each run",
+   "date": "2026-12-23",
+   "method": "name match"
+  },
+  {
+   "run": "Estoul Gigante",
+   "way": 915802818,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's snow bulletin, a typed list with a colour for each run",
+   "date": "2026-12-23",
+   "method": "name match"
+  },
+  {
+   "run": "Baby Fenilietaz",
+   "way": 769119993,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's snow bulletin, a typed list with a colour for each run",
+   "date": "2026-12-23",
+   "method": "name match"
+  },
+  {
+   "run": "",
+   "way": 769119992,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's snow bulletin, a typed list with a colour for each run",
+   "date": "2026-12-23",
+   "method": "the resort has no green run"
+  },
+  {
+   "run": "",
+   "way": 915802814,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's snow bulletin, a typed list with a colour for each run",
+   "date": "2026-12-23",
+   "method": "the resort has no green run"
+  }
+ ]
+}

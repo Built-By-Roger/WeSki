@@ -41,5 +41,14 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "lift_boarding": {
+  "22920536": {
+   "at": [
+    9.090648,
+    46.784722
+   ],
+   "why": "Canischauna, the middle station of the Waltensburg chair: the resort's panorama map draws it where piste 18 Denter Vals ends (brigels-bergbahnen.ch/panoramakarte), and its news about the closed Cauma chair speaks of the queue at \"der Mittelstation Canischauna\", both read 2026-12-23. While the Cauma chair is closed it is the only way up from Brigels"
+  }
  }
 }

@@ -32,5 +32,8 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
+ },
+ "drop_ways": {
+  "1110626199": "2026-12-23: an unnamed 169 m surface lift on neither the resort's typed lift list (4 lifts) nor its September 2026 trail map"
  }
 }

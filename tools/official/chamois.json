@@ -1,0 +1,71 @@
+{
+ "source": "the resort's own piste map (https://cervinia-api.devtherocks.it/wp-content/uploads/2023/10/Chamois_IT_2014_2015.pdf, the one www.cervinia.it/skirama offers now for Chamois, drawn for 2014-15), whose legend names each run in its colour, and the run list on https://www.cervinia.it/impianti (3 Baby Lago blue, 2 Fontanafredda red; only the runs of the day are listed), both read 2026-12-23. Neither host has a robots.txt",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Libera": 2,
+  "Fontanafredda": 2,
+  "Baby Lago": 1,
+  "Charavellessaz": 1,
+  "Assetaz": 2
+ },
+ "map_names": {
+  "Variante Libera": "Libera",
+  "Variante Fontanafredda": "Fontanafredda",
+  "Variante Assetaz": "Assetaz"
+ },
+ "way_ratings": {
+  "769095199": 1,
+  "916587183": 1,
+  "916587184": 1,
+  "916587185": 1
+ },
+ "way_ratings_note": "Four short unnamed pieces by Lago Lod, green on live. The map draws the ground there blue (3) and has no green ski run: green on it is only for snowshoe walks.",
+ "changes": [
+  {
+   "run": "Baby Lago",
+   "way": 769095200,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own piste map and its run list",
+   "date": "2026-12-23",
+   "method": "name match"
+  },
+  {
+   "run": "",
+   "way": 769095199,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own piste map",
+   "date": "2026-12-23",
+   "method": "the resort has no green ski run"
+  },
+  {
+   "run": "",
+   "way": 916587183,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own piste map",
+   "date": "2026-12-23",
+   "method": "the resort has no green ski run"
+  },
+  {
+   "run": "",
+   "way": 916587184,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own piste map",
+   "date": "2026-12-23",
+   "method": "the resort has no green ski run"
+  },
+  {
+   "run": "",
+   "way": 916587185,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own piste map",
+   "date": "2026-12-23",
+   "method": "the resort has no green ski run"
+  }
+ ]
+}

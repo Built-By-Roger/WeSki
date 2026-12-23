@@ -1,0 +1,40 @@
+{
+ "source": "the resort's piste list and winter map (ovronnaz.ch shows infosnow.ch/~apgmontagne, pid 180): blue, red and black; run colours taken from the map's own vector lines",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Grande Creuse": 2,
+  "Petite Creuse": 3,
+  "Bougnonne": 2,
+  "Châtillon": 3,
+  "Baby-Jorasse": 1,
+  "Col": 2,
+  "Petit-Pré": 1,
+  "Lui Fleurie": 2,
+  "Sud supérieure": 2,
+  "Tsantonnaire Six Armailles": 2
+ },
+ "way_ratings": {
+  "1041104675": 1,
+  "265687842": 3,
+  "1343789959": 1,
+  "265687833": 2,
+  "40697854": 1,
+  "265687843": 1
+ },
+ "way_ratings_note": "1041104675 is named Baby-Jorasse but is the beginner run in the village, 11 Baby-Station on the resort's list (blue). 265687842 is the short black part of 6 Col",
+ "runs_note": "The list gives two runs two colours, and the map shows which part is which: 6 Col is red with one short black branch (265687842), 7 Petit-Pré is blue (1343789957, 40697854, 1343789959, 265687843) with red branches beside the lift (Lui Fleurie and 265687833). The live map already has these pieces in those colours",
+ "not_on_map_note": "10 Itinéraire Creuses (yellow) is not on our map. The roads and paths named Route or Sentier are parts of the resort's red and blue runs and match its map",
+ "changes": [
+  {
+   "run": "Baby-Jorasse (Baby-Station)",
+   "way": 1041104675,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's piste list and winter map (ovronnaz.ch shows infosnow.ch/~apgmontagne, pid 180): blue, red and black; run colours taken from the map's own vector lines",
+   "date": "2026-12-23",
+   "method": "typed list; made harder",
+   "first_read_by": "hand-check session"
+  }
+ ]
+}

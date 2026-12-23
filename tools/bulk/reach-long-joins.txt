@@ -1,0 +1,125 @@
+# The 367 runs that hang on a made-up join over 110 m (reach-aerial.md, 2026-12-23, live maps, rule on main).
+# in: no lift leads to the run without such a join. out: no lift can be reached from it without one. Numbers: OpenStreetMap ways; 9000000000 and up are drawn by us.
+whistler-blackcomb: 1026133893 in, 1236006087 out, 1173097988 in, 1173097989 in, 1173097990 in, 1173097991 in, 1174287411 in, 1174287415 in, 1174558467 in, 1167657606 in, 1167657608 in, 1167734548 in, 1167734549 in, 1167734550 in, 1167852430 in, 1167852435 in, 1167852436 in, 1167960400 in, 1168161543 in
+courchevel-meribel: 152343141 out, 768318937 in, 103026175 out, 103026198 out, 107097506 out, 269999541 out, 563463010 out, 976733663 out, 1437104873 out, 1437156523 out
+val-gardena-groden-gherdeina: 151422773 in, 263014398 in, 1417548454 out, 1417548455 out, 1417548456 out, 1417549592 out, 1417549593 out, 1417549594 out, 1479527780 in
+palisades-tahoe: 452731567 in, 452731578 in, 452731582 in, 452731609 in, 452731628 in, 452731629 in+out, 906424393 in, 9000000012 in, 9000000013 in, 9000000018 in, 9000000028 in
+alta-snowbird: 776839662 in, 776839663 in
+alpe-d-huez-grand-domaine: 23257916 in, 184567299 in
+zermatt: 54372298 out, 296199299 in
+saalbach: 1032658985 in
+deer-valley: 1225236381 in
+breckenridge: 469497485 out, 685760356 in, 1572315487 out, 129449251 out, 129449253 out
+arosa-lenzerheide: 30420920 out
+crested-butte-mountain: 547150265 out, 547150266 out, 547150270 out, 547332517 in, 549395168 in
+kitzski: 364620630 out
+alta-badia: 135176793 in
+steamboat: 1450075209 out, 1450075210 out
+powder-mountain: 1593905557 out, 1593905558 in+out
+mammoth: 87096641 out, 87096643 out, 87096652 out, 87096664 out, 87096688 out, 87174843 in, 87174844 in, 87208069 in+out, 87208074 in, 9000000011 out
+beaver-creek-arrowhead-mountain: 445633894 in, 779439395 in, 286434968 out
+silvretta-arena-ischgl-samnaun: 56001410 out
+copper-mountain: 1263627625 in, 1455280076 in, 465011981 out, 464847374 in, 464848349 in, 464848350 in, 1022326660 in, 1022326661 in, 1047147168 in, 1047147172 in, 1263624822 in, 87104959 out, 87104960 out, 87104971 out, 229188259 in, 463796489 in, 463796492 in
+heavenly: 313466622 out, 1386306551 in, 313466505 in, 313466559 in, 313466579 in, 313466640 in, 313466683 in, 313466705 in, 1389656307 in, 1389656308 in, 1389656312 in, 1390253280 in
+banff-sunshine-village: 739168523 in, 842311575 in, 739168524 in, 739168525 in
+wolf-creek: 1563629999 in, 1563663123 in, 1563663124 in, 1563663125 in, 1252159443 in, 1563630004 in
+pra-loup-1600: 330678997 in
+lake-louise: 656597042 out, 656597043 out, 656597045 out, 656597047 out, 656597049 out, 1577535110 out
+sugarloaf: 198960331 out
+arapahoe-basin: 403551012 out, 1561872702 in
+okemo: 257636409 in, 257641497 in
+sugarbush: 44972363 out
+solden: 103342578 out
+crystal-mountain: 127128249 in, 127128251 in, 129729318 in, 147068126 out, 270510637 out, 1119686699 in, 1170385767 in, 1170385770 in
+mt-hood-meadows: 1283491527 in
+niseko-united: 334596806 in, 1412099004 in, 1412099005 in, 9000000000 out
+fernie-alpine: 371431343 in, 371431367 in, 371431368 in, 1513226001 in, 1513226003 in, 1513226004 in, 1513226008 out, 1513226009 out, 1513226010 out, 1513226011 in+out, 1513226014 in
+aspen-mountain: 423966023 in
+gore-mountain: 1138455067 out
+sugar-bowl: 879926761 in
+mt-bachelor: 766516487 in, 775110302 in, 775110303 in, 775110301 in
+mount-hotham: 215031380 in, 777263340 in
+rosa-khutor: 401450738 out, 467819319 out, 467819320 out
+branas: 1568619872 out
+bromont-montagne-d-experience: 877672087 in
+mount-bohemia: 564158170 out, 1283824378 out, 9000000004 out, 9000000007 out
+damuls-mellau: 1348198089 out, 1430373761 out, 1432117630 out, 1448507573 out, 1558553794 out
+mount-washington-alpine: 894671697 in, 1376658297 in, 1560743137 in, 1560744773 in
+kronplatz-plan-de-corones-kronplatz-plan: 143758049 out, 257534201 out, 886956936 out, 886956937 out, 886956938 out
+aspen-highlands: 579412453 in, 1049084911 in, 1049084943 in, 1049084946 in, 1049084952 in, 1459086197 in, 1459086198 in
+adelboden-lenk: 29569970 in, 475945530 in, 475945531 in
+montgenevre: 44398086 out, 665685407 out
+schweitzer-mountain: 328737064 out, 328737067 out, 328737093 out, 328737106 out, 328737113 out, 9000000000 out
+zao-onsen: 888270038 out
+alyeska: 929871264 out
+kirkwood-mountain: 130099928 in, 249120428 in, 249127128 in, 130099930 in, 249120429 in, 249136278 in, 249138285 in, 470456688 in, 1564588683 in, 1566295168 in+out, 1566295170 in+out
+hochoetz-kuhtai: 1039369962 in, 1380173565 in
+whitewater: 1148417423 in
+49-north-mountain: 772029832 out
+marmot-basin: 1228899305 in, 1341209786 in, 1341209787 in, 1341209788 in, 1341209793 in, 1341209796 out, 1341209797 out, 1341209801 out, 1341209802 out, 1518362707 out
+loveland-basin: 1216224217 out
+obersaxen: 572871674 in
+isola-2000: 23100133 in
+belvedere-col-rodella-passo-pordoi: 30005092 in
+dodge-ridge: 235526561 out, 235526564 out, 235526567 out
+la-parva: 793489678 out, 696787056 in, 793489661 in, 793489665 in
+mount-rose-tahoe: 662529030 in, 662529032 in, 662529034 in
+san-martino-di-castrozza-passo-rolle: 1004687897 out
+tamarack: 1356799058 in
+bridger-bowl: 1159565190 in, 810373243 in, 1159565198 in
+hintertuxer-gletscher: 1459379399 out, 1459379402 out
+revelstoke-mountain: 392716057 out
+saint-luc-chandolin: 1019461369 out
+camelback-mountain: 389477809 out, 389484359 out, 20389484360 out, 9000000002 out
+mt-spokane: 386395282 in, 386395468 in, 386395627 in, 386416067 in, 386416084 in
+sierra-at-tahoe: 256671420 in
+mont-sutton: 397730095 out
+le-massif: 198649221 in, 198649223 in, 198651519 in, 198651520 in
+murren-schilthorn: 373695816 out
+saddleback: 255223084 out, 255223258 out
+mission-ridge: 1330502889 out, 1330302868 in, 1330302869 in, 1330302870 in, 1330302871 in, 1330305275 in
+tarvisio-tarvis: 117577831 in, 329017465 in
+hinterstoder: 1182112315 out
+skiareal-klinovec: 150407525 in, 150407531 in
+bansko: 605934726 out, 28022048 in, 945029796 out, 1590029476 in
+bardonecchia: 44410236 in
+aprica: 412400180 in, 487099855 in
+kicking-horse: 870955524 out
+holimont: 1030813775 out
+thollon-les-memises: 1442199467 out
+guzet-neige: 187641372 in
+scuol-motta-naluns: 49998281 out
+wisp: 190524624 out, 190524626 out
+grindelwald-first: 69078365 out, 467898493 out, 1234869213 out, 1234869214 out, 31342259 out, 31342427 out
+snow-valley-mountain: 903230610 in, 903230611 in
+sahdag-xizk-kompleksi-shahdag-mountain: 1085777190 out
+dombay: 418460740 out
+ancelle: 1193495621 in, 1172616533 in
+boreal-mountain: 1039221743 in
+du-col-de-rousset: 213177127 out
+leukerbad-torrent: 933788234 in
+monte-pora: 1116060834 in
+leysin: 98297884 in
+porters: 353079528 in
+val-d-allos-le-seignus: 508263224 in
+fageralm: 54035215 in, 196680331 in
+les-paccots: 1474146106 out
+rifflsee: 576503507 in, 1235253820 in, 1576713383 in
+fanpark-bobrovy-log: 1239902777 out
+nebelhorn: 102542592 out
+arena-platos: 901954701 out
+queyras-arvieux: 251662028 out, 251662146 out
+scopello-alpe-di-mera: 472062139 out
+arctic-valley: 932229734 in
+kashimayari-snow: 454518749 out
+kusatsu-onsen: 487389706 in, 1086605962 out
+marmolada: 1017396499 in, 1252917458 in
+agnasbacken: 1361947707 in
+valdres-alpinsenter: 40530477 in, 626260888 in
+severni-svahy: 1049126540 out
+vicheres-bavon: 52040937 out, 1000280542 out, 1000278098 out, 1000278099 out
+bellwald: 372636702 out, 1435346663 in
+kasprowy-wierch: 263222827 out, 358549835 out, 358549839 out, 770572895 out, 770572903 out, 1034894812 out, 358713016 out
+la-forclaz: 907676317 in
+troms-alpinpark: 437479227 in, 437479230 in, 544848498 in
+shiga-kogen-terakoya: 456207452 in

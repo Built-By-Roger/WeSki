@@ -147,5 +147,6 @@
  "notes_trace": "2026-12-20: Lucky Lady, Jigsaw, I Hear Cars, Endor, Elk Cliffs, Picnic Rock, Hinterlands and Super Bowl drawn by hand (approximate, extra_trails); Outrigger and Lower Outrigger are OpenStreetMap's Park Place and Boardwalk (way_names)",
  "map_names": {
   "Heater Canyon": "Heather Canyon"
- }
+ },
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (the pages of www.skihood.com load their content from cms.skihood.com, which gives no robots.txt we can read); the ratings stay as they are"
 }

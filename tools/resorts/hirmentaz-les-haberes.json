@@ -48,5 +48,16 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "extra_trails": [
+  {
+   "name": "La Combe",
+   "pts": [
+    [6.479951, 46.238989],
+    [6.479548, 46.239364]
+   ],
+   "why": "52 m between ways 315497111 and 903187854: the resort's 2024-25 plan draws 13 La Combe down to the foot of the Frastaz chair (read 2026-12-23). Leave out if OpenStreetMap has the piece"
+  }
+ ],
+ "keep_traced": ["La Combe"]
 }

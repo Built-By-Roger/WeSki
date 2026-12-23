@@ -11,5 +11,6 @@
   "Sintram": 3,
   "Ullas väg": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (skisunne.com is an empty site); the ratings stay as they are"
 }

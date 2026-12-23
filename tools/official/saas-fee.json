@@ -113,7 +113,7 @@
   "Allalin 3": "the map's Mittelallalin 3",
   "Allalin 4/5": "the map's Mittelallalin 4 (the resort names the double T-bar 4/5)",
   "Allalin 5": "the map's Mittelallalin 5",
-  "Metro Alpin": "the underground funicular from Felskinn to Mittelallalin, inside the mountain; not drawn as a lift",
+  "Metro Alpin": "the underground funicular from Felskinn to Mittelallalin, inside the mountain; on the map since the corrected copy of 2026-12-23 (extra_lifts in the config)",
   "Spielboden 2. Sektion": "the second section of the Spielboden gondola; the map draws both sections as Spielbodenbahn"
  },
  "way_ratings": {

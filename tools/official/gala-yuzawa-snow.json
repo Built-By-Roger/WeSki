@@ -37,6 +37,56 @@
   "Tilbury",
   "Buggy"
  ],
+ "hide": {
+  "Batman": {
+   "reason": "the southern area is closed for the whole winter 2026-27. Remove this entry when the resort opens it again",
+   "kind": "closed",
+   "sources": [
+    "GALA Yuzawa notice of 2026-09-15 (gala.co.jp/winter/information/2026-2027wintersouthareaclosed/), which names the four closed courses (260万ダラー, ブロンコ, イライザ, バットマン) and the two closed lifts (ワゴネット, ランドー), read 2026-12-23",
+    "GALA Yuzawa course page (gala.co.jp/winter/gelande), 南エリア全面休止: the southern area does not run in winter 2026-27, read 2026-12-23"
+   ]
+  },
+  "Bronco A": {
+   "reason": "the southern area is closed for the whole winter 2026-27. Remove this entry when the resort opens it again",
+   "kind": "closed",
+   "sources": [
+    "GALA Yuzawa notice of 2026-09-15 (gala.co.jp/winter/information/2026-2027wintersouthareaclosed/), which names the four closed courses (260万ダラー, ブロンコ, イライザ, バットマン) and the two closed lifts (ワゴネット, ランドー), read 2026-12-23",
+    "GALA Yuzawa course page (gala.co.jp/winter/gelande), 南エリア全面休止: the southern area does not run in winter 2026-27, read 2026-12-23"
+   ]
+  },
+  "$2,600,000": {
+   "reason": "the southern area is closed for the whole winter 2026-27. Remove this entry when the resort opens it again",
+   "kind": "closed",
+   "sources": [
+    "GALA Yuzawa notice of 2026-09-15 (gala.co.jp/winter/information/2026-2027wintersouthareaclosed/), which names the four closed courses (260万ダラー, ブロンコ, イライザ, バットマン) and the two closed lifts (ワゴネット, ランドー), read 2026-12-23",
+    "GALA Yuzawa course page (gala.co.jp/winter/gelande), 南エリア全面休止: the southern area does not run in winter 2026-27, read 2026-12-23"
+   ]
+  },
+  "Elisa": {
+   "reason": "the southern area is closed for the whole winter 2026-27. Remove this entry when the resort opens it again",
+   "kind": "closed",
+   "sources": [
+    "GALA Yuzawa notice of 2026-09-15 (gala.co.jp/winter/information/2026-2027wintersouthareaclosed/), which names the four closed courses (260万ダラー, ブロンコ, イライザ, バットマン) and the two closed lifts (ワゴネット, ランドー), read 2026-12-23",
+    "GALA Yuzawa course page (gala.co.jp/winter/gelande), 南エリア全面休止: the southern area does not run in winter 2026-27, read 2026-12-23"
+   ]
+  },
+  "Waggonette": {
+   "reason": "the southern area is closed for the whole winter 2026-27. Remove this entry when the resort opens it again",
+   "kind": "closed",
+   "sources": [
+    "GALA Yuzawa notice of 2026-09-15 (gala.co.jp/winter/information/2026-2027wintersouthareaclosed/), which names the four closed courses (260万ダラー, ブロンコ, イライザ, バットマン) and the two closed lifts (ワゴネット, ランドー), read 2026-12-23",
+    "GALA Yuzawa course page (gala.co.jp/winter/gelande), 南エリア全面休止: the southern area does not run in winter 2026-27, read 2026-12-23"
+   ]
+  },
+  "Landau": {
+   "reason": "the southern area is closed for the whole winter 2026-27. Remove this entry when the resort opens it again",
+   "kind": "closed",
+   "sources": [
+    "GALA Yuzawa notice of 2026-09-15 (gala.co.jp/winter/information/2026-2027wintersouthareaclosed/), which names the four closed courses (260万ダラー, ブロンコ, イライザ, バットマン) and the two closed lifts (ワゴネット, ランドー), read 2026-12-23",
+    "GALA Yuzawa course page (gala.co.jp/winter/gelande), 南エリア全面休止: the southern area does not run in winter 2026-27, read 2026-12-23"
+   ]
+  }
+ },
  "lifts_source": "the lift table on the resort's trail map",
  "notes": [
   "2026-12-22 hand check (map rebuilt 2026-12-22): every course has the trail map's colour or a harder one; no run changes.",
@@ -44,7 +94,7 @@
   "Grenoble (C5) is red: the trail map, the status list and the table all say intermediate. The description says it is a course for intermediate and advanced skiers; that names who it suits, and no source rates it advanced. Open question for the reviewer.",
   "Bronco B (S5) has no line of its own on our map: by position it is the lower end of the $2,600,000 line, which is black too.",
   "To look at in the rebuild: 1364267710 (unnamed, unrated, 1656 m) runs beside Edelweiss almost all the way and looks like a second drawing of it; 1235756714 (unnamed green, 228 m, drops 76 m) between Entertainment and Edelweiss is steeper than Edelweiss and is not on the trail map.",
-  "The course page says the whole southern area (Eliza, Batman, $2,600,000, Bronco) is closed for the 2026-27 winter; our map still shows it.",
+  "The whole southern area (Eliza, Batman, $2,600,000, Bronco, with the Waggonette and Landau lifts) is closed for the 2026-27 winter: hidden since 2026-12-23.",
   "Blind second reading 2026-12-22 (a second reader matched our lines to the resort's map without seeing names or ratings): no difference; no run is easier on our map than on the trail map."
  ],
  "way_ratings": {

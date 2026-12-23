@@ -77,5 +77,24 @@
   "1148323811": "Vallée de l'Arc 3",
   "1080055030": "Vallée de l'Arc 3"
  },
- "way_names_note": "2026-12-20, from the Paradiski map 2026-27 and the resort's live list: OpenStreetMap's Pré at Villaroger is the lower part of the blue loop the map labels Lys. 2026-12-21, from the same map: OpenStreetMap numbers the Vallée de l'Arc parts one lower than the map does. The part from the Varet top to the Grand Col chair bottom is Vallée de l'Arc 4 on the map (OpenStreetMap: 3), and the part from the Grand Col chair bottom down to where Arandelières joins is Vallée de l'Arc 3 (OpenStreetMap: 2); all parts are blue on the map and the live list"
+ "way_names_note": "2026-12-20, from the Paradiski map 2026-27 and the resort's live list: OpenStreetMap's Pré at Villaroger is the lower part of the blue loop the map labels Lys. 2026-12-21, from the same map: OpenStreetMap numbers the Vallée de l'Arc parts one lower than the map does. The part from the Varet top to the Grand Col chair bottom is Vallée de l'Arc 4 on the map (OpenStreetMap: 3), and the part from the Grand Col chair bottom down to where Arandelières joins is Vallée de l'Arc 3 (OpenStreetMap: 2); all parts are blue on the map and the live list",
+ "extra_trails": [
+  {
+   "name": "La Forêt",
+   "pts": [
+    [6.780616, 45.553735],
+    [6.78031, 45.554061]
+   ],
+   "why": "43 m between ways 820205614 and 1148133463: the Paradiski 2026-27 plan draws Forêt without a break (read 2026-12-23). Leave out if OpenStreetMap has the piece"
+  },
+  {
+   "name": "Marmottes",
+   "pts": [
+    [6.827034, 45.568929],
+    [6.827319, 45.569276]
+   ],
+   "why": "45 m between ways 970386255 and 971772424: the Paradiski 2026-27 plan draws Marmottes without a break (read 2026-12-23). Leave out if OpenStreetMap has the piece"
+  }
+ ],
+ "keep_traced": ["La Forêt", "Marmottes"]
 }

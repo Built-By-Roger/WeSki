@@ -204,6 +204,25 @@
    "source": "no level from the resort; steepness of our line",
    "date": "2026-12-23",
    "method": "link between red 13a and black 13: a guess by steepness, made harder only"
+  },
+  {
+   "run": "unnamed, number 22",
+   "way": "100376466",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's list: 22 Mašinac, blue; matched by its number",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "unnamed, number 22",
+   "way": "1036996992",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's list: 22 Mašinac, blue; matched by its number",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
   }
- ]
+ ],
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }
