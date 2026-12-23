@@ -522,4 +522,4 @@ Biberwier - Marienberg (`biberwier-marienberg`),
 Ski centrum Drozdovo (`centrum-drozdovo`),
 Imajo 365 (`365-imajo-365`),
 Brunni-Haggenegg (`brunni-haggenegg`),
-Col de Marcieu (`col-de-marcieu`).
+Col de Marcieu (`col-de-marcieu`, checked against the resort's plan, no change).
