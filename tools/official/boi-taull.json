@@ -76,7 +76,7 @@
   "Cinta Viuet": "a beginner carpet that OpenStreetMap does not have; not drawn"
  },
  "notes": [
-  "2026-12-22: replaces the skimap.org reading with the operator's own feed (43 pistes: 6 green, 6 blue, 15 red, 16 black) and map. Estanyets, La Pala, Muntanyó, Raspa Roies, Roques Altes and Vista Aneto are 'Negra' in the feed, but the map marks them with the double diamond, 'very difficult, high level', a grade above its plain black. They keep the hardest sign, as on the live map (stored as 4). Neret I, Neret II and Snow Park are not drawn as named runs on our map; the carpets Cinta Neret and Cinta Viuet are not on it either. OSM's Telesquí Transfer is not in the feed; it is not hidden, as the map's lifts at Pla de les Bassetes are not named. Tor Llussà and Mussoles are ski-touring routes (SK1, SK2), not pistes."
+  "2026-12-22: replaces the skimap.org reading with the operator's own feed (43 pistes: 6 green, 6 blue, 15 red, 16 black) and map. Estanyets, La Pala, Muntanyó, Raspa Roies, Roques Altes and Vista Aneto are 'Negra' in the feed, but the map marks them with the double diamond, 'very difficult, high level', a grade above its plain black. They keep the hardest sign, as on the live map (stored as 4). Neret I, Neret II and Snow Park are not drawn as named runs on our map; the carpets Cinta Neret and Cinta Viuet are not on it either. OSM's Telesquí Transfer is hidden: it is neither in the feed nor drawn on the map (see hide). The unnamed drag the map draws at Pla de les Bassetes is Edelweis. Tor Llussà and Mussoles are ski-touring routes (SK1, SK2), not pistes."
  ],
  "hide": {
   "Telesquí Transfer": {

@@ -688,7 +688,7 @@ checks again, merge at once. With these builds the resorts and connections tests
 | bansko | ne2 | 8683ac796dba | preview/data | 8ab2339846e2 |
 | blafjoll | ny | 9929598403f1 | preview/data | 79de0953a8c4 |
 | brandnertal-brand-burserberg | ny | 4cc97bb386e0 | preview/saved | b7b33ce5bc03 |
-| brigels-waltensburg-andiast-brigels-walt | ne1 | 74be2d5797bb | preview/saved | d61842b71c82 |
+| brigels-waltensburg-andiast-brigels-walt | ne1 | 74be2d5797bb | preview/saved | f06efb707e69 |
 | brimacombe | ny | 6e8a91630c1d | preview/data | f7ed557169d9 |
 | brunni-holzegg-rotenflue | ny | 445f103c6d1e | preview/data | 405473f2abee |
 | burchen-torbel | ne2 | a88d18a69c73 | preview/data | 75f744536b02 |
@@ -708,7 +708,7 @@ checks again, merge at once. With these builds the resorts and connections tests
 | hochkossen-unterberghorn | ny | 2c8deb3e1702 | preview/data | e284048d92fc |
 | hornerbahn-bolsterlang | ny | 66796b8997de | preview/data | 87bb24313a21 |
 | kals-matrei | ne1 | ea98032aa5d9 | preview/saved | d632f6b6f9b4 |
-| kiroro | ne2 | c339bd1147d6 | preview/data | e52f77d155f5 |
+| kiroro | ne2 | c339bd1147d6 | preview/saved/kiroro-c339 | 13ed461f2915 |
 | kittelfjall | ny | b9ad32bc0d09 | preview/data | f8b68af4554a |
 | las-araucarias-formerly-llaima | ne1 | 169a09dd477c | preview/data | 3a7fa670e74b |
 | le-semnoz | ne1 | 565e3f7b3eeb | preview/data | 53fce2bd968b |
@@ -718,7 +718,7 @@ checks again, merge at once. With these builds the resorts and connections tests
 | mount-kato | ne2 | df21e82186da | preview/data | 9d459b46e6ad |
 | norefjell | ne2 | 7dad45f6caee | preview/data | 3a8881932443 |
 | oc-bjelasnica-zoi-84 | ny | f338c9ac7435 | preview/data | 88ed4cad2b70 |
-| planai-hochwurzen | ne1 | 54bdfad9bffa | preview/saved | faec953fc60a |
+| planai-hochwurzen | ne1 | 54bdfad9bffa | preview/saved | 81de7b9935ec |
 | resort-hebei-504760 | ny | 3fbc7b1710c1 | preview/saved | 8bb801bebe74 |
 | resort-leningrad | ny | a810c5d7fa63 | preview/data | 9637bd21065c |
 | roc-d-enfer | ne2 | 6199d5b6ff80 | preview/data | be922aa65716 |
