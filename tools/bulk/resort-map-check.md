@@ -124,6 +124,14 @@ A drawn piece is a stopgap: at the rebuild, look in the extract first and take t
 | Osorakan | 堀割コース (451793212) | 303 | fine | ends on the open slope above the Rest House | plan on osorakan.co.jp |
 | Great Divide, Rosa Khutor, Sansicario, Zao Onsen | their open ends | 360, 367 | not opened | | the site or the map's host refuses automated clients, or does not answer |
 | SilverStar, Lélex, Brantling, Varingskollen, Hochkar, Canyon, Buena Vista, Bellwald, Greek Peak, Manning Park | their open ends | 343, 350, 397, 400 | not opened | | no map to read found on the resort's own site |
+| Mammoth | St. Anton and Fascination (87096644, 87096681) | 352 | confirmed, waits for the long joins | both come out on the wide slope above the Main Lodge, where all runs there meet the lifts; about 210 m, so too long for a join today | 2026-27 brochure, mammothmountain.com |
+| Kicking Horse | 141 and 142 (1548176970, 1548176971) | | fine | short chutes that end in the open bowl | 2026-27 folded map, kickinghorseresort.com |
+| Boyne Mountain | Traveler's Station Park (780730254) | | not shown | the park is not on the map | winter map, boynemountain.com |
+| Boreal, Christie Mountain | Halfpipe (1042765280), Chipmunk (1339944210), Mariposa (332415932) | 351 | not opened | | the map's host refuses automated clients |
+
+**This table is complete** for the rating-checked mountains (2026-12-23). Left out, because nobody has checked their
+ratings yet: Hohwald, Černá hora, Sudelfeld, Mount Kato, Novinki, Prali, Woodward, Wispile, Wolf Creek (rows 305, 340, 385, 388,
+390, 399, 401 to 403) and the "needs a look" ends of `run-ends-aerial.md` on 20 more mountains.
 
 ## Stations partway, seen on the same maps
 
