@@ -1967,6 +1967,39 @@
      47.277276
     ]
    ]
+  ],
+  "join_parts": [
+   {
+    "join": "376 m from Bomber Bowl to Central 3 and Paradise Bowl",
+    "from_upper_end_m": [
+     [
+      "link",
+      0,
+      40
+     ],
+     [
+      "level 3",
+      40,
+      60
+     ],
+     [
+      "link",
+      60,
+      100
+     ],
+     [
+      "walk",
+      100,
+      201
+     ],
+     [
+      "level 3",
+      201,
+      376
+     ]
+    ],
+    "row": 595
+   }
   ]
  },
  "alpental": {
@@ -2384,6 +2417,24 @@
    "547137155",
    "1046111395",
    "543550706"
+  ],
+  "join_parts": [
+   {
+    "join": "187 m from North Face Cliffs to High Life",
+    "from_upper_end_m": [
+     [
+      "level 3",
+      0,
+      71
+     ],
+     [
+      "walk",
+      71,
+      187
+     ]
+    ],
+    "row": 597
+   }
   ]
  },
  "zillertal-arena": {
@@ -2627,6 +2678,24 @@
      46.944731
     ]
    ]
+  ],
+  "join_parts": [
+   {
+    "join": "row 592 again: 380 m, still counted as skied over a climb of 24 m",
+    "from_upper_end_m": [
+     [
+      "level 3",
+      0,
+      205
+     ],
+     [
+      "walk",
+      205,
+      380
+     ]
+    ],
+    "row": 593
+   }
   ]
  },
  "castle-mountain": {
@@ -2857,6 +2926,34 @@
      38.687553
     ]
    ]
+  ],
+  "join_parts": [
+   {
+    "join": "198 m from Boylermaker to Bogie's Slide",
+    "from_upper_end_m": [
+     [
+      "level 2",
+      0,
+      30
+     ],
+     [
+      "walk",
+      30,
+      89
+     ],
+     [
+      "level 2",
+      89,
+      133
+     ],
+     [
+      "link",
+      133,
+      198
+     ]
+    ],
+    "row": 599
+   }
   ]
  },
  "le-lioran": {
@@ -4059,6 +4156,39 @@
     "reason": "49 of 599 m on ground over 35 degrees, up to 42; part of the only way on",
     "source": "the terrain and our own lines, no resort map",
     "level": 3
+   }
+  ],
+  "join_parts": [
+   {
+    "join": "599 m from Castle to Rerun (climbs 44 m at the start)",
+    "from_upper_end_m": [
+     [
+      "walk",
+      0,
+      234
+     ],
+     [
+      "level 3",
+      234,
+      329
+     ],
+     [
+      "link",
+      329,
+      409
+     ],
+     [
+      "level 3",
+      409,
+      469
+     ],
+     [
+      "link",
+      469,
+      599
+     ]
+    ],
+    "row": 601
    }
   ]
  },
@@ -5316,6 +5446,39 @@
     "source": "the terrain and our own lines, no resort map (ne2)",
     "level": 2
    }
+  ],
+  "join_parts": [
+   {
+    "join": "383 m from Agneaux to Fouines",
+    "from_upper_end_m": [
+     [
+      "link",
+      0,
+      55
+     ],
+     [
+      "walk",
+      55,
+      179
+     ],
+     [
+      "level 2",
+      179,
+      214
+     ],
+     [
+      "walk",
+      214,
+      264
+     ],
+     [
+      "link",
+      264,
+      383
+     ]
+    ],
+    "row": 594
+   }
   ]
  },
  "gransnow-okuibuki": {
@@ -5542,6 +5705,78 @@
      47.655412
     ]
    ]
+  ]
+ },
+ "montgenevre": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "join_parts": [
+   {
+    "join": "214 m from 100 alta bis to Valle dei Mandarini",
+    "from_upper_end_m": [
+     [
+      "walk",
+      0,
+      140
+     ],
+     [
+      "level 2",
+      140,
+      214
+     ]
+    ],
+    "row": 596
+   }
+  ]
+ },
+ "whitewater": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "join_parts": [
+   {
+    "join": "318 m from Goat Trees to Jann's Gully",
+    "from_upper_end_m": [
+     [
+      "level 3",
+      0,
+      219
+     ],
+     [
+      "walk",
+      219,
+      318
+     ]
+    ],
+    "row": 598
+   }
+  ]
+ },
+ "sugar-bowl": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "join_parts": [
+   {
+    "join": "257 m to Crow's Nest Glades",
+    "from_upper_end_m": [
+     [
+      "level 2",
+      0,
+      96
+     ],
+     [
+      "link",
+      96,
+      257
+     ]
+    ],
+    "row": 600
+   }
   ]
  }
 }
