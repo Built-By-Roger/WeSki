@@ -490,3 +490,14 @@ Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Jinshanl
 (`gorny-vozdukh-mountain-air`, done), Blåsjöns Fjällanläggning (`blasjons-fjallanlaggning`, done), Huaibei
 (`beijing-huaibei-international`, stays as live, not checked: no permitted source found), Lagorai (`lagorai`, done, no change), Khabarskoye (`resort-nizhny-novgorod`, done) and Le Chazelet
 (`le-chazelet`, done, no change).
+
+Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Chaillol, Chalhòl (`chaillol-chalhol`),
+Divisadero (Formerly Cerro El Fraile) (`divisadero-formerly-cerro-el-fraile`),
+Grand Sunpia Inawashiro (`grand-sunpia-inawashiro`),
+Cuiyunshan Galaxy (`resort-hebei-aad9d1`),
+Beijing Yuyang International (`beijing-yuyang-international`),
+Dry Hill (`dry-hill`),
+Engstingen (`engstingen`),
+Laiyuan Qishan Ski Resort (`resort-hebei-b2201b`),
+Duolemeidi Ski Resort (`resort-hebei-d6b4a4`),
+Kamenny Mys (`resort-khanty-mansi`).
