@@ -13,7 +13,10 @@ A wrong rating can send someone down a run above their level, so:
 - **A resort counts as rating-checked only when `tools/official/<id>.json` exists.** Do this for every new
   resort before it goes live. Mountains from the automatic builder may go live without one; the app then says their
   ratings are not checked. A file that covers only some runs says so with `"partial": "<what was checked>"`: its ratings
-  are applied, but the mountain does not get the rating-checked mark. Take the key out once the whole list is in.
+  are applied, but the mountain does not get the rating-checked mark. At a rebuild `tools/verify_exists.py` reads it as
+  no list: it hides only what the file names under `"hide"` (runs and lifts), and every other run and lift stays as on a
+  mountain without a file, with no "not on the resort's trail list" mark (#659). Take the key out once the whole list
+  is in.
 - Runs with no rating anywhere are flagged `u` (guess). Directions count them one level harder.
   Blue-black runs (`bb`) count as half a level above blue.
 
@@ -199,6 +202,15 @@ refused by the proxy for that host): every Orelle run already matched OpenStreet
 `"keep_live": {"<OpenStreetMap way id>": colour class}` in `tools/official/<id>.json` (colour scheme only) keeps one
 run at the rating the live map has, for a run the resort's list does not cover that a fresh OpenStreetMap download
 would make easier. `build_zones.py` applies it after the list; put the reason in `keep_live_note`.
+
+## Keeping a harder level under the resort's colour (2026-12-23)
+
+On a colour list a black run gets level 2. Where a resort's hardest class also covers ungroomed tree runs that
+OpenStreetMap rates expert (level 3), `"way_levels": {"<OpenStreetMap way id>": level}` in `tools/official/<id>.json`
+keeps that harder level while the colour stays the resort's: directions read the level, so a skier with the default
+limit is warned. It only ever raises a level. `build_zones.py` applies it after the list and `keep_live`, and
+`tools/correct_live.py` reads it too. Put the reason in `way_levels_note`: the build stops without it, and on a level
+outside 0 to 3. First use: Madarao's twelve tree and powder runs (#650).
 
 ## A rating the resort's map does not settle (2026-12-22)
 

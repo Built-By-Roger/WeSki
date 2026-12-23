@@ -1075,4 +1075,7 @@ export default {
   2721: "Te veel inlogpogingen vanaf dit netwerk. Probeer het over een uur opnieuw.",
   2722: "E-mail",
   2723: "Niet bij naam op de pistelijst van het skigebied",
+  2724: "De weg verder vanaf daar is boven je grens {0}",
+  2725: "Van daar tot de dichtstbijzijnde lift bevat de weg {0} boven je grens: {1}.",
+  2726: "Let op: de weg verder vanaf {0} is boven je grens.",
 };
