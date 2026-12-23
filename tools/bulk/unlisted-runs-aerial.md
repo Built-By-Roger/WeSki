@@ -33,7 +33,7 @@ marks 25 runs as easier than another listed part.
 | Run | Result |
 | --- | --- |
 | Sleepy Hollow, Alta (564199044) | wrong: the first 460 m are Upper Sleepy Hollow, black (Alta's own map, two readers); whole line black in the copy. The entry goes into the file on claude/hand-check-ne2 |
-| Devil's Draw, Kirkwood (249120428) | wrong: holds Upper Devil's Draw, black on the resort's list; 34 to 55 % near the top; whole line black in the copy |
+| Devil's Draw, Kirkwood (249120428) | wrong: holds Upper Devil's Draw, black on the resort's list; 34 to 55 % near the top; in the copy the line is cut at the junction with Happiness is: black above, blue below (row 454 of the rebuild queue) |
 | Deadspike, Purgatory (52174208) | right: the line bends to Hermosa Parkway like the resort's blue run. Black Lower Deadspike is not on our map |
 | Alpine Bowl, Palisades (909851433 and its two branches) | right: the blue run starts at the chair, Top Alpine Bowl is above it |
 | Lower Road Runner, Mammoth; Log Chute, Snow Summit | right: the list or the file's note covers each half |

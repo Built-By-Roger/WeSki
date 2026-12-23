@@ -1877,8 +1877,23 @@
   ]
  },
  "kirkwood-mountain": {
-  "splits": [],
-  "easier": {},
+  "splits": [
+   {
+    "way": 249120428,
+    "cut": [
+     -120.050095,
+     38.665092
+    ],
+    "at_m": 778,
+    "len_m": 1574,
+    "upper": 2,
+    "lower": 1,
+    "run": "Devil's Draw"
+   }
+  ],
+  "easier": {
+   "20249120428": 1
+  },
   "pins": {},
   "names": {},
   "gaps": [
