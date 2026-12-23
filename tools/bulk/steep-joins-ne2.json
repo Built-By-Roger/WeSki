@@ -3,7 +3,7 @@
   "id": "4-vallees-verbier-la-tzoumaz-nendaz-veys",
   "name": "Verbier – 4 Vallées",
   "build": "fb57d928b043",
-  "live": "60c8dcf4c788",
+  "before": "60c8dcf4c788",
   "no_join": [
    {
     "from": "top of Attelas",
@@ -17,6 +17,15 @@
      [
       7.271932,
       46.098103
+     ]
+    ],
+    "ways": [
+     [
+      23153665
+     ],
+     [
+      911831641,
+      912695019
      ]
     ]
    },
@@ -33,6 +42,14 @@
       7.27196,
       46.098089
      ]
+    ],
+    "ways": [
+     [
+      23153665
+     ],
+     [
+      912695019
+     ]
     ]
    }
   ],
@@ -43,7 +60,7 @@
   "id": "alpe-d-huez-grand-domaine",
   "name": "Alpe d'Huez",
   "build": "7aa96767c99e",
-  "live": "44aac55bef8e",
+  "before": "44aac55bef8e",
   "no_join": [
    {
     "from": "top of Chalvet",
@@ -57,6 +74,14 @@
      [
       6.103741,
       45.093212
+     ]
+    ],
+    "ways": [
+     [
+      985030442
+     ],
+     [
+      150810517
      ]
     ]
    }
@@ -83,7 +108,7 @@
   "id": "anzere",
   "name": "Anzère",
   "build": "36d770e88318",
-  "live": "9390faa61f3a",
+  "before": "9390faa61f3a",
   "no_join": [
    {
     "from": "top of Les Grillesses - Le Bâté \"Malo Express\"",
@@ -98,6 +123,14 @@
       7.400917,
       46.32609
      ]
+    ],
+    "ways": [
+     [
+      1421591700
+     ],
+     [
+      51191979
+     ]
     ]
    }
   ],
@@ -108,7 +141,7 @@
   "id": "artesina",
   "name": "Artesina",
   "build": "b1e8b4e488dc",
-  "live": "9c73b6cea3f3",
+  "before": "9c73b6cea3f3",
   "no_join": [
    {
     "from": "A23 Rastello",
@@ -123,6 +156,14 @@
       7.737459,
       44.268558
      ]
+    ],
+    "ways": [
+     [
+      697271961
+     ],
+     [
+      1175307909
+     ]
     ]
    }
   ],
@@ -133,7 +174,7 @@
   "id": "beijing-huaibei-international",
   "name": "怀北国际滑雪场, Beijing Huaibei International",
   "build": "cca101b6b295",
-  "live": "f0d718ad6a31",
+  "before": "f0d718ad6a31",
   "no_join": [
    {
     "from": "top of Quad Chair Lift",
@@ -148,6 +189,14 @@
       116.646322,
       40.44783
      ]
+    ],
+    "ways": [
+     [
+      761204297
+     ],
+     [
+      761204313
+     ]
     ]
    }
   ],
@@ -158,7 +207,7 @@
   "id": "bromont-montagne-d-experience",
   "name": "Bromont Montagne d'Expérience",
   "build": "050b3c83bb4f",
-  "live": "788ddddbbcbd",
+  "before": "788ddddbbcbd",
   "no_join": [
    {
     "from": "top of 7 (Versant du Midi)",
@@ -173,6 +222,14 @@
       -72.635037,
       45.283111
      ]
+    ],
+    "ways": [
+     [
+      332075947
+     ],
+     [
+      877672077
+     ]
     ]
    }
   ],
@@ -183,7 +240,7 @@
   "id": "campiglio-dolomiti-di-brenta",
   "name": "Madonna di Campiglio – Pinzolo",
   "build": "08522896f622",
-  "live": "b9c1a29b50d3",
+  "before": "b9c1a29b50d3",
   "no_join": [
    {
     "from": "top of Grual - Zapel, top of Malga Cioca - Zapel",
@@ -198,6 +255,18 @@
       10.809285,
       46.173885
      ]
+    ],
+    "ways": [
+     [
+      243640147,
+      286101785,
+      168643341,
+      327013528
+     ],
+     [
+      243640143,
+      462110496
+     ]
     ]
    }
   ],
@@ -208,7 +277,7 @@
   "id": "corvatsch-furtschellas",
   "name": "Corvatsch-Furtschellas",
   "build": "2b75dd0f1e67",
-  "live": "eb23fd5f798c",
+  "before": "eb23fd5f798c",
   "no_join": [
    {
     "from": "top of Murtèl-Corvatsch",
@@ -223,6 +292,16 @@
       9.822699,
       46.417979
      ]
+    ],
+    "ways": [
+     [
+      29183923,
+      29183922
+     ],
+     [
+      29183923,
+      773553287
+     ]
     ]
    }
   ],
@@ -233,7 +312,7 @@
   "id": "diedamskopf",
   "name": "Skigebiet Diedamskopf",
   "build": "15fe76bd68fe",
-  "live": "506257a0c18d",
+  "before": "506257a0c18d",
   "no_join": [
    {
     "from": "top of Diedamskopfbahn II",
@@ -248,6 +327,15 @@
       10.026387,
       47.34492
      ]
+    ],
+    "ways": [
+     [
+      29715746
+     ],
+     [
+      1557366347,
+      1557366349
+     ]
     ]
    }
   ],
@@ -258,7 +346,7 @@
   "id": "folgaria-sciistica-folgaria",
   "name": "Folgaria, Area sciistica Folgaria",
   "build": "73e079fdf621",
-  "live": "aa5aa95126f5",
+  "before": "aa5aa95126f5",
   "no_join": [
    {
     "from": "top of Coston - Monte Coston",
@@ -272,6 +360,16 @@
      [
       11.256437,
       45.883606
+     ]
+    ],
+    "ways": [
+     [
+      96883660,
+      96883654
+     ],
+     [
+      262016851,
+      752309589
      ]
     ]
    },
@@ -287,6 +385,16 @@
      [
       11.256437,
       45.883606
+     ]
+    ],
+    "ways": [
+     [
+      96883660,
+      97166948
+     ],
+     [
+      262016851,
+      752309589
      ]
     ]
    },
@@ -303,6 +411,15 @@
       11.25671,
       45.884047
      ]
+    ],
+    "ways": [
+     [
+      96883660,
+      97166948
+     ],
+     [
+      262016851
+     ]
     ]
    }
   ],
@@ -313,7 +430,7 @@
   "id": "hunter-mountain",
   "name": "Hunter Mountain",
   "build": "90bac20d9fde",
-  "live": "d0a2b0608497",
+  "before": "d0a2b0608497",
   "no_join": [
    {
     "from": "top of F Lift",
@@ -327,6 +444,15 @@
      [
       -74.229942,
       42.199741
+     ]
+    ],
+    "ways": [
+     [
+      48386081
+     ],
+     [
+      47793905,
+      48386088
      ]
     ]
    },
@@ -343,6 +469,14 @@
       -74.229632,
       42.20036
      ]
+    ],
+    "ways": [
+     [
+      48386081
+     ],
+     [
+      48386088
+     ]
     ]
    }
   ],
@@ -353,7 +487,7 @@
   "id": "la-plagne",
   "name": "La Plagne",
   "build": "32c245322845",
-  "live": "c88f3af9f75c",
+  "before": "c88f3af9f75c",
   "no_join": [
    {
     "from": "top of Crêtes",
@@ -368,6 +502,16 @@
       6.662265,
       45.49859
      ]
+    ],
+    "ways": [
+     [
+      218242112,
+      23046657
+     ],
+     [
+      218242113,
+      1544598001
+     ]
     ]
    }
   ],
@@ -378,7 +522,7 @@
   "id": "le-grand-massif",
   "name": "Le Grand Massif",
   "build": "7409e2003d67",
-  "live": "33b8948bbdcb",
+  "before": "33b8948bbdcb",
   "no_join": [
    {
     "from": "Connexion",
@@ -393,6 +537,14 @@
       6.676728,
       46.032975
      ]
+    ],
+    "ways": [
+     [
+      1485630693
+     ],
+     [
+      1220025948
+     ]
     ]
    }
   ],
@@ -403,7 +555,7 @@
   "id": "les-7-laux",
   "name": "Les 7 Laux",
   "build": "e1be25aa2ced",
-  "live": "b030a50326cf",
+  "before": "b030a50326cf",
   "no_join": [
    {
     "from": "top of Gypaète",
@@ -417,6 +569,16 @@
      [
       6.031464,
       45.244723
+     ]
+    ],
+    "ways": [
+     [
+      50948059,
+      352030414,
+      323777068
+     ],
+     [
+      1020975903
      ]
     ]
    },
@@ -433,6 +595,15 @@
       6.031899,
       45.257034
      ]
+    ],
+    "ways": [
+     [
+      787916640,
+      4776074
+     ],
+     [
+      610553609
+     ]
     ]
    },
    {
@@ -448,6 +619,16 @@
       6.031932,
       45.244689
      ]
+    ],
+    "ways": [
+     [
+      50948059,
+      352030414,
+      323777068
+     ],
+     [
+      352030419
+     ]
     ]
    }
   ],
@@ -458,7 +639,7 @@
   "id": "les-arcs",
   "name": "Les Arcs",
   "build": "093854f0d773",
-  "live": "1074279d4e37",
+  "before": "1074279d4e37",
   "no_join": [
    {
     "from": "top of Carreley",
@@ -472,6 +653,15 @@
      [
       6.806917,
       45.56984
+     ]
+    ],
+    "ways": [
+     [
+      1344121887,
+      363932952
+     ],
+     [
+      819163070
      ]
     ]
    },
@@ -488,6 +678,15 @@
       6.81055,
       45.571842
      ]
+    ],
+    "ways": [
+     [
+      226837862,
+      48229729
+     ],
+     [
+      367871542
+     ]
     ]
    }
   ],
@@ -498,7 +697,7 @@
   "id": "serfaus-fiss-ladis",
   "name": "Serfaus Fiss Ladis",
   "build": "e22fe7d7c849",
-  "live": "374bcf6f6154",
+  "before": "374bcf6f6154",
   "no_join": [
    {
     "from": "top of Lawensbahn",
@@ -513,6 +712,15 @@
       10.540123,
       47.034358
      ]
+    ],
+    "ways": [
+     [
+      1017161088,
+      29462610
+     ],
+     [
+      1016922665
+     ]
     ]
    }
   ],
@@ -523,7 +731,7 @@
   "id": "silvretta-arena-ischgl-samnaun",
   "name": "Ischgl – Samnaun (Silvretta Arena)",
   "build": "6c622a80ba03",
-  "live": "6d8d21120079",
+  "before": "6d8d21120079",
   "no_join": [
    {
     "from": "top of Zeblasbahn",
@@ -538,6 +746,15 @@
       10.312266,
       46.950334
      ]
+    ],
+    "ways": [
+     [
+      1251787069,
+      22995076
+     ],
+     [
+      32347121
+     ]
     ]
    }
   ],
@@ -548,7 +765,7 @@
   "id": "solitude",
   "name": "Solitude",
   "build": "eab6fd63762c",
-  "live": "5b163c10d7da",
+  "before": "5b163c10d7da",
   "no_join": [
    {
     "from": "top of Apex Express",
@@ -563,6 +780,15 @@
       -111.600979,
       40.614622
      ]
+    ],
+    "ways": [
+     [
+      137770105
+     ],
+     [
+      618391944,
+      618391945
+     ]
     ]
    }
   ],
@@ -573,7 +799,7 @@
   "id": "stevens-pass",
   "name": "Stevens Pass",
   "build": "f9d436bc92d0",
-  "live": "226f8a77b2a1",
+  "before": "226f8a77b2a1",
   "no_join": [
    {
     "from": "top of Double Diamond",
@@ -587,6 +813,14 @@
      [
       -121.078262,
       47.739483
+     ]
+    ],
+    "ways": [
+     [
+      26982800
+     ],
+     [
+      386643074
      ]
     ]
    },
@@ -603,6 +837,14 @@
       -121.078262,
       47.739483
      ]
+    ],
+    "ways": [
+     [
+      26982809
+     ],
+     [
+      386643074
+     ]
     ]
    }
   ],
@@ -613,7 +855,7 @@
   "id": "sundance",
   "name": "Sundance",
   "build": "96607ad099a8",
-  "live": "3bb8debbc566",
+  "before": "3bb8debbc566",
   "no_join": [
    {
     "from": "DiamondBack",
@@ -627,6 +869,14 @@
      [
       -111.590448,
       40.379513
+     ]
+    ],
+    "ways": [
+     [
+      769427715
+     ],
+     [
+      916017075
      ]
     ]
    },
@@ -643,6 +893,14 @@
       -111.590448,
       40.379513
      ]
+    ],
+    "ways": [
+     [
+      1039811251
+     ],
+     [
+      916017075
+     ]
     ]
    }
   ],
@@ -652,8 +910,8 @@
  {
   "id": "fendels",
   "name": "Fendels",
-  "build": "3971baa471ae",
-  "live": "bd3b6ae16450",
+  "build": "26db0d406474",
+  "before": "bd3b6ae16450",
   "no_join": [
    {
     "from": "top of Zinggelift",
@@ -667,6 +925,14 @@
      [
       10.678386,
       47.050001
+     ]
+    ],
+    "ways": [
+     [
+      138021839
+     ],
+     [
+      254380013
      ]
     ]
    }
@@ -686,6 +952,14 @@
       47.049545
      ]
     ],
+    "ways": [
+     [
+      138021839
+     ],
+     [
+      254379470
+     ]
+    ],
     "level": "hardest (expert)"
    }
   ],
@@ -694,8 +968,8 @@
  {
   "id": "kittelfjall",
   "name": "Kittelfjäll",
-  "build": "1ef6c34e9493",
-  "live": "f8b68af4554a",
+  "build": "9a47c20f32d4",
+  "before": "f8b68af4554a",
   "no_join": [
    {
     "from": "top of Hotelliften",
@@ -709,6 +983,15 @@
      [
       15.469875,
       65.257179
+     ]
+    ],
+    "ways": [
+     [
+      261008629
+     ],
+     [
+      1110121919,
+      1110121923
      ]
     ]
    }
@@ -728,6 +1011,14 @@
       65.257507
      ]
     ],
+    "ways": [
+     [
+      261008629
+     ],
+     [
+      907868727
+     ]
+    ],
     "level": "hardest (expert)"
    },
    {
@@ -744,6 +1035,14 @@
       65.25745
      ]
     ],
+    "ways": [
+     [
+      261008629
+     ],
+     [
+      1110121919
+     ]
+    ],
     "level": "hardest (expert)"
    }
   ],
@@ -752,8 +1051,8 @@
  {
   "id": "wildkogel",
   "name": "Wildkogel",
-  "build": "e2ffcbad5317",
-  "live": "eba7443c423c",
+  "build": "45b98e2ac7e5",
+  "before": "eba7443c423c",
   "no_join": [],
   "level": [
    {
@@ -770,6 +1069,15 @@
       47.244319
      ]
     ],
+    "ways": [
+     [
+      139014983
+     ],
+     [
+      139014984,
+      139014985
+     ]
+    ],
     "level": "hardest (expert)"
    }
   ],
@@ -778,8 +1086,8 @@
  {
   "id": "branas",
   "name": "Branäs",
-  "build": "8ac72c63fe3e",
-  "live": "038a203d4a1d",
+  "build": "98063c88ff69",
+  "before": "038a203d4a1d",
   "no_join": [
    {
     "from": "top of Amundsliften",
@@ -793,6 +1101,15 @@
      [
       12.957288,
       60.656654
+     ]
+    ],
+    "ways": [
+     [
+      49993804
+     ],
+     [
+      204869731,
+      264923382
      ]
     ]
    }
@@ -812,6 +1129,14 @@
       60.656913
      ]
     ],
+    "ways": [
+     [
+      49993804
+     ],
+     [
+      264923382
+     ]
+    ],
     "level": "hardest (expert)"
    }
   ],
@@ -820,8 +1145,8 @@
  {
   "id": "raggal",
   "name": "Raggal",
-  "build": "d6414ee28171",
-  "live": "cb8f9bf103c1",
+  "build": "fbe3beab18f0",
+  "before": "cb8f9bf103c1",
   "no_join": [
    {
     "from": "top of Pfiffareute",
@@ -836,34 +1161,25 @@
       9.837861,
       47.204372
      ]
+    ],
+    "ways": [
+     [
+      128279871
+     ],
+     [
+      132192463
+     ]
     ]
    }
   ],
-  "level": [
-   {
-    "from": "top of Pfiffareute",
-    "to": "137882868, 132192463",
-    "len": 59,
-    "pts": [
-     [
-      9.838434,
-      47.204183
-     ],
-     [
-      9.837679,
-      47.204301
-     ]
-    ],
-    "level": "black"
-   }
-  ],
+  "level": [],
   "walk": []
  },
  {
   "id": "alta-snowbird",
   "name": "Alta – Snowbird",
-  "build": "ba3dabfafcbd",
-  "live": "722d5afceafc",
+  "build": "936da6ad0dd6",
+  "before": "722d5afceafc",
   "no_join": [],
   "level": [
    {
@@ -878,6 +1194,14 @@
      [
       -111.628634,
       40.58592
+     ]
+    ],
+    "ways": [
+     [
+      776839667
+     ],
+     [
+      776839663
      ]
     ],
     "level": "hardest (expert)"
@@ -896,6 +1220,14 @@
       40.575492
      ]
     ],
+    "ways": [
+     [
+      1593695350
+     ],
+     [
+      1593557153
+     ]
+    ],
     "level": "hardest (expert)"
    },
    {
@@ -912,6 +1244,14 @@
       40.568634
      ]
     ],
+    "ways": [
+     [
+      776839655
+     ],
+     [
+      776839656
+     ]
+    ],
     "level": "hardest (expert)"
    },
    {
@@ -926,6 +1266,14 @@
      [
       -111.631011,
       40.578193
+     ]
+    ],
+    "ways": [
+     [
+      564198995
+     ],
+     [
+      564198996
      ]
     ],
     "level": "hardest (expert)"

@@ -7,11 +7,18 @@ way to a lift, 50 joins. Coordinates of everything changed: `steep-joins-ne2.jso
   second time blind from the pictures: the second reader agreed on every join taken out.
 - **Taken out (33 joins on 24 maps; 30 of them from the list):** a drawn run already goes round. Directions compared with live at all four levels, up to 40 starts and
   55 ends round each join: no way is lost.
-- **Own level (10 joins on 6 maps, four of them also with a join taken out; 9 from the list):** the only way, and it falls over steep ground. It is now a short
-  black piece without a name, marked as a guess, so that the warning comes. Level "expert" from 60 % over 30 m (Eagle's Nest at Alta falls
-  less, but crosses ground over 42°), Raggal black.
-  Below a lift the first 10 m stay a plain join, so the ride up to the station is not told as hard. The resort does not show these
-  pieces, and the lift top may be drawn too high: they should go again once joins are measured on the ground (issue #657).
+- **Own level (9 joins on 5 maps, three of them also with a join taken out):** the only way, and it falls over steep ground. Directions
+  now warn there. Nothing is drawn: the join points to a run entry with one point only (aerial's form, live at Bridger Bowl), which
+  carries the level. Expert from 60 % over 30 m (Eagle's Nest at Alta falls less, but crosses ground over 42°). At a lift the first
+  10 m stay a plain join, so the ride up to the station is not told as hard.
+- **The lift tops with a level:** at Fendels, Kittelfjäll and Branäs the last 20 m of the drag lift would climb 70 to 82 %, about twice as
+  steep as the rest, and the drawn run meets the lift's line 40 to 80 m further down on level ground. The lift is probably drawn too
+  far up, but nothing proves it, so the warning stays until an aerial photo or the resort's map settles it. Preimis at Wildkogel is
+  steep all along its top 100 m. A gentler line from the top exists nowhere, only zigzags on the same slope.
+- **Raggal** has no level: the join that stays is 59 m long and nowhere steeper than 41 %.
+- **Fendels, Kittelfjäll and Branäs:** the way round the join taken out there is not a drawn run but the shorter join that carries its
+  own level.
+- **Runs cut off** (`tools/check_lost_runs.mjs`): none on the six maps above; ne1 checked the other 20.
 - **Three more joins, not on the list,** were taken out with the worst ones, so that directions do not move to them (Folgaria, Les 7 Laux,
   Sundance). At Alpe d'Huez a walk of 12 m to the head of the run replaces the join.
 - **Stevens Pass:** Big Chief Bowl is now reached by Big Chief cliffs (double black) only, on the same ground, so a black skier is warned.
@@ -22,7 +29,9 @@ Provo → Shireen is level; Alta's Baldy Chutes → East Baldy is row 460 of the
 the ways compared. Open: Taos, the way from Powderhorn Gully to Lower Inferno (254 m over ground up to 43°). It is the only way on from
 there; a way of about 260 m with no more than 40 % exists on the ground, so the line is wrong, not the way.
 
-| map | copy on the preview (live) | taken out | own level |
+The first 20 maps are live since 2026-12-23; the last six wait on the preview. In the json, "ways" holds the OpenStreetMap numbers at each end.
+
+| map | copy (live before it) | taken out | own level |
 | --- | --- | --- | --- |
 | `4-vallees-verbier-la-tzoumaz-nendaz-veys` | fb57d928b043 (60c8dcf4c788) | top of Attelas → Attelas, 63 m; top of Attelas → Attelas, 63 m | none |
 | `alpe-d-huez-grand-domaine` | 7aa96767c99e (44aac55bef8e) | top of Chalvet → Combe Charbonnière, 93 m | none |
@@ -44,9 +53,9 @@ there; a way of about 260 m with no more than 40 % exists on the ground, so the 
 | `solitude` | eab6fd63762c (5b163c10d7da) | top of Apex Express → TBD, Blue Spruce, 107 m | none |
 | `stevens-pass` | f9d436bc92d0 (226f8a77b2a1) | top of Double Diamond → Big Chief Bowl, 68 m; top of Southern Cross → Big Chief Bowl, 75 m | none |
 | `sundance` | 96607ad099a8 (3bb8debbc566) | DiamondBack → foot of Stairway Lift, 93 m; DiamondBack → foot of Stairway Lift, 63 m | none |
-| `fendels` | 3971baa471ae (bd3b6ae16450) | top of Zinggelift → 254380013, 103 m | top of Zinggelift → 254379470, 41 m: hardest (expert) |
-| `kittelfjall` | 1ef6c34e9493 (f8b68af4554a) | top of Hotelliften → Transport, Efter dig, 96 m | top of Hotelliften → Transport, 79 m: hardest (expert); top of Hotelliften → Transport, 78 m: hardest (expert) |
-| `wildkogel` | e2ffcbad5317 (eba7443c423c) | none | top of Preimis → 139014984, 139014985, 81 m: hardest (expert) |
-| `branas` | 8ac72c63fe3e (038a203d4a1d) | top of Amundsliften → Stora Amundsbacken, Mattesstigen, 56 m | top of Amundsliften → Mattesstigen, 35 m: hardest (expert) |
-| `raggal` | d6414ee28171 (cb8f9bf103c1) | top of Pfiffareute → 132192463, 48 m | top of Pfiffareute → 137882868, 132192463, 59 m: black |
-| `alta-snowbird` | ba3dabfafcbd (722d5afceafc) | none | Eagle's Nest → North Rustler, 128 m: hardest (expert); Catherine's Area Traverse → Spiney Chutes Area, 60 m: hardest (expert); Devil's Castle → Cecret Chutes, 128 m: hardest (expert); Eddie's High Nowhere → Gunsight, 55 m: hardest (expert) |
+| `fendels` | 26db0d406474 (bd3b6ae16450) | top of Zinggelift → 254380013, 103 m | top of Zinggelift → 254379470, 41 m: hardest (expert) |
+| `kittelfjall` | 9a47c20f32d4 (f8b68af4554a) | top of Hotelliften → Transport, Efter dig, 96 m | top of Hotelliften → Transport, 79 m: hardest (expert); top of Hotelliften → Transport, 78 m: hardest (expert) |
+| `wildkogel` | 45b98e2ac7e5 (eba7443c423c) | none | top of Preimis → 139014984, 139014985, 81 m: hardest (expert) |
+| `branas` | 98063c88ff69 (038a203d4a1d) | top of Amundsliften → Stora Amundsbacken, Mattesstigen, 56 m | top of Amundsliften → Mattesstigen, 35 m: hardest (expert) |
+| `raggal` | fbe3beab18f0 (cb8f9bf103c1) | top of Pfiffareute → 132192463, 48 m | none |
+| `alta-snowbird` | 936da6ad0dd6 (722d5afceafc) | none | Eagle's Nest → North Rustler, 128 m: hardest (expert); Catherine's Area Traverse → Spiney Chutes Area, 60 m: hardest (expert); Devil's Castle → Cecret Chutes, 128 m: hardest (expert); Eddie's High Nowhere → Gunsight, 55 m: hardest (expert) |
