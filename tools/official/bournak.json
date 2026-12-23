@@ -1,0 +1,18 @@
+{
+ "source": "the resort's own typed table of runs (https://www.scbournak.cz/index.php/sjezdovky/) and its drawn map (bournak-mapa.jpg on the same site), both read 2026-12-23 and in agreement. The site has no robots.txt",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Slalomový svah": 3,
+  "Nová": 2,
+  "Pařezovka": 2,
+  "Turistická": 1,
+  "Hrobská": 2,
+  "Údolíčko": 1
+ },
+ "map_names": {
+  "Nová sjezdovka": "Nová",
+  "Hrobská sjezdovka": "Hrobská"
+ },
+ "runs_note": "Every named run already had the resort's colour. The unnamed blue pieces along the ridge and K Vleku are run 5 Turistická, blue on the map. The unnamed red links at the top (205182882, 205182884, 205185092) are not drawn separately and stay red. The former run 2 (black, no longer groomed or maintained) is not on our map."
+}

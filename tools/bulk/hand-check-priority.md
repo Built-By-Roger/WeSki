@@ -515,7 +515,7 @@ Ski Center Stara planina (`center-stara-planina`, done, corrected copy on the pr
 
 Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Antagnod (`antagnod`, done, corrected copy on the preview (carpet runs green to blue)),
 Ski areál Kyčerka (`areal-kycerka`),
-Bouřňák (`bournak`),
+Bouřňák (`bournak`, checked against the resort's table, no change),
 Cerkno (`cerkno`),
 Deštné v Orlických horách (`destne-v-orlickych-horach`),
 Biberwier - Marienberg (`biberwier-marienberg`),
