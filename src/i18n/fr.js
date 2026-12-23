@@ -1074,4 +1074,7 @@ export default {
   2720: "La connexion avec Apple ou Google n’est pas encore configurée.",
   2721: "Trop de connexions depuis ce réseau. Réessayez dans une heure.",
   2722: "E-mail",
+  2724: "La suite depuis là-bas est au-dessus de ta limite {0}",
+  2725: "De là jusqu’à la remontée la plus proche, le chemin comprend {0} au-dessus de ta limite : {1}.",
+  2726: "Attention : la suite depuis {0} est au-dessus de ta limite.",
 };

@@ -26,3 +26,15 @@ export function overWarning(R, r, maxDiff, fmtDist) {
   if (r.overNow) return { title: `Above your ${lim} limit`, text: `You're on a harder trail now, and there is no other way from here: ${dist} on ${names.join(', ')}. Take it slow or ask patrol for help.` };
   return { title: `No ${lim}-only way there`, text: `The only route includes ${dist} above your limit: ${names.join(', ')}. Everything else stays within it.` };
 }
+
+/** Warning shown before the start when the only way on from the destination to a lift is above the limit (#665):
+ *  w is Router.wayOn() for the destination. null when the way on stays within the limit or there is none. */
+export function wayOnWarning(R, w, maxDiff, fmtDist) {
+  if (!w?.over?.length) return null;
+  const names = [...new Set(w.over.map((s) => `${s.name} (${stepLevel(R, s)})`))];
+  const dist = fmtDist(w.over.reduce((n, s) => n + s.dist, 0)), lim = levelName(R, maxDiff);
+  return {
+    title: `The way on from there is above your ${lim} limit`,
+    text: `From there to the nearest lift, the way on includes ${dist} above your limit: ${names.join(', ')}.`,
+  };
+}
