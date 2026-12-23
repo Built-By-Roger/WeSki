@@ -135,6 +135,7 @@ A skier may get on or off there; our maps do not have it yet. The places still h
 | Purgatory | Grizzly, lift 5 (52042043) | "Mid-way unloading", at Dante's |
 | Purgatory | Twilight, lift 4 (52042183) | "Mid-way loading" |
 | Purgatory | front side, lift 1 or 6 | "Mid-way loading" |
+| Palisades Tahoe | Treeline Cirque | "Mid-Unload Station" (row 432) |
 
 ## Areas the resorts mark as closed
 
@@ -216,6 +217,7 @@ mountains count as not checked for this.
 | Bear Mountain, California | nothing, current winter map | none |
 | Catamount | nothing, 2025-26 map | none |
 | Alpine Valley, Wisconsin | nothing, 2024 map | none |
+| Palisades Tahoe | three small closed areas: between Lower Champs Elysées and Julia's Gold, below Solitude, and between Funnel and The Attic at the top of Emigrant; map of October 2025 | none. Backside (762727967) runs along the ridge above the last |
 
 Not read in this half (ids starting with a digit or a to l, North America, Australia and New Zealand), so nothing is known about closed areas there:
 
@@ -242,3 +244,20 @@ prints a level, always marked as a guess:
 Read, and no level printed: Killington, Angel Fire, Brundage, Tenney, Pats Peak, Ski Brule, Pomerelle, Whitefish's Minnow
 Park ("starting point"), The Highlands' Fun Cross. Copper's Central Park is "from intermediate to pro-level" in running
 text, with no rating. Not opened (the site refuses): Steamboat, Stratton, Snowshoe, Blue Knob, Hilltop and the Epic resorts.
+
+## Runs and lifts nobody could reach (ne2's 26 places)
+
+From `reach-ne2.md`, 2026-12-23. Row numbers are those of `rebuild-queue.md`.
+
+| Mountain | Result | Row |
+| --- | --- | --- |
+| Mammoth, Mt. Rose, Mission Ridge, Palisades Tahoe, Les Karellis | confirmed on the resort's own map | 427 to 431, 433 |
+| Savognin, Idre Fjäll, Saariselkä | confirmed; the line has to come from the extract or be drawn | 434 to 436 |
+| Silichy, San Martino, Bormio | not a ski lift; drawn twice; wrong name | 437 to 439 |
+| Sörenberg | fine: the resort's 2026-27 plan has a footpath from the cable car to the Eisee chair, and our map has the walk already (346 m; the search stops at 300 m) | |
+| Jakobshorn, Bünda (213404322) | fine: a lift with a children's area, no run on the 2026-27 map | |
+| Malyovitsa, Rajdavitsa Ski Way (1537679150) | not shown: no ski way on to Mecha Polyana, only a summer path | |
+| Mammoth, Dragon's Back and the ridge from Cloud Nine | cannot be told from the map | |
+| Taos, SilverStar, Gerlitzen, Crystal Mountain, Monte Pora, Saint-Luc, Cannon, Thredbo (Easy Rider T-Bar), Hochwang | no map we may open | |
+| Forêt Blanche (Caribou), Val d'Allos (L'Adret), San Martino, Kläppen (Örnen) | no map found on the resort's pages; the interactive maps of the first two were not looked at | |
+| Passo Stelvio, Arai, Las Araucarias, Marmolada | not rating-checked: left for later | |

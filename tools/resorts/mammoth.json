@@ -1074,7 +1074,9 @@
   [
    "trail:Agee's Run (bottom)",
    "trail:Terry's Run"
-  ]
+  ],
+  ["Broadway Express (top)", "trail:#87096649"],
+  ["Broadway Express (top)", "trail:#87096656"]
  ],
  "links_notes": {
   "trail:Rooster Tail (bottom) -> trail:Dry Creek": "2026-11-23: the run stops short; the terrain falls from its end to Dry Creek (93 m, 0 m of climb) (tools/check_connections.py dead end)",
@@ -1098,7 +1100,9 @@
   "trail:Andy's Double Gold (bottom) -> trail:St. Anton": "2026-11-23: the run stops short; the terrain falls from its end to St. Anton (34 m, 0 m of climb) (tools/check_connections.py dead end)",
   "trail:Terry's Run (bottom) -> trail:St. Anton": "2026-11-23: the run stops short; the terrain falls from its end to St. Anton (20 m, 0 m of climb) (tools/check_connections.py dead end)",
   "trail:Fascination (bottom) -> trail:St. Anton": "2026-11-23: the run stops short; the terrain falls from its end to St. Anton (70 m, 0 m of climb) (tools/check_connections.py dead end)",
-  "trail:Agee's Run (bottom) -> trail:Terry's Run": "2026-11-23: the run stops short; the terrain falls from its end to Terry's Run (14 m, 0 m of climb) (tools/check_connections.py dead end)"
+  "trail:Agee's Run (bottom) -> trail:Terry's Run": "2026-11-23: the run stops short; the terrain falls from its end to Terry's Run (14 m, 0 m of climb) (tools/check_connections.py dead end)",
+  "Broadway Express (top) -> trail:#87096649": "2026-12-23: Gravy Chute starts just below the top of Broadway Express on the resort's winter map (mammothmountain.com, read 2026-12-23); about 180 m, 15 m lower, 1 m of climb",
+  "Broadway Express (top) -> trail:#87096656": "2026-12-23: Glades starts just below the top of Broadway Express on the resort's winter map (mammothmountain.com, read 2026-12-23); about 155 m, 24 m lower, 1 m of climb. The Wall starts at the same point"
  },
  "skip_pois": [
   "Village Gondola Building"

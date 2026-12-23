@@ -566,5 +566,11 @@
    "why": "25 m between ways 1484808112 and 62226644: the resort's map shows open snow there, down to Skookum (read 2026-12-23). Leave out if OpenStreetMap has the piece"
   }
  ],
- "keep_traced": ["Windy Ridge"]
+ "keep_traced": ["Windy Ridge"],
+ "links": [
+  ["trail:#1330305273", "trail:#1330305274", "hike"]
+ ],
+ "links_notes": {
+  "trail:#1330305273 -> trail:#1330305274": "2026-12-23: Central 1 and Jackson's start side by side in Central Park on the resort's trail map (missionridge.com, 2023, read 2026-12-23); 121 m at the same height, 13 m of climb between, so on foot"
+ }
 }

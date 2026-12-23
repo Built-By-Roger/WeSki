@@ -128,6 +128,10 @@
   "Winnipeg": 1
  },
  "blue_black": [],
+ "way_ratings": {
+  "1343237651": 2
+ },
+ "way_ratings_note": "Way 1343237651 is the first 171 m of Petawawa (153), from Sudbury down to Trenton, 25 % steep. The resort's 2027 map prints this piece as a black 153 and only the part below as a blue 153; its list has one line for the run, blue (read 2026-12-23).",
  "lifts": [
   "1a (Tapis Magique)",
   "1b (Tapis Magique)",
