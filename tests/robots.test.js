@@ -26,6 +26,14 @@ describe("tools/dev/robots.mjs: may we read this site?", () => {
     expect(judge(200, "").ok).toBe(true);
     expect(judge(200, "\uFEFFuser-agent: *\nDisallow: /cms/", "text/plain").ok).toBe(true);
   });
+  it("goes on when the file closes nothing: valid lines such as Sitemap, but no User-agent", () => {
+    expect(judge(200, "Sitemap: https://ski.example/sitemap.xml\n", "text/plain").ok).toBe(true);
+    expect(judge(200, "\uFEFF# our site\r\n\r\nSITEMAP : https://ski.example/a.xml # all pages\r\nHost: ski.example\r\n").ok).toBe(true);
+    expect(judge(200, "Sitemap: https://ski.example/sitemap.xml\nWelcome to our ski area").ok).toBe(false);
+    expect(judge(200, "<p>Sitemap: https://ski.example/sitemap.xml</p>").ok).toBe(false);
+    expect(judge(200, "Sitemap: https://ski.example/sitemap.xml", "text/html").ok).toBe(false);
+    expect(judge(200, "Sitemap: https://ski.example/sitemap.xml\nDisallow: /").ok).toBe(false); // closes something, for whom is not said
+  });
   it("follows a redirect on the same host only", () => {
     const site = pages => url => pages[url] ?? { status: 404, type: "", next: "", text: "" };
     const move = next => ({ status: 301, type: "text/html", next, text: "<html>moved</html>" });

@@ -15,8 +15,13 @@ export function judge(status, text, type = "") {
     return { ok: false, verdict: "STOP: a web page came back instead of robots.txt, so it was NOT READ" };
   const named = text.split(/\r?\n/).filter(l => /claude|anthropic/i.test(l));
   if (named.length) return { ok: false, verdict: `STOP: it names us, use another source: ${named.map(l => l.trim()).join(" | ")}` };
-  if (text.trim() && !/^[\s\uFEFF]*user-agent\s*:/im.test(text))
+  if (text.trim() && !/^[\s\uFEFF]*user-agent\s*:/im.test(text)) {
+    // Only lines that close nothing (Sitemap and the like): open. A Disallow for nobody in particular still stops.
+    const lines = text.split(/\r?\n/).map(l => l.replace(/^\uFEFF/, "").replace(/#.*/, "").trim()).filter(Boolean);
+    if (lines.length && lines.every(l => /^(sitemap|host|allow|crawl-delay)\s*:/i.test(l)))
+      return { ok: true, verdict: "it has no User-agent line and closes nothing; read the lines below" };
     return { ok: false, verdict: "STOP: the answer has no User-agent line, so it is not a robots.txt and was NOT READ" };
+  }
   return { ok: true, verdict: "neither Claude nor Anthropic is named; read the rules below" };
 }
 
