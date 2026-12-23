@@ -2199,6 +2199,29 @@
    "1556405680",
    "4821092"
   ],
-  "needs": "a link from the Brévent cable car's top to Charles Bozon, or the station's real height (2459 m on our terrain, the run beside it 2499 m)"
+  "joins": [
+   [
+    "Brévent (top)",
+    "trail:Charles Bozon"
+   ]
+  ]
+ },
+ "schweitzer-mountain": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "reach": [
+   "327164417",
+   "328737055",
+   "328737063",
+   "328737073",
+   "328737079",
+   "328737103",
+   "328737111",
+   "328737115",
+   "328737152"
+  ],
+  "needs": "the link from the foot of Little Blue Ridge Run to the lower Cedar Park, once the resort's map confirms it"
  }
 }

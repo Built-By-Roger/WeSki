@@ -28,7 +28,7 @@ Which runs does no lift lead to, from which runs does no lift follow, and which 
 | 406 | Sorochany | Runs 9 and 10 end at the chair's middle station; no way out | written (`lift_boarding`) |
 | 407 | Marmot Basin | McCready's Choice (7 pieces) starts 10 m from the top of the Knob Quad, but no join was made | written (`links`) |
 | 408 | Narvikfjellet | The T-bar Nordlysheisen is 14 m from the foot of Holstkleiva, but no join was made | written (`links`) |
-| 409 | Brévent-Flégère (Chamonix) | The Brévent cable car's top is taken 40 m too low (a cliff), so the walk to the black Charles Bozon climbs more than directions allow | a config link, or a build change for a station's height |
+| 409 | Brévent-Flégère (Chamonix) | The Brévent cable car's top is taken 40 m too low (a cliff), so the walk to the black Charles Bozon climbs more than directions allow | a config link (written) |
 | 410 | Werfenweng | The gondola's middle station is on our map as a place, but nobody can get off there; the Talabfahrt starts at it | build change: getting off partway |
 | 411 | Mount Washington Alpine | The Boomerang chair crosses the ridge where Dingo and Boom Glades start; nobody can get off there | build change, after the merge (ne1) |
 | 412 | Sölden | Nothing leads into the Skitunnel between the two glaciers: its mouth is read 9 m too high, so the 15 m join to it is left out | a config link, after the merge (ne2) |
