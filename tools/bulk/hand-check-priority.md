@@ -483,7 +483,8 @@ Claimed next, 2026-12-23, same job: Grand Sunpia Inawashiro (`grand-sunpia-inawa
 Second ten, 2026-12-23:
 
 - Karpacz: the last 120 m of Kopa (way 1480155646) red to black; preview copy 797c62ce274a.
-- Reith im Alpbachtal: the last 396 m of the Familienabfahrt (way 1463401239) blue to red; preview copy 2d2665b4ee17.
+- Reith im Alpbachtal: live stays as it is. The last 396 m of the red Familienabfahrt (way 1463401239) is also the blue
+  74 Brandach, so it stays blue (controller's rule); preview copy 2d2665b4ee17 withdrawn.
 - Kiental: agrees with the resort's map, no copy needed.
 - Harghita: nothing too easy. Miklós is red, not black, on the resort's list and map: for the next rebuild.
 - Not checked, live ratings stay:
@@ -500,7 +501,8 @@ Claimed next, 2026-12-23, same job: Iso-Syöte (`iso-syote`), Lecht 2090 (`lecht
 
 Third ten, 2026-12-23:
 
-- Kampenwand: nine pieces blue to red (the valley run and the lower part of run 2); preview copy f4278ded6ce1.
+- Kampenwand: nine pieces blue to red (the valley run and the lower parts of the red 2 and red 1, where
+  the plan shows the blue runs on lines of their own); preview copy f4278ded6ce1.
 - Iwappara: five pieces green to red (runs 16, 18, 19 and 20); preview copy a2346a158599.
 - Iso-Syöte: the two Lumimaa runs green to blue, way 32563028 red to black; preview copy bb530da140c4.
 - Jasenská dolina and Kouty: nothing too easy. Kouty's Obrázek is blue on the resort's map, red on live: for a rebuild.

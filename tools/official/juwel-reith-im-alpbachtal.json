@@ -10,16 +10,14 @@
   "Nord Abfahrt": 2
  },
  "way_ratings": {
-  "1463401239": 2,
+  "1463401239": 1,
   "1463401241": 2,
   "1463401242": 2,
   "419619061": 1
  },
- "way_ratings_note": "1463401239 is the last 396 m of 71 Familien Abfahrt Reitherkogel to the valley station, which the blue 74 Brandach Abfahrt shares. The list gives 71 one rating, mittel, for the whole run, so the harder red is taken. The two short unnamed links between Nord Abfahrt and Familien Abfahrt (red) and the unnamed link to Nissel Abfahrt (blue) are not on the list and stay as on live.",
+ "way_ratings_note": "1463401239 is the last 396 m of 71 Familien Abfahrt Reitherkogel (red) and also of 74 Brandach Abfahrt (blue), whose own piece 1463401240 ends where it starts, 114 m below the lift top. The resort sends its blue skiers down it to the lift, so it stays blue as on live; for the next rebuild it carries both numbers. The two short unnamed links between Nord Abfahrt and Familien Abfahrt (red) and the unnamed link to Nissel Abfahrt (blue) are not on the list and stay as on live.",
  "map_names": {
   "Familienabfahrt Reitherkoel": "Familien Abfahrt Reitherkogel"
  },
- "changes": [
-  "1463401239 Familienabfahrt Reitherkoel, 396 m, blue to red"
- ]
+ "changes": []
 }
