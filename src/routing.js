@@ -158,10 +158,12 @@ export class Router {
    *  metres climbed on the way forwards and backwards, runs the level of the runs it joins (the harder of its two ends). */
   _join(e) {
     if (e.join) return e.join;
-    if (e.len < JOIN_FREE) return (e.join = { d: 0, fall: 0, rise: 0, up: 0, down: 0, runs: 0, near: true });
+    // d: a level given by hand (config join_levels); it counts on the way down, and never makes a join easier
+    const given = e.d ?? 0, drops = this.nodes[e.a][2] >= this.nodes[e.b][2], least = drops ? [given, 0] : [0, given];
+    if (e.len < JOIN_FREE) return (e.join = { d: given, fall: least[0], rise: least[1], up: 0, down: 0, runs: 0, near: true });
     const { z, len } = this.geo ? this._profile(e.pts[0], e.pts[1], e.pts.at(-2), e.pts.at(-1))
       : { z: [this.nodes[e.a][2], this.nodes[e.b][2]], len: e.len };
-    const n = z.length - 1, { fall, rise } = steepest(z, len), d = Math.max(fall, rise);
+    const n = z.length - 1, steep = steepest(z, len), fall = Math.max(steep.fall, least[0]), rise = Math.max(steep.rise, least[1]), d = Math.max(fall, rise);
     let up = 0, down = 0;
     for (let i = 1; i <= n; i++) { up += Math.max(0, z[i] - z[i - 1]); down += Math.max(0, z[i - 1] - z[i]); }
     const runs = Math.max(0, ...[e.a, e.b].map((n) => Math.min(...this.out[n].map((o) => this.edges[o.e])
@@ -225,6 +227,13 @@ export class Router {
       grid.get(g).push(n);
     }
     const linked = new Set(this.edges.map((e) => (e.a < e.b ? `${e.a},${e.b}` : `${e.b},${e.a}`)));
+    // where a join has a level given by hand, no cut-across between the same two runs beside it: that would go round the level
+    const names = (n) => [...(trailOf.get(n) || [])].map(key), beside = (e, n) => nearestOnLine(e.pts, this.nodes[n][0], this.nodes[n][1]).d <= CROSS_MAX;
+    const given = this.edges.filter((e) => e.k === 'x' && e.d > 0).map((e) => ({ e, a: names(e.a), b: names(e.b) }));
+    const guarded = (n, o) => given.some(({ e, a, b }) => {
+      const p = names(n), q = names(o), on = (u, v) => u.some((nm) => v.includes(nm));
+      return ((on(a, p) && on(b, q)) || (on(a, q) && on(b, p))) && beside(e, n) && beside(e, o);
+    });
     for (const [n, refs] of trailOf) {
       const [x, y] = this.nodes[n], mine = new Set([...refs].map(key));
       const best = new Map();   // neighbouring trail name -> nearest node on it
@@ -240,7 +249,7 @@ export class Router {
       }
       for (const { o } of best.values()) {
         const id = n < o ? `${n},${o}` : `${o},${n}`;
-        if (linked.has(id)) continue;
+        if (linked.has(id) || guarded(n, o)) continue;
         linked.add(id);
         const prof = this._profile(x, y, this.nodes[o][0], this.nodes[o][1]);
         if (!this._crossEffort(prof, false, T) && !this._crossEffort(prof, true, T)) continue;

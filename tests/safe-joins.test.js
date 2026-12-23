@@ -120,6 +120,35 @@ describe('a link of our own that a resort map confirms (config links_confirmed, 
   });
 });
 
+describe('a join with a level given by hand (config join_levels, #657)', () => {
+  const given = (len, deg, d, change = {}) => {
+    const h = hill(len, slope(deg));
+    Object.assign(h.R.graph.edges.find((e) => e.k === 'x'), { d }, change);
+    return new Router(h.R, { elev: (x, y) => (y >= 0 ? 1000 + y * 0.1 : y >= -len ? 1000 + y * Math.tan((deg * Math.PI) / 180) : 1000 - len * Math.tan((deg * Math.PI) / 180) + (y + len) * 0.1) });
+  };
+  const down = (r, max) => r.route({ node: 0 }, { node: 3 }, upTo(max));
+  it('counts with that level where the terrain looks easier', () => {
+    expect(down(given(200, 5, undefined), 0).ok).toBe(true);
+    expect(down(given(200, 5, 3), 2).ok).toBe(false);
+    expect(down(given(200, 5, 3), 3).steps[1]).toMatchObject({ kind: 'join', d: 3 });
+  });
+  it('never becomes easier than the terrain', () => {
+    expect(down(given(200, 30, 0), 1).ok).toBe(false);
+  });
+  it('counts on a short join too, with the warning', () => {
+    const r = down(given(20, 5, 3), 1);
+    expect(r.ok).toBe(true);
+    expect(r.over).toHaveLength(1);
+    expect(r.over[0].lvl).toBe(3);
+  });
+  it('counts on the way down only, whichever way round the join is stored', () => {
+    const up = given(60, 5, 3, { bi: true }), e = up.edges.find((x) => x.k === 'x');
+    expect(up._join(e)).toMatchObject({ fall: 3, rise: 0 });
+    const turned = given(60, 5, 3, { bi: true, a: 2, b: 1, pts: [0, -60, 0, 0] });
+    expect(turned._join(turned.edges.find((x) => x.k === 'x'))).toMatchObject({ fall: 0, rise: 3 });
+  });
+});
+
 describe('a short steep ski join, as where a lift ends beside its run (#657)', () => {
   it('is used when there is no other way, with the warning for ground above the limit', () => {
     const h = hill(60, slope(30)), r = go(h, 1);
