@@ -2502,7 +2502,7 @@ function renderChrome() {
     if (s && !nav.arrived) html += `<div class="next">${stepIcon(s)}<span>${r.steps[1] ? t('{0}, then {1}', stepText(s), stepText(r.steps[1], true)) : stepText(s)}</span></div>`;
   }
   if (nav.over && r) html += `<div class="warnbox over"><b>⚠ ${esc(nav.over.title)}</b>${esc(nav.over.text)}</div>`;
-  if (nav.wayOn && r && !nav.arrived) html += `<div class="warnbox over"><b>⚠ ${esc(nav.wayOn.title)}</b>${esc(nav.wayOn.text)}</div>`;
+  if (nav.wayOn && r) html += `<div class="warnbox over"><b>⚠ ${esc(nav.wayOn.title)}</b>${esc(nav.wayOn.text)}</div>`;
   if (w) html += box(w);
   if (p) html += box(p);
   html += '<div class="btns">';
