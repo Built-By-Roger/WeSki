@@ -1099,6 +1099,9 @@ export default {
   2745: "chiuso secondo la località",
   2746: "Chiuso secondo la località (grigio tratteggiato)",
   2747: "Da LiftRadar (CC BY 4.0), che raccoglie i bollettini della località stessa, collegato alla mappa per nome. Viene letto poche volte al giorno, quindi può essere indietro di ore. Cartelli agli impianti e soccorso piste hanno sempre la precedenza.",
+  2748: "Collegamento di {0} fuori dalle piste segnalate",
+  2749: "collegamento di {0} fuori dalle piste segnalate",
+  2750: "un collegamento fuori dalle piste segnalate",
   2764: "{0}, scendi alla stazione intermedia",
   2765: "Alla stazione intermedia, {0}.",
 };

@@ -50,6 +50,39 @@ describe('getting off a lift partway along its line (#658)', () => {
     expect(lift(r).off).toBe(true);
   });
 
+  // the run starts away from the middle station: the build joins them with a straight line, measured on the terrain (#657)
+  describe('a join leads on from the middle station', () => {
+    const joined = (len, drop) => {
+      const n = [...nodes, [len, 600, 1800 - drop]];
+      const edges = [plain[0], off, { a: 1, b: 4, k: 'x', r: -1, len, bi: false }, { a: 4, b: 3, k: 'p', r: 0, len: 600 - len }, plain[2]];
+      return new Router({
+        trails: [{ id: 0, name: 'Ridge Run', d: 1 }, { id: 1, name: 'Front Side', d: 1 }],
+        lifts: [{ id: 0, name: 'Ridge Gondola', dur: 500, seats: 8 }],
+        graph: { nodes: n, edges: edges.map((e) => ({ ...e, pts: [...n[e.a].slice(0, 2), ...n[e.b].slice(0, 2)] })) },
+      }, { elev: (x) => 1800 - (drop * x) / len });
+    };
+    const metres = (m) => `${Math.round(m)} metres`;
+    const said = (r) => {
+      const g = new Guide(metres), nav = (from) => ({ name: 'Village', route: r.route(from, { node: 3 }, { ...all, maxDiff: 1 }) });
+      return [g.update({ ...nav({ node: 0 }), fresh: true }, 5)[0], ...g.update(nav(riding(0.5)), 5)];
+    };
+    it('a long one is its own step after getting off, on the screen and in the voice', () => {
+      const r = joined(80, 10).route({ node: 0 }, { node: 3 }, all);
+      expect(r.steps.map((s) => [s.kind, !!s.off])).toEqual([['lift', true], ['join', false], ['ski', false]]);
+      const [start, there] = said(joined(80, 10));
+      expect(start).toMatch(/^Ride the Ridge Gondola, get off at the middle station, then link 80 metres off the marked runs\. /);
+      expect(there).toBe('At the middle station, link 80 metres off the marked runs.');
+    });
+    it('one above the limit is said with the caution', () => {
+      expect(said(joined(45, 40))[1]).toBe('At the middle station, link 45 metres off the marked runs. Caution: that is above your limit.');
+    });
+    it('a short gentle one is not said, and the step still says to get off', () => {
+      const r = joined(20, 2).route({ node: 0 }, { node: 3 }, all);
+      expect(r.steps.map((s) => [s.kind, !!s.off])).toEqual([['lift', true], ['ski', false]]);
+      expect(said(joined(20, 2))[1]).toMatch(/^At the middle station, .*Ridge Run\.$/);
+    });
+  });
+
   describe('already on the lift', () => {
     const both = build([...plain, off, fromTop]);
     it('below the middle station: get off there, with only the rest of the ride and no queue', () => {

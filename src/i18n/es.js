@@ -1099,6 +1099,9 @@ export default {
   2745: "cerrado según la estación",
   2746: "Cerrado según la estación (gris discontinuo)",
   2747: "De LiftRadar (CC BY 4.0), que recoge los partes de la propia estación, asociado al mapa por nombre. Se lee unas pocas veces al día, así que puede ir horas por detrás. Las señales de los remontes y los pisteros siempre mandan.",
+  2748: "Enlace de {0} fuera de las pistas marcadas",
+  2749: "enlace de {0} fuera de las pistas marcadas",
+  2750: "un enlace fuera de las pistas marcadas",
   2764: "{0}, baja en la estación intermedia",
   2765: "En la estación intermedia, {0}.",
 };

@@ -1099,6 +1099,9 @@ export default {
   2745: "als gesperrt gemeldet",
   2746: "Vom Skigebiet als gesperrt gemeldet (grau gestrichelt)",
   2747: "Von LiftRadar (CC BY 4.0), das die eigenen Berichte des Skigebiets sammelt, über den Namen der Karte zugeordnet. Es wird ein paar Mal am Tag gelesen und kann daher Stunden hinterherhinken. Schilder an den Liften und die Pistenrettung gehen immer vor.",
+  2748: "{0} Verbindung abseits der markierten Pisten",
+  2749: "{0} Verbindung abseits der markierten Pisten",
+  2750: "eine Verbindung abseits der markierten Pisten",
   2764: "{0}, steig an der Mittelstation aus",
   2765: "An der Mittelstation: {0}.",
 };
