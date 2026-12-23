@@ -154,12 +154,24 @@ of Biwako Valley have it from our own config (`two_way_lifts`). It is on 448 cha
 **Before the fix:** 10,689 sampled trips on 108 maps ride a chairlift down. In about 3,700 of them there is a way on skis
 within the skier's level; the app only found the chair quicker.
 **Fix on the local branch `claude/lift-kinds`:** a chairlift is ridden down only when there is no other way, or the other way
-goes onto a run above the skier's level or climbs more. After it: 6,975 trips on 75 maps, listed below (a skier limited to
-greens in nearly all). Whether the resort allows the ride is still open for each. Gondolas and cable cars are not limited.
+goes onto a run above the skier's level or climbs more. After it: 6,975 trips on 75 maps, listed below (mostly a skier
+limited to greens). Whether the resort allows the ride is still open for each. Gondolas and cable cars are not limited.
 
-The six maps asked about: Mount Washington (Boomerang) and Shiga Yokoteyama: marked two-way, never ridden down in the
-sample. Bristol: once, gone with the fix. Latemar (La Residenza - Passo Feudo) and Shymbulak (Combi-1, Combi-2): a green
-skier only, to avoid a blue run. Voss: see the list.
+The counts are a wide sample and a lower limit: it missed Boomerang, for example. The six maps asked about were tried again
+with 8,910 trips close to each chairlift, before and after the fix (green / blue / expert skier). All their marks come from the tag.
+
+| Map | Chairlift | Before | After | What decides |
+| --- | --- | --- | --- | --- |
+| mount-washington-alpine | Boomerang | 383 / 387 / 99 | the same | trips to its own foot or Copper Glades. From its top there is a green way to the other lifts (Reverse Traverse), so nobody is stuck there. Our chair has no stop on the ridge, where the resort's map shows skiers get off, and the join to Copper Glades is made up: both belong to the rebuild (`lift_unloading`, join review) |
+| latemar-dolomites | La Residenza - Passo Feudo | 429 / 0 / 0 | 421 / 0 / 0 | the way on skis is above green |
+| latemar-dolomites | Gardonè - Passo Feudo | 380 / 0 / 0 | 380 / 0 / 0 | the same |
+| latemar-dolomites | Obereggen - Oberholz | 42 / 0 / 0 | 20 / 0 / 0 | the same |
+| shymbulak | Combi-2 | 672 / 0 / 0 | 624 / 0 / 0 | the same |
+| shymbulak | Combi-1 | 219 / 0 / 0 | 219 / 0 / 0 | the same |
+| shymbulak | KKD-4 | 164 / 0 / 0 | 164 / 0 / 0 | the same |
+| shiga-kogen-yokoteyama | Yokoteyama 3rd Sky Lift | 84 / 0 / 0 | 3 / 0 / 0 | mostly just quicker before |
+| voss-fjellheisar | Bavallsekspressheisen | 70 / 0 / 0 | 0 / 0 / 0 | just quicker before |
+| bristol-mountain | Galaxy Express Quad | 11 / 0 / 0 | 10 / 0 / 0 | the way on skis is above green |
 
 | Map | Chairlift (way) | Trips riding it down after the fix | Why |
 | --- | --- | --- | --- |
