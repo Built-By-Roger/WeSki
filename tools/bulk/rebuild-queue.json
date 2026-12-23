@@ -234,7 +234,10 @@
    "47796078": 2,
    "242846674": 2
   },
-  "names": {}
+  "names": {},
+  "gaps": [
+   "257132904"
+  ]
  },
  "rosa-khutor": {
   "splits": [],
@@ -243,7 +246,10 @@
    "556477378": 0
   },
   "pins": {},
-  "names": {}
+  "names": {},
+  "gaps": [
+   "404919907"
+  ]
  },
  "center-kopaonik": {
   "splits": [],
@@ -276,7 +282,10 @@
    "997586590": 0
   },
   "pins": {},
-  "names": {}
+  "names": {},
+  "gaps": [
+   "997586592"
+  ]
  },
  "obertauern": {
   "splits": [],
@@ -562,7 +571,10 @@
   "names": {
    "13882627": "Broadway",
    "13880370": "Figure 8"
-  }
+  },
+  "gaps": [
+   "1106950887"
+  ]
  },
  "muju-deogyusan-muju-deogyusan": {
   "splits": [],
@@ -632,7 +644,10 @@
    "557089292": 1
   },
   "pins": {},
-  "names": {}
+  "names": {},
+  "gaps": [
+   "557535696"
+  ]
  },
  "rotarun": {
   "splits": [],
@@ -960,7 +975,10 @@
     "trail:Boomerang"
    ]
   ],
-  "comes_with": "claude/hand-check-ne1"
+  "comes_with": "claude/hand-check-ne1",
+  "gaps": [
+   "769199968"
+  ]
  },
  "palisades-tahoe": {
   "splits": [],
@@ -1358,6 +1376,12 @@
      39.183839
     ]
    ]
+  ],
+  "gaps": [
+   "1443980876",
+   "1049271286",
+   "1443980879",
+   "423694108"
   ]
  },
  "holiday-valley": {
@@ -1418,6 +1442,9 @@
      47.275579
     ]
    ]
+  ],
+  "gaps": [
+   "1484808112"
   ]
  },
  "alpental": {
@@ -1729,7 +1756,8 @@
   "pins": {},
   "names": {},
   "gaps": [
-   "181549082"
+   "181549082",
+   "181549263"
   ]
  },
  "holimont": {
@@ -1739,6 +1767,331 @@
   "names": {},
   "gaps": [
    "1030813743"
+  ]
+ },
+ "bretton-woods": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "ends": [
+   [
+    "9000000004",
+    [
+     -71.473612,
+     44.255625
+    ]
+   ]
+  ]
+ },
+ "gore-mountain": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "252218954"
+  ]
+ },
+ "mt-bachelor": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "1559265631"
+  ]
+ },
+ "bromont-montagne-d-experience": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "1343237649"
+  ]
+ },
+ "whiteface": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "9000000002"
+  ]
+ },
+ "bear-valley": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "9000000001"
+  ]
+ },
+ "adelboden-lenk": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "475945504",
+   "608016420"
+  ]
+ },
+ "zao-onsen": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "27089384"
+  ]
+ },
+ "kirkwood-mountain": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "249135816",
+   "130099933"
+  ]
+ },
+ "le-lioran": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "88279985"
+  ]
+ },
+ "la-parva": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "1358899188"
+  ]
+ },
+ "mount-rose-tahoe": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "1280641270"
+  ]
+ },
+ "brundage": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "13719649"
+  ]
+ },
+ "revelstoke-mountain": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "172832480"
+  ]
+ },
+ "mt-spokane": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "386396282"
+  ]
+ },
+ "hirmentaz-les-haberes": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "315497111"
+  ]
+ },
+ "mont-orford": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "408436786"
+  ]
+ },
+ "ragged": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "1472374194",
+   "1472374187"
+  ]
+ },
+ "jiminy-peak": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "205007454",
+   "205006649"
+  ]
+ },
+ "janske-lazne-cerna-hora": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "99006707"
+  ]
+ },
+ "sorenberg": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "784508731"
+  ]
+ },
+ "sudelfeld-bayrischzell": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "97412280"
+  ]
+ },
+ "mt-brighton": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "1057669076"
+  ]
+ },
+ "mount-kato": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "1415487847"
+  ]
+ },
+ "wild-mountain": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "503901873"
+  ]
+ },
+ "labrador-mountain": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "1333332806"
+  ]
+ },
+ "de-mont-edouard": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "997221443"
+  ]
+ },
+ "queyras-arvieux": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "952761807"
+  ]
+ },
+ "poley-mountain": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "320037766"
+  ]
+ },
+ "brantling-slopes": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "1358231780"
+  ]
+ },
+ "novinki": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "97284755"
+  ]
+ },
+ "varingskollen": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "676289909"
+  ]
+ },
+ "prali": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "298234716"
+  ]
+ },
+ "woodward": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "1219604057"
+  ]
+ },
+ "wispile-gstaad": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "gaps": [
+   "1488531082"
   ]
  }
 }
