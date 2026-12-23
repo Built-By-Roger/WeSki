@@ -17,6 +17,7 @@ export function phrase(s, fmtDist, withTurn = false) {
       : (left ? t('turn left onto {0}', s.name) : t('turn right onto {0}', s.name));
   }
   if (s.kind === 'lift') return /^the /i.test(s.name) ? t('ride {0}', s.name) : t('ride the {0}', s.name);
+  if (s.kind === 'join') return t('short link off the marked runs, {0}', fmtDist(s.dist));
   if (s.kind === 'walk') return t('walk {0}', fmtDist(s.dist));
   if (s.kind === 'offwalk') return s.to ? t('walk {0} off the trail to {1}', fmtDist(s.dist), s.to) : t('walk {0} off the trail to the finish', fmtDist(s.dist));
   if (s.kind === 'up') {

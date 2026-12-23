@@ -1581,4 +1581,7 @@ export default {
   2720: "Sign in with Apple or Google is not set up yet.",
   2721: "Too many sign-ins from this network. Try again in an hour.",
   2722: "Email",
+  2725: "Short link off the marked runs, {0}",
+  2726: "short link off the marked runs, {0}",
+  2727: "short link off the marked runs",
 };

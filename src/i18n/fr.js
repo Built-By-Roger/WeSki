@@ -1074,4 +1074,7 @@ export default {
   2720: "La connexion avec Apple ou Google n’est pas encore configurée.",
   2721: "Trop de connexions depuis ce réseau. Réessayez dans une heure.",
   2722: "E-mail",
+  2725: "Courte liaison hors des pistes balisées, {0}",
+  2726: "courte liaison hors des pistes balisées, {0}",
+  2727: "courte liaison hors des pistes balisées",
 };

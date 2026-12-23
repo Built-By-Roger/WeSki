@@ -29,6 +29,7 @@ from pyproj import Transformer
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import substring
 
+import joins
 from run_names import dkey as _dkey
 
 CELL = 14.0          # terrain grid spacing, metres
@@ -889,23 +890,12 @@ def main():
     # routes "ski" uphill (476 such joins at the northeast mountains in 2026-11). A join that climbs a little
     # becomes a short walk (both ways); one that climbs more is left out (the cut-off pass below, a config link
     # or a "hike" link handles what really is reached on foot). Config links further down are kept as written.
-    kept, walked, dropped = [], 0, 0
-    for a, b_, k, bi in links:
-        if k == "x" and not bi:
-            pa, pb = G.pts[a], G.pts[b_]
-            d = max(math.dist(pa, pb), 1.0)
-            rise = elev(*pb) - elev(*pa)
-            if rise > max(3.0, 0.05 * d):
-                if rise <= 20 and rise / d <= 0.35:
-                    kept.append((a, b_, "w", True))
-                    walked += 1
-                else:
-                    dropped += 1
-                continue
-        kept.append((a, b_, k, bi))
-    links = kept
+    # The climb and the steepest part are measured along the whole line, not between the two ends (#657: tools/joins.py).
+    links, walked, dropped = joins.sort_joins(links, G.pts, elev)
     if walked or dropped:
-        print(f"uphill ski joins: {walked} made walks, {dropped} left out (they climbed)")
+        print(f"uphill ski joins: {walked} made walks, {dropped} left out (they climbed, or crossed a cliff)")
+    automatic = len(links)
+
     def run_is(w, ref):
         """A config link names a run by its name, or an unnamed OpenStreetMap piece by its way id ("trail:#123")."""
         T = trails[w["ref"]]
@@ -983,6 +973,13 @@ def main():
             links.append((A["n"], cut(w, (A["x"], A["y"])), "x", False))
         else:
             links.append((A["n"], ends[b_name]["n"], "w", True))
+    own = {(a, b_) for a, b_, _, _ in links[automatic:]}
+    for a, b_, k, bi in links[automatic:]:
+        if k == "x" and not joins.skiable(elev, G.pts[a], G.pts[b_], 2):
+            up, deg = joins.ground(elev, G.pts[a], G.pts[b_])
+            near = [min(gw, key=lambda w: w["line"].distance(Point(G.pts[n]))) for n in (a, b_)]
+            who = " -> ".join((trails if w["k"] == "p" else lift_out)[w["ref"]]["name"] or "?" if w["k"] in "pl" else "path" for w in near)
+            print(f"config join to check: {who} {math.dist(G.pts[a], G.pts[b_]):.0f} m climbs {up:.0f} m, up to {deg:.0f} degrees")
     # (re)build edges once more now POI cuts exist
     edges = []
     for w in gw:
@@ -1006,9 +1003,29 @@ def main():
         edges.append({"a": a, "b": b_, "k": k, "r": -1, "len": round(max(math.dist(pa, pb), 1), 1), "bi": bi,
                       "pts": flat([pa, pb])})
 
+    # config "no_join": joins the build made by itself that the ground or the resort's map rules out. Taken out before
+    # the two passes below (so they can find a better one) and after them (they may make the same one again).
+    no_join, matched = cfg.get("no_join", []), set()
+
+    def take_out():
+        names = defaultdict(set)
+        for e in edges:
+            if e["k"] == "p":
+                T = trails[e["r"]]
+                names[e["a"]] |= (called := {f"trail:{T['name']}", f"trail:#{T.get('osm')}"})
+                names[e["b"]] |= called
+        for P in ends.values():
+            names[P["n"]].add(P["name"])
+        matched.update(joins.drop_joins(edges, names, no_join, own))
+
+    take_out()
     join_cut_off(G, edges, trails, elev)
     if cfg.get("auto"):
         join_dead_ends(G, edges, trails, elev)
+    take_out()
+    unmatched = [j for i, j in enumerate(no_join) if i not in matched]
+    if unmatched:
+        raise SystemExit(f"no_join: the build made no join between {unmatched}: check the names, or remove the line")
     report(G, edges, trails, lift_out, pois)
 
     # ---- parks (geometry derived from the trail they sit on)
@@ -1539,23 +1556,23 @@ def join_dead_ends(G, edges, trails, elev, ski_max=300.0, walk_max=150.0):
         tried.add(T["id"])
         bot = ends[T["id"]]
         pt, zb = G.pts[bot], elev(*G.pts[bot])
-        best = {"ski": (ski_max + 1, None), "walk": (walk_max + 1, None)}
+        ski, best = joins.Nearest(elev, T["d"], ski_max), {"walk": (walk_max + 1, None)}
         for i, e in enumerate(edges):
             if e["k"] == "p" and e["r"] != T["id"] and e["b"] in ok:
                 for k, q in enumerate(pairs(e)):
                     d = math.dist(q, pt)
                     if d < best["walk"][0]:
                         best["walk"] = (d, (i, k))
-                    if d < best["ski"][0] and elev(*q) <= zb + 3:
-                        best["ski"] = (d, (i, k))
+                    if elev(*q) <= zb + 3:
+                        ski.offer(pt, q, (i, k))
             elif e["k"] == "l" and e["a"] in ok:
                 q = G.pts[e["a"]]
                 d = math.dist(q, pt)
                 if d < best["walk"][0]:
                     best["walk"] = (d, ("n", e["a"]))
-                if d < best["ski"][0] and elev(*q) <= zb + 3:
-                    best["ski"] = (d, ("n", e["a"]))
-        (ds, s), (dw, w) = best["ski"], best["walk"]
+                if elev(*q) <= zb + 3:
+                    ski.offer(pt, q, ("n", e["a"]))
+        (ds, s), (dw, w) = ski.best(), best["walk"]
         how, d, at = ("ski", ds, s) if s else ("walk", dw, w) if w else (None, 0, None)
         if not how:
             continue
@@ -1621,23 +1638,23 @@ def join_cut_off(G, edges, trails, elev):
         tried.add(T["id"])
         top = starts[T["id"]]
         pt, zt = G.pts[top], elev(*G.pts[top])
-        best = {"ski": (401, None), "walk": (251, None)}
+        ski, best = joins.Nearest(elev, T["d"], 400), {"walk": (251, None)}
         for i, e in enumerate(edges):
             if e["k"] == "p" and (e["a"] in r or (e["bi"] and e["b"] in r)):
                 for k, q in enumerate(pairs(e)):
                     d = math.dist(q, pt)
                     if d < best["walk"][0]:
                         best["walk"] = (d, (i, k))
-                    if d < best["ski"][0] and elev(*q) >= zt - 3:
-                        best["ski"] = (d, (i, k))
+                    if elev(*q) >= zt - 3:
+                        ski.offer(q, pt, (i, k))
             elif e["k"] == "l" and e["b"] in r:
                 q = G.pts[e["b"]]
                 d = math.dist(q, pt)
                 if d < best["walk"][0]:
                     best["walk"] = (d, ("n", e["b"]))
-                if d < best["ski"][0] and elev(*q) >= zt - 3:
-                    best["ski"] = (d, ("n", e["b"]))
-        (ds, s), (dw, w) = best["ski"], best["walk"]
+                if elev(*q) >= zt - 3:
+                    ski.offer(q, pt, ("n", e["b"]))
+        (ds, s), (dw, w) = ski.best(), best["walk"]
         how, d, at = ("ski", ds, s) if s and (not w or ds <= dw + 250) else ("walk", dw, w) if w else (None, 0, None)
         if not how:
             continue

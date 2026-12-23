@@ -97,6 +97,14 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   own map gives one.
 - Outlined glades are drawn as a line from their highest to lowest point; loop trails get a longer reach (220 m) when
   joining the network.
+- `no_join` takes out a join the build made by itself, where the ground or the resort's map rules it out (#657):
+  `"no_join": [["trail:Powder 8s", "trail:Queens"]]`. Each side is `"trail:X"`, `"trail:#<way id>"`, `"<lift> (base)"`
+  or `"<lift> (top)"`. Joins written in `links` stay: remove their own line instead. An entry that matches no join stops
+  the build.
+- Every automatic ski join is measured along its whole line, not between its two ends (`tools/joins.py`, #657): one that
+  climbs over 60 m or steeper than 35% on the way, averages over 35°, or is longer than 150 m and over 45° anywhere, is left out. The joins
+  for cut-off tops and dead ends take the nearest point that can be skied to all the way, no steeper than the run. A
+  config link that climbs or is steeper than a black run is kept and printed as "config join to check".
 - `build_data.py` turns automatic ski joins that climb into short walks (≤20 m) or drops them, joins outline glades only to
   the nearest run they can be skied from or onto, and joins run ends lying on another run (2026-11-23).
 - `tools/check_connections.py <ids|--all>` moves the way `src/routing.js` does and lists

@@ -1074,4 +1074,7 @@ export default {
   2720: "El inicio de sesión con Apple o Google aún no está configurado.",
   2721: "Demasiados inicios de sesión desde esta red. Inténtalo dentro de una hora.",
   2722: "Correo",
+  2725: "Enlace corto fuera de las pistas balizadas, {0}",
+  2726: "enlace corto fuera de las pistas balizadas, {0}",
+  2727: "enlace corto fuera de las pistas balizadas",
 };

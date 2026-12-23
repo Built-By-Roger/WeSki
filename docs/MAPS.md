@@ -95,6 +95,18 @@ penalty. A cut-across is at most 70 m, is scaled by the side slope, and is dropp
 5 m from an even grade or falls away steeper than 25%. A step or two (2 m of climb) steeper than the cut-off is always
 allowed to reach a junction. The app knows terrain only, not trees, ropes or signs.
 
+**Ski joins** (#657) are straight lines the map build adds where a run stops short of the next run or lift. Nobody marked
+that ground, so directions measure it from the terrain along the whole line (`_join` in `src/routing.js`) and give it a
+level: up to 14° counts as green, 22° blue, 35° black, 45° double black.
+
+- Longer than 150 m and above both the skier's limit and the runs it connects: not used. Shorter, or between runs that
+  are as hard: used only when nothing else works, with the "above your limit" warning.
+- Averaging over 35°, more than a black run has: never used, at any length from 25 m.
+- Climbing more than a few metres on the way: a walk, up to 60 m of climb and a 35% grade (the first 20 m may be
+  steeper), and not used beyond.
+- Over 50 m, or above the limit: a step of its own, "Short link off the marked runs". Under 25 m, the width of a run, a
+  join is not judged.
+
 Walking links and hikes count too: a walk uphill takes 6 seconds more per metre climbed, its climb is part of the
 route's total, and it counts toward the "Total climb per route" limit. The search takes the quickest route when that is
 within the limit, and otherwise looks for the quickest one that is, even where a quicker way to a junction along it

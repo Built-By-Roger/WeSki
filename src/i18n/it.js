@@ -1074,4 +1074,7 @@ export default {
   2720: "L’accesso con Apple o Google non è ancora configurato.",
   2721: "Troppi accessi da questa rete. Riprova tra un’ora.",
   2722: "Email",
+  2725: "Breve collegamento fuori dalle piste segnalate, {0}",
+  2726: "breve collegamento fuori dalle piste segnalate, {0}",
+  2727: "breve collegamento fuori dalle piste segnalate",
 };

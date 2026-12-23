@@ -1074,4 +1074,7 @@ export default {
   2720: "O início de sessão com a Apple ou o Google ainda não está configurado.",
   2721: "Demasiados inícios de sessão a partir desta rede. Tente novamente dentro de uma hora.",
   2722: "Email",
+  2725: "Ligação curta fora das pistas sinalizadas, {0}",
+  2726: "ligação curta fora das pistas sinalizadas, {0}",
+  2727: "ligação curta fora das pistas sinalizadas",
 };

@@ -1,0 +1,121 @@
+import { describe, it, expect } from 'vitest';
+import { Router } from '../src/routing.js';
+import { phrase } from '../src/voice.js';
+import { overWarning } from '../src/routesteps.js';
+
+// A ski join is a straight line the map build adds where a run stops short of the next one (#657). Nobody marked or
+// checked the ground under it, so directions judge it by the terrain: its steepness and climb count against the skier.
+
+/** Two green runs down the y axis, joined by `len` metres of open ground with the heights h(0..len) below the first. */
+function hill(len, h, { level = 0, detour = false, geo = true } = {}) {
+  const end = -h(len);
+  const elev = (x, y) => (y >= 0 ? 1000 + y * 0.1 : y >= -len ? 1000 - h(-y) : 1000 + end + (y + len) * 0.1);
+  const at = (x, y) => [x, y, elev(x, y)];
+  const nodes = [at(0, 400), at(0, 0), at(0, -len), at(0, -len - 400), at(900, 0), at(900, -len)];
+  const edges = [[0, 1, 'p', 0], [1, 2, 'x', -1], [2, 3, 'p', 1], ...(detour ? [[1, 4, 'p', 2], [4, 5, 'p', 2], [5, 2, 'p', 2]] : [])].map(([a, b, k, r]) => ({
+    a, b, k, r, bi: false, len: Math.hypot(nodes[a][0] - nodes[b][0], nodes[a][1] - nodes[b][1]), pts: [...nodes[a].slice(0, 2), ...nodes[b].slice(0, 2)] }));
+  const trails = ['Upper', 'Lower', 'Way Round'].map((name, id) => ({ id, name, d: level }));
+  const R = { trails, lifts: [], pois: [], graph: { nodes, edges } };
+  return { R, router: new Router(R, geo ? { elev } : null) };
+}
+const slope = (deg) => (s) => s * Math.tan((deg * Math.PI) / 180);
+const upTo = (maxDiff) => ({ maxDiff, closed: new Set() });
+const go = (h, maxDiff) => h.router.route({ node: 0 }, { node: 3 }, upTo(maxDiff));
+const kinds = (r) => r.steps.map((s) => s.kind);
+
+describe('a long made-up ski join counts with its own steepness (#657)', () => {
+  const steep = hill(200, slope(30));
+  it('is left out for a skier whose level it is above', () => {
+    expect(go(steep, 0)).toMatchObject({ ok: false, reason: 'no_route' });
+    expect(go(steep, 1)).toMatchObject({ ok: false, reason: 'no_route' });
+  });
+  it('is used by a skier who can ski it, as a step of its own', () => {
+    const r = go(steep, 2);
+    expect(kinds(r)).toEqual(['ski', 'join', 'ski']);
+    expect(r.steps[1]).toMatchObject({ d: 2, over: false });
+    expect(r.steps[0].dist).toBeCloseTo(400, 0);
+    expect(r.over).toEqual([]);
+  });
+  it('is judged by its steepest part, not by the height of its two ends', () => {
+    // 200 m that fall 40 m in all (11 degrees), 30 of them over a 45 m bank
+    const bank = hill(200, (s) => (s < 100 ? s * 0.06 : s < 145 ? 6 + (s - 100) * (30 / 45) : 36 + (s - 145) * 0.07));
+    expect(go(bank, 1).ok).toBe(false);
+    expect(go(bank, 2).ok).toBe(true);
+  });
+  it('is judged by the heights of its ends where the terrain is not loaded', () => {
+    const flat = hill(200, slope(30), { geo: false });
+    expect(go(flat, 1).ok).toBe(false);
+    expect(go(flat, 2).ok).toBe(true);
+  });
+  it('still leads down, with the warning, someone whose only way is on runs that are as hard as it is', () => {
+    const r = go(hill(200, slope(30), { level: 2 }), 1);
+    expect(kinds(r)).toEqual(['ski', 'join', 'ski']);
+    expect(r.over).toHaveLength(3);
+  });
+  it('someone standing on one is started from the nearest run instead', () => {
+    const r = steep.router.route({ x: 0, y: -150 }, { node: 3 }, upTo(0));
+    expect(r.ok).toBe(true);
+    expect(kinds(r)).toEqual(['offwalk', 'ski']);
+  });
+});
+
+describe('a short steep ski join, as where a lift ends beside its run (#657)', () => {
+  it('is used when there is no other way, with the warning for ground above the limit', () => {
+    const h = hill(60, slope(30)), r = go(h, 1);
+    expect(kinds(r)).toEqual(['ski', 'join', 'ski']);
+    expect(r.over.map((s) => s.kind)).toEqual(['join']);
+    const w = overWarning({ ...h.R, sources: {} }, r, 1, (m) => `${Math.round(m)} m`);
+    expect(w.text).toContain('60 m above your limit: short link off the marked runs (Black)');
+  });
+  it('is never used, warning or not, when it averages over 35 degrees, the most a black run has', () => {
+    for (const maxDiff of [0, 1, 2, 3]) expect(go(hill(60, slope(37)), maxDiff)).toMatchObject({ ok: false, reason: 'no_route' });
+    expect(go(hill(60, slope(34)), 1).ok).toBe(true);
+  });
+  it('gives way to a longer way round within the limit', () => {
+    const r = go(hill(60, slope(30), { detour: true }), 1);
+    expect(r.steps.map((s) => s.name)).toEqual(['Upper', 'Way Round', 'Lower']);
+    expect(r.over).toEqual([]);
+  });
+});
+
+describe('a made-up ski join that climbs is not skiing (#657)', () => {
+  const hump = (top) => (s) => (s < 100 ? s * 0.1 : s < 150 ? 10 - (s - 100) * (top / 50) : 10 - top + (s - 150) * ((top + 10) / 150));
+  it('becomes a walk when the climb is short', () => {
+    const r = go(hill(300, hump(12)), 3);
+    expect(kinds(r)).toEqual(['ski', 'walk', 'ski']);
+    expect(r.climb).toBeGreaterThan(10);
+    expect(r.walk).toHaveLength(1);
+  });
+  it('is a walk along a ridge into a bowl too, as at Breckenridge (332 m, climbs 40 m)', () => {
+    const r = go(hill(332, (s) => (s < 200 ? -s * 0.2 : -40 + (s - 200) * 0.3)), 3);
+    expect(kinds(r)).toEqual(['ski', 'walk', 'ski']);
+    expect(r.climb).toBeCloseTo(40, 0);
+  });
+  it('is a short steep walk up between two lift stations, as at Zermatt (Rote Nase to Hohtälli, 40 m, climbs 16 m)', () => {
+    const r = go(hill(40, (s) => -s * 0.4), 0);
+    expect(kinds(r)).toEqual(['ski', 'walk', 'ski']);
+    expect(go(hill(80, (s) => -s * 0.4), 0).ok).toBe(false);   // 32 m up as steep as that is not
+  });
+  it('is not used when it climbs further than a hike to a bowl, or over ground steeper than its runs', () => {
+    expect(go(hill(900, (s) => (s < 400 ? -s * 0.2 : -80 + (s - 400) * 0.3)), 3)).toMatchObject({ ok: false, reason: 'no_route' });   // climbs 80 m
+    expect(go(hill(251, (s) => (s < 100 ? -s * 0.23 : -23 + (s - 100) * 0.65)), 1)).toMatchObject({ ok: false, reason: 'no_route' });   // Ried at Kronplatz
+  });
+  it('is not a free way back over a rise either', () => {
+    const h = hill(300, (s) => (s < 150 ? -s * 0.2 : -30 + (s - 150) * 0.2));   // level ends, a 30 m rise between them
+    expect(h.router.leg(h.router.edges.find((e) => e.k === 'x'), true, 300, upTo(3)).up).toBeCloseTo(30, 0);
+  });
+});
+
+describe('how a ski join is told (#657)', () => {
+  it('a gentle one over 50 m is a step of its own', () => {
+    expect(kinds(go(hill(100, slope(6)), 0))).toEqual(['ski', 'join', 'ski']);
+  });
+  it('the few metres between a lift or run end and the next run are not', () => {
+    const r = go(hill(30, slope(6)), 0);
+    expect(kinds(r)).toEqual(['ski', 'ski']);
+    expect(r.steps[0].dist).toBeCloseTo(430, 0);
+  });
+  it('is spoken in plain words', () => {
+    expect(phrase({ kind: 'join', dist: 100 }, (m) => `${m} metres`)).toBe('short link off the marked runs, 100 metres');
+  });
+});

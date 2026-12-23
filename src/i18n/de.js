@@ -1074,4 +1074,7 @@ export default {
   2720: "Die Anmeldung mit Apple oder Google ist noch nicht eingerichtet.",
   2721: "Zu viele Anmeldungen aus diesem Netz. Versuch es in einer Stunde wieder.",
   2722: "E-Mail",
+  2725: "Kurze Verbindung abseits der markierten Pisten, {0}",
+  2726: "kurze Verbindung abseits der markierten Pisten, {0}",
+  2727: "kurze Verbindung abseits der markierten Pisten",
 };
