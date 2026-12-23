@@ -10,7 +10,7 @@ on the resort's 2026-27 map. So a lift is hidden only when a second resort sourc
 "Routes" = routes that ride the lift, out of the routes tried on that map (large maps: an even sample). The routes were
 worked out with the app's own router. Nothing here was tried on a real phone.
 
-## Hidden: two resort sources (all live since 2026-12-23 but Boí Taüll and Kiroro)
+## Hidden: two resort sources (all live since 2026-12-23)
 
 | Mountain | Lift | Routes that used it | Live -> corrected build |
 |---|---|---|---|
@@ -20,7 +20,7 @@ worked out with the app's own router. Nothing here was tried on a real phone.
 | Boí Taüll (`boi-taull`) | drag Transfer (197863355) | 24 of 488 | 5d36427c55f0 -> bf69c3c04611 |
 | Roccaraso (`roccaraso-rivisondoli`) | chair Pino Solitario (94132516) and drag Lago d'Avoli - Orso (238165597) | 34 of 1,206 | 5859e6e95f57 -> 7e84ebbab176 |
 | Grand Massif (`le-grand-massif`) | drag Bois at Flaine (55792198) | 16 of 677 | 6806b2f092af -> 33b8948bbdcb |
-| Kiroro (`kiroro`) | Asari No1 Lift (278755624) | 8 of 450 | e52f77d155f5 -> 13ed461f2915 (on the preview) |
+| Kiroro (`kiroro`) | Asari No1 Lift (278755624) | 8 of 450 | e52f77d155f5 -> 13ed461f2915 |
 | Ratschings (`ratschings-jaufen`) | chair Blosegg - Maso Blasegger | 2 of 576 | 82e8bd967a48 -> 34647832cf44 |
 | Sugar Mountain (`sugar-mountain`) | Handle Tow (256771703) | 0 of 231 | ae9de773a561 -> bab49977cf9a |
 | Nordic Valley (`nordic-valley-wolf-mountain`) | unnamed surface lift of 169 m (1110626199) | 0 of 180 | ec2c46c27d1a -> e09baf29c7ae |
