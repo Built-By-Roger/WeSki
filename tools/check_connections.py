@@ -14,14 +14,16 @@ Reads public/data/<id>/resort.json (its routing graph) and lists, per resort:
   f. not in core  lift ends that directions cannot get to from the rest of the lifts, or back from
   g. long join    joins with no run or lift of their own longer than 150 m (ski) or 300 m (walk): made by
                   build_data's automatic joins or by config links; a wrong one sends directions through the woods
-  h. uphill join  one-way ski joins whose far end is higher (more than 3 m, or 5% of the join): directions take a
-                  ski join as free, so it would send a skier uphill (build_data turns these into walks since 2026-11)
+  h. uphill join  one-way ski joins whose far end is higher (more than 3 m, or 5% of the join): directions
+                  walk it or leave it out, so it belongs in the map as a walk (build_data makes it one since 2026-11)
   i. doubled      two shown runs drawn on the same ground: a run of 120 m or more with over 70% of its points within
                   18 m of one other shown run (one run drawn twice, or a hand-drawn run OpenStreetMap now maps too).
                   Listed as "A ~ B" (names sorted). Two runs that really are separate but close (side-by-side
                   chutes, a race course beside a run) are allow-listed with the reason
 
-How it moves, as src/routing.js does (normal tolerance), with no terrain loaded:
+How it moves, as src/routing.js does (normal tolerance):
+  - a made-up ski join counts only when directions would send somebody over it, an expert included: not over a cliff or
+    a high ridge (tools/joins.py, judged on the map's terrain.bin; on the heights of its two ends without one, #657);
   - runs and links are skied downhill (graph edge a -> b); lifts go up; walking paths go both ways;
   - a run or link can also be climbed back where it is gentle (less than 15% grade, or a step of 2 m or less),
     and one route may climb at most 25 m on its own power (TOLERANCE.normal.cap);
@@ -36,6 +38,7 @@ Lifts listed in the map's "isolated" (a stand-alone village tow) are not counted
 tests/fixtures/connections/<id>.json, so a rebuild cannot quietly add new problems.
 Pure Python (no numpy), so it runs anywhere the tests run.
 """
+import array
 import heapq
 import json
 import math
@@ -43,6 +46,8 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import joins
 CAP = 25.0          # metres a route may climb on its own (TOLERANCE.normal.cap)
 GRADE = 0.15        # steeper than this is not climbed back (UP_BANDS[2] with mult Infinity beyond)
 STEP = 2.0          # ...unless the whole climb is a step this high (JUNCTION_RISE)
@@ -74,6 +79,34 @@ def climb_back(e, nodes):
     return None
 
 
+def terrain(R, path):
+    """elev(x, y) from a map's terrain.bin, as src/geo.js reads it; None when there is none"""
+    if not R.get("grid") or not os.path.exists(path):
+        return None
+    g = R["grid"]
+    nx, ny, cell, zmin = g["nx"], g["ny"], g["cell"], g["zmin"]
+    h = array.array("H", open(path, "rb").read(2 * nx * ny))
+    if sys.byteorder == "big":
+        h.byteswap()
+
+    def elev(x, y):
+        fx, fy = min(max(x / cell, 0), nx - 1.001), min(max(y / cell, 0), ny - 1.001)
+        i, j = int(fx), int(fy)
+        u, v, o = fx - i, fy - j, j * nx + i
+        return zmin + (h[o] * (1 - u) * (1 - v) + h[o + 1] * u * (1 - v) + h[o + nx] * (1 - u) * v + h[o + nx + 1] * u * v) / 10
+    return elev
+
+
+def open_join(e, nodes, elev):
+    """Would directions send anyone over this ski join (either way, for one that goes both ways)?"""
+    a, b = nodes[e["a"]], nodes[e["b"]]
+    A, B = a[:2], b[:2]
+    if elev is None:   # a straight slope between the heights of the ends
+        d = max(math.dist(A, B), 1.0)
+        elev = lambda x, y: a[2] + (b[2] - a[2]) * math.dist(A, (x, y)) / d
+    return joins.usable(elev, A, B) or bool(e.get("bi")) and joins.usable(elev, B, A)
+
+
 def load(rid, data):
     R = json.load(open(os.path.join(data, rid, "resort.json")))
     g = R["graph"]
@@ -82,6 +115,9 @@ def load(rid, data):
     hide_l = {i for i, l in enumerate(R["lifts"]) if l.get("hide")}
     edges = [e for e in g["edges"]
              if not ((e["k"] == "p" and e["r"] in hide_t) or (e["k"] == "l" and e["r"] in hide_l))]
+    elev = terrain(R, os.path.join(data, rid, "terrain.bin"))
+    for e in edges:   # a closed join is still listed under g: the place to look for the real way
+        e["closed"] = e["k"] == "x" and not open_join(e, nodes, elev)
     return R, nodes, edges
 
 
@@ -89,6 +125,8 @@ def graphs(nodes, edges):
     fwd = [[] for _ in nodes]
     rev = [[] for _ in nodes]
     for i, e in enumerate(edges):
+        if e.get("closed"):
+            continue
         a, b = e["a"], e["b"]
         fwd[a].append((b, 0.0, i))
         rev[b].append((a, 0.0, i))
@@ -316,9 +354,9 @@ def check(rid, data):
             continue
         L = e.get("len", 0)
         if (e["k"] == "x" and L > LONG_SKI) or (e["k"] == "w" and L > LONG_WALK):
-            how = "ski" if e["k"] == "x" else "walk"
+            how = "closed ski" if e["closed"] else "ski" if e["k"] == "x" else "walk"
             note("long_join", f"{at(e['a'])} -> {at(e['b'])}", f"{how} {L:.0f} m: {at(e['a'])} -> {at(e['b'])}")
-    # h: one-way ski joins that climb: directions take a ski join as free, so these let a route ski uphill
+    # h: one-way ski joins that climb: directions walk them or leave them out, so the map should hold a walk
     for e in edges:
         if e["k"] != "x" or e.get("bi"):
             continue

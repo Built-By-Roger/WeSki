@@ -1,7 +1,9 @@
 {
  "checked": "2026-11-23",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
- "unreachable": {},
+ "unreachable": {
+  "Starr Chute": "the only way in is a straight line the map build made, too steep or too high for directions (#657); look for the real way on the resort's map (2026-12-23)"
+ },
  "dead_end": {
   "St. Anton": "St. Anton area pieces that need a climb back of more than 25 m by this checker's count, though they join St. Anton on the map; left for a look (2026-11-23)",
   "Andy's Double Gold": "St. Anton area pieces that need a climb back of more than 25 m by this checker's count, though they join St. Anton on the map; left for a look (2026-11-23)",

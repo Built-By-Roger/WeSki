@@ -7,7 +7,9 @@
   "Sleeping Beauty Glades": "2026-11-23 AI pass: not looked at in this pass (no trail-map reading yet for this mountain); left as the gate accepted it",
   "Alberta Peak": "2026-11-23 AI pass: hike-to summit above the Alberta lift top (2026 trail map); OpenStreetMap draws no bootpack"
  },
- "dead_end": {},
+ "dead_end": {
+  "Alberta Peak": "the only way on is a straight line the map build made, too steep or too high for directions (#657); look for the real way on the resort's map (2026-12-23)"
+ },
  "outside_core": {},
  "lift_end": {},
  "uphill": {},

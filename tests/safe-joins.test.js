@@ -7,14 +7,14 @@ import { overWarning } from '../src/routesteps.js';
 // checked the ground under it, so directions judge it by the terrain: its steepness and climb count against the skier.
 
 /** Two green runs down the y axis, joined by `len` metres of open ground with the heights h(0..len) below the first. */
-function hill(len, h, { level = 0, detour = false, geo = true } = {}) {
+function hill(len, h, { level = 0, detour = false, width = 900, detourLevel = level, geo = true } = {}) {
   const end = -h(len);
   const elev = (x, y) => (y >= 0 ? 1000 + y * 0.1 : y >= -len ? 1000 - h(-y) : 1000 + end + (y + len) * 0.1);
   const at = (x, y) => [x, y, elev(x, y)];
-  const nodes = [at(0, 400), at(0, 0), at(0, -len), at(0, -len - 400), at(900, 0), at(900, -len)];
+  const nodes = [at(0, 400), at(0, 0), at(0, -len), at(0, -len - 400), at(width, 0), at(width, -len)];
   const edges = [[0, 1, 'p', 0], [1, 2, 'x', -1], [2, 3, 'p', 1], ...(detour ? [[1, 4, 'p', 2], [4, 5, 'p', 2], [5, 2, 'p', 2]] : [])].map(([a, b, k, r]) => ({
     a, b, k, r, bi: false, len: Math.hypot(nodes[a][0] - nodes[b][0], nodes[a][1] - nodes[b][1]), pts: [...nodes[a].slice(0, 2), ...nodes[b].slice(0, 2)] }));
-  const trails = ['Upper', 'Lower', 'Way Round'].map((name, id) => ({ id, name, d: level }));
+  const trails = ['Upper', 'Lower', 'Way Round'].map((name, id) => ({ id, name, d: id === 2 ? detourLevel : level }));
   const R = { trails, lifts: [], pois: [], graph: { nodes, edges } };
   return { R, router: new Router(R, geo ? { elev } : null) };
 }
@@ -75,6 +75,29 @@ describe('a short steep ski join, as where a lift ends beside its run (#657)', (
     const r = go(hill(60, slope(30), { detour: true }), 1);
     expect(r.steps.map((s) => s.name)).toEqual(['Upper', 'Way Round', 'Lower']);
     expect(r.over).toEqual([]);
+  });
+});
+
+describe('a ski join never sends anyone down harder runs than before (#657)', () => {
+  const names = (r) => r.steps.map((s) => s.name);
+  it('a short steep one is skied with the warning, rather than a run above the limit to get round it', () => {
+    const r = go(hill(60, slope(30), { detour: true, width: 200, detourLevel: 1 }), 0);
+    expect(names(r)).toEqual(['Upper', null, 'Lower']);
+    expect(r.over.map((s) => s.kind)).toEqual(['join']);
+  });
+  it('one that is walked is walked, rather than a run above the limit to get round it', () => {
+    const r = go(hill(100, (s) => -s * 0.3, { detour: true, width: 60, detourLevel: 1 }), 0);
+    expect(kinds(r)).toEqual(['ski', 'walk', 'ski']);
+    expect(r.over).toEqual([]);
+  });
+  it('but where the join is closed to the skier, the harder run is the way', () => {
+    const r = go(hill(60, slope(37), { detour: true, width: 200, detourLevel: 1 }), 0);
+    expect(names(r)).toContain('Way Round');
+    expect(kinds(r)).not.toContain('join');
+  });
+  it('and a harder run of the same length is not taken for an easier one above the limit', () => {
+    const h = hill(60, slope(30), { level: 1, detour: true, width: 40, detourLevel: 2 });
+    expect(names(go(h, 0))).toEqual(['Upper', null, 'Lower']);
   });
 });
 

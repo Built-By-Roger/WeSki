@@ -296,14 +296,17 @@ export class Router {
     if (e.k === 'x') {
       const j = this._join(e), levels = j.d - (opts.maxDiff ?? 3), climb = rev ? j.down : j.up;
       if (j.cliff || (levels > 0 && e.len > JOIN_NEAR && j.d > j.runs)) return null;
-      if (rev && !e.bi) return effort(len, (Math.max(za - zb, climb) * len) / (e.len || 1), T);
+      if (rev && !e.bi) {
+        const m = effort(len, (Math.max(za - zb, climb) * len) / (e.len || 1), T);
+        return m && opts.easyJoins ? effort(len, ((za - zb) * len) / (e.len || 1), T) : m;
+      }
       if (climb > Math.max(3, 0.05 * Math.min(e.len, 110))) {   // more than 3 to 5.5 m of climb is not skiing: a walk, or not used
         if (climb > JOIN_WALK_UP || climb > Math.max(JOIN_WALK_STEEP_UP, JOIN_WALK_GRADE * e.len)) return null;
         const up = (climb * len) / e.len, t = len / WALK_SPEED + up * WALK_CLIMB;
-        return { t, c: t, up, band: -1, foot: true };
+        return opts.easyJoins ? { t, c: len / LINK_SPEED, up: 0, band: -1 } : { t, c: t, up, band: -1, foot: true };
       }
       const t = len / LINK_SPEED;
-      return { t, c: t * this._penalty(levels), up: 0, band: -1 };
+      return { t, c: opts.easyJoins ? t : t * this._penalty(levels), up: 0, band: -1 };
     }
     // a trail
     const d = this.resort.trails[e.r].d, levels = this.level(e.r) - (opts.maxDiff ?? 3);
@@ -369,7 +372,18 @@ export class Router {
     return free.ok ? { ok: false, reason: 'no_route_closures' } : res;
   }
 
+  /**
+   * The best way that keeps off joins above the limit and off walks, unless that takes the skier down more metres of
+   * harder runs than going over the join would: then the join is used, with its warning (#657).
+   */
   _withinClimb(from, to, opts) {
+    const a = this._withinCap(from, to, opts);
+    if (!a.ok || !a.hard.some(Boolean)) return a;
+    const b = this._withinCap(from, to, { ...opts, easyJoins: true });
+    return b.ok && harder(a, b) ? b : a;
+  }
+
+  _withinCap(from, to, opts) {
     const cap = (TOLERANCE[opts.tol] || TOLERANCE.normal).cap, quickest = this._route(from, to, opts, 'quick');
     if (!quickest.ok || quickest.climb <= cap) return quickest;
     const capped = this._route(from, to, opts, 'capped', cap);
@@ -489,12 +503,13 @@ export class Router {
       at = p.from;
     }
     parts.reverse();
-    return this._describe(parts, opts);
+    return this._describe(parts, { ...opts, easyJoins: false });
   }
 
   _describe(parts, opts) {
     const pts = [];
     const steps = [], max = opts.maxDiff ?? 3;
+    const hard = [0, 0, 0, 0];   // metres on runs harder than the limit, then harder than each level above it
     let dist = 0, vertDown = 0, vertUp = 0, time = 0, climb = 0;
     const walk = [];   // the parts done on foot, drawn in their own colour
     const add = (seg) => { for (let i = pts.length ? 2 : 0; i < seg.length; i++) pts.push(seg[i]); };
@@ -528,6 +543,7 @@ export class Router {
       let m = this.leg(e, rev, len, opts) || { t: len / LINK_SPEED, up: 0, band: -1 };
       if (riding) m = { ...m, t: m.t - this.waitOf(e.r, opts) };   // already on it: no queue
       time += m.t; climb += m.up;
+      if (e.k === 'p') hard.forEach((_, i) => { if (this.level(e.r) > max + i) hard[i] += len; });
       const last = steps[steps.length - 1];
       if (e.k === 'v') push('cross', null, -1, -1, len, m, seg);
       else if (e.k === 'p' && rev) push('up', this.resort.trails[e.r].name || 'the trail', e.r, this.resort.trails[e.r].d, len, m, seg);
@@ -559,7 +575,7 @@ export class Router {
       s.turn = i ? turnAt(pts, s.i0) : 0;   // degrees, + = right, - = left
     });
     const over = list.filter((s) => s.over);
-    return { ok: true, time, dist, pts, walk, steps: list, vertDown, vertUp, climb, over, overNow: !!list[0]?.over };
+    return { ok: true, time, dist, pts, walk, steps: list, vertDown, vertUp, climb, over, hard, overNow: !!list[0]?.over };
   }
 
   _z(e, along) {
@@ -567,6 +583,9 @@ export class Router {
     return za + (zb - za) * (e.len ? along / e.len : 0);
   }
 }
+
+/** Does route a have more metres than b on runs above the limit, or above any harder level? */
+function harder(a, b) { return a.hard.some((m, i) => m > b.hard[i] + 1); }
 
 /** Change of heading (degrees, + = right) where a route line passes index i: ~30 m in, ~40 m out. */
 function turnAt(pts, i) {
