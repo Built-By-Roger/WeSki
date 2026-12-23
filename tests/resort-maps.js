@@ -5,6 +5,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
 import { loadResort } from './helpers.js';
 import { Router } from '../src/routing.js';
+import { harderThanBefore } from './join-trips.js';
 
 export const PARTS = 6;
 
@@ -54,6 +55,7 @@ export function testMountains(part) {
           }
         }
         expect(bad).toEqual([]);
+        expect(harderThanBefore(router)).toEqual([]);
         // every run confirmed against the resort's own list can be reached: its top is on the lift network
         {
           const { nodes, edges } = resort.graph, adj = new Map();

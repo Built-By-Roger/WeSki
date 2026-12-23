@@ -1,7 +1,9 @@
 {
- "checked": "2026-11-23",
+ "checked": "2026-12-23",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
- "unreachable": {},
+ "unreachable": {
+  "Cutthroat": "the only way in is a straight line the map build made (Divine Line to Cutthroat, 39 m, falls 32 m, over 35 degrees on average), closed for directions (#657); look for the real way on the resort's map (2026-12-23)"
+ },
  "dead_end": {},
  "outside_core": {},
  "lift_end": {},

@@ -1,7 +1,11 @@
 {
- "checked": "2026-11-24",
+ "checked": "2026-12-23",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
- "unreachable": {},
+ "unreachable": {
+  "Rustler": "the only way in is a straight line the map build made (Big Bowl to Ship Rocks, 354 m, dips and climbs back 66 m), closed for directions (#657); look for the real way on the resort's map (2026-12-23)",
+  "Upper Sundance": "the only way in is a straight line the map build made (Big Bowl to Ship Rocks, 354 m, dips and climbs back 66 m), closed for directions (#657); look for the real way on the resort's map (2026-12-23)",
+  "Ship Rocks": "the only way in is a straight line the map build made (Big Bowl to Ship Rocks, 354 m, dips and climbs back 66 m), closed for directions (#657); look for the real way on the resort's map (2026-12-23)"
+ },
  "dead_end": {},
  "outside_core": {},
  "lift_end": {},

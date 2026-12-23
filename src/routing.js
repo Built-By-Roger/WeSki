@@ -42,6 +42,7 @@ const JOIN_STEEP = [14, 22, 35, 45];   // steepest degrees that go with a green,
 const JOIN_FREE = 25;        // shorter than this is the width of a run: not judged
 const JOIN_TOLD = 50;        // longer than this it is a step of its own in the directions
 const JOIN_NEAR = 150;       // as far as the build joins a lift end to a run: a longer one is not used above the skier's limit
+const JOIN_BLUE = 300;       // but a blue one stays open to a green skier up to here, or between two pieces of one run
 const JOIN_WALK_UP = 60;     // metres: a join that climbs is a walk up to this height (a ridge to a hike-to bowl) ...
 const JOIN_WALK_GRADE = 0.35;   // ... and this grade, and not used beyond,
 const JOIN_WALK_STEEP_UP = 20;  // but this many metres may be steeper: up to a station beside a run or lift
@@ -154,7 +155,7 @@ export class Router {
    *  on the way forwards and backwards, runs the level of the runs it joins (the harder of its two ends). */
   _join(e) {
     if (e.join) return e.join;
-    if (e.len < JOIN_FREE) return (e.join = { d: 0, up: 0, down: 0, runs: 0 });
+    if (e.len < JOIN_FREE) return (e.join = { d: 0, up: 0, down: 0, runs: 0, near: true });
     const { z, len } = this.geo ? this._profile(e.pts[0], e.pts[1], e.pts.at(-2), e.pts.at(-1))
       : { z: [this.nodes[e.a][2], this.nodes[e.b][2]], len: e.len };
     const n = z.length - 1, span = Math.min(3, n);   // about 24 m, so that one bump does not count as a slope
@@ -165,7 +166,9 @@ export class Router {
     const runs = Math.max(0, ...[e.a, e.b].map((n) => Math.min(...this.out[n].map((o) => this.edges[o.e])
       .filter((o) => o.k === 'p').map((o) => this.level(o.r)))).filter(Number.isFinite));
     const cliff = (Math.atan(Math.abs(z[n] - z[0]) / len) * 180) / Math.PI > JOIN_STEEP[2];
-    return (e.join = { d: d < 0 ? JOIN_STEEP.length : d, cliff, up, down, runs });
+    const [from, to] = [e.a, e.b].map((n) => this.out[n].map((o) => this.edges[o.e]).filter((o) => o.k === 'p').map((o) => this.resort.trails[o.r].name));
+    const near = e.len <= JOIN_NEAR || (d >= 0 && d <= 1 && (e.len <= JOIN_BLUE || from.some((name) => name && to.includes(name))));
+    return (e.join = { d: d < 0 ? JOIN_STEEP.length : d, cliff, up, down, runs, near });
   }
 
   /** Effort of crossing open ground along a profile, in the given direction. */
@@ -295,7 +298,7 @@ export class Router {
     }
     if (e.k === 'x') {
       const j = this._join(e), levels = j.d - (opts.maxDiff ?? 3), climb = rev ? j.down : j.up;
-      if (j.cliff || (levels > 0 && e.len > JOIN_NEAR && j.d > j.runs)) return null;
+      if (j.cliff || (levels > 0 && !j.near && j.d > j.runs)) return null;
       if (rev && !e.bi) {
         const m = effort(len, (Math.max(za - zb, climb) * len) / (e.len || 1), T);
         return m && opts.easyJoins ? effort(len, ((za - zb) * len) / (e.len || 1), T) : m;

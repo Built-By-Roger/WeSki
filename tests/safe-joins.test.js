@@ -7,14 +7,14 @@ import { overWarning } from '../src/routesteps.js';
 // checked the ground under it, so directions judge it by the terrain: its steepness and climb count against the skier.
 
 /** Two green runs down the y axis, joined by `len` metres of open ground with the heights h(0..len) below the first. */
-function hill(len, h, { level = 0, detour = false, width = 900, detourLevel = level, geo = true } = {}) {
+function hill(len, h, { level = 0, detour = false, width = 900, detourLevel = level, names = ['Upper', 'Lower'], geo = true } = {}) {
   const end = -h(len);
   const elev = (x, y) => (y >= 0 ? 1000 + y * 0.1 : y >= -len ? 1000 - h(-y) : 1000 + end + (y + len) * 0.1);
   const at = (x, y) => [x, y, elev(x, y)];
   const nodes = [at(0, 400), at(0, 0), at(0, -len), at(0, -len - 400), at(width, 0), at(width, -len)];
   const edges = [[0, 1, 'p', 0], [1, 2, 'x', -1], [2, 3, 'p', 1], ...(detour ? [[1, 4, 'p', 2], [4, 5, 'p', 2], [5, 2, 'p', 2]] : [])].map(([a, b, k, r]) => ({
     a, b, k, r, bi: false, len: Math.hypot(nodes[a][0] - nodes[b][0], nodes[a][1] - nodes[b][1]), pts: [...nodes[a].slice(0, 2), ...nodes[b].slice(0, 2)] }));
-  const trails = ['Upper', 'Lower', 'Way Round'].map((name, id) => ({ id, name, d: id === 2 ? detourLevel : level }));
+  const trails = [...names, 'Way Round'].map((name, id) => ({ id, name, d: id === 2 ? detourLevel : level }));
   const R = { trails, lifts: [], pois: [], graph: { nodes, edges } };
   return { R, router: new Router(R, geo ? { elev } : null) };
 }
@@ -56,6 +56,35 @@ describe('a long made-up ski join counts with its own steepness (#657)', () => {
     const r = steep.router.route({ x: 0, y: -150 }, { node: 3 }, upTo(0));
     expect(r.ok).toBe(true);
     expect(kinds(r)).toEqual(['offwalk', 'ski']);
+  });
+});
+
+describe('a long blue ski join and a green skier (#657)', () => {
+  // as at Bansko (286 m) and Hintertux (two pieces of one run): green runs, joined by ground just over the green 14 degrees
+  const blue = (len, more) => go(hill(len, slope(18), more), 0);
+  it('stays open up to 300 m, with the warning', () => {
+    const r = blue(295);
+    expect(kinds(r)).toEqual(['ski', 'join', 'ski']);
+    expect(r.over.map((s) => s.kind)).toEqual(['join']);
+  });
+  it('is closed beyond 300 m', () => {
+    expect(blue(305)).toMatchObject({ ok: false, reason: 'no_route' });
+  });
+  it('is open at any length between two pieces of the same named run, not between two without a name', () => {
+    expect(blue(400, { names: ['Upper', 'Upper'] }).ok).toBe(true);
+    expect(blue(400, { names: ['', ''] }).ok).toBe(false);
+  });
+  it('is closed when 50 m of it are steeper than blue, whatever the average', () => {
+    // 250 m; the 50 m in the middle at the given steepness, the rest at 6 %
+    const bank = (deg) => hill(250, (s) => 0.06 * s + Math.min(50, Math.max(0, s - 100)) * (Math.tan((deg * Math.PI) / 180) - 0.06));
+    expect(go(bank(21), 0).ok).toBe(true);
+    expect(go(bank(24), 0).ok).toBe(false);
+    expect(go(hill(250, slope(24), { names: ['Upper', 'Upper'] }), 0).ok).toBe(false);
+  });
+  it('is not chosen where a green way round is there', () => {
+    const r = blue(200, { detour: true, width: 200 });
+    expect(r.steps.map((s) => s.name)).toEqual(['Upper', 'Way Round', 'Lower']);
+    expect(r.over).toEqual([]);
   });
 });
 

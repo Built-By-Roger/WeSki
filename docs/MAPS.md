@@ -102,7 +102,9 @@ level: up to 14° counts as green, 22° blue, 35° black, 45° double black.
 - Longer than 150 m and above both the skier's limit and the runs it connects: not used. Shorter, or between runs that
   are as hard: used only when nothing else works, with the "above your limit" warning. Another way that has more metres
   on runs above the limit, or above any harder level, does not count as one that works: a join may add ground above the
-  limit, it never sends anyone down harder runs (`tests/safe-joins-maps.test.js` checks this on every downloaded map).
+  limit, it never sends anyone down harder runs (`tests/join-trips.js` checks this on every downloaded map).
+- A blue join (no 24 m of it steeper than 22°) stays open to a green skier, with the warning, up to 300 m, and at any
+  length between two pieces of the same named run.
 - Averaging over 35°, more than a black run has: never used, at any length from 25 m.
 - Climbing more than a few metres on the way: a walk, up to 60 m of climb and a 35% grade (the first 20 m may be
   steeper), and not used beyond.
