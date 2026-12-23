@@ -173,5 +173,42 @@ class PathJoins(unittest.TestCase):
                 self.join(**{k: " "})
 
 
+class JoinLevels(unittest.TestCase):
+    """join_levels: a join that is a real way, but harder than the terrain shows."""
+    def level(self, level=3, **over):
+        m = mountain()
+        join_edits.join_levels([{**ENTRY, "level": level, **over}], *m, same)
+        return m[1]
+
+    def test_writes_the_level_on_that_join_only(self):
+        want = mountain()[1]
+        want[4]["d"] = 3
+        self.assertEqual(self.level(), want)
+
+    def test_stops_when_the_join_is_not_there(self):
+        with self.assertRaisesRegex(SystemExit, "join_levels: no made-up ski join"):
+            self.level(ends=[[7, [0, 400]], [11, [300, 200]]])
+
+    def test_takes_only_a_level_that_warns_someone(self):
+        for bad in (0, 4, "3", True, None):
+            with self.assertRaisesRegex(SystemExit, "level"):
+                self.level(bad)
+
+    def test_needs_a_reason_and_a_source(self):
+        for k in ("reason", "source"):
+            with self.assertRaisesRegex(SystemExit, k):
+                self.level(**{k: ""})
+
+    def test_apply_reads_it_from_the_config(self):
+        m = mountain()
+        join_edits.apply({"join_levels": [{**ENTRY, "level": 2}]}, *m, same, lambda n: 0)
+        self.assertEqual(m[1][4]["d"], 2)
+
+    def test_a_join_cannot_be_both_taken_out_and_given_a_level(self):
+        m = mountain()
+        with self.assertRaisesRegex(SystemExit, "join_levels"):
+            join_edits.apply({"drop_joins": [ENTRY], "join_levels": [{**ENTRY, "level": 2}]}, *m, same, lambda n: 0)
+
+
 if __name__ == "__main__":
     unittest.main()

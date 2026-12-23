@@ -105,6 +105,12 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   last, so no rule makes the join again. The build stops when a join is not found (take the entry out if the build no
   longer makes it), when reason or source is missing, and when the join is the only way between its two ends: draw or
   link the real way first. Only ski joins: a road or path is left out with `drop_ways`.
+- `join_levels` gives a ski join its own level, for one that is a real way but harder than the terrain shows:
+  `"join_levels": [{"ends": [...], "level": 3, "reason": "...", "source": "..."}]`, with ends, reason and source as in
+  `drop_joins`, and level 1 to 3. The build writes it on the join (`d` on the `x` edge). Directions that judge joins by
+  the terrain (#657) count the harder of the two, on the way down only. **An app without that change ignores the level**,
+  so do not rebuild a mountain with this key before it is released. It replaces the nameless one-point trails and short
+  guess pieces written into live copies by hand.
 - `real_ends` ["run name" or "#<way>"] lists runs that really end away from any lift (a village, a bus stop). They get
   `end: 1` in `resort.json`, for the app to say "No lift from the end of this run" (the app does not read it yet). Each
   needs its reason and source under the same name in `dead_end_notes`. That key alone does not mark a run: it also

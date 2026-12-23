@@ -2,6 +2,7 @@
 
   path_joins   a run whose end lies beside a footpath it is not joined to
   drop_joins   made-up ski joins that are not there on the mountain
+  join_levels  made-up ski joins that are a real way, but harder than the terrain shows
   real_ends    runs that really end away from any lift, for the app to say so
 
 All stop the build when they no longer fit the map, so that a rebuild never loses a correction without a word.
@@ -65,17 +66,17 @@ def path_joins(entries, runs, walks, place, height):
     return out
 
 
-def drop_joins(entries, pts, edges, trails, lifts, place):
-    """Take the listed ski joins out of `edges`. place(lon, lat) gives metres on the map."""
+def _find(key, entries, pts, edges, trails, lifts, place):
+    """The ski joins the entries name by their two ends: [(edge, entry)]. place(lon, lat) gives metres on the map."""
     touch = {}      # place on the graph: the OpenStreetMap numbers of the runs and lifts there
     for e in edges:
         if e["k"] in ("p", "l"):
             osm = str((trails if e["k"] == "p" else lifts)[e["r"]].get("osm"))
             touch.setdefault(e["a"], set()).add(osm)
             touch.setdefault(e["b"], set()).add(osm)
-    gone = []
+    found = []
     for x in entries:
-        _named("drop_joins", x, x.get("ends"))
+        _named(key, x, x.get("ends"))
         (w1, p1), (w2, p2) = x["ends"]
 
         def is_at(n, way, p):
@@ -83,9 +84,15 @@ def drop_joins(entries, pts, edges, trails, lifts, place):
         hit = [e for e in edges if e["k"] == "x" and (is_at(e["a"], w1, p1) and is_at(e["b"], w2, p2)
                                                       or is_at(e["a"], w2, p2) and is_at(e["b"], w1, p1))]
         if not hit:
-            raise SystemExit(f"drop_joins: no made-up ski join between {w1} at {p1} and {w2} at {p2}. Look at the new map: "
+            raise SystemExit(f"{key}: no made-up ski join between {w1} at {p1} and {w2} at {p2}. Look at the new map: "
                              "if the join is no longer made, take the entry out; if it moved, correct the places")
-        gone += [(e, x) for e in hit]
+        found += [(e, x) for e in hit]
+    return found
+
+
+def drop_joins(entries, pts, edges, trails, lifts, place):
+    """Take the listed ski joins out of `edges`."""
+    gone = _find("drop_joins", entries, pts, edges, trails, lifts, place)
     ids = {id(e) for e, _ in gone}
     edges[:] = [e for e in edges if id(e) not in ids]
     for e, x in gone:
@@ -96,6 +103,15 @@ def drop_joins(entries, pts, edges, trails, lifts, place):
                                  "Draw or link the real way first (extra_trails, links)")
     if entries:
         print(f"ski joins taken out by hand: {len(ids)} ({len(entries)} entries)")
+
+
+def join_levels(entries, pts, edges, trails, lifts, place):
+    """Write the level given by hand ("d") on the listed ski joins, for the directions to count and warn with."""
+    for x in entries:
+        if type(x.get("level")) is not int or not 1 <= x["level"] <= 3:
+            raise SystemExit(f"join_levels {x.get('ends')}: level must be 1, 2 or 3, not {x.get('level')!r}")
+    for e, x in _find("join_levels", entries, pts, edges, trails, lifts, place):
+        e["d"] = max(e.get("d", 0), x["level"])
 
 
 def mark_real_ends(names, notes, edges, trails, height):
@@ -117,4 +133,5 @@ def mark_real_ends(names, notes, edges, trails, height):
 
 def apply(cfg, pts, edges, trails, lifts, place, height):
     drop_joins(cfg.get("drop_joins", []), pts, edges, trails, lifts, place)
+    join_levels(cfg.get("join_levels", []), pts, edges, trails, lifts, place)
     mark_real_ends(cfg.get("real_ends", []), cfg.get("dead_end_notes", {}), edges, trails, height)
