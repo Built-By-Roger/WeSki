@@ -133,6 +133,11 @@ with no symbol of their own take the area's rating. Kids' adventure trails and t
 leave them out rather than guessing. The checker only applies a rating listed for "Lower X" to a map run called
 "Lower X", never to "X" or "Upper X".
 
+**Quebec maps in French:** go by the sign, not the word. Facile is a green circle (0), difficile a blue square (1), très
+difficile a black diamond (2) and extrême a double black diamond (3), so "difficile" is blue there, not black. On
+2026-12-23 Mont-Bellevue was shown black for a short time because of that mix-up. Exception: Ski Mont Blanc writes facile, inter,
+diff, expert, and its "diff" has the black diamond. Look at the sign in the map's own key every time.
+
 ## Feeds
 
 mtnpowder.com feed ids with trail lists (for future resorts): Stratton 1, Snowshoe 2, Blue 3, Tremblant 4, Winter Park 5,

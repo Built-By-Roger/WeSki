@@ -703,7 +703,7 @@ checks again, merge at once. With these builds the resorts and connections tests
 | hafjell | ne2 | d5a704c7b3ce | preview/data | 64dd06e807f3 |
 | hemavan | ne1 | 7a9f9ec17d88 | preview/data | 75c64471d2ed |
 | heuberg-arena-walmendingerhorn | ne1 | 548aca71b988 | preview/data | c34fbeafbda0 |
-| hochkossen-unterberghorn | ny | 2c8deb3e1702 | preview/data | 15324baf32d1 |
+| hochkossen-unterberghorn | ny | 2c8deb3e1702 | preview/data | e284048d92fc |
 | hornerbahn-bolsterlang | ny | 66796b8997de | preview/data | 87bb24313a21 |
 | kiroro | ne2 | c339bd1147d6 | preview/data | e52f77d155f5 |
 | kittelfjall | ny | b9ad32bc0d09 | preview/data | f8b68af4554a |
@@ -718,7 +718,7 @@ checks again, merge at once. With these builds the resorts and connections tests
 | planai-hochwurzen | ne1 | cfe29741775e | preview/data | faec953fc60a |
 | resort-hebei-504760 | ny | 3fbc7b1710c1 | preview/saved | 8bb801bebe74 |
 | resort-leningrad | ny | a810c5d7fa63 | preview/data | 9637bd21065c |
-| roc-d-enfer | ne2 | 6199d5b6ff80 | preview/data | 627fa3c15cc7 |
+| roc-d-enfer | ne2 | 6199d5b6ff80 | preview/data | be922aa65716 |
 | selwyn-snow | ny | 196cca0b2a64 | preview/data | 623ecaffc512 |
 | shymbulak | ny | bb9f7f179ba3 | preview/data | 848300bb1f7c |
 | skiarena-steibis | ny | f93e13f63a9c | preview/data | 5b19298c7061 |
@@ -729,7 +729,14 @@ Five have an older second copy in preview/saved (bansko 80267daf9b55, espace-cam
 be8cbf890bc0, hafjell 066c955dc317, roc-d-enfer 5b47ca52203d): do not push those. Their ratings and lines are the same;
 the newer copies only drop the mark "not on the resort's list" from runs that are on it, and Bansko gets six names.
 
-Two runs in these maps that get one level easier rested on a skimap.org copy. Both are now confirmed by the resort's own
+Nineteen pieces in these maps get one level easier than live, each with its source in the file (compared by colour, on
+the live maps of 2026-12-23 03:20 UTC): brandnertal Loischbahn 122579309; coronet-peak Duncan's Dance; eaglecrest Otter
+Slide; glencoe Etive Glades, Rankins Return, The Low Road, Plateau Run, Old Mugs Alley, Acsess Return Route and Corie
+Pollach Run; hemavan Hotellstråket; heuberg-arena Schöntal Piste; las-araucarias Gran Bajada; le-semnoz Dahu;
+oc-bjelasnica Olimpijski spust/cilj; roc-d-enfer Les Sapins (two pieces); skiarena-steibis Fluh; yongpyong Silver
+Paradise.
+
+Two of them rested on a skimap.org copy. Both are now confirmed by the resort's own
 map, read 2026-12-23, robots.txt open, so the waiting copies stay as they are. At the merge, put these sources in the files:
 
 - las-araucarias-formerly-llaima, Gran Bajada green: skiaraucarias.cl/wp-content/uploads/2026/06/plano.jpeg (June 2026),
