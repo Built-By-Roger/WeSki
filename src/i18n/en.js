@@ -1596,7 +1596,7 @@ export default {
   2735: "Ski school only",
   2736: "On hold",
   2737: "Expected to open",
-  2738: "Closed for the season",
+  2738: "Out of season",
   2739: "Status not clear",
   2740: "Resort reports: {0}",
   2741: "Show the resort’s closures on the map",
