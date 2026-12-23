@@ -461,3 +461,7 @@ list; "size" is the fallback.
 | 118 | Ski Civetta (`civetta`) | size | 51 | 28 | yes |
 | 119 | Folgaria, Area sciistica Folgaria (`folgaria-sciistica-folgaria`) | size | 39 | 32 | yes |
 | 120 | La Rosière (`la-rosiere`) | size | 48 | 29 | yes |
+
+Live mountains M to Z with no ratings file, checked on `claude/hand-check-ny`, from 2026-12-23: `rosskopf` (done, every named
+run agrees), `roundhill-field` (done, the resort's map is the 2018 one, one run harder), `pitztaler-gletscher` (stays as live:
+table on the resort's page, possibly fed by Intermaps, not used). The rest is not started.
