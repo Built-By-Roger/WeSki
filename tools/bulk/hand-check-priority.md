@@ -552,3 +552,8 @@ iizuna-higashi-kogen.
   - Ogna Hotaka: the resort's own site was not found.
   - Geihoku Kokusai: no site found. A search result says its last season was 2019-20 (not confirmed): look at whether
     it should be on the app at all.
+
+Last of F to L, claimed 2026-12-23 (ne2): fu-s-snow, greenpia-onuma, hakusan-senjo-onsen-seymour,
+hida-funayama-snow-arkopia, itoigawa-seaside-valley, jeunesse-kurikoma, koide, kyowa-snow-park, grollerkopf-ubersaxen,
+hagenberg, la-poya-chamonix, liftanlagen-oberwilhams, kirpichiki, fajtuv-kopec, fox-hill, immenstadt, javorinka,
+les-entremonts.
