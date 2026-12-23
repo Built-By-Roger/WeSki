@@ -132,9 +132,10 @@
   "29191124": 3,
   "97609421": 2,
   "97609436": 2,
-  "1135459798": 2
+  "1135459798": 2,
+  "829729693": 2
  },
- "way_ratings_note": "Runs 78 and 33 have pieces of two colours on the 2026-27 panorama: 78 blue by the 6er Lattenalm, red down to Lanersbach beside the Eggalmbahn; 33 one black line and red ones by the 6SB Knorren. Each OpenStreetMap piece keeps the colour it is drawn with, which matches: 78 blue: 48144042, 97474376 (Lattenalmabfahrt) and the ref-78 pieces OpenStreetMap names Eggalm Bärenroute; 78 red: 1577845605, 93658771; 33 black: 29191124; 33 red: 97609421, 97609436, 1135459798. Checked 2026-12-22.",
+ "way_ratings_note": "Runs 78 and 33 have pieces of two colours on the 2026-27 panorama: 78 blue by the 6er Lattenalm, red down to Lanersbach beside the Eggalmbahn; 33 one black line and red ones by the 6SB Knorren. Each OpenStreetMap piece keeps the colour it is drawn with, which matches: 78 blue: 48144042, 97474376 (Lattenalmabfahrt) and the ref-78 pieces OpenStreetMap names Eggalm Bärenroute; 78 red: 1577845605, 93658771; 33 black: 29191124; 33 red: 97609421, 97609436, 1135459798. Checked 2026-12-22. 829729693: unnamed and not on the resort's list; 175 of its 383 m lie on the red Penken Standard (331853332), so the whole line is red as a guess until a rebuild cuts it (double-lines-ne2.md, 2026-12-23).",
  "lifts": [
   "150er Tux",
   "4er Lärchwald-Express",
@@ -180,5 +181,19 @@
   "Übungsland Penken",
   "Übungslift Ahorn"
  ],
- "lifts_note": "every lift named on the panorama, in the map's spelling (6SB Knorren is OpenStreetMap's 6er Knorren, 10er Finkenberg its Finkenberger Almbahn I, 8er Finkenberg its II, and so on)"
+ "lifts_note": "every lift named on the panorama, in the map's spelling (6SB Knorren is OpenStreetMap's 6er Knorren, 10er Finkenberg its Finkenberger Almbahn I, 8er Finkenberg its II, and so on)",
+ "unconfirmed": {
+  "829729693": "175 of its 383 m lie on the red Penken Standard (331853332)"
+ },
+ "changes": [
+  {
+   "run": "(unnamed)",
+   "way": "829729693",
+   "from": 1,
+   "to": 2,
+   "source": "position on the live map: on Penken Standard (331853332), red",
+   "date": "2026-12-23",
+   "method": "harder only, marked as a guess"
+  }
+ ]
 }

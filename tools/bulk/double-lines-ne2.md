@@ -27,9 +27,20 @@ Combe du Mottet; look at the resort's map at the rebuild.
 
 So that a rebuild keeps them: anzere in its ratings file; planai-hochwurzen, rifflsee and whistler-blackcomb are written by `do_merge.py`, because other branches changed those files; skilift-altenberg has no ratings file, so its config leaves the green copy out at the next rebuild (look at the join between the two red lines then).
 
-## Open: a line without a listed level that lies on a harder run for part of its way
+## Partly on a harder run: raised
 
-Not changed. The clean answer is to cut the line at the next rebuild. Until then directions can use the easier line on the shared part.
+Unnamed, not on the resort's list, more than a third of the way on a red run: the whole line is red now, marked as a guess.
+
+| mountain | line | length | shared | on | was | now |
+| --- | --- | --- | --- | --- | --- | --- |
+| mayrhofen-hippach | 829729693 | 383 m | 175 m | Penken Standard (331853332) | blue | red (guess) |
+| les-marecottes | 465038002 | 305 m | 120 m | Le Vélard (465038003) | blue | red (guess) |
+
+Hakuba Cortina's 1453336419 stays red although 285 of its 659 m lie on the black Warabidaira Course: red is the level the resort's own map gives it.
+
+## Partly on a harder run: to cut at the next rebuild
+
+Not changed; they wait in the rebuild queue. Until then directions can use the easier line on the shared part.
 
 | mountain | line | its level | length | shared | on | its level |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -39,7 +50,6 @@ Not changed. The clean answer is to cut the line at the next rebuild. Until then
 | 4-vallees-verbier-la-tzoumaz-nendaz-veys | Moneyeu (130309764) | blue | 2218 m | 215 m | Pissevache (256810884) | red |
 | le-grand-domaine | Passage de la Cascade (662888687) | blue | 629 m | 175 m | Lanchettes (1221952337) | red |
 | mammoth | Saint Moritz (87096639) | green | 737 m | 225 m | Mambo (87096658) | blue |
-| mayrhofen-hippach | unnamed 829729693 | blue | 383 m | 175 m | Penken Standard (331853332) | red |
 | roccaraso-rivisondoli | unnamed 767912672 | blue | 1231 m | 215 m | Paradiso (776931422) | red |
 | three-summits | Wildside Cat Track (1357899169) | blue | 941 m | 255 m | Central to West Upper Crossover (391450591) | black |
 | three-summits | Wildside Cat Track (1357899169) | blue | 941 m | 80 m | unnamed 1464263524 | black |
@@ -49,9 +59,7 @@ Not changed. The clean answer is to cut the line at the next rebuild. Until then
 | brandnertal-brand-burserberg (waiting rebuild) | unnamed 47460764 | blue | 1846 m | 285 m | unnamed 31693250 | red |
 | riesneralm-donnersbachwald | unnamed 398009943 | blue | 5424 m | 300 m | Familienschuss (100071738) | red |
 | kreischberg | unnamed 404709495 | blue | 1101 m | 380 m | unnamed 404709535 | red |
-| hakuba-cortina | unnamed 1453336419 | red | 659 m | 285 m | Warabidaira Course (454962214) | black |
 | nax-mont-noble | Baby Dzorniva (918328530) | blue | 202 m | 90 m | La Pastorale (524504409) | red |
-| les-marecottes | unnamed 465038002 | blue | 305 m | 120 m | Le Vélard (465038003) | red |
 
 ## Left as they are: two named runs that share a stretch
 
