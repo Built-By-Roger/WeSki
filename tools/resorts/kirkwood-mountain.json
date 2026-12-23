@@ -149,5 +149,13 @@
  "way_names": {
   "249138285": ""
  },
- "way_names_note": "OSM's 'Shaffers Chute' is not named on the resort's map (2025-26 and 2025): the name is dropped and the piece kept as an unnamed link (keep_ways), because Saddle Chute and Cliff Chute run out over it into Wagon Wheel Bowl."
+ "way_names_note": "OSM's 'Shaffers Chute' is not named on the resort's map (2025-26 and 2025): the name is dropped and the piece kept as an unnamed link (keep_ways), because Saddle Chute and Cliff Chute run out over it into Wagon Wheel Bowl.",
+ "split_ways": {
+  "249120428": [
+   [-120.050095, 38.665092],
+   "Upper Devil's Draw",
+   ""
+  ]
+ },
+ "split_ways_note": "Devil's Draw is one line for two runs of the resort: Upper Devil's Draw (black) and Devil's Draw (blue). Cut at the junction with Happiness is, a blue run whose way down is the lower part (2026-12-23). The exact place where the resort's sign changes is not known; it is above this junction or at it, so the harder sign may reach a little too far."
 }

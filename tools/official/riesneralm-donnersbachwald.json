@@ -1,5 +1,5 @@
 {
- "source": "Intermaps piste map data (winter.intermaps.com/riesneralm/data?lang=de, the interactive map on the resort's website): every slope with number, name and colour (ski routes stored as ski route)",
+ "source": "no permitted source (looked for on 2026-12-22): the resort shows its list of pistes only after a cookie consent and its region only through a third-party map service; neither was used. The names and colours below are those of our live map, first taken from that service, and stay unchanged until the resort's own list or map can be read",
  "fetched": "2026-12-15",
  "scheme": "colour",
  "runs": {
@@ -60,5 +60,6 @@
   "6er Schwung": "11 6er Schwung",
   "Panoramaabfahrt": "5 Panorama-Abfahrt"
  },
- "map_names_note": "OpenStreetMap spells these runs differently (map name: the resort's name); each pair checked by hand"
+ "map_names_note": "OpenStreetMap spells these runs differently (map name: the resort's name); each pair checked by hand",
+ "partial": "nothing checked against a permitted source of the resort"
 }

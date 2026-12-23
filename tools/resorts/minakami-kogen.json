@@ -41,5 +41,16 @@
  ],
  "isolated_notes": {
   "第3ロマンス": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "split_ways": {
+  "503238153": [
+   [
+    139.080013,
+    36.861743
+   ],
+   "",
+   "かもしかコース"
+  ]
+ },
+ "split_ways_note": "503238153 8 かもしかコース: green course 8 below the joint with the switchback run 503238150, at 898 m; cut 27 m below it. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built minakami-kogen\" after the rebuild."
 }

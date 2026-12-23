@@ -1,6 +1,6 @@
 {
- "source": "Folgarida-Marilleva 2026-27 ski map (Skiarea Madonna di Campiglio, skimap.org map 49723, files.skimap.org/nee50od5ivs143q1eawrvqrlhy5u.pdf, made 2026-11-20), runs table 1 to 40 with colour dots, read by hand 2026-12-22",
- "fetched": "2026-12-22",
+ "source": "the ski area's own live piste list, www.ski.it/it/live/piste (typed list with the level of each run), read 2026-12-23; 34 of 34 runs agree with it. The rest from: Folgarida-Marilleva 2026-27 ski map (Skiarea Madonna di Campiglio, skimap.org map 49723, files.skimap.org/nee50od5ivs143q1eawrvqrlhy5u.pdf, made 2026-11-20), runs table 1 to 40 with colour dots, read by hand 2026-12-22",
+ "fetched": "2026-12-23",
  "scheme": "colour",
  "runs": {
   "Azzurra": 1,

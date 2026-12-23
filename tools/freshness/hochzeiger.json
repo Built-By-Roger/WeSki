@@ -2,21 +2,21 @@
  "id": "hochzeiger",
  "name": "Hochzeiger",
  "trail_map": {
-  "season": null,
+  "season": "2024-25",
   "year": null,
-  "source": "Hochzeiger interactive map data (winter.intermaps.com/hochzeiger/data): piste number, name and difficulty, ski routes",
+  "source": "Hochzeiger's own piste list (hochzeiger.com, piste status page: number, name, level) and its own map of 2024-25",
   "url": null,
   "skimap_area": "636",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Hochzeiger interactive map data (winter.intermaps.com/hochzeiger/data): piste number, name and difficulty, ski routes",
-  "fetched": "2026-12-15"
+  "source": "Hochzeiger's own piste list (hochzeiger.com, piste status page: number, name, level) and its own map of 2024-25",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)"

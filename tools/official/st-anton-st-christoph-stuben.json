@@ -1,6 +1,6 @@
 {
- "source": "Ski Arlberg interactive piste map data (winter.intermaps.com/skiarlberg/data?lang=de, the map on skiarlberg.at): every slope with number, name and colour (blue, red, black; yellow and orange ski routes stored as ski route)",
- "fetched": "2026-11-24",
+ "source": "Ski Arlberg's own slope list, skiarlberg.at/en/live-info/ski-runs (all regions, 205 entries; the St. Anton page lists 81): every slope with number, name, type and difficulty (easy blue, medium difficulty red, challenging black, ski route and extreme ski route stored as ski route)",
+ "fetched": "2026-12-22",
  "scheme": "colour",
  "runs": {
   "1 Rendl - Talabfahrt": 2,
@@ -149,7 +149,6 @@
   "308 Falken": 4,
   "309 Älpele (Dorf Schröcken)": 4,
   "31 Stallmähder - Fang": 1,
-  "310 Nesslegg - Schröcken": 4,
   "32 Eisfall": 4,
   "33 Nasserein": 2,
   "34 Fang": 3,
@@ -195,7 +194,6 @@
   "90 Mattunjoch": 4,
   "91 Knoppenkar": 4,
   "92 Vallugagrat": 2,
-  "Paulis Abenteuerland": 1,
   "Piste Angerlift": 1,
   "Piste Fun Slope": 1,
   "Piste Kindlisfeldlift": 1,
@@ -204,7 +202,8 @@
   "Piste Nassereinlift": 1,
   "Piste Rauzlift": 1,
   "Piste Walchlift": 1,
-  "Piste Übungslifte Gampen I + II": 1
+  "Piste Übungslifte Gampen I + II": 1,
+  "307 Skiroute": 4
  },
  "blue_black": [],
  "numbers": {
@@ -395,8 +394,7 @@
   "305": 4,
   "307": 4,
   "308": 4,
-  "309": 4,
-  "310": 4
+  "309": 4
  },
  "lifts": [
   "Galzigbahn",
@@ -439,8 +437,8 @@
   "Flexenbahn",
   "Übungslift St. Christoph"
  ],
- "lifts_source": "winter.intermaps.com/skiarlberg/data (lifts), lift numbers removed, fetched 2026-11-24",
- "numbers_note": "numbers whose pieces carry different colours are matched by name only: 103, 226",
+ "lifts_source": "skiarlberg.at/en/live-info/cable-cars-lifts, 2026-12-22 (38 lifts for St. Anton; Flexenbahn is on its list for Lech and Zürs)",
+ "numbers_note": "numbers whose pieces carry different difficulties are matched by name only: 103 (listed twice, easy and medium: the harder, red, is kept) and 226 (piste and ski route)",
  "lifts_note": "Ski Arlberg's map also lists the lifts of Lech, Zürs, Warth and Schröcken (a separate part of Ski Arlberg reached by the Flexenbahn from Alpe Rauz, not drawn on this map); they are left off this list: Bergbahn Lech-Oberlech, Rüfikopfbahn I, Rüfikopfbahn II, Rotschrofenbahn, Schlegelkopfbahn II, Schlosskopfbahn, Schlegelkopfbahn I, Seekopfbahn, Zürserseebahn, Hasensprungbahn, Hexenbodenbahn, Kriegerhornbahn, Petersbodenbahn, Trittalpbahn, Babylift Zürs, Balmengratlift, Hinterwieslift, Schafalplift, Schüttbodenlift, Superbabylift, Übungslift Flühen, Übungslift Oberlech, Steinmähderbahn, Muggengratbahn, Weibermahdbahn, Auenfeldjet, Übungshangbahn, Trittkopfbahn I, Trittkopfbahn II, Madlochbahn, Zugerbergbahn, Salober-Jet, Sonnen-Jet, Wartherhorn-Express, Jägeralp-Express, Sonnencruiser, Steffisalp-Express, Hochalpbahn, Wannenkopfbahn (Übungslift), Ski-Schaukel-Falken (Körbersee), Ski-Schaukel-Falken (Spielboden), Kuchlbahn, Karhornbahn, Körbliftle, Kitzeliftle (Übungslift), Dorfbahn Warth",
  "elsewhere": {
   "120 Hexenboden Standard": "Lech, Zürs, Warth or Schröcken: the other part of Ski Arlberg (runs 120 and up), reached by the Flexenbahn from Alpe Rauz; not drawn on this map",
@@ -563,14 +561,13 @@
   "307 Sichelmahd": "Lech, Zürs, Warth or Schröcken: the other part of Ski Arlberg (runs 120 and up), reached by the Flexenbahn from Alpe Rauz; not drawn on this map",
   "308 Falken": "Lech, Zürs, Warth or Schröcken: the other part of Ski Arlberg (runs 120 and up), reached by the Flexenbahn from Alpe Rauz; not drawn on this map",
   "309 Älpele (Dorf Schröcken)": "Lech, Zürs, Warth or Schröcken: the other part of Ski Arlberg (runs 120 and up), reached by the Flexenbahn from Alpe Rauz; not drawn on this map",
-  "310 Nesslegg - Schröcken": "Lech, Zürs, Warth or Schröcken: the other part of Ski Arlberg (runs 120 and up), reached by the Flexenbahn from Alpe Rauz; not drawn on this map"
+  "307 Skiroute": "Lech, Zürs, Warth or Schröcken: the other part of Ski Arlberg (runs 120 and up), reached by the Flexenbahn from Alpe Rauz; not drawn on this map"
  },
  "same_as": {
   "106 Albona": "Albona-Direkte"
  },
  "same_as_note": "The resort's name for the map run on the right (the red run from the Albonagrat down to Stuben).",
  "not_runs": {
-  "Paulis Abenteuerland": "children's adventure area at the ski school (no rating of its own)",
   "Piste Fun Slope": "a fun slope (terrain features) on the Gampen beginner area, not a separate run line"
  },
  "confirm": {

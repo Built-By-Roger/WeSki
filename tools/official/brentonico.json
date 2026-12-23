@@ -73,6 +73,15 @@
    "source": "Brentonico Ski's typed piste list (www.brentonicoski.com/it/skislopes/index, read 2026-12-22): 18 Momo, black; the map legend prints 18 Pista Momo in black too",
    "date": "2026-12-22",
    "method": "typed list, exact name, the only piste of that name; drawn as an unprepared route until now, black from the next build"
+  },
+  {
+   "run": "Momo",
+   "way": "1047165602",
+   "from": 4,
+   "to": 3,
+   "source": "the resort's typed piste list: 18 Momo, black, not a ski route",
+   "date": "2026-12-23",
+   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
   }
  ],
  "held_changes": [
@@ -100,5 +109,6 @@
    "date": "2026-12-22",
    "method": "not applied: missing from this season's typed list; ski route kept"
   }
- ]
+ ],
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }

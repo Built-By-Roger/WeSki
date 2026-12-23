@@ -234,5 +234,9 @@
  },
  "notes_trace": {
   "Sliver Lining": "2026-12-20: drawn by hand as an approximate line from the 2026-27 trail map, halfway between My Blue Heaven and Cloud Nine (extra_trails in the config); rated as the resort rates it"
- }
+ },
+ "way_ratings": {
+  "316623715": 2
+ },
+ "way_ratings_note": "316623715 is the lower part of Grizzly Paw (1445 to 1341 m). The resort's 2026-27 trail map draws that part with a black diamond 18, while its list prints 18 only as a blue square; two readers saw the black diamond (2026-12-23), so this part is black and the upper part stays blue."
 }

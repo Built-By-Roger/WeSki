@@ -1,0 +1,37 @@
+{
+ "source": "the resort's piste map kbplan.jpg and its legend on www.familienparadies-kranzberg.de, read 2026-12-23; robots.txt open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "30025106": 1,
+  "30025107": 2,
+  "30025108": 2,
+  "30027900": 2,
+  "30027921": 2,
+  "30027980": 3,
+  "113281751": 2,
+  "113281764": 2,
+  "113281765": 2,
+  "113281775": 3,
+  "1060300543": 2,
+  "30024984": 1,
+  "30025025": 2,
+  "30025026": 2,
+  "30027939": 1,
+  "113281755": 1,
+  "552908955": 0,
+  "1060300545": 2,
+  "1060300546": 2,
+  "1060300547": 2
+ },
+ "way_ratings_note": "At the Gipfellift (6) the map draws one black run from the top all the way down to the lift's base, and no red run ends there. Our black line 113281775 stops where it meets 30027980, and 30027980 is the way on to the base, so it is black. The red run right of the Wildenseelift (5) ends at the base of that lift on the map. The rest agrees: 30025107 is the red at 5, 30025106 the blue from the Sonnenhanglift (4) to 5, 30025026 the red at 4, 30025025 the red at the Korbinianlift (3), 30027939 and 113281755 the blue runs to the Luttenseelift (1), 30024984 the blue run there.",
+ "unconfirmed": {
+  "113281764": "Not drawn on the resort map: it leaves 30027980 and ends away from the lifts. Kept red as on live.",
+  "552908955": "The practice lift Schleppi (2) has a blue run on the map; kept green as on live, 94 m, for the next rebuild."
+ },
+ "changes": [
+  "30027980: red to black"
+ ],
+ "not_on_map_note": "The two blue valley runs at the Kranzberg chairlift (7) are not on our map."
+}

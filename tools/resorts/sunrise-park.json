@@ -34,5 +34,18 @@
  "terrain_shares": {
   "1m": 19.4,
   "10m": 80.6
+ },
+ "split_ways": {
+  "151385166": [
+   [
+    -109.567633,
+    33.965079
+   ],
+   "Power Line",
+   "Power Line"
+  ]
+ },
+ "drop_ways": {
+  "20151385166": "the resort's 2024-25 map (the newest on its site) hatches Power Line below Sidewinder as 'Closed Area'"
  }
 }

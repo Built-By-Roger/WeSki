@@ -83,5 +83,9 @@
  },
  "notes": [
   "2026-12-22: replaces the Intermaps list with the operator's own piste report. Changes from it: 4 Tirrli is red (was blue); 14 Gemsberg West and 20 Bort - Chapf are yellow ski routes (were black and red). 5a Bort direkt, a yellow ski route beside 5 Bort direkt, is not listed: it is not on our map, and its name would be matched to 5's black line. Number 1 (Oberjoch blau and rot) and number 22 (Grindel red, Stählisboden - Mühlebach blue) carry two colours, so they are matched by name only, not by number. OSM's '55' and '53' (black and blue pistes) share their numbers with the report's winter walks and sledge runs 53 First - Schreckfeld and 55 Schreckfeld - Bort; they are not ski pistes on the report, but are left as drawn until a second source agrees. The valley runs (Talabfahrten 20 Chapf, 21 Kirche, 21 Mühlebach, 22 Stählisboden, 23 Stepfi) are listed without a colour of their own. OSM's Pfingsteggbahn is outside the First area; Magic carpet and Surface lift are unnamed."
- ]
+ ],
+ "way_ratings": {
+  "31342259": 2
+ },
+ "way_ratings_note": "31342259 is number 22, the valley run to Grindelwald: the report lists 22 in red (Grindel) and blue (Stählisboden - Mühlebach), so the whole line takes the harder, red, the colour it already has."
 }

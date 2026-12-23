@@ -1,6 +1,8 @@
 {
- "source": "Schladming-Dachstein interactive map data (winter.intermaps.com/schladming_dachstein/data, embedded by galsterberg.at), Galsterberg slopes: name and difficulty, checked against the resort's panorama",
- "fetched": "2026-12-15",
+ "source": "4 Berge Ski Schladming panorama 2025 (skimap.org 34765): 2a black, 1 red above and blue below, 1b, 2, 3, 4, 9 and 10 red, 1a and the Tellerlift run (also 4) blue. Read twice, the second time by a reader given only the pictures",
+ "second_source": "Galsterberg's own winter map 2019 (skimap.org 16431): the same colours; the run from the bottom station down to Pruggern (1a there) is a dashed ski route. Run numbers and names: the slope list on schladming-dachstein.at. A name over lines of two colours takes the harder",
+ "fetched": "2026-12-22",
+ "scheme": "colour",
  "runs": {
   "FIS-Vorderkar-Abfahrt": 3,
   "Häuslrücken": 2,
@@ -8,8 +10,76 @@
   "Talabfahrt": 2,
   "Talabfahrt (Mauthang)": 2,
   "Talabfahrt unten": 1,
-  "Tellerlift": 2,
+  "Tellerlift": 1,
   "Vorderkar": 2
  },
- "scheme": "colour"
+ "way_ratings": {
+  "402239181": 4,
+  "449596819": 2,
+  "449596820": 2,
+  "1159728772": 2
+ },
+ "changes": [
+  {
+   "run": "Tellerlift",
+   "way": 400303481,
+   "from": 2,
+   "to": 1,
+   "source": "4 Berge Ski Schladming panorama 2025 (skimap.org 34765) and Galsterberg's own winter map 2019 (skimap.org 16431), both blue",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "reading of the map at high zoom",
+   "second_read": {
+    "to": 1,
+    "by": "second reader given only the map picture and an unnamed true plan (not mirrored)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "Talabfahrt nach Pruggern",
+   "way": 402239181,
+   "from": 2,
+   "to": 4,
+   "source": "Galsterberg's own winter map 2019 (skimap.org 16431)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "reading of the map at high zoom",
+   "second_read": {
+    "to": 4,
+    "by": "second reader given only the map picture",
+    "date": "2026-12-22"
+   },
+   "note": "the 2025 map does not draw this run; it is not hidden, because one map without it is not enough"
+  },
+  {
+   "run": "unnamed, right strand of run 1",
+   "way": 449596819,
+   "from": 1,
+   "to": 2,
+   "source": "4 Berge Ski Schladming panorama 2025 (skimap.org 34765) and Galsterberg's own winter map 2019 (skimap.org 16431)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "reading of the map at high zoom",
+   "second_read": {
+    "to": 2,
+    "by": "second reader given only the map picture",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "run": "unnamed, right strand of run 1",
+   "way": 449596820,
+   "from": 1,
+   "to": 2,
+   "source": "4 Berge Ski Schladming panorama 2025 (skimap.org 34765) and Galsterberg's own winter map 2019 (skimap.org 16431)",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "reading of the map at high zoom",
+   "second_read": {
+    "to": 2,
+    "by": "second reader given only the map picture",
+    "date": "2026-12-22"
+   }
+  }
+ ]
 }

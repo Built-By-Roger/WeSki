@@ -35,9 +35,12 @@
   "Kurobishi Rindō": "黒菱林道"
  },
  "way_ratings": {
-  "454576789": 3
+  "454576789": 3,
+  "454576793": 2,
+  "454576765": 3,
+  "1560753382": 2
  },
- "way_ratings_note": "454576789 is the upper of OpenStreetMap's two 名木山ゲレンデ ways (899 to 821 m, ending at the top of the Nakiyama No.2 Pair): the resort's 2026-27 map draws that short wall above the No.2 Pair as a black 上級者 line (◆), and its status list names it 名木山ゲレンデ壁; the course guide (happo-one.jp/gelande/) rates 名木山ゲレンデ as a whole 中級 with a 35° maximum, and the English guide calls the wall 'Nakikabe'. The lower way (1560753382) is the red 中級者 line along the No.2 Pair. Read by eye on 2026-12-22, so the black stays as OpenStreetMap already has it.",
+ "way_ratings_note": "454576789 is the upper of OpenStreetMap's two 名木山ゲレンデ ways (899 to 821 m, ending at the top of the Nakiyama No.2 Pair): the resort's 2026-27 map draws that short wall above the No.2 Pair as a black 上級者 line (◆), and its status list names it 名木山ゲレンデ壁; the course guide (happo-one.jp/gelande/) rates 名木山ゲレンデ as a whole 中級 with a 35° maximum, and the English guide calls the wall 'Nakikabe'. The lower way (1560753382) is the red 中級者 line along the No.2 Pair. Read by eye on 2026-12-22, so the black stays as OpenStreetMap already has it. 454576793 is an unnamed 1,192 m line (1353 to 1111 m) that is not drawn on the resort's 2026-27 map at all (two readers, 2026-12-23). Its last part runs on the Riesen Slalom slope, which the resort draws red, so it is red, not green. 454576765: matched by place, not by name, to the resort's own map or list; the reason is in the notes of this file, source and date as above.",
  "not_runs": {
   "グランピングエリア": "glamping area on the resort's status list (happo-one.jp/gelande/condition/), not a ski run",
   "なきやまスノーランド": "snow play area for children at the Nakiyama base, not a ski run",
@@ -75,5 +78,43 @@
   "Sakka Kitaone Quad": "on the map as Sakka Kita One Quad (咲花北尾根クワッド)",
   "Kitaone No.3 Pair": "on the map as Kita One No.3 Pair (北尾根第3ペア)"
  },
- "notes": "Two resort sources, both current: the 2026-27 trail map (one artwork in Japanese and English; legend 超上級者 ◆◆ black, 上級者 ◆ black, 中級者 ■ red, 初・中級者 green dashed, 初級者 green) and the typed course guide. Where they differ the harder is kept: the guide puts 北尾根コース with スカイライン as 中級, the map draws Kitaone Course black; the guide gives リーゼングラートコース, セントラルコース and 黒菱ゲレンデ as 中級・上級, the map draws them black. うさぎ新コース is named in the guide under 兎平ゲレンデ (上級) and drawn black. The forest-road detours (黒菱林道, パノラマ林道, ウスバ迂回路) are drawn green dashed, 初・中級者; the Japanese scheme has no level between green and red, the guide calls 黒菱林道 初級, so they stay green as OpenStreetMap has them. 展望コース (Tenbo, ◆◆ on the map, 上級 in the guide, 250 m) is not on our map: it drops from the top of the Usagidaira area beside the ski-area boundary, west of the top of リーゼンスラロームコース, and rejoins that run above Usagidaira. 白樺ゲレンデ北 and 白樺ゲレンデ南 are not listed: the guide calls 白樺 初級 with an intermediate bottom, the map draws two red lines and one green dashed line there, and OpenStreetMap's 白樺ゲレンデ北 has a green and a red piece, so neither name has one rating. The status list's 北尾根林道, 北尾根急斜面 上段・中段, 北尾根急斜面 下段 and 北尾根新コース are pieces of the Kitaone slope that OpenStreetMap does not name; the map draws the steep pieces black and OpenStreetMap already has the unnamed way 454576765 black. Olympic DH women (OpenStreetMap, red) is not on the resort's lists. Jumping Stadium Chair (OpenStreetMap) is the Hakuba ski-jump stadium lift, not on the resort's lift list."
+ "notes": "Two resort sources, both current: the 2026-27 trail map (one artwork in Japanese and English; legend 超上級者 ◆◆ black, 上級者 ◆ black, 中級者 ■ red, 初・中級者 green dashed, 初級者 green) and the typed course guide. Where they differ the harder is kept: the guide puts 北尾根コース with スカイライン as 中級, the map draws Kitaone Course black; the guide gives リーゼングラートコース, セントラルコース and 黒菱ゲレンデ as 中級・上級, the map draws them black. うさぎ新コース is named in the guide under 兎平ゲレンデ (上級) and drawn black. The forest-road detours (黒菱林道, パノラマ林道, ウスバ迂回路) are drawn green dashed, 初・中級者; the Japanese scheme has no level between green and red, the guide calls 黒菱林道 初級, so they stay green as OpenStreetMap has them. 展望コース (Tenbo, ◆◆ on the map, 上級 in the guide, 250 m) is not on our map: it drops from the top of the Usagidaira area beside the ski-area boundary, west of the top of リーゼンスラロームコース, and rejoins that run above Usagidaira. 白樺ゲレンデ北 and 白樺ゲレンデ南 are not listed: the guide calls 白樺 初級 with an intermediate bottom, the map draws two red lines and one green dashed line there, and OpenStreetMap's 白樺ゲレンデ北 has a green and a red piece, so neither name has one rating. The status list's 北尾根林道, 北尾根急斜面 上段・中段, 北尾根急斜面 下段 and 北尾根新コース are pieces of the Kitaone slope that OpenStreetMap does not name; the map draws the steep pieces black and OpenStreetMap already has the unnamed way 454576765 black. Olympic DH women (OpenStreetMap, red) is not on the resort's lists. Jumping Stadium Chair (OpenStreetMap) is the Hakuba ski-jump stadium lift, not on the resort's lift list.",
+ "changes": [
+  {
+   "run": "Urakuro",
+   "way": "454576762",
+   "from": 3,
+   "to": 3,
+   "source": "the resort's 2026-27 trail map and its typed course guide (happo-one.jp, read 2026-12-22): black. The same sign as on live; only the inner level differs (3 on live, 2 for a black piste after a rebuild)",
+   "date": "2026-12-23",
+   "method": "list and map"
+  },
+  {
+   "run": "Kurobishi",
+   "way": "454576763",
+   "from": 3,
+   "to": 3,
+   "source": "the resort's 2026-27 trail map and its typed course guide (happo-one.jp, read 2026-12-22): black. The same sign as on live; only the inner level differs (3 on live, 2 for a black piste after a rebuild)",
+   "date": "2026-12-23",
+   "method": "list and map"
+  },
+  {
+   "run": "Omusubi",
+   "way": "822608906",
+   "from": 3,
+   "to": 3,
+   "source": "the resort's 2026-27 trail map and its typed course guide (happo-one.jp, read 2026-12-22): black. The same sign as on live; only the inner level differs (3 on live, 2 for a black piste after a rebuild)",
+   "date": "2026-12-23",
+   "method": "list and map"
+  },
+  {
+   "run": "うさぎ新コース",
+   "way": "822608907",
+   "from": 3,
+   "to": 3,
+   "source": "the resort's 2026-27 trail map and its typed course guide (happo-one.jp, read 2026-12-22): black. The same sign as on live; only the inner level differs (3 on live, 2 for a black piste after a rebuild)",
+   "date": "2026-12-23",
+   "method": "list and map"
+  }
+ ]
 }

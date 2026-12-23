@@ -46,5 +46,15 @@
  "rename": {
   "Heimdall": "Heimdal",
   "Revenkneika": "Revekneika"
+ },
+ "split_ways": {
+  "129625316": [
+   [
+    10.638825,
+    59.9898956
+   ],
+   "Heimdal",
+   "Heimdal"
+  ]
  }
 }

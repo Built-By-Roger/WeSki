@@ -379,5 +379,9 @@
    ],
    "why": "resort's 2025-12-10 map: 103 Bear Cub (green) links Cedar Trail to the green lower part of Kodiak above the Boomerang chair's bottom; not in OpenStreetMap; drawn approximately"
   }
- ]
+ ],
+ "way_names": {
+  "371431361": "Lower Ballet"
+ },
+ "way_names_note": "2026-12-23: OpenStreetMap calls this way Lizard; the resort's 2026 map prints 58 Lower Ballet on the right of the Great Bear chair, 43 Lizard starts on its left"
 }

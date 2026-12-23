@@ -44,5 +44,6 @@
  "scheme": "colour",
  "notes": [
   "2026-12-22: not re-read: nevisrange.co.uk's robots.txt disallows all crawling (User-agent: * / Disallow: /), and the site gives only counts by colour (7 green, 12 blue, 11 red, 5 black), not a run list."
- ]
+ ],
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (the resort's pages show no run list and no map we can open); the ratings stay as they are"
 }

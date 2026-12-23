@@ -29,6 +29,10 @@
  "way_names": {
   "904498404": "Magic Learning Trail"
  },
+ "split_ways": {
+  "84505600": [[-72.770346, 44.575534], "", ""]
+ },
+ "split_ways_note": "Midway changes from green to blue at the junction with Curley's Cutback on the resort's trail map; the lower part is rated by way 20084505600 in tools/official/smugglers-notch.json (read 2026-12-23)",
  "extra_trails": [
   {
    "name": "Crossover",

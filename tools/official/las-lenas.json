@@ -1,25 +1,123 @@
 {
- "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "the resort's live piste list, laslenas.com/estado-pistas/ (27 pistes in three sectors, each with its Fácil / Media / Difícil / Avanzado icon: green, blue, red, black), read 2026-12-22 (out of season; the last list posted); and the resort's piste map, laslenas.com/wp-content/uploads/2024/05/mapadepistas.jpg (the one its Mapa de pistas page shows; key Fácil green, Intermedia blue, Difícil red, Muy difícil black, dashed black itineraries), read by eye from enlarged crops",
+ "fetched": "2026-12-22",
  "runs": {
+  "Apolo": 1,
+  "Camino de verano": 2,
   "Caris - Minerva": 1,
   "Caris I": 2,
+  "Caris II": 2,
   "Ceñidor": 3,
+  "Eros I": 1,
+  "Eros II": 1,
   "Eros II - Minerva": 1,
+  "Iris": 1,
+  "Itinerario Collar": 3,
+  "Itinerario Juno": 3,
   "Itinerario Luna": 3,
-  "Itinerario Paraiso - Cascada": 3,
+  "Itinerario Mercurio": 3,
+  "Itinerario Paraíso": 3,
+  "Júpiter": 2,
+  "Júpiter I": 2,
+  "La Cascada": 3,
   "Minerva - Eros": 1,
+  "Minerva I": 1,
+  "Minerva II": 1,
   "Minerva III": 2,
   "Minerva III - Vulcanito": 2,
+  "Neptuno I": 1,
+  "Neptuno II": 1,
   "Plutón": 3,
+  "Selene": 1,
   "Talía": 2,
   "Urano - Vesta": 1,
-  "Var Jupiter II": 2,
+  "Urano I": 2,
+  "Urano II": 2,
+  "Variante de Apolo": 1,
+  "Variante de Júpiter II": 2,
+  "Venus I": 0,
+  "Venus II": 0,
   "Vesta - Minerva": 1,
   "Vulcanito": 2,
-  "Vulcano": 2,
-  "Vulcano -Minerva": 1
+  "Vulcano - Minerva": 1,
+  "Vulcano I": 2,
+  "Vulcano II": 2
  },
- "runs_note": "Levels, not colours (2026-12-22): the resort's own map (laslenas.com, 2024) reads green Fácil, blue Intermedia, red Difícil, black Muy difícil. Blue is intermediate here, and a colour file would put it in the lowest level for directions, so green is stored as 0, blue 1, red 2 (shown as a black diamond) and black 3 (double black). Ski routes are 3 as well: Itinerario Luna, Itinerario Paraiso - Cascada.",
- "blue_black": []
+ "runs_note": "Levels, not colours (2026-12-22): the resort's own map (laslenas.com, 2024) reads green Fácil, blue Intermedia, red Difícil, black Muy difícil. Blue is intermediate here, and a colour file would put it in the lowest level for directions, so green is stored as 0, blue 1, red 2 (shown as a black diamond) and black 3 (double black). Ski routes are 3 as well: the dashed itineraries. Replaces the earlier list, which was read from a skimap.org copy. The live list and the printed map agree except on two runs, which keep the harder colour: Minerva II is Fácil (green) on the live list but blue on the printed map ('Minerva II - Pista de entrenamiento'), so it stays blue; Urano II is Difícil (red) on the live list but blue on the printed map, so it is held red. Júpiter, Ceñidor, the Minerva III - Vulcanito link, the connections (Caris - Minerva, Vulcano - Minerva, Vesta - Minerva, Urano - Vesta, Eros II - Minerva, Minerva - Eros) and the dashed itineraries are on the printed map only; the itineraries (Luna, Paraíso, La Cascada, Mercurio, Collar, Juno) are off-piste routes, level 3. Parque Infantil and Parque Aventura are on the live list as play areas, not runs.",
+ "map_names": {
+  "Jupiter": "Júpiter",
+  "Jupiter 1": "Júpiter I",
+  "Var Jupiter II": "Variante de Júpiter II",
+  "Vulcano": "Vulcano I",
+  "Vulcano -Minerva": "Vulcano - Minerva",
+  "Itinerario Paraiso - Cascada": "Itinerario Paraíso"
+ },
+ "map_names_note": "OpenStreetMap's 'Vulcano' (1724 m, beside TS Vulcano) is the printed map's Vulcano I; 'Itinerario Paraiso - Cascada' (3.6 km) runs the Itinerario Paraíso and La Cascada, both dashed itineraries.",
+ "not_runs": [
+  "Parque Infantil",
+  "Parque Aventura"
+ ],
+ "left_untraced": [
+  "Camino de verano",
+  "Caris II",
+  "Itinerario Collar",
+  "Itinerario Juno",
+  "Itinerario Mercurio",
+  "La Cascada",
+  "Selene",
+  "Urano I",
+  "Urano II",
+  "Variante de Apolo"
+ ],
+ "changes": [
+  {
+   "run": "Venus I",
+   "from": 1,
+   "to": 0,
+   "source": "laslenas.com/estado-pistas/ (2026-12-22, 'Venus I' with estado_facil, green) and laslenas.com/wp-content/uploads/2024/05/mapadepistas.jpg ('VENUS I', green line)",
+   "date": "2026-12-22",
+   "method": "easier change, two separate resort-owned reads that agree, the same name on both and in OpenStreetMap (way 294534932)"
+  },
+  {
+   "run": "Venus II",
+   "from": 1,
+   "to": 0,
+   "source": "laslenas.com/estado-pistas/ (2026-12-22, 'Venus II' with estado_facil, green) and laslenas.com/wp-content/uploads/2024/05/mapadepistas.jpg ('VENUS II', green line)",
+   "date": "2026-12-22",
+   "method": "easier change, two separate resort-owned reads that agree, the same name on both and in OpenStreetMap (way 294534950)"
+  },
+  {
+   "run": "Júpiter I",
+   "from": 1,
+   "to": 2,
+   "source": "laslenas.com/estado-pistas/ ('Júpiter I', estado_dificil) and the printed map ('JUPITER I', red)",
+   "date": "2026-12-22",
+   "method": "harder change; OpenStreetMap \"Jupiter 1\""
+  },
+  {
+   "run": "Júpiter",
+   "from": 1,
+   "to": 2,
+   "source": "the printed map ('JUPITER', red line from Apolo - Júpiter to the Neptuno chairs)",
+   "date": "2026-12-22",
+   "method": "harder change, one clear read; OpenStreetMap \"Jupiter\""
+  },
+  {
+   "run": "Vulcano II",
+   "from": 1,
+   "to": 2,
+   "source": "laslenas.com/estado-pistas/ ('Vulcano II', estado_dificil) and the printed map ('VULCANO II', red)",
+   "date": "2026-12-22",
+   "method": "harder change"
+  }
+ ],
+ "left_untraced_note": "On the live list or the printed map but with no OpenStreetMap line of that name; to trace at the rebuild. La Cascada may be the lower half of OpenStreetMap's 'Itinerario Paraiso - Cascada'.",
+ "blue_black": [],
+ "way_ratings": {
+  "1564064673": 2
+ },
+ "way_ratings_note": "1564064673 is the upper 583 m of what OpenStreetMap calls Neptuno I, from the start of Apolo and Júpiter down to near the top of the Neptuno chair. The resort's Neptuno I (blue) surely covers the piece below the chair; whether it covers this one is not clear, and Júpiter beside it is red: it keeps the harder level of the live map.",
+ "unconfirmed": {
+  "1564064673": "upper piece of Neptuno I: not clear that the resort's blue covers it; kept at the harder level"
+ }
 }

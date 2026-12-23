@@ -1,0 +1,22 @@
+{
+ "source": "the resort's own course page, which gives each course a level in words (https://imajyo365.jp/course/), and its 2025 course map (imajyo365map_2025_ol.pdf), both read 2026-12-23. robots.txt leaves them open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "ストレートコース": 2,
+  "スラロームコース": 3,
+  "センターゲレンデコース": 0
+ },
+ "runs_note": "Straight course 中級 (intermediate), Slalom course 上級 (advanced), Center slope 初級 (beginner). The map draws the intermediate course blue and the advanced one red, as Japanese maps often do; the words decide. The upper area with the two unnamed lifts is marked 今季休業エリア (closed this season) on the 2025 map and has no levels there, so its unnamed runs keep their ratings, the 188 m green piece 452644567 included.",
+ "changes": [
+  {
+   "run": "ストレートコース",
+   "way": 452644575,
+   "from": 0,
+   "to": 2,
+   "source": "the resort's course page, a typed list with a level for each course",
+   "date": "2026-12-23",
+   "method": "name match"
+  }
+ ]
+}

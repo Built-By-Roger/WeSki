@@ -41,5 +41,16 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "split_ways": {
+  "675382786": [
+   [
+    11.303194,
+    46.843859
+   ],
+   "Enzian I",
+   "Enzian I"
+  ]
+ },
+ "split_ways_note": "675382786 Enzian I: red link from 11 down to where 12b comes in, read at about 150 m (give or take 60); blue 12b Enzian III below; cut at 240 m. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built ratschings-jaufen\" after the rebuild."
 }

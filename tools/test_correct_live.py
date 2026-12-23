@@ -43,6 +43,11 @@ class OnTheResortsList(unittest.TestCase):
         cl.correct(R, dict(levels(**{"Pumpkin Terrain Park": 1}), way_ratings={"3": 1}), {})
         self.assertEqual([t.get("unl") for t in R["trails"]], [None, 1, 1])
 
+    def test_a_run_the_resort_shows_loses_the_not_on_the_map_mark(self):
+        R = live(run("A", 1, 1, unof=1), run("B", 1, 2, unof=1), run("A", 1, 3, unof=1))
+        cl.correct(R, dict(levels(A=1), unconfirmed={"3": "not on the resort's map"}), {})
+        self.assertEqual([t.get("unof") for t in R["trails"]], [None, 1, 1])
+
 
 class SwitchToColours(unittest.TestCase):
     def test_runs_take_the_resorts_colour_when_it_is_not_easier(self):

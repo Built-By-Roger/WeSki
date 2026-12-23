@@ -130,5 +130,16 @@
  "links_notes": {
   "trail:Silver Queen Ridge -> trail:Bonnie Bell": "2026-12-20: the resort's 2026-27 map draws Bonnie Bell (gated, expert) from Silver Queen Ridge down to Spar Gulch; OpenStreetMap has only its lower 126 m, whose top stops about 140 m short of the ridge",
   "trail:W 5th Ave (bottom) -> trail:Summer Road": "2026-12-20: OpenStreetMap's W 5th Ave stops 39 m short of the road it meets on the resort's 2026-27 map (the line on to Tower 7 Road and Little Nell)"
+ },
+ "split_ways": {
+  "423694111": [[-106.820629, 39.182406], "", ""]
+ },
+ "drop_ways": {
+  "423694115": "Norway, inside the area marked \"Closed area\" on the resort's 2026-27 trail map (\"Homeowner access. No entry. Winter season 26.27\", aspensnowmass.com, read 2026-12-23), and listed closed in the resort's grooming feed the same day. Look again when the 2027-28 map is out",
+  "1049271290": "Norway, inside the area marked \"Closed area\" on the resort's 2026-27 trail map (\"Homeowner access. No entry. Winter season 26.27\", aspensnowmass.com, read 2026-12-23), and listed closed in the resort's grooming feed the same day. Look again when the 2027-28 map is out",
+  "423698157": "Normandy, inside the area marked \"Closed area\" on the resort's 2026-27 trail map (\"Homeowner access. No entry. Winter season 26.27\", aspensnowmass.com, read 2026-12-23), and listed closed in the resort's grooming feed the same day. Look again when the 2027-28 map is out",
+  "423700004": "Lower Corkscrew, inside the area marked \"Closed area\" on the resort's 2026-27 trail map (\"Homeowner access. No entry. Winter season 26.27\", aspensnowmass.com, read 2026-12-23), and listed closed in the resort's grooming feed the same day. Look again when the 2027-28 map is out",
+  "423694108": "E. 5th Ave, inside the area marked \"Closed area\" on the resort's 2026-27 trail map (\"Homeowner access. No entry. Winter season 26.27\", aspensnowmass.com, read 2026-12-23); the resort's grooming feed does not list it. Look again when the 2027-28 map is out",
+  "20423694111": "Schuss Gully below Tower 7 Road, inside the area marked \"Closed area\" on the resort's 2026-27 trail map (\"Homeowner access. No entry. Winter season 26.27\", aspensnowmass.com, read 2026-12-23), and listed closed in the resort's grooming feed the same day. Look again when the 2027-28 map is out"
  }
 }

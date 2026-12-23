@@ -1,0 +1,55 @@
+{
+ "source": "Roundhill's own trail map (roundhill.co.nz/mountain/trail-map, trailmap_Large.pdf, uploaded 2018 and still the map the resort shows), read by hand 2026-12-23",
+ "fetched": "2026-12-23",
+ "runs": {
+  "B&B Express": 0,
+  "Schatzy's Way": 0,
+  "Charlie's Run": 1,
+  "Karl's Run": 1,
+  "Aud's Way": 1,
+  "Speedway": 1,
+  "Maggie's": 1,
+  "Mik's Way": 1,
+  "Ozzi's Way": 1,
+  "Snoopy": 1,
+  "Powder Run": 2,
+  "The Wolf": 2,
+  "Park Run": 2,
+  "Karoline's Way": 2,
+  "Ridge Run": 2,
+  "The Pipe": 2,
+  "Autobahn": 2,
+  "The Bowl": 2,
+  "The Long Drop": 2,
+  "Who's Your Daddy": 2,
+  "Karl'sWay": 1,
+  "Whos Your Daddy": 2,
+  "F15": 2,
+  "Outer": 1
+ },
+ "blue_black": [],
+ "map_names": {
+  "Karl'sWay": "Karl's Run",
+  "Whos Your Daddy": "Who's Your Daddy",
+  "F15": "Powder Run",
+  "Outer": "Maggie's"
+ },
+ "map_names_note": "OpenStreetMap's name: the resort's name. F15 and Outer are not printed; matched by position. F15 is the outermost line on the far side of T1, with Karl's Way inside it, as Powder Run is printed outside Karl's Run. Outer leaves Speedway and rejoins it lower down, as only Maggie's does. The learners' area is printed without a line or rating: left as on the live map.",
+ "changes": [
+  {
+   "run": "F15",
+   "way": "506960999",
+   "from": 1,
+   "to": 2,
+   "source": "Roundhill's own trail map (roundhill.co.nz/mountain/trail-map, trailmap_Large.pdf, uploaded 2018 and still the map the resort shows), read by hand 2026-12-23",
+   "date": "2026-12-23",
+   "method": "position on the map; harder",
+   "first_read_by": "Claude session (hand-check M to Z)",
+   "second_read": {
+    "by": "second Claude reader, map and unnamed plan only",
+    "date": "2026-12-23",
+    "said": "cannot tell between Powder Run (black) and Karl's Run (blue); it is Powder Run if the line inside it is Karl's. OpenStreetMap names that line Karl's Way."
+   }
+  }
+ ]
+}

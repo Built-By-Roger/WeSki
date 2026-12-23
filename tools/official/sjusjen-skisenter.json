@@ -1,6 +1,6 @@
 {
- "source": "skimap.org trail map",
- "fetched": "2026-12-15",
+ "source": "Sjusjøen Skisenter piste map of November 2025 (sjusjoenskisenter.no/info/loypekart/), compared run by run 2026-12-23: one harder, the rest agree or live is harder. First read from: skimap.org trail map",
+ "fetched": "2026-12-23",
  "runs": {
   "Eftasbakken": 1,
   "Fjelldokkbratta": 2,
@@ -10,5 +10,21 @@
   "Skogløypa": 1,
   "Utsiktsløypa": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "changes": [
+  {
+   "run": "unnamed",
+   "way": "395387016",
+   "from": 1,
+   "to": 2,
+   "source": "Sjusjøen Skisenter piste map of November 2025 (sjusjoenskisenter.no/info/loypekart/): below the turn-off of run 3 this line is run 5 Fjelldokka, red on the map; only its first metres from the chair are blue",
+   "date": "2026-12-23",
+   "method": "list"
+  }
+ ],
+ "way_ratings": {
+  "395387016": 2
+ },
+ "way_ratings_note": "2026-12-23: unnamed 395387016: below the turn-off of run 3 this line is run 5 Fjelldokka, red on the map; only its first metres from the chair are blue",
+ "kept_note": "2026-12-23: run 2 Natrudstiløypa is blue on the map, live shows its line 444459007 red. Skogshenget is black on the map, a ski route on live."
 }

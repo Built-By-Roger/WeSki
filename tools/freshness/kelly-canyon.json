@@ -4,19 +4,19 @@
  "trail_map": {
   "season": null,
   "year": null,
-  "source": "Kelly Canyon trail map (skimap.org map 39235, the resort's own map)",
+  "source": "Kelly Canyon trail map (the resort's own PDF, kellycanyonresort.com/trail-map.pdf, made 2026-01-17, linked from its home page), read by hand 2026-12-22; earlier list from skimap.org map 39235",
   "url": null,
   "skimap_area": "486",
   "skimap_map": "39235",
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-22"
  },
  "feed": [],
  "ratings": {
-  "source": "Kelly Canyon trail map (skimap.org map 39235, the resort's own map)",
-  "fetched": "2026-12-14"
+  "source": "Kelly Canyon trail map (the resort's own PDF, kellycanyonresort.com/trail-map.pdf, made 2026-01-17, linked from its home page), read by hand 2026-12-22; earlier list from skimap.org map 39235",
+  "fetched": "2026-12-22"
  },
  "osm": {
-  "built": "2026-12-13"
+  "built": "2026-12-22"
  },
  "terrain": {
   "source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)"

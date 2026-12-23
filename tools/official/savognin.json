@@ -54,5 +54,10 @@
    "date": "2026-12-22",
    "method": "not applied: the leaflet prints no names and draws red pieces beside it; red kept"
   }
- ]
+ ],
+ "keep_live": {
+  "902107486": 1,
+  "1040574151": 1
+ },
+ "keep_live_note": "2026-12-23: pinned at the rating the live map has. A plain rebuild from OpenStreetMap could have shown them easier, and no source allows that (tools/bulk/easier_at_rebuild.py). Take a pin out only with a clear reading of the resort's own map or list."
 }

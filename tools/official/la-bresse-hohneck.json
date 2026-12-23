@@ -50,12 +50,22 @@
    "method": "easier change, two separate reads that agree: (1) the level field of the resort's live list, (2) the printed map read by eye at 400 dpi with the line colour counted by pixel (blue). OpenStreetMap's red 'Belle-Hutte' (ways 630629982, 1043636149, 48066481, 549921506, 719 m) runs from 1010 m to the Belle Hutte chair's bottom station beside the chair, the same line"
   },
   {
-   "run": "Chaume, Kastelberg Variante, Traversée",
+   "run": "Kastelberg Variante, Traversée",
    "from": "drawn",
    "to": "hidden",
    "source": "the operator's live piste list, labresse.labellemontagne.com/fr/ouverture-des-pistes (2026-12-22); the resort's 2026-27 printed piste map, LBH_plan-des-pistes_H2026-27.pdf (read 2026-12-22)",
    "date": "2026-12-22",
-   "method": "two resort sources leave them out (existence rule)"
+   "method": "two resort sources leave them out (existence rule)",
+   "note": "Chaume was on this list until it was seen that the map draws the red Lande along it (2026-12-22)"
+  },
+  {
+   "run": "Chaume (the top part of Lande)",
+   "way": 48066462,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's 2026-27 printed piste map: Lande drawn red from the top of the La Lande chair to its foot; its live piste list: Lande RED",
+   "date": "2026-12-22",
+   "method": "harder: the line followed on the map at 600 dpi"
   }
  ],
  "lifts": [
@@ -82,14 +92,6 @@
   "Petit Artimont 1": "the map's 'Petit Artimont' chairlift"
  },
  "hide": {
-  "Chaume": {
-   "reason": "on the resort's map of 2026-12-15 but on neither its current piste list nor its 2026-27 piste map",
-   "kind": "not_on_list",
-   "sources": [
-    "the operator's live piste list, labresse.labellemontagne.com/fr/ouverture-des-pistes (2026-12-22)",
-    "the resort's 2026-27 printed piste map, LBH_plan-des-pistes_H2026-27.pdf (read 2026-12-22)"
-   ]
-  },
   "Kastelberg Variante": {
    "reason": "on the resort's map of 2026-12-15 but on neither its current piste list nor its 2026-27 piste map",
    "kind": "not_on_list",
@@ -106,5 +108,9 @@
     "the resort's 2026-27 printed piste map, LBH_plan-des-pistes_H2026-27.pdf (read 2026-12-22)"
    ]
   }
- }
+ },
+ "way_ratings": {
+  "48066462": 2
+ },
+ "way_ratings_note": "Chaume (way 48066462), OpenStreetMap's name for the first 440 m from the top of the La Lande chair: neither the resort's piste list nor its 2026-27 map has that name, but the map draws the red Lande from the top of the chair along this line, and Lande has no other way in; so it is kept and rated red (read 2026-12-22)."
 }

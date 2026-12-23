@@ -49,5 +49,8 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "drop_ways": {
+  "554703558": "a second, unnamed line on the same points as Passstrasse (join review 2026-12-23, not rebuilt yet: check its joins at the rebuild)"
  }
 }

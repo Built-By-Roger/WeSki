@@ -146,7 +146,20 @@
    "source": "the resort's mountain report, missionridge.com/mountain-report",
    "date": "2026-12-22",
    "method": "the report's difficulty icon is blue-black (the 2022 map shows a blue square): harder reading applied"
+  },
+  {
+   "run": "Windy Ridge/Microwave Traverse",
+   "way": "1330502889",
+   "from": 2,
+   "to": 3,
+   "source": "Mission Ridge trail map 2022 (VistaMap), the resort's own PDF at missionridge.com/maps",
+   "date": "2026-12-23",
+   "method": "map: starts at the hiking gate signed 'Experts only beyond this point'"
   }
  ],
- "runs_note": "Added from the resort's mountain report (2026-12-22): Pika Peak, Tumwater 2, 3 and 4, Lower Tumwater, Hot Dog Hill, Bomber Access Road, Windy Ridge Road, Tower 10, Lower WaWa, Road to Chair 3 and Road to Chair 4. The report spells some map names differently: Chilli Fries (Chilli Frys), Sun Spot (Sunspot), Bypass (The Bypass), WaWa (Wawa), KaWham (Ka-Wham), Lomax (Lowmax). Held harder where the two disagree: Lip Lip stays black (report blue; the map shows black at the top), Lomax stays black (report blue-black, map black)."
+ "runs_note": "Added from the resort's mountain report (2026-12-22): Pika Peak, Tumwater 2, 3 and 4, Lower Tumwater, Hot Dog Hill, Bomber Access Road, Windy Ridge Road, Tower 10, Lower WaWa, Road to Chair 3 and Road to Chair 4. The report spells some map names differently: Chilli Fries (Chilli Frys), Sun Spot (Sunspot), Bypass (The Bypass), WaWa (Wawa), KaWham (Ka-Wham), Lomax (Lowmax). Held harder where the two disagree: Lip Lip stays black (report blue; the map shows black at the top), Lomax stays black (report blue-black, map black).",
+ "way_ratings": {
+  "1330502889": 3
+ },
+ "way_ratings_note": "Windy Ridge/Microwave Traverse starts at the top of Maggi, where the resort's 2022 map draws the Windy Ridge Hiking Gate with the sign 'Experts only beyond this point'; the ridge beyond it is a dotted hiking route. Read twice, 2026-12-23, the second time blind."
 }

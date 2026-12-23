@@ -8,5 +8,6 @@
   "Scheiberlift-Abfahrt": 1,
   "Wedellift-Abfahrt": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (its own site did not answer and www.breitenbergbahn.de bars us by name in robots.txt); the ratings stay as they are"
 }

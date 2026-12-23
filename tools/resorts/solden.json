@@ -91,5 +91,11 @@
   "1584456756": "22",
   "148184148": "1b"
  },
- "way_names_note": "Added 2026-12-20: OpenStreetMap's unnamed ways tagged ref 19a (Hochsölden down along the Rotkogl gondola to the Rotkogl I base, as the resort's 2026-27 map draws 19a) and the short unnamed ways tagged ref 21 and 22 at the Rotkogl I base. Way 148184148 (unnamed, tagged ref 1b, from the Gratl top) named 1b."
+ "way_names_note": "Added 2026-12-20: OpenStreetMap's unnamed ways tagged ref 19a (Hochsölden down along the Rotkogl gondola to the Rotkogl I base, as the resort's 2026-27 map draws 19a) and the short unnamed ways tagged ref 21 and 22 at the Rotkogl I base. Way 148184148 (unnamed, tagged ref 1b, from the Gratl top) named 1b.",
+ "drop_ways": {
+  "1576731367": "not a public piste: missing from the resort's own list, and a temporary training piste on its 2026/27 map (checked 2026-12-22)",
+  "1576731368": "not a public piste: missing from the resort's own list, and a temporary training piste on its 2026/27 map (checked 2026-12-22)",
+  "1576731371": "not a public piste: missing from the resort's own list, and a temporary training piste on its 2026/27 map (checked 2026-12-22)",
+  "1576731370": "not a public piste: missing from the resort's own list, and a temporary training piste on its 2026/27 map (checked 2026-12-22)"
+ }
 }

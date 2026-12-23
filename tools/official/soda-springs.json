@@ -1,13 +1,13 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "Soda Springs trail list (skisodasprings.com/the-mountain/trail-lift-info/all-trails), compared run by run 2026-12-23: 13 runs with a level; one is harder than ours, the rest agree. First read from: resort map (skimap.org)",
+ "fetched": "2026-12-23",
  "runs": {
   "Alley Cat": 0,
   "Cream Puff": 0,
   "Crespillo": 2,
   "Fun Slope": 0,
   "Home Run": 1,
-  "Lodge Return": 0,
+  "Lodge Return": 1,
   "Lower Crystal": 1,
   "Lower Mad Dog": 1,
   "Meadow Trail": 0,
@@ -20,5 +20,16 @@
   "Upper Crystal": 2,
   "Upper Mad Dog": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "changes": [
+  {
+   "run": "Lodge Return",
+   "from": 0,
+   "to": 1,
+   "source": "Soda Springs trail list (skisodasprings.com/the-mountain/trail-lift-info/all-trails): No. 5 Lodge Return stands under More Difficult",
+   "date": "2026-12-23",
+   "method": "list"
+  }
+ ],
+ "kept_note": "2026-12-23: the map picture of June 2026 on the same page draws Lodge Return green; the two disagree, so the harder one is taken. Fun Slope, Home Run, Meadow Trail and Tree Trail are only on that picture and agree."
 }

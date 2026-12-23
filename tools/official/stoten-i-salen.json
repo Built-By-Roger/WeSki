@@ -1,12 +1,13 @@
 {
- "source": "resort piste map (skimap.org); checked again 2026-12-22 against the resort's 2026 piste map (skimap.org map 46845, the PDF made 2026-09-22), its typed run and lift lists",
- "fetched": "2026-12-14",
+ "source": "Stöten slope list with levels (www.stoten.se/backar-vader/), compared run by run 2026-12-23: 61 names; every run both name agrees but three. First read from: resort piste map (skimap.org); checked again 2026-12-22 against the resort's 2026 piste map (skimap.org map 46845, the PDF made 2026-09-22), its typed run and lift lists",
+ "fetched": "2026-12-23",
  "runs": {
   "Alven": 0,
   "Bjärven": 0,
   "Björnen": 2,
   "Björnpasset": 1,
-  "Björnspåret": 0,
+  "Björnspåret": 1,
+  "Dvärgen": 1,
   "Familjebacken": 1,
   "Farfars Fartvind": 1,
   "Gammelmormor": 0,
@@ -40,6 +41,7 @@
   "Ravinen": 1,
   "Räven": 0,
   "Skidvägen": 0,
+  "Solvägen": 0,
   "Tomteluvan": 3,
   "Tomten": 2,
   "Trollet": 2,
@@ -47,13 +49,11 @@
   "Vargen": 0,
   "Vargsvansen": 0,
   "Vargys äventyrsbana": 0,
-  "Varulven": 2,
+  "Varulven": 3,
   "Vätten": 0,
   "World Cup-backen": 3,
   "Älvan": 3,
-  "Älvdansen": 0,
-  "Dvärgen": 0,
-  "Solvägen": 0
+  "Älvdansen": 0
  },
  "scheme": "colour",
  "lifts": [
@@ -94,5 +94,85 @@
   "Kronliften": "lift A on the 2026 map's lift list",
   "Lillknappen": "lift M on the 2026 map's lift list"
  },
- "same_name_note": "2026-12-22: the map rates some names on more than one piece (Halkotrikken blue and green, Björnen red and blue, Parallellen green and black, World Cup backen green, red and black); each name takes its hardest colour, never easier"
+ "same_name_note": "2026-12-22: the map rates some names on more than one piece (Halkotrikken blue and green, Björnen red and blue, Parallellen green and black, World Cup backen green, red and black); each name takes its hardest colour, never easier",
+ "changes": [
+  {
+   "run": "Varulven",
+   "from": 2,
+   "to": 3,
+   "source": "Stöten slope list with levels (www.stoten.se/backar-vader/): listed as difficult (black); the 2026 map draws it red",
+   "date": "2026-12-23",
+   "method": "list"
+  },
+  {
+   "run": "Björnspåret",
+   "from": 0,
+   "to": 1,
+   "source": "Stöten slope list with levels (www.stoten.se/backar-vader/): listed as easy and very easy (blue and green); the map draws it green",
+   "date": "2026-12-23",
+   "method": "list"
+  },
+  {
+   "run": "Dvärgen",
+   "from": 0,
+   "to": 1,
+   "source": "Stöten slope list with levels (www.stoten.se/backar-vader/): listed with Stöten SnowPark as easy and very easy (blue and green); the map draws it green",
+   "date": "2026-12-23",
+   "method": "list"
+  },
+  {
+   "run": "World Cup-backen (middle part)",
+   "way": "623050623",
+   "from": 3,
+   "to": 2,
+   "source": "Stöten piste map (www.stoten.se, Stoten_pistkarta_legend_6.2_web.pdf) and the resort's slope list with levels (www.stoten.se/backar-vader/): 26 is red from the cat track 38 Lovägen to 41 Myrstigen; list: mitten, medelsvår",
+   "date": "2026-12-23",
+   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign."
+  },
+  {
+   "run": "World Cup-backen (lower part)",
+   "way": "623050626",
+   "from": 3,
+   "to": 0,
+   "source": "Stöten piste map (www.stoten.se, Stoten_pistkarta_legend_6.2_web.pdf) and the resort's slope list with levels (www.stoten.se/backar-vader/): 26 is green from 41 Myrstigen down; list: nedre, 608 m, mycket lätt. Two sources of the resort",
+   "date": "2026-12-23",
+   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign."
+  },
+  {
+   "run": "Parallellen (lower part)",
+   "way": "623050600",
+   "from": 3,
+   "to": 0,
+   "source": "Stöten piste map (www.stoten.se, Stoten_pistkarta_legend_6.2_web.pdf) and the resort's slope list with levels (www.stoten.se/backar-vader/): 29 is green below the crossing with 41 and 53; list: nedre, 399 m, mycket lätt. Two sources of the resort",
+   "date": "2026-12-23",
+   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign."
+  },
+  {
+   "run": "Björnen (middle and lower part)",
+   "way": "1589747582",
+   "from": 2,
+   "to": 1,
+   "source": "Stöten piste map (www.stoten.se, Stoten_pistkarta_legend_6.2_web.pdf) and the resort's slope list with levels (www.stoten.se/backar-vader/): 13 is blue, then green from the joint with 7; list: mitten lätt, nedre mycket lätt; the harder of the two for this piece",
+   "date": "2026-12-23",
+   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign."
+  },
+  {
+   "run": "Halkotrikken (lower part)",
+   "way": "1589784212",
+   "from": 1,
+   "to": 0,
+   "source": "Stöten piste map (www.stoten.se, Stoten_pistkarta_legend_6.2_web.pdf) and the resort's slope list with levels (www.stoten.se/backar-vader/): 7 is green from the joint with 9 Björnspåret down; list: nedre, mycket lätt",
+   "date": "2026-12-23",
+   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign."
+  }
+ ],
+ "kept_note": "2026-12-23: the upper parts stay as they are: World Cup (51034392) and Parallellen (623050619) black, Björnen (1589747584) red, Halkotrikken (1498416441) blue. The last 500 m of Björnen are green on the map and stay blue with the piece above.",
+ "way_ratings": {
+  "623050623": 2,
+  "623050626": 0,
+  "623050600": 0,
+  "1589747582": 1,
+  "1589784212": 0
+ },
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
 }
