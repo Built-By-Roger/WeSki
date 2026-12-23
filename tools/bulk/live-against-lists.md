@@ -6,7 +6,8 @@ and way (live maps of 2026-12-23 11:45 UTC; where a branch has read the resort a
 
 ## Shown too easy
 
-All 13 were found by the branches themselves today; none was missed by them.
+All 13 were found by the branches themselves today; none was missed by them. **Checked again at 11:55 UTC, after the corrected maps went live:
+none is too easy any more**, and 177 runs are harder than their list.
 
 | Mountain | Branch | Way | Name | Length m | Live | The resort's | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -49,14 +50,25 @@ morning were the only ones.
 | hemavan | 1359398194 | Viktoriafallet | 893 | ski route | red | planned (ski route to red) |
 | kals-matrei | 1037357911 | 21 Abkürzung | 42 | red | blue | faded, not on the map |
 | nassfeld-mokrine | 31112864 | Bobo-Skiweg Tressdorfer Alm | 1543 | red | blue | live is right until the split |
-| silvretta-arena-ischgl-samnaun | 32346257 | 1a | 240 | black | red | rated by number only; look at the rebuild |
-| silvretta-arena-ischgl-samnaun | 142608374 | 7a | 942 | ski route | black | rated by number only; look at the rebuild |
-| silvretta-arena-ischgl-samnaun | 32320169 |  | 513 | red | blue | rated by number only; look at the rebuild |
-| silvretta-arena-ischgl-samnaun | 275729068 | 13 | 763 | black | red | rated by number only; look at the rebuild |
-| silvretta-arena-ischgl-samnaun | 275729069 | 13 | 283 | black | red | rated by number only; look at the rebuild |
-| silvretta-arena-ischgl-samnaun | 475481897 | 14 | 146 | black | red | rated by number only; look at the rebuild |
-| silvretta-arena-ischgl-samnaun | 1251683468 | 14 | 131 | black | red | rated by number only; look at the rebuild |
-| silvretta-arena-ischgl-samnaun | 1385893592 | 64 | 176 | black | blue | rated by number only; look at the rebuild |
-| silvretta-arena-ischgl-samnaun | 1443051267 | 66 | 223 | black | red | rated by number only; look at the rebuild |
+| silvretta-arena-ischgl-samnaun | 32346257 | 1a | 240 | black | red | top piece of 1a (1,826 to 1,715 m); the list has 1a red as a whole: note below |
+| silvretta-arena-ischgl-samnaun | 142608374 | 7a | 942 | ski route | black | live is right: the list has 7a twice, a black piste and a ski route; this piece is the ski route by OpenStreetMap |
+| silvretta-arena-ischgl-samnaun | 32320169 |  | 513 | red | blue | one of two lines numbered 80a; the other (1252016665) is blue: note below |
+| silvretta-arena-ischgl-samnaun | 275729068 | 13 | 763 | black | red | live is right by position: starts at the Greitspitze at 2,853 m, where the list has "13 Beginn Piste Eleven", black |
+| silvretta-arena-ischgl-samnaun | 275729069 | 13 | 283 | black | red | second start of 13, from run 14 at 2,804 m: probably the same black start |
+| silvretta-arena-ischgl-samnaun | 475481897 | 14 | 146 | black | red | first 146 m of 14 from the Greitspitze: note below |
+| silvretta-arena-ischgl-samnaun | 1251683468 | 14 | 131 | black | red | next 131 m of 14: note below |
+| silvretta-arena-ischgl-samnaun | 1385893592 | 64 | 176 | black | blue | short black line that leaves run 64 and joins it again: note below |
+| silvretta-arena-ischgl-samnaun | 1443051267 | 66 | 223 | black | red | short black line that leaves run 66 and joins it again: note below |
 | snow-space-salzburg | 23660103 | achterjet | 1337 | red | blue | live is right: red. The number 4a gives blue in aerial's file; the merge takes ne1's file, which has red |
 | snow-space-salzburg | 449713485 | achterjet | 149 | red | blue | live is right: red. The number 4a gives blue in aerial's file; the merge takes ne1's file, which has red |
+
+## Ischgl's nine (looked up 2026-12-23)
+
+Nothing was changed. The resort's page shows its piste map only through Intermaps, which we do not use, and its brochure page has no piste
+map to download. The only one we have (2026, 44164) is too small to read. So this rests on the list, which names where each run starts and
+ends, and on the position of our lines:
+
+- **Probably right as they are:** 7a (142608374) and the start of 13 (275729068, 275729069).
+- **Open:** 1a, 14, 64, 66 and 80a. The list gives one colour for the whole run and has no entry for a harder piece or a variant beside it,
+  but OpenStreetMap draws these pieces harder. They stay harder until someone can read the colours on the resort's map. They need that at the
+  next rebuild, because the ratings file would otherwise make them easier by their number.
