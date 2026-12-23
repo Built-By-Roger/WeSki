@@ -510,3 +510,6 @@ Third ten, 2026-12-23:
   - Gålå: www.gala.no now sends visitors to an unrelated loan site, so it was not used.
   - Hochfelln and Kandersteg: the address tried sends on to another host (www.hochfelln.eu,
     adelboden-lenk-kandersteg.ch), which was not followed.
+
+Fourth ten, claimed 2026-12-23 (ne2): hohenbogen, harpefossen-skisenter, kaimaktsalan, kartepe, laye,
+hallingskarvet-skisenter, heutal, jaunpass, ljosland-skisenter, gautefall-skisenter.
