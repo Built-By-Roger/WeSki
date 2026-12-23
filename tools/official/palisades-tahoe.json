@@ -693,7 +693,7 @@
   "Gate 7": "a backcountry-style access gate at High Camp, not a run",
   "Gate 8": "a backcountry-style access gate at High Camp, not a run",
   "South Face Access": "the access traverse from the Sherwood Express top to the South Face entrances (label at the gate on the back-side map), not a run of its own; South Face is on the map",
-  "High Traverse": "the traverse along the ridge from the top of Alpine Bowl to the saddles ('High Traverse to Sherwood' dashed arrow on the trail map), an access route, not a run",
+  "High Traverse": "the traverse along the ridge from the top of Alpine Bowl to the saddles ('High Traverse to Sherwood' dashed arrow on the trail map), an access route told as a traverse. Drawn on the live copy of 2026-12-23 with the resort report's own rating, black; it comes to the built map with the config entry in row 466 of tools/bulk/rebuild-queue.md. Take this line out then",
   "GS Cliffs": "the cliff band at the top of GS Bowl (label only on the trail map); GS Bowl is on the map"
  },
  "notes_trace": {
