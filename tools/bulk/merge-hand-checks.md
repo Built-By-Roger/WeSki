@@ -15,6 +15,8 @@ branches, settles the clashes below, makes the additions below, checks the resul
 It never pushes. About 10 seconds without the tests, 90 seconds with them; downloading the maps comes before that (about 20
 minutes for 510 live maps, then the 42 waiting ones laid over them).
 
+With `--main <ref>` it starts from a local ref instead of `origin/main`: for a rehearsal with the closed-runs and partial-ratings
+branches already merged, the order it will really happen in.
 It stops at a clash that is not in `do_merge.json`, and when a branch has changed one of the files settled there since it was
 looked at. Both stops were tried. The merged tree does not hold the script, its list or `merge_sources.py`.
 

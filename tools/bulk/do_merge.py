@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Merge the four hand-check branches into one local branch, without hand work (see merge-hand-checks.md).
 
-usage: python3 tools/bulk/do_merge.py <new folder> [--branch <name>] [--no-fetch] [--data <folder>]
+usage: python3 tools/bulk/do_merge.py <new folder> [--branch <name>] [--no-fetch] [--main <ref>] [--data <folder>]
          <new folder>  where the merged tree goes, a new git worktree outside this one
          --branch      its branch (default local/hand-checks); must not exist yet
          --no-fetch    take the branches as they were last fetched
+         --main        start from this local ref in place of origin/main (a rehearsal with other branches merged first)
          --data        a folder with the maps, one folder per mountain (live, with the waiting maps laid over): link them in
                        and run all the tests. Without it only the checks of the files and lint are run.
 
@@ -168,6 +169,8 @@ def by_key(base, ours, theirs, at=""):
             v = by_key(b if isinstance(b, dict) else {}, o, t, f"{at}{k}.")
         elif k == "changes" and all(x in o and x in t for x in b or []):    # both only added entries: keep them all
             v = o + [x for x in t if x not in o]
+        elif k.endswith("_note") and b is None:                             # both wrote a new note: one after the other
+            v = f"{o.rstrip('.')}. {t}"
         else:
             raise ValueError(at + k)
         if v is not None:                       # None: one side took the key out
@@ -176,8 +179,8 @@ def by_key(base, ours, theirs, at=""):
 
 
 def join_ratings(path):
-    """A clash in a ratings file where the branches wrote different keys: both kept. False when they really differ."""
-    if not path.startswith("tools/official/"):
+    """A clash in a ratings or config file where the branches wrote different keys: both kept. False when they really differ."""
+    if not re.match(r"tools/(official|resorts)/[^/]+\.json$", path):
         return False
     base, ours, theirs = (json.loads(git("show", f":{n}:{path}", ok=True) or "{}") for n in (1, 2, 3))
     try:
@@ -353,10 +356,11 @@ def raised_partial():
 
 
 def embergeralm():
-    """The mountain loses its "checked" mark (controller, 2026-12-23)."""
+    """The mountain loses its "checked" mark (controller, 2026-12-23). Its waiting map, without the ratings source, goes
+    live with the merge: the test compares the two."""
     path = "public/data/index.json"
     s = read(path)
-    new, n = re.subn(r'("id": "embergeralm",(?:(?!"id":)[\s\S])*?)\n *"checked": true,', r"\1", s)
+    new, n = re.subn(r'("id": "embergeralm",(?:(?!"id":)[\s\S])*?)"checked": true,', r'\1"checked": false,', s)
     if n != 1 or any(m.get("checked") for m in json.loads(new) if m["id"] == "embergeralm"):
         stop(f"{path}: Embergeralm's checked mark was not found")
     write(path, new)
@@ -451,7 +455,7 @@ def link_maps(data):
 
 def main(argv):
     global ROOT
-    opt, args, rest = {"--branch": "local/hand-checks", "--data": None}, [], iter(argv)
+    opt, args, rest = {"--branch": "local/hand-checks", "--data": None, "--main": None}, [], iter(argv)
     fetch = "--no-fetch" not in argv
     for a in rest:
         if a in opt:
@@ -466,9 +470,11 @@ def main(argv):
     if fetch:
         for ref in SHORT.values():
             git("fetch", "-q", "origin", f"+refs/heads/{ref[7:]}:refs/remotes/{ref}")
+    if opt["--main"]:
+        SHORT["main"] = opt["--main"]
     say("tips: " + ", ".join(f"{b} {git('rev-parse', '--short=9', r).strip()}" for b, r in SHORT.items()))
     check_versions()
-    git("worktree", "add", "-q", "-b", opt["--branch"], os.path.abspath(args[0]), "origin/main")
+    git("worktree", "add", "-q", "-b", opt["--branch"], os.path.abspath(args[0]), SHORT["main"])
     ROOT = os.path.abspath(args[0])
     for b in BRANCHES:
         merge(b)
@@ -495,7 +501,7 @@ def main(argv):
     if opt["--data"]:
         link_maps(opt["--data"])
         r = run("npx", "vitest", "run", ok=True)
-        text = re.sub(r"\x1b\[[0-9;]*m", "", r.stdout)
+        text = re.sub(r"\x1b\[[0-9;]*m", "", r.stdout + r.stderr)      # the failed ones are named on stderr
         say("tests: " + "; ".join(x.strip() for x in re.findall(r"^ *(?:Test Files|Tests) .*$", text, re.M)))
         if r.returncode:
             stop("tests failed:\n" + "\n".join(sorted(set(re.findall(r"^ *FAIL .*$", text, re.M)))[:60]))

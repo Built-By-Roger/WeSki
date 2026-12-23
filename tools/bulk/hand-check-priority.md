@@ -676,7 +676,7 @@ Files whose `source` text mentions it (as replaced or not used; Sillian still re
 - weinebene
 - zauchensee-flachauwinkl: also `left_untraced_note`
 
-### The 43 waiting maps that must go live directly before the four branches are merged
+### The 44 waiting maps that must go live directly before the four branches are merged
 
 Checked 2026-12-23. The branches' list entries describe these rebuilt maps, so the pull request's checks fail until they
 are live, and main's checks fail from then until the merge. Order, once the owner has said yes: push the 43, run the
@@ -695,6 +695,7 @@ checks again, merge at once. With these builds the resorts and connections tests
 | coronet-peak | ne2 | f376bca5cc63 | preview/data | b7c85e83011d |
 | cranmore-mountain | ne2 | f1ebaaeb1cb1 | preview/saved | no build id (file of 2026-11-24) |
 | eaglecrest | ne1 | 6caf3307bd3b | preview/data | a2013d1ab45e |
+| embergeralm | ne2 | c3401ce0910f | preview/saved | 315056dedb7d |
 | espace-cambre-d-aze | ne2 | dcd6c5019bb6 | preview/data | a8bc7947283c |
 | estacio-d-esqui-i-muntanya-vallter-2000 | ny | b9dfdbb29c1f | preview/data | 946e50ca9050 |
 | forni-di-sopra | ny | d5a25a9d7582 | preview/data | 7a6a2d1c078f |
