@@ -22,6 +22,8 @@ that serve only private homes, backcountry lines, uphill routes. The resort's ow
         lists it under "hide" {name: reason}.
   keep  "keep_ways" {way id: why} in the official json shows an unnamed piece the rules would hide, when hiding it
         cuts lifts off from each other (the connection tests fail).
+  partial  a file marked "partial" is not the resort's list: only its "hide" applies (runs and lifts), and every
+        other run and lift is left as on a mountain without a file (#659).
 
 Hidden runs and lifts stay in resort.json with "hide": reason; the app leaves them off the map, out of search
 and out of directions. Every decision is printed, and --list prints the hidden ones in full.
@@ -119,12 +121,19 @@ LP = [pts(t) for t in listed]
 # Without the resort's own list (an automatic build, issue #45) there is nothing to check runs and lifts against:
 # only the tag rules above apply, and every other run stays as OpenStreetMap draws it (the app says the ratings
 # are not yet checked against the resort). Hiding or fading everything unlisted would hide the whole mountain.
-NO_LIST = not os.path.exists(offp)
+# A file marked "partial" (docs/TRAIL_RATINGS.md) is not that list either: it rates and hides only the runs it names,
+# and every other run and lift stays as on a mountain without a file (#659).
+PARTIAL = bool(O.get("partial"))
+NO_LIST = not os.path.exists(offp) or PARTIAL
 
 # 2. lifts: a listed run must start at the top, and listed terrain must reach the bottom (a lift at a summit that
 #    rises from an unopened valley, like Sunday River's Merrill Hill II, has the first but not the second)
 SURFACE = ("carpet", "magic_carpet", "rope_tow", "platter", "t-bar", "drag", "j-bar", "zip_line")
 cand = []
+if NO_LIST:     # a partial file still hides the lifts it names
+    for l in L:
+        if l["name"] in HIDE:
+            l["hide"] = f"hidden by hand: {hide_entry(HIDE[l['name']])[0]}"
 for l in ([] if NO_LIST else L):
     if l["name"] in HIDE:
         l["hide"] = f"hidden by hand: {hide_entry(HIDE[l['name']])[0]}"; continue
@@ -165,7 +174,7 @@ anchors = [(q, None) for q in LP] + [(pts(l), "lift") for l in shown_lifts]
 un = [] if NO_LIST else [t for t in T if not t.get("hide") and not (t.get("ok") or t["name"] in CONFIRM)
                          and str(t.get("osm")) not in KEEP_WAYS]
 # kept unnamed pieces skip the grouping below but are still linking pieces, labelled as such in the app
-for t in T:
+for t in ([] if NO_LIST else T):
     if str(t.get("osm")) in KEEP_WAYS and not t["name"] and not t.get("hide") and not t.get("ok"):
         t["unl"] = 1
 ends = {id(t): (pts(t)[0], pts(t)[-1]) for t in un}
@@ -235,7 +244,9 @@ summ = {"runs": len(T), "listed": len(listed), "unlisted links kept": nkept, "un
 R.setdefault("sources", {})["checked"] = (f"every run and lift checked against the resort's own list: "
                                           f"{len(hid_t)} runs and {len(hid_l)} lifts not shown") if not NO_LIST else (
     f"no list from the resort yet: runs and lifts as OpenStreetMap maps them ({len(hid_t)} private, touring or "
-    f"unnamed backcountry pieces not shown)")
+    f"unnamed backcountry pieces not shown)") if not PARTIAL else (
+    f"only part of the resort's list checked ({O['partial']}): other runs and lifts as OpenStreetMap maps them "
+    f"({len(hid_t)} runs and {len(hid_l)} lifts not shown)")
 # a hidden lift's "(base)" and "(top)" places would still come up in search and directions: drop them
 gone = {l["name"] for l in hid_l} - {l["name"] for l in L if not l.get("hide")}
 gone = {f"{n} ({e})" for n in gone for e in ("base", "top")}

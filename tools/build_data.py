@@ -30,6 +30,7 @@ from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import substring
 
 import joins
+from lift_tags import summer_ride, winter_oneway   # #662
 from run_names import dkey as _dkey
 
 CELL = 14.0          # terrain grid spacing, metres
@@ -236,6 +237,8 @@ def main():
                                            "construction", "piste:abandoned", "aerialway:abandoned")):
             return True
         if t.get("access") == "no" or ("aerialway" in t and t.get("seasonal:winter") == "no"):
+            return True
+        if summer_ride(t):
             return True
         return bool(re.search(r"stillgelegt|außer betrieb|ausser betrieb|dismess[oa]|d[ée]mont[ée]|abandoned|disused", t.get("name") or "", re.I))
     dropped = [w[2].get("name") or f"way {w[0]}" for w in pistes + lifts if gone(w[2]) and w[0] not in cfg.get("keep_ways", [])]
@@ -508,7 +511,8 @@ def main():
             "seats": int("".join(ch for ch in (t.get("aerialway:occupancy") or "0").split(";")[0] if ch.isdigit()) or 0), "len": round(line.length),
             "dur": round(dur), "bot": round(elev(*pts[0])), "top": round(elev(*pts[-1])),
             # can be ridden in either direction (a lift linking two base areas): tagged in OSM, or listed in the resort config
-            "both": t.get("oneway") == "no" or name in cfg.get("two_way_lifts", []),
+            # "oneway=no" with "oneway:conditional=yes @ winter" is one-way in winter (Kappl's Alblittbahn), #662
+            "both": (t.get("oneway") == "no" and not winter_oneway(t)) or name in cfg.get("two_way_lifts", []),
             "pts": flat(pts), "towers": [p for tw in towers for p in tw],
             **({"style": SURFACE_STYLE[t["aerialway"]]} if t["aerialway"] in SURFACE_STYLE else {}),
             **({"tunnel": tunnel} if tunnel else {}),

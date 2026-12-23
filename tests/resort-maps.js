@@ -4,7 +4,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
 import { loadResort } from './helpers.js';
-import { Router } from '../src/routing.js';
+import { Router, notForSkiers } from '../src/routing.js';
 import { brokenJoinTrips } from './join-trips.js';
 
 export const PARTS = 6;
@@ -39,7 +39,8 @@ export function testMountains(part) {
         expect(Math.abs(geo.elev(x, y) - entry.top)).toBeLessThan(40);
         const router = new Router(resort, geo), all = { maxDiff: 3, closed: new Set() };
         // lifts that really do stand alone (a village beginner tow) are listed in the resort data
-        const lone = [...(resort.isolated || []), ...resort.lifts.flatMap((l, i) => (l.hide ? [i] : []))]; // hidden lifts are not shown or routed to
+        // hidden lifts are not shown or routed to, and tubing or toboggan lifts are never ridden (#662)
+        const lone = [...(resort.isolated || []), ...resort.lifts.flatMap((l, i) => (l.hide || notForSkiers(l) ? [i] : []))];
         const alone = new Set(lone.flatMap((i) => [`${resort.lifts[i].name} (base)`, `${resort.lifts[i].name} (top)`]));
         const ends = resort.pois.filter((p) => (p.kind === 'lift' || p.kind === 'lifttop') && !alone.has(p.name));
         const bad = [];
