@@ -1,0 +1,148 @@
+// Live lift and run status (#656): the server's reading of the resort feed, and matching it to the map.
+import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { itemState, liftStatusResponse, normaliseLive } from '../worker/resort-status.js';
+import { counts, loadLiveStatus, matchLive, shutIds, STATE_LABEL, STATES } from '../src/livestatus.js';
+import en from '../src/i18n/en.js';
+
+const sugarbush = () => JSON.parse(readFileSync(new URL('./fixtures/forecast/status-mtnpowder-sugarbush-live.json', import.meta.url), 'utf8'));
+const NOW = Date.parse('2026-12-23T17:05:00Z');   // an hour after the recorded feed
+const feed = (lifts, trails = [], last = '2026-12-23T11:00:00-0500') => ({ Name: 'Test', LastUpdate: last, MountainAreas: [{ Name: 'Main', Lifts: lifts, Trails: trails }] });
+const lift = (Name, StatusEnglish, UpdateDate = '2026-12-23T08:00:00-0500') => ({ Name, StatusEnglish, UpdateDate });
+const trail = (Name, StatusEnglish, Grooming = 'No', UpdateDate = '2026-12-23T06:00:00-0500') => ({ Name, StatusEnglish, Grooming, UpdateDate });
+
+describe('the feed read by the server', () => {
+  it('a recorded feed: every lift and run, with its area, state and time', () => {
+    const s = normaliseLive('sugarbush', sugarbush(), NOW);
+    expect(s).toMatchObject({ id: 'sugarbush', source: 'mtnpowder', assumed: false, local: '2026-12-23T11:59' });
+    expect(s.lifts).toHaveLength(16);
+    expect(s.trails).toHaveLength(142);
+    expect(s.lifts[0]).toEqual({ name: "Heaven's Gate Quad", area: 'Lincoln Peak', state: 'open', raw: 'open', at: '2026-12-07T13:30' });
+    expect(s.trails.find((t) => t.raw === 'upper_open').state).toBe('partial');
+    expect(s.trails.find((t) => t.raw === 'closed_opens_tomorrow').state).toBe('closed');
+  });
+
+  it('the feed’s words in the app’s few states; anything new falls back by its first word', () => {
+    expect(['open', 'groomers_choice'].map(itemState)).toEqual(['open', 'open']);
+    expect(['open_to_mid_station_only', 'upper_open', 'lower_open'].map(itemState)).toEqual(['partial', 'partial', 'partial']);
+    expect(['open_ski_ride_school_only', 'open_ski_school_only'].map(itemState)).toEqual(['school', 'school']);
+    expect(['delayed', 'wind_closure', 'mechanical_hold', 'pending_mitigation'].map(itemState)).toEqual(['hold', 'hold', 'hold', 'hold']);
+    expect(['expected', 'scheduled'].map(itemState)).toEqual(['expected', 'expected']);
+    expect(['closed', 'closed_race_in_progress', 'closed_for_season'].map(itemState)).toEqual(['closed', 'closed', 'season']);
+    expect(['closed_for_avalanche_work', 'open_lower_half', 'whatever', undefined].map(itemState)).toEqual(['closed', 'partial', 'unknown', 'unknown']);
+  });
+
+  it('groomed: only a groomed run changed within the last 24 hours, never one closed for the season', () => {
+    const s = normaliseLive('x', feed([lift('A', 'open')], [
+      trail('Fresh', 'open', 'Yes'), trail('Shift', 'open', 'Second Shift'), trail('Old', 'open', 'Yes', '2026-12-20T06:00:00-0500'),
+      trail('Not', 'open', 'No'), trail('Season', 'closed_for_season', 'Yes'),
+    ]), NOW);
+    expect(Object.fromEntries(s.trails.map((t) => [t.name, t.groomed]))).toEqual({ Fresh: true, Shift: true, Old: false, Not: false, Season: false });
+  });
+
+  it('a stale feed (no lift changed for 36 hours in season) or a broken one: no live status, nothing marked', () => {
+    const stale = normaliseLive('x', feed([lift('A', 'open', '2026-12-20T08:00:00-0500')], [trail('R', 'open', 'No', '2026-12-21T06:00:00-0500')]), NOW);
+    expect(stale).toMatchObject({ assumed: true, lifts: [], trails: [] });
+    // a lift left open for days is not stale while the runs are kept up to date
+    expect(normaliseLive('x', feed([lift('A', 'open', '2026-12-19T08:00:00-0500')], [trail('R', 'open')]), NOW).assumed).toBe(false);
+    expect(normaliseLive('x', { MountainAreas: 'no' }, NOW).assumed).toBe(true);
+    expect(normaliseLive('x', null, NOW).assumed).toBe(true);
+    // a summer feed, everything closed for the season, is still the resort's word
+    expect(normaliseLive('x', feed([lift('A', 'closed_for_season', '2026-04-20T08:00:00-0400')]), NOW).lifts[0].state).toBe('season');
+  });
+
+  it('GET /api/lift-status: a mountain without a feed says so; a failed feed is a 502 that is never cached', async () => {
+    const none = await liftStatusResponse('jay-peak', { fetchFeed: () => { throw new Error('not asked'); } });
+    expect(await none.json()).toMatchObject({ id: 'jay-peak', assumed: true, lifts: [], trails: [] });
+    const failed = await liftStatusResponse('stratton', { fetchFeed: async () => { throw new Error('down'); } });
+    expect(failed.status).toBe(502);
+    expect(failed.headers.get('cache-control')).toBe('no-store');
+    const ok = await liftStatusResponse('sugarbush', { fetchFeed: async (feedId) => { expect(feedId).toBe(70); return sugarbush(); }, now: NOW });
+    expect(ok.headers.get('cache-control')).toBe('public, max-age=300');
+    expect((await ok.json()).lifts).toHaveLength(16);
+  });
+});
+
+describe('the status matched to the map', () => {
+  const resort = {
+    id: 'test',
+    lifts: [{ id: 0, name: 'Heaven’s Gate' }, { id: 1, name: 'Powderhorn 2' }, { id: 2, name: 'KT22 Express' }, { id: 3, name: 'Summit Gondola' }, { id: 4, name: 'Old Chair', hide: 'gone' }],
+    trails: [
+      { id: 0, name: 'Homeward Bound' }, { id: 1, name: 'Homeward Bound' }, { id: 2, name: 'Lower Dry Creek' }, { id: 3, name: 'Upper Dry Creek' },
+      { id: 4, name: 'North Star' }, { id: 5, name: 'Alarm Clock' }, { id: 6, name: 'Alarm CLock' }, { id: 7, name: 'Upper Ferk’s Run' },
+      { id: 8, name: null }, { id: 9, name: 'Twin' }, { id: 10, name: 'Twins' },
+    ],
+  };
+  const status = {
+    id: 'test', assumed: false,
+    lifts: [{ name: "Heaven's Gate Quad", state: 'open' }, { name: 'Powderhorn II', state: 'hold' }, { name: 'KT-22 Express', state: 'closed' }, { name: 'Gondola', state: 'season' }, { name: 'Old Chair', state: 'open' }],
+    trails: [
+      { name: 'Homeward Bound (Lower)', state: 'open' }, { name: 'Homeward Bound (Upper)', state: 'closed' },
+      { name: 'Dry Creek (Lower)', state: 'closed' }, { name: 'North Star', state: 'open' }, { name: 'Lower North Star', state: 'closed' },
+      { name: 'Alarm Clock', state: 'open' }, { name: "Upper Ferk's", state: 'closed' }, { name: 'Gate 1', state: 'open' }, { name: 'Twin', state: 'open' },
+    ],
+  };
+  const m = matchLive(resort, status, { test: { Gondola: 'Summit Gondola' } });
+
+  it('lift names: the lift’s kind, Roman numerals, hyphens and apostrophes do not matter; a hidden lift gets nothing', () => {
+    expect([0, 1, 2, 3].map((i) => m.lift.get(i)?.state)).toEqual(['open', 'hold', 'closed', 'season']);
+    expect(m.lift.has(4)).toBe(false);
+  });
+
+  it('a run the feed reports in parts: partly open when the parts differ, on every segment of that name', () => {
+    expect(m.trail.get(0).state).toBe('partial');
+    expect(m.trail.get(1).state).toBe('partial');
+    expect(m.trail.get(0).name).toBe('Homeward Bound (Lower), Homeward Bound (Upper)');
+  });
+
+  it('word order and spelling: "Dry Creek (Lower)" is Lower Dry Creek only; "Upper Ferk’s" is Upper Ferk’s Run', () => {
+    expect(m.trail.get(2).state).toBe('closed');
+    expect(m.trail.has(3)).toBe(false);
+    expect(m.trail.get(7).state).toBe('closed');
+  });
+
+  it('a looser match never joins a run that has its own exact entry, and two spellings of one name both get it', () => {
+    expect(m.trail.get(4).state).toBe('open');            // North Star, not mixed with Lower North Star
+    expect(m.trail.get(5).state).toBe('open');
+    expect(m.trail.get(6).state).toBe('open');
+  });
+
+  it('a name that could be two different runs is matched by its exact spelling only, and names not on the map are listed', () => {
+    expect(m.trail.get(9).state).toBe('open');
+    expect(m.trail.has(10)).toBe(false);
+    expect(m.unmatched).toEqual(expect.arrayContaining(['Gate 1']));
+  });
+
+  it('closed and closed for the season are drawn as the resort’s closures; a hold is not', () => {
+    expect([...shutIds(m)].sort()).toEqual(['l2', 'l3', 't2', 't7']);
+  });
+
+  it('counts: open, partly open and ski school only count as open', () => {
+    expect(counts(status)).toEqual({ lifts: { open: 2, all: 5 }, trails: { open: 5, all: 9 } });
+  });
+
+  it('no live status: nothing is matched', () => {
+    const none = matchLive(resort, { id: 'test', assumed: true, lifts: [], trails: [] });
+    expect(none.lift.size + none.trail.size).toBe(0);
+  });
+});
+
+describe('loading it in the app', () => {
+  const answer = (body, status = 200) => async () => ({ ok: status === 200, status, json: async () => body });
+  it('a failed request, a wrong answer or no feed: no live status, and a failure is marked as one', async () => {
+    expect(await loadLiveStatus('stratton', answer({}, 502))).toMatchObject({ assumed: true, failed: true });
+    expect(await loadLiveStatus('stratton', async () => { throw new Error('offline'); })).toMatchObject({ assumed: true, failed: true });
+    expect(await loadLiveStatus('stratton', answer({ id: 'other', lifts: [], trails: [] }))).toMatchObject({ assumed: true, failed: true });
+    const none = await loadLiveStatus('jay-peak', answer({ id: 'jay-peak', assumed: true, lifts: [], trails: [] }));
+    expect(none.assumed).toBe(true);
+    expect(none.failed).toBeUndefined();
+  });
+  it('entries with an unknown state are dropped', async () => {
+    const s = await loadLiveStatus('stratton', answer({ id: 'stratton', assumed: false, lifts: [{ name: 'A', state: 'open' }, { name: 'B', state: 'exploded' }], trails: [] }));
+    expect(s.lifts.map((x) => x.name)).toEqual(['A']);
+  });
+  it('every state has its words in the app’s phrase list', () => {
+    const phrases = new Set(Object.values(en));
+    for (const k of STATES) expect(phrases.has(STATE_LABEL[k]), STATE_LABEL[k]).toBe(true);
+  });
+});
