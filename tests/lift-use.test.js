@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { Router, notForSkiers } from '../src/routing.js';
+import { readFileSync } from 'node:fs';
+import { Router, notForSkiers, NOT_FOR_SKIERS, ALSO_SKIERS } from '../src/routing.js';
 
 // #662: directions never ride a tubing, sledding or toboggan lift, and never ride a climbing drag lift down,
 // on maps already live (no rebuild).
@@ -43,6 +44,16 @@ describe('tubing and sledding lifts (#662)', () => {
       expect(notForSkiers({ name, kind: 'carpet' }), name).toBe(true);
     }
     expect(notForSkiers({ name: 'Lift', kind: 'surface' })).toBe(false);
+  });
+  it('tubing lifts under other words, on live maps; Mt. Bachelor\'s Lava Tube Carpet is a ski carpet', () => {
+    for (const [name, kind] of [['Tube Town Carpet', 'carpet'], ['Tube Express', 'carpet'], ['Tube Time Lift', 'carpet'], ['Tube Lifts', 'surface'], ['Snowtube tow', 'surface'],
+      ['Slittinovia', 'surface'], ['Area Bob e Slittino 1', 'carpet'], ['Télébob', 'surface'], ['№6 тюбинговый', 'surface']]) expect(notForSkiers({ name, kind }), name).toBe(true);
+    expect(notForSkiers({ name: 'Lava Tube Carpet', kind: 'carpet' })).toBe(false);
+  });
+  it('the build uses the same words (tools/pipeline.py)', () => {
+    const py = readFileSync('tools/pipeline.py', 'utf8'), words = (name) => py.match(new RegExp(`^${name} = re\\.compile\\(r"(.*)", re\\.I\\)`, 'm'))[1];
+    expect(words('TUBING')).toBe(NOT_FOR_SKIERS.source);
+    expect(words('ALSO_SKIERS')).toBe(ALSO_SKIERS.source);
   });
 });
 
