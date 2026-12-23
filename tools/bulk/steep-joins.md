@@ -10,6 +10,7 @@ Measured on the 1,187 of the 1,346 live maps whose terrain was on disk, with the
   green or blue runs, then the rest. Palisades Tahoe (Keyhole Slopes to South Face) is left out: it has a corrected copy.
 - The straight line is what was measured. Next to a lift station the skier may well have a flat way round; none of these has been
   looked at on the resort's map yet, except Palisades.
+- All 107 with their coordinates: `steep-joins.json`.
 - The cure is the planned change to the directions (made-up joins measured on the ground, issue #657).
 
 | map | from | to | length | steepest ground | over 35° | steepest 30 m | on the way to a lift |
