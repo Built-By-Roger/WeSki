@@ -44,5 +44,8 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "drop_ways": {
+  "1027640246": "the same 133 m as Les Masques superieur (1130588557), within 1 m, but red and without a name; the resort's report has that run black (join review 2026-12-23, not rebuilt yet: check its joins at the rebuild)"
  }
 }
