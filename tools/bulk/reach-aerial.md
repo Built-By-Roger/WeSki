@@ -96,7 +96,7 @@ Of the 879 upper ends that start in the open or short of a run, **30 belong to a
 
 ## Not looked at
 
-- **158 places** outside the 40 busiest mountains rest on the script alone, with the causes that proved right in the sample.
+- **158 places** outside the 40 busiest mountains rest on the script alone, with the causes that proved right in the sample (all places, by mountain and run: `reach-places.txt`).
 - The 367 runs on long joins were not looked at one by one outside the 40 busiest mountains.
 - No resort map, photo or OpenStreetMap was opened, so "cannot be told" may be easy to settle with one of them.
 - Runs marked as not on the resort's map, hidden runs, ski routes and freeride lines were left out.
