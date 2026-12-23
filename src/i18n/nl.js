@@ -1074,4 +1074,5 @@ export default {
   2720: "Inloggen met Apple of Google is nog niet ingesteld.",
   2721: "Te veel inlogpogingen vanaf dit netwerk. Probeer het over een uur opnieuw.",
   2722: "E-mail",
+  2723: "Niet bij naam op de pistelijst van het skigebied",
 };

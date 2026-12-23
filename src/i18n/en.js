@@ -1581,4 +1581,5 @@ export default {
   2720: "Sign in with Apple or Google is not set up yet.",
   2721: "Too many sign-ins from this network. Try again in an hour.",
   2722: "Email",
+  2723: "Not named on the resort’s trail list",
 };
