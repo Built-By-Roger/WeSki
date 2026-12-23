@@ -1,5 +1,5 @@
 {
- "source": "resort's own piste map 2026 (skimap.org 46384), read by hand, 2026-12-22",
+ "source": "The resort's own map, June 2026 (skiaraucarias.cl/wp-content/uploads/2026/06/plano.jpeg, linked from its page /el-centro/, read 2026-12-23), read by hand",
  "fetched": "2026-12-22",
  "runs": {
   "Gran Bajada": 0,
@@ -23,7 +23,7 @@
    "run": "Gran Bajada",
    "from": 1,
    "to": 0,
-   "source": "resort's own piste map 2026 (skimap.org 46384): green line and green label over the whole run",
+   "source": "the resort's own map, June 2026 (skiaraucarias.cl/wp-content/uploads/2026/06/plano.jpeg, linked from its page /el-centro/, read 2026-12-23): green line and green label over the whole run, green is Principiantes in its key",
    "date": "2026-12-22",
    "method": "eye, second reader"
   }

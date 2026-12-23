@@ -55,5 +55,12 @@
    "date": "2026-12-22",
    "method": "eye, second reader"
   }
- ]
+ ],
+ "way_ratings": {
+  "1010413006": 2,
+  "1010413007": 2,
+  "1010413016": 1,
+  "1593034327": 2
+ },
+ "way_ratings_note": "1010413006, 1010413007, 1010413016, 1593034327: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)"
 }

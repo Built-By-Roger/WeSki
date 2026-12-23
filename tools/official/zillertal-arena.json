@@ -312,8 +312,9 @@
   }
  },
  "keep_live": {
-  "1577244189": 2
+  "1577244189": 2,
+  "1259204618": 1
  },
- "keep_live_note": "1577244189 (16): red on OpenStreetMap and on the live map, blue on the panorama; the harder is kept.",
+ "keep_live_note": "1577244189 (16): red on OpenStreetMap and on the live map, blue on the panorama; the harder is kept. 1259204618: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)",
  "notes_2026_27": "2026-12-22: this source replaces the Intermaps map data used before; no rating changed. 16 is blue on the panorama; OpenStreetMap draws one piece (way 1577244189) red and the harder red is kept."
 }

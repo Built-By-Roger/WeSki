@@ -33,5 +33,9 @@
   "504451732: green to red",
   "504451759: green to red"
  ],
- "names_note": "No run has a name on our map; the resort gives names and numbers to all 20."
+ "names_note": "No run has a name on our map; the resort gives names and numbers to all 20.",
+ "keep_live": {
+  "877916757": 2
+ },
+ "keep_live_note": "877916757: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)"
 }

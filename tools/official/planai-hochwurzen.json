@@ -197,9 +197,11 @@
   "1005087215": 2,
   "1469740641": 2,
   "198970304": 2,
-  "524749464": 2
+  "524749464": 2,
+  "172672379": 3,
+  "1009649559": 3
  },
- "way_ratings_note": "Read off the resort's map by place. Dotted lines with a diamond are read as ski routes (the map has no legend, and draws 12 and 13, both ski routes, the same way). 198970323: dotted, pink diamond without a number, from run 6 to 6a beside run 1. 1483892241: dotted, empty diamond, towards Obertal. 1103546556, 1005087142, 1005087214 and 1005087215: the low link from run 1 to run 2, red along its whole length. 1469740641 and 198970304: the link from the end of the red part of run 1 to run 2 starts red and goes on blue; where it changes cannot be placed on the ground, so the harder is used for both. 91486806, 204981038 and 386960939: Golden Line, 38",
+ "way_ratings_note": "Read off the resort's map by place. Dotted lines with a diamond are read as ski routes (the map has no legend, and draws 12 and 13, both ski routes, the same way). 198970323: dotted, pink diamond without a number, from run 6 to 6a beside run 1. 1483892241: dotted, empty diamond, towards Obertal. 1103546556, 1005087142, 1005087214 and 1005087215: the low link from run 1 to run 2, red along its whole length. 1469740641 and 198970304: the link from the end of the red part of run 1 to run 2 starts red and goes on blue; where it changes cannot be placed on the ground, so the harder is used for both. 91486806, 204981038 and 386960939: Golden Line, 38 172672379, 1009649559: second line of Skiweg zur Jagerabfahrt (1583795215, black), matched by position (double-lines-ne2.md, 2026-12-23)",
  "unconfirmed": {
   "524749464": "the short start piece SG Start has no number or name on the resort's map; its level is the one the live map shows"
  },

@@ -166,5 +166,9 @@
   }
  ],
  "runs_note": "Checked 2026-12-22 against the resort's winter 2026/27 map and its typed piste list, with a blind second reading of every line. The map draws 35 blue above Kirchenkarhütte and black below; the upper line (way 508236926) keeps black, because two levels easier needs two independent resort sources and the entries of the typed list link to an outside map service, so it may not be independent. Weltcuphang is a magenta race slope beside red 42 on the map; OpenStreetMap's black is kept. The name Plattach is also on black 8 (way 95137649), which keeps black.",
- "second_source": "https://www.gurgl.com/de/live-infos/status (the resort's own piste list with number, colour and length, read 2026-12-22)"
+ "second_source": "https://www.gurgl.com/de/live-infos/status (the resort's own piste list with number, colour and length, read 2026-12-22)",
+ "keep_live": {
+  "20508236939": 3
+ },
+ "keep_live_note": "20508236939: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)"
 }

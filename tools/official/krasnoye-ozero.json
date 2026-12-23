@@ -33,5 +33,10 @@
  "unconfirmed": {
   "559100769": "One of the runs 14 (blue), 15 (red) and 16 (blue) east of the lifts; the map shows three, ours two. Kept blue as on live.",
   "559100768": "As 559100769; kept red as on live."
- }
+ },
+ "keep_live": {
+  "559100768": 2,
+  "559100769": 1
+ },
+ "keep_live_note": "559100768, 559100769: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)"
 }

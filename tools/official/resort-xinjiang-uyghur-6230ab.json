@@ -58,5 +58,34 @@
  "runs_note": "Levels: 0 green 初级, 1 blue 中级, 2 black 高级, 3 off-piste (orange line, double black diamond). Two readers agree on every run listed. Left unrated, as OpenStreetMap rates them: 可可托海道, 友谊峰道 and 连接道 (a green circle printed on a blue line), and 野卡峡道 (W1) and 青格里道 (W19), black at the top and blue lower down. The H runs, 洪巴斯道 (W38) and the dashed lines are not open and have no OpenStreetMap line. OpenStreetMap's 干湖道 is the map's 千湖道 (one stroke apart). Every listed level agrees with what the live map already showed from OpenStreetMap (the off-piste runs were already at the expert level). W21 (black on the map, no name) is matched by its OpenStreetMap piste:ref: an OpenStreetMap edit of 2026-12-20 tagged it backcountry, which hid it and cut 青格里道 and 白哈巴道 off from the lifts.",
  "numbers": {
   "W21": 2
- }
+ },
+ "way_ratings": {
+  "1127891883": 2,
+  "1127891900": 1
+ },
+ "way_ratings_note": "1127891883, 1127891900: 2026-12-23: far too steep for its colour on our terrain; no resort source read, so one level harder, as a guess (steep-missed-ne2.md)",
+ "unconfirmed": {
+  "1127891883": "too steep for its colour; no resort source read yet",
+  "1127891900": "too steep for its colour; no resort source read yet"
+ },
+ "changes": [
+  {
+   "run": "",
+   "way": "1127891883",
+   "from": 1,
+   "to": 2,
+   "source": "our terrain",
+   "date": "2026-12-23",
+   "method": "steepness, as a guess"
+  },
+  {
+   "run": "",
+   "way": "1127891900",
+   "from": 0,
+   "to": 1,
+   "source": "our terrain",
+   "date": "2026-12-23",
+   "method": "steepness, as a guess"
+  }
+ ]
 }

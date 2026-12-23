@@ -5,9 +5,10 @@
  "partial": "only the practice slope in way_ratings is rated from here; the other runs were compared by place, read once, and match the live map except where noted (runs_note, unconfirmed)",
  "runs": {},
  "way_ratings": {
-  "404548826": 1
+  "404548826": 1,
+  "48740079": 2
  },
- "way_ratings_note": "404548826 is the practice slope at the Vallée-Blanche lift, drawn blue",
+ "way_ratings_note": "404548826 is the practice slope at the Vallée-Blanche lift, drawn blue 48740079: 2026-12-23: far too steep for its colour on our terrain; no resort source read, so one level harder, as a guess (steep-missed-ne2.md)",
  "runs_note": "Our runs have no names (only Freestyle Park and Route du Fer), so they were compared by place on a true plan, read once: 2, 8 and the Solepraz black are black; 3, 6, 19 and the lower valley run red; 4, 7, 10 and 12 to 18 blue, as on live",
  "held_changes": "48740089 (Chaux-de-Mont, lower run) is red on the live map and blue at the resort; Freestyle Park and the boarder-cross pieces 1080790165 to 1080790167 stay as live. Easier, so only with the rebuild",
  "not_on_map_note": "The two upper pieces of the way from Brion to Leysin, 30286609 and 30286619 (blue on live, 1.8 km), are not drawn as a piste; the plan has only a snowshoe and walking path there. To be looked at with the rebuild. The live map at mowi.space was not used",
@@ -21,11 +22,21 @@
    "date": "2026-12-23",
    "method": "map, by place; made harder",
    "first_read_by": "hand-check session"
+  },
+  {
+   "run": "",
+   "way": "48740079",
+   "from": 1,
+   "to": 2,
+   "source": "our terrain",
+   "date": "2026-12-23",
+   "method": "steepness, as a guess"
   }
  ],
  "unconfirmed": {
   "30286609": "upper way from Brion to Leysin: not drawn as a piste on the resort's plan; stays as live until the rebuild",
-  "30286619": "upper way from Brion to Leysin: not drawn as a piste on the resort's plan; stays as live until the rebuild"
+  "30286619": "upper way from Brion to Leysin: not drawn as a piste on the resort's plan; stays as live until the rebuild",
+  "48740079": "too steep for its colour; no resort source read yet"
  },
  "keep_live": {
   "48740089": 2,

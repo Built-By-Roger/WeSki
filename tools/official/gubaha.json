@@ -130,5 +130,17 @@
   "484888474": "the resort's 2024 map draws it dotted, without a difficulty: OpenStreetMap's rating is a guess",
   "1061039410": "the resort's 2024 map draws it dotted, without a difficulty: OpenStreetMap's rating is a guess",
   "1061791422": "green on the 2024 map (likely, a very short line), yellow on the old one: red is kept as a guess"
- }
+ },
+ "keep_live": {
+  "90647448": 4,
+  "472649973": 4,
+  "484888474": 4,
+  "477688738": 4,
+  "477688739": 4,
+  "477688740": 4,
+  "484888472": 4,
+  "484655319": 2,
+  "1061791422": 2
+ },
+ "keep_live_note": "90647448, 472649973, 484888474, 477688738, 477688739, 477688740, 484888472, 484655319, 1061791422: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)"
 }

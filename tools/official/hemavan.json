@@ -51,15 +51,15 @@
  "changes": [
   {
    "run": "Viktoriafallet",
-   "from": 3,
-   "to": 1,
-   "way": "1359398194",
-   "source": "Hemavan's own piste map, December 2026 (hemavan.nu/pistkartor): 16 Victoriafallet, red in the list and on the drawing, from the summit down the left side; one run of this name. OpenStreetMap has it as a freeride route.",
+   "from": 4,
+   "to": 2,
+   "way": "1359398194, 1595134059",
+   "source": "Hemavan's own piste map, December 2026 (hemavan.nu/pistkartor): 16 Victoriafallet, red in the list and on the drawing; and the resort's news of December 2026 (hemavan.nu/2026/12/hemavan-vaxer-upptack-sasongens-nyheter/, read 2026-12-23): \"Den två kilometer långa röda nedfarten Victoriafallet\", a new two-kilometre red run from Kungs. OpenStreetMap had a freeride route of this name there",
    "date": "2026-12-22",
    "method": "eye",
    "first_read_by": "hand-check session (PR #641)",
    "second_read": {
-    "to": 1,
+    "to": 2,
     "by": "independent reader agent given only the map",
     "date": "2026-12-22"
    }

@@ -125,9 +125,10 @@
   "1458293895": 3,
   "1236586508": 2,
   "47796078": 2,
-  "242846674": 2
+  "242846674": 2,
+  "23859242": 3
  },
- "way_ratings_note": "pieces held at the live map's rating, which is harder than the resort's list, because the list cannot say which piece is which: San Bernardo piece 1153070541 (black; list red), Argillien piece 1458293895 (black; list red), Canalino piece 1236586508 (red; list blue). Never made easier on an unclear match. The other pieces of these runs take the list's colour, so the two blue San Bernardo pieces (1234973416, 242703419) are now red, as the resort lists San Bernardo",
+ "way_ratings_note": "pieces held at the live map's rating, which is harder than the resort's list, because the list cannot say which piece is which: San Bernardo piece 1153070541 (black; list red), Argillien piece 1458293895 (black; list red), Canalino piece 1236586508 (red; list blue). Never made easier on an unclear match. The other pieces of these runs take the list's colour, so the two blue San Bernardo pieces (1234973416, 242703419) are now red, as the resort lists San Bernardo 23859242: 2026-12-23: far too steep for its colour on our terrain; no resort source read, so one level harder, as a guess (steep-missed-ne2.md)",
  "lifts": [
   "Argillien Express",
   "Arnouvaz",
@@ -165,6 +166,15 @@
    "source": "the resort's list: 37 Maison Blanche, black; same name and number",
    "date": "2026-12-23",
    "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "Arnouvaz",
+   "way": "23859242",
+   "from": 2,
+   "to": 3,
+   "source": "our terrain",
+   "date": "2026-12-23",
+   "method": "steepness, as a guess"
   }
  ],
  "lifts_explained": {
@@ -172,7 +182,8 @@
   "Edelweiss": "a carpet on the resort's list; the map's one unnamed Magic carpet may be it, not confirmed (owner item)"
  },
  "unconfirmed": {
-  "918215949": "Variante Diretta: not on the resort's list; it lies beside the black Diretta (piste 2)"
+  "918215949": "Variante Diretta: not on the resort's list; it lies beside the black Diretta (piste 2)",
+  "23859242": "too steep for its colour; no resort source read yet"
  },
  "rebuild_pins_note": "47796078 Fourclaz: it carries number 19 (blue) in OpenStreetMap but may be 19a Fourclaz Bassa, red on the list; pinned at the harder rating so that a rebuild does not make it easier. 242846674 Raccordo Ponteilles: not on the list under this name; only its OpenStreetMap number 20 would make it blue; pinned at the harder rating so that a rebuild does not make it easier.",
  "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",

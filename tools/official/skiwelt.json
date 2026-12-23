@@ -1023,7 +1023,8 @@
  "keep_live": {
   "331499742": 2,
   "400786559": 2,
-  "400864430": 2
+  "400864430": 2,
+  "1246397175": 1
  },
- "keep_live_note": "2026-12-22: the live map draws these red while the list has their number blue; steep pieces (25 to 30 %), nothing settles them, so the harder stays."
+ "keep_live_note": "2026-12-22: the live map draws these red while the list has their number blue; steep pieces (25 to 30 %), nothing settles them, so the harder stays. 1246397175: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)"
 }

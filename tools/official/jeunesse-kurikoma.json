@@ -25,5 +25,9 @@
   "505797383": "On the slope of the 4th quad lift, which the resort's map shows as closed (grey, no-entry signs) with no level. Kept as on live.",
   "505797381": "As 505797383.",
   "505797382": "The way from the 3rd lift foot to the closed slope of the 4th lift: not on the map. Kept as on live."
- }
+ },
+ "keep_live": {
+  "505797381": 2
+ },
+ "keep_live_note": "505797381: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)"
 }

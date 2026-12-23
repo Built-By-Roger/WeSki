@@ -16,5 +16,10 @@
   "218977368": "The long run down to the bottom of the chairlift: the page names it with the red slope but gives it no colour. Kept red as on live.",
   "309917585": "Lower part of the same long run. Kept red as on live."
  },
- "changes": []
+ "changes": [],
+ "keep_live": {
+  "218977368": 2,
+  "309917585": 2
+ },
+ "keep_live_note": "218977368, 309917585: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)"
 }

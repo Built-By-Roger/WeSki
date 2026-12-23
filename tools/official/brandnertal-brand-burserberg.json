@@ -110,11 +110,12 @@
   },
   {
    "run": "Natursprünge-Weg",
-   "from": 2,
+   "from": 4,
    "to": 1,
-   "source": "Two of the resort's own maps, of two seasons: 2025-26 (skimap.org map 36856) and 2026-27 (map 49771, read twice, the second time blind), compared side by side",
-   "date": "2026-12-22",
-   "method": "the lower end of the old Lorenzital line is blue 25"
+   "source": "Brandnertal winter folder 2026-27 of the tourist office (www.vorarlberg-alpenregion.at, PDFs/Brandnertal/Winterfolder/2026-27/ARB-Bergbahnenfolder-Winter-2026-Panorama_PDF_Web.pdf, made 2026-10-22, read 2026-12-23): ski route 9 ends where it meets blue 25, and only blue 25 runs on to Parpfienz; the resort's winter report (www.brandnertal.at/brandnertal/de/services/winterbericht, read 2026-12-23) lists 25 as leicht",
+   "date": "2026-12-23",
+   "method": "read twice, the second time blind; on the map 25 meets the line 114 m above the start of this piece",
+   "way": "20031693513"
   },
   {
    "run": "Loischbahn Berg - Tal",
@@ -124,6 +125,15 @@
    "date": "2026-12-22",
    "method": "start of red 22 at the Loischkopfbahn's mid station (the lower end of 122579309); blue 23 leaves to the left there",
    "way": "20122579309"
+  },
+  {
+   "run": "Loischbahn Berg - Tal",
+   "from": 2,
+   "to": 1,
+   "way": "122579309",
+   "date": "2026-12-23",
+   "source": "the resort's winter report (www.brandnertal.at/brandnertal/de/services/winterbericht, read 2026-12-23): 23 Loischbahn Berg - Loischbahn Tal, leicht; Brandnertal winter folder 2026-27 of the tourist office (www.vorarlberg-alpenregion.at, PDFs/Brandnertal/Winterfolder/2026-27/ARB-Bergbahnenfolder-Winter-2026-Panorama_PDF_Web.pdf, made 2026-10-22, read 2026-12-23): blue 23 comes down to the middle station and red 22 starts there",
+   "method": "list and map; the lower end, 20122579309, stays red"
   }
  ],
  "second_source": "Brandnertal winter panorama map 2025-26 (skimap.org map 36856): the same numbers and colours round Glattjoch, Lorenzital and Parpfienz"

@@ -28,5 +28,9 @@
  ],
  "notes": [
   "2026-12-23 easier on the resort's page than here, kept: Green B (beginner, here red); Purple (intermediate; live black)."
- ]
+ ],
+ "keep_live": {
+  "506717450": 3
+ },
+ "keep_live_note": "506717450: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)"
 }

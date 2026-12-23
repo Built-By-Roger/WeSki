@@ -78,7 +78,8 @@
   "way 270868981": "one of the runs 6, 7 and 8 on the resort's map (zoldol.ru); which one is not clear"
  },
  "keep_live": {
-  "328516932": 2
+  "328516932": 2,
+  "270868981": 1
  },
- "keep_live_note": "Эдельвейс (328516932) stays red as on our map. Snezhny's own slope map draws runs 8 and 9 blue there, but it gives numbers and no names, so the match is by position only, and that is not enough to make a run easier."
+ "keep_live_note": "Эдельвейс (328516932) stays red as on our map. Snezhny's own slope map draws runs 8 and 9 blue there, but it gives numbers and no names, so the match is by position only, and that is not enough to make a run easier. 270868981: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)"
 }

@@ -105,9 +105,10 @@
   "1053039639": 2
  },
  "keep_live": {
-  "1185556365": 2
+  "1185556365": 2,
+  "1324991883": 4
  },
- "keep_live_note": "2026-12-22: a short piece of 3a that OpenStreetMap and the live map have red while 3a is blue on the list; the harder stays.",
+ "keep_live_note": "2026-12-22: a short piece of 3a that OpenStreetMap and the live map have red while 3a is blue on the list; the harder stays. 1324991883: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)",
  "way_ratings_note": "2026-12-22: D2 Grabnerabfahrt, medium on the resort's own list; the older panorama draws it blue, the harder counts.",
  "changes": [
   {

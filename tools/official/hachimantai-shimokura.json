@@ -22,5 +22,10 @@
  "unconfirmed": {
   "871517220": "The link from the 2nd pair lift to the Silky course is green on the map; kept red as on live, for the next rebuild.",
   "871517223": "Silky Powder has a name but no level on the map; kept red as on live."
- }
+ },
+ "keep_live": {
+  "871517220": 2,
+  "871517223": 2
+ },
+ "keep_live_note": "871517220, 871517223: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)"
 }

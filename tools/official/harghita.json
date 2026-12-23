@@ -24,6 +24,14 @@
   "52086706": "52086706 (the resort's blue 5) and the link 52086705 at the top (drawn blue) are red on live. They stay red until a second, blind reading confirms the place."
  },
  "changes": [
-  "901088597 Miklós, 294 m, black to red: easier, only at the next rebuild; list and map agree and the name is unique"
+  {
+   "run": "Miklós",
+   "way": "901088597",
+   "from": 3,
+   "to": 2,
+   "source": "harghitaski.ro (slope list: Csipike blue, Miklós red, Kossuth blue / red / black) and its map assets/img/palyaterkep-nagy.jpg, read 2026-12-23; the site has no robots.txt (404)",
+   "date": "2026-12-23",
+   "method": "list and map agree and the name is unique; easier only at the next rebuild"
+  }
  ]
 }

@@ -73,5 +73,9 @@
    "date": "2026-12-22",
    "method": "29 m it shares with the red Stalden take the harder colour; the rest stays blue"
   }
- ]
+ ],
+ "keep_live": {
+  "20151074357": 2
+ },
+ "keep_live_note": "20151074357: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)"
 }

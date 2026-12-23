@@ -79,5 +79,12 @@
   "945029796": "the resort shows this ski road without a difficulty: OpenStreetMap's rating is a guess",
   "1590029476": "the resort shows this ski road without a difficulty: OpenStreetMap's rating is a guess",
   "28022050": "the resort shows this ski road without a difficulty: OpenStreetMap's rating is a guess"
- }
+ },
+ "keep_live": {
+  "605934726": 1,
+  "945029795": 1,
+  "605934727": 1,
+  "945029796": 1
+ },
+ "keep_live_note": "605934726, 945029795, 605934727, 945029796: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)"
 }
