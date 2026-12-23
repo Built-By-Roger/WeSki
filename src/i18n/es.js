@@ -1089,7 +1089,7 @@ export default {
   2735: "Solo escuela de esquí",
   2736: "En pausa",
   2737: "Apertura prevista",
-  2738: "Cerrado por temporada",
+  2738: "Fuera de temporada",
   2739: "Estado no claro",
   2740: "Según la estación: {0}",
   2741: "Mostrar los cierres de la estación en el mapa",

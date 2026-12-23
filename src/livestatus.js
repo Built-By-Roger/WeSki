@@ -9,7 +9,7 @@ export const STATES = ['open', 'partial', 'school', 'hold', 'expected', 'closed'
 /** The words shown for each state (src/i18n/en.js); never colour alone. */
 export const STATE_LABEL = {
   open: 'Open', partial: 'Partly open', school: 'Ski school only', hold: 'On hold', expected: 'Expected to open',
-  closed: 'Closed', season: 'Closed for the season', unknown: 'Status not clear',
+  closed: 'Closed', season: 'Out of season', unknown: 'Status not clear',
 };
 /** States drawn on the map as closed by the resort. A hold (wind, a stop) is shown on the card only. */
 export const SHUT = new Set(['closed', 'season']);
@@ -144,5 +144,18 @@ export const LIVE_ALIASES = {
   'palisades-tahoe': {
     Funitel: 'Gold Coast Funitel', 'Summit Express': 'Summit Six',
     'Base to Base Gondola to Alpine': 'Base to Base Gondola', 'Base to Base Gondola to Palisades': 'Base to Base Gondola',
+  },
+  'mont-tremblant-mont-tremblant': {
+    'Télécabine Casino Express': 'Casino Express', 'Le Soleil': 'Soleil Express', 'Tapis Magique Onésime': 'Onésime',
+    'Tapis Magique Orée': 'Orée', 'Tapis Magique Équilibre 1': 'Équilibre I', 'Tapis Magique Équilibre 2': 'Équilibre II',
+    'St-Bernard': 'Saint-Bernard',
+  },
+  'bear-mountain': { 'Chair 5': 'Midway Chair 5' },
+  'snow-summit': { 'Chair 1': 'Chair 1 East-Mountain Xpress', 'Chair 2': 'Chair 2 All-Mountain Xpress' },
+  'june-mountain': { Bodie: 'Bodle' },   // the map's spelling is a typo of the resort's
+  'arapahoe-basin': {
+    '4th Alley (West Alley)': '4th Alley', "1st Alley - David's Run": "David's Run",
+    'SG 1': 'Steep Gully 1', 'SG 2': 'Steep Gully 2', 'SG 3': 'Steep Gully 3', 'SG 4': 'Steep Gully 4', 'SG 5': 'Steep Gully 5',
+    'Tree Chutes 1-8': ['1st Tree Chute', '2nd Tree Chute', '3rd Tree Chute', '4th Tree Chute', '5th Tree Chute', '6th Tree Chute', '7th Tree Chute', '8th Tree Chute'],
   },
 };

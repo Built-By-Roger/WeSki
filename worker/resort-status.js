@@ -132,7 +132,7 @@ const ITEM_STATE = {
   open_ski_ride_school_only: 'school', open_ski_school_only: 'school',
   delayed: 'hold', wind_closure: 'hold', mechanical_hold: 'hold', pending_mitigation: 'hold',
   expected: 'expected', scheduled: 'expected',
-  closed: 'closed', closed_opens_tomorrow: 'closed', closed_race_in_progress: 'closed',
+  closed: 'closed', closed_opens_tomorrow: 'closed', closed_race_in_progress: 'closed', work_in_progress: 'closed',
   closed_for_season: 'season',
 };
 const GROOMED = new Set(['Yes', 'First Shift', 'Second Shift', 'Nightly']);

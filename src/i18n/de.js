@@ -1089,7 +1089,7 @@ export default {
   2735: "Nur Skischule",
   2736: "Angehalten",
   2737: "Öffnung erwartet",
-  2738: "Für die Saison gesperrt",
+  2738: "Außerhalb der Saison",
   2739: "Status unklar",
   2740: "Laut Skigebiet: {0}",
   2741: "Sperrungen des Skigebiets auf der Karte zeigen",

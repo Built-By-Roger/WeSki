@@ -28,7 +28,7 @@ describe('the feed read by the server', () => {
     expect(['open_ski_ride_school_only', 'open_ski_school_only'].map(itemState)).toEqual(['school', 'school']);
     expect(['delayed', 'wind_closure', 'mechanical_hold', 'pending_mitigation'].map(itemState)).toEqual(['hold', 'hold', 'hold', 'hold']);
     expect(['expected', 'scheduled'].map(itemState)).toEqual(['expected', 'expected']);
-    expect(['closed', 'closed_race_in_progress', 'closed_for_season'].map(itemState)).toEqual(['closed', 'closed', 'season']);
+    expect(['closed', 'closed_race_in_progress', 'closed_for_season', 'work_in_progress'].map(itemState)).toEqual(['closed', 'closed', 'season', 'closed']);
     expect(['closed_for_avalanche_work', 'open_lower_half', 'whatever', undefined].map(itemState)).toEqual(['closed', 'partial', 'unknown', 'unknown']);
   });
 

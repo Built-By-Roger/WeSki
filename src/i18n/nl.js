@@ -1089,7 +1089,7 @@ export default {
   2735: "Alleen skischool",
   2736: "Stilgezet",
   2737: "Opening verwacht",
-  2738: "Gesloten voor het seizoen",
+  2738: "Buiten het seizoen",
   2739: "Status onduidelijk",
   2740: "Volgens het skigebied: {0}",
   2741: "Afsluitingen van het skigebied op de kaart tonen",
