@@ -1,0 +1,1156 @@
+{
+"Name": "Sugarbush",
+"LastUpdate": "2026-12-23T11:59:24-0500",
+"OperatingStatus": "Open",
+"MountainAreas": [
+{
+"Name": "Uphill Travel",
+"Lifts": [],
+"Trails": [
+{
+"Grooming": "No",
+"Name": "Lincoln Peak Evening Uphill Route",
+"StatusEnglish": "closed",
+"Difficulty": "Uphill Access",
+"UpdateDate": "2026-04-09T06:25:20-0400"
+},
+{
+"Grooming": "No",
+"Name": "Lincoln Peak Morning Uphill Route",
+"StatusEnglish": "closed",
+"Difficulty": "Uphill Access",
+"UpdateDate": "2026-04-09T06:25:16-0400"
+},
+{
+"Grooming": "No",
+"Name": "Mt. Ellen Uphill Route",
+"StatusEnglish": "closed",
+"Difficulty": "Uphill Access",
+"UpdateDate": "2026-04-10T13:16:25-0400"
+}
+]
+},
+{
+"Name": "Lincoln Peak",
+"Lifts": [],
+"Trails": []
+},
+{
+"Name": "Lincoln Peak",
+"Lifts": [
+{
+"Name": "Heaven's Gate Quad",
+"LiftType": "Quad Chair",
+"StatusEnglish": "open",
+"UpdateDate": "2026-12-07T13:30:43-0500"
+}
+],
+"Trails": [
+{
+"Grooming": "Yes",
+"Name": "Allyn's Traverse",
+"StatusEnglish": "open",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-12-16T14:20:12-0500"
+},
+{
+"Grooming": "Yes",
+"Name": "Jester",
+"StatusEnglish": "open",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-12-16T14:20:21-0500"
+},
+{
+"Grooming": "No",
+"Name": "Lower Paradise",
+"StatusEnglish": "closed",
+"Difficulty": "Difficult",
+"UpdateDate": "2026-03-31T14:04:37-0400"
+},
+{
+"Grooming": "No",
+"Name": "Lower Ripcord",
+"StatusEnglish": "closed",
+"Difficulty": "Difficult",
+"UpdateDate": "2026-12-21T06:41:54-0500"
+},
+{
+"Grooming": "Yes",
+"Name": "Organgrinder",
+"StatusEnglish": "open",
+"Difficulty": "Difficult",
+"UpdateDate": "2026-12-19T07:08:43-0500"
+},
+{
+"Grooming": "No",
+"Name": "Paradise",
+"StatusEnglish": "closed",
+"Difficulty": "Expert",
+"UpdateDate": "2026-03-31T14:04:34-0400"
+},
+{
+"Grooming": "No",
+"Name": "Paradise Extension",
+"StatusEnglish": "open",
+"Difficulty": "Difficult",
+"UpdateDate": "2026-12-22T09:48:35-0500"
+},
+{
+"Grooming": "No",
+"Name": "Sigi's Ripcord",
+"StatusEnglish": "open",
+"Difficulty": "Expert",
+"UpdateDate": "2026-12-21T06:41:52-0500"
+},
+{
+"Grooming": "No",
+"Name": "Spillsville",
+"StatusEnglish": "open",
+"Difficulty": "Difficult",
+"UpdateDate": "2026-12-21T10:04:12-0500"
+}
+]
+},
+{
+"Name": "Gadd Peak",
+"Lifts": [
+{
+"Name": "Super Bravo Express Quad",
+"LiftType": "Quad Chair",
+"StatusEnglish": "open",
+"UpdateDate": "2026-12-07T13:30:46-0500"
+},
+{
+"Name": "Valley House Quad",
+"LiftType": "Quad Chair",
+"StatusEnglish": "closed",
+"UpdateDate": "2026-05-02T23:44:47-0400"
+}
+],
+"Trails": [
+{
+"Grooming": "No",
+"Name": "Birdland",
+"StatusEnglish": "open",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-12-21T10:14:51-0500"
+},
+{
+"Grooming": "No",
+"Name": "Cat's Meow",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-04-02T11:21:57-0400"
+},
+{
+"Grooming": "No",
+"Name": "Coffee Run",
+"StatusEnglish": "closed",
+"Difficulty": "Easy",
+"UpdateDate": "2026-05-02T23:45:18-0400"
+},
+{
+"Grooming": "No",
+"Name": "Domino",
+"StatusEnglish": "closed",
+"Difficulty": "Difficult",
+"UpdateDate": "2026-03-31T06:10:32-0400"
+},
+{
+"Grooming": "No",
+"Name": "Domino Chute",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-04-06T06:11:32-0400"
+},
+{
+"Grooming": "Yes",
+"Name": "Downspout",
+"StatusEnglish": "open",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-12-21T13:57:10-0500"
+},
+{
+"Grooming": "Yes",
+"Name": "Gondolier",
+"StatusEnglish": "open",
+"Difficulty": "Easy",
+"UpdateDate": "2026-12-21T13:57:06-0500"
+},
+{
+"Grooming": "No",
+"Name": "Header",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-03-27T06:25:11-0400"
+},
+{
+"Grooming": "Yes",
+"Name": "Heaven's Gate Traverse",
+"StatusEnglish": "open",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-12-16T14:20:49-0500"
+},
+{
+"Grooming": "No",
+"Name": "Lixi's Twist",
+"StatusEnglish": "closed",
+"Difficulty": "Difficult",
+"UpdateDate": "2026-03-31T06:09:42-0400"
+},
+{
+"Grooming": "No",
+"Name": "Lower Birdland",
+"StatusEnglish": "closed",
+"Difficulty": "Difficult",
+"UpdateDate": "2026-03-31T06:10:25-0400"
+},
+{
+"Grooming": "No",
+"Name": "Lower Domino",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-03-27T16:24:13-0400"
+},
+{
+"Grooming": "Yes",
+"Name": "Lower Downspout",
+"StatusEnglish": "open",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-12-21T13:57:16-0500"
+},
+{
+"Grooming": "Yes",
+"Name": "Lower Jester",
+"StatusEnglish": "open",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-12-21T13:57:26-0500"
+},
+{
+"Grooming": "No",
+"Name": "Lower Moonshine",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-03-27T06:24:12-0400"
+},
+{
+"Grooming": "No",
+"Name": "Lower Organgrinder",
+"StatusEnglish": "closed",
+"Difficulty": "Difficult",
+"UpdateDate": "2026-04-15T16:56:51-0400"
+},
+{
+"Grooming": "No",
+"Name": "Lower Snowball",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-05-02T07:43:45-0400"
+},
+{
+"Grooming": "No",
+"Name": "Lower Twist",
+"StatusEnglish": "closed",
+"Difficulty": "Difficult",
+"UpdateDate": "2026-03-31T06:09:48-0400"
+},
+{
+"Grooming": "No",
+"Name": "Moonshine",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-03-31T06:09:20-0400"
+},
+{
+"Grooming": "Yes",
+"Name": "Murphy's Glades",
+"StatusEnglish": "open",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-12-19T13:33:01-0500"
+},
+{
+"Grooming": "No",
+"Name": "Racer's Edge",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-05-02T07:44:13-0400"
+},
+{
+"Grooming": "No",
+"Name": "Snowball",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-05-02T07:43:47-0400"
+},
+{
+"Grooming": "No",
+"Name": "Spring Fling",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-05-02T07:43:50-0400"
+},
+{
+"Grooming": "No",
+"Name": "Spring Road",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-04-18T13:23:44-0400"
+},
+{
+"Grooming": "No",
+"Name": "Stein's Run",
+"StatusEnglish": "closed",
+"Difficulty": "Expert",
+"UpdateDate": "2026-05-02T23:45:18-0400"
+},
+{
+"Grooming": "No",
+"Name": "The Mall",
+"StatusEnglish": "closed",
+"Difficulty": "Difficult",
+"UpdateDate": "2026-03-31T06:09:45-0400"
+},
+{
+"Grooming": "No",
+"Name": "Valley House Traverse",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-04-15T16:57:17-0400"
+}
+]
+},
+{
+"Name": "Castlerock Peak",
+"Lifts": [
+{
+"Name": "Castlerock Double",
+"LiftType": "Double",
+"StatusEnglish": "closed",
+"UpdateDate": "2026-03-12T08:38:53-0400"
+}
+],
+"Trails": [
+{
+"Grooming": "No",
+"Name": "Bailout",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-03-12T08:42:39-0400"
+},
+{
+"Grooming": "No",
+"Name": "Castlerock Run",
+"StatusEnglish": "closed",
+"Difficulty": "Difficult",
+"UpdateDate": "2026-03-12T08:42:46-0400"
+},
+{
+"Grooming": "No",
+"Name": "Cotillion",
+"StatusEnglish": "closed",
+"Difficulty": "Difficult",
+"UpdateDate": "2026-03-12T08:42:41-0400"
+},
+{
+"Grooming": "No",
+"Name": "Hi & Lo Road",
+"StatusEnglish": "closed",
+"Difficulty": "Difficult",
+"UpdateDate": "2026-03-12T08:42:54-0400"
+},
+{
+"Grooming": "No",
+"Name": "Lift Line",
+"StatusEnglish": "closed",
+"Difficulty": "Expert",
+"UpdateDate": "2026-03-12T08:42:50-0400"
+},
+{
+"Grooming": "No",
+"Name": "Lower Castlerock Run",
+"StatusEnglish": "closed",
+"Difficulty": "Difficult",
+"UpdateDate": "2026-03-12T08:42:45-0400"
+},
+{
+"Grooming": "No",
+"Name": "Lower Lift Line",
+"StatusEnglish": "closed",
+"Difficulty": "Difficult",
+"UpdateDate": "2026-03-12T08:42:43-0400"
+},
+{
+"Grooming": "No",
+"Name": "Middle Earth",
+"StatusEnglish": "closed",
+"Difficulty": "Difficult",
+"UpdateDate": "2026-03-12T08:42:48-0400"
+},
+{
+"Grooming": "No",
+"Name": "Rumble",
+"StatusEnglish": "closed",
+"Difficulty": "Expert",
+"UpdateDate": "2026-03-09T14:20:27-0400"
+},
+{
+"Grooming": "No",
+"Name": "Runout",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-03-27T06:26:36-0400"
+},
+{
+"Grooming": "No",
+"Name": "Troll Road",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-03-12T08:42:52-0400"
+}
+]
+},
+{
+"Name": "North Lynx Peak",
+"Lifts": [
+{
+"Name": "Gate House Express Quad",
+"LiftType": "Quad Chair",
+"StatusEnglish": "closed",
+"UpdateDate": "2026-04-13T06:03:47-0400"
+},
+{
+"Name": "North Lynx Triple",
+"LiftType": "Triple Chair",
+"StatusEnglish": "closed",
+"UpdateDate": "2026-04-13T06:03:49-0400"
+},
+{
+"Name": "Schoolhouse Lift",
+"LiftType": "Magic Carpet",
+"StatusEnglish": "closed",
+"UpdateDate": "2026-03-31T09:17:29-0400"
+},
+{
+"Name": "Slide Brook Express Quad",
+"LiftType": "Quad Chair",
+"StatusEnglish": "closed",
+"UpdateDate": "2026-03-10T15:57:14-0400"
+},
+{
+"Name": "Village Quad",
+"LiftType": "Quad Chair",
+"StatusEnglish": "closed",
+"UpdateDate": "2026-04-13T06:03:54-0400"
+},
+{
+"Name": "Welcome Mat",
+"LiftType": "Magic Carpet",
+"StatusEnglish": "open",
+"UpdateDate": "2026-12-19T06:09:44-0500"
+}
+],
+"Trails": [
+{
+"Grooming": "No",
+"Name": "Birch Run",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-04-06T11:34:06-0400"
+},
+{
+"Grooming": "No",
+"Name": "Castlerock Connection",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-03-27T08:05:56-0400"
+},
+{
+"Grooming": "Yes",
+"Name": "Easy Rider",
+"StatusEnglish": "closed_opens_tomorrow",
+"Difficulty": "Easy",
+"UpdateDate": "2026-12-21T13:57:47-0500"
+},
+{
+"Grooming": "Yes",
+"Name": "First Time",
+"StatusEnglish": "open",
+"Difficulty": "Easy",
+"UpdateDate": "2026-12-21T07:18:47-0500"
+},
+{
+"Grooming": "No",
+"Name": "Hot Shot",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-04-13T06:04:45-0400"
+},
+{
+"Grooming": "No",
+"Name": "In Road",
+"StatusEnglish": "closed",
+"Difficulty": "Easy",
+"UpdateDate": "2026-03-27T06:26:47-0400"
+},
+{
+"Grooming": "No",
+"Name": "Lower Hot Shot",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-04-13T06:06:39-0400"
+},
+{
+"Grooming": "No",
+"Name": "Lower Pushover",
+"StatusEnglish": "closed",
+"Difficulty": "Easy",
+"UpdateDate": "2026-04-13T06:04:37-0400"
+},
+{
+"Grooming": "No",
+"Name": "Morning Star",
+"StatusEnglish": "closed",
+"Difficulty": "Difficult",
+"UpdateDate": "2026-03-28T09:24:19-0400"
+},
+{
+"Grooming": "No",
+"Name": "Out Road",
+"StatusEnglish": "closed",
+"Difficulty": "Easy",
+"UpdateDate": "2026-03-27T06:26:58-0400"
+},
+{
+"Grooming": "No",
+"Name": "Out to Lunch",
+"StatusEnglish": "closed",
+"Difficulty": "Easy",
+"UpdateDate": "2026-03-27T06:27:05-0400"
+},
+{
+"Grooming": "No",
+"Name": "Overshot",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-04-06T11:33:34-0400"
+},
+{
+"Grooming": "No",
+"Name": "Pushover",
+"StatusEnglish": "closed",
+"Difficulty": "Easy",
+"UpdateDate": "2026-04-13T06:04:46-0400"
+},
+{
+"Grooming": "No",
+"Name": "Pushover Chute",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-04-13T06:04:26-0400"
+},
+{
+"Grooming": "No",
+"Name": "Second Thoughts",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-04-13T06:04:39-0400"
+},
+{
+"Grooming": "No",
+"Name": "Sleeper",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-04-04T12:45:02-0400"
+},
+{
+"Grooming": "No",
+"Name": "Sleeper Chutes",
+"StatusEnglish": "closed",
+"Difficulty": "Difficult",
+"UpdateDate": "2026-04-04T12:45:09-0400"
+},
+{
+"Grooming": "No",
+"Name": "Sleeper Road",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-03-28T09:24:15-0400"
+},
+{
+"Grooming": "No",
+"Name": "Slowpoke",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-04-13T06:04:43-0400"
+},
+{
+"Grooming": "No",
+"Name": "Sugarbear Forest",
+"StatusEnglish": "closed",
+"Difficulty": "Easy",
+"UpdateDate": "2026-04-13T06:04:48-0400"
+},
+{
+"Grooming": "No",
+"Name": "Sugarbear Road",
+"StatusEnglish": "closed",
+"Difficulty": "Easy",
+"UpdateDate": "2026-04-13T06:04:41-0400"
+},
+{
+"Grooming": "No",
+"Name": "Sunrise",
+"StatusEnglish": "closed",
+"Difficulty": "Difficult",
+"UpdateDate": "2026-04-13T06:04:08-0400"
+},
+{
+"Grooming": "No",
+"Name": "Village Run",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-03-27T06:27:43-0400"
+},
+{
+"Grooming": "No",
+"Name": "Waterfall",
+"StatusEnglish": "closed",
+"Difficulty": "Difficult",
+"UpdateDate": "2026-04-13T06:04:54-0400"
+}
+]
+},
+{
+"Name": "Mt. Ellen",
+"Lifts": [
+{
+"Name": "Green Mountain Express Quad",
+"LiftType": "Quad Chair",
+"StatusEnglish": "open",
+"UpdateDate": "2026-12-17T15:05:00-0500"
+},
+{
+"Name": "North Ridge Express Quad",
+"LiftType": "Quad Chair",
+"StatusEnglish": "closed",
+"UpdateDate": "2026-03-30T06:08:59-0400"
+},
+{
+"Name": "Summit Quad",
+"LiftType": "Quad Chair",
+"StatusEnglish": "open",
+"UpdateDate": "2026-12-17T15:05:02-0500"
+},
+{
+"Name": "Sunshine Quad",
+"LiftType": "Quad Chair",
+"StatusEnglish": "closed",
+"UpdateDate": "2026-03-30T06:09:04-0400"
+},
+{
+"Name": "Easy Up",
+"LiftType": "Magic Carpet",
+"StatusEnglish": "closed",
+"UpdateDate": "2026-03-30T06:09:06-0400"
+}
+],
+"Trails": [
+{
+"Grooming": "No",
+"Name": "Black Diamond",
+"StatusEnglish": "closed",
+"Difficulty": "Expert",
+"UpdateDate": "2026-03-30T06:10:33-0400"
+},
+{
+"Grooming": "No",
+"Name": "Bravo",
+"StatusEnglish": "upper_open",
+"Difficulty": "Difficult",
+"UpdateDate": "2026-12-22T13:26:16-0500"
+},
+{
+"Grooming": "No",
+"Name": "Crackerjack",
+"StatusEnglish": "closed",
+"Difficulty": "Easy",
+"UpdateDate": "2026-03-30T06:11:02-0400"
+},
+{
+"Grooming": "No",
+"Name": "Cruiser",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-03-30T06:11:09-0400"
+},
+{
+"Grooming": "No",
+"Name": "Easy Does It",
+"StatusEnglish": "closed",
+"Difficulty": "Easy",
+"UpdateDate": "2026-03-30T11:36:45-0400"
+},
+{
+"Grooming": "Yes",
+"Name": "Elbow",
+"StatusEnglish": "open",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-12-20T13:31:28-0500"
+},
+{
+"Grooming": "No",
+"Name": "Encore",
+"StatusEnglish": "closed",
+"Difficulty": "Difficult",
+"UpdateDate": "2026-03-30T06:09:24-0400"
+},
+{
+"Grooming": "No",
+"Name": "Exterminator",
+"StatusEnglish": "open",
+"Difficulty": "Expert",
+"UpdateDate": "2026-12-22T09:50:10-0500"
+},
+{
+"Grooming": "No",
+"Name": "F.I.S.",
+"StatusEnglish": "closed",
+"Difficulty": "Expert",
+"UpdateDate": "2026-12-23T08:27:50-0500"
+},
+{
+"Grooming": "No",
+"Name": "Graduation",
+"StatusEnglish": "closed",
+"Difficulty": "Easy",
+"UpdateDate": "2026-03-11T08:03:43-0400"
+},
+{
+"Grooming": "No",
+"Name": "Hammerhead",
+"StatusEnglish": "closed",
+"Difficulty": "Difficult",
+"UpdateDate": "2026-03-30T06:09:53-0400"
+},
+{
+"Grooming": "No",
+"Name": "Lookin' Good",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-12-20T13:31:44-0500"
+},
+{
+"Grooming": "No",
+"Name": "Lower Crackerjack",
+"StatusEnglish": "closed",
+"Difficulty": "Easy",
+"UpdateDate": "2026-03-30T06:11:12-0400"
+},
+{
+"Grooming": "Yes",
+"Name": "Lower Elbow",
+"StatusEnglish": "open",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-12-21T14:05:55-0500"
+},
+{
+"Grooming": "No",
+"Name": "Lower Exterminator",
+"StatusEnglish": "closed",
+"Difficulty": "Difficult",
+"UpdateDate": "2026-03-30T06:10:14-0400"
+},
+{
+"Grooming": "No",
+"Name": "Lower F.I.S.",
+"StatusEnglish": "closed",
+"Difficulty": "Difficult",
+"UpdateDate": "2026-03-11T16:35:28-0400"
+},
+{
+"Grooming": "No",
+"Name": "Lower North Star",
+"StatusEnglish": "closed",
+"Difficulty": "Easy",
+"UpdateDate": "2026-03-30T06:10:58-0400"
+},
+{
+"Grooming": "Yes",
+"Name": "Lower Rim Run",
+"StatusEnglish": "open",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-12-21T12:44:49-0500"
+},
+{
+"Grooming": "No",
+"Name": "Mainstream",
+"StatusEnglish": "closed",
+"Difficulty": "Easy",
+"UpdateDate": "2026-03-30T06:10:55-0400"
+},
+{
+"Grooming": "No",
+"Name": "Northridge Expressway",
+"StatusEnglish": "closed",
+"Difficulty": "Easy",
+"UpdateDate": "2026-03-30T06:11:16-0400"
+},
+{
+"Grooming": "No",
+"Name": "North Star",
+"StatusEnglish": "closed",
+"Difficulty": "Easy",
+"UpdateDate": "2026-03-30T06:11:14-0400"
+},
+{
+"Grooming": "No",
+"Name": "Northway",
+"StatusEnglish": "closed",
+"Difficulty": "Easy",
+"UpdateDate": "2026-03-30T06:11:07-0400"
+},
+{
+"Grooming": "No",
+"Name": "Panorama",
+"StatusEnglish": "open",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-12-22T13:25:14-0500"
+},
+{
+"Grooming": "No",
+"Name": "Riemergasse",
+"StatusEnglish": "closed",
+"Difficulty": "Easy",
+"UpdateDate": "2026-03-30T06:11:05-0400"
+},
+{
+"Grooming": "Yes",
+"Name": "Rim Run",
+"StatusEnglish": "open",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-12-20T13:31:30-0500"
+},
+{
+"Grooming": "No",
+"Name": "Rob Roy",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-03-30T06:10:47-0400"
+},
+{
+"Grooming": "No",
+"Name": "Snowflake",
+"StatusEnglish": "closed",
+"Difficulty": "Easy",
+"UpdateDate": "2026-03-12T10:11:53-0400"
+},
+{
+"Grooming": "No",
+"Name": "Southbound",
+"StatusEnglish": "closed",
+"Difficulty": "Difficult",
+"UpdateDate": "2026-03-11T16:35:35-0400"
+},
+{
+"Grooming": "No",
+"Name": "Spin Out",
+"StatusEnglish": "closed",
+"Difficulty": "Difficult",
+"UpdateDate": "2026-03-11T16:35:38-0400"
+},
+{
+"Grooming": "No",
+"Name": "Straight Shot",
+"StatusEnglish": "closed",
+"Difficulty": "Easy",
+"UpdateDate": "2026-03-30T06:11:10-0400"
+},
+{
+"Grooming": "No",
+"Name": "Sugar Run",
+"StatusEnglish": "closed",
+"Difficulty": "Easy",
+"UpdateDate": "2026-03-30T06:10:03-0400"
+},
+{
+"Grooming": "No",
+"Name": "The Cliffs",
+"StatusEnglish": "closed",
+"Difficulty": "Difficult",
+"UpdateDate": "2026-03-30T06:09:44-0400"
+},
+{
+"Grooming": "No",
+"Name": "Tumbler",
+"StatusEnglish": "closed",
+"Difficulty": "Difficult",
+"UpdateDate": "2026-03-30T06:09:27-0400"
+},
+{
+"Grooming": "No",
+"Name": "Upper Lookin' Good",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-03-30T06:10:12-0400"
+},
+{
+"Grooming": "Yes",
+"Name": "Way Back",
+"StatusEnglish": "open",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-12-22T10:13:10-0500"
+},
+{
+"Grooming": "No",
+"Name": "Which Way",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-03-30T06:09:29-0400"
+}
+]
+},
+{
+"Name": "Inverness Peak",
+"Lifts": [
+{
+"Name": "Inverness Quad",
+"LiftType": "Quad Chair",
+"StatusEnglish": "closed",
+"UpdateDate": "2026-03-30T06:09:08-0400"
+}
+],
+"Trails": [
+{
+"Grooming": "No",
+"Name": "Brambles",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-03-30T06:11:37-0400"
+},
+{
+"Grooming": "No",
+"Name": "Inverness",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-03-30T06:11:39-0400"
+},
+{
+"Grooming": "No",
+"Name": "Semi-Tough",
+"StatusEnglish": "closed",
+"Difficulty": "Intermediate",
+"UpdateDate": "2026-03-12T08:59:11-0400"
+},
+{
+"Grooming": "No",
+"Name": "Walt's Trail",
+"StatusEnglish": "closed",
+"Difficulty": "Easy",
+"UpdateDate": "2026-03-12T08:59:06-0400"
+}
+]
+},
+{
+"Name": "Wooded Areas",
+"Lifts": [],
+"Trails": [
+{
+"Grooming": "No",
+"Name": "Big Birch",
+"StatusEnglish": "closed",
+"Difficulty": "Glades",
+"UpdateDate": "2026-04-27T07:46:25-0400"
+},
+{
+"Grooming": "No",
+"Name": "Brambles Woods",
+"StatusEnglish": "closed",
+"Difficulty": "Glades",
+"UpdateDate": "2026-04-27T07:46:25-0400"
+},
+{
+"Grooming": "No",
+"Name": "Bravinator Woods",
+"StatusEnglish": "closed",
+"Difficulty": "Glades",
+"UpdateDate": "2026-04-27T07:46:25-0400"
+},
+{
+"Grooming": "No",
+"Name": "Bravo Woods",
+"StatusEnglish": "closed",
+"Difficulty": "Glades",
+"UpdateDate": "2026-04-27T07:46:25-0400"
+},
+{
+"Grooming": "No",
+"Name": "Christmas Tree Woods",
+"StatusEnglish": "closed",
+"Difficulty": "Glades",
+"UpdateDate": "2026-04-27T07:46:25-0400"
+},
+{
+"Grooming": "No",
+"Name": "Deeper Sleeper",
+"StatusEnglish": "closed",
+"Difficulty": "Glades",
+"UpdateDate": "2026-04-27T07:46:25-0400"
+},
+{
+"Grooming": "No",
+"Name": "Eden",
+"StatusEnglish": "closed",
+"Difficulty": "Glades",
+"UpdateDate": "2026-04-27T07:46:25-0400"
+},
+{
+"Grooming": "No",
+"Name": "Egan's Woods",
+"StatusEnglish": "closed",
+"Difficulty": "Glades",
+"UpdateDate": "2026-04-27T07:46:25-0400"
+},
+{
+"Grooming": "No",
+"Name": "Ellen's Woods",
+"StatusEnglish": "closed",
+"Difficulty": "Glades",
+"UpdateDate": "2026-04-27T07:46:25-0400"
+},
+{
+"Grooming": "No",
+"Name": "Exterminator Woods",
+"StatusEnglish": "closed",
+"Difficulty": "Glades",
+"UpdateDate": "2026-04-27T07:46:25-0400"
+},
+{
+"Grooming": "No",
+"Name": "Fisher Cat",
+"StatusEnglish": "closed",
+"Difficulty": "Glades",
+"UpdateDate": "2026-04-27T07:46:25-0400"
+},
+{
+"Grooming": "No",
+"Name": "Gangstas' Grotto",
+"StatusEnglish": "closed",
+"Difficulty": "Glades",
+"UpdateDate": "2026-04-27T07:46:25-0400"
+},
+{
+"Grooming": "No",
+"Name": "Graduation Woods",
+"StatusEnglish": "closed",
+"Difficulty": "Glades",
+"UpdateDate": "2026-04-27T07:46:25-0400"
+},
+{
+"Grooming": "No",
+"Name": "Grand Stand",
+"StatusEnglish": "closed",
+"Difficulty": "Glades",
+"UpdateDate": "2026-04-27T07:46:25-0400"
+},
+{
+"Grooming": "No",
+"Name": "Lew's Line",
+"StatusEnglish": "closed",
+"Difficulty": "Glades",
+"UpdateDate": "2026-04-27T07:46:25-0400"
+},
+{
+"Grooming": "No",
+"Name": "Lower Snowball Woods",
+"StatusEnglish": "closed",
+"Difficulty": "Glades",
+"UpdateDate": "2026-04-27T07:46:25-0400"
+},
+{
+"Grooming": "No",
+"Name": "Moose Run Woods",
+"StatusEnglish": "closed",
+"Difficulty": "Glades",
+"UpdateDate": "2026-04-27T07:46:25-0400"
+},
+{
+"Grooming": "No",
+"Name": "Race Course Woods",
+"StatusEnglish": "closed",
+"Difficulty": "Glades",
+"UpdateDate": "2026-04-27T07:46:25-0400"
+},
+{
+"Grooming": "No",
+"Name": "Ruffed Up",
+"StatusEnglish": "closed",
+"Difficulty": "Glades",
+"UpdateDate": "2026-04-27T07:46:25-0400"
+},
+{
+"Grooming": "No",
+"Name": "Sap Line",
+"StatusEnglish": "closed",
+"Difficulty": "Glades",
+"UpdateDate": "2026-04-27T07:46:25-0400"
+},
+{
+"Grooming": "No",
+"Name": "Semi Tough Woods",
+"StatusEnglish": "closed",
+"Difficulty": "Glades",
+"UpdateDate": "2026-04-27T07:46:25-0400"
+},
+{
+"Grooming": "No",
+"Name": "Stein's Woods",
+"StatusEnglish": "closed",
+"Difficulty": "Glades",
+"UpdateDate": "2026-04-27T07:46:25-0400"
+},
+{
+"Grooming": "No",
+"Name": "Tumbler Woods",
+"StatusEnglish": "closed",
+"Difficulty": "Glades",
+"UpdateDate": "2026-04-27T07:46:25-0400"
+},
+{
+"Grooming": "No",
+"Name": "Walt's Woods",
+"StatusEnglish": "closed",
+"Difficulty": "Glades",
+"UpdateDate": "2026-04-27T07:46:25-0400"
+},
+{
+"Grooming": "No",
+"Name": "Way Back Woods",
+"StatusEnglish": "closed",
+"Difficulty": "Glades",
+"UpdateDate": "2026-04-27T07:46:25-0400"
+},
+{
+"Grooming": "No",
+"Name": "Wild Turkey",
+"StatusEnglish": "closed",
+"Difficulty": "Glades",
+"UpdateDate": "2026-04-27T07:46:25-0400"
+},
+{
+"Grooming": "No",
+"Name": "Witch Hazel",
+"StatusEnglish": "closed",
+"Difficulty": "Glades",
+"UpdateDate": "2026-04-27T07:46:25-0400"
+},
+{
+"Grooming": "No",
+"Name": "Wood Lot",
+"StatusEnglish": "closed",
+"Difficulty": "Glades",
+"UpdateDate": "2026-04-27T07:46:25-0400"
+}
+]
+}
+]
+}
