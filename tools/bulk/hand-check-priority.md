@@ -676,10 +676,10 @@ Files whose `source` text mentions it (as replaced or not used; Sillian still re
 - weinebene
 - zauchensee-flachauwinkl: also `left_untraced_note`
 
-### The 42 waiting maps that must go live directly before the four branches are merged
+### The 43 waiting maps that must go live directly before the four branches are merged
 
 Checked 2026-12-23. The branches' list entries describe these rebuilt maps, so the pull request's checks fail until they
-are live, and main's checks fail from then until the merge. Order, once the owner has said yes: push the 42, run the
+are live, and main's checks fail from then until the merge. Order, once the owner has said yes: push the 43, run the
 checks again, merge at once. With these builds the resorts and connections tests passed on the trial merge
 (cranmore-mountain and kals-matrei were added after it; cranmore passed both tests alone on ne2).
 
@@ -722,11 +722,15 @@ checks again, merge at once. With these builds the resorts and connections tests
 | resort-hebei-504760 | ny | 3fbc7b1710c1 | preview/saved | 8bb801bebe74 |
 | resort-leningrad | ny | a810c5d7fa63 | preview/data | 9637bd21065c |
 | roc-d-enfer | ne2 | 6199d5b6ff80 | preview/data | be922aa65716 |
+| saas-fee | aerial | 0aa5bec6b584 | preview/saved/saas-fee-metro | dc8a93430ee1 |
 | selwyn-snow | ny | 196cca0b2a64 | preview/data | 623ecaffc512 |
 | shymbulak | ny | bb9f7f179ba3 | preview/data | 848300bb1f7c |
 | skiarena-steibis | ny | f93e13f63a9c | preview/data | 5b19298c7061 |
 | szczyrk-mountain | ne1 | c2a9af885cf7 | preview/saved | 0667c02f942c |
 | yongpyong | ne2 | 2a0b89de6ee3 | preview/saved | 9cc13ced014e |
+
+saas-fee adds the Metro Alpin funicular, so its line in public/data/index.json (lifts 26 to 27, from aerial's branch) goes
+live with it. If the live map is no longer dc8a93430ee1 then, stop: aerial makes the copy again.
 
 Five have an older second copy in preview/saved (bansko 80267daf9b55, espace-cambre-d-aze ed0186f8111d, gubaha
 be8cbf890bc0, hafjell 066c955dc317, roc-d-enfer 5b47ca52203d): do not push those. Their ratings and lines are the same;
