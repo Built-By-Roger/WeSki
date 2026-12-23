@@ -510,3 +510,17 @@ describe('the directions stay quick on a big map (#657)', () => {
     expect(r.hard).toBeCloseTo(948, 0);
   });
 });
+
+describe('is a stretch above the limit (Router.over)', () => {
+  const x = (h) => [h.router, h.router.edges.find((e) => e.k === 'x')];
+  it('a made-up join counts with the level it has, from the ground or given by hand', () => {
+    const [r, e] = x(hill(200, slope(30)));
+    expect(r.over(e, upTo(1))).toBe(true);
+    expect(r.over(e, upTo(2))).toBe(false);
+    const [g, f] = x(hill(200, slope(4)));
+    expect(g.over(f, upTo(0))).toBe(false);
+    f.d = 3;
+    delete f.join;
+    expect(g.over(f, upTo(2))).toBe(true);
+  });
+});

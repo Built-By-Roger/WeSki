@@ -317,9 +317,9 @@ export class Router {
   /** Search cost of ground `levels` above the skier's limit: each extra level costs far more, so a blue is taken before a black. */
   _penalty(levels) { return levels > 0 ? OVER_PENALTY * 4 ** (levels - 1) : 1; }
 
-  /** Is this edge a trail harder than the skier's chosen maximum? */
+  /** Is this edge a trail, or a made-up join, harder than the skier's chosen maximum? */
   over(e, opts) {
-    return e.k === 'p' && this.level(e.r) > (opts.maxDiff ?? 3);
+    return (e.k === 'p' ? this.level(e.r) : e.k === 'x' ? this._join(e).d : 0) > (opts.maxDiff ?? 3);
   }
 
   /**
