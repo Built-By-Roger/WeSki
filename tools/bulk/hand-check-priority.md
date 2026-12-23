@@ -486,7 +486,7 @@ Arai (`arai-snow`, done), Lagazuoi - 5 Torri (`lagazuoi-5-torri`, done), Großer
 (`estacio-de-muntanya-vall-de-nuria`, done, no change), La Féclaz (`la-feclaz`, done, no change), Hyland Hills (`hyland-hills`, not checked, the operator's site refuses AI agents), Bryce (`bryce`, done, no change), Ål (`al-skisenter`, done), Ascou (`ascou`, done, no change), and Marmolada (`marmolada`, done, no change), kept by this session as agreed with the controller.
 
 Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Jinshanling (`resort-hebei-c5960e`), Hillberg
-(`hillberg`), Kolašin 1600 (`kolasin-1600`), Fanpark Bobrovy Log (`fanpark-bobrovy-log`), Gorny Vozdukh
+(`hillberg`), Kolašin 1600 (`kolasin-1600`, done), Fanpark Bobrovy Log (`fanpark-bobrovy-log`), Gorny Vozdukh
 (`gorny-vozdukh-mountain-air`), Blåsjöns Fjällanläggning (`blasjons-fjallanlaggning`), Huaibei
 (`beijing-huaibei-international`), Lagorai (`lagorai`), Khabarskoye (`resort-nizhny-novgorod`) and Le Chazelet
 (`le-chazelet`).
