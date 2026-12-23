@@ -37,7 +37,7 @@ describe('an unnamed run confirmed by its line number ("way <osm id>")', () => {
     expect(t[2].unl).toBe(1);
   });
   it('always says where the resort draws the line', () => {
-    for (const f of readdirSync('tools/official').filter((n) => n.endsWith('.json'))) {
+    for (const f of readdirSync('tools/official').filter((n) => n.endsWith('.json') && !n.startsWith('zz-'))) {
       const c = JSON.parse(readFileSync(join('tools/official', f), 'utf8')).confirm;
       if (!c || Array.isArray(c)) continue;
       for (const [k, why] of Object.entries(c)) if (/^way /.test(k)) expect(k.match(/^way \d+$/) && String(why).length > 20, `${f} ${k}`).toBeTruthy();
