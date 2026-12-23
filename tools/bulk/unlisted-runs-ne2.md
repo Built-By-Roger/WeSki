@@ -44,7 +44,9 @@ bottom. Copies on the preview only, each compared with live on every field.
 | sahoro | 327566824 | 170 m | 34 % | green to red | cb075ff31b86 |
 | sahoro | Thrilling Course 327566835 | 1,745 m | 25 % | green to red | cb075ff31b86 |
 
-Not raised, because it is the only easy way (the owners decide):
+Bridger Bowl's unnamed blue line 810028923 (126 m, 62 % over 50 m) is black as a guess (the controller's decision).
+
+Not raised, because it is the only easy way. Both stay green with the guess mark: directions still use them, but warn first.
 
 | Mountain | Line | Length | Steepest over 50 m | What a green skier would lose |
 | --- | --- | --- | --- | --- |
@@ -78,7 +80,7 @@ The map does not draw the line, not clearly, or gives it no level:
 | riesneralm-donnersbachwald | the children's area: 201390937, 336971374, 1561662297 |
 | serlesbahnen | 670942821 (loop at the top station) |
 
-No piste map at hand: bridger-bowl (810028923, 810046693), sahoro (the lines not named above).
+No piste map at hand: bridger-bowl (810046693), sahoro (the lines not named above).
 
 ## For the next rebuild
 
