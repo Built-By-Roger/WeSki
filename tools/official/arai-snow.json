@@ -1,0 +1,54 @@
+{
+ "source": "the resort's own course map (lottehotel.com, course map 2 PDF, made 2026-01-16) and course table (lottehotel.com slope map page, 14 courses with their level)",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Encore": 2,
+  "Be Free": 2,
+  "Bear Valley": 3,
+  "Tategami": 2,
+  "Umanose": 2,
+  "Discovery": 3,
+  "Exciter": 3,
+  "Legendary": 3,
+  "Roppongi Road": 0,
+  "Village Road": 0,
+  "Myoko Long Run": 0,
+  "Sunrise": 0
+ },
+ "map_names": {
+  "アンコール": "Encore",
+  "ビーフリー": "Be Free",
+  "ベアバレー": "Bear Valley",
+  "タテガミ": "Tategami",
+  "ディスカバリー": "Discovery",
+  "エキサイター": "Exciter",
+  "レジェンダリー": "Legendary",
+  "六本木ロード": "Roppongi Road",
+  "ヴィレッジロード": "Village Road",
+  "妙高ロングラン": "Myoko Long Run"
+ },
+ "way_ratings": {
+  "1531306323": 0
+ },
+ "way_ratings_note": "The short unnamed link between Encore and Be Free is green on the map",
+ "runs_note": "Bear Valley has the intermediate sign, but the map draws its middle stretch (about a third) black and the table says it includes some advanced parts, so the whole line takes black until a rebuild cuts it. The table says the same of Umanose, but the map draws all of it blue and does not show where, so it stays intermediate. Exciter and Legendary are single black diamond (advanced) at the resort and one level harder on live: easier only at a rebuild",
+ "not_on_map_note": "Pony (beginner, 400 m) and the off-piste course Mamushigaeshi (expert) are not on our map",
+ "changes": [
+  {
+   "run": "ベアバレー (Bear Valley)",
+   "way": 934895755,
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own course map (lottehotel.com, course map 2 PDF, made 2026-01-16) and course table (lottehotel.com slope map page, 14 courses with their level)",
+   "date": "2026-12-23",
+   "method": "name match; middle stretch drawn black, the harder is kept for the whole line",
+   "first_read_by": "hand-check session",
+   "second_read": {
+    "to": 3,
+    "by": "blind reader",
+    "date": "2026-12-23"
+   }
+  }
+ ]
+}
