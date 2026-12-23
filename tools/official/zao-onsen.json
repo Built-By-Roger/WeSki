@@ -1,6 +1,6 @@
 {
- "source": "Zao Onsen 2025-26 trail map (skimap.org map 41344), course arrows read by hand; Japanese scheme: green beginner, red intermediate, black advanced. Checked again 2026-12-22 against the 2026-27 brochure map (skimap.org map 49825, files.skimap.org/txwzi6b59v6bugsc3wo8lo11fcam.pdf, made 2026-11-11): the same artwork and arrows, every listed rating agrees",
- "fetched": "2026-12-22",
+ "source": "Zao Onsen course list (zaomountainresort.com/gerende/), compared run by run 2026-12-23: 12 courses with a level in words; none is harder than ours. First read from: Zao Onsen 2025-26 trail map (skimap.org map 41344), course arrows read by hand; Japanese scheme: green beginner, red intermediate, black advanced. Checked again 2026-12-22 against the 2026-27 brochure map (skimap.org map 49825, files.skimap.org/txwzi6b59v6bugsc3wo8lo11fcam.pdf, made 2026-11-11): the same artwork and arrows, every listed rating agrees",
+ "fetched": "2026-12-23",
  "runs": {
   "Sailor Course": 3,
   "ザンゲ坂・樹氷原コース": 2,
@@ -18,6 +18,7 @@
  "keep_ways": {
   "888270038": "unnamed piece the lift network needs (hiding it failed the connection tests)"
  },
+ "kept_note": "2026-12-23: the list gives several courses two or three levels (\"suited to beginners and intermediates\"); the colour of the arrow on the map stays the rating.",
  "way_ratings": {
   "488304994": 2,
   "888270061": 2,
@@ -26,7 +27,61 @@
   "488304974": 3,
   "27089380": 2,
   "888270030": 2,
-  "888270029": 2
+  "888270029": 2,
+  "888270048": 3,
+  "888270058": 2,
+  "888270067": 2,
+  "20888270067": 0
  },
- "way_ratings_note": "Read 2026-12-23 on the resort's own 2025-26 course map (zaomountainresort.com, green 初級, red 中級, black 上級 arrows), by two readers, the second without knowing our colours. 488304994: Yokokura slope from lift 25 down to the ropeway base, red arrows at the top and the bottom (nothing drawn in the middle, where a green traverse crosses). 888270061: the red line right of lift 25's top that joins it. 488305002: Utopia, then the Hyakumannin slope beside lift 28 (red arrow, about 1340 to 1200 m), green above and below; one line, so red until it is split at the next rebuild. 888270057: the red arrow on the open Utopia slope. 488304974: the narrow black run between two tree islands left of the Sunrise slope (likely, not certain, so the harder). 27089380 (竜山ゲレンデ) and 888270030: long red arrow on the Ryuzan main slope beside lift 8, green only at the very bottom. 888270029: by lift 7, where the map has a red and a green arrow side by side and the upper part cannot be told apart, so the harder. 888270048 (Chuo slope, left of lift 12) is drawn green; the live map has it red and it stays so until a second source agrees."
+ "way_ratings_note": "Read 2026-12-23 on the resort's own 2025-26 course map (zaomountainresort.com, green 初級, red 中級, black 上級 arrows), by two readers, the second without knowing our colours. 488304994: Yokokura slope from lift 25 down to the ropeway base, red arrows at the top and the bottom (nothing drawn in the middle, where a green traverse crosses). 888270061: the red line right of lift 25's top that joins it. 488305002: Utopia, then the Hyakumannin slope beside lift 28 (red arrow, about 1340 to 1200 m), green above and below; one line, so red until it is split at the next rebuild. 888270057: the red arrow on the open Utopia slope. 488304974: the narrow black run between two tree islands left of the Sunrise slope (likely, not certain, so the harder). 27089380 (竜山ゲレンデ) and 888270030: long red arrow on the Ryuzan main slope beside lift 8, green only at the very bottom. 888270029: by lift 7, where the map has a red and a green arrow side by side and the upper part cannot be told apart, so the harder. Unnamed on OpenStreetMap, read by place: 888270048 beside Chuo No.2 Pair has the black arrow. 888270058 is the Utopia slope between the two tree islands, red arrow. 888270067 is the side branch at the top of the Omori Giant Course: red arrow down to the bend, green from there; 20888270067 is the green lower part, cut there by split_ways in the config. 888270064 has no arrow of its own and keeps its level.",
+ "changes": [
+  {
+   "run": "unnamed, beside Chuo No.2 Pair",
+   "from": 2,
+   "to": 3,
+   "way": "888270048",
+   "source": "Zao Onsen 2025-26 trail map (the source above)",
+   "date": "2026-12-23",
+   "method": "black arrow, placed by the lift",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 3,
+    "by": "a helper given only the map and a plan without levels, not told the first reading",
+    "date": "2026-12-23",
+    "read": "black (sure)"
+   }
+  },
+  {
+   "run": "unnamed, Utopia slope",
+   "from": 0,
+   "to": 2,
+   "way": "888270058",
+   "source": "Zao Onsen 2025-26 trail map (the source above)",
+   "date": "2026-12-23",
+   "method": "red arrow between the two tree islands",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the map and a plan without levels, not told the first reading",
+    "date": "2026-12-23",
+    "read": "red (fairly sure)"
+   }
+  },
+  {
+   "run": "unnamed, side branch of the Omori Giant Course, above the bend",
+   "from": 0,
+   "to": 2,
+   "way": "888270067",
+   "source": "Zao Onsen 2025-26 trail map (the source above)",
+   "date": "2026-12-23",
+   "method": "red arrow down to the bend",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the map and a plan without levels, not told the first reading",
+    "date": "2026-12-23",
+    "read": "red above the bend, green below (fairly sure)"
+   }
+  }
+ ]
 }

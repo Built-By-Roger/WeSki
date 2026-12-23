@@ -1,6 +1,6 @@
 {
- "source": "Ski Vallée Bleue trail map 2024 (skimap 34858)",
- "fetched": "2026-12-14",
+ "source": "Ski Vallée Bleue trail map 2025 (valleebleue.com, conditions page), compared run by run 2026-12-23: numbered key read again; all agree. First read from: Ski Vallée Bleue trail map 2024 (skimap 34858)",
+ "fetched": "2026-12-23",
  "runs": {
   "Apollo": 2,
   "Black Foot": 0,
@@ -12,6 +12,7 @@
   "Forêt des Marmottes": 1,
   "Glacier": 1,
   "L'École": 0,
+  "La Débarque": 2,
   "Lapin": 1,
   "Le passage": 0,
   "Panorama": 2,
@@ -27,7 +28,16 @@
   "Ziggy-Doo": 2
  },
  "blue_black": [],
- "notes": [
-  "2026-12-23 no permitted source: the resort's site (www.skivalleebleue.com) does not answer. The ratings read earlier stay as they are, not confirmed against the resort's own site."
+ "kept_note": "2026-12-23: La Débarque is a single black diamond there; live shows it as double black, easier with the next rebuild. Forêt des Frimousses is 18A blue and 18B green; blue stays for both.",
+ "changes": [
+  {
+   "run": "La Débarque",
+   "way": 1432491554,
+   "from": 3,
+   "to": 2,
+   "source": "Ski Vallée Bleue trail map 2025 (valleebleue.com, conditions page): single black diamond",
+   "date": "2026-12-23",
+   "method": "easier with the next rebuild: unique name in the numbered key; live shows double black"
+  }
  ]
 }
