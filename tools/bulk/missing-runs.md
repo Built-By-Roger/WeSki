@@ -13,7 +13,7 @@ Made 2026-12-23 from the live maps of all 938 rating-checked mountains: 387 miss
 that is rated above easy, and 168 of those have a suspect. On 106 of them a suspect is shown as easy (green
 circle, green or blue piste).
 
-Looked at on the resort's own map so far: 48. Wrong: Sunrise Park (how this began) and Mt. Baldy, both corrected, and Vars. Right: 45,
+Looked at on the resort's own map so far: 48. Wrong: Sunrise Park (how this began) Mt. Baldy and Vars, all corrected. Right: 45,
 marked below; only the runs named there were compared.
 A stricter sign (steep over the whole length) was tried and dropped: it would have missed Mt. Baldy.
 
@@ -48,7 +48,7 @@ the maps that are opened anyway: most are a real piste beside a flat traverse or
 | Zillertal Arena (`zillertal-arena`) | Skiroute Kreuzwiese (double black), 41 (black) | 52a (red, 45%), 54 (red, 43%), 54 (red, 42%), 31 (red, 39%), 52b (red, 38%) and 1 more |  |
 | Perisher (`perisher`) | Nth Perisher (black), Podium (black), Show Boat (black), Side Hill (black), Blanchy's (blue) and 6 more | Wood Run (easy, 27%), Excelerator (blue, 39%), Legends (blue, 35%), Woodpecker (blue, 33%), Wylie's (blue, 33%) and 3 more | Not possible: the site refuses us |
 | La Clusaz (`la-clusaz`) | Candide Thovex (black), Choucas (black), Le Mur Edgar (black), Mur à Jules (black), Andran (red) and 12 more | Balme (easy, 37%), Bérgerie (easy, 36%), Jument 2000 (easy, 35%), Le Merle (easy, 33%), Roualle (red, 51%) | Not possible: no map file found that we may open |
-| Forêt Blanche : Vars/Risoul (`foret-blanche-vars-risoul`) | Epervier (black), LES ECUREUILS (black), STADE DE VITESSE (black), Aigles (red), BERARDIE (red) and 18 more | Peynier (easy, 41%), Les Sagnes (easy, 33%), Bouisset (easy, 31%), Petit Ubac (easy, 29%), Combe de la Mayt (easy, 29%) and 3 more | **Wrong, copy on the preview:** the lower part of "Peynier" is the red Eyrette. Right: Les Sagnes, Bouisset, Petit Ubac, Combe de la Mayt (2026-27 map, vars.com) |
+| Forêt Blanche : Vars/Risoul (`foret-blanche-vars-risoul`) | Epervier (black), LES ECUREUILS (black), STADE DE VITESSE (black), Aigles (red), BERARDIE (red) and 18 more | Peynier (easy, 41%), Les Sagnes (easy, 33%), Bouisset (easy, 31%), Petit Ubac (easy, 29%), Combe de la Mayt (easy, 29%) and 3 more | **Wrong, corrected live on 2026-12-23:** the lower part of "Peynier" is the red Eyrette. Right: Les Sagnes, Bouisset, Petit Ubac, Combe de la Mayt (2026-27 map, vars.com) |
 | Les Deux Alpes (`les-deux-alpes`) | BELLECOMBE 5 (black), COTE BOREL (black), DIABLE 2 (black), THUIT 4 (black), AIGUILLES ROUGES (red) and 11 more | Sagnes (easy, 40%), Bellecombe (easy, 38%), Petit Diable (easy, 38%), Thuit (easy, 35%), Muzelle (easy, 35%) and 11 more | Not possible: robots.txt closes the pages of les2alpes.com |
 | Panorama Mountain (`panorama-mountain`) | Funnel (double black), Sidebocks (double black), Pod's (black), Grice Paddy (blue), Skyway (blue) | Out Rider (easy, 40%), Silky (easy, 33%), Horseshoe (easy, 30%), Picture Perfect (blue, 54%), World Cup Way (blue, 44%) and 1 more | Right: Out Rider, Silky, Horseshoe (What's Open map of 2026-12-22, panoramaresort.com) |
 | Val Cenis (`val-cenis`) | Aigle (black), Stade (black) | Familiale (easy, 39%), Familiale (easy, 35%), Familiale (easy, 35%), Les Cupules (red, 44%), Solert (red, 40%) | Right: Familiale, all three pieces (2026-27 map, linked from valcenis.com) |
