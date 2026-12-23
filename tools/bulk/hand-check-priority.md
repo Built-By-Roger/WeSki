@@ -676,11 +676,12 @@ Files whose `source` text mentions it (as replaced or not used; Sillian still re
 - weinebene
 - zauchensee-flachauwinkl: also `left_untraced_note`
 
-### The 40 waiting maps that must go live directly before the four branches are merged
+### The 42 waiting maps that must go live directly before the four branches are merged
 
 Checked 2026-12-23. The branches' list entries describe these rebuilt maps, so the pull request's checks fail until they
-are live, and main's checks fail from then until the merge. Order, once the owner has said yes: push the 40, run the
-checks again, merge at once. With these builds the resorts and connections tests passed on the trial merge.
+are live, and main's checks fail from then until the merge. Order, once the owner has said yes: push the 42, run the
+checks again, merge at once. With these builds the resorts and connections tests passed on the trial merge
+(cranmore-mountain and kals-matrei were added after it; cranmore passed both tests alone on ne2).
 
 | Mountain | Branch | Build to push | Where | Live on 2026-12-23 |
 | --- | --- | --- | --- | --- |
@@ -692,6 +693,7 @@ checks again, merge at once. With these builds the resorts and connections tests
 | brunni-holzegg-rotenflue | ny | 445f103c6d1e | preview/data | 405473f2abee |
 | burchen-torbel | ne2 | a88d18a69c73 | preview/data | 75f744536b02 |
 | coronet-peak | ne2 | f376bca5cc63 | preview/data | b7c85e83011d |
+| cranmore-mountain | ne2 | f1ebaaeb1cb1 | preview/saved | no build id (file of 2026-11-24) |
 | eaglecrest | ne1 | 6caf3307bd3b | preview/data | a2013d1ab45e |
 | espace-cambre-d-aze | ne2 | dcd6c5019bb6 | preview/data | a8bc7947283c |
 | estacio-d-esqui-i-muntanya-vallter-2000 | ny | b9dfdbb29c1f | preview/data | 946e50ca9050 |
@@ -705,6 +707,7 @@ checks again, merge at once. With these builds the resorts and connections tests
 | heuberg-arena-walmendingerhorn | ne1 | 548aca71b988 | preview/data | c34fbeafbda0 |
 | hochkossen-unterberghorn | ny | 2c8deb3e1702 | preview/data | e284048d92fc |
 | hornerbahn-bolsterlang | ny | 66796b8997de | preview/data | 87bb24313a21 |
+| kals-matrei | ne1 | ea98032aa5d9 | preview/saved | d632f6b6f9b4 |
 | kiroro | ne2 | c339bd1147d6 | preview/data | e52f77d155f5 |
 | kittelfjall | ny | b9ad32bc0d09 | preview/data | f8b68af4554a |
 | las-araucarias-formerly-llaima | ne1 | 169a09dd477c | preview/data | 3a7fa670e74b |
@@ -752,8 +755,8 @@ and two black diamonds); the words differ at Garceau (Intermédiaire is the blue
 
 | Mountain | Result | Copy |
 | --- | --- | --- |
-| mont-orford | La 45 (909023533) blue to black | c2a7911b83b4, live; corrected rebuild b0a21eec09af in preview/saved |
-| bromont-montagne-d-experience | Moose Jaw (1451002434) black to double black | 0ad467bd56c3, live; corrected rebuild 5bce3f7090c8 in preview/saved |
+| mont-orford | La 45 (909023533) blue to black | c2a7911b83b4, replaced by the rebuild b0a21eec09af, live |
+| bromont-montagne-d-experience | Moose Jaw (1451002434) black to double black | 0ad467bd56c3, replaced by the rebuild 5bce3f7090c8, live |
 | mont-grand-fonds-quebec-f5eaf0 | Tom-Pit-Chevaux (200662298) green to blue | c4055ce892bb |
 | touristique-du-massif-du-sud | La Volte-Face (200658129) green to blue | 442d9765be72 |
 | mont-rigaud, belle-neige, mont-cascades, mont-ste-marie, garceau, mont-gabriel, sommet-edelweiss, owl-s-head | nothing harder than live | none |
@@ -761,12 +764,13 @@ and two black diamonds); the words differ at Garceau (Intermédiaire is the blue
 | centre-vorlage, chantecler, de-mont-edouard | the site names Claude in robots.txt: no permitted source | none |
 | la-tuque, vallee-bleue | no answering site of the hill found: no permitted source | none |
 
-Open: at Belle Neige the upper half of our Blizzard line (360610273) runs about where the resort's map draws Cabosse,
-double black. Two OpenStreetMap lines carry the name Blizzard there. Needs an aerial photo.
+Belle Neige: the upper half of our Blizzard line (360610273) is Cabosse, double black (settled with the aerial photo on
+`claude/hand-check-aerial`, whose ratings file holds it); the whole line is double black on live since 2026-12-23.
 
 ## Rebuilds from #631 that were still waiting (compared with live 2026-12-23)
 
-None changes a rating against live.
+None changes a rating against live. orford, bromont, gunstock, le-massif and ragged went live on
+2026-12-23; alpe-d-huez is skipped; cranmore waits for the merge, with its index entry on `claude/hand-check-ne2`.
 
 | Mountain | Build | Change |
 | --- | --- | --- |
@@ -776,5 +780,26 @@ None changes a rating against live.
 | alpe-d-huez-grand-domaine | a1cc947e8509 | nothing a skier sees |
 | le-massif | 339773a65d89 | five lift names |
 | ragged | fd60befed371 | unnamed 739 m line through the forest gone |
-| cranmore-mountain | f1ebaaeb1cb1 | tubing carpet gone; needs `lifts` 8 to 7 in the index with the push |
+| cranmore-mountain | f1ebaaeb1cb1 | tubing carpet gone; `lifts` 8 to 7 in the index, goes with the merge |
 | black-mountain | c25133859291 | on hold: drops Drop Off (773007177) and Sweet (773007193) without two resort sources; its four double blacks are live as b042ce30788a |
+
+## Every ratings file against the live maps (2026-12-23)
+
+All 954 live maps with a ratings file, read between 03:41 and 03:53 UTC, compared with the files on main (after #617,
+#641, #642 and #643) by level and colour, with the renames in the config applied. That is what missed Black Mountain
+before: its file used names that only the config ties to the live lines. The files on the four working branches were
+compared the same way.
+
+No run needs a new copy. What the comparison showed:
+
+| Mountain | Run | Why no copy |
+| --- | --- | --- |
+| resort-hebei-504760 | D1, D4, D5 (1313133980, 1313133979, 1313133978): black on live, double black in the file | listed as unconfirmed (area D, second building phase); the rebuild 3fbc7b1710c1 in the table above has them |
+| aprica | B del Palabione (1464579325), 48 m: red on live, also carries black C | shared stretch, keeps the easier |
+| goldeck | 5b Glocknerblick (328854963) | false alarm: the comparison took it for 5a; red is right |
+| skimore-oslo | Heimdal (129625316), upper 348 m | live is cut at Tyr, the lower part is black; main's file still has the uncut line, ne2 has the new one |
+| belle-neige | Blizzard (360610273) | was open, now live as double black |
+
+Not covered: runs whose name, number or line id is not in the file under any name we know. Five more maps use another
+sign scheme on live than in the config (changbaishan-international, muju-deogyusan, resort-hebei-10ae86, sahdag,
+shymbulak); compared separately by matched names, nothing easier on live.
