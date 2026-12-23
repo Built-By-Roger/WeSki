@@ -1,6 +1,6 @@
 {
- "source": "Mont Gleason trail map 2025-27 (skimap 42103)",
- "fetched": "2026-12-14",
+ "source": "the resort's own trail list with a sign per run (www.montgleason.ca), robots.txt open, read 2026-12-23; earlier the Mont Gleason trail map 2025-27 (a copy on skimap.org, 42103)",
+ "fetched": "2026-12-23",
  "runs": {
   "1a": 1,
   "1b": 1,
@@ -18,5 +18,8 @@
   "Pierre Ling": 0,
   "Victoriaville": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "notes": [
+  "2026-12-23 no rating changed. Easier in the resort's list than here, both kept because the map showed them harder: La Côte à Georges (list blue, here black), Victoriaville (list blue in both halves, here black)."
+ ]
 }

@@ -1,6 +1,6 @@
 {
- "source": "Massif du Sud trail map 2025 (skimap 33979)",
- "fetched": "2026-12-14",
+ "source": "the resort's own run list with levels (massifdusud.net/fr/ouvertures, robots.txt open) and its plan 2025 linked there, read 2026-12-23; signs: green circle, blue square, one and two dark diamonds; 24 of the 26 runs read earlier from the Massif du Sud trail map 2025 (a copy on skimap.org, 33979) agree by name, a 25th (Cachetière, in the list Cachetier) by number",
+ "fetched": "2026-12-23",
  "runs": {
   "Cachetière": 3,
   "L'Olympique": 2,
@@ -20,14 +20,23 @@
   "La Promenade": 1,
   "La Réserve": 1,
   "La Skinusite": 2,
-  "La Super Naturel": 2,
+  "La Super Naturel": 3,
   "La Surprenante": 3,
   "La Timide": 1,
   "La Villageoise": 1,
   "Le Boisé": 2,
   "Le Septième Ciel": 3,
   "Loin-Loin": 3,
-  "Pow Pow": 2
+  "Pow Pow": 2,
+  "La Volte-Face": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "changes": [
+  "2026-12-23 La Volte-Face (9A, way 200658129) green -> blue: blue in the list and on the plan, the link from La Villageoise to La Mistrale",
+  "2026-12-23 La Super Naturel (11C) black -> double black, as in the list; the plan shows it beside Freeride Parc; not on our map"
+ ],
+ "notes": [
+  "2026-12-23 the resort's list is easier than live for these, not changed on live, for the rebuild: La Cloche (16A, 200659105) black, live double black; Le Boisé (16B, 200659113) black, live double black; La Planche (12B, 200659107) blue in the list but a dark diamond on the plan: stays black; Forêt du Sasquatch (12C, 200659111 and 666719163) blue in list and plan, live black",
+  "2026-12-23 names for the rebuild, by position on the plan: La Chevreuil 200658137 = La Junior (12A green), La Chevreuil 200658138 = Freeride Parc (11 black), 200661207 = La Skinusite (17 black), 200661208 = La Polaire (10B black), 200659108 = La Criminelle (13B black), 200659110 = Pow Pow (16C black, live double black)"
+ ]
 }

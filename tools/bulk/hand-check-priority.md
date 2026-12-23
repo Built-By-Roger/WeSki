@@ -744,3 +744,22 @@ map, read 2026-12-23, robots.txt open, so the waiting copies stay as they are. A
 - brandnertal-brand-burserberg, 122579309 blue, 818 m: the resort's winter folder 2026-27 (www.vorarlberg-alpenregion.at,
   PDFs/Brandnertal/Winterfolder/2026-27/ARB-Bergbahnenfolder-Winter-2026-Panorama_PDF_Web.pdf, made 2026-10-22). Blue 23
   comes down to the middle station of the Loischkopfbahn and red 22 starts there; 20122579309 below it stays red.
+
+## Quebec maps that rested on a skimap.org copy, checked on the resorts' own sites (2026-12-23)
+
+Nineteen maps, robots.txt read first. All keys and lists found use the signs we assumed (green circle, blue square, one
+and two black diamonds); the words differ at Garceau (Intermédiaire is the blue square, Difficile the black diamond).
+
+| Mountain | Result | Copy |
+| --- | --- | --- |
+| mont-orford | La 45 (909023533) blue to black | c2a7911b83b4, live; corrected rebuild b0a21eec09af in preview/saved |
+| bromont-montagne-d-experience | Moose Jaw (1451002434) black to double black | 0ad467bd56c3, live; corrected rebuild 5bce3f7090c8 in preview/saved |
+| mont-grand-fonds-quebec-f5eaf0 | Tom-Pit-Chevaux (200662298) green to blue | c4055ce892bb |
+| touristique-du-massif-du-sud | La Volte-Face (200658129) green to blue | 442d9765be72 |
+| mont-rigaud, belle-neige, mont-cascades, mont-ste-marie, garceau, mont-gabriel, sommet-edelweiss, owl-s-head | nothing harder than live | none |
+| du-mont-gleason, le-massif | some runs easier in the list, kept, named in the file | none |
+| centre-vorlage, chantecler, de-mont-edouard | the site names Claude in robots.txt: no permitted source | none |
+| la-tuque, vallee-bleue | no answering site of the hill found: no permitted source | none |
+
+Open: at Belle Neige the upper half of our Blizzard line (360610273) runs about where the resort's map draws Cabosse,
+double black. Two OpenStreetMap lines carry the name Blizzard there. Needs an aerial photo.

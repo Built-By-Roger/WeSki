@@ -1,6 +1,6 @@
 {
- "source": "Le Massif de Charlevoix 2024 trail map (skimap.org map 44350, the resort's own map)",
- "fetched": "2026-12-14",
+ "source": "the resort's own trail list with four levels (www.lemassif.com, remontees-pistes-et-damage), robots.txt open, read 2026-12-23: 44 runs agree by name; earlier the Le Massif de Charlevoix 2024 trail map (the resort's own map, a copy on skimap.org, 44350)",
+ "fetched": "2026-12-23",
  "runs": {
   "L'Abattis": 2,
   "L'Ancienne": 0,
@@ -64,5 +64,8 @@
   "Téléski secteur débutant base",
   "Téléski secteur débutant sommet"
  ],
- "lifts_source": "lemassif.com/fr/montagne/hiver/remontees-pistes-et-damage, read 2026-12-20 (the 2024 trail map shows the lifts by letter only)"
+ "lifts_source": "lemassif.com/fr/montagne/hiver/remontees-pistes-et-damage, read 2026-12-20 (the 2024 trail map shows the lifts by letter only)",
+ "notes": [
+  "2026-12-23 no rating changed. Easier in the resort's list than here, kept: La Goélette (list easy, here blue), La Racine (list easy, live blue), the upper half of La Combe and the lower half of La Desjardins (list easy, our lines keep blue), La Misaine (Haut) (list blue, our line keeps black). La Charlevoix is not in the list and keeps the map's double black."
+ ]
 }

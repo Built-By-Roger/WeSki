@@ -40,5 +40,8 @@
   "Nord-Est": 2,
   "Vallee des Bouleaux": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "notes": [
+  "2026-12-23 no permitted source: the resort's site (www.montedouard.com) names Claude in its robots.txt, so nothing was read there. The ratings read earlier stay as they are, not confirmed against the resort's own site."
+ ]
 }
