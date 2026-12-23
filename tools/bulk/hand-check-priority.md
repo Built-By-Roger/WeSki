@@ -544,5 +544,5 @@ Altay Alps (`altay-alps`),
 Amden Arvenbüel (`amden-arvenbuel`, checked against the tourist office's panorama, no run too easy),
 Amihari Onsen (`amihari-onsen`),
 Ski areál Přemyslov (`areal-premyslov`),
-Bald Mountain (`bald-mountain`),
+Bald Mountain (`bald-mountain`, checked against the hill's map, no change),
 Ski base Chunkurchak (`base-chunkurchak`).
