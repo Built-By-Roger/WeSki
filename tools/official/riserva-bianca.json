@@ -1,10 +1,29 @@
 {
- "source": "Riserva Bianca (Limone Piemonte) piste map (skimap.org map 34542, 2024), runs numbered on discs with no names, read by hand 2026-12-22 by two independent readers",
- "fetched": "2026-12-22",
+ "source": "Riserva Bianca piste map 2026-27 with its typed run list (riservabianca.it/img/skimap-2026-2027.jpg), compared run by run 2026-12-23: 38 runs with name, number and colour; every number both have agrees but 7. First read from: Riserva Bianca (Limone Piemonte) piste map (skimap.org map 34542, 2024), runs numbered on discs with no names, read by hand 2026-12-22 by two independent readers",
+ "fetched": "2026-12-23",
  "scheme": "colour",
- "runs": {},
+ "runs": {
+  "Alpetta": 3,
+  "Belvedere": 2,
+  "Carosello": 1,
+  "Eugenio Segre": 2,
+  "Giorgio Armand": 3,
+  "Gorba": 2,
+  "Guido Machetto": 3,
+  "Laghetti": 2,
+  "Lagone": 2,
+  "Morel": 2,
+  "Morel diretta": 3,
+  "Olimpica Giacomo Marro": 3,
+  "Pernante Alta": 2,
+  "Pernante Limonetto": 2,
+  "Pernante agonistica": 3,
+  "Pernante centrale": 2,
+  "Seggiovia Sole": 2,
+  "Strada Forti": 1
+ },
  "numbers": {
-  "7": 1,
+  "7": 2,
   "10": 2,
   "11": 2,
   "13": 2,
@@ -40,5 +59,40 @@
   "40A": 3,
   "40B": 2
  },
- "runs_note": "Matched by the OpenStreetMap ref (number) only; a number match never makes a run easier. Both readers agree on every number listed. Left out: 4 (one reader saw a refuge marker, the other a red run), 30 (read red by one reader only) and 30A (black upper part, red lower part). 26, 27 and 21 are printed as alta and bassa parts of the same colour. Freeride 1 to 5 are off-piste zones."
+ "runs_note": "Matched by the OpenStreetMap ref (number) only; a number match never makes a run easier. Both readers agree on every number listed. Left out: 4 (one reader saw a refuge marker, the other a red run), 30 (read red by one reader only) and 30A (black upper part, red lower part). 26, 27 and 21 are printed as alta and bassa parts of the same colour. Freeride 1 to 5 are off-piste zones.",
+ "changes": [
+  {
+   "run": "Gegia",
+   "way": "44643039",
+   "from": 1,
+   "to": 2,
+   "source": "Riserva Bianca piste map 2026-27 with its typed run list (riservabianca.it/img/skimap-2026-2027.jpg): run 7 Maneggio: the upper part is red, the lower part blue; one line here, so red",
+   "date": "2026-12-23",
+   "method": "list"
+  },
+  {
+   "run": "Pancani agonistica",
+   "way": "401804209",
+   "from": 2,
+   "to": 3,
+   "source": "Riserva Bianca piste map 2026-27 with its typed run list (riservabianca.it/img/skimap-2026-2027.jpg): run 22 Pancani Agonistica is black",
+   "date": "2026-12-23",
+   "method": "list"
+  },
+  {
+   "run": "Vallone dei Pastori",
+   "way": "401804195",
+   "from": 2,
+   "to": 3,
+   "source": "Riserva Bianca piste map 2026-27 with its typed run list (riservabianca.it/img/skimap-2026-2027.jpg): run 30A Vallone dei Pastori: the upper part is black, the lower part red; one line here, so black",
+   "date": "2026-12-23",
+   "method": "list"
+  }
+ ],
+ "way_ratings": {
+  "44643039": 2,
+  "401804209": 3,
+  "401804195": 3
+ },
+ "way_ratings_note": "2026-12-23: Gegia 44643039: run 7 Maneggio: the upper part is red, the lower part blue; one line here, so red; Pancani agonistica 401804209: run 22 Pancani Agonistica is black; Vallone dei Pastori 401804195: run 30A Vallone dei Pastori: the upper part is black, the lower part red; one line here, so black"
 }

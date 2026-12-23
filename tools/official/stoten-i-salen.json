@@ -1,12 +1,13 @@
 {
- "source": "resort piste map (skimap.org); checked again 2026-12-22 against the resort's 2026 piste map (skimap.org map 46845, the PDF made 2026-09-22), its typed run and lift lists",
- "fetched": "2026-12-14",
+ "source": "Stöten slope list with levels (www.stoten.se/backar-vader/), compared run by run 2026-12-23: 61 names; every run both name agrees but three. First read from: resort piste map (skimap.org); checked again 2026-12-22 against the resort's 2026 piste map (skimap.org map 46845, the PDF made 2026-09-22), its typed run and lift lists",
+ "fetched": "2026-12-23",
  "runs": {
   "Alven": 0,
   "Bjärven": 0,
   "Björnen": 2,
   "Björnpasset": 1,
-  "Björnspåret": 0,
+  "Björnspåret": 1,
+  "Dvärgen": 1,
   "Familjebacken": 1,
   "Farfars Fartvind": 1,
   "Gammelmormor": 0,
@@ -40,6 +41,7 @@
   "Ravinen": 1,
   "Räven": 0,
   "Skidvägen": 0,
+  "Solvägen": 0,
   "Tomteluvan": 3,
   "Tomten": 2,
   "Trollet": 2,
@@ -47,13 +49,11 @@
   "Vargen": 0,
   "Vargsvansen": 0,
   "Vargys äventyrsbana": 0,
-  "Varulven": 2,
+  "Varulven": 3,
   "Vätten": 0,
   "World Cup-backen": 3,
   "Älvan": 3,
-  "Älvdansen": 0,
-  "Dvärgen": 0,
-  "Solvägen": 0
+  "Älvdansen": 0
  },
  "scheme": "colour",
  "lifts": [
@@ -94,5 +94,32 @@
   "Kronliften": "lift A on the 2026 map's lift list",
   "Lillknappen": "lift M on the 2026 map's lift list"
  },
- "same_name_note": "2026-12-22: the map rates some names on more than one piece (Halkotrikken blue and green, Björnen red and blue, Parallellen green and black, World Cup backen green, red and black); each name takes its hardest colour, never easier"
+ "same_name_note": "2026-12-22: the map rates some names on more than one piece (Halkotrikken blue and green, Björnen red and blue, Parallellen green and black, World Cup backen green, red and black); each name takes its hardest colour, never easier",
+ "changes": [
+  {
+   "run": "Varulven",
+   "from": 2,
+   "to": 3,
+   "source": "Stöten slope list with levels (www.stoten.se/backar-vader/): listed as difficult (black); the 2026 map draws it red",
+   "date": "2026-12-23",
+   "method": "list"
+  },
+  {
+   "run": "Björnspåret",
+   "from": 0,
+   "to": 1,
+   "source": "Stöten slope list with levels (www.stoten.se/backar-vader/): listed as easy and very easy (blue and green); the map draws it green",
+   "date": "2026-12-23",
+   "method": "list"
+  },
+  {
+   "run": "Dvärgen",
+   "from": 0,
+   "to": 1,
+   "source": "Stöten slope list with levels (www.stoten.se/backar-vader/): listed with Stöten SnowPark as easy and very easy (blue and green); the map draws it green",
+   "date": "2026-12-23",
+   "method": "list"
+  }
+ ],
+ "kept_note": "2026-12-23: the list rates the lower parts of Halkotrikken, Björnen, World Cup and Parallellen easier than ours; the harder stays."
 }

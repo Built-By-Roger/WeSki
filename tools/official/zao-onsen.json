@@ -1,6 +1,6 @@
 {
- "source": "Zao Onsen 2025-26 trail map (skimap.org map 41344), course arrows read by hand; Japanese scheme: green beginner, red intermediate, black advanced. Checked again 2026-12-22 against the 2026-27 brochure map (skimap.org map 49825, files.skimap.org/txwzi6b59v6bugsc3wo8lo11fcam.pdf, made 2026-11-11): the same artwork and arrows, every listed rating agrees",
- "fetched": "2026-12-22",
+ "source": "Zao Onsen course list (zaomountainresort.com/gerende/), compared run by run 2026-12-23: 12 courses with a level in words; none is harder than ours. First read from: Zao Onsen 2025-26 trail map (skimap.org map 41344), course arrows read by hand; Japanese scheme: green beginner, red intermediate, black advanced. Checked again 2026-12-22 against the 2026-27 brochure map (skimap.org map 49825, files.skimap.org/txwzi6b59v6bugsc3wo8lo11fcam.pdf, made 2026-11-11): the same artwork and arrows, every listed rating agrees",
+ "fetched": "2026-12-23",
  "runs": {
   "Sailor Course": 3,
   "ザンゲ坂・樹氷原コース": 2,
@@ -17,5 +17,6 @@
  "scheme": "colour",
  "keep_ways": {
   "888270038": "unnamed piece the lift network needs (hiding it failed the connection tests)"
- }
+ },
+ "kept_note": "2026-12-23: the list gives several courses two or three levels (\"suited to beginners and intermediates\"); the colour of the arrow on the map stays the rating."
 }

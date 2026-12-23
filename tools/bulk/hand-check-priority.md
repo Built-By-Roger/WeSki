@@ -340,6 +340,15 @@ Salvation). All agree or ours is harder: Sun Valley, Taos, Perisher, Wachusett, 
 Blackcomb, Stevens Pass, Niseko United, Thredbo (try again in its season), Windham, Mt. Hood Meadows. `sunrise-park` already
 used the resort's own map.
 
+Result of the next batch (2026-12-23), down to Wild Mountain in the order of that list. Harder: Mont Sutton (Bo-Réal, Alpine,
+Sous-bois V, Miracle: the upper pieces), Pico (Gold Rush), Stöten (Varulven, Björnspåret, Dvärgen), Riserva Bianca (upper Gegia, Pancani
+agonistica, Vallone dei Pastori), San Domenico (runs 1 and 2), Roccaraso (run 42, middle of 64), Silver Mountain (lower Noah's).
+All agree or ours is harder: Ragged, Powderhorn, Mohawk, Spirit, Wild Mountain, Magic, Mt. Rose, Skibowl, Santa Fe, Mad River
+Glen, Marmot Basin, The Remarkables, Whitewater, Zao Onsen. No permitted source: Peyragudes, Zieleniec, Sundance, Waterville
+Valley, Showdown, Mountain High, Sansicario, Mount Timothy, Mount Sunapee, Wildcat, Wilmot, Mt. Brighton, Roundtop, Whitetail,
+Zoncolan, Tarvisio, Nevis Range, Ylläs, Orcières-Merlette. Sun Peaks, Perisher, Pamporovo and Murmansk already used the
+resort's own map or list.
+
 ## One run name, two levels: pieces to settle
 
 Found 2026-12-23 by comparing every live map with itself: OpenStreetMap draws these pieces easier than another piece of
