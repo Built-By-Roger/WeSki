@@ -18,6 +18,14 @@ all four levels, uphill "normal"; checked with the app's own `route()`).
   copies of 20 maps (queue rows 564 to 583; at Crystal Mountain a level 3 join takes its place). Kept: the walks of 350 m at
   Sörenberg and 101 m at Zermatt, both tunnels by the resorts' own words or drawing (rows 584 and 474), and the walk of 38 m
   between the lift stations at Furi (Zermatt), where the slope is the bank beside the station.
+- **Then the harder levels** (rows 585 to 592): the made-up walks told to black skiers on 40° or more, and to double black
+  skiers on 45° or more where another way exists, are out or are level 3 joins on 7 more maps. Kept as walks: Park City's hikes along
+  the ridge from the Jupiter lift and Palisades Tahoe's from Summit Six to Idiot's Delight (ridge hikes: Park City's by the
+  resort's map, Palisades' by the note in our config, which names no source; the straight line cuts across steep ground, the
+  ridge does not; black skiers are told them only for a double black run, which already warns), Fernie 52 m (a level walk of 8° and the only way on; each such trip already
+  warns of a double black run) and Arapahoe Basin 65 m (the only way to North Pole).
+- A level 3 join counts as skied, not walked. On a long walk put it only over the steep stretch (`crystal-mountain`,
+  `kirkwood-mountain`).
 - Measured on the ground only. No resort map was read, and a tunnel or stairs look like steep ground (Klein Matterhorn).
 
 ## Straight joins we made up
