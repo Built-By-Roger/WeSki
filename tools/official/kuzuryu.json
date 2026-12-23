@@ -15,13 +15,6 @@
   {
    "run": "センターゲレンデ",
    "from": null,
-   "to": 0,
-   "source": "Kuzuryu's own course map and guide (kuzuryu-skiland.com/gelande, read by eye 2026-12-23)",
-   "date": "2026-12-23"
-  },
-  {
-   "run": "センターゲレンデ",
-   "from": null,
    "to": 2,
    "source": "Kuzuryu's own course map and guide (kuzuryu-skiland.com/gelande, read by eye 2026-12-23)",
    "date": "2026-12-23"

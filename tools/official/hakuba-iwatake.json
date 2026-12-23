@@ -1,5 +1,5 @@
 {
- "source": "Iwatake's own snow field course map (iwatake-mountain-resort.com, 2025-26 edition) and its course list with levels 1 to 5, read 2026-12-23; the map draws View A and View B with two black diamonds, North green (list: 2 of 5, kept intermediate), and the unnamed long Sunny Valley green (list: 5 of 5, not settled, so not named here); 5 of 5 runs agree with it. The rest from: resort map (skimap.org)",
+ "source": "Iwatake's own snow field course map (iwatake-mountain-resort.com, 2025-26 edition) and its course list with levels 1 to 5, read 2026-12-23; the map draws View A and View B with two black diamonds, North green (list: 2 of 5, kept intermediate), and Sunny Valley green; 5 of 5 runs agree with it. The rest from: resort map (skimap.org)",
  "fetched": "2026-12-23",
  "runs": {
   "ViewA": 3,
@@ -26,5 +26,8 @@
    "source": "Iwatake's own snow field course map (iwatake-mountain-resort.com, 2025-26 edition) and its course list with levels 1 to 5, read 2026-12-23; the map draws View A and View B with two black diamonds, North green (list: 2 of 5, kept intermediate), and the unnamed long Sunny Valley green (list: 5 of 5, not settled, so not named here)",
    "date": "2026-12-23"
   }
+ ],
+ "notes": [
+  "2026-12-23: Sunny Valley (サニーバレー, 3,300 m, no name on our map: 454682853 upper part to 454682867 lower part) is level 5 in the resort's list but green on its map, whose text calls it a \"3300m long beginner course\". Green kept."
  ]
 }
