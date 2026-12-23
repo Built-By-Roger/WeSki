@@ -1102,4 +1102,6 @@ export default {
   2748: "Ligação de {0} fora das pistas marcadas",
   2749: "ligação de {0} fora das pistas marcadas",
   2750: "uma ligação fora das pistas marcadas",
+  2764: "{0}, sai na estação intermédia",
+  2765: "Na estação intermédia, {0}.",
 };

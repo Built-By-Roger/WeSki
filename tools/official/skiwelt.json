@@ -1026,5 +1026,13 @@
   "400864430": 2,
   "1246397175": 1
  },
- "keep_live_note": "2026-12-22: the live map draws these red while the list has their number blue; steep pieces (25 to 30 %), nothing settles them, so the harder stays. 1246397175: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)"
+ "keep_live_note": "2026-12-22: the live map draws these red while the list has their number blue; steep pieces (25 to 30 %), nothing settles them, so the harder stays. 1246397175: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)",
+ "not_on_list": {
+  "330194414": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "391480853": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "404300395": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "155065337": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "155065343": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "1458953662": "nothing in this file shows that the resort uses this name; the entry only carries the rating"
+ }
 }

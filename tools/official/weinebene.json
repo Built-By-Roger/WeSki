@@ -20,5 +20,15 @@
   "51379756": 2,
   "51380759": 1
  },
- "runs_note": "The map prints no run names: the names are OpenStreetMap's, placed on the map by lift and order. Göslerlift I is red at the top (51379756) and blue below (51380759). The map draws the lower half of both Schneeloch runs red; they stay black throughout. It draws Pabstwiesn and Verbindung Göslerlift blue; they keep their red (harder, one undated source)"
+ "runs_note": "The map prints no run names: the names are OpenStreetMap's, placed on the map by lift and order. Göslerlift I is red at the top (51379756) and blue below (51380759). The map draws the lower half of both Schneeloch runs red; they stay black throughout. It draws Pabstwiesn and Verbindung Göslerlift blue; they keep their red (harder, one undated source)",
+ "not_on_list": {
+  "51379334": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "51379396": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "51379411": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "51379737": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "319574920": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "51381012": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "319466147": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "51380402": "nothing in this file shows that the resort uses this name; the entry only carries the rating"
+ }
 }

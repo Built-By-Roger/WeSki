@@ -6,7 +6,7 @@ import { join } from 'node:path';
 
 // tools/verify_exists.py on a tiny made-up mountain: one listed run and three unnamed lines (one link between two
 // places on the run, two that lead nowhere).
-const check = (confirm) => {
+const check = (confirm, more = {}) => {
   const dir = mkdtempSync(join(tmpdir(), 'exists-'));
   try {
     for (const d of ['tools/official', 'tools/resorts', 'public/data/x']) mkdirSync(join(dir, d), { recursive: true });
@@ -14,7 +14,7 @@ const check = (confirm) => {
     const run = (osm, name, pts, more = {}) => ({ osm, name, d: 1, len: 300, pts, ...more });
     const trails = [run(1, 'Main', [0, 0, 0, -1000], { ok: true }), run(2, null, [0, -200, 300, -300, 0, -600]),
       run(3, null, [5000, 0, 5000, -300]), run(4, null, [9000, 0, 9000, -300])];
-    writeFileSync(join(dir, 'tools/official/x.json'), JSON.stringify({ runs: { Main: 1 }, confirm }));
+    writeFileSync(join(dir, 'tools/official/x.json'), JSON.stringify({ runs: { Main: 1 }, confirm, ...more }));
     writeFileSync(join(dir, 'public/data/x/resort.json'), JSON.stringify({ trails, lifts: [], pois: [] }));
     writeFileSync(join(dir, 'x.osm'), '<osm/>');
     execFileSync('python3', [join(dir, 'tools/verify_exists.py'), 'x', join(dir, 'x.osm')], { encoding: 'utf8', env: { ...process.env, PYTHONPATH: join(process.cwd(), 'tools') } });
@@ -35,6 +35,13 @@ describe('an unnamed run confirmed by its line number ("way <osm id>")', () => {
     expect(t[3].unl).toBeUndefined();
     expect(t[4].hide).toBeTruthy();
     expect(t[2].unl).toBe(1);
+  });
+  it('"not_on_list" keeps the text on a run we rate but the list does not name', () => {
+    expect(check({})[1].unl).toBeUndefined();
+    const t = check({}, { not_on_list: { 1: 'the entry only carries the rating' } });
+    expect(t[1].unl).toBe(1);
+    expect(t[1].ok).toBe(true);
+    expect(t[1].hide).toBeUndefined();
   });
   it('always says where the resort draws the line', () => {
     for (const f of readdirSync('tools/official').filter((n) => n.endsWith('.json') && !n.startsWith('zz-'))) {

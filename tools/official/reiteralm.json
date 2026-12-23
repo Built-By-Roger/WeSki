@@ -77,5 +77,11 @@
  "keep_live": {
   "197541394": 2
  },
- "keep_live_note": "2026-12-23: pinned at the rating the live map has. A plain rebuild from OpenStreetMap could have shown it easier, and no source allows that (tools/bulk/easier_at_rebuild.py). Take a pin out only with a clear reading of the resort's own map or list."
+ "keep_live_note": "2026-12-23: pinned at the rating the live map has. A plain rebuild from OpenStreetMap could have shown it easier, and no source allows that (tools/bulk/easier_at_rebuild.py). Take a pin out only with a clear reading of the resort's own map or list.",
+ "not_on_list": {
+  "197541395": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "456994229": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "456994230": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "455044788": "nothing in this file shows that the resort uses this name; the entry only carries the rating"
+ }
 }

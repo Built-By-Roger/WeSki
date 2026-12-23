@@ -57,5 +57,8 @@
    "date": "2026-12-22",
    "method": "run list and map; read twice, the second time by someone who did not know the first result"
   }
- ]
+ ],
+ "not_on_list": {
+  "678235505": "nothing in this file shows that the resort uses this name; the entry only carries the rating"
+ }
 }

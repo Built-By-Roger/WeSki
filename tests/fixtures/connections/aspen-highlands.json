@@ -1,7 +1,10 @@
 {
  "checked": "2026-11-24",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
- "unreachable": {},
+ "unreachable": {
+  "Powder Bowl": "climb: directions reach it only over about 11 m uphill from the end of the Thunderbowl run, coming from Cloud Nine (looked at 2026-12-23)",
+  "Thunderbowl": "climb: directions reach it only over about 11 m uphill from the end of the Thunderbowl run, coming from Cloud Nine (looked at 2026-12-23)"
+ },
  "dead_end": {},
  "outside_core": {},
  "lift_end": {},

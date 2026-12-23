@@ -110,5 +110,17 @@
    "method": "not applied: missing from this season's typed list; ski route kept"
   }
  ],
- "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
+ "not_on_list": {
+  "88222209": "on the resort's map, not on its typed list",
+  "99685095": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "197898880": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "88601300": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "88601304": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "88601320": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "1047165605": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "1047419046": "on the resort's map, not on its typed list",
+  "1341472668": "on the resort's map, not on its typed list",
+  "1047165601": "on the resort's map, not on its typed list"
+ }
 }
