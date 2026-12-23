@@ -543,6 +543,6 @@ Aizukogen Nango (`aizukogen-nango`, one long run harder, on the preview),
 Altay Alps (`altay-alps`),
 Amden Arvenbüel (`amden-arvenbuel`, checked against the tourist office's panorama, no run too easy),
 Amihari Onsen (`amihari-onsen`),
-Ski areál Přemyslov (`areal-premyslov`),
+Ski areál Přemyslov (`areal-premyslov`, checked against the resort's list of three runs, no change),
 Bald Mountain (`bald-mountain`, checked against the hill's map, no change),
 Ski base Chunkurchak (`base-chunkurchak`).
