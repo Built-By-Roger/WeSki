@@ -1,0 +1,24 @@
+{
+ "source": "the resort's own piste map of the alpine runs, dated December 2024, published for 2025-26 (chamberymontagnes.com, Plan-des-pistes-Alpin-La-Feclaz PDF)",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Aconit": 3,
+  "Ancolie": 1,
+  "Arnica": 2,
+  "Arnica (liaison)": 2,
+  "Bois de l'Envers": 1,
+  "Bruyère": 0,
+  "Centaurée": 2,
+  "Cyclamen": 2,
+  "Epilobe": 1,
+  "Gentiane": 2,
+  "Narcisse": 1,
+  "Orchis": 3,
+  "Soldanelle": 1,
+  "Trolle": 2
+ },
+ "runs_note": "Every run on the map agrees with live",
+ "not_on_map_note": "Campanule (blue on live), Myosotis (green on live) and the Téléski du Gust are not on the resort's map; the map shows only two magic carpets with green runs there. They keep the live rating: look at the rebuild whether they are still open. The Boardercross beside Épilobe (blue) is not on ours",
+ "changes": []
+}
