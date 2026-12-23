@@ -99,6 +99,14 @@ Only the mountains the branches touch were on disk, so the map tests of the othe
 | the 42, aerial at `e98418c23`, live maps of 06:20 UTC, Heimalm's line added | clean | 3232 passed, 1 skipped |
 | the script's own tree, aerial at `251d35d0c` | clean | 3232 passed, 1 skipped; 86 Python tests pass |
 
+### Two more waiting maps, 19:00 UTC
+
+Wolf Creek `367d76137149` (on live `ecde69c5b8ee`) and Powder Mountain `6429436967f7` (on live `c000fdf4112b`), both ne1's, go live
+with the merge and not before: they need ne1's line in `tests/resort-maps.js` and its "no way: ..." notes. That makes 46 waiting
+maps. Compared with live on every field: only made-up joins hidden or replaced, no rating changed. Four runs lose their only way
+on purpose: Peak Chutes, Step Bowl, Y Chute and K2. Rehearsal with ne1 `c17ba4835`, ny `5ed0e4977` and aerial `f5b46c385`: lint
+clean, 1,345 maps, 4,864 tests passed.
+
 ### Rehearsal of 2026-12-23, 18:40 UTC, with every live map
 
 Main `b06408e6a` with the closed-runs branch (`cda068fb9`) in front, ne1 `587758c39`, ny `1395bfd67`, aerial `f5b46c385`. This time all 1,345
