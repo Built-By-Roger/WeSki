@@ -62,5 +62,16 @@
   "1352142028": "Banff Avenue",
   "1186350071": "Banff Avenue"
  },
- "way_names_note": "1352142028 and 1186350071 (a bridge at its foot) are the access road whose ski-out OpenStreetMap calls 'Ski-Out' (access=private is for cars); the resort's Goat's Eye map names the ski-out to the parking lot Banff Ave."
+ "way_names_note": "1352142028 and 1186350071 (a bridge at its foot) are the access road whose ski-out OpenStreetMap calls 'Ski-Out' (access=private is for cars); the resort's Goat's Eye map names the ski-out to the parking lot Banff Ave.",
+ "extra_trails": [
+  {
+   "name": "Kid's Play",
+   "pts": [
+    [-115.77551, 51.085754],
+    [-115.776304, 51.085773]
+   ],
+   "why": "last 56 m of way 686216627: the resort's Goat's Eye map draws Kid's Play out to Upper Canyon (read 2026-12-23). Leave out if OpenStreetMap has the piece"
+  }
+ ],
+ "keep_traced": ["Kid's Play"]
 }

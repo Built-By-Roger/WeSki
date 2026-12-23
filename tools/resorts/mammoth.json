@@ -117,6 +117,10 @@
     [
      -119.0268,
      37.6375
+    ],
+    [
+     -119.026379,
+     37.637406
     ]
    ]
   },
@@ -656,8 +660,17 @@
      37.6455
     ]
    ]
+  },
+  {
+   "name": "Dry Creek",
+   "pts": [
+    [-119.026379, 37.637406],
+    [-119.026079, 37.637331]
+   ],
+   "why": "last 28 m of way 87217740, to Sanctuary: both open out at the foot of the High Five Express on the resort's 2026-27 map (read 2026-12-23). Leave out if OpenStreetMap has the piece"
   }
  ],
+ "keep_traced": ["Dry Creek"],
  "extra_note": "Runs missing from OpenStreetMap, traced 2026-11-18 from the 2025-26 trail map and aerial photos (NAIP). Positions are approximate (within about 100 m); start and end points follow the trail map. P1-P4 are the Paranoid Chutes; Goldhill's top section is the Main Traverse and Center Bowl's lower section is Exhibition (split_ways).",
  "way_pts": {
   "87096642": {

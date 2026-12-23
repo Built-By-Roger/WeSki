@@ -1,0 +1,62 @@
+# Open run ends, looked up on the resorts' own maps
+
+For the rows of `rebuild-queue.md` that say "resort's map to confirm", and the run ends of `run-ends-aerial.md` that could
+not be told from the plan. Only mountains that are rating-checked, busiest first. Read by eye from 2026-12-23 on.
+
+- **confirmed:** the resort's map draws the run on to the next one. "Entry written" means the piece is in the config.
+- **fine:** the run ends where the map ends it, or the line already meets the next one.
+- **not shown:** the map does not draw the run, or not clearly enough to say.
+- **not opened:** the site refuses automated clients, or its map exists only on a site that does. Nothing was read there.
+
+A drawn piece is a stopgap: at the rebuild, look in the extract first and take the drawn one out if OpenStreetMap has it.
+
+| Mountain | Run (way) | Row | Result | What the map shows | Source |
+| --- | --- | --- | --- | --- | --- |
+| Mount Buller | Northside Express, station partway | 405 | confirmed, entry written | a station where Chalet Creek and Dam Run come in | 2026 map, mtbuller.com.au |
+| Werfenweng | Rosnerköpfl, station partway | 410 | confirmed, entry written | station at 1050 m, the red piece of 12 starts there | panorama of 2026-01-29, werfenweng.eu |
+| Schweitzer | Little Blue Ridge Run to lower Cedar Park | 413 | not opened | | the site answers robots.txt with a browser check |
+| Mount Bohemia | six black runs (564158178, 564133993, 1283824380, 9000000005, 9000000004, 1283824378) | | fine | they end at the road, where the bus picks up | 2026 map, mtbohemia.com |
+| Courchevel – Méribel | Praméruel (1437156523) | | confirmed, extract first | it goes on past Mur and Cave des Creux, several hundred metres: too long to draw | 2026-27 plan, les3vallees.com |
+| La Plagne | Belle Plagne (263344681) | | fine | a short link that ends at Ours, which our line crosses; its last 57 m lead nowhere | 2026-27 plan, la-plagne.com |
+| Tignes – Val d'Isère | two unnamed runs on the Grande Motte (1390576813, 89751998) | | not shown | | Tignes – Val d'Isère map |
+| Palisades Tahoe | Paris Glades (9000000008) | 315 | confirmed, after the merge (ne1) | the glades come out onto Lower Champs Elysées, which runs into Red Dog Face | palisadestahoe.com map |
+| Alta – Snowbird | Lower Chip's (557342100) | 316 | confirmed, entry written | runs into the easy way at the tram base | 2026-27 map, snowbird.com |
+| Alta – Snowbird | Wilbere Cutoff (265142735) | 317 | confirmed, entry written | ends on Creek Road | same |
+| Alta – Snowbird | Miner's Road (994105784) | 414 | confirmed, entry written | goes on down to Creek Road, 81 m | same |
+| Les Arcs | La Forêt (820205614) | 318 | confirmed, entry written | drawn without a break | Paradiski 2026-27 plan |
+| Les Arcs | Marmottes (970386255) | 319 | confirmed, entry written | drawn without a break, on to the front of Arc 1950 | same |
+| Les Arcs | Dou de l'Homme (1150161332) | | not shown | a 48 m stub | same |
+| Mammoth | Dry Creek (87217740) | 333 | confirmed, entry written | opens out beside Sanctuary at the foot of the High Five Express; the map has labels, not lines | 2026-27 brochure, mammothmountain.com |
+| Mammoth | Sliver (9000000002) | 415 | confirmed, entry written | same place; our own line, one point added | same |
+| Mammoth | Roller Coaster (87208054) | | confirmed, extract first | goes on to the foot of its chair, about 190 m: too long to draw | same |
+| Verbier | L'Eteygeon (1396775985) | | not opened | | the map is on infosnow.ch |
+| Banff Sunshine | Kid's Play (686216627) | 338 | confirmed, entry written | comes out on Upper Canyon | Goat's Eye map, skibanff.com |
+| Banff Sunshine | Kid's Play, other arm (23302133) | | confirmed, extract first | same; 97 m short | same |
+| Banff Sunshine | Banff Avenue (51863597) | | fine | runs beside Roller Coaster to Goat's Eye | same |
+| Banff Sunshine | Engler's (155155535), Sugar Bowl (842327942), Hayes Hill (842327925) | 337, 339 | not shown | freeride zones without lines; the Lookout map was not read | same |
+| Sugarloaf | three runs (1510195782, 1510195780, 1510205579) | | not opened | | PDF files closed to robots |
+| Big Sky | two runs | | not opened | | the same |
+| Arapahoe Basin | Grand Portage (1561869960) | | fine | leads to Rendezvous Point, then a hike; the link is there | 2025 map, arapahoebasin.com |
+| Arapahoe Basin | East Wall Traverse (403551012) | | not shown | ends in open snow | same |
+| Purgatory | McCormack's Maze (378472005) | | fine | crosses Legends; the last 50 m only lead past it | winter map, purgatory.ski |
+| Sugar Bowl | Lonesome Pine (879926766) | | fine | runs out onto Disney Traverse, which our line crosses | 2025-26 map, sugarbowl.com |
+| Fernie | Corner Pocket (1513226008) | | not shown | ends in the open Lizard Bowl | 2026 map, skifernie.com |
+| Apex | Westbank (374339421) | 416 | confirmed, a run is missing | it ends on the upper part of the blue Spruce Hollow, which our map lacks | 2023 map, apexresort.com |
+| Mont Sutton | Starlet (397730095) | | fine | ends at car park P1 | 2027 map, montsutton.com |
+| Bromont | Sudbury (1343237649) | 361 | confirmed, a run is missing | it ends just before the green Cornwall (150), which our map lacks | 2027 map, bromontmontagne.com |
+| Bogus Basin | To Superior (1299308382) | | not opened | | the map's own host refuses |
+| Galibier-Thabor | Églantiers (448553696) | 342 | not opened | | both sites refuse |
+| Gore, Whiteface | two runs, one run | | not opened | | both sites refuse |
+| Whistler, Park City, Breckenridge, Crested Butte, Perisher, Kirkwood, Mt. Brighton | 26 runs | | not opened | | Epic resort sites |
+| SkiWelt, Zillertal Arena, Mayrhofen, Snow Space Salzburg, Sölden | seven runs | | not opened | | their maps are Intermaps only |
+
+## Stations partway, seen on the same maps
+
+A skier may get on or off there; our maps do not have it yet. The places still have to be found.
+
+| Mountain | Lift | What the map prints |
+| --- | --- | --- |
+| Alta – Snowbird | Mid-Gad (137670515) | "Midway unloading", at Big Emma |
+| Purgatory | Grizzly, lift 5 (52042043) | "Mid-way unloading", at Dante's |
+| Purgatory | Twilight, lift 4 (52042183) | "Mid-way loading" |
+| Purgatory | front side, lift 1 or 6 | "Mid-way loading" |
