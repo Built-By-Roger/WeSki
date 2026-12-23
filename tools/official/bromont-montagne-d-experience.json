@@ -69,7 +69,7 @@
   "Miami": 1,
   "Mission": 0,
   "Montréal": 2,
-  "Moose Jaw": 2,
+  "Moose Jaw": 3,
   "Mystic": 1,
   "Napa": 3,
   "New York": 1,
@@ -131,7 +131,7 @@
  "way_ratings": {
   "1343237651": 2
  },
- "way_ratings_note": "Way 1343237651 is the first 171 m of Petawawa (153), from Sudbury down to Trenton, 25 % steep. The resort's 2027 map prints this piece as a black 153 and only the part below as a blue 153; its list has one line for the run, blue (read 2026-12-23).",
+ "way_ratings_note": "Way 1343237651 is the first 171 m of Petawawa (153), from Sudbury down to Trenton, 25 % steep. The resort's 2027 map prints this piece as a black 153 and only the part below as a blue 153; its list has one line for the run, blue (read 2026-12-23). Moose Jaw (102): two diamonds on the resort's own list (www.bromontmontagne.com/conditions-detaillees/, read by another session 2026-12-23), one diamond on the 2027 map and in its printed list; the harder is kept.",
  "lifts": [
   "1a (Tapis Magique)",
   "1b (Tapis Magique)",
