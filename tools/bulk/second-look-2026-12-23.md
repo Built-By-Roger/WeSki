@@ -16,12 +16,12 @@ the 20 worst without seeing our verdicts (for nine of them the reader had seen n
 | `san-pellegrino-falcade` | 9 | 0 | 7 | right: 617939425 is red |
 | `hakuba-iwatake` | 9 | 2 | 17 | right: Sunny Valley is red, marked as a guess |
 | `kiroro` | 8 | 2 | 20 | right: Asari No 1 is not shown by the resort |
-| `les-contamines` | 7 | 5 | 22 | open: 813176061 is red; the ground is 30 to 42° for about 60 m, or the line lies beside its track |
+| `les-contamines` | 7 | 5 | 22 | open: 813176061 is red; the ground is 30 to 42° for about 60 m, or the line lies beside its track; stays red, note for the rebuild in row 603 |
 | `mt-baldy` | 6 | 0 | 9 | right: "Bifurcate" is the black Sugarpine; blue skiers ride Chair 1 down |
 | `silvretta-arena-ischgl-samnaun` | 5 | 2 | 35 | right: the walk climbed 53 m at 40°, no path found |
 | `sahoro` | 5 | 0 | 9 | right: steep line, raised by our rule |
 | `ankogel-mallnitz` | 4 | 4 | 19 | right: 37°; the red 243439610 joins there, green goes round |
-| `zermatt` | 3 | 3 | 61 | **ours was wrong**: Hohtälli to White Hare is a red piste, not black (row 602) |
+| `zermatt` | 3 | 3 | 61 | **ours was wrong**: Hohtälli to White Hare is a red piste, not black (row 602, goes into ne1's copy) |
 | `aspen-mountain` | 3 | 0 | 6 | right: 32 to 34°, black |
 | `smugglers-notch` | 2 | 0 | 8 | right: lower Midway is blue on the map |
 | `serfaus-fiss-ladis` | 2 | 0 | 4 | right: 37°; the marked run 33630099 connects |
@@ -45,6 +45,7 @@ Mount Washington Alpine are ne1's (at Mount Washington up to 19 min).
   their lists of runs and lifts differ only by one or two unnamed runs raised one level.
 - `beijing-huaibei-international`, `kashimayari-snow`, `zao-onsen`: compared with the evening's ratings in both, the morning's are missing.
 - Changes made between 02:00 and 07:30 UTC were already in the morning's copy.
-- Lifts no longer shown are explained in `lifts-not-listed.md`; no reason found yet for Nordic Valley's Crocket, a training lift at
-  `resort-heilongjiang-c1de4b` and two "(progetto)" lifts at Bormio.
+- Lifts no longer shown are explained in `lifts-not-listed.md`; the rest in the ratings files or the lift's own name: Nordic Valley's Crocket is
+  neither on the resort's list nor on its map of September 2026; Bormio's "(progetto)" is a planned chair, not built; the chair at
+  `resort-heilongjiang-c1de4b` says in its name that it is for training only.
 - All of this is measured on the maps and in the directions, not on a real phone or on the mountain.
