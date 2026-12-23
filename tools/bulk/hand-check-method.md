@@ -102,6 +102,9 @@ question+="..."`, and in the row. Never make a rating easier, and never hide a n
    - A run OpenStreetMap renamed (for example, the skiers' name moved to `piste:name` and the way now carries a road
      name) gets `way_names` {way id: name} plus a dated note in `way_names_notes`.
    - Never make a rating easier on an unclear reading.
+   - One or two diamonds: enlarge until the symbol fills a thumb's width (900 dpi or more). Some maps print the two
+     diamonds one over the other, and they look like one at 500 dpi (Mount Washington's Outback, 2026-12-22: four runs
+     went live one level too easy). Double to single always needs a second, blind reading.
 3. **Section 3 and 3b:** the card must say "ratings checked against the resort's own list", "0 shown runs rated by
    guess" (or only unlisted connecting pieces), and its hidden pieces must make sense.
 4. **Lifts:** compare the official json's `lifts` with `resort.json` lifts (names normalised; "Express" against

@@ -5,11 +5,11 @@
   "Access Trail": 1,
   "Berries": 1,
   "Big Easy": 0,
-  "Billabong": 2,
+  "Billabong": 3,
   "Bonanza": 2,
   "Boom Front": 2,
   "Boom Glades": 2,
-  "Boomerang": 2,
+  "Boomerang": 3,
   "Brumbys": 3,
   "Cassie's Gold": 1,
   "Chimney": 2,
@@ -34,7 +34,7 @@
   "Hawk": 2,
   "Head Wall": 3,
   "Home Run": 0,
-  "Hot Shots": 2,
+  "Hot Shots": 3,
   "Invitation": 1,
   "Jacks": 0,
   "Linton's Loop": 1,
@@ -71,7 +71,7 @@
   "Sun Road": 1,
   "Sunrise": 2,
   "Sunset": 0,
-  "Tailings": 2,
+  "Tailings": 3,
   "The Gully": 1,
   "The Miner": 2,
   "Thunderdome": 3,
@@ -102,41 +102,7 @@
   "Upper (Easy Acres carpet)",
   "Whiskey Jack Chairlift"
  ],
- "runs_note": "Outback runs read from the trail map's Outback inset on 2026-12-22. 'Lower West Bull' is the map's West Bull (blue square); OpenStreetMap's black Upper West Bull above it is not drawn on the map and keeps its own rating",
- "changes": [
-  {
-   "run": "Boomerang",
-   "from": 3,
-   "to": 2,
-   "source": "Mount Washington 2024-25 trail map, Outback inset: Boomerang, the run beside the Boomerang chair, has one black diamond",
-   "date": "2026-12-22",
-   "method": "read by hand at 500 dpi; OpenStreetMap had it double black"
-  },
-  {
-   "run": "Billabong",
-   "from": 3,
-   "to": 2,
-   "source": "Mount Washington 2024-25 trail map, Outback inset: Billabong has one black diamond",
-   "date": "2026-12-22",
-   "method": "read by hand at 500 dpi; OpenStreetMap had it double black"
-  },
-  {
-   "run": "Hot Shots",
-   "from": 3,
-   "to": 2,
-   "source": "Mount Washington 2024-25 trail map, Outback inset: Hot Shots has one black diamond",
-   "date": "2026-12-22",
-   "method": "read by hand at 500 dpi; OpenStreetMap had it double black"
-  },
-  {
-   "run": "Tailings",
-   "from": 3,
-   "to": 2,
-   "source": "Mount Washington 2024-25 trail map, Outback inset: Tailings has one black diamond",
-   "date": "2026-12-22",
-   "method": "read by hand at 500 dpi; OpenStreetMap had it double black"
-  }
- ],
+ "runs_note": "Outback runs read from the trail map's Outback inset on 2026-12-22. 'Lower West Bull' is the map's West Bull (blue square); OpenStreetMap's black Upper West Bull above it is not drawn on the map and keeps its own rating. Read again at 900 dpi on 2026-12-23 by two readers, one of them blind: Boomerang, Billabong, Hot Shots and Tailings have two black diamonds, printed one over the other so that they look like one at a smaller size; the reading of 2026-12-22 (one diamond) was wrong",
  "left_untraced": [
   "Upper Tyee",
   "Easy Acres",
