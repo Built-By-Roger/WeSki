@@ -508,7 +508,7 @@ Brusson (`brusson`),
 Chamois (`chamois`),
 Didveli (`didveli`),
 Auronzo (`auronzo`),
-Ski&Bike Špičák (`bike-spicak`),
+Ski&Bike Špičák (`bike-spicak`, done, no change),
 Bílá, Bila (`bila-bila`, done, no change),
 Bublava (`bublava`),
 Ski Center Stara planina (`center-stara-planina`).
