@@ -135,6 +135,21 @@
       "id": "resort-hebei-504760",
       "reason": "not cleared by the controller (map safety)",
       "date": "2026-12-22"
+    },
+    {
+      "id": "whistler-blackcomb",
+      "reason": "closed runs still shown (controller, 2026-12-23)",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "yongpyong",
+      "reason": "closed runs still shown (controller, 2026-12-23)",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "mount-hotham",
+      "reason": "closed runs still shown (controller, 2026-12-23)",
+      "date": "2026-12-23"
     }
   ]
 }

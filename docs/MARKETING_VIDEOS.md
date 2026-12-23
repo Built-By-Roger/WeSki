@@ -46,6 +46,10 @@ take as they are.
   days come only after the score.
 - **Never say a mountain or a lift is open** on Dec 24 and 25 (and in general) unless the resort's own site says so.
   The tools never claim it; a caption written by hand must not either.
+- **No live lift or run status** (controller, 2026-12-23): no video or caption shows or mentions whether a lift or run is
+  open or closed, because that feature is not released.
+- **No directions at Mammoth** (controller, 2026-12-23) until the controller says so: the friend and meet feature videos
+  show directions, so they stay on Killington unless another map is cleared.
 - **Every caption sells the whole app** (owner, 2026-12-21), not only the video's subject, so nobody thinks SkiWithMe is
   only a map: one added sentence naming its main uses (live tracking of you and your friends in 3D, ski stats, groups,
   directions, weather), plus the free / pass line. Weather: "Plan your day with the mountain weather and tomorrow's ski
