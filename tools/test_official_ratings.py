@@ -71,5 +71,46 @@ class SharedStretch(unittest.TestCase):
         self.assertEqual((T["d"], "bb" in T), (2, False))
 
 
+class PartNames(unittest.TestCase):
+    """#664: a part of a run named in brackets, in any of our languages, rates only that part."""
+    def rate(self, runs, name):
+        return o.lookup({"runs": runs})(name)
+
+    def test_a_part_in_brackets_does_not_rate_the_other_part(self):
+        for lo, hi in (("X (bas)", "X (haut)"), ("X (Untere)", "X (Obere)"), ("X (bassa)", "X (alta)"),
+                       ("X (下部)", "X (上部)"), ("X (partie basse)", "X (partie haute)")):
+            self.assertEqual(self.rate({lo: 1}, lo), (1, False))
+            self.assertIsNone(self.rate({lo: 1}, hi), hi)
+            self.assertIsNone(self.rate({lo: 1}, "X"), lo)
+
+    def test_accents_and_full_width_brackets(self):
+        self.assertEqual(o.qual("X (supérieure)"), "upper")
+        self.assertEqual(o.qual("X（下部）"), "lower")
+
+    def test_a_plain_list_name_still_rates_every_part(self):
+        self.assertEqual(self.rate({"X": 2}, "X (haut)"), (2, False))
+        self.assertEqual(self.rate({"X": 2}, "Upper X"), (2, False))
+
+    def test_parts_that_agree_rate_the_whole_run(self):
+        self.assertEqual(self.rate({"X (bas)": 1, "X (haut)": 1}, "X"), (1, False))
+        self.assertIsNone(self.rate({"X (bas)": 1, "X (haut)": 2}, "X"))
+
+    def test_english_parts_as_before(self):
+        self.assertIsNone(self.rate({"Upper Retirement": 1}, "Lower Retirement"))
+        self.assertIsNone(self.rate({"Upper Retirement": 1}, "Retirement"))
+
+    def test_a_place_in_brackets_is_not_a_part(self):
+        self.assertEqual(o.qual("X (Alta Badia)"), "")
+        self.assertEqual(self.rate({"X (Alta Badia)": 2}, "X"), (2, False))
+
+    def test_a_part_word_outside_brackets_stays_part_of_the_name(self):
+        self.assertIsNone(self.rate({"X": 1}, "Obere X"))
+
+    def test_a_name_of_only_part_words_is_never_empty(self):
+        self.assertEqual(o.loose("The Run"), "therun")
+        self.assertNotEqual(o.loose("The Run"), o.loose("Upper"))
+        self.assertIsNone(self.rate({"The Run": 3}, "Upper"))
+
+
 if __name__ == "__main__":
     unittest.main()

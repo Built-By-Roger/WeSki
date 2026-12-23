@@ -113,16 +113,55 @@ def missing_lifts(listed, on_map):
 
 
 def loose(name):
-    """A looser form for a second try: no Upper / Lower / Middle, no spaces, no plural s."""
+    """A looser form for a second try: no Upper / Lower / Middle, no spaces, no plural s. Never empty for a name with
+    letters: a name made only of such words ("The Run") keeps them, so it does not share a rating with every other."""
     s = re.sub(r"\(.*?\)", " ", unicodedata.normalize("NFKC", unnumbered(name)).lower()).replace("&", "and").replace("’", "").replace("'", "")
-    toks = [t for t in re.split(r"[\W_]+", s) if t and t not in ("the", "trail", "run", "upper", "lower", "middle", "top", "bottom", "half")]
+    every = [t for t in re.split(r"[\W_]+", s) if t]
+    toks = [t for t in every if t not in ("the", "trail", "run", "upper", "lower", "middle", "top", "bottom", "half")] or every
     return re.sub(r"s$", "", "".join(toks).replace("saint", "st"))
+
+
+# The part of a run a name in brackets gives, in the languages of our mountains: "X (bas)" on a list is the lower part
+# of X and must not rate "X (haut)" (#664). Only words in brackets count: "Obere X" outside them stays its own name,
+# as loose() keeps it. English part words count anywhere, as before.
+_PART_WORDS = {
+    "upper": ("haut", "haute", "hauts", "hautes", "superieur", "superieure", "sup", "amont",              # French
+              "ober", "obere", "oberer", "oberes", "oberen", "oben",                                      # German
+              "alta", "alto", "alte", "alti", "superiore", "superiori", "superior",              # Italian, Spanish, Portuguese
+              "boven", "bovenste", "ovre", "øvre", "øverste", "overst", "ylempi", "yla",            # Dutch, Nordic
+              "gorna", "gorny", "horni", "horna", "zgornja", "felso"),                                    # Central Europe
+    "lower": ("bas", "basse", "basses", "inferieur", "inferieure", "inf", "aval",
+              "unter", "untere", "unterer", "unteres", "unteren", "unten",
+              "bassa", "basso", "basse", "bassi", "inferiore", "inferiori", "inferior", "baja", "bajo", "baixa", "baixo",
+              "beneden", "onder", "onderste", "nedre", "nederste", "alempi",
+              "dolna", "dolny", "dolni", "spodnja"),
+    "middle": ("milieu", "mittel", "mittlere", "mittlerer", "mittleres", "mitte", "media", "medio", "mezzo", "meio",
+               "midden", "midtre", "mellersta", "mellanste", "srednia", "stredni", "srednja", "kozep"),
+}
+_PART = {w: k for k, ws in _PART_WORDS.items() for w in ws}
+# words that may stand beside a part word in the brackets ("partie haute", "unterer Teil", "tratto alto")
+_PART_FILL = {"part", "partie", "teil", "tratto", "parte", "tramo", "section", "troncon", "stuck", "abschnitt", "piste",
+              "pista", "abfahrt", "de", "du", "la", "le", "der", "die", "das", "il", "lo", "el", "di", "da", "van", "het"}
+_PART_CJK = {"上部": "upper", "上段": "upper", "下部": "lower", "下段": "lower", "中部": "middle", "中段": "middle"}
+
+
+def _plain(s):
+    """Lower case, accents off (supérieur -> superieur), full-width brackets as plain ones."""
+    s = unicodedata.normalize("NFKD", unicodedata.normalize("NFKC", s or "").lower())
+    return "".join(c for c in s if not unicodedata.combining(c))
 
 
 def qual(name):
     """Upper / Lower / Middle / Top / Bottom part named in a run name, '' when none."""
-    t = [w for w in re.split(r"[^a-z]+", (name or "").lower()) if w in ("upper", "lower", "middle", "top", "bottom")]
-    return " ".join(sorted(t))
+    s = _plain(name)
+    t = [w for w in re.split(r"[^a-z]+", s) if w in ("upper", "lower", "middle", "top", "bottom")]
+    for inside in re.findall(r"\((.*?)\)", s):
+        # only brackets that say nothing but the part: "(Alta Badia)" is a place, not the upper part
+        words = [w for w in re.split(r"[\W_]+", inside) if w]
+        if words and all(w in _PART or w in _PART_FILL for w in words):
+            t += [_PART[w] for w in words if w in _PART]
+        t += [v for k, v in _PART_CJK.items() if inside.strip() in (k, k + "コース")]
+    return " ".join(sorted(set(t)))
 
 
 def lookup(off):
@@ -192,6 +231,28 @@ def load(rid):
     return json.load(open(p)) if os.path.exists(p) else None
 
 
+def way_level(T, off):
+    """"way_levels": {"<osm way id>": level} in a ratings file keeps a harder level (0-3) on one way while its colour
+    stays the resort's (#650): on a colour list a black covers both groomed blacks (level 2) and ungroomed tree runs
+    that OpenStreetMap rates expert (level 3), and directions read the level. Only ever raises T["d"]; returns True when
+    it did. Each entry needs its reason in "way_levels_note"."""
+    v = ((off or {}).get("way_levels") or {}).get(str(T.get("osm")))
+    if v is None or int(v) <= T["d"]:
+        return False
+    T["d"] = int(v)
+    T.pop("bb", None)
+    return True
+
+
+def check_way_levels(rid, trails, off):
+    """Stop when a way in "way_levels" is not on the map: OpenStreetMap gives a run a new number when it is split or drawn
+    again, and the run would lose its harder level without a word."""
+    gone = sorted(set((off or {}).get("way_levels") or {}) - {str(T.get("osm")) for T in trails})
+    if gone:
+        sys.exit(f'{rid}: "way_levels" in tools/official/{rid}.json names ways that are not on the map: {", ".join(gone)}. '
+                 "Find the run's new number and enter it, or take the entry out if the run is gone")
+
+
 def colour_at_least(c, d):
     """The colour class to draw a run of level d in: c, or harder where c is easier than the level. A resort list that
     gives levels sets d, while c comes from OpenStreetMap, so a run listed as intermediate could be drawn green."""
@@ -237,6 +298,12 @@ def check_scheme(rid, off, scheme):
     if off and off.get("scheme") == "colour" and scheme == "us":
         sys.exit(f"{rid}: tools/official/{rid}.json holds piste colours, but the map is drawn with North American "
                  f'symbols. Add "scheme": "eu" to tools/resorts/{rid}.json, or give the ratings file levels.')
+    wl = (off or {}).get("way_levels") or {}
+    if wl and not off.get("way_levels_note"):
+        sys.exit(f'{rid}: "way_levels" in tools/official/{rid}.json needs "way_levels_note" with the reason')
+    bad = [k for k, v in wl.items() if not str(k).isdigit() or v not in (0, 1, 2, 3)]
+    if bad:
+        sys.exit(f'{rid}: "way_levels" takes OpenStreetMap way ids and levels 0 to 3: {bad}')
 
 
 def checked_mark(off, n):

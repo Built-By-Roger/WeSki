@@ -17,6 +17,21 @@ const OFF_SLACK = 20;               // closer than this to a trail is GPS error,
 const WALK_CLIMB = 6;               // seconds per metre climbed on foot
 const WALK_COST = 2;                // a walk in ski boots counts double, so the route keeps to the trails where it can
 
+// Lifts a skier cannot use as the map draws them (#662). A tubing, sledding or summer toboggan lift is never ridden:
+// the same names tools/pipeline.py marks isolated ("rule: tubing or sledding lift"), on carpets and surface lifts only,
+// so a real chairlift that happens to carry such a word is untouched. A drag lift or carpet that climbs more than 10% of
+// its length is never ridden down, even when OpenStreetMap tags it two-way; flat connecting tows stay two-way.
+// "Tube" alone is not enough: Snowbird's Thunder Tube is a carpet skiers ride through a tunnel. A lift whose name also
+// says it is for skiing, for beginners or a connection ("Ski und Rodelteppich", Jasná's "Connecting and Sledding Lift")
+// is shared, and stays.
+export const NOT_FOR_SKIERS = /tubing|\btubes?\s+(tow|lift|carpet|park|hill|conveyor|run|ride)\b|sled|snow ?coaster|luge|(\b|sommer)rodel|toboggan/i;
+const ALSO_SKIERS = /ski|connect|beginner|verbindung|anfänger|übungs/i;
+const SURFACE_KINDS = new Set(['carpet', 'surface']);
+const DRAG_DOWN_GRADE = 0.1;
+export function notForSkiers(L) {
+  return !!L && SURFACE_KINDS.has(L.kind) && NOT_FOR_SKIERS.test(L.name || '') && !ALSO_SKIERS.test(L.name || '');
+}
+
 // ---- self-powered moves: going back up a trail, or cutting across to a neighbouring one ----
 // Every such move is scored in effort-time: real seconds times a multiplier that grows with
 // steepness, with the rating of the trail you are on, and with how steep the hill falls away
@@ -96,6 +111,11 @@ export class Router {
     for (const e of resort.graph.edges) {
       // runs and lifts that are not on the resort's own map are never used in directions
       if ((e.k === 'p' && resort.trails[e.r]?.hide) || (e.k === 'l' && resort.lifts[e.r]?.hide)) continue;
+      if (e.k === 'l' && notForSkiers(resort.lifts[e.r])) continue;
+      if (e.k === 'l' && e.bi && SURFACE_KINDS.has(resort.lifts[e.r]?.kind)) {
+        const rise = Math.abs(this.nodes[e.b][2] - this.nodes[e.a][2]);
+        if (rise > DRAG_DOWN_GRADE * (e.len || lineLength(e.pts || []) || 1)) { this._addPieces({ ...e, bi: false }); continue; }
+      }
       this._addPieces(e);
     }
     if (geo) this._addCrossings();
@@ -332,6 +352,16 @@ export class Router {
     return free.ok ? { ok: false, reason: 'no_route_closures' } : res;
   }
 
+  /**
+   * The easiest way on from a place (a destination) to a lift the skier can ride, with the same limit, closures and
+   * uphill setting as a route (#665). Returns the route there ({ok, over, steps, ...} as route() gives), or null when
+   * the place is off the network or no lift can be reached. over is empty when the way on stays within the limit.
+   */
+  wayOn(place, opts = {}) {
+    const r = this._withinClimb(place, { anyLift: true }, opts);
+    return r.ok ? r : null;
+  }
+
   _withinClimb(from, to, opts) {
     const cap = (TOLERANCE[opts.tol] || TOLERANCE.normal).cap, quickest = this._route(from, to, opts, 'quick');
     if (!quickest.ok || quickest.climb <= cap) return quickest;
@@ -368,7 +398,7 @@ export class Router {
     // Riding a lift: the route starts where it lets you off (falls back to your position if the lift is unknown).
     const ride = from.lift != null ? this.edges.findIndex((e) => e.k === 'l' && e.r === from.lift) : -1;
     const sFrom = ride >= 0 || from.node != null ? null : this._snaps(from.x, from.y, NEAR_START, WALK_MAX);
-    const sTo = to.node == null || to.node < 0 ? this._snaps(to.x, to.y, NEAR_START, WALK_MAX) : null;
+    const sTo = !to.anyLift && (to.node == null || to.node < 0) ? this._snaps(to.x, to.y, NEAR_START, WALK_MAX) : null;
     if (sFrom && !sFrom.length) return { ok: false, reason: 'from_off_network' };
     if (sTo && !sTo.length) return { ok: false, reason: 'to_off_network' };
     const heap = new Heap();
@@ -441,6 +471,15 @@ export class Router {
         via(e.a, this.leg(e, false, s.along, opts), 0);
         via(e.b, this.leg(e, true, e.len - s.along, opts), e.len);
       });
+    } else if (to.anyLift) {
+      // any lift that is not closed: its bottom station, or either end of a two-way lift
+      for (const e of this.edges) {
+        if (e.k !== 'l' || this.blocked(e, opts)) continue;
+        for (const n of e.bi ? [e.a, e.b] : [e.a]) {
+          const at = settled[n]?.[0];
+          if (at) offer({ at, cost: at.c, up: at.up, tail: null });
+        }
+      }
     } else if (settled[to.node]) end = { at: settled[to.node][0], up: settled[to.node][0].up, tail: null };
     if (!end) return { ok: false, reason: 'no_route' };
     if (least) return { ok: true, climb: end.up };

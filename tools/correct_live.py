@@ -53,6 +53,7 @@ def correct(R, off, cfg):
     rid, tz, have = R["id"], R.get("tz", ""), R.get("scheme", "us")
     want = cfg.get("scheme") or ("eu" if tz.startswith("Europe/") else "jp" if tz.startswith("Asia/") else "us")
     o.check_scheme(rid, off, want)
+    o.check_way_levels(rid, R["trails"], off)
     if have != want and have != "us":
         sys.exit(f"{rid}: the live map is drawn as '{have}' and the config says '{want}': that needs a rebuild")
     colour_list = bool(off) and off.get("scheme") == "colour"
@@ -71,6 +72,9 @@ def correct(R, off, cfg):
         if hit:
             v = hit[0]
             level = o.COLOUR_LEVEL[v] if colour_list else v
+            wl = (off.get("way_levels") or {}).get(str(T.get("osm")))
+            if wl is not None:                  # a harder level kept under the resort's colour (#650)
+                level = max(level, int(wl))
             easier = level < d or (colour_list and v < c) or (not colour_list and level == d and bb and not hit[1])
             d = max(d, level)
             if colour_list:
@@ -84,6 +88,10 @@ def correct(R, off, cfg):
                 checked += 1
         if o.mark_unconfirmed(T, off) and hit and not easier:
             checked -= 1
+        if off and not T.get("own"):           # "way_levels": a harder level kept under the resort's colour
+            probe = {"osm": T.get("osm"), "d": d}
+            if o.way_level(probe, off):
+                d, bb = probe["d"], False
         if c is not None:
             c = o.colour_at_least(c, d)
             T["c"] = c

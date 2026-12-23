@@ -162,6 +162,7 @@ import official_ratings
 official = official_ratings.load(R["id"])
 official_ratings.check_scheme(R["id"], official, SCHEME)
 official_n = 0
+count = {}
 for T in R["trails"]:
     T.pop("bb", None)
     T.pop("ok", None)
@@ -225,8 +226,13 @@ if official:
             c = (official.get("keep_live") or {}).get(str(T.get("osm")))
             if c is not None:
                 T["c"], T["d"], T["ok"] = int(c), official_ratings.COLOUR_LEVEL[int(c)], True
+    # "way_levels": {"<osm way id>": level}: a harder level the list's colour does not carry (an expert tree run the
+    # resort draws black), kept while the colour stays the resort's; only ever raises (official_ratings.way_level)
+    official_ratings.check_way_levels(R["id"], R["trails"], official)
+    for T in R["trails"]:
+        if official_ratings.way_level(T, official):
+            count["level kept by way_levels"] = count.get("level kept by way_levels", 0) + 1
 
-count = {}
 # Steepness check (tools/steepness.py, issue #45): a rating from OpenStreetMap alone that is far easier than the
 # measured pitch is shown one level harder and marked "raised" (degrees). North American scheme only for now.
 import steepness

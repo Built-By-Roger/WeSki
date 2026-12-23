@@ -87,5 +87,15 @@
    }
   }
  ],
- "runs_note": "Every other run named on the 2025 map and missing from this list keeps its OpenStreetMap rating, which matches the colour drawn on the map. Playground Trail is blue on the map, but the built map keeps OpenStreetMap's red for it (the harder rating, left as it is). Golden Point (OpenStreetMap expert backcountry line east of the ski area) is not drawn on the 2025 map and lies outside its ski-area boundary; only one map was found that shows the area, so it is kept for the owner to decide rather than hidden. To Spargo's And One Tree Hill is the dashed unpatrolled route to One Tree Hill. Inititation in OpenStreetMap is spelt Initiation."
+ "runs_note": "Every other run named on the 2025 map and missing from this list keeps its OpenStreetMap rating, which matches the colour drawn on the map. Playground Trail is blue on the map, but the built map keeps OpenStreetMap's red for it (the harder rating, left as it is). Golden Point (OpenStreetMap expert backcountry line east of the ski area) is not drawn on the 2025 map and lies outside its ski-area boundary; only one map was found that shows the area, so it is kept for the owner to decide rather than hidden. To Spargo's And One Tree Hill is the dashed unpatrolled route to One Tree Hill. Inititation in OpenStreetMap is spelt Initiation.",
+ "hide": {
+  "Golden Point": {
+   "reason": "a backcountry line east of the ski area, outside its boundary",
+   "kind": "outside_boundary",
+   "sources": [
+    "the resort's own lift and terrain list (www.mthotham.com.au/mountain/conditions/lifts-terrain, read 2026-12-23): not on it",
+    "Mt Hotham 2025 trail map, read 2026-12-22: not drawn, and outside the ski-area boundary it draws"
+   ]
+  }
+ }
 }

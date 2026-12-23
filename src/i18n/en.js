@@ -2,7 +2,7 @@
 // {0}, {1}… are filled in by the app (a name, a number). Keep the numbers stable: change the
 // English text of a number only together with every language file.
 // Used only through t() in code (spoken directions, step text): never matched against page text.
-export const CODE_ONLY = [[135, 138], [177, 188], [567, 598], [804, 999], [2723, 2724]];
+export const CODE_ONLY = [[135, 138], [177, 188], [567, 598], [804, 999], [2795, 2796]];
 export default {
   // home screen
   1: 'Loading…',
@@ -341,7 +341,7 @@ export default {
   325: 'Map credits',
   326: 'Terrain: {0}.',
   327: 'Trails, lifts, buildings, places: {0}.',
-  328: 'Not an official {0} product. Closures are user-marked, not a live resort feed. Follow mountain signs, ropes and ski patrol.',
+  328: "Not an official {0} product. Closures you mark are your own; a live status, where shown, is the resort’s own feed and can lag. Follow mountain signs, ropes and ski patrol.",
   329: 'Only an easy skate or a step or two up; otherwise directions take the downhill way round.',
   330: 'Allows short climbs when they save time.',
   331: 'Accepts a real sidestep or short boot-pack to avoid a lap.',
@@ -1581,6 +1581,31 @@ export default {
   2720: "Sign in with Apple or Google is not set up yet.",
   2721: "Too many sign-ins from this network. Try again in an hour.",
   2722: "Email",
-  2723: "{0}, get off at the middle station",
-  2724: "At the middle station, {0}.",
+  2723: "Not named on the resort’s trail list",
+  2724: "The way on from there is above your {0} limit",
+  2725: "From there to the nearest lift, the way on includes {0} above your limit: {1}.",
+  2726: "Caution: the way on from {0} is above your limit.",
+  2727: "Lift & run status",
+  2728: "{0} of {1} lifts open",
+  2729: "{0} of {1} runs open",
+  2730: "Updated {0}, local time at the mountain",
+  2731: "No live status for this mountain",
+  2732: "The live status could not be loaded. Nothing is marked open or closed by the resort.",
+  2733: "This mountain does not publish a status feed the app can read, so nothing is marked open or closed by the resort. Check the resort’s own lift board.",
+  2734: "Partly open",
+  2735: "Ski school only",
+  2736: "On hold",
+  2737: "Expected to open",
+  2738: "Out of season",
+  2739: "Status not clear",
+  2740: "Resort reports: {0}",
+  2741: "Show the resort’s closures on the map",
+  2742: "Plan directions around the resort’s closures",
+  2743: "Off by default: a lift or run the resort reports closed is drawn grey, but directions still use it unless you switch this on. Your own closures always count.",
+  2744: "From the resort’s own status feed (mtnpowder.com), matched to the map by name. Signs at the lifts and ski patrol always win.",
+  2745: "reported closed",
+  2746: "Reported closed by the resort (grey dashed)",
+  2747: "From LiftRadar (CC BY 4.0), which collects the resort’s own reports, matched to the map by name. It is read a few times a day, so it can be hours behind. Signs at the lifts and ski patrol always win.",
+  2795: "{0}, get off at the middle station",
+  2796: "At the middle station, {0}.",
 };
