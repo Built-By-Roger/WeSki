@@ -8,6 +8,9 @@ import { Router, notForSkiers } from '../src/routing.js';
 
 export const PARTS = 6;
 
+// metres uphill that still count as a level way to a run
+const LEVEL_CLIMB = 2;
+
 /** The mountains of the list that part 1 to PARTS tests: every PARTS-th one, so big and small ones are mixed. */
 export const mountainsIn = (part, list) => list.filter((_, i) => i % PARTS === part - 1);
 
@@ -55,21 +58,32 @@ export function testMountains(part) {
           }
         }
         expect(bad).toEqual([]);
-        // every run confirmed against the resort's own list can be reached: its top is on the lift network
+        // every run confirmed against the resort's own list can be reached: its top is on the lift network. Hidden runs and
+        // hidden lifts do not count, because directions never use them
         {
           const { nodes, edges } = resort.graph, adj = new Map();
+          const hidden = (e) => (e.k === 'p' && resort.trails[e.r]?.hide) || (e.k === 'l' && resort.lifts[e.r]?.hide);
           const link = (a, b) => { if (!adj.has(a)) adj.set(a, []); adj.get(a).push(b); };
-          for (const e of edges) { link(e.a, e.b); if (e.bi) link(e.b, e.a); }
-          const seen = new Set(edges.filter((e) => e.k === 'l').flatMap((e) => (e.bi ? [e.a, e.b] : [e.b])));
-          const stack = [...seen];
+          for (const e of edges) if (!hidden(e)) { link(e.a, e.b); if (e.bi) link(e.b, e.a); }
+          const seen = new Set(edges.filter((e) => e.k === 'l' && !hidden(e)).flatMap((e) => (e.bi ? [e.a, e.b] : [e.b])));
+          const lifts = [...seen], stack = [...seen];
           while (stack.length) for (const v of adj.get(stack.pop()) || []) if (!seen.has(v)) { seen.add(v); stack.push(v); }
           const top = new Map();
           for (const e of edges) if (e.k === 'p' && (!top.has(e.r) || nodes[e.a][2] > nodes[top.get(e.r)][2])) top.set(e.r, e.a);
           // left out: a run that starts at a neighbouring resort's lift, written down with "neighbour: ..." after a look at the map,
-          // and one the resort's map shows no way to ("no way: ..."): it is drawn, and directions say there is none
+          // and one we know no way to ("no way: ..."): it is drawn, and directions say there is none.
+          // A run reached only by going uphill needs "climb: ...", and directions must really find that way
           const list = `tests/fixtures/connections/${entry.id}.json`;
           const known = existsSync(list) ? JSON.parse(readFileSync(list, 'utf8')).unreachable || {} : {};
-          const cut = resort.trails.filter((t) => t.ok && !t.hide && top.has(t.id) && !seen.has(top.get(t.id)) && !/^(neighbour|no way):/.test(known[t.name] || '')).map((t) => t.name);
+          const way = (to, tol, most) => lifts.some((n) => {
+            const r = router.route({ node: n }, { node: to }, { ...all, tol });
+            return r.ok && r.climb <= most;
+          });
+          const cut = resort.trails.filter((t) => {
+            const why = known[t.name] || '';
+            if (!t.ok || t.hide || !top.has(t.id) || seen.has(top.get(t.id)) || /^(neighbour|no way):/.test(why)) return false;
+            return why.startsWith('climb:') ? !way(top.get(t.id), 'high', Infinity) : !way(top.get(t.id), 'normal', LEVEL_CLIMB);
+          }).map((t) => t.name);
           expect(cut).toEqual([]);
         }
         // existence check (tools/verify_exists.py): every run shown is on the resort's list, confirmed by hand,

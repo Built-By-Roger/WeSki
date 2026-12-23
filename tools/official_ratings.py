@@ -245,12 +245,19 @@ def way_level(T, off):
 
 
 def check_way_levels(rid, trails, off):
-    """Stop when a way in "way_levels" is not on the map: OpenStreetMap gives a run a new number when it is split or drawn
-    again, and the run would lose its harder level without a word."""
-    gone = sorted(set((off or {}).get("way_levels") or {}) - {str(T.get("osm")) for T in trails})
-    if gone:
-        sys.exit(f'{rid}: "way_levels" in tools/official/{rid}.json names ways that are not on the map: {", ".join(gone)}. '
-                 "Find the run's new number and enter it, or take the entry out if the run is gone")
+    """Stop when a way in "way_levels" or "not_on_list" is not on the map: OpenStreetMap gives a run a new number when it
+    is split or drawn again, and the run would lose its harder level or its text without a word."""
+    for key in ("way_levels", "not_on_list"):
+        gone = sorted(set((off or {}).get(key) or {}) - {str(T.get("osm")) for T in trails})
+        if gone:
+            sys.exit(f'{rid}: "{key}" in tools/official/{rid}.json names ways that are not on the map: {", ".join(gone)}. '
+                     "Find the run's new number and enter it, or take the entry out if the run is gone")
+
+
+def not_on_list(T, off):
+    """Whether "not_on_list": {"<osm way id>": reason} in a ratings file names this way: the file rates it, but the
+    resort's list does not name it, so the app keeps saying "not named on the resort's trail list"."""
+    return str(T.get("osm")) in ((off or {}).get("not_on_list") or {})
 
 
 def colour_at_least(c, d):

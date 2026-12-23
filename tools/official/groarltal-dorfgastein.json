@@ -129,5 +129,9 @@
    "date": "2026-12-22",
    "method": "list; harder"
   }
- ]
+ ],
+ "not_on_list": {
+  "1053039627": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
+  "1053039628": "nothing in this file shows that the resort uses this name; the entry only carries the rating"
+ }
 }

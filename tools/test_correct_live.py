@@ -43,6 +43,15 @@ class OnTheResortsList(unittest.TestCase):
         cl.correct(R, dict(levels(**{"Pumpkin Terrain Park": 1}), way_ratings={"3": 1}), {})
         self.assertEqual([t.get("unl") for t in R["trails"]], [None, 1, 1])
 
+    def test_a_run_we_rate_but_the_list_does_not_name_keeps_the_text(self):
+        R = live(run("A", 1, 1, unl=1), run("A", 1, 2, unl=1))
+        cl.correct(R, dict(levels(A=1), not_on_list={"1": "the resort does not use this name"}), {})
+        self.assertEqual([t.get("unl") for t in R["trails"]], [1, None])
+
+    def test_a_not_on_list_way_that_is_gone_stops_it(self):
+        with self.assertRaisesRegex(SystemExit, "not_on_list.*99"):
+            cl.correct(live(run("A", 1, 1)), dict(levels(A=1), not_on_list={"99": "gone"}), {})
+
     def test_a_run_the_resort_shows_loses_the_not_on_the_map_mark(self):
         R = live(run("A", 1, 1, unof=1), run("B", 1, 2, unof=1), run("A", 1, 3, unof=1))
         cl.correct(R, dict(levels(A=1), unconfirmed={"3": "not on the resort's map"}), {})

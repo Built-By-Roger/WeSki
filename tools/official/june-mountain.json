@@ -100,5 +100,8 @@
   "Matternhorn Cutoff": "Matterhorn"
  },
  "map_names_note": "Bodle is a misspelling of Bodie (both blue). The Matterhorn cutoff is a 127 m link of the black Matterhorn, not in the feed by itself: kept black.",
- "missing_note": "In the feed but not drawn: Bowling Alley and Danny's (green), Bunker Hill, Comstock, Spike Camp Trail and Surprise (blue), Gull Ridge, Slalom and The Wall (black), IQ (double black)."
+ "missing_note": "In the feed but not drawn: Bowling Alley and Danny's (green), Bunker Hill, Comstock, Spike Camp Trail and Surprise (blue), Gull Ridge, Slalom and The Wall (black), IQ (double black).",
+ "not_on_list": {
+  "330816181": "nothing in this file shows that the resort uses this name; the entry only carries the rating"
+ }
 }
