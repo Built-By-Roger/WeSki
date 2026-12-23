@@ -3574,6 +3574,18 @@
      46.459484
     ]
    ]
+  ],
+  "no_walk": [
+   [
+    [
+     7.204514,
+     46.459336
+    ],
+    [
+     7.204656,
+     46.459182
+    ]
+   ]
   ]
  },
  "val-gardena-groden-gherdeina": {
@@ -4026,6 +4038,18 @@
     "source": "the terrain and our own lines, no resort map",
     "level": 3
    }
+  ],
+  "no_walk": [
+   [
+    [
+     -117.678289,
+     34.371965
+    ],
+    [
+     -117.679544,
+     34.373296
+    ]
+   ]
   ]
  },
  "courchevel-meribel": {
