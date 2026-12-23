@@ -510,8 +510,8 @@ Third ten, 2026-12-23:
   - Lecht 2090: robots.txt answered 503.
   - Gausta: the resort's page is open, but its map images are on a host whose robots.txt answered 403.
   - Gålå: www.gala.no now sends visitors to an unrelated loan site, so it was not used.
-  - Hochfelln and Kandersteg: the address tried sends on to another host (www.hochfelln.eu,
-    adelboden-lenk-kandersteg.ch), which was not followed.
+  - Hochfelln: www.hochfelln.eu is only the mountain restaurant's site; no piste list there.
+- Kandersteg: the lift company's list (www.oeschinensee.ch/skifahren/) agrees with live; no copy needed.
 
 Fourth ten, claimed 2026-12-23 (ne2): hohenbogen, harpefossen-skisenter, kaimaktsalan, kartepe, laye,
 hallingskarvet-skisenter, heutal, jaunpass, ljosland-skisenter, gautefall-skisenter.
@@ -550,7 +550,7 @@ iizuna-higashi-kogen.
 - Krasnoye Ozero: the main slope blue to red, the New Couloir (three ways) green to blue; preview copy 85eb1ab17127.
 - Hakodate Nanae and Hachimantai Shimokura: live agrees with the resort's map.
 - Not checked, live ratings stay:
-  - Long Lake: skilonglake.com sends on to the county's site, which was not followed.
+  - Long Lake: the county's page has the run map only in a folder its robots.txt closes (/Portals/).
   - Ogna Hotaka: the resort's own site was not found.
   - Geihoku Kokusai: no site found. A search result says its last season was 2019-20 (not confirmed): look at whether
     it should be on the app at all.
@@ -572,7 +572,23 @@ les-entremonts.
   - Oberwilhams: the resort's site has no map or list with levels.
   - Hida Funayama (Arkopia): the old address now holds an unrelated site.
   - Greenpia Onuma, Hakusan Senjo Onsen Seymour, Kyowa, Kirpichiki, Hagenberg: no official site found, or no answer.
-  - La Poya: its address sends on to www.valleedutrient.ch, which was not followed.
+  - La Poya: the tourist office's page has the piste plan only in a folder its robots.txt closes (/UserFiles/).
   - Übersaxen: only the municipality's site, with no piste map found.
   - Fajtův kopec, Fox Hill, Javorinka, Les Entremonts: no answer.
   - Immenstadt: a web page came back in place of robots.txt.
+
+Perhaps closed for good, for the owner to decide (evidence read 2026-12-23):
+
+- Geihoku Kokusai: the operator MacEarth's own list of its snow resorts (www.macearthgroup.jp/snowresorts/) no longer has
+  it, while its neighbour Utopia Saioto is there. A search result quotes the operator's notice of 18 December 2020 that
+  the 2020-21 season is cancelled; the notice's old address now sends on to a general page, so it was not read itself.
+  No statement found that it closed for good.
+- Grand Sunpia Inawashiro: Fukushima prefecture's list of ski areas
+  (www.pref.fukushima.lg.jp/sec/01240a/kanko-ski-link.html) marks it "休止中" (not operating). The page carries the date
+  28 November 2016, so when the mark was added is not known. A ski history site says it last ran in 2020.
+
+Intermaps as the only rating source, checked on 2026-12-23 over the aerial, ne1, ny and ne2 branches: only
+Sillian (`sillian-hochpustertal`) has no replacement on any branch. 42 others are replaced on one branch, not yet on main; two of those
+(`embergeralm`, `riesneralm-donnersbachwald`) had no permitted source, so they keep live ratings without a list.
+Sillian's own site (www.hochpustertal-ski.at, robots.txt open) shows its pistes only through Intermaps and gives
+no list or map with levels, so there is no permitted source for it yet.
