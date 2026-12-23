@@ -477,5 +477,19 @@ State, 2026-12-23: eight of the ten are checked, each with its `tools/official/<
 
 Claimed next, 2026-12-23, same job: Grand Sunpia Inawashiro (`grand-sunpia-inawashiro`), Figura - Praděd
 (`figura-praded`), Harghita (`harghita`), Kraličák (`kralicak`), Gerlosstein (`gerlosstein-hainzenberg`), Kiental
-(`kiental`), La Quillane (`la-quillane`), Juwel Reith (`juwel-reith`), Karpacz (`karpacz-arena`) and Kusatsu Onsen
+(`kiental`), La Quillane (`la-quillane`), Juwel Reith (`juwel-reith-im-alpbachtal`), Karpacz (`karpacz-arena`) and Kusatsu Onsen
 (`kusatsu-onsen`).
+
+Second ten, 2026-12-23:
+
+- Karpacz: the last 120 m of Kopa (way 1480155646) red to black; preview copy 797c62ce274a.
+- Reith im Alpbachtal: the last 396 m of the Familienabfahrt (way 1463401239) blue to red; preview copy 2d2665b4ee17.
+- Kiental: agrees with the resort's map, no copy needed.
+- Harghita: nothing too easy. Miklós is red, not black, on the resort's list and map: for the next rebuild.
+- Not checked, live ratings stay:
+  - Gerlosstein: the list on zillertalarena.com is fed by Intermaps, so it was not used for a rating.
+  - Kraličák and Kusatsu Onsen: robots.txt could not be read.
+  - Figura - Praděd: figura.cz shows one photo and no list or map; www.praded.cz could not be reached.
+  - La Quillane: the resort's site has no piste list or map with colours.
+  - Grand Sunpia Inawashiro: no resort site found that could be read; it seems to have been closed since 2020 (search
+    result only, not confirmed).

@@ -1,0 +1,31 @@
+{
+ "source": "www.kiental-sesselbahn.ch, winter map fileadmin/customer/030_Karten/Karte_Winter.jpg (numbers, names and Abfahrt leicht / mittel / schwer), read 2026-12-23; robots.txt open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "2": 2,
+  "3": 3,
+  "4": 2,
+  "5": 2,
+  "6": 1,
+  "7": 1
+ },
+ "numbers": {
+  "2": 2,
+  "3": 3,
+  "4": 2,
+  "5": 2,
+  "6": 1,
+  "7": 1
+ },
+ "way_ratings": {
+  "957174660": 3,
+  "377908776": 2,
+  "957174661": 2,
+  "1346440112": 2,
+  "1346440113": 2
+ },
+ "way_ratings_note": "957174660 is run 3 Kiental-Talabfahrt, black. 377908776 is the red link the map draws from run 4 to run 2. The three short unnamed red pieces beside runs 5 and 4 are not drawn on their own on the map: they keep the red they have on live.",
+ "changes": [],
+ "not_on_map_note": "8 Kinderskilift Eymaetteli (blue, at the village) is not on our map."
+}
