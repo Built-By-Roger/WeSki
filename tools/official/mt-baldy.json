@@ -1,6 +1,6 @@
 {
- "source": "Mt. Baldy trail map (skimap.org, the resort's own map)",
- "fetched": "2026-12-14",
+ "source": "Mt Baldy trail map (mtbaldyresort.com/trail-map-and-mountain-stats), compared run by run 2026-12-23: symbols read again; all agree. First read from: Mt. Baldy trail map (skimap.org, the resort's own map)",
+ "fetched": "2026-12-23",
  "runs": {
   "Andy's Alley": 2,
   "Beginner's Gulch": 0,
@@ -44,5 +44,6 @@
   "Chair 2",
   "Chair 3",
   "Chair 4"
- ]
+ ],
+ "kept_note": "2026-12-23: Skyline has a blue square with a black diamond on the map; live shows it black."
 }

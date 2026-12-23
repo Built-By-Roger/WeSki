@@ -349,6 +349,14 @@ Valley, Showdown, Mountain High, Sansicario, Mount Timothy, Mount Sunapee, Wildc
 Zoncolan, Tarvisio, Nevis Range, Ylläs, Orcières-Merlette. Sun Peaks, Perisher, Pamporovo and Murmansk already used the
 resort's own map or list.
 
+Result of the third batch (2026-12-23), 32 mountains. Harder: Solnechnaya Dolina (Учебная, three pieces, green to blue; only
+the sign changes) and Soda Springs (Lodge Return, green to blue: the resort's list says More Difficult, its map picture draws
+it green, so the harder is taken). The resort's own page is now the source, all agree: Spitzingsee, Mont Ripley, Pomerelle,
+Wildhaus, Marunuma, Yuzawa Nakazato, Togakushi, Mt Baldy, Saint-Léger, Pelvoux, Misery Mountain, Shames, Pass Powderkeg,
+Rabbit Hill, Rifflsee, Vallée Bleue, Snow Trails, Riksgränsen, Ceillac, Tahoe Donner. Easier in the file only: five runs at
+Solnechnaya Dolina, イエローB at Marunuma, La Débarque at Vallée Bleue. No permitted source: Monte Pora, Snow Valley, Pine Creek,
+White Pine, Karuizawa Prince, Numajiri, Sky Tavern, Sobolinaya, Popova Shapka; Niseko's www.niseko-united.com is only a parked address.
+
 ## One run name, two levels: pieces to settle
 
 Found 2026-12-23 by comparing every live map with itself: OpenStreetMap draws these pieces easier than another piece of

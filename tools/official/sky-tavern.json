@@ -30,5 +30,6 @@
   "Rocco",
   "Sky Ridge",
   "Webster"
- ]
+ ],
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (the site's robots.txt names Claude); the ratings stay as they are"
 }
