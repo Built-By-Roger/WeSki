@@ -28,7 +28,7 @@ run was read on the resort's own map.
 | Snow Space Salzburg | starjet 2 (170002016) | list | fd2427f6071e |
 | Mt. Rose | no mark changed: a way of 273 m from the foot of Jackpot to Tailings | map: open snow the whole way to the Chuter lift. Before, the app knew no way to any lift from the foot of Jackpot and Lowball | f88d41a9837e |
 
-Snow Space Salzburg replaced ny's waiting copy 4f883ae94847 with ny's agreement and holds its change (Rodelbahn Jet hidden).
+Snow Space Salzburg changes only the mark: the lift Rodelbahn Jet stays visible, and ny's copy that hid it is dropped.
 Aletsch Arena replaced aerial's dropped copy 1eff63e53e5d and holds its four
 text corrections.
 
