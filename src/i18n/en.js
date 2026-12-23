@@ -1586,6 +1586,6 @@ export default {
   2727: "short link off the marked runs",
   2728: "way not confirmed",
   2729: "walk on foot",
-  2730: "No way out known from there",
-  2731: "Our map shows no way for you from there to any lift. Ask ski patrol before you go in.",
+  2730: "Check the way back first",
+  2731: "Our map shows no lift you can reach from there. Ask ski patrol how to get back before you go.",
 };

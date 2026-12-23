@@ -25,6 +25,7 @@ describe('translations', () => {
     expect(trText('Use my location')).toBe('Usar mi ubicación');
     expect(trText('  Directions to Lift 7 ')).toBe('  Cómo llegar a Lift 7 ');
     expect(trText('Live · updated just now · on a lift')).toBe('En directo · actualizado ahora mismo · en un remonte');
+    expect(trText('⚠ Use my location')).toBe('⚠ Usar mi ubicación');
     expect(trText('Upper Northway')).toBe('Upper Northway');
     useTable('en', null);
     expect(t('Directions to {0}', 'Bob')).toBe('Directions to Bob');

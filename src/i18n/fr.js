@@ -1079,6 +1079,6 @@ export default {
   2727: "courte liaison hors des pistes balisées",
   2728: "itinéraire non confirmé",
   2729: "passage à pied",
-  2730: "Aucune sortie connue de là-bas",
-  2731: "Notre carte ne montre aucun chemin pour toi de là-bas jusqu’à une remontée. Demande aux pisteurs avant d’y aller.",
+  2730: "Vérifie d’abord le retour",
+  2731: "Notre carte ne montre aucune remontée que tu puisses rejoindre de là-bas. Demande aux pisteurs comment revenir avant d’y aller.",
 };

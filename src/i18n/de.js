@@ -1079,6 +1079,6 @@ export default {
   2727: "kurze Verbindung abseits der markierten Pisten",
   2728: "Weg nicht bestätigt",
   2729: "Fußweg",
-  2730: "Von dort ist kein Weg hinaus bekannt",
-  2731: "Unsere Karte zeigt für dich keinen Weg von dort zu einem Lift. Frag die Pistenrettung, bevor du hineinfährst.",
+  2730: "Kläre zuerst den Rückweg",
+  2731: "Unsere Karte zeigt keinen Lift, den du von dort erreichen kannst. Frag die Pistenrettung nach dem Rückweg, bevor du losfährst.",
 };

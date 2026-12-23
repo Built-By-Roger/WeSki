@@ -1079,6 +1079,6 @@ export default {
   2727: "breve collegamento fuori dalle piste segnalate",
   2728: "percorso non confermato",
   2729: "tratto a piedi",
-  2730: "Nessuna via d’uscita nota da lì",
-  2731: "La nostra mappa non mostra per te alcuna via da lì a un impianto. Chiedi al soccorso piste prima di entrare.",
+  2730: "Verifica prima come tornare",
+  2731: "La nostra mappa non mostra alcun impianto che tu possa raggiungere da lì. Chiedi al soccorso piste come tornare prima di andare.",
 };

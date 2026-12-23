@@ -1079,6 +1079,6 @@ export default {
   2727: "enlace corto fuera de las pistas balizadas",
   2728: "camino no confirmado",
   2729: "tramo a pie",
-  2730: "No se conoce ninguna salida desde allí",
-  2731: "Nuestro mapa no muestra ningún camino para ti desde allí hasta un remonte. Pregunta a los pisteros antes de entrar.",
+  2730: "Comprueba antes cómo volver",
+  2731: "Nuestro mapa no muestra ningún remonte al que puedas llegar desde allí. Pregunta a los pisteros cómo volver antes de ir.",
 };

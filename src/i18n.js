@@ -129,6 +129,7 @@ export function trText(s) {
   const pre = core.match(/^[—·•]\s+/)?.[0];
   if (pre) { const rest = trText(core.slice(pre.length)); return rest === core.slice(pre.length) ? s : s.replace(core, pre + rest); }
   let out = one(core);
+  if (out == null && core.startsWith('⚠ ')) out = '⚠ ' + trText(core.slice(2));
   if (out == null) out = parts(core, ' · ', / · /);
   if (out == null) out = parts(core, ' ', /(?<=[.!?])\s+/);
   if (out == null) return s;

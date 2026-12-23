@@ -29,5 +29,5 @@ export function overWarning(R, r, maxDiff, fmtDist) {
 
 /** Warning when our map shows no way for this skier from the destination to any lift. */
 export function deadEndWarning(r) {
-  return r.noWayOut ? { title: 'No way out known from there', text: 'Our map shows no way for you from there to any lift. Ask ski patrol before you go in.' } : null;
+  return r.noWayOut ? { title: 'Check the way back first', text: 'Our map shows no lift you can reach from there. Ask ski patrol how to get back before you go.' } : null;
 }

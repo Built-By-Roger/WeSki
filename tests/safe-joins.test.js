@@ -344,7 +344,7 @@ describe('a place without a way out (#657)', () => {
       expect(to({ node: 1 }, max)).toMatchObject({ ok: true, noWayOut: true });
       expect(to({ x: 0, y: 100 }, max)).toMatchObject({ ok: true, noWayOut: true });
     }
-    expect(deadEndWarning(to({ node: 1 }, 3)).title).toBe('No way out known from there');
+    expect(deadEndWarning(to({ node: 1 }, 3)).title).toBe('Check the way back first');
     expect(deadEndWarning(h.router.route({ node: 2 }, { node: 3 }, upTo(3)))).toBe(null);
     expect(h.router.route({ node: 2 }, { x: 0, y: -400 }, upTo(0)).noWayOut).toBe(false);
   });

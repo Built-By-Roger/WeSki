@@ -1079,6 +1079,6 @@ export default {
   2727: "korte verbinding buiten de gemarkeerde pistes",
   2728: "route niet bevestigd",
   2729: "stuk te voet",
-  2730: "Geen uitweg bekend vanaf daar",
-  2731: "Onze kaart toont voor jou geen weg vanaf daar naar een lift. Vraag de pistepatrouille voordat je erin gaat.",
+  2730: "Controleer eerst de terugweg",
+  2731: "Onze kaart toont geen lift die je vanaf daar kunt bereiken. Vraag de pistepatrouille hoe je terugkomt voordat je gaat.",
 };

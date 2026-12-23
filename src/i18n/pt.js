@@ -1079,6 +1079,6 @@ export default {
   2727: "ligação curta fora das pistas sinalizadas",
   2728: "caminho não confirmado",
   2729: "troço a pé",
-  2730: "Não se conhece saída a partir dali",
-  2731: "O nosso mapa não mostra nenhum caminho para ti dali até um teleférico. Pergunta à patrulha antes de entrares.",
+  2730: "Verifica primeiro o regresso",
+  2731: "O nosso mapa não mostra nenhum teleférico a que possas chegar a partir dali. Pergunta à patrulha como regressar antes de ires.",
 };
