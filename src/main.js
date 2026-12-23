@@ -2223,7 +2223,7 @@ const guide = new Guide(spokenDist);
 function speakNav() {
   const nav = S.nav;
   if (!nav || !nav.route) return;
-  if (S.voice) for (const line of guide.update(nav, S.me?.speed || 0)) speaker.say(line, nav.fresh);
+  if (S.voice) speaker.sayAll(guide.update(nav, S.me?.speed || 0), nav.fresh);
   nav.fresh = false; nav.rerouted = false;
 }
 
