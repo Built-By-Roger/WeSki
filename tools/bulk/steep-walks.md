@@ -14,6 +14,10 @@ all four levels, uphill "normal"; checked with the app's own `route()`).
 - The last column is what the planned change to the directions (issue #657) does: it measures the fall of the walk itself, over 24 m, with
   limits of 14, 22, 35 and 45° for the four levels, and does not judge walks under 25 m or a level walk across a steep face.
   "Within this level" is not a gap: a walk of 30° is not too hard for a black skier.
+- **Later on 2026-12-23:** the made-up walks that green and blue skiers were sent down without a warning are out in corrected
+  copies of 20 maps (queue rows 564 to 583; at Crystal Mountain a level 3 join takes its place). Kept: the walks of 350 m at
+  Sörenberg and 101 m at Zermatt, both tunnels by the resorts' own words or drawing (rows 584 and 474), and the walk of 38 m
+  between the lift stations at Furi (Zermatt), where the slope is the bank beside the station.
 - Measured on the ground only. No resort map was read, and a tunnel or stairs look like steep ground (Klein Matterhorn).
 
 ## Straight joins we made up
