@@ -537,7 +537,7 @@ Hohwald Beatenberg (`hohwald-beatenberg`, two carpet pieces green to blue, on th
 
 Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Yawata Highland 191 (`191-yawata-highland-191`),
 3-5 Pigadia (`3-5-3-5-pigadia`, checked against the resort's list and map, no run too easy),
-Hakuba 47 (`47-hakuba-47`),
+Hakuba 47 (`47-hakuba-47`, checked against the resort's map, no change),
 Aeschiallmend (`aeschiallmend`),
 Aizukogen Nango (`aizukogen-nango`, one long run harder, on the preview),
 Altay Alps (`altay-alps`),
