@@ -52,5 +52,14 @@
  "left_untraced": [
   "Snowy Meadows"
  ],
- "left_untraced_note": "Snowy Meadows (28, green), the foot of Easy Rider, is on the map but has no line of its own in OpenStreetMap (checked 2026-12-22)"
+ "left_untraced_note": "Snowy Meadows (28, green), the foot of Easy Rider, is on the map but has no line of its own in OpenStreetMap (checked 2026-12-22)",
+ "way_ratings": {
+  "1333776759": 1,
+  "21333776759": 2
+ },
+ "unconfirmed": {
+  "1333776759": "the first 149 m of South Park, above the park: the gentle ridge it shares with South Slope, a blue run (after the cut at the rebuild)",
+  "21333776759": "the resort's terrain parks page: South Park (Mostly Intermediate/Advanced Features); the harder counts. The map gives no rating, so it shows as a guess"
+ },
+ "note_parks": "2026-12-23, snowridge.com/terrain-parks/: South Park 'Mostly Intermediate/Advanced Features', North Park 'Mostly Beginner/Intermediate Features' (blue already). Until the rebuild the live map has the whole line as black: the park cannot be told from the ridge there."
 }

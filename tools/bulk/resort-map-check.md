@@ -69,3 +69,38 @@ A skier may get on or off there; our maps do not have it yet. The places still h
 | Purgatory | Grizzly, lift 5 (52042043) | "Mid-way unloading", at Dante's |
 | Purgatory | Twilight, lift 4 (52042183) | "Mid-way loading" |
 | Purgatory | front side, lift 1 or 6 | "Mid-way loading" |
+
+## Areas the resorts mark as closed
+
+Looked for by eye on the maps opened here, 2026-12-23. The two other hand-check branches did not look for them, so their
+mountains count as not checked for this.
+
+| Mountain | What the map marks | Our lines in it |
+| --- | --- | --- |
+| Aspen Mountain | "Homeowner access. No entry. Winter season 26.27" | five runs, left out on live (row 417) |
+| Telluride | two hatched areas: from See Forever to the top of lift 4, and the face between Gold Hill 2/3 and 6 to 10 | none |
+| Castle Mountain | "Permanently closed area" between Cinch Traverse and Buffalo Flats | none; the two runs on its edge are open. A second one below North Road: none seen |
+| Mount Washington Alpine | small "Permanently closed" patches in the trees | none seen. The patch between McKay Glades and the lower part of Copper is too small on the map to tell from McKay Glades (1359443777, 1560743871), double black |
+| Mammoth Mountain | "Danger: cliffs" bands | none crosses one. Sign Line (1509690953), double black, runs along the top edge of the one between Climax and Hangman's Hollow, and neither the brochure nor the trail report has that run |
+| Hakuba Iwatake | a wood shown as closed | one unnamed green line (454682865, 335 m), likely, one reader only: a second source is needed |
+| Jeunesse Kurikoma | the area of the closed 4th lift | one source only: a second one is needed |
+
+Mount Washington's Crikey (row 362): the map ends its line in the open above Head Wall, as ours does.
+
+## Terrain parks
+
+180 green or blue lines on 122 rating-checked mountains have a park, pipe or cross name and show as a guess; 23 of those are
+not freestyle parks (tubing, children's areas, runs called Crossover). Corrected copies where the resort's own page
+prints a level, always marked as a guess:
+
+| Mountain | Park | Level | Source |
+| --- | --- | --- | --- |
+| Mammoth Mountain | Main Park and its pipe, South Park, X-Course, Jibs & More | double black, black, black, blue-black | 2026-27 brochure |
+| Telluride | Ute Park, the two lines on the intermediate side | blue (two stay green) | tellurideskiresort.com/mountain |
+| Telluride | Hoot Brown, three lines | black | the same page: upper park "Advanced", lower "High Intermediate" |
+| Snow Ridge | South Park | black | snowridge.com/terrain-parks: "Mostly Intermediate/Advanced Features" |
+| The Highlands | Amy's Terrain Park | black | highlandsharborsprings.com: "intermediate and advanced riders" |
+
+Read, and no level printed: Killington, Angel Fire, Brundage, Tenney, Pats Peak, Ski Brule, Pomerelle, Whitefish's Minnow
+Park ("starting point"), The Highlands' Fun Cross. Copper's Central Park is "from intermediate to pro-level" in running
+text, with no rating. Not opened (the site refuses): Steamboat, Stratton, Snowshoe, Blue Knob, Hilltop and the Epic resorts.

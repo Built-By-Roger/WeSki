@@ -2232,5 +2232,28 @@
    "328737152"
   ],
   "needs": "the link from the foot of Little Blue Ridge Run to the lower Cedar Park, once the resort's map confirms it"
+ },
+ "snow-ridge": {
+  "splits": [
+   {
+    "way": 1333776759,
+    "cut": [
+     -75.427414,
+     43.639983
+    ],
+    "at_m": 149,
+    "len_m": 609,
+    "upper": 1,
+    "lower": 2,
+    "run": "South Park"
+   }
+  ],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "shared": [],
+  "ends": [],
+  "gaps": [],
+  "way_out": []
  }
 }

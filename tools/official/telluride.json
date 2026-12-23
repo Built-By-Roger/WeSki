@@ -174,8 +174,21 @@
   }
  ],
  "way_ratings": {
-  "1165240589": 3
+  "1165240589": 3,
+  "1055162319": 1,
+  "1055162320": 1,
+  "530921459": 2,
+  "530921460": 2,
+  "530921461": 2
  },
  "way_ratings_note": "2026-12-23: The Fans 1165240589: listed as extreme; not in our earlier list",
- "kept_note": "2026-12-23: the list has Rock & Roll, Rockslide, The Roll and Lower Plunge as expert (one diamond), the 2024-25 map as double black; the harder stays. The list gives Sundance as one blue run; the map draws its lower part green, so that part stays green."
+ "kept_note": "2026-12-23: the list has Rock & Roll, Rockslide, The Roll and Lower Plunge as expert (one diamond), the 2024-25 map as double black; the harder stays. The list gives Sundance as one blue run; the map draws its lower part green, so that part stays green.",
+ "unconfirmed": {
+  "1055162319": "the resort's mountain page (Our Parks): Ute Park is beginner to intermediate, the intermediate line starts right off the lift and stays skier's left; this line starts there. The map gives no rating, so it shows as a guess",
+  "1055162320": "the resort's mountain page (Our Parks): Ute Park is beginner to intermediate, the intermediate line starts right off the lift and stays skier's left; this line starts there. The map gives no rating, so it shows as a guess",
+  "530921459": "the resort's mountain page (Our Parks) names the upper park Hoot Brown Advanced Park and the lower one high intermediate; the line carries the whole name, so the harder counts. The map gives no rating, so it shows as a guess",
+  "530921460": "the resort's mountain page (Our Parks) names the upper park Hoot Brown Advanced Park and the lower one high intermediate; the line carries the whole name, so the harder counts. The map gives no rating, so it shows as a guess",
+  "530921461": "the resort's mountain page (Our Parks) names the upper park Hoot Brown Advanced Park and the lower one high intermediate; the line carries the whole name, so the harder counts. The map gives no rating, so it shows as a guess"
+ },
+ "note_parks": "2026-12-23, tellurideskiresort.com/mountain/ (Our Parks): Ute Park 'Beginner to Intermediate', the beginner line left off the lift on skier's right (1055162321 and 1055162322 stay green); Hoot Brown lower park 'High Intermediate', the upper one 'Advanced'."
 }
