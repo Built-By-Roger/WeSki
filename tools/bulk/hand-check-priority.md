@@ -485,8 +485,8 @@ Detroit Mountain (`detroit-mountain`, done), Howelson Hill (`howelson-hill`, don
 Arai (`arai-snow`, done), Lagazuoi - 5 Torri (`lagazuoi-5-torri`, done), Großer Arber (`groer-arber-velky-javor`, stays as live, not checked: the resort's map is Intermaps only and its pages give no colours but the World Cup run, black as on live), Ifen (`ifen`, done, no change), Vall de Núria
 (`estacio-de-muntanya-vall-de-nuria`, done, no change), La Féclaz (`la-feclaz`, done, no change), Hyland Hills (`hyland-hills`, not checked, the operator's site refuses AI agents), Bryce (`bryce`, done, no change), Ål (`al-skisenter`, done), Ascou (`ascou`, done, no change), and Marmolada (`marmolada`, done, no change), kept by this session as agreed with the controller.
 
-Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Jinshanling (`resort-hebei-c5960e`), Hillberg
-(`hillberg`), Kolašin 1600 (`kolasin-1600`, done), Fanpark Bobrovy Log (`fanpark-bobrovy-log`), Gorny Vozdukh
-(`gorny-vozdukh-mountain-air`, done), Blåsjöns Fjällanläggning (`blasjons-fjallanlaggning`), Huaibei
-(`beijing-huaibei-international`), Lagorai (`lagorai`, done, no change), Khabarskoye (`resort-nizhny-novgorod`, done) and Le Chazelet
+Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Jinshanling (`resort-hebei-c5960e`, stays as live, not checked: no permitted source found), Hillberg
+(`hillberg`, stays as live, not checked: no permitted source; the site shows no trail map or run list), Kolašin 1600 (`kolasin-1600`, done), Fanpark Bobrovy Log (`fanpark-bobrovy-log`, stays as live, not checked: no permitted source; the site loads its map from a path its robots.txt closes), Gorny Vozdukh
+(`gorny-vozdukh-mountain-air`, done), Blåsjöns Fjällanläggning (`blasjons-fjallanlaggning`, done), Huaibei
+(`beijing-huaibei-international`, stays as live, not checked: no permitted source found), Lagorai (`lagorai`, done, no change), Khabarskoye (`resort-nizhny-novgorod`, done) and Le Chazelet
 (`le-chazelet`, done, no change).
