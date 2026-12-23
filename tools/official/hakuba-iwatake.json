@@ -29,5 +29,9 @@
  ],
  "notes": [
   "2026-12-23: Sunny Valley (サニーバレー, 3,300 m, no name on our map: 454682853 upper part to 454682867 lower part) is level 5 in the resort's list but green on its map, whose text calls it a \"3300m long beginner course\". Green kept."
- ]
+ ],
+ "way_ratings": {
+  "454682859": 2
+ },
+ "way_ratings_note": "454682859 (450 m, from the top of the Rai Pair at 855 m, between that lift and Kamo 1) is the red line the resort's own course map draws there; two readers, the second without knowing our colours, 2026-12-23. 454682865 (335 m, 843 to 770 m) is not drawn as a run: it lies on an unmarked strip in the closed forest below the green run (likely, one reader); left as it is, to look at when the map is rebuilt."
 }

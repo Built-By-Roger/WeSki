@@ -75,9 +75,10 @@ read from a drawing and used for a change was read twice, the second reader with
 | zao-onsen | 888270029 | 336 | green | red | red and green arrow side by side by lift 7, cannot be told apart; not in the list above |
 | kicking-horse | 316623715 (Grizzly Paw, lower part) | 360 | blue | black | drawn as black diamond 18, the list prints 18 as blue; not in the list above |
 | hakuba-happo-one | 454576793 | 1192 | green | red | not drawn on the resort's map at all; its last part runs on the red Riesen slope |
+| hakuba-iwatake | 454682859 | 450 | green | red | the red line between the Rai Pair and Kamo 1 |
 
 **Right as they are:** zao-onsen 488304975, 488304973, 888270051 (two readers), 888270065, 488305007; kicking-horse
-165806744 (lower Wolverine, green) and 86573430 (Stellar Jay, blue), two readers; ani-mt-moriyoshi, all four
+165806744 (lower Wolverine, green) and 86573430 (Stellar Jay, blue), two readers; hakuba-iwatake 454682849 (green, two readers); ani-mt-moriyoshi, all four
 (the course list gives green Sunshine an average of 14° and green Paradise a maximum of 25°); sahoro 327565014 (South Street,
 beginner in the resort's list); sun-valley 1348130643 (in the green family zone); sunrise-park 151178022 (the blue run No
 Name); snowbasin 1375153721 (between blue runs, not drawn itself); tamarack 1356799055 (blue link below Ladle); jackson-hole
@@ -90,4 +91,6 @@ narvikfjellet 1095555851, pine-creek 717935179, las-lenas 294534939, cerro-cated
 688978011, la-parva 696792695 (outside La Parva's own map), galibier-thabor 1006213428, shiga-kogen-nishidateyama
 456207440, sugadaira-taro 1476917826. They stay as they are.
 
-**Still being read:** hakuba-iwatake 454682859, 454682865 and 454682849.
+**On the live map, but not drawn by the resort:** hakuba-iwatake 454682865 (335 m, green) lies on an unmarked strip in a forest
+the resort's map shows as closed (one reader, likely). No rating to read, so not changed; hiding it is a question for the
+rebuild. The same question stands for hakuba-happo-one 454576793 above.
