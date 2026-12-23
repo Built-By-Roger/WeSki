@@ -524,13 +524,25 @@ Imajo 365 (`365-imajo-365`, one part harder, corrected copy on the preview),
 Brunni-Haggenegg (`brunni-haggenegg`, harder in places, corrected copy on the preview),
 Col de Marcieu (`col-de-marcieu`, checked against the resort's plan, no change).
 
-Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Fajtův kopec (`fajtuv-kopec`),
-Long Lake (`long-lake`),
+Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Fajtův kopec (`fajtuv-kopec`, stays as live, no permitted source (www.skivm.cz lists its runs by length only)),
+Long Lake (`long-lake`, stays as live, no permitted source (the run map is in a folder its robots.txt bars)),
 Brunnalm / St. Jakob (`brunnalm-st-jakob`, one short run harder, on the preview),
-Ådneram Skitrekk (`adneram-skitrekk`),
-Ankogel Mallnitz (`ankogel-mallnitz`),
+Ådneram Skitrekk (`adneram-skitrekk`, stays as live, no permitted source (the resort's sites do not answer)),
+Ankogel Mallnitz (`ankogel-mallnitz`, stays as live, no permitted source (the site shows its runs only through Intermaps)),
 Charmant Hiuchi Snow (`charmant-hiuchi-snow`, three runs harder, on the preview),
-Dalirnir tveir (`dalirnir-tveir`),
-Station de ski du Mont-Bellevue (`de-du-mont-bellevue`),
-Elatohori (`elatohori`),
-Hohwald Beatenberg (`hohwald-beatenberg`).
+Dalirnir tveir (`dalirnir-tveir`, done by ne2),
+Station de ski du Mont-Bellevue (`de-du-mont-bellevue`, done by ne2),
+Elatohori (`elatohori`, done by ne2),
+Hohwald Beatenberg (`hohwald-beatenberg`, done by ne2).
+
+Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Yawata Highland 191 (`191-yawata-highland-191`),
+3-5 Pigadia (`3-5-3-5-pigadia`),
+Hakuba 47 (`47-hakuba-47`),
+Aeschiallmend (`aeschiallmend`),
+Aizukogen Nango (`aizukogen-nango`),
+Altay Alps (`altay-alps`),
+Amden Arvenbüel (`amden-arvenbuel`),
+Amihari Onsen (`amihari-onsen`),
+Ski areál Přemyslov (`areal-premyslov`),
+Bald Mountain (`bald-mountain`),
+Ski base Chunkurchak (`base-chunkurchak`).
