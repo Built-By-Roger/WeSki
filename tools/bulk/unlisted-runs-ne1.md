@@ -24,12 +24,21 @@ without the first reading.
 Pajarito was found by the aerial session too, separately, with the same result; the entry is in its ratings file. The same
 goes for two Mt Seymour glades (1052533617, 1052533618, blue here, black on the map): the ny session had them live already.
 
+## Not drawn on the resort's map: harder, as a guess
+
+Rule from 2026-12-23: a line the map does not draw takes the harder level only when both readers agree on it, or when it
+falls 25 % or more over 50 m, and always as a guess (`unconfirmed`).
+
+| Mountain | Line | Ours | Now | Why |
+| --- | --- | --- | --- | --- |
+| Revelstoke | 1317062099 (246 m) | blue | black, live | 53 %, both readers; entry on the ne2 branch |
+| Adelboden - Lenk | 475945566, from Höchsthorn (581 m) | blue | red | 41 %; only red runs leave its start |
+| Timberline | 52559093 (148 m) | blue | black | 42 %; starts beside black Wy'East |
+
 ## Read, and not changed
 
-- **The two readers differ:** Sundance 769462307 (black to one, a green loop to the other).
-- **Not drawn on the resort's map, reached only from harder runs:** Revelstoke 1317062099 (both readers think black),
-  Adelboden - Lenk 475945566 (red), Timberline 52559093 (first reader black, second blue). The rule "the map does not draw
-  it: change nothing" was kept. Whether such a line may take the level of the runs it leaves is asked of the controller.
+- **Sundance 769462307, stays blue:** the first reader said black; two blind readers, one after the other, saw a green loop
+  beside Broadway, and it is only 17 % over 50 m. Not made easier either.
 - **No arrow of its own:** Zao Onsen 888270064.
 - **Green here, blue there, the same colour in our app:** Zillertal Arena 225116320 and the Isskogel children's area.
 - **Not drawn:** Gobba di Rollin at Zermatt, seven lines at Mount Ashland, two at Homewood, and single links at Super
