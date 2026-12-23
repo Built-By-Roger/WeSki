@@ -803,3 +803,74 @@ No run needs a new copy. What the comparison showed:
 Not covered: runs whose name, number or line id is not in the file under any name we know. Five more maps use another
 sign scheme on live than in the config (changbaishan-international, muju-deogyusan, resort-hebei-10ae86, sahdag,
 shymbulak); compared separately by matched names, nothing easier on live.
+
+## Maps A to L that rested on a skimap.org copy, checked on the resorts' own sites (2026-12-23)
+
+192 mountains (ids a to l) had a ratings file whose only source was a copy of the map on skimap.org. For each, the
+resort's own current map, run list or status page was looked for (robots.txt first, no consent clicks, about 10 minutes
+each). 69 could be compared with a source of the resort's own or of its tourist office; 14 of those had a run too
+easy on live. A run was only ever made harder; what is easier on the resort's page is noted in the ratings file.
+
+| Mountain | Build in preview/data | Run |
+| --- | --- | --- |
+| asarigawa-onsen | 89c2907e72e0 | the Blue Course (506717456), no name on our map: green to black |
+| hakuba-cortina | 63c9348bf16c | branch of Ipponmatsu (1453336419), no name: green to red |
+| idre-fjall | 76f1509086eb | Gondolsvängen: green to blue (blue in the resort's list, green in its drawing) |
+| banff-sunshine-village | 74c67a46091b | Standish, three lines: blue to black |
+| loveland-basin | 747aae5795bc | Porcupine Saddle: black to double black |
+| canyon-red-deer | 5f8d062cc53f | Deerfoot (971533251): green to black; the resort's map contradicts itself |
+| alta-snowbird, bogus-basin-mountain-recreation, bretton-woods, gunstock-recreation, burke, lookout-pass, brian-head, crystal-mountain-michigan | 9d8b5fc5af0a, 8b870482082b, 28c3efa8d7d0, e4c5e263b074, 232463fd5249, 5c1fde914c19, 8ffdd0496038, adaeac3eee33 | see `changes` in each ratings file |
+
+These are the builds as uploaded; whether each one is live by now was not checked here.
+
+**Unnamed lines.** Comparing by name misses a run that has no name on our map; that is how Asari's black Blue Course
+stood there green. After that, all 192 maps were searched for unnamed lines of the easiest level, at least 700 m long
+and
+13 % steep: 37 lines on 21 maps. Borovets, Hakuba Iwatake, Hodaigi and Ani were compared with the resort's map and are
+right.
+Still open: feuerkogel 330769243, and the lines on maps without a readable source (hochzillertal-hochfugen,
+gstaad-saanen-rougemont, hochkossen-unterberghorn, kolasin-1450, les-deux-alpes, jasna-low-tatras, las-lenas,
+cerro-catedral, les-monts-d-olmes, hirmentaz-les-haberes, chabanon, bernex, betelberg). Shorter unnamed lines, and
+unnamed
+blue lines on North American maps, were not searched.
+
+**Compared (69):** alta-snowbird, aletsch-arena, banff-sunshine-village, lake-louise, jackson-hole, branas,
+bogus-basin-mountain-recreation, folgarida-marilleva, bretton-woods, idre-fjall, les-orres, holiday-valley, alyeska,
+lutsen-mountains, loveland-basin, dodge-ridge, brian-head, bolton-valley, homewood, crystal-mountain-michigan,
+cranmore-mountain, bromley-mountain-bromley-mountain, apex-mountain, borovets, burke, gunstock-recreation, lookout-pass,
+berkshire-east, bristol-mountain, gransnow-okuibuki, horseshoe-valley, hiihtokeskus-himosvuori, bachledova-dolina,
+hassela, devil-s-head, bradford, alpe-cermis, beaver-valley, liepkalnis-lipowka, canyon-red-deer, bergeralm, feuerkogel,
+espot, crabbe-mountain, dagmar, charlotte-pass, bjorkliden, hodaigi, hakuba-iwatake, beech-mountain, biwako-valley,
+kandatsu-kogen-kandatsu-kogen-suki-ba, hakuba-cortina, isaberg-hestra, dynaland, crevoux, aizu-kogen-daikura,
+fujimi-panorama, grovelfjall, blanche-takayama, calabogie-peaks, kashimayari-snow, fairview-hill,
+kitashiga-komaruyama-kitashiga-komaruyam, fjatervalen, asarigawa-onsen, kuzuryu, hakuba-sanosaka-snow, ani-mt-moriyoshi.
+
+**Only partly confirmed (2):** axalp (the resort gives totals per colour, they fit), aizu-kogen-takahata (the resort
+lists
+the same ten courses with steepness, no levels).
+
+**No run list found, but the copy is the 2025-26 or 2026-27 edition, or the list has no levels (11):** big-sky,
+jasna-low-tatras, hemavan, font-romeu-pyrenees-2000-font-romeu, buttermilk, hachikogen, areches-beaufort,
+black-mountain, brevent-flegere-chamonix, les-grands-montets, balme-vallorcine.
+
+**No permitted or readable source found (110):** les-sybelles, crested-butte-mountain, estacio-d-esqui-baqueira-beret,
+beaver-creek-arrowhead-mountain, les-deux-alpes, keystone, cerro-catedral, gore-mountain, hochzillertal-hochfugen,
+great-divide, auron, beidahu, afton-alps, hunter-mountain, bridger-bowl, attitash-mountain, hirmentaz-les-haberes,
+cypress-mountain, belleayre-mountain-center, cascade-mountain, china-peak-mountain, chapelco, las-lenas, jiminy-peak,
+chabanon, diedamskopf, dombay, les-monts-d-olmes, alpine-valley-michigan, hidden-valley-pennsylvania, blafjoll,
+cherry-peak, goldeck, forni-di-sopra, leukerbad-torrent, domobianca, liberty-mountain, bernex, gstaad-saanen-rougemont,
+blue-knob, betelberg, jack-frost-mountain, chicopee, big-boulder, hidden-valley-missouri, crotched-mountain-ride,
+brandywine, dundret-gallivare, kubinska-hola, kongsberg, brunni-holzegg-rotenflue, lakeridge, lackenhof-otscher,
+laajavuori, filzmoos-neuberg, lemelette, glen-eden, hochkossen-unterberghorn, de-mont-edouard, chantecler,
+blacktail-mountain, aomori-spring, honokidaira, estacion-esqui-antillanca, confin-san-bernardino, boston-mills,
+los-puquios, kolasin-1450-kolasin-1450-rezort-1450, huff-hills, elysian-gangchon, centre-vorlage, bjorli-skisenter,
+bardonecchia-jafferau, grandeco-snow, fox-peak, colere, hornerbahn-bolsterlang, hockley-valley, harper-mountain,
+gressoney-saint-jean, camurac, jochgrimm-passo-oclini, hidden-valley-highlands, badger-pass, arctic-valley, iox-arosa,
+annaboda-storstenshojde, la-bresse-lispach, grasgehren, la-tuque, hochwang, borgafjallbackarna,
+las-araucarias-formerly-llaima, edelweiss, agnasbacken, jiigatake-snow, fairmont-hot-springs, alpe-devero,
+katashina-kogen, hocheck-erlebnisberg-oberaudorf, crevacol, echo-valley-washington, eastlink-park, le-granier, hilltop,
+liptovska-teplicka-smreciny, centar-ravna-planina-pale-center-ravna-p, fulufjellet-alpinsenter, ausblick-hill,
+hornindal-skisenter. Among the reasons: the site refuses automated
+clients or names Claude, robots.txt could not be read, the plan is an Intermaps one, the domain is for sale, or no page
+shows levels. For the smallest hills (among them iox-arosa, lemelette, los-puquios, elysian-gangchon, ausblick-hill,
+edelweiss, grandeco-snow, katashina-kogen) not every one got its own search. Their files stay as they are.
