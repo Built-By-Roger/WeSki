@@ -675,3 +675,65 @@ Files whose `source` text mentions it (as replaced or not used; Sillian still re
 - vent
 - weinebene
 - zauchensee-flachauwinkl: also `left_untraced_note`
+
+### The 40 waiting maps that must go live directly before the four branches are merged
+
+Checked 2026-12-23. The branches' list entries describe these rebuilt maps, so the pull request's checks fail until they
+are live, and main's checks fail from then until the merge. Order, once the owner has said yes: push the 40, run the
+checks again, merge at once. With these builds the resorts and connections tests passed on the trial merge.
+
+| Mountain | Branch | Build to push | Where | Live on 2026-12-23 |
+| --- | --- | --- | --- | --- |
+| bansko | ne2 | 8683ac796dba | preview/data | 8ab2339846e2 |
+| blafjoll | ny | 9929598403f1 | preview/data | 79de0953a8c4 |
+| brandnertal-brand-burserberg | ny | 4cc97bb386e0 | preview/saved | b7b33ce5bc03 |
+| brigels-waltensburg-andiast-brigels-walt | ne1 | 67b4e71cbea3 | preview/data | d61842b71c82 |
+| brimacombe | ny | 6e8a91630c1d | preview/data | f7ed557169d9 |
+| brunni-holzegg-rotenflue | ny | 445f103c6d1e | preview/data | 405473f2abee |
+| burchen-torbel | ne2 | a88d18a69c73 | preview/data | 75f744536b02 |
+| coronet-peak | ne2 | f376bca5cc63 | preview/data | b7c85e83011d |
+| eaglecrest | ne1 | 6caf3307bd3b | preview/data | a2013d1ab45e |
+| espace-cambre-d-aze | ne2 | dcd6c5019bb6 | preview/data | a8bc7947283c |
+| estacio-d-esqui-i-muntanya-vallter-2000 | ny | b9dfdbb29c1f | preview/data | 946e50ca9050 |
+| forni-di-sopra | ny | d5a25a9d7582 | preview/data | 7a6a2d1c078f |
+| furano | ny | 67903fea8660 | preview/saved | 8d21a4387244 |
+| gerardmer | ne2 | 45188598d061 | preview/data | 21c0ecff04a5 |
+| glencoe-mountain | ny | 654cf007bbe8 | preview/data | 6eff3f27d1dc |
+| gubaha | ne2 | 1cceee3503f5 | preview/data | 0865c8dd3697 |
+| hafjell | ne2 | d5a704c7b3ce | preview/data | 64dd06e807f3 |
+| hemavan | ne1 | 7a9f9ec17d88 | preview/data | 75c64471d2ed |
+| heuberg-arena-walmendingerhorn | ne1 | 548aca71b988 | preview/data | c34fbeafbda0 |
+| hochkossen-unterberghorn | ny | 2c8deb3e1702 | preview/data | 15324baf32d1 |
+| hornerbahn-bolsterlang | ny | 66796b8997de | preview/data | 87bb24313a21 |
+| kiroro | ne2 | c339bd1147d6 | preview/data | e52f77d155f5 |
+| kittelfjall | ny | b9ad32bc0d09 | preview/data | f8b68af4554a |
+| las-araucarias-formerly-llaima | ne1 | 169a09dd477c | preview/data | 3a7fa670e74b |
+| le-semnoz | ne1 | 565e3f7b3eeb | preview/data | 53fce2bd968b |
+| leukerbad-torrent | ne2 | 52f2e2a5beaa | preview/data | 025dd8b6e632 |
+| meiringen-hasliberg | ne2 | 2e2058d51d13 | preview/data | a8d9ffb630de |
+| montcalm | ne2 | f9cb92324111 | preview/data | 80dcb7e63f1f |
+| mount-kato | ne2 | df21e82186da | preview/data | 9d459b46e6ad |
+| norefjell | ne2 | 7dad45f6caee | preview/data | 3a8881932443 |
+| oc-bjelasnica-zoi-84 | ny | f338c9ac7435 | preview/data | 88ed4cad2b70 |
+| planai-hochwurzen | ne1 | cfe29741775e | preview/data | faec953fc60a |
+| resort-hebei-504760 | ny | 3fbc7b1710c1 | preview/saved | 8bb801bebe74 |
+| resort-leningrad | ny | a810c5d7fa63 | preview/data | 9637bd21065c |
+| roc-d-enfer | ne2 | 6199d5b6ff80 | preview/data | 627fa3c15cc7 |
+| selwyn-snow | ny | 196cca0b2a64 | preview/data | 623ecaffc512 |
+| shymbulak | ny | bb9f7f179ba3 | preview/data | 848300bb1f7c |
+| skiarena-steibis | ny | f93e13f63a9c | preview/data | 5b19298c7061 |
+| szczyrk-mountain | ne1 | c2a9af885cf7 | preview/saved | 0667c02f942c |
+| yongpyong | ne2 | 89618c4de1b2 | preview/data | 9cc13ced014e |
+
+Five have an older second copy in preview/saved (bansko 80267daf9b55, espace-cambre-d-aze ed0186f8111d, gubaha
+be8cbf890bc0, hafjell 066c955dc317, roc-d-enfer 5b47ca52203d): do not push those. Their ratings and lines are the same;
+the newer copies only drop the mark "not on the resort's list" from runs that are on it, and Bansko gets six names.
+
+Two runs in these maps that get one level easier rested on a skimap.org copy. Both are now confirmed by the resort's own
+map, read 2026-12-23, robots.txt open, so the waiting copies stay as they are. At the merge, put these sources in the files:
+
+- las-araucarias-formerly-llaima, Gran Bajada green: skiaraucarias.cl/wp-content/uploads/2026/06/plano.jpeg (June 2026),
+  green "Principiantes" line and labels from top to bottom. The other eight ratings in the file agree with it too.
+- brandnertal-brand-burserberg, 122579309 blue, 818 m: the resort's winter folder 2026-27 (www.vorarlberg-alpenregion.at,
+  PDFs/Brandnertal/Winterfolder/2026-27/ARB-Bergbahnenfolder-Winter-2026-Panorama_PDF_Web.pdf, made 2026-10-22). Blue 23
+  comes down to the middle station of the Loischkopfbahn and red 22 starts there; 20122579309 below it stays red.
