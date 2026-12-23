@@ -25,11 +25,11 @@ run was read on the resort's own map.
 | Mt. Baldy (Oliver) | Glades (773552708, 773552705) | map: "Glades" printed at both places, no level, so black as a guess; only way to Shaft | 1f25aba92a10 |
 | Vallée Bleue | La Débarque (1432491554, 54 m) | map of 2025, read by aerial | ad5d5a521462 |
 | Aletsch Arena | 57 (673729445, 40 m) | list | d6087e2cd756 |
-| Snow Space Salzburg | starjet 2 (170002016) | list | f50462e6fd22, only in preview/saved, see below |
+| Snow Space Salzburg | starjet 2 (170002016) | list | f50462e6fd22 |
 | Mt. Rose | no mark changed: a way of 273 m from the foot of Jackpot to Tailings | map: open snow the whole way to the Chuter lift. Before, the app knew no way to any lift from the foot of Jackpot and Lowball | f88d41a9837e |
 
-Snow Space Salzburg already had ny's copy 4f883ae94847 waiting in `preview/data`. Mine holds that change as well and lies
-in `preview/saved`, so ny's copy is untouched. Aletsch Arena replaced aerial's dropped copy 1eff63e53e5d and holds its four
+Snow Space Salzburg replaced ny's waiting copy 4f883ae94847 with ny's agreement and holds its change (Rodelbahn Jet hidden).
+Aletsch Arena replaced aerial's dropped copy 1eff63e53e5d and holds its four
 text corrections.
 
 Readers: Les Karellis and Mt. Baldy were read by two blind readers besides me; the first had been given plans that were
@@ -55,9 +55,9 @@ them. Only the text is wrong, directions are not affected, and the next rebuild 
 | Courchevel – Méribel (`courchevel-meribel`) | Chandon (1550497830, 1); Boulevard du Hameau (1344844477, 0) | - | Chandon is printed only as a village name (read by aerial, one reader). Boulevard du Hameau not read |
 | Big Sky (`big-sky`) | Kircher's Cliffs (776654777, 3); Headwaters Hiking Area (1366303377, 3) | A-Z Chutes; Class 4; Class 5; Class 6; DTM; Deepwater Bowl; Firehole; Hellroaring; Hells Half Acre; Jack Creek; Kastle Rock (A-Z); Lower Pinnacles; Parachute (A-Z); Rock Creek; Stillwater Bowl; Three Forks 1; Three Forks 2; Three Forks 3; Three Moons; Upper Pinnacles; Whitetail | decided: no link |
 | Saalbach Hinterglemm (`saalbach`) | Skiweg Wallegghof (334663620, 3 / 339627432, 3 / 339627433, 3); Zum Kendlhof (628083731, 3); Zum Stererhof (628083732, 3) | - | not read: no map at hand |
-| Verbier – 4 Vallées (`4-vallees-verbier-la-tzoumaz-nendaz-veys`) | Itinéraire Bruson (255543781, 3); Itinéraire Le Châble (255550466, 3) | - | not read: no map at hand |
+| Verbier – 4 Vallées (`4-vallees-verbier-la-tzoumaz-nendaz-veys`) | Itinéraire Bruson (255543781, 3); Itinéraire Le Châble (255550466, 3) | - | 4 Vallées winter panorama (skimap file 50798, year unknown): neither is printed. Marks right (read by ny, one reader) |
 | Tignes – Val d'Isère (`tignes-val-disere`) | Couloir de petite balme (1382225842, 3); couloir de grande balme (1382225843, 3); Stade de slalom Palafour (221832166, 2); Couloir de la Table d'orientation (228825819, 3); Col Pers (148902875, 3 / 1013289307, 3) | - | not read: no map at hand |
-| Zermatt – Cervinia (`zermatt`) | Bordercross Cervinia (690681464, 2); Zen Steckenstrasse (23398084, 1 / 23398085, 1 / 1468744873, 1) | - | not read: no map at hand |
+| Zermatt – Cervinia (`zermatt`) | Bordercross Cervinia (690681464, 2); Zen Steckenstrasse (23398084, 1 / 23398085, 1 / 1468744873, 1) | - | neither name is in the text of the 2026/27 plan (skimap file 49079), which lists one 'Skicross + Boardercross' without a level; the drawing was not looked at. Marks stay (read by ny, one reader) |
 | Alta – Snowbird (`alta-snowbird`) | Mount Baldy (776844968, 3); High Traverse (564199004, 2); White Squaw Area (1593716580, 2) | - | Alta's map prints High Traverse as a dashed black traverse line; our file has it under `not_runs` as a traverse. Decision open. Mount Baldy is only a peak, White Squaw Area is not printed (read by aerial, one reader) |
 | La Plagne (`la-plagne`) | Retour Lagrange Vacances - Aspen (805795418, 0) | - | not read: no map at hand |
 | Alpe d'Huez (`alpe-d-huez-grand-domaine`) | Retour residence Ecrins d'Auris (1109991085, 1); Club Med (150896394, 0) | - | not read: no map at hand |
@@ -136,7 +136,7 @@ them. Only the text is wrong, directions are not affected, and the next rebuild 
 | Sonnenkopf (`sonnenkopf`) | Kuhtäli (582350943, 3) | - | not read: no map at hand |
 | Grouse Mountain (`grouse-mountain`) | Berm (1352837821, 1) | - | not read: no map at hand |
 | Mount Ashland (`mount-ashland`) | Lodge Poma (1579117590, 1) | - | not read: no map at hand |
-| Cherry Peak (`cherry-peak`) | Worth the Work (1543293813, 3) | - | not read: no map at hand |
+| Cherry Peak (`cherry-peak`) | Worth the Work (1543293813, 3) | - | resort's map (year unknown): not printed. Mark right (read by ny, one reader) |
 | Hauser Kaibling (`hauser-kaibling`) | Ausstieg Tauern Seilbahn (449607529, 1) | - | not read: no map at hand |
 | 松花湖滑雪场, Songhua Lake (`songhua-lake`) | A-F connect (1245468909, 1) | - | not read: no map at hand |
 | Mt. Baldy Family (`mt-baldy-family`) | Elevator (1084525247, 2); The Chutes (1088629737, 2) | - | not read: no map at hand |
