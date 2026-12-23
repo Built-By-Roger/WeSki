@@ -380,6 +380,10 @@ blue). The resort's own page is now the source, all agree: Takasu, Snow Snake, O
 Minakami Kogen. No permitted source: the other 20, each named so in its file. To settle at WinSport: the top quarter of
 East Main (38 % steep) lies near a short unnamed black line on the map; the name is blue there, so live stays.
 
+Four steep named lines found by comparing slopes (2026-12-23): Ojiro 谷山第1コース 452154521 green to red (its other piece is
+red, nothing settles it); Pippu's Family Course stays green (the resort's own list); Togakushi's 中社中央バーン (no level given by
+the resort) and Sky Tavern's High Five (no permitted source) stay as live.
+
 ## One run name, two levels: pieces to settle
 
 Found 2026-12-23 by comparing every live map with itself: OpenStreetMap draws these pieces easier than another piece of
