@@ -503,12 +503,12 @@ Duolemeidi Ski Resort (`resort-hebei-d6b4a4`, stays as live, not checked: no per
 Kamenny Mys (`resort-khanty-mansi`, stays as live, not checked: no permitted source found).
 
 Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Anilio-Metsovo (`anilio-metsovo`, done, no change),
-Arena Platoș (`arena-platos`),
+Arena Platoș (`arena-platos`, stays as live, not checked: the resort's map draws every run in one blue and has no difficulty key),
 Brusson (`brusson`, done, corrected copy on the preview (Estoul Gigante red)),
 Chamois (`chamois`, done, corrected copy on the preview (green to blue by Lago Lod)),
-Didveli (`didveli`),
+Didveli (`didveli`, done, corrected copy on the preview (Didveli 1 and 2, Nodo, Shno blue)),
 Auronzo (`auronzo`, done, no change),
 Ski&Bike Špičák (`bike-spicak`, done, no change),
 Bílá, Bila (`bila-bila`, done, no change),
-Bublava (`bublava`),
+Bublava (`bublava`, stays as live, no permitted source (the resort's sites do not answer)),
 Ski Center Stara planina (`center-stara-planina`, done, corrected copy on the preview (children's park blue)).
