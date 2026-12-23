@@ -49,6 +49,15 @@ A drawn piece is a stopgap: at the rebuild, look in the extract first and take t
 | Gore, Whiteface | two runs, one run | | not opened | | both sites refuse |
 | Whistler, Park City, Breckenridge, Crested Butte, Perisher, Kirkwood, Mt. Brighton | 26 runs | | not opened | | Epic resort sites |
 | SkiWelt, Zillertal Arena, Mayrhofen, Snow Space Salzburg, Sölden | seven runs | | not opened | | their maps are Intermaps only |
+| Telluride | Silver Glade (9000000000) | 341 | not so, line cut | the glade ends on Allais Alley; our own line went past it | 2024-25 map, tellurideskiresort.com |
+| Serre-Chevalier | Vallons (1238802942) | 320 | confirmed, entry written | blue without a break | 2026-27 plan (small picture), serre-chevalier.com |
+| Serre-Chevalier | Stde (1100587546) | 321 | not shown | too small to tell; the large plan is on a site that refuses us | same |
+| Pra-Loup | Fouines (330679026) | | not shown | only perdrix and agneaux are drawn there | 2026-27 plan, praloup.ski |
+| Castle Mountain | Huckleberry Bowl (1465230902) | 346 | not shown | the bowl's name without a line | 2025-26 map, skicastle.ca |
+| Aspen Mountain | Here's To... (1443980876), First Tracks (1443980879) | 354, 356 | fine | the map ends these chutes in the open above Pancake House Glade | 2026-27 map, aspensnowmass.com |
+| Aspen Mountain | Niagra (1049271286) | 355 | fine | ends in the open beside Little Nell | same |
+| Aspen Mountain | E. 5th Ave (423694108) | 357 | left out | it lies in the area closed this winter, row 417 | same |
+| Silver Star, Crystal Mountain, Mt. Bachelor, Taos, Great Divide, Zermatt | seven runs | 343, 345, 359 | not opened | | the sites, or the places their maps are kept, refuse automated clients |
 
 ## Stations partway, seen on the same maps
 
