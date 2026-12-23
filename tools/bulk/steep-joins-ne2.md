@@ -29,7 +29,7 @@ Provo → Shireen is level; Alta's Baldy Chutes → East Baldy is row 460 of the
 the ways compared. Open: Taos, the way from Powderhorn Gully to Lower Inferno (254 m over ground up to 43°). It is the only way on from
 there; a way of about 260 m with no more than 40 % exists on the ground, so the line is wrong, not the way.
 
-The first 20 maps are live since 2026-12-23; the last six wait on the preview. In the json, "ways" holds the OpenStreetMap numbers at each end.
+The first 20 maps are live since 2026-12-23; the last six were handed over for live the same day. In the json, "ways" holds the OpenStreetMap numbers at each end.
 
 | map | copy (live before it) | taken out | own level |
 | --- | --- | --- | --- |
@@ -59,3 +59,41 @@ The first 20 maps are live since 2026-12-23; the last six wait on the preview. I
 | `branas` | 98063c88ff69 (038a203d4a1d) | top of Amundsliften → Stora Amundsbacken, Mattesstigen, 56 m | top of Amundsliften → Mattesstigen, 35 m: hardest (expert) |
 | `raggal` | fbe3beab18f0 (cb8f9bf103c1) | top of Pfiffareute → 132192463, 48 m | none |
 | `alta-snowbird` | 936da6ad0dd6 (722d5afceafc) | none | Eagle's Nest → North Rustler, 128 m: hardest (expert); Catherine's Area Traverse → Spiney Chutes Area, 60 m: hardest (expert); Devil's Castle → Cecret Chutes, 128 m: hardest (expert); Eddie's High Nowhere → Gunsight, 55 m: hardest (expert) |
+
+## Second round: joins over 30° that a beginner is told without a warning (2026-12-23)
+
+All live maps were scanned for joins with 60 m or more over ground steeper than 30°: 274 joins on 94 maps. Directions were then asked at
+the green and blue level (in Europe also red, because the easiest level there covers both): 64 can be told, but 43 of them only when the
+destination itself is the start of a harder run. The other 21, on 21 maps, were looked at one by one, and read again blind from pictures of
+the terrain and our own runs. No resort map was on disk for them, and none was downloaded.
+
+- **Copies made here: 11** (table below). Seven joins or groups out, because another way from the same place stays; four with their own
+  level, because they are the only way. Of these, Zermatt, Le Grand Massif, Tarvisio, Shiga Kogen and Pra Loup were told to red skiers only.
+- **Already made by the aerial session**, so nothing here: Peyragudes, Mountain High, Mission Ridge, Wildcat, Zao Onsen, Sölden. Wildkogel was in
+  the first round.
+- **Left as they are:** Hochficht, Kranjska Gora and Madarao. The line runs level or nearly level along the slope.
+- **Oberwilhams:** taking the join out would leave two runs with no way in, so it warns instead.
+- **Shiga Kogen (Yokoteyama):** the join was told as skiing 43 m uphill to the foot of the 3rd Sky Lift. The drawn runs go the other way.
+- **Aspen:** three joins straight down from the top of Nell Bell are out; six shorter ones, down 9 to 35 m, stay.
+- **Tarvisio:** a walk of 61 m along the drawn path takes the place of the join.
+- **Longer ways now:** Zermatt up to 60 minutes for a green skier, Shiga Kogen up to 18, Aspen up to 6.
+- **Open:** Pra Loup's Fouines, Crystal's Berry Patch Right and Zermatt's White Hare are drawn with no run leading to their start. A line from
+  above is probably missing in the map data.
+- **Checked:** only the named joins differ from live; no way lost at four levels (up to 40 starts and 55 ends round each join); no run cut
+  off (`tools/check_lost_runs.mjs`); resort, list and connection tests pass.
+
+Le Grand Massif is in the json twice, once for each round: both entries count.
+
+| map | copy (live before it) | taken out | own level |
+| --- | --- | --- | --- |
+| `aspen-mountain` | abdb16a0b83f (0c058d866177) | top of Nell Bell → Face of Bell Cut-off, 82 m; top of Nell Bell → Face of Bell Cut-off, Hanging Tree, 100 m; top of Nell Bell → Face of Bell, 108 m | none |
+| `civetta` | 4f6442e88bb5 (0458e6c5e481) | top of Pian del Crep → Campo Scuola Campetto, 921667480, 105 m | none |
+| `courmayeur` | 75024cda9263 (9478fa32f60c) | Diagonale Peindent → foot of Bertolini, 103 m | none |
+| `crystal-mountain` | 86b03c9e6a0a (fe52a485996c) | none | Kelly's Gap Road → Berry Patch Right, 64 m: black |
+| `feldberg` | 163c1190ebe2 (b71eca8c092d) | 874634465 → 382559179, 382559182, 92 m | none |
+| `le-grand-massif` | 0a604cb965d5 (7409e2003d67) | top of Bissac → Azurite, 102 m | none |
+| `liftanlagen-oberwilhams` | 3883ce002c7b (98b28388a0f1) | none | top of Surface lift → 899645120, 103 m: hardest (expert) |
+| `shiga-kogen-yokoteyama` | 1ec0e5ca466f (98569e096338) | 164014306, 456260155 → foot of Yokoteyama 3rd Sky Lift, 104 m | none |
+| `tarvisio-tarvis` | 13ad641c0b40 (2bd668f07c26) | 940526658 → 117577831, 329017465, 144 m | none |
+| `pra-loup-1600` | 4759e5597538 (f10b79e5c2cc) | none | Agneaux → Fouines, Fouines - Bas, 383 m: black |
+| `zermatt` | 098ec5d15656 (b8b233786695) | none | Hohtälli → White Hare, 181 m: black |
