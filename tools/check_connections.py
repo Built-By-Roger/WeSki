@@ -32,7 +32,7 @@ How it moves, as src/routing.js does (normal tolerance), with no terrain loaded:
 Lifts listed in the map's "isolated" (a stand-alone village tow) are not counted under e and f.
 
 --json OUT writes {id: {"unreachable": [...], "dead_end": [...], "near": [...], "overshoot": [...],
-"lift_end": [...], "outside_core": [...], "long_join": [...], "uphill": [...], "doubled": [...]}}: the test tests/connections.test.js compares it with the allow-list in
+"lift_end": [...], "outside_core": [...], "long_join": [...], "uphill": [...], "doubled": [...]}}: the test tests/connection-maps.js compares it with the allow-list in
 tests/fixtures/connections/<id>.json, so a rebuild cannot quietly add new problems.
 Pure Python (no numpy), so it runs anywhere the tests run.
 """

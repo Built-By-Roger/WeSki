@@ -55,7 +55,7 @@ describe('every built resort', () => {
     expect(parts.flat().map((e) => e.id).sort()).toEqual(index.map((e) => e.id).sort());
     const files = readdirSync('tests').filter((f) => /^resorts-part\d+\.test\.js$/.test(f)).sort();
     expect(files).toEqual(parts.map((_, i) => `resorts-part${i + 1}.test.js`).sort());
-    for (const [i] of parts.entries()) expect(readFileSync(`tests/resorts-part${i + 1}.test.js`, 'utf8')).toContain(`testMountains(${i + 1});`);
+    for (const i of parts.keys()) expect(readFileSync(`tests/resorts-part${i + 1}.test.js`, 'utf8')).toMatch(new RegExp(`^testMountains\\(${i + 1}\\);$`, 'm'));
   });
 });
 

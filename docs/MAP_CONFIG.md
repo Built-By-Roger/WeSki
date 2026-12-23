@@ -72,7 +72,7 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   [[A, B]] says A keeps a stretch the two share and B is cut back to where it leaves A (B's name goes on the stretch
   when 100 m or more was shared); `separate_runs` [[A, B]] are two real runs side by side, never merged.
   `check_connections.py` kind "doubled" lists two shown runs on the same ground (a run of 120 m+ with over 70% of its
-  points within 18 m of another) and any hand-drawn run sharing a name with an OSM run; `tests/connections.test.js`
+  points within 18 m of another) and any hand-drawn run sharing a name with an OSM run; `tests/connections*.test.js`
   fails on a new one. Genuine side-by-side runs (Deer Valley's Daly Chutes, Whiteface's Wildway beside Mountain Run)
   are in the allow-lists with the reason. `node tools/preview/maps.mjs <ids>` uploads rebuilt maps to the preview
   only, without redeploying the preview app.
@@ -101,7 +101,7 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   the nearest run they can be skied from or onto, and joins run ends lying on another run (2026-11-23).
 - `tools/check_connections.py <ids|--all>` moves the way `src/routing.js` does and lists
   runs no lift reaches, dead ends, loose ends, overshoots, lift ends with no run, lifts outside the network, long made-up
-  joins and uphill "ski" joins; `tests/connections.test.js` fails on anything new beyond each resort's allow-list in
+  joins and uphill "ski" joins; `tests/connections*.test.js` fails on anything new beyond each resort's allow-list in
   `tests/fixtures/connections/<id>.json`.
 - `build_zones.py` trims run ends that overshoot their last junction by up to 45 m. If the owner still reports
   overshoots, get the run name and look at that junction before changing the limit.

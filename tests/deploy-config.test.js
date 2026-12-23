@@ -133,6 +133,9 @@ describe('going live only with a release', () => {
     expect(all.length).toBeGreaterThan(0);
     expect(shared.sort()).toEqual(all.sort());
     expect(jobs['smoke-part']).not.toMatch(/continue-on-error|^ {4}if:/m);
+    // the step exactly so: nothing that skips it or lets a script fail quietly
+    expect(jobs['smoke-part']).toContain(['', "      - name: Run this part's scripts", '        env:', '          SCRIPTS: ${{ matrix.scripts }}', '        run: |',
+      '          for s in $SCRIPTS; do', '            echo "== tests/smoke/$s.mjs"', '            node "tests/smoke/$s.mjs"', '          done', '      - name: Keep a screenshot'].join('\n'));
     expect(field(jobs['smoke-test'], 'needs')).toBe('smoke-part');
     expect(field(jobs['smoke-test'], 'if')).toBe('always()');
     expect(jobs['smoke-test']).toMatch(/RESULT: \$\{\{ needs\.smoke-part\.result \}\}\n[^]*\n {10}test "\$RESULT" = success\s*$/);

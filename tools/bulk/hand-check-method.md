@@ -138,7 +138,7 @@ question+="..."`, and in the row. Never make a rating easier, and never hide a n
     `node tools/mountain_cards.mjs <id>`. If the map did not change, revert the card diff, but keep a new card when
     the old one showed other counts than the map (Park City).
 12. **Tests with only your maps on disk:** move the other map folders out of `public/data` (keep `jay-peak`), then
-    `npm test`. `tests/resorts*.test.js` and `tests/connections.test.js` must pass for your mountain.
+    `npm test`. `tests/resorts*.test.js` and `tests/connections*.test.js` must pass for your mountain.
 13. **Row:** add "Full check <date> (#487), sections 3, 3b and 4: ..." to the mountain's row in "Where each mountain
     stands" in `docs/MOUNTAIN_CHECKLIST.md`: what passed, what was fixed, what is left and why. Add it to the done
     table in `tools/bulk/hand-check-priority.md`. Then the freshness record: every source and its date
