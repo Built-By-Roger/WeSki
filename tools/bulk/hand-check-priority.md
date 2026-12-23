@@ -491,13 +491,13 @@ Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Jinshanl
 (`beijing-huaibei-international`, stays as live, not checked: no permitted source found), Lagorai (`lagorai`, done, no change), Khabarskoye (`resort-nizhny-novgorod`, done) and Le Chazelet
 (`le-chazelet`, done, no change).
 
-Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Chaillol, Chalhòl (`chaillol-chalhol`),
+Claimed 2026-12-23 by the same session, ratings only, maps not rebuilt: Chaillol, Chalhòl (`chaillol-chalhol`, done, no change),
 Divisadero (Formerly Cerro El Fraile) (`divisadero-formerly-cerro-el-fraile`),
 Grand Sunpia Inawashiro (`grand-sunpia-inawashiro`),
-Cuiyunshan Galaxy (`resort-hebei-aad9d1`),
-Beijing Yuyang International (`beijing-yuyang-international`),
-Dry Hill (`dry-hill`),
+Cuiyunshan Galaxy (`resort-hebei-aad9d1`, stays as live, not checked: no permitted source found),
+Beijing Yuyang International (`beijing-yuyang-international`, stays as live, not checked: no permitted source found),
+Dry Hill (`dry-hill`, stays as live, not checked: the resort's site shows no trail map or run list),
 Engstingen (`engstingen`, done, no change),
-Laiyuan Qishan Ski Resort (`resort-hebei-b2201b`),
-Duolemeidi Ski Resort (`resort-hebei-d6b4a4`),
-Kamenny Mys (`resort-khanty-mansi`).
+Laiyuan Qishan Ski Resort (`resort-hebei-b2201b`, stays as live, not checked: no permitted source found),
+Duolemeidi Ski Resort (`resort-hebei-d6b4a4`, stays as live, not checked: no permitted source found),
+Kamenny Mys (`resort-khanty-mansi`, stays as live, not checked: no permitted source found).
