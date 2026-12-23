@@ -1,6 +1,6 @@
 {
- "source": "Canyon Ski Resort trail map 2021 (skimap 23102)",
- "fetched": "2026-12-14",
+ "source": "Canyon's own trail map (canyonski.ca, its hours and conditions page, 2021 edition, still shown), read by eye 2026-12-23; for Deerfoot (22) the list prints a black diamond and the drawing a green line, so the harder; 21 of 21 runs agree with it. The rest from: Canyon Ski Resort trail map 2021 (skimap 23102)",
+ "fetched": "2026-12-23",
  "runs": {
   "Blizzard": 2,
   "Cat Track": 0,
@@ -22,7 +22,25 @@
   "Waskasoo": 2,
   "Wineskin": 1,
   "Wish Bone": 0,
-  "X-Course": 1
+  "X-Course": 1,
+  "Deerfoot": 2,
+  "Karl's Mistake": 3
  },
- "blue_black": []
+ "blue_black": [],
+ "changes": [
+  {
+   "run": "Deerfoot",
+   "from": null,
+   "to": 2,
+   "source": "Canyon's own trail map (canyonski.ca, its hours and conditions page, 2021 edition, still shown), read by eye 2026-12-23; for Deerfoot (22) the list prints a black diamond and the drawing a green line, so the harder",
+   "date": "2026-12-23"
+  },
+  {
+   "run": "Karl's Mistake",
+   "from": null,
+   "to": 3,
+   "source": "Canyon's own trail map (canyonski.ca, its hours and conditions page, 2021 edition, still shown), read by eye 2026-12-23; for Deerfoot (22) the list prints a black diamond and the drawing a green line, so the harder",
+   "date": "2026-12-23"
+  }
+ ]
 }
