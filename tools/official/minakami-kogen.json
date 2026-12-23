@@ -35,7 +35,7 @@
    "to": 3,
    "source": "Minakami Kogen course map (www.minakami-ski.jp/gerande/skimap.pdf): black lines without a number beside the top of 8",
    "date": "2026-12-23",
-   "method": "The two readings differ (8 or 9, or the two black lines beside 8, which share their start and end as ours do); the harder is kept. Harder; prepared for the rebuild, the map is not rebuilt yet."
+   "method": "The two readings differ (8 or 9, or the two black lines beside 8, which share their start and end as ours do); the harder is kept. Harder; shown as a guess; to go on the live map as a correction (tools/correct_live.py), for 503238153 along its whole length until the rebuild cuts it."
   },
   {
    "run": "unnamed (way 503238151)",
@@ -44,8 +44,12 @@
    "to": 3,
    "source": "Minakami Kogen course map (www.minakami-ski.jp/gerande/skimap.pdf): black lines without a number beside the top of 8",
    "date": "2026-12-23",
-   "method": "The two readings differ (8 or 9, or the two black lines beside 8, which share their start and end as ours do); the harder is kept. Harder; prepared for the rebuild, the map is not rebuilt yet."
+   "method": "The two readings differ (8 or 9, or the two black lines beside 8, which share their start and end as ours do); the harder is kept. Harder; shown as a guess; to go on the live map as a correction (tools/correct_live.py), for 503238153 along its whole length until the rebuild cuts it."
   }
  ],
- "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
+ "unconfirmed": {
+  "503238153": "The course map does not settle which run this is: the black lines without a number beside the top of course 8, or 8 or 9. Two readings differ, so the harder is shown, as a guess (2026-12-23)",
+  "503238151": "The course map does not settle which run this is: the black lines without a number beside the top of course 8, or 8 or 9. Two readings differ, so the harder is shown, as a guess (2026-12-23)"
+ }
 }
