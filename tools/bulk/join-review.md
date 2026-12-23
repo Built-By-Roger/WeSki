@@ -32,7 +32,11 @@ skier whose limit covers them, and say "way not confirmed". The real way has to 
 | Mountain | Line | What hangs on it |
 | --- | --- | --- |
 | Crystal Mountain (`crystal-mountain`) | Silver Basin to Easy Street, 1,218 m, climbs 34 m, black ground, made by the build | the only way from the top of Chair 6 to every other lift; green and blue skiers get "no route" there. No permitted source yet: the resort's site answers with a bot-protection page |
-| Mount Washington Alpine (`mount-washington-alpine`) | Eagle Express to Gold Digger and Paydirt, 1,014 m, climbs 57 m, double black ground, config `links` | the only way into 17 runs, for double black skiers |
+| Mount Washington Alpine (`mount-washington-alpine`) | Eagle Express to Gold Digger and Paydirt, 1,014 m, climbs 57 m, double black ground, config `links` | the only way into 17 runs, for double black skiers. The resort's 2024-25 map draws nothing from Eagle Express: the way goes along the ridge from the top of the Boomerang chair (a hike of 346 m, 18 m of climb). Rows 411 and 456 of `rebuild-queue.md` (aerial's branch) say what to change at the rebuild |
+
+Measure a join's climb on the way over the ground that climbs least before removing it for its climb: aerial found
+Deer Valley's 50 m to be 9 m, Alta's 18 m to be 2 m and Wolf Creek's 18 to 28 m to be 8 to 11 m; Montgenèvre's 34 m stays.
+The Palisades Tahoe joins are judged in rows 465 to 469 of the same queue.
 
 ## The worst twenty
 
