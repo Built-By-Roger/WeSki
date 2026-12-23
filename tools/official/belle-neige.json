@@ -1,6 +1,6 @@
 {
- "source": "Belle Neige trail map 2025 (skimap 34867)",
- "fetched": "2026-12-14",
+ "source": "the resort's own winter map 2026 with its numbered key (belleneige.com, map-hiver-belleneige-2026.png) and its conditions list with a sign per run (belleneige.com/ski-et-planche/conditions/), robots.txt open, both read 2026-12-23; earlier the Belle Neige trail map 2025 (a copy on skimap.org, 34867)",
+ "fetched": "2026-12-23",
  "runs": {
   "Avalanche": 2,
   "Benoît Dufresne": 0,
@@ -21,5 +21,25 @@
   "Zermatt": 2,
   "Zone X": 2
  },
- "blue_black": []
+ "way_ratings": {
+  "360610273": 3
+ },
+ "way_ratings_note": "2026-12-23: way 360610273, called Blizzard in OpenStreetMap, runs its upper half (about 265 m, to where it crosses under the La Fenster chair) down the cut strip to the right of the chair, where the resort's 2026 map draws Cabosse (11, double black); its lower half is Blizzard (10, blue), whose own strip lies on the other side of the chair (way 1433448365). Seen on Quebec's aerial photo (Imagerie_GQ, Gouvernement du Québec). The whole line takes the harder. At the rebuild: split it at the chair, Cabosse 3 above and Blizzard 1 below.",
+ "changes": [
+  {
+   "run": "Blizzard (upper half is Cabosse)",
+   "way": 360610273,
+   "from": 1,
+   "to": 3,
+   "source": "the resort's own winter map 2026 (belleneige.com, map-hiver-belleneige-2026.png)",
+   "date": "2026-12-23",
+   "method": "map compared with the aerial photo"
+  }
+ ],
+ "blue_black": [],
+ "notes": [
+  "2026-12-23 no rating changed: every named run that is on the new map or in the list has the level we show, Tout-Droit (blue) only in the list. Forêt du Petit Poucet is in neither and keeps its rating.",
+  "2026-12-23 names for the rebuild: Dynamite is now Dynamique (5). On the resort's map but not on ours: Cabosse (11 double black), Sapinière (13 black), Yahoo! (18 double black), Parc à neige (21 black), Ridercross (22 black). Cocotte (19, way 360610279) is black in both and on the list: no mark needed.",
+  "2026-12-23 open: Cabosse (double black) is drawn to the right of the Fenster chair beside Blizzard, about where our Blizzard line 360610273 runs in its upper half before it crosses under the chair, while the short piece 1433448365 on the other side of the chair would be the Blizzard of the resort's map. OpenStreetMap calls both Blizzard. Settle with an aerial photo at the rebuild."
+ ]
 }
