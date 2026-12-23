@@ -204,7 +204,8 @@ export class Router {
     if (e.path) return e.path;
     const made = e.k === 'w' && e.pts.length === 4;   // straight from end to end, so made up: the build gives a path of the map a point every 12 m
     const none = () => [0, 0, 0, 0];
-    if (e.len < (made ? WALK_FREE : JOIN_FREE)) return (e.path = { fall: none(), rise: none(), across: [none(), none()] });
+    // tunnel: the resort shows one here (config tunnels), so the hill above says nothing about the way
+    if (e.tunnel || e.len < (made ? WALK_FREE : JOIN_FREE)) return (e.path = { fall: none(), rise: none(), across: [none(), none()] });
     const total = lineLength(e.pts), parts = Math.max(1, Math.ceil(total / 8)), z = [];
     if (this.geo) for (let i = 0, k = 0, at = 0; i <= parts; i++) {
       const want = (total * i) / parts;
@@ -220,13 +221,24 @@ export class Router {
       for (let k = i; k < i + span; k++) { fall[k] = Math.max(fall[k], g.fall); rise[k] = Math.max(rise[k], g.rise); }
     }
     for (let k = 0; k < n; k++) for (let l = 0; l < 4; l++) { if (fall[k] > l) path.fall[l] += piece; if (rise[k] > l) path.rise[l] += piece; }
-    if (e.len < JOIN_FREE) { path.fall[0] = path.fall[1]; path.rise[0] = path.rise[1]; }   // a bank of a few steps: only where it is steeper than blue
+    if (e.len < JOIN_FREE) {   // a bank of a few steps: only where it is steeper than blue, and for a blue skier and up from WALK_ACROSS degrees
+      path.fall[0] = path.fall[1]; path.rise[0] = path.rise[1];
+      const { fallDeg, riseDeg } = steepest(z, total || e.len);
+      path.small = { fall: fallDeg < WALK_ACROSS, rise: riseDeg < WALK_ACROSS };
+    }
+    const says = (way, k, above, l) => (way === 'fall' ? fall : rise)[k] > above && !(l > 0 && path.small?.[way]);
     if (made && this.geo) this._across(e, n, span, (k, l) => {
       // told once: not where the walk itself falls above the level or climbs steeply, forwards and backwards
-      if (fall[k] <= l && rise[k] <= 1) path.across[0][l] += piece;
-      if (rise[k] <= l && fall[k] <= 1) path.across[1][l] += piece;
+      if (!says('fall', k, l, l) && !says('rise', k, 1, l)) path.across[0][l] += piece;
+      if (!says('rise', k, l, l) && !says('fall', k, 1, l)) path.across[1][l] += piece;
     });
     return (e.path = path);
+  }
+
+  /** The metres of `len` metres of a walk that go down (way 'fall') or up ('rise') steeper than each level, told to a skier of this limit. */
+  _steep(e, way, len, max) {
+    const path = this._path(e);
+    return max > 0 && path.small?.[way] ? [0, 0, 0, 0] : path[way].map((m) => (m * len) / (e.len || 1));
   }
 
   /** Calls found(piece, level) for each piece of a straight walk on ground too steep to cross at that level (24 m windows). */
@@ -368,7 +380,7 @@ export class Router {
     if (e.k === 'w') {
       const up = Math.max(0, ((rev ? za - zb : zb - za) * len) / (e.len || 1)), t = len / WALK_SPEED + up * WALK_CLIMB;
       // a steep path is never closed, but its steep metres count as much as a run of their level, and are told
-      const steep = this._path(e)[rev ? 'rise' : 'fall'].map((m) => (m * len) / (e.len || 1)), max = opts.maxDiff ?? 3;
+      const max = opts.maxDiff ?? 3, steep = this._steep(e, rev ? 'rise' : 'fall', len, max);
       const hard = [0, 1, 2, 3].map((i) => steep[max + i] ?? 0);
       const extra = hard.reduce((sum, m, i) => sum + ((m - (hard[i + 1] ?? 0)) * (this._penalty(i + 1) - 1)) / SKI_SPEED[Math.min(3, max + i + 1)], 0);
       // across a slope steeper than the skier's level: a way round is worth as much as round a run one level too hard
@@ -764,7 +776,7 @@ export class Router {
       else { walk.push(seg.slice()); push('walk', null, -1, ...told); }
       if (m.far) steps[steps.length - 1].far = true;   // told as not confirmed
       steps[steps.length - 1].across += m.across ?? 0;
-      if (e.k === 'w' || (e.k === 'x' && m.up > 1)) steps[steps.length - 1].steepUp += (this._path(e)[rev ? 'fall' : 'rise'][1] * len) / (e.len || 1);
+      if (e.k === 'w' || (e.k === 'x' && m.up > 1)) steps[steps.length - 1].steepUp += this._steep(e, rev ? 'fall' : 'rise', len, max)[1];
     }
     // Fold tiny leftover fragments into their neighbours so the list reads cleanly.
     const tidy = steps.filter((s) => ((s.kind === 'ski' || s.kind === 'lift' || s.kind === 'offwalk') && s.dist >= 3) || s.dist >= 15 || s.climb >= 2 || s.lvl > max || steps.length === 1);
@@ -798,8 +810,8 @@ function steepest(z, len) {
     const g = (z[i - span] - z[i]) / ((span * len) / n);
     fall = Math.max(fall, g); rise = Math.max(rise, -g);
   }
-  const level = (g) => JOIN_STEEP.filter((max) => (Math.atan(g) * 180) / Math.PI > max).length;
-  return { fall: level(fall), rise: level(rise) };
+  const deg = (g) => (Math.atan(g) * 180) / Math.PI, level = (g) => JOIN_STEEP.filter((max) => deg(g) > max).length;
+  return { fall: level(fall), rise: level(rise), fallDeg: deg(fall), riseDeg: deg(rise) };
 }
 
 /** Does route b have clearly fewer metres above the limit than a, or above a harder level, and at no level more? */

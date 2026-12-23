@@ -127,6 +127,15 @@ level: up to 14° counts as green, 22° blue, 35° black, 45° double black.
 **Walks of the map** are never closed, but what goes down on them has a level too, by the same angles. Only the steep
 metres count and are told as above the limit, not the whole path (`_path`).
 
+- A climb on foot steeper than a blue run (22°) is told with its metres to every skier (`steepUp`).
+- A straight walk the build made up is told where it crosses ground of 30° or more (`WALK_ACROSS`) that is steeper than
+  the skier's level, though it keeps its height (`across`). A footpath of the map is cut into the slope and is not judged
+  that way; neither is a part inside a building the map draws.
+- Mapped paths count from 25 m, made-up walks from 20 m. A made-up walk of 20 to 25 m is told only where it is steeper
+  than 22°, and to a blue skier or better only from 30°: shorter banks turned out to be false alarms.
+- A walk through a tunnel (config `tunnels` in `docs/MAP_CONFIG.md`) gets none of these: the terrain only knows the hill
+  above it.
+
 **A place without a way out:** when our map shows no way for this skier from the destination to any lift (`noWayOut`,
 whatever is closed today), directions lead there but say so, and such a place is not suggested to meet at.
 

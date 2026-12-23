@@ -105,6 +105,11 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   closed even so, unless the entry is `{"reason": "...", "over_35": true}`. An entry without date and source, or for no
   ski link, stops the build. Draw the run itself (`extra_trails`) where the map shows a run; "hike" links and links
   between two lift ends are walks and need no confirmation.
+- `tunnels`: a walk that the resort's own map, flyer or website shows as a tunnel. Directions then judge no slope there
+  (#657). The key is a link as written in `links`, `"Lift A (top) -> Lift B (top)"`, or a footpath of OpenStreetMap,
+  `"#<way id>"`; the value is the date and the source: `"tunnels": {"#123": "2026-12-23: the resort's flyer draws the
+  tunnel"}`. Never from OpenStreetMap's tunnel tag alone. An entry without date and source, or that reaches no walk on
+  the map, stops the build.
 - Config `links` that name a lift which no longer exists crash the build: remove the link.
 - An unnamed OpenStreetMap run is named in `links` by its way id: `"trail:#1479259464 (bottom)"`, `"trail:#1479259463"`
   (2026-12-15, Gulmarg, whose in-bounds runs have no names). Give a name with `way_names` instead only when the resort's

@@ -125,6 +125,25 @@ class Confirmed(unittest.TestCase):
         self.assertEqual([joins.usable(cliff, *far, ok) for ok in (0, 1, 2)], [False, False, True])
 
 
+class Tunnels(unittest.TestCase):
+    cfg = {"links": [["Car (top)", "Chair (top)"], ["Car (top)", "trail:C", "hike"], ["trail:A (bottom)", "trail:B"]]}
+    why = "2026-12-23: the resort's website names the connecting tunnel between the two stations"
+
+    def read(self, entries):
+        return joins.tunnels({**self.cfg, "tunnels": entries})
+
+    def test_a_dated_source_marks_a_link_or_a_footpath_of_the_map(self):
+        self.assertEqual(joins.tunnels(self.cfg), {})
+        self.assertEqual(self.read({"Car (top) -> Chair (top)": self.why, "Car (top) -> trail:C": self.why, "#123": self.why}),
+                         {("Car (top)", "Chair (top)"): "Car (top) -> Chair (top)", ("Car (top)", "trail:C"): "Car (top) -> trail:C", "123": "#123"})
+
+    def test_no_date_no_source_or_no_such_link_stops_the_build(self):
+        for entries in ({"#123": "the resort's map shows it"}, {"#123": "2026-12-23"}, {"#123": True}, {"123": self.why},
+                        {"Car (top) -> trail:X": self.why}):
+            with self.assertRaises(SystemExit):
+                self.read(entries)
+
+
 class Usable(unittest.TestCase):
     def test_a_short_steep_climb_is_a_walk_a_longer_one_is_not(self):
         up = lambda x, y: 1000 + x * 0.4

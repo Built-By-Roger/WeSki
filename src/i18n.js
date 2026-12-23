@@ -128,8 +128,8 @@ export function trText(s) {
   if (!core || !/[A-Za-z]/.test(core)) return s;
   const pre = core.match(/^[—·•]\s+/)?.[0];
   if (pre) { const rest = trText(core.slice(pre.length)); return rest === core.slice(pre.length) ? s : s.replace(core, pre + rest); }
-  let out = one(core);
-  if (out == null && core.startsWith('⚠ ')) out = '⚠ ' + trText(core.slice(2));
+  // the sign first: "{0} on foot" would take "⚠ Steep climb" for a place
+  let out = core.startsWith('⚠ ') ? exact.get(core) ?? '⚠ ' + trText(core.slice(2)) : one(core);
   if (out == null) out = parts(core, ' · ', / · /);
   if (out == null) out = parts(core, ' ', /(?<=[.!?])\s+/);
   if (out == null) return s;

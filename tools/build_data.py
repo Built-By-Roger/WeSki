@@ -625,7 +625,7 @@ def main():
     for L, nd in zip(lift_out, lift_ways):
         gw.append({"k": "l", "ref": L["id"], "line": L["_line"], "nd": nd, "bridge": True, "bi": L["both"]})
     bases = [Point(L["pts"][0], L["pts"][1]) for L in lift_out]
-    walk_ways = []
+    walk_ways, tunnels = [], joins.tunnels(cfg)      # config "tunnels": the resort shows one there
     for wid, nd, t in ways:
         if "piste:type" in t and t["piste:type"] != "connection":
             continue
@@ -640,7 +640,7 @@ def main():
         line = LineString(pts)
         if not all(inside(p, 20) for p in pts) or min(line.distance(b_) for b_ in bases) > 420:
             continue
-        walk_ways.append({"k": "w", "ref": -1, "line": line, "nd": nd, "bridge": False})
+        walk_ways.append({"k": "w", "ref": -1, "line": line, "nd": nd, "bridge": False, "tunnel": tunnels.get(str(wid))})
     gw += walk_ways
     for w in gw:
         w["cuts"] = []
@@ -982,6 +982,8 @@ def main():
     own = {(a, b_) for a, b_, _, _ in links[automatic:]}
     confirmed = {(a, b_): ok for (i, ok, _), (j, *_) in zip(asked, asked[1:] + [(len(links),)]) if ok
                  for a, b_, k, _ in links[i:j] if k == "x"}
+    dug = {pair: name for (i, _, name), (j, *_) in zip(asked, asked[1:] + [(len(links),)]) if name in tunnels.values()
+           for a, b_, k, _ in links[i:j] if k == "w" for pair in ((a, b_), (b_, a))}
     for a, b_, k, bi in links[automatic:]:
         if k == "x" and not joins.skiable(elev, G.pts[a], G.pts[b_], 2):
             up, deg = joins.ground(elev, G.pts[a], G.pts[b_])
@@ -989,7 +991,7 @@ def main():
             who = " -> ".join((trails if w["k"] == "p" else lift_out)[w["ref"]]["name"] or "?" if w["k"] in "pl" else "path" for w in near)
             print(f"config join to check: {who} {math.dist(G.pts[a], G.pts[b_]):.0f} m climbs {up:.0f} m, up to {deg:.0f} degrees")
     # (re)build edges once more now POI cuts exist
-    edges = []
+    edges, in_place = [], set()      # in_place: the config "tunnels" that reached the map
     for w in gw:
         cuts = sorted(set((round(d, 2), n) for d, n in w["cuts"]))
         for (d1, n1), (d2, n2) in zip(cuts, cuts[1:]):
@@ -1002,6 +1004,9 @@ def main():
                           "bi": w["k"] == "w" or bool(w.get("bi")), "pts": flat(pts)})
             if w.get("f"):
                 edges[-1]["f"] = w["f"]   # a boarding edge partway up a lift: its share of the ride
+            if w.get("tunnel"):
+                edges[-1]["tunnel"] = True   # directions judge no slope there (src/routing.js)
+                in_place.add(w["tunnel"])
     seen_l = set()
     for a, b_, k, bi in links:
         if a == b_ or (a, b_) in seen_l or (bi and (b_, a) in seen_l):
@@ -1012,6 +1017,11 @@ def main():
                       "pts": flat([pa, pb])})
         if k == "x" and (a, b_) in confirmed:
             edges[-1]["ok"] = confirmed[a, b_]   # directions do not close it (src/routing.js)
+        if k == "w" and (a, b_) in dug:
+            edges[-1]["tunnel"] = True
+            in_place.add(dug[a, b_])
+    if lost := sorted(set(tunnels.values()) - in_place):
+        raise SystemExit(f"tunnels: these are no walk on the map: {lost}")
     if lost := joins.unplaced(asked, links, edges):
         raise SystemExit(f"links_confirmed: these are no ski join on the map (a walk, or both ends at one point): {lost}")
 

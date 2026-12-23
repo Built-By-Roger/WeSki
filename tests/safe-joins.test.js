@@ -477,10 +477,43 @@ describe('a made-up walk across a steep slope (#657)', () => {
     expect(trip(face(22, 0, { fall: 26 })).over).toHaveLength(1);
     expect(trip(face(30, 0, { fall: 18 })).over).toHaveLength(1);
   });
+  it('of 20 to 25 m is told to a blue skier only from 30 degrees, down, up or across', () => {
+    const walk = (fall, deg, max) => { const r = trip(face(22, deg, { fall }), max); return [r.over.length > 0, r.steepUp > 0, r.across > 0]; };
+    expect(walk(26, 0, 0)).toEqual([true, false, false]);
+    expect(walk(26, 0, 1)).toEqual([false, false, false]);
+    expect(walk(32, 0, 1)).toEqual([true, false, false]);
+    expect(walk(-26, 0, 0)).toEqual([false, true, false]);
+    for (const max of [1, 2, 3]) expect(walk(-26, 0, max)).toEqual([false, false, false]);
+    expect(walk(-32, 0, 1)).toEqual([false, true, false]);
+    expect(walk(0, 32, 1)).toEqual([false, false, true]);
+    for (const fall of [26, -26]) expect(walk(fall, 24, 1)).toEqual([false, false, true]);   // 33 degrees across, though it falls or climbs gently
+    expect(trip(face(30, 0, { fall: 26 }), 1).over).toHaveLength(1);
+  });
   it('is spoken with the step', () => {
     const say = (s) => phrase({ kind: 'walk', dist: 60, steepUp: 0, ...s }, (m) => `${m} metres`);
     expect(say({ across: 60 })).toBe('walk 60 metres, across a steep slope');
     expect(say({ across: 0 })).toBe('walk 60 metres');
+  });
+});
+
+describe('a walk through a tunnel (config tunnels, #657)', () => {
+  /** Two green runs joined by a walk of 120 m, with the slope of the hill above it: along the walk and to its side. */
+  const under = (fall, side, tunnel, mapped = false) => {
+    const h = hill(120, (s) => s * Math.tan((fall * Math.PI) / 180)), e = h.R.graph.edges[1], flat = h.router.geo.elev;
+    Object.assign(e, { k: 'w', bi: true }, tunnel && { tunnel: true });
+    if (mapped) e.pts = [0, 0, 0, -60, 0, -120];
+    return new Router(h.R, { elev: (x, y) => flat(x, y) + (y <= 0 && y >= -120 ? x * Math.tan((side * Math.PI) / 180) : 0) });
+  };
+  const told = (router, from, to, max) => { const r = router.route({ node: from }, { node: to }, upTo(max)); expect(r.steps.some((s) => s.kind === 'walk')).toBe(true); return [r.over.length > 0, r.steepUp > 0, r.across > 0]; };
+  it('gets no notice for the hill above it: not down, not up, not across, for any skier and either way', () => {
+    for (const [fall, side] of [[40, 0], [-40, 0], [0, 40]]) for (const mapped of [false, true]) for (const max of [0, 1, 2, 3]) {
+      const r = under(fall, side, true, mapped);
+      expect(told(r, 0, 3, max)).toEqual([false, false, false]);
+      expect(told(r, 2, 1, max)).toEqual([false, false, false]);
+    }
+    expect(told(under(40, 0, false), 0, 3, 0)).toEqual([true, false, false]);
+    expect(told(under(-40, 0, false), 0, 3, 0)).toEqual([false, true, false]);
+    expect(told(under(0, 40, false), 0, 3, 0)).toEqual([false, false, true]);
   });
 });
 

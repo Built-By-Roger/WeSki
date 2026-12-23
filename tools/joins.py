@@ -117,15 +117,31 @@ def sort_joins(links, pts, elev):
     return kept, walked, dropped
 
 
+def need_source(config_key, key, reason):
+    if not isinstance(reason, str) or not re.match(r"\d{4}-\d\d-\d\d: \S.{15,}", reason):
+        raise SystemExit(f'{config_key}: {key!r} needs "YYYY-MM-DD: which map or source of the resort shows it"')
+
+
+def tunnels(cfg):
+    """Config "tunnels": the walks that a resort's own source shows as a tunnel, {(from, to) of a config link, or the way id
+    of a footpath: entry name}. Directions judge no slope there: the terrain only knows the hill above."""
+    ours, found = {(a, b) for a, b, *_ in cfg.get("links", [])}, {}
+    for key, reason in cfg.get("tunnels", {}).items():
+        need_source("tunnels", key, reason)
+        walk = key[1:] if re.fullmatch(r"#\d+", key) else tuple(key.split(" -> "))
+        if isinstance(walk, tuple) and walk not in ours:
+            raise SystemExit(f"tunnels: {key!r} is neither a link in links nor a footpath (\"#<way id>\")")
+        found[walk] = key
+    return found
+
+
 def confirmed(cfg):
     """Config "links_confirmed": the links of our own that a resort's map or list shows as a real way, {(from, to): mark}.
     An entry is a text with the date and the source, or {"reason": text, "over_35": true} for ground over 35 degrees on
     average. Mark 1: directions never close it for its steepness or for a climb the terrain reads. 2: nor over 35."""
     ours, marks = {(a, b) for a, b, *how in cfg.get("links", []) if how != ["hike"]}, {}
     for key, entry in cfg.get("links_confirmed", {}).items():
-        reason = entry.get("reason") if isinstance(entry, dict) else entry
-        if not isinstance(reason, str) or not re.match(r"\d{4}-\d\d-\d\d: \S.{15,}", reason):
-            raise SystemExit(f'links_confirmed: {key!r} needs "YYYY-MM-DD: which map or source of the resort shows it"')
+        need_source("links_confirmed", key, entry.get("reason") if isinstance(entry, dict) else entry)
         link = tuple(key.split(" -> "))
         if link not in ours:
             raise SystemExit(f"links_confirmed: no ski link {key!r} in links")
