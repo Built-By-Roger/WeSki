@@ -710,7 +710,7 @@ checks again, merge at once. With these builds the resorts and connections tests
 | hornerbahn-bolsterlang | ny | 66796b8997de | preview/data | 87bb24313a21 |
 | kals-matrei | ne1 | ea98032aa5d9 | preview/saved | d632f6b6f9b4 |
 | kiroro | ne2 | c339bd1147d6 | preview/saved/kiroro-c339 | 13ed461f2915 |
-| kittelfjall | ny | b9ad32bc0d09 | preview/data | f8b68af4554a |
+| kittelfjall | ny | 055de5f3fa6b | preview/saved | 9a47c20f32d4 |
 | las-araucarias-formerly-llaima | ne1 | 169a09dd477c | preview/data | 3a7fa670e74b |
 | le-semnoz | ne1 | 1f6633c8c13a | preview/data | 53fce2bd968b |
 | leukerbad-torrent | ne2 | 52f2e2a5beaa | preview/data | 025dd8b6e632 |

@@ -49,7 +49,7 @@ the branches named in `hand-check-priority.md`.
 The pull request's checks read the live maps, so they stay red until these maps are live. Once they are live, main's own
 checks fail until the merge: push and merge directly after each other.
 
-- Forty-two maps; the builds are in the table in `hand-check-priority.md`. In `preview/data` (36): cranmore-mountain, bansko, blafjoll, brigels-waltensburg-andiast-brigels-walt, brimacombe, brunni-holzegg-rotenflue, burchen-torbel, coronet-peak, eaglecrest, espace-cambre-d-aze, estacio-d-esqui-i-muntanya-vallter-2000, forni-di-sopra, gerardmer, glencoe-mountain, gubaha, hafjell, hemavan, heuberg-arena-walmendingerhorn, hochkossen-unterberghorn, hornerbahn-bolsterlang, kiroro, kittelfjall, las-araucarias-formerly-llaima, le-semnoz, leukerbad-torrent, meiringen-hasliberg, montcalm, mount-kato, norefjell, oc-bjelasnica-zoi-84, resort-leningrad, roc-d-enfer, selwyn-snow, shymbulak, skiarena-steibis, yongpyong.
+- Forty-two maps; the builds are in the table in `hand-check-priority.md`. Where each one is stored: the table, which is kept up to date (Kittelfjäll, for one, is now `055de5f3fa6b` in `preview/saved`). First written down in `preview/data` (35): cranmore-mountain, bansko, blafjoll, brigels-waltensburg-andiast-brigels-walt, brimacombe, brunni-holzegg-rotenflue, burchen-torbel, coronet-peak, eaglecrest, espace-cambre-d-aze, estacio-d-esqui-i-muntanya-vallter-2000, forni-di-sopra, gerardmer, glencoe-mountain, gubaha, hafjell, hemavan, heuberg-arena-walmendingerhorn, hochkossen-unterberghorn, hornerbahn-bolsterlang, kiroro, las-araucarias-formerly-llaima, le-semnoz, leukerbad-torrent, meiringen-hasliberg, montcalm, mount-kato, norefjell, oc-bjelasnica-zoi-84, resort-leningrad, roc-d-enfer, selwyn-snow, shymbulak, skiarena-steibis, yongpyong.
 - Only in `preview/saved` (6), to be copied to `preview/data` first: brandnertal-brand-burserberg, furano, kals-matrei,
   planai-hochwurzen (`preview/data` holds the corrected live map meanwhile; the build before the correction is kept in
   `preview/saved/planai-hochwurzen-cfe29741775e` until the new one is checked),
@@ -109,7 +109,16 @@ clean, 1,345 maps, 4,864 tests passed.
 
 Added at 19:10 UTC, number 47: Snowbasin `517da7304c7b` (on live `5e06e8596db9`), ny's. It takes out the made-up join to the top of
 Mt. Ogden Bowl, which then has no way on purpose. It needs ne1's line in `tests/resort-maps.js` and the note in ny's
-`tests/fixtures/connections/snowbasin.json`. No rehearsal has been run with it yet.
+`tests/fixtures/connections/snowbasin.json`. The rehearsal below includes it.
+
+### Rehearsal of 2026-12-23, 19:20 UTC, with 47 waiting maps
+
+Main `b06408e6a` with the closed-runs branch in front, ne2 `476aa2178`, ne1 `ff60c5b22`, ny `616fb553d`, aerial `766ca6807`. With
+Snowbasin `517da7304c7b`, Powder Mountain `d71429983cbf`, today's live Camelback and the four corrected copies of Winter Park,
+Bluewood, Banff Sunshine and Mt. Rose. 1,345 maps on disk: 162 test files, 4,864 tests passed, none failed; lint clean; 575 ratings
+files, nothing easier without a source; the rebuild check shows only the 3 known mountains. Nothing was pushed.
+
+What each waiting map changes for skiers, in plain words: `waiting-maps-owner.md`.
 
 ### Rehearsal of 2026-12-23, 18:40 UTC, with every live map
 
