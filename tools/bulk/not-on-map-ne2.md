@@ -24,19 +24,22 @@ run was read on the resort's own map.
 | Les Karellis | Route du Lac (1081067304, 44 m) | map: the green Lac runs through; only link of six Lac pieces | d00415ba40a3 |
 | Mt. Baldy (Oliver) | Glades (773552708, 773552705) | map: "Glades" printed at both places, no level, so black as a guess; only way to Shaft | 1f25aba92a10 |
 | Vallée Bleue | La Débarque (1432491554, 54 m) | map of 2025, read by aerial | ad5d5a521462 |
-| Aletsch Arena | 57 (673729445, 40 m) | list | d6087e2cd756, only in preview/saved, see below |
+| Aletsch Arena | 57 (673729445, 40 m) | list | d6087e2cd756 |
 | Snow Space Salzburg | starjet 2 (170002016) | list | f50462e6fd22, only in preview/saved, see below |
 | Mt. Rose | no mark changed: a way of 273 m from the foot of Jackpot to Tailings | map: open snow the whole way to the Chuter lift. Before, the app knew no way to any lift from the foot of Jackpot and Lowball | f88d41a9837e |
 
-Aletsch Arena and Snow Space Salzburg already had another session's copy waiting in `preview/data` (1eff63e53e5d and ny's
-4f883ae94847). Mine hold those changes as well and lie in `preview/saved`, so the waiting copies are untouched.
+Snow Space Salzburg already had ny's copy 4f883ae94847 waiting in `preview/data`. Mine holds that change as well and lies
+in `preview/saved`, so ny's copy is untouched. Aletsch Arena replaced aerial's dropped copy 1eff63e53e5d and holds its four
+text corrections.
 
 Readers: Les Karellis and Mt. Baldy were read by two blind readers besides me; the first had been given plans that were
 mirrored by mistake, the second had correct ones, and they agree. Mt. Rose was read by one blind reader besides me, from
 the resort's map alone. Balme rests on name and place only: its map was not at hand. Where nothing changes, one reading.
 
 At a rebuild: the ratings files keep these marks off by themselves or by a `confirm` entry. The way at Mt. Rose is drawn in
-the live copy only: draw it again (foot of Jackpot, node at 2,520 m, to Tailings at 2,472 m).
+the live copy only: draw it again (foot of Jackpot, 2,520 m, to Tailings, 2,472 m;
+queue row 604). Its form there: an edge `k` "w", one way, 273 m, with these points in the map's own metres (x east, y north):
+`[1682.2, 1982.7, 1694.0, 1986.9, 1705.8, 1991.2, 1717.5, 1995.4, 1729.3, 1999.6, 1741.1, 2003.8, 1752.9, 2008.1, 1764.7, 2012.3, 1776.4, 2016.5, 1788.2, 2020.8, 1800.0, 2025.0, 1811.3, 2030.0, 1822.6, 2034.9, 1833.8, 2039.8, 1845.1, 2044.8, 1856.4, 2049.8, 1867.7, 2054.7, 1879.0, 2059.7, 1890.3, 2064.6, 1901.6, 2069.6, 1912.8, 2074.5, 1924.1, 2079.5, 1935.4, 2084.4]`.
 
 Side finding, not changed: 415 runs on 90 mountains say "not named on the resort's trail list" although the list names
 them. Only the text is wrong, directions are not affected, and the next rebuild puts it right.
@@ -49,13 +52,13 @@ them. Only the text is wrong, directions are not affected, and the next rebuild 
 | --- | --- | --- | --- |
 | Whistler Blackcomb (`whistler-blackcomb`) | Home Run (89546305, 2); Bear Creek Ski in (1250603186, 1); Glacier Wall (256649287, 3); Excitation (256649289, 3); Exhilaration (256649290, 3); Dilemma (256649295, 3); Alley Bear (1174287416, 3); Tiger's Terrace (1286626998, 2); 4.6 (1251510656, 1); Come Chute (1286626997, 3); Expressway Connector (1174890340, 0); Moraine (1173968653, 2); Search Ski Areas, Lifts, and Runs Stuie's Slope (1323298990, 3); Boot Chutes (258340150, 2 / 258340151, 2); Harmony Bowl (1314901290, 2); Blackcomb Home Run (48427915, 1 / 1169399416, 1 / 1304534124, 1); Wind Lip (1167657603, 2); Grey Zone (1167250476, 3); Bad Attitude (1167852426, 3); Spanky's Chute (1167852433, 3); Asian Pussy (AP) (1482734758, 3) | Blackcomb Glacier; Glacier Bowl | site closed to us |
 | Les Arcs (`les-arcs`) | Stade de Slalom (822086043, 1); Violettes (255697305, 1) | - | not read: no map at hand |
-| Courchevel – Méribel (`courchevel-meribel`) | Chandon (1550497830, 1); Boulevard du Hameau (1344844477, 0) | - | not read: no map at hand |
+| Courchevel – Méribel (`courchevel-meribel`) | Chandon (1550497830, 1); Boulevard du Hameau (1344844477, 0) | - | Chandon is printed only as a village name (read by aerial, one reader). Boulevard du Hameau not read |
 | Big Sky (`big-sky`) | Kircher's Cliffs (776654777, 3); Headwaters Hiking Area (1366303377, 3) | A-Z Chutes; Class 4; Class 5; Class 6; DTM; Deepwater Bowl; Firehole; Hellroaring; Hells Half Acre; Jack Creek; Kastle Rock (A-Z); Lower Pinnacles; Parachute (A-Z); Rock Creek; Stillwater Bowl; Three Forks 1; Three Forks 2; Three Forks 3; Three Moons; Upper Pinnacles; Whitetail | decided: no link |
 | Saalbach Hinterglemm (`saalbach`) | Skiweg Wallegghof (334663620, 3 / 339627432, 3 / 339627433, 3); Zum Kendlhof (628083731, 3); Zum Stererhof (628083732, 3) | - | not read: no map at hand |
 | Verbier – 4 Vallées (`4-vallees-verbier-la-tzoumaz-nendaz-veys`) | Itinéraire Bruson (255543781, 3); Itinéraire Le Châble (255550466, 3) | - | not read: no map at hand |
 | Tignes – Val d'Isère (`tignes-val-disere`) | Couloir de petite balme (1382225842, 3); couloir de grande balme (1382225843, 3); Stade de slalom Palafour (221832166, 2); Couloir de la Table d'orientation (228825819, 3); Col Pers (148902875, 3 / 1013289307, 3) | - | not read: no map at hand |
 | Zermatt – Cervinia (`zermatt`) | Bordercross Cervinia (690681464, 2); Zen Steckenstrasse (23398084, 1 / 23398085, 1 / 1468744873, 1) | - | not read: no map at hand |
-| Alta – Snowbird (`alta-snowbird`) | Mount Baldy (776844968, 3); High Traverse (564199004, 2); White Squaw Area (1593716580, 2) | - | not read: no map at hand |
+| Alta – Snowbird (`alta-snowbird`) | Mount Baldy (776844968, 3); High Traverse (564199004, 2); White Squaw Area (1593716580, 2) | - | Alta's map prints High Traverse as a dashed black traverse line; our file has it under `not_runs` as a traverse. Decision open. Mount Baldy is only a peak, White Squaw Area is not printed (read by aerial, one reader) |
 | La Plagne (`la-plagne`) | Retour Lagrange Vacances - Aspen (805795418, 0) | - | not read: no map at hand |
 | Alpe d'Huez (`alpe-d-huez-grand-domaine`) | Retour residence Ecrins d'Auris (1109991085, 1); Club Med (150896394, 0) | - | not read: no map at hand |
 | Les Deux Alpes (`les-deux-alpes`) | Chalmette (1421709605, 2) | - | not read: no map at hand |
@@ -66,7 +69,7 @@ them. Only the text is wrong, directions are not affected, and the next rebuild 
 | Breckenridge (`breckenridge`) | Vertical Cornice (1383563459, 3); Crazy Ivan 1 (1384340177, 3); Crazy Ivan 2 (1384340178, 3); Zero Chute (1384340179, 3) | Snow White; Wacky's Chute; Zoot Chute | site closed to us; Crazy Ivan 1 is the only way to three listed runs |
 | Crested Butte Mountain (`crested-butte-mountain`) | Psycho Rocks (549385943, 2); Mario Land (549385944, 2); Big Tree Chute (547329464, 2) | - | not read: no map at hand |
 | Val Thorens (`val-thorens`) | Caron-Lac du Lou (1373159991, 3) | - | not read: no map at hand |
-| Snowbird (`snowbird`) | East Baldy Traverse (564199029, 1); Baldy Chutes (770892103, 2); East Baldy (770892104, 2); Punch Bowl (776839678, 2); Mount Baldy (776844968, 3); Sugarloaf Connector (1317044106, 1); Wildcat Face (564198993, 2); Gravy Boat (564199039, 2); Sugar Bowl (564199040, 2); Devil's Elbow (564199041, 1) | - | not read: no map at hand |
+| Snowbird (`snowbird`) | East Baldy Traverse (564199029, 1); Baldy Chutes (770892103, 2); East Baldy (770892104, 2); Punch Bowl (776839678, 2); Mount Baldy (776844968, 3); Sugarloaf Connector (1317044106, 1); Wildcat Face (564198993, 2); Gravy Boat (564199039, 2); Sugar Bowl (564199040, 2); Devil's Elbow (564199041, 1) | - | Alta's map of 2026-12-09 prints East Baldy, Baldy Chutes, Punch Bowl, Gravy Boat and Sugar Bowl black and Devil's Elbow blue, but as Alta's side: a Snowbird ticket does not cover them. Marks stay (read by aerial, one reader) |
 | Sun Peaks (`sun-peaks`) | Sunburst Connector to 5 Mile Road (1177904446, 0); Ski to Pinetree Chalet (1550208559, 0) | - | not read: no map at hand |
 | Galibier-Thabor (`galibier-thabor`) | Moulin Benjamin (122223446, 0 / 897682844, 0 / 898445878, 0); Bambins (229061919, 0); Val KID (1466470258, 0 / 1466470260, 0 / 1466470261, 1 / 1466470262, 0) | - | not read: no map at hand |
 | Snow Space Salzburg (`snow-space-salzburg`) | Familienabfahrt (120952383, 3 / 144329670, 3 / 144329671, 3 / 144329690, 3 / 169352812, 3 / 169352813, 3 / 169352814, 3 / 550664430, 3 / 550664445, 3 / 550664452, 3 / 550664455, 3 / 550664458, 3 / 1527793056, 3); Großunterbergabfahrt (550664427, 0) | - | not read: no map at hand |
@@ -76,16 +79,16 @@ them. Only the text is wrong, directions are not affected, and the next rebuild 
 | Mount Washington Alpine (`mount-washington-alpine`) | North Bowl (1560744562, 3) | - | the resort's map prints North Bowl there, but a permanently closed area touches it. Mark kept on purpose until the closed edge is placed |
 | Banff Sunshine Village (`banff-sunshine-village`) | Morain Gully (842327924, 3); Diamond Back (842327929, 3); Sugar Cubes (842327939, 3); Practice Cliffs (842327940, 3); Buffalo Jump (842327943, 3); Star $$ (842327944, 3); Bre X (842327945, 3); Delirium (842327946, 3); Luxton's (155155533, 3); Kain Cliffs (155155534, 3 / 155155537, 3); Engler's (155155535, 3); Wheeler's (155155536, 3); Peyto's (155155538, 3); Hayes Hill (842327925, 3 / 842327926, 3); Java Hill (842327928, 3); Fat Boy (842327949, 3); Wild West (842328287, 3); G4 Enterance (842327930, 3); Galaxy Chutes Traverse (842327931, 3); Z Gully (842327932, 3); G6 (842327933, 3); G5 (842327934, 3); G4 (842327935, 3); G3 (842327936, 3); G2 (842327937, 3); G1 (842327938, 3); Steel Pipe (842327947, 3); Milky Way (842327948, 3) | - | resort's maps: The Wild West and Delirium Dive are printed as zones with special restrictions, their single chutes are not. Marks kept; owner's or controller's choice for the two zones |
 | Jackson Hole (`jackson-hole`) | Cody Bowl (1297464831, 3 / 1297464832, 3); Pucker Face (1297466408, 3); Four Shadows (1297466409, 3); Powder 8 (1297466410, 3); No Shadows (1297466411, 3); Rock Springs Bowl (318672230, 3 / 1293309745, 3 / 1293309746, 3 / 1297464829, 3) | - | resort's map: all lie outside the ski area boundary. Cody Bowl and Rock Springs Bowl are printed as areas, 'exit through gates only'; the others are not printed. Marks right |
-| Telluride (`telluride`) | Westlake (1123255222, 3); Lakeview (1123255223, 3); Dihedral Face (1123255224, 3); Dihedral Chute (1123255225, 3); Pee-Wee's Big Adventure (1123255226, 3); Mountain Quail (1123255227, 3); Jello's Bowl (1123255228, 3); Review (1123255229, 3); Nice Chute (1123255230, 3); Way Easy (1123255231, 3); Palmyra Basin (1123255232, 2); Senior's (1123255233, 3); Roy Boy (1123255234, 3); Tram Shot (1123255235, 3); Sunrise (1123255236, 3); Electric Shock (1123255237, 3); Capitol (1123255238, 3); Sweet Martha (1123255243, 2); Zipper Rock (1123255244, 3); Snowslide Cabin (1123255245, 3); Easy Chute (1165240588, 3) | - | not read: no map at hand |
+| Telluride (`telluride`) | Westlake (1123255222, 3); Lakeview (1123255223, 3); Dihedral Face (1123255224, 3); Dihedral Chute (1123255225, 3); Pee-Wee's Big Adventure (1123255226, 3); Mountain Quail (1123255227, 3); Jello's Bowl (1123255228, 3); Review (1123255229, 3); Nice Chute (1123255230, 3); Way Easy (1123255231, 3); Palmyra Basin (1123255232, 2); Senior's (1123255233, 3); Roy Boy (1123255234, 3); Tram Shot (1123255235, 3); Sunrise (1123255236, 3); Electric Shock (1123255237, 3); Capitol (1123255238, 3); Sweet Martha (1123255243, 2); Zipper Rock (1123255244, 3); Snowslide Cabin (1123255245, 3); Easy Chute (1165240588, 3) | - | not read: the names are not on the front of the 2024-25 map, which sends the reader to its back for this ground, and nobody has the back |
 | Powder Mountain (`powder-mountain`) | The Elevator (1549000037, 2); 8899 (1549000038, 2); East (1549000040, 2); Not 8900 (1549000039, 2); South (1549000034, 2) | - | the resort's map file is closed to automated clients. Not read |
 | Estació d'Esquí Baqueira-Beret (`estacio-d-esqui-baqueira-beret`) | AUDI Ski chrono (1258543479, 0) | - | not read: no map at hand |
 | Sugarloaf (`sugarloaf`) | [condo access] (263540987, 0) | - | not read: no map at hand |
 | Trysil (`trysil`) | Transport (1424869678, 0 / 1424869679, 0); L2 (1482326831, 0) | - | not read: no map at hand |
 | Heavenly (`heavenly`) | Advanced Round-a-Bout (1386306542, 2) | - | not read: no map at hand |
-| Alta (`alta`) | West Baldy (776844935, 3); Who Dunnit (977024758, 1); Ski Patrol Gully (557341973, 2); Luckey Boy (557341974, 1); Claim Jumper (557341976, 1); Bird's Nest (557341977, 1); Chamonix Chutes (776844966, 3); Livin' the Dream (776844967, 3); Sugarloaf Connector (1317044106, 1) | - | not read: no map at hand |
+| Alta (`alta`) | West Baldy (776844935, 3); Who Dunnit (977024758, 1); Ski Patrol Gully (557341973, 2); Luckey Boy (557341974, 1); Claim Jumper (557341976, 1); Bird's Nest (557341977, 1); Chamonix Chutes (776844966, 3); Livin' the Dream (776844967, 3); Sugarloaf Connector (1317044106, 1) | - | Alta's map of 2026-12-09: none is printed. Marks right (read by aerial, one reader) |
 | Niseko United (`niseko-united`) | Hinode Ski Run (1412099006, 0); Ritz Ski Run (1412099007, 0) | - | not read: no map at hand |
 | Stowe (`stowe`) | Mary Mason Glades (1113491012, 1); Whitewater Glades (1113491013, 2) | - | not read: no map at hand |
-| Castle Mountain (`castle-mountain`) | Freestyle Competition Site (366522664, 2) | - | not read: no map at hand |
+| Castle Mountain (`castle-mountain`) | Freestyle Competition Site (366522664, 2) | - | 2025-26 map: printed as a zone without a level, not as a run. Mark stays (read by aerial, one reader) |
 | Anzère (`anzere`) | Chemin de Probon (234351432, 2) | - | not read: no map at hand |
 | Sunday River (`sunday-river`) | Time To (199368369, 0) | - | not read: no map at hand |
 | Planai & Hochwurzen (`planai-hochwurzen`) | SG Start (524749464, 1) | - | not read: no map at hand |
@@ -93,7 +96,7 @@ them. Only the text is wrong, directions are not affected, and the next rebuild 
 | Mt. Hood Meadows (`mt-hood-meadows`) | Race Start (1377512145, 2); Conan's Nose (1378188200, 3) | - | not read: no map at hand |
 | Kals-Matrei (`kals-matrei`) | 21 Abkürzung (1037357911, 1) | - | resort's map (2023): the short cut is not drawn, the map is too simple to show 42 m. Mark stays |
 | Sestriere (`sestriere`) | ex pista 7 (Grangesises) (1069449413, 3); Strada militare del Colle dell'Assietta (24987685, 0 / 233543585, 0 / 668954368, 0 / 1021447617, 0 / 233543586, 0) | - | not read: no map at hand |
-| Marmot Basin (`marmot-basin`) | Marmot 1 Left (1249360629, 3); Saddle Right (1249360630, 3); Saddle Left (1249360631, 3); Marmot 2 Right (1249360632, 3); Marmot 2 Centre (1249360633, 3); Marmot 2 Left (1249360634, 3); Kelttl (1249360635, 3); Marmot 3 (1249360636, 3) | - | not read: no map at hand |
+| Marmot Basin (`marmot-basin`) | Marmot 1 Left (1249360629, 3); Saddle Right (1249360630, 3); Saddle Left (1249360631, 3); Marmot 2 Right (1249360632, 3); Marmot 2 Centre (1249360633, 3); Marmot 2 Left (1249360634, 3); Kelttl (1249360635, 3); Marmot 3 (1249360636, 3) | - | 2025-26 map: none is printed by name; 'Marmot Cirque' is printed as new expert terrain, without a line. Marks right (read by aerial, one reader) |
 | Bad Kleinkirchheim (`bad-kleinkirchheim`) | Ski- und Rodelweg Wöllaner Nock (674106174, 0 / 1110812350, 0) | - | not read: no map at hand |
 | Northstar at Tahoe (`northstar-at-tahoe`) | Bear Crawl (1593915770, 1) | - | not read: no map at hand |
 | Skiarena Andermatt-Sedrun (`skiarena-andermatt-sedrun`) | Bahnhof (1349796960, 0) | - | not read: no map at hand |
@@ -105,7 +108,7 @@ them. Only the text is wrong, directions are not affected, and the next rebuild 
 | Loveland Basin (`loveland-basin`) | South Traverse of Continental Divide (1467918862, 2) | - | resort's map: South Traverse is not printed and follows the area boundary between two closure gates. Mark right |
 | Stevens Pass (`stevens-pass`) | Orion Chules (386641918, 2); Schim 3 Meadows (386644007, 3); Tye Bowl Exit (386644175, 1); Cowboy Cliffs (386648841, 3) | - | site closed to us |
 | Three Summits (`three-summits`) | Chicken Nugget (1357555938, 1); Nugget Trail (1357555939, 1) | - | not read: no map at hand |
-| Mount Buller (`mount-buller`) | Frenchmans (397959607, 3); Chute 1 (1489664520, 3); Chute 2 (1489664521, 3); Chute 3 (1595924050, 3); Shakey Knees Access (397959600, 1) | - | not read: no map at hand |
+| Mount Buller (`mount-buller`) | Frenchmans (397959607, 3); Chute 1 (1489664520, 3); Chute 2 (1489664521, 3); Chute 3 (1595924050, 3); Shakey Knees Access (397959600, 1) | - | 2026 map: none is printed. Marks right (read by aerial, one reader) |
 | Saint-Luc - Chandolin (`saint-luc-chandolin`) | 34 - Bisses (626268411, 1) | - | not read: no map at hand |
 | Thredbo (`thredbo`) | Golf Course Bowl Entry (Lower) (822598216, 2) | - | not read: no map at hand |
 | Cerro Catedral (`cerro-catedral`) | La laguna (921848686, 3) | - | not read: no map at hand |
@@ -117,7 +120,7 @@ them. Only the text is wrong, directions are not affected, and the next rebuild 
 | Nakiska (`nakiska`) | Rabbit Track (897662194, 3) | - | not read: no map at hand |
 | Burke Mountain (`burke`) | Toll Road (1267454000, 1) | - | not read: no map at hand |
 | Hunter Mountain (`hunter-mountain`) | Woodstock (774855222, 2) | - | site closed to us |
-| Apex Mountain (`apex-mountain`) | Strayhorse Trail (389346831, 1) | - | not read: no map at hand |
+| Apex Mountain (`apex-mountain`) | Strayhorse Trail (389346831, 1) | - | resort's map: not printed. Mark right (read by aerial, one reader) |
 | Belleayre Mountain Ski Center (`belleayre-mountain-center`) | Connector (385856426, 1) | - | not read: no map at hand |
 | Eldora (`eldora`) | Bunnyfair Bowl (1352137400, 1) | - | not read: no map at hand |
 | White Pass (`white-pass`) | Rock Slide Cliff (1374533667, 3); Berserker (1379392339, 3); Rock Slide Chute (1379392340, 3); Rock Slide (1379392341, 3) | - | tree areas, named in our file as not on the map |
