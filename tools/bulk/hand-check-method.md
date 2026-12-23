@@ -112,7 +112,7 @@ question+="..."`, and in the row. Never make a rating easier, and never hide a n
 6. **Joins and directions:** `python3 tools/check_connections.py <id>`. "unreach", "deadend", "liftend", "core",
    "uphill" and "doubled" must be 0 or allow-listed with a reason in `tests/fixtures/connections/<id>.json`. Look at
    the long joins: a walk with many points is a real OpenStreetMap path (fine); a straight made-up join over 300 m
-   needs a look. Directions to every lift top are tested by `tests/resorts.test.js`, which routes between every pair
+   needs a look. Directions to every lift top are tested by `tests/resort-maps.js` (`npx vitest run tests/resorts`), which routes between every pair
    of lift ends with the app's own router.
 7. **Places:** list `resort.json` pois other than lift ends. Fix spellings with `poi_names` {OSM name: resort
    spelling} (Breckenridge: Vista Haus, Ski Hill Grill), and drop non-places (information boards, numbered buildings)
@@ -138,7 +138,7 @@ question+="..."`, and in the row. Never make a rating easier, and never hide a n
     `node tools/mountain_cards.mjs <id>`. If the map did not change, revert the card diff, but keep a new card when
     the old one showed other counts than the map (Park City).
 12. **Tests with only your maps on disk:** move the other map folders out of `public/data` (keep `jay-peak`), then
-    `npm test`. `tests/resorts.test.js` and `tests/connections.test.js` must pass for your mountain.
+    `npm test`. `tests/resorts*.test.js` and `tests/connections*.test.js` must pass for your mountain.
 13. **Row:** add "Full check <date> (#487), sections 3, 3b and 4: ..." to the mountain's row in "Where each mountain
     stands" in `docs/MOUNTAIN_CHECKLIST.md`: what passed, what was fixed, what is left and why. Add it to the done
     table in `tools/bulk/hand-check-priority.md`. Then the freshness record: every source and its date

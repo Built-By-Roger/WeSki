@@ -1,6 +1,9 @@
+// The resort list as a whole. Each mountain's own map is tested in resorts-part1.test.js and on (resort-maps.js):
+// to run them all, `npx vitest run tests/resorts`.
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { loadResort, mapsMissing } from './helpers.js';
+import { PARTS, mountainsIn } from './resort-maps.js';
 import { Router } from '../src/routing.js';
 
 const index = JSON.parse(readFileSync('public/data/index.json', 'utf8'));
@@ -47,74 +50,13 @@ describe('every built resort', () => {
       expect(r2.ids).not.toContain(id);
     }
   });
-  for (const entry of onDisk) {
-    // big areas (Courchevel – Méribel, Tignes) take several seconds on a busy machine. Vitest 2 never stopped a
-    // test that runs without pausing; newer Vitest does at 5 s, so these get 60 s.
-    it(`${entry.name}: data is sane and every lift end can be reached from every other`, { timeout: 60000 }, () => {
-      const { resort, geo } = loadResort(entry.id);
-      expect(resort.id).toBe(entry.id);
-      // The picker and the downloaded map must agree, even after several ratings batches merge.
-      expect(entry.checked, `${entry.id}: rebuild the resort index`).toBe(Boolean(resort.sources.ratings));
-      // a small hill whose own complete list has 7 runs or fewer shows them all (tools/bulk/gate.py small_hill_runs)
-      const off = existsSync(`tools/official/${entry.id}.json`) ? JSON.parse(readFileSync(`tools/official/${entry.id}.json`, 'utf8')) : {};
-      const listed = new Set([...Object.keys(off.runs || {}), ...Object.keys(off.confirm || {})]);
-      const small = listed.size > 0 && listed.size <= 7 && [...listed].every((n) => resort.trails.some((t) => t.name === n));
-      expect(resort.trails.length).toBeGreaterThan(small ? listed.size - 1 : entry.trails <= 30 ? 7 : 30);
-      expect(resort.lifts.length).toBe(entry.lifts);
-      // the index's summit point lands inside this resort's map at about the stated elevation
-      const [x, y] = geo.toLocal(entry.lat, entry.lon);
-      expect(geo.inBounds(x, y)).toBe(true);
-      expect(Math.abs(geo.elev(x, y) - entry.top)).toBeLessThan(40);
-      const router = new Router(resort, geo), all = { maxDiff: 3, closed: new Set() };
-      // lifts that really do stand alone (a village beginner tow) are listed in the resort data
-      const lone = [...(resort.isolated || []), ...resort.lifts.flatMap((l, i) => (l.hide ? [i] : []))]; // hidden lifts are not shown or routed to
-      const alone = new Set(lone.flatMap((i) => [`${resort.lifts[i].name} (base)`, `${resort.lifts[i].name} (top)`]));
-      const ends = resort.pois.filter((p) => (p.kind === 'lift' || p.kind === 'lifttop') && !alone.has(p.name));
-      const bad = [];
-      // Small resorts: every pair. Big ones (hundreds of lift ends): every end to and from two
-      // hubs, which proves the same thing in a fraction of the time.
-      if (ends.length <= 40) {
-        for (const a of ends) for (const b of ends) if (a !== b && !router.route({ node: a.n }, { node: b.n }, all).ok) bad.push(`${a.name} -> ${b.name}`);
-      } else {
-        for (const hub of [ends[0], ends[ends.length >> 1]]) for (const e of ends) {
-          if (e === hub) continue;
-          if (!router.route({ node: hub.n }, { node: e.n }, all).ok) bad.push(`${hub.name} -> ${e.name}`);
-          if (!router.route({ node: e.n }, { node: hub.n }, all).ok) bad.push(`${e.name} -> ${hub.name}`);
-        }
-      }
-      expect(bad).toEqual([]);
-      // every run confirmed against the resort's own list can be reached: its top is on the lift network
-      {
-        const { nodes, edges } = resort.graph, adj = new Map();
-        const link = (a, b) => { if (!adj.has(a)) adj.set(a, []); adj.get(a).push(b); };
-        for (const e of edges) { link(e.a, e.b); if (e.bi) link(e.b, e.a); }
-        const seen = new Set(edges.filter((e) => e.k === 'l').flatMap((e) => (e.bi ? [e.a, e.b] : [e.b])));
-        const stack = [...seen];
-        while (stack.length) for (const v of adj.get(stack.pop()) || []) if (!seen.has(v)) { seen.add(v); stack.push(v); }
-        const top = new Map();
-        for (const e of edges) if (e.k === 'p' && (!top.has(e.r) || nodes[e.a][2] > nodes[top.get(e.r)][2])) top.set(e.r, e.a);
-        const cut = resort.trails.filter((t) => t.ok && !t.hide && top.has(t.id) && !seen.has(top.get(t.id))).map((t) => t.name);
-        expect(cut).toEqual([]);
-      }
-      // existence check (tools/verify_exists.py): every run shown is on the resort's list, confirmed by hand,
-      // or a linking piece; anything hidden says why
-      expect(resort.sources.checked).toBeTruthy();
-      for (const t of resort.trails) if (t.hide) expect(typeof t.hide).toBe('string');
-      for (const l of resort.lifts) if (l.hide) expect(typeof l.hide).toBe('string');
-      // no run is drawn in an easier colour than the level directions use (tools/official_ratings.py LEVEL_COLOUR)
-      if (resort.scheme) expect(resort.trails.filter((t) => t.c < [0, 2, 3, 3][t.d]).map((t) => `${t.name} (${t.osm})`)).toEqual([]);
-      // zones: only known kinds, with geometry inside the map
-      const kinds = ['slow', 'family', 'race', 'park', 'extreme', 'free'];
-      for (const t of resort.trails) if (t.z) expect(kinds).toContain(t.z);
-      for (const z of [...(resort.zones || []), ...resort.parks]) {
-        if (z.kind) expect(['learn', 'sled', 'race']).toContain(z.kind);
-        expect(z.name).toBeTruthy();
-        expect(z.pts.length).toBeGreaterThanOrEqual(4);
-        expect(geo.inBounds(z.pts[0], z.pts[1])).toBe(true);
-      }
-      for (const e of resort.graph.edges) if (e.k === 'l' && !e.bi) expect(resort.graph.nodes[e.b][2]).toBeGreaterThan(resort.graph.nodes[e.a][2]);
-    });
-  }
+  it('every mountain is in exactly one part, and every part has its test file (tests/resort-maps.js)', () => {
+    const parts = Array.from({ length: PARTS }, (_, i) => mountainsIn(i + 1, index));
+    expect(parts.flat().map((e) => e.id).sort()).toEqual(index.map((e) => e.id).sort());
+    const files = readdirSync('tests').filter((f) => /^resorts-part\d+\.test\.js$/.test(f)).sort();
+    expect(files).toEqual(parts.map((_, i) => `resorts-part${i + 1}.test.js`).sort());
+    for (const i of parts.keys()) expect(readFileSync(`tests/resorts-part${i + 1}.test.js`, 'utf8')).toMatch(new RegExp(`^testMountains\\(${i + 1}\\);$`, 'm'));
+  });
 });
 
 describe('existence check', () => {

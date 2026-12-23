@@ -12,6 +12,6 @@ for i in sys.argv[1:]:
     except Exception: print(i,'no summary'); continue
     print(i,{k:(v if not isinstance(v,list) or len(v)<12 else (len(v),v[:6])) for k,v in d.items() if k in('ok','err','harder','easier','hidden','shown','lifts_hidden','lifts_shown','runs_shown')})
 P
-if npx vitest run tests/resorts.test.js tests/connections.test.js tests/cards.test.js 2>&1 | tee /tmp/ship-test.txt | grep -qE "FAIL|failed"; then
+if npx vitest run tests/resorts tests/connections tests/cards.test.js 2>&1 | tee /tmp/ship-test.txt | grep -qE "FAIL|failed"; then
   echo "TESTS FAILED: not pushed"; grep -E "FAIL" /tmp/ship-test.txt | head; exit 1; fi
 echo "tests pass"; node tools/maps_r2.mjs push "$@" 2>&1 | grep uploaded

@@ -80,5 +80,6 @@ export default defineConfig({
   plugins: [swManifest()],
   server: { proxy: { '/api': { target: 'http://127.0.0.1:8787', ws: true } } },
   // agent worktrees under .claude/ hold whole copies of the repository, tests included
-  test: { environment: 'node', exclude: [...configDefaults.exclude, '**/.claude/**'] },
+  // on GitHub every core runs tests (vitest leaves one free by default, which slows the map tests down)
+  test: { environment: 'node', ...(process.env.CI ? { maxWorkers: '100%' } : {}), exclude: [...configDefaults.exclude, '**/.claude/**'] },
 });

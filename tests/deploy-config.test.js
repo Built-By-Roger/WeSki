@@ -126,6 +126,21 @@ describe('going live only with a release', () => {
     expect(deploy.text).not.toMatch(/WESKI_NO_MAPS|^\s+(- )?(ref|repository):/m);
   });
 
+  it('the pull-request browser tests run every script of npm run smoke once, and "smoke-test" passes only when all did', () => {
+    const { jobs } = read('checks.yml');
+    const all = [...JSON.parse(readFileSync('package.json', 'utf8')).scripts.smoke.matchAll(/tests\/smoke\/(\w+)\.mjs/g)].map((m) => m[1]);
+    const shared = [...jobs['smoke-part'].matchAll(/^ {12}scripts: (.+)$/gm)].flatMap((m) => m[1].trim().split(/\s+/));
+    expect(all.length).toBeGreaterThan(0);
+    expect(shared.sort()).toEqual(all.sort());
+    expect(jobs['smoke-part']).not.toMatch(/continue-on-error|^ {4}if:/m);
+    // the step exactly so: nothing that skips it or lets a script fail quietly
+    expect(jobs['smoke-part']).toContain(['', "      - name: Run this part's scripts", '        env:', '          SCRIPTS: ${{ matrix.scripts }}', '        run: |',
+      '          for s in $SCRIPTS; do', '            echo "== tests/smoke/$s.mjs"', '            node "tests/smoke/$s.mjs"', '          done', '      - name: Keep a screenshot'].join('\n'));
+    expect(field(jobs['smoke-test'], 'needs')).toBe('smoke-part');
+    expect(field(jobs['smoke-test'], 'if')).toBe('always()');
+    expect(jobs['smoke-test']).toMatch(/RESULT: \$\{\{ needs\.smoke-part\.result \}\}\n[^]*\n {10}test "\$RESULT" = success\s*$/);
+  });
+
   it('the map cache every run starts from is saved on main, and only there', () => {
     const save = deploy.jobs.test.match(/name: Keep the maps[^\n]*\n {8}if: \$\{\{ !cancelled\(\) && (.*?) && steps\.maps-cache\.[^\n]*\n {8}uses: actions\/cache\/save/)[1];
     expect(Object.keys(WAYS).filter((w) => evaluate(save, WAYS[w]))).toEqual(MAIN);
