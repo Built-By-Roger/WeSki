@@ -1,6 +1,6 @@
 {
- "source": "resort trail map (skimap.org 49887), colour scheme",
- "fetched": "2026-12-15",
+ "source": "Schwemmalm piste plan 2026 and piste list (merano-suedtirol.it/de/schwemmalm/winter/pisten-lifte.html), compared run by run 2026-12-23: numbered key and line colours read twice; five lines without a name are harder than ours, the rest agree. First read from: resort trail map (skimap.org 49887), colour scheme",
+ "fetched": "2026-12-23",
  "runs": {
   "Asmol": 2,
   "Dreimandler": 2,
@@ -10,5 +10,61 @@
   "Skiweg St.Moritz": 1,
   "Ubungspiste": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "changes": [
+  {
+   "run": "no name, top of Mutegg",
+   "way": "33684004",
+   "from": 1,
+   "to": 2,
+   "source": "Schwemmalm piste plan 2026 and piste list (merano-suedtirol.it/de/schwemmalm/winter/pisten-lifte.html): this is the upper part of run 7 Dreimandler, red; the plan has no blue line above run 6",
+   "date": "2026-12-23",
+   "method": "list"
+  },
+  {
+   "run": "no name, top of Mutegg",
+   "way": "33684005",
+   "from": 1,
+   "to": 2,
+   "source": "Schwemmalm piste plan 2026 and piste list (merano-suedtirol.it/de/schwemmalm/winter/pisten-lifte.html): as 33684004, upper part of run 7, red",
+   "date": "2026-12-23",
+   "method": "list"
+  },
+  {
+   "run": "no name, Mutegg to Asmol",
+   "way": "33684007",
+   "from": 1,
+   "to": 2,
+   "source": "Schwemmalm piste plan 2026 and piste list (merano-suedtirol.it/de/schwemmalm/winter/pisten-lifte.html): the link from runs 7 and 8 to run 6 Asmol is red on the plan",
+   "date": "2026-12-23",
+   "method": "list"
+  },
+  {
+   "run": "no name, by Ausserschwemm",
+   "way": "33684015",
+   "from": 1,
+   "to": 2,
+   "source": "Schwemmalm piste plan 2026 and piste list (merano-suedtirol.it/de/schwemmalm/winter/pisten-lifte.html): the line leaving run 8 above the Ausserschwemm hut and passing it is red on the plan",
+   "date": "2026-12-23",
+   "method": "list"
+  },
+  {
+   "run": "no name, top of lift 4 Schwemmeregg",
+   "way": "51529759",
+   "from": 1,
+   "to": 2,
+   "source": "Schwemmalm piste plan 2026 and piste list (merano-suedtirol.it/de/schwemmalm/winter/pisten-lifte.html): the line from the top of lift 4 to the lower part of run 7 is 7a Breitlahner, red",
+   "date": "2026-12-23",
+   "method": "list"
+  }
+ ],
+ "way_ratings": {
+  "33684004": 2,
+  "33684005": 2,
+  "33684007": 2,
+  "33684015": 2,
+  "51529759": 2
+ },
+ "way_ratings_note": "2026-12-23: no name, top of Mutegg 33684004: this is the upper part of run 7 Dreimandler, red; the plan has no blue line above run 6; no name, top of Mutegg 33684005: as 33684004, upper part of run 7, red; no name, Mutegg to Asmol 33684007: the link from runs 7 and 8 to run 6 Asmol is red on the plan; no name, by Ausserschwemm 33684015: the line leaving run 8 above the Ausserschwemm hut and passing it is red on the plan; no name, top of lift 4 Schwemmeregg 51529759: the line from the top of lift 4 to the lower part of run 7 is 7a Breitlahner, red",
+ "kept_note": "2026-12-23: run 11 Schwemmeregg (red) runs beside the blue 12 and 12a; our one line there is the skiway and stays blue. Asmol 2 (6a) and Freeride Mutegg (8a), both black, are not on our map."
 }

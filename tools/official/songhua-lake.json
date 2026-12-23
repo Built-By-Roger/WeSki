@@ -112,5 +112,6 @@
    ],
    "kind": "not_on_list"
   }
- }
+ },
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (no site of the resort with a run list found; the source is already the resort's 2025 map); the ratings stay as they are"
 }

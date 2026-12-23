@@ -1,6 +1,6 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-15",
+ "source": "Sugadaira course list with levels (sugadaira-snowresort.com/condition/) and its map PDF of October 2025, compared run by run 2026-12-23: courses with a level in words; the Schwarz course is harder than ours, the rest agree or live is harder. First read from: resort map (skimap.org)",
+ "fetched": "2026-12-23",
  "runs": {
   "Kamoshika course": 2,
   "Taro Long course": 0,
@@ -9,7 +9,8 @@
  "scheme": "colour",
  "way_ratings": {
   "1476917823": 3,
-  "1476917819": 3
+  "1476917819": 3,
+  "1476135884": 3
  },
  "changes": [
   {
@@ -29,7 +30,17 @@
    "source": "https://sugadaira-snowresort.com/condition/ (the resort's own course list with levels, read 2026-12-23): 天狗A 中級・上級 = intermediate and advanced; the harder counts",
    "date": "2026-12-23",
    "method": "list"
+  },
+  {
+   "run": "シュワルツコース (no name on our map)",
+   "way": "1476135884",
+   "from": 2,
+   "to": 3,
+   "source": "Sugadaira course list with levels (sugadaira-snowresort.com/condition/) and its map PDF of October 2025: the Shirogane slope has two courses, 33 Schwarz, intermediate and advanced, and 34 the beginner course; our green line there is the beginner course, so this one is Schwarz, and the harder of its two levels counts",
+   "date": "2026-12-23",
+   "method": "list"
   }
  ],
- "way_ratings_note": "2026-12-23, from the resort's own course list: 太郎・上部 (upper part of Taro, 1476917823) is advanced and 太郎・下部 (lower part, 1476917822) intermediate; OpenStreetMap has them the other way round. The upper part is now black; the lower stays black until a rebuild can look at where the two parts meet. 天狗A (1476917818, 1476917819) is listed as intermediate and advanced, so both pieces are black. シュワルツコース at Shirogane is also intermediate and advanced; it is probably the unnamed red 1476917824, not matched for certain."
+ "way_ratings_note": "2026-12-23, from the resort's own course list: 太郎・上部 (upper part of Taro, 1476917823) is advanced and 太郎・下部 (lower part, 1476917822) intermediate; OpenStreetMap has them the other way round. The upper part is now black; the lower stays black until a rebuild can look at where the two parts meet. 天狗A (1476917818, 1476917819) is listed as intermediate and advanced, so both pieces are black. シュワルツコース at Shirogane is also intermediate and advanced; it is probably the unnamed red 1476917824, not matched for certain. 2026-12-23: シュワルツコース (no name on our map) 1476135884: the Shirogane slope has two courses, 33 Schwarz, intermediate and advanced, and 34 the beginner course; our green line there is the beginner course, so this one is Schwarz, and the harder of its two levels counts",
+ "kept_note": "2026-12-23: 1476917824 is 日の出 (Hinode), intermediate, and stays red."
 }

@@ -363,6 +363,14 @@ Valfjället, Mont Serein, Mount Cain, Ski Sundown, Meiho, Pejo 3000, Straja, Arv
 permitted source: Sapporo Bankei, Torgnon, Tschiertschen, Mystery Mountain, Poley Mountain, Telgárt, Ulricehamn, Myoko
 Suginohara.
 
+Result of the fifth batch (2026-12-23), 15 mountains. Harder: Sugadaira Taro (1476135884, the Schwarz course, red to
+black), Schwemmalm (five unnamed lines blue to red: 33684004, 33684005, 33684007, 33684015, 51529759), Schetteregg
+(562063899 blue to red), Niederalpl (Waldrandlift 90674468 blue to red), Riihivuori (2-Rinne green to blue), Verena 2000
+(Civello and Crinal dei Caprioli blue to red, from the resort's words only: the weakest reading of the six). The
+resort's own page is now the source, all agree: Valčianska dolina, Martinské hole, Sugadaira Pine Beak. No permitted
+source: Sir Sam's, Muikamachi Hakkaisan, Slavske Zakhar Berkut, Shijinglong, Songhua Lake, Sunridge (its trail guide
+picture lies in a folder robots.txt bars).
+
 ## One run name, two levels: pieces to settle
 
 Found 2026-12-23 by comparing every live map with itself: OpenStreetMap draws these pieces easier than another piece of

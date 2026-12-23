@@ -1,6 +1,6 @@
 {
- "source": "skimap.org trail map",
- "fetched": "2026-12-15",
+ "source": "Martinky leaflet 2023 with piste map (martinky.com/zima/o-stredisku/mapa/), compared run by run 2026-12-23: numbered key read again; all agree. First read from: skimap.org trail map",
+ "fetched": "2026-12-23",
  "runs": {
   "Céčko": 2,
   "Detská škôlka": 1,
@@ -15,5 +15,6 @@
   "Rekreačná": 1,
   "Rotunda - Javorina": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "kept_note": "2026-12-23: Nový Floch has a red upper and a blue lower part; red stays for both."
 }

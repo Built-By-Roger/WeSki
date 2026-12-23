@@ -1,6 +1,6 @@
 {
- "source": "resort trail map (skimap.org), printed run list with colours",
- "fetched": "2026-12-15",
+ "source": "Niederalpl piste plan with numbered list (niederalpl.at), compared run by run 2026-12-23: numbered key read twice; the slope at the Waldrand lift is harder than ours, the rest agree. First read from: resort trail map (skimap.org), printed run list with colours",
+ "fetched": "2026-12-23",
  "runs": {
   "Almboden-Wiese": 1,
   "Almbodenwiese": 1,
@@ -14,5 +14,21 @@
   "Waldabfahrt": 2,
   "Wetterl-Piste": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "changes": [
+  {
+   "run": "Waldrandlift",
+   "way": "90674468",
+   "from": 1,
+   "to": 2,
+   "source": "Niederalpl piste plan with numbered list (niederalpl.at): both runs from the top of lift C Waldrand, 6 Freeride Mini and 9 Rennstrecke, are red",
+   "date": "2026-12-23",
+   "method": "list"
+  }
+ ],
+ "way_ratings": {
+  "90674468": 2
+ },
+ "way_ratings_note": "2026-12-23: Waldrandlift 90674468: both runs from the top of lift C Waldrand, 6 Freeride Mini and 9 Rennstrecke, are red",
+ "kept_note": "2026-12-23: 12 Ploderer-Freeride (red) is not on our map."
 }

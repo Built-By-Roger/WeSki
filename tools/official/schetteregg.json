@@ -1,6 +1,6 @@
 {
- "source": "resort trail map (skimap.org), colour lines and numbered badges",
- "fetched": "2026-12-15",
+ "source": "Schetteregg panorama 2026-27 (schetteregg.at/skigebiet/), compared run by run 2026-12-23: line colours read twice; one line without a name is harder than ours, the rest agree. First read from: resort trail map (skimap.org), colour lines and numbered badges",
+ "fetched": "2026-12-23",
  "runs": {
   "10 Adler-Abfahrt": 2,
   "11 Fuchs-Piste": 3,
@@ -11,5 +11,20 @@
   "8a": 2,
   "9 Luchs-Piste": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "changes": [
+  {
+   "run": "no name, top of the Litten lift to the foot of the Obere Schetteregg lift",
+   "way": "562063899",
+   "from": 1,
+   "to": 2,
+   "source": "Schetteregg panorama 2026-27 (schetteregg.at/skigebiet/): the only line between the two lifts is red",
+   "date": "2026-12-23",
+   "method": "list"
+  }
+ ],
+ "way_ratings": {
+  "562063899": 2
+ },
+ "way_ratings_note": "2026-12-23: no name, top of the Litten lift to the foot of the Obere Schetteregg lift 562063899: the only line between the two lifts is red"
 }
