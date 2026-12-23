@@ -478,4 +478,7 @@ at a time, best known and most runs first (ratings files only, maps not rebuilt 
 (`geilo-viken-5acf20`, done). Then ten more, claimed 2026-12-23, in this order: L'Audibergue (`l-audibergue`, done), Mount Lemmon
 (`mount-lemmon-valley`, stays as live, not checked: the resort's page says a trail map will be added soon), Porcupine Mountains (`porcupine-mountains-winter-sports-comple`, done), Porters (`porters`, stays as live, not checked: the resort's only map is an image its robots.txt bars),
 Buchensteinwand (`buchensteinwand-pillersee`, done), Bald Mountain, Idaho (`bald-mountain`, stays as live, not checked: no trail map or run list found on the resort's site), Champorcher (`champorcher`, done), McCauley
-Mountain (`mccauley-mountain`, done), Mount Cheeseman (`mount-cheeseman`, done), Ovronnaz (`ovronnaz`, done).
+Mountain (`mccauley-mountain`, done), Mount Cheeseman (`mount-cheeseman`, done), Ovronnaz (`ovronnaz`, done). Then ten more, claimed 2026-12-23, in
+this order: Fanningberg (`fanningberg`), Loup Loup (`loup-loup-bowl`), Marmolada (`marmolada`), Kreischberg (`kreischberg`),
+Großeck-Speiereck (`groeck-speiereck`), Leysin (`leysin`), Gulmarg (`gulmarg`), Kasprowy Wierch (`kasprowy-wierch`),
+Detroit Mountain (`detroit-mountain`), Howelson Hill (`howelson-hill`).
