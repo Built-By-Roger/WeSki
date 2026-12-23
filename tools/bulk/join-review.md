@@ -231,7 +231,14 @@ With #657 directions measure a made-up join on the ground. These runs then lose 
 - **Big Sky**: in: Horseshoe Bowl, Headwaters Hiking Area, Upper A-Z Chutes, Orbit, Trident, 0-3 Cache Trees, 1-3 Little Gullies; out: Deepwater Bowl, Orbit, Trident, Double Direct, Summit Direct, Tears.
 - **Kirkwood**: in: Cliff, Saddle, Sisters', One Man and False Peak Chutes, way 249138285.
 - **One run each**: Mammoth (Starr Chute, in), Crested Butte (Tropicana, in), Snowbasin (Mt. Ogden Bowl, in), Solitude (Prince Of Wales, in), Crystal Mountain (O-Meadows, in), Wolf Creek (Alberta Peak, out).
-- **For the easier limits only**: Pra Loup (Fouines - Bas and way 330678997, in, green and blue), Mammoth (Spring Canyon, Round Robin, Ginger Bread, out, green), Beaver Creek (Rihubarb Skiway, in, green).
+- **For the easier limits only**: Pra Loup (Fouines - Bas and way 330678997, in, green and blue), Mammoth (Spring Canyon, Round Robin, Ginger Bread, out, green: the link from Round Robin to Canyon Express is 309 m, the limit for a blue link is 300 m).
+
+All 1,346 mountains were compared on 2026-12-23 (live maps copied at 08:23 to 08:48 UTC). Outside the 150 above these come on top, all likely a missing real way:
+
+- **For everyone**: Alyeska (Max's Traverse, High Traverse, out: High Traverse to Corkscrew, 219 m, over 45 degrees in places), Arizona Snowbowl (Rustler, Upper Sundance, Ship Rocks, in: Big Bowl to Ship Rocks, 354 m across a gully 66 m deep), Mission Ridge (Windy Ridge/Microwave Traverse, out: to Otto's Outback, 219 m, falls 160 m). With "runs not on the resort's own map" turned on also Mount Rose (Cutthroat, in: from Divine Line, 39 m, falls 32 m).
+- **Up to black**: Sierra-at-Tahoe (Rerun, in: the link from Castle in our config, 599 m, climbs 45 m; OpenStreetMap starts Rerun 600 m short of its real start, so draw the missing part).
+- **Green and blue**: Leysin (way 98297884, in, 167 m), Obersaxen (Surcuolm - Valata, in, 330 m), Kampenwand (way 29384170, in: from the lift Steinlinglift, 193 m).
+- **Longer or harder trips, no run lost**: Les 7 Laux (La biche to Coulemelle was skied uphill, 46 m of climb in 100 m; green skiers now get 1.3 km above their level instead) and Saint-Léger-les-Mélèzes (Les Champets to Noire de Tanchit, 28 m of climb in 78 m; 92 m above the level). Look for the real way back.
 
 With "runs not on the resort's own map" turned on, more runs are cut off, because their only way in was such a join: Telluride (Westlake, Lakeview, Dihedral Face, Dihedral Chute, Pee-Wee's Big Adventure, Mountain Quail), Crystal Mountain (A-Basin) and about 20 more at Big Sky.
 
