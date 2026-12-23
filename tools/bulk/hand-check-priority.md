@@ -608,3 +608,15 @@ Files that still rest on Intermaps on main, and the branch whose version replace
 
 Claimed 2026-12-23 (ne2), from the A to E list: dalirnir-tveir, de-du-mont-bellevue, degersheim,
 divisadero-formerly-cerro-el-fraile, echo-valley-nagano-prefecture, edelweis, elatohori, eschenlohe-auf-der-rieder.
+
+- Mont-Bellevue (Sherbrooke): seven ways rated too easy, six of them green where the resort says difficult (runs 2, 3A,
+  3B, 4 and those west of it); raised to black; preview copy 8155a8a33e90. Next rebuild: split 2 and 4 where the green runs join.
+- Not checked, live ratings stay:
+  - Dalirnir tveir (Ísafjörður): the resort's site describes the slopes but gives no level per run and no map.
+  - Degersheim: the resort's robots.txt names Claude, so its site was not used.
+  - Divisadero (El Fraile): no answer from www.skielfraile.com. Skiresort.info says it is closed for now (search result only).
+  - Echo Valley: echovalley.co.jp now belongs to a media company. iko-yo.net says the ski area is not operating (search
+    result only, not confirmed).
+  - Edelweis (Kamchatka): no official site found. It is stored with the Japanese colour scheme; look at that in the rebuild.
+  - Elatohori: www.elatohori-ski.gr has an invalid security certificate, so it was not read.
+  - Eschenlohe: the municipality's page on the lift gives no levels and no map.

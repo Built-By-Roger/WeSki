@@ -1,0 +1,33 @@
+{
+ "source": "the resort's own alpine ski map (www.parcmontbellevue.com, Carte-pistes-ski-alpin-03-12-2024, PDF made 2024-12-12, linked from its home page), legend: green circle facile 1, 1A, 1B, 1C, 3; dark square difficile 2, 3A, 3B, 4, 4A, 5, 6. Read 2026-12-23; robots.txt open",
+ "fetched": "2026-12-23",
+ "runs": {
+  "Piste 1": 0
+ },
+ "way_ratings": {
+  "355931422": 0,
+  "635161780": 0,
+  "355931427": 0,
+  "355931423": 0,
+  "355931426": 0,
+  "634016255": 0,
+  "355931431": 2,
+  "355931424": 2,
+  "355931428": 2,
+  "355931421": 2,
+  "355931425": 2,
+  "355931430": 2,
+  "355931429": 2
+ },
+ "way_ratings_note": "The map is drawn looking south from the lift foot, so it is our map turned half round: the lift foot is north and the magic carpet east on both. The legend has only two levels, facile (green) and difficile (dark square), stored as black. 355931422 and 635161780 are 1; 355931427 is 1A, from 1 across to 2; 355931423 is 3 with its left arm, and 355931426 with 634016255 its right arm: green. 355931431 is 2, difficile down to where 1A joins and green below that; it is one line, so all of it is black until it can be split. 355931428 with 355931424 is 4, difficile until it meets the right arm of 3, which its last part shares; also one line, so black. 355931430 is 3A, crossing under the lift; 355931429 is 3B. 355931421 and 355931425 are the runs west of 4, which the map numbers 4A, 5 and 6, all difficile. The site maneige.ski also counts 7 difficult runs (search result only).",
+ "notes": "For the next rebuild: split 2 where 1A joins and 4 where 3 joins, and give the runs their numbers; the map numbers three runs west of 4, ours has two lines there.",
+ "changes": [
+  "355931431: green to black, 351 m",
+  "355931424: green to black, 501 m",
+  "355931428: blue to black, 141 m",
+  "355931421: green to black, 472 m",
+  "355931425: green to black, 570 m",
+  "355931430: green to black, 237 m",
+  "355931429: green to black, 102 m"
+ ]
+}
