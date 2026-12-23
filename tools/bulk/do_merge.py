@@ -101,11 +101,19 @@ def edit(rid, change):
 # --- the clashes ---
 
 def zao(path):
-    """aerial's file, plus what only ne2's has."""
-    a, m = json.loads(show("aerial", path)), json.loads(show("ne2", path))
+    """aerial's file, plus what only ne2's has, plus ne1's three lines (888270048 is black there, so ne2's word on it goes)."""
+    a, m, n = (json.loads(show(b, path)) for b in ("aerial", "ne2", "ne1"))
     for k, v in m.items():
         if k not in a:
             a[k] = v
+    if set(m["way_ratings"]) & set(n["way_ratings"]):
+        stop(f"{path}: ne1 and ne2 rate the same way")
+    a["way_ratings"].update(n["way_ratings"])
+    old = " 888270048 (Chuo slope,"
+    if a["way_ratings_note"].count(old) != 1:
+        stop(f"{path}: ne2's sentence on 888270048 was not found")
+    a["way_ratings_note"] = a["way_ratings_note"].split(old)[0] + " " + n["way_ratings_note"]
+    a["changes"] = a.get("changes", []) + n["changes"]
     write(path, json.dumps(a, ensure_ascii=False, indent=1) + "\n")
 
 
@@ -342,6 +350,16 @@ def raised_partial():
     return f"{len(files)} partial ratings files written"
 
 
+def embergeralm():
+    """The mountain loses its "checked" mark (controller, 2026-12-23)."""
+    path = "public/data/index.json"
+    s = read(path)
+    new, n = re.subn(r'("id": "embergeralm",(?:(?!"id":)[\s\S])*?)\n *"checked": true,', r"\1", s)
+    if n != 1 or any(m.get("checked") for m in json.loads(new) if m["id"] == "embergeralm"):
+        stop(f"{path}: Embergeralm's checked mark was not found")
+    write(path, new)
+
+
 def closed():
     """Whistler Bowl is closed in 2026-27 (whistler-bowl-ne2.md): a rebuild leaves its line and its outline out. Nothing to do
     when claude/whistler-bowl-closed is on main already. If it is not, the live map still shows the bowl, and the names its
@@ -461,6 +479,7 @@ def main(argv):
     twelve()
     doubles()
     closed()
+    embergeralm()
     say(f"merge_sources.py run, {raised()} raised lines, {pins()} pins and the twelve open runs written")
     say(raised_partial())
     git("rm", "-q", "--ignore-unmatch", *ONCE, "tools/bulk/do_merge.json", "tools/bulk/raised-ne2.json")
