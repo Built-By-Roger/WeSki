@@ -1,0 +1,37 @@
+{
+ "source": "iwa-ppara.com/gelande/: the 2026-27 course map glandemap_2027.jpg (runs 1 to 20, green beginner, red intermediate, black advanced) and the course texts, read 2026-12-23; robots.txt open",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "226375923": 2,
+  "504451725": 2,
+  "504451752": 2,
+  "504451732": 2,
+  "504451759": 2,
+  "504451740": 2,
+  "504451747": 2,
+  "504451750": 2,
+  "504451734": 2,
+  "504451737": 2,
+  "504451727": 3,
+  "504451730": 3,
+  "504451754": 0,
+  "504451757": 0,
+  "504451762": 0,
+  "504451742": 0,
+  "504451745": 0
+ },
+ "way_ratings_note": "226375923 with its start 504451725 is the resort's 16 Cruise course and, lower down, 20 Arch course; 504451752 is the end of 20; 504451732 is 19 Fine Snow Bahn and 504451759 is 18 Romance course. The map draws all of them red, intermediate. The course text says beginners can also come down 16 from the summit (average 7 degrees, narrow), but the map is the current rating and the harder one.",
+ "unconfirmed": {
+  "877916757": "a 111 m piece by the kids area, not a run on the map; kept red as on live"
+ },
+ "changes": [
+  "226375923: green to red",
+  "504451725: green to red",
+  "504451752: green to red",
+  "504451732: green to red",
+  "504451759: green to red"
+ ],
+ "names_note": "No run has a name on our map; the resort gives names and numbers to all 20."
+}

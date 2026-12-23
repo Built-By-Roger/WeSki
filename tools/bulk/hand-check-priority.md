@@ -497,3 +497,16 @@ Second ten, 2026-12-23:
 Claimed next, 2026-12-23, same job: Iso-Syöte (`iso-syote`), Lecht 2090 (`lecht-2090`), Gausta (`gausta-skisenter`), Gålå
 (`gala-alpinsenter`), Kampenwand (`kampenwand`), Hochfelln (`hochfelln`), Kandersteg (`kandersteg`), Iwappara
 (`iwappara`), Kouty (`kouty`) and Jasenská dolina (`jasenska-dolina`).
+
+Third ten, 2026-12-23:
+
+- Kampenwand: nine pieces blue to red (the valley run and the lower part of run 2); preview copy f4278ded6ce1.
+- Iwappara: five pieces green to red (runs 16, 18, 19 and 20); preview copy a2346a158599.
+- Iso-Syöte: the two Lumimaa runs green to blue, way 32563028 red to black; preview copy bb530da140c4.
+- Jasenská dolina and Kouty: nothing too easy. Kouty's Obrázek is blue on the resort's map, red on live: for a rebuild.
+- Not checked, live ratings stay:
+  - Lecht 2090: robots.txt answered 503.
+  - Gausta: the resort's page is open, but its map images are on a host whose robots.txt answered 403.
+  - Gålå: www.gala.no now sends visitors to an unrelated loan site, so it was not used.
+  - Hochfelln and Kandersteg: the address tried sends on to another host (www.hochfelln.eu,
+    adelboden-lenk-kandersteg.ch), which was not followed.
