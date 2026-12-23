@@ -493,3 +493,7 @@ Second ten, 2026-12-23:
   - La Quillane: the resort's site has no piste list or map with colours.
   - Grand Sunpia Inawashiro: no resort site found that could be read; it seems to have been closed since 2020 (search
     result only, not confirmed).
+
+Claimed next, 2026-12-23, same job: Iso-Syöte (`iso-syote`), Lecht 2090 (`lecht-2090`), Gausta (`gausta-skisenter`), Gålå
+(`gala-alpinsenter`), Kampenwand (`kampenwand`), Hochfelln (`hochfelln`), Kandersteg (`kandersteg`), Iwappara
+(`iwappara`), Kouty (`kouty`) and Jasenská dolina (`jasenska-dolina`).
