@@ -41,7 +41,7 @@ Mount Washington Alpine are ne1's (at Mount Washington up to 19 min).
 ## Compared later, or not covered
 
 - `yuzawa-kogen` (125 m join out): no session has a copy of the morning. Compared with today's live map with the join put back in by its recorded ends:
-  no trip gone, at most 3 min longer (193 s). Four trips, all to the foot of the small lift "Lift", take more than twice as long (about 104 s, now 280 s): the join
+  no trip gone, at most 3 min longer (193 s). Three trips, all to the foot of the small lift "Lift", take more than twice as long (about 104 s, now 280 s): the join
   crossed ground of 39°; now they ride that lift down or walk 189 m along a mapped path, nearly level.
 - `liftanlagen-oberwilhams` (103 m join) was compared later, with ne2's copy of 02:20 UTC: no trip gone, none much longer. The only change from lift to lift is
   113 s to 129 s; trips to two unnamed blue runs now warn green and blue skiers, since they go over a red run.
