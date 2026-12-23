@@ -17,6 +17,21 @@ const OFF_SLACK = 20;               // closer than this to a trail is GPS error,
 const WALK_CLIMB = 6;               // seconds per metre climbed on foot
 const WALK_COST = 2;                // a walk in ski boots counts double, so the route keeps to the trails where it can
 
+// Lifts a skier cannot use as the map draws them (#662). A tubing, sledding or summer toboggan lift is never ridden:
+// the same names tools/pipeline.py marks isolated ("rule: tubing or sledding lift"), on carpets and surface lifts only,
+// so a real chairlift that happens to carry such a word is untouched. A drag lift or carpet that climbs more than 10% of
+// its length is never ridden down, even when OpenStreetMap tags it two-way; flat connecting tows stay two-way.
+// "Tube" alone is not enough: Snowbird's Thunder Tube is a carpet skiers ride through a tunnel. A lift whose name also
+// says it is for skiing, for beginners or a connection ("Ski und Rodelteppich", Jasná's "Connecting and Sledding Lift")
+// is shared, and stays.
+export const NOT_FOR_SKIERS = /tubing|\btubes?\s+(tow|lift|carpet|park|hill|conveyor|run|ride)\b|sled|snow ?coaster|luge|(\b|sommer)rodel|toboggan/i;
+const ALSO_SKIERS = /ski|connect|beginner|verbindung|anfänger|übungs/i;
+const SURFACE_KINDS = new Set(['carpet', 'surface']);
+const DRAG_DOWN_GRADE = 0.1;
+export function notForSkiers(L) {
+  return !!L && SURFACE_KINDS.has(L.kind) && NOT_FOR_SKIERS.test(L.name || '') && !ALSO_SKIERS.test(L.name || '');
+}
+
 // ---- self-powered moves: going back up a trail, or cutting across to a neighbouring one ----
 // Every such move is scored in effort-time: real seconds times a multiplier that grows with
 // steepness, with the rating of the trail you are on, and with how steep the hill falls away
@@ -95,6 +110,11 @@ export class Router {
     for (const e of resort.graph.edges) {
       // runs and lifts that are not on the resort's own map are never used in directions
       if ((e.k === 'p' && resort.trails[e.r]?.hide) || (e.k === 'l' && resort.lifts[e.r]?.hide)) continue;
+      if (e.k === 'l' && notForSkiers(resort.lifts[e.r])) continue;
+      if (e.k === 'l' && e.bi && SURFACE_KINDS.has(resort.lifts[e.r]?.kind)) {
+        const rise = Math.abs(this.nodes[e.b][2] - this.nodes[e.a][2]);
+        if (rise > DRAG_DOWN_GRADE * (e.len || lineLength(e.pts || []) || 1)) { this._addPieces({ ...e, bi: false }); continue; }
+      }
       this._addPieces(e);
     }
     if (geo) this._addCrossings();

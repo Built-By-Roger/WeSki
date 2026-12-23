@@ -486,7 +486,9 @@ def lift_ends_stuck(R):
                    for p in ends if p["n"] not in rs[hub] or hub not in rs[p["n"]]]
 
 
-TUBING = re.compile(r"tub(e|es|ing)\b|sled|snow ?coaster|luge", re.I)
+# the same words as NOT_FOR_SKIERS in src/routing.js; "Tube" alone is not enough (Snowbird's Thunder Tube is a tunnel)
+TUBING = re.compile(r"tubing|\btubes?\s+(tow|lift|carpet|park|hill|conveyor|run|ride)\b|sled|snow ?coaster|luge|(\b|sommer)rodel|toboggan", re.I)
+ALSO_SKIERS = re.compile(r"ski|connect|beginner|verbindung|anfänger|übungs", re.I)   # shared lifts stay (src/routing.js)
 
 
 def isolate_cut_off(rid, R):
@@ -509,7 +511,7 @@ def isolate_cut_off(rid, R):
         open(path, "a").write("\n")
         return [f"{n} (rides both ways)" for n in two]
     stuck = {s.split(" (")[0] for s in lines}
-    tub = {l["name"] for l in R["lifts"] if l.get("name") and TUBING.search(l["name"])}
+    tub = {l["name"] for l in R["lifts"] if l.get("name") and TUBING.search(l["name"]) and not ALSO_SKIERS.search(l["name"])}
     have = set(disk.get("isolated_lifts", []))
     new = sorted(n for n in (stuck | tub) - have if n)
     if not new:
