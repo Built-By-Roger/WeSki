@@ -19,7 +19,7 @@ On the resort's own list: 6 in group 1, 43 in group 2, 44 in group 3.
 - **Powder Mountain:** 14 runs around the hidden member lifts are reached only with a climb of 28 m from Sunrise.
 - Most of group 1 is hike-to ground or a neighbour's side at the edge of the map, and noted as such.
 
-## Causes found so far (from files on disk; no map picture read except the two by ne1)
+## Causes found so far (Snowbasin, Mission Ridge and Le Seignus: resort's map, two readers)
 
 One unlisted run is the only bridge for most of group 2:
 
@@ -36,10 +36,11 @@ One unlisted run is the only bridge for most of group 2:
 
 These bridges are double black. What a skier really uses there is probably a walk along the ridge. If the resort's map shows it, a real way (`path_joins`) is the repair, not the setting.
 
-- **camelback-mountain:** Black Bear 6 lets off at 623 m, 234 m from the start of Julius Caesar at 615 m, over nearly level ground (steepest 17 %). Rocket's start is 122 m from the same lift top. The joins were built to the two hidden chairs only. The resort's map has to show that skiers cross there.
-- **snowbasin, Middle Bowl Cirque:** its first 103 m lie 34 to 41 m above the top of Strawberry Express Gondola, 225 m away: hike-to by the look of it. The rest of the run is joined.
-- **mission-ridge, Jackson's:** its first piece (195 m) starts at 1,747 m, 121 m from Bomber Bowl at the same height, climbs about 30 m over a hump and ends at Central 3. No join leads to that start; from Central 3 down the run is reached. Either a join is missing or the first piece is drawn wrongly.
-- **val-d-allos-le-seignus, Champons:** this piece starts at a run hidden by hand, 11 m away.
+- **camelback-mountain (corrected copy 4fc35ab62df0 on the preview):** the resort's list names the runs, and its only lifts to the summit are Black Bear 6, Bailey and Stevenson Express. Our joins were built to the two hidden chairs only. One walking link, 191 m, all downhill (623 to 607 m, steepest 19 %), from the top of Black Bear 6 to the top of the hidden Cleopatra chair opens all of them. One reader for the ground; the trail map itself was read on 2026-12-22 for the ratings and is not on disk any more.
+- **snowbasin, Middle Bowl Cirque (left as it is):** the resort's 2025-26 map shows it as a double black area behind the Area Access Gates on the ridge, with no way drawn. Only the first 103 m are out of reach; the rest is joined.
+- **mission-ridge, Jackson's (left as it is):** the resort's map has the name with a double black sign between Central 1 and Central 3, no line and no way to it. Our first piece (195 m) starts at 1,747 m, 121 m from Bomber Bowl at the same height, climbs about 30 m over a hump and ends at Central 3; from there down the run is reached. For the next rebuild: check that first piece.
+- **val-d-allos-le-seignus, Champons 243795851 (left as it is):** the resort's plan of 2026-11-26 draws Champons as one blue run. This 105 m piece is a stub towards a run hidden by hand; the run itself (206875103) is reached. For the next rebuild: cut the stub.
+- **big-sky (left as it is):** the resort's own page "Hiking the Headwaters & A-Zs" (2021-02-02) proves a boot pack on the ridge behind a gate, but not where it starts or that it runs on from the Headwaters to the A-Zs (two readers). It calls the ground technical and exposed, with no-fall zones. On our map the ridge from the top of Headwaters 2 to Whitetail is about 710 m with 130 m of climb. Links there would open all but eight pieces, but a walking link gives no warning in the app. The resort's current trail map was not readable, so it stays open whether that map shows the unlisted run Headwaters Hiking Area.
 - **zermatt, White Hare 296199299:** ne1 read the Cervino Ski Paradise map 2026-27 (one reader): run 28 leaves run 44, Hohtälli, a little below the top of Gant - Hohtälli. Our line starts 182 m from Hohtälli, 40 m lower, steepest 47 %.
 - **pra-loup-1600, Fouines 330679026:** ne1 read the resort's 2026-27 plan: neither drawn nor named, no way shown.
 
