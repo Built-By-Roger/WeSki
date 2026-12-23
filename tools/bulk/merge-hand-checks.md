@@ -53,9 +53,23 @@ checks fail until the merge: push and merge directly after each other.
   le-valinouet and madarao-kogen-mountain: live is the same rebuild with runs made harder since.
 - After any later correction of a live map, compare its waiting copy with live again before the push.
 
-Open: Brandnertal's lower 866 m of ski route 9 (way 20031693513) becomes blue in the waiting map. The resort's status page
-lists route 9 as going down to the Tannlegerlift's bottom station, about 526 m along that piece. If the map is held back,
-its entry in `public/data/index.json` goes back to main's.
+Since 2026-12-23 `preview/saved` holds the right build of all 41 as well (bansko, espace-cambre-d-aze, gubaha, hafjell and
+roc-d-enfer were copied over their older saved builds; checked by build number).
+
+Settled: Brandnertal's lower 866 m of the old Lorenzital line (way 20031693513) is blue. The tourist office's winter folder
+2026-27 (made 2026-10-22) shows ski route 9 ending where it meets blue 25; only blue 25 runs on to Parpfienz, past the
+Tannlegerlift. On our map 25 meets the line at 2,619 m and the piece starts at 2,733 m. The status page lists 9 down to the
+Tannlegerlift and 25 to the Dorfbahn, so both numbers belong to the first 526 m, and the resort's drawing there is blue.
+
+## To apply in the merge itself
+
+- `python3 tools/bulk/merge_sources.py`, once, in the merged tree: puts the resorts' own sources, instead of skimap.org
+  copies, on Gran Bajada (las-araucarias-formerly-llaima) and on Brandnertal's 122579309 and 20031693513, with the way
+  numbers `check_easier.py` asks for. Tried on the merged tree: both maps then pass `check_easier.py push`.
+- `git rm tools/bulk/merge_sources.py` in the same merge.
+- The branch changed after the rehearsal below: `tools/check_easier.py`, `tools/dev/robots.mjs` with their tests,
+  `docs/TRAIL_RATINGS.md`, and the ratings files of tignes-val-disere, beaver-creek-arrowhead-mountain and
+  les-deux-alpes. ne2 has newer commits too. Merge and test again before the pull request.
 
 ## Result
 
