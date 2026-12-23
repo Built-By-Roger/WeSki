@@ -1110,4 +1110,8 @@ export default {
   2778: "Questo percorso comprende {0} di salita ripida a piedi.",
   2779: "{0}, una salita ripida",
   2780: "salita ripida, {0}",
+  2781: "A piedi attraverso un pendio ripido",
+  2782: "Questo percorso comprende {0} a piedi attraverso un pendio ripido.",
+  2783: "{0}, attraverso un pendio ripido",
+  2784: "attraverso un pendio ripido, {0}",
 };

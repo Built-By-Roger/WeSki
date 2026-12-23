@@ -1110,4 +1110,8 @@ export default {
   2778: "Auf diesem Weg geht es {0} steil zu Fuß bergauf.",
   2779: "{0}, ein steiler Aufstieg",
   2780: "steiler Aufstieg, {0}",
+  2781: "Zu Fuß quer über einen Steilhang",
+  2782: "Auf diesem Weg geht es {0} zu Fuß quer über einen Steilhang.",
+  2783: "{0}, quer über einen Steilhang",
+  2784: "quer über einen Steilhang, {0}",
 };

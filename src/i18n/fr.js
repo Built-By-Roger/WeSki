@@ -1110,4 +1110,8 @@ export default {
   2778: "Cet itinéraire comprend {0} de montée raide à pied.",
   2779: "{0}, une montée raide",
   2780: "montée raide, {0}",
+  2781: "À pied à travers une pente raide",
+  2782: "Cet itinéraire comprend {0} à pied à travers une pente raide.",
+  2783: "{0}, à travers une pente raide",
+  2784: "à travers une pente raide, {0}",
 };

@@ -1110,4 +1110,8 @@ export default {
   2778: "Este caminho inclui {0} de subida íngreme a pé.",
   2779: "{0}, uma subida íngreme",
   2780: "subida íngreme, {0}",
+  2781: "A pé através de uma encosta íngreme",
+  2782: "Este caminho inclui {0} a pé através de uma encosta íngreme.",
+  2783: "{0}, através de uma encosta íngreme",
+  2784: "através de uma encosta íngreme, {0}",
 };

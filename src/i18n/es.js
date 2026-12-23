@@ -1110,4 +1110,8 @@ export default {
   2778: "Este camino incluye {0} de subida empinada a pie.",
   2779: "{0}, una subida empinada",
   2780: "subida empinada, {0}",
+  2781: "A pie por una ladera empinada",
+  2782: "Este camino incluye {0} a pie cruzando una ladera empinada.",
+  2783: "{0}, cruzando una ladera empinada",
+  2784: "cruzando una ladera empinada, {0}",
 };

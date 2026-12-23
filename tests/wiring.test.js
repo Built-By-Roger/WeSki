@@ -58,8 +58,9 @@ describe('main.js is wired to the tested modules', () => {
     expect(main).toContain('nav.over=overWarning(S.resort,r,S.maxDiff,fmtDist)');
     expect(main).toContain('nav.trap=deadEndWarning(r)');
     expect(main).toContain('nav.steep=climbWarning(r,fmtDist)');
-    expect(part('function sheetSteps(')).toContain('[S.nav.over,S.nav.trap,S.nav.steep,S.nav.wayOn]');
-    expect(part('function renderChrome(')).toContain('[nav.over,nav.trap,nav.steep,nav.arrived?null:nav.wayOn]');
+    expect(main).toContain('nav.across=acrossWarning(r,fmtDist)');
+    expect(part('function sheetSteps(')).toContain('[S.nav.over,S.nav.trap,S.nav.steep,S.nav.across,S.nav.wayOn]');
+    expect(part('function renderChrome(')).toContain('[nav.over,nav.trap,nav.steep,nav.across,nav.arrived?null:nav.wayOn]');
     expect(part('function sheetSteps(')).toContain('stepLevel(S.resort,s)');
   });
   it('opening the app again in a group: sharing waits for a tap, and location is asked for only then', () => {

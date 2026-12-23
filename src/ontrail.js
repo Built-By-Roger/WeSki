@@ -16,7 +16,7 @@ export function halfWidth(t) {
   return t.glade ? HALF_GLADE : HALF;
 }
 
-function inside(pts, x, y) {
+export function inside(pts, x, y) {
   let c = false;
   for (let i = 0, j = pts.length - 2; i < pts.length; j = i, i += 2) {
     const xi = pts[i], yi = pts[i + 1], xj = pts[j], yj = pts[j + 1];

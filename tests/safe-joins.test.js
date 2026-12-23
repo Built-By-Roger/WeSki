@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { Router, suggestMeetingPoint } from '../src/routing.js';
 import { phrase } from '../src/voice.js';
-import { overWarning, deadEndWarning, climbWarning } from '../src/routesteps.js';
+import { overWarning, deadEndWarning, climbWarning, acrossWarning } from '../src/routesteps.js';
 import { readFileSync } from 'node:fs';
 
 // A ski join is a straight line the map build adds where a run stops short of the next one (#657). Nobody marked or
@@ -368,8 +368,8 @@ describe('a walk of the map counts with the steepness of what goes down on it (#
     e.pts = pts; e.len = 40 * Math.hypot(100, 5);
     expect(go({ R: h.R, router: new Router(h.R, h.router.geo) }, 0).over).toEqual([]);
   });
-  it('is not judged when it is no longer than a run is wide', () => {
-    expect(walked(path(24, slope(30)), 0).over).toEqual([]);
+  it('is not judged when it is only a few steps long', () => {
+    expect(walked(path(18, slope(30)), 0).over).toEqual([]);
   });
 });
 
@@ -389,7 +389,7 @@ describe('a steep climb on foot is said in plain words (#657)', () => {
     expect(walk(60, 30).over).toEqual([]);
   });
   it('is not said of a gentle climb, of a walk down, or of a few steps', () => {
-    for (const r of [walk(60, 18), walk(60, -30, 3), walk(24, 30)]) {
+    for (const r of [walk(60, 18), walk(60, -30, 3), walk(18, 30)]) {
       expect(r.steepUp).toBe(0);
       expect(climbWarning(r, metres)).toBe(null);
     }
@@ -411,6 +411,76 @@ describe('a steep climb on foot is said in plain words (#657)', () => {
     const say = (s) => phrase({ kind: 'walk', dist: 60, ...s }, (m) => `${m} metres`);
     expect(say({ steepUp: 60 })).toBe('walk 60 metres, a steep climb');
     expect(say({ steepUp: 0 })).toBe('walk 60 metres');
+  });
+});
+
+describe('a made-up walk across a steep slope (#657)', () => {
+  /** Two green runs joined by a walk of `len` metres that keeps its height, on ground that falls to the side. */
+  const face = (len, deg, { mapped = false, fall = 0, round = false } = {}) => {
+    const h = hill(len, (s) => s * Math.tan((fall * Math.PI) / 180), { detour: round, width: 150 }), e = h.R.graph.edges[1], flat = h.router.geo.elev;
+    e.k = 'w'; e.bi = true;
+    if (mapped) { e.pts = [0, 0, 0, -len / 2, 0, -len]; }
+    return new Router(h.R, { elev: (x, y) => flat(x, y) + (y <= 0 && y >= -len ? x * Math.tan((deg * Math.PI) / 180) : 0) });
+  };
+  const trip = (r, max = 0) => r.route({ node: 0 }, { node: 3 }, upTo(max));
+  const metres = (m) => `${Math.round(m)} m`;
+  it('is told to a green and a blue skier with its length, though it keeps its height', () => {
+    for (const max of [0, 1]) {
+      const r = trip(face(60, 33), max);
+      expect(r.steps[1].kind).toBe('walk');
+      expect(r.steps[1].across).toBeCloseTo(60, 0);
+      expect(acrossWarning(r, metres)).toEqual({ title: 'On foot across a steep slope', text: 'This way includes 60 m on foot across a steep slope.' });
+      expect(r.over).toEqual([]);   // no run or join above the limit
+    }
+  });
+  it('is told to a black skier only where the ground is steeper than black', () => {
+    expect(trip(face(60, 33), 2).across).toBe(0);
+    expect(trip(face(60, 38), 2).across).toBeCloseTo(60, 0);
+    expect(trip(face(60, 38), 3).across).toBe(0);
+  });
+  it('is not told below 30 degrees', () => {
+    const r = trip(face(60, 28));
+    expect(r.across).toBe(0);
+    expect(acrossWarning(r, metres)).toBe(null);
+  });
+  it('is not told of a path of the map, which is cut into the slope', () => {
+    expect(trip(face(60, 38, { mapped: true })).across).toBe(0);
+  });
+  it('is told both ways round', () => {
+    expect(face(60, 33).route({ node: 2 }, { node: 1 }, upTo(0)).across).toBeCloseTo(60, 0);
+  });
+  it('is not told twice: what falls or climbs steeply is told as that', () => {
+    const down = trip(face(60, 33, { fall: 30 })), up = trip(face(60, 33, { fall: -30 }));
+    expect(down.over).toHaveLength(1);
+    expect(down.across).toBe(0);
+    expect(up.steepUp).toBeCloseTo(60, 0);
+    expect(up.across).toBe(0);
+  });
+  it('is left for a way round that is a little longer', () => {
+    expect(kinds(trip(face(60, 20, { round: true })))).toContain('walk');
+    expect(kinds(trip(face(60, 33, { round: true })))).not.toContain('walk');
+  });
+  it('is judged from 20 m on, a mapped path and a ski join from 25 m', () => {
+    expect(trip(face(22, 33)).across).toBeCloseTo(22, 0);
+    expect(trip(face(18, 38)).across).toBe(0);
+    expect(trip(face(22, 0, { fall: 36 })).over).toHaveLength(1);
+    expect(trip(face(22, 0, { fall: 36, mapped: true })).over).toHaveLength(0);
+  });
+  it('is not told of the part inside a building, as between two lifts of one station', () => {
+    const station = (y0, y1) => { const r = face(60, 33); r.resort.buildings = [{ pts: [-10, y0, 10, y0, 10, y1, -10, y1] }]; return trip(r).across; };
+    expect(station(5, -65)).toBe(0);
+    expect(station(5, -30)).toBeCloseTo(30, 0);
+    expect(station(300, 200)).toBeCloseTo(60, 0);
+  });
+  it('of 20 to 25 m is told only where it falls steeper than a blue run', () => {
+    expect(trip(face(22, 0, { fall: 18 })).over).toHaveLength(0);
+    expect(trip(face(22, 0, { fall: 26 })).over).toHaveLength(1);
+    expect(trip(face(30, 0, { fall: 18 })).over).toHaveLength(1);
+  });
+  it('is spoken with the step', () => {
+    const say = (s) => phrase({ kind: 'walk', dist: 60, steepUp: 0, ...s }, (m) => `${m} metres`);
+    expect(say({ across: 60 })).toBe('walk 60 metres, across a steep slope');
+    expect(say({ across: 0 })).toBe('walk 60 metres');
   });
 });
 

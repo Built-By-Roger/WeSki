@@ -1,7 +1,7 @@
 // Directions over the verified network: trails (downhill, or a short way back up), lifts,
 // walking connections and short cut-acrosses between neighbouring trails. Honors the skier's maximum difficulty and confirmed closures.
 import { nearestOnLine, lineLength, sliceLine } from './geo.js';
-import { halfWidth } from './ontrail.js';
+import { halfWidth, inside } from './ontrail.js';
 
 export const DIFF_NAMES = ['Green', 'Blue', 'Black', 'Double black'];
 const SKI_SPEED = [6, 8, 7, 5];     // m/s by difficulty (harder terrain is skied slower)
@@ -55,6 +55,8 @@ const ROUGH_MAX = 5;         // a gully or ridge this far off the straight line 
 // Nobody marked or checked the ground under them, so each is judged by the terrain along its whole line.
 const JOIN_STEEP = [14, 22, 35, 45];   // steepest degrees that go with a green, blue, black and double black skier
 const JOIN_FREE = 25;        // shorter than this is the width of a run: not judged
+const WALK_FREE = 20;        // the same for a straight walk the build made up
+const WALK_ACROSS = 30;      // degrees of ground such a walk may cross: a path of the map is cut into the slope, this is not
 const JOIN_TOLD = 50;        // longer than this it is a step of its own in the directions
 const JOIN_NEAR = 150;       // as far as the build joins a lift end to a run: a longer one is not used above the skier's limit
 const JOIN_BLUE = 300;       // but a blue one stays open to a green skier up to here, or between two pieces of one run
@@ -200,7 +202,9 @@ export class Router {
   /** What goes down on a walking path, along its bends, forwards (fall) and backwards (rise): the metres of it above each level. */
   _path(e) {
     if (e.path) return e.path;
-    if (e.len < JOIN_FREE) return (e.path = { fall: [0, 0, 0, 0], rise: [0, 0, 0, 0] });
+    const made = e.k === 'w' && e.pts.length === 4;   // straight from end to end, so made up: the build gives a path of the map a point every 12 m
+    const none = () => [0, 0, 0, 0];
+    if (e.len < (made ? WALK_FREE : JOIN_FREE)) return (e.path = { fall: none(), rise: none(), across: [none(), none()] });
     const total = lineLength(e.pts), parts = Math.max(1, Math.ceil(total / 8)), z = [];
     if (this.geo) for (let i = 0, k = 0, at = 0; i <= parts; i++) {
       const want = (total * i) / parts;
@@ -209,14 +213,37 @@ export class Router {
       const f = d ? Math.min(1, (want - at) / d) : 0;
       z.push(this.geo.elev(e.pts[k] + (e.pts[k + 2] - e.pts[k]) * f, e.pts[k + 1] + (e.pts[k + 3] - e.pts[k + 1]) * f));
     } else z.push(this.nodes[e.a][2], this.nodes[e.b][2]);
-    const n = z.length - 1, span = Math.min(3, n), piece = e.len / n, path = { fall: [0, 0, 0, 0], rise: [0, 0, 0, 0] };
+    const n = z.length - 1, span = Math.min(3, n), piece = e.len / n, path = { fall: none(), rise: none(), across: [none(), none()] };
     const fall = new Array(n).fill(0), rise = new Array(n).fill(0);   // the steepest 24 m each piece is part of
     for (let i = 0; i + span <= n; i++) {
       const g = steepest(z.slice(i, i + span + 1), (span * (total || e.len)) / n);
       for (let k = i; k < i + span; k++) { fall[k] = Math.max(fall[k], g.fall); rise[k] = Math.max(rise[k], g.rise); }
     }
     for (let k = 0; k < n; k++) for (let l = 0; l < 4; l++) { if (fall[k] > l) path.fall[l] += piece; if (rise[k] > l) path.rise[l] += piece; }
+    if (e.len < JOIN_FREE) { path.fall[0] = path.fall[1]; path.rise[0] = path.rise[1]; }   // a bank of a few steps: only where it is steeper than blue
+    if (made && this.geo) this._across(e, n, span, (k, l) => {
+      // told once: not where the walk itself falls above the level or climbs steeply, forwards and backwards
+      if (fall[k] <= l && rise[k] <= 1) path.across[0][l] += piece;
+      if (rise[k] <= l && fall[k] <= 1) path.across[1][l] += piece;
+    });
     return (e.path = path);
+  }
+
+  /** Calls found(piece, level) for each piece of a straight walk on ground too steep to cross at that level (24 m windows). */
+  _across(e, n, span, found) {
+    const [x0, y0, x1, y1] = e.pts, h = 7, z = (x, y) => this.geo.elev(x, y), ground = [], indoors = [];
+    for (let k = 0; k < n; k++) {
+      const x = x0 + ((x1 - x0) * (k + 0.5)) / n, y = y0 + ((y1 - y0) * (k + 0.5)) / n;
+      // the terrain knows no floors: inside a station it shows the slope the house stands on
+      indoors.push((this.resort.buildings ?? []).some((b) => b.pts && inside(b.pts, x, y)));
+      ground.push((Math.atan(Math.hypot(z(x + h, y) - z(x - h, y), z(x, y + h) - z(x, y - h)) / (2 * h)) * 180) / Math.PI);
+    }
+    for (let k = 0; k < n; k++) {
+      if (indoors[k]) continue;
+      let deg = 0;
+      for (let i = Math.max(0, k - span + 1); i <= Math.min(k, n - span); i++) deg = Math.max(deg, ground.slice(i, i + span).reduce((a, b) => a + b, 0) / span);
+      JOIN_STEEP.forEach((max, l) => { if (deg >= WALK_ACROSS && deg > max) found(k, l); });
+    }
   }
 
   /** Effort of crossing open ground along a profile, in the given direction. */
@@ -344,7 +371,9 @@ export class Router {
       const steep = this._path(e)[rev ? 'rise' : 'fall'].map((m) => (m * len) / (e.len || 1)), max = opts.maxDiff ?? 3;
       const hard = [0, 1, 2, 3].map((i) => steep[max + i] ?? 0);
       const extra = hard.reduce((sum, m, i) => sum + ((m - (hard[i + 1] ?? 0)) * (this._penalty(i + 1) - 1)) / SKI_SPEED[Math.min(3, max + i + 1)], 0);
-      return { t, c: t + extra, up, band: -1, lvl: steep.filter((m) => m > 0).length, hard };
+      // across a slope steeper than the skier's level: a way round is worth as much as round a run one level too hard
+      const across = ((this._path(e).across[rev ? 1 : 0][max] ?? 0) * len) / (e.len || 1), avoid = (across * (this._penalty(1) - 1)) / SKI_SPEED[Math.min(3, max + 1)];
+      return { t, c: t + extra + avoid, up, band: -1, lvl: steep.filter((m) => m > 0).length, hard, across };
     }
     if (e.k === 'v') {
       const key = (opts.tol || 'normal') + (rev ? 'r' : 'f');
@@ -686,7 +715,7 @@ export class Router {
     const push = (kind, name, ref, d, len, m, seg, lvl = d < 0 ? -1 : this.level(ref)) => {
       const last = steps[steps.length - 1], end = [seg[seg.length - 2], seg[seg.length - 1]];
       if (last && last.kind === kind && last.name === name && last.d === d && last.lvl === lvl) { last.dist += len; last.hard += m.hard?.[0] ?? len; last.time += m.t; last.climb += m.up; last.grade = Math.max(last.grade, m.band); last.end = end; }
-      else steps.push({ kind, ref, name, d, lvl, dist: len, hard: m.hard?.[0] ?? len, steepUp: 0, time: m.t, climb: m.up, grade: m.band, start: [seg[0], seg[1]], end, i0: at });
+      else steps.push({ kind, ref, name, d, lvl, dist: len, hard: m.hard?.[0] ?? len, steepUp: 0, across: 0, time: m.t, climb: m.up, grade: m.band, start: [seg[0], seg[1]], end, i0: at });
     };
     for (const part of parts) {
       if (part.hop) {
@@ -734,6 +763,7 @@ export class Router {
       }
       else { walk.push(seg.slice()); push('walk', null, -1, ...told); }
       if (m.far) steps[steps.length - 1].far = true;   // told as not confirmed
+      steps[steps.length - 1].across += m.across ?? 0;
       if (e.k === 'w' || (e.k === 'x' && m.up > 1)) steps[steps.length - 1].steepUp += (this._path(e)[rev ? 'fall' : 'rise'][1] * len) / (e.len || 1);
     }
     // Fold tiny leftover fragments into their neighbours so the list reads cleanly.
@@ -748,8 +778,9 @@ export class Router {
       s.turn = i ? turnAt(pts, s.i0) : 0;   // degrees, + = right, - = left
     });
     const over = list.filter((s) => s.over), steepUp = list.reduce((sum, s) => sum + s.steepUp, 0);   // metres climbed on foot steeper than a blue run
+    const across = list.reduce((sum, s) => sum + s.across, 0);   // metres on foot across ground steeper than the skier's level
     const last = parts.filter(Array.isArray).at(-1), noWayOut = !!last && this._noWayOut(last[0], last[2], opts);
-    return { ok: true, time, dist, pts, walk, steps: list, vertDown, vertUp, climb, steepUp, over, hard, noWayOut, overNow: !!list[0]?.over && !!list[0].name };   // a join ahead is not where the skier stands
+    return { ok: true, time, dist, pts, walk, steps: list, vertDown, vertUp, climb, steepUp, across, over, hard, noWayOut, overNow: !!list[0]?.over && !!list[0].name };   // a join ahead is not where the skier stands
   }
 
   _z(e, along) {

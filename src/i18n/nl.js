@@ -1110,4 +1110,8 @@ export default {
   2778: "Deze route bevat {0} steil klimmen te voet.",
   2779: "{0}, een steile klim",
   2780: "steile klim, {0}",
+  2781: "Te voet over een steile helling",
+  2782: "Deze route bevat {0} te voet dwars over een steile helling.",
+  2783: "{0}, dwars over een steile helling",
+  2784: "dwars over een steile helling, {0}",
 };

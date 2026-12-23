@@ -1617,4 +1617,8 @@ export default {
   2778: "This way includes {0} of steep climbing on foot.",
   2779: "{0}, a steep climb",
   2780: "steep climb, {0}",
+  2781: "On foot across a steep slope",
+  2782: "This way includes {0} on foot across a steep slope.",
+  2783: "{0}, across a steep slope",
+  2784: "across a steep slope, {0}",
 };

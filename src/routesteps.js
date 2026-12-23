@@ -42,6 +42,11 @@ export function climbWarning(r, fmtDist) {
   return r.steepUp >= 1 ? { title: 'Steep climb on foot', text: `This way includes ${fmtDist(r.steepUp)} of steep climbing on foot.` } : null;
 }
 
+/** Said when a walk of our own keeps its height across ground steeper than the skier's level: a slip goes far there. */
+export function acrossWarning(r, fmtDist) {
+  return r.across >= 1 ? { title: 'On foot across a steep slope', text: `This way includes ${fmtDist(r.across)} on foot across a steep slope.` } : null;
+}
+
 /** Warning shown before the start when the only way on from the destination to a lift is above the limit (#665):
  *  w is Router.wayOn() for the destination. null when the way on stays within the limit or there is none. */
 export function wayOnWarning(R, w, maxDiff, fmtDist) {
