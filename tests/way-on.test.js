@@ -18,7 +18,7 @@ const map = (withPath) => {
   ].map((e) => ({ ...e, pts: [...nodes[e.a].slice(0, 2), ...nodes[e.b].slice(0, 2)] }));
   return {
     trails: [{ id: 0, name: 'Meadow', d: 0 }, { id: 1, name: 'Wall', d: 2 }, { id: 2, name: 'Path', d: 0 }],
-    lifts: [{ id: 0, name: 'Summit Chair', dur: 400 }], graph: { nodes, edges },
+    lifts: [{ id: 0, name: 'Summit Chair', dur: 400 }], graph: { nodes: nodes.map((n) => [...n]), edges },
   };
 };
 const metres = (m) => `${Math.round(m)} m`;
@@ -90,6 +90,14 @@ describe('the way on from a destination (#665)', () => {
     expect(two('chair')).toEqual(['Wall']);
     expect(two('gondola')).toEqual([]);
     expect(two('chair', 5)).toEqual([]);                                        // nearly level: a link, as Park City's Flatiron
+  });
+  it('the warning stays when the only way on ends at the top of a two-way chair', () => {
+    const M = map(false);                                                       // Hut's black run now ends at the chair's top
+    M.graph.nodes[2][2] = 1450; M.graph.edges.splice(1, 1);
+    M.lifts[0].kind = 'chair'; M.graph.edges[0].bi = true; M.graph.edges[1].b = 1;
+    const w = new Router(M).wayOn({ node: 2 }, green);
+    expect(w.over.map((s) => s.name)).toEqual(['Wall']);
+    expect(wayOnWarning(M, w, 0, metres).text).toContain('Wall');
   });
   it('the panel keeps the warning at the destination, where the skier has to leave', () => {
     expect(readFileSync('src/main.js', 'utf8')).toMatch(/if \(nav\.wayOn && r\) html \+=/);

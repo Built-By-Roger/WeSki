@@ -367,7 +367,12 @@ export class Router {
    */
   wayOn(place, opts = {}) {
     const r = this._withinClimb(place, { anyLift: true }, opts);
-    if (!r.ok || !r.over.length) return r.ok ? r : null;
+    if (!r.ok) {
+      // only the top of a chairlift is left: still no easy way on, but the runs to it must not go unsaid
+      const top = this._withinClimb(place, { anyLift: true, chairTops: true }, opts);
+      return top.ok ? top : null;
+    }
+    if (!r.over.length) return r;
     // the quickest way can take a short harder run where a long easy one goes round: ask once more for that one
     const easy = this._withinClimb(place, { anyLift: true }, { ...opts, within: true });
     const walk = easy.ok ? easy.steps.reduce((n, s) => n + (s.kind === 'walk' || s.kind === 'offwalk' ? s.dist : 0), 0) : 0;
@@ -478,10 +483,10 @@ export class Router {
       });
     } else if (to.anyLift) {
       // any lift that is not closed: its bottom station, or either end of a two-way one. Not the top of a two-way chair
-      // (unless it is nearly level): few let skiers ride down, so it is no easy way on.
+      // (unless it is nearly level): few let skiers ride down, so it counts only when wayOn() finds nothing else.
       for (const e of this.edges) {
         if (e.k !== 'l' || this.blocked(e, opts)) continue;
-        for (const n of e.bi && !this.chairDown(e) ? [e.a, e.b] : [e.a]) {
+        for (const n of e.bi && (to.chairTops || !this.chairDown(e)) ? [e.a, e.b] : [e.a]) {
           const at = settled[n]?.[0];
           if (at) offer({ at, cost: at.c, up: at.up, tail: null });
         }
