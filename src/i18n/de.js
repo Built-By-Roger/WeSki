@@ -1075,4 +1075,7 @@ export default {
   2721: "Zu viele Anmeldungen aus diesem Netz. Versuch es in einer Stunde wieder.",
   2722: "E-Mail",
   2723: "Nicht namentlich auf der Pistenliste des Skigebiets",
+  2724: "Der Weg von dort weiter ist über deinem Limit {0}",
+  2725: "Von dort bis zum nächsten Lift enthält der Weg {0} über deinem Limit: {1}.",
+  2726: "Achtung: Der Weg von {0} weiter ist über deinem Limit.",
 };

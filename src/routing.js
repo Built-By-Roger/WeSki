@@ -330,6 +330,16 @@ export class Router {
     return free.ok ? { ok: false, reason: 'no_route_closures' } : res;
   }
 
+  /**
+   * The easiest way on from a place (a destination) to a lift the skier can ride, with the same limit, closures and
+   * uphill setting as a route (#665). Returns the route there ({ok, over, steps, ...} as route() gives), or null when
+   * the place is off the network or no lift can be reached. over is empty when the way on stays within the limit.
+   */
+  wayOn(place, opts = {}) {
+    const r = this._withinClimb(place, { anyLift: true }, opts);
+    return r.ok ? r : null;
+  }
+
   _withinClimb(from, to, opts) {
     const cap = (TOLERANCE[opts.tol] || TOLERANCE.normal).cap, quickest = this._route(from, to, opts, 'quick');
     if (!quickest.ok || quickest.climb <= cap) return quickest;
@@ -366,7 +376,7 @@ export class Router {
     // Riding a lift: the route starts where it lets you off (falls back to your position if the lift is unknown).
     const ride = from.lift != null ? this.edges.findIndex((e) => e.k === 'l' && e.r === from.lift) : -1;
     const sFrom = ride >= 0 || from.node != null ? null : this._snaps(from.x, from.y, NEAR_START, WALK_MAX);
-    const sTo = to.node == null || to.node < 0 ? this._snaps(to.x, to.y, NEAR_START, WALK_MAX) : null;
+    const sTo = !to.anyLift && (to.node == null || to.node < 0) ? this._snaps(to.x, to.y, NEAR_START, WALK_MAX) : null;
     if (sFrom && !sFrom.length) return { ok: false, reason: 'from_off_network' };
     if (sTo && !sTo.length) return { ok: false, reason: 'to_off_network' };
     const heap = new Heap();
@@ -432,6 +442,15 @@ export class Router {
         via(e.a, this.leg(e, false, s.along, opts), 0);
         via(e.b, this.leg(e, true, e.len - s.along, opts), e.len);
       });
+    } else if (to.anyLift) {
+      // any lift that is not closed: its bottom station, or either end of a two-way lift
+      for (const e of this.edges) {
+        if (e.k !== 'l' || this.blocked(e, opts)) continue;
+        for (const n of e.bi ? [e.a, e.b] : [e.a]) {
+          const at = settled[n]?.[0];
+          if (at) offer({ at, cost: at.c, up: at.up, tail: null });
+        }
+      }
     } else if (settled[to.node]) end = { at: settled[to.node][0], up: settled[to.node][0].up, tail: null };
     if (!end) return { ok: false, reason: 'no_route' };
     if (least) return { ok: true, climb: end.up };
