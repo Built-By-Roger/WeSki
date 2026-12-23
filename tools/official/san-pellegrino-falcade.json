@@ -59,6 +59,26 @@
    "source": "skiareasanpellegrino.it piste page: description 'Innamorati, Difficoltà: Rossa/Blu' (the status table shows blue)",
    "date": "2026-12-22",
    "method": "where the resort gives a run two colours, the harder is kept; one read is enough for a harder change"
+  },
+  {
+   "run": "Raccordo Panoramica - Le Buse",
+   "from": 1,
+   "to": 2,
+   "way": "617939425",
+   "source": "the resort's own piste map 2026-27 (skiareasanpellegrino.it, SKI-MAP-2027)",
+   "date": "2026-12-23",
+   "method": "line colour on the map read by eye, placed by the lifts and Malga Le Buse; the name is OpenStreetMap's, not the resort's",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the map image, not told the first reading or our colours",
+    "date": "2026-12-23",
+    "read": "the line beside Malga Le Buse is red along its length, the continuation of 26, down to the meeting point by Rif. Gigio Picol (sure)"
+   }
   }
- ]
+ ],
+ "way_ratings": {
+  "617939425": 2
+ },
+ "way_ratings_note": "The status table names only 26 Panoramica (red). The resort's 2026-27 map draws this branch, from Panoramica past the west side of Malga Le Buse down to the Le Buse base, as the red continuation of 26"
 }
