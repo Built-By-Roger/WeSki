@@ -473,5 +473,6 @@ resort's own map or list for `weinebene`, `bad-kleinkirchheim`, `turracher-hohe`
 
 Being checked now on `claude/hand-check-aerial`, claimed 2026-12-22: live mountains with no ratings file on any branch, one
 at a time, best known and most runs first (ratings files only, maps not rebuilt yet): Wolf Creek (`wolf-creek`, done), Klínovec
-(`skiareal-klinovec`), Dollar Mountain (`sun-valley-dollar-mountain`), Phoenix Park (`pheonix-park`), Geilo
-(`geilo-viken-5acf20`).
+(`skiareal-klinovec`, stays as live, no permitted source: klinovec.cz refuses automated requests, neklid.cz's robots.txt bars all, the partner resort shows only an Intermaps plan), Dollar Mountain (`sun-valley-dollar-mountain`, done), Phoenix Park
+(`pheonix-park`, stays as live, not checked: the resort's site phoenixhnr.co.kr is blocked from the session's network), Geilo
+(`geilo-viken-5acf20`, done).

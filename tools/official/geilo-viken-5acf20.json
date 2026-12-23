@@ -1,0 +1,38 @@
+{
+ "source": "the resort's run list with grades (skigeilo.no/webkamera-og-vaer: Meget lett, Lett, Middels, Krevende), the same colours on its trail map of 11-24 (SkiGeilo Alpinkart SKILT A3, linked on that page)",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Bjødnaløypa": 0,
+  "Kikutløypa": 0,
+  "Trollbakken": 0,
+  "Trollklubben": 0,
+  "Davidløypa": 1,
+  "Eivaløypa": 1,
+  "Guroløypa": 1,
+  "Toneløypa": 1,
+  "Asleløypa": 2,
+  "Eventyrløypa": 2,
+  "Hallingen": 2,
+  "Randiløypa": 2
+ },
+ "way_ratings": {
+  "574089398": 2,
+  "574089397": 1
+ },
+ "way_ratings_note": "Vestlialøypa (53) is one line in the list (Middels, red). The trail map draws it red from the top to the crossing with Eivaløypa (52) and blue below, with a sign of its own in each colour. Our map is cut at that crossing: 574089398 is the red part above, 574089397 the blue part below",
+ "runs_note": "Every run agrees with the live map except Bjødnastigen (see held_changes). The red line beside Toneløypa (65) on the map is the terrain park, not the run",
+ "held_changes": [
+  {
+   "run": "Bjødnastigen",
+   "way": 1536589024,
+   "from": 1,
+   "to": 0,
+   "source": "run list 50: Meget lett; trail map: green 50",
+   "date": "2026-12-23",
+   "method": "not applied: easier, waits for the rebuild and a second reading"
+  }
+ ],
+ "not_on_map_note": "Neither list nor map shows the unnamed links 574089404 (black on our map, between Asleløypa and Hallingen) and 574089391. They keep the live rating",
+ "changes": []
+}
