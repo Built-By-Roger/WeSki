@@ -676,10 +676,10 @@ Files whose `source` text mentions it (as replaced or not used; Sillian still re
 - weinebene
 - zauchensee-flachauwinkl: also `left_untraced_note`
 
-### The 44 waiting maps that must go live directly before the four branches are merged
+### The 47 waiting maps that must go live directly before the four branches are merged
 
 Checked 2026-12-23. The branches' list entries describe these rebuilt maps, so the pull request's checks fail until they
-are live, and main's checks fail from then until the merge. Order, once the owner has said yes: push the 44, run the
+are live, and main's checks fail from then until the merge. Order, once the owner has said yes: push the 47, run the
 checks again, merge at once. With these builds the resorts and connections tests passed on the trial merge
 (cranmore-mountain and kals-matrei were added after it; cranmore passed both tests alone on ne2).
 
@@ -693,7 +693,7 @@ checks again, merge at once. With these builds the resorts and connections tests
 | brunni-holzegg-rotenflue | ny | 445f103c6d1e | preview/data | 405473f2abee |
 | burchen-torbel | ne2 | a88d18a69c73 | preview/data | 75f744536b02 |
 | coronet-peak | ne2 | f376bca5cc63 | preview/data | b7c85e83011d |
-| cranmore-mountain | ne2 | f1ebaaeb1cb1 | preview/saved | no build id (file of 2026-11-24) |
+| cranmore-mountain | ne2 | f1ebaaeb1cb1 | preview/saved | 85fc017e487f (file of 2026-11-24) |
 | eaglecrest | ne1 | 6caf3307bd3b | preview/data | a2013d1ab45e |
 | embergeralm | ne2 | c3401ce0910f | preview/saved | 315056dedb7d |
 | espace-cambre-d-aze | ne2 | dcd6c5019bb6 | preview/data | a8bc7947283c |
@@ -706,7 +706,7 @@ checks again, merge at once. With these builds the resorts and connections tests
 | hafjell | ne2 | d5a704c7b3ce | preview/data | 64dd06e807f3 |
 | hemavan | ne1 | 7a9f9ec17d88 | preview/data | 75c64471d2ed |
 | heuberg-arena-walmendingerhorn | ne1 | 548aca71b988 | preview/data | c34fbeafbda0 |
-| hochkossen-unterberghorn | ny | 2c8deb3e1702 | preview/data | e284048d92fc |
+| hochkossen-unterberghorn | ny | 2c8deb3e1702 | preview/saved | e284048d92fc |
 | hornerbahn-bolsterlang | ny | 66796b8997de | preview/data | 87bb24313a21 |
 | kals-matrei | ne1 | ea98032aa5d9 | preview/saved | d632f6b6f9b4 |
 | kiroro | ne2 | c339bd1147d6 | preview/saved/kiroro-c339 | 13ed461f2915 |
@@ -722,18 +722,18 @@ checks again, merge at once. With these builds the resorts and connections tests
 | planai-hochwurzen | ne1 | 54bdfad9bffa | preview/saved | d24116efe045 |
 | resort-hebei-504760 | ny | 3fbc7b1710c1 | preview/saved | 8bb801bebe74 |
 | resort-leningrad | ny | a810c5d7fa63 | preview/data | 9637bd21065c |
-| roc-d-enfer | ne2 | 6199d5b6ff80 | preview/data | be922aa65716 |
+| roc-d-enfer | ne2 | 6199d5b6ff80 | preview/saved | be922aa65716 |
 | saas-fee | aerial | 0aa5bec6b584 | preview/saved/saas-fee-metro | dc8a93430ee1 |
 | selwyn-snow | ny | 75e5d33d2a3a | preview/saved | 02519ee169c6 |
 | shymbulak | ny | bb9f7f179ba3 | preview/data | 848300bb1f7c |
 | skiarena-steibis | ny | f93e13f63a9c | preview/data | 5b19298c7061 |
 | szczyrk-mountain | ne1 | 8d61ff4e472d | preview/saved | aaae6d876167 |
-| yongpyong | ne2 | 2a0b89de6ee3 | preview/saved | 9cc13ced014e |
+| yongpyong | ne2 | 2a0b89de6ee3 | preview/saved | 23e487ded755 |
 | wolf-creek | ne1 | 367d76137149 | preview/data | ecde69c5b8ee |
 | powder-mountain | ne1 | d71429983cbf | preview/data | c000fdf4112b |
 | snowbasin | ny | 517da7304c7b | preview/data | 5e06e8596db9 |
 
-Compared with live again on 2026-12-23, 14:55 UTC, run by run and lift by lift on all fields. Only the tubing lifts hidden on
+Compared with live again on 2026-12-23, 14:55 and 21:15 UTC, run by run and lift by lift on all fields. Only the tubing lifts hidden on
 live today were missing: Selwyn has the hide (ny), Szczyrk and Le Semnoz got it (new builds above; Le Semnoz's Remonte Luge
 is still shown on live). No level is lower than live beyond the list of nineteen pieces below, plus Furano's 952153903, which is
 harder.
