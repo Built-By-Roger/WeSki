@@ -1,0 +1,25 @@
+{
+ "source": "the resort's own ski info with list and map, winter 2024/25 (skigastein.com, BB-Gastein-Ski-Info-T2-2024-25-de_WEB.pdf)",
+ "fetched": "2026-12-23",
+ "scheme": "colour",
+ "runs": {
+  "Familien": 1,
+  "Heimalm": 2,
+  "Schachenbauer": 2,
+  "Standard": 2,
+  "Toni-Sailer-Strecke": 3,
+  "Toni-Sailer-Strecke / Zirbenweg": 3,
+  "Verbindungsweg": 1
+ },
+ "numbers": {
+  "B1": 1,
+  "B2": 2,
+  "B3": 3,
+  "B4": 2,
+  "B5": 2,
+  "B6": 3
+ },
+ "runs_note": "Every run on the list agrees with live. The Verbindungsweg is not on the list; the map draws the way between the two chairlifts blue, as on live",
+ "not_on_map_note": "B6 Steindobel (black) is on the resort's list and map and not on ours: add it at the rebuild if its line is mapped",
+ "changes": []
+}
