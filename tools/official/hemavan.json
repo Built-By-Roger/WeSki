@@ -63,7 +63,39 @@
     "by": "independent reader agent given only the map",
     "date": "2026-12-22"
    }
+  },
+  {
+   "run": "Hotellstråket",
+   "from": 1,
+   "to": 0,
+   "way": "1359118925",
+   "source": "Hemavan's own piste map, December 2026 (hemavan.nu/pistkartor): 23 Hotellstråket, green in the list and on the drawing.",
+   "date": "2026-12-22",
+   "method": "eye",
+   "first_read_by": "hand-check session (PR #641)",
+   "second_read": {
+    "to": 0,
+    "by": "independent reader agent given only the map",
+    "date": "2026-12-22"
+   }
   }
  ],
- "runs_note": "Hand check 2026-12-22: all 40 runs of the new map are here; the 24 rated before all agree with it. Mortsen (red above, blue below) and Snobben (black above, blue below) carry two colours: the harder is kept for the whole run. Hotellstråket is green on the map, blue in OpenStreetMap (same level in directions). New and not in OpenStreetMap: lift Syterliften with run Syterbacken. The unnumbered lit red line from the gondola top to Snobben has no name on the map."
+ "runs_note": "Hand check 2026-12-22: all 40 runs of the new map are here; the 24 rated before all agree with it. Mortsen (red above, blue below) and Snobben (black above, blue below) carry two colours: the harder is kept for the whole run. Hotellstråket is green on the map, blue in OpenStreetMap (same level in directions). New this winter: lift Syterliften with run Syterbacken; OpenStreetMap has both since 2026-12-16, with Sytervyn, Woodstock and Västlöpan redrawn as on the resort's map, so the map was widened to the west. Syterskogen and Norrskogen are the resort's forest areas (its map marks them as forest skiing, with no colour): shown as the ungroomed areas OpenStreetMap has. The links called Transportsträcka have no rating of their own on the map. The unnumbered lit red line from the gondola top to Snobben has no name on the map.",
+ "lifts": [
+  "Syterliften",
+  "Lämmeltåget",
+  "Solkattsliften",
+  "Hemavan Gondol",
+  "Lillprinsen",
+  "Kungsliften",
+  "Länken",
+  "Lilla Lämmeln",
+  "Centrumliften",
+  "Fjällforsliften"
+ ],
+ "lifts_source": "the lift list printed on the same map",
+ "keep_live": {
+  "1360834042": 1
+ },
+ "keep_live_note": "Way 1360834042, the transport track to the cabins: OpenStreetMap made it easier on 2026-12-16 (blue to green). The resort's map draws transport tracks as green dashes with no rating, so it keeps the blue of the live map."
 }

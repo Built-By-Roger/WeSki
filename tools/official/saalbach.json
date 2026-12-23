@@ -1,11 +1,11 @@
 {
- "source": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn interactive piste map (winter.intermaps.com, linked from saalbach.com)",
- "fetched": "2026-12-20",
+ "source": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn's own printed piste map, winter 2026-27 (copy at skimap.org, map 43838), read 2026-12-22: every run number with the colour of its disc and line. It prints numbers and no run names: the names are OpenStreetMap's. Read twice, the second time by a reader who had not seen the first reading; both agree on all 155 numbers",
+ "fetched": "2026-12-22",
  "scheme": "colour",
  "runs": {},
  "blue_black": [],
  "numbers": {
-  "01": 2,
+  "1": 2,
   "1a": 3,
   "1b": 3,
   "1c": 1,
@@ -236,12 +236,12 @@
   "Übungslift Viehhofen",
   "Übungslift Vorderglemm"
  ],
- "lifts_source": "winter.intermaps.com/saalbach_hinterglemm_leogang_fieberbrunn/data (lifts), lift numbers removed, fetched 2026-11-22",
+ "lifts_source": "the lifts drawn on the same printed map: names as printed, without their codes. Small practice lifts carry only a code there (such as I6 at Viehhofen) and are named after their place",
  "lifts_explained": {
   "Hasenauer 8er": "the map's Hasenauerbahn",
   "Rosswald 6er": "the map's Rosswaldbahn",
-  "Maiskopf 6er": "the map's Maiskopflift (same six-seat chair: 1121 to 1189 m and 437 m long on the resort's map, 1117 to 1181 m and 447 m on ours)",
-  "Reiterkogel": "the map's Reiterkogelbahn I (D1: 1053 to 1481 m on the resort's map, 1049 to 1478 m on ours)",
+  "Maiskopf 6er": "the map's Maiskopflift (the six-seat chair at Fieberbrunn)",
+  "Reiterkogel": "the map's Reiterkogelbahn I (D1)",
   "Leos Kinderland": "children's lift in the Leogang ski school area; not named in OpenStreetMap (the map's unnamed surface lifts and carpets)",
   "Schanteilift": "left out on purpose: a separate village drag lift reached only by a ski route (see 'Getting the whole resort' in docs/ADDING_MOUNTAINS.md)",
   "zellamseeXpress Sektion I": "the gondola from Viehhofen to the Schmittenhöhe (Zell am See), the Skicircus link to a neighbouring ski area; in OpenStreetMap (way 1255225714) but not on our map, since its top is in the Schmitten area, which is not built. Owner's decision whether to add it",
@@ -260,9 +260,9 @@
    "run": "Skiroute Leogang",
    "from": 1,
    "to": 3,
-   "source": "Skicircus Intermaps piste map data (winter.intermaps.com/saalbach_hinterglemm_leogang_fieberbrunn/data, read 2026-12-20): number 213 is a ski route (Skirouten, 2.2 km); OpenStreetMap now tags this way piste:ref 213",
-   "date": "2026-12-20",
-   "method": "list"
+   "source": "Skicircus piste map 2026-27 (skimap.org 43838): number 213 is an orange dotted ski route; OpenStreetMap now tags this way piste:ref 213",
+   "date": "2026-12-22",
+   "method": "number on the map"
   },
   {
    "run": "Skiroute Eibing",
@@ -290,12 +290,84 @@
    "source": "Skicircus piste map 2026-27 (skimap.org 43838)",
    "date": "2026-12-22",
    "method": "position on the map; harder"
+  },
+  {
+   "run": "unnamed, Viehhofen",
+   "way": 1551691452,
+   "from": 1,
+   "to": 2,
+   "source": "Skicircus piste map 2026-27 (skimap.org 43838)",
+   "date": "2026-12-22",
+   "method": "position on the map; harder"
+  },
+  {
+   "run": "unnamed, Viehhofen",
+   "way": 706867997,
+   "from": 0,
+   "to": 2,
+   "source": "Skicircus piste map 2026-27 (skimap.org 43838)",
+   "date": "2026-12-22",
+   "method": "position on the map; harder"
+  },
+  {
+   "run": "Übungslift Schischule",
+   "way": 340867384,
+   "from": 1,
+   "to": 2,
+   "source": "Skicircus piste map 2026-27 (skimap.org 43838)",
+   "date": "2026-12-22",
+   "method": "position on the map; harder"
+  },
+  {
+   "run": "Skiweg Wallegghof",
+   "way": 334663620,
+   "from": 2,
+   "to": 4,
+   "source": "Skicircus piste map 2026-27 (skimap.org 43838)",
+   "date": "2026-12-22",
+   "method": "position on the map; harder"
+  },
+  {
+   "run": "Skiweg Wallegghof",
+   "way": 339627432,
+   "from": 2,
+   "to": 4,
+   "source": "Skicircus piste map 2026-27 (skimap.org 43838)",
+   "date": "2026-12-22",
+   "method": "position on the map; harder"
+  },
+  {
+   "run": "Skiweg Wallegghof",
+   "way": 339627433,
+   "from": 2,
+   "to": 4,
+   "source": "Skicircus piste map 2026-27 (skimap.org 43838)",
+   "date": "2026-12-22",
+   "method": "position on the map; harder"
   }
  ],
  "way_ratings": {
   "664986364": 4,
   "334660426": 4,
-  "1551695833": 4
+  "1551695833": 4,
+  "1551691452": 2,
+  "706867997": 2,
+  "340867384": 2,
+  "334663620": 4,
+  "339627432": 4,
+  "339627433": 4
  },
- "way_ratings_note": "2026-12-22, Skicircus piste map 2026-27 (skimap.org 43838): Drawn as orange dashed ski routes (Skiroute in the legend) at Eibing, below Walleggalm and at Leogang, where 1551695833 joins ski route 209."
+ "way_ratings_note": "2026-12-22, Skicircus piste map 2026-27 (skimap.org 43838): Drawn as orange dashed ski routes (Skiroute in the legend) at Eibing, below Walleggalm and at Leogang, where 1551695833 joins ski route 209. Same day: the ski route below Walleggalm is one dotted line down to the foot of the Hochalmbahn, so the Skiweg Wallegghof pieces are part of it. At Viehhofen the map draws an unnumbered red line from run 168 round the top of practice lift I6 and down its far side: 1551691452, and beside the lift 706867997 and 340867384, which have no other line of their own there.",
+ "keep_live": {
+  "30043621": 2,
+  "478045087": 3,
+  "1017568621": 2,
+  "1127331745": 2,
+  "1422714334": 3,
+  "1017583631": 2,
+  "104394863": 3,
+  "1408245935": 2,
+  "689063155": 3
+ },
+ "keep_live_note": "2026-12-22: the live map draws these pieces harder than the number they carry (31a, 40, 14, 14, 122, 37, 212a, 211, 201a); the printed map shows nothing that settles the single piece, so the harder colour stays."
 }

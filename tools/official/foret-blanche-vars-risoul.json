@@ -106,7 +106,7 @@
   "Les Aigles": 2,
   "Les Cabrettes": 2,
   "Les Cabris": 1,
-  "Les Cembros": 2,
+  "Les Cembros": 1,
   "Les Chardons": 0,
   "Les Clapiers": 1,
   "Les Coqs": 2,
@@ -180,7 +180,8 @@
   "Vautours": 3,
   "ZAKOPANE": 2,
   "Zakopane": 2,
-  "Le Pré": 0
+  "Le Pré": 0,
+  "Eyrette": 2
  },
  "scheme": "colour",
  "lifts": [
@@ -219,7 +220,7 @@
   "Vars Speed Master"
  ],
  "lifts_note": "lifts the Lumiplan bulletins list (read 2026-12-22), written with OpenStreetMap's spellings where the lift is mapped (R1 Télépulsé = Clos Fournier R1, TK Jardin G2 = Baby G2 V7, TK Eyssina = Eyssina V18, and so on by the R/V numbers and the 2026-27 piste map)",
- "notes_2026_27": "Bulletins read 2026-12-22. Les Cembros and Mélèzes are listed blue; the earlier map reading had them red: the harder red is kept. Stadium and speed-course entries (PATEGOUS, ROCHETTE, STADE DE VITESSE, STADE SLALOM UBAC) are race areas.",
+ "notes_2026_27": "Bulletins read 2026-12-22. Mélèzes is listed blue, the resort's 2026-27 map draws it red: the harder red is kept. Les Cembros is blue on both the bulletin and the map (see changes); the earlier red reading was wrong. Stadium and speed-course entries (PATEGOUS, ROCHETTE, STADE DE VITESSE, STADE SLALOM UBAC) are race areas.",
  "lifts_explained": {
   "R18 Accueil Bas": "beginner lift at Risoul 1850 on the bulletin; not mapped in OpenStreetMap",
   "TAPIS CLAUX": "carpet at Les Claux on the bulletin; not mapped in OpenStreetMap",
@@ -268,6 +269,33 @@
    "source": "Lumiplan Risoul bulletin (2026-12-22): Ecureuil blue; 2026-27 piste map: écureuil blue at Risoul 1850. The black came from Vars's Ecureuils, a different run",
    "date": "2026-12-22",
    "method": "list"
+  },
+  {
+   "run": "Eyrette",
+   "from": 1,
+   "to": 2,
+   "way": "20022935299",
+   "date": "2026-12-23",
+   "method": "map",
+   "source": "The resort's 2026-27 piste map (vars.com, Vars-Risoul-Fond2027BD.pdf): below the junction with Cembros the line is the red Eyrette, down to the Bois Noir base. OpenStreetMap calls the whole line Peynier, which the map uses only for a lift; the bulletin of 2026-12-23 lists a blue PEYNIER and no Eyrette, so the harder one is kept for the lower part. The part above stays blue: the map draws it blue (Cembros).",
+   "second_read": "blind, 2026-12-23: red on every piece below the junction, no piste named Peynier"
+  },
+  {
+   "run": "Les Cembros",
+   "from": 2,
+   "to": 1,
+   "way": "22935297",
+   "date": "2026-12-23",
+   "method": "list and map, two current sources of the resort agreeing",
+   "source": "Vars piste bulletin (Lumiplan, read 2026-12-22): CEMBROS blue; the resort's 2026-27 piste map (vars.com, Vars-Risoul-Fond2027BD.pdf): cembros blue along its whole length",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 1,
+    "by": "a helper given only the map image, not told the first reading or our colours",
+    "date": "2026-12-23",
+    "read": "cembros blue along its whole length, from the summit to the Peynier bottom station (sure)"
+   },
+   "note": "Steep for a blue on our terrain: 38.6 % over 50 m, 35.8 % over 100 m, 33.5 % over 200 m. The resort's own rating wins. Not made as a live copy: goes live with the next rebuild"
   }
  ],
  "way_ratings": {

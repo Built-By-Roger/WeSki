@@ -10,5 +10,44 @@
   "Skiweg St.Moritz": 1,
   "Ubungspiste": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "33684021": 2,
+  "198334662": 2
+ },
+ "way_ratings_note": "Unnamed on OpenStreetMap, read by place: 33684021 and 198334662 are the inner branch of red 4, from the main run past Restaurant Breiteben to where blue 5 starts.",
+ "changes": [
+  {
+   "run": "unnamed, inner branch of 4, upper part",
+   "from": 1,
+   "to": 2,
+   "way": "33684021",
+   "source": "the resort's piste map (PDF of 2026-11-18, linked on www.merano-suedtirol.it/de/schwemmalm/winter/pisten-lifte.html)",
+   "date": "2026-12-23",
+   "method": "line colour, placed by Restaurant Breiteben and the practice lift",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the map and a plan without levels, not told the first reading",
+    "date": "2026-12-23",
+    "read": "red (sure)"
+   }
+  },
+  {
+   "run": "unnamed, inner branch of 4, lower part",
+   "from": 1,
+   "to": 2,
+   "way": "198334662",
+   "source": "the resort's piste map (PDF of 2026-11-18, linked on www.merano-suedtirol.it/de/schwemmalm/winter/pisten-lifte.html)",
+   "date": "2026-12-23",
+   "method": "line colour, placed by Restaurant Breiteben and the practice lift",
+   "first_read_by": "the hand-check session",
+   "second_read": {
+    "to": 2,
+    "by": "a helper given only the map and a plan without levels, not told the first reading",
+    "date": "2026-12-23",
+    "read": "red (sure)"
+   }
+  }
+ ]
 }
