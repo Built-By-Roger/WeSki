@@ -47,7 +47,8 @@ export function testEnv(env) {
  * sources measured).
  */
 export const weatherEnv = (env) => ({ RESORTLOG: env.RESORTLOG, IP_SALT: env.IP_SALT, ASSETS: env.ASSETS, MAPS: env.MAPS, MODELS_PREFIX: 'preview/forecast/models', SNOW_PREFIX: 'preview/forecast/snow' });
-export const weatherRoute = (method, path) => method === 'GET' && (path === '/api/weather' || /^\/api\/history\/[a-z0-9-]{1,40}$/.test(path));
+// lift and run status (#656) too: it only reads the resort's public feed, so the branch's own code can answer it
+export const weatherRoute = (method, path) => method === 'GET' && (path === '/api/weather' || /^\/api\/(history|lift-status)\/[a-z0-9-]{1,40}$/.test(path));
 
 /** The same for the stores themselves, without email: a report about a group member would go to our real inbox. */
 export const storeEnv = (env) => ({ ...testEnv(env), RESEND_API_KEY: undefined, BREVO_API_KEY: undefined, MAIL_FROM: undefined });

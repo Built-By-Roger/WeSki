@@ -18,7 +18,7 @@ import { studioResponse } from './studio.js';
 import { SECURITY_HEADERS } from './headers.js';
 import { radarResponse } from './radar.js';
 import { weatherResponse, historyResponse, ENSEMBLE_STORE, keepHistory } from './capture.js';
-import { statusResponse } from './resort-status.js';
+import { liftStatusResponse, statusResponse } from './resort-status.js';
 import { feedbackResponse, archiveExportResponse, networkOf } from './calibration.js';
 import { elevationResponse } from './elevation.js';
 import { count, flush, routeKey, usageResponse, mailResponse, reportError } from './usage.js';
@@ -320,6 +320,8 @@ async function api(request, env, url, ctx) {
   if (historyId) return historyResponse(historyId, env);
   const statusId = method === 'GET' && /^\/api\/resort-status\/([a-z0-9-]{2,40})$/.exec(path)?.[1];
   if (statusId) return statusResponse(statusId);
+  const liftStatusId = method === 'GET' && /^\/api\/lift-status\/([a-z0-9-]{2,40})$/.exec(path)?.[1];
+  if (liftStatusId) return liftStatusResponse(liftStatusId);
   // app error notes (#317, worker/clienterrors.js)
   if (path === '/api/client-error' && method === 'POST') return clientErrorResponse(request, resortLog(env, CLIENT_ERRORS), await ipKey(request, env), isKnownResort);
   // what the security policy blocked (#323, worker/cspreports.js): directive and host only
