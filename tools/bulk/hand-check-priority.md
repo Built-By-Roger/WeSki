@@ -511,4 +511,4 @@ Auronzo (`auronzo`, done, no change),
 Ski&Bike Špičák (`bike-spicak`, done, no change),
 Bílá, Bila (`bila-bila`, done, no change),
 Bublava (`bublava`),
-Ski Center Stara planina (`center-stara-planina`).
+Ski Center Stara planina (`center-stara-planina`, done, corrected copy on the preview (children's park blue)).
