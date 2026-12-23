@@ -73,6 +73,38 @@ No free, commercially licensed source of season open and close dates or of lift 
 
 `assumed: true` means nothing real is known (unmapped resort, source not live, stale feed, or the phone could not reach the server); the engine then keeps its labelled assumed window. `src/forecast/status.js` has `loadResortStatus(resort)` and `statusToScoreOpts(status)`. A feed failure (including a body that is not JSON, which is never cached) returns 502 with `no-store`, and the phone falls back to the assumed status after a 6 second timeout. `assumedStatus` is defined once in `src/forecast/status.js` and imported by the Worker.
 
+### Live lift and run status (#656)
+
+`GET /api/lift-status/<id>` (`liftStatusResponse` in `worker/resort-status.js`, cached 5 minutes like the forecast's
+status) gives each lift and run the feed lists, for the mtnpowder resorts only (Stratton, Snowshoe, Steamboat, Winter
+Park, Deer Valley, Mammoth, Palisades Tahoe, Solitude, Sugarbush, Crystal Mountain):
+
+```
+{ id, source: 'mtnpowder' | 'assumed', fetchedAt, updatedAt, local,      // local: the feed's own time, 'YYYY-MM-DDTHH:MM'
+  lifts:  [{ name, area, state, raw, at }],
+  trails: [{ name, area, state, raw, at, groomed }],
+  assumed }
+```
+
+- `state` is one of `open`, `partial`, `school`, `hold`, `expected`, `closed`, `season`, `unknown` (`ITEM_STATE`; an
+  unseen value falls back by its first word, else `unknown`, shown as "Status not clear", never as open). `raw` keeps
+  the feed's own word.
+- `groomed` only when the grooming value is Yes, First Shift, Second Shift or Nightly, the run is not closed for the
+  season, and it changed within 24 hours of the feed's time.
+- Stale (36 hours) is judged on the newest change of lifts **and** runs together: Sugarbush's lifts can sit unchanged
+  for days while its runs change daily. A stale or unknown feed answers `assumed: true` and the app shows "No live
+  status for this mountain".
+- The app (`src/livestatus.js`) matches feed names to map names: exact, then spelling (number words, Roman numerals,
+  spaces), word order, then looser forms (kind words such as Express or Quad, Upper/Lower). A loose form only matches
+  when every map name it hits is the same lift or run, and never steals a name that already has a close match.
+  `LIVE_ALIASES` holds the few the rules cannot guess. On the 2026-12-23 feeds: 202 of 212 lifts and 1,468 of 1,620
+  runs matched; the rest are mostly gates, uphill routes and cross-country trails, which are listed in the sheet but
+  not drawn.
+- Kept apart from the skier's own closures: never written into `S.closures`, never shared with the group. Drawn grey
+  dashed with "(reported closed)" (More → Lift & run status, "Show the resort’s closures on the map", on by default);
+  directions only avoid them with "Plan directions around the resort’s closures" switched on (off by default), because
+  a feed can lag behind the mountain.
+
 ## Resort catalog source (#4)
 
 The worldwide list of resorts the Forecast can watch. Checked on 2026-11-22.

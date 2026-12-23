@@ -10,6 +10,7 @@ import { matchProblem, problemsAt, sentByMe, reportExtras, replyExtras } from '.
 import { daySummary, blockedPlaces, contribBody } from './contrib.js';
 import { liftWaits, waitRows, currentWaits, waitJustNow, liftKey } from './waits.js';
 import { Router, suggestMeetingPoint, DIFF_NAMES, TOLERANCE, GRADE_NAMES } from './routing.js';
+import { loadLiveStatus, matchLive, shutIds, counts as liveCounts, STATE_LABEL, STATES } from './livestatus.js';
 import { Guide, Speaker } from './voice.js';
 import { Tracker, LiftSense, computeStats, smoothSpeed, ST } from './tracker.js';
 import { MotionLock } from './motionlock.js';
@@ -353,6 +354,7 @@ function initMap(id) {
     fpsReadout();
     S.map.setUnits(S.units);
     S.map.setClosures(S.closures);
+    S.live = null; S.liveMatch = null; S.liveShut = new Set(); S.liveAt = 0; refreshLive(true);
     S.map.setSaver(saverOn());
     S.map.onTap(onMapTap);
     S.sense = new LiftSense(resort.lifts, S.geo); S.lift = null; S.hereRun = null;
@@ -1441,7 +1443,7 @@ new ResizeObserver(() => requestAnimationFrame(() => layoutGlobe(false))).observ
 document.fonts?.ready.then(() => requestAnimationFrame(() => layoutGlobe(false)));
 document.addEventListener('input', onInput);
 document.addEventListener('change', onInput);
-document.addEventListener('visibilitychange', () => { syncSensors(); if (!S.map) return; if (document.visibilityState === 'visible') { wakeLock(); S.mlock?.resume(); if (needsLocation()) ensureLocation(true); } else autosave(); });
+document.addEventListener('visibilitychange', () => { syncSensors(); if (!S.map) return; if (document.visibilityState === 'visible') { wakeLock(); S.mlock?.resume(); if (needsLocation()) ensureLocation(true); refreshLive(false); } else autosave(); });
 window.addEventListener('pagehide', () => { autosave(); if (S.crumbRec) saveTracks(true); });
 // ---------- phone sensors (#552, src/sensors.js): the barometer and motion activity (phone apps, once the phone allowed
 // them), the compass (while the map is open) and the battery. All on by default, each can be turned off in More
@@ -2044,8 +2046,43 @@ const fitGroupOn = () => prefs.get('fitGroup', true);
 const groupSize = () => (S.group && fitGroupOn() ? S.group.state?.members.length || 1 : 1);
 const routeOpts = () => {
   const w = S.resort && S.waitsPub ? currentWaits(S.waitsPub, S.resort.lifts, new Date(), S.place?.tz) : {};
-  return { maxDiff: S.maxDiff, closed: S.closures, tol: S.uphill, unofficial: S.unofficial, waits: w.waits, live: w.live, group: groupSize() };
+  return { maxDiff: S.maxDiff, closed: routeClosed(), tol: S.uphill, unofficial: S.unofficial, waits: w.waits, live: w.live, group: groupSize() };
 };
+
+// ---------- live lift and run status (#656, src/livestatus.js): the resort's own word, kept apart from S.closures
+const LIVE_EVERY_MS = 5 * 60 * 1000;   // the feed is cached for 5 minutes on the server
+const liveOnMap = () => prefs.get('liveMap', true);
+const liveInRoutes = () => prefs.get('liveRoute', false);
+/** The closures directions avoid: the skier's own, plus the resort's when the skier switched that on. */
+const routeClosed = () => (liveInRoutes() && S.liveShut?.size ? new Set([...S.closures, ...S.liveShut]) : S.closures);
+/** Load the status when a mountain opens (force) and when the app comes back, no more often than the feed changes. */
+async function refreshLive(force) {
+  const R = S.resort;
+  if (!R || (!force && Date.now() - (S.liveAt || 0) < LIVE_EVERY_MS)) return;
+  S.liveAt = Date.now();
+  const st = await loadLiveStatus(R.id);
+  if (S.resort !== R) return;
+  // a failed reload keeps the status already shown rather than wiping it
+  if (st.failed && S.live && !S.live.assumed) return;
+  S.live = st;
+  S.liveMatch = matchLive(R, st);
+  applyLive();
+  if (S.sheet === 'livestatus' || S.sheet === 'more') renderSheet();
+}
+function applyLive() {
+  const shut = S.liveMatch ? shutIds(S.liveMatch) : new Set();
+  const changed = [...shut].sort().join() !== [...(S.liveShut || [])].sort().join();
+  S.liveShut = shut;
+  S.map?.setResortClosed(liveOnMap() ? shut : new Set());
+  if (changed && liveInRoutes() && S.nav) recalcNav(true);
+}
+/** "Resort reports: Open · Groomed" for a matched lift or run, or ''. */
+function liveNote(entry) {
+  if (!entry) return '';
+  return t('Resort reports: {0}', t(STATE_LABEL[entry.state])) + (entry.groomed ? ` · ${t('Groomed')}` : '');
+}
+const liveFor = (kind, i) => S.liveMatch?.[kind].get(i) || null;
+
 
 /** Tell the server the wait just finished, as the skier boards (only with "Include lift waits" on). Nothing identifying:
  *  the lift, whole minutes, and a random key that changes every day so one phone counts once. */
@@ -2117,7 +2154,7 @@ function navDest() {
 function wayOnFor(dest) {
   const nav = S.nav, p = dest.place;
   if (!p) return null;
-  const key = [p.node ?? `${Math.round(p.x / 25)},${Math.round(p.y / 25)}`, S.maxDiff, [...(S.closures || [])].sort().join(' '), S.uphill, S.unofficial].join('|');
+  const key = [p.node ?? `${Math.round(p.x / 25)},${Math.round(p.y / 25)}`, S.maxDiff, [...(routeClosed() || [])].sort().join(' '), S.uphill, S.unofficial].join('|');
   if (nav.wayOnKey !== key) {
     nav.wayOnKey = key;
     const o = routeOpts();
@@ -2385,6 +2422,8 @@ function describeSpot(x, y, acc) {
     if (zone) bits.push(tag(zone.kind, zone.name));
     if (best.t.lit) bits.push('☾ Lit for night skiing');
     if (S.closures.has('t' + best.t.id)) bits.push('Marked closed');
+    const live = liveNote(liveFor('trail', best.t.id));
+    if (live) bits.push(esc(live));
   }
   return bits.join(' · ');
 }
@@ -2571,7 +2610,7 @@ function renderAcctChip() {
 function renderSheet() {
   renderAcctChip();
   if (!S.sheet) return;
-  const fn = { group: sheetGroup, track: sheetTrack, history: sheetHistory, session: sheetSession, more: sheetMore, legend: sheetLegend, place: sheetPlace, steps: sheetSteps, closures: sheetClosures, weather: sheetWeather, routeprefs: sheetRoutePrefs, advanced: sheetAdvanced, search: sheetSearch, customize: sheetCustomize, pass: sheetPass, privacy: sheetPrivacy, report: sheetReport, safety: sheetSafety, sos: sheetSos, ...fcUi?.sheets }[S.sheet];
+  const fn = { group: sheetGroup, track: sheetTrack, history: sheetHistory, session: sheetSession, more: sheetMore, legend: sheetLegend, place: sheetPlace, steps: sheetSteps, closures: sheetClosures, livestatus: sheetLiveStatus, weather: sheetWeather, routeprefs: sheetRoutePrefs, advanced: sheetAdvanced, search: sheetSearch, customize: sheetCustomize, pass: sheetPass, privacy: sheetPrivacy, report: sheetReport, safety: sheetSafety, sos: sheetSos, ...fcUi?.sheets }[S.sheet];
   const [title, html, small] = fn(S.sheetArg);
   const body = $('#sheet-body'), keep = body.scrollTop, same = S.sheetTitle === title && S.sheetLang === getLang();
   S.sheetTitle = title; S.sheetLang = getLang();
@@ -2937,6 +2976,7 @@ function sheetMore() {
     <div class="card"><div class="rowf"><div class="grow"><h4>Spoken directions</h4><div class="sub">Turn-by-turn voice through the speaker or headphones, timed ahead of each turn for your speed.</div></div><label class="switch"><input type="checkbox" id="f-voice" ${S.voice ? 'checked' : ''} /><i></i></label></div>
       <div class="rowf sub" style="margin-top:10px;gap:12px">${ICON.phone}<span>${POCKET ? 'Keep screen on for directions • Use Pocket mode while riding.' : 'Keep the screen on for directions.'}</span></div></div>
     <div class="card"><div class="rowf"><div class="grow"><h4>Closures</h4><div class="sub">${n.length ? `${n.length} marked closed: ${esc(n.slice(0, 4).join(', '))}${n.length > 4 ? '…' : ''}` : 'Avoid trails and lifts you mark closed.'}</div></div><button class="btn sm" data-act="open-closures">Edit</button></div>${S.group ? '<p class="note">Closures are shared with your group.</p>' : ''}</div>
+    <div class="card"><button class="row-link" data-act="open-sheet" data-s="livestatus">${ICON.info}<div class="grow">Lift &amp; run status<small>${esc(liveSummary())}</small></div><span class="chev">›</span></button></div>
     <div class="card"><h4>Offline map</h4>${offlineBlock(S.place.id, S.place.name)}</div>
     ${offlineListCard()}
     <div class="card"><h4>Language</h4><select class="field" id="f-lang" translate="no" style="margin:6px 0 8px">${LANGS.map(([k, n]) => `<option value="${k}" ${getLang() === k ? 'selected' : ''}>${n}</option>`).join('')}</select><div class="sub">Words in the app, spoken directions, and the meaning of foreign place names on the map (shown in brackets under the real name).</div></div>
@@ -2945,7 +2985,7 @@ function sheetMore() {
     <button class="btn outline" data-act="change-resort">${ICON.mtn}Change mountain</button>
     ${IN_APP ? '' : `<div class="card"><h4>Install SkiWithMe</h4><div class="icon-row">${ICON.share}<div class="txt">In Safari tap Share → Add to Home Screen. Open SkiWithMe from the icon for full screen and offline use.</div></div></div>`}
     <div class="card"><h4>Map credits</h4><div class="icon-row">${ICON.layers}<div class="txt">Terrain: ${esc(src.terrain)}.<br>Trails, lifts, buildings, places: ${esc(src.map)}.${src.zones ? `<br>Zones: ${esc(src.zones)}.` : ''}<br><a href="/legal/credits" target="_blank" rel="noopener noreferrer">All credits and licences</a></div></div></div>
-    <div class="card"><div class="icon-row">${ICON.shield}<div class="txt">Not an official ${esc(S.place.name)} product. Closures are user-marked, not a live resort feed. Follow mountain signs, ropes and ski patrol.</div></div></div>`];
+    <div class="card"><div class="icon-row">${ICON.shield}<div class="txt">Not an official ${esc(S.place.name)} product. Closures you mark are your own; a live status, where shown, is the resort’s own feed and can lag. Follow mountain signs, ropes and ski patrol.</div></div></div>`];
 }
 
 // ---------- SkiWithMe Pass (paid tier), sign-in, map help, reports, safety notice
@@ -3391,13 +3431,45 @@ function sheetClosures() {
     <button class="btn alt" data-act="clear-closures">Reopen everything</button><button class="btn alt" data-act="tab" data-tab="more">Done</button>`];
 }
 
+/** One line for the More tab: the open counts, or why there are none. */
+function liveSummary() {
+  const st = S.live;
+  if (!st) return t('Loading…');
+  if (st.assumed) return t('No live status for this mountain');
+  const c = liveCounts(st);
+  return `${t('{0} of {1} lifts open', c.lifts.open, c.lifts.all)} · ${t('{0} of {1} runs open', c.trails.open, c.trails.all)}`;
+}
+
+function sheetLiveStatus() {
+  const st = S.live, title = 'Lift & run status';
+  const back = '<button class="btn alt" data-act="tab" data-tab="more">Back to More</button>';
+  if (!st) return [title, `<p class="sub">${esc(t('Loading…'))}</p>${back}`];
+  if (st.assumed) {
+    const why = st.failed ? 'The live status could not be loaded. Nothing is marked open or closed by the resort.'
+      : 'This mountain does not publish a status feed the app can read, so nothing is marked open or closed by the resort. Check the resort’s own lift board.';
+    return [title, `<div class="card"><h3>No live status for this mountain</h3><p class="sub">${why}</p></div>${back}`];
+  }
+  const local = st.local || '';
+  const when = Date.now() - Date.parse(st.updatedAt) > 12 * 3600e3 ? local.replace('T', ' ') : local.slice(11, 16);
+  const list = (items, kind) => {
+    const rank = (x) => STATES.indexOf(x.state);
+    return [...items].sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name)).map((x) => `<div class="list-item"><div class="grow"><div class="t" style="font-weight:600" translate="no">${esc(x.name)}</div>${x.area ? `<div class="sub" translate="no">${esc(x.area)}</div>` : ''}</div><span class="sub"><b>${esc(t(STATE_LABEL[x.state]))}</b>${kind === 'trail' && x.groomed ? ` · ${esc(t('Groomed'))}` : ''}</span></div>`).join('') || '<p class="sub">None</p>';
+  };
+  return [title, `<p class="sub">${esc(liveSummary())}</p><p class="note">${esc(t('Updated {0}, local time at the mountain', when))}</p>
+    <div class="card"><div class="rowf"><div class="grow"><h4>Show the resort’s closures on the map</h4></div><label class="switch"><input type="checkbox" id="f-live-map" ${liveOnMap() ? 'checked' : ''} /><i></i></label></div>
+      <div class="divide"></div>
+      <div class="rowf"><div class="grow"><h4>Plan directions around the resort’s closures</h4><div class="sub">Off by default: a lift or run the resort reports closed is drawn grey, but directions still use it unless you switch this on. Your own closures always count.</div></div><label class="switch"><input type="checkbox" id="f-live-route" ${liveInRoutes() ? 'checked' : ''} /><i></i></label></div></div>
+    <div class="card"><h3>Lifts</h3>${list(st.lifts, 'lift')}<h3 style="margin-top:14px">Runs</h3>${list(st.trails, 'trail')}</div>
+    <p class="note">From the resort’s own status feed (mtnpowder.com), matched to the map by name. Signs at the lifts and ski patrol always win.</p>${back}`];
+}
+
 function sheetLegend() {
   const sc = scheme(S.resort);
   const line = (c, label, dash, sym) => `<div class="legend-row"><div class="sw"><div class="ln" style="background:${dash ? `repeating-linear-gradient(90deg, ${c} 0 10px, #10202f 10px 16px)` : c}"></div></div>${sym != null ? `<span class="sym">${sym}</span>` : ''}<span>${label}</span></div>`;
   const ic = (c, ch, label) => `<div class="legend-row"><div class="sw"><div class="ic" style="background:${c}">${ch}</div></div><span>${label}</span></div>`;
   return ['Map legend', `<div class="card"><h3>Trail difficulty</h3>
       ${classesUsed(S.resort).map((c) => line(sc.colors[c], sc.legend[c], false, `<b class="${sc.css[c]}">${sc.syms[c]}</b>`)).join('')}
-      ${line(sc.colors[1], 'Glades and tree runs (long dashes)', true)}${S.resort.areas?.length ? `<div class="legend-row"><div class="sw"><div class="ln" style="height:2px;background:repeating-linear-gradient(90deg, ${sc.colors[1]} 0 3px, transparent 3px 8px)"></div></div><span>${t('Edge of a wide slope (thin dotted outline, same colour as its run)')}</span></div>` : ''}${S.resort.trails.some((x) => x.unof) ? `<div class="legend-row"><div class="sw"><div class="ln" style="background:${sc.colors[1]};opacity:.45"></div></div><span>${t('Faded: a run not on the resort’s trail map (rating unconfirmed)')}</span></div>` : ''}${line(COLORS.closed, 'Marked closed (grey dashed)', true)}</div>
+      ${line(sc.colors[1], 'Glades and tree runs (long dashes)', true)}${S.resort.areas?.length ? `<div class="legend-row"><div class="sw"><div class="ln" style="height:2px;background:repeating-linear-gradient(90deg, ${sc.colors[1]} 0 3px, transparent 3px 8px)"></div></div><span>${t('Edge of a wide slope (thin dotted outline, same colour as its run)')}</span></div>` : ''}${S.resort.trails.some((x) => x.unof) ? `<div class="legend-row"><div class="sw"><div class="ln" style="background:${sc.colors[1]};opacity:.45"></div></div><span>${t('Faded: a run not on the resort’s trail map (rating unconfirmed)')}</span></div>` : ''}${line(COLORS.closed, 'Marked closed (grey dashed)', true)}${S.liveShut?.size && liveOnMap() ? line(COLORS.closed, 'Reported closed by the resort (grey dashed)', true) : ''}</div>
     ${zonesCard()}
     <div class="card"><h3>Lifts &amp; routes</h3>${line(COLORS.lift, `Lift (one ${sc.liftWord} line per lift)`)}${line(COLORS.route, 'Your directions')}${line(COLORS.walk, 'Directions on foot (off the trails or along a walkway)')}${line(COLORS.track, 'Replay (grey = lift ride)')}<div class="legend-row"><div class="sw"><span class="crumb"></span></div><span>My tracks</span></div></div>
     <div class="card"><h3>Places &amp; people</h3>${ic('#14365f', 'L', 'Lodge / hotel')}${ic(COLORS.lift, '↑', 'Lift base')}${ic('#c7641a', 'F', 'Food &amp; drink')}${ic('#59636e', '•', 'Services')}${ic('#5d6875', '▲', 'Summit')}
@@ -3517,7 +3589,9 @@ function sheetPlace(ev) {
     const p = S.resort.pois[ev.id];
     const kind = { lodge: 'Lodge', lift: 'Lift base', lifttop: 'Lift top', food: 'Food & drink', peak: 'Summit', service: 'Service', parking: 'Parking', shelter: 'Shelter' }[p.kind];
     const means = placeTr(p.name);
-    return [p.name, `${means ? `<p class="means" translate="no">(${esc(means)})</p>` : ''}<p class="sub">${kind} · Elevation ${fmtVert(S.geo.elev(p.x, p.y))}</p><button class="btn go" data-act="nav-poi" data-id="${esc(p.id)}">Directions${passBadge()}</button>`, true];
+    const L = p.kind === 'lift' || p.kind === 'lifttop' ? S.resort.lifts.find((l) => !l.hide && `${l.name} (${p.kind === 'lift' ? 'base' : 'top'})` === p.name) : null;
+    const live = L ? liveNote(liveFor('lift', L.id)) : '';
+    return [p.name, `${means ? `<p class="means" translate="no">(${esc(means)})</p>` : ''}<p class="sub">${kind} · Elevation ${fmtVert(S.geo.elev(p.x, p.y))}</p>${live ? `<p class="sub"><b>${esc(live)}</b></p>` : ''}<button class="btn go" data-act="nav-poi" data-id="${esc(p.id)}">Directions${passBadge()}</button>`, true];
   }
   if (ev.type === 'friend') {
     const f = friends().find((m) => m.id === ev.id);
@@ -3865,6 +3939,11 @@ function onInput(e) {
     if (!S.testMode) { S.me = null; S.pose.reset(); S.map.setMe(null); if (S.tracker || S.sharing) S.loc.start(); }
     toast(S.testMode ? 'Simulated location on: tap the map, then “Put me here”.' : 'Simulated location off: using real GPS.');
     renderChrome(); renderSheet();
+  } else if ((t.id === 'f-live-map' || t.id === 'f-live-route') && e.type === 'change') {
+    prefs.set(t.id === 'f-live-map' ? 'liveMap' : 'liveRoute', t.checked);
+    S.liveShut = new Set();   // applied again below, so directions are recalculated when they use it
+    applyLive();
+    if (t.id === 'f-live-route' && S.nav) recalcNav(true);
   } else if (t.id === 'f-closure-q') {
     S.closureQ = t.value;
     const tmp = document.createElement('div'); tmp.innerHTML = sheetClosures()[1];
