@@ -231,6 +231,19 @@ def load(rid):
     return json.load(open(p)) if os.path.exists(p) else None
 
 
+def way_level(T, off):
+    """"way_levels": {"<osm way id>": level} in a ratings file keeps a harder level (0-3) on one way while its colour
+    stays the resort's (#650): on a colour list a black covers both groomed blacks (level 2) and ungroomed tree runs
+    that OpenStreetMap rates expert (level 3), and directions read the level. Only ever raises T["d"]; returns True when
+    it did. Each entry needs its reason in "way_levels_note"."""
+    v = ((off or {}).get("way_levels") or {}).get(str(T.get("osm")))
+    if v is None or int(v) <= T["d"]:
+        return False
+    T["d"] = int(v)
+    T.pop("bb", None)
+    return True
+
+
 def colour_at_least(c, d):
     """The colour class to draw a run of level d in: c, or harder where c is easier than the level. A resort list that
     gives levels sets d, while c comes from OpenStreetMap, so a run listed as intermediate could be drawn green."""
@@ -276,6 +289,12 @@ def check_scheme(rid, off, scheme):
     if off and off.get("scheme") == "colour" and scheme == "us":
         sys.exit(f"{rid}: tools/official/{rid}.json holds piste colours, but the map is drawn with North American "
                  f'symbols. Add "scheme": "eu" to tools/resorts/{rid}.json, or give the ratings file levels.')
+    wl = (off or {}).get("way_levels") or {}
+    if wl and not off.get("way_levels_note"):
+        sys.exit(f'{rid}: "way_levels" in tools/official/{rid}.json needs "way_levels_note" with the reason')
+    bad = [k for k, v in wl.items() if not str(k).isdigit() or v not in (0, 1, 2, 3)]
+    if bad:
+        sys.exit(f'{rid}: "way_levels" takes OpenStreetMap way ids and levels 0 to 3: {bad}')
 
 
 def checked_mark(off, n):
