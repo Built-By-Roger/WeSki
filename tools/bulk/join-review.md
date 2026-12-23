@@ -242,7 +242,7 @@ All 1,346 mountains were compared on 2026-12-23 (live maps copied at 08:23 to 08
 
 ### Looked up on the resorts' own maps (2026-12-23)
 
-Rating-checked mountains only. Wolf Creek, Leysin and Kampenwand are not checked yet and wait; Kirkwood, Crested Butte and Big Sky refuse us. Read by eye once, except Mission Ridge (twice).
+Rating-checked mountains only. Wolf Creek, Leysin and Kampenwand are not checked yet and wait; Kirkwood, Crested Butte and Big Sky refuse us. Read by eye once, except Mission Ridge and Mammoth (two readers each).
 
 | Mountain | Map read | A real way? | At the next rebuild |
 | --- | --- | --- | --- |
@@ -258,9 +258,9 @@ Rating-checked mountains only. Wolf Creek, Leysin and Kampenwand are not checked
 | Sierra-at-Tahoe | 2024, sierraattahoe.com | No: Rerun starts alone below Huckleberry Bowl, which is unpatrolled, double black and entered through gates | Take the link from Castle to Rerun out of the config |
 | Crystal Mountain | none | Not known: the site answers with a bot-protection page | No permitted source. Stays closed |
 | Saint-Léger-les-Mélèzes | none | Not known: one site refuses automated readers in robots.txt, the other two could not be reached | No permitted source. Stays closed |
-| Mammoth | not read yet | Waiting for the address of the 2026-27 brochure | Starr Chute; and the green way from Round Robin, Spring Canyon and Ginger Bread to Canyon Express |
+| Mammoth | confirmed for the green way, not shown for the chute | 2026-27 brochure, page 2, from mammothmountain.com; two readers | The map has labels, not lines. Below Ginger Bread it paints open snow all the way into the slow area where Canyon Express and Schoolyard Express start, with no harder run, closed area or boundary between; Round Robin and Spring Canyon come out at Ginger Bread. **At the rebuild:** `links_confirmed` for Round Robin and Ginger Bread to Canyon Express. Starr Chutes: printed below Kiwi Flats on the same rocks, but no way in is drawn, so the join stays closed |
 
-As far as the eye can tell, no run of ours is drawn inside an area these maps mark as closed. At Alyeska, Solitude and Mission Ridge they mark some; Solitude's closure by Cathedral Cirque is already hidden.
+As far as the eye can tell, no run of ours is drawn inside an area these maps mark as closed. At Alyeska, Solitude, Mission Ridge and Mammoth they mark some (at Mammoth cliff bands beside Dry Creek and Hangman's Hollow); Solitude's closure by Cathedral Cirque is already hidden.
 
 With "runs not on the resort's own map" turned on, more runs are cut off, because their only way in was such a join: Telluride (Westlake, Lakeview, Dihedral Face, Dihedral Chute, Pee-Wee's Big Adventure, Mountain Quail), Crystal Mountain (A-Basin) and about 20 more at Big Sky.
 
