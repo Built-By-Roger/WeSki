@@ -475,4 +475,7 @@ Being checked now on `claude/hand-check-aerial`, claimed 2026-12-22: live mounta
 at a time, best known and most runs first (ratings files only, maps not rebuilt yet): Wolf Creek (`wolf-creek`, done), Klínovec
 (`skiareal-klinovec`, stays as live, no permitted source: klinovec.cz refuses automated requests, neklid.cz's robots.txt bars all, the partner resort shows only an Intermaps plan), Dollar Mountain (`sun-valley-dollar-mountain`, done), Phoenix Park
 (`pheonix-park`, stays as live, not checked: the resort's site phoenixhnr.co.kr is blocked from the session's network), Geilo
-(`geilo-viken-5acf20`, done).
+(`geilo-viken-5acf20`, done). Then ten more, claimed 2026-12-23, in this order: L'Audibergue (`l-audibergue`), Mount Lemmon
+(`mount-lemmon-valley`), Porcupine Mountains (`porcupine-mountains-winter-sports-comple`), Porters (`porters`),
+Buchensteinwand (`buchensteinwand-pillersee`), Bald Mountain, Idaho (`bald-mountain`), Champorcher (`champorcher`), McCauley
+Mountain (`mccauley-mountain`), Mount Cheeseman (`mount-cheeseman`), Ovronnaz (`ovronnaz`).
