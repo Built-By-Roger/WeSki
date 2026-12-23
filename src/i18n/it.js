@@ -34,8 +34,8 @@ export default {
   133: 'Nessun percorso sulla mappa verso {0}', 134: 'Piste, impianti e sentieri della mappa non ti collegano.', 135: '{0} metri', 136: '{0} chilometri', 137: '{0} piedi', 138: '{0} miglia',
   139: 'Questo browser non ha una voce.', 140: 'Indicazioni vocali attive.', 141: 'Sei su una pista oltre il tuo limite {0}',
   142: 'Questo percorso ti fa uscire da {0} nel modo più rapido ({1}), poi resta nel tuo limite.', 143: 'Oltre il tuo limite {0}',
-  144: 'Ora sei su una pista più difficile e da qui non c’è altra via: {0} su {1}. Vai piano o chiedi aiuto al soccorso piste.', 145: 'Nessuna via solo {0} fin lì',
-  146: 'L’unico percorso include {0} oltre il tuo limite: {1}. Tutto il resto è nel limite.', 147: 'Nessun punto d’incontro raggiungibile con le chiusure attuali.',
+  144: "Ora sei su una pista più difficile e questo percorso resta oltre il tuo limite per {0}: {1}. Vai piano o chiedi aiuto al soccorso piste.", 145: "Questa via supera il tuo limite {0}",
+  146: "Questo percorso include {0} oltre il tuo limite: {1}. Tutto il resto è nel limite.", 147: 'Nessun punto d’incontro raggiungibile con le chiusure attuali.',
   148: 'Punto d’incontro: {0}', 149: 'Punto d’incontro: {0}, condiviso con il gruppo',
   150: '☾ Tocca una pista per vedere se è illuminata per lo sci notturno.', 151: 'Le posizioni segnate come approssimative sulla mappa sono stime.', 152: 'Zone secondo: {0}.',
   153: 'Le zone lente e famiglie compaiono solo dove sono state verificate sulla mappa ufficiale della località.', 154: 'Ancora nessuna zona registrata per {0}.',
@@ -1078,4 +1078,7 @@ export default {
   2726: "breve collegamento fuori dalle piste segnalate, {0}",
   2727: "breve collegamento fuori dalle piste segnalate",
   2728: "percorso non confermato",
+  2729: "tratto a piedi",
+  2730: "Nessuna via d’uscita nota da lì",
+  2731: "La nostra mappa non mostra per te alcuna via da lì a un impianto. Chiedi al soccorso piste prima di entrare.",
 };

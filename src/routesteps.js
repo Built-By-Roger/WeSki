@@ -19,10 +19,15 @@ export function stepLevel(R, s) {
 /** Warning text when a route has to use trails above the skier's chosen maximum. fmtDist: metres to text. */
 export function overWarning(R, r, maxDiff, fmtDist) {
   if (!r.over.length) return null;
-  const names = [...new Set(r.over.map((s) => `${s.name || t('short link off the marked runs')} (${stepLevel(R, s)})`))];
+  const names = [...new Set(r.over.map((s) => `${s.name || (s.kind === 'walk' ? t('walk on foot') : t('short link off the marked runs'))} (${stepLevel(R, s)})`))];
   const dist = fmtDist(r.over.reduce((n, s) => n + s.dist, 0)), lim = levelName(R, maxDiff);
   const later = r.over.filter((s) => !(r.overNow && s === r.steps[0]));
   if (r.overNow && !later.length) return { title: `You're on a trail above your ${lim} limit`, text: `This route gets you off ${names.join(', ')} the quickest way (${dist}), then stays within your limit.` };
-  if (r.overNow) return { title: `Above your ${lim} limit`, text: `You're on a harder trail now, and there is no other way from here: ${dist} on ${names.join(', ')}. Take it slow or ask patrol for help.` };
-  return { title: `No ${lim}-only way there`, text: `The only route includes ${dist} above your limit: ${names.join(', ')}. Everything else stays within it.` };
+  if (r.overNow) return { title: `Above your ${lim} limit`, text: `You're on a harder trail now, and this route stays above your limit for ${dist}: ${names.join(', ')}. Take it slow or ask patrol for help.` };
+  return { title: `This way goes above your ${lim} limit`, text: `This route includes ${dist} above your limit: ${names.join(', ')}. Everything else stays within it.` };
+}
+
+/** Warning when our map shows no way for this skier from the destination to any lift. */
+export function deadEndWarning(r) {
+  return r.noWayOut ? { title: 'No way out known from there', text: 'Our map shows no way for you from there to any lift. Ask ski patrol before you go in.' } : null;
 }

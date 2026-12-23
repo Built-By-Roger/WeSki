@@ -16,7 +16,7 @@ import { MotionLock } from './motionlock.js';
 import { TEST_TOOLS, savedTestMode, savedSimFree } from './testtools.js';
 import { esc, hexColor, groupCode } from './safetext.js';
 import { avatarSvg } from './riderpic.js';
-import { stepColor, stepLevel, overWarning } from './routesteps.js';
+import { stepColor, stepLevel, overWarning, deadEndWarning } from './routesteps.js';
 import { pocketOffered, removePocket } from './pocket.js';
 import { inPhoneApp } from './platform.js';
 import { ticksDue } from './ticks.js';
@@ -2119,7 +2119,7 @@ function recalcNav(force = false) {
   if (!force && now - nav.lastCalc < 1500) return;
   nav.lastCalc = now;
   const dest = navDest();
-  nav.problem = null; nav.warn = null; nav.over = null;
+  nav.problem = null; nav.warn = null; nav.over = null; nav.trap = null;
   if (!dest || dest.gone) { nav.problem = { title: `${dest?.name || 'That place'} is no longer available`, text: dest?.gone ? 'They left the group.' : '' }; nav.route = null; }
   else {
     nav.name = dest.name;
@@ -2137,6 +2137,7 @@ function recalcNav(force = false) {
         if (changed) { nav.fresh = true; nav.rerouted = true; if (!force) toast(f ? `Rerouted — ${f.name} or you moved` : 'Rerouted'); }
         nav.route = r;
         nav.over = overWarning(S.resort, r, S.maxDiff, fmtDist);
+        nav.trap = deadEndWarning(r);
         recordRoute(dest.name, r);
         const left = Math.hypot(S.me.x - dest.x, S.me.y - dest.y);
         nav.arrived = left < 30;
@@ -2445,7 +2446,7 @@ function renderChrome() {
     const s = r.steps[0];
     if (s && !nav.arrived) html += `<div class="next">${stepIcon(s)}<span>${r.steps[1] ? t('{0}, then {1}', stepText(s), stepText(r.steps[1], true)) : stepText(s)}</span></div>`;
   }
-  if (nav.over && r) html += `<div class="warnbox over"><b>⚠ ${esc(nav.over.title)}</b>${esc(nav.over.text)}</div>`;
+  for (const o of r ? [nav.over, nav.trap] : []) if (o) html += `<div class="warnbox over"><b>⚠ ${esc(o.title)}</b>${esc(o.text)}</div>`;
   if (w) html += box(w);
   if (p) html += box(p);
   html += '<div class="btns">';
@@ -3536,7 +3537,7 @@ function memberSafety(f) {
 function sheetSteps() {
   const r = S.nav?.route;
   if (!r) return ['Directions', '<p class="sub">No route.</p>', true];
-  return [`To ${S.nav.name}`, `<p class="sub">${fmtDur(r.time)} · ${fmtDist(r.dist)} · your limit: ${levelName(S.resort, S.maxDiff)}</p>${S.nav.over ? `<div class="card bad"><b>⚠ ${esc(S.nav.over.title)}</b><br>${esc(S.nav.over.text)}</div>` : ''}<div class="card">${r.steps.map((s) => `<div class="step">${stepIcon(s)}<div><b>${stepText(s)}</b><div class="sub">${fmtDist(s.dist)} · ${fmtDur(s.time)}${s.kind === 'ski' || s.far ? ` · ${esc(stepLevel(S.resort, s))}` : ''}${s.climb >= 1 ? ` · ${fmtVert(s.climb)} climb` : ''}${s.grade >= 0 ? ` · ${GRADE_NAMES[s.grade]}` : s.kind === 'cross' ? ' · level or downhill' : s.kind === 'offwalk' ? ' · on foot, off the trails' : ''}${s.over ? ' · <b class="danger-ink">⚠ above your limit</b>' : ''}${liftNote(s)}</div></div></div>`).join('')}</div><p class="note">Routes use mapped trails, lifts and walking links, plus short climbs and cut-acrosses allowed by your uphill tolerance (${TOLERANCE[S.uphill].label}, set in More). A cut-across is judged from the terrain only: the app cannot see trees, ropes or signs, so look before you go. Times are estimates.</p>`];
+  return [`To ${S.nav.name}`, `<p class="sub">${fmtDur(r.time)} · ${fmtDist(r.dist)} · your limit: ${levelName(S.resort, S.maxDiff)}</p>${[S.nav.over, S.nav.trap].map((o) => (o ? `<div class="card bad"><b>⚠ ${esc(o.title)}</b><br>${esc(o.text)}</div>` : '')).join('')}<div class="card">${r.steps.map((s) => `<div class="step">${stepIcon(s)}<div><b>${stepText(s)}</b><div class="sub">${fmtDist(s.dist)} · ${fmtDur(s.time)}${s.kind === 'ski' || s.far || s.over ? ` · ${esc(stepLevel(S.resort, s))}` : ''}${s.climb >= 1 ? ` · ${fmtVert(s.climb)} climb` : ''}${s.grade >= 0 ? ` · ${GRADE_NAMES[s.grade]}` : s.kind === 'cross' ? ' · level or downhill' : s.kind === 'offwalk' ? ' · on foot, off the trails' : ''}${s.over ? ' · <b class="danger-ink">⚠ above your limit</b>' : ''}${liftNote(s)}</div></div></div>`).join('')}</div><p class="note">Routes use mapped trails, lifts and walking links, plus short climbs and cut-acrosses allowed by your uphill tolerance (${TOLERANCE[S.uphill].label}, set in More). A cut-across is judged from the terrain only: the app cannot see trees, ropes or signs, so look before you go. Times are estimates.</p>`];
 }
 
 // ---------- weather

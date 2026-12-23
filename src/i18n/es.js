@@ -34,8 +34,8 @@ export default {
   133: 'No hay ruta en el mapa a {0}', 134: 'Las pistas, remontes y caminos del mapa no te conectan.', 135: '{0} metros', 136: '{0} kilómetros', 137: '{0} pies', 138: '{0} millas',
   139: 'Este navegador no tiene voz.', 140: 'Indicaciones por voz activadas.', 141: 'Estás en una pista por encima de tu límite {0}',
   142: 'Esta ruta te saca de {0} por el camino más rápido ({1}) y luego se mantiene dentro de tu límite.', 143: 'Por encima de tu límite {0}',
-  144: 'Ahora estás en una pista más difícil y no hay otro camino desde aquí: {0} en {1}. Ve despacio o pide ayuda a los pisteros.', 145: 'No hay camino solo {0} hasta allí',
-  146: 'La única ruta incluye {0} por encima de tu límite: {1}. Todo lo demás está dentro.', 147: 'Ningún punto de encuentro es accesible con los cierres actuales.',
+  144: "Ahora estás en una pista más difícil y esta ruta sigue por encima de tu límite durante {0}: {1}. Ve despacio o pide ayuda a los pisteros.", 145: "Este camino supera tu límite {0}",
+  146: "Esta ruta incluye {0} por encima de tu límite: {1}. Todo lo demás está dentro.", 147: 'Ningún punto de encuentro es accesible con los cierres actuales.',
   148: 'Punto de encuentro: {0}', 149: 'Punto de encuentro: {0}, compartido con tu grupo',
   150: '☾ Toca una pista para ver si tiene esquí nocturno.', 151: 'Las posiciones marcadas como aproximadas en el mapa son estimaciones.', 152: 'Zonas según: {0}.',
   153: 'Las zonas lentas y familiares solo se muestran donde se han comprobado con el plano oficial de la estación.', 154: 'Aún no hay zonas registradas para {0}.',
@@ -1078,4 +1078,7 @@ export default {
   2726: "enlace corto fuera de las pistas balizadas, {0}",
   2727: "enlace corto fuera de las pistas balizadas",
   2728: "camino no confirmado",
+  2729: "tramo a pie",
+  2730: "No se conoce ninguna salida desde allí",
+  2731: "Nuestro mapa no muestra ningún camino para ti desde allí hasta un remonte. Pregunta a los pisteros antes de entrar.",
 };

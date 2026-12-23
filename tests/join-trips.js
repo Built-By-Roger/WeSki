@@ -1,4 +1,4 @@
-const CAP = 25, SAVES = 30;   // TOLERANCE.normal.cap and JOIN_SAVES in src/routing.js
+const CAP = 25, SAVES = 30, EASIER = 50;   // TOLERANCE.normal.cap, JOIN_SAVES and EASIER_CLIMB in src/routing.js
 
 /**
  * The rules for ski joins (#657) on a real map, checked against directions as they were before: every open join as good as
@@ -6,7 +6,8 @@ const CAP = 25, SAVES = 30;   // TOLERANCE.normal.cap and JOIN_SAVES in src/rout
  *   - there is a way exactly when there was one;
  *   - the way before is not both quicker and clearly easier (runs and joins count alike, each at its own level);
  *   - every metre above the limit, on a run, a join or a walk that drops, is in the warning;
- *   - the way climbs no more than the skier asked for when the way before did not.
+ *   - the way climbs no more than the skier asked for when the way before did not, unless it climbs 50 m at most and is
+ *     clearly easier than the way before.
  * The trips, 3 to 12 as the mountain has more lifts (all maps together stay under half a minute), are spread over all
  * pairs of a lift's top and another lift's bottom.
  */
@@ -29,7 +30,8 @@ export function brokenJoinTrips(router) {
       broken.push(`${trip}: harder than need be, ${b.hard.map(Math.round)} -> ${a.hard.map(Math.round)}`);
     }
     if (a.hard[0] - said > 2) broken.push(`${trip}: ${Math.round(a.hard[0])} m above the limit, ${Math.round(said)} m of it in the warning`);
-    if (a.climb > CAP + 1 && b.climb <= CAP) broken.push(`${trip}: climbs ${Math.round(a.climb)} m, ${Math.round(b.climb)} m before`);
+    const easier = a.climb <= EASIER + 1 && a.hard.every((m, k) => m <= b.hard[k] + 1) && a.hard.some((m, k) => b.hard[k] - m >= SAVES);
+    if (a.climb > CAP + 1 && b.climb <= CAP && !easier) broken.push(`${trip}: climbs ${Math.round(a.climb)} m, ${Math.round(b.climb)} m before`);
   }
   return broken;
 }

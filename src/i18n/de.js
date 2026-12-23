@@ -34,8 +34,8 @@ export default {
   133: 'Keine Kartenroute zu {0}', 134: 'Pisten, Lifte und Wege der Karte verbinden dich nicht.', 135: '{0} Meter', 136: '{0} Kilometer', 137: '{0} Fuß', 138: '{0} Meilen',
   139: 'Dieser Browser hat keine Sprachausgabe.', 140: 'Sprachansagen sind an.', 141: 'Du bist auf einer Piste über deinem Limit {0}',
   142: 'Diese Route bringt dich auf dem schnellsten Weg von {0} herunter ({1}) und bleibt dann in deinem Limit.', 143: 'Über deinem Limit {0}',
-  144: 'Du bist jetzt auf einer schwereren Piste, und von hier gibt es keinen anderen Weg: {0} auf {1}. Fahr langsam oder bitte die Pistenrettung um Hilfe.', 145: 'Kein Weg nur über {0} dorthin',
-  146: 'Die einzige Route enthält {0} über deinem Limit: {1}. Alles andere bleibt darin.', 147: 'Mit den aktuellen Sperrungen ist kein Treffpunkt erreichbar.',
+  144: "Du bist jetzt auf einer schwereren Piste, und diese Route bleibt für {0} über deinem Limit: {1}. Fahr langsam oder bitte die Pistenrettung um Hilfe.", 145: "Dieser Weg geht über dein Limit {0}",
+  146: "Diese Route enthält {0} über deinem Limit: {1}. Alles andere bleibt darin.", 147: 'Mit den aktuellen Sperrungen ist kein Treffpunkt erreichbar.',
   148: 'Treffpunkt: {0}', 149: 'Treffpunkt: {0}, mit deiner Gruppe geteilt',
   150: '☾ Tippe auf eine Piste, um zu sehen, ob sie für Nachtskilauf beleuchtet ist.', 151: 'Als ungefähr markierte Positionen auf der Karte sind Schätzungen.', 152: 'Zonen laut: {0}.',
   153: 'Langsam- und Familienzonen werden nur gezeigt, wo sie mit dem offiziellen Pistenplan abgeglichen wurden.', 154: 'Für {0} sind noch keine Zonen erfasst.',
@@ -1078,4 +1078,7 @@ export default {
   2726: "kurze Verbindung abseits der markierten Pisten, {0}",
   2727: "kurze Verbindung abseits der markierten Pisten",
   2728: "Weg nicht bestätigt",
+  2729: "Fußweg",
+  2730: "Von dort ist kein Weg hinaus bekannt",
+  2731: "Unsere Karte zeigt für dich keinen Weg von dort zu einem Lift. Frag die Pistenrettung, bevor du hineinfährst.",
 };

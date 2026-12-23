@@ -53,7 +53,7 @@ describe('app screen fixes (#222)', () => {
       const ridge = step(1), gully = step(2, 50);
       expect(overWarning(R, { over: [], steps: [ridge] }, 1, dist)).toBe(null);
       const ahead = overWarning(R, { over: [ridge, gully, ridge], steps: [step(0), ridge, gully, ridge] }, 1, dist);
-      expect(ahead.title).toBe('No Blue-only way there');
+      expect(ahead.title).toBe('This way goes above your Blue limit');
       expect(ahead.text).toContain('250 m above your limit: Ridge (Blue / Black), Gully (Blue, rating unconfirmed).');
       expect(overWarning(R, { over: [ridge], overNow: true, steps: [ridge] }, 1, dist).title).toBe("You're on a trail above your Blue limit");
       expect(overWarning(R, { over: [ridge, gully], overNow: true, steps: [ridge, gully] }, 1, dist).title).toBe('Above your Blue limit');

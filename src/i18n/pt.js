@@ -34,8 +34,8 @@ export default {
   133: 'Sem rota no mapa para {0}', 134: 'As pistas, elevadores e caminhos do mapa não te ligam.', 135: '{0} metros', 136: '{0} quilómetros', 137: '{0} pés', 138: '{0} milhas',
   139: 'Este navegador não tem voz.', 140: 'Indicações por voz ligadas.', 141: 'Estás numa pista acima do teu limite {0}',
   142: 'Esta rota tira-te de {0} pelo caminho mais rápido ({1}) e depois fica dentro do teu limite.', 143: 'Acima do teu limite {0}',
-  144: 'Estás agora numa pista mais difícil e não há outro caminho daqui: {0} em {1}. Vai devagar ou pede ajuda à patrulha.', 145: 'Não há caminho só {0} até lá',
-  146: 'A única rota inclui {0} acima do teu limite: {1}. Tudo o resto fica dentro.', 147: 'Nenhum ponto de encontro é alcançável com os encerramentos atuais.',
+  144: "Estás agora numa pista mais difícil e esta rota continua acima do teu limite durante {0}: {1}. Vai devagar ou pede ajuda à patrulha.", 145: "Este caminho passa acima do teu limite {0}",
+  146: "Esta rota inclui {0} acima do teu limite: {1}. Tudo o resto fica dentro.", 147: 'Nenhum ponto de encontro é alcançável com os encerramentos atuais.',
   148: 'Ponto de encontro: {0}', 149: 'Ponto de encontro: {0}, partilhado com o grupo',
   150: '☾ Toca numa pista para ver se tem esqui noturno.', 151: 'As posições marcadas como aproximadas no mapa são estimativas.', 152: 'Zonas segundo: {0}.',
   153: 'As zonas lentas e de família só aparecem onde foram verificadas no mapa oficial da estância.', 154: 'Ainda não há zonas registadas para {0}.',
@@ -1078,4 +1078,7 @@ export default {
   2726: "ligação curta fora das pistas sinalizadas, {0}",
   2727: "ligação curta fora das pistas sinalizadas",
   2728: "caminho não confirmado",
+  2729: "troço a pé",
+  2730: "Não se conhece saída a partir dali",
+  2731: "O nosso mapa não mostra nenhum caminho para ti dali até um teleférico. Pergunta à patrulha antes de entrares.",
 };

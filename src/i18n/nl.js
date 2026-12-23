@@ -34,8 +34,8 @@ export default {
   133: 'Geen kaartroute naar {0}', 134: 'De pistes, liften en paden op de kaart verbinden jullie niet.', 135: '{0} meter', 136: '{0} kilometer', 137: '{0} voet', 138: '{0} mijl',
   139: 'Deze browser heeft geen stem.', 140: 'Gesproken aanwijzingen aan.', 141: 'Je bent op een piste boven je {0}-grens',
   142: 'Deze route haalt je zo snel mogelijk van {0} af ({1}) en blijft daarna binnen je grens.', 143: 'Boven je {0}-grens',
-  144: 'Je bent nu op moeilijker terrein en er is geen andere weg vanaf hier: {0} op {1}. Doe rustig aan of vraag de pistepatrouille om hulp.', 145: 'Geen route met alleen {0} daarheen',
-  146: 'De enige route bevat {0} boven je grens: {1}. De rest blijft binnen je grens.', 147: 'Geen ontmoetingspunt bereikbaar met de huidige afsluitingen.',
+  144: "Je bent nu op moeilijker terrein en deze route blijft {0} boven je grens: {1}. Doe rustig aan of vraag de pistepatrouille om hulp.", 145: "Deze weg gaat boven je {0}-grens",
+  146: "Deze route bevat {0} boven je grens: {1}. De rest blijft binnen je grens.", 147: 'Geen ontmoetingspunt bereikbaar met de huidige afsluitingen.',
   148: 'Ontmoetingspunt: {0}', 149: 'Ontmoetingspunt: {0}, gedeeld met de groep',
   150: '☾ Tik op een piste om te zien of die verlicht is voor avondskiën.', 151: 'Posities die op de kaart als bij benadering zijn gemarkeerd, zijn schattingen.', 152: 'Zones volgens: {0}.',
   153: 'Langzame zones en familiezones staan er alleen waar ze op de officiële kaart van het skigebied zijn gecontroleerd.', 154: 'Nog geen zones vastgelegd voor {0}.',
@@ -1078,4 +1078,7 @@ export default {
   2726: "korte verbinding buiten de gemarkeerde pistes, {0}",
   2727: "korte verbinding buiten de gemarkeerde pistes",
   2728: "route niet bevestigd",
+  2729: "stuk te voet",
+  2730: "Geen uitweg bekend vanaf daar",
+  2731: "Onze kaart toont voor jou geen weg vanaf daar naar een lift. Vraag de pistepatrouille voordat je erin gaat.",
 };

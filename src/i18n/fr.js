@@ -34,8 +34,8 @@ export default {
   133: 'Pas d’itinéraire cartographié vers {0}', 134: 'Les pistes, remontées et chemins de la carte ne te relient pas.', 135: '{0} mètres', 136: '{0} kilomètres', 137: '{0} pieds', 138: '{0} miles',
   139: 'Ce navigateur n’a pas de voix.', 140: 'Guidage vocal activé.', 141: 'Tu es sur une piste au-dessus de ta limite {0}',
   142: 'Cet itinéraire te sort de {0} au plus vite ({1}), puis reste dans ta limite.', 143: 'Au-dessus de ta limite {0}',
-  144: 'Tu es maintenant sur une piste plus difficile et il n’y a pas d’autre chemin d’ici : {0} sur {1}. Vas-y doucement ou demande de l’aide aux pisteurs.', 145: 'Pas de chemin uniquement {0} jusque-là',
-  146: 'Le seul itinéraire comprend {0} au-dessus de ta limite : {1}. Tout le reste est dans ta limite.', 147: 'Aucun point de rendez-vous accessible avec les fermetures actuelles.',
+  144: "Tu es maintenant sur une piste plus difficile, et cet itinéraire reste au-dessus de ta limite sur {0} : {1}. Vas-y doucement ou demande de l’aide aux pisteurs.", 145: "Ce chemin dépasse ta limite {0}",
+  146: "Cet itinéraire comprend {0} au-dessus de ta limite : {1}. Tout le reste est dans ta limite.", 147: 'Aucun point de rendez-vous accessible avec les fermetures actuelles.',
   148: 'Point de rendez-vous : {0}', 149: 'Point de rendez-vous : {0}, partagé avec ton groupe',
   150: '☾ Touche une piste pour voir si elle est éclairée le soir.', 151: 'Les positions marquées approximatives sur la carte sont des estimations.', 152: 'Zones d’après : {0}.',
   153: 'Les zones lentes et famille ne s’affichent que là où elles ont été vérifiées sur le plan officiel de la station.', 154: 'Aucune zone enregistrée pour {0} pour l’instant.',
@@ -1078,4 +1078,7 @@ export default {
   2726: "courte liaison hors des pistes balisées, {0}",
   2727: "courte liaison hors des pistes balisées",
   2728: "itinéraire non confirmé",
+  2729: "passage à pied",
+  2730: "Aucune sortie connue de là-bas",
+  2731: "Notre carte ne montre aucun chemin pour toi de là-bas jusqu’à une remontée. Demande aux pisteurs avant d’y aller.",
 };

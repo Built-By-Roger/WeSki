@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { Router } from '../src/routing.js';
+import { Router, suggestMeetingPoint } from '../src/routing.js';
 import { phrase } from '../src/voice.js';
-import { overWarning } from '../src/routesteps.js';
+import { overWarning, deadEndWarning } from '../src/routesteps.js';
 import { readFileSync } from 'node:fs';
 
 // A ski join is a straight line the map build adds where a run stops short of the next one (#657). Nobody marked or
@@ -171,13 +171,6 @@ describe('a ski join against a run above the limit (#657)', () => {
     expect(kinds(only(20))).not.toContain('walk');   // 20 m of blue, the rest green
     expect(kinds(only(60))).toContain('walk');
   });
-  it('nor when it climbs more than the skier asked for', () => {
-    const h = hill(100, up20, { detour: true, width: 60, detourLevel: 1 });   // climbs 20 m
-    const tol = (name) => h.router.route({ node: 0 }, { node: 3 }, { ...upTo(0), tol: name });
-    expect(tol('normal').climb).toBeCloseTo(20, 0);
-    expect(tol('low').climb).toBe(0);
-    expect(names(tol('low'))).toContain('Way Round');
-  });
   it('and where the join is closed to the skier, the harder run is the way', () => {
     const r = go(hill(60, slope(37), { detour: true, width: 200, detourLevel: 1 }), 0);
     expect(names(r)).toContain('Way Round');
@@ -194,7 +187,7 @@ describe('a join that is walked and then drops steeply (#657)', () => {
       const h = drop(), r = go(h, max);
       expect(kinds(r)).toEqual(['ski', 'walk', 'ski']);
       expect(r.over.map((s) => s.kind)).toEqual(['walk']);
-      expect(overWarning({ ...h.R, sources: {} }, r, max, fmt).text).toContain('75 m above your limit: short link off the marked runs (Double black)');
+      expect(overWarning({ ...h.R, sources: {} }, r, max, fmt).text).toContain('75 m above your limit: walk on foot (Double black)');
     }
     expect(go(drop(), 3).over).toEqual([]);
   });
@@ -233,9 +226,28 @@ describe('a walk over 700 m, longer than any hike to a bowl (#657)', () => {
     expect(kinds(r([]))).toEqual(['ski', 'lift', 'ski']);
     expect(r(['l0'])).toEqual({ ok: false, reason: 'no_route_closures' });
   });
-  it('is never offered to a skier whose limit it is above, not even with the warning', () => {
-    for (const max of [0, 1]) expect(go(far({ level: 2 }), max)).toMatchObject({ ok: false, reason: 'no_route' });
+  // a lift from node n back up to the top of the first run, so that whoever is at n can get out
+  const lift = (h, n) => {
+    const at = h.R.graph.nodes;
+    h.R.lifts.push({ name: 'Gondola', dur: 300 });
+    h.R.graph.edges.push({ a: n, b: 0, k: 'l', r: h.R.lifts.length - 1, bi: false, len: 900, pts: [...at[n].slice(0, 2), ...at[0].slice(0, 2)] });
+    return { R: h.R, router: new Router(h.R, h.router.geo) };
+  };
+  it('is not offered above the limit to someone who can get out another way, not even with the warning', () => {
+    const h = lift(far({ level: 2 }), 1);
+    for (const max of [0, 1]) expect(go(h, max)).toMatchObject({ ok: false, reason: 'no_route' });
+    expect(kinds(go(h, 2))).toEqual(['ski', 'walk', 'ski']);
     expect(kinds(go(far({ level: 2 }, 690), 1))).toEqual(['ski', 'walk', 'ski']);   // a shorter one is, between runs as hard as it
+  });
+  it('is offered above the limit to someone already standing where nothing else leads out, with all there is to know', () => {
+    const h = lift(far({ level: 2 }), 3);   // the only lift is at the far end of the walk
+    for (const from of [{ node: 0 }, { x: 0, y: 200 }]) for (const max of [0, 1]) {
+      const r = h.router.route(from, { node: 3 }, upTo(max)), s = r.steps[1];
+      expect(kinds(r)).toEqual(['ski', 'walk', 'ski']);
+      expect(s).toMatchObject({ far: true, d: 2, over: true });
+      expect(s.dist).toBeCloseTo(900, 0);
+      expect(s.climb).toBeCloseTo(12, 0);
+    }
   });
   it('is told with its length, climb and level, and that nobody confirmed it', () => {
     const r = go(far(), 3), s = r.steps[1];
@@ -244,6 +256,109 @@ describe('a walk over 700 m, longer than any hike to a bowl (#657)', () => {
     expect(s.climb).toBeCloseTo(12, 0);
     expect(phrase(s, (m) => `${Math.round(m)} metres`)).toBe('walk 900 metres, way not confirmed');
     expect(go(far({}, 690), 3).steps[1].far).toBeUndefined();
+  });
+});
+
+describe('a way that climbs more than the skier asked for, but stays on easier ground (#657)', () => {
+  // 200 m of link that climbs, against a way round above the limit
+  const h = (up, width, more) => hill(200, (s) => (-s * up) / 200, { detour: true, width, detourLevel: 1, names: ['Way Round', 'Way Round'], ...more });
+  it('is taken up to 50 m of climb, and the climb is told', () => {
+    for (const up of [28, 36, 48]) {
+      const r = go(h(up, 60), 0);
+      expect(kinds(r)).toEqual(['ski', 'walk', 'ski']);
+      expect(r.climb).toBeCloseTo(up, 0);
+      expect(r.steps[1].climb).toBeCloseTo(up, 0);
+      expect(r.over).toEqual([]);
+    }
+    expect(kinds(go(h(54, 60), 0))).not.toContain('walk');
+  });
+  it('whatever climb the skier asked for', () => {
+    for (const tol of ['low', 'normal', 'high']) expect(kinds(h(36, 60).router.route({ node: 0 }, { node: 3 }, { ...upTo(0), tol }))).toContain('walk');
+  });
+  it('is not taken to save under 30 m above the limit, nor when the other way is within it', () => {
+    expect(kinds(go(h(36, 20, { detourLevel: 0, firstLevel: 1 }), 0))).not.toContain('walk');   // 20 m of blue
+    expect(kinds(go(h(36, 60, { detourLevel: 0 }), 0))).not.toContain('walk');
+  });
+});
+
+describe('a walk of the map counts with the steepness of what goes down on it (#657)', () => {
+  /** A green run, a walk of `len` metres that falls as h says, a green run; more: another way round. */
+  const path = (len, h, more) => { const x = hill(len, h, more); x.R.graph.edges[1].k = 'w'; x.R.graph.edges[1].bi = true; return { R: x.R, router: new Router(x.R, x.router.geo) }; };
+  const walked = (h, max) => { const r = go(h, max); expect(kinds(r)).toEqual(['ski', 'walk', 'ski']); return r; };
+  it('has the level and the warning, and stays open however steep it is', () => {
+    for (const [deg, lvl] of [[10, 0], [18, 1], [30, 2], [40, 3], [50, 4]]) for (const max of [0, 1, 2, 3]) {
+      const r = walked(path(200, slope(deg)), max);
+      expect(r.over.map((s) => s.kind)).toEqual(lvl > max ? ['walk'] : []);
+    }
+    const h = path(200, slope(30)), r = go(h, 1);
+    expect(r.steps[1]).toMatchObject({ d: 2, over: true });
+    expect(overWarning({ ...h.R, sources: {} }, r, 1, (m) => `${Math.round(m)} m`).text).toContain('200 m above your limit: walk on foot (Black)');
+  });
+  it('gives way to a way round within the limit', () => {
+    expect(kinds(go(path(200, slope(30), { detour: true }), 1))).not.toContain('walk');
+  });
+  it('is judged by what goes down, not by the climb', () => {
+    const up = path(60, (s) => -s * 0.5), r = walked(up, 0);
+    expect(r.over).toEqual([]);
+    const back = up.router.route({ node: 2 }, { node: 1 }, upTo(0));   // 27 degrees down
+    expect(back.over.map((s) => [s.kind, s.lvl])).toEqual([['walk', 2]]);
+  });
+  it('is judged along its bends, not between its ends', () => {
+    const h = path(200, slope(30)), e = h.R.graph.edges[1], pts = [];
+    // zigzags: 200 m down the slope in 40 turns of 100 m
+    for (let i = 0; i <= 40; i++) pts.push(i % 2 ? 100 : 0, -5 * i);
+    e.pts = pts; e.len = 40 * Math.hypot(100, 5);
+    expect(go({ R: h.R, router: new Router(h.R, h.router.geo) }, 0).over).toEqual([]);
+  });
+  it('is not judged when it is no longer than a run is wide', () => {
+    expect(walked(path(24, slope(30)), 0).over).toEqual([]);
+  });
+});
+
+describe('a place without a way out (#657)', () => {
+  // as Deepwater Bowl at Big Sky: the only way on from the lower run is a link that is closed
+  const bowl = (deg) => {
+    const h = hill(200, slope(deg)), n = h.R.graph.nodes;
+    h.R.lifts.push({ name: 'Chair', dur: 300 }, { name: 'Bowl Chair', dur: 300 });
+    const l = (a, b, r) => ({ a, b, k: 'l', r, bi: false, len: 500, pts: [...n[a].slice(0, 2), ...n[b].slice(0, 2)] });
+    h.R.graph.edges.push(l(3, 2, 0), l(3, 0, 1));
+    return { R: h.R, router: new Router(h.R, h.router.geo) };
+  };
+  it('is told when it is the goal', () => {
+    const h = bowl(37), to = (place, max, closed = []) => h.router.route({ node: 0 }, place, { maxDiff: max, closed: new Set(closed) });
+    for (const max of [0, 1, 2, 3]) {
+      expect(to({ node: 1 }, max)).toMatchObject({ ok: true, noWayOut: true });
+      expect(to({ x: 0, y: 100 }, max)).toMatchObject({ ok: true, noWayOut: true });
+    }
+    expect(deadEndWarning(to({ node: 1 }, 3)).title).toBe('No way out known from there');
+    expect(deadEndWarning(h.router.route({ node: 2 }, { node: 3 }, upTo(3)))).toBe(null);
+    expect(h.router.route({ node: 2 }, { x: 0, y: -400 }, upTo(0)).noWayOut).toBe(false);
+  });
+  it('depends on what the skier may use', () => {
+    const h = bowl(30), out = (max) => h.router.route({ node: 0 }, { node: 1 }, upTo(max)).noWayOut;
+    expect([0, 1, 2, 3].map(out)).toEqual([true, true, false, false]);
+  });
+  it('a walk over 700 m within the limit is a way out, one above it is not', () => {
+    const up = hill(900, (s) => (s < 100 ? -s * 0.12 : s < 840 ? -12 : -12 + (s - 840) * 0.55));
+    up.R.lifts.push({ name: 'Chair', dur: 300 });
+    up.R.graph.edges.push({ a: 3, b: 0, k: 'l', r: 0, bi: false, len: 900, pts: [0, -1300, 0, 400] });
+    const r = new Router(up.R, up.router.geo);
+    expect([0, 1, 2, 3].map((max) => r.route({ node: 0 }, { node: 1 }, upTo(max)).noWayOut)).toEqual([true, true, false, false]);
+  });
+  it('is a matter of the map, not of what is closed today', () => {
+    const h = bowl(10);
+    expect(h.router.route({ node: 0 }, { node: 1 }, { maxDiff: 3, closed: new Set(['l0', 'l1', 't1']) }).noWayOut).toBe(false);
+  });
+  it('is not picked as a meeting point while there is another', () => {
+    const h = bowl(37);
+    h.R.pois.push({ name: 'Bowl Hut', kind: 'lodge', n: 1 }, { name: 'Base Lodge', kind: 'lodge', n: 3 });
+    expect(suggestMeetingPoint(h.router, { node: 2 }, null, upTo(3)).poi.name).toBe('Base Lodge');
+    expect(suggestMeetingPoint(h.router, { node: 0 }, null, upTo(3)).poi.name).toBe('Bowl Hut');   // nothing else within reach
+    // a quick lift to the hut, so that it is the nearer of the two
+    h.R.lifts.push({ name: 'Hut Lift', dur: 1 });
+    h.R.graph.edges.push({ a: 2, b: 1, k: 'l', r: 2, bi: false, len: 200, pts: [0, -200, 0, 0] });
+    h.R.pois[1].kind = 'food';
+    expect(suggestMeetingPoint(new Router(h.R, h.router.geo), { node: 2 }, null, { ...upTo(3), waits: { 2: 0 } }).poi.name).toBe('Base Lodge');
   });
 });
 
