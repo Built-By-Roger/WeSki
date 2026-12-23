@@ -110,7 +110,8 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   Each end is the OpenStreetMap number of a run or lift there and the place, within 15 m, in either order. It is applied
   last, so no rule makes the join again. The build stops when a join is not found (take the entry out if the build no
   longer makes it), when reason or source is missing, and when the join is the only way between its two ends: draw or
-  link the real way first. Only ski joins: a road or path is left out with `drop_ways`.
+  link the real way first, or, where the app finds a way the build cannot see (a cut-across, a path climbed back), name it
+  in `"way": "..."` after trying it in the app (`tools/check_lost_runs.mjs`). Only ski joins: a road or path is left out with `drop_ways`.
 - `join_levels` gives a ski join its own level, for one that is a real way but harder than the terrain shows:
   `"join_levels": [{"ends": [...], "level": 3, "reason": "...", "source": "..."}]`, with ends, reason and source as in
   `drop_joins`, and level 1 to 3. The build writes it on the join (`d` on the `x` edge). Directions that judge joins by

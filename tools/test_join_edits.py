@@ -70,6 +70,14 @@ class DropJoins(unittest.TestCase):
             drop(change=only_way)
         self.assertIn("the only way", str(e.exception))
 
+    def test_a_way_only_the_app_makes_can_be_named(self):
+        # Sasquatch Mountain: a cut-across, then up the hiking path; neither is in the graph the build looks at
+        def only_way(pts, edges, trails, lifts):
+            del edges[1]
+        self.assertNotIn("x", [e["k"] for e in drop({**ENTRY, "way": "up the Hike, tried in the app"}, only_way)])
+        with self.assertRaises(SystemExit):
+            drop({**ENTRY, "way": " "}, only_way)
+
     def test_two_entries_may_not_lean_on_each_other(self):
         def twin(pts, edges, trails, lifts):      # each join is the way round for the other
             del edges[1]

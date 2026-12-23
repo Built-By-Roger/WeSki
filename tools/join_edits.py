@@ -98,10 +98,10 @@ def drop_joins(entries, pts, edges, trails, lifts, place):
     edges[:] = [e for e in edges if id(e) not in ids]
     for e, x in gone:
         for a, b in ((e["a"], e["b"]), (e["b"], e["a"]))[:2 if e["bi"] else 1]:
-            if b not in reach(edges, [a]):
+            if b not in reach(edges, [a]) and not str(x.get("way") or "").strip():
                 (w1, _), (w2, _) = x["ends"]
-                raise SystemExit(f"drop_joins: the join between {w1} and {w2} is the only way there. "
-                                 "Draw or link the real way first (extra_trails, links)")
+                raise SystemExit(f"drop_joins: the join between {w1} and {w2} is the only way there. Draw or link the real way "
+                                 "first (extra_trails, links), or name the way the app finds (\"way\") after trying it")
     if entries:
         print(f"ski joins taken out by hand: {len(ids)} ({len(entries)} entries)")
 

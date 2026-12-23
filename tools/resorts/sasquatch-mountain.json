@@ -42,5 +42,8 @@
  ],
  "isolated_notes": {
   "Littlefoot Carpet Lift": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "drop_joins": [
+  {"ends": [[894701602, [-121.933677, 49.39122]], [990999522, [-121.931876, 49.393292]]], "reason": "East View Road straight to Baby Bowl North Line, 265 m, falling at up to 12 degrees on a hillside of up to 42: the hiking path leads there", "way": "East View Road, a 57 m cut-across, then up Baby Bowl Hike (990999521), 7 m of climb; tried in the app on 2026-12-23 with uphill at Normal and High (at Low there is no way)", "source": "2026-12-23, session hand-check-aerial: measured on the terrain; no resort map read"}
+ ]
 }
