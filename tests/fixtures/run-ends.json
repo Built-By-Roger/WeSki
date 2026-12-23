@@ -49,9 +49,6 @@
   {"osm":1443980876,"name":"Here's To...","m":86,"judged":"last piece missing"},
   {"osm":1443980879,"name":"First Tracks","m":82,"judged":"last piece missing"}
  ],
- "aspen-snowmass": [
-  {"osm":1566844038,"name":"Cabin","m":54,"judged":"too far"}
- ],
  "attitash-mountain": [
   {"osm":255926723,"name":"Blueberry Boulevard","m":60,"judged":"fine"}
  ],
@@ -78,9 +75,6 @@
  "beech-mountain": [
   {"osm":1249783581,"name":"Oz Road","m":30,"judged":"unclear"}
  ],
- "beitostlen-skisenter": [
-  {"osm":1360097807,"name":"Parkløypa","m":30,"judged":"too far"}
- ],
  "bellwald": [
   {"osm":372636702,"name":"","m":107,"judged":"unclear"}
  ],
@@ -104,9 +98,7 @@
   {"osm":1299308382,"name":"To Superior","m":60,"judged":"unclear"}
  ],
  "boreal-mountain": [
-  {"osm":332415930,"name":"Juniper","m":39,"judged":"too far"},
   {"osm":332415932,"name":"Mariposa","m":45,"judged":"last piece missing"},
-  {"osm":332415933,"name":"Ponderosa","m":35,"judged":"too far"},
   {"osm":1042765280,"name":"Halfpipe","m":133,"judged":"unclear"}
  ],
  "bormio": [
@@ -267,11 +259,7 @@
  "hochkar": [
   {"osm":1347541210,"name":"","m":84,"judged":"unclear"}
  ],
- "hohwald-beatenberg": [
-  {"osm":1081798357,"name":"","m":48,"judged":"too far"}
- ],
  "holiday-valley": [
-  {"osm":256631106,"name":"Explorer","m":23,"judged":"too far"},
   {"osm":256639525,"name":"Champagne","m":139,"judged":"fine"}
  ],
  "holimont": [
@@ -302,7 +290,6 @@
   {"osm":205007454,"name":"Left Bank","m":92,"judged":"last piece missing"}
  ],
  "juwel-alpbachtal-wildschonau": [
-  {"osm":779706831,"name":"","m":87,"judged":"too far"},
   {"osm":1472492761,"name":"","m":73,"judged":"unclear"}
  ],
  "kartepe": [
@@ -383,9 +370,6 @@
  "loveland-basin": [
   {"osm":1467918862,"name":"South Traverse of Continental Divide","m":55,"judged":"unclear"}
  ],
- "madarao-kogen-mountain": [
-  {"osm":995347748,"name":"Adventure Aisle","m":24,"judged":"too far"}
- ],
  "mammoth": [
   {"osm":87096644,"name":"St. Anton","m":84,"judged":"last piece missing"},
   {"osm":87217740,"name":"Dry Creek","m":81,"judged":"last piece missing"},
@@ -415,7 +399,6 @@
   {"osm":141195981,"name":"","m":61,"judged":"last piece missing"}
  ],
  "mission-ridge": [
-  {"osm":1484807628,"name":"Windy 6","m":30,"judged":"too far"},
   {"osm":1484808112,"name":"Windy Ridge","m":130,"judged":"last piece missing"}
  ],
  "mont-orford": [
@@ -571,8 +554,7 @@
  ],
  "snow-space-salzburg": [
   {"osm":125073196,"name":"Hirschkogel - blaue Abfahrt","m":52,"judged":"last piece missing"},
-  {"osm":550664427,"name":"Großunterbergabfahrt","m":65,"judged":"unclear"},
-  {"osm":449713484,"name":"starjet 2","m":28,"judged":"too far"}
+  {"osm":550664427,"name":"Großunterbergabfahrt","m":65,"judged":"unclear"}
  ],
  "solden": [
   {"osm":432769132,"name":"6","m":51,"judged":"last piece missing"}
@@ -614,7 +596,6 @@
   {"osm":822598216,"name":"Golf Course Bowl Entry (Lower)","m":94,"judged":"unclear"}
  ],
  "three-summits": [
-  {"osm":1314733653,"name":"Milwaukee Ridge","m":57,"judged":"too far"},
   {"osm":1357927954,"name":"Rampart","m":127,"judged":"unclear"},
   {"osm":130428426,"name":"Beaver Lake","m":50,"judged":"unclear"}
  ],
