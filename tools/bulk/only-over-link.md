@@ -130,3 +130,21 @@ no map was changed. Found after Creek Road at Alta – Snowbird (row 718 of `reb
 | Ski Juwel - Reith im Alpbachtal (`juwel-reith-im-alpbachtal`) * | Brandach Abfahrt (1463401240), green | 38 m, 1 run | join from lift Brandachlift: 8 m, 18.2° | steep | nothing said | 47.41014, 11.88247 |
 | Bukowina (`bukowina`) | unnamed (1029388131), green | 38 m, 1 run | join from lift Magic carpet: 6 m, 19.3° | steep | nothing said | 48.3588, 24.40625 |
 | Kubínská hola (`kubinska-hola`) | unnamed (1116383820), green | 34 m, 1 run | join from lift Tatrapoma H210: 24 m, 27.5° | steep | named, no warning | 49.26042, 19.25767 |
+
+## Follow-up: eight of these runs read on the resort's map (2026-12-24, ne1)
+
+No run was found closed or given up. **In five of the eight the link is no way at all:** it is the last stretch of a drag
+lift's line. OpenStreetMap draws the lift to its end wheel, and the runs start on that line 34 to 88 m earlier, where
+skiers let go. A get-off point where the runs start would be right there, not a new run. The same overhang shows on at
+least 13 more lifts of these mountains, so one general rule in the build may be better than single entries (open, with ne2).
+
+| Run | The link | What it is | Read on |
+| --- | --- | --- | --- |
+| Elm, Piste Bischof (151074365) | 88 m, 20.6° | end of the lift's line: blue 4 starts right at the top of Skilift Bischof, no gentler way is missing | sportbahnenelm.ch, Pistenplan 2026-27 |
+| Saas-Fee, Allalin (Sommer) (30570790) | 52 m, 27.3° | end of the lift's line; the winter map cannot say whether the summer piste runs there | saas-fee.ch, Pistenplan 2023-24 |
+| Narvikfjellet, Black Kid (107881815) | 41 m, 26.2° | probably the end of the lift's line | our lines only: the resort's site refuses automated clients |
+| San Bernardino, 1 (31725864) | 79 m, 20.6° | probably the end of the lift's line | our lines only: the official plan is one we may not use |
+| Vent, 5a (507947690) | 34 m, 22.1° | probably the end of the lift's line | our lines only: no piste map found |
+| Ski Juwel Alpbachtal, unnamed (419339258) | 62 m, 18.1° | a missing piece, the first part of 46a: row 730 of `rebuild-queue.md` | map.skijuwel.com |
+| Whitewater, Parking Lot Ski Way (475723225) | 94 m, 29.3° | not on the resort's map: row 735 | whitewatermountainresort.com, trail map 2026-27 |
+| Bardonecchia, Bretella (44410238) | 101 m, 27.7° | probably a short red run that we lack: row 736 | bardonecchiaski.com, ski map 2025-26 |
