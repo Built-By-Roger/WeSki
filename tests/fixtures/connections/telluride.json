@@ -2,7 +2,11 @@
  "checked": "2026-12-24",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
  "unreachable": {},
- "dead_end": {},
+ "dead_end": {
+  "Marmot": "only on the live map 7adb32397b09: the corrected copy of 2026-12-24 (#788) joins Lower Galloping Goose through, so it leads on; take this line out once that map is live",
+  "Lower Galloping Goose": "only on the live map 7adb32397b09: the corrected copy of 2026-12-24 (#788) joins Lower Galloping Goose through, so it leads on; take this line out once that map is live",
+  "Bridges": "only on the live map 7adb32397b09: the corrected copy of 2026-12-24 (#788) joins Lower Galloping Goose through, so it leads on; take this line out once that map is live"
+ },
  "outside_core": {},
  "lift_end": {},
  "uphill": {},
