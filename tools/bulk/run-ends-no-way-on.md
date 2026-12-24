@@ -12,8 +12,10 @@ these are 118 places. An earlier count said 260 ends; it had Alta and Snowbird i
 | The run goes on in the neighbour's map | 3 | 3 |
 | Unclear | 30 | 61 |
 
-Judged from our own maps only (houses, places, contour lines, hidden pieces). No resort map was opened, so a "valley end" says that
-the run arrives at houses or a road, not that a bus runs there. **No join was added and no map changed.**
+The table was judged from our own maps (houses, places, contour lines, hidden pieces), so a "valley end" says that the run arrives at houses or
+a road, not that a bus runs there. Resort maps were read afterwards for Telluride and for the eight "former pistes" only. Many of these
+ends were already looked at the day before: `no-way-out-ny.md` and the rows of `rebuild-queue.md` come first where they say more, and are named
+below. **No join was added and no live map changed.** Three corrected copies are on the preview (see "former piste").
 
 ## Lines missing or wrong
 
@@ -21,15 +23,20 @@ Heights and steepness are along the straight line between the two points, steepe
 
 | Mountain | Ends at | Should lead to | Distance | Height difference | Average / steepest | How sure | State |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Telluride (`telluride`) | Lower Galloping Goose 1055162330 and Bridges 1055162331 (both green), 37.93365, -107.86130; three more ends drain there | Lower Galloping Goose 1240043836 (green), 37.93823, -107.85589 | 696 m | 77.0 m down | 6° / 27° | clear that a piece is missing: the same name goes on by the lift base. Where it runs is not known | new; needs the resort's map, then the extract |
-| Alta – Snowbird (`alta-snowbird`) | Greeley Hill 776839661 (red), 40.58628, -111.62636 | Home Run 564199052 (green), 40.58641, -111.62504 | 112 m | 3.7 m up | 2° / 18° | likely, not clear: the line crosses a rise, 11 m of climbing in all | new; needs the resort's map |
+| Telluride (`telluride`) | Lower Galloping Goose 1055162330 and Bridges 1055162331 (both green), 37.93365, -107.86130; three more ends drain there | Lower Galloping Goose 1240043836 (green), 37.93823, -107.85589 | 696 m | 77.0 m down | 6° / 27° | clear: the resort's map (2024-25, the one its site still offers on 2026-12-24) draws Lower Galloping Goose as one green line (easiest / advanced beginner) from Teddy's Way round to Meadows, and Bridges and Marmot run into it | known: row 236. **Draw it at the rebuild, do not join it** (see below) |
+| Alta – Snowbird (`alta-snowbird`) | Greeley Hill 776839661 (red), 40.58628, -111.62636 | Home Run 564199052 (green), 40.58641, -111.62504 | 112 m | 3.7 m up | 2° / 18° | not clear: Alta's 2026-27 map prints Greeley Hill as a black area name with no line, beside green Home Run; our line crosses a rise, 11 m of climbing in all | known: row 244 and `no-way-out-ny.md`; stays as it is |
 | Nassfeld (`nassfeld-mokrine`) | the two Tressdorfer Alm practice meadows 31118543, 31118547 (green), 46.57788, 13.26278 | the lift base at 46.58211, 13.26141 | 482 m | 83.4 m down | 10° / 23° (over 10 m) | known: blue 52 is missing | row 488 |
 | SilverStar (`silver-star-mountain`) | Criss Cross 1027262809 (green), 50.35921, -119.07694 | its last 228 m point uphill to this place | - | - | - | known | row 441 |
+
+**Telluride, why the join in the config is not enough.** Row 236 calls the way to Meadows ready, because the config joins "Lower Galloping Goose
+(bottom)" to Meadows. Four pieces carry that name. The config's own note gives 14 m for the join, which fits only the short last piece by the lift base
+(1240043836). The end where skiers stop (1055162330) is 728 m from Meadows and 696 m from that last piece. So the rebuild may join the wrong piece and
+leave the gap. The line between them has to come from OpenStreetMap, or be drawn from the resort's map and marked as approximate.
 
 ## A hidden piece leads on from there
 
 The first eight are unnamed pieces that we hide because OpenStreetMap marks them as backcountry. Each touches the end of a run that we do show, and
-leads to another run we show (at Saalbach to an unofficial way). Whether to show them again needs the resort's map: nothing is shown that the resort does not show.
+leads to another run we show (at Saalbach to an unofficial way). Already noted elsewhere: Sapphire Chutes (row 244), Billabong (its entry is in the config), Ballunspitze (row 254), The Bite and Playland (entries written). Whether to show them again needs the resort's map: nothing is shown that the resort does not show.
 Figures are along the hidden line, steepest over 20 m.
 
 | Mountain | Run that ends | At | Hidden piece | Way on along it | Average / steepest |
@@ -54,21 +61,21 @@ Figures are along the hidden line, steepest over 20 m.
 
 | Mountain | Ends | Runs | Bottom | What the map shows |
 | --- | --- | --- | --- | --- |
-| Keystone (`keystone`) | 8 | Revolution, Midnight Ride, Patriot, Liberty Trees, Liberty, Two If By Sea, Indy Face, Independence Bowl | 39.57064, -105.91593, 3,478 m | eight Independence Bowl runs meet at 3,478 m and stop; no lift there on our map |
-| Powder Mountain (`powder-mountain`) | 7 | Powder Country Boundary, Pumphouse, Freeride, Baldy Face, Eden View, Faceshot, Southface | 41.36456, -111.78373, 2,244 m | seven Powder Country runs meet in a ravine; a road should be near, it is not on our map |
-| Estació d'esquí i muntanya Vallter 2000 (`estacio-d-esqui-i-muntanya-vallter-2000`) | 7 | El Xalet | 42.42106, 2.26695, 2,009 m | below the lifts, houses 200 m away; the resort road is likely |
-| Powder Mountain (`powder-mountain`) | 5 | Dakine, Sounder Ridge, Cut Run, Moose Hollow, Powder Hog | 41.37123, -111.78077, 2,331 m | five runs, the same kind of ravine; the nearest run with a way back is 526 m off and 218 m higher |
-| Kronplatz - Plan de Corones, Kronplatz, Plan de Corones (`kronplatz-plan-de-corones-kronplatz-plan`) | 4 | 2d Weiden, 0 Lumen, 0 | 46.75807, 11.94929, 1,480 m | four runs meet under the gondola at 1,480 m and stop |
-| Peyragudes (`peyragudes`) | 2 | Vallée Blanche, Petite Vallée | 42.78683, 0.48406, 1,389 m | houses 160 m away, no way back drawn |
-| Courchevel – Méribel (`courchevel-meribel`) | 2 | Jérusalem, Cherferie | 45.37578, 6.54332, 2,060 m | two runs meet at 2,060 m and stop, may lead to the next valley |
+| Keystone (`keystone`) | 8 | Revolution, Midnight Ride, Patriot, Liberty Trees, Liberty, Two If By Sea, Indy Face, Independence Bowl | 39.57064, -105.91593, 3,478 m | eight Independence Bowl runs meet at 3,478 m and stop; no lift there on our map; row 240 |
+| Powder Mountain (`powder-mountain`) | 7 | Powder Country Boundary, Pumphouse, Freeride, Baldy Face, Eden View, Faceshot, Southface | 41.36456, -111.78373, 2,244 m | seven Powder Country runs meet in a ravine; a road should be near, it is not on our map. **Settled:** the Powder Country shuttle stop (2026-27 trail map, in the config) |
+| Estació d'esquí i muntanya Vallter 2000 (`estacio-d-esqui-i-muntanya-vallter-2000`) | 7 | El Xalet | 42.42106, 2.26695, 2,009 m | below the lifts, houses 200 m away; the resort road is likely. Known: Cota 2000, with a shuttle bus stop and chair 9, which may not run (row 255, not settled) |
+| Powder Mountain (`powder-mountain`) | 5 | Dakine, Sounder Ridge, Cut Run, Moose Hollow, Powder Hog | 41.37123, -111.78077, 2,331 m | five runs, the same kind of ravine; the nearest run with a way back is 526 m off and 218 m higher. **Settled:** the shuttle, as above |
+| Kronplatz - Plan de Corones, Kronplatz, Plan de Corones (`kronplatz-plan-de-corones-kronplatz-plan`) | 4 | 2d Weiden, 0 Lumen, 0 | 46.75807, 11.94929, 1,480 m | four runs meet under the gondola at 1,480 m and stop. Known: a station partway up the gondola (row 241); where our lift line is split is open |
+| Peyragudes (`peyragudes`) | 2 | Vallée Blanche, Petite Vallée | 42.78683, 0.48406, 1,389 m | houses 160 m away, no way back drawn; row 243 |
+| Courchevel – Méribel (`courchevel-meribel`) | 2 | Jérusalem, Cherferie | 45.37578, 6.54332, 2,060 m | two runs meet at 2,060 m and stop, may lead to the next valley. Known: Jérusalem goes on to Saint-Martin; Cherferie is open |
 | Saas Grund (`saas-grund`) | 2 | Heimfahrtpiste Saas-Balen | 46.14674, 7.93093, 1,631 m | stops above the village of Saas-Balen, houses 200 m away |
 | Sansicario (`sansicario`) | 2 | 25, Canale Colò | 44.98131, 6.85864, 2,439 m | two runs on the Sansicario side, stop at 2,439 m |
 | Rosa Khutor (`rosa-khutor`) | 2 | Gorizont, Ober Khutor | 43.63870, 40.32984, 1,185 m | two runs, stop at 1,185 m above houses |
 | Artesina (`artesina`) | 1 | 14 Gavo | 44.23803, 7.78623, 1,637 m | stops on a slope at the edge of the map; may lead on to Frabosa or Prato Nevoso |
 | Mt. Baldy Family (`mt-baldy-family`) | 1 | Lower Cabin Trail | 49.14975, -119.24261, 1,733 m | level ground among the cabins, no houses on our map |
-| Nassfeld, Mokrine (`nassfeld-mokrine`) | 1 | ehemalige rote Piste | 46.58863, 13.26268, 1,212 m | its name says "former red piste" (see below) |
+| Nassfeld, Mokrine (`nassfeld-mokrine`) | 1 | ehemalige rote Piste | 46.58863, 13.26268, 1,212 m | its name says "former red piste" (see below); a copy that hides it is on the preview |
 | Passo Stelvio - Stilfserjoch (`passo-stelvio-stilfserjoch`) | 1 | Skiroute 9 / fuori pista primaverile | 46.49913, 10.45780, 3,075 m | spring ski route, stops at 3,075 m in the open |
-| Powder Mountain (`powder-mountain`) | 1 | Dead Horse Point | 41.37385, -111.78268, 2,385 m | stops half-way down, drains to the bottom above |
+| Powder Mountain (`powder-mountain`) | 1 | Dead Horse Point | 41.37385, -111.78268, 2,385 m | stops half-way down, drains to the bottom above. **Settled:** the shuttle, as above |
 | Pra-Loup 1600 (`pra-loup-1600`) | 1 | Sources du Verdon | 44.30107, 6.56236, 1,914 m | stops at 1,914 m in the open |
 | Scopello / Alpe di Mera (`scopello-alpe-di-mera`) | 1 | Rientro Capricorno | 45.75774, 8.08734, 1,157 m | stops on the line of the gondola; a middle station? |
 | Scopello / Alpe di Mera (`scopello-alpe-di-mera`) | 1 | Rientro Capricorno | 45.75787, 8.08796, 1,158 m | the same place, 50 m on |
@@ -83,13 +90,30 @@ Figures are along the hidden line, steepest over 20 m.
 | Mont Ste. Marie (`mont-ste-marie`) | 1 | Sudermann Ridge | 45.92718, -75.88768, 189 m | stops on level ground at the height of the lift base |
 | Whiteface (`whiteface`) | 1 | The Slides | 44.37125, -73.90536, 1,191 m | the upper part; the lower part starts 188 m on (row 650) |
 | Whiteface (`whiteface`) | 1 | The Slides | 44.36343, -73.91405, 1,040 m | the lower part, stops in the open |
-| Tignes – Val d'Isère (`tignes-val-disere`) | 1 | Leisse | 45.41919, 6.89833, 2,763 m | stops at 2,763 m on a valley floor |
+| Tignes – Val d'Isère (`tignes-val-disere`) | 1 | Leisse | 45.41919, 6.89833, 2,763 m | stops at 2,763 m on a valley floor. Known: not drawn on the resort's 2026-27 map; open |
 
 ## Shown although the name says "former piste"
 
-Found on the way: eight pieces on four maps are shown as runs while OpenStreetMap's own name calls them former pistes. Nassfeld "ehemalige rote Piste" 1540957836;
-Schönried 34203408, 688051099 and 1422976151; St. Johann in Tirol 1424454675, 1424454677 and 1424454678; Arolla "La Remointze - ancienne piste" 1375037670.
-Hiding a named run needs two resort sources, so nothing was changed.
+Eight pieces on four maps are shown as runs while OpenStreetMap's own name calls them former pistes. Read on 2026-12-24 on each resort's map and
+run list. Hiding a named run needs two resort sources. **Five can be hidden, three stay.**
+
+| Mountain | Piece | What the resort's map shows | What the resort's run list says | Proposal | How sure |
+| --- | --- | --- | --- | --- | --- |
+| Nassfeld (`nassfeld-mokrine`) | ehemalige rote Piste 1540957836, 636 m, double black, from Sonnleitn (1,383 m) down into the forest | nothing below Sonnleitn (ski panorama 2025-26, nassfeld.at) | not on it (nassfeld.at) | hide | sure |
+| Schönried (`schonried-saanenmoser-zweisimmen-st-step`) | ehemalige rote Piste Parwengesattel - Lengebrand 688051099, 1,608 m, double black, from Lengebrand down towards St. Stephan | every run ends at Lengebrand, 1,383 m; below it only a road (panorama on bergbahnen-gstaad.ch, no season printed) | Parwengesattel-Lengebrand, blue and red: both are the runs above Lengebrand; nothing below | hide (row 222) | sure |
+| Schönried | the same name, 1422976151, 187 m, beside the lift base | no line of its own; the picture is small | as above | hide with it: alone it would lead nowhere new | fairly sure |
+| Schönried | ehemalige blaue Piste Nr. 30, 34203408, 81 m, green, at Saanenwald | too small to tell | the list has no numbers | **stays** | not clear |
+| St. Johann in Tirol (`st-johann-in-tirol`) | ehemalige rote Piste 2a 1424454677, 389 m, double black, and ehemalige rote Piste 1424454678, 158 m, double black, below the Jodlalm chair | only 4a and 4b there, nothing between them (piste plan, file of December 2022, still the one on the site) | 20 runs, 1 to 12; no 2a (live list, December 2026) | hide both | sure |
+| St. Johann in Tirol | Skiweg ehemalige rote Piste 1e 1424454675, 831 m, blue, from 5a to the hotels in the west | **a green line "Ski-Out Apfeldorf" in the same place** | no 1e | **stays**: it seems to be in use under a new name. The tie is by position only, so no renaming yet | likely |
+| Arolla (`arolla`) | La Remointze - ancienne piste 1375037670, 583 m, blue sign | a yellow ski route leaves the blue Remointse run there and comes down to the foot of the lift (Evolène region map, infosnow.ch, 4/2024) | the route closest to it is "Itinéraire n°4 - Les Chottes" | **stays**: it may be that route. Then it should carry the ski route sign, which is harder than today's | not clear; needs a second map |
+
+**Copies on the preview**, made from the live maps of 2026-12-24, with only those five pieces hidden and nothing else changed. Live build, then copy:
+Nassfeld ed59fab0231c, 2dc501de32d3; Schönried db08728881c7, 1acc1211f5a6; St. Johann 4543db320517, 7401a5036b31. Checked before and after
+at all four levels and all three uphill settings: 0 runs lost, 0 of 14,508 trips between lifts lost, no other run left without a way to a lift. The map and
+connection tests pass on the copies. None of the five was the only way anywhere.
+
+So that a rebuild keeps them hidden, the configs need `drop_ways` for 1540957836; 688051099 and 1422976151; 1424454677 and 1424454678.
+The full Gstaad map (PDF) was not opened: its host refuses robots.
 
 ## Valley, village or road ends
 
