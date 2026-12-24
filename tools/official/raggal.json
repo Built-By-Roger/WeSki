@@ -1,5 +1,5 @@
 {
- "source": "no list from the resort read: none found that we may use",
+ "source": "the resort's own site www.skilifte-raggal.com/ was tried on 2026-12-24: no answer, or the address is no longer the resort's",
  "fetched": "2026-12-24",
  "scheme": "colour",
  "partial": "only the runs named here, shown as a guess because our terrain is too steep for their colour. Replace this file when the resort's own list is read",
@@ -9,7 +9,7 @@
  },
  "way_ratings_note": "2026-12-24, our terrain only: tools/bulk/hand-check-priority.md",
  "unconfirmed": {
-  "132192463": "steep for its colour (30.0 degrees over 30 m on our terrain); no resort source could be read"
+  "132192463": "steep for its colour (30.0 degrees over 30 m on our terrain); the resort's own site does not answer"
  },
  "changes": []
 }

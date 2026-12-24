@@ -1,5 +1,5 @@
 {
- "source": "no list from the resort read: none found that we may use",
+ "source": "not read: no web address of the resort is in our config, and none was searched for yet",
  "fetched": "2026-12-24",
  "scheme": "colour",
  "partial": "only the runs named here, raised one level as a guess because our terrain is far too steep for their colour. Replace this file when the resort's own list is read",
@@ -10,8 +10,8 @@
  },
  "way_ratings_note": "2026-12-24, our terrain only: tools/bulk/hand-check-priority.md",
  "unconfirmed": {
-  "1237284451": "too steep for its colour (23.1 degrees over 30 m on our terrain); no resort source could be read",
-  "1237284452": "too steep for its colour (21.6 degrees over 30 m on our terrain); no resort source could be read"
+  "1237284451": "too steep for its colour (23.1 degrees over 30 m on our terrain); the resort's own site is not known to us and was not read",
+  "1237284452": "too steep for its colour (21.6 degrees over 30 m on our terrain); the resort's own site is not known to us and was not read"
  },
  "changes": [
   {

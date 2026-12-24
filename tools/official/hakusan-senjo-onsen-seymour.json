@@ -1,15 +1,28 @@
 {
- "source": "no list from the resort read: none found that we may use",
+ "source": "the resort's own course page www.sam-hakusan.com/seymour/course/ with the course map 2026-27, read 2026-12-24; robots.txt open",
  "fetched": "2026-12-24",
  "scheme": "colour",
- "partial": "only the runs named here, shown as a guess because our terrain is too steep for their colour. Replace this file when the resort's own list is read",
  "runs": {},
  "way_ratings": {
-  "452859424": 0
+  "226104079": 0,
+  "452859422": 2,
+  "226105446": 0,
+  "226107349": 0,
+  "452859421": 3,
+  "452859423": 2,
+  "452859424": 0,
+  "452859425": 0,
+  "452859416": 3,
+  "452859417": 3,
+  "452859418": 3,
+  "452859419": 2,
+  "226107339": 0
  },
- "way_ratings_note": "2026-12-24, our terrain only: tools/bulk/hand-check-priority.md",
- "unconfirmed": {
-  "452859424": "steep for its colour (20.4 degrees over 30 m on our terrain); no resort source could be read"
+ "way_ratings_note": "by place on a true plan; two readers, the second blind; the live map agrees. 452859424 is H Minuet (green)",
+ "runs_note": "For the rebuild: the upper part of H and the green line from the summit are missing on our map; the first quad lift is 778 m at the resort, ours is 1,174 m",
+ "keep_live": {
+  "452859420": 2
  },
+ "keep_live_note": "the freestyle park and pole slope: the resort's map shows it without a level",
  "changes": []
 }

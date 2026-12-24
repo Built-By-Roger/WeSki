@@ -1,5 +1,5 @@
 {
- "source": "no list from the resort read: none found that we may use",
+ "source": "the resort's own site aqtas.oiqaragai.com/ was opened on 2026-12-24: no level per run found there",
  "fetched": "2026-12-24",
  "scheme": "colour",
  "partial": "only the runs named here, raised one level as a guess because our terrain is far too steep for their colour. Replace this file when the resort's own list is read",
@@ -10,8 +10,8 @@
  },
  "way_ratings_note": "2026-12-24, our terrain only: tools/bulk/hand-check-priority.md",
  "unconfirmed": {
-  "1124777944": "too steep for its colour (29.6 degrees over 30 m on our terrain); no resort source could be read",
-  "1583602229": "steep for its colour (20.8 degrees over 30 m on our terrain); no resort source could be read"
+  "1124777944": "too steep for its colour (29.6 degrees over 30 m on our terrain); the resort's own site gives no level per run",
+  "1583602229": "steep for its colour (20.8 degrees over 30 m on our terrain); the resort's own site gives no level per run"
  },
  "changes": [
   {

@@ -1,5 +1,5 @@
 {
- "source": "no list from the resort read: none found that we may use",
+ "source": "the resort's own site qkamura.or.jp/iwate/ski/ was tried on 2026-12-24 and could not be used: robots.txt refuses us, or a web page in its place",
  "fetched": "2026-12-24",
  "scheme": "colour",
  "partial": "only the runs named here, raised one level as a guess because our terrain is far too steep for their colour. Replace this file when the resort's own list is read",
@@ -10,8 +10,8 @@
  },
  "way_ratings_note": "2026-12-24, our terrain only: tools/bulk/hand-check-priority.md",
  "unconfirmed": {
-  "871516305": "too steep for its colour (23.0 degrees over 30 m on our terrain); no resort source could be read",
-  "871516302": "steep for its colour (20.9 degrees over 30 m on our terrain); no resort source could be read"
+  "871516305": "too steep for its colour (23.0 degrees over 30 m on our terrain); the resort's own site could not be used",
+  "871516302": "steep for its colour (20.9 degrees over 30 m on our terrain); the resort's own site could not be used"
  },
  "changes": [
   {
