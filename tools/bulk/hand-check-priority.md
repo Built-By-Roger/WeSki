@@ -477,7 +477,7 @@ runs or more; the other 491 follow by size. "Not looked for yet" means nobody ha
 | 28 | Revelstoke Mountain (`revelstoke-mountain`) | 71 | yes: lift and grooming page, 39 runs; compared 2026-12-24: 1 raised, 2 kept harder |
 | 29 | Mt. Hood Skibowl (`mt-hood-skibowl`) | 70 | no list we may read (own site open, no levels on it) |
 | 30 | Falls Creek (`falls-creek`) | 70 | not looked for yet |
-| 31 | Lost Trail (`lost-trail`) | 69 | no list we may read (own site open, no levels on it) |
+| 31 | Lost Trail (`lost-trail`) | 69 | no list we may read (own site open, no levels on it); map read again blind 2026-12-24, nothing too easy |
 | 32 | Super Besse (`super-besse`) | 67 | not looked for yet |
 | 33 | Dodge Ridge (`dodge-ridge`) | 67 | yes: trail status list, 67 trails; compared 2026-12-24, 1 raised |
 | 34 | Black Mountain (`black-mountain`) | 65 | not looked for yet |
