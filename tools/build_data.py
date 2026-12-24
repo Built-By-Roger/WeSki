@@ -183,6 +183,8 @@ def main():
         tags = {"piste:type": "downhill", "name": x["name"], "_traced": "yes"}
         if x.get("glade") or re.search(r"glade|woods|trees", x["name"], re.I):   # a glade: drawn dashed like other glades
             tags["gladed"] = "yes"
+        if x.get("piece"):         # the missing piece between two parts of one run (tools/add_piece.py): no copy of its neighbours
+            tags["_piece"] = "yes"
         ways.append((wid, ids, tags))
 
     # English names where the map has them (Japan), plus per-resort corrections from the config
@@ -476,6 +478,8 @@ def main():
         })
         if t.get("_traced"):
             trails[-1]["traced"] = True   # not in OpenStreetMap: drawn by hand from the trail map
+        if t.get("_piece"):
+            trails[-1]["_piece"] = True
         trail_ways.append(nd)
     trails, trail_ways = drop_duplicates(trails, trail_ways, elev, on_list, cfg.get("separate_runs", []),
                                          cfg.get("shared_runs", []))
@@ -1090,6 +1094,7 @@ def main():
     for T in trails + lift_out:
         del T["_line"]
         T.pop("_loop", None)
+        T.pop("_piece", None)
     pois = [P for P in pois if P["n"] >= 0]
     for i, P in enumerate(pois):
         P["id"] = i
@@ -1150,6 +1155,7 @@ def drop_duplicates(trails, ways, elev, on_list=lambda n: None, separate=(), sha
     Pairs in `shared` (config "shared_runs": [[A, B], ...]) share a stretch that A keeps (the name the trail map
     shows there): B is cut back to where it leaves A (within 20 m), in as many pieces as it has stretches of its own;
     if the resort lists B and 100 m or more of it was on A, that stretch of A carries both names.
+    A hand-drawn piece that fills a hole in a run (config "extra_trails" with "piece": true) stays as it was drawn.
     A piece with no name is cut the same way. Every change is printed for review."""
     from shapely.geometry import Point
     sep = {frozenset((_dkey(a), _dkey(b))) for a, b in separate}
@@ -1253,7 +1259,7 @@ def drop_duplicates(trails, ways, elev, on_list=lambda n: None, separate=(), sha
         t, nd = trails[i], ways[i]
         a = t["_line"]
         key = _dkey(t["name"]) if t["name"] else None
-        if a.length > 0:
+        if a.length > 0 and not t.get("_piece"):
             # 1. the same run drawn twice
             # (two spellings the resort lists as two runs, "Le Tunnel" and "Tunnel" at La Plagne, are not the same run)
             near = [k for k in kept if (key is None or (k["name"] and _dkey(k["name"]) == key
