@@ -13,10 +13,10 @@ def run(i, name, d, *pts, **more):
 
 
 class MissingPiece(unittest.TestCase):
-    def kept(self, **more):
+    def kept(self, *others, **more):
         """Easy has a 40 m hole, filled by the piece; Hard runs through the hole 3 m beside it."""
         trails = [run(0, "Easy", 0, (0, 300), (0, 240)), run(1, "Easy", 0, (0, 200), (0, 0)), run(2, "Hard", 2, (3, 300), (3, 0)),
-                  run(3, "Easy", 0, (0, 240), (0, 200), traced=True, **more)]
+                  run(3, "Easy", 0, (0, 240), (0, 200), traced=True, **more), *others]
         ways = [[f"{t['id']}_{k}" for k in range(2)] for t in trails]
         with contextlib.redirect_stdout(io.StringIO()):
             out, _ = bd.drop_duplicates(trails[1:] + trails[:1], ways[1:] + ways[:1], lambda x, y: 0, separate=[["Easy", "Hard"]])
@@ -27,6 +27,10 @@ class MissingPiece(unittest.TestCase):
 
     def test_another_hand_drawn_run_still_is(self):
         self.assertNotIn(3, self.kept())
+
+    def test_a_mapped_copy_of_a_neighbour_is_dropped_beside_a_marked_piece(self):
+        copy = run(4, "Hard", 2, (5, 280), (5, 100))   # no mark: 2 m beside Hard all the way
+        self.assertEqual(set(self.kept(copy, _piece=True)), {0, 1, 2, 3})
 
 
 if __name__ == "__main__":
