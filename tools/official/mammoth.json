@@ -1,6 +1,6 @@
 {
  "source": "Mammoth Mountain trail report (resort feed, mtnpowder.com resortId 60)",
- "fetched": "2026-11-17",
+ "fetched": "2026-12-24",
  "runs": {
   "Agee's Run": 2,
   "Andy's Double Gold": 2,
@@ -142,7 +142,7 @@
   "St. Anton (Lower)": 1,
   "St. Anton (Upper)": 1,
   "St. Moritz": 0,
-  "Starr Chutes": 2,
+  "Starr Chutes": 3,
   "Stump Alley": 1,
   "Sunset": 2,
   "Sunshine Glades": 2,
@@ -214,7 +214,8 @@
   "Back for More",
   "Downhill",
   "Roller Coaster",
-  "Solitude"
+  "Solitude",
+  "Ponderosa"
  ],
  "note_whole_runs": "Back for More, Downhill, Roller Coaster and Solitude are one way each in OpenStreetMap; the resort rates the upper part blue-black and the lower part blue (Back for More lower: green), so the whole run takes the harder rating.",
  "note_parks": "The resort's 2026-27 brochure (mammothmountain.com, read 2026-12-23) rates the Unbound parks: Main Park double black (its 22 ft halfpipe is listed under it), South Park black, Snake Run black, Jibs & More blue-black, Carousel Park and Forest Trail blue, the playgrounds green. It adds: \"Ratings are in relation to our Unbound Terrain Parks and not necessarily representative of the actual trail or surrounding trails.\" The trail report names the parks without a run rating, except the trail beside Jibs & More (blue). No other rating exists for these runs, so the harder reading is kept, and they stay marked as a guess. Jibs & More takes the harder of the two.",
@@ -245,14 +246,6 @@
   "1018878022": "the resort's 2026-27 map prints a sign beside each name and draws no lines; this piece has no name or sign of its own there, read 2026-12-24",
   "1018878025": "the resort's 2026-27 map prints a sign beside each name and draws no lines; this piece has no name or sign of its own there, read 2026-12-24",
   "1499653534": "East Bowl is not a name on the resort's 2026-27 map (Center, West, Saddle and others are), read 2026-12-24"
- },
- "same_as": {
-  "Antin Alley / Chickadee": "Chickadee",
-  "The Snowflakes / Fascination": "Fascination",
-  "Sesame Street": "Sesame Street West"
- },
- "not_runs": {
-  "The Hemlocks": "hike-to terrain park on the back side (the trail map lists it under Unbound parks); parks carry no run rating"
  },
  "lifts": [
   "Broadway Express 1",
@@ -484,5 +477,18 @@
  "way_levels": {
   "20087096654": 3
  },
- "way_levels_note": "2026-12-24 (#651): the lower part of Main Park is double black on live, and the resort's 2026-27 brochure rates the park double black: the live level stays at a rebuild"
+ "way_levels_note": "2026-12-24 (#651): the lower part of Main Park is double black on live, and the resort's 2026-27 brochure rates the park double black: the live level stays at a rebuild",
+ "source_check": "2026-12-24: every rating read again from the trail report (mtnpowder.com, resort 60) and the 2026-27 map (mammothmountain.com). They differ on two runs, and the harder one counts: Starr Chutes is 'Very Difficult' in the report and double black on both pictures of the map; Ponderosa is blue in the report and blue-black on the map (the same level here, shown as blue-black)",
+ "map_names": {
+  "Viva": "Viva (Upper)",
+  "Grizzly": "Grizzly (Upper)"
+ },
+ "confirm": {
+  "way 87174853": "on the resort's trail report and its 2026-27 map, read 2026-12-24: Road Runner Lower (Top Half), blue in the report, green on the map; the harder counts",
+  "way 103098413": "on the resort's trail report and its 2026-27 map, read 2026-12-24: Road Runner Lower (Bottom Half), green in both",
+  "Main Park": "on the resort's trail report and its 2026-27 map, read 2026-12-24, as a terrain park; the park's own rating, so still a guess",
+  "Main Pipe": "on the resort's trail report and its 2026-27 map, read 2026-12-24, as a halfpipe",
+  "South Park": "on the resort's trail report and its 2026-27 map, read 2026-12-24, as a terrain park; the park's own rating, so still a guess",
+  "Forest Trail": "on the resort's trail report and its 2026-27 map, read 2026-12-24, as a terrain park (blue)"
+ }
 }
