@@ -14,7 +14,7 @@
   "461126975": 2,
   "1117075256": 2,
   "1117075258": 0,
-  "1117075260": 1,
+  "1117075260": 0,
   "1117075261": 0,
   "1117075262": 2,
   "1117075263": 0,
@@ -40,9 +40,6 @@
   "1117075268": 2,
   "1117075272": 2
  },
- "way_ratings_note": "By place, two readers. 1117075268 is 10 Meraftaløypa øvre, red: no longer a guess. 1117075263 is the last stretch that green 7 Roaldsvegen shares with red 12 and 16: the green run really uses it, so it keeps green (7 green, 12 and 16 red). 1117075260 is probably 7 as well, but the second reader was not sure: it stays a guess. 1117075291 is a green link on the map and red on live: the harder kept. 2026-12-24: 1117075260: steepest 30 m over 20 (green) or 27 (blue) degrees on our terrain, one level harder as a guess (steep-guesses).",
- "unconfirmed": {
-  "1117075260": "probably 7 Roaldsvegen, green, but the second reader was not sure; 21 degrees over 30 m on our terrain, so one level harder, as a guess"
- },
+ "way_ratings_note": "By place, two readers. 1117075268 is 10 Meraftaløypa øvre, red: no longer a guess. 1117075263 is the last stretch that green 7 Roaldsvegen shares with red 12 and 16: the green run really uses it, so it keeps green (7 green, 12 and 16 red). 1117075260 is 7 as well, green: read again on 2026-12-24 on the map the resort shows today (October 2021), this time both readers sure, so it is no longer a guess (21.9 degrees on its steepest 30 m). 1117075291 is a green link on the map and red on live: the harder kept.",
  "changes": []
 }

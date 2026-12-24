@@ -56,10 +56,7 @@
  },
  "runs_note": "Both readers agree on every run. Les Marmottes is printed twice: green at Hirmentaz (9) and blue at Les Habères (14); the harder blue is what a match by name gives, so OpenStreetMap's name is matched only where it is unique. The Liaison Frastaz pieces in OpenStreetMap are not printed under that name; La Frastaz (Habères 10) is blue.",
  "way_ratings": {
-  "1557956878": 1
+  "1557956878": 0
  },
- "unconfirmed": {
-  "1557956878": "steeper than its colour on our terrain; no level from the resort found, so one level harder, as a guess"
- },
- "way_ratings_note": "2026-12-24: 1557956878: steepest 30 m over 20 (green) or 27 (blue) degrees on our terrain, one level harder as a guess (steep-guesses)."
+ "way_ratings_note": "2026-12-24, by place on the resort's 2024-25 piste plan (the one its site links today), two readers: 1557956878 is 10 L'Écureuil, green, from the top of the Souffles lift. No longer a guess, though our terrain gives 28.3 degrees on its steepest 30 m."
 }

@@ -6,9 +6,9 @@ steepest 30 m on our terrain. **163 are within it and were not looked at further
 "Only way" was tested with the app's own directions, kept to the skier's level: from the top of every lift, which lifts and easy runs
 can no longer be reached, once with a guess counted one level harder (at all four levels and all three uphill settings) and once by the drawn colour.
 
-## Raised one level, still a guess (18 runs, 17 maps)
+## Raised one level, still a guess (14 runs, 14 maps)
 
-No level from the resort was found for these. No lift and no easy run loses its way, except from the top of Baby Orsetto at Roccaraso: from 30 degrees on, a run is raised even when it is the only easy way.
+None of these is rated by its resort as far as we can see. The resorts' own maps were opened on 2026-12-24, and what each shows is in the ratings file. Not readable: Big Sky, Park City and Numajiri (sites refuse automated reading), Cypress (map of Mount Strachan on a closed host), Cerro Catedral (no map found on the site). No lift and no easy run loses its way, except from the top of Baby Orsetto at Roccaraso: from 30 degrees on, a run is raised even when it is the only easy way.
 
 | Mountain | Way | Name | Length m | Steepest 30 m | Old | New |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -16,22 +16,18 @@ No level from the resort was found for these. No lift and no easy run loses its 
 | big-sky | 1467806486 | | 409 | 30.8 | blue | black |
 | park-city | 990515735 | Off Ramp | 441 | 30.6 | blue | black |
 | alta-snowbird | 1335849280 | | 131 | 30.5 | blue | black |
-| kicking-horse | 86573430 | | 552 | 30.4 | blue | black |
 | snowbasin | 1375153715 | | 218 | 28.3 | blue | black |
 | rosa-khutor | 1039716436 | | 399 | 28.0 (last 40 m; the rest under 15) | blue | red |
-| hirmentaz-les-haberes | 1557956878 | | 120 | 28.3 | green | blue |
 | borovets | 895951938 | | 138 | 25.7 | green | blue |
 | numajiri | 254094391 | 男坂ゲレンデ | 329 | 23.0 | green | red |
 | bansko | 28022048 | Ski Road 1a | 563 | 22.9 (last 60 m) | green | blue |
 | espace-diamant | 245896173 | | 168 | 22.0 | green | blue |
-| strandafjellet-skisenter | 1117075260 | | 614 | 21.9 | green | blue |
 | sun-valley-bald-mountain | 1348130643 | | 315 | 21.9 | green | blue |
 | shiga-kogen-okushiga-kogen | 781604540 | | 180 | 21.2 | green | red |
 | cerro-catedral | 331812608 | | 1270 | 21.2 | green | blue |
-| kicking-horse | 86573622 | | 218 | 21.1 | green | blue |
 | cypress-mountain | 866841849 | | 76 | 20.6 | green | blue |
 
-## The resort rates it: keeps its colour, no longer a guess (5 runs, 3 maps)
+## The resort rates it: keeps its colour, no longer a guess (9 runs, 6 maps)
 
 | Mountain | Way | Run | Source |
 | --- | --- | --- | --- |
@@ -40,6 +36,10 @@ No level from the resort was found for these. No lift and no easy run loses its 
 | ani-mt-moriyoshi | 1134029374 | upper part of 2 Paradise, beginner, at most 25 degrees | the same |
 | sorenberg | 784508745 | 4b, blue (steepest 30 m: 29.7 degrees) | the resort's 2026-27 piste plan, two readers |
 | cerro-bayo | 294553151 | Camino Panorámico and Panorámico Inferior, FACIL | piste status page, www.cerrobayo.com.ar |
+| kicking-horse | 86573430 | 16 Stellar Jay, blue (steepest 30 m: 30.4 degrees) | the resort's 2026-27 map, two readers |
+| kicking-horse | 86573622 | last part of 3 Crow Foot or 4 Beaver Tail, both green (21.1) | the same map |
+| hirmentaz-les-haberes | 1557956878 | 10 L'Écureuil, green (28.3) | the piste plan 2024-25 that the resort's site links, two readers |
+| strandafjellet-skisenter | 1117075260 | 7 Roaldsvegen, green (21.9) | the map on the resort's site (October 2021), two readers |
 
 ## The resort rates it harder (1 run of the list and its 2 neighbours)
 
