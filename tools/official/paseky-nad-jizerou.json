@@ -1,0 +1,30 @@
+{
+ "source": "the resort's piste map 2025 (mapa SkiPaseky 2025_final.jpg) and its list of pistes on www.skipaseky.cz, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Potůček": 2,
+  "Prdecká magistrála": 1,
+  "Víťova": 2,
+  "Strýčkova": 2,
+  "Jindrovka I": 2,
+  "Jindrovka II": 2,
+  "Turistická": 1,
+  "Johanka": 1,
+  "Super turistická": 1
+ },
+ "way_ratings": {},
+ "way_ratings_note": "Potůček is number 2 in the list, and 2 is red on the map, as is the stretch below the join with 9 down to the chair (read by two readers, the second blind); live has it blue. Víťova (3), Strýčkova (4) and Jindrovka I and II (5, 6) red; Prdecká magistrála (1), Turistická (7), Superturistická (8) and Johanka (10) blue, as on live.",
+ "not_on_map_note": "9 Zvonička (red) is not on our map. Blue 1 ends on the red 9 on the resort's map too: no blue way reaches the bottom of the Paseky chair.",
+ "changes": [
+  {
+   "run": "Potůček",
+   "way": "1014028388",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste map: 2, red; the list has 2 Potůček",
+   "date": "2026-12-24",
+   "method": "Unique name and number match, read by two readers, the second blind"
+  }
+ ]
+}

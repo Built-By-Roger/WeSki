@@ -1,5 +1,5 @@
 {
- "source": "the resort's 2026-27 map and folder on postalm.ski, read 2026-12-24; robots.txt open",
+ "source": "the resort's 2026-27 map and folder on postalm.ski, read 2026-12-24; robots.txt open; the resort's written list of lifts and pistes (postalm.ski/winterpark/skifahren), read 2026-12-24",
  "fetched": "2026-12-24",
  "scheme": "colour",
  "runs": {},
@@ -10,10 +10,20 @@
   "1011498031": 1,
   "1011498023": 1,
   "1011498024": 1,
-  "1011498025": 1,
+  "1011498025": 2,
   "1011498026": 2,
   "1011498030": 0
  },
- "way_ratings_note": "1011498026 is the Rennpiste, red; 1011498025 and 1011498027 are Sonnenpiste and Familienabfahrt, 1011498023 the Panoramapiste, the runs at the Skischul- and Edtlift, all blue. As on live. 1011498019 and 1011498020 at the Gschlösslbahn are not on the resort's map, nor is the lift: not read, they keep the red of live.",
- "changes": []
+ "way_ratings_note": "1011498026 is the Rennpiste, red. At the Welserlift the map draws two blue pistes and one red, the written list says two red and one blue: the harder counts, so the steeper of the two blue ones, 1011498025 (19 % over 662 m; the long 1011498027 has 13 %), is red. 1011498023 is the Panoramapiste, and the runs at the Skischullift and Edtlift are blue on both. The Gschlösslbahn with 1011498019 and 1011498020 is on neither: left out in the settings.",
+ "changes": [
+  {
+   "run": "",
+   "way": "1011498025",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's written list: the Welserlift has two red pistes and one blue",
+   "date": "2026-12-24",
+   "method": "text of the resort's page, matched by place and slope"
+  }
+ ]
 }

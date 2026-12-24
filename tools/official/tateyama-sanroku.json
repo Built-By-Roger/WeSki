@@ -1,0 +1,23 @@
+{
+ "source": "the resort's course map (img-map@2x.png) and lift status list on www.tateyama36.co.jp, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "627382999": 3,
+  "627383002": 3,
+  "627383003": 2,
+  "627383004": 2,
+  "627383005": 0,
+  "627383006": 3,
+  "627383008": 2,
+  "627383009": 2,
+  "627383010": 3,
+  "627383011": 2,
+  "627383012": 0,
+  "627383013": 0
+ },
+ "way_ratings_note": "627382999 is Expert and Challenge, 627383002 Giant, 627383006 Panorama and 627383010 the ungroomed slope at the 3rd pair lift: advanced; 627383003 and 627383004 Romance, 627383008, 627383009 and 627383011 the runs at the 5th pair lift and Paradise: intermediate; 627383005 Family, 627383012 and 627383013 Utopia: beginner. All as on live.",
+ "not_on_map_note": "The black upper part of Paradise, from the top of the 3rd pair lift (Gokurakuzaka) to Raicho Valley, is not on our map.",
+ "changes": []
+}

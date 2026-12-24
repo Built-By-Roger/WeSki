@@ -1,0 +1,29 @@
+{
+ "source": "the resort's winter folder 2026/27 with its piste map (PDF) on www.rangger-koepfl.at, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Prantnerabfahrt": 1,
+  "Panoramabfahrt": 2,
+  "Piste 3 – Rangger Köpfl Abfahrt": 2,
+  "Egghof – Umfahrung Talstation": 2,
+  "Egghofpiste": 2,
+  "Sulzstichpiste": 1,
+  "Übungspiste": 1,
+  "Egghof – Steilhang – Talstation": 3
+ },
+ "way_ratings": {},
+ "way_ratings_note": "1347690688 is 6, the run at the practice lift: blue on the map (read by two readers, the second blind), green on live. 23612231 is 1 and 1060271263 is 5, blue; 576920081 and 576920082 are 2 or 3 and 4, 576920079 is 7, red. The way to the valley: 576920078 is ski route 1, dashed red; 576920080 and 1409254896 are ski route 2, a dashed black line with a red sign: black kept, the harder. The links 1352135790 and 1060271261 are not on the map: not read.",
+ "not_on_map_note": "The map has two red runs, 2 and 3, beside the top lift; ours has one line there.",
+ "changes": [
+  {
+   "run": "Übungspiste",
+   "way": "1347690688",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's piste map: 6, blue",
+   "date": "2026-12-24",
+   "method": "By place on the map, read by two readers, the second blind"
+  }
+ ]
+}

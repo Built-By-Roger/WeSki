@@ -1,0 +1,30 @@
+{
+ "source": "the resort's piste map 2025-26 (Rokytnice_mapa_25-26.jpg) on rokytnice.nhr.cz, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Slalomák": 2,
+  "Turistická": 1,
+  "Kaprun II": 1,
+  "Kaprun I": 1,
+  "Turisticka (1)": 1
+ },
+ "way_ratings": {
+  "908912922": 3,
+  "908965928": 2,
+  "987711479": 3
+ },
+ "way_ratings_note": "987711479 (86 m) is the top of 4 Dřevařská where it leaves the red 5: black on the map (read by two readers, the second blind), red on live. The rest is as on live. 27557974 (228 m) has no line on the map: not read.",
+ "not_on_map_note": "2 Křížek (red), 5a (red), 1a (blue) and the red way from the Horní Domky side to the base of the Lysá hora chair are not on our map.",
+ "changes": [
+  {
+   "run": "",
+   "way": "987711479",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's piste map: the black line of 4 starts at the red 5",
+   "date": "2026-12-24",
+   "method": "By place on the map, read by two readers, the second blind"
+  }
+ ]
+}

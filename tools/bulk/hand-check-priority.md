@@ -1140,9 +1140,46 @@ the full reading and the source are in `tools/official/<id>.json`. All were comp
 - Milzkalns (`milzkalns`): three greens are blue on the resort's map. Our names there (easy, novice and so on) are levels, not names.
 - Platak (`platak`) and Vivaldi Park (`vivaldi-park-skiworld`): the guesses Telekit and two pieces of Classic have a rating of the resort.
   Vivaldi's Funky is one class easier in the list than on live: at the rebuild.
-- To decide, runs we show and the resort does not: Vallåsen (`vallasen-hallandsas`), whose winter map has skiing at two lifts only (runs 8 and
-  9), the lifts København and Malmö in grey for bicycles; Rock at Vivaldi Park, "not operated since 2024/25" in the list; the
-  Gschlösslbahn at Postalm with its two runs; the Tauernmoos lift and its run 209911899 at Weißsee.
+- Runs we showed and the resort does not, left out in the settings (`drop_ways`): Rock and its lift at Vivaldi Park, "not operated
+  since 2024/25" in the resort's list; the Gschlösslbahn at Postalm with its two runs, on neither the map nor the written list; the
+  Tauernmoos lift at Weißsee with 209911899 and its two side pieces, on neither the map nor the lift status list.
+  Postalm's 1011498025 is red: the written list gives the Welserlift two red pistes, the map one, so the steeper blue one goes up.
+- OPEN, stays as live: Vallåsen (`vallasen-hallandsas`). The resort's winter map (October 2024, still on its home page) has skiing at
+  two lifts only: run 9 (green, our Halmstad) at D Sleipner, and run 8 (blue) with the park at C Hugin. A and B (our Malmö and København)
+  are grey with a bicycle sign; Helsingør, Laholm and Helsingborg and nine runs of ours are not on it. The page (one page, read again 24 Dec
+  2026) speaks of "our chairlift" and "the button lift", and its two webcams are Hugin and Sleipner, but no sentence says that the other
+  lifts stand still in winter. To hide nine of ten runs, it needs one: the resort's opening news, or an answer from the resort.
 - Stay as live: Oberwiesenthal (`oberwiesenthal`, the resort's list has numbers and colours, and its colours fit, but the plan is
   Intermaps), Gausta (`gausta-skisenter`), Ofterschwang (`ofterschwang-gunzesried`, Intermaps), Peuramaa (`peuramaa`, the map lies on a host
   closed to us), Skeikampen (`skeikampen`) and Radstadt-Altenmarkt (`radstadt-altenmarkt`), whose pages carry no map or list we can read.
+
+### Ratings files for the second group (2026-12-24)
+
+14 mountains read on the resort's own map or list, with a file in `tools/official`. Second reader (blind) for each one that changes.
+
+- Muntele Mic (`muntele-mic`): too easy on live. Vâlsanu, Piticot (the resort's 2) and two links were blue and are red; Nordica is a black
+  line on the map, with a red disc and red in the list: black, the harder.
+- Rokytnice (`skiareal-horni-domky-lysa-hora`): the top of the black 4 was red. Missing on our map: 2 Křížek, 5a, 1a and the red way from the
+  A3/A4 base to the Lysá hora chair.
+- Paseky nad Jizerou (`paseky-nad-jizerou`): Potůček was blue and is red. No blue way reaches the bottom of the Paseky chair, on the resort's
+  map too. Missing on our map: 9 Zvonička (red).
+- Rangger Köpfl (`rangger-kopfl`): the run at the practice lift was green and is blue. One of the red runs 2 and 3 is missing on our map.
+- Yuzawa Kogen (`yuzawa-kogen`): the unnamed chair 1238347536 is on neither the map nor the lift list: left out. OPEN: the Romance lift
+  404929201 with 504419764 is on neither as well, but 504419763 starts at it, and its lower part is a green run on the map: stays as live.
+  For the rebuild: cut 504419763 where Komakusa joins, then leave out the lift with the piece above; cut 1238347541 where 1238347545 joins it, 206 m from its top:
+  that part is a red line on the map, green on live, the rest is green. It stays green until the cut: beginners from the ropeway, the
+  summit and the Cosmos lift join below the red part, and the rest is their only green way to the Express lift 404929198. OPEN: that rest is not
+  drawn where the resort's Suzuran runs. The resort gives Suzuran 500 m, 70 m of drop, 7 degrees at most, a beginners' way round the
+  steep part; ours is 257 m for 78 m of drop, with 34 % over 202 m, straight down beside or over the slope the map marks as ungroomed.
+  The rebuild needs the real line.
+- Palcall (`palcall-tsumagoi-hotel`): the 2nd duo lift 92183475 is on neither the map nor the lift list: left out. OPEN: the 5th quad
+  92183478 is on neither as well, but four runs end at it: stays as live.
+- Strážné (`skiareal-strazne`): Kotva (471124583) and Pod Starou školou (471124582) are red on the map and in the list, black on live: easier at the rebuild (two readers). The three short runs beside them (471124578, 471124579, 471124580) stay black: the map does not clearly show them.
+- No change: Karlov (`skiarena-karlov`; 13, 14 and lift J missing on our map), Master Ski (`master-lesser-poland-voivodeship-eec299`),
+  Plešivec (`skiareal-plesivec`), Tateyama Sanroku (`tateyama-sanroku`; the black top of Paradise missing), Sugadaira Davos
+  (`sugadaira-kogen-davos-hill`), Mijanès (`mijanes-donezan`), Małe Ciche (`stacja-narciarska-mae-ciche`).
+- For the rebuild: Postalm lacks the blue way from the Stroblerlift base back to the Welserlift.
+- Stay as live, no map or list we can read or match: Bortelid (`bortelid-skisenter`, its pictures are on a closed host), Stelvio
+  (`passo-stelvio-stilfserjoch`), Wolzenalp (`wolzenalp`, summer map only), Mladé Buky (`mlade-buky`), Mönichkirchen
+  (`monichkirchen-mariensee`, Intermaps), Okunakayama (`okunakayamakogen`, map in a closed folder), Tegelberg (`tegelbergbahn`), Hermon
+  (`mount-hermon-centro-de-esqui-monte-hermo`) and Visegrád (`nagyvillam-sipalya-visegrad`), whose robots.txt refuses us.
