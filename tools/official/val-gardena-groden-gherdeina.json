@@ -316,12 +316,35 @@
  "missing_note": "Not separate lines in OpenStreetMap: mostly short connections (Connection Freina - Costabella, Connection Saslong - Sochers, Verbindung ... and others), Ciampinoi 5 - variant, Speedtrap Goldknopf (a timed track), the Kastelruth village lift slope, and the Passo Sella runs Passo Sella and Sasso Levante",
  "way_ratings": {
   "42439059": 2,
-  "690193672": 2
+  "690193672": 2,
+  "814912656": 1,
+  "1483661798": 1
  },
  "unconfirmed": {
   "42439059": "the resort's list has two runs called Sef, one easy and one medium, and does not say which is which; the harder is taken",
   "690193672": "the resort's list has two runs called Sef, one easy and one medium, and does not say which is which; the harder is taken",
   "95423750": "the resort's list has Dantercepies as easy and as medium and no 'Variante', so the name does not settle it (read 2026-12-24)"
  },
- "way_ratings_note": "2026-12-24: Sef 42439059 and 690193672 are blue on OpenStreetMap and 690227910 is red; the list names an easy and a medium Sef without a place, so all three are red until a map settles it."
+ "way_ratings_note": "2026-12-24: Sef 42439059 and 690193672 are blue on OpenStreetMap and 690227910 is red; the list names an easy and a medium Sef without a place, so all three are red until a map settles it.",
+ "changes": [
+  {
+   "run": "Leo Demetz - Mezdí",
+   "way": "814912656",
+   "from": 2,
+   "to": 1,
+   "source": "Val Gardena's open-slopes list (www.valgardena.it), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "unique name, and our line runs in that direction; the list has the opposite direction, Mezdí - Leo Demetz, as medium. For the next rebuild; the live map still shows red"
+  },
+  {
+   "run": "Leo Demetz - Mezdí",
+   "way": "1483661798",
+   "from": 2,
+   "to": 1,
+   "source": "Val Gardena's open-slopes list (www.valgardena.it), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "the first 162 m of the same run"
+  }
+ ],
+ "source_check": "2026-12-24: list read again, 184 names, every grade as in this file. Site opened for a piste map: none found (the only picture is a travel map), so the names the list gives twice (Dantercepies, Sef, Piz Sella 5, Mezdì / Mezdí) are still not settled by place."
 }
