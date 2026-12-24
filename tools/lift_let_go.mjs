@@ -4,7 +4,7 @@
 //   node tools/lift_let_go.mjs <map folder in> <new folder out> <lift way number>...
 // The ride and the "(top)" place end at the start of the runs, and the made-up links at the wheel go out. The drawn lift
 // stays as it is. Prints the config entry for each lift, so that the next rebuild keeps the change.
-import { cpSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { Geo } from '../src/geo.js';
 
@@ -80,7 +80,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     console.log(`${osm}: the ride ends ${Math.round(c.short)} m before the wheel, where ${runs} start${c.runs.length > 1 ? '' : 's'}; ${c.out} links at the wheel out`);
     cfg[osm] = { at: [+lon.toFixed(6), +lat.toFixed(6)], end: true, why: '' };
   }
-  cpSync(from, to, { recursive: true });
+  cpSync(realpathSync(from), to, { recursive: true, dereference: true });   // files, never links back into the source
   writeFileSync(`${to}/resort.json`, JSON.stringify(R));
   console.log(JSON.stringify({ lift_unloading: cfg }));
 }
