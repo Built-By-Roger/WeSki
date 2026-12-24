@@ -74,5 +74,6 @@
    "why": "its only onward run (3) starts on the lift's line 53 m before the end wheel; read from the lines only, not from the resort's map"
   }
  },
- "rebuild_note": "2026-12-24: do not put a rebuild of this mountain live before the app release that knows getting off a lift partway (lift_unloading here; app v1.3.0 would only say to take the lift). See tools/bulk/after-release.md"
+ "rebuild_note": "2026-12-24: do not put a rebuild of this mountain live before the app release that knows getting off a lift partway (lift_unloading here; app v1.3.0 would only say to take the lift). See tools/bulk/after-release.md",
+ "way_names": {"672526672": "Skiroute Baumgarten", "1467058052": "Skiroute Baumgarten", "980712695": "Skiroute Baumgarten", "980712696": "Skiroute Baumgarten", "980712698": "Skiroute Baumgarten", "53375734": "Skiweg Kafnerhäuselberg"}
 }

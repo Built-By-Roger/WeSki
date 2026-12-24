@@ -7,5 +7,26 @@
   "Smile": 0,
   "テクニカル": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "1458425784": 2
+ },
+ "changes": [
+  {
+   "run": "",
+   "way": "1458425784",
+   "from": 2,
+   "to": 2,
+   "source": "the resort's own course map (edelsnow.com), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  }
+ ],
+ "way_ratings_note": "1458425784: the red line without a name of its own left of the スクランブルB label, down to the main slope.",
+ "unconfirmed": {
+  "1458425787": "short piece, not settled on the resort's course map (2026-12-24)",
+  "1458425785": "short piece, not settled on the resort's course map (2026-12-24)",
+  "1458425894": "short piece, not settled on the resort's course map (2026-12-24)",
+  "1458425786": "short piece, not settled on the resort's course map (2026-12-24)"
+ }
 }

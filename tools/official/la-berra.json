@@ -7,5 +7,100 @@
   "Gîte des Communs": 2,
   "Piste course": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "51571503": 2,
+  "315159506": 1,
+  "20315159506": 2,
+  "40315159506": 1,
+  "60315159506": 2,
+  "315073951": 2,
+  "20315073951": 1,
+  "522878449": 1,
+  "20522878449": 2
+ },
+ "changes": [
+  {
+   "run": "",
+   "way": "51571503",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste panorama on infosnow.ch (?id=213&tab=map-wi), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  },
+  {
+   "run": "",
+   "way": "315159506",
+   "from": 1,
+   "to": 1,
+   "source": "the resort's piste panorama on infosnow.ch (?id=213&tab=map-wi), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "",
+   "way": "20315159506",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste panorama on infosnow.ch (?id=213&tab=map-wi), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "",
+   "way": "40315159506",
+   "from": 1,
+   "to": 1,
+   "source": "the resort's piste panorama on infosnow.ch (?id=213&tab=map-wi), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "",
+   "way": "60315159506",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste panorama on infosnow.ch (?id=213&tab=map-wi), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "",
+   "way": "315073951",
+   "from": 2,
+   "to": 2,
+   "source": "the resort's piste panorama on infosnow.ch (?id=213&tab=map-wi), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "",
+   "way": "20315073951",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's piste panorama on infosnow.ch (?id=213&tab=map-wi), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "Allières",
+   "way": "522878449",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's piste panorama on infosnow.ch (?id=213&tab=map-wi), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "Gîte des Communs",
+   "way": "20522878449",
+   "from": 2,
+   "to": 2,
+   "source": "the resort's piste panorama on infosnow.ch (?id=213&tab=map-wi), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  }
+ ],
+ "way_ratings_note": "51571503 is red 14. 315159506 was blue all the way; on the panorama it is blue 01 along the ridge, red 12 from the top to the bottom of the Allières lift (20315159506), blue 03 to the fork with 15 (40315159506) and red 15 down to the base (60315159506). 315073951 was red all the way; it is red 11 down to the top of the Gormanda drag lift and blue 04/05 below (20315073951). 522878449 was red all the way; its first 223 m along the ridge are blue 02 (Allières), the rest is the right branch of red 12 (20522878449); the last 54 m of that are blue 02/03 and stay red, the harder."
 }

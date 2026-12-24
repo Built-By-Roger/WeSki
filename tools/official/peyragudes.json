@@ -75,5 +75,9 @@
    }
   }
  ],
- "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (the resort's site does not answer us); the ratings stay as they are"
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (the resort's site does not answer us); the ratings stay as they are",
+ "unconfirmed": {
+  "203579988": "the resort's joint site (www.n-py.com) was opened, no map file found (2026-12-24)",
+  "217589662": "the resort's joint site (www.n-py.com) was opened, no map file found (2026-12-24)"
+ }
 }

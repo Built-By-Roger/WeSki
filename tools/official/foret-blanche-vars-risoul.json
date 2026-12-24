@@ -314,7 +314,7 @@
   "30099903": 3,
   "1167740225": 1
  },
- "way_ratings_note": "The two bulletins share names: Risoul's Lievre and Ecureuil are blue on the Risoul bulletin and on the 2026-27 map, while Vars lists its own Lièvre red and Ecureuils black. Risoul ways 606156201 (Lievre) and 22953962 (Ecureuil) take Risoul's blue; the Vars ways named Ecureuil below Peynier (30099867, 30099903) keep Vars's black (the map draws them blue; the harder source wins). 1167740225: the top of the blue line that leaves the Razis and Platte de la Nonne lifts to the west (further on 'la grande bleue').",
+ "way_ratings_note": "The two bulletins share names: Risoul's Lievre and Ecureuil are blue on the Risoul bulletin and on the 2026-27 map, while Vars lists its own Lièvre red and Ecureuils black. Risoul ways 606156201 (Lievre) and 22953962 (Ecureuil) take Risoul's blue; the Vars ways named Ecureuil below Peynier (30099867, 30099903) keep Vars's black (the map draws them blue; the harder source wins). 1167740225: the top of the blue line that leaves the Razis and Platte de la Nonne lifts to the west (further on 'la grande bleue'). It begins on the blue Liaison Vars and ends on the blue 253711884; the black Vautour only starts at its lower end, so blue is right (checked by a third reader 2026-12-24).",
  "unconfirmed": {
   "1193907092": "short link, not settled on the 2026-27 map, read 2026-12-24"
  }

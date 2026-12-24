@@ -14,5 +14,20 @@
   "Val della Mite": 2,
   "Variante dei Monti": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "245473890": 1
+ },
+ "changes": [
+  {
+   "run": "Collegamento Covel - Peio",
+   "way": "245473890",
+   "from": 1,
+   "to": 1,
+   "source": "the resort's own piste map (www.skipejo.it), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  }
+ ],
+ "way_ratings_note": "245473890: number 10, the thin blue line from Covel to the village of Peio; the site's list names it Collegamento Covel-Pejo."
 }

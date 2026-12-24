@@ -50,5 +50,8 @@
   "12": 1,
   "13": 2
  },
- "notes": "The map prints numbers, not names; the names under runs are OpenStreetMap's, which begin with the resort's number. Klämmli-Abfahrt (63 m at the top of the Klämmli lift) is the start of 3, 10-Abzweiger unter Gaistallift a branch of 10. 3a, 6, 6a and 9a are on the resort's map but not on ours under those numbers."
+ "notes": "The map prints numbers, not names; the names under runs are OpenStreetMap's, which begin with the resort's number. Klämmli-Abfahrt (63 m at the top of the Klämmli lift) is the start of 3, 10-Abzweiger unter Gaistallift a branch of 10. 3a, 6, 6a and 9a are on the resort's map but not on ours under those numbers.",
+ "unconfirmed": {
+  "1351554653": "not drawn on the resort's own map (August 2026, www.almbahn.at) (2026-12-24)"
+ }
 }

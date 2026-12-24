@@ -161,5 +161,9 @@
  "way_ratings": {
   "1330502889": 3
  },
- "way_ratings_note": "Windy Ridge/Microwave Traverse starts at the top of Maggi, where the resort's 2022 map draws the Windy Ridge Hiking Gate with the sign 'Experts only beyond this point'; the ridge beyond it is a dotted hiking route. Read twice, 2026-12-23, the second time blind."
+ "way_ratings_note": "Windy Ridge/Microwave Traverse starts at the top of Maggi, where the resort's 2022 map draws the Windy Ridge Hiking Gate with the sign 'Experts only beyond this point'; the ridge beyond it is a dotted hiking route. Read twice, 2026-12-23, the second time blind.",
+ "unconfirmed": {
+  "62226633": "not drawn on the resort's own map (www.missionridge.com) (2026-12-24)",
+  "62226706": "not drawn on the resort's own map (www.missionridge.com) (2026-12-24)"
+ }
 }

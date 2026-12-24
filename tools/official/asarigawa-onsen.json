@@ -32,5 +32,9 @@
  "keep_live": {
   "506717450": 3
  },
- "keep_live_note": "506717450: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)"
+ "keep_live_note": "506717450: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)",
+ "unconfirmed": {
+  "1080156926": "the resort's slope map (asari-ski.com) gives this line no level (2026-12-24)",
+  "1080156922": "the resort's slope map (asari-ski.com) gives this line no level (2026-12-24)"
+ }
 }
