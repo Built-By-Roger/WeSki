@@ -15,7 +15,8 @@ hochzillertal-hochfugen, kristberg-silbertal, kronplatz (Ried), mayrhofen-hippac
 saas-fee, wispile-gstaad, yuzawa-kogen, zillertal-arena (Rosenalmbahn). Palisades Tahoe (Aerial Tram, Funitel) came with its full
 check, copy 06878038b9bd, and Mammoth (Panorama Gondola, both sections) with its own, copy 8175c7eea2c9, and Copper (American Eagle), copy c61335075944, and
 Killington (K-1 Express Gondola), copy 12c961449fd6,
-and Steamboat (Steamboat Gondola, Wild Blue Gondola I), copy ce312b2c2181; their trips are below.
+and Steamboat (Steamboat Gondola, Wild Blue Gondola I), copy ce312b2c2181,
+and Winter Park (The Gondola), copy 9ea71b0bf032; their trips are below.
 
 ## Still one way: no page found that says it
 
@@ -252,3 +253,8 @@ green trips more than 5 minutes longer, and 99 say that a part is above the leve
 
 All 2,070 trips between lift ends at each level: none lost, none longer by more than a minute, none with more ground above the level.
 Green: 13 trips ride down. Blue, black and expert: no change. v1.3.0 gives the same.
+
+## Winter Park: The Gondola (copy 9ea71b0bf032, base 629c23592d15)
+
+All 2,450 trips between lift ends at each level: none lost, none longer by more than a minute, none with more ground above the level.
+Green: 66 trips ride down, 62 of them could be skied on green (1 to 10 minutes faster by gondola; most from the top of Mary Jane or Sunspot to the village lifts). Blue, black and expert: no change. v1.3.0 gives the same.

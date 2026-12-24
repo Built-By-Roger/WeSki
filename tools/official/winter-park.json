@@ -1,6 +1,7 @@
 {
  "source": "Winter Park trail report (resort feed, mtnpowder.com resortId 5)",
- "fetched": "2026-11-17",
+ "fetched": "2026-12-24",
+ "source_check": "2026-12-24: all 164 runs read again from the trail report and compared with the signs of the 2026-27 trail map: no difference that would make a run harder. The map prints the top half of March Hare green, the report blue: blue stays",
  "runs": {
   "100s": 3,
   "Aces & Eights": 2,
@@ -419,6 +420,25 @@
  "confirm": {
   "G-Face": "Winter Park's own 2026-27 trail map (www.winterparkresort.com, PDF of 2026-10-20), read 2026-12-23 by two readers: printed on the ridge between the Alphabet Chutes and Shadow Chute (both extreme), without a sign of its own. Double black stays, as a guess",
   "Go-Joe": "Winter Park's own 2026-27 trail map (www.winterparkresort.com, PDF of 2026-10-20), read 2026-12-23 by two readers: printed between G-Face and Shadow Chute, without a sign of its own. Double black stays, as a guess",
-  "Halfpipe": "Winter Park's own 2026-27 trail map (www.winterparkresort.com, PDF of 2026-10-20), read 2026-12-23 by two readers: printed below Rail Yard, without a level. Black stays, as a guess"
+  "Halfpipe": "Winter Park's own 2026-27 trail map (www.winterparkresort.com, PDF of 2026-10-20), read 2026-12-23 by two readers: printed below Rail Yard, without a level. Black stays, as a guess",
+  "Cornice Canyon": "Winter Park's own 2026-27 trail map (www.winterparkresort.com, PDF of 2026-10-20), read 2026-12-24: named in the map's key of the Vasquez Cirque, two yellow diamonds (extreme terrain)",
+  "Playing Fields": "Winter Park's own 2026-27 trail map (www.winterparkresort.com, PDF of 2026-10-20), read 2026-12-24: named in the map's key of the Vasquez Cirque, two yellow diamonds (extreme terrain)",
+  "The Cowboys": "Winter Park's own 2026-27 trail map (www.winterparkresort.com, PDF of 2026-10-20), read 2026-12-24: named in the map's key of the Vasquez Cirque, two yellow diamonds (extreme terrain)",
+  "Slim Pickins": "Winter Park's own 2026-27 trail map (www.winterparkresort.com, PDF of 2026-10-20), read 2026-12-24: named in the map's key of the Vasquez Cirque, two yellow diamonds (extreme terrain)",
+  "Hard Core Resistor": "Winter Park's own 2026-27 trail map (www.winterparkresort.com, PDF of 2026-10-20), read 2026-12-24: named in the map's key of the Vasquez Cirque, two yellow diamonds (extreme terrain)",
+  "Shenko's Chute": "Winter Park's own 2026-27 trail map (www.winterparkresort.com, PDF of 2026-10-20), read 2026-12-24: named in the map's key of the Vasquez Cirque, two yellow diamonds (extreme terrain)",
+  "Heart of Darkness": "Winter Park's own 2026-27 trail map (www.winterparkresort.com, PDF of 2026-10-20), read 2026-12-24: named in the map's key of the Vasquez Cirque, two yellow diamonds (extreme terrain)",
+  "A Chute": "Winter Park's own 2026-27 trail map (www.winterparkresort.com, PDF of 2026-10-20), read 2026-12-24: printed as A of the Alphabet Chutes, extreme terrain",
+  "B Chute": "Winter Park's own 2026-27 trail map (www.winterparkresort.com, PDF of 2026-10-20), read 2026-12-24: printed as B of the Alphabet Chutes, extreme terrain",
+  "C Chute": "Winter Park's own 2026-27 trail map (www.winterparkresort.com, PDF of 2026-10-20), read 2026-12-24: printed as C of the Alphabet Chutes, extreme terrain",
+  "D Chute": "Winter Park's own 2026-27 trail map (www.winterparkresort.com, PDF of 2026-10-20), read 2026-12-24: printed as D of the Alphabet Chutes, extreme terrain",
+  "E Chute": "Winter Park's own 2026-27 trail map (www.winterparkresort.com, PDF of 2026-10-20), read 2026-12-24: printed as E of the Alphabet Chutes, extreme terrain",
+  "F Chute": "Winter Park's own 2026-27 trail map (www.winterparkresort.com, PDF of 2026-10-20), read 2026-12-24: printed as F of the Alphabet Chutes, extreme terrain",
+  "G Chute": "Winter Park's own 2026-27 trail map (www.winterparkresort.com, PDF of 2026-10-20), read 2026-12-24: printed as G1 and G2 of the Alphabet Chutes, extreme terrain",
+  "Vasquez Cirque Access": "Winter Park's own 2026-27 trail map (www.winterparkresort.com, PDF of 2026-10-20), read 2026-12-24: extreme terrain",
+  "Upper Parkway": "Winter Park's own 2026-27 trail map (www.winterparkresort.com, PDF of 2026-10-20), read 2026-12-24: green",
+  "To Village Way": "Winter Park's own 2026-27 trail map (www.winterparkresort.com, PDF of 2026-10-20), read 2026-12-24: green",
+  "Village Way": "Winter Park's own 2026-27 trail map (www.winterparkresort.com, PDF of 2026-10-20), read 2026-12-24: green",
+  "Dogpatch": "Winter Park's own 2026-27 trail map (www.winterparkresort.com, PDF of 2026-10-20), read 2026-12-24: blue"
  }
 }
