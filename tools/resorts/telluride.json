@@ -216,24 +216,6 @@
    ],
    "long_ok": "2026-12-24: 762 m, looked at on the aerial photo (USGS NAIP) over its whole length: the cut is open from end to end. Allowed for this one run",
    "why": "drawn from terrain and photo (2026-12-24): the middle of the cut on the USGS NAIP aerial photo, from the end of OpenStreetMap's piece 1055162330 to the top of its last piece 1240043836; 77 m down, 4 m of climb, 14.1 degrees over its steepest 30 m (USGS 3DEP 1 m terrain). The resort's own 2024-25 trail map (tellurideskiresort.com, still on its site 2026-12-24) draws one green line from Teddy's Way round to Meadows, with Bridges and Marmot running into it. It crosses the main road at its top (a bridge) and a house road in the middle"
-  },
-  {
-   "name": "Nastar",
-   "pts": [
-    [-107.84118, 37.93143],
-    [-107.84152, 37.93169],
-    [-107.84191, 37.93204],
-    [-107.8423, 37.93232],
-    [-107.84269, 37.93262],
-    [-107.84311, 37.93295],
-    [-107.84364, 37.93328],
-    [-107.84406, 37.93349],
-    [-107.84448, 37.93376],
-    [-107.8448, 37.93398],
-    [-107.84507, 37.93424],
-    [-107.84538, 37.93441]
-   ],
-   "why": "On the resort's trail list (blue) and its 2024-25 trail map: leaves Misty Maiden below Gorrono Ranch, runs between it and the Comp Hill lift and ends on Lower Boomerang. Drawn on the open ground of the USGS aerial photo by two readers, 2026-12-24 (#788): through the gap in the trees about 15 m exact, the lower meadow about 25 m, the upper part about 30 m, because it shares one wide clearing with Misty Maiden there. 497 m, 101 m down, no climb, steepest 21 degrees"
   }
  ],
  "keep_traced": ["Lower Galloping Goose"],
