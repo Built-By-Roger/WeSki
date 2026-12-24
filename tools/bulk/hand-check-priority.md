@@ -463,7 +463,7 @@ runs or more; the other 491 follow by size. "Not looked for yet" means nobody ha
 | 14 | Val Thorens (`val-thorens`) | 100 | yes: piste status on les3vallees.com (read for Courchevel) |
 | 15 | Saalbach Hinterglemm (`saalbach`) | 100 | not looked for yet |
 | 16 | Angel Fire (`angel-fire`) | 97 | not looked for yet |
-| 17 | Jay Peak (`jay-peak`) | 91 | not looked for yet |
+| 17 | Jay Peak (`jay-peak`) | 91 | yes: snow report page; compared 2026-12-24 |
 | 18 | Zillertal Arena (`zillertal-arena`) | 87 | not looked for yet |
 | 19 | Smugglers' Notch (`smugglers-notch`) | 83 | not looked for yet |
 | 20 | Niseko United (`niseko-united`) | 79 | not looked for yet |
