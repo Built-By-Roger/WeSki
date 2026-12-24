@@ -36,6 +36,10 @@
   0.4938,
   42.8065
  ],
+ "dead_end_notes": {
+  "Vallée Blanche": "ends at the road below Les Agudes, at the return shuttle the resort's 2025-26 map prints there (Navette retour station); a bus, not a lift, takes skiers back",
+  "Petite Vallée": "runs into Vallée Blanche, which ends at the return shuttle"
+ },
  "dem": {
   "source": "ign"
  },

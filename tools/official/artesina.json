@@ -33,18 +33,20 @@
  "runs_note": "Only the Artesina pistes (A1 to A25); the table also lists Prato Nevoso and Frabosa Soprana, which are other maps. OpenStreetMap numbers these runs on an older scheme (13 to 31), so they are matched by name only. Names as the table writes them, in normal capitals; the skimap writes A5 'Costabella CS', A19 'Turra Campo Scuola', A22 'Percorso misto' and A23 'Rocca Giardina'.",
  "map_names": {
   "25 Cima Durand Nord": "Cima Durand",
-  "26 Cima Durand Sud": "Cima Durand"
+  "26 Cima Durand Sud": "Cima Durand",
+  "A23 Rastello": "Rastello Percorso Misto",
+  "14 Gavo": "Collegamento Mondoleski",
+  "13 Costa Losera": "Collegamento Mondoleski",
+  "A25": "Collegamento Mondoleski"
  },
  "left_untraced": [
   "Belvedere",
   "Bosco delle Fate",
   "Canalone Muro",
   "Cima Durand Raccordo",
-  "Collegamento Mondoleski",
   "Costabella",
   "Libera",
   "Quarti Bassa",
-  "Rastello Percorso Misto",
   "Rientro Mirafiori",
   "Turra Centrale",
   "Turra Cs",
@@ -76,14 +78,22 @@
    "source": "our terrain",
    "date": "2026-12-23",
    "method": "steepness, as a guess"
+  },
+  {
+   "run": "A23 Rastello",
+   "from": 2,
+   "to": 3,
+   "source": "artesina.it/page.asp?pg=mondoleski: 'A22 RASTELLO PERCORSO MISTO', Esperti (black), and the skimap, which draws A22 as a black line beside the Rastello lift down to Rastello; both read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place: the only run beside that lift on both maps; harder"
   }
  ],
- "map_names_note": "OpenStreetMap splits A11 Cima Durand into a north and a south line, both red as the resort rates it.",
+ "map_names_note": "OpenStreetMap splits A11 Cima Durand into a north and a south line, both red as the resort rates it. A23 Rastello is the resort's A22: the only run beside the Rastello lift (A11 on the skimap), down to Rastello, drawn black. 14 Gavo, A25 and 13 Costa Losera are the resort's A24, from the top of Rocche Giardina, with one branch to Prato Nevoso and one to La Baita (skimap, read 2026-12-24).",
  "keep_live": {
   "697273020": 3
  },
  "keep_live_note": "Borrello's black OpenStreetMap piece (way 697273020, 682 m) keeps its black: the resort lists Borrello red as a whole, and a part of it being steeper is not ruled out by that one entry.",
- "left_untraced_note": "On the resort's table but not matched to an OpenStreetMap line by name. Some are probably drawn under old names: OpenStreetMap's '22 Libera Fis' (black) is likely A8 Libera (red), 'A23 Rastello' A22 Rastello percorso misto (black), '17bis Colletto delle Fate' A1 Bosco delle Fate, and '28 Turra Standard', 'A15', 'A19' parts of the Turra runs. None is matched yet, because a name match would make '22 Libera Fis' easier on a guess; to settle by line at the rebuild.",
+ "left_untraced_note": "On the resort's table but not matched to an OpenStreetMap line by name. Some are probably drawn under old names: OpenStreetMap's '22 Libera Fis' (black) is likely A8 Libera (red), '17bis Colletto delle Fate' A1 Bosco delle Fate, and '28 Turra Standard', 'A15', 'A19' parts of the Turra runs. None is matched yet, because a name match would make '22 Libera Fis' easier on a guess; to settle by line at the rebuild.",
  "way_ratings": {
   "1234241789": 2
  },
