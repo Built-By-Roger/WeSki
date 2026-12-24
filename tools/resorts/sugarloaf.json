@@ -27,7 +27,7 @@
  "links": [
   [
    "Timberline (top)",
-   "trail:High Rigger (Back Side)",
+   "trail:High Rigger",
    "hike"
   ],
   [
@@ -44,7 +44,7 @@
   ],
   [
    "Timberline (top)",
-   "trail:Hard Track"
+   "trail:Hard Tack"
   ],
   [
    "Timberline (top)",
@@ -75,7 +75,7 @@
   ],
   [
    "trail:Burnt Mountain Snowfields",
-   "trail:Adroscoggin Glade",
+   "trail:Androscoggin Glade",
    "hike"
   ],
   [
@@ -102,6 +102,22 @@
   "Brackett Basin Sidecountry Terrain": "Brackett Basin",
   "Birches Slope": "Natalie's Birches",
   "Tote Road Crosscut": "Tote Road X-Cut",
-  "Mid-Station X-Cut": "Mid Station X-Cut"
+  "Mid-Station X-Cut": "Mid Station X-Cut",
+  "Hayburnder": "Hayburner",
+  "Hard Track": "Hard Tack",
+  "Haul Back": "Haulback",
+  "Adroscoggin Glade": "Androscoggin Glade",
+  "High Rigger (Back Side)": "High Rigger",
+  "Beaver Trail": "Upper Beaver Tail",
+  "Beaver Tail": "Lower Beaver Tail"
+ },
+ "way_names": {
+  "198960323": "Lower Double Bitter",
+  "137782843": "Drop Line"
+ },
+ "poi_names": {
+  "Narrow Gauge Station": "Narrow Gauge Food Court",
+  "Widowmaker Lounge": "Widowmaker",
+  "Bullwinkles": "Bullwinkle's"
  }
 }
