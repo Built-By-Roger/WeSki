@@ -22,6 +22,15 @@
   2.2767,
   42.4403
  ],
+ "drop_ways": {
+  "311574766": "El Xalet is no longer a piste. Its chairlift, Enric Planella, closed for good and the run stays only as a ski touring route (the resort's news, 24 November 2026; its piste page lists the chair as closed to the public; its live report of 24 December 2026 has El Xalet only under touring routes; all pirineu365.cat). The map of 12 November 2026 still draws it as piste 7",
+  "311979245": "El Xalet, see 311574766",
+  "547309338": "El Xalet, see 311574766",
+  "296573910": "El Xalet, see 311574766",
+  "296573912": "El Xalet, see 311574766",
+  "547724120": "El Xalet, see 311574766",
+  "1342112842": "El Xalet, see 311574766"
+ },
  "dem": {
   "source": "copernicus"
  },

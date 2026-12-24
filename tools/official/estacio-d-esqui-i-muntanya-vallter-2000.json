@@ -28,6 +28,7 @@
   "Pala de la Mort": 4
  },
  "runs_note": "The five orange dashed runs, 15 to 19, are freeride itineraries (Itineraris Freeride): stored as ski routes (4). Pla de Morens I is green with a blue upper part and is one line on our map, so it counts as blue.",
+ "closed_note": "El Xalet (7 on the map of 12 November 2026) is no longer a piste: the chairlift Enric Planella closed for good and the resort keeps the run only as a ski touring route (its news of 24 November 2026, its piste page, and its live report of 24 December 2026). Hidden by drop_ways in the config; its ratings stay here in case it opens again.",
  "map_names": {
   "Braquins": "Barquins",
   "Enllaç Braquins": "Enllaç Barquins",
