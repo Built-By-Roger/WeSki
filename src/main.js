@@ -17,7 +17,7 @@ import { MotionLock } from './motionlock.js';
 import { TEST_TOOLS, savedTestMode, savedSimFree } from './testtools.js';
 import { esc, hexColor, groupCode } from './safetext.js';
 import { avatarSvg } from './riderpic.js';
-import { stepColor, stepLevel, overWarning, wayOnWarning, noWayOnWarning } from './routesteps.js';
+import { stepColor, stepLevel, overWarning, wayOnWarning, noWayOnWarning, walkNote } from './routesteps.js';
 import { pocketOffered, removePocket } from './pocket.js';
 import { inPhoneApp } from './platform.js';
 import { ticksDue } from './ticks.js';
@@ -2105,6 +2105,12 @@ async function loadWaits(id) {
   if (pub && S.place?.id === id) S.waitsPub = pub;
 }
 
+/** What the list of steps says about a walk that is steep. */
+function steepNote(s) {
+  const w = walkNote(s);
+  return !w ? '' : w.strong ? ` · <b class="danger-ink">⚠ ${esc(w.text)}</b>` : ` · ${esc(w.text)}`;
+}
+
 /** The extra line under a lift step: the usual wait there at this hour, and whether the group fits on one chair or cabin. */
 function liftNote(s) {
   if (s.kind !== 'lift') return '';
@@ -3635,7 +3641,7 @@ function memberSafety(f) {
 function sheetSteps() {
   const r = S.nav?.route;
   if (!r) return ['Directions', '<p class="sub">No route.</p>', true];
-  return [`To ${S.nav.name}`, `<p class="sub">${fmtDur(r.time)} · ${fmtDist(r.dist)} · your limit: ${levelName(S.resort, S.maxDiff)}</p>${S.nav.over ? `<div class="card bad"><b>⚠ ${esc(S.nav.over.title)}</b><br>${esc(S.nav.over.text)}</div>` : ''}${S.nav.wayOn ? `<div class="card bad"><b>⚠ ${esc(S.nav.wayOn.title)}</b><br>${esc(S.nav.wayOn.text)}</div>` : ''}<div class="card">${r.steps.map((s) => `<div class="step">${stepIcon(s)}<div><b>${stepText(s)}</b><div class="sub">${fmtDist(s.dist)} · ${fmtDur(s.time)}${s.kind === 'ski' ? ` · ${esc(stepLevel(S.resort, s))}` : ''}${s.climb >= 1 ? ` · ${fmtVert(s.climb)} climb` : ''}${s.grade >= 0 ? ` · ${GRADE_NAMES[s.grade]}` : s.kind === 'cross' ? ' · level or downhill' : s.kind === 'offwalk' ? ' · on foot, off the trails' : ''}${s.over ? ' · <b class="danger-ink">⚠ above your limit</b>' : ''}${liftNote(s)}</div></div></div>`).join('')}</div><p class="note">Routes use mapped trails, lifts and walking links, plus short climbs and cut-acrosses allowed by your uphill tolerance (${TOLERANCE[S.uphill].label}, set in More). A cut-across is judged from the terrain only: the app cannot see trees, ropes or signs, so look before you go. Times are estimates.</p>`];
+  return [`To ${S.nav.name}`, `<p class="sub">${fmtDur(r.time)} · ${fmtDist(r.dist)} · your limit: ${levelName(S.resort, S.maxDiff)}</p>${S.nav.over ? `<div class="card bad"><b>⚠ ${esc(S.nav.over.title)}</b><br>${esc(S.nav.over.text)}</div>` : ''}${S.nav.wayOn ? `<div class="card bad"><b>⚠ ${esc(S.nav.wayOn.title)}</b><br>${esc(S.nav.wayOn.text)}</div>` : ''}<div class="card">${r.steps.map((s) => `<div class="step">${stepIcon(s)}<div><b>${stepText(s)}</b><div class="sub">${fmtDist(s.dist)} · ${fmtDur(s.time)}${s.kind === 'ski' ? ` · ${esc(stepLevel(S.resort, s))}` : ''}${s.climb >= 1 ? ` · ${fmtVert(s.climb)} climb` : ''}${s.grade >= 0 ? ` · ${GRADE_NAMES[s.grade]}` : s.kind === 'cross' ? ' · level or downhill' : s.kind === 'offwalk' ? ' · on foot, off the trails' : ''}${s.over ? ' · <b class="danger-ink">⚠ above your limit</b>' : ''}${steepNote(s)}${liftNote(s)}</div></div></div>`).join('')}</div><p class="note">Routes use mapped trails, lifts and walking links, plus short climbs and cut-acrosses allowed by your uphill tolerance (${TOLERANCE[S.uphill].label}, set in More). A cut-across is judged from the terrain only: the app cannot see trees, ropes or signs, so look before you go. Times are estimates.</p>`];
 }
 
 // ---------- weather

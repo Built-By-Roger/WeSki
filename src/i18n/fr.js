@@ -1109,4 +1109,8 @@ export default {
   2772: "Tous les chemins de là-bas vers une remontée passent par une remontée ou une piste marquée fermée.",
   2773: "Avec tes réglages et fermetures actuels, il n’y a pas de chemin de là-bas vers une remontée.",
   2774: "Attention : l’app ne trouve pas de chemin de {0} vers une remontée.",
+  2775: "marche raide",
+  2776: "peut être raide par endroits",
+  2777: "Attention : marche raide.",
+  2778: "Ce chemin peut être raide par endroits.",
 };

@@ -1616,4 +1616,8 @@ export default {
   2772: "Every way from there to a lift uses a lift or run that is marked closed.",
   2773: "With your settings and closures as they are now, there is no way from there to a lift.",
   2774: "Caution: the app finds no way on from {0} to a lift.",
+  2775: "steep walk",
+  2776: "may be steep in places",
+  2777: "Caution: steep walk.",
+  2778: "This path may be steep in places.",
 };

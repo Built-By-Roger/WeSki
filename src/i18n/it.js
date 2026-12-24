@@ -1109,4 +1109,8 @@ export default {
   2772: "Ogni via da lì a un impianto passa per un impianto o una pista segnati come chiusi.",
   2773: "Con le impostazioni e le chiusure attuali non c’è una via da lì a un impianto.",
   2774: "Attenzione: l’app non trova una via da {0} a un impianto.",
+  2775: "tratto a piedi ripido",
+  2776: "può essere ripido in alcuni punti",
+  2777: "Attenzione: tratto a piedi ripido.",
+  2778: "Questo sentiero può essere ripido in alcuni punti.",
 };

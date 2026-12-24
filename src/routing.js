@@ -43,6 +43,8 @@ export function notForSkiers(L) {
 const TOUCH = 1;                    // metres: a run that is only touched, where a way ends beside it, is not skied
 const JOIN_STEP = 5;                // metres between height samples along a join
 const JOIN_WINDOW = 30;             // steepness of a join: its steepest 30 m, as tools/steepness.py measures a run's
+const STEEP_WALK = 30;              // degrees, over JOIN_WINDOW: a walk as steep as this is told to everyone
+const STEEP_WALK_MIN = 20;          // metres: a shorter walk is not judged
 export const JOIN_WALK_UP = 5;      // a join climbing more than this (metres, the way it is travelled) is walked
 export const JOIN_MAX_UP = 40;      // ... and one climbing more than this is not used at all
 export const JOIN_LONG = 100;       // longer than this, above the skier's level and steeper than its runs: left out
@@ -211,6 +213,26 @@ export class Router {
   joinLevelOf(e, rev) {
     const j = e.jp, lvl = j.lvl ?? joinLevel(j.pitch);
     return (rev ? j.down : j.up) > JOIN_WALK_UP ? Math.min(lvl, joinLevel(rev ? j.rise : j.fall)) : lvl;
+  }
+
+  /** Is a walk steep, up or down, over its steepest 30 m? 'link' when that lies on a straight link the build made up, 'path'
+   *  when only on mapped paths (real ways, and the heights beside a building or a road cut can deceive), or undefined. */
+  _steepOn(pts, bits, max) {
+    const line = [], ends = [];   // ends: metres at which each piece ends
+    for (const b of bits) { line.push(...pts.slice(b.i0 + (line.length ? 2 : 0), b.i1)); ends.push(lineLength(line)); }
+    const total = ends[ends.length - 1];
+    if (!this.geo || total < STEEP_WALK_MIN) return undefined;
+    const n = Math.ceil(total / JOIN_STEP), step = total / n, w = Math.min(n, Math.ceil(JOIN_WINDOW / step - 1e-6));
+    const limit = Math.tan(((max < 1 ? JOIN_DEG[0] : STEEP_WALK) * Math.PI) / 180), z = [];
+    for (let i = 0; i <= n; i++) z.push(this.geo.elev(...pointAlong(line, i * step)));
+    let on;
+    for (let i = 0; i + w <= n; i++) {
+      if (Math.abs(z[i + w] - z[i]) / (w * step) < limit) continue;
+      const mid = (i + w / 2) * step;
+      if (bits[ends.findIndex((x) => x >= mid - 1e-6)].made) return 'link';
+      on = 'path';
+    }
+    return on;
   }
 
   /** A run's steepest 30 m in degrees, measured like a join's (memoised). */
@@ -721,6 +743,8 @@ export class Router {
     let at = 0;   // index in pts where the piece being added starts
     const max = opts.maxDiff ?? 3;
     // level: a step that is no run has its own (a join); apart: never added to the step before (off a lift partway)
+    // a walk's pieces, for _steepOn(): where each starts and ends in pts, and whether the build made it up
+    const onFoot = (seg, made) => { walk.push(seg.slice()); (steps[steps.length - 1].bits ??= []).push({ i0: at, i1: pts.length, made }); };
     const push = (kind, name, ref, d, len, m, seg, level, apart = false) => {
       const last = steps[steps.length - 1], end = [seg[seg.length - 2], seg[seg.length - 1]], lvl = level ?? (d < 0 ? -1 : this.level(ref));
       if (last && !apart && !last.off && last.kind === kind && last.name === name && last.d === d && last.lvl === lvl) { last.dist += len; last.time += m.t; last.climb += m.up; last.grade = Math.max(last.grade, m.band); last.end = end; }
@@ -753,7 +777,7 @@ export class Router {
       const last = steps[steps.length - 1], link = e.k === 'x' && e.jp ? this.joinLevelOf(e, rev) : -1;
       if (e.k === 'v') push('cross', null, -1, -1, len, m, seg);
       else if (e.k === 'p' && rev) push('up', this.resort.trails[e.r].name || 'the trail', e.r, this.resort.trails[e.r].d, len, m, seg);
-      else if (e.k === 'x' && m.walk) { walk.push(seg.slice()); push('walk', null, -1, -1, len, m, seg, link > max ? link : -1); }
+      else if (e.k === 'x' && m.walk) { push('walk', null, -1, -1, len, m, seg, link > max ? link : -1); onFoot(seg, true); }
       else if (e.k === 'x' && m.up > 1) push('up', null, -1, -1, len, m, seg);
       // a long join, or one above the limit, is said: it is not a listed run (#657)
       else if (e.k === 'x' && e.jp && (e.jp.len >= JOIN_MENTION || link > max)) push('join', null, -1, -1, len, m, seg, link);
@@ -769,13 +793,14 @@ export class Router {
         if (st.wait != null && opts.live?.[e.r]) st.live = opts.live[e.r];   // reported by this many skiers in the last half hour
         if (opts.group > 1 && this.resort.lifts[e.r].seats > 0) { st.seats = this.resort.lifts[e.r].seats; st.split = this.splits(e.r, opts); }
       }
-      else { walk.push(seg.slice()); push('walk', null, -1, -1, len, m, seg); }
+      else { push('walk', null, -1, -1, len, m, seg); onFoot(seg, e.pts.length === 4); }   // two points: a straight link, not a mapped path
     }
     // Fold tiny leftover fragments into their neighbours so the list reads cleanly.
     const tidy = steps.filter((s) => ((s.kind === 'ski' || s.kind === 'lift' || s.kind === 'offwalk' || s.kind === 'join') && s.dist >= 3) || s.dist >= 15 || s.climb >= 2 || (s.lvl > max && s.dist >= TOUCH) || steps.length === 1);
     const list = tidy.length ? tidy : steps;
     list.forEach((s, i) => {
       s.over = s.lvl > max && s.dist >= TOUCH;
+      if (s.bits) { const on = this._steepOn(pts, s.bits, max); if (on) s.steepOn = on; delete s.bits; }
       // a cut-across is described by the trail (or lift) it brings you to
       if (s.kind === 'cross') s.to = list.slice(i + 1).find((n) => n.name)?.name || null;
       // a walk off the trails at the start leads to the first trail or lift; at the end it leads to the destination
