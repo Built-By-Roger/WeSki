@@ -30,6 +30,7 @@ check, copy 06878038b9bd, and Mammoth (Panorama Gondola, both sections) with its
 | Kasprowy Wierch | cable car, lower section 32130859 | the operator's site refuses us |
 | Leukerbad | Leukerbad - Rinderhütte 23105983 | the resort's site refuses us |
 | Paganella | Baby Express 1252971902 | site not reachable from here |
+| Stowe | Gondola Skyride 19699989 | the tourist office sells sightseeing rides, but gives summer and autumn hours only; the resort's site refuses us |
 | Planai | Planai West II 326893907 | the ticket page names only the main gondola and Hochwurzen |
 | Ponte di Legno | gondola, lower section 52302203 | site not reachable from here |
 | Sulden | cable car, lower section 10695802 | the page came back empty |
