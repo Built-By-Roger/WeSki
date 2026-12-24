@@ -40,5 +40,17 @@
   "522861234": "Banderettes",
   "315160092": "Nouvelle Bleue",
   "522878446": "Chalet Neuf"
+ },
+ "lift_boarding": {
+  "28156424": {
+   "at": [7.188707, 46.622469],
+   "why": "the resort lists \"Télécabine - station intermédiaire\" as open in its lift report (charmey.ch, read 2026-12-24)"
+  }
+ },
+ "lift_unloading": {
+  "28156424": {
+   "at": [7.188707, 46.622469],
+   "why": "the resort lists \"Télécabine - station intermédiaire\" as open in its lift report (charmey.ch, read 2026-12-24)"
+  }
  }
 }

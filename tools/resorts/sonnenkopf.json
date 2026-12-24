@@ -48,5 +48,11 @@
  ],
  "isolated_notes": {
   "Fuchslochlift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "lift_boarding": {
+  "49852997": {
+   "at": [10.055834, 47.118396],
+   "why": "the resort says its toboggan run goes from the top to the middle station; Waldabfahrt ends on the line there (sonnenkopf.com, read 2026-12-24)"
+  }
  }
 }

@@ -33,5 +33,17 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "lift_boarding": {
+  "26481350": {
+   "at": [12.950466, 49.24005],
+   "why": "the resort's map prints \"Mittelstation\" on chair A: red 7 and 8 end there, blue 9 and 11 begin there (hohenbogen.de, read 2026-12-24)"
+  }
+ },
+ "lift_unloading": {
+  "26481350": {
+   "at": [12.950466, 49.24005],
+   "why": "the resort's map prints \"Mittelstation\" on chair A: red 7 and 8 end there, blue 9 and 11 begin there (hohenbogen.de, read 2026-12-24)"
+  }
  }
 }

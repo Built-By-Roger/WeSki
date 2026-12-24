@@ -59,5 +59,11 @@
  ],
  "isolated_notes": {
   "Böglerlift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "lift_unloading": {
+  "50594393": {
+   "at": [11.948746, 47.374609],
+   "why": "the resort lists \"Pöglbahn Mittelstation\" as a stop of its own, W13 (skijuwel.com, read 2026-12-24)"
+  }
  }
 }

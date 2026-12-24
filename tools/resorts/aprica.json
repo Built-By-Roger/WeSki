@@ -46,5 +46,17 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "lift_boarding": {
+  "151166327": {
+   "at": [10.170878, 46.147259],
+   "why": "the resort's map prints \"Intermedia Baradello 1.450 m\" on lift 15, where blue T from Palabione arrives (apricaonline.com, read 2026-12-24)"
+  }
+ },
+ "lift_unloading": {
+  "151166327": {
+   "at": [10.170878, 46.147259],
+   "why": "the resort's map prints \"Intermedia Baradello 1.450 m\" on lift 15, where blue T from Palabione arrives (apricaonline.com, read 2026-12-24)"
+  }
  }
 }

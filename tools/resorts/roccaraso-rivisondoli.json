@@ -85,5 +85,17 @@
    "Paradiso"
   ]
  },
- "split_ways_note": "776931422 Paradiso (64): blue down to 835 m, red to 1175 m, where 69 and 79 join, blue from there to the foot of the Pizzalto lifts. A way can be cut once, so the whole upper part stays red. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built roccaraso-rivisondoli\" after the rebuild."
+ "split_ways_note": "776931422 Paradiso (64): blue down to 835 m, red to 1175 m, where 69 and 79 join, blue from there to the foot of the Pizzalto lifts. A way can be cut once, so the whole upper part stays red. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built roccaraso-rivisondoli\" after the rebuild.",
+ "lift_boarding": {
+  "767912669": {
+   "at": [14.036482, 41.824292],
+   "why": "the resort's map of November 2026 draws a station partway along T2 Pizzalto - Gravare, where blue 78 and 79 begin (roccaraso.net, read 2026-12-24)"
+  }
+ },
+ "lift_unloading": {
+  "767912669": {
+   "at": [14.036482, 41.824292],
+   "why": "the resort's map of November 2026 draws a station partway along T2 Pizzalto - Gravare, where blue 78 and 79 begin (roccaraso.net, read 2026-12-24)"
+  }
+ }
 }
