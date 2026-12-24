@@ -24,6 +24,9 @@
   "Cache Glades": 2,
   "Calendar Chute": 3,
   "Carefree": 0,
+  "Lower Carefree": 1,
+  "Log Chute": 0,
+  "Loverly Lane": 0,
   "Clear Cut": 1,
   "Collage": 1,
   "Colman's Retreat": 2,
@@ -71,7 +74,7 @@
   "Lallarookn": 3,
   "Leap Frog": 0,
   "Liberty": 1,
-  "Lillie G": 2,
+  "Lillie G": 3,
   "Little Burn": 1,
   "Little Trees": 2,
   "Looking Glass": 2,
@@ -146,6 +149,7 @@
   "Woodwinds": 0,
   "Woodwinds Traverse": 0
  },
+ "runs_note": "2026-12-24: compared with Copper's own typed trail list for assistants (api.coppercolorado.com/api/v1/dor/agent-friendly/trails, linked from its trail report). It gives Lillie G in two parts, the upper extreme and the lower most difficult; OpenStreetMap has one line for both, so the whole line takes the harder. It gives the lower part of Carefree more difficult (blue), so Lower Carefree is blue. Log Chute and Loverly Lane, easiest, are on that list. Where the list is easier than the map (Sluice, Spaulding Glades), the map's harder level stays. Not on the list, and the map could not be read again (its host refuses automated reading): Indian Ridge, West Ridge Traverse; not hidden.",
  "blue_black": [],
  "same_as": {
   "The Taco": "The Taco / Curecanti"

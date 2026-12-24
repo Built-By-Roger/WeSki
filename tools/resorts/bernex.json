@@ -39,5 +39,9 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "drop_ways": {
+  "316266882": "2026-12-24: Les Orgères (black in OpenStreetMap) is neither drawn on the resort's 2025-26 piste map (bernexstation.fr) nor among the 19 pistes of its piste bulletin of 24 December 2026",
+  "362421740": "2026-12-24: La Charbonnière (black in OpenStreetMap) is neither drawn on the resort's 2025-26 piste map (bernexstation.fr) nor among the 19 pistes of its piste bulletin of 24 December 2026"
  }
 }

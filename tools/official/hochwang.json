@@ -13,5 +13,8 @@
   "Rofina": 1,
   "Rofnerhalden": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "notes": [
+  "2026-12-24 checked against the resort's own piste map of November 2025 (www.hochwang.ch), pistes 1 to 10: the levels above agree. Trainingspiste is not drawn and not in the numbered list, so it is hidden (drop_ways in the settings). A second reader who was not told the name found no such line."
+ ]
 }

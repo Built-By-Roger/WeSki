@@ -175,7 +175,7 @@ would save a skier at least 8 minutes or 100 m on foot. A stop was added only wh
 
 | Mountain | Lift | Stop at | Skiers | What the resort shows | Copy |
 | --- | --- | --- | --- | --- | --- |
-| Scopello / Alpe di Mera (`scopello-alpe-di-mera`) | Scopello - Mera (234938550) | 45.75787, 8.08796 | get on and off | the green Rientro Capricorno ends at the middle station of the gondola; the resort's timetable gives the "intermedia" open every day, 8:45 to 17:15 (alpedimera.it, read 2026-12-24) | 3dc4236535ba |
+| Scopello / Alpe di Mera (`scopello-alpe-di-mera`) | Scopello - Mera (234938550) | 45.75787, 8.08796 | get on only | the green Rientro Capricorno ends at the middle station of the gondola; the resort's timetable gives the "intermedia" open every day, 8:45 to 17:15 (alpedimera.it, read 2026-12-24); the resort calls the stop mainly for getting on uphill | live |
 | Roccaraso - Rivisondoli (`roccaraso-rivisondoli`) | Valle delle Gravare (767912669) | 41.824292, 14.036482 | get on and off | the resort's map of November 2026 draws a station partway along T2 Pizzalto - Gravare, where blue 78 and 79 begin (roccaraso.net, read 2026-12-24) | 8483851a47aa |
 | Aprica (`aprica`) | Baradello - Piana Galli (151166327) | 46.147259, 10.170878 | get on and off | the resort's map prints "Intermedia Baradello 1.450 m" on lift 15, where blue T from Palabione arrives (apricaonline.com, read 2026-12-24) | 7ed9e77bd540 |
 | Skigebiet Garmisch-Classic (`garmisch-classic`) | Längenfelderbahn (202429924) | 47.446635, 11.060984 | get on | the resort's map draws a station partway up lift K, where red 17 comes to the line (zugspitze.de, read 2026-12-24) | 4d3d16994183 |

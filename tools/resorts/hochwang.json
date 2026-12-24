@@ -33,5 +33,8 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "drop_ways": {
+  "614133707": "2026-12-24: Trainingspiste (black in OpenStreetMap, beside Rofnerhalden) is neither drawn on the resort's own piste map of November 2025 (hochwang.ch) nor in its numbered list of pistes 1 to 10"
  }
 }
