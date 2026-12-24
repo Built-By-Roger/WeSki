@@ -1170,7 +1170,7 @@ the full reading and the source are in `tools/official/<id>.json`. All were comp
   bottom and where Cosmos comes in: its first 210 m are a red line on the map, green on live.
 - Palcall (`palcall-tsumagoi-hotel`): the 2nd duo lift 92183475 is on neither the map nor the lift list: left out. OPEN: the 5th quad
   92183478 is on neither as well, but four runs end at it: stays as live.
-- Strážné (`skiareal-strazne`): Kotva and Pod Starou školou are red on the map and in the list, black on live: easier at the rebuild.
+- Strážné (`skiareal-strazne`): Kotva (471124583) and Pod Starou školou (471124582) are red on the map and in the list, black on live: easier at the rebuild (two readers). The three short runs beside them (471124578, 471124579, 471124580) stay black: the map does not clearly show them.
 - No change: Karlov (`skiarena-karlov`; 13, 14 and lift J missing on our map), Master Ski (`master-lesser-poland-voivodeship-eec299`),
   Plešivec (`skiareal-plesivec`), Tateyama Sanroku (`tateyama-sanroku`; the black top of Paradise missing), Sugadaira Davos
   (`sugadaira-kogen-davos-hill`), Mijanès (`mijanes-donezan`), Małe Ciche (`stacja-narciarska-mae-ciche`).
