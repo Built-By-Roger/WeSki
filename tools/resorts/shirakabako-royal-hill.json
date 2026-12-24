@@ -34,5 +34,9 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "454293301": "第3ペアリフト"
+ },
+ "lift_names_source": "the resort's 2027 course map and lift status list (royalhill.co.jp), read 2026-12-24"
 }
