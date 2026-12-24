@@ -1,36 +1,43 @@
 {
- "source": "none: only the pieces in way_ratings, from OpenStreetMap's own two levels",
- "fetched": "2026-12-23",
+ "source": "the resort's own piste map (https://www.saas-fee.ch/en/winter-in-the-saas-valley/piste-map, the plan shown there, drawn 2023-24), read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
  "scheme": "colour",
+ "partial": "the Furggu runs, by place; the other runs agree with the plan, but were not entered one by one",
  "runs": {},
- "partial": "only the pieces named in way_ratings; no other rating was checked",
  "way_ratings": {
-  "1241739438": 3,
-  "482082757": 3
+  "1241739438": 2,
+  "482082757": 2,
+  "1473714883": 2,
+  "482082756": 3
  },
+ "way_ratings_note": "Furggu is red on the plan and only the steep piece 482082756 is black. The resort's list of open lifts and runs calls every slope in the valley medium: not used as a rating. Missing on ours: the second small lift beside run 4",
  "changes": [
   {
    "run": "Furggu",
    "way": "1241739438",
-   "from": 2,
-   "to": 3,
-   "source": "no permitted source for this piece; harder of the two levels the run name carries",
-   "date": "2026-12-23",
-   "method": "rule"
+   "from": 3,
+   "to": 2,
+   "source": "https://www.saas-fee.ch/en/winter-in-the-saas-valley/piste-map",
+   "date": "2026-12-24",
+   "method": "by place on the piste map, with a blind second reader"
   },
   {
    "run": "Furggu",
    "way": "482082757",
-   "from": 2,
-   "to": 3,
-   "source": "no permitted source for this piece; harder of the two levels the run name carries",
-   "date": "2026-12-23",
-   "method": "rule"
+   "from": 3,
+   "to": 2,
+   "source": "https://www.saas-fee.ch/en/winter-in-the-saas-valley/piste-map",
+   "date": "2026-12-24",
+   "method": "by place on the piste map, with a blind second reader"
+  },
+  {
+   "run": "Furggu",
+   "way": "1473714883",
+   "from": 3,
+   "to": 2,
+   "source": "https://www.saas-fee.ch/en/winter-in-the-saas-valley/piste-map",
+   "date": "2026-12-24",
+   "method": "by place on the piste map, with a blind second reader"
   }
- ],
- "unconfirmed": {
-  "1241739438": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries",
-  "482082757": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries"
- },
- "way_ratings_note": "2026-12-23: Furggu 1241739438 723 m, Furggu 482082757 308 m: OpenStreetMap gives one run name two levels and nothing we may read settles it, so the easier piece takes the harder level and is shown as a guess."
+ ]
 }

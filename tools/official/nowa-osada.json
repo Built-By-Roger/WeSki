@@ -2,14 +2,14 @@
  "source": "the resort's typed list, nowaosada.pl/trasy-i-warunki/, read 2026-12-24; robots.txt open",
  "fetched": "2026-12-24",
  "scheme": "colour",
- "partial": "the three runs of the chairlift",
+ "partial": "the three runs of the chairlift; the resort's list and its map disagree on two of them (328472602 and 909178049)",
  "runs": {},
  "way_ratings": {
   "328472597": 2,
   "328472602": 2,
   "909178049": 2
  },
- "way_ratings_note": "typed list, by lift",
+ "way_ratings_note": "typed list, by lift: \"średni\" (medium) for all three. The resort's piste map on the same page (picture of December 2024) draws runs 2 and 3 blue, \"łatwa\" (easy), and only run 1 red, \"trudna\"; the list itself calls one run Niebieska (blue). The two disagree, so the harder level stays",
  "changes": [
   {
    "run": "",

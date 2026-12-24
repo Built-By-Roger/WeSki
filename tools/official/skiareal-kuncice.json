@@ -1,0 +1,20 @@
+{
+ "source": "the resort's own live map and list of runs (skikuncice.cz), read 2026-12-24 twice, the map the second time blind",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "1149931227": 1,
+  "21149931227": 2,
+  "1149931228": 1,
+  "1247655938": 1,
+  "1247655939": 1,
+  "1149931224": 1,
+  "1149931225": 2,
+  "1149931226": 2,
+  "1247655940": 2
+ },
+ "way_ratings_note": "By place: 2 = 1149931228, 3 = 1247655939 and 1247655938, 4 Večerní = 1149931227, red, which was blue on live; its first 37 m are also run 3 and stay blue (split_ways). 5 = 1149931225 and 1247655940, 6 Severní = 1149931226, 7 Klopená = 1149931224 (we call this one Severní).",
+ "partial": "1247657656, between runs 3 and 4, is not on the resort's map and keeps the level on live. Run 1 is missing on ours",
+ "changes": []
+}
