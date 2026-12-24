@@ -52,4 +52,4 @@ The resort says closed, but not that it is for the season. Hide only if it then 
 | Vuokatti (`vuokatinrinteet`) | Itärinteiden tuolihissi 24243397 | closed, beside the opening hours for 19 December to 9 January (vuokatti.fi, read 2026-12-24) |
 | Yuzawa Park (`yuzawa-park-yuzawa-paku-suki-ba`) | 第3ペアリフト 504416217 | repair planned about 20 January (www.park-resort.com, read 2026-12-24) |
 | Vigiljoch (`san-vigilio`) | runs Seehof and Jocher (245214922, 245214923, 245214924) and their two tows | the two runs "bleiben geschlossen", without a season, on a page changed on 2026-11-26 (www.vigiljoch.com, read 2026-12-24) |
-| Snowland (`snowland`) | the new main lift Ridgeline 1587141451 | still being built, "Opening January 2027" (www.snowlandutah.com, read 2026-12-24) |
+| Snowland (`snowland`) | the new main lift Ridgeline 1587141451, and the whole ski area until it opens | "under construction, Opening January 2027" (www.snowlandutah.com, read 2026-12-24): the lift is still being built, and the tow does not start before that either |
