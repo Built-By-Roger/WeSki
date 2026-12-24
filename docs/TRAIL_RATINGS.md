@@ -20,6 +20,12 @@ A wrong rating can send someone down a run above their level, so:
 - Runs with no rating anywhere are flagged `u` (guess). Directions count them one level harder.
   Blue-black runs (`bb`) count as half a level above blue.
 
+- **Open the resort's own site first, terrain comes last.** A run may be raised for its steepness only after the site named in
+  `tools/resorts/<id>.json` (`web`) was opened, or was found refusing or dead, and that is written beside the rating in
+  `tools/official/<id>.json` (`source` and `unconfirmed`): opened and no level found, refused, dead, or not read. "No source"
+  without that is not enough. On 2026-12-24 Tanay was a level or two too easy on 14 of 19 runs although its own site was open
+  all the time. What was opened and when: `tools/bulk/own-site-opened.md`.
+
 How many mountains are checked: count `checked` in `public/data/index.json`. The app says "not yet checked against the
 resort's own list" for the others.
 

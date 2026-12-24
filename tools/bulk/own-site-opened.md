@@ -1,0 +1,246 @@
+# Was the resort's own site opened?
+
+Made 2026-12-24 (tools and fetch history of the hand-check session, and the notes in `hand-check-priority.md`), after Tanay: a whole
+mountain was a level or two too easy although its own site was open all the time. The table holds every live mountain without a complete
+ratings file (224 of 1,346). "When" is the last fetch in that session's own command history; a result "noted" comes from an older note without a time.
+The web address is the one in `tools/resorts/<id>.json`. A run may be raised for steepness only after that site was opened, or was found refusing or dead
+(`docs/TRAIL_RATINGS.md`). The sites never opened are being read now, A to R first by mountain size and steep easy runs; this table is updated as they are done.
+
+| Result | Mountains |
+| --- | --- |
+| NEVER OPENED | 67 |
+| opened, no levels | 47 |
+| refused | 38 |
+| levels read | 28 |
+| no address | 26 |
+| dead | 12 |
+| waits for the owner | 4 |
+| wrong address | 1 |
+| opened, not finished | 1 |
+
+| Mountain | Address in our config | Ratings file | Own site opened: when | Result | Note |
+| --- | --- | --- | --- | --- | --- |
+| Beijing Yuyang International (`beijing-yuyang-international`) | www.yuyangski.com.cn/ | none | - | NEVER OPENED | never opened |
+| Fox Hill (`fox-hill`) | www.foxhill.org/ | none | - | NEVER OPENED | never opened; another address was tried: no answer |
+| Gålå Alpinsenter (`gala-alpinsenter`) | www.gala-alpin.no/ | none | - | NEVER OPENED | never opened |
+| Geihoku Kokusai (`geihoku-kokusai`) | geihokukokusai.jp/ | none | - | NEVER OPENED | never opened; the operator no longer lists it: perhaps not operating |
+| Greenpia Onuma (`greenpia-onuma`) | www.gp-onuma.com/winter/ | none | - | NEVER OPENED | never opened; another address was tried: no answer |
+| Hochfelln (`hochfelln`) | www.hochfellnseilbahn.de/ | none | - | NEVER OPENED | never opened; another address was tried: a mountain restaurant |
+| Hochlitten-Riefensberg (`hochlitten-riefensberg`) | www.skilifte-hochlitten.com/ | none | - | NEVER OPENED | never opened; another address was tried: a restaurant |
+| Immenstadt (`immenstadt`) | www.mittagbahn.de/ | none | - | NEVER OPENED | never opened; another address was tried: a web page instead of robots.txt |
+| Javorinka (`javorinka`) | www.cicmany-ski.sk/ | none | - | NEVER OPENED | never opened; another address was tried: no answer |
+| Kartepe (`kartepe`) | turizm.kartepe.bel.tr/ne-nerede-d/0/136/kartepe-kayak-merkezi | none | - | NEVER OPENED | never opened |
+| Ski Králičák (`kralicak`) | www.mujkralicak.cz/ | none | - | NEVER OPENED | never opened; another address was tried: refuses us |
+| Litmanová (`litmanova`) | litmanovaresort.sk/ | none | - | NEVER OPENED | never opened; another address was tried: the municipality only |
+| Ljosland skisenter (`ljosland-skisenter`) | ljoslandinfo.no/skisenter | none | - | NEVER OPENED | never opened; another address was tried: refuses us |
+| Macugnaga - Moro (`macugnaga-moro`) | macugnagamonterosaski.com/ | partial | - | NEVER OPENED | never opened |
+| Ski Makov (`makov`) | www.skimakov.sk/ | none | - | NEVER OPENED | never opened |
+| Manganui (`manganui`) | www.skitaranaki.co.nz/ | none | - | NEVER OPENED | never opened; another address was tried: refuses us |
+| Maple Ski Ridge (`maple-ridge`) | www.mapleskiridge.com/ | none | - | NEVER OPENED | never opened |
+| Minenohara Kogen (`minenohara-kogen`) | minenoharakogen.com/ | none | - | NEVER OPENED | never opened |
+| Mount Dobson Ski Field (`mount-dobson-field`) | mtdobson.co.nz | none | - | NEVER OPENED | never opened |
+| New Greenpia Tsunan (`new-greenpia-tsunan`) | www.new-greenpia.com/ | none | - | NEVER OPENED | never opened |
+| Novinki (`novinki`) | www.novinki-nn.ru/ | none | - | NEVER OPENED | never opened |
+| Nový Hrozenkov - Vranča (`novy-hrozenkov-vranca`) | www.vranca.cz/ | none | - | NEVER OPENED | never opened |
+| Nowa Osada (`nowa-osada`) | www.nowaosada.pl/ | none | - | NEVER OPENED | never opened |
+| Oguna Hotaka (`oguna-hotaka`) | ognahotaka.jp/ | none | - | NEVER OPENED | never opened; its map with levels was found on k-hotaka.jp today: read next |
+| Olos (`olos`) | www.laplandhotels.com/en/ski-resorts/olos-ski-resort | none | - | NEVER OPENED | never opened; another address was tried: refuses us |
+| Osa (`osa`) | osaski.co.jp/ | none | - | NEVER OPENED | never opened |
+| Pallas Ski Resort, Hiihtokeskus Pallas (`pallas-hiihtokeskus-pallas`) | www.laplandhotels.com/en/ski-resorts/pallas-ski-resort | none | - | NEVER OPENED | never opened |
+| Rein in Taufers - Riva di Tures, Rein in Taufers, Riva di Tures (`rein-in-taufers-riva-di-tures-rein-in-ta`) | www.ahrntal.com/de/winterurlaub-im-ahrntal/skigebiete/skigebiet-rein-in-taufers.html | none | - | NEVER OPENED | never opened |
+| Jundushan Ski Resort (`resort-beijing-050860`) | www.bjski.com.cn/ | none | - | NEVER OPENED | never opened |
+| Cuiyunshan Galaxy (`resort-hebei-aad9d1`) | www.hblvt.com/system/2023/09/14/030249838.shtml | none | - | NEVER OPENED | never opened |
+| Duolemeidi Ski Resort (`resort-hebei-d6b4a4`) | www.saibeiski.com/ | none | - | NEVER OPENED | never opened |
+| Kamenny Mys (`resort-khanty-mansi`) | www.skikm.ru/ | none | - | NEVER OPENED | never opened |
+| Plai (`resort-lviv`) | plaj.at.ua/ | none | - | NEVER OPENED | never opened |
+| Mamison (`resort-north-ossetia-alania`) | mamison-resort.ru/ | none | - | NEVER OPENED | never opened |
+| Xiling Snow Mountain (`resort-sichuan-75041c`) | www.xiling.cn/ | none | - | NEVER OPENED | never opened |
+| Nechkino Ski Resort (`resort-udmurt`) | www.nechkino.ru/ | none | - | NEVER OPENED | never opened |
+| Silk Road (`resort-xinjiang-uyghur-1d4e49`) | www.silkroadresort.com/ | none | - | NEVER OPENED | never opened |
+| Rhemes - Notre Dame (`rhemes-notre-dame`) | rhemesvacanze.it/ | none | - | NEVER OPENED | never opened |
+| Rucaski (`rucaski`) | rucaski.com/ | none | - | NEVER OPENED | never opened |
+| Saint Grée di Viola (`saint-gree-di-viola`) | stgree.net/ | none | - | NEVER OPENED | never opened |
+| Saint-Hilaire-du-Touvet (`saint-hilaire-du-touvet`) | www.station-ski-saint-hilaire.fr | none | - | NEVER OPENED | never opened |
+| San Vigilio (`san-vigilio`) | www.vigiljoch.com/ | none | - | NEVER OPENED | never opened; another address was tried: no connection |
+| Area Sciistica Ventasso Laghi (`sciistica-ventasso-laghi`) | stazione-sciistica-ventasso-laghi.webnode.it/ | none | - | NEVER OPENED | never opened |
+| Area Scistica Zum Zeri (`scistica-zum-zeri`) | www.zumzeri.net/ | none | - | NEVER OPENED | never opened |
+| Severní svahy (`severni-svahy`) | cervenohorskesedlo.eu/ | none | - | NEVER OPENED | never opened |
+| Shiga Kogen Ichinose Family (`shiga-kogen-ichinose-family`) | www.shigakogen.gr.jp/ | none | - | NEVER OPENED | never opened |
+| Shinshu-Matsumoto Nomugitoge (`shinshu-matsumoto-nomugitoge`) | www.gakutoresort.jp/ | none | - | NEVER OPENED | never opened |
+| Shirakaba Kogen Kokusai Ski (`shirakaba-kogen-kokusai`) | shirakaba-ski.jp/ | none | - | NEVER OPENED | never opened |
+| Shirakabako Royal Hill (`shirakabako-royal-hill`) | royalhill.co.jp/ | none | - | NEVER OPENED | never opened |
+| Skagahøgdi skisenter (`skagahgdi-skisenter`) | skagahogdi.no/ | none | - | NEVER OPENED | never opened |
+| Skiareál Kunčice (`skiareal-kuncice`) | skikuncice.cz | none | - | NEVER OPENED | never opened |
+| Skiarena Fačkovské sedlo (`skiarena-fackovske-sedlo`) | www.skiarena-fackovskesedlo.sk/ | none | - | NEVER OPENED | never opened |
+| Snowcruse ONZE (`snowcruse-onze`) | onze.jp/ | none | - | NEVER OPENED | never opened |
+| Snowland (`snowland`) | snowlandutah.weebly.com/ | none | - | NEVER OPENED | never opened |
+| Solheisen (`solheisen`) | www.hemsedal.com/no/Aktiviteter/Vinteraktiviteter/Solheisen-Skisenter/ | none | - | NEVER OPENED | never opened |
+| Storklinten (`storklinten`) | www.storklinten.se/ | none | - | NEVER OPENED | never opened |
+| Șureanu (`sureanu`) | www.sureanu.com/ | none | - | NEVER OPENED | never opened |
+| Svanstein (`svanstein`) | www.facebook.com/svansteinskise/ | partial | - | NEVER OPENED | never opened |
+| Sveitsin Hiihtokeskus (`sveitsin-hiihtokeskus`) | sveitsinhiihtokeskus.fi/ | none | - | NEVER OPENED | never opened |
+| Takamine Mountain Park (`takamine-mountain-park`) | www.asama2000.com/ | none | - | NEVER OPENED | never opened |
+| Thaler Höhe (`thaler-hohe`) | www.thaler-hoehe.de/ | none | - | NEVER OPENED | never opened |
+| Tuutari-park (`tuutari-park`) | www.tyytari.ru/ | none | - | NEVER OPENED | never opened |
+| Val d'Aveto (`val-d-aveto`) | www.montebue.com/ | none | - | NEVER OPENED | never opened |
+| Vernár - Studničky (`vernar-studnicky`) | vernar-studnicky.com/ | none | - | NEVER OPENED | never opened |
+| YAMABOKU Wild Snow Park (`yamaboku-wild-snow-park`) | yamaboku.co.jp/ | none | - | NEVER OPENED | never opened; another address was tried: refuses us |
+| Žacléř - Arrakis (`zacler-arrakis`) | www.skizacler.com/ | none | - | NEVER OPENED | never opened |
+| Zinkenlifte – Dürrnberg (Hallein) (`zinkenlifte-durrnberg-hallein`) | www.duerrnberg.at | none | - | NEVER OPENED | never opened |
+| Katashina Ogna Hotaka Snow (`katashina-ogna-hotaka-snow`) | - | partial | - | wrong address | the address in our config was that of oguna-hotaka and is taken out; its own site is not known |
+| Les Entremonts (`les-entremonts`) | www.entremonts.fr/ | none | 2026-12-24 | opened, not finished | opened, piste plan not read yet |
+| Mont Habitant (`mont-habitant`) | www.monthabitant.com | partial | - | waits for the owner | noted: waits for the owner (group C) |
+| Mont Orignal (`mont-orignal`) | www.montorignal.com | none | - | waits for the owner | noted: waits for the owner (group C) |
+| Ski Saint-Bruno (`saint-bruno`) | skisaintbruno.ca/ | partial | - | waits for the owner | noted: waits for the owner (group C) |
+| Síaréna Vibe Park (`siarena-vibe-park`) | siarena.hu/ | partial | - | waits for the owner | noted: waits for the owner |
+| Beijing Huaibei International (`beijing-huaibei-international`) | - | none | - | no address | no web address in our config |
+| Budor skitrekk (`budor-skitrekk`) | - | none | - | no address | no web address in our config |
+| Grand Sunpia Inawashiro (`grand-sunpia-inawashiro`) | - | none | - | no address | no web address in our config |
+| Klimpfjällsbackarna (`klimpfjallsbackarna`) | - | none | - | no address | no web address in our config |
+| Macugnaga - Belvedere (`macugnaga-belvedere`) | - | none | - | no address | no web address in our config |
+| Meråker alpinsenter (`meraker-alpinsenter`) | - | partial | - | no address | no web address in our config |
+| Mont Saxonnex (`mont-saxonnex`) | - | none | - | no address | no web address in our config |
+| Nad Nádražím - Belveder (`nad-nadrazim-belveder`) | - | none | - | no address | no web address in our config |
+| Polytech ski resort (`polytech`) | - | partial | - | no address | no web address in our config |
+| Beijing Xishan (`resort-beijing-343375`) | - | none | - | no address | no web address in our config |
+| Laiyuan Qishan Ski Resort (`resort-hebei-b2201b`) | - | none | - | no address | no web address in our config |
+| Jinshanling (`resort-hebei-c5960e`) | - | none | - | no address | no web address in our config |
+| Yabuli Sun Mountain (`resort-heilongjiang-c1de4b`) | - | partial | - | no address | no web address in our config |
+| Songding (`resort-henan`) | - | none | - | no address | no web address in our config |
+| Mazongshan (`resort-inner-mongolia-07484f`) | - | none | - | no address | no web address in our config |
+| Tiandingshan (`resort-jilin-8ee1c9`) | - | none | - | no address | no web address in our config |
+| Datong Wanlong Baidengshan (`resort-shanxi`) | - | none | - | no address | no web address in our config |
+| Qiangrengu Ski Resort (`resort-sichuan-4bed4a`) | - | partial | - | no address | no web address in our config |
+| Saas-Almagell - Furggstalden/Heidbodme (`saas-almagell-furggstalden-heidbodme`) | - | partial | - | no address | no web address in our config |
+| Saint-Cergue (`saint-cergue`) | - | none | - | no address | no web address in our config |
+| Salla (`salla`) | - | none | - | no address | no web address in our config |
+| Skalanka (`skalanka`) | - | none | - | no address | no web address in our config |
+| Skiareál Novako (`skiareal-novako`) | - | none | - | no address | no web address in our config |
+| Skilift Altenberg (`skilift-altenberg`) | - | none | - | no address | no web address in our config |
+| Sonnenbühl (`sonnenbuhl`) | - | none | - | no address | no web address in our config |
+| Stavtjorn Alpin Aksjeselskap (`stavtjorn-alpin-aksjeselskap`) | - | partial | - | no address | no web address in our config |
+| Yawata Highland 191 (`191-yawata-highland-191`) | yawata191.com/ | partial | - | levels read | noted: a part of the runs read |
+| 3-5 Pigadia (`3-5-3-5-pigadia`) | - | partial | - | levels read | list and run map read (35pigadia.com) |
+| Ådneram Skitrekk (`adneram-skitrekk`) | www.aadneram-skitrekk.no/ | none | - | dead | noted: does not answer |
+| Altay Alps (`altay-alps`) | alps.altay.kz/ | partial | 2026-12-24 | levels read | levels read, copy live |
+| Amden Arvenbüel (`amden-arvenbuel`) | www.amden-weesen.ch/winter/skigebiet-amden | partial | - | levels read | noted: a part of the runs read |
+| Amihari Onsen (`amihari-onsen`) | qkamura.or.jp/iwate/ski/ | partial | 2026-12-24 | refused | robots.txt refuses us, or a web page in its place |
+| Ankogel Mallnitz (`ankogel-mallnitz`) | www.ankogel-ski.at/ | none | 2026-12-24 | refused | the map or list lies on a host, folder or viewer closed to us |
+| Ski areál Kyčerka (`areal-kycerka`) | www.resortkycerka.cz/ski-areal-kycerka/ | partial | - | levels read | noted: a part of the runs read |
+| Ski areál Přemyslov (`areal-premyslov`) | www.skipremyslov.cz/ | partial | - | levels read | noted: a part of the runs read |
+| Arena Platoș (`arena-platos`) | paltinisarena.ro/ | none | - | opened, no levels | noted: map without a level key, or a list without levels |
+| Ascou (`ascou`) | www.ascou.ski/ | partial | - | levels read | noted: a part of the runs read |
+| Ski base Chunkurchak (`base-chunkurchak`) | www.chunkurchak.kg/ | none | 2026-12-24 | refused | robots.txt refuses us, or a web page in its place |
+| Bortelid Skisenter (`bortelid-skisenter`) | www.bortelid.no/skisenter | none | 2026-12-24 | refused | the map or list lies on a host, folder or viewer closed to us |
+| Bublava (`bublava`) | www.bublava.cz/ | none | - | dead | noted: does not answer |
+| Ski Center Brezovica (`center-brezovica`) | www.brezovica-ski.net/ | none | 2026-12-24 | dead | no answer, or the address is no longer the resort's |
+| Ski centrum Drozdovo (`centrum-drozdovo`) | drozdovo.eu/ski-centrum | partial | 2026-12-24 | refused | robots.txt refuses us, or a web page in its place |
+| Cerkno (`cerkno`) | www.hotel-cerkno.com/sl/smucisce | none | - | refused | noted: the site refuses automated clients |
+| Chaillol, Chalhòl (`chaillol-chalhol`) | www.champsaur-valgaudemar.com/decouvrir/les-stations/chaillol/ | partial | 2026-12-23 | levels read | only part of the runs has a level there |
+| Dalirnir tveir (`dalirnir-tveir`) | www.dalirnir.is/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
+| Degersheim (`degersheim`) | www.skilift-degersheim.ch | none | 2026-12-23 | refused | robots.txt refuses us, or a web page in its place |
+| Divisadero (Formerly Cerro El Fraile) (`divisadero-formerly-cerro-el-fraile`) | www.instagram.com/cerroelfraile/?hl=es | partial | - | dead | noted: does not answer |
+| Dry Hill (`dry-hill`) | skidryhill.com/ | none | - | opened, no levels | noted: no trail map or run list there |
+| Echo Valley (`echo-valley-nagano-prefecture`) | www.echovalley.co.jp/ | none | 2026-12-23 | dead | no answer, or the address is no longer the resort's |
+| Edelweis (`edelweis`) | www.edelweis-kam.ru/ | partial | 2026-12-24 | refused | the map or list lies on a host, folder or viewer closed to us |
+| Elatohori (`elatohori`) | www.elatohori-ski.gr/ | partial | 2026-12-23 | dead | no answer, or the address is no longer the resort's |
+| Embergeralm (`embergeralm`) | www.embergeralm.info/ | partial | 2026-12-24 | refused | the map or list lies on a host, folder or viewer closed to us |
+| Eschenlohe auf der Rieder (`eschenlohe-auf-der-rieder`) | www.eschenlohe.de/ | none | 2026-12-23 | opened, no levels | no level per run on the site |
+| Fajtův kopec (`fajtuv-kopec`) | www.skivm.cz/ | none | - | opened, no levels | noted: map without a level key, or a list without levels |
+| Fanpark Bobrovy Log (`fanpark-bobrovy-log`) | bobrovylog.ru/ | none | 2026-12-24 | refused | the map or list lies on a host, folder or viewer closed to us |
+| Fideriser Heuberge (`fideriser-heuberge`) | www.heuberge.ch/ | none | 2026-12-23 | refused | robots.txt refuses us, or a web page in its place |
+| Figura Praděd (`figura-praded`) | www.figura.cz/ski-areal-praded/sjezdove-lyzovani/ | none | 2026-12-23 | dead | no answer, or the address is no longer the resort's |
+| Gausta skisenter (`gausta-skisenter`) | www.gausta.com/en-US/gausta-skisenter/ | partial | 2026-12-24 | opened, no levels | no level per run on the site |
+| Großeck-Speiereck (`groeck-speiereck`) | www.grosseck-speiereck.at/ | partial | 2026-12-24 | levels read | only part of the runs has a level there |
+| Großer Arber, Velký Javor (`groer-arber-velky-javor`) | www.arber.de/ | none | - | refused | noted: levels only in Intermaps, behind a closed folder or a failing certificate |
+| Gröllerkopf-Übersaxen (`grollerkopf-ubersaxen`) | www.uebersaxen.at/Schilift_Groellerkopf | none | 2026-12-23 | opened, no levels | no level per run on the site |
+| Grong skisenter (`grong-skisenter`) | www.grongfri.no/ | none | - | opened, no levels | noted: no trail map or run list there |
+| Gulmarg (`gulmarg`) | skigulmarg.com/ | partial | 2026-12-24 | opened, no levels | no level per run on the site |
+| Hagenberg (`hagenberg`) | www.skilifte-hagenberg.at | none | 2026-12-24 | opened, no levels | no level per run on the site |
+| Hakusan Senjo Onsen Seymour (`hakusan-senjo-onsen-seymour`) | sam-hakusan.com/seymour/ | partial | 2026-12-24 | levels read | levels read, guess mark taken off by a copy |
+| Heutal (`heutal`) | www.natursport-heutal.at/ | partial | 2026-12-24 | opened, no levels | no level per run on the site |
+| Hida Funayama Snow Resort Arkopia (`hida-funayama-snow-arkopia`) | www.mugen.click/ | none | - | opened, no levels | noted: closed for good |
+| Hillberg (`hillberg`) | jberlife.com/Hillberg/ | none | - | opened, no levels | noted: no trail map or run list there |
+| Hyland Hills (`hyland-hills`) | www.threeriversparks.org/location/hyland-hills-ski-area | none | - | refused | noted: the site refuses automated clients |
+| Kandersteg (`kandersteg`) | www.oeschinensee.ch/ | partial | 2026-12-23 | levels read | levels read, live agrees |
+| Kasprowy Wierch (`kasprowy-wierch`) | www.pkl.pl/kasprowy-wierch/kasprowy.html | none | - | refused | noted: levels only in Intermaps, behind a closed folder or a failing certificate |
+| Kirpichiki (`kirpichiki`) | www.edelweis-kam.ru/ | none | 2026-12-24 | refused | the map or list lies on a host, folder or viewer closed to us |
+| Krasnaya Glinka (`krasnaya-glinka`) | glksok.ru/ | none | 2026-12-23 | opened, no levels | no level per run on the site |
+| Kusatsu Onsen (`kusatsu-onsen`) | www.932-onsen.com/winter/ | none | - | refused | noted: the site refuses automated clients |
+| La Poya (Chamonix) (`la-poya-chamonix`) | en.chamonix.com/activities/winter/skiing-in-chamonix-mont-blanc-valley/list-of-ski-areas/la-poya-ski-resort | none | - | refused | noted: levels only in Intermaps, behind a closed folder or a failing certificate |
+| La Quillane (`la-quillane`) | www.laquillane.fr/ | none | 2026-12-23 | opened, no levels | no level per run on the site |
+| Le Chazelet (`le-chazelet`) | www.chazelet.com/ | partial | - | levels read | noted: a part of the runs read |
+| Lecht 2090 (`lecht-2090`) | www.lecht.co.uk/ | none | - | refused | noted: the site refuses automated clients |
+| Leysin (`leysin`) | leysin.ch/ | partial | - | levels read | noted: a part of the runs read |
+| Liftanlagen Oberwilhams (`liftanlagen-oberwilhams`) | www.skilift-wilhams.de/ | partial | 2026-12-24 | opened, no levels | no level per run on the site |
+| Little Ski Hill (`little-hill`) | payettelakesskiclub.org/pages/little-ski-hill | none | 2026-12-23 | opened, no levels | no level per run on the site |
+| Long Lake (`long-lake`) | www.thorhildcounty.com/Community/Discover-Thorhild-County/Attractions/ArtMID/550/ArticleID/24/Long-Lake-Ski-Area | none | 2026-12-23 | refused | the map or list lies on a host, folder or viewer closed to us |
+| Lus la Jarjatte (`lus-la-jarjatte`) | www.lesstationsdeladrome.fr/stations/lus-la-jarjatte/ | partial | - | levels read | noted: a part of the runs read |
+| Ski Malenovice (`malenovice`) | skimalenovice.cz/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
+| Megahiraonsen Megahira (`megahiraonsen-megahira`) | www.megahira.co.jp/ | none | 2026-12-24 | levels read | levels read, live agrees |
+| Mizuho Highland (`mizuho-highland`) | www.mizuhohighland.com/ | none | 2026-12-24 | dead | no answer, or the address is no longer the resort's |
+| Mladé Buky (`mlade-buky`) | mladebuky.cz/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
+| Mönichkirchen - Mariensee (`monichkirchen-mariensee`) | www.erlebnisalm.com | none | 2026-12-24 | refused | the map or list lies on a host, folder or viewer closed to us |
+| Mount Hermon ski resort (`mount-hermon-centro-de-esqui-monte-hermo`) | skihermon.co.il/ | partial | 2026-12-24 | refused | robots.txt refuses us, or a web page in its place |
+| Mount Lemmon Ski Valley (`mount-lemmon-valley`) | www.skithelemmon.com/ | none | - | opened, no levels | noted: no trail map or run list there |
+| Mount Lyford Alpine (`mount-lyford-alpine`) | www.mtlyford.co.nz/ | partial | 2026-12-24 | opened, no levels | no level per run on the site |
+| Mt. T (`mt-t`) | tanigawadake-joch.com/mt-t/ | partial | 2026-12-24 | levels read | levels read, live agrees |
+| Nagyvillám Sípálya Visegrád (`nagyvillam-sipalya-visegrad`) | www.visegradsipalya.hu/ | none | 2026-12-24 | refused | robots.txt refuses us, or a web page in its place |
+| Nalovardo (`nalovardo`) | nalovardo.se/ | none | - | levels read | noted: numbered map with levels, never matched by position |
+| Nayoro Piyashiri (`nayoro-piyashiri`) | www.nayoro.co.jp/piyashiri/ | partial | 2026-12-24 | levels read | levels read, copy live |
+| Skigebiet Oberwiesenthal (`oberwiesenthal`) | www.fichtelberg-ski.de/ | none | - | levels read | noted: the resort list has numbers and colours, they fit |
+| Ofterschwang/​Gunzesried (`ofterschwang-gunzesried`) | go-ofterschwang.de/ | none | 2026-12-24 | refused | the map or list lies on a host, folder or viewer closed to us |
+| Oi-Qaragai (`oi-qaragai`) | aqtas.oiqaragai.com/ | partial | 2026-12-24 | opened, no levels | no level per run on the site |
+| Okunakayamakogen (`okunakayamakogen`) | www.okunakayamakogen.jp/ | none | 2026-12-24 | refused | the map or list lies on a host, folder or viewer closed to us |
+| Okutadami Maruyama (`okutadami-maruyama`) | www.okutadami.co.jp/ | partial | 2026-12-24 | levels read | levels read, guess mark taken off by a copy |
+| Owani Onsen Ski Resort International Area (`owani-onsen-international`) | www.owani-ski.com/w/ | partial | 2026-12-24 | levels read | levels read, copy live |
+| Paljakan matkailu- ja hiihtokeskus (`paljakan-matkailu-ja-hiihtokeskus`) | www.paljakka.fi/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
+| Passo Stelvio - Stilfserjoch (`passo-stelvio-stilfserjoch`) | passostelvio.eu/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
+| Patscherkofel Ski (`patscherkofel`) | www.patscherkofelbahn.at/ | partial | 2026-12-24 | levels read | only part of the runs has a level there |
+| Peuramaa (`peuramaa`) | www.peuramaa.fi/ | none | 2026-12-24 | refused | the map or list lies on a host, folder or viewer closed to us |
+| Pheonix Park (`pheonix-park`) | phoenixhnr.co.kr/page/main/pyeongchang | none | - | refused | noted: the site refuses automated clients |
+| Pitztaler Gletscher (`pitztaler-gletscher`) | www.pitztaler-gletscher.at/ | none | - | refused | noted: the run table is possibly fed by Intermaps, not used |
+| Pontechianale (`pontechianale`) | pontechianalesci.it/ | partial | 2026-12-24 | levels read | only part of the runs has a level there |
+| Porters (`porters`) | portersalpineresort.com/ | partial | 2026-12-24 | refused | the map or list lies on a host, folder or viewer closed to us |
+| Radstadt - Altenmarkt (`radstadt-altenmarkt`) | www.altenmarkt-zauchensee.at/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
+| Raggal (`raggal`) | www.skilifte-raggal.com/ | partial | 2026-12-24 | dead | no answer, or the address is no longer the resort's |
+| Rathvel (`rathvel`) | www.rathvel.ch/hiver/index | none | 2026-12-24 | opened, no levels | no level per run on the site |
+| Rieseralm (`rieseralm`) | www.rieseralm.at/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
+| Riesneralm - Donnersbachwald (`riesneralm-donnersbachwald`) | www.riesneralm.at/ | partial | 2026-12-22 | refused | the map or list lies on a host, folder or viewer closed to us |
+| Rittner Horn - Corno del Renon (`rittner-horn-corno-del-renon`) | www.ritten.com/en/1500-rittner-horn | none | 2026-12-24 | opened, no levels | no level per run on the site |
+| Sainte-Anne la Condamine (`sainte-anne-la-condamine`) | www.sainte-anne.com | partial | 2026-12-24 | refused | robots.txt refuses us, or a web page in its place |
+| Sarn Heinzenberg (`sarn-heinzenberg`) | viamala.ch/de/informieren/destination/heinzenberg/sarn.html | none | 2026-12-24 | opened, no levels | no level per run on the site |
+| Schuttannen (`schuttannen`) | www.sv-hohenems.at/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
+| Shiga Kogen Yokoteyama (`shiga-kogen-yokoteyama`) | snoway.jp/gelande/10556/ | none | - | refused | noted: the site refuses automated clients |
+| Sirdal Skisenter (`sirdal-skisenter`) | sirdal-skisenter.no/ | partial | 2026-12-24 | dead | no answer, or the address is no longer the resort's |
+| Skálafell (`skalafell`) | www.kr.is/skidi/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
+| Skeikampen (`skeikampen`) | skeikampen.no/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
+| Skiareál Klínovec (`skiareal-klinovec`) | klinovec.cz/ | none | - | refused | noted: the site refuses automated clients |
+| Skiareál Olešnice v Orlických horách (`skiareal-olesnice-v-orlickych-horach`) | www.skiolesnice.cz/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
+| Skiwelt Schöneck (`skiwelt-schoneck`) | schoeneck-vogtland.de/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
+| Sonntag Stein (`sonntag-stein`) | www.seilbahnen-sonntag.at/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
+| Spring Mountain (`spring-mountain`) | springmountainadventures.com/ | none | 2026-12-24 | refused | robots.txt refuses us, or a web page in its place |
+| Stafdalur (`stafdalur`) | www.stafdalur.is/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
+| Sun Valley - Dollar Mountain (`sun-valley-dollar-mountain`) | www.sunvalley.com/ | partial | 2026-12-24 | levels read | only part of the runs has a level there |
+| Sunnmørsalpane Skiarena Fjellseter (`sunnmrsalpane-skiarena-fjellseter`) | www.sunnmorsalpane.no/ | partial | 2026-12-24 | opened, no levels | no level per run on the site |
+| Tanay (`tanay`) | tanay42.ru/mountains | partial | 2026-12-24 | levels read | levels read, copy live |
+| Tegelbergbahn (`tegelbergbahn`) | www.tegelbergbahn.de | none | 2026-12-24 | refused | robots.txt refuses us, or a web page in its place |
+| Tengendai Kogen (`tengendai-kogen`) | www.tengendai.jp/ | none | - | opened, no levels | noted: no trail map or run list there |
+| Teton Pass (`teton-pass`) | www.skitetonmt.com/ | partial | 2026-12-24 | refused | the map or list lies on a host, folder or viewer closed to us |
+| Tiffindell (`tiffindell`) | tiffindell.co.za/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
+| Tottis Vigla (`tottis-vigla`) | vigla-ski.com/ | partial | 2026-12-24 | refused | the map or list lies on a host, folder or viewer closed to us |
+| Turufjell Skisenter (`turufjell-skisenter`) | www.turufjell.no/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
+| Tyin-Filefjell (`tyin-filefjell`) | www.tyinfilefjell.no/ski/skisenter/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
+| Tylicz-Ski (`tylicz`) | tylicz.ski/ | none | 2026-12-24 | refused | robots.txt refuses us, or a web page in its place |
+| Unterberg (`unterberg`) | www.schigebiet-unterberg.at/ | partial | 2026-12-24 | opened, no levels | no level per run on the site |
+| Utah Olympic Park (`utah-olympic-park`) | utaholympiclegacy.org/location/utah-olympic-park/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
+| Vallåsen (Hallandsås) (`vallasen-hallandsas`) | skivallasen.se/ | partial | 2026-12-24 | levels read | only part of the runs has a level there |
+| Volda skisenter (`volda-skisenter`) | www.voldaskisenter.no/ | none | 2026-12-24 | refused | the map or list lies on a host, folder or viewer closed to us |
+| Vrådal Panorama (`vradal-panorama`) | alpin.no/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
+| Wakasa Hyonosen Ski Resort (`wakasa-hyonosen-wakasa-hyonosen-suki-ba`) | www.hyounosen.co.jp/ | partial | 2026-12-24 | opened, no levels | no level per run on the site |
+| Wintersport Arena Holzelfingen (`wintersport-arena-holzelfingen`) | www.wintersport-arena.com | partial | 2026-12-24 | dead | no answer, or the address is no longer the resort's |
+| Wolf Creek (`wolf-creek`) | wolfcreekski.com/ | partial | - | levels read | noted: a part of the runs read |
+| Wolzenalp (`wolzenalp`) | wolzenalp.ch/de/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
+| Woodward (`woodward`) | www.woodwardparkcity.com/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
+| Zadní Telnice (`zadni-telnice`) | skilifte-telnice.de/ | none | 2026-12-24 | dead | no answer, or the address is no longer the resort's |
+| Zöblen-Schattwald (`zoblen-schattwald`) | www.tannheimertal.com/ | partial | 2026-12-24 | levels read | levels read, live agrees |

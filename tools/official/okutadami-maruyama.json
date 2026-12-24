@@ -1,11 +1,13 @@
 {
- "source": "none: only the pieces in way_ratings, from OpenStreetMap's own two levels",
- "fetched": "2026-12-23",
+ "source": "the resort's own winter map and typed list on www.okutadami.co.jp, read 2026-12-24 (robots.txt answers 404); 627205976 from OpenStreetMap's two levels",
+ "fetched": "2026-12-24",
  "scheme": "colour",
  "runs": {},
- "partial": "only the pieces named in way_ratings; no other rating was checked",
+ "partial": "only the pieces named in way_ratings are settled",
  "way_ratings": {
-  "627205976": 3
+  "627205976": 3,
+  "627205978": 0,
+  "627205972": 2
  },
  "changes": [
   {
@@ -19,7 +21,7 @@
   }
  ],
  "unconfirmed": {
-  "627205976": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries"
+  "627205976": "green on the resort's map (course D), but black by the harder of the two levels its name carries; two levels easier needs a second source of the resort"
  },
- "way_ratings_note": "2026-12-23: Course D 627205976 1088 m: OpenStreetMap gives one run name two levels and nothing we may read settles it, so the easier piece takes the harder level and is shown as a guess."
+ "way_ratings_note": "2026-12-23: Course D 627205976 1088 m: OpenStreetMap gives one run name two levels and nothing we may read settles it, so the easier piece takes the harder level and is shown as a guess. 2026-12-24: 627205978 is green on the resort's map and list. 627205972 (course C) is green on the map but intermediate in the text: the harder counts."
 }
