@@ -2,6 +2,13 @@
  "source": "Snowmass 2026-27 trail map (skimap.org/skimaps/view/49176), read by hand from 400 dpi tiles 2026-11-23; checked 2026-12-22 against the resort's own 2026-27 map PDF (aspensnowmass.com, 2627snowmass-map-layeredfinalweb-1.pdf, made 2026-11-24) and its grooming list (aspensnowmass.com GroomingReport feed, mountain=Snowmass); West I and West II are the list's 'West 1 & 2' (extreme) and the map's 'WEST I & II'",
  "fetched": "2026-12-22",
  "runs": {
+  "Upper Ladder": 3,
+  "Glade One": 3,
+  "Glade Two": 3,
+  "Glade Three": 3,
+  "Waters": 3,
+  "Weird Woods": 3,
+  "Strawberry Patch": 3,
   "A-Line": 2,
   "AMF": 3,
   "Adams' Avenue": 1,
@@ -183,5 +190,6 @@
    ],
    "kind": "not_on_map"
   }
- }
+ },
+ "runs_note": "Upper Ladder, Glade One to Three, Waters, Weird Woods and Strawberry Patch added 2026-12-24 from the Hanging Valley inset of the resort's own 2026-27 map PDF: all drawn as expert lines (two diamonds on yellow and black). Hanging Valley Exit is the unnamed black line under them, kept as the way out."
 }
