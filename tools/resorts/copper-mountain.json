@@ -112,7 +112,9 @@
   "Snowmaking Primary Pump House",
   "Control Building 1",
   "T11",
-  "Saw Mill Falts"
+  "Saw Mill Falts",
+  "Rocky Mountain Coaster",
+  "Copper Mountain Resort"
  ],
  "way_names": {
   "126245109": "Indian Ridge"
@@ -211,5 +213,15 @@
   "trail:Atlantic Cornice (bottom) -> trail:Triple Zero": "2026-11-23: cornice chute ends at the top of the bowl; terrain falls straight to Triple Zero (227 m)",
   "trail:Pacific Cornice (bottom) -> trail:Spaulding Glades": "2026-11-23: cornice chute ends at the top of the bowl; terrain falls straight to Spaulding Glades (234 m)",
   "trail:So Fine (bottom) -> trail:Spaulding Glades": "2026-11-23: cornice chute ends at the top of the bowl; terrain falls straight to Spaulding Glades (220 m)"
+ },
+ "two_way_lifts": [
+  "American Eagle"
+ ],
+ "two_way_lifts_note": "The resort's uphill access policy (coppercolorado.com/events-activities/uphill-access, read 2026-12-24), winter operations: 'Foot passengers are permitted to upload and download using the American Eagle gondola cabins only'; its foot passenger ticket page: 'Last download: 4:15pm'",
+ "rename": {
+  "Rug Rat": "Rugrat"
+ },
+ "poi_kinds": {
+  "Aerie": "food"
  }
 }

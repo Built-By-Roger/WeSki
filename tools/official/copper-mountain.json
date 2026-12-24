@@ -183,5 +183,9 @@
  "lifts_source": "Copper Mountain winter trail map (skimap.org map 36383, the resort's PDF), lift labels read by hand",
  "lifts_explained": {
   "Glide": "small beginner lift on the resort's map; not in OpenStreetMap (checked 2026-11-22); position unknown: add as extra_lifts when found"
+ },
+ "confirm": {
+  "Central Park": "the resort's Woodward Mountain Parks page (coppercolorado.com, read 2026-12-24) shows it as a park; no run level given",
+  "Family Cross": "the same page: 'Access Woodward Family Cross from the top of American Flyer, off of High Point', low level; no run level given"
  }
 }
