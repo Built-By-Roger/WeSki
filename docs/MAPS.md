@@ -116,6 +116,11 @@ the warning stays on screen at the destination; it is asked again only when the 
 or the closures change. When no lift can be reached at all (a run that ends in a valley, say) it says that instead, with
 the reason `Router.whyNoWayOn` finds: closures alone, the skier's settings (perhaps with closures), or the map itself.
 
+**Steep walks.** A walk inside a route is measured along its line (`Router._steepOn`, steepest 30 m, up or down, walks of
+20 m and more). From 30 degrees on, or 25 with a green limit, the step says so in the list and aloud: "steep walk" when
+the steep part lies on a straight link the build made up, "may be steep in places" when it lies on a mapped path only,
+because the heights beside a building or a road cut can deceive. No way is refused or changed for it.
+
 **Ski joins (#657).** Where a run stops short of the next run or lift, the build adds a straight "ski join" (graph
 edge `k: 'x'`). Directions measure each join on the terrain along its whole line (`Router._joinProfile`: height every
 5 m, climb each way, steepest 30 m as `tools/steepness.py` measures a run) and never treat it as a listed run:
@@ -134,6 +139,10 @@ edge `k: 'x'`). Directions measure each join on the terrain along its whole line
   the only way on for a green skier already sent down those blues; at Sölden a 53 m join of 21° on green run 50
   is no steeper than run 50 itself; and at SkiWelt the 79 m join from the top of Tellerlift Salvista to its practice
   slope reads 28° on the terrain but is the only way down from that practice lift (hence 100 m, not 50 m).
+- The warning about a join comes sooner than its cost: it is told as the easiest level only up to 18°, the next up to 25°,
+  the third up to 35° (`JOIN_TELL_DEG`). These limits change no way: used for choosing the way, they took it from 28 of
+  about 199,000 trips. The warning keeps the name of the level by `JOIN_DEG`; when that is inside the limit it says
+  "a steep link off the marked runs", without a level.
 - The join a skier, a friend or a pin is on is never left out, whatever its length or climb: the route uses it with the
   "above your limit" warning (`here` in `leg`).
 - A run above the limit that a route only touches (under 1 m) is no step and gives no warning.

@@ -1109,4 +1109,9 @@ export default {
   2772: "Jeder Weg von dort zu einem Lift führt über einen Lift oder eine Piste, die als gesperrt markiert ist.",
   2773: "Mit deinen jetzigen Einstellungen und Sperrungen gibt es von dort keinen Weg zu einem Lift.",
   2774: "Achtung: Die App findet von {0} keinen Weg weiter zu einem Lift.",
+  2775: "steiler Fußweg",
+  2776: "kann stellenweise steil sein",
+  2777: "Achtung: steiler Fußweg.",
+  2778: "Dieser Weg kann stellenweise steil sein.",
+  2779: "eine steile Verbindung abseits der markierten Pisten",
 };

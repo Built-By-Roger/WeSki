@@ -1109,4 +1109,9 @@ export default {
   2772: "Todos os caminhos dali até um teleférico usam um teleférico ou uma pista marcados como fechados.",
   2773: "Com as tuas definições e encerramentos atuais, não há caminho dali até um teleférico.",
   2774: "Atenção: a app não encontra caminho de {0} até um teleférico.",
+  2775: "troço a pé íngreme",
+  2776: "pode ser íngreme em alguns pontos",
+  2777: "Atenção: troço a pé íngreme.",
+  2778: "Este caminho pode ser íngreme em alguns pontos.",
+  2779: "uma ligação íngreme fora das pistas marcadas",
 };

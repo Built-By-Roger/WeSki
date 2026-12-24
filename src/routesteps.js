@@ -17,15 +17,18 @@ export function stepLevel(R, s) {
 }
 
 /** What the warnings call the steps above the limit, each once. A join (#657), skied or walked, is not a run: it is
- *  named as a link off the marked runs, with the level its steepness counts as (between two levels, as beside a blue-black
- *  run: the harder). */
-const overNames = (R, over) => [...new Set(over.map((s) => (['join', 'walk'].includes(s.kind)
-  ? `${t('a link off the marked runs')} (${levelName(R, Math.ceil(s.lvl))})` : `${s.name} (${stepLevel(R, s)})`)))].join(', ');
+ *  named as a link off the marked runs, with the level that decides whether it is used (between two levels, as beside a
+ *  blue-black run: the harder). The warning comes sooner than that (JOIN_TELL_DEG): a link inside the limit by that level
+ *  is called steep, without a level. */
+const linkName = (R, lvl, max) => (lvl > max ? `${t('a link off the marked runs')} (${levelName(R, Math.ceil(lvl))})`
+  : t('a steep link off the marked runs'));
+const overNames = (R, over, max) => [...new Set(over.map((s) => (['join', 'walk'].includes(s.kind)
+  ? linkName(R, s.named ?? s.lvl, max) : `${s.name} (${stepLevel(R, s)})`)))].join(', ');
 
 /** Warning text when a route has to use trails above the skier's chosen maximum. fmtDist: metres to text. */
 export function overWarning(R, r, maxDiff, fmtDist) {
   if (!r.over.length) return null;
-  const names = overNames(R, r.over);
+  const names = overNames(R, r.over, maxDiff);
   const dist = fmtDist(r.over.reduce((n, s) => n + s.dist, 0)), lim = levelName(R, maxDiff);
   const later = r.over.filter((s) => !(r.overNow && s === r.steps[0]));
   if (r.overNow && !later.length) return { title: `You're on a trail above your ${lim} limit`, text: `This route gets you off ${names} the quickest way (${dist}), then stays within your limit.` };
@@ -41,7 +44,7 @@ const WAY_ON_MIN = 10;   // metres above the limit: less is where two lines meet
 export function wayOnWarning(R, w, maxDiff, fmtDist) {
   const far = w?.over?.reduce((n, s) => n + s.dist, 0) || 0;
   if (far < WAY_ON_MIN) return null;
-  const names = overNames(R, w.over);
+  const names = overNames(R, w.over, maxDiff);
   const dist = fmtDist(far), lim = levelName(R, maxDiff);
   return {
     title: `The way on from there is above your ${lim} limit`,
@@ -57,4 +60,11 @@ export function noWayOnWarning(why) {
     settings: () => t('With your settings and closures as they are now, there is no way from there to a lift.'),
   }[why];
   return text ? { title: t('No way on from there'), text: text(), none: true } : null;   // none: for the voice, see Guide
+}
+
+/** What a steep walk (Router: step.steepOn) says in the list of steps and aloud, or null. strong: shown as a warning. */
+export function walkNote(s) {
+  if (s.steepOn === 'link') return { text: t('steep walk'), say: t('Caution: steep walk.'), strong: true };
+  if (s.steepOn === 'path') return { text: t('may be steep in places'), say: t('This path may be steep in places.'), strong: false };
+  return null;
 }
