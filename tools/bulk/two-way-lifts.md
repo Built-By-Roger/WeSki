@@ -18,7 +18,7 @@ saas-fee, wispile-gstaad, yuzawa-kogen, zillertal-arena (Rosenalmbahn).
 
 | Mountain | Lift | What we know |
 | --- | --- | --- |
-| 4 Vallées | unnamed cable car 1357862813 | not looked up yet |
+| 4 Vallées | unnamed cable car by Champsec 1357862813 | not the resort's; Le Châble - Verbier and both Médran gondolas already run both ways on the live map |
 | Aletsch Arena | Fiescheralp - Eggishorn 23384640 | the timetable pages read name only the valley lifts |
 | Disentis | Disentis-Caischavedra 27771237, Salins - Cuolm da Vi 639767947 | the operator's pages read do not say it |
 | Rotenflue | Rotenfluebahn 286067653 | hours and ticket pages do not say it |
@@ -35,6 +35,79 @@ saas-fee, wispile-gstaad, yuzawa-kogen, zillertal-arena (Rosenalmbahn).
 | Tarvisio | Monte Lussari 196797673 | only summer prices found; site not reachable from here |
 | Vercorin | Chalais - Vercorin 48517321 | the resort's site refuses us |
 | Zillertal Arena | Karspitzbahn I 1495249505 | "No transport of pedestrians": stays one way |
+
+## Trips that become more than 5 minutes longer (accepted, 2026-12-24)
+
+The rule that skiers able to ski down stay on snow is issue #803 (Mayrhofen: 650 black and expert trips).
+
+Every one of them has less ground above the skier's level than before: that is worth the minutes. Trips from lift top to
+lift bottom, today's router and v1.3.0.
+
+| Mountain | Level | To the lift | Trips | Minutes longer | Less ground above the level | Longest one, from |
+| --- | --- | --- | --- | --- | --- | --- |
+| brixen-plose-plose-di-bressanone-brixen | blue | Randötsch | 2 | 5 to 5 | 3748 to 3748 m | Plosebahn II |
+| brixen-plose-plose-di-bressanone-brixen | green | Randötsch | 1 | 5 to 5 | 3748 to 3748 m | Palmschoß - Plancios |
+| hakuba-iwatake | blue | Chuou Kousoku | 5 | 5.4 to 5.4 | 284 to 284 m | View 2 |
+| hakuba-iwatake | blue | Kamo 1 | 5 | 5.7 to 5.7 | 284 to 284 m | View 2 |
+| hakuba-iwatake | blue | Rai Pair | 5 | 5.4 to 5.4 | 284 to 284 m | View 2 |
+| hakuba-iwatake | green | Chuou Kousoku | 1 | 15.6 to 15.6 | 1572 to 1572 m | Chuou Kousoku |
+| hakuba-iwatake | green | Kamo 1 | 1 | 16.8 to 16.8 | 1572 to 1572 m | Chuou Kousoku |
+| hakuba-iwatake | green | Noah | 1 | 11.7 to 11.7 | 1572 to 1572 m | Chuou Kousoku |
+| hakuba-iwatake | green | Rai Pair | 1 | 15.6 to 15.6 | 1572 to 1572 m | Chuou Kousoku |
+| hochzillertal-hochfugen | blue | Hochzillertal II | 1 | 5.4 to 5.4 | 2052 to 2052 m | Hochzillertal III |
+| hochzillertal-hochfugen | blue (v1.3.0 only) | Hochzillertal II | 5 | 5.1 to 5.1 | 2144 to 2144 m | Telecorde III |
+| hochzillertal-hochfugen | green | Hochzillertal II | 1 | 5.4 to 5.4 | 2052 to 2052 m | Hochzillertal III |
+| hochzillertal-hochfugen | green (v1.3.0 only) | Hochzillertal II | 5 | 5.1 to 5.1 | 2144 to 2144 m | Telecorde III |
+| kronplatz-plan-de-corones-kronplatz-plan | green (v1.3.0 only) | Ried | 5 | 5 to 14.2 | 5621 to 5621 m | Alpen Connecting |
+| murren-schilthorn | blue | Allmendhubel | 7 | 5.6 to 28.8 | 1014 to 2522 m | Kandahar |
+| murren-schilthorn | blue | Allmendhubelbahn | 2 | 14.6 to 14.6 | 1014 to 1014 m | Muttleren |
+| murren-schilthorn | blue | Bergbahn Grütschalp - Mürren (BLM) | 2 | 12.8 to 12.8 | 1014 to 1014 m | Muttleren |
+| murren-schilthorn | blue | Gimmeln | 2 | 13 to 13.1 | 1014 to 1014 m | Kandahar |
+| murren-schilthorn | blue | Gimmelwald – Mürren | 2 | 9.1 to 9.2 | 1014 to 1014 m | Kandahar |
+| murren-schilthorn | blue | Kandahar | 1 | 5.2 to 5.2 | 1508 to 1508 m | Birg - Schilthorn |
+| murren-schilthorn | blue | Magic carpet | 4 | 16.1 to 17.3 | 1014 to 1014 m | Muttleren |
+| murren-schilthorn | blue | Maulerhubel | 5 | 5.6 to 28.8 | 1014 to 2522 m | Kandahar |
+| murren-schilthorn | blue | Muttleren | 1 | 5.2 to 5.2 | 1508 to 1508 m | Birg - Schilthorn |
+| murren-schilthorn | blue | Mürren - Birg | 2 | 8.9 to 9 | 1014 to 1014 m | Kandahar |
+| murren-schilthorn | blue | Mürrenbahn | 5 | 5.6 to 28.8 | 1014 to 2522 m | Kandahar |
+| murren-schilthorn | blue | Riggli | 1 | 5.2 to 5.2 | 1508 to 1508 m | Birg - Schilthorn |
+| murren-schilthorn | blue | Schiltgrat | 2 | 13 to 13.1 | 1014 to 1014 m | Kandahar |
+| murren-schilthorn | blue | Stechelberg - Mürren | 2 | 9.1 to 9.2 | 1014 to 1014 m | Kandahar |
+| murren-schilthorn | blue | Stechelberg – Gimmelwald | 2 | 9.1 to 9.2 | 1014 to 1014 m | Kandahar |
+| murren-schilthorn | blue | Winteregg | 5 | 5.6 to 28.8 | 1014 to 2522 m | Kandahar |
+| murren-schilthorn | green | Allmendhubel | 6 | 5.8 to 27.7 | 1853 to 3380 m | Muttleren |
+| murren-schilthorn | green | Allmendhubelbahn | 2 | 13.5 to 13.6 | 1853 to 1853 m | Kandahar |
+| murren-schilthorn | green | Bergbahn Grütschalp - Mürren (BLM) | 2 | 7.9 to 7.9 | 1853 to 1853 m | Muttleren |
+| murren-schilthorn | green | Gimmeln | 2 | 13.2 to 13.2 | 1908 to 1908 m | Muttleren |
+| murren-schilthorn | green | Gimmelwald – Mürren | 2 | 8.1 to 8.1 | 1853 to 1853 m | Muttleren |
+| murren-schilthorn | green | Kandahar | 1 | 5.2 to 5.2 | 1527 to 1527 m | Birg - Schilthorn |
+| murren-schilthorn | green | Magic carpet | 4 | 13.5 to 13.6 | 1853 to 1853 m | Kandahar |
+| murren-schilthorn | green | Maulerhubel | 4 | 5.8 to 27.7 | 1853 to 3380 m | Muttleren |
+| murren-schilthorn | green | Muttleren | 1 | 5.2 to 5.2 | 1527 to 1527 m | Birg - Schilthorn |
+| murren-schilthorn | green | Mürren - Birg | 2 | 7.9 to 7.9 | 1853 to 1853 m | Muttleren |
+| murren-schilthorn | green | Mürrenbahn | 4 | 5.8 to 27.7 | 1853 to 3380 m | Muttleren |
+| murren-schilthorn | green | Riggli | 1 | 5.2 to 5.2 | 1527 to 1527 m | Birg - Schilthorn |
+| murren-schilthorn | green | Schiltgrat | 2 | 13.2 to 13.2 | 1908 to 1908 m | Muttleren |
+| murren-schilthorn | green | Stechelberg - Mürren | 2 | 8.1 to 8.1 | 1853 to 1853 m | Muttleren |
+| murren-schilthorn | green | Stechelberg – Gimmelwald | 2 | 8.1 to 8.1 | 1853 to 1853 m | Muttleren |
+| murren-schilthorn | green | Winteregg | 4 | 5.8 to 27.7 | 1853 to 3380 m | Muttleren |
+| saas-fee | black | Bifig/Kalbermatten 1 | 1 | 5.1 to 5.1 | 215 to 215 m | Plattjen |
+| saas-fee | black | Bifig/Kalbermatten 2 | 1 | 5.1 to 5.1 | 215 to 215 m | Plattjen |
+| saas-fee | black | Felskinn | 1 | 8.1 to 8.1 | 215 to 215 m | Plattjen |
+| saas-fee | black | Hannig | 1 | 5.1 to 5.1 | 215 to 215 m | Plattjen |
+| saas-fee | black | Leeboden | 1 | 5.1 to 5.1 | 215 to 215 m | Plattjen |
+| saas-fee | black | Längfluh | 1 | 7.3 to 7.3 | 215 to 215 m | Plattjen |
+| saas-fee | black | Längfluh Sessel | 1 | 7.3 to 7.3 | 215 to 215 m | Plattjen |
+| saas-fee | black | Magic carpet | 1 | 5.1 to 5.1 | 215 to 215 m | Plattjen |
+| saas-fee | black | Metro Alpin | 1 | 8.1 to 8.1 | 215 to 215 m | Plattjen |
+| saas-fee | black | Mittelallalin 2 | 1 | 8.1 to 8.1 | 215 to 215 m | Plattjen |
+| saas-fee | black | Mittelallalin 3 | 1 | 8.1 to 8.1 | 215 to 215 m | Plattjen |
+| saas-fee | black | Mittelallalin 4 | 1 | 8.1 to 8.1 | 215 to 215 m | Plattjen |
+| saas-fee | black | Mittelallalin 5 | 1 | 8.1 to 8.1 | 215 to 215 m | Plattjen |
+| saas-fee | black | Panoramalift | 1 | 7.3 to 7.3 | 215 to 215 m | Plattjen |
+| saas-fee | black | Spielbodenbahn | 1 | 7.3 to 7.3 | 215 to 215 m | Plattjen |
+| saas-fee | black | Stafelwald 1 | 1 | 5.1 to 5.1 | 215 to 215 m | Plattjen |
+| saas-fee | black | Stafelwald 2 | 1 | 5.1 to 5.1 | 215 to 215 m | Plattjen |
 
 ## For green skiers only (the round of 130)
 
