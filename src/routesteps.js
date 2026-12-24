@@ -16,9 +16,10 @@ export function stepLevel(R, s) {
   return name;
 }
 
-/** What the warnings call the steps above the limit, each once. A join (#657) is not a run: it is named as a link off the
- *  marked runs, with the level its steepness counts as (between two levels, as beside a blue-black run: the harder). */
-const overNames = (R, over) => [...new Set(over.map((s) => (s.kind === 'join'
+/** What the warnings call the steps above the limit, each once. A join (#657), skied or walked, is not a run: it is
+ *  named as a link off the marked runs, with the level its steepness counts as (between two levels, as beside a blue-black
+ *  run: the harder). */
+const overNames = (R, over) => [...new Set(over.map((s) => (['join', 'walk'].includes(s.kind)
   ? `${t('a link off the marked runs')} (${levelName(R, Math.ceil(s.lvl))})` : `${s.name} (${stepLevel(R, s)})`)))].join(', ');
 
 /** Warning text when a route has to use trails above the skier's chosen maximum. fmtDist: metres to text. */
