@@ -143,5 +143,7 @@
  },
  "way_names_notes": {
   "1451781845": "OpenStreetMap's 'Cassidy's Union' is the line the 2026-27 trail map's Hanging Valley inset labels CASSIDY'S (with a separate UNION box), and the resort's list has Cassidy's (2026-12-22)."
- }
+ },
+ "two_way_lifts": ["17118232"],
+ "two_way_lifts_note": "aspensnowmass.com, winter sightseeing 26 November 2026 to 11 April 2027, Elk Camp Gondola: 'Last ride down: 4:00pm'; read 2026-12-24"
 }

@@ -36,5 +36,7 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "two_way_lifts": ["32548266", "32548267", "28461156"],
+ "two_way_lifts_note": "fassa.com, lifts for pedestrians in winter: Malga Ciapela - Serauta - Punta Rocca, 16 December to 4 April, 'a/r', 'andata o ritorno'; read 2026-12-24"
 }

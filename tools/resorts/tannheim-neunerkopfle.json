@@ -37,5 +37,7 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "two_way_lifts": ["26296946"],
+ "two_way_lifts_note": "tannheimertal.com, winter lift prices: 'Berg- und Talfahrt, Talfahrt, möglich in Tannheim und Grän'; read 2026-12-24"
 }

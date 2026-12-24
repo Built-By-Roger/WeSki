@@ -67,5 +67,7 @@
    "why": "the resort's map prints \"Mittelstation Stanger 1.137 m\" on the gondola (kitzsteinhorn.at, read 2026-12-24)"
   }
  },
- "rebuild_note": "2026-12-24: do not put a rebuild of this mountain live before the app release that knows getting off a lift partway (lift_unloading here; app v1.3.0 would only say to take the lift). See tools/bulk/after-release.md"
+ "rebuild_note": "2026-12-24: do not put a rebuild of this mountain live before the app release that knows getting off a lift partway (lift_unloading here; app v1.3.0 would only say to take the lift). See tools/bulk/after-release.md",
+ "two_way_lifts": ["673539308"],
+ "two_way_lifts_note": "kitzsteinhorn.at/en/tickets-prices/round-trip-tickets: 'Maiskogel 05.12.2026 - 04.04.2027, Up and Down', 'Up or Down'; read 2026-12-24"
 }

@@ -35,5 +35,7 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "two_way_lifts": ["33002191"],
+ "two_way_lifts_note": "saas-fee.ch, lift prices Saas-Grund winter 26/27: 'Saas-Grund – Kreuzboden Berg- und Talfahrt'; read 2026-12-24"
 }

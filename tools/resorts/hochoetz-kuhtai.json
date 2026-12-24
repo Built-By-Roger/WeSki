@@ -99,6 +99,6 @@
    "why": "its only onward run (Schwarzmoos) starts on the lift's line 60 m before the end wheel; read from the lines only, not from the resort's map"
   }
  },
- "two_way_lifts": ["27755623"],
- "two_way_lifts_note": "oetztal.com, winter prices at Hochoetz: '1 return journey on the Acherkogelbahn'; read 2026-12-24"
+ "two_way_lifts": ["27755623", "30816450"],
+ "two_way_lifts_note": "oetztal.com, winter prices at Hochoetz: '1 return journey on the Acherkogelbahn', winter hiking ticket: '1 return journey on the Ochsengartenbahn'; read 2026-12-24"
 }

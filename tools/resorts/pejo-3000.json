@@ -37,5 +37,7 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "two_way_lifts": ["26724330"],
+ "two_way_lifts_note": "skipejo.it/prezzi/corse-singole, winter 2026/2027: pass for non-skiers valid on the telecabina, single rides 'A/R'; read 2026-12-24"
 }

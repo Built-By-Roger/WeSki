@@ -641,5 +641,7 @@
  },
  "drop_ways": {
   "767655948": "Vallone: on neither the resort's piste map nor its piste list (www.bormioski.eu), read 2026-12-24, by two readers; the map has only a freeride symbol at the summit, no line"
- }
+ },
+ "two_way_lifts": ["32471905", "32487407"],
+ "two_way_lifts_note": "bormioski.eu, price list of November 2026: 'Cableway Bormio - Bormio 2000 Roundtrip', 'Cablecar Bormio 2000 - Cima Bianca Roundtrip' for non-skiers; read 2026-12-24"
 }

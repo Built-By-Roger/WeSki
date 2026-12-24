@@ -62,5 +62,7 @@
    "end": true,
    "why": "its only onward run (Muldenliftabfahrt) starts on the lift's line 41 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "two_way_lifts": ["37600517"],
+ "two_way_lifts_note": "reiteralm.at, winter hiking ticket for the Silver Jet: 'One ascent and one descent per day'; read 2026-12-24"
 }

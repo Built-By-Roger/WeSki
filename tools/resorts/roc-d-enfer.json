@@ -45,5 +45,7 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "two_way_lifts": ["23275859"],
+ "two_way_lifts_note": "rocdenfer.com, winter passes for pedestrians: 'à la montée, comme à la descente, la Télécabine de la Grande Terche'; read 2026-12-24"
 }

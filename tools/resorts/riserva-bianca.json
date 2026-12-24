@@ -66,5 +66,7 @@
    "Vallone dei Pastori"
   ]
  },
- "split_ways_note": "44643039 Gegia (run 7 Maneggio): red Maneggio alta above, blue Maneggio bassa below. The map changes colour beside the top of the Gegia chair, 150 to 250 m down; the cut is at the lower end of that range. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built riserva-bianca\" after the rebuild. 401804195 Vallone dei Pastori (30A): black 30A alta above, red 30A bassa below. The map changes colour where the link from the 35A hairpin joins, 370 m down; the cut is 30 m below it. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built riserva-bianca\" after the rebuild."
+ "split_ways_note": "44643039 Gegia (run 7 Maneggio): red Maneggio alta above, blue Maneggio bassa below. The map changes colour beside the top of the Gegia chair, 150 to 250 m down; the cut is at the lower end of that range. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built riserva-bianca\" after the rebuild. 401804195 Vallone dei Pastori (30A): black 30A alta above, red 30A bassa below. The map changes colour where the link from the 35A hairpin joins, 370 m down; the cut is 30 m below it. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built riserva-bianca\" after the rebuild.",
+ "two_way_lifts": ["44639807"],
+ "two_way_lifts_note": "riservabianca.it/tariffe 2026/2027: 'Corsa singola A/R L2 telecabina Bottero'; read 2026-12-24"
 }

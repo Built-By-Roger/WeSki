@@ -46,5 +46,7 @@
  "drop_ways": {
   "1424454677": "OpenStreetMap's own name calls it a former piste. On neither the resort's piste plan (bergbahnen-stjohann.at, file of December 2022, still the one on its site): only 4a and 4b there, nor its live list (20 runs, 1 to 12) (both read 2026-12-24). Not the only way for any run or lift trip (tools/bulk/run-ends-no-way-on.md)",
   "1424454678": "OpenStreetMap's own name calls it a former piste. On neither the resort's piste plan (bergbahnen-stjohann.at, file of December 2022, still the one on its site): only 4a and 4b there, nor its live list (20 runs, 1 to 12) (both read 2026-12-24). Not the only way for any run or lift trip (tools/bulk/run-ends-no-way-on.md)"
- }
+ },
+ "two_way_lifts": ["31670660", "237374495", "31670658", "31692046"],
+ "two_way_lifts_note": "kitzbueheler-alpen.com, St. Johann, winter 2026/27: 'Berg/Tal' for Harschbichlbahn, Bauernalmbahn and Eichenhof Gondelbahn; read 2026-12-24"
 }

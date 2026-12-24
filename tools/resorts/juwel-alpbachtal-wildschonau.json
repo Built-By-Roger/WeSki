@@ -75,5 +75,7 @@
   }
  },
  "rebuild_note": "2026-12-24: do not put a rebuild of this mountain live before the app release that knows getting off a lift partway (lift_unloading here; app v1.3.0 would only say to take the lift). See tools/bulk/after-release.md",
- "way_names": {"672526672": "Skiroute Baumgarten", "1467058052": "Skiroute Baumgarten", "980712695": "Skiroute Baumgarten", "980712696": "Skiroute Baumgarten", "980712698": "Skiroute Baumgarten", "53375734": "Skiweg Kafnerhäuselberg"}
+ "way_names": {"672526672": "Skiroute Baumgarten", "1467058052": "Skiroute Baumgarten", "980712695": "Skiroute Baumgarten", "980712696": "Skiroute Baumgarten", "980712698": "Skiroute Baumgarten", "53375734": "Skiweg Kafnerhäuselberg"},
+ "two_way_lifts": ["50594393", "38216160"],
+ "two_way_lifts_note": "skijuwel.com, winter: 'letzte Talfahrt' for each lift in the opening hours, 'Talfahrt pro Sektion' for the Schatzbergbahn in the prices; read 2026-12-24"
 }
