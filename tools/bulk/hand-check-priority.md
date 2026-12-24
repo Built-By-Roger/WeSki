@@ -1298,3 +1298,5 @@ those sites give the levels. The result now:
 
 **A guess mark counts in directions as one level harder** (`level()` in `src/routing.js`). So a mark alone can close a way, and raising a run
 that keeps its mark counts two levels. Compare ways with that rule, not with the drawn level `d` alone.
+
+Claimed 2026-12-24 (aerial, #815, branch `claude/aspen-check`): Aspen Snowmass (`aspen-snowmass`), Aspen Mountain (`aspen-mountain`) and Vail (`vail`, stored list only), the full check A to G on the live maps, one at a time.
