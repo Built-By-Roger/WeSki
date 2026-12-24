@@ -139,6 +139,10 @@ edge `k: 'x'`). Directions measure each join on the terrain along its whole line
   the only way on for a green skier already sent down those blues; at Sölden a 53 m join of 21° on green run 50
   is no steeper than run 50 itself; and at SkiWelt the 79 m join from the top of Tellerlift Salvista to its practice
   slope reads 28° on the terrain but is the only way down from that practice lift (hence 100 m, not 50 m).
+- The warning about a join comes sooner than its cost: it is told as the easiest level only up to 18°, the next up to 25°,
+  the third up to 35° (`JOIN_TELL_DEG`). These limits change no way: used for choosing the way, they took it from 28 of
+  about 199,000 trips. The warning keeps the name of the level by `JOIN_DEG`; when that is inside the limit it says
+  "a steep link off the marked runs", without a level.
 - The join a skier, a friend or a pin is on is never left out, whatever its length or climb: the route uses it with the
   "above your limit" warning (`here` in `leg`).
 - A run above the limit that a route only touches (under 1 m) is no step and gives no warning.
