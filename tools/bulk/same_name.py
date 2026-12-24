@@ -78,7 +78,8 @@ def look(R, off):
             out.append(("loose", name, lev, odd, "; ".join(f"{n} = {v}" for n, v in others[:4])))
         far = pieces_apart(long)
         if len(far) > 1:
-            out.append(("apart", name, lev, long, f"{len(far)} places"))
+            slope = [100 * sum(t.get("top", 0) - t.get("bot", 0) for t in g) / sum(t["len"] for t in g) for g in far]
+            out.append(("apart", name, lev, long, f"{len(far)} places, slope " + " / ".join(f"{x:.0f}%" for x in slope)))
     return out
 
 

@@ -82,6 +82,13 @@ calls something else (`map_names` gives it the listed run's rating; `same_as` on
 same file, or than its run of the same number. Look at both runs, position included, before giving one the other's rating.
 `python3 tools/bulk/same_name.py` lists the runs whose level may have come from another run of nearly the same name (the
 black "Lacs" for the blue one). It only says where to look, and cannot see a name the file kept once of two.
+
+**One name, two runs.** `runs` holds one level per name, so where two runs of a resort share a name both get the same
+one. At Tignes - Val d'Isère, Signal is blue at Tignes and black at Val d'Isère, and the black one stood blue on the live
+map until 2026-12-24. Areas that join two resorts are the usual place. Keep the level of one run in `runs`, and give the
+other its own by its OpenStreetMap way: `"way_ratings": {"47493504": 3}`, with a sentence in `way_ratings_note` that says
+which run is which (the lift beside it, the village). `same_name.py <id>` prints these as "apart", with the average slope
+at each place: a place much steeper than its colour is the first to look up on the resort's map.
 `python3 tools/bulk/live_vs_file.py` compares maps with their ratings files the other way round as well: runs shown harder than
 the file (readings that wait for a corrected copy or a rebuild), and runs marked "not on the resort's list" that are on it.
 
