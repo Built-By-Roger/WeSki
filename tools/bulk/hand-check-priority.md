@@ -69,7 +69,7 @@ independent of those checks. It records whether the published map has a resort r
 | Mont Sutton | 2026-12-20, tests pass; map not yet live | map unchanged; Sous-bois IV B not drawn (no aerial photos for Quebec); no rating changed (no aerial photos) |
 | Le Massif | 2026-12-20, tests pass; map not yet live | lift list added from the resort's status page (8 of 8); five beginner lifts renamed as the resort names them; La Pellerin not drawn (no aerial photos for Quebec); no rating changed (no aerial photos) |
 | Mont-Sainte-Anne | 2026-12-20, tests pass; map not yet live | ratings checked from the resort's own two maps (South 2026-12 list, North/West 2024-01 symbols): 72 runs, 9 lifts; La Crête, La Montmorency and La Beaupré pieces harder, L'Archipel blue (clear blue square); eight names spelled as the resort does; L'Envolée and La Passe à Alex not drawn (no aerial photos for Quebec) |
-| Sunday River | 2026-12-19, tests pass; map not yet live | Gould Academy lift spelled right; Brilliant and Merrill Hill II hidden on two sources; condo blocks and lift buildings dropped as places; no run or rating changed |
+| Sunday River | 2026-12-19, tests pass; map not yet live; full hand check again 2026-12-24, tests pass; corrected copy on the preview | Gould Academy lift spelled right; Brilliant and Merrill Hill II hidden on two sources; condo blocks and lift buildings dropped as places; no run or rating changed |
 | Sugarloaf | 2026-12-19, tests pass; map not yet live | Double Runner West spelled right; two non-place buildings dropped; Snubber Egress kept after an OpenStreetMap outline change (owner to decide on it and Eastern Territory); no rating changed |
 | Okemo | 2026-12-19, tests pass; map not yet live | OpenStreetMap redraw taken (Upper Chief longer and black to Chute, Turkey Shoot / Challenger split moved); three new unlisted kids' trails hidden; A Quad and B Quad named; 46 numbered condo buildings dropped as places |
 | Sugarbush | 2026-12-19, tests pass; map not yet live | 20 glades confirmed from the resort's feed (no longer labelled linking pieces or faded); two missing lifts explained; three non-place markers dropped; no line or rating changed |
@@ -447,7 +447,7 @@ runs or more; the other 491 follow by size. "Not looked for yet" means nobody ha
 
 | # | Mountain | Runs | Typed list on the resort's site |
 | --- | --- | --- | --- |
-| 1 | Sunday River (`sunday-river`) | 137 | not looked for yet |
+| 1 | Sunday River (`sunday-river`) | 137 | yes: Mountain Report page; compared 2026-12-24 |
 | 2 | Sugarloaf (`sugarloaf`) | 154 | not looked for yet |
 | 3 | Big Sky (`big-sky`) | 336 | not looked for yet |
 | 4 | Lake Louise (`lake-louise`) | 161 | yes: trail report, mtnpowder feed 74 |
