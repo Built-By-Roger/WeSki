@@ -25,10 +25,12 @@
   "Le Relais": 0,
   "Le Rocher": 3,
   "Le Sous Bois": 3,
-  "Marie-Pier Préfontaine": 1
+  "Marie-Pier Préfontaine": 1,
+  "La Pratique": 0
  },
  "blue_black": [],
  "notes": [
-  "2026-12-23 no permitted source: the resort's site (www.lechantecler.com) names Claude in its robots.txt, so nothing was read there. The ratings read earlier stay as they are, not confirmed against the resort's own site."
+  "2026-12-23 no permitted source: the resort's site (www.lechantecler.com) names Claude in its robots.txt, so nothing was read there. The ratings read earlier stay as they are, not confirmed against the resort's own site.",
+  "2026-12-24 checked against the resort's own numbered map on www.skichantecler.com (its robots.txt allows it; that is another address than www.lechantecler.com): every level above agrees. New: 58 La Pratique, green in the key. The name is unique and the map draws it where OpenStreetMap has it: leaving La Villard, round by the car park to the lodge. OpenStreetMap has it black."
  ]
 }

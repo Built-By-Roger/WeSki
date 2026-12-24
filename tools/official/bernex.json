@@ -12,5 +12,8 @@
   "Les Pellys": 2,
   "Les Plagnettes": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "notes": [
+  "2026-12-24 checked against the resort's 2025-26 piste map (www.bernexstation.fr) and its piste bulletin of the same day, 19 pistes: the levels above agree. Neither shows Les Orgères or La Charbonnière, which are hidden (drop_ways in the settings). A second reader who was not told the names found no black line there either."
+ ]
 }
