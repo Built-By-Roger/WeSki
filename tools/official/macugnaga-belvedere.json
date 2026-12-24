@@ -1,0 +1,39 @@
+{
+ "source": "the resort's typed list, macugnagamonterosaski.com/impianti/, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "partial": "the runs on the resort's list; Rifugio, Raccordo Ruonograbe, Fillar and 907284530 are not on it",
+ "runs": {},
+ "way_ratings": {
+  "462572118": 1,
+  "260484351": 1,
+  "907284529": 1,
+  "261274622": 1,
+  "467787550": 2,
+  "467789068": 2,
+  "467789255": 3,
+  "467789528": 2,
+  "467789709": 2
+ },
+ "way_ratings_note": "typed list, by name",
+ "changes": [
+  {
+   "run": "Burki",
+   "way": "467789528",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's typed list, macugnagamonterosaski.com/impianti/, read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "typed list, by name: Burki, Intermedia"
+  },
+  {
+   "run": "Gare",
+   "way": "467789709",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's typed list, macugnagamonterosaski.com/impianti/, read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "typed list: both runs of the Burki III lift are Intermedia (F Burki, E Prato); this is Prato, which OpenStreetMap calls Gare"
+  }
+ ]
+}

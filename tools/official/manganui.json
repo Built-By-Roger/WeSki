@@ -1,0 +1,28 @@
+{
+ "source": "the club's map with colours, www.skitaranaki.co.nz, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "runs": {
+  "Outlet Gully": 1,
+  "Tow Lane": 2,
+  "Come Back": 2,
+  "Backcountry Area": 3,
+  "The Face": 2,
+  "Number 2 Gully": 2,
+  "Number 3 Gully": 2,
+  "Waterfall": 2,
+  "Meadows": 2,
+  "Drop In": 2,
+  "Walters Slalom": 2,
+  "Learners Slope": 0,
+  "Ngarara Gully": 1,
+  "The Big Schuss": 2,
+  "Going Off": 2,
+  "Mud & Flowers": 2
+ },
+ "way_ratings": {
+  "771486094": 2,
+  "771486086": 2
+ },
+ "way_ratings_note": "by name and place; every run agrees",
+ "runs_note": "by name and place; every run agrees."
+}
