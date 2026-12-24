@@ -1,7 +1,7 @@
 {
- "source": "Palisades Tahoe trail report (resort feed, mtnpowder.com resortId 61)",
- "fetched": "2026-11-21",
- "source_check": "Read name by name against the resort's three 2025-26 trail maps (palisadestahoe.com, dated 2025-10-21), 2026-12-24, one reader: the runs we show that these maps name have the level printed there; nothing changes. Not compared: the runs only on the insets (Shirley Lake and Silverado, Gold Coast to High Camp) and the lines without a name on the maps.",
+ "source": "Palisades Tahoe trail report (resort feed, mtnpowder.com resortId 61), with the resort's three trail maps of October 2025 (palisadestahoe.com)",
+ "fetched": "2026-12-24",
+ "source_check": "2026-12-24: the whole trail report read again: every listed run on the map has exactly its level; new since November only five terrain parks. Its three trail maps (dated 2025-10-21) read name by name: one reader: the runs we show that these maps name have the level printed there; nothing changes. Not compared: the runs only on the insets (Shirley Lake and Silverado, Gold Coast to High Camp) and the lines without a name on the maps.",
  "runs": {
   "2nd West Face": 3,
   "3rd": 3,
@@ -299,9 +299,10 @@
  "blue_black": [],
  "way_ratings": {
   "248622082": 3,
-  "452731663": 1
+  "452731663": 1,
+  "909851431": 1
  },
- "way_ratings_note": "2026-12-23: Shooting Star (green) on the resort's report is the beginner slope at High Camp. Way 452731663 is the other Shooting Star, at the Lakeview chair on the Alpine side, 28 % steep: the resort's Alpine back side map (palisadestahoe.com, October 2025) prints it blue. 2026-12-15: the resort's trail report (mtnpowder feed 61) lists two runs called Rock Garden: one in the area KT Peak, double black, and one in the area Summit Peak, blue. The list above holds the blue one (the Alpine Meadows run by Roundhouse and Alpine Bowl). Way 248622082 is the one between Headwall and KT-22 (OpenStreetMap: advanced), which the live map showed as blue: it takes the resort's double black.",
+ "way_ratings_note": "2026-12-23: Shooting Star (green) on the resort's report is the beginner slope at High Camp. Way 452731663 is the other Shooting Star, at the Lakeview chair on the Alpine side, 28 % steep: the resort's Alpine back side map (palisadestahoe.com, October 2025) prints it blue. 2026-12-15: the resort's trail report (mtnpowder feed 61) lists two runs called Rock Garden: one in the area KT Peak, double black, and one in the area Summit Peak, blue. The list above holds the blue one (the Alpine Meadows run by Roundhouse and Alpine Bowl). Way 248622082 is the one between Headwall and KT-22 (OpenStreetMap: advanced), which the live map showed as blue: it takes the resort's double black. 2026-12-24: Howard's Hollow (909851431) keeps OpenStreetMap's blue as a guess (see unconfirmed).",
  "changes": [
   {
    "run": "Rock Garden",
@@ -680,10 +681,6 @@
    "West Gully"
   ]
  },
- "lifts_explained": {
-  "Ahsoka": "small beginner lift in the feed (Snow King area, with First Venture and Red Dog); not in OpenStreetMap, position unknown: add as extra_lifts when found",
-  "Big Carpet": "beginner carpet at Alpine Meadows base; not in OpenStreetMap"
- },
  "not_runs": {
   "Gate 1": "a backcountry-style access gate at High Camp, not a run",
   "Gate 2": "a backcountry-style access gate at High Camp, not a run",
@@ -695,7 +692,12 @@
   "Gate 8": "a backcountry-style access gate at High Camp, not a run",
   "South Face Access": "the access traverse from the Sherwood Express top to the South Face entrances (label at the gate on the back-side map), not a run of its own; South Face is on the map",
   "High Traverse": "the traverse along the ridge from the top of Alpine Bowl to the saddles ('High Traverse to Sherwood' dashed arrow on the trail map), an access route told as a traverse. Drawn on the live copy of 2026-12-23 with the resort report's own rating, black; it comes to the built map with the config entry in row 466 of tools/bulk/rebuild-queue.md. Take this line out then",
-  "GS Cliffs": "the cliff band at the top of GS Bowl (label only on the trail map); GS Bowl is on the map"
+  "GS Cliffs": "the cliff band at the top of GS Bowl (label only on the trail map); GS Bowl is on the map",
+  "Belmont Park": "terrain park; parks carry no run rating",
+  "Gold Coast Park": "terrain park; parks carry no run rating",
+  "High Camp Start Park": "terrain park; parks carry no run rating",
+  "Riviera Boardercross": "terrain park; parks carry no run rating",
+  "SnoVentures Start Park": "terrain park; parks carry no run rating"
  },
  "notes_trace": {
   "Alt 75": "2026-11-23: traced (config extra_trails), approximate.",
@@ -771,5 +773,9 @@
   "Jimmy Heuga Raceway": "2026-11-23: not labelled on the 2025-26 trail map; not placed",
   "Easy Return Road": "2026-11-23: not labelled separately from Return Road on the trail maps; not placed",
   "Lakeview to Weasel": "2026-11-23: the back-side map draws it from the Scott side back toward Weasel, but no line on the ground fits without climbing; not placed"
+ },
+ "closed_areas_note": "2026-12-24: the main map of October 2025 hatches three areas in red as closed: below the base of Olympic Lady, beside the top of Emigrant, and between Solitude and Trail 90. No run or join of ours goes through them",
+ "unconfirmed": {
+  "909851431": "Howard's Hollow: neither the trail report nor the maps of October 2025 name it; blue is OpenStreetMap's level, and its steepest 30 m are 27.2 degrees"
  }
 }

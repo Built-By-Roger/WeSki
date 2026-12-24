@@ -20,10 +20,11 @@ The copies are in R2 under `preview/saved/<map id>-middle-station/` (complete fo
 | `center-kopaonik` | 99a60887dca3 | d7963ac6b8d4 | Brzeće-Mali karaman, two stops, on and off | two marks where runs meet, no name and no legend entry |
 | `juwel-alpbachtal-wildschonau` | 2b21b423eaf2 | 4d541e2846b6 | Pöglbahn, off only | not looked at on a map; the resort's list names the stop. **Remake this copy from 4f519ff2e5a1 or later:** the one listed here is older and would undo the ski route Baumgarten (66). Getting off here also brings the way to the Galtenberglift back for red and black skiers (rows 730 and 880 of `rebuild-queue.md`) |
 | `aletsch-arena` | d9aacdc330fb | c55825d9005a | Blausee, off only | not looked at on a map; run 18a is listed as starting at the middle station |
+| `palisades-tahoe` | a0ffe11a1811 (under `preview/saved/palisades-tahoe-mid/`) | 6de6609efb9c; same as copy 06878038b9bd plus the stops, so remake it from that once live | Base to Base Gondola at KT-22, from both sides, and Treeline Cirque, on the way up; off only | yes: the resort's gondola page for KT-22, "Mid-Unload Station" for Treeline Cirque |
 
 Getting on at the middle station is live since 2026-12-24 on the first five; these copies are made from those live maps and add getting off.
 
-The settings of these seven mountains carry a `rebuild_note`: a rebuild has both kinds of stop, so it must not go live before the release
+The settings of these eight mountains carry a `rebuild_note`: a rebuild has both kinds of stop, so it must not go live before the release
 either. Take the notes out after the release.
 
 ## Left out until something changes

@@ -35,10 +35,23 @@
   "National Chute": "National",
   "Main Chute": "Main",
   "Extra Chute": "Extra",
-  "Keyhole Open Slopes": "Keyhole Slopes"
+  "Keyhole Open Slopes": "Keyhole Slopes",
+  "Summit Six": "Summit Express",
+  "KT22 Express": "KT-22 Express",
+  "Gold Coast Funitel": "Funitel",
+  "Red Dog Express": "Red Dog",
+  "Tucker": "Ahsoka",
+  "Sun Daddy": "Big Carpet",
+  "Sun Kid": "Little Carpet",
+  "Boone": "Camper",
+  "Wylee": "Jackson",
+  "Murphy": "Boomer",
+  "Snow Venture Carpet": "SnoVentures Carpet (tubing)"
  },
  "two_way_lifts": [
-  "Base to Base Gondola"
+  "Base to Base Gondola",
+  "Aerial Tram",
+  "Funitel"
  ],
  "links": [
   [
@@ -52,21 +65,21 @@
    "hike"
   ],
   [
-   "Summit Six (top)",
+   "Summit Express (top)",
    "trail:D7"
   ],
   [
-   "Summit Six (top)",
+   "Summit Express (top)",
    "trail:Idiot's Delight",
    "hike"
   ],
   [
-   "Summit Six (top)",
+   "Summit Express (top)",
    "trail:Beaver Bowl",
    "hike"
   ],
   [
-   "Summit Six (top)",
+   "Summit Express (top)",
    "trail:Estelle Bowl",
    "hike"
   ],
@@ -145,9 +158,9 @@
    "Subway (base)"
   ]
  ],
- "links_note": "Alpine Meadows: Beaver Bowl, Estelle Bowl and Idiot's Delight are reached along the ridge from the Summit Six top; OpenStreetMap has no traverse, so they are joined as walks (approximate). 2026-12-15: joins for runs OpenStreetMap removed that day and the resort does not list (Ashcroft Gully and others) were taken out with them. 2026-12-20: OpenStreetMap removed Tower 19, NC, Marenka and Friar's Tuck on 2026-12-17 (changeset 193431771, piste cleanup); none is on the resort's run list (trail report, mtnpowder.com, checked 2026-12-20), so their joins were taken out with them.",
+ "links_note": "Alpine Meadows: Beaver Bowl, Estelle Bowl and Idiot's Delight are reached along the ridge from the Summit Express top; OpenStreetMap has no traverse, so they are joined as walks (approximate). 2026-12-15: joins for runs OpenStreetMap removed that day and the resort does not list (Ashcroft Gully and others) were taken out with them. 2026-12-20: OpenStreetMap removed Tower 19, NC, Marenka and Friar's Tuck on 2026-12-17 (changeset 193431771, piste cleanup); none is on the resort's run list (trail report, mtnpowder.com, checked 2026-12-20), so their joins were taken out with them.",
  "links_notes": {
-  "Alpine Bowl (top) -> trail:D7 (hike)": "2026-12-23: was a skied join; the straight line climbs 33 m on the way (394 m), so directions show it as a walk. D7 is still skied to from the top of Summit Six",
+  "Alpine Bowl (top) -> trail:D7 (hike)": "2026-12-23: was a skied join; the straight line climbs 33 m on the way (394 m), so directions show it as a walk. D7 is still skied to from the top of Summit Express",
   "trail:Keyhole Slopes (bottom) -> trail:Howard's Hollow": "2026-11-23: the run stops short; the terrain falls from its end to Howard's Hollow (110 m, 0 m of climb) (tools/check_connections.py dead end)",
   "trail:Sherwood Face (bottom) -> trail:Robin Hood": "2026-11-23: the run stops short; the terrain falls from its end to Robin Hood (143 m, 0 m of climb) (tools/check_connections.py dead end)",
   "trail:Lower 40 Face (bottom) -> trail:Gentian Gully": "2026-11-23: the run stops short; the terrain falls from its end to Gentian Gully (98 m, 0 m of climb) (tools/check_connections.py dead end)",
@@ -316,7 +329,8 @@
     [-120.233916, 39.189598],
     [-120.233763, 39.190158],
     [-120.233708, 39.190753],
-    [-120.233704, 39.191371]
+    [-120.233704, 39.191371],
+    [-120.234104, 39.191453]
    ],
    "glade": true,
    "why": "2026-11-23, approximate (trees, no cut strip): Palisades Tahoe 2025-26 Olympic Valley trail map (skimap.org 36307, rendered at 300 dpi): drawn midway between Christmas Tree and Lower Champs Elysees, the two runs the map shows on either side of the Paris Glades label. Checked against the NAIP aerial photo for open ground and against the other runs (no doubled line)."
@@ -709,8 +723,41 @@
   "Sherwood Express lower lifthouse",
   "Siberia Express lower lifthouse",
   "Silverdado upper lifthouse",
-  "Solitude upper lifthouse"
+  "Solitude upper lifthouse",
+  "Gold Coast Express base",
+  "Emigrant Lift base",
+  "Shirley Express base",
+  "Silverado base",
+  "Exhibition base",
+  "Far East Express base",
+  "Funitel base",
+  "First Venture base",
+  "Olympic Lady base",
+  "Resort Chair base",
+  "Community Church",
+  "Tram Condominiums",
+  "Tuck Wilson Entertainment",
+  "Adiren",
+  "Power-Loc"
  ],
- "skip_pois_note": "2026-12-15 hand check (#487): lift buildings called 'lifthouse' and staff-only buildings (maintenance, employee, members locker room) are not places skiers go to",
- "rebuild_note": "2026-12-23: one join changed to a walk (Alpine Bowl to D7) and the High Traverse added as the way to South Face, for the next rebuild: check that the link lands at the top of South Face and that the join from Keyhole Slopes does not come back, then take High Traverse out of not_runs in tools/official; the map is not rebuilt yet (tools/bulk/join-review.md)"
+ "skip_pois_note": "2026-12-15 hand check (#487): lift buildings called 'lifthouse' and staff-only buildings (maintenance, employee, members locker room) are not places skiers go to. 2026-12-24: second marks at lift bases, a church, flats and offices",
+ "rebuild_note": "2026-12-24: do not put a rebuild of this mountain live before the app release that knows getting off a lift partway (lift_unloading here; app v1.3.0 would only say to take the lift). See tools/bulk/after-release.md. 2026-12-23: one join changed to a walk (Alpine Bowl to D7) and the High Traverse added as the way to South Face, for the next rebuild: check that the link lands at the top of South Face and that the join from Keyhole Slopes does not come back, then take High Traverse out of not_runs in tools/official; the map is not rebuilt yet (tools/bulk/join-review.md)",
+ "lift_names_source": "the resort's trail maps of October 2025 and its trail report (mtnpowder feed 61), read 2026-12-24. The three children's carpets at the village (Camper, Jackson, Boomer) are matched by their order on the map only; the SnoVentures Carpet serves the tubing hill, so directions leave it out",
+ "two_way_lifts_note": "Aerial Tram and Funitel: arrows both ways on the resort's map of October 2025; its trail report of 2026-12-24 says 'Aerial Tram: Download Only'; its blog (blog.palisadestahoe.com, holiday tips, 2024-01-07) recommends downloading the Funitel or the Tram at the end of the day",
+ "lift_unloading": {
+  "847810336": {
+   "at": [-120.242947, 39.18398],
+   "both": true,
+   "reach": 75,
+   "why": "KT-22 mid station: the resort's gondola page (palisadestahoe.com/gondola, read 2026-12-24) lets skiers off there from both sides, advanced and expert only; star on its map. The White Wolf station on the Alpine side has no unloading"
+  },
+  "1528608917": {
+   "at": [-120.234118, 39.15361],
+   "reach": 75,
+   "why": "'Mid-Unload Station' on the resort's Alpine map of October 2025; its trail report of 2026-12-24 says 'Open to Mid-Station Only'"
+  }
+ },
+ "poi_names": {
+  "Fireside Piza": "Fireside Pizza"
+ }
 }

@@ -2,29 +2,29 @@
  "id": "palisades-tahoe",
  "name": "Palisades Tahoe",
  "trail_map": {
-  "season": null,
-  "year": null,
-  "source": null,
-  "url": null,
+  "season": "2025-26",
+  "year": 2025,
+  "source": "the resort's three trail maps (main mountain, Alpine front side, Alpine back side), dated 2025-10-21",
+  "url": "https://www.palisadestahoe.com/",
   "skimap_area": null,
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-24"
  },
  "feed": [
   {
    "kind": "mtnpowder",
    "id": "61",
-   "read_on": "2026-11-21"
+   "read_on": "2026-12-24"
   },
   {
    "kind": "mtnpowder",
    "id": "62",
-   "read_on": "2026-11-21"
+   "read_on": "2026-12-24"
   }
  ],
  "ratings": {
-  "source": "Palisades Tahoe trail report (resort feed, mtnpowder.com resortId 61)",
-  "fetched": "2026-11-21"
+  "source": "Palisades Tahoe trail report (resort feed, mtnpowder.com resortId 61), with the resort's three trail maps of October 2025 (palisadestahoe.com)",
+  "fetched": "2026-12-24"
  },
  "osm": {
   "built": "2026-12-15"
@@ -37,8 +37,8 @@
   "source": "naip"
  },
  "hand_check": {
-  "date": "2026-12-15",
-  "note": "docs/MOUNTAIN_CHECKLIST.md row"
+  "date": "2026-12-24",
+  "note": "live map: runs, ratings, lifts both ways, mid stations, joins, places"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

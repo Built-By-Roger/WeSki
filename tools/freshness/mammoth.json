@@ -2,24 +2,24 @@
  "id": "mammoth",
  "name": "Mammoth Mountain",
  "trail_map": {
-  "season": null,
-  "year": null,
-  "source": null,
-  "url": null,
+  "season": "2026-27",
+  "year": 2026,
+  "source": "the resort's 2026-27 brochure and trail map",
+  "url": "https://www.mammothmountain.com/",
   "skimap_area": "530",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-24"
  },
  "feed": [
   {
    "kind": "mtnpowder",
    "id": "60",
-   "read_on": "2026-11-17"
+   "read_on": "2026-12-24"
   }
  ],
  "ratings": {
-  "source": "Mammoth Mountain trail report (resort feed, mtnpowder.com resortId 60)",
-  "fetched": "2026-11-17"
+  "source": "Mammoth Mountain trail report (resort feed, mtnpowder.com resortId 60), with the resort's 2026-27 trail map (mammothmountain.com)",
+  "fetched": "2026-12-24"
  },
  "osm": {
   "built": "2026-12-15"
@@ -32,8 +32,8 @@
   "source": "naip"
  },
  "hand_check": {
-  "date": "2026-12-15",
-  "note": "docs/MOUNTAIN_CHECKLIST.md row"
+  "date": "2026-12-24",
+  "note": "live map: runs, ratings, lifts both ways, joins, places"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
