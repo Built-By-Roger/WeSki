@@ -20,5 +20,9 @@
   "ポラリス": 0
  },
  "scheme": "colour",
- "runs_note": "Tree Hercules (course 16, up to 40 degrees, new in 2019-20) added 2026-12-24 from the advanced courses of the resort's own course list."
+ "runs_note": "Tree Hercules (course 16, up to 40 degrees, new in 2019-20) added 2026-12-24 from the advanced courses of the resort's own course list.",
+ "way_levels": {
+  "1028658048": 3
+ },
+ "way_levels_note": "2026-12-24 (#651): Tree Hercules, a tree run of up to 40 degrees, which OpenStreetMap maps as freeride and the live map has at level 3. The resort's list has no grade above advanced (black): the harder level stays, the colour is the resort's"
 }

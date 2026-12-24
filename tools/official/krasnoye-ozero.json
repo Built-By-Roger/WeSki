@@ -38,5 +38,9 @@
   "559100768": 2,
   "559100769": 1
  },
- "keep_live_note": "559100768, 559100769: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)"
+ "keep_live_note": "559100768, 559100769: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)",
+ "confirm": {
+  "way 559100768": "one of the runs 14, 15 and 16, which the resort's own drawn map shows east of the lifts; which one is not clear (see unconfirmed)",
+  "way 559100769": "one of the runs 14, 15 and 16, which the resort's own drawn map shows east of the lifts; which one is not clear (see unconfirmed)"
+ }
 }

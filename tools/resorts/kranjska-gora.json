@@ -54,5 +54,10 @@
  ],
  "isolated_notes": {
   "Slatna": "rule: not joined to the rest of the lifts on the map"
+ },
+ "drop_ways": {
+  "451561255": "drag lift Slatna: not on the resort's piste map and not among the 13 lifts of its own list (www.ski-kranjska-gora.com/sl/zima/naprave-in-proge), read 24 Dec 2026",
+  "451561254": "reached only by the drag lift Slatna, which the resort neither lists nor draws; the slope is not on its map either",
+  "451561256": "reached only by the drag lift Slatna, which the resort neither lists nor draws; the slope is not on its map either"
  }
 }

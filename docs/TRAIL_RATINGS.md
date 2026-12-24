@@ -158,6 +158,9 @@ resort's map name is in its website's map embed.
 files already made from Intermaps data stay as they are, or the owner asks Intermaps for permission, is an open
 question for the owner.
 
+**2026-12-24:** `lescontamines.net` (Les Contamines' live piste and lift list) refuses `anthropic-ai` by name in its robots.txt, and
+`lescontamines.com` closes its PDF files. Read neither again.
+
 Other resorts of the same owner may work the same way: try `official_ratings.py fetch mtnpowder <resortId> <id>` with
 nearby ids before reading a map by hand.
 
@@ -218,6 +221,12 @@ limit is warned. It only ever raises a level. `build_zones.py` applies it after 
 `tools/correct_live.py` reads it too. Put the reason in `way_levels_note`: the build stops without it, on a level
 outside 0 to 3, and on a way that is no longer on the map (a split run gets a new number: enter that one). First use: Madarao's twelve tree and powder runs (#650).
 
+**A run only OpenStreetMap rates "expert" or "extreme" keeps the hardest level (3), also in Japan (#651, 2026-12-24).**
+It is drawn black there, because the Japanese colours end at black, but directions and the filters treat it like a double
+black and warn a skier whose limit is black. A resort's black does not lower it by itself: a list with no grade above
+advanced cannot say that a run is easier than expert. So when such a run is added to `runs`, add its way to `way_levels`
+too. Level 2 needs two resort sources that tell advanced and expert apart and call this run advanced.
+
 ## A run we rate but the resort's list does not name (2026-12-23)
 
 An entry under `runs` also tells the app that the resort's list names the run. Where the entry only carries a colour (a
@@ -231,3 +240,8 @@ build stops on a way that is no longer on the map, as for `way_levels`.
 `"unconfirmed": {"<OpenStreetMap way id>": "reason"}` beside a `way_ratings` entry keeps the harder reading but shows the
 run as a guess (`u`) instead of confirmed: the app says so, and directions count it one level harder. Use it when the
 map does not draw the run, or draws it between two colours; without a `way_ratings` entry the run keeps its level. `build_zones.py` and `correct_live.py` both apply it.
+
+When the resort's map does show the run and only its rating is unclear, name the way under `"confirm"` as well:
+`"confirm": {"way <OpenStreetMap way id>": "where the resort shows it"}` (a run with a name of its own can stand there by
+name). `verify_exists.py` then does not hide it or call it a "connecting piece", which would be untrue, and it stays a
+guess. The live map takes this over at the next rebuild (#660).

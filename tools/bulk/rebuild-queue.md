@@ -121,7 +121,7 @@ something is unclear, so the errors in the first two parts are on the safe side.
 | 87 | Lagazuoi - 5 Torri (`lagazuoi-5-torri`) | Limedes, upper part (32127095) shows red | the list says red, the map blue | resort list and map | Belluno, Italy | a source that settles it; red stays until then | needs a check |
 | 88 | Marunuma Kogen (`marunuma-kogen`) | イエローBコース (1469809040, 389 m): shows red | green | the resort's 2026 course map: green, beginner; the live red was our own guess | Gunma Prefecture, Japan | the extract | **ready** (one of the forty) |
 | 89 | Sunny Valley) (`solnechnaya-dolina-sunny-valley`) | Солнечная (139831520, 789 m); Солнечная (1355359817, 27 m); Известная (139831522, 779 m); Северная 1 (1355359824, 865 m); Северная 2 (1355359823, 838 m): shows red | blue | the resort's run list in words: blue | Chelyabinsk, RU | the extract | **ready** (one of the forty) |
-| 90 | Sunny Valley) (`solnechnaya-dolina-sunny-valley`) | Нулевая (1355416012, 843 m): shows black | red | the resort's run list in words: red | Chelyabinsk, RU | the extract | **ready** (one of the forty) |
+| 90 | Sunny Valley) (`solnechnaya-dolina-sunny-valley`) | Нулевая (1355416012, 843 m): shows black | red | the resort's run list in words: red | Chelyabinsk, RU | a second resort source: read the resort's 2026 map | held at black since 2026-12-24 |
 | 91 | Champorcher (`champorcher`) | Competizione Variante 3 (upper end of 19) (910512594, 304 m) shows black all the way | cut 198 m from the top: black above, blue below. A black link at the top, blue past the top of the moving carpet | one map with a named legend (2022) | Valle D'Aosta, Italy | a second resort source: black to blue is two levels | needs a check |
 | 92 | Champorcher (`champorcher`) | Baby Laris (298433876, 383 m) shows red all the way | cut 294 m from the top: blue above, red below. Blue Campo Scuola, its last hook to the Laris chair red | ratings file | Valle D'Aosta, Italy | the extract | **ready** (one of the forty) |
 | 93 | Kreischberg (`kreischberg`) | unnamed, 9 and 11 at the Rosenkranz lift (61732908, 844 m) shows black all the way | cut 298 m from the top: red above, black below. The right arm of red 9 above; below it a link the map does not draw and the end of black 11, both kept black | ratings file | Styria, Austria | the extract | **ready** (one of the forty) |
@@ -579,9 +579,9 @@ From `reach-aerial.md`: no lift leads to the run, no lift follows from it, or no
 | 446 | Belle Neige (`belle-neige`) | Cocotte (360610279) has no rating of its own here | black (2) on the resort's 2026 map and in its run list (the 2025 map was read as green): one line in `way_ratings` | the note in `tools/official/belle-neige.json` | Quebec, Canada | – | done 2026-12-23: Cocotte is in the file's run list as black |
 | 447 | Embergeralm (`embergeralm`) | `public/data/index.json` marks it as rating-checked, but our file rates no run (no permitted source) | the mark goes with the four-branch merge, not later (controller, 2026-12-23) | `tools/official/embergeralm.json` | Carinthia, Austria | one line in the index | with the merge (ne2) |
 | 448 | Courchevel - Méribel (`courchevel-meribel`) | the chair Combes 2 at Mottaret is missing (26 of 1,489 routes, up to 11 minutes too long), and the Châtelet chair (29422053) | both chairs drawn; Châtelet through `include_ways` | `lifts-missing-aerial.md` | Savoie, France | today's OpenStreetMap extract | open |
-| 449 | Les Deux Alpes (`les-deux-alpes`) | the funicular Dôme Express (3,200 to 3,400 m) is missing | drawn, through `extra_lifts` | `lifts-missing-aerial.md` | Isère, France | the rule for funiculars, or a config entry | open |
-| 450 | Saint-Luc - Chandolin (`saint-luc-chandolin`) | the funicular from the village to Tignousa is missing | drawn, through `extra_lifts` | `lifts-missing-aerial.md` | Valais, Switzerland | the rule for funiculars, or a config entry | open |
-| 451 | Pitztaler Gletscher (`pitztaler-gletscher`) | the Gletscherexpress from the valley is missing | drawn, through `extra_lifts`; first see that the resort lists it for skiers (this map has no ratings file) | `lifts-missing-aerial.md` | Tyrol, Austria | the rule for funiculars, or a config entry | open |
+| 449 | Les Deux Alpes (`les-deux-alpes`) | the funicular Dôme Express (3,200 to 3,400 m) is missing | drawn, up only: the build takes it from the lift list (#663) | `lifts-missing-aerial.md` | Isère, France | an OpenStreetMap source | open |
+| 450 | Saint-Luc - Chandolin (`saint-luc-chandolin`) | the funicular from the village to Tignousa is missing | drawn, up only: the build takes it from the lift list (#663) | `lifts-missing-aerial.md` | Valais, Switzerland | an OpenStreetMap source | open |
+| 451 | Pitztaler Gletscher (`pitztaler-gletscher`) | the Gletscherexpress from the valley is missing | drawn, once the resort's lift list names it in a file (#663); first see that the resort lists it for skiers (this map has no ratings file) | `lifts-missing-aerial.md` | Tyrol, Austria | the resort's lift list and an OpenStreetMap source | open |
 | 452 | All the others in `lifts-missing-aerial.md` | about 45 lifts on the resorts' lists are missing or doubtful | look for each in today's OpenStreetMap when its mountain is rebuilt | `lifts-missing-aerial.md` | many | today's OpenStreetMap extract | open |
 | 453 | Heilongjiang (`resort-heilongjiang-c1de4b`) | a chair "for training only, not open to the public" (893821930) is shown like any other | hidden | `one-way-lifts-aerial.md` | Heilongjiang, China | the rebuild | open |
 | 454 | Kirkwood Mountain (`kirkwood-mountain`) | Devil's Draw (249120428) is Upper Devil's Draw (black) and Devil's Draw (blue) in one line | cut at the junction with Happiness is (778 m): upper part black, lower part blue | the resort's own list (`tools/official/kirkwood-mountain.json`); slopes on our terrain | California, USA | the extract; entries are written, and the live copy has the same cut | ready |
@@ -979,3 +979,28 @@ The number after a lift is how far before the wheel its first onward run starts.
 | 781 | Tandådalen (`tandadalen`) | Solliften (58742887), 56 m | runs start at more than one place on its line, so the tool does not choose | read on the resort's map where skiers get off | open |
 | 782 | Pitztaler Gletscher (`pitztaler-gletscher`) | Brunnenkogellift (23511343), 38 m | not one ride in one direction on our map | look at the lift first | open |
 | 783 | SkiWelt (`skiwelt`) | Poldangerlift (155865306), 53 m | not one ride in one direction on our map | look at the lift first | open |
+
+## 16. Lifts the resort has and our map lacks, mountains a to l (2026-12-24)
+
+From comparing the lift lists on file, one lift to one lift, on 234 mountains. Already rows: 174 (Disentis), 426 (Homewood
+Gondola, in place of our Madden Chair), 448 and 449 (Courchevel - Méribel, Les Deux Alpes). Corralco lacks nothing: all 8 lifts
+of its 2026 map are on ours, Coloradito in its new place (805 m). The resorts' lists give no lengths, so where a length is
+needed it has to come from the extract. Effects on directions were not measured for these rows.
+
+| No. | Mountain | Lift we lack | Place | Source | Length | State |
+|---|---|---|---|---|---|---|
+| 784 | Hemavan (`hemavan`) | Syterliften | west of the area shown, with the red run Syterbacken | new on the 2026-27 map; in OpenStreetMap since 2026-12-16 | not known | open; needs the extract |
+| 785 | Fellhorn - Kanzelwand (`fellhorn-kanzelwand`) | Scheidtobelbahn, six-seat chair | on the Fellhorn, beside the See-Eckbahn; perhaps the way to the upper Bierenwangpiste (564225700) | "opens shortly" on 2026-12-22 | not known | open; needs the extract |
+| 786 | Le Sauze (`le-sauze-1400-le-super-sauze-1700`) | drags Bologne and Pré-Guérin | not known; one of them may be our 3 Mélèzes (251702972, 351 m), which the list does not have | bulletin of 2026-12-24 | not known | open; needs the extract |
+| 787 | Les Angles (`les-angles-els-angles`) | drag Castor | beside the green run Castor, which is also missing | bulletin of 2026-12-17 | not known | open; needs the extract |
+| 788 | Le Grand Massif (`le-grand-massif`) | chair Chariande 2 | Samoëns, beside the lower part of Chariande Express | bulletin of 2026-12-20 | not known | open; needs the extract |
+| 789 | 4 Vallées (`4-vallees-verbier-la-tzoumaz-nendaz-veys`) | lift Les Creux - Savoleyres; T-bar Les Collons | from Les Creux at Verbier to Savoleyres; at Les Collons | lift report of 2026-11-24 | not known | open; needs the extract |
+| 790 | Hauser Kaibling (`hauser-kaibling`) | drag Ennslingalm | at the Ennslingalm; drawn on both resort maps | read 2026-12-22 | not known | open; needs the extract |
+| 791 | Beitostølen (`beitostlen-skisenter`) | G Beitoheisen | not known | resort list | not known | open; needs the extract |
+| 792 | Hafjell (`hafjell`) | K Lunnstadheisen | by the green run Lunnstaden | resort list; no line in OpenStreetMap on 2026-12-22 | not known | open; needs the extract |
+| 793 | Lindvallen (`lindvallen`) | button lifts Kaninen (L26) and the second Tjädern | beginner areas | SkiStar list of 2026-12-22; Kaninen has no line in OpenStreetMap | not known | open; needs the extract |
+| 794 | La Clusaz (`la-clusaz`) | Mélèzes | by the run Les Mélèzes | bulletin of 2026-12-22; no line in OpenStreetMap | not known | open; needs the extract |
+| 795 | Ishiuchi Maruyama (`ishiuchi-maruyama`) | Chuo Family Lift (A-2), two-seat chair | beside the lower part of the Sunrise Express | resort table, 2026-12-22 | not known | open; needs the extract |
+| 796 | Eaglecrest (`eaglecrest`) | Black Bear chair | by the green Black Bear Access | resort map, 2026-12-22 | not known | open; needs the extract |
+| 797 | Lutsen Mountains (`lutsen-mountains`) | Bridge Chair | the way back over the river | resort list | not known | open; needs the extract |
+| 798 | Kranjska Gora (`kranjska-gora`) | Brincelj | not known; probably the small carpets by the village | resort list of 2026-12-24 | not known | open; needs the extract |

@@ -39,5 +39,9 @@
  "rename": {
   "Gilbert's Gluch": "Gilbert's Gulch",
   "Shortcut": "Short Cut"
+ },
+ "drop_ways": {
+  "258140910": "Happy Platter: not on the 2026-27 trail map and not among the 7 lifts of the resort's own report (skihomewood.com/snowreport/), read 24 Dec 2026",
+  "258140911": "Alpine Platter: not on the 2026-27 trail map and not among the 7 lifts of the resort's own report (skihomewood.com/snowreport/), read 24 Dec 2026"
  }
 }

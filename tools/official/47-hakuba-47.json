@@ -17,6 +17,16 @@
   "384123113": 0
  },
  "runs_note": "For the rebuild: the red Route 4 beside the pair lifts is not on our map. 1453341585 (134 m between lifts E and C) has no line on the resort's map and stays green as on live.",
- "changes": [],
+ "changes": [
+  {
+   "run": "Route 3",
+   "way": "454570722",
+   "from": 3,
+   "to": 3,
+   "source": "the resort's own trail map (Map_JA.pdf, October 2026) and the joint Goryu and Hakuba 47 map for 2025-26: black, not the double diamond both maps have for expert runs",
+   "date": "2026-12-24",
+   "method": "Two resort maps. The sign stays black; the inner level goes from 3 on live to 2 at a rebuild, which is easier for directions, allowed at the rebuild"
+  }
+ ],
  "way_ratings_note": "Matched by place on the resort's map: Route 1 with its links red, Route 2 black, Route 3 black. Added 2026-12-24: Route 8 with the upper part of Route 7 454570742, Route 5 454570740, Route 6 454570741 with 454570721, Route 7 154250577 and 384123113, all green, as on live."
 }

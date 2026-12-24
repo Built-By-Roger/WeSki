@@ -31,5 +31,8 @@
   "1126006534: green to blue"
  ],
  "runs_note": "The last flat stretch of 1126006527 to the chairlift is also the end of runs 1 and 2, drawn red there. It is the only way back to the lift from the green 12 and stays green.",
- "not_on_map_note": "3 Kula (red), one of 1 and 2, 9 Bjørneriket (green), 10 the X-cross (red) and 15 (green) are not on our map."
+ "not_on_map_note": "3 Kula (red), one of 1 and 2, 9 Bjørneriket (green), 10 the X-cross (red) and 15 (green) are not on our map.",
+ "confirm": {
+  "way 1126006522": "1 Slalåmen (black) or 2 Bratthenget (red), both drawn on the resort's trail map Loypekart-2026.pdf; which of the two is not clear (see unconfirmed)"
+ }
 }
