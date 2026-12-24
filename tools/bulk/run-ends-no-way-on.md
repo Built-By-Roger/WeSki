@@ -15,7 +15,7 @@ these are 118 places. An earlier count said 260 ends; it had Alta and Snowbird i
 The table was judged from our own maps (houses, places, contour lines, hidden pieces), so a "valley end" says that the run arrives at houses or
 a road, not that a bus runs there. Resort maps were read afterwards for Telluride and for the eight "former pistes" only. Many of these
 ends were already looked at the day before: `no-way-out-ny.md` and the rows of `rebuild-queue.md` come first where they say more, and are named
-below. **No join was added and no live map changed.** Three corrected copies are on the preview (see "former piste").
+below. **No join was added.** Three live maps changed on 2026-12-24: five former pistes are hidden (see "former piste").
 
 ## Lines missing or wrong
 
@@ -73,7 +73,7 @@ Figures are along the hidden line, steepest over 20 m.
 | Rosa Khutor (`rosa-khutor`) | 2 | Gorizont, Ober Khutor | 43.63870, 40.32984, 1,185 m | two runs, stop at 1,185 m above houses |
 | Artesina (`artesina`) | 1 | 14 Gavo | 44.23803, 7.78623, 1,637 m | stops on a slope at the edge of the map; may lead on to Frabosa or Prato Nevoso |
 | Mt. Baldy Family (`mt-baldy-family`) | 1 | Lower Cabin Trail | 49.14975, -119.24261, 1,733 m | level ground among the cabins, no houses on our map |
-| Nassfeld, Mokrine (`nassfeld-mokrine`) | 1 | ehemalige rote Piste | 46.58863, 13.26268, 1,212 m | its name says "former red piste" (see below); a copy that hides it is on the preview |
+| Nassfeld, Mokrine (`nassfeld-mokrine`) | 1 | ehemalige rote Piste | 46.58863, 13.26268, 1,212 m | its name says "former red piste" (see below); hidden on the live map since 2026-12-24 |
 | Passo Stelvio - Stilfserjoch (`passo-stelvio-stilfserjoch`) | 1 | Skiroute 9 / fuori pista primaverile | 46.49913, 10.45780, 3,075 m | spring ski route, stops at 3,075 m in the open |
 | Powder Mountain (`powder-mountain`) | 1 | Dead Horse Point | 41.37385, -111.78268, 2,385 m | stops half-way down, drains to the bottom above. **Settled:** the shuttle, as above |
 | Pra-Loup 1600 (`pra-loup-1600`) | 1 | Sources du Verdon | 44.30107, 6.56236, 1,914 m | stops at 1,914 m in the open |
@@ -107,12 +107,12 @@ run list. Hiding a named run needs two resort sources. **Five can be hidden, thr
 | St. Johann in Tirol | Skiweg ehemalige rote Piste 1e 1424454675, 831 m, blue, from 5a to the hotels in the west | **a green line "Ski-Out Apfeldorf" in the same place** | no 1e | **stays**: it seems to be in use under a new name. The tie is by position only, so no renaming yet | likely |
 | Arolla (`arolla`) | La Remointze - ancienne piste 1375037670, 583 m, blue sign | a yellow ski route leaves the blue Remointse run there and comes down to the foot of the lift (Evolène region map, infosnow.ch, 4/2024) | the route closest to it is "Itinéraire n°4 - Les Chottes" | **stays**: it may be that route. Then it should carry the ski route sign, which is harder than today's | not clear; needs a second map |
 
-**Copies on the preview**, made from the live maps of 2026-12-24, with only those five pieces hidden and nothing else changed. Live build, then copy:
+**Live since 2026-12-24** (pushed by the controller session): the live maps with only those five pieces hidden and nothing else changed. Build before, then after:
 Nassfeld ed59fab0231c, 2dc501de32d3; Schönried db08728881c7, 1acc1211f5a6; St. Johann 4543db320517, 7401a5036b31. Checked before and after
 at all four levels and all three uphill settings: 0 runs lost, 0 of 14,508 trips between lifts lost, no other run left without a way to a lift. The map and
 connection tests pass on the copies. None of the five was the only way anywhere.
 
-So that a rebuild keeps them hidden, the configs need `drop_ways` for 1540957836; 688051099 and 1422976151; 1424454677 and 1424454678.
+So that a rebuild leaves them out too, the three configs name them under `drop_ways` with the sources.
 The full Gstaad map (PDF) was not opened: its host refuses robots.
 
 ## Valley, village or road ends
