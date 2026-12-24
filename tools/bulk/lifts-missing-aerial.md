@@ -74,4 +74,5 @@ maps, lists or not; besides Saas-Fee, Les Deux Alpes and Saint-Luc this leaves:
   glacier are not affected.
 - Andermatt: the train over the Oberalp Pass is not on the map. Whether the resort counts it as a lift was not checked.
 
-The cause is issue #663. This check was made from memory of which resorts have a funicular, so it can have missed small ones.
+The cause is issue #663; since 2026-12-24 the build takes a funicular that is on the resort's lift list from its track
+(`tools/rail_lifts.py`), so these maps get theirs at their next rebuild, Pitztal only once it has a lift list. This check was made from memory of which resorts have a funicular, so it can have missed small ones.

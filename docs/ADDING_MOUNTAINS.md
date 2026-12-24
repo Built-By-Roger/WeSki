@@ -116,8 +116,12 @@ And one independent check, which catches what geometry cannot (an area reached o
    timetables (Zermatt Bergbahnen's winter timetable, Les Contamines' piste map), and the 2026 piste maps of La
    Plagne, Paradiski (Les Arcs) and Tignes – Val d'Isère (labels from the PDF text where it has any, otherwise read
    by hand from 400 dpi tiles). Lifts on a resort's list that are drawn as railways in OpenStreetMap
-   (`railway=funicular`: Tignes' Funival and Perce-Neige, Zermatt's Leisee-Shuttle) are only built when the
-   config lists them under `extra_lifts` with `"rail": true`. A listed name made only of lift words ("Gondola", "Cabriolet", "Chair 12")
+   (`railway=funicular`: Tignes' Funival and Perce-Neige, Zermatt's Leisee-Shuttle) are built from their track when
+   the resort's list in `tools/official/<id>.json` (`lifts`) names them (`tools/rail_lifts.py`, #663, 2026-12-24): uphill
+   only, unless the config names them under `two_way_lifts` because the resort says they carry people down too. A listed
+   funicular that is not found is printed ("LOOK: funiculars on the resort's lift list, not found"). Trains, and a
+   funicular that has to be drawn differently, still need `extra_lifts` with `"rail": true`; one drawn that way is not
+   built twice. A listed name made only of lift words ("Gondola", "Cabriolet", "Chair 12")
    cannot be matched by name, so the whole-resort search ignores it (it once matched every lift around Park City).
 
 A separate area reached by shuttle (Snowshoe's Silver Creek) goes in `isolated_lifts` with a note.

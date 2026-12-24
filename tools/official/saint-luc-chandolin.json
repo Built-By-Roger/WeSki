@@ -123,7 +123,7 @@
  ],
  "lifts_source": "the same report, 2026-12-22: lifts 1 to 16 with name and kind icon (1 Funiculaire, 2 Tsapé 4-seat chair, 3 Rotsé 4-seat chair, 4 Forêt 6-seat chair, 5 Tignousa, 6 Col des Ombrintzes, 7 Pas-de-Boeuf, 8 Bella-Tola, 11 Illhorn Inférieur, 12 Illhorn Superieur and 13 Etables drag lifts, 14 Tza - Baby a baby lift, 10, 15 and 16 Minigliss carpets); there is no lift 9",
  "lifts_explained": {
-  "Funiculaire St-Luc - Tignousa": "lift 1 on the report; not on the map: the build takes funiculars only from extra_lifts in the resort config, and tools/resorts/saint-luc-chandolin.json has none",
+  "Funiculaire St-Luc - Tignousa": "lift 1 on the report; not on the map: the next rebuild takes it from this list (#663)",
   "Tza - Baby": "the map's Tza (surface lift, 215 m, at the Tza)",
   "Minigliss ESS St-Luc": "the report draws two lift lines under this name in the St-Luc beginners' zone at Tignousa: the map's Minigliss ESS Saint-Luc carpet and its Ecole platter (177 m), which is not named on the report",
   "Rotsé": "the map's Le Rotsé chair (4 seats, as the report)",
