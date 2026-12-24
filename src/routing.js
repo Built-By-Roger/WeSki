@@ -796,6 +796,7 @@ export class Router {
         if (opts.group > 1 && this.resort.lifts[e.r].seats > 0) { st.seats = this.resort.lifts[e.r].seats; st.split = this.splits(e.r, opts); }
       }
       else { push('walk', null, -1, -1, len, m, seg); onFoot(seg, e.pts.length === 4); }   // two points: a straight link, not a mapped path
+      if (link > max) { const st = steps[steps.length - 1]; st.named = Math.max(st.named ?? -1, this.joinLevelOf(e, rev)); }   // for overNames()
     }
     // Fold tiny leftover fragments into their neighbours so the list reads cleanly.
     const tidy = steps.filter((s) => ((s.kind === 'ski' || s.kind === 'lift' || s.kind === 'offwalk' || s.kind === 'join') && s.dist >= 3) || s.dist >= 15 || s.climb >= 2 || (s.lvl > max && s.dist >= TOUCH) || steps.length === 1);

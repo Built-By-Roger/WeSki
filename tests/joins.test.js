@@ -119,7 +119,7 @@ describe('ski joins measured on the terrain (#657)', () => {
     const j = r.steps.find((s) => s.kind === 'join');
     expect(j.over).toBe(true);
     const w = overWarning(R, r, 0, metres);
-    expect(w.text).toContain('a link off the marked runs (Double black)');
+    expect(w.text).toContain('a link off the marked runs (Black)');
     // with a listed run beside it, the run is taken instead
     const r2 = map({ len: 40, drop: 32, other: true }).router.route({ node: 2 }, { node: 0 }, at(0));
     expect(r2.over).toEqual([]);
@@ -143,7 +143,7 @@ describe('ski joins measured on the terrain (#657)', () => {
       const off = router.route(on(200, share), { node: 0 }, at(0));
       expect(off.ok).toBe(true);
       expect(off.over.map((s) => s.kind)).toEqual(['join']);
-      expect(overWarning(R, off, 0, metres).text).toContain('a link off the marked runs (Double black)');
+      expect(overWarning(R, off, 0, metres).text).toContain('a link off the marked runs (Black)');
       const to = router.route({ node: 1 }, on(200, share), at(0));
       expect(to.ok).toBe(true);
       expect(to.over.map((s) => s.kind)).toEqual(['join']);
@@ -215,8 +215,16 @@ describe('ski joins measured on the terrain (#657)', () => {
       const { R, router } = map({ len: 200, drop });   // 60 m: 16.7 degrees, 73: 20, 115: 29.9, 160: 38.7
       const r = router.route({ node: 2 }, { node: 0 }, at(limit)), warned = overWarning(R, r, limit, metres);
       expect(r.over.map((s) => s.kind), `${drop} m at limit ${limit}`).toEqual(told ? ['join'] : []);
-      expect(!!warned && warned.text.includes('a link off the marked runs')).toBe(told);
+      // the name keeps the levels of the cost (JOIN_DEG); a link inside the limit by those is called steep, without a level
+      expect(warned?.text.includes('a steep link off the marked runs')).toBe(told || undefined);
     }
+  });
+
+  it('a link of 35 to 45 degrees keeps the name Black, also where a steeper limit already warns', () => {
+    const { R, router } = map({ len: 200, drop: 160 });   // 38.7 degrees
+    const say = (max) => overWarning(R, router.route({ node: 2 }, { node: 0 }, at(max)), max, metres).text;
+    expect(say(2)).toContain('a steep link off the marked runs');
+    expect(overWarning(R, router.route(on(200, 0.2), { node: 0 }, at(1)), 1, metres).text).toContain('a link off the marked runs (Black)');
   });
 
   it('a link that is only told sooner changes no way: it is taken as before, though a longer run avoids it', () => {
