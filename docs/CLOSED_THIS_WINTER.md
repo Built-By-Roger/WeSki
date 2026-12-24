@@ -24,6 +24,7 @@ row here. `tools/test_closed_this_winter.py` fails when a config says so and its
 | Jeunesse Kurikoma (`jeunesse-kurikoma`) | 第4クワッドリフト 505797389 and runs 505797381, 505797382, 505797383 | 休止中 (not running) on the course map, slope no entry (www.jeunesse-ski.com, read 2026-12-24) |
 | Les Grands Montets (`les-grands-montets`) | runs from the top station: 218454353, 244280952, 244281102, 311743620, 377312006, 860901464, 1365539613, 1434833522, 1434833523 | the summit cable car is being rebuilt (2026-27 map). It may take more than one winter |
 | Lus-la-Jarjatte (`lus-la-jarjatte`) | lifts Aiguilles 213210779 and Champ Tondu 2 213210776; runs 213210773, 213210774, 213210780, 213210782, 213210783, 213210785 | not on the list of lifts for this winter (lesstationsdeladrome.fr, read 2026-12-22; drome-cestmanature.com, 2026-12-11) |
+| Snowland (`snowland`) | lift Magic Carpet 1587141453 and Beginner Area 1587144835 | "coming soon" on the resort's page and map (www.snowlandutah.com, read 2026-12-24) |
 | Winghills Shiratori (`winghills-shiratori`) | ペアリフト 452691964 | no operation planned this season (winghills.net, read 2026-12-24) |
 | Yongpyong (`yongpyong`) | runs Rainbow II 533260311, Silver 533239979, New Gold 533196096 | not open in the 2026-27 season. Of Rainbow II only the upper part is closed |
 | Yuzawa Kogen (`yuzawa-kogen`) | Landau 504457840, the ropeway to GALA | closed for the winter (gala.co.jp, notice of 2026-09-15, read 2026-12-23) |
@@ -50,3 +51,5 @@ The resort says closed, but not that it is for the season. Hide only if it then 
 | Sanlaiva (`sanlaiva`) | courses 1 and 2 (506287012, 506287013), probably with 第2リフト 506287023 | 2 of 7 courses and 1 of 3 lifts 休止, without naming the lift (sanlaiva.com/gerende, read 2026-12-24) |
 | Vuokatti (`vuokatinrinteet`) | Itärinteiden tuolihissi 24243397 | closed, beside the opening hours for 19 December to 9 January (vuokatti.fi, read 2026-12-24) |
 | Yuzawa Park (`yuzawa-park-yuzawa-paku-suki-ba`) | 第3ペアリフト 504416217 | repair planned about 20 January (www.park-resort.com, read 2026-12-24) |
+| Vigiljoch (`san-vigilio`) | runs Seehof and Jocher (245214922, 245214923, 245214924) and their two tows | the two runs "bleiben geschlossen", without a season, on a page changed on 2026-11-26 (www.vigiljoch.com, read 2026-12-24) |
+| Snowland (`snowland`) | the new main lift Ridgeline 1587141451 | still being built, "Opening January 2027" (www.snowlandutah.com, read 2026-12-24) |

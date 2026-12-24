@@ -1,0 +1,21 @@
+{
+ "source": "the resort's own piste plan (www.entremonts.fr, PDF of 2023, linked in December 2026), read 2026-12-24 twice, the second time blind",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "1028509354": 3,
+  "204769426": 2,
+  "20204769426": 3,
+  "1028509353": 2,
+  "1028509355": 2,
+  "204769425": 2,
+  "20204769425": 1,
+  "204769429": 0,
+  "1028509357": 1,
+  "1028509356": 1
+ },
+ "way_ratings_note": "By place. La Julienne, black, left of the Bruyères lift from top to bottom: 1028509354 and the part of 204769426 below their junction, which was red on live. Les Bruyères, red, right of the lift to the bottom: 204769426 above that junction, 1028509355, 1028509353 and 204769425, which was blue on live. Its last 235 m are shared with La Combe (light blue: 1028509356 and 1028509357) and stay blue. Les Nantets, green: 204769429. The crossing under the lift in the middle of 204769426 is not on the plan. OpenStreetMap ways are cut at the two junctions (split_ways).",
+ "partial": "The two runs at the Prés lift (204768477 and 204768478) are not on the plan, which shows at most a beginners' area there: they keep the level on live, as guesses. 204768478 falls 27.9 degrees on its steepest 30 m; one level harder it would close the only way from that lift for skiers who keep to red",
+ "changes": []
+}
