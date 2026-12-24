@@ -1,5 +1,6 @@
 {
  "source": "Les Contamines-Montjoie piste map 2026-27 (lescontamines.com, 26_contamines_plan-pistes-1-1.pdf, 'Plan des pistes 2026 / 2027'), line colours read by hand, and the resort's live piste list (lescontamines.net/ouverture.html, 50 pistes by sector with colour), both read 2026-12-22; first read from the 2025-26 map",
+ "source_note": "Do not read lescontamines.net again: its robots.txt refuses us by name (anthropic-ai), and lescontamines.com closes its PDF files. The live piste list was read on 2026-12-22, before we knew (found 2026-12-24). The ratings stay as they are; for a new check, use another source.",
  "fetched": "2026-12-22",
  "scheme": "colour",
  "runs": {

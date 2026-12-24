@@ -86,7 +86,7 @@ Roccaraso's gondola B2 Vallone - Crete Rosse is on the resort's list and map but
 
 | Mountain | Lift | With it | Trips lost |
 |---|---|---|---|
-| Brentonico (`brentonico`) | drag Ancora (67883209), 920 m | a walk of 97 m, flat, from the pass to Diretta Bucaneve (`links`): the drag was our only way on from there | 0 |
+| Brentonico (`brentonico`) | drag Ancora (67883209), 920 m | a walk of 97 m, flat, from the pass to Diretta Bucaneve: the drag was our only way on from there. At a rebuild `links` makes it 139 m, from the unnamed piece at the pass (tried in a build made from our own map, not from a fresh extract) | 0 |
 | Homewood (`homewood`) | Happy Platter (258140910), 155 m, and Alpine Platter (258140911), 166 m | nothing | 0 |
 | Hakuba Happo-One (`hakuba-happo-one`) | chair of the ski-jump stadium (820099808), 198 m | nothing | 0 |
 | Kranjska Gora (`kranjska-gora`) | drag Slatna (451561255), 234 m | its two slopes, 451561254 and 451561256, reached by nothing else | only those to and from the lift itself |
