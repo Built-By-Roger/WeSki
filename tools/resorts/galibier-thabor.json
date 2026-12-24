@@ -71,5 +71,9 @@
  "building_places": "tagged",
  "building_places_note": "Valloire and Valmeinier: OpenStreetMap names almost every chalet, holiday residence and farm (662 'service' places of 827 on the live map before 2026-12-22); only buildings tagged as a restaurant, hotel, shop or other place are kept.",
  "info_places": "offices",
- "info_places_note": "OpenStreetMap has 139 named walking guideposts, boards and maps around Valloire and Valmeinier (mostly summer hiking signs); only the tourist offices are kept as places."
+ "info_places_note": "OpenStreetMap has 139 named walking guideposts, boards and maps around Valloire and Valmeinier (mostly summer hiking signs); only the tourist offices are kept as places.",
+ "extra_trails": [
+  {"name": "Selles", "pts": [[6.463715, 45.140196], [6.463695, 45.139517]], "piece": true, "why": "75 m between ways 902333914 and 666534823: the resort's 2026-27 trail map (valloire.net) draws blue Selles as one line across black Mérégers (read 2026-12-24). Leave out if OpenStreetMap has the piece"}
+ ],
+ "keep_traced": ["Selles"]
 }

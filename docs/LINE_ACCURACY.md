@@ -14,6 +14,8 @@ measures how well it comes back), `--debug DIR` (picture per run: photo, open gr
 line red, found line cyan), `--write` (moves hand-drawn `extra_trails` in the config), `--widths` (saves widths to
 `tools/widths/<id>.json`; `build_zones.py` puts them on the runs as `w`; the app's "on this run" check uses them).
 Photo cells are cached in `$ALIGN_CACHE`.
+- **Do not run the photo step for now** (2026-12-24): `imagery.nationalmap.gov`, the host of the USGS photos, refused its
+  robots.txt (403), which counts as a no. Nobody runs it until someone has read the host's terms.
 - Safety rules for `--write`: only with clear evidence (strip found on 60% of the run, forest on both sides); never
   more than 70 m (beyond that it can be the neighbouring run); never onto a strip that is already another mapped run;
   never for glades or tree runs (their nearby strips are other runs).

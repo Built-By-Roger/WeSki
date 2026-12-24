@@ -191,8 +191,10 @@ def before(rid, q):
             bad += doubled(runs, way, keep, off.get("scheme") == "colour")
     for way, at in q.get("ends", []) if R else []:
         m = past_junction(R, runs[way], at) if way in runs else None
-        if m is None or m < 10:
-            bad.append(f"{way}: " + ("not on the map, or not at this junction" if m is None else f"goes on only {m:.0f} m past it"))
+        if m is None:
+            bad.append(f"{way}: not on the map, or not at this junction")
+        elif m < 10:
+            note.append(f"{way}: already cut off here (tools/cut_ends.py); the rebuild must not bring the end back")
     for way in q.get("gaps", []) if R else []:
         if way not in runs:
             bad.append(f"{way}: not on the map")

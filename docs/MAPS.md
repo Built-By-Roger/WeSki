@@ -95,6 +95,10 @@ penalty. A cut-across is at most 70 m, is scaled by the side slope, and is dropp
 5 m from an even grade or falls away steeper than 25%. A step or two (2 m of climb) steeper than the cut-off is always
 allowed to reach a junction. The app knows terrain only, not trees, ropes or signs.
 
+A `Router` keeps what a move costs for each limit and uphill setting (`_costs`), because a loaded map does not change: a
+change to a run's level, a height or the graph needs a new `Router`. A search stops once nothing still open can beat an
+arrival it has, and with a climb limit it drops ways that can no longer keep it (`_left`). None of this changes an answer.
+
 Walking links and hikes count too: a walk uphill takes 6 seconds more per metre climbed, its climb is part of the
 route's total, and it counts toward the "Total climb per route" limit. The search takes the quickest route when that is
 within the limit, and otherwise looks for the quickest one that is, even where a quicker way to a junction along it

@@ -473,9 +473,10 @@
     [-111.65868, 40.57996]
    ],
    "why": "last 81 m of way 994105784: the resort's 2026-27 trail map draws Miner's Road down to Creek Road (read 2026-12-23). Leave out if OpenStreetMap has the piece"
-  }
+  },
+  {"name": "Crooked Mile", "pts": [[-111.616564, 40.583219], [-111.615396, 40.583829], [-111.615254, 40.58391]], "piece": true, "why": "135 m between ways 1304917769 and 564199055, past the start of Patsey Marley: the resort's 2026-27 trail map draws Crooked Mile as one line (read 2026-12-24). Leave out if OpenStreetMap has the piece"}
  ],
- "keep_traced": ["Lower Chip's", "Wilbere Cutoff", "Miner's Road"],
+ "keep_traced": ["Lower Chip's", "Wilbere Cutoff", "Miner's Road", "Crooked Mile"],
  "way_names": {
   "1336352540": "Mozzarella Bowl"
  },

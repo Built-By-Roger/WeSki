@@ -6,5 +6,7 @@
  "outside_core": {},
  "lift_end": {},
  "uphill": {},
- "doubled": {}
+ "doubled": {
+  "Gitalong Road ~ Gitalong Road": "on purpose (2026-12-24): the hand-drawn piece fills the hole between two OpenStreetMap parts of this run, as the resort's map draws it (extra_trails, \"piece\"); it lies on neither of them"
+ }
 }

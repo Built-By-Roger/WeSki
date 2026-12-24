@@ -1,5 +1,5 @@
 {
- "source": "SilverStar trail map by James Niehues, front side, back side and Alder Point inset (skimap.org map 36748, 2025), read by hand from 400 dpi tiles; symbols and line colour; checked 2026-12-22 against SilverStar 25-26 Web Map V2 (the resort's trail map PDF, skisilverstar.com winter maps page), front and back read by hand 2026-12-22 and the resort's own lift and trail feed (api.skisilverstar.com dor/drupal/trails, alpine trails with their difficulty), fetched 2026-12-22 (the feed's rating agrees with the trail map on every run both name)",
+ "source": "SilverStar trail map by James Niehues, front side, back side and Alder Point inset (skimap.org map 36748, 2025), read by hand from 400 dpi tiles; symbols and line colour; checked 2026-12-22 against SilverStar 25-26 Web Map V2 (the resort's trail map PDF, skisilverstar.com winter maps page), front and back read by hand 2026-12-22 and the resort's own lift and trail feed (api.skisilverstar.com dor/drupal/trails, alpine trails with their difficulty), fetched 2026-12-22 (the feed's rating agrees with the trail map on every run both name). The \"25-26 Web Map V2\" PDF is on cms.skisilverstar.com, whose robots.txt refuses all automated visitors: it is not fetched again (found 2026-12-24)",
  "fetched": "2026-12-22",
  "runs": {
   "25 North": 1,

@@ -77,5 +77,9 @@
  ],
  "drop_ways": {
   "444879005": "Tubing Hill Lift: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
- }
+ },
+ "extra_trails": [
+  {"name": "Gitalong Road", "pts": [[-106.375663, 39.630975], [-106.376108, 39.631185]], "piece": true, "why": "45 m between ways 1562631256 and 17047626: the resort's Front Side trail map of 2026-10-25 draws green Gitalong Road as one line across Giant Steps and Lindsey's (read 2026-12-24). Leave out if OpenStreetMap has the piece"}
+ ],
+ "keep_traced": ["Gitalong Road"]
 }

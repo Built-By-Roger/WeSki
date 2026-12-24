@@ -45,5 +45,9 @@
  "isolated_notes": {
   "Auche": "rule: not joined to the rest of the lifts on the map",
   "Combettes": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "extra_trails": [
+  {"name": "Drayette", "pts": [[6.941666, 44.803774], [6.94103, 44.803082]], "piece": true, "why": "92 m between ways 1423942398 and 185131619: the resort's 2026-27 trail map (lequeyras.com) draws blue La Drayette as one line from the top of La Brune to the foot of Le Ruibon (read 2026-12-24). It lies beside the end of red way 698922430, which OpenStreetMap gives the same name. Leave out if OpenStreetMap has the piece"}
+ ],
+ "keep_traced": ["Drayette"]
 }

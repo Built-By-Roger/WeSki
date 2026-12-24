@@ -107,7 +107,7 @@ class Heap {
     k[i] = key; v[i] = val;
   }
   pop() {
-    const k = this.k, v = this.v, top = [k[0], v[0]], key = k.pop(), val = v.pop(), n = k.length;
+    const k = this.k, v = this.v, top = v[0], key = k.pop(), val = v.pop(), n = k.length;
     if (n) {
       let i = 0;
       for (;;) {
@@ -389,14 +389,29 @@ export class Router {
     return this._snaps(x, y, 0)[0] || null;
   }
 
+  /** West, east, south and north end of every edge, four numbers each. */
+  _boxes() {
+    if (this.boxes) return this.boxes;
+    const box = (this.boxes = new Float64Array(4 * this.edges.length));
+    this.edges.forEach(({ pts }, i) => {
+      let w = Infinity, e = -Infinity, s = Infinity, n = -Infinity;
+      for (let k = 0; k + 1 < (pts?.length ?? 0); k += 2) { w = Math.min(w, pts[k]); e = Math.max(e, pts[k]); s = Math.min(s, pts[k + 1]); n = Math.max(n, pts[k + 1]); }
+      box.set([w, e, s, n], 4 * i);
+    });
+    return box;
+  }
+
   /** The nearest edge, plus other trails within `near` metres (best point on each trail), nearest first. */
   _snaps(x, y, near, max = SNAP_MAX) {
-    const all = [];
+    const all = [], box = this._boxes();
+    let far = max;   // nothing further away than this can still count: neither the nearest, nor within reach of it
     for (let i = 0; i < this.edges.length; i++) {
       const e = this.edges[i];
       if (e.k === 'l' || e.k === 'v') continue;
+      if (Math.hypot(Math.max(box[4 * i] - x, 0, x - box[4 * i + 1]), Math.max(box[4 * i + 2] - y, 0, y - box[4 * i + 3])) > far + 1e-3) continue;
       const n = nearestOnLine(e.pts, x, y);
       if (n.d > max) continue;
+      far = Math.min(far, Math.max(n.d, near + 40));
       const total = lineLength(e.pts) || 1;
       all.push({ e: i, d: n.d, along: (n.along * e.len) / total, x: n.x, y: n.y });
     }
@@ -458,6 +473,8 @@ export class Router {
   }
 
   _withinClimb(from, to, opts) {
+    // kept for the searches of this one question: the runs beside a place, what is closed, the bounds of _left()
+    opts = { ...opts, known: { snaps: new Map(), shut: new Uint8Array(this.edges.length) } };
     const cap = (TOLERANCE[opts.tol] || TOLERANCE.normal).cap, quickest = this._route(from, to, opts, 'quick');
     if (!quickest.ok || quickest.climb <= cap) return quickest;
     const capped = this._route(from, to, opts, 'capped', cap);
@@ -485,20 +502,95 @@ export class Router {
       pts: toTrail ? [place.x, place.y, s.x, s.y] : [s.x, s.y, place.x, place.y] };
   }
 
+  /** What whole pieces cost this skier, forwards (2 * edge) and backwards (+ 1), filled in as searches need it and kept: a
+   *  map does not change once it is loaded. NaN: not worked out yet, Infinity: no way. Lifts are not kept (waits, groups). */
+  _costs(opts) {
+    const key = `${opts.maxDiff ?? 3} ${opts.tol || 'normal'} ${opts.within ? 'within' : ''}`;
+    this.costs ??= new Map();
+    if (!this.costs.has(key)) {
+      const make = () => new Float64Array(2 * this.edges.length).fill(NaN);
+      this.costs.set(key, { c: make(), up: make() });
+    }
+    return this.costs.get(key);
+  }
+
+  /** Where a way to any lift may end: its bottom station, or either end of a two-way one. Not the top of a two-way chair
+   *  (unless it is nearly level): few let skiers ride down, so it counts only when wayOn() finds nothing else. */
+  _boarding(to, opts) {
+    return this.edges.filter((e) => e.k === 'l' && !e.off && !this.blocked(e, opts))   // off: a part of the lift, whose own edge counts
+      .flatMap((e) => (e.bi && (to.chairTops || !this.chairDown(e)) ? [e.a, e.b] : [e.a]));
+  }
+
+  /** The least still to come from every place to one of the last pieces (last: place -> [{c, up}]), searched from the
+   *  destination back. what: 'c' (cost) or 'up' (climb). move(k) gives {c, up} of move k, or null. */
+  _left(last, move, what) {
+    const left = new Float64Array(this.nodes.length).fill(Infinity), heap = new Heap();
+    const reach = (n, v) => { if (v < left[n]) { left[n] = v; heap.push(v, n); } };
+    for (const [n, ends] of last) for (const e of ends) reach(n, e[what]);
+    while (heap.size) {
+      const v = heap.k[0], n = heap.pop();
+      if (v > left[n]) continue;
+      for (const o of this.out[n]) {   // o leads from here to o.to; the skier comes the other way over the same edge
+        if (left[o.to] <= v) continue;
+        const m = move(2 * o.e + (o.rev ? 0 : 1));
+        if (m) reach(o.to, v + m[what]);
+      }
+    }
+    return left;
+  }
+
   _route(from, to, opts, mode, cap = Infinity) {
     const N = this.nodes.length, T = TOLERANCE[opts.tol] || TOLERANCE.normal, least = mode === 'least';
     const best = new Float64Array(N).fill(Infinity), bestOther = new Float64Array(N);
-    const leastUp = new Float64Array(N).fill(Infinity), settled = new Array(N).fill(null);
+    const leastUp = new Float64Array(N).fill(Infinity), settled = new Map();   // settled: only where the last pieces start
     const upOf = (m) => (mode === 'quick' ? 0 : m.up);
+    // whole pieces come up many times: their cost and climb are kept, and what is closed today (shut: 1 open, 2 closed)
+    const kept = this._costs(opts), shut = opts.known.shut, go = { c: 0, up: 0 };
+    const move = (k) => {   // k: 2 * edge, + 1 backwards. The answer is good until the next call
+      const ei = k >> 1, e = this.edges[ei];
+      if (!shut[ei]) shut[ei] = this.blocked(e, opts) ? 2 : 1;
+      if (shut[ei] === 2 || (to.anyLift && e.k === 'l')) return null;   // the way on ends at the first lift
+      go.c = kept.c[k]; go.up = kept.up[k];
+      if (Number.isNaN(go.c)) {
+        const m = this.leg(e, !!(k & 1), e.len, opts);
+        go.c = m ? m.c : Infinity; go.up = m ? m.up : 0;
+        if (e.k !== 'l') { kept.c[k] = go.c; kept.up[k] = go.up; }
+      }
+      return go.c < Infinity ? go : null;
+    };
     // Riding a lift: the route starts where it lets you off (falls back to your position if the lift is unknown).
     const ride = from.lift != null ? this.edges.findIndex((e) => e.k === 'l' && e.r === from.lift) : -1;
-    const sFrom = ride >= 0 || from.node != null ? null : this._snaps(from.x, from.y, NEAR_START, WALK_MAX);
-    const sTo = !to.anyLift && (to.node == null || to.node < 0) ? this._snaps(to.x, to.y, NEAR_START, WALK_MAX) : null;
+    const beside = (p) => {
+      const known = opts.known.snaps;
+      if (!known.has(p)) known.set(p, this._snaps(p.x, p.y, NEAR_START, WALK_MAX));
+      return known.get(p);
+    };
+    const sFrom = ride >= 0 || from.node != null ? null : beside(from);
+    const sTo = !to.anyLift && (to.node == null || to.node < 0) ? beside(to) : null;
     if (sFrom && !sFrom.length) return { ok: false, reason: 'from_off_network' };
     if (sTo && !sTo.length) return { ok: false, reason: 'to_off_network' };
+
+    // The last pieces to the destination, so that the search can stop when nothing still open can beat an arrival it has.
+    const last = new Map(), arrive = (n, c, up) => { if (!last.has(n)) last.set(n, []); last.get(n).push({ c, up }); };
+    for (const [i, s] of (sTo ?? []).entries()) {
+      const e = this.edges[s.e], hop = !this.blocked(e, opts) && this._hop(to, s, i === 0, false, T);
+      if (!hop) continue;
+      const f = this.leg(e, false, s.along, opts), b = this.leg(e, true, e.len - s.along, opts);
+      if (f) arrive(e.a, f.c + hop.c, upOf(f) + hop.up);
+      if (b) arrive(e.b, b.c + hop.c, upOf(b) + hop.up);
+    }
+    const boarding = to.anyLift ? this._boarding(to, opts) : [];
+    for (const n of boarding) arrive(n, 0, 0);
+    if (!sTo && !to.anyLift) arrive(to.node, 0, 0);
+    let found = Infinity;   // the best arrival so far
+    // with a climb limit: the least climb and the least cost still to come from each place, so that hopeless ways are dropped
+    const climbLeft = cap < Infinity ? (opts.known.climbLeft ??= this._left(last, move, 'up')) : null;
+    const costLeft = cap < Infinity ? (opts.known.costLeft ??= this._left(last, move, 'c')) : null;
+
     const heap = new Heap();
     const seed = (n, c, up, prev) => {
       const key = least ? up : c, other = least ? c : up;
+      if (climbLeft && (up + climbLeft[n] > cap + 1e-6 || c + costLeft[n] > found + 1e-6)) return;
       if (up > cap || up >= leastUp[n] || (key >= best[n] && (least || other >= bestOther[n]))) return;
       if (key < best[n]) { best[n] = key; bestOther[n] = other; }
       heap.push(key, { n, c, up, prev });
@@ -532,15 +624,18 @@ export class Router {
     } else seed(from.node, 0, 0, null);
 
     while (heap.size) {
-      const at = heap.pop()[1];
+      const key = heap.k[0], at = heap.pop();
+      if (key > found + 1e-6) break;
       if (at.up >= leastUp[at.n]) continue;
       leastUp[at.n] = at.up;
-      (settled[at.n] ??= []).push(at);
+      if (last.has(at.n)) {
+        if (!settled.has(at.n)) settled.set(at.n, []);
+        settled.get(at.n).push(at);
+        for (const a of last.get(at.n)) if (at.up + a.up <= cap) found = Math.min(found, key + (least ? a.up : a.c));
+      }
       for (const o of this.out[at.n]) {
         if (at.up >= leastUp[o.to]) continue;
-        const e = this.edges[o.e];
-        if (this.blocked(e, opts) || (to.anyLift && e.k === 'l')) continue;   // the way on ends at the first lift
-        const m = this.leg(e, o.rev, e.len, opts);
+        const m = move(2 * o.e + (o.rev ? 1 : 0));
         if (m) seed(o.to, at.c + m.c, at.up + upOf(m), { from: at, e: o.e, rev: o.rev });
       }
     }
@@ -561,22 +656,17 @@ export class Router {
         }
         if (this.blocked(e, opts)) return;
         const via = (n, m, a0) => {
-          if (m) for (const at of settled[n] || []) offer({ at, cost: at.c + m.c + hop.c, up: at.up + upOf(m) + hop.up, tail: [s.e, a0, s.along], hop });
+          if (m) for (const at of settled.get(n) ?? []) offer({ at, cost: at.c + m.c + hop.c, up: at.up + upOf(m) + hop.up, tail: [s.e, a0, s.along], hop });
         };
         via(e.a, this.leg(e, false, s.along, opts), 0);
         via(e.b, this.leg(e, true, e.len - s.along, opts), e.len);
       });
     } else if (to.anyLift) {
-      // any lift that is not closed: its bottom station, or either end of a two-way one. Not the top of a two-way chair
-      // (unless it is nearly level): few let skiers ride down, so it counts only when wayOn() finds nothing else.
-      for (const e of this.edges) {
-        if (e.k !== 'l' || e.off || this.blocked(e, opts)) continue;   // off: a part of the lift, whose own edge counts
-        for (const n of e.bi && (to.chairTops || !this.chairDown(e)) ? [e.a, e.b] : [e.a]) {
-          const at = settled[n]?.[0];
-          if (at) offer({ at, cost: at.c, up: at.up, tail: null });
-        }
+      for (const n of boarding) {
+        const at = settled.get(n)?.[0];
+        if (at) offer({ at, cost: at.c, up: at.up, tail: null });
       }
-    } else if (settled[to.node]) end = { at: settled[to.node][0], up: settled[to.node][0].up, tail: null };
+    } else if (settled.has(to.node)) { const at = settled.get(to.node)[0]; end = { at, up: at.up, tail: null }; }
     if (!end) return { ok: false, reason: 'no_route' };
     if (least) return { ok: true, climb: end.up };
 

@@ -23,6 +23,10 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   nearest run or lift end (450 m for bowls, 250 m for lines; ski across if level or above, walk if not); and finally
   joins every run whose top no lift reaches to the nearest reachable point (ski 400 m, walk 250 m). Each join is
   printed ("joined automatically", "cut-off runs joined") for review. A run counts as reachable only if its top is.
+  Where a cut-off start is joined: `tools/loose_start.py` (2026-12-24) takes the shortest way directions can really use
+  (from no harder run, at most 25 m of climb and 18°, over no further lift station), else the nearest as before. The build
+  does not know hidden and closed runs at that step, so look at a join near one. `tools/rejoin_starts.py <id> <way>` does
+  it on the live map, without a rebuild.
 - More config keys (2026-11-19): `split_ways` {way id: [[lon, lat], "first part name", "rest name"]} cuts one OSM way
   where its name changes (empty name keeps the way's own); `as_runs` [way ids] draws an untagged track or path as a run;
   `way_names` also fixes a run OSM names wrongly (Zermatt's no. 3 "Riedweg" is Howette). `way_tags` {way id: {tag:
@@ -41,6 +45,10 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   smooth strips between tree islands (the script lived in the scratch folder: hillshade, local roughness, the built
   trails drawn on top, a lon/lat grid every 0.001 degree). Used at the eight resorts added last on 2026-11-18. Check
   the line against the aerial photo afterwards (`docs/LINE_ACCURACY.md`).
+- A hole in one run (2026-12-24): OpenStreetMap sometimes maps an easy run in two parts with only a harder run between
+  them, where the resort's map draws one line. Draw the missing piece as `extra_trails` with `"piece": true` (a rebuild then
+  never takes it for a copy of the runs beside it) and the name in `keep_traced`; `tools/add_piece.py` puts the same line on
+  the live map without a rebuild, and refuses ground too steep for the run's colour. Never make the harder run easier instead.
 - Hand-drawn `extra_trails` that are glades need `"glade": true` (names with glade/woods/trees get it automatically),
   or they draw as solid lines (fixed 2026-11-21 for Bretton Woods' Rosebrook glades and 14 others).
 - Glades and short runs drawn between two mapped runs: the scratch helper `mid.py <id> <A> <B> f0 f1 [w]` (not kept in
@@ -112,6 +120,15 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   joining the network.
 - `build_data.py` turns automatic ski joins that climb into short walks (≤20 m) or drops them, joins outline glades only to
   the nearest run they can be skied from or onto, and joins run ends lying on another run (2026-11-23).
+- **New run ends** (2026-12-23): `tests/run-ends.test.js` fails when a run goes on 15 to 150 m past the last run or lift it
+  meets and stops in the open, and that end is not in `tests/fixtures/run-ends.json`. `node tools/run_ends.mjs <id>`
+  lists them. It is right only about half the time, so look at the place first. The run goes too far: shorten it
+  (`tools/cut_ends.py <id> <way>` does it on the live map, without a rebuild; it refuses an end that something else needs,
+  and a rebuild from OpenStreetMap draws the end again, so keep its row in `tools/bulk/rebuild-queue.md`). Its
+  last piece is missing: draw it, or add the end to the list. The end is real (a run-out, a way to a house): add it. An
+  entry is `{"osm", "name", "m", "judged"}`, judged `too far`, `last piece missing`, `fine` or `unclear`; take it out
+  again once a rebuild has settled the end. The made-up joins of the build do not count as junctions
+  (`tools/bulk/run-ends-aerial.md` says why).
 - `tools/check_connections.py <ids|--all>` moves the way `src/routing.js` does and lists
   runs no lift reaches, dead ends, loose ends, overshoots, lift ends with no run, lifts outside the network, long made-up
   joins and uphill "ski" joins; `tests/connections*.test.js` fails on anything new beyond each resort's allow-list in
@@ -120,6 +137,9 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   lifts, which directions never use. After a look at the map, write the reason under `unreachable` in the same file,
   starting with `climb:` (only over an uphill stretch; the test makes sure that directions find it), `no way:` (none
   known) or `neighbour:` (it starts at another resort's lift).
+- After taking a join out by hand, run `node tools/check_lost_runs.mjs <map folder before> <map folder after>` and the resort
+  tests too. The script counts a run as reached even when the only way left is uphill, so it does not see that case;
+  `tests/resort-maps.js` does (Snow Space Salzburg, 2026-12-24).
 - `build_zones.py` trims run ends that overshoot their last junction by up to 45 m. If the owner still reports
   overshoots, get the run name and look at that junction before changing the limit.
 
