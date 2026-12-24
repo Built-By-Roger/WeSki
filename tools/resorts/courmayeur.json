@@ -58,8 +58,11 @@
  },
  "two_way_lifts": [
   "Courmayeur",
-  "Val Veny"
+  "Val Veny",
+  "287196413",
+  "322782738"
  ],
+ "two_way_lifts_note": "montebianco.com, cableway-access-schedules: 'departs every 15 minutes in both directions', with a final descent for each winter period; read 2026-12-24",
  "isolated_lifts": [
   "Skyway Monte Bianco"
  ],
