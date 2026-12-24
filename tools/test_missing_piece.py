@@ -1,10 +1,13 @@
 """A missing piece drawn between two parts of a run stays at a rebuild: python3 -m unittest discover -s tools -p 'test_*.py'"""
 import contextlib, io, os, sys, unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from shapely.geometry import LineString  # noqa: E402
 
-import build_data as bd  # noqa: E402
+# The libraries that read terrain and projections play no part here and are not installed in the checks.
+with mock.patch.dict(sys.modules, {m: mock.MagicMock() for m in ("rasterio", "rasterio.enums", "rasterio.merge", "pyproj")}):
+    import build_data as bd
 
 
 def run(i, name, d, *pts, **more):
