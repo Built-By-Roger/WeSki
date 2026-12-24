@@ -12,7 +12,8 @@ operator's own page says people ride down in winter. One page is enough.
 The lifts and their pages are in the configs of: adelboden-tschentenalp, aletsch-arena,
 belvedere-col-rodella-passo-pordoi, brixen-plose, courmayeur (Skyway), goldeck, hakuba-iwatake, hochoetz-kuhtai,
 hochzillertal-hochfugen, kristberg-silbertal, kronplatz (Ried), mayrhofen-hippach, murren-schilthorn, rangger-kopfl,
-saas-fee, wispile-gstaad, yuzawa-kogen, zillertal-arena (Rosenalmbahn).
+saas-fee, wispile-gstaad, yuzawa-kogen, zillertal-arena (Rosenalmbahn). Palisades Tahoe (Aerial Tram, Funitel) came with its full
+check, copy 06878038b9bd; its trips are below.
 
 ## Still one way: no page found that says it
 
@@ -114,3 +115,14 @@ lift bottom, today's router and v1.3.0.
 Confirmed by the same pages but left one way for now, because some trips for a green skier become more than 5 minutes
 longer: Ochsengartenbahn 30816450 (Hochoetz), Wimbachexpress 660926940 (Hochzillertal), Felskinn 30724108 and
 Spielbodenbahn 438186992 (Saas-Fee).
+
+## Palisades Tahoe: Aerial Tram and Funitel (copy 06878038b9bd, base 6de6609efb9c)
+
+All 7,310 trips between lift ends at each level, the two lifts alone, today's router and v1.3.0:
+
+- Blue, black and expert: no trip gets longer or has more ground above the level. Skiers who can ski down are sent into the tram on
+  12 (blue) and 13 (black, expert) trips, all of them to the tram's own bottom station, 0.7 to 3 minutes sooner than on snow.
+- Green: 25 trips more than 5 minutes longer. 24 of them take 5.0 to 5.5 minutes more and have 1,489 to 1,670 m less ground above the
+  level, all from the top of Wa She Shu or a lift beside it down to the valley. The other, from the top of Headwall Express to the
+  top of Wa She Shu, takes 45 minutes instead of 4: it leaves out 623 m of black runs (Bullet, Headwall Face) for 1,029 m of blue, so its
+  metres above the level grow while its hardest run falls from black to blue. It is the only trip with more metres above the level.

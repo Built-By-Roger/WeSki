@@ -156,10 +156,6 @@
   [
    "trail:Lower 40 Gully South (bottom)",
    "Subway (base)"
-  ],
-  [
-   "Broken Arrow (top)",
-   "trail:Broken Arrow"
   ]
  ],
  "links_note": "Alpine Meadows: Beaver Bowl, Estelle Bowl and Idiot's Delight are reached along the ridge from the Summit Express top; OpenStreetMap has no traverse, so they are joined as walks (approximate). 2026-12-15: joins for runs OpenStreetMap removed that day and the resort does not list (Ashcroft Gully and others) were taken out with them. 2026-12-20: OpenStreetMap removed Tower 19, NC, Marenka and Friar's Tuck on 2026-12-17 (changeset 193431771, piste cleanup); none is on the resort's run list (trail report, mtnpowder.com, checked 2026-12-20), so their joins were taken out with them.",
@@ -182,8 +178,7 @@
   "Alpine Bowl (top) -> trail:Big Bend Bowl": "2026-12-20: replaces the join from Sun Bowl, which climbed 67 m (117 m for SP Bowl). The 2025-26 Alpine Meadows back-side trail map (skimap.org 36310) shows Sun Bowl, Big Bend Bowl, Big Bend Keyhole and S.P. Bowl dropping from the ridge west of Ward Peak, reached along it from 'High Traverse Entry' by the Alpine Bowl top; OpenStreetMap has no traverse, so it is joined as a walk (approximate)",
   "Alpine Bowl (top) -> trail:SP Bowl": "2026-12-20: replaces the join from Sun Bowl, which climbed 67 m (117 m for SP Bowl). The 2025-26 Alpine Meadows back-side trail map (skimap.org 36310) shows Sun Bowl, Big Bend Bowl, Big Bend Keyhole and S.P. Bowl dropping from the ridge west of Ward Peak, reached along it from 'High Traverse Entry' by the Alpine Bowl top; OpenStreetMap has no traverse, so it is joined as a walk (approximate)",
   "trail:Lower 40 Gully (bottom) -> Subway (base)": "2026-12-20: the gully stops on an unnamed OpenStreetMap piece tagged backcountry (way 1579948256, 91 m, hidden as not a resort run) that leads to the unnamed pieces ending at the Subway base; the terrain falls from the gully's end (2114 m) to the Subway base (2090 m, 262 m away, no climb), so it is joined there (tools/check_connections.py dead end since 2026-11-23)",
-  "trail:Lower 40 Gully South (bottom) -> Subway (base)": "2026-12-20: the gully stops on an unnamed OpenStreetMap piece tagged backcountry (way 1579948256, 91 m, hidden as not a resort run) that leads to the unnamed pieces ending at the Subway base; the terrain falls from the gully's end (2114 m) to the Subway base (2090 m, 262 m away, no climb), so it is joined there (tools/check_connections.py dead end since 2026-11-23)",
-  "Broken Arrow (top) -> trail:Broken Arrow": "2026-12-24: the resort's map of October 2025 opens the run just below the lift top (178 m, 75 m down)"
+  "trail:Lower 40 Gully South (bottom) -> Subway (base)": "2026-12-20: the gully stops on an unnamed OpenStreetMap piece tagged backcountry (way 1579948256, 91 m, hidden as not a resort run) that leads to the unnamed pieces ending at the Subway base; the terrain falls from the gully's end (2114 m) to the Subway base (2090 m, 262 m away, no climb), so it is joined there (tools/check_connections.py dead end since 2026-11-23)"
  },
  "way_names": {
   "452731648": "Subway Beginner Area",
@@ -746,7 +741,7 @@
   "Power-Loc"
  ],
  "skip_pois_note": "2026-12-15 hand check (#487): lift buildings called 'lifthouse' and staff-only buildings (maintenance, employee, members locker room) are not places skiers go to. 2026-12-24: second marks at lift bases, a church, flats and offices",
- "rebuild_note": "2026-12-23: one join changed to a walk (Alpine Bowl to D7) and the High Traverse added as the way to South Face, for the next rebuild: check that the link lands at the top of South Face and that the join from Keyhole Slopes does not come back, then take High Traverse out of not_runs in tools/official; the map is not rebuilt yet (tools/bulk/join-review.md)",
+ "rebuild_note": "2026-12-24: do not put a rebuild of this mountain live before the app release that knows getting off a lift partway (lift_unloading here; app v1.3.0 would only say to take the lift). See tools/bulk/after-release.md. 2026-12-23: one join changed to a walk (Alpine Bowl to D7) and the High Traverse added as the way to South Face, for the next rebuild: check that the link lands at the top of South Face and that the join from Keyhole Slopes does not come back, then take High Traverse out of not_runs in tools/official; the map is not rebuilt yet (tools/bulk/join-review.md)",
  "lift_names_source": "the resort's trail maps of October 2025 and its trail report (mtnpowder feed 61), read 2026-12-24. The three children's carpets at the village (Camper, Jackson, Boomer) are matched by their order on the map only; the SnoVentures Carpet serves the tubing hill, so directions leave it out",
  "two_way_lifts_note": "Aerial Tram and Funitel: arrows both ways on the resort's map of October 2025; its trail report of 2026-12-24 says 'Aerial Tram: Download Only'; its blog (blog.palisadestahoe.com, holiday tips, 2024-01-07) recommends downloading the Funitel or the Tram at the end of the day",
  "lift_unloading": {
@@ -760,11 +755,6 @@
    "at": [-120.234118, 39.15361],
    "reach": 75,
    "why": "'Mid-Unload Station' on the resort's Alpine map of October 2025; its trail report of 2026-12-24 says 'Open to Mid-Station Only'"
-  },
-  "10479303": {
-   "at": [-120.236351, 39.193123],
-   "reach": 75,
-   "why": "the same star as at the KT-22 and Treeline Cirque mid stations on the resort's main map of October 2025, without words beside it; placed at the bend of the lift line"
   }
  },
  "poi_names": {
