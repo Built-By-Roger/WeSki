@@ -35,5 +35,15 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "lift_unloading": {
+  "228055743": {
+   "at": [
+    18.378484,
+    49.323477
+   ],
+   "end": true,
+   "why": "its onward runs (Javornícka, Hlavná - traverz) all start on the lift's line 43 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

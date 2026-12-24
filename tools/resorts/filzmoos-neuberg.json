@@ -38,5 +38,23 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "lift_unloading": {
+  "93869216": {
+   "at": [
+    13.514765,
+    47.429938
+   ],
+   "end": true,
+   "why": "its only onward run (Piste Bögrain) starts on the lift's line 38 m before the end wheel; read from the lines only, not from the resort's map"
+  },
+  "190800137": {
+   "at": [
+    13.476917,
+    47.439018
+   ],
+   "end": true,
+   "why": "its onward runs (Verbindung Geierberg - Schwaigalm, Geierberg) all start on the lift's line 74 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

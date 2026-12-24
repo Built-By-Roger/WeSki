@@ -37,5 +37,15 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "lift_unloading": {
+  "193197562": {
+   "at": [
+    10.560607,
+    47.560694
+   ],
+   "end": true,
+   "why": "its only onward run (Ideallift-Abfahrt) starts on the lift's line 30 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

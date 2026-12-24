@@ -37,5 +37,15 @@
  },
  "two_way_lifts": [
   "Gondelbahn Rosswald"
- ]
+ ],
+ "lift_unloading": {
+  "30483137": {
+   "at": [
+    8.064704,
+    46.317897
+   ],
+   "end": true,
+   "why": "its only onward run (Stafel) starts on the lift's line 69 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ }
 }

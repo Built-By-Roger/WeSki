@@ -36,5 +36,23 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "lift_unloading": {
+  "37379355": {
+   "at": [
+    7.815531,
+    46.248101
+   ],
+   "end": true,
+   "why": "its onward runs (Unterrat schwarz, Tola) all start on the lift's line 32 m before the end wheel; read from the lines only, not from the resort's map"
+  },
+  "321341263": {
+   "at": [
+    7.812159,
+    46.238573
+   ],
+   "end": true,
+   "why": "its only onward run (Panorama Pischta) starts on the lift's line 59 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

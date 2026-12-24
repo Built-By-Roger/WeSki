@@ -49,5 +49,23 @@
   "Kinderlift I": "rule: not joined to the rest of the lifts on the map",
   "Notschreilift": "rule: not joined to the rest of the lifts on the map",
   "Rotlachelift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "lift_unloading": {
+  "29734004": {
+   "at": [
+    7.908576,
+    47.871438
+   ],
+   "end": true,
+   "why": "its only onward run (run 663579590) starts on the lift's line 45 m before the end wheel; read from the lines only, not from the resort's map"
+  },
+  "206943407": {
+   "at": [
+    7.908576,
+    47.871438
+   ],
+   "end": true,
+   "why": "its only onward run (run 663579590) starts on the lift's line 47 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

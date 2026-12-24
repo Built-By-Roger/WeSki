@@ -33,5 +33,15 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "lift_unloading": {
+  "188337465": {
+   "at": [
+    8.042687,
+    46.709399
+   ],
+   "end": true,
+   "why": "its only onward run (Chiemad) starts on the lift's line 62 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

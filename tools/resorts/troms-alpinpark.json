@@ -34,5 +34,15 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "lift_unloading": {
+  "53533130": {
+   "at": [
+    19.065831,
+    69.673739
+   ],
+   "end": true,
+   "why": "its only onward run (Bamseløypa) starts on the lift's line 50 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

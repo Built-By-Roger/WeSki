@@ -48,5 +48,15 @@
   "Skilift Undingen": "rule: not joined to the rest of the lifts on the map",
   "Surface lift": "rule: not joined to the rest of the lifts on the map",
   "Tellerlift Genkingen": "rule: not joined to the rest of the lifts on the map"
+ },
+ "lift_unloading": {
+  "669165843": {
+   "at": [
+    9.17167,
+    48.353357
+   ],
+   "end": true,
+   "why": "its only onward run (run 669165842) starts on the lift's line 32 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

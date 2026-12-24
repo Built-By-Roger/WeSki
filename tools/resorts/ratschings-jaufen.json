@@ -52,5 +52,15 @@
    "Enzian I"
   ]
  },
- "split_ways_note": "675382786 Enzian I: red link from 11 down to where 12b comes in, read at about 150 m (give or take 60); blue 12b Enzian III below; cut at 240 m. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built ratschings-jaufen\" after the rebuild."
+ "split_ways_note": "675382786 Enzian I: red link from 11 down to where 12b comes in, read at about 150 m (give or take 60); blue 12b Enzian III below; cut at 240 m. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built ratschings-jaufen\" after the rebuild.",
+ "lift_unloading": {
+  "207590654": {
+   "at": [
+    11.309285,
+    46.861879
+   ],
+   "end": true,
+   "why": "its only onward run (Aberhamwiese) starts on the lift's line 43 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ }
 }

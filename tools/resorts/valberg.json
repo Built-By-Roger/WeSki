@@ -56,5 +56,23 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "lift_unloading": {
+  "279003826": {
+   "at": [
+    6.967996,
+    44.075882
+   ],
+   "end": true,
+   "why": "its onward runs (Alouettes, Pigeons) all start on the lift's line 30 m before the end wheel; read from the lines only, not from the resort's map"
+  },
+  "319787360": {
+   "at": [
+    6.980287,
+    44.085169
+   ],
+   "end": true,
+   "why": "its onward runs (Pinsons, Gros Vallon, Serres) all start on the lift's line 38 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }
