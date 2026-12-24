@@ -1,5 +1,5 @@
 """Tests for tools/add_piece.py: python3 -m unittest discover -s tools -p 'test_*.py'"""
-import copy, os, sys, unittest
+import copy, math, os, sys, unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import add_piece as ap  # noqa: E402
@@ -87,6 +87,56 @@ class AddPiece(unittest.TestCase):
 
     def test_a_long_piece_is_no_hole(self):
         self.refused(made(), "long", line=((0, 200), (120, 170), (0, 140)))
+
+    def last(self, R, lower=3, line=((0, 0), (0, -60)), elev=slope(0.1), upper=2):
+        """Easy's lower part (way 2) ends at (0, 0); Hard is moved so that it crosses 60 m farther down. Lift 7 starts at (0, -40)."""
+        R["trails"][2]["pts"] = R["graph"]["edges"][2]["pts"] = [-50, -60, 0, -60, 50, -60]
+        R["graph"]["nodes"][4:] = [[-50, -60, 0], [50, -60, 0], [0, -40, 0], [0, 400, 50]]
+        R["graph"]["edges"].append(edge("l", 0, 6, 7, [0, -40, 0, 400], 440))
+        R["lifts"] = [{"osm": 7, "name": "Chair"}]
+        before = copy.deepcopy(R)
+        try:
+            return ap.add_piece(R, NEW, upper, lower, list(line), elev, last=True)
+        except ap.Refused:
+            self.assertEqual(R, before)
+            raise
+
+    def test_the_last_piece_comes_out_on_another_run(self):
+        R = made(c=1)
+        c = self.last(R)
+        T, new = R["trails"][3], R["graph"]["edges"][-1]
+        self.assertEqual((T["name"], T["d"], T["c"], T["traced"]), ("Easy", 0, 1, True))          # the upper run's, not Hard's
+        self.assertEqual((new["a"], new["b"], new["r"], c["len"]), (3, 8, 3, 60))
+        self.assertEqual([(e["a"], e["b"]) for e in R["graph"]["edges"] if e["r"] == 2 and e["k"] == "p"], [(4, 8), (8, 5)])
+
+    def test_the_last_piece_comes_out_at_a_lift(self):
+        R = made(c=1)
+        self.last(R, lower=7, line=((0, 0), (3, -38)))
+        self.assertEqual((R["graph"]["edges"][-1]["a"], R["graph"]["edges"][-1]["b"], R["trails"][3]["pts"][-2:]), (3, 6, [0, -40]))
+        self.assertEqual(len(R["graph"]["nodes"]), 8)
+        with self.assertRaisesRegex(ap.Refused, "20 m from the lower"):
+            self.last(made(c=1), lower=7, line=((0, 0), (0, -20)))
+        R = made(c=1)
+        with self.assertRaisesRegex(ap.Refused, "0 shown runs"):                                    # a lift only counts with --last
+            ap.add_piece({**R, "lifts": [{"osm": 7}]}, NEW, 1, 7, [(0, 200), (0, 140)], slope(0.1))
+
+    def test_the_last_piece_keeps_the_limits(self):
+        steep = lambda deg: slope(math.tan(math.radians(deg)))  # noqa: E731
+        for run, deg, why in ((dict(c=0), 19, "19.0 degrees.*18"), (dict(c=1), 26, "26.0 degrees.*25"), (dict(d=1, c=2), 36, "36.0 degrees.*35"),
+                              (dict(d=2, c=3), 5, "up to red"), (dict(d=2), 5, "up to red"), (dict(c=1), -6, "climbs 6 m")):
+            with self.assertRaisesRegex(ap.Refused, why):
+                self.last(made(**run), elev=steep(deg))
+        self.last(made(d=1, c=2), elev=steep(34))
+        with self.assertRaisesRegex(ap.Refused, "long"):
+            self.last(made(c=1), line=((0, 0), (120, -30), (0, -60)))
+
+    def test_the_last_piece_starts_at_the_end_of_the_upper_run(self):
+        with self.assertRaisesRegex(ap.Refused, "end of the upper run"):
+            self.last(made(c=1), line=((0, 140), (0, -60)))
+        R = made(c=1)
+        R["trails"][2]["name"] = "Easy"
+        with self.assertRaisesRegex(ap.Refused, "same run"):
+            self.last(R)
 
     def test_map_metres_come_from_the_config_points(self):
         P = {"lon0": 7, "lat0": 46, "xm": 500, "ym": 300, "clon": [0, 1.3e-5, 1e-9, 0, 0, 0, 0, 0, 0, 0], "clat": [0, 1e-9, 9e-6, 0, 0, 0, 0, 0, 0, 0]}

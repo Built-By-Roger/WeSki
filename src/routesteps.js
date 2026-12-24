@@ -16,9 +16,10 @@ export function stepLevel(R, s) {
   return name;
 }
 
-/** What the warnings call the steps above the limit, each once. A join (#657) is not a run: it is named as a link off the
- *  marked runs, with the level its steepness counts as (between two levels, as beside a blue-black run: the harder). */
-const overNames = (R, over) => [...new Set(over.map((s) => (s.kind === 'join'
+/** What the warnings call the steps above the limit, each once. A join (#657), skied or walked, is not a run: it is
+ *  named as a link off the marked runs, with the level its steepness counts as (between two levels, as beside a blue-black
+ *  run: the harder). */
+const overNames = (R, over) => [...new Set(over.map((s) => (['join', 'walk'].includes(s.kind)
   ? `${t('a link off the marked runs')} (${levelName(R, Math.ceil(s.lvl))})` : `${s.name} (${stepLevel(R, s)})`)))].join(', ');
 
 /** Warning text when a route has to use trails above the skier's chosen maximum. fmtDist: metres to text. */
@@ -46,4 +47,21 @@ export function wayOnWarning(R, w, maxDiff, fmtDist) {
     title: `The way on from there is above your ${lim} limit`,
     text: `From there to the nearest lift, the way on includes ${dist} above your limit: ${names}.`,
   };
+}
+
+/** Warning shown before the start when no lift can be reached from the destination. why: Router.whyNoWayOn(). */
+export function noWayOnWarning(why) {
+  const text = {
+    none: () => t('The map shows no way from there to a lift. Find out how to get back before you go.'),
+    closed: () => t('Every way from there to a lift uses a lift or run that is marked closed.'),
+    settings: () => t('With your settings and closures as they are now, there is no way from there to a lift.'),
+  }[why];
+  return text ? { title: t('No way on from there'), text: text(), none: true } : null;   // none: for the voice, see Guide
+}
+
+/** What a steep walk (Router: step.steepOn) says in the list of steps and aloud, or null. strong: shown as a warning. */
+export function walkNote(s) {
+  if (s.steepOn === 'link') return { text: t('steep walk'), say: t('Caution: steep walk.'), strong: true };
+  if (s.steepOn === 'path') return { text: t('may be steep in places'), say: t('This path may be steep in places.'), strong: false };
+  return null;
 }

@@ -1104,4 +1104,13 @@ export default {
   2750: "een verbinding buiten de gemarkeerde pistes",
   2764: "{0}, stap uit bij het middenstation",
   2765: "Bij het middenstation, {0}.",
+  2770: "Vanaf daar kun je niet verder",
+  2771: "De kaart toont geen weg van daar naar een lift. Zoek uit hoe je terugkomt voordat je vertrekt.",
+  2772: "Elke weg van daar naar een lift gaat over een lift of piste die als gesloten is gemarkeerd.",
+  2773: "Met je huidige instellingen en afsluitingen is er geen weg van daar naar een lift.",
+  2774: "Let op: de app vindt geen weg van {0} naar een lift.",
+  2775: "steil stuk lopen",
+  2776: "kan plaatselijk steil zijn",
+  2777: "Let op: steil stuk lopen.",
+  2778: "Dit pad kan plaatselijk steil zijn.",
 };
