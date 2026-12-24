@@ -45,6 +45,10 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   smooth strips between tree islands (the script lived in the scratch folder: hillshade, local roughness, the built
   trails drawn on top, a lon/lat grid every 0.001 degree). Used at the eight resorts added last on 2026-11-18. Check
   the line against the aerial photo afterwards (`docs/LINE_ACCURACY.md`).
+- A hole in one run (2026-12-24): OpenStreetMap sometimes maps an easy run in two parts with only a harder run between
+  them, where the resort's map draws one line. Draw the missing piece as `extra_trails` with `"piece": true` (a rebuild then
+  never takes it for a copy of the runs beside it) and the name in `keep_traced`; `tools/add_piece.py` puts the same line on
+  the live map without a rebuild, and refuses ground too steep for the run's colour. Never make the harder run easier instead.
 - Hand-drawn `extra_trails` that are glades need `"glade": true` (names with glade/woods/trees get it automatically),
   or they draw as solid lines (fixed 2026-11-21 for Bretton Woods' Rosebrook glades and 14 others).
 - Glades and short runs drawn between two mapped runs: the scratch helper `mid.py <id> <A> <B> f0 f1 [w]` (not kept in
