@@ -68,7 +68,16 @@
   "99961339": 2,
   "99961337": 2
  },
- "kept_harder": {
-  "way 99957805": "2026-12-24: the live map shows it harder than this file; the file's easier level is one reading by eye and no second resort source could be opened: kept harder"
- }
+ "changes": [
+  {
+   "run": "Homestead Road",
+   "way": "99957805",
+   "from": 1,
+   "to": 0,
+   "source": "green on the resort's grooming list (www.aspensnowmass.com, 2026-12-24) and on its 2026-27 trail map; at most 13 degrees over 30 m",
+   "date": "2026-12-24",
+   "method": "the resort's typed list, matched by name and by the resort's map"
+  }
+ ],
+ "list_check": "2026-12-24: every shown run compared with the resort's grooming list (www.aspensnowmass.com, 52 entries with levels); nothing here is easier than the list. Homestead Road made green: list and trail map agree. Kept harder than the list: Ptarmigan Glade, Spruce, Ridge Trail (listed both green and blue)."
 }

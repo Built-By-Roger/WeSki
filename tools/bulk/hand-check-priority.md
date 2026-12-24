@@ -12,7 +12,7 @@ independent of those checks. It records whether the published map has a resort r
 
 | Mountain | Full check | What was fixed |
 | --- | --- | --- |
-| Vail | 2026-12-15, tests pass; live (checked 2026-12-20); aerial check 2026-12-20, tests pass; live (checked 2026-12-21: the live map matches it) | 'BC' lines hidden, lower Vail Village Catwalk named, an information board dropped; BC's Way and Ramshorn Road (new OpenStreetMap lines, not on the resort's map) hidden; aerial photos: none moved |
+| Vail | 2026-12-15, tests pass; live (checked 2026-12-20); aerial check 2026-12-20, tests pass; live (checked 2026-12-21: the live map matches it); full check again 2026-12-24 (#815), stored list only, no map change | 'BC' lines hidden, lower Vail Village Catwalk named, an information board dropped; BC's Way and Ramshorn Road (new OpenStreetMap lines, not on the resort's map) hidden; aerial photos: none moved |
 | Breckenridge | 2026-12-15, tests pass; live (checked 2026-12-19); aerial check 2026-12-19, tests pass, live (checked 2026-12-20) | Freeway park kept, two restaurant names spelled right, lift buildings dropped as places; Daydream moved onto its cut (aerial photo) |
 | Park City | 2026-12-15, tests pass; live (checked 2026-12-20); aerial check 2026-12-20, tests pass; live (checked 2026-12-21: the live map matches it) | map unchanged; mountain card brought up to date; Specter, Silverado, Eagle, Echo and Hurricane Alley moved onto their cuts (aerial photo) |
 | Keystone | 2026-12-21, tests pass, aerial check done; on the preview, not yet live | checked against the 2026-27 trail map: Lower Prospector green as the resort rates it; Bullet, Bullet Glades and Black Hawk added to the resort's list (black); kids' adventure zones named as the map spells them; 8 OpenStreetMap-only names hidden; Oh, Bob keeps its lower piece; no line moved on the photos |
@@ -113,7 +113,7 @@ independent of those checks. It records whether the published map has a resort r
 | Northstar at Tahoe | 2026-12-20, tests pass; map not yet live | checked against the resort's 2025-26 map (its newest): 0 different, 0 missing; Bearly, Why Not and Wood Cutter added; White Rabbit hidden; OSM end redraws left for a person |
 | Kirkwood | 2026-12-20, tests pass; map not yet live | checked against the resort's 2025-26 map (its newest): Devil's Draw now blue (two readers), 8 missing runs drawn, Shaffers Chute unnamed; 0 different, 0 missing |
 | Sugar Bowl | 2026-12-20, tests pass; map not yet live | checked against the resort's 2026-27 map: 4 new listed runs added, Hannes Schroll and The Palisades named, 4 OSM-only runs hidden, Crow's Peak runs joined; 0 different, 0 missing |
-| Aspen Mountain | 2026-12-20, tests pass; live (checked 2026-12-24); full hand check again 2026-12-24 (#815), tests pass; corrected copy on the preview, not yet live | checked against the 2026-27 map and the resort's typed grooming list: 7 ratings set from the list (4 harder, 3 easier where list and map agree), Norway added, Tower 7 Road and Beattie Way drawn, Strawpile shown again, 2 OSM-only runs hidden; 0 different, 0 missing; 12-24: Tower 7 Road and Beattie Way named on the road pieces they are, ride times of five lifts as the resort gives them |
+| Aspen Mountain | 2026-12-20, tests pass; live (checked 2026-12-24); full hand check again 2026-12-24 (#815), tests pass; live (b758eda0ae85, 2026-12-24) | checked against the 2026-27 map and the resort's typed grooming list: 7 ratings set from the list (4 harder, 3 easier where list and map agree), Norway added, Tower 7 Road and Beattie Way drawn, Strawpile shown again, 2 OSM-only runs hidden; 0 different, 0 missing; 12-24: Tower 7 Road and Beattie Way named on the road pieces they are, ride times of five lifts as the resort gives them |
 | Aspen Highlands | 2026-12-20, tests pass; map not yet live | checked against the 2026-27 map and the resort's typed grooming list: 4 ratings set (3 easier where list and map agree), 2 kept harder, 5 listed Highland Bowl lines added, Log Jam Gully drawn; 0 different, 0 missing; approximate-line pass 2026-12-21: the list-only lines (A+, Child's Play, G-Zero side zones, catwalks and others) are named nowhere on the 2026-27 map or its insets, so they stay off with a note |
 | Saalbach Hinterglemm | 2026-12-20, tests pass; map not yet live | the resort's Intermaps data read again: numbers unchanged; four numbered ski routes now shown, Skiroute Leogang drawn as a ski route, six joining pieces kept; harder OSM ratings kept |
 | SkiWelt | 2026-12-20, tests pass; map not yet live | the resort's Intermaps data (updated 2026-12-11) read again: unchanged; rebuild differs from live only by small OpenStreetMap edits; harder OSM ratings kept |
@@ -463,7 +463,7 @@ runs or more; the other 491 follow by size. "Not looked for yet" means nobody ha
 | 14 | Val Thorens (`val-thorens`) | 100 | yes: piste status on les3vallees.com (read for Courchevel) |
 | 15 | Saalbach Hinterglemm (`saalbach`) | 100 | not looked for yet |
 | 16 | Angel Fire (`angel-fire`) | 97 | not looked for yet |
-| 17 | Jay Peak (`jay-peak`) | 91 | not looked for yet |
+| 17 | Jay Peak (`jay-peak`) | 91 | yes: snow report page; compared 2026-12-24 |
 | 18 | Zillertal Arena (`zillertal-arena`) | 87 | not looked for yet |
 | 19 | Smugglers' Notch (`smugglers-notch`) | 83 | not looked for yet |
 | 20 | Niseko United (`niseko-united`) | 79 | not looked for yet |
@@ -474,7 +474,7 @@ runs or more; the other 491 follow by size. "Not looked for yet" means nobody ha
 | 25 | Silver Mountain (`silver-mountain`) | 75 | not looked for yet |
 | 26 | Three Summits (`three-summits`) | 74 | not looked for yet |
 | 27 | Sundance (`sundance`) | 71 | not looked for yet |
-| 28 | Revelstoke Mountain (`revelstoke-mountain`) | 71 | yes: trail report, mtnpowder feed 77 |
+| 28 | Revelstoke Mountain (`revelstoke-mountain`) | 71 | yes: lift and grooming page, 39 runs; compared 2026-12-24: 1 raised, 2 kept harder |
 | 29 | Mt. Hood Skibowl (`mt-hood-skibowl`) | 70 | not looked for yet |
 | 30 | Falls Creek (`falls-creek`) | 70 | not looked for yet |
 | 31 | Lost Trail (`lost-trail`) | 69 | not looked for yet |
@@ -508,7 +508,7 @@ runs or more; the other 491 follow by size. "Not looked for yet" means nobody ha
 | 59 | China Peak Mountain (`china-peak-mountain`) | 45 | not looked for yet |
 | 60 | Pleasant Mountain (`pleasant-mountain`) | 44 | not looked for yet |
 | 61 | Jasna Low Tatras (`jasna-low-tatras`) | 42 | not looked for yet |
-| 62 | Buttermilk (`buttermilk`) | 42 | yes: trail report, mtnpowder feed 53 |
+| 62 | Buttermilk (`buttermilk`) | 42 | yes: grooming list on aspensnowmass.com, 52 entries; compared 2026-12-24: none too easy, 1 made green |
 | 63 | Orcières Merlette (`orcieres-merlette`) | 41 | not looked for yet |
 | 64 | Nozawa Onsen (`nozawa-onsen`) | 41 | not looked for yet |
 | 65 | Cherry Peak (`cherry-peak`) | 41 | not looked for yet |
@@ -518,6 +518,8 @@ runs or more; the other 491 follow by size. "Not looked for yet" means nobody ha
 | 69 | Arêches Beaufort (`areches-beaufort`) | 40 | not looked for yet |
 | 70 | Antelope Butte (`antelope-butte`) | 40 | not looked for yet |
 | 71 | Alpental (`alpental`) | 40 | not looked for yet |
+
+Claimed 2026-12-24 (aerial, #824, branch `claude/typed-lists`): the even numbers of this table from 4 on. The odd ones are ne2's.
 
 Left out, because the resort's site refuses automated clients (do not try again; a list the owner supplies would do): `whistler-blackcomb`, `park-city`, `crested-butte-mountain`, `vail`, `breckenridge`, `beaver-creek-arrowhead-mountain`, `keystone`, `heavenly`, `okemo`, `gore-mountain`, `northstar-at-tahoe`, `mount-snow`, `mount-sunapee`, `attitash-mountain`, `waterville-valley`, `hunter-mountain`, `belleayre-mountain-center`, `wildcat-mountain`, `seven-springs-mountain`.
 
