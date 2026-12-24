@@ -1140,9 +1140,15 @@ the full reading and the source are in `tools/official/<id>.json`. All were comp
 - Milzkalns (`milzkalns`): three greens are blue on the resort's map. Our names there (easy, novice and so on) are levels, not names.
 - Platak (`platak`) and Vivaldi Park (`vivaldi-park-skiworld`): the guesses Telekit and two pieces of Classic have a rating of the resort.
   Vivaldi's Funky is one class easier in the list than on live: at the rebuild.
-- To decide, runs we show and the resort does not: Vallåsen (`vallasen-hallandsas`), whose winter map has skiing at two lifts only (runs 8 and
-  9), the lifts København and Malmö in grey for bicycles; Rock at Vivaldi Park, "not operated since 2024/25" in the list; the
-  Gschlösslbahn at Postalm with its two runs; the Tauernmoos lift and its run 209911899 at Weißsee.
+- Runs we showed and the resort does not, left out in the settings (`drop_ways`): Rock and its lift at Vivaldi Park, "not operated
+  since 2024/25" in the resort's list; the Gschlösslbahn at Postalm with its two runs, on neither the map nor the written list; the
+  Tauernmoos lift at Weißsee with 209911899 and its two side pieces, on neither the map nor the lift status list.
+  Postalm's 1011498025 is red: the written list gives the Welserlift two red pistes, the map one, so the steeper blue one goes up.
+- OPEN, stays as live: Vallåsen (`vallasen-hallandsas`). The resort's winter map (October 2024, still on its home page) has skiing at
+  two lifts only: run 9 (green, our Halmstad) at D Sleipner, and run 8 (blue) with the park at C Hugin. A and B (our Malmö and København)
+  are grey with a bicycle sign; Helsingør, Laholm and Helsingborg and nine runs of ours are not on it. The page (one page, read again 24 Dec
+  2026) speaks of "our chairlift" and "the button lift", and its two webcams are Hugin and Sleipner, but no sentence says that the other
+  lifts stand still in winter. To hide nine of ten runs, it needs one: the resort's opening news, or an answer from the resort.
 - Stay as live: Oberwiesenthal (`oberwiesenthal`, the resort's list has numbers and colours, and its colours fit, but the plan is
   Intermaps), Gausta (`gausta-skisenter`), Ofterschwang (`ofterschwang-gunzesried`, Intermaps), Peuramaa (`peuramaa`, the map lies on a host
   closed to us), Skeikampen (`skeikampen`) and Radstadt-Altenmarkt (`radstadt-altenmarkt`), whose pages carry no map or list we can read.
