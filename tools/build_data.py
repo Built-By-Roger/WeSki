@@ -1133,7 +1133,7 @@ def main():
     pois = [P for P in pois if P["n"] >= 0]
     for i, P in enumerate(pois):
         P["id"] = i
-    # summary used by the resort picker and the weather window
+    # summary: the highest line in the file, shown or not. The app shows the summit of tools/summit.py (build_index.py, #812)
     main = [L for L in lift_out if L["kind"] not in ("carpet", "surface")] or lift_out
     hi = max(main, key=lambda L: L["top"])
     lo = min(main, key=lambda L: L["bot"])

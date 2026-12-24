@@ -40,6 +40,11 @@ export function testMountains(part) {
         const [x, y] = geo.toLocal(entry.lat, entry.lon);
         expect(geo.inBounds(x, y)).toBe(true);
         expect(Math.abs(geo.elev(x, y) - entry.top)).toBeLessThan(40);
+        // and a skier can get up there: nothing hidden or left off the resort's map holds the height, unless it is
+        // closed for one winter only (#812, the rule of tools/summit.py)
+        const oneWinter = /(only|for) (for )?(this|the) winter|winter( \(?20\d\d-\d\d\)?)? only|bring it back/i;
+        const reached = [...resort.trails, ...resort.lifts].filter((t) => !t.unof && (!t.hide || oneWinter.test(t.hide)));
+        expect(entry.top - Math.max(...reached.map((t) => t.top)), `${entry.id}: rebuild the resort index`).toBeLessThan(25);
         const router = new Router(resort, geo), all = { maxDiff: 3, closed: new Set() };
         // lifts that really do stand alone (a village beginner tow) are listed in the resort data
         // hidden lifts are not shown or routed to, and tubing or toboggan lifts are never ridden (#662)

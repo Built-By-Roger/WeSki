@@ -66,7 +66,7 @@ function numbers(id) {
   const split = eu ? [0, 0, 0, 0, 0] : [0, 0, 0, 0];
   let unrated = 0;
   for (const r of runs.values()) { if (r.guess) unrated++; else split[r.k]++; }
-  const top = R.summary.top, base = R.summary.base, usa = /USA$/.test(R.region || '');
+  const top = place.top ?? R.summary.top, base = R.summary.base, usa = /USA$/.test(R.region || '');
   const ft = (m) => `${fmt(m * 3.28084)} ft`, mm = (m) => `${fmt(m)} m`;
   return {
     id, name: R.name, region: R.region, eu, usa, split, unrated, runs: runs.size,
