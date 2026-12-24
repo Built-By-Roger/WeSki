@@ -121,5 +121,15 @@
   "Sapins",
   "Jarsey",
   "Roc"
- ]
+ ],
+ "lift_unloading": {
+  "324232742": {
+   "at": [
+    6.692582,
+    45.507749
+   ],
+   "end": true,
+   "why": "its onward runs (Dou du Praz, Bretelle Trieuse) all start on the lift's line 24 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ }
 }

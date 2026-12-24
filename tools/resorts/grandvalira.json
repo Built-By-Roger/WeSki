@@ -102,5 +102,31 @@
  "way_names": {
   "52171936": "Os part alta"
  },
- "way_names_note": "2026-12-20: the upper Ós, from the top of the Tosa Espiolets chair to the Espiolets drag, is the bulletin's 'Os part alta' (red); the lower Ós keeps its name"
+ "way_names_note": "2026-12-20: the upper Ós, from the top of the Tosa Espiolets chair to the Espiolets drag, is the bulletin's 'Os part alta' (red); the lower Ós keeps its name",
+ "lift_unloading": {
+  "52174952": {
+   "at": [
+    1.714424,
+    42.521786
+   ],
+   "end": true,
+   "why": "its onward runs (Portella, Tobogan) all start on the lift's line 32 m before the end wheel; read from the lines only, not from the resort's map"
+  },
+  "52174958": {
+   "at": [
+    1.692833,
+    42.519097
+   ],
+   "end": true,
+   "why": "its onward runs (Granota, Montmalús) all start on the lift's line 32 m before the end wheel; read from the lines only, not from the resort's map"
+  },
+  "749555979": {
+   "at": [
+    1.727584,
+    42.52312
+   ],
+   "end": true,
+   "why": "its only onward run (Isards) starts on the lift's line 40 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ }
 }
