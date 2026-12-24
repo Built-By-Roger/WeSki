@@ -521,6 +521,140 @@ runs or more; the other 491 follow by size. "Not looked for yet" means nobody ha
 
 Claimed 2026-12-24 (aerial, #824, branch `claude/typed-lists`): the even numbers of this table from 4 on. The odd ones are ne2's.
 
+### Second list: printed maps and older lists (2026-12-24)
+
+Live mountains whose ratings file rests on a printed map or its PDF, or on a resort list or feed read before 1 December, by number of green and blue
+runs (10 or more). Left out: the 71 above, Epic resorts, sites that refuse us, and maps already compared with a typed list. Found by the wording of
+`source` in `tools/official/<id>.json`, so a few may turn out to rest on a list already. "To look" means nobody has checked yet that the resort's own
+open site prints a typed list with levels. Odd numbers: ne2. Even numbers: aerial.
+
+| # | Mountain | Green and blue runs | Rating rests on | Typed list on the resort's site, and result |
+| --- | --- | --- | --- | --- |
+| 1 | Courchevel – Méribel (`courchevel-meribel`) | 146 | resort feed or list of 2026-11-24 | to look |
+| 2 | Zermatt – Cervinia (`zermatt`) | 111 | resort feed or list of 2026-11-18 | to look |
+| 3 | Tignes – Val d'Isère (`tignes-val-disere`) | 110 | printed map | to look |
+| 4 | Obertauern (`obertauern`) | 95 | printed map (PDF) | to look |
+| 5 | Stratton (`stratton`) | 82 | resort feed or list of 2026-11-18 | to look |
+| 6 | Sugarbush (`sugarbush`) | 73 | resort feed or list of 2026-11-17 | to look |
+| 7 | Mont Tremblant (`mont-tremblant-mont-tremblant`) | 66 | resort feed or list of 2026-11-23 | to look |
+| 8 | Solitude (`solitude`) | 61 | resort feed or list of 2026-11-21 | to look |
+| 9 | Arapahoe Basin (`arapahoe-basin`) | 48 | resort feed or list of 2026-11-23 | to look |
+| 10 | Saddleback (`saddleback`) | 43 | resort feed or list of 2026-11-17 | to look |
+| 11 | Bardonecchia (`bardonecchia`) | 40 | printed map, skimap copy | to look |
+| 12 | Tänndalen (`tanndalen`) | 40 | printed map (PDF) | to look |
+| 13 | Bardonecchia - Jafferau (`bardonecchia-jafferau`) | 39 | printed map, skimap copy | to look |
+| 14 | Hirmentaz - Les Habères (`hirmentaz-les-haberes`) | 38 | printed map, skimap copy | to look |
+| 15 | Brundage Mountain (`brundage`) | 36 | printed map | to look |
+| 16 | Jiminy Peak (`jiminy-peak`) | 34 | resort feed or list of 2026-11-24 | to look |
+| 17 | Mad River Glen (`mad-river-glen`) | 34 | printed map | to look |
+| 18 | Blue Mountain (`blue-mountain-ontario`) | 32 | resort feed or list of 2026-11-23 | to look |
+| 19 | Mt. Baker (`mt-baker`) | 30 | printed map (PDF) | to look |
+| 20 | Chamonix: Brévent-Flégère (`brevent-flegere-chamonix`) | 26 | printed map (PDF), skimap copy | to look |
+| 21 | Eaglecrest (`eaglecrest`) | 25 | printed map (PDF) | to look |
+| 22 | Font-Romeu Pyrénées 2000, Font-Romeu (`font-romeu-pyrenees-2000-font-romeu`) | 23 | printed map (PDF), skimap copy | to look |
+| 23 | Shames Mountain (`shames-mountain`) | 23 | printed map | to look |
+| 24 | Ehrwalder Alm (`ehrwalder-alm`) | 22 | printed map | to look |
+| 25 | Sudelfeld - Bayrischzell (`sudelfeld-bayrischzell`) | 22 | printed map | to look |
+| 26 | Bear Mountain (`bear-mountain`) | 21 | resort feed or list of 2026-11-24 | to look |
+| 27 | Espace Cambre d'Aze (`espace-cambre-d-aze`) | 21 | printed map (PDF) | to look |
+| 28 | Furano ski resort (`furano`) | 21 | printed map | to look |
+| 29 | Rosskopf (`rosskopf`) | 21 | printed map (PDF) | to look |
+| 30 | Guzet-Neige (`guzet-neige`) | 20 | printed map | to look |
+| 31 | Selwyn Snow (`selwyn-snow`) | 20 | printed map | to look |
+| 32 | Corralco (`corralco`) | 19 | printed map (PDF) | to look |
+| 33 | Skigebiet Diedamskopf (`diedamskopf`) | 19 | printed map, skimap copy | to look |
+| 34 | L'Audibergue (`l-audibergue`) | 19 | printed map | to look |
+| 35 | Perfect North Slopes (`perfect-north-slopes`) | 19 | printed map, skimap copy | to look |
+| 36 | Pine Mountain Ski Hill (`pine-mountain-hill`) | 19 | printed map (PDF) | to look |
+| 37 | Shymbulak (`shymbulak`) | 19 | printed map | to look |
+| 38 | Whaleback Mountain (`whaleback-mountain`) | 19 | printed map | to look |
+| 39 | Blacktail Mountain (`blacktail-mountain`) | 18 | printed map | to look |
+| 40 | Les Monts d'Olmes (`les-monts-d-olmes`) | 18 | printed map | to look |
+| 41 | Song Mountain (`song-mountain`) | 18 | printed map | to look |
+| 42 | Bergbahnen Disentis (`bergbahnen-disentis`) | 17 | printed map, skimap copy | to look |
+| 43 | Caberfae Peaks (`caberfae-peaks`) | 17 | printed map | to look |
+| 44 | Christie Mountain (`christie-mountain`) | 17 | printed map | to look |
+| 45 | Glencoe Mountain (`glencoe-mountain`) | 17 | printed map (PDF) | to look |
+| 46 | Hauser Kaibling (`hauser-kaibling`) | 17 | printed map (PDF) | to look |
+| 47 | Skigebiet Hündle-Thalkirchdorf (`hundle-thalkirchdorf`) | 16 | printed map | to look |
+| 48 | Park snow Donovaly (`park-snow-donovaly`) | 16 | printed map | to look |
+| 49 | Pelvoux-Vallouise (`pelvoux-vallouise`) | 16 | printed map | to look |
+| 50 | Snow Valley Mountain (`snow-valley-mountain`) | 16 | printed map | to look |
+| 51 | Timberline Mountain (`timberline-mountain`) | 16 | printed map | to look |
+| 52 | Trollhaugen (`trollhaugen`) | 16 | printed map | to look |
+| 53 | Bear Creek Mountain Resort Ski Slopes (`bear-creek-mountain-slopes`) | 15 | printed map | to look |
+| 54 | Charlotte Pass (`charlotte-pass`) | 15 | printed map | to look |
+| 55 | McCauley Mountain (`mccauley-mountain`) | 15 | printed map (PDF) | to look |
+| 56 | Thaiwoo (`resort-hebei-10ae86`) | 15 | printed map, skimap copy | to look |
+| 57 | Saskadena Six (`saskadena-six`) | 15 | printed map | to look |
+| 58 | Steeplechase Ski & Snowboard (`steeplechase-snowboard`) | 15 | printed map | to look |
+| 59 | Beitostølen Skisenter (`beitostlen-skisenter`) | 14 | printed map | to look |
+| 60 | Bluewood (`bluewood`) | 14 | printed map, skimap copy | to look |
+| 61 | Feldberg (`feldberg`) | 14 | printed map | to look |
+| 62 | Labrador Mountain (`labrador-mountain`) | 14 | printed map | to look |
+| 63 | Le Semnoz (`le-semnoz`) | 14 | printed map (PDF) | to look |
+| 64 | Lost Valley (`lost-valley`) | 14 | printed map | to look |
+| 65 | Nalovardo (`nalovardo`) | 14 | printed map | to look |
+| 66 | Pass Powderkeg ski (`pass-powderkeg`) | 14 | printed map | to look |
+| 67 | The Remarkables (`the-remarkables`) | 14 | printed map (PDF) | to look |
+| 68 | Blåsjöns Fjällanläggning (`blasjons-fjallanlaggning`) | 13 | printed map | to look |
+| 69 | Forni di Sopra (`forni-di-sopra`) | 13 | printed map, skimap copy | to look |
+| 70 | Funäsdalen (`funasdalen`) | 13 | printed map (PDF) | to look |
+| 71 | Glen Eden (`glen-eden`) | 13 | printed map, skimap copy | to look |
+| 72 | Hatley Pointe (`hatley-pointe`) | 13 | printed map | to look |
+| 73 | Hochzillertal-Hochfügen (`hochzillertal-hochfugen`) | 13 | printed map (PDF), skimap copy | to look |
+| 74 | Holiday Mountain (`holiday-mountain-new-york`) | 13 | printed map | to look |
+| 75 | King Pine (`king-pine`) | 13 | printed map | to look |
+| 76 | Mount Kato (`mount-kato`) | 13 | printed map | to look |
+| 77 | Mt. Baldy (`mt-baldy`) | 13 | printed map | to look |
+| 78 | Queyras - Arvieux (`queyras-arvieux`) | 13 | printed map (PDF) | to look |
+| 79 | Queyras - Ceillac (`queyras-ceillac`) | 13 | printed map (PDF) | to look |
+| 80 | Réallon (`reallon`) | 13 | printed map (PDF) | to look |
+| 81 | Sundown Mountain (`sundown-mountain`) | 13 | printed map | to look |
+| 82 | Veterans Memorial (`veterans-memorial`) | 13 | printed map | to look |
+| 83 | Agnasbacken (`agnasbacken`) | 12 | printed map, skimap copy | to look |
+| 84 | Champorcher (`champorcher`) | 12 | printed map | to look |
+| 85 | Hochficht-Böhmerwald (`hochficht-bohmerwald`) | 12 | printed map | to look |
+| 86 | La Féclaz (`la-feclaz`) | 12 | printed map (PDF) | to look |
+| 87 | Chamonix: Grands Montets (`les-grands-montets`) | 12 | printed map (PDF), skimap copy | to look |
+| 88 | Martinské Hole (`martinske-hole-zilina-065bb4`) | 12 | printed map | to look |
+| 89 | Marunuma Kogen (`marunuma-kogen`) | 12 | printed map | to look |
+| 90 | Montage Mountain (`montage-mountain`) | 12 | printed map | to look |
+| 91 | Mt. Holly Ski & Snowboard (`mt-holly-snowboard`) | 12 | printed map | to look |
+| 92 | Otis Ridge (`otis-ridge`) | 12 | printed map (PDF) | to look |
+| 93 | Roundhill Ski Field (`roundhill-field`) | 12 | printed map (PDF) | to look |
+| 94 | Todtnauberg (`todtnauberg`) | 12 | printed map | to look |
+| 95 | Bald Mountain (`bald-mountain`) | 11 | printed map | to look |
+| 96 | Buena Vista (`buena-vista`) | 11 | printed map | to look |
+| 97 | Detroit Mountain (`detroit-mountain`) | 11 | printed map | to look |
+| 98 | Eastlink Park (`eastlink-park`) | 11 | printed map, skimap copy | to look |
+| 99 | Granite Gorge (`granite-gorge`) | 11 | printed map | to look |
+| 100 | Kaprun - Kitzsteinhorn/Maiskogel (`kaprun-kitzsteinhorn-maiskogel`) | 11 | printed map (PDF) | to look |
+| 101 | Ski Lakeridge (`lakeridge`) | 11 | printed map, skimap copy | to look |
+| 102 | Mount Cain Alpine Park (`mount-cain-alpine-park`) | 11 | printed map | to look |
+| 103 | Mount Hutt (`mount-hutt`) | 11 | printed map (PDF), skimap copy | to look |
+| 104 | Northeast Slopes (`northeast-slopes`) | 11 | printed map | to look |
+| 105 | Portillo (`portillo`) | 11 | printed map | to look |
+| 106 | Domaine Skiable Saint-Léger-Les-Mélèzes (`saint-leger-les-melezes`) | 11 | printed map | to look |
+| 107 | Storklinten (`storklinten`) | 11 | printed map | to look |
+| 108 | Tärmaby (`tarmaby`) | 11 | printed map | to look |
+| 109 | Treetops Sylvan (`treetops-sylvan`) | 11 | printed map | to look |
+| 110 | Tussey Mountain (`tussey-mountain`) | 11 | printed map | to look |
+| 111 | Tyrol Basin Ski And Snowboard Area (`tyrol-basin-and-snowboard`) | 11 | printed map | to look |
+| 112 | Shirakaba 2 in 1 (`2in1-shirakaba-2-in-1`) | 10 | printed map, skimap copy | to look |
+| 113 | Bergbahnen Werfenweng (`bergbahnen-werfenweng`) | 10 | printed map (PDF) | to look |
+| 114 | Chapelco (`chapelco`) | 10 | printed map | to look |
+| 115 | Honokidaira (`honokidaira`) | 10 | printed map, skimap copy | to look |
+| 116 | Kashimayari Snow (`kashimayari-snow`) | 10 | printed map (PDF), skimap copy | to look |
+| 117 | Le Revard (`le-revard`) | 10 | printed map (PDF) | to look |
+| 118 | McIntyre (`mcintyre`) | 10 | printed map | to look |
+| 119 | Mount Peter (`mount-peter`) | 10 | printed map | to look |
+| 120 | Rucaski (`rucaski`) | 10 | printed map | to look |
+| 121 | Saas Grund (`saas-grund`) | 10 | printed map | to look |
+| 122 | The Homestead (`the-homestead`) | 10 | printed map | to look |
+| 123 | The Mountain Top at Grand Geneva Resort & Spa (`the-mountain-top-at-grand-geneva-spa`) | 10 | printed map | to look |
+| 124 | Wildhaus (`wildhaus`) | 10 | printed map | to look |
+
 Left out, because the resort's site refuses automated clients (do not try again; a list the owner supplies would do): `whistler-blackcomb`, `park-city`, `crested-butte-mountain`, `vail`, `breckenridge`, `beaver-creek-arrowhead-mountain`, `keystone`, `heavenly`, `okemo`, `gore-mountain`, `northstar-at-tahoe`, `mount-snow`, `mount-sunapee`, `attitash-mountain`, `waterville-valley`, `hunter-mountain`, `belleayre-mountain-center`, `wildcat-mountain`, `seven-springs-mountain`.
 
 ## The order (first 120 of 1,340)
