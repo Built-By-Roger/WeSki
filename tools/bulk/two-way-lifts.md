@@ -127,6 +127,10 @@ All 7,310 trips between lift ends at each level, the two lifts alone, today's ro
   top of Wa She Shu, takes 45 minutes instead of 4: it leaves out 623 m of black runs (Bullet, Headwall Face) for 1,029 m of blue, so its
   metres above the level grow while its hardest run falls from black to blue. It is the only trip with more metres above the level.
 
+The other changes in that copy make one green trip longer in metres above the level: foot of Olympic Lady to the top of Alpine Bowl, 808 m
+before and 1,648 m now. Black falls from 669 to 450 m, blue grows from 103 to 954 m, and joins over harder ground from 36 to 244 m. Accepted
+for the same reason. For blue skiers the trip is the same as before (477 m of black).
+
 ## Mammoth: Panorama Gondola, both sections (copy 8175c7eea2c9, base 2c1619b3b7e2)
 
 All 3,080 trips between lift ends at each level, the gondola alone:
