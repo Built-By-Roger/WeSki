@@ -96,7 +96,7 @@
    "to": 2,
    "source": "engelberg.ch run list and the piste map: 10 red. The entry above has the old number scale",
    "date": "2026-12-23",
-   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+   "method": "On the live map since 2026-12-24 (corrected copy)"
   },
   {
    "run": "9b Graustock Jochpass - Trübsee",
@@ -105,7 +105,7 @@
    "to": 2,
    "source": "engelberg.ch run list and the piste map: 9b red. The entry above has the old number scale",
    "date": "2026-12-23",
-   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+   "method": "On the live map since 2026-12-24 (corrected copy)"
   },
   {
    "run": "3b Laubersgrat - Rindertitlis",
@@ -114,7 +114,7 @@
    "to": 2,
    "source": "engelberg.ch run list and the piste map: 3b red. The entry above has the old number scale",
    "date": "2026-12-23",
-   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+   "method": "On the live map since 2026-12-24 (corrected copy)"
   },
   {
    "run": "4b Erika Laubersgrat - Rindertitlis",
@@ -123,7 +123,7 @@
    "to": 2,
    "source": "engelberg.ch run list and the piste map: 4b red. The entry above has the old number scale",
    "date": "2026-12-23",
-   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+   "method": "On the live map since 2026-12-24 (corrected copy)"
   }
  ],
  "missing_note": "2 Stand - Rindertitlis (Zubringer) and 2d Stand – Rindertitlis (Skiweg), both red, have no run of their own name on our map; the checker counts them found because they read like '2 Stand - Rindertitlis' once the bracket is dropped. They are probably among the unnamed red pieces between Stand and Rindertitlis (ways 31889236, 152013953, 152013959, 106059241, 106096689, all red already). Listed by the resort and not on our map by name: 'Gerschnialp' (20-23, blue) is the beginner area at the Gerschnialp, Eggen and Ponylift drags, drawn as unnamed pieces (most blue; ways 105068750 and 899511610 are red in OpenStreetMap although the resort draws and lists the whole area blue, left red until checked).",
