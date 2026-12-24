@@ -131,5 +131,23 @@
    ],
    "note": "Drawn by hand 2026-12-20 (#487): the resort lists this blue practice slope beside the Übungslift Mathon (winter.intermaps.com/silvretta_arena/data) and OpenStreetMap does not draw it. Line on the open meadow about 35 m west of the lift on the basemap.at orthophoto, from the lift's top to its base."
   }
- ]
+ ],
+ "lift_unloading": {
+  "136937642": {
+   "at": [
+    10.364111,
+    46.971303
+   ],
+   "end": true,
+   "why": "its only onward run (69a) starts on the lift's line 39 m before the end wheel; read from the lines only, not from the resort's map"
+  },
+  "142587943": {
+   "at": [
+    10.353713,
+    46.944336
+   ],
+   "end": true,
+   "why": "its only onward run (Übungspisten Samnaun Dorf - Musella) starts on the lift's line 17 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ }
 }
