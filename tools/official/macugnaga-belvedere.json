@@ -1,39 +1,51 @@
 {
- "source": "the resort's typed list, macugnagamonterosaski.com/impianti/, read 2026-12-24; robots.txt open",
+ "source": "the resort's typed list (macugnagamonterosaski.com/impianti/) and its winter map (macugnagamonterosaski.com/mappa-inverno/), read 2026-12-24; robots.txt open",
  "fetched": "2026-12-24",
  "scheme": "colour",
- "partial": "the runs on the resort's list; Rifugio, Raccordo Ruonograbe, Fillar and 907284530 are not on it",
- "runs": {},
- "way_ratings": {
-  "462572118": 1,
-  "260484351": 1,
-  "907284529": 1,
-  "261274622": 1,
-  "467787550": 2,
-  "467789068": 2,
-  "467789255": 3,
-  "467789528": 2,
-  "467789709": 2
+ "runs": {
+  "Fontanone": 1,
+  "Belvedere": 2,
+  "Rifugio": 2,
+  "Ruonograbe": 2,
+  "Muro Ruonograbe": 3,
+  "Raccordo Ruonograbe": 2,
+  "Fillar": 1,
+  "Burki": 2,
+  "Gare": 2,
+  "Scoiattoli": 1
  },
- "way_ratings_note": "typed list, by name",
+ "way_ratings": {
+  "907284530": 0
+ },
+ "way_ratings_note": "typed list by name, and read by place on a true plan by two readers, the second blind, 2026-12-24",
+ "runs_note": "Rifugio is the upper part of B, red. Raccordo Ruonograbe is mostly hidden behind a label; only red lines go in and out. Gare is E Prato. 907284529 is drawn green (the practice slope A) or blue (the end of G): blue. 907284530 is the last 14 m of the practice slope, green",
  "changes": [
   {
-   "run": "Burki",
-   "way": "467789528",
-   "from": 1,
-   "to": 2,
-   "source": "the resort's typed list, macugnagamonterosaski.com/impianti/, read 2026-12-24; robots.txt open",
+   "run": "Fillar",
+   "way": "1032916389",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's typed list (macugnagamonterosaski.com/impianti/) and its winter map (macugnagamonterosaski.com/mappa-inverno/), read 2026-12-24; robots.txt open",
    "date": "2026-12-24",
-   "method": "typed list, by name: Burki, Intermedia"
+   "method": "read by place on a true plan by two readers, the second blind, 2026-12-24: the inner line of D, blue"
   },
   {
-   "run": "Gare",
-   "way": "467789709",
-   "from": 1,
-   "to": 2,
-   "source": "the resort's typed list, macugnagamonterosaski.com/impianti/, read 2026-12-24; robots.txt open",
+   "run": "Fontanone",
+   "way": "260484351",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's typed list (macugnagamonterosaski.com/impianti/) and its winter map (macugnagamonterosaski.com/mappa-inverno/), read 2026-12-24; robots.txt open",
    "date": "2026-12-24",
-   "method": "typed list: both runs of the Burki III lift are Intermedia (F Burki, E Prato); this is Prato, which OpenStreetMap calls Gare"
+   "method": "typed list, by name, and the map: Facile, blue"
+  },
+  {
+   "run": "Scoiattoli",
+   "way": "261274622",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's typed list (macugnagamonterosaski.com/impianti/) and its winter map (macugnagamonterosaski.com/mappa-inverno/), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "typed list, by name, and the map: G, Facile, blue"
   }
  ]
 }

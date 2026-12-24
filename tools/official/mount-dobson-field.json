@@ -1,0 +1,22 @@
+{
+ "source": "the resort's own trail map (mtdobson.co.nz), read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "runs": {
+  "Half Pipe": 1,
+  "FIS Course": 1,
+  "Flat Out": 1,
+  "M1": 1,
+  "3rd Valley": 0,
+  "West Trail": 1,
+  "East Trail": 1,
+  "Shirt Front": 2
+ },
+ "way_ratings": {
+  "297005738": 0,
+  "297005739": 1,
+  "297005746": 0
+ },
+ "way_ratings_note": "read by place on a true plan by two readers, the second blind, 2026-12-24",
+ "runs_note": "The resort's map has other names than OpenStreetMap, so every line was matched by place: Half Pipe, FIS Course, Flat Out and M1 are blue lines beside the Saddle Chair and the T-bar (Shirley Chute, Wagon Trail, The Twenty, D4 Track); West Trail is Tekapo Trail and East Trail Kimbell Crossing, both blue; Shirt Front is Early Morning (or Top Fence), both black; 3rd Valley is Cat Bowl or Chook Run, both green; 297005738 is Wagon Flat, green",
+ "not_on_our_map": "black: 87 Crash, Stack It, Afternoon Delight, The Long Shot, Te Kahui Steeps, Firewood Creek; blue: Mid Morning, Fairlie Flyer, Mackenzie Steeps; green: River Run"
+}

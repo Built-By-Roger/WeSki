@@ -1,0 +1,30 @@
+{
+ "source": "the resort's own piste map (www.skimakov.sk), read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "1244219053": 2,
+  "1244219055": 2,
+  "1244219059": 2,
+  "1244219054": 1,
+  "1244219056": 2,
+  "1244219057": 1,
+  "1244219058": 1,
+  "1244219060": 2
+ },
+ "way_ratings_note": "read by place on a true plan by two readers, the second blind, 2026-12-24",
+ "runs_note": "1244219053 is run 1, 1244219059 run 5, 1244219056 run 2, 1244219060 run 6, 1244219057 and 1244219058 run 3 with the end of run 2. The lower fifth of 1244219053 and the end of 1244219056 are blue on the map; the lines are not cut there, so the whole line keeps the red of the upper part",
+ "not_on_our_map": "run 4 in the children's park, green; the second strand at the end of run 5, blue",
+ "changes": [
+  {
+   "run": "",
+   "way": "1244219054",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own piste map (www.skimakov.sk), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by place on a true plan by two readers, the second blind, 2026-12-24: the last 23 m of run 1, blue"
+  }
+ ]
+}

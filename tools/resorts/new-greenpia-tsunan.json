@@ -34,5 +34,10 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "drop_ways": {
+  "504563775": "winter 2026-27 only, bring it back afterwards: the resort's course map says No. 1 Lift is closed this season for repair (リフト修理のため今シーズンのみ休止, new-greenpia.com, read 24 Dec 2026)",
+  "504563763": "winter 2026-27 only, bring it back afterwards: the resort's course map says this slope is reached on foot only this season and is not groomed (今シーズンのみ ハイクアップ専用 非圧雪ゾーン, new-greenpia.com, read 24 Dec 2026)",
+  "504563765": "winter 2026-27 only, bring it back afterwards: the resort's course map says this slope is reached on foot only this season and is not groomed (今シーズンのみ ハイクアップ専用 非圧雪ゾーン, new-greenpia.com, read 24 Dec 2026)"
  }
 }

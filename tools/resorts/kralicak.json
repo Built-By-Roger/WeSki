@@ -37,5 +37,14 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "drop_ways": {
+  "206970849": "the resort took the Kaple chair down and no longer runs it (mujkralicak.cz, winter 2026/27, read 24 Dec 2026)",
+  "206970820": "the resort took the Kaple chair down and no longer runs it (mujkralicak.cz, winter 2026/27, read 24 Dec 2026)",
+  "206970824": "the resort took the Kaple chair down and no longer runs it (mujkralicak.cz, winter 2026/27, read 24 Dec 2026)",
+  "1049410501": "the resort took the Kaple chair down and no longer runs it (mujkralicak.cz, winter 2026/27, read 24 Dec 2026)",
+  "1247662676": "the resort took the Kaple chair down and no longer runs it (mujkralicak.cz, winter 2026/27, read 24 Dec 2026)",
+  "1247661424": "not on the resort's current map or in its list (mujkralicak.cz, winter 2026/27, read 24 Dec 2026)",
+  "1247661425": "not on the resort's current map or in its list (mujkralicak.cz, winter 2026/27, read 24 Dec 2026)"
  }
 }
