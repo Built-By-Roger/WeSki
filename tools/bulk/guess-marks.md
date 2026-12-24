@@ -48,7 +48,7 @@ Order: the most used mountains first (`hand-check-priority.md`), then by metres 
 | 31 | Estació d'Esquí Baqueira-Beret (`estacio-d-esqui-baqueira-beret`) | 3 | 573 | no name 334320144 blue 321 not listed; Enlace Isards-Tamarro 333573171 black 143 not listed; no name 1582434216 red 109 not listed |  |
 | 32 | La Clusaz (`la-clusaz`) | 1 | 452 | no name 30245446 red 452 not listed | 2026-12-24: site opened, no map found, stays |
 | 33 | Mayrhofen Hippach (`mayrhofen-hippach`) | 1 | 509 | no name 139080687 blue 509 not listed | 2026-12-24: mark off, blue |
-| 34 | Snow Space Salzburg (`snow-space-salzburg`) | 1 | 297 | zur Weltcupstrecke 30754016 red 297 not listed | 2026-12-24: 30754016 red kept (readers differ red / blue), mark off |
+| 34 | Snow Space Salzburg (`snow-space-salzburg`) | 1 | 297 | zur Weltcupstrecke 30754016 red 297 not listed | 2026-12-24: not settled (two readers: red run / blue connector); stays red and marked |
 | 35 | Forêt Blanche : Vars/Risoul (`foret-blanche-vars-risoul`) | 2 | 555 | no name 1167740225 blue 432 not listed; no name 1193907092 blue 123 not listed | 2026-12-24: 1167740225 mark off, blue; the short link stays |
 | 36 | Les Deux Alpes (`les-deux-alpes`) | 1 | 175 | no name 44626287 red 175 not listed |  |
 | 37 | Trysil (`trysil`) | 2 | 1814 | Transport 1424869679 blue 1569; no name 55097614 blue 245 not listed | 2026-12-24: not on the slope list, stay |
