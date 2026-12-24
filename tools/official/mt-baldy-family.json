@@ -95,19 +95,19 @@
   "Shaft": "The upper part is a black diamond, the lower part (Lower Shaft) blue; our line is one piece and stays black.",
   "Forney's Glades": "No symbol on the current map; black on the older edition, kept."
  },
- "not_on_list_note": "Elevator, Snags, The Chutes and the unnamed Glades have no rating on the resort's map or report and keep OpenStreetMap's. What OpenStreetMap calls Lower Cabin Trail is Strata Access on the resort's map, outside the area boundary and without a rating: renamed 2026-12-24, blue from the older map kept as a guess.",
+ "not_on_list_note": "Elevator, Snags, The Chutes and the unnamed Glades have no rating on the resort's map or report and keep OpenStreetMap's. What OpenStreetMap calls Lower Cabin Trail is Strata Access Road on the resort's village map (Strata Access on its alpine map), outside the area boundary and without a rating: renamed 2026-12-24 and drawn faint, out of directions unless asked for; blue from the older map kept as a guess.",
  "missing_note": "Not drawn: Haruna's Way (green).",
  "confirm": {
   "Glades": "ways 773552708 and 773552705: the resort's own trail map (baldyresort.com) prints 'Glades' at both places, between Ponderosa and Shaft and between C.D. and Honky Tonk, without a level, so both stay a guess; read by two readers 2026-12-23. The Chutes and Elevator are not printed and keep their mark"
  },
  "not_on_list": {
   "773552690": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
-  "773552696": "Strata Access is printed on the resort's map, outside the area boundary, and is not in its daily report"
+  "773552696": "Strata Access Road is printed on the resort's maps, outside the area boundary, and is not in its daily report"
  },
  "way_ratings": {
   "773552696": 1
  },
  "unconfirmed": {
-  "773552696": "Strata Access: the resort's map (November 2025) prints this name without a level; blue is from the older map"
+  "773552696": "Strata Access Road: the resort's village map prints this name (Strata Access on its alpine map) without a level; blue is from the older map"
  }
 }
