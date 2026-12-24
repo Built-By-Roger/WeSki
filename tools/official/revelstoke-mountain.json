@@ -27,7 +27,7 @@
   "Fowlie's Lap": 1,
   "Greenhorn": 0,
   "Gunnarsen Trail": 1,
-  "Hickory Run": 1,
+  "Hickory Run": 2,
   "Hollywood": 1,
   "Home Run": 1,
   "Hot Sauce": 2,
@@ -136,6 +136,15 @@
     "by": "independent reader given only an unlabelled plan and the map picture",
     "date": "2026-12-23"
    }
+  },
+  {
+   "run": "Hickory Run",
+   "way": "373396446",
+   "from": 1,
+   "to": 2,
+   "source": "black on the resort's lift and grooming page (2026-12-24); read blue by eye on the 2026-27 trail map",
+   "date": "2026-12-24",
+   "method": "the resort's typed list, matched by name, the map says otherwise: the harder one is shown"
   }
  ],
  "notes_trace": {
@@ -149,5 +158,6 @@
  "way_ratings_note": "2026-12-23, 2026-27 winter trail map (27-map.pdf): way 373396434 (Critical Path from the Stoke top) is drawn black from the lift top to the first crossing with Greenhorn, about the first 29 %, and blue as Critical Path below; one line here, so the whole line is black. The lower Critical Path (137286053) is blue on the map and stays. At the next rebuild split 373396434 at that crossing: black above, blue below. Way 1317062099 (unnamed, 246 m, between Bread & Butter and Critical Path above Greenhorn) is not printed on the map. It falls 44 % on average and 53 % at its steepest, and the runs printed on both sides of it are black there: shown black, as a guess.",
  "unconfirmed": {
   "1317062099": "not printed on the resort's map; the runs on both sides are black there and it is as steep as they are"
- }
+ },
+ "list_check": "2026-12-24: every shown run compared with the resort's lift and grooming page (www.revelstokemountainresort.com, 39 runs with levels). Hickory Run raised. Kept harder than the list, because the trail map prints them black: Critical Path from the Stoke top, Bread & Butter. The page lists Snow Rodeo and Devil's Club twice, black in the Stoke area and blue below, as here."
 }
