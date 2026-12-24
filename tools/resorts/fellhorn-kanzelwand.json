@@ -59,5 +59,7 @@
   "1578485736": "Querung: on neither the resort's interactive piste map nor its piste status page (www.ok-bergbahnen.com, read 2026-12-24, the map by two readers); the map draws one run from the Kanzelwand to Riezlern, the Talabfahrt",
   "1578485734": "Gehrenhang: on neither the resort's interactive piste map nor its piste status page (www.ok-bergbahnen.com, read 2026-12-24, the map by two readers); the map draws one run from the Kanzelwand to Riezlern, the Talabfahrt",
   "1578500267": "Variante: on neither the resort's interactive piste map nor its piste status page (www.ok-bergbahnen.com, read 2026-12-24, the map by two readers); the map draws both Zwerenalp runs on the other side of the lift"
- }
+ },
+ "two_way_lifts": ["23347385", "23364413", "1549246474", "27851846", "305376946"],
+ "two_way_lifts_note": "ok-bergbahnen.com, winter prices 2026/27: 'Fußgängerkarte: Berg- und Talfahrt / Talfahrt' for the Fellhornbahn up to the summit station; opening hours: 'Kanzelwandbahn Wintersaison: Letzte Talfahrt 16:00'; read 2026-12-24"
 }

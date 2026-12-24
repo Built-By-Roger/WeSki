@@ -56,5 +56,7 @@
    "end": true,
    "why": "its onward runs (Verbindung Geierberg - Schwaigalm, Geierberg) all start on the lift's line 74 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "two_way_lifts": ["23370561"],
+ "two_way_lifts_note": "filzmoos.skiamade.com, Papageno winter hiking ticket: 'pro Betriebstag eine Berg- und Talfahrt'; read 2026-12-24"
 }

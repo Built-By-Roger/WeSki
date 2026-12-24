@@ -53,5 +53,7 @@
    "end": true,
    "why": "its only onward run (Mulde) starts on the lift's line 66 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "two_way_lifts": ["40385638"],
+ "two_way_lifts_note": "hochalmbahnen.at/skipasspreise: 'Hochalmbahn Berg/Tal'; read 2026-12-24"
 }

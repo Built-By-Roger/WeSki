@@ -69,6 +69,6 @@
   "748405241": "Skiroute Aschau"
  },
  "way_names_notes": "From the resort's own pages (read 2026-12-22) and its trail map: the valley run to Kaltenbach is the Stephan Eberharter Goldpiste (OpenStreetMap's unnamed lowest piece of ref 1, from below the mid-station to Kaltenbach), and OpenStreetMap's Skiroute 17 blau is the resort's Talabfahrt Skiroute Aschau",
- "two_way_lifts": ["30121814", "30122331", "26322053"],
- "two_way_lifts_note": "hochzillertal.com/preise/einzelkarten, 2026/2027: 'Einzelfahrten Fußgänger - Gondelbahn Hochzillertal + Wimbachexpress', '1x Berg/ Talfahrt'. The Wimbachexpress is left one way for now: a green skier would get detours over 10 minutes; read 2026-12-24"
+ "two_way_lifts": ["30121814", "30122331", "26322053", "660926940"],
+ "two_way_lifts_note": "hochzillertal.com/preise/einzelkarten, 2026/2027: 'Einzelfahrten Fußgänger - Gondelbahn Hochzillertal + Wimbachexpress', '1x Berg/ Talfahrt'; read 2026-12-24"
 }

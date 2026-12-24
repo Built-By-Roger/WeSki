@@ -42,5 +42,7 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "two_way_lifts": ["503130246"],
+ "two_way_lifts_note": "oze-iwakura.co.jp/ski/price: gondola ticket there and back (ゴンドラ往復券); read 2026-12-24"
 }

@@ -100,8 +100,11 @@
  },
  "two_way_lifts": [
   "Flexenbahn",
-  "Vallugabahn II"
+  "Vallugabahn II",
+  "29713679",
+  "29710812"
  ],
+ "two_way_lifts_note": "arlbergerbergbahnen.com, pedestrian ticket winter: 'Single rides (up- and downhill) without winter sport equipment' for the Rendlbahn and for Galzigbahn + Vallugabahn I. The Albonabahn is only for ski tourers and stays one way; read 2026-12-24",
  "two_way_note": "Flexenbahn: from Alpe Rauz up to the Trittalp on the Zürs side, which is not drawn on this map; skiers ride it back down. Vallugabahn II: the small cable car to the Valluga summit has no run down (skiers only with a guide); everyone rides it back down",
  "links": [
   [

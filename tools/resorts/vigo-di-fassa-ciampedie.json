@@ -37,5 +37,7 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "two_way_lifts": ["30791793"],
+ "two_way_lifts_note": "fassa.com, lifts for pedestrians in winter: Vigo - Ciampedie, 4 December to 29 March, 'andata', 'ritorno', 'a/r'; read 2026-12-24"
 }

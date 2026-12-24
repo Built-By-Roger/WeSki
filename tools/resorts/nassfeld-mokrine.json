@@ -83,5 +83,7 @@
    "end": true,
    "why": "its onward runs (Strohsack-Abfahrt, Kanonenrohr-Abfahrt) all start on the lift's line 42 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "two_way_lifts": ["29385168", "29385169", "26976014"],
+ "two_way_lifts_note": "nassfeld.at, winter day tickets 2026/27: 'Single ride Millennium-Express (return trip / sections 1-3)'; read 2026-12-24"
 }

@@ -51,5 +51,7 @@
    "end": true,
    "why": "its onward runs (8, 12) all start on the lift's line 53 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "two_way_lifts": ["30283377"],
+ "two_way_lifts_note": "davosklostersmountains.ch, winter rates for pedestrians: 'Klosters – Madrisa (both ways)'; read 2026-12-24"
 }
