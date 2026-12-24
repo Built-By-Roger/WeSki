@@ -37,5 +37,14 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "737877704": "高速ペアリフト",
+  "737877710": "ゴンドラリフト",
+  "737877705": "第4ペアリフト",
+  "737877706": "第3ペアリフト",
+  "737877707": "第2ペアリフト",
+  "737877708": "第1ペアパラレルリフト"
+ },
+ "lift_names_source": "the resort's 2026-27 trail map (iwatekogen.jp/img/2027/top/gelande_map.jpg) and lift list (iwatekogen.jp/gelande/), read 2026-12-24"
 }

@@ -1004,3 +1004,17 @@ needed it has to come from the extract. Effects on directions were not measured 
 | 796 | Eaglecrest (`eaglecrest`) | Black Bear chair | by the green Black Bear Access | resort map, 2026-12-22 | not known | open; needs the extract |
 | 797 | Lutsen Mountains (`lutsen-mountains`) | Bridge Chair | the way back over the river | resort list | not known | open; needs the extract |
 | 798 | Kranjska Gora (`kranjska-gora`) | Brincelj | not known; probably the small carpets by the village | resort list of 2026-12-24 | not known | open; needs the extract |
+
+## 17. Lifts drawn wrong or missing, found while naming lifts (2026-12-24)
+
+Read on the resorts' own maps and lift lists. All need the extract; effects on directions were not measured.
+
+| No. | Mountain | What is wrong | What it should be | Source | State |
+|---|---|---|---|---|---|
+| 820 | Mont Grand-Fonds (`mont-grand-fonds-quebec-f5eaf0`) | 200662304 is a nameless drag lift, 1,208 m | the six-seat chair Lynx Express, on the line where it runs now | montgrandfonds.com, conditions page and map, 2026-12-24 | open; needs the extract |
+| 821 | Mont Grand-Fonds (`mont-grand-fonds-quebec-f5eaf0`) | 200662302 is a nameless chair, 1,264 m | check that it is the four-seat chair ("Télésiège quadruple") and still runs where it is drawn | the same | open; needs the extract |
+| 822 | Hakusan Ichirino (`sam-hakusan-ichirino`) | two lifts are missing | あいあ～るクワッドリフト, 361 m, and のだいら第1トリプルリフト, 687 m | the resort's lift list, 2026-12-24 | open; needs the extract |
+| 823 | Megahira (`megahiraonsen-megahira`) | two lifts are missing | スカイリフト, 451 m, and ファミリーリフト, 200 m | the resort's lift list, 2026-12-24 | open; needs the extract |
+| 824 | Hakusan Senjo Seymour (`hakusan-senjo-onsen-seymour`) | 452859430 is a nameless lift, 1,174 m long, 297 m to 708 m | 第1クワッドリフト is 778 m long and ends partway up lift 3 | the resort's lift list and map, 2026-12-24 | open; needs the extract |
+| 825 | Wispile (`wispile-gstaad`) | 95407380 has one rating all the way | cut where blue run 62 joins: black above, blue below | the resort's map, read by ne2, 2026-12-24 | open; not in rebuild-queue.json, the exact place of the cut is not measured |
+| 826 | Iso-Syote (`iso-syote`) | the main chair is missing | Iso-Syöte Express, a 6-seat chair from the front slopes to the summit | the resort's slopes and lifts page, 2026-12-24 | open; needs the extract |

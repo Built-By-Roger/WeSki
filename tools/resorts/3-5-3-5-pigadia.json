@@ -41,5 +41,9 @@
  ],
  "isolated_notes": {
   "Surface lift": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "way_names": {
+  "294186661": "Διθέσιος εναέριος"
+ },
+ "lift_names_source": "the resort's lift list (35pigadia.com/anavatires-pistes/), read 2026-12-24"
 }

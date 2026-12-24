@@ -37,9 +37,17 @@
   "30m": 100.0
  },
  "isolated_lifts": [
-  "Surface lift"
+  "182211650",
+  "182211651"
  ],
  "isolated_notes": {
   "Surface lift": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "way_names": {
+  "542759163": "Карусель 1",
+  "542759162": "Карусель 2",
+  "182211651": "Старт",
+  "182211650": "Мастер"
+ },
+ "lift_names_source": "the resort's lift table with lengths and heights (alps.altay.kz/worktime/), read 2026-12-24"
 }

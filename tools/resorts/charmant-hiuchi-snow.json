@@ -37,10 +37,22 @@
  },
  "split_ways": {
   "455177724": [
-   [138.069218, 36.994943],
+   [
+    138.069218,
+    36.994943
+   ],
    "",
    ""
   ]
  },
- "split_ways_note": "455177724 メール: black 上級 above, red 中級 below the lower crossing of the green traverse ヴォレー. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built charmant-hiuchi-snow\" after the rebuild."
+ "split_ways_note": "455177724 メール: black 上級 above, red 中級 below the lower crossing of the green traverse ヴォレー. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built charmant-hiuchi-snow\" after the rebuild.",
+ "way_names": {
+  "455174786": "第1クワッド",
+  "455174788": "第2ペア",
+  "455174787": "第3ペア"
+ },
+ "lift_names_source": "the resort's course map and lift list (charmant-hiuchi.jp/gelande/, gelande02.jpg), read 2026-12-24",
+ "drop_ways": {
+  "455174787": "winter 2026-27 only, bring it back afterwards: the resort says 第3ペア does not run in winter (charmant-hiuchi.jp/gelande/, read 24 Dec 2026)"
+ }
 }

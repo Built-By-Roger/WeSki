@@ -140,6 +140,7 @@ document for that subject, and dated notes in the log. Where a note and the code
 | A run drawn beside its real line, or climbing | `docs/LINE_ACCURACY.md` |
 | Check a map against the resort's own data, confidence per run | "Checking a map against the resort's own data" in `docs/LINE_ACCURACY.md` |
 | Keeping maps current: freshness records, the re-check queue, change detectors, the check runner | `docs/MAP_FRESHNESS.md` |
+| Lifts and runs hidden for one winter only, to bring back next autumn | `docs/CLOSED_THIS_WINTER.md` |
 | Zones, uphill rules, code layout | `docs/MAPS.md` |
 | The owners' map editor | `docs/MAP_STUDIO.md` |
 | Skiers' map reports and the daily email | `docs/MAP_REPORTS.md` |

@@ -52,6 +52,9 @@ import time
 import urllib.parse
 import urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lift_tags import STAND_IN, in_config  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PY = sys.executable
 UA = {"User-Agent": "weski-build"}
@@ -497,19 +500,23 @@ def isolate_cut_off(rid, R):
     isolated_notes), as a person did by hand for village tows; tubing and sledding lifts always are. Returns the names
     newly marked (the build is then run again). The quality gate holds a map with more than a few such lifts."""
     lines = lift_ends_stuck(R)
-    kind = {l["name"]: l.get("kind") for l in R["lifts"]}
     # a village gondola whose bottom no run reaches but whose top is joined: skiers ride it down too (two_way_lifts,
     # as set by hand for Steamboat's and Telluride's gondolas)
-    two = sorted({s.split(" (")[0] for s in lines if s.endswith("(base): not reachable")
-                  and kind.get(s.split(" (")[0]) in ("gondola", "cable_car", "tram", "mixed_lift")
-                  and not any(x.startswith(s.split(" (")[0] + " (top)") for x in lines)})
+    two = {s.split(" (")[0] for s in lines if s.endswith("(base): not reachable")
+           and not any(x.startswith(s.split(" (")[0] + " (top)") for x in lines)}
     path = f"{ROOT}/tools/resorts/{rid}.json"
     disk = json.load(open(path))
-    if [n for n in two if n not in disk.get("two_way_lifts", [])]:
-        disk["two_way_lifts"] = sorted(set(disk.get("two_way_lifts", [])) | set(two))
+    # A stand-in name goes in by way number, or it would let skiers ride other lifts down. A shared name says nothing
+    # about which lift is stuck: that one is left for a person.
+    ways = {str(l["osm"]) if l["name"] in STAND_IN else l["name"]
+            for l in R["lifts"] if l["name"] in two and l.get("kind") in ("gondola", "cable_car", "tram", "mixed_lift")
+            and sum(x["name"] == l["name"] for x in R["lifts"]) == 1
+            and not in_config(disk, "two_way_lifts", l["osm"], l["name"])}
+    if ways:
+        disk["two_way_lifts"] = sorted(set(map(str, disk.get("two_way_lifts", []))) | ways)
         json.dump(disk, open(path, "w"), indent=1, ensure_ascii=False)
         open(path, "a").write("\n")
-        return [f"{n} (rides both ways)" for n in two]
+        return [f"{n} (rides both ways)" for n in sorted(ways)]
     stuck = {s.split(" (")[0] for s in lines}
     tub = {l["name"] for l in R["lifts"] if l.get("name") and TUBING.search(l["name"]) and not ALSO_SKIERS.search(l["name"])}
     have = set(disk.get("isolated_lifts", []))

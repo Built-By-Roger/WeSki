@@ -38,5 +38,25 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "way_names": {
+  "503411292": "アーステールリフト",
+  "503411291": "アーストップリフト",
+  "503411288": "スカイテールリフト",
+  "503411290": "スカイトップリフト",
+  "503411286": "ディフェンダークワッドリフト",
+  "503411287": "ホワイトペアリフト"
+ },
+ "lift_names_source": "the resort's field map 2026 (togari.jp/winter/gelande/), read 2026-12-24",
+ "drop_ways": {
+  "503411285": "members only: the White Dragon Field is open only to members of THE CLUB TOGARI and their guests (togari.jp/theclubtogari/ and the resort's 2026 field map, read 24 Dec 2026)",
+  "503411286": "members only: the White Dragon Field is open only to members of THE CLUB TOGARI and their guests (togari.jp/theclubtogari/ and the resort's 2026 field map, read 24 Dec 2026)",
+  "503411287": "members only: the White Dragon Field is open only to members of THE CLUB TOGARI and their guests (togari.jp/theclubtogari/ and the resort's 2026 field map, read 24 Dec 2026)",
+  "167406711": "members only: the White Dragon Field is open only to members of THE CLUB TOGARI and their guests (togari.jp/theclubtogari/ and the resort's 2026 field map, read 24 Dec 2026)",
+  "503411280": "members only: the White Dragon Field is open only to members of THE CLUB TOGARI and their guests (togari.jp/theclubtogari/ and the resort's 2026 field map, read 24 Dec 2026)",
+  "503411281": "members only: the White Dragon Field is open only to members of THE CLUB TOGARI and their guests (togari.jp/theclubtogari/ and the resort's 2026 field map, read 24 Dec 2026)",
+  "503411282": "members only: the White Dragon Field is open only to members of THE CLUB TOGARI and their guests (togari.jp/theclubtogari/ and the resort's 2026 field map, read 24 Dec 2026)",
+  "503411283": "members only: the White Dragon Field is open only to members of THE CLUB TOGARI and their guests (togari.jp/theclubtogari/ and the resort's 2026 field map, read 24 Dec 2026)",
+  "503411284": "members only: the White Dragon Field is open only to members of THE CLUB TOGARI and their guests (togari.jp/theclubtogari/ and the resort's 2026 field map, read 24 Dec 2026)"
  }
 }
