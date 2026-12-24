@@ -51,9 +51,10 @@
   "331812641": 2,
   "989247543": 1,
   "331812652": 2,
-  "331812636": 1
+  "331812636": 1,
+  "331812608": 1
  },
- "way_ratings_note": "2026 winter piste map (skimap 42882): Del Bosque is blue (thin camino) from La Roca to sign 11 (way 331766638) and red from 11 down to the base (way 331812641); Panorámica is blue from Nubes (13) to Punta Nevada (16/17, way 989247543) and red from Refugio Lynch (18) to sign 20 (way 331812652). Both pieces read the same by a second independent reader. Condor Sud, beside the Condor I lift: the resort's 2026 map draws every run between the top and the bottom of that lift blue, none green.",
+ "way_ratings_note": "2026 winter piste map (skimap 42882): Del Bosque is blue (thin camino) from La Roca to sign 11 (way 331766638) and red from 11 down to the base (way 331812641); Panorámica is blue from Nubes (13) to Punta Nevada (16/17, way 989247543) and red from Refugio Lynch (18) to sign 20 (way 331812652). Both pieces read the same by a second independent reader. Condor Sud, beside the Condor I lift: the resort's 2026 map draws every run between the top and the bottom of that lift blue, none green. 2026-12-24: 331812608: steepest 30 m over 20 (green) or 27 (blue) degrees on our terrain, one level harder as a guess (steep-guesses).",
  "changes": [
   {
    "run": "2000",
@@ -630,5 +631,8 @@
   }
  ],
  "runs_note": "Levels, not colours (2026-12-22): the resort's 2026 map legend reads green Fácil/principiantes, blue Intermedio/intermedios, red Difícil/avanzados, black Muy difícil/expertos. Blue is intermediate here, and a colour file would put it in the lowest level for directions, so green is stored as 0, blue 1, red 2 (shown as a black diamond) and black 3 (double black). Kept as OpenStreetMap has them: Lucky, Dinko and Estadio are hatched training or event areas with no colour; Cóndor III kept red from the 2026-12-15 read (the 2026 map draws it as a hatched training area); La hoya kept as a route (a small dark label that may be the lift's; the second reader was 55% sure it is a black run); Carlitos, Circuito Bosque encantado, Condor Sud and La Hoyita not found by name on the map (left at the OpenStreetMap rating, marked as guesses). The hatched Zona La Laguna is the resort's unpatrolled ski-touring area, so the La laguna route stays.",
- "blue_black": []
+ "blue_black": [],
+ "unconfirmed": {
+  "331812608": "steeper than its colour on our terrain; no level from the resort found, so one level harder, as a guess. The resort's site shows a list of runs by name and no map we could find; this way has no name (2026-12-24)"
+ }
 }

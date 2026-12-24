@@ -190,5 +190,12 @@
    }
   }
  ],
- "kept_note": "2026-12-23: the list has Fire Trail as difficult (one diamond), the 2026 map as double black; the harder stays. The list has Upper Flying Squirrel as moderate and Lower Flying Squirrel as difficult; our one line stays black."
+ "kept_note": "2026-12-23: the list has Fire Trail as difficult (one diamond), the 2026 map as double black; the harder stays. The list has Upper Flying Squirrel as moderate and Lower Flying Squirrel as difficult; our one line stays black.",
+ "way_ratings": {
+  "1348130643": 1
+ },
+ "unconfirmed": {
+  "1348130643": "steeper than its colour on our terrain; no level from the resort found, so one level harder, as a guess. The resort's 2026-27 map draws no run here; the open slope lies in its Family Zone (easiest terrain) between green runs, and blue Hour Glass goes on from its foot (2026-12-24)"
+ },
+ "way_ratings_note": "2026-12-24: 1348130643: steepest 30 m over 20 (green) or 27 (blue) degrees on our terrain, one level harder as a guess (steep-guesses)."
 }

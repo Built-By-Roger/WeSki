@@ -26,5 +26,9 @@
   "Conexión 1500": 0
  },
  "runs_note": "Levels, not colours (2026-12-22): the resort's own run list (cerrobayo.com.ar, read 2026-12-22) has Fácil, Intermedio, Difícil and Muy difícil, and calls Pista 4 Intermedio, which its map draws blue. Blue is intermediate here, and a colour file would put it in the lowest level for directions, so green is stored as 0, blue 1, red 2 (shown as a black diamond) and black 3 (double black). Added from that list: T-Bar (Muy difícil), Fuga, Central, Media Luna, 9, 18, Conexión 1200, Conexión 18 and Camino Provinciales (Intermedio), Conexión 1500 (Fácil).",
- "blue_black": []
+ "blue_black": [],
+ "way_ratings": {
+  "294553151": 0
+ },
+ "way_ratings_note": "2026-12-24: the resort's own piste status page (www.cerrobayo.com.ar, read 2026-12-24) lists Camino Panorámico and Panorámico Inferior, both FACIL: green, no longer a guess."
 }

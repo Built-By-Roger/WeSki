@@ -10,5 +10,12 @@
   "ポプラコース": 2
  },
  "scheme": "colour",
- "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (www.numajiri-ski.com does not answer; www.numajiri.co.jp is another company); the ratings stay as they are"
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (www.numajiri-ski.com does not answer; www.numajiri.co.jp is another company); the ratings stay as they are",
+ "way_ratings": {
+  "254094391": 2
+ },
+ "unconfirmed": {
+  "254094391": "steeper than its colour on our terrain; no level from the resort found, so one level harder, as a guess. The resort's site refuses automated reading (2026-12-24)"
+ },
+ "way_ratings_note": "2026-12-24: 254094391: steepest 30 m over 20 (green) or 27 (blue) degrees on our terrain, one level harder as a guess (steep-guesses)."
 }

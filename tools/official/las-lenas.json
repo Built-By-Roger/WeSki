@@ -114,10 +114,14 @@
  "left_untraced_note": "On the live list or the printed map but with no OpenStreetMap line of that name; to trace at the rebuild. La Cascada may be the lower half of OpenStreetMap's 'Itinerario Paraiso - Cascada'.",
  "blue_black": [],
  "way_ratings": {
-  "1564064673": 2
+  "1564064673": 2,
+  "294534939": 2,
+  "294534953": 2,
+  "294534941": 1
  },
- "way_ratings_note": "1564064673 is the upper 583 m of what OpenStreetMap calls Neptuno I, from the start of Apolo and Júpiter down to near the top of the Neptuno chair. The resort's Neptuno I (blue) surely covers the piece below the chair; whether it covers this one is not clear, and Júpiter beside it is red: it keeps the harder level of the live map.",
+ "way_ratings_note": "1564064673 is the upper 583 m of what OpenStreetMap calls Neptuno I, from the start of Apolo and Júpiter down to near the top of the Neptuno chair. The resort's Neptuno I (blue) surely covers the piece below the chair; whether it covers this one is not clear, and Júpiter beside it is red: it keeps the harder level of the live map. 2026-12-24, by place beside TK Urano, two readers, on the resort's piste map (mapadepistas.jpg): 294534953, south of the lift, is Urano I (red); 294534939, north of it, is Urano II (see unconfirmed); 294534941, from the south-west, is Selene or Club de la Nieve - Urano, both blue.",
  "unconfirmed": {
-  "1564064673": "upper piece of Neptuno I: not clear that the resort's blue covers it; kept at the harder level"
+  "1564064673": "upper piece of Neptuno I: not clear that the resort's blue covers it; kept at the harder level",
+  "294534939": "Urano II: blue on the resort's printed map, red on its live list, so held red"
  }
 }
