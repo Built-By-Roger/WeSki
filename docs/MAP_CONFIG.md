@@ -133,6 +133,9 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   lifts, which directions never use. After a look at the map, write the reason under `unreachable` in the same file,
   starting with `climb:` (only over an uphill stretch; the test makes sure that directions find it), `no way:` (none
   known) or `neighbour:` (it starts at another resort's lift).
+- After taking a join out by hand, run `node tools/check_lost_runs.mjs <map folder before> <map folder after>` and the resort
+  tests too. The script counts a run as reached even when the only way left is uphill, so it does not see that case;
+  `tests/resort-maps.js` does (Snow Space Salzburg, 2026-12-24).
 - `build_zones.py` trims run ends that overshoot their last junction by up to 45 m. If the owner still reports
   overshoots, get the run name and look at that junction before changing the limit.
 
