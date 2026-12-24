@@ -5,7 +5,8 @@
  "runs": {},
  "partial": "only the pieces named in way_ratings; no other rating was checked",
  "way_ratings": {
-  "627205976": 3
+  "627205976": 3,
+  "627205978": 0
  },
  "changes": [
   {
@@ -19,7 +20,8 @@
   }
  ],
  "unconfirmed": {
-  "627205976": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries"
+  "627205976": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries",
+  "627205978": "steep for its colour (20.6 degrees over 30 m on our terrain); no resort source could be read"
  },
  "way_ratings_note": "2026-12-23: Course D 627205976 1088 m: OpenStreetMap gives one run name two levels and nothing we may read settles it, so the easier piece takes the harder level and is shown as a guess."
 }

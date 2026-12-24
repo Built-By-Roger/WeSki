@@ -1270,3 +1270,23 @@ from the steepest down.
   (`valdres-alpinsenter`): lift 665147909 is Fjellstølheisen (aurdal.no).
 - **Blue guesses of 15 to 27° with no source we may read, left as they are:** Leysin, Olos, Cerkno, Kartepe, Saint-Grée, Val d'Aveto, Rein, Sarn,
   Vigla, Schuttannen, Saint-Cergue, Sonntag-Stein, Hagenberg, Radstadt, Rittner Horn, Zinkenlifte, Sainte-Anne, Schöneck, Fideriser Heuberge, Lecht.
+
+### Steep runs without a guess mark (2026-12-24)
+
+Green over 20° or blue over 27° on the steepest 30 m, no guess mark, on maps without a complete ratings file: 37 of 1,961 runs measured
+(226 maps). Six are settled by the resort (Sun Valley Dollar 3, Kyčerka 2, Yawata 191), four are at places that do not operate (Grand
+Sunpia 3, Divisadero). No permitted source with run levels was found for the other 27, so our terrain decides:
+
+- **One level harder, as a guess** (2° or more over, and not one short spike): Sun Valley Dollar Lombard Street 776091010 (22.4°, 56 m of it over
+  the limit), Sirdal 48483670 (22.2°).
+- **Guess mark only** (under 2° over, or a spike of about 15 m): Altay Alps 542759157 and 542759156, Raggal 132192463, Edelweis 1019542401, Sichuan 1524517520,
+  Mount Hermon 95227416, Sirdal 339253228, Gulmarg 1358174206, Sainte-Anne 261281763, Teton Pass 1213982827, Mt. T 503094305, Amihari
+  871516302, Oi-Qaragai 1583602229, Sun Valley Dollar 776091021, Okutadami 627205978, Seymour 452859424, Vigla 170363057, Owani 505918474,
+  Ogna Hotaka 127637542 and 503126369, Pontechianale 768080994.
+- **Nayoro Piyashiri 513101460 (green, 2,073 m), guess mark:** 145 m below the top the line as drawn drops 40 m in 70 m (45°). The terrain is a real bank
+  beside the summit, and the bank fades out south of it, so the run most likely goes round it. For the rebuild: find the real line.
+- **Left as they are, because the mark would already close the only easy way:** Mt. T 503094297 (22.3°), Altay Alps 542759165 (21.4°), Megahira
+  451787833 (21.4°). Read these first when a source turns up.
+
+**A guess mark counts in directions as one level harder** (`level()` in `src/routing.js`). So a mark alone can close a way, and raising a run
+that keeps its mark counts two levels. Compare ways with that rule, not with the drawn level `d` alone.

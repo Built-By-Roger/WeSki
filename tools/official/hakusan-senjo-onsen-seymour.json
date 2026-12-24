@@ -1,0 +1,15 @@
+{
+ "source": "no list from the resort read: none found that we may use",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "partial": "only the runs named here, shown as a guess because our terrain is too steep for their colour. Replace this file when the resort's own list is read",
+ "runs": {},
+ "way_ratings": {
+  "452859424": 0
+ },
+ "way_ratings_note": "2026-12-24, our terrain only: tools/bulk/hand-check-priority.md",
+ "unconfirmed": {
+  "452859424": "steep for its colour (20.4 degrees over 30 m on our terrain); no resort source could be read"
+ },
+ "changes": []
+}
