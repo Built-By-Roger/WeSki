@@ -80,5 +80,31 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "lift_unloading": {
+  "30247622": {
+   "at": [
+    6.491365,
+    45.891393
+   ],
+   "end": true,
+   "why": "its onward runs (Torchère, Botion) all start on the lift's line 24 m before the end wheel; read from the lines only, not from the resort's map"
+  },
+  "30821785": {
+   "at": [
+    6.426542,
+    45.862739
+   ],
+   "end": true,
+   "why": "its onward runs (Sorbiers, Stade) all start on the lift's line 18 m before the end wheel; read from the lines only, not from the resort's map"
+  },
+  "319050238": {
+   "at": [
+    6.473789,
+    45.908259
+   ],
+   "end": true,
+   "why": "its only onward run (L'Etrivaz) starts on the lift's line 74 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

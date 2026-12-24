@@ -64,11 +64,5 @@
    "why": "45 m between ways 23940435 and 62090705: the resort's plan draws run 17 without a break (read 2026-12-23). Leave out if OpenStreetMap has the piece"
   }
  ],
- "keep_traced": ["Längenfelder Abfahrt I"],
- "lift_boarding": {
-  "202429924": {
-   "at": [11.060984, 47.446635],
-   "why": "the resort's map draws a station partway up lift K, where red 17 comes to the line (zugspitze.de, read 2026-12-24)"
-  }
- }
+ "keep_traced": ["Längenfelder Abfahrt I"]
 }

@@ -41,11 +41,5 @@
  ],
  "isolated_notes": {
   "Kasererwiese": "rule: not joined to the rest of the lifts on the map"
- },
- "lift_boarding": {
-  "485884144": {
-   "at": [11.441941, 47.211313],
-   "why": "the resort lists the gondola as Sektion I and Sektion II; Familienabfahrt ends on its line where the line bends (patscherkofelbahn.at, read 2026-12-24)"
-  }
  }
 }

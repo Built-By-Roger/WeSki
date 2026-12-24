@@ -1,0 +1,23 @@
+{
+ "source": "the piste map of Lus-la-Jarjatte that the Drôme tourist office links on its page of the station (PDF on static.apidae-tourisme.com, drawn December 2014), read 2026-12-24 twice, the second time blind; robots.txt open. An old drawing: not enough for the rating-checked mark by itself",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "213210775": 0,
+  "213210786": 0,
+  "213210774": 1,
+  "213210780": 1,
+  "213210782": 1,
+  "213210781": 1,
+  "213210784": 1,
+  "213210787": 1,
+  "213210783": 1,
+  "213210773": 2,
+  "213210785": 2
+ },
+ "way_ratings_note": "By place: Gélinotte 213210775 and 213210786 green; Bartavelle 213210774 with 213210780 blue; Lièvre blanc 213210782 with 213210781, 213210784 and the loop 213210787 blue; Chamois 213210783 blue; Aiguilles 213210773 with 213210785 red. All as on live.",
+ "runs_note": "On the map but not on ours: a second red link from Aiguilles to Chamois, the blue link from Chamois to Bartavelle and the green Fil neige.",
+ "partial": "Old drawing (2014); a newer source is still wanted",
+ "changes": []
+}

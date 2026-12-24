@@ -237,5 +237,15 @@
  "way_ratings_note": "2026-12-23: Not on the resort's map. 475945566 (Chuenisbärgli - Bergläger, 581 m) starts at Höchsthorn, where only the red 84 and 86 leave; 41 % over its steepest 50 m: shown red, as a guess.",
  "unconfirmed": {
   "475945566": "not printed on the resort's map; it starts at Höchsthorn, where only red runs leave, and falls 41 % over 50 m"
+ },
+ "confirm": {
+  "way 475945545": "by place piste 60a Sillerenbühl - Bergläger, blue (our name is Chatzenhubel - Bergläger): on the resort's own piste list and map (adelboden-lenk.ch), read 2026-12-24. Our rating stays.",
+  "way 170270262": "by place piste 60a Sillerenbühl - Bergläger, blue (our name is Chatzenhubel - Bergläger): on the resort's own piste list and map (adelboden-lenk.ch), read 2026-12-24. Our rating stays.",
+  "way 170270277": "by place piste 60a Sillerenbühl - Bergläger, blue (our name is Chatzenhubel - Bergläger): on the resort's own piste list and map (adelboden-lenk.ch), read 2026-12-24. Our rating stays.",
+  "way 475945484": "by place piste 60a Sillerenbühl - Bergläger, blue (our name is Chatzenhubel - Bergläger): on the resort's own piste list and map (adelboden-lenk.ch), read 2026-12-24. Our rating stays.",
+  "way 475945485": "by place piste 60a Sillerenbühl - Bergläger, blue (our name is Chatzenhubel - Bergläger): on the resort's own piste list and map (adelboden-lenk.ch), read 2026-12-24. Our rating stays.",
+  "way 475945488": "by place piste 60a Sillerenbühl - Bergläger, blue (our name is Chatzenhubel - Bergläger): on the resort's own piste list and map (adelboden-lenk.ch), read 2026-12-24. Our rating stays.",
+  "way 1485490783": "by place piste 60a Sillerenbühl - Bergläger, blue (our name is Chatzenhubel - Bergläger): on the resort's own piste list and map (adelboden-lenk.ch), read 2026-12-24. Our rating stays.",
+  "way 660493867": "by place piste 32 Brenggen - Bühlbergpiste, blue (our name is Route 6): on the resort's own piste list and map (adelboden-lenk.ch), read 2026-12-24. Our rating stays."
  }
 }

@@ -122,5 +122,9 @@
  "way_ratings_note": "2026-12-23: H5 1245451195: the resort's run table rates H5 中高级 (intermediate to advanced), and OpenStreetMap draws its other piece black, so the whole run is black. D4 (1245451198, 1354334459) has the same level 中高级 in the table and is black too, like D9, D11 and H13, which already were. The same table rates D13 (917201355) and H18 (1245451194) 初中级 (beginner to intermediate), as D14, which was blue already: both are blue now. 老闪电道 (1313129890), the old D13, takes the same level as a guess.",
  "unconfirmed": {
   "1313129890": "not in the resort's run table; it takes the level of D13 闪电道, whose name it carries (the old 闪电道)"
+ },
+ "confirm": {
+  "way 917201349": "D14青云大道, 初中级 (beginner to intermediate), kept at the harder end: on the resort's own run page (www.beidahu.com/about/6.html), read 2026-12-24. Our rating stays.",
+  "way 1245451204": "D14青云大道, 初中级 (beginner to intermediate), kept at the harder end: on the resort's own run page (www.beidahu.com/about/6.html), read 2026-12-24. Our rating stays."
  }
 }

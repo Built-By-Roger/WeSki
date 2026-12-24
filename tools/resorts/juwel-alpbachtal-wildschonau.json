@@ -64,6 +64,14 @@
   "50594393": {
    "at": [11.948746, 47.374609],
    "why": "the resort lists \"Pöglbahn Mittelstation\" as a stop of its own, W13 (skijuwel.com, read 2026-12-24)"
+  },
+  "98422346": {
+   "at": [
+    11.987373,
+    47.400414
+   ],
+   "end": true,
+   "why": "its only onward run (3) starts on the lift's line 53 m before the end wheel; read from the lines only, not from the resort's map"
   }
  }
 }
