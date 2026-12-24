@@ -134,26 +134,29 @@ short double black piece, 50 and 41 m), Saas-Fee Waldweg 37273694.
 ## The 24 runs of cause 1, tried on copies of the live maps
 
 `tools/rejoin_starts.py`, 2026-12-24. Climb: what the trip from most lifts to the start of the run costs in all, before and after.
+"live": on the live site since 2026-12-24. "copy": waiting on the preview, not live yet.
 
-| Mountain | Run | Walk before | New way, on skis | Its climb, steepest | Climb of the trip | Copy |
+| Mountain | Run | Walk before | New way, on skis | Its climb, steepest | Climb of the trip | State |
 | --- | --- | --- | --- | --- | --- | --- |
-| `minowa` | サニー 257209492 | 136 m | 200 m from F.W | 3 m, 4° | 31 → 0 m | yes |
-| `crystal-mountain` | Upper Northway 1373900054 | 105 m | 113 m from Northway | 6 m, 4° | 87 → 59 m, at best 34 → 6 m | yes |
-| `sugar-bowl` | The Palisades 1474498003 | 89 m | 124 m from The 58 | 6 m, 5° | 31 → 6 m | yes |
-| `la-molina` | Dues Estacions 1482300562 | 144 m | 210 m from its upper part | 8 m, 6° | 26 → 8 m | yes |
-| `whistler-blackcomb` | Kadenwood 1087035020 | 200 m | 213 m from Upper Kadenwood Trail | 5 m, 6° | 61 → 5 m | yes |
-| `fernie-alpine` | Mars 1356288221 | 46 m | 161 m from Siberia Ridge | 7 m, 8° | 33 → 9 m | yes |
-| `schweitzer-mountain` | Colburn School 328737061 | 99 m | 213 m from Little Blue Ridge Run | 0 m, 10° | 47 → 3 m | yes |
-| `schweitzer-mountain` | Phineas Forest 328737132 | 228 m | 275 m from Springboard | 16 m, 14° | 76 → 39 m | yes |
-| `kicking-horse` | Race Place 143769274 | 140 m | 180 m from Blaster | 10 m, 12° | 34 → 10 m | yes |
-| `heavenly` | The Burn 1386306552 | 166 m | 190 m from Nevada Woods | 10 m, 13° | 35 → 10 m | yes |
-| `big-sky` | Tears 9000000004 | 67 m | 86 m from Rips | 4 m, 14° | 50 → 0 m | yes |
-| `winter-park` | Go-Joe 1455906528 | 159 m | 167 m | 11 m, 14° | 44 → 27 m | no |
-| `palisades-tahoe` | Wolverine Bowl 9000000023 | 125 m | 135 m | 11 m, 15° | 30 → 12 m | no |
-| `mammoth` | Rusty's 9000000001 | 109 m | 190 m | 7 m, 15° | 59 → 18 m | no |
+| `minowa` | サニー 257209492 | 136 m | 200 m from F.W | 3 m, 4° | 31 → 0 m | live |
+| `crystal-mountain` | Upper Northway 1373900054 | 105 m | 113 m from Northway | 6 m, 4° | 87 → 59 m, at best 34 → 6 m | live |
+| `sugar-bowl` | The Palisades 1474498003 | 89 m | 124 m from The 58 | 6 m, 5° | 31 → 6 m | live |
+| `la-molina` | Dues Estacions 1482300562 | 144 m | 210 m from its upper part | 8 m, 6° | 26 → 8 m | live |
+| `whistler-blackcomb` | Kadenwood 1087035020 | 200 m | 213 m from Upper Kadenwood Trail | 5 m, 6° | 61 → 5 m | live |
+| `fernie-alpine` | Mars 1356288221 | 46 m | 161 m from Siberia Ridge | 7 m, 8° | 33 → 9 m | live |
+| `schweitzer-mountain` | Colburn School 328737061 | 99 m | 213 m from Little Blue Ridge Run | 0 m, 10° | 47 → 3 m | live |
+| `schweitzer-mountain` | Phineas Forest 328737132 | 228 m | 275 m from Springboard | 16 m, 14° | 76 → 39 m | live |
+| `kicking-horse` | Race Place 143769274 | 140 m | 180 m from Blaster | 10 m, 12° | 34 → 10 m | live |
+| `heavenly` | The Burn 1386306552 | 166 m | 190 m from Nevada Woods | 10 m, 13° | 35 → 10 m | live |
+| `big-sky` | Tears 9000000004 | 67 m | 86 m from Rips | 4 m, 14° | 50 → 0 m | live |
+| `winter-park` | Go-Joe 1455906528 | 159 m | 167 m from G-Face | 11 m, 14° | 44 → 27 m | copy |
+| `palisades-tahoe` | Wolverine Bowl 9000000023 | 125 m | 135 m from Wolverine | 11 m, 15° | 30 → 12 m | copy |
+| `mammoth` | Rusty's 9000000001 | 109 m | 190 m from Silver Tip | 7 m, 15° | 59 → 18 m, but some trips to other runs take up to 35 minutes more, over steeper ground | no |
 | `hafjell` | AUDI Ski Run 1346010600 | 183 m | 231 m | 6 m, 6° | 32 → 6 m, but one more lift ride and 8 minutes | no: worse for most |
-| `porters`, `guzet-neige`, `mt-hood-meadows` | Don't Miss 353079529, Picou 1454416141, God's Wall 1378188211 | 214, 90, 83 m | 250, 236, 216 m | 16, 12, 5 m; 12, 18, 18° | not measured | no |
-| `alta-snowbird` | Old Same Place 9000000003 | 45 m | 146 m | 7 m, 6° | not measured | no: being worked on elsewhere |
+| `porters` | Don't Miss 353079529 | 214 m | 250 m from Lauries | 16 m, 12° | 76 → 23 m | copy |
+| `guzet-neige` | Picou 1454416141 | 90 m | 236 m from its upper part | 12 m, 17.9° | 42 → 18 m | copy |
+| `mt-hood-meadows` | God's Wall 1378188211 | 83 m | 216 m from Lower Outrigger | 5 m, 17.8° | 62 → 4 m | copy |
+| `alta-snowbird` | Old Same Place 9000000003 | 45 m | 146 m from Rothman Way | 7 m, 6° | 30 → 8 m; with a black limit no longer over 576 m of double black, so some trips take longer | copy |
 | `kicking-horse`, `mount-hotham` | Double Header 165807657, CSIR 778995541 | – | 193, 260 m | – | – | no: gains about 65 m of run |
 | `fellhorn-kanzelwand` | Bierenwangpiste | – | none: 20° | – | – | no |
 | `saalbach`, `saas-almagell-furggstalden-heidbodme` | – | – | the live map has no such walk | – | – | no |
