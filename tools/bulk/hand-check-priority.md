@@ -1205,3 +1205,23 @@ the full reading and the source are in `tools/official/<id>.json`. All were comp
   (`paljakan-matkailu-ja-hiihtokeskus`), Rieseralm, Zadní Telnice, Tylicz, Salla, Rittner Horn, Spring Mountain (refuses us), Wakasa Hyonosen,
   Sveitsi, Owani, Zinkenlifte, Yamaboku, Olos, Manganui, San Vigilio, Oguna Hotaka, Mizuho Highland, Sauda, Tyin-Filefjell, Tengendai,
   Megahira, Minenohara, Volda, Turufjell, Fačkovské sedlo and Val d'Aveto.
+
+### Ratings files for the fourth group (2026-12-24)
+
+Nine mountains read on the resort's own map or list, with a file in `tools/official`. Second reader (blind) for each one that changes.
+
+- Too easy on live, raised: Prali (`prali`): 298234729 blue to black (1a), Bric Rond 298234721 red to black (3), 298234719 blue to red (1b),
+  298234717 red to black as a guess (1c), Pista Baby green to blue (same level). Siglufjörður (`siglufjordur`): 664498769 green circle to red,
+  664498766 along T-lyfta green circle to red as a guess.
+- Siglufjörður was drawn with North American signs although the resort uses piste colours: `"scheme": "eu"` is now in its config. The
+  Icelandic maps `dalirnir-tveir`, `stafdalur` and `skalafell` have no scheme either: to be checked.
+- A guess until now, rated by the resort: 10 Meraftaløypa øvre at Strandafjellet (`strandafjellet-skisenter`), red, and the last stretch
+  1117075263, green because green 7 really uses it (7 green, 12 and 16 red).
+- Easier at the rebuild (two readers): Oro and Pra Rond at Prali and Spike Line 503411266 at Togari Onsen (`togari-onsen`), black to red.
+- No change: Ciampedie (`vigo-di-fassa-ciampedie`), Niederau (`niederau-wildschonau`), Sauda (`sauda-skisenter`), Wiriehorn (`wiriehorn`),
+  Hummelfjell (`rros-alpinsenter-hummelfjell`; the resort's page says that its left lift and the two runs there are closed).
+- For the rebuild: Prali's blue 298234723 should end at the top of the Alpet lift, below that it is probably red 6; 3a, 6b, 6c and 6d are
+  missing on our map. Togari: 9 Neck line and 15 Whisker line are missing. 503411268 is shared by red 6 and the green beginners' way.
+- Stay as live, no map or list we can read: Vrådal, Turufjell, Woodward, Tanigawadake (its map has no ratings), Cerkno, Trafoi,
+  Ankogel, Malenovice, Rathvel, Rein in Taufers, Skeikampen, Volda, Tyin-Filefjell, Sirdal, Yokoteyama, Zinkenlifte, Ventasso, Grosseck-Speiereck
+  (stays "partial").

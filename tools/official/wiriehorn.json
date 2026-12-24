@@ -1,0 +1,20 @@
+{
+ "source": "the resort's piste map 2026/27 (PDF, Pistenplan Diemtigtal) on www.wiriehorn.ch, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Tubelfärrich-Nüegg links": 2,
+  "Tubelfärrich-Nüegg rechts": 2,
+  "Nüegg-Riedli": 2,
+  "Tubelfärrich West Rennpiste": 2,
+  "Tubelfärrich-Nüegg": 1,
+  "Schwarzenberg-Röschteschwend": 1,
+  "Shchwarzenberg-Röschteschwend Rennpiste": 2,
+  "Nüegg Rennpiste": 1
+ },
+ "way_ratings": {
+  "1230292449": 2
+ },
+ "way_ratings_note": "By place: the two red runs west of the Tubelfärrich lifts and the red one east of them, the blue ones 4 and 7 further east, the blue runs 3 and 31 at the Schwarzenberg lift, and the red valley run 1 to Riedli: all as on live. 388954138, the race piste at Schwarzenberg, is red on live and has no red line on the map: the harder kept.",
+ "changes": []
+}

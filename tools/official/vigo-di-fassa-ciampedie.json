@@ -1,0 +1,21 @@
+{
+ "source": "the resort's typed list of pistes with colours (www.fassa.com, Catinaccio), read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Tomba": 3,
+  "Cigolade": 1,
+  "Prà Martin": 2,
+  "Campo Scuola Ciampedie": 1,
+  "Ciampedie - Pian Pecei": 1,
+  "Vajolet 2": 1,
+  "Vajolet 1": 1
+ },
+ "way_ratings": {
+  "208093057": 2,
+  "839380273": 2,
+  "904659816": 3
+ },
+ "way_ratings_note": "Thöni red, Tomba black, Cigolade, Vajolet 1 and 2, Ciampedie - Pian Pecei and Campo Scuola blue, Prà Martin red: all as on live. 904659816 is a piece of Thöni that is black on live: the harder kept. 1025917606 and 1105216980 are short links the list does not name: not read.",
+ "changes": []
+}

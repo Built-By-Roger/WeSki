@@ -1,25 +1,48 @@
 {
- "source": "no list from the resort read yet",
- "fetched": "2026-12-23",
+ "source": "the resort's piste map with typed run list (October 2021) at www.strandafjellet.no/en/loypekart, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
  "scheme": "colour",
- "partial": "only the runs named here, raised one level as a guess because our terrain is far too steep for their colour. Replace this file when the resort's own list is read",
  "runs": {},
  "way_ratings": {
-  "1117075268": 2
+  "1117075292": 2,
+  "1117075295": 0,
+  "1117075290": 0,
+  "1117075291": 2,
+  "1117075293": 0,
+  "1117075294": 1,
+  "319728903": 0,
+  "461126975": 2,
+  "1117075256": 2,
+  "1117075258": 0,
+  "1117075260": 0,
+  "1117075261": 0,
+  "1117075262": 2,
+  "1117075263": 0,
+  "1117075264": 0,
+  "1117075265": 2,
+  "1117075267": 3,
+  "1117075269": 0,
+  "1117075274": 0,
+  "1117075275": 0,
+  "1117075276": 0,
+  "1117075277": 0,
+  "1117075278": 2,
+  "1117075279": 0,
+  "1117075280": 0,
+  "1117075282": 0,
+  "1117075283": 0,
+  "1117075285": 0,
+  "1117075286": 0,
+  "1117075287": 0,
+  "1117075288": 2,
+  "1117075289": 2,
+  "1117075266": 0,
+  "1117075268": 2,
+  "1117075272": 2
  },
- "way_ratings_note": "2026-12-23, our terrain only: tools/bulk/steep-missed-ne2.md",
+ "way_ratings_note": "By place, two readers. 1117075268 is 10 Meraftaløypa øvre, red: no longer a guess. 1117075263 is the last stretch that green 7 Roaldsvegen shares with red 12 and 16: the green run really uses it, so it keeps green (7 green, 12 and 16 red). 1117075260 is probably 7 as well, but the second reader was not sure: it stays a guess. 1117075291 is a green link on the map and red on live: the harder kept.",
  "unconfirmed": {
-  "1117075268": "too steep for its colour; no resort source read yet"
+  "1117075260": "probably 7 Roaldsvegen, green; the second reader was not sure"
  },
- "changes": [
-  {
-   "run": "",
-   "way": "1117075268",
-   "from": 1,
-   "to": 2,
-   "source": "our terrain",
-   "date": "2026-12-23",
-   "method": "steepness, as a guess"
-  }
- ]
+ "changes": []
 }

@@ -1,0 +1,18 @@
+{
+ "source": "the resort's piste map on hummelfjell.no, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "214330273": 1,
+  "214330275": 2,
+  "214330276": 2,
+  "214330277": 1,
+  "214330279": 1,
+  "214330280": 2,
+  "1057850861": 0,
+  "1057850864": 0
+ },
+ "way_ratings_note": "By place, two readers. The map's signs are green easy, pink medium, blue the children's area. The two runs at the left lift (214330276 and 214330280) are medium; the others are easy. 214330275 is easy on the map and red on live: the harder kept. The page says that the left lift and its two runs are closed; nothing changed for that. 1057850853 is not drawn as on our map, and 1057850855, 1057850856 and 1057850857 were not asked: not read.",
+ "changes": []
+}
