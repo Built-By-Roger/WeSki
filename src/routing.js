@@ -395,7 +395,8 @@ export class Router {
       if (rev && !e.bi) return effort(len, ((za - zb) * len) / (e.len || 1), T);   // climbing back up a join
       const j = e.jp, t = len / LINK_SPEED;
       if (!j) return { t, c: t, up: 0, band: -1 };
-      const over = this.joinLevelOf(e, rev) - (opts.maxDiff ?? 3), pen = over > 0 ? OVER_PENALTY * 4 ** (over - 1) : 1;
+      const over = this.joinLevelOf(e, rev) - (opts.maxDiff ?? 3), pen = over > 0 ? OVER_PENALTY * 4 ** (over - 1) * (opts.gentle && over > 1 ? 4 : 1) : 1;
+      if (opts.nohard && over > 1) return null;
       // a long join steeper than every run it links is left out; any other counts like a run above the limit, which
       // wayOn() leaves out when it asks for a way inside the limit
       if (over > 0 && !here && (opts.within || (j.len > JOIN_LONG && j.harder !== false))) return null;
@@ -410,7 +411,8 @@ export class Router {
     // a trail
     const d = this.resort.trails[e.r].d, levels = this.level(e.r) - (opts.maxDiff ?? 3);
     // Each extra level above the limit costs far more, so a blue is taken before a black.
-    const pen = levels > 0 ? OVER_PENALTY * 4 ** (levels - 1) : 1;
+    const pen = levels > 0 ? OVER_PENALTY * 4 ** (levels - 1) * (opts.gentle && levels > 1 ? 4 : 1) : 1;
+    if (opts.nohard && levels > 1) return null;
     if (!rev) { const t = len / SKI_SPEED[d]; return { t, c: t * pen, up: 0, band: -1 }; }
     const m = effort(len, ((za - zb) * len) / (e.len || 1), T);
     if (!m || !isFinite(T.rate[d])) return null;
@@ -480,6 +482,7 @@ export class Router {
    */
   route(from, to, opts = {}) {
     const res = this._withinClimb(from, to, opts);
+    if (res.ok && res.hard >= 1 && opts.try) return this._gentler(from, to, opts, res);
     if (res.reason !== 'no_route') return res;
     // Would it work if nothing were closed? Then say the closures are the reason.
     const free = this._withinClimb(from, to, { ...opts, closed: new Set() });
@@ -518,6 +521,12 @@ export class Router {
     return this._withinClimb(place, { anyLift: true }, open).reason === 'no_route' ? 'none' : null;
   }
 
+  _gentler(from, to, opts, res) {
+    const w = (r) => r.steps.reduce((n, s) => n + (s.kind === 'walk' || s.kind === 'offwalk' ? s.dist : 0), 0);
+    const g = this._withinClimb(from, to, { ...opts, gentle: true });
+    return g.ok && g.hard < res.hard - 1 && g.h[3] <= res.h[3] + 1 && g.time <= res.time + 900 && w(g) <= w(res) + 100 ? g : res;
+  }
+
   _withinClimb(from, to, opts) {
     // kept for the searches of this one question: the runs beside a place, what is closed, the bounds of _left()
     opts = { ...opts, known: { snaps: new Map(), shut: new Uint8Array(this.edges.length) } };
@@ -552,7 +561,7 @@ export class Router {
    *  and backwards (+ 1), filled in as searches need it and kept: a map does not change once it is loaded. NaN: not worked
    *  out yet, Infinity: no way. Lifts are not kept (waits, groups). */
   _costs(opts) {
-    const key = `${opts.maxDiff ?? 3} ${opts.tol || 'normal'} ${opts.within ? 'within' : ''}`;
+    const key = `${opts.maxDiff ?? 3} ${opts.tol || 'normal'} ${opts.within ? 'within' : ''}${opts.gentle ? 'gentle' : ''}${opts.nohard ? 'nohard' : ''}`;
     this.costs ??= new Map();
     if (!this.costs.has(key)) {
       const make = () => new Float64Array(2 * this.edges.length).fill(NaN);
@@ -740,6 +749,7 @@ export class Router {
     let dist = 0, vertDown = 0, vertUp = 0, time = 0, climb = 0;
     const walk = [];   // the parts done on foot, drawn in their own colour
     const add = (seg) => { for (let i = pts.length ? 2 : 0; i < seg.length; i++) pts.push(seg[i]); };
+    const h = [0, 0, 0, 0], ht = [0, 0, 0, 0];
     let at = 0;   // index in pts where the piece being added starts
     const max = opts.maxDiff ?? 3;
     // level: a step that is no run has its own (a join); apart: never added to the step before (off a lift partway)
@@ -774,6 +784,7 @@ export class Router {
       let m = this.leg(e, rev, len, opts, true) || { t: len / LINK_SPEED, up: 0, band: -1 };
       if (riding) m = { ...m, t: m.t - this.waitOf(e.r, opts) };   // already on it: no queue
       time += m.t; climb += m.up;
+      { const lv = (e.k === 'p' ? this.level(e.r) : e.k === 'x' && e.jp && !(rev && !e.bi) ? this.joinLevelOf(e, rev) : -1) - max; if (lv >= 1) { h[lv] += len; ht[lv] += m.t; } }
       const last = steps[steps.length - 1], link = e.k === 'x' && e.jp ? this.joinLevelOf(e, rev) : -1;
       if (e.k === 'v') push('cross', null, -1, -1, len, m, seg);
       else if (e.k === 'p' && rev) push('up', this.resort.trails[e.r].name || 'the trail', e.r, this.resort.trails[e.r].d, len, m, seg);
@@ -808,7 +819,7 @@ export class Router {
       s.turn = i ? turnAt(pts, s.i0) : 0;   // degrees, + = right, - = left
     });
     const over = list.filter((s) => s.over);
-    return { ok: true, time, dist, pts, walk, steps: list, vertDown, vertUp, climb, over, overNow: !!list[0]?.over };
+    return { ok: true, time, dist, pts, walk, steps: list, vertDown, vertUp, climb, over, overNow: !!list[0]?.over, hard: h[2] + h[3], h, ht };
   }
 
   _z(e, along) {
