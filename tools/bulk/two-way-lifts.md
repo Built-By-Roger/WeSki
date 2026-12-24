@@ -13,7 +13,8 @@ The lifts and their pages are in the configs of: adelboden-tschentenalp, aletsch
 belvedere-col-rodella-passo-pordoi, brixen-plose, courmayeur (Skyway), goldeck, hakuba-iwatake, hochoetz-kuhtai,
 hochzillertal-hochfugen, kristberg-silbertal, kronplatz (Ried), mayrhofen-hippach, murren-schilthorn, rangger-kopfl,
 saas-fee, wispile-gstaad, yuzawa-kogen, zillertal-arena (Rosenalmbahn). Palisades Tahoe (Aerial Tram, Funitel) came with its full
-check, copy 06878038b9bd, and Mammoth (Panorama Gondola, both sections) with its own, copy 8175c7eea2c9, and Copper (American Eagle), copy c61335075944; their trips are below.
+check, copy 06878038b9bd, and Mammoth (Panorama Gondola, both sections) with its own, copy 8175c7eea2c9, and Copper (American Eagle), copy c61335075944, and
+Killington (K-1 Express Gondola), copy 12c961449fd6; their trips are below.
 
 ## Still one way: no page found that says it
 
@@ -238,3 +239,10 @@ All 2,070 trips between lift ends at each level: none longer by more than a minu
 ride down, on 10 of them a run is inside the level but the ride is faster. Blue, black and expert: nobody is sent down in the lift. v1.3.0
 gives the same. The copy also gives the carpet Stinger the resort's name "Stinger/Tubing Hill", so that directions no longer ride it (rule of #662,
 not in v1.3.0): only trips that start or end at that carpet change.
+
+## Killington: K-1 Express Gondola (copy 12c961449fd6, base 16d8d4111d65)
+
+All 1,892 trips between lift ends at each level, the two-way gondola alone (same ratings on both sides): none lost, none with more ground
+above the level. Green: 38 trips ride down; 11 of them, all from the top of K-1, take 7 to 11 minutes longer with 577 m less above the level
+(v1.3.0: 488 m less). Blue, black and expert: no change. The copy also makes five green runs blue, as the resort has them. That alone makes 141
+green trips more than 5 minutes longer, and 99 say that a part is above the level.
