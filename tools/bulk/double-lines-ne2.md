@@ -92,7 +92,7 @@ Not changed; they wait in the rebuild queue. Until then directions can use the e
 | st-anton-st-christoph-stuben | Skiweg Tanzböden | blue | Steissbachtal Arlenrain | red | 130 m |
 | heavenly | Maggie's | green | Ridge Run | blue | 130 m |
 | sugarloaf | Whiffletree Egress | black | Burnt Mountain | double black | 100 m |
-| telluride | Village Bypass | green | Misty Maiden | blue | 220 m |
+| telluride | Village Bypass | green | Misty Maiden | blue | 220 m; right: both cross one wide open slope there (photo, 2026-12-24) |
 | galibier-thabor | Violettes | blue | Lys | red | 100 m |
 | sugarbush | Troll Road | blue | Middle Earth | black | 145 m |
 | silver-star-mountain | Comet Trail | green | Big Dipper | blue | 130 m |

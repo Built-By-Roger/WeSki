@@ -22,7 +22,7 @@
   "source": "USGS 3DEP 1 m LiDAR DEM (public domain)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-24",
   "source": "naip"
  },
  "hand_check": {
