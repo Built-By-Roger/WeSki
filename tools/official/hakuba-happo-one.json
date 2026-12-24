@@ -38,9 +38,10 @@
   "454576789": 3,
   "454576793": 2,
   "454576765": 3,
-  "1560753382": 2
+  "1560753382": 2,
+  "454576769": 0
  },
- "way_ratings_note": "454576789 is the upper of OpenStreetMap's two 名木山ゲレンデ ways (899 to 821 m, ending at the top of the Nakiyama No.2 Pair): the resort's 2026-27 map draws that short wall above the No.2 Pair as a black 上級者 line (◆), and its status list names it 名木山ゲレンデ壁; the course guide (happo-one.jp/gelande/) rates 名木山ゲレンデ as a whole 中級 with a 35° maximum, and the English guide calls the wall 'Nakikabe'. The lower way (1560753382) is the red 中級者 line along the No.2 Pair. Read by eye on 2026-12-22, so the black stays as OpenStreetMap already has it. 454576793 is an unnamed 1,192 m line (1353 to 1111 m) that is not drawn on the resort's 2026-27 map at all (two readers, 2026-12-23). Its last part runs on the Riesen Slalom slope, which the resort draws red, so it is red, not green. 454576765: matched by place, not by name, to the resort's own map or list; the reason is in the notes of this file, source and date as above.",
+ "way_ratings_note": "454576789 is the upper of OpenStreetMap's two 名木山ゲレンデ ways (899 to 821 m, ending at the top of the Nakiyama No.2 Pair): the resort's 2026-27 map draws that short wall above the No.2 Pair as a black 上級者 line (◆), and its status list names it 名木山ゲレンデ壁; the course guide (happo-one.jp/gelande/) rates 名木山ゲレンデ as a whole 中級 with a 35° maximum, and the English guide calls the wall 'Nakikabe'. The lower way (1560753382) is the red 中級者 line along the No.2 Pair. Read by eye on 2026-12-22, so the black stays as OpenStreetMap already has it. 454576793 is an unnamed 1,192 m line (1353 to 1111 m) that is not drawn on the resort's 2026-27 map at all (two readers, 2026-12-23). Its last part runs on the Riesen Slalom slope, which the resort draws red, so it is red, not green. 454576765: matched by place, not by name, to the resort's own map or list; the reason is in the notes of this file, source and date as above. 454576769: the last part of the long 初・中級 trail (green dashed) past board 4-2 to the Kitaone plateau; every branch there is drawn the same way, and stored like the map's other green dashed runs.",
  "not_runs": {
   "グランピングエリア": "glamping area on the resort's status list (happo-one.jp/gelande/condition/), not a ski run",
   "なきやまスノーランド": "snow play area for children at the Nakiyama base, not a ski run",
@@ -115,6 +116,15 @@
    "source": "the resort's 2026-27 trail map and its typed course guide (happo-one.jp, read 2026-12-22): black. The same sign as on live; only the inner level differs (3 on live, 2 for a black piste after a rebuild)",
    "date": "2026-12-23",
    "method": "list and map"
+  },
+  {
+   "run": "",
+   "way": "454576769",
+   "from": 0,
+   "to": 0,
+   "source": "Hakuba Happo-one 2026-27 trail map (www.happo-one.jp), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
   }
  ],
  "way_levels": {

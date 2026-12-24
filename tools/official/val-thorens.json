@@ -127,7 +127,22 @@
   "way 102013106": "Stade Yannick Richard, black: on the 3 Vallées live list (les3vallees.com), read 2026-12-24. Our rating stays."
  },
  "way_ratings": {
-  "329967630": 1
+  "329967630": 1,
+  "47586797": 1
  },
- "way_ratings_note": "329967630 Accès UCPA: blue on the 3 Vallées live list (read 2026-12-24), green on ours; same level."
+ "way_ratings_note": "329967630 Accès UCPA: blue on the 3 Vallées live list (read 2026-12-24), green on ours; same level. 47586797: the blue line from the 3 Vallées, Pionniers and Plein Sud stations into Plein Sud.",
+ "changes": [
+  {
+   "run": "Plein Sud",
+   "way": "47586797",
+   "from": 1,
+   "to": 1,
+   "source": "Val Thorens piste map (les3vallees.com, plan-val-thorens.pdf), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  }
+ ],
+ "unconfirmed": {
+  "104717496": "Plan du Bouquet: on neither the Val Thorens map nor the 3 Vallées live list (602 names), read 2026-12-24"
+ }
 }

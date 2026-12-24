@@ -151,9 +151,10 @@
  },
  "blue_black": [],
  "way_ratings": {
-  "371431361": 1
+  "371431361": 1,
+  "1356288224": 3
  },
- "way_ratings_note": "Way 371431361 is OpenStreetMap's 'Lizard', from the Bear's Den down the right side of the Great Bear chair to its bottom station. The resort's 2026 map prints 58 Lower Ballet (blue) there; 43 Lizard (green) starts left of the chair and only shares the last part below it (read 2026-12-23).",
+ "way_ratings_note": "Way 371431361 is OpenStreetMap's 'Lizard', from the Bear's Den down the right side of the Great Bear chair to its bottom station. The resort's 2026 map prints 58 Lower Ballet (blue) there; 43 Lizard (green) starts left of the chair and only shares the last part below it (read 2026-12-23). 1356288224: the ridge line from the top of the Polar Peak chair, drawn black without a number; every numbered run that leaves it is a double black diamond, so it stays double black.",
  "lifts": [
   "Boomerang Triple Chair",
   "Deer Triple Chair",
@@ -194,5 +195,16 @@
   "Mitchy Chutes": "drawn approximately (not in OpenStreetMap) from the resort's map",
   "Deep Space": "drawn approximately (not in OpenStreetMap) from the resort's map",
   "Bear Cub": "drawn approximately (not in OpenStreetMap) from the resort's map"
- }
+ },
+ "changes": [
+  {
+   "run": "",
+   "way": "1356288224",
+   "from": 3,
+   "to": 3,
+   "source": "Fernie Alpine Resort 2026 trail map, Polar Peak inset (skifernie.com), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  }
+ ]
 }

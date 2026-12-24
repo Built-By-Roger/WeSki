@@ -14,5 +14,23 @@
   "88": 3,
   "89": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "86249824": 2
+ },
+ "changes": [
+  {
+   "run": "70",
+   "way": "86249824",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste panorama (bergbahnen-gstaad.ch), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  }
+ ],
+ "way_ratings_note": "86249824: the upper part of red 70, from the Schopfen lift to where 71 leaves it.",
+ "unconfirmed": {
+  "783373355": "only its lower part, beside the Hublelift (Mettlen), is drawn (blue, no number); the link above it is not on the panorama, read by two readers 2026-12-24"
+ }
 }

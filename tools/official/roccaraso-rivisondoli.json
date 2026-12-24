@@ -196,6 +196,7 @@
  "rebuild_note": "2026-12-23: entries for the next rebuild are in this file and split_ways in the config; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
  "unconfirmed": {
   "776875565": "too steep for its colour; no resort source read yet",
-  "297367853": "32 degrees over its first 60 m on our terrain; neither the run nor its lift is on the resort's November 2026 map, so one level harder, as a guess"
+  "297367853": "32 degrees over its first 60 m on our terrain; neither the run nor its lift is on the resort's November 2026 map, so one level harder, as a guess",
+  "1101226062": "44 R. Pratelletto Esagono: a grey service route on the November 2026 map, no level given (read 2026-12-24)"
  }
 }

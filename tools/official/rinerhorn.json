@@ -5,5 +5,40 @@
   "18": 2,
   "3": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "51566882": 2,
+  "1556495837": 1,
+  "51779916": 4
+ },
+ "changes": [
+  {
+   "run": "11b Hubel",
+   "way": "51566882",
+   "from": 1,
+   "to": 2,
+   "source": "Davos Klosters Mountains piste map 2026/27 with its list (davos.ch), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place, two readers: the map draws 11b blue, the list of the same map gives 11 (Rügg - Talstation Hubel) in red; the harder is kept"
+  },
+  {
+   "run": "2 Rieder Talabfahrt",
+   "way": "1556495837",
+   "from": 2,
+   "to": 1,
+   "source": "Davos Klosters Mountains piste map 2026/27 with its list (davos.ch), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map and by number and name on its list, both blue; two readers, the second without knowing our colour; it was a guess (17 to 18 % on average)"
+  },
+  {
+   "run": "12 Meder Abfahrt",
+   "way": "51779916",
+   "from": 2,
+   "to": 4,
+   "source": "Davos Klosters Mountains piste map 2026/27 with its list (davos.ch), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place, two readers: yellow in the legend = not groomed and not checked"
+  }
+ ],
+ "way_ratings_note": "2026-12-24, by place: 51566882 is 11b (blue on the map, 11 red on the list: red kept), 1556495837 is 2 Rieder Talabfahrt (blue on both), 51779916 is the yellow 12 Meder Abfahrt."
 }

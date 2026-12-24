@@ -6367,5 +6367,24 @@
   "easier": {},
   "pins": {},
   "names": {}
+ },
+ "schonried-saanenmoser-zweisimmen-st-step": {
+  "splits": [
+   {
+    "way": 34203406,
+    "cut": [
+     7.30996,
+     46.50298
+    ],
+    "at_m": 2096,
+    "len_m": 3264,
+    "upper": 1,
+    "lower": 2,
+    "run": "33 below 29/32"
+   }
+  ],
+  "easier": {},
+  "pins": {},
+  "names": {}
  }
 }

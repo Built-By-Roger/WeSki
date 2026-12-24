@@ -320,7 +320,8 @@
  },
  "unconfirmed": {
   "42439059": "the resort's list has two runs called Sef, one easy and one medium, and does not say which is which; the harder is taken",
-  "690193672": "the resort's list has two runs called Sef, one easy and one medium, and does not say which is which; the harder is taken"
+  "690193672": "the resort's list has two runs called Sef, one easy and one medium, and does not say which is which; the harder is taken",
+  "95423750": "the resort's list has Dantercepies as easy and as medium and no 'Variante', so the name does not settle it (read 2026-12-24)"
  },
  "way_ratings_note": "2026-12-24: Sef 42439059 and 690193672 are blue on OpenStreetMap and 690227910 is red; the list names an easy and a medium Sef without a place, so all three are red until a map settles it."
 }
