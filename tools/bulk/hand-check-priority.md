@@ -519,6 +519,8 @@ runs or more; the other 491 follow by size. "Not looked for yet" means nobody ha
 | 70 | Antelope Butte (`antelope-butte`) | 40 | not looked for yet |
 | 71 | Alpental (`alpental`) | 40 | not looked for yet |
 
+Claimed 2026-12-24 (aerial, #824, branch `claude/typed-lists`): the even numbers of this table from 4 on. The odd ones are ne2's.
+
 Left out, because the resort's site refuses automated clients (do not try again; a list the owner supplies would do): `whistler-blackcomb`, `park-city`, `crested-butte-mountain`, `vail`, `breckenridge`, `beaver-creek-arrowhead-mountain`, `keystone`, `heavenly`, `okemo`, `gore-mountain`, `northstar-at-tahoe`, `mount-snow`, `mount-sunapee`, `attitash-mountain`, `waterville-valley`, `hunter-mountain`, `belleayre-mountain-center`, `wildcat-mountain`, `seven-springs-mountain`.
 
 ## The order (first 120 of 1,340)
