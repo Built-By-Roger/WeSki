@@ -31,7 +31,7 @@ Runs that hang together count as one place. The 221 above are left out, and so a
 
 How sure this is: the gaps and most larger places were looked at in drawings. 105 places were first set aside by a rule (the nearest reached ground lies
 more than 25 m below the start, or the way is steeper than 60 %) and only the best known were looked at one by one, so a few gaps may still hide among the
-"real" ones. "Unclear" mostly means that nothing reached lies within 400 m, or only something 150 to 400 m away.
+"real" ones (settled later the same day, place by place: `not-reached-set-aside.md`; 17 of the 105 were gaps, 16 are unclear). "Unclear" mostly means that nothing reached lies within 400 m, or only something 150 to 400 m away.
 "Already in an older note" means a file in `tools/bulk/` names the run, not always that it was judged.
 
 ### Green limit, sorted (756 places)
