@@ -16,7 +16,8 @@ saas-fee, wispile-gstaad, yuzawa-kogen, zillertal-arena (Rosenalmbahn). Palisade
 check, copy 06878038b9bd, and Mammoth (Panorama Gondola, both sections) with its own, copy 8175c7eea2c9, and Copper (American Eagle), copy c61335075944, and
 Killington (K-1 Express Gondola), copy 12c961449fd6,
 and Steamboat (Steamboat Gondola, Wild Blue Gondola I), copy ce312b2c2181,
-and Winter Park (The Gondola), copy 9ea71b0bf032; their trips are below.
+and Winter Park (The Gondola), copy 9ea71b0bf032,
+and Alta – Snowbird (Aerial Tram), copy 79c77a9c56f7; their trips are below.
 
 ## Still one way: no page found that says it
 
@@ -258,3 +259,10 @@ Green: 13 trips ride down. Blue, black and expert: no change. v1.3.0 gives the s
 
 All 2,450 trips between lift ends at each level: none lost, none longer by more than a minute, none with more ground above the level.
 Green: 66 trips ride down, 62 of them could be skied on green (1 to 10 minutes faster by gondola; most from the top of Mary Jane or Sunspot to the village lifts). Blue, black and expert: no change. v1.3.0 gives the same.
+
+## Alta – Snowbird: Aerial Tram (copy 79c77a9c56f7, base be187b27e4b8)
+
+2,450 trips between lift ends at each level: none lost. Blue, black and expert: no change.
+Green: 670 trips ride down; none of them could be skied inside green before. 232 take more than 5 minutes longer (up to 45), because they go round by the tram instead of over ground above green.
+Five trips from the top of Little Cloud (to Gadzoom top, Mid-Gad top, Little Cloud base, Gad 2 base and top) get more ground above green, but easier: 671 to 1,009 m of black become 1.6 to 2.1 km of blue.
+v1.3.0: the same five, 112 trips more than 5 minutes longer.
