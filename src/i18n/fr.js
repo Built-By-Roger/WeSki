@@ -1104,4 +1104,9 @@ export default {
   2750: "une liaison hors des pistes balisées",
   2764: "{0}, descends à la gare intermédiaire",
   2765: "À la gare intermédiaire, {0}.",
+  2770: "Pas de suite depuis là-bas",
+  2771: "La carte ne montre aucun chemin de là-bas vers une remontée. Renseigne-toi sur le retour avant de partir.",
+  2772: "Tous les chemins de là-bas vers une remontée passent par une remontée ou une piste marquée fermée.",
+  2773: "Avec tes réglages et fermetures actuels, il n’y a pas de chemin de là-bas vers une remontée.",
+  2774: "Attention : l’app ne trouve pas de chemin de {0} vers une remontée.",
 };

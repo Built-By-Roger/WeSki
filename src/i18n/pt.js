@@ -1104,4 +1104,9 @@ export default {
   2750: "uma ligação fora das pistas marcadas",
   2764: "{0}, sai na estação intermédia",
   2765: "Na estação intermédia, {0}.",
+  2770: "Não há caminho a partir dali",
+  2771: "O mapa não mostra nenhum caminho dali até um teleférico. Descobre como voltar antes de partires.",
+  2772: "Todos os caminhos dali até um teleférico usam um teleférico ou uma pista marcados como fechados.",
+  2773: "Com as tuas definições e encerramentos atuais, não há caminho dali até um teleférico.",
+  2774: "Atenção: a app não encontra caminho de {0} até um teleférico.",
 };

@@ -48,3 +48,13 @@ export function wayOnWarning(R, w, maxDiff, fmtDist) {
     text: `From there to the nearest lift, the way on includes ${dist} above your limit: ${names}.`,
   };
 }
+
+/** Warning shown before the start when no lift can be reached from the destination. why: Router.whyNoWayOn(). */
+export function noWayOnWarning(why) {
+  const text = {
+    none: () => t('The map shows no way from there to a lift. Find out how to get back before you go.'),
+    closed: () => t('Every way from there to a lift uses a lift or run that is marked closed.'),
+    settings: () => t('With your settings and closures as they are now, there is no way from there to a lift.'),
+  }[why];
+  return text ? { title: t('No way on from there'), text: text(), none: true } : null;   // none: for the voice, see Guide
+}
