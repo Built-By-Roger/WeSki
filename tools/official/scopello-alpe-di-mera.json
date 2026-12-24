@@ -1,0 +1,53 @@
+{
+ "source": "the resort's list of pistes with levels (bollettino) and its map 2026 on alpedimera.it, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Pianaccia": 1,
+  "Canalone": 2,
+  "Campo": 1,
+  "Bimella": 3,
+  "Colma": 2,
+  "Mera-Scopello": 2,
+  "Trogo": 2,
+  "Capricorno": 2,
+  "Rastò": 2,
+  "Baita": 2,
+  "Primavera": 3,
+  "Rientro Capricorno": 1
+ },
+ "way_ratings": {
+  "472062686": 2,
+  "213094784": 2,
+  "472060494": 2,
+  "472060953": 2,
+  "972884255": 1,
+  "1414327918": 1,
+  "1465068725": 2,
+  "1465068727": 2,
+  "1478518074": 2,
+  "213508200": 2,
+  "1478518073": 2
+ },
+ "way_ratings_note": "Named runs as in the list. 972884255 is Camparient Basso, M1B, and 1414327918 the end of the blue run at the gondola: blue (read by two readers, the second blind, both sure), red on live. 213094784 and 1465068725 are likely blue too: red kept. 472060494 is red above and blue below: the harder kept. 472062139, 1465068729, 298866783, 213508201, 472062707 and 110980146 are ski roads or not clear: not read.",
+ "changes": [
+  {
+   "run": "Camparient",
+   "way": "972884255",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's list of pistes with levels (bollettino) and its map 2026 on alpedimera.it",
+   "date": "2026-12-24",
+   "method": "M1B in list and map, read by two readers, the second blind. Prepared for the rebuild; the live map still shows the harder sign"
+  },
+  {
+   "run": "Boschetto",
+   "way": "1414327918",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's list of pistes with levels (bollettino) and its map 2026 on alpedimera.it",
+   "date": "2026-12-24",
+   "method": "By place, read by two readers, the second blind. Prepared for the rebuild; the live map still shows the harder sign"
+  }
+ ]
+}

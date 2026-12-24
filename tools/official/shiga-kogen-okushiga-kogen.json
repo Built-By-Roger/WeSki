@@ -1,0 +1,27 @@
+{
+ "source": "the resort's course list and field map (PDF, October 2024) on okushigakogenresort.com, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "第6ゲレンデ": 0,
+  "クマ落としコース": 3,
+  "ヒルサイドコース(中級)": 2,
+  "ダウンヒルコース": 2,
+  "Course No. 3": 2,
+  "Course No.4": 2,
+  "Course \"Expert\"": 3,
+  "Course Forest": 0,
+  "Family": 0,
+  "ダウンヒルコース山麓コース(中級)": 2,
+  "ダウンヒルコース山麓コース(上級)": 3,
+  "ダウンヒル山麓コース(初級)": 0,
+  "ダウンヒルコース山麓コース(初級)": 0
+ },
+ "way_ratings": {
+  "456113022": 0,
+  "456113016": 3,
+  "456113018": 0
+ },
+ "way_ratings_note": "Downhill, Hillside, Kuma-otoshi, Expert, Rinkan, the 1st, 3rd, 4th and 6th courses as on live, piece by piece where one course has two or three colours. The short links near the gondola top stay guesses; 781604540 is not on the map.",
+ "changes": []
+}

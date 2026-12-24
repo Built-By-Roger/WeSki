@@ -1181,3 +1181,27 @@ the full reading and the source are in `tools/official/<id>.json`. All were comp
   (`passo-stelvio-stilfserjoch`), Wolzenalp (`wolzenalp`, summer map only), Mladé Buky (`mlade-buky`), Mönichkirchen
   (`monichkirchen-mariensee`, Intermaps), Okunakayama (`okunakayamakogen`, map in a closed folder), Tegelberg (`tegelbergbahn`), Hermon
   (`mount-hermon-centro-de-esqui-monte-hermo`) and Visegrád (`nagyvillam-sipalya-visegrad`), whose robots.txt refuses us.
+
+### Ratings files for the third group (2026-12-24)
+
+15 mountains read on the resort's own map or list, with a file in `tools/official`. Second reader (blind) for each one that changes.
+
+- Too easy on live, raised: Stryn (`stryn-vinterski`), the first hill of the main run, blue to red, still a guess; Valdres
+  (`valdres-alpinsenter`), Fjellstølløypa, green to blue; Šachty (`sachty`), Petruška, green to blue.
+- Laskowa (`stacja-narciarska-laskowa-kamionna`): the resort's plan draws no green run. 158025469 and 158025483 are red and 158025481 is
+  blue, all three as guesses, because the plan (2 is red) and the list (2 is easy) disagree and our lines do not match the plan clearly.
+  The Polsport lift 158025302 and run 158025467 are on neither the plan nor the typed list of lifts: left out.
+- A guess until now, rated by the resort: Auriga at Réallon (`reallon`), blue; the inner loop of Skyfront at Winghills (`winghills-shiratori`), green.
+- Easier at the rebuild (two readers): Stryn's main run 1117992304, black to red; C2 257625743 at Winghills, red to green; Brøtaløypa and
+  Ruudløypa at Valdres, ski route to black; 972884255 and 1414327918 at Alpe di Mera (`scopello-alpe-di-mera`), red to blue.
+  Not sure enough: Stryn's 1117992310 and 1117992303 are probably the blue Nakkjen; red kept.
+- No change: Malinô Brdo (`malino-brdo`), Sogndal (`sogndal-skisenter`), Okushiga Kogen (`shiga-kogen-okushiga-kogen`), Soszów (`soszow`),
+  Marbachegg (`marbachegg`), Opalisko (`zavazna-poruba-opalisko`), Naspa (`naspa-garden-nasupa-suki-gaden`), San Vito (`san-vito-di-cadore`).
+- For the rebuild, missing on our maps: B4 at Winghills; Steindalstraséen at Stryn; Fjellparkløypa and Danebuløypa at Valdres; Aquila at
+  Réallon; I Prati at San Vito; the lower green 2 and green 10 at Sogndal; 9 at Šachty. Naspa's C 504418451 and D 504418450 are hidden on our
+  map and are in the resort's list: may come back. Šachty: cut Turistická where Nová joins, red 2 on the map from there.
+- Skálafell (`skalafell`) is closed the whole winter ("Lokað er í Skálafelli í vetur", skidasvaedi.is, 24 Dec 2026). Not changed.
+- Stay as live, no map or list we can read: Olešnice (`skiareal-olesnice-v-orlickych-horach`), Schöneck (`skiwelt-schoneck`), Paljakka
+  (`paljakan-matkailu-ja-hiihtokeskus`), Rieseralm, Zadní Telnice, Tylicz, Salla, Rittner Horn, Spring Mountain (refuses us), Wakasa Hyonosen,
+  Sveitsi, Owani, Zinkenlifte, Yamaboku, Olos, Manganui, San Vigilio, Oguna Hotaka, Mizuho Highland, Sauda, Tyin-Filefjell, Tengendai,
+  Megahira, Minenohara, Volda, Turufjell, Fačkovské sedlo and Val d'Aveto.

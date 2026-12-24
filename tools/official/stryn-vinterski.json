@@ -1,0 +1,39 @@
+{
+ "source": "the resort's own description of its runs (www.strynvinterski.no/om-stryn-vinterski), read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "1117992306": 1,
+  "1117992313": 1,
+  "1117992304": 2,
+  "30273829": 2,
+  "1117992307": 1,
+  "1117992311": 2
+ },
+ "way_ratings_note": "No map, but every run is told by place. 1117992304 is the main run, straight down along the lift: red (read by two readers, the second blind, both sure), black on live. 30273829 (173 m, 32 %) is its first hill, a blue guess on live: red, because the main run goes straight down from the top; Rundløypa 'starts at the first hill' and may share it, so the guess mark stays. 1117992310 and 1117992303 (red on live) are probably Nakkjen, blue, west from the top round the huts to Rundløypa, but the second reader was not sure: red kept, not read. 1117992313 and 1117992306 Rundløypa, blue; 1117992311 Vestsida, red. The rest is not told: not read.",
+ "unconfirmed": {
+  "30273829": "the first hill of the red main run; the blue Rundløypa may share it"
+ },
+ "not_on_map_note": "Steindalstraséen (red, east of the Steindalsheisen) is not on our map.",
+ "changes": [
+  {
+   "run": "",
+   "way": "30273829",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own description of its runs (www.strynvinterski.no/om-stryn-vinterski)",
+   "date": "2026-12-24",
+   "method": "By place, read by two readers, the second blind: the top of the main run, red"
+  },
+  {
+   "run": "",
+   "way": "1117992304",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's own description of its runs (www.strynvinterski.no/om-stryn-vinterski)",
+   "date": "2026-12-24",
+   "method": "By place, read by two readers, the second blind. Prepared for the rebuild; the live map still shows the harder sign"
+  }
+ ]
+}
