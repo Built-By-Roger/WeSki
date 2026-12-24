@@ -30,16 +30,20 @@
   "5th Gully": "The Gullies 5",
   "6th Gully": "The Gullies 6",
   "Erika's": "Erika's Glade",
-  "Dogwood/Lost Frontier": "Lost Frontier"
+  "Dogwood/Lost Frontier": "Lost Frontier",
+  "Bitteroot": "Bitterroot",
+  "Ski time": "Ski Time",
+  "DTM": "Don't Tell Mama"
  },
  "two_way_lifts": [
-  "One and Only"
+  "One and Only",
+  "Lone Peak Tram"
  ],
  "isolated_lifts": [
   "Tweener",
   "Homer"
  ],
- "isolated_lifts_note": "Two platters south-east of the Lewis and Clark area with no mapped run from their tops (OpenStreetMap 773673147, 773673148); likely private club lifts. Check against the resort's lift list.",
+ "isolated_lifts_note": "Two platters south-east of the Lewis and Clark area with no mapped run from their tops (OpenStreetMap 773673147, 773673148). Both are on the resort's list, each with a beginner run along its line (read 2026-12-24); the runs are not mapped (rebuild queue row 714).",
  "way_names": {
   "770562277": "Half Moon",
   "1461440208": "Three Forks 1",
@@ -236,7 +240,10 @@
   "Gateway Condos",
   "Lone Moose Meadows",
   "The Huntley Lodge",
-  "Moonlight Gate"
+  "Moonlight Gate",
+  "Lake Condominium",
+  "Mountain View Chalet",
+  "Old Tram Station"
  ],
  "links": [
   [
@@ -281,5 +288,10 @@
    "len": 282,
    "why": "naip photo: drawn 12.3 m beside the cut run"
   }
- }
+ },
+ "two_way_lifts_note": "Lone Peak Tram: www.bigskyresort.com/lone-peak-tram, read 2026-12-24: ride up, 'then ski/snowboard back down or take a scenic ride down'; the help page answers when scenic rides run in winter",
+ "poi_kinds": {
+  "Everett's 8800": "food"
+ },
+ "poi_kinds_note": "on the resort's dining page (read 2026-12-24)"
 }

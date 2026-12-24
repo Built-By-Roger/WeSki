@@ -12,8 +12,8 @@
  },
  "feed": [],
  "ratings": {
-  "source": "Big Sky Resort 2026-27 trail maps by James Niehues (main, South Face and Bowl inset; skimap.org maps 48804, 48844, 48809), read from tiles",
-  "fetched": "2026-11-21"
+  "source": "The trail list behind Big Sky's Mountain Report page (www.bigskyresort.com), read 2026-12-24, and the Big Sky Resort 2026-27 trail maps by James Niehues (main, South Face and Bowl inset; skimap.org maps 48804, 48844, 48809), read from tiles",
+  "fetched": "2026-12-24"
  },
  "osm": {
   "built": "2026-12-22"
@@ -26,8 +26,8 @@
   "source": "naip"
  },
  "hand_check": {
-  "date": "2026-12-22",
-  "note": "Rebuilt with 12-21 OSM; Class 6 and Final Final drawn (approximate), Class 5 and Half Moon named, Oxbow split off Rips, Beargrass rated from the South Face map; aerial moved Mule Skinner"
+  "date": "2026-12-24",
+  "note": "Full check against the resort's typed trail list: Forbidden Forest and upper Powder River double blue, tram also down, three names, places. Rebuilt with 12-21 OSM; Class 6 and Final Final drawn (approximate), Class 5 and Half Moon named, Oxbow split off Rips, Beargrass rated from the South Face map; aerial moved Mule Skinner"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

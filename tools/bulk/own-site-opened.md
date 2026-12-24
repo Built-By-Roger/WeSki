@@ -252,3 +252,8 @@ Not in the table (the ratings file is complete), noted because the address stood
 www.oze-iwakura.co.jp. On 2026-12-24 at about 18:40 UTC the start page `/ski/` and its linked price page `/ski/price/` were served
 normally (200) to `weski-build`; there is no robots.txt (the address leads to the start page). Read there: the in-season gondola tickets, one way and
 there and back (ゴンドラ往復券).
+
+`big-sky`, www.bigskyresort.com: robots.txt read again on 2026-12-24, open for all. Its Mountain Report page names a typed trail list
+(`/api/reportpal` on the same site) with a level for every ski run; read, and the live ratings agree but for two double blue runs. Also read:
+the pages on safety, the tram, dining and the rating system. The list also holds bike trails with the names of ski runs (Africa, Lobo, Yogi's,
+Mine Shaft) and other levels: leave out entries that carry a `type`. Still closed: links.imagerelay.com (the trail map) and www.skibigsky.com.
