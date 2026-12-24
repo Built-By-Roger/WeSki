@@ -690,6 +690,26 @@ Perhaps closed for good, for the owner to decide (evidence read 2026-12-23):
 - Grand Sunpia Inawashiro: Fukushima prefecture's list of ski areas
   (www.pref.fukushima.lg.jp/sec/01240a/kanko-ski-link.html) marks it "休止中" (not operating). The page carries the date
   28 November 2016, so when the mark was added is not known. A ski history site says it last ran in 2020.
+- Hida Funayama Arkopia (`hida-funayama-snow-arkopia`): the ski area closed on 12 March 2023. Two sources: the city of Takayama's
+  newsletter of March 2023 and Tokai TV (www.tokai-tv.com/tokainews/feature/article_20230521_27537). The site is now a camping
+  and snow play park.
+- Unterberg, Lower Austria (`unterberg`): closed for good, announced in September 2026. Two sources, both quoting the operators:
+  www.heute.at/s/letzte-flocke-gefallen-skigebiet-schliesst-fuer-immer-120255593 and
+  www.oe24.at/a/aus-fuer-unterberg-letzte-schneeflocke-geflogen-900116991.
+
+Not running this winter, not shown to be closed for good (read 2026-12-24):
+
+- Ål skisenter (`al-skisenter`): the Norwegian safety authority withdrew the permits of all its lifts from 2 October 2026
+  (kommunikasjon.ntb.no/pressemelding/19090202/); its warning of June is in ringeriksavisa.no. No later decision found.
+- Graukogel, Bad Gastein (`graukogel`): the lift company pauses three winters, 2026/27 to 2028/29 (www.meinbezirk.at,
+  skinachrichten.de).
+- Lus-la-Jarjatte (`lus-la-jarjatte`): the Drôme department does not run the four lifts this winter (www.actumontagne.com).
+  Whether for good is disputed; season dates still stand on other sites.
+- Echo Valley, Nagano (`echo-valley-nagano-prefecture`): iko-yo.net and the Japanese Wikipedia mark it as not operating.
+
+All our Japanese mountains were compared with private lists of closed ski areas (no list of an official body was found): only the
+four named here came up. The other countries are not finished: many of the mountains without an official source are still to be
+searched one by one.
 
 Intermaps as the only rating source, checked on 2026-12-23 over the aerial, ne1, ny and ne2 branches: only
 Sillian (`sillian-hochpustertal`) has no replacement on any branch. 42 others are replaced on one branch, not yet on main; two of those
@@ -1084,7 +1104,7 @@ with their ratings files first: nothing on live is easier than its file.
 - Lus-la-Jarjatte (`lus-la-jarjatte`): every run agrees with the tourist office's map, a drawing of 2014.
 - Borgafjäll (`borgafjallbackarna`): the resort's own map found; live is on the harder side (rebuild queue 740).
 - Hida Funayama Arkopia (`hida-funayama-snow-arkopia`): closed for good. The city of Takayama's newsletter of March 2023 calls it the
-  last season and speaks of the closing of the ski area. Still on live: the owner's or the controller's decision.
+  last season and speaks of the closing of the ski area. Still on live: the owner's or the controller's decision. Second source above.
 - Kusatsu Onsen (`kusatsu-onsen`): the Japan Tourism Agency's texts (www.mlit.go.jp) give a level for three slopes only; the one we name,
   夏道コース, is intermediate there as on live.
 - Hochlitten (`hochlitten-riefensberg`): a search result of the Bregenzerwald page says all pistes are blue; no list by run. Stays as live.
