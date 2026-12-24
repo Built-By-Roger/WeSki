@@ -17,6 +17,8 @@ marked as drawn by us, and joins the first point to the upper part and the last 
 
 It refuses a piece that is too steep for its colour over any 30 m (green 18 degrees, blue 25), one that climbs more than
 5 m, and one of over 200 m: then the hole stays, and somebody has to look. The heights come from the map's own terrain.
+A longer piece needs "long_ok" in its config entry: who looked at it on the aerial photo, when, and why it is right (Telluride's
+Lower Galloping Goose). The other limits hold all the same.
 
 With --last the piece goes on from the end of the upper run, down to where the resort's map shows that run coming out: another
 run (<lower way> is its way number) or an open area beside a lift (<lower way> is the lift's way number; the piece ends at
@@ -88,7 +90,7 @@ def station(R, way, p):
                 and L[e["r"]].get("osm") == way and not L[e["r"]].get("hide") for n in (e["a"], e["b"])), default=None)
 
 
-def add_piece(R, new, upper, lower, line, elev, last=False):
+def add_piece(R, new, upper, lower, line, elev, last=False, long_ok=False):
     """Add the piece in place. new: its way number; line: [(x, y), ...] in map metres, top to bottom. last: it is the last
     piece of the upper run and comes out on another run or at a lift's station. Returns what was added."""
     T, E = R["trails"], R["graph"]["edges"]
@@ -132,7 +134,7 @@ def add_piece(R, new, upper, lower, line, elev, last=False):
         raise Refused(f"{steep:.1f} degrees over its steepest 30 m, more than {limit}")
     if up > MOST_UP:
         raise Refused(f"it climbs {up:.0f} m")
-    if length > MOST:
+    if length > MOST and not long_ok:
         raise Refused(f"{length:.0f} m long: no hole in a run")
 
     # the later piece in the list first, so that cutting it does not move the other
@@ -165,7 +167,7 @@ def main(argv):
             raise Refused(f"a rebuild would leave the piece out: it needs \"piece\": true, and {x['name']} in keep_traced")
         if any(t["name"] != x["name"] for t in R["trails"] if t["osm"] == upper):
             raise Refused("the piece in the config has another name")
-        c = add_piece(R, 9_000_000_000 + k, upper, lower, [to_map(R["proj"], *p) for p in x["pts"]], Terrain(R, os.path.join(folder, "terrain.bin")), "--last" in argv)
+        c = add_piece(R, 9_000_000_000 + k, upper, lower, [to_map(R["proj"], *p) for p in x["pts"]], Terrain(R, os.path.join(folder, "terrain.bin")), "--last" in argv, bool(x.get("long_ok")))
     except Refused as why:
         sys.exit(f"{rid} {x['name']}: not drawn, nothing written: {why}")
     print(f"{rid}: {c['name']}: {c['len']} m drawn between {upper} and {lower}, {c['drop']} m down, climbs {c['climb']} m, "

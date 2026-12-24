@@ -86,7 +86,12 @@ class AddPiece(unittest.TestCase):
         self.refused(made(), "already on the map", new=3)
 
     def test_a_long_piece_is_no_hole(self):
-        self.refused(made(), "long", line=((0, 200), (120, 170), (0, 140)))
+        far = ((0, 200), (120, 170), (0, 140))
+        self.refused(made(), "long", line=far)
+        c = ap.add_piece(made(), NEW, 1, 2, list(far), slope(0.1), long_ok=True)       # somebody looked at it on the photo
+        self.assertGreater(c["len"], 200)
+        with self.assertRaisesRegex(ap.Refused, "degrees"):                               # the other limits still hold
+            ap.add_piece(made(), NEW, 1, 2, list(far), slope(2), long_ok=True)
 
     def last(self, R, lower=3, line=((0, 0), (0, -60)), elev=slope(0.1), upper=2):
         """Easy's lower part (way 2) ends at (0, 0); Hard is moved so that it crosses 60 m farther down. Lift 7 starts at (0, -40)."""

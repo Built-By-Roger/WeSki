@@ -4,19 +4,19 @@
  "trail_map": {
   "season": "2024-25",
   "year": null,
-  "source": "Telluride 2024-25 winter trail map (skimap.org map 45884), read from tiles",
-  "url": null,
+  "source": "Telluride 2024-25 winter trail map PDF and the hike-to maps on tellurideskiresort.com/mountain/ (still the ones offered on 2026-12-24)",
+  "url": "https://tellurideskiresort.com/mountain/",
   "skimap_area": "517",
   "skimap_map": "45884",
-  "read_on": "2026-11-21"
+  "read_on": "2026-12-24"
  },
  "feed": [],
  "ratings": {
-  "source": "Telluride 2024-25 winter trail map (skimap.org map 45884), read from tiles",
-  "fetched": "2026-11-21"
+  "source": "Telluride Ski & Golf snow report, trail list (tellurideskiresort.com/snow-report/), compared piece by piece 2026-12-24 (149 trails), with the resort's 2024-25 trail map and its hike-to maps (Black Iron Bowl and Palmyra Peak, Gold Hill Ridge, Prospect Bowl, Bald Mountain, on tellurideskiresort.com/mo",
+  "fetched": "2026-12-24"
  },
  "osm": {
-  "built": "2026-12-15"
+  "built": "2026-12-20"
  },
  "terrain": {
   "source": "USGS 3DEP 1 m LiDAR DEM (public domain)"
@@ -26,8 +26,8 @@
   "source": "naip"
  },
  "hand_check": {
-  "date": "2026-12-15",
-  "note": "docs/MOUNTAIN_CHECKLIST.md row"
+  "date": "2026-12-24",
+  "note": "#788, sections 1 to 4 on the live map"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
