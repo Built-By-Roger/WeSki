@@ -57,7 +57,7 @@
    "to": 3,
    "source": "the resort's course map and table: Legendary, advanced, a single black diamond",
    "date": "2026-12-23",
-   "method": "On the live map since 2026-12-24 (corrected copy)"
+   "method": "Prepared for the rebuild; the live map still shows the harder sign. Easier than live, allowed at the rebuild"
   },
   {
    "run": "エキサイター",
@@ -66,7 +66,7 @@
    "to": 3,
    "source": "the resort's course map and table: Exciter, advanced, a single black diamond",
    "date": "2026-12-23",
-   "method": "On the live map since 2026-12-24 (corrected copy)"
+   "method": "Prepared for the rebuild; the live map still shows the harder sign. Easier than live, allowed at the rebuild"
   }
  ],
  "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"

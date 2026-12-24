@@ -155,7 +155,7 @@
    "to": 2,
    "source": "the operator's run list: Slalom, Advanced (red)",
    "date": "2026-12-23",
-   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+   "method": "On the live map since 2026-12-24 (corrected copy)"
   },
   {
    "run": "Panorama 1",
@@ -164,7 +164,7 @@
    "to": 3,
    "source": "the operator's run list and map: Panorama 1, black",
    "date": "2026-12-23",
-   "method": "On the live map since 2026-12-24 (corrected copy)"
+   "method": "Prepared for the rebuild; the live map still shows the harder sign. Easier than live, allowed at the rebuild"
   }
  ],
  "held_changes": "Easier than live, for the rebuild: Slalom 1253645539 (508 m) is black on live, the resort lists Slalom as Advanced (red).",
