@@ -148,7 +148,7 @@
   "855639362": 1,
   "1086264283": 1
  },
- "way_ratings_note": "475654710 and 763235981 are the red upper and lower Oursière; 559878028 is the blue Oursière: it is the line that crosses the Oursière chair, the red 763235981 does not (settled on 2026-12-24, two readers). 2026-12-24, the runs whose name has several grades, piece by piece: Chanterelle is green from the Soleil top to Prapoutel (609795073) and red only above it (48714782). Souchette is blue above the Bouquetins top (855639362, 1086264283) and green below. Girolle is red to the junction with La Biche (682131072), blue below; 1354504069 and 1354504071 are not drawn and stay red. Plan du Pra is red above Coulemelle (673893880), black below (609795074). Pouta is black at the top (1020975903) and red below; 343426103, a short cut across a bend, is not drawn and stays black.",
+ "way_ratings_note": "475654710 and 763235981 are the red upper and lower Oursière; 559878028 is the blue Oursière: it is the line that crosses the Oursière chair, the red 763235981 does not (settled on 2026-12-24, two readers). 2026-12-24, the runs whose name has several grades, piece by piece: Chanterelle is green from the Soleil top to Prapoutel (609795073) and red only above it (48714782). Souchette is blue above the Bouquetins top (855639362, 1086264283) and green below. Girolle is red to the junction with La Biche (682131072), blue below; 1354504069 and 1354504071 are not drawn and stay red. Plan du Pra is red above Coulemelle (673893880), black below (609795074). Pouta is black at the top (1020975903) and red below; 343426103, a short cut across a bend, is not drawn and stays black. Steepest 30 m of Chanterelle 609795073: 14 degrees.",
  "changes": [
   {
    "run": "Chanterelle Prapoutel / Pipay / Pleynet verte",
@@ -157,7 +157,7 @@
    "to": 0,
    "source": "the resort's own piste map (h22-plandespistes, shown on les7laux.com, page plan des pistes, 2026-12-24) and its piste list (Lumiplan bulletin sept-laux, 2026-12-24)",
    "date": "2026-12-24",
-   "method": "by place on the map, two readers (the second without knowing our colour); the name has several grades and the harder had been taken; two levels easier: green on the map and on the list"
+   "method": "by place on the map, two readers (the second without knowing our colour); the name has several grades and the harder had been taken; two levels easier: green on the map and on the list; steepest 30 m on the terrain 14 degrees"
   },
   {
    "run": "unnamed blue beside Chanterelle at the Gypaète chair",
