@@ -36,5 +36,18 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "lift_boarding": {
+  "234938550": {
+   "at": [8.08796, 45.75787],
+   "why": "the green Rientro Capricorno ends at the middle station of the gondola; the resort's timetable gives the \"intermedia\" open every day, 8:45 to 17:15 (alpedimera.it, read 2026-12-24)"
+  }
+ },
+ "lift_unloading": {
+  "234938550": {
+   "at": [8.08796, 45.75787],
+   "why": "the green Rientro Capricorno ends at the middle station of the gondola; the resort's timetable gives the \"intermedia\" open every day, 8:45 to 17:15 (alpedimera.it, read 2026-12-24)"
+  }
+ },
+ "rebuild_note": "2026-12-24: do not put a rebuild of this mountain live before the app release that knows getting off a lift partway (lift_unloading here; app v1.3.0 would only say to take the lift). See tools/bulk/after-release.md"
 }

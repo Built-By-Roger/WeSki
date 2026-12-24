@@ -69,5 +69,18 @@
   "951228040": "Rara 31",
   "951228041": "Rara 31",
   "1210996026": "Rara 31"
+ },
+ "lift_boarding": {
+  "143758047": {
+   "at": [11.97697, 46.78813],
+   "why": "Ried ends on the gondola line above the train station; both of the resort's drawings show a station dot there (kronplatz.com, winter 2026-27)"
+  }
+ },
+ "lift_meeting": {
+  "29188093": {
+   "upper": "103583675",
+   "at": [11.948389, 46.758008],
+   "why": "the middle station of Kronplatz 1 and 2 moved to 1,500 m for winter 2026-27, where red Lumen now ends (kronplatz.com, news page and both drawings, read 2026-12-24)"
+  }
  }
 }

@@ -1,0 +1,36 @@
+# Maps that wait for the next app release
+
+App v1.3.0, the one people have now, does not know getting off a lift partway (it came with #688). On a map that has it, that app would
+only say to take the lift, not where to get off. These copies are finished and tested, and may go live only once a release with #688 is out.
+
+**Before any of them goes live, compare its base with the live map again.** The base is the live map the copy was made from; if the live
+map has changed since, the copy is out of date and must be remade, or it would undo the change.
+
+The copies are in R2 under `preview/saved/<map id>-middle-station/` (complete folders).
+
+| Mountain | Copy | Base (live, compared 2026-12-24 04:05 UTC) | Lift and stop | Place confirmed on the resort's map |
+| --- | --- | --- | --- | --- |
+| `aprica` | 7ed9e77bd540 | 08c81ea87401 | Baradello - Piana Galli, on and off | yes, "Intermedia Baradello 1.450 m" |
+| `hohenbogen` | 71b67c967890 | efef866c821f | Hohenbogen-Sesselbahn, on and off | yes, "Mittelstation" |
+| `kaprun-kitzsteinhorn-maiskogel` | e6cda4c2f5ba | 9c083ea4534b | MK Maiskogelbahn, on and off | yes, "Mittelstation Stanger 1.137 m" |
+| `roccaraso-rivisondoli` | 8483851a47aa | 036b0fccaa06 | Valle delle Gravare (T2), on and off | yes, same mark as the end stations, no name |
+| `scopello-alpe-di-mera` | 3dc4236535ba | 38c7e9251370 | Scopello - Mera, on and off | yes, "Intermedia" |
+| `center-kopaonik` | 99a60887dca3 | d7963ac6b8d4 | Brzeće-Mali karaman, two stops, on and off | two marks where runs meet, no name and no legend entry |
+| `juwel-alpbachtal-wildschonau` | 2b21b423eaf2 | 4d541e2846b6 | Pöglbahn, off only | not looked at on a map; the resort's list names the stop |
+| `aletsch-arena` | d9aacdc330fb | c55825d9005a | Blausee, off only | not looked at on a map; run 18a is listed as starting at the middle station |
+
+Getting on at the middle station is live since 2026-12-24 on the first six; these copies are made from those live maps and add getting off.
+
+The settings of these eight mountains carry a `rebuild_note`: a rebuild has both kinds of stop, so it must not go live before the release
+either. Take the notes out after the release.
+
+## Left out until something changes
+
+No setting is written for these, so a rebuild does not add them. The places are in "Middle stations" in `run-ends-no-way-on.md`.
+
+| Mountain | Why |
+| --- | --- |
+| `garmisch-classic` | the station is on the resort's map, but trips from it to the Hausberg get 6 to 8 minutes longer for blue and expert skiers with nothing gained; in app v1.3.0, 27 trips for green skiers get about 12 minutes longer |
+| `patscherkofel` | the resort lists the gondola in two sections, but no map we may read shows where they meet |
+| `sonnenkopf` | the resort names a middle station, but its map is by Intermaps, which we do not use |
+| `charmey` | the resort lists the middle station, but its map host refuses all automated readers (robots.txt, 2026-12-24) |

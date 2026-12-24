@@ -77,5 +77,18 @@
   "44225645": "Jaram",
   "727150345": "Pokretna traka Jaram"
  },
- "way_names_notes": "2026-12-22: lifts named as on the resort's live lift list (skijalistasrbije.rs), which writes Latin; OpenStreetMap has them in Cyrillic. The gondola OpenStreetMap calls Бела река is the list's Brzeće-Mali karaman; the T-bar of the two Марине воде lines (way 47867550) is Marine vode A"
+ "way_names_notes": "2026-12-22: lifts named as on the resort's live lift list (skijalistasrbije.rs), which writes Latin; OpenStreetMap has them in Cyrillic. The gondola OpenStreetMap calls Бела река is the list's Brzeće-Mali karaman; the T-bar of the two Марине воде lines (way 47867550) is Marine vode A",
+ "lift_boarding": {
+  "828223514": {
+   "at": [20.842933, 43.294873],
+   "why": "the resort's map draws two stations partway along gondola 15; this is the upper one, where black 15a and 19 begin (skijalistasrbije.rs, read 2026-12-24)"
+  }
+ },
+ "lift_unloading": {
+  "828223514": {
+   "at": [20.842933, 43.294873],
+   "why": "the resort's map draws two stations partway along gondola 15; this is the upper one, where black 15a and 19 begin (skijalistasrbije.rs, read 2026-12-24)"
+  }
+ },
+ "rebuild_note": "2026-12-24: do not put a rebuild of this mountain live before the app release that knows getting off a lift partway (lift_unloading here; app v1.3.0 would only say to take the lift). See tools/bulk/after-release.md"
 }
