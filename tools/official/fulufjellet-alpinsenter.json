@@ -15,5 +15,6 @@
  "scheme": "colour",
  "map_names": {
   "Vran Ola": "Vrang Ola"
- }
+ },
+ "source_check": "2026-12-24: compared with the resort's own typed run list (fulufjellet.no/alpinsenter/nedfarter, nine runs, each name printed in its colour) and its own map picture there: all runs on the live map have the resort's colour"
 }
