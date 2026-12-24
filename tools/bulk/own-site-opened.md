@@ -9,9 +9,9 @@ The web address is the one in `tools/resorts/<id>.json`. A run may be raised for
 | Result | Mountains |
 | --- | --- |
 | opened, no levels | 67 |
-| levels read | 66 |
+| levels read | 70 |
 | refused | 45 |
-| no address | 21 |
+| no address | 17 |
 | dead | 19 |
 | waits for the owner | 4 |
 | wrong address | 1 |
@@ -29,15 +29,15 @@ The web address is the one in `tools/resorts/<id>.json`. A run may be raised for
 | Immenstadt (`immenstadt`) | www.mittagbahn.de/ | none | 2026-12-24 | refused | needs cookies |
 | Javorinka (`javorinka`) | www.cicmany-ski.sk/ | none | 2026-12-24 | opened, no levels | only lengths |
 | Kartepe (`kartepe`) | turizm.kartepe.bel.tr/ne-nerede-d/0/136/kartepe-kayak-merkezi | none | 2026-12-24 | dead | no answer |
-| Ski Králičák (`kralicak`) | www.mujkralicak.cz/ | none | 2026-12-24 | levels read | no run needs to be harder |
+| Ski Králičák (`kralicak`) | www.mujkralicak.cz/ | partial | 2026-12-24 | levels read | no run needs to be harder; the Kaple chair was taken down, so it and its runs are hidden for good |
 | Litmanová (`litmanova`) | litmanovaresort.sk/ | none | 2026-12-24 | opened, no levels | only lengths |
 | Ljosland skisenter (`ljosland-skisenter`) | ljoslandinfo.no/skisenter | partial | 2026-12-24 | levels read | one run red; copy made |
-| Macugnaga - Moro (`macugnaga-moro`) | macugnagamonterosaski.com/ | partial | 2026-12-24 | levels read | San Pietro red; copy made. CLOSED: the resort writes "CHIUSO - Sono in corso i lavori di ripristino della funivia, non è ancora disponibile una previsione di riapertura" (closed, the cable car is being repaired, no reopening date yet; read 2026-12-24) |
-| Ski Makov (`makov`) | www.skimakov.sk/ | none | 2026-12-24 | levels read | no run needs to be harder |
+| Macugnaga - Moro (`macugnaga-moro`) | macugnagamonterosaski.com/ | partial | 2026-12-24 | levels read | San Pietro and three short links red; copies made; one line open. CLOSED: the resort writes "CHIUSO - Sono in corso i lavori di ripristino della funivia, non è ancora disponibile una previsione di riapertura" (closed, the cable car is being repaired, no reopening date yet; read 2026-12-24) |
+| Ski Makov (`makov`) | www.skimakov.sk/ | complete | 2026-12-24 | levels read | every run agrees; two lower ends are blue at the resort (queue row 861) |
 | Manganui (`manganui`) | www.skitaranaki.co.nz/ | complete | 2026-12-24 | levels read | every run agrees |
 | Maple Ski Ridge (`maple-ridge`) | www.mapleskiridge.com/ | none | 2026-12-24 | opened, no levels | no level per run found |
-| Minenohara Kogen (`minenohara-kogen`) | minenoharakogen.com/ | none | 2026-12-24 | levels read | read by the aerial session, live already |
-| Mount Dobson Ski Field (`mount-dobson-field`) | mtdobson.co.nz | none | 2026-12-24 | levels read | no run needs to be harder |
+| Minenohara Kogen (`minenohara-kogen`) | minenoharakogen.com/ | complete | 2026-12-24 | levels read | every run agrees |
+| Mount Dobson Ski Field (`mount-dobson-field`) | mtdobson.co.nz | complete | 2026-12-24 | levels read | every run agrees |
 | New Greenpia Tsunan (`new-greenpia-tsunan`) | www.new-greenpia.com/ | complete | 2026-12-24 | levels read | initially left as it was; then by the rule for ranges: green to blue, red to black, and 504563765 green to black; copy made |
 | Novinki (`novinki`) | www.novinki-nn.ru/ | none | 2026-12-24 | opened, no levels | no level per run found |
 | Nový Hrozenkov - Vranča (`novy-hrozenkov-vranca`) | www.vranca.cz/ | none | 2026-12-24 | refused |
@@ -96,10 +96,10 @@ The web address is the one in `tools/resorts/<id>.json`. A run may be raised for
 | Budor skitrekk (`budor-skitrekk`) | - | none | - | no address | no web address in our config; web search 2026-12-24: no site of its own that we may read |
 | Grand Sunpia Inawashiro (`grand-sunpia-inawashiro`) | - | none | - | no address | not operating; its old site refuses us; no search made |
 | Klimpfjällsbackarna (`klimpfjallsbackarna`) | - | none | - | no address | no web address in our config; web search 2026-12-24: no site of its own that we may read |
-| Macugnaga - Belvedere (`macugnaga-belvedere`) | macugnagamonterosaski.com/ | partial | 2026-12-24 | levels read | Burki and Gare red; copy made; address found and added |
+| Macugnaga - Belvedere (`macugnaga-belvedere`) | macugnagamonterosaski.com/ | complete | 2026-12-24 | levels read | three greens are blue at the resort; copy made |
 | Meråker alpinsenter (`meraker-alpinsenter`) | - | partial | - | no address | no web address in our config; web search 2026-12-24: no site of its own that we may read |
 | Mont Saxonnex (`mont-saxonnex`) | www.lescarroz.com/en/domaine-skiable/les-3-villages-ski-area-mont-saxonnex-mont-saxonnex/ | partial | 2026-12-24 | levels read | the map of the three villages, read by two readers; no run needs to be harder |
-| Nad Nádražím - Belveder (`nad-nadrazim-belveder`) | www.skinadrazi.cz/ | partial | 2026-12-24 | levels read | its map read by two readers; two links are easier there: for the rebuild |
+| Nad Nádražím - Belveder (`nad-nadrazim-belveder`) | www.skinadrazi.cz/ | partial | 2026-12-24 | levels read | its map read by two readers, and the town's leaflet of 2023; two links are easier there: for the rebuild |
 | Polytech ski resort (`polytech`) | - | partial | - | no address | no web address in our config; web search 2026-12-24: no site of its own that we may read |
 | Beijing Xishan (`resort-beijing-343375`) | - | none | - | no address | no web address in our config; web search 2026-12-24: no site of its own that we may read |
 | Laiyuan Qishan Ski Resort (`resort-hebei-b2201b`) | - | none | - | no address | no web address in our config; web search 2026-12-24: no site of its own that we may read |
@@ -110,19 +110,19 @@ The web address is the one in `tools/resorts/<id>.json`. A run may be raised for
 | Tiandingshan (`resort-jilin-8ee1c9`) | - | none | - | no address | no web address in our config; web search 2026-12-24: no site of its own that we may read |
 | Datong Wanlong Baidengshan (`resort-shanxi`) | - | none | - | no address | no web address in our config; web search 2026-12-24: no site of its own that we may read |
 | Qiangrengu Ski Resort (`resort-sichuan-4bed4a`) | - | partial | - | no address | no web address in our config; web search 2026-12-24: no site of its own that we may read |
-| Saas-Almagell - Furggstalden/Heidbodme (`saas-almagell-furggstalden-heidbodme`) | - | partial | - | no address | no site of its own; it is shown on www.saas-fee.ch |
-| Saint-Cergue (`saint-cergue`) | - | none | - | no address | no web address in our config; web search 2026-12-24: no site of its own that we may read |
+| Saas-Almagell - Furggstalden/Heidbodme (`saas-almagell-furggstalden-heidbodme`) | www.saas-fee.ch/en/winter-in-the-saas-valley/piste-map | partial | 2026-12-24 | levels read | shown on the piste map of the Saas valley; corrected copy made |
+| Saint-Cergue (`saint-cergue`) | www.lacote-tourisme.ch/landmarks/teleskis-de-st-cergue/ | none | 2026-12-24 | levels read | words only, no map; www.st-cergue.ch/activites/33511 read too; corrected copy made |
 | Salla (`salla`) | - | none | - | refused | ski.salla.fi refuses us (403) |
 | Skalanka (`skalanka`) | - | none | - | no address | no web address in our config; web search 2026-12-24: no site of its own that we may read |
 | Skiareál Novako (`skiareal-novako`) | novako-ski.cz/ | none | 2026-12-24 | opened, no levels | address found; neither its page nor the town's gives a level |
-| Skilift Altenberg (`skilift-altenberg`) | - | none | - | no address | no web address in our config; web search 2026-12-24: no site of its own that we may read |
+| Skilift Altenberg (`skilift-altenberg`) | www.erlebnisberg-altenberg.de/wintersaison/pistenplan/ | none | 2026-12-24 | levels read | address found; corrected copy made |
 | Sonnenbühl (`sonnenbuhl`) | - | none | - | no address | no web address in our config; web search 2026-12-24: no site of its own that we may read |
-| Stavtjorn Alpin Aksjeselskap (`stavtjorn-alpin-aksjeselskap`) | - | partial | - | no address | no web address in our config; web search 2026-12-24: no site of its own that we may read |
+| Stavtjorn Alpin Aksjeselskap (`stavtjorn-alpin-aksjeselskap`) | stavtjornalpin.no/loypekart/ | partial | 2026-12-24 | levels read | address found; corrected copy made |
 | Yawata Highland 191 (`191-yawata-highland-191`) | yawata191.com/ | partial | - | levels read | noted: a part of the runs read |
 | 3-5 Pigadia (`3-5-3-5-pigadia`) | - | partial | - | levels read | list and run map read (35pigadia.com) |
 | Ådneram Skitrekk (`adneram-skitrekk`) | www.aadneram-skitrekk.no/ | none | - | dead | noted: does not answer |
 | Altay Alps (`altay-alps`) | alps.altay.kz/ | partial | 2026-12-24 | levels read | levels read, copy live |
-| Amden Arvenbüel (`amden-arvenbuel`) | www.amden-weesen.ch/winter/skigebiet-amden | partial | - | levels read | noted: a part of the runs read |
+| Amden Arvenbüel (`amden-arvenbuel`) | www.amden-weesen.ch/winter/skigebiet-amden | complete | 2026-12-24 | levels read | one run is easier at the resort (rebuild) |
 | Amihari Onsen (`amihari-onsen`) | qkamura.or.jp/iwate/ski/ | partial | 2026-12-24 | refused | robots.txt refuses us, or a web page in its place |
 | Ankogel Mallnitz (`ankogel-mallnitz`) | www.ankogel-ski.at/ | none | 2026-12-24 | refused | the map or list lies on a host, folder or viewer closed to us |
 | Ski areál Kyčerka (`areal-kycerka`) | www.resortkycerka.cz/ski-areal-kycerka/ | partial | - | levels read | noted: a part of the runs read |

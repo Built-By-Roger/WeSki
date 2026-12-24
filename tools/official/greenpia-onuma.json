@@ -2,7 +2,7 @@
  "source": "the resort's course map (map_26.pdf, www.gp-onuma.com/winter/), read 2026-12-24; robots.txt open",
  "fetched": "2026-12-24",
  "scheme": "colour",
- "partial": "the runs named here; 506240691 and 506240693 were not matched for sure",
+ "partial": "two lines are open: 506240691 and 506240693 are probably パノラマ, 初・中級, but the place is not sure, and that would be easier than now; they keep their level. Every other run was read",
  "runs": {},
  "way_ratings": {
   "506240690": 3,
@@ -80,5 +80,10 @@
    "date": "2026-12-24",
    "method": "read by place on a true plan by two readers, the second blind: 初・中級, blue by our rule for Japan"
   }
- ]
+ ],
+ "unconfirmed": {
+  "506240691": "probably パノラマ (初・中級), place not sure; red stays",
+  "506240693": "probably パノラマ (初・中級), place not sure; black stays"
+ },
+ "not_on_our_map": "超上級者コース"
 }

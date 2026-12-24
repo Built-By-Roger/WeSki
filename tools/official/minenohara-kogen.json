@@ -1,0 +1,21 @@
+{
+ "source": "the resort's own course map (minenoharakogen.com/gelande/), read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "165252862": 0,
+  "502981067": 3,
+  "502981068": 2,
+  "502981069": 2,
+  "502981070": 3,
+  "502981072": 2,
+  "502981073": 0,
+  "502981071": 2,
+  "502981074": 0,
+  "165252687": 0
+ },
+ "way_ratings_note": "read by place on a true plan by two readers, the second blind, 2026-12-24",
+ "runs_note": "165252862 アルプスビュー and the lower ネコライン, 初級; 502981067 グライド, 上級; 502981068 メインバーン, 中級; 502981069 フリコ, 中級; 502981070 モンスター, 上級; 502981072 スカイ, 中級; 502981073 リンクス, 初級 (its first quarter is shared with グライド, 上級: the beginner course keeps its level); 502981071 シルキー, 中級; 502981074 ネコライン, 初級; 165252687 the start of アルプスビュー, 初級. The end of 502981072 and of 165252687 towards the chair that is not on the map is not drawn there (queue row 828)",
+ "not_on_our_map": "パイプライン, 上級"
+}
