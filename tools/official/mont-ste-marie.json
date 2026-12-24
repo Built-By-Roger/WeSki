@@ -25,5 +25,6 @@
  "blue_black": [],
  "notes": [
   "2026-12-23 on the resort's list but not in this file: Liberation, Prestige (both blue), Rue Radar in two parts (blue, as on our map)."
- ]
+ ],
+ "closed_note": "Sudermann Ridge is out of bounds on the resort's trail map and not in its run list (read 2026-12-24): hidden by drop_ways in the config."
 }
