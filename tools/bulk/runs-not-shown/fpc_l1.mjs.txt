@@ -1,0 +1,11 @@
+import {readFileSync} from 'fs';import {Geo} from './rc/l1/src/geo.js';import {Router} from './rc/l1/src/routing.js';import {joinGraph} from './quick/tools/graph_split.mjs'
+const S='/tmp/claude-0/s/568486124572/scratchpad/fp/'
+const L=d=>{let R=JSON.parse(readFileSync(d+'/resort.json'));if(!R.graph)R=joinGraph(R,JSON.parse(readFileSync(d+'/graph.json')));const b=readFileSync(d+'/terrain.bin');return{R,r:new Router(R,new Geo(R,new Uint16Array(b.buffer,b.byteOffset,b.byteLength/2)))}}
+const reach=(r,s,o)=>{const seen=new Set([s]),t=[s];while(t.length)for(const x of r.out[t.pop()]||[]){const e=r.edges[x.e];if(!seen.has(x.to)&&!r.blocked(e,o)&&r.leg(e,x.rev,e.len,o)){seen.add(x.to);t.push(x.to)}}return seen}
+for(const id of [process.argv[2]]){const A=L(S+'a/'+id),B=L(S+'b/'+id);let n=0,lost=[],bad=[]
+ for(const md of ['green','blue','black','expert'])for(const tol of ['low','normal','high']){const o={maxDiff:md,tol,closed:new Set(),farWalks:true}
+  const hid=new Set(B.R.trails.map((t,i)=>t.hide?i:-1));const lifts=A.r.edges.filter(e=>e.k==='l')
+  for(const l of lifts){const ra=reach(A.r,l.b,o),rb=reach(B.r,l.b,o);for(const m of lifts){n++;if(ra.has(m.a)&&!rb.has(m.a))lost.push([md,tol,l.r,m.r])}}
+  // each shown run end must keep a way to a lift base
+  const key=(r,n)=>r.nodes[n].slice(0,3).map(v=>v.toFixed(1)).join();const bi=new Map(B.r.nodes.map((_,n)=>[key(B.r,n),n]));const done=new Set();const bases=lifts.map(e=>e.a);for(const e of A.r.edges)if(e.k==='p'&&!hid.has(e.r)&&!A.r.blocked(e,o))for(const nd of [e.a,e.b]){if(done.has(nd))continue;done.add(nd);const ra=reach(A.r,nd,o);if(bases.some(x=>ra.has(x))){const nb=bi.get(key(A.r,nd));const rb=nb===undefined?new Set():reach(B.r,nb,o);if(!bases.some(x=>rb.has(x)))bad.push([md,tol,A.R.trails[e.r].name,nd,nb])}}}
+ console.log(id,'trips',n,'lost',lost.length,lost.slice(0,5),'ends without way on',bad.length,bad.slice(0,5))}

@@ -1,0 +1,15 @@
+// for every mountain with candidates: fetch the live graph, mark which candidate ends have no way on, and which are needed between lifts
+import {API,curl} from '/home/user/WeSki/tools/r2_api.mjs';import fs from 'fs';
+const S='/tmp/claude-0/s/568486124572/scratchpad/',D=S+'ex/';
+const {joinGraph}=await import(S+'val/tools/graph_split.mjs'),{Router}=await import(S+'val/src/routing.js');
+const rows=JSON.parse(fs.readFileSync(D+'rows.json')),by={};for(const r of rows)(by[r.id]??=[]).push(r);fs.mkdirSync(D+'graph',{recursive:true});
+for(const id in by){const g=D+'graph/'+id+'.json';if(!fs.existsSync(g)){const t=Date.now();fs.writeFileSync(g,await curl([`${API()}/data/${id}/graph.json`]));await new Promise(r=>setTimeout(r,Math.max(0,450-(Date.now()-t))))}
+ const G=JSON.parse(fs.readFileSync(g)),R=joinGraph(JSON.parse(fs.readFileSync(D+'live/'+id+'.json')),G),rt=new Router(R),E=rt.edges;
+ const o={maxDiff:3,tol:'high',closed:new Set(),farWalks:true,unofficial:true};
+ for(const r of by[id]){r.build=G.build;const k=R.trails.findIndex(t=>t.osm===r.osm&&t.name===r.name),tid=R.trails[k]?.id??k,own=E.filter(e=>e.k==='p'&&e.r===tid);
+  if(!own.length){r.end='not in directions';continue}
+  const low=own.reduce((a,x)=>rt.nodes[x.b][2]<rt.nodes[a.b][2]?x:a).b;r.end=rt.wayOn({node:low},o)?'':'no way on';
+  const n=rt.nodes[low];r.lift=Math.round(Math.min(...R.lifts.filter(l=>!l.hide).map(l=>Math.hypot(l.pts[0]-n[0],l.pts[1]-n[1]))))}}
+fs.writeFileSync(D+'rows2.json',JSON.stringify(rows));
+const c=(f)=>rows.filter(f).length;console.log('pieces',rows.length,'no way on',c(r=>r.end==='no way on'),'not in directions',c(r=>r.end==='not in directions'));
+for(const d of [3,2,1,0])console.log('level',d,c(r=>r.d===d),'no way on',c(r=>r.d===d&&r.end==='no way on'));
