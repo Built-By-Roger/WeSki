@@ -1,0 +1,50 @@
+{
+ "source": "the tourist office's piste plan (PDF of 2024-12-31) on www.vinschgau.net, where www.trafoi.com leads, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "180184886": 2,
+  "244924028": 1,
+  "180184885": 2,
+  "180184887": 2,
+  "244924204": 2,
+  "244924334": 3,
+  "244924533": 1,
+  "244923529": 1
+ },
+ "way_ratings_note": "read by place on a true plan by two readers, the second blind. 180184887 is run 4 Steilhang (probable)",
+ "unconfirmed": {
+  "244924533": "run 9, blue; its last 220 m or so are probably the red branch to run 3: look at it with the rebuild"
+ },
+ "runs_note": "The numbers on our map are partly wrong: 180184886 (our 5) is 6 on the plan and 180184887 (our 7) is 4",
+ "changes": [
+  {
+   "run": "3",
+   "way": "180184885",
+   "from": 1,
+   "to": 2,
+   "source": "the tourist office's piste plan (PDF of 2024-12-31) on www.vinschgau.net, where www.trafoi.com leads",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind (run 3)"
+  },
+  {
+   "run": "5",
+   "way": "244924028",
+   "from": 2,
+   "to": 1,
+   "source": "the tourist office's piste plan (PDF of 2024-12-31) on www.vinschgau.net, where www.trafoi.com leads",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind (run 5). Prepared for the rebuild; the live map still shows the harder sign"
+  },
+  {
+   "run": "2",
+   "way": "244923529",
+   "from": 2,
+   "to": 1,
+   "source": "the tourist office's piste plan (PDF of 2024-12-31) on www.vinschgau.net, where www.trafoi.com leads",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind (run 2). Prepared for the rebuild; the live map still shows the harder sign"
+  }
+ ]
+}

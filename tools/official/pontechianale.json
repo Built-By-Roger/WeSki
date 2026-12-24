@@ -1,0 +1,36 @@
+{
+ "source": "the ski area's own page pontechianalesci.it: the high area has only red, black and freeride runs, the one blue run (2) is at Pineta, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "partial": "only the two runs named here; the page has no map we could read, so the runs could not be told apart",
+ "runs": {},
+ "way_ratings": {
+  "768080996": 2,
+  "768080995": 2
+ },
+ "way_ratings_note": "both leave the top of Sciovia Conce in the high area, where the resort has no blue run",
+ "unconfirmed": {
+  "768080996": "at least red by the text, which run it is was not read",
+  "768080995": "at least red by the text, which run it is was not read"
+ },
+ "changes": [
+  {
+   "run": "",
+   "way": "768080996",
+   "from": 1,
+   "to": 2,
+   "source": "the ski area's own page pontechianalesci.it: the high area has only red, black and freeride runs, the one blue run (2) is at Pineta",
+   "date": "2026-12-24",
+   "method": "by the text, one reader, as a guess"
+  },
+  {
+   "run": "",
+   "way": "768080995",
+   "from": 1,
+   "to": 2,
+   "source": "the ski area's own page pontechianalesci.it: the high area has only red, black and freeride runs, the one blue run (2) is at Pineta",
+   "date": "2026-12-24",
+   "method": "by the text, one reader, as a guess"
+  }
+ ]
+}

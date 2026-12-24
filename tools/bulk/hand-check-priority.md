@@ -1239,3 +1239,22 @@ Ratings files marked `partial` that one more source could complete.
   that could be read uses piste colours, and each sign only gets as hard or harder.
 - **No readable source:** patscherkofel (typed list without colours), saas-almagell, drozdovo, wintersport-arena.com, embergeralm, Røldal, Tiffindell.
 - **Left partial for the reason stated in the file:** leysin, amden, pigadia, yawata, kandersteg, premyslov, ascou, chaillol, le-chazelet, lus, sun-valley-dollar, wolf-creek, vallåsen.
+
+### Steep guesses on maps without a complete file (2026-12-24)
+
+74 runs shown as a guess at green or blue where our terrain is over 15° for 30 m, on maps with no ratings file or a partial one. Read
+from the steepest down.
+
+- **Rated by the resort, two readers (second one blind), with a corrected live copy:** `miyagi-zao-shiroishi` (three runs were two levels too
+  easy, one of them without a guess mark), `sam-hakusan-ichirino`, `rldal-skisenter`, `trafoi`. From the resort's text only, still a guess:
+  `pontechianale`.
+- **Read, live is right:** `kyowa-snow-park`, `winterwelt-rehefeld`, `zoblen-schattwald` (typed list, partial).
+- **No source we may read; one level harder as a guess** (green with 25 % or more over 50 m, blue over 27°): heutal, unterberg,
+  liftanlagen-oberwilhams, les-entremonts, mount-lyford-alpine, groeck-speiereck, oi-qaragai, resort-sichuan-4bed4a, base-chunkurchak, polytech,
+  amihari-onsen, wakasa-hyonosen, altay-alps, stavtjorn, sunnmrsalpane, tanay, gausta-skisenter. At Heutal, Les Entremonts, Chunkurchak and
+  Altay Alps a lift thereby loses its only easy way.
+- **For the rebuild:** Røldal: cut 543781547 at the junction at 960 m (above red, below green; the live copy has the cut). Ichirino: cut
+  452826534 just after its second crossing under the gondola (above red, below green). Trafoi: 244924533 from the branch down. Valdres
+  (`valdres-alpinsenter`): lift 665147909 is Fjellstølheisen (aurdal.no).
+- **Blue guesses of 15 to 27° with no source we may read, left as they are:** Leysin, Olos, Cerkno, Kartepe, Saint-Grée, Val d'Aveto, Rein, Sarn,
+  Vigla, Schuttannen, Saint-Cergue, Sonntag-Stein, Hagenberg, Radstadt, Rittner Horn, Zinkenlifte, Sainte-Anne, Schöneck, Fideriser Heuberge, Lecht.
