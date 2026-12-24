@@ -1,0 +1,22 @@
+{
+ "source": "the resort's own list of runs, www.bjski.com.cn, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "1号道": 0,
+  "2号道": 0,
+  "3号道": 2,
+  "4号道": 2,
+  "6号道": 0,
+  "7号道": 3
+ },
+ "way_ratings": {
+  "549563449": 2
+ },
+ "way_ratings_note": "549563449 (中级雪道) is the training run beside run 4 in the list, 88 m, 中级",
+ "not_on_list": {
+  "549563459": "5号道 is not in the resort's list; it keeps the green it has"
+ },
+ "runs_note": "typed list, by number: 初级 green, 中级 red, 高级 black",
+ "changes": []
+}

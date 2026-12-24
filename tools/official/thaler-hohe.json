@@ -1,0 +1,17 @@
+{
+ "source": "the resort's own piste map, www.thaler-hoehe.de, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "partial": "50585898 (1,267 m, blue), 50585901 and 50585902 are not on the map and keep the level they have",
+ "runs": {},
+ "way_ratings": {
+  "666513420": 1,
+  "50585895": 1,
+  "50585900": 2,
+  "666513415": 1,
+  "666513416": 1,
+  "666513417": 1
+ },
+ "way_ratings_note": "read by place on a true plan by two readers, the second blind. 50585895 = 1; 50585900 = 2; 666513416 = 3; 666513417 = 3",
+ "changes": []
+}

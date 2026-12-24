@@ -1,0 +1,30 @@
+{
+ "source": "the piste map of Mont-Saxonnex, www.lescarroz.com, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "partial": "the orange liaison has no level and keeps the one it has on ours; 677438470 (Les Combes) is not sure; 315806605 and 315806621 are links that are not drawn",
+ "runs": {
+  "Les Gelinottes": 1,
+  "Les Gentianes": 2,
+  "Les Blanchots": 1,
+  "Les Chevrettes": 2,
+  "Les Tossons": 1
+ },
+ "way_ratings": {
+  "467649214": 0,
+  "315806609": 0,
+  "315806618": 1,
+  "315806620": 2,
+  "677435188": 0,
+  "315806611": 1,
+  "315806613": 2,
+  "315806614": 2,
+  "315806615": 2,
+  "315806617": 1,
+  "315806619": 1,
+  "315806622": 1,
+  "1088775576": 1
+ },
+ "way_ratings_note": "read by place on a true plan by two readers, the second blind. The names agree (the map writes Tassons). The liaison Les Vuargnes is orange on the map, a colour of its own without a level: 677435185, 677435186, 677435189, 1089315941",
+ "changes": []
+}

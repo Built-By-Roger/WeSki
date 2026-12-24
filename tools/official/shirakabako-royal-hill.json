@@ -1,0 +1,15 @@
+{
+ "source": "the resort's own trail map with its legend and table of courses, royalhill.co.jp, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "partial": "454293294 is probably パノラマB (red); 454293299 (red) and 454293292 (black) have no sure line on the map, and the two runs at lift 3 (454293295, 454293296) are not drawn. They keep the level they have. パノラマC (green) is missing on ours",
+ "runs": {},
+ "way_ratings": {
+  "454293297": 3,
+  "454293298": 2,
+  "454293300": 2,
+  "454293293": 3
+ },
+ "way_ratings_note": "read by place on a true plan by two readers, the second blind. 454293297 = ジャイアント 上級, green ファミリー below its junction; the harder level is for the whole line; 454293298 = アルペン 中級; 454293300 = 雷鳥 中級, its end is green ファミリー; 454293293 = パノラマA 上級",
+ "changes": []
+}

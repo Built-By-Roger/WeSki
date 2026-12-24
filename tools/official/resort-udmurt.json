@@ -1,0 +1,17 @@
+{
+ "source": "the resort's own list of runs, kurortnechkino.ru/slopes-map, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "partial": "Кировская (729051172) and Пермская (203372480) are not in the list. By its length and drop Кировская may be Вечерняя панорама (blue), which has the same level in directions. Семейная and the snowpark are missing on ours",
+ "runs": {
+  "Удмуртская": 0,
+  "Татарская": 2,
+  "Башкирская": 1,
+  "Лесная": 1
+ },
+ "way_ratings": {
+  "32644006": 0
+ },
+ "way_ratings_note": "32644006 is the training slope (Учебная)",
+ "changes": []
+}

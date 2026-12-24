@@ -1,0 +1,18 @@
+{
+ "source": "the resort's own piste map, www.skiarena-fackovskesedlo.sk, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "partial": "331883000 (black) has no sure line on the map, 331883002 and 331883004 are not drawn, 331882997 is probably blue and 1117457542 is a link. They keep the level they have",
+ "runs": {},
+ "way_ratings": {
+  "331882999": 3,
+  "331883003": 2,
+  "331883001": 3,
+  "331883005": 2,
+  "331882995": 1,
+  "331882996": 1,
+  "331882998": 1
+ },
+ "way_ratings_note": "read by place on a true plan by two readers, the second blind. 331882999 = 11; 331883003 = 4; 331883001 = 6, black and then red, the harder level is for the whole line; 331883005 = 4; 331882995 = 1; 331882998 = 2",
+ "changes": []
+}

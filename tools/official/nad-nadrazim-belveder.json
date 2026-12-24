@@ -1,0 +1,20 @@
+{
+ "source": "the resort's own piste map, www.skinadrazi.cz, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "partial": "1046599085 is probably blue, as on ours; 1137901908 (Belvederská, red) is not drawn; 1137901906 and 1137901907 are blue links on the map and red on ours, and keep the red until the next rebuild",
+ "runs": {},
+ "way_ratings": {
+  "745696148": 1,
+  "745696152": 1,
+  "745696153": 2,
+  "745696154": 1,
+  "745696150": 2,
+  "745696151": 2,
+  "745696143": 1,
+  "745696144": 1,
+  "745696145": 2
+ },
+ "way_ratings_note": "read by place on a true plan by two readers, the second blind. 745696148 = 3; 745696152 = 2; 745696153 = 1a, blue at the top until it has crossed the lift and then red, the harder level is for the whole line; 745696154 = 1; 745696150 = 4a; 745696151 = 4; 745696144 = 6; 745696145 = 5. The map's orange counts as red",
+ "changes": []
+}

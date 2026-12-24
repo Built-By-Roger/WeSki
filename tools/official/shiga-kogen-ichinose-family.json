@@ -1,0 +1,14 @@
+{
+ "source": "the area map of Shiga Kogen with its legend (初級 green, 中級 red, 上級 black), www.shigakogen.gr.jp, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "partial": "the two pieces of the main slope (456118140 black, 456118141 green, run 21) and 940865982 (run 20) are probably right but too small on the map to be sure; the short links are not drawn. All of them keep the level they have",
+ "runs": {},
+ "way_ratings": {
+  "456118137": 3,
+  "456118138": 2,
+  "456118139": 0
+ },
+ "way_ratings_note": "read by place on a true plan by two readers, the second blind. 456118137 = 24; 456118138 = 23; 456118139 = 22",
+ "changes": []
+}

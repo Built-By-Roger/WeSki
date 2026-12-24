@@ -1,0 +1,13 @@
+{
+ "source": "an article on the resort with three of its runs, www.hblvt.com, 2023-09-14, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "partial": "only the two runs the article names with a level",
+ "runs": {
+  "Virgo": 0,
+  "Leo": 3
+ },
+ "way_ratings": {},
+ "way_ratings_note": "The article calls Virgo easy and Leo advanced, 25 degrees",
+ "changes": []
+}

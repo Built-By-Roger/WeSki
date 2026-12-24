@@ -1,0 +1,16 @@
+{
+ "source": "the resort's own piste map, cervenohorskesedlo.eu, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "partial": "558322876 (Padáky) is only partly on the map, red 1a and then blue 2a, and keeps the red it has; 1049126536 and 1049126537 are probably blue 3a, as on ours; 1049126539 is a link that is not drawn. The rest of run 3, 3a and the blue runs 4 and 5 are missing on ours",
+ "runs": {},
+ "way_ratings": {
+  "1049126540": 1,
+  "558322875": 1,
+  "564086528": 1,
+  "18947437": 2,
+  "1049126538": 2
+ },
+ "way_ratings_note": "read by place on a true plan by two readers, the second blind. 1049126540 = 3; 558322875 = 2a; 564086528 = 2; 18947437 = 1; 1049126538 = 1",
+ "changes": []
+}
