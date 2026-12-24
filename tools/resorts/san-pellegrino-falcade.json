@@ -51,5 +51,7 @@
  },
  "drop_ways": {
   "1061407840": "Funivia ENEL Lago Cavia: the power company's private cable car to its dam, which skiers cannot ride (owner's decision, 2026-12-13)"
- }
+ },
+ "two_way_lifts": ["109471543"],
+ "two_way_lifts_note": "fassa.com, lifts for pedestrians in winter: Molino - Le Buse, 4 December to 4 April, 'andata', 'ritorno', 'a/r'; read 2026-12-24"
 }

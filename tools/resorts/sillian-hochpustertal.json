@@ -38,5 +38,7 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "two_way_lifts": ["26600291", "1527662909"],
+ "two_way_lifts_note": "hochpustertal-ski.at/skipass-preise: '1x Berg- und Talfahrt', 2 sections; read 2026-12-24"
 }

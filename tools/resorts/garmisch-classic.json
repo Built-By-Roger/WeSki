@@ -64,5 +64,7 @@
    "why": "45 m between ways 23940435 and 62090705: the resort's plan draws run 17 without a break (read 2026-12-23). Leave out if OpenStreetMap has the piece"
   }
  ],
- "keep_traced": ["Längenfelder Abfahrt I"]
+ "keep_traced": ["Längenfelder Abfahrt I"],
+ "two_way_lifts": ["23948552", "23948605", "23948696", "24952444"],
+ "two_way_lifts_note": "zugspitze.de, price board winter 2026/2027: 'Berg- und Talfahrt, wahlweise mit Alpspitzbahn und Hochalmbahn oder Kreuzeckbahn', 'Hausbergbahn', for pedestrians; read 2026-12-24"
 }

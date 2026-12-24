@@ -109,8 +109,73 @@ lift bottom, today's router and v1.3.0.
 | saas-fee | black | Stafelwald 1 | 1 | 5.1 to 5.1 | 215 to 215 m | Plattjen |
 | saas-fee | black | Stafelwald 2 | 1 | 5.1 to 5.1 | 215 to 215 m | Plattjen |
 
-## For green skiers only (the round of 130)
+## The green round (the 130 lifts, copies of 2026-12-24)
 
-Confirmed by the same pages but left one way for now, because some trips for a green skier become more than 5 minutes
-longer: Ochsengartenbahn 30816450 (Hochoetz), Wimbachexpress 660926940 (Hochzillertal), Felskinn 30724108 and
-Spielbodenbahn 438186992 (Saas-Fee).
+48 more mountains, with lifts and pages in their configs: abondance, ankogel-mallnitz, aspen-mountain, aspen-snowmass, bad-kleinkirchheim, bergbahnen-werfenweng, bergeralm, bormio, corvatsch-furtschellas, engelberg-titlis, fellhorn-kanzelwand, filzmoos-neuberg, garmisch-classic, gerlosstein-hainzenberg, grusch-danusa, heuberg-arena-walmendingerhorn, hochoetz, hochoetz-kuhtai, hochzillertal-hochfugen, juwel-alpbachtal-wildschonau, kaprun-kitzsteinhorn-maiskogel, madrisa, marmolada, nassfeld-mokrine, nebelhorn, niederau-wildschonau, pejo-3000, raurisertal, reiteralm, rifflsee, rinerhorn, riserva-bianca, roc-d-enfer, saas-fee, saas-grund, san-pellegrino-falcade, scuol-motta-naluns, sillian-hochpustertal, skiregion-dachstein-west, snow-space-salzburg, spieljoch-fugen, st-anton-st-christoph-stuben, st-johann-in-tirol, tannheim-neunerkopfle, tignes-val-disere, vigo-di-fassa-ciampedie, white-world-oze-iwakura, zillertal-arena.
+
+No trip is lost, and none has more ground above the skier's level. These mountains have trips that become more than
+5 minutes longer; every one of them has less ground above the level than before (highest of today's router and v1.3.0):
+
+| Mountain | Trips over 5 min longer | Longest, minutes |
+| --- | --- | --- |
+| aspen-mountain | 6 | 42 |
+| aspen-snowmass | 15 | 22 |
+| bad-kleinkirchheim | 32 | 12 |
+| bormio | 3 | 18 |
+| corvatsch-furtschellas | 16 | 17 |
+| engelberg-titlis | 42 | 32 |
+| fellhorn-kanzelwand | 30 | 19 |
+| filzmoos-neuberg | 5 | 9 |
+| garmisch-classic | 14 | 34 |
+| grusch-danusa | 3 | 20 |
+| hochoetz | 1 | 7 |
+| hochoetz-kuhtai | 11 | 18 |
+| hochzillertal-hochfugen | 17 | 18 |
+| juwel-alpbachtal-wildschonau | 33 | 6 |
+| kaprun-kitzsteinhorn-maiskogel | 36 | 7 |
+| madrisa | 1 | 13 |
+| nassfeld-mokrine | 18 | 46 |
+| niederau-wildschonau | 6 | 8 |
+| raurisertal | 18 | 49 |
+| reiteralm | 7 | 36 |
+| riserva-bianca | 1 | 5 |
+| saas-fee | 81 | 48 |
+| san-pellegrino-falcade | 1 | 7 |
+| snow-space-salzburg | 281 | 54 |
+| st-johann-in-tirol | 3 | 11 |
+| tignes-val-disere | 7 | 21 |
+| vigo-di-fassa-ciampedie | 1 | 9 |
+| white-world-oze-iwakura | 36 | 27 |
+| zillertal-arena | 612 | 23 |
+
+Trips where a skier who could ski down at their level now rides down because it is quicker (green/blue/red/black, 10
+trips or more; #803): bad-kleinkirchheim 0/17/18/0; bergbahnen-werfenweng 0/12/0/0; corvatsch-furtschellas 0/15/15/15; engelberg-titlis 0/37/53/53; garmisch-classic 0/10/6/6; heuberg-arena-walmendingerhorn 0/11/11/11; madrisa 0/10/10/10; nassfeld-mokrine 0/64/64/64; raurisertal 0/25/0/0; saas-fee 0/38/39/18; st-anton-st-christoph-stuben 0/34/46/46; tignes-val-disere 0/1157/0/0.
+
+### Waiting for a decision
+
+- `planai-hochwurzen`: 132 green trips get 254 m of blue, but no longer walk 1.8 km and are 15 to 21 minutes quicker.
+- `zao-onsen`: 6 green trips go from 631 to 870 m above the level, but from 50 to 12 minutes, without a 2.8 km walk.
+- `skiwelt`: 11 blue trips go from 1338 to 1352 m above the level, half a minute quicker.
+- `silvretta-arena-ischgl-samnaun`: 2 blue trips get 101 m of red, but are 29 minutes quicker.
+
+Palisades Tahoe is with another session (ne2) and was left alone.
+
+### Still one way in the green round
+
+| Mountain | Lift | Why |
+| --- | --- | --- |
+| Albona (Stuben) | Albonabahn | down for ski tourers only |
+| Kappl | Diasbahn 137308253 | the page has a single journey only |
+| Savognin | two lower sections | priced per section, down not said |
+| Grächen | Hannigalp | down not said |
+| Méribel | Olympe 2, Praz | a pedestrian pass exists, down not said |
+| Funäsdalen | 319982103 | return ticket on the summer page only |
+| Furano, Mount Racey | gondola | a reseller says skiers only |
+| Poiana Brașov | Capra Neagră 43797777 | up-and-down ticket exists, the lift is not named |
+| Val Gardena | three lifts | listed for people without skis, down not said |
+| Hoch-Imst | Untermarkter Alm | the price page does not say down |
+| Saas-Fee | Längfluh cable car 26316092 | a return ticket is on the resort's page; not added yet |
+| Jackson Hole | Bridger Gondola | with the full check |
+| Alpe d'Huez, La Molina, Paganella | several | their pages could not be opened |
+| La Thuile, Les Contamines, Sestriere, Zoncolan, Heavenly, Northstar, Park City | | their sites refuse us |
+| KitzSki, Kals, Radstadt, Serles, Zauchensee, Brandnertal, Kaiserbahn (Hochoetz-Kühtai), Rastkogelbahn (Mayrhofen), Arabba, Torgnon, Jay Peak tram, Eggli (Gstaad), Brunni-Holzegg, Mürrenbahn, Salvenbahn II / Hohe Salve / KiWest (SkiWelt), Esserts (4 Vallées), Gorny Vozdukh, Rosa Khutor, Sulden | | no page found that says it |

@@ -98,5 +98,7 @@
    "end": true,
    "why": "its only onward run (Kreisten Übungshang) starts on the lift's line 35 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "two_way_lifts": ["23149574", "23149679", "199103987", "23149620", "199103990", "23659561"],
+ "two_way_lifts_note": "snow-space.com, single rides and pedestrian tickets winter 2026/27: 'Berg- & Talfahrt', 'Talfahrt' for Achterjet, Flying Mozart (both sections), Kogelalmbahn and Rote 8er (both sections); read 2026-12-24"
 }

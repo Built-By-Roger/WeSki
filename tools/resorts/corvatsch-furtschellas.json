@@ -44,5 +44,7 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "two_way_lifts": ["118282687", "29183922"],
+ "two_way_lifts_note": "corvatsch-diavolezza.ch, pedestrian tickets winter: 'Retour Surlej–Murtèl', 'Retour Surlej–Corvatsch'; read 2026-12-24"
 }

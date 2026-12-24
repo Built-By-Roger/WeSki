@@ -36,5 +36,7 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "two_way_lifts": ["60453481", "60453483", "25204653"],
+ "two_way_lifts_note": "ok-bergbahnen.com, winter prices 2026/27: 'Fußgängerkarte: Berg- und Talfahrt / Talfahrt' for sections I to III of the Nebelhornbahn; read 2026-12-24"
 }

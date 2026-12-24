@@ -43,5 +43,7 @@
  ],
  "isolated_notes": {
   "Übungslift Mandarfen": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "two_way_lifts": ["29006418"],
+ "two_way_lifts_note": "pitztaler-gletscher.at, excursion tickets winter 2026/27: 'Berg- und Talfahrt Rifflsee'; read 2026-12-24"
 }
