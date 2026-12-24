@@ -12,5 +12,5 @@ The scripts are as used, with the paths of one session's scratch folder; change 
 without a way on. It does not notice a listed run that nothing leads INTO any more: run the connection tests on the copy
 as well (`tests/connections-part*.test.js`). At Brundage that is how Backbreaker Rocks was kept.
 
-Settled: Beaver Mountain, Brundage, Fellhorn-Kanzelwand, Las Leñas, Mt. Baldy (Oliver), Kamui Ski Links.
-Only one source, not hidden: White Pass (image host refuses), Hoch-Imst (lift company shows only a consent page).
+Settled: Beaver Mountain, Brundage, Fellhorn-Kanzelwand, Las Leñas, Mt. Baldy (Oliver), Kamui Ski Links. Second group: Alta-Snowbird, Aspen Mountain, Banff Sunshine, Bormio, Courchevel-Méribel, Fairview Hill, Kvitfjell, Les Arcs, Lutsen, Christie (list only). On the resort's own list or map after all: Dagmar, Crabbe, Okuibuki, Bergeralm, Buck Hill, Aspen Snowmass, Caberfae, Crystal Ridge, Devil's Head, Björkliden, Vars-Risoul.
+Only one source, not hidden: White Pass (image host refuses), Hoch-Imst (lift company shows only a consent page). Jackson Hole, Tschentenalp, Cerro Bayo, Bogus Basin, 4 Vallées, Black Mountain, Great Divide, Cherry Peak, Laurel, Breckenridge, Heavenly, Axalp, Hirmentaz, Arêches-Beaufort, Elysian, Les Grands Montets, Campgaw, Bruce Mound, Big Sky, Deer Valley, Les Deux Alpes, Hidden Valley Highlands, Coffee Mill, Falls Creek, Disentis, La Norma, Beidahu, Changbaishan.

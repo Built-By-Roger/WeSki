@@ -74,5 +74,40 @@
    "why": "last 56 m of way 686216627: the resort's Goat's Eye map draws Kid's Play out to Upper Canyon (read 2026-12-23). Leave out if OpenStreetMap has the piece"
   }
  ],
- "keep_traced": ["Kid's Play"]
+ "keep_traced": ["Kid's Play"],
+ "drop_ways": {
+  "842327929": "Diamond Back: on neither the resort's three trail maps nor its run list (www.skibanff.com), read 2026-12-24, by two readers",
+  "842327939": "Sugar Cubes: on neither the resort's three trail maps nor its run list (www.skibanff.com), read 2026-12-24, by two readers",
+  "842327940": "Practice Cliffs: on neither the resort's three trail maps nor its run list (www.skibanff.com), read 2026-12-24, by two readers",
+  "842327943": "Buffalo Jump: on neither the resort's three trail maps nor its run list (www.skibanff.com), read 2026-12-24, by two readers",
+  "842327945": "Bre X: on neither the resort's three trail maps nor its run list (www.skibanff.com), read 2026-12-24, by two readers",
+  "155155533": "Luxton's: on neither the resort's three trail maps nor its run list (www.skibanff.com), read 2026-12-24, by two readers",
+  "155155534": "Kain Cliffs: on neither the resort's three trail maps nor its run list (www.skibanff.com), read 2026-12-24, by two readers",
+  "155155537": "Kain Cliffs: on neither the resort's three trail maps nor its run list (www.skibanff.com), read 2026-12-24, by two readers",
+  "155155535": "Engler's: on neither the resort's three trail maps nor its run list (www.skibanff.com), read 2026-12-24, by two readers",
+  "155155536": "Wheeler's: on neither the resort's three trail maps nor its run list (www.skibanff.com), read 2026-12-24, by two readers",
+  "155155538": "Peyto's: on neither the resort's three trail maps nor its run list (www.skibanff.com), read 2026-12-24, by two readers",
+  "842327946": "Delirium: one line on the face beside Delirium Dive, 270 to 480 m from the Dive's own line; the resort's three trail maps and its run list (www.skibanff.com) have only Delirium Dive, read 2026-12-24, by two readers. Exit (842310496) is not shown there either but stays: it is the only way out of Delirium Dive",
+  "842327923": "Cream: on neither the resort's three trail maps nor its run list (www.skibanff.com), read 2026-12-24, by two readers",
+  "842327925": "Hayes Hill: on neither the resort's three trail maps nor its run list (www.skibanff.com), read 2026-12-24, by two readers",
+  "842327926": "Hayes Hill: on neither the resort's three trail maps nor its run list (www.skibanff.com), read 2026-12-24, by two readers",
+  "842327928": "Java Hill: on neither the resort's three trail maps nor its run list (www.skibanff.com), read 2026-12-24, by two readers",
+  "842327942": "Sugar Bowl: on neither the resort's three trail maps nor its run list (www.skibanff.com), read 2026-12-24, by two readers",
+  "842327949": "Fat Boy: on neither the resort's three trail maps nor its run list (www.skibanff.com), read 2026-12-24, by two readers",
+  "842327950": "Fat Boy Traverse: on neither the resort's three trail maps nor its run list (www.skibanff.com), read 2026-12-24, by two readers",
+  "842327930": "G4 Enterance: on neither the resort's three trail maps nor its run list (www.skibanff.com), read 2026-12-24, by two readers",
+  "842327931": "Galaxy Chutes Traverse: on neither the resort's three trail maps nor its run list (www.skibanff.com), read 2026-12-24, by two readers",
+  "842327933": "G6: on neither the resort's three trail maps nor its run list (www.skibanff.com), read 2026-12-24, by two readers",
+  "842327934": "G5: on neither the resort's three trail maps nor its run list (www.skibanff.com), read 2026-12-24, by two readers",
+  "842327935": "G4: on neither the resort's three trail maps nor its run list (www.skibanff.com), read 2026-12-24, by two readers",
+  "842327936": "G3: on neither the resort's three trail maps nor its run list (www.skibanff.com), read 2026-12-24, by two readers",
+  "842327937": "G2: on neither the resort's three trail maps nor its run list (www.skibanff.com), read 2026-12-24, by two readers",
+  "842327938": "G1: on neither the resort's three trail maps nor its run list (www.skibanff.com), read 2026-12-24, by two readers",
+  "842327947": "Steel Pipe: on neither the resort's three trail maps nor its run list (www.skibanff.com), read 2026-12-24, by two readers",
+  "842327948": "Milky Way: on neither the resort's three trail maps nor its run list (www.skibanff.com), read 2026-12-24, by two readers",
+  "842327924": "Morain Gully: on neither the resort's three trail maps nor its run list (www.skibanff.com), read 2026-12-24, by two readers",
+  "842327932": "Z Gully: on neither the resort's three trail maps nor its run list (www.skibanff.com), read 2026-12-24, by two readers",
+  "842327941": "Sweet & Low: on neither the resort's three trail maps nor its run list (www.skibanff.com), read 2026-12-24, by two readers",
+  "842327944": "Star $$: on neither the resort's three trail maps nor its run list (www.skibanff.com), read 2026-12-24, by two readers"
+ }
 }

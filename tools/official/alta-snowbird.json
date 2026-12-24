@@ -336,12 +336,14 @@
   "Big Griz": "beginner carpet at Albion base; OpenStreetMap names the two carpets Little GMZ and MG GMZ"
  },
  "way_ratings": {
+  "1246996010": 3,
+  "1380440281": 3,
   "328647083": 1,
   "978281032": 2,
   "976137517": 2,
   "564199044": 2
  },
- "way_ratings_note": "Found 2026-12-22 by the listing of names that are almost the same. Big Emma (328647083) is the lower part of the listed Upper Big Emma, blue square: the list has no easier Big Emma run. Cirque Trail (978281032) continues its other piece (976137517, black diamond) into Cirque Traverse, black diamond: the list has no easier Cirque run. 976137517: matched by place, not by name, to the resort's own map or list; the reason is in the notes of this file, source and date as above. 564199044 is Upper Sleepy Hollow and Sleepy Hollow in one line: Alta's 2026-27 trail map (alta.com, 26_27_Alta_Trailmap_WEB.pdf) draws the upper part black down to where No. 9 Express and Challenger join, about 460 m from the start, and only the rest blue; two readers, 2026-12-23. The first 120 m fall 47 to 57 %. Until the way is split at a rebuild, the whole line takes the harder rating.",
+ "way_ratings_note": "Found 2026-12-22 by the listing of names that are almost the same. Big Emma (328647083) is the lower part of the listed Upper Big Emma, blue square: the list has no easier Big Emma run. Cirque Trail (978281032) continues its other piece (976137517, black diamond) into Cirque Traverse, black diamond: the list has no easier Cirque run. 976137517: matched by place, not by name, to the resort's own map or list; the reason is in the notes of this file, source and date as above. 564199044 is Upper Sleepy Hollow and Sleepy Hollow in one line: Alta's 2026-27 trail map (alta.com, 26_27_Alta_Trailmap_WEB.pdf) draws the upper part black down to where No. 9 Express and Challenger join, about 460 m from the start, and only the rest blue; two readers, 2026-12-23. The first 120 m fall 47 to 57 %. Until the way is split at a rebuild, the whole line takes the harder rating. 1246996010 and 1380440281 (OpenStreetMap's Main Chute and Little Chute) lie where Alta's map and list have only the collective name Baldy Chutes, black diamond; they are drawn under that name and keep the harder level they had, double black (2026-12-24, map read by two readers).",
  "changes": [
   {
    "run": "Hot Lips Gully",

@@ -2,6 +2,8 @@
  "source": "the resort's own mountain report, www.lutsen.com/mountain-info/mountain-report (typed list with the level of each run), read 2026-12-23; 75 of 84 runs agree with it. The rest from: Lutsen Mountains 2025 trail maps (skimap.org 35527, 35524, still the newest listed); read again in full 2026-12-22, all 84 agree",
  "fetched": "2026-12-23",
  "runs": {
+  "Bear Claw": 3,
+  "Cowabunga": 3,
   "Adrenaline": 3,
   "Antler Alley": 1,
   "Bear's Den": 3,
@@ -78,7 +80,7 @@
   "Tony's Tango": 1,
   "Ullr": 0,
   "Ullr Headwall": 1,
-  "Upper Bull Run": 1,
+  "Upper Bull Run": 2,
   "Upper Grizzly": 2,
   "Upper Hari Kari": 2,
   "Valley Run": 2,
@@ -103,5 +105,9 @@
  ],
  "notes": [
   "2026-12-23 easier on the resort's page than here, kept: Fall Line (black, here double black), Moose Crossing (blue, here black), The Stash (blue, here black), Valley Run (blue, here black), White Wolf (blue, here black)."
- ]
+ ],
+ "way_ratings": {
+  "778337280": 2
+ },
+ "way_ratings_note": "778337280 (OpenStreetMap's Moose Return, blue) runs where the resort's trail maps of 2025-26 and of 23 December 2026 print Moose Crossing with a black diamond, from Upper Bull Run across Grizzly to Valley Run; two readers, 2026-12-24. The mountain report calls Moose Crossing intermediate; the harder rating is kept. Bear Claw and Cowabunga are double-black glades on the map of 23 December 2026 and are not in the report. The same map draws Bull Run as one run, black line and black diamond from the Summit Chalet down; its mountain report lists Bull Run as Advanced too; the 2025-26 map still had Upper Bull Run blue."
 }
