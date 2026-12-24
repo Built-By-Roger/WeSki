@@ -68,5 +68,15 @@
  },
  "drop_ways": {
   "1104058286": "Autobahn, a second line of Pfeifferkoepfl (\"Autobahn\") (48214568); the resort lists one run 5 (join review 2026-12-23, not rebuilt yet: check its joins at the rebuild)"
+ },
+ "lift_unloading": {
+  "462852026": {
+   "at": [
+    12.359725,
+    47.269828
+   ],
+   "end": true,
+   "why": "its onward runs (run 1073992765, run 1073992767) all start on the lift's line 33 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

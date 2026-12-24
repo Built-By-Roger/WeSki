@@ -80,5 +80,15 @@
    ],
    "why": "button lift R on the resort's 2026-27 map and lift list, from Fyri Resort up beside 50 Totteskogen Inn; not in OpenStreetMap, so drawn approximately"
   }
- ]
+ ],
+ "lift_unloading": {
+  "23556909": {
+   "at": [
+    8.531056,
+    60.838426
+   ],
+   "end": true,
+   "why": "its only onward run (Solløypa) starts on the lift's line 51 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ }
 }
