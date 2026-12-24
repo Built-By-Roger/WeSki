@@ -80,6 +80,8 @@ from another branch show up until both are merged, and the output says so. `live
 calls something else (`map_names` gives it the listed run's rating; `same_as` only explains the name, it does not rate the run).
 `python3 tools/check_easier.py names` shortens that listing to the runs shown easier than the most similar name in the
 same file, or than its run of the same number. Look at both runs, position included, before giving one the other's rating.
+`python3 tools/bulk/same_name.py` lists the runs whose level may have come from another run of nearly the same name (the
+black "Lacs" for the blue one). It only says where to look, and cannot see a name the file kept once of two.
 
 When one map run covers an upper and a lower part with different official ratings, the checker leaves it alone unless
 the official json names the whole run. Give the whole run the harder rating (see the note in `cannon-mountain.json`).
