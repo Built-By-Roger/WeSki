@@ -182,9 +182,10 @@
   "1021499617": 4,
   "467819313": 4,
   "540670410": 4,
-  "394907656": 4
+  "394907656": 4,
+  "1039716436": 2
  },
- "way_ratings_note": "Six OpenStreetMap ways named Тритон are tagged intermediate (red): 313713971, 1003200285, 1263654450, 468282229, 1263654455 and 145079389, together about 1.2 km from about 43.626 N to the top of the Кабан chair. Both resort sources rate every Тритон section blue, but on the 2024-25 trail map the red line beside Кабан's top is the start of Вираж (red), and these ways run in that corridor, so they may be Вираж (or a Каскад link) mis-named in OpenStreetMap. Unclear reading, so they keep their red rating instead of being made blue; a look on the ground or the owner's decision can change that. | 147232028, 260785955 and 1021499617 (Крэйзи Хутор), 467819313 (Юрьев Хутор) and 540670410 (Наяда): the live list and the interactive map rate them black, the resort's hardest class, but the 2024-25 trail map draws them dashed, its sign for marked and patrolled runs that are not groomed, and OpenStreetMap tags them freeride; they stay ski routes, the harder reading for directions (2026-12-22) | 394907656 (Квартет, 447 m, newly drawn 2026-12-22): the live list rates Квартет black, OpenStreetMap tags it freeride, and whether the trail map draws it groomed was not read, so it stays a ski route, the harder reading",
+ "way_ratings_note": "Six OpenStreetMap ways named Тритон are tagged intermediate (red): 313713971, 1003200285, 1263654450, 468282229, 1263654455 and 145079389, together about 1.2 km from about 43.626 N to the top of the Кабан chair. Both resort sources rate every Тритон section blue, but on the 2024-25 trail map the red line beside Кабан's top is the start of Вираж (red), and these ways run in that corridor, so they may be Вираж (or a Каскад link) mis-named in OpenStreetMap. Unclear reading, so they keep their red rating instead of being made blue; a look on the ground or the owner's decision can change that. | 147232028, 260785955 and 1021499617 (Крэйзи Хутор), 467819313 (Юрьев Хутор) and 540670410 (Наяда): the live list and the interactive map rate them black, the resort's hardest class, but the 2024-25 trail map draws them dashed, its sign for marked and patrolled runs that are not groomed, and OpenStreetMap tags them freeride; they stay ski routes, the harder reading for directions (2026-12-22) | 394907656 (Квартет, 447 m, newly drawn 2026-12-22): the live list rates Квартет black, OpenStreetMap tags it freeride, and whether the trail map draws it groomed was not read, so it stays a ski route, the harder reading 2026-12-24: 1039716436: steepest 30 m over 20 (green) or 27 (blue) degrees on our terrain, one level harder as a guess (steep-guesses).",
  "notes": {
   "Плато": "green, 2055 m, by the Заповедный лес and Беседа lifts above Роза Стадион; not mapped (or not named) in OpenStreetMap",
   "Учебный склон": "green on the live list: the training slope served by the two carpets Подъёмник на учебном склоне; OpenStreetMap maps it only as an area outline (relation 6925242) with no line, so there is no run line to draw (2026-12-22)",
@@ -344,5 +345,8 @@
   "Дафна": "Dafna on our map (OpenStreetMap way 549162052; the map shows OpenStreetMap's English name); drawn from 2026-12-22"
  },
  "changes_note": "from and to are colour classes: 1 blue, 2 red, 3 black, 4 ski route",
- "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
+ "unconfirmed": {
+  "1039716436": "steeper than its colour on our terrain; no level from the resort found, so one level harder, as a guess"
+ }
 }
