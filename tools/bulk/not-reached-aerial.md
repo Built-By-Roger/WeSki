@@ -53,11 +53,12 @@ Nordlysheisen at Narvikfjellet (row 408). Worth a look because it is 1,019 m lon
 
 ## Two causes behind many of them
 
-1. **The build picks the nearest point, not the level one (24 named runs).** For a run whose start hangs loose, `join_cut_off` in `tools/build_data.py`
-   takes the shortest walk to a reached run, without looking at the climb. In 24 runs that walk climbs more than 25 m, so the directions refuse it,
-   while a level or falling start lies a little farther up, mostly on the same run. One rule, "the climb counts, prefer the start that falls", should
-   settle most of them at the next rebuild. Not proven: no map was rebuilt, and the present rule may already do better than the one these maps were
-   built with. They are marked **B** below.
+1. **An older build picked the nearest point, not the level one (24 named runs).** The start of such a run hangs loose, and the live map joins it by a walk
+   that climbs more than 25 m. Directions avoid that and use it only when there is no other way: the skier gets a way, but climbs 26 to 87 m. A level or
+   falling start lies a little farther up, mostly on the same run. Marked **B** below. Corrected later the same day: `join_cut_off` in `tools/build_data.py`
+   has preferred a start on skis since 2026-12-15, so a rebuild would already settle about 20 of the 24. New since 2026-12-24 (`tools/loose_start.py`):
+   the way must start on no harder run, climb at most 25 m, be at most 18 degrees steep over 30 m and cross no lift station that the old choice does not
+   cross; among those the shortest, and only without one the old choice. `tools/rejoin_starts.py` does the same on a live map without a rebuild.
 2. **One green run, broken by a short piece (20 mountains within 150 m, 25 within 250 m).** The upper and the lower part have the same name and are both
    green; between them the line runs along a blue or black run, or is missing. In 10 of the 20 a harder run fills the hole, so this is partly a question of
    rating: does the shared piece keep the easier level, as in the rule for shared stretches? No level was changed. Marked **N** below.
@@ -129,3 +130,30 @@ Facts for now, but these look odd enough for a second look at the double black i
 678235513 (green; 126 m, −5 m, 7 % from Bygardsløypo), Mount Snow Second Thoughts 143903021 (94 m, −3 m, 6 % from Jaws), La Parva Escape 696792701, Mount
 Timothy Outback 372280240, Taos Honeysuckle 580637626, Hintertux Höllscharte 97871938 and Tignes Traversée du Rogoney 822312421 (both: green on each side of a
 short double black piece, 50 and 41 m), Saas-Fee Waldweg 37273694.
+
+## The 24 runs of cause 1, tried on copies of the live maps
+
+`tools/rejoin_starts.py`, 2026-12-24. Climb: what the trip from most lifts to the start of the run costs in all, before and after.
+
+| Mountain | Run | Walk before | New way, on skis | Its climb, steepest | Climb of the trip | Copy |
+| --- | --- | --- | --- | --- | --- | --- |
+| `minowa` | サニー 257209492 | 136 m | 200 m from F.W | 3 m, 4° | 31 → 0 m | yes |
+| `crystal-mountain` | Upper Northway 1373900054 | 105 m | 113 m from Northway | 6 m, 4° | 87 → 59 m, at best 34 → 6 m | yes |
+| `sugar-bowl` | The Palisades 1474498003 | 89 m | 124 m from The 58 | 6 m, 5° | 31 → 6 m | yes |
+| `la-molina` | Dues Estacions 1482300562 | 144 m | 210 m from its upper part | 8 m, 6° | 26 → 8 m | yes |
+| `whistler-blackcomb` | Kadenwood 1087035020 | 200 m | 213 m from Upper Kadenwood Trail | 5 m, 6° | 61 → 5 m | yes |
+| `fernie-alpine` | Mars 1356288221 | 46 m | 161 m from Siberia Ridge | 7 m, 8° | 33 → 9 m | yes |
+| `schweitzer-mountain` | Colburn School 328737061 | 99 m | 213 m from Little Blue Ridge Run | 0 m, 10° | 47 → 3 m | yes |
+| `schweitzer-mountain` | Phineas Forest 328737132 | 228 m | 275 m from Springboard | 16 m, 14° | 76 → 39 m | yes |
+| `kicking-horse` | Race Place 143769274 | 140 m | 180 m from Blaster | 10 m, 12° | 34 → 10 m | yes |
+| `heavenly` | The Burn 1386306552 | 166 m | 190 m from Nevada Woods | 10 m, 13° | 35 → 10 m | yes |
+| `big-sky` | Tears 9000000004 | 67 m | 86 m from Rips | 4 m, 14° | 50 → 0 m | yes |
+| `winter-park` | Go-Joe 1455906528 | 159 m | 167 m | 11 m, 14° | 44 → 27 m | no |
+| `palisades-tahoe` | Wolverine Bowl 9000000023 | 125 m | 135 m | 11 m, 15° | 30 → 12 m | no |
+| `mammoth` | Rusty's 9000000001 | 109 m | 190 m | 7 m, 15° | 59 → 18 m | no |
+| `hafjell` | AUDI Ski Run 1346010600 | 183 m | 231 m | 6 m, 6° | 32 → 6 m, but one more lift ride and 8 minutes | no: worse for most |
+| `porters`, `guzet-neige`, `mt-hood-meadows` | Don't Miss 353079529, Picou 1454416141, God's Wall 1378188211 | 214, 90, 83 m | 250, 236, 216 m | 16, 12, 5 m; 12, 18, 18° | not measured | no |
+| `alta-snowbird` | Old Same Place 9000000003 | 45 m | 146 m | 7 m, 6° | not measured | no: being worked on elsewhere |
+| `kicking-horse`, `mount-hotham` | Double Header 165807657, CSIR 778995541 | – | 193, 260 m | – | – | no: gains about 65 m of run |
+| `fellhorn-kanzelwand` | Bierenwangpiste | – | none: 20° | – | – | no |
+| `saalbach`, `saas-almagell-furggstalden-heidbodme` | – | – | the live map has no such walk | – | – | no |
