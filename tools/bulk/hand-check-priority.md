@@ -499,7 +499,7 @@ runs or more; the other 491 follow by size. "Not looked for yet" means nobody ha
 | 50 | Sierra-at-Tahoe (`sierra-at-tahoe`) | 50 | yes: sierraattahoe.com/lifts-trails-grooming, 50 runs with levels; compared 2026-12-24: all that match by name agree |
 | 51 | Mount Abram (`mount-abram`) | 50 | yes: Mountain Report page, 45 trails; compared 2026-12-24, 1 raised |
 | 52 | Deer Mountain Village (`deer-mountain-village`) | 50 | not looked for: private, not open to the public |
-| 53 | Songhua Lake (`songhua-lake`) | 49 | not looked for yet |
+| 53 | Songhua Lake (`songhua-lake`) | 49 | none found: no site of the resort with a run list is known; the operator's pages give totals only (checked 2026-12-22). Its ratings already come from the resort's own map with codes. Not compared |
 | 54 | Welch Village (`welch-village`) | 48 | yes: www.welchvillage.com/snow-report, 53 entries with levels; compared 2026-12-24: none too easy, 1 kept harder (North Cut) |
 | 55 | Titus Mountain (`titus-mountain`) | 48 | no list we may read (the report is a PDF on an outside file host) |
 | 56 | Whitecap Mountain (`whitecap-mountain`) | 47 | yes: whitecapresort.com/winter/snow-report, 46 runs with levels; compared 2026-12-24: all that match by name agree |
@@ -507,19 +507,19 @@ runs or more; the other 491 follow by size. "Not looked for yet" means nobody ha
 | 58 | Beidahu Ski Resort (`beidahu`) | 46 | no new page read: its ratings already come from the typed run table on the resort's own map |
 | 59 | China Peak Mountain (`china-peak-mountain`) | 45 | no list we may read (own site open, no list in its page) |
 | 60 | Pleasant Mountain (`pleasant-mountain`) | 44 | yes: the trail list behind www.pleasantmountain.com/mountain-report, 46 entries with levels; compared 2026-12-24: 1 raised (Poacher's Paradise) |
-| 61 | Jasna Low Tatras (`jasna-low-tatras`) | 42 | not looked for yet |
+| 61 | Jasna Low Tatras (`jasna-low-tatras`) | 42 | yes: the resort's own PDF of runs and lifts for 2026/2027 (on www.jasna.sk, lifts and runs page), 40 runs with colours; compared 2026-12-24: every named run agrees |
 | 62 | Buttermilk (`buttermilk`) | 42 | yes: grooming list on aspensnowmass.com, 52 entries; compared 2026-12-24: none too easy, 1 made green |
-| 63 | Orcières Merlette (`orcieres-merlette`) | 41 | not looked for yet |
+| 63 | Orcières Merlette (`orcieres-merlette`) | 41 | none readable: the openings page of www.orcieres.com loads its list from orcieres.digisnow.app, a host that refuses programs (2026-12-24). Not compared |
 | 64 | Nozawa Onsen (`nozawa-onsen`) | 41 | names only: the course status on en.nozawaski.com gives no levels (read 2026-12-24). Levels not compared |
 | 65 | Cherry Peak (`cherry-peak`) | 41 | no list we may read (site closed to us) |
 | 66 | Blue Mountain (`blue-mountain-pennsylvania`) | 41 | none found: the winter page of www.skibluemt.com read 2026-12-24, no list of runs; its trail map page was not opened. Not compared |
-| 67 | Auron (`auron`) | 41 | not looked for yet |
+| 67 | Auron (`auron`) | 41 | none readable: the piste report on hiver.auron.com is a booklet on v.calameo.com, whose robots.txt refuses programs (2026-12-24). Not compared; the 2026-27 piste map is on the resort's own site (domaine-skiable page) |
 | 68 | Canaan Valley (`canaan-valley-west-virginia-231b2f`) | 40 | empty now: the trail report of www.canaanresort.com shows 0 of 0 runs while the area is closed (2026-12-24). Not compared; look again from 26 December |
-| 69 | Arêches Beaufort (`areches-beaufort`) | 40 | not looked for yet |
+| 69 | Arêches Beaufort (`areches-beaufort`) | 40 | none readable: the piste page of www.areches-beaufort.com only embeds areches-beaufort.digisnow.app, a host that refuses programs (2026-12-24). Not compared |
 | 70 | Antelope Butte (`antelope-butte`) | 40 | not readable: robots.txt of www.skiantelopebutte.com names Claude as refused. Not compared |
 | 71 | Alpental (`alpental`) | 40 | yes: trail list behind the Summit's report; compared 2026-12-24, nothing too easy |
 
-Claimed 2026-12-24 (aerial, #824, branch `claude/typed-lists`): the even numbers of this table from 4 on. The odd ones are ne2's.
+Claimed 2026-12-24 (aerial, #824, branch `claude/typed-lists`): the even numbers of this table from 4 on. The odd ones are ne2's, except 53, 61, 63, 67 and 69 (aerial).
 
 Left out, because the resort's site refuses automated clients (do not try again; a list the owner supplies would do): `whistler-blackcomb`, `park-city`, `crested-butte-mountain`, `vail`, `breckenridge`, `beaver-creek-arrowhead-mountain`, `keystone`, `heavenly`, `okemo`, `gore-mountain`, `northstar-at-tahoe`, `mount-snow`, `mount-sunapee`, `attitash-mountain`, `waterville-valley`, `hunter-mountain`, `belleayre-mountain-center`, `wildcat-mountain`, `seven-springs-mountain`.
 
