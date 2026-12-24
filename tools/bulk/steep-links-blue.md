@@ -80,50 +80,52 @@ The 46 that count as green. The 47th is a link of 9 m at Alpe d'Huez, 46° steep
 
 ## Blue links of 30° or more with a gentler way
 
-"Out" are the twelve in the corrected copies. The others were found by the same search but not compared trip by trip, so nothing is decided.
+The 24 that are 40 m or longer were judged one by one; the 19 shorter ones were not. For each of the 24, the trips that use the link were
+compared with and without it, at all levels and all three uphill settings. A link comes out only when no run is lost, no trip gets more ground
+above the skier's level and none takes over 5 minutes longer. Sixteen come out. Those that stay are within the app's own limit for blue.
 
 | Map | From → to | Length | Steepest | At | State |
 | --- | --- | --- | --- | --- | --- |
-| cerro-bayo | Fuga (294553154, level 1) → the lift Telesilla Panoramica base | 107 m | 32° | -40.75240, -71.60046 | **out** |
-| obertauern | Kehrkopf (31812038, level 0) / Kehrkopf (1355809065, level 0) → the lift Schrotteralmlift base | 92 m | 34° | 47.25457, 13.52793 | **out** |
-| deer-valley | Uno (1383473527, level 0) → the lift Galena Express base | 102 m | 32° | 40.62423, -111.45283 | **out** |
+| cerro-bayo | Fuga (294553154, level 1) → the lift Telesilla Panoramica base | 107 m | 32° | -40.75240, -71.60046 | stays: 1 of 113 kinds of trip would get 9 m more of a run above the level |
+| obertauern | Kehrkopf (31812038, level 0) / Kehrkopf (1355809065, level 0) → the lift Schrotteralmlift base | 92 m | 34° | 47.25457, 13.52793 | **out**, live since 2026-12-24 |
+| deer-valley | Uno (1383473527, level 0) → the lift Galena Express base | 102 m | 32° | 40.62423, -111.45283 | **out**, live since 2026-12-24 |
 | tignes-val-disere | the lift Tovière top → Henri (89746230, level 0) | 84 m | 35° | 45.45580, 6.91962 | not needed (0.3 to 0.6 min longer), but up to 17 min longer for skiers who want little climbing: left |
-| kappl | run without a name (1130857916, level 2) / run without a name (1130857918, level 0) → run without a name (141771652, level 1) | 91 m | 33° | 47.07533, 10.34868 | **out** |
-| montgenevre | the lift Chalmettes top → Souréous (155527571, level 1) | 104 m | 31° | 44.91518, 6.72906 | **out** |
-| pine-knob-snowboard | the lift Chair 5 top → Landslide (278379829, level 1) | 104 m | 31° | 42.74345, -83.36901 | **out** |
-| montgenevre | La Crête (39268350, level 0) → Souréous (155527571, level 1) | 93 m | 32° | 44.91515, 6.72944 | **out** |
-| rosa-khutor | the lift Tundra top → Gorizont (468023958, level 0) | 98 m | 31° | 43.61765, 40.31744 | not compared |
-| pralognan-la-vanoise | Flottes (30746541, level 0) → run without a name (1419295253, level 0) | 73 m | 35° | 45.38576, 6.72138 | **out** |
-| zao-onsen | the lift 唐松ペアリフト top → run without a name (888270034, level 0) | 94 m | 31° | 38.17346, 140.39422 | not compared |
-| la-norma | run without a name (145484213, level 0) → run without a name (1353008650, level 2) | 77 m | 33° | 45.18741, 6.72369 | **out** |
-| tarvisio-tarvis | Malga (207601870, level 1) → Malga (329017486, level 1) | 81 m | 32° | 46.47788, 13.52613 | not compared |
-| pine-knob-snowboard | the lift Chair 3 top → Landslide (278379829, level 1) | 87 m | 31° | 42.74357, -83.36916 | **out** |
-| madarao-kogen-mountain | Traverse (997050606, level 0) → run without a name (997072042, level 2) | 85 m | 31° | 36.84557, 138.27540 | not compared |
-| park-city | Arrowhead (260543219, level 1) → the lift Super Condor Express base | 56 m | 34° | 40.68941, -111.57129 | **out** |
-| alta-snowbird | the lift Collins top → Mambo (129898822, level 1) | 69 m | 31° | 40.57254, -111.63175 | not compared |
-| latemar-dolomites | Ochsenweide (51182019, level 1) → Obereggen (51553592, level 1) / Ochsenweide (51553597, level 1) | 70 m | 31° | 46.38255, 11.52568 | not compared |
-| prince-hotels-and-resorts-karuizawa | トップクルーズ (503437720, level 0) → run without a name (503437718, level 0) | 68 m | 31° | 36.33399, 138.64870 | not compared |
-| oi-qaragai | the lift Umai top → Uki (1124777794, level 1) | 68 m | 31° | 43.22448, 77.14234 | not compared |
-| pine-knob-snowboard | the lift Chair 2 top → Landslide (278379829, level 1) | 61 m | 32° | 42.74355, -83.36955 | **out** |
-| rosa-khutor | Azalea (555430761, level 0) → the lift Edelweis base | 65 m | 31° | 43.61033, 40.28657 | not compared |
-| hinterstoder | the lift Lärchenlift top → Ahornabfahrt (28734218, level 1) / run without a name (28734212, level 1) | 53 m | 32° | 47.66963, 14.17071 | not compared |
-| sunrise-park | the lift Sunrise High Speed Quad top → Spirit Trail (151177783, level 1) | 56 m | 31° | 33.95535, -109.55910 | not compared |
-| saas-almagell-furggstalden-heidbodme | Furggstaldenstrasse (127879464, level 0) → Stutz (779858968, level 1) / Stutz (949314831, level 1) | 32 m | 33° | 46.09053, 7.96198 | not compared |
-| kaunertaler-gletscher | 15 (1552084079, level 0) → Karles-Expert (60925596, level 1) / Karles-Easy (60925607, level 0) | 28 m | 34° | 46.85704, 10.69443 | not compared |
-| serfaus-fiss-ladis | run without a name (209272369, level 1) → Arzköpflabfahrt (37482449, level 1) | 30 m | 31° | 47.03320, 10.53692 | not compared |
-| sun-valley-bald-mountain | Christmas Lane (342092647, level 1) → Gun Tower Lane (342092719, level 0) / Cold Springs Cut Off (342307966, level 1) | 25 m | 33° | 43.66149, -114.39050 | not compared |
-| panorama-mountain | Over Easy (777349951, level 1) / Cliff Glades (777349954, level 3) → Lower Village Way (48572329, level 1) | 28 m | 31° | 50.45157, -116.24085 | not compared |
-| whistler-blackcomb | Highway 86 (1315989204, level 1) / Pony Trail - Lower (1316165759, level 0) → Lower Cat Track (1171890556, level 1) | 24 m | 33° | 50.08036, -122.96241 | not compared |
-| elsigenalp | run without a name (949455814, level 0) → 126 Talabfahrt Elsigbach (949455813, level 0) | 29 m | 30° | 46.52255, 7.62249 | not compared |
-| sapporo-bankei | Orange Connection (1080146814, level 0) → Green A (1080146815, level 1) / Green Forest (1080146818, level 0) | 22 m | 31° | 43.02643, 141.27923 | not compared |
-| schlick-2000 | Galtalm-Abfahrt (1337744135, level 1) / Galtalm-Abfahrt (1568789623, level 1) → Galtalm-Abfahrt (1337744134, level 1) | 20 m | 32° | 47.14875, 11.32236 | not compared |
-| malenovice | Kombinovaná (328193357, level 1) → Velká (328180209, level 1) / Velká (328193359, level 1) | 14 m | 33° | 49.56691, 18.40763 | not compared |
-| whistler-blackcomb | Expressway (1134582534, level 0) → Last Resort (1166123090, level 0) / Raptor's Ride (39993381, level 2) | 18 m | 30° | 50.08835, -122.90141 | not compared |
-| liftanlagen-oberwilhams | the lift Surface lift top → run without a name (899645121, level 1) | 13 m | 33° | 47.60989, 10.12019 | not compared |
-| kaprun-kitzsteinhorn-maiskogel | the lift Gletscherjet 4 top → run without a name (400051289, level 1) | 11 m | 33° | 47.19026, 12.68324 | not compared |
-| zermatt | Gobba di Rollin (803858804, level 0) → the lift Plateau Breithorn base | 10 m | 33° | 45.93739, 7.72950 | not compared |
-| jasna-low-tatras | Lutonského (1548835714, level 0) → Biela Púť (29712554, level 0) | 9 m | 34° | 48.96314, 19.58432 | not compared |
-| thredbo | Bushranger Zone (822612039, level 2) → Upper Village Trail (1524291740, level 0) | 8 m | 30° | -36.49603, 148.29449 | not compared |
-| center-lavarone | Skiweg Nannufaro (96693485, level 0) → Skiweg Vivaio (278118280, level 0) | 5 m | 33° | 45.95557, 11.29993 | not compared |
-| santa-fe-santa-fe-q38555 | Highline Glade (1117006162, level 2) → Sunset (142982368, level 1) | 5 m | 30° | 35.79212, -105.77894 | not compared |
-| serfaus-fiss-ladis | run without a name (209272369, level 1) → the lift Lazidlift base | 2 m | 31° | 47.03322, 10.53684 | not compared |
+| kappl | run without a name (1130857916, level 2) / run without a name (1130857918, level 0) → run without a name (141771652, level 1) | 91 m | 33° | 47.07533, 10.34868 | **out**, live since 2026-12-24 |
+| montgenevre | the lift Chalmettes top → Souréous (155527571, level 1) | 104 m | 31° | 44.91518, 6.72906 | **out**, live since 2026-12-24 |
+| pine-knob-snowboard | the lift Chair 5 top → Landslide (278379829, level 1) | 104 m | 31° | 42.74345, -83.36901 | stays: with the three links out, 1 kind of trip would get 31 m more of a run above the level |
+| montgenevre | La Crête (39268350, level 0) → Souréous (155527571, level 1) | 93 m | 32° | 44.91515, 6.72944 | **out**, live since 2026-12-24 |
+| rosa-khutor | the lift Tundra top → Gorizont (468023958, level 0) | 98 m | 31° | 43.61765, 40.31744 | stays: up to 6.2 min longer for skiers who want little climbing |
+| pralognan-la-vanoise | Flottes (30746541, level 0) → run without a name (1419295253, level 0) | 73 m | 35° | 45.38576, 6.72138 | **out**, live since 2026-12-24 |
+| zao-onsen | the lift 唐松ペアリフト top → run without a name (888270034, level 0) | 94 m | 31° | 38.17346, 140.39422 | **out**, 71061c529d2f (from 37591a8c05bc), waits on the preview: round it 16° at most, 0.2 min longer at most |
+| la-norma | run without a name (145484213, level 0) → run without a name (1353008650, level 2) | 77 m | 33° | 45.18741, 6.72369 | **out**, live since 2026-12-24 |
+| tarvisio-tarvis | Malga (207601870, level 1) → Malga (329017486, level 1) | 81 m | 32° | 46.47788, 13.52613 | stays: green skiers who want little climbing would get 119 m of a run above the level |
+| pine-knob-snowboard | the lift Chair 3 top → Landslide (278379829, level 1) | 87 m | 31° | 42.74357, -83.36916 | stays: with the three links out, 1 kind of trip would get 31 m more of a run above the level |
+| madarao-kogen-mountain | Traverse (997050606, level 0) → run without a name (997072042, level 2) | 85 m | 31° | 36.84557, 138.27540 | **out**, 2d321e9ada7a (from cb569f4ea1fc), waits on the preview: round it 17° at most, 0.2 min longer at most |
+| park-city | Arrowhead (260543219, level 1) → the lift Super Condor Express base | 56 m | 34° | 40.68941, -111.57129 | **out**, live since 2026-12-24 |
+| alta-snowbird | the lift Collins top → Mambo (129898822, level 1) | 69 m | 31° | 40.57254, -111.63175 | **out**, fa602f52324b (from f899dc9f97db), waits on the preview: round it 17° at most, 0.4 min longer at most |
+| latemar-dolomites | Ochsenweide (51182019, level 1) → Obereggen (51553592, level 1) / Ochsenweide (51553597, level 1) | 70 m | 31° | 46.38255, 11.52568 | **out**, f64e7de95017 (from 361417ae42f2), waits on the preview: round it 23° at most, 0.2 min longer at most |
+| prince-hotels-and-resorts-karuizawa | トップクルーズ (503437720, level 0) → run without a name (503437718, level 0) | 68 m | 31° | 36.33399, 138.64870 | **out**, df73c83a80fe (from 38bc6796d7f2), waits on the preview: round it 11° at most, 0.3 min longer at most |
+| oi-qaragai | the lift Umai top → Uki (1124777794, level 1) | 68 m | 31° | 43.22448, 77.14234 | **out**, 16b70bf91aac (from b0c6edcaa0e5), waits on the preview: round it 16° at most, 0.2 min longer at most |
+| pine-knob-snowboard | the lift Chair 2 top → Landslide (278379829, level 1) | 61 m | 32° | 42.74355, -83.36955 | stays: with the three links out, 1 kind of trip would get 31 m more of a run above the level |
+| rosa-khutor | Azalea (555430761, level 0) → the lift Edelweis base | 65 m | 31° | 43.61033, 40.28657 | **out**, fa2fd3613fa6 (from e19ec92cebfa), waits on the preview: round it 13° at most, 0.2 min longer at most |
+| hinterstoder | the lift Lärchenlift top → Ahornabfahrt (28734218, level 1) / run without a name (28734212, level 1) | 53 m | 32° | 47.66963, 14.17071 | stays: 25 of 168 kinds of trip of a green skier would get another link above the level |
+| sunrise-park | the lift Sunrise High Speed Quad top → Spirit Trail (151177783, level 1) | 56 m | 31° | 33.95535, -109.55910 | **out**, 069d178d295f (from 04654d1d0851), waits on the preview: round it 20° at most, 0.3 min longer at most |
+| saas-almagell-furggstalden-heidbodme | Furggstaldenstrasse (127879464, level 0) → Stutz (779858968, level 1) / Stutz (949314831, level 1) | 32 m | 33° | 46.09053, 7.96198 | not compared (under 40 m) |
+| kaunertaler-gletscher | 15 (1552084079, level 0) → Karles-Expert (60925596, level 1) / Karles-Easy (60925607, level 0) | 28 m | 34° | 46.85704, 10.69443 | not compared (under 40 m) |
+| serfaus-fiss-ladis | run without a name (209272369, level 1) → Arzköpflabfahrt (37482449, level 1) | 30 m | 31° | 47.03320, 10.53692 | not compared (under 40 m) |
+| sun-valley-bald-mountain | Christmas Lane (342092647, level 1) → Gun Tower Lane (342092719, level 0) / Cold Springs Cut Off (342307966, level 1) | 25 m | 33° | 43.66149, -114.39050 | not compared (under 40 m) |
+| panorama-mountain | Over Easy (777349951, level 1) / Cliff Glades (777349954, level 3) → Lower Village Way (48572329, level 1) | 28 m | 31° | 50.45157, -116.24085 | not compared (under 40 m) |
+| whistler-blackcomb | Highway 86 (1315989204, level 1) / Pony Trail - Lower (1316165759, level 0) → Lower Cat Track (1171890556, level 1) | 24 m | 33° | 50.08036, -122.96241 | not compared (under 40 m) |
+| elsigenalp | run without a name (949455814, level 0) → 126 Talabfahrt Elsigbach (949455813, level 0) | 29 m | 30° | 46.52255, 7.62249 | not compared (under 40 m) |
+| sapporo-bankei | Orange Connection (1080146814, level 0) → Green A (1080146815, level 1) / Green Forest (1080146818, level 0) | 22 m | 31° | 43.02643, 141.27923 | not compared (under 40 m) |
+| schlick-2000 | Galtalm-Abfahrt (1337744135, level 1) / Galtalm-Abfahrt (1568789623, level 1) → Galtalm-Abfahrt (1337744134, level 1) | 20 m | 32° | 47.14875, 11.32236 | not compared (under 40 m) |
+| malenovice | Kombinovaná (328193357, level 1) → Velká (328180209, level 1) / Velká (328193359, level 1) | 14 m | 33° | 49.56691, 18.40763 | not compared (under 40 m) |
+| whistler-blackcomb | Expressway (1134582534, level 0) → Last Resort (1166123090, level 0) / Raptor's Ride (39993381, level 2) | 18 m | 30° | 50.08835, -122.90141 | not compared (under 40 m) |
+| liftanlagen-oberwilhams | the lift Surface lift top → run without a name (899645121, level 1) | 13 m | 33° | 47.60989, 10.12019 | not compared (under 40 m) |
+| kaprun-kitzsteinhorn-maiskogel | the lift Gletscherjet 4 top → run without a name (400051289, level 1) | 11 m | 33° | 47.19026, 12.68324 | not compared (under 40 m) |
+| zermatt | Gobba di Rollin (803858804, level 0) → the lift Plateau Breithorn base | 10 m | 33° | 45.93739, 7.72950 | not compared (under 40 m) |
+| jasna-low-tatras | Lutonského (1548835714, level 0) → Biela Púť (29712554, level 0) | 9 m | 34° | 48.96314, 19.58432 | not compared (under 40 m) |
+| thredbo | Bushranger Zone (822612039, level 2) → Upper Village Trail (1524291740, level 0) | 8 m | 30° | -36.49603, 148.29449 | not compared (under 40 m) |
+| center-lavarone | Skiweg Nannufaro (96693485, level 0) → Skiweg Vivaio (278118280, level 0) | 5 m | 33° | 45.95557, 11.29993 | not compared (under 40 m) |
+| santa-fe-santa-fe-q38555 | Highline Glade (1117006162, level 2) → Sunset (142982368, level 1) | 5 m | 30° | 35.79212, -105.77894 | not compared (under 40 m) |
+| serfaus-fiss-ladis | run without a name (209272369, level 1) → the lift Lazidlift base | 2 m | 31° | 47.03322, 10.53684 | not compared (under 40 m) |
