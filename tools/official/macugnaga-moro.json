@@ -1,25 +1,39 @@
 {
- "source": "no list from the resort read yet",
- "fetched": "2026-12-23",
+ "source": "the resort's typed list, macugnagamonterosaski.com/impianti/, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
  "scheme": "colour",
- "partial": "only the runs named here, raised one level as a guess because our terrain is far too steep for their colour. Replace this file when the resort's own list is read",
+ "partial": "the runs on the resort's list that carry its names; the skiweg, the Svizzera variant and the unnamed pieces are not on the list",
  "runs": {},
  "way_ratings": {
-  "467792569": 3
+  "463071040": 2,
+  "463080936": 2,
+  "463080930": 2,
+  "463080931": 2,
+  "463080934": 3,
+  "463080935": 3,
+  "467792569": 2,
+  "467791297": 2
  },
- "way_ratings_note": "2026-12-23, our terrain only: tools/bulk/steep-missed-ne2.md",
- "unconfirmed": {
-  "467792569": "too steep for its colour; no resort source read yet"
- },
+ "way_ratings_note": "typed list, by name",
+ "runs_note": "The resort writes that the whole Monte Moro side is closed: the cable car is being repaired and there is no reopening date (2026-12-24). On its list and not on our map: N Joder, Intermedia, 505 m",
  "changes": [
+  {
+   "run": "San Pietro",
+   "way": "467791297",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's typed list, macugnagamonterosaski.com/impianti/, read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "typed list, by name: San Pietro, Intermedia"
+  },
   {
    "run": "Meccia",
    "way": "467792569",
-   "from": 2,
-   "to": 3,
-   "source": "our terrain",
-   "date": "2026-12-23",
-   "method": "steepness, as a guess"
+   "from": 3,
+   "to": 2,
+   "source": "the resort's typed list, macugnagamonterosaski.com/impianti/, read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "typed list, by name: Meccia, Intermedia. It was black only as our own guess from the steepness; the list settles it"
   }
  ]
 }

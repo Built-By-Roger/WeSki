@@ -1,0 +1,25 @@
+{
+ "source": "the resort's map 2026 (www.nalovardo.se) and its map of 2022 with the same names, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Skytten": 2,
+  "Puff": 0,
+  "Väduren": 2,
+  "Vintergatan": 0,
+  "Kusken": 2,
+  "Piff": 0,
+  "Oxen": 1,
+  "Fjällgatan": 0,
+  "Karlavagnen": 1,
+  "Skogsgatan": 0,
+  "Kräftan": 3,
+  "Stenbocken": 3,
+  "Draken": 2,
+  "Jungrun": 1,
+  "Skorpionen": 3,
+  "Lyran": 1,
+  "Vågen": 2
+ },
+ "runs_note": "by name; every run agrees."
+}
