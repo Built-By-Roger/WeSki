@@ -34,5 +34,11 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
+ },
+ "drop_ways": {
+  "1366300324": "Sudermann Ridge: the resort's trail map marks it \"Hors-piste / Out of bounds\" (montstemarie.com/pages/trail-map) and its run list does not have it (montstemarie.com/pages/conditions), both read 2026-12-24. It leaves the ski area and ends far from any lift.",
+  "363234182": "Klotz: on neither the resort's trail map nor its run list (montstemarie.com, read 2026-12-24); the map draws only forest there, read twice",
+  "1371583004": "Deep Purple: on neither the resort's trail map nor its run list (montstemarie.com, read 2026-12-24); the map draws only forest there, read twice",
+  "1371583005": "Vertigo: on neither the resort's trail map nor its run list (montstemarie.com, read 2026-12-24); the map draws only forest there, read twice"
  }
 }
