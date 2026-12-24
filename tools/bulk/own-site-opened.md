@@ -243,3 +243,8 @@ The web address is the one in `tools/resorts/<id>.json`. A run may be raised for
 | Woodward (`woodward`) | www.woodwardparkcity.com/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
 | Zadní Telnice (`zadni-telnice`) | skilifte-telnice.de/ | none | 2026-12-24 | dead | no answer, or the address is no longer the resort's |
 | Zöblen-Schattwald (`zoblen-schattwald`) | www.tannheimertal.com/ | partial | 2026-12-24 | levels read | levels read, live agrees |
+
+Not in the table (the ratings file is complete), noted because the address stood on a list of refusing sites: `white-world-oze-iwakura`,
+www.oze-iwakura.co.jp. On 2026-12-24 at about 18:40 UTC the start page `/ski/` and its linked price page `/ski/price/` were served
+normally (200) to `weski-build`; there is no robots.txt (the address leads to the start page). Read there: the in-season gondola tickets, one way and
+there and back (ゴンドラ往復券).

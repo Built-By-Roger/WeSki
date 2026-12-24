@@ -12,7 +12,8 @@ operator's own page says people ride down in winter. One page is enough.
 The lifts and their pages are in the configs of: adelboden-tschentenalp, aletsch-arena,
 belvedere-col-rodella-passo-pordoi, brixen-plose, courmayeur (Skyway), goldeck, hakuba-iwatake, hochoetz-kuhtai,
 hochzillertal-hochfugen, kristberg-silbertal, kronplatz (Ried), mayrhofen-hippach, murren-schilthorn, rangger-kopfl,
-saas-fee, wispile-gstaad, yuzawa-kogen, zillertal-arena (Rosenalmbahn).
+saas-fee, wispile-gstaad, yuzawa-kogen, zillertal-arena (Rosenalmbahn). Palisades Tahoe (Aerial Tram, Funitel) came with its full
+check, copy 06878038b9bd, and Mammoth (Panorama Gondola, both sections) with its own, copy 8175c7eea2c9; their trips are below.
 
 ## Still one way: no page found that says it
 
@@ -179,7 +180,7 @@ Zao and Silvretta have none in v1.3.0.
 - `skiwelt`: not changed. 11 blue trips would go from 1338 to 1352 m above the level, and more than 700 blue, red and
   black trips would ride down to save less than a minute. It waits for the rule in #803.
 
-Palisades Tahoe is with another session (ne2) and was left alone.
+Palisades Tahoe and Mammoth came with their own full checks, see below.
 
 ### Still one way in the green round
 
@@ -200,3 +201,32 @@ Palisades Tahoe is with another session (ne2) and was left alone.
 | Alpe d'Huez, La Molina, Paganella | several | their pages could not be opened |
 | La Thuile, Les Contamines, Sestriere, Zoncolan, Heavenly, Northstar, Park City | | their sites refuse us |
 | KitzSki, Kals, Radstadt, Serles, Zauchensee, Brandnertal, Kaiserbahn (Hochoetz-Kühtai), Rastkogelbahn (Mayrhofen), Arabba, Torgnon, Jay Peak tram, Eggli (Gstaad), Brunni-Holzegg, Mürrenbahn, Salvenbahn II / Hohe Salve / KiWest (SkiWelt), Esserts (4 Vallées), Gorny Vozdukh, Rosa Khutor, Sulden | | no page found that says it |
+
+## Palisades Tahoe: Aerial Tram and Funitel (copy 06878038b9bd, base 6de6609efb9c)
+
+All 7,310 trips between lift ends at each level, the two lifts alone, today's router and v1.3.0:
+
+- Blue, black and expert: no trip gets longer or has more ground above the level. Skiers who can ski down are sent into the tram on
+  12 (blue) and 13 (black, expert) trips, all of them to the tram's own bottom station, 0.7 to 3 minutes sooner than on snow.
+- Green: 25 trips more than 5 minutes longer. 24 of them take 5.0 to 5.5 minutes more and have 1,489 to 1,670 m less ground above the
+  level: 19 start at the top of Wa She Shu and 5 at the foot of the Broken Arrow lift. The other, from the top of Headwall Express to the
+  top of Wa She Shu, takes 45 minutes instead of 4: it leaves out 623 m of black runs (Bullet, Headwall Face) for 1,029 m of blue, so its
+  metres above the level grow while its hardest run falls from black to blue. It is the only trip with more metres above the level.
+
+The other changes in that copy make one green trip longer in metres above the level: foot of Olympic Lady to the top of Alpine Bowl, 808 m
+before and 1,648 m now. Black falls from 669 to 450 m, blue grows from 103 to 954 m, and joins over harder ground from 36 to 244 m. Accepted
+for the same reason. For blue skiers the trip is the same as before (477 m of black).
+
+## Mammoth: Panorama Gondola, both sections (copy 8175c7eea2c9, base 2c1619b3b7e2)
+
+All 3,080 trips between lift ends at each level, the gondola alone:
+
+- Green: skiers ride down on 253 trips, always to leave out harder ground. 181 trips take more than 5 minutes longer, 5.5 to 33 minutes,
+  and all but two of them have 302 to 2,128 m less ground above the level. The two go from the top of Face Lift Express to High Five
+  Express: 60 minutes instead of 4, without the 614 m of black runs (Christmas Bowl, China Bowl) but with about 1,140 m of blue
+  instead of 305 m (1,410 instead of 1,024 m above the level in all, joins included), so the metres grow while the hardest run falls from black to blue.
+- Blue: 47 trips more than 5 minutes longer, 8.3 to 13.7 minutes, all from the summit and all with 739 to 779 m less black (Cornice Bowl).
+  On 83 of the 138 trips with a ride down the skier could have skied inside the level; the ride is the faster way there.
+- Black and expert: no trip more than 5 minutes longer. 52 and 19 trips ride down though a run is inside the level, because it is faster.
+  One black trip, summit to the top of Chair 20, is 8 minutes shorter and ends on 127 m of South Park (a guess, one level harder), as on
+  the live map before.
