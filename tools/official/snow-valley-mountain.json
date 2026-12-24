@@ -39,11 +39,9 @@
   "Chair 11",
   "Chair 12",
   "Chair 13",
-  "Chair 14",
   "Chair 2",
   "Chair 3",
   "Chair 6",
-  "Chair 7",
   "Chair 8",
   "Chair 9"
  ],
@@ -51,11 +49,10 @@
   "Cat Track": "drawn and named on the 2026 trail map (dashed cat track from the Chair 9 area) with no difficulty symbol"
  },
  "lifts_explained": {
-  "Chair 7": "on the 2026 trail map beside Chairs 2 and 6 at the base; OpenStreetMap has no lift by this name (its unnamed \"Lift\" may be it)",
-  "Chair 14": "on the 2026 trail map at the base; not in OpenStreetMap",
-  "Chair 4 and Chair 10": "OpenStreetMap lifts not numbered on the 2026 trail map; kept (lifts are never hidden without a source saying they are gone)"
+  "Chair 4, Chair 10 and the unnamed \"Lift\" (way 777214258)": "not on the 2026 trail map, which numbers nine lifts, and the resort's page says 9 lifts: hidden 2026-12-24 (drop_ways)"
  },
  "notes": [
-  "2026-12-22: re-read from the resort's own copy: all 30 symbols agree (0 different). snow-valley.com now redirects to Big Bear Mountain Resort, which runs it."
+  "2026-12-22: re-read from the resort's own copy: all 30 symbols agree (0 different). snow-valley.com now redirects to Big Bear Mountain Resort, which runs it.",
+  "2026-12-24: an earlier note here said Chairs 7 and 14 are on the 2026 trail map. They are not: read again twice, enlarged, it shows 1, 2, 3, 6, 8, 9, 11, 12 and 13."
  ]
 }
