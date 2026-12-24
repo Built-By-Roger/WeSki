@@ -1,0 +1,24 @@
+{
+ "source": "the resort's course page osaski.co.jp/course/ (map and typed list), read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "partial": "only the runs named here",
+ "runs": {},
+ "way_ratings": {
+  "451859165": 1,
+  "451859161": 3
+ },
+ "way_ratings_note": "read by place on a true plan by two readers, the second blind",
+ "runs_note": "451859161 is course 6, OFF PISTE コース, 上級, on the map and in the list. It was hidden here as backcountry without a name; the name in the config keeps it shown at a rebuild",
+ "changes": [
+  {
+   "run": "",
+   "way": "451859165",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's course page osaski.co.jp/course/ (map and typed list), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by place on a true plan by two readers, the second blind: the left line of course 3, 初・中級, which is blue by our rule for Japan (tools/bulk/ratings-japan-2.md); it was raised to red for a few hours on this day"
+  }
+ ]
+}

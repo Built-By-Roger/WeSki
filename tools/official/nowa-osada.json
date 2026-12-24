@@ -1,0 +1,33 @@
+{
+ "source": "the resort's typed list, nowaosada.pl/trasy-i-warunki/, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "partial": "the three runs of the chairlift",
+ "runs": {},
+ "way_ratings": {
+  "328472597": 2,
+  "328472602": 2,
+  "909178049": 2
+ },
+ "way_ratings_note": "typed list, by lift",
+ "changes": [
+  {
+   "run": "",
+   "way": "328472602",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's typed list, nowaosada.pl/trasy-i-warunki/, read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "typed list: every run of the chairlift is średni (medium), also the one called Niebieska"
+  },
+  {
+   "run": "",
+   "way": "909178049",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's typed list, nowaosada.pl/trasy-i-warunki/, read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "typed list: every run of the chairlift is średni (medium)"
+  }
+ ]
+}
