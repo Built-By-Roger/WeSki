@@ -192,6 +192,13 @@ Trips between all lift stations and these runs were compared on the live map and
 lost. A few get longer; in the five looked at, the new way stays off a harder run, a climb or a walk; at Garmisch three trips from the middle station down to the
 Hausberg get 8 to 16 minutes longer for a green skier, because the ride up replaces a 36 m walk.
 
+**Getting off partway must wait for an app release.** App v1.3.0 does not know it (it came with #688) and would tell the skier only to
+take the lift. Boarding partway is already used on a live map (Brigels). So there are two sets of copies: the full ones above, for after that
+release, and ones with boarding only, which may go live before it: Garmisch, Patscherkofel and Sonnenkopf as above; Aprica 08c81ea87401,
+Kopaonik d7963ac6b8d4, Charmey 00b17e059faf, Hohenbogen efef866c821f, Kaprun 9c083ea4534b, Roccaraso 036b0fccaa06, Scopello 38c7e9251370.
+v1.3.0 counts the whole ride time for a lift boarded partway. Aletsch and Juwel are for getting off only, so they wait. **A rebuild from
+these settings has both, so it must not go live before that release either.**
+
 How sure: Sonnenkopf and Patscherkofel have the station by the resort's own words, its place only from our lines.
 
 Still open, with the stop likely but not shown by a source we may read:
