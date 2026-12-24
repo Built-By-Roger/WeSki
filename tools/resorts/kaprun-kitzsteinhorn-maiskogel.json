@@ -54,5 +54,18 @@
  },
  "drop_ways": {
   "1558318229": "51 m magic carpet at 2904 m: not on the resort's lift list or its panorama map"
- }
+ },
+ "lift_boarding": {
+  "673539308": {
+   "at": [12.73105, 47.267866],
+   "why": "the resort's map prints \"Mittelstation Stanger 1.137 m\" on the gondola (kitzsteinhorn.at, read 2026-12-24)"
+  }
+ },
+ "lift_unloading": {
+  "673539308": {
+   "at": [12.73105, 47.267866],
+   "why": "the resort's map prints \"Mittelstation Stanger 1.137 m\" on the gondola (kitzsteinhorn.at, read 2026-12-24)"
+  }
+ },
+ "rebuild_note": "2026-12-24: do not put a rebuild of this mountain live before the app release that knows getting off a lift partway (lift_unloading here; app v1.3.0 would only say to take the lift). See tools/bulk/after-release.md"
 }

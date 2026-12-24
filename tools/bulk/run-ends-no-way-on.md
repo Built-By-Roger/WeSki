@@ -166,3 +166,54 @@ The full Gstaad map (PDF) was not opened: its host refuses robots.
 - Gerlitzen Alpe (`gerlitzen-alpe`), 1: Talabfahrt Bodensdorf Skiroute 29 (627 m)
 - Latemar Dolomites (`latemar-dolomites`), 1: Skiweg Parcheggi (1,730 m)
 - Schönried - Saanenmöser - Zweisimmen - St. Stephan (`schonried-saanenmoser-zweisimmen-st-step`), 1: ehemalige rote Piste Parwengesattel - Lengebrand (974 m)
+
+## Middle stations
+
+Searched 2026-12-24 on the live maps: runs that begin or end exactly on a lift's line, away from its two stations, with no other run going on
+there. There are 245, most of them the place where skiers let go of a drag lift. On 90 the lift is a chair or a gondola; at 51 of those a stop
+would save a skier at least 8 minutes or 100 m on foot. A stop was added only where the resort itself shows or names it.
+
+| Mountain | Lift | Stop at | Skiers | What the resort shows | Copy |
+| --- | --- | --- | --- | --- | --- |
+| Scopello / Alpe di Mera (`scopello-alpe-di-mera`) | Scopello - Mera (234938550) | 45.75787, 8.08796 | get on and off | the green Rientro Capricorno ends at the middle station of the gondola; the resort's timetable gives the "intermedia" open every day, 8:45 to 17:15 (alpedimera.it, read 2026-12-24) | 3dc4236535ba |
+| Roccaraso - Rivisondoli (`roccaraso-rivisondoli`) | Valle delle Gravare (767912669) | 41.824292, 14.036482 | get on and off | the resort's map of November 2026 draws a station partway along T2 Pizzalto - Gravare, where blue 78 and 79 begin (roccaraso.net, read 2026-12-24) | 8483851a47aa |
+| Aprica (`aprica`) | Baradello - Piana Galli (151166327) | 46.147259, 10.170878 | get on and off | the resort's map prints "Intermedia Baradello 1.450 m" on lift 15, where blue T from Palabione arrives (apricaonline.com, read 2026-12-24) | 7ed9e77bd540 |
+| Skigebiet Garmisch-Classic (`garmisch-classic`) | Längenfelderbahn (202429924) | 47.446635, 11.060984 | get on | the resort's map draws a station partway up lift K, where red 17 comes to the line (zugspitze.de, read 2026-12-24) | 4d3d16994183 |
+| Hohenbogen (`hohenbogen`) | Hohenbogen-Sesselbahn (26481350) | 49.24005, 12.950466 | get on and off | the resort's map prints "Mittelstation" on chair A: red 7 and 8 end there, blue 9 and 11 begin there (hohenbogen.de, read 2026-12-24) | 71b67c967890 |
+| Kaprun - Kitzsteinhorn/Maiskogel (`kaprun-kitzsteinhorn-maiskogel`) | MK Maiskogelbahn (673539308) | 47.267866, 12.73105 | get on and off | the resort's map prints "Mittelstation Stanger 1.137 m" on the gondola (kitzsteinhorn.at, read 2026-12-24) | e6cda4c2f5ba |
+| Ski Center Kopaonik (`center-kopaonik`) | Brzeće-Mali karaman (828223514) | 43.294873, 20.842933 | get on and off | the resort's map draws two stations partway along gondola 15; this is the upper one, where black 15a and 19 begin (skijalistasrbije.rs, read 2026-12-24) | 99a60887dca3 |
+| Ski Juwel Alpbachtal-Wildschönau (`juwel-alpbachtal-wildschonau`) | Pöglbahn (50594393) | 47.374609, 11.948746 | get off | the resort lists "Pöglbahn Mittelstation" as a stop of its own, W13 (skijuwel.com, read 2026-12-24) | 2b21b423eaf2 |
+| Charmey (`charmey`) | TéléCharmey (28156424) | 46.622469, 7.188707 | get on and off | the resort lists "Télécabine - station intermédiaire" as open in its lift report (charmey.ch, read 2026-12-24) | f2dd5bad0725 |
+| Aletsch Arena (`aletsch-arena`) | Blausee (29330959) | 46.387977, 8.050426 | get off | the resort lists run 18a "Giltsteina von SB Blausee Mittelstation" (aletscharena.ch, read 2026-12-24) | d9aacdc330fb |
+| Patscherkofel Ski (`patscherkofel`) | Patscherkofelbahn (485884144) | 47.211313, 11.441941 | get on | the resort lists the gondola as Sektion I and Sektion II; Familienabfahrt ends on its line where the line bends (patscherkofelbahn.at, read 2026-12-24) | e6b61bbc026d |
+| Sonnenkopf (`sonnenkopf`) | Sonnenkopfbahn (49852997) | 47.118396, 10.055834 | get on | the resort says its toboggan run goes from the top to the middle station; Waldabfahrt ends on the line there (sonnenkopf.com, read 2026-12-24) | 50f18903a138 |
+
+Trips between all lift stations and these runs were compared on the live map and the copy, for a green, a blue and an expert skier: none is
+lost. A few get longer; in the five looked at, the new way stays off a harder run, a climb or a walk; at Garmisch three trips from the middle station down to the
+Hausberg get 8 to 16 minutes longer for a green skier, because the ride up replaces a 36 m walk.
+
+A second reader, not told what we expect, read the resorts' maps on 2026-12-24. It found a station mark where our line has it on Aprica,
+Hohenbogen, Kaprun, Roccaraso and Scopello (whose map of 2026 prints "Intermedia"), and two unnamed marks on Kopaonik. **Garmisch, Patscherkofel, Sonnenkopf
+and Charmey stay out for now**, and their settings are not written: the reasons are in `after-release.md`.
+
+**Getting off partway must wait for an app release.** App v1.3.0 does not know it (it came with #688) and would tell the skier only to
+take the lift. Boarding partway is already used on a live map (Brigels). So there are two sets of copies: the full ones above, for after that
+release, and ones with boarding only, live since 2026-12-24: Aprica 08c81ea87401,
+Kopaonik d7963ac6b8d4, Hohenbogen efef866c821f, Kaprun 9c083ea4534b, Roccaraso 036b0fccaa06, Scopello 38c7e9251370.
+v1.3.0 counts the whole ride time for a lift boarded partway. Aletsch and Juwel are for getting off only, so they wait. **A rebuild from
+these settings has both, so it must not go live before that release either.** The list of copies that wait is `after-release.md`.
+
+How sure: Sonnenkopf, Patscherkofel and Charmey have the station by the resort's own words, its place only from our lines.
+
+Still open, with the stop likely but not shown by a source we may read:
+
+| Mountain | Lift | Runs | Why open |
+| --- | --- | --- | --- |
+| SkiWelt (`skiwelt`) | Salvistabahn 842240900 | Talabfahrt Itter 50592417, Kraftalmabfahrt 47679142 | two places 100 m apart; the resort's list names no stop |
+| Zermatt (`zermatt`) | Matterhorn Express 46715051; Riffelberg-Express 22337636 | Kuhbodmen 54070470; Schweigmatten 1390418643 | row 482; the timetable for 2026-27 names neither stop |
+| KitzSki (`kitzski`) | Bichlalmlift 331744508 | Bichlalm-Standard and -Süd | the resort's list names no stop |
+| Meiringen-Hasliberg (`meiringen-hasliberg`) | Wasserwendi - Käserstatt 30323849 | 31971903, 32653266 | the lift's own name has Lischen between its two ends; no map read |
+| Saas-Grund (`saas-grund`), Disentis (`bergbahnen-disentis`), Serfaus (`serfaus-fiss-ladis`), Hochficht (`hochficht-bohmerwald`), Reiteralm (`reiteralm`), Pitztal (`pitztaler-gletscher`), Ruka (`rukatunturi-ruka`), Leysin (`leysin`), Whiteface (`whiteface`) and the smaller ones | - | - | no map read yet |
+| Vail, Breckenridge, Attitash, Anzère | - | - | the resort's site refuses automated readers |
+
+No stop: Bormio (`bormio`), Pian dei Larici: the resort's map draws none. Arizona Snowbowl (`arizona-snowbowl`): its map draws none on the gondola.

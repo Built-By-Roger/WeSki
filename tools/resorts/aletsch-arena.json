@@ -155,6 +155,10 @@
  "building_places": "tagged",
  "building_places_note": "Bettmeralp, Riederalp and Fiescheralp are car-free villages where OpenStreetMap names almost every chalet and holiday flat (735 of 741 places on the 2026-12-22 build); only buildings tagged as a restaurant, hotel, shop or other place are kept.",
  "lift_unloading": {
+  "29330959": {
+   "at": [8.050426, 46.387977],
+   "why": "the resort lists run 18a \"Giltsteina von SB Blausee Mittelstation\" (aletscharena.ch, read 2026-12-24)"
+  },
   "467634284": {
    "at": [
     8.055895,
@@ -163,5 +167,6 @@
    "end": true,
    "why": "its only onward run (Läger) starts on the lift's line 27 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "rebuild_note": "2026-12-24: do not put a rebuild of this mountain live before the app release that knows getting off a lift partway (lift_unloading here; app v1.3.0 would only say to take the lift). See tools/bulk/after-release.md"
 }
