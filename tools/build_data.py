@@ -590,6 +590,8 @@ def main():
     def add_poi(name, kind, p):
         # "poi_names" {OpenStreetMap name: the resort's spelling} for places OpenStreetMap misspells
         name = cfg.get("poi_names", {}).get(name, name)
+        # "poi_kinds" {name on our map: kind} where OpenStreetMap has only a named building ("food" for a restaurant)
+        kind = cfg.get("poi_kinds", {}).get(name, kind)
         if name in cfg.get("skip_pois", []) and kind != "peak":
             return   # generic resort markers that duplicate the lodge/summit labels
         if poi_zone is not None and kind not in ("lift", "lifttop", "peak") and not poi_zone.contains(Point(p[0], p[1])):
