@@ -23,6 +23,12 @@ A drawn piece is a stopgap: at the rebuild, look in the extract first and take t
 | Alta – Snowbird | Lower Chip's (557342100) | 316 | confirmed, entry written | runs into the easy way at the tram base | 2026-27 map, snowbird.com |
 | Alta – Snowbird | Wilbere Cutoff (265142735) | 317 | confirmed, entry written | ends on Creek Road | same |
 | Alta – Snowbird | Miner's Road (994105784) | 414 | confirmed, entry written | goes on down to Creek Road, 81 m | same |
+| Alta – Snowbird | Old Same Place (9000000003) | 681 | not so, line too long | ends on Bass Highway; Creek Road starts at the tram base, not below this run | same, read again 2026-12-24 |
+| Alta – Snowbird | Old Hollywood (9000000004) | 682 | confirmed, needs a new line | comes down to Creek Road before Wilbere Cutoff | same |
+| Aprica | D1 (1125730337) | 683 | confirmed, at the rebuild | goes on to the link to B | winter map 01/21, apricaonline.com |
+| Val Thorens | Alpage (734896960) | 684 | confirmed, extract first | the blue Bruyères goes on from there | Les Menuires plan, les3vallees.com |
+| Hovden | Setesdølen (82568186) | | confirmed, piece to draw | joins Jasebakken, and both come down to Breiveskaret, 93 m | map of 17 December 2026, hovden.com |
+| Sugarbush | Way Back (32220999) | | confirmed, piece to draw | goes on to the edge of the open slow area at the Glen House, 110 m | interactive map linked by sugarbush.com, read 2026-12-24 |
 | Les Arcs | La Forêt (820205614) | 318 | confirmed, entry written | drawn without a break | Paradiski 2026-27 plan |
 | Les Arcs | Marmottes (970386255) | 319 | confirmed, entry written | drawn without a break, on to the front of Arc 1950 | same |
 | Les Arcs | Dou de l'Homme (1150161332) | | not shown | a 48 m stub | same |
@@ -268,3 +274,15 @@ From `reach-ne2.md`, 2026-12-23. Row numbers are those of `rebuild-queue.md`.
 | Taos, SilverStar, Gerlitzen, Crystal Mountain, Monte Pora, Saint-Luc, Cannon, Thredbo (Easy Rider T-Bar), Hochwang | no map we may open | |
 | Forêt Blanche (Caribou), Val d'Allos (L'Adret), San Martino, Kläppen (Örnen) | no map found on the resort's pages; the interactive maps of the first two were not looked at | |
 | Passo Stelvio, Arai, Las Araucarias, Marmolada | not rating-checked: left for later | |
+
+## Hosts that refuse us (2026-12-24)
+
+Read first, by the rule in `docs/LINE_ACCURACY.md`. Nothing else was fetched from them; do not try them again without a reason.
+
+| Host | Why |
+| --- | --- |
+| links.imagerelay.com | robots.txt closes everything |
+| tacky-rare-back.media.strapiapp.com (Taos' map file) | robots.txt answers 403 |
+| map.rosakhutor.ru | sends a web page instead of a robots.txt |
+| rosaski.com | sends on to rosakhutor.com, then rosakhutor.ru: not followed |
+| www.schweitzer.com | a browser check in front of robots.txt |
