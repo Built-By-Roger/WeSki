@@ -1,0 +1,29 @@
+{
+ "source": "the course map on k-hotaka.jp/ogna/, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "第4ゲレンデ": 2,
+  "ロマンス連絡コース": 0,
+  "トレーニングコース": 3,
+  "スラロームコース": 3,
+  "初心者迂回コース": 0,
+  "エキスパートコース": 3,
+  "ウェーデルンコース": 3,
+  "大沢コース": 2,
+  "ほたかスカイウェイ": 2,
+  "ロマンスコース": 0,
+  "第6ゲレンデ": 2,
+  "第5ゲレンデ": 2,
+  "初級者迂回コース": 0,
+  "第1ゲレンデ": 2
+ },
+ "way_ratings": {
+  "503122382": 2
+ },
+ "way_ratings_note": "by name; the other runs agree, or are harder here (スラローム stays black)",
+ "unconfirmed": {
+  "503122382": "the resort's map calls it 初級 (easy); kept red as a guess until a second reader confirms the easier rating"
+ },
+ "runs_note": "by name; the other runs agree, or are harder here (スラローム stays black)."
+}

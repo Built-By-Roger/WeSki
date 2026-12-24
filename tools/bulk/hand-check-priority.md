@@ -1249,8 +1249,9 @@ from the steepest down.
   easy, one of them without a guess mark), `sam-hakusan-ichirino`, `rldal-skisenter`, `trafoi`. From the resort's text only, still a guess:
   `pontechianale`.
 - **Read, live is right:** `kyowa-snow-park`, `winterwelt-rehefeld`, `zoblen-schattwald` (typed list, partial).
-- **No source we may read; one level harder as a guess:** heutal (1025470222 only), unterberg, liftanlagen-oberwilhams, mount-lyford-alpine,
-  groeck-speiereck, oi-qaragai, resort-sichuan-4bed4a, polytech, amihari-onsen, wakasa-hyonosen, stavtjorn, sunnmrsalpane, tanay, gausta-skisenter.
+- **No level for the run from the resort; one level harder as a guess.** Its own site was opened and gives none: heutal (1025470222 only), unterberg,
+  liftanlagen-oberwilhams, mount-lyford-alpine, groeck-speiereck, oi-qaragai, wakasa-hyonosen, sunnmrsalpane, gausta-skisenter. Its site refuses us:
+  amihari-onsen. No address known, so not read: resort-sichuan-4bed4a, polytech, stavtjorn.
   Limits: green over 20°, blue over 27° on the steepest 30 m, by 2° or more; or the limits for green in `steep-missed-ne2.md`. Großeck is only
   0.3° over; it was raised because the run may be part of red 1b.
 - **A guess made from steepness alone never closes the only easy way.** One exception: 30° or more on the steepest 30 m is raised even then,
@@ -1263,10 +1264,37 @@ from the steepest down.
   | `les-entremonts` | 204768478 | 349 m | blue | 27.9° | Prés |
   | `base-chunkurchak` | 322495809 | 265 m | green | 24.3° | Yellow |
   | `altay-alps` | 542759155 | 223 m | green | 22.5° | Старт to Карусель 1 |
-  | `altay-alps` | 542759161 | 744 m | green | 21.8° | Карусель 2 to Карусель 1 |
 
+- **Read later the same day, see the next section:** `tanay` and Altay's 542759161.
 - **For the rebuild:** Røldal: cut 543781547 at the junction at 960 m (above red, below green; the live copy has the cut). Ichirino: cut
   452826534 just after its second crossing under the gondola (above red, below green). Trafoi: 244924533 from the branch down. Valdres
   (`valdres-alpinsenter`): lift 665147909 is Fjellstølheisen (aurdal.no).
-- **Blue guesses of 15 to 27° with no source we may read, left as they are:** Leysin, Olos, Cerkno, Kartepe, Saint-Grée, Val d'Aveto, Rein, Sarn,
+- **Blue guesses of 15 to 27° without a level from the resort, left as they are** (what was opened and when: `own-site-opened.md`): Leysin, Olos, Cerkno, Kartepe, Saint-Grée, Val d'Aveto, Rein, Sarn,
   Vigla, Schuttannen, Saint-Cergue, Sonntag-Stein, Hagenberg, Radstadt, Rittner Horn, Zinkenlifte, Sainte-Anne, Schöneck, Fideriser Heuberge, Lecht.
+
+### Steep runs without a guess mark (2026-12-24)
+
+Green over 20° or blue over 27° on the steepest 30 m, no guess mark, on maps without a complete ratings file: 37 of 1,961 runs measured
+(226 maps). Six are settled by the resort (Sun Valley Dollar 3, Kyčerka 2, Yawata 191), four are at places that do not operate (Grand
+Sunpia 3, Divisadero). The other 27 were first judged by our terrain alone, before every resort's own site had been opened. That was a mistake: seven of
+those sites give the levels. The result now:
+
+- **Rated by the resort** (map or list, two readers, the second one blind), guess mark off: Owani 505918474 (black), Okutadami 627205978, Seymour 452859424
+  and Mt. T 503094305 (green), Nayoro 513101460 (green), Altay Alps 542759165 (red). Mt. T 503094297 and Megahira 451787833 are green at the resort too.
+- **Whole mountains read again for that reason:** `tanay` (14 of 19 runs were a level or two too easy; the lower part of run 4 is black, ours had it
+  green), `altay-alps`, `owani-onsen-international`, `nayoro-piyashiri` (513101457 is black). The live map was right at `mt-t`,
+  `hakusan-senjo-onsen-seymour` and `megahiraonsen-megahira`.
+- **No level from the resort, one level harder as a guess** (2° or more over, and not one short spike): Sun Valley Dollar Lombard Street 776091010 (22.4°,
+  56 m of it over the limit; not on the resort's list), Sirdal 48483670 (22.2°; the site is dead).
+- **No level from the resort, guess mark only** (under 2° over, or a spike of about 15 m). Site opened, none given: Gulmarg 1358174206, Oi-Qaragai 1583602229,
+  Sun Valley Dollar 776091021, Pontechianale 768080994. Site or its map closed to us: Edelweis 1019542401, Mount Hermon 95227416, Sainte-Anne 261281763,
+  Teton Pass 1213982827, Amihari 871516302, Vigla 170363057. Site dead: Raggal 132192463, Sirdal 339253228. No address known, not read: Sichuan
+  1524517520, Katashina 127637542 and 503126369.
+- **Nayoro Piyashiri 513101460 (green, 2,073 m):** 145 m below the top the line as drawn drops 40 m in 70 m (45°), over a real bank inside the area closed to
+  skiers. On the resort's map the run goes round it on the north side. Urgent row 835 in `rebuild-queue.md`.
+- **Altay Alps 542759157 and 542759156** are probably the green practice slope and a blue run; the match by place is not certain, so they keep the mark.
+- **Katashina Ogna Hotaka Snow** (武尊スキー場) had the address of another mountain in our config, `oguna-hotaka`. It is corrected there and taken out here. Its own
+  site was not found by one web search; whether it still operates is not known.
+
+**A guess mark counts in directions as one level harder** (`level()` in `src/routing.js`). So a mark alone can close a way, and raising a run
+that keeps its mark counts two levels. Compare ways with that rule, not with the drawn level `d` alone.

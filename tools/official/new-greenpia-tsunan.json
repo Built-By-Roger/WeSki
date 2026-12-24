@@ -1,0 +1,113 @@
+{
+ "source": "the resort's course map 2026-27 with its legend and the typed course page, new-greenpia.com, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "504563769": 1,
+  "504563770": 1,
+  "504563771": 1,
+  "504563767": 1,
+  "504563773": 1,
+  "226550602": 1,
+  "504563762": 3,
+  "504563763": 3,
+  "504563764": 3,
+  "504563765": 3,
+  "504563761": 3
+ },
+ "way_ratings_note": "read by place on a true plan by two readers, the second blind",
+ "runs_note": "Lift 1 is closed this season (lift repair) and サザンクロス is reached on foot only, not groomed",
+ "changes": [
+  {
+   "run": "",
+   "way": "504563769",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's course map 2026-27 with its legend and the typed course page, new-greenpia.com, read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by place on a true plan by two readers, the second blind: 初・中級, blue by our rule for Japan"
+  },
+  {
+   "run": "",
+   "way": "504563770",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's course map 2026-27 with its legend and the typed course page, new-greenpia.com, read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by place on a true plan by two readers, the second blind: 初・中級, blue by our rule for Japan"
+  },
+  {
+   "run": "",
+   "way": "504563771",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's course map 2026-27 with its legend and the typed course page, new-greenpia.com, read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by place on a true plan by two readers, the second blind: 初・中級, blue by our rule for Japan"
+  },
+  {
+   "run": "",
+   "way": "504563767",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's course map 2026-27 with its legend and the typed course page, new-greenpia.com, read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by place on a true plan by two readers, the second blind: 初・中級, blue by our rule for Japan"
+  },
+  {
+   "run": "",
+   "way": "504563773",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's course map 2026-27 with its legend and the typed course page, new-greenpia.com, read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by place on a true plan by two readers, the second blind: 初・中級, blue by our rule for Japan"
+  },
+  {
+   "run": "",
+   "way": "226550602",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's course map 2026-27 with its legend and the typed course page, new-greenpia.com, read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by place on a true plan by two readers, the second blind: 初・中級, blue by our rule for Japan"
+  },
+  {
+   "run": "",
+   "way": "504563762",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's course map 2026-27 with its legend and the typed course page, new-greenpia.com, read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by place on a true plan by two readers, the second blind: 中・上級, black by our rule for Japan"
+  },
+  {
+   "run": "",
+   "way": "504563764",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's course map 2026-27 with its legend and the typed course page, new-greenpia.com, read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by place on a true plan by two readers, the second blind: 中・上級, black by our rule for Japan"
+  },
+  {
+   "run": "",
+   "way": "504563763",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's course map 2026-27 with its legend and the typed course page, new-greenpia.com, read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "the slope beside lift 1: サザンクロス, 中・上級, is the only course the resort shows there. Which of our two lines is its line is not clear, so both take its level"
+  },
+  {
+   "run": "",
+   "way": "504563765",
+   "from": 0,
+   "to": 3,
+   "source": "the resort's course map 2026-27 with its legend and the typed course page, new-greenpia.com, read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "the slope beside lift 1: サザンクロス, 中・上級, is the only course the resort shows there. Which of our two lines is its line is not clear, so both take its level"
+  }
+ ]
+}

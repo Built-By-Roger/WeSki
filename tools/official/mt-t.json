@@ -1,0 +1,22 @@
+{
+ "source": "the resort's own page tanigawadake-joch.com/mt-t/conditions/ (map and typed list), read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "180888349": 2,
+  "503094297": 0,
+  "503094298": 3,
+  "503094299": 3,
+  "503094300": 3,
+  "503094301": 3,
+  "503094303": 3,
+  "503094304": 0,
+  "503094305": 0,
+  "503094470": 3,
+  "503094469": 3
+ },
+ "way_ratings_note": "by place on a true plan; two readers, the second blind; the live map agrees on all 11 runs",
+ "runs_note": "For the rebuild: the intermediate run beside the Takakurayama lift is missing on our map",
+ "changes": []
+}

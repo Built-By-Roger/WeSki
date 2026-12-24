@@ -1,0 +1,29 @@
+{
+ "source": "the resort's own map www.nayoro.co.jp/piyashiri/ and its typed run list (page /status/), read 2026-12-24; robots.txt answers 404",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "513101451": 0,
+  "513101459": 2,
+  "513101460": 0,
+  "513101453": 3,
+  "513101455": 3,
+  "513101456": 2,
+  "513101457": 3,
+  "513101458": 2
+ },
+ "way_ratings_note": "by place on a true plan and by number; two readers, the second blind",
+ "runs_note": "513101460 is course 9, then 2 and 3, all green. The line as drawn crosses a bank of 40 m (45 degrees) at the summit, inside the area closed to skiers; the run goes round it on the north side. Urgent row in tools/bulk/rebuild-queue.md",
+ "changes": [
+  {
+   "run": "",
+   "way": "513101457",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own map www.nayoro.co.jp/piyashiri/ and its typed run list (page /status/), read 2026-12-24; robots.txt answers 404",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind (course 4, typed intermediate and advanced, up to 30 degrees: the harder counts)"
+  }
+ ]
+}

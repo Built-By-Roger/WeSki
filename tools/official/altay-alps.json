@@ -1,0 +1,70 @@
+{
+ "source": "the resort's own page alps.altay.kz/worktime/ (typed table with levels, map without level colours), read 2026-12-24; robots.txt answers 404",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "partial": "542759158, 542759159 and 542759160 are the red Слалом, the black Могул and the red Фрирайд, but which is which could not be told; 542759155 is not settled either. All other runs were read",
+ "runs": {},
+ "way_ratings": {
+  "542759165": 2,
+  "542759156": 1,
+  "542759164": 1,
+  "542759157": 0,
+  "542759161": 1,
+  "542759166": 0,
+  "542759167": 1,
+  "542766997": 2
+ },
+ "way_ratings_note": "matched by place, length and drop; two readers, the second blind",
+ "runs_note": "542766997: its lower part is the blue Альпийский, ours stays red until the rebuild",
+ "unconfirmed": {
+  "542759156": "probably the blue run, the match by place is not certain",
+  "542759157": "probably the green practice slope, the match by place is not certain"
+ },
+ "changes": [
+  {
+   "run": "Профи",
+   "way": "542759165",
+   "from": 0,
+   "to": 2,
+   "source": "the resort's own page alps.altay.kz/worktime/ (typed table with levels, map without level colours), read 2026-12-24; robots.txt answers 404",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind"
+  },
+  {
+   "run": "",
+   "way": "542759164",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own page alps.altay.kz/worktime/ (typed table with levels, map without level colours), read 2026-12-24; robots.txt answers 404",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind"
+  },
+  {
+   "run": "",
+   "way": "542759167",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own page alps.altay.kz/worktime/ (typed table with levels, map without level colours), read 2026-12-24; robots.txt answers 404",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind"
+  },
+  {
+   "run": "Серпантин",
+   "way": "542759161",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own page alps.altay.kz/worktime/ (typed table with levels, map without level colours), read 2026-12-24; robots.txt answers 404",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind"
+  },
+  {
+   "run": "",
+   "way": "542759156",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own page alps.altay.kz/worktime/ (typed table with levels, map without level colours), read 2026-12-24; robots.txt answers 404",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind; probable, so it stays a guess"
+  }
+ ]
+}

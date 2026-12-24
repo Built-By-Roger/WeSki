@@ -1,25 +1,157 @@
 {
- "source": "no list from the resort read: none found that we may use",
+ "source": "the resort's own page tanay42.ru/mountains (map with levels and typed run list), read 2026-12-24; robots.txt open",
  "fetched": "2026-12-24",
  "scheme": "colour",
- "partial": "only the runs named here, raised one level as a guess because our terrain is far too steep for their colour. Replace this file when the resort's own list is read",
  "runs": {},
  "way_ratings": {
-  "98995238": 2
+  "98995223": 2,
+  "98995224": 2,
+  "98995225": 1,
+  "98995227": 2,
+  "98995233": 2,
+  "98995234": 1,
+  "98995238": 3,
+  "98995242": 2,
+  "98995245": 2,
+  "98995248": 1,
+  "98995250": 2,
+  "98995226": 2,
+  "98995230": 2,
+  "98995232": 3,
+  "98995255": 2,
+  "98995251": 2,
+  "98995257": 3,
+  "98995243": 0,
+  "181053807": 1
  },
- "way_ratings_note": "2026-12-24, our terrain only: tools/bulk/hand-check-priority.md",
- "unconfirmed": {
-  "98995238": "too steep for its colour (20.9 degrees over 30 m on our terrain); no resort source could be read"
- },
+ "way_ratings_note": "by place on a true plan and by number: 1 blue, 2 red, 3 red, 4 black, 5 red, 6 blue, 7 blue; two readers, the second blind",
+ "runs_note": "For the rebuild: 98995257 (54 m, black in OpenStreetMap) is red at the resort and stays black until then. 98995243: the lower 300 m are the green 8, the level of the top 170 m is not clear. The first 20 m below lift 1 lie on the red way 98995242 although blue run 1 starts there: the live copy moves that piece to run 1 (98995234). The names of lifts 2 and 3 look swapped",
  "changes": [
   {
    "run": "",
    "way": "98995238",
    "from": 0,
-   "to": 2,
-   "source": "our terrain",
+   "to": 3,
+   "source": "the resort's own page tanay42.ru/mountains (map with levels and typed run list), read 2026-12-24; robots.txt open",
    "date": "2026-12-24",
-   "method": "steepness, as a guess"
+   "method": "read by two readers, the second blind (4)"
+  },
+  {
+   "run": "",
+   "way": "98995232",
+   "from": 0,
+   "to": 3,
+   "source": "the resort's own page tanay42.ru/mountains (map with levels and typed run list), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind (4)"
+  },
+  {
+   "run": "",
+   "way": "98995233",
+   "from": 0,
+   "to": 2,
+   "source": "the resort's own page tanay42.ru/mountains (map with levels and typed run list), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind (2 or 3)"
+  },
+  {
+   "run": "",
+   "way": "98995242",
+   "from": 0,
+   "to": 2,
+   "source": "the resort's own page tanay42.ru/mountains (map with levels and typed run list), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind (2 or 3)"
+  },
+  {
+   "run": "",
+   "way": "98995223",
+   "from": 0,
+   "to": 2,
+   "source": "the resort's own page tanay42.ru/mountains (map with levels and typed run list), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind (2 or 3)"
+  },
+  {
+   "run": "",
+   "way": "98995230",
+   "from": 0,
+   "to": 2,
+   "source": "the resort's own page tanay42.ru/mountains (map with levels and typed run list), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind (2 or 3)"
+  },
+  {
+   "run": "",
+   "way": "98995255",
+   "from": 0,
+   "to": 2,
+   "source": "the resort's own page tanay42.ru/mountains (map with levels and typed run list), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind (2 or 3)"
+  },
+  {
+   "run": "",
+   "way": "98995250",
+   "from": 0,
+   "to": 2,
+   "source": "the resort's own page tanay42.ru/mountains (map with levels and typed run list), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind (5)"
+  },
+  {
+   "run": "",
+   "way": "98995226",
+   "from": 0,
+   "to": 2,
+   "source": "the resort's own page tanay42.ru/mountains (map with levels and typed run list), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind (5)"
+  },
+  {
+   "run": "",
+   "way": "98995251",
+   "from": 0,
+   "to": 2,
+   "source": "the resort's own page tanay42.ru/mountains (map with levels and typed run list), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind (link without a number)"
+  },
+  {
+   "run": "",
+   "way": "98995234",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own page tanay42.ru/mountains (map with levels and typed run list), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind (1)"
+  },
+  {
+   "run": "",
+   "way": "181053807",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own page tanay42.ru/mountains (map with levels and typed run list), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind (1)"
+  },
+  {
+   "run": "",
+   "way": "98995225",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own page tanay42.ru/mountains (map with levels and typed run list), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind (6)"
+  },
+  {
+   "run": "",
+   "way": "98995248",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own page tanay42.ru/mountains (map with levels and typed run list), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind (7)"
   }
  ]
 }

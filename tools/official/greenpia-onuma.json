@@ -1,0 +1,84 @@
+{
+ "source": "the resort's course map (map_26.pdf, www.gp-onuma.com/winter/), read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "partial": "the runs named here; 506240691 and 506240693 were not matched for sure",
+ "runs": {},
+ "way_ratings": {
+  "506240690": 3,
+  "506240689": 3,
+  "506240699": 1,
+  "506240698": 1,
+  "506240697": 1,
+  "506240696": 1,
+  "506240694": 1,
+  "506240692": 0
+ },
+ "way_ratings_note": "read by place on a true plan by two readers, the second blind",
+ "runs_note": "506240692 is ロマンス, 初級. Its lower end is shared with パノラマ, 初・中級",
+ "changes": [
+  {
+   "run": "",
+   "way": "506240690",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's course map (map_26.pdf, www.gp-onuma.com/winter/), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by place on a true plan by two readers, the second blind: 中・上級, black by our rule for Japan"
+  },
+  {
+   "run": "",
+   "way": "506240689",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's course map (map_26.pdf, www.gp-onuma.com/winter/), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by place on a true plan by two readers, the second blind: 中・上級, black by our rule for Japan; the place is probable"
+  },
+  {
+   "run": "",
+   "way": "506240699",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's course map (map_26.pdf, www.gp-onuma.com/winter/), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by place on a true plan by two readers, the second blind: 初・中級, blue by our rule for Japan"
+  },
+  {
+   "run": "",
+   "way": "506240698",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's course map (map_26.pdf, www.gp-onuma.com/winter/), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by place on a true plan by two readers, the second blind: 初・中級, blue by our rule for Japan"
+  },
+  {
+   "run": "",
+   "way": "506240697",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's course map (map_26.pdf, www.gp-onuma.com/winter/), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by place on a true plan by two readers, the second blind: 初・中級, blue by our rule for Japan"
+  },
+  {
+   "run": "",
+   "way": "506240696",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's course map (map_26.pdf, www.gp-onuma.com/winter/), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by place on a true plan by two readers, the second blind: 初・中級, blue by our rule for Japan"
+  },
+  {
+   "run": "",
+   "way": "506240694",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's course map (map_26.pdf, www.gp-onuma.com/winter/), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by place on a true plan by two readers, the second blind: 初・中級, blue by our rule for Japan"
+  }
+ ]
+}

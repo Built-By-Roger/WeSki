@@ -1,0 +1,21 @@
+{
+ "source": "the resort's own page www.megahira.co.jp/ski/map/ (map and typed list), read 2026-12-24; robots.txt answers 404",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "451787830": 2,
+  "451787831": 2,
+  "451787839": 0,
+  "451787840": 0,
+  "451787842": 2,
+  "451787829": 3,
+  "451787832": 2,
+  "451787833": 0,
+  "451787838": 3,
+  "451787843": 0
+ },
+ "way_ratings_note": "by place on a true plan; two readers, the second blind; the live map agrees with every colour on the map",
+ "runs_note": "451787830 and 451787831 (Center 2300 Top, up to 19 degrees) stay red: the typed list gives 上級/中級 for the whole course, but the map's own panel for exactly this piece shows intermediate. The Sky course (upper part of 451787832) is typed for all levels and drawn red. Missing on our map: the Sky and Family lifts and the Family slope; the Challenge lift is 817 m at the resort, ours 570 m",
+ "changes": []
+}

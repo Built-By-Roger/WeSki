@@ -1,0 +1,22 @@
+{
+ "source": "the resort's map on ljoslandinfo.no/skisenter, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "partial": "only the run named here; the others show no difference but were not matched one by one",
+ "runs": {},
+ "way_ratings": {
+  "575029299": 2
+ },
+ "way_ratings_note": "read by place on a true plan by two readers, the second blind",
+ "changes": [
+  {
+   "run": "",
+   "way": "575029299",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's map on ljoslandinfo.no/skisenter, read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by place on a true plan by two readers, the second blind"
+  }
+ ]
+}
