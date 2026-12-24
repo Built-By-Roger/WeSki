@@ -22,7 +22,7 @@
   "Cairn": 1,
   "Campagnols": 0,
   "Cascades": 3,
-  "Chalets": 0,
+  "Chalets": 1,
   "Chamois": 1,
   "Chardons": 2,
   "Chasse": 2,
@@ -38,7 +38,7 @@
   "Cristaux": 3,
   "Croissant": 2,
   "Cumin": 1,
-  "Dalles": 0,
+  "Dalles": 1,
   "Espace Junior": 0,
   "Face Nord": 1,
   "Falaise": 2,
@@ -130,7 +130,7 @@
   "329967630": 1,
   "47586797": 1
  },
- "way_ratings_note": "329967630 Accès UCPA: blue on the 3 Vallées live list (read 2026-12-24), green on ours; same level. 47586797: the blue line from the 3 Vallées, Pionniers and Plein Sud stations into Plein Sud.",
+ "way_ratings_note": "329967630 Accès UCPA: blue on the 3 Vallées live list (read 2026-12-24), green on ours; same level. 47586797: the blue line from the 3 Vallées, Pionniers and Plein Sud stations into Plein Sud. Chalets and Dalles were read green by hand in November; both the live list and the map plan-val-thorens.pdf (looked at again 2026-12-24) have them blue.",
  "changes": [
   {
    "run": "Plein Sud",
@@ -140,6 +140,42 @@
    "source": "Val Thorens piste map (les3vallees.com, plan-val-thorens.pdf), read 2026-12-24",
    "date": "2026-12-24",
    "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  },
+  {
+   "run": "Chalets",
+   "way": "27587219",
+   "from": 0,
+   "to": 1,
+   "source": "the 3 Vallées live list (www.les3vallees.com, live, ouverture des pistes), read 2026-12-24: blue; the resort's map plan-val-thorens.pdf draws it blue",
+   "date": "2026-12-24",
+   "method": "by name and place"
+  },
+  {
+   "run": "Dalles",
+   "way": "104720148",
+   "from": 0,
+   "to": 1,
+   "source": "the 3 Vallées live list (www.les3vallees.com, live, ouverture des pistes), read 2026-12-24: blue; the resort's map plan-val-thorens.pdf draws it blue",
+   "date": "2026-12-24",
+   "method": "by name and place"
+  },
+  {
+   "run": "Accès UCPA",
+   "way": "329967630",
+   "from": 0,
+   "to": 1,
+   "source": "the 3 Vallées live list (www.les3vallees.com, live, ouverture des pistes), read 2026-12-24: blue",
+   "date": "2026-12-24",
+   "method": "by name and place"
+  },
+  {
+   "run": "Peyron",
+   "way": "31091965",
+   "from": 2,
+   "to": 1,
+   "source": "the 3 Vallées live list (www.les3vallees.com, live, ouverture des pistes), read 2026-12-24: blue; the Orelle map plan-orelle.pdf draws it blue",
+   "date": "2026-12-24",
+   "method": "by name and place"
   }
  ],
  "unconfirmed": {
