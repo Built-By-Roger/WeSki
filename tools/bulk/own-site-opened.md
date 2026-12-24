@@ -38,7 +38,7 @@ The web address is the one in `tools/resorts/<id>.json`. A run may be raised for
 | Maple Ski Ridge (`maple-ridge`) | www.mapleskiridge.com/ | none | 2026-12-24 | opened, no levels | no level per run found |
 | Minenohara Kogen (`minenohara-kogen`) | minenoharakogen.com/ | none | 2026-12-24 | levels read | read by the aerial session, live already |
 | Mount Dobson Ski Field (`mount-dobson-field`) | mtdobson.co.nz | none | 2026-12-24 | levels read | no run needs to be harder |
-| New Greenpia Tsunan (`new-greenpia-tsunan`) | www.new-greenpia.com/ | none | 2026-12-24 | levels read | three classes at the resort, ours follow them; not changed |
+| New Greenpia Tsunan (`new-greenpia-tsunan`) | www.new-greenpia.com/ | complete | 2026-12-24 | levels read | initially left as it was; then by the rule for ranges: green to blue, red to black, and 504563765 green to black; copy made |
 | Novinki (`novinki`) | www.novinki-nn.ru/ | none | 2026-12-24 | opened, no levels | no level per run found |
 | Nový Hrozenkov - Vranča (`novy-hrozenkov-vranca`) | www.vranca.cz/ | none | 2026-12-24 | refused |
 | Nowa Osada (`nowa-osada`) | www.nowaosada.pl/ | partial | 2026-12-24 | levels read | two runs red; copy made |
