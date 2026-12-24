@@ -295,3 +295,10 @@ v1.3.0, green and blue: 64 instead of 68, otherwise the same.
 Green: three trips from the top of the tram (to Shedhorn top, Dakota base and top) get 78 to 1,415 m more above green, all of it blue; before, they
 went over black and double black. They take 52 to 67 minutes longer. 79 trips ride down at green, blue and black, 1 at expert.
 v1.3.0, green: the same three.
+
+## Arosa Lenzerheide: nine lifts (copy fb0e2ba6fd0a, base c56a6ec082f2)
+
+The resort's winter sports report (arosalenzerheide.swiss, one page for Arosa and one for Lenzerheide, read 2026-12-24) prints a last ride down
+("Letzte Talfahrt") for Weisshornbahn 1 and 2, Rothorn 1, Heidbüel, Urdenfürggli, Motta, Heimberg, Scalottas and Tgantieni.
+8,372 trips between lift ends at each level: none lost. Green: 555 trips take more than 5 minutes longer (up to 26) and have 193 to 2,526 m less
+ground above the level. 16 trips show 1 m more (rounding, accepted). About 119 trips ride down where one could ski (#803).

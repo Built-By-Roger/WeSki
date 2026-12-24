@@ -12,8 +12,8 @@
  },
  "feed": [],
  "ratings": {
-  "source": "Sundance 2025 trail map (skimap.org map 42894, the resort's own map), rated by line and label colour, read by hand from enlarged crops, 2026-11-23",
-  "fetched": "2026-12-22"
+  "source": "Sundance 2025 trail map (skimap.org map 42894, the resort's own map), rated by line and label colour, read by hand from enlarged crops, 2026-11-23; compared 2026-12-24 with the trail list on Sundance's own Mountain Report page (www.sundanceresort.com/mountain-report/, 86 trails)",
+  "fetched": "2026-12-24"
  },
  "osm": {
   "built": "2026-12-22"
@@ -26,8 +26,8 @@
   "source": "naip"
  },
  "hand_check": {
-  "date": "2026-12-22",
-  "note": null
+  "date": "2026-12-24",
+  "note": "Levels compared run by run with the trail list on Sundance's own Mountain Report page (www.sundanceresort.com/mountain-report/, 86 trails): 86 trails; no level changed, three marks off."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
