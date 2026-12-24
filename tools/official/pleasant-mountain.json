@@ -24,7 +24,7 @@
   "The Vain": 1,
   "Cooley's": 2,
   "The Gut": 2,
-  "Poacher's Paradise": 2,
+  "Poacher's Paradise": 3,
   "Tycoon": 2,
   "Wizard": 1,
   "Lower Kancamagus": 1,
@@ -120,6 +120,16 @@
     "date": "2026-12-20",
     "to": 1
    }
+  },
+  {
+   "run": "Poacher's Paradise",
+   "way": "199827046",
+   "from": 2,
+   "to": 3,
+   "source": "expert (double black) on the resort's trail report (2026-12-24); one black diamond on the 2025-26 trail map",
+   "date": "2026-12-24",
+   "method": "the resort's typed list, matched by name, the map says otherwise: the harder one is shown"
   }
- ]
+ ],
+ "list_check": "2026-12-24: every shown run compared with the resort's trail report (www.pleasantmountain.com/mountain-report, 46 entries with levels). Poacher's Paradise raised to the list's double black; everything else agrees."
 }
