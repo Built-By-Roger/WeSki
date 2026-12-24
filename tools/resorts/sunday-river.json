@@ -81,5 +81,21 @@
  "extra_note": "Starwood, Starstruck and Hollywood are tree glades the trail map shows between two runs; they are drawn down the middle of those runs (Starburst and Starlight; Moonstruck and Starburst; Top Gun and Agony). Cutoff joins Wildfire to Cascades as on the map. iCaramba! is split in half into Upper and Lower Caramba (the split point is a guess).",
  "rename": {
   "Gould Acadmey Surface Lift": "Gould Academy Surface Lift"
+ },
+ "way_names": {
+  "199371371": "Upper Tempest",
+  "199375040": "Lower Tempest",
+  "199384585": "Upper Downdraft",
+  "199384576": "Lower Downdraft",
+  "1497470011": "Broadway Connection"
+ },
+ "poi_names": {
+  "North Peak Lodge": "Peak Lodge"
+ },
+ "isolated_lifts": [
+  "Gould Academy Surface Lift"
+ ],
+ "isolated_notes": {
+  "Gould Academy Surface Lift": "race training only: the resort's interactive map says 'Access is limited to Gould Academy program participants' (2026-12-24). Directions must not ride it; the live copy has no ride for it in the network"
  }
 }
