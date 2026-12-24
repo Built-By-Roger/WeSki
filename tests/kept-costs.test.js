@@ -27,7 +27,7 @@ describe('what directions keep between questions', () => {
       ok += kept.ok;
     }
     expect(ok).toBeGreaterThan(20);
-  });
+  }, 30_000);   // two new routers for each of 48 questions: over 3 s on GitHub's machines
 
   it('looks again for a way on inside the limit, without what the first look kept', () => {
     // from the place (0) a steep 40 m join and "Home" to the lift (2), or the long green way round
