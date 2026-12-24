@@ -157,3 +157,9 @@ short double black piece, 50 and 41 m), Saas-Fee Waldweg 37273694.
 | `kicking-horse`, `mount-hotham` | Double Header 165807657, CSIR 778995541 | – | 193, 260 m | – | – | no: gains about 65 m of run |
 | `fellhorn-kanzelwand` | Bierenwangpiste | – | none: 20° | – | – | no |
 | `saalbach`, `saas-almagell-furggstalden-heidbodme` | – | – | the live map has no such walk | – | – | no |
+
+## Compared with ne1's list (run ends with no way on to a lift, 2026-12-24)
+
+Compared by way number: no gap is on both lists. ne1 keeps Telluride 1055162330 and 1055162331 → 1240043836, Alta 776839661 → 564199052, Nassfeld (row 488)
+and SilverStar (row 441). The runs those lead to are all reached some other way, so they are not on this list. The same hidden pieces show up from both
+sides only at Mount Washington (unnamed 1376658296) and at Whistler's Ruby Bowl 461517642; both are left as they are here.
