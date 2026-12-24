@@ -13,7 +13,7 @@
   "Bear Glade": 2,
   "Bodacious": 1,
   "Bodacious Pitch": 2,
-  "Bominable": 1,
+  "Bominable": 0,
   "C-4": 2,
   "Charisma": 2,
   "Corkscrew": 1,
@@ -96,7 +96,17 @@
   "Upper Domingo": 2,
   "Upper El Sol": 2
  },
- "changes": [],
+ "changes": [
+  {
+   "run": "Bominable",
+   "way": "1317300472",
+   "from": 1,
+   "to": 0,
+   "source": "green on the resort's trail status list (2026-12-24) and on its 2026-27 trail map; at most 6 degrees over 30 m",
+   "date": "2026-12-24",
+   "method": "the resort's typed list, matched by name and by the resort's map"
+  }
+ ],
  "blue_black": [],
  "not_runs": {
   "Liberation Park": "terrain park",
@@ -176,9 +186,6 @@
    "kind": "not_on_map"
   }
  },
- "kept_harder": {
-  "Bominable": "the 2026-27 trail map labels it green (checked again on an enlarged crop 2026-12-22: a green label, no blue); OpenStreetMap says blue. Only one resort source names it (the trail map; skimap.org's copy is the same file), so the harder rating is kept until the resort's trail status list confirms green"
- },
  "notes_2026_12_22": {
   "Grouse Blitz": "a short black connector under the 10,500 ft label at the Rake's Rider top, plain label with no symbol, rated by its black line. OpenStreetMap has no way by that name; the line drawn for it 2026-12-22 (extra_trails) lies on OpenStreetMap's short Hell's Bells piece at the Rake's Rider top (way 1352385828), which now carries both names (both black). The unnamed black way 800290552 lies above the Lift #3 bottom, and 'Rakes Rider Gully Cut' (1469348586) runs beside the Lift #3 bottom, so neither is where the map draws Grouse Blitz; both keep their ratings",
   "Hell's Gate": "glade between Turbulence and Grouse Blitz, double diamond on the map, and named as Most Difficult, use extra caution on the Mountain Stats page; not in OpenStreetMap, drawn 2026-12-22 as an approximate glade line (extra_trails)",
@@ -188,5 +195,6 @@
   "Corkscrew": "the trail map labels Corkscrew on the line below the Gusto Grande / Lower Bodacious junction down to Lower Domingo; OpenStreetMap draws that stretch as the end of Gusto Grande, which now carries both names (both blue)",
   "Lift #2": "hidden with two resort sources (trail map and Mountain Stats page). Exhibition and Park Avenue are still reached from Old Bo' and Ridge Run",
   "The Steeps": "the trail map draws it from the Gully Cut-Off and Alley junction past the Lift #3 bottom to the Rake's Rider top; OpenStreetMap draws that stretch as the top of Hell's Bells, which now carries both names (blue and black: the stretch takes the harder)"
- }
+ },
+ "list_check": "2026-12-24: every shown run compared with the resort's trail status list (www.angelfireresort.com/trail-and-lift-status/, 93 runs with levels); nothing here is easier than the list. Bominable made green: list and trail map agree. Kept harder than the list, because the trail map prints them blue: Lower Bodacious, Gully Cut-Off."
 }

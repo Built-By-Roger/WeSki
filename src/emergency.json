@@ -1178,7 +1178,11 @@
   },
   "black-mountain": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "603-383-4491",
+   "tel": "+16033834491",
+   "label": "Ski patrol",
+   "source": "https://www.blackmt.com/conditions",
+   "checked": "2026-12-24"
   },
   "black-mountain-of-maine": {
    "country": "US",
@@ -5929,7 +5933,12 @@
   },
   "three-summits": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "425-434-6794",
+   "tel": "+14254346794",
+   "label": "Ski patrol",
+   "hours": "During operating hours",
+   "source": "https://www.summitatsnoqualmie.com/trail-maps",
+   "checked": "2026-12-24"
   },
   "thunder-ridge": {
    "country": "US",
