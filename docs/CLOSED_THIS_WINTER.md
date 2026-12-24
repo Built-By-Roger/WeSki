@@ -1,0 +1,43 @@
+# Hidden for this winter only
+
+Lifts and runs that the app hides because the resort says they are closed in winter 2026-27. They are not gone: from
+**October 2027** look at each resort's own site again (robots.txt first), and bring back what runs again.
+
+**To bring one back:** remove its entry (`drop_ways` in `tools/resorts/<id>.json`, or `hide` in
+`tools/official/<id>.json`), take `hide` off the same lifts and runs in a copy of the live map, run
+`node tools/check_lost_runs.mjs`, and send the copy to the preview. Then delete the row here. If it is still closed,
+change the season in the row and in the reason.
+
+**To add one:** write the reason in the config as "this winter (2026-27) only, bring it back afterwards: ..." and add a
+row here. `tools/test_closed_this_winter.py` fails when a config says so and its mountain has no row.
+
+## Closed for the winter
+
+| Mountain | Hidden | Why, and where the resort says so |
+| --- | --- | --- |
+| 365 Imajo (`365-imajo-365`) | two lifts 452644579, 452644580 and runs 452644566 to 452644573, all eight numbers | the course map calls the area 今季休業エリア (closed this season); two lifts and three courses run (imajyo365.jp, read 2026-12-24) |
+| Aspen Mountain (`aspen-mountain`) | E. 5th Ave 423694108, Norway 423694115 and 1049271290, Normandy 423698157, Lower Corkscrew 423700004 | inside "Closed area. Homeowner access. No entry. Winter season 26.27" on the 2026-27 trail map (aspensnowmass.com, read 2026-12-23). Look again when the 2027-28 map is out |
+| Brigels (`brigels-waltensburg-andiast-brigels-walt`) | chair Crest Falla - La Cauma 22920533 | closed for the whole winter |
+| Charmant Hiuchi (`charmant-hiuchi-snow`) | 第3ペア 455174787 | does not run in winter (charmant-hiuchi.jp/gelande/, read 2026-12-24) |
+| Familienparadies Kranzberg (`familienparadies-kranzberg`) | Wildenseelift 29901119, Gipfellift 29901121, and runs 30025106, 30025107, 30025108, 30027900, 30027980, 113281751, 113281764, 113281765, 113281775, 1060300543 | the two lifts do not run (resort's own site, read 2026-12-24) |
+| GALA Yuzawa (`gala-yuzawa-snow`) | lifts Waggonette 504457839 and Landau 504457840; runs 226377165, 504457821, 504457822, 504457824, 504457838, 1235764611 | the southern area is closed for the whole winter (gala.co.jp) |
+| Jeunesse Kurikoma (`jeunesse-kurikoma`) | 第4クワッドリフト 505797389 and runs 505797381, 505797382, 505797383 | 休止中 (not running) on the course map, slope no entry (www.jeunesse-ski.com, read 2026-12-24) |
+| Les Grands Montets (`les-grands-montets`) | runs from the top station: 218454353, 244280952, 244281102, 311743620, 377312006, 860901464, 1365539613, 1434833522, 1434833523 | the summit cable car is being rebuilt (2026-27 map). It may take more than one winter |
+| Lus-la-Jarjatte (`lus-la-jarjatte`) | lifts Aiguilles 213210779 and Champ Tondu 2 213210776; runs 213210773, 213210774, 213210780, 213210782, 213210783, 213210785 | not on the list of lifts for this winter (lesstationsdeladrome.fr, read 2026-12-22; drome-cestmanature.com, 2026-12-11) |
+| Sanlaiva (`sanlaiva`) | 第2リフト 506287023; runs Dynamic 506287012, Panorama 506287013 and the short piece to the lift 506287007 | courses 1 and 2 and one lift 休止 (sanlaiva.com/gerende, read 2026-12-24) |
+| Winghills Shiratori (`winghills-shiratori`) | ペアリフト 452691964 | no operation planned this season (winghills.net, read 2026-12-24) |
+| Yongpyong (`yongpyong`) | runs Rainbow II 533260311, Silver 533239979, New Gold 533196096 | not open in the 2026-27 season. Of Rainbow II only the upper part is closed |
+| Yuzawa Kogen (`yuzawa-kogen`) | Landau 504457840, the ropeway to GALA | closed for the winter (gala.co.jp, notice of 2026-09-15, read 2026-12-23) |
+
+## Opens during the winter
+
+| Mountain | Hidden | When |
+| --- | --- | --- |
+| Cerler (`aramon-cerler`) | the new gondola Benasque - Cerler 1503685096 | OpenStreetMap gives 18 January 2027. Look at the resort's snow report from that day |
+
+## Closed for longer: ask again next autumn too
+
+| Mountain | Hidden | Why |
+| --- | --- | --- |
+| Vivaldi Park (`vivaldi-park-skiworld`) | slope Rock 996683268 and its lift 1427700386 | not operated since the 2024/25 season (the resort's slope list, read 2026-12-24) |
+| Okushiga Kogen (`shiga-kogen-okushiga-kogen`) | 第6ペア 92190497 and the link to it 781604538 | the resort says lift 6 does not run, and its course map leaves it out (read 2026-12-24) |

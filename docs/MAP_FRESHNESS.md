@@ -97,6 +97,7 @@ decides. Run it yourself without writing the issue: `python3 tools/freshness_det
   maps live: the controller session does that."
 - **Back on the queue:** any new OpenStreetMap edit after the build, a newer trail map, a feed change, a skier report
   after the check, or the next season.
+- **Each autumn:** go through `docs/CLOSED_THIS_WINTER.md` first: what was hidden for one winter only comes back.
 - **Pace:** a full pass of 1,343 mountains at 10 mountains per session per day takes about 45 days with three
   sessions (arithmetic, not measured). Big resorts take longer and small ones less; the queue puts the big ones first.
 
