@@ -57,5 +57,15 @@
  ],
  "links_notes": {
   "Luftseilbahn Sörenberg-Brienzer Rothorn (top) -> Eisee - Brienzer Rothorn (top)": "the cable car's top station on the Brienzer Rothorn ridge is about 350 m along the ridge from the top of the Eisee chair; skiers walk between them (2284 m and 2258 m)"
+ },
+ "lift_unloading": {
+  "263229303": {
+   "at": [
+    8.01847,
+    46.804007
+   ],
+   "end": true,
+   "why": "its onward runs (run 263229301, run 784508753, run 905199381) all start on the lift's line 29 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

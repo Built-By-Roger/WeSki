@@ -97,5 +97,31 @@
   "1576731368": "not a public piste: missing from the resort's own list, and a temporary training piste on its 2026/27 map (checked 2026-12-22)",
   "1576731371": "not a public piste: missing from the resort's own list, and a temporary training piste on its 2026/27 map (checked 2026-12-22)",
   "1576731370": "not a public piste: missing from the resort's own list, and a temporary training piste on its 2026/27 map (checked 2026-12-22)"
+ },
+ "lift_unloading": {
+  "30816317": {
+   "at": [
+    10.996454,
+    46.937767
+   ],
+   "end": true,
+   "why": "its onward runs (Gaislachalm, 2) all start on the lift's line 30 m before the end wheel; read from the lines only, not from the resort's map"
+  },
+  "44044858": {
+   "at": [
+    10.920157,
+    46.917101
+   ],
+   "end": true,
+   "why": "its only onward run (39) starts on the lift's line 64 m before the end wheel; read from the lines only, not from the resort's map"
+  },
+  "348445004": {
+   "at": [
+    10.999281,
+    46.962264
+   ],
+   "end": true,
+   "why": "its only onward run (50) starts on the lift's line 53 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

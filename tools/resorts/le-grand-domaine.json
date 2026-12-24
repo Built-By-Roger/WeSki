@@ -90,5 +90,15 @@
  "way_names": {
   "47512339": "La Longchamp"
  },
- "way_names_note": "2026-12-21, from the resort's 2026-27 map (dsv-plandespistes-rectoverso.pdf): the blue from the Frêne chair bottom to the Mollaret chair bottom, which OpenStreetMap names Le Mollaret, is the map's longchamp (bulletin La Longchamp, blue); the map's le mollaret is the blue beside the Mollaret chair"
+ "way_names_note": "2026-12-21, from the resort's 2026-27 map (dsv-plandespistes-rectoverso.pdf): the blue from the Frêne chair bottom to the Mollaret chair bottom, which OpenStreetMap names Le Mollaret, is the map's longchamp (bulletin La Longchamp, blue); the map's le mollaret is the blue beside the Mollaret chair",
+ "lift_unloading": {
+  "320462889": {
+   "at": [
+    6.414088,
+    45.44164
+   ],
+   "end": true,
+   "why": "its only onward run (run 1014351723) starts on the lift's line 27 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ }
 }

@@ -39,5 +39,15 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "lift_unloading": {
+  "51378852": {
+   "at": [
+    15.000635,
+    46.829178
+   ],
+   "end": true,
+   "why": "its onward runs (Schneeloch II, Waldabfahrt) all start on the lift's line 64 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

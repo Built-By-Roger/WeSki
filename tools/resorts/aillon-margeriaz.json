@@ -39,5 +39,15 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "lift_unloading": {
+  "29151096": {
+   "at": [
+    6.036621,
+    45.637726
+   ],
+   "end": true,
+   "why": "its only onward run (L'Aigle) starts on the lift's line 62 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

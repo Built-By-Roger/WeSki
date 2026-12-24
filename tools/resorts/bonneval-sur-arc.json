@@ -39,5 +39,23 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "lift_unloading": {
+  "25667389": {
+   "at": [
+    7.071722,
+    45.362945
+   ],
+   "end": true,
+   "why": "its onward runs (Bergeronnette, Chardonneret, Circaète, Boarder cross) all start on the lift's line 29 m before the end wheel; read from the lines only, not from the resort's map"
+  },
+  "103011353": {
+   "at": [
+    7.051735,
+    45.373972
+   ],
+   "end": true,
+   "why": "its onward runs (Corneille, Mésange) all start on the lift's line 26 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

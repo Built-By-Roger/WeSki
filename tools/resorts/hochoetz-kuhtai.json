@@ -88,5 +88,23 @@
   "Zirbenlift": "Hochoetz sector: the western part of the ski area above Oetz, about 4 km of mountain from the Kühtai sector; no lift or run on the map joins the two, so each is its own set of lifts",
   "Ötzilift": "Hochoetz sector: the western part of the ski area above Oetz, about 4 km of mountain from the Kühtai sector; no lift or run on the map joins the two, so each is its own set of lifts"
  },
- "combined_note": "One map for the Hochoetz-Kühtai ski area (the resort's own name): the Hochoetz sector near Oetz and the Kühtai sector, which are separate parts with no lift or run between them. The smaller Kühtai-only map is held as a duplicate."
+ "combined_note": "One map for the Hochoetz-Kühtai ski area (the resort's own name): the Hochoetz sector near Oetz and the Kühtai sector, which are separate parts with no lift or run between them. The smaller Kühtai-only map is held as a duplicate.",
+ "lift_unloading": {
+  "23362771": {
+   "at": [
+    11.012208,
+    47.227468
+   ],
+   "end": true,
+   "why": "its only onward run (Schwarzmoos) starts on the lift's line 60 m before the end wheel; read from the lines only, not from the resort's map"
+  },
+  "23362773": {
+   "at": [
+    11.013545,
+    47.21454
+   ],
+   "end": true,
+   "why": "its only onward run (Sonnenlift Skiweg) starts on the lift's line 114 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ }
 }

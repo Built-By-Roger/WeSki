@@ -37,5 +37,15 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "lift_unloading": {
+  "48055838": {
+   "at": [
+    13.534741,
+    47.338501
+   ],
+   "end": true,
+   "why": "its onward runs (Hinterfagerabfahrt, Atomic Teststrecke) all start on the lift's line 57 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }
