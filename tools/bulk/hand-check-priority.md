@@ -450,7 +450,7 @@ runs or more; the other 491 follow by size. "Not looked for yet" means nobody ha
 | 1 | Sunday River (`sunday-river`) | 137 | yes: Mountain Report page; compared 2026-12-24 |
 | 2 | Sugarloaf (`sugarloaf`) | 154 | yes: Mountain Report page; compared 2026-12-24 |
 | 3 | Big Sky (`big-sky`) | 336 | not looked for yet |
-| 4 | Lake Louise (`lake-louise`) | 161 | yes: trail report, mtnpowder feed 74 |
+| 4 | Lake Louise (`lake-louise`) | 161 | yes: status.skilouise.com, 171 runs; compared 2026-12-24: 3 raised, 1 kept harder |
 | 5 | Arosa Lenzerheide (`arosa-lenzerheide`) | 146 | not looked for yet |
 | 6 | Alpe d'Huez (`alpe-d-huez-grand-domaine`) | 135 | not looked for yet |
 | 7 | Mt. Hood Meadows (`mt-hood-meadows`) | 134 | not looked for yet |
@@ -474,7 +474,7 @@ runs or more; the other 491 follow by size. "Not looked for yet" means nobody ha
 | 25 | Silver Mountain (`silver-mountain`) | 75 | not looked for yet |
 | 26 | Three Summits (`three-summits`) | 74 | not looked for yet |
 | 27 | Sundance (`sundance`) | 71 | not looked for yet |
-| 28 | Revelstoke Mountain (`revelstoke-mountain`) | 71 | yes: trail report, mtnpowder feed 77 |
+| 28 | Revelstoke Mountain (`revelstoke-mountain`) | 71 | yes: lift and grooming page, 39 runs; compared 2026-12-24: 1 raised, 2 kept harder |
 | 29 | Mt. Hood Skibowl (`mt-hood-skibowl`) | 70 | not looked for yet |
 | 30 | Falls Creek (`falls-creek`) | 70 | not looked for yet |
 | 31 | Lost Trail (`lost-trail`) | 69 | not looked for yet |
@@ -508,7 +508,7 @@ runs or more; the other 491 follow by size. "Not looked for yet" means nobody ha
 | 59 | China Peak Mountain (`china-peak-mountain`) | 45 | not looked for yet |
 | 60 | Pleasant Mountain (`pleasant-mountain`) | 44 | not looked for yet |
 | 61 | Jasna Low Tatras (`jasna-low-tatras`) | 42 | not looked for yet |
-| 62 | Buttermilk (`buttermilk`) | 42 | yes: trail report, mtnpowder feed 53 |
+| 62 | Buttermilk (`buttermilk`) | 42 | yes: grooming list on aspensnowmass.com, 52 entries; compared 2026-12-24: none too easy, 1 made green |
 | 63 | Orcières Merlette (`orcieres-merlette`) | 41 | not looked for yet |
 | 64 | Nozawa Onsen (`nozawa-onsen`) | 41 | not looked for yet |
 | 65 | Cherry Peak (`cherry-peak`) | 41 | not looked for yet |
@@ -518,6 +518,8 @@ runs or more; the other 491 follow by size. "Not looked for yet" means nobody ha
 | 69 | Arêches Beaufort (`areches-beaufort`) | 40 | not looked for yet |
 | 70 | Antelope Butte (`antelope-butte`) | 40 | not looked for yet |
 | 71 | Alpental (`alpental`) | 40 | not looked for yet |
+
+Claimed 2026-12-24 (aerial, #824, branch `claude/typed-lists`): the even numbers of this table from 4 on. The odd ones are ne2's.
 
 Left out, because the resort's site refuses automated clients (do not try again; a list the owner supplies would do): `whistler-blackcomb`, `park-city`, `crested-butte-mountain`, `vail`, `breckenridge`, `beaver-creek-arrowhead-mountain`, `keystone`, `heavenly`, `okemo`, `gore-mountain`, `northstar-at-tahoe`, `mount-snow`, `mount-sunapee`, `attitash-mountain`, `waterville-valley`, `hunter-mountain`, `belleayre-mountain-center`, `wildcat-mountain`, `seven-springs-mountain`.
 

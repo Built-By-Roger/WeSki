@@ -5,7 +5,7 @@
   "\"007\" Ptarmigan Cat Track": 2,
   "1st Gate": 2,
   "2nd Gate": 2,
-  "30 Goats": 0,
+  "30 Goats": 1,
   "3rd Gate": 2,
   "4/5 Shoulder": 2,
   "4th Gate": 2,
@@ -16,7 +16,7 @@
   "Bearberry": 1,
   "Big 7": 3,
   "Blueberry": 1,
-  "Bobcat": 1,
+  "Bobcat": 2,
   "Boomerang": 1,
   "Boundary Bowl": 3,
   "Brown Cow": 2,
@@ -46,7 +46,7 @@
   "East Bowl": 2,
   "East Bowl Trees": 2,
   "Easy Street": 0,
-  "Egress": 0,
+  "Egress": 2,
   "Enchanted Forest": 2,
   "Exhibition": 2,
   "Exhibition Trees": 2,
@@ -223,6 +223,33 @@
    "source": "Lake Louise 2025-26 back-side trail map (skilouise.com) and the 2025 map (skimap.org 37302): Saddleback is the green 'easy way down'; OpenStreetMap had this way as 'Saddleback Bowl', rated blue",
    "date": "2026-12-20",
    "method": "name match: the long way from the Paradise and Top of the World tops is the map's Saddleback; the rating is the resort's for that name"
+  },
+  {
+   "run": "Egress",
+   "way": "883614827",
+   "from": 0,
+   "to": 2,
+   "source": "advanced (black) on the resort's snow report list (2026-12-24), as every other run of West Bowl; green on the 2025-26 trail map",
+   "date": "2026-12-24",
+   "method": "the resort's typed list, matched by name, the map says otherwise: the harder one is shown"
+  },
+  {
+   "run": "Bobcat",
+   "way": "23315560",
+   "from": 1,
+   "to": 2,
+   "source": "advanced (black) on the resort's snow report list (2026-12-24); blue on the 2025-26 trail map",
+   "date": "2026-12-24",
+   "method": "the resort's typed list, matched by name, the map says otherwise: the harder one is shown"
+  },
+  {
+   "run": "30 Goats",
+   "way": "1354249618",
+   "from": 0,
+   "to": 1,
+   "source": "intermediate (blue) on the resort's snow report list (2026-12-24); green on the 2025-26 trail map",
+   "date": "2026-12-24",
+   "method": "the resort's typed list, matched by name, the map says otherwise: the harder one is shown"
   }
  ],
  "notes_trace": {
@@ -245,5 +272,6 @@
  },
  "unconfirmed": {
   "1219654665": "not drawn on the resort's 2025-26 front side map (www.skilouise.com): a level way along the ridge between Race Pitch and the Ptarmigan chair (2026-12-24)"
- }
+ },
+ "list_check": "2026-12-24: every shown run compared with the resort's snow report list (status.skilouise.com, 171 runs with levels). Raised to the list's level although the 2025-26 trail map prints them easier: Egress (map green), Bobcat (map blue), 30 Goats (map green). Kept harder than the list: Sunset Terrace (list green, map blue). On the list and not on our map: Flight Chutes 3 and 4, Lake Lindsey Way, Pikaboo, Upper Alley, Whitehorn 1; Prunepickers (green, closed) is hidden here."
 }
