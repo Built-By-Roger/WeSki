@@ -690,6 +690,26 @@ Perhaps closed for good, for the owner to decide (evidence read 2026-12-23):
 - Grand Sunpia Inawashiro: Fukushima prefecture's list of ski areas
   (www.pref.fukushima.lg.jp/sec/01240a/kanko-ski-link.html) marks it "休止中" (not operating). The page carries the date
   28 November 2016, so when the mark was added is not known. A ski history site says it last ran in 2020.
+- Hida Funayama Arkopia (`hida-funayama-snow-arkopia`): the ski area closed on 12 March 2023. Two sources: the city of Takayama's
+  newsletter of March 2023 and Tokai TV (www.tokai-tv.com/tokainews/feature/article_20230521_27537). The site is now a camping
+  and snow play park.
+- Unterberg, Lower Austria (`unterberg`): closed for good, announced in September 2026. Two sources, both quoting the operators:
+  www.heute.at/s/letzte-flocke-gefallen-skigebiet-schliesst-fuer-immer-120255593 and
+  www.oe24.at/a/aus-fuer-unterberg-letzte-schneeflocke-geflogen-900116991.
+
+Not running this winter, not shown to be closed for good (read 2026-12-24):
+
+- Ål skisenter (`al-skisenter`): the Norwegian safety authority withdrew the permits of all its lifts from 2 October 2026
+  (kommunikasjon.ntb.no/pressemelding/19090202/); its warning of June is in ringeriksavisa.no. No later decision found.
+- Graukogel, Bad Gastein (`graukogel`): the lift company pauses three winters, 2026/27 to 2028/29 (www.meinbezirk.at,
+  skinachrichten.de).
+- Lus-la-Jarjatte (`lus-la-jarjatte`): the Drôme department does not run the four lifts this winter (www.actumontagne.com).
+  Whether for good is disputed; season dates still stand on other sites.
+- Echo Valley, Nagano (`echo-valley-nagano-prefecture`): iko-yo.net and the Japanese Wikipedia mark it as not operating.
+
+All our Japanese mountains were compared with private lists of closed ski areas (no list of an official body was found): only the
+four named here came up. The other countries are not finished: many of the mountains without an official source are still to be
+searched one by one.
 
 Intermaps as the only rating source, checked on 2026-12-23 over the aerial, ne1, ny and ne2 branches: only
 Sillian (`sillian-hochpustertal`) has no replacement on any branch. 42 others are replaced on one branch, not yet on main; two of those
@@ -1073,3 +1093,23 @@ Amihari Onsen (`amihari-onsen`, stays as live, no permitted source (the operator
 Ski areál Přemyslov (`areal-premyslov`, checked against the resort's list of three runs, no change),
 Bald Mountain (`bald-mountain`, checked against the hill's map, no change),
 Ski base Chunkurchak (`base-chunkurchak`, stays as live, no permitted source (a web page came back in place of robots.txt)).
+
+A to L again, 2026-12-24 (`claude/list-readings`), with addresses from web searches. All 184 unchecked mountains were compared
+with their ratings files first: nothing on live is easier than its file.
+
+- Gerlosstein (`gerlosstein-hainzenberg`): read on the Zillertal Arena's own 2025-26 map. Two links blue to red.
+- Yawata Highland 191 (`191-yawata-highland-191`): read by place after all; the map still has no key to its colours. Two short links
+  off the black course C red to black.
+- Hakuba 47 (`47-hakuba-47`): a second official map (Goryu and 47 together, 2025-26) agrees; now fully rated.
+- Lus-la-Jarjatte (`lus-la-jarjatte`): every run agrees with the tourist office's map, a drawing of 2014.
+- Borgafjäll (`borgafjallbackarna`): the resort's own map found; live is on the harder side (rebuild queue 740).
+- Hida Funayama Arkopia (`hida-funayama-snow-arkopia`): closed for good. The city of Takayama's newsletter of March 2023 calls it the
+  last season and speaks of the closing of the ski area. Still on live: the owner's or the controller's decision. Second source above.
+- Kusatsu Onsen (`kusatsu-onsen`): the Japan Tourism Agency's texts (www.mlit.go.jp) give a level for three slopes only; the one we name,
+  夏道コース, is intermediate there as on live.
+- Hochlitten (`hochlitten-riefensberg`): a search result of the Bregenzerwald page says all pistes are blue; no list by run. Stays as live.
+- Leysin (its map lies on a host closed to us), Bortelid (its map page shows only cross-country tracks), Fideriser Heuberge (the plan
+  is gone from the canton's site, and heuberge.ch has no readable robots.txt): stay as live.
+- Searched without finding an official source: Gausta, Gålå, Klimpfjäll, Lecht, Kartepe, Kraličák, Figura Praděd, Litmanová,
+  Hochfelln, Budor, Dry Hill, Greenpia Onuma, Ogna Hotaka, Kyowa and Les Entremonts.
+- Grong (`grong-skisenter`): the resort's site has no ski map.

@@ -313,5 +313,14 @@
   "Frara - Val Setus": "on the Alta Badia side of Passo Gardena (on the Alta Badia map)",
   "Val Setus - Cir": "on the Alta Badia side of Passo Gardena (on the Alta Badia map)"
  },
- "missing_note": "Not separate lines in OpenStreetMap: mostly short connections (Connection Freina - Costabella, Connection Saslong - Sochers, Verbindung ... and others), Ciampinoi 5 - variant, Speedtrap Goldknopf (a timed track), the Kastelruth village lift slope, and the Passo Sella runs Passo Sella and Sasso Levante"
+ "missing_note": "Not separate lines in OpenStreetMap: mostly short connections (Connection Freina - Costabella, Connection Saslong - Sochers, Verbindung ... and others), Ciampinoi 5 - variant, Speedtrap Goldknopf (a timed track), the Kastelruth village lift slope, and the Passo Sella runs Passo Sella and Sasso Levante",
+ "way_ratings": {
+  "42439059": 2,
+  "690193672": 2
+ },
+ "unconfirmed": {
+  "42439059": "the resort's list has two runs called Sef, one easy and one medium, and does not say which is which; the harder is taken",
+  "690193672": "the resort's list has two runs called Sef, one easy and one medium, and does not say which is which; the harder is taken"
+ },
+ "way_ratings_note": "2026-12-24: Sef 42439059 and 690193672 are blue on OpenStreetMap and 690227910 is red; the list names an easy and a medium Sef without a place, so all three are red until a map settles it."
 }
