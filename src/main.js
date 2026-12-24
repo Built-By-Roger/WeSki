@@ -1916,6 +1916,7 @@ async function joinGroup(code, sharing = false, silent = false, resume = false, 
   if (!code) { if (!silent) toast('A group code is 6 letters and numbers.'); return; }
   if (S.group) S.group.client.stop();
   const g = (S.group = { code, state: null, status: 'connecting', client: null });
+  const created = S.groupFresh === code;   // the sheet says "Your group is ready."; "Joined group" would wipe out the invite's message (#743)
   S.sharing = sharing;
   // the app open twice is one member: the choice made in the other window counts here too, without asking or saving
   const follow = (on) => {
@@ -1938,7 +1939,7 @@ async function joinGroup(code, sharing = false, silent = false, resume = false, 
       if (first) {
         startSession('group');
         if (S.closures.size && !st.closures.length && !st.kid && !st.waiting) g.client.setClosures(...sharedClosures(S.closures, S.resort));
-        if (!silent) toast(`Joined group ${code}`);
+        if (!silent && !created) toast(`Joined group ${code}`);
       }
       // shared closures are run numbers: taken only when they were marked on this phone's build of the map
       if (takeClosures(S.resort, st, S.closures, first)) setClosures(new Set(st.closures), false);
@@ -2832,10 +2833,18 @@ function groupSig() {
   return JSON.stringify([g?.code, g?.status, S.sharing, !!S.me, S.editProfile, fitGroupOn(), st?.owner, st?.meet, st?.members.map((m) => [m.id, m.name, m.avatar, m.color, m.kid]), st?.waiting, st?.kid, st?.family]);
 }
 
+let tapUntil = 0;   // a press in the panel lasts until just after its release, when the click has come; 10 s at most
+$('#sheet-body').addEventListener('pointerdown', () => { tapUntil = Date.now() + 10000; });
+for (const end of ['pointerup', 'pointercancel']) document.addEventListener(end, () => { if (tapUntil) tapUntil = Math.min(tapUntil, Date.now() + 300); });
+
 /** Update the group sheet without replacing buttons under the user's finger. */
 function refreshGroupSheet() {
   if (S.sheet !== 'group') return;
-  if (groupSig() !== S.groupSig) { renderSheet(); return; }
+  if (groupSig() !== S.groupSig) {
+    // a button replaced between press and release loses the tap (#743): the redraw waits until the tap is over
+    if (Date.now() < tapUntil) { clearTimeout(refreshGroupSheet.timer); refreshGroupSheet.timer = setTimeout(refreshGroupSheet, 100); } else renderSheet();
+    return;
+  }
   const mine = S.group?.state?.members.find((m) => m.id === myId());
   for (const m of [mine, ...friends()].filter(Boolean)) {
     const el = document.querySelector(`[data-st="${CSS.escape(m.id)}"]`);

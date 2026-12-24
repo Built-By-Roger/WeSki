@@ -16,7 +16,7 @@ import { closeSync, mkdirSync, mkdtempSync, openSync, readFileSync, rmSync, writ
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join as file, resolve } from 'node:path';
-import { landed, until } from './wait.mjs';
+import { landed, settled, until } from './wait.mjs';
 import { CSP } from '../../worker/headers.js';
 
 const freePort = () => new Promise((res) => { const s = createServer().listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => res(port)); }); });
@@ -209,16 +209,39 @@ try {
   await anna.locator('#navbar [data-act="end-nav"]').click();
 
   step = 'creating a group';
-  await tab(anna, 'group');
-  await anna.locator('#sheet [data-act="create-group"]').click();
-  const code = (await anna.locator('#sheet .bigcode').innerText({ timeout: 15000 })).trim();
-  if (!/^[A-Z0-9]{6}$/.test(code)) throw new Error(`the group code reads "${code}"`);
-  // "Invite your crew" (#606): right after creating, the screen says the group is ready; the button shares or copies
-  await anna.locator('#sheet', { hasText: 'Your group is ready.' }).waitFor({ timeout: 5000 });
-  await anna.locator('#sheet [data-act="share-code"]').click();
-  await until(anna, 'the invite to be copied or its code shown', () => /Invite copied\.|Code: [A-Z0-9]{6}/.test(globalThis.document.body.textContent));
-  if (await anna.locator('#toast', { hasText: 'Invite copied.' }).count()) {
-    await until(anna, 'the ready prompt to clear after copying', () => !/Your group is ready\./.test(globalThis.document.querySelector('#sheet')?.textContent || ''));
+  // One tap on "Invite your crew" (#606) right after creating gives the invite or its code, also when the group's first
+  // news comes, and draws the panel again, between press and release or just after the tap (#743)
+  await anna.evaluate(() => {
+    const held = globalThis.heldNews = [], Socket = globalThis.WebSocket;
+    globalThis.WebSocket = class extends Socket {
+      set onmessage(f) { super.onmessage = (e) => { if (globalThis.holdNews) held.push(() => f(e)); else f(e); }; }
+    };
+  });
+  const news = () => anna.evaluate(() => { globalThis.holdNews = false; for (const f of globalThis.heldNews.splice(0)) f(); if (!globalThis.window.skiwithme.group.state) throw new Error('the group had sent no news yet'); });
+  let code;
+  for (const during of [false, true]) {
+    await anna.evaluate(() => { globalThis.holdNews = true; });
+    await groupOpen(anna);
+    await anna.locator('#sheet [data-act="create-group"]').click();
+    code = (await anna.locator('#sheet .bigcode').innerText({ timeout: 15000 })).trim();
+    if (!/^[A-Z0-9]{6}$/.test(code)) throw new Error(`the group code reads "${code}"`);
+    await anna.locator('#sheet', { hasText: 'Your group is ready.' }).waitFor({ timeout: 5000 });
+    await until(anna, 'the group to answer', () => globalThis.heldNews.length > 0);
+    await settled(anna, '#sheet [data-act="share-code"]');
+    await anna.locator('#sheet [data-act="share-code"]').hover();
+    await anna.mouse.down();
+    if (during) await news();
+    await anna.mouse.up();
+    await until(anna, 'the invite to be copied or its code shown', () => /^(Invite copied\.|Code: [A-Z0-9]{6})$/.test(globalThis.document.querySelector('#toast:not(.hidden)')?.textContent));
+    if (!during) await news();
+    await until(anna, 'the panel to show who is in the group', () => globalThis.document.querySelectorAll('#sheet .member').length === 1);
+    const said = await anna.locator('#toast').innerText();
+    if (!/^(Invite copied\.|Code: [A-Z0-9]{6})$/.test(said)) throw new Error(`the invite's message was replaced by "${said}"`);
+    if (said === 'Invite copied.') await until(anna, 'the ready prompt to clear after copying', () => !/Your group is ready\./.test(globalThis.document.querySelector('#sheet')?.textContent || ''));
+    if (!during) {
+      await anna.locator('#sheet [data-act="close-group"]').click();
+      await until(anna, 'the group to be closed', () => !globalThis.window.skiwithme.group && !!globalThis.document.querySelector('#sheet [data-act="create-group"]'));
+    }
   }
 
   step = 'two people in one group';
