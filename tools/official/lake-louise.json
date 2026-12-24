@@ -1,11 +1,11 @@
 {
- "source": "Lake Louise's own 2025-26 front side, Larch and back side trail maps (www.skilouise.com, read by eye 2026-12-23, single and double diamonds zoomed); every name read there agrees. The rest from: Lake Louise 2025 Front Side and Backside trail maps (skimap.org 37301, 37302, the resort's own maps)",
- "fetched": "2026-12-23",
+ "source": "Lake Louise's daily Run & Lift Status of 2026-12-24 (run_report.pdf on lamp10.skilouise.com, linked from the resort's snow conditions page; 171 runs with number, name and symbol); before that Lake Louise's own 2025-26 front side, Larch and back side trail maps (www.skilouise.com, read by eye 2026-12-23, single and double diamonds zoomed); every name read there agrees. The rest from: Lake Louise 2025 Front Side and Backside trail maps (skimap.org 37301, 37302, the resort's own maps)",
+ "fetched": "2026-12-24",
  "runs": {
-  "\"007\" Ptarmigan Cat Track": 2,
   "1st Gate": 2,
+  "2/3 Shoulder": 2,
   "2nd Gate": 2,
-  "30 Goats": 0,
+  "30 Goats": 1,
   "3rd Gate": 2,
   "4/5 Shoulder": 2,
   "4th Gate": 2,
@@ -16,7 +16,7 @@
   "Bearberry": 1,
   "Big 7": 3,
   "Blueberry": 1,
-  "Bobcat": 1,
+  "Bobcat": 2,
   "Boomerang": 1,
   "Boundary Bowl": 3,
   "Brown Cow": 2,
@@ -46,7 +46,7 @@
   "East Bowl": 2,
   "East Bowl Trees": 2,
   "Easy Street": 0,
-  "Egress": 0,
+  "Egress": 2,
   "Enchanted Forest": 2,
   "Exhibition": 2,
   "Exhibition Trees": 2,
@@ -54,6 +54,8 @@
   "Fenceline Gully": 3,
   "Flight Chutes 1": 2,
   "Flight Chutes 2": 2,
+  "Flight Chutes 3": 2,
+  "Flight Chutes 4": 2,
   "Flight Chutes Cat Track": 2,
   "Fossil": 1,
   "Free Spirit": 2,
@@ -70,27 +72,28 @@
   "Home Run Chutes": 2,
   "Hour Glass": 2,
   "I Gully": 3,
-  "Instructor's Bowl": 2,
-  "Instructor's Gully": 2,
+  "Instructors Bowl": 2,
+  "Instructors Gully": 2,
   "Jackpot": 3,
   "Jerry's Jungle": 0,
   "Juniper": 1,
   "Juniper Jungle": 1,
   "Kernahan's": 2,
-  "Kiddies' Corner": 2,
+  "Kiddie's Corner": 2,
   "Lake Lindsey Way": 2,
   "Lake Pitch": 3,
   "Larch": 1,
   "Larch Poma": 1,
-  "Lily Pad": 3,
+  "Lily Pads": 3,
   "Lipalian Chutes": 2,
   "Little Pipestone": 2,
   "Look Out": 0,
+  "Lookout": 0,
   "Lookout Chutes": 3,
   "Lower 5": 2,
   "Lower Flight": 1,
+  "Lower Grouse": 2,
   "Lowest Meadowlark": 2,
-  "Lwr. Grouse": 2,
   "Lynx": 2,
   "Maintenance Gully": 2,
   "Marmot": 0,
@@ -112,17 +115,19 @@
   "Pika": 0,
   "Pika Trees": 2,
   "Pikaboo": 1,
-  "Pine Cone Way": 0,
+  "Pinecone Way": 0,
   "Pipestone Ridge": 2,
   "Powder Pockets": 2,
+  "Prunepickers": 0,
   "Ptarmigan": 2,
+  "Ptarmigan Cat Track": 2,
   "Ptarmigan Chute 1": 2,
   "Ptarmigan Chute 2": 2,
   "Ptarmigan Chute 3": 2,
   "Ptarmigan Glades": 2,
   "Race Pitch": 1,
   "Raven": 2,
-  "Reads' Way": 2,
+  "Read's Way": 2,
   "Redoubt": 1,
   "Ridge Run": 2,
   "Rock Garden": 1,
@@ -132,9 +137,11 @@
   "Shoulder Roll": 2,
   "Ski Out": 0,
   "Skoki": 0,
+  "Skyline": 1,
   "Split Rock": 3,
   "Steep & Flat": 2,
   "Sunny Side": 0,
+  "Sunset": 1,
   "Sunset Gully": 2,
   "Sunset Pocket": 2,
   "Sunset Terrace": 1,
@@ -146,9 +153,8 @@
   "Tickety Chute": 2,
   "Tight Turn": 2,
   "Tower 12": 3,
-  "Two Thirds Shoulder": 2,
   "UNC": 3,
-  "Upper Alley": 2,
+  "Upper Alley": 3,
   "Upper Boomerang": 2,
   "Upper Grouse": 2,
   "Upper Juniper": 1,
@@ -167,9 +173,7 @@
   "Wiwaxy": 0,
   "Wolverine": 1,
   "Wounded Knee": 3,
-  "Wrong Turn": 1,
-  "Skyline": 1,
-  "Sunset": 1
+  "Wrong Turn": 1
  },
  "blue_black": [],
  "lifts": [
@@ -201,14 +205,6 @@
     "Lake Louise 2025 Front Side and Backside trail maps (skimap.org 37301, 37302), read 2026-12-14"
    ],
    "kind": "not_on_list"
-  },
-  "Prunepickers": {
-   "reason": "not on the resort's 2025-26 trail maps nor its 2025 maps; a green run beside OpenStreetMap's Prunepicker platter from the Larch side to the Richardson's Ridge base; neither map shows the platter or the run",
-   "sources": [
-    "Lake Louise 2025-26 trail maps (skilouise.com, llsr-front-side-and-larch / llsr-backside 25-26), read 2026-12-20",
-    "Lake Louise 2025 Front Side and Backside trail maps (skimap.org 37301, 37302), read 2026-12-14"
-   ],
-   "kind": "not_on_list"
   }
  },
  "runs_from_map": {
@@ -216,6 +212,33 @@
   "Sunset": "not in the stored list; the 2025-26 front-side map draws Sunset in blue from the Summit Chair top"
  },
  "changes": [
+  {
+   "run": "Egress",
+   "way": 883614827,
+   "from": 0,
+   "to": 2,
+   "source": "Lake Louise's daily Run & Lift Status of 2026-12-24 (run_report.pdf on lamp10.skilouise.com, linked from the resort's snow conditions page; 171 runs with number, name and symbol), the printed 2025-26 map draws it green: the harder counts",
+   "date": "2026-12-24",
+   "method": "list and map"
+  },
+  {
+   "run": "Bobcat",
+   "way": 23315560,
+   "from": 1,
+   "to": 2,
+   "source": "Lake Louise's daily Run & Lift Status of 2026-12-24 (run_report.pdf on lamp10.skilouise.com, linked from the resort's snow conditions page; 171 runs with number, name and symbol), the printed 2025-26 map draws it blue: the harder counts",
+   "date": "2026-12-24",
+   "method": "list and map"
+  },
+  {
+   "run": "30 Goats",
+   "way": 1354249618,
+   "from": 0,
+   "to": 1,
+   "source": "Lake Louise's daily Run & Lift Status of 2026-12-24 (run_report.pdf on lamp10.skilouise.com, linked from the resort's snow conditions page; 171 runs with number, name and symbol), the printed 2025-26 map draws it green: the harder counts",
+   "date": "2026-12-24",
+   "method": "list and map"
+  },
   {
    "run": "Saddleback",
    "from": 1,
@@ -230,20 +253,36 @@
   "Kernahan's": "drawn by hand (approximate) from the 2025-26 map against the neighbouring OpenStreetMap runs; no aerial photo source for Canada, 2026-12-20",
   "Mirkwood": "drawn by hand (approximate) from the 2025-26 map against the neighbouring OpenStreetMap runs; no aerial photo source for Canada, 2026-12-20",
   "Eagle Trees": "drawn by hand (approximate) from the 2025-26 map against the neighbouring OpenStreetMap runs; no aerial photo source for Canada, 2026-12-20",
-  "Lwr. Grouse": "drawn by hand (approximate) from the 2025-26 map against the neighbouring OpenStreetMap runs; no aerial photo source for Canada, 2026-12-20",
   "East Bowl Trees": "drawn by hand (approximate) from the 2025-26 map against the neighbouring OpenStreetMap runs; no aerial photo source for Canada, 2026-12-20",
-  "Lily Pad": "drawn by hand (approximate) from the 2025-26 map against the neighbouring OpenStreetMap runs; no aerial photo source for Canada, 2026-12-20",
   "Lake Lindsey Way": "left off: the 2025-26 map puts it between Upper Juniper and the Grizzly Gondola, but on the ground OpenStreetMap's Cameron's Way, Wiwaxy and Pine Cone Way lie in that space in another order than the map shows, and there is no aerial photo source for Canada to find its line",
-  "Pikaboo": "left off: the 2025-26 back-side map draws Pikaboo from Old Ptarmigan across to the Paradise Chair base above Pika; no OpenStreetMap line runs there and there is no aerial photo source for Canada to find its line"
+  "Pikaboo": "left off: the 2025-26 back-side map draws Pikaboo from Old Ptarmigan across to the Paradise Chair base above Pika; no OpenStreetMap line runs there and there is no aerial photo source for Canada to find its line",
+  "Lower Grouse": "drawn by hand (approximate) from the 2025-26 map against the neighbouring OpenStreetMap runs; no aerial photo source for Canada, 2026-12-20",
+  "Lily Pads": "drawn by hand (approximate) from the 2025-26 map against the neighbouring OpenStreetMap runs; no aerial photo source for Canada, 2026-12-20"
  },
  "left_untraced": [
   "Lake Lindsey Way",
-  "Pikaboo"
+  "Pikaboo",
+  "Flight Chutes 3",
+  "Flight Chutes 4",
+  "Upper Alley"
  ],
  "keep_ways": {
   "656590887": "2026-12-20: OpenStreetMap's 'Upper Kiddies'' (not on the 2025-26 or 2025 maps, so shown without a name and kept double black): the only line into Kiddies' Corner, Lily Pad and Split Rock, which the map draws in the bowl below Wounded Knee"
  },
  "unconfirmed": {
   "1219654665": "not drawn on the resort's 2025-26 front side map (www.skilouise.com): a level way along the ridge between Race Pitch and the Ptarmigan chair (2026-12-24)"
+ },
+ "kept_harder": {
+  "Sunset Terrace": "the resort's list of 2026-12-24 says green, its 2025-26 map draws it blue: the harder counts"
+ },
+ "same_as": {
+  "Tickety Chutes": "Tickety Chute",
+  "Whitehorn 1": "1st Gate",
+  "Second Gate": "2nd Gate",
+  "Third Gate": "3rd Gate",
+  "Fourth Gate": "4th Gate"
+ },
+ "notes_shown": {
+  "Prunepickers": "shown again 2026-12-24: hidden earlier because the 2025 and 2025-26 maps lack it, but it is on the resort's daily list (no. 154, green, Larch area)"
  }
 }

@@ -257,3 +257,7 @@ there and back (ゴンドラ往復券).
 (`/api/reportpal` on the same site) with a level for every ski run; read, and the live ratings agree but for two double blue runs. Also read:
 the pages on safety, the tram, dining and the rating system. The list also holds bike trails with the names of ski runs (Africa, Lobo, Yogi's,
 Mine Shaft) and other levels: leave out entries that carry a `type`. Still closed: links.imagerelay.com (the trail map) and www.skibigsky.com.
+
+`lake-louise`, www.skilouise.com: robots.txt open for all. The snow conditions page links a daily run report, `run_report.pdf` on
+lamp10.skilouise.com (its robots.txt redirects to that of www.skilouise.com), with number, name and symbol of 171 runs: read on 2026-12-24
+as a picture, because the file has no text. Still closed: status.skilouise.com.
