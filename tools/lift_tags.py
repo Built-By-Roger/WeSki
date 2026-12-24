@@ -1,4 +1,5 @@
-"""How the build reads a lift's OpenStreetMap tags (#662). No imports beyond re, so its test runs anywhere."""
+"""How the build reads a lift's OpenStreetMap tags (#662). Standard library only, so its test runs anywhere."""
+import math
 import re
 
 STAND_IN = ("Lift", "Surface lift", "Magic carpet")   # what the build calls a lift that has no name on OpenStreetMap
@@ -23,3 +24,77 @@ def summer_ride(t):
         return False
     return (t.get("attraction") in ("summer_toboggan", "alpine_coaster") or t.get("seasonal") == "summer"
             or bool(re.search(r"sommerrodel|summer toboggan|alpine ?(coaster|slide)|luge d'été", t.get("name") or "", re.I)))
+
+
+# normal speeds in m/s along the line, and the slowest and fastest a tagged ride time may come to (#816)
+SPEED = {"tram": 8.0, "gondola": 5.0, "chair": 2.4, "carpet": 0.8, "surface": 2.5, "train": 6.0, "funicular": 8.0}
+FASTEST = {"tram": 12.5, "gondola": 8.0, "chair": 7.0, "surface": 5.0, "rope": 12.0, "train": 12.5, "funicular": 12.5}
+SLOWEST = 0.6
+FAST_CHAIR = 5.0
+WHOLE = {"gondola": (2.0, 6.3), "chair": (2.0, 6.1)}   # slowest and fastest for a lift put together from its pieces
+
+
+def fits(kind, length, sec, style=None):
+    """Can this lift take so many seconds for its length?"""
+    return kind == "carpet" or SLOWEST <= length / sec <= FASTEST["rope" if style == "rope" else kind]
+
+
+def seconds(kind, length, tag, style=None):
+    """aerialway:duration is minutes, written 7, 7.5 or 8:30. With three parts it is hours, minutes and seconds, and so is
+    "00:03" where the lift could not run that fast: a cable car of 1.9 km took 3 seconds. 0 when there is no time."""
+    try:
+        p = [float(x) for x in (tag or "0").split(":")]
+    except ValueError:
+        return 0
+    if len(p) > 3:
+        return 0
+    if len(p) == 3:
+        return p[0] * 3600 + p[1] * 60 + p[2]
+    s = p[0] * 60 + (p[1] if len(p) == 2 else 0)
+    return s * 60 if len(p) == 2 and s > 0 and not fits(kind, length, s, style) and fits(kind, length, s * 60, style) else s
+
+
+def share_ride_time(lifts, meet=10):
+    """A lift mapped in pieces often has the time of the whole ride on every piece. Pieces that follow each other, the top of
+    one at the bottom of the next, with the same kind, time and name (numbers and the words for upper and lower apart; a
+    gondola's pieces may be named after their stations) share it by length, but only where the whole then runs at a
+    usual speed (WHOLE); if not, each piece keeps the time it has. Changes "dur"."""
+    def base(n):
+        return re.sub(r"\b([ivx]+|\d+|upper|lower)\b|\W", "", n.lower())
+
+    def follow(p, q):
+        return (p["dur"] > 0 and p["kind"] == q["kind"] and p["dur"] == q["dur"] and not (p.get("ours") or q.get("ours"))
+                and (p["kind"] == "gondola" or base(p["name"]) == base(q["name"]))
+                and min(math.dist(p["ends"][1], q["ends"][0]), math.dist(q["ends"][1], p["ends"][0])) <= meet)
+    left = list(lifts)
+    while left:
+        group = [left.pop(0)]
+        for g in group:
+            more = [i for i, x in enumerate(left) if follow(g, x)]
+            group += [left[i] for i in more]
+            left = [x for i, x in enumerate(left) if i not in more]
+        whole = sum(x["len"] for x in group)
+        slowest, fastest = WHOLE.get(group[0]["kind"], (SLOWEST, 6.1))
+        if len(group) > 1 and slowest <= whole / group[0]["dur"] <= fastest:
+            for x in group:
+                x["dur"] *= x["len"] / whole
+
+
+def ride_times(lifts):
+    """Sets "dur", the seconds a ride takes, on every lift: {name, kind, len, ends: (bottom, top), tag, seats, style, ours}.
+    A tagged time the lift cannot have is left out and it gets the normal speed of its kind. `ours`: the time stands in our own
+    config, from the resort, and is never refused. Returns the warnings."""
+    out = []
+    for x in lifts:
+        x["dur"] = seconds(x["kind"], x["len"], x.get("tag"), x.get("style"))
+    share_ride_time(lifts)
+    for x in lifts:
+        if x["dur"] > 0 and (x.get("ours") or fits(x["kind"], x["len"], x["dur"], x.get("style"))):
+            continue
+        refused = x["dur"] > 0
+        if refused:
+            out.append(f"lift {x['name']}: a ride time of {x['tag']} would be {x['len'] / x['dur']:.2g} m/s over {x['len']:.0f} m, left out")
+        # a chair with six or more seats that has a time at all is a fast one; so is an "Express", unless it is a carpet
+        fast = "Express" in x["name"] and x["kind"] != "carpet" or refused and x["kind"] == "chair" and x.get("seats", 0) >= 6
+        x["dur"] = x["len"] / (FAST_CHAIR if fast else SPEED[x["kind"]])
+    return out

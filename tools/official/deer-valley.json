@@ -1,6 +1,7 @@
 {
  "source": "Deer Valley trail report (resort feed, mtnpowder.com resortId 49) 2026-11-21, re-read 2026-12-22: the feed's BlueBlueSquare is the 2026-27 trail map's Advanced Intermediate (two blue squares, skimap.org 48005), kept as blue and marked blue-black (half a level above blue); Big Stick's lower part is advanced intermediate, so the whole run is marked; Viola left the feed and Pirate King joined it on the same line (Neptune Express top to its base, as the 2026-27 map labels it)",
- "fetched": "2026-12-22",
+ "fetched": "2026-12-24",
+ "source_check": "2026-12-24: all runs read again from the trail report (mtnpowder resortId 49) and compared with the signs of the resort's own 2026-27 trail map: one difference that makes a run harder, the upper part of Solace",
  "runs": {
   "Age of Reason": 1,
   "Age of Reason (Lower)": 1,
@@ -636,6 +637,23 @@
   }
  },
  "kept_harder": {
-  "way 261449728": "2026-12-24: the live map shows it harder than this file; a short piece of a run that is otherwise at the file's level. No resort source rates this piece by itself and no reason was written down earlier: kept harder, never easier on a guess"
- }
+  "way 261449728": "2026-12-24: the live map shows it harder than this file; a short piece of a run that is otherwise at the file's level. No resort source rates this piece by itself and no reason was written down earlier: kept harder, never easier on a guess",
+  "way 1570216658": "Olympia, lower part: blue on Deer Valley's own 2026-27 trail map (www.deervalley.com, PDF of 2026-09-21), read 2026-12-24, black in the trail report: the harder counts",
+  "Bluebell, Silver Buck, Solid Muldoon": "parts printed green on Deer Valley's own 2026-27 trail map (www.deervalley.com, PDF of 2026-09-21), read 2026-12-24, blue in the trail report: blue stays"
+ },
+ "way_ratings": {
+  "261448817": 2
+ },
+ "way_ratings_note": "261448817, Solace from the top of Empire Express to just below where Conviction joins: black diamond and black line on Deer Valley's own 2026-27 trail map (www.deervalley.com, PDF of 2026-09-21), read 2026-12-24, with a blind second reader; the trail report has one line for all of Solace, blue. The harder counts. The lower part (261447174) is blue in both.",
+ "changes": [
+  {
+   "run": "Solace (upper part)",
+   "way": 261448817,
+   "from": 1,
+   "to": 2,
+   "source": "Deer Valley's own 2026-27 trail map (www.deervalley.com, PDF of 2026-09-21): black diamond and black line down to just below where Conviction joins; blind second reader agrees",
+   "date": "2026-12-24",
+   "method": "map"
+  }
+ ]
 }

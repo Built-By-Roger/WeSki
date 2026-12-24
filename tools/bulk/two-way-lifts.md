@@ -17,7 +17,8 @@ check, copy 06878038b9bd, and Mammoth (Panorama Gondola, both sections) with its
 Killington (K-1 Express Gondola), copy 12c961449fd6,
 and Steamboat (Steamboat Gondola, Wild Blue Gondola I), copy ce312b2c2181,
 and Winter Park (The Gondola), copy 9ea71b0bf032,
-and Alta – Snowbird (Aerial Tram), copy 79c77a9c56f7; their trips are below.
+and Alta – Snowbird (Aerial Tram), copy 79c77a9c56f7,
+and Deer Valley (East Village Gondola I and II), copy 5e079352f1b6; their trips are below.
 
 ## Still one way: no page found that says it
 
@@ -30,7 +31,7 @@ and Alta – Snowbird (Aerial Tram), copy 79c77a9c56f7; their trips are below.
 | Kopaonik | Brzeće - Mali karaman 828223514 | not looked up yet |
 | Grindelwald | Firstbahn 25076686 | the pages read do not say it |
 | Grindelwald | Pfingsteggbahn 25076711 | timetable from May to October only; perhaps not running in winter at all |
-| Jackson Hole | Aerial Tram 15778675 | with the full check |
+| Jackson Hole | Bridger Gondola 15778727 | no page says it carries people down in winter (the tram and the Sweetwater Gondola do, see below) |
 | Kasprowy Wierch | cable car, lower section 32130859 | the operator's site refuses us |
 | Leukerbad | Leukerbad - Rinderhütte 23105983 | the resort's site refuses us |
 | Paganella | Baby Express 1252971902 | site not reachable from here |
@@ -236,6 +237,19 @@ All 3,080 trips between lift ends at each level, the gondola alone:
   One black trip, summit to the top of Chair 20, is 8 minutes shorter and ends on 127 m of South Park (a guess, one level harder), as on
   the live map before.
 
+## Jackson Hole (full check, #809, copy 60bd090a2cfb)
+
+The Aerial Tram and both sections of the Sweetwater Gondola carry people down; pages and dates are in the config. Compared
+with the same map without the two-way lifts, lift to lift, green to double black, today's router and v.1.3.0: no trip lost.
+
+- From the top of the tram a green or blue skier is now taken down by the tram instead of over 589 m of black (Rendezvous
+  Bowl), and a skier up to double blue too. These trips get up to 53 minutes longer (green, to Sublette) or 34 (blue, to
+  Sublette). That is what the resort itself offers.
+- From the top of the Sweetwater Gondola a green skier who wants to go to Thunder, Sublette or Marmot rides down and takes the
+  Bridger Gondola: 33 minutes longer, less blue ground, but about 1,200 m more on foot.
+- Accepted exception (controller, 2026-12-24): 22 green trips from the tops of Casper and Teton (only blue leads down there) ride
+  down the upper Sweetwater Gondola: 88 to 111 m more blue ground (168 m in v.1.3.0), and 22 minutes shorter.
+
 ## Copper Mountain: American Eagle (copy c61335075944, base 6cd7f3c30bf3)
 
 All 2,070 trips between lift ends at each level: none longer by more than a minute, none with more ground above the level. Green: 20 trips
@@ -266,3 +280,10 @@ Green: 66 trips ride down, 62 of them could be skied on green (1 to 10 minutes f
 Green: 670 trips ride down; none of them could be skied inside green before. 232 take more than 5 minutes longer (up to 45), because they go round by the tram instead of over ground above green.
 Five trips from the top of Little Cloud (to Gadzoom top, Mid-Gad top, Little Cloud base, Gad 2 base and top) get more ground above green, but easier: 671 to 1,009 m of black become 1.6 to 2.1 km of blue.
 v1.3.0: the same five, 112 trips more than 5 minutes longer.
+
+## Deer Valley: East Village Gondola I and II (copy 5e079352f1b6, base 1fb3598cfe40)
+
+4,556 trips between lift ends at each level: none lost. The copy also makes the upper part of Solace black and Sterling Express one way.
+Green: 104 trips ride down, 79 of them could be skied but take longer. 68 trips from the top of Empire Express get 296 to 362 m more above green (Orion, blue, instead of Solace, now black); 21 trips to the Vulcan Express base take 6 to 22 minutes longer with less above green.
+Blue, black and expert: none longer, none with more above the level; 84 trips ride down although they could be skied, faster by lift.
+v1.3.0, green and blue: 64 instead of 68, otherwise the same.

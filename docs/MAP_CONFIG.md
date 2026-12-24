@@ -127,6 +127,12 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   when the two lifts do not meet end to end, when the first one is not the lower, or when the point is more than 60 m from
   their line or within 100 m of an outer station. A ride time tagged on either lift stays as it was: give the new one with `way_tags`
   (`aerialway:duration`). Take the entry out once OpenStreetMap shows the new station. First written for Kronplatz.
+- **Ride times of lifts** (`ride_times` in `tools/lift_tags.py`, 2026-12-24, #816): the build takes OpenStreetMap's
+  `aerialway:duration` only when the lift could run that fast or slow (limits `FASTEST` and `SLOWEST` there; "00:03" on a
+  cable car is 3 minutes, not 3 seconds). Any other time is left out with a warning and the lift gets the normal speed of its
+  kind. Pieces of one lift that follow each other and all carry the time of the whole ride share it by length. A ride time from the
+  resort goes into the config, `"way_tags": {"<way>": {"aerialway:duration": "5"}}` (minutes) with a note on its source: it is
+  always taken as written, also for a fast three-rope gondola.
 - Two runs, `["trail:A", "trail:B"]`: for a run whose top stops short of the run it leaves from (2026-11-18). A run's
   bottom: `["trail:A (bottom)", "trail:B" | "<lift> (base)"]`.
 - Config `links` that name a lift which no longer exists crash the build: remove the link.

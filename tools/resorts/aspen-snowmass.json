@@ -144,6 +144,19 @@
  "way_names_notes": {
   "1451781845": "OpenStreetMap's 'Cassidy's Union' is the line the 2026-27 trail map's Hanging Valley inset labels CASSIDY'S (with a separate UNION box), and the resort's list has Cassidy's (2026-12-22)."
  },
+ "extra_trails": [
+  {
+   "name": "Elk Camp Meadows",
+   "pts": [[-106.938079, 39.184058], [-106.937855, 39.18452], [-106.937521, 39.184841], [-106.937129, 39.185325], [-106.93678, 39.185727], [-106.936582, 39.186073], [-106.936304, 39.186456], [-106.935968, 39.186696], [-106.935508, 39.186852]],
+   "long_ok": "2026-12-24: 392 m, looked at on the aerial photo (USGS NAIP): an open strip with a track beside the Meadows chair, trees on both sides; 37 m down, steepest 30 m 9 degrees, no climb",
+   "why": "2026-12-24: the resort's grooming list has 'Elk Camp Meadows (Beginner)' (beginner) and its 2026-27 map marks the place at the Meadows chair as 'Learning area & surface lifts' without drawing a line; the line follows the open strip on the photo from the top of the chair to its base (approximate). Leave out once OpenStreetMap has the run"
+  }
+ ],
+ "way_tags": {
+  "233059992": {"aerialway:duration": "5"},
+  "135480769": {"aerialway:duration": "4"}
+ },
+ "way_tags_note": "ride times of the Cirque T-Bar and the Sky Cab as on the resort's lift status page (aspensnowmass.com, read 2026-12-24): 5 and 4 minutes",
  "two_way_lifts": ["17118232"],
  "two_way_lifts_note": "aspensnowmass.com, winter sightseeing 26 November 2026 to 11 April 2027, Elk Camp Gondola: 'Last ride down: 4:00pm'; read 2026-12-24"
 }
