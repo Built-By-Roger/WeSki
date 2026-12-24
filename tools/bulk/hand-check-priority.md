@@ -699,13 +699,25 @@ Perhaps closed for good, for the owner to decide (evidence read 2026-12-23):
 
 Not running this winter, not shown to be closed for good (read 2026-12-24):
 
-- Ål skisenter (`al-skisenter`): the Norwegian safety authority withdrew the permits of all its lifts from 2 October 2026
-  (kommunikasjon.ntb.no/pressemelding/19090202/); its warning of June is in ringeriksavisa.no. No later decision found.
 - Graukogel, Bad Gastein (`graukogel`): the lift company pauses three winters, 2026/27 to 2028/29 (www.meinbezirk.at,
   skinachrichten.de).
-- Lus-la-Jarjatte (`lus-la-jarjatte`): the Drôme department does not run the four lifts this winter (www.actumontagne.com).
-  Whether for good is disputed; season dates still stand on other sites.
 - Echo Valley, Nagano (`echo-valley-nagano-prefecture`): iko-yo.net and the Japanese Wikipedia mark it as not operating.
+
+Looked at again on 2026-12-24 and running after all (an earlier version of this list had both as not running):
+
+- Ål skisenter (`al-skisenter`): the resort's own site (aalski.no) gives 19 December 2026 as the start of the season. The
+  Norwegian safety authority had withdrawn the permits of all its lifts from 2 October 2026
+  (kommunikasjon.ntb.no/pressemelding/19090202/); the decision that gave them back was not found.
+- Lus-la-Jarjatte (`lus-la-jarjatte`): open from 19 December 2026 to 7 March 2027, the beginners' part only. Lifts Vachères
+  and Champ Tondu 1 run (www.lesstationsdeladrome.fr, 22 December 2026, and the Drôme tourist board, www.drome-cestmanature.com,
+  11 December 2026: "2 téléskis, 2 fils neige"). Aiguilles and Champ Tondu 2 are on neither list; they and the runs only they
+  serve are hidden for this winter (`drop_ways` in the config). An article of September 2026 (www.actumontagne.com) had said
+  that none of the four lifts would run.
+
+Two lifts shut at a mountain that is open: Familienparadies Kranzberg (`familienparadies-kranzberg`) runs its lifts "bis
+einschließlich Sonnenhanglift" in winter 2026-27 (www.familienparadies-kranzberg.de, read 2026-12-24). The Wildenseelift, the
+Gipfellift and the ten runs that need them are hidden for this winter in the same way. Before winter 2027-28, look at both
+mountains again and take the settings out if the lifts open.
 
 All our Japanese mountains were compared with private lists of closed ski areas (no list of an official body was found): only the
 four named here came up. The other countries are not finished: many of the mountains without an official source are still to be
