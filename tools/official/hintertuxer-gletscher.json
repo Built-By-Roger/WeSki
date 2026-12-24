@@ -139,7 +139,7 @@
    "to": 1,
    "source": "two resort sources: the 2026/27 plan (17, blue) and the operator's run list on zillertal.at (17 Tuxerjoch, leicht); placed the same by a blind second reader on 2026-12-22",
    "date": "2026-12-23",
-   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+   "method": "On the live map since 2026-12-24 (corrected copy)"
   },
   {
    "run": "Tuxerjoch (17a)",
@@ -148,7 +148,7 @@
    "to": 2,
    "source": "two resort sources: the 2026/27 plan (17a, red) and the operator's run list on zillertal.at (17a Tuxerjoch, mittelschwer); placed the same by a blind second reader on 2026-12-22",
    "date": "2026-12-23",
-   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+   "method": "On the live map since 2026-12-24 (corrected copy)"
   }
  ],
  "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"

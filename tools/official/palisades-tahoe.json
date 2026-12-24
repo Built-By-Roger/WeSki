@@ -1,6 +1,7 @@
 {
  "source": "Palisades Tahoe trail report (resort feed, mtnpowder.com resortId 61)",
  "fetched": "2026-11-21",
+ "source_check": "Read name by name against the resort's three 2025-26 trail maps (palisadestahoe.com, dated 2025-10-21), 2026-12-24, one reader: the runs we show that these maps name have the level printed there; nothing changes. Not compared: the runs only on the insets (Shirley Lake and Silverado, Gold Coast to High Camp) and the lines without a name on the maps.",
  "runs": {
   "2nd West Face": 3,
   "3rd": 3,

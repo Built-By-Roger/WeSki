@@ -86,7 +86,7 @@
   "9b": 1
  },
  "not_runs": {
-  "Obersäss": "On the piste report as 8b, but not drawn on the resort's own map, so it cannot be placed. Check again when the resort's map shows it."
+  "Obersäss": "On the piste report as 8b. The resort's interactive winter map (pizol.com, map picture of 11/2025) now draws it, blue: a short piece from 8 Suntigweid, near the top of the Schwamm chair, down to the blue run to Pardiel. No line in OpenStreetMap, so our map does not show it."
  },
  "lifts": [
   "4er - Sessel Furt - Gaffia",
@@ -108,6 +108,7 @@
   "Gondelbahn Wangs - Maienberg - Furt": "the map's Wangs-Maienberg-Furt gondola",
   "Riderlift Riderpark": "the map's Riderslift (rope tow at the Riderpark, Pardiel)"
  },
+ "source_check": "Read run by run against the resort's own interactive winter map (linked from pizol.com, drawn on infosnow.ch), 2026-12-24, one reader: every run we show has the colour of the map; nothing changes. 12b Tritt - Zanuz, 13b See Egg - Tritt (both red) and 8b Obersäss (blue) are drawn there and missing on our map.",
  "runs_note": "The 2026-12-22 report adds two red pistes, 12b Tritt - Zanuz and 13b See Egg - Tritt; every other piste has the same colour as on 2026-11-18.",
  "left_untraced": {
   "Tritt - Zanuz": "12b, red, new on the 2026-12-22 report; no line of that name in OpenStreetMap",

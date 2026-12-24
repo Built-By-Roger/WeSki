@@ -82,6 +82,8 @@ calls something else (`map_names` gives it the listed run's rating; `same_as` on
 same file, or than its run of the same number. Look at both runs, position included, before giving one the other's rating.
 `python3 tools/bulk/same_name.py` lists the runs whose level may have come from another run of nearly the same name (the
 black "Lacs" for the blue one). It only says where to look, and cannot see a name the file kept once of two.
+`python3 tools/bulk/live_vs_file.py` compares maps with their ratings files the other way round as well: runs shown harder than
+the file (readings that wait for a corrected copy or a rebuild), and runs marked "not on the resort's list" that are on it.
 
 When one map run covers an upper and a lower part with different official ratings, the checker leaves it alone unless
 the official json names the whole run. Give the whole run the harder rating (see the note in `cannon-mountain.json`).
