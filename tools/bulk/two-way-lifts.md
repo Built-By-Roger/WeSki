@@ -242,7 +242,7 @@ with the same map without the two-way lifts, lift to lift, green to double black
   Sublette). That is what the resort itself offers.
 - From the top of the Sweetwater Gondola a green skier who wants to go to Thunder, Sublette or Marmot rides down and takes the
   Bridger Gondola: 33 minutes longer, less blue ground, but about 1,200 m more on foot.
-- Asked of the controller as an exception: 22 green trips from the tops of Casper and Teton (only blue leads down there) ride
+- Accepted exception (controller, 2026-12-24): 22 green trips from the tops of Casper and Teton (only blue leads down there) ride
   down the upper Sweetwater Gondola: 88 to 111 m more blue ground (168 m in v.1.3.0), and 22 minutes shorter.
 
 ## Copper Mountain: American Eagle (copy c61335075944, base 6cd7f3c30bf3)
