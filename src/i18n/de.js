@@ -1104,4 +1104,9 @@ export default {
   2750: "eine Verbindung abseits der markierten Pisten",
   2764: "{0}, steig an der Mittelstation aus",
   2765: "An der Mittelstation: {0}.",
+  2770: "Von dort geht es nicht weiter",
+  2771: "Die Karte zeigt keinen Weg von dort zu einem Lift. Kläre vor dem Start, wie du zurückkommst.",
+  2772: "Jeder Weg von dort zu einem Lift führt über einen Lift oder eine Piste, die als gesperrt markiert ist.",
+  2773: "Mit deinen jetzigen Einstellungen und Sperrungen gibt es von dort keinen Weg zu einem Lift.",
+  2774: "Achtung: Die App findet von {0} keinen Weg weiter zu einem Lift.",
 };

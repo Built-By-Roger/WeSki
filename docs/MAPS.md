@@ -113,7 +113,8 @@ to a lift (with the same limit, closures and uphill setting, `Router.wayOn`) is 
 with the metres and the runs, and the voice says it once (#665). Before it warns, it asks once more for a way that stays
 inside the limit, however long, but with at most 10 m of climbing and 100 m on foot. Less than 10 m above the limit is no warning, riding a two-way chair down is no way on (unless it is nearly level; the runs to one are still named when nothing else is left), and
 the warning stays on screen at the destination; it is asked again only when the destination, the limit
-or the closures change.
+or the closures change. When no lift can be reached at all (a run that ends in a valley, say) it says that instead, with
+the reason `Router.whyNoWayOn` finds: closures alone, the skier's settings (perhaps with closures), or the map itself.
 
 **Ski joins (#657).** Where a run stops short of the next run or lift, the build adds a straight "ski join" (graph
 edge `k: 'x'`). Directions measure each join on the terrain along its whole line (`Router._joinProfile`: height every
