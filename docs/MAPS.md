@@ -163,7 +163,7 @@ edge `k: 'x'`). Directions measure each join on the terrain along its whole line
    the lift's station), `zones_source`, `rename` (name
    corrections), `base_link` (how far apart two lift bases may be and still be one base area), `isolated_lifts` (a
    village tow that really is not connected), `building_range`, `poi_range` (keep only places this close to the skiing,
-   for resort towns), `dem_only` (drop what the elevation model does not cover), `extra_lifts` (railways and funiculars
+   for resort towns), `dem_only` (drop what the elevation model does not cover), `extra_lifts` (railways, and funiculars the resort's lift list does not bring in by itself,
    used as lifts: station `[lon, lat]` points, `kind` train/funicular and `rail: true` to follow the mapped track),
    `links` (hand-made joins: a summit tunnel between stations, a lift top to a trail, or `"trail:Name"` first for a run
    that stops short of a lift base), `cell` (terrain grid spacing; chosen automatically for very large resorts).

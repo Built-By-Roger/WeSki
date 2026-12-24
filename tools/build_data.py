@@ -30,6 +30,8 @@ from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import substring
 
 import loose_start
+import official_ratings
+import rail_lifts
 from lift_tags import summer_ride, winter_oneway   # #662
 from run_names import dkey as _dkey
 
@@ -38,7 +40,7 @@ MARGIN = 450.0       # margin around the resort features, metres
 
 LIFT_KINDS = {"cable_car": "tram", "gondola": "gondola", "chair_lift": "chair", "mixed_lift": "chair", "magic_carpet": "carpet",
               "t-bar": "surface", "j-bar": "surface", "platter": "surface", "drag_lift": "surface", "rope_tow": "surface",
-              "train": "train", "funicular": "funicular"}   # the last two come from extra_lifts in the resort config
+              "train": "train", "funicular": "funicular"}   # the last two: extra_lifts in the config, or rail_lifts.py
 # what a surface lift's carriers (and the rider) look like
 SURFACE_STYLE = {"t-bar": "tbar", "j-bar": "tbar", "platter": "platter", "drag_lift": "platter", "rope_tow": "rope"}
 DIFF = {"novice": 0, "easy": 0, "intermediate": 1, "advanced": 2, "expert": 3, "extreme": 3, "freeride": 3}
@@ -124,40 +126,13 @@ def main():
         if x.get("rail"):
             # follow the real track: shortest way along the mapped railway between the two stations
             if rail_adj is None:
-                rail_adj = {}
-                for _, nd, t in ways:
-                    if t.get("railway") in ("rail", "narrow_gauge", "funicular", "light_rail"):
-                        tun = t.get("tunnel") == "yes"
-                        for a_, b_ in zip(nd, nd[1:]):
-                            d = math.dist(nodes[a_], nodes[b_])
-                            rail_adj.setdefault(a_, []).append((b_, d, tun))
-                            rail_adj.setdefault(b_, []).append((a_, d, tun))
+                rail_adj = rail_lifts.graph(ways, nodes, lambda t: t.get("railway") in rail_lifts.RAILS)
             near = lambda p: min(rail_adj, key=lambda i: math.dist(nodes[i], p))
             src, dst = near(ends[0]), near(ends[-1])
             assert math.dist(nodes[src], ends[0]) < 150 and math.dist(nodes[dst], ends[-1]) < 150, f"extra_lifts {x['name']}: no railway near the station"
-            import heapq
-            best, prev, heap = {src: 0.0}, {}, [(0.0, src)]
-            while heap:
-                d, u = heapq.heappop(heap)
-                if u == dst:
-                    break
-                if d > best.get(u, 1e18):
-                    continue
-                for v, w, tun in rail_adj[u]:
-                    if d + w < best.get(v, 1e18):
-                        best[v] = d + w
-                        prev[v] = (u, tun)
-                        heapq.heappush(heap, (d + w, v))
-            assert dst in prev or dst == src, f"extra_lifts {x['name']}: the railway is not joined up between the stations"
-            u = dst
-            ids = [u]
-            while u != src:
-                v, tun = prev[u]
-                if tun:
-                    tunnels.add(frozenset((u, v)))
-                ids.append(v)
-                u = v
-            ids.reverse()
+            way = rail_lifts.along(rail_adj, src, dst)
+            assert way, f"extra_lifts {x['name']}: the railway is not joined up between the stations"
+            ids, tunnels = way
         else:
             for j, pt in enumerate(ends):
                 nid = f"x{k}_{j}"
@@ -169,6 +144,20 @@ def main():
         if x.get("minutes"):
             tags["aerialway:duration"] = str(x["minutes"])
         ways.append((f"x{k}", ids, tags))
+
+    # Funiculars on the resort's own lift list come from their mapped track without a config entry (#663): up only, like
+    # any lift, unless the config names them in two_way_lifts because the resort says they carry people down as well.
+    _off = official_ratings.load(cfg["id"])
+    if _off and isinstance(_off.get("lifts"), list):
+        xl = cfg.get("extra_lifts", [])
+        got, lost = rail_lifts.find(ways, nodes, _off["lifts"], _off.get("lifts_explained", {}),
+                                    [(x["name"], [tf.transform(lon, lat) for lon, lat in x["pts"]]) for x in xl])
+        for k, x in enumerate(got):
+            ways.append((f"x{len(xl) + k}", x["ids"], {"aerialway": "funicular", "name": x["name"], "_tunnels": x["tunnels"]}))
+        if got:
+            print("funiculars on the resort's lift list, built from their track:", ", ".join(x["name"] for x in got))
+        if lost:
+            print("LOOK: funiculars on the resort's lift list, not found in OpenStreetMap:", ", ".join(lost))
 
     # Runs on the resort's trail map that OpenStreetMap lacks, traced by hand from the trail map and the
     # terrain (smooth graded ground between tree islands). Each is {"name", "pts": [[lon, lat], ...]} from
@@ -191,9 +180,6 @@ def main():
     # "way_names" names one OpenStreetMap way: a run mapped as an upper and a lower way under one name, where
     # the resort rates "Upper X" and "Lower X" separately.
     RENAME, WAY_NAMES = cfg.get("rename", {}), cfg.get("way_names", {})
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import official_ratings
-    _off = official_ratings.load(cfg["id"])
     on_list = official_ratings.lookup(_off) if _off else (lambda n: None)
     # names that some downhill way carries as its own name
     named = {RENAME.get(t["name"], t["name"]) for _, _, t in ways if t.get("piste:type") == "downhill" and t.get("name")}
@@ -228,7 +214,7 @@ def main():
         print("left out by the config (drop_ways):", "; ".join(f"{w[2].get('name') or 'way ' + str(w[0])}: {dw[str(w[0])]}"
                                                               for w in pistes if str(w[0]) in dw))
         pistes = [w for w in pistes if str(w[0]) not in dw]
-    # trains and funiculars only come from the resort config (extra_lifts), which gives them their track
+    # trains and funiculars only come from the config (extra_lifts) or the resort's lift list, which give them their track
     lifts = [w for w in ways if w[2].get("aerialway") in LIFT_KINDS and (w[2]["aerialway"] not in ("train", "funicular") or str(w[0]).startswith("x"))]
     if cfg.get("drop_ways"):   # a lift redrawn by hand (Map Studio, docs/MAP_STUDIO.md) leaves OpenStreetMap's line out too
         lifts = [w for w in lifts if str(w[0]) not in dw]

@@ -33,5 +33,14 @@
  "map_names": {
   "バンプス": "Bumps"
  },
- "runs_note": "2026-12-24: the resort's course page (www.kamui-skilinks.com/courses/) lists 26 courses; six of them, all graded advanced like Silky and Dynamic, were missing here and are added at that level, which the map already had."
+ "runs_note": "2026-12-24: the resort's course page (www.kamui-skilinks.com/courses/) lists 26 courses; six of them, all graded advanced like Silky and Dynamic, were missing here and are added at that level, which the map already had.",
+ "way_levels": {
+  "668362742": 3,
+  "668364416": 3,
+  "668364418": 3,
+  "668364415": 3,
+  "1084535596": 3,
+  "1084535597": 3
+ },
+ "way_levels_note": "2026-12-24 (#651): the six ungroomed courses Treerun, Todomatsu, Bumps (two ways), Deep Powder and Fresh Powder. OpenStreetMap rates them expert and the live map has them at level 3. The resort's list has no grade above advanced (black), so its black does not say they are easier: the harder level stays, the colour is the resort's"
 }
