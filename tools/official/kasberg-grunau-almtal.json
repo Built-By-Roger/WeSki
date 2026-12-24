@@ -71,5 +71,8 @@
   "The small Madlries loops 51707247 and 1084716945, where the Alte Familienabfahrt joins, are not on the resort's map: they keep black.",
   "The unnamed ski routes 29852209, 30248315 and 30248317 and the Familienabfahrt (30248268) are not on the resort's map: they keep their class and are not hidden; look again at the rebuild.",
   "Fun Park (2b, blue) is not on our map under that name."
- ]
+ ],
+ "unconfirmed": {
+  "51707244": "two readers disagree on the resort's 2027 plan: the second red line of 7 Sonnenhang, or the blue 2; red is kept as a guess (2026-12-24)"
+ }
 }

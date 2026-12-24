@@ -296,13 +296,26 @@
     "read": "cembros blue along its whole length, from the summit to the Peynier bottom station (sure)"
    },
    "note": "Steep for a blue on our terrain: 38.6 % over 50 m, 35.8 % over 100 m, 33.5 % over 200 m. The resort's own rating wins. Not made as a live copy: goes live with the next rebuild"
+  },
+  {
+   "run": "",
+   "way": "1167740225",
+   "from": 1,
+   "to": 1,
+   "source": "the resort's 2026-27 piste map (www.vars.com), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
   }
  ],
  "way_ratings": {
   "606156201": 1,
   "22953962": 1,
   "30099867": 3,
-  "30099903": 3
+  "30099903": 3,
+  "1167740225": 1
  },
- "way_ratings_note": "The two bulletins share names: Risoul's Lievre and Ecureuil are blue on the Risoul bulletin and on the 2026-27 map, while Vars lists its own Lièvre red and Ecureuils black. Risoul ways 606156201 (Lievre) and 22953962 (Ecureuil) take Risoul's blue; the Vars ways named Ecureuil below Peynier (30099867, 30099903) keep Vars's black (the map draws them blue; the harder source wins)."
+ "way_ratings_note": "The two bulletins share names: Risoul's Lievre and Ecureuil are blue on the Risoul bulletin and on the 2026-27 map, while Vars lists its own Lièvre red and Ecureuils black. Risoul ways 606156201 (Lievre) and 22953962 (Ecureuil) take Risoul's blue; the Vars ways named Ecureuil below Peynier (30099867, 30099903) keep Vars's black (the map draws them blue; the harder source wins). 1167740225: the top of the blue line that leaves the Razis and Platte de la Nonne lifts to the west (further on 'la grande bleue').",
+ "unconfirmed": {
+  "1193907092": "short link, not settled on the 2026-27 map, read 2026-12-24"
+ }
 }

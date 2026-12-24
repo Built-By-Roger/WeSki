@@ -1,5 +1,5 @@
 {
- "source": "Hakuba Happo-one 2026-27 trail map (the resort's own image, happo-one.jp/wp2019/wp-content/themes/happo-one2020/img/info/pamphlet/2026-2027/course_map.jpg and eng2026-2027/course_map.jpg, the same artwork as skimap.org map 49577), line colours and symbols read by hand; and the resort's typed course guide (happo-one.jp/gelande/ and /en/gelande/course/, 難易度 per course). Japanese scheme: 初級者 green, 中級者 red, 上級者 and 超上級者 black. Read 2026-12-22",
+ "source": "Hakuba Happo-one 2026-27 trail map (the resort's own image, happo-one.jp/wp2019/wp-content/themes/happo-one2020/img/info/pamphlet/2026-2027/course_map.jpg and eng2026-2027/course_map.jpg, the same artwork as skimap.org map 49577), line colours and symbols read by hand; and the resort's typed course guide (happo-one.jp/gelande/ and /en/gelande/course/, 難易度 per course). Japanese scheme: 初級者 green, 初・中級者 (green dashed) blue, 中級者 red, 上級者 and 超上級者 black. Read 2026-12-22",
  "fetched": "2026-12-22",
  "scheme": "colour",
  "runs": {
@@ -20,12 +20,12 @@
   "展望コース": 3,
   "名木山ゲレンデ": 2,
   "ウスバ下部": 2,
-  "黒菱林道": 0,
-  "パノラマ林道": 0,
-  "ウスバ迂回路": 0,
+  "黒菱林道": 1,
+  "パノラマ林道": 1,
+  "ウスバ迂回路": 1,
   "咲花ゲレンデ北": 0,
   "咲花ゲレンデ南": 0,
-  "咲花ウェーブ": 0,
+  "咲花ウェーブ": 1,
   "国際下部": 0
  },
  "map_names": {
@@ -39,9 +39,13 @@
   "454576793": 2,
   "454576765": 3,
   "1560753382": 2,
-  "454576769": 0
+  "454576769": 1,
+  "454576792": 1,
+  "454576794": 1,
+  "1560753383": 1,
+  "454576781": 1
  },
- "way_ratings_note": "454576789 is the upper of OpenStreetMap's two 名木山ゲレンデ ways (899 to 821 m, ending at the top of the Nakiyama No.2 Pair): the resort's 2026-27 map draws that short wall above the No.2 Pair as a black 上級者 line (◆), and its status list names it 名木山ゲレンデ壁; the course guide (happo-one.jp/gelande/) rates 名木山ゲレンデ as a whole 中級 with a 35° maximum, and the English guide calls the wall 'Nakikabe'. The lower way (1560753382) is the red 中級者 line along the No.2 Pair. Read by eye on 2026-12-22, so the black stays as OpenStreetMap already has it. 454576793 is an unnamed 1,192 m line (1353 to 1111 m) that is not drawn on the resort's 2026-27 map at all (two readers, 2026-12-23). Its last part runs on the Riesen Slalom slope, which the resort draws red, so it is red, not green. 454576765: matched by place, not by name, to the resort's own map or list; the reason is in the notes of this file, source and date as above. 454576769: the last part of the long 初・中級 trail (green dashed) past board 4-2 to the Kitaone plateau; every branch there is drawn the same way, and stored like the map's other green dashed runs.",
+ "way_ratings_note": "454576789 is the upper of OpenStreetMap's two 名木山ゲレンデ ways (899 to 821 m, ending at the top of the Nakiyama No.2 Pair): the resort's 2026-27 map draws that short wall above the No.2 Pair as a black 上級者 line (◆), and its status list names it 名木山ゲレンデ壁; the course guide (happo-one.jp/gelande/) rates 名木山ゲレンデ as a whole 中級 with a 35° maximum, and the English guide calls the wall 'Nakikabe'. The lower way (1560753382) is the red 中級者 line along the No.2 Pair. Read by eye on 2026-12-22, so the black stays as OpenStreetMap already has it. 454576793 is an unnamed 1,192 m line (1353 to 1111 m) that is not drawn on the resort's 2026-27 map at all (two readers, 2026-12-23). Its last part runs on the Riesen Slalom slope, which the resort draws red, so it is red, not green. 454576765: matched by place, not by name, to the resort's own map or list; the reason is in the notes of this file, source and date as above. 454576769: the last part of the long 初・中級 trail (green dashed) past board 4-2 to the Kitaone plateau; every branch there is drawn the same way, blue like all green dashed runs (454576792, 454576794, 1560753383, 454576781 by place, 2026-12-24). 咲花ウェーブ is dashed down to the fork above board 4-5 and solid green after it: blue for the whole.",
  "not_runs": {
   "グランピングエリア": "glamping area on the resort's status list (happo-one.jp/gelande/condition/), not a ski run",
   "なきやまスノーランド": "snow play area for children at the Nakiyama base, not a ski run",
@@ -79,7 +83,7 @@
   "Sakka Kitaone Quad": "on the map as Sakka Kita One Quad (咲花北尾根クワッド)",
   "Kitaone No.3 Pair": "on the map as Kita One No.3 Pair (北尾根第3ペア)"
  },
- "notes": "Two resort sources, both current: the 2026-27 trail map (one artwork in Japanese and English; legend 超上級者 ◆◆ black, 上級者 ◆ black, 中級者 ■ red, 初・中級者 green dashed, 初級者 green) and the typed course guide. Where they differ the harder is kept: the guide puts 北尾根コース with スカイライン as 中級, the map draws Kitaone Course black; the guide gives リーゼングラートコース, セントラルコース and 黒菱ゲレンデ as 中級・上級, the map draws them black. うさぎ新コース is named in the guide under 兎平ゲレンデ (上級) and drawn black. The forest-road detours (黒菱林道, パノラマ林道, ウスバ迂回路) are drawn green dashed, 初・中級者; the Japanese scheme has no level between green and red, the guide calls 黒菱林道 初級, so they stay green as OpenStreetMap has them. 展望コース (Tenbo, ◆◆ on the map, 上級 in the guide, 250 m) is not on our map: it drops from the top of the Usagidaira area beside the ski-area boundary, west of the top of リーゼンスラロームコース, and rejoins that run above Usagidaira. 白樺ゲレンデ北 and 白樺ゲレンデ南 are not listed: the guide calls 白樺 初級 with an intermediate bottom, the map draws two red lines and one green dashed line there, and OpenStreetMap's 白樺ゲレンデ北 has a green and a red piece, so neither name has one rating. The status list's 北尾根林道, 北尾根急斜面 上段・中段, 北尾根急斜面 下段 and 北尾根新コース are pieces of the Kitaone slope that OpenStreetMap does not name; the map draws the steep pieces black and OpenStreetMap already has the unnamed way 454576765 black. Olympic DH women (OpenStreetMap, red) is not on the resort's lists. Jumping Stadium Chair (OpenStreetMap) is the Hakuba ski-jump stadium lift, not on the resort's lift list.",
+ "notes": "Two resort sources, both current: the 2026-27 trail map (one artwork in Japanese and English; legend 超上級者 ◆◆ black, 上級者 ◆ black, 中級者 ■ red, 初・中級者 green dashed, 初級者 green) and the typed course guide. Where they differ the harder is kept: the guide puts 北尾根コース with スカイライン as 中級, the map draws Kitaone Course black; the guide gives リーゼングラートコース, セントラルコース and 黒菱ゲレンデ as 中級・上級, the map draws them black. うさぎ新コース is named in the guide under 兎平ゲレンデ (上級) and drawn black. The forest-road detours (黒菱林道, パノラマ林道, ウスバ迂回路) are drawn green dashed, 初・中級者; our rule for Japan makes 初・中級 blue (tools/bulk/ratings-japan-2.md); the guide calls 黒菱林道 初級, the harder is kept (changed 2026-12-24). 展望コース (Tenbo, ◆◆ on the map, 上級 in the guide, 250 m) is not on our map: it drops from the top of the Usagidaira area beside the ski-area boundary, west of the top of リーゼンスラロームコース, and rejoins that run above Usagidaira. 白樺ゲレンデ北 and 白樺ゲレンデ南 are not listed: the guide calls 白樺 初級 with an intermediate bottom, the map draws two red lines and one green dashed line there, and OpenStreetMap's 白樺ゲレンデ北 has a green and a red piece, so neither name has one rating. The status list's 北尾根林道, 北尾根急斜面 上段・中段, 北尾根急斜面 下段 and 北尾根新コース are pieces of the Kitaone slope that OpenStreetMap does not name; the map draws the steep pieces black and OpenStreetMap already has the unnamed way 454576765 black. Olympic DH women (OpenStreetMap, red) is not on the resort's lists. Jumping Stadium Chair (OpenStreetMap) is the Hakuba ski-jump stadium lift, not on the resort's lift list.",
  "changes": [
   {
    "run": "Urakuro",
@@ -118,13 +122,94 @@
    "method": "list and map"
   },
   {
+   "run": "白樺ゲレンデ北",
+   "way": "454576792",
+   "from": 0,
+   "to": 1,
+   "source": "Hakuba Happo-one 2026-27 trail map (www.happo-one.jp), read 2026-12-24: green dashed = 初・中級者, blue by our rule for Japan",
+   "date": "2026-12-24",
+   "method": "by name or place on the map, two readers for those matched by place"
+  },
+  {
+   "run": "",
+   "way": "454576794",
+   "from": 0,
+   "to": 1,
+   "source": "Hakuba Happo-one 2026-27 trail map (www.happo-one.jp), read 2026-12-24: green dashed = 初・中級者, blue by our rule for Japan",
+   "date": "2026-12-24",
+   "method": "by name or place on the map, two readers for those matched by place"
+  },
+  {
+   "run": "",
+   "way": "1560753383",
+   "from": 0,
+   "to": 1,
+   "source": "Hakuba Happo-one 2026-27 trail map (www.happo-one.jp), read 2026-12-24: green dashed = 初・中級者, blue by our rule for Japan",
+   "date": "2026-12-24",
+   "method": "by name or place on the map, two readers for those matched by place"
+  },
+  {
+   "run": "",
+   "way": "454576781",
+   "from": 0,
+   "to": 1,
+   "source": "Hakuba Happo-one 2026-27 trail map (www.happo-one.jp), read 2026-12-24: green dashed = 初・中級者, blue by our rule for Japan",
+   "date": "2026-12-24",
+   "method": "by name or place on the map, two readers for those matched by place"
+  },
+  {
    "run": "",
    "way": "454576769",
    "from": 0,
-   "to": 0,
-   "source": "Hakuba Happo-one 2026-27 trail map (www.happo-one.jp), read 2026-12-24",
+   "to": 1,
+   "source": "Hakuba Happo-one 2026-27 trail map (www.happo-one.jp), read 2026-12-24: green dashed = 初・中級者, blue by our rule for Japan",
    "date": "2026-12-24",
-   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+   "method": "by name or place on the map, two readers for those matched by place"
+  },
+  {
+   "run": "パノラマ林道",
+   "way": "154251354",
+   "from": 0,
+   "to": 1,
+   "source": "Hakuba Happo-one 2026-27 trail map (www.happo-one.jp), read 2026-12-24: green dashed = 初・中級者, blue by our rule for Japan",
+   "date": "2026-12-24",
+   "method": "by name or place on the map, two readers for those matched by place"
+  },
+  {
+   "run": "黒菱林道",
+   "way": "154251357",
+   "from": 0,
+   "to": 1,
+   "source": "Hakuba Happo-one 2026-27 trail map (www.happo-one.jp), read 2026-12-24: green dashed = 初・中級者, blue by our rule for Japan",
+   "date": "2026-12-24",
+   "method": "by name or place on the map, two readers for those matched by place"
+  },
+  {
+   "run": "黒菱林道",
+   "way": "933392307",
+   "from": 0,
+   "to": 1,
+   "source": "Hakuba Happo-one 2026-27 trail map (www.happo-one.jp), read 2026-12-24: green dashed = 初・中級者, blue by our rule for Japan",
+   "date": "2026-12-24",
+   "method": "by name or place on the map, two readers for those matched by place"
+  },
+  {
+   "run": "ウスバ迂回路",
+   "way": "1560753387",
+   "from": 0,
+   "to": 1,
+   "source": "Hakuba Happo-one 2026-27 trail map (www.happo-one.jp), read 2026-12-24: green dashed = 初・中級者, blue by our rule for Japan",
+   "date": "2026-12-24",
+   "method": "by name or place on the map, two readers for those matched by place"
+  },
+  {
+   "run": "咲花ウェーブ",
+   "way": "454576774",
+   "from": 0,
+   "to": 1,
+   "source": "Hakuba Happo-one 2026-27 trail map (www.happo-one.jp), read 2026-12-24: green dashed = 初・中級者, blue by our rule for Japan",
+   "date": "2026-12-24",
+   "method": "by name or place on the map, two readers for those matched by place"
   }
  ],
  "way_levels": {

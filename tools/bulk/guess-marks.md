@@ -16,7 +16,7 @@ Order: the most used mountains first (`hand-check-priority.md`), then by metres 
 | No. | Mountain | Runs | Metres | Marked runs (name or way, level, metres) | Result |
 | ---: | --- | ---: | ---: | --- | --- |
 | 1 | Park City (`park-city`) | 1 | 495 | Off Ramp 906390975 green 495 not listed | not opened: Epic site |
-| 2 | Mammoth Mountain (`mammoth`) | 14 | 3394 | East Bowl 1499653534 blue 548 not listed; no name 769175924 green 449 not listed; no name 769175916 blue 351 not listed; no name 769175922 green 305 not listed; no name 799071149 green 282 not listed; no name 769175920 green 244 not listed; no name 799235066 green 202 not listed; no name 1018878021 green 186 not listed; no name 769175921 green 166 not listed; no name 799235065 green 157 not listed; no name 1018878025 blue 152 not listed; no name 1018878022 blue 142 not listed; no name 799235064 blue 106 not listed; no name 769175918 blue 104 not listed |  |
+| 2 | Mammoth Mountain (`mammoth`) | 14 | 3394 | East Bowl 1499653534 blue 548 not listed; no name 769175924 green 449 not listed; no name 769175916 blue 351 not listed; no name 769175922 green 305 not listed; no name 799071149 green 282 not listed; no name 769175920 green 244 not listed; no name 799235066 green 202 not listed; no name 1018878021 green 186 not listed; no name 769175921 green 166 not listed; no name 799235065 green 157 not listed; no name 1018878025 blue 152 not listed; no name 1018878022 blue 142 not listed; no name 799235064 blue 106 not listed; no name 769175918 blue 104 not listed | 2026-12-24: the resort's map prints signs beside names and draws no lines, stay |
 | 3 | Steamboat (`steamboat`) | 1 | 122 | no name 1303329515 green 122 not listed |  |
 | 4 | Jackson Hole (`jackson-hole`) | 1 | 193 | F.I.S. Cut 318672160 black 193 not listed |  |
 | 5 | Big Sky (`big-sky`) | 1 | 276 | no name 1463179690 blue 276 not listed |  |
@@ -49,7 +49,7 @@ Order: the most used mountains first (`hand-check-priority.md`), then by metres 
 | 32 | La Clusaz (`la-clusaz`) | 1 | 452 | no name 30245446 red 452 not listed |  |
 | 33 | Mayrhofen Hippach (`mayrhofen-hippach`) | 1 | 509 | no name 139080687 blue 509 not listed | 2026-12-24: mark off, blue |
 | 34 | Snow Space Salzburg (`snow-space-salzburg`) | 1 | 297 | zur Weltcupstrecke 30754016 red 297 not listed |  |
-| 35 | Forêt Blanche : Vars/Risoul (`foret-blanche-vars-risoul`) | 2 | 555 | no name 1167740225 blue 432 not listed; no name 1193907092 blue 123 not listed |  |
+| 35 | Forêt Blanche : Vars/Risoul (`foret-blanche-vars-risoul`) | 2 | 555 | no name 1167740225 blue 432 not listed; no name 1193907092 blue 123 not listed | 2026-12-24: 1167740225 mark off, blue; the short link stays |
 | 36 | Les Deux Alpes (`les-deux-alpes`) | 1 | 175 | no name 44626287 red 175 not listed |  |
 | 37 | Trysil (`trysil`) | 2 | 1814 | Transport 1424869679 blue 1569; no name 55097614 blue 245 not listed |  |
 | 38 | Aletsch Arena (`aletsch-arena`) | 3 | 594 | no name 102454607 blue 289 not listed; no name 1508000648 blue 192 not listed; no name 31892376 red 113 not listed |  |
@@ -65,7 +65,7 @@ Order: the most used mountains first (`hand-check-priority.md`), then by metres 
 | 48 | Artesina (`artesina`) | 6 | 3901 | no name 1539476977 red 1615; no name 1539479244 red 770; no name 1539477766 red 659; no name 1539479243 red 365; no name 1539479245 blue 286; no name 1539477767 red 206 | 2026-12-24: 3 marks off, 4 stay (not clear or not drawn) |
 | 49 | Raurisertal (`raurisertal`) | 3 | 3597 | no name 472323525 blue 1439; no name 397809905 blue 1176; no name 397809902 blue 982 | 2026-12-24: all 3 marks off (blue) |
 | 50 | Beidahu Ski Resort (`beidahu`) | 15 | 3353 | 林海雪原 1354174040 green 547 not listed; 连接道 1350562366 blue 359 not listed; no name 1245451208 green 352 not listed; no name 1354179999 black 273 not listed; no name 1363031654 blue 249 not listed; no name 1354333290 blue 236 not listed; no name 1313129887 green 231 not listed; no name 1245451201 green 224 not listed; no name 1354179998 blue 212 not listed; no name 1245451203 green 139 not listed; no name 1313917072 green 115 not listed; no name 1313917069 blue 106 not listed; no name 1567534068 blue 105 not listed; no name 1354178164 blue 103 not listed; no name 1354178162 green 102 not listed |  |
-| 51 | Le Massif (`le-massif`) | 11 | 3169 | no name 198651518 green 893 not listed; no name 198707282 green 529 not listed; Accès A 198707360 green 288 not listed; ClubMed Ski In 1070421244 green 268 not listed; Accès D 198707358 blue 218 not listed; Accès B 198707359 green 213 not listed; no name 198707288 green 192 not listed; no name 198707287 green 171 not listed; no name 198869401 green 161 not listed; no name 198707293 black 118 not listed; no name 198869405 black 118 not listed |  |
+| 51 | Le Massif (`le-massif`) | 11 | 3169 | no name 198651518 green 893 not listed; no name 198707282 green 529 not listed; Accès A 198707360 green 288 not listed; ClubMed Ski In 1070421244 green 268 not listed; Accès D 198707358 blue 218 not listed; Accès B 198707359 green 213 not listed; no name 198707288 green 192 not listed; no name 198707287 green 171 not listed; no name 198869401 green 161 not listed; no name 198707293 black 118 not listed; no name 198869405 black 118 not listed | 2026-12-24: dotted access ways without a level, or not drawn, stay |
 | 52 | Kvitfjell (`kvitfjell`) | 3 | 3157 | Pudderskogen 1455113699 blue 2086; Pudderskogen 1455113700 red 899; no name 320426943 red 172 | 2026-12-24: all stay: free-ride area without a level, one not drawn |
 | 53 | Borovets (`borovets`) | 4 | 3023 | no name 105646083 blue 1665 not listed; no name 895939644 red 955 not listed; no name 1024512875 red 257 not listed; no name 895659859 blue 146 not listed |  |
 | 54 | Skigebiet Hündle-Thalkirchdorf (`hundle-thalkirchdorf`) | 3 | 3020 | no name 392771997 blue 1196 not listed; no name 189370634 blue 1126 not listed; no name 189370646 blue 698 not listed | 2026-12-24: ski route 16 raised (three pieces), 2 marks off (blue 9 and 12) |
@@ -74,7 +74,7 @@ Order: the most used mountains first (`hand-check-priority.md`), then by metres 
 | 57 | Belleayre Mountain Ski Center (`belleayre-mountain-center`) | 4 | 2117 | Connector 158017195 green 1070 not listed; no name 385856427 green 788 not listed; Connector 385856424 blue 149 not listed; Connector 385864870 blue 110 not listed |  |
 | 58 | Rinerhorn (`rinerhorn`) | 2 | 2091 | no name 51566882 blue 1291 not listed; no name 1556495837 red 800 not listed | 2026-12-24: 11b raised to red, 2 Rieder Talabfahrt blue, 12 Meder raised to yellow |
 | 59 | Pine Creek (`pine-creek`) | 5 | 2005 | Jenny's Trail 717935178 blue 976 not listed; no name 717935176 green 334 not listed; no name 717935177 green 256 not listed; no name 1011073360 blue 223 not listed; Chubby's Trail 717935175 green 216 not listed |  |
-| 60 | Kals-Matrei (`kals-matrei`) | 6 | 1883 | no name 1576742379 red 652 not listed; no name 728369875 red 592 not listed; no name 31184995 red 200 not listed; no name 31185047 blue 200 not listed; no name 228308370 blue 125 not listed; no name 31185505 red 114 not listed |  |
+| 60 | Kals-Matrei (`kals-matrei`) | 6 | 1883 | no name 1576742379 red 652 not listed; no name 728369875 red 592 not listed; no name 31184995 red 200 not listed; no name 31185047 blue 200 not listed; no name 228308370 blue 125 not listed; no name 31185505 red 114 not listed | 2026-12-24: 728369875 and 1576742379 are blue: red guess → blue, mark off; the short pieces stay |
 | 61 | Pajarito Mountain (`pajarito-mountain`) | 9 | 1796 | no name 1132083209 green 261 not listed; no name 1183349095 blue 232 not listed; no name 1122186316 blue 230 not listed; no name 1122186320 black 207 not listed; no name 1183349094 blue 197 not listed; no name 1122186317 black 192 not listed; no name 1122022715 black 185 not listed; no name 1132083208 blue 159 not listed; no name 986740406 blue 133 not listed |  |
 | 62 | Ski Juwel Alpbachtal-Wildschönau (`juwel-alpbachtal-wildschonau`) | 1 | 1555 | no name 53375734 red 1555 not listed |  |
 | 63 | Ski Center Kopaonik (`center-kopaonik`) | 4 | 1544 | no name 727157699 blue 421 not listed; no name 727138473 blue 404 not listed; no name 727157710 blue 362 not listed; no name 727157697 blue 357 not listed |  |
@@ -85,7 +85,7 @@ Order: the most used mountains first (`hand-check-priority.md`), then by metres 
 | 68 | Gstaad - Saanen - Rougemont (`gstaad-saanen-rougemont`) | 2 | 1372 | no name 86249824 blue 749 not listed; no name 783373355 blue 623 not listed | 2026-12-24: upper 70 raised to red; the Hublelift line stays (half of it not drawn) |
 | 69 | Crystal Mountain (`crystal-mountain-michigan`) | 3 | 1365 | no name 1026565332 green 654 not listed; no name 1340530560 green 464 not listed; no name 562088686 green 247 not listed | 2026-12-24: Shelburg's Chute raised to blue, green line by Megan's Way mark off; ridge line stays |
 | 70 | Edelweiss (`edelweiss`) | 5 | 1292 | no name 1458425784 red 604 not listed; no name 1458425787 blue 276 not listed; no name 1458425785 blue 166 not listed; no name 1458425894 red 140 not listed; no name 1458425786 red 106 not listed |  |
-| 71 | Yongpyong (`yongpyong`) | 3 | 1287 | no name 1586249894 blue 862 not listed; no name 996685257 black 215 not listed; no name 996680564 blue 210 not listed |  |
+| 71 | Yongpyong (`yongpyong`) | 3 | 1287 | no name 1586249894 blue 862 not listed; no name 996685257 black 215 not listed; no name 996680564 blue 210 not listed | 2026-12-24: not drawn on the resort's map, stay |
 | 72 | Black River Basin (`black-river-basin`) | 2 | 1283 | Family X Cross 1193263380 blue 654 not listed; Shanty Girl 1193263381 blue 629 not listed |  |
 | 73 | Rosa Khutor (`rosa-khutor`) | 4 | 1214 | no name 781636083 red 518 not listed; no name 260784106 red 300 not listed; no name 404919891 red 283 not listed; no name 550599727 blue 113 not listed |  |
 | 74 | Hochzillertal-Hochfügen (`hochzillertal-hochfugen`) | 1 | 1198 | no name 1481678526 red 1198 not listed |  |
@@ -95,19 +95,19 @@ Order: the most used mountains first (`hand-check-priority.md`), then by metres 
 | 78 | Guzet-Neige (`guzet-neige`) | 1 | 990 | no name 854221727 red 990 not listed | 2026-12-24: stays: two La Trappe runs, blue and red |
 | 79 | Vals (`vals`) | 1 | 970 | no name 30981726 red 970 not listed |  |
 | 80 | Cerro Castor (`cerro-castor`) | 3 | 927 | no name 943137210 blue 490; Terrain Park 222583833 blue 305; no name 943137207 green 132 |  |
-| 81 | Sainte-Foy Tarentaise (`sainte-foy-tarentaise`) | 2 | 812 | Natur' Découverte Grand Bois 225146618 blue 586 not listed; no name 1512277694 black 226 not listed |  |
-| 82 | Hakuba Happo One (`hakuba-happo-one`) | 1 | 806 | no name 454576769 green 806 not listed | 2026-12-24: mark off, green dashed |
+| 81 | Sainte-Foy Tarentaise (`sainte-foy-tarentaise`) | 2 | 812 | Natur' Découverte Grand Bois 225146618 blue 586 not listed; no name 1512277694 black 226 not listed | 2026-12-24: 1512277694 is red on the resort's map: black guess → red, mark off; Natur' Découverte Grand Bois is not on the map, stays |
+| 82 | Hakuba Happo One (`hakuba-happo-one`) | 1 | 806 | no name 454576769 green 806 not listed | 2026-12-24: 454576769 mark off, blue; nine other dashed 初・中級 runs green → blue |
 | 83 | Peyragudes (`peyragudes`) | 2 | 805 | Passe Bleue 203579988 blue 637 not listed; no name 217589662 blue 168 not listed |  |
-| 84 | Abondance (`abondance`) | 1 | 804 | no name 787515409 blue 804 not listed |  |
+| 84 | Abondance (`abondance`) | 1 | 804 | no name 787515409 blue 804 not listed | 2026-12-24: no current map of the resort found, stays |
 | 85 | Ski centar "Ravna Planina" (`centar-ravna-planina-pale-center-ravna-p`) | 1 | 794 | 3 753408126 red 794 not listed |  |
 | 86 | Meiho (`meiho`) | 4 | 734 | no name 1473261987 red 303 not listed; no name 1473261983 blue 159 not listed; no name 1473261985 blue 145 not listed; no name 1473261986 blue 127 not listed |  |
 | 87 | Grindelwald First (`grindelwald-first`) | 2 | 713 | no name 1469798411 red 559 not listed; Halfpipe 736234659 red 154 not listed |  |
 | 88 | Mürren/Schilthorn (`murren-schilthorn`) | 1 | 681 | no name 208096178 red 681 not listed | 2026-12-24: stays: race course |
 | 89 | Obertauern (`obertauern`) | 2 | 643 | Grünwaldkopf Osthang 427775654 black 511 not listed; no name 31422797 red 132 not listed |  |
 | 90 | Krasnaya Glinka (`krasnaya-glinka`) | 1 | 642 | 5 692074606 red 642 |  |
-| 91 | Orcières Merlette (`orcieres-merlette`) | 1 | 641 | no name 1157451300 blue 641 not listed |  |
+| 91 | Orcières Merlette (`orcieres-merlette`) | 1 | 641 | no name 1157451300 blue 641 not listed | 2026-12-24: 1157451300 is Prelles: mark off, blue |
 | 92 | Klövsjö / Storhogna (`klovsjo-storhogna`) | 4 | 636 | no name 1089441162 blue 181 not listed; no name 1089441161 blue 169 not listed; no name 1089441167 blue 148 not listed; no name 1089441168 red 138 not listed |  |
-| 93 | Feldberg (`feldberg`) | 1 | 626 | Wolfsgrübleweg 35830935 blue 626 |  |
+| 93 | Feldberg (`feldberg`) | 1 | 626 | Wolfsgrübleweg 35830935 blue 626 | 2026-12-24: not a numbered run on the resort's map, stays |
 | 94 | Skigebiet Damüls-Mellau (`damuls-mellau`) | 2 | 614 | Speed-Strecke (Geschwindigkeitsmessung) 1575153022 red 346 not listed; Speed-Strecke (Geschwindigkeitsmessung) 488859970 red 268 not listed |  |
 | 95 | Snow Valley (`snow-valley`) | 4 | 553 | no name 1492040681 green 192 not listed; no name 1358003350 green 139 not listed; no name 1017020351 green 115 not listed; no name 196054392 green 107 not listed |  |
 | 96 | Hochoetz-Kühtai (`hochoetz-kuhtai`) | 2 | 548 | no name 764208094 red 314 not listed; no name 1578273404 red 234 not listed |  |
@@ -124,11 +124,11 @@ Order: the most used mountains first (`hand-check-priority.md`), then by metres 
 | 107 | Mission Ridge (`mission-ridge`) | 2 | 493 | no name 62226633 blue 281 not listed; no name 62226706 green 212 not listed |  |
 | 108 | Three Summits (`three-summits`) | 3 | 478 | no name 464211804 blue 230 not listed; no name 914241901 blue 140 not listed; no name 914241900 blue 108 not listed |  |
 | 109 | Miyagi Zao Sumikawasu Snow Park (`miyagi-zao-sumikawasu-snow-park`) | 1 | 476 | * 482033667 red 476 not listed |  |
-| 110 | Lookout Pass (`lookout-pass`) | 1 | 450 | no name 1281052589 black 450 not listed |  |
+| 110 | Lookout Pass (`lookout-pass`) | 1 | 450 | no name 1281052589 black 450 not listed | 2026-12-24: Exit 0 is blue: black guess → blue, mark off |
 | 111 | Takasu Snow Park (`takasu-snow-park`) | 3 | 442 | no name 1140721097 blue 169 not listed; no name 1140721101 blue 150 not listed; no name 1140721099 red 123 not listed |  |
 | 112 | Zieleniec (`zieleniec`) | 2 | 434 | no name 390896584 blue 226 not listed; no name 1360619223 blue 208 not listed |  |
 | 113 | Dynaland (`dynaland`) | 2 | 433 | オトメツリーラン 1140721093 black 251; no name 1140721092 blue 182 not listed |  |
-| 114 | Kasberg Grünau - Almtal (`kasberg-grunau-almtal`) | 1 | 431 | no name 51707244 red 431 not listed |  |
+| 114 | Kasberg Grünau - Almtal (`kasberg-grunau-almtal`) | 1 | 431 | no name 51707244 red 431 not listed | 2026-12-24: two readers disagree, red stays as a guess |
 | 115 | Betelberg (`betelberg`) | 1 | 412 | no name 783687110 red 412 not listed |  |
 | 116 | Ski Santa Fe, Santa Fe, Q38555 (`santa-fe-santa-fe-q38555`) | 2 | 412 | no name 1503344935 green 277 not listed; no name 93272868 green 135 not listed |  |
 | 117 | Pelvoux-Vallouise (`pelvoux-vallouise`) | 1 | 393 | Boardercross 1342452487 red 393 not listed |  |
