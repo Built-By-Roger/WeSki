@@ -236,5 +236,11 @@
   "160403654": "not drawn on the 2026 Paradiski piste map (read 2026-12-24)",
   "160404893": "not drawn on the 2026 Paradiski piste map (read 2026-12-24)",
   "1131149811": "not drawn on the 2026 Paradiski piste map (read 2026-12-24)"
+ },
+ "kept_harder": {
+  "way 156542685": "2026-12-24: the live map shows it harder than this file; a short piece of a run that is otherwise at the file's level. No resort source rates this piece by itself and no reason was written down earlier: kept harder, never easier on a guess",
+  "way 681212023": "2026-12-24: the live map shows it harder than this file; a short piece of a run that is otherwise at the file's level. No resort source rates this piece by itself and no reason was written down earlier: kept harder, never easier on a guess",
+  "way 803838365": "2026-12-24: the live map shows it harder than this file; a short piece of a run that is otherwise at the file's level. No resort source rates this piece by itself and no reason was written down earlier: kept harder, never easier on a guess",
+  "way 819371482": "2026-12-24: the live map shows it harder than this file; a short piece of a run that is otherwise at the file's level. No resort source rates this piece by itself and no reason was written down earlier: kept harder, never easier on a guess"
  }
 }

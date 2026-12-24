@@ -91,5 +91,8 @@
  "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (the resort's site refuses Claude by name in robots.txt); the ratings stay as they are",
  "not_on_list": {
   "910146359": "nothing in this file shows that the resort uses this name; the entry only carries the rating"
+ },
+ "kept_harder": {
+  "way 143938377": "2026-12-24: the live map shows it harder than this file; the resort's own site may not be read by us, so there is no second source: kept harder"
  }
 }

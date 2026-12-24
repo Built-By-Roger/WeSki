@@ -207,5 +207,8 @@
  },
  "same_as": {
   "9a Burgstallalm Ostabfahrt": "Burgstallalmabfahrt"
+ },
+ "kept_harder": {
+  "way 32679052": "2026-12-24: the live map shows it harder than this file; a short piece of a run that is otherwise at the file's level. No resort source rates this piece by itself and no reason was written down earlier: kept harder, never easier on a guess"
  }
 }
