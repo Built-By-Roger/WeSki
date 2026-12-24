@@ -6,6 +6,10 @@ ratings file (224 of 1,346). "When" is the last fetch in that session's own comm
 The web address is the one in `tools/resorts/<id>.json`. A run may be raised for steepness only after that site was opened, or was found refusing or dead
 (`docs/TRAIL_RATINGS.md`). The 67 sites that had never been opened were read on 2026-12-24.
 
+Also read, though the ratings file is complete: Copper Mountain, 2026-12-24, www.coppercolorado.com and the typed trail and lift lists its own
+pages point automated readers to (api.coppercolorado.com: no robots.txt rules, a few requests, no refusal). Every level on the list is ours, or ours
+is harder. cms.coppercolorado.com refuses automated readers and stays closed.
+
 | Result | Mountains |
 | --- | --- |
 | opened, no levels | 67 |
