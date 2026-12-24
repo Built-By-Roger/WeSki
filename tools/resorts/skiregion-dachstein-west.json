@@ -66,5 +66,7 @@
    "end": true,
    "why": "its onward runs (Ötscher Abfahrt, run 1363849846) all start on the lift's line 42 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "two_way_lifts": ["310410207"],
+ "two_way_lifts_note": "dachstein.at/en/tickets-prices/winter-tickets/cable-car-ticket, winter 2026/27: 'Ascent & Descent' and 'Descent' valid on the Donnerkogelbahn; read 2026-12-24"
 }

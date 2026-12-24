@@ -42,5 +42,7 @@
  "way_names": {
   "303560134": "Danusa – Schwänzelegg"
  },
- "lift_names_source": "the resort's lift list with type, length and height (www.gruesch-danusa.ch/informationen/liftanlagen), read 2026-12-24"
+ "lift_names_source": "the resort's lift list with type, length and height (www.gruesch-danusa.ch/informationen/liftanlagen), read 2026-12-24",
+ "two_way_lifts": ["82712779", "1526169871"],
+ "two_way_lifts_note": "gruesch-danusa.ch/informationen/tarife: '1 Sektion retour', '2 Sektionen retour'; read 2026-12-24"
 }

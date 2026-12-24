@@ -55,5 +55,7 @@
    "end": true,
    "why": "its onward runs (run 102212457, run 102212443, run 102212444) all start on the lift's line 75 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "two_way_lifts": ["33053106", "101845716"],
+ "two_way_lifts_note": "ankogel-mallnitz.at/de/tickets-tarife-winter: 'Berg- & Talfahrt (Bergstation 2.636 m)' and '(Mittelstation 1.945 m)'; read 2026-12-24"
 }

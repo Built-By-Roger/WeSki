@@ -53,8 +53,12 @@
   "other": 100.0
  },
  "two_way_lifts": [
-  "Luftseilbahn Gerschnialp-Trübsee"
+  "Luftseilbahn Gerschnialp-Trübsee",
+  "719574404",
+  "719574405",
+  "969609557"
  ],
+ "two_way_lifts_note": "engelberg.ch/bergbahnen/preise-winter: 'Einzelfahrt / Retourfahrt' Engelberg–Trübsee, –Stand and –TITLIS, 'Letzte Talfahrt 17.00'; read 2026-12-24",
  "isolated_lifts": [
   "Kinderskilift \"Snowtubing\""
  ],

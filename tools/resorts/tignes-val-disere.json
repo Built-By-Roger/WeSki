@@ -495,5 +495,7 @@
  "extra_trails": [
   {"name": "Traversée du Rogoney", "pts": [[6.979243, 45.439943], [6.979013, 45.44027]], "piece": true, "why": "41 m between ways 450069768 and 822312421: the resort's trail map of 2026-10-22 draws the blue as one line (read 2026-12-24). Leave out if OpenStreetMap has the piece"}
  ],
- "keep_traced": ["Traversée du Rogoney"]
+ "keep_traced": ["Traversée du Rogoney"],
+ "two_way_lifts": ["32359329", "30676438"],
+ "two_way_lifts_note": "tignes.net, passes for pedestrians winter 2026-27: Téléphérique de l'Olympique and Téléphérique du Fornet, each with a 'Dernière descente'; read 2026-12-24"
 }

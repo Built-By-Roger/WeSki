@@ -83,5 +83,7 @@
    ""
   ]
  },
- "split_ways_note": "the side branch of the Omori Giant Course changes from red to green at the bend on the resort's trail map; the lower part is rated by way 20888270067 in tools/official/zao-onsen.json (read 2026-12-23)"
+ "split_ways_note": "the side branch of the Omori Giant Course changes from red to green at the bend on the resort's trail map; the lower part is rated by way 20888270067 in tools/official/zao-onsen.json (read 2026-12-23)",
+ "two_way_lifts": ["309920444", "309920452"],
+ "two_way_lifts_note": "zaoropeway.co.jp/winter: single and return fares (片道, 往復) to 樹氷高原駅 and 地蔵山頂駅; read 2026-12-24"
 }

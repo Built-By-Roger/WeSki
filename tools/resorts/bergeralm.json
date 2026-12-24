@@ -38,5 +38,7 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "two_way_lifts": ["22715771"],
+ "two_way_lifts_note": "bergeralm.net/preise-und-tarife: 'Einzelfahrten Tal - Mitte + Retour, Mitte - Tal'; read 2026-12-24"
 }
