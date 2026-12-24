@@ -53,5 +53,23 @@
  ],
  "isolated_notes": {
   "Za Prahou": "rule: not joined to the rest of the lifts on the map"
+ },
+ "lift_unloading": {
+  "52612022": {
+   "at": [
+    12.932425,
+    50.40519
+   ],
+   "end": true,
+   "why": "its onward runs (Neklid Křižná, Boží Dar - Za Prahou II., Boží Dar - Za Prahou I.) all start on the lift's line 38 m before the end wheel; read from the lines only, not from the resort's map"
+  },
+  "52612034": {
+   "at": [
+    12.942328,
+    50.403137
+   ],
+   "end": true,
+   "why": "its only onward run (Neklid Karásek I.) starts on the lift's line 46 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

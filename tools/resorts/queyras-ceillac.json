@@ -41,5 +41,23 @@
  ],
  "isolated_notes": {
   "Tourres": "rule: not joined to the rest of the lifts on the map"
+ },
+ "lift_unloading": {
+  "191609714": {
+   "at": [
+    6.807649,
+    44.623245
+   ],
+   "end": true,
+   "why": "its onward runs (Chaurionde, Les Fontinets, Sainte-Anne) all start on the lift's line 48 m before the end wheel; read from the lines only, not from the resort's map"
+  },
+  "1032873938": {
+   "at": [
+    6.808908,
+    44.630105
+   ],
+   "end": true,
+   "why": "its onward runs (Coste Belle, Pra Loupet) all start on the lift's line 44 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

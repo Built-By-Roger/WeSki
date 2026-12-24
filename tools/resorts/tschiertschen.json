@@ -34,5 +34,23 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "lift_unloading": {
+  "22392888": {
+   "at": [
+    9.584099,
+    46.796193
+   ],
+   "end": true,
+   "why": "its onward runs (Früehschloucht, Jakobi) all start on the lift's line 59 m before the end wheel; read from the lines only, not from the resort's map"
+  },
+  "22702346": {
+   "at": [
+    9.570599,
+    46.807629
+   ],
+   "end": true,
+   "why": "its onward runs (Joch, Jochalp) all start on the lift's line 53 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

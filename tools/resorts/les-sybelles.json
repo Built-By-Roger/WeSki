@@ -106,5 +106,15 @@
  "way_names": {
   "723508666": "Les Deux Croix"
  },
- "way_names_note": "2026-12-21, from the 2026-27 map and the Lumiplan bulletin: OpenStreetMap's 'Pierre du Turc' run beside the 2 Croix lifts is the blue the map labels '2 croix' and the bulletin lists as LES DEUX CROIX (blue); Pierre du Turc is a chairlift in the bulletin, not a run"
+ "way_names_note": "2026-12-21, from the 2026-27 map and the Lumiplan bulletin: OpenStreetMap's 'Pierre du Turc' run beside the 2 Croix lifts is the blue the map labels '2 croix' and the bulletin lists as LES DEUX CROIX (blue); Pierre du Turc is a chairlift in the bulletin, not a run",
+ "lift_unloading": {
+  "19735037": {
+   "at": [
+    6.207086,
+    45.200976
+   ],
+   "end": true,
+   "why": "its onward runs (Bartavelle, run 1356845101) all start on the lift's line 33 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ }
 }
