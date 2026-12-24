@@ -1,25 +1,86 @@
 {
- "source": "no list from the resort read yet",
- "fetched": "2026-12-23",
+ "source": "the resort's typed run list and new piste map (December 2026) on the home page of www.praliskiarea.com, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
  "scheme": "colour",
- "partial": "only the runs named here, raised one level as a guess because our terrain is far too steep for their colour. Replace this file when the resort's own list is read",
- "runs": {},
- "way_ratings": {
-  "298234717": 2
+ "runs": {
+  "Oro": 2,
+  "Pra Rond": 2,
+  "Rossa Gran Saret": 3,
+  "Pista Baby": 1,
+  "Bacias": 3,
+  "Bric Rond": 3,
+  "Ciatlet": 1
  },
- "way_ratings_note": "2026-12-23, our terrain only: tools/bulk/steep-missed-ne2.md",
+ "way_ratings": {
+  "298234731": 2,
+  "1016956546": 2,
+  "298234715": 2,
+  "298234714": 2,
+  "298234716": 2,
+  "298234717": 3,
+  "298234718": 3,
+  "298234719": 2,
+  "298234729": 3,
+  "298234730": 2
+ },
+ "way_ratings_note": "By place, two readers. 3 Bric Rond and 1a (298234729, from the top of the Alpet lift to the foot of the Ciatlet lift) are black; 1b (298234719) red and 1c (298234717) black, told apart only by their order beside the Ciatlet lift, so 1c stays a guess. The live map had 298234729 blue, two levels too easy. 1 is blue. Its last stretch on our map (298234723, below the top of the Alpet lift at about 2236 m down to 2169 m) is not blue 1 on the resort's map, which ends at that top station; it is probably the top of red 6: cut there at the rebuild. 5 Oro and 7 Pra Rond are red on the list and map, black on live. 8 Baby Ghigo is blue. The runs 3a, 6b, 6c and 6d are missing on our map.",
  "unconfirmed": {
-  "298234717": "too steep for its colour; no resort source read yet"
+  "298234717": "1c black by its order beside the Ciatlet lift only"
  },
  "changes": [
   {
+   "run": "Bric Rond",
+   "way": "298234721",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's typed run list and new piste map (December 2026) on the home page of www.praliskiarea.com",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind"
+  },
+  {
    "run": "",
-   "way": "298234717",
+   "way": "298234729",
+   "from": 1,
+   "to": 3,
+   "source": "the resort's typed run list and new piste map (December 2026) on the home page of www.praliskiarea.com",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind"
+  },
+  {
+   "run": "",
+   "way": "298234719",
    "from": 1,
    "to": 2,
-   "source": "our terrain",
-   "date": "2026-12-23",
-   "method": "steepness, as a guess"
+   "source": "the resort's typed run list and new piste map (December 2026) on the home page of www.praliskiarea.com",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind; 1b or 1c, at least red"
+  },
+  {
+   "run": "",
+   "way": "298234717",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's typed run list and new piste map (December 2026) on the home page of www.praliskiarea.com",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind; 1c by its order beside the lift, a guess"
+  },
+  {
+   "run": "Oro",
+   "way": "298234724",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's typed run list and new piste map (December 2026) on the home page of www.praliskiarea.com",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind; the number and the place at the Alpet lift are clear. Prepared for the rebuild; the live map still shows the harder sign"
+  },
+  {
+   "run": "Pra Rond",
+   "way": "298234726",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's typed run list and new piste map (December 2026) on the home page of www.praliskiarea.com",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind; the number and the place at the Alpet lift are clear. Prepared for the rebuild; the live map still shows the harder sign"
   }
  ]
 }

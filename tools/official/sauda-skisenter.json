@@ -1,0 +1,25 @@
+{
+ "source": "the resort's piste map (trasekart.jpg, linked from the front page of www.saudaskisenter.no; the file is from 2019), read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "49260939": 1,
+  "49260942": 2,
+  "49260943": 2,
+  "49260936": 0,
+  "49260945": 0,
+  "49260949": 0,
+  "49260953": 4,
+  "49261970": 4,
+  "49261971": 2,
+  "49261972": 2,
+  "49261974": 1,
+  "49261977": 0,
+  "1121630232": 0,
+  "1121630233": 2,
+  "1121630225": 0
+ },
+ "way_ratings_note": "Every run on the map has the level we show, read by one reader because nothing changes. At the Djuvsbotn lift 49260939 blue, 49260942 and 49260943 red; from the top of the Fjelltrekket the green way down 49260945, 49260949, 49260936 and 1121630232, the red one 1121630233, 49261972 and 49261971, and the children's lift green. 49261970 is the black run along the main lifts and 49260953 is black above and blue below on the map: both are the yellow off-piste kind on live, one level harder, and stay so. 49260952 and the short links are not clearly on the map: not read.",
+ "changes": []
+}
