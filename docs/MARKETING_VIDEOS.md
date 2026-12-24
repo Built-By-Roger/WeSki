@@ -35,6 +35,8 @@ take as they are.
 - **Every video ends with the same translucent end card** that fades in softly over the last second (as after the
   weather video): SkiWithMe, "Download free on" and the two store badges, held 4 s. No solid card, no hard cut, no
   mountain-range graphic.
+- **Going into the end card the picture only darkens**, smoothly, to the end card's own see-through look and then holds;
+  nothing flashes, goes solid or snaps back (owner, 2026-12-24).
 
 - **One example of each kind first:** before a new series, one example of each kind (flyover, weather, guess with its
   story, each feature) goes to the owner labelled "EXAMPLE – <kind>", and their corrections are added here before the

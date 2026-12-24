@@ -656,11 +656,17 @@ async function recordJob(browser, job, dir, stills, cover = null, safe = false) 
         for (const el of document.querySelectorAll('#mk [data-in]')) {
           const a = Math.max(0, Math.min(1, (f - Number(el.dataset.in)) / 12)), e = a * a * (3 - 2 * a);
           const o = el.dataset.out ? Math.max(0, Math.min(1, (f - Number(el.dataset.out)) / 18)) : 0;
-          el.style.opacity = String(e * (1 - out) * (1 - o * o * (3 - 2 * o))); el.style.transform = `translateY(${(1 - e) * 16}px)`;
+          // the dark shading at the top and bottom stays until the end card covers it, handing over to the card so
+          // the picture only darkens to the card's own see-through look and stays there (owner, 2026-12-24: it went
+          // bright, then a solid blue, then back to see-through); s = the shading whose cover, under the card's, keeps
+          // what shows through the same (both about 85% dark)
+          const sh = el.classList.contains('shade-t') || el.classList.contains('shade-b');
+          const hand = Math.max(0, Math.min(1, (1 - 0.15 / (1 - 0.85 * end)) / 0.85));
+          el.style.opacity = String(sh ? e * hand : e * (1 - out) * (1 - o * o * (3 - 2 * o))); el.style.transform = sh ? '' : `translateY(${(1 - e) * 16}px)`;
         }
         const E = document.getElementById('mk-end'); E.style.opacity = String(end);
         window.__endAnim(document, endF + 4); window.__wxAnim(document, f, out);
-        document.querySelector('#map canvas').style.filter = end > 0 && end < 1 ? `blur(${(end * 10).toFixed(2)}px) saturate(${1 - 0.3 * end})` : '';
+        // no blur on the map: it blurred to a solid blue while the card came in, then snapped back sharp under it
       }, [f / (total - 1), f, out, end, f - (fly - 8)]);
       await page.clock.runFor(1000 / FPS);
       if (f === coverF) await shootCover(page, cover);
