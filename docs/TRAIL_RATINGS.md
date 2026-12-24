@@ -109,6 +109,9 @@ harder colour is kept:
 Such parts go in `way_ratings`, and `way_ratings_note` gives the map's year and where the colour changes. Each part
 easier than the list needs a blind second reading. Example: `bjornrike.json`.
 
+**Two current resort sources disagree:** the harder counts, except where the trip comparison shows that raising the run
+sends people over ground that is really harder. Example: West to Central Lower Crossover in `three-summits.json`.
+
 Misspelled run names from OpenStreetMap are corrected with a `rename` entry in the resort config (see `saddleback.json`).
 
 ## Numbered runs (resorts whose maps number their runs)
