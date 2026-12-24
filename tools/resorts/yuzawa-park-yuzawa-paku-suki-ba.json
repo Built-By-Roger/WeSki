@@ -37,5 +37,14 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "504416217": "第3ペアリフト",
+  "504416220": "第7リフト",
+  "504416215": "第8ペアリフト",
+  "504416216": "第9ペアリフト",
+  "504416218": "第1ペアリフト",
+  "504416219": "第2ペアリフト"
+ },
+ "lift_names_source": "the resort's course map with lift names and lengths (www.park-resort.com), read 2026-12-24; the two pairs of twins by their left and right on it"
 }

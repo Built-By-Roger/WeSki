@@ -35,5 +35,9 @@
  "terrain_shares": {
   "1m": 99.2,
   "30m": 0.8
- }
+ },
+ "way_names": {
+  "200662300": "T-bar pente école"
+ },
+ "lift_names_source": "the resort's trail map with its lift key (montgrandfonds.com/fr/live, NVLCr1-g.jpeg), read 2026-12-24"
 }

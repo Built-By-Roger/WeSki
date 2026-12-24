@@ -35,5 +35,18 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "way_names": {
+  "505797394": "第1ペアリフト",
+  "505797391": "第2クワッドリフト",
+  "505797390": "第3ペアリフト",
+  "505797389": "第4クワッドリフト"
+ },
+ "lift_names_source": "the resort's course map 2025-26 with lengths (www.jeunesse-ski.com/02_grende/), read 2026-12-24",
+ "drop_ways": {
+  "505797389": "this winter (2026-27) only, bring it back afterwards: the resort's course map marks 第4クワッドリフト 休止中 (not running) and the slope below it no entry (www.jeunesse-ski.com, read 24 Dec 2026)",
+  "505797381": "this winter (2026-27) only, bring it back afterwards: the resort's course map marks 第4クワッドリフト 休止中 (not running) and the slope below it no entry (www.jeunesse-ski.com, read 24 Dec 2026)",
+  "505797382": "this winter (2026-27) only, bring it back afterwards: the resort's course map marks 第4クワッドリフト 休止中 (not running) and the slope below it no entry (www.jeunesse-ski.com, read 24 Dec 2026)",
+  "505797383": "this winter (2026-27) only, bring it back afterwards: the resort's course map marks 第4クワッドリフト 休止中 (not running) and the slope below it no entry (www.jeunesse-ski.com, read 24 Dec 2026)"
  }
 }

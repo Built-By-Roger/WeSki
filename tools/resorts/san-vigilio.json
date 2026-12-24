@@ -36,5 +36,9 @@
  },
  "two_way_lifts": [
   "Vigiljoch - San Vigilio"
- ]
+ ],
+ "way_names": {
+  "25332714": "Sessellift"
+ },
+ "lift_names_source": "the resort's page about it (www.vigiljoch.com/de/sessellift/), read 2026-12-24"
 }

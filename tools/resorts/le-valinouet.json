@@ -33,5 +33,12 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "way_names": {
+  "260475259": "Arbalète 1",
+  "260475258": "Télésiège quadruple 2",
+  "260475262": "Télésiège triple 3",
+  "259805000": "Télésiège quadruple 4"
+ },
+ "lift_names_source": "the resort's trail map of March 2026 with its numbered lift key (valinouet.qc.ca, valinouet_mapdespistes_grandformat_vf_8x11_2026.pdf), read 2026-12-24"
 }
