@@ -74,5 +74,8 @@
   "228308370": "short piece, not settled on the resort's map, read 2026-12-24",
   "31185047": "short piece, not settled on the resort's map, read 2026-12-24",
   "31185505": "short piece, not settled on the resort's map, read 2026-12-24"
+ },
+ "kept_harder": {
+  "way 1037357911": "2026-12-24: the live map shows it harder than this file; 42 m, not drawn on the resort's 2023 map: kept harder"
  }
 }

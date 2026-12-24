@@ -114,5 +114,8 @@
   "Tritt - Zanuz": "12b, red, new on the 2026-12-22 report; no line of that name in OpenStreetMap",
   "See Egg - Tritt": "13b, red, new on the 2026-12-22 report; no line of that name in OpenStreetMap"
  },
- "left_untraced_note": "Listed runs with no named line in OpenStreetMap; placing them from the resort's drawn map is left for a later pass (owner item)."
+ "left_untraced_note": "Listed runs with no named line in OpenStreetMap; placing them from the resort's drawn map is left for a later pass (owner item).",
+ "kept_harder": {
+  "way 909395814": "2026-12-24: the live map shows it harder than this file; a short piece of a run that is otherwise at the file's level. No resort source rates this piece by itself and no reason was written down earlier: kept harder, never easier on a guess"
+ }
 }

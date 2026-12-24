@@ -20,17 +20,15 @@
   "Lyžařská škola": "Miki"
  },
  "runs_note": "Zelená (the green one) is only a name: the resort lists it as středně těžká and draws it red, as on live. Středně těžká is red and lehká is blue.",
- "held_changes": "Easier than live, for the rebuild: Jižní I. (309933288, 399 m) and Lyžařská škola (668870077, 87 m) are red on live as our own guesses; the resort lists every run on the south side and in the children's park as lehká (blue).",
+ "way_ratings": {
+  "309933288": 2
+ },
+ "way_ratings_note": "Jižní I. (309933288, 399 m) stays red. That it is the list's Jižní TLV (lehká, blue) is one reading only, and its steepest 30 m are 26.6 degrees (2026-12-24).",
+ "unconfirmed": {
+  "309933288": "one reading takes it for the list's blue Jižní TLV, but its steepest 30 m are 26.6 degrees; red as a guess until a second source"
+ },
+ "held_changes": "Easier than live: only Lyžařská škola (668870077, 87 m), which the resort's list gives as lehká (blue). Jižní I. is NOT made easier, see way_ratings_note.",
  "changes": [
-  {
-   "run": "Jižní I.",
-   "way": "309933288",
-   "from": 2,
-   "to": 1,
-   "source": "the resort's run list: every run on the south side is lehká (blue); the live red was our own guess",
-   "date": "2026-12-23",
-   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
-  },
   {
    "run": "Lyžařská škola",
    "way": "668870077",
@@ -38,7 +36,7 @@
    "to": 1,
    "source": "the resort's run list: every run in the children's park is lehká (blue); the live red was our own guess",
    "date": "2026-12-23",
-   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+   "method": "On the live map since 2026-12-24 (corrected copy)"
   }
  ],
  "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"

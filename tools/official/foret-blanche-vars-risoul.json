@@ -1,6 +1,7 @@
 {
  "source": "Vars and Risoul piste bulletins (Lumiplan, bulletinv3.lumiplan.pro stations vars and risoul), every piste with its colour, read 2026-12-22; earlier: the resort map on skimap.org, read 2026-12-15 (the harder colour kept where the two differ)",
  "fetched": "2026-12-22",
+ "source_check": "2026-12-24: the resort's own site opened (www.vars.com); its piste map page only shows the map of vars.digisnow.app, whose robots.txt refuses every program, so it was not read. No newer map found on the site. Nothing changes; the bulletins of 2026-12-22 stand.",
  "runs": {
   "ACCES RISOUL": 1,
   "ACCES VARS": 1,

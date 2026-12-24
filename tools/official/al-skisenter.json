@@ -42,7 +42,7 @@
    "to": 3,
    "source": "the ski centre's typed run list: black, not a ski route",
    "date": "2026-12-23",
-   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+   "method": "On the live map since 2026-12-24 (corrected copy)"
   },
   {
    "run": "Kuleløypa",
@@ -51,7 +51,7 @@
    "to": 3,
    "source": "the ski centre's typed run list: black, not a ski route",
    "date": "2026-12-23",
-   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+   "method": "On the live map since 2026-12-24 (corrected copy)"
   }
  ],
  "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"

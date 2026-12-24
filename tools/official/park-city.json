@@ -416,5 +416,8 @@
    "date": "2026-12-23",
    "method": "steepness, as a guess"
   }
- ]
+ ],
+ "kept_harder": {
+  "way 260779455": "2026-12-24: the live map shows it harder than this file; the file's easier level is one reading by eye and no second resort source could be opened: kept harder"
+ }
 }

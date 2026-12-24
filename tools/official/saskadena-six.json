@@ -22,5 +22,8 @@
   "The Face": 2,
   "The Gully": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "kept_harder": {
+  "way 467206117": "2026-12-24: the live map shows it harder than this file; no reason was written down earlier; not looked at on the resort's map since: kept harder"
+ }
 }

@@ -168,7 +168,8 @@
   "Verdons": 0,
   "Villages": 2,
   "Écureuil": 3,
-  "Éterlou": 2
+  "Éterlou": 2,
+  "Plan du Lac": 1
  },
  "names_note": "The live list's names differ from the map's for: Boulevard Loze = Boulevard de la Loze; Bouvreuil Bleue = Bouvreuil bleu; Bouvreuil Rouge = Bouvreuil rouge; Bumpy Run - Bump'N'Jump = Bumpy Run; Chamois - 1 = Chamois; Chamois - 2 = Chamois; Chardonneret Bleue = Chardonneret; Chatelet = Châtelet; Combe Tougnète = Combe de Tougnète; Combe du laitelet = Combe du Laitelet; Couloir Tournier Vertical Xperience = Couloir Tournier; Ecureuil = Écureuil; Eterlou = Éterlou; Gelinotte = Gélinotte; Jerusalem = Jérusalem; Jn'Bee = Jn'bee; Little Himalaya = Little Himalaya (Yeti Park); Mauduit - 1 = Mauduit; Mauduit - 2 = Mauduit; Mauduit - 3 = Mauduit; Mûres Rouges = Mures Rouges; Piste Des Animaux = Piste des animaux; Piste Des Inuits = Piste des Inuits; Roc De Fer = Roc de Fer; Snowpark - Boardercross = Boardercross; Speedy Run - Bump'N'Jump = Speedy Run; Tetras = Tétras. Chamois - 1/2 and Mauduit - 1/2/3 are one OpenStreetMap run each.",
  "not_runs": {
@@ -318,6 +319,24 @@
     "by": "second reader given only the map crop",
     "date": "2026-12-15"
    }
+  },
+  {
+   "run": "Plan Fontaine",
+   "way": "103060525",
+   "from": 2,
+   "to": 0,
+   "source": "the 3 Vallées live list (www.les3vallees.com, live, ouverture des pistes), read 2026-12-24: green, and the same page calls it a pretty green run; the resort's map plan-courchevel.pdf draws it green",
+   "date": "2026-12-24",
+   "method": "by name and place"
+  },
+  {
+   "run": "Plan du Lac",
+   "way": "107088236",
+   "from": 2,
+   "to": 1,
+   "source": "the 3 Vallées live list (www.les3vallees.com, live, ouverture des pistes), read 2026-12-24: blue (the only Plan du Lac on it); the resort's map does not name it",
+   "date": "2026-12-24",
+   "method": "by name and place"
   }
  ],
  "restored_note": "2026-12-15: Roches Grises and Freeride Lab were hidden by hand on 2026-12-13 because the Creux Noirs chair was removed in 2019. The resort still shows both (piste map 2026-27 and live list), so they are drawn again: closed or hard to reach is not gone. The config joins the top of Roches Grises to the Saulire top (Pas du Lac 2) as a walk, as the map's dotted path does.",

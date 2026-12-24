@@ -634,5 +634,8 @@
    ],
    "kind": "not_on_map"
   }
+ },
+ "kept_harder": {
+  "way 261449728": "2026-12-24: the live map shows it harder than this file; a short piece of a run that is otherwise at the file's level. No resort source rates this piece by itself and no reason was written down earlier: kept harder, never easier on a guess"
  }
 }

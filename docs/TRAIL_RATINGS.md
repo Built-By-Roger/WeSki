@@ -85,6 +85,16 @@ black "Lacs" for the blue one). It only says where to look, and cannot see a nam
 `python3 tools/bulk/live_vs_file.py` compares maps with their ratings files the other way round as well: runs shown harder than
 the file (readings that wait for a corrected copy or a rebuild), and runs marked "not on the resort's list" that are on it.
 
+**One name, two runs.** `runs` holds one level per name, so where two runs of a resort share a name both get the same
+one. At Tignes - Val d'Isère, Signal is blue at Tignes and black at Val d'Isère, and the black one stood blue on the
+live map until 2026-12-24. Areas that join two resorts are the usual place. **When a file rates by name and two
+separate runs share it, give each its own way entry**, by its OpenStreetMap way: `"way_ratings": {"47493504": 3}`,
+with a sentence in `way_ratings_note` that says which run is which (the lift beside it, the village). `same_name.py
+<id>` prints these as "apart" (more than 300 m from each other), with the average slope at each place, and the
+mountain's score card warns of them: a place much steeper than its colour is the first to look up on the resort's map.
+`python3 tools/bulk/live_vs_file.py` compares maps with their ratings files the other way round as well: runs shown harder than
+the file (readings that wait for a corrected copy or a rebuild), and runs marked "not on the resort's list" that are on it.
+
 When one map run covers an upper and a lower part with different official ratings, the checker leaves it alone unless
 the official json names the whole run. Give the whole run the harder rating (see the note in `cannon-mountain.json`).
 

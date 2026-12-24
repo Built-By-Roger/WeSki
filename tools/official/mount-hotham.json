@@ -169,7 +169,7 @@
    "to": 2,
    "source": "the resort's typed terrain list: black",
    "date": "2026-12-23",
-   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+   "method": "On the live map since 2026-12-24 (corrected copy)"
   },
   {
    "run": "Valley Trail (upper part)",
@@ -178,7 +178,7 @@
    "to": 2,
    "source": "the resort's typed terrain list: black",
    "date": "2026-12-23",
-   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+   "method": "On the live map since 2026-12-24 (corrected copy)"
   },
   {
    "run": "One Tree Hill",
@@ -187,7 +187,7 @@
    "to": 2,
    "source": "the resort's typed terrain list: black",
    "date": "2026-12-23",
-   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+   "method": "On the live map since 2026-12-24 (corrected copy)"
   }
  ],
  "runs_note": "Every other run named on the 2025 map and missing from this list keeps its OpenStreetMap rating, which matches the colour drawn on the map. Playground Trail is blue on the map, but the built map keeps OpenStreetMap's red for it (the harder rating, left as it is). Golden Point (OpenStreetMap expert backcountry line east of the ski area) is not drawn on the 2025 map and lies outside its ski-area boundary; only one map was found that shows the area, so it is kept for the owner to decide rather than hidden. To Spargo's And One Tree Hill is the dashed unpatrolled route to One Tree Hill. Inititation in OpenStreetMap is spelt Initiation. 2026-12-23: compared with the resort's own list, 103 names: Valley Trail's lower part (blue) and Leap of Faith (black) were too easy on our map. Frosty Drop is blue in the list and black on the trail map: black kept. Gotcha Ridge, The Ridge, One Tree Hill and the upper part of Valley Trail are double black on our map and single black in the list: that easier change comes with a rebuild.",

@@ -109,5 +109,8 @@
       "source": "2026 map shows the name without a symbol; 2025 map (skimap.org 31624): blue square",
       "date": "2026-12-20"
     }
-  ]
+  ],
+  "kept_harder": {
+    "way 773007205": "2026-12-24: the live map shows it harder than this file; Upper Galloping Goose; the list only has The Goose, which may be another part: kept harder, two levels easier would need a second resort source"
+  }
 }

@@ -77,5 +77,8 @@
  "keep_live": {
   "20151074357": 2
  },
- "keep_live_note": "20151074357: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)"
+ "keep_live_note": "20151074357: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)",
+ "kept_harder": {
+  "way 151074351": "2026-12-24: the live map shows it harder than this file; a short piece of a run that is otherwise at the file's level. No resort source rates this piece by itself and no reason was written down earlier: kept harder, never easier on a guess"
+ }
 }

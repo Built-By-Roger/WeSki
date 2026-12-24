@@ -182,7 +182,8 @@
    "date": "2026-12-22",
    "method": "OpenStreetMap's name and number name two pistes; the harder of the two",
    "first_read_by": "the hand-check session"
-  }
+  },
+  {"run": "6", "way": "316400954", "from": 2, "to": 1, "source": "the resort's own status page with every slope by number, read 2026-12-22: 6 Blau", "date": "2026-12-24", "method": "by number"}
  ],
  "hidden_note": "1576731367, 1576731368 and 1576731371, unnamed lines on the glaciers, are hidden (drop_ways in tools/resorts/solden.json, 2026-12-22). The resort's map (one-page PDF made 2026-06-22, obtained as skimap.org map 42842) prints \"Temporäre Trainingspiste\" on a pale blue area without a number at each: south of piste 39 and the Mutkogl drag lift; south of the top of the Tiefenbachbahn, above piste 38; and along the outer side of the Karleskogl drag lift, across from piste 32. Read by eye on 2026-12-22 by the hand-check session of PR #642, sure of all three; a blind second reader (12 lines mixed, no hint) read the same words at all three, also sure. The resort's typed list of 59 slopes does not have them. They were shown as blue but are 39 to 45 % steep over 200 m. No other run or lift loses its way in or out. A fourth label of the same kind, south of piste 33, is 1576731370 (blind reader sure, first reader likely; 19 % over 200 m): hidden too."
 }
