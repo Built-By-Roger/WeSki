@@ -94,5 +94,23 @@
  ],
  "isolated_notes": {
   "Übungsland Horberg": "rule: not joined to the rest of the lifts on the map"
+ },
+ "lift_unloading": {
+  "51110759": {
+   "at": [
+    11.701373,
+    47.163312
+   ],
+   "end": true,
+   "why": "its only onward run (Eggalm Beilabfahrt) starts on the lift's line 40 m before the end wheel; read from the lines only, not from the resort's map"
+  },
+  "1057114985": {
+   "at": [
+    11.857017,
+    47.188403
+   ],
+   "end": true,
+   "why": "its only onward run (run 1057114986) starts on the lift's line 19 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }
