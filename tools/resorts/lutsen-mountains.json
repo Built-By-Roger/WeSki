@@ -39,5 +39,11 @@
  },
  "rename": {
   "Dipsey Doodle": "Dipsy Doodle"
+ },
+ "drop_ways": {
+  "1492268229": "The Plunge: on neither the resort's trail maps (2025-26, and the status map of 23 December 2026) nor its run list (www.lutsen.com/mountain-info/mountain-report), read 2026-12-24, by two readers; the maps draw only Free Fall and Adrenaline there"
+ },
+ "way_names": {
+  "778337280": "Moose Crossing"
  }
 }

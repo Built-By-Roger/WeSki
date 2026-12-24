@@ -478,6 +478,8 @@
  ],
  "keep_traced": ["Lower Chip's", "Wilbere Cutoff", "Miner's Road", "Crooked Mile"],
  "way_names": {
+  "1246996010": "Baldy Chutes",
+  "1380440281": "Baldy Chutes",
   "1336352540": "Mozzarella Bowl"
  },
  "split_ways": {
@@ -567,5 +569,9 @@
    "len": 350,
    "why": "naip photo: drawn 53.6 m beside the cut run"
   }
+ },
+ "drop_ways": {
+  "557342018": "Round the World Traverse: on neither Snowbird's 2026-27 trail map nor its trail list, read 2026-12-24, by two readers",
+  "1378431437": "Pipeline Couloir: on neither Snowbird's 2026-27 trail map nor its trail list, read 2026-12-24, by two readers"
  }
 }

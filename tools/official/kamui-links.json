@@ -2,11 +2,14 @@
  "source": "Kamui Ski Links official course list (kamui-skilinks.com/courses/, 26 courses with level); Japanese scheme: beginner green, intermediate red, advanced black; the six expert-only courses keep the map's double black",
  "fetched": "2026-12-15",
  "runs": {
+  "Bumps": 3,
   "Center": 0,
   "Challenge Forest": 2,
+  "Deep Powder": 3,
   "Dynamic": 3,
   "Family": 0,
   "First Timer": 0,
+  "Fresh Powder": 3,
   "Gold 1": 0,
   "Gold 2": 2,
   "Gold 3": 2,
@@ -17,11 +20,18 @@
   "Roller Coaster": 0,
   "Royal Advanced": 3,
   "Royal Intermediate": 2,
+  "Royalpowder": 3,
   "Shirakaba 1": 0,
   "Shirakaba 2": 2,
   "Silky": 3,
   "Slalom": 2,
-  "The Rock": 0
+  "The Rock": 0,
+  "Todomatsu": 3,
+  "Treerun": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "map_names": {
+  "バンプス": "Bumps"
+ },
+ "runs_note": "2026-12-24: the resort's course page (www.kamui-skilinks.com/courses/) lists 26 courses; six of them, all graded advanced like Silky and Dynamic, were missing here and are added at that level, which the map already had."
 }

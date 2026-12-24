@@ -215,5 +215,11 @@
    "hike"
   ]
  ],
- "links_note": "2026-12-15: Roches Grises (Freeride Lab zone) has had no lift since the Creux Noirs chair went in 2019; the resort's 2026-27 piste map draws an orange dotted access path from Saulire to its top, so it is joined to the Saulire top (Pas du Lac 2) as a walk of about 1 km. The walk's line is straight, not the path's real line (OpenStreetMap has no path there)."
+ "links_note": "2026-12-15: Roches Grises (Freeride Lab zone) has had no lift since the Creux Noirs chair went in 2019; the resort's 2026-27 piste map draws an orange dotted access path from Saulire to its top, so it is joined to the Saulire top (Pas du Lac 2) as a walk of about 1 km. The walk's line is straight, not the path's real line (OpenStreetMap has no path there).",
+ "drop_ways": {
+  "339992982": "Itinéraire du Mont Vallon: on neither the resort's Méribel piste map nor the 3 Vallées run list (www.les3vallees.com), read 2026-12-24, by two readers; the map draws only Campagnol and Combe du Vallon from that summit",
+  "254376558": "Couloir « Émile Allais »: on neither the resort's Courchevel piste map nor the 3 Vallées run list (www.les3vallees.com), read 2026-12-24, by two readers; an off-piste gully",
+  "254376571": "Couloir « Sous le téléphérique »: on neither the resort's Courchevel piste map nor the 3 Vallées run list (www.les3vallees.com), read 2026-12-24, by two readers; an off-piste gully",
+  "685013349": "Couloir des Belges: on neither the resort's Courchevel piste map nor the 3 Vallées run list (www.les3vallees.com), read 2026-12-24, by two readers; an off-piste gully"
+ }
 }
