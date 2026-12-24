@@ -1166,12 +1166,10 @@ the full reading and the source are in `tools/official/<id>.json`. All were comp
 - Rangger Köpfl (`rangger-kopfl`): the run at the practice lift was green and is blue. One of the red runs 2 and 3 is missing on our map.
 - Yuzawa Kogen (`yuzawa-kogen`): the unnamed chair 1238347536 is on neither the map nor the lift list: left out. OPEN: the Romance lift
   404929201 with 504419764 is on neither as well, but 504419763 starts at it, and its lower part is a green run on the map: stays as live.
-  For the rebuild: cut 504419763 where Komakusa joins, then leave out the lift with the piece above; cut 1238347541 where 1238347545 joins it, 206 m from its top:
-  that part is a red line on the map, green on live, the rest is green. It stays green until the cut: beginners from the ropeway, the
-  summit and the Cosmos lift join below the red part, and the rest is their only green way to the Express lift 404929198. OPEN: that rest is not
-  drawn where the resort's Suzuran runs. The resort gives Suzuran 500 m, 70 m of drop, 7 degrees at most, a beginners' way round the
-  steep part; ours is 257 m for 78 m of drop, with 34 % over 202 m, straight down beside or over the slope the map marks as ungroomed.
-  The rebuild needs the real line.
+  For the rebuild: cut 504419763 where Komakusa joins, then leave out the lift with the piece above; cut 1238347541 where 1238347545 joins it, 206 m from its top,
+  and draw the resort's real Suzuran course below (500 m, 70 m of drop, 7 degrees at most, a beginners' way round the steep part). Until
+  then the whole line is red as a guess, green before: its top is red on the map, and its lower part (257 m, 34 % over 202 m) is not where
+  Suzuran runs. So beginners get no way to the Express lift 404929198 for now; the real course brings it back.
 - Palcall (`palcall-tsumagoi-hotel`): the 2nd duo lift 92183475 is on neither the map nor the lift list: left out. OPEN: the 5th quad
   92183478 is on neither as well, but four runs end at it: stays as live.
 - Strážné (`skiareal-strazne`): Kotva (471124583) and Pod Starou školou (471124582) are red on the map and in the list, black on live: easier at the rebuild (two readers). The three short runs beside them (471124578, 471124579, 471124580) stay black: the map does not clearly show them.
@@ -1183,3 +1181,27 @@ the full reading and the source are in `tools/official/<id>.json`. All were comp
   (`passo-stelvio-stilfserjoch`), Wolzenalp (`wolzenalp`, summer map only), Mladé Buky (`mlade-buky`), Mönichkirchen
   (`monichkirchen-mariensee`, Intermaps), Okunakayama (`okunakayamakogen`, map in a closed folder), Tegelberg (`tegelbergbahn`), Hermon
   (`mount-hermon-centro-de-esqui-monte-hermo`) and Visegrád (`nagyvillam-sipalya-visegrad`), whose robots.txt refuses us.
+
+### Ratings files for the third group (2026-12-24)
+
+15 mountains read on the resort's own map or list, with a file in `tools/official`. Second reader (blind) for each one that changes.
+
+- Too easy on live, raised: Stryn (`stryn-vinterski`), the first hill of the main run, blue to red, still a guess; Valdres
+  (`valdres-alpinsenter`), Fjellstølløypa, green to blue; Šachty (`sachty`), Petruška, green to blue.
+- Laskowa (`stacja-narciarska-laskowa-kamionna`): the resort's plan draws no green run. 158025469 and 158025483 are red and 158025481 is
+  blue, all three as guesses, because the plan (2 is red) and the list (2 is easy) disagree and our lines do not match the plan clearly.
+  The Polsport lift 158025302 and run 158025467 are on neither the plan nor the typed list of lifts: left out.
+- A guess until now, rated by the resort: Auriga at Réallon (`reallon`), blue; the inner loop of Skyfront at Winghills (`winghills-shiratori`), green.
+- Easier at the rebuild (two readers): Stryn's main run 1117992304, black to red; C2 257625743 at Winghills, red to green; Brøtaløypa and
+  Ruudløypa at Valdres, ski route to black; 972884255 and 1414327918 at Alpe di Mera (`scopello-alpe-di-mera`), red to blue.
+  Not sure enough: Stryn's 1117992310 and 1117992303 are probably the blue Nakkjen; red kept.
+- No change: Malinô Brdo (`malino-brdo`), Sogndal (`sogndal-skisenter`), Okushiga Kogen (`shiga-kogen-okushiga-kogen`), Soszów (`soszow`),
+  Marbachegg (`marbachegg`), Opalisko (`zavazna-poruba-opalisko`), Naspa (`naspa-garden-nasupa-suki-gaden`), San Vito (`san-vito-di-cadore`).
+- For the rebuild, missing on our maps: B4 at Winghills; Steindalstraséen at Stryn; Fjellparkløypa and Danebuløypa at Valdres; Aquila at
+  Réallon; I Prati at San Vito; the lower green 2 and green 10 at Sogndal; 9 at Šachty. Naspa's C 504418451 and D 504418450 are hidden on our
+  map and are in the resort's list: may come back. Šachty: cut Turistická where Nová joins, red 2 on the map from there.
+- Skálafell (`skalafell`) is closed the whole winter ("Lokað er í Skálafelli í vetur", skidasvaedi.is, 24 Dec 2026). Not changed.
+- Stay as live, no map or list we can read: Olešnice (`skiareal-olesnice-v-orlickych-horach`), Schöneck (`skiwelt-schoneck`), Paljakka
+  (`paljakan-matkailu-ja-hiihtokeskus`), Rieseralm, Zadní Telnice, Tylicz, Salla, Rittner Horn, Spring Mountain (refuses us), Wakasa Hyonosen,
+  Sveitsi, Owani, Zinkenlifte, Yamaboku, Olos, Manganui, San Vigilio, Oguna Hotaka, Mizuho Highland, Sauda, Tyin-Filefjell, Tengendai,
+  Megahira, Minenohara, Volda, Turufjell, Fačkovské sedlo and Val d'Aveto.

@@ -1,0 +1,27 @@
+{
+ "source": "the resort's piste map (www.sogndalskisenter.no/loypekart), read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "1090441741": 0,
+  "1119925470": 0,
+  "1119925473": 0,
+  "1119925475": 1,
+  "1119925476": 0,
+  "1119925477": 0,
+  "1119925480": 0,
+  "1119925481": 2,
+  "1119925482": 1,
+  "1119925483": 2,
+  "1119925484": 1,
+  "1119925485": 1,
+  "1119925486": 1,
+  "1119925487": 1,
+  "1119925488": 3,
+  "1119925489": 2
+ },
+ "way_ratings_note": "By place: 1 red 1119925489; 2 green 1119925470, 1090441741, 1119925476, 1119925477; 3 black 1119925488; 4 blue 1119925486; 5 blue 1119925487; 6 blue 1119925482; 7 green 1119925480; 8 red 1119925481; 9 green 1119925473; 11 blue 1119925475; 12 red 1119925483; 13 blue 1119925484; 14 blue 1119925485. All as on live. 1539356855, 1119925472 and 1119925474 are small pieces without a number on the map: not read.",
+ "not_on_map_note": "The lower part of green 2, below which our red 8 ends, and green 10 are not on our map.",
+ "changes": []
+}

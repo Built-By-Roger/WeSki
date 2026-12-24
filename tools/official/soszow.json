@@ -1,0 +1,16 @@
+{
+ "source": "the resort's typed list of pistes and its map (Mapka.jpg) on wislaskiarena.pl, the address www.soszow.pl leads to, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "53357856": 1,
+  "919793695": 1,
+  "53357854": 1,
+  "53357858": 2,
+  "53357860": 1,
+  "53357855": 3
+ },
+ "way_ratings_note": "1 red 53357858, 2 blue 53357854, 3 blue 53357856, 4 black 53357855, 5 with a blue lower part 53357860, 6 blue 919793695. All as on live. The short links are not on the map: not read.",
+ "changes": []
+}

@@ -1,0 +1,36 @@
+{
+ "source": "the resort's course map and its typed course list with levels and slopes (winghills.net/snow/coursemap), read 2026-12-24; no robots.txt (404)",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "257625743": 0,
+  "257625747": 0,
+  "257625748": 2,
+  "257625749": 3,
+  "257625750": 0,
+  "257625752": 0,
+  "257625753": 0,
+  "452691963": 3,
+  "452691966": 2,
+  "452691965": 2,
+  "257625742": 0,
+  "452691968": 3
+ },
+ "way_ratings_note": "257625749 A2 Diving, 452691963 A3 Rondo and 452691968 A1 the top of Towering: advanced; 257625748 B1 Cruising, 452691966 B2 Bianco and 452691965 B3 Chandelier: intermediate; 257625747 C1 Skyfront, 257625753 C3 Atrium, 257625752 C4 Greenshade and 257625742: beginner. 257625750 is the inner loop of Skyfront: green, a guess until now. 257625743 is C2, the middle of Towering (15 degrees at most, 9 on average): beginner, red on live (read by two readers, the second blind, both sure).",
+ "confirm": {
+  "way 257625750": "the inner loop of Skyfront, green on the resort's map"
+ },
+ "not_on_map_note": "B4, the lower part of Towering (900 m, intermediate), is not on our map.",
+ "changes": [
+  {
+   "run": "",
+   "way": "257625743",
+   "from": 2,
+   "to": 0,
+   "source": "the resort's course map and its typed course list with levels and slopes (winghills.net/snow/coursemap)",
+   "date": "2026-12-24",
+   "method": "By place, number and shape, read by two readers, the second blind. Prepared for the rebuild; the live map still shows the harder sign"
+  }
+ ]
+}

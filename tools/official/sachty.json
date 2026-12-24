@@ -1,0 +1,29 @@
+{
+ "source": "the resort's piste map on www.skisachty.cz, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Petruška": 1,
+  "Turistická": 1,
+  "Poma": 2,
+  "Za pomou": 2,
+  "Stará": 2,
+  "Nová": 2
+ },
+ "way_ratings": {
+  "627589877": 1,
+  "627589880": 1
+ },
+ "way_ratings_note": "Stará 1 and Nová 2 red, Poma and Za pomou 3 and 4 red, Turistická 5 and 627589877 (7) blue, 627589880 is 8, blue. The last stretch of Turistická, below the join with Nová, is red 2 on the map, a flat run to the lift: blue kept, cut it at the rebuild. Petruška is 6: blue (read by two readers, the second blind), green on live. 627589879, on the other side of lift E, is not on the map: not read.",
+ "changes": [
+  {
+   "run": "Petruška",
+   "way": "627589839",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's piste map on www.skisachty.cz",
+   "date": "2026-12-24",
+   "method": "By name and place (6, at the Petruškovy vrchy lift), read by two readers, the second blind"
+  }
+ ]
+}

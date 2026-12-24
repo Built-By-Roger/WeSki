@@ -1,0 +1,19 @@
+{
+ "source": "the resort's list of pistes with levels (www.skiareasanvito.com/impianti) and its map of December 2024, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Brosolas": 1,
+  "Caprioli": 2,
+  "Ciastel": 3,
+  "Tambres": 1,
+  "Donariè": 1,
+  "Bianca": 2,
+  "Serpentina": 2,
+  "Antelao - Cino Menegus": 2
+ },
+ "way_ratings": {},
+ "way_ratings_note": "Every named run has the colour of the list, as on live.",
+ "not_on_map_note": "I Prati (blue) is not on our map.",
+ "changes": []
+}

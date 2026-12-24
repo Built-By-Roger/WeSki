@@ -1,0 +1,30 @@
+{
+ "source": "the resort's piste map 2025-26 (PDF) on www.serreponcon.com, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Columba": 1,
+  "Aquarius": 2,
+  "Ariès": 3,
+  "Auriga": 1,
+  "Scorpius": 2,
+  "Le Lac": 1,
+  "Virgo": 2,
+  "Ariès Bas": 2,
+  "Saturne": 1,
+  "Pictor": 0,
+  "Pégase": 1,
+  "Sirius": 2,
+  "Cassiopée": 0,
+  "Carina": 0
+ },
+ "way_ratings": {
+  "759102535": 0
+ },
+ "way_ratings_note": "Every named run has the colour of the map. Auriga is blue on the map, a guess until now.",
+ "confirm": {
+  "way 277069528": "Auriga, blue on the resort's map"
+ },
+ "not_on_map_note": "Aquila (red), the Bank Slalom and La Ripaaa are not on our map.",
+ "changes": []
+}

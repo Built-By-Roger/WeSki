@@ -1,0 +1,18 @@
+{
+ "source": "the resort's course map and typed course list with levels on www.naspa.co.jp/ski/gerende, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "504418452": 2,
+  "504418454": 2,
+  "504418455": 0,
+  "504418456": 0,
+  "504418457": 2,
+  "504418459": 2,
+  "504418460": 0
+ },
+ "way_ratings_note": "H 504418455 and F 504418456 and B 504418460 beginner; G 504418454, E 504418452 and A 504418457 and 504418459 intermediate. All as on live.",
+ "not_on_map_note": "C (504418451) and D (504418450), both advanced and in the resort's list, are hidden on our map as backcountry: they can come back at the rebuild.",
+ "changes": []
+}
