@@ -7,5 +7,30 @@
   "River Drive": 1,
   "Whitesides Crossing": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "way_ratings": {
+  "1193263380": 2,
+  "1193263381": 2
+ },
+ "changes": [
+  {
+   "run": "",
+   "way": "1193263380",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's 2025 trail map (www.snowriver.com), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  },
+  {
+   "run": "",
+   "way": "1193263381",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's 2025 trail map (www.snowriver.com), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  }
+ ],
+ "way_ratings_note": "The names on our map are older than the resort's current ones. 1193263380 (Family X Cross here) is Nautical Mile, black; only its first bend at the lift top is the start of River Drive, blue. 1193263381 (Shanty Girl here) is Sailors' Delight, black, beside the Ascender lift; the lower part is not drawn. For the next rebuild: 1193263379 (Oxbow, black here) is Ox Bow, blue on the resort's map; kept black until then, the harder."
 }

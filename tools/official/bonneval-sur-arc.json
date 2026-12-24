@@ -42,5 +42,8 @@
   "Pré du Vas",
   "Vallonnet"
  ],
- "runs_note": "Hand check 2026-12-22: the bulletin lists 26 coloured runs; the 24 already here all agree. Pinson (red) and Lagopède (blue) are new on it. OpenStreetMap's Langopède (way 1328545427, red) may be Lagopède misspelt, but no resort map seen shows where Lagopède runs, so it is kept red and not joined to the easier rating."
+ "runs_note": "Hand check 2026-12-22: the bulletin lists 26 coloured runs; the 24 already here all agree. Pinson (red) and Lagopède (blue) are new on it. OpenStreetMap's Langopède (way 1328545427, red) may be Lagopède misspelt, but no resort map seen shows where Lagopède runs, so it is kept red and not joined to the easier rating.",
+ "unconfirmed": {
+  "1328850337": "the resort's site refused us (answer 403) (2026-12-24)"
+ }
 }

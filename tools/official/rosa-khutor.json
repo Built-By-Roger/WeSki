@@ -347,6 +347,10 @@
  "changes_note": "from and to are colour classes: 1 blue, 2 red, 3 black, 4 ski route",
  "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
  "unconfirmed": {
-  "1039716436": "steeper than its colour on our terrain; no level from the resort found, so one level harder, as a guess. The resort's 2024-25 map does not draw this link; the one link it draws there from Ober Khutor to Gorizont is red (2026-12-24)"
+  "1039716436": "steeper than its colour on our terrain; no level from the resort found, so one level harder, as a guess. The resort's 2024-25 map does not draw this link; the one link it draws there from Ober Khutor to Gorizont is red (2026-12-24)",
+  "781636083": "the resort's map hosts refuse us (2026-12-24)",
+  "260784106": "the resort's map hosts refuse us (2026-12-24)",
+  "404919891": "the resort's map hosts refuse us (2026-12-24)",
+  "550599727": "the resort's map hosts refuse us (2026-12-24)"
  }
 }

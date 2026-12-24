@@ -161,5 +161,11 @@
  },
  "kept_harder": {
   "Chinook": "the trail map read green on one look and OpenStreetMap says blue; not confirmed on a close look, so the harder rating is kept"
+ },
+ "unconfirmed": {
+  "158017195": "the resort's site refuses us (2026-12-24)",
+  "385856427": "the resort's site refuses us (2026-12-24)",
+  "385856424": "the resort's site refuses us (2026-12-24)",
+  "385864870": "the resort's site refuses us (2026-12-24)"
  }
 }

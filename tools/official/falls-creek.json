@@ -95,6 +95,24 @@
     "by": "hand check session, from its own crop of the 2021 map",
     "date": "2026-12-22"
    }
+  },
+  {
+   "run": "",
+   "way": "1205669735",
+   "from": 0,
+   "to": 2,
+   "source": "the resort's trail map (www.fallscreek.com.au), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  },
+  {
+   "run": "",
+   "way": "860253977",
+   "from": 0,
+   "to": 0,
+   "source": "the resort's trail map (www.fallscreek.com.au), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
   }
  ],
  "lifts": [
@@ -119,5 +137,10 @@
  "lifts_explained": {
   "Pete's Train": "a ski school carpet (school use only in the feed), not drawn on the trail map or in OpenStreetMap",
   "Snowsports School": "the ski school's carpet, not drawn on the trail map or in OpenStreetMap"
- }
+ },
+ "way_ratings": {
+  "1205669735": 2,
+  "860253977": 0
+ },
+ "way_ratings_note": "1205669735: the unnamed black line along the ridge from the top of the Summit chair to the Lorna Dunkley Shelter, from which The Y's and Expressway branch off; the ground is gentle, but the resort draws the whole line black. 860253977: the green line from Drover's Dream to the Towers base (Walkabout, or the green line above it; both are green)."
 }
