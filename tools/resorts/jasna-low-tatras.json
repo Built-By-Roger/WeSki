@@ -63,5 +63,15 @@
  ],
  "isolated_notes": {
   "Pošta Connecting and Sledding Lift": "rule: tubing or sledding lift"
+ },
+ "lift_unloading": {
+  "30605796": {
+   "at": [
+    19.574626,
+    48.939735
+   ],
+   "end": true,
+   "why": "its only onward run (Derešská) starts on the lift's line 16 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

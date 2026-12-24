@@ -92,5 +92,15 @@
  "way_names": {
   "111531307": "6 Talabfahrt Kanonenrohr Trübsee - Engelberg",
   "1503608541": "6 Talabfahrt Kanonenrohr Trübsee - Engelberg"
+ },
+ "lift_unloading": {
+  "105068763": {
+   "at": [
+    8.402614,
+    46.798735
+   ],
+   "end": true,
+   "why": "its only onward run (run 899511610) starts on the lift's line 26 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

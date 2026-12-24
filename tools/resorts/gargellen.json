@@ -39,5 +39,15 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "lift_unloading": {
+  "47080447": {
+   "at": [
+    9.921013,
+    46.959904
+   ],
+   "end": true,
+   "why": "its only onward run (Vergalden) starts on the lift's line 41 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }
