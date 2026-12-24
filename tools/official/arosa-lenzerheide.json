@@ -1,7 +1,7 @@
 {
- "source": "Arosa Lenzerheide panorama map 2026/27, the resort's own PDF (arosalenzerheide.swiss/2-pdf/03_bergbahnen/winter/panoramakarten/pistenplan-arosa-lenzerheide-de.pdf, file dated 2026-11-09; also skimap.org 50239): every numbered badge with its colour. The map prints numbers and no run names; a run of ours is matched by its number. Yellow lines are ski routes (marked, not groomed). The parts that differ from our map were read twice, the second time by a reader given only the pictures",
+ "source": "Arosa Lenzerheide panorama map 2026/27, the resort's own PDF (arosalenzerheide.swiss/2-pdf/03_bergbahnen/winter/panoramakarten/pistenplan-arosa-lenzerheide-de.pdf, file dated 2026-11-09; also skimap.org 50239): every numbered badge with its colour. The map prints numbers and no run names; a run of ours is matched by its number. Yellow lines are ski routes (marked, not groomed). The parts that differ from our map were read twice, the second time by a reader given only the pictures; compared 2026-12-24 with the winter sports report on arosalenzerheide.swiss (Wintersportbericht for Arosa and for Lenzerheide)",
  "second_source": "the resort's map of 2024 (skimap.org 34601): 1b, 3, 3a, 9 and 20c as used here; it still drew 20a, 20b, 23a, 25a, 25b, 26, 28 and 28a blue, which the 2026/27 map draws red",
- "fetched": "2026-12-22",
+ "fetched": "2026-12-24",
  "scheme": "colour",
  "runs": {
   "60b Originale Lavoz Abschnitt 2": 1,
@@ -457,5 +457,6 @@
   "The first 340 m or so of Crapera (way 30421076), from the foot of 21b to the Scharmoin station, are red 21b on the map; the rest is blue 21c. OpenStreetMap has it as one line, so it needs a cut at the next rebuild (2026-12-22).",
   "Kill Bill (black) and Rot zur Alp (red) in Churwalden match the colours the map draws there (82 black, 81a red) and are kept (2026-12-22)."
  ],
- "rebuild_note": "2026-12-23: entries for the next rebuild are in this file and split_ways in the config; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file and split_ways in the config; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
+ "list_check": "2026-12-24: every shown run compared with the winter sports report on arosalenzerheide.swiss (Wintersportbericht for Arosa and for Lenzerheide). Result: no level changed, one mark off, nine lifts also down."
 }

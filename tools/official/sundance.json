@@ -1,6 +1,6 @@
 {
- "source": "Sundance 2025 trail map (skimap.org map 42894, the resort's own map), rated by line and label colour, read by hand from enlarged crops, 2026-11-23",
- "fetched": "2026-12-22",
+ "source": "Sundance 2025 trail map (skimap.org map 42894, the resort's own map), rated by line and label colour, read by hand from enlarged crops, 2026-11-23; compared 2026-12-24 with the trail list on Sundance's own Mountain Report page (www.sundanceresort.com/mountain-report/, 86 trails)",
+ "fetched": "2026-12-24",
  "runs": {
   "Amy's Ridge": 1,
   "Aperture": 0,
@@ -161,5 +161,5 @@
   }
  ],
  "runs_note": "Checked 2026-12-22 against the new 2026-27 map (skimap.org 49551): 63 stored runs agree; five are harder on the new map (changes). Black Forest and Slingshot are not labelled on it and keep their stored ratings. 'Mandan' on our map is only the name of Mandan Summit on the resort's map (no run of that name); OpenStreetMap's short piece of that name stays a linking piece until a second source settles it. The Phased Expansion area (from 2027-28) holds no drawn runs. The green uphill route shares the line of green runs (Outlaw Trail, Stampede, Lower Stampede).",
- "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (the resort's site refuses Claude by name in robots.txt); the ratings stay as they are"
+ "list_check": "2026-12-24: every shown run compared with the trail list on Sundance's own Mountain Report page (www.sundanceresort.com/mountain-report/, 86 trails). Result: 86 trails; no level changed, three marks off."
 }

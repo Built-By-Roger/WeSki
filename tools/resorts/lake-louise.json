@@ -379,9 +379,18 @@
   "Gully": "Grizzly Gully",
   "Marmot to Lookout connector": "Marmot",
   "Larch Poma to Larch Connector": "Larch",
-  "Upper Kiddies'": ""
+  "Upper Kiddies'": "",
+  "Pine Cone Way": "Pinecone Way",
+  "Kiddies' Corner": "Kiddie's Corner",
+  "Eagles Beak": "Eagle's Beak",
+  "Reads' Way": "Read's Way",
+  "166 Doughnut Plains": "Doughnut Plains",
+  "\"007\" Ptarmigan Cat Track": "Ptarmigan Cat Track",
+  "Two Thirds Shoulder": "2/3 Shoulder",
+  "Instructor's Bowl": "Instructors Bowl",
+  "Instructor's Gully": "Instructors Gully"
  },
- "rename_note": "2026-12-20: spellings as on the resort's 2025-26 trail maps (skilouise.com, front side and Larch, back side; the newest on its site). Whitehorn 1 is the area name the back-side map prints over the gates; OpenStreetMap's Whitehorn 1 is the first gate from the Summit Chair top. OpenStreetMap's Gully is the blue Grizzly Gully between the Pipestone and Top of the World lifts. The two Larch connectors are the joins the map draws as part of Marmot and Larch. 'Upper Kiddies'' is not on the 2025-26 or 2025 maps but is the only line OpenStreetMap has into Kiddies' Corner and Split Rock: it keeps OpenStreetMap's double-black rating and is shown without a name, as a linking piece",
+ "rename_note": "2026-12-20: spellings as on the resort's 2025-26 trail maps (skilouise.com, front side and Larch, back side; the newest on its site). Whitehorn 1 is the area name the back-side map prints over the gates; OpenStreetMap's Whitehorn 1 is the first gate from the Summit Chair top. OpenStreetMap's Gully is the blue Grizzly Gully between the Pipestone and Top of the World lifts. The two Larch connectors are the joins the map draws as part of Marmot and Larch. 'Upper Kiddies'' is not on the 2025-26 or 2025 maps but is the only line OpenStreetMap has into Kiddies' Corner and Split Rock: it keeps OpenStreetMap's double-black rating and is shown without a name, as a linking piece. 2026-12-24: more spellings as on the resort's daily run list",
  "way_names": {
   "23301456": "Saddleback",
   "23301804": "Hell's Kitchen"
@@ -446,7 +455,7 @@
    "glade": true
   },
   {
-   "name": "Lwr. Grouse",
+   "name": "Lower Grouse",
    "pts": [
     [-116.133667, 51.452615],
     [-116.133741, 51.452096],
@@ -466,7 +475,7 @@
    "glade": true
   },
   {
-   "name": "Lily Pad",
+   "name": "Lily Pads",
    "pts": [
     [-116.12631, 51.4637],
     [-116.12545, 51.4639],
@@ -477,6 +486,16 @@
  ],
  "poi_names": {
   "Whiskey Jack Lodge": "Whiskyjack Lodge",
-  "Lodge of the Ten Peaks": "Lodge of Ten Peaks"
- }
+  "Lodge of the Ten Peaks": "Lodge of Ten Peaks",
+  "Lake Louis Main Lodge": "Lake Louise Main Lodge",
+  "Whitehorn Lodge and Bistro": "Whitehorn Bistro",
+  "Slope side": "Slopeside Coffee"
+ },
+ "poi_kinds": {
+  "Whitehorn Bistro": "food"
+ },
+ "poi_kinds_note": "names and restaurants as on the resort's 2025-26 map",
+ "skip_pois": [
+  "Lift Shack"
+ ]
 }

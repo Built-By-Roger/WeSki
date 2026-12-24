@@ -1,6 +1,6 @@
 {
- "source": "Smugglers' Notch trail map (PDF supplied by the owner, 2026-11-17), label colours read by hand",
- "fetched": "2026-11-17",
+ "source": "Smugglers' Notch trail map (PDF supplied by the owner, 2026-11-17), label colours read by hand; compared 2026-12-24 with the trail list on Smugglers' Notch's own site (www.smuggs.com/conditions/winter-report/)",
+ "fetched": "2026-12-24",
  "runs": {
   "Bermuda": 1,
   "Birch Run": 1,
@@ -106,5 +106,6 @@
    "date": "2026-12-23",
    "method": "solid blue line with its own label Midway, green above the junction; read twice, the second time blind"
   }
- ]
+ ],
+ "list_check": "2026-12-24: every shown run compared with the trail list on Smugglers' Notch's own site (www.smuggs.com/conditions/winter-report/). Result: no level changed, six marks off."
 }

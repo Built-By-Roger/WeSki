@@ -12,8 +12,8 @@
  },
  "feed": [],
  "ratings": {
-  "source": "Loon Mountain Winter 2025-26 trail map (loonmtn.com), read by hand",
-  "fetched": "2026-11-18"
+  "source": "Loon Mountain Winter 2025-26 trail map (loonmtn.com), read by hand; compared 2026-12-24 with the trail list behind Loon's own mountain report (www.loonmtn.com, 73 runs)",
+  "fetched": "2026-12-24"
  },
  "osm": {
   "built": "2026-11-23"
@@ -26,8 +26,8 @@
   "source": "naip"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-24",
+  "note": "Levels compared run by run with the trail list behind Loon's own mountain report (www.loonmtn.com, 73 runs): nothing too easy."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

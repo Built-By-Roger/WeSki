@@ -1,6 +1,6 @@
 {
- "source": "Mount Washington Alpine 2024-25 trail map (skimap.org map 30655, the resort's own map; the same map, alpine-2025-trail-map.pdf made 2024-12-05, is still the one on mountwashington.ca/the-mountain/maps-guides, read 2026-12-22, including its Outback inset)",
- "fetched": "2026-12-22",
+ "source": "Mount Washington Alpine 2024-25 trail map (skimap.org map 30655, the resort's own map; the same map, alpine-2025-trail-map.pdf made 2024-12-05, is still the one on mountwashington.ca/the-mountain/maps-guides, read 2026-12-22, including its Outback inset); compared 2026-12-24 with the trail list on Mount Washington's own site (www.mountwashington.ca/the-mountain/snow-report/)",
+ "fetched": "2026-12-24",
  "runs": {
   "Access Trail": 1,
   "Berries": 1,
@@ -114,10 +114,20 @@
   "1448121213": 1,
   "1357138167": 2,
   "1448121209": 1,
-  "1464886523": 1
+  "1464886523": 1,
+  "66362480": 1
  },
  "way_ratings_note": "Way 1448121213 is the map's Sun Road, blue on the resort's 2024-25 trail map. The live map still calls it Sunrise Road and shows it green, so the rating is given by way as well (2026-12-22). 1357138167 is Lower Retirement, which the map draws as a black line below the terrain park; the list had only Retirement (blue), whose level it had taken over. 1448121209 and 1464886523 are the parts of East Spring Road between the Sunrise chair, Rainbow and Linton's Loop, drawn blue without a name; its last part to Lower Rick's Ride is not drawn and stays as it is (read 2026-12-23).",
  "changes": [
+  {
+   "run": "East Spring Road",
+   "way": 66362480,
+   "from": 0,
+   "to": 1,
+   "source": "the trail list on Mount Washington's own site (www.mountwashington.ca/the-mountain/snow-report/), read 2026-12-24: blue",
+   "date": "2026-12-24",
+   "method": "list"
+  },
   {
    "run": "Lower Retirement",
    "way": "1357138167",
@@ -160,5 +170,6 @@
   "1464886520": "not drawn on the resort's map in use (alpine-2025-trail-map.pdf, Outback inset included), read 2026-12-24",
   "1578018047": "not drawn on the resort's map in use (alpine-2025-trail-map.pdf, Outback inset included), read 2026-12-24",
   "66344990": "not drawn on the resort's map in use (alpine-2025-trail-map.pdf, Outback inset included), read 2026-12-24"
- }
+ },
+ "list_check": "2026-12-24: every shown run compared with the trail list on Mount Washington's own site (www.mountwashington.ca/the-mountain/snow-report/). Result: East Spring Road raised, three marks off."
 }
