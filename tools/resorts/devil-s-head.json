@@ -36,5 +36,10 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "way_names": {
+  "256892324": "Chair 4",
+  "256892325": "Chair 4 1/4"
+ },
+ "lift_names_source": "the resort's own trail map and lift status (www.devilsheadresort.com), read 2026-12-24"
 }

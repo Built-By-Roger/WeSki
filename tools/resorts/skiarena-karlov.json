@@ -38,5 +38,10 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "49857806": "Kazmarka",
+  "253144501": "Myšák - poma"
+ },
+ "lift_names_source": "the resort's lift list and map (www.skikarlov.cz), read 2026-12-24"
 }
