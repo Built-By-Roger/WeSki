@@ -51,7 +51,8 @@
   "La Tourelle": 2,
   "La Tremblay": 2,
   "La Vieille-Côte": 2,
-  "Le Mur": 3
+  "Le Mur": 3,
+  "La Crique": 1
  },
  "blue_black": [],
  "lifts": [
@@ -66,7 +67,8 @@
  ],
  "lifts_source": "lemassif.com/fr/montagne/hiver/remontees-pistes-et-damage, read 2026-12-20 (the 2024 trail map shows the lifts by letter only)",
  "notes": [
-  "2026-12-23 no rating changed. Easier in the resort's list than here, kept: La Goélette (list easy, here blue), La Racine (list easy, live blue), the upper half of La Combe and the lower half of La Desjardins (list easy, our lines keep blue), La Misaine (Haut) (list blue, our line keeps black). La Charlevoix is not in the list and keeps the map's double black."
+  "2026-12-23 no rating changed. Easier in the resort's list than here, kept: La Goélette (list easy, here blue), La Racine (list easy, live blue), the upper half of La Combe and the lower half of La Desjardins (list easy, our lines keep blue), La Misaine (Haut) (list blue, our line keeps black). La Charlevoix is not in the list and keeps the map's double black.",
+  "2026-12-24: La Crique (17 in the resort's list, blue on its map) added. La Lavoie, a name neither of them has, is La Pellerin (way_names in the settings)."
  ],
  "way_ratings": {
   "198707290": 2
