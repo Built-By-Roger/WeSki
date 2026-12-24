@@ -30,5 +30,10 @@
   "Wildcat": 2
  },
  "blue_black": [],
- "runs_note": "Porcupine and Maple Grove added 2026-12-24 from the trail map on the resort's own site (www.christiemountain.com/trail-map): Most Difficult, black diamond."
+ "runs_note": "Porcupine and Maple Grove added 2026-12-24 from the trail map on the resort's own site (www.christiemountain.com/trail-map): Most Difficult, black diamond.",
+ "way_levels": {
+  "1339944194": 3,
+  "1339944216": 3
+ },
+ "way_levels_note": "2026-12-24 (#651): Porcupine and Maple Grove are double black on live and black on the resort's trail map. One source is not enough to make a run easier: the live level stays"
 }
