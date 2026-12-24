@@ -1571,7 +1571,32 @@
   ]
  },
  "4-vallees-verbier-la-tzoumaz-nendaz-veys": {
-  "splits": [],
+  "splits": [
+   {
+    "way": 23214324,
+    "cut": [
+     7.272895,
+     46.102467
+    ],
+    "at_m": 55,
+    "len_m": 521,
+    "upper": 1,
+    "lower": 3,
+    "run": "direct variant below the fork"
+   },
+   {
+    "way": 20023214324,
+    "cut": [
+     7.273052,
+     46.103991
+    ],
+    "at_m": 173,
+    "len_m": 466,
+    "upper": 3,
+    "lower": 1,
+    "run": "blue Lacs again"
+   }
+  ],
   "easier": {},
   "pins": {},
   "names": {},

@@ -309,5 +309,9 @@
   "Freestyle Competition Site": "shown in the 25-26 map legend and on the Gravenstafel map",
   "Mid-Traverse": "drawn in red without a symbol on the 25-26 Gravenstafel map and not on the run list; OpenStreetMap's green kept (see confirm)",
   "Minus 3": "the 25-26 Gravenstafel map draws the Skyline Traverse on past -2 to one more double black line at the far end of the Far Chutes, without a name; the run list names only Zero, Minus One and Minus Two, so OpenStreetMap's Minus 3 is kept, double black, unlisted"
+ },
+ "unconfirmed": {
+  "1465231830": "an access way to Side Show, not drawn on the resort's 2025-26 maps (www.skicastle.ca) (2026-12-24)",
+  "1465231831": "an access way to Side Show, not drawn on the resort's 2025-26 maps (www.skicastle.ca) (2026-12-24)"
  }
 }

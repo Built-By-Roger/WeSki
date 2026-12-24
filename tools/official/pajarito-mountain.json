@@ -125,5 +125,8 @@
  ],
  "missing_note": "On both resort sources, not named on our map: Bob's Bowl, Porcupine Park, Three Fingers and Oops (black; tree and glade areas; Oops has no symbol on the map), Milt's Meadow (blue), Bread & Butter, East Road, Oxbow Road and West Road (green). Some may be unnamed lines we already have (331240120 lies where the map draws Bread & Butter, green on both). Lower East Mushroom (blue) is on the list only. The map's 'Mushroom' is the shared lower part of East and West Mushroom, not a run of its own. Learning Zone (green) is the Magic Carpet slope.",
  "lifts_source": "Pajarito's own live trail list (www.pajarito.ski/weather-conditions-webcams/lifts-and-trails/, read 2026-12-22)",
- "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
+ "unconfirmed": {
+  "1183349094": "not settled: read twice on the resort's own map of 2024, once as the blue Milt's Meadow, once as the right-hand end of the green West Road; the mark stays (2026-12-24)"
+ }
 }

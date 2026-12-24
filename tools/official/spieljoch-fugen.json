@@ -22,5 +22,8 @@
   "1261921236": 1,
   "1387348457": 1
  },
- "way_ratings_note": "1261921235, 1261921236, 1387348457: matched by place, not by name, to the resort's own map or list; the reason is in the notes of this file, source and date as above."
+ "way_ratings_note": "1261921235, 1261921236, 1387348457: matched by place, not by name, to the resort's own map or list; the reason is in the notes of this file, source and date as above.",
+ "unconfirmed": {
+  "1387348455": "not settled: the resort's site (www.spieljochbahn.at) shows its map and its list only as Intermaps frames (2026-12-24)"
+ }
 }
