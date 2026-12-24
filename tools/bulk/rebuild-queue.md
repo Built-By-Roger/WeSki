@@ -979,3 +979,28 @@ The number after a lift is how far before the wheel its first onward run starts.
 | 781 | Tandådalen (`tandadalen`) | Solliften (58742887), 56 m | runs start at more than one place on its line, so the tool does not choose | read on the resort's map where skiers get off | open |
 | 782 | Pitztaler Gletscher (`pitztaler-gletscher`) | Brunnenkogellift (23511343), 38 m | not one ride in one direction on our map | look at the lift first | open |
 | 783 | SkiWelt (`skiwelt`) | Poldangerlift (155865306), 53 m | not one ride in one direction on our map | look at the lift first | open |
+
+## 16. Lifts the resort has and our map lacks, mountains a to l (2026-12-24)
+
+From comparing the lift lists on file, one lift to one lift, on 234 mountains. Already rows: 174 (Disentis), 426 (Homewood
+Gondola, in place of our Madden Chair), 448 and 449 (Courchevel - Méribel, Les Deux Alpes). Corralco lacks nothing: all 8 lifts
+of its 2026 map are on ours, Coloradito in its new place (805 m). The resorts' lists give no lengths, so where a length is
+needed it has to come from the extract. Effects on directions were not measured for these rows.
+
+| No. | Mountain | Lift we lack | Place | Source | Length | State |
+|---|---|---|---|---|---|---|
+| 784 | Hemavan (`hemavan`) | Syterliften | west of the area shown, with the red run Syterbacken | new on the 2026-27 map; in OpenStreetMap since 2026-12-16 | not known | open; needs the extract |
+| 785 | Fellhorn - Kanzelwand (`fellhorn-kanzelwand`) | Scheidtobelbahn, six-seat chair | on the Fellhorn, beside the See-Eckbahn; perhaps the way to the upper Bierenwangpiste (564225700) | "opens shortly" on 2026-12-22 | not known | open; needs the extract |
+| 786 | Le Sauze (`le-sauze-1400-le-super-sauze-1700`) | drags Bologne and Pré-Guérin | not known; one of them may be our 3 Mélèzes (251702972, 351 m), which the list does not have | bulletin of 2026-12-24 | not known | open; needs the extract |
+| 787 | Les Angles (`les-angles-els-angles`) | drag Castor | beside the green run Castor, which is also missing | bulletin of 2026-12-17 | not known | open; needs the extract |
+| 788 | Le Grand Massif (`le-grand-massif`) | chair Chariande 2 | Samoëns, beside the lower part of Chariande Express | bulletin of 2026-12-20 | not known | open; needs the extract |
+| 789 | 4 Vallées (`4-vallees-verbier-la-tzoumaz-nendaz-veys`) | lift Les Creux - Savoleyres; T-bar Les Collons | from Les Creux at Verbier to Savoleyres; at Les Collons | lift report of 2026-11-24 | not known | open; needs the extract |
+| 790 | Hauser Kaibling (`hauser-kaibling`) | drag Ennslingalm | at the Ennslingalm; drawn on both resort maps | read 2026-12-22 | not known | open; needs the extract |
+| 791 | Beitostølen (`beitostlen-skisenter`) | G Beitoheisen | not known | resort list | not known | open; needs the extract |
+| 792 | Hafjell (`hafjell`) | K Lunnstadheisen | by the green run Lunnstaden | resort list; no line in OpenStreetMap on 2026-12-22 | not known | open; needs the extract |
+| 793 | Lindvallen (`lindvallen`) | button lifts Kaninen (L26) and the second Tjädern | beginner areas | SkiStar list of 2026-12-22; Kaninen has no line in OpenStreetMap | not known | open; needs the extract |
+| 794 | La Clusaz (`la-clusaz`) | Mélèzes | by the run Les Mélèzes | bulletin of 2026-12-22; no line in OpenStreetMap | not known | open; needs the extract |
+| 795 | Ishiuchi Maruyama (`ishiuchi-maruyama`) | Chuo Family Lift (A-2), two-seat chair | beside the lower part of the Sunrise Express | resort table, 2026-12-22 | not known | open; needs the extract |
+| 796 | Eaglecrest (`eaglecrest`) | Black Bear chair | by the green Black Bear Access | resort map, 2026-12-22 | not known | open; needs the extract |
+| 797 | Lutsen Mountains (`lutsen-mountains`) | Bridge Chair | the way back over the river | resort list | not known | open; needs the extract |
+| 798 | Kranjska Gora (`kranjska-gora`) | Brincelj | not known; probably the small carpets by the village | resort list of 2026-12-24 | not known | open; needs the extract |
