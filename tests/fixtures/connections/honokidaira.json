@@ -1,7 +1,11 @@
 {
- "checked": "2026-12-13",
+ "checked": "2026-12-24",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
- "unreachable": {},
+ "unreachable": {
+  "チャレンジコース": "no way: the chair to this summit is not on the resort's map or list; the map shows only a snow taxi (山頂スノータクシー) going up there, which our maps cannot show yet",
+  "マウントコース": "no way: the chair to this summit is not on the resort's map or list; the map shows only a snow taxi (山頂スノータクシー) going up there, which our maps cannot show yet",
+  "(unnamed run 4)": "no way: the chair to this summit is not on the resort's map or list; the map shows only a snow taxi (山頂スノータクシー) going up there, which our maps cannot show yet"
+ },
  "dead_end": {},
  "outside_core": {},
  "lift_end": {},

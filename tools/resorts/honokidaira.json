@@ -36,5 +36,8 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "drop_ways": {
+  "453398331": "not on the resort's course map or its lift list, which have the same four lifts; the map shows only a snow taxi to that summit (hounoki-daira.com/gelande/, read 2026-12-24)"
  }
 }
