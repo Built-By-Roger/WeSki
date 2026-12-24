@@ -35,5 +35,12 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "505797394": "第1ペアリフト",
+  "505797391": "第2クワッドリフト",
+  "505797390": "第3ペアリフト",
+  "505797389": "第4クワッドリフト"
+ },
+ "lift_names_source": "the resort's course map 2025-26 with lengths (www.jeunesse-ski.com/02_grende/), read 2026-12-24"
 }

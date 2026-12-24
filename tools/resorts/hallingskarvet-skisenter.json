@@ -34,5 +34,11 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "224950094": "Hovedheisen",
+  "224950095": "Fjellheisen",
+  "224950098": "Begynnerheisen"
+ },
+ "lift_names_source": "the resort's map and lift list (hallingskarvet-skisenter.no/bakker), read 2026-12-24"
 }

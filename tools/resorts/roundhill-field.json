@@ -35,5 +35,10 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "199955320": "T1",
+  "199955323": "Platter Lift"
+ },
+ "lift_names_source": "the resort's trail map (www.roundhill.co.nz/mountain/trail-map/), read 2026-12-24"
 }

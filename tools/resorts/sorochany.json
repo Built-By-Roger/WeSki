@@ -36,8 +36,19 @@
  },
  "lift_boarding": {
   "261939643": {
-   "at": [37.560637, 56.26809],
+   "at": [
+    37.560637,
+    56.26809
+   ],
    "why": "runs 9 and 10 end 5 m from the chair line, a quarter of the way up at the station marked C3; without boarding there no lift can be reached from them"
   }
- }
+ },
+ "way_names": {
+  "261939643": "К1",
+  "261939646": "К2",
+  "103401472": "Б1",
+  "261939661": "Б2",
+  "261939662": "Б3"
+ },
+ "lift_names_source": "the resort's winter map and its key (www.sorochany.ru/map), read 2026-12-24"
 }

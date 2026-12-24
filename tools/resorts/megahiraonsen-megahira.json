@@ -34,5 +34,11 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "451787835": "めがひらクワッドリフト",
+  "451787834": "ビギナーリフト",
+  "451787837": "チャレンジリフト"
+ },
+ "lift_names_source": "the resort's map 2026-27 and lift list (www.megahira.co.jp/ski/map/), read 2026-12-24"
 }

@@ -44,5 +44,10 @@
    "end": true,
    "why": "its only onward run (Bamseløypa) starts on the lift's line 50 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "way_names": {
+  "53533129": "Toppheisen",
+  "1342532516": "Paralellen"
+ },
+ "lift_names_source": "the resort's status page and trail map (tromsoalpinpark.no/status), read 2026-12-24"
 }
