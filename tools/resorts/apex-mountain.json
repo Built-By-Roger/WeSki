@@ -60,5 +60,9 @@
  ],
  "links_notes": {
   "Twenty Two, Gunbarrel, Peashooter": "the trail map draws these three leaving Grandfather's Trail along the ridge; OpenStreetMap starts them just below it"
- }
+ },
+ "way_names": {
+  "374339390": "Any Which Way Glades"
+ },
+ "way_names_note": "2026-12-24: OpenStreetMap calls it only Glades. The Wildside inset of the resort's own trail map (apexresort.com, 2023) marks this place, between Hang'em High and Grandmother's Trail, as Any Which Way Glades, black; the resort's typed list has it too."
 }
