@@ -1,28 +1,34 @@
 {
- "source": "the resort's typed list, macugnagamonterosaski.com/impianti/, read 2026-12-24; robots.txt open",
+ "source": "the resort's typed list (macugnagamonterosaski.com/impianti/) and its winter map (macugnagamonterosaski.com/mappa-inverno/), read 2026-12-24; robots.txt open",
  "fetched": "2026-12-24",
  "scheme": "colour",
- "partial": "the runs on the resort's list that carry its names; the skiweg, the Svizzera variant and the unnamed pieces are not on the list",
- "runs": {},
- "way_ratings": {
-  "463071040": 2,
-  "463080936": 2,
-  "463080930": 2,
-  "463080931": 2,
-  "463080934": 3,
-  "463080935": 3,
-  "467792569": 2,
-  "467791297": 2
+ "partial": "one line is open: Variante della Svizzera, 463080927, 209 m, is not on the list and not on the map. Every other run was read",
+ "runs": {
+  "Moro Bill": 2,
+  "Lago/Ruppenstein": 2,
+  "Variante delle gare": 2,
+  "Roccette": 3,
+  "Roccette bis": 3,
+  "Meccia": 2,
+  "Skiweg Smeraldo": 2,
+  "San Pietro": 2
  },
- "way_ratings_note": "typed list, by name",
+ "way_ratings": {
+  "463080932": 2,
+  "463080933": 2
+ },
+ "way_ratings_note": "typed list by name, and read by place on a true plan by two readers, the second blind, 2026-12-24",
  "runs_note": "The resort writes that the whole Monte Moro side is closed: the cable car is being repaired and there is no reopening date (2026-12-24). On its list and not on our map: N Joder, Intermedia, 505 m",
+ "unconfirmed": {
+  "463080927": "not on the resort's list and not on its winter map; blue stays"
+ },
  "changes": [
   {
    "run": "San Pietro",
    "way": "467791297",
-   "from": 1,
+   "from": 2,
    "to": 2,
-   "source": "the resort's typed list, macugnagamonterosaski.com/impianti/, read 2026-12-24; robots.txt open",
+   "source": "the resort's typed list (macugnagamonterosaski.com/impianti/) and its winter map (macugnagamonterosaski.com/mappa-inverno/), read 2026-12-24; robots.txt open",
    "date": "2026-12-24",
    "method": "typed list, by name: San Pietro, Intermedia"
   },
@@ -31,9 +37,36 @@
    "way": "467792569",
    "from": 3,
    "to": 2,
-   "source": "the resort's typed list, macugnagamonterosaski.com/impianti/, read 2026-12-24; robots.txt open",
+   "source": "the resort's typed list (macugnagamonterosaski.com/impianti/) and its winter map (macugnagamonterosaski.com/mappa-inverno/), read 2026-12-24; robots.txt open",
    "date": "2026-12-24",
-   "method": "typed list, by name: Meccia, Intermedia. It was black only as our own guess from the steepness; the list settles it"
+   "method": "typed list, by name: Meccia, Intermedia. It was black only as our own guess from the steepness; the list and the map settle it"
+  },
+  {
+   "run": "Skiweg Smeraldo",
+   "way": "463080929",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's typed list (macugnagamonterosaski.com/impianti/) and its winter map (macugnagamonterosaski.com/mappa-inverno/), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by place on a true plan by two readers, the second blind, 2026-12-24: the way from the Passo Moro station past the refuge to the top of the chair is drawn red"
+  },
+  {
+   "run": "",
+   "way": "463080933",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's typed list (macugnagamonterosaski.com/impianti/) and its winter map (macugnagamonterosaski.com/mappa-inverno/), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by place on a true plan by two readers, the second blind, 2026-12-24: the way from the Passo Moro station past the refuge to the top of the chair is drawn red"
+  },
+  {
+   "run": "Skiweg Smeraldo",
+   "way": "1292596601",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's typed list (macugnagamonterosaski.com/impianti/) and its winter map (macugnagamonterosaski.com/mappa-inverno/), read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "read by place on a true plan by two readers, the second blind, 2026-12-24: the way from the Passo Moro station past the refuge to the top of the chair is drawn red"
   }
  ]
 }

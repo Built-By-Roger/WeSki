@@ -2,10 +2,18 @@
  "source": "the resort's map on ljoslandinfo.no/skisenter, read 2026-12-24; robots.txt open",
  "fetched": "2026-12-24",
  "scheme": "colour",
- "partial": "only the run named here; the others show no difference but were not matched one by one",
+ "partial": "one line is open: 1123549065, 96 m, the way across from the top of lift 1 to the foot of lift 2, is not drawn on the resort's map. Every other run was read",
  "runs": {},
  "way_ratings": {
-  "575029299": 2
+  "514708301": 2,
+  "514708303": 1,
+  "575029299": 2,
+  "1123549064": 1,
+  "1123549066": 2,
+  "514708544": 1,
+  "1123549060": 3,
+  "1123549061": 2,
+  "1123549062": 1
  },
  "way_ratings_note": "read by place on a true plan by two readers, the second blind",
  "changes": [
@@ -18,5 +26,9 @@
    "date": "2026-12-24",
    "method": "read by place on a true plan by two readers, the second blind"
   }
- ]
+ ],
+ "unconfirmed": {
+  "1123549065": "the way from the top of lift 1 to the foot of lift 2 (96 m, 7 % on average): no line on the resort's map"
+ },
+ "not_on_our_map": "two forest runs (Skogsløype, at one's own risk) and the children's belt"
 }

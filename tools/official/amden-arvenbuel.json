@@ -1,24 +1,32 @@
 {
- "source": "the tourist office's own winter panorama (https://www.amden-weesen.ch/en/winter/skiing-amden, picture of 11/2023), read 2026-12-23: red on the Sell lift, blue on the Arven and Leistkamm lifts. robots.txt leaves it open; www.arvenbuel.ch names Claude in robots.txt and was not opened",
- "fetched": "2026-12-23",
+ "source": "the tourist office's own winter panorama of 11/2023 (www.amden-weesen.ch/en/winter/skiing-amden), read 2026-12-23 and again blind 2026-12-24; robots.txt leaves it open; www.arvenbuel.ch names Claude in robots.txt and was not opened",
+ "fetched": "2026-12-24",
  "scheme": "colour",
- "partial": "only the run in way_ratings is rated from here; the other runs were compared by place, read once, and none is easier than the resort's (runs_note)",
  "runs": {},
  "way_ratings": {
-  "422718879": 1
+  "422718882": 1,
+  "422718876": 2,
+  "422718877": 2,
+  "422718878": 2,
+  "422718879": 1,
+  "422718880": 2,
+  "422718881": 2,
+  "422718883": 1,
+  "422718884": 1,
+  "422718885": 1,
+  "422718886": 1
  },
- "runs_note": "Read once; no line on our map is easier than on the panorama. The links 422718880 and 422718881 are red near Sell and blue near Arven, and stay red.",
+ "way_ratings_note": "read by place on a true plan by two readers, the second blind, 2026-12-24",
+ "runs_note": "Three runs at the Sell lift red, the runs of the Arven and Leistkamm lifts blue. 422718880 and 422718881 are red at the Sell end and blue from the junction to Arven; the lines are not cut there, so they stay red",
  "changes": [
   {
-   "run": "unnamed run at the Arven lift",
+   "run": "",
    "way": "422718879",
    "from": 2,
    "to": 1,
-   "source": "Amden-Weesen winter panorama (amden-weesen.ch, Amden-Winter-20-Web.jpg, dated 11/2023): both lines from the top of Arven to its foot are blue",
-   "date": "2026-12-23",
-   "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign."
+   "source": "the tourist office's own winter panorama of 11/2023 (www.amden-weesen.ch/en/winter/skiing-amden), read 2026-12-23 and again blind 2026-12-24; robots.txt leaves it open; www.arvenbuel.ch names Claude in robots.txt and was not opened",
+   "date": "2026-12-24",
+   "method": "read by place on a true plan by two readers, the second blind: the main run of the Arven lift is blue"
   }
- ],
- "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
- "kept_note": "2026-12-23: the links 422718880 and 422718881 are partly red on the panorama and stay red."
+ ]
 }
