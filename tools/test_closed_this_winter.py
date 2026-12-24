@@ -1,8 +1,9 @@
 """What a config hides for one winter only has a row in docs/CLOSED_THIS_WINTER.md, so that it comes back."""
-import glob, json, os, re, unittest
+import glob, json, os, sys, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ONE_WINTER = re.compile(r"(only|for) (for )?(this|the) winter|winter( \(?20\d\d-\d\d\)?)? only|bring it back", re.I)
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from summit import ONE_WINTER  # noqa: E402
 
 
 class ClosedThisWinter(unittest.TestCase):

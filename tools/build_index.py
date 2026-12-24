@@ -15,6 +15,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import place_names  # noqa: E402
+import summit  # noqa: E402
 
 out = sys.argv[1]
 with_held = "--with-held" in sys.argv
@@ -29,10 +30,11 @@ for d in sorted(os.listdir(out)):
         continue
     r = json.load(open(p))
     s = r["summary"]
+    top, at = summit.of_map(r)   # the highest place the app shows, not the highest line in the file (#812)
     size = sum(os.path.getsize(f"{out}/{d}/{f}") for f in os.listdir(f"{out}/{d}"))
     index.append({"id": r["id"], "name": r["name"], "region": r["region"], "tz": r["tz"],
-                  "lat": s["summit"][0], "lon": s["summit"][1], "baseLat": s["baseAt"][0], "baseLon": s["baseAt"][1],
-                  "top": s["top"], "base": s["base"], "trails": s["trails"], "lifts": s["lifts"],
+                  "lat": at[0], "lon": at[1], "baseLat": s["baseAt"][0], "baseLon": s["baseAt"][1],
+                  "top": top, "base": s["base"], "trails": s["trails"], "lifts": s["lifts"],
                   "zones": bool(r["parks"] or any(t["slow"] for t in r["trails"])), "bytes": size,
                   "checked": bool(r["sources"].get("ratings")),
                   **({"coarse": True} if r["sources"].get("terrainRes", 1) >= 30 else {}),
