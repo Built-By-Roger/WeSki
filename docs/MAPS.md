@@ -95,6 +95,10 @@ penalty. A cut-across is at most 70 m, is scaled by the side slope, and is dropp
 5 m from an even grade or falls away steeper than 25%. A step or two (2 m of climb) steeper than the cut-off is always
 allowed to reach a junction. The app knows terrain only, not trees, ropes or signs.
 
+A `Router` keeps what a move costs for each limit and uphill setting (`_costs`), because a loaded map does not change: a
+change to a run's level, a height or the graph needs a new `Router`. A search stops once nothing still open can beat an
+arrival it has, and with a climb limit it drops ways that can no longer keep it (`_left`). None of this changes an answer.
+
 Walking links and hikes count too: a walk uphill takes 6 seconds more per metre climbed, its climb is part of the
 route's total, and it counts toward the "Total climb per route" limit. The search takes the quickest route when that is
 within the limit, and otherwise looks for the quickest one that is, even where a quicker way to a junction along it
@@ -109,25 +113,39 @@ to a lift (with the same limit, closures and uphill setting, `Router.wayOn`) is 
 with the metres and the runs, and the voice says it once (#665). Before it warns, it asks once more for a way that stays
 inside the limit, however long, but with at most 10 m of climbing and 100 m on foot. Less than 10 m above the limit is no warning, riding a two-way chair down is no way on (unless it is nearly level; the runs to one are still named when nothing else is left), and
 the warning stays on screen at the destination; it is asked again only when the destination, the limit
-or the closures change.
+or the closures change. When no lift can be reached at all (a run that ends in a valley, say) it says that instead, with
+the reason `Router.whyNoWayOn` finds: closures alone, the skier's settings (perhaps with closures), or the map itself.
+
+**Steep walks.** A walk inside a route is measured along its line (`Router._steepOn`, steepest 30 m, up or down, walks of
+20 m and more). From 30 degrees on, or 25 with a green limit, the step says so in the list and aloud: "steep walk" when
+the steep part lies on a straight link the build made up, "may be steep in places" when it lies on a mapped path only,
+because the heights beside a building or a road cut can deceive. No way is refused or changed for it.
 
 **Ski joins (#657).** Where a run stops short of the next run or lift, the build adds a straight "ski join" (graph
 edge `k: 'x'`). Directions measure each join on the terrain along its whole line (`Router._joinProfile`: height every
 5 m, climb each way, steepest 30 m as `tools/steepness.py` measures a run) and never treat it as a listed run:
 
 - A join that climbs more than 5 m the way it is travelled is walked (a walk step, drawn as walking, 6 s per metre
-  climbed); one that climbs more than 40 m is not used.
+  climbed); one that climbs more than 40 m is not used. How it falls the way it is travelled still counts like any
+  other join's steepness below (`joinLevelOf`); a steep climb on foot does not make it harder.
 - A join no steeper (steepest 30 m) than a run at either end, or one filling a gap in a single run's line (the same
   run at both ends), counts as that run's level, the easiest such run.
   One steeper than every run it links is rated by its own steepness: up to 25° the easiest level (green, or blue on
   a European map), 35° the next, 45° the third, steeper the hardest (`JOIN_DEG`; 20/30/38 cut off a green run at La
-  Clusaz in the comparison). Such a join longer than 50 m above the skier's limit is left out for that skier. Any other
+  Clusaz in the comparison). Such a join longer than 100 m above the skier's limit is left out for that skier. Any other
   join above the limit (a short one where a lift ends beside its run, or one rated like its runs) is used only when
   nothing else works, costed like a run above the limit, and the route's "above your limit" warning names it "a link
   off the marked runs". The comparison showed why: at Telluride a 72 m join as steep as the blue runs at both ends was
   the only way on for a green skier already sent down those blues; at Sölden a 53 m join of 21° on green run 50
   is no steeper than run 50 itself; and at SkiWelt the 79 m join from the top of Tellerlift Salvista to its practice
   slope reads 28° on the terrain but is the only way down from that practice lift (hence 100 m, not 50 m).
+- The warning about a join comes sooner than its cost: it is told as the easiest level only up to 18°, the next up to 25°,
+  the third up to 35° (`JOIN_TELL_DEG`). These limits change no way: used for choosing the way, they took it from 28 of
+  about 199,000 trips. The warning keeps the name of the level by `JOIN_DEG`; when that is inside the limit it says
+  "a steep link off the marked runs", without a level.
+- The join a skier, a friend or a pin is on is never left out, whatever its length or climb: the route uses it with the
+  "above your limit" warning (`here` in `leg`).
+- A run above the limit that a route only touches (under 1 m) is no step and gives no warning.
 - Comparison on the 120 busiest mountains (`tools/bulk/hand-check-priority.md`), every lift top to every lift bottom
   at all four limits, 658,471 routes: see the PR for #657.
 - A join of 50 m or more, or one above the limit, is its own step: "Link 200 m off the marked runs", spoken the same

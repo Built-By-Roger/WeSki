@@ -61,5 +61,15 @@
    "Talabfahrt Stalden",
    "Talabfahrt Berg"
   ]
+ },
+ "lift_unloading": {
+  "150556119": {
+   "at": [
+    9.131074,
+    46.920181
+   ],
+   "end": true,
+   "why": "Bischof T-bar: its three runs start on the lift's line 88 m before the end wheel; on the resort's 2026-27 piste map blue 4 starts at the top of this lift"
+  }
  }
 }

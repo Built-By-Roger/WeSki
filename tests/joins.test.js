@@ -1,7 +1,7 @@
 // #657: a made-up ski join (where a run stops short of the next run or lift) is measured on the terrain and never
 // skied as if it were a listed run.
 import { describe, it, expect } from 'vitest';
-import { Router, joinLevel, JOIN_DEG } from '../src/routing.js';
+import { Router, joinLevel, JOIN_DEG, JOIN_TELL_DEG } from '../src/routing.js';
 import { overWarning } from '../src/routesteps.js';
 import { Guide, phrase } from '../src/voice.js';
 
@@ -57,7 +57,8 @@ describe('ski joins measured on the terrain (#657)', () => {
     expect(router.route({ node: 2 }, { node: 0 }, at(0)).ok).toBe(false);
     expect(router.route({ node: 2 }, { node: 0 }, at(1)).ok).toBe(false);
     const black = router.route({ node: 2 }, { node: 0 }, at(2));
-    expect(black.ok && black.over).toEqual([]);
+    expect(black.ok && black.over.map((s) => s.kind)).toEqual(['join']);   // told as harder still (JOIN_TELL_DEG), and taken
+    expect(router.route({ node: 2 }, { node: 0 }, at(3)).over).toEqual([]);
   });
 
   it('a long steep join no steeper than the runs it links counts as their level: above the limit, not left out', () => {
@@ -133,9 +134,107 @@ describe('ski joins measured on the terrain (#657)', () => {
     expect(map({ len: 600, drop: 0, bump: 60 }).router.route({ node: 2 }, { node: 0 }, at(3)).ok).toBe(false);
   });
 
+  // on the join E→J, `share` of the way along it
+  const on = (len, share) => ({ x: len * share, y: 1500 });
+
+  it('a skier, friend or pin on a join that is left out for that skier still gets a way, with the warning', () => {
+    const { R, router } = map({ len: 200, drop: 160 });   // about 39 degrees
+    for (const share of [0.2, 0.5, 0.9]) {
+      const off = router.route(on(200, share), { node: 0 }, at(0));
+      expect(off.ok).toBe(true);
+      expect(off.over.map((s) => s.kind)).toEqual(['join']);
+      expect(overWarning(R, off, 0, metres).text).toContain('a link off the marked runs (Black)');
+      const to = router.route({ node: 1 }, on(200, share), at(0));
+      expect(to.ok).toBe(true);
+      expect(to.over.map((s) => s.kind)).toEqual(['join']);
+    }
+    expect(router.route(on(200, 0.2), on(200, 0.8), at(0)).over.length).toBe(1);
+    expect(router.route({ node: 2 }, { node: 0 }, at(0)).ok).toBe(false);   // nobody is sent over it from elsewhere
+  });
+
+  it('a walked join that falls steeply is judged like any other: left out when long, warned about when short', () => {
+    const long = map({ len: 200, drop: 100, bump: 60 });   // climbs over 5 m, then falls at more than 45 degrees
+    expect(long.router.route({ node: 2 }, { node: 0 }, at(0)).ok).toBe(false);
+    const short = map({ len: 90, drop: 50, bump: 40 });
+    const r = short.router.route({ node: 2 }, { node: 0 }, at(0)), w = r.steps.find((s) => s.kind === 'walk');
+    expect(w.over).toBe(true);
+    expect(overWarning(short.R, r, 0, metres).text).toContain('a link off the marked runs (Double black)');
+    expect(short.router.route({ node: 2 }, { node: 0 }, at(3)).over).toEqual([]);
+  });
+
+  it('… and gives a way from every point on it, always with the warning', () => {
+    const { router } = map({ len: 200, drop: 100, bump: 60 });
+    for (const share of [0.05, 0.3, 0.6, 0.75, 0.95]) {
+      const r = router.route(on(200, share), { node: 0 }, at(0));
+      expect(r.ok).toBe(true);
+      expect(r.over.length).toBe(1);
+    }
+  });
+
+  it('a walked join that only climbs steeply is not above the limit', () => {
+    const r = map({ len: 60, drop: -35 }).router.route({ node: 2 }, { node: 0 }, at(0));
+    expect(r.steps.find((s) => s.kind === 'walk')).toBeTruthy();
+    expect(r.over).toEqual([]);
+  });
+
+  it('a run above the limit that is only touched at its end is no reason for a warning', () => {
+    const { R, router } = map();
+    R.trails[1].d = 2;   // "Home" starts where the join ends
+    const r = router.route({ node: 2 }, { x: 200.001, y: 1499.9 }, at(0));
+    expect(r.ok).toBe(true);
+    expect(r.over).toEqual([]);
+    expect(router.route({ node: 2 }, { node: 0 }, at(0)).over.map((s) => s.name)).toEqual(['Home']);
+  });
+
+  it('a run above the limit skied for only a metre or two still warns, in the middle of a way too', () => {
+    const { R, router } = map();
+    R.trails[1].d = 2;
+    const down = (m) => ({ x: 200 - (200 * m) / Math.hypot(200, 1500), y: 1500 - (1500 * m) / Math.hypot(200, 1500) });
+    for (const m of [1.2, 3, 12]) {
+      const r = router.route({ node: 2 }, down(m), at(0));
+      expect(r.over.map((s) => s.name)).toEqual(['Home']);
+      expect(overWarning(R, r, 0, metres).title).toBe('No Green-only way there');
+    }
+    // the black piece is 2 m long, with a green one after it
+    const g = map().R;
+    g.trails.push({ id: 3, name: 'Short', d: 2 });
+    g.graph.nodes.push([199.7, 1498, 1279]);
+    g.graph.edges[3].a = 4; g.graph.edges[3].pts = [199.7, 1498, 0, 0];
+    g.graph.edges.push({ a: 3, b: 4, k: 'p', r: 3, len: 2, pts: [200, 1500, 199.7, 1498] });
+    expect(new Router(g, router.geo).route({ node: 2 }, { node: 0 }, at(0)).over.map((s) => s.name)).toEqual(['Short']);
+  });
+
   it('the steepness levels follow tools/steepness.py: a join is judged on its steepest 30 m', () => {
     expect(JOIN_DEG).toEqual([25, 35, 45]);
-    expect([10, 25, 30, 35, 40, 45, 50].map(joinLevel)).toEqual([0, 0, 1, 1, 2, 2, 3]);
+    expect([10, 25, 30, 35, 40, 45, 50].map((d) => joinLevel(d))).toEqual([0, 0, 1, 1, 2, 2, 3]);
+  });
+
+  it('the warning about a link comes sooner than its cost: from 18 degrees at a green limit, 25 at blue, 35 at black', () => {
+    expect(JOIN_TELL_DEG).toEqual([18, 25, 35]);
+    for (const [limit, drop, told] of [[0, 60, false], [0, 73, true], [1, 73, false], [1, 115, true], [2, 115, false], [2, 160, true]]) {
+      const { R, router } = map({ len: 200, drop });   // 60 m: 16.7 degrees, 73: 20, 115: 29.9, 160: 38.7
+      const r = router.route({ node: 2 }, { node: 0 }, at(limit)), warned = overWarning(R, r, limit, metres);
+      expect(r.over.map((s) => s.kind), `${drop} m at limit ${limit}`).toEqual(told ? ['join'] : []);
+      // the name keeps the levels of the cost (JOIN_DEG); a link inside the limit by those is called steep, without a level
+      expect(warned?.text.includes('a steep link off the marked runs')).toBe(told || undefined);
+    }
+  });
+
+  it('a link of 35 to 45 degrees keeps the name Black, also where a steeper limit already warns', () => {
+    const { R, router } = map({ len: 200, drop: 160 });   // 38.7 degrees
+    const say = (max) => overWarning(R, router.route({ node: 2 }, { node: 0 }, at(max)), max, metres).text;
+    expect(say(2)).toContain('a steep link off the marked runs');
+    expect(overWarning(R, router.route(on(200, 0.2), { node: 0 }, at(1)), 1, metres).text).toContain('a link off the marked runs (Black)');
+  });
+
+  it('a link that is only told sooner changes no way: it is taken as before, though a longer run avoids it', () => {
+    const { router } = map({ len: 200, drop: 73, other: true });
+    expect(router.route({ node: 2 }, { node: 0 }, at(0)).steps[0].kind).toBe('join');
+  });
+
+  it('the way on from a place goes round a link that would be warned about', () => {
+    const { router } = map({ len: 200, drop: 73, other: true });
+    expect(router.wayOn({ node: 2 }, at(0)).over).toEqual([]);
   });
 
   it('without terrain a join is treated as before (no profile, no step of its own)', () => {

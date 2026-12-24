@@ -5,6 +5,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
 import { loadResort } from './helpers.js';
 import { Router, notForSkiers } from '../src/routing.js';
+import { lineLength, pointAlong } from '../src/geo.js';
 
 export const PARTS = 6;
 
@@ -58,6 +59,19 @@ export function testMountains(part) {
           }
         }
         expect(bad).toEqual([]);
+        // a skier, friend or pin on a join that directions leave out for the skier's limit still gets a way (#657) wherever there
+        // is one from its lower end, or to its upper end; and skiing down the join is never without the warning
+        const hub = { node: ends[0]?.n }, wrong = [];
+        for (const e of router.edges) for (const maxDiff of ends.length && e.k === 'x' && e.jp ? [0, 1, 2] : []) {
+          const o = { maxDiff, closed: new Set() };
+          if (router.leg(e, false, e.len, o)) continue;
+          const [x, y] = pointAlong(e.pts, lineLength(e.pts) / 2), on = { x, y };
+          if (router.edges[router.snap(x, y).e] !== e) continue;   // a run crosses it there: the skier is on that run
+          const off = router.route(on, hub, o), to = router.route(hub, on, o), untold = (s) => s.kind === 'join' && !s.over && Math.min(router.joinLevelOf(e, false, true), router.joinLevelOf(e, true, true)) > maxDiff;
+          if (off.ok ? untold(off.steps[0]) : router.route({ node: e.b }, hub, o).ok) wrong.push(`from ${x}, ${y} at ${maxDiff}`);
+          if (to.ok ? untold(to.steps.at(-1)) : router.route(hub, { node: e.a }, o).ok) wrong.push(`to ${x}, ${y} at ${maxDiff}`);
+        }
+        expect(wrong).toEqual([]);
         // every run confirmed against the resort's own list can be reached: its top is on the lift network. Hidden runs and
         // hidden lifts do not count, because directions never use them
         {
