@@ -484,6 +484,41 @@ def main():
     trails, trail_ways = drop_duplicates(trails, trail_ways, elev, on_list, cfg.get("separate_runs", []),
                                          cfg.get("shared_runs", []))
 
+    # "lift_meeting" moves the place where two lifts of one line meet, when a resort has moved the middle station and
+    # OpenStreetMap still draws the old one (Kronplatz, #728): {lower lift: {"upper": way id, "at": [lon, lat]}}.
+    # Both keep their line; only the point where one ends and the other begins moves along it.
+    for wid, m in cfg.get("lift_meeting", {}).items():
+        up = str(m["upper"])
+        at_ = {w[0]: i for i, w in enumerate(lifts) if w[0] in (wid, up)}
+        gone = [i for i in (wid, up) if i not in at_]
+        if gone:
+            raise SystemExit(f"lift_meeting names lifts not on the map: {', '.join(gone)}")
+        (_, a, ta), (_, b, tb) = lifts[at_[wid]], lifts[at_[up]]
+        xy = lambda i: nodes[i][:2]
+        a, b, gap = min(((p, q, math.dist(xy(p[-1]), xy(q[0]))) for p in (a, a[::-1]) for q in (b, b[::-1])), key=lambda o: o[2])
+        name = " and ".join(t_.get("name") or i for t_, i in ((ta, wid), (tb, up)))
+        if wid == up or gap > 30:
+            raise SystemExit(f"lift_meeting {name}: the two lifts do not meet end to end")
+        if elev(*loc(a[0])) >= elev(*loc(b[-1])):
+            raise SystemExit(f"lift_meeting {name}: the lift named first is above the other")
+        both = a + b[b[0] == a[-1]:]
+        line, old = LineString([xy(i) for i in both]), LineString([xy(i) for i in a]).length
+        q = Point(tf.transform(*m["at"]))
+        d = line.project(q)
+        if line.distance(q) > 60 or d < 100 or line.length - d < 100:
+            raise SystemExit(f"lift_meeting {name}: the point is {line.distance(q):.0f} m from the line, {d:.0f} m along it: "
+                             "put it on the line, away from the outer stations")
+        mid, s, cut_at = f"m{wid}", 0.0, len(both)
+        nodes[mid] = line.interpolate(d).coords[0]
+        for i in range(1, len(both)):
+            s += math.dist(xy(both[i - 1]), xy(both[i]))
+            if s >= d:
+                cut_at = i
+                break
+        lifts[at_[wid]] = (wid, both[:cut_at] + [mid], ta)
+        lifts[at_[up]] = (up, [mid] + both[cut_at:], tb)
+        print(f"lift meeting: {name} now meet {d:.0f} m along, not {old:.0f} m")
+
     # ---- lifts
     lift_out = []
     lift_ways = []
