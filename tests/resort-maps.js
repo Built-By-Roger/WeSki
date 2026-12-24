@@ -93,8 +93,9 @@ export function testMountains(part) {
             const r = router.route({ node: n }, { node: to }, { ...all, tol });
             return r.ok && r.climb <= most;
           });
-          const cut = resort.trails.filter((t) => {
-            const why = known[t.name] || '';
+          const cut = resort.trails.filter((t, i) => {
+            // an unnamed run goes by the name tools/check_connections.py gives it
+            const why = known[t.name || `(unnamed run ${i})`] || '';
             if (!t.ok || t.hide || !top.has(t.id) || seen.has(top.get(t.id)) || /^(neighbour|no way):/.test(why)) return false;
             return why.startsWith('climb:') ? !way(top.get(t.id), 'high', Infinity) : !way(top.get(t.id), 'normal', LEVEL_CLIMB);
           }).map((t) => t.name);

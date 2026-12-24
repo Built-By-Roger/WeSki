@@ -38,10 +38,10 @@
   "30m": 100.0
  },
  "isolated_lifts": [
-  "Surface lift"
+  "1360886113"
  ],
  "isolated_notes": {
-  "Surface lift": "rule: not joined to the rest of the lifts on the map"
+  "1360886113": "rule: not joined to the rest of the lifts on the map"
  },
  "split_ways": {
   "18642793": [
@@ -53,5 +53,10 @@
    "6 - 1100 m – KaamosPark – keskivaikea"
   ]
  },
- "split_ways_note": "18642793 6: blue down to where run 7 turns off (559 m), red below; cut 24 m above that place. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built saariselka-laskuttelukeskus-sport-saaris\" after the rebuild."
+ "split_ways_note": "18642793 6: blue down to where run 7 turns off (559 m), red below; cut 24 m above that place. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built saariselka-laskuttelukeskus-sport-saaris\" after the rebuild.",
+ "way_names": {
+  "104106190": "K1",
+  "1360886113": "i2"
+ },
+ "lift_names_source": "the lift codes on the resort's 2025 slope map (skisaariselka.com), read 2026-12-24"
 }
