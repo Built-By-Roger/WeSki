@@ -1,25 +1,28 @@
 {
- "source": "none: only the pieces in way_ratings, from OpenStreetMap's own two levels",
- "fetched": "2026-12-23",
+ "source": "the resort's piste map with key, December 2023 (www.kasarnejavorniky.sk), read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
  "scheme": "colour",
- "runs": {},
- "partial": "only the pieces named in way_ratings; no other rating was checked",
- "way_ratings": {
-  "1242999157": 3
+ "runs": {
+  "Javornícka": 2,
+  "Hlavná - traverz": 1,
+  "Javornícka - traverz": 2,
+  "Školská": 1,
+  "Detská": 1
  },
+ "way_ratings": {
+  "1242999157": 2,
+  "1242999156": 3
+ },
+ "way_ratings_note": "By place, two readers. The lower Hlavná (1242999157) is red on the map and black on live. Detská 1385939164 is blue on the map and green on live: the same level. The surface lift 217520699 is not drawn on the map. 1a, the black freeride run beside Hlavná, is missing on our map.",
  "changes": [
   {
    "run": "Hlavná",
    "way": "1242999157",
-   "from": 2,
-   "to": 3,
-   "source": "no permitted source for this piece; harder of the two levels the run name carries",
-   "date": "2026-12-23",
-   "method": "rule"
+   "from": 3,
+   "to": 2,
+   "source": "the resort's piste map with key, December 2023 (www.kasarnejavorniky.sk)",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind. Prepared for the rebuild; the live map still shows the harder sign; the harder level was only a rule for one name with two levels"
   }
- ],
- "unconfirmed": {
-  "1242999157": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries"
- },
- "way_ratings_note": "2026-12-23: Hlavná 1242999157 327 m: OpenStreetMap gives one run name two levels and nothing we may read settles it, so the easier piece takes the harder level and is shown as a guess."
+ ]
 }

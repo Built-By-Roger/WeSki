@@ -2,7 +2,6 @@
  "source": "the resort's own course map for 2026-27 (https://www.nango-ski.com/gelande/, picture e254a13bb8d48a51eadbf845ddb7c521), read 2026-12-23. Black advanced (上級者), red intermediate (中級者), green beginner (初級者). robots.txt leaves it open",
  "fetched": "2026-12-23",
  "scheme": "colour",
- "partial": "only the lines in way_ratings are rated from here; the links were compared by place and match the live map (runs_note)",
  "runs": {},
  "way_ratings": {
   "1546557452": 2,
@@ -10,9 +9,15 @@
   "1546557351": 2,
   "1546557959": 3,
   "1546557960": 2,
-  "1546557352": 0
+  "1546557352": 0,
+  "1546557961": 2,
+  "1546557962": 2,
+  "1546557963": 2,
+  "1546557964": 2,
+  "1546557965": 2,
+  "1546557966": 2
  },
- "way_ratings_note": "1546557452 is the outer run from the summit, 高山コース, red on its whole length. The resort gives it 20 degrees on average and 37 at most. The other lines were matched by place and are the same as on the live map (runs_note).",
+ "way_ratings_note": "1546557452 is the outer run from the summit, 高山コース, red on its whole length. The resort gives it 20 degrees on average and 37 at most. The other lines were matched by place and are the same as on the live map (runs_note). 2026-12-24: the 6 lines that were compared by place and match the live map are now written down one by one. Not read: 1546557967.",
  "runs_note": "Same as live: 1546557350 伝上 black, 1546557351 白樺 red, 1546557959 the short black run at the summit, 1546557960 and the links red, 1546557352 笠松 and 日向迂回 green. The second reader could not rule out that the lower part of 1546557352 is the red さゆりA; measured on our terrain it falls only 5 to 9 degrees for 600 m, which fits the resort's text (日向迂回 is a summer forest road used as a beginner run) and not a fast run of 18 degrees. For the rebuild: its last 130 m fall 25 to 27 degrees, so look whether the line leaves the road there; 1546557452 climbs about 34 m in its middle, so check the line; さゆりA to D and 日向A and B are not on our map.",
  "changes": [
   {

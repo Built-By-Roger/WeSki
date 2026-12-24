@@ -3,6 +3,8 @@
  "name": "Skálafell",
  "region": "Capital Region, IS",
  "tz": "Atlantic/Reykjavik",
+ "scheme": "eu",
+ "scheme_note": "the operator's own page (skidasvaedi.is, 24 Dec 2026): green for beginners, blue easy, red for skilled skiers, black for experts",
  "auto": true,
  "area_osm": "way/997385950",
  "include_ways": [

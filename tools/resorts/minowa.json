@@ -34,5 +34,13 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "drop_ways": {
+  "257209484": "not on the resort's course map and not in its typed lists of lifts and courses (inawashiro-minowa.com, read 24 Dec 2026)",
+  "257209488": "not on the resort's course map and not in its typed lists of lifts and courses (inawashiro-minowa.com, read 24 Dec 2026)",
+  "257209491": "not on the resort's course map and not in its typed lists of lifts and courses (inawashiro-minowa.com, read 24 Dec 2026)",
+  "257209493": "not on the resort's course map and not in its typed lists of lifts and courses (inawashiro-minowa.com, read 24 Dec 2026)",
+  "257209492": "not on the resort's course map and not in its typed lists of lifts and courses (inawashiro-minowa.com, read 24 Dec 2026)",
+  "257209496": "not on the resort's course map and not in its typed lists of lifts and courses (inawashiro-minowa.com, read 24 Dec 2026)"
  }
 }

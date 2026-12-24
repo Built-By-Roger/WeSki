@@ -1,36 +1,60 @@
 {
- "source": "no resort source read: the mountain has not been checked yet and its own site was not opened",
- "fetched": "2026-12-23",
+ "source": "the resort's piste map on tarnabyalpint.se (dated 2022, linked from its page on slopes and lifts), read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
  "scheme": "colour",
- "runs": {},
- "way_ratings": {
-  "1389220689": 3,
-  "662450306": 2
+ "runs": {
+  "Minimonne": 0,
+  "Hassebacken": 2,
+  "Börjes": 1,
+  "Byggis": 0,
+  "Dalberget": 2,
+  "Fjällberget": 1,
+  "Granbacken": 2,
+  "Mickelpasset": 1,
+  "Saxen": 1,
+  "Västan": 1,
+  "Lillians": 2
  },
- "way_ratings_note": "2026-12-23: Ingemarbacken (1389220689, 438 m): OpenStreetMap gives one run name two levels here and nothing we may read settles which is right, so the easier piece takes the harder level until a resort source is found. 662450306: 2026-12-23: far too steep for its colour on our terrain; no resort source read, so one level harder, as a guess (steep-missed-ne2.md)",
- "partial": "only the pieces named in way_ratings; no other rating was checked",
+ "way_ratings": {
+  "662450309": 2,
+  "662450312": 3,
+  "662450313": 2,
+  "1389220681": 2,
+  "1389220683": 1,
+  "1389220684": 1,
+  "1389220688": 1,
+  "1389220689": 2,
+  "1389220692": 1,
+  "1389220696": 2,
+  "1389220697": 1,
+  "1389220682": 1,
+  "1389220690": 1,
+  "1389220693": 3
+ },
+ "way_ratings_note": "By place, two readers. Staffans 1389220681 is blue, then red: red as a guess. Anjabacken 1389220692 is blue: no longer a guess. The lower Ingemarbacken (1389220689) is red on the map, black on live. Granbacken (662450306) and Lillians (1389220695) are shown as off-piste without a level: they stay red guesses. Stigsvängen 1389220686 has no line on the map: not read. Missing on our map: the lift Lasseliften, 9 Lassebacken, 7 Sjuan.",
+ "unconfirmed": {
+  "1389220681": "blue above and red below on the map",
+  "662450306": "off-piste on the resort's map, without a level; far too steep for blue on our terrain",
+  "1389220695": "off-piste on the resort's map, without a level"
+ },
  "changes": [
   {
-   "run": "Ingemarbacken",
-   "way": 1389220689,
-   "from": 2,
-   "to": 3,
-   "source": "the mountain has not been checked yet and its own site was not opened",
-   "date": "2026-12-23",
-   "method": "rule: touches way 662450312 of the same name, which is harder on the map; no source settles this piece, so the harder is kept"
-  },
-  {
-   "run": "Granbacken",
-   "way": "662450306",
+   "run": "Staffans",
+   "way": "1389220681",
    "from": 1,
    "to": 2,
-   "source": "our terrain",
-   "date": "2026-12-23",
-   "method": "steepness, as a guess"
+   "source": "the resort's piste map on tarnabyalpint.se (dated 2022, linked from its page on slopes and lifts)",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind; blue above, red below: a guess for the whole piece"
+  },
+  {
+   "run": "Ingemarbacken",
+   "way": "1389220689",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's piste map on tarnabyalpint.se (dated 2022, linked from its page on slopes and lifts)",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind. Prepared for the rebuild; the live map still shows the harder sign; the harder level was only a rule for one name with two levels"
   }
- ],
- "unconfirmed": {
-  "1389220689": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries",
-  "662450306": "too steep for its colour; no resort source read yet"
- }
+ ]
 }
