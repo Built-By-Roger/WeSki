@@ -93,6 +93,7 @@
     [6.827034, 45.568929],
     [6.827319, 45.569276]
    ],
+   "piece": true,
    "why": "45 m between ways 970386255 and 971772424: the Paradiski 2026-27 plan draws Marmottes without a break (read 2026-12-23). Leave out if OpenStreetMap has the piece"
   }
  ],

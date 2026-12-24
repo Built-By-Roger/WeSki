@@ -115,7 +115,17 @@
     [-72.917803, 44.130462],
     [-72.918329, 44.130944]
    ]
+  },
+  {
+   "name": "Way Back",
+   "pts": [
+    [-72.92058, 44.167556],
+    [-72.9192, 44.167233]
+   ],
+   "piece": true,
+   "why": "from the end of way 32220999 to the top of the Green Mountain Express: the resort's interactive map draws Way Back on to the edge of the open slow area at the Glen House, exact point approximate (read by two readers 2026-12-24). Leave out if OpenStreetMap has the piece"
   }
  ],
+ "keep_traced": ["Way Back"],
  "extra_note": "Rob Roy (Mt. Ellen, between Lower Rim Run and Lookin' Good down to Glen House) is drawn from the 2025-26 trail map the owner uploaded. Big Birch, Fisher Cat, Ruffed Up, Wild Turkey, Witch Hazel, Wood Lot and Lower Snowball Woods (Lincoln Peak glades on the resort's list, missing from OpenStreetMap) are drawn by hand on 2026-12-20, approximate: placed between the runs the 2025-26 trail map (skimap.org 36317) shows on each side, checked against the USGS NAIP aerial photo; the trees hide the glades on the photo, so only the runs beside them could be matched. The resort rates glades only as glades (mtnpowder feed, trail map tree symbol), so their level is a guess. Grand Stand (2026-12-20, approximate) is drawn from Allyn's Lodge, where the map's strip starts, across Organgrinder to Paradise Extension, where it ends."
 }
