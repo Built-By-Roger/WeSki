@@ -8,18 +8,18 @@
   "url": "https://www.aspensnowmass.com/-/media/aspen-snowmass/documents/pdfs/2026-2027/2627-trail-maps/2627snowmass-map-layeredfinalweb-1.pdf",
   "skimap_area": "15705",
   "skimap_map": "49176",
-  "read_on": "2026-12-22"
+  "read_on": "2026-12-24"
  },
  "feed": [
   {
    "kind": "mtnpowder",
    "id": "54",
-   "read_on": "2026-12-22"
+   "read_on": "2026-12-24"
   }
  ],
  "ratings": {
   "source": "Snowmass 2026-27 trail map (skimap.org/skimaps/view/49176), read by hand from 400 dpi tiles 2026-11-23; checked 2026-12-22 against the resort's own 2026-27 map PDF (aspensnowmass.com, 2627snowmass-map-layeredfinalweb-1.pdf, made 2026-11-24) and its grooming list (aspensnowmass.com GroomingReport fee",
-  "fetched": "2026-12-22"
+  "fetched": "2026-12-24"
  },
  "osm": {
   "built": "2026-12-22"
@@ -32,8 +32,8 @@
   "source": "naip"
  },
  "hand_check": {
-  "date": "2026-12-22",
-  "note": "docs/MOUNTAIN_CHECKLIST.md row; full aerial hand check 2026-12-22 (#617)"
+  "date": "2026-12-24",
+  "note": "#815, sections A to G on the live map"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

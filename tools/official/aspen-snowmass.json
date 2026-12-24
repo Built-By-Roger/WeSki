@@ -1,6 +1,6 @@
 {
- "source": "Snowmass 2026-27 trail map (skimap.org/skimaps/view/49176), read by hand from 400 dpi tiles 2026-11-23; checked 2026-12-22 against the resort's own 2026-27 map PDF (aspensnowmass.com, 2627snowmass-map-layeredfinalweb-1.pdf, made 2026-11-24) and its grooming list (aspensnowmass.com GroomingReport feed, mountain=Snowmass); West I and West II are the list's 'West 1 & 2' (extreme) and the map's 'WEST I & II'",
- "fetched": "2026-12-22",
+ "source": "Snowmass 2026-27 trail map (skimap.org/skimaps/view/49176), read by hand from 400 dpi tiles 2026-11-23; checked 2026-12-22 against the resort's own 2026-27 map PDF (aspensnowmass.com, 2627snowmass-map-layeredfinalweb-1.pdf, made 2026-11-24) and its grooming list (aspensnowmass.com GroomingReport feed, mountain=Snowmass); West I and West II are the list's 'West 1 & 2' (extreme) and the map's 'WEST I & II'; read again 2026-12-24, every run against list and map, the map a second time without knowing our ratings: nothing changed",
+ "fetched": "2026-12-24",
  "runs": {
   "Upper Ladder": 3,
   "Glade One": 3,
@@ -124,7 +124,9 @@
   "Wildcat": 2,
   "Willy's": 3,
   "Wineskin": 1,
-  "Zugspitze": 2
+  "Zugspitze": 2,
+  "Elk Camp Meadows": 0,
+  "Bridges": 0
  },
  "blue_black": [],
  "not_runs": {
@@ -191,5 +193,5 @@
    "kind": "not_on_map"
   }
  },
- "runs_note": "Upper Ladder, Glade One to Three, Waters, Weird Woods and Strawberry Patch added 2026-12-24 from the Hanging Valley inset of the resort's own 2026-27 map PDF: all drawn as expert lines (two diamonds on yellow and black). Hanging Valley Exit is the unnamed black line under them, kept as the way out."
+ "runs_note": "Upper Ladder, Glade One to Three, Waters, Weird Woods and Strawberry Patch added 2026-12-24 from the Hanging Valley inset of the resort's own 2026-27 map PDF: all drawn as expert lines (two diamonds on yellow and black). Hanging Valley Exit is the unnamed black line under them, kept as the way out. 2026-12-24: Elk Camp Meadows is the list's 'Elk Camp Meadows (Beginner)' under the Meadows chair; Bridges is printed in green on the map from the Base Village to the Assay Hill chair and is not on the list. The list's 'High Pass (Lower BD)' (expert) is the ridge from High Alpine toward the Hanging Valley headwall, shown as a hike."
 }

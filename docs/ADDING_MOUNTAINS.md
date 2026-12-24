@@ -331,7 +331,8 @@ stays in git because the unit tests load it. No other map folder is in git (2026
 - The summit height and place in the index are the highest point the app shows (`tools/summit.py`), not `summary.top` of the
   map file, which also counts hidden lines. What is closed for one winter only still counts. After a change that moves a
   summit, correct the forecast catalog too (`public/forecast/`; a test compares it with the index) and rerun
-  `tools/build_obs_stations.mjs`.
+  `tools/build_obs_stations.mjs`. A test compares the index with each map: a map copy whose highest shown point moves by
+  25 m or more needs its index row in the same step, or the checks fail once the map is live.
 
 ## Automatic builder (in progress, issue #45)
 
