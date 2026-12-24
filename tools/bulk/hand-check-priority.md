@@ -1166,8 +1166,12 @@ the full reading and the source are in `tools/official/<id>.json`. All were comp
 - Rangger Köpfl (`rangger-kopfl`): the run at the practice lift was green and is blue. One of the red runs 2 and 3 is missing on our map.
 - Yuzawa Kogen (`yuzawa-kogen`): the unnamed chair 1238347536 is on neither the map nor the lift list: left out. OPEN: the Romance lift
   404929201 with 504419764 is on neither as well, but 504419763 starts at it, and its lower part is a green run on the map: stays as live.
-  For the rebuild: cut 504419763 where Komakusa joins, then leave out the lift with the piece above; cut 1238347541 at the Cosmos lift
-  bottom and where Cosmos comes in: its first 210 m are a red line on the map, green on live.
+  For the rebuild: cut 504419763 where Komakusa joins, then leave out the lift with the piece above; cut 1238347541 where 1238347545 joins it, 206 m from its top:
+  that part is a red line on the map, green on live, the rest is green. It stays green until the cut: beginners from the ropeway, the
+  summit and the Cosmos lift join below the red part, and the rest is their only green way to the Express lift 404929198. OPEN: that rest is not
+  drawn where the resort's Suzuran runs. The resort gives Suzuran 500 m, 70 m of drop, 7 degrees at most, a beginners' way round the
+  steep part; ours is 257 m for 78 m of drop, with 34 % over 202 m, straight down beside or over the slope the map marks as ungroomed.
+  The rebuild needs the real line.
 - Palcall (`palcall-tsumagoi-hotel`): the 2nd duo lift 92183475 is on neither the map nor the lift list: left out. OPEN: the 5th quad
   92183478 is on neither as well, but four runs end at it: stays as live.
 - Strážné (`skiareal-strazne`): Kotva (471124583) and Pod Starou školou (471124582) are red on the map and in the list, black on live: easier at the rebuild (two readers). The three short runs beside them (471124578, 471124579, 471124580) stay black: the map does not clearly show them.
