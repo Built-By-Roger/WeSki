@@ -118,6 +118,12 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   a one-way drag lift, `at` is within 10 m of its line and 15 to 120 m before its end, and a run starts within 6 m of it.
   `node tools/lift_let_go.mjs <map folder> <new folder> <way id>...` makes the same change on a built map and prints the
   config entry. Only where the resort's own map shows the runs starting there; compare all trips before a copy goes up.
+- `lift_meeting` moves the place where two lifts of one line meet, for a resort that has moved its middle station while
+  OpenStreetMap still draws the old one (#728): `{"<lower lift's way id>": {"upper": "<upper lift's way id>", "at": [lon, lat],
+  "why": "..."}}`. Both lifts keep their line; the point where one ends and the other begins moves along it. The build stops
+  when the two lifts do not meet end to end, when the first one is not the lower, or when the point is more than 60 m from
+  their line or within 100 m of an outer station. A ride time tagged on either lift stays as it was: give the new one with `way_tags`
+  (`aerialway:duration`). Take the entry out once OpenStreetMap shows the new station. First written for Kronplatz.
 - Two runs, `["trail:A", "trail:B"]`: for a run whose top stops short of the run it leaves from (2026-11-18). A run's
   bottom: `["trail:A (bottom)", "trail:B" | "<lift> (base)"]`.
 - Config `links` that name a lift which no longer exists crash the build: remove the link.

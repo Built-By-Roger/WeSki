@@ -118,6 +118,44 @@ class SmallResort(Invented):
 
 
 @unittest.skipUnless(build_data, "numpy, rasterio, shapely and pyproj are needed")
+class MovedStation(Invented):
+    """Two lifts of one line whose middle station has moved (config lift_meeting, #728)."""
+    LIFTS = {1: ("Lower Gondola", "gondola", [(0, 0), (500, 0), (1000, 0)]), 2: ("Upper Gondola", "gondola", [(1500, 0), (1000, 0)])}   # the upper one is drawn downhill
+    RUNS = {11: ("Front Side", [(1500, 10), (1400, -700), (300, -700), (20, -20)]), 12: ("Station Run", [(1500, 20), (1300, 500), (700, 400), (600, 5)])}
+
+    def move(self, x=600, y=0, lower="1", upper="2"):
+        return {"lift_meeting": {lower: {"upper": upper, "at": self.at(x, y), "why": "test"}}}
+
+    def ends(self, R):
+        return {L["name"]: (round(L["pts"][0], -1) - round(R["lifts"][0]["pts"][0], -1), round(L["len"], -1), L["bot"], L["top"]) for L in R["lifts"]}
+
+    def test_the_lifts_meet_at_the_new_station_and_a_run_ending_there_goes_on(self):
+        before, _ = self.build()
+        after, said = self.build(**self.move())
+        self.assertEqual(self.ends(before), {"Lower Gondola": (0, 1000, 1000, 1300), "Upper Gondola": (1000, 500, 1300, 1450)})
+        self.assertEqual(self.ends(after), {"Lower Gondola": (0, 600, 1000, 1180), "Upper Gondola": (600, 900, 1180, 1450)})
+        self.assertIn("lift meeting: Lower Gondola and Upper Gondola now meet 600 m along, not 1000 m", said)
+        g = after["graph"]
+        low, up = ([e for e in g["edges"] if e["k"] == "l" and e["r"] == i] for i in (0, 1))
+        self.assertEqual((len(low), len(up), low[0]["b"]), (1, 1, up[0]["a"]))
+        end = next(e["b"] for e in g["edges"] if e["k"] == "p" and after["trails"][e["r"]]["name"] == "Station Run" and not any(
+            o["k"] == "p" and o["a"] == e["b"] for o in g["edges"]))
+        self.assertTrue(end == up[0]["a"] or any(e["a"] == end and e["b"] == up[0]["a"] for e in g["edges"]))
+
+    def test_the_station_can_move_up_too(self):
+        after, _ = self.build(**self.move(x=1200))
+        self.assertEqual(self.ends(after), {"Lower Gondola": (0, 1200, 1000, 1360), "Upper Gondola": (1200, 300, 1360, 1450)})
+
+    def test_faults_in_the_config_stop_the_build(self):
+        for cfg, text in ((self.move(lower="7"), "not on the map: 7"), (self.move(upper="7"), "not on the map: 7"),
+                          (self.move(y=100), "100 m from the line"), (self.move(x=5), "away from the outer stations"),
+                          (self.move(upper="1"), "do not meet"), (self.move(lower="2", upper="1"), "is above")):
+            with self.assertRaises(SystemExit) as e:
+                self.build(**cfg)
+            self.assertIn(text, str(e.exception))
+
+
+@unittest.skipUnless(build_data, "numpy, rasterio, shapely and pyproj are needed")
 class DragLift(Invented):
     """Skiers let go of a drag lift before its end wheel, where the runs start ("end": true)."""
     LIFTS = {1: ("Glacier Drag", "platter", [(0, 0), (800, 0)]), 2: ("Upper Chair", "chair_lift", [(790, 40), (1500, 40)])}
