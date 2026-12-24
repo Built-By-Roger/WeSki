@@ -57,5 +57,15 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "lift_unloading": {
+  "30978714": {
+   "at": [
+    13.579582,
+    47.245445
+   ],
+   "end": true,
+   "why": "its onward runs (Gamskar, Plattenkar) all start on the lift's line 40 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

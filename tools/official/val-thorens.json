@@ -109,5 +109,25 @@
   "Thorens",
   "Télécabine d'Orelle"
  ],
- "lifts_source": "Les 3 Vallées live lift status (www.les3vallees.com/en/live/lifts-and-trails-opening), section 'Val Thorens - Orelle', the 29 lifts as printed (the page lists '3 Vallées' twice, a funitel and a chair), fetched 2026-11-23"
+ "lifts_source": "Les 3 Vallées live lift status (www.les3vallees.com/en/live/lifts-and-trails-opening), section 'Val Thorens - Orelle', the 29 lifts as printed (the page lists '3 Vallées' twice, a funitel and a chair), fetched 2026-11-23",
+ "confirm": {
+  "way 29419570": "4 Vents, red: on the 3 Vallées live list (les3vallees.com), read 2026-12-24. Our rating stays.",
+  "way 92165420": "Alpage Haut and Bas, red: on the 3 Vallées live list (les3vallees.com), read 2026-12-24. Our rating stays.",
+  "way 94334328": "Alpage Haut and Bas, red: on the 3 Vallées live list (les3vallees.com), read 2026-12-24. Our rating stays.",
+  "way 44421157": "Bd Lance, red: on the 3 Vallées live list (les3vallees.com), read 2026-12-24. Our rating stays.",
+  "way 98946672": "Bd Lance, red: on the 3 Vallées live list (les3vallees.com), read 2026-12-24. Our rating stays.",
+  "way 104717498": "Mont de la Chambre, blue: on the 3 Vallées live list (les3vallees.com), read 2026-12-24. Our rating stays.",
+  "way 1349553276": "Tourbière, green: on the 3 Vallées live list (les3vallees.com), read 2026-12-24. Our rating stays.",
+  "way 1454781090": "Tourbière, green: on the 3 Vallées live list (les3vallees.com), read 2026-12-24. Our rating stays.",
+  "way 99075720": "Musaraigne, green: on the 3 Vallées live list (les3vallees.com), read 2026-12-24. Our rating stays.",
+  "way 202995145": "Accès UCPA, blue: on the 3 Vallées live list (les3vallees.com), read 2026-12-24. Our rating stays.",
+  "way 329967630": "Accès UCPA, blue: on the 3 Vallées live list (les3vallees.com), read 2026-12-24. Green on ours, corrected.",
+  "way 22868336": "Bd Goitschel, blue: on the 3 Vallées live list (les3vallees.com), read 2026-12-24. Our rating stays.",
+  "way 100071336": "Retour Sud, blue: on the 3 Vallées live list (les3vallees.com), read 2026-12-24. Our rating stays.",
+  "way 102013106": "Stade Yannick Richard, black: on the 3 Vallées live list (les3vallees.com), read 2026-12-24. Our rating stays."
+ },
+ "way_ratings": {
+  "329967630": 1
+ },
+ "way_ratings_note": "329967630 Accès UCPA: blue on the 3 Vallées live list (read 2026-12-24), green on ours; same level."
 }

@@ -53,5 +53,9 @@
  },
  "rename": {
   "Aiglr royal": "Aigle Royal"
- }
+ },
+ "way_names": {
+  "766095628": "Roc de Peborny"
+ },
+ "way_names_note": "2026-12-24: OpenStreetMap calls it Peborni. The resort's bulletin lists Roc de Peborny, a black freeride area (off-piste) of the Balcère sector, and this line runs beside the two Péborny lifts."
 }

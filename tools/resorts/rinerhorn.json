@@ -36,5 +36,15 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "lift_unloading": {
+  "51564634": {
+   "at": [
+    9.815498,
+    46.72914
+   ],
+   "end": true,
+   "why": "its only onward run (Nüllischgratweg) starts on the lift's line 91 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

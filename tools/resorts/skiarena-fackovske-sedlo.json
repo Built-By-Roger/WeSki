@@ -33,5 +33,15 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "lift_unloading": {
+  "169196230": {
+   "at": [
+    18.59964,
+    48.960093
+   ],
+   "end": true,
+   "why": "its onward runs (Jedenástka, Obráčka, Zjazdovka 1000) all start on the lift's line 27 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

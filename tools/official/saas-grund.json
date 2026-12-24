@@ -1,0 +1,35 @@
+{
+ "source": "The resort's own piste map (www.saas-fee.ch/de/winter-im-saastal/pistenplan, Pistenplan-23-24.jpg, the edition the page still offers on 2026-12-24): the colour of each line (blue, red, yellow = ski route) read twice, the second time by a reader who was not told the first result, and matched to our runs by position, because the map prints numbers and no names",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Heimfahrtpiste Saas-Balen": 4,
+  "Hohkraut gelb": 4,
+  "Talabfahrt Saas-Grund": 2,
+  "Heimfahrtpiste Saas-Grund": 2,
+  "Trift": 2,
+  "Weissmiespiste": 2,
+  "Tälli": 2,
+  "Gletscher rot": 2,
+  "Gletscher Hohkraut": 2,
+  "Kreuzboden": 2,
+  "Sandiger Boden": 1,
+  "Snowland": 1
+ },
+ "runs_note": "Numbers on the map: 1 and 1a are Gletscher rot and Gletscher Hohkraut, 1c Hohkraut gelb, 2 Weissmiespiste, 2a Tälli, 3 Kreuzboden, 4 Sandiger Boden, 7 and 8 the runs to Saas-Grund. The map has no key for yellow; Saas-Fee's own list calls the yellow runs of the same map Skiroute (tools/official/saas-fee.json). The resort's open-lifts page for Saas-Grund was not used: its rows carry Intermaps numbers. Heimfahrtpiste Saas-Balen as a ski route agrees with the live map. The resort's Erlebniskarte 2026-27 is newer but draws no pistes.",
+ "way_ratings": {
+  "1229037774": 1
+ },
+ "way_ratings_note": "1229037774 is the practice slope beside the Ziebel lift, drawn blue.",
+ "changes": [
+  {
+   "run": "practice slope at Ziebel",
+   "way": "1229037774",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own piste map (www.saas-fee.ch/de/winter-im-saastal/pistenplan, Pistenplan-23-24.jpg, the edition the page still offers on 2026-12-24)",
+   "date": "2026-12-24",
+   "method": "line colour, placed by the lifts and the villages; harder"
+  }
+ ]
+}

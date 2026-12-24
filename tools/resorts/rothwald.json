@@ -42,5 +42,15 @@
   "657581462": "2 Distelmatte",
   "1148605076": "3 Seepiste",
   "657581469": "1 Jochtwald"
+ },
+ "lift_unloading": {
+  "333498087": {
+   "at": [
+    8.050959,
+    46.272005
+   ],
+   "end": true,
+   "why": "its onward runs (1 Jochtwald, 1 Bärenfalle, Rosstola, Wasen, Rothwald) all start on the lift's line 29 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

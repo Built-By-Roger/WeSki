@@ -43,5 +43,23 @@
    "Verbindung Osthang Berg -Südhang"
   ]
  ],
- "shared_runs_note": "Verbindung Osthang Berg -Südhang was drawn 5-12 m beside Südhang - Abfahrt II for almost its whole length (two OpenStreetMap ways on one slope, neither name on the resort's list): drawn once (2026-11-23)."
+ "shared_runs_note": "Verbindung Osthang Berg -Südhang was drawn 5-12 m beside Südhang - Abfahrt II for almost its whole length (two OpenStreetMap ways on one slope, neither name on the resort's list): drawn once (2026-11-23).",
+ "lift_unloading": {
+  "155210994": {
+   "at": [
+    12.313553,
+    47.507263
+   ],
+   "end": true,
+   "why": "its only onward run (Marcher Abfahrt) starts on the lift's line 33 m before the end wheel; read from the lines only, not from the resort's map"
+  },
+  "1238600132": {
+   "at": [
+    12.166816,
+    47.483376
+   ],
+   "end": true,
+   "why": "its onward runs (33 Übungslift Salvista, run 1390230017) all start on the lift's line 79 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ }
 }

@@ -2,6 +2,8 @@
  "source": "Christie Mountain trail map 2021",
  "fetched": "2026-12-14",
  "runs": {
+  "Porcupine": 2,
+  "Maple Grove": 2,
   "Bear Paw": 0,
   "Beast": 2,
   "Beastly": 3,
@@ -27,5 +29,6 @@
   "Whitetail": 1,
   "Wildcat": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "runs_note": "Porcupine and Maple Grove added 2026-12-24 from the trail map on the resort's own site (www.christiemountain.com/trail-map): Most Difficult, black diamond."
 }

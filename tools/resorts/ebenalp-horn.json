@@ -59,5 +59,15 @@
   "1421617528": "5 Talabfahrt",
   "1416949829": "3 Heidi & Gigi Piste",
   "1416949833": "2 KB-Piste"
+ },
+ "lift_unloading": {
+  "121705853": {
+   "at": [
+    9.398615,
+    47.278256
+   ],
+   "end": true,
+   "why": "its only onward run (10 Chlus) starts on the lift's line 50 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

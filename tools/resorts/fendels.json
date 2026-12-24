@@ -37,5 +37,23 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "lift_unloading": {
+  "92795360": {
+   "at": [
+    10.708114,
+    47.040477
+   ],
+   "end": true,
+   "why": "its onward runs (Plangger süd, run 254379166) all start on the lift's line 54 m before the end wheel; read from the lines only, not from the resort's map"
+  },
+  "94189939": {
+   "at": [
+    10.689034,
+    47.051674
+   ],
+   "end": true,
+   "why": "its onward runs (Hammer 1, 2) all start on the lift's line 50 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

@@ -42,5 +42,31 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "lift_unloading": {
+  "23317845": {
+   "at": [
+    6.835542,
+    58.923002
+   ],
+   "end": true,
+   "why": "its onward runs (run 48483678, run 48483679, run 339253235) all start on the lift's line 45 m before the end wheel; read from the lines only, not from the resort's map"
+  },
+  "23317846": {
+   "at": [
+    6.845368,
+    58.917443
+   ],
+   "end": true,
+   "why": "its onward runs (run 48483670, run 48483671) all start on the lift's line 48 m before the end wheel; read from the lines only, not from the resort's map"
+  },
+  "23317847": {
+   "at": [
+    6.85034,
+    58.919812
+   ],
+   "end": true,
+   "why": "its onward runs (run 48483665, run 48483683) all start on the lift's line 36 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

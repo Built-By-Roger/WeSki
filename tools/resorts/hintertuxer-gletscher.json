@@ -54,5 +54,15 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "lift_unloading": {
+  "107406252": {
+   "at": [
+    11.658565,
+    47.094333
+   ],
+   "end": true,
+   "why": "its only onward run (Ramsmoos) starts on the lift's line 91 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

@@ -41,5 +41,23 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "lift_unloading": {
+  "33400050": {
+   "at": [
+    10.187053,
+    47.352855
+   ],
+   "end": true,
+   "why": "its only onward run (Ideallift-Abfahrt) starts on the lift's line 32 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ },
+ "drop_ways": {
+  "1578358102": "Gehrengrat: on neither the resort's interactive piste map nor its piste status page (www.ok-bergbahnen.com, read 2026-12-24, the map by two readers); the map draws one run from the Kanzelwand to Riezlern, the Talabfahrt",
+  "1578358103": "Kanonenrohr: on neither the resort's interactive piste map nor its piste status page (www.ok-bergbahnen.com, read 2026-12-24, the map by two readers); the map draws one run from the Kanzelwand to Riezlern, the Talabfahrt",
+  "1578485738": "Riezleralpe: on neither the resort's interactive piste map nor its piste status page (www.ok-bergbahnen.com, read 2026-12-24, the map by two readers); the map draws one run from the Kanzelwand to Riezlern, the Talabfahrt",
+  "1578485736": "Querung: on neither the resort's interactive piste map nor its piste status page (www.ok-bergbahnen.com, read 2026-12-24, the map by two readers); the map draws one run from the Kanzelwand to Riezlern, the Talabfahrt",
+  "1578485734": "Gehrenhang: on neither the resort's interactive piste map nor its piste status page (www.ok-bergbahnen.com, read 2026-12-24, the map by two readers); the map draws one run from the Kanzelwand to Riezlern, the Talabfahrt",
+  "1578500267": "Variante: on neither the resort's interactive piste map nor its piste status page (www.ok-bergbahnen.com, read 2026-12-24, the map by two readers); the map draws both Zwerenalp runs on the other side of the lift"
  }
 }

@@ -32,5 +32,8 @@
  "terrain_shares": {
   "1m": 56.0,
   "30m": 44.0
+ },
+ "way_names": {
+  "773552696": "Strata Access Road"
  }
 }

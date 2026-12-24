@@ -102,5 +102,23 @@
    ""
   ]
  },
- "split_ways_note": "30421076 Crapera: red 21b from the top to the Scharmoin station, blue 21c below it. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built arosa-lenzerheide\" after the rebuild."
+ "split_ways_note": "30421076 Crapera: red 21b from the top to the Scharmoin station, blue 21c below it. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built arosa-lenzerheide\" after the rebuild.",
+ "lift_unloading": {
+  "23366874": {
+   "at": [
+    9.510385,
+    46.73299
+   ],
+   "end": true,
+   "why": "its onward runs (Danis, Nova) all start on the lift's line 67 m before the end wheel; read from the lines only, not from the resort's map"
+  },
+  "39346872": {
+   "at": [
+    9.547199,
+    46.720266
+   ],
+   "end": true,
+   "why": "its onward runs (Verbindung Crestas - Tgantieni, Crestas) all start on the lift's line 72 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ }
 }

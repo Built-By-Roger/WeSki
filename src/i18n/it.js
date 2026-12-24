@@ -1113,4 +1113,5 @@ export default {
   2776: "può essere ripido in alcuni punti",
   2777: "Attenzione: tratto a piedi ripido.",
   2778: "Questo sentiero può essere ripido in alcuni punti.",
+  2779: "un collegamento ripido fuori dalle piste segnalate",
 };

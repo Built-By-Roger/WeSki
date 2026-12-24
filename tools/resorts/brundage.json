@@ -76,5 +76,10 @@
    "Centennial Lane"
   ]
  ],
- "shared_runs_note": "Centennial Lane's top was drawn along Easy Street beside the beginner chair (two lines 10 m apart on one cut): Easy Street keeps that stretch and Centennial Lane starts where it leaves it (2026-11-23)."
+ "shared_runs_note": "Centennial Lane's top was drawn along Easy Street beside the beginner chair (two lines 10 m apart on one cut): Easy Street keeps that stretch and Centennial Lane starts where it leaves it (2026-11-23).",
+ "drop_ways": {
+  "1372210440": "Lakeview Lift-Served Backcountry: on none of the resort's four trail maps (brundage.com/winter-maps/) and not in its trail report (brundage.com/grooming-report/), read 2026-12-24, the map by two readers; it runs outside the boundary, on ground the resort does not patrol",
+  "1472723228": "Lakeview Return: on none of the resort's four trail maps (brundage.com/winter-maps/) and not in its trail report (brundage.com/grooming-report/), read 2026-12-24, the map by two readers; it lies outside the boundary of the Lakeview Bowl map",
+  "1372210439": "Lift Line: on none of the resort's four trail maps (brundage.com/winter-maps/) and not in its trail report (brundage.com/grooming-report/), read 2026-12-24, the map by two readers; the map draws no run under the Bluebird Express"
+ }
 }

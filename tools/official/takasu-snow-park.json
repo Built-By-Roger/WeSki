@@ -12,10 +12,12 @@
   "チャンピオンコース": 3,
   "テクニカルコース": 3,
   "パノラマコース": 2,
-  "ビギナーズコース": 0
+  "ビギナーズコース": 0,
+  "バンブーコース": 0,
+  "パノラマパーク": 2
  },
  "scheme": "colour",
- "kept_note": "2026-12-23: the unnamed 452698886 is the Challenge course (advanced), black already.",
+ "kept_note": "2026-12-23: the unnamed 452698886 is the Challenge course (advanced), black already. 2026-12-24: バンブーコース is on the course page as a beginner course (3,100 m, at most 10 degrees) and green on the map, where one stretch is hidden behind a picture. パノラマパーク is a snow park the page calls beginner to intermediate; the harder end is taken.",
  "way_ratings": {
   "452698886": 3
  }
