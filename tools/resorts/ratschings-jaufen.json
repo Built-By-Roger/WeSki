@@ -62,5 +62,9 @@
    "end": true,
    "why": "its only onward run (Aberhamwiese) starts on the lift's line 43 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "way_names": {
+  "207590654": "Abrahamwiese"
+ },
+ "lift_names_source": "the resort's lift page: the small ski lift right beside the valley station (www.ratschings-jaufen.it), read 2026-12-24"
 }

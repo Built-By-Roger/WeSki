@@ -30,5 +30,9 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "216544958": "Fjellheisen"
+ },
+ "lift_names_source": "the resort's map (hemsedal.com, solheisen-kart), read 2026-12-24; the lower lift has only the letter A there and stays unnamed"
 }
