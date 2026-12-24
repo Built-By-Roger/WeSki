@@ -236,8 +236,42 @@
     [-107.83192, 37.91389]
    ],
    "why": "Telluride 2024-25 trail map (skimap.org 45884): from Bon Vivant down between Ophir Loop and Dew Drop; placed from 8 control points (median error 120 m), then moved onto the open strip in the 1 m canopy height map (Meta/WRI) not taken by another run: tree cover 0% (24% before), moved 35 m on average"
+  },
+  {
+   "name": "Lower Galloping Goose",
+   "pts": [
+    [-107.861297, 37.933649],
+    [-107.861384, 37.933883],
+    [-107.86138, 37.934153],
+    [-107.861325, 37.934419],
+    [-107.861233, 37.934679],
+    [-107.861109, 37.934931],
+    [-107.860958, 37.935173],
+    [-107.860786, 37.935406],
+    [-107.860594, 37.935629],
+    [-107.860381, 37.935841],
+    [-107.860147, 37.936037],
+    [-107.859891, 37.936215],
+    [-107.859612, 37.93637],
+    [-107.859312, 37.936499],
+    [-107.858999, 37.936606],
+    [-107.858678, 37.936698],
+    [-107.858355, 37.936784],
+    [-107.858031, 37.93687],
+    [-107.857712, 37.936965],
+    [-107.857402, 37.937077],
+    [-107.857107, 37.937213],
+    [-107.856838, 37.937379],
+    [-107.856597, 37.937569],
+    [-107.856374, 37.937774],
+    [-107.85616, 37.937984],
+    [-107.855943, 37.938193],
+    [-107.855892, 37.938231]
+   ],
+   "why": "approximate (2026-12-24): the middle of Lower Galloping Goose, from the end of OpenStreetMap's piece 1055162330 to the top of its last piece 1240043836. The order and the level come from the resort's own 2024-25 trail map (tellurideskiresort.com, still on its site 2026-12-24): one green line from Teddy's Way round to Meadows, with Bridges and Marmot running into it. The line follows the ground on the USGS 3DEP 1 m terrain (CO SanLuisJuanMiguel 2020, public domain): 756 m, 78 m down, 5.9 degrees on average. Exactness is an estimate, not measured: 5 to 10 m, about 15 m at the two roads it crosses. Not checked on an aerial photo"
   }
  ],
+ "keep_traced": ["Lower Galloping Goose"],
  "way_pts": {
   "530976710": {
    "pts": [
