@@ -80,8 +80,11 @@
  },
  "two_way_lifts": [
   "Betten - Bettmeralp",
-  "Betten Dorf - Bettmeralp"
+  "Betten Dorf - Bettmeralp",
+  "7847306",
+  "23384907"
  ],
+ "two_way_lifts_note": "the lift timetables 2027 for Fiescheralp and Riederalp (aletscharena.ch, fahrplan-betriebszeiten) list 'Fiescheralp – Fiesch' and 'Riederalp Mitte – Greich – Mörel'; read 2026-12-24",
  "isolated_lifts": [
   "Blätz",
   "Mörel-Greich-Riederalp"

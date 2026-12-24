@@ -46,5 +46,7 @@
    "end": true,
    "why": "its only onward run (run 95407373) starts on the lift's line 23 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "two_way_lifts": ["78342184", "327171395"],
+ "two_way_lifts_note": "bergbahnen-gstaad.ch, tarifuebersicht 2026/27: single tickets 'für eine einfache Fahrt oder eine Hin- und Rückfahrt' for winter walks and tobogganing; the Wispile gondola serves both; read 2026-12-24"
 }

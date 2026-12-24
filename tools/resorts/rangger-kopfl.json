@@ -36,5 +36,7 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "two_way_lifts": ["26698910"],
+ "two_way_lifts_note": "rangger-koepfl.at/winter/tarife, winter 2026/27: 'GIPFELwandern / LANGLAUFticket \"rauf & runter\"'; read 2026-12-24"
 }

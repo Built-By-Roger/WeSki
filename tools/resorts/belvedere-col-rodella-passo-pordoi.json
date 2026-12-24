@@ -54,8 +54,10 @@
   "30m": 100.0
  },
  "two_way_lifts": [
-  "Campitello - Col Rodella"
+  "Campitello - Col Rodella",
+  "4702284"
  ],
+ "two_way_lifts_note": "valdifassalift.it, winter prices 2026/27: Passo Pordoi-Sass Pordoi with a price up, a price down and a price for both; read 2026-12-24",
  "isolated_lifts": [
   "Avisio",
   "Magic carpet",

@@ -87,8 +87,11 @@
   "30m": 100.0
  },
  "two_way_lifts": [
-  "Finkenberger Almbahn I"
+  "Finkenberger Almbahn I",
+  "31892248",
+  "156215470"
  ],
+ "two_way_lifts_note": "mayrhofen.at, pedestrian ticket winter: 'Ascent or descent' on the Ahornbahn, 'Return trip' on the Horbergbahn; read 2026-12-24",
  "isolated_lifts": [
   "Übungsland Horberg"
  ],

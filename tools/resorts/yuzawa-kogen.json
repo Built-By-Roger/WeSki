@@ -41,8 +41,10 @@
   "other": 100.0
  },
  "two_way_lifts": [
-  "Landau"
+  "Landau",
+  "94053504"
  ],
+ "two_way_lifts_note": "yuzawakogen.com/faq: in winter the last ropeway down is at 17:00 (冬季の下り最終17:00); read 2026-12-24",
  "drop_ways": {
   "504457840": "Landau, the ropeway to GALA Yuzawa: closed for the winter 2026-27 (GALA Yuzawa's notice of 2026-09-15, gala.co.jp, read 2026-12-23; a shuttle bus runs instead). Remove this entry when it runs again",
   "1238347536": "not on the resort's course map and not in its written list of lifts (www.yuzawakogen.com, both read 24 Dec 2026)"

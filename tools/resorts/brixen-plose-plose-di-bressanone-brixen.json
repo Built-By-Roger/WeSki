@@ -49,5 +49,7 @@
    "Pfannspitze",
    "Familienabfahrt"
   ]
- }
+ },
+ "two_way_lifts": ["1082102040", "1082102039"],
+ "two_way_lifts_note": "plose.org, prices for hiking and tobogganing in winter: 'Berg- und Talfahrt / Ride up and down'; read 2026-12-24"
 }

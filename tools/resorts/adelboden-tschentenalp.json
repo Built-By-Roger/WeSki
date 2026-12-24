@@ -46,5 +46,7 @@
   "557325017": "72 Piste blau",
   "640158822": "74 Skilift rot",
   "640158825": "75 Weltcup (Trainingspiste)"
- }
+ },
+ "two_way_lifts": ["35037933"],
+ "two_way_lifts_note": "tschentenalp.ch/bahn-preise/preise, winter prices: 'Hin- und Retourfahrt', 'die Rückfahrt ins Tal'; read 2026-12-24"
 }

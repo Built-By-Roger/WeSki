@@ -45,5 +45,7 @@
  ],
  "isolated_notes": {
   "Magic carpet": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "two_way_lifts": ["156077437"],
+ "two_way_lifts_note": "sportberg-goldeck.com/en/winter/tarife: 'Mountain and descent' for pedestrians and non-skiers on the Goldeckbahn, 'last descent' on 24 December; read 2026-12-24"
 }
