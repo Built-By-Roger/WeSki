@@ -106,5 +106,20 @@
    ],
    "kind": "other"
   }
- }
+ },
+ "way_ratings": {
+  "83832184": 1
+ },
+ "changes": [
+  {
+   "run": "Stade",
+   "way": "83832184",
+   "from": 1,
+   "to": 1,
+   "source": "the resort's piste bulletin (Lumiplan, station le-lioran: STADE FAGEOL, blue, sector Masseboeuf) and its piste map 2025-26 (www.lelioran.com: Stade, blue), both read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by name and place; shown as a guess before"
+  }
+ ],
+ "way_ratings_note": "83832184 is Stade, called Stade Fageol in the bulletin, blue."
 }
