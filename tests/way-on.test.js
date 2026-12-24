@@ -120,7 +120,7 @@ describe('the way on from a destination (#665)', () => {
   it('a steep link is named as one, on the screen and aloud', () => {
     const { M, r } = joined(false), w = r.wayOn({ node: 2 }, green), W = wayOnWarning(M, w, 0, metres);
     expect(w.over.map((s) => s.kind)).toEqual(['join']);
-    expect(W.text).toBe('From there to the nearest lift, the way on includes 70 m above your limit: a link off the marked runs (Black).');
+    expect(W.text).toBe('From there to the nearest lift, the way on includes 70 m above your limit: a link off the marked runs (Double black).');
     const said = new Guide(metres).update({ route: r.route({ node: 1 }, { node: 2 }, green), name: 'Hut', fresh: true, wayOn: W }, 5).join(' ');
     expect(said).toContain('the way on from Hut is above your limit');
     expect(said).not.toMatch(/null|undefined/);

@@ -50,10 +50,11 @@ export const JOIN_MAX_UP = 40;      // ... and one climbing more than this is no
 export const JOIN_LONG = 100;       // longer than this, above the skier's level and steeper than its runs: left out
 export const JOIN_MENTION = 50;     // a join this long, or above the limit, is its own step ("link off the marked runs")
 export const JOIN_DEG = [25, 35, 45];   // steepest 30 m (degrees) a join may have at the first, second or third level
+export const JOIN_TELL_DEG = [18, 25, 35];   // ... and the lower limits for the warning alone: they change no way
 
 /** The level a join counts as, from its steepest 30 m: 0 green to 3 double black. */
-export function joinLevel(pitch) {
-  const i = JOIN_DEG.findIndex((d) => pitch <= d);
+export function joinLevel(pitch, limits = JOIN_DEG) {
+  const i = limits.findIndex((d) => pitch <= d);
   return i < 0 ? 3 : i;
 }
 
@@ -155,8 +156,8 @@ export class Router {
         const same = (r, q) => r === q || (!!this.resort.trails[r]?.name && this.resort.trails[r].name === this.resort.trails[q]?.name);
         const gap = ra.filter((r) => rb.some((q) => same(r, q)));
         const like = [...new Set([...ra, ...rb])].filter((r) => gap.includes(r) || this._runPitch(r) >= e.jp.pitch).map((r) => this.level(r));
-        const own = joinLevel(e.jp.pitch);
-        e.jp.lvl = like.length ? Math.min(own, ...like) : own;
+        e.jp.lvl = Math.min(joinLevel(e.jp.pitch), ...like);
+        e.jp.tell = Math.min(joinLevel(e.jp.pitch, JOIN_TELL_DEG), ...like);
         e.jp.harder = !like.length;
       }
       this._addCrossings();
@@ -209,10 +210,11 @@ export class Router {
   }
 
   /** The level a join counts as the way it is travelled. One that is walked counts for how it falls: what is climbed on
-   *  foot is no ground above the limit. The whole join counts, also for someone who is part of the way along it. */
-  joinLevelOf(e, rev) {
-    const j = e.jp, lvl = j.lvl ?? joinLevel(j.pitch);
-    return (rev ? j.down : j.up) > JOIN_WALK_UP ? Math.min(lvl, joinLevel(rev ? j.rise : j.fall)) : lvl;
+   *  foot is no ground above the limit. The whole join counts, also for someone who is part of the way along it.
+   *  tell: the level it is told as (JOIN_TELL_DEG), not the one that decides whether and at what cost it is used. */
+  joinLevelOf(e, rev, tell = false) {
+    const j = e.jp, limits = tell ? JOIN_TELL_DEG : JOIN_DEG, lvl = (tell ? j.tell : j.lvl) ?? joinLevel(j.pitch, limits);
+    return (rev ? j.down : j.up) > JOIN_WALK_UP ? Math.min(lvl, joinLevel(rev ? j.rise : j.fall, limits)) : lvl;
   }
 
   /** Is a walk steep, up or down, over its steepest 30 m? 'link' when that lies on a straight link the build made up, 'path'
@@ -395,7 +397,7 @@ export class Router {
       if (rev && !e.bi) return effort(len, ((za - zb) * len) / (e.len || 1), T);   // climbing back up a join
       const j = e.jp, t = len / LINK_SPEED;
       if (!j) return { t, c: t, up: 0, band: -1 };
-      const over = this.joinLevelOf(e, rev) - (opts.maxDiff ?? 3), pen = over > 0 ? OVER_PENALTY * 4 ** (over - 1) : 1;
+      const over = this.joinLevelOf(e, rev, opts.within) - (opts.maxDiff ?? 3), pen = over > 0 ? OVER_PENALTY * 4 ** (over - 1) : 1;
       // a long join steeper than every run it links is left out; any other counts like a run above the limit, which
       // wayOn() leaves out when it asks for a way inside the limit
       if (over > 0 && !here && (opts.within || (j.len > JOIN_LONG && j.harder !== false))) return null;
@@ -774,7 +776,7 @@ export class Router {
       let m = this.leg(e, rev, len, opts, true) || { t: len / LINK_SPEED, up: 0, band: -1 };
       if (riding) m = { ...m, t: m.t - this.waitOf(e.r, opts) };   // already on it: no queue
       time += m.t; climb += m.up;
-      const last = steps[steps.length - 1], link = e.k === 'x' && e.jp ? this.joinLevelOf(e, rev) : -1;
+      const last = steps[steps.length - 1], link = e.k === 'x' && e.jp ? this.joinLevelOf(e, rev, true) : -1;
       if (e.k === 'v') push('cross', null, -1, -1, len, m, seg);
       else if (e.k === 'p' && rev) push('up', this.resort.trails[e.r].name || 'the trail', e.r, this.resort.trails[e.r].d, len, m, seg);
       else if (e.k === 'x' && m.walk) { push('walk', null, -1, -1, len, m, seg, link > max ? link : -1); onFoot(seg, true); }

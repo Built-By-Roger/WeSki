@@ -132,7 +132,9 @@ edge `k: 'x'`). Directions measure each join on the terrain along its whole line
   run at both ends), counts as that run's level, the easiest such run.
   One steeper than every run it links is rated by its own steepness: up to 25° the easiest level (green, or blue on
   a European map), 35° the next, 45° the third, steeper the hardest (`JOIN_DEG`; 20/30/38 cut off a green run at La
-  Clusaz in the comparison). Such a join longer than 100 m above the skier's limit is left out for that skier. Any other
+  Clusaz in the comparison). The warning comes sooner: a join is told as the easiest level only up to 18°, the next
+  up to 25°, the third up to 35° (`JOIN_TELL_DEG`). These lower limits change no way, because using them to choose the way
+  took it away on 28 of about 199,000 trips and sent many skiers over more harder run. Such a join longer than 100 m above the skier's limit is left out for that skier. Any other
   join above the limit (a short one where a lift ends beside its run, or one rated like its runs) is used only when
   nothing else works, costed like a run above the limit, and the route's "above your limit" warning names it "a link
   off the marked runs". The comparison showed why: at Telluride a 72 m join as steep as the blue runs at both ends was

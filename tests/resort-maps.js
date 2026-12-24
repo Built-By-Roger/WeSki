@@ -67,7 +67,7 @@ export function testMountains(part) {
           if (router.leg(e, false, e.len, o)) continue;
           const [x, y] = pointAlong(e.pts, lineLength(e.pts) / 2), on = { x, y };
           if (router.edges[router.snap(x, y).e] !== e) continue;   // a run crosses it there: the skier is on that run
-          const off = router.route(on, hub, o), to = router.route(hub, on, o), untold = (s) => s.kind === 'join' && !s.over && Math.min(router.joinLevelOf(e, false), router.joinLevelOf(e, true)) > maxDiff;
+          const off = router.route(on, hub, o), to = router.route(hub, on, o), untold = (s) => s.kind === 'join' && !s.over && Math.min(router.joinLevelOf(e, false, true), router.joinLevelOf(e, true, true)) > maxDiff;
           if (off.ok ? untold(off.steps[0]) : router.route({ node: e.b }, hub, o).ok) wrong.push(`from ${x}, ${y} at ${maxDiff}`);
           if (to.ok ? untold(to.steps.at(-1)) : router.route(hub, { node: e.a }, o).ok) wrong.push(`to ${x}, ${y} at ${maxDiff}`);
         }
