@@ -441,5 +441,8 @@
  "way_ratings_note": "2026-12-23: Manantiales 696792154 is on neither the resort's list nor its map by name, but by place it is the upper part of red Barros Negros: the map draws one red line west from the top of lifts 1 and 6, from which two red loops go down (our 793489668 and 696792693). The line is cut at 143 m, where blue Piuquenes leaves it (split_ways in the config): the first part is blue, as the way to Piuquenes (one reader sees red there too), the rest (20696792154) is red. The map draws nothing beyond the start of the outer loop at 779 m, nor the runs that go on from there (696792695, 793489670): that last part keeps red, the harder reading, until the rebuild. 696792695 was blue and takes red too, as a guess: on neither the resort's list nor its 2026 map; it falls 30 % on average (51 % at its start) and only red runs lead to it and on from it.",
  "unconfirmed": {
   "696792695": "on neither the resort's list nor its 2026 map; it falls 30 % on average (51 % at its start) and only red runs lead to it and on from it"
+ },
+ "not_on_list": {
+  "793489673": "JC (1,327 m) is on neither the resort's run list nor its 2026 map, both read 2026-12-22; it keeps its rating, intermediate"
  }
 }

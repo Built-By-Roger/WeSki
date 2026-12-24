@@ -52,5 +52,15 @@
  "way_names": {
   "484353994": "Stein-Verbindung Stein-Kartitscha"
  },
- "way_names_notes": "OpenStreetMap's way 484353994 (tagged Stein - Schweinestall, black) runs from the Stein top to a junction on 1a Stein - Kartitscha, apart from run 4's own line: it is the resort's 4a Stein-Verbindung Stein-Kartitscha, black (infosnow report and its interactive map, read 2026-12-22)"
+ "way_names_notes": "OpenStreetMap's way 484353994 (tagged Stein - Schweinestall, black) runs from the Stein top to a junction on 1a Stein - Kartitscha, apart from run 4's own line: it is the resort's 4a Stein-Verbindung Stein-Kartitscha, black (infosnow report and its interactive map, read 2026-12-22)",
+ "lift_unloading": {
+  "30904241": {
+   "at": [
+    9.112368,
+    46.750262
+   ],
+   "end": true,
+   "why": "its onward runs (Chummenbühl, Chummenbühl Berg - Meierhof) all start on the lift's line 40 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ }
 }

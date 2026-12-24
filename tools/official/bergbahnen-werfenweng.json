@@ -14,5 +14,11 @@
   "Schnapfenriedl Abfahrt": 2,
   "Strussing Abfahrt": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "confirm": {
+  "way 202992052": "IKARUS Talabfahrt, red: on the resort's piste map PDF of 29 January 2026 (bergbahnen-werfenweng.com), read 2026-12-24. Our rating stays.",
+  "way 1356138356": "IKARUS Talabfahrt, red: on the resort's piste map PDF of 29 January 2026 (bergbahnen-werfenweng.com), read 2026-12-24. Our rating stays.",
+  "way 1356138357": "IKARUS Talabfahrt, black (1A Steilhang): on the resort's piste map PDF of 29 January 2026 (bergbahnen-werfenweng.com), read 2026-12-24. Our rating stays.",
+  "way 1356138355": "IKARUS Talabfahrt, blue last part: on the resort's piste map PDF of 29 January 2026 (bergbahnen-werfenweng.com), read 2026-12-24. Our rating stays."
+ }
 }

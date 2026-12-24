@@ -67,5 +67,15 @@
  },
  "rename": {
   "Nötåsen": "Nötbacken"
+ },
+ "lift_unloading": {
+  "1223330034": {
+   "at": [
+    12.935937,
+    60.643545
+   ],
+   "end": true,
+   "why": "its only onward run (Nötbacken) starts on the lift's line 30 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

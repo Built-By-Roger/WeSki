@@ -59,5 +59,15 @@
  ],
  "isolated_notes": {
   "Böglerlift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "lift_unloading": {
+  "98422346": {
+   "at": [
+    11.987373,
+    47.400414
+   ],
+   "end": true,
+   "why": "its only onward run (3) starts on the lift's line 53 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

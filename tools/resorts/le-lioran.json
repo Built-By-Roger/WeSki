@@ -61,5 +61,15 @@
    "why": "48 m between ways 88279985 and 120324943: the resort's 2025-26 plan draws Piquet as one blue line from the top of the Rombière lift (read 2026-12-23). Leave out if OpenStreetMap has the piece"
   }
  ],
- "keep_traced": ["Piquet"]
+ "keep_traced": ["Piquet"],
+ "lift_unloading": {
+  "88280120": {
+   "at": [
+    2.748017,
+    45.071967
+   ],
+   "end": true,
+   "why": "its onward runs (Slalom, Dujon 5) all start on the lift's line 33 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ }
 }

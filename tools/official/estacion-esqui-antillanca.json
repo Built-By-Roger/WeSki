@@ -13,5 +13,73 @@
   "Variante La Loma": 2
  },
  "runs_note": "Levels, not colours (2026-12-22): the resort's own map page (antillanca.cl, 2026) reads green Principiante, blue Intermedia, red Avanzada, black Experto. Blue is intermediate here, and a colour file would put it in the lowest level for directions, so green is stored as 0, blue 1, red 2 (shown as a black diamond) and black 3 (double black). Ski routes are 3 as well: El Lobo. El Puma raised from red to black 2026-12-22: the resort's piste report (antillanca.cl/reporte-de-pistas/) lists Puma as Negra, its 2026 map (antillanca.cl/ski-y-montana/mapa-de-pistas/) draws it red; the harder is kept. The report lists Coipo as blue and Variante Loma as blue where the map draws black and red, and Lobo as red where the map marks it off-piste for experts: the harder is kept for all three.",
- "blue_black": []
+ "blue_black": [],
+ "way_ratings": {
+  "53435924": 1,
+  "53417476": 2,
+  "1239639659": 3,
+  "1412277225": 3,
+  "1412277226": 3,
+  "1412277233": 2
+ },
+ "way_ratings_note": "2026-12-24, matched by place on the resort's 2026 map (antillanca.cl/ski-y-montana/mapa-de-pistas/), read twice, the second time blind: 53435924 is Bosque (blue); 53417476 is Flecha (red); 1412277233 is the unnamed red branch into Flecha; 1412277226 is Araucano (off-piste, experts only; the report lists it as black); 1239639659 is Super or Pioneros and 1412277225 is Puma or Super: red on the map, but the resort's report lists Super and Puma as black, and the harder is kept. Our 53417471 is Huiña and our 1412277230 is Pony on that map: levels left as they are.",
+ "changes": [
+  {
+   "run": "Flecha Bosque",
+   "way": "53435924",
+   "from": 0,
+   "to": 1,
+   "source": "resort map 2026 and piste report (antillanca.cl)",
+   "date": "2026-12-24",
+   "method": "by place, two readings"
+  },
+  {
+   "run": "Estadio el Chucao",
+   "way": "53417476",
+   "from": 1,
+   "to": 2,
+   "source": "resort map 2026 and piste report (antillanca.cl)",
+   "date": "2026-12-24",
+   "method": "by place, two readings"
+  },
+  {
+   "run": "Estadio Haique",
+   "way": "1239639659",
+   "from": 1,
+   "to": 3,
+   "source": "resort map 2026 and piste report (antillanca.cl)",
+   "date": "2026-12-24",
+   "method": "by place, two readings"
+  },
+  {
+   "run": "La Primavera",
+   "way": "1412277225",
+   "from": 1,
+   "to": 3,
+   "source": "resort map 2026 and piste report (antillanca.cl)",
+   "date": "2026-12-24",
+   "method": "by place, two readings"
+  },
+  {
+   "run": "El Pudú",
+   "way": "1412277226",
+   "from": 2,
+   "to": 3,
+   "source": "resort map 2026 and piste report (antillanca.cl)",
+   "date": "2026-12-24",
+   "method": "by place, two readings"
+  },
+  {
+   "run": "(unnamed)",
+   "way": "1412277233",
+   "from": 0,
+   "to": 2,
+   "source": "resort map 2026 and piste report (antillanca.cl)",
+   "date": "2026-12-24",
+   "method": "by place, two readings"
+  }
+ ],
+ "confirm": {
+  "way 1412277232": "Caminito Verde, green: on the resort's 2026 map (antillanca.cl), read 2026-12-24. Our rating stays."
+ }
 }

@@ -58,5 +58,15 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "lift_unloading": {
+  "29361399": {
+   "at": [
+    13.831322,
+    46.789551
+   ],
+   "end": true,
+   "why": "its only onward run (Hirschsprungabfahrt) starts on the lift's line 51 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }
