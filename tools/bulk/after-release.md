@@ -6,21 +6,20 @@ only say to take the lift, not where to get off. These copies are finished and t
 **Before any of them goes live, compare its base with the live map again.** The base is the live map the copy was made from; if the live
 map has changed since, the copy is out of date and must be remade, or it would undo the change.
 
-The copies are in R2 under `preview/saved/<map id>-middle-station/` (`resort.json` and `graph.json`; the other files are the live map's).
+The copies are in R2 under `preview/saved/<map id>-middle-station/` (complete folders).
 
-| Mountain | Copy | Base (live, compared 2026-12-24 03:50 UTC) | Lift and stop | Place confirmed on the resort's map |
+| Mountain | Copy | Base (live, compared 2026-12-24 04:05 UTC) | Lift and stop | Place confirmed on the resort's map |
 | --- | --- | --- | --- | --- |
-| `aprica` | 7ed9e77bd540 | 663f346231f3 | Baradello - Piana Galli, on and off | yes, "Intermedia Baradello 1.450 m" |
-| `hohenbogen` | 71b67c967890 | 0f59c2b110e2 | Hohenbogen-Sesselbahn, on and off | yes, "Mittelstation" |
-| `kaprun-kitzsteinhorn-maiskogel` | e6cda4c2f5ba | b01fe5a7c2c3 | MK Maiskogelbahn, on and off | yes, "Mittelstation Stanger 1.137 m" |
-| `roccaraso-rivisondoli` | 8483851a47aa | 7e84ebbab176 | Valle delle Gravare (T2), on and off | yes, same mark as the end stations, no name |
-| `scopello-alpe-di-mera` | 3dc4236535ba | 029aa8846ca1 | Scopello - Mera, on and off | yes, "Intermedia" |
-| `center-kopaonik` | f6e59258aab1 | 34e7232d3d3a | Brzeće-Mali karaman, two stops, on and off | two marks where runs meet, no name and no legend entry |
+| `aprica` | 7ed9e77bd540 | 08c81ea87401 | Baradello - Piana Galli, on and off | yes, "Intermedia Baradello 1.450 m" |
+| `hohenbogen` | 71b67c967890 | efef866c821f | Hohenbogen-Sesselbahn, on and off | yes, "Mittelstation" |
+| `kaprun-kitzsteinhorn-maiskogel` | e6cda4c2f5ba | 9c083ea4534b | MK Maiskogelbahn, on and off | yes, "Mittelstation Stanger 1.137 m" |
+| `roccaraso-rivisondoli` | 8483851a47aa | 036b0fccaa06 | Valle delle Gravare (T2), on and off | yes, same mark as the end stations, no name |
+| `scopello-alpe-di-mera` | 3dc4236535ba | 38c7e9251370 | Scopello - Mera, on and off | yes, "Intermedia" |
+| `center-kopaonik` | 99a60887dca3 | d7963ac6b8d4 | Brzeće-Mali karaman, two stops, on and off | two marks where runs meet, no name and no legend entry |
 | `juwel-alpbachtal-wildschonau` | 2b21b423eaf2 | 4d541e2846b6 | Pöglbahn, off only | not looked at on a map; the resort's list names the stop |
-| `aletsch-arena` | 6a8a0ad56f3e | d6087e2cd756 | Blausee, off only | not looked at on a map; run 18a is listed as starting at the middle station |
+| `aletsch-arena` | d9aacdc330fb | c55825d9005a | Blausee, off only | not looked at on a map; run 18a is listed as starting at the middle station |
 
-The first six also have a copy with boarding only (`preview/saved/<map id>-boarding/`), which today's app can use. **Once one of those is
-live, the base in this table has changed:** remake the full copy from the new live map.
+Getting on at the middle station is live since 2026-12-24 on the first six; these copies are made from those live maps and add getting off.
 
 The settings of these eight mountains carry a `rebuild_note`: a rebuild has both kinds of stop, so it must not go live before the release
 either. Take the notes out after the release.
