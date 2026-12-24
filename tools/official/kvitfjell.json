@@ -82,5 +82,10 @@
  "lifts_explained": {
   "Tunnelheisen øst": "by position, the map's 'Jøkultunnelen' carpet beside the Barne-/skiskoleheisen at Mellomstasjon (the resort's F, next to G); OpenStreetMap's name is the other way round",
   "Jøkultunnelen vest": "by position, the map's 'Tunnelheisen (vest)' carpet at Vestsiden by the Gondolen and Barnetrekket Vestsiden (the resort's L at Skitorget)"
+ },
+ "unconfirmed": {
+  "1455113699": "Pudderskogen: the resort's map marks it as a free-ride area (Frikjøringsområde) without a level",
+  "1455113700": "Pudderskogen: the resort's map marks it as a free-ride area (Frikjøringsområde) without a level",
+  "320426943": "not drawn on the resort's map"
  }
 }

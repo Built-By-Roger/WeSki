@@ -29,14 +29,46 @@
   "397809878": 2,
   "397809899": 2,
   "397807669": 2,
-  "1053420100": 2
+  "1053420100": 2,
+  "397809902": 1,
+  "397809905": 1,
+  "472323525": 1
  },
- "way_ratings_note": "2026-12-22: 397809878 (OpenStreetMap: 4 Obere Verbindung) is the red run 4 Einöd / Osthangausfahrt by its position on the panorama; the resort's Obere Verbindung is the blue run from the Waldalm to the Heimalm. 397809899 (1a Piste zwischen Skiweg) is blue in the table and red on the panorama, so it keeps red, the harder. 397807669 and 1053420100 (OpenStreetMap: Talabfahrt) are the red run 10 Ulli Maier Strecke at the Kreuzboden, not the black run 5 Talabfahrt from the Heimalm; they are rated by way so that the shared name cannot mix them.",
+ "way_ratings_note": "2026-12-22: 397809878 (OpenStreetMap: 4 Obere Verbindung) is the red run 4 Einöd / Osthangausfahrt by its position on the panorama; the resort's Obere Verbindung is the blue run from the Waldalm to the Heimalm. 397809899 (1a Piste zwischen Skiweg) is blue in the table and red on the panorama, so it keeps red, the harder. 397807669 and 1053420100 (OpenStreetMap: Talabfahrt) are the red run 10 Ulli Maier Strecke at the Kreuzboden, not the black run 5 Talabfahrt from the Heimalm; they are rated by way so that the shared name cannot mix them. 2026-12-24, by place on the panorama: 397809902 and 397809905 are 1 Heimalm-Kreuzboden (Untere Verbindung), 472323525 is 2 Hochalm-Heimalm (Familienabfahrt); all blue in the table too.",
  "notes": [
   "First check (map not rebuilt yet: no local OpenStreetMap extract). The two practice slopes at the Schwazerlifte were green on our map; the resort's lowest class is blue (leicht) and 7 Schwazerwiese carries it, so both become blue. Every other line has the resort's colour or a harder one.",
   "The top of run 9, from the Waldalmbahn's top station to the Waldalm, is blue on the panorama and red in the table (9 Waldalm-Kreuzboden, 610 m of descent); our line stays red.",
   "The two ski routes (1 Heuwand-Steilhang, 2 Örg-Alm) and the ski-touring track 3/4 are not on our map.",
   "The Intermaps view embedded in the resort's page was not opened.",
   "A blind second reading (2026-12-22, our lines without names or colours beside the resort's map) found no further line of ours easier than on the panorama, and both Schwazerlift slopes blue."
+ ],
+ "changes": [
+  {
+   "run": "",
+   "way": "397809902",
+   "from": 1,
+   "to": 1,
+   "source": "the resort's winter folder 2026/27 (panorama and slope table)",
+   "date": "2026-12-24",
+   "method": "read by position by two readers (one blind): guess mark off"
+  },
+  {
+   "run": "",
+   "way": "397809905",
+   "from": 1,
+   "to": 1,
+   "source": "the resort's winter folder 2026/27 (panorama and slope table)",
+   "date": "2026-12-24",
+   "method": "read by position by two readers (one blind): guess mark off"
+  },
+  {
+   "run": "",
+   "way": "472323525",
+   "from": 1,
+   "to": 1,
+   "source": "the resort's winter folder 2026/27 (panorama and slope table)",
+   "date": "2026-12-24",
+   "method": "read by position by two readers (one blind): guess mark off"
+  }
  ]
 }

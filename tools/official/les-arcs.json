@@ -228,5 +228,13 @@
   "Vallée de l'Arc 4": "2026-12-21: drawn. The 2026-27 map labels the blue from the Varet top across to the Grand Col chair bottom Vallée de l'Arc 4 and the part below that chair Vallée de l'Arc 3; OpenStreetMap numbers them one lower, so its ways carry the map's names (config way_names). The short unnamed blue pieces between this run and Arandelières stay connecting pieces",
   "L'Alpage, Lac des Combes, Bosse de la Flamme, Perdrix, Parchey, Cabri, Vezaille, Piste des Animaux, Piste des Minis": "2026-12-20: on the resort's live list (Perdrix red, the beginner areas green, the rest blue) but not named in OpenStreetMap and not labelled on the 2026-27 map; not drawn",
   "Arpette, Belvédère, La Forêt, Rêches, Arandelières, Traversée": "2026-12-20: the live list numbers their parts (Arpette 1 to 3 and so on), all with the run's colour; the map keeps one name"
+ },
+ "unconfirmed": {
+  "77833336": "not drawn on the 2026 Paradiski piste map (read 2026-12-24)",
+  "819361575": "not drawn on the 2026 Paradiski piste map (read 2026-12-24)",
+  "819361580": "not drawn on the 2026 Paradiski piste map (read 2026-12-24)",
+  "160403654": "not drawn on the 2026 Paradiski piste map (read 2026-12-24)",
+  "160404893": "not drawn on the 2026 Paradiski piste map (read 2026-12-24)",
+  "1131149811": "not drawn on the 2026 Paradiski piste map (read 2026-12-24)"
  }
 }
