@@ -41,5 +41,15 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "lift_unloading": {
+  "313965734": {
+   "at": [
+    16.837986,
+    50.154328
+   ],
+   "end": true,
+   "why": "its only onward run (Slamník) starts on the lift's line 46 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

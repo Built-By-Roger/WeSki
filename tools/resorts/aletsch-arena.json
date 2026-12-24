@@ -153,5 +153,15 @@
   }
  ],
  "building_places": "tagged",
- "building_places_note": "Bettmeralp, Riederalp and Fiescheralp are car-free villages where OpenStreetMap names almost every chalet and holiday flat (735 of 741 places on the 2026-12-22 build); only buildings tagged as a restaurant, hotel, shop or other place are kept."
+ "building_places_note": "Bettmeralp, Riederalp and Fiescheralp are car-free villages where OpenStreetMap names almost every chalet and holiday flat (735 of 741 places on the 2026-12-22 build); only buildings tagged as a restaurant, hotel, shop or other place are kept.",
+ "lift_unloading": {
+  "467634284": {
+   "at": [
+    8.055895,
+    46.390709
+   ],
+   "end": true,
+   "why": "its only onward run (Läger) starts on the lift's line 27 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ }
 }
