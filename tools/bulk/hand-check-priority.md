@@ -1298,3 +1298,5 @@ those sites give the levels. The result now:
 
 **A guess mark counts in directions as one level harder** (`level()` in `src/routing.js`). So a mark alone can close a way, and raising a run
 that keeps its mark counts two levels. Compare ways with that rule, not with the drawn level `d` alone.
+
+Claimed 2026-12-24 (aerial, #809, branch `claude/jackson-hole-check`): Jackson Hole (`jackson-hole`), the full check A to G on the live map, as at Telluride.
