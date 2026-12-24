@@ -11,7 +11,7 @@ take as they are.
 | Video | Length | What it shows |
 | --- | --- | --- |
 | `weather-<id>-<date>.mp4` | 18.4 s | A flyover of the mountain moving the whole time behind two see-through panels, under its name and the date. Panel 1, "Today" (or "Tomorrow"), 6 s: summit and base temperature, summit wind, new snow in the last 3 days, snow in the next 3 days. A swipe to panel 2, "Next 5 days", also 6 s (owner, 2026-12-19: both panels the same time): each day's summit high and low, snow, and the app's own ski-day score chip in the Forecast tab colours, the best day highlighted, and "Full 7-day forecast with a SkiWithMe Pass" underneath. Then a soft 1 s fade into the end card (4 s). |
-| `guess-<id>.mp4` | 16 s | A flyover with no name anywhere: "Guess the mountain", "Is it… A / B", "Comment your guess 👇 Answer on our story tomorrow" (12 s; "tomorrow", never a clock time). Then the end card (4 s). The order of A and B is random unless `:a` or `:b` is given. |
+| `guess-<id>.mp4` | 16 s | A flyover with no name anywhere: "Guess the mountain", "Is it… A / B", "Comment your guess 👇 Answer on our story" (12 s; never "tomorrow" or a clock time). Then the end card (4 s). The order of A and B is random unless `:a` or `:b` is given. |
 | `guess-<id>-story.mp4` | 11 s | The story reveal: "The answer" and the mountain's name over a flyover from the other side, held 7 s, then the end card (4 s). |
 | `flyover-<id>.mp4` | 10.5 s | Cut like the owner's Killington reference video: "Every run. Every lift. In 3D.", the name and the state at the top, a Runs / Lifts / Vertical card at the bottom, over a 6.5 s flight across the mountain (facing the mountain's front the way its lifts go up, looking down about 24°, the runs filling the space between the title and the card) that drifts evenly about 24° round the runs (so a mountain with two peaks, like Sugarbush, shows both and not the empty middle). Then the soft 1 s fade into the end card (4 s). `--flyover <ids>`. |
 | `feature-<id>.mp4` | 28 s | `tools/marketing/feature.mjs`: the real app on screen: the 3D map turning (8.5 s), the weather sheet with a scroll to the radar, the Forecast tab, the older end card (3 s). On hold until its content is agreed. Live weather, so it dates. No GPS position or friends: those would need made-up positions. |
@@ -153,8 +153,8 @@ two of a kind, and the weather in the evening.
   Thursday, Friday and Saturday and every evening from Dec 26 to Jan 2, otherwise 2, about 45 minutes apart from
   7:30 pm (7:30, 8:15, 9:00). Made in the afternoon with `--tomorrow`, so a western mountain can be made before 3 pm
   its time; checked by the owner before it goes out.
-- **Every guess gets its answer the next day:** the story reveal (`guess-<id>-story.mp4`) on the Instagram story at
-  12:30 pm the day after.
+- **Every guess gets its answer at once:** the story reveal (`guess-<id>-story.mp4`) goes on the story at the same
+  time as the guess post (owner, 2026-12-24).
 - **Flyovers, guesses and feature videos** have no live data: made in one batch for the week and scheduled ahead.
 - **Scheduling is by hand for now** (free): Meta Business Suite for Instagram, TikTok Studio on the web for TikTok
   (about 10 days ahead). Posting to Instagram automatically is a later issue (it needs the video at a public address

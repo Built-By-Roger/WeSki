@@ -537,7 +537,7 @@ function coverHtml(job) {
   } else {
     // no name, no place: the cover is seen before the answer
     kick = 'Can you tell from the terrain?'; title = 'Guess the mountain';
-    card = '<div class="hl"><div class="v ab"><b>A</b><i>or</i><b>B</b></div><div class="s">Answer on our story tomorrow</div></div>';
+    card = '<div class="hl"><div class="v ab"><b>A</b><i>or</i><b>B</b></div><div class="s">Answer on our story</div></div>';
   }
   return `<div class="cov${job.kind === 'guess' ? ' g' : ''}"><div class="cshade"></div><div class="ctop"><div class="kick">${kick}</div><h1${job.kind === 'guess' ? '' : h1s(title, 60, 484)}>${title}</h1>${sub ? `<div class="sub">${sub}</div>` : ''}</div>
     <div class="cbot"><div class="card">${card}</div></div></div>`;
@@ -579,7 +579,7 @@ function overlayBody(job, assets) {
       <div class="bot" style="text-align:center"><div class="ask" data-in="36">Is it…</div>
         <div class="opts"><div class="opt" data-in="46"><b>A</b><span>${escH(p.name)}</span></div><div class="opt" data-in="56"><b>B</b><span>${escH(q.name)}</span></div></div>
         <div class="cta" data-in="120">Comment your guess 👇</div>
-        <div class="story" data-in="132"><i></i>Answer on our story tomorrow</div></div>${endCard(false, { link: true, credit, assets })}`;
+        <div class="story" data-in="132"><i></i>Answer on our story</div></div>${endCard(false, { link: true, credit, assets })}`;
   }
   if (job.kind === 'flyover') {
     // the style of the best-performing post: a short close flight, the name on top, three numbers below
@@ -998,7 +998,7 @@ function captionText(job) {
       + `The map, tracking and stats are free; directions and creating a group come with a SkiWithMe Pass. Link in bio.\n#skiing #snowboarding #${tagOf(s.name)} #skitok #${tagOf(s.region)}skiing`;
   }
   if (job.kind === 'guess') {
-    return `Guess the mountain 🏔️ Is it ${job.options[0].name} or ${job.options[1].name}? Drop your answer in the comments, the reveal is on our story tomorrow.\n`
+    return `Guess the mountain 🏔️ Is it ${job.options[0].name} or ${job.options[1].name}? Drop your answer in the comments, then check our story for the answer.\n`
       + 'Every mountain in 3D, plus live tracking of you, your crew and your ski stats, free in SkiWithMe. Link in bio.\n'
       + `#skiing #guessthemountain #skitok #snowboarding`;
   }
