@@ -83,7 +83,7 @@ def rejoin(R, way, elev):
         raise Refused("its top is reached already")
     cands = []
     for i, e in enumerate(rest):
-        if e["k"] == "p" and e["a"] in ok and not T[e["r"]].get("hide") and not T[e["r"]].get("unof"):
+        if e["k"] == "p" and e["a"] in ok and not any(T[e["r"]].get(k) for k in ("hide", "unof", "join")):
             cands += [(q, ("p", i, k), T[e["r"]]["d"] > T[r]["d"]) for k, q in enumerate(points(e))]
         elif e["k"] == "l" and e["b"] in ok and not R["lifts"][e["r"]].get("hide"):
             cands.append((tuple(N[e["b"]][:2]), ("n", e["b"]), False))
