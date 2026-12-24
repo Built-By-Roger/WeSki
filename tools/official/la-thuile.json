@@ -2,6 +2,7 @@
  "source": "La Thuile's own piste and lift report on lathuile.it (www.lathuile.it/get-impianti?sector=1..4, the data behind www.lathuile.it/it/piste-impianti, winter 2026-27): every Italian-side piste with number, name and a colour (Facile #0000ff blue, Media #ff0000 red, Difficile #000000 black); the same list as before, refetched. The resort's 2027 piste map PDF (cms.lathuile.it/uploads/02_cartina_skirama_con_numeri_2027_b5826aa0ed.pdf) prints numbers only and was not read for colours",
  "fetched": "2026-12-22",
  "scheme": "colour",
+ "source_check": "2026-12-24: the resort's 2027 piste map lies on cms.lathuile.it, which now refuses programs (403), so its line colours were not read. Nothing changes; the typed list of 2026-12-22 stands.",
  "runs": {
   "Edelweiss": 1,
   "Golette": 1,
