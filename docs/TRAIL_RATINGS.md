@@ -158,6 +158,11 @@ with no symbol of their own take the area's rating. Kids' adventure trails and t
 leave them out rather than guessing. The checker only applies a rating listed for "Lower X" to a map run called
 "Lower X", never to "X" or "Upper X".
 
+**Compare part by part.** A resort may rate the Upper and the Lower part of one name differently (Killington's Bear Trax:
+upper part blue, the rest green), so read its typed list for "Upper", "Middle" and "Lower" first and check that no
+piece of ours carries the easier part's colour over the harder part. The comparison was run over all live maps on
+2026-12-24: one hit, Snowbasin's Upper 119. It cannot see a part that our ratings file never wrote down.
+
 **Quebec maps in French:** go by the sign, not the word. Facile is a green circle (0), difficile a blue square (1), très
 difficile a black diamond (2) and extrême a double black diamond (3), so "difficile" is blue there, not black. On
 2026-12-23 Mont-Bellevue was shown black for a short time because of that mix-up. Exception: Ski Mont Blanc writes facile, inter,

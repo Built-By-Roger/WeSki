@@ -125,6 +125,7 @@
   "High Saddle": 3,
   "High Stakes": 2,
   "High Sunspot": 2,
+  "High Traverse": 2,
   "Home Run": 0,
   "Hoop's": 2,
   "Hot Foot Gully": 2,
@@ -306,7 +307,6 @@
   "Catherine's Area": "controlled access boundary label",
   "Supreme Bowl": "controlled access boundary label",
   "Summer Road (uphill access)": "uphill access road",
-  "High Traverse": "traverse",
   "Supreme Access": "no symbol, access",
   "Snake Pit": "permanently closed"
  },
@@ -401,5 +401,5 @@
   "way 1038897138": "2026-12-24: the live map shows it harder than this file; a short piece of a run that is otherwise at the file's level. No resort source rates this piece by itself and no reason was written down earlier: kept harder, never easier on a guess",
   "way 564199019": "2026-12-24: Alta's list has Race Course Saddle blue; its first 30 m fall 32 degrees on our terrain, over the limit for blue. Black stays, as a guess"
  },
- "source_check": "2026-12-24: both typed lists read again (Snowbird 201 entries, Alta 118 runs): no run is harder there than here. Eleven names stood here as 'not a run' or were missing, but are on the lists with a level: now in the list above. From Snowbird's list: 49er Gully, Chip's Access, Lowest Bassackwards, Cliff Access, Condo Bypass (our Condo & Bypass Rd. Parking Access). From Alta's: Catherine's Outrun, Race Course Saddle, Saddle Traverse, Hourglass Chute, Shoulder Traverse, Blackjack/Snowbird Return. The entries of Snowbird's list in sectors that end in 'Trails' are its summer paths and are left out"
+ "source_check": "2026-12-24: both typed lists read again (Snowbird 201 entries, Alta 118 runs): no run is harder there than here. Eleven names stood here as 'not a run' or were missing, but are on the lists with a level: now in the list above. From Snowbird's list: 49er Gully, Chip's Access, Lowest Bassackwards, Cliff Access, Condo Bypass (our Condo & Bypass Rd. Parking Access). From Alta's: Catherine's Outrun, Race Course Saddle, Saddle Traverse, Hourglass Chute, Shoulder Traverse, Blackjack/Snowbird Return. The entries of Snowbird's list in sectors that end in 'Trails' are its summer paths and are left out. High Traverse (564199004) is on Alta's list, black, under Collins: its last piece may lose the mark \"not on the resort's list\" with the next copy"
 }
