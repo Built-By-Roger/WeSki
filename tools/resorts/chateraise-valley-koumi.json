@@ -36,5 +36,13 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "454070897": "第1クワッド",
+  "454070895": "第2ペア",
+  "454070893": "第3ペア",
+  "454070896": "第4ペア",
+  "454070894": "第5ペア"
+ },
+ "lift_names_source": "the resort's lift list with type and length (koumi.chateraiseski.jp/trails/), read 2026-12-24"
 }

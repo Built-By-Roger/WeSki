@@ -41,6 +41,11 @@
   "other": 100.0
  },
  "two_way_lifts": [
-  "Lift"
- ]
+  "Lift",
+  "ロープウェイ"
+ ],
+ "way_names": {
+  "452284905": "ロープウェイ"
+ },
+ "lift_names_source": "the resort's own page about it (www.biwako-valley.com/w_season/ropeway_information), read 2026-12-24"
 }
