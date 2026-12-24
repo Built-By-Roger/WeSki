@@ -644,11 +644,13 @@ async function recordJob(browser, job, dir, stills, cover = null, safe = false) 
     await page.clock.pauseAt(now + 1000);
     rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
     const pick = stills ? (job.kind === 'flyover' ? [0, 15, Math.round(fly / 2), fly - 12, fly - 1, total - 1] : job.kind === 'weather' ? [0, 15, 120, 200, 210, 300, fly - 41, fly - 15, fly - 1, total - 1] : [0, 40, Math.round(fly / 2), fly - 1, total - 1]) : null;
-    const coverF = cover ? coverAt(job.kind, fly) : -1;
+    const coverF = cover ? coverAt(job.kind, fly, total) : -1;
     const started = Date.now();
     for (let f = 0; f < total; f++) {
       // every video: the words fade out, then the end card fades in softly over the last second (owner, 2026-12-20)
-      const fly1 = job.kind === 'flyover', out = ease((f - (fly - FADE)) / 20), end = ease(ease((f - (fly - 30)) / 30));
+      // the camera keeps drifting to the last frame, behind the end card too (owner, 2026-12-24); the soft stop comes at
+      // the video's end, as on the weather report
+      const out = ease((f - (fly - FADE)) / 20), end = ease(ease((f - (fly - 30)) / 30));
       await page.evaluate(([k, f, out, end, endF]) => {
         window.__mkCam(k);
         for (const el of document.querySelectorAll('#mk [data-in]')) {
@@ -659,7 +661,7 @@ async function recordJob(browser, job, dir, stills, cover = null, safe = false) 
         const E = document.getElementById('mk-end'); E.style.opacity = String(end);
         window.__endAnim(document, endF + 4); window.__wxAnim(document, f, out);
         document.querySelector('#map canvas').style.filter = end > 0 && end < 1 ? `blur(${(end * 10).toFixed(2)}px) saturate(${1 - 0.3 * end})` : '';
-      }, [fly1 ? Math.min(1, f / (fly - 1)) : f / (total - 1), f, out, end, f - (fly - 8)]);
+      }, [f / (total - 1), f, out, end, f - (fly - 8)]);
       await page.clock.runFor(1000 / FPS);
       if (f === coverF) await shootCover(page, cover);
       if (f % 15 === 0 || pick?.includes(f)) await watch(page, f);
@@ -676,9 +678,9 @@ async function recordJob(browser, job, dir, stills, cover = null, safe = false) 
 /**
  * The cover's frame, by a fixed rule (owner, 2026-12-20): the middle of the flight, where the camera's arc is level
  * and the mountain sits in the middle of the picture (camSetup aims the middle of the arc at the runs' centre).
- * A story has no cover.
+ * A story has no cover. A flyover's arc now runs to the video's last frame, so its middle is half the whole video.
  */
-export const coverAt = (kind, fly) => (kind === 'reveal' ? -1 : Math.round(fly / 2));
+export const coverAt = (kind, fly, total = fly) => (kind === 'reveal' ? -1 : Math.round((kind === 'flyover' ? total : fly) / 2));
 
 /** The cover: the video's words swapped for the cover's own (#mk .cov), kept inside the middle 1080 x 1440 so the
  *  profile grid's 3:4 crop shows them whole. */

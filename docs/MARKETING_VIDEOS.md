@@ -30,6 +30,8 @@ take as they are.
   down about 24°. It is framed so the runs fill the space between the title and the stats card, and drifts evenly about
   24° round them over the flight, at a steady height with no jumps. The weather video keeps its own higher view. (`FLY_PITCH`, `FLY_NEAR` and
   `FLY_SWEEP` try other values.)
+- **The flyover keeps moving behind the end card** (owner, 2026-12-24): the camera drifts to the video's last frame,
+  as on the weather report, and never freezes when the end card fades in. Its cover is the middle of the whole video.
 - **Every video ends with the same translucent end card** that fades in softly over the last second (as after the
   weather video): SkiWithMe, "Download free on" and the two store badges, held 4 s. No solid card, no hard cut, no
   mountain-range graphic.
