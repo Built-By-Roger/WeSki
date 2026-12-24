@@ -45,8 +45,11 @@
  },
  "two_way_lifts": [
   "Stechelberg - Mürren",
-  "Stechelberg – Gimmelwald"
+  "Stechelberg – Gimmelwald",
+  "230567297",
+  "25010926"
  ],
+ "two_way_lifts_note": "schilthorn.ch, Fahrplan und Tarife (valid to 11 Dec 2027): 'Mürren – Schilthorn retour'; read 2026-12-24",
  "isolated_lifts": [],
  "isolated_notes": {},
  "extra_lifts": [

@@ -109,5 +109,7 @@
   "Magic carpet": "rule: not joined to the rest of the lifts on the map",
   "Sonnalm": "rule: not joined to the rest of the lifts on the map"
  },
- "include_note": "2026-12-21 hand check: the Gerlossteinwand above Hainzenberg (Gerlossteinbahn, the Arbiskogel and Sonnalm chairs, the Larchkopf t-bar, two beginner carpets, runs 1, 1a, 2, 3 and 4) is in the resort's own piste and lift data and on its winter panorama (\"Gerlosstein\"), but lay south of the map's box; added with the box moved south to 47.195. It is a separate area reached by road, not joined to the rest by any run or lift."
+ "include_note": "2026-12-21 hand check: the Gerlossteinwand above Hainzenberg (Gerlossteinbahn, the Arbiskogel and Sonnalm chairs, the Larchkopf t-bar, two beginner carpets, runs 1, 1a, 2, 3 and 4) is in the resort's own piste and lift data and on its winter panorama (\"Gerlosstein\"), but lay south of the map's box; added with the box moved south to 47.195. It is a separate area reached by road, not joined to the rest by any run or lift.",
+ "two_way_lifts": ["29149541", "31895402"],
+ "two_way_lifts_note": "web.zillertalarena.com, 'Trip up & down Rosenalmbahn': 'mountain and valley ride on the Rosenalmbahn for pedestrians' in winter. The Karspitzbahn takes no pedestrians and stays one way; read 2026-12-24"
 }

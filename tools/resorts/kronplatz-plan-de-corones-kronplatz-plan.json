@@ -82,5 +82,7 @@
    "at": [11.948389, 46.758008],
    "why": "the middle station of Kronplatz 1 and 2 moved to 1,500 m for winter 2026-27, where red Lumen now ends (kronplatz.com, news page and both drawings, read 2026-12-24)"
   }
- }
+ },
+ "two_way_lifts": ["143758047"],
+ "two_way_lifts_note": "kronplatz.com, one-way tickets winter 2026/27: 'Kronplatz 1+2/ Ried-Gipfelbahn', 'Mountain+Valley'; read 2026-12-24"
 }

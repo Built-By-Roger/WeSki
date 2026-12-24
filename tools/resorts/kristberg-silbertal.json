@@ -34,5 +34,7 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "two_way_lifts": ["364555677"],
+ "two_way_lifts_note": "montafon.at/kristberg, timetable snow time 2026/27: 'The descents are approx. 5 minutes later'; read 2026-12-24"
 }
