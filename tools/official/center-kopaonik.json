@@ -189,9 +189,13 @@
   "727157705": 4,
   "727157706": 4,
   "44225706": 2,
-  "727150348": 2
+  "727150348": 2,
+  "727138473": 1,
+  "727157710": 1,
+  "727157697": 1,
+  "727157699": 3
  },
- "way_ratings_note": "727157705 and 727157706 (refs 19a and 19b, Gvozdac): the resort's list marks them f.ride, Teška, and OpenStreetMap tags them expert (freeride), so they stay ski routes, the harder reading, rather than black. 44225706 (ref 12a, Gobelja relej): the list says 12a is blue, but OpenStreetMap seems to carry 12 and 12a the other way round from the trail map, and the 1600 px trail map is too small to settle which piece is blue, so it is kept red, the harder reading (2026-12-22)",
+ "way_ratings_note": "727157705 and 727157706 (refs 19a and 19b, Gvozdac): the resort's list marks them f.ride, Teška, and OpenStreetMap tags them expert (freeride), so they stay ski routes, the harder reading, rather than black. 44225706 (ref 12a, Gobelja relej): the list says 12a is blue, but OpenStreetMap seems to carry 12 and 12a the other way round from the trail map, and the 1600 px trail map is too small to settle which piece is blue, so it is kept red, the harder reading (2026-12-22) 727138473: ski road 8a, blue dashed. 727157710: ski roads 7 and 22, blue dashed. 727157699: ski road 19c / 15a towards Ledenica, black dashed. 727157697: the last piece to the gondola's middle station, where the map draws blue 14 and black 15a side by side; the blue ski road really uses it, so it is blue.",
  "unconfirmed": {
   "727150348": "not on the resort's list; steeper than a blue run (27 % on average over its 88 m, 39 % over 50 m)"
  },
@@ -222,6 +226,42 @@
    "source": "the resort's list: 22 Mašinac, blue; matched by its number",
    "date": "2026-12-23",
    "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "",
+   "way": "727138473",
+   "from": 1,
+   "to": 1,
+   "source": "the resort's own trail map (www.skijalistasrbije.rs), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  },
+  {
+   "run": "",
+   "way": "727157710",
+   "from": 1,
+   "to": 1,
+   "source": "the resort's own trail map (www.skijalistasrbije.rs), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  },
+  {
+   "run": "",
+   "way": "727157697",
+   "from": 1,
+   "to": 1,
+   "source": "the resort's own trail map (www.skijalistasrbije.rs), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  },
+  {
+   "run": "",
+   "way": "727157699",
+   "from": 1,
+   "to": 3,
+   "source": "the resort's own trail map (www.skijalistasrbije.rs), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
   }
  ],
  "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"

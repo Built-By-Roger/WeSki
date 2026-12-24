@@ -38,5 +38,20 @@
   "Water Race": 1,
   "Waterfall": 3
  },
- "blue_black": []
+ "blue_black": [],
+ "way_ratings": {
+  "1300637875": 1
+ },
+ "changes": [
+  {
+   "run": "",
+   "way": "1300637875",
+   "from": 1,
+   "to": 1,
+   "source": "the resort's 2026 trail map PDF (www.theremarkables.co.nz), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  }
+ ],
+ "way_ratings_note": "1300637875: Upper White Water, blue; the only other line it could be, Turquoise, is green, so blue is also the harder."
 }

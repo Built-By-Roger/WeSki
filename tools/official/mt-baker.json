@@ -73,5 +73,8 @@
  "note": "The Canyon carries a single diamond on the map, inside the 'Canyon & Gunners zones' boundary (Gunners Bowl double). Blueberry is the map's 'Blueberry Cat Track' (black). Mitzi's (C-3/C-4 top to the C-3 base) is OpenStreetMap's Mitzi's Mother (renamed in the config); Honkers Cat Track (Big Creek bottom to Chair 5) is OpenStreetMap's Cat Track (renamed in the config). 2026-12-22: re-read from the resort's own copy of the same 2026-27 map: every sign agrees with this list (0 different). The resort's snow report names lifts by number only and rates no runs.",
  "hide": {
   "Chair #5 Chutes and Cliffs": "OpenStreetMap line through the area the 2026-27 trail map marks 'Extreme danger zone / danger cliffs' beside Chair 5; not a run on the resort's map"
+ },
+ "unconfirmed": {
+  "1150066229": "not drawn on the resort's own map (2026-27, www.mtbaker.us) (2026-12-24)"
  }
 }

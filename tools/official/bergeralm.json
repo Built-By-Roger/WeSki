@@ -17,5 +17,8 @@
   "Familienabfahrt": 2,
   "Gabi": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "unconfirmed": {
+  "1468588720": "the resort's list (www.bergeralm.net/pisten-und-mehr/) names Funslope 8 under its own heading 'Funslope & Funcross', without a level (2026-12-24)"
+ }
 }

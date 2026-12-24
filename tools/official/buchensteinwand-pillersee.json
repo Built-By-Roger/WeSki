@@ -17,5 +17,8 @@
  },
  "runs_note": "List and panorama agree on every run, and the live map shows the same. Our names against the list: Abfahrt Hochfilzen is 4a ABFAHRT HOCHFILZEN 1 (Leicht), Abfahrt Hochleiten Rot is 7 (Mittel), Abfahrt Hochleiten Blau is 8 (Leicht), Abfahrt Buchensteinwand is 3 Abfahrt (Schwer)",
  "not_on_map_note": "In neither source: 1b, 1c, Trainingsstrecke, the unnamed links at the top of Hochfilzen II, and a rating for the children's park and practice lifts. They keep the live rating",
- "changes": []
+ "changes": [],
+ "unconfirmed": {
+  "1246465276": "not drawn on the resort's winter map: the short blue link there reaches the top of the Hochfilzen II lift, this one the run below it (2026-12-24)"
+ }
 }
