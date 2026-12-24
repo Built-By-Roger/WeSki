@@ -463,7 +463,7 @@ runs or more; the other 491 follow by size. "Not looked for yet" means nobody ha
 | 14 | Val Thorens (`val-thorens`) | 100 | yes: piste status on www.les3vallees.com, 98 runs with colours; compared 2026-12-24: all that match by name agree |
 | 15 | Saalbach Hinterglemm (`saalbach`) | 100 | not looked for yet |
 | 16 | Angel Fire (`angel-fire`) | 97 | yes: www.angelfireresort.com/trail-and-lift-status, 93 runs with levels; compared 2026-12-24: none too easy, 1 made green (Bominable), 2 kept harder |
-| 17 | Jay Peak (`jay-peak`) | 91 | not looked for yet |
+| 17 | Jay Peak (`jay-peak`) | 91 | yes: snow report page; compared 2026-12-24 |
 | 18 | Zillertal Arena (`zillertal-arena`) | 87 | none found: www.zillertalarena.com, the winter page and its daily report (PDF) read 2026-12-24; no list of runs. Not compared |
 | 19 | Smugglers' Notch (`smugglers-notch`) | 83 | not looked for yet |
 | 20 | Niseko United (`niseko-united`) | 79 | not readable: www.niseko-united.com and www.niseko.ne.jp refuse programs. Not compared |
