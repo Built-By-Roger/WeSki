@@ -23,10 +23,10 @@ A drawn piece is a stopgap: at the rebuild, look in the extract first and take t
 | Alta – Snowbird | Lower Chip's (557342100) | 316 | confirmed, entry written | runs into the easy way at the tram base | 2026-27 map, snowbird.com |
 | Alta – Snowbird | Wilbere Cutoff (265142735) | 317 | confirmed, entry written | ends on Creek Road | same |
 | Alta – Snowbird | Miner's Road (994105784) | 414 | confirmed, entry written | goes on down to Creek Road, 81 m | same |
-| Alta – Snowbird | Old Same Place (9000000003) | 681 | not so, line too long | ends on Bass Highway; Creek Road starts at the tram base, not below this run | same, read again 2026-12-24 |
-| Alta – Snowbird | Old Hollywood (9000000004) | 682 | confirmed, needs a new line | comes down to Creek Road before Wilbere Cutoff | same |
-| Aprica | D1 (1125730337) | 683 | confirmed, at the rebuild | goes on to the link to B | winter map 01/21, apricaonline.com |
-| Val Thorens | Alpage (734896960) | 684 | confirmed, extract first | the blue Bruyères goes on from there | Les Menuires plan, les3vallees.com |
+| Alta – Snowbird | Old Same Place (9000000003) | 718 | not so, line too long | ends on Bass Highway; Creek Road starts at the tram base, not below this run | same, read again 2026-12-24 |
+| Alta – Snowbird | Old Hollywood (9000000004) | 719 | confirmed, needs a new line | comes down to Creek Road before Wilbere Cutoff | same |
+| Aprica | D1 (1125730337) | 720 | confirmed, at the rebuild | goes on to the link to B | winter map 01/21, apricaonline.com |
+| Val Thorens | Alpage (734896960) | 721 | confirmed, extract first | the blue Bruyères goes on from there | Les Menuires plan, les3vallees.com |
 | Hovden | Setesdølen (82568186) | | confirmed, piece to draw | joins Jasebakken, and both come down to Breiveskaret, 93 m | map of 17 December 2026, hovden.com |
 | Sugarbush | Way Back (32220999) | | confirmed, piece to draw | goes on to the edge of the open slow area at the Glen House, 110 m | interactive map linked by sugarbush.com, read 2026-12-24 |
 | Les Arcs | La Forêt (820205614) | 318 | confirmed, entry written | drawn without a break | Paradiski 2026-27 plan |
