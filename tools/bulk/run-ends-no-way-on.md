@@ -80,15 +80,15 @@ Figures are along the hidden line, steepest over 20 m.
 | Scopello / Alpe di Mera (`scopello-alpe-di-mera`) | 1 | Rientro Capricorno | 45.75774, 8.08734, 1,157 m | stops on the line of the gondola; a middle station? |
 | Scopello / Alpe di Mera (`scopello-alpe-di-mera`) | 1 | Rientro Capricorno | 45.75787, 8.08796, 1,158 m | the same place, 50 m on |
 | Courchevel – Méribel (`courchevel-meribel`) | 1 | Verdet | 45.37894, 6.52876, 1,860 m | **settled:** a Saint-Martin run, as Jérusalem above |
-| Crystal Mountain (`crystal-mountain`) | 1 | Lower North | 46.96178, -121.48341, 1,184 m | goes on 100 m of drop below the Northway chair and stops; a road should be near |
+| Crystal Mountain (`crystal-mountain`) | 1 | Lower North | 46.96178, -121.48341, 1,184 m | goes on 100 m of drop below the Northway chair and stops; a road should be near. Open: the resort's site answers automated readers with a bot check (2026-12-24), so nothing was read |
 | Sansicario (`sansicario`) | 1 | 27 alta | 44.97970, 6.86189, 2,593 m | stops at 2,593 m; the name "27 alta" (upper) suggests a lower part we lack |
 | Sulden (`sulden`) | 1 | 11 Marlet | 46.53625, 10.56807, 1,808 m | **settled:** complete. The resort lists 11 Marlet as an ungroomed descent of 2,800 m (seilbahnensulden.it, read 2026-12-24) and our line is 2,774 m long; it ends in the valley |
-| The Remarkables (`the-remarkables`) | 1 | Outward Bound Run | -45.04418, 168.80459, 1,473 m | below the lifts; a pick-up on the access road is likely |
-| The Remarkables (`the-remarkables`) | 1 | Homeward Bound Run | -45.04647, 168.80799, 1,480 m | the same |
+| The Remarkables (`the-remarkables`) | 1 | Outward Bound Run | -45.04418, 168.80459, 1,473 m | below the lifts. **Settled:** ends at car park P4 on the access road, at the shuttle stop on the resort's 2026 trail map (theremarkables.co.nz, read 2026-12-24); the config already said so. The map adds "Daily Operations Vary": the shuttle does not run every day |
+| The Remarkables (`the-remarkables`) | 1 | Homeward Bound Run | -45.04647, 168.80799, 1,480 m | the same car park and shuttle stop, **settled** |
 | Keystone (`keystone`) | 1 | The Windows | 39.57292, -105.92309, 3,422 m | stops at 3,422 m in the open |
 | Metabief - Mont d'or (`metabief-mont-d-or`) | 1 | Liaison | 46.77291, 6.36543, 974 m | "Liaison", stops at the edge of a settlement. Open: the resort's home and alpine skiing pages (station-metabief.com, read 2026-12-24) name no such link and lead to no piste map |
 | Mont Ste. Marie (`mont-ste-marie`) | 1 | Sudermann Ridge | 45.92718, -75.88768, 189 m | stops on level ground at the height of the lift base. **Settled:** the resort's trail map marks it "Hors-piste / Out of bounds" and its run list does not have it (montstemarie.com, read 2026-12-24), so the run is hidden by `drop_ways`. Corrected copy 0f618a6d51db made from the live map 807dc137d2c4, saved on the preview as `preview/saved/mont-ste-marie-sudermann/`, waiting for its push. Open: Klotz, Deep Purple, Vertigo and Bypass are on neither the map nor the list |
-| Whiteface (`whiteface`) | 1 | The Slides | 44.37125, -73.90536, 1,191 m | the upper part; the lower part starts 188 m on (row 650) |
+| Whiteface (`whiteface`) | 1 | The Slides | 44.37125, -73.90536, 1,191 m | the upper part; the lower part starts 188 m on (row 650). Open: the resort's site refuses automated readers (2026-12-24) |
 | Whiteface (`whiteface`) | 1 | The Slides | 44.36343, -73.91405, 1,040 m | the lower part, stops in the open |
 | Tignes – Val d'Isère (`tignes-val-disere`) | 1 | Leisse | 45.41919, 6.89833, 2,763 m | stops at 2,763 m on a valley floor. Known: not drawn on the resort's 2026-27 map; open. The resort's live list loads in a way we cannot read (2026-12-24), so a second source is still missing; the run is shown as a ski route |
 
