@@ -12,7 +12,8 @@ where to look: the resort's own map decides. It cannot see a name the resort lis
            that one ("Les Esserts" was "Planards - Esserts")
   loose    our run's name is not written as on the list, and the list has a similar name with another level ("Lac"
            took the black of "Lacs"; there is also a red "Lacs II")
-  apart    pieces of one name lie more than 400 m from each other
+  apart    pieces of one name lie more than 300 m from each other and share no end: they may be two runs. Give each its
+           own level by its way (way_ratings). A mountain's score card (tools/pipeline.py) warns of these
 """
 import glob
 import json
@@ -26,7 +27,7 @@ from official_ratings import _plain, by_number, key, load, lookup, loose
 FILL = {"piste", "pista", "abfahrt", "skiroute", "route", "itineraire", "itinerary", "ski", "variante", "variant", "run",
         "trail", "la", "le", "les", "l", "il", "lo", "der", "die", "das", "de", "du", "des", "di", "the", "and", "nr", "no"}
 PART = {"i", "ii", "iii", "iv", "upper", "lower", "middle"}
-MIN, FAR = 150, 400
+MIN, FAR = 150, 300
 
 
 def words(name):

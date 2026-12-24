@@ -588,6 +588,15 @@ def card(rid, cfg, logs, before, terrain_note, notes):
     except Exception as e:   # a check that cannot run is a line on the card, never a stopped build
         add(False, "line checks could not run", str(e)[:200])
 
+    # one name on the resort's list, two places on the map: a warning on the card, never a stopped build
+    try:
+        sys.path.insert(0, f"{ROOT}/tools/bulk")
+        import same_name
+        two = [f"{n} ({', '.join(str(t.get('osm')) for t in ts)}): {txt}" for k, n, _, ts, txt in same_name.look(R, same_name.load(rid) or {"runs": {}}) if k == "apart"]
+        add(not two, f"{len(two)} names rated once for places more than {same_name.FAR} m apart (two runs? then each needs its own way in way_ratings)", "; ".join(two)[:800])
+    except Exception as e:
+        add(False, "the check for two runs of one name could not run", str(e)[:200])
+
     guess = [t["name"] or "(no name)" for t in shown if t.get("u") and t.get("len", 0) > 100]
     add(not guess, f"{len(guess)} shown runs rated by guess", ", ".join(sorted(set(guess)))[:500])
 
