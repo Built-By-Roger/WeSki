@@ -1,0 +1,22 @@
+{
+ "source": "the resort's own course map (yawata191.com/course1/, course2.jpg of 2019, still shown for 2026-27), read 2026-12-24 twice, the second time blind; robots.txt open. The map has no legend: green lines are read as beginner, yellow as intermediate, pink as advanced, which fits every rating on live",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "451850361": 3,
+  "451850365": 3,
+  "1467198937": 3,
+  "1467198938": 3,
+  "451850363": 2,
+  "451850368": 2,
+  "451850366": 2,
+  "451850364": 0,
+  "451850362": 0,
+  "451850360": 0,
+  "451850369": 0
+ },
+ "way_ratings_note": "By place: C 451850361 with its branches to E, pink; E 451850363 and B 451850368 with 451850366, yellow; A 451850364, D 451850362, F 451850360 and G 451850369, green. Raised from red to black: 1467198937 and 1467198938. The map has two pink branches from C to E and we draw three (with 451850365, already black); which of the two upper ones is the printed one is not certain, so both take the harder.",
+ "partial": "No legend on the map, and it is from 2019",
+ "changes": []
+}

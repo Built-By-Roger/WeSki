@@ -1,9 +1,16 @@
 {
- "source": "Kubínska hoľa 2025 piste map legend (skimap.org 43912); several runs list two colours, the harder taken",
+ "source": "Kubínska hoľa 2025 piste map legend (skimap.org 43912); several runs list two colours, the harder taken. Read again 2026-12-24 on the resort's own runs page (www.kubinska.sk/stredisko/trate-a-zjazdovky/, state of 2026-12-23): 1a, 1b, 2a, 2b and 4 Pretekárska hard, 3a Turistická I, 5 and 6 Cvičná and 7 Detská easy, 3b Turistická II medium + easy",
  "fetched": "2026-12-15",
  "runs": {
   "Pretekárska": 3,
-  "Pretekárska Super G": 3
+  "Pretekárska Super G": 3,
+  "Turistická": 1,
+  "Cvičná": 1,
+  "Detská": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "1246895412": 3
+ },
+ "kept_note": "2026-12-24: way 1246895412 is named \"1a;2a\", the shared top of Pretekárska Super G I and Pretekárska I. The resort lists both as hard + medium, the harder taken. The map's Turistická and the way named \"3a\" are the resort's 3a Turistická I (easy, 3,320 m). 3b Turistická II (medium + easy, 1,490 m) is not on our map as far as its length shows; check it at the rebuild before the name Turistická is given to another piece."
 }
