@@ -32,7 +32,7 @@ from shapely.ops import substring
 import loose_start
 import official_ratings
 import rail_lifts
-from lift_tags import summer_ride, winter_oneway   # #662
+from lift_tags import in_config, summer_ride, winter_oneway   # #662
 from run_names import dkey as _dkey
 
 CELL = 14.0          # terrain grid spacing, metres
@@ -537,7 +537,7 @@ def main():
             "dur": round(dur), "bot": round(elev(*pts[0])), "top": round(elev(*pts[-1])),
             # can be ridden in either direction (a lift linking two base areas): tagged in OSM, or listed in the resort config
             # "oneway=no" with "oneway:conditional=yes @ winter" is one-way in winter (Kappl's Alblittbahn), #662
-            "both": (t.get("oneway") == "no" and not winter_oneway(t)) or name in cfg.get("two_way_lifts", []),
+            "both": (t.get("oneway") == "no" and not winter_oneway(t)) or in_config(cfg, "two_way_lifts", wid, name),
             "pts": flat(pts), "towers": [p for tw in towers for p in tw],
             **({"style": SURFACE_STYLE[t["aerialway"]]} if t["aerialway"] in SURFACE_STYLE else {}),
             **({"tunnel": tunnel} if tunnel else {}),
@@ -1157,7 +1157,7 @@ def main():
         "trails": trails, "areas": areas, "lifts": lift_out, "buildings": buildings, "pois": pois,
         "parks": parks,
         # lifts that stand on their own (a village beginner tow reached by road, not on skis)
-        "isolated": [L["id"] for L in lift_out if L["name"] in cfg.get("isolated_lifts", [])],
+        "isolated": [L["id"] for L in lift_out if in_config(cfg, "isolated_lifts", L["osm"], L["name"])],
         "graph": {"nodes": [[round(p[0], 1), round(p[1], 1), round(elev(*p), 1)] for p in G.pts], "edges": edges},
     }
     with open(f"{out_dir}/resort.json", "w") as f:

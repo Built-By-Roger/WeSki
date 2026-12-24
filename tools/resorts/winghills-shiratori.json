@@ -42,5 +42,8 @@
   "257625746": "クワッドリフトB",
   "452691964": "ペアリフト"
  },
- "lift_names_source": "the resort's 2025 course map (winghills.net/snow/, img_map_2025-pc.jpg) and lift list (winghills.net/snow/coursemap/), read 2026-12-24"
+ "lift_names_source": "the resort's 2025 course map (winghills.net/snow/, img_map_2025-pc.jpg) and lift list (winghills.net/snow/coursemap/), read 2026-12-24",
+ "drop_ways": {
+  "452691964": "winter 2026-27 only, bring it back afterwards: the resort says no operation of ペアリフト is planned this season (winghills.net, read 24 Dec 2026)"
+ }
 }

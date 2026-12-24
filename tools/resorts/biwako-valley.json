@@ -41,11 +41,11 @@
   "other": 100.0
  },
  "two_way_lifts": [
-  "Lift",
-  "ロープウェイ"
+  "452284905"
  ],
  "way_names": {
   "452284905": "ロープウェイ"
  },
- "lift_names_source": "the resort's own page about it (www.biwako-valley.com/w_season/ropeway_information), read 2026-12-24"
+ "lift_names_source": "the resort's own page about it (www.biwako-valley.com/w_season/ropeway_information), read 2026-12-24",
+ "two_way_lifts_note": "by way number: only the cable car. By the name \"Lift\" the setting also let skiers ride down the chairs 452284900 and 452284903, for which the resort gives no such word (hours and fares page, FAQ and rules, read 2026-12-24)"
 }
