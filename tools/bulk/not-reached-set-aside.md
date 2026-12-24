@@ -11,14 +11,14 @@ ratings files; offline, no resort map opened, nobody has checked that the ground
 | Gap in our map | 17 |
 | Unclear: needs the resort's map or an extract | 16 |
 | Hidden or closed on purpose | 6 |
-| Done: live already (2) or a copy on the preview (2) | 4 |
+| Done: live | 4 |
 | Held by ne1 | 4 |
 
 So 17 of the 105 were gaps that the rule had hidden, and 16 more may be. The rows are 681 to 717 in `rebuild-queue.md`.
 
-**The two copies.** Mount Cheeseman and Mt. Hood Skibowl, at `preview/saved/<id>-start/`; not live.
+**Two maps corrected from this list,** live since 2026-12-24:
 
-| Map | Run | Way | Climb of the trip | Live, copy |
+| Map | Run | Way | Climb of the trip | Build before, build now |
 | --- | --- | --- | --- | --- |
 | `mount-cheeseman` | Cockayne 130730875 | on ski 357 m from the top of the Ridge T-Bar, 14 degrees | 56 → 18 m | 2b5aa04cacaf, 011701556bb9 |
 | `mt-hood-skibowl` | The Chutes 1299124513, 1298702810 | on foot 180 m from Tom Dick Bowl (3) 149478643, 12 degrees | 56 → 29 m | 6214a37f45b9, bd4596e4e7a7 |
@@ -48,7 +48,7 @@ column were searched over the terrain, at most 18 degrees along the way, and may
 | 12 | `hiihtokeskus-himosvuori` | Länsiväylä 31743766 | Luoteisväylä 31743765 | 333 m | +79 m | 36° | Unclear | 545 m, up 8 m, from Luoteisväylä 31743765; the lower half is reached: row 699 |
 | 13 | `marmot-basin` | Cornice 756334428 | Thunder Bowl 756321048 | 126 m | +64 m | 34° | Real | short hike; the best way is 203 m, up 28 m, from Thunder Bowl |
 | 14 | `montgenevre` | 99 bis bassa 535060351, 99 tris 49419283, 99 535060350 and 1 more | 99 ← 99 Golf 396378586 | 206 m | +33 m | 22° | **Gap** | lifts of the Clavière side are missing, e.g. Col Boeuf 189264389: row 685 |
-| 15 | `mt-hood-skibowl` | The Chutes (2) 1298702810, The Chutes 1299124513 | The Chutes (2) ← West Boundary 955936750 | 61 m | +34 m | 44° | Done | copy waits: 180 m from Tom Dick Bowl (3) 149478643, up 25 m, 12 degrees |
+| 15 | `mt-hood-skibowl` | The Chutes (2) 1298702810, The Chutes 1299124513 | The Chutes (2) ← West Boundary 955936750 | 61 m | +34 m | 44° | Done | live since 2026-12-24: 180 m from Tom Dick Bowl (3) 149478643, up 25 m, 12 degrees |
 | 16 | `park-city` | One Hundred Turns 266250080, High Peak 445687313, Five Trees 445687316 and 3 more | High Peak ← Boa 83586850 | 254 m | +141 m | 38° | Real | hike, our notes |
 | 17 | `park-city` | Renny's Ridge 445687311, Murdock Bowl 1421196934 | Renny's Ridge ← Boa 83586850 | 210 m | +99 m | 31° | Real | hike, our notes |
 | 18 | `park-city` | Dead Tree 137624954, West Face 137624968, War Zone 137624969 and 4 more | War Zone ← Indicator 445692994 | 314 m | +125 m | 37° | **Gap** | 6 Bells 445692993, 356 m, up 11 m, 12 degrees in a straight line (today 86 m up): row 686 |
@@ -130,7 +130,7 @@ column were searched over the terrain, at most 18 degrees along the way, and may
 | 94 | `loveland-basin` | Super Nova 624124520 | Super Nova 624124519 | 209 m | +34 m | 16° | Real | gates and the ridge snowcat |
 | 95 | `mission-ridge` | Jackson's 1330305274 | Central 1 1330305273 | 98 m | +46 m | 31° | **Gap** | row 430, ready |
 | 96 | `mission-ridge` | Central 3 1330305275, Paradise Bowl 1330502886 | Central 3 ← Central 1 1330305273 | 199 m | +67 m | 30° | Real | best way 100 m, up 36 m (rows 498 and 595) |
-| 97 | `mount-cheeseman` | Cockayne 130730875 | Cockayne 130730881 | 89 m | +56 m | 33° | Done | copy waits: 357 m from the top of the Ridge T-Bar, down 2 m, up 18 m, 14 degrees |
+| 97 | `mount-cheeseman` | Cockayne 130730875 | Cockayne 130730881 | 89 m | +56 m | 33° | Done | live since 2026-12-24: 357 m from the top of the Ridge T-Bar, down 2 m, up 18 m, 14 degrees |
 | 98 | `mt-hood-meadows` | Chute 225 1378188208, Clark Canyon 1378188197, Highlands 1378188205 and 2 more | Highlands ← A-Zone to Clark 1378188201 | 200 m | +77 m | 32° | Real | hike or cat to Clark Canyon and Super Bowl, 209 to 252 m up |
 | 99 | `revelstoke-mountain` | Beauty Glades 1148726652 | Greely Trail 392716049 | 236 m | +77 m | 25° | Real | hangs on Greely Bowl, 133 m up |
 | 100 | `schweitzer-mountain` | Colburn School 328737061 | – | – | – | – | Done | live since 2026-12-24 (#696) |
@@ -154,7 +154,7 @@ column were searched over the terrain, at most 18 degrees along the way, and may
 | `courmayeur` | Skyway Monte Bianco 287196413 | 1,533 m | Entrèves | real |
 | `jeizinen` | Luftseilbahn Gampel-Jeizinen 61313084 | 1,740 m | Gampel in the valley | real |
 | `jeizinen` | Jeizinen - Uflänge 110222871 | 573 m | Village of Jeizinen; the valley run passes 337 m away | real |
-| `kaunertaler-gletscher` | Nörderjoch I 44800654 | 1,019 m | Main lift of four green runs. Murmel 60925594 passes 115 m away, but 24 m lower; from run 7 1576708448 it is 222 m, up 8 m, 9 degrees | **gap**: row 711 |
+| `kaunertaler-gletscher` | Nörderjoch I 44800654 | 1,019 m | Main lift of four green runs. Only a walk of 383 m from the restaurant side led there. From the start of Murmel 60925594, where run 7 and Kanonenrohr meet it, it is 164 m, up 6 m, 5.5 degrees | **gap**: row 711 |
 | `les-deux-alpes` | Venosc 30483470 | 1,693 m | Village of Venosc | real |
 | `resort-heilongjiang-c1de4b` | Lift 1469591355 | 379 m | No road or village. Coral, Central Trail and Lilac pass 155 to 189 m away; a link from Central Trail 893821928 would be 189 m, up 20 m, 14 degrees. A neighbouring lift is marked "for training only" | unclear: row 712 |
 | `4-vallees-verbier-la-tzoumaz-nendaz-veys` | Lift 1357862813 | 471 m | Cable car at Champsec, 2.5 km from the nearest run; our settings already leave out a place label beside it, "Usine de Champsec" (usine = works) | road at the foot, but probably a works lift, not a ski lift: row 713 |

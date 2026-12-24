@@ -49,7 +49,7 @@ Vars Côte Belle, Trysil 55, Sjusjøen Skogløypa, Vemdalen Slingan): facts, not
 ### Lifts
 
 The 24 long ones are mostly valley lifts whose foot no run reaches: real (Courmayeur Skyway, Venosc, Acherkogelbahn, Hannig, Jakobshorn Bünda). A gap:
-Nordlysheisen at Narvikfjellet (row 408). Worth a look because it is 1,019 m long and not marked isolated: Nörderjoch I at the Kaunertal glacier (44800654).
+Nordlysheisen at Narvikfjellet (row 408). Nörderjoch I at the Kaunertal glacier (44800654): row 711.
 
 ## Two causes behind many of them
 
