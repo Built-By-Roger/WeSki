@@ -45,5 +45,10 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "drop_ways": {
+  "50929468": "Skalet: on neither the resort's piste map nor its snow report (www.alpinco.com/no/kvitfjell), read 2026-12-24, by two readers",
+  "50929476": "Skalet: on neither the resort's piste map nor its snow report (www.alpinco.com/no/kvitfjell), read 2026-12-24, by two readers",
+  "50929470": "unnamed way from the summit to Skalet: on neither the resort's piste map nor its snow report (www.alpinco.com/no/kvitfjell), read 2026-12-24, by two readers"
  }
 }

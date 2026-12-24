@@ -478,15 +478,13 @@
  ],
  "keep_traced": ["Lower Chip's", "Wilbere Cutoff", "Miner's Road", "Crooked Mile"],
  "way_names": {
+  "1246996010": "Baldy Chutes",
+  "1380440281": "Baldy Chutes",
   "1336352540": "Mozzarella Bowl",
   "557342082": "Figure 8 Bowl",
   "557341991": "West Baldy"
  },
  "way_names_note": "2026-12-24: OpenStreetMap's Figure 8 Gully (557342082) and High Ridge 3 (557341991) are on neither Snowbird's map nor its list; the map names the slopes they run in Figure 8 Bowl and West Baldy, both double black. The level stays double black.",
- "drop_ways": {
-  "1593716580": "White Squaw Area: on neither the resort's 2026-27 trail map nor its own run list (alta.com/lift-terrain-status), read 2026-12-23/24, the map by two readers; the map draws no line or name there",
-  "266494885": "Pearly Gates: on neither the resort's 2026-27 trail map nor its own run list (Snowbird's trail list for assistants, api.snowbird.com), read 2026-12-23/24, the map by two readers; the map draws no line or name there"
- },
  "split_ways": {
   "557341960": [
    [-111.66953, 40.56533],
@@ -574,5 +572,11 @@
    "len": 350,
    "why": "naip photo: drawn 53.6 m beside the cut run"
   }
+ },
+ "drop_ways": {
+  "1593716580": "White Squaw Area: on neither the resort's 2026-27 trail map nor its own run list (alta.com/lift-terrain-status), read 2026-12-23/24, the map by two readers; the map draws no line or name there",
+  "266494885": "Pearly Gates: on neither the resort's 2026-27 trail map nor its own run list (Snowbird's trail list for assistants, api.snowbird.com), read 2026-12-23/24, the map by two readers; the map draws no line or name there",
+  "557342018": "Round the World Traverse: on neither Snowbird's 2026-27 trail map nor its trail list, read 2026-12-24, by two readers",
+  "1378431437": "Pipeline Couloir: on neither Snowbird's 2026-27 trail map nor its trail list, read 2026-12-24, by two readers"
  }
 }

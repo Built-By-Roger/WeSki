@@ -97,5 +97,10 @@
    "why": "45 m between ways 970386255 and 971772424: the Paradiski 2026-27 plan draws Marmottes without a break (read 2026-12-23). Leave out if OpenStreetMap has the piece"
   }
  ],
- "keep_traced": ["La Forêt", "Marmottes"]
+ "keep_traced": ["La Forêt", "Marmottes"],
+ "drop_ways": {
+  "220869851": "Vers Crêtes: on neither the Paradiski piste map 2026-27 nor the resort's run list (www.lesarcs.com), read 2026-12-24, by two readers; the map draws no link there",
+  "1544584162": "KL: the old speed-skiing track, on neither the Paradiski piste map 2026-27 nor the resort's run list (www.lesarcs.com), read 2026-12-24, by two readers",
+  "220869859": "Kilometre Lance: the old speed-skiing track, on neither the Paradiski piste map 2026-27 nor the resort's run list (www.lesarcs.com), read 2026-12-24, by two readers"
+ }
 }
