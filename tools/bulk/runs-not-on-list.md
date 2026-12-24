@@ -3,7 +3,7 @@
 aerial, 2026-12-24. Offline: live maps of 2026-12-24 against `tools/official/<id>.json`, 924 rating-checked mountains (one with a `partial` file left out).
 **It tells which resorts to read next. Nothing may be hidden from this list alone:** hiding a named run needs two resort sources.
 
-48,185 pieces with a name are shown; 42,849 are on their resort's list. The other 5,336 pieces carry 3,132 names:
+48,185 pieces with a name are shown; 42,849 are on their resort's list. The other 5,336 pieces carry 4,132 names:
 
 | Group | Names | Mountains | Length, km | In test trips |
 | --- | --- | --- | --- | --- |
