@@ -42,3 +42,7 @@ No setting is written for these, so a rebuild does not add them. The places are 
 | `patscherkofel` | the resort lists the gondola in two sections, but no map we may read shows where they meet |
 | `sonnenkopf` | the resort names a middle station, but its map is by Intermaps, which we do not use |
 | `charmey` | the resort lists the middle station, but its map host refuses all automated readers (robots.txt, 2026-12-24) |
+
+Also to do then: Aspen Snowmass (`aspen-snowmass`). The resort's 2026-27 map draws a station part of the way up on the Village
+Express (where Lunchline crosses) and on the Coney Express (by Down 4 Pizza). Getting off there gives beginners an all-green way
+down (Lunchline, Scooper, Dawdler, Fanny Hill). First find out from the resort whether people also get on there.
