@@ -432,5 +432,12 @@
  "same_as": {
   "Bone Crusher": "Bonecrusher Hiking Area"
  },
- "same_as_note": "Bone Crusher is the main map's label (diamond, no drawn line) for the hike-to area the Bowl inset names Bonecrusher Hiking Area, which OpenStreetMap draws."
+ "same_as_note": "Bone Crusher is the main map's label (diamond, no drawn line) for the hike-to area the Bowl inset names Bonecrusher Hiking Area, which OpenStreetMap draws.",
+ "way_ratings": {
+  "1467806486": 2
+ },
+ "unconfirmed": {
+  "1467806486": "steeper than its colour on our terrain; no level from the resort found, so one level harder, as a guess. The resort's site refuses automated reading (2026-12-24)"
+ },
+ "way_ratings_note": "2026-12-24: 1467806486: steepest 30 m over 20 (green) or 27 (blue) degrees on our terrain, one level harder as a guess (steep-guesses)."
 }

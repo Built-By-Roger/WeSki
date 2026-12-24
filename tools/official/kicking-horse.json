@@ -218,7 +218,7 @@
   "Spurline": "listed by the resort; on the 2026-27 main map it is only a number in the expert-only zone CPR North (49-64), and its own line is drawn only on the map's photo inset of that face, which cannot be placed without aerial photos (none for Canada); not in OpenStreetMap",
   "Stallion": "listed by the resort; on the 2026-27 main map it is only a number in the expert-only zone Whitewall & Ozone and Redemption Ridge North (75-108), and its own line is drawn only on the map's photo inset of that face, which cannot be placed without aerial photos (none for Canada); not in OpenStreetMap",
   "Stampede": "listed by the resort; on the 2026-27 main map it is only a number in the expert-only zone Whitewall & Ozone and Redemption Ridge North (75-108), and its own line is drawn only on the map's photo inset of that face, which cannot be placed without aerial photos (none for Canada); not in OpenStreetMap",
-  "Stellar Jay": "listed by the resort; drawn as its own line on the 2026-27 map, but not in OpenStreetMap, and the mapped runs around it do not pin where it runs; with no aerial photos for Canada it is left for a person with photos or a ground check",
+  "Stellar Jay": "listed by the resort; drawn as its own line on the 2026-27 map, but not in OpenStreetMap, and the mapped runs around it do not pin where it runs; with no aerial photos for Canada it is left for a person with photos or a ground check. 2026-12-24: two readers place it on OpenStreetMap's nameless way 86573430",
   "Tie One On": "listed by the resort; on the 2026-27 main map it is only a number in the expert-only zone CPR North (49-64), and its own line is drawn only on the map's photo inset of that face, which cannot be placed without aerial photos (none for Canada); not in OpenStreetMap",
   "Trigger": "listed by the resort; on the 2026-27 main map it is only a number in the expert-only zone Whitewall & Ozone and Redemption Ridge North (75-108), and its own line is drawn only on the map's photo inset of that face, which cannot be placed without aerial photos (none for Canada); not in OpenStreetMap",
   "Truth": "listed by the resort; on the 2026-27 main map it is only a number in the expert-only zone T1 North (93-96), and its own line is drawn only on the map's photo inset of that face, which cannot be placed without aerial photos (none for Canada); not in OpenStreetMap",
@@ -236,7 +236,9 @@
   "Sliver Lining": "2026-12-20: drawn by hand as an approximate line from the 2026-27 trail map, halfway between My Blue Heaven and Cloud Nine (extra_trails in the config); rated as the resort rates it"
  },
  "way_ratings": {
-  "316623715": 2
+  "316623715": 2,
+  "86573430": 1,
+  "86573622": 0
  },
- "way_ratings_note": "316623715 is the lower part of Grizzly Paw (1445 to 1341 m). The resort's 2026-27 trail map draws that part with a black diamond 18, while its list prints 18 only as a blue square; two readers saw the black diamond (2026-12-23), so this part is black and the upper part stays blue."
+ "way_ratings_note": "316623715 is the lower part of Grizzly Paw (1445 to 1341 m). The resort's 2026-27 trail map draws that part with a black diamond 18, while its list prints 18 only as a blue square; two readers saw the black diamond (2026-12-23), so this part is black and the upper part stays blue. 2026-12-24, by place on the same map, two readers: 86573430 is 16 Stellar Jay, blue (from It's a Ten at the foot of Bubbly, across Downshift, between Buffalo Jump and Wiley Coyote; 30.4 degrees on its steepest 30 m). 86573622 is the last part of a green run beside the Catamount chair (3 Crow Foot or 4 Beaver Tail), and every run there is green and in the slow zone (21.1 degrees). Neither is a guess any more."
 }

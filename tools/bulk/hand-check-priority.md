@@ -1291,7 +1291,7 @@ those sites give the levels. The result now:
   Teton Pass 1213982827, Amihari 871516302, Vigla 170363057. Site dead: Raggal 132192463, Sirdal 339253228. No address known, not read: Sichuan
   1524517520, Katashina 127637542 and 503126369.
 - **Nayoro Piyashiri 513101460 (green, 2,073 m):** 145 m below the top the line as drawn drops 40 m in 70 m (45°), over a real bank inside the area closed to
-  skiers. On the resort's map the run goes round it on the north side. Urgent row 830 in `rebuild-queue.md`.
+  skiers. On the resort's map the run goes round it on the north side. Urgent row 835 in `rebuild-queue.md`.
 - **Altay Alps 542759157 and 542759156** are probably the green practice slope and a blue run; the match by place is not certain, so they keep the mark.
 - **Katashina Ogna Hotaka Snow** (武尊スキー場) had the address of another mountain in our config, `oguna-hotaka`. It is corrected there and taken out here. Its own
   site was not found by one web search; whether it still operates is not known.

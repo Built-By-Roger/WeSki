@@ -59,9 +59,10 @@
   "28015025": 2,
   "911566851": 2,
   "911566852": 3,
-  "28007937": 3
+  "28007937": 3,
+  "28022048": 1
  },
- "way_ratings_note": "2026-12-22: rated piece by piece, because the resort lists the name in more than one colour or under another name; placed on the resort's own map, and every piece keeps the colour it had. Шилигарник 1: the four blue pieces lie where the resort draws its blue runs 5, 10 and 1; the four high pieces OpenStreetMap also calls Шилигарник 1 lie beside the lifts Бъндерица 1 and Тодорка, where the resort draws only red runs (4 and 6 Тодорка), and stay red. Чалин валог 1 is 16, black in its upper part on the resort's map (911566852) and red on its list; Чалин валог 2 is 15, red, its 212 m top piece kept on OpenStreetMap's black. Bansko Ski Road 1 (945029794) lies where the resort draws blue 1 Коларски between Шилигарник and Бъндеришка поляна. The unnamed road from Бъндеришка поляна down towards Чалин валог (945029795, 605934726, 605934727, 945029796) is Ski Road 1 and is named so in the config. The two short pieces OpenStreetMap calls Банско (1590029476, 28022050) are the top of Ski Road 1a and are named so too.",
+ "way_ratings_note": "2026-12-22: rated piece by piece, because the resort lists the name in more than one colour or under another name; placed on the resort's own map, and every piece keeps the colour it had. Шилигарник 1: the four blue pieces lie where the resort draws its blue runs 5, 10 and 1; the four high pieces OpenStreetMap also calls Шилигарник 1 lie beside the lifts Бъндерица 1 and Тодорка, where the resort draws only red runs (4 and 6 Тодорка), and stay red. Чалин валог 1 is 16, black in its upper part on the resort's map (911566852) and red on its list; Чалин валог 2 is 15, red, its 212 m top piece kept on OpenStreetMap's black. Bansko Ski Road 1 (945029794) lies where the resort draws blue 1 Коларски between Шилигарник and Бъндеришка поляна. The unnamed road from Бъндеришка поляна down towards Чалин валог (945029795, 605934726, 605934727, 945029796) is Ski Road 1 and is named so in the config. The two short pieces OpenStreetMap calls Банско (1590029476, 28022050) are the top of Ski Road 1a and are named so too. 2026-12-24: 28022048: steepest 30 m over 20 (green) or 27 (blue) degrees on our terrain, one level harder as a guess (steep-guesses).",
  "confirm": {
   "Ski Road 1a": "the resort's list and map show it as a ski road (Ски път 1, 1A, 2), without a difficulty",
   "Ski Road 1A": "the resort's list and map show it as a ski road (Ски път 1, 1A, 2), without a difficulty",
@@ -70,7 +71,7 @@
  },
  "unconfirmed": {
   "28007931": "the resort shows this ski road without a difficulty: OpenStreetMap's rating is a guess",
-  "28022048": "the resort shows this ski road without a difficulty: OpenStreetMap's rating is a guess",
+  "28022048": "the resort shows this ski road without a difficulty; its last 60 m are 17 to 22 degrees on our terrain, so blue, as a guess. The resort's map draws Ski Road 1 as a dashed orange road without a difficulty (2026-12-24)",
   "28015241": "the resort shows this ski road without a difficulty: OpenStreetMap's rating is a guess",
   "1149307771": "the resort shows this ski road without a difficulty: OpenStreetMap's rating is a guess",
   "945029795": "the resort shows this ski road without a difficulty: OpenStreetMap's rating is a guess",
