@@ -1,14 +1,16 @@
 {
- "checked": "2026-11-23",
+ "checked": "2026-12-24",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
  "unreachable": {},
  "dead_end": {
-  "Marmot": "not resolved in the 2026-11-23 rebuild: no trail-map or terrain evidence found for a join; left for a later look",
-  "Lower Galloping Goose": "not resolved in the 2026-11-23 rebuild: no trail-map or terrain evidence found for a join; left for a later look",
-  "Bridges": "not resolved in the 2026-11-23 rebuild: no trail-map or terrain evidence found for a join; left for a later look"
+  "Marmot": "only on the live map 7adb32397b09: the corrected copy of 2026-12-24 (#788) joins Lower Galloping Goose through, so it leads on; take this line out once that map is live",
+  "Lower Galloping Goose": "only on the live map 7adb32397b09: the corrected copy of 2026-12-24 (#788) joins Lower Galloping Goose through, so it leads on; take this line out once that map is live",
+  "Bridges": "only on the live map 7adb32397b09: the corrected copy of 2026-12-24 (#788) joins Lower Galloping Goose through, so it leads on; take this line out once that map is live"
  },
  "outside_core": {},
  "lift_end": {},
  "uphill": {},
- "doubled": {}
+ "doubled": {
+  "Lower Galloping Goose ~ Lower Galloping Goose": "on purpose (2026-12-24): the hand-drawn piece fills the hole between two OpenStreetMap parts of this run, as the resort's map draws it (extra_trails, \"piece\"); it lies on neither of them"
+ }
 }

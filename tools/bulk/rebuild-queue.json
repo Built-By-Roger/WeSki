@@ -1435,12 +1435,7 @@
   "easier": {},
   "pins": {},
   "names": {},
-  "joins": [
-   [
-    "trail:Lower Galloping Goose (bottom)",
-    "trail:Meadows"
-   ]
-  ],
+  "joins": [],
   "way_out": [
    "Marmot",
    "Bridges"

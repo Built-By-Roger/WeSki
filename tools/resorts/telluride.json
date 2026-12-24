@@ -14,152 +14,97 @@
  ],
  "links": [
   [
-   "trail:Gold Hill 10",
-   "trail:Senior's",
+   "Gondola Line 1 (top)",
+   "trail:Telluride Trail",
    "hike"
   ],
   [
-   "trail:Gold Hill 10",
-   "trail:Roy Boy",
+   "Prospect Express (top)",
+   "trail:Crystal",
    "hike"
   ],
   [
-   "trail:Gold Hill 10",
-   "trail:Tram Shot",
+   "trail:Crystal",
+   "trail:La Rosa",
    "hike"
   ],
   [
-   "trail:Gold Hill 10",
+   "trail:La Rosa",
+   "trail:Genevieve",
+   "hike"
+  ],
+  [
+   "trail:Genevieve",
+   "trail:Westlake",
+   "hike"
+  ],
+  [
+   "trail:Westlake",
+   "trail:Lakeview",
+   "hike"
+  ],
+  [
+   "trail:Lakeview",
+   "trail:Pee-Wee's Big Adventure",
+   "hike"
+  ],
+  [
+   "trail:Pee-Wee's Big Adventure",
+   "trail:Mountain Quail",
+   "hike"
+  ],
+  [
+   "trail:Mountain Quail",
    "trail:Sunrise",
    "hike"
   ],
   [
-   "trail:Confidence (bottom)",
-   "trail:Sandia"
+   "trail:Sunrise",
+   "trail:Tram Shot",
+   "hike"
   ],
   [
-   "trail:Crystal (bottom)",
-   "trail:Sandia"
+   "trail:Tram Shot",
+   "trail:Senior's",
+   "hike"
   ],
   [
-   "trail:La Rosa (bottom)",
-   "trail:Sandia"
-  ],
-  [
-   "trail:Gold Hill 1 (bottom)",
-   "trail:Little Rose"
-  ],
-  [
-   "trail:Gold Hill 2 (bottom)",
-   "trail:Little Rose"
-  ],
-  [
-   "trail:The Fans (bottom)",
-   "trail:Little Rose"
+   "trail:Sunrise",
+   "trail:Electric Shock",
+   "hike"
   ],
   [
    "trail:Genevieve (bottom)",
    "trail:Crystal"
-  ],
-  [
-   "trail:Westlake (bottom)",
-   "trail:La Rosa"
-  ],
-  [
-   "trail:Dihedral Chute (bottom)",
-   "trail:Crystal"
-  ],
-  [
-   "trail:Pee-Wee's Big Adventure (bottom)",
-   "trail:Crystal"
-  ],
-  [
-   "trail:Mountain Quail (bottom)",
-   "trail:Crystal"
-  ],
-  [
-   "trail:Jello's Bowl (bottom)",
-   "trail:Gold Hill 2"
-  ],
-  [
-   "trail:Review (bottom)",
-   "trail:Gold Hill 2"
-  ],
-  [
-   "trail:Nice Chute (bottom)",
-   "trail:Gold Hill 2"
-  ],
-  [
-   "trail:Way Easy (bottom)",
-   "trail:Gold Hill 2"
-  ],
-  [
-   "trail:Palmyra Basin (bottom)",
-   "trail:Gold Hill 2"
-  ],
-  [
-   "trail:Capitol (bottom)",
-   "trail:Crystal"
-  ],
-  [
-   "trail:Sweet Martha (bottom)",
-   "trail:Gold Hill 2"
-  ],
-  [
-   "trail:Zipper Rock (bottom)",
-   "trail:Gold Hill 2"
-  ],
-  [
-   "trail:Snowslide Cabin (bottom)",
-   "trail:Gold Hill 2"
-  ],
-  [
-   "trail:Gold Hill 6 (bottom)",
-   "trail:Gold Hill 2"
-  ],
-  [
-   "trail:Lower Galloping Goose (bottom)",
-   "trail:Marmot"
-  ],
-  [
-   "trail:Lower Galloping Goose (bottom)",
-   "trail:Meadows"
   ]
  ],
  "links_notes": {
-  "trail:Gold Hill 10 -> trail:Senior's (hike)": "2026-11-23: Palmyra Peak hike-to run; no lift reaches its top. The terrain from the top of Gold Hill 10 climbs 54-111 m to it (the hike)",
-  "trail:Gold Hill 10 -> trail:Roy Boy (hike)": "2026-11-23: Palmyra Peak hike-to run; no lift reaches its top. The terrain from the top of Gold Hill 10 climbs 54-111 m to it (the hike)",
-  "trail:Gold Hill 10 -> trail:Tram Shot (hike)": "2026-11-23: Palmyra Peak hike-to run; no lift reaches its top. The terrain from the top of Gold Hill 10 climbs 54-111 m to it (the hike)",
-  "trail:Gold Hill 10 -> trail:Sunrise (hike)": "2026-11-23: Palmyra Peak hike-to run; no lift reaches its top. The terrain from the top of Gold Hill 10 climbs 54-111 m to it (the hike)",
-  "trail:Confidence (bottom) -> trail:Sandia": "2026-11-23: the run stops short; the terrain falls from its end to Sandia (96 m, 0 m of climb) (tools/check_connections.py dead end)",
-  "trail:Crystal (bottom) -> trail:Sandia": "2026-11-23: the run stops short; the terrain falls from its end to Sandia (157 m, 0 m of climb) (tools/check_connections.py dead end)",
-  "trail:La Rosa (bottom) -> trail:Sandia": "2026-11-23: the run stops short; the terrain falls from its end to Sandia (247 m, 0 m of climb) (tools/check_connections.py dead end)",
-  "trail:Gold Hill 1 (bottom) -> trail:Little Rose": "2026-11-23: the run stops short; the terrain falls from its end to Little Rose (214 m, 0 m of climb) (tools/check_connections.py dead end)",
-  "trail:Gold Hill 2 (bottom) -> trail:Little Rose": "2026-11-23: the run stops short; the terrain falls from its end to Little Rose (152 m, 0 m of climb) (tools/check_connections.py dead end)",
-  "trail:The Fans (bottom) -> trail:Little Rose": "2026-11-23: the run stops short; the terrain falls from its end to Little Rose (203 m, 0 m of climb) (tools/check_connections.py dead end)",
+  "Gondola Line 1 (top) -> trail:Telluride Trail (hike)": "2026-12-24: from the San Sophia station along the flat ridge to the start of Telluride Trail, on the road the aerial photo shows (USGS NAIP): 198 m, 8 m up, never over 6 degrees. A rebuild draws it straight (170 m, through a group of trees): put the road's line back. Without it, directions went down to See Forever and back up it, 11 m in 102 m",
+  "Prospect Express (top) -> trail:Crystal (hike)": "2026-12-24: the hike along Prospect Ridge, as the resort describes it (tellurideskiresort.com, Black Iron Bowl and Palmyra Peak pages: from Lift 12 along the ridge; Mountain Quail 30 to 45 minutes, Palmyra Peak 1 to 1.5 hours past the bowl) and as its hike-to map draws the boundary. OpenStreetMap maps the path as far as Mountain Quail; it passes 2 to 15 m beside the tops of the runs",
+  "trail:Crystal -> trail:La Rosa (hike)": "2026-12-24: the hike along Prospect Ridge, as the resort describes it (tellurideskiresort.com, Black Iron Bowl and Palmyra Peak pages: from Lift 12 along the ridge; Mountain Quail 30 to 45 minutes, Palmyra Peak 1 to 1.5 hours past the bowl) and as its hike-to map draws the boundary. OpenStreetMap maps the path as far as Mountain Quail; it passes 2 to 15 m beside the tops of the runs",
+  "trail:La Rosa -> trail:Genevieve (hike)": "2026-12-24: the hike along Prospect Ridge, as the resort describes it (tellurideskiresort.com, Black Iron Bowl and Palmyra Peak pages: from Lift 12 along the ridge; Mountain Quail 30 to 45 minutes, Palmyra Peak 1 to 1.5 hours past the bowl) and as its hike-to map draws the boundary. OpenStreetMap maps the path as far as Mountain Quail; it passes 2 to 15 m beside the tops of the runs",
+  "trail:Genevieve -> trail:Westlake (hike)": "2026-12-24: the hike along Prospect Ridge, as the resort describes it (tellurideskiresort.com, Black Iron Bowl and Palmyra Peak pages: from Lift 12 along the ridge; Mountain Quail 30 to 45 minutes, Palmyra Peak 1 to 1.5 hours past the bowl) and as its hike-to map draws the boundary. OpenStreetMap maps the path as far as Mountain Quail; it passes 2 to 15 m beside the tops of the runs",
+  "trail:Westlake -> trail:Lakeview (hike)": "2026-12-24: the hike along Prospect Ridge, as the resort describes it (tellurideskiresort.com, Black Iron Bowl and Palmyra Peak pages: from Lift 12 along the ridge; Mountain Quail 30 to 45 minutes, Palmyra Peak 1 to 1.5 hours past the bowl) and as its hike-to map draws the boundary. OpenStreetMap maps the path as far as Mountain Quail; it passes 2 to 15 m beside the tops of the runs",
+  "trail:Lakeview -> trail:Pee-Wee's Big Adventure (hike)": "2026-12-24: the hike along Prospect Ridge, as the resort describes it (tellurideskiresort.com, Black Iron Bowl and Palmyra Peak pages: from Lift 12 along the ridge; Mountain Quail 30 to 45 minutes, Palmyra Peak 1 to 1.5 hours past the bowl) and as its hike-to map draws the boundary. OpenStreetMap maps the path as far as Mountain Quail; it passes 2 to 15 m beside the tops of the runs",
+  "trail:Pee-Wee's Big Adventure -> trail:Mountain Quail (hike)": "2026-12-24: the hike along Prospect Ridge, as the resort describes it (tellurideskiresort.com, Black Iron Bowl and Palmyra Peak pages: from Lift 12 along the ridge; Mountain Quail 30 to 45 minutes, Palmyra Peak 1 to 1.5 hours past the bowl) and as its hike-to map draws the boundary. OpenStreetMap maps the path as far as Mountain Quail; it passes 2 to 15 m beside the tops of the runs",
+  "trail:Mountain Quail -> trail:Sunrise (hike)": "2026-12-24: past Mountain Quail no path is mapped: the walk follows the crest, 23 to 31 degrees along the line at its steepest. A rebuild draws a straight line, so put the crest line of the live map back (edges of kind w between the tops) or draw it by hand. It replaces the four hikes from Gold Hill 10, which crossed cliffs of up to 69 degrees",
+  "trail:Sunrise -> trail:Tram Shot (hike)": "2026-12-24: past Mountain Quail no path is mapped: the walk follows the crest, 23 to 31 degrees along the line at its steepest. A rebuild draws a straight line, so put the crest line of the live map back (edges of kind w between the tops) or draw it by hand. It replaces the four hikes from Gold Hill 10, which crossed cliffs of up to 69 degrees",
+  "trail:Tram Shot -> trail:Senior's (hike)": "2026-12-24: past Mountain Quail no path is mapped: the walk follows the crest, 23 to 31 degrees along the line at its steepest. A rebuild draws a straight line, so put the crest line of the live map back (edges of kind w between the tops) or draw it by hand. It replaces the four hikes from Gold Hill 10, which crossed cliffs of up to 69 degrees",
+  "trail:Sunrise -> trail:Electric Shock (hike)": "2026-12-24: past Mountain Quail no path is mapped: the walk follows the crest, 23 to 31 degrees along the line at its steepest. A rebuild draws a straight line, so put the crest line of the live map back (edges of kind w between the tops) or draw it by hand. It replaces the four hikes from Gold Hill 10, which crossed cliffs of up to 69 degrees",
   "trail:Genevieve (bottom) -> trail:Crystal": "2026-11-23: the run stops short; the terrain falls from its end to Crystal (113 m, 0 m of climb) (tools/check_connections.py dead end)",
-  "trail:Westlake (bottom) -> trail:La Rosa": "2026-11-23: the run stops short; the terrain falls from its end to La Rosa (175 m, 0 m of climb) (tools/check_connections.py dead end)",
-  "trail:Dihedral Chute (bottom) -> trail:Crystal": "2026-11-23: the run stops short; the terrain falls from its end to Crystal (584 m, 0 m of climb) (tools/check_connections.py dead end)",
-  "trail:Pee-Wee's Big Adventure (bottom) -> trail:Crystal": "2026-11-23: the run stops short; the terrain falls from its end to Crystal (590 m, 0 m of climb) (tools/check_connections.py dead end)",
-  "trail:Mountain Quail (bottom) -> trail:Crystal": "2026-11-23: the run stops short; the terrain falls from its end to Crystal (604 m, 0 m of climb) (tools/check_connections.py dead end)",
-  "trail:Jello's Bowl (bottom) -> trail:Gold Hill 2": "2026-11-23: the run stops short; the terrain falls from its end to Gold Hill 2 (486 m, 0 m of climb) (tools/check_connections.py dead end)",
-  "trail:Review (bottom) -> trail:Gold Hill 2": "2026-11-23: the run stops short; the terrain falls from its end to Gold Hill 2 (777 m, 0 m of climb) (tools/check_connections.py dead end)",
-  "trail:Nice Chute (bottom) -> trail:Gold Hill 2": "2026-11-23: the run stops short; the terrain falls from its end to Gold Hill 2 (685 m, 0 m of climb) (tools/check_connections.py dead end)",
-  "trail:Way Easy (bottom) -> trail:Gold Hill 2": "2026-11-23: the run stops short; the terrain falls from its end to Gold Hill 2 (652 m, 0 m of climb) (tools/check_connections.py dead end)",
-  "trail:Palmyra Basin (bottom) -> trail:Gold Hill 2": "2026-11-23: the run stops short; the terrain falls from its end to Gold Hill 2 (283 m, 0 m of climb) (tools/check_connections.py dead end)",
-  "trail:Capitol (bottom) -> trail:Crystal": "2026-11-23: the run stops short; the terrain falls from its end to Crystal (703 m, 0 m of climb) (tools/check_connections.py dead end)",
-  "trail:Sweet Martha (bottom) -> trail:Gold Hill 2": "2026-11-23: the run stops short; the terrain falls from its end to Gold Hill 2 (533 m, 0 m of climb) (tools/check_connections.py dead end)",
-  "trail:Zipper Rock (bottom) -> trail:Gold Hill 2": "2026-11-23: the run stops short; the terrain falls from its end to Gold Hill 2 (385 m, 0 m of climb) (tools/check_connections.py dead end)",
-  "trail:Snowslide Cabin (bottom) -> trail:Gold Hill 2": "2026-11-23: the run stops short; the terrain falls from its end to Gold Hill 2 (512 m, 0 m of climb) (tools/check_connections.py dead end)",
-  "trail:Gold Hill 6 (bottom) -> trail:Gold Hill 2": "2026-11-23: the run stops short; the terrain falls from its end to Gold Hill 2 (714 m, 0 m of climb) (tools/check_connections.py dead end)",
-  "trail:Lower Galloping Goose (bottom) -> trail:Marmot": "2026-11-23: the run stops short; the terrain falls from its end to Marmot (20 m, 0 m of climb) (tools/check_connections.py dead end)",
-  "trail:Lower Galloping Goose (bottom) -> trail:Meadows": "2026-11-23: the run stops short; the terrain falls from its end to Meadows (14 m, 0 m of climb) (tools/check_connections.py dead end)"
+  "left out 2026-12-24": "The other joins from the bottoms of the hike-to runs to Crystal, La Rosa, Sandia, Gold Hill 2 and Little Rose are out: the runs come out on the way down the valley (OpenStreetMap 1137400863 and 1137400864, hidden until then), which joins them to Andy's Gold and Sandia. Lower Galloping Goose to Marmot and to Meadows are out too: its missing piece is drawn. Nice Chute, Easy Chute and Snowslide Cabin start past a cliff that the resort closes: on the live map a 139 m traverse from Capitol leads to them round its foot"
  },
+ "two_way_lifts": [
+  "17145067",
+  "1525904143"
+ ],
+ "two_way_lifts_note": "2026-12-24: the free gondola carries people both ways: the resort lists it as Free Gondola, Town to Mountain Village, open 6:30 am to midnight; the tourism board (telluride.com) calls it a journey between the Town of Telluride and Mountain Village. By way number: Gondola Line 1 and Gondola Line 2. The third section (Free Intercept Gondola, Mountain Village to Market Plaza) stays one way until a source says it carries people back",
  "rename": {
   "Humbolt Draw": "Humboldt Draw"
  },
  "way_names": {
   "530459912": "Dew Drop Drain",
+  "775384455": "Dynamo",
   "530890349": "Bail Out (black, Oak Street side)",
   "530890353": "Bail Out (blue)",
   "530890373": "Bail Out (black, Oak Street side)",
@@ -239,36 +184,38 @@
   },
   {
    "name": "Lower Galloping Goose",
+   "piece": true,
    "pts": [
-    [-107.861297, 37.933649],
-    [-107.861384, 37.933883],
-    [-107.86138, 37.934153],
-    [-107.861325, 37.934419],
-    [-107.861233, 37.934679],
-    [-107.861109, 37.934931],
-    [-107.860958, 37.935173],
-    [-107.860786, 37.935406],
-    [-107.860594, 37.935629],
-    [-107.860381, 37.935841],
-    [-107.860147, 37.936037],
-    [-107.859891, 37.936215],
-    [-107.859612, 37.93637],
-    [-107.859312, 37.936499],
-    [-107.858999, 37.936606],
-    [-107.858678, 37.936698],
-    [-107.858355, 37.936784],
-    [-107.858031, 37.93687],
-    [-107.857712, 37.936965],
-    [-107.857402, 37.937077],
-    [-107.857107, 37.937213],
-    [-107.856838, 37.937379],
-    [-107.856597, 37.937569],
-    [-107.856374, 37.937774],
-    [-107.85616, 37.937984],
-    [-107.855943, 37.938193],
-    [-107.855892, 37.938231]
+    [-107.8613, 37.93365],
+    [-107.86143, 37.93387],
+    [-107.86151, 37.93415],
+    [-107.86148, 37.93442],
+    [-107.86137, 37.93468],
+    [-107.86121, 37.93493],
+    [-107.86102, 37.93517],
+    [-107.86083, 37.93541],
+    [-107.86063, 37.93562],
+    [-107.86038, 37.93584],
+    [-107.86015, 37.93604],
+    [-107.85989, 37.93621],
+    [-107.85961, 37.93637],
+    [-107.85931, 37.9365],
+    [-107.859, 37.93661],
+    [-107.85868, 37.9367],
+    [-107.85836, 37.93678],
+    [-107.85803, 37.93687],
+    [-107.85771, 37.93697],
+    [-107.8574, 37.93708],
+    [-107.85711, 37.93721],
+    [-107.85684, 37.93738],
+    [-107.8566, 37.93757],
+    [-107.85637, 37.93777],
+    [-107.85616, 37.93798],
+    [-107.85594, 37.93819],
+    [-107.85589, 37.93823]
    ],
-   "why": "approximate (2026-12-24): the middle of Lower Galloping Goose, from the end of OpenStreetMap's piece 1055162330 to the top of its last piece 1240043836. The order and the level come from the resort's own 2024-25 trail map (tellurideskiresort.com, still on its site 2026-12-24): one green line from Teddy's Way round to Meadows, with Bridges and Marmot running into it. The line follows the ground on the USGS 3DEP 1 m terrain (CO SanLuisJuanMiguel 2020, public domain): 756 m, 78 m down, 5.9 degrees on average. Exactness is an estimate, not measured: 5 to 10 m, about 15 m at the two roads it crosses. Not checked on an aerial photo"
+   "long_ok": "2026-12-24: 762 m, looked at on the aerial photo (USGS NAIP) over its whole length: the cut is open from end to end. Allowed for this one run",
+   "why": "drawn from terrain and photo (2026-12-24): the middle of the cut on the USGS NAIP aerial photo, from the end of OpenStreetMap's piece 1055162330 to the top of its last piece 1240043836; 77 m down, 4 m of climb, 14.1 degrees over its steepest 30 m (USGS 3DEP 1 m terrain). The resort's own 2024-25 trail map (tellurideskiresort.com, still on its site 2026-12-24) draws one green line from Teddy's Way round to Meadows, with Bridges and Marmot running into it. It crosses the main road at its top (a bridge) and a house road in the middle"
   }
  ],
  "keep_traced": ["Lower Galloping Goose"],
