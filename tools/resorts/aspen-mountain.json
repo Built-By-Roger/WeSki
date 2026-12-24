@@ -57,59 +57,6 @@
   "1049271292": "Sunrise/Sunset"
  },
  "way_names_note": "2026-12-20: OpenStreetMap names the long ridge line from the North Star bottom past the tops of Glades #1 to #3 \"Gent's Ridge\" (way 423526666); the resort's 2026-27 map draws that ridge as Gentlemen's Ridge and Gent's Ridge as the short run below Glade #3 (way 423966025, kept). OpenStreetMap's \"Sunrise\" (way 1049271292) is the run the map and the resort's grooming list call Sunrise/Sunset.",
- "extra_trails": [
-  {
-   "name": "Tower 7 Road",
-   "pts": [
-    [-106.82473, 39.18312],
-    [-106.8246, 39.18293],
-    [-106.8244, 39.18281],
-    [-106.82414, 39.18276],
-    [-106.82393, 39.18274],
-    [-106.82367, 39.1827],
-    [-106.82336, 39.18267],
-    [-106.82307, 39.18264],
-    [-106.82291, 39.18262],
-    [-106.82257, 39.1826],
-    [-106.82227, 39.1826],
-    [-106.82204, 39.18254],
-    [-106.82183, 39.18241],
-    [-106.82163, 39.18236],
-    [-106.82138, 39.18237],
-    [-106.82111, 39.1824],
-    [-106.82087, 39.18241],
-    [-106.82062, 39.18241],
-    [-106.82044, 39.1825],
-    [-106.82029, 39.18271],
-    [-106.82014, 39.1829],
-    [-106.82, 39.18305],
-    [-106.81981, 39.18321],
-    [-106.81958, 39.18329],
-    [-106.81933, 39.18337],
-    [-106.81912, 39.18341]
-   ],
-   "why": "2026-12-20: on the resort's 2026-27 map and its grooming list (blue); the map draws it along the road from the Corkscrew bottoms east to Little Nell, which OpenStreetMap carries as the lower end of Summer Road, so it is drawn on that line"
-  },
-  {
-   "name": "Beattie Way",
-   "pts": [
-    [-106.82524, 39.18178],
-    [-106.82522, 39.18194],
-    [-106.82521, 39.18211],
-    [-106.82531, 39.18231],
-    [-106.82547, 39.18251],
-    [-106.82563, 39.18269],
-    [-106.82571, 39.1829],
-    [-106.82576, 39.18308],
-    [-106.82587, 39.18322],
-    [-106.82601, 39.18338],
-    [-106.82607, 39.18353],
-    [-106.82587, 39.18368],
-    [-106.82564, 39.18377]
-   ],
-   "why": "2026-12-20: on the resort's 2026-27 map and its grooming list (blue), the short run from the end of Tower Ten Road down to W 5th Ave east of Strawpile; OpenStreetMap carries it as the last stretch of Tower Ten Road, so it is drawn on that line"
-  }
- ],
  "separate_runs": [
   [
    "Strawpile",
@@ -132,8 +79,11 @@
   "trail:W 5th Ave (bottom) -> trail:Summer Road": "2026-12-20: OpenStreetMap's W 5th Ave stops 39 m short of the road it meets on the resort's 2026-27 map (the line on to Tower 7 Road and Little Nell)"
  },
  "split_ways": {
-  "423694111": [[-106.820629, 39.182406], "", ""]
+  "423694111": [[-106.820629, 39.182406], "", ""],
+  "423694075": [[-106.82473, 39.18312], "Summer Road", "Tower 7 Road"],
+  "423694097": [[-106.82524, 39.18178], "Tower Ten Road", "Beattie Way"]
  },
+ "split_ways_note": "2026-12-24: the resort's map and list (blue) have Tower 7 Road, the road from the Corkscrew bottoms east to Little Nell, and Beattie Way, from the end of Tower Ten Road to W 5th Ave. OpenStreetMap carries them as the lower ends of Summer Road and Tower Ten Road, so the ends are cut off and named; before, both were to be drawn a second time on the same line. If OpenStreetMap draws a way uphill, the two names change places: Tower 7 Road ends at Little Nell (2495 m), Beattie Way at Summer Road (2564 m)",
  "drop_ways": {
   "1049271338": "Bell Glades: on neither the resort's 2026-27 trail map nor its own run list (aspensnowmass.com), read 2026-12-24, the map by two readers; the map draws no line or name there",
   "1049271340": "Keith Glen Glade: on neither the resort's 2026-27 trail map nor its own run list (aspensnowmass.com), read 2026-12-24, the map by two readers; the map draws no line or name there",
@@ -149,5 +99,13 @@
   "20423694111": "Schuss Gully below Tower 7 Road, inside the area marked \"Closed area\" on the resort's 2026-27 trail map (\"Homeowner access. No entry. Winter season 26.27\", aspensnowmass.com, read 2026-12-23), and listed closed in the resort's grooming feed the same day. Look again when the 2027-28 map is out"
  },
  "two_way_lifts": ["17117689"],
+ "way_tags": {
+  "17117679": {"aerialway:duration": "5"},
+  "908942216": {"aerialway:duration": "4"},
+  "17117689": {"aerialway:duration": "14"},
+  "451945806": {"aerialway:duration": "5"},
+  "130102108": {"aerialway:duration": "4"}
+ },
+ "way_tags_note": "ride times as on the resort's lift status page (aspensnowmass.com, read 2026-12-24): Ruthie's 5, Hero's 4, Silver Queen 14, Ajax Express 5, F.I.S. 4 minutes. Left out: Nell Bell, whose 5 minutes there stand beside a climb of 168 m, while the lift climbs 809 m",
  "two_way_lifts_note": "aspensnowmass.com, winter sightseeing 26 November 2026 to 18 April 2027, Silver Queen Gondola: 'Last ride down: 4:00pm'; read 2026-12-24"
 }
