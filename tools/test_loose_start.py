@@ -129,6 +129,9 @@ class Rejoin(unittest.TestCase):
         R = small_map()
         R["trails"].append({"name": "Closed", "osm": 3, "d": 0, "hide": True, "pts": [100, -90, 100, 300]})
         self.refused(R, "no usable way")
+        R = small_map()
+        R["trails"][0]["join"] = True   # a made-up join over steep ground is no run to start from
+        self.refused(R, "nothing reached")
 
 
 @unittest.skipUnless(build_data, "numpy, rasterio, shapely and pyproj are needed")
