@@ -32,7 +32,7 @@ from shapely.ops import substring
 import loose_start
 import official_ratings
 import rail_lifts
-from lift_tags import in_config, summer_ride, winter_oneway   # #662
+from lift_tags import in_config, ride_times, summer_ride, winter_oneway   # #662, #816
 from run_names import dkey as _dkey
 
 CELL = 14.0          # terrain grid spacing, metres
@@ -508,6 +508,7 @@ def main():
     # ---- lifts
     lift_out = []
     lift_ways = []
+    timed = []
     for wid, nd, t in lifts:
         pts = [loc(i) for i in nd]
         if elev(*pts[-1]) < elev(*pts[0]):
@@ -516,7 +517,6 @@ def main():
         line = LineString(pts)
         kind = LIFT_KINDS[t["aerialway"]]
         name = t.get("name") or {"carpet": "Magic carpet", "surface": "Surface lift"}.get(kind, "Lift")
-        speed = {"tram": 8.0, "gondola": 5.0, "chair": 2.4, "carpet": 0.8, "surface": 2.5, "train": 6.0, "funicular": 8.0}[kind]
         # stretches of a railway that run underground, as [from, to] distances along the line
         tunnel, acc = [], 0.0
         for a_, b_ in zip(nd, nd[1:]):
@@ -527,14 +527,12 @@ def main():
                 else:
                     tunnel.append([round(acc, 1), round(acc + d, 1)])
             acc += d
-        if "Express" in name:
-            speed = 5.0
-        dur = minutes(t["aerialway:duration"]) * 60 if minutes(t.get("aerialway:duration")) else line.length / speed
+        seats = int("".join(ch for ch in (t.get("aerialway:occupancy") or "0").split(";")[0] if ch.isdigit()) or 0)
         towers = [flat([loc(i)])  for i in nd[1:-1] if node_tags.get(i, {}).get("aerialway") == "pylon"]
         lift_out.append({
             "id": len(lift_out), "osm": int(wid) if str(wid).isdigit() else 0, "name": name, "kind": kind,
-            "seats": int("".join(ch for ch in (t.get("aerialway:occupancy") or "0").split(";")[0] if ch.isdigit()) or 0), "len": round(line.length),
-            "dur": round(dur), "bot": round(elev(*pts[0])), "top": round(elev(*pts[-1])),
+            "seats": seats, "len": round(line.length),
+            "dur": 0, "bot": round(elev(*pts[0])), "top": round(elev(*pts[-1])),
             # can be ridden in either direction (a lift linking two base areas): tagged in OSM, or listed in the resort config
             # "oneway=no" with "oneway:conditional=yes @ winter" is one-way in winter (Kappl's Alblittbahn), #662
             "both": (t.get("oneway") == "no" and not winter_oneway(t)) or in_config(cfg, "two_way_lifts", wid, name),
@@ -544,6 +542,13 @@ def main():
             "_line": line,
         })
         lift_ways.append(nd)
+        timed.append({"name": name, "kind": kind, "len": line.length, "ends": (pts[0], pts[-1]), "seats": seats,
+                      "style": SURFACE_STYLE.get(t["aerialway"]), "tag": t.get("aerialway:duration"),
+                      "ours": "aerialway:duration" in cfg.get("way_tags", {}).get(str(wid), {})})
+    for w in ride_times(timed):
+        print("  WARNING", w)
+    for L, x in zip(lift_out, timed):
+        L["dur"] = round(x["dur"])
 
     # ---- buildings
     from shapely.ops import unary_union
@@ -1555,17 +1560,6 @@ def coarse_elev(xs, ys, crs, Z=12):
     i, j = np.clip(fx.astype(int), 0, mosaic.shape[1] - 2), np.clip(fy.astype(int), 0, mosaic.shape[0] - 2)
     u, v = fx - i, fy - j
     return mosaic[j, i] * (1 - u) * (1 - v) + mosaic[j, i + 1] * u * (1 - v) + mosaic[j + 1, i] * (1 - u) * v + mosaic[j + 1, i + 1] * u * v
-
-
-def minutes(v):
-    """aerialway:duration is minutes, written 7, 7.5 or 8:30."""
-    try:
-        if v and ":" in v:
-            m, sec = v.split(":")[:2]
-            return float(m) + float(sec) / 60
-        return float(v) if v else 0
-    except ValueError:
-        return 0
 
 
 def report(G, edges, trails, lifts, pois):
