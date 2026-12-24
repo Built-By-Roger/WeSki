@@ -12,8 +12,8 @@
  },
  "feed": [],
  "ratings": {
-  "source": "Smugglers' Notch trail map (PDF supplied by the owner, 2026-11-17), label colours read by hand",
-  "fetched": "2026-11-17"
+  "source": "Smugglers' Notch trail map (PDF supplied by the owner, 2026-11-17), label colours read by hand; compared 2026-12-24 with the trail list on Smugglers' Notch's own site (www.smuggs.com/conditions/winter-report/)",
+  "fetched": "2026-12-24"
  },
  "osm": {
   "built": "2026-11-23"
@@ -26,8 +26,8 @@
   "source": "naip"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-24",
+  "note": "Levels compared run by run with the trail list on Smugglers' Notch's own site (www.smuggs.com/conditions/winter-report/): no level changed, six marks off."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

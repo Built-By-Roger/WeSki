@@ -12,8 +12,8 @@
  },
  "feed": [],
  "ratings": {
-  "source": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn interactive piste map (winter.intermaps.com, linked from saalbach.com)",
-  "fetched": "2026-11-18"
+  "source": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn's own printed piste map, winter 2026-27 (copy at skimap.org, map 43838), read 2026-12-22: every run number with the colour of its disc and line. It prints numbers and no run names: the names are OpenStreetMap's. Read twice, the second time by a reader who had not seen the first reading; both agree on all 155 numbers; compared 2026-12-24 with the resort's lifts and pistes page (www.saalbach.com/de/live-info/lifte-und-pisten, 138 numbered pistes)",
+  "fetched": "2026-12-24"
  },
  "osm": {
   "built": "2026-11-23"
@@ -26,8 +26,8 @@
   "source": "at"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-24",
+  "note": "Levels compared run by run with the resort's lifts and pistes page (www.saalbach.com/de/live-info/lifte-und-pisten, 138 numbered pistes): nothing too easy; a few pieces stay harder than the list."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

@@ -1,6 +1,6 @@
 {
- "source": "Granite Peak 2025 trail map (VistaMap), the resort's own PDF at skigranitepeak.com/mountain-info/trail-map-mountain-stats (file dated 2025-09-30), rendered at 110 dpi and read by hand in crops on 2026-12-22: every run's rating matches the earlier read of the same map",
- "fetched": "2026-12-22",
+ "source": "Granite Peak 2025 trail map (VistaMap), the resort's own PDF at skigranitepeak.com/mountain-info/trail-map-mountain-stats (file dated 2025-09-30), rendered at 110 dpi and read by hand in crops on 2026-12-22: every run's rating matches the earlier read of the same map; compared 2026-12-24 with the trail list on Granite Peak's own Mountain Report page (www.skigranitepeak.com/mountain-info/mountain-report, 65 entries)",
+ "fetched": "2026-12-24",
  "runs": {
   "Adios": 0,
   "Berg's Boundary": 2,
@@ -18,7 +18,7 @@
   "Elk Run": 2,
   "Enchanted Forest": 0,
   "Exhibition": 2,
-  "Hawk's Ridge": 1,
+  "Hawk's Ridge": 2,
   "High Traverse": 2,
   "Hot Cocoa": 0,
   "Idle Wild": 2,
@@ -95,5 +95,17 @@
  "note": "Second look on enlarged tiles for the runs read easier than OpenStreetMap: Hawk's Ridge has a blue square, Slalom a single diamond.",
  "unconfirmed": {
   "1063294396": "not on the resort's 2025 trail map; the current map is on another host (mountain.live), not read (2026-12-24)"
- }
+ },
+ "list_check": "2026-12-24: every shown run compared with the trail list on Granite Peak's own Mountain Report page (www.skigranitepeak.com/mountain-info/mountain-report, 65 entries). Result: 65 entries; Hawks Ridge raised.",
+ "changes": [
+  {
+   "run": "Hawks Ridge",
+   "way": 730917519,
+   "from": 1,
+   "to": 2,
+   "source": "the trail list on Granite Peak's own Mountain Report page (www.skigranitepeak.com/mountain-info/mountain-report, 65 entries), read 2026-12-24: Advanced; the resort's printed map shows it one level easier: the harder counts",
+   "date": "2026-12-24",
+   "method": "list"
+  }
+ ]
 }

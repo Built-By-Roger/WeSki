@@ -1,6 +1,6 @@
 {
- "source": "Dodge Ridge's own trail map (dodgeridge.com/trail-maps, file of 2025-12-04), read by eye 2026-12-23; 69 of 69 runs agree with it. The rest from: Dodge Ridge 2025-26 trail map (skimap.org map 45899), read by hand with enlarged crops",
- "fetched": "2026-12-23",
+ "source": "Dodge Ridge's own trail map (dodgeridge.com/trail-maps, file of 2025-12-04), read by eye 2026-12-23; 69 of 69 runs agree with it. The rest from: Dodge Ridge 2025-26 trail map (skimap.org map 45899), read by hand with enlarged crops; compared 2026-12-24 with Dodge Ridge's trail status list (app.calipassresorts.com/embed/DR/status, the list shown on dodgeridge.com, 67 trails)",
+ "fetched": "2026-12-24",
  "runs": {
   "Alley Way": 1,
   "Amazing Grace": 1,
@@ -46,7 +46,7 @@
   "Lower Stagecoach": 1,
   "Mineshaft": 2,
   "Morningside": 1,
-  "Powder Keg": 2,
+  "Powder Keg": 3,
   "Quicksilver": 1,
   "Rocky's Road": 1,
   "Ry's Run": 1,
@@ -84,5 +84,17 @@
   "Triple Nugget"
  ],
  "lifts_source": "Dodge Ridge 2025-26 trail map (skimap.org map 45899): chairs and the T-bar named on the map; the three conveyors at the base are drawn without names",
- "runs_note": "Re-read 2026-12-22 against the 2025-26 trail map (skimap.org 45899) with a second independent read: every stored rating agrees. Fast Eddies and Morningside are on the map but have no line in OpenStreetMap, so they are not drawn."
+ "runs_note": "Re-read 2026-12-22 against the 2025-26 trail map (skimap.org 45899) with a second independent read: every stored rating agrees. Fast Eddies and Morningside are on the map but have no line in OpenStreetMap, so they are not drawn.",
+ "list_check": "2026-12-24: every shown run compared with Dodge Ridge's trail status list (app.calipassresorts.com/embed/DR/status, the list shown on dodgeridge.com, 67 trails). Result: 67 trails; Powder Keg raised.",
+ "changes": [
+  {
+   "run": "Powder Keg",
+   "way": 235515420,
+   "from": 2,
+   "to": 3,
+   "source": "Dodge Ridge's trail status list (app.calipassresorts.com/embed/DR/status, the list shown on dodgeridge.com, 67 trails), read 2026-12-24: double black; the resort's printed map shows it one level easier: the harder counts",
+   "date": "2026-12-24",
+   "method": "list"
+  }
+ ]
 }
