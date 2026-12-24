@@ -73,5 +73,6 @@
    "end": true,
    "why": "its only onward run (3) starts on the lift's line 53 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "rebuild_note": "2026-12-24: do not put a rebuild of this mountain live before the app release that knows getting off a lift partway (lift_unloading here; app v1.3.0 would only say to take the lift). See tools/bulk/after-release.md"
 }

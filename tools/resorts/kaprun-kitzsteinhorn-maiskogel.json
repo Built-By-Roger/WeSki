@@ -66,5 +66,6 @@
    "at": [12.73105, 47.267866],
    "why": "the resort's map prints \"Mittelstation Stanger 1.137 m\" on the gondola (kitzsteinhorn.at, read 2026-12-24)"
   }
- }
+ },
+ "rebuild_note": "2026-12-24: do not put a rebuild of this mountain live before the app release that knows getting off a lift partway (lift_unloading here; app v1.3.0 would only say to take the lift). See tools/bulk/after-release.md"
 }

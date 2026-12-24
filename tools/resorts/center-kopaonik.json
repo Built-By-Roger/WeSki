@@ -89,5 +89,6 @@
    "at": [20.842933, 43.294873],
    "why": "the resort's map draws two stations partway along gondola 15; this is the upper one, where black 15a and 19 begin (skijalistasrbije.rs, read 2026-12-24)"
   }
- }
+ },
+ "rebuild_note": "2026-12-24: do not put a rebuild of this mountain live before the app release that knows getting off a lift partway (lift_unloading here; app v1.3.0 would only say to take the lift). See tools/bulk/after-release.md"
 }

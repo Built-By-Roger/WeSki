@@ -182,7 +182,7 @@ would save a skier at least 8 minutes or 100 m on foot. A stop was added only wh
 | Hohenbogen (`hohenbogen`) | Hohenbogen-Sesselbahn (26481350) | 49.24005, 12.950466 | get on and off | the resort's map prints "Mittelstation" on chair A: red 7 and 8 end there, blue 9 and 11 begin there (hohenbogen.de, read 2026-12-24) | 71b67c967890 |
 | Kaprun - Kitzsteinhorn/Maiskogel (`kaprun-kitzsteinhorn-maiskogel`) | MK Maiskogelbahn (673539308) | 47.267866, 12.73105 | get on and off | the resort's map prints "Mittelstation Stanger 1.137 m" on the gondola (kitzsteinhorn.at, read 2026-12-24) | e6cda4c2f5ba |
 | Ski Center Kopaonik (`center-kopaonik`) | Brzeće-Mali karaman (828223514) | 43.294873, 20.842933 | get on and off | the resort's map draws two stations partway along gondola 15; this is the upper one, where black 15a and 19 begin (skijalistasrbije.rs, read 2026-12-24) | f6e59258aab1 |
-| Ski Juwel Alpbachtal-Wildschönau (`juwel-alpbachtal-wildschonau`) | Pöglbahn (50594393) | 47.374609, 11.948746 | get off | the resort lists "Pöglbahn Mittelstation" as a stop of its own, W13 (skijuwel.com, read 2026-12-24) | 86169f9e983f |
+| Ski Juwel Alpbachtal-Wildschönau (`juwel-alpbachtal-wildschonau`) | Pöglbahn (50594393) | 47.374609, 11.948746 | get off | the resort lists "Pöglbahn Mittelstation" as a stop of its own, W13 (skijuwel.com, read 2026-12-24) | 2b21b423eaf2 |
 | Charmey (`charmey`) | TéléCharmey (28156424) | 46.622469, 7.188707 | get on and off | the resort lists "Télécabine - station intermédiaire" as open in its lift report (charmey.ch, read 2026-12-24) | f2dd5bad0725 |
 | Aletsch Arena (`aletsch-arena`) | Blausee (29330959) | 46.387977, 8.050426 | get off | the resort lists run 18a "Giltsteina von SB Blausee Mittelstation" (aletscharena.ch, read 2026-12-24) | 6a8a0ad56f3e |
 | Patscherkofel Ski (`patscherkofel`) | Patscherkofelbahn (485884144) | 47.211313, 11.441941 | get on | the resort lists the gondola as Sektion I and Sektion II; Familienabfahrt ends on its line where the line bends (patscherkofelbahn.at, read 2026-12-24) | e6b61bbc026d |
@@ -192,14 +192,18 @@ Trips between all lift stations and these runs were compared on the live map and
 lost. A few get longer; in the five looked at, the new way stays off a harder run, a climb or a walk; at Garmisch three trips from the middle station down to the
 Hausberg get 8 to 16 minutes longer for a green skier, because the ride up replaces a 36 m walk.
 
+A second reader, not told what we expect, read the resorts' maps on 2026-12-24. It found a station mark where our line has it on Aprica,
+Hohenbogen, Kaprun, Roccaraso and Scopello (whose map of 2026 prints "Intermedia"), and two unnamed marks on Kopaonik. **Garmisch, Patscherkofel, Sonnenkopf
+and Charmey stay out for now**, and their settings are not written: the reasons are in `after-release.md`.
+
 **Getting off partway must wait for an app release.** App v1.3.0 does not know it (it came with #688) and would tell the skier only to
 take the lift. Boarding partway is already used on a live map (Brigels). So there are two sets of copies: the full ones above, for after that
-release, and ones with boarding only, which may go live before it: Garmisch, Patscherkofel and Sonnenkopf as above; Aprica 08c81ea87401,
-Kopaonik d7963ac6b8d4, Charmey 00b17e059faf, Hohenbogen efef866c821f, Kaprun 9c083ea4534b, Roccaraso 036b0fccaa06, Scopello 38c7e9251370.
+release, and ones with boarding only, which may go live before it: Aprica 08c81ea87401,
+Kopaonik d7963ac6b8d4, Hohenbogen efef866c821f, Kaprun 9c083ea4534b, Roccaraso 036b0fccaa06, Scopello 38c7e9251370.
 v1.3.0 counts the whole ride time for a lift boarded partway. Aletsch and Juwel are for getting off only, so they wait. **A rebuild from
-these settings has both, so it must not go live before that release either.**
+these settings has both, so it must not go live before that release either.** The list of copies that wait is `after-release.md`.
 
-How sure: Sonnenkopf and Patscherkofel have the station by the resort's own words, its place only from our lines.
+How sure: Sonnenkopf, Patscherkofel and Charmey have the station by the resort's own words, its place only from our lines.
 
 Still open, with the stop likely but not shown by a source we may read:
 

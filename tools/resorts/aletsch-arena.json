@@ -159,5 +159,6 @@
    "at": [8.050426, 46.387977],
    "why": "the resort lists run 18a \"Giltsteina von SB Blausee Mittelstation\" (aletscharena.ch, read 2026-12-24)"
   }
- }
+ },
+ "rebuild_note": "2026-12-24: do not put a rebuild of this mountain live before the app release that knows getting off a lift partway (lift_unloading here; app v1.3.0 would only say to take the lift). See tools/bulk/after-release.md"
 }
