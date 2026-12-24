@@ -1,0 +1,51 @@
+{
+ "source": "the resort's piste map (alpinkart, aurdal.no), read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Ruudløypa": 3,
+  "S-løypa": 2,
+  "Kneika": 2,
+  "Brøtaløypa": 3,
+  "Vardinløypa": 0,
+  "Cruiser løypa": 0
+ },
+ "way_ratings": {
+  "661472726": 1,
+  "661472728": 1,
+  "661472734": 2,
+  "661472738": 1,
+  "1013476085": 1
+ },
+ "way_ratings_note": "Vardinløypa is 4, green; Kneika 5, red; S-løypa 6, red; Turisten 3, blue above and red below; Cruiser 9, green; 661472726 the blue shortcut and 661472728 the blue way out. 1013476085 is Fjellstølløypa at the Fjellstølheisen, blue (read by two readers, the second blind), green on live. Ruudløypa is 8 and Brøtaløypa 7: black on the map, off-piste yellow on live. 40530477 and 626260888 are not clearly on the map: not read.",
+ "not_on_map_note": "Fjellparkløypa (red) and Danebuløypa (green) at the Fjellstølheisen and the children's runs 1, 2 and 12 are not on our map.",
+ "changes": [
+  {
+   "run": "",
+   "way": "1013476085",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's piste map (alpinkart, aurdal.no)",
+   "date": "2026-12-24",
+   "method": "By place, read by two readers, the second blind: blue is on this side of the lift, red on the other"
+  },
+  {
+   "run": "Ruudløypa",
+   "way": "661472727",
+   "from": 4,
+   "to": 3,
+   "source": "the resort's piste map (alpinkart, aurdal.no)",
+   "date": "2026-12-24",
+   "method": "By place, read by two readers, the second blind. Prepared for the rebuild; the live map still shows the harder sign"
+  },
+  {
+   "run": "Brøtaløypa",
+   "way": "661472732",
+   "from": 4,
+   "to": 3,
+   "source": "the resort's piste map (alpinkart, aurdal.no)",
+   "date": "2026-12-24",
+   "method": "By place, read by two readers, the second blind. Prepared for the rebuild; the live map still shows the harder sign"
+  }
+ ]
+}

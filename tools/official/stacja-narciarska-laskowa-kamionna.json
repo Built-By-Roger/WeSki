@@ -1,0 +1,54 @@
+{
+ "source": "the resort's plan (laskowa-ski.pl/plan-stacji-narciarskiej) and its typed list of runs with levels, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "158025459": 2,
+  "158025469": 2,
+  "158025477": 2,
+  "158025481": 1,
+  "158025483": 2,
+  "158025486": 2,
+  "158025491": 2,
+  "158025475": 2,
+  "158025476": 3,
+  "158025482": 2,
+  "158025493": 3
+ },
+ "way_ratings_note": "On the plan 1 is red with blue stretches, 2 and 3 are red, 4 is black; the list calls 1 and 3 medium, 2 easy, 4 hard. 158025491 is 3. 158025469 (blue on live) and 158025477 are the line between the Stokfisz lift and the chair, best fit 2: red, the harder, as a guess (read by two readers, the second blind: likely). 158025483 (green on live) starts at the Stokfisz top as 2 does: red as a guess. 158025481 (green on live) is the line next to the lift: blue if it is 1; no line there is green on the plan: blue as a guess. 158025459 is 1, blue on the plan for most of it, red on live: the harder kept. 158025486 the red link of 1, 158025475 and 158025482 its red end, 158025476 and 158025493 are 4.",
+ "unconfirmed": {
+  "158025469": "best fit 2 on the plan (red); the list calls 2 easy",
+  "158025483": "starts where 2 starts; 2 is red on the plan and easy in the list",
+  "158025481": "next to the lift, where the plan has blue 1 on the other side"
+ },
+ "changes": [
+  {
+   "run": "",
+   "way": "158025469",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's plan (laskowa-ski.pl/plan-stacji-narciarskiej)",
+   "date": "2026-12-24",
+   "method": "By place, read by two readers, the second blind (likely); plan and list disagree on 2: the harder"
+  },
+  {
+   "run": "",
+   "way": "158025483",
+   "from": 0,
+   "to": 2,
+   "source": "the resort's plan (laskowa-ski.pl/plan-stacji-narciarskiej)",
+   "date": "2026-12-24",
+   "method": "By place, read by two readers, the second blind (unclear): the harder, as a guess"
+  },
+  {
+   "run": "",
+   "way": "158025481",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's plan (laskowa-ski.pl/plan-stacji-narciarskiej)",
+   "date": "2026-12-24",
+   "method": "By place, read by two readers, the second blind (unclear): no green line there"
+  }
+ ]
+}

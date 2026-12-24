@@ -1,0 +1,14 @@
+{
+ "source": "the resort's typed list of runs with levels, lengths and drops on skiopalisko.sk, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Galička": 2,
+  "Fajka": 1,
+  "Stará": 2,
+  "Žuvačka": 0
+ },
+ "way_ratings": {},
+ "way_ratings_note": "Galička and Stará medium, Fajka easy, as on live. 314196059 (289 m, 40 m of drop, at the P300) is the list's Kücbiel (292 m, 46 m, easy). The link 211675644 is not in the list: not read.",
+ "changes": []
+}
