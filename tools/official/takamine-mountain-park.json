@@ -1,0 +1,30 @@
+{
+ "source": "the resort's own course map with its table of courses, www.asama2000.com, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "503432036": 3,
+  "503432037": 3,
+  "503432038": 2,
+  "503432041": 0,
+  "503432042": 0,
+  "503432039": 2,
+  "503432040": 3,
+  "503432043": 0,
+  "503432044": 0
+ },
+ "way_ratings_note": "read by place on a true plan by two readers, the second blind. 503432036 = 5 PANORAMA 中・上級, lower part; 503432037 = 5 PANORAMA, upper part; 503432038 = 4 CENTRAL 中級; 503432042 = 2 SUNSHINE 初級; 503432039 = 3 ANTELOPE 中級; 503432040 = 6 DIVING 上級; 503432044 = 1 BEGINNERS 初級. 503432041 and 503432043 are connecting courses (連絡コース, light blue, no level); they keep the green they have",
+ "runs_note": "Every course of the resort's table is on our map; ours have no names, so they are listed by way",
+ "changes": [
+  {
+   "run": "",
+   "way": "503432036",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own course map with its table of courses, www.asama2000.com, read 2026-12-24; robots.txt open",
+   "date": "2026-12-24",
+   "method": "lower part of 5 PANORAMA, 中・上級 in the resort's table for the whole course, black by our rule for Japan. The map draws the course black in its upper half and red below; the colour changes on this line, not at a junction, and its first 150 m are its steepest"
+  }
+ ]
+}

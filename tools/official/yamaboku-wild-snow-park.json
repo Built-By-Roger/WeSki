@@ -1,0 +1,10 @@
+{
+ "source": "the resort's own course map and list of courses A to S, yamaboku.co.jp, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "partial": "the map draws the courses in four colours, yellow-green, yellow, red and purple, without a legend, and the list gives a level for few of them, so no level is taken from it. In that order the colours agree with ours, or ours is harder (C). S, Q and M are missing on ours",
+ "runs": {},
+ "way_ratings": {},
+ "way_ratings_note": "read by place on a true plan by two readers, the second blind. By letter: O = 164652881, P = 502985442, H = 502985443, G = 502985444, F = 502985445, E = 502985447, L = 503030618, A = 503030624, B = 503030625, K = 503030617, J = 503030619, I = 503030620, D = 1562519538, N = 503030616, C = 503030623, 503030621 and 503030622. The list calls L a course for 上級者 and gives I and J 38 degrees",
+ "changes": []
+}

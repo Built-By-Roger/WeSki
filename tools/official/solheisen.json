@@ -1,0 +1,17 @@
+{
+ "source": "the resort's own piste map, hemsedal.com, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "partial": "605718584 (3 Holstein, black and then red) and 605718587 (4 Kvittingane, black) are black on the map and keep the harder level they have (ski route). 605718581 is part of the green run 6 on the map and a blue guess on ours; it keeps the blue. Four short links (605718578, 605718579, 605718580, 1154634949) are not drawn. Run 5, green, at the Barneheisen is missing on ours",
+ "runs": {},
+ "way_ratings": {
+  "605718583": 1,
+  "605718585": 2,
+  "605718586": 0,
+  "605718588": 0,
+  "605718589": 0,
+  "605718590": 1
+ },
+ "way_ratings_note": "read by place on a true plan by two readers, the second blind. 605718583 = 2; 605718585 = 3; 605718586 = 1; 605718588 = 1; 605718589 = 6; 605718590 = 2",
+ "changes": []
+}

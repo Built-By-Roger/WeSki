@@ -2,15 +2,30 @@
  "source": "the resort's own piste map (https://www.saas-fee.ch/en/winter-in-the-saas-valley/piste-map, the plan shown there, drawn 2023-24), read 2026-12-24; robots.txt open",
  "fetched": "2026-12-24",
  "scheme": "colour",
- "partial": "the Furggu runs, by place; the other runs agree with the plan, but were not entered one by one",
+ "partial": "short links and variants are not drawn or have no sure line, and keep the level they have: 127871366, 244912214, 127879460, 779858967, 779858970, 949314831, 1229041601, 1229041602, 1242804749, 482082754, 1473714884. The upper part of 482082754 may be red 1 or blue 3, and stays red",
  "runs": {},
  "way_ratings": {
   "1241739438": 2,
   "482082757": 2,
   "1473714883": 2,
-  "482082756": 3
+  "482082756": 3,
+  "127879464": 1,
+  "482082755": 2,
+  "482082761": 1,
+  "669293973": 2,
+  "1241741241": 1,
+  "1242804751": 2,
+  "482082753": 2,
+  "482082759": 1,
+  "482082760": 1,
+  "779858966": 1,
+  "779858968": 2,
+  "779858969": 2,
+  "1432315717": 1,
+  "1473714885": 1,
+  "482082758": 2
  },
- "way_ratings_note": "Furggu is red on the plan and only the steep piece 482082756 is black. The resort's list of open lifts and runs calls every slope in the valley medium: not used as a rating. Missing on ours: the second small lift beside run 4",
+ "way_ratings_note": "By place on a true plan by two readers, the second blind: 1 = 482082758, 2 = the Furggu runs, 3 = 482082761 (Mittelwald), 4 = 482082759, 482082760, 1473714885, 5 = 779858968 and 779858969, 6 = 1242804751 and 482082753, 7 = 779858966. Furggu is red on the plan and only the steep piece 482082756 is black. The resort's list of open lifts and runs calls every slope in the valley medium: not used as a rating. Missing on ours: the second small lift beside run 4",
  "changes": [
   {
    "run": "Furggu",
