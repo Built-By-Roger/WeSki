@@ -75,7 +75,7 @@ Order: the most used mountains first (`hand-check-priority.md`), then by metres 
 | 58 | Rinerhorn (`rinerhorn`) | 2 | 2091 | no name 51566882 blue 1291 not listed; no name 1556495837 red 800 not listed | 2026-12-24: 11b raised to red, 2 Rieder Talabfahrt blue, 12 Meder raised to yellow |
 | 59 | Pine Creek (`pine-creek`) | 5 | 2005 | Jenny's Trail 717935178 blue 976 not listed; no name 717935176 green 334 not listed; no name 717935177 green 256 not listed; no name 1011073360 blue 223 not listed; Chubby's Trail 717935175 green 216 not listed | 2026-12-24: site refuses us, stay |
 | 60 | Kals-Matrei (`kals-matrei`) | 6 | 1883 | no name 1576742379 red 652 not listed; no name 728369875 red 592 not listed; no name 31184995 red 200 not listed; no name 31185047 blue 200 not listed; no name 228308370 blue 125 not listed; no name 31185505 red 114 not listed | 2026-12-24: 728369875 and 1576742379 are blue: red guess → blue, mark off; the short pieces stay |
-| 61 | Pajarito Mountain (`pajarito-mountain`) | 9 | 1796 | no name 1132083209 green 261 not listed; no name 1183349095 blue 232 not listed; no name 1122186316 blue 230 not listed; no name 1122186320 black 207 not listed; no name 1183349094 blue 197 not listed; no name 1122186317 black 192 not listed; no name 1122022715 black 185 not listed; no name 1132083208 blue 159 not listed; no name 986740406 blue 133 not listed |  |
+| 61 | Pajarito Mountain (`pajarito-mountain`) | 9 | 1796 | no name 1132083209 green 261 not listed; no name 1183349095 blue 232 not listed; no name 1122186316 blue 230 not listed; no name 1122186320 black 207 not listed; no name 1183349094 blue 197 not listed; no name 1122186317 black 192 not listed; no name 1122022715 black 185 not listed; no name 1132083208 blue 159 not listed; no name 986740406 blue 133 not listed | 2026-12-24: 1183349094: two readers differ (blue or green), stays; the others not drawn, or not certain |
 | 62 | Ski Juwel Alpbachtal-Wildschönau (`juwel-alpbachtal-wildschonau`) | 1 | 1555 | no name 53375734 red 1555 not listed | 2026-12-24: blue 47b, mark off; Baumgarten is ski route 66 (was red); copy sent |
 | 63 | Ski Center Kopaonik (`center-kopaonik`) | 4 | 1544 | no name 727157699 blue 421 not listed; no name 727138473 blue 404 not listed; no name 727157710 blue 362 not listed; no name 727157697 blue 357 not listed | 2026-12-24: 3 marks off, blue; 727157699 is drawn black: blue guess → black, mark off |
 | 64 | Pejo 3000 (`pejo-3000`) | 1 | 1543 | Collegamento Covel - Peio 245473890 blue 1543 | 2026-12-24: number 10: mark off, blue |
@@ -148,7 +148,7 @@ Order: the most used mountains first (`hand-check-priority.md`), then by metres 
 | 131 | Spieljoch - Fügen (`spieljoch-fugen`) | 1 | 331 | no name 1387348455 black 331 not listed | 2026-12-24: map only as an Intermaps frame, stays |
 | 132 | ChangBaiShan International (`changbaishan-international`) | 2 | 326 | no name 669503556 blue 223 not listed; no name 1314278308 blue 103 not listed |  |
 | 133 | Granite Peak (`granite-peak`) | 1 | 315 | Buffett's Pass 1063294396 green 315 not listed | 2026-12-24: not on the 2025 map, stays |
-| 134 | Blue Mountain (`blue-mountain-ontario`) | 1 | 310 | no name 1040653931 green 310 not listed |  |
+| 134 | Blue Mountain (`blue-mountain-ontario`) | 1 | 310 | no name 1040653931 green 310 not listed | 2026-12-24: not drawn on the resort's map (two readers), stays |
 | 135 | Gunstock Recreation Area (`gunstock-recreation`) | 2 | 302 | no name 1230197291 green 186 not listed; no name 1230197286 black 116 not listed |  |
 | 136 | Aramón Cerler (`aramon-cerler`) | 2 | 295 | no name 1580010775 red 154 not listed; no name 1290235190 blue 141 not listed |  |
 | 137 | Christmas Mountain (`christmas-mountain`) | 1 | 294 | Jim's Jump 1446639565 blue 294 not listed | 2026-12-24: no site of the resort answered, stays |
@@ -157,10 +157,10 @@ Order: the most used mountains first (`hand-check-priority.md`), then by metres 
 | 140 | Bormio Ski (`bormio`) | 2 | 282 | no name 1135764521 red 181 not listed; Skiweg Palo 2 1595782821 red 101 not listed |  |
 | 141 | The Remarkables (`the-remarkables`) | 1 | 268 | no name 1300637875 blue 268 not listed | 2026-12-24: 1300637875 blue confirmed (Upper White Water), mark off |
 | 142 | Björkliden (`bjorkliden`) | 1 | 266 | no name 691077393 red 266 not listed | 2026-12-24: blue (8 Himlabacken), mark off; copy sent; the fun park has no level |
-| 143 | Le Lioran (`le-lioran`) | 1 | 266 | Stade 83832184 blue 266 not listed |  |
+| 143 | Le Lioran (`le-lioran`) | 1 | 266 | Stade 83832184 blue 266 not listed | 2026-12-24: Stade is blue (piste bulletin and piste map 2025-26), mark off, copy 771622272bb9 |
 | 144 | Deer Mountain Village (`deer-mountain-village`) | 1 | 261 | Racer's Cliff 1214151707 black 261 | 2026-12-24: mark off (black) |
 | 145 | Buchensteinwand (Pillersee) (`buchensteinwand-pillersee`) | 1 | 259 | no name 1246465276 blue 259 | 2026-12-24: not drawn on the resort's map, stays |
-| 146 | Les Monts d'Olmes (`les-monts-d-olmes`) | 1 | 259 | no name 1360448051 blue 259 not listed |  |
+| 146 | Les Monts d'Olmes (`les-monts-d-olmes`) | 1 | 259 | no name 1360448051 blue 259 not listed | 2026-12-24: two readers differ (green or not drawn), stays |
 | 147 | Fjätervålen (`fjatervalen`) | 1 | 258 | Pulkabacke/Målgång 403385287 blue 258 not listed | 2026-12-24: a sledging hill, no level, stays |
 | 148 | Folgarida-Marilleva (`folgarida-marilleva`) | 1 | 257 | Snowpark Marilleva Val Panciana 907693542 red 257 not listed | 2026-12-24: fun park without a level on the map, stays |
 | 149 | Glencoe Mountain (`glencoe-mountain`) | 1 | 257 | no name 21043976 red 257 not listed | 2026-12-24: one red run drawn for our two lines, stay |

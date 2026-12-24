@@ -34,5 +34,8 @@
   "204099031": 2,
   "245533338": 2
  },
- "way_ratings_note": "204099031, 245533338: matched by place, not by name, to the resort's own map or list; the reason is in the notes of this file, source and date as above."
+ "way_ratings_note": "204099031, 245533338: matched by place, not by name, to the resort's own map or list; the reason is in the notes of this file, source and date as above.",
+ "unconfirmed": {
+  "1360448051": "not settled: read twice on the resort's own map (montsdolmes.ski), once as a part of the green Accès Fage-belle, once as not drawn; the mark stays (2026-12-24)"
+ }
 }
