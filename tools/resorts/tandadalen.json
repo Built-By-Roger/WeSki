@@ -56,5 +56,9 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "extra_trails": [
+  {"name": "Transportsträcka", "pts": [[13.018394, 61.175888], [13.018283, 61.176267], [13.018128, 61.176669], [13.017969, 61.177061]], "piece": true, "why": "132 m from way 1586458247, a little east of Kalvåsbacken, to the start of way 96941678: the resort's 2026-27 trail map (skistar.com) draws the transport run as one line there (read 2026-12-24). Leave out if OpenStreetMap has the piece"}
+ ],
+ "keep_traced": ["Transportsträcka"]
 }

@@ -120,5 +120,9 @@
   "30160804": "Stade Soleil",
   "264202382": "Stade Soleil"
  },
- "way_names_note": "2026-12-21, from the resort's 2026-27 map (Grand_Massif_Plan_2.pdf) and the Lumiplan bulletin: at Samoëns 1600 the blue OpenStreetMap names Soleil between Verosse and Marmotte is the map's moccand (bulletin CHEMIN A MOCCAND, blue; the map's soleil is the blue beside the Soleil drag), and the red OpenStreetMap names Stade beside the Soleil drag is the map's stade there (bulletin STADE SOLEIL, red); at Les Carroz the unnamed blue that leaves Blanchot down to the Plein Soleil drag is the map's pré-carré (bulletin PRE CARRE, blue)"
+ "way_names_note": "2026-12-21, from the resort's 2026-27 map (Grand_Massif_Plan_2.pdf) and the Lumiplan bulletin: at Samoëns 1600 the blue OpenStreetMap names Soleil between Verosse and Marmotte is the map's moccand (bulletin CHEMIN A MOCCAND, blue; the map's soleil is the blue beside the Soleil drag), and the red OpenStreetMap names Stade beside the Soleil drag is the map's stade there (bulletin STADE SOLEIL, red); at Les Carroz the unnamed blue that leaves Blanchot down to the Plein Soleil drag is the map's pré-carré (bulletin PRE CARRE, blue)",
+ "extra_trails": [
+  {"name": "Traversée Diamant Noir", "pts": [[6.706594, 45.985677], [6.706784, 45.985728], [6.70705, 45.985827], [6.707238, 45.985938], [6.70741, 45.986086]], "piece": true, "why": "78 m between ways 32860937 and 32860939: the resort's 2026-27 trail map draws the blue as one line from the Lindars Nord lift, above red Lapiaz (read 2026-12-24). Leave out if OpenStreetMap has the piece"}
+ ],
+ "keep_traced": ["Traversée Diamant Noir"]
 }
