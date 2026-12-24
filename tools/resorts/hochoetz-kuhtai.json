@@ -97,14 +97,6 @@
    ],
    "end": true,
    "why": "its only onward run (Schwarzmoos) starts on the lift's line 60 m before the end wheel; read from the lines only, not from the resort's map"
-  },
-  "23362773": {
-   "at": [
-    11.013545,
-    47.21454
-   ],
-   "end": true,
-   "why": "its only onward run (Sonnenlift Skiweg) starts on the lift's line 114 m before the end wheel; read from the lines only, not from the resort's map"
   }
  }
 }
