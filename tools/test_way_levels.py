@@ -96,7 +96,8 @@ class Rebuild(unittest.TestCase):
                              '</osm>')
         cfg = os.path.join(self.tmp, "cfg.json")
         put(cfg, {"id": RID, "scheme": "jp"})
-        put(self.offp, off)
+        if off is not None:
+            put(self.offp, off)
         r = subprocess.run([sys.executable, os.path.join(HERE, "build_zones.py"), cfg, osm, out],
                            capture_output=True, text=True)
         if fails:
@@ -113,6 +114,10 @@ class Rebuild(unittest.TestCase):
     def test_a_way_that_is_no_longer_on_the_map_stops_the_build(self):
         said = self.build(colour_list(way_levels={"1": 3, "99": 3}, way_levels_note=NOTE), fails=True)
         self.assertRegex(said, "way_levels.*99")
+
+    def test_an_expert_run_no_list_rates_is_black_with_the_hardest_level(self):
+        """#651: OpenStreetMap's "expert" alone, in Japan: drawn black like "advanced", but warned about above black."""
+        self.assertEqual(self.build(None), [(3, 3, None), (2, 3, None)])
 
     def test_without_it_the_list_lowers_the_tree_run(self):
         self.assertEqual(self.build(colour_list()), [(2, 3, True), (2, 3, True)])
