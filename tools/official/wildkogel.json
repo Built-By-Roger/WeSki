@@ -63,7 +63,8 @@
   "Peifferköpfl": "2 Pfeifferköpfl",
   "Wildkogelbahn Mitte - Neukichen Talabfahrt": "1a Wildkogelbahn Mitte - Neukirchen Talabfahrt",
   "Wilkogelbahn Berg - Gensbichlalm": "6a Wildkogelbahn Berg - Gensbichlalm",
-  "Wilkogelbahn Berg - Mitte": "1 Wildkogelbahn Berg - Mitte"
+  "Wilkogelbahn Berg - Mitte": "1 Wildkogelbahn Berg - Mitte",
+  "Pfeifferköpfl (Route)": "32 Pfeiferköpfl"
  },
  "map_names_note": "OpenStreetMap spells these runs differently (map name: the resort's name); each pair checked by hand",
  "changes": [
@@ -75,6 +76,20 @@
    "source": "Shared stretch: OpenStreetMap now draws Pfeifferköpfl (the resort's black 2 Pfeifferköpfl, on its own list of pistes and on the 2025 panorama, skimap.org 41569) on the top 355 m of the blue 5 Autobahn, so the build gives that stretch the harder rating",
    "date": "2026-12-22",
    "method": "list"
+  },
+  {
+   "run": "Pfeifferköpfl (Route)",
+   "way": "48356197",
+   "from": 3,
+   "to": 4,
+   "source": "the resort's own list of open pistes with number, name and level (www.wildkogel-arena.at/de/bergbahnen-wildkogel/anlagen-pisten.html, 2026-12-24)",
+   "date": "2026-12-24",
+   "method": "by name: the list's only Skiroute at the Pfeifferköpfl is 32 Pfeiferköpfl; the live map said black and not on the resort's list"
   }
- ]
+ ],
+ "way_ratings": {
+  "48356197": 4
+ },
+ "way_ratings_note": "48356197 is the resort's ski route 32 Pfeiferköpfl.",
+ "source_check": "2026-12-24: every named or numbered run on the live map compared with the resort's own list of open pistes with number, name and level (www.wildkogel-arena.at/de/bergbahnen-wildkogel/anlagen-pisten.html, 2026-12-24). No run we show was easier than the list. The resort's own site shows its map only as an Intermaps frame (not read); the numbers with two levels stay as placed with the 2025 panorama."
 }
