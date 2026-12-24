@@ -137,8 +137,8 @@ All 3,080 trips between lift ends at each level, the gondola alone:
 
 - Green: skiers ride down on 253 trips, always to leave out harder ground. 181 trips take more than 5 minutes longer, 5.5 to 33 minutes,
   and all but two of them have 302 to 2,128 m less ground above the level. The two go from the top of Face Lift Express to High Five
-  Express: 60 minutes instead of 4, without the 614 m of black runs (Christmas Bowl, China Bowl) but with 1,410 m of blue instead of 1,024 m
-  above the level in all, so the metres grow while the hardest run falls from black to blue.
+  Express: 60 minutes instead of 4, without the 614 m of black runs (Christmas Bowl, China Bowl) but with about 1,140 m of blue
+  instead of 305 m (1,410 instead of 1,024 m above the level in all, joins included), so the metres grow while the hardest run falls from black to blue.
 - Blue: 47 trips more than 5 minutes longer, 8.3 to 13.7 minutes, all from the summit and all with 739 to 779 m less black (Cornice Bowl).
   On 83 of the 138 trips with a ride down the skier could have skied inside the level; the ride is the faster way there.
 - Black and expert: no trip more than 5 minutes longer. 52 and 19 trips ride down though a run is inside the level, because it is faster.
