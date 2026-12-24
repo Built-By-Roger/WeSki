@@ -17,8 +17,7 @@
  "way_ratings": {
   "932229745": 2,
   "932229744": 2,
-  "932229749": 2,
-  "932229750": 2
+  "932229749": 2
  },
  "changes": [
   {
@@ -49,11 +48,11 @@
    "method": "rule"
   }
  ],
- "way_ratings_note": "2026-12-23: Skiers Right T-bar 932229745 and 932229744, Thompson Run 932229749: OpenStreetMap gives one run name two levels here and the resort's list does not name it, so the easier piece takes the harder level until a resort source is found. The resort's site did not answer. 2026-12-24: Military 932229750 is 20 to 28 degrees for 500 m on our terrain, so black as a guess, although it was the last blue way back to Chair One. The resort's own site refuses automated readers, so no level from the resort was read.",
+ "way_ratings_note": "2026-12-23: Skiers Right T-bar 932229745 and 932229744, Thompson Run 932229749: OpenStreetMap gives one run name two levels here and the resort's list does not name it, so the easier piece takes the harder level until a resort source is found. The resort's site did not answer. 2026-12-24: Military 932229750 is 20 to 28 degrees for 500 m on our terrain, too steep for blue. It stays blue as a guess, which directions already count as black: black as a guess would count as double black and close the last way back to Chair One for black skiers. The resort's own site refuses automated readers.",
  "unconfirmed": {
   "932229745": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries",
   "932229744": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries",
   "932229749": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries",
-  "932229750": "20 to 28 degrees for 500 m on our terrain; no source we may read gives its level, so one level harder, as a guess"
+  "932229750": "20 to 28 degrees for 500 m on our terrain; no source we may read gives its level. Kept blue as a guess: directions count it as black"
  }
 }
