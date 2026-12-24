@@ -6,15 +6,16 @@ ratings files; offline, no resort map opened, nobody has checked that the ground
 
 | Verdict | Places |
 | --- | --- |
-| Real: a hike, a boot-pack, a cat area, a separate hill | 47 |
-| Nothing to do: the map already has a way with at most 25 m of climb, only longer than 300 m on foot | 11 |
-| Gap in our map | 17 |
-| Unclear: needs the resort's map or an extract | 16 |
+| Real: a hike, a boot-pack, a cat area, a separate hill | 51 |
+| Nothing to do: the map already has a way with at most 25 m of climb, only longer than 300 m on foot | 12 |
+| Gap in our map | 22 |
+| Unclear: needs the resort's map or an extract | 5 |
 | Hidden or closed on purpose | 6 |
+| To be hidden: a corrected copy waits | 1 |
 | Done: live | 4 |
 | Held by ne1 | 4 |
 
-So 17 of the 105 were gaps that the rule had hidden, and 16 more may be. The rows are 681 to 717 in `rebuild-queue.md`.
+So 22 of the 105 were gaps that the rule had hidden, and 5 more may be. Eleven that were unclear were settled on the resorts' own pages (last table). The rows are 681 to 717 in `rebuild-queue.md`.
 
 **Two maps corrected from this list,** live since 2026-12-24:
 
@@ -40,12 +41,12 @@ column were searched over the terrain, at most 18 degrees along the way, and may
 | 4 | `alta-snowbird` | East Castle 776839650, Castle Apron 776839654, Devil's Castle 776839655 | Devil's Castle ← lift Sugarloaf 137670512 | 301 m | +141 m | 37° | Real | hike up Devil's Castle |
 | 5 | `alta-snowbird` | Yellow Trail 776839657, East Greeley 776839658 | Yellow Trail ← High Traverse (Upper Level) 1335849268 | 77 m | +60 m | 43° | Real | boot-pack; the best way is 427 m, up 26 m, from Devil's Way, 1 m over the limit |
 | 6 | `alta-snowbird` | Eddie's High Nowhere 564198995 | Thirds 1593164407 | 72 m | +45 m | 49° | **Gap** | High Traverse (Upper Level) 1335849268, 178 m, up 23 m (today 45 m up): row 682 |
-| 7 | `arabba` | Antercrëp 24310342 | Padon A 923054921 | 145 m | +29 m | 17° | Unclear | starts at the Padon pass, 26 m above our nearest lift; likely reached from the Marmolada side, which our map does not draw. The rest of the run is reached: row 698 |
+| 7 | `arabba` | Antercrëp 24310342 | Padon A 923054921 | 145 m | +29 m | 17° | Nothing to do | the resort's map: run 7 starts at Passo Padon, where our lift 12 ends too; the first 146 m come from lift 13 (Padon), on the Marmolada side: row 698 |
 | 8 | `bridger-bowl` | Mundy's Bowl 1560020062, Slushman's Ravine 1560020063, Fingers 1560020064 | Mundy's Bowl ← lift Schlasman's 98247837 | 51 m | +25 m | 27° | With ne1 | held by ne1 |
 | 9 | `bridger-bowl` | Upper Sluice Box 810027784 | North Bowl Run 810027782 | 217 m | +138 m | 43° | With ne1 | held by ne1 |
 | 10 | `deer-valley` | Ontario Bowl 777199441, DT's Trees 9000000000 | DT's Trees ← Ontario Bowl 777199441 | 94 m | +26 m | 18° | **Gap** | Ontario 261611767, 279 m, up 5 m (today 40 m up): row 683 |
 | 11 | `heavenly` | Milky Way Bowl 313466629, Outer Limits 313466657, Boundary Chutes 313466516 and 5 more | Milky Way Bowl ← Skyline Trail 313466704 | 285 m | +56 m | 21° | **Gap** | Milky Way 1382406254, 395 to 440 m, up 3 to 9 m (today 71 m up); Milky Way Bowl itself is a real climb: row 684 |
-| 12 | `hiihtokeskus-himosvuori` | Länsiväylä 31743766 | Luoteisväylä 31743765 | 333 m | +79 m | 36° | Unclear | 545 m, up 8 m, from Luoteisväylä 31743765; the lower half is reached: row 699 |
+| 12 | `hiihtokeskus-himosvuori` | Länsiväylä 31743766 | Luoteisväylä 31743765 | 333 m | +79 m | 36° | Gap | starts at the top of lifts 5 and 6, which our map lacks with their slopes: row 699 |
 | 13 | `marmot-basin` | Cornice 756334428 | Thunder Bowl 756321048 | 126 m | +64 m | 34° | Real | short hike; the best way is 203 m, up 28 m, from Thunder Bowl |
 | 14 | `montgenevre` | 99 bis bassa 535060351, 99 tris 49419283, 99 535060350 and 1 more | 99 ← 99 Golf 396378586 | 206 m | +33 m | 22° | **Gap** | lifts of the Clavière side are missing, e.g. Col Boeuf 189264389: row 685 |
 | 15 | `mt-hood-skibowl` | The Chutes (2) 1298702810, The Chutes 1299124513 | The Chutes (2) ← West Boundary 955936750 | 61 m | +34 m | 44° | Done | live since 2026-12-24: 180 m from Tom Dick Bowl (3) 149478643, up 25 m, 12 degrees |
@@ -62,7 +63,7 @@ column were searched over the terrain, at most 18 degrees along the way, and may
 | 26 | `brundage` | Terminator 1297215870, South Nozzle 1370888374, North Nozzle 1370888375 | South Nozzle ← Goat Trail 767376800 | 117 m | +77 m | 43° | **Gap** | Main Street 320445543, 373 m, up 15 m (today 75 m up): row 687 |
 | 27 | `charlotte-pass` | Guthries Chutes 1504394294 | Lenny's Leap 696795540 | 119 m | +57 m | 31° | Real | hike |
 | 28 | `cherry-peak` | Half the Work 1543293809 | Koop 1543291431 | 370 m | +203 m | 44° | Real | hike ("Worth the Work" on the way up) |
-| 29 | `didveli` | Panorama 1 1476597708 | Deka 368666538 | 354 m | +157 m | 30° | Unclear | 152 m above the run Deka, but open on the operator's list: a lift is probably missing: row 700 |
+| 29 | `didveli` | Panorama 1 1476597708 | Deka 368666538 | 354 m | +157 m | 30° | Gap | the operator's page has the Panorama funicular, from the top of Deka to the start of this run; our map lacks it: row 700 |
 | 30 | `eaglecrest` | Vertigo 1010412996, Marmot 1010412997, Drifter 1010412998 and 1 more | Marmot ← Vertigo 1010412996 | 131 m | +44 m | 26° | **Gap** | Williwaw 450615805, 221 to 325 m, up 19 to 23 m (today 61 to 65 m up); East Bowl Chutes stay a climb of 28 m: row 691 |
 | 31 | `fernie-alpine` | Window Chute #2 1513226016 | Window Chute #1 1513226015 | 81 m | +33 m | 24° | **Gap** | Freeway 1513226012, 222 m, up 2 m: row 692 |
 | 32 | `keystone` | Tele Trees 1125539514, Wombat Chutes 1515400105 | Tele Trees ← Wombat Chutes 1125539513 | 290 m | +97 m | 25° | Nothing to do | long walk, hardly any climb |
@@ -88,7 +89,7 @@ column were searched over the terrain, at most 18 degrees along the way, and may
 | 52 | `aspen-snowmass` | Long Shot 556749595 | Bull Run 556749613 | 240 m | +63 m | 26° | Real | as 51 |
 | 53 | `black-mountain-of-maine` | Moxie 773909731 | unnamed 1443374095 | 220 m | +43 m | 18° | Real | hike above the Summit Lift, 54 m up, from the resort's map |
 | 54 | `black-mountain-of-maine` | Upper Bagaduce 773909732, Bagaduce 773909733, Wesserunsett 773909734 and 7 more | Upper Bagaduce ← Moxie 773909731 | 185 m | +32 m | 19° | Real | hangs on Moxie (53) |
-| 55 | `courchevel-meribel` | Ibex 1544604485 | lift Plan des Mains 23454752 | 148 m | +62 m | 27° | Unclear | official black run that starts 480 m below the top of Bouquetin: its upper piece is probably missing: row 701 |
+| 55 | `courchevel-meribel` | Ibex 1544604485 | lift Plan des Mains 23454752 | 148 m | +62 m | 27° | Gap | the resort's plan starts it at the top of Bouquetin: its upper piece is missing: row 701 |
 | 56 | `courchevel-meribel` | Roches Grises 53784875, Freeride Lab 53784876 | Roches Grises ← unnamed 1435647506 | 490 m | +171 m | 34° | Nothing to do | joined by hand already |
 | 57 | `crystal-mountain` | Double Ought's Right 1169790771 | Queens 127126798 | 335 m | +163 m | 39° | **Gap** | top of Chair 6 127126800, 341 m, downhill, 20 degrees in a straight line: row 693 |
 | 58 | `crystal-mountain` | Hamburger 1169790772, Campbell Basin 9000000000 | Hamburger ← Queens 127126798 | 377 m | +152 m | 39° | **Gap** | top of Chair 6 127126800, 596 m, no climb: row 693 |
@@ -98,14 +99,14 @@ column were searched over the terrain, at most 18 degrees along the way, and may
 | 62 | `grand-targhee` | Thunder Trees 1286452785 | Ermine 1213482269 | 349 m | +94 m | 19° | Real | reached by the gate route of the trail map |
 | 63 | `grand-targhee` | K-1 1286452774 | Teton Vista Traverse 327526148 | 286 m | +137 m | 29° | Nothing to do | joined after the trail map |
 | 64 | `gulmarg` | Gondola Bowl 1475183373 | unnamed 1479259458 | 305 m | +67 m | 23° | Real | walk of 305 m, up 29 m, from Gulmarg Gondola's top (G4) |
-| 65 | `killington` | Horn 1509284160, Old Vagabond 1509284161, Old Swirl 1509284162 and 1 more | Old Vagabond ← lift Ramshead Express Quad 32959813 | 256 m | +69 m | 23° | Unclear | 89 m above the Ramshead lift, and none of the four is on the resort's 2025-26 map or list: probably given-up runs: row 703 |
+| 65 | `killington` | Horn 1509284160, Old Vagabond 1509284161, Old Swirl 1509284162 and 1 more | Old Vagabond ← lift Ramshead Express Quad 32959813 | 256 m | +69 m | 23° | To be hidden | neither on the resort's 2026-27 map nor on its trail list; copy ready: row 703 |
 | 66 | `le-massif` | La Charlevoix (Haut) 198548305 | Accès A 198707360 | 90 m | +29 m | 28° | Real | short climb; only the first 84 m of the run are cut off |
 | 67 | `mammoth` | Wazoo 87219956, Dragons Back 87219957, Dragons Tail 87219958 and 4 more | Daves Run ← lift Panorama Gondola Upper 10897351 | 280 m | -19 m | 15° | **Gap** | top of Panorama Gondola Upper 10897351, 281 m, down 19 m, up 13 m, 15 degrees: row 695 |
 | 68 | `mammoth` | Kiwi Flat 87276353, Starr Chute 87276370 | Kiwi Flat ← Philippes 87276358 | 59 m | +27 m | 40° | Nothing to do | 339 m on foot, 21 m up |
-| 69 | `mt-bachelor` | The Moraine 1305506568 | Cliffhanger 160695439 | 278 m | +110 m | 31° | Unclear | 631 m, up 2 m, from Beverly Hills 209483176 (today 53 m up): row 704 |
-| 70 | `solitude` | Evening Star 618391942 | Summit Access East 1305992254 | 201 m | +98 m | 40° | Unclear | 253 m, up 30 m, from Back Door 618352217: row 705 |
-| 71 | `solitude` | Dead Tree 618578796, Barrett's Glade 1024649983, Scree slope 1024651016 and 1 more | Evergreen Chutes ← Solbright 618578232 | 140 m | +51 m | 44° | Unclear | as 70, on steep ground: row 705 |
-| 72 | `solitude` | Crystal Point 1125771406 | No Man's Land 1125771405 | 293 m | +163 m | 42° | Unclear | 897 m, up 19 m, from Woodlawn 618584850 (row 637) |
+| 69 | `mt-bachelor` | The Moraine 1305506568 | Cliffhanger 160695439 | 278 m | +110 m | 31° | Unclear | on the resort's list (black), so it stays; the way in is printed only on a map we may not open: row 704 |
+| 70 | `solitude` | Evening Star 618391942 | Summit Access East 1305992254 | 201 m | +98 m | 40° | Real | a boot pack from an access gate at the top of the Sunrise lift: row 705 |
+| 71 | `solitude` | Dead Tree 618578796, Barrett's Glade 1024649983, Scree slope 1024651016 and 1 more | Evergreen Chutes ← Solbright 618578232 | 140 m | +51 m | 44° | Real | expert ground: a traverse (Scree Slope) or the Evergreen Peak boot pack, through access gates: row 705 |
+| 72 | `solitude` | Crystal Point 1125771406 | No Man's Land 1125771405 | 293 m | +163 m | 42° | Real | expert ground below No Man's Land, no way in drawn to it (row 637) |
 | 73 | `tignes-val-disere` | Face de Bellevarde 228825845 | lift Marmottes Express 52116868 | 196 m | +111 m | 34° | Real | starts on the summit, a mapped path leads there |
 | 74 | `val-thorens` | Mont de la Chambre 104717498 | Boulevard de la Lance 98946672 | 309 m | +82 m | 27° | **Gap** | the lift Bruyères 2 is missing; only the top 295 m are cut off: row 696 |
 | 75 | `arapahoe-basin` | North Pole 778415629 | East Wall Traverse 403551012 | 261 m | +189 m | 41° | Real | East Wall hike on the resort's map (row 459) |
@@ -114,14 +115,14 @@ column were searched over the terrain, at most 18 degrees along the way, and may
 | 78 | `big-sky` | Deepwater Bowl 614048972 | Horseshoe 261280959 | 346 m | +238 m | 48° | Unclear | on the resort's list, no way in found: row 706 |
 | 79 | `big-sky` | Horseshoe Bowl 614048973, Upper A-Z Chutes 1366303379, Orbit 9000000000 and 1 more | Horseshoe Bowl ← Horseshoe 261280959 | 120 m | +81 m | 48° | Unclear | Horseshoe Bowl: 246 m, up 2 m, from Deepwater Bowl; the rest as 78: row 706 |
 | 80 | `big-sky` | DTM 1366303378 | unnamed 1461440209 | 74 m | +70 m | 48° | Unclear | as 78: row 706 |
-| 81 | `bluewood` | Vinter's Ridge 1282022970 | unnamed 1282016587 | 177 m | +89 m | 29° | Unclear | the resort prints the area; 89 m above Tamarack Trail: row 707 |
+| 81 | `bluewood` | Vinter's Ridge 1282022970 | unnamed 1282016587 | 177 m | +89 m | 29° | Real | printed as an area above Tamarack Trail, no run or lift drawn into its top: row 707 |
 | 82 | `breckenridge` | Breathless 1544936874, South col 776343587, Six Senses 776343586 and 17 more | Serenity Bowl ← Bliss 268512447 | 202 m | +84 m | 27° | Real | hike to Peak 6, already joined from Kensho |
 | 83 | `breckenridge` | Snow White 128952692, Wacky's Chute 1224658043, Zoot Chute 1224658044 and 1 more | Dwarves ← lake chutes 1389436190 | 150 m | +114 m | 46° | Hidden or closed | only over Crazy Ivan and Vertical Cornice, which are not on the resort's list. A way along the ridge: 336 m from Easy Street 128952695, down 3 m, up 23 m, 15 degrees: row 690 |
 | 84 | `guzet-neige` | Picou 1454416141 | – | – | – | – | Done | live since 2026-12-24 (#696) |
 | 85 | `jackson-hole` | Headwall Traverse 445015232, Moccasin 445028102, Greybull 445028103 and 9 more | Dayton Bowl ← Wide Open 445005195 | 264 m | +47 m | 24° | Real | Headwall hike |
 | 86 | `jackson-hole` | Coombs 445015706 | Cirque 1287532807 | 271 m | +98 m | 46° | Real | Headwall hike |
-| 87 | `june-mountain` | Carson 330816180, Lower Carson 330857233 | Carson ← The Face 330816201 | 227 m | +65 m | 33° | Unclear | 654 m, up 4 m, from Chalet 330857231 (today 77 m up): row 708 |
-| 88 | `june-mountain` | Carson 1056786421 | The Face 330816201 | 227 m | +65 m | 33° | Unclear | as 87: row 708 |
+| 87 | `june-mountain` | Carson 330816180, Lower Carson 330857233 | Carson ← The Face 330816201 | 227 m | +65 m | 33° | Gap | the resort's map has a shelf to it from the foot of Surprise, a run our map lacks: row 708 |
+| 88 | `june-mountain` | Carson 1056786421 | The Face 330816201 | 227 m | +65 m | 33° | Gap | as 87: row 708 |
 | 89 | `kicking-horse` | Feuz Bowl 870955525, Feuz Ski-Out 870955523 | Feuz Bowl ← Cloud Nine 48836251 | 93 m | +29 m | 22° | Real | best way 110 m, up 23 m, from My Blue Heaven; today's join climbs 29 m. Boot-pack |
 | 90 | `kicking-horse` | Crazy Legs 316623711, T2 North Ridge 870955531, Wild Card 1548178235 and 3 more | Unnecessary Roughness ← Golden Delicious 48836252 | 234 m | +75 m | 34° | **Gap** | Golden Delicious 48836252, 349 to 458 m, up 8 to 25 m (today 155 m up): row 697 |
 | 91 | `kicking-horse` | Glory 316623713, Rip the World 1482438570, Punter 1482438571 | Rip the World ← Milly Goat Traverse 316623720 | 94 m | +77 m | 41° | Real | ridge hike |
@@ -157,7 +158,7 @@ column were searched over the terrain, at most 18 degrees along the way, and may
 | `kaunertaler-gletscher` | Nörderjoch I 44800654 | 1,019 m | Main lift of four green runs. Only a walk of 383 m from the restaurant side led there. From the start of Murmel 60925594, where run 7 and Kanonenrohr meet it, it is 164 m, up 6 m, 5.5 degrees | **gap**: row 711 |
 | `les-deux-alpes` | Venosc 30483470 | 1,693 m | Village of Venosc | real |
 | `resort-heilongjiang-c1de4b` | Lift 1469591355 | 379 m | No road or village. Coral, Central Trail and Lilac pass 155 to 189 m away; a link from Central Trail 893821928 would be 189 m, up 20 m, 14 degrees. A neighbouring lift is marked "for training only" | unclear: row 712 |
-| `4-vallees-verbier-la-tzoumaz-nendaz-veys` | Lift 1357862813 | 471 m | Cable car at Champsec, 2.5 km from the nearest run; our settings already leave out a place label beside it, "Usine de Champsec" (usine = works) | road at the foot, but probably a works lift, not a ski lift: row 713 |
+| `4-vallees-verbier-la-tzoumaz-nendaz-veys` | Lift 1357862813 | 471 m | Cable car at Champsec, 2.5 km from the nearest run; our settings already leave out a place label beside it, "Usine de Champsec" (usine = works) | road at the foot; not among the lifts on the resort's own live list (24 December 2026), so probably a works lift. A second source is missing: row 713 |
 | `hassela` | Transportliften 660251976 | 459 m | Village road; the name says transport | real |
 | `orcieres-merlette` | Soleil 251501536 | 369 m | Holiday flats around the foot | real |
 | `big-sky` | Homer 773673148 | 426 m | On the resort's list with its neighbour Tweener 773673147, but no run within 600 m | missing run or private: row 714 |
@@ -169,3 +170,22 @@ column were searched over the terrain, at most 18 degrees along the way, and may
 | `sugar-bowl` | Village Tow 1197723308 | 348 m | Village | real |
 | `vercorin` | Chalais - Vercorin 48517321 | 1,640 m | Chalais in the valley | real |
 | `wildkogel` | Wildkogelbahn I 39209432 | 1,800 m | Neukirchen | real |
+
+## Read on the resorts' own pages (24 December 2026)
+
+Maps were read by two readers, the second without knowing the first result; they agree. robots.txt was read before each host.
+
+| Place | Source | What it shows |
+| --- | --- | --- |
+| Arabba, Antercrëp | map 2026-27, PDF of 7 October 2026, www.arabba.it | red run 7 from Passo Padon (tops of lifts 12 and 13) to the feet of lifts 11 and 12 |
+| Himos, Länsiväylä | the maps of the west and of the north and north-west slopes on himos.fi (files of December 2024 and November 2023, the ones its page shows) | 12 from the top of lifts 5 and 6 to the foot of 9 and 10; 13 from the top of 9 and 10 to the foot of 5 and 6, so our 13 ends where no lift is drawn |
+| Didveli, Panorama 1 | the operator's page, mta.ski/en/resorts/bakuriani | funicular "Panorama" from the top of Deka up to the start of Panorama 1 (expert); not confirmed as open |
+| Méribel, Ibex | plan-meribel.pdf and the live list, www.les3vallees.com | black, from the top of Bouquetin to the top of Plan des Mains |
+| Killington, Horn, Old Vagabond, Old Swirl, Old Timberline | KillingtonWinterTrailMap2627.pdf (7 October 2026) and the page lifts-and-trails-status, killington.com | none of the four on either; nothing is drawn above the Ramshead lift. Vagabond and Timberline (blue) are other runs |
+| Mt. Bachelor, The Moraine | trail list, api.mtbachelor.com | listed, "most difficult", closed that day; its map lies on a host closed to us |
+| Solitude, six runs | Solitude_Winter_Trail_Map_2627.pdf (23 October 2026) and the resort's feed (mtnpowder.com, 65) | all six on both. Evening Star: boot pack from the Sunrise lift. Scree Slope: traverse from a gate by Corner Chute. Evergreen Chutes, Barrett's Glade, Dead Tree: below the Evergreen Peak boot pack. Legend: "access to expert terrain only", "enter through open gate only" |
+| Bluewood, Vinter's Ridge | the map on bluewood.com (October 2025) | a name inside the area boundary, without a level |
+| June Mountain, Carson | map 26/27, PDF of 17 November 2026, www.junemountain.com | Upper Carson (double black) from a shelf at the foot of Surprise (blue), beside a hatched CLOSED AREA; Lower Carson black |
+| Lift at Champsec | live list of lifts, verbier4vallees.ch | Verbier, La Tzoumaz, Bruson and 4 Vallées: no lift at Champsec. No printed map found on the site; the interactive one is on a host closed to us |
+
+Not read: Crystal (61) and Big Sky (78 to 80), whose sites refuse us.
