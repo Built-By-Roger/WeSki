@@ -87,5 +87,9 @@
  "way_ratings": {
   "31342259": 2
  },
- "way_ratings_note": "31342259 is number 22, the valley run to Grindelwald: the report lists 22 in red (Grindel) and blue (Stählisboden - Mühlebach), so the whole line takes the harder, red, the colour it already has."
+ "way_ratings_note": "31342259 is number 22, the valley run to Grindelwald: the report lists 22 in red (Grindel) and blue (Stählisboden - Mühlebach), so the whole line takes the harder, red, the colour it already has.",
+ "unconfirmed": {
+  "1469798411": "not drawn on its own on the resort's winter map (maps.jungfrau.ch, winter/grindelwald-first): it lies beside run 13 (2026-12-24)",
+  "736234659": "the half-pipe has no level on the resort's winter map (maps.jungfrau.ch, winter/grindelwald-first) (2026-12-24)"
+ }
 }
