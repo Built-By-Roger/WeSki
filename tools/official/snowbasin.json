@@ -223,6 +223,15 @@
    "source": "Snowbasin mountain report, typed trail list (Lower Moose Mound: moderate); the 2025-26 trail map draws it blue, labelled LMM",
    "date": "2026-12-20",
    "method": "resort list"
+  },
+  {
+   "run": "Upper 119 (was 119)",
+   "way": "1316054940",
+   "from": 1,
+   "to": 2,
+   "source": "Snowbasin mountain report, typed trail list (Upper 119 advanced, 119 moderate), and the resort's 2025-26 winter trail map: 119 is blue only below Boardwalk, the line above it is the black Upper 119. Read again 2026-12-24",
+   "date": "2026-12-24",
+   "method": "resort list and map; made harder; read by one reader"
   }
  ],
  "confirm": {

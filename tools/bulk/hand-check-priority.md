@@ -19,18 +19,18 @@ independent of those checks. It records whether the published map has a resort r
 | Palisades Tahoe | 2026-12-15, tests pass; map not yet live; rebuilt 2026-12-20 with today's OpenStreetMap, aerial check done, tests pass; live (checked 2026-12-21: the live map matches it); full hand check again 2026-12-24, tests pass; corrected copy on the preview | 20 lift-building and staff-only places dropped; 29 runs the resort does not list gone with OpenStreetMap; Big Bend Bowl and SP Bowl reached along the ridge; Lower 40 Gullies lead to Subway; nothing moved on the photos (35 feed-only runs stay untraced) |
 | Mammoth Mountain | 2026-12-15, tests pass; live (checked 2026-12-19); full hand check again 2026-12-24, tests pass; corrected copy on the preview | Hemlock Bowl no longer climbs; one lift building dropped as a place (aerial check done 2026-12-19, nothing moved; Hackett's Highway checked 2026-12-20: on its own narrow cut, stays) |
 | Heavenly | 2026-12-15, tests pass; live (checked 2026-12-19); aerial check 2026-12-19, tests pass, live (checked 2026-12-20) | two lift-house places dropped; Sky Chute (traced) climb noted; Poma Trail moved onto its cut (aerial photo) |
-| Killington | 2026-12-15, tests pass; live (checked 2026-12-19) | one maintenance building dropped as a place; map otherwise unchanged (aerial check done 2026-12-19, nothing moved; Hackett's Highway checked 2026-12-20: on its own narrow cut, stays) |
-| Steamboat | 2026-12-15, tests pass; live (checked 2026-12-19); aerial check 2026-12-19, tests pass, live (checked 2026-12-20) | numbered townhome buildings dropped as places; Concentration moved onto its cut (aerial photo) |
-| Winter Park | 2026-12-15, tests pass; live (checked 2026-12-20); aerial check 2026-12-20, tests pass, live (checked 2026-12-20: the live map matches it) | Cirque Sled explained, Admin Building dropped; some lines re-drawn from OpenStreetMap; Lower Hughes, Over'N'Underwood and Coupler moved onto their cuts (aerial photo) |
-| Copper Mountain | 2026-12-15, tests pass; map unchanged; full check and aerial check 2026-12-21, tests pass; on the preview, not yet live; full hand check again 2026-12-24, tests pass; corrected copy on the preview | five non-place buildings dropped; Indian Ridge name kept (OpenStreetMap rename would have dropped Spillway); Ore-Deal and Endeavor moved onto their cuts (aerial photo) |
+| Killington | 2026-12-15, tests pass; live (checked 2026-12-19); full hand check again 2026-12-24, tests pass; live 2026-12-24 | one maintenance building dropped as a place; map otherwise unchanged (aerial check done 2026-12-19, nothing moved; Hackett's Highway checked 2026-12-20: on its own narrow cut, stays) |
+| Steamboat | 2026-12-15, tests pass; live (checked 2026-12-19); aerial check 2026-12-19, tests pass, live (checked 2026-12-20); full hand check again 2026-12-24, tests pass; live 2026-12-24 | numbered townhome buildings dropped as places; Concentration moved onto its cut (aerial photo) |
+| Winter Park | 2026-12-15, tests pass; live (checked 2026-12-20); aerial check 2026-12-20, tests pass, live (checked 2026-12-20: the live map matches it); full hand check again 2026-12-24, tests pass; live 2026-12-24 | Cirque Sled explained, Admin Building dropped; some lines re-drawn from OpenStreetMap; Lower Hughes, Over'N'Underwood and Coupler moved onto their cuts (aerial photo) |
+| Copper Mountain | 2026-12-15, tests pass; map unchanged; full check and aerial check 2026-12-21, tests pass; full hand check again 2026-12-24, tests pass; live 2026-12-24 | five non-place buildings dropped; Indian Ridge name kept (OpenStreetMap rename would have dropped Spillway); Ore-Deal and Endeavor moved onto their cuts (aerial photo) |
 | Jackson Hole | 2026-12-15, tests pass; full check and aerial check 2026-12-21, tests pass; live (checked 2026-12-24); full hand check again 2026-12-24 (#809), tests pass; corrected copy on the preview, not yet live | condo blocks and facility buildings dropped as places; Teewinot Face added; U.P. Connection kept apart from Tram Line as the trail map shows; Eagle's Rest and Wide Open moved onto their cuts (aerial photo); 12-24: double blue runs as the resort lists them, four runs no longer too hard, Lower Gros Ventre, Lower Moran and Lower Sundance as runs of their own, tram and Sweetwater also down, summit height right |
 | Big Sky | 2026-12-15, tests pass; full check and aerial check 2026-12-22, tests pass; on the preview, not yet live | private Yellowstone Club runs and three lifts no longer drawn; four residences dropped; Class 5, Class 6, Final Final, Half Moon and Oxbow added; Beargrass rated; Mule Skinner moved onto its cut (aerial photo) |
-| Alta – Snowbird | 2026-12-15, tests pass; map unchanged; full check and aerial check 2026-12-22, tests pass; on the preview, not yet live | four non-place buildings dropped; Baldy Chutes and High Greeley climbs noted; Alta's 2026-27 map matches the one read; Lower Bassackwards, Chip's Bypass and Strawberry moved onto their cuts (aerial photo) |
-| Deer Valley | 2026-12-15, tests pass; full check and aerial check 2026-12-22, tests pass; on the preview, not yet live | Georgeanna, Flat Iron, Molly's are Park City terrain (stay hidden); nine advanced-intermediate runs marked blue-black; Viola renamed Pirate King; American Flag and its platter hidden (not the resort's); Birdseye moved onto its cut (aerial photo) |
+| Alta – Snowbird | 2026-12-15, tests pass; map unchanged; full check and aerial check 2026-12-22, tests pass; full hand check again 2026-12-24, tests pass; live 2026-12-24 | four non-place buildings dropped; Baldy Chutes and High Greeley climbs noted; Alta's 2026-27 map matches the one read; Lower Bassackwards, Chip's Bypass and Strawberry moved onto their cuts (aerial photo) |
+| Deer Valley | 2026-12-15, tests pass; full check and aerial check 2026-12-22, tests pass; on the preview, not yet live; full hand check again 2026-12-24, tests pass; corrected copy on the preview | Georgeanna, Flat Iron, Molly's are Park City terrain (stay hidden); nine advanced-intermediate runs marked blue-black; Viola renamed Pirate King; American Flag and its platter hidden (not the resort's); Birdseye moved onto its cut (aerial photo) |
 | Aspen Snowmass | 2026-12-15, tests pass; full check and aerial check 2026-12-22, tests pass; live (checked 2026-12-24); full hand check again 2026-12-24 (#815), tests pass; corrected copy on the preview, not yet live | Grinder and Cookies black as the resort rates them; Cassidy's named; Pines platters hidden (not the resort's); two condo blocks dropped, place names spelled as the map; 12-24: Elk Camp Meadows drawn (way down from the Meadows chair for beginners), ride times of the Cirque T-Bar and Sky Cab |
 | Beaver Creek (Arrowhead Mountain) | 2026-12-15; aerial check 2026-12-20, tests pass, live (checked 2026-12-20: the live map matches it) | 13 numbered building or sign places dropped; the Anderson Alley and Lamplighter terrain fits sent back (no visible cut; their climbs noted); no run, lift or rating changed |
 | Telluride | 2026-12-15, tests pass; live (checked 2026-12-20); aerial check 2026-12-20, tests pass, live (checked 2026-12-20: the live map matches it); full hand check again 2026-12-24 (#788), tests pass; live (75d7d95c1e4c, 2026-12-24) | Andy's Gold and See Forever no longer climb; Wildcat climb noted; a public-works building and a lift house dropped as places; no rating changed; Henry's North and Lower Boomerang moved onto their cuts (aerial photo); 12-24: Lower Galloping Goose joined through, hike-to runs with their real ways, gondola both ways |
-| Stowe | 2026-12-15, tests pass; live (checked 2026-12-19); full hand check again 2026-12-24, tests pass; corrected copy on the preview | map refreshed from OpenStreetMap: Stowe Derby Trail now continues to the base, Home Run shorter; no rating changed (aerial check done 2026-12-19, nothing moved; Hackett's Highway checked 2026-12-20: on its own narrow cut, stays) |
+| Stowe | 2026-12-15, tests pass; live (checked 2026-12-19); full hand check again 2026-12-24, tests pass; live 2026-12-24 | map refreshed from OpenStreetMap: Stowe Derby Trail now continues to the base, Home Run shorter; no rating changed (aerial check done 2026-12-19, nothing moved; Hackett's Highway checked 2026-12-20: on its own narrow cut, stays) |
 | Zermatt – Cervinia | 2026-12-15, tests pass; map not yet live | Sunnegga funicular named as in OpenStreetMap; 5 climbing runs re-fitted; 13 numbered and information-board places dropped; no rating changed (aerial check still to do) |
 | Courchevel – Méribel | 2026-12-15, tests pass; map not yet live | 35 run pieces that OpenStreetMap's new Châtelet lift tag had cut off kept on the map; four technical buildings dropped as places; no rating changed (aerial check still to do) |
 | Val Thorens | 2026-12-15, tests pass; map not yet live | Boulevard Cumin kept in full after an OpenStreetMap lift change; Peyron rated as the resort's list says; Caron-Lac du Lou no longer climbs; 22 building and technical places dropped (aerial check still to do) |
@@ -437,6 +437,89 @@ app launches there (roughly by how many skier visits each gets a year), then wel
 then everything else from biggest to smallest (number of runs plus three times the number of lifts). Whistler
 Blackcomb, Banff Sunshine and Wolf Creek are left out here because another session is fixing them. Once the app has
 real use, the totals from `/api/heat/<id>` and `/api/reports/<id>` should reorder what is left.
+
+## Ratings read only from a map, by hand (2026-12-24)
+
+These ratings files name a trail map as their only source. A map read by hand can miss that a resort rates the Upper and Lower part of one run
+differently, so each is compared with the resort's own typed list, where there is one. Order: Sunday River and Sugarloaf first, then by number of
+runs. Found by the wording of `source` in `tools/official/<id>.json`: 591 of 1,224 files name no list or trail report. This table has those with 40
+runs or more; the other 491 follow by size. "Not looked for yet" means nobody has checked that a typed list exists.
+
+| # | Mountain | Runs | Typed list on the resort's site |
+| --- | --- | --- | --- |
+| 1 | Sunday River (`sunday-river`) | 137 | not looked for yet |
+| 2 | Sugarloaf (`sugarloaf`) | 154 | not looked for yet |
+| 3 | Big Sky (`big-sky`) | 336 | not looked for yet |
+| 4 | Lake Louise (`lake-louise`) | 161 | yes: trail report, mtnpowder feed 74 |
+| 5 | Arosa Lenzerheide (`arosa-lenzerheide`) | 146 | not looked for yet |
+| 6 | Alpe d'Huez (`alpe-d-huez-grand-domaine`) | 135 | not looked for yet |
+| 7 | Mt. Hood Meadows (`mt-hood-meadows`) | 134 | not looked for yet |
+| 8 | Pra-Loup 1600 (`pra-loup-1600`) | 133 | not looked for yet |
+| 9 | Great Divide (`great-divide`) | 125 | not looked for yet |
+| 10 | Red Mountain (`red-mountain`) | 107 | not looked for yet |
+| 11 | Mount Washington Alpine (`mount-washington-alpine`) | 103 | not looked for yet |
+| 12 | Cannon Mountain (`cannon-mountain`) | 101 | not looked for yet |
+| 13 | Whiteface (`whiteface`) | 100 | not looked for yet |
+| 14 | Val Thorens (`val-thorens`) | 100 | yes: piste status on les3vallees.com (read for Courchevel) |
+| 15 | Saalbach Hinterglemm (`saalbach`) | 100 | not looked for yet |
+| 16 | Angel Fire (`angel-fire`) | 97 | not looked for yet |
+| 17 | Jay Peak (`jay-peak`) | 91 | not looked for yet |
+| 18 | Zillertal Arena (`zillertal-arena`) | 87 | not looked for yet |
+| 19 | Smugglers' Notch (`smugglers-notch`) | 83 | not looked for yet |
+| 20 | Niseko United (`niseko-united`) | 79 | not looked for yet |
+| 21 | Bolton Valley (`bolton-valley`) | 79 | not looked for yet |
+| 22 | Snow Space Salzburg (`snow-space-salzburg`) | 76 | not looked for yet |
+| 23 | Loon Mountain (`loon`) | 76 | not looked for yet |
+| 24 | Thredbo (`thredbo`) | 75 | not looked for yet |
+| 25 | Silver Mountain (`silver-mountain`) | 75 | not looked for yet |
+| 26 | Three Summits (`three-summits`) | 74 | not looked for yet |
+| 27 | Sundance (`sundance`) | 71 | not looked for yet |
+| 28 | Revelstoke Mountain (`revelstoke-mountain`) | 71 | yes: trail report, mtnpowder feed 77 |
+| 29 | Mt. Hood Skibowl (`mt-hood-skibowl`) | 70 | not looked for yet |
+| 30 | Falls Creek (`falls-creek`) | 70 | not looked for yet |
+| 31 | Lost Trail (`lost-trail`) | 69 | not looked for yet |
+| 32 | Super Besse (`super-besse`) | 67 | not looked for yet |
+| 33 | Dodge Ridge (`dodge-ridge`) | 67 | not looked for yet |
+| 34 | Black Mountain (`black-mountain`) | 65 | not looked for yet |
+| 35 | Mayrhofen Hippach (`mayrhofen-hippach`) | 64 | not looked for yet |
+| 36 | Val Cenis (`val-cenis`) | 63 | not looked for yet |
+| 37 | Cypress Mountain (`cypress-mountain`) | 63 | not looked for yet |
+| 38 | Kimberley Alpine (`kimberley-alpine`) | 62 | not looked for yet |
+| 39 | Boyne Mountain (`boyne-mountain`) | 62 | not looked for yet |
+| 40 | Bridger Bowl (`bridger-bowl`) | 61 | not looked for yet |
+| 41 | Granite Peak (`granite-peak`) | 59 | not looked for yet |
+| 42 | Windham Mountain (`windham-mountain`) | 56 | not looked for yet |
+| 43 | Hemu (Jikepulin) (`resort-xinjiang-uyghur-6230ab`) | 55 | not looked for yet |
+| 44 | The Highlands (`boyne-highlands`) | 54 | not looked for yet |
+| 45 | Cerro Catedral (`cerro-catedral`) | 53 | not looked for yet |
+| 46 | Peyragudes (`peyragudes`) | 52 | not looked for yet |
+| 47 | Planai & Hochwurzen (`planai-hochwurzen`) | 51 | not looked for yet |
+| 48 | Pebble Creek (`pebble-creek`) | 51 | not looked for yet |
+| 49 | Sunrise Park (`sunrise-park`) | 50 | not looked for yet |
+| 50 | Sierra-at-Tahoe (`sierra-at-tahoe`) | 50 | not looked for yet |
+| 51 | Mount Abram (`mount-abram`) | 50 | not looked for yet |
+| 52 | Deer Mountain Village (`deer-mountain-village`) | 50 | not looked for yet |
+| 53 | Songhua Lake (`songhua-lake`) | 49 | not looked for yet |
+| 54 | Welch Village (`welch-village`) | 48 | not looked for yet |
+| 55 | Titus Mountain (`titus-mountain`) | 48 | not looked for yet |
+| 56 | Whitecap Mountain (`whitecap-mountain`) | 47 | not looked for yet |
+| 57 | Cascade Mountain (`cascade-mountain`) | 47 | not looked for yet |
+| 58 | Beidahu Ski Resort (`beidahu`) | 46 | not looked for yet |
+| 59 | China Peak Mountain (`china-peak-mountain`) | 45 | not looked for yet |
+| 60 | Pleasant Mountain (`pleasant-mountain`) | 44 | not looked for yet |
+| 61 | Jasna Low Tatras (`jasna-low-tatras`) | 42 | not looked for yet |
+| 62 | Buttermilk (`buttermilk`) | 42 | yes: trail report, mtnpowder feed 53 |
+| 63 | Orcières Merlette (`orcieres-merlette`) | 41 | not looked for yet |
+| 64 | Nozawa Onsen (`nozawa-onsen`) | 41 | not looked for yet |
+| 65 | Cherry Peak (`cherry-peak`) | 41 | not looked for yet |
+| 66 | Blue Mountain (`blue-mountain-pennsylvania`) | 41 | not looked for yet |
+| 67 | Auron (`auron`) | 41 | not looked for yet |
+| 68 | Canaan Valley (`canaan-valley-west-virginia-231b2f`) | 40 | not looked for yet |
+| 69 | Arêches Beaufort (`areches-beaufort`) | 40 | not looked for yet |
+| 70 | Antelope Butte (`antelope-butte`) | 40 | not looked for yet |
+| 71 | Alpental (`alpental`) | 40 | not looked for yet |
+
+Left out, because the resort's site refuses automated clients (do not try again; a list the owner supplies would do): `whistler-blackcomb`, `park-city`, `crested-butte-mountain`, `vail`, `breckenridge`, `beaver-creek-arrowhead-mountain`, `keystone`, `heavenly`, `okemo`, `gore-mountain`, `northstar-at-tahoe`, `mount-snow`, `mount-sunapee`, `attitash-mountain`, `waterville-valley`, `hunter-mountain`, `belleayre-mountain-center`, `wildcat-mountain`, `seven-springs-mountain`.
 
 ## The order (first 120 of 1,340)
 

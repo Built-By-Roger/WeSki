@@ -2,18 +2,18 @@
  "id": "killington",
  "name": "Killington",
  "trail_map": {
-  "season": "2025-26",
+  "season": "2026-27",
   "year": null,
-  "source": "Killington Winter 2025-26 trail map (VistaMap), read by hand",
-  "url": null,
+  "source": "Killington Winter Trail Map 2026-27 (PDF of 7 October 2026)",
+  "url": "https://killington.com/",
   "skimap_area": "211",
   "skimap_map": null,
-  "read_on": "2026-11-18"
+  "read_on": "2026-12-24"
  },
  "feed": [],
  "ratings": {
-  "source": "Killington Winter 2025-26 trail map (VistaMap), read by hand",
-  "fetched": "2026-11-18"
+  "source": "Killington's trail list (killington.com/lifts-and-trails-status) and its 2026-27 trail map",
+  "fetched": "2026-12-24"
  },
  "osm": {
   "built": "2026-12-15"
@@ -26,8 +26,8 @@
   "source": "naip"
  },
  "hand_check": {
-  "date": "2026-12-15",
-  "note": "docs/MOUNTAIN_CHECKLIST.md row"
+  "date": "2026-12-24",
+  "note": "live map: runs, ratings, lifts, lifts both ways, joins and places against the resort's trail list and 2026-27 map"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

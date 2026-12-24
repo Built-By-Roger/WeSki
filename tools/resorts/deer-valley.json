@@ -35,7 +35,13 @@
   "Deer Crest Estates Gate Building",
   "Pinnacle Condominiums",
   "Powder Run",
-  "Founders Place"
+  "Founders Place",
+  "Deer Valley Resort",
+  "One Empire Pass",
+  "Empire Pass at Deer Valley",
+  "Lost Boulder Chalet",
+  "Elysium Chalet",
+  "Stein Eriksen Residences"
  ],
  "links": [
   [
@@ -231,5 +237,12 @@
   "Park Benchmark": "Park Peak",
   "Hail Benchmark": "Hail Peak"
  },
- "poi_names_note": "2026-12-22: OpenStreetMap's survey benchmarks are the peaks the 2026-27 trail map labels Park Peak (9,350 ft) and Hail Peak (7,585 ft, the benchmark's 2312 m). Powder Run and Founders Place are condominium buildings, not places for skiers."
+ "poi_names_note": "2026-12-22: OpenStreetMap's survey benchmarks are the peaks the 2026-27 trail map labels Park Peak (9,350 ft) and Hail Peak (7,585 ft, the benchmark's 2312 m). Powder Run and Founders Place are condominium buildings, not places for skiers.",
+ "two_way_lifts": [
+  "Silver Lake Express",
+  "Jordanelle Express Gondola",
+  "East Village Gondola I",
+  "East Village Gondola II"
+ ],
+ "two_way_lifts_note": "Read 2026-12-24 on www.deervalley.com: the lift ticket page says two lifts allow foot passengers, Silver Lake Express and Jordanelle Express Gondola; the 2026-27 trail map marks both stages of the East Village Gondola with the arrow of its legend 'Downloading Lifts'. Sterling Express has neither: one way."
 }

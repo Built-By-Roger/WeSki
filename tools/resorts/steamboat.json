@@ -48,7 +48,18 @@
   "Storm Meadows Townhomes 19-24",
   "Storm Meadows Townhomes 25-34",
   "Storm Meadows Townhomes 7-12",
-  "T Bar"
+  "T Bar",
+  "The Trails Val Gardena",
+  "The Trails Kitzbühel",
+  "The Trails Innsbrück",
+  "Antlers at Christie Base D1",
+  "Antlers At Christie Base D2",
+  "Christie Club A and Clubhouse",
+  "Christie Club B",
+  "Christie Club C",
+  "Storm Meadows Club A",
+  "Storm Meadows Club B",
+  "Storm Meadows Club C"
  ],
  "way_pts": {
   "202360996": {
@@ -79,5 +90,16 @@
    "len": 544,
    "why": "naip photo: drawn 20.0 m beside the cut run"
   }
- }
+ },
+ "rename": {
+  "Buckaroo": "Buckaroo Carpet",
+  "Bar UE": "Bar-UE",
+  "Morningside Lift": "Morningside"
+ },
+ "rename_note": "2026-12-24: the lift names of the resort's trail report. The two stages of Wild Blue Gondola keep I and II: the live lift status finds them under those names (src/livestatus.js)",
+ "two_way_lifts": [
+  "Steamboat Gondola",
+  "Wild Blue Gondola I"
+ ],
+ "two_way_lifts_note": "Read 2026-12-24 on steamboat.com. Greenhorn Ranch page: 'any skier or rider may download from Greenhorn Ranch to the base area via Wild Blue Gondola mid-station'. Sunset Happy Hour page (Steamboat Gondola, winter 2026/27): 'The final download is 9:15pm'; it also names the resort's Scenic Ride tickets. Wild Blue Gondola II stays one way: no page read says it"
 }

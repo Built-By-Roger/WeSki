@@ -15,11 +15,17 @@
  "skip_pois": [
   "Killington Peak",
   "Killington Resort",
-  "Gondola Maitenence Facility"
+  "Gondola Maitenence Facility",
+  "Pinnacle Condominium C Building",
+  "Cooper Lodge"
  ],
  "rename": {
   "Highline Race Trail": "Highline",
-  "Great Bear - Upper": "Grizzly"
+  "Treezy Zone": "Treezy",
+  "Superstar Express Six": "Superstar Six",
+  "Snowdon Triple": "Snowdon Quad",
+  "Snowdon Six": "Snowdon Six Express",
+  "Learn To Snowboard Carpet": "Learn To Carpet"
  },
  "links": [
   [
@@ -31,28 +37,50 @@
   {
    "name": "Ledgewood Yurt Trail",
    "pts": [
-    [
-     -72.79097,
-     43.6168
-    ],
-    [
-     -72.78992,
-     43.61713
-    ],
-    [
-     -72.78863,
-     43.61701
-    ],
-    [
-     -72.78735,
-     43.61654
-    ],
-    [
-     -72.78642,
-     43.61612
-    ]
+    [-72.79097, 43.6168],
+    [-72.78992, 43.61713],
+    [-72.78863, 43.61701],
+    [-72.78735, 43.61654],
+    [-72.78642, 43.61612]
    ]
   }
  ],
- "extra_note": "Ledgewood Yurt Trail follows the track visible in NAIP photos from Northbrook Trail to the Northbrook Quad base, where the trail map puts the yurt. The resort's list has Grizzly and Great Bear - Lower but no upper Great Bear, so OpenStreetMap's 'Great Bear - Upper' (blue, as Grizzly is) is named Grizzly."
+ "extra_note": "Ledgewood Yurt Trail follows the track visible in NAIP photos from Northbrook Trail to the Northbrook Quad base, where the trail map puts the yurt.",
+ "skip_pois_note": "2026-12-24: a condominium building and a hikers' shelter of the Long Trail",
+ "rename_note": "2026-12-24: names as on the resort's lift and trail list; places as on its dining page (killington.com)",
+ "split_ways": {
+  "204614059": [
+   [-72.805267, 43.605563],
+   "Bear Trax - Upper",
+   ""
+  ],
+  "204609682": [
+   [-72.793579, 43.617538],
+   "Northbrook Trail - Upper",
+   ""
+  ]
+ },
+ "way_names": {
+  "1508746075": "Bear Trax - Upper",
+  "204493085": "Ridge Run - Lower",
+  "204704935": "Needle's Eye - Lower",
+  "204851358": "Superpipe Trail",
+  "204490184": "Great Bear - Upper",
+  "907958049": "Great Bear - Upper"
+ },
+ "way_names_note": "2026-12-24: the parts the resort's list names and rates apart (tools/official/killington.json, way_ratings_note)",
+ "drop_ways": {
+  "751412809": "a training lift; neither on Killington's 2026-27 trail map nor on its lift list",
+  "1436473709": "36 m of track at the gondola station, no lift for skiers; neither on Killington's 2026-27 trail map nor on its lift list",
+  "908249472": "the unnamed line beside the training lift, which leads to nothing else on the resort's list"
+ },
+ "two_way_lifts": [
+  "K-1 Express Gondola"
+ ],
+ "two_way_lifts_note": "The resort's scenic ride page (killington.com/scenic-gondola-rides) sells a winter round trip on the K-1 Express Gondola to people without skis, and its Peak Lodge page says the same; read 2026-12-24",
+ "poi_names": {
+  "Jerk - Jamican Chicken": "Jerk Jamaican Mountain Grill",
+  "K1 Umbrella Bar": "Superstar Umbrella Bar",
+  "Waffle House": "Waffle Cabin"
+ }
 }

@@ -8,7 +8,8 @@
  "poi_range": 120,
  "area_name": "Winter Park Resort",
  "two_way_lifts": [
-  "Village Cabriolet"
+  "Village Cabriolet",
+  "The Gondola"
  ],
  "isolated_lifts": [
   "Tubing"
@@ -149,7 +150,9 @@
  ],
  "shared_runs_note": "Dilly Dally Alley was drawn 10 m beside Lonesome Whistle Lower on the same cut for its whole length: the stretch is drawn once and carries both names (2026-11-23).",
  "skip_pois": [
-  "Admin Building"
+  "Admin Building",
+  "Winter Park Resort",
+  "Village Gazebo"
  ],
  "way_pts": {
   "377599481": {
@@ -228,5 +231,9 @@
    "len": 275,
    "why": "naip photo: drawn 16.7 m beside the cut run"
   }
- }
+ },
+ "poi_names": {
+  "Sunspot": "The Lodge at Sunspot"
+ },
+ "two_way_lifts_note": "The Gondola, read 2026-12-24 on www.winterparkresort.com: the Winter Mountaintop Après page says 'All guests must download the Gondola leaving après' (2026-12-10 to 2027-04-03), and the winter Scenic Gondola page sells rides to people on foot"
 }

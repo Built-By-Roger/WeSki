@@ -1,12 +1,14 @@
 {
- "source": "Killington Winter 2025-26 trail map (VistaMap), read by hand",
- "fetched": "2026-11-18",
+ "source": "Killington's trail list (killington.com/lifts-and-trails-status) and its 2026-27 trail map (PDF of 7 October 2026); first read by hand from the 2025-26 map",
+ "fetched": "2026-12-24",
+ "source_check": "2026-12-24: every rating compared with the resort's typed trail list (killington.com/lifts-and-trails-status, a level beside each name) and with its 2026-27 trail map (killington.com, PDF of 7 October 2026). Where a run is one line on our map and the list gives its parts different levels, the whole line keeps the harder one (Skye Hawk, Ovation, Downdraft)",
  "runs": {
   "Alpine Training Venue": 1,
   "Anarchy": 3,
   "Bear Claw": 1,
   "Bear Cub": 0,
   "Bear Trax": 0,
+  "Bear Trax - Upper": 1,
   "Bear View": 0,
   "Bearly": 0,
   "Big Dipper": 3,
@@ -20,6 +22,7 @@
   "Cascade": 3,
   "Cascade - Headwall": 3,
   "Cascade Runout": 2,
+  "Catwalk - Lower": 1,
   "Catwalk - Upper": 3,
   "Centerpiece": 3,
   "Chop Chop": 2,
@@ -41,13 +44,15 @@
   "Edgemont/Whiffletree": 1,
   "Escapade": 3,
   "Escape": 1,
-  "FIS": 1,
+  "Fall Line": 1,
   "Field Goal": 0,
+  "FIS": 1,
   "Flume": 3,
   "Frolic": 1,
   "Full House": 1,
   "Gateway": 1,
   "Great Bear - Lower": 2,
+  "Great Bear - Upper": 1,
   "Great Eastern": 0,
   "Great Northern": 1,
   "Great Northern - Lower": 0,
@@ -78,9 +83,11 @@
   "Mouse Run - Upper": 1,
   "Mouse Trap": 2,
   "Needle's Eye": 2,
+  "Needle's Eye - Lower": 1,
   "Nivis Walk": 1,
   "North Star": 2,
   "Northbrook Trail": 0,
+  "Northbrook Trail - Upper": 1,
   "Nowhere": 2,
   "OL Express": 3,
   "Old Superstar": 2,
@@ -94,6 +101,7 @@
   "Reason": 1,
   "Rendezvous": 0,
   "Ridge Run": 2,
+  "Ridge Run - Lower": 1,
   "Ridgeview": 0,
   "Rime": 1,
   "Roundabout": 2,
@@ -124,6 +132,7 @@
   "Stitch Line": 2,
   "Sundog": 0,
   "Sunrise Trail": 0,
+  "Superpipe Trail": 1,
   "Superstar": 2,
   "The Jug - Lower": 2,
   "The Jug - Upper": 1,
@@ -136,7 +145,7 @@
   "Tin Man": 2,
   "Touch Down": 1,
   "Trail Creek": 0,
-  "Treezy Zone": 0,
+  "Treezy": 0,
   "Twister": 1,
   "Vagabond": 1,
   "Valley Plunge": 2,
@@ -146,11 +155,76 @@
   "Yodeler": 0
  },
  "blue_black": [],
+ "way_ratings": {
+  "204493091": 1,
+  "1508746073": 1,
+  "1508746074": 1
+ },
+ "way_ratings_note": "2026-12-24, from the 2026-27 trail map, confirmed by a second reader: Low Traverse (204493091) is the blue link between High Traverse and Double Dipper; 1508746073 and 1508746074 are the blue links into Bear Trax. The map prints no name on them. Bear Trax changes from blue to green where South Ridge Link crosses, Highridge begins below the blue upper part of Northbrook Trail, Needle's Eye changes from black to blue at the lower crossing of Great Eastern.",
+ "changes": [
+  {
+   "run": "Ridge Run - Lower",
+   "way": "204493085",
+   "from": 2,
+   "to": 1,
+   "source": "Killington's trail list (killington.com/lifts-and-trails-status) and its 2026-27 trail map (PDF of 7 October 2026), both read 2026-12-24; a second reader, not told our reading, saw the same colour on the map",
+   "date": "2026-12-24",
+   "method": "list and map"
+  },
+  {
+   "run": "Needle's Eye - Lower",
+   "way": "204704935",
+   "from": 2,
+   "to": 1,
+   "source": "Killington's trail list (killington.com/lifts-and-trails-status) and its 2026-27 trail map (PDF of 7 October 2026), both read 2026-12-24; a second reader, not told our reading, saw the same colour on the map. The list's Middle and Lower are both blue",
+   "date": "2026-12-24",
+   "method": "list and map"
+  },
+  {
+   "run": "Bear Trax - Upper",
+   "way": "204614059",
+   "from": 0,
+   "to": 1,
+   "source": "Killington's trail list (killington.com/lifts-and-trails-status) and its 2026-27 trail map (PDF of 7 October 2026), both read 2026-12-24; a second reader, not told our reading, saw the same colour on the map",
+   "date": "2026-12-24",
+   "method": "list and map"
+  },
+  {
+   "run": "Bear Trax - Upper",
+   "way": "1508746075",
+   "from": 0,
+   "to": 1,
+   "source": "Killington's trail list (killington.com/lifts-and-trails-status) and its 2026-27 trail map (PDF of 7 October 2026), both read 2026-12-24; a second reader, not told our reading, saw the same colour on the map",
+   "date": "2026-12-24",
+   "method": "list and map"
+  },
+  {
+   "run": "Northbrook Trail - Upper",
+   "way": "204609682",
+   "from": 0,
+   "to": 1,
+   "source": "Killington's trail list (killington.com/lifts-and-trails-status) and its 2026-27 trail map (PDF of 7 October 2026), both read 2026-12-24; a second reader, not told our reading, saw the same colour on the map",
+   "date": "2026-12-24",
+   "method": "list and map"
+  },
+  {
+   "run": "Low Traverse",
+   "way": "204493091",
+   "from": 0,
+   "to": 1,
+   "source": "Killington's 2026-27 trail map; a second reader, not told our reading, saw the same colour on the map",
+   "date": "2026-12-24",
+   "method": "map"
+  }
+ ],
+ "left_untraced": {
+  "Grizzly": "2026-12-24: a blue run beside Skyeburst at Bear Mountain on the 2026-27 map; not in our copy of OpenStreetMap. The two pieces at Snowdon we called Grizzly are the upper Great Bear"
+ },
  "lifts": [
   "Bear Mountain Quad",
   "Canyon Quad",
   "K-1 Express Gondola",
-  "Learn to Carpet",
+  "Learn To Carpet",
   "Needle's Eye Express Quad",
   "North Ridge Quad",
   "Northbrook Quad",
@@ -167,9 +241,8 @@
   "Sunrise Village Triple",
   "Superstar Six"
  ],
- "lifts_source": "Killington 2026 winter trail map with the new Snowdon Quad (skimap.org map 46352, the resort's PDF), lift labels read by hand",
+ "lifts_source": "Killington's lift list (killington.com/lifts-and-trails-status), read 2026-12-24",
  "lifts_explained": {
-  "Learn to Carpet": "beginner carpet; probably the map's Learn To Snowboard Carpet or a Snowplay carpet (names differ)",
   "Progression Carpet I": "beginner carpet; probably one of the map's Snowplay carpets (names differ)"
  },
  "hide": {

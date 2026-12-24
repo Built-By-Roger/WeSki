@@ -13,7 +13,12 @@ The lifts and their pages are in the configs of: adelboden-tschentenalp, aletsch
 belvedere-col-rodella-passo-pordoi, brixen-plose, courmayeur (Skyway), goldeck, hakuba-iwatake, hochoetz-kuhtai,
 hochzillertal-hochfugen, kristberg-silbertal, kronplatz (Ried), mayrhofen-hippach, murren-schilthorn, rangger-kopfl,
 saas-fee, wispile-gstaad, yuzawa-kogen, zillertal-arena (Rosenalmbahn). Palisades Tahoe (Aerial Tram, Funitel) came with its full
-check, copy 06878038b9bd, and Mammoth (Panorama Gondola, both sections) with its own, copy 8175c7eea2c9, and Copper (American Eagle), copy c61335075944; their trips are below.
+check, copy 06878038b9bd, and Mammoth (Panorama Gondola, both sections) with its own, copy 8175c7eea2c9, and Copper (American Eagle), copy c61335075944, and
+Killington (K-1 Express Gondola), copy 12c961449fd6,
+and Steamboat (Steamboat Gondola, Wild Blue Gondola I), copy ce312b2c2181,
+and Winter Park (The Gondola), copy 9ea71b0bf032,
+and Alta – Snowbird (Aerial Tram), copy 79c77a9c56f7,
+and Deer Valley (East Village Gondola I and II), copy 5e079352f1b6; their trips are below.
 
 ## Still one way: no page found that says it
 
@@ -251,3 +256,34 @@ All 2,070 trips between lift ends at each level: none longer by more than a minu
 ride down, on 10 of them a run is inside the level but the ride is faster. Blue, black and expert: nobody is sent down in the lift. v1.3.0
 gives the same. The copy also gives the carpet Stinger the resort's name "Stinger/Tubing Hill", so that directions no longer ride it (rule of #662,
 not in v1.3.0): only trips that start or end at that carpet change.
+
+## Killington: K-1 Express Gondola (copy 12c961449fd6, base 16d8d4111d65)
+
+All 1,892 trips between lift ends at each level, the two-way gondola alone (same ratings on both sides): none lost, none with more ground
+above the level. Green: 38 trips ride down; 11 of them, all from the top of K-1, take 7 to 11 minutes longer with 577 m less above the level
+(v1.3.0: 488 m less). Blue, black and expert: no change. The copy also makes five green runs blue, as the resort has them. That alone makes 141
+green trips more than 5 minutes longer, and 99 say that a part is above the level.
+
+## Steamboat: Steamboat Gondola and Wild Blue Gondola I (copy ce312b2c2181, base 56d0954348a2)
+
+All 2,070 trips between lift ends at each level: none lost, none longer by more than a minute, none with more ground above the level.
+Green: 13 trips ride down. Blue, black and expert: no change. v1.3.0 gives the same.
+
+## Winter Park: The Gondola (copy 9ea71b0bf032, base 629c23592d15)
+
+All 2,450 trips between lift ends at each level: none lost, none longer by more than a minute, none with more ground above the level.
+Green: 66 trips ride down, 62 of them could be skied on green (1 to 10 minutes faster by gondola; most from the top of Mary Jane or Sunspot to the village lifts). Blue, black and expert: no change. v1.3.0 gives the same.
+
+## Alta – Snowbird: Aerial Tram (copy 79c77a9c56f7, base be187b27e4b8)
+
+2,450 trips between lift ends at each level: none lost. Blue, black and expert: no change.
+Green: 670 trips ride down; none of them could be skied inside green before. 232 take more than 5 minutes longer (up to 45), because they go round by the tram instead of over ground above green.
+Five trips from the top of Little Cloud (to Gadzoom top, Mid-Gad top, Little Cloud base, Gad 2 base and top) get more ground above green, but easier: 671 to 1,009 m of black become 1.6 to 2.1 km of blue.
+v1.3.0: the same five, 112 trips more than 5 minutes longer.
+
+## Deer Valley: East Village Gondola I and II (copy 5e079352f1b6, base 1fb3598cfe40)
+
+4,556 trips between lift ends at each level: none lost. The copy also makes the upper part of Solace black and Sterling Express one way.
+Green: 104 trips ride down, 79 of them could be skied but take longer. 68 trips from the top of Empire Express get 296 to 362 m more above green (Orion, blue, instead of Solace, now black); 21 trips to the Vulcan Express base take 6 to 22 minutes longer with less above green.
+Blue, black and expert: none longer, none with more above the level; 84 trips ride down although they could be skied, faster by lift.
+v1.3.0, green and blue: 64 instead of 68, otherwise the same.

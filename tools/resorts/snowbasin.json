@@ -58,7 +58,8 @@
  "way_names": {
   "1229835013": "Mid Main Street",
   "1304947937": "Upper Main Street",
-  "1316056822": "Mid Main Street"
+  "1316056822": "Mid Main Street",
+  "1316054940": "Upper 119"
  },
- "way_names_note": "OpenStreetMap calls all three pieces Main Street. The 2025-26 map has black Upper Main Street from the Strawberry Gondola top beside White Room, then blue Mid Main Street along the gondola down to Lower Main Street; the black piece is the upper one."
+ "way_names_note": "OpenStreetMap calls all three pieces Main Street. The 2025-26 map has black Upper Main Street from the Strawberry Gondola top beside White Room, then blue Mid Main Street along the gondola down to Lower Main Street; the black piece is the upper one. OpenStreetMap's second '119' (1316054940, 316 m, beside Upper 119) lies above Boardwalk: on the 2025-26 map the blue 119 starts only below Boardwalk and everything above it is the black Upper 119 (2026-12-24)."
 }
