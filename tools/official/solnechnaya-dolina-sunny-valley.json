@@ -86,15 +86,6 @@
    "source": "the resort's run list in words: blue",
    "date": "2026-12-23",
    "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
-  },
-  {
-   "run": "Нулевая",
-   "way": "1355416012",
-   "from": 3,
-   "to": 2,
-   "source": "the resort's run list in words: red",
-   "date": "2026-12-23",
-   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
   }
  ],
  "way_ratings": {
@@ -103,6 +94,14 @@
   "304966020": 1
  },
  "way_ratings_note": "2026-12-23: Учебная 144790077: No. 9 Учебная, 300 m, is blue; Учебная 304216564: No. 9 Учебная, 300 m, is blue; Учебная 304966020: No. 9 Учебная, 300 m, is blue",
- "kept_note": "2026-12-23: the list has Нулевая red, Известная, Солнечная, Северная 1 and Северная 2 blue; live shows them one step harder, easier with the next rebuild. Ильмен-Тау is not in the list and stays black.",
- "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+ "kept_note": "2026-12-23: the list has Нулевая red, Известная, Солнечная, Северная 1 and Северная 2 blue; live shows them one step harder, easier with the next rebuild. Ильмен-Тау is not in the list and stays black. Changed 2026-12-24: Нулевая is held at the live level, see keep_live_note.",
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
+ "keep_live": {
+  "1355416012": 3
+ },
+ "keep_live_note": "2026-12-24: Нулевая stays black as on live. The resort's run list says red, but that is one source: easier only after the resort's 2026 map has been read as well (#651)",
+ "way_levels": {
+  "1355416012": 3
+ },
+ "way_levels_note": "2026-12-24: Нулевая, the hardest level as on live, for the reason in keep_live_note"
 }

@@ -466,5 +466,9 @@
    "Watertank",
    "Wazoo"
   ]
- }
+ },
+ "way_levels": {
+  "20087096654": 3
+ },
+ "way_levels_note": "2026-12-24 (#651): the lower part of Main Park is double black on live, and the resort's 2026-27 brochure rates the park double black: the live level stays at a rebuild"
 }
