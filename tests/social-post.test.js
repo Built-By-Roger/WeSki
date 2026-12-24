@@ -7,14 +7,15 @@ const s = { ...load(), posts: [], start: '2026-12-21' }, index = loadIndex();
 const made = { caption: 'Stowe tomorrow: 20°F.\n#skiing\n\nWeather: US National Weather Service · Map © OpenStreetMap contributors · terrain USGS 3DEP' };
 
 describe('which posts a run is for', () => {
-  it('midday: the 12:30 posts of the day', () => {
+  it('midday: the 12:30 posts of the day, a guess with its story answer', () => {
+    expect(planOf(s, 'midday', '2026-12-21', index).posts.map((x) => `${x.time} ${x.type}`)).toEqual(['12:30 guess', '12:30 guess-reveal']);
     const p = planOf(s, 'midday', '2026-12-22', index);
-    expect(p.posts.map((x) => x.type).sort()).toEqual(['flyover', 'guess-reveal']);
+    expect(p.posts.map((x) => x.type)).toEqual(['flyover']);
     expect(p.posts.every((x) => x.time === '12:30')).toBe(true);
     expect(p.week).toBe('2026-12-21');
   });
   it('afternoon: the 5 pm post of the day', () => {
-    expect(planOf(s, 'afternoon', '2026-12-22', index).posts.map((x) => `${x.time} ${x.type}`)).toEqual(['17:00 guess']);
+    expect(planOf(s, 'afternoon', '2026-12-22', index).posts.map((x) => `${x.time} ${x.type}`)).toEqual(['17:00 guess', '17:00 guess-reveal']);
   });
   it('evening: one weather post per picked mountain, at 7:30, 8:15 and 9:00 pm', () => {
     const p = planOf(s, 'evening', '2026-12-22', index, ['stowe', 'killington', 'loon', 'okemo']);

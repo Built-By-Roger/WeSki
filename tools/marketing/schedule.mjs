@@ -112,9 +112,6 @@ function day(s, posts, date, index) {
     const real = leastRecent(all(), s.rotation, ['guess'], avoid);
     out.push({ date, time, type: 'guess', mountains: [real, otherAnswer(real, s.rotation, index, out.flatMap((p) => p.mountains))] });
   };
-  // the answer of yesterday's guess, on the story at 12:30 pm
-  const g = posts.find((p) => p.type === 'guess' && p.date === addDays(date, -1) && !p.skip);
-  if (g) out.push({ date, time: midday, type: 'guess-reveal', mountains: [g.mountains[0]] });
   // a flyover is the mountain flown over longest ago, never one of the day's other posts, the weekend's next one or one
   // guessed in the days before
   const flyover = (time, pool) => {
@@ -129,6 +126,8 @@ function day(s, posts, date, index) {
     else if (kind === 'weekend') flyover(time, s.weekendFlyover);
     else { const f = nextFeature(all(), s.features); out.push({ date, time, type: 'feature', feature: f, mountains: [...s.featureMaps[f]] }); }
   }
+  // each guess's answer goes on the story at the same time as the guess (Connor, 2026-12-24)
+  for (const g of out.filter((p) => p.type === 'guess')) out.push({ date, time: g.time, type: 'guess-reveal', mountains: [g.mountains[0]] });
   return out;
 }
 
@@ -140,9 +139,12 @@ export function extend(s, until, index) {
   return posts;
 }
 
-/** Posts of `date` at `time` (or all that day without a time), skipped ones left out. */
+/** Posts of `date` at `time` (or all that day without a time), skipped ones (and a skipped guess's answer) left out. */
 export function postsOn(s, date, index, time) {
-  return extend(s, date, index).filter((p) => p.date === date && (!time || p.time === time) && !p.skip);
+  const all = extend(s, date, index).filter((p) => p.date === date && (!time || p.time === time));
+  // a skipped guess takes its answer with it
+  const gone = (r) => all.some((g) => g.type === 'guess' && g.skip && g.time === r.time && g.mountains[0] === r.mountains[0]);
+  return all.filter((p) => !p.skip && !(p.type === 'guess-reveal' && gone(p)));
 }
 
 /** A short id for file names and the run summary: 2026-12-21-1230-guess-stowe, 2026-12-21-1700-feature-friend. */

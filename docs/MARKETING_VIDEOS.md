@@ -145,8 +145,8 @@ two of a kind, and the weather in the evening.
   Thursday, Friday and Saturday and every evening from Dec 26 to Jan 2, otherwise 2, about 45 minutes apart from
   7:30 pm (7:30, 8:15, 9:00). Made in the afternoon with `--tomorrow`, so a western mountain can be made before 3 pm
   its time; checked by the owner before it goes out.
-- **Every guess gets its answer the next day:** the story reveal (`guess-<id>-story.mp4`) on the Instagram story at
-  12:30 pm the day after.
+- **Every guess gets its answer on the story at the same time** (Connor, 2026-12-24): the story reveal
+  (`guess-<id>-story.mp4`) goes on the Instagram story as the guess goes out.
 - **Flyovers, guesses and feature videos** have no live data: made in one batch for the week and scheduled ahead.
 - **Instagram is posted automatically** on this calendar once the setup in "Posting automation" below is done (by hand
   in Meta Business Suite until then). **TikTok is by hand** for now, from each post's issue, in TikTok Studio on the web
@@ -281,7 +281,7 @@ The calendar in "When to post" above, made by two runs:
 | --- | --- | --- |
 | Every day, 7:30, 8:15 and 9:00 pm | Weather: "Tomorrow at <mountain>", 2 or 3 mountains (3 on Thursday, Friday and Saturday and from Dec 26 to Jan 2) | that day at 2:33 pm; the mountains picked then by `pick.mjs` |
 | Every day, 12:30 pm and about 5 pm (5:00) | The day's two from the weekday table (guess, flyover, feature video), never two of a kind | Sunday 2:17 pm, for Monday to Sunday |
-| 12:30 pm the day after each guess | Its answer (Story) | Sunday, with the guess |
+| With each guess, at the same time | Its answer (Story) | Sunday, with the guess |
 
 - **The evening's mountains** are picked on the day from tomorrow's weather, as in "Picking the weather mountains"
   above. The job reads what went out in the last week from the posts' issues (so the 7-day rule holds without anyone

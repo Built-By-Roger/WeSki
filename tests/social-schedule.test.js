@@ -16,28 +16,27 @@ describe('the filled-in schedule', () => {
     expect(year.filter((p) => p.type === 'weather')).toEqual([]);
   });
 
-  it('follows the weekday plan at 12:30 pm and about 5 pm, never two of a kind, and answers each guess at 12:30 pm', () => {
+  it('follows the weekday plan at 12:30 pm and about 5 pm, never two of a kind, and answers each guess on the story at the same time', () => {
     const want = { 1: ['guess', 'feature'], 2: ['flyover', 'guess'], 3: ['feature', 'flyover'], 4: ['guess', 'flyover'], 5: ['flyover', 'feature'], 6: ['flyover', 'guess'], 0: ['feature', 'guess'] };
     expect(Object.fromEntries(Object.entries(DAYS).map(([k, v]) => [k, v.map((x) => (x === 'weekend' ? 'flyover' : x))]))).toEqual(want);
     for (let d = '2026-12-22'; d <= '2027-03-31'; d = addDays(d, 1)) {
       const reels = year.filter((p) => p.date === d && p.type !== 'guess-reveal');
       expect(reels.map((p) => `${p.time} ${p.type}`), d).toEqual([`12:30 ${want[weekday(d)][0]}`, `17:00 ${want[weekday(d)][1]}`]);
       const reveal = year.filter((p) => p.date === d && p.type === 'guess-reveal');
-      const guessed = year.some((p) => p.type === 'guess' && p.date === addDays(d, -1));
-      expect(reveal.map((p) => p.time), d).toEqual(guessed ? ['12:30'] : []);
+      expect(reveal.map((p) => `${p.time} ${p.mountains[0]}`), d).toEqual(reels.filter((p) => p.type === 'guess').map((p) => `${p.time} ${p.mountains[0]}`));
     }
   });
 
-  it('never gives a guess away: its answers are in no other post that day, nor its answer in a flyover 3 days either side', () => {
+  it('never gives a guess away: its answers are in no other post that day (but its own story answer), nor its answer in a flyover 3 days either side', () => {
     for (const g of year.filter((p) => p.type === 'guess')) {
-      for (const p of year.filter((x) => x.date === g.date && x !== g && x.type !== 'feature')) for (const m of g.mountains) expect(p.mountains, `${g.date} ${m}`).not.toContain(m);
+      for (const p of year.filter((x) => x.date === g.date && x !== g && x.type !== 'feature' && !(x.type === 'guess-reveal' && x.time === g.time))) for (const m of g.mountains) expect(p.mountains, `${g.date} ${m}`).not.toContain(m);
       for (const f of year.filter((x) => x.type === 'flyover' && Math.abs(Date.parse(x.date) - Date.parse(g.date)) <= 3 * 864e5)) expect(f.mountains[0], g.date).not.toBe(g.mountains[0]);
     }
   });
 
-  it('a reveal answers the day before\'s guess', () => {
+  it('a reveal answers the guess posted at the same time', () => {
     for (const r of year.filter((p) => p.type === 'guess-reveal')) {
-      const g = year.find((p) => p.type === 'guess' && p.date === addDays(r.date, -1));
+      const g = year.find((p) => p.type === 'guess' && p.date === r.date && p.time === r.time);
       expect(r.mountains[0]).toBe(g.mountains[0]);
     }
   });
@@ -86,7 +85,9 @@ describe('the filled-in schedule', () => {
   it('a skipped post is left out', () => {
     const own = { ...base, posts: [{ date: '2026-12-21', time: '12:30', type: 'guess', mountains: ['stowe', 'okemo'], skip: true }] };
     expect(postsOn(own, '2026-12-21', index, '12:30')).toEqual([]);
-    expect(postsOn(own, '2026-12-22', index, '12:30').map((p) => p.type)).toEqual(['flyover']);   // no reveal of a skipped guess
+    expect(postsOn(own, '2026-12-22', index, '12:30').map((p) => p.type)).toEqual(['flyover']);
+    const pair = { ...base, posts: [{ date: '2026-12-21', time: '12:30', type: 'guess', mountains: ['stowe', 'okemo'], skip: true }, { date: '2026-12-21', time: '12:30', type: 'guess-reveal', mountains: ['stowe'] }] };
+    expect(postsOn(pair, '2026-12-21', index, '12:30')).toEqual([]);   // no answer to a skipped guess
   });
 
   it('spots mistakes in the file', () => {
