@@ -9,9 +9,9 @@ The web address is the one in `tools/resorts/<id>.json`. A run may be raised for
 | Result | Mountains |
 | --- | --- |
 | opened, no levels | 67 |
-| levels read | 65 |
+| levels read | 70 |
 | refused | 45 |
-| no address | 22 |
+| no address | 17 |
 | dead | 19 |
 | waits for the owner | 4 |
 | wrong address | 1 |
@@ -98,8 +98,8 @@ The web address is the one in `tools/resorts/<id>.json`. A run may be raised for
 | Klimpfjällsbackarna (`klimpfjallsbackarna`) | - | none | - | no address | no web address in our config; web search 2026-12-24: no site of its own that we may read |
 | Macugnaga - Belvedere (`macugnaga-belvedere`) | macugnagamonterosaski.com/ | partial | 2026-12-24 | levels read | Burki and Gare red; copy made; address found and added |
 | Meråker alpinsenter (`meraker-alpinsenter`) | - | partial | - | no address | no web address in our config; web search 2026-12-24: no site of its own that we may read |
-| Mont Saxonnex (`mont-saxonnex`) | - | none | - | no address | no web address in our config; web search 2026-12-24: no site of its own that we may read |
-| Nad Nádražím - Belveder (`nad-nadrazim-belveder`) | www.skinadrazi.cz/ | none | 2026-12-24 | levels read | address found; the resort counts 4 red and 3 blue runs, and so do our names; its map was not read |
+| Mont Saxonnex (`mont-saxonnex`) | www.lescarroz.com (plan 2025-26, Les 3 villages) | none | 2026-12-24 | levels read | address found; every run agrees |
+| Nad Nádražím - Belveder (`nad-nadrazim-belveder`) | www.skinadrazi.cz/ | none | 2026-12-24 | levels read | address found; its map and the town's leaflet of 2023 read: every run agrees |
 | Polytech ski resort (`polytech`) | - | partial | - | no address | no web address in our config; web search 2026-12-24: no site of its own that we may read |
 | Beijing Xishan (`resort-beijing-343375`) | - | none | - | no address | no web address in our config; web search 2026-12-24: no site of its own that we may read |
 | Laiyuan Qishan Ski Resort (`resort-hebei-b2201b`) | - | none | - | no address | no web address in our config; web search 2026-12-24: no site of its own that we may read |
@@ -110,14 +110,14 @@ The web address is the one in `tools/resorts/<id>.json`. A run may be raised for
 | Tiandingshan (`resort-jilin-8ee1c9`) | - | none | - | no address | no web address in our config; web search 2026-12-24: no site of its own that we may read |
 | Datong Wanlong Baidengshan (`resort-shanxi`) | - | none | - | no address | no web address in our config; web search 2026-12-24: no site of its own that we may read |
 | Qiangrengu Ski Resort (`resort-sichuan-4bed4a`) | - | partial | - | no address | no web address in our config; web search 2026-12-24: no site of its own that we may read |
-| Saas-Almagell - Furggstalden/Heidbodme (`saas-almagell-furggstalden-heidbodme`) | - | partial | - | no address | no site of its own; it is shown on www.saas-fee.ch |
-| Saint-Cergue (`saint-cergue`) | - | none | - | no address | no web address in our config; web search 2026-12-24: no site of its own that we may read |
+| Saas-Almagell - Furggstalden/Heidbodme (`saas-almagell-furggstalden-heidbodme`) | www.saas-fee.ch/en/winter-in-the-saas-valley/piste-map | partial | 2026-12-24 | levels read | shown on the piste map of the Saas valley; corrected copy made |
+| Saint-Cergue (`saint-cergue`) | www.lacote-tourisme.ch/landmarks/teleskis-de-st-cergue/ | none | 2026-12-24 | levels read | words only, no map; www.st-cergue.ch/activites/33511 read too; corrected copy made |
 | Salla (`salla`) | - | none | - | refused | ski.salla.fi refuses us (403) |
 | Skalanka (`skalanka`) | - | none | - | no address | no web address in our config; web search 2026-12-24: no site of its own that we may read |
 | Skiareál Novako (`skiareal-novako`) | novako-ski.cz/ | none | 2026-12-24 | opened, no levels | address found; neither its page nor the town's gives a level |
-| Skilift Altenberg (`skilift-altenberg`) | - | none | - | no address | no web address in our config; web search 2026-12-24: no site of its own that we may read |
+| Skilift Altenberg (`skilift-altenberg`) | www.erlebnisberg-altenberg.de/wintersaison/pistenplan/ | none | 2026-12-24 | levels read | address found; corrected copy made |
 | Sonnenbühl (`sonnenbuhl`) | - | none | - | no address | no web address in our config; web search 2026-12-24: no site of its own that we may read |
-| Stavtjorn Alpin Aksjeselskap (`stavtjorn-alpin-aksjeselskap`) | - | partial | - | no address | no web address in our config; web search 2026-12-24: no site of its own that we may read |
+| Stavtjorn Alpin Aksjeselskap (`stavtjorn-alpin-aksjeselskap`) | stavtjornalpin.no/loypekart/ | partial | 2026-12-24 | levels read | address found; corrected copy made |
 | Yawata Highland 191 (`191-yawata-highland-191`) | yawata191.com/ | partial | - | levels read | noted: a part of the runs read |
 | 3-5 Pigadia (`3-5-3-5-pigadia`) | - | partial | - | levels read | list and run map read (35pigadia.com) |
 | Ådneram Skitrekk (`adneram-skitrekk`) | www.aadneram-skitrekk.no/ | none | - | dead | noted: does not answer |
