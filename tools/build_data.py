@@ -609,10 +609,19 @@ def main():
         k = poi_kind(t)
         if k and t.get("name") and t["name"] not in seen and t.get("aerialway") != "station":
             add_poi(t["name"], k, loc(i))
+    # A drag lift whose skiers let go before the end wheel (config "lift_unloading" with "end": true): its ride and its
+    # "(top)" place end there, where the runs start. The drawn line, its length and its height stay the whole lift's.
+    let_go = {}
+    for L in lift_out:
+        b = {str(k): v for k, v in cfg.get("lift_unloading", {}).items()}.get(str(L["osm"]), {})
+        if b.get("end"):
+            e_, n_ = tf.transform(*b["at"])
+            let_go[L["id"]] = ride_end(L, L["_line"], Point(e_ - x0, n_ - y0), b, trails, elev,
+                                       str(L["osm"]) in map(str, cfg.get("lift_boarding", {})))
     for L in lift_out:
         p = L["pts"]
         add_poi(f"{L['name']} (base)", "lift", (p[0], p[1]))
-        add_poi(f"{L['name']} (top)", "lifttop", (p[-2], p[-1]))
+        add_poi(f"{L['name']} (top)", "lifttop", let_go[L["id"]].coords[-1][:2] if L["id"] in let_go else (p[-2], p[-1]))
 
     # ---- building looks (tools/building_style.py): from tags, name, size and place
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -628,6 +637,9 @@ def main():
         gw.append({"k": "p", "ref": T["id"], "line": T["_line"], "nd": nd, "bridge": T["bridge"], "reach": 220 if T["_loop"] else 38, "loop": T["_loop"]})
     for L, nd in zip(lift_out, lift_ways):
         gw.append({"k": "l", "ref": L["id"], "line": L["_line"], "nd": nd, "bridge": True, "bi": L["both"]})
+        if L["id"] in let_go:
+            part = let_go[L["id"]]
+            gw[-1].update(line=part, nd=[nd[0]], f=round(min(1, part.length / L["_line"].length), 4), let_go=True)
     bases = [Point(L["pts"][0], L["pts"][1]) for L in lift_out]
     walk_ways = []
     for wid, nd, t in ways:
@@ -761,7 +773,7 @@ def main():
         c = list(w["line"].coords)
         bot, top = G.node(c[0]), G.node(c[-1])
         for o in ps:
-            if o["line"].distance(Point(c[-1])) < 110:
+            if o["line"].distance(Point(c[-1])) < (LET_GO if w.get("let_go") else 110):
                 links.append((top, cut(o, c[-1]), "x", bool(w.get("bi"))))
             if o["line"].distance(Point(c[0])) < 110:
                 links.append((cut(o, c[0]), bot, "x", bool(w.get("bi"))))
@@ -813,7 +825,7 @@ def main():
     unloading = {str(k): v for k, v in cfg.get("lift_unloading", {}).items()}
     for w in ls:
         b = unloading.pop(str(lift_out[w["ref"]]["osm"]), None)
-        if b is None:
+        if b is None or w.get("let_go"):
             continue
         line, name = w["line"], lift_out[w["ref"]]["name"]
         e_, n_ = tf.transform(*b["at"])
@@ -1430,6 +1442,30 @@ def centreline(ring, elev):
         pa, pb = a.interpolate(k / m, normalized=True), b.interpolate(k / m, normalized=True)
         mid.append(((pa.x + pb.x) / 2, (pa.y + pb.y) / 2))
     return mid
+
+
+LET_GO = 6   # metres from the point where skiers let go of a drag lift to the runs that start there (tools/lift_let_go.mjs)
+
+
+def ride_end(L, line, q, b, trails, elev, boarded=False):
+    """The ridden part of a drag lift: from the bottom to the start of the shown run nearest to q, where skiers let go."""
+    d, name = line.project(q), L["name"]
+    if L["kind"] != "surface" or L["both"]:
+        raise SystemExit(f"lift_unloading {name}: \"end\" is only for a drag lift that carries skiers one way")
+    if b.get("both") or "reach" in b:
+        raise SystemExit(f"lift_unloading {name}: \"end\" goes without \"both\" and \"reach\"")
+    if boarded:
+        raise SystemExit(f"lift_unloading {name}: \"end\" on a lift that is also in lift_boarding")
+    if line.distance(q) > 10 or not 15 <= line.length - d <= 120 or d < 20:
+        raise SystemExit(f"lift_unloading {name}: the point is {line.distance(q):.0f} m from the lift line, {line.length - d:.0f} m "
+                         "before its end: it must lie on the line, 15 to 120 m before the end wheel")
+    near = min((t["_line"].coords[0][:2] for t in trails if not t.get("hide")), key=lambda p: q.distance(Point(p)), default=None)
+    if near is None or q.distance(Point(near)) > LET_GO:
+        raise SystemExit(f"lift_unloading {name}: no run starts within {LET_GO} m of the point")
+    if elev(*near) <= elev(*line.coords[0][:2]):
+        raise SystemExit(f"lift_unloading {name}: the point is not above the bottom station")
+    print(f"lift ride ends at the runs: {name}, {line.length - d:.0f} m before its end wheel")
+    return LineString([*(p[:2] for p in substring(line, 0, d).coords[:-1]), near])
 
 
 class GraphBuilder:

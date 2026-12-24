@@ -86,5 +86,23 @@
    ]
   }
  ],
- "extra_lifts_note": "Metro Alpin: underground funicular Felskinn - Mittelallalin, on the resort's open-lifts page and winter timetable (last ascent and last descent given, so it runs both ways). Drawn as a straight line between the stations, their places read from our map. The corrected copy marks the whole line as tunnel; at a rebuild set \"rail\": true if OpenStreetMap has the track, else mark the tunnel again. The ride time is our estimate (4.5 minutes, from bahndampf.de): the resort gives none."
+ "extra_lifts_note": "Metro Alpin: underground funicular Felskinn - Mittelallalin, on the resort's open-lifts page and winter timetable (last ascent and last descent given, so it runs both ways). Drawn as a straight line between the stations, their places read from our map. The corrected copy marks the whole line as tunnel; at a rebuild set \"rail\": true if OpenStreetMap has the track, else mark the tunnel again. The ride time is our estimate (4.5 minutes, from bahndampf.de): the resort gives none.",
+ "lift_unloading": {
+  "26316094": {
+   "at": [
+    7.898097,
+    46.051908
+   ],
+   "end": true,
+   "why": "Mittelallalin 2 (T-bar): Allalin (Sommer) starts on the lift's line, 52 m before the end wheel; the made-up way back from the wheel was 27 degrees steep. Taken from the lines, not yet read on the resort's map"
+  },
+  "26316093": {
+   "at": [
+    7.89795,
+    46.052043
+   ],
+   "end": true,
+   "why": "Mittelallalin 3 (T-bar): run 1462710605 starts on the lift's line, 73 m before the end wheel. Taken from the lines, not yet read on the resort's map"
+  }
+ }
 }
