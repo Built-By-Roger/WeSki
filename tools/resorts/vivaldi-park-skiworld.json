@@ -40,5 +40,9 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "drop_ways": {
+  "996683268": "Rock: not operated since the 2024/25 season, says the resort's own slope list (www.sonohotelsresorts.com/skiboard/aboutus, read 24 Dec 2026)",
+  "1427700386": "the lift of the slope Rock: not operated since the 2024/25 season, says the resort's own slope list (www.sonohotelsresorts.com/skiboard/aboutus, read 24 Dec 2026)"
  }
 }

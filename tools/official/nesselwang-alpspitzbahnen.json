@@ -1,0 +1,26 @@
+{
+ "source": "the resort's 2026-27 piste map (Pistenplan_Nesselwang_2026-2027.jpg) on www.nesselwang.de, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Familienabfahrt": 1
+ },
+ "way_ratings": {
+  "478298844": 1,
+  "478298845": 3,
+  "478298846": 2,
+  "478298848": 1,
+  "528069323": 1,
+  "528069329": 1,
+  "643065897": 2,
+  "643065899": 2,
+  "1013527083": 1,
+  "478298847": 0,
+  "478298849": 1,
+  "478298850": 1,
+  "478299195": 1
+ },
+ "way_ratings_note": "478298844 is 1, 528069323 is 2, 478298850 is 3, 478298849 is 4, 478299196 and 478298854 are 5, all blue; 478298846, 643065897 and 643065899 are 6 Wald-Abfahrt, red. All as on live. 478298845 (185 m, black on live) links the middle station with run 4, which the map has blue all the way: the harder kept. 478298848 above the middle station is not on the map as a run of its own.",
+ "not_on_map_note": "The map also has ski route 7 Grüner Strich from the top station, which is not on our map.",
+ "changes": []
+}

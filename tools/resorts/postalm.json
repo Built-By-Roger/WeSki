@@ -51,5 +51,10 @@
    "end": true,
    "why": "its only onward run (run 1011498023) starts on the lift's line 79 m before the end wheel; read from the lines only, not from the resort's map"
   }
+ },
+ "drop_ways": {
+  "1011498019": "not on the resort's 2026-27 winter map and not in its written list of lifts and pistes (postalm.ski/winterpark/skifahren), both read 24 Dec 2026",
+  "1011498020": "not on the resort's 2026-27 winter map and not in its written list of lifts and pistes (postalm.ski/winterpark/skifahren), both read 24 Dec 2026",
+  "166280130": "not on the resort's 2026-27 winter map and not in its written list of lifts and pistes (postalm.ski/winterpark/skifahren), both read 24 Dec 2026"
  }
 }

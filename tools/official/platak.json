@@ -1,0 +1,23 @@
+{
+ "source": "the resort's table of runs and lifts and its piste map (Platak-staze.jpg) on platak.hr/informacije-o-stazama-i-zicarama, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Radeševo 1": 2,
+  "Zavoj 19": 2,
+  "Radeševo 2": 2,
+  "Turistička": 1,
+  "Pristup skijaškoj stazi Tešnje": 1,
+  "Baby staza Pribeniš": 1,
+  "Traka Radeševo 1": 2,
+  "Tešnje": 1,
+  "Pribeniš 1": 2,
+  "Telekit": 2,
+  "Šetnica \"Radeševo\"": 1
+ },
+ "way_ratings": {
+  "294202516": 2
+ },
+ "way_ratings_note": "Every named run is as on live. 294202517 Telekit is run 7, red on the map (read by two readers, the second blind): the same colour as on live, where it was a guess. 294202516 keeps the red of live (the map has a purple connector there). 1326095785 and 1326095786 are short links the map does not show: they stay guesses. The other unnamed links were not read.",
+ "changes": []
+}

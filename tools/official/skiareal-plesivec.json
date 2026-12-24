@@ -1,0 +1,33 @@
+{
+ "source": "the resort's piste map (mapa_plesivec.jpg, on app.sendio.cz, linked by www.plesivec.cz), read 2026-12-24; no robots.txt (404)",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "122029957": 1,
+  "122029966": 1,
+  "122029967": 1,
+  "321100517": 1,
+  "321100518": 3,
+  "321100686": 3,
+  "321100687": 1,
+  "321100689": 1,
+  "575519147": 1,
+  "834351687": 1,
+  "834351689": 1,
+  "834351690": 1,
+  "1014147725": 1,
+  "1014147726": 2,
+  "122029970": 1,
+  "122029971": 1,
+  "122029972": 1,
+  "321103194": 1,
+  "321103195": 1,
+  "575519169": 1,
+  "1014147722": 2,
+  "1014147724": 1,
+  "575519171": 1
+ },
+ "way_ratings_note": "321100518 is 3 Jitka, black; 321100686 is 4 Aida, black at the top and red below on the map: the harder kept; 1014147722 is the red top of 1 and 2; 321100517, 321100687, 321100689 (5 Pavla) and the summit pieces blue. All as on live.",
+ "changes": []
+}

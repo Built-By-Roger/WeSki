@@ -1,0 +1,27 @@
+{
+ "source": "the resort's course map of October 2026 and its lift status list on palcallresort.com, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "183926687": 0,
+  "502983726": 3,
+  "502983729": 2,
+  "502983730": 2,
+  "502983731": 2,
+  "502983725": 2,
+  "502983727": 2,
+  "502983728": 2,
+  "502983732": 2,
+  "502983733": 2,
+  "502983734": 2,
+  "502983735": 0,
+  "502983737": 0,
+  "502983738": 0,
+  "502983739": 2,
+  "502983740": 0,
+  "502983736": 0
+ },
+ "way_ratings_note": "502983726 is D-1, advanced. 183926687 is D-2, 502983736 and 502983740 D-7 and A-2, 502983735 A-4, 502983738 C-3, 502983737 B-6: beginner. 502983731 D-3 and D-6, 502983730 C-1, 502983728 D-5 and C-2, 502983732 C-4 and C-5, 502983733 and 502983734 B-3 and B-4: intermediate. All as on live. 502983729 is D-4 and the lower part of 502983739 is A-1: green on the map, red on live, the harder kept. The lift 92183478 beside B-3 and B-4 is on neither the map nor the lift list, but the runs there end at it: it stays as on live.",
+ "changes": []
+}

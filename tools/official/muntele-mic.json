@@ -1,0 +1,105 @@
+{
+ "source": "the resort's piste map (HARTA-weSKI-Muntele-Mic) and typed list of pistes on weski.ro, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Vâlsanu": 2,
+  "Piticot": 2,
+  "Isai": 2,
+  "Valea Soarelui": 2,
+  "Borlova 2": 2,
+  "Borlova 1": 2
+ },
+ "way_ratings": {
+  "1031418043": 2,
+  "1031418050": 2,
+  "1031418051": 2,
+  "1031418057": 3,
+  "1031418066": 2,
+  "1031418048": 2,
+  "1031418049": 2,
+  "1031595160": 4,
+  "1246372496": 4,
+  "1031595153": 4,
+  "1031595159": 4,
+  "1246372497": 4,
+  "1031595158": 4,
+  "1246372498": 4,
+  "1246372499": 4
+ },
+ "way_ratings_note": "The list calls Vâlsanu, Nordica and Isai red, Felix and Borlova blue; on the map every piste has a red disc, and every line is red but two: Nordica (4) is a black line and one line beside the Borlova lift is blue. The harder counts. 1031418057 Nordica: black, one class harder than its disc and the list (24 % over 955 m). 1031418044, 993748581 and 1031407846 are 1 Vâlsanu, 1031418056 and 1031418054 are 2 Vâlsanu/Nordica, 1031418050 and 1031418051 the starts of 7 and 6: red (read by two readers, the second blind). The freeride routes stay routes. The children's area (1246379096 to 1246379099) and the links in the village are not on the map: not read.",
+ "changes": [
+  {
+   "run": "Nordica",
+   "way": "1031418057",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's piste map: a black line",
+   "date": "2026-12-24",
+   "method": "By number and place on the map, read by two readers, the second blind. The disc and the list say red: the harder counts"
+  },
+  {
+   "run": "Vâlsanu",
+   "way": "1031418044",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste map and typed list of pistes",
+   "date": "2026-12-24",
+   "method": "By number and place on the map, read by two readers, the second blind"
+  },
+  {
+   "run": "Vâlsanu",
+   "way": "993748581",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste map and typed list of pistes",
+   "date": "2026-12-24",
+   "method": "By number and place on the map, read by two readers, the second blind"
+  },
+  {
+   "run": "Vâlsanu",
+   "way": "1031407846",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste map and typed list of pistes",
+   "date": "2026-12-24",
+   "method": "By number and place on the map, read by two readers, the second blind"
+  },
+  {
+   "run": "Piticot",
+   "way": "1031418056",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste map and typed list of pistes",
+   "date": "2026-12-24",
+   "method": "By number and place on the map, read by two readers, the second blind"
+  },
+  {
+   "run": "Piticot",
+   "way": "1031418054",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste map and typed list of pistes",
+   "date": "2026-12-24",
+   "method": "By number and place on the map, read by two readers, the second blind"
+  },
+  {
+   "run": "",
+   "way": "1031418050",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste map and typed list of pistes",
+   "date": "2026-12-24",
+   "method": "By number and place on the map, read by two readers, the second blind"
+  },
+  {
+   "run": "",
+   "way": "1031418051",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste map and typed list of pistes",
+   "date": "2026-12-24",
+   "method": "By number and place on the map, read by two readers, the second blind"
+  }
+ ]
+}
