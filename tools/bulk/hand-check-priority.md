@@ -1125,3 +1125,24 @@ with their ratings files first: nothing on live is easier than its file.
 - Searched without finding an official source: Gausta, Gålå, Klimpfjäll, Lecht, Kartepe, Kraličák, Figura Praděd, Litmanová,
   Hochfelln, Budor, Dry Hill, Greenpia Onuma, Ogna Hotaka, Kyowa and Les Entremonts.
 - Grong (`grong-skisenter`): the resort's site has no ski map.
+
+Unchecked mountains without a ratings file, 2026-12-24 (`claude/rating-checks-dec24`), by number of lifts. Read on the resort's own map or list;
+the full reading and the source are in `tools/official/<id>.json`. All were compared with the live map.
+
+- Every run as on live, or live on the harder side: Tambara Park (`tambara-park`), Yabuhara Kogen (`yabuhara-kogen`), Štrbské Pleso
+  (`strbske-pleso`), Schwarzsee (`schwarzsee`), Vassfjellet (`vassfjellet-skisenter`), Nesselwang (`nesselwang-alpspitzbahnen`),
+  Postalm (`postalm`), Mitterdorf (`mitterdorf`).
+- Weißsee Gletscherwelt (`weisee-gletscherwelt`): the way from Grünsee down to Enzingerboden was blue or a red guess and is a ski route
+  on the resort's map; the west way at the Medelz chair too.
+- Wispile (`wispile-gstaad`): the top of run 63 was blue and is red; the run from Bodme to the valley is black in its upper part.
+  For the rebuild: cut 95407380 where the blue 62 joins; the map has the lower part blue.
+- Sapporo Kokusai (`sapporo-kokusai-skiing`): Echo is advanced in the course list and red on the map: black, the harder.
+- Milzkalns (`milzkalns`): three greens are blue on the resort's map. Our names there (easy, novice and so on) are levels, not names.
+- Platak (`platak`) and Vivaldi Park (`vivaldi-park-skiworld`): the guesses Telekit and two pieces of Classic have a rating of the resort.
+  Vivaldi's Funky is one class easier in the list than on live: at the rebuild.
+- To decide, runs we show and the resort does not: Vallåsen (`vallasen-hallandsas`), whose winter map has skiing at two lifts only (runs 8 and
+  9), the lifts København and Malmö in grey for bicycles; Rock at Vivaldi Park, "not operated since 2024/25" in the list; the
+  Gschlösslbahn at Postalm with its two runs; the Tauernmoos lift and its run 209911899 at Weißsee.
+- Stay as live: Oberwiesenthal (`oberwiesenthal`, the resort's list has numbers and colours, and its colours fit, but the plan is
+  Intermaps), Gausta (`gausta-skisenter`), Ofterschwang (`ofterschwang-gunzesried`, Intermaps), Peuramaa (`peuramaa`, the map lies on a host
+  closed to us), Skeikampen (`skeikampen`) and Radstadt-Altenmarkt (`radstadt-altenmarkt`), whose pages carry no map or list we can read.

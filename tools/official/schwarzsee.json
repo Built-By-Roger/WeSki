@@ -1,0 +1,39 @@
+{
+ "source": "the resort's piste map with legend (February 2025) on kaisereggbahnen-schwarzsee.ch, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Riggisalp": 1,
+  "Bodenlift-Piste": 1,
+  "Oberweg-Piste": 1,
+  "Riggisalp rot": 2,
+  "Trainerlift Piste": 1,
+  "Riggisalp FIS-Piste": 2,
+  "Hürlisboden": 2,
+  "Kaiseregg rot": 2,
+  "Kanonenrohr": 4
+ },
+ "way_ratings": {
+  "159152778": 1,
+  "159152784": 1,
+  "1021872101": 2,
+  "1021872103": 1,
+  "159152787": 1,
+  "159152790": 1,
+  "159152796": 1,
+  "159310519": 1,
+  "159310521": 1,
+  "159510078": 1,
+  "293580092": 1,
+  "1021872104": 2,
+  "1021874373": 1,
+  "1239983314": 2,
+  "159152799": 1,
+  "1239983316": 1,
+  "1239983317": 1,
+  "1239983318": 1,
+  "1239983319": 2
+ },
+ "way_ratings_note": "As on live. Two ways of Kaiseregg are harder on live than on the map, and the harder is kept: 1239983319 (red here; the map has run 7 Kaiseregg blau there) and 1239983320 Kanonenrohr (a ski route here; the map has it as black run 9).",
+ "changes": []
+}

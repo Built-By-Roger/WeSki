@@ -1,0 +1,94 @@
+{
+ "source": "the resort's winter map with legend (Winterpanorama_Weisssee_Gletscherwelt.jpg) on www.gletscherwelt-weissee.at, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "30045614": 2,
+  "30045721": 4,
+  "209911890": 2,
+  "209911900": 4,
+  "209911891": 2,
+  "209911893": 4,
+  "209911895": 4,
+  "209911896": 2,
+  "209911901": 1,
+  "209911902": 0,
+  "209911903": 2,
+  "209911904": 1,
+  "209911905": 1,
+  "209911906": 2,
+  "279501909": 2,
+  "279501979": 2,
+  "279501981": 2,
+  "554563839": 2,
+  "563328689": 1,
+  "620782432": 4,
+  "1053420111": 1,
+  "1053420115": 2,
+  "1053420116": 2,
+  "1053420117": 1,
+  "1053420118": 2,
+  "209911907": 4,
+  "620782433": 4,
+  "992562839": 4,
+  "992562840": 4
+ },
+ "way_ratings_note": "The way from the middle station Grünsee to Enzingerboden (620782432, 992562839, 992562840, 209911907, 620782433) is a ski route on the map, and so is the upper part of 209911900 from the Medelz chair (read by two readers, the second blind); its lower part has only a ski touring line there: the whole way is a ski route. 30045614 and 209911903 red, 209911901 and 209911905 blue as on live. 209911906 and the links at the Schafbühellift may be blue on the map: the harder of live kept. 209911893 at the Zehnerlift is black on the map, a freeride line (OpenStreetMap: expert) on live: the harder kept. 209911899 and its side pieces 554563841 and 554563843 towards the Tauernmoos, and that lift, are not on the map or in the resort's list of lifts: not read.",
+ "changes": [
+  {
+   "run": "",
+   "way": "209911900",
+   "from": 2,
+   "to": 4,
+   "source": "the resort's winter map: a dashed red line, Skiroute in its legend",
+   "date": "2026-12-24",
+   "method": "By place on the map, read by two readers, the second blind"
+  },
+  {
+   "run": "",
+   "way": "620782432",
+   "from": 1,
+   "to": 4,
+   "source": "the resort's winter map: a dashed red line, Skiroute in its legend",
+   "date": "2026-12-24",
+   "method": "By place on the map, read by two readers, the second blind"
+  },
+  {
+   "run": "",
+   "way": "992562839",
+   "from": 1,
+   "to": 4,
+   "source": "the resort's winter map: a dashed red line, Skiroute in its legend",
+   "date": "2026-12-24",
+   "method": "By place on the map, read by two readers, the second blind"
+  },
+  {
+   "run": "",
+   "way": "992562840",
+   "from": 1,
+   "to": 4,
+   "source": "the resort's winter map: a dashed red line, Skiroute in its legend",
+   "date": "2026-12-24",
+   "method": "By place on the map, read by two readers, the second blind"
+  },
+  {
+   "run": "",
+   "way": "209911907",
+   "from": 1,
+   "to": 4,
+   "source": "the resort's winter map: a dashed red line, Skiroute in its legend",
+   "date": "2026-12-24",
+   "method": "By place on the map, read by two readers, the second blind. Was a guess on live"
+  },
+  {
+   "run": "",
+   "way": "620782433",
+   "from": 2,
+   "to": 4,
+   "source": "the resort's winter map: a dashed red line, Skiroute in its legend",
+   "date": "2026-12-24",
+   "method": "By place on the map, read by two readers, the second blind. Was a guess on live"
+  }
+ ]
+}

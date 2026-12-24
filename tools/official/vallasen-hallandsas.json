@@ -1,0 +1,12 @@
+{
+ "source": "the resort's piste map (vallasen-pistkarta.jpg, October 2024, on its home page in December 2026) on skivallasen.se, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "partial": "only Halmstad (run 9): the resort's winter map shows run 9, run 8 (blue) and the park, and has the two lifts beside the other runs in grey, for bicycles only",
+ "runs": {
+  "Halmstad": 0
+ },
+ "way_ratings": {},
+ "way_ratings_note": "Halmstad is run 9 at the chairlift Sleipner, green (very easy), as on live.",
+ "changes": []
+}

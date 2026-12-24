@@ -1,0 +1,29 @@
+{
+ "source": "the resort's 2026-27 piste map (mapa-strbske-pleso-2026-27-v2.jpg) on www.vt.sk, read 2026-12-24; no robots.txt (404)",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "200140203": 2,
+  "322874246": 2,
+  "200140190": 2,
+  "200140194": 2,
+  "200140208": 1,
+  "322874245": 0,
+  "322874248": 2,
+  "322874249": 1,
+  "322874250": 1,
+  "322874251": 2,
+  "322874252": 1,
+  "538713569": 1,
+  "963137463": 2,
+  "1150289545": 1,
+  "1150289546": 1,
+  "1150289547": 1,
+  "1150289549": 2,
+  "1150289551": 1,
+  "1150289552": 1
+ },
+ "way_ratings_note": "322874246 is 5, 200140203 with 963137463 is 1, 322874251 is 1a, 1150289549 with 200140190 is 2, 322874248 with 200140194 is 3, all red; 4, 4a, 5a and 6 blue. All as on live. 322874245 (green, 644 m long, 24 m drop) lies where the map has the orange dashed ski path 1: a flat way, kept as on live.",
+ "changes": []
+}
