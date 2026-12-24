@@ -6,12 +6,13 @@ steepest 30 m on our terrain. **163 are within it and were not looked at further
 "Only way" was tested with the app's own directions, kept to the skier's level: from the top of every lift, which lifts and easy runs
 can no longer be reached, once with a guess counted one level harder and once by the drawn colour.
 
-## Raised one level, still a guess (17 runs, 16 maps)
+## Raised one level, still a guess (18 runs, 17 maps)
 
-No level from the resort was found for these. No lift and no easy run loses its way.
+No level from the resort was found for these. No lift and no easy run loses its way, except from the top of Baby Orsetto at Roccaraso: from 30 degrees on, a run is raised even when it is the only easy way.
 
 | Mountain | Way | Name | Length m | Steepest 30 m | Old | New |
 | --- | --- | --- | --- | --- | --- | --- |
+| roccaraso-rivisondoli | 297367853 | Orsetto | 1034 | 32.1 (first 60 m; 30 m terrain) | blue | red |
 | big-sky | 1467806486 | | 409 | 30.8 | blue | black |
 | park-city | 990515735 | Off Ramp | 441 | 30.6 | blue | black |
 | alta-snowbird | 1335849280 | | 131 | 30.5 | blue | black |
@@ -45,11 +46,10 @@ las-lenas, beside TK Urano, by place on the resort's piste map, two readers: 294
 map and red on the resort's live list, so held red (live: green); 294534941 is Selene or Club de la Nieve - Urano, both blue (live: green).
 A blue skier still gets away from the top of the lift by Urano - Vesta (blue), but can no longer lap the lift on blue.
 
-## Not raised: it is the only easy way (7 runs)
+## Not raised: it is the only easy way, and under 30 degrees (6 runs)
 
 | Mountain | Way | Name | Steepest 30 m | What would be cut off |
 | --- | --- | --- | --- | --- |
-| roccaraso-rivisondoli | 297367853 | Orsetto | 32.1 | every way on from the top of Baby Orsetto. Only its first 60 m are steep (30 m terrain); neither run nor lift is on the resort's November 2026 map |
 | sorenberg | 784508745 | | 29.7 | the easy runs 263229311 and 784508746. Steep only in its first 30 to 60 m |
 | ani-mt-moriyoshi | 1134029377 | | 29.4 | the green way to the base. Two readers take it for 4 Rakuraku, which the resort gives at most 10 degrees: line or run is not settled |
 | mammoth | 1499653534 | East Bowl | 28.8 | the blue way back to Face Lift Express |

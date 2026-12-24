@@ -189,11 +189,13 @@
   "94136393": 2,
   "776931422": 2,
   "20776931422": 1,
-  "776875565": 2
+  "776875565": 2,
+  "297367853": 2
  },
- "way_ratings_note": "2026-12-23: unnamed 94136393: run 42 Panoramica (red, 1144 m), the only run from the top of the Del Pratelletto lift to Crete Rosse; this line is 1207 m; Paradiso 776931422: run 64 Paradiso is blue on the list, but the map draws its middle part red with a red disc; one line here, so red 776875565: 2026-12-23: far too steep for its colour on our terrain; no resort source read, so one level harder, as a guess (steep-missed-ne2.md)",
+ "way_ratings_note": "2026-12-23: unnamed 94136393: run 42 Panoramica (red, 1144 m), the only run from the top of the Del Pratelletto lift to Crete Rosse; this line is 1207 m; Paradiso 776931422: run 64 Paradiso is blue on the list, but the map draws its middle part red with a red disc; one line here, so red 776875565: 2026-12-23: far too steep for its colour on our terrain; no resort source read, so one level harder, as a guess (steep-missed-ne2.md) 2026-12-24: 297367853 (Orsetto) one level harder as a guess, 32 degrees over 30 m on our terrain, although it is the only way on from the top of Baby Orsetto (from 30 degrees on, steep-guesses-aerial.md).",
  "rebuild_note": "2026-12-23: entries for the next rebuild are in this file and split_ways in the config; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
  "unconfirmed": {
-  "776875565": "too steep for its colour; no resort source read yet"
+  "776875565": "too steep for its colour; no resort source read yet",
+  "297367853": "32 degrees over its first 60 m on our terrain; neither the run nor its lift is on the resort's November 2026 map, so one level harder, as a guess"
  }
 }
