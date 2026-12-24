@@ -1114,4 +1114,5 @@ export default {
   2777: "Atención: tramo a pie empinado.",
   2778: "Este camino puede ser empinado en algunos puntos.",
   2779: "un enlace empinado fuera de las pistas marcadas",
+  2780: "Negra, para expertos",
 };

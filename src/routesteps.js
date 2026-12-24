@@ -10,7 +10,10 @@ export const stepColor = (kind) => (kind === 'lift' ? COLORS.lift : ['up', 'cros
 /** The level a ski step counts as against the limit, in words: a blue-black run says so (it counts above a blue
  *  limit), and a run whose rating is a guess says the rating is unconfirmed (it counts one level harder). */
 export function stepLevel(R, s) {
-  const tr = R.trails[s.ref], sc = scheme(R), name = tr ? sc.names[cls(R, tr)] : levelName(R, s.d);
+  const tr = R.trails[s.ref], sc = scheme(R);
+  // drawn black, but harder than the limit Black: the piste colours end there (#651)
+  const expert = tr?.d === 3 && sc.id === 'eu' && cls(R, tr) === 3;
+  const name = expert ? t('Black, expert') : tr ? sc.names[cls(R, tr)] : levelName(R, s.d);
   if (tr?.bb && sc.id === 'us' && s.d < 3) return `${name} / ${sc.names[s.d + 1]}`;
   if (tr?.u) return t('{0}, rating unconfirmed', name);
   return name;
