@@ -43,7 +43,7 @@
   "30 Pengelstein II": 1,
   "31 Schroll-Skirast": 1,
   "32 Hieslegg": 2,
-  "32a Hieslegg": 2,
+  "32a Hieslegg": 4,
   "33 Giggling": 4,
   "34 Pengelstein-Süd": 4,
   "35 Kaser-Krin": 4,
@@ -105,7 +105,10 @@
   "Übungswiese Aschau": 1,
   "Übungswiese Kirchberg": 1,
   "Übungswiese Reith I": 1,
-  "Übungswiese Reith II": 1
+  "Übungswiese Reith II": 1,
+  "42 Gaisberg-Rennstrecke": 3,
+  "30a Kälberwald": 1,
+  "64 Bärenbadkogel II": 1
  },
  "blue_black": [],
  "numbers": {
@@ -152,7 +155,7 @@
   "30a": 1,
   "31": 1,
   "32": 2,
-  "32a": 2,
+  "32a": 4,
   "33": 4,
   "34": 4,
   "35": 4,
@@ -266,7 +269,7 @@
   "Übungslift Reith"
  ],
  "lifts_source": "the same page, list of lifts, codes left out; Panoramabahn I and II written with OpenStreetMap's full names (the short name matched an unrelated Panoramabahn chair far to the north-east). The snowcat 'Schneekatze' (H12) is not a lift",
- "numbers_note": "Numbers whose runs carry different grades are matched by name only: 21, 75. From the printed map 2024, because the list does not have them: 11a, 30a, 42, 50a, 64, 67a, 68a, 70c. 39 Obwiesen is a medium piste on the list and an orange ski route on the printed map: the harder is kept.",
+ "numbers_note": "Numbers whose runs carry different grades are matched by name only: 21, 75. From the printed map 2024, because the list does not have them: 11a, 30a, 42, 50a, 64, 67a, 68a, 70c. 39 Obwiesen is a medium piste on the list and an orange ski route on the printed map: the harder is kept. The plan of 2026-27 has the same grades for 30a, 42 and 64.",
  "hide": {
   "way 956695992": "an unlisted OpenStreetMap piece named Walde lying on the Streif Familienabfahrt for its whole length (the same ground drawn twice)"
  },
@@ -292,9 +295,36 @@
   "1000099469": 4,
   "1551211797": 4,
   "150132246": 4,
-  "90647712": 2
+  "90647712": 4,
+  "325184322": 3,
+  "154523859": 1,
+  "364619014": 1,
+  "569722828": 1,
+  "1361000530": 1,
+  "154471864": 1,
+  "364619015": 1,
+  "434343627": 1,
+  "32267775": 1,
+  "115117575": 2,
+  "154482953": 2,
+  "154482954": 3,
+  "1315883219": 1,
+  "1320392701": 1,
+  "77244852": 1,
+  "325441752": 1,
+  "325184323": 2,
+  "364300049": 4,
+  "1315883220": 2,
+  "325191555": 2,
+  "622407119": 3,
+  "622407115": 3,
+  "94961889": 2,
+  "364619009": 2,
+  "1471122715": 2,
+  "364619010": 2,
+  "474426157": 2
  },
- "way_ratings_note": "2026-12-22, KitzSki piste map 2024 (skimap.org 34909): 1577194172 is one of the orange dashed ski routes at the Maierlbahn, Kirchberg. 32a Hieslegg (90647712) has 'Skiroute' in OpenStreetMap only: the resort's map draws it as an ordinary red piste and its list pairs it with 32, red. It stays red. Same day, from the same printed map: 198903417 is the black cut across a bend of 26a; 1354443786, the 51 m steep cut (39 %) just above it, is not drawn and takes the same colour, the harder; 364619007 is ski route 35; 364619012 the red end of 32 at the Pengelstein I top station; 1361000527 and 154471866 the ridge that red 74a and blue 76 share; 1354487311 links 75 and the end of black 75a, is not drawn by itself and takes the harder; 510433884 the red cut across the last bend of 20; 579029875 the ground below the Alpenhaus lift where a red line runs to its foot and a blue one leaves from the same top; 1037424944 and 319923961 the red branch of 21 past the Rasmusleiten lift, drawn side by side with a blue line for part of the way; 207469202 is 67a; 1000099469 and 1551211797 are ski route 70c. Read a second time by a reader who had not seen the first reading (all but 70c and the colours from the list): the same.",
+ "way_ratings_note": "2026-12-22, KitzSki piste map 2024 (skimap.org 34909): 1577194172 is one of the orange dashed ski routes at the Maierlbahn, Kirchberg. 32a Hieslegg (90647712) was an ordinary red piste on the 2024 map and on the list (changed on 2026-12-24, see below). Same day, from the same printed map: 198903417 is the black cut across a bend of 26a; 1354443786, the 51 m steep cut (39 %) just above it, is not drawn and takes the same colour, the harder; 364619007 is ski route 35; 364619012 the red end of 32 at the Pengelstein I top station; 1361000527 and 154471866 the ridge that red 74a and blue 76 share; 1354487311 links 75 and the end of black 75a, is not drawn by itself and takes the harder; 510433884 the red cut across the last bend of 20; 579029875 the ground below the Alpenhaus lift where a red line runs to its foot and a blue one leaves from the same top; 1037424944 and 319923961 the red branch of 21 past the Rasmusleiten lift, drawn side by side with a blue line for part of the way; 207469202 is 67a; 1000099469 and 1551211797 are ski route 70c. Read a second time by a reader who had not seen the first reading (all but 70c and the colours from the list): the same. 2026-12-24, the whole map read against the plan of 2026-27. Several runs share a name there, so these are given piece by piece: 32a (90647712) is a ski route now. Of the two Gaisberg runs 325184322 is 42, the black race course, and 325184323 is 41, red. Zweitausender: 154482953 is red 75, 364300049 ski route 75, 154482954 black 75a, 115117575 red 74a. Fleck: blue 25 is the winding line (1315883219, 1320392701, 77244852, 325441752), red 25a the straight one (1315883220, 325191555); the top piece of 325191555, above the left hairpin, is not drawn and takes the red. Raintal 622407119 and 622407115 both stay black: 4 (red) and 4a (black) touch halfway on the plan, our two lines cross there, and neither reader could say which half is which. Resterkogel 1584718396 (69 m, number 70b, blue on the plan) was not read a second time and stays red. 94961889, 364619009, 364619010, 474426157 and 1471122715 (named Hieslegg, number 32 or none) stay red as 32: written out because the list has the ski route 32a under the same name and the harder would count.",
  "changes": [
   {
    "run": "Skiroute",
@@ -475,22 +505,172 @@
    "source": "KitzSki's own list (map.kitzski.at), 2026-12-22, and its piste map 2024 (skimap.org 34909)",
    "date": "2026-12-22",
    "method": "list"
+  },
+  {
+   "run": "32a Hieslegg",
+   "way": "90647712",
+   "from": 2,
+   "to": 4,
+   "source": "KitzSki piste plan 2026-27 (kitzski.at, Publikationen & Downloads, 'KitzSki-Winterinfoplan', made 2026-07-10; numbered map and typed list) and KitzSki's own list (map.kitzski.at, 2026-12-22)",
+   "date": "2026-12-24",
+   "method": "by number and place on the map, two readers (the second without knowing our colour); the plan draws it as an orange dashed ski route. The web list still has it red: the harder counts"
+  },
+  {
+   "run": "42 Gaisberg-Rennstrecke",
+   "way": "325184322",
+   "from": 2,
+   "to": 3,
+   "source": "KitzSki piste plan 2026-27 (kitzski.at, Publikationen & Downloads, 'KitzSki-Winterinfoplan', made 2026-07-10; numbered map and typed list) and KitzSki's own list (map.kitzski.at, 2026-12-22)",
+   "date": "2026-12-24",
+   "method": "by number and place on the map, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "72c Hanglalm-Hartkaser",
+   "way": "154523859",
+   "from": 2,
+   "to": 1,
+   "source": "KitzSki piste plan 2026-27 (kitzski.at, Publikationen & Downloads, 'KitzSki-Winterinfoplan', made 2026-07-10; numbered map and typed list) and KitzSki's own list (map.kitzski.at, 2026-12-22)",
+   "date": "2026-12-24",
+   "method": "by number and place on the map, two readers (the second without knowing our colour); the level came by name, and the name has several runs"
+  },
+  {
+   "run": "72 Hanglalm",
+   "way": "364619014",
+   "from": 2,
+   "to": 1,
+   "source": "KitzSki piste plan 2026-27 (kitzski.at, Publikationen & Downloads, 'KitzSki-Winterinfoplan', made 2026-07-10; numbered map and typed list) and KitzSki's own list (map.kitzski.at, 2026-12-22)",
+   "date": "2026-12-24",
+   "method": "by number and place on the map, two readers (the second without knowing our colour); the level came by name, and the name has several runs"
+  },
+  {
+   "run": "72 Hanglalm",
+   "way": "569722828",
+   "from": 2,
+   "to": 1,
+   "source": "KitzSki piste plan 2026-27 (kitzski.at, Publikationen & Downloads, 'KitzSki-Winterinfoplan', made 2026-07-10; numbered map and typed list) and KitzSki's own list (map.kitzski.at, 2026-12-22)",
+   "date": "2026-12-24",
+   "method": "by number and place on the map, two readers (the second without knowing our colour); the level came by name, and the name has several runs"
+  },
+  {
+   "run": "73a Hartkaser-Hanglalm",
+   "way": "1361000530",
+   "from": 2,
+   "to": 1,
+   "source": "KitzSki piste plan 2026-27 (kitzski.at, Publikationen & Downloads, 'KitzSki-Winterinfoplan', made 2026-07-10; numbered map and typed list) and KitzSki's own list (map.kitzski.at, 2026-12-22)",
+   "date": "2026-12-24",
+   "method": "by number and place on the map, two readers (the second without knowing our colour); the level came by name, and the name has several runs"
+  },
+  {
+   "run": "73 / 73a Hartkaser, first 87 m",
+   "way": "154471864",
+   "from": 2,
+   "to": 1,
+   "source": "KitzSki piste plan 2026-27 (kitzski.at, Publikationen & Downloads, 'KitzSki-Winterinfoplan', made 2026-07-10; numbered map and typed list) and KitzSki's own list (map.kitzski.at, 2026-12-22)",
+   "date": "2026-12-24",
+   "method": "by number and place on the map, two readers (the second without knowing our colour); the level came by name, and the name has several runs"
+  },
+  {
+   "run": "73 Hartkaser",
+   "way": "364619015",
+   "from": 2,
+   "to": 1,
+   "source": "KitzSki piste plan 2026-27 (kitzski.at, Publikationen & Downloads, 'KitzSki-Winterinfoplan', made 2026-07-10; numbered map and typed list) and KitzSki's own list (map.kitzski.at, 2026-12-22)",
+   "date": "2026-12-24",
+   "method": "by number and place on the map, two readers (the second without knowing our colour); the level came by name, and the name has several runs"
+  },
+  {
+   "run": "64 Bärenbadkogel II",
+   "way": "434343627",
+   "from": 3,
+   "to": 1,
+   "source": "KitzSki piste plan 2026-27 (kitzski.at, Publikationen & Downloads, 'KitzSki-Winterinfoplan', made 2026-07-10; numbered map and typed list) and KitzSki's own list (map.kitzski.at, 2026-12-22)",
+   "date": "2026-12-24",
+   "method": "by number and place on the map, two readers (the second without knowing our colour); the level came by name, and the name has several runs; two levels easier: blue on the map and in the typed list of the plan 2026-27 and on the printed map 2024; the web list does not have 64"
+  },
+  {
+   "run": "64a Bärenbadkogel I + II",
+   "way": "32267775",
+   "from": 3,
+   "to": 1,
+   "source": "KitzSki piste plan 2026-27 (kitzski.at, Publikationen & Downloads, 'KitzSki-Winterinfoplan', made 2026-07-10; numbered map and typed list) and KitzSki's own list (map.kitzski.at, 2026-12-22)",
+   "date": "2026-12-24",
+   "method": "by number and place on the map, two readers (the second without knowing our colour); the level came by name, and the name has several runs; two levels easier: blue on the plan 2026-27 and on the web list"
+  },
+  {
+   "run": "74a Hartkaser-Zweitausender",
+   "way": "115117575",
+   "from": 4,
+   "to": 2,
+   "source": "KitzSki piste plan 2026-27 (kitzski.at, Publikationen & Downloads, 'KitzSki-Winterinfoplan', made 2026-07-10; numbered map and typed list) and KitzSki's own list (map.kitzski.at, 2026-12-22)",
+   "date": "2026-12-24",
+   "method": "by number and place on the map, two readers (the second without knowing our colour); the level came by name, and the name has several runs; red on the plan 2026-27 and on the web list"
+  },
+  {
+   "run": "75 Zweitausender",
+   "way": "154482953",
+   "from": 4,
+   "to": 2,
+   "source": "KitzSki piste plan 2026-27 (kitzski.at, Publikationen & Downloads, 'KitzSki-Winterinfoplan', made 2026-07-10; numbered map and typed list) and KitzSki's own list (map.kitzski.at, 2026-12-22)",
+   "date": "2026-12-24",
+   "method": "by number and place on the map, two readers (the second without knowing our colour); the level came by name, and the name has several runs; red on the plan 2026-27 and on the web list. The ski route of the same number is 364300049"
+  },
+  {
+   "run": "75a Zweitausender",
+   "way": "154482954",
+   "from": 4,
+   "to": 3,
+   "source": "KitzSki piste plan 2026-27 (kitzski.at, Publikationen & Downloads, 'KitzSki-Winterinfoplan', made 2026-07-10; numbered map and typed list) and KitzSki's own list (map.kitzski.at, 2026-12-22)",
+   "date": "2026-12-24",
+   "method": "by number and place on the map, two readers (the second without knowing our colour); the level came by name, and the name has several runs"
+  },
+  {
+   "run": "25 Fleck, from the Fleckalmbahn top",
+   "way": "1315883219",
+   "from": 2,
+   "to": 1,
+   "source": "KitzSki piste plan 2026-27 (kitzski.at, Publikationen & Downloads, 'KitzSki-Winterinfoplan', made 2026-07-10; numbered map and typed list) and KitzSki's own list (map.kitzski.at, 2026-12-22)",
+   "date": "2026-12-24",
+   "method": "by number and place on the map, two readers (the second without knowing our colour); the level came by name, and the name has several runs"
+  },
+  {
+   "run": "25 Fleck",
+   "way": "1320392701",
+   "from": 2,
+   "to": 1,
+   "source": "KitzSki piste plan 2026-27 (kitzski.at, Publikationen & Downloads, 'KitzSki-Winterinfoplan', made 2026-07-10; numbered map and typed list) and KitzSki's own list (map.kitzski.at, 2026-12-22)",
+   "date": "2026-12-24",
+   "method": "by number and place on the map, two readers (the second without knowing our colour); the level came by name, and the name has several runs"
+  },
+  {
+   "run": "25 Fleck",
+   "way": "77244852",
+   "from": 2,
+   "to": 1,
+   "source": "KitzSki piste plan 2026-27 (kitzski.at, Publikationen & Downloads, 'KitzSki-Winterinfoplan', made 2026-07-10; numbered map and typed list) and KitzSki's own list (map.kitzski.at, 2026-12-22)",
+   "date": "2026-12-24",
+   "method": "by number and place on the map, two readers (the second without knowing our colour); the level came by name, and the name has several runs"
+  },
+  {
+   "run": "25 Fleck",
+   "way": "325441752",
+   "from": 2,
+   "to": 1,
+   "source": "KitzSki piste plan 2026-27 (kitzski.at, Publikationen & Downloads, 'KitzSki-Winterinfoplan', made 2026-07-10; numbered map and typed list) and KitzSki's own list (map.kitzski.at, 2026-12-22)",
+   "date": "2026-12-24",
+   "method": "by number and place on the map, two readers (the second without knowing our colour); the level came by name, and the name has several runs"
   }
  ],
  "map_names": {
   "Skiroute Alte Wacht": "62a Alte Wacht"
  },
  "keep_live": {
-  "115117575": 4,
-  "154482953": 4,
-  "154482954": 4,
-  "364300049": 4,
   "1354443781": 2,
   "319925856": 2
  },
- "keep_live_note": "2026-12-22: the live map draws these harder than the list. The four Zweitausender pieces (74a, 75, 75a) stay ski routes: the list has a red run and a ski route of the same number 75, and which piece is which has not been settled. The other two are short links that stay red.",
+ "keep_live_note": "2026-12-22: two short links the live map draws harder than the list; they stay red. (The four Zweitausender pieces that stood here were settled on 2026-12-24 with the plan of 2026-27, see way_ratings_note.)",
  "not_on_list": {
   "319921374": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
   "956695993": "nothing in this file shows that the resort uses this name; the entry only carries the rating"
- }
+ },
+ "source_check": "2026-12-24: every numbered run compared with KitzSki piste plan 2026-27 (kitzski.at, Publikationen & Downloads, 'KitzSki-Winterinfoplan', made 2026-07-10; numbered map and typed list); the grades agree with this file except 32a"
 }
