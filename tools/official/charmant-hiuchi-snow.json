@@ -2,7 +2,6 @@
  "source": "the resort's own course map (https://charmant-hiuchi.jp/gelande/, picture gelande02.jpg), read 2026-12-23. Black advanced (上級), red intermediate (中級), green beginner (初級); dotted lines are ungroomed. robots.txt leaves it open",
  "fetched": "2026-12-23",
  "scheme": "colour",
- "partial": "only the lines in way_ratings are rated from here; any other line keeps its live rating",
  "runs": {},
  "way_ratings": {
   "455177723": 3,

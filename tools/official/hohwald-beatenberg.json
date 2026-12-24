@@ -2,13 +2,19 @@
  "source": "the Beatenberg winter 2026/27 brochure (https://www.interlaken.swiss/fileadmin/pdf/prospekte-flyer/Prospekttour/beatenberg-winter-2026-27.pdf), read 2026-12-23: its map shows only blue (leicht) and red (mittelschwer) runs at Hohwald. The lift company's own site could not be used: its robots.txt could not be read",
  "fetched": "2026-12-23",
  "scheme": "colour",
- "partial": "only the two short pieces in way_ratings are rated from here; the other runs were compared by place and match the live map (runs_note)",
  "runs": {},
  "way_ratings": {
   "1081798352": 1,
-  "1081798353": 1
+  "1081798353": 1,
+  "376587388": 1,
+  "376587389": 1,
+  "1081798349": 1,
+  "1081798356": 1,
+  "376587390": 2,
+  "376587391": 2,
+  "1081798357": 1
  },
- "way_ratings_note": "The resort has no green run; the two short pieces at the lift are shown blue.",
+ "way_ratings_note": "The resort has no green run; the two short pieces at the lift are shown blue. 2026-12-24: the 7 lines that were compared by place and match the live map are now written down one by one.",
  "runs_note": "Same as on the live map: the runs on both sides of the lift red, the wide run to the east blue.",
  "changes": [
   {

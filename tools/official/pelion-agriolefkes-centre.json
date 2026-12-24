@@ -1,25 +1,43 @@
 {
- "source": "none: only the pieces in way_ratings, from OpenStreetMap's own two levels",
- "fetched": "2026-12-23",
+ "source": "the resort's run list and piste map (pelionskicentre.gr), read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
  "scheme": "colour",
- "runs": {},
- "partial": "only the pieces named in way_ratings; no other rating was checked",
+ "runs": {
+  "Θέτις": 2,
+  "Ιάσων": 2,
+  "Φαλκονέρα": 3
+ },
  "way_ratings": {
-  "170305644": 3
+  "170305639": 3,
+  "170305640": 3,
+  "170305643": 3,
+  "170305654": 1,
+  "170305642": 2,
+  "294940578": 2,
+  "170305644": 2
+ },
+ "way_ratings_note": "By place, two readers. Φαλκονέρα (170305646) is the joint end of 2 and 3: black in its first third, then red: black. The upper Πανόραμα (170305644) is red on the list and map, black on live. 170305654 is 6, easy; its first 250 m is probably the red 2a, so it stays a guess: cut there at the rebuild (plan about (925,790)). 6a (294940578) is easy on the list and red on the map: the harder. Missing on our map: 1 Πυλώνες, 5 Κενταύρων, 2b and the western half of 6.",
+ "unconfirmed": {
+  "170305654": "6 is easy, but the first 250 m of our line is probably the red 2a"
  },
  "changes": [
   {
-   "run": "Πανόραμα",
-   "way": "170305644",
+   "run": "Φαλκονέρα",
+   "way": "170305646",
    "from": 2,
    "to": 3,
-   "source": "no permitted source for this piece; harder of the two levels the run name carries",
-   "date": "2026-12-23",
-   "method": "rule"
+   "source": "the resort's run list and piste map (pelionskicentre.gr)",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind"
+  },
+  {
+   "run": "Πανόραμα",
+   "way": "170305644",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's run list and piste map (pelionskicentre.gr)",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind. Prepared for the rebuild; the live map still shows the harder sign; the harder level was only a rule for one name with two levels"
   }
- ],
- "unconfirmed": {
-  "170305644": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries"
- },
- "way_ratings_note": "2026-12-23: Πανόραμα 170305644 399 m: OpenStreetMap gives one run name two levels and nothing we may read settles it, so the easier piece takes the harder level and is shown as a guess."
+ ]
 }

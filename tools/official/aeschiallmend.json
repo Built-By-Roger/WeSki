@@ -2,9 +2,22 @@
  "source": "the lift company's own run map (https://skilift-aeschiried.ch/skilift-details/, picture pistenplan of 2023), read 2026-12-23. Legend: blue easy, red medium. robots.txt leaves it open",
  "fetched": "2026-12-23",
  "scheme": "colour",
- "partial": "the runs were compared by place, read once, and match the live map (runs_note); no line is rated from here",
  "runs": {},
- "way_ratings": {},
+ "way_ratings": {
+  "1013515637": 2,
+  "1013515638": 1,
+  "1013515635": 2,
+  "1013515636": 2,
+  "1013515639": 1,
+  "1013515641": 1,
+  "1013515642": 1,
+  "1013515644": 1,
+  "1013515645": 1,
+  "377592011": 2,
+  "1013515633": 2,
+  "1013515634": 2
+ },
  "runs_note": "All our blue and red lines have the same colour on the map, read once. For the rebuild: the two black pieces 1013515647 and 1013515648 below the summit of the lower lift are not on the map, whose legend has no black run (the tourist office's text still speaks of a black one); the blue run beside the red one on the upper lift is on the map but not on ours.",
- "changes": []
+ "changes": [],
+ "way_ratings_note": "2026-12-24: the 12 lines that were compared by place and match the live map are now written down one by one. Not read: 1013515647, 1013515648."
 }

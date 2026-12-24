@@ -1225,3 +1225,17 @@ Nine mountains read on the resort's own map or list, with a file in `tools/offic
 - Stay as live, no map or list we can read: Vrådal, Turufjell, Woodward, Tanigawadake (its map has no ratings), Cerkno, Trafoi,
   Ankogel, Malenovice, Rathvel, Rein in Taufers, Skeikampen, Volda, Tyin-Filefjell, Sirdal, Yokoteyama, Zinkenlifte, Ventasso, Grosseck-Speiereck
   (stays "partial").
+
+### The partly checked ones, first part (2026-12-24)
+
+Ratings files marked `partial` that one more source could complete.
+
+- **Completed from a source already read:** charmant-hiuchi-snow, brunnalm-st-jakob, aizukogen-nango, hohwald-beatenberg, aeschiallmend. No rating changed.
+- **Read new, with a corrected live copy** (harder, or a guess settled): yuzawa-park-yuzawa-paku-suki-ba (one run was two levels too easy), minowa, tanvaldsky-spicak, pelion-agriolefkes-centre, tarmaby, sorochany.
+- **Read new, no copy:** makov-kasarne.
+- **For the rebuild:** minowa: drop the A lift and its five runs (`drop_ways`) and cut the upper half of E.T in the same rebuild, or the connection test fails. Yuzawa Park: draw the top of パノラマ. Pelion: cut 170305654 at its top. The easier levels are in the files of pelion, tarmaby, sorochany and makov-kasarne.
+- **Signs:** all Icelandic maps now have `"scheme": "eu"` in the config. Skálafell's operator says it in words; for Dalirnir-Tveir and Stafdalur
+  nothing readable from the resort shows it, and Hlíðarfjall and Oddsskarð (not built yet) were not read, so the reason stands in the config (`scheme_note`): every Icelandic area
+  that could be read uses piste colours, and each sign only gets as hard or harder.
+- **No readable source:** patscherkofel (typed list without colours), saas-almagell, drozdovo, wintersport-arena.com, embergeralm, Røldal, Tiffindell.
+- **Left partial for the reason stated in the file:** leysin, amden, pigadia, yawata, kandersteg, premyslov, ascou, chaillol, le-chazelet, lus, sun-valley-dollar, wolf-creek, vallåsen.

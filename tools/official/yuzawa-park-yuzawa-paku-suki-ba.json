@@ -1,36 +1,58 @@
 {
- "source": "no list from the resort read yet",
- "fetched": "2026-12-23",
+ "source": "the resort's typed course list and course map of December 2026 (www.park-resort.com/ski/course/), read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
  "scheme": "colour",
- "partial": "only the runs named here, raised one level as a guess because our terrain is far too steep for their colour. Replace this file when the resort's own list is read",
  "runs": {},
  "way_ratings": {
-  "504416210": 2,
-  "504416211": 2
+  "226379162": 0,
+  "504416204": 2,
+  "504416209": 3,
+  "504416210": 3,
+  "504416211": 3,
+  "504416205": 3,
+  "504416213": 0,
+  "504416206": 0,
+  "504416207": 2,
+  "504416208": 2,
+  "504416214": 0
  },
- "way_ratings_note": "2026-12-23, our terrain only: tools/bulk/steep-missed-ne2.md",
- "unconfirmed": {
-  "504416210": "too steep for its colour; no resort source read yet",
-  "504416211": "too steep for its colour; no resort source read yet"
- },
+ "way_ratings_note": "By place, two readers. On this map blue is the ADVANCED colour, orange intermediate, green beginner. 504416209 is ヨーデル (intermediate to advanced, drawn advanced), 504416210 ダイナミック and 504416211 チャレンジ (advanced): all black. 504416205 is スカイバレー, listed intermediate to advanced and drawn intermediate, 26 % steep: the harder, black. 504416204 is ムーンライト, red; 504416207 is パノラマ, red, and so is the upper part of 504416208, whose lower part has no line on the resort's map. The top of パノラマ is missing on our map; it is probably the red way down from the third pair lift, from which our map has only the black run: draw it at the rebuild. 226379162 is 銀河, 504416213 第7, 504416206 and 504416214 スカイライン: green. ファミリーコース is missing on our map.",
  "changes": [
   {
    "run": "",
-   "way": "504416210",
+   "way": "504416209",
    "from": 0,
-   "to": 2,
-   "source": "our terrain",
-   "date": "2026-12-23",
-   "method": "steepness, as a guess"
+   "to": 3,
+   "source": "the resort's typed course list and course map of December 2026 (www.park-resort.com/ski/course/)",
+   "date": "2026-12-24",
+   "method": "read by two readers: typed list and map agree; two levels"
+  },
+  {
+   "run": "",
+   "way": "504416210",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's typed course list and course map of December 2026 (www.park-resort.com/ski/course/)",
+   "date": "2026-12-24",
+   "method": "read by two readers: typed list and map agree"
   },
   {
    "run": "",
    "way": "504416211",
-   "from": 0,
-   "to": 2,
-   "source": "our terrain",
-   "date": "2026-12-23",
-   "method": "steepness, as a guess"
+   "from": 2,
+   "to": 3,
+   "source": "the resort's typed course list and course map of December 2026 (www.park-resort.com/ski/course/)",
+   "date": "2026-12-24",
+   "method": "read by two readers: typed list and map agree"
+  },
+  {
+   "run": "",
+   "way": "504416205",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's typed course list and course map of December 2026 (www.park-resort.com/ski/course/)",
+   "date": "2026-12-24",
+   "method": "read by two readers; the list says intermediate to advanced, the map draws it intermediate: the harder"
   }
  ]
 }

@@ -1,36 +1,52 @@
 {
- "source": "none: only the pieces in way_ratings, from OpenStreetMap's own two levels",
- "fetched": "2026-12-23",
+ "source": "the resort's typed run list with levels (www.skijizerky.cz, Tanvaldský Špičák), read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
  "scheme": "colour",
- "runs": {},
- "partial": "only the pieces named in way_ratings; no other rating was checked",
+ "runs": {
+  "Turistická": 1,
+  "Závodní": 2,
+  "pod Lesem": 2,
+  "Rukáv": 2,
+  "Kostelní": 2
+ },
  "way_ratings": {
+  "1350742830": 3,
   "1350742831": 3,
+  "1350742833": 1,
   "1350742834": 3
+ },
+ "way_ratings_note": "By name. Turistická easy, Závodní and Rukáv medium. 4 Kostelní is \"easy - medium\" on the list: the harder, red. 7 Pod lesem is medium: all three pieces red; two were blue on live. Slalomák is medium to difficult (3,5) and easy to medium (3,6) further down; we cannot tell where one ends, so the black pieces keep the harder, the lower one as a guess, and its last 19 m, a flat link, stay blue as decided on 2026-12-23. U Přibližováku and the link 1350742828 are not on the list: not read. 6 Zalomená and 8 Dětská are missing on our map.",
+ "unconfirmed": {
+  "1350742831": "Slalomák is medium to difficult above and easy to medium below; where it changes is not known",
+  "1350742834": "Slalomák is medium to difficult above and easy to medium below; where it changes is not known"
  },
  "changes": [
   {
-   "run": "Slalomák",
-   "way": "1350742831",
+   "run": "Kostelní",
+   "way": "1350742829",
    "from": 1,
-   "to": 3,
-   "source": "no permitted source for this piece; harder of the two levels the run name carries",
-   "date": "2026-12-23",
-   "method": "rule"
+   "to": 2,
+   "source": "the resort's typed run list with levels (www.skijizerky.cz, Tanvaldský Špičák)",
+   "date": "2026-12-24",
+   "method": "read by one reader: a typed list, the name is unique on it"
   },
   {
-   "run": "Slalomák",
-   "way": "1350742834",
+   "run": "pod Lesem",
+   "way": "1350742837",
    "from": 1,
-   "to": 3,
-   "source": "no permitted source for this piece; harder of the two levels the run name carries",
-   "date": "2026-12-23",
-   "method": "rule"
+   "to": 2,
+   "source": "the resort's typed run list with levels (www.skijizerky.cz, Tanvaldský Špičák)",
+   "date": "2026-12-24",
+   "method": "read by one reader: a typed list, the name is unique on it"
+  },
+  {
+   "run": "pod Lesem",
+   "way": "1350742838",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's typed run list with levels (www.skijizerky.cz, Tanvaldský Špičák)",
+   "date": "2026-12-24",
+   "method": "read by one reader: a typed list, the name is unique on it"
   }
- ],
- "unconfirmed": {
-  "1350742831": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries",
-  "1350742834": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries"
- },
- "way_ratings_note": "2026-12-23: Slalomák 1350742831 611 m, Slalomák 1350742834 64 m: OpenStreetMap gives one run name two levels and nothing we may read settles it, so the easier piece takes the harder level and is shown as a guess. The 19 m link 1350742833 stays blue: gentle, and only the name spoke for black."
+ ]
 }
