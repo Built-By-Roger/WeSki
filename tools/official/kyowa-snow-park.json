@@ -1,0 +1,25 @@
+{
+ "source": "the resort's slope page kyowasnow.net/ski/gelaende.html (course map with letters and levels), read 2026-12-24; no robots.txt (404)",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "505838218": 0,
+  "505838219": 0,
+  "505838220": 0,
+  "505838222": 0,
+  "505838223": 0,
+  "505838224": 2,
+  "505838225": 0,
+  "505838215": 3,
+  "505838216": 3,
+  "505838217": 2,
+  "505838221": 2
+ },
+ "way_ratings_note": "read by place on a true plan by two readers, the second blind: every run matches the live map. A 505838225 (guess mark can go), B 505838222, C 505838219, D 505838220 and 505838218, E 505838223 green; F 505838224, G 505838221 red; I 505838216, J 505838215 black",
+ "unconfirmed": {
+  "505838217": "lower part of J, drawn red on the map; the course list calls J black",
+  "505838221": "read as G (red); H (black) is possible"
+ },
+ "changes": []
+}

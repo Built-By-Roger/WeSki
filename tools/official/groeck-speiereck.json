@@ -6,7 +6,8 @@
   "Almabfahrt St. Michael": 2
  },
  "way_ratings": {
-  "497596671": 2
+  "497596671": 2,
+  "1355253138": 2
  },
  "way_ratings_note": "The unnamed valley way 497596671 (3.3 km, 1,817 to 1,519 m) runs into Almabfahrt St. Michael. Blue 2a is 1.2 km, too short to hold it; red 2b is 7.2 km. The longer blue runs on the list belong elsewhere by name: 3a Grosseck Abfahrt 3.8 km and 6a Trogautobahn 4.0 km. By elimination from the list's lengths, not read from a map; the harder is taken",
  "partial": "PARTIAL: only the runs named here were checked (no map we may use, 2026-12-23); the resort's other runs still carry OpenStreetMap's rating",
@@ -72,6 +73,18 @@
    "date": "2026-12-23",
    "method": "by elimination from the list's lengths; harder",
    "first_read_by": "hand-check session"
+  },
+  {
+   "run": "",
+   "way": "1355253138",
+   "from": 1,
+   "to": 2,
+   "source": "our terrain",
+   "date": "2026-12-24",
+   "method": "steepness, as a guess"
   }
- ]
+ ],
+ "unconfirmed": {
+  "1355253138": "too steep for its colour (27.3 degrees over 30 m on our terrain); no resort source could be read"
+ }
 }

@@ -1,0 +1,26 @@
+{
+ "source": "no list from the resort read: none found that we may use",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "partial": "only the runs named here, raised one level as a guess because our terrain is far too steep for their colour. Replace this file when the resort's own list is read",
+ "runs": {},
+ "way_ratings": {
+  "1025470222": 2
+ },
+ "way_ratings_note": "2026-12-24, our terrain only: tools/bulk/hand-check-priority.md",
+ "unconfirmed": {
+  "1025470222": "too steep for its colour (36.8 degrees over 30 m on our terrain); no resort source could be read",
+  "419948913": "28.4 degrees over 30 m on our terrain, too steep for blue, but it is part of the only easy way from Wildalmlift and Gimplinglift: stays a blue guess until a source is read"
+ },
+ "changes": [
+  {
+   "run": "",
+   "way": "1025470222",
+   "from": 1,
+   "to": 2,
+   "source": "our terrain",
+   "date": "2026-12-24",
+   "method": "steepness, as a guess"
+  }
+ ]
+}

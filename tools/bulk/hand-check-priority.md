@@ -1239,3 +1239,34 @@ Ratings files marked `partial` that one more source could complete.
   that could be read uses piste colours, and each sign only gets as hard or harder.
 - **No readable source:** patscherkofel (typed list without colours), saas-almagell, drozdovo, wintersport-arena.com, embergeralm, Røldal, Tiffindell.
 - **Left partial for the reason stated in the file:** leysin, amden, pigadia, yawata, kandersteg, premyslov, ascou, chaillol, le-chazelet, lus, sun-valley-dollar, wolf-creek, vallåsen.
+
+### Steep guesses on maps without a complete file (2026-12-24)
+
+74 runs shown as a guess at green or blue where our terrain is over 15° for 30 m, on maps with no ratings file or a partial one. Read
+from the steepest down.
+
+- **Rated by the resort, two readers (second one blind), with a corrected live copy:** `miyagi-zao-shiroishi` (three runs were two levels too
+  easy, one of them without a guess mark), `sam-hakusan-ichirino`, `rldal-skisenter`, `trafoi`. From the resort's text only, still a guess:
+  `pontechianale`.
+- **Read, live is right:** `kyowa-snow-park`, `winterwelt-rehefeld`, `zoblen-schattwald` (typed list, partial).
+- **No source we may read; one level harder as a guess:** heutal (1025470222 only), unterberg, liftanlagen-oberwilhams, mount-lyford-alpine,
+  groeck-speiereck, oi-qaragai, resort-sichuan-4bed4a, polytech, amihari-onsen, wakasa-hyonosen, stavtjorn, sunnmrsalpane, tanay, gausta-skisenter.
+  Limits: green over 20°, blue over 27° on the steepest 30 m, by 2° or more; or the limits for green in `steep-missed-ne2.md`. Großeck is only
+  0.3° over; it was raised because the run may be part of red 1b.
+- **A guess made from steepness alone never closes the only easy way.** One exception: 30° or more on the steepest 30 m is raised even then,
+  because an easy direction down that is the worse error.
+- **Left easy for that reason, read these first when a source turns up:**
+
+  | Mountain | Way | Length | Shown | Steepest 30 m | Only easy way of |
+  | --- | --- | --- | --- | --- | --- |
+  | `heutal` | 419948913 | 1,118 m | blue | 28.4° | Wildalmlift, Gimplinglift |
+  | `les-entremonts` | 204768478 | 349 m | blue | 27.9° | Prés |
+  | `base-chunkurchak` | 322495809 | 265 m | green | 24.3° | Yellow |
+  | `altay-alps` | 542759155 | 223 m | green | 22.5° | Старт to Карусель 1 |
+  | `altay-alps` | 542759161 | 744 m | green | 21.8° | Карусель 2 to Карусель 1 |
+
+- **For the rebuild:** Røldal: cut 543781547 at the junction at 960 m (above red, below green; the live copy has the cut). Ichirino: cut
+  452826534 just after its second crossing under the gondola (above red, below green). Trafoi: 244924533 from the branch down. Valdres
+  (`valdres-alpinsenter`): lift 665147909 is Fjellstølheisen (aurdal.no).
+- **Blue guesses of 15 to 27° with no source we may read, left as they are:** Leysin, Olos, Cerkno, Kartepe, Saint-Grée, Val d'Aveto, Rein, Sarn,
+  Vigla, Schuttannen, Saint-Cergue, Sonntag-Stein, Hagenberg, Radstadt, Rittner Horn, Zinkenlifte, Sainte-Anne, Schöneck, Fideriser Heuberge, Lecht.
