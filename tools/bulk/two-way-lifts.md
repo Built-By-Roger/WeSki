@@ -14,7 +14,8 @@ belvedere-col-rodella-passo-pordoi, brixen-plose, courmayeur (Skyway), goldeck, 
 hochzillertal-hochfugen, kristberg-silbertal, kronplatz (Ried), mayrhofen-hippach, murren-schilthorn, rangger-kopfl,
 saas-fee, wispile-gstaad, yuzawa-kogen, zillertal-arena (Rosenalmbahn). Palisades Tahoe (Aerial Tram, Funitel) came with its full
 check, copy 06878038b9bd, and Mammoth (Panorama Gondola, both sections) with its own, copy 8175c7eea2c9, and Copper (American Eagle), copy c61335075944, and
-Killington (K-1 Express Gondola), copy 12c961449fd6; their trips are below.
+Killington (K-1 Express Gondola), copy 12c961449fd6,
+and Steamboat (Steamboat Gondola, Wild Blue Gondola I), copy ce312b2c2181; their trips are below.
 
 ## Still one way: no page found that says it
 
@@ -246,3 +247,8 @@ All 1,892 trips between lift ends at each level, the two-way gondola alone (same
 above the level. Green: 38 trips ride down; 11 of them, all from the top of K-1, take 7 to 11 minutes longer with 577 m less above the level
 (v1.3.0: 488 m less). Blue, black and expert: no change. The copy also makes five green runs blue, as the resort has them. That alone makes 141
 green trips more than 5 minutes longer, and 99 say that a part is above the level.
+
+## Steamboat: Steamboat Gondola and Wild Blue Gondola I (copy ce312b2c2181, base 56d0954348a2)
+
+All 2,070 trips between lift ends at each level: none lost, none longer by more than a minute, none with more ground above the level.
+Green: 13 trips ride down. Blue, black and expert: no change. v1.3.0 gives the same.

@@ -19,7 +19,7 @@
  ],
  "ratings": {
   "source": "Steamboat trail report (resort feed, mtnpowder.com resortId 6)",
-  "fetched": "2026-11-17"
+  "fetched": "2026-12-24"
  },
  "osm": {
   "built": "2026-12-15"
@@ -32,8 +32,8 @@
   "source": "naip"
  },
  "hand_check": {
-  "date": "2026-12-15",
-  "note": "docs/MOUNTAIN_CHECKLIST.md row"
+  "date": "2026-12-24",
+  "note": "live map: runs, ratings against the trail report, lifts, lifts both ways, joins and places; the resort's trail map page refuses automated readers"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
