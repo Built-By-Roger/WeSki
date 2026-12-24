@@ -23,6 +23,10 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   nearest run or lift end (450 m for bowls, 250 m for lines; ski across if level or above, walk if not); and finally
   joins every run whose top no lift reaches to the nearest reachable point (ski 400 m, walk 250 m). Each join is
   printed ("joined automatically", "cut-off runs joined") for review. A run counts as reachable only if its top is.
+  Where a cut-off start is joined: `tools/loose_start.py` (2026-12-24) takes the shortest way directions can really use
+  (from no harder run, at most 25 m of climb and 18°, over no further lift station), else the nearest as before. The build
+  does not know hidden and closed runs at that step, so look at a join near one. `tools/rejoin_starts.py <id> <way>` does
+  it on the live map, without a rebuild.
 - More config keys (2026-11-19): `split_ways` {way id: [[lon, lat], "first part name", "rest name"]} cuts one OSM way
   where its name changes (empty name keeps the way's own); `as_runs` [way ids] draws an untagged track or path as a run;
   `way_names` also fixes a run OSM names wrongly (Zermatt's no. 3 "Riedweg" is Howette). `way_tags` {way id: {tag:
@@ -129,6 +133,9 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   lifts, which directions never use. After a look at the map, write the reason under `unreachable` in the same file,
   starting with `climb:` (only over an uphill stretch; the test makes sure that directions find it), `no way:` (none
   known) or `neighbour:` (it starts at another resort's lift).
+- After taking a join out by hand, run `node tools/check_lost_runs.mjs <map folder before> <map folder after>` and the resort
+  tests too. The script counts a run as reached even when the only way left is uphill, so it does not see that case;
+  `tests/resort-maps.js` does (Snow Space Salzburg, 2026-12-24).
 - `build_zones.py` trims run ends that overshoot their last junction by up to 45 m. If the owner still reports
   overshoots, get the run name and look at that junction before changing the limit.
 

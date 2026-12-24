@@ -29,6 +29,7 @@ from pyproj import Transformer
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import substring
 
+import loose_start
 from lift_tags import summer_ride, winter_oneway   # #662
 from run_names import dkey as _dkey
 
@@ -1621,8 +1622,9 @@ def join_dead_ends(G, edges, trails, elev, ski_max=300.0, walk_max=150.0):
 
 def join_cut_off(G, edges, trails, elev):
     """Runs no lift reaches (a top that stops short of the ridge or lift it is entered from): join the highest
-    such run's top to the nearest point the lifts do reach, skied across from no lower than 3 m below (up to 400 m) or walked
-    (up to 250 m), and repeat. Every join is printed for review; ends further away are left for the config."""
+    such run's top to a point the lifts do reach, skied across from no lower than 3 m below (up to 400 m) or walked
+    (up to 250 m), and repeat. Which point: the shortest way directions can use (tools/loose_start.py), else the nearest.
+    Every join is printed for review; ends further away are left for the config."""
     def pairs(e):
         return [(e["pts"][i], e["pts"][i + 1]) for i in range(0, len(e["pts"]), 2)]
 
@@ -1655,6 +1657,8 @@ def join_cut_off(G, edges, trails, elev):
         edges.append(dict(e, a=nid, pts=flat(P[k:]), len=round(lb, 1)))
         return nid
 
+    level = {T["id"]: T["d"] for T in trails}
+    stations = [G.pts[n] for e in edges if e["k"] == "l" for n in (e["a"], e["b"])]
     tried, done = set(), []
     while True:
         r = reachable()
@@ -1669,25 +1673,14 @@ def join_cut_off(G, edges, trails, elev):
         T = max(cut, key=lambda T: T["top"])
         tried.add(T["id"])
         top = starts[T["id"]]
-        pt, zt = G.pts[top], elev(*G.pts[top])
-        best = {"ski": (401, None), "walk": (251, None)}
+        pt = G.pts[top]
+        cands = []
         for i, e in enumerate(edges):
             if e["k"] == "p" and (e["a"] in r or (e["bi"] and e["b"] in r)):
-                for k, q in enumerate(pairs(e)):
-                    d = math.dist(q, pt)
-                    if d < best["walk"][0]:
-                        best["walk"] = (d, (i, k))
-                    if d < best["ski"][0] and elev(*q) >= zt - 3:
-                        best["ski"] = (d, (i, k))
+                cands += [(q, (i, k), level.get(e["r"], 0) > T["d"]) for k, q in enumerate(pairs(e))]
             elif e["k"] == "l" and e["b"] in r:
-                q = G.pts[e["b"]]
-                d = math.dist(q, pt)
-                if d < best["walk"][0]:
-                    best["walk"] = (d, ("n", e["b"]))
-                if d < best["ski"][0] and elev(*q) >= zt - 3:
-                    best["ski"] = (d, ("n", e["b"]))
-        (ds, s), (dw, w) = best["ski"], best["walk"]
-        how, d, at = ("ski", ds, s) if s and (not w or ds <= dw + 250) else ("walk", dw, w) if w else (None, 0, None)
+                cands.append((G.pts[e["b"]], ("n", e["b"]), False))
+        how, d, at = loose_start.pick(cands, pt, elev, stations)
         if not how:
             continue
         nid = at[1] if at[0] == "n" else split(*at)
