@@ -59,8 +59,12 @@
   "30m": 100.0
  },
  "two_way_lifts": [
-  "Planai West I"
+  "Planai West I",
+  "32679060",
+  "51566461",
+  "32679059"
  ],
+ "two_way_lifts_note": "planai.at, winter gondola tickets: 'Planai Hauptseilbahn Fußgänger Berg- & Talfahrt', 'Gipfelbahn Hochwurzen Berg- & Talfahrt'; read 2026-12-24",
  "rename": {
   "Weitmoomittelsabfahrt": "Weitmoosmittelabfahrt",
   "MIttelabfahrt": "Mittelabfahrt"

@@ -21,6 +21,10 @@ The copies are in R2 under `preview/saved/<map id>-middle-station/` (complete fo
 | `juwel-alpbachtal-wildschonau` | 2b21b423eaf2 | 4d541e2846b6 | Pöglbahn, off only | not looked at on a map; the resort's list names the stop. **Remake this copy from 4f519ff2e5a1 or later:** the one listed here is older and would undo the ski route Baumgarten (66). Getting off here also brings the way to the Galtenberglift back for red and black skiers (rows 730 and 880 of `rebuild-queue.md`) |
 | `aletsch-arena` | d9aacdc330fb | c55825d9005a | Blausee, off only | not looked at on a map; run 18a is listed as starting at the middle station |
 
+**On release day, remake three copies from the then live builds first** (the copies above are older and would undo the
+two-way lifts of 2026-12-24): `kaprun-kitzsteinhorn-maiskogel` (live becomes 00ec0f508e8e), `juwel-alpbachtal-wildschonau`
+(live becomes b14900eb4f1e) and `aletsch-arena` (live is 22c618b3cd5a).
+
 Getting on at the middle station is live since 2026-12-24 on the first five; these copies are made from those live maps and add getting off.
 
 The settings of these seven mountains carry a `rebuild_note`: a rebuild has both kinds of stop, so it must not go live before the release

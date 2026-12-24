@@ -111,9 +111,9 @@ lift bottom, today's router and v1.3.0.
 
 ## The green round (the 130 lifts, copies of 2026-12-24)
 
-48 more mountains, with lifts and pages in their configs: abondance, ankogel-mallnitz, aspen-mountain, aspen-snowmass, bad-kleinkirchheim, bergbahnen-werfenweng, bergeralm, bormio, corvatsch-furtschellas, engelberg-titlis, fellhorn-kanzelwand, filzmoos-neuberg, garmisch-classic, gerlosstein-hainzenberg, grusch-danusa, heuberg-arena-walmendingerhorn, hochoetz, hochoetz-kuhtai, hochzillertal-hochfugen, juwel-alpbachtal-wildschonau, kaprun-kitzsteinhorn-maiskogel, madrisa, marmolada, nassfeld-mokrine, nebelhorn, niederau-wildschonau, pejo-3000, raurisertal, reiteralm, rifflsee, rinerhorn, riserva-bianca, roc-d-enfer, saas-fee, saas-grund, san-pellegrino-falcade, scuol-motta-naluns, sillian-hochpustertal, skiregion-dachstein-west, snow-space-salzburg, spieljoch-fugen, st-anton-st-christoph-stuben, st-johann-in-tirol, tannheim-neunerkopfle, tignes-val-disere, vigo-di-fassa-ciampedie, white-world-oze-iwakura, zillertal-arena.
+51 more mountains, with lifts and pages in their configs: abondance, ankogel-mallnitz, aspen-mountain, aspen-snowmass, bad-kleinkirchheim, bergbahnen-werfenweng, bergeralm, bormio, corvatsch-furtschellas, engelberg-titlis, fellhorn-kanzelwand, filzmoos-neuberg, garmisch-classic, gerlosstein-hainzenberg, grusch-danusa, heuberg-arena-walmendingerhorn, hochoetz, hochoetz-kuhtai, hochzillertal-hochfugen, juwel-alpbachtal-wildschonau, kaprun-kitzsteinhorn-maiskogel, madrisa, marmolada, nassfeld-mokrine, nebelhorn, niederau-wildschonau, pejo-3000, planai-hochwurzen, raurisertal, reiteralm, rifflsee, rinerhorn, riserva-bianca, roc-d-enfer, saas-fee, saas-grund, san-pellegrino-falcade, scuol-motta-naluns, sillian-hochpustertal, silvretta-arena-ischgl-samnaun, skiregion-dachstein-west, snow-space-salzburg, spieljoch-fugen, st-anton-st-christoph-stuben, st-johann-in-tirol, tannheim-neunerkopfle, tignes-val-disere, vigo-di-fassa-ciampedie, white-world-oze-iwakura, zao-onsen, zillertal-arena.
 
-No trip is lost, and none has more ground above the skier's level. These mountains have trips that become more than
+No trip is lost, and none has more ground above the skier's level, but for the accepted exceptions below. These mountains have trips that become more than
 5 minutes longer; every one of them has less ground above the level than before (highest of today's router and v1.3.0):
 
 | Mountain | Trips over 5 min longer | Longest, minutes |
@@ -141,22 +141,43 @@ No trip is lost, and none has more ground above the skier's level. These mountai
 | riserva-bianca | 1 | 5 |
 | saas-fee | 81 | 48 |
 | san-pellegrino-falcade | 1 | 7 |
+| silvretta-arena-ischgl-samnaun | 89 | 24 |
 | snow-space-salzburg | 281 | 54 |
 | st-johann-in-tirol | 3 | 11 |
 | tignes-val-disere | 7 | 21 |
 | vigo-di-fassa-ciampedie | 1 | 9 |
 | white-world-oze-iwakura | 36 | 27 |
+| zao-onsen | 169 | 27 |
 | zillertal-arena | 612 | 23 |
 
 Trips where a skier who could ski down at their level now rides down because it is quicker (green/blue/red/black, 10
-trips or more; #803): bad-kleinkirchheim 0/17/18/0; bergbahnen-werfenweng 0/12/0/0; corvatsch-furtschellas 0/15/15/15; engelberg-titlis 0/37/53/53; garmisch-classic 0/10/6/6; heuberg-arena-walmendingerhorn 0/11/11/11; madrisa 0/10/10/10; nassfeld-mokrine 0/64/64/64; raurisertal 0/25/0/0; saas-fee 0/38/39/18; st-anton-st-christoph-stuben 0/34/46/46; tignes-val-disere 0/1157/0/0.
+trips or more; #803): bad-kleinkirchheim 0/17/18/0; bergbahnen-werfenweng 0/12/0/0; corvatsch-furtschellas 0/15/15/15; engelberg-titlis 0/37/53/53; garmisch-classic 0/10/6/6; heuberg-arena-walmendingerhorn 0/11/11/11; madrisa 0/10/10/10; nassfeld-mokrine 0/64/64/64; planai-hochwurzen 22/0/0/0; raurisertal 0/25/0/0; saas-fee 0/38/39/18; silvretta-arena-ischgl-samnaun 0/62/60/60; st-anton-st-christoph-stuben 0/34/46/46; tignes-val-disere 0/1157/0/0.
 
-### Waiting for a decision
+### Accepted exceptions: trips with more ground above the level (controller, 2026-12-24)
 
-- `planai-hochwurzen`: 132 green trips get 254 m of blue, but no longer walk 1.8 km and are 15 to 21 minutes quicker.
-- `zao-onsen`: 6 green trips go from 631 to 870 m above the level, but from 50 to 12 minutes, without a 2.8 km walk.
-- `skiwelt`: 11 blue trips go from 1338 to 1352 m above the level, half a minute quicker.
-- `silvretta-arena-ischgl-samnaun`: 2 blue trips get 101 m of red, but are 29 minutes quicker.
+The lift really runs that way, and these trips swap a long walk or half an hour for a short piece one level up.
+Metres above the skier's level and minutes, before and after, lowest to highest of the trips; today's router unless noted.
+
+| Mountain | Skier | From the top of | Trips | Metres above, before | after | Minutes, before | after |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| planai-hochwurzen | green | Mitterhausalm II | 12 | 0 to 1858 | 254 to 2112 | 37.2 to 84 | 19.3 to 68.6 |
+| planai-hochwurzen | green | Weitmoos-Tellerlift | 12 | 0 to 1858 | 254 to 2112 | 34.7 to 81.5 | 16.8 to 66.1 |
+| planai-hochwurzen | green | Weitmooslift | 12 | 0 to 1858 | 254 to 2112 | 34.7 to 81.5 | 16.8 to 66.1 |
+| planai-hochwurzen | green | Burgstallalmbahn | 12 | 0 to 1858 | 254 to 2112 | 38.3 to 85.1 | 9.9 to 59.2 |
+| planai-hochwurzen | green | Lärchkogelbahn | 12 | 0 to 1858 | 254 to 2112 | 34.3 to 81.2 | 16.5 to 65.8 |
+| planai-hochwurzen | green | Märchenwiesebahn | 12 | 0 to 1858 | 254 to 2112 | 38 to 84.9 | 10.2 to 59.5 |
+| planai-hochwurzen | green | Fahr Long | 48 | 0 to 1858 | 254 to 2112 | 35.5 to 85.5 | 17.7 to 70.1 |
+| planai-hochwurzen | green | Mitterhausalm I | 12 | 387 to 2245 | 640 to 2499 | 45 to 91.9 | 27.2 to 76.4 |
+| zao-onsen | green | 17 Paradise Pair | 6 | 631 | 870 | 47.6 to 50.1 | 11.7 to 28.8 |
+| silvretta-arena-ischgl-samnaun | blue | Viderjochbahn 1 | 2 | 0 | 101 | 48.5 to 49.6 | 19.5 to 19.6 |
+
+Each Planai trip gets 254 m of blue more and no longer walks 1.8 km; v1.3.0 has the same 132 trips with the same 254 m.
+Zao and Silvretta have none in v1.3.0.
+
+### Waiting for #803
+
+- `skiwelt`: not changed. 11 blue trips would go from 1338 to 1352 m above the level, and more than 700 blue, red and
+  black trips would ride down to save less than a minute. It waits for the rule in #803.
 
 Palisades Tahoe is with another session (ne2) and was left alone.
 
