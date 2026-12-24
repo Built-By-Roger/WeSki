@@ -3,6 +3,7 @@
  "name": "Siglufjordur",
  "region": "Northeast, IS",
  "tz": "Atlantic/Reykjavik",
+ "scheme": "eu",
  "auto": true,
  "include_ways": [
   259126242,

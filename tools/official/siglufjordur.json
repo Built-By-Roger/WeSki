@@ -1,0 +1,39 @@
+{
+ "source": "the resort's piste map on www.skardsdalur.is, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "664498766": 2,
+  "664498769": 2,
+  "664498771": 3,
+  "1267750751": 2,
+  "1267750755": 2,
+  "1484493728": 2
+ },
+ "way_ratings_note": "By place, two readers. The live map used North American signs, so red runs stood as blue squares; the resort uses piste colours. 664498769, the lowest run, is red; the live map had a green circle. The run along T-lyfta (664498766) is red in its top third and blue below, and it is not clear which of two lines ours is: red, as a guess. 664498771 is black above and red below: black. 1267750755 is red and blue at its end: red. 1267750751 is probably blue and stays red, the harder. 1484493728 could not be told: red, as a guess. The short links are not read.",
+ "unconfirmed": {
+  "664498766": "red above, blue below on the map; which of two lines ours is was not clear",
+  "1484493728": "red or blue: not clear on the map"
+ },
+ "changes": [
+  {
+   "run": "",
+   "way": "664498769",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste map on www.skardsdalur.is",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind"
+  },
+  {
+   "run": "",
+   "way": "664498766",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste map on www.skardsdalur.is",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind; its top third is red, a guess for the whole line"
+  }
+ ]
+}

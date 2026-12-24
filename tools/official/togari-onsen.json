@@ -1,25 +1,30 @@
 {
- "source": "no list from the resort read yet",
- "fetched": "2026-12-23",
+ "source": "the resort's typed course list (togari.jp/winter/gelande) and its field map 2026 (PDF), read 2026-12-24; no robots.txt (404)",
+ "fetched": "2026-12-24",
  "scheme": "colour",
- "partial": "only the runs named here, raised one level as a guess because our terrain is far too steep for their colour. Replace this file when the resort's own list is read",
  "runs": {},
  "way_ratings": {
-  "503411281": 2
+  "503411266": 2,
+  "503411267": 2,
+  "503411268": 0,
+  "503411269": 0,
+  "503411272": 3,
+  "503411274": 2,
+  "503411270": 2,
+  "503411271": 3,
+  "503411273": 2,
+  "503411276": 0
  },
- "way_ratings_note": "2026-12-23, our terrain only: tools/bulk/steep-missed-ne2.md",
- "unconfirmed": {
-  "503411281": "too steep for its colour; no resort source read yet"
- },
+ "way_ratings_note": "By place, two readers. 7 and 8 black; 5, 6, 13 and 14 red; 2, 3 and 11 green. 503411266 is 4 Spike Line, red on the list and map (18 degrees on the list, as on our terrain) and black on live. 503411268 is the last stretch of red 6, which the green beginners' way also uses: it keeps green (6 red, the beginners' way green). 503411275 is 10 or 12: the harder kept, not read. 167406886 is the contact lines, drawn in gold without a level: stays a guess. The White Dragon runs are for members only and hidden; 503411281 keeps its harder guess.",
  "changes": [
   {
    "run": "",
-   "way": "503411281",
-   "from": 0,
+   "way": "503411266",
+   "from": 3,
    "to": 2,
-   "source": "our terrain",
-   "date": "2026-12-23",
-   "method": "steepness, as a guess"
+   "source": "the resort's typed course list (togari.jp/winter/gelande) and its field map 2026 (PDF)",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind; the typed list and the map agree. Prepared for the rebuild; the live map still shows the harder sign"
   }
  ]
 }
