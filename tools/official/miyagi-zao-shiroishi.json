@@ -1,25 +1,98 @@
 {
- "source": "no list from the resort read yet",
- "fetched": "2026-12-23",
+ "source": "the ski area's slope page www.nposki.com/gerende/ (map and numbered courses with levels), read 2026-12-24; no robots.txt (404)",
+ "fetched": "2026-12-24",
  "scheme": "colour",
- "partial": "only the runs named here, raised one level as a guess because our terrain is far too steep for their colour. Replace this file when the resort's own list is read",
- "runs": {},
- "way_ratings": {
-  "481606076": 3
+ "runs": {
+  "フリーエリア": 0,
+  "ポール練習バーン": 2,
+  "Bコース": 3,
+  "Aコース": 2,
+  "ファミリーコース": 0,
+  "Eコース": 3,
+  "Dコース": 3
  },
- "way_ratings_note": "2026-12-23, our terrain only: tools/bulk/steep-missed-ne2.md",
+ "way_ratings": {
+  "481606056": 0,
+  "481606071": 3,
+  "481606059": 0,
+  "481606053": 0
+ },
+ "way_ratings_note": "read by place on a true plan by two readers, the second blind. Several courses share a letter: the upper pieces are advanced, the lower ones easy",
  "unconfirmed": {
-  "481606076": "too steep for its colour; no resort source read yet"
+  "481606045": "area 10 on the page (free area), no level given; keeps the live green"
  },
  "changes": [
+  {
+   "run": "Bコース",
+   "way": "481606065",
+   "from": 0,
+   "to": 3,
+   "source": "the ski area's slope page www.nposki.com/gerende/ (map and numbered courses with levels)",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind; two levels too easy on the live map"
+  },
+  {
+   "run": "Eコース",
+   "way": "481606050",
+   "from": 0,
+   "to": 3,
+   "source": "the ski area's slope page www.nposki.com/gerende/ (map and numbered courses with levels)",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind; two levels too easy on the live map"
+  },
+  {
+   "run": "Bコース",
+   "way": "481606074",
+   "from": 2,
+   "to": 3,
+   "source": "the ski area's slope page www.nposki.com/gerende/ (map and numbered courses with levels)",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind"
+  },
+  {
+   "run": "Cコース",
+   "way": "481606071",
+   "from": 2,
+   "to": 3,
+   "source": "the ski area's slope page www.nposki.com/gerende/ (map and numbered courses with levels)",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind"
+  },
+  {
+   "run": "Eコース",
+   "way": "481606079",
+   "from": 2,
+   "to": 3,
+   "source": "the ski area's slope page www.nposki.com/gerende/ (map and numbered courses with levels)",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind"
+  },
+  {
+   "run": "Aコース",
+   "way": "481606068",
+   "from": 0,
+   "to": 2,
+   "source": "the ski area's slope page www.nposki.com/gerende/ (map and numbered courses with levels)",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind"
+  },
+  {
+   "run": "ポール練習バーン",
+   "way": "481606062",
+   "from": 0,
+   "to": 2,
+   "source": "the ski area's slope page www.nposki.com/gerende/ (map and numbered courses with levels)",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind"
+  },
   {
    "run": "Dコース",
    "way": "481606076",
    "from": 2,
    "to": 3,
    "source": "our terrain",
-   "date": "2026-12-23",
-   "method": "steepness, as a guess"
+   "date": "2026-12-24",
+   "method": "steepness, as a guess, 2026-12-23; confirmed black by the resort's page 2026-12-24"
   }
  ]
 }

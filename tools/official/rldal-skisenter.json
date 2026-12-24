@@ -1,25 +1,79 @@
 {
- "source": "no list from the resort read yet",
- "fetched": "2026-12-23",
+ "source": "the resort's trail map Løypekart 2020 on www.roldal.com/loypekart (black Krevende, red Middels, blue Lett, green Meget lett), read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
  "scheme": "colour",
- "partial": "only the runs named here, raised one level as a guess because our terrain is far too steep for their colour. Replace this file when the resort's own list is read",
- "runs": {},
+ "runs": {
+  "Røldalsfjellet": 0
+ },
  "way_ratings": {
-  "543781516": 2
+  "543781517": 0,
+  "543781518": 0,
+  "543781519": 0,
+  "543781521": 2,
+  "543781524": 0,
+  "543781526": 1,
+  "543781528": 1,
+  "543781530": 1,
+  "543781532": 0,
+  "543781534": 3,
+  "543781542": 3,
+  "543781544": 1,
+  "543781545": 1,
+  "543781546": 2,
+  "543781547": 2,
+  "543781548": 2
  },
- "way_ratings_note": "2026-12-23, our terrain only: tools/bulk/steep-missed-ne2.md",
+ "way_ratings_note": "read by place on a true plan by two readers, the second blind",
  "unconfirmed": {
-  "543781516": "too steep for its colour; no resort source read yet"
+  "543781516": "not on the resort's map; red as a guess because our terrain is too steep for blue"
  },
+ "runs_note": "For the rebuild: cut 543781547 at the junction at 960 m: above red, below green. On the live copy of 2026-12-24 it is cut there already, the lower piece left blue. The lower part of 543781545 is green on the map, blue here",
+ "not_on_map_note": "543781508 and 543781510 (off-piste routes), 543781509, 543781516 and the four short links at the bottom are not drawn or have no colour; they stay as on the live map",
  "changes": [
   {
    "run": "",
-   "way": "543781516",
+   "way": "543781547",
    "from": 1,
    "to": 2,
-   "source": "our terrain",
-   "date": "2026-12-23",
-   "method": "steepness, as a guess"
+   "source": "the resort's trail map Løypekart 2020 on www.roldal.com/loypekart (black Krevende, red Middels, blue Lett, green Meget lett)",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind; its last 321 m, below the junction at 960 m, are green on the map"
+  },
+  {
+   "run": "",
+   "way": "543781521",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's trail map Løypekart 2020 on www.roldal.com/loypekart (black Krevende, red Middels, blue Lett, green Meget lett)",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind"
+  },
+  {
+   "run": "",
+   "way": "543781542",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's trail map Løypekart 2020 on www.roldal.com/loypekart (black Krevende, red Middels, blue Lett, green Meget lett)",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind"
+  },
+  {
+   "run": "",
+   "way": "543781532",
+   "from": 1,
+   "to": 0,
+   "source": "the resort's trail map Løypekart 2020 on www.roldal.com/loypekart (black Krevende, red Middels, blue Lett, green Meget lett)",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind. Prepared for the rebuild; the live map still shows the harder sign"
+  },
+  {
+   "run": "",
+   "way": "543781517",
+   "from": 1,
+   "to": 0,
+   "source": "the resort's trail map Løypekart 2020 on www.roldal.com/loypekart (black Krevende, red Middels, blue Lett, green Meget lett)",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind. Prepared for the rebuild; the live map still shows the harder sign"
   }
  ]
 }

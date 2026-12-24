@@ -1,0 +1,47 @@
+{
+ "source": "the resort's course page www.sam-hakusan.com/ichirino/course/ with the course map 2026-27, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "452826529": 3,
+  "452826533": 2,
+  "452826534": 2,
+  "452826528": 3,
+  "452826530": 0,
+  "452826531": 3,
+  "452826532": 2,
+  "452826536": 0
+ },
+ "way_ratings_note": "read by place on a true plan by two readers, the second blind",
+ "runs_note": "For the rebuild: cut 452826534 just after its second crossing under the gondola, upper part red (G), lower part green (H). The last 115 m or so of 452826532 (D2, red) are probably green J",
+ "changes": [
+  {
+   "run": "",
+   "way": "452826534",
+   "from": 0,
+   "to": 2,
+   "source": "the resort's course page www.sam-hakusan.com/ichirino/course/ with the course map 2026-27",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind; upper half is G (red), lower half H (green): the whole line takes the harder until it is cut"
+  },
+  {
+   "run": "",
+   "way": "452826531",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's course page www.sam-hakusan.com/ichirino/course/ with the course map 2026-27",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind (D1)"
+  },
+  {
+   "run": "",
+   "way": "452826533",
+   "from": 0,
+   "to": 2,
+   "source": "the resort's course page www.sam-hakusan.com/ichirino/course/ with the course map 2026-27",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind (E, probable)"
+  }
+ ]
+}

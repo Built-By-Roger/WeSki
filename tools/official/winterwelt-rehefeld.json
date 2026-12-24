@@ -1,0 +1,16 @@
+{
+ "source": "the ski area's piste map on www.winterwelt-rehefeld.de, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Sachsenabfahrt": 2,
+  "Fleischerhang": 1,
+  "Friedhofshang": 1
+ },
+ "way_ratings": {
+  "30615053": 1
+ },
+ "way_ratings_note": "read by place by two readers, the second blind. Fleischerhang is blue in all its pieces, also 228075461 (519 m, 41 % over 50 m on our terrain); our Friedhofshang is the resort's Donnerberg, blue",
+ "not_on_map_note": "30090892 (black, along the chair) and 206530241 (red cut) are not drawn on the resort's map; one source only, so they stay as on the live map",
+ "changes": []
+}

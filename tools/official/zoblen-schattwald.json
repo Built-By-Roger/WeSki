@@ -1,0 +1,20 @@
+{
+ "source": "the tourist office's live piste list with levels, www.tannheimertal.com, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "partial": "the list gives numbers, names and levels but no map: only the runs named here were matched, the unnamed links and the ski route keep the live rating",
+ "runs": {},
+ "way_ratings": {
+  "29705422": 2,
+  "29705424": 1,
+  "29705431": 1,
+  "29705432": 1,
+  "29705436": 2,
+  "575118849": 2
+ },
+ "way_ratings_note": "by place and name from the list, one reader, no map: 29705422 is 25 Talabfahrt Wannenjoch (mittel), 29705436 is 22 Rohnenspitze FIS (mittel), 29705424 leads to the Stuibenlift and is 24 or 25a (both leicht), 23 is leicht",
+ "unconfirmed": {
+  "575118849": "part of 23, which the list calls leicht; red on the live map and kept"
+ },
+ "changes": []
+}
