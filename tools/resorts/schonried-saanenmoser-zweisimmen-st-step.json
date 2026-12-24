@@ -47,5 +47,9 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "drop_ways": {
+  "688051099": "OpenStreetMap's own name calls it a former piste. On neither the resort's piste panorama (bergbahnen-gstaad.ch, no season printed): every run ends at Lengebrand, nor its live list (Parwengesattel-Lengebrand there is the blue and the red run above Lengebrand) (both read 2026-12-24). Not the only way for any run or lift trip (tools/bulk/run-ends-no-way-on.md)",
+  "1422976151": "OpenStreetMap's own name calls it a former piste. On neither the resort's piste panorama (bergbahnen-gstaad.ch, no season printed): every run ends at Lengebrand, nor its live list (Parwengesattel-Lengebrand there is the blue and the red run above Lengebrand) (both read 2026-12-24). Not the only way for any run or lift trip (tools/bulk/run-ends-no-way-on.md)"
  }
 }
