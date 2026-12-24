@@ -13,7 +13,7 @@ The lifts and their pages are in the configs of: adelboden-tschentenalp, aletsch
 belvedere-col-rodella-passo-pordoi, brixen-plose, courmayeur (Skyway), goldeck, hakuba-iwatake, hochoetz-kuhtai,
 hochzillertal-hochfugen, kristberg-silbertal, kronplatz (Ried), mayrhofen-hippach, murren-schilthorn, rangger-kopfl,
 saas-fee, wispile-gstaad, yuzawa-kogen, zillertal-arena (Rosenalmbahn). Palisades Tahoe (Aerial Tram, Funitel) came with its full
-check, copy 06878038b9bd, and Mammoth (Panorama Gondola, both sections) with its own, copy 8175c7eea2c9, and Copper (American Eagle), copy 0b801b2e03eb; their trips are below.
+check, copy 06878038b9bd, and Mammoth (Panorama Gondola, both sections) with its own, copy 8175c7eea2c9, and Copper (American Eagle), copy c61335075944; their trips are below.
 
 ## Still one way: no page found that says it
 
@@ -145,8 +145,9 @@ All 3,080 trips between lift ends at each level, the gondola alone:
   One black trip, summit to the top of Chair 20, is 8 minutes shorter and ends on 127 m of South Park (a guess, one level harder), as on
   the live map before.
 
-## Copper Mountain: American Eagle (copy 0b801b2e03eb, base 6cd7f3c30bf3)
+## Copper Mountain: American Eagle (copy c61335075944, base 6cd7f3c30bf3)
 
 All 2,070 trips between lift ends at each level: none longer by more than a minute, none with more ground above the level. Green: 20 trips
 ride down, on 10 of them a run is inside the level but the ride is faster. Blue, black and expert: nobody is sent down in the lift. v1.3.0
-gives the same.
+gives the same. The copy also gives the carpet Stinger the resort's name "Stinger/Tubing Hill", so that directions no longer ride it (rule of #662,
+not in v1.3.0): only trips that start or end at that carpet change.

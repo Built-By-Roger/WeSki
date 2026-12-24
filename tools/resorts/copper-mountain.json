@@ -219,9 +219,12 @@
  ],
  "two_way_lifts_note": "The resort's uphill access policy (coppercolorado.com/events-activities/uphill-access, read 2026-12-24), winter operations: 'Foot passengers are permitted to upload and download using the American Eagle gondola cabins only'; its foot passenger ticket page: 'Last download: 4:15pm'",
  "rename": {
-  "Rug Rat": "Rugrat"
+  "Rug Rat": "Rugrat",
+  "Stinger": "Stinger/Tubing Hill",
+  "Slip Knot": "Slip Not"
  },
  "poi_kinds": {
   "Aerie": "food"
- }
+ },
+ "rename_note": "2026-12-24, the resort's typed trail and lift lists: 'Stinger/Tubing Hill' is the carpet of the tubing hill (10 am to 6 pm), so directions never use it; 'Slip Not' is the resort's spelling"
 }

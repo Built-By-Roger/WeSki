@@ -24,9 +24,6 @@
   "Cache Glades": 2,
   "Calendar Chute": 3,
   "Carefree": 0,
-  "Lower Carefree": 1,
-  "Log Chute": 0,
-  "Loverly Lane": 0,
   "Clear Cut": 1,
   "Collage": 1,
   "Colman's Retreat": 2,
@@ -77,8 +74,11 @@
   "Lillie G": 3,
   "Little Burn": 1,
   "Little Trees": 2,
+  "Log Chute": 0,
   "Looking Glass": 2,
   "Loverly": 0,
+  "Loverly Lane": 0,
+  "Lower Carefree": 1,
   "Lower Enchanted Forest": 3,
   "Lyman Lane": 0,
   "Main Vein": 1,
@@ -109,7 +109,7 @@
   "See & Ski": 0,
   "Six Shooter": 2,
   "Skid Road": 1,
-  "Slip Knot": 2,
+  "Slip Not": 2,
   "Slot Car Track": 1,
   "Sluice": 1,
   "Sno-Deal": 1,
@@ -149,7 +149,7 @@
   "Woodwinds": 0,
   "Woodwinds Traverse": 0
  },
- "runs_note": "2026-12-24: compared with Copper's own typed trail list for assistants (api.coppercolorado.com/api/v1/dor/agent-friendly/trails, linked from its trail report). It gives Lillie G in two parts, the upper extreme and the lower most difficult; OpenStreetMap has one line for both, so the whole line takes the harder. It gives the lower part of Carefree more difficult (blue), so Lower Carefree is blue. Log Chute and Loverly Lane, easiest, are on that list. Where the list is easier than the map (Sluice, Spaulding Glades), the map's harder level stays. Not on the list, and the map could not be read again (its host refuses automated reading): Indian Ridge, West Ridge Traverse; not hidden.",
+ "runs_note": "2026-12-24: compared with Copper's own typed trail list for assistants (api.coppercolorado.com/api/v1/dor/agent-friendly/trails, linked from its trail report). It gives Lillie G in two parts, the upper extreme and the lower most difficult; OpenStreetMap has one line for both, so the whole line takes the harder. It gives the lower part of Carefree more difficult (blue), so Lower Carefree is blue. Log Chute and Loverly Lane, easiest, are on that list. Where the list is easier than the map (Sluice, Spaulding Glades), the map's harder level stays. Not on the list, and the map could not be read again (its host refuses automated reading): Indian Ridge, West Ridge Traverse; not hidden. 2026-12-24, second reading of the typed list: every run on it has our level, or ours is harder: Sluice and Family Cross (list: easiest, ours blue), Spaulding Glades (list: most difficult, ours double black).",
  "blue_black": [],
  "same_as": {
   "The Taco": "The Taco / Curecanti"
@@ -173,7 +173,7 @@
   "Rugrat",
   "Sierra",
   "Slingshot",
-  "Stinger",
+  "Stinger/Tubing Hill",
   "Storm King",
   "Super Bee",
   "Three Bears",
@@ -185,7 +185,7 @@
   "Glide": "small beginner lift on the resort's map; not in OpenStreetMap (checked 2026-11-22); position unknown: add as extra_lifts when found"
  },
  "confirm": {
-  "Central Park": "the resort's Woodward Mountain Parks page (coppercolorado.com, read 2026-12-24) shows it as a park; no run level given",
-  "Family Cross": "the same page: 'Access Woodward Family Cross from the top of American Flyer, off of High Point', low level; no run level given"
+  "Central Park": "the same page; the typed list has it as 'Central Park on Loverly', a park, easiest; our blue is kept as the harder",
+  "Family Cross": "the resort's Woodward Mountain Parks page and typed trail list (coppercolorado.com, read 2026-12-24); the list says easiest, our blue is kept as the harder"
  }
 }
