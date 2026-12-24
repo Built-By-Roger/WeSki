@@ -132,6 +132,8 @@ def trim_ends(limit=45.0):
 rated = lambda T: bool(tags.get(T.get("osm"), {}).get("piste:difficulty"))
 # This script re-reads its own output: start every rated run again from the map data's rating, so an
 # official rating applied by an earlier run of this script never sticks after it is taken off the list.
+# "expert" and "extreme" stay at the hardest level on every map, also in Japan, where they are drawn black because there
+# is no colour above it (JP_CLASS): only OpenStreetMap says so, and the safe reading is the harder one (#651).
 DIFF = {"novice": 0, "easy": 0, "intermediate": 1, "advanced": 2, "expert": 3, "extreme": 3, "freeride": 3}
 for T in R["trails"]:
     if rated(T):

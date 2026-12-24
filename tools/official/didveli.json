@@ -169,5 +169,9 @@
  ],
  "held_changes": "Easier than live, for the rebuild: Slalom 1253645539 (508 m) is black on live, the resort lists Slalom as Advanced (red).",
  "not_on_map_note": "Lado, Oto, Tsakadze and the lower Ski Cross are on the resort's list and not on our map by name. Kokhta and Mitarbi, on the same page, are other areas.",
- "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
+ "way_levels": {
+  "1476597708": 3
+ },
+ "way_levels_note": "2026-12-24 (#651): Panorama 1. OpenStreetMap rates it expert and the live map has it at level 3. The resort's colours end at black, so its black does not say the run is easier: the harder level stays, the colour is the resort's"
 }
