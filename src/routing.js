@@ -96,6 +96,20 @@ function effort(len, rise, T) {
   return { t, c: t * mult, up: rise, band };
 }
 
+/**
+ * Whether the way `alt` may replace `now` to spare the skier hard ground (two or more levels above the limit). It has
+ * less of it, and no more of the hardest; at most 100 m more on foot, going up against a run included; no steep walk
+ * more; and it is at most 15 minutes longer: over 5 only to save 50 m, over 10 only when no hard ground is left.
+ */
+export function isGentler(now, alt) {
+  if (!alt.ok) return false;
+  const foot = (r) => r.steps.reduce((n, s) => n + (s.kind === 'walk' || s.kind === 'offwalk' || s.kind === 'up' ? s.dist : 0), 0);
+  const steep = (r) => r.steps.filter((s) => s.steepOn).length;
+  const longer = (alt.time - now.time) / 60, saved = now.hard - alt.hard;
+  return saved > 1 && alt.h[3] <= now.h[3] + 1 && foot(alt) <= foot(now) + 100 && steep(alt) <= steep(now)
+    && longer <= 15 && (longer <= 5 || saved >= 50) && (longer <= 10 || alt.hard < 1);
+}
+
 class Heap {
   constructor() { this.k = []; this.v = []; }
   get size() { return this.k.length; }
@@ -523,10 +537,10 @@ export class Router {
     return this._withinClimb(place, { anyLift: true }, open).reason === 'no_route' ? 'none' : null;
   }
 
+  /** The way found, or one with less ground two or more levels above the limit where isGentler() allows it. */
   _gentler(from, to, opts, res) {
-    const w = (r) => r.steps.reduce((n, s) => n + (s.kind === 'walk' || s.kind === 'offwalk' ? s.dist : 0), 0);
     const g = this._withinClimb(from, to, { ...opts, gentle: true });
-    return g.ok && g.hard < res.hard - 1 && g.h[3] <= res.h[3] + 1 && g.time <= res.time + 900 && w(g) <= w(res) + 100 ? g : res;
+    return isGentler(res, g) ? g : res;
   }
 
   _withinClimb(from, to, opts) {
