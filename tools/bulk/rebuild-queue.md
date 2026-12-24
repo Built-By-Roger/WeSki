@@ -1017,3 +1017,4 @@ Read on the resorts' own maps and lift lists. All need the extract; effects on d
 | 823 | Megahira (`megahiraonsen-megahira`) | two lifts are missing | スカイリフト, 451 m, and ファミリーリフト, 200 m | the resort's lift list, 2026-12-24 | open; needs the extract |
 | 824 | Hakusan Senjo Seymour (`hakusan-senjo-onsen-seymour`) | 452859430 is a nameless lift, 1,174 m long, 297 m to 708 m | 第1クワッドリフト is 778 m long and ends partway up lift 3 | the resort's lift list and map, 2026-12-24 | open; needs the extract |
 | 825 | Wispile (`wispile-gstaad`) | 95407380 has one rating all the way | cut where blue run 62 joins: black above, blue below | the resort's map, read by ne2, 2026-12-24 | open; not in rebuild-queue.json, the exact place of the cut is not measured |
+| 826 | Iso-Syote (`iso-syote`) | the main chair is missing | Iso-Syöte Express, a 6-seat chair from the front slopes to the summit | the resort's slopes and lifts page, 2026-12-24 | open; needs the extract |

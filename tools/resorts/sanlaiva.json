@@ -34,5 +34,17 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "way_names": {
+  "506287024": "第1リフト",
+  "506287023": "第2リフト",
+  "506287025": "第3リフト"
+ },
+ "lift_names_source": "the resort's course map and lift status (sanlaiva.com/gerende), read 2026-12-24",
+ "drop_ways": {
+  "506287023": "this winter (2026-27) only, bring it back afterwards: the resort's course page marks 1 ダイナミックコース and 2 パノラマコース 休止 (not running) and one of its three lifts 休止, which is 第2リフト, the only lift to both (sanlaiva.com/gerende, read 24 Dec 2026)",
+  "506287012": "this winter (2026-27) only, bring it back afterwards: the resort's course page marks 1 ダイナミックコース and 2 パノラマコース 休止 (not running) and one of its three lifts 休止, which is 第2リフト, the only lift to both (sanlaiva.com/gerende, read 24 Dec 2026)",
+  "506287013": "this winter (2026-27) only, bring it back afterwards: the resort's course page marks 1 ダイナミックコース and 2 パノラマコース 休止 (not running) and one of its three lifts 休止, which is 第2リフト, the only lift to both (sanlaiva.com/gerende, read 24 Dec 2026)",
+  "506287007": "this winter (2026-27) only, bring it back afterwards: the resort's course page marks 1 ダイナミックコース and 2 パノラマコース 休止 (not running) and one of its three lifts 休止, which is 第2リフト, the only lift to both (sanlaiva.com/gerende, read 24 Dec 2026); this short piece leads only to that lift"
  }
 }

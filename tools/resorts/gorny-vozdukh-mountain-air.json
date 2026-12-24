@@ -37,10 +37,21 @@
  },
  "split_ways": {
   "529075605": [
-   [142.78725, 46.957748],
+   [
+    142.78725,
+    46.957748
+   ],
    "",
    ""
   ]
  },
- "split_ways_note": "529075605 Динамо: black while it shares the top with Армейка, red (сложная) from where the two part. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built gorny-vozdukh-mountain-air\" after the rebuild."
+ "split_ways_note": "529075605 Динамо: black while it shares the top with Армейка, red (сложная) from where the two part. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built gorny-vozdukh-mountain-air\" after the rebuild.",
+ "way_names": {
+  "47060621": "Запад низ",
+  "568680004": "Запад верх",
+  "568680003": "Бугель",
+  "244313090": "Юг",
+  "568680005": "Север"
+ },
+ "lift_names_source": "the resort's lift pages with type and length (ski-gv.ru/hills/), read 2026-12-24"
 }

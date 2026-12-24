@@ -37,5 +37,14 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "453536384": "やぶはら中央ペアリフト",
+  "453536381": "さつきクワッドリフト",
+  "453536385": "国設第1ペアリフト",
+  "453536383": "国設第2ペアリフト",
+  "453536382": "国設第3ペアリフト",
+  "453536380": "丸山ファミリーペアリフト"
+ },
+ "lift_names_source": "the resort's slope map with lift names and lengths (www.yabuhara-kogen.jp), read 2026-12-24"
 }

@@ -38,5 +38,15 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "610873285": "天狗クワッドリフト",
+  "610873286": "日の出ペアリフト",
+  "610873287": "グランリフト",
+  "610873291": "マックリフト",
+  "610873288": "ステージ1リフト",
+  "610873290": "ステージ2リフト",
+  "610873289": "ステージ3リフト"
+ },
+ "lift_names_source": "the resort's map with numbered lift list and lengths (sugadaira-snowresort.com, October 2025), read 2026-12-24"
 }

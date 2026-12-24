@@ -35,5 +35,9 @@
  "terrain_shares": {
   "1m": 55.3,
   "10m": 44.7
- }
+ },
+ "way_names": {
+  "257534256": "Sleepy Hollow"
+ },
+ "lift_names_source": "the resort's own lift list (willamettepass.ski), read 2026-12-22: the only chair of the list without its name on our map"
 }
