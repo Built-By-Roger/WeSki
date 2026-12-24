@@ -82,7 +82,7 @@
   "Variante": 3,
   "Oursière": 1
  },
- "runs_note": "Boarder cross (ways 50948061, 294813797) is on the piste status page as Boardercross, without a colour (2026-12-24). Names with no upper or lower part (Armillaire, Chamois, Chanterelle, Clapierre, Coulemelle, Girolle, Mataru, Pouta, Souchette) are the map's whole runs and take the harder of their parts. Map spellings (Crêt Garnier, Clapière, Biche, La Jasse, L'Évêque, Les Vallons du Pra, Les P'tits Loups, Roche Noire, Rosée des Prés, Jas du Lièvre) carry the listed run's colour. The seven Freeski runs (Combe de Bédina, Faucons, Lagopède, Le Pas du Chien, Noisette, Plagnes, Variante) are black on both lists (Lumiplan type ZL-N, sector Freeski): freeride runs, not groomed pistes. Oursière is left out on purpose: the resort lists a blue Oursière and red Oursière inférieure and supérieure, and the map names all three pieces Oursière, so a name match would turn the red pieces blue.",
+ "runs_note": "Boarder cross (ways 50948061, 294813797) is on the piste status page as Boardercross, without a colour (2026-12-24). Names with no upper or lower part (Armillaire, Chamois, Chanterelle, Clapierre, Coulemelle, Girolle, Mataru, Pouta, Souchette) are the map's whole runs and take the harder of their parts. Map spellings (Crêt Garnier, Clapière, Biche, La Jasse, L'Évêque, Les Vallons du Pra, Les P'tits Loups, Roche Noire, Rosée des Prés, Jas du Lièvre) carry the listed run's colour. The seven Freeski runs (Combe de Bédina, Faucons, Lagopède, Le Pas du Chien, Noisette, Plagnes, Variante) are black on both lists (Lumiplan type ZL-N, sector Freeski): freeride runs, not groomed pistes. Oursière is left out of the names on purpose (see way_ratings): the resort lists a blue Oursière and red Oursière inférieure and supérieure, and the map names all three pieces Oursière, so a name match would turn the red pieces blue.",
  "map_names": {
   "Les Plagnes": "Plagnes",
   "Vallons du Pra 2ème entrée": "Vallons du Pra",
@@ -123,7 +123,168 @@
  "way_ratings": {
   "475654710": 2,
   "763235981": 2,
-  "559878028": 2
+  "559878028": 1,
+  "609795073": 0,
+  "451729039": 1,
+  "673895423": 1,
+  "517362186": 0,
+  "855639361": 0,
+  "48425798": 0,
+  "48435354": 0,
+  "1371061875": 0,
+  "294941280": 0,
+  "974832560": 0,
+  "974832561": 0,
+  "48435959": 1,
+  "673893880": 2,
+  "365633849": 2,
+  "48714782": 2,
+  "682131072": 2,
+  "1354504069": 2,
+  "1354504071": 2,
+  "609795074": 3,
+  "1020975903": 3,
+  "343426103": 3,
+  "855639362": 1,
+  "1086264283": 1
  },
- "way_ratings_note": "The resort lists Oursière blue and its lower and upper parts red (Oursière inférieure, Oursière supérieure). The map's long piece (559878028) is red until the branch is confirmed: a blind reading of the resort's piste map on a true plan, 2026-12-22, was sure the printed line is blue but only likely that our line is this branch and not the red one beside it (763235981). The two shorter pieces stay red as on the live map, since which part is which could not be tied to the names."
+ "way_ratings_note": "475654710 and 763235981 are the red upper and lower Oursière; 559878028 is the blue Oursière: it is the line that crosses the Oursière chair, the red 763235981 does not (settled on 2026-12-24, two readers). 2026-12-24, the runs whose name has several grades, piece by piece: Chanterelle is green from the Soleil top to Prapoutel (609795073) and red only above it (48714782). Souchette is blue above the Bouquetins top (855639362, 1086264283) and green below. Girolle is red to the junction with La Biche (682131072), blue below; 1354504069 and 1354504071 are not drawn and stay red. Plan du Pra is red above Coulemelle (673893880), black below (609795074). Pouta is black at the top (1020975903) and red below; 343426103, a short cut across a bend, is not drawn and stays black.",
+ "changes": [
+  {
+   "run": "Chanterelle Prapoutel / Pipay / Pleynet verte",
+   "way": "609795073",
+   "from": 2,
+   "to": 0,
+   "source": "the resort's own piste map (h22-plandespistes, shown on les7laux.com, page plan des pistes, 2026-12-24) and its piste list (Lumiplan bulletin sept-laux, 2026-12-24)",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); the name has several grades and the harder had been taken; two levels easier: green on the map and on the list"
+  },
+  {
+   "run": "unnamed blue beside Chanterelle at the Gypaète chair",
+   "way": "451729039",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own piste map (h22-plandespistes, shown on les7laux.com, page plan des pistes, 2026-12-24) and its piste list (Lumiplan bulletin sept-laux, 2026-12-24)",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); the name has several grades and the harder had been taken"
+  },
+  {
+   "run": "Chanterelle, link at the Lac chair",
+   "way": "673895423",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own piste map (h22-plandespistes, shown on les7laux.com, page plan des pistes, 2026-12-24) and its piste list (Lumiplan bulletin sept-laux, 2026-12-24)",
+   "date": "2026-12-24",
+   "method": "36 m link from the chair to the green line, no line of its own on the map; a blue run ends at the same point, so blue"
+  },
+  {
+   "run": "Chanterelle, link at the Écureuils top",
+   "way": "517362186",
+   "from": 2,
+   "to": 0,
+   "source": "the resort's own piste map (h22-plandespistes, shown on les7laux.com, page plan des pistes, 2026-12-24) and its piste list (Lumiplan bulletin sept-laux, 2026-12-24)",
+   "date": "2026-12-24",
+   "method": "78 m link inside the green beginner area, no line of its own on the map"
+  },
+  {
+   "run": "Souchette inférieure",
+   "way": "855639361",
+   "from": 1,
+   "to": 0,
+   "source": "the resort's own piste map (h22-plandespistes, shown on les7laux.com, page plan des pistes, 2026-12-24) and its piste list (Lumiplan bulletin sept-laux, 2026-12-24)",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); the name has several grades and the harder had been taken"
+  },
+  {
+   "run": "Souchette inférieure",
+   "way": "48425798",
+   "from": 1,
+   "to": 0,
+   "source": "the resort's own piste map (h22-plandespistes, shown on les7laux.com, page plan des pistes, 2026-12-24) and its piste list (Lumiplan bulletin sept-laux, 2026-12-24)",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); the name has several grades and the harder had been taken"
+  },
+  {
+   "run": "Souchette inférieure",
+   "way": "48435354",
+   "from": 1,
+   "to": 0,
+   "source": "the resort's own piste map (h22-plandespistes, shown on les7laux.com, page plan des pistes, 2026-12-24) and its piste list (Lumiplan bulletin sept-laux, 2026-12-24)",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); the name has several grades and the harder had been taken"
+  },
+  {
+   "run": "Souchette inférieure",
+   "way": "1371061875",
+   "from": 1,
+   "to": 0,
+   "source": "the resort's own piste map (h22-plandespistes, shown on les7laux.com, page plan des pistes, 2026-12-24) and its piste list (Lumiplan bulletin sept-laux, 2026-12-24)",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); the name has several grades and the harder had been taken"
+  },
+  {
+   "run": "Souchette inférieure",
+   "way": "294941280",
+   "from": 1,
+   "to": 0,
+   "source": "the resort's own piste map (h22-plandespistes, shown on les7laux.com, page plan des pistes, 2026-12-24) and its piste list (Lumiplan bulletin sept-laux, 2026-12-24)",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); the name has several grades and the harder had been taken"
+  },
+  {
+   "run": "Souchette inférieure",
+   "way": "974832560",
+   "from": 1,
+   "to": 0,
+   "source": "the resort's own piste map (h22-plandespistes, shown on les7laux.com, page plan des pistes, 2026-12-24) and its piste list (Lumiplan bulletin sept-laux, 2026-12-24)",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); the name has several grades and the harder had been taken"
+  },
+  {
+   "run": "Souchette inférieure",
+   "way": "974832561",
+   "from": 1,
+   "to": 0,
+   "source": "the resort's own piste map (h22-plandespistes, shown on les7laux.com, page plan des pistes, 2026-12-24) and its piste list (Lumiplan bulletin sept-laux, 2026-12-24)",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); the name has several grades and the harder had been taken"
+  },
+  {
+   "run": "Girolle inférieure",
+   "way": "48435959",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own piste map (h22-plandespistes, shown on les7laux.com, page plan des pistes, 2026-12-24) and its piste list (Lumiplan bulletin sept-laux, 2026-12-24)",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); the name has several grades and the harder had been taken"
+  },
+  {
+   "run": "Plan du Pra supérieure",
+   "way": "673893880",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's own piste map (h22-plandespistes, shown on les7laux.com, page plan des pistes, 2026-12-24) and its piste list (Lumiplan bulletin sept-laux, 2026-12-24)",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); the name has several grades and the harder had been taken"
+  },
+  {
+   "run": "Pouta inférieure",
+   "way": "365633849",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's own piste map (h22-plandespistes, shown on les7laux.com, page plan des pistes, 2026-12-24) and its piste list (Lumiplan bulletin sept-laux, 2026-12-24)",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); the name has several grades and the harder had been taken"
+  },
+  {
+   "run": "Oursière",
+   "way": "559878028",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own piste map (h22-plandespistes, shown on les7laux.com, page plan des pistes, 2026-12-24) and its piste list (Lumiplan bulletin sept-laux, 2026-12-24)",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); the name has several grades and the harder had been taken"
+  }
+ ],
+ "source_check": "2026-12-24: whole map compared with the resort's own piste map (h22-plandespistes, shown on les7laux.com, page plan des pistes, 2026-12-24) and its piste list (Lumiplan bulletin sept-laux, 2026-12-24); nothing on the live map was easier than the resort's"
 }
