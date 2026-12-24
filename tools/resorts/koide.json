@@ -34,5 +34,11 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "627198694": "第3ペアリフト",
+  "627198692": "第2ペアリフト",
+  "627198693": "第1ペアリフト"
+ },
+ "lift_names_source": "the resort's course map with lift names and lengths (www.sp-koide.org, November 2025), read 2026-12-24"
 }

@@ -47,5 +47,9 @@
    "end": true,
    "why": "its only onward run (Ideallift-Abfahrt) starts on the lift's line 30 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "way_names": {
+  "1226344064": "Wedellifte 1+2"
+ },
+ "lift_names_source": "the resort lists the two parallel lifts as one, 255 m (skizentrum.pfronten.de), read 2026-12-24; same name as its twin on our map"
 }

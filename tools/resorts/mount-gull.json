@@ -41,5 +41,9 @@
  "isolated_notes": {
   "Magic carpet": "rule: not joined to the rest of the lifts on the map",
   "Surface lift": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "way_names": {
+  "256877706": "Triple Chairlift"
+ },
+ "lift_names_source": "the resort's trail map (www.mountskigull.com), read 2026-12-24; its two tow ropes carry the same words and stay unnamed"
 }

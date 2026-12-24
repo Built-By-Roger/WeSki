@@ -45,5 +45,9 @@
  "isolated_notes": {
   "Gålågynten": "rule: not joined to the rest of the lifts on the map",
   "Trollheisen": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "way_names": {
+  "1576189467": "Valsfjell"
+ },
+ "lift_names_source": "the resort's list of areas with the length of each lift (www.gala-alpin.no/skisenteret/), read 2026-12-24"
 }

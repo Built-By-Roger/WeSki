@@ -174,5 +174,9 @@
   386837390,
   386837391
  ],
- "rail_ways_note": "OpenSkiMap's railway pieces of the Raschötz funicular and the Ronda Express: build_data.py never takes railways as lifts, so they are drawn by extra_lifts (rail: true) along these tracks instead"
+ "rail_ways_note": "OpenSkiMap's railway pieces of the Raschötz funicular and the Ronda Express: build_data.py never takes railways as lifts, so they are drawn by extra_lifts (rail: true) along these tracks instead",
+ "way_names": {
+  "152014848": "Strega"
+ },
+ "lift_names_source": "the lift list of the valley (www.valgardena.it, open lifts), read 2026-12-24"
 }
