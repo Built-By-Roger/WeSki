@@ -27,5 +27,9 @@
   "871517220": 2,
   "871517223": 2
  },
- "keep_live_note": "871517220, 871517223: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)"
+ "keep_live_note": "871517220, 871517223: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)",
+ "confirm": {
+  "way 871517220": "drawn green on the resort's 2026-27 course map as the link from the 2nd pair lift to the Silky course",
+  "way 871517223": "named Silky Powder on the resort's 2026-27 course map, without a level"
+ }
 }
