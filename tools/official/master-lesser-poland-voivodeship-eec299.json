@@ -1,0 +1,32 @@
+{
+ "source": "the resort's piste map (Trasy-Master-Ski-2023.png) on master-ski.pl, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "983146784": 1,
+  "983146785": 1,
+  "983146787": 2,
+  "983146788": 2,
+  "983146795": 2,
+  "983146796": 2,
+  "983146797": 2,
+  "983146799": 1,
+  "983146801": 1,
+  "983146802": 1,
+  "1352737821": 2,
+  "1352737823": 1,
+  "983146789": 1,
+  "983146790": 2,
+  "983146793": 2,
+  "983146794": 2,
+  "983146798": 1,
+  "983146786": 2,
+  "983146791": 1,
+  "983146792": 2,
+  "983146800": 1,
+  "983147567": 1
+ },
+ "way_ratings_note": "Read piece by piece: every run is as on the map, or one class harder on live, and then the harder is kept.",
+ "changes": []
+}

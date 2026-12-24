@@ -1,0 +1,21 @@
+{
+ "source": "the resort's piste map (mapa-stoku-2020-2021.jpg, still shown) on maleciche.com, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "242308918": 1,
+  "329435025": 1,
+  "329436383": 1,
+  "329437967": 1,
+  "329435021": 1,
+  "329435023": 1,
+  "329435028": 1,
+  "253073409": 1,
+  "329423283": 1,
+  "329435029": 1,
+  "1460072690": 1
+ },
+ "way_ratings_note": "The map draws runs 1 to 6 all blue, as on live.",
+ "changes": []
+}

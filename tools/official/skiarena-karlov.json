@@ -1,0 +1,23 @@
+{
+ "source": "the resort's piste map (skikarlov-mapa-zima-2024.jpeg, titled Zima 2025) and its typed list with levels on www.skikarlov.cz, read 2026-12-24; no robots.txt (404)",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Kazmarka - Zmola": 2,
+  "Kazmarka": 2,
+  "Karlov - Katrák": 1,
+  "Karlov - Sportovní": 2,
+  "Rodinná": 1,
+  "Karlov - Praděd": 1,
+  "Myšák - Family": 1,
+  "Myšák - FIS": 2,
+  "Myšák - Rukáv": 2
+ },
+ "way_ratings": {
+  "561453216": 1,
+  "266118929": 1
+ },
+ "way_ratings_note": "49857807 is 5 Zmola, 49857809 is 4 FIS-Kazmarka, 561453215 is 6 Sportovní, 266118931 is 3 FIS and 327072828 is 2 Rukáv, all red; 266118939 is 9 Katrák, 562398662 and 1026245934 are 11a Vyhlídková, 146508068 and 561453216 are 7 Slunečná and 11b, 266118927 is 1 Family, all blue. All as on live. 266118938 (136 m) at the Poma lift is not on the map: not read.",
+ "not_on_map_note": "The Klobouk part with 13 (red), 14 (black) and lift J is not on our map.",
+ "changes": []
+}

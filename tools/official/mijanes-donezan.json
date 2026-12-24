@@ -1,0 +1,29 @@
+{
+ "source": "the resort's piste map with its list of 15 pistes (PDF) on www.ski-mijanes.fr, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Coumeille": 1,
+  "En Mathieu": 3,
+  "L'Orry": 3,
+  "Rami Haut": 2,
+  "Lagopède": 1,
+  "Rami Bas": 2,
+  "Coutibe": 1,
+  "Gentiane": 1,
+  "Hêtre": 1,
+  "Latrabe": 0,
+  "Lièvre": 2,
+  "Ruisseau": 0,
+  "Salies 2": 0,
+  "Saline": 1,
+  "Tapis": 0
+ },
+ "way_ratings": {
+  "297560564": 3,
+  "297560561": 1,
+  "297560562": 2
+ },
+ "way_ratings_note": "Every named piste has the colour of the list, as on live. 297560564 is the black link from L'Orry to Coumeille; 297560562 the red link to the Canrusc lift; 297560561 the blue link at the Trabe lifts.",
+ "changes": []
+}

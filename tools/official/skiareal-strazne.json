@@ -1,0 +1,65 @@
+{
+ "source": "the resort's piste map (strazne_areal.jpg) and its typed list with levels on www.strazne.eu, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Kolonka": 1
+ },
+ "way_ratings": {
+  "471124583": 2,
+  "471124570": 1,
+  "471124572": 1,
+  "471124578": 2,
+  "471124579": 2,
+  "471124580": 2,
+  "471124582": 2
+ },
+ "way_ratings_note": "Kotva and Pod Starou školou are red on the map and střední in the list; live has them black. One class easier, two statements of the resort that agree: for the rebuild. Kolonka blue as on live. The children's lift Popelka with 1050569286 is on neither.",
+ "changes": [
+  {
+   "run": "",
+   "way": "471124583",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's piste map and its typed list, both střední (red)",
+   "date": "2026-12-24",
+   "method": "By name and place. Prepared for the rebuild; the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "",
+   "way": "471124578",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's piste map and its typed list, both střední (red)",
+   "date": "2026-12-24",
+   "method": "By name and place. Prepared for the rebuild; the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "",
+   "way": "471124579",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's piste map and its typed list, both střední (red)",
+   "date": "2026-12-24",
+   "method": "By name and place. Prepared for the rebuild; the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "",
+   "way": "471124580",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's piste map and its typed list, both střední (red)",
+   "date": "2026-12-24",
+   "method": "By name and place. Prepared for the rebuild; the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "",
+   "way": "471124582",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's piste map and its typed list, both střední (red)",
+   "date": "2026-12-24",
+   "method": "By name and place. Prepared for the rebuild; the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  }
+ ]
+}
