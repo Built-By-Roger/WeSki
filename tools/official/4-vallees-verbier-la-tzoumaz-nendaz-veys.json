@@ -240,5 +240,8 @@
  "map_names": {
   "Piste Les Planards": "Planards"
  },
- "map_names_note": "Piste Les Planards (1416936109), the 286 m to the base of the Les Esserts - Les Planards lift: the report has Planards and Planards - Esserts, both red. Which of the two this piece belongs to cannot be told; it is red either way."
+ "map_names_note": "Piste Les Planards (1416936109), the 286 m to the base of the Les Esserts - Les Planards lift: the report has Planards and Planards - Esserts, both red. Which of the two this piece belongs to cannot be told; it is red either way.",
+ "unconfirmed": {
+  "912543963": "not drawn on the resort's interactive winter map (infosnow.ch, map 45, linked from verbier4vallees.ch): only the blue Alpage run is drawn beside that lift (2026-12-24)"
+ }
 }

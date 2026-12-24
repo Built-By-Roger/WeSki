@@ -182,5 +182,9 @@
  "lifts_explained": {
   "Ötziband": "a conveyor belt (Band) on the Hochoetz lift list; not in OpenStreetMap, so not drawn (owner item)",
   "Widiband": "a conveyor belt (Band) on the Hochoetz lift list, named after the Widi area; not in OpenStreetMap, so not drawn (owner item)"
+ },
+ "unconfirmed": {
+  "764208094": "not settled: the resort's site (www.kuehtai.info) shows its map only as an Intermaps frame (2026-12-24)",
+  "1578273404": "not settled: the resort's site (www.kuehtai.info) shows its map only as an Intermaps frame (2026-12-24)"
  }
 }
