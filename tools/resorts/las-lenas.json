@@ -44,5 +44,10 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "drop_ways": {
+  "1564880804": "Marte: on neither the resort's piste map nor its piste list (laslenas.com/mapa-de-pistas/ and /estado-pistas/, read 2026-12-24, the map by two readers); the map draws only the Marte chairlift there",
+  "1564880805": "Marte: on neither the resort's piste map nor its piste list (laslenas.com/mapa-de-pistas/ and /estado-pistas/, read 2026-12-24, the map by two readers); the map draws only the Marte chairlift there",
+  "1564880806": "Marte: on neither the resort's piste map nor its piste list (laslenas.com/mapa-de-pistas/ and /estado-pistas/, read 2026-12-24, the map by two readers); the map draws only the Marte chairlift there"
  }
 }

@@ -638,5 +638,8 @@
    "len": 313,
    "why": "2026-12-22: kept on the live map's line; OpenStreetMap moved it since, and there is no aerial photo source for Italy to check the move (line_checks moves)"
   }
+ },
+ "drop_ways": {
+  "767655948": "Vallone: on neither the resort's piste map nor its piste list (www.bormioski.eu), read 2026-12-24, by two readers; the map has only a freeride symbol at the summit, no line"
  }
 }
