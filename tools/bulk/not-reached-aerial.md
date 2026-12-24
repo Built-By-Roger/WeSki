@@ -134,7 +134,7 @@ short double black piece, 50 and 41 m), Saas-Fee Waldweg 37273694.
 ## The 24 runs of cause 1, tried on copies of the live maps
 
 `tools/rejoin_starts.py`, 2026-12-24. Climb: what the trip from most lifts to the start of the run costs in all, before and after.
-"live": on the live site since 2026-12-24. "copy": waiting on the preview, not live yet.
+"live": on the live site since 2026-12-24.
 
 | Mountain | Run | Walk before | New way, on skis | Its climb, steepest | Climb of the trip | State |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -149,14 +149,14 @@ short double black piece, 50 and 41 m), Saas-Fee Waldweg 37273694.
 | `kicking-horse` | Race Place 143769274 | 140 m | 180 m from Blaster | 10 m, 12° | 34 → 10 m | live |
 | `heavenly` | The Burn 1386306552 | 166 m | 190 m from Nevada Woods | 10 m, 13° | 35 → 10 m | live |
 | `big-sky` | Tears 9000000004 | 67 m | 86 m from Rips | 4 m, 14° | 50 → 0 m | live |
-| `winter-park` | Go-Joe 1455906528 | 159 m | 167 m from G-Face | 11 m, 14° | 44 → 27 m | copy |
-| `palisades-tahoe` | Wolverine Bowl 9000000023 | 125 m | 135 m from Wolverine | 11 m, 15° | 30 → 12 m | copy |
+| `winter-park` | Go-Joe 1455906528 | 159 m | 167 m from G-Face | 11 m, 14° | 44 → 27 m | live |
+| `palisades-tahoe` | Wolverine Bowl 9000000023 | 125 m | 135 m from Wolverine | 11 m, 15° | 30 → 12 m | live |
 | `mammoth` | Rusty's 9000000001 | 109 m | 190 m from Silver Tip | 7 m, 15° | 59 → 18 m, but some trips to other runs take up to 35 minutes more, over steeper ground | no |
 | `hafjell` | AUDI Ski Run 1346010600 | 183 m | 231 m | 6 m, 6° | 32 → 6 m, but one more lift ride and 8 minutes | no: worse for most |
-| `porters` | Don't Miss 353079529 | 214 m | 250 m from Lauries | 16 m, 12° | 76 → 23 m | copy |
-| `guzet-neige` | Picou 1454416141 | 90 m | 236 m from its upper part | 12 m, 17.9° | 42 → 18 m | copy |
-| `mt-hood-meadows` | God's Wall 1378188211 | 83 m | 216 m from Lower Outrigger | 5 m, 17.8° | 62 → 4 m | copy |
-| `alta-snowbird` | Old Same Place 9000000003 | 45 m | 146 m from Rothman Way | 7 m, 6° | 30 → 8 m; with a black limit no longer over 576 m of double black, so some trips take longer | copy |
+| `porters` | Don't Miss 353079529 | 214 m | 250 m from Lauries | 16 m, 12° | 76 → 23 m | live |
+| `guzet-neige` | Picou 1454416141 | 90 m | 236 m from its upper part | 12 m, 17.9° | 42 → 18 m | live |
+| `mt-hood-meadows` | God's Wall 1378188211 | 83 m | 216 m from Lower Outrigger | 5 m, 17.8° | 62 → 4 m | live |
+| `alta-snowbird` | Old Same Place 9000000003 | 45 m | 146 m from Rothman Way | 7 m, 6° | 30 → 8 m; with a black limit no longer over 576 m of double black, so some trips take longer | live |
 | `kicking-horse`, `mount-hotham` | Double Header 165807657, CSIR 778995541 | – | 193, 260 m | – | – | no: gains about 65 m of run |
 | `fellhorn-kanzelwand` | Bierenwangpiste | – | none: 20° | – | – | no |
 | `saalbach`, `saas-almagell-furggstalden-heidbodme` | – | – | the live map has no such walk | – | – | no |
