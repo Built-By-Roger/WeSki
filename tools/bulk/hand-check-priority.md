@@ -530,87 +530,87 @@ open site prints a typed list with levels. Odd numbers: ne2. Even numbers: aeria
 
 | # | Mountain | Green and blue runs | Rating rests on | Typed list on the resort's site, and result |
 | --- | --- | --- | --- | --- |
-| 1 | Courchevel – Méribel (`courchevel-meribel`) | 146 | resort feed or list of 2026-11-24 | to look |
+| 1 | Courchevel – Méribel (`courchevel-meribel`) | 146 | resort feed or list of 2026-11-24 | yes (les3vallees.com live page); compared 2026-12-24, build 9f1aadada986: nothing too easy; 12 wrong "not on the list" marks (73410837, 201295566, 1352524883, 1585804302, 141845220, 269999545, 102067071, 329041292, 329041293, 267582584, 976730681, 1437088432), aerial takes them into its ride-time copy; ratings file to follow |
 | 2 | Zermatt – Cervinia (`zermatt`) | 111 | resort feed or list of 2026-11-18 | to look |
-| 3 | Tignes – Val d'Isère (`tignes-val-disere`) | 110 | printed map | to look |
+| 3 | Tignes – Val d'Isère (`tignes-val-disere`) | 110 | printed map | yes (tignes.net opening page, Tignes and Val d'Isère); compared 2026-12-24, build 3ff49a822e7e: nothing too easy; 17 wrong marks (220115651, 245659065, 252917307, 906642345, 1154843727, 1155416298, 450066148, 894504235, 894504236, 1154342600, 1489984675, 212028494, 1108001493, 1589619167, 1589619168, 30700554, 210067162) and Joubarbe 56681511 red → blue (list and piste map); copy NOT made ready: trip comparison stopped unfinished |
 | 4 | Obertauern (`obertauern`) | 95 | printed map (PDF) | to look |
-| 5 | Stratton (`stratton`) | 82 | resort feed or list of 2026-11-18 | to look |
+| 5 | Stratton (`stratton`) | 82 | resort feed or list of 2026-11-18 | yes (mtnpowder feed 1); compared 2026-12-24, build 7107b091dc2c: 119 agree, no change |
 | 6 | Sugarbush (`sugarbush`) | 73 | resort feed or list of 2026-11-17 | to look |
-| 7 | Mont Tremblant (`mont-tremblant-mont-tremblant`) | 66 | resort feed or list of 2026-11-23 | to look |
+| 7 | Mont Tremblant (`mont-tremblant-mont-tremblant`) | 66 | resort feed or list of 2026-11-23 | yes (mtnpowder feed 4); compared 2026-12-24, build 3621a1af1704: 134 agree, no change |
 | 8 | Solitude (`solitude`) | 61 | resort feed or list of 2026-11-21 | to look |
-| 9 | Arapahoe Basin (`arapahoe-basin`) | 48 | resort feed or list of 2026-11-23 | to look |
+| 9 | Arapahoe Basin (`arapahoe-basin`) | 48 | resort feed or list of 2026-11-23 | yes (mtnpowder feed 93); compared 2026-12-24, build 0ccef256ea0d: 133 agree, no change |
 | 10 | Saddleback (`saddleback`) | 43 | resort feed or list of 2026-11-17 | to look |
-| 11 | Bardonecchia (`bardonecchia`) | 40 | printed map, skimap copy | to look |
+| 11 | Bardonecchia (`bardonecchia`) | 40 | printed map, skimap copy | no typed list with levels that we may read (own site open, lifts only) |
 | 12 | Tänndalen (`tanndalen`) | 40 | printed map (PDF) | to look |
-| 13 | Bardonecchia - Jafferau (`bardonecchia-jafferau`) | 39 | printed map, skimap copy | to look |
+| 13 | Bardonecchia - Jafferau (`bardonecchia-jafferau`) | 39 | printed map, skimap copy | no typed list with levels that we may read (own site open, lifts only) |
 | 14 | Hirmentaz - Les Habères (`hirmentaz-les-haberes`) | 38 | printed map, skimap copy | to look |
-| 15 | Brundage Mountain (`brundage`) | 36 | printed map | to look |
+| 15 | Brundage Mountain (`brundage`) | 36 | printed map | yes (grooming report); compared 2026-12-24, build 1510fce37ecd: 69 agree, six ours harder stay, no change |
 | 16 | Jiminy Peak (`jiminy-peak`) | 34 | resort feed or list of 2026-11-24 | to look |
-| 17 | Mad River Glen (`mad-river-glen`) | 34 | printed map | to look |
+| 17 | Mad River Glen (`mad-river-glen`) | 34 | printed map | yes (conditions page); compared 2026-12-24, build ea61883498b7: 68 agree, no change |
 | 18 | Blue Mountain (`blue-mountain-ontario`) | 32 | resort feed or list of 2026-11-23 | to look |
-| 19 | Mt. Baker (`mt-baker`) | 30 | printed map (PDF) | to look |
+| 19 | Mt. Baker (`mt-baker`) | 30 | printed map (PDF) | no typed list with levels that we may read (own site open) |
 | 20 | Chamonix: Brévent-Flégère (`brevent-flegere-chamonix`) | 26 | printed map (PDF), skimap copy | to look |
-| 21 | Eaglecrest (`eaglecrest`) | 25 | printed map (PDF) | to look |
+| 21 | Eaglecrest (`eaglecrest`) | 25 | printed map (PDF) | no typed list with levels that we may read (conditions page lists runs without levels) |
 | 22 | Font-Romeu Pyrénées 2000, Font-Romeu (`font-romeu-pyrenees-2000-font-romeu`) | 23 | printed map (PDF), skimap copy | to look |
-| 23 | Shames Mountain (`shames-mountain`) | 23 | printed map | to look |
+| 23 | Shames Mountain (`shames-mountain`) | 23 | printed map | no typed list with levels that we may read (own site open) |
 | 24 | Ehrwalder Alm (`ehrwalder-alm`) | 22 | printed map | to look |
-| 25 | Sudelfeld - Bayrischzell (`sudelfeld-bayrischzell`) | 22 | printed map | to look |
+| 25 | Sudelfeld - Bayrischzell (`sudelfeld-bayrischzell`) | 22 | printed map | no typed list with levels that we may read (own site open) |
 | 26 | Bear Mountain (`bear-mountain`) | 21 | resort feed or list of 2026-11-24 | to look |
-| 27 | Espace Cambre d'Aze (`espace-cambre-d-aze`) | 21 | printed map (PDF) | to look |
+| 27 | Espace Cambre d'Aze (`espace-cambre-d-aze`) | 21 | printed map (PDF) | yes (the resort's bulletin, bulletinv3.lumiplan.pro); compared 2026-12-24, build dcd6c5019bb6: 23 pieces agree, no change |
 | 28 | Furano ski resort (`furano`) | 21 | printed map | to look |
-| 29 | Rosskopf (`rosskopf`) | 21 | printed map (PDF) | to look |
+| 29 | Rosskopf (`rosskopf`) | 21 | printed map (PDF) | yes (slopes page); compared 2026-12-24, build 783ea8a75998: all agree, no change |
 | 30 | Guzet-Neige (`guzet-neige`) | 20 | printed map | to look |
-| 31 | Selwyn Snow (`selwyn-snow`) | 20 | printed map | to look |
+| 31 | Selwyn Snow (`selwyn-snow`) | 20 | printed map | no typed list with levels that we may read (map picture only) |
 | 32 | Corralco (`corralco`) | 19 | printed map (PDF) | to look |
-| 33 | Skigebiet Diedamskopf (`diedamskopf`) | 19 | printed map, skimap copy | to look |
+| 33 | Skigebiet Diedamskopf (`diedamskopf`) | 19 | printed map, skimap copy | no typed list with levels that we may read (plan loaded from elsewhere) |
 | 34 | L'Audibergue (`l-audibergue`) | 19 | printed map | to look |
-| 35 | Perfect North Slopes (`perfect-north-slopes`) | 19 | printed map, skimap copy | to look |
+| 35 | Perfect North Slopes (`perfect-north-slopes`) | 19 | printed map, skimap copy | yes (snow report); compared 2026-12-24, build 1aa386b36df9: 17 agree, Intermission stays harder, no change |
 | 36 | Pine Mountain Ski Hill (`pine-mountain-hill`) | 19 | printed map (PDF) | to look |
-| 37 | Shymbulak (`shymbulak`) | 19 | printed map | to look |
+| 37 | Shymbulak (`shymbulak`) | 19 | printed map | own site open, start page only read, no list found; not finished |
 | 38 | Whaleback Mountain (`whaleback-mountain`) | 19 | printed map | to look |
-| 39 | Blacktail Mountain (`blacktail-mountain`) | 18 | printed map | to look |
+| 39 | Blacktail Mountain (`blacktail-mountain`) | 18 | printed map | no typed list with levels that we may read (report empty until the season) |
 | 40 | Les Monts d'Olmes (`les-monts-d-olmes`) | 18 | printed map | to look |
-| 41 | Song Mountain (`song-mountain`) | 18 | printed map | to look |
+| 41 | Song Mountain (`song-mountain`) | 18 | printed map | yes (ski report on skicny.com); compared 2026-12-24, build 84e8ec1764d1: 25 agree, no change |
 | 42 | Bergbahnen Disentis (`bergbahnen-disentis`) | 17 | printed map, skimap copy | to look |
-| 43 | Caberfae Peaks (`caberfae-peaks`) | 17 | printed map | to look |
+| 43 | Caberfae Peaks (`caberfae-peaks`) | 17 | printed map | no typed list with levels that we may read (own site open) |
 | 44 | Christie Mountain (`christie-mountain`) | 17 | printed map | to look |
-| 45 | Glencoe Mountain (`glencoe-mountain`) | 17 | printed map (PDF) | to look |
+| 45 | Glencoe Mountain (`glencoe-mountain`) | 17 | printed map (PDF) | yes (snow report); compared 2026-12-24, build f52e58b80ff2: 14 agree, no change |
 | 46 | Hauser Kaibling (`hauser-kaibling`) | 17 | printed map (PDF) | to look |
-| 47 | Skigebiet Hündle-Thalkirchdorf (`hundle-thalkirchdorf`) | 16 | printed map | to look |
+| 47 | Skigebiet Hündle-Thalkirchdorf (`hundle-thalkirchdorf`) | 16 | printed map | own site open; page "pistenplaene-status" found, not read yet |
 | 48 | Park snow Donovaly (`park-snow-donovaly`) | 16 | printed map | to look |
-| 49 | Pelvoux-Vallouise (`pelvoux-vallouise`) | 16 | printed map | to look |
+| 49 | Pelvoux-Vallouise (`pelvoux-vallouise`) | 16 | printed map | no typed list with levels that we may read found on the front page (own site open) |
 | 50 | Snow Valley Mountain (`snow-valley-mountain`) | 16 | printed map | to look |
-| 51 | Timberline Mountain (`timberline-mountain`) | 16 | printed map | to look |
+| 51 | Timberline Mountain (`timberline-mountain`) | 16 | printed map | yes (snow report); compared 2026-12-24, build 43a2752ee8e3: 18 agree, no change |
 | 52 | Trollhaugen (`trollhaugen`) | 16 | printed map | to look |
-| 53 | Bear Creek Mountain Resort Ski Slopes (`bear-creek-mountain-slopes`) | 15 | printed map | to look |
+| 53 | Bear Creek Mountain Resort Ski Slopes (`bear-creek-mountain-slopes`) | 15 | printed map | yes (ski conditions); compared 2026-12-24, build 918f34945ced: all agree, no change |
 | 54 | Charlotte Pass (`charlotte-pass`) | 15 | printed map | to look |
-| 55 | McCauley Mountain (`mccauley-mountain`) | 15 | printed map (PDF) | to look |
+| 55 | McCauley Mountain (`mccauley-mountain`) | 15 | printed map (PDF) | no typed list with levels that we may read (report is one picture) |
 | 56 | Thaiwoo (`resort-hebei-10ae86`) | 15 | printed map, skimap copy | to look |
-| 57 | Saskadena Six (`saskadena-six`) | 15 | printed map | to look |
+| 57 | Saskadena Six (`saskadena-six`) | 15 | printed map | yes (conditions page); compared 2026-12-24, build 6ce5d8b99f82: 25 agree, no change |
 | 58 | Steeplechase Ski & Snowboard (`steeplechase-snowboard`) | 15 | printed map | to look |
-| 59 | Beitostølen Skisenter (`beitostlen-skisenter`) | 14 | printed map | to look |
+| 59 | Beitostølen Skisenter (`beitostlen-skisenter`) | 14 | printed map | no typed list with levels that we may read (beito.com weather page has counts only) |
 | 60 | Bluewood (`bluewood`) | 14 | printed map, skimap copy | to look |
-| 61 | Feldberg (`feldberg`) | 14 | printed map | to look |
-| 62 | Labrador Mountain (`labrador-mountain`) | 14 | printed map | to look |
-| 63 | Le Semnoz (`le-semnoz`) | 14 | printed map (PDF) | to look |
+| 61 | Feldberg (`feldberg`) | 14 | printed map | no typed list with levels that we may read (own site open) |
+| 62 | Labrador Mountain (`labrador-mountain`) | 14 | printed map | yes (ski report on skicny.com); compared 2026-12-24 by ne2, build 59c8be7684a0: 18 agree, Lower Lookout stays harder, no change |
+| 63 | Le Semnoz (`le-semnoz`) | 14 | printed map (PDF) | no typed list with levels that we may read (own site open) |
 | 64 | Lost Valley (`lost-valley`) | 14 | printed map | to look |
-| 65 | Nalovardo (`nalovardo`) | 14 | printed map | to look |
+| 65 | Nalovardo (`nalovardo`) | 14 | printed map | no typed list with levels that we may read (own site open) |
 | 66 | Pass Powderkeg ski (`pass-powderkeg`) | 14 | printed map | to look |
-| 67 | The Remarkables (`the-remarkables`) | 14 | printed map (PDF) | to look |
+| 67 | The Remarkables (`the-remarkables`) | 14 | printed map (PDF) | no typed list with levels that we may read (report filled in by script) |
 | 68 | Blåsjöns Fjällanläggning (`blasjons-fjallanlaggning`) | 13 | printed map | to look |
-| 69 | Forni di Sopra (`forni-di-sopra`) | 13 | printed map, skimap copy | to look |
+| 69 | Forni di Sopra (`forni-di-sopra`) | 13 | printed map, skimap copy | no typed list with levels that we may read (operator's site refuses us) |
 | 70 | Funäsdalen (`funasdalen`) | 13 | printed map (PDF) | to look |
-| 71 | Glen Eden (`glen-eden`) | 13 | printed map, skimap copy | to look |
+| 71 | Glen Eden (`glen-eden`) | 13 | printed map, skimap copy | yes (gleneden.on.ca); compared 2026-12-24, build 6ed6b815b2e9: 17 agree, no change |
 | 72 | Hatley Pointe (`hatley-pointe`) | 13 | printed map | to look |
-| 73 | Hochzillertal-Hochfügen (`hochzillertal-hochfugen`) | 13 | printed map (PDF), skimap copy | to look |
+| 73 | Hochzillertal-Hochfügen (`hochzillertal-hochfugen`) | 13 | printed map (PDF), skimap copy | no typed list with levels that we may read (own site open) |
 | 74 | Holiday Mountain (`holiday-mountain-new-york`) | 13 | printed map | to look |
-| 75 | King Pine (`king-pine`) | 13 | printed map | to look |
+| 75 | King Pine (`king-pine`) | 13 | printed map | no typed list with levels that we may read (own site open) |
 | 76 | Mount Kato (`mount-kato`) | 13 | printed map | to look |
-| 77 | Mt. Baldy (`mt-baldy`) | 13 | printed map | to look |
+| 77 | Mt. Baldy (`mt-baldy`) | 13 | printed map | no typed list with levels that we may read (report needs the app, page empty) |
 | 78 | Queyras - Arvieux (`queyras-arvieux`) | 13 | printed map (PDF) | to look |
-| 79 | Queyras - Ceillac (`queyras-ceillac`) | 13 | printed map (PDF) | to look |
+| 79 | Queyras - Ceillac (`queyras-ceillac`) | 13 | printed map (PDF) | no typed list with levels that we may read (own site open) |
 | 80 | Réallon (`reallon`) | 13 | printed map (PDF) | to look |
-| 81 | Sundown Mountain (`sundown-mountain`) | 13 | printed map | to look |
+| 81 | Sundown Mountain (`sundown-mountain`) | 13 | printed map | yes (sundownmtn.com); compared 2026-12-24, build 106eda559426: 13 agree; Andrew's 1240668503 and Racer's Edge 1240668505 stay harder; three wrong marks to take off with the next copy (also Kids Park 1240668509) |
 | 82 | Veterans Memorial (`veterans-memorial`) | 13 | printed map | to look |
 | 83 | Agnasbacken (`agnasbacken`) | 12 | printed map, skimap copy | to look |
 | 84 | Champorcher (`champorcher`) | 12 | printed map | to look |
@@ -618,41 +618,41 @@ open site prints a typed list with levels. Odd numbers: ne2. Even numbers: aeria
 | 86 | La Féclaz (`la-feclaz`) | 12 | printed map (PDF) | to look |
 | 87 | Chamonix: Grands Montets (`les-grands-montets`) | 12 | printed map (PDF), skimap copy | to look |
 | 88 | Martinské Hole (`martinske-hole-zilina-065bb4`) | 12 | printed map | to look |
-| 89 | Marunuma Kogen (`marunuma-kogen`) | 12 | printed map | to look |
+| 89 | Marunuma Kogen (`marunuma-kogen`) | 12 | printed map | own site has no robots.txt; not read further yet |
 | 90 | Montage Mountain (`montage-mountain`) | 12 | printed map | to look |
-| 91 | Mt. Holly Ski & Snowboard (`mt-holly-snowboard`) | 12 | printed map | to look |
+| 91 | Mt. Holly Ski & Snowboard (`mt-holly-snowboard`) | 12 | printed map | yes (snow report); compared 2026-12-24: North Face 49233059 blue → black, live as 599599533388; ratings file still to change |
 | 92 | Otis Ridge (`otis-ridge`) | 12 | printed map (PDF) | to look |
-| 93 | Roundhill Ski Field (`roundhill-field`) | 12 | printed map (PDF) | to look |
+| 93 | Roundhill Ski Field (`roundhill-field`) | 12 | printed map (PDF) | no typed list with levels that we may read (own site open) |
 | 94 | Todtnauberg (`todtnauberg`) | 12 | printed map | to look |
-| 95 | Bald Mountain (`bald-mountain`) | 11 | printed map | to look |
+| 95 | Bald Mountain (`bald-mountain`) | 11 | printed map | no typed list with levels that we may read (own site open, conditions without runs) |
 | 96 | Buena Vista (`buena-vista`) | 11 | printed map | to look |
-| 97 | Detroit Mountain (`detroit-mountain`) | 11 | printed map | to look |
+| 97 | Detroit Mountain (`detroit-mountain`) | 11 | printed map | no typed list with levels that we may read (map picture only) |
 | 98 | Eastlink Park (`eastlink-park`) | 11 | printed map, skimap copy | to look |
-| 99 | Granite Gorge (`granite-gorge`) | 11 | printed map | to look |
+| 99 | Granite Gorge (`granite-gorge`) | 11 | printed map | yes (conditions page); compared 2026-12-24, build c11e55358563: 13 agree, no change |
 | 100 | Kaprun - Kitzsteinhorn/Maiskogel (`kaprun-kitzsteinhorn-maiskogel`) | 11 | printed map (PDF) | to look |
-| 101 | Ski Lakeridge (`lakeridge`) | 11 | printed map, skimap copy | to look |
+| 101 | Ski Lakeridge (`lakeridge`) | 11 | printed map, skimap copy | yes (Trail Status page); compared 2026-12-24: Upper Chute 878566259 blue → black (the resort's 2025 map still says blue: the harder counts), copy f127599e03e1 on base 7f35f4a471b9 waits, not live; ratings file still to change |
 | 102 | Mount Cain Alpine Park (`mount-cain-alpine-park`) | 11 | printed map | to look |
-| 103 | Mount Hutt (`mount-hutt`) | 11 | printed map (PDF), skimap copy | to look |
+| 103 | Mount Hutt (`mount-hutt`) | 11 | printed map (PDF), skimap copy | no typed list with levels that we may read (loaded by script) |
 | 104 | Northeast Slopes (`northeast-slopes`) | 11 | printed map | to look |
-| 105 | Portillo (`portillo`) | 11 | printed map | to look |
+| 105 | Portillo (`portillo`) | 11 | printed map | no typed list with levels that we may read (map page only) |
 | 106 | Domaine Skiable Saint-Léger-Les-Mélèzes (`saint-leger-les-melezes`) | 11 | printed map | to look |
-| 107 | Storklinten (`storklinten`) | 11 | printed map | to look |
+| 107 | Storklinten (`storklinten`) | 11 | printed map | no typed list with levels that we may read found (own site open) |
 | 108 | Tärmaby (`tarmaby`) | 11 | printed map | to look |
-| 109 | Treetops Sylvan (`treetops-sylvan`) | 11 | printed map | to look |
+| 109 | Treetops Sylvan (`treetops-sylvan`) | 11 | printed map | no typed list with levels that we may read found (own site open) |
 | 110 | Tussey Mountain (`tussey-mountain`) | 11 | printed map | to look |
-| 111 | Tyrol Basin Ski And Snowboard Area (`tyrol-basin-and-snowboard`) | 11 | printed map | to look |
+| 111 | Tyrol Basin Ski And Snowboard Area (`tyrol-basin-and-snowboard`) | 11 | printed map | not looked: the site refuses us |
 | 112 | Shirakaba 2 in 1 (`2in1-shirakaba-2-in-1`) | 10 | printed map, skimap copy | to look |
-| 113 | Bergbahnen Werfenweng (`bergbahnen-werfenweng`) | 10 | printed map (PDF) | to look |
+| 113 | Bergbahnen Werfenweng (`bergbahnen-werfenweng`) | 10 | printed map (PDF) | no typed list with levels that we may read (own site open) |
 | 114 | Chapelco (`chapelco`) | 10 | printed map | to look |
 | 115 | Honokidaira (`honokidaira`) | 10 | printed map, skimap copy | to look |
 | 116 | Kashimayari Snow (`kashimayari-snow`) | 10 | printed map (PDF), skimap copy | to look |
-| 117 | Le Revard (`le-revard`) | 10 | printed map (PDF) | to look |
+| 117 | Le Revard (`le-revard`) | 10 | printed map (PDF) | no typed list with levels that we may read found (tourist office's site open) |
 | 118 | McIntyre (`mcintyre`) | 10 | printed map | to look |
-| 119 | Mount Peter (`mount-peter`) | 10 | printed map | to look |
+| 119 | Mount Peter (`mount-peter`) | 10 | printed map | yes (mtpeter.com); page read, compared 2026-12-24 by eye against build 60256d6c708e only in part: compare the rest |
 | 120 | Rucaski (`rucaski`) | 10 | printed map | to look |
-| 121 | Saas Grund (`saas-grund`) | 10 | printed map | to look |
+| 121 | Saas Grund (`saas-grund`) | 10 | printed map | no typed list with levels that we may read (saas-fee.ch lists the runs without levels) |
 | 122 | The Homestead (`the-homestead`) | 10 | printed map | to look |
-| 123 | The Mountain Top at Grand Geneva Resort & Spa (`the-mountain-top-at-grand-geneva-spa`) | 10 | printed map | to look |
+| 123 | The Mountain Top at Grand Geneva Resort & Spa (`the-mountain-top-at-grand-geneva-spa`) | 10 | printed map | no typed list with levels that we may read found (own site open) |
 | 124 | Wildhaus (`wildhaus`) | 10 | printed map | to look |
 
 Left out, because the resort's site refuses automated clients (do not try again; a list the owner supplies would do): `whistler-blackcomb`, `park-city`, `crested-butte-mountain`, `vail`, `breckenridge`, `beaver-creek-arrowhead-mountain`, `keystone`, `heavenly`, `okemo`, `gore-mountain`, `northstar-at-tahoe`, `mount-snow`, `mount-sunapee`, `attitash-mountain`, `waterville-valley`, `hunter-mountain`, `belleayre-mountain-center`, `wildcat-mountain`, `seven-springs-mountain`.
