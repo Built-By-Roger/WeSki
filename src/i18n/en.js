@@ -1620,4 +1620,5 @@ export default {
   2776: "may be steep in places",
   2777: "Caution: steep walk.",
   2778: "This path may be steep in places.",
+  2779: "a steep link off the marked runs",
 };

@@ -1113,4 +1113,5 @@ export default {
   2776: "pode ser íngreme em alguns pontos",
   2777: "Atenção: troço a pé íngreme.",
   2778: "Este caminho pode ser íngreme em alguns pontos.",
+  2779: "uma ligação íngreme fora das pistas marcadas",
 };
