@@ -3,6 +3,8 @@
  "name": "Hlíðarfjall",
  "region": "Northeast, IS",
  "tz": "Atlantic/Reykjavik",
+ "scheme": "eu",
+ "scheme_note": "the resort's own map has not been read yet (24 Dec 2026). Every Icelandic area that could be read (Bláfjöll, Skálafell, Siglufjörður) uses piste colours: blue easy, red for skilled skiers. The levels do not change, and each sign only gets as hard or harder (green circle to blue, blue square to red).",
  "auto": true,
  "include_ways": [
   259130971,

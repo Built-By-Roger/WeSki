@@ -1,36 +1,49 @@
 {
- "source": "no resort source read: the mountain has not been checked yet and its own site was not opened",
- "fetched": "2026-12-23",
+ "source": "the resort's typed run list and piste map (www.sorochany.ru/map), read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
  "scheme": "colour",
- "runs": {},
- "way_ratings": {
-  "261939665": 3,
-  "261939668": 3
+ "runs": {
+  "8": 1,
+  "10": 3,
+  "9": 3,
+  "2": 1,
+  "1": 0,
+  "3": 1,
+  "4": 2,
+  "5": 3,
+  "6": 2,
+  "7": 2,
+  "3а": 2
  },
- "way_ratings_note": "2026-12-23: 5 (261939665, 195 m), 6 (261939668, 325 m): OpenStreetMap gives one run name two levels here and nothing we may read settles which is right, so the easier piece takes the harder level until a resort source is found.",
- "partial": "only the pieces named in way_ratings; no other rating was checked",
+ "way_ratings": {},
+ "way_ratings_note": "By number, two readers. Where the list and the map differ, the harder: 3a red (list easy), 7 red (map blue), 5, 9 and 10 black (map red). 6 and 6a (261939668 and 261939670) are medium on the list and red on the map, black on live. The upper 2 (103401480) is easy on the list and blue on the map, red on live.",
  "changes": [
   {
-   "run": "5",
-   "way": 261939665,
-   "from": 2,
-   "to": 3,
-   "source": "the mountain has not been checked yet and its own site was not opened",
-   "date": "2026-12-23",
-   "method": "rule: touches way 261939666 of the same name, which is harder on the map; no source settles this piece, so the harder is kept"
+   "run": "6",
+   "way": "261939668",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's typed run list and piste map (www.sorochany.ru/map)",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind. Prepared for the rebuild; the live map still shows the harder sign; the typed list and the map agree"
   },
   {
    "run": "6",
-   "way": 261939668,
+   "way": "261939670",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's typed run list and piste map (www.sorochany.ru/map)",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind. Prepared for the rebuild; the live map still shows the harder sign; the typed list and the map agree"
+  },
+  {
+   "run": "2",
+   "way": "103401480",
    "from": 2,
-   "to": 3,
-   "source": "the mountain has not been checked yet and its own site was not opened",
-   "date": "2026-12-23",
-   "method": "rule: touches way 261939670 of the same name, which is harder on the map; no source settles this piece, so the harder is kept"
+   "to": 1,
+   "source": "the resort's typed run list and piste map (www.sorochany.ru/map)",
+   "date": "2026-12-24",
+   "method": "read by two readers, the second blind. Prepared for the rebuild; the live map still shows the harder sign; the typed list and the map agree"
   }
- ],
- "unconfirmed": {
-  "261939665": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries",
-  "261939668": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries"
- }
+ ]
 }

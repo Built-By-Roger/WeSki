@@ -1,25 +1,37 @@
 {
- "source": "no list from the resort read yet",
- "fetched": "2026-12-23",
+ "source": "the resort's typed course list and map (www.inawashiro-minowa.com/gelande/), read 2026-12-24; no robots.txt (404)",
+ "fetched": "2026-12-24",
  "scheme": "colour",
- "partial": "only the runs named here, raised one level as a guess because our terrain is far too steep for their colour. Replace this file when the resort's own list is read",
- "runs": {},
+ "runs": {
+  "E.T": 0,
+  "アンダーカット": 0,
+  "ファミリーゲレンデ": 0,
+  "P.P": 2,
+  "マイウェイ": 0
+ },
  "way_ratings": {
-  "257209493": 3
+  "257209499": 2,
+  "257209498": 0
  },
- "way_ratings_note": "2026-12-23, our terrain only: tools/bulk/steep-missed-ne2.md",
- "unconfirmed": {
-  "257209493": "too steep for its colour; no resort source read yet"
- },
+ "way_ratings_note": "By place, two readers. 8 (P.P) and 9 (the lower メイプルストリート) are 中級, red; both were green on live. The other runs that the resort shows are green. The A lift and the runs F.W, エンジェルストリート, サンダンス, サニー and ボーリバー are on neither the map nor the typed lists: dropped in the config at the rebuild (drop_ways). They stay on the live map until then, because the upper half of E.T (257209487), which is only a clearing on the resort's map, has no other way in: cut it above the junction with マイウェイ in the same rebuild. 257209515, an unnamed link, was not clear on the map: not read. The course 林間コース is missing on our map.",
  "changes": [
   {
-   "run": "サンダンス",
-   "way": "257209493",
-   "from": 2,
-   "to": 3,
-   "source": "our terrain",
-   "date": "2026-12-23",
-   "method": "steepness, as a guess"
+   "run": "P.P",
+   "way": "257209489",
+   "from": 0,
+   "to": 2,
+   "source": "the resort's typed course list and map (www.inawashiro-minowa.com/gelande/)",
+   "date": "2026-12-24",
+   "method": "read by two readers: typed list and map agree"
+  },
+  {
+   "run": "メイプルストリート",
+   "way": "257209499",
+   "from": 0,
+   "to": 2,
+   "source": "the resort's typed course list and map (www.inawashiro-minowa.com/gelande/)",
+   "date": "2026-12-24",
+   "method": "read by two readers: typed list and map agree"
   }
  ]
 }
