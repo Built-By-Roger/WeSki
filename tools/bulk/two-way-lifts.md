@@ -123,6 +123,6 @@ All 7,310 trips between lift ends at each level, the two lifts alone, today's ro
 - Blue, black and expert: no trip gets longer or has more ground above the level. Skiers who can ski down are sent into the tram on
   12 (blue) and 13 (black, expert) trips, all of them to the tram's own bottom station, 0.7 to 3 minutes sooner than on snow.
 - Green: 25 trips more than 5 minutes longer. 24 of them take 5.0 to 5.5 minutes more and have 1,489 to 1,670 m less ground above the
-  level, all from the top of Wa She Shu or a lift beside it down to the valley. The other, from the top of Headwall Express to the
+  level: 19 start at the top of Wa She Shu and 5 at the foot of the Broken Arrow lift. The other, from the top of Headwall Express to the
   top of Wa She Shu, takes 45 minutes instead of 4: it leaves out 623 m of black runs (Bullet, Headwall Face) for 1,029 m of blue, so its
   metres above the level grow while its hardest run falls from black to blue. It is the only trip with more metres above the level.
