@@ -56,8 +56,51 @@
    "source": "tahko.com run table: 21 Lännen Kierros, red. The entry above has the old number scale",
    "date": "2026-12-23",
    "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  },
+  {
+   "run": "",
+   "way": "41428214",
+   "from": 3,
+   "to": 3,
+   "source": "the resort's interactive piste map (panoraama.com/tahko), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  },
+  {
+   "run": "Auringonlasku",
+   "way": "41339709",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's interactive piste map (panoraama.com/tahko), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "",
+   "way": "41428210",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's interactive piste map (panoraama.com/tahko), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "",
+   "way": "20041428210",
+   "from": 1,
+   "to": 1,
+   "source": "the resort's interactive piste map (panoraama.com/tahko), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour)"
   }
  ],
  "runs_note": "Hand check 2026-12-22: all 22 coloured runs of the resort's slope table agree with this list. Not on the table but in the map feed: Hukkaputki (now a numbered cross-over s1), Itäväylä, Länsiväylä, Liukuri, Lännen Kuja, Taivaskanava, Villilänsi. Mustapekka (black in OpenStreetMap) is on neither: kept black, not hidden. Several listed runs (Turistirinne, Syöksyrinne, Jehun Jyrkkä, Pitkä Tahko, Mini Mountain, Lännen Lyhyt, Lännen Helppo) have no line of that name; OpenStreetMap draws those slopes unnamed, and they are not named without a clear match.",
- "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
+ "way_ratings": {
+  "41428214": 3,
+  "41339709": 2,
+  "41428210": 2,
+  "20041428210": 1
+ },
+ "way_ratings_note": "41428214 is black 11 Panorama down to the crossing with 13; the map draws the end blue, the whole line is kept black, the harder. 41339709 (Auringonlasku) and the upper 197 m of 41428210 are run 13: red on the piste map, blue in the slope table on tahko.com, both current; the harder counts. The rest of 41428210 (20041428210) goes over to link 9, blue. Hallelujah (12): black in the table, its upper part red on the map; kept black."
 }

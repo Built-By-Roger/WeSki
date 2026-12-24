@@ -21,5 +21,8 @@
   "Mur du Château d'eau": 1,
   "Stade": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "unconfirmed": {
+  "1342452487": "the boardercross is an orange line on the resort's 2026-27 map; orange is not in the legend, so it has no level (2026-12-24)"
+ }
 }

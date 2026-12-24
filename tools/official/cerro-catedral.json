@@ -633,6 +633,12 @@
  "runs_note": "Levels, not colours (2026-12-22): the resort's 2026 map legend reads green Fácil/principiantes, blue Intermedio/intermedios, red Difícil/avanzados, black Muy difícil/expertos. Blue is intermediate here, and a colour file would put it in the lowest level for directions, so green is stored as 0, blue 1, red 2 (shown as a black diamond) and black 3 (double black). Kept as OpenStreetMap has them: Lucky, Dinko and Estadio are hatched training or event areas with no colour; Cóndor III kept red from the 2026-12-15 read (the 2026 map draws it as a hatched training area); La hoya kept as a route (a small dark label that may be the lift's; the second reader was 55% sure it is a black run); Carlitos, Circuito Bosque encantado, Condor Sud and La Hoyita not found by name on the map (left at the OpenStreetMap rating, marked as guesses). The hatched Zona La Laguna is the resort's unpatrolled ski-touring area, so the La laguna route stays.",
  "blue_black": [],
  "unconfirmed": {
-  "331812608": "steeper than its colour on our terrain; no level from the resort found, so one level harder, as a guess. The resort's site shows a list of runs by name and no map we could find; this way has no name (2026-12-24)"
+  "331812608": "steeper than its colour on our terrain; no level from the resort found, so one level harder, as a guess. The resort's site shows a list of runs by name and no map we could find; this way has no name (2026-12-24)",
+  "988724826": "the resort's site was opened, no map file found (2026-12-24)",
+  "988724824": "the resort's site was opened, no map file found (2026-12-24)",
+  "921848652": "the resort's site was opened, no map file found (2026-12-24)",
+  "1098353010": "the resort's site was opened, no map file found (2026-12-24)",
+  "921848683": "the resort's site was opened, no map file found (2026-12-24)",
+  "987834439": "the resort's site was opened, no map file found (2026-12-24)"
  }
 }

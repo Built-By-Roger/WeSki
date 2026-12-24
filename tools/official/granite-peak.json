@@ -92,5 +92,8 @@
   "Summit Trail": "on the 2025 trail map; not in OpenStreetMap and not traced (mostly glades)",
   "Eastern Escape": "on the 2025 trail map; not in OpenStreetMap and not traced (mostly glades)"
  },
- "note": "Second look on enlarged tiles for the runs read easier than OpenStreetMap: Hawk's Ridge has a blue square, Slalom a single diamond."
+ "note": "Second look on enlarged tiles for the runs read easier than OpenStreetMap: Hawk's Ridge has a blue square, Slalom a single diamond.",
+ "unconfirmed": {
+  "1063294396": "not on the resort's 2025 trail map; the current map is on another host (mountain.live), not read (2026-12-24)"
+ }
 }

@@ -13,5 +13,20 @@
   "bis - Variante": 3
  },
  "scheme": "colour",
- "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (torgnon.org has no run list or piste map); the ratings stay as they are"
+ "source_check": "2026-12-24: site opened (www.torgnon.org). It has a current map, the Skirama 2025 (wp-content/uploads/2025/10/skirama-2025.jpg, linked from the page info-turistiche); all nine names and ratings in this file agree with it",
+ "way_ratings": {
+  "91789670": 2
+ },
+ "changes": [
+  {
+   "run": "",
+   "way": "91789670",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's Skirama 2025 (skirama-2025.jpg on www.torgnon.org, linked from its page info-turistiche), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  }
+ ],
+ "way_ratings_note": "91789670: the 1b Variante rientro, red; its last third runs into blue 1 and is kept red. 91789714 (red here) is 1a, red, or blue 1: not settled, kept red."
 }

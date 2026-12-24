@@ -369,5 +369,8 @@
   "1408245935": 2,
   "689063155": 3
  },
- "keep_live_note": "2026-12-22: the live map draws these pieces harder than the number they carry (31a, 40, 14, 14, 122, 37, 212a, 211, 201a); the printed map shows nothing that settles the single piece, so the harder colour stays."
+ "keep_live_note": "2026-12-22: the live map draws these pieces harder than the number they carry (31a, 40, 14, 14, 122, 37, 212a, 211, 201a); the printed map shows nothing that settles the single piece, so the harder colour stays.",
+ "unconfirmed": {
+  "102045751": "the resort's map is an Intermaps frame, which we may not use (2026-12-24)"
+ }
 }

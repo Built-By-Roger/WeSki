@@ -9,5 +9,8 @@
   "Red Run": 2,
   "Waldweg": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "unconfirmed": {
+  "572935461": "the resort's site was opened; no map file found there now (2026-12-24)"
+ }
 }

@@ -273,9 +273,10 @@
   "199103993": 2,
   "1469066971": 1,
   "1527793056": 4,
-  "120952383": 4
+  "120952383": 4,
+  "30754016": 2
  },
- "way_ratings_note": "Each piece by place on the panorama. Pieces it does not settle are not listed and keep the level of the live map: the Gernkogel red pieces (49225046, 547259385), where it draws only blue 35, stay red; so do the two pieces at the top and foot of starjet 3's plateau and the last piece of 34 above the valley. 1558572107 and 1579210114 at the top of Grafenberg keep the harder red 22 beside blue 23a. 28848602 is the direct lower branch, red 11; the winding one beside it is blue 11a. Hahnbaum has no run number: blue, by lifts 66 and 67.",
+ "way_ratings_note": "Each piece by place on the panorama. Pieces it does not settle are not listed and keep the level of the live map: the Gernkogel red pieces (49225046, 547259385), where it draws only blue 35, stay red; so do the two pieces at the top and foot of starjet 3's plateau and the last piece of 34 above the valley. 1558572107 and 1579210114 at the top of Grafenberg keep the harder red 22 beside blue 23a. 28848602 is the direct lower branch, red 11; the winding one beside it is blue 11a. Hahnbaum has no run number: blue, by lifts 66 and 67. 30754016 (zur Weltcupstrecke): one reader sees the red run, the second a blue connector from the base of lift 2 to run 1; the harder is kept. Read once more before making it easier.",
  "keep_live": {
   "49225046": 2,
   "547259385": 2,
@@ -385,6 +386,15 @@
    "source": "no permitted source for this piece; harder of the two levels the run name carries",
    "date": "2026-12-23",
    "method": "rule"
+  },
+  {
+   "run": "zur Weltcupstrecke",
+   "way": "30754016",
+   "from": 2,
+   "to": 2,
+   "source": "the resort's piste panorama 2026-27 (www.snow-space.com), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
   }
  ],
  "notes_2026_27": "2026-12-22: this source replaces the Intermaps map data used before. One rating changes: the last 190 m of 36 to the valley station at Alpendorf (ways 125064122, 125064125, 1157411636, 1157411637) go from blue to red, because the panorama draws the red 36 down to that station; blue strips join it there.",
