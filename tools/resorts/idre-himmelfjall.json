@@ -47,5 +47,9 @@
   "Frida race areana": "Frida Race Arena",
   "Odlingen": "Odingen",
   "Bergstoppsvätten": "Bergstoppvätten"
- }
+ },
+ "way_names": {
+  "1462685160": "Fjälljätteliften"
+ },
+ "lift_names_source": "the resort's piste map and lift list (idrehimmelfjall.se), read 2026-12-24"
 }

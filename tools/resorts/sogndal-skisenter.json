@@ -36,5 +36,10 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "591309496": "Kalvavatni",
+  "1119925490": "Toyota Barnetrekk"
+ },
+ "lift_names_source": "the resort's piste map (www.sogndalskisenter.no/loypekart), read 2026-12-24"
 }
