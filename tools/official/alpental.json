@@ -1,6 +1,6 @@
 {
- "source": "Alpental trail map linked on the resort's own site (summitatsnoqualmie.com/trail-maps), read by eye 2026-12-22",
- "fetched": "2026-12-22",
+ "source": "Alpental trail map linked on the resort's own site (summitatsnoqualmie.com/trail-maps), read by eye 2026-12-22; compared 2026-12-24 with the trail list behind the Summit at Snoqualmie's own mountain report (www.summitatsnoqualmie.com, report code ss)",
+ "fetched": "2026-12-24",
  "runs": {
   "Adrenalin": 3,
   "Breakover": 3,
@@ -52,5 +52,10 @@
   "Poma",
   "Strawberry"
  ],
- "left_untraced_note": "Single black diamonds on the resort's map with no line of that name in the source data."
+ "left_untraced_note": "Single black diamonds on the resort's map with no line of that name in the source data.",
+ "list_check": "2026-12-24: every shown run compared with the trail list behind the Summit at Snoqualmie's own mountain report (www.summitatsnoqualmie.com, report code ss). Result: nothing to change, two kept harder.",
+ "kept_harder": {
+  "Snake Dance": "the resort's list of 2026-12-24 says one level easier than its printed map: the harder counts",
+  "Lower Internationale": "the resort's list of 2026-12-24 says one level easier than its printed map: the harder counts"
+ }
 }

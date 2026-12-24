@@ -1,6 +1,6 @@
 {
- "source": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn's own printed piste map, winter 2026-27 (copy at skimap.org, map 43838), read 2026-12-22: every run number with the colour of its disc and line. It prints numbers and no run names: the names are OpenStreetMap's. Read twice, the second time by a reader who had not seen the first reading; both agree on all 155 numbers",
- "fetched": "2026-12-22",
+ "source": "Skicircus Saalbach Hinterglemm Leogang Fieberbrunn's own printed piste map, winter 2026-27 (copy at skimap.org, map 43838), read 2026-12-22: every run number with the colour of its disc and line. It prints numbers and no run names: the names are OpenStreetMap's. Read twice, the second time by a reader who had not seen the first reading; both agree on all 155 numbers; compared 2026-12-24 with the resort's lifts and pistes page (www.saalbach.com/de/live-info/lifte-und-pisten, 138 numbered pistes)",
+ "fetched": "2026-12-24",
  "scheme": "colour",
  "runs": {},
  "blue_black": [],
@@ -372,5 +372,6 @@
  "keep_live_note": "2026-12-22: the live map draws these pieces harder than the number they carry (31a, 40, 14, 14, 122, 37, 212a, 211, 201a); the printed map shows nothing that settles the single piece, so the harder colour stays.",
  "unconfirmed": {
   "102045751": "the resort's map is an Intermaps frame, which we may not use (2026-12-24)"
- }
+ },
+ "list_check": "2026-12-24: every shown run compared with the resort's lifts and pistes page (www.saalbach.com/de/live-info/lifte-und-pisten, 138 numbered pistes). Result: nothing too easy; a few pieces stay harder than the list."
 }

@@ -24,7 +24,7 @@ independent of those checks. It records whether the published map has a resort r
 | Winter Park | 2026-12-15, tests pass; live (checked 2026-12-20); aerial check 2026-12-20, tests pass, live (checked 2026-12-20: the live map matches it); full hand check again 2026-12-24, tests pass; live 2026-12-24 | Cirque Sled explained, Admin Building dropped; some lines re-drawn from OpenStreetMap; Lower Hughes, Over'N'Underwood and Coupler moved onto their cuts (aerial photo) |
 | Copper Mountain | 2026-12-15, tests pass; map unchanged; full check and aerial check 2026-12-21, tests pass; full hand check again 2026-12-24, tests pass; live 2026-12-24 | five non-place buildings dropped; Indian Ridge name kept (OpenStreetMap rename would have dropped Spillway); Ore-Deal and Endeavor moved onto their cuts (aerial photo) |
 | Jackson Hole | 2026-12-15, tests pass; full check and aerial check 2026-12-21, tests pass; live (checked 2026-12-24); full hand check again 2026-12-24 (#809), tests pass; live 2026-12-24 | condo blocks and facility buildings dropped as places; Teewinot Face added; U.P. Connection kept apart from Tram Line as the trail map shows; Eagle's Rest and Wide Open moved onto their cuts (aerial photo); 12-24: double blue runs as the resort lists them, four runs no longer too hard, Lower Gros Ventre, Lower Moran and Lower Sundance as runs of their own, tram and Sweetwater also down, summit height right |
-| Big Sky | 2026-12-15, tests pass; full check and aerial check 2026-12-22, tests pass; on the preview, not yet live | private Yellowstone Club runs and three lifts no longer drawn; four residences dropped; Class 5, Class 6, Final Final, Half Moon and Oxbow added; Beargrass rated; Mule Skinner moved onto its cut (aerial photo) |
+| Big Sky | 2026-12-15, tests pass; full check and aerial check 2026-12-22, tests pass; full hand check again 2026-12-24, tests pass; corrected copy on the preview | private Yellowstone Club runs and three lifts no longer drawn; four residences dropped; Class 5, Class 6, Final Final, Half Moon and Oxbow added; Beargrass rated; Mule Skinner moved onto its cut (aerial photo) |
 | Alta – Snowbird | 2026-12-15, tests pass; map unchanged; full check and aerial check 2026-12-22, tests pass; full hand check again 2026-12-24, tests pass; live 2026-12-24 | four non-place buildings dropped; Baldy Chutes and High Greeley climbs noted; Alta's 2026-27 map matches the one read; Lower Bassackwards, Chip's Bypass and Strawberry moved onto their cuts (aerial photo) |
 | Deer Valley | 2026-12-15, tests pass; full check and aerial check 2026-12-22, tests pass; on the preview, not yet live; full hand check again 2026-12-24, tests pass; live 2026-12-24 | Georgeanna, Flat Iron, Molly's are Park City terrain (stay hidden); nine advanced-intermediate runs marked blue-black; Viola renamed Pirate King; American Flag and its platter hidden (not the resort's); Birdseye moved onto its cut (aerial photo) |
 | Aspen Snowmass | 2026-12-15, tests pass; full check and aerial check 2026-12-22, tests pass; live (checked 2026-12-24); full hand check again 2026-12-24 (#815), tests pass; live (50fdbc5f74b1, 2026-12-24) | Grinder and Cookies black as the resort rates them; Cassidy's named; Pines platters hidden (not the resort's); two condo blocks dropped, place names spelled as the map; 12-24: Elk Camp Meadows drawn (way down from the Meadows chair for beginners), ride times of the Cirque T-Bar and Sky Cab |
@@ -104,7 +104,7 @@ independent of those checks. It records whether the published map has a resort r
 | Crystal Mountain | 2026-12-20, tests pass; map not yet live | 22 map-only runs rated from the 2026-27 trail map (Easy Street easier, K2 Face harder, both read twice); 4 runs on neither list nor map hidden; 4 lines put back after an unsupported OpenStreetMap edit; aerial check: nothing to move; connections fixture changed |
 | Mt. Bachelor | 2026-12-20, tests pass; map not yet live | Ratings from the resort's typed trail list (hardest section for split runs); Downunder easier by that list, Serengeti Plains and The Moraine harder; 9 names on neither list nor map hidden; 4 listed runs not in OSM left untraced; aerial check: nothing to move |
 | Taos Ski Valley | 2026-12-20, tests pass; map not yet live | 12 of 13 missing listed runs added (6 named on unnamed ways, Snakedance and Showdown split, 5 drawn by hand); Winston left off (no room between Castor and Reforma); 16 OpenStreetMap-only runs hidden (not on the 2026-27 or 2026 map); ratings 0 different; aerial check: nothing to move |
-| Lake Louise | 2026-12-20, tests pass; map not yet live | 17 of 19 missing listed runs added (spellings, Saddleback named, two splits, 7 drawn by hand); Lake Lindsey Way and Pikaboo left off (cannot be placed without photos); 3 OpenStreetMap-only runs hidden; ratings 0 different; three small OpenStreetMap end moves left for a person; no aerial check possible (Canada) |
+| Lake Louise | 2026-12-20, tests pass; full hand check again 2026-12-24, tests pass; corrected copy on the preview | 17 of 19 missing listed runs added (spellings, Saddleback named, two splits, 7 drawn by hand); Lake Lindsey Way and Pikaboo left off (cannot be placed without photos); 3 OpenStreetMap-only runs hidden; ratings 0 different; three small OpenStreetMap end moves left for a person; no aerial check possible (Canada) |
 | Revelstoke Mountain | 2026-12-20, tests pass; map not yet live | read again from the 2026-27 map: two renamed runs (Coursier Way, Gunnarsen Trail), 3 Bears and Tasty Glades drawn by hand, Metal Health black as the resort shows it, South Bowl named; unrated tree areas not drawn; ratings 0 different; no aerial check possible (Canada) |
 | Big White | 2026-12-20, tests pass; map not yet live | read again from the 2026-27 map and the grooming page: 17 rated glades and areas added, four runs drawn by hand, Never Never Glades black and Sun Rype Bowl blue as the resort rates them, beginner carpets matched; ratings 0 different; no aerial check possible (Canada) |
 | Sun Peaks | 2026-12-20, tests pass; map not yet live | checked against the resort's 2026-27 map and its typed run list: 0 different; seven missing listed runs named from OSM pieces (Chute Upper and Lower, Connector, Downtown, Freddy's, Skunk, Chikamichi); 12 unrated glades confirmed with OSM black, five unlisted OSM glades hidden; Expo's top kept double black; no aerial check possible (Canada) |
@@ -449,75 +449,75 @@ runs or more; the other 491 follow by size. "Not looked for yet" means nobody ha
 | --- | --- | --- | --- |
 | 1 | Sunday River (`sunday-river`) | 137 | yes: Mountain Report page; compared 2026-12-24 |
 | 2 | Sugarloaf (`sugarloaf`) | 154 | yes: Mountain Report page; compared 2026-12-24 |
-| 3 | Big Sky (`big-sky`) | 336 | not looked for yet |
-| 4 | Lake Louise (`lake-louise`) | 161 | yes: status.skilouise.com, 171 runs; compared 2026-12-24: 3 raised, 1 kept harder |
-| 5 | Arosa Lenzerheide (`arosa-lenzerheide`) | 146 | not looked for yet |
+| 3 | Big Sky (`big-sky`) | 336 | yes: Mountain Report page; compared 2026-12-24 |
+| 4 | Lake Louise (`lake-louise`) | 161 | yes: daily run report (PDF; mtnpowder feed 74 has only weather); compared 2026-12-24 |
+| 5 | Arosa Lenzerheide (`arosa-lenzerheide`) | 146 | yes: winter sports report; compared 2026-12-24, nothing too easy |
 | 6 | Alpe d'Huez (`alpe-d-huez-grand-domaine`) | 135 | none found: skipass.alpedhuez.com read 2026-12-24, it names only a few runs, without levels; its old status link gives 404. Not compared |
-| 7 | Mt. Hood Meadows (`mt-hood-meadows`) | 134 | not looked for yet |
+| 7 | Mt. Hood Meadows (`mt-hood-meadows`) | 134 | no list we may read (own site has no typed list; its map host refuses us) |
 | 8 | Pra-Loup 1600 (`pra-loup-1600`) | 133 | none readable: the status page of praloup.com only embeds a digisnow.app page, and that host refuses programs (2026-12-24). Not compared |
-| 9 | Great Divide (`great-divide`) | 125 | not looked for yet |
+| 9 | Great Divide (`great-divide`) | 125 | no list we may read (own site has only a map picture on a closed host) |
 | 10 | Red Mountain (`red-mountain`) | 107 | yes: snow report on www.redresort.com, 106 runs with levels; compared 2026-12-24: all that match by name agree |
-| 11 | Mount Washington Alpine (`mount-washington-alpine`) | 103 | not looked for yet |
+| 11 | Mount Washington Alpine (`mount-washington-alpine`) | 103 | yes: trail list on its own site; compared 2026-12-24, 1 raised |
 | 12 | Cannon Mountain (`cannon-mountain`) | 101 | yes: www.cannonmt.com/mountain-report, 102 runs with levels; compared 2026-12-24: none too easy, 1 kept harder (Stinky Street); Baron's Run in two parts, row 925 |
-| 13 | Whiteface (`whiteface`) | 100 | not looked for yet |
+| 13 | Whiteface (`whiteface`) | 100 | no list we may read (whiteface.com refuses us) |
 | 14 | Val Thorens (`val-thorens`) | 100 | yes: piste status on www.les3vallees.com, 98 runs with colours; compared 2026-12-24: all that match by name agree |
-| 15 | Saalbach Hinterglemm (`saalbach`) | 100 | not looked for yet |
+| 15 | Saalbach Hinterglemm (`saalbach`) | 100 | yes: lifts and pistes page, 138 pistes; compared 2026-12-24, nothing too easy |
 | 16 | Angel Fire (`angel-fire`) | 97 | yes: www.angelfireresort.com/trail-and-lift-status, 93 runs with levels; compared 2026-12-24: none too easy, 1 made green (Bominable), 2 kept harder |
 | 17 | Jay Peak (`jay-peak`) | 91 | yes: snow report page; compared 2026-12-24 |
 | 18 | Zillertal Arena (`zillertal-arena`) | 87 | none found: www.zillertalarena.com, the winter page and its daily report (PDF) read 2026-12-24; no list of runs. Not compared |
-| 19 | Smugglers' Notch (`smugglers-notch`) | 83 | not looked for yet |
+| 19 | Smugglers' Notch (`smugglers-notch`) | 83 | yes: trail list on its own site; compared 2026-12-24, nothing too easy |
 | 20 | Niseko United (`niseko-united`) | 79 | not readable: www.niseko-united.com and www.niseko.ne.jp refuse programs. Not compared |
-| 21 | Bolton Valley (`bolton-valley`) | 79 | not looked for yet |
+| 21 | Bolton Valley (`bolton-valley`) | 79 | yes: snow report; compared 2026-12-24, nothing to change |
 | 22 | Snow Space Salzburg (`snow-space-salzburg`) | 76 | none readable: the resort's own panorama was read twice before; its live list comes from Intermaps, which we do not use. Not compared |
-| 23 | Loon Mountain (`loon`) | 76 | not looked for yet |
+| 23 | Loon Mountain (`loon`) | 76 | yes: trail list on its own site, 73 runs; compared 2026-12-24, nothing too easy |
 | 24 | Thredbo (`thredbo`) | 75 | not now: the status page of www.thredbo.com.au lists only summer lifts out of season (2026-12-24). Not compared; look again from June |
-| 25 | Silver Mountain (`silver-mountain`) | 75 | not looked for yet |
+| 25 | Silver Mountain (`silver-mountain`) | 75 | yes: trail status page, 82 entries; compared 2026-12-24, 6 pieces raised |
 | 26 | Three Summits (`three-summits`) | 74 | yes: the trail list behind the mountain report of www.summitatsnoqualmie.com, 148 entries with levels; compared 2026-12-24: 1 kept blue although the list says advanced (West to Central Lower Crossover, row 924), 1 kept harder |
-| 27 | Sundance (`sundance`) | 71 | not looked for yet |
+| 27 | Sundance (`sundance`) | 71 | yes: Mountain Report page, 86 trails; compared 2026-12-24, nothing too easy |
 | 28 | Revelstoke Mountain (`revelstoke-mountain`) | 71 | yes: lift and grooming page, 39 runs; compared 2026-12-24: 1 raised, 2 kept harder |
-| 29 | Mt. Hood Skibowl (`mt-hood-skibowl`) | 70 | not looked for yet |
+| 29 | Mt. Hood Skibowl (`mt-hood-skibowl`) | 70 | no list we may read (own site open, no levels on it) |
 | 30 | Falls Creek (`falls-creek`) | 70 | yes: www.skifalls.com.au, 78 runs with levels; compared 2026-12-24: all that match by name agree. An Epic resort: do not read its site again |
-| 31 | Lost Trail (`lost-trail`) | 69 | not looked for yet |
+| 31 | Lost Trail (`lost-trail`) | 69 | no list we may read (own site open, no levels on it); map read again blind 2026-12-24, nothing too easy |
 | 32 | Super Besse (`super-besse`) | 67 | none readable: superbesse.com only links a map on lumiplay.link, which refuses programs (2026-12-24). Not compared |
-| 33 | Dodge Ridge (`dodge-ridge`) | 67 | not looked for yet |
+| 33 | Dodge Ridge (`dodge-ridge`) | 67 | yes: trail status list, 67 trails; compared 2026-12-24, 1 raised |
 | 34 | Black Mountain (`black-mountain`) | 65 | yes: www.blackmt.com/conditions, 62 runs with levels; compared 2026-12-24: none too easy; many names spelled differently, matched by eye |
-| 35 | Mayrhofen Hippach (`mayrhofen-hippach`) | 64 | not looked for yet |
+| 35 | Mayrhofen Hippach (`mayrhofen-hippach`) | 64 | no list we may read (its piste entries carry no level and come from Intermaps) |
 | 36 | Val Cenis (`val-cenis`) | 63 | not readable: www.valcenis.com refuses programs (403, 2026-12-24). Not compared |
-| 37 | Cypress Mountain (`cypress-mountain`) | 63 | not looked for yet |
+| 37 | Cypress Mountain (`cypress-mountain`) | 63 | yes: trail list on its own site, 61 runs; compared 2026-12-24, nothing too easy |
 | 38 | Kimberley Alpine (`kimberley-alpine`) | 62 | not readable: www.skikimberley.com refuses programs. Not compared |
-| 39 | Boyne Mountain (`boyne-mountain`) | 62 | not looked for yet |
+| 39 | Boyne Mountain (`boyne-mountain`) | 62 | yes: trail list on its own site, 65 trails; compared 2026-12-24, nothing too easy |
 | 40 | Bridger Bowl (`bridger-bowl`) | 61 | not looked for here: ne1 has this mountain |
-| 41 | Granite Peak (`granite-peak`) | 59 | not looked for yet |
+| 41 | Granite Peak (`granite-peak`) | 59 | yes: Mountain Report page, 65 entries; compared 2026-12-24, 1 raised |
 | 42 | Windham Mountain (`windham-mountain`) | 56 | names only: www.windhammountainclub.com/mountain-report names its runs without levels (read 2026-12-24). Levels not compared |
-| 43 | Hemu (Jikepulin) (`resort-xinjiang-uyghur-6230ab`) | 55 | not looked for yet |
+| 43 | Hemu (Jikepulin) (`resort-xinjiang-uyghur-6230ab`) | 55 | no list we may read (no official page found) |
 | 44 | The Highlands (`boyne-highlands`) | 54 | yes: the trail list behind the mountain report of www.highlandsharborsprings.com, 58 entries with levels; compared 2026-12-24: all that match by name agree |
-| 45 | Cerro Catedral (`cerro-catedral`) | 53 | not looked for yet |
+| 45 | Cerro Catedral (`cerro-catedral`) | 53 | no list we may read (the report's levels come from an outside supplier's service, not read) |
 | 46 | Peyragudes (`peyragudes`) | 52 | not readable: www.peyragudes.com refuses programs. Not compared |
-| 47 | Planai & Hochwurzen (`planai-hochwurzen`) | 51 | not looked for yet |
+| 47 | Planai & Hochwurzen (`planai-hochwurzen`) | 51 | yes: mountain reports on planai.at, 39 runs; compared 2026-12-24, nothing too easy |
 | 48 | Pebble Creek (`pebble-creek`) | 51 | none readable: the list on pebblecreekskiarea.com loads from a path its robots.txt closes (2026-12-24). Not compared |
-| 49 | Sunrise Park (`sunrise-park`) | 50 | not looked for yet |
+| 49 | Sunrise Park (`sunrise-park`) | 50 | yes: snow report, 67 trails; compared 2026-12-24, nothing to change |
 | 50 | Sierra-at-Tahoe (`sierra-at-tahoe`) | 50 | yes: sierraattahoe.com/lifts-trails-grooming, 50 runs with levels; compared 2026-12-24: all that match by name agree |
-| 51 | Mount Abram (`mount-abram`) | 50 | not looked for yet |
+| 51 | Mount Abram (`mount-abram`) | 50 | yes: Mountain Report page, 45 trails; compared 2026-12-24, 1 raised |
 | 52 | Deer Mountain Village (`deer-mountain-village`) | 50 | not looked for: private, not open to the public |
 | 53 | Songhua Lake (`songhua-lake`) | 49 | none found: no site of the resort with a run list is known; the operator's pages give totals only (checked 2026-12-22). Its ratings already come from the resort's own map with codes. Not compared |
 | 54 | Welch Village (`welch-village`) | 48 | yes: www.welchvillage.com/snow-report, 53 entries with levels; compared 2026-12-24: none too easy, 1 kept harder (North Cut) |
-| 55 | Titus Mountain (`titus-mountain`) | 48 | not looked for yet |
+| 55 | Titus Mountain (`titus-mountain`) | 48 | no list we may read (the report is a PDF on an outside file host) |
 | 56 | Whitecap Mountain (`whitecap-mountain`) | 47 | yes: whitecapresort.com/winter/snow-report, 46 runs with levels; compared 2026-12-24: all that match by name agree |
-| 57 | Cascade Mountain (`cascade-mountain`) | 47 | not looked for yet |
+| 57 | Cascade Mountain (`cascade-mountain`) | 47 | no list we may read (site closed to us) |
 | 58 | Beidahu Ski Resort (`beidahu`) | 46 | no new page read: its ratings already come from the typed run table on the resort's own map |
-| 59 | China Peak Mountain (`china-peak-mountain`) | 45 | not looked for yet |
+| 59 | China Peak Mountain (`china-peak-mountain`) | 45 | no list we may read (own site open, no list in its page) |
 | 60 | Pleasant Mountain (`pleasant-mountain`) | 44 | yes: the trail list behind www.pleasantmountain.com/mountain-report, 46 entries with levels; compared 2026-12-24: 1 raised (Poacher's Paradise) |
 | 61 | Jasna Low Tatras (`jasna-low-tatras`) | 42 | yes: the resort's own PDF of runs and lifts for 2026/2027 (on www.jasna.sk, lifts and runs page), 40 runs with colours; compared 2026-12-24: every named run agrees |
 | 62 | Buttermilk (`buttermilk`) | 42 | yes: grooming list on aspensnowmass.com, 52 entries; compared 2026-12-24: none too easy, 1 made green |
 | 63 | Orcières Merlette (`orcieres-merlette`) | 41 | none readable: the openings page of www.orcieres.com loads its list from orcieres.digisnow.app, a host that refuses programs (2026-12-24). Not compared |
 | 64 | Nozawa Onsen (`nozawa-onsen`) | 41 | names only: the course status on en.nozawaski.com gives no levels (read 2026-12-24). Levels not compared |
-| 65 | Cherry Peak (`cherry-peak`) | 41 | not looked for yet |
+| 65 | Cherry Peak (`cherry-peak`) | 41 | no list we may read (site closed to us) |
 | 66 | Blue Mountain (`blue-mountain-pennsylvania`) | 41 | none found: the winter page of www.skibluemt.com read 2026-12-24, no list of runs; its trail map page was not opened. Not compared |
 | 67 | Auron (`auron`) | 41 | none readable: the piste report on hiver.auron.com is a booklet on v.calameo.com, whose robots.txt refuses programs (2026-12-24). Not compared; the 2026-27 piste map is on the resort's own site (domaine-skiable page) |
 | 68 | Canaan Valley (`canaan-valley-west-virginia-231b2f`) | 40 | empty now: the trail report of www.canaanresort.com shows 0 of 0 runs while the area is closed (2026-12-24). Not compared; look again from 26 December |
 | 69 | Arêches Beaufort (`areches-beaufort`) | 40 | none readable: the piste page of www.areches-beaufort.com only embeds areches-beaufort.digisnow.app, a host that refuses programs (2026-12-24). Not compared |
 | 70 | Antelope Butte (`antelope-butte`) | 40 | not readable: robots.txt of www.skiantelopebutte.com names Claude as refused. Not compared |
-| 71 | Alpental (`alpental`) | 40 | not looked for yet |
+| 71 | Alpental (`alpental`) | 40 | yes: trail list behind the Summit's report; compared 2026-12-24, nothing too easy |
 
 Claimed 2026-12-24 (aerial, #824, branch `claude/typed-lists`): the even numbers of this table from 4 on. The odd ones are ne2's, except 53, 61, 63, 67 and 69 (aerial).
 

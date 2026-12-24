@@ -12,8 +12,8 @@
  },
  "feed": [],
  "ratings": {
-  "source": "the resort's own map of the four mountains, winter 2026/27 (PDF of the panorama on www.hauser-kaibling.at, read 2026-12-22): Planai (runs 1 to 13) and Hochwurzen with Rohrmoos (runs 31 to 43) only; Reiteralm, Hauser Kaibling and the other mountains on it have their own maps here. It prints numbers, ",
-  "fetched": "2026-12-22"
+  "source": "the resort's own map of the four mountains, winter 2026/27 (PDF of the panorama on www.hauser-kaibling.at, read 2026-12-22): Planai (runs 1 to 13) and Hochwurzen with Rohrmoos (runs 31 to 43) only; Reiteralm, Hauser Kaibling and the other mountains on it have their own maps here. It prints numbers, not names: the names are OpenStreetMap's, matched to the numbers by where the runs lie; compared 2026-12-24 with the mountain reports for Planai and Hochwurzen on www.planai.at (de/info-service/bergbericht, 39 runs with number, name and colour)",
+  "fetched": "2026-12-24"
  },
  "osm": {
   "built": "2026-12-22"
@@ -26,8 +26,8 @@
   "source": "at"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-24",
+  "note": "Levels compared run by run with the mountain reports for Planai and Hochwurzen on www.planai.at (de/info-service/bergbericht, 39 runs with number, name and colour): 39 runs; no level changed, two marks off."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
