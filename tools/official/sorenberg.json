@@ -45,9 +45,10 @@
   "137681412": 2,
   "1427314896": 2,
   "1427314897": 2,
-  "784508733": 2
+  "784508733": 2,
+  "784508745": 1
  },
- "way_ratings_note": "2026-12-22, by position on the 2026-27 plan and by name in the report. The unnamed pieces from the Habchegg lift top down to Sörenberg-Platz are 'Verbindung Sörenberg Platz', red in both sources (blue in OpenStreetMap). The unnamed pieces from the Steinetli lift past Schwand to Schönenboden are 'Verbindung Rothorn', blue in both (green in OpenStreetMap; the resort has no green runs).",
+ "way_ratings_note": "2026-12-22, by position on the 2026-27 plan and by name in the report. The unnamed pieces from the Habchegg lift top down to Sörenberg-Platz are 'Verbindung Sörenberg Platz', red in both sources (blue in OpenStreetMap). The unnamed pieces from the Steinetli lift past Schwand to Schönenboden are 'Verbindung Rothorn', blue in both (green in OpenStreetMap; the resort has no green runs). 2026-12-24, by place on the 2026-27 plan, two readers: 784508745 is 4b, blue (it leaves 20, crosses the Hinter Schwarzenegg lift and meets the end of red 5), so no longer a guess. Our terrain shows 30 degrees in its first 30 m.",
  "hide": {
   "Rischli-Brunnenboden": {
    "reason": "closed: the Rischli-Brunnenboden T-bar no longer runs, and the resort's 2026-27 plan and live report show neither the lift nor its slope",
