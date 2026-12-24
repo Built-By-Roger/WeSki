@@ -1082,7 +1082,7 @@ with their ratings files first: nothing on live is easier than its file.
   off the black course C red to black.
 - Hakuba 47 (`47-hakuba-47`): a second official map (Goryu and 47 together, 2025-26) agrees; now fully rated.
 - Lus-la-Jarjatte (`lus-la-jarjatte`): every run agrees with the tourist office's map, a drawing of 2014.
-- Borgafjäll (`borgafjallbackarna`): the resort's own map found; live is on the harder side (rebuild queue 723).
+- Borgafjäll (`borgafjallbackarna`): the resort's own map found; live is on the harder side (rebuild queue 740).
 - Hida Funayama Arkopia (`hida-funayama-snow-arkopia`): closed for good. The city of Takayama's newsletter of March 2023 calls it the
   last season and speaks of the closing of the ski area. Still on live: the owner's or the controller's decision.
 - Kusatsu Onsen (`kusatsu-onsen`): the Japan Tourism Agency's texts (www.mlit.go.jp) give a level for three slopes only; the one we name,
