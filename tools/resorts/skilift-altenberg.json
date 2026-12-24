@@ -29,7 +29,7 @@
   "lifts": 6,
   "rated": 0.889,
   "skimap": "17797",
-  "web_note": "the address OpenSkiMap gives (skilifte-geising.de) was taken out on 2026-12-24: the domain no longer belongs to a ski resort; the address of these lifts is not known"
+  "web": "https://www.erlebnisberg-altenberg.de/"
  },
  "area_name": "Skilift Altenberg",
  "area_buffer": 300,

@@ -40,5 +40,24 @@
  ],
  "isolated_notes": {
   "Prés": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "split_ways": {
+  "204769426": [
+   [
+    5.850059,
+    45.458727
+   ],
+   "",
+   ""
+  ],
+  "204769425": [
+   [
+    5.85589,
+    45.461606
+   ],
+   "",
+   ""
+  ]
+ },
+ "split_ways_note": "204769426 runs from upper Les Bruyères (red) across to La Julienne (black): cut where 1028509354 joins. 204769425 is lower Les Bruyères (red): cut where La Combe (blue, 1028509356) joins. Resort's own plan, read 2026-12-24"
 }

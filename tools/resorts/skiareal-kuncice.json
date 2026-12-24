@@ -32,5 +32,16 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "split_ways": {
+  "1149931227": [
+   [
+    16.932678,
+    50.18835
+   ],
+   "",
+   ""
+  ]
+ },
+ "split_ways_note": "the first 37 m are the resort's runs 3 (blue) and 4 Večerní (red) together: cut where 1247655939 leaves. Resort's own map, read 2026-12-24"
 }

@@ -6317,5 +6317,55 @@
   },
   "pins": {},
   "names": {}
+ },
+ "les-entremonts": {
+  "splits": [
+   {
+    "way": 204769426,
+    "cut": [
+     5.850059,
+     45.458727
+    ],
+    "at_m": 1007,
+    "len_m": 1802,
+    "upper": 2,
+    "lower": 3,
+    "run": "Les Bruyères / La Julienne"
+   },
+   {
+    "way": 204769425,
+    "cut": [
+     5.85589,
+     45.461606
+    ],
+    "at_m": 341,
+    "len_m": 576,
+    "upper": 2,
+    "lower": 1,
+    "run": "Les Bruyères / La Combe"
+   }
+  ],
+  "easier": {},
+  "pins": {},
+  "names": {}
+ },
+ "skiareal-kuncice": {
+  "splits": [
+   {
+    "way": 1149931227,
+    "cut": [
+     16.932678,
+     50.18835
+    ],
+    "at_m": 37,
+    "len_m": 557,
+    "upper": 1,
+    "lower": 2,
+    "run": "4 Večerní"
+   }
+  ],
+  "easier": {},
+  "pins": {},
+  "names": {}
  }
 }

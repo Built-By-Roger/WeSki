@@ -1,0 +1,52 @@
+{
+ "source": "the resort's own piste plan (https://www.erlebnisberg-altenberg.de/wintersaison/pistenplan/), read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "partial": "the four runs that were red on ours. The plan draws every ski run blue; 470848530 (106 m, red) is a cross link that is not on it and stays red",
+ "runs": {},
+ "way_ratings": {
+  "153915909": 1,
+  "243815312": 1,
+  "470848538": 1,
+  "470848539": 1
+ },
+ "way_ratings_note": "by place. The plan's run 5 is a sledge hill, not a ski run",
+ "changes": [
+  {
+   "run": "",
+   "way": "153915909",
+   "from": 2,
+   "to": 1,
+   "source": "https://www.erlebnisberg-altenberg.de/wintersaison/pistenplan/",
+   "date": "2026-12-24",
+   "method": "by place on the piste map, with a blind second reader"
+  },
+  {
+   "run": "",
+   "way": "243815312",
+   "from": 2,
+   "to": 1,
+   "source": "https://www.erlebnisberg-altenberg.de/wintersaison/pistenplan/",
+   "date": "2026-12-24",
+   "method": "by place on the piste map, with a blind second reader"
+  },
+  {
+   "run": "",
+   "way": "470848538",
+   "from": 2,
+   "to": 1,
+   "source": "https://www.erlebnisberg-altenberg.de/wintersaison/pistenplan/",
+   "date": "2026-12-24",
+   "method": "by place on the piste map, with a blind second reader"
+  },
+  {
+   "run": "",
+   "way": "470848539",
+   "from": 2,
+   "to": 1,
+   "source": "https://www.erlebnisberg-altenberg.de/wintersaison/pistenplan/",
+   "date": "2026-12-24",
+   "method": "by place on the piste map, with a blind second reader"
+  }
+ ]
+}
