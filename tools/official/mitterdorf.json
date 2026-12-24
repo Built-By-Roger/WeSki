@@ -1,0 +1,24 @@
+{
+ "source": "the resort's piste map with legend (March 2026) on www.mitterdorf.info, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Kißlinger Hang": 3,
+  "Abfahrt beim Babylift": 1,
+  "Abfahrt beim Förderband": 1,
+  "Abfahrt beim JuniorSkiZirkus": 0
+ },
+ "way_ratings": {
+  "396128215": 2,
+  "396128216": 2,
+  "396128217": 1,
+  "396128218": 1,
+  "444863980": 1,
+  "567195574": 1,
+  "567195576": 1,
+  "567195578": 1
+ },
+ "way_ratings_note": "396128215 is 1 and 396128216 is 2, red; 396128217 is 3, 444863980 is 3b, 567195574, 567195578 and 567195576 are 3c, 396128218 is 4, all blue; Kißlinger Hang is 5, black. All as on live.",
+ "not_on_map_note": "1a, 1b, 3a, 2a and 4b (all blue) are not on our map as runs of their own.",
+ "changes": []
+}

@@ -1,0 +1,36 @@
+{
+ "source": "the resort's slope list on www.sonohotelsresorts.com/skiboard/aboutus, a typed list with a symbol for each slope, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Blues": 0,
+  "Techno": 3,
+  "Funky": 2,
+  "Hip-hop": 2,
+  "Jazz": 2,
+  "Ballards": 0,
+  "Rock": 3,
+  "Classic": 2,
+  "Reggae": 2
+ },
+ "way_ratings": {
+  "996685262": 0
+ },
+ "way_ratings_note": "The Classic slope is an intermediate run (one square) in the list, so its two short pieces 996683270 and 996683271, guesses on live, have the same rating. 996683274 Techno carries both slopes of the name: Techno I one square, Techno II one diamond: the harder kept. 996685262 is a flat link of 81 m.",
+ "not_on_list_note": "The list says that Rock has not been operated since the 2024/25 season; it is still on our map.",
+ "way_levels": {
+  "996683268": 3
+ },
+ "way_levels_note": "Rock: OpenStreetMap rates it expert, and the resort's list gives it its highest class (diamonds): level 3 kept, drawn black.",
+ "changes": [
+  {
+   "run": "Funky",
+   "way": "996683275",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's own typed slope list: Funky, one square, upper intermediate",
+   "date": "2026-12-24",
+   "method": "Unique name match. Prepared for the rebuild; the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+  }
+ ]
+}

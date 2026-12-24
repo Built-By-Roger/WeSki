@@ -1,0 +1,18 @@
+{
+ "source": "the resort's course list and course map on www.tambara.co.jp/winter/course/, read 2026-12-24; no robots.txt (404)",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {},
+ "way_ratings": {
+  "503099995": 0,
+  "503099996": 0,
+  "503099989": 0,
+  "503099990": 2,
+  "503099991": 3,
+  "503099992": 2,
+  "503099993": 2,
+  "503099994": 2
+ },
+ "way_ratings_note": "503099994 A, 503099993 C and 503099990 D intermediate; 503099991 B advanced; 503099996 E and G, 503099995 F (both 'beginner to intermediate' in the list and green on the map) and 503099989 H beginner. All as on live. 503099992 is a link the map does not name: it keeps the red of live.",
+ "changes": []
+}

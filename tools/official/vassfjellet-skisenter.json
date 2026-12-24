@@ -1,0 +1,26 @@
+{
+ "source": "the resort's piste map (VF-loypekart_20221207.jpg) on vassfjellet.no, read 2026-12-24; robots.txt open",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "runs": {
+  "Vassaparken": 2,
+  "Toppløypa": 2,
+  "Fjellhenget": 3,
+  "Sørløypa": 2,
+  "Freidigbakken": 2,
+  "Familieløypa": 1,
+  "Midtløypa": 2,
+  "Vasses skicross": 0,
+  "Lekelia": 0
+ },
+ "way_ratings": {
+  "22925470": 0,
+  "22925473": 1,
+  "22925474": 1,
+  "22925475": 2,
+  "22995445": 1,
+  "23119557": 2
+ },
+ "way_ratings_note": "As on live. The map has Familieløypa, Fjellsvingen and the lowest parts of Nordløypa and Midtløypa in green (very easy); live has them blue or, on the shared lowest parts, red: the harder kept. 1458556164 is not on the map and stays a guess.",
+ "changes": []
+}
