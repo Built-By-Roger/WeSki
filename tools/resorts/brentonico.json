@@ -42,5 +42,18 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "links": [
+  [
+   "trail:#197898882",
+   "trail:Diretta Bucaneve",
+   "hike"
+  ]
+ ],
+ "links_notes": {
+  "Diretta Bucaneve": "On the resort's map 26 and 27 start at the pass, where 25 ends; our Diretta Bucaneve starts 97 m from there, 2.5 m higher. Without the Ancora drag this walk is the only way on from the pass. It starts from the short unnamed piece at the pass (197898882), 139 m: started from San Valentino Nord (88222208), the build leaves that run 60 m before the pass, and skiers coming down San Valentino Sud are stuck (tried 24 Dec 2026)."
+ },
+ "drop_ways": {
+  "67883209": "drag lift Ancora: not on the resort's ski map (www.brentonicoski.com/images/skimapHD.jpg) and not in its lift list (www.brentonicoski.com/it/facilities/index), both read 24 Dec 2026"
  }
 }

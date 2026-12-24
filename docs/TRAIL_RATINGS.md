@@ -158,6 +158,9 @@ resort's map name is in its website's map embed.
 files already made from Intermaps data stay as they are, or the owner asks Intermaps for permission, is an open
 question for the owner.
 
+**2026-12-24:** `lescontamines.net` (Les Contamines' live piste and lift list) refuses `anthropic-ai` by name in its robots.txt, and
+`lescontamines.com` closes its PDF files. Read neither again.
+
 Other resorts of the same owner may work the same way: try `official_ratings.py fetch mtnpowder <resortId> <id>` with
 nearby ids before reading a map by hand.
 
