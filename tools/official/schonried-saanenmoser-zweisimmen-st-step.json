@@ -59,9 +59,17 @@
   "34375130": 2,
   "34411741": 2,
   "34485994": 2,
-  "34560160": 2
+  "34560160": 2,
+  "34319210": 2,
+  "34325255": 2,
+  "34203407": 1,
+  "675595008": 1,
+  "77195646": 2,
+  "95409401": 1,
+  "34203406": 1,
+  "20034203406": 2
  },
- "way_ratings_note": "Held red: Saanerslochgrat - Chaltebrunne (Verbindungspiste) (34375130): the list says blue, the panorama shows a red start at Saanerslochgrat. Parwengesattel - Chaltebrunne (Verbindungspiste) (34411741): the live list rates the Verbindungspiste blue and the panorama shows a blue 21 on a longer line beside the red 20; OpenStreetMap's line is tied to 21 only by position, so it stays red until that tie is confirmed (recheck with the full piste-map PDF). Parwengesattel - Lengebrand is listed both blue and red; every piece takes red, as the panorama tie to the blue 1 is by position only. 34560160: 2026-12-23: far too steep for its colour on our terrain; no resort source read, so one level harder, as a guess (steep-missed-ne2.md)",
+ "way_ratings_note": "Held red: Saanerslochgrat - Chaltebrunne (Verbindungspiste) (34375130): the list says blue, the panorama shows a red start at Saanerslochgrat. Parwengesattel - Chaltebrunne (Verbindungspiste) (34411741): the live list rates the Verbindungspiste blue and the panorama shows a blue 21 on a longer line beside the red 20; OpenStreetMap's line is tied to 21 only by position, so it stays red until that tie is confirmed (recheck with the full piste-map PDF). Parwengesattel - Lengebrand is listed both blue and red; every piece takes red, as the panorama tie to the blue 1 is by position only. 34560160: 2026-12-23: far too steep for its colour on our terrain; no resort source read, so one level harder, as a guess (steep-missed-ne2.md) 2026-12-24, by place on the panorama: 34319210 is blue 34 at the top and red 47 below, so red; 34325255 is red 30; 34203407 is blue 29/24; 34560160 is red 16 (so the steepness guess of 2026-12-23 is confirmed); 675595008 is blue 25; 77195646 is the short red start at the Rinderberg top; 95409401 is blue 12. 34203406: from the end of 95407311 down to Schönried it is the red 33, above that blue; cut there in the config (split_ways): the upper part 34203406 is blue, the lower part 20034203406 red.",
  "left_untraced": {
   "Piste 1": "blue on the live list, no name to match",
   "Ostgrat": "red; no line of that name in OpenStreetMap (its 'Ostgrat West' is the black one)",
@@ -97,6 +105,87 @@
    "source": "our terrain",
    "date": "2026-12-23",
    "method": "steepness, as a guess"
+  },
+  {
+   "run": "",
+   "way": "34319210",
+   "from": 2,
+   "to": 2,
+   "source": "the resort's piste panorama (bergbahnen-gstaad.ch, Pistenplan, 1920 px)",
+   "date": "2026-12-24",
+   "method": "read by position by two readers (one blind): guess mark off"
+  },
+  {
+   "run": "",
+   "way": "34325255",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste panorama (bergbahnen-gstaad.ch, Pistenplan, 1920 px)",
+   "date": "2026-12-24",
+   "method": "read by position by two readers (one blind): harder"
+  },
+  {
+   "run": "",
+   "way": "34203407",
+   "from": 1,
+   "to": 1,
+   "source": "the resort's piste panorama (bergbahnen-gstaad.ch, Pistenplan, 1920 px)",
+   "date": "2026-12-24",
+   "method": "read by position by two readers (one blind): guess mark off"
+  },
+  {
+   "run": "",
+   "way": "34560160",
+   "from": 2,
+   "to": 2,
+   "source": "the resort's piste panorama (bergbahnen-gstaad.ch, Pistenplan, 1920 px)",
+   "date": "2026-12-24",
+   "method": "read by position by two readers (one blind): guess mark off"
+  },
+  {
+   "run": "",
+   "way": "675595008",
+   "from": 1,
+   "to": 1,
+   "source": "the resort's piste panorama (bergbahnen-gstaad.ch, Pistenplan, 1920 px)",
+   "date": "2026-12-24",
+   "method": "read by position by two readers (one blind): guess mark off"
+  },
+  {
+   "run": "",
+   "way": "77195646",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's piste panorama (bergbahnen-gstaad.ch, Pistenplan, 1920 px)",
+   "date": "2026-12-24",
+   "method": "read by position by two readers (one blind): harder"
+  },
+  {
+   "run": "",
+   "way": "95409401",
+   "from": 1,
+   "to": 1,
+   "source": "the resort's piste panorama (bergbahnen-gstaad.ch, Pistenplan, 1920 px)",
+   "date": "2026-12-24",
+   "method": "read by position by two readers (one blind): guess mark off"
+  },
+  {
+   "run": "29/32",
+   "way": "34203406",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's piste panorama (bergbahnen-gstaad.ch), two readers, 2026-12-24",
+   "date": "2026-12-24",
+   "method": "numbers only, no level changed on the ground: since the cut this number means the upper, blue part alone, and the red lower part (33) has the number 20034203406"
+  },
+  {
+   "run": "33",
+   "way": "20034203406",
+   "from": 2,
+   "to": 2,
+   "source": "the resort's piste panorama (bergbahnen-gstaad.ch), two readers, 2026-12-24",
+   "date": "2026-12-24",
+   "method": "numbers only: the lower part of 34203406 after the cut, red as before"
   }
  ],
  "lifts": [
@@ -126,6 +215,7 @@
   "Läger": "probably the map's 'Horneggli' drag lift (592 m, beside the Schönried - Horneggli chair below Horneggli, where the panorama draws the Läger drag); not confirmed by name"
  },
  "unconfirmed": {
-  "34560160": "too steep for its colour; no resort source read yet"
+  "34206307": "the two readers do not agree (red 33 or blue 32): the red stays, as a guess",
+  "95409411": "not drawn on the panorama"
  }
 }

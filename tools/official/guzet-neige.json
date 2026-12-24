@@ -30,5 +30,8 @@
  "scheme": "colour",
  "notes": [
   "2026-12-22: re-read from the resort's own 2025-26 map instead of skimap.org; every earlier rating agrees. Added Muscadet (green) and Schuss (blue). The live status on the resort's page is a Digisnow widget whose host forbids all crawling, so it was not used. Left off: Picou (one red and one blue line of that name, and mixed pieces in OSM), Gérac (drawn dashed), Baby (the map names the beginner run Bamby and the lifts Baby 1 and 2). The map has two lines named La Trappe, one blue and one red; OSM's single La Trappe keeps red, the harder."
- ]
+ ],
+ "unconfirmed": {
+  "854221727": "the 2025-26 map draws two La Trappe runs, one blue and one red; by place this is probably the blue one, but only by position, so red is kept (read 2026-12-24)"
+ }
 }

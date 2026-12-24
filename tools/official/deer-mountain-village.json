@@ -70,5 +70,19 @@
   "Pump House",
   "Tower View"
  ],
- "left_untraced_note": "Blue runs on the resort's map with no line in the source data: four short ones off the summit and Nite Life beside Milk Way."
+ "left_untraced_note": "Blue runs on the resort's map with no line in the source data: four short ones off the summit and Nite Life beside Milk Way.",
+ "way_ratings": {
+  "1214151707": 2
+ },
+ "changes": [
+  {
+   "run": "Racer's Cliff",
+   "way": "1214151707",
+   "from": 2,
+   "to": 2,
+   "source": "Deer Mountain Village ski map on the resort's own site",
+   "date": "2026-12-24",
+   "method": "on the map as 'Racers Cliff', black: guess mark off"
+  }
+ ]
 }

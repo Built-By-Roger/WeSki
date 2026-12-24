@@ -133,9 +133,10 @@
   "97609421": 2,
   "97609436": 2,
   "1135459798": 2,
-  "829729693": 2
+  "829729693": 2,
+  "139080687": 1
  },
- "way_ratings_note": "Runs 78 and 33 have pieces of two colours on the 2026-27 panorama: 78 blue by the 6er Lattenalm, red down to Lanersbach beside the Eggalmbahn; 33 one black line and red ones by the 6SB Knorren. Each OpenStreetMap piece keeps the colour it is drawn with, which matches: 78 blue: 48144042, 97474376 (Lattenalmabfahrt) and the ref-78 pieces OpenStreetMap names Eggalm Bärenroute; 78 red: 1577845605, 93658771; 33 black: 29191124; 33 red: 97609421, 97609436, 1135459798. Checked 2026-12-22. 829729693: unnamed and not on the resort's list; 175 of its 383 m lie on the red Penken Standard (331853332), so the whole line is red as a guess until a rebuild cuts it (double-lines-ne2.md, 2026-12-23).",
+ "way_ratings_note": "Runs 78 and 33 have pieces of two colours on the 2026-27 panorama: 78 blue by the 6er Lattenalm, red down to Lanersbach beside the Eggalmbahn; 33 one black line and red ones by the 6SB Knorren. Each OpenStreetMap piece keeps the colour it is drawn with, which matches: 78 blue: 48144042, 97474376 (Lattenalmabfahrt) and the ref-78 pieces OpenStreetMap names Eggalm Bärenroute; 78 red: 1577845605, 93658771; 33 black: 29191124; 33 red: 97609421, 97609436, 1135459798. Checked 2026-12-22. 829729693: unnamed and not on the resort's list; 175 of its 383 m lie on the red Penken Standard (331853332), so the whole line is red as a guess until a rebuild cuts it (double-lines-ne2.md, 2026-12-23). 139080687: the line without a number from the Sun-Jet top down to run 14; every line at that top is blue.",
  "lifts": [
   "150er Tux",
   "4er Lärchwald-Express",
@@ -194,6 +195,15 @@
    "source": "position on the live map: on Penken Standard (331853332), red",
    "date": "2026-12-23",
    "method": "harder only, marked as a guess"
+  },
+  {
+   "run": "",
+   "way": "139080687",
+   "from": 1,
+   "to": 1,
+   "source": "Mountopolis Pistenplan 2026-27 (linked from www.mayrhofen.at), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
   }
  ],
  "not_on_list": {

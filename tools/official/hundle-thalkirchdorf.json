@@ -24,5 +24,60 @@
   "Verbindung Hoher Teufel - Hochsiedel": 1,
   "Verbindung Prodellift - Hoher Teufellift": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "189370646": 4,
+  "1349928573": 4,
+  "1367348104": 4,
+  "392771997": 1,
+  "189370634": 1
+ },
+ "changes": [
+  {
+   "run": "16 Skiroute Waldvariante",
+   "way": "189370646",
+   "from": 1,
+   "to": 4,
+   "source": "the resort's own Pistenplan (huendle-imberg.de), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  },
+  {
+   "run": "16 Skiroute Waldvariante",
+   "way": "1349928573",
+   "from": 1,
+   "to": 4,
+   "source": "the resort's own Pistenplan (huendle-imberg.de), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers"
+  },
+  {
+   "run": "16 Skiroute Waldvariante",
+   "way": "1367348104",
+   "from": 1,
+   "to": 4,
+   "source": "the resort's own Pistenplan (huendle-imberg.de), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers: the short end of the same line"
+  },
+  {
+   "run": "9 Verbindung Hochsiedel - Thalkirchdorf",
+   "way": "392771997",
+   "from": 1,
+   "to": 1,
+   "source": "the resort's own Pistenplan (huendle-imberg.de), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  },
+  {
+   "run": "12 Prodellift Hauptabfahrt",
+   "way": "189370634",
+   "from": 1,
+   "to": 1,
+   "source": "the resort's own Pistenplan (huendle-imberg.de), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  }
+ ],
+ "way_ratings_note": "2026-12-24, by place on the Pistenplan: 189370646, 1349928573 and 1367348104 are 16 Skiroute Waldvariante (red dotted, a ski route in the legend), 392771997 is 9 (blue), 189370634 is 12 (blue)."
 }

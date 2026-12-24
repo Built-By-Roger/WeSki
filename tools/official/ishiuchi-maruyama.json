@@ -95,6 +95,22 @@
   "504529030": 2,
   "504529033": 2,
   "504529040": 0,
-  "504529024": 0
+  "504529024": 0,
+  "1364262559": 0
+ },
+ "changes": [
+  {
+   "run": "1 メルヘンコース",
+   "way": "1364262559",
+   "from": 1,
+   "to": 0,
+   "source": "Ishiuchi Maruyama course map 2025-26 (linked from ishiuchi.or.jp), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  }
+ ],
+ "way_ratings_note": "1364262559: a second drawing of the zigzag part of 1 メルヘンコース, green.",
+ "unconfirmed": {
+  "1364262561": "which drawn line this is could not be read for sure on the 2025-26 map"
  }
 }

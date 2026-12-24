@@ -58,5 +58,25 @@
    "date": "2026-12-22",
    "method": "not applied: the earlier 2026 map, whose legend lists every slope by colour with its length (skimap.org 38590) has the whole of 10 red, so it stays red"
   }
- ]
+ ],
+ "way_ratings": {
+  "1085777175": 0
+ },
+ "changes": [
+  {
+   "run": "Palaz",
+   "way": "1085777175",
+   "from": 1,
+   "to": 0,
+   "source": "the resort's current ski map (www.shahdag.az, file of 2026-12-03), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  }
+ ],
+ "way_ratings_note": "1085777175: the green run from the top of lift 4 to the Zirve base; two green runs leave there (Palaz and Şəddə), the name rests on position, the colour is green either way.",
+ "unconfirmed": {
+  "1085777176": "short link at the base, not drawn on the resort's map",
+  "1085777179": "short link at the base, not drawn on the resort's map",
+  "1085777180": "short link at the base, not drawn on the resort's map"
+ }
 }

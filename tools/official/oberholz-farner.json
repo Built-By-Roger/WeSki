@@ -10,5 +10,8 @@
   "Waldschneise": 2,
   "Waldweg": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "unconfirmed": {
+  "666343999": "the config takes it for the lower part of Farnerschuss (blue on the resort's list), but the list gives no place and the operator's map is on a host that refuses us (2026-12-24)"
+ }
 }

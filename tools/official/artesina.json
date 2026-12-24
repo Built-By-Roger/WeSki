@@ -86,6 +86,33 @@
    "source": "artesina.it/page.asp?pg=mondoleski: 'A22 RASTELLO PERCORSO MISTO', Esperti (black), and the skimap, which draws A22 as a black line beside the Rastello lift down to Rastello; both read 2026-12-24",
    "date": "2026-12-24",
    "method": "by place: the only run beside that lift on both maps; harder"
+  },
+  {
+   "run": "",
+   "way": "1539476977",
+   "from": 2,
+   "to": 2,
+   "source": "the resort's own skimap (artesina.it/images_artesina/skimap.jpg)",
+   "date": "2026-12-24",
+   "method": "read by position by two readers (one blind): guess mark off"
+  },
+  {
+   "run": "",
+   "way": "1539477766",
+   "from": 2,
+   "to": 2,
+   "source": "the resort's own skimap (artesina.it/images_artesina/skimap.jpg)",
+   "date": "2026-12-24",
+   "method": "read by position by two readers (one blind): guess mark off"
+  },
+  {
+   "run": "",
+   "way": "1539477767",
+   "from": 2,
+   "to": 2,
+   "source": "the resort's own skimap (artesina.it/images_artesina/skimap.jpg)",
+   "date": "2026-12-24",
+   "method": "read by position by two readers (one blind): guess mark off"
   }
  ],
  "map_names_note": "OpenStreetMap splits A11 Cima Durand into a north and a south line, both red as the resort rates it. A23 Rastello is the resort's A22: the only run beside the Rastello lift (A11 on the skimap), down to Rastello, drawn black. 14 Gavo, A25 and 13 Costa Losera are the resort's A24, from the top of Rocche Giardina, with one branch to Prato Nevoso and one to La Baita (skimap, read 2026-12-24).",
@@ -95,10 +122,16 @@
  "keep_live_note": "Borrello's black OpenStreetMap piece (way 697273020, 682 m) keeps its black: the resort lists Borrello red as a whole, and a part of it being steeper is not ruled out by that one entry.",
  "left_untraced_note": "On the resort's table but not matched to an OpenStreetMap line by name. Some are probably drawn under old names: OpenStreetMap's '22 Libera Fis' (black) is likely A8 Libera (red), '17bis Colletto delle Fate' A1 Bosco delle Fate, and '28 Turra Standard', 'A15', 'A19' parts of the Turra runs. None is matched yet, because a name match would make '22 Libera Fis' easier on a guess; to settle by line at the rebuild.",
  "way_ratings": {
-  "1234241789": 2
+  "1234241789": 2,
+  "1539476977": 2,
+  "1539477766": 2,
+  "1539477767": 2
  },
- "way_ratings_note": "1234241789: 2026-12-23: far too steep for its colour on our terrain; no resort source read, so one level harder, as a guess (steep-missed-ne2.md)",
+ "way_ratings_note": "1234241789: 2026-12-23: far too steep for its colour on our terrain; no resort source read, so one level harder, as a guess (steep-missed-ne2.md) 2026-12-24, by place on the skimap: 1539476977 is A15 Turra Diretta, 1539477766 is A18 Race, 1539477767 the red start from the carpet at Cima Durand.",
  "unconfirmed": {
-  "1234241789": "too steep for its colour; no resort source read yet"
+  "1234241789": "the skimap shows a blue line about here (A21), ours is red: read by one reader only, not made easier",
+  "1539479245": "probably the blue A13 Belvedere, but the badge hides the line: not made easier",
+  "1539479243": "not drawn on the skimap",
+  "1539479244": "not drawn on the skimap"
  }
 }

@@ -61,5 +61,15 @@
    "end": true,
    "why": "its onward runs (run 34319211, run 34319266) all start on the lift's line 50 m before the end wheel; read from the lines only, not from the resort's map"
   }
+ },
+ "split_ways": {
+  "34203406": [
+   [
+    7.30996,
+    46.50298
+   ],
+   "",
+   ""
+  ]
  }
 }

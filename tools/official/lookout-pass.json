@@ -85,6 +85,19 @@
    "to": 3,
    "source": "the resort's own snow report, skilookout.com/snow-report/ (typed list with the level of each run), read 2026-12-23",
    "date": "2026-12-23"
+  },
+  {
+   "run": "Exit 0",
+   "way": "1281052589",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's trail map (skilookout.com) and its snow report list, read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour): between Bonanza and Golden Eagle, all three blue on the map and on the typed list; shown as a guess before"
   }
- ]
+ ],
+ "way_ratings": {
+  "1281052589": 1
+ },
+ "way_ratings_note": "1281052589: Exit 0 by its place; the second reader was sure of the blue square but not of the name (Exit 0 or Golden Eagle, both blue)."
 }

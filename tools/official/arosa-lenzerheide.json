@@ -288,9 +288,10 @@
   "31111516": 2,
   "925200692": 3,
   "30421076": 2,
-  "20030421076": 1
+  "20030421076": 1,
+  "471235663": 1
  },
- "way_ratings_note": "short unnamed ends of red runs: 388035145 the end of 20 at the Motta chair; 252177215 20/20a at the top of the Motta chair; 666514517 20/20a at the top of the Motta chair; 388035144 the foot of 23a at the Heimberg chair; 471235658 the foot of 23a at the Heimberg chair; 1484390763 the link of 20b; 32045324 the link of 20b to 21b; 666514518 the end of 25 at the foot of the Heimberg chair; 471235645 28a at the Obertor chair; 471235666 28a at the Obertor chair",
+ "way_ratings_note": "short unnamed ends of red runs: 388035145 the end of 20 at the Motta chair; 252177215 20/20a at the top of the Motta chair; 666514517 20/20a at the top of the Motta chair; 388035144 the foot of 23a at the Heimberg chair; 471235658 the foot of 23a at the Heimberg chair; 1484390763 the link of 20b; 32045324 the link of 20b to 21b; 666514518 the end of 25 at the foot of the Heimberg chair; 471235645 28a at the Obertor chair; 471235666 28a at the Obertor chair 471235663: the blue line without a number from the Fastatsch lift top to the children's area.",
  "unconfirmed": {
   "1484249786": "20c: a ski route on the resort's 2024 map, not drawn on the 2026/27 map",
   "925200692": "OpenStreetMap calls it Windegga with number 81a: 81a is red on the map, the Windegga 82 beside it black; the harder black is kept"
@@ -379,6 +380,15 @@
    "source": "Arosa Lenzerheide panorama map 2026/27, the resort's own PDF (arosalenzerheide.swiss/2-pdf/03_bergbahnen/winter/panoramakarten/pistenplan-arosa-lenzerheide-de.pdf, file dated 2026-11-09; also skimap.org 50239): every numbered badge with its colour: red 21b from the top to the Scharmoin station, blue 21c below it",
    "date": "2026-12-23",
    "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Way cut in two in the config (split_ways)"
+  },
+  {
+   "run": "",
+   "way": "471235663",
+   "from": 1,
+   "to": 1,
+   "source": "Arosa Lenzerheide panorama map 2026/27 (arosalenzerheide.swiss), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
   }
  ],
  "not_same": [

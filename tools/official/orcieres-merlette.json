@@ -43,5 +43,20 @@
  },
  "scheme": "colour",
  "runs_note": "Every run listed here has the colour drawn on the 2026-27 map (Méollion is OpenStreetMap's Le Méollion, Jartoux its Les Vallons Jartoux, Gnourou its Piste du Gnourou, Marmotte its La Marmotte). Montagnou is the 2025 map's blue name for the lower part of Les Vallons. Rochasson keeps OpenStreetMap's red: its one OpenStreetMap line runs from the top of the Estaris chairlift down to the Rocherousse plateau, where the map draws the blue Rochasson beside the red Stade Rochasson, so the harder colour is kept. Blanchon, Prelles and Galleron are on the map but have no OpenStreetMap line of that name.",
- "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (the resort's page only links the map on a host without a robots.txt); the ratings stay as they are"
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (the resort's page only links the map on a host without a robots.txt); the ratings stay as they are",
+ "way_ratings": {
+  "1157451300": 1
+ },
+ "changes": [
+  {
+   "run": "Prelles",
+   "way": "1157451300",
+   "from": 1,
+   "to": 1,
+   "source": "the resort's 2026-27 piste map (www.orcieres.com), read 2026-12-24",
+   "date": "2026-12-24",
+   "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  }
+ ],
+ "way_ratings_note": "1157451300 is Prelles (blue), from the top of Les Estaris to the lower Freissinières."
 }
