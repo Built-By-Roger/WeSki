@@ -70,5 +70,8 @@
    ""
   ]
  },
- "split_ways_note": "The last 131 m of blue 46 are also the red link from piste 50 to Tressdorfer Alm (the resort's ski panorama 2025-26, read 2026-12-22)"
+ "split_ways_note": "The last 131 m of blue 46 are also the red link from piste 50 to Tressdorfer Alm (the resort's ski panorama 2025-26, read 2026-12-22)",
+ "drop_ways": {
+  "1540957836": "OpenStreetMap's own name calls it a former piste. On neither the resort's ski panorama 2025-26 (nassfeld.at): nothing is drawn below Sonnleitn, nor its piste list on nassfeld.at (both read 2026-12-24). Not the only way for any run or lift trip (tools/bulk/run-ends-no-way-on.md)"
+ }
 }
