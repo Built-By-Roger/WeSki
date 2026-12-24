@@ -71,18 +71,18 @@ Figures are along the hidden line, steepest over 20 m.
 | Saas Grund (`saas-grund`) | 2 | Heimfahrtpiste Saas-Balen | 46.14674, 7.93093, 1,631 m | **settled:** the resort's map (saas-fee.ch, 2023-24, the edition its page still offers) draws it as a ski route down to the village of Saas-Balen, with bus stops there. Our line stops some way above the village |
 | Sansicario (`sansicario`) | 2 | 25, Canale Colò | 44.98131, 6.85864, 2,439 m | two runs on the Sansicario side, stop at 2,439 m. Not checked: the resort's site refuses automated clients |
 | Rosa Khutor (`rosa-khutor`) | 2 | Gorizont, Ober Khutor | 43.63870, 40.32984, 1,185 m | two runs, stop at 1,185 m above houses. **The lower part is missing on our map:** the resort's run list (rosakhutor.ru, 2026-12-24) gives both runs below 1,600 m, 2,710 m long with 510 m of drop (Gorizont) and 2,580 m with 540 m (Ober Khutor), so they go on roughly 100 to 170 m lower. Draw them at a rebuild; no line to draw from yet (row 741) |
-| Artesina (`artesina`) | 1 | 14 Gavo | 44.23803, 7.78623, 1,637 m | stops on a slope at the edge of the map; may lead on to Frabosa or Prato Nevoso |
+| Artesina (`artesina`) | 1 | 14 Gavo | 44.23803, 7.78623, 1,637 m | **settled:** the resort's red A24 Collegamento Mondoleski, which goes on to Prato Nevoso (its trail map and run table, artesina.it, read 2026-12-24). Prato Nevoso is not in the app (row 225) |
 | Mt. Baldy Family (`mt-baldy-family`) | 1 | Lower Cabin Trail | 49.14975, -119.24261, 1,733 m | level ground among the cabins, no houses on our map |
 | Nassfeld, Mokrine (`nassfeld-mokrine`) | 1 | ehemalige rote Piste | 46.58863, 13.26268, 1,212 m | its name says "former red piste" (see below); hidden on the live map since 2026-12-24 |
 | Passo Stelvio - Stilfserjoch (`passo-stelvio-stilfserjoch`) | 1 | Skiroute 9 / fuori pista primaverile | 46.49913, 10.45780, 3,075 m | spring ski route, stops at 3,075 m in the open |
 | Powder Mountain (`powder-mountain`) | 1 | Dead Horse Point | 41.37385, -111.78268, 2,385 m | stops half-way down, drains to the bottom above. **Settled:** the shuttle, as above |
-| Pra-Loup 1600 (`pra-loup-1600`) | 1 | Sources du Verdon | 44.30107, 6.56236, 1,914 m | stops at 1,914 m in the open |
+| Pra-Loup 1600 (`pra-loup-1600`) | 1 | Sources du Verdon | 44.30107, 6.56236, 1,914 m | **settled:** a run of La Foux d'Allos that goes on down to La Foux, past the edge of this map (`tools/official/pra-loup-1600.json`). The map `val-d-allos-la-foux` is held ("6 runs drawn twice"), so not in the app |
 | Scopello / Alpe di Mera (`scopello-alpe-di-mera`) | 1 | Rientro Capricorno | 45.75774, 8.08734, 1,157 m | stops on the line of the gondola; a middle station? |
 | Scopello / Alpe di Mera (`scopello-alpe-di-mera`) | 1 | Rientro Capricorno | 45.75787, 8.08796, 1,158 m | the same place, 50 m on |
 | Courchevel – Méribel (`courchevel-meribel`) | 1 | Verdet | 45.37894, 6.52876, 1,860 m | **settled:** a Saint-Martin run, as Jérusalem above |
 | Crystal Mountain (`crystal-mountain`) | 1 | Lower North | 46.96178, -121.48341, 1,184 m | goes on 100 m of drop below the Northway chair and stops; a road should be near |
 | Sansicario (`sansicario`) | 1 | 27 alta | 44.97970, 6.86189, 2,593 m | stops at 2,593 m; the name "27 alta" (upper) suggests a lower part we lack |
-| Sulden (`sulden`) | 1 | 11 Marlet | 46.53625, 10.56807, 1,808 m | ski route, stops in the open |
+| Sulden (`sulden`) | 1 | 11 Marlet | 46.53625, 10.56807, 1,808 m | **settled:** complete. The resort lists 11 Marlet as an ungroomed descent of 2,800 m (seilbahnensulden.it, read 2026-12-24) and our line is 2,774 m long; it ends in the valley |
 | The Remarkables (`the-remarkables`) | 1 | Outward Bound Run | -45.04418, 168.80459, 1,473 m | below the lifts; a pick-up on the access road is likely |
 | The Remarkables (`the-remarkables`) | 1 | Homeward Bound Run | -45.04647, 168.80799, 1,480 m | the same |
 | Keystone (`keystone`) | 1 | The Windows | 39.57292, -105.92309, 3,422 m | stops at 3,422 m in the open |
@@ -90,7 +90,7 @@ Figures are along the hidden line, steepest over 20 m.
 | Mont Ste. Marie (`mont-ste-marie`) | 1 | Sudermann Ridge | 45.92718, -75.88768, 189 m | stops on level ground at the height of the lift base |
 | Whiteface (`whiteface`) | 1 | The Slides | 44.37125, -73.90536, 1,191 m | the upper part; the lower part starts 188 m on (row 650) |
 | Whiteface (`whiteface`) | 1 | The Slides | 44.36343, -73.91405, 1,040 m | the lower part, stops in the open |
-| Tignes – Val d'Isère (`tignes-val-disere`) | 1 | Leisse | 45.41919, 6.89833, 2,763 m | stops at 2,763 m on a valley floor. Known: not drawn on the resort's 2026-27 map; open |
+| Tignes – Val d'Isère (`tignes-val-disere`) | 1 | Leisse | 45.41919, 6.89833, 2,763 m | stops at 2,763 m on a valley floor. Known: not drawn on the resort's 2026-27 map; open. The resort's live list loads in a way we cannot read (2026-12-24), so a second source is still missing; the run is shown as a ski route |
 
 ## Shown although the name says "former piste"
 
