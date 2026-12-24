@@ -38,6 +38,18 @@
  "area_buffer": 300,
  "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
  "terrain_res": 30,
+ "extra_trails": [
+  {
+   "name": "Setesdølen",
+   "pts": [
+    [7.336272, 59.570851],
+    [7.335881, 59.570045]
+   ],
+   "piece": true,
+   "why": "from the end of way 82568186, where Jasebakken has joined it, down to Breiveskaret (1024319669): the resort's map of 17 December 2026 draws one red line down to it (read by two readers 2026-12-24). Leave out if OpenStreetMap has the piece"
+  }
+ ],
+ "keep_traced": ["Setesdølen"],
  "terrain_shares": {
   "30m": 100.0
  }

@@ -270,9 +270,6 @@
  "horseshoe-valley": [
   {"osm":275134148,"name":"Roundup","m":92,"judged":"unclear"}
  ],
- "hovden-alpinsenter": [
-  {"osm":82568186,"name":"Setesdølen","m":28,"judged":"last piece missing"}
- ],
  "ishiuchi-maruyama": [
   {"osm":1364266085,"name":"","m":109,"judged":"unclear"}
  ],
@@ -572,9 +569,6 @@
  ],
  "sugar-bowl": [
   {"osm":879926766,"name":"Lonesome Pine","m":98,"judged":"unclear"}
- ],
- "sugarbush": [
-  {"osm":32220999,"name":"Way Back","m":139,"judged":"last piece missing"}
  ],
  "sugarloaf": [
   {"osm":372778061,"name":"Burnt Mountain","m":69,"judged":"last piece missing"},

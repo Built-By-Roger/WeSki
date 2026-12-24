@@ -49,6 +49,7 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   them, where the resort's map draws one line. Draw the missing piece as `extra_trails` with `"piece": true` (a rebuild then
   never takes it for a copy of the runs beside it) and the name in `keep_traced`; `tools/add_piece.py` puts the same line on
   the live map without a rebuild, and refuses ground too steep for the run's colour. Never make the harder run easier instead.
+  Where a run's LAST piece is missing, down to another run or to an open area at a lift, the same entry and the tool with `--last`.
 - Hand-drawn `extra_trails` that are glades need `"glade": true` (names with glade/woods/trees get it automatically),
   or they draw as solid lines (fixed 2026-11-21 for Bretton Woods' Rosebrook glades and 14 others).
 - Glades and short runs drawn between two mapped runs: the scratch helper `mid.py <id> <A> <B> f0 f1 [w]` (not kept in

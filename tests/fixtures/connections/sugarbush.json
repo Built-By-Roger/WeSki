@@ -6,5 +6,7 @@
  "outside_core": {},
  "lift_end": {},
  "uphill": {},
- "doubled": {}
+ "doubled": {
+  "Way Back ~ Way Back": "on purpose (2026-12-24): the hand-drawn last piece goes on from the end of the OpenStreetMap part of this run, as the resort's map draws it (extra_trails, \"piece\"); it does not lie on it"
+ }
 }
