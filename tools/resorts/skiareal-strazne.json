@@ -41,5 +41,15 @@
  "isolated_notes": {
   "Kotva": "rule: not joined to the rest of the lifts on the map",
   "Pod Starou školou": "rule: not joined to the rest of the lifts on the map"
+ },
+ "lift_unloading": {
+  "13730673": {
+   "at": [
+    15.615509,
+    50.663741
+   ],
+   "end": true,
+   "why": "its only onward run (run 471124583) starts on the lift's line 27 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

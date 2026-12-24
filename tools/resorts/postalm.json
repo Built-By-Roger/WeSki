@@ -41,5 +41,15 @@
  ],
  "isolated_notes": {
   "Gschlößlbahn": "rule: not joined to the rest of the lifts on the map"
+ },
+ "lift_unloading": {
+  "166276346": {
+   "at": [
+    13.424667,
+    47.666921
+   ],
+   "end": true,
+   "why": "its only onward run (run 1011498023) starts on the lift's line 79 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

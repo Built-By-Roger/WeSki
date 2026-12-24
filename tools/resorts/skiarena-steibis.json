@@ -51,5 +51,15 @@
  "isolated_notes": {
   "Dreistarlift": "rule: not joined to the rest of the lifts on the map",
   "Schindelberglift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "lift_unloading": {
+  "899927761": {
+   "at": [
+    10.000413,
+    47.524551
+   ],
+   "end": true,
+   "why": "its only onward run (run 899927760) starts on the lift's line 34 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

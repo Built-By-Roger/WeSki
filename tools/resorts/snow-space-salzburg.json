@@ -88,5 +88,15 @@
   "Hahnbaumlift": "rule: not joined to the rest of the lifts on the map",
   "Tellerlift Hetzenbichl": "rule: not joined to the rest of the lifts on the map",
   "speedyjet": "rule: not joined to the rest of the lifts on the map"
+ },
+ "lift_unloading": {
+  "463742199": {
+   "at": [
+    13.219095,
+    47.319203
+   ],
+   "end": true,
+   "why": "its only onward run (Kreisten Übungshang) starts on the lift's line 35 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

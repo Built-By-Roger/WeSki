@@ -32,5 +32,15 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "lift_unloading": {
+  "29714290": {
+   "at": [
+    12.963938,
+    61.936026
+   ],
+   "end": true,
+   "why": "its onward runs (Ripan, Örnen) all start on the lift's line 35 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

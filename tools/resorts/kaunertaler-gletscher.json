@@ -40,5 +40,23 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "lift_unloading": {
+  "44800652": {
+   "at": [
+    10.699763,
+    46.852681
+   ],
+   "end": true,
+   "why": "its onward runs (Ferner Ost, Ferner West) all start on the lift's line 48 m before the end wheel; read from the lines only, not from the resort's map"
+  },
+  "44800654": {
+   "at": [
+    10.717668,
+    46.85673
+   ],
+   "end": true,
+   "why": "its onward runs (Promenade, Nörder Ost, Nörder West, Kaunipiste) all start on the lift's line 58 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

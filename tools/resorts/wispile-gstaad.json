@@ -36,5 +36,15 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "lift_unloading": {
+  "95407341": {
+   "at": [
+    7.293047,
+    46.437338
+   ],
+   "end": true,
+   "why": "its only onward run (run 95407373) starts on the lift's line 23 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

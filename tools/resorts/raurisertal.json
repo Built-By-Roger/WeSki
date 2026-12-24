@@ -43,5 +43,15 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "lift_unloading": {
+  "99858747": {
+   "at": [
+    12.946511,
+    47.219856
+   ],
+   "end": true,
+   "why": "its only onward run (Mulde) starts on the lift's line 66 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

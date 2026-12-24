@@ -48,5 +48,23 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "lift_unloading": {
+  "229804777": {
+   "at": [
+    6.697749,
+    44.334914
+   ],
+   "end": true,
+   "why": "its onward runs (Col de Fours, run 1426297415) all start on the lift's line 49 m before the end wheel; read from the lines only, not from the resort's map"
+  },
+  "229804778": {
+   "at": [
+    6.686847,
+    44.340256
+   ],
+   "end": true,
+   "why": "its onward runs (Grand Quartier, Côte 2200) all start on the lift's line 36 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

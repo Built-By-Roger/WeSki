@@ -36,5 +36,15 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "lift_unloading": {
+  "50197079": {
+   "at": [
+    11.871685,
+    47.396144
+   ],
+   "end": true,
+   "why": "its only onward run (Nissel Abfahrt) starts on the lift's line 17 m before the end wheel; read from the lines only, not from the resort's map"
+  }
  }
 }

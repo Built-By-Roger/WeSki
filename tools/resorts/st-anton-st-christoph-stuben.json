@@ -153,5 +153,15 @@
   "Richtfunkstation Albonagrat",
   "Richtfunkstation Ulmer Hütte",
   "Umspannwerk Rauz"
- ]
+ ],
+ "lift_unloading": {
+  "100874744": {
+   "at": [
+    10.158349,
+    47.143692
+   ],
+   "end": true,
+   "why": "its only onward run (Piste Walchlift) starts on the lift's line 38 m before the end wheel; read from the lines only, not from the resort's map"
+  }
+ }
 }
