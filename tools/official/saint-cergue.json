@@ -1,0 +1,22 @@
+{
+ "source": "words of the official tourist office (https://www.lacote-tourisme.ch/landmarks/teleskis-de-st-cergue/), read 2026-12-24: \"2 pistes sont destinées aux bons skieurs et 1 piste idéale pour les débutants\"; the municipality runs the lifts (https://www.st-cergue.ch/activites/33511). No piste map with colours found",
+ "fetched": "2026-12-24",
+ "scheme": "colour",
+ "partial": "only the run beside the lift Bois de St-Cergue",
+ "runs": {},
+ "way_ratings": {
+  "264170701": 2
+ },
+ "way_ratings_note": "two runs for good skiers: beside Bois de St-Cergue and beside Corps de Garde (red already). Steepest 30 m on our terrain: 21 degrees",
+ "changes": [
+  {
+   "run": "Bois de St-Cergue",
+   "way": "264170701",
+   "from": 1,
+   "to": 2,
+   "source": "https://www.lacote-tourisme.ch/landmarks/teleskis-de-st-cergue/",
+   "date": "2026-12-24",
+   "method": "by the resort's words"
+  }
+ ]
+}

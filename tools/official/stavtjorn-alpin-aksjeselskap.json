@@ -1,25 +1,82 @@
 {
- "source": "not read: no web address of the resort is in our config, and none was searched for yet",
+ "source": "the resort's own piste map (https://stavtjornalpin.no/loypekart/, file of December 2026), read 2026-12-24; robots.txt open",
  "fetched": "2026-12-24",
  "scheme": "colour",
- "partial": "only the runs named here, raised one level as a guess because our terrain is far too steep for their colour. Replace this file when the resort's own list is read",
+ "partial": "the green and blue runs. The map draws the three runs of the Fjellheisen black; they keep the harder level they have (ski route). Short links are not on the map",
  "runs": {},
  "way_ratings": {
+  "156887625": 0,
+  "156887626": 0,
+  "568787837": 0,
+  "568787839": 0,
+  "568787840": 0,
+  "156887638": 1,
   "568787838": 1
  },
- "way_ratings_note": "2026-12-24, our terrain only: tools/bulk/hand-check-priority.md",
- "unconfirmed": {
-  "568787838": "too steep for its colour (22.3 degrees over 30 m on our terrain); the resort's own site is not known to us and was not read"
- },
+ "way_ratings_note": "The map has no names or numbers, so the runs were matched by place. Not on ours: the terrain park (blue) and the jib line (red) beside the Bergtjønn lifts. 568787842 is black, but the map draws its lower part green: cut it at the junction at the rebuild",
  "changes": [
   {
    "run": "",
-   "way": "568787838",
+   "way": "156887625",
+   "from": 1,
+   "to": 0,
+   "source": "https://stavtjornalpin.no/loypekart/",
+   "date": "2026-12-24",
+   "method": "by place on the piste map, with a blind second reader"
+  },
+  {
+   "run": "",
+   "way": "156887626",
+   "from": 1,
+   "to": 0,
+   "source": "https://stavtjornalpin.no/loypekart/",
+   "date": "2026-12-24",
+   "method": "by place on the piste map, with a blind second reader"
+  },
+  {
+   "run": "",
+   "way": "568787837",
+   "from": 1,
+   "to": 0,
+   "source": "https://stavtjornalpin.no/loypekart/",
+   "date": "2026-12-24",
+   "method": "by place on the piste map, with a blind second reader"
+  },
+  {
+   "run": "",
+   "way": "568787839",
+   "from": 1,
+   "to": 0,
+   "source": "https://stavtjornalpin.no/loypekart/",
+   "date": "2026-12-24",
+   "method": "by place on the piste map, with a blind second reader"
+  },
+  {
+   "run": "",
+   "way": "568787840",
+   "from": 1,
+   "to": 0,
+   "source": "https://stavtjornalpin.no/loypekart/",
+   "date": "2026-12-24",
+   "method": "by place on the piste map, with a blind second reader"
+  },
+  {
+   "run": "",
+   "way": "156887638",
    "from": 0,
    "to": 1,
-   "source": "our terrain",
+   "source": "https://stavtjornalpin.no/loypekart/",
    "date": "2026-12-24",
-   "method": "steepness, as a guess"
+   "method": "by place on the piste map, with a blind second reader"
+  },
+  {
+   "run": "",
+   "way": "568787838",
+   "from": 1,
+   "to": 1,
+   "source": "https://stavtjornalpin.no/loypekart/",
+   "date": "2026-12-24",
+   "method": "by place on the piste map, with a blind second reader; was a guess from steepness, now the resort's own blue"
   }
  ]
 }
