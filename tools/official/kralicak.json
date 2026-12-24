@@ -2,7 +2,7 @@
  "source": "the resort's own winter map 2025-26 (www.mujkralicak.cz/mapa-arealu-zima.htm), read 2026-12-24; robots.txt open",
  "fetched": "2026-12-24",
  "scheme": "colour",
- "partial": "read: the runs of the D-line chair and of the Sedlo lift. Open: where the red part of run 3 ends on 1247661421, and the runs at the Kaple chair, which the resort's current map no longer draws",
+ "partial": "read: the runs of the D-line chair and of the Sedlo lift. Open: where the red part of run 3 ends on 1247661421, 1011024858, and Kurzovní (206970826, 1049410500), which the resort does not list",
  "runs": {
   "Dětská": 1
  },
@@ -19,10 +19,12 @@
   "1447719599": 2
  },
  "way_ratings_note": "read by place on a true plan by two readers, the second blind, 2026-12-24",
- "not_on_map_note": "Not on the map of 2025-26, but on that of 2022: the Kaple chair with Králíkova, Dovádivá, Kurzovní and Freeride Sušina, and the Spojovák lift. The opening times name the D-line chair and the Sedlo lift only",
+ "not_on_map_note": "The resort took the Kaple chair down (www.mujkralicak.cz/zima-novinky.htm, Info k zimní sezóně 2026/2027: „byla demontována a nebude již bohužel provozována“). That chair, its runs, Freeride Sušina and the Spojovák lift are left out in the config. Kurzovní stays shown for now: it is the only way on our map to the Sedlo lift",
  "not_on_our_map": "5 Hynčická spojka, blue, and the three fun parks, blue",
  "unconfirmed": {
   "1247661421": "run 3 is blue here on the map, with perhaps a red end; blue stays",
-  "1011024858": "the map draws one run beside the Sedlo lift, on the other side"
+  "1011024858": "the map draws one run beside the Sedlo lift, on the other side",
+  "206970826": "Kurzovní is not on the resort's current list; shown until run 5 Hynčická spojka is on our map",
+  "1049410500": "Kurzovní is not on the resort's current list; shown until run 5 Hynčická spojka is on our map"
  }
 }

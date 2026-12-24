@@ -29,7 +29,7 @@ The web address is the one in `tools/resorts/<id>.json`. A run may be raised for
 | Immenstadt (`immenstadt`) | www.mittagbahn.de/ | none | 2026-12-24 | refused | needs cookies |
 | Javorinka (`javorinka`) | www.cicmany-ski.sk/ | none | 2026-12-24 | opened, no levels | only lengths |
 | Kartepe (`kartepe`) | turizm.kartepe.bel.tr/ne-nerede-d/0/136/kartepe-kayak-merkezi | none | 2026-12-24 | dead | no answer |
-| Ski Králičák (`kralicak`) | www.mujkralicak.cz/ | partial | 2026-12-24 | levels read | no run needs to be harder; the resort no longer shows the Kaple chair and its runs |
+| Ski Králičák (`kralicak`) | www.mujkralicak.cz/ | partial | 2026-12-24 | levels read | no run needs to be harder; the Kaple chair was taken down, so it and its runs are hidden for good |
 | Litmanová (`litmanova`) | litmanovaresort.sk/ | none | 2026-12-24 | opened, no levels | only lengths |
 | Ljosland skisenter (`ljosland-skisenter`) | ljoslandinfo.no/skisenter | partial | 2026-12-24 | levels read | one run red; copy made |
 | Macugnaga - Moro (`macugnaga-moro`) | macugnagamonterosaski.com/ | partial | 2026-12-24 | levels read | San Pietro and three short links red; copies made; one line open. CLOSED: the resort writes "CHIUSO - Sono in corso i lavori di ripristino della funivia, non è ancora disponibile una previsione di riapertura" (closed, the cable car is being repaired, no reopening date yet; read 2026-12-24) |
