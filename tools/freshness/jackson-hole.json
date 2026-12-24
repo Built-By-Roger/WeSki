@@ -2,18 +2,18 @@
  "id": "jackson-hole",
  "name": "Jackson Hole",
  "trail_map": {
-  "season": "2025-26",
+  "season": "2026-27",
   "year": null,
-  "source": "Jackson Hole trail map (skimap.org map 37233, painted panorama with label colours and no symbols), read from tiles. Green and blue labels as printed; black labels mean black or harder: black, or double black where OpenStreetMap rates the run double",
-  "url": null,
-  "skimap_area": "151",
-  "skimap_map": "37233",
-  "read_on": "2026-12-21"
+  "source": "Jackson Hole's 2026-27 winter trail map, linked on www.jacksonhole.com/maps/mountain-winter",
+  "url": "https://www.jacksonhole.com/maps/mountain-winter",
+  "skimap_area": null,
+  "skimap_map": null,
+  "read_on": "2026-12-24"
  },
  "feed": [],
  "ratings": {
-  "source": "Jackson Hole trail map (skimap.org map 37233, painted panorama with label colours and no symbols), read from tiles. Green and blue labels as printed; black labels mean black or harder: black, or double black where OpenStreetMap rates the run double",
-  "fetched": "2026-11-21"
+  "source": "Jackson Hole's own current trail list behind its map page (jacksonhole-prod.zaneray.com/api/trail-lift.json, 151 trails and 4 parks with green, blue, double blue, black and double black), read 2026-12-24; checked against the resort's 2026-27 winter trail map (linked on www.jacksonhole.com/maps/mount",
+  "fetched": "2026-12-24"
  },
  "osm": {
   "built": "2026-12-21"
@@ -26,8 +26,8 @@
   "source": "naip"
  },
  "hand_check": {
-  "date": "2026-12-21",
-  "note": "Rebuilt with 12-21 OSM; U.P. Connection split back off Tram Line as the trail map shows; Upper Werner's new top and Teewinot Face accepted; aerial moved Eagle's Rest and Wide Open"
+  "date": "2026-12-24",
+  "note": "#809, sections A to G on the live map"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

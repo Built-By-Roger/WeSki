@@ -14,6 +14,7 @@
  ],
  "skip_pois": [
   "Apres Vous Condominiums",
+  "Apres Vous Mountain",
   "Eagles Rest Condominiums",
   "Four Seasons I Condominiums",
   "Four Seasons II Condominiums",
@@ -54,11 +55,49 @@
    [-110.8409295, 43.5903366],
    "",
    "U.P. Connection"
+  ],
+  "129586595": [
+   [-110.845915, 43.595784],
+   "",
+   "Lower Gros Ventre"
+  ],
+  "318672172": [
+   [-110.833611, 43.604342],
+   "",
+   "Lower Moran"
+  ],
+  "1471473059": [
+   [-110.843587, 43.59734],
+   "",
+   "Lower Sundance"
   ]
  },
- "way_names_notes": {},
+ "way_names": {
+  "1289771246": "Wide Open"
+ },
+ "way_tags": {
+  "15778675": {
+   "aerialway:duration": "10"
+  },
+  "1125559595": {
+   "aerialway:duration": "5.2"
+  }
+ },
+ "way_tags_note": "2026-12-24: ride times from the resort's own pages (jacksonhole.com): the Tram 10 minutes; Sweetwater Gondola 2.3 minutes to the middle station and 7.5 to the top, so 5.2 for the upper section.",
+ "two_way_lifts": [
+  "15778675",
+  "1125559595",
+  "1528570923"
+ ],
+ "two_way_lifts_note": "2026-12-24: Aerial Tram: the resort's blog 'Tram Line Etiquette' (jacksonhole.com, 2020-01-04) says skiers and riders who change their minds 'are invited to take the tram back down', and the lift-ticket page sells Winter Sightseeing. Sweetwater Gondola, both sections: its own page says 'easy and safe uploading and downloading'. Bridger Gondola stays one way: no page of the resort says it carries people down in winter.",
+ "way_names_notes": {
+  "1289771246": "2026-12-24: the resort's 2026-27 trail map draws Wide Open from the top of the Teton chair along this line (dashed blue)."
+ },
  "split_ways_notes": {
-  "318672170": "2026-12-21: OSM (12-17) merged U.P. Connection into Tram Line; the resort's 2025-26 trail map (skimap 37233) still shows U.P. Connection as its own trail from Tram Line's foot to the Union Pass chair, so the way is cut at the old join (node 3250412982)."
+  "318672170": "2026-12-21: OSM (12-17) merged U.P. Connection into Tram Line; the resort's 2025-26 trail map (skimap 37233) still shows U.P. Connection as its own trail from Tram Line's foot to the Union Pass chair, so the way is cut at the old join (node 3250412982).",
+  "129586595": "2026-12-24: list and 2026-27 trail map show Gros Ventre as double blue above and Lower Gros Ventre as blue below the place where the blue line from Amphitheater joins.",
+  "318672172": "2026-12-24: list and 2026-27 trail map show Lower Moran as its own run below this junction.",
+  "1471473059": "2026-12-24: list and 2026-27 trail map show Lower Sundance as its own run below this junction."
  },
  "way_pts": {
   "318672158": {

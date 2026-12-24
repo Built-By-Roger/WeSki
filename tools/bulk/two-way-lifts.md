@@ -26,7 +26,7 @@ check, copy 06878038b9bd, and Mammoth (Panorama Gondola, both sections) with its
 | Kopaonik | Brzeće - Mali karaman 828223514 | not looked up yet |
 | Grindelwald | Firstbahn 25076686 | the pages read do not say it |
 | Grindelwald | Pfingsteggbahn 25076711 | timetable from May to October only; perhaps not running in winter at all |
-| Jackson Hole | Aerial Tram 15778675 | with the full check |
+| Jackson Hole | Bridger Gondola 15778727 | no page says it carries people down in winter (the tram and the Sweetwater Gondola do, see below) |
 | Kasprowy Wierch | cable car, lower section 32130859 | the operator's site refuses us |
 | Leukerbad | Leukerbad - Rinderhütte 23105983 | the resort's site refuses us |
 | Paganella | Baby Express 1252971902 | site not reachable from here |
@@ -230,3 +230,16 @@ All 3,080 trips between lift ends at each level, the gondola alone:
 - Black and expert: no trip more than 5 minutes longer. 52 and 19 trips ride down though a run is inside the level, because it is faster.
   One black trip, summit to the top of Chair 20, is 8 minutes shorter and ends on 127 m of South Park (a guess, one level harder), as on
   the live map before.
+
+## Jackson Hole (full check, #809, copy 60bd090a2cfb)
+
+The Aerial Tram and both sections of the Sweetwater Gondola carry people down; pages and dates are in the config. Compared
+with the same map without the two-way lifts, lift to lift, green to double black, today's router and v.1.3.0: no trip lost.
+
+- From the top of the tram a green or blue skier is now taken down by the tram instead of over 589 m of black (Rendezvous
+  Bowl), and a skier up to double blue too. These trips get up to 53 minutes longer (green, to Sublette) or 34 (blue, to
+  Sublette). That is what the resort itself offers.
+- From the top of the Sweetwater Gondola a green skier who wants to go to Thunder, Sublette or Marmot rides down and takes the
+  Bridger Gondola: 33 minutes longer, less blue ground, but about 1,200 m more on foot.
+- Asked of the controller as an exception: 22 green trips from the tops of Casper and Teton (only blue leads down there) ride
+  down the upper Sweetwater Gondola: 88 to 111 m more blue ground (168 m in v.1.3.0), and 22 minutes shorter.
