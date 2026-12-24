@@ -31,7 +31,7 @@ SPEED = {"tram": 8.0, "gondola": 5.0, "chair": 2.4, "carpet": 0.8, "surface": 2.
 FASTEST = {"tram": 12.5, "gondola": 8.0, "chair": 7.0, "surface": 5.0, "rope": 12.0, "train": 12.5, "funicular": 12.5}
 SLOWEST = 0.6
 FAST_CHAIR = 5.0
-WHOLE = {"gondola": (2.0, 6.1), "chair": (2.0, 6.1)}   # slowest and fastest for a lift put together from its pieces
+WHOLE = {"gondola": (2.0, 6.3), "chair": (2.0, 6.1)}   # slowest and fastest for a lift put together from its pieces
 
 
 def fits(kind, length, sec, style=None):
