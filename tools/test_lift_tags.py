@@ -60,6 +60,78 @@ class SummerRide(unittest.TestCase):
                   {"aerialway": "chair_lift", "name": "Maeyama Summer Lift"}):
             self.assertFalse(b.summer_ride(t), t)
 
+class RideTime(unittest.TestCase):
+    """#816: a cable car of 1.9 km took 3 seconds, because "00:03" was read as minutes and seconds."""
+    def t(self, kind, length, tag, **k):
+        x = {"name": "L", "kind": kind, "len": length, "tag": tag, "ends": ((0, 0), (length, 0)), **k}
+        self.warnings = b.ride_times([x])
+        return round(x["dur"])
+
+    def test_a_believable_time_is_taken(self):
+        for tag, s in (("7", 420), ("7.5", 450), ("8:30", 510)):
+            self.assertEqual((self.t("chair", 1200, tag), self.warnings), (s, []))
+
+    def test_hours_and_minutes(self):
+        self.assertEqual((self.t("tram", 1915, "00:03"), self.warnings), (180, []))
+        self.assertEqual(self.t("chair", 1279, "0:04:00"), 240)
+        self.assertEqual(self.t("gondola", 2289, "00:07:30"), 450)
+
+    def test_impossible_times_are_refused_with_a_warning(self):
+        for kind, length, tag in (("chair", 1070, "1"), ("gondola", 1686, "3"), ("surface", 604, "1"), ("tram", 3000, "3"),
+                                  ("surface", 757, "1000"), ("chair", 400, "15")):
+            self.assertEqual(self.t(kind, length, tag), round(length / b.SPEED[kind]), (kind, tag))
+            self.assertEqual(len(self.warnings), 1)
+
+    def test_a_refused_time_on_a_big_chair_gives_the_speed_of_a_big_chair(self):
+        self.assertEqual(self.t("chair", 1000, "1", seats=8), 200)
+        self.assertEqual(self.t("chair", 1000, None, seats=8), round(1000 / 2.4))
+
+    def test_no_time_or_nonsense_is_the_normal_speed(self):
+        for tag in (None, "", "fast", "0", "1:2:3:4"):
+            self.assertEqual((self.t("chair", 240, tag), self.warnings), (100, []), tag)
+
+    def test_an_express_carpet_is_a_carpet(self):
+        self.assertEqual(self.t("chair", 1000, None, name="Ajax Express"), 200)
+        self.assertEqual(self.t("carpet", 80, None, name="Polar Express"), 100)
+
+    def test_fast_rope_tows_and_slow_carpets(self):
+        self.assertEqual(self.t("surface", 192, "0:30", style="rope"), 30)
+        self.assertEqual(self.t("carpet", 33, "1"), 60)
+
+    def test_our_own_time_from_the_config_stands(self):
+        self.assertEqual((self.t("gondola", 4292, "8.5", ours=True), self.warnings), (510, []))
+
+
+class WholeRide(unittest.TestCase):
+    """#816: a lift mapped in pieces, each with the time of the whole ride (Banff's gondola: 12.4 minutes, three times)."""
+    def lift(self, name, a, z, tag, kind="gondola", **k):
+        return {"name": name, "kind": kind, "len": z - a, "tag": tag, "ends": ((a, 0), (z, 0)), **k}
+
+    def run_it(self, *lifts):
+        b.ride_times(lifts)
+        return [round(x["dur"]) for x in lifts]
+
+    def test_pieces_share_the_time_by_length(self):
+        self.assertEqual(self.run_it(self.lift("Gondola I", 0, 1000, "15"), self.lift("Gondola II", 1000, 3000, "15")), [300, 600])
+        self.assertEqual(self.run_it(self.lift("G", 0, 1000, "15"), self.lift("G", 1000, 2000, "15"), self.lift("G", 2000, 3000, "15")), [300] * 3)
+
+    def test_a_short_end_piece(self):
+        self.assertEqual(self.run_it(self.lift("G", 0, 1470, "8"), self.lift("G", 1470, 1500, "8")), [470, 10])
+
+    def test_a_gondola_named_after_its_stations(self):
+        self.assertEqual(self.run_it(self.lift("Bansko-Chalin", 0, 3000, "26"), self.lift("Chalin-Polyana", 3000, 6000, "26")), [780, 780])
+        self.assertEqual(self.run_it(self.lift("Alm", 0, 900, "10", "chair"), self.lift("Joch", 900, 1800, "10", "chair")), [600, 600])
+
+    def test_sections_with_their_own_times_stay(self):
+        for other, dur in ((self.lift("G 2", 1000, 3000, "14"), 840), (self.lift("G 2", 1100, 3000, "15"), 900),
+                           (self.lift("G 2", 1000, 3000, "15", "chair"), 900), (self.lift("G 2", 1000, 3000, "15", ours=True), 900)):
+            self.assertEqual(self.run_it(self.lift("G 1", 0, 1000, "15"), other), [900, dur])
+        self.assertEqual(self.run_it(self.lift("G 1", 0, 700, "12", "chair"), self.lift("G 2", 700, 1400, "12", "chair")), [720, 720])
+        self.assertEqual(self.run_it(self.lift("G 1", 0, 1900, "6:30"), self.lift("G 2", 1900, 3800, "6:30")), [390, 390])
+
+    def test_twin_tows_side_by_side_each_take_the_whole_time(self):
+        self.assertEqual(self.run_it(self.lift("Tow 1", 0, 700, "5", "surface"), self.lift("Tow 2", 0, 700, "5", "surface")), [300, 300])
+
 
 if __name__ == "__main__":
     unittest.main()
