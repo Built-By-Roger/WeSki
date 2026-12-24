@@ -1249,10 +1249,22 @@ from the steepest down.
   easy, one of them without a guess mark), `sam-hakusan-ichirino`, `rldal-skisenter`, `trafoi`. From the resort's text only, still a guess:
   `pontechianale`.
 - **Read, live is right:** `kyowa-snow-park`, `winterwelt-rehefeld`, `zoblen-schattwald` (typed list, partial).
-- **No source we may read; one level harder as a guess** (green with 25 % or more over 50 m, blue over 27°): heutal, unterberg,
-  liftanlagen-oberwilhams, les-entremonts, mount-lyford-alpine, groeck-speiereck, oi-qaragai, resort-sichuan-4bed4a, base-chunkurchak, polytech,
-  amihari-onsen, wakasa-hyonosen, altay-alps, stavtjorn, sunnmrsalpane, tanay, gausta-skisenter. At Heutal, Les Entremonts, Chunkurchak and
-  Altay Alps a lift thereby loses its only easy way.
+- **No source we may read; one level harder as a guess:** heutal (1025470222 only), unterberg, liftanlagen-oberwilhams, mount-lyford-alpine,
+  groeck-speiereck, oi-qaragai, resort-sichuan-4bed4a, polytech, amihari-onsen, wakasa-hyonosen, stavtjorn, sunnmrsalpane, tanay, gausta-skisenter.
+  Limits: green over 20°, blue over 27° on the steepest 30 m, by 2° or more; or the limits for green in `steep-missed-ne2.md`. Großeck is only
+  0.3° over; it was raised because the run may be part of red 1b.
+- **A guess made from steepness alone never closes the only easy way.** One exception: 30° or more on the steepest 30 m is raised even then,
+  because an easy direction down that is the worse error.
+- **Left easy for that reason, read these first when a source turns up:**
+
+  | Mountain | Way | Length | Shown | Steepest 30 m | Only easy way of |
+  | --- | --- | --- | --- | --- | --- |
+  | `heutal` | 419948913 | 1,118 m | blue | 28.4° | Wildalmlift, Gimplinglift |
+  | `les-entremonts` | 204768478 | 349 m | blue | 27.9° | Prés |
+  | `base-chunkurchak` | 322495809 | 265 m | green | 24.3° | Yellow |
+  | `altay-alps` | 542759155 | 223 m | green | 22.5° | Старт to Карусель 1 |
+  | `altay-alps` | 542759161 | 744 m | green | 21.8° | Карусель 2 to Карусель 1 |
+
 - **For the rebuild:** Røldal: cut 543781547 at the junction at 960 m (above red, below green; the live copy has the cut). Ichirino: cut
   452826534 just after its second crossing under the gondola (above red, below green). Trafoi: 244924533 from the branch down. Valdres
   (`valdres-alpinsenter`): lift 665147909 is Fjellstølheisen (aurdal.no).
