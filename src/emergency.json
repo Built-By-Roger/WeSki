@@ -2776,7 +2776,11 @@
   },
   "ishiuchi-maruyama": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 25-783-2177",
+   "tel": "+81257832177",
+   "label": "Ishiuchi Maruyama Patrol Center",
+   "source": "https://ishiuchi.or.jp/winter/wp/wp-content/uploads/2025/12/25-26_ysl%EF%BC%86ishiuchi_%E3%83%9E%E3%83%83%E3%83%97.pdf",
+   "checked": "2026-12-25"
   },
   "iso-syote": {
    "country": "FI",
