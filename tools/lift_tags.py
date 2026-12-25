@@ -31,7 +31,7 @@ SPEED = {"tram": 8.0, "gondola": 5.0, "chair": 2.4, "carpet": 0.8, "surface": 2.
 FASTEST = {"tram": 12.5, "gondola": 8.0, "chair": 7.0, "surface": 5.0, "rope": 12.0, "train": 12.5, "funicular": 12.5}
 SLOWEST = 0.6
 FAST_CHAIR = 5.0
-FAST_NAME = re.compile(r"xpress|\bhi(gh)?[- ]?speed\b", re.I)   # a chair whose own name says that it is fast (#841)
+FAST_NAME = re.compile(r"xpress|ekspress|\bexpres\b|\bhi(gh)?[- ]?speed\b|高速", re.I)   # a chair whose own name says that it is fast (#841)
 WHOLE = {"gondola": (2.0, 6.3), "chair": (2.0, 6.1)}   # slowest and fastest for a lift put together from its pieces
 
 
@@ -96,9 +96,10 @@ def ride_times(lifts):
         refused = x["dur"] > 0
         if refused:
             out.append(f"lift {x['name']}: a ride time of {x['tag']} would be {x['len'] / x['dur']:.2g} m/s over {x['len']:.0f} m, left out")
-        # a chair with six or more seats that has a time at all is a fast one; so is an "Express", unless it is a carpet, and a
-        # chair OpenStreetMap or our config calls detachable (#841). The number of seats alone says nothing: many quads are slow
-        fast = ("Express" in x["name"] and x["kind"] != "carpet"
-                or x["kind"] == "chair" and (x.get("detach") or FAST_NAME.search(x["name"]) or refused and x.get("seats", 0) >= 6))
+        # fast (#841): a chair OpenStreetMap or our config calls detachable, or named an express; else one with six or more seats that
+        # has a time at all. detach False ("no" in the config) keeps a chair slow whatever its name says. The number of seats alone
+        # says nothing: many quads are slow
+        d = x.get("detach")
+        fast = x["kind"] == "chair" and d is not False and (d or FAST_NAME.search(x["name"]) or refused and x.get("seats", 0) >= 6)
         x["dur"] = x["len"] / (FAST_CHAIR if fast else SPEED[x["kind"]])
     return out

@@ -22,7 +22,7 @@ def slow_chairs(resort, config):
         tags = config.get("way_tags", {}).get(str(l.get("osm")), {})
         if (l["kind"] == "chair" and not l.get("hide") and l["dur"] > 0 and l["len"] / l["dur"] <= SPEED
                 and (l.get("detach") or (l.get("seats") or 0) >= SEATS and l["len"] > LENGTH)
-                and "aerialway:duration" not in tags and tags.get("aerialway:detachable") != "yes"):
+                and "aerialway:duration" not in tags and "aerialway:detachable" not in tags):
             out.append(l)
     return out
 
@@ -55,7 +55,7 @@ def main(args):
                   f"{l['dur'] / 60:.1f} min, {l['len'] / l['dur']:.1f} m/s{', marked detachable' if l.get('detach') else ''} |" for a, _, _, r, found in rows if a == away for l in found]
     if "--write" in args:
         head = "# Chairlifts that are probably shown too slow (#841)\n\nMade by `python3 tools/slow_chairs.py --write`: do not edit by hand. " \
-               "A chair leaves the list when its ride time, or the word detachable, stands in the mountain's config with its source.\n\n"
+               "A chair leaves the list when its ride time, or whether it is detachable, stands in the mountain's config with its source.\n\n"
         with open(f"{ROOT}/tools/bulk/slow-chairs.md", "w") as f:
             f.write(head + "\n".join(lines) + "\n")
         print(lines[0])

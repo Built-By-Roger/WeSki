@@ -27,6 +27,7 @@ class SlowChairs(unittest.TestCase):
     def test_a_source_in_the_config_settles_it(self):
         self.assertFalse(self.found(chair(), {"aerialway:duration": "8.3"}))
         self.assertFalse(self.found(chair(), {"aerialway:detachable": "yes"}))
+        self.assertFalse(self.found(chair(detach=True), {"aerialway:detachable": "no"}))   # kept slow on purpose
         self.assertTrue(self.found(chair(), {"aerialway:occupancy": "4"}))
 
     def test_the_order_comes_from_its_own_table(self):

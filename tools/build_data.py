@@ -545,7 +545,7 @@ def main():
         timed.append({"name": name, "kind": kind, "len": line.length, "ends": (pts[0], pts[-1]), "seats": seats,
                       "style": SURFACE_STYLE.get(t["aerialway"]), "tag": t.get("aerialway:duration"),
                       "ours": "aerialway:duration" in cfg.get("way_tags", {}).get(str(wid), {}),
-                      "detach": t.get("aerialway:detachable") == "yes"})
+                      "detach": {"yes": True, "no": False}.get(t.get("aerialway:detachable"))})
     for w in ride_times(timed):
         print("  WARNING", w)
     for L, x in zip(lift_out, timed):

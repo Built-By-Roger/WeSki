@@ -142,6 +142,12 @@ question+="..."`, and in the row. Never make a rating easier, and never hide a n
     `graph.json` when the graph is not inside, and `terrain.bin`). It lists every run whose top could be reached from the
     lifts before and cannot now, by level and uphill setting. The trips between lifts can all work and a run still be cut
     off (Sasquatch Mountain, 2026-12-23). A lost run needs its real way, or a word to the controller why it is right.
+    When a ride time, a join, a level or a line changed, compare the trips too:
+    `node tools/compare_trips.mjs <folder of the live map> <folder of the new map>`, and once more with
+    `--app <folder of the last release>` (`git worktree add <folder> v1.3.0`). It asks from every lift top and every lift
+    bottom: a count from the tops alone missed most trips that a faster chair leads over harder runs (#841). A trip with
+    more ground above the skier's level and none of a harder kind going away is not accepted: leave the chair that causes
+    it as it is live, with a row in `rebuild-queue.md`. Trips over 5 minutes longer need a reason (less hard ground, less climbing).
 11. **Mountain card:** the pipeline makes it. If the card says "no mountain card", run
     `node tools/mountain_cards.mjs <id>`. If the map did not change, revert the card diff, but keep a new card when
     the old one showed other counts than the map (Park City).

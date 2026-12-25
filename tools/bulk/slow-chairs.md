@@ -1,6 +1,6 @@
 # Chairlifts that are probably shown too slow (#841)
 
-Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair leaves the list when its ride time, or the word detachable, stands in the mountain's config with its source.
+Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair leaves the list when its ride time, or whether it is detachable, stands in the mountain's config with its source.
 
 1346 maps looked at, 435 with 928 chairs to look at.
 
