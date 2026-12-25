@@ -6073,7 +6073,11 @@
   },
   "tomamu": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 167-58-1220",
+   "tel": "+81167581220",
+   "label": "Hoshino Resorts Tomamu Ski Area emergency number",
+   "source": "https://www.snowtomamu.jp/assets/ski/pdf/w3w-01-en.pdf",
+   "checked": "2026-12-25"
   },
   "torgnon": {
    "country": "IT",
