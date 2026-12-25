@@ -468,5 +468,11 @@
    "len": 2487,
    "why": "2026-12-20: put back to the live map's line. A later OpenStreetMap edit moved it up to 31 m, and the aerial photo did not support the move (photo-cut score did not rise by 0.05; line_checks moves)"
   }
- }
+ },
+ "way_tags": {
+  "49962026": {
+   "aerialway:duration": "5.58"
+  }
+ },
+ "way_tags_note": "The resort's own feed (mtnpowder.com resortId 80, read 2026-12-25) calls Green Valley a \"High-Speed Quad\"; it gives no ride times, and a chair of its length needs about 2.7 minutes. It is kept at the time shown today on purpose: with the shorter one, one blue trip (Green Valley bottom to the gondola's top) has 18 m more black ground (tools/bulk/rebuild-queue.md, row 978)."
 }
