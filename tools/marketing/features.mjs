@@ -12,7 +12,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, mkdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
-import { CSS, endCard, endAnim, encode, captionCredits, saveCaptions, FPS, W, H, SCALE, SAFE_OUTLINE, safeWatch } from './social.mjs';
+import { CSS, endCard, endAnim, encode, captionCredits, saveCaptions, FPS, W, H, SCALE, SAFE_OUTLINE, safeWatch, loadTermsV } from './social.mjs';
 import { crewInit } from './crew.mjs';
 import { Geo } from '../../src/geo.js';
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -20,7 +20,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const ORIGIN = process.env.SHOTS_ORIGIN || 'http://localhost:5311';
 const LIVE = process.env.SHOTS_LIVE || 'https://skiwithme.cjmcg10.workers.dev';
 const index = JSON.parse(readFileSync('public/data/index.json', 'utf8'));
-const termsV = readFileSync('src/main.js', 'utf8').match(/TERMS_V = '([^']+)'/)[1];
+const termsV = loadTermsV(ORIGIN);   // the filmed app's own terms version (see social.mjs)
 const fr = (s) => Math.round(s * FPS);
 const END = 4;          // the end card, in seconds
 const SOFT = 30;        // frames over which the app fades into the end card

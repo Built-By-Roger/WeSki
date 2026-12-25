@@ -130,8 +130,14 @@ function loadIndex() {
   }
   return { index: _index, byId: _byId };
 }
-function loadTermsV() {
-  if (!_termsV) _termsV = readFileSync('src/main.js', 'utf8').match(/TERMS_V = '([^']+)'/)[1];
+/** The terms version of the app being filmed (SHOTS_ORIGIN), so its terms screen stays away: the dev server's own
+ *  src/main.js when it serves one (the app at another version than this branch, e.g. the live release), else ours. */
+export function loadTermsV(origin = ORIGIN) {
+  if (!_termsV) {
+    const served = spawnSync('curl', ['-s', '--max-time', '20', '-A', 'weski-build', `${origin}/src/main.js`], { encoding: 'utf8', maxBuffer: 64 << 20 });
+    const m = /TERMS_V = '([^']+)'/.exec(served.status === 0 ? served.stdout : '') || /TERMS_V = '([^']+)'/.exec(readFileSync('src/main.js', 'utf8'));
+    _termsV = m[1];
+  }
   return _termsV;
 }
 function loadAssets() {
@@ -993,7 +999,7 @@ function captionText(job) {
   }
   if (job.kind === 'flyover') {
     const s = job.stats;
-    return `${s.name} from the air: ${s.total} runs, ${s.lifts} lifts and ${s.vert} ft of vertical, every run coloured by its rating. What's your favourite run here? 👇\n`
+    return `${s.name} from the air: ${s.total} runs, ${s.lifts} lifts and ${s.vert} ft of vertical on our map, every run coloured by its rating. What's your favourite run here? 👇\n`
       + 'Explore every run in 3D, then ski it with SkiWithMe: track yourself, your friends and your ski stats live on the map, with the mountain weather and directions to any run. '
       + `The map, tracking and stats are free; directions and creating a group come with a SkiWithMe Pass. Link in bio.\n#skiing #snowboarding #${tagOf(s.name)} #skitok #${tagOf(s.region)}skiing`;
   }
@@ -1002,7 +1008,7 @@ function captionText(job) {
       + 'Every mountain in 3D, plus live tracking of you, your crew and your ski stats, free in SkiWithMe. Link in bio.\n'
       + `#skiing #guessthemountain #skitok #snowboarding`;
   }
-  return `Story (the reveal of yesterday's guess): the answer is ${job.resort.name}. Add a link sticker to the app.`;
+  return `Story only, post it at the same time as the guess: the answer is ${job.resort.name}. Add a link sticker to the app.`;
 }
 
 /** Adds videos' captions to the out folder without losing the ones already there (social.mjs and features.mjs share one
