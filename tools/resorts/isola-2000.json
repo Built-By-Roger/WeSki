@@ -64,5 +64,7 @@
    "Louveteau"
   ]
  },
- "split_ways_note": "OpenStreetMap's Louveteau (way 23100153) runs from the Grande Combe drag bottom down past the Belvédère drag top and on west; the resort's printed map (V10 2023-24, reprinted in the 2026-27 guide) labels the stretch from the Grande Combe bottom to the Belvédère top 'levant' (green) and only the part below the Belvédère top 'louveteau' (green). Split at the Belvédère top (read 2026-12-22)"
+ "split_ways_note": "OpenStreetMap's Louveteau (way 23100153) runs from the Grande Combe drag bottom down past the Belvédère drag top and on west; the resort's printed map (V10 2023-24, reprinted in the 2026-27 guide) labels the stretch from the Grande Combe bottom to the Belvédère top 'levant' (green) and only the part below the Belvédère top 'louveteau' (green). Split at the Belvédère top (read 2026-12-22)",
+ "way_tags": {"23079742": {"aerialway:detachable": "yes"}, "23079473": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Valette, Combe Grosse: detachable chairs on the resort's own lift bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=isola-2000&lang=fr, type DETACHABLE_CHAIRLIFT, read 2026-12-25); no ride time given"
 }

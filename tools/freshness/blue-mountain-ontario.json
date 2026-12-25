@@ -32,8 +32,8 @@
   "source": null
  },
  "hand_check": {
-  "date": "2026-12-22",
-  "note": "feed unchanged; 55 rated runs agree with the printed map; Hell's Half Acre added (map); Burner drawn approximately; 6 glade areas and Yahoo Trail not drawn (labels only); North Rope, Road Runner and an extra carpet left out (not the resort's); 11 of 11 lifts; no aerial source for Canada"
+  "date": "2026-12-25",
+  "note": "feed unchanged; 55 rated runs agree with the printed map; Hell's Half Acre added (map); Burner drawn approximately; 6 glade areas and Yahoo Trail not drawn (labels only); North Rope, Road Runner and an extra carpet left out (not the resort's); 11 of 11 lifts; no aerial source for Canada; again 2026-12-25 (#837): feed, joins, lifts, patrol number"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

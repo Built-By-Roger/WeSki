@@ -71,5 +71,7 @@
    "end": true,
    "why": "its onward runs (Slalom, Dujon 5) all start on the lift's line 33 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "way_tags": {"82757616": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Plomb du Cantal: detachable chair on the resort's own lift bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=le-lioran&lang=fr, type DETACHABLE_CHAIRLIFT, read 2026-12-25); no ride time given"
 }

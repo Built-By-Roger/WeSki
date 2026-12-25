@@ -158,5 +158,7 @@
  ],
  "drop_ways": {
   "1457172569": "2026-12-20: a 193 m second branch of the old-named Petite Caste, ending on the hidden 'Piste ancienne verte'; the 2026-27 piste map draws Petite Caste as one line down to the bottom of the Évettes chair (ways 1457172568 and 1457175185)"
- }
+ },
+ "way_tags": {"23235519": {"aerialway:detachable": "yes"}, "32951506": {"aerialway:detachable": "yes"}, "31424400": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Bisanne, Cernix, Mont Rond: detachable chairs on the resort's own lift bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=espace-diamant&lang=fr, type DETACHABLE_CHAIRLIFT, read 2026-12-25); no ride time given"
 }

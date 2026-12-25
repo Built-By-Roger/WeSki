@@ -96,5 +96,7 @@
  "one_way_lifts_note": "OpenStreetMap has them as two-way. Escondus, Peyrol, Fontbonne: no people on foot (Vars's lift table 2026-27, read 2026-12-25). Clos du Vallon R2: up only on Risoul's walkers' winter plan (read 2026-12-25). Razis R7, Pré du Bois R8, Mélézet R4, Peyrefolle R6, Télépulsé R1: no page of the resort says people ride down.",
  "way_names": {
   "22935313": "Chemin des Ecureuils"
- }
+ },
+ "way_tags": {"21103728": {"aerialway:detachable": "yes"}, "21103726": {"aerialway:detachable": "yes"}, "21103725": {"aerialway:detachable": "yes"}, "1021425081": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Mayt V5, Peyrol V16, Sainte-Marie V18, Vars Speed Master: detachable chairs on the resort's own lift bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=vars&lang=fr, type DETACHABLE_CHAIRLIFT, read 2026-12-25); no ride time given"
 }

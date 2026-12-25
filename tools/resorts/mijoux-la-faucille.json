@@ -35,5 +35,7 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_tags": {"30731278": {"aerialway:detachable": "yes"}, "30730622": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Valmijoux, Mont-Rond: detachable chairs on the resort's own lift bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=monts-jura&lang=fr, type DETACHABLE_CHAIRLIFT, read 2026-12-25); Mont-Rond is \"TSCD Montrond\" there, a detachable lift with chairs and cabins; no ride time given"
 }

@@ -44,5 +44,7 @@
   "454070896": "第4ペア",
   "454070894": "第5ペア"
  },
- "lift_names_source": "the resort's lift list with type and length (koumi.chateraiseski.jp/trails/), read 2026-12-24"
+ "lift_names_source": "the resort's lift list with type and length (koumi.chateraiseski.jp/trails/), read 2026-12-24",
+ "way_tags": {"454070893": {"aerialway:duration": "3:45"}, "454070897": {"aerialway:duration": "5:23"}, "454070894": {"aerialway:duration": "5:15"}, "454070895": {"aerialway:duration": "4:08"}, "454070896": {"aerialway:duration": "4:40"}},
+ "way_tags_note": "length of our line at the speed in the resort's own lift table (https://koumi.chateraiseski.jp/trails/, read 2026-12-25): the high-speed quad 4 m/s ('5～6分'), the pair chairs 2 m/s"
 }

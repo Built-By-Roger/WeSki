@@ -57,5 +57,7 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_tags": {"30286605": {"aerialway:duration": "8:00"}, "37132695": {"aerialway:duration": "3:06"}, "42438171": {"aerialway:duration": "6:35"}, "42445778": {"aerialway:duration": "3:16"}, "42445779": {"aerialway:duration": "4:54"}, "42445782": {"aerialway:duration": "1:48"}, "107041756": {"aerialway:duration": "2:31"}, "702183347": {"aerialway:duration": "7:06"}, "1360625135": {"aerialway:duration": "5:34"}, "30286316": {"aerialway:duration": "2:16"}, "30286590": {"aerialway:duration": "6:27"}, "47099328": {"aerialway:duration": "1:44"}, "94364347": {"aerialway:duration": "8:53"}, "94364355": {"aerialway:duration": "5:08"}, "94364358": {"aerialway:duration": "1:02"}, "908011728": {"aerialway:duration": "5:02"}, "39823167": {"aerialway:duration": "5:21"}, "42445774": {"aerialway:duration": "2:42"}, "42445776": {"aerialway:duration": "2:06"}, "42445777": {"aerialway:duration": "2:15"}, "42445781": {"aerialway:duration": "3:59"}, "50840884": {"aerialway:duration": "5:11"}, "50844355": {"aerialway:duration": "2:52"}},
+ "way_tags_note": "the ride time ('Tempo risalita') of every lift in the ski area's own table (https://www.ski.it/it/live/impianti-aperti, read 2026-12-25)"
 }
