@@ -2596,7 +2596,11 @@
   },
   "hintertuxer-gletscher": {
    "country": "AT",
-   "checked": "2026-12-13"
+   "checked": "2026-12-25",
+   "phone": "144",
+   "tel": "144",
+   "label": "Emergency number (on the resort's trail map)",
+   "source": "https://www.hintertuxergletscher.at/uploads/tx_bh/7024/pano_gletscher_2026-27_mitlegende.pdf"
   },
   "hirmentaz-les-haberes": {
    "country": "FR",
@@ -2776,7 +2780,11 @@
   },
   "isola-2000": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "checked": "2026-12-25",
+   "phone": "+33 4 97 22 22 22",
+   "tel": "+33497222222",
+   "label": "Mountain rescue (Secours en montagne)",
+   "source": "https://isola2000.com/wp-content/uploads/2026/12/guide-pratique-hiver-web.pdf#page=55"
   },
   "itoigawa-seaside-valley": {
    "country": "JP",

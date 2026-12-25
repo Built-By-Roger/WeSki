@@ -64,5 +64,33 @@
    "end": true,
    "why": "its only onward run (Ramsmoos) starts on the lift's line 91 m before the end wheel; read from the lines only, not from the resort's map"
   }
+ },
+ "way_names": {
+  "1328584169": "Eisbruch",
+  "4388480": "Kaserer 2",
+  "1459379401": "Kaserer 2",
+  "97871932": "Kaserer 2",
+  "4388484": "Durchstich",
+  "1328584170": "Buggelpiste",
+  "28523419": "Olperer innen",
+  "8143546": "Waldabfahrt",
+  "796573638": "Lärmstange",
+  "1136727114": "Lärmstange",
+  "1574928491": "Lärmstange",
+  "1574928492": "Lärmstange"
+ },
+ "way_names_notes": {
+  "1328584169": "the resort's trail map 2026/27, numbers and names of its legend",
+  "4388480": "the resort's trail map 2026/27, numbers and names of its legend",
+  "1459379401": "the resort's trail map 2026/27, numbers and names of its legend",
+  "97871932": "the resort's trail map 2026/27, numbers and names of its legend",
+  "4388484": "the resort's trail map 2026/27, numbers and names of its legend",
+  "1328584170": "the resort's trail map 2026/27, numbers and names of its legend",
+  "28523419": "the resort's trail map 2026/27, numbers and names of its legend",
+  "8143546": "the resort's trail map 2026/27, numbers and names of its legend",
+  "796573638": "the resort's trail map 2026/27, numbers and names of its legend",
+  "1136727114": "the resort's trail map 2026/27, numbers and names of its legend",
+  "1574928491": "the resort's trail map 2026/27, numbers and names of its legend",
+  "1574928492": "the resort's trail map 2026/27, numbers and names of its legend"
  }
 }
