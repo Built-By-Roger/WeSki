@@ -84,11 +84,17 @@
   "1105237472": "Campo Scuola Costa",
   "1105237476": "Primi Passi Fondo Grande",
   "182261362": "Rainer",
-  "182261367": "Plaut - Bus de la Nef"
+  "182261367": "Plaut - Bus de la Nef",
+  "96887653": "Panoramica",
+  "96883651": "Larici",
+  "96883647": "Fiorentini"
  },
  "way_names_notes": {
   "2026-12-22": "names from the resort's 2026 trail map (skimap.org 49857) and the Alpe Cimbra piste list, matched by OpenStreetMap's refs: Rives Rosso ref 26 is Val delle Lanze (26) and its lower piece ref 25b the Skiweg Costa d'Agra (25b), 26b is Val delle Lanze facile, Dosso del gallo ref 28 is Coston (28), Larici's ref-31 piece is Coston - Fiorentini (31), Cima Spill ref 15 is Fondo Piccolo 4 (15), Mazinga Park 18b is Mazinga Snowpark, Baby Costa is Campo Scuola Costa (2b, beside the Baby Costa carpet), Campo Scuola Fondo Grande is Primi Passi Fondo Grande (7b, beside the carpet of that name)",
-  "2026-12-22 Plaut": "unnamed ways 182261362 (from the Plaut chair top down to Fondo Piccolo, Variante Rainer branching off it, intermediate) and 182261367 (from Plaut to the Passo Coe base, easy) are the 2026 trail map's 21 Rainer (red) and 23b Plaut - Bus de la Nef (blue)"
+  "2026-12-22 Plaut": "unnamed ways 182261362 (from the Plaut chair top down to Fondo Piccolo, Variante Rainer branching off it, intermediate) and 182261367 (from Plaut to the Passo Coe base, easy) are the 2026 trail map's 21 Rainer (red) and 23b Plaut - Bus de la Nef (blue)",
+  "96887653": "numbers 9, 29 Larici and 30 Fiorentini on the resort's 2026 map and list, read 2026-12-25; OpenStreetMap has the last two the other way round",
+  "96883651": "numbers 9, 29 Larici and 30 Fiorentini on the resort's 2026 map and list, read 2026-12-25; OpenStreetMap has the last two the other way round",
+  "96883647": "numbers 9, 29 Larici and 30 Fiorentini on the resort's 2026 map and list, read 2026-12-25; OpenStreetMap has the last two the other way round"
  },
  "skip_pois": [
   "Ispezione tunnel",
