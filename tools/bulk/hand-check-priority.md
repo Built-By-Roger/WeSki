@@ -1395,7 +1395,7 @@ writes down name, colour or symbol and how sure they are; then it is compared wi
 
 | Mountain | Map read | Runs read | Result |
 | --- | --- | --- | --- |
-| Orcières Merlette (`orcieres-merlette-1850`) | not read: the 2026-27 map lies on woody.cloudly.space, which gives no usable robots.txt | - | not compared |
+| Orcières Merlette (`orcieres-merlette`) | not read: the 2026-27 map lies on woody.cloudly.space, which gives no usable robots.txt | - | not compared |
 | Arêches Beaufort (`areches-beaufort`) | 2026-27, own site | 37 | all agree |
 | Auron (`auron`) | 2026-27, own site | 40 | all agree; Colombier (red) wrongly said "not named on the resort's trail list": copy made |
 | Canaan Valley (`canaan-valley-west-virginia-231b2f`) | 2026, own site | 27 | all with a symbol agree; dashed lines have no symbol, so Meadow 2 (two lines), The Glades and Lower "C" Lift Line stay black with a guess mark: copy made |
@@ -1405,3 +1405,17 @@ writes down name, colour or symbol and how sure they are; then it is compared wi
 | Superbagnères (`superbagneres`) | 2026-27, own site | 28 | all agree |
 | Pra-Loup (`pra-loup-1600`) | 2026-27, own site | 50 | all agree |
 | Super-Besse and Le Mont-Dore (`super-besse`) | 2025-26 and February 2026, own site | 70 | all agree |
+| Levi (`levin-hiihtokeskus-levi`) | 2026-27, own site | 43 | all agree |
+| Big White (`big-white`) | 2026-27, own site | 112 names, 94 with a colour | all agree or are harder on ours; 17 glades and areas have no symbol on the map |
+| Kelly Canyon (`kelly-canyon`) | January 2026, own site | 47 | all agree or are harder on ours |
+| Deer Mountain Village (`deer-mountain-village`) | 2023, still the one on the own site | 56 | all agree |
+| Piani di Bobbio-Valtorta (`piani-di-bobbio-valtorta-skiarea`) | 2022, still the one on the own site | 17 | all agree |
+| Balderschwang (`balderschwang-hochschelpen-riedberger-ho`) | November 2022, on the home page | 17 numbers | all agree; 16 and 17 are numbered differently on ours |
+| Domobianca (`domobianca`) | 2026-27 map and typed list with levels, own site | 24 | none too easy; black Lavancale bis and Moncucco are not on our map |
+| Monte Pora (`monte-pora`) | typed list with levels, own site | 24 | none too easy; Stradina del Vareno is not in the list any more, so it gets a guess mark: copy made |
+
+Not read, because the resort's site or the place where its map lies is closed to us (2026-12-25): Kimberley (www.skikimberley.com
+names us in its robots.txt; the same resort's address without www does not, but a no from the resort counts for both), Titus and
+China Peak (map on static.wixstatic.com), Thredbo (map on cdn.thredbo.com.au), Bolsterlang (list from Intermaps), Tarvisio,
+Zieleniec, Gore, Belleayre, Colere, Waterville Valley, Sansicario, Crévacol, Seven Springs. No map or list with levels found on
+the own site: Tschiertschen, Nevis Range.
