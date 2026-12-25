@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": "2026-12-22",
-  "note": "snow report (2026-12-21) and trail map (2026-11-12): 0 different, 19 of 19 lifts; La Canal drawn; Benasque gondola hidden until it opens 2027-01-18; Telesilla Ampriu hidden"
+  "date": "2026-12-25",
+  "note": "#837"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
