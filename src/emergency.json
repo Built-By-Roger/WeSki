@@ -5737,11 +5737,19 @@
   },
   "sun-valley-bald-mountain": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "208-622-6262",
+   "tel": "+12086226262",
+   "label": "Sun Valley Ski Patrol",
+   "source": "https://www.sunvalley.com/the-mountain/mountain-safety",
+   "checked": "2026-12-25"
   },
   "sun-valley-dollar-mountain": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "208-622-6262",
+   "tel": "+12086226262",
+   "label": "Sun Valley Ski Patrol",
+   "source": "https://www.sunvalley.com/the-mountain/mountain-safety",
+   "checked": "2026-12-25"
   },
   "sunburst": {
    "country": "US",

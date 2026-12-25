@@ -1395,7 +1395,7 @@ Ratings, joins, lifts, missing and doubled runs and two-way lifts, each against 
 
 | # | Mountain | Runs | Lifts | Result |
 | --- | --- | --- | --- | --- |
-| 1 | Sun Valley - Bald Mountain (`sun-valley-bald-mountain`) | 101 | 12 | to do |
+| 1 | Sun Valley - Bald Mountain (`sun-valley-bald-mountain`) | 101 | 12 | 2026-12-25: copy b270467cc5f9 (base 1d9d5acc0b2a): 2 runs one level easier (list, map and second reader), 3 ride times, 1 run out of bounds hidden, patrol number; row 929 |
 | 2 | Snowbasin (`snowbasin`) | 138 | 13 | to do |
 | 3 | Brighton (`brighton`) | 63 | 8 | to do |
 | 4 | Mt. Bachelor (`mt-bachelor`) | 106 | 15 | to do |
