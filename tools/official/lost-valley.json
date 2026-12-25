@@ -10,7 +10,7 @@
   "Chipmunk": 0,
   "Coyote": 2,
   "Coyote Crosscut": 2,
-  "Deer Run": 0,
+  "Deer Run": 1,
   "Fisher": 2,
   "Foxhole": 0,
   "Logging Trail": 1,
@@ -23,5 +23,15 @@
   "Raccoon": 2,
   "Squirrel Run": 0
  },
- "blue_black": []
+ "blue_black": [],
+ "changes": [
+  {
+   "run": "Deer Run",
+   "from": 0,
+   "to": 1,
+   "source": "https://www.lostvalleyski.com/trails-conditions/: listed under 'Intermediate Terrain' (blue square) with Pine Grove and Big Buck, read 2026-12-25",
+   "date": "2026-12-25",
+   "method": "list"
+  }
+ ]
 }

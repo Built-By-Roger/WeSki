@@ -12,9 +12,20 @@
   "Star Thistle": 1,
   "Stinking Benjamin": 1,
   "Sweet Cicely": 0,
-  "White Trillium": 1,
+  "White Trillium": 2,
   "Wild Grape": 2,
   "Yellow Rocket": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "changes": [
+  {
+   "run": "White Trillium",
+   "from": 1,
+   "to": 2,
+   "source": "https://www.thehomesteadresort.com/play/winter-activities/printable-snow-report/: listed under 'Advanced' with Wild Grape and Yellow Rocket, read 2026-12-25",
+   "date": "2026-12-25",
+   "method": "list"
+  }
+ ],
+ "list_note": "2026-12-25: the resort's snow report lists Goat's Beard Glade as intermediate; the map's black stays, the harder one"
 }
