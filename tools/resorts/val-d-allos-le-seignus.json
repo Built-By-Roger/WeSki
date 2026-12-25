@@ -35,5 +35,7 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_tags": {"123742603": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Clos Bertrand: detachable chair on the resort's own lift bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=seignus&lang=fr, type DETACHABLE_CHAIRLIFT, read 2026-12-25); no ride time given"
 }

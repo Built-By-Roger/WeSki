@@ -52,5 +52,7 @@
    "end": true,
    "why": "its only onward run (Avenières) starts on the lift's line 22 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "way_tags": {"25668065": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Repose: detachable chair on the resort's own lift bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=la-norma&lang=fr, type DETACHABLE_CHAIRLIFT, read 2026-12-25); no ride time given"
 }

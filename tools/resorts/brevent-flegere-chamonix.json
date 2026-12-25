@@ -68,5 +68,7 @@
   "Entrée Piétons du Parking Saint-Michel",
   "Sentier",
   "Tour T2"
- ]
+ ],
+ "way_tags": {"22876846": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Col Cornu: detachable chair on the resort's own lift bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=chamonix&lang=fr, type DETACHABLE_CHAIRLIFT, read 2026-12-25); no ride time given"
 }
