@@ -37,6 +37,21 @@
   "skimap": "1206",
   "web": "https://shymbulak.com/"
  },
+ "way_tags": {
+  "171467770": {
+   "aerialway:duration": "22"
+  },
+  "173568370": {
+   "aerialway:duration": "12"
+  },
+  "167106523": {
+   "aerialway:duration": "10"
+  },
+  "255904920": {
+   "aerialway:duration": "25"
+  }
+ },
+ "way_tags_note": "ride times printed on the resort's current Resort Map (linked as \"Resort map\" on https://shymbulak.com/en/info/map, read 2026-12-25): M-1 about 22 minutes, K-1 12, K-2 10, KKD-4 25",
  "area_name": "Шымбұлақ",
  "area_buffer": 300,
  "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
