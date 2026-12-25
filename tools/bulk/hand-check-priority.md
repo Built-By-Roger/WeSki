@@ -516,7 +516,7 @@ runs or more; the other 491 follow by size. "Not looked for yet" means nobody ha
 | 67 | Auron (`auron`) | 41 | none readable: the piste report on hiver.auron.com is a booklet on v.calameo.com, whose robots.txt refuses programs (2026-12-24). Not compared; the 2026-27 piste map is on the resort's own site (domaine-skiable page) |
 | 68 | Canaan Valley (`canaan-valley-west-virginia-231b2f`) | 40 | empty now: the trail report of www.canaanresort.com shows 0 of 0 runs while the area is closed (2026-12-24). Not compared; look again from 26 December |
 | 69 | Arêches Beaufort (`areches-beaufort`) | 40 | none readable: the piste page of www.areches-beaufort.com only embeds areches-beaufort.digisnow.app, a host that refuses programs (2026-12-24). Not compared |
-| 70 | Antelope Butte (`antelope-butte`) | 40 | not readable: robots.txt of www.skiantelopebutte.com names Claude as refused. Not compared |
+| 70 | Antelope Butte (`antelope-butte`) | 40 | readable after all (robots.txt read whole, 2026-12-25): it names Claude only in one group with every other client, with a few closed paths (/config, /search, /api/, /static/), and not the pages. Its map of November 2025 was read twice on 2026-12-22; see `full-checks-g.md` |
 | 71 | Alpental (`alpental`) | 40 | yes: trail list behind the Summit's report; compared 2026-12-24, nothing too easy |
 
 Claimed 2026-12-24 (aerial, #824, branch `claude/typed-lists`): the even numbers of this table from 4 on. The odd ones are ne2's, except 53, 61, 63, 67 and 69 (aerial).
