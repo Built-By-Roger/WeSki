@@ -10,7 +10,8 @@ A chair stays slow on purpose (config "no", rows 932 to 940 and 981 to 985 of `r
 skiers over more ground above their level, or make trips much longer for nothing. Counted for every changed map: trips from each
 lift's top to every other lift's foot and from each lift's foot to every other lift's top, at all levels, with today's router
 and with v.1.3.0. One trip with more was accepted: Le Grand Massif, foot of Gron to top of Feulatière, 77 m more of the red
-Cascades on 10 km.
+Cascades on 10 km. A few trips that get longer without less hard ground were accepted too: Alpe Cermis (3, up to 8.4 min),
+Shuttleberg (2, 7.2), La Molina (3, 6.6) and Vars-Risoul (2, 8.5).
 
 ## Made faster (59)
 
