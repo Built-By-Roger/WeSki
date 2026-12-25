@@ -4079,7 +4079,11 @@
   },
   "murren-schilthorn": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "checked": "2026-12-25",
+   "phone": "+41 33 856 21 46",
+   "tel": "+41338562146",
+   "label": "Piste rescue (red cross on the resort's piste map)",
+   "source": "https://schilthorn.ch/cmsfiles/posts/documents/schilthorn_pistenplan_legende.pdf"
   },
   "myoko-suginohara": {
    "country": "JP",
