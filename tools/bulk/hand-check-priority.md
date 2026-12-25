@@ -1400,11 +1400,11 @@ Ratings, joins, lifts, missing and doubled runs and two-way lifts, each against 
 | 3 | Brighton (`brighton`) | 63 | 8 | 2026-12-25: levels agree with today's list (82 entries); nothing to change; no readable patrol number |
 | 4 | Mt. Bachelor (`mt-bachelor`) | 106 | 15 | 2026-12-25: levels agree with today's list (181 entries); 2 ride times; patrol number; copy 61159f92617b (base 7175c040ec2d) |
 | 5 | Taos Ski Valley (`taos-valley`) | 111 | 14 | 2026-12-25: levels agree with today's list; 2 ride times; patrol number right already; copy ec04fa6c0e1c (base 18674caead94) |
-| 6 | Sun Peaks (`sun-peaks`) | 175 | 13 | to do |
-| 7 | Kicking Horse (`kicking-horse`) | 58 | 5 | to do |
-| 8 | Fernie Alpine (`fernie-alpine`) | 133 | 10 | to do |
-| 9 | Sugar Bowl (`sugar-bowl`) | 114 | 13 | to do |
-| 10 | Aspen Highlands (`aspen-highlands`) | 111 | 6 | to do |
+| 6 | Sun Peaks (`sun-peaks`) | 175 | 13 | 2026-12-25: levels agree with today's list (157 entries); ride times plausible (4 fast chairs, as the resort says); patrol number confirmed; no copy |
+| 7 | Kicking Horse (`kicking-horse`) | 58 | 5 | 2026-12-25: none easier than on today's list (128 entries), four harder and kept; no new lift this winter; patrol number confirmed; no copy |
+| 8 | Fernie Alpine (`fernie-alpine`) | 133 | 10 | 2026-12-25: Lizard blue; 9 ride times; patrol number confirmed; copy 5ef8fabe194c (base aeab2512708a) |
+| 9 | Sugar Bowl (`sugar-bowl`) | 114 | 13 | 2026-12-25: Vanderbilt double black; 12 ride times; patrol number added; copy 87ae2d53ef7e (base ddef017d86e5) |
+| 10 | Aspen Highlands (`aspen-highlands`) | 111 | 6 | 2026-12-25: levels agree with today's list (126 entries); ride times within a minute of the resort's (Thunderbowl 8.5 against 8); phone confirmed; no copy |
 | 11 | Whitefish Mountain (`whitefish-mountain`) | 120 | 16 | to do |
 | 12 | Bretton Woods (`bretton-woods`) | 105 | 9 | to do |
 | 13 | Silver Star Mountain (`silver-star-mountain`) | 147 | 11 | to do |

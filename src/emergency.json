@@ -916,8 +916,8 @@
    "phone": "970-544-3052",
    "tel": "+19705443052",
    "label": "Aspen Highlands emergency phone",
-   "source": "https://skimap.org/skimaps/view/49175 (the resort's own trail map, phone printed on it)",
-   "checked": "2026-11-24"
+   "source": "https://www.aspensnowmass.com/-/media/aspen-snowmass/documents/pdfs/2026-2027/2627-trail-maps/2627highlands-map-layeredfinalweb.pdf",
+   "checked": "2026-12-25"
   },
   "aspen-mountain": {
    "country": "US",
@@ -2090,8 +2090,8 @@
    "phone": "250.423.2426",
    "tel": "+12504232426",
    "label": "Fernie Patrol / Dispatch",
-   "source": "https://skimap.org/skimaps/view/41906",
-   "checked": "2026-11-24"
+   "source": "https://skifernie.com/wp-content/uploads/2026/12/2026-FAR-Trail-map-scaled.jpg",
+   "checked": "2026-12-25"
   },
   "feuerkogel": {
    "country": "AT",
@@ -2959,9 +2959,8 @@
    "phone": "250.439.5420",
    "tel": "+12504395420",
    "label": "Ski patrol",
-   "source": "https://skimap.org/skimaps/view/37138",
-   "note": "printed on the resort 2025-26 trail map: ON-MOUNTAIN EMERGENCIES: Ski Patrol 250.439.5420",
-   "checked": "2026-11-24"
+   "source": "https://kickinghorseresort.com/wp-content/uploads/2026/12/KHmap26-FOLDED-MAPv2-1.pdf",
+   "checked": "2026-12-25"
   },
   "kiental": {
    "country": "CH",
@@ -5709,7 +5708,11 @@
   },
   "sugar-bowl": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "530-426-6727",
+   "tel": "+15304266727",
+   "label": "Sugar Bowl Ski Patrol",
+   "source": "https://www.sugarbowl.com/safety",
+   "checked": "2026-12-25"
   },
   "sugar-mountain": {
    "country": "US",
@@ -5740,8 +5743,8 @@
    "phone": "+1.250.578.5521",
    "tel": "+12505785521",
    "label": "Sun Peaks on-hill emergency",
-   "source": "https://skimap.org/skimaps/view/45445",
-   "checked": "2026-11-23"
+   "source": "https://www.sunpeaksresort.com/ski-ride/winter-safety-risk-awareness",
+   "checked": "2026-12-25"
   },
   "sun-valley-bald-mountain": {
    "country": "US",

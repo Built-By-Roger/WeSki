@@ -112,5 +112,44 @@
    ],
    "why": "Listed black on the resort's 2026-27 map, on the east side of the Mount Disney chair from Market Street to the chair's bottom; OpenStreetMap's line of that name is the map's Hannes Schroll. Drawn approximately, checked downhill on the terrain, 2026-12-20."
   }
- ]
+ ],
+ "way_tags": {
+  "258162119": {
+   "aerialway:duration": "2.8"
+  },
+  "38805860": {
+   "aerialway:duration": "4.8"
+  },
+  "51939354": {
+   "aerialway:duration": "3.1"
+  },
+  "38805859": {
+   "aerialway:duration": "3.8"
+  },
+  "51939106": {
+   "aerialway:duration": "2.5"
+  },
+  "38805677": {
+   "aerialway:duration": "5.8"
+  },
+  "258161905": {
+   "aerialway:duration": "4.1"
+  },
+  "10476799": {
+   "aerialway:duration": "4.4"
+  },
+  "271959657": {
+   "aerialway:duration": "6.5"
+  },
+  "10481255": {
+   "aerialway:duration": "5.2"
+  },
+  "1197723308": {
+   "aerialway:duration": "1.4"
+  },
+  "258162121": {
+   "aerialway:duration": "1.5"
+  }
+ },
+ "way_tags_note": "2026-12-25: average ride times from the resort's lift table, www.sugarbowl.com/stats."
 }
