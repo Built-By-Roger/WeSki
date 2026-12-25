@@ -20,13 +20,14 @@ trips from the foot of the Schönalmbahn with 34 m of red instead of about 2.3 k
 The 30 biggest mountains without a word were looked at a second time the same evening, also in map legends, lift tables and lift
 pages: eight more were made faster, and four more turned out to be fixed (Folgaria, La Rosière, Valmorel, Catedral's Lenga).
 
-## Made faster (67)
+## Made faster (68)
 
 | Mountain | What it rests on | Chairs of the list left as they were |
 | --- | --- | --- |
 | `alpe-cermis` | https://www.alpecermis.it/inverno/impianti-e-piste-in-inverno/ | none |
 | `alpe-d-huez-grand-domaine` | https://explore.alpedhuez.com/en/ski-lifts/chalvet | Lièvre Blanc, Herpie (the same site gives the times we have), Vallonet (its page is gone) |
 | `alpe-lusia` | https://www.alpelusia.it/it/inverno/impianti | none |
+| `aramon-cerler` | https://www.aramon.com/cerler/partes/parteNieve (TSD) | Cogulla (TS, fixed) |
 | `aussois` | https://bulletinv3.lumiplan.pro/bulletin.php?station=aussois&lang=fr | none |
 | `balme-vallorcine` | https://bulletinv3.lumiplan.pro/bulletin.php?station=chamonix&lang=fr | none |
 | `boi-taull` | the name only ("express", TSD or 高速) | Telecadira Roies, Telecadira Mulleres |
@@ -105,7 +106,7 @@ pages: eight more were made faster, and four more turned out to be fixed (Folgar
 | `skeikampen` | the name or OpenStreetMap says detachable; 1 kept slow on purpose | none |
 | `trysil` | the name or OpenStreetMap says detachable; 4 kept slow on purpose | none |
 
-## Pages read, no word that the chair is detachable and no ride time (196)
+## Pages read, no word that the chair is detachable and no ride time (195)
 
 | Mountain | Read | Chairs of the list left as they were |
 | --- | --- | --- |
@@ -118,7 +119,6 @@ pages: eight more were made faster, and four more turned out to be fixed (Folgar
 | `aomori-spring` | aomorispring.com (5 pages) | Quad 1, Quad 2 |
 | `aprica` | www.apricaonline.com (2 pages) | Piana Galli |
 | `arabba` | www.arabba.it (4 pages) | Mesola |
-| `aramon-cerler` | www.aramon.com (5 pages) | Telesilla Gallinero, Telesilla Cogulla, Telesilla El Molino, Telesilla Batisielles, Telesilla Rincón del Cielo, Telesilla Basibé |
 | `areches-beaufort` | www.areches-beaufort.com (5 pages) | TSF4 - Combettes, TSF4 - Les Bonnets Rouges |
 | `artesina` | www.artesina.it (1 pages) | Rocche Giardina, Mirafiori |
 | `auron` | hiver.auron.com (3 pages) | Butières, Blainon, Dôme, Abris |

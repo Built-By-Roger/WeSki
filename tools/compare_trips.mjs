@@ -5,6 +5,8 @@
 //   node tools/compare_trips.mjs <map folder before> <map folder after> [--app <folder with the src/ of another release>]
 // Every trip at all four levels: from each lift's top to each lift's bottom, and from each lift's bottom to each other lift's top.
 // Run it twice: with the app of today, and with --app for the release people have on their phones (git worktree add <folder> v1.3.0).
+// An old way that only exists because of an impossible time (a lift faster than the limits in tools/lift_tags.py) does not count as
+// "before": Val Gardena's Col Raiser gondola once took 8 seconds, and 31 trips had 36 m less red ground because of it.
 // "Harder" is more metres above the level without ground of a still harder kind going away. Ends with 1 when a trip is harder or lost.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';

@@ -119,6 +119,8 @@
    ]
   }
  ],
+ "way_tags": {"19138503": {"aerialway:detachable": "yes"}, "27153584": {"aerialway:detachable": "yes"}, "24307927": {"aerialway:detachable": "yes"}, "19200708": {"aerialway:detachable": "yes"}, "19138545": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "El Molino, Rincón del Cielo, Batisielles, Pico Gallinero and Basibé carry TSD (telesilla desembragable, detachable) in the lift list of the resort's own snow report (https://www.aramon.com/cerler/partes/parteNieve, read 2026-12-25); Robellons, Cogulla and Sarrau carry TS and stay",
  "extra_note": "2026-12-22 (#487): La Canal (black) is on the resort's trail map (aramon.com cerler-mapa-pistas-big.jpg, 2026-11-12) and its snow report but not in OpenStreetMap. The map draws it leaving Canal Amplla high up and running down between Canal Amplla and Las Codornices, crossing Falda Gallinero, to the Ampriu base; drawn so, from Canal Amplla's turn north to its last stretch. Approximate.",
  "skip_pois": [
   "Edificio 1",
