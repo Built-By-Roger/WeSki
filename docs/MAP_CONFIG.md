@@ -132,7 +132,10 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   cable car is 3 minutes, not 3 seconds). Any other time is left out with a warning and the lift gets the normal speed of its
   kind. Pieces of one lift that follow each other and all carry the time of the whole ride share it by length. A ride time from the
   resort goes into the config, `"way_tags": {"<way>": {"aerialway:duration": "5"}}` (minutes) with a note on its source: it is
-  always taken as written, also for a fast three-rope gondola.
+  always taken as written, also for a fast three-rope gondola. Without a time a chair gets 2.4 m/s, or 5 m/s when its name has
+  "Express" or OpenStreetMap says `aerialway:detachable=yes` (#841). When only the resort's own page calls a chair high-speed or
+  detachable, put `"aerialway:detachable": "yes"` in `way_tags` with a note on the page and date. `python3 tools/slow_chairs.py`
+  lists the chairs that are probably too slow.
 - Two runs, `["trail:A", "trail:B"]`: for a run whose top stops short of the run it leaves from (2026-11-18). A run's
   bottom: `["trail:A (bottom)", "trail:B" | "<lift> (base)"]`.
 - Config `links` that name a lift which no longer exists crash the build: remove the link.

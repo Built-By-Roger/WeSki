@@ -94,6 +94,13 @@ class RideTime(unittest.TestCase):
         self.assertEqual(self.t("chair", 1000, None, name="Ajax Express"), 200)
         self.assertEqual(self.t("carpet", 80, None, name="Polar Express"), 100)
 
+    def test_a_chair_tagged_detachable_is_a_fast_one(self):
+        """#841: Loveland's Chet's Dream, a high-speed quad, took twice as long as it does."""
+        self.assertEqual(self.t("chair", 1000, None, seats=4, detach=True), 200)
+        self.assertEqual(self.t("chair", 1000, None, seats=4, detach=False), round(1000 / 2.4))
+        self.assertEqual(self.t("chair", 1000, "6", seats=4, detach=True), 360)
+        self.assertEqual(self.t("gondola", 1000, None, detach=True), 200)
+
     def test_fast_rope_tows_and_slow_carpets(self):
         self.assertEqual(self.t("surface", 192, "0:30", style="rope"), 30)
         self.assertEqual(self.t("carpet", 33, "1"), 60)

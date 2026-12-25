@@ -81,7 +81,8 @@ def share_ride_time(lifts, meet=10):
 
 
 def ride_times(lifts):
-    """Sets "dur", the seconds a ride takes, on every lift: {name, kind, len, ends: (bottom, top), tag, seats, style, ours}.
+    """Sets "dur", the seconds a ride takes, on every lift: {name, kind, len, ends: (bottom, top), tag, seats, style, ours,
+    detach}.
     A tagged time the lift cannot have is left out and it gets the normal speed of its kind. `ours`: the time stands in our own
     config, from the resort, and is never refused. Returns the warnings."""
     out = []
@@ -94,7 +95,9 @@ def ride_times(lifts):
         refused = x["dur"] > 0
         if refused:
             out.append(f"lift {x['name']}: a ride time of {x['tag']} would be {x['len'] / x['dur']:.2g} m/s over {x['len']:.0f} m, left out")
-        # a chair with six or more seats that has a time at all is a fast one; so is an "Express", unless it is a carpet
-        fast = "Express" in x["name"] and x["kind"] != "carpet" or refused and x["kind"] == "chair" and x.get("seats", 0) >= 6
+        # a chair with six or more seats that has a time at all is a fast one; so is an "Express", unless it is a carpet, and a
+        # chair OpenStreetMap or our config calls detachable (#841). The number of seats alone says nothing: many quads are slow
+        fast = ("Express" in x["name"] and x["kind"] != "carpet"
+                or x["kind"] == "chair" and (x.get("detach") or refused and x.get("seats", 0) >= 6))
         x["dur"] = x["len"] / (FAST_CHAIR if fast else SPEED[x["kind"]])
     return out
