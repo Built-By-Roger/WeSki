@@ -48,5 +48,11 @@
    ],
    "why": "2026-11-23: short village connector from the Black Bear Crossing condominiums (OpenStreetMap landuse) to the Shamrock strip at the top of Powderidge, as on the trail map (green dot beside the Powderidge start). Approximate (about 40 m): the photo shows forest with a gap here."
   }
- ]
+ ],
+ "way_tags": {
+  "15627939": {
+   "aerialway:detachable": "yes"
+  }
+ },
+ "way_tags_note": "The resort's own feed (mtnpowder.com resortId 2, read 2026-12-25) calls Ballhooter a \"High-Speed Quad\"; it gives no ride time"
 }

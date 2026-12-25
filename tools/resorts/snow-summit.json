@@ -44,5 +44,14 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "way_tags": {
+  "251838483": {
+   "aerialway:detachable": "yes"
+  },
+  "257997025": {
+   "aerialway:detachable": "yes"
+  }
+ },
+ "way_tags_note": "The resort's own feed (mtnpowder.com resortId 58, read 2026-12-25) calls Chair 1 and Chair 2 \"High-Speed Quad\"; it gives no ride times"
 }

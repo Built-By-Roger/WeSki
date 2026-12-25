@@ -101,5 +101,11 @@
   "Steamboat Gondola",
   "Wild Blue Gondola I"
  ],
- "two_way_lifts_note": "Read 2026-12-24 on steamboat.com. Greenhorn Ranch page: 'any skier or rider may download from Greenhorn Ranch to the base area via Wild Blue Gondola mid-station'. Sunset Happy Hour page (Steamboat Gondola, winter 2026/27): 'The final download is 9:15pm'; it also names the resort's Scenic Ride tickets. Wild Blue Gondola II stays one way: no page read says it"
+ "two_way_lifts_note": "Read 2026-12-24 on steamboat.com. Greenhorn Ranch page: 'any skier or rider may download from Greenhorn Ranch to the base area via Wild Blue Gondola mid-station'. Sunset Happy Hour page (Steamboat Gondola, winter 2026/27): 'The final download is 9:15pm'; it also names the resort's Scenic Ride tickets. Wild Blue Gondola II stays one way: no page read says it",
+ "way_tags": {
+  "144863542": {
+   "aerialway:duration": "5.5"
+  }
+ },
+ "way_tags_note": "The resort's own feed (mtnpowder.com resortId 6, read 2026-12-25) calls Sunshine Express a \"High-Speed Quad\". OpenStreetMap's 11 minutes would be the speed of a slow chair, so the time is the length at 5 m/s"
 }
