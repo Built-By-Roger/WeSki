@@ -516,7 +516,7 @@ runs or more; the other 491 follow by size. "Not looked for yet" means nobody ha
 | 67 | Auron (`auron`) | 41 | none readable: the piste report on hiver.auron.com is a booklet on v.calameo.com, whose robots.txt refuses programs (2026-12-24). Not compared; the 2026-27 piste map is on the resort's own site (domaine-skiable page) |
 | 68 | Canaan Valley (`canaan-valley-west-virginia-231b2f`) | 40 | empty now: the trail report of www.canaanresort.com shows 0 of 0 runs while the area is closed (2026-12-24). Not compared; look again from 26 December |
 | 69 | Arêches Beaufort (`areches-beaufort`) | 40 | none readable: the piste page of www.areches-beaufort.com only embeds areches-beaufort.digisnow.app, a host that refuses programs (2026-12-24). Not compared |
-| 70 | Antelope Butte (`antelope-butte`) | 40 | not readable: robots.txt of www.skiantelopebutte.com names Claude as refused. Not compared |
+| 70 | Antelope Butte (`antelope-butte`) | 40 | readable after all (robots.txt read whole, 2026-12-25): it names Claude only in one group with every other client, with a few closed paths (/config, /search, /api/, /static/), and not the pages. Its map of November 2025 was read twice on 2026-12-22; see `full-checks-g.md` |
 | 71 | Alpental (`alpental`) | 40 | yes: trail list behind the Summit's report; compared 2026-12-24, nothing too easy |
 
 Claimed 2026-12-24 (aerial, #824, branch `claude/typed-lists`): the even numbers of this table from 4 on. The odd ones are ne2's, except 53, 61, 63, 67 and 69 (aerial).
@@ -1390,7 +1390,7 @@ Claimed 2026-12-24 (aerial, #809, branch `claude/jackson-hole-check`): Jackson H
 ## Full hand checks outside the two lists: the first 30 (2026-12-25, #837)
 
 Claimed by aerial. Live mountains that are in neither typed-list table above and not in #836, by the order below and then by size, North America
-first (rows 16 to 30: `full-checks-b.md`; the next twelve: `full-checks-c.md`; the twelve after those: `full-checks-d.md`; a third twelve: `full-checks-e.md`; a fourth: `full-checks-f.md`). Left out: Epic resorts and others whose sites refuse us, Wolf Creek and Powder Mountain (ne1), and mountains checked again since 23 December.
+first (rows 16 to 30: `full-checks-b.md`; the next twelve: `full-checks-c.md`; the twelve after those: `full-checks-d.md`; a third twelve: `full-checks-e.md`; a fourth: `full-checks-f.md`; a fifth: `full-checks-g.md`). Left out: Epic resorts and others whose sites refuse us, Wolf Creek and Powder Mountain (ne1), and mountains checked again since 23 December.
 Ratings, joins, lifts, missing and doubled runs and two-way lifts, each against the resort's own current map and list.
 
 | # | Mountain | Runs | Lifts | Result |
