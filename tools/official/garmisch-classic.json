@@ -35,7 +35,59 @@
  "not_runs": {},
  "left_untraced": {},
  "left_untraced_note": "Every run on the resort's list has a line on this map.",
- "changes": [],
+ "changes": [
+  {
+   "run": "Horn-Abfahrt (below ski route 3)",
+   "from": 3,
+   "to": 2,
+   "way": "20661170208",
+   "source": "the operator's 'Pistenplan Garmisch-Classic mit Legende' (https://zugspitze.de/Downloads/%C3%9Cbersichtskarten/Pistenplan_Garmisch-Classic_Legende.pdf, made 2026-09-24), read 2026-12-25",
+   "date": "2026-12-25",
+   "method": "the map draws one solid red line from that point to 1 Kochelberg; the list gives 2 as black, and the upper part keeps it",
+   "first_read_by": "AI reader (checking session)",
+   "second_read": {
+    "by": "a second AI reader (given only the picture)",
+    "date": "2026-12-25",
+    "result": "black run 2 ends where dashed run 3 meets it; one solid red line goes on to run 1 (sure)"
+   }
+  },
+  {
+   "run": "Standard-Tonihütten Abfahrt (piece without a name)",
+   "from": 2,
+   "to": 4,
+   "way": "801869609",
+   "source": "the operator's 'Pistenplan Garmisch-Classic mit Legende' (https://zugspitze.de/Downloads/%C3%9Cbersichtskarten/Pistenplan_Garmisch-Classic_Legende.pdf, made 2026-09-24), read 2026-12-25",
+   "date": "2026-12-25",
+   "method": "drawn dashed like ski route 3"
+  },
+  {
+   "run": "Standard-Tonihütten Abfahrt (piece without a name)",
+   "from": 2,
+   "to": 4,
+   "way": "912172499",
+   "source": "the operator's 'Pistenplan Garmisch-Classic mit Legende' (https://zugspitze.de/Downloads/%C3%9Cbersichtskarten/Pistenplan_Garmisch-Classic_Legende.pdf, made 2026-09-24), read 2026-12-25",
+   "date": "2026-12-25",
+   "method": "drawn dashed like ski route 3"
+  },
+  {
+   "run": "Standard-Tonihütten Abfahrt (piece without a name)",
+   "from": 2,
+   "to": 4,
+   "way": "1020776803",
+   "source": "the operator's 'Pistenplan Garmisch-Classic mit Legende' (https://zugspitze.de/Downloads/%C3%9Cbersichtskarten/Pistenplan_Garmisch-Classic_Legende.pdf, made 2026-09-24), read 2026-12-25",
+   "date": "2026-12-25",
+   "method": "drawn dashed like ski route 3"
+  },
+  {
+   "run": "piece in the Kinderland",
+   "from": 0,
+   "to": 1,
+   "way": "1020776796",
+   "source": "the operator's 'Pistenplan Garmisch-Classic mit Legende' (https://zugspitze.de/Downloads/%C3%9Cbersichtskarten/Pistenplan_Garmisch-Classic_Legende.pdf, made 2026-09-24), read 2026-12-25",
+   "date": "2026-12-25",
+   "method": "drawn blue"
+  }
+ ],
  "lifts": [
   "Hausbergbahn",
   "Kreuzeckbahn",
@@ -63,5 +115,14 @@
   "Kreuzeckzubringer": "the map's 'Kreuzeck-Zubringer', drawn as a carpet (98 m); the plan gives it the drag lift symbol",
   "Bernadeinlift I + II": "the map's two 'Bernadeinlift' pieces (949 m and 122 m)",
   "Übungslift": "C1, the practice lift at the Hausberg top by the Garmischer Haus; no lift of that name or place on the map. The map's 'Hausberg' drag lift (226 m, 722 to 789 m, in the valley) is not on the plan's list."
- }
+ },
+ "way_ratings": {
+  "661170208": 3,
+  "20661170208": 2,
+  "801869609": 4,
+  "912172499": 4,
+  "1020776803": 4,
+  "1020776796": 1
+ },
+ "way_ratings_note": "2026-12-25, from the operator's 'Pistenplan Garmisch-Classic mit Legende' (https://zugspitze.de/Downloads/%C3%9Cbersichtskarten/Pistenplan_Garmisch-Classic_Legende.pdf, made 2026-09-24), read 2026-12-25: 2 Horn is drawn red below the point where ski route 3 joins it (steepest 30 m 17 degrees); ski route 3 has a second branch, dashed, from the Toni Hütte to 4 Olympia, and starts at the bottom of the Trögllift; the Kinderland piece is blue. A second AI reader, given only the picture, reads the Horn and both branches of 3 the same (sure)"
 }
