@@ -829,7 +829,11 @@
   },
   "antelope-butte": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "307-529-1052",
+   "tel": "+13075291052",
+   "label": "Emergency on the mountain",
+   "source": "https://www.skiantelopebutte.com/safety",
+   "checked": "2026-12-25"
   },
   "anzere": {
    "country": "CH",
@@ -2730,7 +2734,11 @@
   },
   "hudson-bay-mountain": {
    "country": "CA",
-   "checked": "2026-12-13"
+   "phone": "250-846-0509",
+   "tel": "+12508460509",
+   "label": "Ski patrol",
+   "source": "https://www.hudsonbaymountain.com/safetyandrisk",
+   "checked": "2026-12-25"
   },
   "huff-hills": {
    "country": "US",
@@ -3623,7 +3631,11 @@
   },
   "marble-mountain": {
    "country": "CA",
-   "checked": "2026-12-13"
+   "phone": "709-640-8650",
+   "tel": "+17096408650",
+   "label": "Emergency on the mountain",
+   "source": "https://skimarble.com/health-safety/",
+   "checked": "2026-12-25"
   },
   "marmolada": {
    "country": "IT",
@@ -4071,11 +4083,11 @@
   },
   "mt-seymour": {
    "country": "CA",
-   "phone": "604.630.6528",
+   "phone": "604-630-6528",
    "tel": "+16046306528",
    "label": "Mt Seymour on-hill emergency",
-   "source": "https://skimap.org/skimaps/view/30094",
-   "checked": "2026-11-23"
+   "source": "https://mtseymour.ca/the-mountain/mountain-safety",
+   "checked": "2026-12-25"
   },
   "mt-spokane": {
    "country": "US",
@@ -4376,11 +4388,11 @@
   },
   "pajarito-mountain": {
    "country": "US",
-   "phone": "(505) 662-1991",
+   "phone": "505-662-1991",
    "tel": "+15056621991",
    "label": "Pajarito Ski Patrol",
-   "source": "https://skimap.org/skimaps/view/45703",
-   "checked": "2026-11-23"
+   "source": "https://www.pajarito.ski/ski-patrol/",
+   "checked": "2026-12-25"
   },
   "pal-arinsal": {
    "country": "AD",
