@@ -83,7 +83,21 @@
    "source": "Pico Mountain lifts and trails status (www.picomountain.com/lifts-and-trails-status): the list has Gold Rush - Lower as blue and Gold Rush - Upper as green; where one ends is not shown, so all of it is blue",
    "date": "2026-12-23",
    "method": "list"
+  },
+  {
+   "run": "Upper Sunset 71 (first 61 m)",
+   "way": "273715148",
+   "from": 1,
+   "to": 2,
+   "source": "https://picomountain.com/client_media/files/mountain_maps/PicoWinterTrailMap2627.pdf",
+   "date": "2026-12-25",
+   "method": "line colour on the map, two readers (the second without knowing our colour)"
   }
  ],
- "kept_note": "2026-12-23: the list has A Slope - Lower as blue, ours is double black as its upper part; the harder stays."
+ "kept_note": "2026-12-23: the list has A Slope - Lower as blue, ours is double black as its upper part; the harder stays.",
+ "way_ratings": {
+  "273715148": 2,
+  "20273715148": 1
+ },
+ "way_ratings_note": "2026-12-25: Upper Sunset 71 is cut at the first crossing with Forty-Niner. The piece above it (61 m) is a black line without a name on the resort's 2026-27 trail map (PicoWinterTrailMap2627.pdf), read by two readers, the second without knowing our colours; the named run below is blue on the map and on the resort's list."
 }

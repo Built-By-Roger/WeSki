@@ -39,7 +39,7 @@ directions and with v.1.3.0 unless two numbers are given.
 | `la-rosiere` | 9a50aa04584b | 2fd3419d5bf6 | 6612 | 0 | 0 | 104, expert only, at most 9.7 minutes: every one used a freeride route that is now left out |
 | `civetta` | 4f6442e88bb5 | 7f21e51ad490 | 6160 | 0 | 436: the same ground as before, now called red (at most 185 m one level); 0 on any other run | 0 |
 | `folgaria-sciistica-folgaria` | 19f6640c8840 | 8feb3c935a77 | 8064 | 0 | 338: nearly all the same ground, now called red (at most 609 m one level); 32 green trips get 40 m more on another blue run | 0 |
-| `la-molina` | 9404ad2a8312 | be98935a7956 | 2244 | 0 | 0 (166 have less) | 61, at most 35.2 minutes: each with less ground above the level |
+| `la-molina` | 9404ad2a8312 | be98935a7956 | 2244 | 0 | 0 (166 have less) | 61, all for a green or blue skier, at most 35.2 minutes: 1569 m of red Olímpica falls away, but the new way has a 2.5 km footpath (36 minutes on foot, not uphill) |
 | `engelberg-titlis` | 040d3df9da5a | bbb8cb77834c | 3444 | 0 | 0 (242 have less) | 115 (v.1.3.0: 114), each with less hard ground or less climbing |
 | `hochficht-bohmerwald` | 5517044d132e | fece0fe66a03 | 612 | 0 | 0 | 0 |
 | `hochlitten-riefensberg` | a75ffc113033 | fbe019013de5 | 112 | 0 | 0 | 0 |

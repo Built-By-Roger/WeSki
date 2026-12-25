@@ -102,5 +102,11 @@
    "len": 954,
    "why": "terrain: the drawn line climbs 22 m"
   }
- }
+ },
+ "way_tags": {
+  "105241452": {
+   "aerialway:detachable": "yes"
+  }
+ },
+ "way_tags_note": "The resort's hybrid lift carries chairs for six and gondola cabins on one rope (montorford.com, Télécabine page, read 2026-12-25). Chairs and cabins mixed on one rope are built only as a detachable lift, so it gets the speed of one; the resort prints no ride time."
 }
