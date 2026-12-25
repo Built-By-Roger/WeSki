@@ -67,5 +67,5 @@
  "map_names": {
   "Fisher's Flume": "Fisher's Fluke"
  },
- "map_names_note": "The resort's map prints Fisher's Fluke, as OpenStreetMap does. The resort config renames it to Fisher's Flume: take that rename out at the next rebuild."
+ "map_names_note": "The resort's map prints Fisher's Fluke, as OpenStreetMap does. The config prints it that way since 2026-12-25."
 }
