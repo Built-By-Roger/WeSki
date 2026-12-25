@@ -995,7 +995,7 @@ function captionText(job) {
     return `${when} at ${w.name}${list ? `: ${list}` : ''}.${sc ? ` Ski score ${sc.n}, ${sc.word}` : ''} ${snowy ? '❄️' : '🏔️'}${past} Who's heading up? Tag the friend you're skiing with 👇\n`
       + `Plan your day with the mountain weather and ${w.today ? "today's" : "tomorrow's"} ski score, then track your runs, your ski stats and your friends live on the 3D map, all in SkiWithMe. `
       + 'The map, tracking, stats and weather are free; the full week\'s forecast, directions and creating a group come with a SkiWithMe Pass. Link in bio.\n'
-      + `#skiing #snowboarding #skiforecast #${tagOf(w.name)} #powderday`;
+      + `#skiing #snowboarding #skiforecast #${tagOf(w.name)}${v(w.daySnow?.in) >= 2 ? " #powderday" : ""}`;   // #powderday only with 2" or more that day
   }
   if (job.kind === 'flyover') {
     const s = job.stats;
