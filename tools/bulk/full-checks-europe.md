@@ -54,7 +54,7 @@ directions and with v.1.3.0 unless two numbers are given.
 | `isola-2000` | 1bc8ceee8fe5 | 4d7d3b174ad5 | 2812 | 0 | 0 | 0 |
 | `obersaxen` | 1c8f00c118bb | 926ef38a1552 | 2812 | 0 | 0 | 0 |
 | `murren-schilthorn` | 8d3ea02d25aa | 2a9ed16e2e29 | 2812 | 0 | 100, at most 155 m of red more: the red 5, on the way they already ski (18 have less) | 16, at most 9.5 minutes: each has a 659 m walk through Mürren, 10 minutes on foot, in place of the red piece |
-| `san-pellegrino-falcade` | 991fbba92fc7 | 93eac91d76f4 | 2244 | 0 | 143, all green and blue, 42 m more: the same slope on Zingari, now followed to its end in place of a hop to a parallel piece (146 have less) | 0 |
+| `san-pellegrino-falcade` | 991fbba92fc7 | 93eac91d76f4 | 2244 | 0 | 143, 42 m more: the same slope on Zingari, now followed to its end in place of a hop to a parallel piece (146 have less) | 0 |
 | `arabba` | 971eaa9fa75c | be297c6a53c9 | 2244 | 0 | 0 (17 have less) | 0 |
 | `bansko` | d4f16b49baf1 | 3f3263713f60 | 2812 | 0 | 0 (74 have less) | 0 |
 | `hochficht-bohmerwald` | 5517044d132e | fece0fe66a03 | 612 | 0 | 0 | 0 |
