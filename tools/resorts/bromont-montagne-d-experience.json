@@ -62,7 +62,9 @@
   "Pente École": "Pente-École"
  },
  "way_names": {
-  "1367116531": ""
+  "1367116531": "",
+  "1367116529": "Montréal",
+  "355190682": "Victoriaville"
  },
- "way_names_note": "hand check 2026-12-20 (#487): OpenStreetMap's Kananaskis is on neither the resort's 2025 trail map nor its current trail list, but it is the way out at the bottom of Regina, Medicine Hat and Vancouver: shown as an unnamed link"
+ "way_names_note": "hand check 2026-12-20 (#487): OpenStreetMap's Kananaskis is on neither the resort's 2025 trail map nor its current trail list, but it is the way out at the bottom of Regina, Medicine Hat and Vancouver: shown as an unnamed link; 2026-12-25 (#837), from the resort's 2026-27 map, where neither Warden nor St-Hyacinthe exists: OpenStreetMap's Warden is the top of Montréal (42, black), its Sainte-Hyacinthe the lower part of Victoriaville (2, green)"
 }
