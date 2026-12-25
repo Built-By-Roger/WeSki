@@ -18,7 +18,8 @@ Killington (K-1 Express Gondola), copy 12c961449fd6,
 and Steamboat (Steamboat Gondola, Wild Blue Gondola I), copy ce312b2c2181,
 and Winter Park (The Gondola), copy 9ea71b0bf032,
 and Alta – Snowbird (Aerial Tram), copy 79c77a9c56f7,
-and Deer Valley (East Village Gondola I and II), copy 5e079352f1b6; their trips are below.
+and Deer Valley (East Village Gondola I and II), copy 5e079352f1b6,
+and Big Sky (Lone Peak Tram), copy d42edd5436ba; their trips are below.
 
 ## Still one way: no page found that says it
 
@@ -287,3 +288,17 @@ v1.3.0: the same five, 112 trips more than 5 minutes longer.
 Green: 104 trips ride down, 79 of them could be skied but take longer. 68 trips from the top of Empire Express get 296 to 362 m more above green (Orion, blue, instead of Solace, now black); 21 trips to the Vulcan Express base take 6 to 22 minutes longer with less above green.
 Blue, black and expert: none longer, none with more above the level; 84 trips ride down although they could be skied, faster by lift.
 v1.3.0, green and blue: 64 instead of 68, otherwise the same.
+
+## Big Sky: Lone Peak Tram (copy d42edd5436ba, base e05a5eff26df)
+
+6,320 trips between lift ends at each level: none lost. Blue, black and expert: none with more ground above the level.
+Green: three trips from the top of the tram (to Shedhorn top, Dakota base and top) get 78 to 1,415 m more above green, all of it blue; before, they
+went over black and double black. They take 52 to 67 minutes longer. 79 trips ride down at green, blue and black, 1 at expert.
+v1.3.0, green: the same three.
+
+## Arosa Lenzerheide: nine lifts (copy fb0e2ba6fd0a, base c56a6ec082f2)
+
+The resort's winter sports report (arosalenzerheide.swiss, one page for Arosa and one for Lenzerheide, read 2026-12-24) prints a last ride down
+("Letzte Talfahrt") for Weisshornbahn 1 and 2, Rothorn 1, Heidbüel, Urdenfürggli, Motta, Heimberg, Scalottas and Tgantieni.
+8,372 trips between lift ends at each level: none lost. Green: 555 trips take more than 5 minutes longer (up to 26) and have 193 to 2,526 m less
+ground above the level. 16 trips show 1 m more (rounding, accepted). About 119 trips ride down where one could ski (#803).

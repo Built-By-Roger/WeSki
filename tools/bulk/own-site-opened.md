@@ -252,3 +252,21 @@ Not in the table (the ratings file is complete), noted because the address stood
 www.oze-iwakura.co.jp. On 2026-12-24 at about 18:40 UTC the start page `/ski/` and its linked price page `/ski/price/` were served
 normally (200) to `weski-build`; there is no robots.txt (the address leads to the start page). Read there: the in-season gondola tickets, one way and
 there and back (ゴンドラ往復券).
+
+`big-sky`, www.bigskyresort.com: robots.txt read again on 2026-12-24, open for all. Its Mountain Report page names a typed trail list
+(`/api/reportpal` on the same site) with a level for every ski run; read, and the live ratings agree but for two double blue runs. Also read:
+the pages on safety, the tram, dining and the rating system. The list also holds bike trails with the names of ski runs (Africa, Lobo, Yogi's,
+Mine Shaft) and other levels: leave out entries that carry a `type`. Still closed: links.imagerelay.com (the trail map) and www.skibigsky.com.
+
+`lake-louise`, www.skilouise.com: robots.txt open for all. The snow conditions page links a daily run report, `run_report.pdf` on
+lamp10.skilouise.com (its robots.txt redirects to that of www.skilouise.com), with number, name and symbol of 171 runs: read on 2026-12-24
+as a picture, because the file has no text. Still closed: status.skilouise.com.
+
+## Resorts whose ratings had been read only from a map: their own run lists (2026-12-24)
+
+robots.txt first, each time. Typed lists with a level per run were read for Mount Washington, Arosa Lenzerheide, Smugglers' Notch, Saalbach, Bolton
+Valley, Loon, Silver Mountain, Sundance, Dodge Ridge, Cypress, Boyne Mountain, Granite Peak, Planai and Hochwurzen, Sunrise Park, Mount Abram, Alpental
+and Jay Peak; the page is named in each ratings file (`list_check`). Sundance's robots.txt allows us (an earlier note said it does not).
+Own site open, but no list with levels on it: Mt. Hood Skibowl, Lost Trail, China Peak, Titus (a PDF on an outside file host, not followed), Great Divide,
+Mayrhofen (names and lengths from Intermaps, no levels). Hemu: no official page found. Cerro Catedral: the report's levels come from an outside
+supplier's service, not read. Boyne-built sites (`/api/reportpal`): leave out entries that carry another `type` than downhill.

@@ -1,6 +1,6 @@
 {
- "source": "Cypress Mountain 2024-27 trail map (skimap.org map 30089), Black Mountain and Mount Strachan, read by hand",
- "fetched": "2026-11-23",
+ "source": "Cypress Mountain 2024-27 trail map (skimap.org map 30089), Black Mountain and Mount Strachan, read by hand; compared 2026-12-24 with the trail list behind Cypress's own mountain report (www.cypressmountain.com/mountain-report, 61 downhill runs)",
+ "fetched": "2026-12-24",
  "runs": {
   "3 Bears": 1,
   "Access to Raven Ridge": 1,
@@ -88,5 +88,6 @@
  "unconfirmed": {
   "866841849": "steeper than its colour on our terrain; no level from the resort found, so one level harder, as a guess. The resort's page shows a picture of Black Mountain only; the Mount Strachan map is a PDF on a host closed to us (2026-12-24)"
  },
- "way_ratings_note": "2026-12-24: 866841849: steepest 30 m over 20 (green) or 27 (blue) degrees on our terrain, one level harder as a guess (steep-guesses)."
+ "way_ratings_note": "2026-12-24: 866841849: steepest 30 m over 20 (green) or 27 (blue) degrees on our terrain, one level harder as a guess (steep-guesses).",
+ "list_check": "2026-12-24: every shown run compared with the trail list behind Cypress's own mountain report (www.cypressmountain.com/mountain-report, 61 downhill runs). Result: nothing too easy."
 }

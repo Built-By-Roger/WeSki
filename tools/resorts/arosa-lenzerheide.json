@@ -93,11 +93,23 @@
   "1363845820": "unnamed, unrated OpenStreetMap line (piste:type=downhill only, added 2025-03-01, a few points) from the foot of Totälpli over the ridge towards the Schwellisee and Innerarosa; the resort's 2026-27 panorama map draws no run there (checked 2026-12-20)"
  },
  "two_way_lifts": [
-  "Urdenbahn"
+  "Urdenbahn",
+  "28157726",
+  "28157733",
+  "24278790",
+  "32045114",
+  "252177214",
+  "327288223",
+  "30421539",
+  "23436933",
+  "30420917"
  ],
  "split_ways": {
   "30421076": [
-   [9.573417, 46.742613],
+   [
+    9.573417,
+    46.742613
+   ],
    "",
    ""
   ]
@@ -120,5 +132,6 @@
    "end": true,
    "why": "its onward runs (Verbindung Crestas - Tgantieni, Crestas) all start on the lift's line 72 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "two_way_lifts_note": "The nine by number (Weisshornbahn 1 and 2, Rothorn 1, Heidbüel, Urdenfürggli, Motta, Heimberg, Scalottas, Tgantieni): the resort's winter sports report prints a last ride down (Letzte Talfahrt) for each, arosalenzerheide.swiss, read 2026-12-24."
 }

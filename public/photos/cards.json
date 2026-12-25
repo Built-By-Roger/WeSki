@@ -130,8 +130,8 @@
   "lifts": 9
  },
  "alpental": {
-  "made": "2026-11-25",
-  "runs": 36,
+  "made": "2026-12-24",
+  "runs": 30,
   "lifts": 6
  },
  "alpine-valley-michigan": {
@@ -155,8 +155,8 @@
   "lifts": 58
  },
  "alta-snowbird": {
-  "made": "2026-12-22",
-  "runs": 310,
+  "made": "2026-12-24",
+  "runs": 302,
   "lifts": 25
  },
  "altay-alps": {
@@ -270,12 +270,12 @@
   "lifts": 19
  },
  "arapahoe-basin": {
-  "made": "2026-12-20",
+  "made": "2026-12-24",
   "runs": 152,
   "lifts": 9
  },
  "arctic-valley": {
-  "made": "2026-12-13",
+  "made": "2026-12-24",
   "runs": 18,
   "lifts": 3
  },
@@ -385,7 +385,7 @@
   "lifts": 11
  },
  "bad-kleinkirchheim": {
-  "made": "2026-12-22",
+  "made": "2026-12-24",
   "runs": 48,
   "lifts": 27
  },
@@ -845,8 +845,8 @@
   "lifts": 12
  },
  "brundage": {
-  "made": "2026-11-25",
-  "runs": 79,
+  "made": "2026-12-24",
+  "runs": 76,
   "lifts": 6
  },
  "brunnalm-st-jakob": {
@@ -1165,7 +1165,7 @@
   "lifts": 5
  },
  "cherry-peak": {
-  "made": "2026-12-13",
+  "made": "2026-12-24",
   "runs": 41,
   "lifts": 4
  },
@@ -1265,7 +1265,7 @@
   "lifts": 102
  },
  "courmayeur": {
-  "made": "2026-12-22",
+  "made": "2026-12-24",
   "runs": 33,
   "lifts": 24
  },
@@ -1375,7 +1375,7 @@
   "lifts": 4
  },
  "devil-s-head": {
-  "made": "2026-12-13",
+  "made": "2026-12-24",
   "runs": 19,
   "lifts": 8
  },
@@ -1880,7 +1880,7 @@
   "lifts": 14
  },
  "gorny-vozdukh-mountain-air": {
-  "made": "2026-12-13",
+  "made": "2026-12-24",
   "runs": 15,
   "lifts": 6
  },
@@ -2230,7 +2230,7 @@
   "lifts": 19
  },
  "hirugano-kogen": {
-  "made": "2026-12-13",
+  "made": "2026-12-24",
   "runs": 8,
   "lifts": 3
  },
@@ -2470,8 +2470,8 @@
   "lifts": 6
  },
  "jackson-hole": {
-  "made": "2026-12-21",
-  "runs": 144,
+  "made": "2026-12-24",
+  "runs": 146,
   "lifts": 17
  },
  "jakobshorn": {
@@ -2780,9 +2780,9 @@
   "lifts": 5
  },
  "kralicak": {
-  "made": "2026-12-13",
-  "runs": 6,
-  "lifts": 6
+  "made": "2026-12-24",
+  "runs": 3,
+  "lifts": 4
  },
  "kranjska-gora": {
   "made": "2026-12-13",
@@ -2905,7 +2905,7 @@
   "lifts": 15
  },
  "la-parva": {
-  "made": "2026-12-13",
+  "made": "2026-12-24",
   "runs": 55,
   "lifts": 15
  },
@@ -3115,7 +3115,7 @@
   "lifts": 3
  },
  "les-grands-montets": {
-  "made": "2026-12-15",
+  "made": "2026-12-24",
   "runs": 21,
   "lifts": 9
  },
@@ -3680,8 +3680,8 @@
   "lifts": 2
  },
  "mount-buller": {
-  "made": "2026-12-13",
-  "runs": 89,
+  "made": "2026-12-24",
+  "runs": 90,
   "lifts": 21
  },
  "mount-cain-alpine-park": {
@@ -4465,9 +4465,9 @@
   "lifts": 14
  },
  "postalm": {
-  "made": "2026-12-13",
+  "made": "2026-12-24",
   "runs": 0,
-  "lifts": 6
+  "lifts": 5
  },
  "powder-king-mountain": {
   "made": "2026-12-13",
@@ -4495,7 +4495,7 @@
   "lifts": 5
  },
  "pra-loup-1600": {
-  "made": "2026-12-22",
+  "made": "2026-12-24",
   "runs": 80,
   "lifts": 23
  },
@@ -4615,7 +4615,7 @@
   "lifts": 7
  },
  "red-mountain": {
-  "made": "2026-12-22",
+  "made": "2026-12-24",
   "runs": 104,
   "lifts": 8
  },
@@ -4800,7 +4800,7 @@
   "lifts": 5
  },
  "riksgransen": {
-  "made": "2026-12-13",
+  "made": "2026-12-24",
   "runs": 15,
   "lifts": 6
  },
@@ -5420,7 +5420,7 @@
   "lifts": 6
  },
  "skiarena-andermatt-sedrun": {
-  "made": "2026-12-22",
+  "made": "2026-12-24",
   "runs": 51,
   "lifts": 17
  },
@@ -5545,7 +5545,7 @@
   "lifts": 13
  },
  "snowbasin": {
-  "made": "2026-12-20",
+  "made": "2026-12-24",
   "runs": 124,
   "lifts": 13
  },
@@ -5755,7 +5755,7 @@
   "lifts": 15
  },
  "stevens-pass": {
-  "made": "2026-11-25",
+  "made": "2026-12-24",
   "runs": 75,
   "lifts": 14
  },
@@ -6020,9 +6020,9 @@
   "lifts": 17
  },
  "tateyama-sanroku": {
-  "made": "2026-12-13",
+  "made": "2026-12-24",
   "runs": 0,
-  "lifts": 8
+  "lifts": 6
  },
  "tegelbergbahn": {
   "made": "2026-12-13",
@@ -6110,7 +6110,7 @@
   "lifts": 9
  },
  "timberline-lodge": {
-  "made": "2026-11-25",
+  "made": "2026-12-24",
   "runs": 51,
   "lifts": 12
  },
@@ -6275,9 +6275,9 @@
   "lifts": 5
  },
  "val-gardena-groden-gherdeina": {
-  "made": "2026-11-25",
+  "made": "2026-12-24",
   "runs": 169,
-  "lifts": 84
+  "lifts": 83
  },
  "val-thorens": {
   "made": "2026-12-15",
@@ -6630,7 +6630,7 @@
   "lifts": 6
  },
  "yamaboku-wild-snow-park": {
-  "made": "2026-12-13",
+  "made": "2026-12-24",
   "runs": 13,
   "lifts": 3
  },

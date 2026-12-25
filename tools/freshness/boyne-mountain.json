@@ -12,8 +12,8 @@
  },
  "feed": [],
  "ratings": {
-  "source": "the resort's own winter trail map (James Niehues), the image on boynemountain.com/mountain-maps (cdn.sanity.io/images/ud45da4u/boyne-mountain/342b691d59ea9415f1f03d65a1a8e02fa0cad921-5090x2582.png, the site's own image host; its PDF copy is not read, that host's robots.txt disallows PDFs): every run",
-  "fetched": "2026-12-22"
+  "source": "the resort's own winter trail map (James Niehues), the image on boynemountain.com/mountain-maps (cdn.sanity.io/images/ud45da4u/boyne-mountain/342b691d59ea9415f1f03d65a1a8e02fa0cad921-5090x2582.png, the site's own image host; its PDF copy is not read, that host's robots.txt disallows PDFs): every run's label in its rating colour with its symbol (green circle, blue square, black diamond, double black diamond), read by eye from full-resolution crops on 2026-12-22. Replaces the reading of the 2023 map from skimap.org; compared 2026-12-24 with the trail list behind Boyne Mountain's own mountain report (www.boynemountain.com, 65 trails)",
+  "fetched": "2026-12-24"
  },
  "osm": {
   "built": "2026-12-22"
@@ -26,8 +26,8 @@
   "source": "naip"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-24",
+  "note": "Levels compared run by run with the trail list behind Boyne Mountain's own mountain report (www.boynemountain.com, 65 trails): nothing too easy."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
