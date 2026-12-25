@@ -118,8 +118,7 @@
   "997484394": "the run drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures, reads the same run; names in OpenStreetMap's spelling",
   "93308846": "the run drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures, reads the same run; names in OpenStreetMap's spelling"
  },
- "drop_ways": [
-  "93538999"
- ],
- "drop_ways_note": "93538999, 354 m from 8 to 24: on neither the resort's map nor its list, 2026-12-25; a second AI reader does not find it either"
+ "drop_ways": {
+  "93538999": "354 m from 8 to 24: on neither the resort's map nor its list, 2026-12-25; a second AI reader does not find it either"
+ }
 }
