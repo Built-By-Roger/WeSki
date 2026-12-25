@@ -13,13 +13,22 @@
   "505838225": 0,
   "505838215": 3,
   "505838216": 3,
-  "505838217": 2,
+  "505838217": 3,
   "505838221": 2
  },
- "way_ratings_note": "read by place on a true plan by two readers, the second blind: every run matches the live map. A 505838225 (guess mark can go), B 505838222, C 505838219, D 505838220 and 505838218, E 505838223 green; F 505838224, G 505838221 red; I 505838216, J 505838215 black",
+ "way_ratings_note": "read by place on a true plan by two readers, the second blind: every run matched the live map. A 505838225 (guess mark can go), B 505838222, C 505838219, D 505838220 and 505838218, E 505838223 green; F 505838224, G 505838221 red; I 505838216, J 505838215 black; 505838217, the lower part of J, is red on the map and black in the course list: the harder counts",
  "unconfirmed": {
-  "505838217": "lower part of J, drawn red on the map; the course list calls J black",
-  "505838221": "read as G (red); H (black) is possible"
+  "505838221": "read as G (red); H (black) is possible. Not marked as a guess on the live map (2026-12-25): it is the only way at its level between some lifts."
  },
- "changes": []
+ "changes": [
+  {
+   "run": "",
+   "way": "505838217",
+   "from": 2,
+   "to": 3,
+   "source": "the course list on the resort's slope page kyowasnow.net/ski/gelaende.html",
+   "date": "2026-12-25",
+   "method": "The list calls J black, the map draws its lower part red: the resort's two sources differ, so the harder counts"
+  }
+ ]
 }
