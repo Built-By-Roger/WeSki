@@ -8,14 +8,21 @@
   "206524709": 1,
   "206524868": 1,
   "562147522": 1,
-  "566043508": 0,
+  "566043508": 1,
   "562147528": 1,
   "863289364": 2,
   "863289365": 1
  },
- "way_ratings_note": "206524709 is 1 Kotva (blue), 145797597 with 863289365 is 2 Centrální and 2a (blue), 863289364 is the red end of 2 at the chairlift, 206524868 is 3 Poma (blue). All as on live.",
- "unconfirmed": {
-  "566043508": "The ski school area at the moving belt: blue in the table, not drawn as a run on the map. 61 m, kept green as on live; for the next rebuild."
- },
- "changes": []
+ "way_ratings_note": "206524709 is 1 Kotva (blue), 145797597 with 863289365 is 2 Centrální and 2a (blue), 863289364 is the red end of 2 at the chairlift, 206524868 is 3 Poma (blue). 566043508 is the ski school area at the moving belt, blue in the slope table (green on live until 2026-12-25).",
+ "changes": [
+  {
+   "run": "",
+   "way": "566043508",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's slope table (kliny.cz/en/sjezdovky-eng/)",
+   "date": "2026-12-25",
+   "method": "The table gives the ski school area blue; the map draws no run there"
+  }
+ ]
 }
