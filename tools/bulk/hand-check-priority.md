@@ -1386,3 +1386,42 @@ that keeps its mark counts two levels. Compare ways with that rule, not with the
 
 Claimed 2026-12-24 (aerial, #815, branch `claude/aspen-check`): Aspen Snowmass (`aspen-snowmass`), Aspen Mountain (`aspen-mountain`) and Vail (`vail`, stored list only), the full check A to G on the live maps, one at a time.
 Claimed 2026-12-24 (aerial, #809, branch `claude/jackson-hole-check`): Jackson Hole (`jackson-hole`), the full check A to G on the live map, as at Telluride.
+
+## Full hand checks outside the two lists: the first 30 (2026-12-25, #837)
+
+Claimed by aerial. Live mountains that are in neither typed-list table above and not in #836, by the order below and then by size, North America
+first. Left out: Epic resorts and others whose sites refuse us, Wolf Creek and Powder Mountain (ne1), and mountains checked again since 23 December.
+Ratings, joins, lifts, missing and doubled runs and two-way lifts, each against the resort's own current map and list.
+
+| # | Mountain | Runs | Lifts | Result |
+| --- | --- | --- | --- | --- |
+| 1 | Sun Valley - Bald Mountain (`sun-valley-bald-mountain`) | 101 | 12 | to do |
+| 2 | Snowbasin (`snowbasin`) | 138 | 13 | to do |
+| 3 | Brighton (`brighton`) | 63 | 8 | to do |
+| 4 | Mt. Bachelor (`mt-bachelor`) | 106 | 15 | to do |
+| 5 | Taos Ski Valley (`taos-valley`) | 111 | 14 | to do |
+| 6 | Sun Peaks (`sun-peaks`) | 175 | 13 | to do |
+| 7 | Kicking Horse (`kicking-horse`) | 58 | 5 | to do |
+| 8 | Fernie Alpine (`fernie-alpine`) | 133 | 10 | to do |
+| 9 | Sugar Bowl (`sugar-bowl`) | 114 | 13 | to do |
+| 10 | Aspen Highlands (`aspen-highlands`) | 111 | 6 | to do |
+| 11 | Whitefish Mountain (`whitefish-mountain`) | 120 | 16 | to do |
+| 12 | Bretton Woods (`bretton-woods`) | 105 | 9 | to do |
+| 13 | Silver Star Mountain (`silver-star-mountain`) | 147 | 11 | to do |
+| 14 | Castle Mountain (`castle-mountain`) | 147 | 7 | to do |
+| 15 | Panorama Mountain (`panorama-mountain`) | 134 | 10 | to do |
+| 16 | Bromont Montagne d'Expérience (`bromont-montagne-d-experience`) | 110 | 11 | to do |
+| 17 | Bogus Basin Mountain Recreation Area (`bogus-basin-mountain-recreation`) | 106 | 11 | to do |
+| 18 | Purgatory (`purgatory`) | 115 | 12 | to do |
+| 19 | Banff Sunshine Village (`banff-sunshine-village`) | 161 | 14 | to do |
+| 20 | Mount Bohemia (`mount-bohemia`) | 134 | 2 | to do |
+| 21 | Bear Valley (`bear-valley`) | 101 | 9 | to do |
+| 22 | Schweitzer Mountain (`schweitzer-mountain`) | 95 | 10 | to do |
+| 23 | Alyeska (`alyeska`) | 92 | 7 | to do |
+| 24 | Grand Targhee (`grand-targhee`) | 94 | 6 | to do |
+| 25 | Lutsen Mountains (`lutsen-mountains`) | 90 | 7 | to do |
+| 26 | Whitewater (`whitewater`) | 96 | 5 | to do |
+| 27 | 49° North Mountain (`49-north-mountain`) | 89 | 7 | to do |
+| 28 | Marmot Basin (`marmot-basin`) | 91 | 6 | to do |
+| 29 | Holiday Valley (`holiday-valley`) | 69 | 13 | to do |
+| 30 | Loveland Basin (`loveland-basin`) | 86 | 7 | to do |
