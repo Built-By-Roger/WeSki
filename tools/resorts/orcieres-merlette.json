@@ -73,5 +73,7 @@
  "way_names": {
   "245417770": "Les Provençaux",
   "1157443165": "Les Provençaux"
- }
+ },
+ "way_tags": {"1328457802": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Muande: 'télésiège 6 places débrayable' on the resort's own page (https://www.orcieres.com/decouvrir/station/orcieres-se-transforme/, read 2026-12-25); no word there for Drouvet, Estaris, Croze des Hommes and Gnourou; no ride time given"
 }
