@@ -36,5 +36,23 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "way_tags": {
+  "257791126": {
+   "aerialway:duration": "5.43"
+  },
+  "257791130": {
+   "aerialway:duration": "4.43"
+  },
+  "257791129": {
+   "aerialway:duration": "8.2"
+  },
+  "257791125": {
+   "aerialway:duration": "6"
+  },
+  "257791128": {
+   "aerialway:duration": "6.5"
+  }
+ },
+ "way_tags_note": "Ride times printed by the resort (skiwhitepass.com, Hours & Lifts page, read 2026-12-25): Great White Express 5:26, Couloir Express 4:26, Basin Quad 8:12, Far East Triple 6:00, 4 The Birds 6:30."
 }
