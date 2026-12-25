@@ -841,7 +841,11 @@
   },
   "apache": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "575-464-3621",
+   "tel": "+15754643621",
+   "label": "Ski patrol",
+   "source": "https://www.skiapache.com/mountain-info/mountain-safety/",
+   "checked": "2026-12-25"
   },
   "apex-mountain": {
    "country": "CA",
@@ -896,8 +900,9 @@
    "phone": "928-214-4005",
    "tel": "+19282144005",
    "label": "Ski patrol",
-   "source": "https://skimap.org/skimaps/view/45907",
-   "checked": "2026-11-24"
+   "source": "https://www.snowbowl.ski/trail-maps/",
+   "note": "Printed on the resort's current trail map.",
+   "checked": "2026-12-25"
   },
   "arolla": {
    "country": "CH",
@@ -1045,7 +1050,12 @@
   },
   "beaver-mountain": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "435-946-3610 ext. 6",
+   "tel": "+14359463610,6",
+   "label": "Ski patrol",
+   "source": "https://www.skithebeav.com/mountain/ski-patrol/",
+   "note": "The main number, extension 6. The mountain has little mobile coverage.",
+   "checked": "2026-12-25"
   },
   "beaver-valley": {
    "country": "CA",
@@ -3477,7 +3487,11 @@
   },
   "lost-trail": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "406-499-5943",
+   "tel": "+14064995943",
+   "label": "Ski patrol",
+   "source": "https://losttrail.com/ski-patrol/",
+   "checked": "2026-12-25"
   },
   "lost-valley": {
    "country": "US",
@@ -3866,7 +3880,12 @@
   },
   "mount-ashland": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "541-482-2897",
+   "tel": "+15414822897",
+   "label": "Ski patrol",
+   "source": "https://www.mtashland.com/safety-2/",
+   "note": "Printed under 'To Contact Ski Patrol Call'; it is also the ski area's main number.",
+   "checked": "2026-12-25"
   },
   "mount-bohemia": {
    "country": "US",
@@ -4613,7 +4632,12 @@
   },
   "powderhorn": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "970-268-5355",
+   "tel": "+19702685355",
+   "label": "Ski patrol",
+   "source": "https://www.powderhorn.com/winter-trail-map/",
+   "note": "Printed on the winter trail map; the summer safety page gives the same number.",
+   "checked": "2026-12-25"
   },
   "pra-loup-1600": {
    "country": "FR",
@@ -5981,7 +6005,12 @@
   },
   "tenney-mountain": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "603-530-0114",
+   "tel": "+16035300114",
+   "label": "Ski patrol",
+   "source": "https://skitenney.com/mountainsafety/",
+   "note": "During normal hours of operation.",
+   "checked": "2026-12-25"
   },
   "teton-pass": {
    "country": "US",
@@ -6342,7 +6371,12 @@
   },
   "welch-village": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "651-258-2819",
+   "tel": "+16512582819",
+   "label": "Ski patrol",
+   "source": "https://www.welchvillage.com/safety-policies/",
+   "note": "The patrol room, east of the Main Chalet. Every lift operator has an emergency radio.",
+   "checked": "2026-12-25"
   },
   "west-mountain": {
    "country": "US",
