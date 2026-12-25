@@ -845,7 +845,7 @@
   },
   "apex-mountain": {
    "country": "CA",
-   "checked": "2026-11-23"
+   "checked": "2026-12-25"
   },
   "appalachian-mountain": {
    "country": "US",
@@ -1517,7 +1517,11 @@
   },
   "camelback-mountain": {
    "country": "US",
-   "checked": "2026-11-24"
+   "phone": "570-629-8759",
+   "tel": "+15706298759",
+   "label": "Camelback Ski Patrol",
+   "source": "https://www.camelbackresort.com/mountain-safety",
+   "checked": "2026-12-25"
   },
   "camp-fortune": {
    "country": "CA",
@@ -2615,8 +2619,8 @@
    "checked": "2026-12-13"
   },
   "hochficht-bohmerwald": {
-   "country": "CZ",
-   "checked": "2026-12-13"
+   "country": "AT",
+   "checked": "2026-12-25"
   },
   "hochkar": {
    "country": "AT",
@@ -2627,8 +2631,8 @@
    "checked": "2026-12-13"
   },
   "hochlitten-riefensberg": {
-   "country": "DE",
-   "checked": "2026-12-13"
+   "country": "AT",
+   "checked": "2026-12-25"
   },
   "hochoetz-kuhtai": {
    "country": "AT",
@@ -2743,8 +2747,8 @@
    "checked": "2026-12-13"
   },
   "ifen": {
-   "country": "DE",
-   "checked": "2026-12-13"
+   "country": "AT",
+   "checked": "2026-12-25"
   },
   "iizuna-higashi-kogen": {
    "country": "JP",
@@ -2951,8 +2955,8 @@
    "checked": "2026-12-13"
   },
   "kaunertaler-gletscher": {
-   "country": "IT",
-   "checked": "2026-12-13"
+   "country": "AT",
+   "checked": "2026-12-25"
   },
   "kawaba-kawaba-suki-ba": {
    "country": "JP",
@@ -3164,7 +3168,11 @@
   },
   "la-molina": {
    "country": "ES",
-   "checked": "2026-12-13"
+   "phone": "+34 972 14 50 87",
+   "tel": "+34972145087",
+   "label": "La Molina emergencies (SOS)",
+   "source": "https://pirineu365.cat/wp-content/uploads/2026/12/planol_hivern_molina_digital_2027.pdf",
+   "checked": "2026-12-25"
   },
   "la-norma": {
    "country": "FR",
@@ -3192,7 +3200,11 @@
   },
   "la-rosiere": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 4 79 40 12 02",
+   "tel": "+33479401202",
+   "label": "La Rosière ski patrol (secours)",
+   "source": "https://www.larosiere.ski/fr/securite",
+   "checked": "2026-12-25"
   },
   "la-thuile": {
    "country": "IT",
@@ -3507,8 +3519,8 @@
    "phone": "802-989-0012",
    "tel": "+18029890012",
    "label": "Mad River Glen Ski Patrol",
-   "source": "https://skimap.org/skimaps/view/35347",
-   "checked": "2026-11-23"
+   "source": "https://www.madriverglen.com/ski-patrol/",
+   "checked": "2026-12-25"
   },
   "mad-river-mountain": {
    "country": "US",
@@ -3777,7 +3789,11 @@
   },
   "mont-sainte-anne": {
    "country": "CA",
-   "checked": "2026-11-23"
+   "phone": "418-827-4561 ext. 4444",
+   "tel": "+14188274561,4444",
+   "label": "Patrouille Mont-Sainte-Anne (ski patrol)",
+   "source": "https://mont-sainte-anne.com/securite-en-montagne/",
+   "checked": "2026-12-25"
   },
   "mont-saxonnex": {
    "country": "FR",
@@ -4014,7 +4030,12 @@
   },
   "mt-norquay": {
    "country": "CA",
-   "checked": "2026-11-23"
+   "phone": "403-760-3003",
+   "tel": "+14037603003",
+   "label": "Norquay Ski Patrol",
+   "hours": "9:30 am to 4:30 pm and during night skiing",
+   "source": "https://banffnorquay.com/safety-risk-awareness/",
+   "checked": "2026-12-25"
   },
   "mt-seymour": {
    "country": "CA",
@@ -4077,9 +4098,8 @@
    "phone": "1 (403) 591-7777 ext. 7238",
    "tel": "+14035917777,7238",
    "label": "Ski patrol",
-   "source": "https://skinakiska.com/?p=5769",
-   "note": "resort Emergency Line page: dial 1 (403) 591-7777 Ext. 7238 for ski patrol; found by web search (page not opened from the container)",
-   "checked": "2026-11-24"
+   "source": "https://skinakiska.com/discover-nakiska/mountain-safety/",
+   "checked": "2026-12-25"
   },
   "nalovardo": {
    "country": "SE",
@@ -4110,8 +4130,8 @@
    "checked": "2026-12-13"
   },
   "nassfeld-mokrine": {
-   "country": "IT",
-   "checked": "2026-12-13"
+   "country": "AT",
+   "checked": "2026-12-25"
   },
   "nax-mont-noble": {
    "country": "CH",
@@ -4471,7 +4491,11 @@
   },
   "pico-mountain": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "802-422-1243",
+   "tel": "+18024221243",
+   "label": "Pico Ski Patrol",
+   "source": "https://picomountain.com/contact-us",
+   "checked": "2026-12-25"
   },
   "pila": {
    "country": "IT",
@@ -4656,7 +4680,7 @@
    "tel": "+16038565117",
    "label": "Ragged Mountain on-site incident line",
    "source": "https://www.raggedmountainresort.com/winter-sports-safety-act/",
-   "checked": "2026-11-23"
+   "checked": "2026-12-25"
   },
   "ramundberget": {
    "country": "SE",
@@ -4843,8 +4867,8 @@
    "checked": "2026-12-13"
   },
   "riksgransen": {
-   "country": "NO",
-   "checked": "2026-12-13"
+   "country": "SE",
+   "checked": "2026-12-25"
   },
   "rinerhorn": {
    "country": "CH",
@@ -4920,7 +4944,11 @@
   },
   "rukatunturi-ruka": {
    "country": "FI",
-   "checked": "2026-12-13"
+   "phone": "+358 40 481 8900",
+   "tel": "+358404818900",
+   "label": "Ruka ski patrol",
+   "source": "https://www.ruka.fi/fi/hiihtokeskus/rinteet/rinneturvallisuus",
+   "checked": "2026-12-25"
   },
   "saalbach": {
    "country": "AT",
@@ -4952,8 +4980,8 @@
    "phone": "207-864-5671 ext. 214",
    "tel": "+12078645671,214",
    "label": "Saddleback Ski Patrol",
-   "source": "https://www.saddlebackmaine.com/about-us/ski-patrol/",
-   "checked": "2026-11-23"
+   "source": "https://saddlebackmaine.com/ski-patrol/",
+   "checked": "2026-12-25"
   },
   "safsen": {
    "country": "SE",
@@ -5586,8 +5614,8 @@
    "checked": "2026-12-13"
   },
   "soszow": {
-   "country": "CZ",
-   "checked": "2026-12-13"
+   "country": "PL",
+   "checked": "2026-12-25"
   },
   "sotwiny-arena": {
    "country": "PL",
@@ -5664,7 +5692,7 @@
   },
   "steinplatte-winklmoosalm": {
    "country": "AT",
-   "checked": "2026-12-13"
+   "checked": "2026-12-25"
   },
   "stevens-pass": {
    "country": "US",
@@ -6017,7 +6045,11 @@
   },
   "timberline-lodge": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "503-272-3305",
+   "tel": "+15032723305",
+   "label": "Timberline First Aid Room (ski patrol)",
+   "source": "https://timberlinelodge.com/mountain/safety/timberline-ski-patrol/",
+   "checked": "2026-12-25"
   },
   "timberline-mountain": {
    "country": "US",
@@ -6522,8 +6554,8 @@
    "checked": "2026-12-13"
   },
   "zadni-telnice": {
-   "country": "DE",
-   "checked": "2026-12-13"
+   "country": "CZ",
+   "checked": "2026-12-25"
   },
   "zao-onsen": {
    "country": "JP",
@@ -6555,8 +6587,8 @@
    "checked": "2026-12-13"
   },
   "zinkenlifte-durrnberg-hallein": {
-   "country": "DE",
-   "checked": "2026-12-13"
+   "country": "AT",
+   "checked": "2026-12-25"
   },
   "zoblen-schattwald": {
    "country": "AT",
