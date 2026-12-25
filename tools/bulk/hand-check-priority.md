@@ -1426,6 +1426,27 @@ Ratings, joins, lifts, missing and doubled runs and two-way lifts, each against 
 | 29 | Holiday Valley (`holiday-valley`) | 69 | 13 | to do |
 | 30 | Loveland Basin (`loveland-basin`) | 86 | 7 | to do |
 
+## Full hand checks in Asia, Australia, New Zealand and South America: the first twelve (2026-12-25, #837)
+
+Claimed by aerial (`claude/full-checks-asia-1`). The biggest and most visited live mountains there that have no full check in
+`docs/MOUNTAIN_CHECKLIST.md`; Japan, Korea and Kazakhstan first, because they are open now. Left out: Niseko United and Thaiwoo (sites closed to us or not
+reachable), Songhua Lake (no list of the resort known) and Epic resorts. Europe is done by another session.
+
+| # | Mountain | Runs | Lifts | Result |
+| --- | --- | --- | --- | --- |
+| 1 | Hakuba Happo One (`hakuba-happo-one`) | 28 | 22 | done 2026-12-25, `full-checks-asia.md` |
+| 2 | Furano ski resort (`furano`) | 28 | 10 | to do |
+| 3 | Tomamu (`tomamu`) | 29 | 7 | to do |
+| 4 | Ishiuchi Maruyama (`ishiuchi-maruyama`) | 18 | 14 | to do |
+| 5 | Sapporo Teine (`sapporo-teine`) | 14 | 12 | to do |
+| 6 | Muju Deogyusan Resort (`muju-deogyusan-muju-deogyusan`) | 24 | 11 | to do |
+| 7 | Shymbulak (`shymbulak`) | 13 | 11 | to do |
+| 8 | The Remarkables (`the-remarkables`) | 36 | 7 | to do |
+| 9 | Mount Hutt (`mount-hutt`) | 32 | 5 | to do |
+| 10 | Las Leñas (`las-lenas`) | 33 | 13 | to do |
+| 11 | Chapelco (`chapelco`) | 24 | 16 | to do |
+| 12 | Cerro Bayo (`cerro-bayo`) | 31 | 13 | to do |
+
 ## Second, blind readings of maps that one reader had read (2026-12-25, #836)
 
 For mountains with no typed list of levels we may read. The reader gets only enlarged pieces of the resort's own current map, not our ratings, and
