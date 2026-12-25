@@ -1413,9 +1413,18 @@ writes down name, colour or symbol and how sure they are; then it is compared wi
 | Balderschwang (`balderschwang-hochschelpen-riedberger-ho`) | November 2022, on the home page | 17 numbers | all agree; 16 and 17 are numbered differently on ours |
 | Domobianca (`domobianca`) | 2026-27 map and typed list with levels, own site | 24 | none too easy; black Lavancale bis and Moncucco are not on our map |
 | Monte Pora (`monte-pora`) | typed list with levels, own site | 24 | none too easy; Stradina del Vareno is not in the list any more, so it gets a guess mark: copy made |
+| Betelberg (`betelberg`) | typed list with levels, own site | 17 | none too easy |
+| Mt Timothy (`mount-timothy`) | 2023, still the one on the own site | 30 | all agree |
+| Le Melette (`lemelette`) | 2026-27 leaflet, own site | 14 | none too easy; some numbers have changed |
+| Mijanès-Donezan (`mijanes-donezan`) | own site | 15 | all agree |
+| Centre Vorlage (`centre-vorlage`) | winter 2025, own site | 18 | all agree; 19 to 29 (glades, climbing and bike trails) are not on ours |
+| Chantecler (`chantecler`) | 2023, still the one on the own site | 25 | all agree |
+| Rothwald (`rothwald`) | own site | 8 | all agree; the blue 4 Jochtwald is not on ours |
+| Numajiri (`numajiri`) | 2026-27 map and typed course list, own site | 7 | all agree or are harder on ours |
 
 Not read, because the resort's site or the place where its map lies is closed to us (2026-12-25): Kimberley (www.skikimberley.com
 names us in its robots.txt; the same resort's address without www does not, but a no from the resort counts for both), Titus and
 China Peak (map on static.wixstatic.com), Thredbo (map on cdn.thredbo.com.au), Bolsterlang (list from Intermaps), Tarvisio,
 Zieleniec, Gore, Belleayre, Colere, Waterville Valley, Sansicario, Crévacol, Seven Springs. No map or list with levels found on
-the own site: Tschiertschen, Nevis Range.
+the own site: Tschiertschen, Nevis Range. Second round, closed too: Poley Mountain, Showdown, Dundret, Mystery Mountain, San
+Bernardino and White Pine (robots.txt names us), Mountain High (closed to all), Nara (robots.txt not readable).
