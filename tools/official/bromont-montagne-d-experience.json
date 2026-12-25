@@ -20,7 +20,6 @@
   "Canmore": 0,
   "Carmel": 2,
   "Chambly": 3,
-  "Cincinnati": 3,
   "Cleveland": 0,
   "Connex Prk": 1,
   "Cornwall": 0,
@@ -105,7 +104,6 @@
   "Sherbrooke": 3,
   "Sonoma": 3,
   "Sorel": 1,
-  "St-Hyacinthe": 0,
   "St-Lambert": 3,
   "St-Louis": 1,
   "St-Paul l'Ermite": 2,
@@ -121,7 +119,6 @@
   "Vancouver": 1,
   "Vernon": 2,
   "Victoriaville": 0,
-  "Warden": 1,
   "Washington": 3,
   "Waterloo": 3,
   "Wells": 1,
@@ -172,6 +169,18 @@
      "source": "bromontmontagne.com/conditions-detaillees/ (updated 2026-12-19): not on the resort's trail list"
     }
    ]
+  },
+  "Cincinnati": {
+   "reason": "a glade on the 2025 map that the resort no longer shows",
+   "kind": "not_on_list",
+   "sources": [
+    {
+     "source": "the resort's 2026-27 trail map (bromontmontagne.com Carte_Ski_Web_10x6-2027-VF1-1.pdf, made 2026-12-09), read 2026-12-25, read again by a second reader who did not know the first result: not printed"
+    },
+    {
+     "source": "the resort's own trail list (bromontmontagne.com/conditions-detaillees/), read 2026-12-25: not listed"
+    }
+   ]
   }
  },
  "lifts_source": "Bromont 2025 winter trail map (skimap.org map 39088): lifts listed by number per side (1A-1C magic carpets, 2 to 9 chairs); OpenStreetMap names them by the same numbers",
@@ -180,6 +189,23 @@
   "1367116531": "OpenStreetMap's Kananaskis, not on the resort's 2025 map nor its current list, but the way out at the bottom of Regina, Medicine Hat and Vancouver (hiding it left them dead ends): shown unnamed as a linking piece (hand check 2026-12-20)"
  },
  "changes": [
-  "2026-12-23 Moose Jaw (102) black -> double black: the resort's own list shows the double diamond and the wood sign; the 2025 map was read as one diamond, the harder is kept"
- ]
+  {
+   "run": "Moose Jaw",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own list shows the double diamond and the wood sign; the 2025 map was read as one diamond, the harder is kept",
+   "date": "2026-12-23"
+  },
+  {
+   "run": "Warden (way 1367116529), now the top of Montréal",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's 2026-27 trail map: the line from the top of lift 3 to Montréal is Montréal (42), black from the very top to the bottom; no Warden on the map or on the list",
+   "date": "2026-12-25"
+  }
+ ],
+ "full_check": "2026-12-25 (#837): every run, part by part, against the 2026-27 map and the list of the same day. Harder than some parts of the map on purpose, because one line carries one rating: Carmel, Los Angeles, the lower parts of Knowlton (blue there), New York and Max Parrot (green there).",
+ "open_points": {
+  "Grizzly": "on neither the resort's 2026-27 map nor its list (both read 2026-12-25), but on our map the only way on from the green run Jasper: it stays until Calgary (96, green), the real way down there, is drawn. Then hide it."
+ }
 }

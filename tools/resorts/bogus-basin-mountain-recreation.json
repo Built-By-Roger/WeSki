@@ -49,5 +49,11 @@
  "rename": {
   "Ida Bell": "Ida Belle",
   "Lu Lu": "Lulu"
- }
+ },
+ "way_tags": {
+  "1263931355": {
+   "name": "Bitterroot #5"
+  }
+ },
+ "way_tags_note": "2026-12-25 (#837): OpenStreetMap writes Bitteroot; the resort's lift list writes Bitterroot"
 }
