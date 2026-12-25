@@ -2802,7 +2802,11 @@
   },
   "ishiuchi-maruyama": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 25-783-2177",
+   "tel": "+81257832177",
+   "label": "Ishiuchi Maruyama Patrol Center",
+   "source": "https://ishiuchi.or.jp/winter/wp/wp-content/uploads/2025/12/25-26_ysl%EF%BC%86ishiuchi_%E3%83%9E%E3%83%83%E3%83%97.pdf",
+   "checked": "2026-12-25"
   },
   "iso-syote": {
    "country": "FI",
@@ -3957,7 +3961,11 @@
   },
   "mount-hutt": {
    "country": "NZ",
-   "checked": "2026-12-13"
+   "phone": "+64 3 307 6323",
+   "tel": "+6433076323",
+   "label": "Mt Hutt ski patrol",
+   "source": "https://www.mthutt.co.nz/contact",
+   "checked": "2026-12-25"
   },
   "mount-kato": {
    "country": "US",
@@ -6074,7 +6082,12 @@
   },
   "the-remarkables": {
    "country": "NZ",
-   "checked": "2026-12-14"
+   "phone": "+64 3 441 1456",
+   "tel": "+6434411456",
+   "label": "The Remarkables ski patrol",
+   "hours": "9am to 4pm",
+   "source": "https://www.theremarkables.co.nz/contact",
+   "checked": "2026-12-25"
   },
   "thollon-les-memises": {
    "country": "FR",
@@ -6155,7 +6168,11 @@
   },
   "tomamu": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 167-58-1220",
+   "tel": "+81167581220",
+   "label": "Hoshino Resorts Tomamu Ski Area emergency number",
+   "source": "https://www.snowtomamu.jp/assets/ski/pdf/w3w-01-en.pdf",
+   "checked": "2026-12-25"
   },
   "torgnon": {
    "country": "IT",

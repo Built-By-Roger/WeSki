@@ -1,6 +1,6 @@
 {
  "source": "Sapporo Teine's own course page (sapporo-teine.com/snow/course), all 15 courses with number, name and level in words, and its trail map PDF of 16 November 2026 (course_map.pdf on the same page), which agree on every course; beginner green, intermediate red, advanced black, the Japanese scheme",
- "fetched": "2026-12-22",
+ "fetched": "2026-12-25",
  "runs": {
   "City View Cruise": 2,
   "City View Panarama": 2,
@@ -15,7 +15,8 @@
   "Shirakaba Sun Dance": 0,
   "Shirakaba Sun Rise": 2,
   "Shirakaba Sun Shine": 0,
-  "Shirakaba Sun Trap": 0
+  "Shirakaba Sun Trap": 0,
+  "Sapporo Olympic Course Men's and Women's Slalom": 3
  },
  "scheme": "colour",
  "runs_note": "North Face (HZ-4, Kitakabe) is 'expert' (最上級) on the course page, one step above advanced, and a black diamond on the map; black is the hardest course colour in Japan. HZ-6, the Olympic Men's and Women's Slalom (advanced), has no name in OpenStreetMap: by position it is the unnamed black line 506729393 (470 m, 720 to 548 m), already black (checked 2026-12-22).",

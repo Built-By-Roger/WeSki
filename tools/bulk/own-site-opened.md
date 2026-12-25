@@ -275,3 +275,7 @@ supplier's service, not read. Boyne-built sites (`/api/reportpal`): leave out en
 the same resort, does not. The trail map PDF was read from the second address on 2026-12-22 before this was noticed. Do not open the site again.
 
 **Rule since 2026-12-25:** before the first page of a site, read robots.txt of the address with www and of the one without. The stricter one counts for both.
+
+**The Remarkables (`the-remarkables`), Mount Hutt (`mount-hutt`), Coronet Peak (`coronet-peak`): bot check since 2026-12-25, do not open.** This holds for
+www.theremarkables.co.nz, www.mthutt.co.nz, www.coronetpeak.co.nz and www.nzski.com: on 2026-12-25 the first three answered one session's plain requests
+openly (what was read then is used) and stopped another session's with a check for automated readers, and www.nzski.com stopped both.

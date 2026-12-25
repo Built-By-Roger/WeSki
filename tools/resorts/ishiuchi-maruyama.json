@@ -39,6 +39,45 @@
   "skimap": "1485",
   "web": "https://www.ishiuchi.or.jp/"
  },
+ "extra_trails": [
+  {
+   "name": "ハツカ石バイパス",
+   "piece": true,
+   "pts": [[138.792516, 36.970752], [138.792589, 36.970582], [138.792674, 36.970358], [138.792758, 36.970153], [138.79284, 36.970046], [138.792942, 36.970012], [138.793034, 36.969932], [138.793151, 36.969781], [138.79329, 36.969622], [138.793429, 36.969498], [138.793488, 36.969382], [138.793503, 36.969247], [138.793553, 36.969068], [138.793595, 36.968798], [138.793636, 36.968529], [138.793688, 36.968304], [138.79375, 36.96808], [138.793777, 36.967945]],
+   "long_ok": "2026-12-25: 340 m, 510 to 476 m, steepest 30 m 16 degrees, no climb; a clear road on the aerial photo (GSI Japan) down to run 25, then over the open slope of 25. Agreed with the controller of the map checks, 2026-12-25",
+   "why": "course 23, a connecting course in the resort's list (https://ishiuchi.or.jp/winter/ski/lift-course/, read 2026-12-25): straight on from course 21 back to Hatsukaishi, 850 m, at most 10 degrees. The resort's 2025-26 course map draws it from the end of 21 under lift A-4 towards 25; a second reader read the same without knowing this line"
+  },
+  {
+   "name": "",
+   "piece": true,
+   "pts": [[138.793777, 36.967945], [138.79373, 36.967629], [138.793648, 36.967357], [138.793522, 36.967039], [138.793472, 36.966813], [138.793525, 36.966544], [138.793556, 36.966256], [138.793727, 36.966151], [138.793899, 36.966055], [138.793992, 36.965921], [138.793973, 36.965813], [138.793854, 36.965667], [138.793689, 36.965537], [138.793523, 36.965444], [138.793447, 36.965353], [138.793518, 36.965246], [138.793588, 36.965148]],
+   "long_ok": "2026-12-25: 355 m, 476 to 449 m, steepest 30 m 10 degrees, climbs 2 m in all; over the slope of 25, then a track and the road round the pool of the ski jump on the same photo. Agreed with the controller of the map checks, 2026-12-25",
+   "why": "the same course map draws an arrow in the connecting colour, without a number or name, from 25 past the ski jump to the top of 26; so no name here"
+  },
+  {
+   "name": "林間コース",
+   "pts": [[138.795213, 36.970249], [138.795311, 36.970279], [138.795409, 36.97031], [138.795507, 36.970341], [138.795549, 36.970429], [138.795592, 36.970517], [138.795634, 36.970604], [138.795677, 36.970692], [138.795655, 36.970776], [138.795632, 36.97086], [138.795611, 36.970945], [138.795631, 36.971035], [138.795651, 36.971126], [138.79567, 36.971216], [138.79569, 36.971307], [138.79571, 36.971397], [138.795727, 36.971483], [138.795742, 36.971569], [138.795759, 36.971655], [138.795775, 36.971741], [138.79581, 36.971822], [138.795844, 36.971902], [138.795879, 36.971983], [138.795913, 36.972065], [138.79593, 36.972152], [138.795948, 36.972239], [138.795964, 36.972325], [138.796005, 36.972404], [138.796045, 36.972483], [138.79612, 36.972476], [138.796196, 36.972469], [138.796257, 36.972402], [138.796319, 36.972337], [138.796302, 36.972242], [138.796286, 36.972148], [138.796261, 36.97205], [138.796235, 36.971952], [138.79621, 36.971853], [138.79622, 36.971757], [138.796229, 36.97166], [138.796239, 36.971563], [138.79629, 36.971489], [138.796342, 36.971414], [138.796395, 36.971339], [138.796446, 36.971266], [138.796487, 36.97119], [138.796528, 36.971115], [138.796568, 36.971039], [138.796584, 36.970956], [138.7966, 36.970873], [138.796616, 36.97079], [138.796663, 36.97071], [138.796711, 36.970629], [138.796758, 36.970549], [138.796792, 36.970452], [138.796827, 36.970355], [138.796862, 36.970258], [138.796896, 36.970155], [138.796931, 36.970052], [138.796965, 36.969949], [138.796978, 36.96987], [138.796938, 36.969716], [138.796886, 36.96958], [138.796822, 36.969444], [138.796806, 36.969218], [138.796799, 36.969083], [138.796749, 36.968857], [138.7967, 36.968631], [138.796649, 36.968449], [138.796619, 36.968314], [138.796616, 36.968043], [138.796657, 36.967774], [138.79671, 36.967504], [138.796771, 36.967325], [138.796822, 36.967128], [138.79687, 36.967011], [138.796963, 36.966887], [138.797134, 36.9668], [138.797461, 36.966752]],
+   "long_ok": "2026-12-25: 981 m, 451 to 382 m, steepest 30 m 9 degrees, climbs 4 m in all; one road on the same photo, partly under trees. Agreed with the controller of the map checks, 2026-12-25",
+   "why": "course 24 in the resort's list (https://ishiuchi.or.jp/winter/ski/lift-course/, read 2026-12-25): the gentle connecting way from the Chuo area back to the Hatsukaishi base, in at the left of the foot of the Chuo high-speed lift; green on the 2025-26 course map. The resort gives 850 m, this line is 981 m"
+  }
+ ],
+ "way_names": {
+  "504529030": "尾根コース",
+  "504529033": "大丸山ゲレンデ",
+  "504529040": "パラダイスコース"
+ },
+ "way_tags": {
+  "504529058": {"aerialway:detachable": "yes"},
+  "504529059": {"aerialway:detachable": "yes"},
+  "504529060": {"aerialway:detachable": "yes"}
+ },
+ "way_tags_note": "by name only, no speed is published: 観光第3エクスプレス / Kanko No.3 Express, 中央高速トリプルリフト / Chuo High Speed Triple Lift and 山頂高速リフト / Sancho High Speed Lift in the lift table of the resort's 2025-26 course map, https://ishiuchi.or.jp/winter/wp/wp-content/uploads/2025/12/25-26_ysl%EF%BC%86ishiuchi_%E3%83%9E%E3%83%83%E3%83%97.pdf (read 2026-12-25)",
+ "two_way_lifts": ["504529069", "504529068", "504529067"],
+ "two_way_lifts_note": "the same map marks A-1 Sunrise Express, A-3 Tirol (already two-way), B-1 and B-2 Kanko Express with an asterisk: lifts that can be ridden down",
+ "drop_ways": {
+  "592152120": "a chair by the ski jump, joined to no run; it is in neither the resort's lift table, https://ishiuchi.or.jp/winter/ski/lift-course/ (read 2026-12-25), nor on its 2025-26 course map (a second reader, asked which lifts are drawn there, found none by the ski jump)"
+ },
+ "skip_pois": ["新潟みらい建設(株)石内アスファルトプラント"],
  "area_name": "石打丸山スキー場",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",

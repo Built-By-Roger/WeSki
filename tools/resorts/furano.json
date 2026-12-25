@@ -63,8 +63,17 @@
  "way_names": {
   "667069894": "K3",
   "667050297": "Prince",
-  "20507322337": "K3"
+  "20507322337": "K3",
+  "667041756": "F3",
+  "667041761": "F3"
  },
+ "way_names_note": "F3: OpenStreetMap has both ways as backcountry without a name, which would hide them; the resort's 2026-27 map (https://www.princehotels.com/en/ski/furano/mountain_map.jpg, read 2026-12-25 by two readers) draws F3 there as an ungroomed intermediate run",
+ "way_tags": {
+  "507273152": {"aerialway:detachable": "yes"},
+  "303769182": {"aerialway:detachable": "yes"}
+ },
+ "way_tags_note": "the legend of the resort's 2026-27 map calls both \"high-speed quad\" (https://www.princehotels.com/en/ski/furano/mountain_map.jpg, read 2026-12-25)",
+ "skip_pois": ["創価学会", "グループハウスすまいる"],
  "drop_ways": {
   "667078042": "a second copy of Rinkan (way 667099043): the same line from end to end, without a name"
  }

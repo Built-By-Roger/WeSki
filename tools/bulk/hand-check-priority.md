@@ -1435,14 +1435,14 @@ reachable), Songhua Lake (no list of the resort known) and Epic resorts. Europe 
 | # | Mountain | Runs | Lifts | Result |
 | --- | --- | --- | --- | --- |
 | 1 | Hakuba Happo One (`hakuba-happo-one`) | 28 | 22 | done 2026-12-25, `full-checks-asia.md` |
-| 2 | Furano ski resort (`furano`) | 28 | 10 | to do |
-| 3 | Tomamu (`tomamu`) | 29 | 7 | to do |
-| 4 | Ishiuchi Maruyama (`ishiuchi-maruyama`) | 18 | 14 | to do |
-| 5 | Sapporo Teine (`sapporo-teine`) | 14 | 12 | to do |
-| 6 | Muju Deogyusan Resort (`muju-deogyusan-muju-deogyusan`) | 24 | 11 | to do |
-| 7 | Shymbulak (`shymbulak`) | 13 | 11 | to do |
-| 8 | The Remarkables (`the-remarkables`) | 36 | 7 | to do |
-| 9 | Mount Hutt (`mount-hutt`) | 32 | 5 | to do |
+| 2 | Furano ski resort (`furano`) | 28 | 10 | done 2026-12-25, `full-checks-asia.md` |
+| 3 | Tomamu (`tomamu`) | 29 | 7 | done 2026-12-25, `full-checks-asia.md` |
+| 4 | Ishiuchi Maruyama (`ishiuchi-maruyama`) | 18 | 14 | done 2026-12-25, `full-checks-asia.md` |
+| 5 | Sapporo Teine (`sapporo-teine`) | 14 | 12 | done 2026-12-25, `full-checks-asia.md` |
+| 6 | Muju Deogyusan Resort (`muju-deogyusan-muju-deogyusan`) | 24 | 11 | done 2026-12-25, `full-checks-asia.md` |
+| 7 | Shymbulak (`shymbulak`) | 13 | 11 | done 2026-12-25, `full-checks-asia.md` |
+| 8 | The Remarkables (`the-remarkables`) | 36 | 7 | done 2026-12-25, `full-checks-asia.md` |
+| 9 | Mount Hutt (`mount-hutt`) | 32 | 5 | done 2026-12-25, `full-checks-asia.md` |
 | 10 | Las Leñas (`las-lenas`) | 33 | 13 | to do |
 | 11 | Chapelco (`chapelco`) | 24 | 16 | to do |
 | 12 | Cerro Bayo (`cerro-bayo`) | 31 | 13 | to do |

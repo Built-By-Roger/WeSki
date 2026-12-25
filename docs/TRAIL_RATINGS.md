@@ -69,6 +69,11 @@ makes a run easier: those runs are listed as left alone and wait for a normal re
 that the run before it still has a way on. Show the result on the preview
 (`node tools/preview/maps.mjs <id>`) before it goes live.
 
+**From colours to symbols without a rebuild:** `python3 tools/switch_signs.py <id>` draws a map in piste colours with green
+circles, blue squares and black diamonds instead, for a resort whose own map or list uses those. It changes no level, prints
+every run's sign before and after, and writes only with `--write`. It refuses unless the config says `"scheme": "us"` and
+the ratings file is by level and has a `signs_note`.
+
 **Before every live push:** `python3 tools/check_easier.py push <id> [<id> ...]` compares the preview's copy of each map
 with the live one and lists every run that would get easier. It fails unless `changes` in `tools/official/<id>.json`
 records that run with the new rating and the resort's source, so record an easier rating there first. A run nobody can
