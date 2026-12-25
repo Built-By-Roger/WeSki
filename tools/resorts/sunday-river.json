@@ -97,5 +97,14 @@
  ],
  "isolated_notes": {
   "Gould Academy Surface Lift": "race training only: the resort's interactive map says 'Access is limited to Gould Academy program participants' (2026-12-24). Directions must not ride it; the live copy has no ride for it in the network"
- }
+ },
+ "way_tags": {
+  "198546884": {
+   "aerialway:duration": "4.5"
+  },
+  "1146791995": {
+   "aerialway:detachable": "yes"
+  }
+ },
+ "way_tags_note": "The resort's own page (sundayriver.com/the-mountain/signature-lifts, read 2026-12-25): Jordan 8 goes \"to the summit in just 4.5 minutes\"; Barker 6 is a \"high-speed Doppelmayr D-Line\", \"just over four and a half minutes\", so its time is the length at 5 m/s. Nothing is said of the speed of the Chondola or the other quads"
 }

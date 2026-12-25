@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Lists chairlifts that are probably shown too slow (#841): 4 or more seats, longer than 900 m, 2.6 m/s or slower, not marked
-detachable, and with no ride time or detachable mark from the resort in tools/resorts/<id>.json. A long quad can really be slow: the
-list says where to look, never what is true. Most visited mountains first (the order in tools/bulk/hand-check-priority.md),
+"""Lists chairlifts that are probably shown too slow (#841): 4 or more seats, longer than 900 m, 2.6 m/s or slower, and with no ride time or detachable mark from the resort in tools/resorts/<id>.json. A long quad can really be slow: the
+list says where to look, never what is true. A chair of any size that the map itself marks detachable and still shows slow is listed
+too: that map only has to be built or corrected again. Hidden lifts are left out. Most visited mountains first (the order in tools/bulk/hand-check-priority.md),
 then the biggest.
 
     python3 tools/slow_chairs.py [--maps <folder of <id>/resort.json>] [--write]     # --write: tools/bulk/slow-chairs.md
@@ -20,8 +20,8 @@ def slow_chairs(resort, config):
     out = []
     for l in resort["lifts"]:
         tags = config.get("way_tags", {}).get(str(l.get("osm")), {})
-        if (l["kind"] == "chair" and (l.get("seats") or 0) >= SEATS and l["len"] > LENGTH and l["dur"] > 0
-                and l["len"] / l["dur"] <= SPEED and not l.get("detach")
+        if (l["kind"] == "chair" and not l.get("hide") and l["dur"] > 0 and l["len"] / l["dur"] <= SPEED
+                and (l.get("detach") or (l.get("seats") or 0) >= SEATS and l["len"] > LENGTH)
                 and "aerialway:duration" not in tags and tags.get("aerialway:detachable") != "yes"):
             out.append(l)
     return out
@@ -51,8 +51,8 @@ def main(args):
     lines = [f"{looked} maps looked at, {len(rows)} with {sum(len(x[4]) for x in rows)} chairs to look at."]
     for away, title in ((False, "USA and Canada"), (True, "Everywhere else")):
         lines += ["", f"## {title}", "", "| Mountain | Chair | Way | Seats | Length | Shown |", "| --- | --- | --- | --- | --- | --- |"]
-        lines += [f"| {r['name']} (`{r['id']}`) | {l['name']} | {l.get('osm')} | {l['seats']} | {l['len']} m | "
-                  f"{l['dur'] / 60:.1f} min, {l['len'] / l['dur']:.1f} m/s |" for a, _, _, r, found in rows if a == away for l in found]
+        lines += [f"| {r['name']} (`{r['id']}`) | {l['name']} | {l.get('osm')} | {l.get('seats') or '?'} | {l['len']} m | "
+                  f"{l['dur'] / 60:.1f} min, {l['len'] / l['dur']:.1f} m/s{', marked detachable' if l.get('detach') else ''} |" for a, _, _, r, found in rows if a == away for l in found]
     if "--write" in args:
         head = "# Chairlifts that are probably shown too slow (#841)\n\nMade by `python3 tools/slow_chairs.py --write`: do not edit by hand. " \
                "A chair leaves the list when its ride time, or the word detachable, stands in the mountain's config with its source.\n\n"

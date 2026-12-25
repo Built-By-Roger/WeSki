@@ -2,40 +2,38 @@
 
 Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair leaves the list when its ride time, or the word detachable, stands in the mountain's config with its source.
 
-1346 maps looked at, 445 with 922 chairs to look at.
+1346 maps looked at, 437 with 935 chairs to look at.
 
 ## USA and Canada
 
 | Mountain | Chair | Way | Seats | Length | Shown |
 | --- | --- | --- | --- | --- | --- |
 | Vail (`vail`) | Cascade Village Lift | 190560472 | 4 | 991 m | 10.0 min, 1.7 m/s |
+| Breckenridge (`breckenridge`) | Independence SuperChair | 23259945 | 6 | 2273 m | 15.8 min, 2.4 m/s, marked detachable |
+| Breckenridge (`breckenridge`) | Rocky Mountain SuperChair | 129449255 | 4 | 1619 m | 11.2 min, 2.4 m/s, marked detachable |
+| Breckenridge (`breckenridge`) | Freedom Superchair | 842876947 | 4 | 1711 m | 11.9 min, 2.4 m/s, marked detachable |
+| Breckenridge (`breckenridge`) | Peak 8 SuperConnect Upper | 1547803505 | 4 | 941 m | 6.5 min, 2.4 m/s, marked detachable |
 | Breckenridge (`breckenridge`) | Falcon SuperChair | 23259961 | 6 | 1706 m | 11.8 min, 2.4 m/s |
+| Breckenridge (`breckenridge`) | Peak 8 SuperConnect Lower | 23259946 | 4 | 1574 m | 10.9 min, 2.4 m/s, marked detachable |
 | Park City (`park-city`) | Dreamscape | 31772920 | 4 | 1006 m | 7.0 min, 2.4 m/s |
 | Park City (`park-city`) | McConkey's Hi-Speed Six-Pack | 52186624 | 6 | 1595 m | 11.1 min, 2.4 m/s |
 | Park City (`park-city`) | Dreamcatcher | 31772909 | 4 | 1269 m | 8.8 min, 2.4 m/s |
+| Park City (`park-city`) | Payday Hi-Speed Six-Pack | 31773248 | 6 | 1745 m | 12.1 min, 2.4 m/s, marked detachable |
+| Park City (`park-city`) | Bonanza Hi-Speed Six-Pack | 31773295 | 6 | 1625 m | 11.3 min, 2.4 m/s, marked detachable |
+| Park City (`park-city`) | Crescent Hi-Speed Quad | 52181953 | 4 | 2135 m | 14.8 min, 2.4 m/s, marked detachable |
+| Park City (`park-city`) | Silverlode Hi-Speed Six-Pack | 168077031 | 6 | 1589 m | 11.0 min, 2.4 m/s, marked detachable |
 | Keystone (`keystone`) | Wayback | 99979750 | 4 | 1128 m | 8.7 min, 2.2 m/s |
-| Palisades Tahoe (`palisades-tahoe`) | Wa She Shu | 10479063 | 4 | 2239 m | 15.6 min, 2.4 m/s |
-| Palisades Tahoe (`palisades-tahoe`) | Summit Six | 10481191 | 6 | 1622 m | 11.3 min, 2.4 m/s |
-| Palisades Tahoe (`palisades-tahoe`) | Roundhouse | 10481193 | 4 | 1099 m | 7.6 min, 2.4 m/s |
-| Palisades Tahoe (`palisades-tahoe`) | Treeline Cirque | 1528608917 | 4 | 1515 m | 10.5 min, 2.4 m/s |
 | Mammoth Mountain (`mammoth`) | Chair 25 | 32921879 | 4 | 1257 m | 9.0 min, 2.3 m/s |
 | Killington (`killington`) | Canyon Quad | 143877545 | 4 | 1037 m | 7.2 min, 2.4 m/s |
-| Killington (`killington`) | Snowdon Six | 33280742 | 6 | 1318 m | 9.2 min, 2.4 m/s |
 | Killington (`killington`) | South Ridge Quad | 749970317 | 4 | 1182 m | 8.2 min, 2.4 m/s |
-| Steamboat (`steamboat`) | Sunshine Express | 144863542 | 4 | 1650 m | 11.0 min, 2.5 m/s |
-| Big Sky (`big-sky`) | Shedhorn 4 - High Speed | 188386457 | 4 | 1410 m | 9.8 min, 2.4 m/s |
-| Big Sky (`big-sky`) | Iron Horse 4 | 209633069 | 4 | 940 m | 6.5 min, 2.4 m/s |
-| Big Sky (`big-sky`) | Madison 8 | 1290313436 | 8 | 2597 m | 18.0 min, 2.4 m/s |
-| Big Sky (`big-sky`) | Lewis and Clark 4 - High Speed | 257005477 | 4 | 1262 m | 8.8 min, 2.4 m/s |
-| Alta – Snowbird (`alta-snowbird`) | Supreme | 1374872808 | 4 | 1506 m | 10.5 min, 2.4 m/s |
-| Telluride (`telluride`) | Plunge Lift | 258652724 | 4 | 1783 m | 12.4 min, 2.4 m/s |
+| Alta – Snowbird (`alta-snowbird`) | Collins | 10140309 | 4 | 1851 m | 12.8 min, 2.4 m/s, marked detachable |
+| Alta – Snowbird (`alta-snowbird`) | Sugarloaf | 137670512 | 4 | 1529 m | 10.6 min, 2.4 m/s, marked detachable |
+| Alta – Snowbird (`alta-snowbird`) | Sunnyside | 10136602 | 6 | 1407 m | 9.8 min, 2.4 m/s, marked detachable |
 | Stowe (`stowe`) | FourRunner Quad | 19699990 | 4 | 1826 m | 12.7 min, 2.4 m/s |
 | Stowe (`stowe`) | Sunrise | 46350308 | 6 | 1318 m | 9.2 min, 2.4 m/s |
 | Stowe (`stowe`) | Sensation Quad | 19699124 | 4 | 1738 m | 12.1 min, 2.4 m/s |
 | Stowe (`stowe`) | Sunny Spruce Quad | 46351474 | 4 | 1137 m | 7.9 min, 2.4 m/s |
-| Sunday River (`sunday-river`) | Jordan 8 | 198546884 | 8 | 1401 m | 9.7 min, 2.4 m/s |
 | Sunday River (`sunday-river`) | White Heat Quad | 198546880 | 4 | 1023 m | 7.1 min, 2.4 m/s |
-| Sunday River (`sunday-river`) | Barker 6 | 1146791995 | 6 | 1424 m | 9.9 min, 2.4 m/s |
 | Sunday River (`sunday-river`) | Chondola | 181218173 | 6 | 1843 m | 12.8 min, 2.4 m/s |
 | Sunday River (`sunday-river`) | White Cap Quad | 181218314 | 4 | 1092 m | 7.6 min, 2.4 m/s |
 | Sunday River (`sunday-river`) | Aurora Peak Quad | 198546883 | 4 | 1001 m | 7.0 min, 2.4 m/s |
@@ -52,19 +50,16 @@ Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair lea
 | Sugarbush (`sugarbush`) | Inverness Quad | 32221009 | 4 | 1287 m | 8.9 min, 2.4 m/s |
 | Stratton (`stratton`) | Shooting Star | 30907662 | 6 | 986 m | 6.8 min, 2.4 m/s |
 | Stratton (`stratton`) | Solstice | 30922669 | 4 | 1410 m | 9.8 min, 2.4 m/s |
-| Loon Mountain (`loon`) | Kancamagus 8 | 931207835 | 8 | 1186 m | 8.2 min, 2.4 m/s |
 | Arapahoe Basin (`arapahoe-basin`) | Zuma Lift | 102018790 | 4 | 1207 m | 8.4 min, 2.4 m/s |
 | Arapahoe Basin (`arapahoe-basin`) | Beavers | 677913293 | 4 | 1157 m | 9.0 min, 2.1 m/s |
 | Crested Butte Mountain (`crested-butte-mountain`) | Teocalli Lift | 771419035 | 4 | 1121 m | 7.8 min, 2.4 m/s |
-| Sun Valley - Bald Mountain (`sun-valley-bald-mountain`) | Challenger | 1208395761 | 6 | 2504 m | 17.4 min, 2.4 m/s |
-| Snowbasin (`snowbasin`) | Wildcat | 10203748 | 6 | 1488 m | 10.3 min, 2.4 m/s |
-| Snowbasin (`snowbasin`) | Becker | 195798981 | 4 | 1703 m | 11.8 min, 2.4 m/s |
 | Solitude (`solitude`) | Powderhorn 2 | 137770109 | 4 | 1007 m | 7.0 min, 2.4 m/s |
 | Brighton (`brighton`) | Majestic | 44478908 | 4 | 917 m | 6.4 min, 2.4 m/s |
 | Crystal Mountain (`crystal-mountain`) | Quicksilver | 49962027 | 4 | 1015 m | 7.0 min, 2.4 m/s |
-| Mt. Bachelor (`mt-bachelor`) | Cloudchaser | 551301328 | 4 | 2048 m | 14.2 min, 2.4 m/s |
 | Taos Ski Valley (`taos-valley`) | Lift 2 | 53215306 | 4 | 919 m | 6.4 min, 2.4 m/s |
+| Taos Ski Valley (`taos-valley`) | Lift 1 | 53215268 | 4 | 1185 m | 8.2 min, 2.4 m/s, marked detachable |
 | Taos Ski Valley (`taos-valley`) | Lift 8 | 53215476 | 4 | 1289 m | 8.9 min, 2.4 m/s |
+| Taos Ski Valley (`taos-valley`) | Lift 4 | 53215428 | 4 | 1321 m | 9.2 min, 2.4 m/s, marked detachable |
 | Mont Tremblant (`mont-tremblant-mont-tremblant`) | Edge | 30794224 | 4 | 1149 m | 8.0 min, 2.4 m/s |
 | Sun Peaks (`sun-peaks`) | Burfield | 85730843 | 4 | 2728 m | 21.0 min, 2.2 m/s |
 | Sun Peaks (`sun-peaks`) | Elevation | 258228860 | 4 | 1067 m | 8.1 min, 2.2 m/s |
@@ -85,12 +80,6 @@ Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair lea
 | Gore Mountain (`gore-mountain`) | Sunway | 252218568 | 4 | 978 m | 6.8 min, 2.4 m/s |
 | Gore Mountain (`gore-mountain`) | Hudson Chair | 137720828 | 4 | 1098 m | 7.6 min, 2.4 m/s |
 | Hunter Mountain (`hunter-mountain`) | Kaatskill Flyer | 47793897 | 6 | 1583 m | 11.0 min, 2.4 m/s |
-| Powder Mountain (`powder-mountain`) | Timberline | 194711785 | 4 | 966 m | 6.7 min, 2.4 m/s |
-| Powder Mountain (`powder-mountain`) | Lightning Ridge | 1230727230 | 4 | 1004 m | 7.0 min, 2.4 m/s |
-| Powder Mountain (`powder-mountain`) | Village Quad | 766578648 | 4 | 1116 m | 7.8 min, 2.4 m/s |
-| Powder Mountain (`powder-mountain`) | Mary's Quad | 766578649 | 4 | 1188 m | 8.2 min, 2.4 m/s |
-| Powder Mountain (`powder-mountain`) | Foxtrot | 1458191127 | 4 | 1946 m | 13.5 min, 2.4 m/s |
-| Powder Mountain (`powder-mountain`) | Raintree | 1290313435 | 4 | 1171 m | 8.1 min, 2.4 m/s |
 | Bretton Woods (`bretton-woods`) | Zephyr High Speed Quad | 207260259 | 4 | 1509 m | 10.5 min, 2.4 m/s |
 | Jay Peak (`jay-peak`) | Bonaventure Quad | 199923204 | 4 | 1314 m | 9.1 min, 2.4 m/s |
 | Waterville Valley (`waterville-valley`) | Valley Run High Speed Quad | 18836422 | 4 | 1206 m | 8.4 min, 2.4 m/s |
@@ -104,33 +93,22 @@ Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair lea
 | Red Mountain (`red-mountain`) | Silverlode Chair | 101303226 | 4 | 1180 m | 8.6 min, 2.3 m/s |
 | Schweitzer Mountain (`schweitzer-mountain`) | Stella | 129602929 | 6 | 1668 m | 11.6 min, 2.4 m/s |
 | Angel Fire (`angel-fire`) | Rakes Rider | 1381817999 | 4 | 1104 m | 7.7 min, 2.4 m/s |
-| Grand Targhee (`grand-targhee`) | Sacajawea | 206280596 | 4 | 1189 m | 8.3 min, 2.4 m/s |
-| Grand Targhee (`grand-targhee`) | Colter Lift | 933071628 | 6 | 1357 m | 9.4 min, 2.4 m/s |
-| Grand Targhee (`grand-targhee`) | Dreamcatcher | 15777783 | 4 | 1822 m | 12.7 min, 2.4 m/s |
 | Whitewater (`whitewater`) | Raven | 1039462415 | 4 | 933 m | 8.0 min, 1.9 m/s |
-| 49° North Mountain (`49-north-mountain`) | Sunrise Quad #5 | 164662208 | 4 | 1487 m | 10.3 min, 2.4 m/s |
 | Marmot Basin (`marmot-basin`) | Knob Quad | 1228892495 | 4 | 1006 m | 7.0 min, 2.4 m/s |
 | Marmot Basin (`marmot-basin`) | Paradise Quad | 157780577 | 4 | 1368 m | 9.5 min, 2.4 m/s |
 | Marmot Basin (`marmot-basin`) | Eagle Ridge Quad | 191532777 | 4 | 1066 m | 7.4 min, 2.4 m/s |
-| Holiday Valley (`holiday-valley`) | Mardi Gras Six Xpress | 136858718 | 6 | 1317 m | 9.2 min, 2.4 m/s |
 | Loveland Basin (`loveland-basin`) | Lift 9 | 42646654 | 4 | 1402 m | 9.7 min, 2.4 m/s |
 | Loveland Basin (`loveland-basin`) | Lift 8 | 42646657 | 4 | 1071 m | 7.4 min, 2.4 m/s |
 | Monarch Mountain (`monarch-mountain`) | Pioneer | 96514207 | 4 | 1075 m | 7.5 min, 2.4 m/s |
-| Snowshoe (`snowshoe`) | Ballhooter High Speed Quad | 15627939 | 4 | 975 m | 6.8 min, 2.4 m/s |
 | Sundance (`sundance`) | Red's Lift | 48664305 | 4 | 1192 m | 8.3 min, 2.4 m/s |
 | Dodge Ridge (`dodge-ridge`) | Boulder Creek | 38563519 | 4 | 1332 m | 9.2 min, 2.4 m/s |
 | Attitash Mountain (`attitash-mountain`) | Abenaki Quad | 204726132 | 4 | 1403 m | 9.3 min, 2.5 m/s |
 | Bolton Valley (`bolton-valley`) | Timberline Lift | 44136506 | 4 | 1109 m | 7.7 min, 2.4 m/s |
 | Bolton Valley (`bolton-valley`) | Vista Lift | 43746400 | 4 | 1308 m | 9.1 min, 2.4 m/s |
 | Bridger Bowl (`bridger-bowl`) | Sunnyside | 98064891 | 4 | 1138 m | 7.9 min, 2.4 m/s |
-| Mt Norquay (`mt-norquay`) | Mystic Express | 1347194346 | 4 | 946 m | 6.7 min, 2.4 m/s |
-| Timberline Lodge (`timberline-lodge`) | Molly's | 5275472 | 4 | 1506 m | 10.4 min, 2.4 m/s |
-| Timberline Lodge (`timberline-lodge`) | Stormin' Norman | 5280949 | 4 | 1316 m | 9.1 min, 2.4 m/s |
-| Timberline Lodge (`timberline-lodge`) | Magic Mile | 5282193 | 4 | 1613 m | 11.2 min, 2.4 m/s |
 | White Pass (`white-pass`) | Basin Quad | 257791129 | 4 | 1109 m | 7.7 min, 2.4 m/s |
 | Eldora (`eldora`) | Indian Peaks | 99645420 | 4 | 1225 m | 8.5 min, 2.4 m/s |
 | Eldora (`eldora`) | Corona | 99645422 | 4 | 1157 m | 8.0 min, 2.4 m/s |
-| Eldora (`eldora`) | Alpenglow | 1125554719 | 6 | 1187 m | 8.2 min, 2.4 m/s |
 | Seven Springs Mountain (`seven-springs-mountain`) | Gunnar Lift | 248396955 | 6 | 956 m | 6.6 min, 2.4 m/s |
 | Mont Sutton (`mont-sutton`) | II | 332022024 | 4 | 1162 m | 8.1 min, 2.4 m/s |
 | Mont Sutton (`mont-sutton`) | IV | 332022019 | 4 | 1070 m | 7.4 min, 2.4 m/s |
@@ -143,10 +121,9 @@ Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair lea
 | China Peak Mountain (`china-peak-mountain`) | Chair 6 - Canyon | 1207848969 | 4 | 992 m | 6.9 min, 2.4 m/s |
 | Red Lodge Mountain (`red-lodge-mountain`) | Palisades | 256997687 | 4 | 1037 m | 7.2 min, 2.4 m/s |
 | Red Lodge Mountain (`red-lodge-mountain`) | Cole Creek | 256997688 | 4 | 1151 m | 8.0 min, 2.4 m/s |
+| Crystal Mountain (`crystal-mountain-michigan`) | Crystal Clipper High Speed Quad | 256967160 | 4 | 655 m | 4.5 min, 2.4 m/s, marked detachable |
 | Arizona Snowbowl (`arizona-snowbowl`) | Arizona Gondola | 16829173 | 8 | 1840 m | 15.0 min, 2.0 m/s |
 | The Highlands (`boyne-highlands`) | Camelot 6 | 1212433241 | 6 | 904 m | 6.3 min, 2.4 m/s |
-| Snow Summit (`snow-summit`) | Chair 2 All-Mountain Xpress | 251838483 | 4 | 1622 m | 11.3 min, 2.4 m/s |
-| Snow Summit (`snow-summit`) | Chair 1 East-Mountain Xpress | 257997025 | 4 | 1604 m | 11.1 min, 2.4 m/s |
 | Bromley Mountain (`bromley-mountain-bromley-mountain`) | Blue Ribbon Quad | 171655467 | 4 | 934 m | 6.5 min, 2.4 m/s |
 | Sunrise Park (`sunrise-park`) | Sunrise High Speed Quad | 151171078 | 4 | 1991 m | 13.8 min, 2.4 m/s |
 | Sunrise Park (`sunrise-park`) | Rustler Quad | 151182109 | 4 | 1148 m | 8.0 min, 2.4 m/s |
@@ -163,8 +140,6 @@ Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair lea
 | Stoneham (`touristique-stoneham`) | L'Eclipse | 199289110 | 4 | 1278 m | 8.9 min, 2.4 m/s |
 | Stoneham (`touristique-stoneham`) | L'Aurore Boreale | 199289109 | 4 | 1191 m | 8.3 min, 2.4 m/s |
 | Berkshire East (`berkshire-east`) | Summit Quad | 150810657 | 4 | 938 m | 6.5 min, 2.4 m/s |
-| Bear Mountain (`bear-mountain`) | Bear Mountain Xpress | 257995919 | 4 | 1665 m | 11.6 min, 2.4 m/s |
-| Bear Mountain (`bear-mountain`) | Access Xpress | 257995913 | 4 | 1096 m | 7.6 min, 2.4 m/s |
 | Hoodoo (`hoodoo`) | Big Green Machine | 132579199 | 4 | 1070 m | 7.4 min, 2.4 m/s |
 | Bristol Mountain (`bristol-mountain`) | Morning Star Quad | 143024853 | 4 | 929 m | 9.0 min, 1.7 m/s |
 | Shawnee Mountain (`shawnee-mountain`) | B Quad | 246011921 | 4 | 936 m | 6.5 min, 2.4 m/s |
@@ -214,7 +189,12 @@ Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair lea
 | Zermatt – Cervinia (`zermatt`) | Pancheron | 49885289 | 6 | 1809 m | 12.6 min, 2.4 m/s |
 | Zermatt – Cervinia (`zermatt`) | Fornet | 22341546 | 4 | 909 m | 6.3 min, 2.4 m/s |
 | Zermatt – Cervinia (`zermatt`) | Bontadini | 22341547 | 4 | 1098 m | 7.6 min, 2.4 m/s |
+| Courchevel – Méribel (`courchevel-meribel`) | Combes 1 | 328867567 | 6 | 708 m | 4.9 min, 2.4 m/s, marked detachable |
+| Courchevel – Méribel (`courchevel-meribel`) | Aiguille du Fruit | 23455194 | 6 | 1270 m | 8.8 min, 2.4 m/s, marked detachable |
+| Courchevel – Méribel (`courchevel-meribel`) | Forêt | 329191816 | 6 | 1602 m | 11.1 min, 2.4 m/s, marked detachable |
 | Val Thorens (`val-thorens`) | Bouchet | 22516301 | 4 | 1158 m | 9.1 min, 2.1 m/s |
+| Val Thorens (`val-thorens`) | Portette | 22462906 | 6 | 1747 m | 12.1 min, 2.4 m/s, marked detachable |
+| Val Thorens (`val-thorens`) | Lac Blanc | 473347182 | 6 | 1919 m | 13.3 min, 2.4 m/s, marked detachable |
 | Tignes – Val d'Isère (`tignes-val-disere`) | Fresse | 1097016894 | 6 | 1874 m | 13.0 min, 2.4 m/s |
 | Tignes – Val d'Isère (`tignes-val-disere`) | TSD6 Aiguille Rouge | 47377058 | 6 | 1116 m | 7.8 min, 2.4 m/s |
 | Tignes – Val d'Isère (`tignes-val-disere`) | TS Fontaine | 23140103 | 6 | 1135 m | 7.9 min, 2.4 m/s |
@@ -227,6 +207,8 @@ Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair lea
 | Chamonix: Brévent-Flégère (`brevent-flegere-chamonix`) | Parsa | 435032514 | 6 | 1121 m | 7.8 min, 2.4 m/s |
 | Chamonix: Grands Montets (`les-grands-montets`) | La Herse | 23266370 | 6 | 1297 m | 9.0 min, 2.4 m/s |
 | Chamonix: Grands Montets (`les-grands-montets`) | Tabé | 624174241 | 6 | 944 m | 6.5 min, 2.4 m/s |
+| Kitzbühel (KitzSki) (`kitzski`) | Gaisberg | 156335491 | 4 | 1486 m | 10.3 min, 2.4 m/s, marked detachable |
+| Kitzbühel (KitzSki) (`kitzski`) | Hieslegg | 139921083 | 4 | 1565 m | 10.9 min, 2.4 m/s, marked detachable |
 | Kitzbühel (KitzSki) (`kitzski`) | Ochsalm | 198903418 | 8 | 1129 m | 7.8 min, 2.4 m/s |
 | Kitzbühel (KitzSki) (`kitzski`) | Brunn | 364622315 | 8 | 1410 m | 9.8 min, 2.4 m/s |
 | Kitzbühel (KitzSki) (`kitzski`) | Hanglalm | 30856931 | 6 | 1168 m | 8.1 min, 2.4 m/s |
@@ -242,6 +224,7 @@ Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair lea
 | Niseko United (`niseko-united`) | Hanazono Hooded Lift #1 | 22650115 | 6 | 1574 m | 10.9 min, 2.4 m/s |
 | Saalbach Hinterglemm (`saalbach`) | Hochhörndl 4er | 31990055 | 4 | 1102 m | 8.0 min, 2.3 m/s |
 | Saalbach Hinterglemm (`saalbach`) | Almbahn | 152256443 | 4 | 980 m | 7.0 min, 2.3 m/s |
+| SkiWelt (`skiwelt`) | Osthangbahn | 23443724 | 8 | 520 m | 3.6 min, 2.4 m/s, marked detachable |
 | La Plagne (`la-plagne`) | Bécoin | 818116181 | 6 | 1036 m | 7.2 min, 2.4 m/s |
 | La Plagne (`la-plagne`) | Rossa | 818116191 | 6 | 1513 m | 10.5 min, 2.4 m/s |
 | La Plagne (`la-plagne`) | Colorado | 818116182 | 6 | 1277 m | 8.9 min, 2.4 m/s |
@@ -257,6 +240,7 @@ Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair lea
 | Alpe d'Huez (`alpe-d-huez-grand-domaine`) | Lièvre Blanc | 23256742 | 4 | 1432 m | 11.0 min, 2.2 m/s |
 | Alpe d'Huez (`alpe-d-huez-grand-domaine`) | Vallonet | 23424547 | 4 | 1041 m | 11.0 min, 1.6 m/s |
 | Alpe d'Huez (`alpe-d-huez-grand-domaine`) | Herpie | 23257799 | 4 | 939 m | 7.0 min, 2.2 m/s |
+| Val Gardena (`val-gardena-groden-gherdeina`) | Monte Seura | 29980593 | 4 | 1532 m | 10.6 min, 2.4 m/s, marked detachable |
 | Alta Badia (`alta-badia`) | Cherz I | 20812392 | 4 | 938 m | 6.3 min, 2.5 m/s |
 | Espace Diamant (`espace-diamant`) | Manant | 23235070 | 4 | 1024 m | 7.1 min, 2.4 m/s |
 | Espace Diamant (`espace-diamant`) | Bisanne | 23235519 | 6 | 2105 m | 14.6 min, 2.4 m/s |
@@ -330,14 +314,23 @@ Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair lea
 | Snow Space Salzburg (`snow-space-salzburg`) | starjet 1 | 30745873 | 6 | 1486 m | 10.3 min, 2.4 m/s |
 | Forêt Blanche : Vars/Risoul (`foret-blanche-vars-risoul`) | Clos Chardon R9 | 30099874 | 4 | 1356 m | 9.4 min, 2.4 m/s |
 | Forêt Blanche : Vars/Risoul (`foret-blanche-vars-risoul`) | Razis R7 | 30099895 | 4 | 1141 m | 7.9 min, 2.4 m/s |
+| Forêt Blanche : Vars/Risoul (`foret-blanche-vars-risoul`) | Vars Speed Master | 1021425081 | 6 | 1440 m | 10.0 min, 2.4 m/s, marked detachable |
+| Forêt Blanche : Vars/Risoul (`foret-blanche-vars-risoul`) | Platte de la Nonne R5 | 21103717 | 4 | 2208 m | 15.3 min, 2.4 m/s, marked detachable |
+| Forêt Blanche : Vars/Risoul (`foret-blanche-vars-risoul`) | Pré du Bois R8 | 21103721 | 8 | 1547 m | 10.8 min, 2.4 m/s, marked detachable |
 | Forêt Blanche : Vars/Risoul (`foret-blanche-vars-risoul`) | Mélézet R4 | 30116491 | 4 | 1393 m | 9.7 min, 2.4 m/s |
+| Forêt Blanche : Vars/Risoul (`foret-blanche-vars-risoul`) | Peyrefolle R6 | 30168284 | 6 | 1396 m | 9.7 min, 2.4 m/s, marked detachable |
+| Forêt Blanche : Vars/Risoul (`foret-blanche-vars-risoul`) | Peyrol V16 | 21103726 | 6 | 1345 m | 9.3 min, 2.4 m/s, marked detachable |
+| Forêt Blanche : Vars/Risoul (`foret-blanche-vars-risoul`) | Mayt V5 | 21103728 | 6 | 2181 m | 15.2 min, 2.4 m/s, marked detachable |
 | Forêt Blanche : Vars/Risoul (`foret-blanche-vars-risoul`) | Peyniers V9 | 671141935 | 4 | 1242 m | 8.6 min, 2.4 m/s |
+| Forêt Blanche : Vars/Risoul (`foret-blanche-vars-risoul`) | Sainte-Marie V18 | 21103725 | 4 | 1457 m | 10.1 min, 2.4 m/s, marked detachable |
 | Les Deux Alpes (`les-deux-alpes`) | Super Diable | 30483342 | 4 | 1019 m | 8.0 min, 2.1 m/s |
 | Trysil (`trysil`) | F2 Toppekspressen | 23274407 | 6 | 1631 m | 11.3 min, 2.4 m/s |
 | Trysil (`trysil`) | S1 Skihytta Ekspress | 507848254 | 6 | 1344 m | 9.3 min, 2.4 m/s |
 | Trysil (`trysil`) | H1 Høgekspressen | 23274411 | 6 | 1876 m | 13.0 min, 2.4 m/s |
 | Trysil (`trysil`) | Fjellekspressen | 23274416 | 6 | 2089 m | 14.5 min, 2.4 m/s |
 | Aletsch Arena (`aletsch-arena`) | Hohfluh | 8062182 | 4 | 943 m | 6.5 min, 2.4 m/s |
+| Aletsch Arena (`aletsch-arena`) | Gletscherbahn Moosfluh | 23384596 | ? | 1755 m | 12.0 min, 2.4 m/s, marked detachable |
+| Aletsch Arena (`aletsch-arena`) | Blausee | 29330959 | 4 | 1065 m | 7.4 min, 2.4 m/s, marked detachable |
 | Galibier-Thabor (`galibier-thabor`) | Verneys | 48520840 | 6 | 1006 m | 7.0 min, 2.4 m/s |
 | Galibier-Thabor (`galibier-thabor`) | Cornafond | 186899451 | 6 | 1644 m | 11.4 min, 2.4 m/s |
 | Galibier-Thabor (`galibier-thabor`) | Brive 2 | 48520826 | 6 | 1568 m | 10.9 min, 2.4 m/s |
@@ -348,9 +341,11 @@ Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair lea
 | Galibier-Thabor (`galibier-thabor`) | TSD6 Jeux | 49072741 | 6 | 1735 m | 12.1 min, 2.4 m/s |
 | Pra-Loup 1600 (`pra-loup-1600`) | TSF4 Ubaguets | 62201347 | 4 | 1370 m | 11.0 min, 2.1 m/s |
 | Super Besse (`super-besse`) | Tremplin | 70122591 | 4 | 903 m | 6.3 min, 2.4 m/s |
+| Super Besse (`super-besse`) | Falaise | 31098015 | 4 | 851 m | 5.9 min, 2.4 m/s, marked detachable |
 | Super Besse (`super-besse`) | Perce Neige | 50848849 | 4 | 1440 m | 10.0 min, 2.4 m/s |
 | Super Besse (`super-besse`) | Dore | 70122613 | 4 | 1102 m | 7.7 min, 2.4 m/s |
 | Madonna di Campiglio – Pinzolo (`campiglio-dolomiti-di-brenta`) | Malga Cioca - Zapel | 327013528 | 4 | 951 m | 7.7 min, 2.1 m/s |
+| Val Cenis (`val-cenis`) | Roches Blanches | 93625205 | 4 | 1378 m | 9.6 min, 2.4 m/s, marked detachable |
 | Val Cenis (`val-cenis`) | Girarde | 103474497 | 4 | 1307 m | 9.1 min, 2.4 m/s |
 | Val Cenis (`val-cenis`) | Turra | 93625195 | 6 | 1648 m | 11.4 min, 2.4 m/s |
 | Val Cenis (`val-cenis`) | Solert | 48444888 | 6 | 1217 m | 8.4 min, 2.4 m/s |
@@ -369,7 +364,6 @@ Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair lea
 | Bukowina (`bukowina`) | 7 | 145051367 | 4 | 931 m | 6.5 min, 2.4 m/s |
 | Branäs (`branas`) | Medvinden | 1163087303 | 4 | 1359 m | 9.4 min, 2.4 m/s |
 | Branäs (`branas`) | Toppexpressen | 1161734979 | 6 | 1253 m | 8.7 min, 2.4 m/s |
-| Roccaraso - Rivisondoli (`roccaraso-rivisondoli`) | Seggiovia Pino Solitario | 94132516 | 4 | 1329 m | 9.2 min, 2.4 m/s |
 | Ski Civetta (`civetta`) | Col Fioret | 43117220 | 4 | 1019 m | 7.1 min, 2.4 m/s |
 | Ski Civetta (`civetta`) | Seggiovia Pescul - Fertazza | 43117222 | 4 | 1583 m | 11.0 min, 2.4 m/s |
 | Ski Civetta (`civetta`) | Col de la Grava | 49246977 | 4 | 1557 m | 10.8 min, 2.4 m/s |
@@ -411,6 +405,7 @@ Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair lea
 | Le Grand-Bornand (`le-grand-bornand`) | Tolar | 23316115 | 4 | 1075 m | 8.0 min, 2.2 m/s |
 | Planai & Hochwurzen (`planai-hochwurzen`) | Rohrmoos II | 91414574 | 6 | 1422 m | 9.9 min, 2.4 m/s |
 | Planai & Hochwurzen (`planai-hochwurzen`) | Fastenberg 6er | 32679082 | 6 | 2053 m | 14.2 min, 2.4 m/s |
+| Planai & Hochwurzen (`planai-hochwurzen`) | Lärchkogelbahn | 32679085 | 8 | 1188 m | 8.2 min, 2.4 m/s, marked detachable |
 | Ponte di Legno - Passo Tonale (`ponte-di-legno-passo-tonale`) | Santa Giulia | 52072651 | 4 | 924 m | 8.0 min, 1.9 m/s |
 | Adelboden - Lenk (`adelboden-lenk`) | Aebi-Sillerenbühl | 4389284 | 6 | 1333 m | 9.2 min, 2.4 m/s |
 | Adelboden - Lenk (`adelboden-lenk`) | Boden-Chuenisbärgli | 148806183 | 4 | 1262 m | 8.8 min, 2.4 m/s |
@@ -427,6 +422,8 @@ Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair lea
 | Montgenèvre (`montgenevre`) | Chalmettes | 39180558 | 6 | 1728 m | 12.0 min, 2.4 m/s |
 | Montgenèvre (`montgenevre`) | Tremplin | 203991091 | 4 | 984 m | 7.0 min, 2.3 m/s |
 | Montgenèvre (`montgenevre`) | Brousset | 203992925 | 4 | 1080 m | 9.0 min, 2.0 m/s |
+| Hemsedal skisenter (`hemsedal-skisenter`) | Roniheisen | 23556910 | 4 | 1214 m | 8.4 min, 2.4 m/s, marked detachable |
+| Hemsedal skisenter (`hemsedal-skisenter`) | Tindenheisen | 23556911 | 4 | 1807 m | 12.6 min, 2.4 m/s, marked detachable |
 | Praz de Lys Sommand (`praz-de-lys-sommand`) | Haut Fleury | 107511280 | 4 | 1608 m | 11.2 min, 2.4 m/s |
 | Praz de Lys Sommand (`praz-de-lys-sommand`) | Col de Sommand | 107511939 | 4 | 1480 m | 12.0 min, 2.1 m/s |
 | Praz de Lys Sommand (`praz-de-lys-sommand`) | Pierre Rouge | 111378822 | 4 | 1100 m | 7.6 min, 2.4 m/s |
@@ -435,6 +432,7 @@ Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair lea
 | Peyragudes (`peyragudes`) | Serre Doumenge | 95034210 | 6 | 1379 m | 9.6 min, 2.4 m/s |
 | Peyragudes (`peyragudes`) | Sérias | 95034214 | 6 | 1081 m | 7.5 min, 2.4 m/s |
 | Peyragudes (`peyragudes`) | Lac Barbioules | 203580018 | 4 | 1479 m | 10.3 min, 2.4 m/s |
+| Zieleniec (`zieleniec`) | Winterpol Pomarańczowa Trójka | 242898279 | 6 | 623 m | 4.3 min, 2.4 m/s, marked detachable |
 | Zao Onsen (`zao-onsen`) | 大森クワトロ | 309920450 | 4 | 1254 m | 8.7 min, 2.4 m/s |
 | Zao Onsen (`zao-onsen`) | 黒姫第１クワトロ | 309920447 | 4 | 1595 m | 11.1 min, 2.4 m/s |
 | Zao Onsen (`zao-onsen`) | 黒姫第２クワトロ | 309920448 | 4 | 1315 m | 9.1 min, 2.4 m/s |
@@ -493,6 +491,9 @@ Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair lea
 | Sestriere (`sestriere`) | Cit Roc | 54611739 | 6 | 1175 m | 8.2 min, 2.4 m/s |
 | Sestriere (`sestriere`) | Nube d'Argento | 54621605 | 4 | 1070 m | 10.0 min, 1.8 m/s |
 | Sestriere (`sestriere`) | Capret | 54621606 | 4 | 1174 m | 8.2 min, 2.4 m/s |
+| Font-Romeu Pyrénées 2000, Font-Romeu (`font-romeu-pyrenees-2000-font-romeu`) | Roc de la Calme | 31051488 | 4 | 663 m | 5.0 min, 2.2 m/s, marked detachable |
+| Font-Romeu Pyrénées 2000, Font-Romeu (`font-romeu-pyrenees-2000-font-romeu`) | Belvédère | 47435668 | 6 | 2009 m | 13.9 min, 2.4 m/s, marked detachable |
+| Font-Romeu Pyrénées 2000, Font-Romeu (`font-romeu-pyrenees-2000-font-romeu`) | Aveillans | 187376584 | 4 | 1479 m | 10.3 min, 2.4 m/s, marked detachable |
 | Obergurgl-Hochgurgl (`obergurgl-hochgurgl`) | Top Wurmkoglbahn I | 23431382 | 4 | 2039 m | 14.2 min, 2.4 m/s |
 | Obergurgl-Hochgurgl (`obergurgl-hochgurgl`) | Große Karbahn | 23431385 | 6 | 1017 m | 7.1 min, 2.4 m/s |
 | Obergurgl-Hochgurgl (`obergurgl-hochgurgl`) | Top Wurmkoglbahn II | 23431383 | 4 | 1013 m | 7.0 min, 2.4 m/s |
@@ -564,7 +565,6 @@ Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair lea
 | Nozawa Onsen (`nozawa-onsen`) | Yamabiko Quad | 91657925 | 4 | 1059 m | 7.3 min, 2.4 m/s |
 | Arêches Beaufort (`areches-beaufort`) | TSF4 - Combettes | 48495140 | 4 | 1419 m | 9.9 min, 2.4 m/s |
 | Arêches Beaufort (`areches-beaufort`) | TSF4 - Les Bonnets Rouges | 48440103 | 4 | 1697 m | 12.8 min, 2.2 m/s |
-| Bormio Ski (`bormio`) | (progetto) Ciuk-La Rocca | 1454721107 | 6 | 925 m | 6.4 min, 2.4 m/s |
 | Zoncolan, Çoncolan (`zoncolan-concolan`) | Seggiovia Tamai 2000 | 79596581 | 4 | 1086 m | 7.5 min, 2.4 m/s |
 | Zoncolan, Çoncolan (`zoncolan-concolan`) | Seggiovia Cuel d'Ajar | 79596437 | 4 | 1100 m | 7.6 min, 2.4 m/s |
 | Zoncolan, Çoncolan (`zoncolan-concolan`) | Seggiovia Valvan | 79596639 | 4 | 1545 m | 10.7 min, 2.4 m/s |
@@ -606,6 +606,7 @@ Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair lea
 | Paganella, Area sciistica Andalo Fai della Paganella (`paganella-sciistica-andalo-fai-della-pag`) | Santel - Meriz | 37261994 | 4 | 1293 m | 9.0 min, 2.4 m/s |
 | Roc d'Enfer (`roc-d-enfer`) | Torchon | 315824148 | 4 | 1023 m | 10.0 min, 1.7 m/s |
 | Aprica (`aprica`) | Piana Galli | 151174015 | 4 | 1219 m | 8.0 min, 2.5 m/s |
+| Carezza (`carezza`) | Pra di Tori | 31749417 | 4 | 1082 m | 7.5 min, 2.4 m/s, marked detachable |
 | Chapelco (`chapelco`) | Rancho Grande | 87195151 | 4 | 1779 m | 12.3 min, 2.4 m/s |
 | Las Leñas (`las-lenas`) | Minerva II | 1564707635 | 4 | 1190 m | 10.0 min, 2.0 m/s |
 | Corvatsch-Furtschellas (`corvatsch-furtschellas`) | Furtschellas | 29212033 | 4 | 1624 m | 11.3 min, 2.4 m/s |
@@ -624,6 +625,7 @@ Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair lea
 | Janské Lázně - Černá hora (`janske-lazne-cerna-hora`) | Protěž | 99006708 | 4 | 1242 m | 8.2 min, 2.5 m/s |
 | Les Karellis (`les-karellis`) | Arpons | 51447439 | 4 | 1415 m | 9.8 min, 2.4 m/s |
 | Les Karellis (`les-karellis`) | Plan du Four | 51447437 | 4 | 1168 m | 8.1 min, 2.4 m/s |
+| Les Karellis (`les-karellis`) | Vinouve | 242835521 | 6 | 1635 m | 11.3 min, 2.4 m/s, marked detachable |
 | Schönried - Saanenmöser - Zweisimmen - St. Stephan (`schonried-saanenmoser-zweisimmen-st-step`) | Lengebrand - Parwengesattel | 31763321 | 4 | 2045 m | 14.2 min, 2.4 m/s |
 | Scuol Motta Naluns (`scuol-motta-naluns`) | Ftan | 48557521 | 4 | 1228 m | 8.5 min, 2.4 m/s |
 | Scuol Motta Naluns (`scuol-motta-naluns`) | Clünas | 20108021 | 4 | 1177 m | 8.2 min, 2.4 m/s |
@@ -642,6 +644,7 @@ Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair lea
 | Ramundberget (`ramundberget`) | Osthangsbanan | 49158561 | 4 | 926 m | 6.4 min, 2.4 m/s |
 | Estació d'esquí Port del Comte (`estacio-d-esqui-port-del-comte`) | Telecadira de la Bòfia | 153175069 | 4 | 1044 m | 7.2 min, 2.4 m/s |
 | Estació d'esquí Port del Comte (`estacio-d-esqui-port-del-comte`) | Telecadira el Sucre | 153175070 | 4 | 1144 m | 8.0 min, 2.4 m/s |
+| Estació d'esquí Port del Comte (`estacio-d-esqui-port-del-comte`) | Telecadira del Querol | 153175068 | 4 | 1388 m | 9.7 min, 2.4 m/s, marked detachable |
 | Rauland skisenter (`rauland-skisenter-2`) | Holtarheisen | 188678733 | 4 | 1036 m | 7.2 min, 2.4 m/s |
 | Sörenberg (`sorenberg`) | Lift | 48554861 | 4 | 1532 m | 10.6 min, 2.4 m/s |
 | Sörenberg (`sorenberg`) | Sessellift Sörenbergplatz-Steinetli | 48554862 | 4 | 1006 m | 7.0 min, 2.4 m/s |
@@ -673,6 +676,8 @@ Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair lea
 | Furano ski resort (`furano`) | Kitanomine Swift No. 1 | 303769182 | 4 | 1022 m | 7.1 min, 2.4 m/s |
 | Kaunertaler Gletscher (`kaunertaler-gletscher`) | Ochsenalmbahn 2 | 44800656 | 4 | 1274 m | 8.8 min, 2.4 m/s |
 | Kaunertaler Gletscher (`kaunertaler-gletscher`) | Ochsenalmbahn 1 | 1526165266 | 4 | 1244 m | 8.6 min, 2.4 m/s |
+| Piancavallo (`piancavallo`) | Seggiovia Tremol 2 | 139978505 | 4 | 1699 m | 11.8 min, 2.4 m/s, marked detachable |
+| Piancavallo (`piancavallo`) | Seggiovia Tremol 1 | 139964992 | 4 | 1323 m | 9.2 min, 2.4 m/s, marked detachable |
 | Piancavallo (`piancavallo`) | Seggiovia Sauc | 139964989 | 4 | 945 m | 6.6 min, 2.4 m/s |
 | Valfréjus (`valfrejus`) | Punta Bagna | 159556785 | 6 | 1291 m | 9.0 min, 2.4 m/s |
 | Madarao Kogen Mountain (`madarao-kogen-mountain`) | Super Quad | 993979149 | 4 | 944 m | 6.5 min, 2.4 m/s |
@@ -718,6 +723,7 @@ Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair lea
 | ChangBaiShan International (`changbaishan-international`) | 绅士索（F） | 669443676 | 6 | 1004 m | 7.0 min, 2.4 m/s |
 | Dombay (`dombay`) | D2 6-ти креселка | 67387576 | 6 | 2035 m | 14.1 min, 2.4 m/s |
 | Lélex (`lelex`) | Loges | 19105708 | 6 | 1710 m | 11.9 min, 2.4 m/s |
+| Pamporovo (`pamporovo`) | Studenets - Snezhanka peak | 98512784 | 4 | 1077 m | 7.5 min, 2.4 m/s, marked detachable |
 | Pamporovo (`pamporovo`) | Arch. Peter Petrov - Snezhanka peak | 303748573 | 4 | 1308 m | 9.1 min, 2.4 m/s |
 | Madrisa (`madrisa`) | Schaffürggli | 51736898 | 6 | 1839 m | 12.8 min, 2.4 m/s |
 | Snow Ruyi (`resort-hebei-504760`) | G2 | 1313133086 | 6 | 1000 m | 7.0 min, 2.4 m/s |
@@ -742,8 +748,10 @@ Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair lea
 | Brixen Plose - Plose di Bressanone, Brixen Plose, Plose di Bressanone (`brixen-plose-plose-di-bressanone-brixen`) | Schönbodenbahn | 48468610 | 4 | 1461 m | 10.2 min, 2.4 m/s |
 | Brixen Plose - Plose di Bressanone, Brixen Plose, Plose di Bressanone (`brixen-plose-plose-di-bressanone-brixen`) | Rossalm | 103429372 | 6 | 1065 m | 7.4 min, 2.4 m/s |
 | Czarna Góra (`czarna-gora`) | Żmija | 82549099 | 4 | 1020 m | 7.1 min, 2.4 m/s |
+| Grächen (`grachen`) | Bärgji 1 | 50759245 | 4 | 817 m | 5.7 min, 2.4 m/s, marked detachable |
 | Grächen (`grachen`) | Stafel-Seetalhorn 1 | 50759244 | 4 | 1036 m | 7.2 min, 2.4 m/s |
 | Grächen (`grachen`) | Stafel-Seetalhorn 2 | 1018458207 | 4 | 1185 m | 8.2 min, 2.4 m/s |
+| Grächen (`grachen`) | Bärgji 2 | 1018458208 | 4 | 695 m | 4.8 min, 2.4 m/s, marked detachable |
 | Shymbulak (`shymbulak`) | KKD-4 | 255904920 | 4 | 1586 m | 11.0 min, 2.4 m/s |
 | Norefjell (`norefjell`) | Fjellekspressen | 674391637 | 6 | 1073 m | 7.5 min, 2.4 m/s |
 | Brandnertal – Brand/​Bürserberg (`brandnertal-brand-burserberg`) | Glattjochbahn | 30490188 | 6 | 1871 m | 13.0 min, 2.4 m/s |
@@ -786,7 +794,6 @@ Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair lea
 | Pelvoux-Vallouise (`pelvoux-vallouise`) | Crête | 660456208 | 4 | 919 m | 6.4 min, 2.4 m/s |
 | Pelvoux-Vallouise (`pelvoux-vallouise`) | Préron | 46961751 | 4 | 1326 m | 9.5 min, 2.3 m/s |
 | Yabuli Sun Mountain (`resort-heilongjiang-c1de4b`) | B索 亚布力阳光 对客开放 | 429047363 | 6 | 1441 m | 10.0 min, 2.4 m/s |
-| Yabuli Sun Mountain (`resort-heilongjiang-c1de4b`) | 训练专用不对外For training only. Not open to the public. | 893821930 | 4 | 1390 m | 9.7 min, 2.4 m/s |
 | Sunny Valley) (`solnechnaya-dolina-sunny-valley`) | 4х кресельный подъемник Лайтнер | 139831235 | 4 | 957 m | 6.7 min, 2.4 m/s |
 | Betelberg (`betelberg`) | Wallegg-Mülkerblatten | 26309383 | 4 | 1430 m | 9.9 min, 2.4 m/s |
 | Betelberg (`betelberg`) | Wallegg | 150786571 | 4 | 1769 m | 12.3 min, 2.4 m/s |
@@ -795,6 +802,9 @@ Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair lea
 | Togakushi (`togakushi`) | 第3クワッドリフト | 455535271 | 4 | 964 m | 6.7 min, 2.4 m/s |
 | Elm (`elm`) | Schabellbahn | 48829572 | 6 | 1543 m | 10.7 min, 2.4 m/s |
 | Skigebiet Oberwiesenthal (`oberwiesenthal`) | Vierersesselbahn | 52612050 | 4 | 958 m | 6.7 min, 2.4 m/s |
+| Ovronnaz (`ovronnaz`) | Col | 29553826 | 4 | 1057 m | 7.3 min, 2.4 m/s, marked detachable |
+| Ovronnaz (`ovronnaz`) | Jorasse | 29560908 | 4 | 1439 m | 10.0 min, 2.4 m/s, marked detachable |
+| Ovronnaz (`ovronnaz`) | Petit Pré | 1137692400 | 4 | 1191 m | 8.3 min, 2.4 m/s, marked detachable |
 | Dolní Morava sport & relax resort (`dolni-morava-sport-relax`) | U Slona | 93387892 | 4 | 1086 m | 7.5 min, 2.4 m/s |
 | Dolní Morava sport & relax resort (`dolni-morava-sport-relax`) | Sněžník | 28583998 | 4 | 1111 m | 7.7 min, 2.4 m/s |
 | Herlíkovice (`herlikovice`) | Lanová dráha Žalý | 28900646 | 4 | 1387 m | 9.6 min, 2.4 m/s |
@@ -808,6 +818,7 @@ Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair lea
 | Gausta skisenter (`gausta-skisenter`) | Gaustablikk Ekspressen | 30286218 | 4 | 1283 m | 8.9 min, 2.4 m/s |
 | Malbun (`malbun`) | Täli | 31129917 | 6 | 1538 m | 10.7 min, 2.4 m/s |
 | Malbun (`malbun`) | Hochegg | 31129918 | 4 | 1009 m | 7.0 min, 2.4 m/s |
+| Splügen-Tambo (`splugen-tambo`) | Bodmenstafel | 222978529 | 6 | 1258 m | 8.7 min, 2.4 m/s, marked detachable |
 | Val d'Allos - Le Seignus (`val-d-allos-le-seignus`) | Clos Bertrand | 123742603 | 6 | 1270 m | 8.8 min, 2.4 m/s |
 | Großeck-Speiereck (`groeck-speiereck`) | Speiereck-Gipfelbahn | 30189483 | 4 | 1691 m | 11.8 min, 2.4 m/s |
 | Hodaigi (`hodaigi`) | 第9クワッドリフト | 503235505 | 4 | 1440 m | 10.0 min, 2.4 m/s |
@@ -915,6 +926,8 @@ Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair lea
 | Hakuba Sanosaka Snow (`hakuba-sanosaka-snow`) | Number 2 Quad | 454565261 | 4 | 944 m | 6.5 min, 2.4 m/s |
 | Master-Ski (`master-lesser-poland-voivodeship-eec299`) | MASTER SKI SPORT | 1161161403 | 6 | 905 m | 6.3 min, 2.4 m/s |
 | Postalm (`postalm`) | Gschlößlbahn | 166280130 | 4 | 999 m | 6.9 min, 2.4 m/s |
+| Skiareál Plešivec (`skiareal-plesivec`) | Modes Grund | 309793503 | 4 | 777 m | 5.4 min, 2.4 m/s, marked detachable |
+| Skiareál Plešivec (`skiareal-plesivec`) | Pstruží | 309793504 | 4 | 1349 m | 9.4 min, 2.4 m/s, marked detachable |
 | Tambara Ski Park (`tambara-park`) | Lift | 293704330 | 4 | 1298 m | 9.0 min, 2.4 m/s |
 | Auronzo (`auronzo`) | Taiarezze - Malón | 39987786 | 4 | 1375 m | 9.6 min, 2.4 m/s |
 | Kasprowy Wierch (`kasprowy-wierch`) | Kolej krzesełkowa Gąsienicowa | 32130815 | 4 | 1106 m | 8.0 min, 2.3 m/s |

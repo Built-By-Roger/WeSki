@@ -600,5 +600,11 @@
  "two_way_lifts": [
   "Aerial Tram"
  ],
- "two_way_lifts_note": "Aerial Tram, read 2026-12-24 on www.snowbird.com: the winter activities page offers 'Winter Scenic Tram Rides'; the safety page says guests with a service animal or a child in a pack ride the Tram back down"
+ "two_way_lifts_note": "Aerial Tram, read 2026-12-24 on www.snowbird.com: the winter activities page offers 'Winter Scenic Tram Rides'; the safety page says guests with a service animal or a child in a pack ride the Tram back down",
+ "way_tags": {
+  "1374872808": {
+   "aerialway:duration": "5.9"
+  }
+ },
+ "way_tags_note": "The resort's own pages: Supreme is a \"high-speed detachable quad\" (alta.com/stories/supreme-realignment) with \"a ride time of just under six minutes\" (alta.com/stories/november-update-from-altas-gm, written before the line was straightened in 2025), both read 2026-12-25"
 }

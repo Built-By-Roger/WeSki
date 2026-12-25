@@ -16,8 +16,13 @@ class SlowChairs(unittest.TestCase):
         self.assertTrue(self.found(chair()))
 
     def test_fast_short_small_or_marked_chairs_are_not(self):
-        for k in ({"dur": 240}, {"len": 800}, {"seats": 3}, {"seats": None}, {"detach": True}, {"kind": "surface"}, {"dur": 0}):
+        for k in ({"dur": 240}, {"len": 800}, {"seats": 3}, {"seats": None}, {"hide": "member lift"}, {"kind": "surface"}, {"dur": 0}):
             self.assertFalse(self.found(chair(**k)), k)
+
+    def test_a_chair_marked_detachable_but_shown_slow_is_listed_whatever_its_size(self):
+        self.assertTrue(self.found(chair(detach=True, seats=None, len=500, dur=208)))
+        self.assertFalse(self.found(chair(detach=True, dur=240)))
+        self.assertFalse(self.found(chair(detach=True, hide="closed")))
 
     def test_a_source_in_the_config_settles_it(self):
         self.assertFalse(self.found(chair(), {"aerialway:duration": "8.3"}))

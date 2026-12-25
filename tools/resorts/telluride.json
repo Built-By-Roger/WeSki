@@ -428,5 +428,32 @@
  "skip_pois": [
   "Oak Street Lift (8)",
   "Town of Telluride - Public Works Department"
- ]
+ ],
+ "way_tags": {
+  "97627574": {
+   "aerialway:duration": "6"
+  },
+  "97633724": {
+   "aerialway:duration": "4"
+  },
+  "200763621": {
+   "aerialway:duration": "4"
+  },
+  "17142381": {
+   "aerialway:duration": "10"
+  },
+  "230902139": {
+   "aerialway:duration": "4"
+  },
+  "258653395": {
+   "aerialway:duration": "4"
+  },
+  "258652724": {
+   "aerialway:duration": "7"
+  },
+  "258652557": {
+   "aerialway:duration": "5.5"
+  }
+ },
+ "way_tags_note": "Ride times printed on the resort's own 2023-24 trail map (tellurideskiresort.com, 2324_TSR_Trail-Map-3.pdf, read 2026-12-25); the times are called approximate. Plunge is the new high-speed quad of 2023"
 }

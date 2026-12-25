@@ -82,5 +82,11 @@
   "Jerk - Jamican Chicken": "Jerk Jamaican Mountain Grill",
   "K1 Umbrella Bar": "Superstar Umbrella Bar",
   "Waffle House": "Waffle Cabin"
- }
+ },
+ "way_tags": {
+  "33280742": {
+   "aerialway:detachable": "yes"
+  }
+ },
+ "way_tags_note": "The resort's own page calls the lift \"Snowdon Six Express\" (killington.com/resort-improvements, read 2026-12-25): the word Express is the only sign, no ride time given"
 }

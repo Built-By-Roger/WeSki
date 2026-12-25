@@ -17,5 +17,11 @@
   "Loon Mountain Resort"
  ],
  "shift_m": [15, 0],
- "shift_note": "OpenStreetMap lines here sit beside the cut runs on aerial photos (tools/align_trails.py --shift, 2026-11-20): the whole map is moved this many metres east and north"
+ "shift_note": "OpenStreetMap lines here sit beside the cut runs on aerial photos (tools/align_trails.py --shift, 2026-11-20): the whole map is moved this many metres east and north",
+ "way_tags": {
+  "931207835": {
+   "aerialway:detachable": "yes"
+  }
+ },
+ "way_tags_note": "The resort's own news page says Kancamagus 8 runs \"at speeds of up to 18ft per second\" (5.5 m/s) (loonmtn.com, most-modern-chairlift-in-the-world-opens, read 2026-12-25); no ride time given"
 }
