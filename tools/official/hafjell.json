@@ -29,7 +29,8 @@
   "Kjusløypa": 2,
   "Lystraversen": 2,
   "Treningsløypa": 2,
-  "Olympialøypa": 3
+  "Olympialøypa": 3,
+  "Hafjell Main Park": 2
  },
  "lifts": [
   "Knerten",
@@ -55,7 +56,65 @@
  "notes": [
   "2026-12-22 hand check (map rebuilt 2026-12-22). Names in OpenStreetMap's spellings where they differ (Fjelløypa = Fjellløypa, Snarvegen = Snarveien, Knerten = Knertenbakken). Every named run on the map agrees with the resort; at the next rebuild an 11 m green piece of Treningsløypa becomes red. Rated by way and not by name: Hafjelløypa (41a and b blue, 41c to e, g, h and i red, 41f Råbølhenget black) and Opheimsløypa (47a red, 47b black); OpenStreetMap already has red and black pieces of both, and one listed rating would make every piece the hardest. Not on the resort's list: Familieløypa, Dessert, Ekspressen and Parkløypa (OpenStreetMap names; kept). The many ski roads (Skivei 70 to 96) carry no names in OpenStreetMap."
  ],
- "changes": [],
+ "changes": [
+  {
+   "run": "Hafjell Main Park (was the lower part of Skicross)",
+   "from": 1,
+   "to": 2,
+   "way": "20093306394",
+   "source": "the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25",
+   "date": "2026-12-25",
+   "method": "48 is red on the map and under Intermediate on the list"
+  },
+  {
+   "run": "Olympialøypa (last part)",
+   "from": 2,
+   "to": 3,
+   "way": "1249582787",
+   "source": "the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25",
+   "date": "2026-12-25",
+   "method": "60b is black on the map and under Difficult on the list"
+  },
+  {
+   "run": "Opheimløypa (last 115 m)",
+   "from": 2,
+   "to": 3,
+   "way": "264023326",
+   "source": "the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25",
+   "date": "2026-12-25",
+   "method": "47 is drawn black as far as 41"
+  },
+  {
+   "run": "Døldatraversen (5a)",
+   "from": 1,
+   "to": 0,
+   "way": "93306393",
+   "source": "the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25",
+   "date": "2026-12-25",
+   "method": "5a is green on the map and under Very easy on the list",
+   "first_read_by": "AI reader (checking session)",
+   "second_read": {
+    "by": "a second AI reader (given only the picture)",
+    "date": "2026-12-25",
+    "result": "5, green (sure)"
+   }
+  },
+  {
+   "run": "Døldatraversen (5b)",
+   "from": 1,
+   "to": 0,
+   "way": "1347293072",
+   "source": "the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25",
+   "date": "2026-12-25",
+   "method": "5b is green on the map and under Very easy on the list",
+   "first_read_by": "AI reader (checking session)",
+   "second_read": {
+    "by": "a second AI reader (given only the picture)",
+    "date": "2026-12-25",
+    "result": "5, green (sure)"
+   }
+  }
+ ],
  "way_ratings": {
   "93306406": 2,
   "268683589": 2,
@@ -68,7 +127,27 @@
   "264023310": 1,
   "275057691": 1,
   "93308846": 1,
-  "997484394": 1
+  "997484394": 1,
+  "93306394": 1,
+  "20093306394": 2,
+  "93306393": 0,
+  "1347293072": 0,
+  "1249582787": 3,
+  "264023326": 3,
+  "1136698940": 3,
+  "93538995": 1,
+  "93306374": 1,
+  "36370651": 1,
+  "268683603": 1,
+  "93306385": 2,
+  "93306386": 2,
+  "275057889": 2,
+  "681753239": 2,
+  "1347780709": 2
  },
- "way_ratings_note": "2026-12-22: rated piece by piece, because the resort lists the name in more than one colour or under another name; placed on the resort's own map, and every piece keeps the colour it had. Hafjelløypa is 41, red here and black on the steep piece below Skogsheisen (41f Råbølhenget, 268683592); Opheimløypa is 47, red above (47a) and black below (47b, 93308844; the 70 m link at its foot is red). Miniparken (264023310) is the blue run 7 Backyard beside the Backyard lift; New School is the top of blue 23."
+ "way_ratings_note": "2026-12-22: rated piece by piece, because the resort lists the name in more than one colour or under another name; placed on the resort's own map, and every piece keeps the colour it had. Hafjelløypa is 41, red here and black on the steep piece below Skogsheisen (41f Råbølhenget, 268683592); Opheimløypa is 47, red above (47a) and black below (47b, 93308844; the 70 m link at its foot is red). Miniparken (264023310) is the blue run 7 Backyard beside the Backyard lift; New School is the top of blue 23. 2026-12-25, from the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25: 48 Hafjell Main Park red; the last part of 60 Olympialøypa black (60b); 47 Opheimsløypa black to the junction with 41; 5a and 5b Døldatraversen green; Hafjelløypa blue from Fjellheisen to 5 and red below. A second AI reader, given only the pictures, reads the same",
+ "keep_ways": {
+  "93306393": "5a Døldatraversen on the map and the list; OpenStreetMap calls it backcountry",
+  "93306390": "joins 5a, the two parts of 22 Bøygen and 20 Snarveien, where the map draws them; OpenStreetMap calls it backcountry"
+ }
 }

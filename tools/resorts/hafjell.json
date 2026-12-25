@@ -49,6 +49,77 @@
  "terrain_shares": {
   "30m": 100.0
  },
- "way_tags": {"1289215756": {"aerialway:detachable": "yes"}},
- "way_tags_note": "Vidsynexpressen: the name is the only sign that this chair is an express chair; no resort page read that says so, and no ride time found (2026-12-25)"
+ "way_tags": {
+  "1289215756": {
+   "aerialway:detachable": "yes"
+  }
+ },
+ "way_tags_note": "Vidsynexpressen: the name is the only sign that this chair is an express chair; no resort page read that says so, and no ride time found (2026-12-25)",
+ "split_ways": {
+  "93306394": [
+   [
+    10.489174,
+    61.240703
+   ],
+   "Skicross",
+   "Hafjell Main Park"
+  ]
+ },
+ "split_ways_note": "2026-12-25: 25 Skicross ends at the Main Park junction, where 5 leaves; the rest is 48 Hafjell Main Park, on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25",
+ "way_names": {
+  "93306394": "Skicross",
+  "20093306394": "Hafjell Main Park",
+  "93306393": "Døldatraversen",
+  "1347293072": "Døldatraversen",
+  "93538995": "Snarveien",
+  "93306374": "Snarveien",
+  "1249582787": "Olympialøypa",
+  "264023326": "Opheimløypa",
+  "1136698940": "Opheimløypa",
+  "36370658": "Seterløypa",
+  "36370651": "Hafjelløypa",
+  "268683603": "Hafjelløypa",
+  "93306385": "Hafjelløypa",
+  "93306386": "Hafjelløypa",
+  "93539011": "Kringelåsløypa",
+  "1347293073": "Kringelåsløypa",
+  "1347293074": "Kringelåsløypa",
+  "681753239": "Bukkespranget",
+  "1347780709": "Bukkespranget",
+  "275057889": "Lystraversen",
+  "264023310": "Backyard",
+  "275057691": "Lett nedfart",
+  "997484394": "Lett nedfart",
+  "93308846": "Lett nedfart"
+ },
+ "way_names_notes": {
+  "93306394": "the run drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures, reads the same run; names in OpenStreetMap's spelling",
+  "20093306394": "the run drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures, reads the same run; names in OpenStreetMap's spelling",
+  "93306393": "the run drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures, reads the same run; names in OpenStreetMap's spelling",
+  "1347293072": "the run drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures, reads the same run; names in OpenStreetMap's spelling",
+  "93538995": "the run drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures, reads the same run; names in OpenStreetMap's spelling",
+  "93306374": "the run drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures, reads the same run; names in OpenStreetMap's spelling",
+  "1249582787": "the run drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures, reads the same run; names in OpenStreetMap's spelling",
+  "264023326": "the run drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures, reads the same run; names in OpenStreetMap's spelling",
+  "1136698940": "the run drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures, reads the same run; names in OpenStreetMap's spelling",
+  "36370658": "the run drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures, reads the same run; names in OpenStreetMap's spelling",
+  "36370651": "the run drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures, reads the same run; names in OpenStreetMap's spelling",
+  "268683603": "the run drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures, reads the same run; names in OpenStreetMap's spelling",
+  "93306385": "the run drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures, reads the same run; names in OpenStreetMap's spelling",
+  "93306386": "the run drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures, reads the same run; names in OpenStreetMap's spelling",
+  "93539011": "the run drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures, reads the same run; names in OpenStreetMap's spelling",
+  "1347293073": "the run drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures, reads the same run; names in OpenStreetMap's spelling",
+  "1347293074": "the run drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures, reads the same run; names in OpenStreetMap's spelling",
+  "681753239": "the run drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures, reads the same run; names in OpenStreetMap's spelling",
+  "1347780709": "the run drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures, reads the same run; names in OpenStreetMap's spelling",
+  "275057889": "the run drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures, reads the same run; names in OpenStreetMap's spelling",
+  "264023310": "the run drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures, reads the same run; names in OpenStreetMap's spelling",
+  "275057691": "the run drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures, reads the same run; names in OpenStreetMap's spelling",
+  "997484394": "the run drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures, reads the same run; names in OpenStreetMap's spelling",
+  "93308846": "the run drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures, reads the same run; names in OpenStreetMap's spelling"
+ },
+ "drop_ways": [
+  "93538999"
+ ],
+ "drop_ways_note": "93538999, 354 m from 8 to 24: on neither the resort's map nor its list, 2026-12-25; a second AI reader does not find it either"
 }

@@ -46,7 +46,6 @@
  "left_untraced": {
   "Tunnelveien": "6, blue; no line of that name in OpenStreetMap",
   "Jøkuls barneområde øst": "8, green (children's area at the Tunnelheisen øst); no line of that name in OpenStreetMap",
-  "Jøkuls Funslope": "10, blue on the map; no line of that name in OpenStreetMap",
   "Jøkuls barneområde vest": "24, green (children's area at Skitorget, Vestsiden); no line of that name in OpenStreetMap",
   "Topptransporten": "27, green ski road at the top of the Kvitfjell Express; no line of that name in OpenStreetMap",
   "Vardenskogen": "39, green, Varden; no line of that name in OpenStreetMap"
@@ -60,6 +59,33 @@
    "source": "the resort's piste map (Kvitfjell_skimap_symbol_logo_5.0_web2000px.jpg on alpinco.com/no/kvitfjell/loypekart): '40 Skivei Varden', green-outlined badge, green dotted line from Varden to Vesleseter; the live snow report alpinco.com/no/kvitfjell/snorapport, 2026-12-22: '40. Skivei Varden' under 'Very easy' (icon-green)",
    "date": "2026-12-22",
    "method": "easier change, two separate resort-owned reads that agree (the printed map's badge and line colour, read by eye; the snow report's colour group) and the same name on both and in OpenStreetMap ('Skivei Varden', way 1120657795, 426 m, the only run of that name)"
+  },
+  {
+   "run": "Pudderskogen",
+   "from": 1,
+   "to": 4,
+   "way": "1455113699",
+   "source": "the resort's piste map 5.0 (https://www.alpinco.com/no/kvitfjell/loypekart), read 2026-12-25",
+   "date": "2026-12-25",
+   "method": "drawn as an off-piste area; harder, one read is enough"
+  },
+  {
+   "run": "Pudderskogen",
+   "from": 2,
+   "to": 4,
+   "way": "1455113700",
+   "source": "the resort's piste map 5.0 (https://www.alpinco.com/no/kvitfjell/loypekart), read 2026-12-25",
+   "date": "2026-12-25",
+   "method": "drawn as an off-piste area; harder, one read is enough"
+  },
+  {
+   "run": "way to the start of 1a",
+   "from": 0,
+   "to": 3,
+   "way": "50842197",
+   "source": "the resort's piste map 5.0 (https://www.alpinco.com/no/kvitfjell/loypekart), read 2026-12-25",
+   "date": "2026-12-25",
+   "method": "the map draws it dashed black; harder, one read is enough"
   }
  ],
  "lifts": [
@@ -87,5 +113,11 @@
   "1455113699": "Pudderskogen: the resort's map marks it as a free-ride area (Frikjøringsområde) without a level",
   "1455113700": "Pudderskogen: the resort's map marks it as a free-ride area (Frikjøringsområde) without a level",
   "320426943": "not drawn on the resort's map"
- }
+ },
+ "way_ratings": {
+  "1455113699": 4,
+  "1455113700": 4,
+  "50842197": 3
+ },
+ "way_ratings_note": "2026-12-25, from the resort's piste map 5.0 (https://www.alpinco.com/no/kvitfjell/loypekart), read 2026-12-25: Pudderskogen is the hatched off-piste area ('Frikjøringsområde') and not a run: off-piste level; the way from the top to the start of 1a is dashed black"
 }
