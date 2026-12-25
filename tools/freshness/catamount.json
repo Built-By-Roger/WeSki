@@ -26,8 +26,8 @@
   "source": "naip"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-25",
+  "note": "#837: levels against the stored list, joins, lifts; the resort's current map read by a second reader; Fisher's Fluke spelled as the resort does; patrol number confirmed on the resort's current map"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
