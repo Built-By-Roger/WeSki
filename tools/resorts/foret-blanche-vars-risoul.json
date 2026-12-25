@@ -77,5 +77,24 @@
    "Peynier",
    "Eyrette"
   ]
+ },
+ "two_way_lifts": [
+  1328442175
+ ],
+ "two_way_lifts_note": "Homme de Pierre R3: Risoul's walkers' winter plan (www.risoul.com/medias/images/info_pages/plan-station-risoul-hiver-2833.pdf, made 2025-02-03, read 2026-12-25) gives the chair up and down for people on foot, the same as Plate de la Nonne R5. Chabrières, Sainte-Marie and Speed Master stay two-way: people on foot may use them in winter (Vars's lift table 2026-27, Utilisation-Engins-de-Loisirs-Hiver-2026-2027.pdf, read 2026-12-25).",
+ "one_way_lifts": [
+  21103735,
+  21103726,
+  47699869,
+  30099895,
+  21103721,
+  21103722,
+  30116491,
+  30168284,
+  208084659
+ ],
+ "one_way_lifts_note": "OpenStreetMap has them as two-way. Escondus, Peyrol, Fontbonne: no people on foot (Vars's lift table 2026-27, read 2026-12-25). Clos du Vallon R2: up only on Risoul's walkers' winter plan (read 2026-12-25). Razis R7, Pré du Bois R8, Mélézet R4, Peyrefolle R6, Télépulsé R1: no page of the resort says people ride down.",
+ "way_names": {
+  "22935313": "Chemin des Ecureuils"
  }
 }

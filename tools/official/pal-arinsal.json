@@ -1,6 +1,6 @@
 {
- "source": "the resort's piste status page (palarinsal.com/es/estacion/parte-nieve), read 2026-12-22 (updated 21/12/2026); the resort's interactive piste map data (palarinsal-2dmap.grandvaliraresorts.com, lastUpdate 2025-10-02)",
- "fetched": "2026-12-22",
+ "source": "the resort's 2026-27 piste map (palarinsal.com/sites/default/files/2026-11/PA_Planigrafia_CAT_CAST_2.jpg, linked from palarinsal.com/es/estacion/mapa-estacion) and its piste status page (palarinsal.com/es/estacion/parte-nieve, updated 25/12/2026), read 2026-12-25",
+ "fetched": "2026-12-25",
  "runs": {
   "Bony": 2,
   "Bony Vaques": 3,
@@ -10,7 +10,7 @@
   "Camí del mig": 1,
   "Camí inferior": 1,
   "Camí superior": 1,
-  "Coll de la Botella": 2,
+  "Coll de la Botella": 1,
   "Comallemple": 1,
   "Comellada": 3,
   "Coms": 2,
@@ -88,9 +88,14 @@
  "way_ratings": {
   "152826454": 1,
   "1242377782": 1,
-  "152826456": 1
+  "152826456": 1,
+  "152826440": 1,
+  "20152826440": 1,
+  "152826458": 2,
+  "269525358": 2,
+  "269224751": 1
  },
- "way_ratings_note": "la Serra: OpenStreetMap gives one name to two pieces. The upper one (way 152826453, along the 'Serra Superior' ski-touring line) is La Serra superior, red; the lower one (ways 152826454 and 1242377782, down to the Serra I and II chairs) is La Serra inferior, blue on the resort's status page and its interactive map, and easy in OpenStreetMap. Tossa (way 152826456, beside the La Tossa I and II drags in the Pal sector): the status page lists La Tossa blue under Pal and red under Arinsal; the interactive map has a blue La Tossa I; OpenStreetMap has it easy. The Arinsal la Tossa (way 52692962, under the la Tossa chair) stays red.",
+ "way_ratings_note": "la Serra: OpenStreetMap gives one name to two pieces. The upper one (way 152826453, along the 'Serra Superior' ski-touring line) is La Serra superior, red; the lower one (ways 152826454 and 1242377782, down to the Serra I and II chairs) is La Serra inferior, blue on the resort's status page and its interactive map, and easy in OpenStreetMap. Tossa (way 152826456, beside the La Tossa I and II drags in the Pal sector): the status page lists La Tossa blue under Pal and red under Arinsal; the interactive map has a blue La Tossa I; OpenStreetMap has it easy. The Arinsal la Tossa (way 52692962, under the la Tossa chair) stays red. Coll de la Botella (2026-12-25): the 2026-27 map and the status page have a blue run of this name (152826440, from the chair top down the outer side) and a short red one inside it (152826458); Setúria, blue, is the rest of the blue way from the chair's bottom to the Setúria chair (20152826440). Cubil, red, is 269525358. The green 269224751 is the lower Port Vell, blue on the map.",
  "changes": [
   {
    "run": "la Serra",
@@ -107,6 +112,30 @@
    "source": "https://www.palarinsal.com/es/estacion/parte-nieve (the resort's piste status page, updated 21/12/2026, read 2026-12-22); https://palarinsal-2dmap.grandvaliraresorts.com/assets/maps/pal/json/pal-es.json (data behind the resort's own interactive piste map, linked from palarinsal.com/es/estacion/mapa-estacion, lastUpdate 2025-10-02, read 2026-12-22)",
    "date": "2026-12-22",
    "method": "the status page lists La Tossa blue in the Pal sector and red in the Arinsal sector; the map had the Pal one red after the two were matched by name"
+  },
+  {
+   "run": "Coll de la Botella",
+   "from": 2,
+   "to": 1,
+   "way": "152826440",
+   "source": "the resort's 2026-27 piste map (palarinsal.com/sites/default/files/2026-11/PA_Planigrafia_CAT_CAST_2.jpg, linked from palarinsal.com/es/estacion/mapa-estacion) and its piste status page (palarinsal.com/es/estacion/parte-nieve, updated 25/12/2026), read 2026-12-25",
+   "date": "2026-12-25",
+   "method": "the list has the name twice, blue and red; the map shows which is which: blue from the chair top and round the outer, gentler branch, red only on the short inner branch (152826458). Steepest 30 m of the blue way 23 degrees",
+   "first_read_by": "AI reader (checking session)",
+   "second_read": {
+    "by": "a second AI reader (given only the picture)",
+    "date": "2026-12-25",
+    "result": "blue from the top station to the bottom, the branch further left and longer is blue, the short inner one red; Setúria blue"
+   }
+  },
+  {
+   "run": "Port Vell (lower piece)",
+   "from": 0,
+   "to": 1,
+   "way": "269224751",
+   "source": "the resort's 2026-27 piste map (palarinsal.com/sites/default/files/2026-11/PA_Planigrafia_CAT_CAST_2.jpg, linked from palarinsal.com/es/estacion/mapa-estacion) and its piste status page (palarinsal.com/es/estacion/parte-nieve, updated 25/12/2026), read 2026-12-25",
+   "date": "2026-12-25",
+   "method": "unnamed and green on ours; the map draws it as part of the blue Port Vell"
   }
  ],
  "hide": {
@@ -169,7 +198,8 @@
   "Not drawn, because OpenStreetMap has no line and the resort's map gives no position: Cubil (red, Pal; probably the unnamed red piece beside the El Cubil chair, which is already drawn red), Setúria (blue, the far Setúria chair), Jardí de neu (green, Pal beginner area) and Jardí (green, Arinsal beginner area). Els Planells (blue) is on the interactive map only.",
   "Escola I and II are the Arinsal beginner slopes beside the two carpets OpenStreetMap calls l'Escola I and II (the resort's Cinta Esquirol I and II); OpenStreetMap draws them as one 'Beginner Area'.",
   "Old School, Web Tube, Maxi Inferior, Commençal inferior and Best World DHI 2019 are winter bike park trails, not ski runs. Pekepark and Pal Pekepark are children's areas.",
-  "Lifts not on the status page but on the resort's interactive map, so kept: the El Cubil, Els Coms, Els Planells and La Capa drags and the Tossa I chair (OpenStreetMap la Tossa, 4 seats, as on the interactive map). OpenStreetMap's 6-seat Arinsal chair is the resort's 6-seat Josep Serra and is named so."
+  "Lifts not on the status page but on the resort's interactive map, so kept: the El Cubil, Els Coms, Els Planells and La Capa drags and the Tossa I chair (OpenStreetMap la Tossa, 4 seats, as on the interactive map). OpenStreetMap's 6-seat Arinsal chair is the resort's 6-seat Josep Serra and is named so.",
+  "2026-12-25: Cubil and Setúria are now placed. Still not drawn: Bosc de Solanyó (blue, on the status page only), Devesa (black, on the 2026-27 map only, under the Josep Serra chair), Jardí and Jardí de neu (green)."
  ],
  "lifts_explained": {
   "Cinta Pedres Blanques": "OpenStreetMap's Pedres Blanques I",

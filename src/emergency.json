@@ -2611,8 +2611,8 @@
    "checked": "2026-12-13"
   },
   "hochficht-bohmerwald": {
-   "country": "CZ",
-   "checked": "2026-12-13"
+   "country": "AT",
+   "checked": "2026-12-25"
   },
   "hochkar": {
    "country": "AT",
@@ -2623,8 +2623,8 @@
    "checked": "2026-12-13"
   },
   "hochlitten-riefensberg": {
-   "country": "DE",
-   "checked": "2026-12-13"
+   "country": "AT",
+   "checked": "2026-12-25"
   },
   "hochoetz-kuhtai": {
    "country": "AT",
@@ -2739,8 +2739,8 @@
    "checked": "2026-12-13"
   },
   "ifen": {
-   "country": "DE",
-   "checked": "2026-12-13"
+   "country": "AT",
+   "checked": "2026-12-25"
   },
   "iizuna-higashi-kogen": {
    "country": "JP",
@@ -2947,8 +2947,8 @@
    "checked": "2026-12-13"
   },
   "kaunertaler-gletscher": {
-   "country": "IT",
-   "checked": "2026-12-13"
+   "country": "AT",
+   "checked": "2026-12-25"
   },
   "kawaba-kawaba-suki-ba": {
    "country": "JP",
@@ -3188,7 +3188,11 @@
   },
   "la-rosiere": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 4 79 40 12 02",
+   "tel": "+33479401202",
+   "label": "La Rosière ski patrol (secours)",
+   "source": "https://www.larosiere.ski/fr/securite",
+   "checked": "2026-12-25"
   },
   "la-thuile": {
    "country": "IT",
@@ -4106,8 +4110,8 @@
    "checked": "2026-12-13"
   },
   "nassfeld-mokrine": {
-   "country": "IT",
-   "checked": "2026-12-13"
+   "country": "AT",
+   "checked": "2026-12-25"
   },
   "nax-mont-noble": {
    "country": "CH",
@@ -4839,8 +4843,8 @@
    "checked": "2026-12-13"
   },
   "riksgransen": {
-   "country": "NO",
-   "checked": "2026-12-13"
+   "country": "SE",
+   "checked": "2026-12-25"
   },
   "rinerhorn": {
    "country": "CH",
@@ -4916,7 +4920,11 @@
   },
   "rukatunturi-ruka": {
    "country": "FI",
-   "checked": "2026-12-13"
+   "phone": "+358 40 481 8900",
+   "tel": "+358404818900",
+   "label": "Ruka ski patrol",
+   "source": "https://www.ruka.fi/fi/hiihtokeskus/rinteet/rinneturvallisuus",
+   "checked": "2026-12-25"
   },
   "saalbach": {
    "country": "AT",
@@ -5582,8 +5590,8 @@
    "checked": "2026-12-13"
   },
   "soszow": {
-   "country": "CZ",
-   "checked": "2026-12-13"
+   "country": "PL",
+   "checked": "2026-12-25"
   },
   "sotwiny-arena": {
    "country": "PL",
@@ -5660,7 +5668,7 @@
   },
   "steinplatte-winklmoosalm": {
    "country": "AT",
-   "checked": "2026-12-13"
+   "checked": "2026-12-25"
   },
   "stevens-pass": {
    "country": "US",
@@ -6518,8 +6526,8 @@
    "checked": "2026-12-13"
   },
   "zadni-telnice": {
-   "country": "DE",
-   "checked": "2026-12-13"
+   "country": "CZ",
+   "checked": "2026-12-25"
   },
   "zao-onsen": {
    "country": "JP",
@@ -6551,8 +6559,8 @@
    "checked": "2026-12-13"
   },
   "zinkenlifte-durrnberg-hallein": {
-   "country": "DE",
-   "checked": "2026-12-13"
+   "country": "AT",
+   "checked": "2026-12-25"
   },
   "zoblen-schattwald": {
    "country": "AT",

@@ -86,12 +86,13 @@
   "40": "run 40 on the 2026-27 map, blue; OpenStreetMap names it by its number",
   "Pelmetto": "run 48 on the 2026-27 map, blue, beside the Pelmetto lift (23) at Palafavera; the lift is on the live list",
   "Collegamento Cb. Alleghe -Piani Pezzè": "short link at Piani di Pezzè, not named on the live list; every Alleghe link there is blue, so blue",
-  "Raccordo Salere - Bait": "short link between Salere and Bait, both red on the live list; not named there, rated red, never easier than the runs it joins"
+  "Raccordo Salere - Bait": "short link between Salere and Bait, both red on the live list; not named there, rated red, never easier than the runs it joins",
+  "2026-12-25": "list of that day compared again (47 pistes, 22 lifts): nothing else changed. The resort's map file is on a host that gives no robots.txt we can read, so it was not opened."
  },
  "way_ratings": {
-  "677243158": 1
+  "677243158": 2
  },
- "way_ratings_note": "2000 is run 31 on the 2026-27 trail map (skimap.org 47597; OpenStreetMap ref 31): black from Col di Dof down to 1660 m (way 666433740), then blue 31 beside lift 22 to Palafavera (way 677243158). The resort's live list of 2026-12-21 gives one rating for 2000, red; the map's black is kept for the upper part (never easier on a disagreement), as the live map already had it",
+ "way_ratings_note": "2000 is run 31 on the 2026-27 trail map (skimap.org 47597; OpenStreetMap ref 31): black from Col di Dof down to 1660 m (way 666433740), then blue 31 beside lift 22 to Palafavera (way 677243158). The resort's live list of 2026-12-21 gives one rating for 2000, red; the map's black is kept for the upper part (never easier on a disagreement), as the live map already had it 677243158 (2026-12-25): made red, as a guess. The list (skicivetta.com/it/live/impianti-e-piste and /it/ski-civetta/piste, updated 2026-12-25) has 2000 as red, the map black above and blue below: no part carries the list's colour, so the two disagree and the harder one is kept for each part.",
  "lifts_explained": {
   "Valgranda-Col de la Grava": "on the map as Valgranda (OpenStreetMap way 49246983, 2-seat chair; the list says Seggiovia 2)",
   "Casot di Pecol-Col de la Grava": "on the map as Col de la Grava (OpenStreetMap way 49246977, 4-seat chair, ref 39; the list says Seggiovia 4)"
@@ -112,6 +113,18 @@
    "source": "no change for skiers: upper part black, lower part blue (way_ratings), as on the 2026-27 trail map and the live map",
    "date": "2026-12-22",
    "method": "map"
+  },
+  {
+   "run": "2000 (lower part)",
+   "from": 1,
+   "to": 2,
+   "way": "677243158",
+   "source": "skicivetta.com/it/live/impianti-e-piste and /it/ski-civetta/piste, updated 2026-12-25: 2000 rossa",
+   "date": "2026-12-25",
+   "method": "list against map; sources disagree, so the harder one"
   }
- ]
+ ],
+ "unconfirmed": {
+  "677243158": "the resort's list says red, its map draws this part blue; the harder one is shown"
+ }
 }
