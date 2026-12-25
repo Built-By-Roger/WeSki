@@ -1350,8 +1350,8 @@
    "phone": "603-278-8876",
    "tel": "+16032788876",
    "label": "Bretton Woods Ski Patrol / First Aid",
-   "source": "https://www.brettonwoods.com/alpine-map-signage/",
-   "checked": "2026-11-23"
+   "source": "https://www.brettonwoods.com/plan-visit/maps/",
+   "checked": "2026-12-25"
   },
   "brevent-flegere-chamonix": {
    "country": "FR",
@@ -4365,9 +4365,9 @@
    "country": "CA",
    "phone": "250.341.3650",
    "tel": "+12503413650",
-   "label": "Panorama emergency line",
-   "source": "https://skimap.org/skimaps/view/29614",
-   "checked": "2026-11-23"
+   "label": "Panorama Ski Patrol",
+   "source": "https://www.panoramaresort.com/while-you-are-here/mountain-safety",
+   "checked": "2026-12-25"
   },
   "paoli-peaks": {
    "country": "US",
@@ -5269,9 +5269,8 @@
    "phone": "250-558-6048",
    "tel": "+12505586048",
    "label": "SilverStar Patrol Clinic (first aid and emergencies)",
-   "source": "https://skimap.org/skimaps/view/36748",
-   "hours": "7 am to 8 pm, also for missing skiers after hours",
-   "checked": "2026-11-23"
+   "source": "https://www.skisilverstar.com/the-mountain/mountain-safety/",
+   "checked": "2026-12-25"
   },
   "silvretta-arena-ischgl-samnaun": {
    "country": "AT",
@@ -6351,7 +6350,11 @@
   },
   "whitefish-mountain": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "406-862-2940",
+   "tel": "+14068622940",
+   "label": "Whitefish Mountain Patrol",
+   "source": "https://skiwhitefish.com/safety/",
+   "checked": "2026-12-25"
   },
   "whitetail": {
    "country": "US",

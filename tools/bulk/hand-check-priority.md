@@ -1405,11 +1405,11 @@ Ratings, joins, lifts, missing and doubled runs and two-way lifts, each against 
 | 8 | Fernie Alpine (`fernie-alpine`) | 133 | 10 | 2026-12-25: Lizard blue; 9 ride times; patrol number confirmed; copy 5ef8fabe194c (base aeab2512708a) |
 | 9 | Sugar Bowl (`sugar-bowl`) | 114 | 13 | 2026-12-25: Vanderbilt double black; 12 ride times; patrol number added; copy 87ae2d53ef7e (base ddef017d86e5) |
 | 10 | Aspen Highlands (`aspen-highlands`) | 111 | 6 | 2026-12-25: levels agree with today's list (126 entries); ride times within a minute of the resort's (Thunderbowl 8.5 against 8); phone confirmed; no copy |
-| 11 | Whitefish Mountain (`whitefish-mountain`) | 120 | 16 | to do |
-| 12 | Bretton Woods (`bretton-woods`) | 105 | 9 | to do |
-| 13 | Silver Star Mountain (`silver-star-mountain`) | 147 | 11 | to do |
-| 14 | Castle Mountain (`castle-mountain`) | 147 | 7 | to do |
-| 15 | Panorama Mountain (`panorama-mountain`) | 134 | 10 | to do |
+| 11 | Whitefish Mountain (`whitefish-mountain`) | 120 | 16 | 2026-12-25: levels agree with today's list (129 entries); ride times plausible; patrol number added; no copy |
+| 12 | Bretton Woods (`bretton-woods`) | 105 | 9 | 2026-12-25: levels agree with today's list; 1 ride time; patrol number confirmed; copy 345b847ffa57 (base 70bb11986283) |
+| 13 | Silver Star Mountain (`silver-star-mountain`) | 147 | 11 | 2026-12-25: levels agree with today's list (133 runs); ride times plausible; patrol number confirmed; no copy |
+| 14 | Castle Mountain (`castle-mountain`) | 147 | 7 | 2026-12-25: levels agree with today's list (117 runs); ride times plausible; no patrol number on the resort's pages; no copy |
+| 15 | Panorama Mountain (`panorama-mountain`) | 134 | 10 | 2026-12-25: none easier than on today's list (145 entries); 1 ride time; patrol number confirmed; copy 4e2f502f2867 (base 8fe771edc8c7) |
 | 16 | Bromont Montagne d'Expérience (`bromont-montagne-d-experience`) | 110 | 11 | to do |
 | 17 | Bogus Basin Mountain Recreation Area (`bogus-basin-mountain-recreation`) | 106 | 11 | to do |
 | 18 | Purgatory (`purgatory`) | 115 | 12 | to do |

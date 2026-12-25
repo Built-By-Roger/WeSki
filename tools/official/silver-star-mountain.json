@@ -281,5 +281,6 @@
  "notes": {
   "Dandy Glades": "marked NEW on the trail map without a rating symbol; the resort's feed rates it more difficult (blue)",
   "Cloud 9": "the feed lists Cloud 9 as a blue run in Silver Woods; the trail map draws the same slope as the Cloud 9 Race Centre; OpenStreetMap calls it Cloud Nine"
- }
+ },
+ "list_note": "2026-12-25: the lift and trail feed of the resort's status page (133 downhill runs) compared run by run: no run is easier or harder here than on it."
 }
