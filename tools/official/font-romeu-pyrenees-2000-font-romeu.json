@@ -4,7 +4,7 @@
  "runs": {
   "Belvédère bas": 1,
   "Belvédère haut": 1,
-  "Boarder Cross": 0,
+  "Boarder Cross": 1,
   "Bouton d'Or": 3,
   "Ceinture": 0,
   "Championnat": 3,
@@ -35,5 +35,15 @@
   "Tabaries": 1,
   "Tremplin": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "changes": [
+  {
+   "run": "Boarder Cross",
+   "from": 0,
+   "to": 1,
+   "source": "https://www.altiservice.com/font-romeu-pyrenees-2000/info-pistes: 'Boarder Cross' blue, 'Boarder Cross Chrono Zone' green; one line in ours, so the harder one",
+   "date": "2026-12-25",
+   "method": "list"
+  }
+ ]
 }

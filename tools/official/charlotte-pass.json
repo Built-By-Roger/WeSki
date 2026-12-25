@@ -1,5 +1,5 @@
 {
- "source": "Charlotte Pass's own 2026 trail map (charlottepass.com.au/on-mountain), read by eye 2026-12-23; 24 of 24 runs agree with it. The rest from: resort's own piste map (skimap.org), read by hand, 2026-12-15",
+ "source": "Charlotte Pass's own 2026 trail map (charlottepass.com.au/on-mountain), read by eye 2026-12-23; 24 of 24 runs agreed with it; Little Josh then went by the resort's list, see list_note. The rest from: resort's own piste map (skimap.org), read by hand, 2026-12-15",
  "fetched": "2026-12-23",
  "runs": {
   "Ash Alley": 1,
@@ -12,7 +12,7 @@
   "Home Run": 0,
   "Kosi Coaster": 1,
   "Lenny's Leap": 2,
-  "Little Josh": 0,
+  "Little Josh": 1,
   "Lucy's Lane": 0,
   "Main Street": 0,
   "Over the Edge": 2,
@@ -44,6 +44,14 @@
    "to": 2,
    "source": "Charlotte Pass's own 2026 trail map (charlottepass.com.au/on-mountain), read by eye 2026-12-23",
    "date": "2026-12-23"
+  },
+  {
+   "run": "Little Josh",
+   "from": 0,
+   "to": 1,
+   "source": "Charlotte Pass's own on-mountain page (charlottepass.com.au/on-mountain), typed list: Intermediate; the 2026 trail map draws it green",
+   "date": "2026-12-25"
   }
- ]
+ ],
+ "list_note": "2026-12-25: the typed list on the resort's on-mountain page (25 runs) agrees apart from Little Josh (696795550): intermediate there, green on the 2026 map, at most 16 degrees. Two current resort sources disagree, so the harder counts. No trip is lost and none gets harder ground. Green skiers from the top of the Pulpit T-Bar now walk about 415 to 520 m and take 5 to 6 minutes longer to Kosciuszko Triple Chair, Basin Poma and Kosi Carpet; Pulpit T-Bar to itself takes 2 minutes longer; Guthries to Kosciuszko Triple Chair may walk 487 m instead of 180 m. Queue row 928."
 }
