@@ -96,6 +96,8 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   name or its way number. Use the way number when the lift has no name of its own or shares it: "Lift" means every
   lift without a name (at Biwako Valley it opened two chairs for riding down). `isolated_lifts` takes numbers too. OpenStreetMap's
   `oneway=no` counts too, except with `oneway:conditional=yes @ winter` (Kappl's Alblittbahn: one-way in winter).
+  `one_way_lifts` is the opposite, with `one_way_lifts_note` (page and date): a lift OpenStreetMap has as `oneway=no` that
+  the resort's own page does not let people ride down (Vars: Escondus, Peyrol, Fontbonne).
 - Lifts directions never use as drawn (#662, `src/routing.js`, on live maps without a rebuild): a carpet or surface lift
   named for tubing, sledding or tobogganing (`NOT_FOR_SKIERS`, the same words `tools/pipeline.py` marks isolated) is
   never ridden, unless its name also says skiing, beginners or a connection (a lift shared with sledders), and a drag lift or carpet climbing more than 10% of its length is never ridden down, whatever its tags

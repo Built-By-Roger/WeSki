@@ -60,9 +60,11 @@
   "Courmayeur",
   "Val Veny",
   "287196413",
-  "322782738"
+  "322782738",
+  "Youla",
+  "Arp"
  ],
- "two_way_lifts_note": "montebianco.com, cableway-access-schedules: 'departs every 15 minutes in both directions', with a final descent for each winter period; read 2026-12-24",
+ "two_way_lifts_note": "montebianco.com, cableway-access-schedules: 'departs every 15 minutes in both directions', with a final descent for each winter period; read 2026-12-24; Youla and Arp: courmayeur-montblanc.com/skipass-e-tariffe/tariffe-giornaliere/, read 2026-12-25: the return ticket for people on foot ('Andata/Ritorno Completa') covers Dolonne or Courmayeur, Checrouit, Youla and Arp",
  "isolated_lifts": [
   "Skyway Monte Bianco"
  ],
@@ -96,5 +98,27 @@
    ]
   }
  ],
- "extra_note": "Raccordo 19-20: approximate line from the resort's trail map 2026/27, which draws the link leaving 19 Comba Moretta about halfway down and crossing under the Gabba chair to 20 Lazey; OpenStreetMap has no line for it"
+ "extra_note": "Raccordo 19-20: approximate line from the resort's trail map 2026/27, which draws the link leaving 19 Comba Moretta about halfway down and crossing under the Gabba chair to 20 Lazey; OpenStreetMap has no line for it",
+ "way_names": {
+  "639307230": "Arp rossa",
+  "639307227": "Arp nera",
+  "323978919": "Federica Brignone",
+  "97469748": "Federica Brignone",
+  "96468233": "Raccordo 21-20",
+  "96468290": "Pista dell'Orso",
+  "97469749": "Tzaly",
+  "23267266": "Gabba",
+  "96468269": "Peindent"
+ },
+ "way_names_notes": {
+  "639307230": "spelled as on the resort's 2026-27 trail map, read 2026-12-25",
+  "639307227": "spelled as on the resort's 2026-27 trail map, read 2026-12-25",
+  "323978919": "spelled as on the resort's 2026-27 trail map, read 2026-12-25",
+  "97469748": "spelled as on the resort's 2026-27 trail map, read 2026-12-25",
+  "96468233": "spelled as on the resort's 2026-27 trail map, read 2026-12-25",
+  "96468290": "spelled as on the resort's 2026-27 trail map, read 2026-12-25",
+  "97469749": "spelled as on the resort's 2026-27 trail map, read 2026-12-25",
+  "23267266": "spelled as on the resort's 2026-27 trail map, read 2026-12-25",
+  "96468269": "spelled as on the resort's 2026-27 trail map, read 2026-12-25"
+ }
 }

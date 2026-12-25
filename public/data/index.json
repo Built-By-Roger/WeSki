@@ -9752,7 +9752,7 @@
  {
   "id": "hochficht-bohmerwald",
   "name": "Hochficht-B\u00f6hmerwald",
-  "region": "South Bohemian, Czechia",
+  "region": "Upper Austria, Austria",
   "tz": "Europe/Vienna",
   "lat": 48.73688,
   "lon": 13.92061,
@@ -9818,7 +9818,7 @@
  {
   "id": "hochlitten-riefensberg",
   "name": "Hochlitten-Riefensberg",
-  "region": "Bavaria, Germany",
+  "region": "Vorarlberg, Austria",
   "tz": "Europe/Vienna",
   "lat": 47.50502,
   "lon": 9.99009,
@@ -10421,7 +10421,7 @@
  {
   "id": "ifen",
   "name": "Skigebiet Ifen",
-  "region": "Bavaria, Germany",
+  "region": "Vorarlberg, Austria",
   "tz": "Europe/Vienna",
   "lat": 47.35645,
   "lon": 10.10576,
@@ -11481,7 +11481,7 @@
  {
   "id": "kaunertaler-gletscher",
   "name": "Kaunertaler Gletscher",
-  "region": "Bolzano/Bozen, Italy",
+  "region": "Tyrol, Austria",
   "tz": "Europe/Vienna",
   "lat": 46.84876,
   "lon": 10.7022,
@@ -17152,7 +17152,7 @@
  {
   "id": "nassfeld-mokrine",
   "name": "Nassfeld, Mokrine",
-  "region": "Udine, Italy",
+  "region": "Carinthia, Austria",
   "tz": "Europe/Vienna",
   "lat": 46.56435,
   "lon": 13.22675,
@@ -20857,7 +20857,7 @@
  {
   "id": "riksgransen",
   "name": "Riksgr\u00e4nsen",
-  "region": "Nordland, Norway",
+  "region": "Norrbotten, Sweden",
   "tz": "Europe/Stockholm",
   "lat": 68.41808,
   "lon": 18.10459,
@@ -24634,7 +24634,7 @@
  {
   "id": "soszow",
   "name": "Sosz\u00f3w",
-  "region": "Silesian Voivodeship, Czechia",
+  "region": "Silesian Voivodeship, Poland",
   "tz": "Europe/Warsaw",
   "lat": 49.63425,
   "lon": 18.81384,
@@ -25002,7 +25002,7 @@
  {
   "id": "steinplatte-winklmoosalm",
   "name": "Skigebiet Steinplatte Winklmoosalm",
-  "region": "Bavaria, Austria",
+  "region": "Tyrol, Austria",
   "tz": "Europe/Berlin",
   "lat": 47.60659,
   "lon": 12.58017,
@@ -29015,7 +29015,7 @@
  {
   "id": "zadni-telnice",
   "name": "Zadn\u00ed Telnice",
-  "region": "Saxony, Germany",
+  "region": "\u00dasteck\u00fd, Czechia",
   "tz": "Europe/Prague",
   "lat": 50.7286,
   "lon": 13.91955,
@@ -29171,7 +29171,7 @@
  {
   "id": "zinkenlifte-durrnberg-hallein",
   "name": "Zinkenlifte \u2013 D\u00fcrrnberg (Hallein)",
-  "region": "Bavaria, Germany",
+  "region": "Salzburg, Austria",
   "tz": "Europe/Vienna",
   "lat": 47.64941,
   "lon": 13.0888,

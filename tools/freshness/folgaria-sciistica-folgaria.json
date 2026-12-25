@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": "2026-12-22",
-  "note": "Hand check 2026-12-22: 2026 trail map (skimap.org 49857, numbered legend) and the Alpe Cimbra lift and piste list (26 lifts, 64 pistes); 13 runs named from OpenStreetMap refs and the map's numbers (Coston, Val delle Lanze, Rainer, Fondo Piccolo 4...); Panoramica red (list) over the map's blue; one Skiweg stretch red to blue (map, list and OSM agree); Jurassic snowpark hidden (not shown by the resort); 26 of 26 lifts; no aerial source for Italy"
+  "date": "2026-12-25",
+  "note": "#837"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

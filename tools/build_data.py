@@ -535,7 +535,9 @@ def main():
             "dur": 0, "bot": round(elev(*pts[0])), "top": round(elev(*pts[-1])),
             # can be ridden in either direction (a lift linking two base areas): tagged in OSM, or listed in the resort config
             # "oneway=no" with "oneway:conditional=yes @ winter" is one-way in winter (Kappl's Alblittbahn), #662
-            "both": (t.get("oneway") == "no" and not winter_oneway(t)) or in_config(cfg, "two_way_lifts", wid, name),
+            # and never when the resort says it carries nobody down (one_way_lifts)
+            "both": ((t.get("oneway") == "no" and not winter_oneway(t)) or in_config(cfg, "two_way_lifts", wid, name))
+                    and not in_config(cfg, "one_way_lifts", wid, name),
             "pts": flat(pts), "towers": [p for tw in towers for p in tw],
             **({"style": SURFACE_STYLE[t["aerialway"]]} if t["aerialway"] in SURFACE_STYLE else {}),
             **({"tunnel": tunnel} if tunnel else {}),
