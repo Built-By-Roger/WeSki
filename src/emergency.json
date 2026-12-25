@@ -5269,7 +5269,8 @@
    "phone": "250-558-6048",
    "tel": "+12505586048",
    "label": "SilverStar Patrol Clinic (first aid and emergencies)",
-   "source": "https://www.skisilverstar.com/the-mountain/mountain-safety/",
+   "source": "https://www.skisilverstar.com/page-data/the-mountain/mountain-safety/page-data.json",
+   "hours": "7 am to 8 pm, also for missing skiers after hours",
    "checked": "2026-12-25"
   },
   "silvretta-arena-ischgl-samnaun": {
