@@ -845,7 +845,7 @@
   },
   "apex-mountain": {
    "country": "CA",
-   "checked": "2026-11-23"
+   "checked": "2026-12-25"
   },
   "appalachian-mountain": {
    "country": "US",
@@ -3511,8 +3511,8 @@
    "phone": "802-989-0012",
    "tel": "+18029890012",
    "label": "Mad River Glen Ski Patrol",
-   "source": "https://skimap.org/skimaps/view/35347",
-   "checked": "2026-11-23"
+   "source": "https://www.madriverglen.com/ski-patrol/",
+   "checked": "2026-12-25"
   },
   "mad-river-mountain": {
    "country": "US",
@@ -4483,7 +4483,11 @@
   },
   "pico-mountain": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "802-422-1243",
+   "tel": "+18024221243",
+   "label": "Pico Ski Patrol",
+   "source": "https://picomountain.com/contact-us",
+   "checked": "2026-12-25"
   },
   "pila": {
    "country": "IT",
@@ -4668,7 +4672,7 @@
    "tel": "+16038565117",
    "label": "Ragged Mountain on-site incident line",
    "source": "https://www.raggedmountainresort.com/winter-sports-safety-act/",
-   "checked": "2026-11-23"
+   "checked": "2026-12-25"
   },
   "ramundberget": {
    "country": "SE",
