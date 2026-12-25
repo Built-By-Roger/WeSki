@@ -41,5 +41,12 @@
   "Loren's Lollapaloosa Glade": "Loren's Lollapalooza Glade",
   "Payton's Bypass": "Payson's Bypass",
   "Tyler's Tangle": "Tyler's Tangle Glade"
- }
+ },
+ "way_tags": {
+  "1212433241": {
+   "aerialway:duration": "3",
+   "aerialway:detachable": "yes"
+  }
+ },
+ "way_tags_note": "2026-12-25 (#837): Camelot 6, highlandsharborsprings.com/blog/camelot-6: 'high-speed', 'three-minute ride', '6m/s'."
 }

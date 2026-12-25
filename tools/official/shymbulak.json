@@ -1,6 +1,6 @@
 {
- "source": "The resort's own slopes map (skimap.org 50762, 2026), read by hand",
- "fetched": "2026-12-22",
+ "source": "the resort's own Slopes map (linked as \"Slopes map\" on https://shymbulak.com/en/info/map, read by hand 2026-12-25)",
+ "fetched": "2026-12-25",
  "scheme": "colour",
  "runs": {
   "Talgar": 2,
@@ -70,9 +70,10 @@
   "1319235119": "the link from the top of the Left Talgar lift that Green glade and Uncle Bogdanovich start from; without it no lift reaches them"
  },
  "unconfirmed": {
-  "1469487541": "Perekhod Chimby: kept red as before. The resort's 2026 slopes map draws it green, but two steps easier needs a second resort source and there is none: the older resort map (skimap.org 28799) does not draw it, and shymbulak.com has no list of runs"
+  "1469487541": "Perekhod Chimby: kept red as before. The resort's 2026 slopes map draws it green, but two steps easier needs a second resort source and there is none: the older resort map (skimap.org 28799) does not draw it, and shymbulak.com has no typed list of runs (read again 2026-12-25)"
  },
  "confirm": {
   "Perekhod Chimby": "drawn and named on the resort's 2026 slopes map (skimap.org 50762)"
- }
+ },
+ "source_note": "First read 2026-12-22 from the copy skimap.org 50762 (2026); the resort's own file shows the same colours for every run on our map."
 }

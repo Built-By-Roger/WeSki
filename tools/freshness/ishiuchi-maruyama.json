@@ -2,18 +2,18 @@
  "id": "ishiuchi-maruyama",
  "name": "Ishiuchi Maruyama",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
   "source": "Ishiuchi Maruyama official lift and course table (ishiuchi.or.jp/winter/ski/lift-course/, level colour per course; connecting courses unrated); Japanese scheme: green, red, black",
-  "url": null,
+  "url": "https://ishiuchi.or.jp/winter/wp/wp-content/uploads/2025/12/25-26_ysl%EF%BC%86ishiuchi_%E3%83%9E%E3%83%83%E3%83%97.pdf",
   "skimap_area": "1485",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-25"
  },
  "feed": [],
  "ratings": {
-  "source": "Ishiuchi Maruyama official lift and course table (ishiuchi.or.jp/winter/ski/lift-course/, level colour per course; connecting courses unrated); Japanese scheme: green, red, black",
-  "fetched": "2026-12-15"
+  "source": "https://ishiuchi.or.jp/winter/ski/lift-course/ (course and lift tables, 2026-27, read 2026-12-22), level colour per course; checked against the Ishiuchi Maruyama course map 2025-26 (PDF linked from the same page, 25-26_ysl＆ishiuchi_マップ.pdf), which gives every numbered course the same symbol. Japanes",
+  "fetched": "2026-12-22"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": "gsi"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-25",
+  "note": "#837"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

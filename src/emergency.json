@@ -829,7 +829,11 @@
   },
   "antelope-butte": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "307-529-1052",
+   "tel": "+13075291052",
+   "label": "Emergency on the mountain",
+   "source": "https://www.skiantelopebutte.com/safety",
+   "checked": "2026-12-25"
   },
   "anzere": {
    "country": "CH",
@@ -841,7 +845,11 @@
   },
   "apache": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "575-464-3621",
+   "tel": "+15754643621",
+   "label": "Ski patrol",
+   "source": "https://www.skiapache.com/mountain-info/mountain-safety/",
+   "checked": "2026-12-25"
   },
   "apex-mountain": {
    "country": "CA",
@@ -896,8 +904,9 @@
    "phone": "928-214-4005",
    "tel": "+19282144005",
    "label": "Ski patrol",
-   "source": "https://skimap.org/skimaps/view/45907",
-   "checked": "2026-11-24"
+   "source": "https://www.snowbowl.ski/trail-maps/",
+   "note": "Printed on the resort's current trail map.",
+   "checked": "2026-12-25"
   },
   "arolla": {
    "country": "CH",
@@ -1045,7 +1054,12 @@
   },
   "beaver-mountain": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "435-946-3610 ext. 6",
+   "tel": "+14359463610,6",
+   "label": "Ski patrol",
+   "source": "https://www.skithebeav.com/mountain/ski-patrol/",
+   "note": "The main number, extension 6. The mountain has little mobile coverage.",
+   "checked": "2026-12-25"
   },
   "beaver-valley": {
    "country": "CA",
@@ -2191,7 +2205,11 @@
   },
   "furano": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 80-8299-1223",
+   "tel": "+818082991223",
+   "label": "Furano Ski Patrol (direct)",
+   "source": "https://www.princehotels.com/en/ski/furano/mountain_map.jpg",
+   "checked": "2026-12-25"
   },
   "fussener-jochle-gran": {
    "country": "AT",
@@ -2452,7 +2470,11 @@
   },
   "hafjell": {
    "country": "NO",
-   "checked": "2026-12-13"
+   "phone": "+47 404 01 500",
+   "tel": "+4740401500",
+   "label": "Hafjell Ski Patrol",
+   "source": "https://www.alpinco.com/no/skisikkerhet",
+   "checked": "2026-12-25"
   },
   "hagenberg": {
    "country": "AT",
@@ -2472,7 +2494,11 @@
   },
   "hakuba-happo-one": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 261-72-3704",
+   "tel": "+81261723704",
+   "label": "Happo-one Ski Patrol (rescue)",
+   "source": "https://www.happo-one.jp/wp2019/wp-content/themes/happo-one2020/img/info/pamphlet/2026-2027/course_map.jpg",
+   "checked": "2026-12-25"
   },
   "hakuba-iwatake": {
    "country": "JP",
@@ -2596,7 +2622,11 @@
   },
   "hintertuxer-gletscher": {
    "country": "AT",
-   "checked": "2026-12-13"
+   "checked": "2026-12-25",
+   "phone": "144",
+   "tel": "144",
+   "label": "Emergency number (on the resort's trail map)",
+   "source": "https://www.hintertuxergletscher.at/uploads/tx_bh/7024/pano_gletscher_2026-27_mitlegende.pdf"
   },
   "hirmentaz-les-haberes": {
    "country": "FR",
@@ -2712,7 +2742,11 @@
   },
   "hudson-bay-mountain": {
    "country": "CA",
-   "checked": "2026-12-13"
+   "phone": "250-846-0509",
+   "tel": "+12508460509",
+   "label": "Ski patrol",
+   "source": "https://www.hudsonbaymountain.com/safetyandrisk",
+   "checked": "2026-12-25"
   },
   "huff-hills": {
    "country": "US",
@@ -2768,7 +2802,11 @@
   },
   "ishiuchi-maruyama": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 25-783-2177",
+   "tel": "+81257832177",
+   "label": "Ishiuchi Maruyama Patrol Center",
+   "source": "https://ishiuchi.or.jp/winter/wp/wp-content/uploads/2025/12/25-26_ysl%EF%BC%86ishiuchi_%E3%83%9E%E3%83%83%E3%83%97.pdf",
+   "checked": "2026-12-25"
   },
   "iso-syote": {
    "country": "FI",
@@ -2776,7 +2814,11 @@
   },
   "isola-2000": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "checked": "2026-12-25",
+   "phone": "+33 4 97 22 22 22",
+   "tel": "+33497222222",
+   "label": "Mountain rescue (Secours en montagne)",
+   "source": "https://isola2000.com/wp-content/uploads/2026/12/guide-pratique-hiver-web.pdf#page=55"
   },
   "itoigawa-seaside-valley": {
    "country": "JP",
@@ -2912,7 +2954,12 @@
   },
   "kandersteg": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 79 481 01 12",
+   "tel": "+41794810112",
+   "label": "Oeschinensee ski patrol",
+   "source": "https://www.oeschinensee.ch/skifahren/",
+   "note": "Printed as SOS-Patrouilleur, during operating hours; the winter panorama prints the same number.",
+   "checked": "2026-12-25"
   },
   "kappl": {
    "country": "AT",
@@ -3124,7 +3171,11 @@
   },
   "kvitfjell": {
    "country": "NO",
-   "checked": "2026-12-13"
+   "phone": "+47 476 46 527",
+   "tel": "+4747646527",
+   "label": "Kvitfjell Ski Patrol",
+   "source": "https://www.alpinco.com/no/skisikkerhet",
+   "checked": "2026-12-25"
   },
   "kyowa-snow-park": {
    "country": "JP",
@@ -3472,7 +3523,11 @@
   },
   "lost-trail": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "406-499-5943",
+   "tel": "+14064995943",
+   "label": "Ski patrol",
+   "source": "https://losttrail.com/ski-patrol/",
+   "checked": "2026-12-25"
   },
   "lost-valley": {
    "country": "US",
@@ -3596,7 +3651,11 @@
   },
   "marble-mountain": {
    "country": "CA",
-   "checked": "2026-12-13"
+   "phone": "709-640-8650",
+   "tel": "+17096408650",
+   "label": "Emergency on the mountain",
+   "source": "https://skimarble.com/health-safety/",
+   "checked": "2026-12-25"
   },
   "marmolada": {
    "country": "IT",
@@ -3861,7 +3920,12 @@
   },
   "mount-ashland": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "541-482-2897",
+   "tel": "+15414822897",
+   "label": "Ski patrol",
+   "source": "https://www.mtashland.com/safety-2/",
+   "note": "Printed under 'To Contact Ski Patrol Call'; it is also the ski area's main number.",
+   "checked": "2026-12-25"
   },
   "mount-bohemia": {
    "country": "US",
@@ -3897,7 +3961,11 @@
   },
   "mount-hutt": {
    "country": "NZ",
-   "checked": "2026-12-13"
+   "phone": "+64 3 307 6323",
+   "tel": "+6433076323",
+   "label": "Mt Hutt ski patrol",
+   "source": "https://www.mthutt.co.nz/contact",
+   "checked": "2026-12-25"
   },
   "mount-kato": {
    "country": "US",
@@ -4039,11 +4107,11 @@
   },
   "mt-seymour": {
    "country": "CA",
-   "phone": "604.630.6528",
+   "phone": "604-630-6528",
    "tel": "+16046306528",
    "label": "Mt Seymour on-hill emergency",
-   "source": "https://skimap.org/skimaps/view/30094",
-   "checked": "2026-11-23"
+   "source": "https://mtseymour.ca/the-mountain/mountain-safety",
+   "checked": "2026-12-25"
   },
   "mt-spokane": {
    "country": "US",
@@ -4071,7 +4139,11 @@
   },
   "murren-schilthorn": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "checked": "2026-12-25",
+   "phone": "+41 33 856 21 46",
+   "tel": "+41338562146",
+   "label": "Piste rescue (red cross on the resort's piste map)",
+   "source": "https://schilthorn.ch/cmsfiles/posts/documents/schilthorn_pistenplan_legende.pdf"
   },
   "myoko-suginohara": {
    "country": "JP",
@@ -4296,7 +4368,11 @@
   },
   "oppdal-skisenter": {
    "country": "NO",
-   "checked": "2026-12-13"
+   "phone": "+47 905 94 485",
+   "tel": "+4790594485",
+   "label": "Oppdal Ski Patrol",
+   "source": "https://www.alpinco.com/no/skisikkerhet",
+   "checked": "2026-12-25"
   },
   "orava-snow": {
    "country": "SK",
@@ -4344,11 +4420,11 @@
   },
   "pajarito-mountain": {
    "country": "US",
-   "phone": "(505) 662-1991",
+   "phone": "505-662-1991",
    "tel": "+15056621991",
    "label": "Pajarito Ski Patrol",
-   "source": "https://skimap.org/skimaps/view/45703",
-   "checked": "2026-11-23"
+   "source": "https://www.pajarito.ski/ski-patrol/",
+   "checked": "2026-12-25"
   },
   "pal-arinsal": {
    "country": "AD",
@@ -4608,7 +4684,12 @@
   },
   "powderhorn": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "970-268-5355",
+   "tel": "+19702685355",
+   "label": "Ski patrol",
+   "source": "https://www.powderhorn.com/winter-trail-map/",
+   "note": "Printed on the winter trail map; the summer safety page gives the same number.",
+   "checked": "2026-12-25"
   },
   "pra-loup-1600": {
    "country": "FR",
@@ -5976,7 +6057,12 @@
   },
   "tenney-mountain": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "603-530-0114",
+   "tel": "+16035300114",
+   "label": "Ski patrol",
+   "source": "https://skitenney.com/mountainsafety/",
+   "note": "During normal hours of operation.",
+   "checked": "2026-12-25"
   },
   "teton-pass": {
    "country": "US",
@@ -5996,7 +6082,12 @@
   },
   "the-remarkables": {
    "country": "NZ",
-   "checked": "2026-12-14"
+   "phone": "+64 3 441 1456",
+   "tel": "+6434411456",
+   "label": "The Remarkables ski patrol",
+   "hours": "9am to 4pm",
+   "source": "https://www.theremarkables.co.nz/contact",
+   "checked": "2026-12-25"
   },
   "thollon-les-memises": {
    "country": "FR",
@@ -6077,7 +6168,11 @@
   },
   "tomamu": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 167-58-1220",
+   "tel": "+81167581220",
+   "label": "Hoshino Resorts Tomamu Ski Area emergency number",
+   "source": "https://www.snowtomamu.jp/assets/ski/pdf/w3w-01-en.pdf",
+   "checked": "2026-12-25"
   },
   "torgnon": {
    "country": "IT",
@@ -6337,7 +6432,12 @@
   },
   "welch-village": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "651-258-2819",
+   "tel": "+16512582819",
+   "label": "Ski patrol",
+   "source": "https://www.welchvillage.com/safety-policies/",
+   "note": "The patrol room, east of the Main Chalet. Every lift operator has an emergency radio.",
+   "checked": "2026-12-25"
   },
   "west-mountain": {
    "country": "US",

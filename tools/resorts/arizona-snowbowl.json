@@ -46,5 +46,11 @@
    "hike"
   ]
  ],
- "links_note": "Rustler (double black, far skier's left on the 2025 trail map) starts about 500 m across the slope from the top of Upper Sundance at the same height: reached on foot, drawn as a walk"
+ "links_note": "Rustler (double black, far skier's left on the 2025 trail map) starts about 500 m across the slope from the top of Upper Sundance at the same height: reached on foot, drawn as a walk",
+ "way_tags": {
+  "16829173": {
+   "aerialway:duration": "7.5"
+  }
+ },
+ "way_tags_note": "2026-12-25 (#837): Arizona Gondola, snowbowl.ski/winter-scenic-gondola: 'Each round-trip ride is approximately 10-15 minutes'; half of the longer time. OpenStreetMap has 15 minutes one way. The resort's page on sunset rides says about 10-15 minutes each way; the winter page is the one for skiers, and the resort calls the lift high-speed and detachable."
 }

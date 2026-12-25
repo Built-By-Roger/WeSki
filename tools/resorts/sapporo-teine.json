@@ -37,6 +37,14 @@
   "skimap": "1307",
   "web": "https://sapporo-teine.com/snow/"
  },
+ "way_names": {
+  "224463729": "Rainbow",
+  "506729423": "Rainbow",
+  "506729410": "Rainbow",
+  "506729414": "Rainbow",
+  "506729393": "Sapporo Olympic Course Men's and Women's Slalom"
+ },
+ "way_names_note": "by place on the resort's course map of 16 November 2026 and its course page (https://sapporo-teine.com/snow/course, read 2026-12-25): the four short green ways join the mapped Rainbow into one line of 1,693 m from the Highland to the Olympia side, the resort gives 1,700 m; 506729393 is HZ-6",
  "area_name": "サッポロテイネ",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",

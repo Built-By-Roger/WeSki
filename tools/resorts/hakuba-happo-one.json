@@ -62,5 +62,31 @@
  },
  "drop_ways": {
   "820099808": "chair of the ski-jump stadium, not for skiers: not on the resort's 2026-27 course map and not among the 19 lifts of its lift page (happo-one.jp/gelande/lift/), both read 24 Dec 2026"
- }
+ },
+ "keep_traced": ["黒菱林道", "咲花ゲレンデ北"],
+ "extra_trails": [
+  {
+   "name": "黒菱林道",
+   "piece": true,
+   "pts": [[137.819024, 36.710055], [137.819216, 36.709905], [137.819387, 36.709773], [137.819424, 36.709695], [137.819443, 36.709578], [137.819368, 36.70949], [137.819302, 36.709415], [137.81918, 36.709353], [137.819003, 36.709318], [137.818809, 36.709278], [137.818599, 36.709193], [137.818524, 36.709137], [137.818739, 36.709119], [137.8189, 36.709147], [137.819013, 36.709176], [137.819142, 36.709193], [137.819228, 36.709133], [137.819256, 36.709055], [137.819246, 36.708991], [137.819181, 36.708947], [137.819084, 36.708943], [137.818893, 36.708954], [137.818637, 36.708941], [137.818492, 36.708912], [137.818251, 36.708879], [137.818009, 36.708833], [137.817883, 36.708804], [137.817735, 36.708771], [137.817514, 36.708716], [137.817363, 36.708617], [137.81725, 36.708509], [137.817136, 36.708431], [137.81695, 36.708347], [137.816745, 36.708248], [137.81654, 36.70815], [137.816352, 36.708029], [137.816256, 36.707913], [137.816244, 36.70781], [137.816296, 36.707743], [137.81627, 36.707619]],
+   "long_ok": "2026-12-25: 589 m, 1218 to 1177 m, steepest 30 m 11 degrees, climbs 4 m in all; one clear road on the aerial photo (GSI Japan) from the Kitaone plateau round the hairpin to way 933392307. Agreed with the controller of the map checks",
+   "why": "the resort's course guide (https://www.happo-one.jp/gelande/, read 2026-12-25) sends beginners down 黒菱林道 to Sakka (3.4 km), and its 2026-27 course map draws this way as one dashed line (beginner to intermediate) without a gap; a second reader who did not know our line read the same. OpenStreetMap has only a path here. Leave out once OpenStreetMap has the run"
+  },
+  {
+   "name": "黒菱林道",
+   "piece": true,
+   "pts": [[137.812992, 36.706679], [137.812923, 36.706746], [137.812969, 36.706869], [137.813102, 36.707035], [137.81325, 36.707256], [137.813382, 36.707456], [137.813488, 36.707656], [137.813608, 36.707868], [137.813669, 36.708012], [137.813618, 36.708138], [137.813538, 36.708253], [137.813533, 36.708354], [137.813629, 36.708459], [137.81377, 36.708495], [137.814064, 36.70851], [137.814401, 36.708536], [137.814653, 36.708552], [137.81481, 36.708605], [137.814968, 36.708737], [137.815167, 36.708833], [137.815422, 36.708906], [137.81576, 36.708977], [137.816127, 36.709051], [137.81642, 36.709105], [137.816602, 36.709101], [137.816806, 36.709045], [137.816998, 36.709007], [137.817218, 36.709054], [137.817463, 36.709103], [137.817705, 36.709117], [137.818045, 36.709109], [137.818384, 36.709101], [137.818524, 36.709137]],
+   "long_ok": "2026-12-25: 677 m, 1269 to 1207 m, steepest 30 m 9 degrees, no climb; one clear road on the aerial photo (GSI Japan) from the end of way 154251357 to the hairpin. Agreed with the controller of the map checks",
+   "why": "the same way and the same sources as the piece above"
+  },
+  {
+   "name": "咲花ゲレンデ北",
+   "piece": true,
+   "pts": [[137.826842, 36.708588], [137.827086, 36.708951], [137.827322, 36.709288], [137.827546, 36.709546]],
+   "why": "2026-12-25: 124 m over the open meadow from the top of Sakka No.2 Pair to the beginner slope beside Sakka No.3 Triple. The resort's 2026-27 course map draws a solid green line there; without it the way on led over the foot of the black Kitaone Course"
+  }
+ ],
+ "skip_pois": ["スコアボード棟", "スタートタワー", "黒菱唐松線総合案内図", "お願い", "Welcome to the beautiful Northern Alps of Japan", "リフト乗り場", "「第18回オリンピック冬季競技大会1998/長野」記念", "100 GOLD MEDALS", "神明諏訪神社 由緒"],
+ "poi_kinds": {"うさぎ平テラス": "food", "サンテラスぱのらま": "food"},
+ "pois_note": "2026-12-25: signboards, monuments and buildings of the race courses are no places for skiers; Usagidaira Terrace and Sun Terrace Panorama are restaurants on the resort's 2026-27 course map"
 }
