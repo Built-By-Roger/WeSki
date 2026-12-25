@@ -26,8 +26,8 @@
   "source": "ign"
  },
  "hand_check": {
-  "date": "2026-12-22",
-  "note": "Hand check 2026-12-22: the lift company's openings page (data of 2026-12-22, 91 alpine pistes, all colours unchanged) and the 2026-27 trail map (skimap.org 49971); 20 French lifts listed, all on the map; La Thuile's 51 runs marked as its own map; Clarines and Marmottes Petit-Bois named on OpenStreetMap lines; Cabri not placed; 34 non-places dropped; aerial check (ign) no shift"
+  "date": "2026-12-25",
+  "note": "#837"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

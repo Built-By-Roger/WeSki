@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
+import { iso1A2Code } from '@rapideditor/country-coder';
 import DATA from '../src/emergency.json';
 import { emergencyFor, mainNumber, telHref, fmtCoords, nearestLift, nearestRun, sourceHost } from '../src/emergency.js';
 
@@ -8,7 +9,27 @@ const INDEX = JSON.parse(readFileSync(new URL('../public/data/index.json', impor
 const TEL = /^(\+[1-9]\d{7,14}(,\d{1,6})?|\d{3,5})$/; // 3-5 digit short codes (South Africa: 10111 police, 10177 ambulance)
 const DIGITS = (s) => s.replace(/ext\..*$/, '').replace(/\D/g, '');
 
+// Mountains on a border whose summit or base the (simplified) borders below put in the country next door. Each was looked
+// up by hand on 2026-12-25; what is written is what the borders say for summit/base. A new one goes here only after a
+// look at where the lifts and the rescue service are.
+const ON_A_BORDER = {
+  'center-brezovica': 'MK/XK', 'hochficht-bohmerwald': 'CZ/AT', 'hochlitten-riefensberg': 'DE/DE', 'kaunertaler-gletscher': 'IT/AT',
+  'kompleks-pilsko-jontek': 'SK/PL', 'nassfeld-mokrine': 'IT/AT', 'obergurgl-hochgurgl': 'IT/AT', riksgransen: 'NO/NO',
+  skalanka: 'SK/PL', soszow: 'CZ/PL', 'steinplatte-winklmoosalm': 'AT/DE', valdelen: 'CL/CL', zermatt: 'IT/IT',
+  'zinkenlifte-durrnberg-hallein': 'DE/AT',
+};
+const COUNTRY_NAME = new Intl.DisplayNames(['en'], { type: 'region' });
+
 describe('emergency numbers data', () => {
+  it('has each mountain in the country it lies in, so the numbers are the right ones', () => {
+    for (const r of INDEX) {
+      const { country } = DATA.resorts[r.id];
+      const at = [[r.lon, r.lat], [r.baseLon, r.baseLat]].map((p) => iso1A2Code(p, { level: 'territory' })).join('/');
+      expect(at, `${r.id}: summit/base`).toBe(ON_A_BORDER[r.id] ?? `${country}/${country}`);
+      if (r.id === 'zermatt') continue; // its region names both countries
+      expect([country, COUNTRY_NAME.of(country), country === 'US' && 'USA'], r.id).toContain(r.region.split(', ').at(-1));
+    }
+  });
   it('has an entry for every built mountain, and none for mountains that do not exist', () => {
     expect(Object.keys(DATA.resorts).sort()).toEqual(INDEX.map((r) => r.id).sort());
   });
