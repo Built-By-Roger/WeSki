@@ -52,9 +52,132 @@
  "way_tags": {
   "1289215756": {
    "aerialway:detachable": "yes"
+  },
+  "1348790326": {
+   "piste:grooming": ""
+  },
+  "1349097957": {
+   "piste:grooming": ""
+  },
+  "658381876": {
+   "piste:grooming": ""
+  },
+  "658381875": {
+   "piste:grooming": ""
+  },
+  "800477682": {
+   "piste:grooming": ""
+  },
+  "301044144": {
+   "piste:grooming": ""
+  },
+  "266625051": {
+   "piste:grooming": ""
+  },
+  "658381873": {
+   "piste:grooming": ""
+  },
+  "658381881": {
+   "piste:grooming": ""
+  },
+  "658381872": {
+   "piste:grooming": ""
+  },
+  "1349289670": {
+   "piste:grooming": ""
+  },
+  "658381882": {
+   "piste:grooming": ""
+  },
+  "658381883": {
+   "piste:grooming": ""
+  },
+  "658381884": {
+   "piste:grooming": ""
+  },
+  "1349097959": {
+   "piste:grooming": ""
+  },
+  "266638236": {
+   "piste:grooming": ""
+  },
+  "1348058995": {
+   "piste:grooming": ""
+  },
+  "1349097958": {
+   "piste:grooming": ""
+  },
+  "1349289652": {
+   "piste:grooming": ""
+  },
+  "1349289653": {
+   "piste:grooming": ""
+  },
+  "1349289655": {
+   "piste:grooming": ""
+  },
+  "1349289656": {
+   "piste:grooming": ""
+  },
+  "1349289654": {
+   "piste:grooming": ""
+  },
+  "1349289657": {
+   "piste:grooming": ""
+  },
+  "1349289658": {
+   "piste:grooming": ""
+  },
+  "255716503": {
+   "piste:grooming": ""
+  },
+  "1349289660": {
+   "piste:grooming": ""
+  },
+  "557830645": {
+   "piste:grooming": ""
+  },
+  "1349289662": {
+   "piste:grooming": ""
+  },
+  "593536899": {
+   "piste:grooming": ""
+  },
+  "764342385": {
+   "piste:grooming": ""
+  },
+  "1349289643": {
+   "piste:grooming": ""
+  },
+  "1349289645": {
+   "piste:grooming": ""
+  },
+  "1349289646": {
+   "piste:grooming": ""
+  },
+  "681753172": {
+   "piste:grooming": ""
+  },
+  "1349289647": {
+   "piste:grooming": ""
+  },
+  "1349289648": {
+   "piste:grooming": ""
+  },
+  "1349289649": {
+   "piste:grooming": ""
+  },
+  "1349289650": {
+   "piste:grooming": ""
+  },
+  "93306393": {
+   "piste:grooming": ""
+  },
+  "93306390": {
+   "piste:grooming": ""
   }
  },
- "way_tags_note": "Vidsynexpressen: the name is the only sign that this chair is an express chair; no resort page read that says so, and no ride time found (2026-12-25)",
+ "way_tags_note": "Vidsynexpressen: the name is the only sign that this chair is an express chair; no resort page read that says so, and no ride time found (2026-12-25). The ski roads and Døldatraversen: OpenStreetMap's 'backcountry' left out, because the resort's safety page (https://www.alpinco.com/no/skisikkerhet, read 2026-12-25) calls off-piste what its map does not mark, and these are on its map and list; 1348790324 keeps the tag so that its second part stays hidden",
  "split_ways": {
   "93306394": [
    [
@@ -63,9 +186,17 @@
    ],
    "Skicross",
    "Hafjell Main Park"
+  ],
+  "1348790324": [
+   [
+    10.517915,
+    61.229922
+   ],
+   "Skivei 70",
+   ""
   ]
  },
- "split_ways_note": "2026-12-25: 25 Skicross ends at the Main Park junction, where 5 leaves; the rest is 48 Hafjell Main Park, on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25",
+ "split_ways_note": "2026-12-25: 25 Skicross ends at the Main Park junction, where 5 leaves; the rest is 48 Hafjell Main Park, on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25. Ski road 70 is shown as far as 71 only: the rest leads to Lunnstadheisen, which is not on our map",
  "way_names": {
   "93306394": "Skicross",
   "20093306394": "Hafjell Main Park",
@@ -90,7 +221,47 @@
   "264023310": "Backyard",
   "275057691": "Lett nedfart",
   "997484394": "Lett nedfart",
-  "93308846": "Lett nedfart"
+  "93308846": "Lett nedfart",
+  "1348790324": "Skivei 70",
+  "1348790326": "Skivei 71",
+  "1349097957": "Skivei 74",
+  "658381876": "Skivei 74",
+  "658381875": "Skivei 74",
+  "800477682": "Skivei 74",
+  "301044144": "Skivei 74",
+  "266625051": "Skivei 74",
+  "658381873": "Skivei 74",
+  "658381881": "Skivei",
+  "658381872": "Skivei 76",
+  "1349289670": "Skivei 74",
+  "658381882": "Skivei 74",
+  "658381883": "Skivei 74",
+  "658381884": "Skivei 74",
+  "1349097959": "Skivei 77",
+  "266638236": "Skivei 72",
+  "1348058995": "Skivei 72",
+  "1349097958": "Skivei 72",
+  "1349289652": "Skivei 80",
+  "1349289653": "Skivei 81",
+  "1349289655": "Skivei 81",
+  "1349289656": "Skivei 81",
+  "1349289654": "Skivei 80",
+  "1349289657": "Skivei 82",
+  "1349289658": "Skivei 83",
+  "255716503": "Skivei 83",
+  "1349289660": "Skivei 83",
+  "557830645": "Skivei 83",
+  "1349289662": "Skivei 83",
+  "593536899": "Skivei 93",
+  "764342385": "Skivei 93",
+  "1349289643": "Skivei 93",
+  "1349289645": "Skivei 91",
+  "1349289646": "Skivei 91",
+  "681753172": "Skivei 92",
+  "1349289647": "Skivei 91",
+  "1349289648": "Skivei 91",
+  "1349289649": "Skivei 91",
+  "1349289650": "Skivei 91"
  },
  "way_names_notes": {
   "93306394": "the run drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures, reads the same run; names in OpenStreetMap's spelling",
@@ -116,7 +287,47 @@
   "264023310": "the run drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures, reads the same run; names in OpenStreetMap's spelling",
   "275057691": "the run drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures, reads the same run; names in OpenStreetMap's spelling",
   "997484394": "the run drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures, reads the same run; names in OpenStreetMap's spelling",
-  "93308846": "the run drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures, reads the same run; names in OpenStreetMap's spelling"
+  "93308846": "the run drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures, reads the same run; names in OpenStreetMap's spelling",
+  "1348790324": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "1348790326": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "1349097957": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "658381876": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "658381875": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "800477682": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "301044144": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "266625051": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "658381873": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "658381881": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "658381872": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "1349289670": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "658381882": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "658381883": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "658381884": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "1349097959": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "266638236": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "1348058995": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "1349097958": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "1349289652": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "1349289653": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "1349289655": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "1349289656": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "1349289654": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "1349289657": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "1349289658": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "255716503": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "1349289660": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "557830645": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "1349289662": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "593536899": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "764342385": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "1349289643": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "1349289645": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "1349289646": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "681753172": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "1349289647": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "1349289648": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "1349289649": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line",
+  "1349289650": "the numbered dotted 'Skivei' drawn there on the resort's piste map 2026/2027 (https://www.alpinco.com/no/hafjell/loypekart) and its snow report (https://www.alpinco.com/no/hafjell/snorapport), read 2026-12-25; a second AI reader, given only the pictures and a plan without levels, finds the same line"
  },
  "drop_ways": {
   "93538999": "354 m from 8 to 24: on neither the resort's map nor its list, 2026-12-25; a second AI reader does not find it either"
