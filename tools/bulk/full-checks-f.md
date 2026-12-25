@@ -15,7 +15,7 @@ only listed. Nothing here was tried on a real phone.
 | Arizona Snowbowl (`arizona-snowbowl`) | the Arizona Gondola rode 15 minutes; the patrol number came from skimap.org | 7.5 minutes; the number is printed on the resort's current map | the winter page says 10 to 15 minutes for the round trip, the page on sunset rides about 10 to 15 minutes each way; the winter page is used. White Lightning is black on the map, double black in the snow report for its upper part: double black kept. Not drawn: Big Spruce, Fort Valley Glades, Frontier, Jeep Trail, Larry's Line, Little Spruce, Lower Northstar, Mo's Bowl, North Rim Glades, Round Up, Sunset Boulevard, the Sunshine Conveyor |
 | Beaver Mountain (`beaver-mountain`) | no patrol number | 435-946-3610, extension 6 | not drawn: Blackforest, Citizen Kent's Trees, Drive Up, Eezy-Peezy, Last Chance, To Dream Lift, Tunnel of Love, Wee Beav, Whooziwatzit |
 | Nub's Nob (`nub-s-nob`) | nothing | nothing | not drawn: JB Arena, One Moore, Panda Land, the lift The Space Worm. No patrol number on the pages read |
-| Powderhorn (`powderhorn`) | no patrol number | 970-268-5355, printed on the winter map | the resort calls the Flat Top Flyer a high-speed detachable quad; ours rides 10 minutes (OpenStreetMap), and the resort prints no time: left. Not drawn: Kiddie Keg, Midway Traverse, Way Out, the B4 Carpet |
+| Powderhorn (`powderhorn`) | no patrol number | 970-268-5355, printed on the winter map | the resort calls the Flat Top Flyer a high-speed detachable quad; OpenStreetMap's 10 minutes are replaced by the speed of a detachable lift, 6 minutes, as the resort prints no time. Not drawn: Kiddie Keg, Midway Traverse, Way Out, the B4 Carpet |
 | Lost Trail (`lost-trail`) | no patrol number | 406-499-5943 | not drawn: Cork Screw, Easy Street |
 | Welch Village (`welch-village`) | no patrol number | 651-258-2819 | not drawn: Amazing Grace, Cannon Ball, Jon Jon, Ski Bob |
 | Cascade Mountain (`cascade-mountain`) | nothing | nothing | our list is of 2024 and could not be compared with anything newer. Not drawn: Cottontail. No patrol number |
@@ -41,6 +41,7 @@ are 66 %. The panorama prints the gondola's last ride down to Kandersteg, 17:00.
 | The Highlands | none (5 trips have less) | 3 trips, each to avoid harder ground |
 | Arizona Snowbowl | none | none |
 | Catamount | none | none |
+| Powderhorn | none | none |
 | Kandersteg | today: one green trip, along a drag lift, 40 m one level above; v1.3.0: none | 9 trips, at most 14 minutes: those to the valley station that used the valley run and now take the gondola |
 
 Tenney, Powderhorn, Ski Apache and Kandersteg have no row in `docs/MOUNTAIN_CHECKLIST.md`; their check is recorded in `tools/freshness/` only.

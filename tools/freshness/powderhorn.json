@@ -27,7 +27,7 @@
  },
  "hand_check": {
   "date": "2026-12-25",
-  "note": "#837: levels against the stored list, joins, lifts; the resort's current map read by a second reader; patrol number added; patrol number from the resort's own map"
+  "note": "#837: levels against the stored list, joins, lifts; the resort's current map read by a second reader; patrol number from the resort's own map; Flat Top Flyer 6 minutes, high-speed detachable by the resort's own page"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
