@@ -1,18 +1,23 @@
-# Second list of typed lists (#832), even rows: where it stopped
+# Second list of typed lists (#832), even rows
 
-Paused 2026-12-24 at the owner's request. Go on only when the controller says the pause is lifted.
-Nothing below is on the preview or live yet, and no ratings file is changed yet. Compare again from the live map of that day.
+Read 2026-12-24 and 2026-12-25. "Agrees" means every run found by name on the page has our level. "None readable" and "no levels" say nothing
+about our ratings. Corrected copies are in `preview/saved/<id>-chk/` until the controller has pushed them.
 
-## Corrections found, still to be made
+## Corrections
 
-| Mountain | Way | Live | Resort | Where read | State |
-| --- | --- | --- | --- | --- | --- |
-| Alpe d'Huez (`alpe-d-huez-grand-domaine`, from build 8d790b20b3a0) | La Fuma 49152989 (596 m) and 333651834 (25 m) | blue | **black, dotted: two levels too easy** | the resort's 2026-27 map PDF, read by two readers | copy made locally only. Today's router: 64,000 trips, 1 lost (strict green, Maronne to Maronne, used La Fuma), same trip with the normal rule 2.7 min longer over 169 m of the red Les Rhodos. v.1.3.0: not finished. Lost-run check and map tests: not run |
-| Alpe d'Huez | Cristallière 222115164 | red (steepness guess) | blue | same map, two readers; steepest 24 degrees | in the same copy |
-| Saddleback (`saddleback`) | Supervisor 255092480, Warden's Worry 255092065, Tight Line - upper 255092319 | black | double black on their "Headwall" part | the resort's own report data, linked from saddlebackmaine.com/mountain-report | copy made locally only. Both routers: 250 trips, none changed; 0 runs lost. Map tests: not run |
-| Font-Romeu (`font-romeu-pyrenees-2000-font-romeu`) | Boarder Cross 1343078225 | green | blue (its "Chrono Zone" is green) | altiservice.com, info-pistes, level by icon colour | no copy yet |
+| Mountain | Run | Was | Now | Where read |
+| --- | --- | --- | --- | --- |
+| Alpe d'Huez | La Fuma 49152989, 333651834 | blue | **black, two levels** | the resort's 2026-27 map PDF, two readers |
+| Saddleback | Supervisor, Warden's Worry, Tight Line - upper | black | double black | the resort's report: their headwalls |
+| Font-Romeu | Boarder Cross 1343078225 | green | blue | altiservice.com, info-pistes |
+| Lost Valley | Deer Run 822070834 | green | blue | trails-conditions page |
+| The Homestead | White Trillium 1339938734, 1339938746 | blue | black | printable snow report |
+| Charlotte Pass | Little Josh 696795550 | green | blue | on-mountain page (the map draws it green: the harder counts) |
+| Tärnaby (`tarmaby`) | Granbacken 662450306, Lillians 1389220695 | red guess | black | the resort's piste report |
 
-The names note in Alpe d'Huez's ratings file still says "La Fuma blue (OSM ski route)": correct it with the change.
+Not changed: Alpe d'Huez's Cristallière 222115164 (blue on the map for two readers, red guess on ours) needs a second resort source.
+Tärnaby's Fjällberget 1389220691 is red in the list and blue on the map: it stays blue (12 degrees at most; raising it sends beginners over the
+red Dalberget).
 
 ## Rows read
 
@@ -35,10 +40,49 @@ The names note in Alpe d'Huez's ratings file still says "La Fuma blue (OSM ski r
 | 38 | Whaleback | trail-report page, its Google sheet is filled by script | none readable |
 | 46 | Hauser Kaibling | Intermaps only (not used) | none readable |
 | 60 | Bluewood | conditions page | map picture only |
+| 24 | Ehrwalder Alm | almbahn.at is filled by script, its map is Intermaps (not used) | none readable |
+| 28 | Furano | princehotels.com, Furano pages | no run list found |
+| 32 | Corralco | corralco.com links mountain.live, filled by script | none readable |
+| 34 | L'Audibergue | stations-greolieres-audibergue.com | no levels per run ("en cours de téléchargement") |
+| 42 | Disentis | andermatt-sedrun-disentis.ch; its live page is closed to us | none readable |
+| 44 | Christie Mountain | closed to us | not read |
+| 48 | Donovaly | parksnow.sk, aktuálna prevádzka: filled by script | none readable |
+| 50 | Snow Valley | bigbearmountainresort.com, trail maps | no run list |
+| 52 | Trollhaugen | "Trails for you" text | agrees, 9 runs named there |
+| 54 | Charlotte Pass | on-mountain page | one harder, rest agrees, 25 runs |
+| 56, 68, 112 | Thaiwoo, Blåsjön, Shirakaba 2in1 | sites could not be reached | not read |
+| 58 | Steeplechase | ski and snowboard page | no run list |
+| 64 | Lost Valley | trails-conditions page: only the open runs, 3 | one harder, 2 agree |
+| 66 | Pass Powderkeg | snow conditions and trail map pages | no run list |
+| 70 | Funäsdalen | no page of the resort's own with a list found by search | not read |
+| 72 | Hatley Pointe | slope report | no run list today |
+| 74 | Holiday Mountain | robots.txt refuses us | not read |
+| 76 | Mount Kato | snow report, level by colour | agrees, 18 runs |
+| 78 | Arvieux | lequeyras.com, village stations page: every run with its colour | agrees, 13 runs. The same page agrees for Ceillac and Molines - Saint-Véran; at Abriès Drayette and Ponsole have red pieces here that were settled by place on 2026-12-22 |
+| 80 | Réallon | serreponcon.com | map PDF only, already used |
+| 82 | Veterans Memorial | skiing page | no run list |
+| 84 | Champorcher | monterosa-ski.com closed to us | not read |
+| 86 | La Féclaz | chamberymontagnes.com, infos-live | no run list |
+| 88 | Martinské Hole | o-stredisku/mapa: list with level and colour | agrees, 9 runs; Nový Floch is medium in words, blue by colour there, red above and blue below on ours |
+| 90 | Montage Mountain | trails page, level by sign | agrees, 27 runs in the list, 8 of them missing here (queue row 927) |
+| 92 | Otis Ridge | conditions page | no run list |
+| 94 | Todtnauberg | pistenplan page: levels per lift only | no run list |
+| 96 | Buena Vista | safety, trail, terrain page | no run list |
+| 98 | Eastlink Park | start page | no run list |
+| 100 | Kaprun | kitzsteinhorn.at shows Intermaps (not used) | none readable |
+| 102 | Mount Cain | trail map page | map only |
+| 104 | Northeast Slopes | start and visit pages | map only |
+| 106 | Saint-Léger | champsaur-valgaudemar.com, station page | no run list |
+| 108 | Tärnaby | pistrapport, level by sign | two harder, one differs (above), rest agrees, 18 runs |
+| 110 | Tussey Mountain | trail maps page | map only |
+| 114 | Chapelco | laspendientesski.com, start page | no run list |
+| 116 | Kashimayari | /snow/ page | names of open slopes only |
+| 118 | McIntyre | trail map page, runs by level | agrees, 11 runs |
+| 120 | Rucaski | live page | no run list |
+| 122 | The Homestead | printable snow report | one harder; Goat's Beard is easier there, harder stays; rest agrees, 15 runs |
+| 124 | Wildhaus | snow and piste report: filled by script | none readable |
 
-Row 52 Trollhaugen: the site's words were read, not compared yet. Row 62 is done by ne2. Rows 24, 28, 32, 34, 42, 44, 48, 50, 54, 56, 58 and
-64 to 124 even: not done. Of these, christiemountain.com (44) is closed to us, skiholidaymtn.com (74) refuses us in robots.txt, and
-thaiwoo.com (56), blasjon.se (68) and 2in1.jp (112) could not be reached.
+Row 62 is done by ne2.
 
 ## Blind second readings of the map
 
@@ -46,8 +90,3 @@ thaiwoo.com (56), blasjon.se (68) and 2in1.jp (112) could not be reached.
 - **Super-Besse:** the resort's two maps; agrees with all 63 runs.
 - **Pra-Loup:** the resort's 2026-27 map (PDF from praloup.ski); all names read agree. Sestrière is printed twice, green in the beginner area and blue below.
 - Not started: Orcières, Arêches, Pebble Creek, Nozawa, Blue Mountain (Pennsylvania), Canaan.
-
-## Ride-time copies not finished (#816)
-
-Courchevel-Méribel, SkiWelt and Val Gardena: finished with today's router, not with v.1.3.0, not uploaded.
-Courchevel-Méribel holds the 12 "not on the resort's list" marks to come off.

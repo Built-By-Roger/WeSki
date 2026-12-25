@@ -73,5 +73,5 @@
    "method": "list; was a steepness guess"
   }
  ],
- "list_note": "2026-12-25: the piste report (18 runs) agrees apart from Fjällberget: red there, blue on the map. It stays blue: 12 degrees at most, and raising it sends beginners over 584 m of the red Dalberget. Stigsvängen 1389220686 (191 m, flat) stays blue too."
+ "list_note": "2026-12-25: two current sources of the resort differ on Fjällberget (1389220691): the piste report on tarnabyalpint.se (18 runs) says red, the resort's piste map draws it blue. It stays blue under the exception in docs/TRAIL_RATINGS.md: it is 12 degrees at most, and raising it sends beginners over 584 m of the red Dalberget. The rest of the report agrees. Stigsvängen 1389220686 (191 m, flat) stays blue too."
 }
