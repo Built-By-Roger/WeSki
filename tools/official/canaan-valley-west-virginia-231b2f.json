@@ -47,7 +47,10 @@
   "1112161827": 2,
   "651084695": 3,
   "1237430327": 3,
-  "1031681126": 1
+  "1031681126": 1,
+  "651084687": 2,
+  "1111908980": 2,
+  "1237430323": 2
  },
  "way_ratings_note": "1031681121 Upper Canaan Curve and 1031681122 Upper Spruce are the map's Canaan Spruce Run (blue). 1237430302 Meadows 2 and 1237430303 Meadows 3 are second lines of Meadow 2 and Meadow 3. 1111908979 and 1112161827 Upper and Lower Spruce Run lie where the map prints Glades 3 (black). 651084695 Old Canaan Curve and 1237430327 Lower Valley Drop are not named on the map and keep their harder rating. 1031681126 Snow Fields as before.",
  "left_untraced": [
@@ -125,5 +128,12 @@
     "date": "2026-12-22"
    }
   }
- ]
+ ],
+ "second_reading": "2026-12-25: a second reader saw only pieces of the 2026 map, without our ratings: every run with a symbol agrees. The dashed lines have no symbol, and this reader takes them as unrated.",
+ "unconfirmed": {
+  "651084687": "The 2026 map draws it as a dashed black line (no snowmaking) with no symbol; one reader takes the black as the rating, the other sees no rating. The older map had it blue. Black kept, as a guess.",
+  "1237430302": "The 2026 map draws it as a dashed black line (no snowmaking) with no symbol; one reader takes the black as the rating, the other sees no rating. The older map had it blue. Black kept, as a guess.",
+  "1111908980": "The 2026 map draws it as a dashed black line (no snowmaking) with no symbol; one reader takes the black as the rating, the other sees no rating. The older map had it blue. Black kept, as a guess.",
+  "1237430323": "The 2026 map draws it as a dashed black line (no snowmaking) with no symbol; one reader takes the black as the rating, the other sees no rating. The older map had it blue. Black kept, as a guess."
+ }
 }

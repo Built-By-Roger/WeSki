@@ -1386,3 +1386,22 @@ that keeps its mark counts two levels. Compare ways with that rule, not with the
 
 Claimed 2026-12-24 (aerial, #815, branch `claude/aspen-check`): Aspen Snowmass (`aspen-snowmass`), Aspen Mountain (`aspen-mountain`) and Vail (`vail`, stored list only), the full check A to G on the live maps, one at a time.
 Claimed 2026-12-24 (aerial, #809, branch `claude/jackson-hole-check`): Jackson Hole (`jackson-hole`), the full check A to G on the live map, as at Telluride.
+
+## Second, blind readings of maps that one reader had read (2026-12-25, #836)
+
+For mountains with no typed list of levels we may read. The reader gets only enlarged pieces of the resort's own current map, not our ratings, and
+writes down name, colour or symbol and how sure they are; then it is compared with the live map. The full text of each result is under
+`second_reading` in `tools/official/<id>.json`. Mountains on the lists above and Epic resorts are left out.
+
+| Mountain | Map read | Runs read | Result |
+| --- | --- | --- | --- |
+| Orcières Merlette (`orcieres-merlette-1850`) | not read: the 2026-27 map lies on woody.cloudly.space, which gives no usable robots.txt | - | not compared |
+| Arêches Beaufort (`areches-beaufort`) | 2026-27, own site | 37 | all agree |
+| Auron (`auron`) | 2026-27, own site | 40 | all agree; Colombier (red) wrongly said "not named on the resort's trail list": copy made |
+| Canaan Valley (`canaan-valley-west-virginia-231b2f`) | 2026, own site | 27 | all with a symbol agree; dashed lines have no symbol, so Meadow 2 (two lines), The Glades and Lower "C" Lift Line stay black with a guess mark: copy made |
+| Blue Mountain (`blue-mountain-pennsylvania`) | 2023-24, still the one on the own site | 40 | all agree |
+| Pebble Creek (`pebble-creek`) | 2025, own site | 55 | all agree |
+| Nozawa Onsen (`nozawa-onsen`) | 2027, own site | 43 | all agree |
+| Superbagnères (`superbagneres`) | 2026-27, own site | 28 | all agree |
+| Pra-Loup (`pra-loup-1600`) | 2026-27, own site | 50 | all agree |
+| Super-Besse and Le Mont-Dore (`super-besse`) | 2025-26 and February 2026, own site | 70 | all agree |
