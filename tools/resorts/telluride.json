@@ -449,11 +449,11 @@
    "aerialway:duration": "4"
   },
   "258652724": {
-   "aerialway:duration": "7"
+   "aerialway:duration": "12.38"
   },
   "258652557": {
    "aerialway:duration": "5.5"
   }
  },
- "way_tags_note": "Ride times printed on the resort's own 2023-24 trail map (tellurideskiresort.com, 2324_TSR_Trail-Map-3.pdf, read 2026-12-25); the times are called approximate. Plunge is the new high-speed quad of 2023"
+ "way_tags_note": "Ride times printed on the resort's own 2023-24 trail map (tellurideskiresort.com, 2324_TSR_Trail-Map-3.pdf, read 2026-12-25); the times are called approximate. Plunge is the new high-speed quad of 2023. Plunge Lift is kept at the time shown today on purpose: with the time above, some directions would lead over more ground above the skier's level (tools/bulk/rebuild-queue.md, row 969)."
 }

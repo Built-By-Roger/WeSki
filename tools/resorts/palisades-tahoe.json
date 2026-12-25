@@ -763,7 +763,7 @@
  },
  "way_tags": {
   "10479063": {
-   "aerialway:detachable": "yes"
+   "aerialway:duration": "15.55"
   },
   "10481191": {
    "aerialway:detachable": "yes"
@@ -775,5 +775,5 @@
    "aerialway:detachable": "yes"
   }
  },
- "way_tags_note": "The resort's own feed (mtnpowder.com resortId 61, read 2026-12-25) calls Wa She Shu, Roundhouse and Treeline Cirque \"High-Speed Quad\" and Summit Express \"High-Speed 6 Chair\"; it gives no ride times"
+ "way_tags_note": "The resort's own feed (mtnpowder.com resortId 61, read 2026-12-25) calls Wa She Shu, Roundhouse and Treeline Cirque \"High-Speed Quad\" and Summit Express \"High-Speed 6 Chair\"; it gives no ride times. Wa She Shu is kept at the time shown today on purpose: with the time above, some directions would lead over more ground above the skier's level (tools/bulk/rebuild-queue.md, row 968)."
 }

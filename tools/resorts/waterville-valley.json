@@ -42,5 +42,5 @@
    "aerialway": "magic_carpet"
   }
  },
- "way_tags_note": "2026-12-19 (#487): the resort's 2025-26 trail map (skimap.org map 36609) shows the base beginner lifts as Lower and Upper Pasture Carpet; OpenStreetMap still tags them as J-bars (2012-13 edits), so they are drawn as carpets."
+ "way_tags_note": "2026-12-19 (#487): the resort's 2025-26 trail map (skimap.org map 36609) shows the base beginner lifts as Lower and Upper Pasture Carpet; OpenStreetMap still tags them as J-bars (2012-13 edits), so they are drawn as carpets. Valley Run High Speed Quad (#841) gets the ride time of a detachable chair from the build because of its name; the words "High Speed" stand in our map data only, the resort's site was not read, and only the time rests on them, no rating."
 }

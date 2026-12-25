@@ -85,8 +85,8 @@
  },
  "way_tags": {
   "33280742": {
-   "aerialway:detachable": "yes"
+   "aerialway:duration": "9.15"
   }
  },
- "way_tags_note": "The resort's own page calls the lift \"Snowdon Six Express\" (killington.com/resort-improvements, read 2026-12-25): the word Express is the only sign, no ride time given"
+ "way_tags_note": "The resort's own page calls the lift \"Snowdon Six Express\" (killington.com/resort-improvements, read 2026-12-25): the word Express is the only sign, no ride time given. The lift is kept at the time shown today on purpose: with the time above, some directions would lead over more ground above the skier's level (tools/bulk/rebuild-queue.md, row 973)."
 }

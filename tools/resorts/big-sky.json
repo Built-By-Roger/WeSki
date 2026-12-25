@@ -314,7 +314,7 @@
    "aerialway:duration": "3.5"
   },
   "209633075": {
-   "aerialway:duration": "6"
+   "aerialway:duration": "3.07"
   },
   "1127713030": {
    "aerialway:duration": "3"
@@ -326,7 +326,7 @@
    "aerialway:duration": "8"
   },
   "209633066": {
-   "aerialway:duration": "5.5"
+   "aerialway:duration": "4.95"
   },
   "770562268": {
    "aerialway:duration": "5"
@@ -359,5 +359,5 @@
    "aerialway:duration": "8"
   }
  },
- "way_tags_note": "Ride times printed in the resort's own lift table (bigskyresort.com/mountain-info, read 2026-12-25). The table also calls each lift high speed or fixed grip"
+ "way_tags_note": "Ride times printed in the resort's own lift table (bigskyresort.com/mountain-info, read 2026-12-25). The table also calls each lift high speed or fixed grip. Pony Express 3 (6 minutes in the table) and Derringer 4 (5.5 minutes) are kept at the time shown today on purpose: with the time above, some directions would lead over more ground above the skier's level (tools/bulk/rebuild-queue.md, row 971)."
 }
