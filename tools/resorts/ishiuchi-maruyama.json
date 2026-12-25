@@ -71,11 +71,11 @@
   "504529059": {"aerialway:detachable": "yes"},
   "504529060": {"aerialway:detachable": "yes"}
  },
- "way_tags_note": "by name only, no speed is published: Kanko No.3 Express, Chuo High Speed Triple Lift and Sancho High Speed Lift in the lift table of the resort's 2025-26 course map, https://ishiuchi.or.jp/winter/wp/wp-content/uploads/2025/12/25-26_ysl%EF%BC%86ishiuchi_%E3%83%9E%E3%83%83%E3%83%97.pdf (read 2026-12-25)",
+ "way_tags_note": "by name only, no speed is published: 観光第3エクスプレス / Kanko No.3 Express, 中央高速トリプルリフト / Chuo High Speed Triple Lift and 山頂高速リフト / Sancho High Speed Lift in the lift table of the resort's 2025-26 course map, https://ishiuchi.or.jp/winter/wp/wp-content/uploads/2025/12/25-26_ysl%EF%BC%86ishiuchi_%E3%83%9E%E3%83%83%E3%83%97.pdf (read 2026-12-25)",
  "two_way_lifts": ["504529069", "504529068", "504529067"],
  "two_way_lifts_note": "the same map marks A-1 Sunrise Express, A-3 Tirol (already two-way), B-1 and B-2 Kanko Express with an asterisk: lifts that can be ridden down",
  "drop_ways": {
-  "592152120": "a chair by the ski jump, joined to no run; it is in neither the resort's lift table, https://ishiuchi.or.jp/winter/ski/lift-course/ (read 2026-12-25), nor on its 2025-26 course map"
+  "592152120": "a chair by the ski jump, joined to no run; it is in neither the resort's lift table, https://ishiuchi.or.jp/winter/ski/lift-course/ (read 2026-12-25), nor on its 2025-26 course map (a second reader, asked which lifts are drawn there, found none by the ski jump)"
  },
  "skip_pois": ["新潟みらい建設(株)石内アスファルトプラント"],
  "area_name": "石打丸山スキー場",

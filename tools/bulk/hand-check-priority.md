@@ -1438,7 +1438,7 @@ reachable), Songhua Lake (no list of the resort known) and Epic resorts. Europe 
 | 2 | Furano ski resort (`furano`) | 28 | 10 | done 2026-12-25, `full-checks-asia.md` |
 | 3 | Tomamu (`tomamu`) | 29 | 7 | done 2026-12-25, `full-checks-asia.md` |
 | 4 | Ishiuchi Maruyama (`ishiuchi-maruyama`) | 18 | 14 | done 2026-12-25, `full-checks-asia.md` |
-| 5 | Sapporo Teine (`sapporo-teine`) | 14 | 12 | to do |
+| 5 | Sapporo Teine (`sapporo-teine`) | 14 | 12 | done 2026-12-25, `full-checks-asia.md` |
 | 6 | Muju Deogyusan Resort (`muju-deogyusan-muju-deogyusan`) | 24 | 11 | to do |
 | 7 | Shymbulak (`shymbulak`) | 13 | 11 | to do |
 | 8 | The Remarkables (`the-remarkables`) | 36 | 7 | to do |
