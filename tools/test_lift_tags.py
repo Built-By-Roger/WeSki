@@ -101,6 +101,12 @@ class RideTime(unittest.TestCase):
         self.assertEqual(self.t("chair", 1000, "6", seats=4, detach=True), 360)
         self.assertEqual(self.t("gondola", 1000, None, detach=True), 200)
 
+    def test_a_name_that_says_fast_is_enough(self):
+        for name in ("Mardi Gras Xpress Six Pack", "Zephyr High Speed Quad", "Shedhorn 4 - High-Speed", "McConkey's Hi-Speed Six-Pack"):
+            self.assertEqual(self.t("chair", 1000, None, name=name), 200, name)
+        self.assertEqual(self.t("chair", 1000, None, name="Speedy"), 417)
+        self.assertEqual(self.t("surface", 1000, None, name="High Speed Tow"), 400)
+
     def test_fast_rope_tows_and_slow_carpets(self):
         self.assertEqual(self.t("surface", 192, "0:30", style="rope"), 30)
         self.assertEqual(self.t("carpet", 33, "1"), 60)
