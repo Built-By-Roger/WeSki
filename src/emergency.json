@@ -924,8 +924,8 @@
    "phone": "970-544-3052",
    "tel": "+19705443052",
    "label": "Aspen Highlands emergency phone",
-   "source": "https://skimap.org/skimaps/view/49175 (the resort's own trail map, phone printed on it)",
-   "checked": "2026-11-24"
+   "source": "https://www.aspensnowmass.com/-/media/aspen-snowmass/documents/pdfs/2026-2027/2627-trail-maps/2627highlands-map-layeredfinalweb.pdf",
+   "checked": "2026-12-25"
   },
   "aspen-mountain": {
    "country": "US",
@@ -1350,8 +1350,8 @@
    "phone": "603-278-8876",
    "tel": "+16032788876",
    "label": "Bretton Woods Ski Patrol / First Aid",
-   "source": "https://www.brettonwoods.com/alpine-map-signage/",
-   "checked": "2026-11-23"
+   "source": "https://www.brettonwoods.com/plan-visit/maps/",
+   "checked": "2026-12-25"
   },
   "brevent-flegere-chamonix": {
    "country": "FR",
@@ -2102,8 +2102,8 @@
    "phone": "250.423.2426",
    "tel": "+12504232426",
    "label": "Fernie Patrol / Dispatch",
-   "source": "https://skimap.org/skimaps/view/41906",
-   "checked": "2026-11-24"
+   "source": "https://skifernie.com/wp-content/uploads/2026/12/2026-FAR-Trail-map-scaled.jpg",
+   "checked": "2026-12-25"
   },
   "feuerkogel": {
    "country": "AT",
@@ -2975,9 +2975,8 @@
    "phone": "250.439.5420",
    "tel": "+12504395420",
    "label": "Ski patrol",
-   "source": "https://skimap.org/skimaps/view/37138",
-   "note": "printed on the resort 2025-26 trail map: ON-MOUNTAIN EMERGENCIES: Ski Patrol 250.439.5420",
-   "checked": "2026-11-24"
+   "source": "https://kickinghorseresort.com/wp-content/uploads/2026/12/KHmap26-FOLDED-MAPv2-1.pdf",
+   "checked": "2026-12-25"
   },
   "kiental": {
    "country": "CH",
@@ -3959,7 +3958,11 @@
   },
   "mt-bachelor": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "541-693-0911",
+   "tel": "+15416930911",
+   "label": "Mt. Bachelor Ski Patrol Dispatch",
+   "source": "https://www.mtbachelor.com/culture/community/contact-us/",
+   "checked": "2026-12-25"
   },
   "mt-baker": {
    "country": "US",
@@ -4362,9 +4365,9 @@
    "country": "CA",
    "phone": "250.341.3650",
    "tel": "+12503413650",
-   "label": "Panorama emergency line",
-   "source": "https://skimap.org/skimaps/view/29614",
-   "checked": "2026-11-23"
+   "label": "Panorama Ski Patrol",
+   "source": "https://www.panoramaresort.com/while-you-are-here/mountain-safety",
+   "checked": "2026-12-25"
   },
   "paoli-peaks": {
    "country": "US",
@@ -5266,9 +5269,9 @@
    "phone": "250-558-6048",
    "tel": "+12505586048",
    "label": "SilverStar Patrol Clinic (first aid and emergencies)",
-   "source": "https://skimap.org/skimaps/view/36748",
+   "source": "https://www.skisilverstar.com/page-data/the-mountain/mountain-safety/page-data.json",
    "hours": "7 am to 8 pm, also for missing skiers after hours",
-   "checked": "2026-11-23"
+   "checked": "2026-12-25"
   },
   "silvretta-arena-ischgl-samnaun": {
    "country": "AT",
@@ -5461,7 +5464,11 @@
   },
   "snowbasin": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "801-620-1017",
+   "tel": "+18016201017",
+   "label": "Snowbasin Ski Patrol Dispatch",
+   "source": "https://www.snowbasin.com/the-mountain/mountain-safety/",
+   "checked": "2026-12-25"
   },
   "snowcruse-onze": {
    "country": "JP",
@@ -5725,7 +5732,11 @@
   },
   "sugar-bowl": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "530-426-6727",
+   "tel": "+15304266727",
+   "label": "Sugar Bowl Ski Patrol",
+   "source": "https://www.sugarbowl.com/safety",
+   "checked": "2026-12-25"
   },
   "sugar-mountain": {
    "country": "US",
@@ -5756,16 +5767,24 @@
    "phone": "+1.250.578.5521",
    "tel": "+12505785521",
    "label": "Sun Peaks on-hill emergency",
-   "source": "https://skimap.org/skimaps/view/45445",
-   "checked": "2026-11-23"
+   "source": "https://www.sunpeaksresort.com/ski-ride/winter-safety-risk-awareness",
+   "checked": "2026-12-25"
   },
   "sun-valley-bald-mountain": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "208-622-6262",
+   "tel": "+12086226262",
+   "label": "Sun Valley Ski Patrol",
+   "source": "https://www.sunvalley.com/the-mountain/mountain-safety",
+   "checked": "2026-12-25"
   },
   "sun-valley-dollar-mountain": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "208-622-6262",
+   "tel": "+12086226262",
+   "label": "Sun Valley Ski Patrol",
+   "source": "https://www.sunvalley.com/the-mountain/mountain-safety",
+   "checked": "2026-12-25"
   },
   "sunburst": {
    "country": "US",
@@ -6332,7 +6351,11 @@
   },
   "whitefish-mountain": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "406-862-2940",
+   "tel": "+14068622940",
+   "label": "Whitefish Mountain Patrol",
+   "source": "https://skiwhitefish.com/safety/",
+   "checked": "2026-12-25"
   },
   "whitetail": {
    "country": "US",

@@ -1,5 +1,5 @@
 {
- "source": "Sun Valley mountain report, Bald Mountain run list (www.sunvalley.com/the-mountain/mountain-report), compared run by run 2026-12-23: every run both name agrees but one. First read from: Sun Valley Bald Mountain 2026 trail map (skimap.org 45002)",
+ "source": "Sun Valley mountain report, Bald Mountain run list (www.sunvalley.com/the-mountain/mountain-report), compared run by run 2026-12-23 and 2026-12-25, with the 2026-27 map: every run both name agrees but one. First read from: Sun Valley Bald Mountain 2026 trail map (skimap.org 45002)",
  "fetched": "2026-12-23",
  "runs": {
   "29 Turns": 2,
@@ -24,9 +24,9 @@
   "Easter Bowl": 2,
   "Exhibition": 2,
   "Fire Trail": 3,
-  "Flying Squirrel": 2,
+  "Flying Squirrel": 1,
   "French Connection": 0,
-  "French Dip": 2,
+  "French Dip": 1,
   "Graduate": 1,
   "Gretchen's Gold": 0,
   "Greyhawk": 2,
@@ -188,14 +188,45 @@
     "by": "second reader given only the map crops and the legend (Mid certain, Lower fairly sure)",
     "date": "2026-12-20"
    }
+  },
+  {
+   "run": "Flying Squirrel",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's 2026-27 Baldy trail map and the mountain report (www.sunvalley.com, read 2026-12-25): both give Upper Flying Squirrel a blue square; our line of this name is that upper part, the black lower part is a line of its own (Lower Flying Squirrel)",
+   "date": "2026-12-25",
+   "method": "typed list and map read by eye",
+   "first_read_by": "hand check session",
+   "second_read": {
+    "to": 1,
+    "by": "second reader given only an enlarged crop of the map and the list of names",
+    "date": "2026-12-25"
+   }
+  },
+  {
+   "run": "French Dip",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's 2026-27 Baldy trail map and the mountain report (www.sunvalley.com, read 2026-12-25): both give Upper French Dip a blue square; our line of this name is that upper part, the black lower part is a line of its own (Lower French Dip)",
+   "date": "2026-12-25",
+   "method": "typed list and map read by eye",
+   "first_read_by": "hand check session",
+   "second_read": {
+    "to": 1,
+    "by": "second reader given only an enlarged crop of the map and the list of names",
+    "date": "2026-12-25"
+   }
   }
  ],
- "kept_note": "2026-12-23: the list has Fire Trail as difficult (one diamond), the 2026 map as double black; the harder stays. The list has Upper Flying Squirrel as moderate and Lower Flying Squirrel as difficult; our one line stays black.",
+ "kept_note": "2026-12-23: the list has Fire Trail as difficult (one diamond), the 2026 map as double black; the harder stays. 2026-12-25: list read again: Cold Springs Chutes, Inhibition and Three Bears are one diamond on the list and harder on the map; the harder stays.",
  "way_ratings": {
   "1348130643": 1
  },
  "unconfirmed": {
   "1348130643": "steeper than its colour on our terrain; no level from the resort found, so one level harder, as a guess. The resort's 2026-27 map draws no run here; the open slope lies in its Family Zone (easiest terrain) between green runs, and blue Hour Glass goes on from its foot (2026-12-24)"
  },
- "way_ratings_note": "2026-12-24: 1348130643: steepest 30 m over 20 (green) or 27 (blue) degrees on our terrain, one level harder as a guess (steep-guesses)."
+ "way_ratings_note": "2026-12-24: 1348130643: steepest 30 m over 20 (green) or 27 (blue) degrees on our terrain, one level harder as a guess (steep-guesses).",
+ "hide": {
+  "Sunrise Bowl (Out of Bounds)": "out of bounds by its own name: the resort's 2026-27 Baldy trail map and the mountain report (www.sunvalley.com, read 2026-12-25) have one Sunrise Bowl only, inside the boundary, and the map draws no run beyond it (2026-12-25)"
+ }
 }
