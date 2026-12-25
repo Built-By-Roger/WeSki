@@ -21,7 +21,7 @@ With the mark, the directions would have no way within the level any more, or wo
 
 | Mountain | Runs | Why |
 | --- | --- | --- |
-| Kandersteg | all 27 | the resort's list has no piste map with numbers, so nearly the whole mountain is unconfirmed. With every run marked, many green trips had no way within the level any more, and blue skiers were sent up to 2 km on foot down to the gondola. Leaving out only the runs that did this left the same valley run half marked, half not. Needs a map with run numbers |
+| Kandersteg | all 27 | the resort's list alone does not place the runs, so nearly the whole mountain is unconfirmed. With every run marked, many green trips had no way within the level any more, and blue skiers were sent up to 2 km on foot down to the gondola. Leaving out only the runs that did this left the same valley run half marked, half not. The lift company's own winter panorama with run numbers was found on 2026-12-25 (linked from www.oeschinensee.ch/skifahren/): it settles most of them, and goes to a second reader before anything changes |
 | Leysin | 30286609, 30286619 | the only way without a harder level from Brion to Leysin for green skiers (25 trips) |
 | Iwate Kogen | 871515140 | the green link between the feet of W3 and W1 (3 trips) |
 | Greenpia Onuma | 506240691 | the only way for blue skiers (2 trips) |
