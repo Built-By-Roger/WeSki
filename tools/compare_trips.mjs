@@ -29,8 +29,11 @@ function above(p, level) {
 }
 const onFoot = (p) => p.steps.reduce((n, s) => n + (ON_FOOT.has(s.kind) ? s.time || 0 : 0), 0);
 
+const ways = (p) => p.steps.map((s) => [s.kind, s.name, Math.round(s.dist)]);
+
 function why(p, q, less) {
   if (less) return 'less hard ground';
+  if (JSON.stringify(ways(p)) === JSON.stringify(ways(q))) return 'the same way with slower lifts';
   if (q.climb < p.climb - METRE) return 'less climbing';
   return onFoot(q) < onFoot(p) - 1 ? 'less on foot' : 'no reason found';
 }

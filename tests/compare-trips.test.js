@@ -32,4 +32,8 @@ describe('trips after a correction (tools/compare_trips.mjs)', () => {
     expect(r.easier).toBeGreaterThan(0);
     expect(r.longer[0].why).toBe('less hard ground');
   });
+  it('says when the way is the same and only a lift became slower', () => {
+    expect(compareTrips(map(60), map(600)).longer.map((t) => t.why)).toEqual(expect.arrayContaining(['the same way with slower lifts']));
+    expect(compareTrips(map(60), map(600)).harder).toEqual([]);
+  });
 });
