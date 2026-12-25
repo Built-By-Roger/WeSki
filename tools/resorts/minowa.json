@@ -42,5 +42,7 @@
   "257209493": "not on the resort's course map and not in its typed lists of lifts and courses (inawashiro-minowa.com, read 24 Dec 2026)",
   "257209492": "not on the resort's course map and not in its typed lists of lifts and courses (inawashiro-minowa.com, read 24 Dec 2026)",
   "257209496": "not on the resort's course map and not in its typed lists of lifts and courses (inawashiro-minowa.com, read 24 Dec 2026)"
- }
+ },
+ "way_tags": {"257209486": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "C lift: 高速4人乗り (high-speed quad with hood) in the resort's own lift table (https://www.inawashiro-minowa.com/gelande/, read 2026-12-25); no ride time given"
 }

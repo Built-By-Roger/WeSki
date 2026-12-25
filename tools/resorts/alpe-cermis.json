@@ -45,5 +45,7 @@
  ],
  "isolated_notes": {
   "Cavalese - Fondovalle": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "way_tags": {"199513830": {"aerialway:duration": "5:33"}, "199513824": {"aerialway:duration": "4:49"}, "199513826": {"aerialway:duration": "3:54"}},
+ "way_tags_note": "length of our line at the speed in the resort's own lift table (https://www.alpecermis.it/inverno/impianti-e-piste-in-inverno/, read 2026-12-25): Lagorai and Costabella 4.0 m/s, Prafiorì 5.0 m/s"
 }

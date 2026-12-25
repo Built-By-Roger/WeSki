@@ -77,5 +77,7 @@
    "Peynier",
    "Eyrette"
   ]
- }
+ },
+ "way_tags": {"21103728": {"aerialway:detachable": "yes"}, "21103726": {"aerialway:detachable": "yes"}, "21103725": {"aerialway:detachable": "yes"}, "1021425081": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Mayt V5, Peyrol V16, Sainte-Marie V18, Vars Speed Master: detachable chairs on the resort's own lift bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=vars&lang=fr, type DETACHABLE_CHAIRLIFT, read 2026-12-25); no ride time given"
 }

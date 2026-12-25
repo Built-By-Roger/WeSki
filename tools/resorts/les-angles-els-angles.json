@@ -57,5 +57,7 @@
  "way_names": {
   "766095628": "Roc de Peborny"
  },
- "way_names_note": "2026-12-24: OpenStreetMap calls it Peborni. The resort's bulletin lists Roc de Peborny, a black freeride area (off-piste) of the Balcère sector, and this line runs beside the two Péborny lifts."
+ "way_names_note": "2026-12-24: OpenStreetMap calls it Peborni. The resort's bulletin lists Roc de Peborny, a black freeride area (off-piste) of the Balcère sector, and this line runs beside the two Péborny lifts.",
+ "way_tags": {"33043633": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Pla del Mir: detachable chair on the resort's own lift bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=les-angles&lang=fr, type DETACHABLE_CHAIRLIFT, read 2026-12-25); no ride time given"
 }

@@ -52,5 +52,7 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_tags": {"161021888": {"aerialway:detachable": "yes"}, "161021887": {"aerialway:detachable": "yes"}, "508187654": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Prébois, Prélongis and Pousterle (and Pic Vert, already right): 'télésièges débrayables' on the resort's own page for pedestrians (https://www.lesorres.com/activites-animations/activites/remontees-mecaniques-pour-les-pietons, read 2026-12-25); no ride time given"
 }

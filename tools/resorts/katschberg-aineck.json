@@ -49,5 +49,7 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_tags": {"29188399": {"aerialway:detachable": "no"}},
+ "way_tags_note": "Gamskogelexpress: the resort's own name for this six-seat chair (https://www.katschi.at/live-vom-berg, read 2026-12-25); no ride time given. Gamskogelexpress keeps the slow time on purpose (\"no\"): with the fast time some skiers are led over more ground above their level (trip count of 2026-12-25)"
 }

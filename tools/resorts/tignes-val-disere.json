@@ -497,5 +497,7 @@
  ],
  "keep_traced": ["Traversée du Rogoney"],
  "two_way_lifts": ["32359329", "30676438"],
- "two_way_lifts_note": "tignes.net, passes for pedestrians winter 2026-27: Téléphérique de l'Olympique and Téléphérique du Fornet, each with a 'Dernière descente'; read 2026-12-24"
+ "two_way_lifts_note": "tignes.net, passes for pedestrians winter 2026-27: Téléphérique de l'Olympique and Téléphérique du Fornet, each with a 'Dernière descente'; read 2026-12-24",
+ "way_tags": {"47377058": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "TSD6 Aiguille Rouge: TSD in the name (Spanish and French for a detachable chair) is the only sign; no resort page read that says so, and no ride time found (2026-12-25)"
 }
