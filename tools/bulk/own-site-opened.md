@@ -270,3 +270,8 @@ and Jay Peak; the page is named in each ratings file (`list_check`). Sundance's 
 Own site open, but no list with levels on it: Mt. Hood Skibowl, Lost Trail, China Peak, Titus (a PDF on an outside file host, not followed), Great Divide,
 Mayrhofen (names and lengths from Intermaps, no levels). Hemu: no official page found. Cerro Catedral: the report's levels come from an outside
 supplier's service, not read. Boyne-built sites (`/api/reportpal`): leave out entries that carry another `type` than downhill.
+
+**Kimberley (`kimberley-alpine`): closed to us, under both addresses (2026-12-25).** www.skikimberley.com refuses us by name in its robots.txt; skikimberley.com,
+the same resort, does not. The trail map PDF was read from the second address on 2026-12-22 before this was noticed. Do not open the site again.
+
+**Rule since 2026-12-25:** before the first page of a site, read robots.txt of the address with www and of the one without. The stricter one counts for both.

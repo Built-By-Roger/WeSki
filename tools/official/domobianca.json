@@ -1,6 +1,6 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "Domobianca's own map 2026-27 (www.domobianca365.it/wp-content/uploads/2026/11/Cartina-Invernale-DOMOBIANCA-2026-27.jpg) with its legend, and the typed list with levels on its map page, both read 2026-12-25; first read from an older resort map (skimap.org)",
+ "fetched": "2026-12-25",
  "runs": {
   "Baby": 1,
   "Lavancale": 2,
@@ -12,5 +12,6 @@
   "Slalom": 2,
   "Training": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "second_reading": "2026-12-25: compared with the resort's 2026-27 map, its legend and the typed list on its map page: no run is rated too easy on our map. Muro Torcelli is black on the map and Medio in the list: black kept. Slalom bis is red on both and black on ours (from OpenStreetMap): the harder one stays. Lavancale bis (6b, black on the map, Medio in the list) and Moncucco (16, black on both) are not on our map; the line we call Selva Grande from the top (way 298897288, 23 % on average) could be Costa (14, red) or Moncucco, so its place has to be looked at in the next rebuild."
 }
