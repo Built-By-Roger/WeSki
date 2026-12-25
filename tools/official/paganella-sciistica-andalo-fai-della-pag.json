@@ -128,6 +128,21 @@
     "date": "2026-12-25",
     "result": "a short blue line from the top of lift 4 to K (sure)"
    }
+  },
+  {
+   "run": "link from the lower station of chair 2 to Olimpionica 2 (H)",
+   "from": 3,
+   "to": 2,
+   "way": "103118871",
+   "source": "the resort's Ski Map 2026/27 (PDF https://www.paganella.net/files/getbyid/3061, made 2026-11-27, linked from https://www.paganella.net/it/live/ski-map), read 2026-12-25",
+   "date": "2026-12-25",
+   "method": "drawn red up to the point where the black of H begins; steepest 30 m 21 degrees",
+   "first_read_by": "AI reader (checking session)",
+   "second_read": {
+    "by": "a second AI reader (given only the picture)",
+    "date": "2026-12-25",
+    "result": "red (sure)"
+   }
   }
  ],
  "lifts_explained": {
@@ -142,7 +157,8 @@
   "1076017466": 2,
   "1082473164": 2,
   "1252972367": 1,
-  "1252972982": 1
+  "1252972982": 1,
+  "103118871": 2
  },
  "way_ratings_note": "2026-12-25, from the resort's Ski Map 2026/27 (PDF https://www.paganella.net/files/getbyid/3061, made 2026-11-27, linked from https://www.paganella.net/it/live/ski-map) with its printed list, and its slope list (https://www.paganella.net/it/live/piste-da-sci), read 2026-12-25: O1 is red; the line along the summit between V, D and G, the start of N, and the loops at the lower station of chair 2 are drawn red; the loop from the top of chair 9 to P and the line from the top of the Baby Express to K are drawn blue, so no guess marks. A second AI reader, given only the pictures, reads O1, the loops at chair 2 and both blue lines the same (sure)"
 }

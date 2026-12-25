@@ -85,19 +85,18 @@
  },
  "two_way_lifts": [
   "28177975",
-  "28177978",
   "28181537",
-  "37250403",
   "37261994",
   "71339806",
   "90830985",
   "90835840"
  ],
- "two_way_lifts_note": "2026-12-25: https://www.paganella.net/it/skipass/andata-e-ritorno-pedoni-inverno (winter prices for people on foot) sells round trips and single rides down for Andalo-Doss Pelà, Andalo-Dosson, Albi-Cima Paganella, Fai Santel-Meriz and Fai Santel-Cima Paganella (chairs 12, 16 and 15), and round trips Laghet-Teresat, Prati di Gaggia-Teresat, Gaggia-Paganella 2 and Laghet-Paganella 2",
+ "two_way_lifts_note": "2026-12-25: https://www.paganella.net/it/skipass/andata-e-ritorno-pedoni-inverno (winter prices 2026/27 for people on foot) names each of these lifts and sells single rides down ('Salita o Discesa') and round trips: Andalo-Doss Pelà, Andalo-Dosson, Albi-Cima Paganella, Santel-Meriz, Laghet-Teresat, Prati di Gaggia-Teresat, Laghet-Paganella 2, Gaggia-Paganella 2. Left out: Meriz-Selletta (37250403) and Selletta-Cima (28177978); the page names them for people on foot and sells 'Salita o Discesa Fai Santel-Cima Paganella', but has no price row for either chair alone",
  "way_tags": {
   "1252971902": {
    "aerialway:occupancy": "10"
   }
  },
- "way_tags_note": "Baby Express: 'Telecabina 10 posti' in the lift list on the resort's Ski Map 2026/27 (PDF https://www.paganella.net/files/getbyid/3061, made 2026-11-27, linked from https://www.paganella.net/it/live/ski-map) with its printed list, and its slope list (https://www.paganella.net/it/live/piste-da-sci), read 2026-12-25"
+ "way_tags_note": "Baby Express: 'Telecabina 10 posti' in the lift list on the resort's Ski Map 2026/27 (PDF https://www.paganella.net/files/getbyid/3061, made 2026-11-27, linked from https://www.paganella.net/it/live/ski-map) with its printed list, and its slope list (https://www.paganella.net/it/live/piste-da-sci), read 2026-12-25",
+ "black_kept_note": "2026-12-25: 203774864 (92 m, Doss Pelà to Olimpionica 2) stays black: a second AI reader finds nothing drawn there on the resort's map. 1252972367 (from the top of the Baby Express) is blue as the map draws it, although its steepest 30 m read 30 degrees on 30 m height data"
 }
