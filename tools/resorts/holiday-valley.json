@@ -53,11 +53,14 @@
   "Mardi Gras Six Xpress": "Mardi Gras Xpress Six Pack"
  },
  "way_tags": {
+  "20036160": {
+   "aerialway:duration": "3.35"
+  },
   "136858718": {
-   "aerialway:duration": "4.39"
+   "aerialway:duration": "9.15"
   }
  },
- "way_tags_note": "The resort's trail map (holidayvalley.com, file of 2025-05-02, read 2026-12-25) names the lift Mardi Gras Xpress Six Pack; the word Xpress is the only sign that it is a fast chair. The map gives no ride time, so the time is the length at the normal speed of a fast chair (5 m/s).",
+ "way_tags_note": "The resort's trail map (holidayvalley.com, file of 2025-05-02, read 2026-12-25) names the lift Mardi Gras Xpress Six Pack; the word Xpress is the only sign that it is a fast chair. The map gives no ride time, so the time is the length at the normal speed of a fast chair (5 m/s). This lift and Yodeler Express Quad are kept at the time shown before 2026-12-25 on purpose: with the time above, some directions would lead over more ground above the skier's level (tools/bulk/rebuild-queue.md, row 976).",
  "as_runs": [
   "256631110",
   "256631111"

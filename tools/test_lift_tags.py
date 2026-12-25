@@ -94,6 +94,30 @@ class RideTime(unittest.TestCase):
         self.assertEqual(self.t("chair", 1000, None, name="Ajax Express"), 200)
         self.assertEqual(self.t("carpet", 80, None, name="Polar Express"), 100)
 
+    def test_a_chair_tagged_detachable_is_a_fast_one(self):
+        """#841: Loveland's Chet's Dream, a high-speed quad, took twice as long as it does."""
+        self.assertEqual(self.t("chair", 1000, None, seats=4, detach=True), 200)
+        self.assertEqual(self.t("chair", 1000, None, seats=4, detach=False), round(1000 / 2.4))
+        self.assertEqual(self.t("chair", 1000, "6", seats=4, detach=True), 360)
+        self.assertEqual(self.t("gondola", 1000, None, detach=True), 200)
+
+    def test_a_name_that_says_fast_is_enough(self):
+        for name in ("Mardi Gras Xpress Six Pack", "Zephyr High Speed Quad", "Shedhorn 4 - High-Speed", "McConkey's Hi-Speed Six-Pack"):
+            self.assertEqual(self.t("chair", 1000, None, name=name), 200, name)
+        for name in ("Fluhexpress", "Sydexpressen", "Ole-express", "Toppekspressen", "Røldal Ekspress", "Telescaun Expres", "第1高速リフト"):
+            self.assertEqual(self.t("chair", 1000, None, name=name), 200, name)
+        self.assertEqual(self.t("surface", 1000, None, name="Barneekspressen"), 400)
+        self.assertEqual(self.t("surface", 1000, None, name="Kids Express"), 400)
+        self.assertEqual(self.t("carpet", 80, None, name="Mini-express"), 100)
+        self.assertEqual(self.t("chair", 1000, None, name="Speedy"), 417)
+        self.assertEqual(self.t("surface", 1000, None, name="High Speed Tow"), 400)
+
+    def test_a_chair_kept_slow_on_purpose_stays_slow(self):
+        """#841: "aerialway:detachable": "no" in way_tags, where the true speed would lead over harder runs."""
+        self.assertEqual(self.t("chair", 1000, None, name="Ajax Express", detach=False), 417)
+        self.assertEqual(self.t("chair", 1000, None, name="第1高速リフト", detach=False), 417)
+        self.assertEqual(self.t("chair", 1000, "6", name="Ajax Express", detach=False), 360)
+
     def test_fast_rope_tows_and_slow_carpets(self):
         self.assertEqual(self.t("surface", 192, "0:30", style="rope"), 30)
         self.assertEqual(self.t("carpet", 33, "1"), 60)
