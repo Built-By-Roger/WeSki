@@ -1230,7 +1230,11 @@
   },
   "bogus-basin-mountain-recreation": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "208-332-5350",
+   "tel": "+12083325350",
+   "label": "Bogus Basin patrol room (while the chairlifts run)",
+   "source": "https://bogusbasin.org/your-mountain/safety-at-bogus-basin/",
+   "checked": "2026-12-25"
   },
   "boi-taull": {
    "country": "ES",
@@ -4580,8 +4584,8 @@
    "phone": "(970) 385-2178",
    "tel": "+19703852178",
    "label": "Purgatory Ski Patrol dispatch",
-   "source": "https://skimap.org/skimaps/view/48835",
-   "checked": "2026-11-23"
+   "source": "https://www.purgatory.ski/wp-content/uploads/sites/2/2026/11/Purgatory_Winter26-27_TrailMap_Website.pdf",
+   "checked": "2026-12-25"
   },
   "puy-saint-vincent": {
    "country": "FR",
