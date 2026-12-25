@@ -2191,7 +2191,11 @@
   },
   "furano": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 80-8299-1223",
+   "tel": "+818082991223",
+   "label": "Furano Ski Patrol (direct)",
+   "source": "https://www.princehotels.com/en/ski/furano/mountain_map.jpg",
+   "checked": "2026-12-25"
   },
   "fussener-jochle-gran": {
    "country": "AT",
@@ -2476,7 +2480,11 @@
   },
   "hakuba-happo-one": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 261-72-3704",
+   "tel": "+81261723704",
+   "label": "Happo-one Ski Patrol (rescue)",
+   "source": "https://www.happo-one.jp/wp2019/wp-content/themes/happo-one2020/img/info/pamphlet/2026-2027/course_map.jpg",
+   "checked": "2026-12-25"
   },
   "hakuba-iwatake": {
    "country": "JP",
@@ -2924,7 +2932,12 @@
   },
   "kandersteg": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 79 481 01 12",
+   "tel": "+41794810112",
+   "label": "Oeschinensee ski patrol",
+   "source": "https://www.oeschinensee.ch/skifahren/",
+   "note": "Printed as SOS-Patrouilleur, during operating hours; the winter panorama prints the same number.",
+   "checked": "2026-12-25"
   },
   "kappl": {
    "country": "AT",
