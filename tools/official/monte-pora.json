@@ -1,6 +1,6 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "Monte Pora's own typed list of runs with levels (www.montepora.com/impianti/, read 2026-12-25); first read from the resort map (skimap.org)",
+ "fetched": "2026-12-25",
  "runs": {
   "Baita Termen": 1,
   "Boschetto": 1,
@@ -18,11 +18,33 @@
   "Raccordo Cima Pora - Vareno": 1,
   "Raccordo Magnolini": 2,
   "Raccordo Pozza": 2,
-  "Stradina del Vareno": 1,
   "Valzelli": 2,
   "Variante Boschetto": 1,
   "Variante Malga Alta": 2
  },
  "scheme": "colour",
- "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (www.presolanamontepora.it and www.montepora.it do not answer); the ratings stay as they are"
+ "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (www.presolanamontepora.it and www.montepora.it do not answer); the ratings stay as they are. 2026-12-25: the resort's own site is www.montepora.com, and its list was read there",
+ "second_reading": "2026-12-25: compared with the resort's own typed list (24 runs): no run is rated too easy on our map. Fausto Radici (red in the list) and the lower Raccordo Cima Pora (one of two is blue in the list) keep the harder level. The black no. 20, raccordo canalone del Vareno, is not on our map: a gap lies where it would run, between ways 1116082738 and 1116060834. Stradina del Vareno is not in the list any more: it keeps blue with a guess mark.",
+ "unconfirmed": {
+  "128811873": "Stradina del Vareno is not in the resort's list of runs (2026-12-25)",
+  "365964771": "Stradina del Vareno is not in the resort's list of runs (2026-12-25)",
+  "1450896101": "Stradina del Vareno is not in the resort's list of runs (2026-12-25)",
+  "1450896102": "Stradina del Vareno is not in the resort's list of runs (2026-12-25)",
+  "1450896103": "Stradina del Vareno is not in the resort's list of runs (2026-12-25)"
+ },
+ "not_on_list": {
+  "128811873": "not in the resort's own list of runs (2026-12-25)",
+  "365964771": "not in the resort's own list of runs (2026-12-25)",
+  "1450896101": "not in the resort's own list of runs (2026-12-25)",
+  "1450896102": "not in the resort's own list of runs (2026-12-25)",
+  "1450896103": "not in the resort's own list of runs (2026-12-25)"
+ },
+ "way_ratings": {
+  "128811873": 1,
+  "365964771": 1,
+  "1450896101": 1,
+  "1450896102": 1,
+  "1450896103": 1
+ },
+ "way_ratings_note": "Stradina del Vareno: blue on the older resort map, not in the resort's list any more, so a guess"
 }
