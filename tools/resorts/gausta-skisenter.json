@@ -44,6 +44,6 @@
  "terrain_shares": {
   "30m": 100.0
  },
- "way_tags": {"30286218": {"aerialway:detachable": "yes"}},
- "way_tags_note": "Gaustablikk Ekspressen: the name is the only sign that this chair is an express chair; no resort page read that says so, and no ride time found (2026-12-25)"
+ "way_tags": {"30286218": {"aerialway:detachable": "yes"}, "52463035": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Gaustablikk Ekspressen, Fyriegg Exspressen: the name is the only sign that these chairs are express chairs; no resort page read that says so, and no ride time found (2026-12-25)"
 }
