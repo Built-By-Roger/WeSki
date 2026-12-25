@@ -98,5 +98,11 @@
  "way_names": {
   "259603493": "McIntire's Ride"
  },
- "way_names_note": "2026-12-24: OpenStreetMap calls it Fire Tower, a name on neither the resort's 2026-27 trail map nor its trail report. The map draws McIntire's Ride with two starts at the summit; this is the second one, black like the rest."
+ "way_names_note": "2026-12-24: OpenStreetMap calls it Fire Tower, a name on neither the resort's 2026-27 trail map nor its trail report. The map draws McIntire's Ride with two starts at the summit; this is the second one, black like the rest.",
+ "way_tags": {
+  "207260259": {
+   "aerialway:duration": "5:02"
+  }
+ },
+ "way_tags_note": "2026-12-25: the resort calls Zephyr a high-speed quad (www.brettonwoods.com/snow-trail-report/ and the lift list on its 2026-27 trail map), so 5 m/s over 1,509 m; no ride time is given."
 }

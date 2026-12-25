@@ -86,8 +86,11 @@
  "rename_note": "2026-12-20: OpenStreetMap spellings changed to the resort's trail list",
  "way_tags": {
   "551301328": {
-   "aerialway:detachable": "yes"
+   "aerialway:duration": "6:50"
+  },
+  "40016465": {
+   "aerialway:duration": "1:57"
   }
  },
- "way_tags_note": "The resort's own lift table calls Cloudchaser a \"High-Speed Quad\" (mtbachelor.com, Mountain Stats, read 2026-12-25); it gives no ride times"
+ "way_tags_note": "2026-12-25: Cloudchaser and Little Pine are high-speed quads in the resort's lift table (www.mtbachelor.com/the-mountain/resort-policies-safety/mountain-stats/), so 5 m/s over 2,048 and 584 m; no ride time is given there."
 }

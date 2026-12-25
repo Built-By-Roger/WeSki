@@ -50,8 +50,15 @@
  "way_names_note": "1306063026: the green cat track from the Bald Mountain summit along the ridge to the Lookout lift bottom and the Lookout Restaurant, unnamed in OpenStreetMap; the 2026 trail map draws Lookout Lane (green) there (2026-12-20)",
  "way_tags": {
   "1208395761": {
-   "aerialway:detachable": "yes"
+   "aerialway:duration": "8"
+  },
+  "205819327": {
+   "aerialway:duration": "8.5",
+   "aerialway:occupancy": "6"
+  },
+  "1020102787": {
+   "aerialway:duration": "4.5"
   }
  },
- "way_tags_note": "The resort's own mountain report lists Challenger as \"Detachable Chairlift\" and Mayday as \"Chair\" (sunvalley.com, read 2026-12-25); no ride times"
+ "way_tags_note": "2026-12-25, from the resort's own pages: Challenger 8 minutes (www.futureofsunvalley.com); Lookout Express, a new six-person chair for 2026-27, about 8.5 minutes, and Christmas, a new quad, about 4.5 minutes (www.sunvalley.com/blog/news/sun-valley-opening-day-2026). The gondola and Christmas carry foot passengers down in winter: 'One round trip to the top of Christmas Chair, returning via Gondola to River Run base', winter scenic tickets (www.sunvalley.com/things-to-do/scenic-gondola-rides/)."
 }

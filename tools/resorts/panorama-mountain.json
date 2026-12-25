@@ -82,5 +82,11 @@
    ],
    "why": "approximate: OpenStreetMap lacks this listed run; a black run beside the Champagne Express on the 2024 and 2026-27 maps and on the resort's report; not in OpenStreetMap; approximate, 15 m off the lift line on the side away from Skyline, from World Cup Way's crossing to Cow's Face (2026-12-22)"
   }
- ]
+ ],
+ "way_tags": {
+  "774866309": {
+   "aerialway:duration": "5:35"
+  }
+ },
+ "way_tags_note": "2026-12-25: Discovery showed 2 minutes for 804 m (6.7 m/s), faster than any chair runs. The resort's report calls it Discovery Quad and only Mile 1 and Champagne Express, so the normal speed of a fixed chair (2.4 m/s); the resort gives no ride time."
 }
