@@ -9,11 +9,11 @@
   "Byggis": 0,
   "Dalberget": 2,
   "Fjällberget": 1,
-  "Granbacken": 2,
+  "Granbacken": 3,
   "Mickelpasset": 1,
   "Saxen": 1,
   "Västan": 1,
-  "Lillians": 2
+  "Lillians": 3
  },
  "way_ratings": {
   "662450309": 2,
@@ -31,11 +31,9 @@
   "1389220690": 1,
   "1389220693": 3
  },
- "way_ratings_note": "By place, two readers. Staffans 1389220681 is blue, then red: red as a guess. Anjabacken 1389220692 is blue: no longer a guess. The lower Ingemarbacken (1389220689) is red on the map, black on live. Granbacken (662450306) and Lillians (1389220695) are shown as off-piste without a level: they stay red guesses. Stigsvängen 1389220686 has no line on the map: not read. Missing on our map: the lift Lasseliften, 9 Lassebacken, 7 Sjuan.",
+ "way_ratings_note": "By place, two readers. Staffans 1389220681 is blue, then red: red as a guess. Anjabacken 1389220692 is blue: no longer a guess. The lower Ingemarbacken (1389220689) is red on the map, black on live. Granbacken (662450306) and Lillians (1389220695) are shown as off-piste without a level on the map; the resort's piste report has them black. Stigsvängen 1389220686 has no line on the map: not read. Missing on our map: the lift Lasseliften, 9 Lassebacken, 7 Sjuan.",
  "unconfirmed": {
-  "1389220681": "blue above and red below on the map",
-  "662450306": "off-piste on the resort's map, without a level; far too steep for blue on our terrain",
-  "1389220695": "off-piste on the resort's map, without a level"
+  "1389220681": "blue above and red below on the map"
  },
  "changes": [
   {
@@ -55,6 +53,25 @@
    "source": "the resort's piste map on tarnabyalpint.se (dated 2022, linked from its page on slopes and lifts)",
    "date": "2026-12-24",
    "method": "read by two readers, the second blind. On the live map since 2026-12-24 (corrected copy); the harder level was only a rule for one name with two levels"
+  },
+  {
+   "run": "Granbacken",
+   "way": "662450306",
+   "from": 2,
+   "to": 3,
+   "source": "https://tarnabyalpint.se/skidakning/pistrapport/: 'svår' (black) in the resort's piste report, read 2026-12-25",
+   "date": "2026-12-25",
+   "method": "list; was a steepness guess"
+  },
+  {
+   "run": "Lillians",
+   "way": "1389220695",
+   "from": 2,
+   "to": 3,
+   "source": "https://tarnabyalpint.se/skidakning/pistrapport/: 'svår' (black) in the resort's piste report, read 2026-12-25",
+   "date": "2026-12-25",
+   "method": "list; was a steepness guess"
   }
- ]
+ ],
+ "list_note": "2026-12-25: two current sources of the resort differ on Fjällberget (1389220691): the piste report on tarnabyalpint.se (18 runs) says red, the resort's piste map draws it blue. It stays blue under the exception in docs/TRAIL_RATINGS.md: it is 12 degrees at most, and raising it sends beginners over 584 m of the red Dalberget. The rest of the report agrees. Stigsvängen 1389220686 (191 m, flat) stays blue too."
 }
