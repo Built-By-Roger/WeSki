@@ -20,6 +20,8 @@ map of the day. Nothing here was tried on a real phone.
 | 9 | Folgaria (`folgaria-sciistica-folgaria`) | piste list of 2026-12-25 (65 pistes) and the resort's 2026 map | lower part of 9 Panoramica without a name and blue; the names Larici and Fiorentini swapped | Panoramica red all the way (the list says red, the map draws blue: the harder one); both names right | 1c Mora-Ortesino is green on the map, blue on the list: blue kept. No patrol number found |
 | 10 | Tandådalen (`tandadalen`) | SkiStar's 2026-27 map | nothing | nothing; no copy made | no patrol number found on the map page |
 | 11 | Aramón Cerler (`aramon-cerler`) | snow report of 2026-12-25 (75 pistes, 19 lifts), the resort's map, its fact sheet, price and help pages | nothing on the runs or lifts | nothing; no copy made | the link above Abedules (1512201170) stays red: the resort's map does not draw it. 1581608279 (212 m by Nou Fonts, red, no name) not identified. The base shows 1128 m, the foot of the Benasque gondola that is hidden until it opens (2027-01-18); the resort says 1500 m. No patrol number found |
+| 12 | La Molina (`la-molina`) | 2026-27 map (PDF made 2026-11-02), live bulletin of 2026-12-25 | Comabella red all the way; the end of Volta Muntanya Sagrada blue; six pieces and a chair without their names; no patrol number | Comabella below the top of the El Llac chair blue and the end of Volta Muntanya Sagrada green, as the map draws them (second AI reader agrees; steepest 18° and 11°); names; +34 972 14 50 87 from the map | row 1023: Isards, La Connexió, El Llac, Slàlom and the top of Olímpica are not drawn. No page found that says people ride the gondola down |
+| 13 | Engelberg-Titlis (`engelberg-titlis`) | piste and lift list of 2026-12-25 with its colour icons, winter price page and opening times; the 2026-27 map as read on 2026-12-22 (not on a page we may open) | Titlis Rotair, Titlis Connect, Älplerseil and Engstlensee - Jochpass ran up only; one name cut short | all four ride down (returns are sold, last ride down given for the winter); two names; every level agrees | no patrol number found; the winter dates on the opening-times page are of earlier winters |
 
 ## The corrected copies
 
@@ -28,15 +30,17 @@ directions and with v.1.3.0 unless two numbers are given.
 
 | Mountain | Live map it was made from | Copy | Trips | Lost | More ground above the skier's level | Over 5 minutes longer |
 | --- | --- | --- | --- | --- | --- | --- |
-| `foret-blanche-vars-risoul` | 21193510fe68 | 8bebca75bd33 | 11400 | 0 | 0 | 0 |
+| `foret-blanche-vars-risoul` | 21193510fe68 | 8bebca75bd33 (live since 2026-12-25) | 11400 | 0 | 0 | 0 |
 | `nassfeld-mokrine` | d980cf5d8652 | 80ddb10b3ac8 (live since 2026-12-25) | 6160 | 0 | 0 | 0 |
 | `pal-arinsal` | 412f9896ff79 | 632331090165 (live since 2026-12-25) | 7080 | 0 | 0 (520 have less) | 0 |
-| `courmayeur` | 1a1ce41e0dd7 | 99ef0882bd78 | 4512 | 0 | 0 (93 have less) | 1 |
+| `courmayeur` | 1a1ce41e0dd7 | 99ef0882bd78 (live since 2026-12-25) | 4512 | 0 | 0 (93 have less) | 1 |
 | `rukatunturi-ruka` | 8d9358259e79 | 804ce824bf6a (live since 2026-12-25) | 4512 | 0 | 0 | 0 |
-| `rukatunturi-ruka`, guess mark off | 804ce824bf6a | 3e1bc764389b | 4512 | 0 | 0 | 0 |
+| `rukatunturi-ruka`, guess mark off: **not used**, the mark stays | 804ce824bf6a | 3e1bc764389b | 4512 | 0 | 0 | 0 |
 | `la-rosiere` | 9a50aa04584b | 2fd3419d5bf6 | 6612 | 0 | 0 | 104, expert only, at most 9.7 minutes: every one used a freeride route that is now left out |
 | `civetta` | 4f6442e88bb5 | 7f21e51ad490 | 6160 | 0 | 436: the same ground as before, now called red (at most 185 m one level); 0 on any other run | 0 |
 | `folgaria-sciistica-folgaria` | 19f6640c8840 | 8feb3c935a77 | 8064 | 0 | 338: nearly all the same ground, now called red (at most 609 m one level); 32 green trips get 40 m more on another blue run | 0 |
+| `la-molina` | 9404ad2a8312 | be98935a7956 | 2244 | 0 | 0 (166 have less) | 61, at most 35.2 minutes: each with less ground above the level |
+| `engelberg-titlis` | 040d3df9da5a | bbb8cb77834c | 3444 | 0 | 0 (242 have less) | 115 (v.1.3.0: 114), each with less hard ground or less climbing |
 | `hochficht-bohmerwald` | 5517044d132e | fece0fe66a03 | 612 | 0 | 0 | 0 |
 | `hochlitten-riefensberg` | a75ffc113033 | fbe019013de5 | 112 | 0 | 0 | 0 |
 | `ifen` | 207864037e05 | 885cd007983a | 112 | 0 | 0 | 0 |
@@ -55,5 +59,5 @@ directions and with v.1.3.0 unless two numbers are given.
 - `one_way_lifts` in a resort config is new: it takes away a ride down that OpenStreetMap gives and the resort does not (`docs/MAP_CONFIG.md`).
 - The country of all 1,346 mountains was then tested: summit and base against three sets of country borders (country-coder, Natural
   Earth 10m, and geo-maps' OpenStreetMap-derived borders at 100 m). No wrong country is left. It tests points, not every run.
-- A guess mark (`u`) makes directions count a run one level harder. Where a resort source itself prints the harder colour, no mark is
+- A guess mark (`u`) makes directions count a run one level harder. Where a current resort source itself prints the harder colour, no mark is
   set: with one, Civetta sent 869 trips over other ground, without it 436 trips keep their ground and only the colour changed.

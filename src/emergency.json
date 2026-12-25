@@ -3164,7 +3164,11 @@
   },
   "la-molina": {
    "country": "ES",
-   "checked": "2026-12-13"
+   "phone": "+34 972 14 50 87",
+   "tel": "+34972145087",
+   "label": "La Molina emergencies (SOS)",
+   "source": "https://pirineu365.cat/wp-content/uploads/2026/12/planol_hivern_molina_digital_2027.pdf",
+   "checked": "2026-12-25"
   },
   "la-norma": {
    "country": "FR",

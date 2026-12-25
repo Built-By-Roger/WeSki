@@ -6485,5 +6485,27 @@
   "easier": {},
   "pins": {},
   "names": {}
+ },
+ "pal-arinsal": {
+  "splits": [
+   {
+    "way": 152826440,
+    "cut": [
+     1.45241,
+     42.54472
+    ],
+    "at_m": 1274,
+    "len_m": 1996,
+    "upper": 1,
+    "lower": 1,
+    "run": "Coll de la Botella"
+   }
+  ],
+  "easier": {
+   "152826440": 1,
+   "20152826440": 1
+  },
+  "pins": {},
+  "names": {}
  }
 }

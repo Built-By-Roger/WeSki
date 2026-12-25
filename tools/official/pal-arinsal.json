@@ -129,6 +129,21 @@
    }
   },
   {
+   "run": "Setúria",
+   "from": 2,
+   "to": 1,
+   "way": "20152826440",
+   "source": "the resort's 2026-27 piste map (palarinsal.com/sites/default/files/2026-11/PA_Planigrafia_CAT_CAST_2.jpg, linked from palarinsal.com/es/estacion/mapa-estacion) and its piste status page (palarinsal.com/es/estacion/parte-nieve, updated 25/12/2026), read 2026-12-25",
+   "date": "2026-12-25",
+   "method": "the list has the name twice, blue and red; the map shows which is which: blue from the chair top and round the outer, gentler branch, red only on the short inner branch (152826458). Steepest 30 m of the blue way 23 degrees",
+   "first_read_by": "AI reader (checking session)",
+   "second_read": {
+    "by": "a second AI reader (given only the picture)",
+    "date": "2026-12-25",
+    "result": "blue from the top station to the bottom, the branch further left and longer is blue, the short inner one red; Setúria blue"
+   }
+  },
+  {
    "run": "Port Vell (lower piece)",
    "from": 0,
    "to": 1,

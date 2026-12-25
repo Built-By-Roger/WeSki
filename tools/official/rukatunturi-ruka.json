@@ -61,7 +61,10 @@
  "way_ratings": {
   "1332885055": 3
  },
- "way_ratings_note": "1332885055 (2026-12-25): the lower part of slope 2, down to the village, is black on the resort's trail map 2024-25, the one its slope page links on 2026-12-25, while its slope list has slope 2 as intermediate (red). The two disagree, so the harder one is kept. No guess mark: the resort itself prints the harder colour.",
+ "way_ratings_note": "1332885055 (2026-12-25): the lower part of slope 2, down to the village, is black on the resort's trail map 2024-25, the one its slope page links on 2026-12-25, while its slope list has slope 2 as intermediate (red). The two disagree, so the harder one is kept, as a guess.",
+ "unconfirmed": {
+  "1332885055": "the resort's list says red, its map draws this part black; the harder one is shown"
+ },
  "notes": [
   "2026-12-25: all 41 slopes of the resort's list (ruka.fi/fi/hiihtokeskus/rinteet, that day) compared again: every level agrees except the lower part of slope 2 (see changes)."
  ]
