@@ -2,13 +2,13 @@
  "id": "sun-valley-bald-mountain",
  "name": "Sun Valley - Bald Mountain",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": 2026,
-  "source": "Sun Valley Bald Mountain 2026 trail map (skimap.org 45002)",
+  "source": "the resort's 2026-27 Baldy trail map (www.sunvalley.com, maps and guides)",
   "url": null,
   "skimap_area": "480",
   "skimap_map": "45002",
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-25"
  },
  "feed": [],
  "ratings": {
@@ -26,8 +26,8 @@
   "source": "naip"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-25",
+  "note": "#837"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

@@ -221,5 +221,17 @@
   "254376558": "Couloir « Émile Allais »: on neither the resort's Courchevel piste map nor the 3 Vallées run list (www.les3vallees.com), read 2026-12-24, by two readers; an off-piste gully",
   "254376571": "Couloir « Sous le téléphérique »: on neither the resort's Courchevel piste map nor the 3 Vallées run list (www.les3vallees.com), read 2026-12-24, by two readers; an off-piste gully",
   "685013349": "Couloir des Belges: on neither the resort's Courchevel piste map nor the 3 Vallées run list (www.les3vallees.com), read 2026-12-24, by two readers; an off-piste gully"
- }
+ },
+ "way_tags": {
+  "24281334": {
+   "aerialway:duration": "3:44"
+  },
+  "24803963": {
+   "aerialway:duration": "1:53"
+  },
+  "1228750044": {
+   "aerialway:duration": "2:31"
+  }
+ },
+ "way_tags_note": "2026-12-25 (#816). Rhodos 1 and 2 are gondolas: 5 m/s over their length. Rocher de l'Ombre keeps the 224 s it shows live although that is too short for a 1,243 m platter (about 497 s at 2.5 m/s): with the longer time 160 green trips of v.1.3.0 change to more red ground by Marcassin. Correct it when directions no longer choose that way (rebuild-queue.md, row 930). Accepted with the copy 454b62aa515a: of 208,080 trips compared, one green trip (Magic carpet back to itself) now takes 77 m of a blue link to Rhodos 1."
 }
