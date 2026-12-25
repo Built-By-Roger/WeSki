@@ -44,5 +44,11 @@
  },
  "rename": {
   "Corrona": "Corona"
- }
+ },
+ "way_tags": {
+  "1125554719": {
+   "aerialway:detachable": "yes"
+  }
+ },
+ "way_tags_note": "The resort's own page counts \"One High-Speed 6-Person Lift\" and names \"the new Alpenglow 6-Person Lift\" (eldora.com, hours-faq, read 2026-12-25); no time given. Its two other quads are not called high-speed"
 }

@@ -389,7 +389,7 @@
    "aerialway:duration": "1.5"
   },
   "35035513": {
-   "aerialway:duration": "4"
+   "aerialway:duration": "2.1"
   },
   "31364072": {
    "aerialway:duration": "2.5"
@@ -398,7 +398,7 @@
    "aerialway:duration": "10"
   },
   "35034836": {
-   "aerialway:duration": "11"
+   "aerialway:duration": "9.2"
   },
   "31363844": {
    "aerialway:duration": "8"
@@ -416,5 +416,5 @@
    "aerialway:duration": "5"
   }
  },
- "way_tags_note": "2026-12-25: ride times from the table \"Fernie Lift Statistics\" printed on the resort's 2026-27 trail map (skifernie.com/wp-content/uploads/2026/12/2026-FAR-Trail-map-scaled.jpg). The new Elk Express and Cedar Bowl Express are planned for winter 2027/28."
+ "way_tags_note": "2026-12-25: ride times from the table \"Fernie Lift Statistics\" printed on the resort's 2026-27 trail map (skifernie.com/wp-content/uploads/2026/12/2026-FAR-Trail-map-scaled.jpg). The new Elk Express and Cedar Bowl Express are planned for winter 2027/28. Mighty Moose (4 minutes in the table) and Elk Quad (11) are kept at the time shown before 2026-12-25 on purpose: with the time above, some directions would lead over more ground above the skier's level (tools/bulk/rebuild-queue.md, row 977)."
 }

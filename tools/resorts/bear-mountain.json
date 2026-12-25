@@ -40,5 +40,14 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "way_tags": {
+  "257995919": {
+   "aerialway:detachable": "yes"
+  },
+  "257995913": {
+   "aerialway:detachable": "yes"
+  }
+ },
+ "way_tags_note": "The resort's own feed (mtnpowder.com resortId 57, read 2026-12-25) has two quads, Chair 6 and Chair 9, both \"High-Speed Quad\": these are Access Xpress and Bear Mountain Xpress, the only two quads on our map"
 }

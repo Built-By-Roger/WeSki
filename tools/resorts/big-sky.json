@@ -293,5 +293,71 @@
  "poi_kinds": {
   "Everett's 8800": "food"
  },
- "poi_kinds_note": "on the resort's dining page (read 2026-12-24)"
+ "poi_kinds_note": "on the resort's dining page (read 2026-12-24)",
+ "way_tags": {
+  "188386457": {
+   "aerialway:duration": "4"
+  },
+  "188386460": {
+   "aerialway:duration": "6"
+  },
+  "209633065": {
+   "aerialway:duration": "9.5"
+  },
+  "209633068": {
+   "aerialway:duration": "3"
+  },
+  "209633069": {
+   "aerialway:duration": "7.5"
+  },
+  "209633070": {
+   "aerialway:duration": "3.5"
+  },
+  "209633075": {
+   "aerialway:duration": "3.07"
+  },
+  "1127713030": {
+   "aerialway:duration": "3"
+  },
+  "1208615972": {
+   "aerialway:duration": "4"
+  },
+  "1290313436": {
+   "aerialway:duration": "8"
+  },
+  "209633066": {
+   "aerialway:duration": "4.95"
+  },
+  "770562268": {
+   "aerialway:duration": "5"
+  },
+  "1235067967": {
+   "aerialway:duration": "6"
+  },
+  "257003836": {
+   "aerialway:duration": "4.5"
+  },
+  "257003837": {
+   "aerialway:duration": "6.5"
+  },
+  "771933502": {
+   "aerialway:duration": "4.5"
+  },
+  "188386458": {
+   "aerialway:duration": "8.5"
+  },
+  "257005476": {
+   "aerialway:duration": "5"
+  },
+  "257005477": {
+   "aerialway:duration": "4"
+  },
+  "257005478": {
+   "aerialway:duration": "3"
+  },
+  "770562267": {
+   "aerialway:duration": "8"
+  }
+ },
+ "way_tags_note": "Ride times printed in the resort's own lift table (bigskyresort.com/mountain-info, read 2026-12-25). The table also calls each lift high speed or fixed grip. Pony Express 3 (6 minutes in the table) and Derringer 4 (5.5 minutes) are kept at the time shown today on purpose: with the time above, some directions would lead over more ground above the skier's level (tools/bulk/rebuild-queue.md, row 971)."
 }
