@@ -48,8 +48,16 @@
   "Mistletow": "Mistletoe",
   "Northwind Top": "Northwind",
   "Punchbowl": "Punch Bowl",
-  "Boblsed": "Bobsled"
+  "Boblsed": "Bobsled",
+  "Yodeler Quad": "Yodeler Express Quad",
+  "Mardi Gras Six Xpress": "Mardi Gras Xpress Six Pack"
  },
+ "way_tags": {
+  "136858718": {
+   "aerialway:duration": "4.39"
+  }
+ },
+ "way_tags_note": "The resort's trail map (holidayvalley.com, file of 2025-05-02, read 2026-12-25) names the lift Mardi Gras Xpress Six Pack, a fast chair. The map gives no ride time, so the time is the length at the normal speed of a fast chair (5 m/s).",
  "as_runs": [
   "256631110",
   "256631111"

@@ -66,5 +66,20 @@
   "Colter Lift (top) -> trail:K-1": "2026-11-23: K-1 starts below Mary's Nipple; the trail map draws a hiking route (orange dots) along the ridge from the Colter top to it",
   "trail:Blackfoot Traverse -> trail:Lost Warrior": "2026-11-23: Lost Warrior starts beside the end of Blackfoot Traverse (about 150 m, downhill) on the trail map",
   "trail:Ermine -> trail:Thunder Trees": "2026-11-23: Thunder Trees is reached on foot from Ermine through the access gate the trail map shows (orange dotted route)"
- }
+ },
+ "way_tags": {
+  "15777783": {
+   "aerialway:duration": "6.07"
+  },
+  "206280596": {
+   "aerialway:duration": "3.96"
+  },
+  "933071628": {
+   "aerialway:duration": "4.52"
+  },
+  "206279599": {
+   "aerialway:occupancy": "4"
+  }
+ },
+ "way_tags_note": "The resort's Mountain Stats page (grandtarghee.com/mountain/mountain-info/mountain-stats, read 2026-12-25): on Fred's Mountain three quads, one of them high-speed (Dreamcatcher); on Peaked a high-speed six-pack (Colter) and a high-speed quad (Sacajawea). The page gives no ride time, so the time is the length at the normal speed of a fast chair (5 m/s). Blackfoot is one of the quads."
 }

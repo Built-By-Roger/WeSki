@@ -652,7 +652,11 @@
   },
   "49-north-mountain": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "(509) 690-4372",
+   "tel": "+15096904372",
+   "label": "49° North Ski Patrol",
+   "source": "https://ski49n.com/mountain-info/safety-ski-patrol",
+   "checked": "2026-12-25"
   },
   "abondance": {
    "country": "FR",
@@ -777,7 +781,11 @@
   },
   "alyeska": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "(907) 754-2500",
+   "tel": "+19077542500",
+   "label": "Alyeska Ski Patrol emergency hotline",
+   "source": "https://www.alyeskaresort.com/ski-patrol/",
+   "checked": "2026-12-25"
   },
   "amden-arvenbuel": {
    "country": "CH",
@@ -1028,8 +1036,8 @@
    "phone": "(209) 753-2301 ext. 669",
    "tel": "+12097532301,669",
    "label": "Bear Valley Ski Patrol",
-   "source": "https://skimap.org/skimaps/view/45900",
-   "checked": "2026-11-24"
+   "source": "https://www.bearvalley.com/_files/ugd/93e5c3_52b21f7febd941d2a9ffc9fe51275f87.pdf",
+   "checked": "2026-12-25"
   },
   "beaver-creek-arrowhead-mountain": {
    "country": "US",
@@ -2303,7 +2311,11 @@
   },
   "grand-targhee": {
    "country": "US",
-   "checked": "2026-11-24"
+   "phone": "307-203-7627",
+   "tel": "+13072037627",
+   "label": "Grand Targhee Ski Patrol dispatch",
+   "source": "https://www.grandtarghee.com/mountain/mountain-info/mountain-safety",
+   "checked": "2026-12-25"
   },
   "grandeco-snow": {
    "country": "JP",
@@ -3457,11 +3469,19 @@
   },
   "loveland-basin": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "(303) 571-5580 ext. 134",
+   "tel": "+13035715580,134",
+   "label": "Loveland Ski Patrol",
+   "source": "https://skiloveland.com/plan-your-trip/safety/",
+   "checked": "2026-12-25"
   },
   "loveland-valley": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "(303) 571-5580 ext. 143",
+   "tel": "+13035715580,143",
+   "label": "Loveland Valley Ski Patrol",
+   "source": "https://skiloveland.com/plan-your-trip/safety/",
+   "checked": "2026-12-25"
   },
   "lus-la-jarjatte": {
    "country": "FR",

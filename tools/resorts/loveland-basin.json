@@ -68,5 +68,11 @@
    "hike"
   ]
  ],
- "links_notes": "Ridge terrain along the Continental Divide (2025 trail map, skimap.org 35275): reached from the top of Lift 9 along the ridge through closure gates 1S-5S (Super Bowl, Wild Child, Porcupine Saddle) and 1N-5N (Velvet Hammer, Field of Dreams, Marmot, Rock Chutes; also served by the Ridge snowcat). Drawn as walks from the Lift 9 top."
+ "links_notes": "Ridge terrain along the Continental Divide (2025 trail map, skimap.org 35275): reached from the top of Lift 9 along the ridge through closure gates 1S-5S (Super Bowl, Wild Child, Porcupine Saddle) and 1N-5N (Velvet Hammer, Field of Dreams, Marmot, Rock Chutes; also served by the Ridge snowcat). Drawn as walks from the Lift 9 top.",
+ "way_tags": {
+  "17024021": {
+   "aerialway:duration": "2.39"
+  }
+ },
+ "way_tags_note": "The resort's trail report calls Chet's Dream a high-speed quad (skiloveland.com, read 2026-12-25). The report gives no ride time, so the time is the length at the normal speed of a fast chair (5 m/s)."
 }
