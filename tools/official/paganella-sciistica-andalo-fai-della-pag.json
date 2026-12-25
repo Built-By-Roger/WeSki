@@ -30,7 +30,10 @@
   "Gaggia": 1,
   "Meriz": 1,
   "Pradel": 2,
-  "Cerbiatto": 1
+  "Cerbiatto": 1,
+  "Raccordo Conca d'Argento": 2,
+  "Skiweg Dosso Larici": 2,
+  "Skiweg Nuvola Rossa": 2
  },
  "scheme": "colour",
  "lifts": [
@@ -65,9 +68,81 @@
    "source": "Paganella's live slopes page (paganella.net/en/live/ski-slopes): slope S Gaggia, 1333 to 1030 m, blue icon",
    "date": "2026-12-22",
    "method": "typed list, unique name, and the same heights as our two pieces (1332 to 1033 m); OpenStreetMap has it red"
+  },
+  {
+   "run": "Raccordo Conca d'Argento (was part of Skiweg conca d'argento)",
+   "from": 1,
+   "to": 2,
+   "way": "20091097052",
+   "source": "the resort's Ski Map 2026/27 (PDF https://www.paganella.net/files/getbyid/3061, made 2026-11-27, linked from https://www.paganella.net/it/live/ski-map) with its printed list, and its slope list (https://www.paganella.net/it/live/piste-da-sci), read 2026-12-25",
+   "date": "2026-12-25",
+   "method": "O1 is red on the map and on both lists"
+  },
+  {
+   "run": "piece along the summit",
+   "from": 0,
+   "to": 2,
+   "way": "1102565722",
+   "source": "the resort's Ski Map 2026/27 (PDF https://www.paganella.net/files/getbyid/3061, made 2026-11-27, linked from https://www.paganella.net/it/live/ski-map) with its printed list, and its slope list (https://www.paganella.net/it/live/piste-da-sci), read 2026-12-25",
+   "date": "2026-12-25",
+   "method": "drawn red"
+  },
+  {
+   "run": "Jana Granda (first 200 m)",
+   "from": 1,
+   "to": 2,
+   "way": "1096693250",
+   "source": "the resort's Ski Map 2026/27 (PDF https://www.paganella.net/files/getbyid/3061, made 2026-11-27, linked from https://www.paganella.net/it/live/ski-map) with its printed list, and its slope list (https://www.paganella.net/it/live/piste-da-sci), read 2026-12-25",
+   "date": "2026-12-25",
+   "method": "drawn red"
+  },
+  {
+   "run": "piece at the lower station of chair 2",
+   "from": 1,
+   "to": 2,
+   "way": "1076017466",
+   "source": "the resort's Ski Map 2026/27 (PDF https://www.paganella.net/files/getbyid/3061, made 2026-11-27, linked from https://www.paganella.net/it/live/ski-map) with its printed list, and its slope list (https://www.paganella.net/it/live/piste-da-sci), read 2026-12-25",
+   "date": "2026-12-25",
+   "method": "drawn red"
+  },
+  {
+   "run": "piece at the lower station of chair 2",
+   "from": 1,
+   "to": 2,
+   "way": "1082473164",
+   "source": "the resort's Ski Map 2026/27 (PDF https://www.paganella.net/files/getbyid/3061, made 2026-11-27, linked from https://www.paganella.net/it/live/ski-map) with its printed list, and its slope list (https://www.paganella.net/it/live/piste-da-sci), read 2026-12-25",
+   "date": "2026-12-25",
+   "method": "drawn red"
+  },
+  {
+   "run": "piece from the top of the Baby Express",
+   "from": 2,
+   "to": 1,
+   "way": "1252972367",
+   "source": "the resort's Ski Map 2026/27 (PDF https://www.paganella.net/files/getbyid/3061, made 2026-11-27, linked from https://www.paganella.net/it/live/ski-map) with its printed list, and its slope list (https://www.paganella.net/it/live/piste-da-sci), read 2026-12-25",
+   "date": "2026-12-25",
+   "method": "drawn blue; the lift list says the Baby Express serves Gaggia and Laghet, both blue; steepest 30 m 30 degrees on 30 m height data",
+   "first_read_by": "AI reader (checking session)",
+   "second_read": {
+    "by": "a second AI reader (given only the picture)",
+    "date": "2026-12-25",
+    "result": "a short blue line from the top of lift 4 to K (sure)"
+   }
   }
  ],
  "lifts_explained": {
   "S. Antonio": "on the map as Sant'Antonio"
- }
+ },
+ "way_ratings": {
+  "91097052": 1,
+  "20091097052": 2,
+  "40091097052": 1,
+  "1102565722": 2,
+  "1096693250": 2,
+  "1076017466": 2,
+  "1082473164": 2,
+  "1252972367": 1,
+  "1252972982": 1
+ },
+ "way_ratings_note": "2026-12-25, from the resort's Ski Map 2026/27 (PDF https://www.paganella.net/files/getbyid/3061, made 2026-11-27, linked from https://www.paganella.net/it/live/ski-map) with its printed list, and its slope list (https://www.paganella.net/it/live/piste-da-sci), read 2026-12-25: O1 is red; the line along the summit between V, D and G, the start of N, and the loops at the lower station of chair 2 are drawn red; the loop from the top of chair 9 to P and the line from the top of the Baby Express to K are drawn blue, so no guess marks. A second AI reader, given only the pictures, reads O1, the loops at chair 2 and both blue lines the same (sure)"
 }
