@@ -89,4 +89,5 @@ Row 62 is done by ne2.
 - **Alpe d'Huez:** about 115 names; differs only at La Fuma and Cristallière (above).
 - **Super-Besse:** the resort's two maps; agrees with all 63 runs.
 - **Pra-Loup:** the resort's 2026-27 map (PDF from praloup.ski); all names read agree. Sestrière is printed twice, green in the beginner area and blue below.
-- Not started: Orcières, Arêches, Pebble Creek, Nozawa, Blue Mountain (Pennsylvania), Canaan.
+- **Pebble Creek** (55 runs), **Blue Mountain, Pennsylvania** (39) and **Nozawa Onsen** (43): the resorts' own maps; all agree.
+- Not started: Orcières, Arêches, Canaan (its list shows the runs again from 26 December).
