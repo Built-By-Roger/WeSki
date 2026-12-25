@@ -155,5 +155,14 @@
  ],
  "skip_pois": [
   "Taos Ski Valley Fire Kachina Substation #2"
- ]
+ ],
+ "way_tags": {
+  "53215268": {
+   "aerialway:duration": "5:10"
+  },
+  "53215428": {
+   "aerialway:duration": "4:24"
+  }
+ },
+ "way_tags_note": "2026-12-25, from the resort's own press releases: the high-speed quad of 2018 from the main base (Lift 1) takes 'just over five minutes' (20 August 2018); Lift 4 was replaced with a high-speed detachable quad in summer 2023 (2023 release 'Taos Ski Valley Previews Winter 24 Season'), no ride time given, so 5 m/s over 1,321 m."
 }

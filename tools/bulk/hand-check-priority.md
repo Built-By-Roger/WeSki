@@ -1395,11 +1395,11 @@ Ratings, joins, lifts, missing and doubled runs and two-way lifts, each against 
 
 | # | Mountain | Runs | Lifts | Result |
 | --- | --- | --- | --- | --- |
-| 1 | Sun Valley - Bald Mountain (`sun-valley-bald-mountain`) | 101 | 12 | 2026-12-25: copy b270467cc5f9 (base 1d9d5acc0b2a): 2 runs one level easier (list, map and second reader), 3 ride times, 1 run out of bounds hidden, patrol number; row 929 |
-| 2 | Snowbasin (`snowbasin`) | 138 | 13 | to do |
-| 3 | Brighton (`brighton`) | 63 | 8 | to do |
-| 4 | Mt. Bachelor (`mt-bachelor`) | 106 | 15 | to do |
-| 5 | Taos Ski Valley (`taos-valley`) | 111 | 14 | to do |
+| 1 | Sun Valley - Bald Mountain (`sun-valley-bald-mountain`) | 101 | 12 | 2026-12-25: copy f631c8f47520 (base 1d9d5acc0b2a): 2 runs one level easier (list, map and second reader), 3 ride times, 1 run out of bounds hidden, patrol number; row 929 |
+| 2 | Snowbasin (`snowbasin`) | 138 | 13 | 2026-12-25: levels agree with today's list (139 entries); 2 ride times; patrol number; copy e3b1c014e117 (base 4cba2b34d62b) |
+| 3 | Brighton (`brighton`) | 63 | 8 | 2026-12-25: levels agree with today's list (82 entries); nothing to change; no readable patrol number |
+| 4 | Mt. Bachelor (`mt-bachelor`) | 106 | 15 | 2026-12-25: levels agree with today's list (181 entries); 2 ride times; patrol number; copy 61159f92617b (base 7175c040ec2d) |
+| 5 | Taos Ski Valley (`taos-valley`) | 111 | 14 | 2026-12-25: levels agree with today's list; 2 ride times; patrol number right already; copy ec04fa6c0e1c (base 18674caead94) |
 | 6 | Sun Peaks (`sun-peaks`) | 175 | 13 | to do |
 | 7 | Kicking Horse (`kicking-horse`) | 58 | 5 | to do |
 | 8 | Fernie Alpine (`fernie-alpine`) | 133 | 10 | to do |

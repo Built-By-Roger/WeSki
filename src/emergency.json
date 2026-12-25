@@ -3935,7 +3935,11 @@
   },
   "mt-bachelor": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "541-693-0911",
+   "tel": "+15416930911",
+   "label": "Mt. Bachelor Ski Patrol Dispatch",
+   "source": "https://www.mtbachelor.com/culture/community/contact-us/",
+   "checked": "2026-12-25"
   },
   "mt-baker": {
    "country": "US",
@@ -5437,7 +5441,11 @@
   },
   "snowbasin": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "801-620-1017",
+   "tel": "+18016201017",
+   "label": "Snowbasin Ski Patrol Dispatch",
+   "source": "https://www.snowbasin.com/the-mountain/mountain-safety/",
+   "checked": "2026-12-25"
   },
   "snowcruse-onze": {
    "country": "JP",
