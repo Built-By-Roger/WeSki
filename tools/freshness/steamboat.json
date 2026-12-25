@@ -32,8 +32,8 @@
   "source": "naip"
  },
  "hand_check": {
-  "date": "2026-12-24",
-  "note": "live map: runs, ratings against the trail report, lifts, lifts both ways, joins and places; the resort's trail map page refuses automated readers"
+  "date": "2026-12-25",
+  "note": "live map: runs, ratings against the trail report, lifts, lifts both ways, joins and places; the resort's trail map page refuses automated readers; again 2026-12-25 (#837): feed, joins, lifts, patrol number"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

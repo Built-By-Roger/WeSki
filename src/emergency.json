@@ -1226,7 +1226,11 @@
   },
   "blue-mountain-ontario": {
    "country": "CA",
-   "checked": "2026-11-23"
+   "phone": "705-445-0231 ext. 52900",
+   "tel": "+17054450231,52900",
+   "label": "Blue Mountain Resort Dispatch (sends ski patrol)",
+   "source": "https://www.bluemountain.ca/about-us/safety",
+   "checked": "2026-12-25"
   },
   "blue-mountain-pennsylvania": {
    "country": "US",
@@ -3560,7 +3564,7 @@
    "tel": "+17609340611",
    "label": "Mammoth on-hill emergency line",
    "source": "https://www.mammothmountain.com/on-the-mountain/safety",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "manganui": {
    "country": "NZ",
@@ -5531,7 +5535,7 @@
    "tel": "+18015365753",
    "label": "Solitude Ski Patrol (emergency only)",
    "source": "https://www.solitudemountain.com/mountain-and-village/mountain-information/mountain-safety",
-   "checked": "2026-11-23"
+   "checked": "2026-12-25"
   },
   "sollereck": {
    "country": "DE",
@@ -5747,8 +5751,8 @@
    "phone": "802-583-6567",
    "tel": "+18025836567",
    "label": "Sugarbush Ski Patrol dispatch",
-   "source": "https://www.sugarbush.com/about-us/safety-and-conduct",
-   "checked": "2026-11-23"
+   "source": "https://www.sugarbush.com/mountain/safety-and-conduct",
+   "checked": "2026-12-25"
   },
   "sugarloaf": {
    "country": "US",
@@ -6423,7 +6427,7 @@
    "tel": "+19707261480",
    "label": "Winter Park Ski Patrol",
    "source": "https://www.winterparkresort.com/the-mountain/safety-and-conduct",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "wintergreen": {
    "country": "US",
