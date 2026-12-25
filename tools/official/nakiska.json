@@ -167,6 +167,15 @@
    "source": "https://skinakiska.com/conditions/grooming-report/ (4 Lower Homesteader, blue square), against the 2026 trail map's printed list (4, green circle)",
    "date": "2026-12-22",
    "method": "typed difficulty on the resort's report; the two resort sources disagree, so the harder is kept"
+  },
+  {
+   "run": "Silver Glades",
+   "way": "1561934378",
+   "from": 1,
+   "to": 2,
+   "source": "not on the resort's 2026 map, its printed list or its open runs report; the resort's own named glades are black",
+   "date": "2026-12-25",
+   "method": "a guess, made harder only: not drawn by the resort"
   }
  ],
  "lifts_source": "the 2026 trail map (3 high-speed quads, 1 double chair and 2 magic carpets, drawn and named Gold, Silver, Olympic, Bronze)",
@@ -179,5 +188,12 @@
   "Upper Elbow": "22, blue, marked with an asterisk on the 2026 map; not in OpenStreetMap",
   "Lower Elbow": "38, blue, marked with an asterisk on the 2026 map; not in OpenStreetMap"
  },
- "left_untraced_note": "Three listed runs with no line in OpenStreetMap; placing them from the drawn map alone is left for a later pass (owner item)."
+ "left_untraced_note": "Three listed runs with no line in OpenStreetMap; placing them from the drawn map alone is left for a later pass (owner item).",
+ "way_ratings": {
+  "1561934378": 2
+ },
+ "way_ratings_note": "2026-12-25: Silver Glades 1561934378 (837 m, a glade marked backcountry in OpenStreetMap, blue there) is on neither the resort's 2026 map and its printed list (read by two readers, the second without knowing our list) nor its open runs report of 2026-12-25. The resort's own glades of this kind (Monster Glades) carry a black diamond, so it is shown black, as a guess.",
+ "unconfirmed": {
+  "1561934378": "not printed on the resort's map or list; the report names only runs open that day, so it is not a second source for hiding it"
+ }
 }

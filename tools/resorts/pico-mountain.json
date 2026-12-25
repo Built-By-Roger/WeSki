@@ -63,5 +63,16 @@
    ]
   }
  ],
- "extra_note": "2026-12-20 (#487): Upper K.A. Glades (black glade on the resort's 2026 trail map, skimap.org map 45638) is not in OpenStreetMap; drawn by hand, approximate, down the middle of the tree island between Upper Sunset 71 and Upper K.A. on the NAIP aerial photo, from the top of Sunset 71 to the Forty Niner traverse, as the map places it."
+ "extra_note": "2026-12-20 (#487): Upper K.A. Glades (black glade on the resort's 2026 trail map, skimap.org map 45638) is not in OpenStreetMap; drawn by hand, approximate, down the middle of the tree island between Upper Sunset 71 and Upper K.A. on the NAIP aerial photo, from the top of Sunset 71 to the Forty Niner traverse, as the map places it.",
+ "split_ways": {
+  "273715148": [
+   [
+    -72.834578,
+    43.641068
+   ],
+   "",
+   ""
+  ]
+ },
+ "split_ways_note": "2026-12-25 (#837): the resort's 2026-27 trail map draws the first piece of Sunset 71, from Forty-Niner down to the first crossing (61 m), black and the rest blue; cut at that crossing."
 }

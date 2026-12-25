@@ -1,10 +1,10 @@
 {
- "source": "Saddleback 2024/2025 trail map (saddlebackmaine.com, 'Trails & Designations' list), read by hand",
+ "source": "Saddleback 2024/2025 trail map (saddlebackmaine.com, 'Trails & Designations' list), read by hand; read again 2026-12-25 against the 2026-27 map: every listed level the same",
  "fetched": "2026-11-17",
  "runs": {
   "America": 1,
   "Bea Wee Pass": 1,
-  "Black Beauty": 2,
+  "Black Beauty": 3,
   "Blue Devil": 1,
   "Candlestick Maker": 0,
   "Casablanca Glades": 3,
@@ -15,7 +15,7 @@
   "Dusty Miller": 0,
   "Family Secret": 2,
   "Firefly": 2,
-  "Frostbite": 2,
+  "Frostbite": 3,
   "Gee Whiz": 0,
   "Gnat": 0,
   "Golden Smelt": 2,
@@ -83,6 +83,22 @@
   "Molly Chunkamunk Moving Carpet": "new beginner carpet; not in OpenStreetMap (checked 2026-11-22); position unknown: add as extra_lifts when found"
  },
  "changes": [
+  {
+   "run": "Black Beauty",
+   "from": 2,
+   "to": 3,
+   "source": "Saddleback 2026-27 trail map (the resort's PDF, saddlebackmaine.com): 'Black Beauty Headwall' carries two diamonds, the rest of the run one; one line in ours, so the harder one. The run list names no headwall here. A second reader saw the same",
+   "date": "2026-12-25",
+   "method": "map"
+  },
+  {
+   "run": "Frostbite",
+   "from": 2,
+   "to": 3,
+   "source": "Saddleback 2026-27 trail map (the resort's PDF, saddlebackmaine.com): 'Frostbite Headwall' carries two diamonds, the rest of the run one; one line in ours, so the harder one. The run list names no headwall here. A second reader saw the same",
+   "date": "2026-12-25",
+   "method": "map"
+  },
   {
    "run": "Supervisor",
    "from": 2,
