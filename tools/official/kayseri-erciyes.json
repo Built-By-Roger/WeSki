@@ -44,7 +44,7 @@
   "19b": 1
  },
  "scheme": "colour",
- "runs_note": "All pistes on the resort's table have the colour of the earlier read except two, held at the map's harder colour until a second read: 13a (table Kolay, blue; earlier read and map red) and 3 (table Kolay, blue; the map's '3' is red and is left out of this list so it keeps its colour). Listed on the table but not on the map: 1a, 1b, 3a, 4, 11a (training), 15b, 15c, 16b, 16c",
+ "runs_note": "All pistes on the resort's table have the colour of the earlier read except two, held at the map's harder colour until a second read: 13a (table Kolay, blue; earlier read and map red) and 3 (table Kolay, blue; the map's '3' is red and is left out of this list so it keeps its colour). Listed on the table but not on the map: 1a, 3a, 4, 11a (training), 15b, 15c, 16b, 16c. 2026-12-25: the map now on the resort's site draws 3 blue and 3a red. The piece named 3 on our map (602264107) could be either (the second AI reader is unsure, the length fits 3a), so it stays red",
  "lifts": [
   "Lifos Gondol",
   "Karakulak",
@@ -61,5 +61,27 @@
   "Kartın",
   "Tekir Gondol"
  ],
- "lifts_source": "the same page's lift table (MEKANİK TESİSLER); five conveyor belts (Yürüyen Bantlar) are listed separately"
+ "lifts_source": "the same page's lift table (MEKANİK TESİSLER); five conveyor belts (Yürüyen Bantlar) are listed separately",
+ "way_ratings": {
+  "602264099": 3,
+  "20602264099": 2
+ },
+ "way_ratings_note": "2026-12-25: below the bottom station of the lift Hitit the run is 1b, red (Orta, 2673 m, 2429-2088 m) in the table and on the map; steepest 30 m 23 degrees; a second AI reader, given only the pictures, reads 1b red (sure)",
+ "changes": [
+  {
+   "run": "1b (lower part of 1)",
+   "from": 3,
+   "to": 2,
+   "way": "20602264099",
+   "source": "the resort's own piste map (kayserierciyes.com.tr/kayak-haritasi) and piste table (kayserierciyes.com.tr/mekanik-tesisler-ve-pistler), read 2026-12-25",
+   "date": "2026-12-25",
+   "method": "the table and the map both give 1b red; it was drawn as part of 1",
+   "first_read_by": "AI reader (checking session)",
+   "second_read": {
+    "by": "a second AI reader (given only the picture)",
+    "date": "2026-12-25",
+    "result": "1b, red line and disc (sure)"
+   }
+  }
+ ]
 }

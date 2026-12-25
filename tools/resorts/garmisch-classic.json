@@ -58,13 +58,49 @@
   {
    "name": "Längenfelder Abfahrt I",
    "pts": [
-    [11.061372, 47.448064],
-    [11.061965, 47.448059]
+    [
+     11.061372,
+     47.448064
+    ],
+    [
+     11.061965,
+     47.448059
+    ]
    ],
    "why": "45 m between ways 23940435 and 62090705: the resort's plan draws run 17 without a break (read 2026-12-23). Leave out if OpenStreetMap has the piece"
   }
  ],
- "keep_traced": ["Längenfelder Abfahrt I"],
- "two_way_lifts": ["23948552", "23948605", "23948696", "24952444"],
- "two_way_lifts_note": "zugspitze.de, price board winter 2026/2027: 'Berg- und Talfahrt, wahlweise mit Alpspitzbahn und Hochalmbahn oder Kreuzeckbahn', 'Hausbergbahn', for pedestrians; read 2026-12-24"
+ "keep_traced": [
+  "Längenfelder Abfahrt I"
+ ],
+ "two_way_lifts": [
+  "23948552",
+  "23948605",
+  "23948696",
+  "24952444"
+ ],
+ "two_way_lifts_note": "zugspitze.de, price board winter 2026/2027: 'Berg- und Talfahrt, wahlweise mit Alpspitzbahn und Hochalmbahn oder Kreuzeckbahn', 'Hausbergbahn', for pedestrians; read 2026-12-24",
+ "split_ways": {
+  "661170208": [
+   [
+    11.09574,
+    47.471269
+   ],
+   "Horn-Abfahrt",
+   "Horn-Abfahrt"
+  ]
+ },
+ "split_ways_note": "2026-12-25: the Horn is black down to where ski route 3 joins it and drawn red below, on the operator's 'Pistenplan Garmisch-Classic mit Legende' (https://zugspitze.de/Downloads/%C3%9Cbersichtskarten/Pistenplan_Garmisch-Classic_Legende.pdf, made 2026-09-24), read 2026-12-25",
+ "way_names": {
+  "801869609": "Standard-Tonihütten Abfahrt",
+  "912172499": "Standard-Tonihütten Abfahrt",
+  "1020776803": "Standard-Tonihütten Abfahrt",
+  "438324247": "Oberer Skiweg"
+ },
+ "way_names_notes": {
+  "801869609": "the run drawn there on the operator's 'Pistenplan Garmisch-Classic mit Legende' (https://zugspitze.de/Downloads/%C3%9Cbersichtskarten/Pistenplan_Garmisch-Classic_Legende.pdf, made 2026-09-24), read 2026-12-25; names in OpenStreetMap's spelling",
+  "912172499": "the run drawn there on the operator's 'Pistenplan Garmisch-Classic mit Legende' (https://zugspitze.de/Downloads/%C3%9Cbersichtskarten/Pistenplan_Garmisch-Classic_Legende.pdf, made 2026-09-24), read 2026-12-25; names in OpenStreetMap's spelling",
+  "1020776803": "the run drawn there on the operator's 'Pistenplan Garmisch-Classic mit Legende' (https://zugspitze.de/Downloads/%C3%9Cbersichtskarten/Pistenplan_Garmisch-Classic_Legende.pdf, made 2026-09-24), read 2026-12-25; names in OpenStreetMap's spelling",
+  "438324247": "the run drawn there on the operator's 'Pistenplan Garmisch-Classic mit Legende' (https://zugspitze.de/Downloads/%C3%9Cbersichtskarten/Pistenplan_Garmisch-Classic_Legende.pdf, made 2026-09-24), read 2026-12-25; names in OpenStreetMap's spelling"
+ }
 }
