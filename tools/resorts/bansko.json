@@ -32,7 +32,26 @@
   "605934727": "Ski Road 1",
   "945029796": "Ski Road 1",
   "1590029476": "Ski Road 1a",
-  "28022050": "Ski Road 1a"
+  "28022050": "Ski Road 1a",
+  "28013759": "Томба",
+  "20028013759": "Томба",
+  "28013487": "Ръкав на Томба",
+  "1357212485": "Бъндерица",
+  "28014761": "Бъндерица",
+  "28013768": "Балканиада",
+  "28013760": "Тодорка",
+  "28014775": "Тодорка",
+  "28013764": "Преход към Тодорка",
+  "28013766": "Преход към Шилигарник 1",
+  "28013485": "Коларски",
+  "945029794": "Коларски",
+  "28013756": "Стара писта",
+  "28015025": "Чалин Валог 1",
+  "911566852": "Чалин Валог 1",
+  "28015243": "Чалин Валог 1",
+  "28007937": "Чалин Валог 2",
+  "911566851": "Чалин Валог 2",
+  "28013755": "Шилигарник 2"
  },
  "osm_bbox": [
   23.4312,
@@ -58,5 +77,61 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "split_ways": {
+  "28013759": [
+   [
+    23.438794,
+    41.77274
+   ],
+   "Томба",
+   "Томба"
+  ]
+ },
+ "split_ways_note": "2026-12-25: 9 Томба is drawn red on the resort's own ski map (banskoski.com/bg/map, a drawing inside the page) read 2026-12-25 from the top of the lift Бъндерица 1 to the place where the link from 6 Тодорка comes in, and black below",
+ "way_names_notes": {
+  "28013759": "the run drawn there on the resort's own ski map (banskoski.com/bg/map, a drawing inside the page) read 2026-12-25, with the name from its list",
+  "20028013759": "the run drawn there on the resort's own ski map (banskoski.com/bg/map, a drawing inside the page) read 2026-12-25, with the name from its list",
+  "28013487": "the run drawn there on the resort's own ski map (banskoski.com/bg/map, a drawing inside the page) read 2026-12-25, with the name from its list",
+  "1357212485": "the run drawn there on the resort's own ski map (banskoski.com/bg/map, a drawing inside the page) read 2026-12-25, with the name from its list",
+  "28014761": "the run drawn there on the resort's own ski map (banskoski.com/bg/map, a drawing inside the page) read 2026-12-25, with the name from its list",
+  "28013768": "the run drawn there on the resort's own ski map (banskoski.com/bg/map, a drawing inside the page) read 2026-12-25, with the name from its list",
+  "28013760": "the run drawn there on the resort's own ski map (banskoski.com/bg/map, a drawing inside the page) read 2026-12-25, with the name from its list",
+  "28014775": "the run drawn there on the resort's own ski map (banskoski.com/bg/map, a drawing inside the page) read 2026-12-25, with the name from its list",
+  "28013764": "the run drawn there on the resort's own ski map (banskoski.com/bg/map, a drawing inside the page) read 2026-12-25, with the name from its list",
+  "28013766": "the run drawn there on the resort's own ski map (banskoski.com/bg/map, a drawing inside the page) read 2026-12-25, with the name from its list",
+  "28013485": "the run drawn there on the resort's own ski map (banskoski.com/bg/map, a drawing inside the page) read 2026-12-25, with the name from its list",
+  "945029794": "the run drawn there on the resort's own ski map (banskoski.com/bg/map, a drawing inside the page) read 2026-12-25, with the name from its list",
+  "28013756": "the run drawn there on the resort's own ski map (banskoski.com/bg/map, a drawing inside the page) read 2026-12-25, with the name from its list",
+  "28015025": "the run drawn there on the resort's own ski map (banskoski.com/bg/map, a drawing inside the page) read 2026-12-25, with the name from its list",
+  "911566852": "the run drawn there on the resort's own ski map (banskoski.com/bg/map, a drawing inside the page) read 2026-12-25, with the name from its list",
+  "28015243": "the run drawn there on the resort's own ski map (banskoski.com/bg/map, a drawing inside the page) read 2026-12-25, with the name from its list",
+  "28007937": "the run drawn there on the resort's own ski map (banskoski.com/bg/map, a drawing inside the page) read 2026-12-25, with the name from its list",
+  "911566851": "the run drawn there on the resort's own ski map (banskoski.com/bg/map, a drawing inside the page) read 2026-12-25, with the name from its list",
+  "28013755": "the run drawn there on the resort's own ski map (banskoski.com/bg/map, a drawing inside the page) read 2026-12-25, with the name from its list"
+ },
+ "way_tags": {
+  "28006097": {
+   "aerialway:occupancy": "6"
+  },
+  "28006103": {
+   "aerialway:occupancy": "6"
+  },
+  "28006098": {
+   "aerialway:occupancy": "4"
+  },
+  "28006101": {
+   "aerialway:occupancy": "4"
+  },
+  "207990828": {
+   "aerialway:occupancy": "4"
+  },
+  "28006099": {
+   "aerialway:occupancy": "4"
+  },
+  "28006100": {
+   "aerialway:occupancy": "4"
+  }
+ },
+ "way_tags_note": "seats from the resort's lift table (banskoski.com/bg/page/lifts-and-ski-slopes, read 2026-12-25)"
 }
