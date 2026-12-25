@@ -6,18 +6,26 @@ and "not known" stay apart. A chair was made faster only on the resort's own wor
 ("express", TSD, 高速) or OpenStreetMap's own detachable mark, never from its number of seats. "No word" does not mean the chair
 is slow. The exact wording and chairs are in each mountain's `way_tags_note`.
 
-A chair stays slow on purpose (config "no", rows 932 to 940 and 981 to 986 of `rebuild-queue.md`) where the fast time would lead
+A chair stays slow on purpose (config "no", rows 932 to 940, 981 to 986 and 987 to 989 of `rebuild-queue.md`) where the fast time would lead
 skiers over more ground above their level, or make trips much longer for nothing. Counted for every changed map: trips from each
 lift's top to every other lift's foot and from each lift's foot to every other lift's top, at all levels, with today's router
 and with v.1.3.0. One trip with more was accepted: Le Grand Massif, foot of Gron to top of Feulatière, 77 m more of the red
 Cascades on 10 km. A few trips that get longer without less hard ground were accepted too: Alpe Cermis (3, up to 8.4 min),
-Shuttleberg (2, 7.2), La Molina (3, 6.6) and Vars-Risoul (2, 8.5).
+Shuttleberg (2, 7.2), La Molina (3, 6.6), Vars-Risoul (2, 8.5) and Les 7 Laux (1, 13.6).
 
-## Made faster (59)
+The ride times corrected on 24 December (`g-time`, 49 maps) were counted again the same way. Two were accepted: Obertauern, 7 green
+trips from the foot of the Schönalmbahn with 34 m of red instead of about 2.3 km on foot, and Hemsedal, 1 blue trip with 40 m of red
+(the old way used a chair that took 4 seconds).
+
+The 30 biggest mountains without a word were looked at a second time the same evening, also in map legends, lift tables and lift
+pages: eight more were made faster, and four more turned out to be fixed (Folgaria, La Rosière, Valmorel, Catedral's Lenga).
+
+## Made faster (67)
 
 | Mountain | What it rests on | Chairs of the list left as they were |
 | --- | --- | --- |
 | `alpe-cermis` | https://www.alpecermis.it/inverno/impianti-e-piste-in-inverno/ | none |
+| `alpe-d-huez-grand-domaine` | https://explore.alpedhuez.com/en/ski-lifts/chalvet | Lièvre Blanc, Herpie (the same site gives the times we have), Vallonet (its page is gone) |
 | `alpe-lusia` | https://www.alpelusia.it/it/inverno/impianti | none |
 | `aussois` | https://bulletinv3.lumiplan.pro/bulletin.php?station=aussois&lang=fr | none |
 | `balme-vallorcine` | https://bulletinv3.lumiplan.pro/bulletin.php?station=chamonix&lang=fr | none |
@@ -25,6 +33,7 @@ Shuttleberg (2, 7.2), La Molina (3, 6.6) and Vars-Risoul (2, 8.5).
 | `branas` | https://www.branas.se/skidakning-i-branas/backar-och-vader/ | Medvinden |
 | `brevent-flegere-chamonix` | https://bulletinv3.lumiplan.pro/bulletin.php?station=chamonix&lang=fr | Parsa |
 | `campiglio-dolomiti-di-brenta` | https://www.ski.it/it/live/impianti-aperti | Malga Cioca - Zapel |
+| `center-kopaonik` | https://www.skijalistasrbije.rs/sr/mapa-skijalista-kopaonik (ride times; Mali karaman and three others are slower than we showed) | none |
 | `chateraise-valley-koumi` | https://koumi.chateraiseski.jp/trails/ | none |
 | `espace-diamant` | https://bulletinv3.lumiplan.pro/bulletin.php?station=espace-diamant&lang=fr | Manant, Carrets, Lachat, Jorets, Chozal, Ban Rouge |
 | `estacio-d-esqui-baqueira-beret` | the name only ("express", TSD or 高速) | none |
@@ -39,6 +48,7 @@ Shuttleberg (2, 7.2), La Molina (3, 6.6) and Vars-Risoul (2, 8.5).
 | `idre-himmelfjall` | the name only ("express", TSD or 高速) | none |
 | `isola-2000` | https://bulletinv3.lumiplan.pro/bulletin.php?station=isola-2000&lang=fr | Méné |
 | `jarvsobacken` | the name only ("express", TSD or 高速) | none |
+| `jasna-low-tatras` | https://www.jasna.sk/fileadmin/resort_upload/jasna/Mapy_a_prevadzka/trate_a_zariadenia_jasna.pdf | Koliesko - Luková |
 | `kitzski` | https://www.kitzski.at/en/service-info/company-info/bergbahn-ag-kitzbuehel-chronicle.html; OpenStreetMap's detachable mark | Brunn, Hanglalm, Bärenbadkogel II, Hartkaser, Talsen, Steinbergkogel, Sonnenrast, Bärenbadkogel I, Brunelle |
 | `klappen` | https://www.klappen.se/skidakning/backar-och-liftar/ | none |
 | `la-clusaz` | https://bulletinv3.lumiplan.pro/bulletin.php?station=la-clusaz&lang=fr; 2 kept slow on purpose | Tête de Cabeau, Belvédère, Aiguille, Col de Balme |
@@ -48,6 +58,7 @@ Shuttleberg (2, 7.2), La Molina (3, 6.6) and Vars-Risoul (2, 8.5).
 | `le-lioran` | https://bulletinv3.lumiplan.pro/bulletin.php?station=le-lioran&lang=fr | none |
 | `le-sauze-1400-le-super-sauze-1700` | https://bulletinv3.lumiplan.pro/bulletin.php?station=sauze&lang=fr | Sauze |
 | `lelex` | https://bulletinv3.lumiplan.pro/bulletin.php?station=monts-jura&lang=fr | none |
+| `les-7-laux` | https://www.les7laux.com/app/uploads/les-sept-laux/2022/09/H22-PlanDesPistes_web.pdf | Lac, Pincerie |
 | `les-angles-els-angles` | https://bulletinv3.lumiplan.pro/bulletin.php?station=les-angles&lang=fr | none |
 | `les-grands-montets` | https://bulletinv3.lumiplan.pro/bulletin.php?station=chamonix&lang=fr | none |
 | `les-karellis` | OpenStreetMap's detachable mark | Arpons, Plan du Four |
@@ -55,12 +66,15 @@ Shuttleberg (2, 7.2), La Molina (3, 6.6) and Vars-Risoul (2, 8.5).
 | `mijoux-la-faucille` | https://bulletinv3.lumiplan.pro/bulletin.php?station=monts-jura&lang=fr | none |
 | `minowa` | https://www.inawashiro-minowa.com/gelande/ | none |
 | `myoko-suginohara` | the name only ("express", TSD or 高速) | none |
+| `nassfeld-mokrine` | https://www.nassfeld.at/de/Service/Live-aus-der-Region/News | Rudnigsattelbahn, 6er Mössernbahn, Madritschen, Sonnleitn-4er-Sesselbahn, 6er-SB Garnitzen II "La Perla", 6er-SB Garnitzen I "La Prima" |
 | `nesfjellet-alpinsenter` | the name only ("express", TSD or 高速) | none |
 | `norefjell` | https://www.norefjell.com/skibakker | none |
 | `oberwiesenthal` | https://othal.de/ | none |
 | `orcieres-merlette` | https://www.orcieres.com/decouvrir/station/orcieres-se-transforme/ | Drouvet 1, Croze des Hommes, Drouvet 2, Estaris, Gnourou |
+| `pal-arinsal` | the resort's own map 2025-26 (sign D); 1 kept slow on purpose | Coll de la Botella, la Tossa |
 | `pamporovo` | OpenStreetMap's detachable mark | Arch. Peter Petrov - Snezhanka peak |
 | `pejo-3000` | https://www.skipejo.it/piste-e-impianti/impianti/ | Doss dei Cembri |
+| `peyragudes` | https://www.n-py.com/fr/peyragudes/bike-park; 1 kept slow on purpose | Lac Barbioules |
 | `piancavallo` | OpenStreetMap's detachable mark | Seggiovia Sauc |
 | `queyras-ceillac` | https://bulletinv3.lumiplan.pro/bulletin.php?station=queyras&lang=fr | none |
 | `riserva-bianca` | https://riservabianca.it/comprensorio, https://riservabianca.it/impianti-piste | Colle di Tenda, Cabanaira, Belvedere |
@@ -76,6 +90,7 @@ Shuttleberg (2, 7.2), La Molina (3, 6.6) and Vars-Risoul (2, 8.5).
 | `val-d-allos-le-seignus` | https://bulletinv3.lumiplan.pro/bulletin.php?station=seignus&lang=fr | none |
 | `val-thorens` | OpenStreetMap's detachable mark | Bouchet |
 | `valfrejus` | https://bulletinv3.lumiplan.pro/bulletin.php?station=valfrejus&lang=fr | none |
+| `zao-onsen` | https://zaoropeway.co.jp/winter/guide.php; 1 kept slow on purpose | 黒姫第２クワトロ, Onsen No. 2 Quad, 37 Onsen No. 4 Quad |
 
 ## Detachable, but all kept slow on purpose (8)
 
@@ -90,14 +105,13 @@ Shuttleberg (2, 7.2), La Molina (3, 6.6) and Vars-Risoul (2, 8.5).
 | `skeikampen` | the name or OpenStreetMap says detachable; 1 kept slow on purpose | none |
 | `trysil` | the name or OpenStreetMap says detachable; 4 kept slow on purpose | none |
 
-## Pages read, no word that the chair is detachable and no ride time (204)
+## Pages read, no word that the chair is detachable and no ride time (196)
 
 | Mountain | Read | Chairs of the list left as they were |
 | --- | --- | --- |
 | `365-imajo-365` | imajyo365.jp (2 pages) | Lift |
 | `47-hakuba-47` | hakuba47.co.jp (1 pages) | Quad Lift Line C |
 | `adelboden-lenk` | www.adelboden-lenk.ch (5 pages) | Aebi-Sillerenbühl, Boden-Chuenisbärgli |
-| `alpe-d-huez-grand-domaine` | skipass.alpedhuez.com, www.alpedhuez.com (8 pages) | Chalvet, Lièvre Blanc, Vallonet, Herpie |
 | `alta-badia` | www.altabadia.org (5 pages) | Cherz I |
 | `ancelle` | ancelleski.fr (1 pages) | Chatégré |
 | `antagnod` | monterosaski.eu, visitmonterosa.com (8 pages) | Antagnod - Pian Pera |
@@ -124,12 +138,11 @@ Shuttleberg (2, 7.2), La Molina (3, 6.6) and Vars-Risoul (2, 8.5).
 | `brentonico` | www.brentonicoski.com (5 pages) | Montagnola, Bucaneve |
 | `brixen-plose-plose-di-bressanone-brixen` | www.plose.org (5 pages) | Schönbodenbahn, Rossalm |
 | `bukowina` | bukovel.com (2 pages) | 12, 2R, 14, 15, 11, 13, 7 |
-| `center-kopaonik` | www.skijalistasrbije.rs (5 pages) | Sunčana dolina, Mali karaman |
 | `center-lavarone` | www.alpecimbra.it (5 pages) | Laghetto - Virgo Maria |
 | `center-stara-planina` | www.skijalistasrbije.rs (5 pages) | Babin zub, Konjarnik |
 | `cerkno` | www.hotel-cerkno.com (1 pages) | Počivalo, Brdo A, Lom |
 | `cerro-castor` | www.cerrocastor.com (5 pages) | Telesilla del Río, Telesilla del Filo, Telesilla Las Piedras |
-| `cerro-catedral` | catedralaltapatagonia.com (2 pages) | Punta Nevada, Nubes, Lenga |
+| `cerro-catedral` | catedralaltapatagonia.com: Lenga is "pinza fija" (fixed); no word on the other two | Punta Nevada, Nubes, Lenga |
 | `chaillol-chalhol` | www.champsaur-valgaudemar.com (3 pages) | Lauzière |
 | `chamrousse-isere-13e89a` | www.chamrousse.com (5 pages) | Amoureux, Bérangère, Gaboureaux, Écrin, Lacs Robert, Bachat-Bouloud, Casserousse |
 | `chapelco` | laspendientesski.com (1 pages) | Rancho Grande |
@@ -154,7 +167,7 @@ Shuttleberg (2, 7.2), La Molina (3, 6.6) and Vars-Risoul (2, 8.5).
 | `fanningberg` | www.fanningberg.info (5 pages) | Zirbenjet, Samson-Sesselbahn |
 | `fendels` | www.kaunertaler-gletscher.at (5 pages) | Sattelbodenbahn |
 | `filzmoos-neuberg` | www.filzmoos.at (2 pages) | 4SB Großberg, sixpack Mooslehen |
-| `folgaria-sciistica-folgaria` | www.alpecimbra.it (5 pages) | Malga Ortesino - Sommo Alto, Fondo Grande - Sommo Alto, Fondo Grande - Dosso Martinella |
+| `folgaria-sciistica-folgaria` | www.alpecimbra.it: its lift table gives the ride times we have and says "4 seats chairlift", not detachable | Malga Ortesino - Sommo Alto, Fondo Grande - Sommo Alto, Fondo Grande - Dosso Martinella |
 | `furano` | www.princehotels.com (1 pages) | Furano Downhill Swift No. 1, Kitanomine Swift No. 1 |
 | `galsterberg` | www.schladming-dachstein.at (5 pages) | Gipfelbahn Vorderkahr |
 | `geihoku-kokusai` | geihokukokusai.jp (1 pages) | Lift |
@@ -178,7 +191,6 @@ Shuttleberg (2, 7.2), La Molina (3, 6.6) and Vars-Risoul (2, 8.5).
 | `idre-fjall` | www.idrefjall.se (3 pages) | Väst 6:an, Nord 6:an, Ost 6:an |
 | `itoigawa-seaside-valley` | seasidevalley.com (2 pages) | Lift |
 | `iwappara` | iwa-ppara.com (5 pages) | 中央クワッドリフト, 山頂クワッドリフト |
-| `jasna-low-tatras` | www.jasna.sk (4 pages) | Srdiečko - Kosodrevina, Koliesko - Luková, Otupné - Luková, Záhradky - Rovná Hoľa, Lúčky - Vyhliadka |
 | `jeunesse-kurikoma` | www.jeunesse-ski.com (3 pages) | Lift |
 | `kals-matrei` | www.gg-resort.at (5 pages) | Cimaross, Figol, Blauspitz |
 | `kandatsu-kogen-kandatsu-kogen-suki-ba` | www.kandatsu.com (3 pages) | B Lift, C Lift, D lift |
@@ -193,17 +205,16 @@ Shuttleberg (2, 7.2), La Molina (3, 6.6) and Vars-Risoul (2, 8.5).
 | `kungsberget` | www.kungsberget.se (5 pages) | Kungs8:an |
 | `la-parva` | laparva.cl (1 pages) | 2 - Alpha, 1- Las Águilas |
 | `la-plagne` | ouvertures.la-plagne.com read; the page fills its list from a data service, no lift type in the text | Bécoin, Rossa, Colorado, Arpette, Dos Rond |
-| `la-rosiere` | www.espacesanbernardo.ski, www.larosiere.ski (6 pages) | Écudets, Petit Bois |
+| `la-rosiere` | www.larosiere.ski: map 2024-25 has both as plain "télésiège" (fixed); Petit Bois is a new chair on the same line since summer 2026, kind not said | Écudets, Petit Bois |
 | `lagorai` | www.skilagorai.it, www.brocon.it (6 pages) | Lift, Lift |
 | `las-lenas` | laslenas.com (3 pages) | Minerva II |
 | `latemar-dolomites` | www.latemar.it (4 pages) | Monte Agnello, Tresca, Gardonè - Passo Feudo, Absam - Maierl, Pala di Santa, Obereggen - Oberholz |
 | `le-chazelet` | chazelet.com (1 pages) | Signal |
 | `le-grand-bornand` | www.legrandbornand.com (5 pages) | Châtelet, Tolar |
-| `le-grand-domaine` | skipass.valmorel.com (4 pages) | Lauzière, Soleil Rouge, Roset |
+| `le-grand-domaine` | Valmorel's own map 2025-26: plain télésiège (fixed) | Lauzière, Soleil Rouge, Roset |
 | `le-revard` | forfaits.savoiegrandrevard.com (1 pages) | Ébats |
 | `lemelette` | www.lemelette.it (2 pages) | Busa Fonda - Meletta |
 | `lermoos-grubigstein` | www.bergbahnen-langes.at (5 pages) | GamsJet, Grubigalmbahn |
-| `les-7-laux` | www.les7laux.com (5 pages) | Chamois, Lac, Gypaète, Grand Cerf, Aigle, Oursière, Pincerie |
 | `les-monts-d-olmes` | www.montsdolmes.ski (1 pages) | Sources |
 | `madarao-kogen-mountain` | www.madarao.jp (1 pages) | Super Quad |
 | `malbun` | www.bergbahnen.li (5 pages) | Täli, Hochegg |
@@ -219,7 +230,6 @@ Shuttleberg (2, 7.2), La Molina (3, 6.6) and Vars-Risoul (2, 8.5).
 | `mount-hutt` | www.mthutt.co.nz (2 pages) | Summit Six Chair |
 | `muju-deogyusan-muju-deogyusan` | www.mdysresort.com (1 pages) | Liner, Chorus, Harmony |
 | `muntele-mic` | weski.ro (1 pages) | Vâlsanu |
-| `nassfeld-mokrine` | www.nassfeld.at (4 pages) | Rudnigsattelbahn, 6er Mössernbahn, Madritschen, Sonnleitn-4er-Sesselbahn, 6KSB Tressdorfer Alm, 6er-SB Garnitzen II "La Perla", 6er-SB Garnitzen I "La Prima" |
 | `nax-mont-noble` | naxmontnoble.ch (1 pages) | La Vachette, La Combe |
 | `nevis-range` | www.nevisrange.co.uk (4 pages) | Quad Chair |
 | `niederau-wildschonau` | www.wildschoenau.com (5 pages) | Lanerköpflbahn |
@@ -227,12 +237,10 @@ Shuttleberg (2, 7.2), La Molina (3, 6.6) and Vars-Risoul (2, 8.5).
 | `nozawa-onsen` | en.nozawaski.com (5 pages) | Uenotaira Quad, Paradise Four, Yamabiko Quad |
 | `obergurgl-hochgurgl` | www.gurgl.com (4 pages) | Top Wurmkoglbahn I, Große Karbahn, Top Wurmkoglbahn II |
 | `obersaxen` | www.obersaxen-mundaun.ch (5 pages) | Wali - Piz Sezner, Meierhof - Kartitscha, Misanenga-Untermatt, Triel - Hitzeggen, Vella - Triel, Cuolm Sura - Piz Mundaun |
-| `pal-arinsal` | www.palarinsal.com, palarinsal-2dmap.grandvaliraresorts.com, vallnord.com (3 pages) | Coll de la Botella, El Cubil, Setúria, les Fonts, la Tossa, Port Negre, la Serra II |
 | `park-snow-donovaly` | www.parksnow.sk (2 pages) | Telemix Nová hoľa |
 | `paseky-nad-jizerou` | www.skipaseky.cz (5 pages) | Paseky nad Jizerou |
 | `pelvoux-vallouise` | www.ski-pelvoux.com (4 pages) | Crête, Préron |
 | `perisher` | charlottepass.com.au (4 pages) | Ridge Quad Chair |
-| `peyragudes` | www.n-py.com (5 pages) | Privilège, Cap de Pales, Serre Doumenge, Sérias, Lac Barbioules |
 | `piani-di-bobbio-valtorta-skiarea` | pianidibobbio.com (4 pages) | Fortino, Camosci |
 | `poiana-brasov` | www.schipoianabrasov.ro (1 pages) | Ruia |
 | `postalm` | www.postalm.at (2 pages) | Gschlößlbahn |
@@ -293,7 +301,6 @@ Shuttleberg (2, 7.2), La Molina (3, 6.6) and Vars-Risoul (2, 8.5).
 | `wildhaus` | wildhaus.ch (5 pages) | Gamsalpbahn |
 | `wildkogel` | www.wildkogel-arena.at (5 pages) | Gensbichlalm, Ganzeralm, Frühmesser X-Press, Pfeifferköpfl |
 | `yunding-secret-garden` | www.secretgardenresorts.com (1 pages) | Life 22, 6索 |
-| `zao-onsen` | zaomountainresort.com (4 pages) | 大森クワトロ, 黒姫第１クワトロ, 黒姫第２クワトロ, Onsen No. 2 Quad, 37 Onsen No. 4 Quad |
 | `zauchensee-flachauwinkl` | www.zauchensee.at, ski.salzburgersportwelt.com (2 pages) | Highliner II, Gamskogelbahn I, Tauernkarbahn |
 | `zermatt` | www.matterhornparadise.ch/en/about/company/anlagenpark read: gives the ride time of the lifts on the Zermatt side, which ours already have; these seven are Cervinia's, and Cervinia's own page gives none | Motta, Bec Carré, Cretaz, Plan Maison, Pancheron, Fornet, Bontadini |
 | `zoblen-schattwald` | www.tannheimertal.com (5 pages) | Rohnenspitzbahn |

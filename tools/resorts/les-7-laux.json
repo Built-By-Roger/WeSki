@@ -54,5 +54,7 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_tags": {"31670628": {"aerialway:detachable": "yes"}, "31669319": {"aerialway:detachable": "yes"}, "323777068": {"aerialway:duration": "6"}, "23020372": {"aerialway:detachable": "yes"}, "4814127": {"aerialway:detachable": "yes"}, "4776074": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Oursière, Aigle, Gypaète, Chamois and Bouquetins are TSD and Grand Cerf a TSCD in the legend of the resort's own piste map (https://www.les7laux.com/app/uploads/les-sept-laux/2022/09/H22-PlanDesPistes_web.pdf, read 2026-12-25); Gypaète 'in just 6 minutes' on its page. Eterlou, Pincerie and Lac are TS (fixed) there and stay"
 }
