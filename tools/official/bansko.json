@@ -4,18 +4,24 @@
  "scheme": "colour",
  "runs": {
   "Коларски": 1,
-  "Banderitza": 2,
+  "Бъндерица": 2,
   "Плато 1": 1,
   "Балканиада": 2,
   "Тодорка": 2,
-  "Старата писта": 2,
+  "Стара писта": 2,
   "Юлен": 2,
-  "Алберто Томба": 3,
+  "Томба": 3,
   "Шилигарник 2": 1,
   "Плато 2": 2,
   "Стражите": 2,
   "Църна могила": 2,
-  "Chalin Valog 1": 2
+  "Чалин Валог 1": 2,
+  "Преход към Тодорка": 2,
+  "Шилигарник 1": 1,
+  "Преход към Шилигарник 2": 1,
+  "Преход към Шилигарник 1": 1,
+  "Ръкав на Томба": 3,
+  "Чалин Валог 2": 2
  },
  "lifts": [
   "Bansko-Chalin Valog",
@@ -45,7 +51,53 @@
  "notes": [
   "2026-12-22 hand check (map rebuilt 2026-12-22). The resort lists 21 pistes: blue 1 Коларски, 3 Плато 1, 5 Шилигарник 1, 5a, 10 Шилигарник 2, 10a; red 2 Бъндерица, 4 Балканиада, 4a, 6 Тодорка, 7 Стара писта, 8 Юлен, 11 Плато 2, 12 Стражите, 14 Църна могила, 15 Чалин Валог 2, 16 Чалин Валог 1; black 9 Томба, 9a; ski roads 17 and 18. At the next rebuild, these OpenStreetMap pieces become harder: a 451 m blue piece of Балканиада, Плато 2 (blue in OpenStreetMap), a 298 m blue piece of Стражите and the 568 m blue Chalin Valog 1 all become red. Rated by way and not by name, so OpenStreetMap's harder pieces stay: Шилигарник 1 (blue on the resort's list; four high OpenStreetMap pieces of that name are red and may belong to other pistes) and the Cyrillic Чалин валог 1 and 2 (red on the resort's list; OpenStreetMap has black pieces of 591 m and 212 m). The ski roads keep OpenStreetMap's easy rating. Not on the map: Коларски, Тодорка and Църна могила have no OpenStreetMap line of that name."
  ],
- "changes": [],
+ "changes": [
+  {
+   "run": "Томба (upper part)",
+   "from": 3,
+   "to": 2,
+   "way": "28013759",
+   "source": "the resort's own ski map (banskoski.com/bg/map, a drawing inside the page) read 2026-12-25",
+   "date": "2026-12-25",
+   "method": "the map draws the line itself in this colour and the change is at a junction; the list gives one colour for the whole run",
+   "first_read_by": "AI reader (checking session)",
+   "second_read": {
+    "by": "a second AI reader (given only the picture)",
+    "date": "2026-12-25",
+    "result": "red the whole way, black from the junction (very sure)"
+   }
+  },
+  {
+   "run": "Стражите (lower part)",
+   "from": 2,
+   "to": 1,
+   "way": "28014230",
+   "source": "the resort's own ski map (banskoski.com/bg/map, a drawing inside the page) read 2026-12-25",
+   "date": "2026-12-25",
+   "method": "the map draws the line itself in this colour and the change is at a junction; the list gives one colour for the whole run",
+   "first_read_by": "AI reader (checking session)",
+   "second_read": {
+    "by": "a second AI reader (given only the picture)",
+    "date": "2026-12-25",
+    "result": "blue from the junction with 10 (very sure)"
+   }
+  },
+  {
+   "run": "Чалин Валог 1 (lower part)",
+   "from": 2,
+   "to": 1,
+   "way": "28015243",
+   "source": "the resort's own ski map (banskoski.com/bg/map, a drawing inside the page) read 2026-12-25",
+   "date": "2026-12-25",
+   "method": "the map draws the line itself in this colour and the change is at a junction; the list gives one colour for the whole run",
+   "first_read_by": "AI reader (checking session)",
+   "second_read": {
+    "by": "a second AI reader (given only the picture)",
+    "date": "2026-12-25",
+    "result": "blue beside the drag lift (sure)"
+   }
+  }
+ ],
  "way_ratings": {
   "28013485": 1,
   "28013754": 1,
@@ -60,9 +112,13 @@
   "911566851": 2,
   "911566852": 3,
   "28007937": 3,
-  "28022048": 1
+  "28022048": 1,
+  "28013759": 2,
+  "20028013759": 3,
+  "28014230": 1,
+  "28015243": 1
  },
- "way_ratings_note": "2026-12-22: rated piece by piece, because the resort lists the name in more than one colour or under another name; placed on the resort's own map, and every piece keeps the colour it had. Шилигарник 1: the four blue pieces lie where the resort draws its blue runs 5, 10 and 1; the four high pieces OpenStreetMap also calls Шилигарник 1 lie beside the lifts Бъндерица 1 and Тодорка, where the resort draws only red runs (4 and 6 Тодорка), and stay red. Чалин валог 1 is 16, black in its upper part on the resort's map (911566852) and red on its list; Чалин валог 2 is 15, red, its 212 m top piece kept on OpenStreetMap's black. Bansko Ski Road 1 (945029794) lies where the resort draws blue 1 Коларски between Шилигарник and Бъндеришка поляна. The unnamed road from Бъндеришка поляна down towards Чалин валог (945029795, 605934726, 605934727, 945029796) is Ski Road 1 and is named so in the config. The two short pieces OpenStreetMap calls Банско (1590029476, 28022050) are the top of Ski Road 1a and are named so too. 2026-12-24: 28022048: steepest 30 m over 20 (green) or 27 (blue) degrees on our terrain, one level harder as a guess (steep-guesses).",
+ "way_ratings_note": "2026-12-22: rated piece by piece, because the resort lists the name in more than one colour or under another name; placed on the resort's own map, and every piece keeps the colour it had. Шилигарник 1: the four blue pieces lie where the resort draws its blue runs 5, 10 and 1; the four high pieces OpenStreetMap also calls Шилигарник 1 lie beside the lifts Бъндерица 1 and Тодорка, where the resort draws only red runs (4 and 6 Тодорка), and stay red. Чалин валог 1 is 16, black in its upper part on the resort's map (911566852) and red on its list; Чалин валог 2 is 15, red, its 212 m top piece kept on OpenStreetMap's black. Bansko Ski Road 1 (945029794) lies where the resort draws blue 1 Коларски between Шилигарник and Бъндеришка поляна. The unnamed road from Бъндеришка поляна down towards Чалин валог (945029795, 605934726, 605934727, 945029796) is Ski Road 1 and is named so in the config. The two short pieces OpenStreetMap calls Банско (1590029476, 28022050) are the top of Ski Road 1a and are named so too. 2026-12-24: 28022048: steepest 30 m over 20 (green) or 27 (blue) degrees on our terrain, one level harder as a guess (steep-guesses). 2026-12-25, part by part from the resort's own ski map (banskoski.com/bg/map, a drawing inside the page) read 2026-12-25, where the list gives one colour for the whole run: 9 Томба (list: black) red above the link from 6 Тодорка (steepest 30 m 30 degrees), black below; 12 Стражите (list: red) blue below the junction with 10 (steepest 11); 16 Чалин Валог 1 (list: red) black in the middle, blue at the bottom (steepest 10). A second AI reader, given only the pictures, reads the same colours and the same places of change. 11 Плато 2 is blue on the map and red on the list: red kept",
  "confirm": {
   "Ski Road 1a": "the resort's list and map show it as a ski road (Ски път 1, 1A, 2), without a difficulty",
   "Ski Road 1A": "the resort's list and map show it as a ski road (Ски път 1, 1A, 2), without a difficulty",

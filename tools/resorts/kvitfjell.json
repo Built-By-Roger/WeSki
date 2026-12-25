@@ -50,5 +50,17 @@
   "50929468": "Skalet: on neither the resort's piste map nor its snow report (www.alpinco.com/no/kvitfjell), read 2026-12-24, by two readers",
   "50929476": "Skalet: on neither the resort's piste map nor its snow report (www.alpinco.com/no/kvitfjell), read 2026-12-24, by two readers",
   "50929470": "unnamed way from the summit to Skalet: on neither the resort's piste map nor its snow report (www.alpinco.com/no/kvitfjell), read 2026-12-24, by two readers"
- }
+ },
+ "way_names": {
+  "50842205": "Jøkuls Funslope"
+ },
+ "way_names_notes": {
+  "50842205": "10 Jøkuls Funslope on the resort's piste map 5.0 (https://www.alpinco.com/no/kvitfjell/loypekart), read 2026-12-25: the winding blue run beside the Familieheisen; Kvitfjellparken is 33 and 34 on the west side"
+ },
+ "way_tags": {
+  "50829147": {
+   "aerialway:occupancy": "4"
+  }
+ },
+ "way_tags_note": "Olympic Express: 'Stolheis 4 pers' in the lift list on the resort's piste map 5.0 (https://www.alpinco.com/no/kvitfjell/loypekart), read 2026-12-25"
 }

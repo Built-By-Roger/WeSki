@@ -2470,7 +2470,11 @@
   },
   "hafjell": {
    "country": "NO",
-   "checked": "2026-12-13"
+   "phone": "+47 404 01 500",
+   "tel": "+4740401500",
+   "label": "Hafjell Ski Patrol",
+   "source": "https://www.alpinco.com/no/skisikkerhet",
+   "checked": "2026-12-25"
   },
   "hagenberg": {
    "country": "AT",
@@ -2618,7 +2622,11 @@
   },
   "hintertuxer-gletscher": {
    "country": "AT",
-   "checked": "2026-12-13"
+   "checked": "2026-12-25",
+   "phone": "144",
+   "tel": "144",
+   "label": "Emergency number (on the resort's trail map)",
+   "source": "https://www.hintertuxergletscher.at/uploads/tx_bh/7024/pano_gletscher_2026-27_mitlegende.pdf"
   },
   "hirmentaz-les-haberes": {
    "country": "FR",
@@ -2802,7 +2810,11 @@
   },
   "isola-2000": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "checked": "2026-12-25",
+   "phone": "+33 4 97 22 22 22",
+   "tel": "+33497222222",
+   "label": "Mountain rescue (Secours en montagne)",
+   "source": "https://isola2000.com/wp-content/uploads/2026/12/guide-pratique-hiver-web.pdf#page=55"
   },
   "itoigawa-seaside-valley": {
    "country": "JP",
@@ -3155,7 +3167,11 @@
   },
   "kvitfjell": {
    "country": "NO",
-   "checked": "2026-12-13"
+   "phone": "+47 476 46 527",
+   "tel": "+4747646527",
+   "label": "Kvitfjell Ski Patrol",
+   "source": "https://www.alpinco.com/no/skisikkerhet",
+   "checked": "2026-12-25"
   },
   "kyowa-snow-park": {
    "country": "JP",
@@ -4115,7 +4131,11 @@
   },
   "murren-schilthorn": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "checked": "2026-12-25",
+   "phone": "+41 33 856 21 46",
+   "tel": "+41338562146",
+   "label": "Piste rescue (red cross on the resort's piste map)",
+   "source": "https://schilthorn.ch/cmsfiles/posts/documents/schilthorn_pistenplan_legende.pdf"
   },
   "myoko-suginohara": {
    "country": "JP",
@@ -4340,7 +4360,11 @@
   },
   "oppdal-skisenter": {
    "country": "NO",
-   "checked": "2026-12-13"
+   "phone": "+47 905 94 485",
+   "tel": "+4790594485",
+   "label": "Oppdal Ski Patrol",
+   "source": "https://www.alpinco.com/no/skisikkerhet",
+   "checked": "2026-12-25"
   },
   "orava-snow": {
    "country": "SK",
