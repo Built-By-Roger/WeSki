@@ -2,7 +2,7 @@
 
 Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair leaves the list when its ride time, or the word detachable, stands in the mountain's config with its source.
 
-1346 maps looked at, 437 with 935 chairs to look at.
+1346 maps looked at, 435 with 928 chairs to look at.
 
 ## USA and Canada
 
@@ -10,7 +10,6 @@ Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair lea
 | --- | --- | --- | --- | --- | --- |
 | Vail (`vail`) | Cascade Village Lift | 190560472 | 4 | 991 m | 10.0 min, 1.7 m/s |
 | Breckenridge (`breckenridge`) | Independence SuperChair | 23259945 | 6 | 2273 m | 15.8 min, 2.4 m/s, marked detachable |
-| Breckenridge (`breckenridge`) | Rocky Mountain SuperChair | 129449255 | 4 | 1619 m | 11.2 min, 2.4 m/s, marked detachable |
 | Breckenridge (`breckenridge`) | Freedom Superchair | 842876947 | 4 | 1711 m | 11.9 min, 2.4 m/s, marked detachable |
 | Breckenridge (`breckenridge`) | Peak 8 SuperConnect Upper | 1547803505 | 4 | 941 m | 6.5 min, 2.4 m/s, marked detachable |
 | Breckenridge (`breckenridge`) | Falcon SuperChair | 23259961 | 6 | 1706 m | 11.8 min, 2.4 m/s |
@@ -57,9 +56,7 @@ Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair lea
 | Brighton (`brighton`) | Majestic | 44478908 | 4 | 917 m | 6.4 min, 2.4 m/s |
 | Crystal Mountain (`crystal-mountain`) | Quicksilver | 49962027 | 4 | 1015 m | 7.0 min, 2.4 m/s |
 | Taos Ski Valley (`taos-valley`) | Lift 2 | 53215306 | 4 | 919 m | 6.4 min, 2.4 m/s |
-| Taos Ski Valley (`taos-valley`) | Lift 1 | 53215268 | 4 | 1185 m | 8.2 min, 2.4 m/s, marked detachable |
 | Taos Ski Valley (`taos-valley`) | Lift 8 | 53215476 | 4 | 1289 m | 8.9 min, 2.4 m/s |
-| Taos Ski Valley (`taos-valley`) | Lift 4 | 53215428 | 4 | 1321 m | 9.2 min, 2.4 m/s, marked detachable |
 | Mont Tremblant (`mont-tremblant-mont-tremblant`) | Edge | 30794224 | 4 | 1149 m | 8.0 min, 2.4 m/s |
 | Sun Peaks (`sun-peaks`) | Burfield | 85730843 | 4 | 2728 m | 21.0 min, 2.2 m/s |
 | Sun Peaks (`sun-peaks`) | Elevation | 258228860 | 4 | 1067 m | 8.1 min, 2.2 m/s |
@@ -67,8 +64,6 @@ Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair lea
 | Sun Peaks (`sun-peaks`) | Orient | 657740361 | 4 | 1033 m | 7.6 min, 2.3 m/s |
 | Kicking Horse (`kicking-horse`) | Stairway to Heaven | 31289084 | 4 | 1352 m | 10.2 min, 2.2 m/s |
 | Kicking Horse (`kicking-horse`) | Catamount | 31289028 | 4 | 1464 m | 10.9 min, 2.2 m/s |
-| Fernie Alpine (`fernie-alpine`) | Elk Quad | 35034836 | 4 | 1368 m | 9.2 min, 2.5 m/s |
-| Fernie Alpine (`fernie-alpine`) | White Pass Quad | 35035190 | 4 | 1072 m | 8.3 min, 2.2 m/s |
 | Kirkwood Mountain (`kirkwood-mountain`) | Sunrise (4) | 10282120 | 4 | 1504 m | 10.4 min, 2.4 m/s |
 | Whiteface (`whiteface`) | Face Lift | 32051128 | 4 | 1841 m | 12.8 min, 2.4 m/s |
 | Whiteface (`whiteface`) | Summit Quad | 32051129 | 4 | 1309 m | 9.1 min, 2.4 m/s |
@@ -80,12 +75,10 @@ Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair lea
 | Gore Mountain (`gore-mountain`) | Sunway | 252218568 | 4 | 978 m | 6.8 min, 2.4 m/s |
 | Gore Mountain (`gore-mountain`) | Hudson Chair | 137720828 | 4 | 1098 m | 7.6 min, 2.4 m/s |
 | Hunter Mountain (`hunter-mountain`) | Kaatskill Flyer | 47793897 | 6 | 1583 m | 11.0 min, 2.4 m/s |
-| Bretton Woods (`bretton-woods`) | Zephyr High Speed Quad | 207260259 | 4 | 1509 m | 10.5 min, 2.4 m/s |
 | Jay Peak (`jay-peak`) | Bonaventure Quad | 199923204 | 4 | 1314 m | 9.1 min, 2.4 m/s |
 | Waterville Valley (`waterville-valley`) | Valley Run High Speed Quad | 18836422 | 4 | 1206 m | 8.4 min, 2.4 m/s |
 | Bromont Montagne d'Expérience (`bromont-montagne-d-experience`) | 3 (La Directe) | 198872995 | 4 | 1211 m | 8.4 min, 2.4 m/s |
 | Bromont Montagne d'Expérience (`bromont-montagne-d-experience`) | 9 (Versant des Cantons) | 332075949 | 4 | 1535 m | 10.7 min, 2.4 m/s |
-| Wolf Creek (`wolf-creek`) | Treasure Stoke Chairlift | 138622382 | 4 | 1320 m | 9.2 min, 2.4 m/s |
 | Wolf Creek (`wolf-creek`) | Alberta Lift | 258650172 | 4 | 1552 m | 10.8 min, 2.4 m/s |
 | Mount Washington Alpine (`mount-washington-alpine`) | Boomerang | 66339704 | 4 | 1214 m | 9.5 min, 2.1 m/s |
 | Mount Washington Alpine (`mount-washington-alpine`) | Sunrise Quad | 66339680 | 4 | 1249 m | 8.6 min, 2.4 m/s |
