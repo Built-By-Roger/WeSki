@@ -38,5 +38,7 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_tags": {"159556785": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Punta Bagna: detachable chair on the resort's own lift bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=valfrejus&lang=fr, type DETACHABLE_CHAIRLIFT, read 2026-12-25); no ride time given"
 }

@@ -171,5 +171,7 @@
    "why": "its only onward run (Läger) starts on the lift's line 27 m before the end wheel; read from the lines only, not from the resort's map"
   }
  },
- "rebuild_note": "2026-12-24: do not put a rebuild of this mountain live before the app release that knows getting off a lift partway (lift_unloading here; app v1.3.0 would only say to take the lift). See tools/bulk/after-release.md"
+ "rebuild_note": "2026-12-24: do not put a rebuild of this mountain live before the app release that knows getting off a lift partway (lift_unloading here; app v1.3.0 would only say to take the lift). See tools/bulk/after-release.md",
+ "way_tags": {"29330959": {"aerialway:detachable": "no"}},
+ "way_tags_note": "Blausee: OpenStreetMap calls it detachable; it keeps the slow time on purpose (\"no\"): with the fast time some skiers are led over more ground above their level (trip count of 2026-12-25)"
 }

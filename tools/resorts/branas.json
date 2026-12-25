@@ -77,5 +77,7 @@
    "end": true,
    "why": "its only onward run (Nötbacken) starts on the lift's line 30 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "way_tags": {"204869735": {"aerialway:detachable": "yes"}, "1161734979": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Sjöexpressen and Toppexpressen: the resort's own names for its two express chairs (https://www.branas.se/skidakning-i-branas/backar-och-vader/, read 2026-12-25); no ride time given"
 }

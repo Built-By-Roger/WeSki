@@ -179,5 +179,7 @@
   "152014848": "Strega"
  },
  "lift_names_source": "the lift list of the valley (www.valgardena.it, open lifts), read 2026-12-24",
- "ride_time_note": "2026-12-25 (#816), an exception accepted for the copy with the corrected ride times (build 8b8536517e9f): 31 blue trips now cross the black run Gran Pela (29920155) on a level stretch of 36 m near its top that falls 0.2 m. In return the red ground on the changed trips falls from 350,175 to 253,197 m in all."
+ "ride_time_note": "2026-12-25 (#816), an exception accepted for the copy with the corrected ride times (build 8b8536517e9f): 31 blue trips now cross the black run Gran Pela (29920155) on a level stretch of 36 m near its top that falls 0.2 m. In return the red ground on the changed trips falls from 350,175 to 253,197 m in all.",
+ "way_tags": {"29980593": {"aerialway:detachable": "no"}},
+ "way_tags_note": "Monte Seura: OpenStreetMap calls it detachable; it keeps the slow time on purpose (\"no\"): with the fast time some skiers are led over more ground above their level (trip count of 2026-12-25)"
 }

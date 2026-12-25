@@ -64,5 +64,7 @@
    "end": true,
    "why": "its only onward run (run 256544865) starts on the lift's line 26 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "way_tags": {"674391637": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Fjellekspressen: the resort's own name for its six-seat express chair (https://www.norefjell.com/skibakker, read 2026-12-25); no ride time given"
 }

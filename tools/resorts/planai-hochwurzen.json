@@ -68,5 +68,7 @@
  "rename": {
   "Weitmoomittelsabfahrt": "Weitmoosmittelabfahrt",
   "MIttelabfahrt": "Mittelabfahrt"
- }
+ },
+ "way_tags": {"32679085": {"aerialway:detachable": "no"}},
+ "way_tags_note": "Lärchkogelbahn: OpenStreetMap calls it detachable; it keeps the slow time on purpose (\"no\"): with the fast time some skiers are led over more ground above their level (trip count of 2026-12-25)"
 }

@@ -39,5 +39,7 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_tags": {"486946108": {"aerialway:detachable": "no"}, "486946109": {"aerialway:detachable": "no"}},
+ "way_tags_note": "ウエスト高速リフト, イースト高速リフト: the name is the only sign that these chairs are high-speed (高速); no resort page read that says so, and no ride time found (2026-12-25). Both chairs keep the slow time on purpose (\"no\"): with the fast time some skiers are led over more ground above their level (trip count of 2026-12-25)"
 }
