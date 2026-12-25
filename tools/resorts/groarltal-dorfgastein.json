@@ -51,5 +51,7 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_tags": {"23403970": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Gipfelexpress Fulseck: the resort's own name for this chair (https://www.grossarltal.info/de/winter/skiurlaub/aktueller-lift-pistenstatus.html, read 2026-12-25); no ride time given"
 }

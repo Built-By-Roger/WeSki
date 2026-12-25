@@ -40,5 +40,7 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_tags": {"23186406": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "TSD Tête de Balme: detachable chair on the resort's own lift bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=chamonix&lang=fr, type DETACHABLE_CHAIRLIFT, read 2026-12-25); no ride time given"
 }

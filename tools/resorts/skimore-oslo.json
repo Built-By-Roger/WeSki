@@ -56,5 +56,7 @@
    "Heimdal",
    "Heimdal"
   ]
- }
+ },
+ "way_tags": {"179849182": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Wyller express: the name is the only sign that this chair is an express chair; no resort page read that says so, and no ride time found (2026-12-25)"
 }

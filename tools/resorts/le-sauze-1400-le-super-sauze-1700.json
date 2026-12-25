@@ -66,5 +66,7 @@
    "end": true,
    "why": "its onward runs (Grand Quartier, Côte 2200) all start on the lift's line 36 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "way_tags": {"251701863": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Brec: detachable chair on the resort's own lift bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=sauze&lang=fr, type DETACHABLE_CHAIRLIFT, read 2026-12-25); no ride time given"
 }

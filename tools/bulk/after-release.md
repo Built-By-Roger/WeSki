@@ -24,7 +24,8 @@ The copies are in R2 under `preview/saved/<map id>-middle-station/` (complete fo
 
 **On release day, remake three copies from the then live builds first** (the copies above are older and would undo the
 two-way lifts of 2026-12-24): `kaprun-kitzsteinhorn-maiskogel` (live becomes 00ec0f508e8e), `juwel-alpbachtal-wildschonau`
-(live becomes b14900eb4f1e) and `aletsch-arena` (live is 22c618b3cd5a).
+(live becomes b14900eb4f1e) and `aletsch-arena` (live is 22c618b3cd5a,
+or ae2ff70ed8e4 once the faster Blausee chair of 2026-12-25 is live).
 
 Getting on at the middle station is live since 2026-12-24 on the first five; these copies are made from those live maps and add getting off.
 

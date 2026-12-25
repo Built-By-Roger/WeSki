@@ -155,5 +155,7 @@
   "Wählamt Jochberg",
   "Wählamt Kitzbühel",
   "ehem. Bergstation Fleckalmbahn"
- ]
+ ],
+ "way_tags": {"30856221": {"aerialway:detachable": "yes"}, "30857542": {"aerialway:detachable": "yes"}, "198903418": {"aerialway:detachable": "yes"}, "150132247": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Zweitausender, Resterhöhe, Ochsalm and Walde: detachable (kuppelbar) in the lift company's own chronicle (https://www.kitzski.at/en/service-info/company-info/bergbahn-ag-kitzbuehel-chronicle.html, read 2026-12-25); it has no such word for Brunn, Hanglalm, Bärenbadkogel, Hartkaser, Talsen, Steinbergkogel, Sonnenrast and Brunelle; no ride time given"
 }
