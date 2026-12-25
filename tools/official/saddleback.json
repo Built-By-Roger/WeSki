@@ -60,13 +60,13 @@
   "Smelt Streamer": 0,
   "Sneaky Pete": 1,
   "Squirrel's Tail": 0,
-  "Supervisor": 2,
+  "Supervisor": 3,
   "The Pass": 1,
   "Thrombosis Glades": 3,
   "Tight Line - lower": 1,
-  "Tight Line - upper": 2,
+  "Tight Line - upper": 3,
   "Tri-Color": 1,
-  "Warden's Worry": 2,
+  "Warden's Worry": 3,
   "Wheeler Slope": 0,
   "Woolly Bugger Glades": 2
  },
@@ -81,5 +81,31 @@
  "lifts_source": "Saddleback 2024-25 winter trail map (skimap.org map 31382, the resort's PDF): lift names in the map's text ('4 chairlifts, 1 t-bar and 1 moving carpet')",
  "lifts_explained": {
   "Molly Chunkamunk Moving Carpet": "new beginner carpet; not in OpenStreetMap (checked 2026-11-22); position unknown: add as extra_lifts when found"
- }
+ },
+ "changes": [
+  {
+   "run": "Supervisor",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own run report (data behind saddlebackmaine.com/mountain-report): 'Supervisor Headwall' is double black, the rest of the run black; one line in ours, so the harder one",
+   "date": "2026-12-25",
+   "method": "list"
+  },
+  {
+   "run": "Tight Line - upper",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own run report (data behind saddlebackmaine.com/mountain-report): 'Tight Line Headwall' is double black, the rest of the run black; one line in ours, so the harder one",
+   "date": "2026-12-25",
+   "method": "list"
+  },
+  {
+   "run": "Warden's Worry",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own run report (data behind saddlebackmaine.com/mountain-report): 'Warden's Worry Headwall' is double black, the rest of the run black; one line in ours, so the harder one",
+   "date": "2026-12-25",
+   "method": "list"
+  }
+ ]
 }
