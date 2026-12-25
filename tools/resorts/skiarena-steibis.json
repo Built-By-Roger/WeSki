@@ -61,5 +61,7 @@
    "end": true,
    "why": "its only onward run (run 899927760) starts on the lift's line 34 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "way_tags": {"18831571": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Fluhexpress: the name is the only sign that this chair is an express chair; no resort page read that says so, and no ride time found (2026-12-25)"
 }

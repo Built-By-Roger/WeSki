@@ -44,5 +44,7 @@
  },
  "two_way_lifts": [
   "Telecabina Sinaia - Cota 1400"
- ]
+ ],
+ "way_tags": {"242343794": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Telescaun Expres: the name is the only sign that this chair is an express chair; no resort page read that says so, and no ride time found (2026-12-25)"
 }

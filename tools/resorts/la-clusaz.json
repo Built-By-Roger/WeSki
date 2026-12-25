@@ -107,6 +107,6 @@
    "why": "its only onward run (L'Etrivaz) starts on the lift's line 74 m before the end wheel; read from the lines only, not from the resort's map"
   }
  },
- "way_tags": {"30242762": {"aerialway:detachable": "yes"}, "30243732": {"aerialway:detachable": "yes"}, "30245442": {"aerialway:detachable": "yes"}},
- "way_tags_note": "Crêt du Merle, Crêt du Loup, Combe des Juments: detachable chairs on the resort's own lift bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=la-clusaz&lang=fr, type DETACHABLE_CHAIRLIFT, read 2026-12-25); no ride time given"
+ "way_tags": {"30242762": {"aerialway:detachable": "yes"}, "30243732": {"aerialway:detachable": "yes"}, "30245442": {"aerialway:detachable": "no"}, "30245444": {"aerialway:detachable": "no"}, "324716698": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Crêt du Merle, Crêt du Loup, Combe des Juments: detachable chairs on the resort's own lift bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=la-clusaz&lang=fr, type DETACHABLE_CHAIRLIFT, read 2026-12-25); no ride time given. Combe des Juments and Étale keep the slow time on purpose (\"no\"): with the fast time some skiers are led over more ground above their level (trip count of 2026-12-25). Bossonnet and Étale are TMX: a télémix carries chairs and cabins and is always detachable"
 }

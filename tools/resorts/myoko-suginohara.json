@@ -36,5 +36,7 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_tags": {"455516962": {"aerialway:detachable": "yes"}, "455516963": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "三田原第3高速リフト, 三田原第2高速リフト: the name is the only sign that these chairs are high-speed (高速); no resort page read that says so, and no ride time found (2026-12-25)"
 }

@@ -114,5 +114,7 @@
   "Trysil Bike Arena",
   "Trysilfjellet"
  ],
- "skip_pois_note": "2026-12-22: private holiday cabins and apartment blocks named in OpenStreetMap (building=cabin or apartments, private underground parking), a service building known only by its code, mountain-bike information boards, and the guidepost named Trysilfjellet (the peak of that name stays)"
+ "skip_pois_note": "2026-12-22: private holiday cabins and apartment blocks named in OpenStreetMap (building=cabin or apartments, private underground parking), a service building known only by its code, mountain-bike information boards, and the guidepost named Trysilfjellet (the peak of that name stays)",
+ "way_tags": {"23274407": {"aerialway:detachable": "no"}, "507848254": {"aerialway:detachable": "no"}, "23274411": {"aerialway:detachable": "no"}, "23274416": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "F2 Toppekspressen, S1 Skihytta Ekspress, H1 Høgekspressen, Fjellekspressen: the name is the only sign that these chairs are express chairs; no resort page read that says so, and no ride time found (2026-12-25). F2 Toppekspressen, S1 Skihytta Ekspress and H1 Høgekspressen keep the slow time on purpose (\"no\"): with the fast time some skiers are led over more ground above their level (trip count of 2026-12-25)"
 }

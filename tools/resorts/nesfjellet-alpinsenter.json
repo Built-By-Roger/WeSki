@@ -49,5 +49,7 @@
    "end": true,
    "why": "its onward runs (run 263681103, run 263681104) all start on the lift's line 63 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "way_tags": {"50021512": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Nesfjellet-Ekspressen: the name is the only sign that this chair is an express chair; no resort page read that says so, and no ride time found (2026-12-25)"
 }
