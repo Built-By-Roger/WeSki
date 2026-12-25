@@ -8,12 +8,12 @@
   "url": null,
   "skimap_area": "1601",
   "skimap_map": "49577",
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-25"
  },
  "feed": [],
  "ratings": {
-  "source": "Hakuba Happo-one trail map 2026-27 (skimap.org map 49577), line colours read by hand; Japanese scheme",
-  "fetched": "2026-12-15"
+  "source": "Hakuba Happo-one 2026-27 trail map (the resort's own image, happo-one.jp/wp2019/wp-content/themes/happo-one2020/img/info/pamphlet/2026-2027/course_map.jpg and eng2026-2027/course_map.jpg, the same artwork as skimap.org map 49577), line colours and symbols read by hand; and the resort's typed course ",
+  "fetched": "2026-12-22"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": "gsi"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-25",
+  "note": "#837"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
