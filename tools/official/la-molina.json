@@ -107,43 +107,10 @@
  },
  "notes": "Coverage: this list and map are La Molina's only. Masella is a separate resort (its own operator) on the other side of La Tosa; the two share the Alp 2500 lift pass area. La Molina's own runs include the Alp 2500 slopes below La Tosa on its side (Comabella, Barcelona, Isards, La Coma, Dues Estacions, La Connexió, Boulevard, Olímpica, Alpina), all on La Molina's map, table and bulletin. OpenStreetMap runs with no La Molina number (Coma Pregona, Tosa Vermella, Tosa del Mig, Cerdanya, Panoràmica on the Masella side, Masella's 'Isards' to Coma Oriola, and so on) are Masella's and are not on this list. Upper and lower parts: the printed map draws two listed runs in two colours, while the table and the bulletin give one colour per run: Comabella (48, red) is drawn red from La Tosa to the El Llac chair top and blue below it (to Coll de Pal and down the valley to Volta Muntanya Sagrada); Volta Muntanya Sagrada (7, blue) is drawn blue from S4 to the El Llac chair and green, with a green '7' badge, from El Llac down to the base. Following the rule that the harder rating wins, both keep their listed rating over the whole run (OSM pieces 312370657, 1585573134, 1585580780 Comabella easy -> red; 98002598 Volta novice -> blue). Where two of the resort's sources disagree the harder rating is taken (hand-check-method.md), so the lower parts are not shown easier although the map's line colour is easier there. Not included as runs: the orange freeride itineraries A Els Cingles, B Set Fonts, C Tub Olímpica, D Marmotes, E Xicoies, the snowshoe circuit F, and the skimo circuits SK1 Vilalta, SK2 La Tosa, SK3 Alabau-Torrent (bulletin sections circuits_offtrack, circuits_skimo, circuits_snowshoe), none of which is on the built map. Counts: 67 pistes, 20 green, 18 blue, 23 red, 6 black (bulletin and map table agree); 16 lifts. Listed runs OpenStreetMap lacks (2026-12-22): Aperitiu, Mainadera II, Els Plans, Polvorí, El Pou, Debutants I, Debutants II and Parc Infantil Pista Llarga are drawn as approximate lines from the printed map (extra_trails in tools/resorts/la-molina.json); Isards (47, black), La Connexió (66), El Llac (65) and Slàlom Tecnològic (64) are not drawn, because the map does not fix their line well enough. Olímpica (22, 3,275 m listed) is built only from Pla de la Corda down (1,604 m); its top part from the gondola mid station is not in OpenStreetMap. The verify_exists note that no listed run starts at the top of 'TCB Cadí-Moixeró' (47853184) is expected: that OSM piece ends at the gondola's mid station, which Dues Estacions passes and where Boulevard and Olímpica begin on the printed map. (2026-12-25: the lower parts of Comabella and Volta Muntanya Sagrada are shown as the map draws them, see way_ratings_note.)",
  "way_ratings": {
-  "1585573134": 1,
-  "1585580780": 1,
-  "312370657": 1,
   "98002598": 0
  },
- "way_ratings_note": "2026-12-25: La Molina's trail map 2026-27 (pirineu365.cat/wp-content/uploads/2026/12/planol_hivern_molina_digital_2027.pdf, made 2026-11-02) draws Comabella (48) red down to the top of the El Llac chair and blue from there to Volta Muntanya Sagrada (ways 1585573134, 1585580780, 312370657; steepest 30 m 18 degrees), and Volta Muntanya Sagrada (7) blue down to the junction with Olímpica and green from there to the base, with a green 7 (way 98002598; steepest 30 m 11 degrees). The list's one colour is the hardest part's; all four conditions in docs/TRAIL_RATINGS.md hold; a second AI reader, blind, read the same colours and change points.",
+ "way_ratings_note": "2026-12-25: Comabella below the top of the El Llac chair (1585573134, 1585580780, 312370657) is drawn blue on the resort's 2026-27 map (a second AI reader agrees), but stays red here for now: with blue, directions send green and blue skiers on a 2.5 km footpath (36 minutes on foot) to avoid 1569 m of red. Waits until directions weigh a long walk against red (rebuild queue row 1024). 2026-12-25: La Molina's trail map 2026-27 (pirineu365.cat/wp-content/uploads/2026/12/planol_hivern_molina_digital_2027.pdf, made 2026-11-02) draws Comabella (48) red down to the top of the El Llac chair and blue from there to Volta Muntanya Sagrada (ways 1585573134, 1585580780, 312370657; steepest 30 m 18 degrees), and Volta Muntanya Sagrada (7) blue down to the junction with Olímpica and green from there to the base, with a green 7 (way 98002598; steepest 30 m 11 degrees). The list's one colour is the hardest part's; all four conditions in docs/TRAIL_RATINGS.md hold; a second AI reader, blind, read the same colours and change points.",
  "changes": [
-  {
-   "run": "Comabella (below El Llac)",
-   "from": 2,
-   "to": 1,
-   "way": "1585573134",
-   "source": "La Molina's trail map 2026-27 (pirineu365.cat/wp-content/uploads/2026/12/planol_hivern_molina_digital_2027.pdf, made 2026-11-02)",
-   "date": "2026-12-25",
-   "method": "the map draws the line itself in this colour, part by part; the list gives the hardest part",
-   "second": "a second AI reader, blind, read the same colours"
-  },
-  {
-   "run": "Comabella (below El Llac)",
-   "from": 2,
-   "to": 1,
-   "way": "1585580780",
-   "source": "La Molina's trail map 2026-27 (pirineu365.cat/wp-content/uploads/2026/12/planol_hivern_molina_digital_2027.pdf, made 2026-11-02)",
-   "date": "2026-12-25",
-   "method": "the map draws the line itself in this colour, part by part; the list gives the hardest part",
-   "second": "a second AI reader, blind, read the same colours"
-  },
-  {
-   "run": "Comabella (below El Llac)",
-   "from": 2,
-   "to": 1,
-   "way": "312370657",
-   "source": "La Molina's trail map 2026-27 (pirineu365.cat/wp-content/uploads/2026/12/planol_hivern_molina_digital_2027.pdf, made 2026-11-02)",
-   "date": "2026-12-25",
-   "method": "the map draws the line itself in this colour, part by part; the list gives the hardest part",
-   "second": "a second AI reader, blind, read the same colours"
-  },
   {
    "run": "Volta Muntanya Sagrada (below Olímpica)",
    "from": 1,

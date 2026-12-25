@@ -47,5 +47,43 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "way_names": {
+  "48800394": "Le Pale",
+  "32126482": "Variante Le Pale",
+  "402214944": "Sourasass",
+  "1021622348": "Sourasass",
+  "32547984": "Belvedere 2",
+  "923054921": "Padon",
+  "1122492145": "Rientro",
+  "476057387": "Rientro",
+  "476055692": "Sourasass",
+  "32212418": "Belvedere 1",
+  "1017390946": "Belvedere 1",
+  "1017390947": "Belvedere 1",
+  "1017390948": "Belvedere 1",
+  "1017390950": "Belvedere 1",
+  "1456070859": "Belvedere 1",
+  "1456070864": "Belvedere 1",
+  "1021622342": "Belvedere 1"
+ },
+ "way_names_notes": {
+  "48800394": "the run drawn there on the resort's 2026-27 piste map (https://www.arabba.it/files/content/1376127_55461_2_0/06-karte-arabba-2006-2027-low.pdf), read 2026-12-25",
+  "32126482": "the run drawn there on the resort's 2026-27 piste map (https://www.arabba.it/files/content/1376127_55461_2_0/06-karte-arabba-2006-2027-low.pdf), read 2026-12-25",
+  "402214944": "the run drawn there on the resort's 2026-27 piste map (https://www.arabba.it/files/content/1376127_55461_2_0/06-karte-arabba-2006-2027-low.pdf), read 2026-12-25",
+  "1021622348": "the run drawn there on the resort's 2026-27 piste map (https://www.arabba.it/files/content/1376127_55461_2_0/06-karte-arabba-2006-2027-low.pdf), read 2026-12-25",
+  "32547984": "the run drawn there on the resort's 2026-27 piste map (https://www.arabba.it/files/content/1376127_55461_2_0/06-karte-arabba-2006-2027-low.pdf), read 2026-12-25",
+  "923054921": "the run drawn there on the resort's 2026-27 piste map (https://www.arabba.it/files/content/1376127_55461_2_0/06-karte-arabba-2006-2027-low.pdf), read 2026-12-25",
+  "1122492145": "the run drawn there on the resort's 2026-27 piste map (https://www.arabba.it/files/content/1376127_55461_2_0/06-karte-arabba-2006-2027-low.pdf), read 2026-12-25",
+  "476057387": "the run drawn there on the resort's 2026-27 piste map (https://www.arabba.it/files/content/1376127_55461_2_0/06-karte-arabba-2006-2027-low.pdf), read 2026-12-25",
+  "476055692": "the run drawn there on the resort's 2026-27 piste map (https://www.arabba.it/files/content/1376127_55461_2_0/06-karte-arabba-2006-2027-low.pdf), read 2026-12-25",
+  "32212418": "the run drawn there on the resort's 2026-27 piste map (https://www.arabba.it/files/content/1376127_55461_2_0/06-karte-arabba-2006-2027-low.pdf), read 2026-12-25",
+  "1017390946": "the run drawn there on the resort's 2026-27 piste map (https://www.arabba.it/files/content/1376127_55461_2_0/06-karte-arabba-2006-2027-low.pdf), read 2026-12-25",
+  "1017390947": "the run drawn there on the resort's 2026-27 piste map (https://www.arabba.it/files/content/1376127_55461_2_0/06-karte-arabba-2006-2027-low.pdf), read 2026-12-25",
+  "1017390948": "the run drawn there on the resort's 2026-27 piste map (https://www.arabba.it/files/content/1376127_55461_2_0/06-karte-arabba-2006-2027-low.pdf), read 2026-12-25",
+  "1017390950": "the run drawn there on the resort's 2026-27 piste map (https://www.arabba.it/files/content/1376127_55461_2_0/06-karte-arabba-2006-2027-low.pdf), read 2026-12-25",
+  "1456070859": "the run drawn there on the resort's 2026-27 piste map (https://www.arabba.it/files/content/1376127_55461_2_0/06-karte-arabba-2006-2027-low.pdf), read 2026-12-25",
+  "1456070864": "the run drawn there on the resort's 2026-27 piste map (https://www.arabba.it/files/content/1376127_55461_2_0/06-karte-arabba-2006-2027-low.pdf), read 2026-12-25",
+  "1021622342": "the run drawn there on the resort's 2026-27 piste map (https://www.arabba.it/files/content/1376127_55461_2_0/06-karte-arabba-2006-2027-low.pdf), read 2026-12-25"
  }
 }

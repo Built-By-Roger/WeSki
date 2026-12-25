@@ -51,9 +51,30 @@
   "other": 100.0
  },
  "way_names": {
-  "1201701723": "Levant (OpenStreetMap freeride line)"
+  "1201701723": "Levant (OpenStreetMap freeride line)",
+  "767401019": "Super Vallon",
+  "23100301": "Piste de Compétition",
+  "23100374": "Baisse Cabane",
+  "1201445262": "Piste à Géants",
+  "23100201": "Accès Génisserie",
+  "23100346": "Boulevard",
+  "23100355": "Grizzli",
+  "31398974": "Accès Génisserie",
+  "1200809430": "Piste de Compétition",
+  "767402347": "Colonel Cuggia"
  },
- "way_names_notes": "1201701723 carries piste:name Levant in OpenStreetMap but is not the resort's Levant (see hide in tools/official/isola-2000.json)",
+ "way_names_notes": {
+  "767401019": "spelling of the resort's bulletin and map, 2026-12-25",
+  "23100301": "spelling of the resort's bulletin and map, 2026-12-25",
+  "23100374": "spelling of the resort's bulletin and map, 2026-12-25",
+  "1201445262": "spelling of the resort's bulletin and map, 2026-12-25",
+  "23100201": "spelling of the resort's bulletin and map, 2026-12-25",
+  "23100346": "spelling of the resort's bulletin and map, 2026-12-25",
+  "23100355": "spelling of the resort's bulletin and map, 2026-12-25",
+  "31398974": "spelling of the resort's bulletin and map, 2026-12-25",
+  "1200809430": "spelling of the resort's bulletin and map, 2026-12-25",
+  "767402347": "spelling of the resort's bulletin and map, 2026-12-25"
+ },
  "split_ways": {
   "23100153": [
    [
@@ -65,6 +86,13 @@
   ]
  },
  "split_ways_note": "OpenStreetMap's Louveteau (way 23100153) runs from the Grande Combe drag bottom down past the Belvédère drag top and on west; the resort's printed map (V10 2023-24, reprinted in the 2026-27 guide) labels the stretch from the Grande Combe bottom to the Belvédère top 'levant' (green) and only the part below the Belvédère top 'louveteau' (green). Split at the Belvédère top (read 2026-12-22)",
- "way_tags": {"23079742": {"aerialway:detachable": "yes"}, "23079473": {"aerialway:detachable": "yes"}},
+ "way_tags": {
+  "23079742": {
+   "aerialway:detachable": "yes"
+  },
+  "23079473": {
+   "aerialway:detachable": "yes"
+  }
+ },
  "way_tags_note": "Valette, Combe Grosse: detachable chairs on the resort's own lift bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=isola-2000&lang=fr, type DETACHABLE_CHAIRLIFT, read 2026-12-25); no ride time given"
 }
