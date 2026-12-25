@@ -1517,7 +1517,11 @@
   },
   "camelback-mountain": {
    "country": "US",
-   "checked": "2026-11-24"
+   "phone": "570-629-8759",
+   "tel": "+15706298759",
+   "label": "Camelback Ski Patrol",
+   "source": "https://www.camelbackresort.com/mountain-safety",
+   "checked": "2026-12-25"
   },
   "camp-fortune": {
    "country": "CA",
@@ -3777,7 +3781,11 @@
   },
   "mont-sainte-anne": {
    "country": "CA",
-   "checked": "2026-11-23"
+   "phone": "418-827-4561 ext. 4444",
+   "tel": "+14188274561,4444",
+   "label": "Patrouille Mont-Sainte-Anne (ski patrol)",
+   "source": "https://mont-sainte-anne.com/securite-en-montagne/",
+   "checked": "2026-12-25"
   },
   "mont-saxonnex": {
    "country": "FR",
@@ -4014,7 +4022,12 @@
   },
   "mt-norquay": {
    "country": "CA",
-   "checked": "2026-11-23"
+   "phone": "403-760-3003",
+   "tel": "+14037603003",
+   "label": "Norquay Ski Patrol",
+   "hours": "9:30 am to 4:30 pm and during night skiing",
+   "source": "https://banffnorquay.com/safety-risk-awareness/",
+   "checked": "2026-12-25"
   },
   "mt-seymour": {
    "country": "CA",
@@ -4077,9 +4090,8 @@
    "phone": "1 (403) 591-7777 ext. 7238",
    "tel": "+14035917777,7238",
    "label": "Ski patrol",
-   "source": "https://skinakiska.com/?p=5769",
-   "note": "resort Emergency Line page: dial 1 (403) 591-7777 Ext. 7238 for ski patrol; found by web search (page not opened from the container)",
-   "checked": "2026-11-24"
+   "source": "https://skinakiska.com/discover-nakiska/mountain-safety/",
+   "checked": "2026-12-25"
   },
   "nalovardo": {
    "country": "SE",
@@ -4952,8 +4964,8 @@
    "phone": "207-864-5671 ext. 214",
    "tel": "+12078645671,214",
    "label": "Saddleback Ski Patrol",
-   "source": "https://www.saddlebackmaine.com/about-us/ski-patrol/",
-   "checked": "2026-11-23"
+   "source": "https://saddlebackmaine.com/ski-patrol/",
+   "checked": "2026-12-25"
   },
   "safsen": {
    "country": "SE",
@@ -6017,7 +6029,11 @@
   },
   "timberline-lodge": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "503-272-3305",
+   "tel": "+15032723305",
+   "label": "Timberline First Aid Room (ski patrol)",
+   "source": "https://timberlinelodge.com/mountain/safety/timberline-ski-patrol/",
+   "checked": "2026-12-25"
   },
   "timberline-mountain": {
    "country": "US",
