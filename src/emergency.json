@@ -1733,7 +1733,12 @@
   },
   "chabanon": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 4 92 31 06 22",
+   "tel": "+33492310622",
+   "label": "Ski patrol",
+   "source": "https://www.selonnetchabanon-tourisme.fr/images/professionnel/563543/BAT_270918_SATOS_PLAN_PISTE_CHABANON.jpg",
+   "source_note": "the resort's own piste map, read 2026-12-26 19:55 UTC: SECOURS / Services des pistes / En cas d'urgence sur les pistes, appelez le numéro suivant : 04 92 31 06 22",
+   "checked": "2026-12-26"
   },
   "chaillol-chalhol": {
    "country": "FR",
@@ -1809,7 +1814,12 @@
   },
   "cima-piazzi-san-colombano": {
    "country": "IT",
-   "checked": "2026-12-13"
+   "phone": "+39 349 750 6864",
+   "tel": "+393497506864",
+   "label": "Ski patrol",
+   "source": "https://www.cimapiazzi.eu/app/uploads/2026/12/Ski_MAPPA-SITO-2027.jpg",
+   "source_note": "the resort's own piste map 2027, read 2026-12-26 19:49 UTC: SOCCORSO PISTE / SKI PATROL +39 3497506864",
+   "checked": "2026-12-26"
   },
   "civetta": {
    "country": "IT",
@@ -2022,7 +2032,12 @@
   },
   "domobianca": {
    "country": "IT",
-   "checked": "2026-12-13"
+   "phone": "+39 0324 44652",
+   "tel": "+39032444652",
+   "label": "Ski patrol",
+   "source": "https://www.domobianca365.it/inverno/mappa/",
+   "source_note": "the resort's own map page, read 2026-12-26 19:48 UTC: Soccorso in pista | Tel. 0324.44652",
+   "checked": "2026-12-26"
   },
   "dry-hill": {
    "country": "US",
@@ -5267,7 +5282,12 @@
   },
   "rosskopf": {
    "country": "IT",
-   "checked": "2026-12-13"
+   "phone": "+39 333 998 6511",
+   "tel": "+393339986511",
+   "label": "Emergency on the mountain",
+   "source": "https://www.rosskopf.com/media/54fc23aa-0887-4c3d-8b79-ec7164de414e/20261203143653/Rosskopf-Winter-Inverno.pdf",
+   "source_note": "the resort's own leaflet 2026-27, read 2026-12-26 19:48 UTC: ERSTE HILFE / PRONTO SOCCORSO / FIRST AID +39 333 9986511",
+   "checked": "2026-12-26"
   },
   "rosswald": {
    "country": "CH",
@@ -6721,7 +6741,12 @@
   },
   "vassfjellet-skisenter": {
    "country": "NO",
-   "checked": "2026-12-13"
+   "phone": "+47 453 43 567",
+   "tel": "+4745343567",
+   "label": "Ski patrol",
+   "source": "https://vassfjellet.no/praktisk-info/",
+   "source_note": "the resort's own page, read 2026-12-26 19:53 UTC: Kontakt skipatrulje/stipatrulje | 453 43 567",
+   "checked": "2026-12-26"
   },
   "vemdalsskalet": {
    "country": "SE",

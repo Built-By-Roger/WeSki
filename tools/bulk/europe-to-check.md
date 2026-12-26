@@ -12,7 +12,7 @@ current map or run list. A mountain that is only named in a list of claims, or h
 
 Of the first 146: **87** are done, **18** could only be done in part, **40** are not possible, **1** waits for the owner, **0** are still to do.
 
-Of the 303 after them: **95** are done, **3** could only be done in part, **0** are not possible, **205** are still to do.
+Of the 303 after them: **107** are done, **3** could only be done in part, **0** are not possible, **193** are still to do.
 
 This file is the reference: a mountain gets its result in the last column.
 
@@ -226,7 +226,7 @@ This file is the reference: a mountain gets its result in the last column.
 | 190 | Espace Cambre d'Aze (`espace-cambre-d-aze`) | Pyrénées-Orientales, France | 25 | 15 |  | done 2026-12-26, `full-checks-zj.md` |
 | 191 | Aussois (`aussois`) | Savoie, France | 25 | 10 |  |  |
 | 192 | Ski Area Alpe Lusia (`alpe-lusia`) | Trento, Italy | 25 | 9 |  | done 2026-12-26, `full-checks-zj.md` |
-| 193 | Chabanon (`chabanon`) | Alpes-de-Haute-Provence, France | 24 | 12 |  |  |
+| 193 | Chabanon (`chabanon`) | Alpes-de-Haute-Provence, France | 24 | 12 |  | done 2026-12-26, `full-checks-zo.md` |
 | 194 | Pralognan-la-Vanoise (`pralognan-la-vanoise`) | Savoie, France | 24 | 12 |  |  |
 | 195 | Lofsdalen (`lofsdalen`) | Jamtland, Sweden | 24 | 10 |  | done 2026-12-26, `full-checks-zj.md` |
 | 196 | Goldeck (`goldeck`) | Carinthia, Austria | 24 | 8 |  | done 2026-12-26, `full-checks-zj.md` |
@@ -316,30 +316,30 @@ This file is the reference: a mountain gets its result in the last column.
 | 280 | Réallon (`reallon`) | Hautes-Alpes, France | 14 | 6 |  | done 2026-12-26, `full-checks-zn.md` |
 | 281 | Fanningberg (`fanningberg`) | Salzburg, Austria | 14 | 5 |  | done 2026-12-26, `full-checks-zn.md` |
 | 282 | Ski Saariselkä, Laskuttelukeskus Ski & Sport Resort Saariselkä (`saariselka-laskuttelukeskus-sport-saaris`) | Lapland, Finland | 14 | 5 |  | done 2026-12-26, `full-checks-zn.md` |
-| 283 | Scopello / Alpe di Mera (`scopello-alpe-di-mera`) | Vercelli, Italy | 14 | 5 |  |  |
-| 284 | Skiareál Benecko (`skiareal-benecko`) | Liberec, Czechia | 13 | 13 |  |  |
-| 285 | Les Monts d'Olmes (`les-monts-d-olmes`) | Ariège, France | 13 | 12 |  |  |
+| 283 | Scopello / Alpe di Mera (`scopello-alpe-di-mera`) | Vercelli, Italy | 14 | 5 |  | done 2026-12-26, `full-checks-zo.md` |
+| 284 | Skiareál Benecko (`skiareal-benecko`) | Liberec, Czechia | 13 | 13 |  | done 2026-12-26, `full-checks-zo.md` |
+| 285 | Les Monts d'Olmes (`les-monts-d-olmes`) | Ariège, France | 13 | 12 |  | done 2026-12-26, `full-checks-zo.md` |
 | 286 | Raurisertal (`raurisertal`) | Salzburg, Austria | 13 | 12 |  |  |
-| 287 | Cima Piazzi – San Colombano (`cima-piazzi-san-colombano`) | Sondrio, Italy | 13 | 10 |  |  |
-| 288 | Domobianca (`domobianca`) | Verbano-Cusio-Ossola, Italy | 13 | 10 |  |  |
-| 289 | Domaine Skiable Saint-Léger-Les-Mélèzes (`saint-leger-les-melezes`) | Hautes-Alpes, France | 13 | 10 |  |  |
+| 287 | Cima Piazzi – San Colombano (`cima-piazzi-san-colombano`) | Sondrio, Italy | 13 | 10 |  | done 2026-12-26, `full-checks-zo.md` |
+| 288 | Domobianca (`domobianca`) | Verbano-Cusio-Ossola, Italy | 13 | 10 |  | done 2026-12-26, `full-checks-zo.md` |
+| 289 | Domaine Skiable Saint-Léger-Les-Mélèzes (`saint-leger-les-melezes`) | Hautes-Alpes, France | 13 | 10 |  | done 2026-12-26, `full-checks-zo.md` |
 | 290 | Malbun (`malbun`) | Liechtenstein, Liechtenstein | 13 | 8 |  |  |
 | 291 | Saas Grund (`saas-grund`) | Valais, Switzerland | 13 | 6 |  |  |
 | 292 | Ål skisenter (`al-skisenter`) | Viken, Norway | 13 | 5 |  |  |
 | 293 | Dombay (`dombay`) | Karachay-Cherkess, RU | 12 | 13 |  |  |
 | 294 | Pamporovo (`pamporovo`) | Smolyan, BG | 12 | 13 |  |  |
 | 295 | Skigebiet Söllereck (`sollereck`) | Bavaria, Germany | 12 | 11 |  |  |
-| 296 | Filzmoos-Neuberg (`filzmoos-neuberg`) | Salzburg, Austria | 12 | 7 |  |  |
+| 296 | Filzmoos-Neuberg (`filzmoos-neuberg`) | Salzburg, Austria | 12 | 7 |  | done 2026-12-26, `full-checks-zo.md` |
 | 297 | Khabarskoye (`resort-nizhny-novgorod`) | Nizhny Novgorod, RU | 12 | 7 |  |  |
 | 298 | Pejo 3000 (`pejo-3000`) | Trento, Italy | 12 | 6 |  |  |
-| 299 | Lagorai (`lagorai`) | Trento, Italy | 12 | 5 |  |  |
-| 300 | Riihivuori (`riihivuori`) | Central Finland, Finland | 12 | 5 |  |  |
+| 299 | Lagorai (`lagorai`) | Trento, Italy | 12 | 5 |  | done 2026-12-26, `full-checks-zo.md` |
+| 300 | Riihivuori (`riihivuori`) | Central Finland, Finland | 12 | 5 |  | done 2026-12-26, `full-checks-zo.md` |
 | 301 | Cari (`cari`) | Ticino, Switzerland | 12 | 4 |  |  |
-| 302 | Rosskopf (`rosskopf`) | Bolzano/Bozen, Italy | 12 | 4 |  |  |
+| 302 | Rosskopf (`rosskopf`) | Bolzano/Bozen, Italy | 12 | 4 |  | done 2026-12-26, `full-checks-zo.md` |
 | 303 | Sörenberg (`sorenberg`) | Obwalden, Switzerland | 11 | 17 |  |  |
 | 304 | Schwärzenlifte Eschach (`schwarzenlifte-eschach`) | Bavaria, Germany | 11 | 14 |  |  |
 | 305 | Feuerkogel (`feuerkogel`) | Upper Austria, Austria | 11 | 9 |  |  |
-| 306 | Vassfjellet skisenter (`vassfjellet-skisenter`) | Trøndelag, Norway | 11 | 9 |  |  |
+| 306 | Vassfjellet skisenter (`vassfjellet-skisenter`) | Trøndelag, Norway | 11 | 9 |  | done 2026-12-26, `full-checks-zo.md` |
 | 307 | Estació de muntanya Vall de Núria (`estacio-de-muntanya-vall-de-nuria`) | Girona, Spain | 11 | 7 |  |  |
 | 308 | Zuoz (`zuoz`) | Graubunden, Switzerland | 11 | 7 |  |  |
 | 309 | Platak (`platak`) | Primorsko-goranska, HR | 11 | 6 |  |  |

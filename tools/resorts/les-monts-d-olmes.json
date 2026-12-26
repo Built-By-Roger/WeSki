@@ -41,5 +41,20 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "way_names": {
+  "245533330": "Coq"
+ },
+ "way_names_note": "18 Coq and 19 Coquelet by their numbers and names on the resort's own current piste map (www.montsdolmes.ski, read 2026-12-26), two readings agree",
+ "split_ways_note": "245533320 Coquelet: shown from the Cadène lift down to Myrtilles, which it meets on the map too. The lower part goes on to the foot of the Cadène lift on the map; our line stops 235 m before it, so that part stays hidden until the missing piece is drawn",
+ "split_ways": {
+  "245533320": [
+   [
+    1.739376,
+    42.832439
+   ],
+   "Coquelet",
+   ""
+  ]
  }
 }

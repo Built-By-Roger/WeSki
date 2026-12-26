@@ -2,16 +2,19 @@
  "id": "rosskopf",
  "name": "Rosskopf",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": null,
-  "url": null,
+  "source": "Rosskopf's own ski map 2026-27 (rosskopf.com, Rosskopf-Winter-Inverno.pdf, made 2026-11-18), numbers, names and colours in its legend, read by hand 2026-12-23",
+  "url": "https://www.rosskopf.com/media/54fc23aa-0887-4c3d-8b79-ec7164de414e/20261203143653/Rosskopf-Winter-Inverno.pdf",
   "skimap_area": "2097",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-26"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "Rosskopf's own ski map 2026-27 (rosskopf.com, Rosskopf-Winter-Inverno.pdf, made 2026-11-18), numbers, names and colours in its legend, read by hand 2026-12-23",
+  "fetched": "2026-12-23"
+ },
  "osm": {
   "built": "2026-12-13"
  },
@@ -23,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zo.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

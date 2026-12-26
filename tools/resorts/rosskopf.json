@@ -35,5 +35,9 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "two_way_lifts": [
+  "170481021"
+ ],
+ "two_way_lifts_note": "leaflet 2026-27 (www.rosskopf.com, Rosskopf-Winter-Inverno.pdf, read 2026-12-26): \"Wandern … Berg- und Talfahrt 29 €\""
 }
