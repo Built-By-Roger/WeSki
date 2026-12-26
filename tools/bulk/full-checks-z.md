@@ -10,7 +10,7 @@ our names or levels (not Ånnaboda and Lackenhof, which have no map to read). Op
 | Sípark Mátraszentistván (`sipark-matraszentistvan`) | 4B was red and is blue; the lower part of 1, below the FIS sign, was black and is red | both; every other level is the same | row 1223 |
 | Vallåsen (`vallasen-hallandsas`) | nothing for Halmstad (9, green) | nothing: the page has no list of runs, and one source is not enough to hide a run | row 1224 |
 | Axalp (`axalp`) | 6 Horbigen was a black piste (its start blue) and is a yellow Abfahrt, like 7 Stalden: no last patrol round, no level | both pieces are a ski route now; every other level is the same; patrol number | row 1225 |
-| Sogn skisenter (`sogn-skisenter`) | ten pieces were one level too hard, and four green runs had a blue sign | 1 Seljeflatløypa black instead of ski route; 2, 7, 9 and 10 red instead of black; 3 Tvangenløypa blue instead of red; 4, 5 and 8 with a green sign | row 1226 |
+| Sogn skisenter (`sogn-skisenter`) | nine pieces were one level too hard, and four green runs had a blue sign | 1 Seljeflatløypa black instead of ski route; 2, 7, 9 and 10 red instead of black; 3 Tvangenløypa blue instead of red; 4, 5 and 8 with a green sign | row 1226 |
 | Słotwiny Arena (`sotwiny-arena`) | most numbers were wrong: our red 3 is 1B, and the resort's own 3 is a blue run | 1A, 1B, 2B, 3, 4A and 4B as on the map; every level is the same | row 1227 |
 | Dolní Morava (`dolni-morava-sport-relax`) | three runs were called 4 and red; two of them are the blue 5b and 5c; the last 125 m of 1b were red | Vyhlídková 1, 2 and 3 (5a, 5b, 5c), Velký Slon (1a), Malý Slon (1b) and Kamila (2a) by name; 5b, 5c and the end of 1b are blue | row 1228 |
 | Herlíkovice (`herlikovice`) | twelve pieces had no name or an old one; the end of 2 into 1 was black and is red; a run of 682 m was shown that the resort does not have | Rodinná, Sportovní, Akademická, Pětistovka, Objezdová, Lyžařská cesta and Panoramatická as in the table; the run (Spojka) is hidden | row 1229 |
@@ -25,8 +25,8 @@ Easier, one level each, every one by both readers:
 
 - Haldenköpfle 6 Haldenblick 1, red to blue: number and name in the map's list (steepest 30 m 14 degrees).
 - Sípark 4B, red to blue: number on the map (15 degrees). The lower part of 1 below the FIS sign, black to red (17 degrees): the table has one entry, "piros-fekete" (red and black), and the black part is the upper one.
-- Sogn, by number and name in the map's list: 1 ski route to black, 2, 7 and 9 black to red, 3 red to blue (at most 21 degrees for the red ones, 20 for the blue one). Two pieces without a name there: 10, black to red, by its number
-  (3.6 km, 22 degrees), and the short link from the fork of 1 to 3, ski route to black, by its place. 4, 5 and 8 get a green sign instead of a blue one;
+- Sogn, by number and name in the map's list: 1 ski route to black, 2, 7 and 9 black to red, 3 red to blue (at most 21 degrees for the red ones, 20 for the blue one). 10 has no name there: black to red, by its number
+  (3.6 km, 22 degrees). The short link from the fork of 1 to 3 (1246688206) is black on the map, but told by its place only, so it stays a ski route. 4, 5 and 8 get a green sign instead of a blue one;
   the level in the app is the same for both.
 - Dolní Morava 5b and 5c, red to blue: number on the map, name in the table ("lehká", easy; 17 and 20 degrees). The last 125 m of 1b, red to blue (14 degrees): the blue line goes on to 1.
 - Herlíkovice, the end of 2 into 1, black to red (17 degrees): number on the map; the table has "střední-těžká" (medium to hard), and the black part is the upper one.

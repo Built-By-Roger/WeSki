@@ -14,10 +14,9 @@
  },
  "scheme": "colour",
  "way_ratings": {
-  "1120033173": 2,
-  "1246688206": 3
+  "1120033173": 2
  },
- "way_ratings_note": "1120033173 is the red 10 on the map (3.6 km, steepest 30 m 22 degrees), which the printed list leaves out; 1246688206 is the short black link from the fork of 1 to 3",
+ "way_ratings_note": "1120033173 is the red 10 on the map (3.6 km, steepest 30 m 22 degrees), which the printed list leaves out; 1246688206 (173 m, black on the map, no number) is told by its place only and stays a ski route",
  "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every numbered line placed the same way and every level the same, all of them sure",
  "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own map with its list (www.sognskisenter.no, page 'kart'; the file is called 'løypekart Sogn_2016', read 2026-12-26). robots.txt of the site closes only a few paths, for everyone. 1246688205 (344 m beside Storetrekket) is a blue line without number or name on the map and keeps red; 1120033177 is blue at its start and green below and keeps blue",
  "changes": [
@@ -143,20 +142,6 @@
    "method": "map by number, both readers; the list leaves it out; easier",
    "second_read": {
     "to": 2,
-    "by": "helper given only the map and a plan without names or ratings",
-    "date": "2026-12-26"
-   }
-  },
-  {
-   "run": "link from the fork of 1 to 3 (no name)",
-   "way": 1246688206,
-   "from": 4,
-   "to": 3,
-   "source": "the resort's own map with its list (www.sognskisenter.no, page 'kart'; the file is called 'løypekart Sogn_2016', read 2026-12-26): black, ekspert",
-   "date": "2026-12-26",
-   "method": "map, by place, both readers; easier",
-   "second_read": {
-    "to": 3,
     "by": "helper given only the map and a plan without names or ratings",
     "date": "2026-12-26"
    }
