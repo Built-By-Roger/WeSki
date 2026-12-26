@@ -40,9 +40,14 @@
  "lift_names_source": "the resort's 2026/27 piste map and lift list (sunneskibike.se/pages/vara-backar), read 2026-12-24",
  "way_names_note": "names on the resort's own piste map 2026/27 with its list (sunneskibike.se, sunne-pistkarta-vinter-2026-27-v2.jpg, read 2026-12-26)",
  "split_ways_note": "black Övre Patron (300 m) ends where the red Patron comes in from Kavaljeren: the resort's own piste map 2026/27 with its list (sunneskibike.se, sunne-pistkarta-vinter-2026-27-v2.jpg, read 2026-12-26)",
+ "way_tags": {
+  "1243195910": {
+   "name": ""
+  }
+ },
+ "way_tags_note": "1243195910: Rävsvansen is not a name on the resort's own piste map 2026/27 with its list (sunneskibike.se, sunne-pistkarta-vinter-2026-27-v2.jpg, read 2026-12-26) or in its typed list of runs (sunneskibike.se/pages/vara-backar, read 2026-12-26); the line (136 m) stays shown without a name and with its level, because the second reader placed it as probably the west end of the dashed Transport",
  "drop_ways": {
-  "1243195909": "Rävsvansen, the slope under the chair lift: neither the resort's own piste map 2026/27 with its list (sunneskibike.se, sunne-pistkarta-vinter-2026-27-v2.jpg, read 2026-12-26) nor its typed list of runs (sunneskibike.se/pages/vara-backar, read 2026-12-26) has it",
-  "1243195910": "Rävsvansen, its branch to Sintram: neither the resort's own piste map 2026/27 with its list (sunneskibike.se, sunne-pistkarta-vinter-2026-27-v2.jpg, read 2026-12-26) nor its typed list of runs (sunneskibike.se/pages/vara-backar, read 2026-12-26) has it; the dashed Transport there goes the other way"
+  "1243195909": "Rävsvansen, the slope under the chair lift: neither the resort's own piste map 2026/27 with its list (sunneskibike.se, sunne-pistkarta-vinter-2026-27-v2.jpg, read 2026-12-26) nor its typed list of runs (sunneskibike.se/pages/vara-backar, read 2026-12-26) has it"
  },
  "split_ways": {
   "183874374": [

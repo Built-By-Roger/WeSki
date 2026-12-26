@@ -24,10 +24,12 @@ status list, which gives one level for each; Kubínska 1227741062, the start of 
 
 Easier: no level. Ullas väg in Sunne gets a green sign instead of a blue one: name in the map's list and "Mycket lätt" (very easy) in the typed list; steepest 30 m 16 degrees.
 
-Hidden: Sunne Rävsvansen (1243195909, 578 m, and 1243195910, 136 m), on neither the map nor the typed list. The second reader thought the short piece may be the west end of the dashed Transport; ours is
-24 degrees steep and runs the other way. No trip gets harder or more than 5 minutes longer.
+Hidden: Sunne Rävsvansen (1243195909, 578 m), on neither the map nor the typed list. No trip gets harder or more than 5 minutes longer. Its short branch (1243195910, 136 m) stays shown, red as before,
+without the name: the second reader placed it as probably the west end of the dashed Transport. Ours is 24 degrees steep and runs the other way, so it is not made easier (row 1241). It starts only from
+the hidden slope, so directions never lead over it.
 
-Patrol number, read on 2026-12-26 at 14:11 UTC on the text side of Mont-Saxonnex' piste map: "SECOURS SUR PISTE 06 49 98 18 06". No other number was taken over.
+Patrol number, read on 2026-12-26 at 14:11 UTC on the text side of Mont-Saxonnex' piste map: "SECOURS SUR PISTE 06 49 98 18 06". The map is the one of 2025/26; the tourist office's
+page with the opening times and prices for 2026/27 (www.cluses-montagnes-tourisme.com, read at 14:44 UTC) still links to it and shows no other rescue number. No other number was taken over.
 
 No complete check: Kongsberg only in part, Spiazzi di Gromo and Serre Eyraud not at all.
 

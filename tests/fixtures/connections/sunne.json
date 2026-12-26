@@ -1,7 +1,9 @@
 {
  "checked": "2026-12-13",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
- "unreachable": {},
+ "unreachable": {
+  "(unnamed run 10)": "2026-12-26: 1243195910 (136 m) starts only from the hidden Rävsvansen (1243195909, on neither the resort's map nor its list). It stays shown because the second reader placed it as probably the west end of the dashed Transport, which ours lacks (tools/bulk/rebuild-queue.md, row 1241)"
+ },
  "dead_end": {},
  "outside_core": {},
  "lift_end": {},
