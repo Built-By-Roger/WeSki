@@ -3,17 +3,17 @@
  "name": "Station du Mont Gleason",
  "trail_map": {
   "season": null,
-  "year": 2025,
-  "source": "Mont Gleason trail map 2025-27 (skimap 42103)",
-  "url": null,
+  "year": 2026,
+  "source": "the resort's own trail map of February 2026 (www.montgleason.ca, file 4x8_CARTE_ILLUSTRATOR_26.jpg, read 2026-12-26); and its typed run list with a sign for each run (the resort's conditions page, read 2026-12-26)",
+  "url": "https://www.montgleason.ca/montagne/montagne/carte-pistes-fiche-technique/",
   "skimap_area": "2210",
   "skimap_map": null,
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "Mont Gleason trail map 2025-27 (skimap 42103)",
-  "fetched": "2026-12-14"
+  "source": "the resort's own trail map of February 2026 (www.montgleason.ca, file 4x8_CARTE_ILLUSTRATOR_26.jpg, read 2026-12-26); and its typed run list with a sign for each run (the resort's conditions page, read 2026-12-26)",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-p.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

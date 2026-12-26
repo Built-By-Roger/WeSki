@@ -1,6 +1,6 @@
 {
- "source": "King Pine trail map 2025",
- "fetched": "2026-12-14",
+ "source": "the resort's own trail map of 2025 (www.kingpine.com, file King-Pine-Ski-Area-and-PSR-XC-Map_2025.jpg, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Crooked Pine": 0,
   "East Slope": 0,
@@ -20,5 +20,7 @@
   "West Slope": 1,
   "White Pine": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the map; all 17 levels are the same. Printed there and not on ours: the Cubby Carpet, two areas for tree skiing and two small terrain parks",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every line placed the same way, every level the same"
 }
