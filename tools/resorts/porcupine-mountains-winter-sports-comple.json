@@ -32,5 +32,9 @@
  "terrain_shares": {
   "1m": 89.5,
   "10m": 10.5
- }
+ },
+ "way_names": {
+  "1219076326": "Superior Plunge"
+ },
+ "way_names_note": "its name in the resort's run list and on its map (michigan.gov/skitheporkies)"
 }

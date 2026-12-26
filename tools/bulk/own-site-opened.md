@@ -310,3 +310,6 @@ soon. Royal Mountain: royalmountain.com without www has a certificate that fails
 cust-noew-portal2025-nbg1.nbg1.your-objectstorage.com, which refuses us (robots.txt: 403). SkiMore Oslo (`skimore-oslo`): its page opens, its
 maps are only on static.wixstatic.com, which refuses us. Stoos (`stoos`): the pages opened (start page, Betriebsinfo,
 sitemap, Orientierung Winter, the lifts page, the stories on pistes, skiing and the Sternegg) link no piste map.
+
+**Left out of the part after that (`full-checks-n.md`, 2026-12-26), nothing worked around:** McCauley (`mccauley-mountain`): mccauleyny.com broke the connection on the second and third
+page, counted as a refusal; do not open it again. Liberty and Roundtop: Epic resorts, whose sites refuse us.
