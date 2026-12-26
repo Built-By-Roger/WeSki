@@ -43,5 +43,11 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "way_tags": {
+  "256884217": {"aerialway:detachable": "no"},
+  "256884219": {"aerialway:detachable": "yes"},
+  "256884220": {"aerialway:detachable": "yes"}
+ },
+ "way_tags_note": "Valley Flyer (256884219) and E-Z Rider (256884220): 'High speed quad' in the key of the resort's trail map (www.alpinevalleyresort.com/trail-map/), and 'we have three high-speed quads' on its mountain information page, read 2026-12-26. The third is Super Glide (256884217): counted fast, it gives three green trips 89 m more above their level, so it keeps its present time until that is settled (row 1014 in tools/bulk/rebuild-queue.md)"
 }

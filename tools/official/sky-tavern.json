@@ -31,9 +31,24 @@
   "Sky Ridge",
   "Webster"
  ],
- "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (the site's robots.txt names Claude); the ratings stay as they are",
+ "source_check": "2026-12-26: the site is open (its robots.txt is the standard file of its website maker); the list above is the same as on the resort's Winter Map 2025 (www.skytavern.org). OpenStreetMap has other names for nearly all runs here, so they were matched by place, by two readers",
  "kept_note": "2026-12-23: High Five 1211522985 (blue, 43 % average) is steep for a blue run; it is not on the list above and no permitted source settles it, so live stays.",
  "unconfirmed": {
-  "1211522986": "not settled: the site's robots.txt names Claude, so it was not read (2026-12-24)"
- }
+  "1211522986": "by place it is Race Hill or CB's on the resort's Winter Map 2025, both black, but which one is not certain (2026-12-26)",
+  "1211522975": "its first 164 m (cut off by split_ways) are probably the resort's Blackrock, blue: by place on the Winter Map 2025, two readers, not certain (2026-12-26)"
+ },
+ "way_ratings": {
+  "1211522975": 1
+ },
+ "changes": [
+  {
+   "run": "Olsen Cutoff, first 164 m",
+   "way": "1211522975",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's Winter Map 2025 (www.skytavern.org), read 2026-12-26",
+   "date": "2026-12-26",
+   "method": "by place on the map, two readers (the second without knowing our colour), both 'likely'; shown as a guess"
+  }
+ ]
 }

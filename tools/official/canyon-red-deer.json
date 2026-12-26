@@ -36,6 +36,9 @@
   }
  ],
  "notes": [
-  "Deerfoot (22) has no level here: on Canyon's own map the printed list gives it a black diamond, the drawing a green line. The live map keeps it green: it falls 34 m over 350 m (10 %), at most 21 % over 50 m, which fits the drawing (coordinating session's decision, 2026-12-23). The resort does list the run, so its mark 'not named on the list' should go at the next rebuild. A newer map from the resort can settle it."
- ]
+  "Deerfoot (22) is green on our map with the mark 'level not confirmed': on Canyon's own map the drawing is green and the printed list gives it a black diamond, two levels apart. It falls 34 m over 350 m (10 %), at most 21 % over 50 m. Neither green nor black is taken from that (coordinating session's decision, 2026-12-26). The resort does list the run, so it has no mark 'not named on the list'. A newer map from the resort can settle it."
+ ],
+ "unconfirmed": {
+  "971533251": "the resort's own map contradicts itself on Deerfoot: green in the drawing, a black diamond in the printed list"
+ }
 }
