@@ -9,9 +9,50 @@
   "Prati": 2,
   "Prel": 2,
   "Selva Grande": 2,
-  "Slalom": 2,
-  "Training": 2
+  "Slalom bis": 2,
+  "Training": 2,
+  "Moncucco": 3,
+  "Valletta": 2,
+  "Costa": 2,
+  "Lavancale bis": 3,
+  "Muro Slalom": 3,
+  "Raccordo Lavancale": 2,
+  "Raccordo Prel-Baby": 2
  },
  "scheme": "colour",
- "second_reading": "2026-12-25: compared with the resort's 2026-27 map, its legend and the typed list on its map page: no run is rated too easy on our map. Muro Torcelli is black on the map and Medio in the list: black kept. Slalom bis is red on both and black on ours (from OpenStreetMap): the harder one stays. Lavancale bis (6b, black on the map, Medio in the list) and Moncucco (16, black on both) are not on our map; the line we call Selva Grande from the top (way 298897288, 23 % on average) could be Costa (14, red) or Moncucco, so its place has to be looked at in the next rebuild."
+ "second_reading": "2026-12-25: compared with the resort's 2026-27 map, its legend and the typed list on its map page: no run is rated too easy on our map. Muro Torcelli is black on the map and Medio in the list: black kept. Slalom bis is red on both and black on ours (from OpenStreetMap): the harder one stays. Lavancale bis (6b, black on the map, Medio in the list) and Moncucco (16, black on both) are not on our map; the line we call Selva Grande from the top (way 298897288, 23 % on average) could be Costa (14, red) or Moncucco, so its place has to be looked at in the next rebuild.",
+ "way_ratings": {
+  "298897260": 3
+ },
+ "changes": [
+  {
+   "run": "Moncucco",
+   "way": "298897288",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own piste map 2026-27 (www.domobianca365.it, read 2026-12-26)",
+   "date": "2026-12-26",
+   "method": "the first 270 m; read twice, the second time blind; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Muro Torcelli",
+   "way": "298897260",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own piste map 2026-27 (www.domobianca365.it, read 2026-12-26)",
+   "date": "2026-12-26",
+   "method": "the upper 140 m; read twice, the second time blind; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ],
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map 2026-27 (www.domobianca365.it, read 2026-12-26); every level is the same or harder on ours. The first 270 m of 298897288 are the black Moncucco and 298897260 the start of the black Muro Torcelli; both were red. The number of the piste rescue is in src/emergency.json"
 }

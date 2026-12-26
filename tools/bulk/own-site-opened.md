@@ -399,3 +399,6 @@ Hassela (hasselaski.se), Piani di Bobbio (pianidibobbio.com), Monte Bondone (www
 
 **Europe, nineteenth group (`full-checks-zn.md`, 2026-12-26): open, maps or lists read:** Saariselkä (skisaariselka.com), La Féclaz (www.chamberymontagnes.com), Tärnaby (tarnabyalpint.se), Weinebene (www.weinebene.at), Fanningberg (www.fanningberg.info), Borgafjällbackarna (borgafjallbackarna.se), Réallon (www.serreponcon.com),
 Mijanès-Donezan (www.ski-mijanes.fr), Ceillac and Abriès (lequeyras.com, and the two maps it links on woody.cloudly.space), Geilo (www.skigeilo.no), Wildhaus (wildhaus.ch), Madrisa (api.davos.ch), Szczyrk (www.szczyrkowski.pl).
+
+**Europe, twentieth group (`full-checks-zo.md`, 2026-12-26): open, maps or lists read:** Les Monts d'Olmes (www.montsdolmes.ski), Domobianca (www.domobianca365.it), Saint-Léger-les-Mélèzes (www.champsaur-valgaudemar.com), Vassfjellet (vassfjellet.no), Chabanon (www.selonnetchabanon-tourisme.fr, over HTTP/1.1 only), Benecko (www.benecko.info),
+Cima Piazzi (www.cimapiazzi.eu), Rosskopf (www.rosskopf.com), Alpe di Mera (alpedimera.it), Filzmoos (filzmoos.ski), Lagorai (www.skilagorai.it), Riihivuori (www.riihivuori.fi).

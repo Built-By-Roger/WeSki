@@ -44,5 +44,9 @@
  },
  "drop_ways": {
   "389113703": "Della Mota: not on the resort's list of 22 entries and not on its 2026-27 map (both read 2026-12-22)"
- }
+ },
+ "two_way_lifts": [
+  "322902734"
+ ],
+ "two_way_lifts_note": "winter tariff (www.cimapiazzi.eu/it/inverno/tariffe/, read 2026-12-26): \"Andata & Ritorno 18,00€\", \"Accesso Pedoni: SI\""
 }
