@@ -17,7 +17,8 @@ resort calls something else is compared only once somebody has looked.
 run of the same number. Nothing is counted: look at both runs first, position included. The same run goes under
 "map_names" in the ratings file, another run with a like name under "not_same".
 
-"push" follows every run by its OpenStreetMap way and by position, because a rebuild renumbers the runs and OpenStreetMap
+"push" also stops a map where a run's piste colour and its level do not belong together (a run drawn black that
+directions treat as red). It follows every run by its OpenStreetMap way and by position, because a rebuild renumbers the runs and OpenStreetMap
 splits ways. An easier rating is allowed only when "changes" in tools/official/<id>.json has an entry for that run ("way",
 or "run" when it names no way) whose "to" is the new rating; it is then printed with its source. A piece cut off a run has
 a way number of its own ("now way ..."): the entry, or --ok, must name that number. Named runs that disappear are listed but do not stop the push.
@@ -209,6 +210,16 @@ def gets_easier(live, new, off, ok=()):
     return out
 
 
+def signs_apart(R):
+    """The shown runs whose piste colour and level do not belong together: [(name, osm, d, c)]. The screen draws the
+    colour and directions use the level, so such a run looks harder or easier than it is treated. A black run may keep the
+    expert level (docs/TRAIL_RATINGS.md, #650 and #651). Maps with North American signs have no colour of their own."""
+    if R.get("scheme", "us") == "us":
+        return []
+    return [(T.get("name"), T.get("osm"), T["d"], T["c"]) for T in R["trails"] if not T.get("hide") and T.get("c") is not None
+            and T["d"] != o.COLOUR_LEVEL[T["c"]] and (T["d"], T["c"]) != (3, 3)]
+
+
 def gone(live, new):
     """Names of the runs shown on the live map and no longer on the new one."""
     a, b = ({T["name"] for T in R["trails"] if T.get("name") and not T.get("hide")} for R in (live, new))
@@ -244,7 +255,7 @@ def sign(r):
 
 def one(mode, rid, disk, ok):
     """(lines to print, number of runs that stop the push)"""
-    note = []
+    note, apart_ = [], []
     try:
         R = fetch(LIVE, rid)
         if mode == "names":
@@ -267,6 +278,8 @@ def one(mode, rid, disk, ok):
                     N = json.load(f)
             else:
                 N = fetch(PREVIEW, rid)
+            apart_ = [f"{rid}: {name or 'unnamed'} ({osm}): drawn {o.COLOURS[c]}, but directions treat it as level {d} of 0 to 3"
+                      for name, osm, d, c in signs_apart(N)]
             lost = gone(R, N)
             note = [f"{rid}: no longer on the map (not counted): {', '.join(lost)}"] if lost else []
             hits = [(h, h["why"]) for h in gets_easier(R, N, o.load(rid), ok)]
@@ -277,7 +290,7 @@ def one(mode, rid, disk, ok):
         out.append(f"{rid}: {h['name'] or 'unnamed'} ({h['osm']}): {sign(h['old'])} -> {sign(h['new'])}"
                    + ("" if mode == "live" else f", {h['len']} m")
                    + (f", now way {h['now']}" if h.get("now", h["osm"]) != h["osm"] else "") + (f"  allowed: {why[:140]}" if why else ""))
-    return out + note, sum(not why for _, why in hits)
+    return out + apart_ + note, sum(not why for _, why in hits) + len(apart_)
 
 
 def main(argv):
@@ -301,7 +314,7 @@ def main(argv):
             bad += n
             for line in lines:
                 print(line)
-    what = "not compared" if mode == "names" else "easier than the ratings file, or not compared" if mode == "live" else "would get easier without a reason, or not compared"
+    what = "not compared" if mode == "names" else "easier than the ratings file, or not compared" if mode == "live" else "would get easier without a reason, sign and level apart, or not compared"
     print(f"{len(ids)} maps read: {bad} {what}")
     return 1 if bad else 0
 
