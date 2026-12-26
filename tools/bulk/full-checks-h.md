@@ -17,9 +17,9 @@ Mountain High was left out: its site refuses us. Owl's Head took its place.
 | Mt. Baker (`mt-baker`) | the patrol number came from skimap.org | the same number, 360-300-7070, is on the resort's trail map page | Chairs 3 and 7 have very long ride times: queue row 994. Not on the resort's map under our names: Sticky Wicket, C-3 Lift Line, Gold Mine, Inside Cliff Boundary Run, Death Star. Not drawn: 7/8 Road, 8 to 5, Bobcat, Chair 2 Access, Holiday, Hoofers, Little Red Riding Hood, Roly Poly |
 | Bluewood (`bluewood`) | no emergency number | 509-380-4601, "Emergency on the mountain" | six areas in purple boxes have no level on the map; ours are double black and stay so |
 | Manning Park (`manning-park`) | nothing | nothing | not drawn: Apple Bowl Hike, Sun Step Traverse. No patrol number on the pages read |
-| Pats Peak (`pats-peak`) | the patrol number came from skimap.org | the same number, 603-428-7911, is on the resort's ski patrol page | nothing |
+| Pats Peak (`pats-peak`) | nothing | the patrol number, 603-428-7911, is the same; its source is now the address of the resort's ski patrol page (before: another address on the resort's site) | its site answered us at 00:40 UTC and showed a bot check later that night: closed for us now |
 | Schuss Mountain (`schuss-mountain`) | Mellow Yellow was green | black: the map of January 2026 draws a black line with a black diamond and a park sign | Sapporo is blue on the drawing and black in the table: black kept. Not drawn: Little Red Riding Woods, Natty Glades, Purple Daze, River Run, Sally's Alley, Torino Glades. No patrol number on the pages read; the site stopped answering us (403) on an old map file |
-| Giants Ridge (`giants-ridge`) | no patrol number | 218-865-8019 | our map spells Innsbruck "Insbruck". Not drawn: the Garmisch terrain park |
+| Giants Ridge (`giants-ridge`) | no patrol number | 218-865-8019 | our map spells Innsbruck "Insbruck". The site answered us at 00:40 UTC and showed a bot check later that night: closed for us now. Not drawn: the Garmisch terrain park |
 
 "High-speed" or "detachable" was looked for on every page and map read. Nordic Express (Nordic Valley) and Skyline Express (Bluewood) are called that, and ours
 already ride at that speed.

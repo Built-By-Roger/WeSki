@@ -262,6 +262,17 @@ Mine Shaft) and other levels: leave out entries that carry a `type`. Still close
 lamp10.skilouise.com (its robots.txt redirects to that of www.skilouise.com), with number, name and symbol of 171 runs: read on 2026-12-24
 as a picture, because the file has no text. Still closed: status.skilouise.com.
 
+## Sites that closed to us on 2026-12-26
+
+Not in the table, because their ratings files are complete. Make no more requests to these four.
+
+| Mountain | Address | What happened |
+| --- | --- | --- |
+| Mountain High (`mountain-high`) | www.mthigh.com | robots.txt closes the whole site to every automated reader; no page opened |
+| Schuss Mountain (`schuss-mountain`) | www.shantycreek.com | pages and the map of January 2026 were served; then refused (403) on an old map file |
+| Giants Ridge (`giants-ridge`) | www.giantsridge.com | pages served at 00:40 UTC (safety, patrol, mountain report, map); a bot check later the same night |
+| Pats Peak (`pats-peak`) | www.patspeak.com | pages served at 00:40 UTC (ski patrol, safety, map); a bot check later the same night |
+
 ## Resorts whose ratings had been read only from a map: their own run lists (2026-12-24)
 
 robots.txt first, each time. Typed lists with a level per run were read for Mount Washington, Arosa Lenzerheide, Smugglers' Notch, Saalbach, Bolton
