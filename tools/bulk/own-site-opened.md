@@ -264,7 +264,7 @@ as a picture, because the file has no text. Still closed: status.skilouise.com.
 
 ## Sites that closed to us on 2026-12-26
 
-Not in the table, because their ratings files are complete. Make no more requests to these four.
+Not in the table, because their ratings files are complete. Make no more requests to these five.
 
 | Mountain | Address | What happened |
 | --- | --- | --- |
@@ -272,6 +272,7 @@ Not in the table, because their ratings files are complete. Make no more request
 | Schuss Mountain (`schuss-mountain`) | www.shantycreek.com | pages and the map of January 2026 were served; then refused (403) on an old map file |
 | Giants Ridge (`giants-ridge`) | www.giantsridge.com | pages served at 00:40 UTC (safety, patrol, mountain report, map); a bot check later the same night |
 | Pats Peak (`pats-peak`) | www.patspeak.com | pages served at 00:40 UTC (ski patrol, safety, map); a bot check later the same night |
+| Snowy Range (`snowy-range`) | snowyrangeski.com | robots.txt closes the whole site to Claude by name; no page used |
 
 ## Resorts whose ratings had been read only from a map: their own run lists (2026-12-24)
 
