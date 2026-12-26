@@ -1,6 +1,6 @@
 {
- "source": "Poley Mountain trail map 2025-27 (skimap 49229)",
- "fetched": "2026-12-14",
+ "source": "Poley Mountain's own trail map (Poley_Mountain_Trail_Map.pdf, 28 Dec 2025) and run list, www.poleymountain.com",
+ "fetched": "2026-12-26",
  "runs": {
   "Big Dipper": 0,
   "Bullet": 1,
@@ -11,17 +11,26 @@
   "Lem's Lane": 2,
   "Orion's Way": 0,
   "Phil's Folly": 0,
-  "Shot gun": 2,
   "Sidewinder": 2,
   "Sno-Berg": 0,
-  "Super Nova": 1
+  "Super Nova": 1,
+  "Shotgun": 2,
+  "Lazy Way": 0,
+  "Porky's Pass": 0,
+  "Goldilock's": 0,
+  "Snow White": 0,
+  "Corridor": 2,
+  "Sous Bois Glades": 2,
+  "L'Acadienne Glades": 3,
+  "Big Bill's Glades": 3
  },
  "blue_black": [],
- "source_check": "2026-12-26: www.poleymountain.com/robots.txt names Claude to allow it (an earlier note read it as a refusal); the resort's own trail map there (Poley_Mountain_Trail_Map.pdf) was opened for one link so far, the ratings are not compared again yet",
+ "source_check": "2026-12-26: every run compared with the resort's own map and run list, two separate readings. The 13 names rated before have the same level there. 317201210 is probably Some Easy (green there), but the label stands in an open field, so it keeps blue and no name",
  "way_ratings": {
   "321221893": 2
  },
  "unconfirmed": {
-  "321221893": "link from Lem's Lane to Fanny: drawn on the resort's map without a name or level, read 2026-12-26"
+  "321221893": "link from Lem's Lane to Fanny: drawn on the resort's map without a name or level, read 2026-12-26",
+  "320037767": "Connector: a run on the resort's map and page, printed without a level, read 2026-12-26"
  }
 }
