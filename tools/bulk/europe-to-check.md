@@ -12,7 +12,7 @@ current map or run list. A mountain that is only named in a list of claims, or h
 
 Of the first 146: **87** are done, **18** could only be done in part, **40** are not possible, **1** waits for the owner, **0** are still to do.
 
-Of the 303 after them: **206** are done, **7** could only be done in part, **3** are not possible, **87** are still to do.
+Of the 303 after them: **217** are done, **7** could only be done in part, **3** are not possible, **76** are still to do.
 
 This file is the reference: a mountain gets its result in the last column.
 
@@ -266,7 +266,7 @@ This file is the reference: a mountain gets its result in the last column.
 | 230 | Queyras - Haut-Guil (Abriès) (`queyras-haut-guil-abries`) | Hautes-Alpes, France | 21 | 8 |  | done 2026-12-26, `full-checks-zn.md` |
 | 231 | Monte Pora (`monte-pora`) | Bergamo, Italy | 21 | 7 |  |  |
 | 232 | Skigebiet Hinterstoder (`hinterstoder`) | Upper Austria, Austria | 20 | 19 |  | done 2026-12-26, `full-checks-zl.md` |
-| 233 | Schönried - Saanenmöser - Zweisimmen - St. Stephan (`schonried-saanenmoser-zweisimmen-st-step`) | Bern, Switzerland | 20 | 16 |  |  |
+| 233 | Schönried - Saanenmöser - Zweisimmen - St. Stephan (`schonried-saanenmoser-zweisimmen-st-step`) | Bern, Switzerland | 20 | 16 |  | done 2026-12-26, `full-checks-zx.md` |
 | 234 | Ratschings-Jaufen (`ratschings-jaufen`) | Bolzano/Bozen, Italy | 20 | 12 |  | done 2026-12-26, `full-checks-zl.md` |
 | 235 | Elsigenalp (`elsigenalp`) | Bern, Switzerland | 20 | 11 |  | done 2026-12-26, `full-checks-zl.md` |
 | 236 | Estació d'esquí i muntanya Vallter 2000 (`estacio-d-esqui-i-muntanya-vallter-2000`) | Girona, Spain | 20 | 9 |  | done 2026-12-26, `full-checks-zk.md` |
@@ -445,7 +445,7 @@ This file is the reference: a mountain gets its result in the last column.
 | 409 | Hochkössen - Unterberghorn (`hochkossen-unterberghorn`) | Tyrol, Austria | 1 | 9 |  |  |
 | 410 | Laye (`laye`) | Hautes-Alpes, France | 1 | 7 |  | done 2026-12-26, `full-checks-zv.md` |
 | 411 | Røldal Skisenter (`rldal-skisenter`) | Vestland, Norway | 1 | 6 |  |  |
-| 412 | Wispile – Gstaad (`wispile-gstaad`) | Bern, Switzerland | 1 | 5 |  |  |
+| 412 | Wispile – Gstaad (`wispile-gstaad`) | Bern, Switzerland | 1 | 5 |  | done 2026-12-26, `full-checks-zx.md` |
 | 413 | Hohwald Beatenberg (`hohwald-beatenberg`) | Bern, Switzerland | 1 | 3 |  | done 2026-12-26, `full-checks-zv.md` |
 | 414 | Kristberg-Silbertal (`kristberg-silbertal`) | Vorarlberg, Austria | 1 | 3 |  |  |
 | 415 | Norefjell (`norefjell`) | Viken, Norway | 0 | 15 |  | done 2026-12-26, `full-checks-zv.md` |
@@ -460,29 +460,29 @@ This file is the reference: a mountain gets its result in the last column.
 | 424 | Harpefossen skisenter (`harpefossen-skisenter`) | Vestland, Norway | 0 | 6 |  | done 2026-12-26, `full-checks-zw.md` |
 | 425 | Jasenská dolina (`jasenska-dolina`) | Zilina, Slovakia | 0 | 6 |  | done 2026-12-26, `full-checks-zw.md` |
 | 426 | Kampenwand (`kampenwand`) | Bavaria, Germany | 0 | 6 |  | done 2026-12-26, `full-checks-zw.md` |
-| 427 | Master-Ski (`master-lesser-poland-voivodeship-eec299`) | Lesser Poland Voivodeship, Poland | 0 | 6 |  |  |
+| 427 | Master-Ski (`master-lesser-poland-voivodeship-eec299`) | Lesser Poland Voivodeship, Poland | 0 | 6 |  | done 2026-12-26, `full-checks-zx.md` |
 | 428 | Postalm (`postalm`) | Salzburg, Austria | 0 | 6 |  | done 2026-12-26, `full-checks-zw.md` |
 | 429 | Skiareál Plešivec (`skiareal-plesivec`) | Karlovy Vary, Czechia | 0 | 6 |  | done 2026-12-26, `full-checks-zw.md` |
 | 430 | Stacja narciarska Małe Ciche (`stacja-narciarska-mae-ciche`) | Lesser Poland Voivodeship, Poland | 0 | 6 |  |  |
 | 431 | Kouty (`kouty`) | Olomouc, Czechia | 0 | 5 |  | done 2026-12-26, `full-checks-zw.md` |
 | 432 | Sauda skisenter (`sauda-skisenter`) | Rogaland, Norway | 0 | 5 |  | done 2026-12-26, `full-checks-zw.md` |
 | 433 | Sogndal skisenter (`sogndal-skisenter`) | Vestland, Norway | 0 | 5 |  | done 2026-12-26, `full-checks-zw.md` |
-| 434 | Aeschiallmend (`aeschiallmend`) | Bern, Switzerland | 0 | 4 |  |  |
+| 434 | Aeschiallmend (`aeschiallmend`) | Bern, Switzerland | 0 | 4 |  | done 2026-12-26, `full-checks-zx.md` |
 | 435 | Gautefall skisenter (`gautefall-skisenter`) | Vestfold og Telemark, Norway | 0 | 4 |  | done 2026-12-26, `full-checks-zw.md` |
-| 436 | Siglufjordur (`siglufjordur`) | Northeast, IS | 0 | 4 |  |  |
+| 436 | Siglufjordur (`siglufjordur`) | Northeast, IS | 0 | 4 |  | done 2026-12-26, `full-checks-zx.md` |
 | 437 | Skilift Oberiberg (`skilift-oberiberg`) | Schwyz, Switzerland | 0 | 4 |  |  |
 | 438 | Amden Arvenbüel (`amden-arvenbuel`) | Saint Gallen, Switzerland | 0 | 3 |  |  |
-| 439 | Avers (`avers`) | Graubunden, Switzerland | 0 | 3 |  |  |
+| 439 | Avers (`avers`) | Graubunden, Switzerland | 0 | 3 |  | done 2026-12-26, `full-checks-zx.md` |
 | 440 | Ski centrum Kozinec (`centrum-kozinec`) | Zilina, Slovakia | 0 | 3 |  |  |
 | 441 | Hallingskarvet skisenter (`hallingskarvet-skisenter`) | Viken, Norway | 0 | 3 |  |  |
-| 442 | Javorový Vrch (`javorovy-vrch`) | Moravian-Silesian, Czechia | 0 | 3 |  |  |
-| 443 | Klíny (`kliny`) | Ústecký, Czechia | 0 | 3 |  |  |
-| 444 | Ski Makov (`makov`) | Zilina, Slovakia | 0 | 3 |  |  |
+| 442 | Javorový Vrch (`javorovy-vrch`) | Moravian-Silesian, Czechia | 0 | 3 |  | done 2026-12-26, `full-checks-zx.md` |
+| 443 | Klíny (`kliny`) | Ústecký, Czechia | 0 | 3 |  | done 2026-12-26, `full-checks-zx.md` |
+| 444 | Ski Makov (`makov`) | Zilina, Slovakia | 0 | 3 |  | done 2026-12-26, `full-checks-zx.md` |
 | 445 | Røros Alpinsenter Hummelfjell (`rros-alpinsenter-hummelfjell`) | Innlandet, Norway | 0 | 3 |  |  |
 | 446 | Stryn Vinterski (`stryn-vinterski`) | Vestland, Norway | 0 | 3 |  |  |
-| 447 | Buron (`buron`) | Bavaria, Germany | 0 | 2 |  |  |
+| 447 | Buron (`buron`) | Bavaria, Germany | 0 | 2 |  | done 2026-12-26, `full-checks-zx.md` |
 | 448 | Hohenbogen (`hohenbogen`) | Bavaria, Germany | 0 | 2 |  |  |
-| 449 | Jaunpass (`jaunpass`) | Bern, Switzerland | 0 | 2 |  |  |
+| 449 | Jaunpass (`jaunpass`) | Bern, Switzerland | 0 | 2 |  | done 2026-12-26, `full-checks-zx.md` |
 
 ## Look again in January 2027
 

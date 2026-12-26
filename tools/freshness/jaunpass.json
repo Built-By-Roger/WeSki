@@ -2,16 +2,19 @@
  "id": "jaunpass",
  "name": "Jaunpass",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": null,
-  "url": null,
+  "source": "the winter brochure 2026-27 with the piste map, on www.sportbahnen-jaunpass.ch, read 2026-12-23; robots.txt open",
+  "url": "https://www.sportbahnen-jaunpass.ch",
   "skimap_area": "4187",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-26"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "the winter brochure 2026-27 with the piste map, on www.sportbahnen-jaunpass.ch, read 2026-12-23; robots.txt open",
+  "fetched": "2026-12-23"
+ },
  "osm": {
   "built": "2026-12-13"
  },
@@ -23,8 +26,8 @@
   "source": "swiss"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zx.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

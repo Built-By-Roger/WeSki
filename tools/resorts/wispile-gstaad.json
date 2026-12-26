@@ -48,5 +48,20 @@
   }
  },
  "two_way_lifts": ["78342184", "327171395"],
- "two_way_lifts_note": "bergbahnen-gstaad.ch, tarifuebersicht 2026/27: single tickets 'für eine einfache Fahrt oder eine Hin- und Rückfahrt' for winter walks and tobogganing; the Wispile gondola serves both; read 2026-12-24"
+ "two_way_lifts_note": "bergbahnen-gstaad.ch, tarifuebersicht 2026/27: single tickets 'für eine einfache Fahrt oder eine Hin- und Rückfahrt' for winter walks and tobogganing; the Wispile gondola serves both; read 2026-12-24",
+ "way_names": {
+  "783373359": "62",
+  "95407383": "63",
+  "95407365": "63",
+  "95407381": "63",
+  "1551982192": "64",
+  "95407337": "64",
+  "783373363": "64",
+  "95407373": "65",
+  "95407371": "65",
+  "783373358": "67",
+  "783373357": "67",
+  "1551982194": "68"
+ },
+ "way_names_note": "on the lift company's own piste panorama (bergbahnen-gstaad.ch/winter/informationen/pistenplan, read 2026-12-26), which gives numbers and no names; two readings, the second blind, agree"
 }
