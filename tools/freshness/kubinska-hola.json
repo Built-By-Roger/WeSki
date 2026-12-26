@@ -4,16 +4,16 @@
  "trail_map": {
   "season": null,
   "year": 2025,
-  "source": "Kubínska hoľa 2025 piste map legend (skimap.org 43912); several runs list two colours, the harder taken",
-  "url": null,
+  "source": "the resort's own winter map with its list (www.kubinska.sk, zimna-mapa.jpg, read 2026-12-26)",
+  "url": "https://www.kubinska.sk/app/uploads/2025/12/zimna-mapa.jpg",
   "skimap_area": "14270",
   "skimap_map": "43912",
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "Kubínska hoľa 2025 piste map legend (skimap.org 43912); several runs list two colours, the harder taken",
-  "fetched": "2026-12-15"
+  "source": "the resort's own winter map with its list (www.kubinska.sk, zimna-mapa.jpg, read 2026-12-26)",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-za.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

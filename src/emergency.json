@@ -3937,7 +3937,11 @@
   },
   "mont-saxonnex": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "checked": "2026-12-26",
+   "phone": "+33 6 49 98 18 06",
+   "tel": "+33649981806",
+   "label": "Ski patrol",
+   "source": "https://static.apidae-tourisme.com/filestore/objets-touristiques/documents/15/24/38475791/2025_26_PLAN_PISTE_MONTSAX+2.pdf"
   },
   "mont-serein": {
    "country": "FR",

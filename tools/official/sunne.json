@@ -1,16 +1,48 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste map 2026/27 with its list (sunneskibike.se, sunne-pistkarta-vinter-2026-27-v2.jpg, read 2026-12-26) and its typed list of runs (sunneskibike.se/pages/vara-backar, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Akka": 1,
   "Ekeby": 2,
   "Hertigen": 1,
   "Kavaljeren": 2,
   "Patron": 2,
-  "Rävsvansen": 2,
   "Sintram": 3,
-  "Ullas väg": 1
+  "Ullas väg": 0,
+  "Övre Patron": 3,
+  "Högfält": 1
  },
  "scheme": "colour",
- "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (skisunne.com is an empty site); the ratings stay as they are"
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every line placed the same way and every level the same; 183874374 is black down to the junction with 1243195911 and red below; no line under the chair lift",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map 2026/27 with its list (sunneskibike.se, sunne-pistkarta-vinter-2026-27-v2.jpg, read 2026-12-26) and its typed list of runs (sunneskibike.se/pages/vara-backar, read 2026-12-26). 1054196775 is one of the green Smirre and Lill-Smirre. Not on ours: Selmas sväng and Akkasvängen (blue), Transport (dashed blue), the other green run, the lifts Ekeby 2, Smirre and Lill-Smirre",
+ "changes": [
+  {
+   "run": "Övre Patron (upper 333 m of what was Patron)",
+   "way": 183874374,
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own piste map 2026/27 with its list (sunneskibike.se, sunne-pistkarta-vinter-2026-27-v2.jpg, read 2026-12-26): Övre Patron, svår; its typed list of runs (sunneskibike.se/pages/vara-backar, read 2026-12-26): Svår",
+   "date": "2026-12-26",
+   "method": "map and list by name, both readers; made harder",
+   "second_read": {
+    "to": 3,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Ullas väg",
+   "way": 1054196771,
+   "from": 1,
+   "to": 0,
+   "source": "the resort's own piste map 2026/27 with its list (sunneskibike.se, sunne-pistkarta-vinter-2026-27-v2.jpg, read 2026-12-26): Ullas väg, green, mycket lätt; its typed list of runs (sunneskibike.se/pages/vara-backar, read 2026-12-26): Mycket lätt",
+   "date": "2026-12-26",
+   "method": "map and list by name, both readers; only the sign, the level stays the easiest",
+   "second_read": {
+    "to": 0,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ]
 }

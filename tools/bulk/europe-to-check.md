@@ -10,7 +10,7 @@ current map or run list. A mountain that is only named in a list of claims, or h
 - **146** come first: their levels do not all rest on a source of the resort read since 2026-12-21.
 - **303** come after them: their levels were compared with the resort's own list or map since 2026-12-21, but names, lifts, missing and hidden runs were not.
 
-Of the first 146: **44** are done, **5** could only be done in part, **15** are not possible, **1** waits for the owner, **81** are still to do.
+Of the first 146: **53** are done, **6** could only be done in part, **17** are not possible, **1** waits for the owner, **69** are still to do.
 
 This file is the reference: a mountain gets its result in the last column.
 
@@ -92,18 +92,18 @@ This file is the reference: a mountain gets its result in the last column.
 | 63 | Herlíkovice (`herlikovice`) | Hradec Králové, Czechia | 8 | 10 |  | done 2026-12-26, `full-checks-z.md` |
 | 64 | Kompleks Pilsko-Jontek (`kompleks-pilsko-jontek`) | Silesian Voivodeship, Poland | 8 | 9 |  | done 2026-12-26, `full-checks-z.md` |
 | 65 | Lackenhof - Ötscher (`lackenhof-otscher`) | Lower Austria, Austria | 8 | 8 |  | partly 2026-12-26, `full-checks-z.md` |
-| 66 | Mont Saxonnex (`mont-saxonnex`) | Haute-Savoie, France | 8 | 6 | part of its levels read 2026-12-24 |  |
-| 67 | Nad Nádražím - Belveder (`nad-nadrazim-belveder`) | Plzeň, Czechia | 8 | 6 | part of its levels read 2026-12-24 |  |
-| 68 | Saas-Almagell - Furggstalden/Heidbodme (`saas-almagell-furggstalden-heidbodme`) | Valais, Switzerland | 8 | 6 | part of its levels read 2026-12-24 |  |
-| 69 | La Bresse - Lispach (`la-bresse-lispach`) | Vosges, France | 8 | 5 |  |  |
-| 70 | Nax - Mont Noble (`nax-mont-noble`) | Valais, Switzerland | 8 | 5 |  |  |
-| 71 | Spiazzi di Gromo (`spiazzi-di-gromo`) | Bergamo, Italy | 8 | 5 |  |  |
-| 72 | Vichères-Bavon (`vicheres-bavon`) | Valais, Switzerland | 8 | 4 |  |  |
-| 73 | Serre Eyraud (`serre-eyraud`) | Hautes-Alpes, France | 8 | 3 |  |  |
-| 74 | Ski Sunne (`sunne`) | Varmland, Sweden | 8 | 3 |  |  |
-| 75 | Fulufjellet alpinsenter (`fulufjellet-alpinsenter`) | Innlandet, Norway | 8 | 2 |  |  |
-| 76 | Kongsberg (`kongsberg`) | Viken, Norway | 7 | 9 |  |  |
-| 77 | Kubínská hola (`kubinska-hola`) | Zilina, Slovakia | 7 | 9 |  |  |
+| 66 | Mont Saxonnex (`mont-saxonnex`) | Haute-Savoie, France | 8 | 6 | part of its levels read 2026-12-24 | done 2026-12-26, `full-checks-za.md` |
+| 67 | Nad Nádražím - Belveder (`nad-nadrazim-belveder`) | Plzeň, Czechia | 8 | 6 | part of its levels read 2026-12-24 | done 2026-12-26, `full-checks-za.md` |
+| 68 | Saas-Almagell - Furggstalden/Heidbodme (`saas-almagell-furggstalden-heidbodme`) | Valais, Switzerland | 8 | 6 | part of its levels read 2026-12-24 | done 2026-12-26, `full-checks-za.md` |
+| 69 | La Bresse - Lispach (`la-bresse-lispach`) | Vosges, France | 8 | 5 |  | done 2026-12-26, `full-checks-za.md` |
+| 70 | Nax - Mont Noble (`nax-mont-noble`) | Valais, Switzerland | 8 | 5 |  | done 2026-12-26, `full-checks-za.md` |
+| 71 | Spiazzi di Gromo (`spiazzi-di-gromo`) | Bergamo, Italy | 8 | 5 |  | not possible: the resort's address holds only a webcam page |
+| 72 | Vichères-Bavon (`vicheres-bavon`) | Valais, Switzerland | 8 | 4 |  | done 2026-12-26, `full-checks-za.md` |
+| 73 | Serre Eyraud (`serre-eyraud`) | Hautes-Alpes, France | 8 | 3 |  | not possible: the site does not answer, the map is on a closed host |
+| 74 | Ski Sunne (`sunne`) | Varmland, Sweden | 8 | 3 |  | done 2026-12-26, `full-checks-za.md` |
+| 75 | Fulufjellet alpinsenter (`fulufjellet-alpinsenter`) | Innlandet, Norway | 8 | 2 |  | done 2026-12-24, `full-checks-za.md` |
+| 76 | Kongsberg (`kongsberg`) | Viken, Norway | 7 | 9 |  | partly 2026-12-26, `full-checks-za.md` |
+| 77 | Kubínská hola (`kubinska-hola`) | Zilina, Slovakia | 7 | 9 |  | done 2026-12-26, `full-checks-za.md` |
 | 78 | Ulricehamn Skicenter (`ulricehamn-skicenter`) | Vastra Gotaland, Sweden | 7 | 8 |  |  |
 | 79 | Bublava (`bublava`) | Karlovy Vary, Czechia | 7 | 7 | its site answers again, not read yet |  |
 | 80 | Nara (`nara`) | Ticino, Switzerland | 7 | 7 |  |  |

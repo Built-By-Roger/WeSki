@@ -36,5 +36,9 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "256320597": "Mariron"
+ },
+ "way_names_note": "spelled as on the resort's own piste map 2025/26 (lispach.com, Plan-des-pistes-Lispach-2025-2026-1.jpg, read 2026-12-26) and in its list of runs (lispach.com/domaine-alpin/, read 2026-12-26)"
 }
