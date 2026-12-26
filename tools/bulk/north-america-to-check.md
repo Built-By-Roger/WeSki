@@ -87,7 +87,7 @@ lifts, missing and hidden runs compared with the resort's own current map or run
 | 63 | Pine Knob Ski & Snowboard (`pine-knob-snowboard`) | Michigan, USA | 13 | 12 | done 2026-12-26, `full-checks-s.md` |
 | 64 | Ski Quechee (`quechee`) | Vermont, USA | 13 | 3 | done 2026-12-26, `full-checks-s.md` |
 | 65 | Swiss Valley Ski Lodge (`swiss-valley-lodge`) | Michigan, USA | 13 | 5 | done 2026-12-26, `full-checks-s.md` |
-| 66 | Bruce Mound Winter Sports Area (`bruce-mound-winter-sports`) | Wisconsin, USA | 12 | 6 |  |
+| 66 | Bruce Mound Winter Sports Area (`bruce-mound-winter-sports`) | Wisconsin, USA | 12 | 6 | not possible: its map stands on a file host that refuses us |
 | 67 | Bryce (`bryce`) | Virginia, USA | 12 | 6 | done 2026-12-26, `full-checks-s.md` |
 | 68 | Christmas Mountain (`christmas-mountain`) | Wisconsin, USA | 12 | 2 | not possible: its site breaks off the connection |
 | 69 | Hilltop (`hilltop`) | Alaska, USA | 12 | 2 | done 2026-12-26, `full-checks-s.md` |
