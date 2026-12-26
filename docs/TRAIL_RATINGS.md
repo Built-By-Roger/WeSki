@@ -82,7 +82,8 @@ records that run with the new rating and the resort's source, so record an easie
 record a resort source for stays at its live rating; `--ok <way id>` is for one looked at by hand and found right. A piece
 cut off a run has a number of its own ("now way ..."): the entry or `--ok` must name that number. Run
 it on the branch that holds the newest ratings file. Runs that are no longer on the map are listed, not counted: look at
-them too. `python3 tools/check_easier.py live` checks every live map against its ratings file; on a branch, maps pushed
+them too. It also stops a map where a run's colour and its level do not belong together (Changbaishan's S1 was drawn
+black while directions treated it as red, 2026-12-26); the resort tests check the same. `python3 tools/check_easier.py live` checks every live map against its ratings file; on a branch, maps pushed
 from another branch show up until both are merged, and the output says so. `live` also lists the named runs a ratings file does not have: it compares by name, so look there for a run the resort
 calls something else (`map_names` gives it the listed run's rating; `same_as` only explains the name, it does not rate the run).
 `python3 tools/check_easier.py names` shortens that listing to the runs shown easier than the most similar name in the
