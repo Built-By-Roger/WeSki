@@ -3,17 +3,17 @@
  "name": "Le Collet d'Allevard",
  "trail_map": {
   "season": "2025-26",
-  "year": null,
-  "source": "the resort's live piste list with a colour per piste (infomontagne.les7laux.com/infos-pistes-collet.php, shown on lecollet.com/hiver/skier/infos-pistes), and its own piste plan 2025/26 (reservation.lecollet.com, documentation-PLANPISTE-FR.pdf, made 2025-12-17); both read 2026-12-22, and they agree o",
-  "url": null,
+  "year": 2025,
+  "source": "the resort's own piste plan of December 2025 (reservation.lecollet.com, documentation-PLANPISTE-FR.pdf, read 2026-12-26)",
+  "url": "https://reservation.lecollet.com/medias/documents/documentation/documentation-PLANPISTE-FR.pdf",
   "skimap_area": "731",
   "skimap_map": null,
-  "read_on": "2026-12-22"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "the resort's live piste list with a colour per piste (infomontagne.les7laux.com/infos-pistes-collet.php, shown on lecollet.com/hiver/skier/infos-pistes), and its own piste plan 2025/26 (reservation.lecollet.com, documentation-PLANPISTE-FR.pdf, made 2025-12-17); both read 2026-12-22, and they agree o",
-  "fetched": "2026-12-22"
+  "source": "the resort's own piste plan of December 2025 (reservation.lecollet.com, documentation-PLANPISTE-FR.pdf, read 2026-12-26)",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-22"
@@ -26,8 +26,8 @@
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zi.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

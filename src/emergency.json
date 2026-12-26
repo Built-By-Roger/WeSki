@@ -661,7 +661,13 @@
   },
   "abondance": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 4 50 73 10 62",
+   "tel": "+33450731062",
+   "label": "Ski patrol",
+   "source": "https://www.portesdusoleil.com/app/uploads/lesportesdusoleil/2026/11/PDS_PLAN-HIVER-2026-27_ROC-DENFER.pdf",
+   "source_note": "the Portes du Soleil sector map of Roc d'Enfer 2026-27, list INFORMATION SLOPES & RESCUE, read 2026-12-26 17:12 UTC: Abondance +33 (0)4 50 73 10 62, Service des pistes joignable de 9h à 17h",
+   "note": "From 9 am to 5 pm. At other times call 112.",
+   "checked": "2026-12-26"
   },
   "adatara-kogen": {
    "country": "JP",
@@ -3446,7 +3452,12 @@
   },
   "le-collet-d-allevard": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 4 76 45 05 65",
+   "tel": "+33476450565",
+   "label": "Ski patrol",
+   "source": "https://reservation.lecollet.com/medias/documents/documentation/documentation-PLANPISTE-FR.pdf",
+   "source_note": "the resort's own piste plan, page 1, read 2026-12-26 17:17 UTC: Secours, Service des pistes n°+33 (0)4 76 45 05 65",
+   "checked": "2026-12-26"
   },
   "le-grand-bornand": {
    "country": "FR",
@@ -4035,7 +4046,12 @@
   },
   "montagnes-de-lans": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 4 76 95 43 04",
+   "tel": "+33476954304",
+   "label": "Ski patrol",
+   "source": "https://skipass.lansenvercors.com/media/v/e5f39c8fd8/download/lansenvercorsb2c/cms/media/S%C3%A9lection%20photos%20e-liberty/Plan%20Piste/REML_PlAN_DES_PISTES_web.pdf",
+   "source_note": "the resort's own piste plan REML_PlAN_DES_PISTES_web.pdf, read 2026-12-26 17:11 UTC: SECOURS 04 76 95 43 04",
+   "checked": "2026-12-26"
   },
   "montana-snowbowl": {
    "country": "US",
@@ -5157,7 +5173,13 @@
   },
   "roc-d-enfer": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 4 50 79 61 24",
+   "tel": "+33450796124",
+   "label": "Ski patrol",
+   "source": "https://www.portesdusoleil.com/app/uploads/lesportesdusoleil/2026/11/PDS_PLAN-HIVER-2026-27_ROC-DENFER.pdf",
+   "source_note": "the sector map 2026-27, read 2026-12-26 17:12 UTC: N° DES SECOURS +33 4 50 79 61 24 ou 112 en dehors des horaires d'ouverture",
+   "note": "From 9 am to 5 pm. At other times call 112.",
+   "checked": "2026-12-26"
   },
   "roccaraso-rivisondoli": {
    "country": "IT",

@@ -47,5 +47,22 @@
   "other": 100.0
  },
  "two_way_lifts": ["23275859"],
- "two_way_lifts_note": "rocdenfer.com, winter passes for pedestrians: 'à la montée, comme à la descente, la Télécabine de la Grande Terche'; read 2026-12-24"
+ "two_way_lifts_note": "rocdenfer.com, winter passes for pedestrians: 'à la montée, comme à la descente, la Télécabine de la Grande Terche'; read 2026-12-24",
+ "way_names": {
+  "386909534": "Le Grand Souvroz",
+  "386909533": "Le Grand Souvroz",
+  "386909523": "Le Grand Souvroz",
+  "386909529": "Le Grand Souvroz",
+  "386909526": "Le Grand Souvroz",
+  "288898197": "Le Grand Souvroz",
+  "527379018": "Le Grand Souvroz",
+  "904735507": "Le Grand Souvroz",
+  "386909525": "Le Grand Souvroz"
+ },
+ "way_names_note": "20 Le Grand Souvroz, red, on the sector map 2026-27 (www.portesdusoleil.com, PDS_PLAN-HIVER-2026-27_ROC-DENFER.pdf, read 2026-12-26), two readings agree; OpenStreetMap calls the lower part Chemin de la Chèvrerie à Foron",
+ "drop_ways": {
+  "1081722240": "unnamed loop below Graydon: not on the sector map 2026-27 (www.portesdusoleil.com, PDS_PLAN-HIVER-2026-27_ROC-DENFER.pdf, read 2026-12-26), found so by two readers, and nothing in the list of runs points to it",
+  "288894865": "unnamed way from Graydon bis towards Chargeau: not on the sector map 2026-27 (www.portesdusoleil.com, PDS_PLAN-HIVER-2026-27_ROC-DENFER.pdf, read 2026-12-26), found so by two readers, and nothing in the list of runs points to it",
+  "818692406": "unnamed way from Graydon bis towards Chargeau, lower part: not on the sector map 2026-27 (www.portesdusoleil.com, PDS_PLAN-HIVER-2026-27_ROC-DENFER.pdf, read 2026-12-26), found so by two readers, and nothing in the list of runs points to it"
+ }
 }

@@ -377,3 +377,8 @@ Himmelfjäll (www.idrehimmelfjall.se), Bürchen and Scuol (infosnow.ch), Reitera
 
 **woody.cloudly.space (piste maps of Queyras - Molines and Orcières):** its robots.txt only explains the signals; it sets none, has no User-agent or Disallow line, and says a missing signal neither grants nor restricts. So nothing is
 closed (2026-12-26): the piste maps those two resorts link from their own pages may be opened, one request each, nothing else. A page or file that carries its own "ai-input=no" is a refusal. The same holds for other hosts with the same text.
+
+**Europe, fourteenth group (`full-checks-zi.md`, 2026-12-26): open, maps or lists read:** Queyras (lequeyras.com's piste map on woody.cloudly.space, one request), Aprica (www.apricaonline.com, wait 10 seconds between requests), Le Collet
+(www.lecollet.com, reservation.lecollet.com, infomontagne.les7laux.com), Valfréjus and La Norma's map (www.valfrejus.ski), Guzet (www.guzet.ski; without www the certificate fails), Montagnes de Lans (skipass.lansenvercors.com), Gréolières
+(stations-greolieres-audibergue.com), Roc d'Enfer (www.portesdusoleil.com), Corvatsch (infosnow.ch), Ordino-Arcalis (www.ordinoarcalis.com), Glencoe (www.glencoemountain.co.uk), Hovden (hovden.com). **Closed:** www.aussois.com (403),
+la-norma.com and www.la-norma.com (break the connection), www.lequeyras.com (own certificate; lequeyras.com is open).
