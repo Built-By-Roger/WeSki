@@ -31,5 +31,16 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "403079490": "4 - Grat Abfahrt",
+  "403079489": "3a - Skiweg",
+  "1586861965": "3a - Skiweg",
+  "403079491": "3b - 9er Hang",
+  "403079487": "3c - verlängerter 9er Hang",
+  "403079493": "3 - Nordabfahrt",
+  "1586861964": "3 - Nordabfahrt",
+  "403079488": "5 - Alte Bergstation"
+ },
+ "way_names_note": "by number on the resort's own numbered map in its folder of winter 2026/27 (bergwelt-hahnenkamm.at, read 2026-12-26), two readings agree"
 }

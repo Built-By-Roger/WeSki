@@ -1,9 +1,20 @@
 {
- "source": "Tannheimer Tal Bergbahnen live status page (tannheimertal.com/de/live/geoeffnete-anlagen, 2026/27): piste number, name and difficulty; Füssener Jöchle names a red (11) and a black (11a) run, harder taken",
- "fetched": "2026-12-15",
+ "source": "the valley's own piste plan (www.tannheimertal.com/pdfs/skigebiete/pistenplan-tannheimer-tal.pdf, November 2024, read 2026-12-26) and its live list of runs (tannheimertal.com/de/live/geoeffnete-anlagen, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Füssener Jöchle": 3,
   "Jochalpe": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "numbers": {
+  "10": 1
+ },
+ "way_ratings": {
+  "1226344053": 1,
+  "1226344057": 1,
+  "1226344055": 1,
+  "198930487": 3
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every numbered line placed the same way with the same colour; 1226344054 and 1226344056 are not found on the plan",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the valley's own piste plan (www.tannheimertal.com/pdfs/skigebiete/pistenplan-tannheimer-tal.pdf, November 2024, read 2026-12-26) and its live list of runs (tannheimertal.com/de/live/geoeffnete-anlagen, read 2026-12-26). The plan draws 11 red from the top to the base and only 198930487 black as 11a. Our other pieces of the valley run (245364390, 92342009, 1410336197, 1410336198) are told only by their place, so they stay black. 1073535035 is on the plan the lower part of blue 10 and stays black for the same reason. 8 is blue on the plan, not green. Not on ours: the second upper line of 9 (blue), the red link from the middle line of 12 to its lower line. No rescue number is printed"
 }

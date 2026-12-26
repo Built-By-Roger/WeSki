@@ -47,7 +47,28 @@
  },
  "way_names": {
   "53533129": "Toppheisen",
-  "1342532516": "Paralellen"
+  "1342532516": "Paralellen",
+  "544848498": "Turløypa"
  },
- "lift_names_source": "the resort's status page and trail map (tromsoalpinpark.no/status), read 2026-12-24"
+ "lift_names_source": "the resort's status page and trail map (tromsoalpinpark.no/status), read 2026-12-24",
+ "way_names_note": "the outer line of 5 Turløypa to the base on the resort's own map and status list (tromsoalpinpark.no/en/status, read 2026-12-26), two readings agree",
+ "split_ways_note": "Turløypa is blue as far as the turn-off of Utforløypa and red below it; the inner line to the base is the last pitch of 6 Utforløypa, red, below the crossing with 544848497: the resort's own map and status list (tromsoalpinpark.no/en/status, read 2026-12-26)",
+ "split_ways": {
+  "437479227": [
+   [
+    19.075314,
+    69.667261
+   ],
+   "Turløypa",
+   "Turløypa"
+  ],
+  "1342532518": [
+   [
+    19.078125,
+    69.673775
+   ],
+   "Turløypa",
+   "Utforløypa"
+  ]
+ }
 }
