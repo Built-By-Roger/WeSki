@@ -264,7 +264,7 @@ as a picture, because the file has no text. Still closed: status.skilouise.com.
 
 ## Sites that closed to us on 2026-12-26
 
-Not in the table, because their ratings files are complete. Make no more requests to these five.
+Not in the table, because their ratings files are complete. Make no more requests to these six.
 
 | Mountain | Address | What happened |
 | --- | --- | --- |
@@ -273,6 +273,7 @@ Not in the table, because their ratings files are complete. Make no more request
 | Giants Ridge (`giants-ridge`) | www.giantsridge.com | pages served at 00:40 UTC (safety, patrol, mountain report, map); a bot check later the same night |
 | Pats Peak (`pats-peak`) | www.patspeak.com | pages served at 00:40 UTC (ski patrol, safety, map); a bot check later the same night |
 | Snowy Range (`snowy-range`) | snowyrangeski.com | robots.txt closes the whole site to Claude by name; no page used |
+| Beidahu (`beidahu`) | omo-oss-image.thefastimg.com | the host of the pictures on www.beidahu.com; robots.txt is open, but every picture was refused (567) |
 
 ## Resorts whose ratings had been read only from a map: their own run lists (2026-12-24)
 
@@ -298,6 +299,9 @@ loads by script and its trail map sits on cms.rideboreal.com, whose robots.txt c
 **Shawnee Mountain (`shawnee-mountain`): bot check since 2026-12-26, do not open.** shawneemt.com answered plain requests early that day (what was read then is used) and stopped
 another session's later with a check for automated readers.
 
+**Poley Mountain (`poley-mountain`): open (2026-12-26).** Its robots.txt names Claude to allow it; an earlier note of ours read that as a refusal. The trail map there
+(Poley_Mountain_Trail_Map.pdf) was opened for one link so far.
+
 **White Pine (`white-pine`), Sky Tavern (`sky-tavern`): open since 2026-12-26.** `hand-check-priority.md` listed both as closed, because their robots.txt names our kind of
 reader. It is the standard file of their website maker: the names stand in one group together with `*`, and the group closes only a few paths. Everything else may be read. A site
 whose robots.txt closes everything to our kind of reader in a group of its own stays closed.
@@ -313,3 +317,10 @@ sitemap, Orientierung Winter, the lifts page, the stories on pistes, skiing and 
 
 **Left out of the part after that (`full-checks-n.md`, 2026-12-26), nothing worked around:** McCauley (`mccauley-mountain`): mccauleyny.com broke the connection on the second and third
 page, counted as a refusal; do not open it again. Liberty and Roundtop: Epic resorts, whose sites refuse us.
+
+**Le Sauze (`le-sauze-1400-le-super-sauze-1700`), Branäs (`branas`), Thredbo (`thredbo`) (2026-12-26): do not open.** The robots.txt of sauze.com names automated readers
+like ours and closes everything. Branäs' map PDF stands on cdn.branasgruppen.se and Thredbo's 2026 map on cdn.thredbo.com.au: both answer the request for robots.txt with a
+refusal. www.branas.se and www.thredbo.com.au themselves are open.
+
+**Bardonecchia (`bardonecchia`), Paganella (`paganella-sciistica-andalo-fai-della-pag`) (2026-12-26): open, not every address.** Their robots.txt closes addresses with
+"WebbinsCacheCounter"; the map images are linked only that way and were not fetched. Paganella's map PDF has an open address.

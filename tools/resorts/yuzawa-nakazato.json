@@ -41,5 +41,15 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "way_names": {
+  "504313959": "Training",
+  "504313960": "Extreme",
+  "504313961": "Challenge"
+ },
+ "way_names_note": {
+  "504313959": "in OpenStreetMap a backcountry line without a name; S5 Challenge, S6 Extreme and S7 Training on the 2027 course map, black (advanced), ungroomed, read 2026-12-26, two readings agree",
+  "504313960": "in OpenStreetMap a backcountry line without a name; S5 Challenge, S6 Extreme and S7 Training on the 2027 course map, black (advanced), ungroomed, read 2026-12-26, two readings agree",
+  "504313961": "in OpenStreetMap a backcountry line without a name; S5 Challenge, S6 Extreme and S7 Training on the 2027 course map, black (advanced), ungroomed, read 2026-12-26, two readings agree"
  }
 }

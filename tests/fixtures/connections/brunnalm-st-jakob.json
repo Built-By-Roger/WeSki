@@ -2,7 +2,9 @@
  "checked": "2026-12-13",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
  "unreachable": {},
- "dead_end": {},
+ "dead_end": {
+  "(unnamed run 43)": "the resort's own map draws this ski route down to St. Veit, where it ends in the valley away from the lifts (2026-12-26)"
+ },
  "outside_core": {},
  "lift_end": {},
  "uphill": {},

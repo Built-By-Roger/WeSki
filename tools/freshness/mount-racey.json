@@ -2,18 +2,18 @@
  "id": "mount-racey",
  "name": "Mount Racey",
  "trail_map": {
-  "season": null,
-  "year": null,
-  "source": "mount-racey trail map (skimap.org), labels read by hand; Japanese scheme",
-  "url": null,
+  "season": "2025-26",
+  "year": 2025,
+  "source": "the resort's own guide map and course list (yubari-resort.co.jp/gm_c_guide/)",
+  "url": "https://yubari-resort.co.jp/gm_c_guide/",
   "skimap_area": "1291",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "mount-racey trail map (skimap.org), labels read by hand; Japanese scheme",
-  "fetched": "2026-12-15"
+  "source": "the resort's own guide map and course list (yubari-resort.co.jp/gm_c_guide/)",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-13"

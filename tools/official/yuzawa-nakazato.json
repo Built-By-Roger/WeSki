@@ -8,7 +8,11 @@
   "No. 6": 0,
   "No. 6 Event": 0,
   "Panorama": 2,
-  "Parallel": 2
+  "Parallel": 2,
+  "Challenge": 3,
+  "Training": 3,
+  "Extreme": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "runs_added_note": "2026-12-26: S5 Challenge, S6 Extreme and S7 Training on the 2027 course map, black (advanced), ungroomed, read 2026-12-26, two readings agree"
 }

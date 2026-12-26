@@ -23,8 +23,12 @@
   "315806617": 1,
   "315806619": 1,
   "315806622": 1,
-  "1088775576": 1
+  "1088775576": 1,
+  "677435189": 2
  },
- "way_ratings_note": "read by place on a true plan by two readers, the second blind. The names agree (the map writes Tassons). The liaison Les Vuargnes is orange on the map, a colour of its own without a level: 677435185, 677435186, 677435189, 1089315941",
- "changes": []
+ "way_ratings_note": "read by place on a true plan by two readers, the second blind. The names agree (the map writes Tassons). The liaison Les Vuargnes is orange on the map, a colour of its own without a level: 677435185, 677435186, 677435189, 1089315941 2026-12-26, by place: 677435189: the lower branch of the orange liaison Les Vuargnes, from the Baby des Combes top to Les Mouilles; no level on the map, so red like its upper half, as a guess, read 2026-12-26, two readings agree.",
+ "changes": [],
+ "unconfirmed": {
+  "677435189": "orange liaison on the resort's map, without a level"
+ }
 }

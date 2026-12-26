@@ -38,5 +38,11 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_tags": {
+  "784894155": {
+   "piste:grooming": "no"
+  }
+ },
+ "way_tags_note": "2026-12-26: 784894155: orange dashed line 'Skiroute' with a red diamond, from the Feistritzlift top towards St. Veit. In OpenStreetMap backcountry lines without a name; drawn on the resort's own map, read 2026-12-26, two readings agree."
 }

@@ -52,5 +52,11 @@
  ],
  "isolated_notes": {
   "Bünda": "rule: not joined to the rest of the lifts on the map"
+ },
+ "way_names": {
+  "103548297": "Müli"
+ },
+ "way_names_note": {
+  "103548297": "in OpenStreetMap a backcountry line without a name; the first metres of 13 Müli, yellow on the 2026/27 map (neither prepared nor checked), read 2026-12-26, two readings agree"
  }
 }

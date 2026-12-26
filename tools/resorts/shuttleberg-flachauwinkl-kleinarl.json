@@ -47,6 +47,46 @@
  "isolated_notes": {
   "Beginnerlift Kleinarl": "rule: not joined to the rest of the lifts on the map"
  },
- "way_tags": {"30765841": {"aerialway:detachable": "yes"}, "30765843": {"aerialway:detachable": "yes"}, "553078197": {"aerialway:duration": "6"}, "159142564": {"aerialway:detachable": "yes"}, "159142594": {"aerialway:detachable": "yes"}, "30765845": {"aerialway:detachable": "yes"}, "150970670": {"aerialway:detachable": "yes"}},
- "way_tags_note": "'Sieben kuppelbare Sesselbahnen mit Wetterschutzhauben': these seven chairs, named one by one on the resort's own page (https://www.shuttleberg.com/de/skigebiet/lifte-und-shuttles/, read 2026-12-25). Lumberjack Shuttle: ride time 'ca. 6 Minuten' there"
+ "way_tags": {
+  "30765841": {
+   "aerialway:detachable": "yes"
+  },
+  "30765843": {
+   "aerialway:detachable": "yes"
+  },
+  "553078197": {
+   "aerialway:duration": "6"
+  },
+  "159142564": {
+   "aerialway:detachable": "yes"
+  },
+  "159142594": {
+   "aerialway:detachable": "yes"
+  },
+  "30765845": {
+   "aerialway:detachable": "yes"
+  },
+  "150970670": {
+   "aerialway:detachable": "yes"
+  },
+  "833630335": {
+   "piste:grooming": "no"
+  },
+  "553085471": {
+   "piste:grooming": "no"
+  },
+  "833630330": {
+   "piste:grooming": "no"
+  },
+  "833630331": {
+   "piste:grooming": "no"
+  }
+ },
+ "way_tags_note": "'Sieben kuppelbare Sesselbahnen mit Wetterschutzhauben': these seven chairs, named one by one on the resort's own page (https://www.shuttleberg.com/de/skigebiet/lifte-und-shuttles/, read 2026-12-25). Lumberjack Shuttle: ride time 'ca. 6 Minuten' there 2026-12-26: 833630335: grey dashed freeride route: not prepared, in the secured area (by the Champion Shuttle); 553085471: grey dashed freeride route: not prepared, in the secured area (east of the Powder Shuttle); 833630330: grey dashed freeride route: not prepared, in the secured area (along the Family Shuttle); 833630331: grey dashed freeride route: not prepared, in the secured area (along the Absolut Shuttle). In OpenStreetMap backcountry lines without a name; drawn on the resort's own map, read 2026-12-26, two readings agree.",
+ "way_names": {
+  "553083879": "Lumberjack Line"
+ },
+ "way_names_note": {
+  "553083879": "in OpenStreetMap a backcountry line without a name; line 8 of the AbsolutPark (Lumberjack Line) on the resort's map, read 2026-12-26, two readings agree"
+ }
 }

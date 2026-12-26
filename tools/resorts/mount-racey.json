@@ -34,5 +34,33 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "way_names": {
+  "327026234": "Swinging Line B",
+  "327026233": "Swinging Line C",
+  "327026232": "Swinging Line D",
+  "327027323": "Dear Line",
+  "507084382": "Racing Line A",
+  "507084383": "Racing Line B",
+  "507084385": "Panorama Line C",
+  "327026236": "Dancing Line A",
+  "327026237": "Beginners Line A",
+  "327026235": "Beginners Line B",
+  "507084386": "Panorama Line A / Dancing Line B",
+  "507084381": "Thrilling Line",
+  "507084384": "Carving Line"
+ },
+ "way_names_note": "2026-12-26: names from the resort's own guide map (racey_ski_slope_map_2025) and course list (yubari-resort.co.jp/gm_c_guide/), matched by place with the Dancers, Beginners and Shuttle lifts; 507084381 and 507084384 are backcountry lines without a name in OpenStreetMap and two readings found them on the map",
+ "way_tags": {
+  "507084381": {
+   "piste:grooming": "no"
+  },
+  "507084384": {
+   "piste:grooming": "no"
+  }
+ },
+ "way_tags_note": "2026-12-26: Thrilling Line is a run between trees and Carving Line is 未圧雪 (not groomed) in the course list",
+ "drop_ways": {
+  "327026441": "winter 2026-27 only, bring it back afterwards: the resort says シャトル６ゴンドラ is closed this season (2026-2027) for work on the equipment and plans to reopen in December 2027 (yubari-resort.co.jp/2026_2027_open/, read 26 Dec 2026)"
  }
 }
