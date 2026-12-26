@@ -4546,7 +4546,12 @@
   },
   "peek-n-peak": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "716-355-4141 ext. 7358",
+   "tel": "+17163554141,7358",
+   "label": "Ski patrol",
+   "source": "https://www.pknpk.com/wp-content/uploads/2026/11/Peak_Rental-Map_8x4ft_2026_SM-scaled.png",
+   "note": "The resort's main number, extension 7358. Printed on its 2026 trail map.",
+   "checked": "2026-12-26"
   },
   "pejo-3000": {
    "country": "IT",
@@ -5331,7 +5336,12 @@
   },
   "shawnee-mountain": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "570-807-0059",
+   "tel": "+15708070059",
+   "label": "Ski patrol",
+   "source": "https://shawneemt.com/mountain-safety/",
+   "note": "For immediate ski patrol assistance.",
+   "checked": "2026-12-26"
   },
   "shiga-kogen-ichinose-family": {
    "country": "JP",
@@ -6230,7 +6240,12 @@
   },
   "touristique-du-massif-du-sud": {
    "country": "CA",
-   "checked": "2026-12-13"
+   "phone": "1-877-869-3676 ext. 0",
+   "tel": "+18778693676,0",
+   "label": "Resort emergency line (during opening hours; otherwise 911)",
+   "source": "https://massifdusud.net/fr/ouvertures",
+   "note": "The resort's main number, extension 0. Printed on its trail map; outside opening hours the map says 911.",
+   "checked": "2026-12-26"
   },
   "touristique-stoneham": {
    "country": "CA",

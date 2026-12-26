@@ -2,7 +2,7 @@
 
 Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair leaves the list when its ride time, or whether it is detachable, stands in the mountain's config with its source.
 
-1346 maps looked at, 435 with 928 chairs to look at.
+1346 maps looked at, 435 with 927 chairs to look at.
 
 ## USA and Canada
 
@@ -136,7 +136,6 @@ Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair lea
 | Hoodoo (`hoodoo`) | Big Green Machine | 132579199 | 4 | 1070 m | 7.4 min, 2.4 m/s |
 | Bristol Mountain (`bristol-mountain`) | Morning Star Quad | 143024853 | 4 | 929 m | 9.0 min, 1.7 m/s |
 | Shawnee Mountain (`shawnee-mountain`) | B Quad | 246011921 | 4 | 936 m | 6.5 min, 2.4 m/s |
-| Shawnee Mountain (`shawnee-mountain`) | C High Speed Quad | 246011923 | 4 | 905 m | 6.3 min, 2.4 m/s |
 | Centre de Ski Le Relais (`centre-de-le-relais`) | F- Le Quattro (Telesiege de l'ouest) | 199289191 | 4 | 901 m | 10.0 min, 1.5 m/s |
 | Owl's Head (`owl-s-head`) | Main Quad | 258804439 | 4 | 1098 m | 7.6 min, 2.4 m/s |
 | Owl's Head (`owl-s-head`) | Black Chair | 258804445 | 4 | 1061 m | 7.4 min, 2.4 m/s |
