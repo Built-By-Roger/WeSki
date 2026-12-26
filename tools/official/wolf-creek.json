@@ -1,6 +1,6 @@
 {
- "source": "the resort's trail map 2026 (wolfcreekski.com, WolfCreekTrailMap_2026_small.pdf, made 2026-01-27): every named run with its own symbol (green circle, blue square, black diamond, EX = extreme); and the resort's grooming report (wolfcreekski.com/grooming-report-2/, updated Dec 22, 2026): groomed runs typed under Greens, Blues and Blacks. Both read 2026-12-22",
- "fetched": "2026-12-22",
+ "source": "the resort's trail map 2026 (wolfcreekski.com, WolfCreekTrailMap_2026_small.pdf, made 2026-01-27): every named run with its own symbol (green circle, blue square, black diamond, EX = extreme), two separate readings; and the resort's grooming report (wolfcreekski.com/grooming-report-2/, updated Dec 25, 2026): groomed runs typed under Greens, Blues and Blacks",
+ "fetched": "2026-12-26",
  "partial": "the runs with a symbol of their own on the map or a line in the grooming report; the short chutes named along the ridge have none",
  "runs": {
   "Bunny Hop": 0,
@@ -8,13 +8,13 @@
   "Divide Trail": 0,
   "Easy Out": 0,
   "Flora": 0,
-  "Foxey": 0,
-  "G Eliot Parkway": 0,
+  "Foxy": 0,
+  "C. Elliott Parkway": 0,
   "Kelly Boyce Trail": 0,
   "Nova": 0,
   "Okey Dokey": 0,
   "Schuss Boom": 0,
-  "Shh Look": 0,
+  "Schlook": 0,
   "Spencer's Run": 0,
   "Susan's": 0,
   "Tail Spin": 0,
@@ -67,7 +67,7 @@
   "Close Call": 2,
   "Constellations": 2,
   "Coyote Park Trail": 2,
-  "Crowe's Nest": 2,
+  "Crow's Nest": 2,
   "Erika's Glades": 2,
   "Exhibition": 2,
   "Feather Duster": 2,
@@ -84,7 +84,7 @@
   "Scat": 2,
   "Serendipity": 2,
   "Shazam": 2,
-  "Shutty's Hollows": 2,
+  "Snuffy's Hollow": 2,
   "Sidewinder": 2,
   "Silver Streak": 2,
   "Star Wars": 2,
@@ -113,9 +113,10 @@
   "Waterfall Gully": 3,
   "Bamboo": 3,
   "Birdy Bird": 3,
-  "Little Moka": 3
+  "Little Moka": 3,
+  "Lower Feather Duster": 1
  },
- "runs_note": "Levels: green 0, blue 1, black 2, EX 3. Where the two sources differ the harder is kept: A-Way (list green, map blue), Silver Streak (list blue, map black), Coyote Park Trail and Feather Duster (list blue, map black). Bamboo, Birdy Bird and Little Moka carry no symbol but stand among the names of the Waterfall Area, which is EX, so they take its rating. Lower Feather Duster is blue in both, but our Feather Duster is one piece from top to bottom, so all of it is black. Gun Barrel is black at the top and blue below, as on the map; it is not listed because the two pieces share the name",
+ "runs_note": "Levels: green 0, blue 1, black 2, EX 3. Where the two sources differ the harder is kept: A-Way (list green, map blue), Silver Streak (list blue, map black), Coyote Park Trail and Feather Duster (list blue, map black). Bamboo, Birdy Bird, Little Moka and Sunshine carry no symbol but stand among the names of the Waterfall Area, which is EX, so they take its rating. Alberta Face is black above and blue below on the map; all of it stays black here. The lower part of Powder Puff is called Caterpillar on the map and Lower Powder Puff in the report, both green. Gun Barrel is black at the top and blue below, as on the map; it is not listed because the two pieces share the name",
  "not_linked": {
   "Horseshoe Bowl": 3,
   "Camino Del Monte Sol": 2,
@@ -135,18 +136,7 @@
   "1583568498": 3
  },
  "way_ratings_note": "Gun Barrel: 685996714 is the upper piece (black), 686215373 the lower (blue). Powder Puff: 686215381 is the upper piece (blue), 686215380 the lower (green); map and grooming report agree. Waterfall Gates 4, 4A, 4B, 4C and 5 lead into the Waterfall Area, which is EX, so they take its rating; Gates 1 to 3 lead to The Pitch (black) and stay black",
- "held_changes": [
-  {
-   "run": "Pitche's Glade",
-   "way": 1563939279,
-   "from": 2,
-   "to": 1,
-   "source": "the resort's trail map 2026 (wolfcreekski.com, WolfCreekTrailMap_2026_small.pdf, made 2026-01-27): blue square",
-   "date": "2026-12-22",
-   "method": "not applied: easier, read once"
-  }
- ],
- "not_on_map_note": "Not on the 2026 map: 4x4, Lagerfest, Lunch Run, Jimmy's, North Woods, Exhibition Traverse and the Waterfall Gates' own runs. They keep their rating",
+ "not_on_map_note": "Not on the 2026 map: Lagerfest, Jimmy's, North Woods, Exhibition Traverse (an unnamed line there) and the Waterfall Gates' own runs. The grooming report lists only groomed runs, so it cannot count as a second source against them: they keep their rating and stay shown",
  "changes": [
   {
    "run": "Lower Sleeping Beauty",
@@ -255,9 +245,30 @@
    "source": "the resort's trail map 2026 (wolfcreekski.com, WolfCreekTrailMap_2026_small.pdf, made 2026-01-27): Waterfall Area, EX",
    "date": "2026-12-22",
    "method": "area's rating; made harder"
+  },
+  {
+   "run": "Lower Feather Duster",
+   "way": 1252155667,
+   "from": 2,
+   "to": 1,
+   "source": "the resort's trail map 2026 (wolfcreekski.com, WolfCreekTrailMap_2026_small.pdf, made 2026-01-27): blue square and blue line below the end of Feather Duster; the grooming report: Lower Feather Duster under Blues",
+   "date": "2026-12-26",
+   "method": "by name in both sources; cut where Laverty Lane comes in; the piece falls 11 to 14 in 100"
   }
  ],
  "not_same": [
   "Keith's Glade"
+ ],
+ "second_reading": "2026-12-26: a second reader who did not know our ratings read every name. All the levels agree with ours or are easier on the map; none is harder. Pitch's Glade (blue there) stays black, see held_changes",
+ "held_changes": [
+  {
+   "run": "Pitch's Glade",
+   "way": 1563939279,
+   "from": 2,
+   "to": 1,
+   "source": "the resort's trail map 2026 (wolfcreekski.com, WolfCreekTrailMap_2026_small.pdf, made 2026-01-27): blue square at the name, two separate readings",
+   "date": "2026-12-26",
+   "method": "not applied: as a blue run it draws the directions of green skiers from the Alberta Lift (8 trips) off the groomed Navajo Trail and into this run among trees, with 290 m more on foot. It keeps the harder level"
+  }
  ]
 }

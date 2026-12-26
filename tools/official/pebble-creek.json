@@ -1,6 +1,6 @@
 {
  "source": "Pebble Creek's own 2025 trail map (pebblecreekskiarea.com, the-mountain/trails-grooming, read 2026-12-22; the same as skimap.org 42372), read by hand from enlarged crops: names, symbols and line colours. The older edition (skimap.org 30568) shows the same ratings for every run changed here. The resort's live trail table was not used: its data address is closed to automated clients by robots.txt.",
- "fetched": "2026-12-22",
+ "fetched": "2026-12-26",
  "runs": {
   "Al's Cut": 2,
   "Al's Drop": 2,
@@ -78,10 +78,6 @@
   "341909172": 2
  },
  "way_ratings_note": "341909138 is the end of North Traverse between Stacy's and Upper Green Canyon: black on the map (the blue part, from Pebble Lane to Stacy's, is our Stacy's 341909174). 1345337305 is Southbound Traverse after Outback: the line turns black there, towards Upper South Bowl. 341909172 goes on past the top of South Bowl and is not on the map at all; at least as hard as the piece before it.",
- "map_names": {
-  "South Bowl Cat Track": "South Bowl Traverse"
- },
- "map_names_note": "Same line, blue on the map.",
  "changes": [
   {
    "run": "The Face",
@@ -118,5 +114,6 @@
  ],
  "missing_note": "On the map, not on ours: Easy Street and Wicked Wilma (green), Lower Face (blue, the last part of The Face), Sun Dog and Way Out Woods (black). To draw at the rebuild.",
  "not_on_list_note": "Not on either edition of the resort's map: Half-Pipe, Side Track (green) and the unnamed 1298249074 (black), kept as they are. More important: Southbound Traverse 341909172 (584 m past the top of South Bowl) and the unnamed double black 1298249075 (1438 m) that brings skiers back. The map ends the traverse at South Bowl, next to the ski area boundary, with 'not patrolled' beyond it, so these two look out of bounds. To take off at the rebuild once their place is checked against the boundary.",
- "second_reading": "2026-12-25: a second reader saw only pieces of the resort's own map, without our ratings: 55 runs, every rating the same as ours, North Traverse and Southbound Traverse included (blue, then black at the points noted here)."
+ "second_reading": "2026-12-25: a second reader saw only pieces of the resort's own map, without our ratings: 55 runs, every rating the same as ours, North Traverse and Southbound Traverse included (blue, then black at the points noted here).",
+ "full_check": "2026-12-26: the map on the resort's own page is still the edition of 3 September 2025; all runs, levels and lifts compared once more, every level the same. Lower Face stays part of The Face (black)"
 }

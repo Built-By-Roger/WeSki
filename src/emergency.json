@@ -741,7 +741,12 @@
   },
   "alpental": {
    "country": "US",
-   "checked": "2026-11-24"
+   "phone": "425-434-6794",
+   "tel": "+14254346794",
+   "label": "Ski patrol",
+   "hours": "During operating hours",
+   "source": "https://cdn.sanity.io/files/8ts88bij/summit/9350fc3592b61a03706a92ae9834fa460bfb404f.jpg",
+   "checked": "2026-12-26"
   },
   "alpine-valley-michigan": {
    "country": "US",
@@ -6685,7 +6690,11 @@
   },
   "wolf-creek": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "970-264-4325",
+   "tel": "+19702644325",
+   "label": "Ski patrol",
+   "source": "https://wolfcreekski.com/ski-patrol-safety/",
+   "checked": "2026-12-26"
   },
   "wolzenalp": {
    "country": "CH",

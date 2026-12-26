@@ -3,17 +3,17 @@
  "name": "Pebble Creek",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": "Pebble Creek trail map (skimap.org 42372)",
+  "year": 2025,
+  "source": "Pebble Creek's own 2025 trail map (pebblecreekskiarea.com, the-mountain/trails-grooming, read 2026-12-22; the same as skimap.org 42372), read by hand from enlarged crops: names, symbols and line colours. The older edition (skimap.org 30568) shows the same ratings for every run changed here. The reso",
   "url": null,
   "skimap_area": "478",
   "skimap_map": "42372",
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "Pebble Creek trail map (skimap.org 42372)",
-  "fetched": "2026-12-14"
+  "source": "Pebble Creek's own 2025 trail map (pebblecreekskiarea.com, the-mountain/trails-grooming, read 2026-12-22; the same as skimap.org 42372), read by hand from enlarged crops: names, symbols and line colours. The older edition (skimap.org 30568) shows the same ratings for every run changed here. The reso",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-14"
@@ -26,8 +26,8 @@
   "source": "naip"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-o.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

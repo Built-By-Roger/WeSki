@@ -4,16 +4,16 @@
  "trail_map": {
   "season": "2025-26",
   "year": null,
-  "source": "Alpental trail map 2025-26 (skimap.org map 38150, The Summit at Snoqualmie), read by hand at full size",
-  "url": null,
+  "source": "Alpental trail map linked on the resort's own site (summitatsnoqualmie.com/trail-maps), read by eye 2026-12-22; compared 2026-12-24 with the trail list behind the Summit at Snoqualmie's own mountain report (www.summitatsnoqualmie.com, report code ss)",
+  "url": "https://cdn.sanity.io/files/8ts88bij/summit/9350fc3592b61a03706a92ae9834fa460bfb404f.jpg",
   "skimap_area": "194",
   "skimap_map": "38150",
-  "read_on": "2026-11-24"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
   "source": "Alpental trail map linked on the resort's own site (summitatsnoqualmie.com/trail-maps), read by eye 2026-12-22; compared 2026-12-24 with the trail list behind the Summit at Snoqualmie's own mountain report (www.summitatsnoqualmie.com, report code ss)",
-  "fetched": "2026-12-24"
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-11-24"
@@ -26,8 +26,8 @@
   "source": "naip"
  },
  "hand_check": {
-  "date": "2026-12-24",
-  "note": "Levels compared run by run with the trail list behind the Summit at Snoqualmie's own mountain report (www.summitatsnoqualmie.com, report code ss): nothing to change, two kept harder."
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-o.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
