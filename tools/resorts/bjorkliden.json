@@ -36,5 +36,11 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_tags": {
+  "691077399": {
+   "piste:grooming": "no"
+  }
+ },
+ "way_tags_note": "2026-12-26: 691077399: the blue line that goes on from where 8 Himlabacken turns off to where red 14 Raka Spåret becomes 11 Solkurvan; no number of its own. In OpenStreetMap backcountry lines without a name; drawn on the resort's own map, read 2026-12-26, two readings agree."
 }

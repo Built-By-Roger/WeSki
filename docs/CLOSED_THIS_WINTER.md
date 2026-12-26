@@ -49,7 +49,7 @@ The resort says closed, but not that it is for the season. Hide only if it then 
 
 | Mountain | What | What the resort says |
 | --- | --- | --- |
-| Mount Racey (`mount-racey`) | run Swinging Line C 327026233 | closed "for the time being" (しばらくの間、本コースをクローズ), without a season, on a page that still speaks of 2025-26 (yubari-resort.co.jp/gm_c_guide/, read 2026-12-26) |
+| Mount Racey (`mount-racey`) | runs Swinging Line C 327026233, Thrilling Line 507084381, Carving Line 507084384 and Panorama Line C 507084385 | Swinging Line C: closed "for the time being" (しばらくの間、本コースをクローズ) in the course list, a page that still speaks of 2025-26; the resort's daily status gives it the same mark as its open runs. The other three are 閉鎖中 (closed) in the daily status of 2026-12-26, without a season (yubari-resort.co.jp/gm_c_guide/ and /weather_traffic/, read 2026-12-26) |
 | Sanlaiva (`sanlaiva`) | courses 1 and 2 (506287012, 506287013), probably with 第2リフト 506287023 | 2 of 7 courses and 1 of 3 lifts 休止, without naming the lift (sanlaiva.com/gerende, read 2026-12-24) |
 | Vuokatti (`vuokatinrinteet`) | Itärinteiden tuolihissi 24243397 | closed, beside the opening hours for 19 December to 9 January (vuokatti.fi, read 2026-12-24) |
 | Yuzawa Park (`yuzawa-park-yuzawa-paku-suki-ba`) | 第3ペアリフト 504416217 | repair planned about 20 January (www.park-resort.com, read 2026-12-24) |
