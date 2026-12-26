@@ -1900,7 +1900,12 @@
   },
   "crevoux": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 4 92 43 40 26",
+   "tel": "+33492434026",
+   "label": "Emergency on the mountain",
+   "source": "https://www.serreponcon.com/app/uploads/2026/12/crevoux-plan-2026-2027.pdf",
+   "source_note": "the resort's own piste map 2026-27, read 2026-12-26 19:09 UTC: En cas d'accident / central de secours de la station / CREVOUX : 04 92 43 40 26 durant les heures d'exploitation",
+   "checked": "2026-12-26"
   },
   "crotched-mountain-ride": {
    "country": "US",
@@ -2098,7 +2103,12 @@
   },
   "elm": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 79 376 87 76",
+   "tel": "+41793768776",
+   "label": "Emergency number (on the resort's trail map)",
+   "source": "https://sportbahnenelm.ch/files/sportbahnenelm.ch/media/PDFs/Winter/2026_27/SPE_Pistenplan_mit_Legenden_2026-27.jpg",
+   "source_note": "the resort's own piste map 2026-27, read 2026-12-26 19:08 UTC: Unfälle / Notfallnummer Telefon +41 (0)79 376 87 76 während und ausserhalb der offiziellen Betriebszeiten",
+   "checked": "2026-12-26"
   },
   "elsigenalp": {
    "country": "CH",
@@ -4544,7 +4554,12 @@
   },
   "oc-bjelasnica-zoi-84": {
    "country": "BA",
-   "checked": "2026-12-13"
+   "phone": "+387 62 20 60 80",
+   "tel": "+38762206080",
+   "label": "Mountain rescue (GSS)",
+   "source": "https://mapa.ocbjelasnica.com/",
+   "source_note": "the resort's own interactive map, read 2026-12-26 19:05 UTC: Gorska Služba Spašavanja- +387 62 20 60 80",
+   "checked": "2026-12-26"
   },
   "ofterschwang-gunzesried": {
    "country": "DE",
@@ -6733,7 +6748,12 @@
   },
   "voss-fjellheisar": {
    "country": "NO",
-   "checked": "2026-12-13"
+   "phone": "+47 455 11 283",
+   "tel": "+4745511283",
+   "label": "Ski patrol",
+   "source": "https://www.vossresort.no/wp-content/uploads/2026/02/reintzmap2025-w-desc.jpg",
+   "source_note": "the resort's own piste map, read 2026-12-26 19:06 UTC: Skipatrulje/Ski Patrol: (+47) 455 11 283",
+   "checked": "2026-12-26"
   },
   "vradal-panorama": {
    "country": "NO",

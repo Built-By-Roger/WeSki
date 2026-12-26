@@ -6,7 +6,7 @@
   "Aiguillette": 2,
   "Alpages": 2,
   "Arve": 1,
-  "Belle Place Bas": 2,
+  "Forêt Verte": 2,
   "Belle Place Haut": 2,
   "Béchat": 1,
   "Caisets": 2,
@@ -41,13 +41,12 @@
   "Charamillon"
  ],
  "lifts_source": "lift names printed on the same map (TC Vallorcine, TSD Tête de Balme, TK Plan des Reines, TK des Posettes, TK Aiguillette, TK Col, TK Arve, TSD Autannes, TC Charamillon)",
- "map_names": {
-  "Béchat Esserts": "Marmottes"
- },
  "left_untraced": [
   "Les Crèches"
  ],
  "confirm": {
   "Liaison": "way 325489432, 16 m at the top of the Autannes lift: the start of Liaison Balme, which is on the resort's map; by name and place, and it is the only way from that lift into Liaison Balme (2026-12-23)"
- }
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 740929568 is the black Marmottes, 258170324 the red Forêt Verte",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map 2026-27 (Plan_Hiver_BLM_27.pdf, linked from en.chamonix.com, read 2026-12-26); every level is the same. Les Crèches could not be told from Les Posettes. No rescue number found"
 }
