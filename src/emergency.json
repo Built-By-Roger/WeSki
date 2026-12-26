@@ -4264,7 +4264,11 @@
   },
   "nordic-valley-wolf-mountain": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "385-298-0152",
+   "tel": "+13852980152",
+   "label": "Ski patrol",
+   "source": "https://www.nordicvalley.ski/nordic-valley-trail-map/",
+   "checked": "2026-12-26"
   },
   "norefjell": {
    "country": "NO",
