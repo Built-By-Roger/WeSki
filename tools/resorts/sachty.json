@@ -40,5 +40,23 @@
  ],
  "isolated_notes": {
   "Metlák": "rule: not joined to the rest of the lifts on the map"
+ },
+ "way_names": {
+  "627589877": "7",
+  "627589880": "8",
+  "26704198": "Šachty Double Max",
+  "311101272": "Šachty Poma"
+ },
+ "way_names_note": "runs by number on the resort's own piste map (www.skisachty.cz, editor-19-112-cs_2.jpg, read 2026-12-26), the lifts A and B by the list on the same page; two readings, the second blind, agree",
+ "split_ways_note": "1041258425: below the join with Nová the resort draws only the red line of run 2 down to the lift; two readings, the second blind, agree",
+ "split_ways": {
+  "1041258425": [
+   [
+    15.398463,
+    50.698732
+   ],
+   "Turistická",
+   "Nová"
+  ]
  }
 }

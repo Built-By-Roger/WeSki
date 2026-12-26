@@ -55,5 +55,15 @@
    "end": true,
    "why": "its onward runs (Hammer 1, 2) all start on the lift's line 50 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "way_names": {
+  "254379166": "Plangger Nord",
+  "254374187": "Sattelboden",
+  "254368976": "Sattelboden",
+  "226441725": "Kanonenrohr",
+  "254373778": "Kanonenrohr",
+  "1580316943": "Hammer 2",
+  "254374513": "Nordabfahrt"
+ },
+ "way_names_note": "on the operator's own folder with list and map, winter 2020/21 (www.kaunertaler-gletscher.at, read 2026-12-26); two readings, the second blind, agree, 254374513 is probable"
 }

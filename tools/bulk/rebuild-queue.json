@@ -168,33 +168,6 @@
   "pins": {},
   "names": {}
  },
- "kreischberg": {
-  "splits": [
-   {
-    "way": 61732908,
-    "cut": [
-     14.057597,
-     47.064911
-    ],
-    "at_m": 298,
-    "len_m": 844,
-    "upper": 2,
-    "lower": 3,
-    "run": "unnamed, 9 and 11 at the Rosenkranz lift"
-   }
-  ],
-  "easier": {
-   "61732908": 2
-  },
-  "pins": {},
-  "names": {},
-  "shared": [
-   [
-    "404709495",
-    "404709535"
-   ]
-  ]
- },
  "mount-hotham": {
   "splits": [],
   "easier": {
