@@ -27,7 +27,7 @@ Harder:
 - St Johann in Tirol: 31670890 (7a, 2,359 m) from red to black, 1577201086 (603 m) from blue to red.
 - Pizol: the speed track 906998648, 906998649 and 906998650 from blue to red, as a guess: the map draws it inside the red 14 without a colour of its own.
 
-What it means at St Johann: green skiers already have to use red runs there. On 73 trips they get more of it, mostly 141 m, on two trips 316 m (367 m with v1.3.0). The way to the restaurant, 603 m, was counted as blue and is red on the
+What it means at St Johann: green skiers already have to use red runs there. On 73 trips they get more of it, mostly 141 m, on two trips 316 m (367 m with v1.3.0). These two start at the Übungslift Hochfeld, from its top and from its bottom, and go to the Bauernalmbahn. The way to the restaurant, 603 m, was counted as blue and is red on the
 resort's map; now that it is no better, the directions stay on the main run 6. On two trips they take another way down. Nobody walks more than 86 m further, and no trip is more than 5 minutes longer.
 
 Rescue numbers, read on 2026-12-26 (UTC):
