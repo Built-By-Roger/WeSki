@@ -85,5 +85,7 @@
   }
  },
  "two_way_lifts": ["29385168", "29385169", "26976014"],
- "two_way_lifts_note": "nassfeld.at, winter day tickets 2026/27: 'Single ride Millennium-Express (return trip / sections 1-3)'; read 2026-12-24"
+ "two_way_lifts_note": "nassfeld.at, winter day tickets 2026/27: 'Single ride Millennium-Express (return trip / sections 1-3)'; read 2026-12-24",
+ "way_tags": {"31364584": {"aerialway:detachable": "yes"}},
+ "way_tags_note": "Tressdorfer Alm: 'kuppelbare 6er-Sesselbahn' (new in December 2026) on the resort's own news page (https://www.nassfeld.at/de/Service/Live-aus-der-Region/News, read 2026-12-25). The other six-seaters are only '6er-SB' there, which says nothing about the speed"
 }

@@ -22,10 +22,10 @@ The copies are in R2 under `preview/saved/<map id>-middle-station/` (complete fo
 | `aletsch-arena` | d9aacdc330fb | c55825d9005a | Blausee, off only | not looked at on a map; run 18a is listed as starting at the middle station |
 | `palisades-tahoe` | a0ffe11a1811 (under `preview/saved/palisades-tahoe-mid/`) | 6de6609efb9c; same as copy 06878038b9bd plus the stops, so remake it from that once live | Base to Base Gondola at KT-22, from both sides, and Treeline Cirque, on the way up; off only | yes: the resort's gondola page for KT-22, "Mid-Unload Station" for Treeline Cirque |
 
-**On release day, remake three copies from the then live builds first** (the copies above are older and would undo the
-two-way lifts of 2026-12-24): `kaprun-kitzsteinhorn-maiskogel` (live becomes 00ec0f508e8e), `juwel-alpbachtal-wildschonau`
-(live becomes b14900eb4f1e) and `aletsch-arena` (live is 22c618b3cd5a,
-or ae2ff70ed8e4 once the faster Blausee chair of 2026-12-25 is live).
+**On release day, remake four copies from the then live builds first** (the copies above are older and would undo the
+two-way lifts of 2026-12-24 or the ride times of 2026-12-25): `kaprun-kitzsteinhorn-maiskogel` (live becomes 00ec0f508e8e),
+`juwel-alpbachtal-wildschonau` (live becomes b14900eb4f1e), `aletsch-arena` (live is 22c618b3cd5a) and `center-kopaonik` (live
+becomes 509eddeecbe6).
 
 Getting on at the middle station is live since 2026-12-24 on the first five; these copies are made from those live maps and add getting off.
 
