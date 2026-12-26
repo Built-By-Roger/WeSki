@@ -1,9 +1,9 @@
 {
- "source": "Hündle's own Pistenplan (huendle-imberg.de, Jan 2026 image), legend read",
- "fetched": "2026-12-15",
+ "source": "the resort's own Pistenplan of January 2026 (www.huendle-imberg.de, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Abfahrt 3er Hütte": 1,
-  "Familienabfahrt": 2,
+  "Familienabfahrt Hochsiedelbahn - Gratlift": 1,
   "Gratlift Hauptabfahrt": 1,
   "Gratliftabfahrt": 1,
   "Hochsiedelabfahrt": 2,
@@ -17,12 +17,14 @@
   "Skiroute Hochsiedel": 4,
   "Skiroute Waldvariante": 4,
   "Steilhang": 3,
-  "Talabfahrt": 3,
+  "Talabfahrt - unterer Teil": 3,
   "Tellerliftabfahrt": 1,
   "Verbindung Gratlift - Hochsiedel": 1,
   "Verbindung Hochsiedel - Thalkirchdorf": 1,
   "Verbindung Hoher Teufel - Hochsiedel": 1,
-  "Verbindung Prodellift - Hoher Teufellift": 1
+  "Verbindung Prodellift - Hoher Teufellift": 1,
+  "Familienabfahrt Gratlift - Hündlebahn": 2,
+  "Talabfahrt - oberer Teil": 2
  },
  "scheme": "colour",
  "way_ratings": {
@@ -30,7 +32,10 @@
   "1349928573": 4,
   "1367348104": 4,
   "392771997": 1,
-  "189370634": 1
+  "189370634": 1,
+  "1367348103": 4,
+  "1367348088": 4,
+  "1001899382": 4
  },
  "changes": [
   {
@@ -77,7 +82,177 @@
    "source": "the resort's own Pistenplan (huendle-imberg.de), read 2026-12-24",
    "date": "2026-12-24",
    "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  },
+  {
+   "run": "Familienabfahrt Gratlift - Hündlebahn (no name before)",
+   "way": 392483324,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own Pistenplan of January 2026 (www.huendle-imberg.de, read 2026-12-26): 2, red",
+   "date": "2026-12-26",
+   "method": "list by name, map by place; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Familienabfahrt Gratlift - Hündlebahn (no name before)",
+   "way": 392483331,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own Pistenplan of January 2026 (www.huendle-imberg.de, read 2026-12-26): 2, red",
+   "date": "2026-12-26",
+   "method": "list by name, map by place; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Familienabfahrt Gratlift - Hündlebahn (no name before)",
+   "way": 449720513,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own Pistenplan of January 2026 (www.huendle-imberg.de, read 2026-12-26): 2, red",
+   "date": "2026-12-26",
+   "method": "list by name, map by place; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Familienabfahrt Gratlift - Hündlebahn (no name before)",
+   "way": 449720515,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own Pistenplan of January 2026 (www.huendle-imberg.de, read 2026-12-26): 2, red",
+   "date": "2026-12-26",
+   "method": "list by name, map by place; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Familienabfahrt Gratlift - Hündlebahn (no name before)",
+   "way": 392483333,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own Pistenplan of January 2026 (www.huendle-imberg.de, read 2026-12-26): 2, red",
+   "date": "2026-12-26",
+   "method": "list by name, map by place; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Schwandlift Hauptabfahrt (ends)",
+   "way": 189370639,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own Pistenplan of January 2026 (www.huendle-imberg.de, read 2026-12-26): 14, red",
+   "date": "2026-12-26",
+   "method": "list by name, map by place; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Schwandlift Hauptabfahrt (ends)",
+   "way": 189370638,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own Pistenplan of January 2026 (www.huendle-imberg.de, read 2026-12-26): 14, red",
+   "date": "2026-12-26",
+   "method": "list by name, map by place; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Skiroute Waldvariante (end)",
+   "way": 1367348103,
+   "from": 1,
+   "to": 4,
+   "source": "the resort's own Pistenplan of January 2026 (www.huendle-imberg.de, read 2026-12-26): 16, ski route",
+   "date": "2026-12-26",
+   "method": "map, by place; made harder",
+   "second_read": {
+    "to": 4,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Skiroute Waldvariante (end)",
+   "way": 1367348088,
+   "from": 1,
+   "to": 4,
+   "source": "the resort's own Pistenplan of January 2026 (www.huendle-imberg.de, read 2026-12-26): 16, ski route",
+   "date": "2026-12-26",
+   "method": "map, by place; made harder",
+   "second_read": {
+    "to": 4,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Skiroute Waldvariante (end)",
+   "way": 1001899382,
+   "from": 1,
+   "to": 4,
+   "source": "the resort's own Pistenplan of January 2026 (www.huendle-imberg.de, read 2026-12-26): 16, ski route",
+   "date": "2026-12-26",
+   "method": "map, by place; made harder",
+   "second_read": {
+    "to": 4,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Familienabfahrt Hochsiedelbahn - Gratlift (was Familienabfahrt)",
+   "way": 392483320,
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own Pistenplan of January 2026 (www.huendle-imberg.de, read 2026-12-26): 2, blue",
+   "date": "2026-12-26",
+   "method": "list by its full name, map by place; easier",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Talabfahrt - oberer Teil (was Talabfahrt)",
+   "way": 392483314,
+   "from": 3,
+   "to": 2,
+   "source": "the resort's own Pistenplan of January 2026 (www.huendle-imberg.de, read 2026-12-26): 1, red",
+   "date": "2026-12-26",
+   "method": "list by its full name, map by place; easier",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
   }
  ],
- "way_ratings_note": "2026-12-24, by place on the Pistenplan: 189370646, 1349928573 and 1367348104 are 16 Skiroute Waldvariante (red dotted, a ski route in the legend), 392771997 is 9 (blue), 189370634 is 12 (blue)."
+ "way_ratings_note": "by place on the Pistenplan: 189370646, 1349928573, 1367348104, 1367348103, 1367348088 and 1001899382 are 16 Skiroute Waldvariante (red dotted, a ski route in the legend), drawn as such down to the base of the Schwandlift; 392771997 is 9 (blue), 189370634 is 12 (blue)",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same; the family run is blue to the base of the Gratlift and red from there to the Hündle gondola",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own Pistenplan of January 2026 (www.huendle-imberg.de, read 2026-12-26): list and drawing agree. 189370641 (11a there, blue), the end of the Prodellift Westabfahrt and the end of the Hochsiedelabfahrt are blue on the map and keep our red. The short links at the top of the gondola are not settled. Drawn there and not on ours: Skiroute Gratlift (17), the red link from the base of the Gratlift to the foot of 1, the blue link from the gondola to the Tellerlift"
 }

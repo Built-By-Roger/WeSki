@@ -1,6 +1,6 @@
 {
- "source": "skimap.org trail map",
- "fetched": "2026-12-15",
+ "source": "the resort's own Pistenplan (grasgehren.de, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Am Soam": 2,
   "Familien Abfahrt": 1,
@@ -24,5 +24,7 @@
   "Riedbergerhornbahn",
   "Schwabenhof-Lift",
   "Uisar"
- ]
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own Pistenplan (grasgehren.de, read 2026-12-26); every level is the same. The Ski-/Snowboardcross is red there and black on ours: the harder stays. The Riedbergerhorn side (Raubach, Kreuzle, Anger, Schwabenhof) is drawn there and not on ours. The Hüttenabfahrt is drawn a little further in, between the Uisar lift and the chair"
 }

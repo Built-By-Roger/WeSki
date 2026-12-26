@@ -32,12 +32,12 @@
    "run": "Orri (was the end of Ruisseau)",
    "way": 20297569453,
    "from": 0,
-   "to": 1,
+   "to": 2,
    "source": "the resort's own piste map 2026-27 (www.ascou.ski, PDP ASCOU 2627.png, read 2026-12-26): red",
    "date": "2026-12-26",
    "method": "map, by place; made harder",
    "second_read": {
-    "to": 1,
+    "to": 2,
     "by": "helper given only the map and a plan without names or ratings",
     "date": "2026-12-26"
    }

@@ -50,13 +50,13 @@
   {
    "run": "Bitihorn Express (was the lower part of Interskibakken)",
    "way": 20771692070,
-   "from": 0,
-   "to": 1,
+   "from": 1,
+   "to": 2,
    "source": "the resort's own piste map (Skirama 2022, linked from beito.com, 22-23-nedfartskart-Skirama-2022, read 2026-12-26): red",
    "date": "2026-12-26",
    "method": "map, by place; made harder",
    "second_read": {
-    "to": 1,
+    "to": 2,
     "by": "helper given only the map and a plan without names or ratings",
     "date": "2026-12-26"
    }
@@ -64,13 +64,13 @@
   {
    "run": "Interskibakken (upper part)",
    "way": 771692070,
-   "from": 0,
-   "to": 1,
+   "from": 1,
+   "to": 2,
    "source": "the resort's own piste map (Skirama 2022, linked from beito.com, 22-23-nedfartskart-Skirama-2022, read 2026-12-26): not drawn; the runs on both sides are red",
    "date": "2026-12-26",
    "method": "map, by place; made harder as a guess",
    "second_read": {
-    "to": 1,
+    "to": 2,
     "by": "helper given only the map and a plan without names or ratings",
     "date": "2026-12-26"
    }

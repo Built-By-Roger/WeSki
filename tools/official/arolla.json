@@ -37,13 +37,13 @@
   {
    "run": "L'Alpe (was the lower end of Guitza)",
    "way": 21024172875,
-   "from": 3,
-   "to": 1,
+   "from": 4,
+   "to": 2,
    "source": "the ski region's own live piste map (infosnow.ch/~apgmontagne/?id=63&tab=map-wi, drawing of 4/2024, read 2026-12-26): the red run L'Alpe, on map and list",
    "date": "2026-12-26",
    "method": "map and list, by name and place; easier",
    "second_read": {
-    "to": 1,
+    "to": 2,
     "by": "helper given only the map and a plan without names or ratings",
     "date": "2026-12-26"
    }
@@ -51,13 +51,13 @@
   {
    "run": "L'Alpe (was the lower end of Fontanesses 1)",
    "way": 20781307413,
-   "from": 0,
-   "to": 1,
+   "from": 1,
+   "to": 2,
    "source": "the ski region's own live piste map (infosnow.ch/~apgmontagne/?id=63&tab=map-wi, drawing of 4/2024, read 2026-12-26): the red run L'Alpe",
    "date": "2026-12-26",
    "method": "map, by name and place; made harder",
    "second_read": {
-    "to": 1,
+    "to": 2,
     "by": "helper given only the map and a plan without names or ratings",
     "date": "2026-12-26"
    }
@@ -65,13 +65,13 @@
   {
    "run": "Pra-Gra (was the lower end of Chemin des Marmottes)",
    "way": 21024172876,
-   "from": 0,
-   "to": 3,
+   "from": 1,
+   "to": 4,
    "source": "the ski region's own live piste map (infosnow.ch/~apgmontagne/?id=63&tab=map-wi, drawing of 4/2024, read 2026-12-26): ski route n5",
    "date": "2026-12-26",
    "method": "map, by name and place; made harder",
    "second_read": {
-    "to": 3,
+    "to": 4,
     "by": "helper given only the map and a plan without names or ratings",
     "date": "2026-12-26"
    }
@@ -79,13 +79,13 @@
   {
    "run": "Les Chottes (was La Remointze - ancienne piste)",
    "way": 1375037670,
-   "from": 1,
-   "to": 3,
+   "from": 2,
+   "to": 4,
    "source": "the ski region's own live piste map (infosnow.ch/~apgmontagne/?id=63&tab=map-wi, drawing of 4/2024, read 2026-12-26): ski route n4",
    "date": "2026-12-26",
    "method": "map, by place; made harder",
    "second_read": {
-    "to": 3,
+    "to": 4,
     "by": "helper given only the map and a plan without names or ratings",
     "date": "2026-12-26"
    }

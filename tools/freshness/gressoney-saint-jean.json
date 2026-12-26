@@ -2,18 +2,18 @@
  "id": "gressoney-saint-jean",
  "name": "Gressoney-Saint-Jean",
  "trail_map": {
-  "season": "2013-14",
+  "season": "2026-27",
   "year": null,
-  "source": "Monterosa Ski winter map 2013-14 (skimap.org 7632, old): W1-W7 numbered list",
-  "url": null,
+  "source": "the skirama of Weissmatten 2026-27 (www.visitmonterosa.com, read 2026-12-26)",
+  "url": "https://visitmonterosa.com/sites/default/files/skirama/sfondo/18593/71574/skirama-WEISSMATTEN-per-sito-web-2026-27_0.jpg",
   "skimap_area": "4197",
   "skimap_map": "7632",
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "Monterosa Ski winter map 2013-14 (skimap.org 7632, old): W1-W7 numbered list",
-  "fetched": "2026-12-15"
+  "source": "the skirama of Weissmatten 2026-27 (www.visitmonterosa.com, read 2026-12-26)",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-x.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

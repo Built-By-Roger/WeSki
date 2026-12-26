@@ -36,13 +36,13 @@
   {
    "run": "Egravines (was Les Egravines)",
    "way": 304601127,
-   "from": 1,
-   "to": 0,
+   "from": 2,
+   "to": 1,
    "source": "the resort's own piste map, winter 2023-24 (linked from www.paysdegex-montsjura.com, MONTS JURA Mijoux hiver 2023-2024, read 2026-12-26) and the resort's piste bulletin (bulletinv3.lumiplan.pro station monts-jura, read 2026-12-26): blue",
    "date": "2026-12-26",
    "method": "map and bulletin, by name and place; easier",
    "second_read": {
-    "to": 0,
+    "to": 1,
     "by": "helper given only the map and a plan without names or ratings",
     "date": "2026-12-26"
    }
