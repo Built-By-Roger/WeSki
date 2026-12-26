@@ -2,18 +2,18 @@
  "id": "poley-mountain",
  "name": "Poley Mountain",
  "trail_map": {
-  "season": null,
+  "season": "2025-26",
   "year": 2025,
-  "source": "Poley Mountain trail map 2025-27 (skimap 49229)",
-  "url": null,
+  "source": "the resort's own trail map (PDF of 28 Dec 2025) and run list",
+  "url": "https://www.poleymountain.com",
   "skimap_area": "65",
   "skimap_map": null,
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "Poley Mountain trail map 2025-27 (skimap 49229)",
-  "fetched": "2026-12-14"
+  "source": "Poley Mountain's own trail map (PDF of 28 Dec 2025) and run list",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-13"

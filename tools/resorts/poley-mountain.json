@@ -42,5 +42,40 @@
    "piste:grooming": "no"
   }
  },
- "way_tags_note": "321221893: OpenStreetMap calls it backcountry, without a name; Poley's own trail map (Poley_Mountain_Trail_Map.pdf on www.poleymountain.com) draws this link with an arrow from Lem's Lane to Fanny just below Lloyd's Glades, read 2026-12-26, two readings agree"
+ "way_tags_note": "321221893: OpenStreetMap calls it backcountry, without a name; Poley's own trail map (Poley_Mountain_Trail_Map.pdf on www.poleymountain.com) draws this link with an arrow from Lem's Lane to Fanny just below Lloyd's Glades, read 2026-12-26, two readings agree",
+ "way_names": {
+  "317201219": "Porky's Pass",
+  "317201227": "Goldilock's",
+  "317201231": "Snow White",
+  "320037768": "Corridor",
+  "321222355": "Sous Bois Glades",
+  "320037767": "Connector",
+  "321221894": "L'Acadienne Glades",
+  "321221895": "Big Bill's Glades",
+  "305565250": "Shotgun",
+  "321222349": "Pony Tow"
+ },
+ "split_ways": {
+  "317201200": [
+   [
+    -65.379438,
+    45.676187
+   ],
+   "",
+   "Lazy Way"
+  ],
+  "20317201200": [
+   [
+    -65.38068,
+    45.679946
+   ],
+   "Lazy Way",
+   "Chute"
+  ]
+ },
+ "drop_ways": {
+  "321221892": "not on the resort's own trail map, which draws unbroken forest between Shotgun and Fanny, and not in its run list (www.poleymountain.com, read 2026-12-26, two readings)",
+  "321221891": "not on the resort's own trail map and not in its lift list (www.poleymountain.com, read 2026-12-26, two readings)"
+ },
+ "poley_map_note": "names and levels read 2026-12-26 on the resort's own trail map (Poley_Mountain_Trail_Map.pdf, 28 Dec 2025) and its run list, two separate readings. 317201200 is three things there: the open shelf from the Quad top (no name), Lazy Way (green) from where Snow White leaves it, and below the end of Chute the last part of Chute (blue) down to the Quad, 21 degrees at its steepest 30 m on the 1 m survey of 2025. The hidden surface lift 321221891 is neither beginner lift: the resort says the beginner area has the Pony Tow and Carpet Lift only, and both are on our map at their own places by the lodge, 250 m away; the surveys of 2018 and 2025 show no towers or huts on its line"
 }
