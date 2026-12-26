@@ -6,7 +6,7 @@ and "not known" stay apart. A chair was made faster only on the resort's own wor
 ("express", TSD, 高速) or OpenStreetMap's own detachable mark, never from its number of seats. "No word" does not mean the chair
 is slow. The exact wording and chairs are in each mountain's `way_tags_note`.
 
-A chair stays slow on purpose (config "no", rows 932 to 940, 981 to 986 and 987 to 989 of `rebuild-queue.md`) where the fast time would lead
+A chair stays slow on purpose (config "no", rows 932 to 940, 981 to 989 and 1071 of `rebuild-queue.md`) where the fast time would lead
 skiers over more ground above their level, or make trips much longer for nothing. Counted for every changed map: trips from each
 lift's top to every other lift's foot and from each lift's foot to every other lift's top, at all levels, with today's router
 and with v.1.3.0. One trip with more was accepted: Le Grand Massif, foot of Gron to top of Feulatière, 77 m more of the red
