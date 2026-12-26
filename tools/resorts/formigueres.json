@@ -36,5 +36,15 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "1096333023": "Le Plateau",
+  "87938103": "Perche Blanche 1",
+  "87938109": "Perche Blanche 2"
+ },
+ "way_names_note": "as printed on the resort's own piste map 2026-27 (www.trio-pyrenees.com, Plan-des-pistes-Formigueres-26-27-web.pdf, read 2026-12-26)",
+ "one_way_lifts": [
+  "87938102"
+ ],
+ "one_way_lifts_note": "the resort's own pages do not say that anyone rides down this chair in winter (the resort's own piste map 2026-27 (www.trio-pyrenees.com, Plan-des-pistes-Formigueres-26-27-web.pdf, read 2026-12-26))"
 }

@@ -1,6 +1,6 @@
 {
- "source": "Beitostølen's own piste map (beito.com, nedfartskart Skirama 2022), read by hand, 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste map (Skirama 2022, linked from beito.com, 22-23-nedfartskart-Skirama-2022, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Barnebakken": 0,
   "Bekkefaret": 2,
@@ -16,7 +16,9 @@
   "Stolheisbakken": 2,
   "Søndre Knauseløypa": 2,
   "Turisten": 2,
-  "Tverrløypa": 2
+  "Tverrløypa": 2,
+  "Bitihorn Express": 2,
+  "Nordre Knauseløypa": 0
  },
  "scheme": "colour",
  "not_runs": {
@@ -33,5 +35,45 @@
   "F Knauseheisen",
   "G Beitoheisen"
  ],
- "source_check": "2026-12-24: read again on the resort's own piste map (beito.com/vaer-fore, Skirama 2022, still the one offered): every run green on the live map is drawn green there; Nordre Knauseløypa (blue) and Fun Park (red) are drawn green, kept harder"
+ "source_check": "2026-12-24: read again on the resort's own piste map (beito.com/vaer-fore, Skirama 2022, still the one offered): every run green on the live map is drawn green there; Nordre Knauseløypa (blue) and Fun Park (red) are drawn green, kept harder",
+ "way_ratings": {
+  "20771692070": 2,
+  "771692070": 2
+ },
+ "unconfirmed": {
+  "771692070": "the map draws no run between the lift and Stolheisbakken there; both runs beside it are red; red as a guess"
+ },
+ "way_ratings_note": "20771692070 is the lower part of the line that was called Interskibakken",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: the run left of the lift is red down to the base; the upper part of Interskibakken has no run on the map; Nordre Knauseløypa is green above and below Tverrløypa",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (Skirama 2022, linked from beito.com, 22-23-nedfartskart-Skirama-2022, read 2026-12-26). The Fun Park is green there and keeps red. The red run left of the lift has no name of its own there. Drawn there and not on ours: Kjelkebakken (red), Ski Cross and the Raudalen side. Not drawn there: 775240704 to 775240707, short links",
+ "changes": [
+  {
+   "run": "Bitihorn Express (was the lower part of Interskibakken)",
+   "way": 20771692070,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own piste map (Skirama 2022, linked from beito.com, 22-23-nedfartskart-Skirama-2022, read 2026-12-26): red",
+   "date": "2026-12-26",
+   "method": "map, by place; made harder",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Interskibakken (upper part)",
+   "way": 771692070,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own piste map (Skirama 2022, linked from beito.com, 22-23-nedfartskart-Skirama-2022, read 2026-12-26): not drawn; the runs on both sides are red",
+   "date": "2026-12-26",
+   "method": "map, by place; made harder as a guess",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ]
 }

@@ -2201,7 +2201,11 @@
   },
   "formigueres": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "checked": "2026-12-26",
+   "phone": "+33 4 68 30 43 77",
+   "tel": "+33468304377",
+   "label": "Ski patrol",
+   "source": "https://www.trio-pyrenees.com/wp-content/uploads/2026/09/Plan-des-pistes-Formigueres-26-27-web.pdf"
   },
   "forni-di-sopra": {
    "country": "IT",
@@ -5185,7 +5189,11 @@
   },
   "sainte-foy-tarentaise": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "checked": "2026-12-26",
+   "phone": "+33 4 79 06 95 15",
+   "tel": "+33479069515",
+   "label": "Ski patrol (Service des pistes)",
+   "source": "https://www.saintefoy-tarentaise.com/app/uploads/saintefoy-tarentaise/2026/12/Plan-des-pistes-Sainte-Foy-Tarentaise-HIVER-2026-27.pdf"
   },
   "salla": {
    "country": "FI",
@@ -5620,14 +5628,14 @@
    "checked": "2026-12-13"
   },
   "snow-king-mountain": {
-      "country": "US",
-      "phone": "307-733-7348",
-      "tel": "+13077337348",
-      "label": "Ski patrol",
-      "source": "https://snowkingmountain.com/wp-content/uploads/2022/12/snowking-trailmap-winter-2023.pdf",
-      "note": "Only while the resort is open.",
-      "checked": "2026-12-26"
-    },
+   "country": "US",
+   "phone": "307-733-7348",
+   "tel": "+13077337348",
+   "label": "Ski patrol",
+   "source": "https://snowkingmountain.com/wp-content/uploads/2022/12/snowking-trailmap-winter-2023.pdf",
+   "note": "Only while the resort is open.",
+   "checked": "2026-12-26"
+  },
   "snow-park-oze-tokura": {
    "country": "JP",
    "checked": "2026-12-13"
@@ -6331,7 +6339,11 @@
   },
   "tschiertschen": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "checked": "2026-12-26",
+   "phone": "+41 79 500 59 50",
+   "tel": "+41795005950",
+   "label": "Ski patrol (Pisten & Rettungsdienst)",
+   "source": "https://www.tschiertschen.ch/de/kontakt-infos-bergbahnen"
   },
   "turracher-hohe": {
    "country": "AT",
@@ -6387,7 +6399,11 @@
   },
   "val-d-allos-le-seignus": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "checked": "2026-12-26",
+   "phone": "+33 4 92 89 23 02",
+   "tel": "+33492892302",
+   "label": "Ski patrol",
+   "source": "https://www.seignus-allos.fr/media/v/e098723410/image/leseignusb2c/cms/media/documents/plan-pistes-seignus-2026.jpg"
   },
   "val-d-aveto": {
    "country": "IT",

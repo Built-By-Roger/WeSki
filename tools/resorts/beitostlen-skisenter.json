@@ -39,5 +39,20 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "way_names": {
+  "775240703": "Nordre Knauseløypa"
+ },
+ "way_names_note": "by place on the resort's own piste map (Skirama 2022, linked from beito.com, 22-23-nedfartskart-Skirama-2022, read 2026-12-26)",
+ "split_ways_note": "below the place where Bitihorn Express comes in, this line is the same red run: the resort's own piste map (Skirama 2022, linked from beito.com, 22-23-nedfartskart-Skirama-2022, read 2026-12-26)",
+ "split_ways": {
+  "771692070": [
+   [
+    8.898143,
+    61.253264
+   ],
+   "Interskibakken",
+   "Bitihorn Express"
+  ]
  }
 }
