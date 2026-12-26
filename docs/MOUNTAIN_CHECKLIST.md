@@ -555,6 +555,7 @@ as a whole, so one pass at any mountain covers the app; the per-mountain part is
 | Shahdag (`sahdag-xizk-kompleksi-shahdag-mountain`) | five lift names, source of the rescue number | yes (the resort's ski map of 2026-12-03) | no | Full check 2026-12-26 (#837): all levels agree; row 1091 open. See `tools/bulk/full-checks-asia.md` |
 | La Parva (`la-parva`) | five ratings raised, no patrol number published | yes (the resort's run list and 2026 winter map) | no | Full check 2026-12-26 (#837): five short runs raised; row 1092 open. See `tools/bulk/full-checks-asia.md` |
 | Cerro Castor (`cerro-castor`) | a false ambulance station removed, snow park raised, no patrol number published | levels yes (the resort's list of runs and lifts); places no (map not readable) | no | Full check 2026-12-26 (#837): all listed levels agree; row 1093 open. See `tools/bulk/full-checks-asia.md` |
+| Charlotte Pass (`charlotte-pass`) | nothing | yes (the resort's list and its 2026 trail map, read 2026-12-26) | no | Full check 2026-12-26 (#837): all levels agree; row 1094 open. See `tools/bulk/full-checks-asia.md` |
 
 Confidence per run against the resort's own data (2026-12-15, #487): the 20 most-skied mountains and Courchevel –
 Méribel have a table and a list of things to look at in `tools/bulk/results/confidence/README.md` (method:

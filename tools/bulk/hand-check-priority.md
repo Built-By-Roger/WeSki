@@ -1479,7 +1479,7 @@ Left out: Thredbo and Mount Buller (lists only in season), Zao Onsen and Hakuba 
 | 30 | Shahdag Mountain Resort (`sahdag-xizk-kompleksi-shahdag-mountain`) | 18 | 13 | done 2026-12-26, `full-checks-asia.md` |
 | 31 | La Parva (`la-parva`) | 55 | 15 | done 2026-12-26, `full-checks-asia.md` |
 | 32 | Cerro Castor (`cerro-castor`) | 26 | 11 | done 2026-12-26, `full-checks-asia.md` |
-| 33 | Charlotte Pass (`charlotte-pass`) | 24 | 5 | to do |
+| 33 | Charlotte Pass (`charlotte-pass`) | 24 | 5 | done 2026-12-26, `full-checks-asia.md` |
 
 ## Second, blind readings of maps that one reader had read (2026-12-25, #836)
 
