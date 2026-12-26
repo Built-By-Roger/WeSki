@@ -1,6 +1,6 @@
 {
- "source": "Pays du Saint-Bernard status page, Vichères-Liddes tab (saint-bernard.ch plan interactif, 2026-12-14): run names and colours; two runs placed with the official panorama (skimap.org 47125)",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste map 2026/27 (www.saint-bernard.ch, Plan-pistes-2026-2027-4-scaled.png, read 2026-12-26) and its status page (www.saint-bernard.ch, plan interactif, Vichères-Liddes, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "La Chaux": 2,
   "La Combette": 2,
@@ -11,5 +11,27 @@
   "Stade": 2,
   "Tessure": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "1022896508": 3
+ },
+ "way_ratings_note": "1022896508, from the top of Le Chapelet to the meeting with La Noire, is black on the resort's own piste map 2026/27 (www.saint-bernard.ch, Plan-pistes-2026-2027-4-scaled.png, read 2026-12-26); the status page has two black runs, La Noire and Les Mélèzes, so it is probably Les Mélèzes, but the map prints no names",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every line placed the same way and every level the same except 1022896508, which is black; nothing drawn for 982183331 and 308449056",
+ "full_check": "2026-12-26: levels, lines and lifts compared with the resort's own piste map 2026/27 (www.saint-bernard.ch, Plan-pistes-2026-2027-4-scaled.png, read 2026-12-26), names and levels with its status page (www.saint-bernard.ch, plan interactif, Vichères-Liddes, read 2026-12-26). 308449056 (red, 300 m) and 982183331 (blue, 203 m) are not drawn and stay as they are. The page has blue runs Le Botza, L'Arête and La Vuardette 1 and 2, whose place it does not tell. Not on ours: a short red link from the ridge run to La Combette",
+ "changes": [
+  {
+   "run": "no name (from the top of Le Chapelet)",
+   "way": 1022896508,
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own piste map 2026/27 (www.saint-bernard.ch, Plan-pistes-2026-2027-4-scaled.png, read 2026-12-26): black",
+   "date": "2026-12-26",
+   "method": "map, by place, both readers; made harder",
+   "second_read": {
+    "to": 3,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ]
 }

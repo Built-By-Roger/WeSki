@@ -1,6 +1,6 @@
 {
- "source": "the piste map of Mont-Saxonnex, www.lescarroz.com, read 2026-12-24; robots.txt open",
- "fetched": "2026-12-24",
+ "source": "the resort's own piste map 2025/26 (2025_26_PLAN_PISTE_MONTSAX+2.pdf on static.apidae-tourisme.com, linked on www.lescarroz.com, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "scheme": "colour",
  "partial": "the orange liaison has no level and keeps the one it has on ours; 677438470 (Les Combes) is not sure; 315806605 and 315806621 are links that are not drawn",
  "runs": {
@@ -8,7 +8,7 @@
   "Les Gentianes": 2,
   "Les Blanchots": 1,
   "Les Chevrettes": 2,
-  "Les Tossons": 1
+  "Les Tassons": 1
  },
  "way_ratings": {
   "467649214": 0,
@@ -30,5 +30,7 @@
  "changes": [],
  "unconfirmed": {
   "677435189": "orange liaison on the resort's map, without a level"
- }
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every line placed the same way and every level the same; 315806605 and 315806621 have no line of their own",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map 2025/26 (2025_26_PLAN_PISTE_MONTSAX+2.pdf on static.apidae-tourisme.com, linked on www.lescarroz.com, read 2026-12-26). The orange liaison Les Vuargnes has no level there and stays as it is. Patrol number: 'SECOURS SUR PISTE 06 49 98 18 06'"
 }

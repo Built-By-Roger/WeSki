@@ -1,14 +1,35 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-15",
+ "source": "the resort's own status list (www.skimore.no/kongsberg/status, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Eksperten": 3,
   "Familiebakken": 0,
-  "Konningen": 1,
+  "Konningen": 2,
   "Ormen Lange": 2,
-  "Parken": 2,
+  "Parken": 3,
   "Slalomen": 3,
   "Turisten": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "full_check": "2026-12-26: names and levels compared with the resort's own status list (www.skimore.no/kongsberg/status, read 2026-12-26); its piste map is on a host that refuses us, so the lines were not compared and there was no second reading of a map. Turisten, Ormen Lange, Slalomen and Eksperten are the same. The unnamed green links are not in the list",
+ "changes": [
+  {
+   "run": "Konningen",
+   "way": 28350410,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own status list (www.skimore.no/kongsberg/status, read 2026-12-26): Nedre and Øvre Konningen, red (middels)",
+   "date": "2026-12-26",
+   "method": "list by name; made harder"
+  },
+  {
+   "run": "Parken",
+   "way": 749138310,
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own status list (www.skimore.no/kongsberg/status, read 2026-12-26): Kongsberg Parken, black (krevende)",
+   "date": "2026-12-26",
+   "method": "list by name; made harder"
+  }
+ ]
 }
