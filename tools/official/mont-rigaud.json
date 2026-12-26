@@ -3,17 +3,18 @@
  "fetched": "2026-12-23",
  "runs": {
   "Humpty Dumpty": 0,
-  "L'Express": 2,
-  "La Falaise": 2,
-  "O' Keefe": 0,
+  "Express": 2,
+  "Falaise": 2,
+  "O'Keefe": 0,
   "Pepsi": 1,
-  "Qui sait tout": 2,
+  "Qui-sait-tout": 2,
   "Schenley": 1
  },
  "blue_black": [],
- "notes": "All seven named runs agree with live. For the next rebuild: 360405923 (black, 200 m) is one of the map's short black runs 8 Nestlé or 10 Écureuil; 9 Siffleux (black) and 12 Pic Bois (blue, 1,296 m) are not on our map.",
  "way_ratings": {
   "360405923": 2
  },
- "way_ratings_note": "360405923: matched by place, not by name, to the resort's own map or list; the reason is in the notes of this file, source and date as above."
+ "way_ratings_note": "360405923: matched by place, not by name, to the resort's own map or list; the reason is in the notes of this file, source and date as above.",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the map; every level is the same. 360405923 is the black stem shared by 8 Nestlé and 10 Écureuil. Printed there and not on ours: 9 Siffleux, 11 Urubu, 12 Pic Bois, 14 Gecko, 15 Yeti and the second carpet"
 }

@@ -1,13 +1,12 @@
 {
- "source": "Rotarun trail map 2026 (rotarun.org/trail-map/), compared run by run 2026-12-23: one harder, the rest agree. First read from: resort map (skimap.org)",
- "fetched": "2026-12-23",
+ "source": "the ski area's own trail map 2026 (rotarun.org/trail-map, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "East Ridge": 1,
-  "Larry's Lane": 2,
-  "Logan's Run": 2,
   "Shadow Bowl": 2,
   "Upper East Bowl": 2,
-  "Upper East Ridge": 2
+  "Upper East Ridge": 2,
+  "East Bowl": 1
  },
  "blue_black": [],
  "changes": [
@@ -28,14 +27,46 @@
    "source": "Rotarun trail map 2026 (rotarun.org/trail-map/): Logan's Run is black, then blue, and green only in its last third; this piece begins in the blue part",
    "date": "2026-12-23",
    "method": "Read twice on the resort's own map, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Harder; prepared for the rebuild, the map is not rebuilt yet."
+  },
+  {
+   "run": "Logan's Run (lower part)",
+   "way": 1213963129,
+   "from": 0,
+   "to": 1,
+   "source": "the ski area's own trail map 2026 (rotarun.org/trail-map, read 2026-12-26): blue there",
+   "date": "2026-12-26",
+   "method": "map, by name and place; made harder",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "East Bowl (lower part, was without a name)",
+   "way": 21213963128,
+   "from": 0,
+   "to": 1,
+   "source": "the ski area's own trail map 2026 (rotarun.org/trail-map, read 2026-12-26): East Bowl, blue",
+   "date": "2026-12-26",
+   "method": "map, by name and place; made harder",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
   }
  ],
  "way_ratings": {
   "1213963134": 2,
   "1213963133": 2,
-  "1213963129": 1
+  "1213963129": 1,
+  "1213963132": 2,
+  "1213963130": 1,
+  "1213963131": 2,
+  "21213963128": 1
  },
- "way_ratings_note": "2026-12-23: unnamed 1213963134: it leaves the summit beside the lift; every run on the map is black from the summit, and Logan's Run is the one drawn here",
- "kept_note": "2026-12-23: the map draws Logan's Run next to the lift, where live has an unnamed line; the name moves there with the rebuild. The line further west that has the name today is probably Shadow Bowl, but no crossing proves it: it loses the name and stays black.",
- "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+ "way_ratings_note": "Logan's Run and Larry's Lane are black above and blue below on the map, so neither name has one level. 1213963131 is a dotted service road there that goes round behind the ski area boundary: it has no name and stays black",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed as here, with these levels",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the map; three names stood one line too far west. The Magic Meadow (green) is printed there and not on ours"
 }

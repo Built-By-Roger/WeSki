@@ -1,6 +1,6 @@
 {
- "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "the ski area's own trail map (skiechovalley.com, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Face": 2,
   "Lower Bowl": 2,
@@ -9,5 +9,7 @@
   "Upper Bowl": 2,
   "Valley": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the map; every level is the same. Poma Access is printed without a level and keeps blue. The line Left Face (black) is printed there and not on ours; our Face crosses the Poma, the map's does not"
 }

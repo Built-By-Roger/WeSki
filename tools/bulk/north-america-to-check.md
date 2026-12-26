@@ -7,11 +7,7 @@ lifts, missing and hidden runs compared with the resort's own current map or run
 - **275** have had a full check.
 - **54** are left out, with the reason below.
 - **101** were to do when this was counted, the biggest first. This file is the reference: a mountain gets its result in the last column.
-<<<<<<< HEAD
-- Of these 101: **63** are done, **18** are not possible, **5** are skipped or could only be done in part, **15** are left.
-=======
-- Of these 101: **55** are done, **18** are not possible, **4** are skipped or could only be done in part, **24** are left.
->>>>>>> origin/main
+- Of these 101: **73** are done, **23** are not possible, **5** are skipped or could only be done in part, **0** are left.
 
 ## Left out (54)
 
@@ -91,11 +87,7 @@ lifts, missing and hidden runs compared with the resort's own current map or run
 | 63 | Pine Knob Ski & Snowboard (`pine-knob-snowboard`) | Michigan, USA | 13 | 12 | done 2026-12-26, `full-checks-s.md` |
 | 64 | Ski Quechee (`quechee`) | Vermont, USA | 13 | 3 | done 2026-12-26, `full-checks-s.md` |
 | 65 | Swiss Valley Ski Lodge (`swiss-valley-lodge`) | Michigan, USA | 13 | 5 | done 2026-12-26, `full-checks-s.md` |
-<<<<<<< HEAD
 | 66 | Bruce Mound Winter Sports Area (`bruce-mound-winter-sports`) | Wisconsin, USA | 12 | 6 | not possible: its map stands on a file host that refuses us |
-=======
-| 66 | Bruce Mound Winter Sports Area (`bruce-mound-winter-sports`) | Wisconsin, USA | 12 | 6 |  |
->>>>>>> origin/main
 | 67 | Bryce (`bryce`) | Virginia, USA | 12 | 6 | done 2026-12-26, `full-checks-s.md` |
 | 68 | Christmas Mountain (`christmas-mountain`) | Wisconsin, USA | 12 | 2 | not possible: its site breaks off the connection |
 | 69 | Hilltop (`hilltop`) | Alaska, USA | 12 | 2 | done 2026-12-26, `full-checks-s.md` |
@@ -106,18 +98,11 @@ lifts, missing and hidden runs compared with the resort's own current map or run
 | 74 | Beech Mountain (`beech-mountain`) | North Carolina, USA | 11 | 8 | done 2026-12-26, `full-checks-s.md` |
 | 75 | Campgaw Mountain (`campgaw-mountain`) | New Jersey, USA | 11 | 7 | not possible: its map stands on a file host that refuses us |
 | 76 | Mount Zion (`mount-zion`) | Michigan, USA | 11 | 4 | done 2026-12-26, `full-checks-s.md` |
-<<<<<<< HEAD
 | 77 | Ski Sawmill Family (`sawmill-family`) | Pennsylvania, USA | 11 | 5 | partly: names and levels compared with its list, no map to compare the lines, see `full-checks-t.md` |
-| 78 | Sir Sam's (`sir-sam-s`) | Ontario, Canada | 11 | 5 |  |
+| 78 | Sir Sam's (`sir-sam-s`) | Ontario, Canada | 11 | 5 | not possible: its map stands on a file host that refuses us |
 | 79 | Sunburst (`sunburst`) | Wisconsin, USA | 11 | 11 | done 2026-12-26, `full-checks-s.md` |
 | 80 | Appalachian Mountain (`appalachian-mountain`) | North Carolina, USA | 10 | 6 | done 2026-12-26, `full-checks-t.md` |
-=======
-| 77 | Ski Sawmill Family (`sawmill-family`) | Pennsylvania, USA | 11 | 5 |  |
-| 78 | Sir Sam's (`sir-sam-s`) | Ontario, Canada | 11 | 5 |  |
-| 79 | Sunburst (`sunburst`) | Wisconsin, USA | 11 | 11 | done 2026-12-26, `full-checks-s.md` |
-| 80 | Appalachian Mountain (`appalachian-mountain`) | North Carolina, USA | 10 | 6 |  |
->>>>>>> origin/main
-| 81 | Badger Pass (`badger-pass`) | California, USA | 10 | 5 |  |
+| 81 | Badger Pass (`badger-pass`) | California, USA | 10 | 5 | not possible: its site breaks off the connection |
 | 82 | Cannonsburg (`cannonsburg`) | Michigan, USA | 10 | 8 | done 2026-12-26, `full-checks-t.md` |
 | 83 | Mont du Lac (`mont-du-lac`) | Wisconsin, USA | 10 | 4 | done 2026-12-26, `full-checks-t.md` |
 | 84 | Mount Ski Gull (`mount-gull`) | Minnesota, USA | 10 | 5 | done 2026-12-26, `full-checks-t.md` |
@@ -125,16 +110,16 @@ lifts, missing and hidden runs compared with the resort's own current map or run
 | 86 | Snow Snake (`snow-snake`) | Michigan, USA | 10 | 5 | done 2026-12-26, `full-checks-t.md` |
 | 87 | Spruce Mountain Ski Slope (`spruce-mountain-slope`) | Maine, USA | 10 | 3 | done 2026-12-26, `full-checks-t.md` |
 | 88 | Yawgoo Valley (`yawgoo-valley`) | Rhode Island, USA | 10 | 4 | done 2026-12-26, `full-checks-t.md` |
-| 89 | Brantling Ski Slopes (`brantling-slopes`) | New York, USA | 9 | 6 |  |
-| 90 | Crystal Ridge (Rock Snowpark) (`crystal-ridge-rock-snowpark`) | Wisconsin, USA | 9 | 6 |  |
-| 91 | Paul Bunyan (`paul-bunyan`) | Wisconsin, USA | 9 | 6 |  |
-| 92 | Ausblick Ski Hill (`ausblick-hill`) | Wisconsin, USA | 8 | 2 |  |
-| 93 | Mulligan's Hollow (`mulligan-s-hollow`) | Michigan, USA | 8 | 6 |  |
-| 94 | Ski Ward (`ward`) | Massachusetts, USA | 8 | 6 |  |
-| 95 | Echo Valley (`echo-valley-washington`) | Washington, USA | 7 | 4 |  |
-| 96 | Loveland Valley (`loveland-valley`) | Colorado, USA | 7 | 4 |  |
-| 97 | Mont Rigaud (`mont-rigaud`) | Quebec, Canada | 7 | 3 |  |
-| 98 | Rotarun (`rotarun`) | Idaho, USA | 7 | 2 |  |
-| 99 | Victor Constant (`victor-constant`) | New York, USA | 7 | 2 |  |
-| 100 | WinSport (Canada Olympic Park) (`winsport-canada-olympic-park`) | Alberta, Canada | 4 | 7 |  |
-| 101 | Station de ski du Mont-Bellevue (`de-du-mont-bellevue`) | Quebec, Canada | 1 | 2 |  |
+| 89 | Brantling Ski Slopes (`brantling-slopes`) | New York, USA | 9 | 6 | not possible: its page has no map or list we can read |
+| 90 | Crystal Ridge (Rock Snowpark) (`crystal-ridge-rock-snowpark`) | Wisconsin, USA | 9 | 6 | done 2026-12-26, `full-checks-u.md` |
+| 91 | Paul Bunyan (`paul-bunyan`) | Wisconsin, USA | 9 | 6 | done 2026-12-26, `full-checks-u.md` |
+| 92 | Ausblick Ski Hill (`ausblick-hill`) | Wisconsin, USA | 8 | 2 | done 2026-12-26, `full-checks-u.md` |
+| 93 | Mulligan's Hollow (`mulligan-s-hollow`) | Michigan, USA | 8 | 6 | not possible: its map stands on a file host that refuses us |
+| 94 | Ski Ward (`ward`) | Massachusetts, USA | 8 | 6 | done 2026-12-26, `full-checks-u.md` |
+| 95 | Echo Valley (`echo-valley-washington`) | Washington, USA | 7 | 4 | done 2026-12-26, `full-checks-u.md` |
+| 96 | Loveland Valley (`loveland-valley`) | Colorado, USA | 7 | 4 | done 2026-12-26, `full-checks-u.md` |
+| 97 | Mont Rigaud (`mont-rigaud`) | Quebec, Canada | 7 | 3 | done 2026-12-26, `full-checks-u.md` |
+| 98 | Rotarun (`rotarun`) | Idaho, USA | 7 | 2 | done 2026-12-26, `full-checks-u.md` |
+| 99 | Victor Constant (`victor-constant`) | New York, USA | 7 | 2 | not possible: the address of its site is for sale |
+| 100 | WinSport (Canada Olympic Park) (`winsport-canada-olympic-park`) | Alberta, Canada | 4 | 7 | done 2026-12-26, `full-checks-u.md` |
+| 101 | Station de ski du Mont-Bellevue (`de-du-mont-bellevue`) | Quebec, Canada | 1 | 2 | done 2026-12-26, `full-checks-u.md` |

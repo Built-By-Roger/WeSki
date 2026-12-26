@@ -2,18 +2,18 @@
  "id": "winsport-canada-olympic-park",
  "name": "WinSport (Canada Olympic Park)",
  "trail_map": {
-  "season": "2025-26",
+  "season": "2026-27",
   "year": null,
-  "source": "WinSport 2025-26 trail map (skimap 49220)",
-  "url": null,
+  "source": "the resort's own winter trail map 2026-27 and its list of runs (www.winsport.ca, read 2026-12-26)",
+  "url": "https://www.winsport.ca/assets/PDFs/Maps/26-27/2026-27_Winter-Trail-Map_full_v2.1-WEB.pdf",
   "skimap_area": "21",
   "skimap_map": null,
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "WinSport 2025-26 trail map (skimap 49220)",
-  "fetched": "2026-12-14"
+  "source": "the resort's own winter trail map 2026-27 and its list of runs (www.winsport.ca, read 2026-12-26)",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-u.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
