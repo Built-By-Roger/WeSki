@@ -427,3 +427,6 @@ Bugnenets-Savagnières (www.chasseral-snow.ch), Hohwald (www.interlaken.swiss), 
 
 **Europe, twenty-eighth group (`full-checks-zw.md`, 2026-12-26): open, maps or lists read:** Bánkút (www.bankut.hu), Cieńków (rodzinnycienkow.pl), Harpefossen (www.harpefossen.no), Jasenská dolina (www.jasenskadolina.sk), Kampenwand (www.kampenwand.de), Postalm (postalm.ski),
 Plešivec (www.plesivec.cz, app.sendio.cz), Grächen (graechen.ch), Kouty (kouty.cz), Sauda (www.saudaskisenter.no), Sogndal (www.sogndalskisenter.no), Gautefall (gautefall.no).
+
+**Europe, twenty-ninth group (`full-checks-zx.md`, 2026-12-26): open, maps or lists read:** Wispile and Schönried (bergbahnen-gstaad.ch), Master-Ski (master-ski.pl), Aeschiallmend (skilift-aeschiried.ch), Siglufjörður (www.skardsdalur.is), Avers (www.graubuenden.ch, media-v2.discover.swiss),
+Javorový vrch (javorovy-vrch.eu), Klíny (kliny.cz), Makov (www.skimakov.sk), Buron (www.buron-familienspass.de), Jaunpass (www.sportbahnen-jaunpass.ch).

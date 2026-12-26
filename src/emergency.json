@@ -2620,7 +2620,12 @@
   },
   "gstaad-saanen-rougemont": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 33 744 14 14",
+   "tel": "+41337441414",
+   "label": "Emergency on the mountain",
+   "source": "https://bergbahnen-gstaad.ch/winter/informationen/pistenplan",
+   "source_note": "the lift company's own page, read 2026-12-26 23:25 UTC: Notfall Rettungszentrale: +41 33 744 14 14",
+   "checked": "2026-12-26"
   },
   "gubaha": {
    "country": "RU",
@@ -5593,7 +5598,12 @@
   },
   "schonried-saanenmoser-zweisimmen-st-step": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 33 744 14 14",
+   "tel": "+41337441414",
+   "label": "Emergency on the mountain",
+   "source": "https://bergbahnen-gstaad.ch/winter/informationen/pistenplan",
+   "source_note": "the lift company's own page, read 2026-12-26 23:25 UTC: Notfall Rettungszentrale: +41 33 744 14 14",
+   "checked": "2026-12-26"
   },
   "schuss-mountain": {
    "country": "US",
@@ -7094,7 +7104,12 @@
   },
   "wispile-gstaad": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 33 744 14 14",
+   "tel": "+41337441414",
+   "label": "Emergency on the mountain",
+   "source": "https://bergbahnen-gstaad.ch/winter/informationen/pistenplan",
+   "source_note": "the lift company's own page, read 2026-12-26 23:25 UTC: Notfall Rettungszentrale: +41 33 744 14 14",
+   "checked": "2026-12-26"
   },
   "wolf-creek": {
    "country": "US",

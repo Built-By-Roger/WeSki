@@ -36,5 +36,21 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "983146785": "2",
+  "983146787": "2",
+  "983146798": "2",
+  "983146799": "4",
+  "983146801": "6",
+  "983146792": "6",
+  "983146791": "6",
+  "983147567": "6",
+  "983146786": "7",
+  "983146800": "7",
+  "983146797": "8",
+  "983146790": "8",
+  "1352737823": "11"
+ },
+ "way_names_note": "on the resort's own piste map (master-ski.pl, Trasy-Master-Ski-2023.pdf, read 2026-12-26), which gives numbers and no names; two readings, the second blind, agree"
 }

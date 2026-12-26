@@ -2,7 +2,11 @@
  "source": "the resort's piste map (Trasy-Master-Ski-2023.png) on master-ski.pl, read 2026-12-24; robots.txt open",
  "fetched": "2026-12-24",
  "scheme": "colour",
- "runs": {},
+ "runs": {
+  "4": 1,
+  "8": 2,
+  "11": 1
+ },
  "way_ratings": {
   "983146784": 1,
   "983146785": 1,
@@ -28,5 +32,7 @@
   "983147567": 1
  },
  "way_ratings_note": "Read piece by piece: every run is as on the map, or one class harder on live, and then the harder is kept.",
- "changes": []
+ "changes": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 2, 6, 7 and 11 sure, 4 and 8 likely, the red pieces inside 2, 6 and 7 at the same places",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (master-ski.pl, Trasy-Master-Ski-2023.pdf, read 2026-12-26); every level is the same or harder on ours. Not told apart: 1, 3, 5, 9 and 10. No rescue number found"
 }
