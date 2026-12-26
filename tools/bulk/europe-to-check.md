@@ -12,7 +12,7 @@ current map or run list. A mountain that is only named in a list of claims, or h
 
 Of the first 146: **87** are done, **18** could only be done in part, **40** are not possible, **1** waits for the owner, **0** are still to do.
 
-Of the 303 after them: **58** are done, **2** could only be done in part, **0** are not possible, **243** are still to do.
+Of the 303 after them: **69** are done, **3** could only be done in part, **0** are not possible, **231** are still to do.
 
 This file is the reference: a mountain gets its result in the last column.
 
@@ -252,38 +252,38 @@ This file is the reference: a mountain gets its result in the last column.
 | 216 | Espot (`espot`) | Lleida, Spain | 22 | 6 |  | done 2026-12-26, `full-checks-zk.md` |
 | 217 | Feldberg (`feldberg`) | Baden-Württemberg, Germany | 21 | 20 |  |  |
 | 218 | Gérardmer (`gerardmer`) | Vosges, France | 21 | 18 |  |  |
-| 219 | Buffaure - Ciampac (`buffaure-ciampac`) | Trento, Italy | 21 | 13 |  |  |
+| 219 | Buffaure - Ciampac (`buffaure-ciampac`) | Trento, Italy | 21 | 13 |  | done 2026-12-26, `full-checks-zl.md` |
 | 220 | Krvavec (`krvavec`) | Upper Carniola, Slovenia | 21 | 13 |  |  |
 | 221 | Savognin (`savognin`) | Graubunden, Switzerland | 21 | 12 |  | done 2026-12-26, `full-checks-zk.md` |
 | 222 | Balderschwang – Hochschelpen/​Riedberger Horn (`balderschwang-hochschelpen-riedberger-ho`) | Bavaria, Germany | 21 | 11 |  | done 2026-12-26, `full-checks-zk.md` |
 | 223 | Hauser Kaibling (`hauser-kaibling`) | Styria, Austria | 21 | 11 |  | done 2026-12-26, `full-checks-zj.md` |
 | 224 | Sulden (`sulden`) | Bolzano/Bozen, Italy | 21 | 11 |  |  |
 | 225 | Lélex (`lelex`) | Ain, France | 21 | 10 |  |  |
-| 226 | Station du Col de Rousset (`du-col-de-rousset`) | Drôme, France | 21 | 9 |  |  |
+| 226 | Station du Col de Rousset (`du-col-de-rousset`) | Drôme, France | 21 | 9 |  | partly 2026-12-26, `full-checks-zl.md` |
 | 227 | Hochzeiger (`hochzeiger`) | Tyrol, Austria | 21 | 9 |  | done 2026-12-26, `full-checks-zk.md` |
 | 228 | Le Semnoz (`le-semnoz`) | Haute-Savoie, France | 21 | 9 |  | done 2026-12-26, `full-checks-zk.md` |
 | 229 | Leukerbad (Torrent) (`leukerbad-torrent`) | Valais, Switzerland | 21 | 8 |  |  |
 | 230 | Queyras - Haut-Guil (Abriès) (`queyras-haut-guil-abries`) | Hautes-Alpes, France | 21 | 8 |  |  |
 | 231 | Monte Pora (`monte-pora`) | Bergamo, Italy | 21 | 7 |  |  |
-| 232 | Skigebiet Hinterstoder (`hinterstoder`) | Upper Austria, Austria | 20 | 19 |  |  |
+| 232 | Skigebiet Hinterstoder (`hinterstoder`) | Upper Austria, Austria | 20 | 19 |  | done 2026-12-26, `full-checks-zl.md` |
 | 233 | Schönried - Saanenmöser - Zweisimmen - St. Stephan (`schonried-saanenmoser-zweisimmen-st-step`) | Bern, Switzerland | 20 | 16 |  |  |
-| 234 | Ratschings-Jaufen (`ratschings-jaufen`) | Bolzano/Bozen, Italy | 20 | 12 |  |  |
-| 235 | Elsigenalp (`elsigenalp`) | Bern, Switzerland | 20 | 11 |  |  |
+| 234 | Ratschings-Jaufen (`ratschings-jaufen`) | Bolzano/Bozen, Italy | 20 | 12 |  | done 2026-12-26, `full-checks-zl.md` |
+| 235 | Elsigenalp (`elsigenalp`) | Bern, Switzerland | 20 | 11 |  | done 2026-12-26, `full-checks-zl.md` |
 | 236 | Estació d'esquí i muntanya Vallter 2000 (`estacio-d-esqui-i-muntanya-vallter-2000`) | Girona, Spain | 20 | 9 |  | done 2026-12-26, `full-checks-zk.md` |
 | 237 | Myrkdalen (`myrkdalen`) | Vestland, Norway | 20 | 9 |  |  |
 | 238 | Trillevallen (`trillevallen`) | Jamtland, Sweden | 20 | 9 |  | done 2026-12-26, `full-checks-zk.md` |
 | 239 | Airolo Pesciüm (`airolo-pescium`) | Ticino, Switzerland | 20 | 8 |  | done 2026-12-26, `full-checks-zk.md` |
-| 240 | Bergeralm (`bergeralm`) | Tyrol, Austria | 20 | 7 |  |  |
+| 240 | Bergeralm (`bergeralm`) | Tyrol, Austria | 20 | 7 |  | done 2026-12-26, `full-checks-zl.md` |
 | 241 | Pelvoux-Vallouise (`pelvoux-vallouise`) | Hautes-Alpes, France | 20 | 7 |  |  |
-| 242 | Ski Center Lavarone (`center-lavarone`) | Trento, Italy | 19 | 16 |  |  |
+| 242 | Ski Center Lavarone (`center-lavarone`) | Trento, Italy | 19 | 16 |  | done 2026-12-26, `full-checks-zl.md` |
 | 243 | OC Bjelašnica ZOI '84 (`oc-bjelasnica-zoi-84`) | Sarajevo, BA | 19 | 9 |  |  |
-| 244 | Alpe Cermis (`alpe-cermis`) | Trento, Italy | 19 | 8 |  |  |
+| 244 | Alpe Cermis (`alpe-cermis`) | Trento, Italy | 19 | 8 |  | done 2026-12-26, `full-checks-zl.md` |
 | 245 | Hassela (`hassela`) | Gavleborg, Sweden | 19 | 8 |  |  |
 | 246 | Champorcher (`champorcher`) | Valle D'Aosta, Italy | 19 | 7 |  |  |
-| 247 | Björnrike (`bjornrike`) | Jamtland, Sweden | 18 | 15 |  |  |
-| 248 | Kasberg Grünau - Almtal (`kasberg-grunau-almtal`) | Upper Austria, Austria | 18 | 13 |  |  |
+| 247 | Björnrike (`bjornrike`) | Jamtland, Sweden | 18 | 15 |  | done 2026-12-26, `full-checks-zl.md` |
+| 248 | Kasberg Grünau - Almtal (`kasberg-grunau-almtal`) | Upper Austria, Austria | 18 | 13 |  | done 2026-12-26, `full-checks-zl.md` |
 | 249 | Lermoos Grubigstein (`lermoos-grubigstein`) | Tyrol, Austria | 18 | 10 |  |  |
-| 250 | Shuttleberg Flachauwinkl-Kleinarl (`shuttleberg-flachauwinkl-kleinarl`) | Salzburg, Austria | 18 | 9 |  |  |
+| 250 | Shuttleberg Flachauwinkl-Kleinarl (`shuttleberg-flachauwinkl-kleinarl`) | Salzburg, Austria | 18 | 9 |  | done 2026-12-26, `full-checks-zl.md` |
 | 251 | Buchensteinwand (Pillersee) (`buchensteinwand-pillersee`) | Tyrol, Austria | 18 | 8 |  |  |
 | 252 | Ovronnaz (`ovronnaz`) | Valais, Switzerland | 18 | 7 |  |  |
 | 253 | Janské Lázně - Černá hora (`janske-lazne-cerna-hora`) | Hradec Králové, Czechia | 17 | 17 |  |  |
@@ -296,7 +296,7 @@ This file is the reference: a mountain gets its result in the last column.
 | 260 | Valfjället Skicenter (`valfjallet-skicenter`) | Varmland, Sweden | 17 | 4 |  |  |
 | 261 | Nalovardo (`nalovardo`) | Vasterbotten County, Sweden | 17 | 3 |  |  |
 | 262 | Kolašin 1600 (`kolasin-1600`) | Kolasin, ME | 17 | 2 |  |  |
-| 263 | Jakobshorn (`jakobshorn`) | Graubunden, Switzerland | 16 | 17 |  |  |
+| 263 | Jakobshorn (`jakobshorn`) | Graubunden, Switzerland | 16 | 17 |  | done 2026-12-26, `full-checks-zl.md` |
 | 264 | Vercorin (`vercorin`) | Valais, Switzerland | 16 | 12 |  |  |
 | 265 | Skimore Oslo (`skimore-oslo`) | Oslo, Norway | 16 | 11 |  |  |
 | 266 | Szczyrk Mountain (`szczyrk-mountain`) | Silesian Voivodeship, Poland | 16 | 11 |  |  |

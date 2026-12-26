@@ -2,16 +2,19 @@
  "id": "ratschings-jaufen",
  "name": "Ratschings-Jaufen",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": null,
-  "url": null,
+  "source": "the resort's typed slope list (www.ratschings-jaufen.it/de/bergbahnen/live/pisten-liftanlagen.html, read 2026-12-22): every slope with leicht (blue), mittel (red) or schwer (black); checked against the resort's piste map 2026-27 (PDF on the same page, made 2026-10-19), which has numbers and colours.",
+  "url": "https://www.ratschings-jaufen.it/media/cc4e171e-9cc9-40f0-aa94-df8a6064c3da/pistenplan-ratschings-jaufen-2026-27.pdf",
   "skimap_area": "2153",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-26"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "the resort's typed slope list (www.ratschings-jaufen.it/de/bergbahnen/live/pisten-liftanlagen.html, read 2026-12-22): every slope with leicht (blue), mittel (red) or schwer (black); checked against the resort's piste map 2026-27 (PDF on the same page, made 2026-10-19), which has numbers and colours.",
+  "fetched": "2026-12-22"
+ },
  "osm": {
   "built": "2026-12-13"
  },
@@ -23,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zl.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

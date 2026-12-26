@@ -390,3 +390,6 @@ la-norma.com and www.la-norma.com (break the connection), www.lequeyras.com (own
 **Europe, sixteenth group (`full-checks-zk.md`, 2026-12-26): open, maps or lists read:** Klövsjö (www.skistar.com), Sinaia (sinaiago.ro), Plose (plose.org), Espot and Vallter (pirineu365.cat), Savognin (www.valsurses.ch), Balderschwang (www.skigebiet-balderschwang.de), Le Semnoz (www.semnoz.fr),
 Aillon-Margériaz (reservation.chamberymontagnes.com), Hochzeiger (www.hochzeiger.com), Airolo (www.airolo.ch), Trillevallen (trillevallen.se).
 **No piste map we may use yet:** Gérardmer (its pictures are closed to programs), Sulden (Intermaps), Feldberg (its own map is too small to read).
+
+**Europe, seventeenth group (`full-checks-zl.md`, 2026-12-26): open, maps or lists read:** Buffaure (www.valdifassalift.it), Hinterstoder (skisport.com), Ratschings (www.ratschings-jaufen.it), Elsigenalp (infosnow.ch), Bergeralm (www.bergeralm.net), Alpe Cermis (www.alpecermis.it),
+Lavarone (www.alpecimbra.it), Col de Rousset (www.lesstationsdeladrome.fr, a picture of half the area), Björnrike (www.skistar.com), Jakobshorn (api.davos.ch), Shuttleberg (www.shuttleberg.com), Kasberg (kasberg.at).

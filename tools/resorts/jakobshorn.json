@@ -58,5 +58,8 @@
  },
  "way_names_note": {
   "103548297": "in OpenStreetMap a backcountry line without a name; the first metres of 13 Müli, yellow on the 2026/27 map (neither prepared nor checked), read 2026-12-26, two readings agree"
+ },
+ "drop_ways": {
+  "1498176783": "a blue line from Bräma (rot) to Traverse: not drawn on the resort's own piste map 2026-27 (davosklostersmountains.ch, Pistenplan-DKM.pdf, read 2026-12-26), found so by two readers; 4 Traverse itself is 104184826"
  }
 }
