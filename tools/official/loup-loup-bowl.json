@@ -1,6 +1,6 @@
 {
- "source": "the resort's typed run list (skitheloup.org, Alpine Skiing & Snowboarding page) and its trail map (updated January 2024)",
- "fetched": "2026-12-23",
+ "source": "the resort's typed run list and its trail map of January 2024 (skitheloup.org, Conditions & Weather and Alpine Skiing & Snowboarding, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Bunny Hill": 0,
   "Double Z": 0,
@@ -19,5 +19,7 @@
  },
  "runs_note": "Every named run has the same rating on the live map, so nothing changes",
  "not_on_map_note": "On the resort's list but not on our map: Terrain Park (12, blue). The short unnamed links keep the live rating",
- "changes": []
+ "changes": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and no level harder than ours; Bunny Hill could also be the Terrain Park beside it (blue)",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with list and map; everything agrees. By its place between chair and poma our Bunny Hill is the green Bunny Hill, nearest to the chair; the Terrain Park (blue) lies between it and the poma and is on ours as a park"
 }

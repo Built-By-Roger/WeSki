@@ -13,12 +13,12 @@ is harder. cms.coppercolorado.com refuses automated readers and stays closed.
 | Result | Mountains |
 | --- | --- |
 | opened, no levels | 67 |
-| levels read | 70 |
+| levels read | 73 |
 | refused | 46 |
 | no address | 17 |
 | dead | 6 |
 | answers again, not read | 12 |
-| waits for the owner | 4 |
+| waits for the owner | 1 |
 | wrong address | 1 |
 | opened, not finished | 1 |
 
@@ -93,9 +93,9 @@ is harder. cms.coppercolorado.com refuses automated readers and stays closed.
 | Zinkenlifte – Dürrnberg (Hallein) (`zinkenlifte-durrnberg-hallein`) | www.duerrnberg.at | none | 2026-12-24 | opened, no levels | no level per run found (aerial session) |
 | Katashina Ogna Hotaka Snow (`katashina-ogna-hotaka-snow`) | - | partial | - | wrong address | the address in our config was that of oguna-hotaka and is taken out; its own site is not known |
 | Les Entremonts (`les-entremonts`) | www.entremonts.fr/ | none | 2026-12-24 | opened, not finished | opened, piste plan not read yet |
-| Mont Habitant (`mont-habitant`) | www.monthabitant.com | partial | - | waits for the owner | noted: waits for the owner (group C) |
-| Mont Orignal (`mont-orignal`) | www.montorignal.com | none | - | waits for the owner | noted: waits for the owner (group C) |
-| Ski Saint-Bruno (`saint-bruno`) | skisaintbruno.ca/ | partial | - | waits for the owner | noted: waits for the owner (group C) |
+| Mont Habitant (`mont-habitant`) | www.monthabitant.com | complete | 2026-12-26 | levels read | every run read, map and list in both readings; copy made, see `full-checks-r.md` |
+| Mont Orignal (`mont-orignal`) | www.montorignal.com | complete | 2026-12-26 | levels read | every run read, map and list in both readings; copy made, see `full-checks-r.md` |
+| Ski Saint-Bruno (`saint-bruno`) | skisaintbruno.ca/ | complete | 2026-12-26 | levels read | every run read, map and list in both readings; copy made, see `full-checks-r.md` |
 | Síaréna Vibe Park (`siarena-vibe-park`) | siarena.hu/ | partial | - | waits for the owner | noted: waits for the owner |
 | Beijing Huaibei International (`beijing-huaibei-international`) | - | none | - | no address | no web address in our config; web search 2026-12-24: no site of its own that we may read |
 | Budor skitrekk (`budor-skitrekk`) | - | none | - | no address | no web address in our config; web search 2026-12-24: no site of its own that we may read |

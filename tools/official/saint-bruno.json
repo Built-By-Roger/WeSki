@@ -1,10 +1,24 @@
 {
- "source": "none: only the pieces in way_ratings, from OpenStreetMap's own two levels",
- "fetched": "2026-12-23",
- "runs": {},
- "partial": "only the pieces named in way_ratings; no other rating was checked",
+ "source": "the resort's own run list with a level for each run (skisaintbruno.ca/conditions-de-glisse/, read 2026-12-26) and its drawn trail map on the same page",
+ "fetched": "2026-12-26",
+ "runs": {
+  "Parc Sensatio": 1,
+  "La Huot": 2,
+  "Fer à cheval": 1,
+  "La Couture": 1,
+  "Bassin": 0,
+  "Dulude": 1,
+  "La Richelieu": 0,
+  "La Dinielli": 0,
+  "La Montarville": 1,
+  "De la Trinité": 2,
+  "La Passe": 0
+ },
  "way_ratings": {
-  "355183298": 2
+  "355183298": 0,
+  "355183303": 2,
+  "355183305": 1,
+  "355183312": 2
  },
  "changes": [
   {
@@ -15,10 +29,93 @@
    "source": "no permitted source for this piece; harder of the two levels the run name carries",
    "date": "2026-12-23",
    "method": "rule"
+  },
+  {
+   "run": "Rabastalière (4B, the lower part)",
+   "way": 355183298,
+   "from": 2,
+   "to": 0,
+   "source": "the resort's own run list with a level for each run (skisaintbruno.ca/conditions-de-glisse/, read 2026-12-26): 4B Facile; its drawn trail map on the same page: green, below the black 4A",
+   "date": "2026-12-26",
+   "method": "list and map, by number and place; two levels, two sources of the resort; it was black only as a guess",
+   "second_read": {
+    "to": 0,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Fer à cheval",
+   "way": 355183295,
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own run list with a level for each run (skisaintbruno.ca/conditions-de-glisse/, read 2026-12-26) and its drawn trail map on the same page: 3 Difficile, blue",
+   "date": "2026-12-26",
+   "method": "list by name, map by place",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "De la Trinité",
+   "way": 355183302,
+   "from": 3,
+   "to": 2,
+   "source": "the resort's own run list with a level for each run (skisaintbruno.ca/conditions-de-glisse/, read 2026-12-26) and its drawn trail map on the same page: 15 Très difficile, one black diamond",
+   "date": "2026-12-26",
+   "method": "list by name, map by place",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Sous-bois 13A",
+   "way": 355183305,
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own run list with a level for each run (skisaintbruno.ca/conditions-de-glisse/, read 2026-12-26) and its drawn trail map on the same page: 13A Difficile, blue",
+   "date": "2026-12-26",
+   "method": "list by number, map by place",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Parc Sensatio",
+   "way": 355183307,
+   "from": 3,
+   "to": 1,
+   "source": "the resort's own run list with a level for each run (skisaintbruno.ca/conditions-de-glisse/, read 2026-12-26): 1 Difficile; its drawn trail map on the same page: blue",
+   "date": "2026-12-26",
+   "method": "list by name, map by place; two levels, two sources of the resort",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Parc Sensatio (the lower part of the line La Huot)",
+   "way": 20355183297,
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own run list with a level for each run (skisaintbruno.ca/conditions-de-glisse/, read 2026-12-26): 1 Difficile; its drawn trail map on the same page: blue, one run with two arms and one trunk",
+   "date": "2026-12-26",
+   "method": "map, by place; cut where the arms meet",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
   }
  ],
- "unconfirmed": {
-  "355183298": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries"
- },
- "way_ratings_note": "2026-12-23: Rabastalière 355183298 377 m: OpenStreetMap gives one run name two levels and nothing we may read settles it, so the easier piece takes the harder level and is shown as a guess."
+ "way_ratings_note": "Rabastalière has two levels on the resort's own list and map: 4A above, black (355183303), 4B below, green (355183298). The glade beside La Dinielli is 13A, blue (355183305); the one beside La Couture is 6A, black (355183312)",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every line below placed the same way and every level the same. Our La Huot is drawn as the right arm of Parc Sensatio (blue); its upper part keeps black, the level of the name La Huot",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with list and map. The unnamed lines 355183301 (blue) and 355183299 (green) are run 12, which the resort calls 'Nom à venir' (name to come). The unnamed link 355183300 is perhaps La Huot (black) and stays black. The last 100 m of our La Couture are 4B (green) on the map and stay blue. Printed there and not on ours: 15A (black glade), 17 Passe-droit, 9 or 9A, 11, 11A and one arm of 4B (green)"
 }

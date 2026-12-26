@@ -1,6 +1,6 @@
 {
- "source": "the resort's own plan with its numbered table and key, montgrandfonds.com/fr/live (NVLCr1-g.jpeg, robots.txt open), read 2026-12-23; all 13 runs read earlier from the Mont Grand-Fonds trail map 2026-27 (a copy on skimap.org, 49232) agree with it",
- "fetched": "2026-12-23",
+ "source": "the resort's own trail map with its numbered table (montgrandfonds.com/fr/ski-alpin, file carte_ski_charlevoix.jpg, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Charlevoix": 1,
   "Des Bouleaux": 1,
@@ -15,7 +15,7 @@
   "Nagano": 3,
   "Ti-Bé": 0,
   "Tom": 0,
-  "Tom-Pit-Chevaux": 1
+  "Pit-Cheveaux": 1
  },
  "blue_black": [],
  "changes": [
@@ -23,5 +23,7 @@
  ],
  "notes": [
   "2026-12-23 for the rebuild: Tom-Pit-Chevaux should be named Pit-Cheveaux; on the resort's table but not on our map: P'tit Lynx (5A blue), La Téméraire (9A double black), La Cascadeuse (13 double black), La Claire-toé (18 black), La Faille (19 double black), Les Chevreux (14 black), Les Lions (15 black), Le Nid d'aigle (16 double black), Le Mur (17 double black)"
- ]
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every line placed the same way and every level the same. Our La Chouenneuse could also be La Cascadeuse beside it, both double black",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with map and table. Printed there and not on ours: La Hutte, La Cachette, Le Repère (blue glades), the snowpark and the Tapis magique, besides those in the notes"
 }

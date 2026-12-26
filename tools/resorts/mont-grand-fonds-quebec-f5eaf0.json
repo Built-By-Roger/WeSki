@@ -37,7 +37,24 @@
   "30m": 0.8
  },
  "way_names": {
-  "200662300": "T-bar pente école"
+  "200662300": "T-bar pente école",
+  "200662298": "Pit-Cheveaux",
+  "200662304": "Lynx Express",
+  "200662302": "Quadruple"
  },
- "lift_names_source": "the resort's trail map with its lift key (montgrandfonds.com/fr/live, NVLCr1-g.jpeg), read 2026-12-24"
+ "lift_names_source": "the resort's trail map with its lift key (montgrandfonds.com/fr/live, NVLCr1-g.jpeg), read 2026-12-24",
+ "way_names_note": "as printed on the resort's own trail map with its numbered table (montgrandfonds.com/fr/ski-alpin, file carte_ski_charlevoix.jpg, read 2026-12-26)",
+ "way_tags": {
+  "200662304": {
+   "aerialway": "chair_lift",
+   "aerialway:occupancy": "6",
+   "aerialway:detachable": "yes",
+   "aerialway:duration": "4"
+  },
+  "200662302": {
+   "aerialway:occupancy": "4",
+   "aerialway:detachable": "no"
+  }
+ },
+ "way_tags_note": "the lift beside the chair is no surface lift but lift A, the detachable six-seat chair Lynx Express, 'vous amène au sommet en seulement quatre minutes'; lift B is the fixed four-seat chair: montgrandfonds.com/fr/ski-alpin and its trail map, read 2026-12-26"
 }

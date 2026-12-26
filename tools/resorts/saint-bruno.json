@@ -36,5 +36,16 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
+ },
+ "split_ways_note": "below the place where Parc Sensatio (blue) comes in, the line La Huot is the shared trunk of Parc Sensatio: the resort's own run list with a level for each run (skisaintbruno.ca/conditions-de-glisse/, read 2026-12-26) and its drawn trail map on the same page",
+ "split_ways": {
+  "355183297": [
+   [
+    -73.330725,
+    45.556629
+   ],
+   "La Huot",
+   "Parc Sensatio"
+  ]
  }
 }
