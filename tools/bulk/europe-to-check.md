@@ -10,6 +10,8 @@ current map or run list. A mountain that is only named in a list of claims, or h
 - **146** come first: their levels do not all rest on a source of the resort read since 2026-12-21.
 - **303** come after them: their levels were compared with the resort's own list or map since 2026-12-21, but names, lifts, missing and hidden runs were not.
 
+Of the first 146: **9** are done, **1** could only be done in part, **6** are not possible, **130** are still to do.
+
 This file is the reference: a mountain gets its result in the last column.
 
 ## Left out (98)
@@ -25,21 +27,21 @@ This file is the reference: a mountain gets its result in the last column.
 
 | # | Mountain | Region | Runs | Lifts | Note | Result |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Nevis Range (`nevis-range`) | Highland, GB | 37 | 10 |  |  |
-| 2 | Zoncolan, Çoncolan (`zoncolan-concolan`) | Udine, Italy | 36 | 16 |  |  |
-| 3 | Puy-Saint-Vincent (`puy-saint-vincent`) | Hautes-Alpes, France | 31 | 12 |  |  |
-| 4 | Tarvisio, Tarvis (`tarvisio-tarvis`) | Udine, Italy | 29 | 17 |  |  |
-| 5 | Sainte-Foy Tarentaise (`sainte-foy-tarentaise`) | Savoie, France | 26 | 6 |  |  |
-| 6 | Formiguères (`formigueres`) | Pyrénées-Orientales, France | 21 | 7 |  |  |
-| 7 | Arolla (`arolla`) | Valais, Switzerland | 19 | 6 |  |  |
-| 8 | Val d'Allos - Le Seignus (`val-d-allos-le-seignus`) | Alpes-de-Haute-Provence, France | 19 | 6 |  |  |
-| 9 | Beitostølen Skisenter (`beitostlen-skisenter`) | Innlandet, Norway | 18 | 6 |  |  |
-| 10 | Park snow Donovaly (`park-snow-donovaly`) | Banska Bystrica, Slovakia | 17 | 22 |  |  |
-| 11 | Popova Shapka (`resort-bogovinje-municipality`) | Bogovinje Municipality, MK | 16 | 8 |  |  |
-| 12 | Splügen-Tambo (`splugen-tambo`) | Graubunden, Switzerland | 16 | 7 |  |  |
-| 13 | Laajavuori (`laajavuori`) | Central Finland, Finland | 16 | 6 |  |  |
-| 14 | Todtnauberg (`todtnauberg`) | Baden-Württemberg, Germany | 16 | 6 |  |  |
-| 15 | Tschiertschen (`tschiertschen`) | Graubunden, Switzerland | 15 | 5 |  |  |
+| 1 | Nevis Range (`nevis-range`) | Highland, GB | 37 | 10 |  | not possible: its site refuses us |
+| 2 | Zoncolan, Çoncolan (`zoncolan-concolan`) | Udine, Italy | 36 | 16 |  | not possible: its site refuses us |
+| 3 | Puy-Saint-Vincent (`puy-saint-vincent`) | Hautes-Alpes, France | 31 | 12 |  | partly: names, levels and lifts compared with its list, no map could be opened, see `full-checks-v.md` |
+| 4 | Tarvisio, Tarvis (`tarvisio-tarvis`) | Udine, Italy | 29 | 17 |  | not possible: its site refuses us |
+| 5 | Sainte-Foy Tarentaise (`sainte-foy-tarentaise`) | Savoie, France | 26 | 6 |  | done 2026-12-26, `full-checks-v.md` |
+| 6 | Formiguères (`formigueres`) | Pyrénées-Orientales, France | 21 | 7 |  | done 2026-12-26, `full-checks-v.md` |
+| 7 | Arolla (`arolla`) | Valais, Switzerland | 19 | 6 |  | done 2026-12-26, `full-checks-v.md` |
+| 8 | Val d'Allos - Le Seignus (`val-d-allos-le-seignus`) | Alpes-de-Haute-Provence, France | 19 | 6 |  | done 2026-12-26, `full-checks-v.md` |
+| 9 | Beitostølen Skisenter (`beitostlen-skisenter`) | Innlandet, Norway | 18 | 6 |  | done 2026-12-26, `full-checks-v.md` |
+| 10 | Park snow Donovaly (`park-snow-donovaly`) | Banska Bystrica, Slovakia | 17 | 22 |  | done 2026-12-26, `full-checks-v.md` |
+| 11 | Popova Shapka (`resort-bogovinje-municipality`) | Bogovinje Municipality, MK | 16 | 8 |  | not possible: no map or list of the resort itself was found |
+| 12 | Splügen-Tambo (`splugen-tambo`) | Graubunden, Switzerland | 16 | 7 |  | done 2026-12-26, `full-checks-v.md` |
+| 13 | Laajavuori (`laajavuori`) | Central Finland, Finland | 16 | 6 |  | done 2026-12-26, `full-checks-v.md` |
+| 14 | Todtnauberg (`todtnauberg`) | Baden-Württemberg, Germany | 16 | 6 |  | done 2026-12-26, `full-checks-v.md` |
+| 15 | Tschiertschen (`tschiertschen`) | Graubunden, Switzerland | 15 | 5 |  | not possible: its report and map stand on a server without a readable robots.txt |
 | 16 | Șureanu (`sureanu`) | Alba, RO | 15 | 4 | part of its levels read 2026-12-24 |  |
 | 17 | Ascou (`ascou`) | Ariège, France | 14 | 7 | part of its levels read 2026-12-24 |  |
 | 18 | Säfsen (`safsen`) | Dalarna, Sweden | 14 | 7 |  |  |
@@ -47,7 +49,7 @@ This file is the reference: a mountain gets its result in the last column.
 | 20 | Funäsdalen (`funasdalen`) | Jamtland, Sweden | 14 | 5 |  |  |
 | 21 | Hiihtokeskus Ukkohalla (`hiihtokeskus-ukkohalla`) | Kainuu, Finland | 14 | 5 |  |  |
 | 22 | Kolašin 1450 ski resort (`kolasin-1450-kolasin-1450-rezort-1450`) | Andrijevica, ME | 14 | 5 |  |  |
-| 23 | Jaun-Gastlosen Bergbahnen (`jaun-gastlosen-bergbahnen`) | Fribourg, Switzerland | 14 | 4 |  |  |
+| 23 | Jaun-Gastlosen Bergbahnen (`jaun-gastlosen-bergbahnen`) | Fribourg, Switzerland | 14 | 4 |  | not possible: its site refuses us |
 | 24 | Agnasbacken (`agnasbacken`) | Vasterbotten County, Sweden | 14 | 3 |  |  |
 | 25 | Storklinten (`storklinten`) | Norrbotten, Sweden | 14 | 3 | part of its levels read 2026-12-24 |  |
 | 26 | Colere (`colere`) | Bergamo, Italy | 13 | 5 |  |  |

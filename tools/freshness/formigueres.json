@@ -2,18 +2,18 @@
  "id": "formigueres",
  "name": "Formiguères",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station formigueres), 2026-12-17",
-  "url": null,
+  "source": "the resort's own piste map 2026-27 (www.trio-pyrenees.com, Plan-des-pistes-Formigueres-26-27-web.pdf, read 2026-12-26); and the resort's piste bulletin (Lumiplan)",
+  "url": "https://www.trio-pyrenees.com/wp-content/uploads/2026/09/Plan-des-pistes-Formigueres-26-27-web.pdf",
   "skimap_area": "860",
   "skimap_map": null,
-  "read_on": "2026-12-17"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station formigueres), 2026-12-17",
-  "fetched": "2026-12-17"
+  "source": "the resort's own piste map 2026-27 (www.trio-pyrenees.com, Plan-des-pistes-Formigueres-26-27-web.pdf, read 2026-12-26); and the resort's piste bulletin (Lumiplan)",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-v.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

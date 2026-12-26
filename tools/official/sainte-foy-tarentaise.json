@@ -1,6 +1,6 @@
 {
- "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station sainte-foy-tarentaise), 2026-12-17",
- "fetched": "2026-12-17",
+ "source": "the resort's own piste map winter 2026-27 (www.saintefoy-tarentaise.com, Plan-des-pistes-Sainte-Foy-Tarentaise-HIVER-2026-27.pdf, read 2026-12-26); and the resort's piste bulletin (Lumiplan)",
+ "fetched": "2026-12-26",
  "runs": {
   "Aiguille": 2,
   "Arpettaz": 2,
@@ -46,7 +46,8 @@
   "Retour Bataillettaz": 2,
   "Savonettes": 2,
   "The Big Bosses": 2,
-  "Toboggan": 2
+  "Toboggan": 2,
+  "Natur’ Shapper's Paradise": 3
  },
  "scheme": "colour",
  "lifts": [
@@ -74,5 +75,7 @@
  "way_ratings_note": "1512277694: the short red line without a name that cuts the wide bend of Les Charmettes.",
  "unconfirmed": {
   "225146618": "Natur' Découverte Grand Bois is not on the resort's 2026-27 map, read 2026-12-24"
- }
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same; no run where Natur' Découverte Grand Bois stands; Natur' Morion has a marked run only on its lower half",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map winter 2026-27 (www.saintefoy-tarentaise.com, Plan-des-pistes-Sainte-Foy-Tarentaise-HIVER-2026-27.pdf, read 2026-12-26) and the bulletin; every level is the same. Natur' Morion starts lower on the map than ours. Drawn there and not on ours: the lower part of Le Toboggan and the top of La Savonnette (both red)"
 }
