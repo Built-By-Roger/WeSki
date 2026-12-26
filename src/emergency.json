@@ -1628,7 +1628,12 @@
   },
   "centre-de-le-relais": {
    "country": "CA",
-   "checked": "2026-12-13"
+   "phone": "418-849-1851 ext. 3425",
+   "tel": "+14188491851,3425",
+   "label": "Ski patrol",
+   "source": "https://www.skirelais.com/montagne/code-de-conduite/",
+   "note": "The main number, extension 3425. Only while the resort is open.",
+   "checked": "2026-12-26"
   },
   "centre-vorlage": {
    "country": "CA",
@@ -5562,9 +5567,14 @@
    "checked": "2026-12-13"
   },
   "snow-king-mountain": {
-   "country": "US",
-   "checked": "2026-12-13"
-  },
+      "country": "US",
+      "phone": "307-733-7348",
+      "tel": "+13077337348",
+      "label": "Ski patrol",
+      "source": "https://snowkingmountain.com/wp-content/uploads/2022/12/snowking-trailmap-winter-2023.pdf",
+      "note": "Only while the resort is open.",
+      "checked": "2026-12-26"
+    },
   "snow-park-oze-tokura": {
    "country": "JP",
    "checked": "2026-12-13"
