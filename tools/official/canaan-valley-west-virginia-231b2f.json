@@ -1,6 +1,6 @@
 {
  "source": "Canaan Valley Resort trail map 2026 on the resort's own site (canaanresort.com, 2026-Canaan-Valley-Trail-Map-Final-2.pdf), read by eye",
- "fetched": "2026-12-22",
+ "fetched": "2026-12-26",
  "runs": {
   "B Slope": 0,
   "Bunny Buster": 0,
@@ -20,7 +20,7 @@
   "Meadow 2": 2,
   "Meadow 3": 2,
   "Prosperity": 2,
-  "Ramble Cutback": 0,
+  "Ramble Outback": 0,
   "Sissy Schuss": 0,
   "Ski Daddler": 1,
   "Snow Fields": 1,
@@ -29,9 +29,9 @@
   "Timber Trail": 0,
   "Upper \"C\" Lift Line": 2,
   "Upper Ramble": 1,
-  "Upper Spruce": 1,
+  "Canaan Spruce Run": 1,
   "Upper Valley Vista": 2,
-  "Valley Vista": 1,
+  "Lower Valley Vista": 1,
   "Weiss Drop": 2,
   "Weiss Way Out": 0
  },
@@ -56,7 +56,6 @@
  "left_untraced": [
   "Easy Does It"
  ],
- "open": "Meadow 1 is one line that starts along Canaan Spruce Run (blue) before it turns down; all of it is held at black until it can be split at a rebuild.",
  "changes": [
   {
    "run": "Meadow 1",
@@ -127,6 +126,20 @@
     "by": "helper given only crops of the map, without our ratings",
     "date": "2026-12-22"
    }
+  },
+  {
+   "run": "Canaan Spruce Run (the first 102 m of the line Meadow 1)",
+   "way": 651084686,
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own trail map 2026 (canaanresort.com, 2026-Canaan-Valley-Trail-Map-Final-2.pdf), read again 2026-12-26, two readings: blue square and solid blue line from the summit to the start of Dark Side of the Moon",
+   "date": "2026-12-26",
+   "method": "cut where Dark Side of the Moon begins; both readings place the change of name there",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
   }
  ],
  "second_reading": "2026-12-25: a second reader saw only pieces of the 2026 map, without our ratings: every run with a symbol agrees. The dashed lines have no symbol, and this reader takes them as unrated.",
@@ -135,5 +148,6 @@
   "1237430302": "The 2026 map draws it as a dashed black line (no snowmaking) with no symbol; one reader takes the black as the rating, the other sees no rating. The older map had it blue. Black kept, as a guess.",
   "1111908980": "The 2026 map draws it as a dashed black line (no snowmaking) with no symbol; one reader takes the black as the rating, the other sees no rating. The older map had it blue. Black kept, as a guess.",
   "1237430323": "The 2026 map draws it as a dashed black line (no snowmaking) with no symbol; one reader takes the black as the rating, the other sees no rating. The older map had it blue. Black kept, as a guess."
- }
+ },
+ "full_check": "2026-12-26: names, levels, lines and lifts compared once more with the resort's own trail map 2026 (canaanresort.com, 2026-Canaan-Valley-Trail-Map-Final-2.pdf), read again 2026-12-26, two readings. No level is harder there. Buck Run, Canaan Slide and Glades 1 could not be placed the same way twice, so Ski Daddler, Canaan Slide, Snow Fields and The Glades keep their names; Ski Daddler, Canaan Slide and Snow Fields are blue, The Glades is black. Face lies where the map has the end of Lower Valley Vista (blue) and stays black, Lower Valley Drop where one reader sees Chute (blue) and stays double black"
 }

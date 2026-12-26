@@ -13,6 +13,7 @@ two named lifts first. OpenStreetMap was not opened (paused), so missing runs ar
 | Mount Timothy (`mount-timothy`) | nothing: every level is the same in the resort's run list and on its map | - | row 1121. No patrol number on the pages read |
 | Ski Chantecler (`chantecler`) | nothing: all 25 numbers of the map's key agree | - | No patrol number on the pages read |
 | Alpental (`alpental`) | no patrol number; the levels agree with the map | 425-434-6794, printed on the resort's Alpental map | row 1122 |
+| Canaan Valley (`canaan-valley-west-virginia-231b2f`) | the first 102 m of Meadow 1 were black; Meadow 2 was drawn twice; old names on six pieces | Canaan Spruce Run, blue, as far as the start of Dark Side of the Moon; the second line is hidden; Canaan Spruce Run, Lower Valley Vista, Ramble Outback, Glades 3 | row 1123. No patrol number on the pages read: its rules page sends skiers to the nearest lift attendant |
 
 China Peak (`china-peak-mountain`): not possible, its map stands on a file host that refuses us (`own-site-opened.md`).
 
@@ -32,7 +33,8 @@ Trips from lift to lift compared with today's directions and with v1.3.0; the co
 | Granite Peak | `preview/saved/granite-peak-chk/` | 0 | 364 / 364 | none (12 trips have less) | none |
 | Pebble Creek | `preview/saved/pebble-creek-chk/` | 0 | 60 / 60 | none | none |
 | Kelly Canyon | `preview/saved/kelly-canyon-chk/` | 0 | 112 / 112 | none | none |
+| Canaan Valley | `preview/saved/canaan-valley-west-virginia-231b2f-chk/` | 0, one run cut in two, one double hidden | 264 / 264 | none | none |
 
 Tried and left off at Wolf Creek: Pitch's Glade as a blue run, as its map has it. Eight green trips from the Alberta Lift then left the groomed Navajo Trail for it, with 290 m more on foot.
 
-No row in `docs/MOUNTAIN_CHECKLIST.md`: `wolf-creek`, `granite-peak`, `pebble-creek`, `mount-timothy`, `chantecler`, `alpental`; their check is recorded in `tools/freshness/` only.
+No row in `docs/MOUNTAIN_CHECKLIST.md`: `wolf-creek`, `granite-peak`, `pebble-creek`, `mount-timothy`, `chantecler`, `alpental`, `canaan-valley-west-virginia-231b2f`; their check is recorded in `tools/freshness/` only.

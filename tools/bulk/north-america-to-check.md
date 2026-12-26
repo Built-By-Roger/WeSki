@@ -28,7 +28,7 @@ lifts, missing and hidden runs compared with the resort's own current map or run
 | 5 | Kelly Canyon (`kelly-canyon`) | Idaho, USA | 49 | 4 | done 2026-12-26, `full-checks-o.md` |
 | 6 | China Peak Mountain (`china-peak-mountain`) | California, USA | 45 | 11 | not possible: its map stands on a file host that refuses us |
 | 7 | Alpental (`alpental`) | Washington, USA | 40 | 6 | done 2026-12-26, `full-checks-o.md` |
-| 8 | Canaan Valley (`canaan-valley-west-virginia-231b2f`) | West Virginia, USA | 40 | 6 |  |
+| 8 | Canaan Valley (`canaan-valley-west-virginia-231b2f`) | West Virginia, USA | 40 | 6 | done 2026-12-26, `full-checks-o.md` |
 | 9 | Mount Timothy (`mount-timothy`) | British Columbia, Canada | 32 | 4 | done 2026-12-26, `full-checks-o.md` |
 | 10 | Ski Chantecler (`chantecler`) | Quebec, Canada | 25 | 3 | done 2026-12-26, `full-checks-o.md` |
 | 11 | The Mountain Top at Grand Geneva Resort & Spa (`the-mountain-top-at-grand-geneva-spa`) | Wisconsin, USA | 19 | 6 |  |
