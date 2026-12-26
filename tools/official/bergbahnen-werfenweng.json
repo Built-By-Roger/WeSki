@@ -1,6 +1,6 @@
 {
- "source": "Bergbahnen Werfenweng piste panorama 2025/26 (werfenweng.eu, PDF of 2026-01-29), read by hand: numbered legend and line colours",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste map (www.bergbahnen-werfenweng.com, piste panorama 2025/26, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "IKARUS Skiweg": 1,
   "IKIs Schlepplift": 1,
@@ -20,5 +20,28 @@
   "way 1356138356": "IKARUS Talabfahrt, red: on the resort's piste map PDF of 29 January 2026 (bergbahnen-werfenweng.com), read 2026-12-24. Our rating stays.",
   "way 1356138357": "IKARUS Talabfahrt, black (1A Steilhang): on the resort's piste map PDF of 29 January 2026 (bergbahnen-werfenweng.com), read 2026-12-24. Our rating stays.",
   "way 1356138355": "IKARUS Talabfahrt, blue last part: on the resort's piste map PDF of 29 January 2026 (bergbahnen-werfenweng.com), read 2026-12-24. Our rating stays."
- }
+ },
+ "way_ratings": {
+  "1356138355": 2,
+  "21356138355": 1
+ },
+ "way_ratings_note": "1356138355 is the upper part of the last stretch of the IKARUS Talabfahrt, 21356138355 the blue rest to Zaglau",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same, but for the Ladenberg runs below and the red upper part of the last stretch to Zaglau",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (www.bergbahnen-werfenweng.com, piste panorama 2025/26, read 2026-12-26). Three runs there are called Ladenberg Abfahrt: 3 red, 3A blue, 4 black. By place ours are 3A (472665249), 3 (418765340 and 418765337, 473309226) and 4 (418765335); all keep black until the owners' rule for a name that is not unique is settled. Drawn there and not on ours: the red bow round the Steilhang 1A, 1C (blue), the first loop of 1B, 9 (blue)",
+ "changes": [
+  {
+   "run": "IKARUS Talabfahrt (upper part of the last stretch)",
+   "way": 1356138355,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own piste map (www.bergbahnen-werfenweng.com, piste panorama 2025/26, read 2026-12-26): red",
+   "date": "2026-12-26",
+   "method": "map, by place; made harder",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ]
 }

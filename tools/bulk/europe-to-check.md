@@ -10,7 +10,7 @@ current map or run list. A mountain that is only named in a list of claims, or h
 - **146** come first: their levels do not all rest on a source of the resort read since 2026-12-21.
 - **303** come after them: their levels were compared with the resort's own list or map since 2026-12-21, but names, lifts, missing and hidden runs were not.
 
-Of the first 146: **16** are done, **2** could only be done in part, **10** are not possible, **118** are still to do.
+Of the first 146: **25** are done, **2** could only be done in part, **12** are not possible, **1** waits for the owner, **106** are still to do.
 
 This file is the reference: a mountain gets its result in the last column.
 
@@ -55,18 +55,18 @@ This file is the reference: a mountain gets its result in the last column.
 | 26 | Colere (`colere`) | Bergamo, Italy | 13 | 5 |  | not possible: the certificate of its site fails |
 | 27 | Edsåsdalen (`edsasdalen`) | Jamtland, Sweden | 13 | 5 |  | done 2026-12-26, `full-checks-w.md` |
 | 28 | La Fouly (`la-fouly`) | Valais, Switzerland | 13 | 4 |  | done 2026-12-26, `full-checks-w.md` |
-| 29 | Bernex (`bernex`) | Haute-Savoie, France | 12 | 10 |  |  |
-| 30 | Bergbahnen Werfenweng (`bergbahnen-werfenweng`) | Salzburg, Austria | 12 | 8 |  |  |
-| 31 | Skigebiet Hündle-Thalkirchdorf (`hundle-thalkirchdorf`) | Bavaria, Germany | 12 | 8 |  |  |
-| 32 | Skigebiet Grasgehren (`grasgehren`) | Bavaria, Germany | 12 | 4 |  |  |
-| 33 | Crévacol (`crevacol`) | Valle D'Aosta, Italy | 12 | 3 |  |  |
-| 34 | Näsfjället (`nasfjallet`) | Dalarna, Sweden | 12 | 1 |  |  |
-| 35 | Gstaad - Saanen - Rougemont (`gstaad-saanen-rougemont`) | Bern, Switzerland | 11 | 10 |  |  |
-| 36 | Le Chazelet (`le-chazelet`) | Hautes-Alpes, France | 11 | 7 | part of its levels read 2026-12-24 |  |
-| 37 | leMelette (`lemelette`) | Vicenza, Italy | 11 | 7 |  |  |
-| 38 | Confin / San Bernardino (`confin-san-bernardino`) | Graubunden, Switzerland | 11 | 6 |  |  |
-| 39 | Camurac (`camurac`) | Aude, France | 11 | 5 |  |  |
-| 40 | Gressoney-Saint-Jean (`gressoney-saint-jean`) | Valle D'Aosta, Italy | 11 | 5 |  |  |
+| 29 | Bernex (`bernex`) | Haute-Savoie, France | 12 | 10 |  | done 2026-12-26, `full-checks-x.md` |
+| 30 | Bergbahnen Werfenweng (`bergbahnen-werfenweng`) | Salzburg, Austria | 12 | 8 |  | done 2026-12-26, `full-checks-x.md` |
+| 31 | Skigebiet Hündle-Thalkirchdorf (`hundle-thalkirchdorf`) | Bavaria, Germany | 12 | 8 |  | done 2026-12-26, `full-checks-x.md` |
+| 32 | Skigebiet Grasgehren (`grasgehren`) | Bavaria, Germany | 12 | 4 |  | done 2026-12-26, `full-checks-x.md` |
+| 33 | Crévacol (`crevacol`) | Valle D'Aosta, Italy | 12 | 3 |  | not possible: its site refuses us |
+| 34 | Näsfjället (`nasfjallet`) | Dalarna, Sweden | 12 | 1 |  | waits: closed for good, the owner has the question |
+| 35 | Gstaad - Saanen - Rougemont (`gstaad-saanen-rougemont`) | Bern, Switzerland | 11 | 10 |  | done 2026-12-26, `full-checks-x.md` |
+| 36 | Le Chazelet (`le-chazelet`) | Hautes-Alpes, France | 11 | 7 | part of its levels read 2026-12-24 | done 2026-12-26, `full-checks-x.md` |
+| 37 | leMelette (`lemelette`) | Vicenza, Italy | 11 | 7 |  | done 2026-12-26, `full-checks-x.md` |
+| 38 | Confin / San Bernardino (`confin-san-bernardino`) | Graubunden, Switzerland | 11 | 6 |  | not possible: its site refuses us |
+| 39 | Camurac (`camurac`) | Aude, France | 11 | 5 |  | done 2026-12-26, `full-checks-x.md` |
+| 40 | Gressoney-Saint-Jean (`gressoney-saint-jean`) | Valle D'Aosta, Italy | 11 | 5 |  | done 2026-12-26, `full-checks-x.md` |
 | 41 | Hochwang (`hochwang`) | Graubunden, Switzerland | 11 | 4 |  |  |
 | 42 | Betelberg (`betelberg`) | Bern, Switzerland | 10 | 10 |  |  |
 | 43 | Abondance (`abondance`) | Haute-Savoie, France | 10 | 9 |  |  |

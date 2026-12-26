@@ -1133,7 +1133,11 @@
   },
   "bernex": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "checked": "2026-12-26",
+   "phone": "+33 4 50 73 62 77",
+   "tel": "+33450736277",
+   "label": "Ski patrol",
+   "source": "https://www.bernexstation.fr/media/v/db938419f0/image/bernexb2c/cms/media/Photos/PLAN-DES-PISTES-BERNEX-2025-2026_Page_2.jpg"
   },
   "betelberg": {
    "country": "CH",
@@ -2437,7 +2441,11 @@
   },
   "gressoney-saint-jean": {
    "country": "IT",
-   "checked": "2026-12-13"
+   "checked": "2026-12-26",
+   "phone": "+39 0125 303111",
+   "tel": "+390125303111",
+   "label": "Ski patrol",
+   "source": "https://visitmonterosa.com/in-tempo-reale/skirama/weissmatten-gressoney-saint-jean"
   },
   "grindelwald-first": {
    "country": "CH",

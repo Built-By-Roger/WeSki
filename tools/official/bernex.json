@@ -1,19 +1,63 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "the resort's own piste map 2025-26 (bernexstation.fr, PLAN-DES-PISTES-BERNEX-2025-2026, read 2026-12-26) and the resort's piste bulletin (Lumiplan, station bernex, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "La Lèche": 0,
   "La Mouille": 0,
   "La Variante": 3,
   "Le Mont Baron": 2,
-  "Le Petit Combet": 2,
+  "Le Petit Combet Haut": 2,
   "Le Talot": 1,
   "Les Chalets Verts": 3,
-  "Les Pellys": 2,
-  "Les Plagnettes": 1
+  "Les Pellys Haut": 2,
+  "Les Plagnettes": 1,
+  "Pelluaz": 2,
+  "Combet Haut": 1,
+  "Combet Bas": 1,
+  "Le Petit Combet Bas": 2,
+  "L'Arête": 2,
+  "La Lanche": 2,
+  "L'Ugine": 1
  },
  "scheme": "colour",
  "notes": [
   "2026-12-24 checked against the resort's 2025-26 piste map (www.bernexstation.fr) and its piste bulletin of the same day, 19 pistes: the levels above agree. Neither shows Les Orgères or La Charbonnière, which are hidden (drop_ways in the settings). A second reader who was not told the names found no black line there either."
+ ],
+ "way_ratings": {
+  "1133181517": 2,
+  "387831654": 2
+ },
+ "way_ratings_note": "1133181517 and 387831654 are the end of Le Petit Combet Bas, below the base of the Combet chair, drawn red",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same; Le Petit Combet Bas is red down to the blue run; no piste below the Pellys lift",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map 2025-26 (bernexstation.fr, PLAN-DES-PISTES-BERNEX-2025-2026, read 2026-12-26) and the bulletin; every other level is the same. Drawn there and not on ours: Le Stade (red), Trétras (green), Espace Glisse, a second red end of La Lanche",
+ "changes": [
+  {
+   "run": "Le Petit Combet Bas (lower end)",
+   "way": 1133181517,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own piste map 2025-26 (bernexstation.fr, PLAN-DES-PISTES-BERNEX-2025-2026, read 2026-12-26): red",
+   "date": "2026-12-26",
+   "method": "map, by place; made harder",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Le Petit Combet Bas (lower end)",
+   "way": 387831654,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own piste map 2025-26 (bernexstation.fr, PLAN-DES-PISTES-BERNEX-2025-2026, read 2026-12-26): red",
+   "date": "2026-12-26",
+   "method": "map, by place; made harder",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
  ]
 }

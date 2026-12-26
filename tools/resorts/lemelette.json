@@ -40,5 +40,20 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "755636802": "3 Salto degli Alpini",
+  "755636804": "4 Variante Salto degli Alpini",
+  "755636803": "4 Variante Salto degli Alpini",
+  "755636807": "13 Raccordo Lemerle / Meletta di Mezzo",
+  "772456996": "5 Raccordo Strada del Bosco",
+  "1311259291": "7 Primi Passi",
+  "755636795": "10 Longara",
+  "1167626187": "10 Longara",
+  "1167626186": "10 Longara",
+  "755636796": "8 Slapeur - Bosco 3 Pali",
+  "772456997": "8 Slapeur - Bosco 3 Pali",
+  "755636797": "9 Variante Slapeur - Bosco 3 Pali"
+ },
+ "way_names_note": "as printed on the resort's own leaflet 2026-27 with map and list of runs (lemelette.it, read 2026-12-26)"
 }
