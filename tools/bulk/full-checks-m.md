@@ -8,7 +8,7 @@ the patrol number from the resort's own pages. OpenStreetMap was not opened (pau
 | Mountain | Wrong before | Corrected | Still open |
 | --- | --- | --- | --- |
 | Ski Montcalm (`montcalm`) | nothing | nothing | No patrol number on the pages read |
-| Sky Tavern (`sky-tavern`) | nothing that can be put right without a rebuild | nothing | the first 164 m of Olsen Cutoff, green here, are probably Blackrock, blue: row 1015. No patrol number on the pages read |
+| Sky Tavern (`sky-tavern`) | the first 164 m of Olsen Cutoff (1211522975) were green; by place they are probably the resort's blue Blackrock | cut off at the end of Rich's Run, blue and marked as not confirmed; the rest stays green | names: row 1015. No patrol number on the pages read |
 | Dollar Mountain (`sun-valley-dollar-mountain`) | Quarter Dollar (13729890) showed a ride of 2 minutes 54; three misspelt names | 1 minute 27: a high-speed quad on the resort's 2026-27 map; Sepp's Bowl, Elkhorn Face, Bitterroot Bowl | nothing |
 | Alpine Valley (`alpine-valley-wisconsin`) | Valley Flyer (256884219) and E-Z Rider (256884220) showed rides of 2 minutes 48 and 2 minutes 46 | 1 minute 21 and 1 minute 20: high-speed quads on the resort's map | Super Glide is a high-speed quad too and keeps its old time: row 1014. No patrol number on the pages read |
 | Black River Basin (`black-river-basin`) | River Guide (1193263377, "Gig Trail" here) was green; Lower Spillway (1193263390) was black; the names were from before the resort was renamed; a surface lift (181603160) and Uncharted Park (1283812551) are on neither the resort's list nor its map | blue; double black (Expert in the report); 13 runs and 4 lifts have the resort's names; the two are hidden | row 1016. No patrol number on the pages read |
@@ -32,6 +32,7 @@ Trips from lift to lift compared with today's directions and with v1.3.0; the co
 | Sugar Mountain | `preview/saved/sugar-mountain-chk/` | 0 | 364 / 364 | none | none |
 | Canyon | `preview/saved/canyon-red-deer-chk/` | 0 | 180 / 264 | 9 / 10 green trips, 85 m at most: only the mark on Deerfoot counts | none |
 | Black River Basin | `preview/saved/black-river-basin-chk/` | 0, Uncharted Park hidden | 180 / 180 | 10 green trips, 469 m at most, one level: River Guide is now counted as blue | none |
+| Sky Tavern | `preview/saved/sky-tavern-chk/` | 0, one run cut in two | 112 / 112 | none | none |
 
 At Black River Basin the 16 trips to the top of the hidden surface lift are gone with it. No other trip is lost.
 
