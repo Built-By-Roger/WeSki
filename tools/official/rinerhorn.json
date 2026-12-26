@@ -1,17 +1,29 @@
 {
- "source": "Davos Klosters Mountains piste map 2026/27 (davos.ch), piste list with colours",
- "fetched": "2026-12-15",
+ "source": "the Davos Klosters piste map 2026/27 with its list (Pistenplan-DKM.pdf, davos.ch, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
-  "18": 2,
-  "3": 1,
-  "Zün": 4,
-  "Spina": 4
+  "18 Rennpiste Standard": 2,
+  "3 Trainer": 1,
+  "1 Zün": 4,
+  "2 Rieder": 1,
+  "5 Juonli": 2,
+  "6 Wang": 2,
+  "7 Bodma": 3,
+  "8 Standard": 1,
+  "10 Brand": 3,
+  "11 Rügg": 2,
+  "13 Hubel": 2
  },
  "scheme": "colour",
  "way_ratings": {
   "51566882": 2,
   "1556495837": 1,
-  "51779916": 4
+  "51779916": 4,
+  "1556495836": 2,
+  "478619601": 4,
+  "51564637": 2,
+  "51566861": 2,
+  "51566871": 4
  },
  "changes": [
   {
@@ -43,5 +55,8 @@
   }
  ],
  "way_ratings_note": "2026-12-24, by place: 51566882 is 11b (blue on the map, 11 red on the list: red kept), 1556495837 is 2 Rieder Talabfahrt (blue on both), 51779916 is the yellow 12 Meder Abfahrt.",
- "runs_added_note": "2026-12-26: 1 Zün (Talabfahrt) and 4b Spina, yellow on the 2026/27 map: neither prepared nor checked, stored as ski routes (4), read 2026-12-26, two readings agree"
+ "runs_added_note": "2026-12-26: 1 Zün (Talabfahrt) and 4b Spina, yellow on the 2026/27 map: neither prepared nor checked, stored as ski routes (4), read 2026-12-26, two readings agree",
+ "pairs_note": "4 Spina (red) and 4b Spina (yellow), 9 Nülli (red) and 9b Nülli (yellow) differ only in the letter, which the name match does not see, so their levels are given line by line: the Davos Klosters piste map 2026/27 with its list (Pistenplan-DKM.pdf, davos.ch, read 2026-12-26)",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every numbered line placed the same way and every level the same; 51566874, 51779913 and 51779914 are blue on the map but carry no number of their own",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the Davos Klosters piste map 2026/27 with its list (Pistenplan-DKM.pdf, davos.ch, read 2026-12-26). 51566874 (686 m), 51779913 and 51779914, blue on the map, are told only by their place and stay red. 51566868 and 51779915 (red), 154483810 and 154483814 (black) have no line of their own and stay as they are"
 }

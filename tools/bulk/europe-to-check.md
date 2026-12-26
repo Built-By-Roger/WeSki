@@ -10,7 +10,7 @@ current map or run list. A mountain that is only named in a list of claims, or h
 - **146** come first: their levels do not all rest on a source of the resort read since 2026-12-21.
 - **303** come after them: their levels were compared with the resort's own list or map since 2026-12-21, but names, lifts, missing and hidden runs were not.
 
-Of the first 146: **53** are done, **6** could only be done in part, **17** are not possible, **1** waits for the owner, **69** are still to do.
+Of the first 146: **59** are done, **7** could only be done in part, **22** are not possible, **1** waits for the owner, **57** are still to do.
 
 This file is the reference: a mountain gets its result in the last column.
 
@@ -104,18 +104,18 @@ This file is the reference: a mountain gets its result in the last column.
 | 75 | Fulufjellet alpinsenter (`fulufjellet-alpinsenter`) | Innlandet, Norway | 8 | 2 |  | done 2026-12-24, `full-checks-za.md` |
 | 76 | Kongsberg (`kongsberg`) | Viken, Norway | 7 | 9 |  | partly 2026-12-26, `full-checks-za.md` |
 | 77 | Kubínská hola (`kubinska-hola`) | Zilina, Slovakia | 7 | 9 |  | done 2026-12-26, `full-checks-za.md` |
-| 78 | Ulricehamn Skicenter (`ulricehamn-skicenter`) | Vastra Gotaland, Sweden | 7 | 8 |  |  |
-| 79 | Bublava (`bublava`) | Karlovy Vary, Czechia | 7 | 7 | its site answers again, not read yet |  |
-| 80 | Nara (`nara`) | Ticino, Switzerland | 7 | 7 |  |  |
-| 81 | Ski Čertov Javorníky (`certov-javorniky`) | Trenciansky kraj, Slovakia | 7 | 6 |  |  |
-| 82 | Hoch-Imst (`hoch-imst`) | Tyrol, Austria | 7 | 4 |  |  |
-| 83 | Ski areál Kyčerka (`areal-kycerka`) | Zlín, Czechia | 6 | 9 | part of its levels read 2026-12-24 |  |
-| 84 | Rinerhorn (`rinerhorn`) | Graubunden, Switzerland | 6 | 7 |  |  |
-| 85 | Sillian - Hochpustertal (`sillian-hochpustertal`) | Tyrol, Austria | 6 | 7 |  |  |
-| 86 | Jochgrimm, Passo Oclini (`jochgrimm-passo-oclini`) | Bolzano/Bozen, Italy | 6 | 6 |  |  |
-| 87 | Ski Králičák (`kralicak`) | Olomouc, Czechia | 6 | 6 | part of its levels read 2026-12-24 |  |
-| 88 | Skizentrum Pfronten (`skizentrum-pfronten`) | Bavaria, Germany | 6 | 6 |  |  |
-| 89 | Figura Praděd (`figura-praded`) | Moravian-Silesian, Czechia | 6 | 5 | its site answers again, not read yet |  |
+| 78 | Ulricehamn Skicenter (`ulricehamn-skicenter`) | Vastra Gotaland, Sweden | 7 | 8 |  | not possible: the certificate of its site is not valid |
+| 79 | Bublava (`bublava`) | Karlovy Vary, Czechia | 7 | 7 | its site answers again, not read yet | done 2026-12-26, `full-checks-zb.md` |
+| 80 | Nara (`nara`) | Ticino, Switzerland | 7 | 7 |  | done 2026-12-26, `full-checks-zb.md` |
+| 81 | Ski Čertov Javorníky (`certov-javorniky`) | Trenciansky kraj, Slovakia | 7 | 6 |  | done 2026-12-26, `full-checks-zb.md` |
+| 82 | Hoch-Imst (`hoch-imst`) | Tyrol, Austria | 7 | 4 |  | not possible: its site shows only a consent page |
+| 83 | Ski areál Kyčerka (`areal-kycerka`) | Zlín, Czechia | 6 | 9 | part of its levels read 2026-12-24 | partly 2026-12-26, `full-checks-zb.md` |
+| 84 | Rinerhorn (`rinerhorn`) | Graubunden, Switzerland | 6 | 7 |  | done 2026-12-26, `full-checks-zb.md` |
+| 85 | Sillian - Hochpustertal (`sillian-hochpustertal`) | Tyrol, Austria | 6 | 7 |  | not possible: its map comes from Intermaps |
+| 86 | Jochgrimm, Passo Oclini (`jochgrimm-passo-oclini`) | Bolzano/Bozen, Italy | 6 | 6 |  | not possible: its site has no map or list of runs |
+| 87 | Ski Králičák (`kralicak`) | Olomouc, Czechia | 6 | 6 | part of its levels read 2026-12-24 | done 2026-12-26, `full-checks-zb.md` |
+| 88 | Skizentrum Pfronten (`skizentrum-pfronten`) | Bavaria, Germany | 6 | 6 |  | done 2026-12-26, `full-checks-zb.md` |
+| 89 | Figura Praděd (`figura-praded`) | Moravian-Silesian, Czechia | 6 | 5 | its site answers again, not read yet | not possible: its site has no map or list of runs |
 | 90 | Bellwald (`bellwald`) | Valais, Switzerland | 6 | 4 |  |  |
 | 91 | Nybroberget (`nybroberget`) | Dalarna, Sweden | 6 | 4 |  |  |
 | 92 | Vals (`vals`) | Graubunden, Switzerland | 6 | 4 |  |  |

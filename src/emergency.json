@@ -1,5 +1,5 @@
 {
- "_about": "Emergency numbers shown in the app (the SOS sheet). Each resort number comes from the resort's own published page, trail map or document (source), checked on the date given; a resort with no reliable source has no phone and the app shows only the general numbers. Never guess a number.",
+ "_about": "Emergency numbers shown in the app (the SOS sheet). Each resort number comes from the resort's own published page, trail map or document (source), checked on the date given; a resort with no reliable source has no phone and the app shows only the general numbers. Never guess a number. \"note\" is read by skiers in an emergency: only what helps them (which side, which extension, when it is staffed). How and where a number was found goes in \"source_note\", which the app does not show.",
  "general": {
   "US": [
    {
@@ -643,7 +643,8 @@
    "tel": "144",
    "label": "Valais emergency call centre (rescue)",
    "source": "https://www.verbier.ch/en/practice/shop-stores-and-boutique/health-and-emergencies/",
-   "note": "No separate ski patrol number was found; the resort's own pages give 144.",
+   "note": "The resort's own pages give 144; no separate ski patrol number is known.",
+   "source_note": "No separate ski patrol number was found; the resort's own pages give 144.",
    "checked": "2026-11-24"
   },
   "47-hakuba-47": {
@@ -728,7 +729,8 @@
    "tel": "+33476803738",
    "label": "Alpe d'Huez piste rescue",
    "source": "https://www.alpedhuez.com/en/winter/types-apidae/commerce-et-service-types-apidae/pistes-services",
-   "note": "Also printed as 'Numéro d'urgence domaine skiable' on the 2025-26 piste map (alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf).",
+   "note": "Also printed on the piste map of winter 2025/26.",
+   "source_note": "Also printed as 'Numéro d'urgence domaine skiable' on the 2025-26 piste map (alpedhuez.com/wp-content/uploads/2025/11/PLAN-DES-PISTES-HIVER-2025-2026.pdf).",
    "checked": "2026-11-24"
   },
   "alpe-devero": {
@@ -778,7 +780,8 @@
      "label": "Alta Ski Patrol (Alta side; winter only, 8 am to 4:30 pm)"
     }
    ],
-   "note": "Alta and Snowbird are one map here. Alta numbers: https://www.alta.com/contact, checked 2026-12-24."
+   "note": "Alta and Snowbird are one map here: call the number of the side you are on.",
+   "source_note": "Alta and Snowbird are one map here. Alta numbers: https://www.alta.com/contact, checked 2026-12-24."
   },
   "altay-alps": {
    "country": "KZ",
@@ -1830,7 +1833,8 @@
    "tel": "+33479086998",
    "label": "Méribel piste security",
    "source": "https://static.apidae-tourisme.com/filestore/objets-touristiques/documents/103/48/38482023/c258698e4d561c70eb72cb0f1bb5021b990a6332669eaaff64e7b9dc7835pdf.pdf",
-   "note": "Printed as 'Sécurité des pistes – Méribel' on a Méribel piste map (found by web search; the file itself could not be opened from the container). On the Courchevel side the first-aid posts (e.g. Chenus) answer on +33 4 79 08 99 00 (courchevel.com/en/a/poste-de-secours-chenus-courchevel-7563385).",
+   "note": "This number is for the Méribel side. On the Courchevel side the first-aid posts answer on +33 4 79 08 99 00.",
+   "source_note": "Printed as 'Sécurité des pistes – Méribel' on a Méribel piste map (found by web search; the file itself could not be opened from the container). On the Courchevel side the first-aid posts (e.g. Chenus) answer on +33 4 79 08 99 00 (courchevel.com/en/a/poste-de-secours-chenus-courchevel-7563385).",
    "checked": "2026-11-24"
   },
   "courmayeur": {
@@ -2489,7 +2493,8 @@
    "tel": "+16049984321",
    "label": "Patrol and emergencies",
    "source": "https://grousemountain.com/summer-mountain-safety",
-   "note": "the resort page says FOR PATROL AND EMERGENCIES, CALL 604.998.4321; found by web search (page not opened from the container), and the page is the summer safety page",
+   "note": "The resort's number for patrol and emergencies, from its summer safety page.",
+   "source_note": "the resort page says FOR PATROL AND EMERGENCIES, CALL 604.998.4321; found by web search (page not opened from the container), and the page is the summer safety page",
    "checked": "2026-11-24"
   },
   "grovelfjall": {
@@ -2922,7 +2927,12 @@
   },
   "jakobshorn": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "checked": "2026-12-26",
+   "phone": "+41 81 417 62 80",
+   "tel": "+41814176280",
+   "label": "SOS phone Jakobshorn",
+   "source": "https://api.davos.ch/fileadmin/user_upload/dokumente/informieren/Karte_Broschueren/Pistenplan-DKM.pdf",
+   "note": "Printed on the piste map of winter 2026/27."
   },
   "janske-lazne-cerna-hora": {
    "country": "CZ",
@@ -3672,7 +3682,12 @@
   },
   "madrisa": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "checked": "2026-12-26",
+   "phone": "+41 81 410 21 83",
+   "tel": "+41814102183",
+   "label": "SOS phone Madrisa",
+   "source": "https://api.davos.ch/fileadmin/user_upload/dokumente/informieren/Karte_Broschueren/Pistenplan-DKM.pdf",
+   "note": "Printed on the piste map of winter 2026/27."
   },
   "magic-mountain": {
    "country": "US",
@@ -3912,7 +3927,8 @@
    "tel": "+18198436548,8448",
    "label": "Patrouille (ski patrol)",
    "source": "https://skimap.org/skimaps/view/44295",
-   "note": "printed beside Patrouille on the resort 2025-26 trail map",
+   "note": "The main number, extension 8448. Printed on the trail map of winter 2025/26.",
+   "source_note": "printed beside Patrouille on the resort 2025-26 trail map",
    "checked": "2026-11-24"
   },
   "mont-orignal": {
@@ -3942,7 +3958,8 @@
    "tel": "+33649981806",
    "label": "Ski patrol",
    "source": "https://static.apidae-tourisme.com/filestore/objets-touristiques/documents/15/24/38475791/2025_26_PLAN_PISTE_MONTSAX+2.pdf",
-   "note": "On the piste map 2025/26, still the one linked on 2026-12-26 from the tourist office's 2026/27 page (www.cluses-montagnes-tourisme.com/domaine/domaine-skiable-les-3-villages-mont-saxonnex/)."
+   "note": "Printed on the piste map of winter 2025/26.",
+   "source_note": "On the piste map 2025/26, still the one linked on 2026-12-26 from the tourist office's 2026/27 page (www.cluses-montagnes-tourisme.com/domaine/domaine-skiable-les-3-villages-mont-saxonnex/)."
   },
   "mont-serein": {
    "country": "FR",
@@ -5056,7 +5073,12 @@
   },
   "rinerhorn": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "checked": "2026-12-26",
+   "phone": "+41 81 417 00 44",
+   "tel": "+41814170044",
+   "label": "SOS phone Rinerhorn",
+   "source": "https://api.davos.ch/fileadmin/user_upload/dokumente/informieren/Karte_Broschueren/Pistenplan-DKM.pdf",
+   "note": "Printed on the piste map of winter 2026/27."
   },
   "riserva-bianca": {
    "country": "IT",
@@ -5177,7 +5199,8 @@
    "tel": "+994772773224",
    "label": "Shahdag mountain rescue hotline",
    "source": "https://www.shahdag.az/storage/app/media/Maps/Winter%20maps/shahdag-map_20261203023418.webp",
-   "note": "On the resort's ski map of 2026-12-03: 'Xilasetmə xidmətinə zəng / Call the Rescue Service +994 77 277 32 24'. The resort's area map prints it as 'Mountain Rescue Hotline'.",
+   "note": "The rescue service, as printed on the resort's ski map.",
+   "source_note": "On the resort's ski map of 2026-12-03: 'Xilasetmə xidmətinə zəng / Call the Rescue Service +994 77 277 32 24'. The resort's area map prints it as 'Mountain Rescue Hotline'.",
    "checked": "2026-12-26"
   },
   "sahoro": {

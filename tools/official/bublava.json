@@ -1,0 +1,16 @@
+{
+ "source": "the resort's own piste map (www.bublava.cz, Mapa areálu, read 2026-12-26) and its typed list of slopes with levels (www.bublava.cz, read 2026-12-26)",
+ "fetched": "2026-12-26",
+ "runs": {
+  "Lesní": 2,
+  "Malý Bleiberg": 1,
+  "Fun": 1,
+  "Střední Bleiberg": 2,
+  "Velký Bleiberg": 3,
+  "Školní": 1,
+  "Dětský park": 1
+ },
+ "scheme": "colour",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every numbered run placed the same way and every level the same; nothing drawn for 1021928887, 1021928888, 1021928889 and 1019988260",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (www.bublava.cz, Mapa areálu, read 2026-12-26) and its typed list of slopes with levels (www.bublava.cz, read 2026-12-26). Not on ours: a long blue branch of 2 down to the lower car park and a short blue loop beside the conveyor F2; three lifts at Stříbrná are on the map without runs. The short links 1021928887, 1021928888 (red, 25 m, flat), 1021928889 (blue, 61 m) and 1019988260 (blue, 51 m) are not drawn and stay as they are"
+}
