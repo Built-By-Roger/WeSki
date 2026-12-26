@@ -415,3 +415,6 @@ Goulier-Neige (www.goulier-neige.fr), Les Pléiades (www.lespleiades.ch), Wirieh
 
 **Europe, twenty-fourth group (`full-checks-zs.md`, 2026-12-26): open, maps or lists read:** Poiana Brașov (www.schipoianabrasov.ro), Stara Planina (www.skijalistasrbije.rs), Malyovitsa (malyovitsa.com), Aurdal (aurdal.no), Bílá (www.skibila.cz), Prali (www.praliskiarea.com), Auronzo (www.auronzomisurina.it),
 Ancelle (ancelleski.fr), Steibis (www.huendle-imberg.de), Valčianska dolina (www.snowland.sk), Deštné (destne.cz), Makov - Kasárne (www.kasarnejavorniky.sk), Bouřňák (www.scbournak.cz).
+
+**Europe, twenty-fifth group (`full-checks-zt.md`, 2026-12-26): open, maps or lists read:** Šachty (www.skisachty.cz, crawl-delay 3), Antagnod (monterosaski.eu), Serlesbahnen (www.stubai.at), Harghita (harghitaski.ro), Trafoi (www.vinschgau.net), Kreischberg (www.kreischberg.at),
+Golm (www.golm.at), Horní Domky - Lysá hora (rokytnice.nhr.cz; the rescue number on www.horskasluzba.cz), Biberwier (www.bergbahnen-langes.at), Kiental (www.kiental-sesselbahn.ch), Fendels (www.kaunertaler-gletscher.at), Opalisko (skiopalisko.sk).

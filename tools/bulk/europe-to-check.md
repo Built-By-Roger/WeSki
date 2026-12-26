@@ -12,7 +12,7 @@ current map or run list. A mountain that is only named in a list of claims, or h
 
 Of the first 146: **87** are done, **18** could only be done in part, **40** are not possible, **1** waits for the owner, **0** are still to do.
 
-Of the 303 after them: **159** are done, **6** could only be done in part, **3** are not possible, **135** are still to do.
+Of the 303 after them: **171** are done, **6** could only be done in part, **3** are not possible, **123** are still to do.
 
 This file is the reference: a mountain gets its result in the last column.
 
@@ -408,26 +408,26 @@ This file is the reference: a mountain gets its result in the last column.
 | 372 | Brunni-Holzegg-Rotenflue (`brunni-holzegg-rotenflue`) | Schwyz, Switzerland | 6 | 9 |  |  |
 | 373 | Valčianska dolina (`valcianska-dolina`) | Zilina, Slovakia | 6 | 7 |  | done 2026-12-26, `full-checks-zs.md` |
 | 374 | Deštné v Orlických horách (`destne-v-orlickych-horach`) | dolnoslaskie, Czechia | 6 | 6 |  | done 2026-12-26, `full-checks-zs.md` |
-| 375 | Fendels (`fendels`) | Tyrol, Austria | 6 | 6 |  |  |
+| 375 | Fendels (`fendels`) | Tyrol, Austria | 6 | 6 |  | done 2026-12-26, `full-checks-zt.md` |
 | 376 | Makov - Kasárne (`makov-kasarne`) | Zilina, Slovakia | 6 | 6 |  | done 2026-12-26, `full-checks-zs.md` |
 | 377 | Bouřňák (`bournak`) | Ústecký, Czechia | 6 | 5 |  | done 2026-12-26, `full-checks-zs.md` |
-| 378 | Ski Šachty (`sachty`) | Liberec, Czechia | 6 | 5 |  |  |
-| 379 | Antagnod (`antagnod`) | Valle D'Aosta, Italy | 6 | 4 |  |  |
-| 380 | Serlesbahnen (`serlesbahnen`) | Tyrol, Austria | 6 | 4 |  |  |
-| 381 | Harghita Ski (`harghita`) | Harghita, RO | 6 | 3 |  |  |
-| 382 | Trafoi (`trafoi`) | Bolzano/Bozen, Italy | 6 | 3 |  |  |
-| 383 | Kreischberg (`kreischberg`) | Styria, Austria | 5 | 11 |  |  |
-| 384 | Golm (`golm`) | Vorarlberg, Austria | 5 | 9 |  |  |
-| 385 | Skiareál Horní Domky - Lysá Hora (`skiareal-horni-domky-lysa-hora`) | Liberec, Czechia | 5 | 8 |  |  |
-| 386 | Biberwier - Marienberg (`biberwier-marienberg`) | Tyrol, Austria | 5 | 6 |  |  |
+| 378 | Ski Šachty (`sachty`) | Liberec, Czechia | 6 | 5 |  | done 2026-12-26, `full-checks-zt.md` |
+| 379 | Antagnod (`antagnod`) | Valle D'Aosta, Italy | 6 | 4 |  | done 2026-12-26, `full-checks-zt.md` |
+| 380 | Serlesbahnen (`serlesbahnen`) | Tyrol, Austria | 6 | 4 |  | done 2026-12-26, `full-checks-zt.md` |
+| 381 | Harghita Ski (`harghita`) | Harghita, RO | 6 | 3 |  | done 2026-12-26, `full-checks-zt.md` |
+| 382 | Trafoi (`trafoi`) | Bolzano/Bozen, Italy | 6 | 3 |  | done 2026-12-26, `full-checks-zt.md` |
+| 383 | Kreischberg (`kreischberg`) | Styria, Austria | 5 | 11 |  | done 2026-12-26, `full-checks-zt.md` |
+| 384 | Golm (`golm`) | Vorarlberg, Austria | 5 | 9 |  | done 2026-12-26, `full-checks-zt.md` |
+| 385 | Skiareál Horní Domky - Lysá Hora (`skiareal-horni-domky-lysa-hora`) | Liberec, Czechia | 5 | 8 |  | done 2026-12-26, `full-checks-zt.md` |
+| 386 | Biberwier - Marienberg (`biberwier-marienberg`) | Tyrol, Austria | 5 | 6 |  | done 2026-12-26, `full-checks-zt.md` |
 | 387 | Gerlosstein / Hainzenberg (`gerlosstein-hainzenberg`) | Tyrol, Austria | 5 | 6 |  |  |
 | 388 | Alpe Devero (`alpe-devero`) | Verbano-Cusio-Ossola, Italy | 5 | 5 |  |  |
-| 389 | Kiental (`kiental`) | Bern, Switzerland | 5 | 2 |  |  |
+| 389 | Kiental (`kiental`) | Bern, Switzerland | 5 | 2 |  | done 2026-12-26, `full-checks-zt.md` |
 | 390 | Galtür (`galtur`) | Tyrol, Austria | 4 | 9 |  |  |
 | 391 | Karpacz Ski Arena (`karpacz-arena`) | dolnoslaskie, Poland | 4 | 9 |  |  |
 | 392 | Ski Juwel - Reith im Alpbachtal (`juwel-reith-im-alpbachtal`) | Tyrol, Austria | 4 | 5 |  |  |
 | 393 | Pelion Agriolefkes Ski Centre (`pelion-agriolefkes-centre`) | Thessaly, GR | 4 | 5 |  |  |
-| 394 | Závažná Poruba - Opalisko (`zavazna-poruba-opalisko`) | Zilina, Slovakia | 4 | 5 |  |  |
+| 394 | Závažná Poruba - Opalisko (`zavazna-poruba-opalisko`) | Zilina, Slovakia | 4 | 5 |  | done 2026-12-26, `full-checks-zt.md` |
 | 395 | San Bernadino - Pian Cales (`san-bernadino-pian-cales`) | Graubunden, Switzerland | 4 | 4 |  |  |
 | 396 | Sjusjøen Skisenter (`sjusjen-skisenter`) | Innlandet, Norway | 4 | 4 |  |  |
 | 397 | Vent (`vent`) | Tyrol, Austria | 4 | 4 |  |  |

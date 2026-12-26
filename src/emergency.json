@@ -2472,7 +2472,12 @@
   },
   "golm": {
    "country": "AT",
-   "checked": "2026-12-13"
+   "phone": "+43 5556 701 84534",
+   "tel": "+43555670184534",
+   "label": "Ski patrol",
+   "source": "https://www.golm.at/gsl/pdfs/gsl/prospekte/golm-winter.pdf",
+   "source_note": "the resort's own winter folder, page 2, read 2026-12-26 21:46 UTC: PISTENRETTUNG GOLM T. +43 5556 701 84534",
+   "checked": "2026-12-26"
   },
   "gore-mountain": {
    "country": "US",
@@ -5828,7 +5833,12 @@
   },
   "skiareal-horni-domky-lysa-hora": {
    "country": "CZ",
-   "checked": "2026-12-13"
+   "phone": "+420 602 448 338",
+   "tel": "+420602448338",
+   "label": "Mountain rescue (Horská služba)",
+   "source": "https://www.horskasluzba.cz/cz/oblasti/krkonose",
+   "source_note": "the page of Horská služba Krkonoše, linked from the resort's page, read 2026-12-26 21:56 UTC: T: dispečer: +420 602 448 338; station Rokytnice nad Jizerou +420 481 523 781, +420 602 167 470",
+   "checked": "2026-12-26"
   },
   "skiareal-klinovec": {
    "country": "CZ",

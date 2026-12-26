@@ -35,5 +35,23 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "1025940957": "Standardabfahrt",
+  "1025940954": "Standardabfahrt",
+  "1025940962": "Standardabfahrt",
+  "1025940963": "Standardabfahrt",
+  "1025940970": "Standardabfahrt",
+  "1025940959": "Standardabfahrt",
+  "1025940958": "Knäbleslochabfahrt",
+  "1025940955": "Knäbleslochabfahrt",
+  "1025940960": "Knäbleslochabfahrt",
+  "331407127": "Knäbleslochabfahrt",
+  "1025940965": "Knäbleslochabfahrt",
+  "331407128": "Talabfahrt",
+  "1025940967": "Talabfahrt",
+  "331407129": "Talabfahrt",
+  "331407124": "Almliftroute"
+ },
+ "way_names_note": "2, 3, 1 with 1a, and ski route 10 on the resort's own list and piste plan (www.bergbahnen-langes.at, pistenplan_hd_pdf_wi280x170.jpg, read 2026-12-26); two readings, the second blind, agree"
 }
