@@ -1,6 +1,6 @@
 {
- "source": "Appalachian Mountain trail map 2025",
- "fetched": "2026-12-14",
+ "source": "the resort's own trail map of 2023 (appskimtn.com, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Appaltizer": 0,
   "Avery's Appal": 0,
@@ -15,5 +15,7 @@
  "blue_black": [],
  "notes": [
   "2026-12-24: Appal Jam is on the resort's own map as number 13, freestyle terrain, so it stays."
- ]
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the map; everything agrees. Printed there and not on ours: the freestyle areas Appaljack (10), AppalTop (11), The Highline (12) and the upper part of Appal Jam (13), all without a level"
 }

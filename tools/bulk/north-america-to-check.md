@@ -7,7 +7,11 @@ lifts, missing and hidden runs compared with the resort's own current map or run
 - **275** have had a full check.
 - **54** are left out, with the reason below.
 - **101** were to do when this was counted, the biggest first. This file is the reference: a mountain gets its result in the last column.
+<<<<<<< HEAD
+- Of these 101: **63** are done, **18** are not possible, **5** are skipped or could only be done in part, **15** are left.
+=======
 - Of these 101: **55** are done, **18** are not possible, **4** are skipped or could only be done in part, **24** are left.
+>>>>>>> origin/main
 
 ## Left out (54)
 
@@ -87,7 +91,11 @@ lifts, missing and hidden runs compared with the resort's own current map or run
 | 63 | Pine Knob Ski & Snowboard (`pine-knob-snowboard`) | Michigan, USA | 13 | 12 | done 2026-12-26, `full-checks-s.md` |
 | 64 | Ski Quechee (`quechee`) | Vermont, USA | 13 | 3 | done 2026-12-26, `full-checks-s.md` |
 | 65 | Swiss Valley Ski Lodge (`swiss-valley-lodge`) | Michigan, USA | 13 | 5 | done 2026-12-26, `full-checks-s.md` |
+<<<<<<< HEAD
+| 66 | Bruce Mound Winter Sports Area (`bruce-mound-winter-sports`) | Wisconsin, USA | 12 | 6 | not possible: its map stands on a file host that refuses us |
+=======
 | 66 | Bruce Mound Winter Sports Area (`bruce-mound-winter-sports`) | Wisconsin, USA | 12 | 6 |  |
+>>>>>>> origin/main
 | 67 | Bryce (`bryce`) | Virginia, USA | 12 | 6 | done 2026-12-26, `full-checks-s.md` |
 | 68 | Christmas Mountain (`christmas-mountain`) | Wisconsin, USA | 12 | 2 | not possible: its site breaks off the connection |
 | 69 | Hilltop (`hilltop`) | Alaska, USA | 12 | 2 | done 2026-12-26, `full-checks-s.md` |
@@ -98,18 +106,25 @@ lifts, missing and hidden runs compared with the resort's own current map or run
 | 74 | Beech Mountain (`beech-mountain`) | North Carolina, USA | 11 | 8 | done 2026-12-26, `full-checks-s.md` |
 | 75 | Campgaw Mountain (`campgaw-mountain`) | New Jersey, USA | 11 | 7 | not possible: its map stands on a file host that refuses us |
 | 76 | Mount Zion (`mount-zion`) | Michigan, USA | 11 | 4 | done 2026-12-26, `full-checks-s.md` |
+<<<<<<< HEAD
+| 77 | Ski Sawmill Family (`sawmill-family`) | Pennsylvania, USA | 11 | 5 | partly: names and levels compared with its list, no map to compare the lines, see `full-checks-t.md` |
+| 78 | Sir Sam's (`sir-sam-s`) | Ontario, Canada | 11 | 5 |  |
+| 79 | Sunburst (`sunburst`) | Wisconsin, USA | 11 | 11 | done 2026-12-26, `full-checks-s.md` |
+| 80 | Appalachian Mountain (`appalachian-mountain`) | North Carolina, USA | 10 | 6 | done 2026-12-26, `full-checks-t.md` |
+=======
 | 77 | Ski Sawmill Family (`sawmill-family`) | Pennsylvania, USA | 11 | 5 |  |
 | 78 | Sir Sam's (`sir-sam-s`) | Ontario, Canada | 11 | 5 |  |
 | 79 | Sunburst (`sunburst`) | Wisconsin, USA | 11 | 11 | done 2026-12-26, `full-checks-s.md` |
 | 80 | Appalachian Mountain (`appalachian-mountain`) | North Carolina, USA | 10 | 6 |  |
+>>>>>>> origin/main
 | 81 | Badger Pass (`badger-pass`) | California, USA | 10 | 5 |  |
-| 82 | Cannonsburg (`cannonsburg`) | Michigan, USA | 10 | 8 |  |
-| 83 | Mont du Lac (`mont-du-lac`) | Wisconsin, USA | 10 | 4 |  |
-| 84 | Mount Ski Gull (`mount-gull`) | Minnesota, USA | 10 | 5 |  |
-| 85 | Rabbit Hill Snow (`rabbit-hill-snow`) | Alberta, Canada | 10 | 8 |  |
-| 86 | Snow Snake (`snow-snake`) | Michigan, USA | 10 | 5 |  |
-| 87 | Spruce Mountain Ski Slope (`spruce-mountain-slope`) | Maine, USA | 10 | 3 |  |
-| 88 | Yawgoo Valley (`yawgoo-valley`) | Rhode Island, USA | 10 | 4 |  |
+| 82 | Cannonsburg (`cannonsburg`) | Michigan, USA | 10 | 8 | done 2026-12-26, `full-checks-t.md` |
+| 83 | Mont du Lac (`mont-du-lac`) | Wisconsin, USA | 10 | 4 | done 2026-12-26, `full-checks-t.md` |
+| 84 | Mount Ski Gull (`mount-gull`) | Minnesota, USA | 10 | 5 | done 2026-12-26, `full-checks-t.md` |
+| 85 | Rabbit Hill Snow (`rabbit-hill-snow`) | Alberta, Canada | 10 | 8 | done 2026-12-26, `full-checks-t.md` |
+| 86 | Snow Snake (`snow-snake`) | Michigan, USA | 10 | 5 | done 2026-12-26, `full-checks-t.md` |
+| 87 | Spruce Mountain Ski Slope (`spruce-mountain-slope`) | Maine, USA | 10 | 3 | done 2026-12-26, `full-checks-t.md` |
+| 88 | Yawgoo Valley (`yawgoo-valley`) | Rhode Island, USA | 10 | 4 | done 2026-12-26, `full-checks-t.md` |
 | 89 | Brantling Ski Slopes (`brantling-slopes`) | New York, USA | 9 | 6 |  |
 | 90 | Crystal Ridge (Rock Snowpark) (`crystal-ridge-rock-snowpark`) | Wisconsin, USA | 9 | 6 |  |
 | 91 | Paul Bunyan (`paul-bunyan`) | Wisconsin, USA | 9 | 6 |  |
