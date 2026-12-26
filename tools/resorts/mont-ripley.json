@@ -43,5 +43,8 @@
    "why": "28 m between ways 997586592 and 997586596: the resort's 2022 map shows Certified opening into Center Bowl (read 2026-12-23). Leave out if OpenStreetMap has the piece"
   }
  ],
- "keep_traced": ["Certified"]
+ "keep_traced": ["Certified"],
+ "drop_ways": {
+  "593133817": "Shake Glades: on neither the resort's trail map nor its run list (www.mtu.edu/mont-ripley, both read 2026-12-26, the map also by a second reader)"
+ }
 }

@@ -1914,7 +1914,12 @@
   },
   "diamond-peak": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "775-832-1225",
+   "tel": "+17758321225",
+   "label": "Ski patrol",
+   "source": "https://www.diamondpeak.com/the-mountain/mountain-safety-policies-faq/",
+   "note": "During operating hours; outside them the resort says to call 911. Also printed on its trail map.",
+   "checked": "2026-12-26"
   },
   "didveli": {
    "country": "GE",
@@ -5593,7 +5598,12 @@
   },
   "snow-summit": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "909-866-2447",
+   "tel": "+19098662447",
+   "label": "On-hill emergency",
+   "source": "https://www.bigbearmountainresort.com/safety",
+   "note": "One number for Snow Summit and Bear Mountain.",
+   "checked": "2026-12-26"
   },
   "snow-trails": {
    "country": "US",
@@ -5605,7 +5615,11 @@
   },
   "snow-valley-mountain": {
    "country": "US",
-   "checked": "2026-11-23"
+   "phone": "909-939-4290",
+   "tel": "+19099394290",
+   "label": "On-hill emergency",
+   "source": "https://www.bigbearmountainresort.com/safety",
+   "checked": "2026-12-26"
   },
   "snowbasin": {
    "country": "US",
