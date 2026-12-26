@@ -1,6 +1,6 @@
 {
- "source": "Ukkohalla's own slope list (ukkohalla.fi/hiihtokeskus/rinteet), colour dots",
- "fetched": "2026-12-15",
+ "source": "the resort's own slope map (ukkohalla.fi, Ukkohalla-Rinnekartta.jpg, read 2026-12-26); and its slope list (ukkohalla.fi/hiihtokeskus/rinteet)",
+ "fetched": "2026-12-26",
  "runs": {
   "Jyrkkä": 2,
   "Kuura": 3,
@@ -20,5 +20,69 @@
   "Ukonkurvi": 2,
   "Vauhti": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "1117683705": 2
+ },
+ "way_ratings_note": "1117683705 is the start of Jyrkkä and the red link below it",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: the same places for Lötkönpötkö, Lepposa, Jyrkkä, Napakka, Revontuli, Kuura, Vauhti with its lower branch, and Nallenmäki",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own slope map (ukkohalla.fi, Ukkohalla-Rinnekartta.jpg, read 2026-12-26) and the slope list. Kuura is black on the list and red on the map: the harder stays. The line Kuru (1117683713) lies where the map has Kuura at the top, then Perherinne (blue) and Halla Snow Park (red) side by side, and Perherinne at the bottom: name and red stay until that is settled. 1117683711 is not clear there. Drawn there and not on ours: Taikametsä (red) and the right branch of Revontuli (blue)",
+ "changes": [
+  {
+   "run": "Vauhti (was Hallapark)",
+   "way": 1117683721,
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own slope map (ukkohalla.fi, Ukkohalla-Rinnekartta.jpg, read 2026-12-26) and the resort's own slope list (ukkohalla.fi/hiihtokeskus/rinteet, read 2026-12-26): 13 Vauhti, red",
+   "date": "2026-12-26",
+   "method": "map and list, by name and place; easier",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Vauhti (lower branch)",
+   "way": 1117683724,
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own slope map (ukkohalla.fi, Ukkohalla-Rinnekartta.jpg, read 2026-12-26) and the resort's own slope list (ukkohalla.fi/hiihtokeskus/rinteet, read 2026-12-26): 13 Vauhti, red",
+   "date": "2026-12-26",
+   "method": "map and list, by name and place; easier",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Kuura (was Setti)",
+   "way": 1117683714,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own slope list (ukkohalla.fi/hiihtokeskus/rinteet, read 2026-12-26): black; the resort's own slope map (ukkohalla.fi, Ukkohalla-Rinnekartta.jpg, read 2026-12-26): red",
+   "date": "2026-12-26",
+   "method": "list by name, map by place; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Jyrkkä (was the upper part of Akan kiusaus)",
+   "way": 1117683705,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own slope map (ukkohalla.fi, Ukkohalla-Rinnekartta.jpg, read 2026-12-26): red",
+   "date": "2026-12-26",
+   "method": "map, by place; made harder",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ]
 }

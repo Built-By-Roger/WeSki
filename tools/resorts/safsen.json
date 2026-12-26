@@ -35,5 +35,10 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "1042043296": "Virvelvinden",
+  "1152514487": "Specialen"
+ },
+ "way_names_note": "as printed on the resort's own piste map 2026-27 (safsen.se, Pistkarta_2627, read 2026-12-26)"
 }

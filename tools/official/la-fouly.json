@@ -1,6 +1,6 @@
 {
- "source": "Pays du Saint-Bernard piste report on infosnow.ch (infosnow.ch/~apgmontagne/?id=83&tab=map-wi): piste number, name and colour icon",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste map 2026-27 (www.saint-bernard.ch, Plan-pistes-2026-2027, read 2026-12-26); and the piste report of the Pays du Saint-Bernard (infosnow.ch/~apgmontagne/?id=83)",
+ "fetched": "2026-12-26",
  "runs": {
   "11. La Crête": 4,
   "Baby": 1,
@@ -39,5 +39,7 @@
   "Petite Breya": 2,
   "Tessune": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same; two of ours for one line of the map at Le Chemin du Loup and La Route",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map 2026-27 (www.saint-bernard.ch, Plan-pistes-2026-2027, read 2026-12-26) and the piste report; every named level is the same. The short link 907769069 between Le Plateau and Les Bassins is red on the map; it has no name there, so ours keeps black. 267085694 lies on La Route and was to be hidden as a copy, but it is the only line that joins its upper part to the road below, so it stays as La Route"
 }

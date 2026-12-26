@@ -1,6 +1,6 @@
 {
- "source": "Säfsen's own piste status list (safsen.se/vara-oppna-pister), 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste map 2026-27 (safsen.se, Pistkarta_2627, read 2026-12-26); and its piste status list (safsen.se/vara-oppna-pister)",
+ "fetched": "2026-12-26",
  "runs": {
   "Big Criss Cross": 0,
   "Blixten": 1,
@@ -24,5 +24,7 @@
  "not_runs": {
   "Barnens Skidland": "park or children's area",
   "Lilla parken": "park or children's area"
- }
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same; Virvelvinden and the second start of Specialen placed the same way",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map 2026-27 (safsen.se, Pistkarta_2627, read 2026-12-26) and the status list; every level is the same. The map draws the lower half of Specialen green and the last piece of Rödingen blue; the list gives each run one level, black and red, and the harder stays. Kidspark (105012363) is not drawn as a run there. Drawn there and not on ours: Formel Filurius and Gläntan (both green) and the ungroomed ski route between Djävulsgapet and Fallet"
 }
