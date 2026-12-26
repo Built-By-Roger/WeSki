@@ -424,3 +424,6 @@ Eben (www.eben.at), Kranjska Gora (www.ski-kranjska-gora.com), Krasnoye Ozero (k
 
 **Europe, twenty-seventh group (`full-checks-zv.md`, 2026-12-26): open, maps or lists read:** St. Jakob (www.stjakob-ski.at), Nesselwang (www.nesselwang.de), Kaimaktsalan (kaimaktsalan.gr), Laye (www.champsaur3gliss.com), Norefjell (www.norefjell.com),
 Bugnenets-Savagnières (www.chasseral-snow.ch), Hohwald (www.interlaken.swiss), Weißsee (www.gletscherwelt-weissee.at), Iso-Syöte (www.isosyote.fi, www.panoraama.com), Kranzberg (www.familienparadies-kranzberg.de), Strandafjellet (www.strandafjellet.no), Štrbské Pleso (www.vt.sk).
+
+**Europe, twenty-eighth group (`full-checks-zw.md`, 2026-12-26): open, maps or lists read:** Bánkút (www.bankut.hu), Cieńków (rodzinnycienkow.pl), Harpefossen (www.harpefossen.no), Jasenská dolina (www.jasenskadolina.sk), Kampenwand (www.kampenwand.de), Postalm (postalm.ski),
+Plešivec (www.plesivec.cz, app.sendio.cz), Grächen (graechen.ch), Kouty (kouty.cz), Sauda (www.saudaskisenter.no), Sogndal (www.sogndalskisenter.no), Gautefall (gautefall.no).

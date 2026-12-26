@@ -37,5 +37,33 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "split_ways_note": "1119393843: 9 Furehogløypa, blue, down to where Bjønnaløypa joins it; below that the map draws 12 Bjønnaløypa, red, to the lift; two readings, the second blind, agree",
+ "way_names": {
+  "1119393850": "Kristianløypa",
+  "1119393851": "Olaløypa",
+  "1119393848": "Turistløypa",
+  "1119393852": "Botnaløypa",
+  "1119393853": "Utforløypa",
+  "1119393838": "Høgebakkløypa",
+  "1119393842": "Høgebakkløypa",
+  "1119393840": "Høgebakkløypa",
+  "1119393839": "Høgebakkløypa",
+  "1119393845": "Bjønnasletta",
+  "1119393836": "Bjønnasletta",
+  "618486468": "Bjønnaløypa",
+  "1119393844": "Bjønnaløypa",
+  "1119393847": "Kjenndalsløypa"
+ },
+ "way_names_note": "on the resort's own map (www.harpefossen.no, HFS_loypekart_201121.pdf, read 2026-12-26); two readings, the second blind, agree",
+ "split_ways": {
+  "1119393843": [
+   [
+    5.949183,
+    61.969474
+   ],
+   "Furehogløypa",
+   "Bjønnaløypa"
+  ]
  }
 }
