@@ -2411,7 +2411,12 @@
   },
   "gautefall-skisenter": {
    "country": "NO",
-   "checked": "2026-12-13"
+   "phone": "+47 35 49 99 77",
+   "tel": "+4735499977",
+   "label": "Ski patrol",
+   "source": "https://gautefall.no/gautefall-skisenter/skisikkerhet-pa-gautefall-skisenter/",
+   "source_note": "the resort's own page, read 2026-12-26 23:08 UTC: Skipatrulje: +47 35 49 99 77 skisenter",
+   "checked": "2026-12-26"
   },
   "geihoku-kokusai": {
    "country": "JP",
@@ -3054,7 +3059,12 @@
   },
   "jasenska-dolina": {
    "country": "SK",
-   "checked": "2026-12-13"
+   "phone": "18 300",
+   "tel": "18300",
+   "label": "Mountain rescue (HZS)",
+   "source": "https://www.jasenskadolina.sk/",
+   "source_note": "the resort's own page, read 2026-12-26 22:55 UTC: Horská záchranná služba Zavolať na 18 300",
+   "checked": "2026-12-26"
   },
   "jasna-low-tatras": {
    "country": "SK",
@@ -6052,7 +6062,12 @@
   },
   "sogndal-skisenter": {
    "country": "NO",
-   "checked": "2026-12-13"
+   "phone": "+47 458 19 519",
+   "tel": "+4745819519",
+   "label": "Ski patrol",
+   "source": "https://www.sogndalskisenter.no/kontakt-oss",
+   "source_note": "the resort's own page, read 2026-12-26 23:08 UTC: Skipatruljen: Mob: +47 458 19 519",
+   "checked": "2026-12-26"
   },
   "solden": {
    "country": "AT",

@@ -12,7 +12,7 @@ current map or run list. A mountain that is only named in a list of claims, or h
 
 Of the first 146: **87** are done, **18** could only be done in part, **40** are not possible, **1** waits for the owner, **0** are still to do.
 
-Of the 303 after them: **194** are done, **7** could only be done in part, **3** are not possible, **99** are still to do.
+Of the 303 after them: **206** are done, **7** could only be done in part, **3** are not possible, **87** are still to do.
 
 This file is the reference: a mountain gets its result in the last column.
 
@@ -441,7 +441,7 @@ This file is the reference: a mountain gets its result in the last column.
 | 405 | Nesselwang - Alpspitzbahnen (`nesselwang-alpspitzbahnen`) | Bavaria, Germany | 2 | 7 |  | done 2026-12-26, `full-checks-zv.md` |
 | 406 | Kaimaktsalan (`kaimaktsalan`) | Central Macedonia, GR | 2 | 6 |  | done 2026-12-26, `full-checks-zv.md` |
 | 407 | Skiareál Strážné (`skiareal-strazne`) | Hradec Králové, Czechia | 2 | 6 |  | done 2026-12-26, `full-checks-zu.md` |
-| 408 | Grächen (`grachen`) | Valais, Switzerland | 1 | 15 |  |  |
+| 408 | Grächen (`grachen`) | Valais, Switzerland | 1 | 15 |  | done 2026-12-26, `full-checks-zw.md` |
 | 409 | Hochkössen - Unterberghorn (`hochkossen-unterberghorn`) | Tyrol, Austria | 1 | 9 |  |  |
 | 410 | Laye (`laye`) | Hautes-Alpes, France | 1 | 7 |  | done 2026-12-26, `full-checks-zv.md` |
 | 411 | Røldal Skisenter (`rldal-skisenter`) | Vestland, Norway | 1 | 6 |  |  |
@@ -455,20 +455,20 @@ This file is the reference: a mountain gets its result in the last column.
 | 419 | Familienparadies Kranzberg (`familienparadies-kranzberg`) | Bavaria, Germany | 0 | 7 |  | done 2026-12-26, `full-checks-zv.md` |
 | 420 | Strandafjellet skisenter (`strandafjellet-skisenter`) | Møre and Romsdal, Norway | 0 | 7 |  | done 2026-12-26, `full-checks-zv.md` |
 | 421 | Štrbské Pleso (`strbske-pleso`) | Presov, Slovakia | 0 | 7 |  | done 2026-12-26, `full-checks-zv.md` |
-| 422 | Bánkút síklub (`bankut-siklub`) | Borsod-Abauj Zemplen, HU | 0 | 6 |  |  |
-| 423 | Cieńków (`cienkow`) | Silesian Voivodeship, Poland | 0 | 6 |  |  |
-| 424 | Harpefossen skisenter (`harpefossen-skisenter`) | Vestland, Norway | 0 | 6 |  |  |
-| 425 | Jasenská dolina (`jasenska-dolina`) | Zilina, Slovakia | 0 | 6 |  |  |
-| 426 | Kampenwand (`kampenwand`) | Bavaria, Germany | 0 | 6 |  |  |
+| 422 | Bánkút síklub (`bankut-siklub`) | Borsod-Abauj Zemplen, HU | 0 | 6 |  | done 2026-12-26, `full-checks-zw.md` |
+| 423 | Cieńków (`cienkow`) | Silesian Voivodeship, Poland | 0 | 6 |  | done 2026-12-26, `full-checks-zw.md` |
+| 424 | Harpefossen skisenter (`harpefossen-skisenter`) | Vestland, Norway | 0 | 6 |  | done 2026-12-26, `full-checks-zw.md` |
+| 425 | Jasenská dolina (`jasenska-dolina`) | Zilina, Slovakia | 0 | 6 |  | done 2026-12-26, `full-checks-zw.md` |
+| 426 | Kampenwand (`kampenwand`) | Bavaria, Germany | 0 | 6 |  | done 2026-12-26, `full-checks-zw.md` |
 | 427 | Master-Ski (`master-lesser-poland-voivodeship-eec299`) | Lesser Poland Voivodeship, Poland | 0 | 6 |  |  |
-| 428 | Postalm (`postalm`) | Salzburg, Austria | 0 | 6 |  |  |
-| 429 | Skiareál Plešivec (`skiareal-plesivec`) | Karlovy Vary, Czechia | 0 | 6 |  |  |
+| 428 | Postalm (`postalm`) | Salzburg, Austria | 0 | 6 |  | done 2026-12-26, `full-checks-zw.md` |
+| 429 | Skiareál Plešivec (`skiareal-plesivec`) | Karlovy Vary, Czechia | 0 | 6 |  | done 2026-12-26, `full-checks-zw.md` |
 | 430 | Stacja narciarska Małe Ciche (`stacja-narciarska-mae-ciche`) | Lesser Poland Voivodeship, Poland | 0 | 6 |  |  |
-| 431 | Kouty (`kouty`) | Olomouc, Czechia | 0 | 5 |  |  |
-| 432 | Sauda skisenter (`sauda-skisenter`) | Rogaland, Norway | 0 | 5 |  |  |
-| 433 | Sogndal skisenter (`sogndal-skisenter`) | Vestland, Norway | 0 | 5 |  |  |
+| 431 | Kouty (`kouty`) | Olomouc, Czechia | 0 | 5 |  | done 2026-12-26, `full-checks-zw.md` |
+| 432 | Sauda skisenter (`sauda-skisenter`) | Rogaland, Norway | 0 | 5 |  | done 2026-12-26, `full-checks-zw.md` |
+| 433 | Sogndal skisenter (`sogndal-skisenter`) | Vestland, Norway | 0 | 5 |  | done 2026-12-26, `full-checks-zw.md` |
 | 434 | Aeschiallmend (`aeschiallmend`) | Bern, Switzerland | 0 | 4 |  |  |
-| 435 | Gautefall skisenter (`gautefall-skisenter`) | Vestfold og Telemark, Norway | 0 | 4 |  |  |
+| 435 | Gautefall skisenter (`gautefall-skisenter`) | Vestfold og Telemark, Norway | 0 | 4 |  | done 2026-12-26, `full-checks-zw.md` |
 | 436 | Siglufjordur (`siglufjordur`) | Northeast, IS | 0 | 4 |  |  |
 | 437 | Skilift Oberiberg (`skilift-oberiberg`) | Schwyz, Switzerland | 0 | 4 |  |  |
 | 438 | Amden Arvenbüel (`amden-arvenbuel`) | Saint Gallen, Switzerland | 0 | 3 |  |  |
