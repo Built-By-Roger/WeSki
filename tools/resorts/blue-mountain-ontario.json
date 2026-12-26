@@ -41,6 +41,8 @@
   "skimap": 113,
   "web": "https://www.bluemountain.ca"
  },
+ "skip_pois": ["3 Bedroom Cachet Crossing", "109 Plater St", "Lofted Rustic Chalet@Blue Mountain", "6 Bedroom Chalet 7615", "3 Bedroom Mountain Walk Condo", "2 Bedroom Rivergrass Condo"],
+ "pois_note": "read 2026-12-26 on the live map (#837): adverts for single holiday rentals, not places for skiers",
  "area_name": "Blue Mountain Ski Resort",
  "area_buffer": 300,
  "terrain_source": "NRCan HRDEM 1 m lidar mosaic, gaps from MRDEM 30 m (Open Government Licence - Canada) (1 m lidar 98%, 30 m 2%)",

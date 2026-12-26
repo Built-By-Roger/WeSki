@@ -1,5 +1,7 @@
 {
  "id": "bankut-siklub",
+ "skip_pois": ["ottfelejtett OKT útvonaltábla"],
+ "pois_note": "read 2026-12-26 on the live map (#837): the name is a mapper's note (\"trail sign left behind\"), not a place",
  "name": "Bánkút síklub",
  "region": "Borsod-Abauj Zemplen, HU",
  "tz": "Europe/Budapest",

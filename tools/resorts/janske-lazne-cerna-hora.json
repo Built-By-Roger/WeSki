@@ -1,5 +1,7 @@
 {
  "id": "janske-lazne-cerna-hora",
+ "skip_pois": ["Test"],
+ "pois_note": "read 2026-12-26 on the live map (#837): \"Test\" is a test entry in OpenStreetMap, not a place",
  "name": "Janské Lázně - Černá hora",
  "region": "Hradec Králové, Czechia",
  "tz": "Europe/Prague",
