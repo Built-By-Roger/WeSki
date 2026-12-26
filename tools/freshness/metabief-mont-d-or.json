@@ -4,16 +4,16 @@
  "trail_map": {
   "season": null,
   "year": null,
-  "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station metabief), 2026-12-17",
+  "source": "the resort's own piste bulletin (bulletinv3.lumiplan.pro, station metabief, state of 2026-12-26 16:21 UTC)",
   "url": null,
   "skimap_area": "935",
   "skimap_map": null,
-  "read_on": "2026-12-17"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station metabief), 2026-12-17",
-  "fetched": "2026-12-17"
+  "source": "the resort's own piste bulletin (bulletinv3.lumiplan.pro, station metabief, state of 2026-12-26 16:21 UTC)",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Partly checked (#837): levels, names and lifts against the resort's own list; its map could not be read. See tools/bulk/full-checks-zg.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

@@ -92,7 +92,15 @@
  ],
  "include_ways_note": "Lifts outside the OpenStreetMap outline that belong to the resort (found by tools/whole_check.py, 2026-11-21).",
  "two_way_lifts": [
-  "Bad Ragaz-Pardiel"
+  "Bad Ragaz-Pardiel",
+  "30495758",
+  "30495770",
+  "30674356",
+  "30495846",
+  "30495810"
  ],
- "two_way_lifts_note": "Bad Ragaz-Pardiel: gondola from the town; no run goes down to Bad Ragaz, so skiers ride it down."
+ "two_way_lifts_note": "pizol.com/planen-buchen/preise-tarife/wintersaison/, read 2026-12-26: 'Hin- und Rückfahrt Gondelbahn Bad Ragaz – Pardiel oder Wangs – Furt', 'Hin- und Rückfahrt Sesselbahn Pardiel – Laufböden oder Furt – Pizolhütte'",
+ "drop_ways": {
+  "1034266510": "unnamed ski route (419 m) between Gartinis and Dreieck: neither on the resort's own piste map nor in its list of 40 pistes (infosnow.ch, ?id=47, read 2026-12-26, the map by two readers)"
+ }
 }

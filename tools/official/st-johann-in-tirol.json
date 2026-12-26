@@ -1,6 +1,6 @@
 {
- "source": "Bergbahnen St. Johann in Tirol's own site (bergbahnen-stjohann.at): (1) the live piste list behind the page 'Lifte & Pisten', https://www.bergbahnen-stjohann.at/de/lifte-und-pisten.html, loaded from the site's own https://www.bergbahnen-stjohann.at/SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api?lang=de&region=stjohann&location=stjohann&client=https://sgm.bergbahnen-stjohann.at&type=piste (and type=lift), 20 pistes by number only (1 to 12) with difficulty 'leicht', 'mittel' or 'schwer' and length, and 9 lifts, read 2026-12-22; (2) the resort's piste panorama 'Pistenplan', https://www.bergbahnen-stjohann.at/media/pistenplan.pdf (on /de/pistenpanorama.html; the PDF is dated 2022-12-12), its list 'Abfahrten | Slopes' with coloured number badges (leicht blue, mittel red, schwierig black) and the drawn lines, read 2026-12-22. Neither source names the pistes.",
- "fetched": "2026-12-22",
+ "source": "the resort's own piste panorama (www.bergbahnen-stjohann.at, media/pistenplan.pdf of December 2022, still the one on its site, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "scheme": "colour",
  "runs": {
   "1": 2,
@@ -77,6 +77,34 @@
    "source": "the live list (bergbahnen-stjohann.at, 2026-12-22): 1b 'leicht'",
    "date": "2026-12-22",
    "method": "one clear resort read, harder; matched by OpenStreetMap's number 1b on this 263 m piece beside the Tannlift"
+  },
+  {
+   "run": "7a Saureggabfahrt",
+   "way": 31670890,
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own piste panorama (www.bergbahnen-stjohann.at, media/pistenplan.pdf of December 2022, still the one on its site, read 2026-12-26): 7, black, down to the valley; the live list says 7a, medium",
+   "date": "2026-12-26",
+   "method": "map, by number and place, both readers; made harder; the two sources disagree, the harder is held",
+   "second_read": {
+    "to": 3,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "way to the restaurant 12",
+   "way": 1577201086,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own piste panorama (www.bergbahnen-stjohann.at, media/pistenplan.pdf of December 2022, still the one on its site, read 2026-12-26): dashed red",
+   "date": "2026-12-26",
+   "method": "map, by place, both readers; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
   }
  ],
  "lifts": [
@@ -100,5 +128,12 @@
   "8 EUB Bauernalm": "the map's 'Bauernalmbahn' gondola",
   "4 SB Penzing": "the map's 'Penzing' chair",
   "SL Tauwiesenlift": "the map's 'Tauwiesenlift'"
- }
+ },
+ "way_ratings": {
+  "31670890": 3,
+  "1577201086": 2
+ },
+ "way_ratings_note": "31670890: the live list has 7a, medium, the panorama draws the whole way down as the black 7: the harder one is held. 1577201086 is drawn there as a dashed red line, from 6 to the restaurant 12 and back",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 31670890 and 445685866 are the black 7, 1577201086 is the dashed red line to the restaurant 12; 1424454676 and 1577201088 are not on the map; 1424454675 is probably the green ski-out S, not sure",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste panorama (www.bergbahnen-stjohann.at, media/pistenplan.pdf of December 2022, still the one on its site, read 2026-12-26) and its live list; every other level is the same or harder on ours. Hidden: 1424454676 and 1577201088. No rescue number is printed"
 }

@@ -4,16 +4,16 @@
  "trail_map": {
   "season": null,
   "year": null,
-  "source": "See piste list in the Kappl-See interactive map data (winter.intermaps.com/kappl_see/data, linked from kappl-see.com's open-slopes page): piste number, name and difficulty; numbered runs matched by number",
-  "url": null,
+  "source": "The resort's own slope list, kappl-see.com/de/winter/skigebiet/geoeffnete-anlagen?type=slope, the 26 entries for See: number, name and difficulty (leicht blue, mittel red, schwer black, Skiroute)",
+  "url": "https://www.kappl-see.com/de/winter/skigebiet/geoeffnete-anlagen?type=slope",
   "skimap_area": "16219",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "See piste list in the Kappl-See interactive map data (winter.intermaps.com/kappl_see/data, linked from kappl-see.com's open-slopes page): piste number, name and difficulty; numbered runs matched by number",
-  "fetched": "2026-12-15"
+  "source": "The resort's own slope list, kappl-see.com/de/winter/skigebiet/geoeffnete-anlagen?type=slope, the 26 entries for See: number, name and difficulty (leicht blue, mittel red, schwer black, Skiroute)",
+  "fetched": "2026-12-22"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": "at"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Partly checked (#837): levels, names and lifts against the resort's own list; its map could not be read. See tools/bulk/full-checks-zg.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
