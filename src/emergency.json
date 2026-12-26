@@ -6075,7 +6075,11 @@
   },
   "tahoe-donner-downhill": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "530-587-9430",
+   "tel": "+15305879430",
+   "label": "Ski patrol",
+   "source": "https://www.tahoedonner.com/amenities/amenities/downhill-ski/safety/ski-patrol/",
+   "checked": "2026-12-26"
   },
   "takamine-mountain-park": {
    "country": "JP",
