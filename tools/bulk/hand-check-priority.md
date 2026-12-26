@@ -1475,7 +1475,7 @@ Left out: Thredbo and Mount Buller (lists only in season), Zao Onsen and Hakuba 
 | 26 | Madarao Kogen Mountain (`madarao-kogen-mountain`) | 30 | 9 | done 2026-12-26, `full-checks-asia.md` |
 | 27 | Togakushi (`togakushi`) | 19 | 7 | done 2026-12-26, `full-checks-asia.md` |
 | 28 | Yuzawa Nakazato (`yuzawa-nakazato`) | 9 | 10 | done 2026-12-26, `full-checks-asia.md` |
-| 29 | Osorakan Snow Park (`osorakan-snow-park`) | 15 | 8 | to do |
+| 29 | Osorakan Snow Park (`osorakan-snow-park`) | 15 | 8 | done 2026-12-26, `full-checks-asia.md` |
 | 30 | Shahdag Mountain Resort (`sahdag-xizk-kompleksi-shahdag-mountain`) | 18 | 13 | to do |
 | 31 | La Parva (`la-parva`) | 55 | 15 | to do |
 | 32 | Cerro Castor (`cerro-castor`) | 26 | 11 | to do |

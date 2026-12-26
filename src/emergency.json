@@ -4452,7 +4452,11 @@
   },
   "osorakan-snow-park": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 826-28-7007",
+   "tel": "+81826287007",
+   "label": "Osorakan emergencies and injuries",
+   "source": "https://osorakan.co.jp/winter/usage-notes/",
+   "checked": "2026-12-26"
   },
   "otis-ridge": {
    "country": "US",
