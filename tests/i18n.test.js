@@ -44,6 +44,37 @@ describe('place names', () => {
     expect(placeTr('Westendorf', 'en')).toBe(null);
     expect(placeTr('Chalet du Yéti', 'en')).toBe(null);
   });
+  // a skier who needs help must not be sent to a chapel, a fire station or the valley (#879)
+  it('says ski patrol or first aid only where the words together mean such a post', () => {
+    expect(placeTr('Poste de Secours', 'en')).toBe('Ski patrol');
+    expect(placeTr('Poste de secours sur pistes', 'en')).toBe('Ski patrol');
+    expect(placeTr('Poste de secours des Crêtes', 'de')).toBe('Pistenrettung von Crêtes');
+    expect(placeTr('Soccorso Piste', 'en')).toBe('Ski patrol');
+    expect(placeTr('Berkshire East Patrol Hut', 'fr')).toBe('Berkshire East Secours des pistes');
+    expect(placeTr('Castello Pronto Soccorso', 'en')).toBe('Castello First aid');
+    expect(placeTr('First Aid', 'fr')).toBe('Premiers secours');
+  });
+  it('calls fire and rescue centres and mountain rescue what they are', () => {
+    expect(placeTr("Centre d'incendie et de secours de Vars", 'en')).toBe('Fire and rescue station of Vars');
+    expect(placeTr('Centre d’incendie et de secours', 'en')).toBe('Fire and rescue station');
+    expect(placeTr("Centre de secours d'Abondance", 'en')).toBe('Fire and rescue station of Abondance');
+    expect(placeTr('Bergrettung Bramberg', 'en')).toBe('Mountain rescue Bramberg');
+    expect(placeTr('Bergrettung Sulden - Soccorso Alpino Solda', 'en')).toBe('Mountain rescue Sulden - Mountain rescue Solda');
+  });
+  it('shows the plain name where a help word alone settles nothing', () => {
+    for (const n of ['Chapelle Notre-Dame du Bon Secours', 'Notre-Dame du bon secours', 'Centre Secours du Peclet', 'Snow Patrol Lodge',
+      'Clinique vétérinaire', 'Vet Clinic', 'Ex Colonia Vigili del Fuoco']) {
+      for (const l of ['en', 'es', 'fr', 'de', 'it', 'pt', 'nl', 'ja', 'ko', 'zh']) expect(placeTr(n, l), `${n} (${l})`).toBe(null);
+    }
+  });
+  it('still translates a former hotel', () => expect(placeTr('Ex Albergo Albarella', 'en')).toBe('Ex Hotel Albarella'));
+  it('leaves help words alone for those who read them as their own', () => {
+    expect(placeTr('Poste de secours', 'fr')).toBe(null);
+    expect(placeTr("Centre d'incendie et de secours de Vars", 'fr')).toBe(null);
+    expect(placeTr('Bergrettung', 'de')).toBe(null);
+    expect(placeTr('Soccorso Alpino', 'it')).toBe(null);
+    expect(placeTr('Patrol Base', 'en')).toBe(null);
+  });
 });
 
 describe('spoken directions follow the app language', () => {

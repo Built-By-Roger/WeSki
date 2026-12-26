@@ -93,8 +93,16 @@ const C = {
     ['Church', 'Iglesia', 'Église', 'Kirche', 'Chiesa', 'Igreja', 'Kerk', '教会', '교회', '教堂']],
   chapel: [['chapel', 'kapelle', 'chapelle', 'cappella', 'capilla', 'capela'],
     ['Chapel', 'Capilla', 'Chapelle', 'Kapelle', 'Cappella', 'Capela', 'Kapel', '礼拝堂', '예배당', '小教堂']],
-  patrol: [['ski patrol', 'first aid', 'pistenrettung', 'bergrettung', 'secours', 'poste de secours', 'pisteurs', 'soccorso', 'soccorso piste', 'pronto soccorso', 'patrol'],
+  // Help words: only the words that together name such a post. "Secours", "soccorso", "patrol" alone
+  // are also chapels, fire stations and valley houses: see PLAIN below.
+  patrol: [['ski patrol', 'patrol hut', 'patrol base', 'patrol building', 'patrol cabin', 'pistenrettung', 'poste de secours', 'poste de secours des pistes', 'poste de secours sur pistes', 'poste des pistes', 'secours des pistes', 'pisteurs', 'soccorso piste'],
     ['Ski patrol', 'Patrulla de esquí', 'Secours des pistes', 'Pistenrettung', 'Soccorso piste', 'Patrulha de esqui', 'Skipatrouille', 'スキーパトロール', '스키 패트롤', '滑雪巡逻']],
+  firstaid: [['first aid', 'erste hilfe', 'premiers secours', 'pronto soccorso', 'primo soccorso', 'primeros auxilios', 'primeiros socorros'],
+    ['First aid', 'Primeros auxilios', 'Premiers secours', 'Erste Hilfe', 'Primo soccorso', 'Primeiros socorros', 'Eerste hulp', '救護所', '응급 처치', '急救站']],
+  mtnrescue: [['mountain rescue', 'bergrettung', 'soccorso alpino', 'secours en montagne', 'rescate en montaña'],
+    ['Mountain rescue', 'Rescate en montaña', 'Secours en montagne', 'Bergrettung', 'Soccorso alpino', 'Resgate em montanha', 'Bergredding', '山岳救助', '산악 구조대', '山地救援']],
+  firerescue: [["centre d'incendie et de secours", 'centre de secours'],
+    ['Fire and rescue station', 'Parque de bomberos', "Centre d'incendie et de secours", 'Feuerwehr', 'Vigili del fuoco', 'Quartel de bombeiros', 'Brandweer', '消防署', '소방서', '消防站']],
   toilets: [['toilets', 'toilet', 'restrooms', 'restroom', 'wc', 'toilettes', 'toiletten', 'bagni', 'servizi'],
     ['Toilets', 'Aseos', 'Toilettes', 'Toiletten', 'Bagni', 'Casas de banho', 'Toiletten', 'トイレ', '화장실', '厕所']],
   park: [['terrain park', 'snowpark', 'snow park', 'funpark', 'fun park', 'snowpark'],
@@ -143,8 +151,8 @@ const ARTICLES = new Set(['le', 'la', 'les', "l'", 'il', 'lo', 'gli', 'el', 'los
 const NATIVE = {
   en: 'hut cabin lodge lodges peak summit mount mt mt. bistro pub bar store shop market rental rentals ticket tickets inn guesthouse hotel restaurant cafe café center centre tram chair chairlift gondola base village school house station lake pass forest woods park snowpark funpark apartment apartments clinic toilets restrooms restroom playground viewpoint bakery pharmacy chapel church glacier',
   de: 'hütte huette hüttn alm alp alpe stube stubn stüberl stübli beisl gasthaus gasthof wirtshaus pension gästehaus hotel berghotel berghaus kaffee café cafe bar pub bistro restaurant bergrestaurant bergstation talstation mittelstation station bahnhof sesselbahn sessellift gondelbahn kabinenbahn seilbahn luftseilbahn pendelbahn standseilbahn zahnradbahn schlepplift skilift bügellift tellerlift seillift förderband zauberteppich übungslift kinderlift babylift lift skischule schischule skiverleih sportverleih verleih laden geschäft sportgeschäft shop tourismusbüro tourismusverband kasse kassa parkplatz parkhaus see weiher gipfel spitze berg gletscher pass joch sattel zentrum dorf dörfl kirche kapelle pistenrettung bergrettung toiletten wc funpark snowpark skigebiet haus ferienwohnung ferienhaus landhaus appartement feuerwehr apotheke bäckerei supermarkt markt aussichtspunkt aussicht pumpstation spielplatz wald schule internat arzt arztpraxis',
-  fr: 'refuge cabane alpage restaurant brasserie auberge pension hôtel hotel café cafe cafétéria bar bistro gare télésiège telesiege télécabine telecabine téléphérique telepherique funiculaire téléski teleski fil-neige remontée location boutique billetterie caisse caisses parking lac sommet pic mont glacier col centre village église eglise chapelle secours pisteurs toilettes wc snowpark maison appartement appartements résidence pompiers pharmacie boulangerie supermarché belvédère forêt école clinique médecin',
-  it: 'rifugio capanna baita alpe alpeggio ristorante trattoria osteria locanda pensione hotel albergo caffè caffe bar stazione seggiovia cabinovia funivia funicolare sciovia impianto noleggio negozio biglietteria parcheggio lago laghetto cima vetta monte ghiacciaio passo colle centro villaggio chiesa cappella soccorso bagni servizi comprensorio casa appartamento appartamenti condominio farmacia panificio supermercato belvedere bosco scuola',
+  fr: 'refuge cabane alpage restaurant brasserie auberge pension hôtel hotel café cafe cafétéria bar bistro gare télésiège telesiege télécabine telecabine téléphérique telepherique funiculaire téléski teleski fil-neige remontée location boutique billetterie caisse caisses parking lac sommet pic mont glacier col centre village église eglise chapelle pisteurs toilettes wc snowpark maison appartement appartements résidence pompiers pharmacie boulangerie supermarché belvédère forêt école clinique médecin',
+  it: 'rifugio capanna baita alpe alpeggio ristorante trattoria osteria locanda pensione hotel albergo caffè caffe bar stazione seggiovia cabinovia funivia funicolare sciovia impianto noleggio negozio biglietteria parcheggio lago laghetto cima vetta monte ghiacciaio passo colle centro villaggio chiesa cappella bagni servizi comprensorio casa appartamento appartamenti condominio farmacia panificio supermercato belvedere bosco scuola',
   es: 'refugio restaurante posada pensión hotel cafetería café bar estación telesilla telecabina teleférico funicular telesquí remonte alquiler tienda taquilla aparcamiento estacionamiento lago cumbre monte glaciar puerto centro pueblo aldea iglesia capilla casa apartamento farmacia panadería supermercado mirador bosque escuela',
   pt: 'refúgio restaurante pousada pensão hotel café bar estação telecadeira telecabine teleférico funicular elevador aluguer loja bilheteira estacionamento lago cume monte glaciar passo centro aldeia igreja capela casa apartamento farmácia padaria supermercado miradouro floresta escola',
   nl: 'hut restaurant herberg pension hotel café bar station stoeltjeslift gondelbaan kabelbaan sleeplift lift verhuur winkel kassa parkeerplaats meer berg gletsjer pas centrum dorp kerk kapel huis appartement apotheek bakkerij supermarkt bos school',
@@ -153,6 +161,23 @@ const NATIVE = {
 const NATIVE_EN_PHRASES = ['ski rental', 'ski rentals', 'ski shop', 'lift tickets', 'lift ticket', 'ski lift tickets', 'ticket office', 'surface lift', 'ski school', 'magic carpet', 'rope tow', 't-bar', 'platter', 'base area', 'base lodge', 'terrain park', 'snow park', 'first aid', 'ski patrol', 'tourist office', 'tourist information', 'visitor center', 'welcome center', 'information center', 'car park', 'parking lot', 'food court', 'mid station', 'middle station', 'top station', 'summit station', 'bottom station', 'base station', 'chair lift', 'cable car', 'aerial tram', 'medical center', 'medical clinic', 'button lift', 'kids lift', 'baby lift', 'snowsports school', 'ski & ride school', 'ski and ride school', 'pump house', 'cog railway', 'country house', 'holiday home', 'vacation home', 'ski area', 'ski resort'];
 const NAT = Object.fromEntries(Object.entries(NATIVE).map(([k, v]) => [k, new Set(v.split(' ').map((w) => w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()))]));
 for (const p of NATIVE_EN_PHRASES) NAT.en.add(p);
+// help words in a reader's own language, phrases included
+const HELP_NATIVE = {
+  en: ['patrol hut', 'patrol base', 'patrol building', 'patrol cabin', 'mountain rescue'],
+  de: ['pistenrettung', 'bergrettung', 'erste hilfe'],
+  fr: ['poste de secours', 'poste de secours des pistes', 'poste de secours sur pistes', 'poste des pistes', 'secours des pistes', 'premiers secours', 'secours en montagne', "centre d'incendie et de secours", 'centre de secours'],
+  it: ['soccorso piste', 'pronto soccorso', 'primo soccorso', 'soccorso alpino'],
+  es: ['primeros auxilios', 'rescate en montana'],
+  pt: ['primeiros socorros'],
+};
+for (const [k, v] of Object.entries(HELP_NATIVE)) for (const p of v) NAT[k].add(p);
+// A name with one of these words left over gets no translation at all: a help word that says nothing
+// by itself ("Notre-Dame du Bon Secours"), or an animal clinic.
+const PLAIN = new Set(['secours', 'soccorso', 'socorro', 'socorros', 'rettung', 'rescue', 'rescate', 'patrol',
+  'veterinaire', 'veterinario', 'veterinaria', 'veterinary', 'vet', 'animal']);
+// Nor does a place that gave help once ("Ex Colonia Vigili del Fuoco").
+const HELP = new Set(['patrol', 'firstaid', 'mtnrescue', 'firerescue', 'firestation', 'medical']);
+const PAST = new Set(['ex', 'former', 'ancien', 'ancienne', 'ehemalige', 'ehemaliges']);
 // endings of joined-up German words that are worth translating ("Gandegghütte" -> Gandegg + hut)
 // (not -dorf, -wald or -haus: those end the names of towns and houses, "Westendorf")
 const SUFFIXES = ['hütte', 'huette', 'alm', 'alpe', 'bergstation', 'talstation', 'mittelstation', 'station', 'bahnhof', 'stube', 'stübli', 'stüberl', 'stubn', 'see', 'kapelle', 'kirche', 'gasthof', 'gasthaus', 'restaurant', 'hotel', 'sessellift', 'sesselbahn', 'gondelbahn', 'seilbahn', 'schlepplift', 'skilift', 'lift', 'gletscher', 'spitze', 'gipfel', 'joch', 'sattel', 'parkplatz', 'kasse', 'schule'];
@@ -163,6 +188,7 @@ const WHOLE = {
   'ゴンドラ乗降場': ['Gondola boarding area', 'Embarque de la telecabina', 'Embarquement télécabine', 'Gondel-Einstieg', 'Imbarco cabinovia', 'Embarque da telecabine', 'Instapplaats gondel', 'ゴンドラ乗降場', '곤돌라 승하차장', '吊厢缆车上下车处'],
 };
 
+const bare = (s) => s.replace(/^[(«"]+|[)»",.:;!]+$/g, '').replace(/’/g, "'");
 const fold = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const LOOK = new Map();          // folded word or phrase -> concept
 let maxWords = 1;
@@ -203,11 +229,12 @@ function translate(name, lang) {
     let hit = null;
     for (let n = Math.min(maxWords, words.length - i); n >= 1 && !hit; n--) {
       const ph = words.slice(i, i + n).join(' ');
-      const k = LOOK.get(fold(ph.replace(/^[(«"]+|[)»",.:;!]+$/g, '')));
+      const k = LOOK.get(fold(bare(ph)));
       if (k) hit = { n, k, src: ph };
     }
     if (hit) {
-      const src = hit.src.replace(/^[(«"]+|[)»",.:;!]+$/g, '');
+      if (HELP.has(hit.k) && words.some((w) => PAST.has(fold(bare(w))))) return null;
+      const src = bare(hit.src);
       if (NAT[lang]?.has(fold(src))) { out.push({ t: hit.src }); i += hit.n; continue; }
       const tr = C[hit.k][1][li];
       if (fold(tr) !== fold(src)) changed++;
@@ -217,6 +244,7 @@ function translate(name, lang) {
       i += hit.n; continue;
     }
     const w = words[i], fw = fold(w);
+    if (PLAIN.has(fold(bare(w)))) return null;
     if (OFSET.has(fw) || /^d['’]/.test(fw)) {
       out.push({ t: w, of: true, rest: /^d['’]./.test(fw) ? w.slice(2) : '' });
       i++; continue;
