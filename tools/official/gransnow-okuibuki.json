@@ -1,6 +1,6 @@
 {
- "source": "the resort's own course list with levels, https://www.okuibuki.co.jp/gelande/course/, read 2026-12-23; 10 of 10 runs agree with it. The rest from: Gransnow Okuibuki English trail map 2026 (skimap.org map 46713), course colours read by hand; Japanese scheme: green beginner, red intermediate, black advanced",
- "fetched": "2026-12-23",
+ "source": "the resort's own course list with levels and course map, www.okuibuki.co.jp/gelande/course/, read 2026-12-26; every name agrees with it. The rest from: Gransnow Okuibuki English trail map 2026 (skimap.org map 46713), course colours read by hand; Japanese scheme: green beginner, red intermediate, black advanced",
+ "fetched": "2026-12-26",
  "runs": {
   "アルペンコース": 2,
   "スカイビューコース": 2,
@@ -11,7 +11,8 @@
   "バラエティーゲレンデ": 0,
   "パラダイスゲレンデ": 0,
   "ファミリーゲレンデ": 0,
-  "天狗岩コース": 3
+  "天狗岩コース": 3,
+  "Heavenly46°": 3
  },
  "scheme": "colour",
  "second_source": "Gransnow Okuibuki Japanese map of the advanced courses 2026-27 (skimap.org map 49614): Mont Blanc, Champion, Heavenly46° and the top of Tenguiwa black, the rest of Tenguiwa red",
@@ -30,5 +31,9 @@
    "date": "2026-12-22",
    "method": "black on both maps"
   }
- ]
+ ],
+ "way_levels": {
+  "452328482": 3
+ },
+ "way_levels_note": "Heavenly46° (the resort: 上級, 46 degrees): OpenStreetMap rates it expert and live has it at level 3. The resort has no grade above advanced, so its black does not say the run is easier: the harder level stays"
 }

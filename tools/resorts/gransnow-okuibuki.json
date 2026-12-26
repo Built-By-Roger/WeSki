@@ -36,6 +36,19 @@
   "skimap": "1727",
   "web": "https://www.okuibuki.co.jp/"
  },
+ "two_way_lifts": ["452328506", "452328507"],
+ "two_way_lifts_note": "www.okuibuki.co.jp/gelande/safety_rules/, questions and answers: '天狗岩・チャレンジリフトのみ下り線乗車可能です。レベルが高いと感じた場合、引き返しましょう。' (only the Tenguiwa and Challenge lifts may be ridden down; turn back if the level feels too high); read 2026-12-26",
+ "way_tags": {
+  "452328513": {
+   "aerialway:detachable": "yes",
+   "aerialway:duration": "2.5"
+  }
+ },
+ "way_tags_note": "Variety Quad: the resort's lift page (www.okuibuki.co.jp/gelande/lift/) calls it a high-speed lift and gives 2分30秒 for the ride; read 2026-12-26",
+ "way_names": {
+  "452328491": "モンブラン"
+ },
+ "way_names_note": "by place on the resort's course map (www.okuibuki.co.jp/gelande/course/): the one course from the top of the Mont Blanc lift to the base, on the Paradise side of the lift; read 2026-12-26",
  "area_name": "グランスノー奥伊吹",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",

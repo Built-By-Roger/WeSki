@@ -302,3 +302,14 @@ The resort's winter sports report (arosalenzerheide.swiss, one page for Arosa an
 ("Letzte Talfahrt") for Weisshornbahn 1 and 2, Rothorn 1, Heidbüel, Urdenfürggli, Motta, Heimberg, Scalottas and Tgantieni.
 8,372 trips between lift ends at each level: none lost. Green: 555 trips take more than 5 minutes longer (up to 26) and have 193 to 2,526 m less
 ground above the level. 16 trips show 1 m more (rounding, accepted). About 119 trips ride down where one could ski (#803).
+
+## Hachi Kogen: five chairs (2026-12-26)
+
+The lift page (www.hachi-hachikita.co.jp/hachi/lift.html, read 2026-12-26) marks five chairs 下りも乗車可能 (may also be ridden down), the others 上り専用.
+924 trips between lift ends at all levels: none lost, none with more ground above the level, 47 with less, 6 more than 5 minutes longer (green and blue,
+all with less hard ground, 105 to 302 m on foot). v1.3.0: the same.
+
+## Marunuma Kogen: Nikko Shiranesan Ropeway (2026-12-26)
+
+The resort's page for visitors on foot in the snow season (www.marunuma.jp/winter/mountain/, read 2026-12-26) says that going down on foot or by sledge is
+forbidden and to use the ropeway. 7 green trips ride down (1,863 m above green before, none now), nobody who could ski down is sent into it.

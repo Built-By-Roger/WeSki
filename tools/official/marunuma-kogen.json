@@ -1,6 +1,6 @@
 {
- "source": "Marunuma Kogen 2026 course map (marunuma.jp/winter/course-guide/), legend green beginner, red intermediate, blue advanced, compared run by run 2026-12-23: all agree. First read from: Marunuma Kogen trail map 2025-26 (skimap.org map 47364), line colours read by hand; Japanese scheme",
- "fetched": "2026-12-23",
+ "source": "Marunuma Kogen's daily list with grades (www.marunuma.jp/winter/status/, コースランク), 2026 course map (www.marunuma.jp/winter/course-guide/) and interactive course map (www.marunuma.jp/winter/course-map/); legend green beginner, red intermediate, blue advanced. First read from: Marunuma Kogen trail map 2025-26 (skimap.org map 47364)",
+ "fetched": "2026-12-26",
  "runs": {
   "しらねAコース": 2,
   "しらねBコース": 2,
@@ -8,16 +8,20 @@
   "イエローBコース": 0,
   "イエローCコース": 0,
   "オレンジコース": 0,
-  "グリーンコース": 0,
+  "オレンジ上部": 0,
+  "グリーンコース": 2,
+  "グリーン連絡路": 3,
   "シルバーコース": 3,
+  "シルバー上部": 3,
+  "シルバー連絡路": 3,
   "バイオレットAコース": 2,
   "バイオレットBコース": 2,
+  "バイオレット連絡路": 2,
   "ブルーコース": 0,
   "レッドコース": 0,
   "ローズコース": 2
  },
  "scheme": "colour",
- "kept_note": "2026-12-23: イエローBコース is a green beginner run on the map; live shows it red as a guess, easier with the next rebuild.",
  "changes": [
   {
    "run": "イエローBコース",
@@ -25,9 +29,42 @@
    "from": 2,
    "to": 0,
    "source": "the resort's 2026 course map: green, beginner; the live red was our own guess",
-   "date": "2026-12-23",
-   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Easier than live, allowed at the rebuild"
+   "date": "2026-12-26",
+   "method": "All three of the resort's own sources say beginner: daily list 初級, course map and interactive map green"
+  },
+  {
+   "run": "グリーン連絡路",
+   "way": "503232558",
+   "from": 0,
+   "to": 3,
+   "source": "daily list 上級, both maps blue (advanced)",
+   "date": "2026-12-26",
+   "method": "by name and place, cut from グリーンコース"
+  },
+  {
+   "run": "グリーンコース",
+   "way": "20503232558",
+   "from": 0,
+   "to": 2,
+   "source": "daily list 中級",
+   "date": "2026-12-26",
+   "method": "by name"
+  },
+  {
+   "run": "グリーンコース",
+   "way": "503232560",
+   "from": 0,
+   "to": 2,
+   "source": "daily list 中級; by place on both maps",
+   "date": "2026-12-26",
+   "method": "by place, cut from オレンジ上部"
   }
  ],
- "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+ "way_ratings": {
+  "503232558": 3,
+  "20503232558": 2,
+  "503232560": 2,
+  "20503232560": 0
+ },
+ "way_ratings_note": "2026-12-26: list and maps disagree on グリーンコース only: 中級 (intermediate) on the daily list, green (beginner) on both maps. The harder counts. グリーン連絡路 is 上級 on the list and blue (advanced) on both maps. The live map drew the link and the course as one green line."
 }

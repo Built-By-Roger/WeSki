@@ -1,6 +1,6 @@
 {
- "source": "Hachi Kogen 2025 and 2026 trail maps (skimap.org maps 41283, 46719), course label colours read by hand; Japanese scheme: green beginner, red intermediate, black advanced",
- "fetched": "2026-12-15",
+ "source": "the resort's own course list with levels and course map, www.hachi-hachikita.co.jp/hachi/slope.html, read 2026-12-26: all nine names agree. Before that Hachi Kogen 2025 and 2026 trail maps (skimap.org maps 41283, 46719), course label colours read by hand; Japanese scheme: green beginner, red intermediate, black advanced",
+ "fetched": "2026-12-26",
  "runs": {
   "スーパースター": 3,
   "ハイランドビュー": 3,
@@ -12,5 +12,6 @@
   "千石平中央コース": 0,
   "大久保ゲレンデ": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "unconfirmed_note": "高丸中間コース (1568529372): the course map prints its name in green, but the course list does not name it, and live shows it black. Two levels easier needs a second source from the resort, so it stays black"
 }
