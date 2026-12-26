@@ -6,5 +6,7 @@
  "outside_core": {},
  "lift_end": {},
  "uphill": {},
- "doubled": {}
+ "doubled": {
+  "Conexión Ombligo ~ Conexión Ombligo": "one run in two pieces: the second, 244 m to the top of Silla 63, is drawn from the resort's map (tools/resorts/chapelco.json, extra_trails, 2026-12-26)"
+ }
 }

@@ -2977,7 +2977,11 @@
   },
   "kamui-links": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 166-72-2311",
+   "tel": "+81166722311",
+   "label": "Kamui Ski Links ski patrol (direct)",
+   "source": "https://www.kamui-skilinks.com/today/",
+   "checked": "2026-12-26"
   },
   "kandatsu-kogen-kandatsu-kogen-suki-ba": {
    "country": "JP",

@@ -41,6 +41,18 @@
   "skimap": "1126",
   "web": "https://laspendientesski.com/"
  },
+ "extra_trails": [
+  {
+   "name": "Conexión Ombligo",
+   "piece": true,
+   "pts": [[-71.298418, -40.212991], [-71.29862, -40.212778], [-71.298891, -40.212449], [-71.299153, -40.211867], [-71.299515, -40.211445], [-71.299887, -40.21133], [-71.300036, -40.211344]],
+   "long_ok": "2026-12-26: 244 m, 1675 to 1667 m, at most 8 degrees. No aerial photo was used (no permitted source for Argentina): the line is drawn from the resort's own map and the terrain (the map file marks it as drawn by us). The level is the one the map draws. The resort's own current map shows the run coming out there, and without it green skiers walk kilometres. Agreed with the controller of the map checks, 2026-12-26",
+   "why": "the resort's piste map (www.cerrochapelco.com.ar/mapa-de-pistas/, read 2026-12-26) draws the blue way on from the foot of Silla del Mallín to the top of Silla 63"
+  }
+ ],
+ "keep_traced": [
+  "Conexión Ombligo"
+ ],
  "way_names": {
   "294549973": "Travesía Alta",
   "294549967": "27 Conexión",

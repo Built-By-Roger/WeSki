@@ -4,16 +4,16 @@
  "trail_map": {
   "season": null,
   "year": null,
-  "source": "Kamui Ski Links official course list (kamui-skilinks.com/courses/, 26 courses with level); Japanese scheme: beginner green, intermediate red, advanced black; the six expert-only courses keep the map's double black",
-  "url": null,
+  "source": "the resort's own course map of December 2026 and its course list",
+  "url": "https://media.kamui-skilinks.com/2026/12/KamuiSkiLinks_2026_ura_final_OL.pdf",
   "skimap_area": "1243",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "Kamui Ski Links official course list (kamui-skilinks.com/courses/, 26 courses with level); Japanese scheme: beginner green, intermediate red, advanced black; the six expert-only courses keep the map's double black",
-  "fetched": "2026-12-15"
+  "source": "resort's own course list (www.kamui-skilinks.com/courses/, 26 courses with level) and course map of December 2026 (media.kamui-skilinks.com/2026/12/KamuiSkiLinks_2026_ura_final_OL.pdf), read by hand, 2026-12-26; Japanese scheme: beginner green, intermediate red, advanced black; the six expert-only courses keep the map's double black",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": "gsi"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "#837"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
