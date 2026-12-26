@@ -1,5 +1,7 @@
 {
  "id": "espace-diamant",
+ "skip_pois": ["Au Poste de Secours"],
+ "pois_note": "read 2026-12-26 on the live map (#837): a restaurant or bar, but the app shows the name as \"Ski patrol\" in other languages, so someone hurt could go there",
  "name": "Espace Diamant",
  "region": "Savoie, France",
  "tz": "Europe/Paris",

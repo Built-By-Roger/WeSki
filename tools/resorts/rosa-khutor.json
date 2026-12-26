@@ -1,5 +1,7 @@
 {
  "id": "rosa-khutor",
+ "skip_pois": ["Big Family Chalet with Jacuzzi"],
+ "pois_note": "read 2026-12-26 on the live map (#837): an advert for a single holiday rental",
  "name": "Роза Хутор, Rosa Khutor",
  "region": "Krasnodar, RU",
  "tz": "Europe/Moscow",

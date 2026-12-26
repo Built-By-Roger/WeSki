@@ -49,6 +49,8 @@
   "skimap": null,
   "web": "https://www.montgenevre.com"
  },
+ "skip_pois": ["Ancienne Gendarmerie"],
+ "pois_note": "read 2026-12-26 on the live map (#837): a former police station by its own name: nobody finds help there",
  "area_name": "Montgenèvre",
  "area_buffer": 300,
  "terrain_source": "IGN RGE ALTI 1 m (other 100%)",
