@@ -56,5 +56,6 @@
   "1576930829": 3,
   "1576930827": 3
  },
- "keep_live_note": "2026-12-23: pinned at the rating the live map has. A plain rebuild from OpenStreetMap could have shown them easier, and no source allows that (tools/bulk/easier_at_rebuild.py). Take a pin out only with a clear reading of the resort's own map or list."
+ "keep_live_note": "2026-12-23: pinned at the rating the live map has. A plain rebuild from OpenStreetMap could have shown them easier, and no source allows that (tools/bulk/easier_at_rebuild.py). Take a pin out only with a clear reading of the resort's own map or list.",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map 2026-27 (read 2026-12-26); every level is the same or harder on ours. No rescue number found"
 }

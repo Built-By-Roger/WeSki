@@ -58,5 +58,6 @@
   }
  ],
  "lifts_source": "the lift list on the resort's piste map; 13 to 15 on it are projects",
- "signs_note": "Colours as in the resort's key; no red run is drawn as a blue square."
+ "signs_note": "Colours as in the resort's key; no red run is drawn as a blue square.",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (sinaiago.ro, harta-domeniul-schiabil_s-scaled.jpg, read 2026-12-26); every level is the same. The map prints the number of the mountain rescue, see src/emergency.json"
 }

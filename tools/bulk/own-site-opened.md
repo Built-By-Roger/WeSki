@@ -386,3 +386,7 @@ la-norma.com and www.la-norma.com (break the connection), www.lequeyras.com (own
 **Europe, fifteenth group (`full-checks-zj.md`, 2026-12-26): open, maps or lists read:** Les Karellis (www.karellis.com), Cambre d'Aze (www.trio-pyrenees.com), Lofsdalen (www.lofsdalen.com), Ehrwalder Alm (www.almbahn.at), Alpe Lusia (www.alpelusia.it), Goldeck
 (www.sportberg-goldeck.com), Björkliden (bjorkliden.com, images.ohmyhosting.se), Lachtal (www.lachtal.at), Port Ainé (pirineu365.cat), San Domenico (www.san-domenico.com), Schnalstal (www.schnalstal.com), Hauser Kaibling (www.hauser-kaibling.at).
 **No piste map we may use yet:** Zauchensee, Gargellen and Sonnenkopf (Intermaps), Pralognan (PDF files closed), Storlien (connection reset), Kungsberget (its map is on a closed host, only the list is open), Chabanon, Thollon.
+
+**Europe, sixteenth group (`full-checks-zk.md`, 2026-12-26): open, maps or lists read:** Klövsjö (www.skistar.com), Sinaia (sinaiago.ro), Plose (plose.org), Espot and Vallter (pirineu365.cat), Savognin (www.valsurses.ch), Balderschwang (www.skigebiet-balderschwang.de), Le Semnoz (www.semnoz.fr),
+Aillon-Margériaz (reservation.chamberymontagnes.com), Hochzeiger (www.hochzeiger.com), Airolo (www.airolo.ch), Trillevallen (trillevallen.se).
+**No piste map we may use yet:** Gérardmer (its pictures are closed to programs), Sulden (Intermaps), Feldberg (its own map is too small to read).

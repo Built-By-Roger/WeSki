@@ -47,5 +47,19 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "311968711": "Pala del Clot",
+  "711117135": "La Ronda",
+  "311574765": "La Ronda",
+  "548347495": "La Ronda",
+  "548347493": "Barquins",
+  "548344722": "Barquins",
+  "296573920": "Barquins",
+  "311968709": "Enllaç Barquins",
+  "311574768": "Tub de Barquins",
+  "296573924": "Pala dels Bumps",
+  "296573918": "Enllaç Morens"
+ },
+ "way_names_note": "by the numbers and names on the lines on the resort's own piste map for 2026-27 and its list (pirineu365.cat, Mapa-Vallter-2026-27-1.pdf, read 2026-12-26), two readings agree; OpenStreetMap has the blue Jordi Pujol on the red 14 Pala del Clot"
 }
