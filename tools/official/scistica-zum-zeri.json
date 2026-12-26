@@ -1,6 +1,6 @@
 {
- "source": "the resort's own piste map with its legend (nero, rosso, blu), www.zumzeri.net, read 2026-12-24; robots.txt open",
- "fetched": "2026-12-24",
+ "source": "the resort's own piste map (www.zumzeri.net, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "scheme": "colour",
  "partial": "283650351 is red as far as its fork, below that the map does not settle it, and it keeps the red it has. The snowpark, the blue run 1 Campo Scuola left of the carpet and short red links are missing on ours",
  "runs": {},
@@ -16,8 +16,12 @@
   "49049664": 2,
   "49049669": 3,
   "49049670": 2,
-  "957148713": 2
+  "957148713": 2,
+  "283650351": 2,
+  "20283650351": 2
  },
  "way_ratings_note": "read by place on a true plan by two readers, the second blind. 49049391 is red at the top and black below its junction (7 Belvedere); the harder level is for the whole line",
- "changes": []
+ "changes": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every numbered line placed the same way; the lower part of 283650351 is not clear, 49049391 is the red 6 above and the black 7 below",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (www.zumzeri.net, read 2026-12-26); every level is the same. Not on ours: 1 Campo Scuola, the snowpark and two short branches. No rescue number is printed"
 }

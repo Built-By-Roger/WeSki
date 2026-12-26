@@ -10,7 +10,7 @@ current map or run list. A mountain that is only named in a list of claims, or h
 - **146** come first: their levels do not all rest on a source of the resort read since 2026-12-21.
 - **303** come after them: their levels were compared with the resort's own list or map since 2026-12-21, but names, lifts, missing and hidden runs were not.
 
-Of the first 146: **76** are done, **12** could only be done in part, **38** are not possible, **1** waits for the owner, **19** are still to do.
+Of the first 146: **87** are done, **18** could only be done in part, **40** are not possible, **1** waits for the owner, **0** are still to do.
 
 This file is the reference: a mountain gets its result in the last column.
 
@@ -154,25 +154,25 @@ This file is the reference: a mountain gets its result in the last column.
 | 125 | Ski Center Brezovica (`center-brezovica`) | Ferizaj, XK | 0 | 7 | its site answers again, not read yet | not possible: its site is being rebuilt |
 | 126 | 3-5 Pigadia (`3-5-3-5-pigadia`) | Central Macedonia, GR | 0 | 6 | part of its levels read 2026-12-24 | done 2026-12-26, `full-checks-ze.md` |
 | 127 | Ebenalp-Horn (`ebenalp-horn`) | Appenzell Innerrhoden, Switzerland | 0 | 6 |  | done 2026-12-26, `full-checks-ze.md` |
-| 128 | Gålå Alpinsenter (`gala-alpinsenter`) | Innlandet, Norway | 0 | 6 | part of its levels read 2026-12-24 |  |
-| 129 | Skilift Altenberg (`skilift-altenberg`) | Saxony, Germany | 0 | 6 | part of its levels read 2026-12-24 |  |
-| 130 | La Berra (`la-berra`) | Fribourg, Switzerland | 0 | 5 |  |  |
-| 131 | Charmey (`charmey`) | Fribourg, Switzerland | 0 | 4 |  |  |
-| 132 | Ljosland skisenter (`ljosland-skisenter`) | Agder, Norway | 0 | 4 | part of its levels read 2026-12-24 |  |
-| 133 | Lus la Jarjatte (`lus-la-jarjatte`) | Drôme, France | 0 | 4 | part of its levels read 2026-12-24 |  |
-| 134 | Nowa Osada (`nowa-osada`) | Silesian Voivodeship, Poland | 0 | 4 | part of its levels read 2026-12-24 |  |
-| 135 | Pontechianale (`pontechianale`) | Cuneo, Italy | 0 | 4 | part of its levels read 2026-12-24 |  |
-| 136 | Saint Grée di Viola (`saint-gree-di-viola`) | Cuneo, Italy | 0 | 4 | part of its levels read 2026-12-24 |  |
-| 137 | Stavtjorn Alpin Aksjeselskap (`stavtjorn-alpin-aksjeselskap`) | Rogaland, Norway | 0 | 4 | part of its levels read 2026-12-24 |  |
-| 138 | Thaler Höhe (`thaler-hohe`) | Bavaria, Germany | 0 | 4 | part of its levels read 2026-12-24 |  |
-| 139 | Vernár - Studničky (`vernar-studnicky`) | Presov, Slovakia | 0 | 4 | its site answers again, not read yet |  |
-| 140 | Ski areál Přemyslov (`areal-premyslov`) | Olomouc, Czechia | 0 | 3 | part of its levels read 2026-12-24 |  |
-| 141 | Les Entremonts (`les-entremonts`) | Savoie, France | 0 | 3 | opened, not finished |  |
-| 142 | Oberholz - Farner (`oberholz-farner`) | Saint Gallen, Switzerland | 0 | 3 |  |  |
-| 143 | Area Scistica Zum Zeri (`scistica-zum-zeri`) | Massa-Carrara, Italy | 0 | 3 | part of its levels read 2026-12-24 |  |
-| 144 | Rein in Taufers - Riva di Tures, Rein in Taufers, Riva di Tures (`rein-in-taufers-riva-di-tures-rein-in-ta`) | Bolzano/Bozen, Italy | 0 | 2 | part of its levels read 2026-12-24 |  |
-| 145 | Saint George (`saint-george`) | Vaud, Switzerland | 0 | 2 |  |  |
-| 146 | Solheisen (`solheisen`) | Viken, Norway | 0 | 2 | part of its levels read 2026-12-24 |  |
+| 128 | Gålå Alpinsenter (`gala-alpinsenter`) | Innlandet, Norway | 0 | 6 | part of its levels read 2026-12-24 | done 2026-12-26, `full-checks-zf.md` |
+| 129 | Skilift Altenberg (`skilift-altenberg`) | Saxony, Germany | 0 | 6 | part of its levels read 2026-12-24 | done 2026-12-26, `full-checks-zf.md` |
+| 130 | La Berra (`la-berra`) | Fribourg, Switzerland | 0 | 5 |  | done 2026-12-26, `full-checks-zf.md` |
+| 131 | Charmey (`charmey`) | Fribourg, Switzerland | 0 | 4 |  | done 2026-12-26, `full-checks-zf.md` |
+| 132 | Ljosland skisenter (`ljosland-skisenter`) | Agder, Norway | 0 | 4 | part of its levels read 2026-12-24 | done 2026-12-26, `full-checks-zf.md` |
+| 133 | Lus la Jarjatte (`lus-la-jarjatte`) | Drôme, France | 0 | 4 | part of its levels read 2026-12-24 | partly 2026-12-26, `full-checks-zf.md` |
+| 134 | Nowa Osada (`nowa-osada`) | Silesian Voivodeship, Poland | 0 | 4 | part of its levels read 2026-12-24 | done 2026-12-26, `full-checks-zf.md` |
+| 135 | Pontechianale (`pontechianale`) | Cuneo, Italy | 0 | 4 | part of its levels read 2026-12-24 | partly 2026-12-26, `full-checks-zf.md` |
+| 136 | Saint Grée di Viola (`saint-gree-di-viola`) | Cuneo, Italy | 0 | 4 | part of its levels read 2026-12-24 | partly 2026-12-26, `full-checks-zf.md` |
+| 137 | Stavtjorn Alpin Aksjeselskap (`stavtjorn-alpin-aksjeselskap`) | Rogaland, Norway | 0 | 4 | part of its levels read 2026-12-24 | done 2026-12-26, `full-checks-zf.md` |
+| 138 | Thaler Höhe (`thaler-hohe`) | Bavaria, Germany | 0 | 4 | part of its levels read 2026-12-24 | done 2026-12-26, `full-checks-zf.md` |
+| 139 | Vernár - Studničky (`vernar-studnicky`) | Presov, Slovakia | 0 | 4 | its site answers again, not read yet | not possible: its site has no map or list of runs |
+| 140 | Ski areál Přemyslov (`areal-premyslov`) | Olomouc, Czechia | 0 | 3 | part of its levels read 2026-12-24 | partly 2026-12-26, `full-checks-zf.md` |
+| 141 | Les Entremonts (`les-entremonts`) | Savoie, France | 0 | 3 | opened, not finished | done 2026-12-26, `full-checks-zf.md` |
+| 142 | Oberholz - Farner (`oberholz-farner`) | Saint Gallen, Switzerland | 0 | 3 |  | partly 2026-12-26, `full-checks-zf.md` |
+| 143 | Area Scistica Zum Zeri (`scistica-zum-zeri`) | Massa-Carrara, Italy | 0 | 3 | part of its levels read 2026-12-24 | done 2026-12-26, `full-checks-zf.md` |
+| 144 | Rein in Taufers - Riva di Tures, Rein in Taufers, Riva di Tures (`rein-in-taufers-riva-di-tures-rein-in-ta`) | Bolzano/Bozen, Italy | 0 | 2 | part of its levels read 2026-12-24 | partly 2026-12-26, `full-checks-zf.md` |
+| 145 | Saint George (`saint-george`) | Vaud, Switzerland | 0 | 2 |  | not possible: its site is closed to us (robots.txt) |
+| 146 | Solheisen (`solheisen`) | Viken, Norway | 0 | 2 | part of its levels read 2026-12-24 | done 2026-12-26, `full-checks-zf.md` |
 
 ## After them (303)
 

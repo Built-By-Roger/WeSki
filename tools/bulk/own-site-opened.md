@@ -361,3 +361,8 @@ Leysin (leysin.ch, tlml.ch), Liptovská Teplička (skiteplicka.eu), Hornindal (h
 **Europe, tenth group (`full-checks-ze.md`, 2026-12-26): open, maps or lists read:** TschentenAlp and Visperterminen (infosnow.ch, www.heidadorf.ch), Kunčice (skikuncice.cz), Ådneram (www.aadneram-skitrekk.no, map on
 static1.squarespace.com), Rothwald (www.rothwald.ch), 3-5 Pigadia (35pigadia.com), Ebenalp (www.ebenalp.ch). **Without a readable map or list:** Sirdal (address for sale), Brezovica (site being rebuilt). **Not opened:**
 Elatohori and Raggal (certificate not valid).
+
+**Europe, eleventh group (`full-checks-zf.md`, 2026-12-26): open, maps or lists read:** Gålå (www.gala-alpin.no), Altenberg (www.erlebnisberg-altenberg.de), La Berra and Charmey (infosnow.ch), Ljosland (ljoslandinfo.no), Nowa
+Osada (nowaosada.pl), Stavtjørn (stavtjornalpin.no), Thaler Höhe (www.thaler-hoehe.de), Les Entremonts (www.entremonts.fr), Zum Zeri (www.zumzeri.net), Solheisen (hemsedal.com). **Only text, a list or part of a map:** Lus-la-Jarjatte
+(www.lesstationsdeladrome.fr), Pontechianale (pontechianalesci.it), Saint Grée (stgree.net), Přemyslov (skipremyslov.cz), Oberholz (infosnow.ch), Rein (www.ahrntal.com), Vernár (www.vernar-studnicky.sk). **Closed to us:** Saint-George
+(www.stgeorge.ch). The infosnow.ch maps of nine more Swiss mountains were opened once each for a rescue number.

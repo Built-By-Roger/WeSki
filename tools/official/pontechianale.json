@@ -1,19 +1,19 @@
 {
- "source": "the ski area's own page pontechianalesci.it: the high area has only red, black and freeride runs, the one blue run (2) is at Pineta, read 2026-12-24; robots.txt open",
- "fetched": "2026-12-24",
+ "source": "the ski area's own pages (pontechianalesci.it, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "scheme": "colour",
  "partial": "only the two runs named here; the page has no map we could read, so the runs could not be told apart",
  "runs": {},
  "way_ratings": {
   "768080996": 2,
   "768080995": 2,
-  "768080994": 1
+  "768080994": 2
  },
  "way_ratings_note": "both leave the top of Sciovia Conce in the high area, where the resort has no blue run",
  "unconfirmed": {
   "768080996": "at least red by the text, which run it is was not read",
   "768080995": "at least red by the text, which run it is was not read",
-  "768080994": "steep for its colour (27.1 degrees over 30 m on our terrain); the resort's own site gives no level for it"
+  "768080994": "27 degrees over its steepest 30 m; the resort has one blue run at Pineta and we show two there, the flatter one (768080993) keeps the blue"
  },
  "changes": [
   {
@@ -33,6 +33,21 @@
    "source": "the ski area's own page pontechianalesci.it: the high area has only red, black and freeride runs, the one blue run (2) is at Pineta",
    "date": "2026-12-24",
    "method": "by the text, one reader, as a guess"
+  },
+  {
+   "run": "steeper slope beside the lift Pineta",
+   "way": 768080994,
+   "from": 1,
+   "to": 2,
+   "source": "the ski area's own pages (pontechianalesci.it, read 2026-12-26): one blue run (2) at Pineta",
+   "date": "2026-12-26",
+   "method": "by the text and the steepness (27 degrees), as a guess; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
   }
- ]
+ ],
+ "full_check": "2026-12-26: checked in part, against the ski area's own pages (pontechianalesci.it, read 2026-12-26), text without a map"
 }
