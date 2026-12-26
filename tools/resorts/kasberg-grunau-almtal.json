@@ -42,5 +42,9 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "drop_ways": {
+  "51707247": "a small black loop at the valley end of Madlries-Abfahrt: neither drawn on nor in the list of the resort's own piste map 2026/27 and its list (kasberg.at, pistenplan-kasberg-2027.jpg, read 2026-12-26), found so by two readers",
+  "1084716945": "a small black loop at the valley end of Madlries-Abfahrt: neither drawn on nor in the list of the resort's own piste map 2026/27 and its list (kasberg.at, pistenplan-kasberg-2027.jpg, read 2026-12-26), found so by two readers"
  }
 }

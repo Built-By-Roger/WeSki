@@ -2,16 +2,19 @@
  "id": "buffaure-ciampac",
  "name": "Buffaure - Ciampac",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": null,
-  "url": null,
+  "source": "Val di Fassa Lift (the consortium of the Val di Fassa lift companies, www.valdifassalift.it/it/inverno/gli-impianti-sciistici-di-risalita, tab 'Piste in Val di Fassa', read 2026-12-22, season 2026-27): every piste of the Pozza - Buffaure and Alba - Ciampac areas with number, name, length and colour;",
+  "url": "https://www.valdifassalift.it/images/public/cms/files/cod_0470722366.pdf",
   "skimap_area": "4231",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-26"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "Val di Fassa Lift (the consortium of the Val di Fassa lift companies, www.valdifassalift.it/it/inverno/gli-impianti-sciistici-di-risalita, tab 'Piste in Val di Fassa', read 2026-12-22, season 2026-27): every piste of the Pozza - Buffaure and Alba - Ciampac areas with number, name, length and colour;",
+  "fetched": "2026-12-22"
+ },
  "osm": {
   "built": "2026-12-13"
  },
@@ -23,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zl.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

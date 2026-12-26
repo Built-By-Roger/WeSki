@@ -13,12 +13,35 @@
   "5 - Gabi": 1,
   "6 - Sonnboden": 1,
   "6a - Hochmahd": 1,
-  "6b - Ehlers Stich": 1,
+  "6b - Zufahrt Hochsonnlift": 1,
   "Familienabfahrt": 2,
-  "Gabi": 1
+  "Gabi": 1,
+  "1b - Manni Pranger Piste": 2
  },
  "scheme": "colour",
  "unconfirmed": {
   "1468588720": "the resort's list (www.bergeralm.net/pisten-und-mehr/) names Funslope 8 under its own heading 'Funslope & Funcross', without a level (2026-12-24)"
- }
+ },
+ "way_ratings": {
+  "1577873385": 4
+ },
+ "way_ratings_note": "1577873385, Skiroute 5: a red dashed line with a diamond marked S on the resort's own piste map 2025/26 and its list (www.bergeralm.net, read 2026-12-26), unlike the pistes: a ski route",
+ "changes": [
+  {
+   "run": "Skiroute 5",
+   "way": "1577873385",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own piste map 2025/26 and its list (www.bergeralm.net, read 2026-12-26): a dashed line with a diamond marked S",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; made harder",
+   "second_read": {
+    "to": 3,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 647901126, 22717690 and 22717688 are not on the map; 1577873385 is drawn as a dashed route; 1b and 6a placed the same way",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map 2025/26 and its list (www.bergeralm.net, read 2026-12-26); every level is the same or harder on ours. Hidden: Skiroute Manni Pranger and 3b - Buckelpiste. 1552520693, a 104 m link, was not found either and stays shown as not listed. Not on ours: the blue line beside 2 to the top of Steinboden. The number of the piste rescue is in src/emergency.json"
 }

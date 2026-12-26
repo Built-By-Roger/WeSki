@@ -1149,7 +1149,12 @@
   },
   "bergeralm": {
    "country": "AT",
-   "checked": "2026-12-13"
+   "phone": "+43 664 6144341",
+   "tel": "+436646144341",
+   "label": "Ski patrol",
+   "source": "https://www.bergeralm.net/pisten-und-mehr/",
+   "source_note": "the resort's own page, read 2026-12-26 18:41 UTC: Leisten Sie Erste Hilfe, sichern Sie die Unfallstelle ab und verständigen Sie die Pistenrettung unter +43 664 6144341",
+   "checked": "2026-12-26"
   },
   "berkshire-east": {
    "country": "US",
@@ -2750,7 +2755,12 @@
   },
   "hinterstoder": {
    "country": "AT",
-   "checked": "2026-12-13"
+   "phone": "+43 7564 5275",
+   "tel": "+4375645275",
+   "label": "Ski patrol",
+   "source": "https://skisport.com/fileadmin/user_upload/HiWu/Winterfolder_26_27.pdf",
+   "source_note": "the resort's own winter folder 2026/27, read 2026-12-26 18:41 UTC: Pisten- und Rettungsdienst / Meldestellen: Kassa, Bahn- und Schleppliftstationen! +43(0)7564/5275",
+   "checked": "2026-12-26"
   },
   "hintertuxer-gletscher": {
    "country": "AT",

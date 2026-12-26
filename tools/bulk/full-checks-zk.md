@@ -35,6 +35,7 @@ What it means for the trips, level by level:
   8 trips of a green skier have 41 m more red: they follow Lass itself instead of cutting across it on the walk. The same ground, 17 m less on foot, a little faster.
 - Aillon-Margériaz: 10 trips of a green skier from the top of Le Golet have 360 or 402 m of red, before none: Mur du Golet, the only piste the resort draws from there (steepest 30 m 23 degrees). Before, they were sent along the footpath. 6 trips for red and up are over 5 minutes longer
   (from Le Golet to the top of La Bergerie 27 minutes instead of 21, with 100 m on foot instead of 110).
+  The resort itself offers no green or blue way down from the top of Le Golet: only the red Mur du Golet starts there.
 - Plose, Espot, Vallter and Trillevallen: no trip changes.
 
 Rescue numbers, read on 2026-12-26 (UTC):
