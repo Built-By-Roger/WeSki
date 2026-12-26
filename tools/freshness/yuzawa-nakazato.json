@@ -4,16 +4,16 @@
  "trail_map": {
   "season": null,
   "year": null,
-  "source": "resort map (skimap.org)",
-  "url": null,
+  "source": "the resort's own 2027 course map and course list",
+  "url": "https://www.yuzawa-nakazato.com/cms/wp-content/themes/nakazato/images/course-map-2027.jpg",
   "skimap_area": "1549",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "resort map (skimap.org)",
-  "fetched": "2026-12-15"
+  "source": "Yuzawa Nakazato 2027 course map (yuzawa-nakazato.com/winter/gerende/course/), legend green beginner, blue intermediate, black advanced, compared run by run 2026-12-23: all agree; the unnamed lines are the Skyline, Extreme, Challenge, Training, Smile and Forest courses, each with the level of the map. First read from: resort map (skimap.org)",
+  "fetched": "2026-12-23"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": "gsi"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "#837"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

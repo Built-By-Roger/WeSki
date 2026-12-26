@@ -39,6 +39,7 @@
   "skimap": "3646",
   "web": "https://www.shahdag.az/"
  },
+ "way_names_note": "lifts by their numbers on the resort's own map (www.shahdag.az/az/xizek-xeritesi, file of 2026-12-03, read 2026-12-26), which has no other names; OpenStreetMap: Kanat yolu Şahdağ Otel (1), Kanat yolu Zirvə Otel (3), Kanat yolu uzun - Zirvə Otel (4), Kanat yolu qısa - Zirvə Otel (9), Surface lift (7: the only drag lift in the beginners' area at the Main Plaza)",
  "area_name": "Şahdağ Xizək Kompleksi",
  "area_buffer": 300,
  "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (90 m (Copernicus GLO-90, where GLO-30 is withheld) 100%)",
@@ -47,6 +48,11 @@
   "90m": 100.0
  },
  "way_names": {
+  "1480567549": "7",
+  "448259950": "9",
+  "448257436": "4",
+  "448257712": "3",
+  "448259468": "1",
   "824873008": "Ayşan",
   "631855474": "Kilim",
   "631855475": "Kilim",
