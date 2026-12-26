@@ -36,5 +36,13 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "way_names": {
+  "258775870": "Quadruple Mylène Laroche",
+  "258775866": "Quadruple Laurent Lemaire",
+  "258775873": "Tapis-magique Pente-École Desjardins",
+  "360380368": "Pierre-Ling",
+  "397546853": "Victoriaville"
+ },
+ "way_names_note": "as printed on the resort's own trail map of February 2026 (www.montgleason.ca, file 4x8_CARTE_ILLUSTRATOR_26.jpg, read 2026-12-26); 397546853 was \"2b\", an old name: the map draws it as the upper part of Victoriaville"
 }

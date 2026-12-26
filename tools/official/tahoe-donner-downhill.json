@@ -1,6 +1,6 @@
 {
- "source": "Tahoe Donner downhill conditions page, trail list (tahoedonner.com), compared run by run 2026-12-23: 17 runs with a level in words; all agree. First read from: resort's own piste map (skimap.org), read by hand, 2026-12-15",
- "fetched": "2026-12-23",
+ "source": "the resort's own trail map 2026/27 (www.tahoedonner.com, file 2026-27-DH-Trail-Map-v3.pdf, read 2026-12-26); and its conditions page, 17 runs with a level in words, read the same day",
+ "fetched": "2026-12-26",
  "runs": {
   "Backslide": 2,
   "Christie Bowl": 1,
@@ -20,5 +20,7 @@
   "Vista": 1,
   "Walt's": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with map and list; all 17 levels are the same. Printed there and not on ours: the Mini Size and Bite Size Terrain Parks and the slow zones. The Magic Carpet and the Learning Center Conveyor are reserved for the ski school",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every line placed the same way, Leary's Laugh, Walt's and Snowbird as probable; every level the same"
 }

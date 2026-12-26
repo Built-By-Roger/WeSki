@@ -45,9 +45,29 @@
   "Trillum": "Trillium"
  },
  "way_names": {
-  "1252352831": "Thistle Terrain Park"
+  "1252352831": "Thistle Terrain Park",
+  "1249475101": "Chickory",
+  "1249475102": "Creeping Myrtle",
+  "1252352829": "Trillium"
  },
  "way_names_note": {
   "1252352831": "in OpenStreetMap a backcountry line without a name; the resort's trail map draws it as terrain park M Thistle Terrain Park, read 2026-12-26, two readings agree"
- }
+ },
+ "way_tags": {
+  "256914707": {
+   "aerialway:occupancy": "3"
+  },
+  "256914706": {
+   "aerialway:occupancy": "4",
+   "aerialway:detachable": "yes"
+  },
+  "256914704": {
+   "aerialway:occupancy": "4",
+   "aerialway:detachable": "yes"
+  },
+  "1252352822": {
+   "aerialway:occupancy": "3"
+  }
+ },
+ "way_tags_note": "seats and high-speed lifts as in the key of the resort's own trail map of 2023 (skibittersweet.com, read 2026-12-26)"
 }

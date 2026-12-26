@@ -1,21 +1,28 @@
 {
- "source": "Mount Peter trail map 2026",
- "fetched": "2026-12-14",
+ "source": "the resort's own trail map 2027 (mtpeter.com, file mtpeter_trailmap_2027_web, made December 2026, read 2026-12-26); and its snow report with a level for each run (read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Cedar Lane": 1,
   "Deer Run": 0,
-  "Devils Tail": 2,
+  "Devil's Tail": 2,
   "Dynamite": 2,
   "Lower Rim Run": 0,
-  "Lower St. Petes": 1,
+  "Lower St. Pete's": 1,
   "Outback": 1,
   "Pitch Fork": 2,
   "River Bottom": 1,
-  "Snow Fields": 0,
+  "Snowfields": 0,
   "St. Pete's": 1,
   "Upper Rim Run": 0,
   "Valley View": 0,
-  "Wild West": 2
+  "Wild West": 2,
+  "Snowbasin": 0
  },
- "blue_black": []
+ "blue_black": [],
+ "way_ratings": {
+  "910582523": 1
+ },
+ "way_ratings_note": "910582523 is the right leg of Cedar Lane, to St. Pete's, blue on the map. 910582514, the piece after the end of Outback beside Valley View Carpet, is not clearly any run of the map and stays blue as it was",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every line placed the same way, Snowbasin and Valley View as probable; every level the same. The map draws Basin Carpet beside Valley View Carpet, ours has it farther out: the name is not certain",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with map and snow report; all levels are the same. Printed there and not on ours: Highpoint Carpet, Kinder Carpet and the terrain park on Deer Run"
 }

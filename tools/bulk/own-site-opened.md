@@ -331,3 +331,10 @@ refusal, and the map picture stands on static.wixstatic.com, which refuses us to
 **Mount Timothy (`mount-timothy`), Ski Chantecler (`chantecler`), Alpental (`alpental`), Canaan Valley (`canaan-valley-west-virginia-231b2f`), Wolf Creek (`wolf-creek`), Granite Peak
 (`granite-peak`), Pebble Creek (`pebble-creek`), Kelly Canyon (`kelly-canyon`) (2026-12-26): open.** Maps and pages read. The run list on the mountain report of the Summit at
 Snoqualmie (Alpental) loads by script.
+
+**The part after that (`full-checks-p.md`, 2026-12-26): open, maps or lists read:** Woods Valley, Soda Springs, Mont Gleason (www.montgleason.ca), Bittersweet, Ski Brule, King Pine
+(www.kingpine.com), Tahoe Donner, Nashoba Valley, Wild Mountain (www.wildmountain.com), Detroit Mountain, Hockley Valley, Mount Peter (mtpeter.com: addresses with "?" are closed,
+crawl-delay 3).
+
+**Not opened or without a map for us (2026-12-26), nothing worked around:** Andes Tower Hills (`andes-tower-hills`): its pages open, its map is only on static.wixstatic.com, which refuses us.
+Granite Gorge (`granite-gorge`): granitegorge.com answers with an open robots.txt, but the connection to www.granitegorge.com fails before its robots.txt can be read, so no page was opened.
