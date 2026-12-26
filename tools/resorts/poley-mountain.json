@@ -36,5 +36,11 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "way_tags": {
+  "321221893": {
+   "piste:grooming": "no"
+  }
+ },
+ "way_tags_note": "321221893: OpenStreetMap calls it backcountry, without a name; Poley's own trail map (Poley_Mountain_Trail_Map.pdf on www.poleymountain.com) draws this link with an arrow from Lem's Lane to Fanny just below Lloyd's Glades, read 2026-12-26, two readings agree"
 }

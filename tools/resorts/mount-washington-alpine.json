@@ -106,10 +106,12 @@
   "66344936": "Upper Exhibition",
   "66344941": "Lower Exhibition",
   "66344960": "Lower Tyee",
-  "1448121213": "Sun Road"
+  "1448121213": "Sun Road",
+  "1466664366": "Upper Tyee"
  },
  "rebuild_note": "2026-12-23: one join (Billabong) in links for the next rebuild; the map is not rebuilt yet (tools/bulk/join-review.md)",
  "drop_ways": {
   "66339693": "Tube Carpet: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
- }
+ },
+ "way_names_note": "1466664366: Upper Tyee by place on alpine-2025-trail-map.pdf (between Upper Westerley and Eagle, down to Berries), 2026-12-26, two readings agree"
 }

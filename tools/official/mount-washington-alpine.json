@@ -105,11 +105,10 @@
  ],
  "runs_note": "Outback runs read from the trail map's Outback inset on 2026-12-22. 'Lower West Bull' is the map's West Bull (blue square); OpenStreetMap's black Upper West Bull above it is not drawn on the map and keeps its own rating. Read again at 900 dpi on 2026-12-23 by two readers, one of them blind: Boomerang, Billabong, Hot Shots and Tailings have two black diamonds, printed one over the other so that they look like one at a smaller size; the reading of 2026-12-22 (one diamond) was wrong",
  "left_untraced": [
-  "Upper Tyee",
   "Easy Acres",
   "Boom Front"
  ],
- "left_untraced_note": "Not drawn yet (checked 2026-12-22): Upper Tyee (black, from below Eagle down to Lower Tyee; OpenStreetMap has only the lower part), Boom Front (black, from the top of the Boomerang chair down the front side), and Easy Acres (the green beginner area with its three carpets)",
+ "left_untraced_note": "Not drawn yet (checked 2026-12-22): Boom Front (black, from the top of the Boomerang chair down the front side), and Easy Acres (the green beginner area with its three carpets). 2026-12-26: Upper Tyee is shown again (way 1466664366, called backcountry without a name in OpenStreetMap); the map draws its line from about the height of Hawk Express's top, across Berries; the open slope above has no line of its own. Below Berries it is still not drawn",
  "way_ratings": {
   "1448121213": 1,
   "1357138167": 2,

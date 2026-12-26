@@ -17,7 +17,8 @@
   "Trillium": 1,
   "Sequoia": 2,
   "Hawthorne": 3,
-  "Wild Rose": 3
+  "Wild Rose": 3,
+  "Thistle Terrain Park": 1
  },
  "blue_black": [],
  "kept_harder": {
@@ -25,7 +26,7 @@
   "Wild Rose": "Two diamonds in the snow report, one on the map: two.",
   "Sassafras": "Green in the snow report, blue on the map: blue."
  },
- "open_note": "The unnamed way 1252352831 runs where the map has the Thistle terrain park (blue in the snow report); it stays black until that is certain. Choke Cherry (two diamonds in the report), Juniper and Birch are not on ours.",
+ "open_note": "The unnamed way 1252352831 is the Thistle Terrain Park (blue in the snow report): settled on 2026-12-26 by two readings of the resort's map. Choke Cherry (two diamonds in the report), Juniper and Birch are not on ours.",
  "changes": [
   {
    "run": "Poison Ivy",
@@ -35,5 +36,6 @@
    "date": "2026-12-22",
    "method": "typed list, one run of that name; the map shows it only as a terrain park"
   }
- ]
+ ],
+ "runs_note": "Thistle Terrain Park: the resort's snow report (skibittersweet.com/snow-report/) lists THISTLE - TERRAIN PARK as intermediate, read 2026-12-26"
 }

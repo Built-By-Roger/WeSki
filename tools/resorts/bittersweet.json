@@ -43,5 +43,11 @@
   "Chickdry": "Chickory",
   "Cripeeng Myrtle": "Creeping Myrtle",
   "Trillum": "Trillium"
+ },
+ "way_names": {
+  "1252352831": "Thistle Terrain Park"
+ },
+ "way_names_note": {
+  "1252352831": "in OpenStreetMap a backcountry line without a name; the resort's trail map draws it as terrain park M Thistle Terrain Park, read 2026-12-26, two readings agree"
  }
 }

@@ -22,6 +22,65 @@ the plan, so a line beside a run at another height can count as joined. Position
 
 Not to be touched here, because another session works on them: Marbachegg and Whitefish (marked *).
 
+## Results, North America
+
+All 130 runs gone through on 2026-12-26: 4 come back, 126 stay hidden. "Two readings agree": my reading and a second reader who got the
+map and a plan with lettered lines, without names, levels or my answer, after two named lifts were found on both.
+
+| Mountain | Piece, way | Result and why |
+| --- | --- | --- |
+| Alpine Valley (`alpine-valley-wisconsin`) | 10, 1455213811 | the map draws one Snowdrift only, which we already show; woods where this line runs |
+| Alta – Snowbird (`alta-snowbird`) | 161, 1038897159 | a second short branch of Exit Gully; Snowbird's map draws one line there |
+| Beaver Mountain (`beaver-mountain`) | 46, 1184001497; 47, 1184001498; 55, 1422867888 | outside the boundary on the resort's map |
+| Beaver Mountain (`beaver-mountain`) | 60, 1184001504 | not drawn on the resort's map |
+| Belleayre Mountain Ski Center (`belleayre-mountain-center`) | 9, 1362769401; 11, 1362769405; 13, 1362769410; 15, 1362769412; 23, 1362769408 | the resort's site refuses automated reading, so there is nothing to compare with |
+| Bittersweet (`bittersweet`) | 7, 1252352831 | **BACK**: Thistle Terrain Park, drawn on the map (park M), blue in the snow report; two readings agree |
+| Black Mountain of Maine (`black-mountain-of-maine`) | 14, 863792947; 15, 863826875; 16, 863826876; 22, 773909735 | not drawn on the resort's map |
+| Black River Basin (`black-river-basin`) | 20, 1283812549 | the lower part of Lost Tarn, drawn green, two readings agree; but it ends on the blue River Guide, and with it today's directions send green skiers over up to 89 m of blue (four trips) where they had none. Stays hidden for that |
+| Bogus Basin Mountain Recreation Area (`bogus-basin-mountain-recreation`) | 9, 1240662334; 81, 1239788716; 85, 1240662333; 91, 1257572594; 108, 1337591800; 126, 1356800544 | the resort's site refuses automated reading, so there is nothing to compare with |
+| Camp Fortune (`camp-fortune`) | 13, 810840496 | not drawn on the 2025 map; woods with signs 'no skiing' |
+| Cascade Mountain (`cascade-mountain`) | 46, 1012592249; 47, 1285374901; 48, 1285374902; 49, 1285374903; 50, 1285374904; 51, 1285374905; 52, 1285374906; 53, 1285374907; 54, 1285374908; 55, 1285374909; 56, 1285374910 | the resort's site refuses automated reading, so there is nothing to compare with |
+| Crested Butte Mountain (`crested-butte-mountain`) | 6, 546374028 | the resort's site refuses automated reading, so there is nothing to compare with |
+| Devil's Head (`devil-s-head`) | 23, 1301655762; 24, 1301655763; 27, 1301655764 | the resort's map marks this place 'Future lift and 5 runs': not open |
+| Grand Targhee (`grand-targhee`) | 31, 1286452784; 33, 1286452788 | not drawn on the 2026-27 map; the second reader says no too (31: only a boot track to a gate nearby) |
+| Grand Targhee (`grand-targhee`) | 35, 327520468; 93, 1281052592 | not drawn on the 2026-27 map |
+| Jackson Hole (`jackson-hole`) | 51, 1293308186 | **BACK**: the blue arrowed link from Grand across to Laramie, without a name; two readings agree |
+| Magic Mountain (`magic-mountain`) | 22, 231019375; 23, 231019379; 29, 231022964; 30, 231022965; 31, 231022966; 40, 231027417; 42, 231027906; 45, 231035288; 47, 231035431 | the resort's map stands on a host that refuses automated reading |
+| Mont Ripley (`mont-ripley`) | 2, 997586600 | open snow between the names Husky Bowl and The Chute and the start of Bypass; the second reader finds nothing drawn |
+| Mount Bohemia (`mount-bohemia`) | 46, 1450796261; 111, 564158173; 133, 1305152621 | nothing drawn that matches |
+| Mount Sunapee (`mount-sunapee`) | 29, 1507399546 | the resort's site refuses automated reading, so there is nothing to compare with |
+| Mount Washington Alpine (`mount-washington-alpine`) | 57, 66344973 | no line; only the area name West Basin above it |
+| Mount Washington Alpine (`mount-washington-alpine`) | 59, 66344981; 63, 769199965; 65, 769199969; 103, 1562608191; 104, 1562608192; 105, 1562608193; 117, 66362542; 140, 769199966; 151, 1562608181; 156, 1562608188 | no line on the map that matches |
+| Mount Washington Alpine (`mount-washington-alpine`) | 79, 1376351221 | only its southern part can be the unnamed black line above Gold Digger and Paydirt; nothing is drawn north of Paydirt |
+| Mount Washington Alpine (`mount-washington-alpine`) | 100, 1562608186 | beside or in the area the map marks permanently closed |
+| Mount Washington Alpine (`mount-washington-alpine`) | 101, 1562608187 | may be the lower half of Copper (double black), but the map prints a permanently closed area right beside it and draws one line where OpenStreetMap has two: a mistake would be dangerous |
+| Mount Washington Alpine (`mount-washington-alpine`) | 102, 1562608189 | may be lower Billabong, but the map's line bends towards the lift and this one away from it |
+| Mount Washington Alpine (`mount-washington-alpine`) | 152, 1562608182 | the map ends Crikey about where this begins; the second reader cannot tell |
+| Mount Washington Alpine (`mount-washington-alpine`) | 154, 1562608184 | may be the foot of Boomerang, but the map keeps to the other side of the lift |
+| Mount Washington Alpine (`mount-washington-alpine`) | 178, 1466664366 | **BACK**: Upper Tyee, one black diamond, between Upper Westerley and Eagle down to Berries; two readings agree. The open slope above the drawn line has no line of its own |
+| Mt. Baker (`mt-baker`) | 23, 386882330; 27, 386884034; 30, 386884403 | not drawn on the resort's map |
+| Mt. Baker (`mt-baker`) | 31, 386884419; 33, 386884508; 34, 386884581 | outside the boundary on the resort's map |
+| Mt. Hood Meadows (`mt-hood-meadows`) | 82, 1148553040; 133, 1378188226 | the resort's map and list could not be read |
+| Nakiska (`nakiska`) | 8, 1325579196 | not drawn on the resort's map, side valley |
+| Palisades Tahoe (`palisades-tahoe`) | 214, 1579948256 | the run-out of Lower 40 Gully: the map of October 2025 gives the gully a name and a sign, no line to this place |
+| Panorama Mountain (`panorama-mountain`) | 94, 777349956 | the map draws two branches in Cliff Glades, OpenStreetMap three; the two readings differ on which is meant |
+| Park City (`park-city`) | 226, 777199432 | the resort's site refuses automated reading, so there is nothing to compare with |
+| Poley Mountain (`poley-mountain`) | 39, 321221893 | **BACK**: the lower of the two white arrowed links from Lem's Lane to Fanny; no name and no level on the map, so shown black with the guess mark; two readings agree |
+| Red Mountain (`red-mountain`) | 80, 876354334 | the tail of a cat-skiing run on Mount Kirkup, no lift reaches it |
+| Revelstoke Mountain (`revelstoke-mountain`) | 72, 1317062101; 73, 1317062102 | not drawn on the resort's map |
+| Revelstoke Mountain (`revelstoke-mountain`) | 78, 1317761505; 79, 1317761506; 80, 1317761507; 81, 1317761508; 82, 1317761509; 83, 1317761510; 84, 1317761514; 85, 1317761515; 86, 1317761516; 87, 1317761517; 88, 1317761518; 89, 1317761519; 90, 1317761521; 92, 1317761523; 112, 1317761511; 113, 1317761512 | far outside the ski area boundary on the resort's map |
+| Silver Mountain (`silver-mountain`) | 64, 1342579267; 65, 1342579268; 66, 1342579269; 67, 1342579270 | open bowl, the map draws only the runs we show |
+| Stevens Pass (`stevens-pass`) | 5, 386648023; 40, 386641790; 91, 1351148567; 111, 1386907394 | the resort's site refuses automated reading, so there is nothing to compare with |
+| Stowe (`stowe`) | 74, 1025559968 | the resort's site refuses automated reading, so there is nothing to compare with |
+| Sugarloaf (`sugarloaf`) | 67, 1510206176 | a flat step of 27 m between Golden Road and Hell's Gate; the resort's site was not opened |
+| Sun Valley - Bald Mountain (`sun-valley-bald-mountain`) | 145, 342092638 | not drawn on the resort's map |
+| Sundance (`sundance`) | 19, 769441055 | nothing drawn under Red's Lift on the 2026-27 map |
+| Sunday River (`sunday-river`) | 123, 1259470011 | leads behind Merrill Hill, ends 950 m from any run; the resort's interactive map could not be compared |
+| Tamarack (`tamarack`) | 72, 1356309570 | no line drawn |
+| Three Summits (`three-summits`) | 77, 464464856 | scattered trees beside Free Fall, no name or sign; the second reader says no too |
+| Whistler Blackcomb (`whistler-blackcomb`) | 621, 1167250470; 640, 1167611275; 650, 1167657613; 662, 1167852428; 677, 1168161545; 693, 1168308424 | the resort's site refuses automated reading, so there is nothing to compare with |
+| Whitefish Mountain (`whitefish-mountain`) | 7, 1308860497 | another session works on this mountain |
+
 ## Joined at both ends, over 150 m
 
 ### North America
