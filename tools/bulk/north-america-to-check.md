@@ -7,7 +7,7 @@ lifts, missing and hidden runs compared with the resort's own current map or run
 - **275** have had a full check.
 - **54** are left out, with the reason below.
 - **101** were to do when this was counted, the biggest first. This file is the reference: a mountain gets its result in the last column.
-- Of these 101: **20** are done, **10** are not possible, **3** are skipped or could only be done in part, **68** are left.
+- Of these 101: **31** are done, **11** are not possible, **4** are skipped or could only be done in part, **55** are left.
 
 ## Left out (54)
 
@@ -52,23 +52,23 @@ lifts, missing and hidden runs compared with the resort's own current map or run
 | 28 | Wild Mountain (`wild-mountain`) | Minnesota, USA | 17 | 9 | done 2026-12-26, `full-checks-p.md` |
 | 29 | Andes Tower Hills (`andes-tower-hills`) | Minnesota, USA | 16 | 5 | partly: its list has names without levels and its map stands on a file host that refuses us, see `full-checks-p.md` |
 | 30 | Detroit Mountain (`detroit-mountain`) | Minnesota, USA | 16 | 4 | done 2026-12-26, `full-checks-p.md` |
-| 31 | Granite Gorge (`granite-gorge`) | New Hampshire, USA | 16 | 4 | not possible for now: the www address of its site cannot be opened safely |
+| 31 | Granite Gorge (`granite-gorge`) | New Hampshire, USA | 16 | 4 | done 2026-12-26, `full-checks-q.md` |
 | 32 | Hockley Valley (`hockley-valley`) | Ontario, Canada | 16 | 4 | done 2026-12-26, `full-checks-p.md` |
 | 33 | Mount Peter (`mount-peter`) | New York, USA | 16 | 6 | done 2026-12-26, `full-checks-p.md` |
-| 34 | Phoenix Mountain (`phoenix-mountain`) | British Columbia, Canada | 16 | 2 |  |
-| 35 | Thunder Ridge (`thunder-ridge`) | New York, USA | 16 | 6 |  |
-| 36 | Titcomb Mountain (`titcomb-mountain`) | Maine, USA | 16 | 3 |  |
-| 37 | Big Bear (`big-bear`) | Pennsylvania, USA | 15 | 6 |  |
-| 38 | Ski Bradford (`bradford`) | Massachusetts, USA | 15 | 9 |  |
-| 39 | Buck Hill (`buck-hill`) | Minnesota, USA | 15 | 12 |  |
-| 40 | Eastlink Park (`eastlink-park`) | Alberta, Canada | 15 | 2 |  |
-| 41 | Fairview Ski Hill (`fairview-hill`) | Alberta, Canada | 15 | 4 |  |
-| 42 | Glen Eden (`glen-eden`) | Ontario, Canada | 15 | 6 |  |
-| 43 | Harper Mountain (`harper-mountain`) | British Columbia, Canada | 15 | 4 |  |
-| 44 | Hickory Ski Center (`hickory-center`) | New York, USA | 15 | 4 |  |
-| 45 | Ski La Tuque (`la-tuque`) | Quebec, Canada | 15 | 3 |  |
+| 34 | Phoenix Mountain (`phoenix-mountain`) | British Columbia, Canada | 16 | 2 | done 2026-12-26, `full-checks-q.md` |
+| 35 | Thunder Ridge (`thunder-ridge`) | New York, USA | 16 | 6 | done 2026-12-26, `full-checks-q.md` |
+| 36 | Titcomb Mountain (`titcomb-mountain`) | Maine, USA | 16 | 3 | done 2026-12-26, `full-checks-q.md` |
+| 37 | Big Bear (`big-bear`) | Pennsylvania, USA | 15 | 6 | done 2026-12-26, `full-checks-q.md` |
+| 38 | Ski Bradford (`bradford`) | Massachusetts, USA | 15 | 9 | done 2026-12-26, `full-checks-q.md` |
+| 39 | Buck Hill (`buck-hill`) | Minnesota, USA | 15 | 12 | done 2026-12-26, `full-checks-q.md` |
+| 40 | Eastlink Park (`eastlink-park`) | Alberta, Canada | 15 | 2 | done 2026-12-26, `full-checks-q.md` |
+| 41 | Fairview Ski Hill (`fairview-hill`) | Alberta, Canada | 15 | 4 | done 2026-12-26, `full-checks-q.md` |
+| 42 | Glen Eden (`glen-eden`) | Ontario, Canada | 15 | 6 | not possible: its site refuses us |
+| 43 | Harper Mountain (`harper-mountain`) | British Columbia, Canada | 15 | 4 | done 2026-12-26, `full-checks-q.md` |
+| 44 | Hickory Ski Center (`hickory-center`) | New York, USA | 15 | 4 | not possible: its site does not open (one address fails, the other is a closed shop page) |
+| 45 | Ski La Tuque (`la-tuque`) | Quebec, Canada | 15 | 3 | done 2026-12-26, `full-checks-q.md` |
 | 46 | Ski Saint-Bruno (`saint-bruno`) | Quebec, Canada | 15 | 7 |  |
-| 47 | Tussey Mountain (`tussey-mountain`) | Pennsylvania, USA | 15 | 4 |  |
+| 47 | Tussey Mountain (`tussey-mountain`) | Pennsylvania, USA | 15 | 4 | partly: names and levels compared with its list, no map to compare the lines, see `full-checks-q.md` |
 | 48 | Willard Mountain (`willard-mountain`) | New York, USA | 15 | 5 |  |
 | 49 | Chicopee (`chicopee`) | Ontario, Canada | 14 | 8 |  |
 | 50 | Cockaigne (`cockaigne`) | New York, USA | 14 | 4 |  |

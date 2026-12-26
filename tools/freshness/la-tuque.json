@@ -2,18 +2,18 @@
  "id": "la-tuque",
  "name": "Ski La Tuque",
  "trail_map": {
-  "season": null,
+  "season": "2025-26",
   "year": 2025,
-  "source": "Ski La Tuque trail map 2025 (skimap 44357)",
-  "url": null,
+  "source": "the hill's own trail map 2025/26 (www.ville.latuque.qc.ca, the town that runs the hill, file carte_piste_-_2025-2026, read 2026-12-26)",
+  "url": "https://www.ville.latuque.qc.ca/upload/ski_lt/carte_piste_-_2025-2026__le__gal_.pdf",
   "skimap_area": "2225",
   "skimap_map": null,
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "Ski La Tuque trail map 2025 (skimap 44357)",
-  "fetched": "2026-12-14"
+  "source": "the hill's own trail map 2025/26 (www.ville.latuque.qc.ca, the town that runs the hill, file carte_piste_-_2025-2026, read 2026-12-26)",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-q.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

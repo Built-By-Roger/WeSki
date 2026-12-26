@@ -2,7 +2,6 @@
  "source": "Fairview's own interactive trail map (skifairview.com/trail-map, typed list of 15 runs with levels, 2026-12-23); 12 of 12 runs agree with it. The rest from: Ski Fairview trail map 2011-17 (skimap 14307)",
  "fetched": "2026-12-23",
  "runs": {
-  "Black Duck Boggie": 0,
   "Dell Delight": 0,
   "Dunvegan Drop": 2,
   "Fairview": 1,
@@ -49,5 +48,6 @@
    "source": "Fairview's own interactive trail map (skifairview.com/trail-map, typed list of 15 runs with levels, 2026-12-23)",
    "date": "2026-12-23"
   }
- ]
+ ],
+ "full_check": "2026-12-26: names, levels and lifts compared with the interactive map (2026-12-23, two readers) and the snow report; every level is the same. On the list and not placed on ours: Golden Meadow (green, the run of the Bunny Tow: our Bunny Hill or the unnamed green piece 896919781), Hines Creek Highway (black, at the T-Bar) and the Terrain Park"
 }

@@ -6,5 +6,7 @@
  "outside_core": {},
  "lift_end": {},
  "uphill": {},
- "doubled": {}
+ "doubled": {
+  "Powerline ~ Powerline": "on purpose (2026-12-26): the hand-drawn piece is the last 100 m of this run, from the bend to the junction of Upper and Lower Stemwinder, as the resort's map draws it (extra_trails, \"piece\"); it goes on where the OpenStreetMap part ends and does not lie on it"
+ }
 }

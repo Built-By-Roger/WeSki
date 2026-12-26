@@ -31,5 +31,21 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
+ },
+ "way_names": {
+  "547309095": "Lover's Lane",
+  "256609670": "Little Thunder Chair"
+ },
+ "way_names_note": "as printed on the resort's own trail map of 2026/27 (thunderridgeski.com/the-mountain/trail-map/, file thunder_ridge_kids_map_2027_web.jpg, read 2026-12-26)",
+ "split_ways_note": "the black Competition starts at the fork; the way from the chair to the fork is the top of Sunset Run (blue): the resort's own trail map of 2026/27 (thunderridgeski.com/the-mountain/trail-map/, file thunder_ridge_kids_map_2027_web.jpg, read 2026-12-26)",
+ "split_ways": {
+  "547309101": [
+   [
+    -73.58171,
+    41.506143
+   ],
+   "Sunset Run",
+   "Competition"
+  ]
  }
 }
