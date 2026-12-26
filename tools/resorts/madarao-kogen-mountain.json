@@ -34,6 +34,11 @@
   "skimap": "1628",
   "web": "https://www.madarao.jp/"
  },
+ "way_names": {
+  "997054353": "Beginner:B",
+  "997054354": "Beginner:A"
+ },
+ "way_names_note": "spelled as on the resort's 2026/27 trail map (OpenStreetMap has Begginer); read 2026-12-26",
  "area_name": "斑尾高原スキー場",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",
