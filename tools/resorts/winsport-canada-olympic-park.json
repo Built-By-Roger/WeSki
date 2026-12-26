@@ -43,6 +43,35 @@
   "Tubing Carpet": "rule: tubing or sledding lift"
  },
  "drop_ways": {
-  "1469627127": "Tubing Carpet: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
+  "1469627127": "Tubing Carpet: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released",
+  "1487780542": "World Cup Mogul Pitch: not open to the public. The winter trail map 2026-27 marks the place High Performance Area - No Public Access and the resort's list of runs does not name it (www.winsport.ca, read 2026-12-26)"
+ },
+ "way_names": {
+  "222949671": "East Main",
+  "173111793": "Legacy Chairlift",
+  "206716836": "Gold Carpet",
+  "206716835": "Silver 1 Carpet",
+  "206716837": "Bronze Carpet",
+  "1469627126": "Silver 2 Carpet"
+ },
+ "way_names_note": "as printed on the resort's own winter trail map 2026-27 and its list of runs (www.winsport.ca, read 2026-12-26)",
+ "split_ways_note": "Alpine Pitch is black above and blue below, cut a little below the change on the map. The upper part of our East Main is the short black line beside the lift; East Main swings wider there: the resort's own winter trail map 2026-27 and its list of runs (www.winsport.ca, read 2026-12-26)",
+ "split_ways": {
+  "222949670": [
+   [
+    -114.214546,
+    51.07873
+   ],
+   "Alpine Pitch",
+   "Alpine Pitch"
+  ],
+  "971527600": [
+   [
+    -114.215618,
+    51.078142
+   ],
+   "",
+   "East Main"
+  ]
  }
 }
