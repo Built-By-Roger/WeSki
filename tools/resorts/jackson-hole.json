@@ -81,9 +81,12 @@
   },
   "1125559595": {
    "aerialway:duration": "5.2"
+  },
+  "1293308186": {
+   "piste:grooming": "no"
   }
  },
- "way_tags_note": "2026-12-24: ride times from the resort's own pages (jacksonhole.com): the Tram 10 minutes; Sweetwater Gondola 2.3 minutes to the middle station and 7.5 to the top, so 5.2 for the upper section.",
+ "way_tags_note": "2026-12-24: ride times from the resort's own pages (jacksonhole.com): the Tram 10 minutes; Sweetwater Gondola 2.3 minutes to the middle station and 7.5 to the top, so 5.2 for the upper section. 2026-12-26: 1293308186, a backcountry line without a name in OpenStreetMap, is the blue arrowed link the resort's 2026-27 trail map draws from Grand across to Laramie; two readings agree.",
  "two_way_lifts": [
   "15778675",
   "1125559595",

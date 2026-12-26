@@ -298,6 +298,9 @@ loads by script and its trail map sits on cms.rideboreal.com, whose robots.txt c
 **Shawnee Mountain (`shawnee-mountain`): bot check since 2026-12-26, do not open.** shawneemt.com answered plain requests early that day (what was read then is used) and stopped
 another session's later with a check for automated readers.
 
+**Poley Mountain (`poley-mountain`): open (2026-12-26).** Its robots.txt names Claude to allow it; an earlier note of ours read that as a refusal. The trail map there
+(Poley_Mountain_Trail_Map.pdf) was opened for one link so far.
+
 **White Pine (`white-pine`), Sky Tavern (`sky-tavern`): open since 2026-12-26.** `hand-check-priority.md` listed both as closed, because their robots.txt names our kind of
 reader. It is the standard file of their website maker: the names stand in one group together with `*`, and the group closes only a few paths. Everything else may be read. A site
 whose robots.txt closes everything to our kind of reader in a group of its own stays closed.

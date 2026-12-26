@@ -17,5 +17,11 @@
   "Super Nova": 1
  },
  "blue_black": [],
- "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (the site's robots.txt names Claude); the ratings stay as they are"
+ "source_check": "2026-12-26: www.poleymountain.com/robots.txt names Claude to allow it (an earlier note read it as a refusal); the resort's own trail map there (Poley_Mountain_Trail_Map.pdf) was opened for one link so far, the ratings are not compared again yet",
+ "way_ratings": {
+  "321221893": 2
+ },
+ "unconfirmed": {
+  "321221893": "link from Lem's Lane to Fanny: drawn on the resort's map without a name or level, read 2026-12-26"
+ }
 }
