@@ -34,5 +34,9 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "way_names": {
+  "1240668504": "Snow Devil"
+ },
+ "way_names_note": "Snow Devil in the resort's trail report (sundownmtn.com), read 2026-12-26"
 }

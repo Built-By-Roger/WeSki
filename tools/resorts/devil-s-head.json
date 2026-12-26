@@ -39,7 +39,22 @@
  },
  "way_names": {
   "256892324": "Chair 4",
-  "256892325": "Chair 4 1/4"
+  "256892325": "Chair 4 1/4",
+  "208286544": "Chair 0",
+  "256892319": "Chair 1",
+  "256892320": "Chair 000",
+  "256892321": "Chair 3"
  },
- "lift_names_source": "the resort's own trail map and lift status (www.devilsheadresort.com), read 2026-12-24"
+ "lift_names_source": "the resort's own trail map and lift status (www.devilsheadresort.com), read 2026-12-24",
+ "split_ways": {
+  "755068677": [
+   [
+    -89.629488,
+    43.42094
+   ],
+   "",
+   "Dante's Cutoff"
+  ]
+ },
+ "split_ways_note": "755068677 Dante's Inferno: blue down to where it crosses The Cauldron, below that the resort's Dante's Cutoff, a terrain park. The first part is meant to be the upper one: check it after the rebuild"
 }

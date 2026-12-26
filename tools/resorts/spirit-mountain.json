@@ -42,6 +42,12 @@
   "Tubing Hill Handle Tow": "rule: tubing or sledding lift"
  },
  "drop_ways": {
-  "1470101407": "Tubing Hill Handle Tow: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
- }
+  "1470101407": "Tubing Hill Handle Tow: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released",
+  "1494790145": "Summit Chair: on neither the resort's lift list nor its trail map"
+ },
+ "way_names": {
+  "1494790146": "Skyhooker",
+  "146915068": "Highline Chair"
+ },
+ "way_names_note": "the resort's current conditions list and trail map (spiritmt.com), read 2026-12-26"
 }

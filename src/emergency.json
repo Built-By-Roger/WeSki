@@ -5777,7 +5777,11 @@
   },
   "spirit-mountain": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "218-624-8536",
+   "tel": "+12186248536",
+   "label": "Patrol direct line",
+   "source": "https://spiritmt.com/wp-content/uploads/2025/12/Map_for_2025-11.png",
+   "checked": "2026-12-26"
   },
   "spitzingsee-tegernsee": {
    "country": "DE",
@@ -5982,7 +5986,11 @@
   },
   "sundown-mountain": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "563-556-6676 ext. 134",
+   "tel": "+15635566676,134",
+   "label": "Patrol direct line",
+   "source": "https://sundownmtn.com/ski-patrol-at-sundown-mountain-resort/",
+   "checked": "2026-12-26"
   },
   "sunne": {
    "country": "SE",
