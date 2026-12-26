@@ -25,6 +25,8 @@ DEM_URL = "/vsicurl/https://copernicus-dem-30m.s3.amazonaws.com/{t}/{t}.tif"
 SKIP_LIFT_TYPES = {"railway"}
 LIVE_STATUSES = {"operating", None}
 STOP_WORDS = {"ski", "resort", "area", "mountain", "mount", "mt", "the", "and", "de", "du", "des", "la", "le", "les", "ski-gebiet", "skigebiet", "snowpark", "station", "stn"}
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "dead_websites.json"), encoding="utf-8") as _f:
+    DEAD_WEBSITES = set(json.load(_f)["hosts"])
 COUNTRY_NAMES = {"USA": "United States", "UK": "United Kingdom"}
 SOUTH_AMERICA = {"AR", "BO", "BR", "CL", "CO", "EC", "GY", "PE", "PY", "SR", "UY", "VE", "FK"}
 
@@ -161,7 +163,7 @@ def area_record(area, lifts, towns):
         "region": place.get("region") or "", "country": place.get("country") or "", "cc": cc,
         "lat": round(centre[1], 3), "lon": round(centre[0], 3), "hasMap": False,
         "flags": [], "sectors": [], "src": {}, "status": area["status"],
-        "website": (area.get("websites") or [None])[0],
+        "website": website_of(area),
     }
     if area["status"] is None:
         rec["flags"].append("status_unknown")
@@ -209,6 +211,11 @@ def best_match(built, records):
 
 def host_of(url):
     return fold(url or "").replace("https://", "").replace("http://", "").replace("www.", "").split("/")[0]
+
+
+def website_of(area):
+    """The first address that still leads to the ski area (dead_websites.json), or None."""
+    return next((w for w in area.get("websites") or [] if host_of(w) not in DEAD_WEBSITES), None)
 
 
 def all_names(rec):
