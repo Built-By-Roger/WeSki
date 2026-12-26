@@ -16,6 +16,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { loopTimer, detachSegments, shuttle, swing, tramRide, stationClashes } from './liftmotion.js';
 import { RideGroups, liftCapacity } from './liftgroups.js';
 import { scheme, cls, runColor, runSym, runName } from './rating.js';
+import { outlineClasses } from './outlines.js';
 import { prepInput, prepTerrain, runRadius, shownAreas, chunkSurface, skirtLayout, pieceIndex, pickLevel, movingPr } from './terrainprep.js';
 import { simplifyRun, simplifyPath3 } from './simplify.js';
 import { borderLoop, borderOffsets, borderPlace, coarseAt, holeBox, surroundZ, seamStrip, smoothstep, FEATHER } from './seam.js';
@@ -868,15 +869,16 @@ diffuseColor.rgb = landColour(diffuseColor.rgb, vec2(vLPos.x + uMapO.x, uMapO.y 
     }
     for (const [c, pos] of Object.entries(faded)) G.add(this.fatLine(pos, scheme(R).colors[+c], 2.4, { order: 4, opacity: 0.45 }));
     // Outlines of wide slopes (OpenStreetMap piste areas): a thin dotted edge in the colour of the run of the same
-    // name, so they never read as a separate run or a glade. Left out when that run is not on the resort's map.
+    // name, or of a harder run in it (src/outlines.js), so they never read as a separate run or a glade. Left out when
+    // that run is not on the resort's map.
     const runOf = new Map();
     for (const t of R.trails) if (t.name && (!runOf.has(t.name) || runOf.get(t.name).hide)) runOf.set(t.name, t);
-    const edges = {};
-    for (const a of R.areas) {
+    const edges = {}, edgeClass = (this.edgeClass ||= outlineClasses(R));
+    R.areas.forEach((a, i) => {
       const t = a.name && runOf.get(a.name);
-      if (t?.hide || (a.name && closed.has('t' + t?.id))) continue;
-      this.segs(a.pts.concat(a.pts.slice(0, 2)), 3.2, (edges[cls(R, t || a)] ||= []));
-    }
+      if (t?.hide || (a.name && closed.has('t' + t?.id))) return;
+      this.segs(a.pts.concat(a.pts.slice(0, 2)), 3.2, (edges[edgeClass[i]] ||= []));
+    });
     for (const [c, pos] of Object.entries(edges)) G.add(this.fatLine(pos, scheme(R).colors[+c], 1.6, { order: 4, dash: [3, 6], opacity: 0.75 }));
     const runs = [this.fatLine(casing, '#ffffff', 5.5, { order: 3 })];
     for (const [key, pos] of Object.entries(byStyle)) {
