@@ -10,7 +10,7 @@ current map or run list. A mountain that is only named in a list of claims, or h
 - **146** come first: their levels do not all rest on a source of the resort read since 2026-12-21.
 - **303** come after them: their levels were compared with the resort's own list or map since 2026-12-21, but names, lifts, missing and hidden runs were not.
 
-Of the first 146: **34** are done, **4** could only be done in part, **13** are not possible, **1** waits for the owner, **94** are still to do.
+Of the first 146: **44** are done, **5** could only be done in part, **15** are not possible, **1** waits for the owner, **81** are still to do.
 
 This file is the reference: a mountain gets its result in the last column.
 
@@ -79,19 +79,19 @@ This file is the reference: a mountain gets its result in the last column.
 | 50 | Bjorli Skisenter (`bjorli-skisenter`) | Innlandet, Norway | 10 | 6 |  | done 2026-12-26, `full-checks-y.md` |
 | 51 | Patscherkofel Ski (`patscherkofel`) | Tyrol, Austria | 10 | 6 | part of its levels read 2026-12-24 | partly 2026-12-26, `full-checks-y.md` |
 | 52 | Saint-Hilaire-du-Touvet (`saint-hilaire-du-touvet`) | Isère, France | 10 | 5 | part of its levels read 2026-12-24 | done 2026-12-24 |
-| 53 | Haldenköpfle (`haldenkopfle`) | Baden-Württemberg, Germany | 9 | 8 |  |  |
-| 54 | Skigebiet Nebelhorn (`nebelhorn`) | Bavaria, Germany | 9 | 7 |  |  |
-| 55 | Sípark Mátraszentistván (`sipark-matraszentistvan`) | Heves, HU | 9 | 7 |  |  |
-| 56 | Vallåsen (Hallandsås) (`vallasen-hallandsas`) | Halland, Sweden | 9 | 7 | part of its levels read 2026-12-24 |  |
-| 57 | Ånnaboda Storstenshöjde (`annaboda-storstenshojde`) | Orebro, Sweden | 9 | 5 |  |  |
-| 58 | Macugnaga - Moro (`macugnaga-moro`) | Verbano-Cusio-Ossola, Italy | 9 | 5 | part of its levels read 2026-12-24 |  |
-| 59 | Axalp (`axalp`) | Bern, Switzerland | 9 | 4 |  |  |
-| 60 | Sogn skisenter (`sogn-skisenter`) | Vestland, Norway | 9 | 4 |  |  |
-| 61 | Słotwiny Arena (`sotwiny-arena`) | Lesser Poland Voivodeship, Poland | 9 | 4 |  |  |
-| 62 | Dolní Morava sport & relax resort (`dolni-morava-sport-relax`) | Pardubice, Czechia | 8 | 10 |  |  |
-| 63 | Herlíkovice (`herlikovice`) | Hradec Králové, Czechia | 8 | 10 |  |  |
-| 64 | Kompleks Pilsko-Jontek (`kompleks-pilsko-jontek`) | Silesian Voivodeship, Poland | 8 | 9 |  |  |
-| 65 | Lackenhof - Ötscher (`lackenhof-otscher`) | Lower Austria, Austria | 8 | 8 |  |  |
+| 53 | Haldenköpfle (`haldenkopfle`) | Baden-Württemberg, Germany | 9 | 8 |  | done 2026-12-26, `full-checks-z.md` |
+| 54 | Skigebiet Nebelhorn (`nebelhorn`) | Bavaria, Germany | 9 | 7 |  | done 2026-12-26, `full-checks-z.md` |
+| 55 | Sípark Mátraszentistván (`sipark-matraszentistvan`) | Heves, HU | 9 | 7 |  | done 2026-12-26, `full-checks-z.md` |
+| 56 | Vallåsen (Hallandsås) (`vallasen-hallandsas`) | Halland, Sweden | 9 | 7 | part of its levels read 2026-12-24 | done 2026-12-26, `full-checks-z.md` |
+| 57 | Ånnaboda Storstenshöjde (`annaboda-storstenshojde`) | Orebro, Sweden | 9 | 5 |  | not possible: no address of the resort's own site |
+| 58 | Macugnaga - Moro (`macugnaga-moro`) | Verbano-Cusio-Ossola, Italy | 9 | 5 | part of its levels read 2026-12-24 | not possible: closed |
+| 59 | Axalp (`axalp`) | Bern, Switzerland | 9 | 4 |  | done 2026-12-26, `full-checks-z.md` |
+| 60 | Sogn skisenter (`sogn-skisenter`) | Vestland, Norway | 9 | 4 |  | done 2026-12-26, `full-checks-z.md` |
+| 61 | Słotwiny Arena (`sotwiny-arena`) | Lesser Poland Voivodeship, Poland | 9 | 4 |  | done 2026-12-26, `full-checks-z.md` |
+| 62 | Dolní Morava sport & relax resort (`dolni-morava-sport-relax`) | Pardubice, Czechia | 8 | 10 |  | done 2026-12-26, `full-checks-z.md` |
+| 63 | Herlíkovice (`herlikovice`) | Hradec Králové, Czechia | 8 | 10 |  | done 2026-12-26, `full-checks-z.md` |
+| 64 | Kompleks Pilsko-Jontek (`kompleks-pilsko-jontek`) | Silesian Voivodeship, Poland | 8 | 9 |  | done 2026-12-26, `full-checks-z.md` |
+| 65 | Lackenhof - Ötscher (`lackenhof-otscher`) | Lower Austria, Austria | 8 | 8 |  | partly 2026-12-26, `full-checks-z.md` |
 | 66 | Mont Saxonnex (`mont-saxonnex`) | Haute-Savoie, France | 8 | 6 | part of its levels read 2026-12-24 |  |
 | 67 | Nad Nádražím - Belveder (`nad-nadrazim-belveder`) | Plzeň, Czechia | 8 | 6 | part of its levels read 2026-12-24 |  |
 | 68 | Saas-Almagell - Furggstalden/Heidbodme (`saas-almagell-furggstalden-heidbodme`) | Valais, Switzerland | 8 | 6 | part of its levels read 2026-12-24 |  |

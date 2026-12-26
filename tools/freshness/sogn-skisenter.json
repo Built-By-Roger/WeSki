@@ -3,17 +3,17 @@
  "name": "Sogn skisenter",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": "resort map (skimap.org)",
-  "url": null,
+  "year": 2016,
+  "source": "the resort's own map with its list (www.sognskisenter.no, page 'kart'; the file is called 'løypekart Sogn_2016', read 2026-12-26)",
+  "url": "https://images.squarespace-cdn.com/content/v1/5a172d9b0100270ad3cf32ef/1612170313092-TNZQATG7PYKR8NR0OCWU/l%C3%B8ypekart+Sogn_2016+U+LOGO.jpg",
   "skimap_area": "14574",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "resort map (skimap.org)",
-  "fetched": "2026-12-15"
+  "source": "the resort's own map with its list (www.sognskisenter.no, page 'kart'; the file is called 'løypekart Sogn_2016', read 2026-12-26)",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-z.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

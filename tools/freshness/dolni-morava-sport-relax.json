@@ -2,18 +2,18 @@
  "id": "dolni-morava-sport-relax",
  "name": "Dolní Morava sport & relax resort",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": "dolnimorava.cz slope table (colour dots read; numbers 1 and 4 matched to Ondráš and Slamník by the resort's own table)",
-  "url": null,
+  "source": "the resort's own winter map 2026/27 (www.dolnimorava.cz, read 2026-12-26) and its table of slopes (www.dolnimorava.cz, read 2026-12-26)",
+  "url": "https://www.dolnimorava.cz/data/filemanager/mapy/ZIMA%202026-27/mapa-zima_jpg.jpg",
   "skimap_area": "12243",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "dolnimorava.cz slope table (colour dots read; numbers 1 and 4 matched to Ondráš and Slamník by the resort's own table)",
-  "fetched": "2026-12-15"
+  "source": "the resort's own winter map 2026/27 (www.dolnimorava.cz, read 2026-12-26) and its table of slopes (www.dolnimorava.cz, read 2026-12-26)",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-z.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
