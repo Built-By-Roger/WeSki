@@ -1463,6 +1463,24 @@ present map or list on its site), Snow Ruyi (no site of its own known), Yabuli (
 | 20 | Portillo (`portillo`) | 7 | 14 | done 2026-12-26, `full-checks-asia.md` |
 | 21 | Selwyn Snow (`selwyn-snow`) | 22 | 8 | done 2026-12-26, `full-checks-asia.md` |
 
+The next twelve, claimed by aerial 2026-12-26 (`claude/full-checks-asia-3`): mountains whose own site shows a current map we may read, those open now first.
+Left out: Thredbo and Mount Buller (lists only in season), Zao Onsen and Hakuba Cortina (looked at again this week), Cerro Catedral (no levels of its own).
+
+| # | Mountain | Runs | Lifts | Result |
+| --- | --- | --- | --- | --- |
+| 22 | Nozawa Onsen (`nozawa-onsen`) | 41 | 15 | done 2026-12-26, `full-checks-asia.md` |
+| 23 | Kiroro (`kiroro`) | 24 | 9 | done 2026-12-26, `full-checks-asia.md` |
+| 24 | Yongpyong (`yongpyong`) | 22 | 12 | done 2026-12-26, `full-checks-asia.md` |
+| 25 | Gala Yuzawa Snow (`gala-yuzawa-snow`) | 19 | 11 | done 2026-12-26, `full-checks-asia.md` |
+| 26 | Madarao Kogen Mountain (`madarao-kogen-mountain`) | 30 | 9 | done 2026-12-26, `full-checks-asia.md` |
+| 27 | Togakushi (`togakushi`) | 19 | 7 | done 2026-12-26, `full-checks-asia.md` |
+| 28 | Yuzawa Nakazato (`yuzawa-nakazato`) | 9 | 10 | done 2026-12-26, `full-checks-asia.md` |
+| 29 | Osorakan Snow Park (`osorakan-snow-park`) | 15 | 8 | done 2026-12-26, `full-checks-asia.md` |
+| 30 | Shahdag Mountain Resort (`sahdag-xizk-kompleksi-shahdag-mountain`) | 18 | 13 | done 2026-12-26, `full-checks-asia.md` |
+| 31 | La Parva (`la-parva`) | 55 | 15 | done 2026-12-26, `full-checks-asia.md` |
+| 32 | Cerro Castor (`cerro-castor`) | 26 | 11 | done 2026-12-26, `full-checks-asia.md` |
+| 33 | Charlotte Pass (`charlotte-pass`) | 24 | 5 | to do |
+
 ## Second, blind readings of maps that one reader had read (2026-12-25, #836)
 
 For mountains with no typed list of levels we may read. The reader gets only enlarged pieces of the resort's own current map, not our ratings, and
