@@ -5,10 +5,10 @@
   "season": "2021-22",
   "year": null,
   "source": "the resort's own piste map (skigebiet-balderschwang.de: PDF for 2021/22 dated November 2021, and the November 2022 edition shown on its home page today), whose list and lines agree; read 2026-12-22. Earlier: resort trail map (skimap.org)",
-  "url": null,
+  "url": "https://www.skigebiet-balderschwang.de/wp-content/uploads/2024/07/Aktueller-Pistenplan-Saison-2021-2022.pdf",
   "skimap_area": "2147",
   "skimap_map": null,
-  "read_on": "2026-12-22"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zk.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

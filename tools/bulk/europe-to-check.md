@@ -12,7 +12,7 @@ current map or run list. A mountain that is only named in a list of claims, or h
 
 Of the first 146: **87** are done, **18** could only be done in part, **40** are not possible, **1** waits for the owner, **0** are still to do.
 
-Of the 303 after them: **46** are done, **2** could only be done in part, **0** are not possible, **255** are still to do.
+Of the 303 after them: **58** are done, **2** could only be done in part, **0** are not possible, **243** are still to do.
 
 This file is the reference: a mountain gets its result in the last column.
 
@@ -235,33 +235,33 @@ This file is the reference: a mountain gets its result in the last column.
 | 199 | Thollon-les-Mémises (`thollon-les-memises`) | Haute-Savoie, France | 23 | 16 |  |  |
 | 200 | Sonnenkopf (`sonnenkopf`) | Vorarlberg, Austria | 23 | 12 |  |  |
 | 201 | Brentonico (`brentonico`) | Trento, Italy | 23 | 11 |  |  |
-| 202 | Aillon-Margériaz (`aillon-margeriaz`) | Savoie, France | 23 | 10 |  |  |
+| 202 | Aillon-Margériaz (`aillon-margeriaz`) | Savoie, France | 23 | 10 |  | done 2026-12-26, `full-checks-zk.md` |
 | 203 | Lachtal (`lachtal`) | Styria, Austria | 23 | 10 |  | done 2026-12-26, `full-checks-zj.md` |
 | 204 | Storlien (`storlien`) | Jamtland, Sweden | 23 | 9 |  |  |
 | 205 | Estació d'esquí de Port-Ainé (`estacio-d-esqui-de-port-aine`) | Lleida, Spain | 23 | 8 |  | done 2026-12-26, `full-checks-zj.md` |
 | 206 | Skiarea San Domenico (`skiarea-san-domenico`) | Verbano-Cusio-Ossola, Italy | 23 | 7 |  | done 2026-12-26, `full-checks-zj.md` |
-| 207 | Klövsjö / Storhogna (`klovsjo-storhogna`) | Jamtland, Sweden | 22 | 17 |  |  |
+| 207 | Klövsjö / Storhogna (`klovsjo-storhogna`) | Jamtland, Sweden | 22 | 17 |  | done 2026-12-26, `full-checks-zk.md` |
 | 208 | Kungsberget (`kungsberget`) | Gavleborg, Sweden | 22 | 13 |  |  |
 | 209 | Sudelfeld - Bayrischzell (`sudelfeld-bayrischzell`) | Bavaria, Germany | 22 | 13 |  |  |
 | 210 | Piancavallo (`piancavallo`) | Pordenone, Italy | 22 | 12 |  |  |
 | 211 | Schnalstal (`schnalstal`) | Bolzano/Bozen, Italy | 22 | 11 |  | done 2026-12-26, `full-checks-zj.md` |
-| 212 | Sinaia (`sinaia`) | Prahova, RO | 22 | 10 |  |  |
+| 212 | Sinaia (`sinaia`) | Prahova, RO | 22 | 10 |  | done 2026-12-26, `full-checks-zk.md` |
 | 213 | Chamonix: Balme – Le Tour – Vallorcine (`balme-vallorcine`) | Haute-Savoie, France | 22 | 9 |  |  |
-| 214 | Brixen Plose - Plose di Bressanone, Brixen Plose, Plose di Bressanone (`brixen-plose-plose-di-bressanone-brixen`) | Bolzano/Bozen, Italy | 22 | 8 |  |  |
+| 214 | Brixen Plose - Plose di Bressanone, Brixen Plose, Plose di Bressanone (`brixen-plose-plose-di-bressanone-brixen`) | Bolzano/Bozen, Italy | 22 | 8 |  | done 2026-12-26, `full-checks-zk.md` |
 | 215 | L'Audibergue (`l-audibergue`) | Alpes-Maritimes, France | 22 | 7 |  |  |
-| 216 | Espot (`espot`) | Lleida, Spain | 22 | 6 |  |  |
+| 216 | Espot (`espot`) | Lleida, Spain | 22 | 6 |  | done 2026-12-26, `full-checks-zk.md` |
 | 217 | Feldberg (`feldberg`) | Baden-Württemberg, Germany | 21 | 20 |  |  |
 | 218 | Gérardmer (`gerardmer`) | Vosges, France | 21 | 18 |  |  |
 | 219 | Buffaure - Ciampac (`buffaure-ciampac`) | Trento, Italy | 21 | 13 |  |  |
 | 220 | Krvavec (`krvavec`) | Upper Carniola, Slovenia | 21 | 13 |  |  |
-| 221 | Savognin (`savognin`) | Graubunden, Switzerland | 21 | 12 |  |  |
-| 222 | Balderschwang – Hochschelpen/​Riedberger Horn (`balderschwang-hochschelpen-riedberger-ho`) | Bavaria, Germany | 21 | 11 |  |  |
+| 221 | Savognin (`savognin`) | Graubunden, Switzerland | 21 | 12 |  | done 2026-12-26, `full-checks-zk.md` |
+| 222 | Balderschwang – Hochschelpen/​Riedberger Horn (`balderschwang-hochschelpen-riedberger-ho`) | Bavaria, Germany | 21 | 11 |  | done 2026-12-26, `full-checks-zk.md` |
 | 223 | Hauser Kaibling (`hauser-kaibling`) | Styria, Austria | 21 | 11 |  | done 2026-12-26, `full-checks-zj.md` |
 | 224 | Sulden (`sulden`) | Bolzano/Bozen, Italy | 21 | 11 |  |  |
 | 225 | Lélex (`lelex`) | Ain, France | 21 | 10 |  |  |
 | 226 | Station du Col de Rousset (`du-col-de-rousset`) | Drôme, France | 21 | 9 |  |  |
-| 227 | Hochzeiger (`hochzeiger`) | Tyrol, Austria | 21 | 9 |  |  |
-| 228 | Le Semnoz (`le-semnoz`) | Haute-Savoie, France | 21 | 9 |  |  |
+| 227 | Hochzeiger (`hochzeiger`) | Tyrol, Austria | 21 | 9 |  | done 2026-12-26, `full-checks-zk.md` |
+| 228 | Le Semnoz (`le-semnoz`) | Haute-Savoie, France | 21 | 9 |  | done 2026-12-26, `full-checks-zk.md` |
 | 229 | Leukerbad (Torrent) (`leukerbad-torrent`) | Valais, Switzerland | 21 | 8 |  |  |
 | 230 | Queyras - Haut-Guil (Abriès) (`queyras-haut-guil-abries`) | Hautes-Alpes, France | 21 | 8 |  |  |
 | 231 | Monte Pora (`monte-pora`) | Bergamo, Italy | 21 | 7 |  |  |
@@ -269,10 +269,10 @@ This file is the reference: a mountain gets its result in the last column.
 | 233 | Schönried - Saanenmöser - Zweisimmen - St. Stephan (`schonried-saanenmoser-zweisimmen-st-step`) | Bern, Switzerland | 20 | 16 |  |  |
 | 234 | Ratschings-Jaufen (`ratschings-jaufen`) | Bolzano/Bozen, Italy | 20 | 12 |  |  |
 | 235 | Elsigenalp (`elsigenalp`) | Bern, Switzerland | 20 | 11 |  |  |
-| 236 | Estació d'esquí i muntanya Vallter 2000 (`estacio-d-esqui-i-muntanya-vallter-2000`) | Girona, Spain | 20 | 9 |  |  |
+| 236 | Estació d'esquí i muntanya Vallter 2000 (`estacio-d-esqui-i-muntanya-vallter-2000`) | Girona, Spain | 20 | 9 |  | done 2026-12-26, `full-checks-zk.md` |
 | 237 | Myrkdalen (`myrkdalen`) | Vestland, Norway | 20 | 9 |  |  |
-| 238 | Trillevallen (`trillevallen`) | Jamtland, Sweden | 20 | 9 |  |  |
-| 239 | Airolo Pesciüm (`airolo-pescium`) | Ticino, Switzerland | 20 | 8 |  |  |
+| 238 | Trillevallen (`trillevallen`) | Jamtland, Sweden | 20 | 9 |  | done 2026-12-26, `full-checks-zk.md` |
+| 239 | Airolo Pesciüm (`airolo-pescium`) | Ticino, Switzerland | 20 | 8 |  | done 2026-12-26, `full-checks-zk.md` |
 | 240 | Bergeralm (`bergeralm`) | Tyrol, Austria | 20 | 7 |  |  |
 | 241 | Pelvoux-Vallouise (`pelvoux-vallouise`) | Hautes-Alpes, France | 20 | 7 |  |  |
 | 242 | Ski Center Lavarone (`center-lavarone`) | Trento, Italy | 19 | 16 |  |  |
