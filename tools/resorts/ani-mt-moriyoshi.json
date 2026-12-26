@@ -35,5 +35,14 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_tags": {
+  "1134029383": {
+   "piste:grooming": "no"
+  },
+  "1134029385": {
+   "piste:grooming": "no"
+  }
+ },
+ "way_tags_note": "2026-12-26: 1134029383: ungroomed red link from the green run to the red one; 1134029385: ungroomed red branch of 5 Tsukinowa, under lift 1 to the green slope. In OpenStreetMap backcountry lines without a name; drawn on the resort's own map, read 2026-12-26, two readings agree."
 }

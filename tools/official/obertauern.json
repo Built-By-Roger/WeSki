@@ -330,7 +330,9 @@
   "998025601": 1,
   "1158007773": 1,
   "1378099021": 2,
-  "1355943054": 2
+  "1355943054": 2,
+  "1356042187": 2,
+  "1356042188": 2
  },
  "changes": [
   {
@@ -1760,10 +1762,12 @@
    }
   }
  ],
- "way_ratings_note": "2026-12-23: OpenStreetMap names every piece after its lift, so one name carries numbers of different colours and the name match gave all of them the hardest. These pieces are rated by their number. 1378099021 and 1355943054 (14a at the valley station of Gamsleitenbahn 2) stay red: the map draws a red 14a loop, a short blue link and the start of red 14c there, and which one our pieces are is not clear.",
+ "way_ratings_note": "2026-12-23: OpenStreetMap names every piece after its lift, so one name carries numbers of different colours and the name match gave all of them the hardest. These pieces are rated by their number. 1378099021 and 1355943054 (14a at the valley station of Gamsleitenbahn 2) stay red: the map draws a red 14a loop, a short blue link and the start of red 14c there, and which one our pieces are is not clear. 2026-12-26, by place: 1356042187, 1356042188: blue dashes are connecting routes in the legend and have no level; OpenStreetMap says easy, one level harder here, as a guess, read 2026-12-26, two readings agree.",
  "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
  "unconfirmed": {
   "427775654": "the resort's map is an Intermaps frame, which we may not use (2026-12-24)",
-  "31422797": "the resort's map is an Intermaps frame, which we may not use (2026-12-24)"
+  "31422797": "the resort's map is an Intermaps frame, which we may not use (2026-12-24)",
+  "1356042187": "blue dashed connecting route on the resort's map, without a level",
+  "1356042188": "blue dashed connecting route on the resort's map, without a level"
  }
 }
