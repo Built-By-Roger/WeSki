@@ -21,7 +21,8 @@
  },
  "runs_note": "Zelená (the green one) is only a name: the resort lists it as středně těžká and draws it red, as on live. Středně těžká is red and lehká is blue.",
  "way_ratings": {
-  "309933288": 2
+  "309933288": 2,
+  "20309933299": 2
  },
  "way_ratings_note": "Jižní I. (309933288, 399 m) stays red. That it is the list's Jižní TLV (lehká, blue) is one reading only, and its steepest 30 m are 26.6 degrees (2026-12-24).",
  "unconfirmed": {
@@ -37,7 +38,23 @@
    "source": "the resort's run list: every run in the children's park is lehká (blue); the live red was our own guess",
    "date": "2026-12-23",
    "method": "On the live map since 2026-12-24 (corrected copy)"
+  },
+  {
+   "run": "Zelená",
+   "way": "20309933299",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own map (www.skibila.cz, Bila_zima_2024.jpg, read 2026-12-26): below the join with 4 Modrá the line is red",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
   }
  ],
- "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 309933299 is 4 Modrá, blue, down to the join with 2 Zelená and from there to the chairlift 2, red, sure. 309933288 is 7 Jižní TLV, blue; it stays red as a guess, its steepest 30 m are 26.6 degrees",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own map (www.skibila.cz, Bila_zima_2024.jpg, read 2026-12-26). The last 204 m of Modrá are red with Zelená; every other level is the same or harder. Not on ours: 8 Snowpark, the upper part of 5 Biskupská and the moving carpets. No rescue number found"
 }

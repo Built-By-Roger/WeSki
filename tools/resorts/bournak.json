@@ -33,5 +33,24 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "split_ways_note": "205182883: the 211 m between the links at the top and the join with 205182888 are the former run 2 or Nová on the resort's own map and list (www.scbournak.cz, read 2026-12-26); they have no name until that is settled",
+ "split_ways": {
+  "205182883": [
+   [
+    13.705895,
+    50.686947
+   ],
+   "Nová sjezdovka",
+   ""
+  ],
+  "20205182883": [
+   [
+    13.706314,
+    50.688611
+   ],
+   "",
+   "Nová sjezdovka"
+  ]
  }
 }

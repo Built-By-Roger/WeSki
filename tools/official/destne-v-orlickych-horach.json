@@ -13,12 +13,41 @@
   "Zákoutí": 3,
   "Zákoutí - spojovací": 1
  },
- "map_names": {
-  "1": "Závodní",
-  "2": "Sportovní",
-  "4": "Marta",
-  "5": "Yourpark",
-  "6": "Zákoutí"
+ "runs_note": "Named as on the resort's map: 1 Závodní and 6 Zákoutí black, 2 Sportovní red, all others blue",
+ "way_ratings": {
+  "477685314": 3,
+  "477685299": 3
  },
- "runs_note": "Every run already had the resort's colour: 1 and 6 black, 2 red, all others blue. Our 3a joins the top traverse and the run along the Marta chairlift; the resort numbers those 3 and 4, both blue, so the number stays unmatched."
+ "changes": [
+  {
+   "run": "Závodní",
+   "way": "477685314",
+   "from": 1,
+   "to": 3,
+   "source": "the resort's own interactive map and list (destne.cz/mapa, read 2026-12-26): 1 Závodní is black right down to the chairlift",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; made harder",
+   "second_read": {
+    "to": 3,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Závodní",
+   "way": "477685299",
+   "from": 1,
+   "to": 3,
+   "source": "the resort's own interactive map and list (destne.cz/mapa, read 2026-12-26): 1 Závodní is black right down to the chairlift",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; made harder",
+   "second_read": {
+    "to": 3,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 477685314 is 1, black, sure, and 477685299 its end, black, probable; 477685303 changes its name twice, sure; 477685301 is not drawn and stays blue as the only way back from the foot of Zákoutí",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own interactive map and list (destne.cz/mapa, read 2026-12-26). The end of Závodní was blue and is black; every other level is the same. Not on ours: the children's run 7 KIDDO. No rescue number found"
 }

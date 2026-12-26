@@ -412,3 +412,6 @@ Geißkopf (geisskopf.de), Schetteregg (www.schetteregg.at), Rangger Köpfl (www.
 
 **Europe, twenty-third group (`full-checks-zr.md`, 2026-12-26): open, maps or lists read:** Vigo di Fassa (www.fassa.com), Tanvaldský Špičák (www.skijizerky.cz and intmap.holidayinfo.cz), Nesfjellet (nesfjellet.no), Didveli (mta.ski), Muntele Mic (weski.ro), Malinô Brdo (skipark.sk), Straja (skistraja.ro),
 Goulier-Neige (www.goulier-neige.fr), Les Pléiades (www.lespleiades.ch), Wiriehorn (www.wiriehorn.ch), Les Paccots (www.station-les-paccots.ch), Brusson (monterosaski.eu), Šumavský Špičák (lyzovani.spicak.cz and intmap.holidayinfo.cz). Refused by robots.txt: Czarna Góra (czarnagora.pl).
+
+**Europe, twenty-fourth group (`full-checks-zs.md`, 2026-12-26): open, maps or lists read:** Poiana Brașov (www.schipoianabrasov.ro), Stara Planina (www.skijalistasrbije.rs), Malyovitsa (malyovitsa.com), Aurdal (aurdal.no), Bílá (www.skibila.cz), Prali (www.praliskiarea.com), Auronzo (www.auronzomisurina.it),
+Ancelle (ancelleski.fr), Steibis (www.huendle-imberg.de), Valčianska dolina (www.snowland.sk), Deštné (destne.cz), Makov - Kasárne (www.kasarnejavorniky.sk), Bouřňák (www.scbournak.cz).
