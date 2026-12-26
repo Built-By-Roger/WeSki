@@ -129,6 +129,34 @@ describe('a cut-across over harder ground', () => {
   });
 });
 
+describe('on the way: a way round that was shown is kept', () => {
+  // 200 m on foot round is too much to choose, but not to go on with once the skier is on it
+  const { go } = hill({ k: 'w', len: 200 });
+  const shown = (o) => ({ ...way({ min: 20, steps: [step('walk', 200)] }), round: true, ...o });
+
+  it('marks a way round', () => {
+    expect(hill({ len: 1000 }).go({ crosses: true }).round).toBe(true);
+    expect(go({ crosses: true }).round).toBeUndefined();
+  });
+
+  it('is not changed back for a cut-across over harder ground', () => {
+    const r = go({ crosses: true, held: shown() });
+    expect(names(r)).not.toContain('cross');
+    expect(r.over).toEqual([]);
+    expect(r.round).toBe(true);
+  });
+
+  it('is given up when it would take longer, or need more walking, than was shown', () => {
+    expect(names(go({ crosses: true, held: shown({ time: 60 }) }))).toContain('cross');
+    expect(names(go({ crosses: true, held: shown({ steps: [step('walk', 100)] }) }))).toContain('cross');
+  });
+
+  it('means nothing after a way that was not a way round, or with the option off', () => {
+    expect(names(go({ crosses: true, held: shown({ round: undefined }) }))).toContain('cross');
+    expect(go({ held: shown() }).pts).toEqual(go({}).pts);
+  });
+});
+
 describe('with the gentler way round', () => {
   // from far away to the bottom of Right: 10 m of Short, a hard run, or Long, an easy one, and then the cut across Middle
   const h = hill(null);

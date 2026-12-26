@@ -132,11 +132,19 @@ export function isFairer(now, alt) {
   return saved > 1 && alt.ground.two <= now.ground.two + 1 && noHarderOnFoot(now, alt) && longer <= 15 && (longer <= 5 || saved >= 50);
 }
 
-/** At most 100 m more on foot, going up against a run included, and no steep walk more. */
-function noHarderOnFoot(now, alt) {
+/** At most 100 m (`more`) more on foot, going up against a run included, and no steep walk more. */
+function noHarderOnFoot(now, alt, more = 100) {
   const foot = (r) => r.steps.reduce((n, s) => n + (s.kind === 'walk' || s.kind === 'offwalk' || s.kind === 'up' ? s.dist : 0), 0);
   const steep = (r) => r.steps.filter((s) => s.steepOn).length;
-  return foot(alt) <= foot(now) + 100 && steep(alt) <= steep(now);
+  return foot(alt) <= foot(now) + more && steep(alt) <= steep(now);
+}
+
+/** A skier on a way round (`held`, the route shown last) keeps to it while it still has less harder ground than the way
+ *  found first (`now`) and is no longer, on foot or in time, than was shown. Without this, isFairer() is asked afresh at
+ *  every step with ever shorter ways, and can send the skier back to the cut-across half way. */
+function stillFairer(now, alt, held) {
+  return !!held?.round && alt.ok && alt.ground.one + alt.ground.two < now.ground.one + now.ground.two - 1
+    && alt.ground.two <= now.ground.two + 1 && alt.time <= held.time + 60 && noHarderOnFoot(held, alt, 30);
 }
 
 class Heap {
@@ -564,19 +572,21 @@ export class Router {
    * Route between two places. Each place is {x,y} (snapped to the network), {node}, or for
    * the start {lift, frac, down} when the person is riding a lift.
    * opts: {maxDiff, closed, tol: 'low'|'normal'|'high', crosses: tell cut-acrosses over harder ground, and go round them
-   *   where isFairer() allows it (off in the app)}
+   *   where isFairer() allows it (off in the app), held: the route shown last, for the same trip: a way round is kept}
    * Returns {ok:true, time, dist, pts, steps, vertDown, vertUp, climb, over, overNow} or {ok:false, reason}.
    *   climb:   metres gained under your own power (lifts excluded)
    *   over:    steps on trails above opts.maxDiff (empty when the route stays within the limit)
    *   overNow: the route starts on such a trail (the skier is standing on it)
+   *   round:   true for a way round a cut-across over harder ground
    * reason: 'from_off_network' | 'to_off_network' | 'no_route' | 'no_route_closures'
    */
   route(from, to, opts = {}) {
     let res = this._withinClimb(from, to, opts);
     if (res.ok && res.hard >= 1 && opts.try) res = this._gentler(from, to, opts, res);
-    if (res.ok && res.over.some((s) => s.kind === 'cross')) {
+    const held = opts.crosses && opts.held?.round;
+    if (res.ok && res.over.some((s) => held || s.kind === 'cross')) {
       const round = this._withinClimb(from, to, { ...opts, gentle: opts.try, around: true });
-      if (isFairer(res, round)) res = round;
+      if (isFairer(res, round) || (held && stillFairer(res, round, opts.held))) res = { ...round, round: true };
     }
     if (res.reason !== 'no_route') return res;
     // Would it work if nothing were closed? Then say the closures are the reason.
