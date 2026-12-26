@@ -121,6 +121,8 @@ question+="..."`, and in the row. Never make a rating easier, and never hide a n
    spelling} (Breckenridge: Vista Haus, Ski Hill Grill), and drop non-places (information boards, numbered buildings)
    with `skip_pois`. Only fix names you are sure of. Since 2026-12-15, `build_data.py` leaves out buildings named
    after a lift.
+   Compare every first aid, ski patrol and medical place with the resort's own map: a wrong or moved one with an
+   ordinary name ("First Aid") cannot be found any other way (since 2026-12-26).
 8. **Runs that climb:** `node tools/check_downhill.mjs <id>`. For each one over 12 m:
    `node tools/fit_terrain.mjs <id> <osm ids> --pic <dir>`, then look at the picture. Write it (`--write`) only when
    the fitted line stays on the same run and moves 70 m or less. `way_pts` cannot move a run drawn from an area

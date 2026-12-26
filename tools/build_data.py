@@ -30,6 +30,7 @@ from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import substring
 
 import loose_start
+import not_places
 import official_ratings
 import rail_lifts
 from lift_tags import in_config, ride_times, summer_ride, winter_oneway   # #662, #816
@@ -625,6 +626,15 @@ def main():
             return "shelter"
         return None
 
+    no_place = defaultdict(list)
+
+    def left_out(t, kind):
+        """A house number, a transformer station or a vet (tools/not_places.py), unless the config names it or gives its kind."""
+        why = None if t["name"] in {**cfg.get("poi_names", {}), **cfg.get("poi_kinds", {})} else not_places.not_a_place(t["name"], kind, t)
+        if why:
+            no_place[why].append(t["name"])
+        return why
+
     seen = set()
     for wid, nd, t in ways:
         if "building" in t and t.get("name"):
@@ -633,13 +643,17 @@ def main():
             if cfg.get("building_places") == "tagged" and not poi_kind(t) and "Lodge" not in t["name"]:
                 continue   # car-free villages where every chalet carries a name: only buildings tagged as a place
             k = "lodge" if "Lodge" in t["name"] else (poi_kind(t) or "service")
+            if left_out(t, k):
+                continue
             c = Polygon([loc(i) for i in nd]).centroid
             add_poi(t["name"], k, (c.x, c.y))
             seen.add(t["name"])
     for i, t in node_tags.items():
         k = poi_kind(t)
-        if k and t.get("name") and t["name"] not in seen and t.get("aerialway") != "station":
+        if k and t.get("name") and t["name"] not in seen and t.get("aerialway") != "station" and not left_out(t, k):
             add_poi(t["name"], k, loc(i))
+    if no_place:
+        print("not places for a skier:", "; ".join(f"{len(n)} {why} ({', '.join(n[:5])})" for why, n in no_place.items()))
     # A drag lift whose skiers let go before the end wheel (config "lift_unloading" with "end": true): its ride and its
     # "(top)" place end there, where the runs start. The drawn line, its length and its height stay the whole lift's.
     let_go = {}
