@@ -8,6 +8,7 @@
  "uphill": {},
  "doubled": {
   "(unnamed run 0) ~ Le Chemin du Loup": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
-  "(unnamed run 12) ~ La Route": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
+  "(unnamed run 12) ~ La Route": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
+  "La Route ~ La Route": "the same place with the name of the resort's map (unnamed run 12 until the copy of 2026-12-26 is live): it is the only line that joins the upper part of La Route to the road below, full-checks-w.md"
  }
 }

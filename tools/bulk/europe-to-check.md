@@ -10,7 +10,7 @@ current map or run list. A mountain that is only named in a list of claims, or h
 - **146** come first: their levels do not all rest on a source of the resort read since 2026-12-21.
 - **303** come after them: their levels were compared with the resort's own list or map since 2026-12-21, but names, lifts, missing and hidden runs were not.
 
-Of the first 146: **9** are done, **1** could only be done in part, **6** are not possible, **130** are still to do.
+Of the first 146: **16** are done, **2** could only be done in part, **10** are not possible, **118** are still to do.
 
 This file is the reference: a mountain gets its result in the last column.
 
@@ -42,19 +42,19 @@ This file is the reference: a mountain gets its result in the last column.
 | 13 | Laajavuori (`laajavuori`) | Central Finland, Finland | 16 | 6 |  | done 2026-12-26, `full-checks-v.md` |
 | 14 | Todtnauberg (`todtnauberg`) | Baden-Württemberg, Germany | 16 | 6 |  | done 2026-12-26, `full-checks-v.md` |
 | 15 | Tschiertschen (`tschiertschen`) | Graubunden, Switzerland | 15 | 5 |  | not possible: its report and map stand on a server without a readable robots.txt |
-| 16 | Șureanu (`sureanu`) | Alba, RO | 15 | 4 | part of its levels read 2026-12-24 |  |
-| 17 | Ascou (`ascou`) | Ariège, France | 14 | 7 | part of its levels read 2026-12-24 |  |
-| 18 | Säfsen (`safsen`) | Dalarna, Sweden | 14 | 7 |  |  |
-| 19 | Mijoux - La Faucille (`mijoux-la-faucille`) | Ain, France | 14 | 6 |  |  |
-| 20 | Funäsdalen (`funasdalen`) | Jamtland, Sweden | 14 | 5 |  |  |
-| 21 | Hiihtokeskus Ukkohalla (`hiihtokeskus-ukkohalla`) | Kainuu, Finland | 14 | 5 |  |  |
-| 22 | Kolašin 1450 ski resort (`kolasin-1450-kolasin-1450-rezort-1450`) | Andrijevica, ME | 14 | 5 |  |  |
+| 16 | Șureanu (`sureanu`) | Alba, RO | 15 | 4 | part of its levels read 2026-12-24 | partly: names and levels compared with its list, its map is closed to us, see `full-checks-w.md` |
+| 17 | Ascou (`ascou`) | Ariège, France | 14 | 7 | part of its levels read 2026-12-24 | done 2026-12-26, `full-checks-w.md` |
+| 18 | Säfsen (`safsen`) | Dalarna, Sweden | 14 | 7 |  | done 2026-12-26, `full-checks-w.md` |
+| 19 | Mijoux - La Faucille (`mijoux-la-faucille`) | Ain, France | 14 | 6 |  | done 2026-12-26, `full-checks-w.md` |
+| 20 | Funäsdalen (`funasdalen`) | Jamtland, Sweden | 14 | 5 |  | not possible: its map stands on a host without a readable robots.txt |
+| 21 | Hiihtokeskus Ukkohalla (`hiihtokeskus-ukkohalla`) | Kainuu, Finland | 14 | 5 |  | done 2026-12-26, `full-checks-w.md` |
+| 22 | Kolašin 1450 ski resort (`kolasin-1450-kolasin-1450-rezort-1450`) | Andrijevica, ME | 14 | 5 |  | not possible: its operator's site shows only Kolašin 1600 |
 | 23 | Jaun-Gastlosen Bergbahnen (`jaun-gastlosen-bergbahnen`) | Fribourg, Switzerland | 14 | 4 |  | not possible: its site refuses us |
-| 24 | Agnasbacken (`agnasbacken`) | Vasterbotten County, Sweden | 14 | 3 |  |  |
-| 25 | Storklinten (`storklinten`) | Norrbotten, Sweden | 14 | 3 | part of its levels read 2026-12-24 |  |
-| 26 | Colere (`colere`) | Bergamo, Italy | 13 | 5 |  |  |
-| 27 | Edsåsdalen (`edsasdalen`) | Jamtland, Sweden | 13 | 5 |  |  |
-| 28 | La Fouly (`la-fouly`) | Valais, Switzerland | 13 | 4 |  |  |
+| 24 | Agnasbacken (`agnasbacken`) | Vasterbotten County, Sweden | 14 | 3 |  | not possible: no page of its own was found |
+| 25 | Storklinten (`storklinten`) | Norrbotten, Sweden | 14 | 3 | part of its levels read 2026-12-24 | done 2026-12-26, `full-checks-w.md` |
+| 26 | Colere (`colere`) | Bergamo, Italy | 13 | 5 |  | not possible: the certificate of its site fails |
+| 27 | Edsåsdalen (`edsasdalen`) | Jamtland, Sweden | 13 | 5 |  | done 2026-12-26, `full-checks-w.md` |
+| 28 | La Fouly (`la-fouly`) | Valais, Switzerland | 13 | 4 |  | done 2026-12-26, `full-checks-w.md` |
 | 29 | Bernex (`bernex`) | Haute-Savoie, France | 12 | 10 |  |  |
 | 30 | Bergbahnen Werfenweng (`bergbahnen-werfenweng`) | Salzburg, Austria | 12 | 8 |  |  |
 | 31 | Skigebiet Hündle-Thalkirchdorf (`hundle-thalkirchdorf`) | Bavaria, Germany | 12 | 8 |  |  |

@@ -1,6 +1,6 @@
 {
- "source": "the resort's own piste map (https://www.ascou.ski/media/image/ascoub2c/cms/media/images/station/pdp_ascou.jpg, image made 2014-11-20 and still on the resort's site), with a printed list of the pistes in their colours: vert, bleu, rouge, noir. www.ascou.ski's robots.txt is empty",
- "fetched": "2026-12-23",
+ "source": "the resort's own piste map 2026-27 (www.ascou.ski, PDP ASCOU 2627.png, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "scheme": "colour",
  "runs": {
   "Baby": 0,
@@ -16,14 +16,33 @@
   "Tarbesou": 2,
   "Fontnere": 2,
   "Caburlet": 3,
-  "Maure": 3
+  "Maure": 3,
+  "Variante": 2,
+  "École": 0
  },
  "way_ratings": {
-  "297569427": 2
+  "297569427": 2,
+  "20297569453": 2
  },
- "way_ratings_note": "The unnamed red run beside Tarbesou is the resort's J Variante (red), the only other run off the Mounegou lift on that side",
+ "way_ratings_note": "20297569453 is the last piece to the Orri chair, drawn as the red Orri; 297569427 is Variante",
  "runs_note": "Every named run has the same colour on the list as on live.",
- "partial": "The map is from 2014: the resort's page of open pistes has no list of names today, so this is not enough for the rating-checked mark.",
- "not_on_map_note": "M Rabassole (blue) has no run of that name on our map. The tiny links without a name keep the live rating.",
- "changes": []
+ "not_on_map_note": "Myrtilles (red, from Fontargente down to Tarbesou), Rabassole (blue) and the green end of Ruisseau to the Bessadeil lift are drawn there and not on ours. The tiny links without a name keep their level as a guess.",
+ "changes": [
+  {
+   "run": "Orri (was the end of Ruisseau)",
+   "way": 20297569453,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own piste map 2026-27 (www.ascou.ski, PDP ASCOU 2627.png, read 2026-12-26): red",
+   "date": "2026-12-26",
+   "method": "map, by place; made harder",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same; the last quarter of Ruisseau, to the chair, is drawn red",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map 2026-27 (www.ascou.ski, PDP ASCOU 2627.png, read 2026-12-26); every other level is the same"
 }

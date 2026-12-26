@@ -1,6 +1,6 @@
 {
- "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station monts-jura, sectors La Faucille and Mijoux), 2026-12-17",
- "fetched": "2026-12-17",
+ "source": "the resort's own piste map, winter 2023-24 (linked from www.paysdegex-montsjura.com, MONTS JURA Mijoux hiver 2023-2024, read 2026-12-26); and the resort's piste bulletin (Lumiplan, station monts-jura)",
+ "fetched": "2026-12-26",
  "runs": {
   "Coucou": 3,
   "Egravines": 1,
@@ -29,5 +29,23 @@
   "TK Melezes",
   "TK Myrtilles",
   "TS Val Mijoux"
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way; Egravines is blue; no run where Le Lynx stands. The first 195 m of Tia Tia could not be told from the start of Coucou (black) with certainty",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map, winter 2023-24 (linked from www.paysdegex-montsjura.com, MONTS JURA Mijoux hiver 2023-2024, read 2026-12-26) and the bulletin; every other level is the same. The start of Tia Tia follows the map's line for it and is gentle: red stays. Les Lys (304601129) and 304601126 are drawn only in part, as Martre (green), and stay as the way to and from the Gélinottes lift. 407946003 is not drawn there. Drawn there and not on ours: the long loop of Martre (green) and the upper part of Tétras (blue)",
+ "changes": [
+  {
+   "run": "Egravines (was Les Egravines)",
+   "way": 304601127,
+   "from": 1,
+   "to": 0,
+   "source": "the resort's own piste map, winter 2023-24 (linked from www.paysdegex-montsjura.com, MONTS JURA Mijoux hiver 2023-2024, read 2026-12-26) and the resort's piste bulletin (bulletinv3.lumiplan.pro station monts-jura, read 2026-12-26): blue",
+   "date": "2026-12-26",
+   "method": "map and bulletin, by name and place; easier",
+   "second_read": {
+    "to": 0,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
  ]
 }
