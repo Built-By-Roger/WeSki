@@ -2757,7 +2757,8 @@
    "country": "AT",
    "phone": "+43 7564 5275",
    "tel": "+4375645275",
-   "label": "Ski patrol",
+   "label": "Hinterstoder resort office (accident reports)",
+   "note": "The resort's general line, also for reporting accidents. In an emergency call 140 or 112.",
    "source": "https://skisport.com/fileadmin/user_upload/HiWu/Winterfolder_26_27.pdf",
    "source_note": "the resort's own winter folder 2026/27, read 2026-12-26 18:41 UTC: Pisten- und Rettungsdienst / Meldestellen: Kassa, Bahn- und Schleppliftstationen! +43(0)7564/5275",
    "checked": "2026-12-26"

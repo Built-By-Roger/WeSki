@@ -6,7 +6,7 @@ Where a run was to change or be hidden, or a lift renamed or hidden, a second re
 | Mountain | Wrong before | Corrected | Still open |
 | --- | --- | --- | --- |
 | Buffaure - Ciampac (`buffaure-ciampac`) | nothing | every level is the same | row 1367 |
-| Hinterstoder (`hinterstoder`) | nothing | every level is the same; the number of the piste rescue | - |
+| Hinterstoder (`hinterstoder`) | nothing | every level is the same; the resort's general line, which it names for reporting accidents | - |
 | Ratschings-Jaufen (`ratschings-jaufen`) | 658 m of the black 2a Rinneralm Profi were an unnamed red run, and its name stood on another line; 14 more pieces had no name or not the resort's | 22789264 is cut: red Rinneralm I above, black Rinneralm Profi below; the names follow the resort's list; every other level is the same or harder | row 1368 |
 | Elsigenalp (`elsigenalp`) | a blue link the resort does not show; 112 and a part of 114 had no name | 949455821 is hidden; 112 Parsennpiste and 114 Panoramapiste have their names; every level is the same or harder | row 1369 |
 | Bergeralm (`bergeralm`) | two black runs the resort does not show; a ski route was a black piste; two names | 647901126 (Skiroute Manni Pranger), 22717690 (3b - Buckelpiste) and its link 22717688 are hidden; Skiroute 5 is a ski route; 1b - Manni Pranger Piste and 6b - Zufahrt Hochsonnlift; the number of the piste rescue | row 1370 |
@@ -39,7 +39,7 @@ What it means for the trips, level by level:
 Rescue numbers, read on 2026-12-26 (UTC):
 
 - Bergeralm, 18:41, www.bergeralm.net/pisten-und-mehr/: "Leisten Sie Erste Hilfe, sichern Sie die Unfallstelle ab und verständigen Sie die Pistenrettung unter +43 664 6144341. Jeder Einsatz der Pistenrettung ist kostenpflichtig."
-- Hinterstoder, 18:41, Winterfolder_26_27.pdf on skisport.com, under "Sicherheit auf den Skipisten": "Pisten- und Rettungsdienst: Die markierten und geöffneten Skipisten werden vom Rettungsdienst überwacht." and "Meldestellen: Kassa, Bahn- und Schleppliftstationen! +43(0)7564/5275". It is also the company's general number.
+- Hinterstoder, 18:41, Winterfolder_26_27.pdf on skisport.com, under "Sicherheit auf den Skipisten": "Pisten- und Rettungsdienst: Die markierten und geöffneten Skipisten werden vom Rettungsdienst überwacht." and "Meldestellen: Kassa, Bahn- und Schleppliftstationen! +43(0)7564/5275". It is also the company's general number. So the app names it "Hinterstoder resort office (accident reports)", not ski patrol, with the note to call 140 or 112 in an emergency.
 
 Elsigenalp and Jakobshorn already have theirs. No number of their own found for the other eight: Ratschings and Buffaure print 112, the others nothing.
 
