@@ -7,7 +7,7 @@ lifts, missing and hidden runs compared with the resort's own current map or run
 - **275** have had a full check.
 - **54** are left out, with the reason below.
 - **101** were to do when this was counted, the biggest first. This file is the reference: a mountain gets its result in the last column.
-- Of these 101: **43** are done, **15** are not possible, **4** are skipped or could only be done in part, **39** are left.
+- Of these 101: **55** are done, **18** are not possible, **4** are skipped or could only be done in part, **24** are left.
 
 ## Left out (54)
 
@@ -73,7 +73,7 @@ lifts, missing and hidden runs compared with the resort's own current map or run
 | 49 | Chicopee (`chicopee`) | Ontario, Canada | 14 | 8 | done 2026-12-26, `full-checks-r.md` |
 | 50 | Cockaigne (`cockaigne`) | New York, USA | 14 | 4 | not possible: its site's certificate has expired |
 | 51 | Hidden Valley Highlands (`hidden-valley-highlands`) | Ontario, Canada | 14 | 4 | not possible: its site's certificate is for another name |
-| 52 | Howelson Hill (`howelson-hill`) | Colorado, USA | 14 | 4 | done 2026-12-26, `full-checks-r.md` |
+| 52 | Howelsen Hill (`howelson-hill`) | Colorado, USA | 14 | 4 | done 2026-12-26, `full-checks-r.md` |
 | 53 | Loup Loup Ski Bowl (`loup-loup-bowl`) | Washington, USA | 14 | 3 | done 2026-12-26, `full-checks-r.md` |
 | 54 | Mont Grand-Fonds (`mont-grand-fonds-quebec-f5eaf0`) | Quebec, Canada | 14 | 3 | done 2026-12-26, `full-checks-r.md` |
 | 55 | Mont Orignal (`mont-orignal`) | Quebec, Canada | 14 | 3 | done 2026-12-26, `full-checks-r.md` |
@@ -82,25 +82,25 @@ lifts, missing and hidden runs compared with the resort's own current map or run
 | 58 | Northeast Slopes (`northeast-slopes`) | Vermont, USA | 14 | 3 | done 2026-12-26, `full-checks-r.md` |
 | 59 | Snow Trails (`snow-trails`) | Ohio, USA | 14 | 8 | done 2026-12-26, `full-checks-r.md` |
 | 60 | The Homestead (`the-homestead`) | Michigan, USA | 14 | 4 | done 2026-12-26, `full-checks-r.md` |
-| 61 | Blue Hills (`blue-hills`) | Massachusetts, USA | 13 | 4 |  |
-| 62 | Fairmont Hot Springs (`fairmont-hot-springs`) | British Columbia, Canada | 13 | 3 |  |
-| 63 | Pine Knob Ski & Snowboard (`pine-knob-snowboard`) | Michigan, USA | 13 | 12 |  |
-| 64 | Ski Quechee (`quechee`) | Vermont, USA | 13 | 3 |  |
-| 65 | Swiss Valley Ski Lodge (`swiss-valley-lodge`) | Michigan, USA | 13 | 5 |  |
+| 61 | Blue Hills (`blue-hills`) | Massachusetts, USA | 13 | 4 | done 2026-12-26, `full-checks-s.md` |
+| 62 | Fairmont Hot Springs (`fairmont-hot-springs`) | British Columbia, Canada | 13 | 3 | done 2026-12-26, `full-checks-s.md` |
+| 63 | Pine Knob Ski & Snowboard (`pine-knob-snowboard`) | Michigan, USA | 13 | 12 | done 2026-12-26, `full-checks-s.md` |
+| 64 | Ski Quechee (`quechee`) | Vermont, USA | 13 | 3 | done 2026-12-26, `full-checks-s.md` |
+| 65 | Swiss Valley Ski Lodge (`swiss-valley-lodge`) | Michigan, USA | 13 | 5 | done 2026-12-26, `full-checks-s.md` |
 | 66 | Bruce Mound Winter Sports Area (`bruce-mound-winter-sports`) | Wisconsin, USA | 12 | 6 |  |
-| 67 | Bryce (`bryce`) | Virginia, USA | 12 | 6 |  |
+| 67 | Bryce (`bryce`) | Virginia, USA | 12 | 6 | done 2026-12-26, `full-checks-s.md` |
 | 68 | Christmas Mountain (`christmas-mountain`) | Wisconsin, USA | 12 | 2 | not possible: its site breaks off the connection |
-| 69 | Hilltop (`hilltop`) | Alaska, USA | 12 | 2 |  |
-| 70 | McIntyre (`mcintyre`) | New Hampshire, USA | 12 | 5 |  |
-| 71 | Medicine Lodge (`medicine-lodge`) | Alberta, Canada | 12 | 4 |  |
+| 69 | Hilltop (`hilltop`) | Alaska, USA | 12 | 2 | done 2026-12-26, `full-checks-s.md` |
+| 70 | McIntyre (`mcintyre`) | New Hampshire, USA | 12 | 5 | done 2026-12-26, `full-checks-s.md` |
+| 71 | Medicine Lodge (`medicine-lodge`) | Alberta, Canada | 12 | 4 | done 2026-12-26, `full-checks-s.md` |
 | 72 | Mont Habitant (`mont-habitant`) | Quebec, Canada | 12 | 3 | done 2026-12-26, `full-checks-r.md` |
-| 73 | Sunridge (`sunridge`) | Alberta, Canada | 12 | 5 |  |
-| 74 | Beech Mountain (`beech-mountain`) | North Carolina, USA | 11 | 8 |  |
-| 75 | Campgaw Mountain (`campgaw-mountain`) | New Jersey, USA | 11 | 7 |  |
-| 76 | Mount Zion (`mount-zion`) | Michigan, USA | 11 | 4 |  |
+| 73 | Sunridge (`sunridge`) | Alberta, Canada | 12 | 5 | not possible: its site's robots.txt closes the folder with its trail map |
+| 74 | Beech Mountain (`beech-mountain`) | North Carolina, USA | 11 | 8 | done 2026-12-26, `full-checks-s.md` |
+| 75 | Campgaw Mountain (`campgaw-mountain`) | New Jersey, USA | 11 | 7 | not possible: its map stands on a file host that refuses us |
+| 76 | Mount Zion (`mount-zion`) | Michigan, USA | 11 | 4 | done 2026-12-26, `full-checks-s.md` |
 | 77 | Ski Sawmill Family (`sawmill-family`) | Pennsylvania, USA | 11 | 5 |  |
 | 78 | Sir Sam's (`sir-sam-s`) | Ontario, Canada | 11 | 5 |  |
-| 79 | Sunburst (`sunburst`) | Wisconsin, USA | 11 | 11 |  |
+| 79 | Sunburst (`sunburst`) | Wisconsin, USA | 11 | 11 | done 2026-12-26, `full-checks-s.md` |
 | 80 | Appalachian Mountain (`appalachian-mountain`) | North Carolina, USA | 10 | 6 |  |
 | 81 | Badger Pass (`badger-pass`) | California, USA | 10 | 5 |  |
 | 82 | Cannonsburg (`cannonsburg`) | Michigan, USA | 10 | 8 |  |

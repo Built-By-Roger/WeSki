@@ -1,19 +1,53 @@
 {
- "source": "Medicine Lodge trail map 2020-22 (skimap 23426)",
- "fetched": "2026-12-14",
+ "source": "the hill's own trail map of November 2020, the one its site still gives (www.medicinelodgeskihill.com, page prices--map, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
-  "Beddoes Bottom": 0,
+  "Beddoes' Bottom": 0,
   "Bud's Delight": 1,
   "Main Event": 2,
-  "Maskeptoon": 1,
+  "Maskepetoon": 1,
   "Pipeline": 1,
   "Rude Awakening": 2,
   "Sidewinder": 1,
   "Steepest Inc.": 2,
-  "Truck & Go": 0,
+  "Tuck & Go": 0,
   "Wild West": 1,
-  "Yellowlegs Pass": 1
+  "Yellowlegs Pass": 1,
+  "Rocky View": 0,
+  "Far Out": 1
  },
  "blue_black": [],
- "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (no site of the resort found that answers); the ratings stay as they are"
+ "source_check": "2026-12-26: the hill's site answers and gives its map of November 2020",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way; the changes here are what both readings saw",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the map. The lower ends of our Main Event and Steepest Inc. are written Big Easy and Roller Coaster (green) there without a border; they stay black. Printed there and not on ours: Short & Sweet, Liftie's Way and the ways from the middle station",
+ "changes": [
+  {
+   "run": "Rocky View (upper part of the old line)",
+   "way": 971525489,
+   "from": 1,
+   "to": 0,
+   "source": "the hill's own trail map of November 2020, the one its site still gives (www.medicinelodgeskihill.com, page prices--map, read 2026-12-26): Rocky View, green",
+   "date": "2026-12-26",
+   "method": "map, by name and place; easier",
+   "second_read": {
+    "to": 0,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Maskepetoon (upper half of the line that was Tuck & Go)",
+   "way": 971525500,
+   "from": 0,
+   "to": 1,
+   "source": "the hill's own trail map of November 2020, the one its site still gives (www.medicinelodgeskihill.com, page prices--map, read 2026-12-26): Maskepetoon, blue, as far as Short & Sweet comes in",
+   "date": "2026-12-26",
+   "method": "map, by name and place; made harder",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ]
 }
