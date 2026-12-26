@@ -39,5 +39,9 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "drop_ways": {
+  "419954000": "1b, a red shortcut between the bends of Familienabfahrt: neither drawn on nor in the list of the resort's own winter panorama and its list of pistes, state of 19.12.2026 (www.bergbahn-pillersee.com, read 2026-12-26), found so by two readers",
+  "1246026072": "1c, a black shortcut between the bends of Familienabfahrt: neither drawn on nor in the list of the resort's own winter panorama and its list of pistes, state of 19.12.2026 (www.bergbahn-pillersee.com, read 2026-12-26), found so by two readers"
  }
 }

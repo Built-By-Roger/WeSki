@@ -4,16 +4,16 @@
  "trail_map": {
   "season": null,
   "year": null,
-  "source": "resort map (skimap.org)",
-  "url": null,
+  "source": "Valfjället piste map (valfjallet.se/vinter/skidakning/pistkarta), compared run by run 2026-12-23: line colours read again; all agree. First read from: resort map (skimap.org)",
+  "url": "https://www.valfjallet.se/file/vinter-1/skidakning/pistkartafullstor.jpg",
   "skimap_area": "14436",
   "skimap_map": null,
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "resort map (skimap.org)",
-  "fetched": "2026-12-14"
+  "source": "Valfjället piste map (valfjallet.se/vinter/skidakning/pistkarta), compared run by run 2026-12-23: line colours read again; all agree. First read from: resort map (skimap.org)",
+  "fetched": "2026-12-23"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zm.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

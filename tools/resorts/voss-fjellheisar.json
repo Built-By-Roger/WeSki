@@ -42,5 +42,17 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "drop_ways": {
+  "52264980": "a flat green line behind Hangurstoppen: not drawn on the resort's own piste map of 2025 with its list (www.vossresort.no, reintzmap2025, read 2026-12-26), found so by two readers: only cross-country tracks are there",
+  "543765166": "a second blue line beside 17 Nyestølsløypa: not drawn on the resort's own piste map of 2025 with its list (www.vossresort.no, reintzmap2025, read 2026-12-26), found so by two readers"
+ },
+ "way_names": {
+  "902138048": "15 Tealøypa",
+  "42947479": "19 Utforløype",
+  "828989604": "19 Utforløype",
+  "902144210": "5 Grebbesbakken",
+  "1319005475": "8a Familieløypa"
+ },
+ "way_names_note": "by the numbers on the resort's own piste map of 2025 with its list (www.vossresort.no, reintzmap2025, read 2026-12-26), two readings agree. 902138048 is called 14 Panoramaløypa in OpenStreetMap, but it runs close beside the Slettafjell lifts down to their foot, as the red 15 does; the green 14 swings out to the hut above Hangurstoppen"
 }

@@ -393,3 +393,6 @@ Aillon-Margériaz (reservation.chamberymontagnes.com), Hochzeiger (www.hochzeige
 
 **Europe, seventeenth group (`full-checks-zl.md`, 2026-12-26): open, maps or lists read:** Buffaure (www.valdifassalift.it), Hinterstoder (skisport.com), Ratschings (www.ratschings-jaufen.it), Elsigenalp (infosnow.ch), Bergeralm (www.bergeralm.net), Alpe Cermis (www.alpecermis.it),
 Lavarone (www.alpecimbra.it), Col de Rousset (www.lesstationsdeladrome.fr, a picture of half the area), Björnrike (www.skistar.com), Jakobshorn (api.davos.ch), Shuttleberg (www.shuttleberg.com), Kasberg (kasberg.at).
+
+**Europe, eighteenth group (`full-checks-zm.md`, 2026-12-26): open, maps or lists read:** Valfjället (www.valfjallet.se), Voss (www.vossresort.no), Buchensteinwand (www.bergbahn-pillersee.com), Balme - Vallorcine (en.chamonix.com, static.apidae-tourisme.com), Černá hora (mapa.skiresort.cz), Elm (sportbahnenelm.ch),
+Hassela (hasselaski.se), Piani di Bobbio (pianidibobbio.com), Monte Bondone (www.skimontebondone.it), Nalovardo (nalovardo.se), Bjelašnica (mapa.ocbjelasnica.com), Crévoux (www.serreponcon.com).
