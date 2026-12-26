@@ -1,21 +1,41 @@
 {
- "source": "Ski Big Bear trail map 2024",
- "fetched": "2026-12-14",
+ "source": "the resort's own trail map (www.ski-bigbear.com/conditions-trail-map, read 2026-12-26); and its run list with levels on the same page, which also gives the Easiest Way to the Bottom: Snowbird, Whispering Run, Lower Jamboree, Upper Eagles Pass, Lower Eagles Pass, Cruisin'",
+ "fetched": "2026-12-26",
  "runs": {
   "Cruisin'": 0,
   "Devil's Dip": 2,
   "Grizzly": 1,
-  "Lower Eagle Pass": 0,
+  "Lower Eagle's Pass": 0,
   "Lower Jamboree": 0,
   "Lower Polar Bear": 2,
-  "Lower Thunder": 2,
+  "Lower Thundercloud": 2,
   "Screaming Demon": 3,
   "Short Cut": 1,
   "Snowbird": 0,
   "Upper Jamboree": 1,
   "Upper Polar Bear": 1,
-  "Upper Thunder": 2,
-  "Whispering Run": 0
+  "Upper Thundercloud": 2,
+  "Whispering Run": 0,
+  "Upper Eagle's Pass": 0,
+  "Sheldon's Way": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every line placed the same way and every level the same, except that nearly all of our Short Cut is Upper Eagles Pass (green)",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with map and list. The map draws Short Cut longer than the 14 m left on ours; the fork is taken as the boundary. Printed there and not on ours: the Terrain Park (blue), Devil's Bowl (black) and the Sun Kid lift",
+ "changes": [
+  {
+   "run": "Upper Eagle's Pass (the first 210 m of the line Short Cut)",
+   "way": 392376110,
+   "from": 1,
+   "to": 0,
+   "source": "the resort's own trail map (www.ski-bigbear.com/conditions-trail-map, read 2026-12-26): green; its run list with levels on the same page, which also gives the Easiest Way to the Bottom: Snowbird, Whispering Run, Lower Jamboree, Upper Eagles Pass, Lower Eagles Pass, Cruisin'",
+   "date": "2026-12-26",
+   "method": "map, by place, and the list's own easiest way down; one level; steepest 13 degrees; cut at the fork",
+   "second_read": {
+    "to": 0,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ]
 }

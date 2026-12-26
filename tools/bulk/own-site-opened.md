@@ -337,4 +337,8 @@ Snoqualmie (Alpental) loads by script.
 crawl-delay 3).
 
 **Not opened or without a map for us (2026-12-26), nothing worked around:** Andes Tower Hills (`andes-tower-hills`): its pages open, its map is only on static.wixstatic.com, which refuses us.
-Granite Gorge (`granite-gorge`): granitegorge.com answers with an open robots.txt, but the connection to www.granitegorge.com fails before its robots.txt can be read, so no page was opened.
+Granite Gorge (`granite-gorge`): the address with www fails; the one without www is open and was read later that day.
+
+**The part after that (`full-checks-q.md`, 2026-12-26): open, maps or lists read:** Phoenix Mountain (skiphoenix.ca), Thunder Ridge, Titcomb (www.titcombmountain.com), Granite Gorge
+(granitegorge.com without www, crawl-delay 10), Big Bear (www.ski-bigbear.com), Bradford, Buck Hill, Harper, Eastlink Park (crawl-delay 10), La Tuque (www.ville.latuque.qc.ca, the town that
+runs the hill), Tussey (a list, no map), Fairview (`/api/` is closed). **Not opened:** Glen Eden (gleneden.on.ca: 403), Hickory (skihickory.com does not open, with www it is a closed shop page).

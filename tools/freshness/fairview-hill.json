@@ -4,16 +4,16 @@
  "trail_map": {
   "season": null,
   "year": 2011,
-  "source": "Ski Fairview trail map 2011-17 (skimap 14307)",
-  "url": null,
+  "source": "Fairview's own interactive trail map (skifairview.com/trail-map, typed list of 15 runs with levels, 2026-12-23); 12 of 12 runs agree with it. The rest from: Ski Fairview trail map 2011-17 (skimap 14307)",
+  "url": "https://skifairview.com/trail-map",
   "skimap_area": "3406",
   "skimap_map": null,
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "Ski Fairview trail map 2011-17 (skimap 14307)",
-  "fetched": "2026-12-14"
+  "source": "Fairview's own interactive trail map (skifairview.com/trail-map, typed list of 15 runs with levels, 2026-12-23); 12 of 12 runs agree with it. The rest from: Ski Fairview trail map 2011-17 (skimap 14307)",
+  "fetched": "2026-12-23"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-q.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

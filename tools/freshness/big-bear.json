@@ -4,16 +4,16 @@
  "trail_map": {
   "season": null,
   "year": 2024,
-  "source": "Ski Big Bear trail map 2024",
-  "url": null,
+  "source": "the resort's own trail map (www.ski-bigbear.com/conditions-trail-map, read 2026-12-26); and its run list with levels on the same page, which also gives the Easiest Way to the Bottom: Snowbird, Whispering Run, Lower Jamboree, Upper Eagles Pass, Lower Eagles Pass, Cruisin'",
+  "url": "https://www.ski-bigbear.com/conditions-trail-map",
   "skimap_area": "237",
   "skimap_map": null,
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "Ski Big Bear trail map 2024",
-  "fetched": "2026-12-14"
+  "source": "the resort's own trail map (www.ski-bigbear.com/conditions-trail-map, read 2026-12-26); and its run list with levels on the same page, which also gives the Easiest Way to the Bottom: Snowbird, Whispering Run, Lower Jamboree, Upper Eagles Pass, Lower Eagles Pass, Cruisin'",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": "naip"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-q.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

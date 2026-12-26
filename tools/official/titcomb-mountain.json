@@ -1,6 +1,6 @@
 {
- "source": "Titcomb Mountain trail map 2025-27",
- "fetched": "2026-12-14",
+ "source": "the resort's own trail map (www.titcombmountain.com/the-mountain/trail-maps, read 2026-12-26); and its operations list with a level for each run (read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Beagle": 0,
   "Bunny": 0,
@@ -17,7 +17,11 @@
   "Otter Slide": 2,
   "The Main": 1,
   "Upper Fox": 1,
-  "Youngs Way": 0
+  "Young's Way": 0,
+  "Upper Bunny": 0,
+  "Lower Bunny": 0
  },
- "blue_black": []
+ "blue_black": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every line placed the same way and every level the same; the outer lower part of our Deception matches no printed run where it lies",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with map and list; every level is the same. The map draws Deception a little farther in than ours (black either way). Printed there and not on ours: Forster's Forest (black), Koa's Glade, Lorraine's Glade, Pat's Park on Beagle, and Bobcat (blue, on the list only)"
 }
