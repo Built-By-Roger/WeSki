@@ -80,6 +80,8 @@ in `public/data/index.json` (`name`, `local`, `names`), made by `tools/place_nam
 outline (`tools/fetch_names.py` → `tools/names_i18n.json`; run it again after adding mountains) and
 `tools/english_names.json` for mountains OpenStreetMap names only in their own script; the app picks them in
 `src/mountainnames.js`. Search finds a mountain by any of its names.
+Help words (ski patrol, first aid, mountain rescue, fire station) are translated only as whole phrases that mean such a
+post ("poste de secours"); a help word left over in a name ("Notre-Dame du Bon Secours") switches the translation off (`PLAIN`).
 
 ## Emergency button (2026-11-23, issue #92)
 
