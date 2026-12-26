@@ -481,3 +481,24 @@ This file is the reference: a mountain gets its result in the last column.
 | 447 | Buron (`buron`) | Bavaria, Germany | 0 | 2 |  |  |
 | 448 | Hohenbogen (`hohenbogen`) | Bavaria, Germany | 0 | 2 |  |  |
 | 449 | Jaunpass (`jaunpass`) | Bern, Switzerland | 0 | 2 |  |  |
+
+## Look again in January 2027
+
+Mountains of the first list that were skipped or done in part on 2026-12-26 for a reason that can pass. The other skipped ones have a site or a map host that refuses us, or nothing of
+their own to read: they are not opened again.
+
+| Mountain | Why it could not be done on 2026-12-26 |
+| --- | --- |
+| Colere (`colere`) | the certificate of its site fails |
+| Ulricehamn Skicenter (`ulricehamn-skicenter`) | the certificate of its site is not valid |
+| Wintersport Arena Holzelfingen (`wintersport-arena-holzelfingen`) | the certificate of its site has expired |
+| Elatohori (`elatohori`) | the certificate of its site is not valid |
+| Raggal (`raggal`) | the certificate of its site is not valid |
+| Serre Eyraud (`serre-eyraud`) | its site does not answer |
+| Hoch-Imst (`hoch-imst`) | its site shows only a consent page |
+| Tschiertschen (`tschiertschen`) | the robots.txt of the server with its report and map could not be read |
+| Vals (`vals`) | the robots.txt of the host with its piste plan could not be read |
+| Popova Shapka (`resort-bogovinje-municipality`) | the robots.txt of its site could not be read |
+| Ski Center Brezovica (`center-brezovica`) | its site is being rebuilt |
+| Lus la Jarjatte (`lus-la-jarjatte`) | in part: its page shows only a corner of its new map |
+| Abondance (`abondance`) | in part: no map of this winter was found |
