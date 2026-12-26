@@ -66,5 +66,7 @@
    "end": true,
    "why": "its only onward run (Barbioules Adultes) starts on the lift's line 23 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "way_tags": {"49845521": {"aerialway:detachable": "yes"}, "95034214": {"aerialway:detachable": "yes"}, "95034210": {"aerialway:detachable": "yes"}, "49845520": {"aerialway:detachable": "no"}},
+ "way_tags_note": "Cap de Pales, Sérias, Serre Doumenge and Privilège are of the type DETACHABLE_CHAIRLIFT in the lift list of the operator's own page (https://www.n-py.com/fr/peyragudes/bike-park, read 2026-12-25); Flamme, Cimes and Cabanou are plain CHAIRLIFT and stay. Privilège stays at the slow time on purpose: with the fast one a green trip, Aladin to Boum, gets 37 m above its level (row 988 of tools/bulk/rebuild-queue.md)"
 }

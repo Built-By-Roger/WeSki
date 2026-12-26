@@ -109,5 +109,7 @@
    "",
    "Setúria"
   ]
- }
+ },
+ "way_tags": {"52010729": {"aerialway:detachable": "yes"}, "52038527": {"aerialway:detachable": "yes"}, "1349056256": {"aerialway:detachable": "yes"}, "52009565": {"aerialway:detachable": "yes"}, "42014211": {"aerialway:detachable": "yes"}, "52010876": {"aerialway:detachable": "no"}},
+ "way_tags_note": "Setúria, Les Fonts, Port Negre, La Serra II, Josep Serra and El Cubil carry the sign D (desembragable) on the resort's own map 2025-26, read 2026-12-25; Coll de la Botella, La Tossa, El Cortal, La Carbonera, La Caubella and La Serra I do not. El Cubil stays at the slow time on purpose: with the fast one green skiers get 29 m more above their level (row 987 of tools/bulk/rebuild-queue.md)"
 }

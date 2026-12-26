@@ -147,7 +147,8 @@ question+="..."`, and in the row. Never make a rating easier, and never hide a n
     `--app <folder of the last release>` (`git worktree add <folder> v1.3.0`). It asks from every lift top and every lift
     bottom: a count from the tops alone missed most trips that a faster chair leads over harder runs (#841). A trip with
     more ground above the skier's level and none of a harder kind going away is not accepted: leave the chair that causes
-    it as it is live, with a row in `rebuild-queue.md`. Trips over 5 minutes longer need a reason (less hard ground, less climbing).
+    it as it is live, with a row in `rebuild-queue.md`. An old way that only exists because of an
+    impossible time (a lift faster than `FASTEST` in `tools/lift_tags.py`) does not count as "before". Trips over 5 minutes longer need a reason (less hard ground, less climbing).
 11. **Mountain card:** the pipeline makes it. If the card says "no mountain card", run
     `node tools/mountain_cards.mjs <id>`. If the map did not change, revert the card diff, but keep a new card when
     the old one showed other counts than the map (Park City).
