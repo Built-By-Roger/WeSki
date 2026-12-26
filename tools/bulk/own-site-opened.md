@@ -294,3 +294,10 @@ openly (what was read then is used) and stopped another session's with a check f
 
 **Crotched Mountain, Boreal (2026-12-26): do not open.** www.crotchedmtn.com answers a request for robots.txt with a refusal page. www.rideboreal.com is open, but its run list
 loads by script and its trail map sits on cms.rideboreal.com, whose robots.txt closes everything.
+
+**Shawnee Mountain (`shawnee-mountain`): bot check since 2026-12-26, do not open.** shawneemt.com answered plain requests early that day (what was read then is used) and stopped
+another session's later with a check for automated readers.
+
+**White Pine (`white-pine`), Sky Tavern (`sky-tavern`): open since 2026-12-26.** `hand-check-priority.md` listed both as closed, because their robots.txt names our kind of
+reader. It is the standard file of their website maker: the names stand in one group together with `*`, and the group closes only a few paths. Everything else may be read. A site
+whose robots.txt closes everything to our kind of reader in a group of its own stays closed.

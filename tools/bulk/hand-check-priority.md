@@ -354,8 +354,9 @@ the sign changes) and Soda Springs (Lodge Return, green to blue: the resort's li
 it green, so the harder is taken). The resort's own page is now the source, all agree: Spitzingsee, Mont Ripley, Pomerelle,
 Wildhaus, Marunuma, Yuzawa Nakazato, Togakushi, Mt Baldy, Saint-Léger, Pelvoux, Misery Mountain, Shames, Pass Powderkeg,
 Rabbit Hill, Rifflsee, Vallée Bleue, Snow Trails, Riksgränsen, Ceillac, Tahoe Donner. Easier in the file only: five runs at
-Solnechnaya Dolina, イエローB at Marunuma, La Débarque at Vallée Bleue. No permitted source: Monte Pora, Snow Valley, Pine Creek,
+Solnechnaya Dolina, イエローB at Marunuma, La Débarque at Vallée Bleue (wrong, put back to double black on 2026-12-26). No permitted source: Monte Pora, Snow Valley, Pine Creek,
 White Pine, Karuizawa Prince, Numajiri, Sky Tavern, Sobolinaya, Popova Shapka; Niseko's www.niseko-united.com is only a parked address.
+(White Pine and Sky Tavern are open after all: see the end of `own-site-opened.md`.)
 
 Result of the fourth batch (2026-12-23), 21 mountains. Harder: Monte Bondone (3-Tre Vaneze, 184435037, blue to red: run Q in
 the resort's table of October 2026). The resort's own page is now the source, all agree or live is harder: Saariselkä,
@@ -1390,7 +1391,7 @@ Claimed 2026-12-24 (aerial, #809, branch `claude/jackson-hole-check`): Jackson H
 ## Full hand checks outside the two lists: the first 30 (2026-12-25, #837)
 
 Claimed by aerial. Live mountains that are in neither typed-list table above and not in #836, by the order below and then by size, North America
-first (rows 16 to 30: `full-checks-b.md`; the next twelve: `full-checks-c.md`; the twelve after those: `full-checks-d.md`; a third twelve: `full-checks-e.md`; a fourth: `full-checks-f.md`; a fifth: `full-checks-g.md`; a sixth: `full-checks-h.md`; a seventh: `full-checks-i.md`; an eighth: `full-checks-j.md`; a ninth: `full-checks-k.md`). Left out: Epic resorts and others whose sites refuse us, Wolf Creek and Powder Mountain (ne1), and mountains checked again since 23 December.
+first (rows 16 to 30: `full-checks-b.md`; the next twelve: `full-checks-c.md`; the twelve after those: `full-checks-d.md`; a third twelve: `full-checks-e.md`; a fourth: `full-checks-f.md`; a fifth: `full-checks-g.md`; a sixth: `full-checks-h.md`; a seventh: `full-checks-i.md`; an eighth: `full-checks-j.md`; a ninth: `full-checks-k.md`; a tenth: `full-checks-l.md`). Left out: Epic resorts and others whose sites refuse us, Wolf Creek and Powder Mountain (ne1), and mountains checked again since 23 December.
 Ratings, joins, lifts, missing and doubled runs and two-way lifts, each against the resort's own current map and list.
 
 | # | Mountain | Runs | Lifts | Result |
@@ -1487,4 +1488,4 @@ names us in its robots.txt; the same resort's address without www does not, but 
 China Peak (map on static.wixstatic.com), Thredbo (map on cdn.thredbo.com.au), Bolsterlang (list from Intermaps), Tarvisio,
 Zieleniec, Gore, Belleayre, Colere, Waterville Valley, Sansicario, Crévacol, Seven Springs. No map or list with levels found on
 the own site: Tschiertschen, Nevis Range. Second round, closed too: Poley Mountain, Showdown, Dundret, Mystery Mountain, San
-Bernardino and White Pine (robots.txt names us), Mountain High (closed to all), Nara (robots.txt not readable).
+Bernardino and White Pine (robots.txt names us; White Pine is open after all, see `own-site-opened.md`), Mountain High (closed to all), Nara (robots.txt not readable).
