@@ -33,7 +33,7 @@ Hidden at Ancelle: the second lines of Goulet (229596718) and Sapet (251498001),
 Read on 2026-12-26 (UTC):
 
 - Poiana Brașov, 21:13, home page www.schipoianabrasov.ro: "În caz de accident în zonă montană se va apela numărul unic de urgență 112 sau Dispeceratul Salvamont Poiana Brașov – tel.: 0726 686 693".
-- Malyovitsa, 21:13, foot of the page malyovitsa.com: "Централна планинска служба … Аварийни телефони – 1470, 0887 100 237, 02 963 2000". The app dials 1470.
+- Malyovitsa, 21:50, the ski zone's general terms, 9.1 (https://malyovitsa.com/wp-content/uploads/2026/12/obshti-usloviya-za-polzvane-na-ski-zona.pdf): "Планинската спасителна служба при Българския червен кръст (ПСС при БЧК) отговаря на тел. 1470 или на тел. 112". The page of runs and lifts gives the same number at its foot (https://malyovitsa.com/bg/winter/pisti-i-vlekove/, read 21:14: "Централна планинска служба … Аварийни телефони – 1470, 0887 100 237, 02 963 2000"). The app dials 1470.
 - Ancelle, 21:22, the piste map on ancelleski.fr: "Pôle de secours 06 72 71 58 87".
 - Makov - Kasárne, 21:21, www.kasarnejavorniky.sk: "HZS: 18 300".
 
@@ -52,4 +52,7 @@ Trips from lift to lift compared with today's directions and with v1.3.0; the co
 | Ancelle | `preview/saved/ancelle-chk/` | 0 | 1512 / 1512 | none | shorter: 42 to 49 m less on foot; 23 trips for a green skier have 4 or 26 m more red, because they stay on Goulet | none |
 | Deštné | `preview/saved/destne-v-orlickych-horach-chk/` | 0 | 264 / 264 | none | none | none |
 | Bouřňák | `preview/saved/bournak-chk/` | 0 | 180 / 180 | none | none | none |
-| Skiarena Steibis | `preview/saved/skiarena-steibis-chk/` | 0 | 1512 / 1512 | none | shorter: 110 to 377 m less on foot and up to 2.5 minutes quicker; 117 trips for a green skier have up to 150 m more red, none two levels. Pieces with the same name now join, so the directions ski on where they went on foot | none |
+| Skiarena Steibis | `preview/saved/skiarena-steibis-chk/` | 0 | 1512 / 1512 | none | 0.4 to 2.5 minutes quicker and 110 to 377 m less on foot; 117 trips for a green skier have up to 151 m more red, none two levels (see below) | none |
+
+**Steibis, why names alone change the trips:** pieces with the same name now join. Before, the directions left the red Bärenloch and went 110 to 377 m on foot across the slope beside it; now they stay on it down to the Bärenlochlift and the Fluhexpress.
+Bärenloch (5a) is red on the resort's map and in its list. The map (the one on its site, file of January 2026) shows no green or blue way from the Hohenegg to either lift: only 5a leads to both, the red Birkenhang (8) also to the Bärenlochlift and ski route 14 also to the Fluhexpress. So nothing easier is missing on ours.
