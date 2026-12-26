@@ -12,7 +12,7 @@ current map or run list. A mountain that is only named in a list of claims, or h
 
 Of the first 146: **87** are done, **18** could only be done in part, **40** are not possible, **1** waits for the owner, **0** are still to do.
 
-Of the 303 after them: **21** are done, **3** could only be done in part, **0** are not possible, **279** are still to do.
+Of the 303 after them: **34** are done, **2** could only be done in part, **0** are not possible, **267** are still to do.
 
 This file is the reference: a mountain gets its result in the last column.
 
@@ -195,10 +195,10 @@ This file is the reference: a mountain gets its result in the last column.
 | 159 | Skigebiet Fellhorn/Kanzelwand (`fellhorn-kanzelwand`) | Bavaria, Germany | 32 | 12 |  | done 2026-12-26, `full-checks-zg.md` |
 | 160 | Metabief - Mont d'or (`metabief-mont-d-or`) | Doubs, France | 32 | 12 |  | partly 2026-12-26, `full-checks-zg.md` |
 | 161 | Kittelfjäll (`kittelfjall`) | Vasterbotten County, Sweden | 32 | 5 |  | done 2026-12-26, `full-checks-zg.md` |
-| 162 | La Norma (`la-norma`) | Savoie, France | 31 | 15 |  | partly 2026-12-26, `full-checks-zh.md` |
+| 162 | La Norma (`la-norma`) | Savoie, France | 31 | 15 |  | done 2026-12-26, `full-checks-zi.md` |
 | 163 | Idre Himmelfjäll (`idre-himmelfjall`) | Dalarna, Sweden | 31 | 13 |  | done 2026-12-26, `full-checks-zh.md` |
 | 164 | Bürchen - Törbel (`burchen-torbel`) | Valais, Switzerland | 31 | 7 |  | done 2026-12-26, `full-checks-zh.md` |
-| 165 | Queyras - Molines/Saint-Véran (`queyras-molines-saint-veran`) | Hautes-Alpes, France | 30 | 13 |  |  |
+| 165 | Queyras - Molines/Saint-Véran (`queyras-molines-saint-veran`) | Hautes-Alpes, France | 30 | 13 |  | done 2026-12-26, `full-checks-zi.md` |
 | 166 | Reiteralm (`reiteralm`) | Salzburg, Austria | 30 | 13 |  | done 2026-12-26, `full-checks-zh.md` |
 | 167 | Bergbahnen Disentis (`bergbahnen-disentis`) | Graubunden, Switzerland | 30 | 12 |  |  |
 | 168 | Skigebiet Diedamskopf (`diedamskopf`) | Vorarlberg, Austria | 30 | 10 |  |  |
@@ -206,22 +206,22 @@ This file is the reference: a mountain gets its result in the last column.
 | 170 | Scuol Motta Naluns (`scuol-motta-naluns`) | Graubunden, Switzerland | 29 | 13 |  | done 2026-12-26, `full-checks-zh.md` |
 | 171 | Vemdalsskalet (`vemdalsskalet`) | Jamtland, Sweden | 29 | 13 |  | done 2026-12-26, `full-checks-zh.md` |
 | 172 | Rauland skisenter (`rauland-skisenter-2`) | Vestfold og Telemark, Norway | 29 | 11 |  | done 2026-12-26, `full-checks-zh.md` |
-| 173 | Aprica (`aprica`) | Sondrio, Italy | 28 | 15 |  |  |
+| 173 | Aprica (`aprica`) | Sondrio, Italy | 28 | 15 |  | done 2026-12-26, `full-checks-zi.md` |
 | 174 | Artesina (`artesina`) | Cuneo, Italy | 28 | 13 |  | done 2026-12-26, `full-checks-zh.md` |
 | 175 | Grindelwald First (`grindelwald-first`) | Bern, Switzerland | 28 | 13 |  |  |
-| 176 | Le Collet d'Allevard (`le-collet-d-allevard`) | Isère, France | 28 | 10 |  |  |
-| 177 | Valfréjus (`valfrejus`) | Savoie, France | 28 | 10 |  |  |
+| 176 | Le Collet d'Allevard (`le-collet-d-allevard`) | Isère, France | 28 | 10 |  | done 2026-12-26, `full-checks-zi.md` |
+| 177 | Valfréjus (`valfrejus`) | Savoie, France | 28 | 10 |  | done 2026-12-26, `full-checks-zi.md` |
 | 178 | Carezza (`carezza`) | Bolzano/Bozen, Italy | 27 | 15 |  | done 2026-12-26, `full-checks-zh.md` |
-| 179 | Guzet-Neige (`guzet-neige`) | Ariège, France | 27 | 14 |  |  |
-| 180 | Montagnes de Lans (`montagnes-de-lans`) | Isère, France | 27 | 12 |  |  |
-| 181 | Gréolières-Les-Neiges (`greolieres-les-neiges`) | Alpes-Maritimes, France | 27 | 9 |  |  |
-| 182 | Roc d'Enfer (`roc-d-enfer`) | Haute-Savoie, France | 26 | 16 |  |  |
-| 183 | Corvatsch-Furtschellas (`corvatsch-furtschellas`) | Graubunden, Switzerland | 26 | 15 |  |  |
+| 179 | Guzet-Neige (`guzet-neige`) | Ariège, France | 27 | 14 |  | done 2026-12-26, `full-checks-zi.md` |
+| 180 | Montagnes de Lans (`montagnes-de-lans`) | Isère, France | 27 | 12 |  | done 2026-12-26, `full-checks-zi.md` |
+| 181 | Gréolières-Les-Neiges (`greolieres-les-neiges`) | Alpes-Maritimes, France | 27 | 9 |  | done 2026-12-26, `full-checks-zi.md` |
+| 182 | Roc d'Enfer (`roc-d-enfer`) | Haute-Savoie, France | 26 | 16 |  | done 2026-12-26, `full-checks-zi.md` |
+| 183 | Corvatsch-Furtschellas (`corvatsch-furtschellas`) | Graubunden, Switzerland | 26 | 15 |  | done 2026-12-26, `full-checks-zi.md` |
 | 184 | Les Karellis (`les-karellis`) | Savoie, France | 26 | 14 |  |  |
 | 185 | Zauchensee-Flachauwinkl (`zauchensee-flachauwinkl`) | Salzburg, Austria | 26 | 14 |  |  |
-| 186 | Ordino-Arcalis (`ordino-arcalis`) | Ordino, Andorra | 26 | 11 |  |  |
-| 187 | Glencoe Mountain (`glencoe-mountain`) | Highland, GB | 26 | 9 |  |  |
-| 188 | Hovden Alpinsenter (`hovden-alpinsenter`) | Agder, Norway | 26 | 9 |  |  |
+| 186 | Ordino-Arcalis (`ordino-arcalis`) | Ordino, Andorra | 26 | 11 |  | done 2026-12-26, `full-checks-zi.md` |
+| 187 | Glencoe Mountain (`glencoe-mountain`) | Highland, GB | 26 | 9 |  | done 2026-12-26, `full-checks-zi.md` |
+| 188 | Hovden Alpinsenter (`hovden-alpinsenter`) | Agder, Norway | 26 | 9 |  | done 2026-12-26, `full-checks-zi.md` |
 | 189 | Gargellen (`gargellen`) | Vorarlberg, Austria | 26 | 8 |  |  |
 | 190 | Espace Cambre d'Aze (`espace-cambre-d-aze`) | Pyrénées-Orientales, France | 25 | 15 |  |  |
 | 191 | Aussois (`aussois`) | Savoie, France | 25 | 10 |  |  |

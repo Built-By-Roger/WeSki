@@ -2,18 +2,18 @@
  "id": "la-norma",
  "name": "La Norma",
  "trail_map": {
-  "season": null,
+  "season": "2025-26",
   "year": 2026,
-  "source": "La Norma's piste bulletin, the Lumiplan bulletin for the resort, https://bulletinv3.lumiplan.pro/bulletin.php?station=la-norma&lang=fr ('Bulletin de la station de LA NORMA', updated 22/12/2026 à 14:47): every piste with its colour (image DOWNHILL_SKIING_GREEN/BLUE/RED/BLACK) under the sectors Front ",
-  "url": null,
+  "source": "the resort's own piste map 2025-26 (www.valfrejus.ski, Plan-pistes-la-Norma-2025-26-web.jpg, read 2026-12-26)",
+  "url": "https://www.valfrejus.ski/wp-content/uploads/2026/02/Plan-pistes-la-Norma-2025-26-web.jpg",
   "skimap_area": "759",
   "skimap_map": null,
-  "read_on": "2026-12-22"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "La Norma's piste bulletin, the Lumiplan bulletin for the resort, https://bulletinv3.lumiplan.pro/bulletin.php?station=la-norma&lang=fr ('Bulletin de la station de LA NORMA', updated 22/12/2026 à 14:47): every piste with its colour (image DOWNHILL_SKIING_GREEN/BLUE/RED/BLACK) under the sectors Front ",
-  "fetched": "2026-12-22"
+  "source": "the resort's own piste map 2025-26 (www.valfrejus.ski, Plan-pistes-la-Norma-2025-26-web.jpg, read 2026-12-26)",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-13"
@@ -27,7 +27,7 @@
  },
  "hand_check": {
   "date": "2026-12-26",
-  "note": "Partly checked (#837): levels, names and lifts against the resort's own list; its map could not be read. See tools/bulk/full-checks-zh.md."
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zi.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

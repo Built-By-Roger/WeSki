@@ -46,5 +46,13 @@
   "other": 100.0
  },
  "two_way_lifts": ["118282687", "29183922"],
- "two_way_lifts_note": "corvatsch-diavolezza.ch, pedestrian tickets winter: 'Retour Surlej–Murtèl', 'Retour Surlej–Corvatsch'; read 2026-12-24"
+ "two_way_lifts_note": "corvatsch-diavolezza.ch, pedestrian tickets winter: 'Retour Surlej–Murtèl', 'Retour Surlej–Corvatsch'; read 2026-12-24",
+ "way_names": {
+  "158374686": "Muntanella"
+ },
+ "way_names_note": "158374686 is the last piece of the red 20 on the resort's own piste map and list on infosnow.ch (?id=42, read 2026-12-26), two readings agree",
+ "drop_ways": {
+  "158374688": "Chüderun, a cross link from 21 to 20: not on the resort's own piste map and list on infosnow.ch (?id=42, read 2026-12-26), found so by two readers; 21 Chüderun is the run beside the lift",
+  "55888125": "unnamed way straight down to the Furtschellas chair: not on the resort's own piste map and list on infosnow.ch (?id=42, read 2026-12-26), found so by two readers"
+ }
 }

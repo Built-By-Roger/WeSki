@@ -3,17 +3,17 @@
  "name": "Guzet-Neige",
  "trail_map": {
   "season": "2025-26",
-  "year": null,
-  "source": "resort's own piste map for winter 2025-26 (guzet.ski/media/v/c4028385a3/image/guzetb2c/cms/media/hiver%2025-26/Plan_pistes_Guzet_2025.jpg, on the resort's 'La station' page; guzet.fr now redirects to guzet.ski): each run's line colour beside its name, legend Facile/Difficulté moyenne/Difficile/Très ",
-  "url": null,
+  "year": 2025,
+  "source": "the resort's own piste map 2025 (www.guzet.ski, Plan_pistes_Guzet_2025.jpg, read 2026-12-26)",
+  "url": "https://www.guzet.ski/media/v/c4028385a3/image/guzetb2c/cms/media/hiver%2025-26/Plan_pistes_Guzet_2025.jpg",
   "skimap_area": "864",
   "skimap_map": null,
-  "read_on": "2026-12-22"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "resort's own piste map for winter 2025-26 (guzet.ski/media/v/c4028385a3/image/guzetb2c/cms/media/hiver%2025-26/Plan_pistes_Guzet_2025.jpg, on the resort's 'La station' page; guzet.fr now redirects to guzet.ski): each run's line colour beside its name, legend Facile/Difficulté moyenne/Difficile/Très ",
-  "fetched": "2026-12-22"
+  "source": "the resort's own piste map 2025 (www.guzet.ski, Plan_pistes_Guzet_2025.jpg, read 2026-12-26)",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-22"
@@ -26,8 +26,8 @@
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zi.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

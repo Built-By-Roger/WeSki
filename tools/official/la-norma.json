@@ -1,10 +1,10 @@
 {
- "source": "La Norma's piste bulletin, the Lumiplan bulletin for the resort, https://bulletinv3.lumiplan.pro/bulletin.php?station=la-norma&lang=fr ('Bulletin de la station de LA NORMA', updated 22/12/2026 à 14:47): every piste with its colour (image DOWNHILL_SKIING_GREEN/BLUE/RED/BLACK) under the sectors Front de Neige La Norma, Pra Pied de pistes, Repose, and the lifts with kind; 30 pistes, read 2026-12-22. The resort's own site (www.la-norma.com) could not be reached from this session (connection reset twice), so its piste map was not read; second read still open. Replaces the 2026-12-15 list read from a skimap.org copy of the map (not a source allowed now)",
- "fetched": "2026-12-22",
+ "source": "the resort's own piste map 2025-26 (www.valfrejus.ski, Plan-pistes-la-Norma-2025-26-web.jpg, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "scheme": "colour",
  "runs": {
   "Combe": 0,
-  "Route de le Repose": 0,
+  "Route de la Repose": 0,
   "Avenières": 0,
   "Blanchons": 0,
   "Retour Granges": 0,
@@ -12,7 +12,7 @@
   "Grange 1": 0,
   "Gentianes": 1,
   "Marmottes": 1,
-  "Fontaine aux Oisseaux": 1,
+  "Fontaine aux oiseaux": 1,
   "Stade Fontaine": 1,
   "Myrtilles": 1,
   "Piniers": 1,
@@ -38,7 +38,6 @@
  "map_names": {},
  "not_runs": {},
  "left_untraced": {
-  "Stade Fontaine": "blue, Pra Pied de pistes sector, on the 2026-12-22 bulletin; no line of that name in OpenStreetMap",
   "Grange 1": "green, Repose sector; OpenStreetMap has three pieces named 'Granges' (ways 145484201, 145484203, 145484212, rated green, blue and red there) and which piece is Grange 1 is not settled, so they keep OpenStreetMap's ratings",
   "Grange 2": "blue, Repose sector; see Grange 1"
  },
@@ -75,5 +74,6 @@
   "St Joseph": "the map's 'Saint-Joseph' surface lift",
   "Pré Pinet": "the map's 'Pré Pinet', drawn as a surface lift; the bulletin gives it as a magic carpet (MAGIC_CARPET, 'TLC'): its kind on the map is to be checked"
  },
- "full_check": "2026-12-26: checked in part: names and levels compared with the resort's own piste bulletin (bulletinv3.lumiplan.pro, station la-norma, read 2026-12-26, 16:42 UTC); every level listed there is the same. Its piste map could not be read (the resort's site breaks the connection), so lines and missing runs were not compared. Open: which piece is which Granges (145484212 stays red). Not on ours: Stade Fontaine"
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map 2025-26 (www.valfrejus.ski, Plan-pistes-la-Norma-2025-26-web.jpg, read 2026-12-26) and the bulletin; every level is the same or harder on ours (the lower Myrtilles 832717194 is green there and stays blue). Hidden: six ski routes. Which piece is Grange 1 and which Grange 2 is still not settled",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: the six ski routes are not on the map; Route de la Repose, Fontaine aux oiseaux, Forêt and Sainte-Anne placed the same way; 145484212 is red there; 837596933, a second short Clot line, was not found and stays shown"
 }

@@ -61,5 +61,17 @@
   "Souleillous 2": "rule: not joined to the rest of the lifts on the map",
   "Vallon Blanc": "rule: not joined to the rest of the lifts on the map",
   "Écureuil": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "way_names": {
+  "221204607": "Bamby",
+  "221204609": "Perdrix",
+  "676658534": "Myrtilles",
+  "253698531": "Souleillous 2",
+  "221204608": "Souleillous 1"
+ },
+ "way_names_note": "by the names at the lines on the resort's own piste map 2025 (www.guzet.ski, Plan_pistes_Guzet_2025.jpg, read 2026-12-26), two readings agree; OpenStreetMap has the two Souleillous the other way round",
+ "two_way_lifts": [
+  "148844629"
+ ],
+ "two_way_lifts_note": "Col d'Escot: www.guzet.ski/fr/forfait-pieton-guzet, read 2026-12-26: 'Aller / retour (Picou et Col d'Escot)', 'Retour prévu à 14h30'"
 }

@@ -60,7 +60,7 @@
   "Banked Slalom (red in the bulletin, pink on the map) and Lagopède (blue in the bulletin; not named on the map) are not on our map: look for them at the rebuild.",
   "The unnamed 916 m ski route from 2122 to 1846 m (1343101070) is not on the resort's piste map: it keeps the hardest class, not hidden; look again at the rebuild."
  ],
- "not_on_list": {
-  "252887824": "nothing in this file shows that the resort uses this name; the entry only carries the rating"
- }
+ "not_on_list": {},
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 1343101070 is not on the map, 252887824 is Stade du Col; Jeu and Bovenières placed the same way",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (www.valfrejus.ski, plan-pistes-Valfrejus-2023-2024.jpg, read 2026-12-26) and the bulletin of 2026-12-26; every level is the same. Hidden: the ski route 1343101070. Not on ours: Banked Slalom, Lagopède and Boarder Cross"
 }
