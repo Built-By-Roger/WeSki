@@ -291,3 +291,6 @@ the same resort, does not. The trail map PDF was read from the second address on
 **The Remarkables (`the-remarkables`), Mount Hutt (`mount-hutt`), Coronet Peak (`coronet-peak`): bot check since 2026-12-25, do not open.** This holds for
 www.theremarkables.co.nz, www.mthutt.co.nz, www.coronetpeak.co.nz and www.nzski.com: on 2026-12-25 the first three answered one session's plain requests
 openly (what was read then is used) and stopped another session's with a check for automated readers, and www.nzski.com stopped both.
+
+**Crotched Mountain, Boreal (2026-12-26): do not open.** www.crotchedmtn.com answers a request for robots.txt with a refusal page. www.rideboreal.com is open, but its run list
+loads by script and its trail map sits on cms.rideboreal.com, whose robots.txt closes everything.
