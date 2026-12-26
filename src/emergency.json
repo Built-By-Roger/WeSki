@@ -3301,7 +3301,12 @@
   },
   "l-alpe-du-grand-serre": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 4 76 72 19 91",
+   "tel": "+33476721991",
+   "label": "Ski patrol",
+   "source": "https://media.matheysine-tourisme.com/filer_public/4a/da/4ada741c-3ff1-4a98-a58e-6b4c7c0ce1d2/plan_piste_ags_2026_web.pdf",
+   "source_note": "the resort's own piste map 2026, read 2026-12-26 16:41 UTC: SECOURS +33 (0)4 76 72 19 91",
+   "checked": "2026-12-26"
   },
   "l-audibergue": {
    "country": "FR",
@@ -4949,7 +4954,12 @@
   },
   "rauland-skisenter-2": {
    "country": "NO",
-   "checked": "2026-12-13"
+   "phone": "+47 35 07 23 04",
+   "tel": "+4735072304",
+   "label": "Ski patrol",
+   "source": "https://visitrauland.com/rauland-skisenter/loypekart/",
+   "source_note": "the resort's own piste map 5.2, read 2026-12-26 16:41 UTC: Skipatrulje: (+47) 350 72 304",
+   "checked": "2026-12-26"
   },
   "raurisertal": {
    "country": "AT",
@@ -4977,7 +4987,12 @@
   },
   "reiteralm": {
    "country": "AT",
-   "checked": "2026-12-13"
+   "phone": "+43 6454 7357220",
+   "tel": "+4364547357220",
+   "label": "Ski patrol",
+   "source": "https://www.reiteralm.at/de/aktivitaeten/skifahren/pistenpanorama",
+   "source_note": "the resort's own piste panorama, read 2026-12-26 16:42 UTC: PISTENRETTUNG (+43(0) 6454-7357-220",
+   "checked": "2026-12-26"
   },
   "resort-beijing-050860": {
    "country": "CN",

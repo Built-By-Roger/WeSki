@@ -370,3 +370,10 @@ Osada (nowaosada.pl), Stavtjørn (stavtjornalpin.no), Thaler Höhe (www.thaler-h
 **Europe, twelfth group (`full-checks-zg.md`, 2026-12-26): open, maps or lists read:** Saint-Luc - Chandolin and Pizol (infosnow.ch, pizol.com), Bydalsfjällen (www.bydalsfjallen.se), Boí Taüll (pirineu365.cat), Superbagnères
 (www.haute-garonne-montagne.com), Ramundberget (www.ramundberget.se), Schlick 2000 (www.stubai.at), St Johann (www.bergbahnen-stjohann.at), Fellhorn/Kanzelwand (ok-bergbahnen.tramino.de), Kittelfjäll (kittelfjall.com). **Only a list:** See
 (www.kappl-see.com; its map stands on maps.paznaun-ischgl.com, whose robots.txt cannot be read), Métabief (bulletinv3.lumiplan.pro; its interactive map is closed to us).
+
+**Europe, thirteenth group (`full-checks-zh.md`, 2026-12-26): open, maps or lists read:** La Bresse (labresse.labellemontagne.com, files.ublo.app), L'Alpe du Grand Serre (www.matheysine-tourisme.com, media.matheysine-tourisme.com), Idre
+Himmelfjäll (www.idrehimmelfjall.se), Bürchen and Scuol (infosnow.ch), Reiteralm (www.reiteralm.at and the picture host its pages use), Oppdal (www.alpinco.com), Vemdalsskalet (www.skistar.com), Rauland (visitrauland.com), Artesina
+(www.artesina.it), Carezza (carezza.it). **Only a list:** La Norma (bulletinv3.lumiplan.pro; its own site breaks the connection with and without www).
+
+**woody.cloudly.space (piste maps of Queyras - Molines and Orcières):** its robots.txt only explains the signals; it sets none, has no User-agent or Disallow line, and says a missing signal neither grants nor restricts. So nothing is
+closed (2026-12-26): the piste maps those two resorts link from their own pages may be opened, one request each, nothing else. A page or file that carries its own "ai-input=no" is a refusal. The same holds for other hosts with the same text.

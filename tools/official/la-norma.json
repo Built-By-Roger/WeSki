@@ -74,5 +74,6 @@
   "Norma 2": "the map's 'Norma II' chair",
   "St Joseph": "the map's 'Saint-Joseph' surface lift",
   "Pré Pinet": "the map's 'Pré Pinet', drawn as a surface lift; the bulletin gives it as a magic carpet (MAGIC_CARPET, 'TLC'): its kind on the map is to be checked"
- }
+ },
+ "full_check": "2026-12-26: checked in part: names and levels compared with the resort's own piste bulletin (bulletinv3.lumiplan.pro, station la-norma, read 2026-12-26, 16:42 UTC); every level listed there is the same. Its piste map could not be read (the resort's site breaks the connection), so lines and missing runs were not compared. Open: which piece is which Granges (145484212 stays red). Not on ours: Stade Fontaine"
 }

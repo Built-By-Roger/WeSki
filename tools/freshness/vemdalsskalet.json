@@ -2,18 +2,18 @@
  "id": "vemdalsskalet",
  "name": "Vemdalsskalet",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": 2025,
-  "source": "SkiStar piste map Vemdalsskalet 2025 (skimap.org map 40143)",
-  "url": null,
+  "source": "SkiStar's own site (skistar.com, the operator of Vemdalsskalet): (1) the live list 'Lifts, slopes and weather – Vemdalsskalet', https://www.skistar.com/en/ski-destinations/vemdalen/winter-in-vemdalen/weather-and-slopes/vemdalsskalet/, 25 slopes by number and name under 'Very easy' (green), 'Easy' (b",
+  "url": "https://www.skistar.com/globalassets/bilder-nya-skistar.com/kartor/pistkartor-2627/1920x1400/1920_1400px_vemdalen_skalet_2627.jpg",
   "skimap_area": "2029",
   "skimap_map": "40143",
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "SkiStar piste map Vemdalsskalet 2025 (skimap.org map 40143)",
-  "fetched": "2026-12-15"
+  "source": "SkiStar's own site (skistar.com, the operator of Vemdalsskalet): (1) the live list 'Lifts, slopes and weather – Vemdalsskalet', https://www.skistar.com/en/ski-destinations/vemdalen/winter-in-vemdalen/weather-and-slopes/vemdalsskalet/, 25 slopes by number and name under 'Very easy' (green), 'Easy' (b",
+  "fetched": "2026-12-22"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zh.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
