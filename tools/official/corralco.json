@@ -61,6 +61,10 @@
   "Güiñas (black on our map), Traro and Condorito (green) are not named on the resort's 2026 map: they keep their class and are not hidden. Traro lies beside the green Canaleta, which our map lacks and which may be the same run: settle at the rebuild. Look at Condorito first, because the runs around the Volcán Express top are harder than green.",
   "Traverse is drawn in a colour of its own (a link, no level).",
   "The map's freeride areas (patrolled and not patrolled) are not runs and are not drawn as such.",
-  "Decision 2026-12-22 (controller session): Corralco stays on the North American scheme, as stored here. Blue then counts one level harder than green in directions; on the European scheme both would count the same. Do not switch it."
- ]
+  "Decision 2026-12-22 (controller session): Corralco stays on the North American scheme, as stored here. Blue then counts one level harder than green in directions; on the European scheme both would count the same. Do not switch it.",
+  "2026-12-26 full check (#837) on the live map, map PDF read again on corralco.com: every named run has the map's level by place, no change. Condorito 1411070232 lies where the map draws one of its two purple Traverse links (no level): stays a guess. Güiñas 367101540 lies in the patrolled freeride area beside the Navidad lift: stays as it is. Our Pudúes line is the map's Pudúes and Canaleta together."
+ ],
+ "unconfirmed": {
+  "867808792": "Traro is not on the resort's 2026 map. It lies between Tunducos Este and Zorros Bajos, both blue there, and is as steep as Tunducos Este (20 % on average), so the green is shown as a guess"
+ }
 }

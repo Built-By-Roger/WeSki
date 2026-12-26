@@ -1455,7 +1455,7 @@ present map or list on its site), Snow Ruyi (no site of its own known), Yabuli (
 | --- | --- | --- | --- | --- |
 | 13 | White World Oze Iwakura (`white-world-oze-iwakura`) | 15 | 11 | to do |
 | 14 | Sahoro (`sahoro`) | 20 | 9 | done 2026-12-26, `full-checks-asia.md` |
-| 15 | Gransnow Okuibuki (`gransnow-okuibuki`) | 11 | 11 | to do |
+| 15 | Gransnow Okuibuki (`gransnow-okuibuki`) | 11 | 11 | done 2026-12-26, `full-checks-asia.md` |
 | 16 | Hachikogen (`hachikogen`) | 10 | 11 | done 2026-12-26, `full-checks-asia.md` |
 | 17 | Kamui Ski Links (`kamui-links`) | 24 | 6 | done 2026-12-26, `full-checks-asia.md` |
 | 18 | Marunuma Kogen (`marunuma-kogen`) | 17 | 8 | done 2026-12-26, `full-checks-asia.md` |

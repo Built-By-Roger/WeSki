@@ -313,3 +313,9 @@ all with less hard ground, 105 to 302 m on foot). v1.3.0: the same.
 
 The resort's page for visitors on foot in the snow season (www.marunuma.jp/winter/mountain/, read 2026-12-26) says that going down on foot or by sledge is
 forbidden and to use the ropeway. 7 green trips ride down (1,863 m above green before, none now), nobody who could ski down is sent into it.
+
+## Gransnow Okuibuki: Tenguiwa and Challenge pair lifts (2026-12-26)
+
+The questions page (www.okuibuki.co.jp/gelande/safety_rules/, read 2026-12-26) says that only these two lifts may be ridden down.
+924 trips between lift ends at all levels: none lost, none with more ground above the level, 54 with less, 19 more than 5 minutes longer (green and blue
+from the top of Tenguiwa, 5 to 9 minutes, 719 to 1,036 m above the level before and none now, no extra metres on foot). v1.3.0: the same.

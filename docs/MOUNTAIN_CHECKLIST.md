@@ -539,6 +539,7 @@ as a whole, so one pass at any mountain covers the app; the per-mountain part is
 | Sahoro (`sahoro`) | two chairs' ride time | yes (the resort's course list, sahoro-resort.com/winter/ski/course-info, read 2026-12-26) | no | Full check 2026-12-26 (#837): all 21 levels agree; #4 Lift open (row 1076). See `tools/bulk/full-checks-asia.md` |
 | Hachi Kogen (`hachikogen`) | five two-way chairs, seats | yes (the resort's slope and lift pages and its map, www.hachi-hachikita.co.jp/hachi/, read 2026-12-26) | no | Full check 2026-12-26 (#837): levels agree; four runs missing (row 1077). See `tools/bulk/full-checks-asia.md` |
 | Marunuma Kogen (`marunuma-kogen`) | グリーン連絡路, グリーンコース, イエローB, ropeway both ways | yes (daily list with grades, course map 2026 and interactive map, www.marunuma.jp/winter/, read 2026-12-26) | no | Full check 2026-12-26 (#837): one advanced link had been green; list and maps disagree on グリーンコース (harder kept). See `tools/bulk/full-checks-asia.md` |
+| Gransnow Okuibuki (`gransnow-okuibuki`) | two two-way chairs, one ride time, one name | yes (the resort's course pages and maps, www.okuibuki.co.jp, read 2026-12-26) | no | Full check 2026-12-26 (#837): levels agree; beginners' slope and belt open (row 1079). See `tools/bulk/full-checks-asia.md` |
 
 Confidence per run against the resort's own data (2026-12-15, #487): the 20 most-skied mountains and Courchevel –
 Méribel have a table and a list of things to look at in `tools/bulk/results/confidence/README.md` (method:
