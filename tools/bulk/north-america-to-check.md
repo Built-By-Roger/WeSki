@@ -6,7 +6,8 @@ lifts, missing and hidden runs compared with the resort's own current map or run
 - **430** mountains in North America.
 - **275** have had a full check.
 - **54** are left out, with the reason below.
-- **101** are to do, the biggest first. This file is the reference: a mountain gets its result in the last column.
+- **101** were to do when this was counted, the biggest first. This file is the reference: a mountain gets its result in the last column.
+- Of these 101: **10** are done, **9** are not possible, **2** are skipped or could only be done in part, **80** are left.
 
 ## Left out (54)
 
@@ -17,7 +18,7 @@ lifts, missing and hidden runs compared with the resort's own current map or run
 | No trail map or run list of its own was found, or it is not a ski hill of the usual kind (10) | Mount Lemmon Ski Valley (`mount-lemmon-valley`), Hillberg (`hillberg`), Dry Hill (`dry-hill`), Maple Ski Ridge (`maple-ridge`), Little Ski Hill (`little-hill`), Woodward (`woodward`), Utah Olympic Park (`utah-olympic-park`), Fox Hill (`fox-hill`), Snowland (`snowland`), Montage Mountain (`montage-mountain`) |
 | Already decided or done elsewhere (4) | Snow Summit (`snow-summit`), Poley Mountain (`poley-mountain`), Ski Lakeridge (`lakeridge`), Mt. Holly Ski & Snowboard (`mt-holly-snowboard`) |
 
-## To do (101)
+## The 101
 
 | # | Mountain | Region | Runs | Lifts | Result |
 | --- | --- | --- | --- | --- | --- |
@@ -31,22 +32,22 @@ lifts, missing and hidden runs compared with the resort's own current map or run
 | 8 | Canaan Valley (`canaan-valley-west-virginia-231b2f`) | West Virginia, USA | 40 | 6 | done 2026-12-26, `full-checks-o.md` |
 | 9 | Mount Timothy (`mount-timothy`) | British Columbia, Canada | 32 | 4 | done 2026-12-26, `full-checks-o.md` |
 | 10 | Ski Chantecler (`chantecler`) | Quebec, Canada | 25 | 3 | done 2026-12-26, `full-checks-o.md` |
-| 11 | The Mountain Top at Grand Geneva Resort & Spa (`the-mountain-top-at-grand-geneva-spa`) | Wisconsin, USA | 19 | 6 |  |
-| 12 | Veterans Memorial (`veterans-memorial`) | New Hampshire, USA | 19 | 3 |  |
-| 13 | Woods Valley (`woods-valley`) | New York, USA | 19 | 3 |  |
+| 11 | The Mountain Top at Grand Geneva Resort & Spa (`the-mountain-top-at-grand-geneva-spa`) | Wisconsin, USA | 19 | 6 | not possible: its trail map stands on a file host that refuses us |
+| 12 | Veterans Memorial (`veterans-memorial`) | New Hampshire, USA | 19 | 3 | not possible: its map stands only on a file host that refuses us |
+| 13 | Woods Valley (`woods-valley`) | New York, USA | 19 | 3 | done 2026-12-26, `full-checks-p.md` |
 | 14 | Arctic Valley (`arctic-valley`) | Alaska, USA | 18 | 3 | not possible: its site refuses us |
-| 15 | Buena Vista (`buena-vista`) | Minnesota, USA | 18 | 6 |  |
+| 15 | Buena Vista (`buena-vista`) | Minnesota, USA | 18 | 6 | not possible: its page Trail Maps shows no map and no list |
 | 16 | Centre Vorlage (`centre-vorlage`) | Quebec, Canada | 18 | 4 | not possible: its site's robots.txt names us and closes it |
-| 17 | Huff Hills (`huff-hills`) | North Dakota, USA | 18 | 4 |  |
-| 18 | Soda Springs (`soda-springs`) | California, USA | 18 | 6 |  |
-| 19 | Tyrol Basin Ski And Snowboard Area (`tyrol-basin-and-snowboard`) | Wisconsin, USA | 18 | 5 |  |
+| 17 | Huff Hills (`huff-hills`) | North Dakota, USA | 18 | 4 | partly: its site has names without levels only, see `full-checks-p.md` |
+| 18 | Soda Springs (`soda-springs`) | California, USA | 18 | 6 | done 2026-12-26, `full-checks-p.md` |
+| 19 | Tyrol Basin Ski And Snowboard Area (`tyrol-basin-and-snowboard`) | Wisconsin, USA | 18 | 5 | not possible: its site's robots.txt closes it to us |
 | 20 | Bittersweet (`bittersweet`) | Michigan, USA | 17 | 10 |  |
 | 21 | Ski Brule (`brule`) | Michigan, USA | 17 | 12 |  |
 | 22 | Station du Mont Gleason (`du-mont-gleason`) | Quebec, Canada | 17 | 5 |  |
 | 23 | King Pine (`king-pine`) | New Hampshire, USA | 17 | 5 |  |
-| 24 | Madawaska Mountain (`madawaska-mountain`) | Ontario, Canada | 17 | 2 |  |
+| 24 | Madawaska Mountain (`madawaska-mountain`) | Ontario, Canada | 17 | 2 | not possible: no site of its own is known to us |
 | 25 | Nashoba Valley (`nashoba-valley`) | Massachusetts, USA | 17 | 12 |  |
-| 26 | Norway Mountain (`norway-mountain`) | Michigan, USA | 17 | 5 |  |
+| 26 | Norway Mountain (`norway-mountain`) | Michigan, USA | 17 | 5 | not possible: the address we had is no longer the resort's site, and no other is known |
 | 27 | Tahoe Donner Downhill (`tahoe-donner-downhill`) | California, USA | 17 | 5 |  |
 | 28 | Wild Mountain (`wild-mountain`) | Minnesota, USA | 17 | 9 |  |
 | 29 | Andes Tower Hills (`andes-tower-hills`) | Minnesota, USA | 16 | 5 |  |
