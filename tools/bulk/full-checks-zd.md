@@ -18,7 +18,7 @@ and its list of runs. A second reader read seven of the maps without seeing our 
 | Hahnenkamm (`hahnenkamm`) | eight lines had no name | their names; every level is the same | row 1278 |
 | Hornindal skisenter (`hornindal-skisenter`) | not known | nothing | row 1279 |
 | Leysin (`leysin`) | not known | nothing | row 1280 |
-| Füssener Jöchle-Grän (`fussener-jochle-gran`) | 8 Märchenwiese was green; five lines had no name of their own | 8 is blue; the names of 8, 9, 10 and 11a | row 1281 |
+| Füssener Jöchle-Grän (`fussener-jochle-gran`) | 11 Talabfahrt was black, 8 Märchenwiese green; the lines had no name of their own | 11 is red, 8 is blue; the names of 8, 9, 10, 11 and 11a | row 1281 |
 | Zöblen-Schattwald (`zoblen-schattwald`) | nothing; the levels were only partly confirmed, 25a was marked as a guess; most runs had no name | all levels confirmed, the guess mark is gone; the names of seven lines | row 1282 |
 
 Harder, Tromsø: Slalåmløypa (437479230, 1.3 km, red to black; the resort's list of 2026-12-15 said red, its map draws it black), Turløypa below the turn-off of Utforløypa (925 m, blue to red) and the last pitch
@@ -26,7 +26,10 @@ of Utforløypa (534 m, blue to red, was called Turløypa).
 
 Harder, Tannheim: 16a (lower 960 m of 205285394, red to black), 18 Gund (205285403, 402 m, blue to red, was called 19) and 17 Skiroute Oberhöfer Berg (1226344043, 807 m, black to ski route).
 
-Harder, Füssener Jöchle: 8 Märchenwiese (226 m, green to blue sign). Nothing gets easier in this group.
+Harder, Füssener Jöchle: 8 Märchenwiese (226 m, green to blue sign).
+
+Easier, Füssener Jöchle: 11 Talabfahrt (245364390, 92342009, 1410336197 and 1410336198, 3.8 km, black to red). The number stands on the red line, which runs from the top to the gondola base on the valley's plan; its
+list has 11 mittel and only 11a (198930487) schwer; both readers placed the lines the same way. Steepest 30 m: 22, 25, 17 and 0 degrees. The controller agreed on 2026-12-26. Merge first, then push.
 
 What it means at Tromsø: there is no blue way down from the top of Toppheisen any more: for green and blue skiers it now has 846 m of red ground. From the top of the Paralellen lift, where they already had 810 m of red ground,
 they now have 769 m of black. For red skiers from the top of the Paralellen lift the way has 769 m of black ground, and two trips take 8.0 instead of about 3 minutes, with 342 m more on foot.
