@@ -49,12 +49,11 @@
   "Nedre Solsvingen": "10, green; no line of that name in OpenStreetMap",
   "Tverrløypa": "11, green, Vangslia to Ådalen; no line of that name in OpenStreetMap",
   "Moskarløypa": "12, green, Vangslia children's area; no line of that name in OpenStreetMap",
-  "Storstugguløypa": "24, black (dashed off-piste line on the map, Hovden); no line of that name in OpenStreetMap",
   "Baksida": "26, blue, Hovden; no line of that name in OpenStreetMap",
   "Storsleppet": "37, green, Stølen; no line of that name in OpenStreetMap",
   "Skoleløypa": "38, green, Stølen; no line of that name in OpenStreetMap"
  },
- "left_untraced_note": "Listed runs with no named line on the map; placing them from the resort's piste map is left for a later pass. An unnamed black line of 1142 m (way 158756577, 1038 to 710 m) may be 24 Storstugguløypa, and OpenStreetMap's 'Parken' (346 m, Vangslia) may be part of 3 Grønnparken, but neither is tied by name.",
+ "left_untraced_note": "Listed runs with no named line on the map; placing them from the resort's piste map is left for a later pass. OpenStreetMap's 'Parken' (346 m, Vangslia) may be part of 3 Grønnparken, but it is not tied by name. 24 Storstugguløypa is way 158756577, by place (2026-12-26).",
  "changes": [
   {
    "run": "Elvekanten",
@@ -89,5 +88,6 @@
   "Barneheisen": "by position, the map's 'Barneheis' (199 m) at Stølen, the resort's L beside 39 Barneland",
   "Skålheisen": "by position probably the map's 'Barneheisen' (489 m) at Vangslia beside the Langheisen and Kortheisen, where the resort draws D; the names do not match",
   "Rullebåndet": "the resort's carpet is at Stølen (P); the map's only carpet 'Rullebåndet' (25 m) is at Vangslia, and there is none at Stølen"
- }
+ },
+ "runs_added_note": "2026-12-26: 24 Storstugguløypa, a black dashed line on the resort's piste map and 'Difficult' in its snow report, from 21 below the Hovdenekspressen top down to 31 by the Sletvoldheisen top, read 2026-12-26, two readings agree"
 }

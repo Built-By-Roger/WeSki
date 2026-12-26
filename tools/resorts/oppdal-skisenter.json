@@ -46,5 +46,17 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "158756577": "Storstugguløypa"
+ },
+ "way_names_note": {
+  "158756577": "in OpenStreetMap a backcountry line without a name; 24 Storstugguløypa, a black dashed line on the resort's piste map and 'Difficult' in its snow report, from 21 below the Hovdenekspressen top down to 31 by the Sletvoldheisen top, read 2026-12-26, two readings agree"
+ },
+ "way_tags": {
+  "158756577": {
+   "piste:grooming": "no"
+  }
+ },
+ "way_tags_note": "2026-12-26: 158756577, 24 Storstugguløypa: the map draws it dashed, unlike the prepared runs."
 }
