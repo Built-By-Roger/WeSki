@@ -168,6 +168,18 @@
   "pins": {},
   "names": {}
  },
+ "kreischberg": {
+  "splits": [],
+  "easier": {},
+  "pins": {},
+  "names": {},
+  "shared": [
+   [
+    "404709495",
+    "404709535"
+   ]
+  ]
+ },
  "mount-hotham": {
   "splits": [],
   "easier": {
