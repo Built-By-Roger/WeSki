@@ -2248,7 +2248,11 @@
   },
   "gala-yuzawa-snow": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 25-785-6444",
+   "tel": "+81257856444",
+   "label": "Gala Yuzawa injuries and accidents",
+   "source": "https://gala.co.jp/winter/wp-content/themes/gala_winter/img/gelande/course_map.jpg",
+   "checked": "2026-12-26"
   },
   "galibier-thabor": {
    "country": "FR",
@@ -3094,7 +3098,11 @@
   },
   "kiroro": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 135-34-7175",
+   "tel": "+81135347175",
+   "label": "Kiroro Ski Patrol office (emergency call)",
+   "source": "https://www.kiroro.co.jp/wp-content/themes/kiroro_new_v2/doc/skiguide-2026-27-en.pdf",
+   "checked": "2026-12-26"
   },
   "kirpichiki": {
    "country": "RU",
@@ -4335,7 +4343,11 @@
   },
   "nozawa-onsen": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 269-85-3456",
+   "tel": "+81269853456",
+   "label": "Nozawa Onsen Patrol Office (injury)",
+   "source": "https://en.nozawaski.com/cms/wp-content/uploads/2026/11/Gerende2027-EN-web.pdf",
+   "checked": "2026-12-26"
   },
   "nub-s-nob": {
    "country": "US",
@@ -6717,7 +6729,11 @@
   },
   "yongpyong": {
    "country": "KR",
-   "checked": "2026-12-13"
+   "phone": "+82 33-330-7362",
+   "tel": "+82333307362",
+   "label": "Yongpyong ski patrol headquarters",
+   "source": "https://www.yongpyong.co.kr/kor/skiNboard/skiPatrol.do",
+   "checked": "2026-12-26"
   },
   "yunding-secret-garden": {
    "country": "CN",

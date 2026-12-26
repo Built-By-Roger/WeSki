@@ -1468,10 +1468,10 @@ Left out: Thredbo and Mount Buller (lists only in season), Zao Onsen and Hakuba 
 
 | # | Mountain | Runs | Lifts | Result |
 | --- | --- | --- | --- | --- |
-| 22 | Nozawa Onsen (`nozawa-onsen`) | 41 | 15 | to do |
-| 23 | Kiroro (`kiroro`) | 24 | 9 | to do |
-| 24 | Yongpyong (`yongpyong`) | 22 | 12 | to do |
-| 25 | Gala Yuzawa Snow (`gala-yuzawa-snow`) | 19 | 11 | to do |
+| 22 | Nozawa Onsen (`nozawa-onsen`) | 41 | 15 | done 2026-12-26, `full-checks-asia.md` |
+| 23 | Kiroro (`kiroro`) | 24 | 9 | done 2026-12-26, `full-checks-asia.md` |
+| 24 | Yongpyong (`yongpyong`) | 22 | 12 | done 2026-12-26, `full-checks-asia.md` |
+| 25 | Gala Yuzawa Snow (`gala-yuzawa-snow`) | 19 | 11 | done 2026-12-26, `full-checks-asia.md` |
 | 26 | Madarao Kogen Mountain (`madarao-kogen-mountain`) | 30 | 9 | to do |
 | 27 | Togakushi (`togakushi`) | 19 | 7 | to do |
 | 28 | Yuzawa Nakazato (`yuzawa-nakazato`) | 9 | 10 | to do |

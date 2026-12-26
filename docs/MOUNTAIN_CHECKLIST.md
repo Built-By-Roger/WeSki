@@ -544,6 +544,10 @@ as a whole, so one pass at any mountain covers the app; the per-mountain part is
 | Corralco (`corralco`) | one guess mark | yes (the resort's map 2026, corralco.com, read 2026-12-26; second reader) | no | Full check 2026-12-26 (#837): levels agree; Canaleta and two small lifts open (row 1081). See `tools/bulk/full-checks-asia.md` |
 | Selwyn Snow (`selwyn-snow`) | nothing | yes (the resort's trail map 2025, selwynsnow.com.au, read 2026-12-26) | no | Full check 2026-12-26 (#837): all agree; one run, one carpet and the Home Run Poma open (row 1082). See `tools/bulk/full-checks-asia.md` |
 | White World Oze Iwakura (`white-world-oze-iwakura`) | nothing | yes (the resort's course map, course data and daily page, www.oze-iwakura.co.jp, read 2026-12-26) | no | Full check 2026-12-26 (#837): all agree; courses 15 and 16 open (row 1083). See `tools/bulk/full-checks-asia.md` |
+| Nozawa Onsen (`nozawa-onsen`) | nothing on the map; patrol number added | yes (the resort's SKI AREA MAP 2027 and course status of 2026-12-26) | no | Full check 2026-12-26 (#837): all agree; Uenotaira chair speed open (row 1084). See `tools/bulk/full-checks-asia.md` |
+| Kiroro (`kiroro`) | a name (Asari Dynamic); patrol number added | yes (the resort's trail map of July 2026 and its table of courses, read 2026-12-26) | no | Full check 2026-12-26 (#837): Center C open (row 1085). See `tools/bulk/full-checks-asia.md` |
+| Yongpyong (`yongpyong`) | 5 lift speeds, seats, a lift name; patrol number added | yes (the resort's slope list, lift table, status page and 26/27 map, read 2026-12-26) | no | Full check 2026-12-26 (#837): two learner lifts open (row 1086). See `tools/bulk/full-checks-asia.md` |
+| Gala Yuzawa (`gala-yuzawa-snow`) | nothing on the map; emergency number added | yes (the resort's trail map and course list, read 2026-12-26) | no | Full check 2026-12-26 (#837): all agree. See `tools/bulk/full-checks-asia.md` |
 
 Confidence per run against the resort's own data (2026-12-15, #487): the 20 most-skied mountains and Courchevel –
 Méribel have a table and a list of things to look at in `tools/bulk/results/confidence/README.md` (method:
