@@ -52,5 +52,15 @@
  ],
  "isolated_notes": {
   "Magic carpet": "rule: not joined to the rest of the lifts on the map"
+ },
+ "split_ways": {
+  "47330721": [
+   [
+    12.573974,
+    47.629538
+   ],
+   "",
+   ""
+  ]
  }
 }
