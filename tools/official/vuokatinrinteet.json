@@ -1,6 +1,6 @@
 {
- "source": "Vuokatinrinteet's own piste map PDF (vuokatti.fi rinnekartta.pdf, numbered slope list), read by hand, 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "the resort's own slope map with its list (vuokatti.fi, rinnekartta.pdf, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Alakatti": 2,
   "Caravankatti": 1,
@@ -11,7 +11,8 @@
   "Olympiakatti": 2,
   "Perskatti": 1,
   "Pirskatti": 2,
-  "Yläkatti": 2
+  "Yläkatti": 2,
+  "Freestyle Park": 3
  },
  "scheme": "colour",
  "not_runs": {
@@ -30,5 +31,72 @@
   "7 (carpet lift)",
   "8 (carpet lift)",
   "9 (ski carousel)"
+ ],
+ "way_ratings": {
+  "24243369": 2,
+  "327627642": 2,
+  "24243372": 2,
+  "24243441": 1
+ },
+ "way_ratings_note": "24243369, 327627642 and 24243372 are the common end of 4 Yläkatti and 5 Olympiakatti down to the chair, drawn red. 7 Alakatti: the list has one colour per run (red), the map draws two runs 7, one red and one blue: 24243320 is the red one, 24243441 the blue one from the top to the base (steepest 30 m 20 degrees). Below the point where they meet on ours the map draws the red 7 beside the blue one; that piece is missing on ours",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same; 24243320 is the red 7 and 24243441 the blue 7; the runs left of the middle lifts are red all the way to the base, no piece turns blue",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own slope map with its list (vuokatti.fi, rinnekartta.pdf, read 2026-12-26). The Superpipe (24243370) stays black. 24243211, 24243368, 24243420 and 24243421 are not drawn. Drawn there and not on ours: the lower part of the red 7 beside the blue one, 8a, 8b, 8c, 9 (blue), 12a and 12b (red)",
+ "changes": [
+  {
+   "run": "end of Yläkatti and Olympiakatti (no name)",
+   "way": 24243369,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own slope map with its list (vuokatti.fi, rinnekartta.pdf, read 2026-12-26): 4 and 5, red",
+   "date": "2026-12-26",
+   "method": "map, by place; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "end of Yläkatti and Olympiakatti (no name)",
+   "way": 327627642,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own slope map with its list (vuokatti.fi, rinnekartta.pdf, read 2026-12-26): 4 and 5, red",
+   "date": "2026-12-26",
+   "method": "map, by place; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "end of Yläkatti and Olympiakatti (no name)",
+   "way": 24243372,
+   "from": 0,
+   "to": 2,
+   "source": "the resort's own slope map with its list (vuokatti.fi, rinnekartta.pdf, read 2026-12-26): 4 and 5, red",
+   "date": "2026-12-26",
+   "method": "map, by place; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "7 Alakatti (the easier of the two)",
+   "way": 24243441,
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own slope map with its list (vuokatti.fi, rinnekartta.pdf, read 2026-12-26): the blue 7; the list gives one colour for both",
+   "date": "2026-12-26",
+   "method": "map by the number 7 in blue and the place, both readers; easier",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
  ]
 }

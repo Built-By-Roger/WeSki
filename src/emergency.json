@@ -1141,7 +1141,11 @@
   },
   "betelberg": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "checked": "2026-12-26",
+   "phone": "+41 33 736 30 46",
+   "tel": "+41337363046",
+   "label": "Ski patrol",
+   "source": "https://www.adelboden-lenk.ch/Dokumente/rz_IGSAL_Prospekt_26-27_web.pdf"
   },
   "biberwier-marienberg": {
    "country": "AT",
@@ -1201,7 +1205,11 @@
   },
   "bjorli-skisenter": {
    "country": "NO",
-   "checked": "2026-12-13"
+   "checked": "2026-12-26",
+   "phone": "+47 45 33 75 43",
+   "tel": "+4745337543",
+   "label": "Ski patrol",
+   "source": "https://bjorli.no/assets/bjorli-skisenter-loypekart-vinter-fFY4BoYX.jpg"
   },
   "bjornrike": {
    "country": "SE",
@@ -2486,7 +2494,11 @@
   },
   "grusch-danusa": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "checked": "2026-12-26",
+   "phone": "+41 81 330 31 33",
+   "tel": "+41813303133",
+   "label": "Ski patrol",
+   "source": "https://www.gruesch-danusa.ch/pistenbericht"
   },
   "gstaad-saanen-rougemont": {
    "country": "CH",

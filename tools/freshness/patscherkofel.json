@@ -4,14 +4,17 @@
  "trail_map": {
   "season": null,
   "year": null,
-  "source": null,
+  "source": "the lift company's status list and winter prices (www.patscherkofelbahn.at, read 2026-12-26)",
   "url": null,
   "skimap_area": "2544",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-26"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "the lift company's status list and winter prices (www.patscherkofelbahn.at, read 2026-12-26)",
+  "fetched": "2026-12-26"
+ },
  "osm": {
   "built": "2026-12-13"
  },
@@ -23,8 +26,8 @@
   "source": "at"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Partly checked (#837): lifts and names only, no map of the lift company could be opened. See tools/bulk/full-checks-y.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
