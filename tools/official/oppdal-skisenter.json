@@ -45,7 +45,6 @@
  "map_names_note": "OpenStreetMap's 'Fjellsia' (1795 m, 1200 to 932 m) runs from the Vangsliaekspressen top area down to Ådalen, where the map draws the blue 15 Fjellsida; same colour.",
  "not_runs": {},
  "left_untraced": {
-  "Grønnparken": "3, green (children's area at Vangslia); no line of that name in OpenStreetMap",
   "Nedre Solsvingen": "10, green; no line of that name in OpenStreetMap",
   "Tverrløypa": "11, green, Vangslia to Ådalen; no line of that name in OpenStreetMap",
   "Moskarløypa": "12, green, Vangslia children's area; no line of that name in OpenStreetMap",
@@ -53,7 +52,7 @@
   "Storsleppet": "37, green, Stølen; no line of that name in OpenStreetMap",
   "Skoleløypa": "38, green, Stølen; no line of that name in OpenStreetMap"
  },
- "left_untraced_note": "Listed runs with no named line on the map; placing them from the resort's piste map is left for a later pass. OpenStreetMap's 'Parken' (346 m, Vangslia) may be part of 3 Grønnparken, but it is not tied by name. 24 Storstugguløypa is way 158756577, by place (2026-12-26).",
+ "left_untraced_note": "Listed runs with no named line on the map; placing them from the resort's piste map is left for a later pass. OpenStreetMap's 'Parken' (Vangslia) is 3 Grønnparken: the number stands on the line on the resort's piste map (two readers, 2026-12-26). 24 Storstugguløypa is way 158756577, by place (2026-12-26).",
  "changes": [
   {
    "run": "Elvekanten",
@@ -89,5 +88,7 @@
   "Skålheisen": "by position probably the map's 'Barneheisen' (489 m) at Vangslia beside the Langheisen and Kortheisen, where the resort draws D; the names do not match",
   "Rullebåndet": "the resort's carpet is at Stølen (P); the map's only carpet 'Rullebåndet' (25 m) is at Vangslia, and there is none at Stølen"
  },
- "runs_added_note": "2026-12-26: 24 Storstugguløypa, a black dashed line on the resort's piste map and 'Difficult' in its snow report, from 21 below the Hovdenekspressen top down to 31 by the Sletvoldheisen top, read 2026-12-26, two readings agree"
+ "runs_added_note": "2026-12-26: 24 Storstugguløypa, a black dashed line on the resort's piste map and 'Difficult' in its snow report, from 21 below the Hovdenekspressen top down to 31 by the Sletvoldheisen top, read 2026-12-26, two readings agree",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map 1.7.7 and its live list (www.alpinco.com, read 2026-12-26); every level is the same. The runs not on ours are in left_untraced",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 1357184341 is the green 3 Grønnparken, 1356660484 the green 39 Barneland; 8, 5 and 4 placed the same way"
 }

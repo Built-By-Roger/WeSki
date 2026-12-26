@@ -12,7 +12,7 @@ current map or run list. A mountain that is only named in a list of claims, or h
 
 Of the first 146: **87** are done, **18** could only be done in part, **40** are not possible, **1** waits for the owner, **0** are still to do.
 
-Of the 303 after them: **10** are done, **2** could only be done in part, **0** are not possible, **291** are still to do.
+Of the 303 after them: **21** are done, **3** could only be done in part, **0** are not possible, **279** are still to do.
 
 This file is the reference: a mountain gets its result in the last column.
 
@@ -187,31 +187,31 @@ This file is the reference: a mountain gets its result in the last column.
 | 151 | Superbagnères (`superbagneres`) | Haute-Garonne, France | 37 | 14 |  | done 2026-12-26, `full-checks-zg.md` |
 | 152 | Ramundberget (`ramundberget`) | Jamtland, Sweden | 36 | 10 |  | done 2026-12-26, `full-checks-zg.md` |
 | 153 | Font-Romeu Pyrénées 2000, Font-Romeu (`font-romeu-pyrenees-2000-font-romeu`) | Pyrénées-Orientales, France | 35 | 25 |  |  |
-| 154 | La Bresse - Hohneck (`la-bresse-hohneck`) | Vosges, France | 34 | 15 |  |  |
-| 155 | L'Alpe du Grand Serre (`l-alpe-du-grand-serre`) | Isère, France | 34 | 14 |  |  |
+| 154 | La Bresse - Hohneck (`la-bresse-hohneck`) | Vosges, France | 34 | 15 |  | done 2026-12-26, `full-checks-zh.md` |
+| 155 | L'Alpe du Grand Serre (`l-alpe-du-grand-serre`) | Isère, France | 34 | 14 |  | done 2026-12-26, `full-checks-zh.md` |
 | 156 | Schlick 2000 (`schlick-2000`) | Tyrol, Austria | 34 | 14 |  | done 2026-12-26, `full-checks-zg.md` |
 | 157 | St Johann in Tirol (`st-johann-in-tirol`) | Tyrol, Austria | 34 | 13 |  | done 2026-12-26, `full-checks-zg.md` |
 | 158 | See (`see`) | Tyrol, Austria | 34 | 10 |  | partly 2026-12-26, `full-checks-zg.md` |
 | 159 | Skigebiet Fellhorn/Kanzelwand (`fellhorn-kanzelwand`) | Bavaria, Germany | 32 | 12 |  | done 2026-12-26, `full-checks-zg.md` |
 | 160 | Metabief - Mont d'or (`metabief-mont-d-or`) | Doubs, France | 32 | 12 |  | partly 2026-12-26, `full-checks-zg.md` |
 | 161 | Kittelfjäll (`kittelfjall`) | Vasterbotten County, Sweden | 32 | 5 |  | done 2026-12-26, `full-checks-zg.md` |
-| 162 | La Norma (`la-norma`) | Savoie, France | 31 | 15 |  |  |
-| 163 | Idre Himmelfjäll (`idre-himmelfjall`) | Dalarna, Sweden | 31 | 13 |  |  |
-| 164 | Bürchen - Törbel (`burchen-torbel`) | Valais, Switzerland | 31 | 7 |  |  |
+| 162 | La Norma (`la-norma`) | Savoie, France | 31 | 15 |  | partly 2026-12-26, `full-checks-zh.md` |
+| 163 | Idre Himmelfjäll (`idre-himmelfjall`) | Dalarna, Sweden | 31 | 13 |  | done 2026-12-26, `full-checks-zh.md` |
+| 164 | Bürchen - Törbel (`burchen-torbel`) | Valais, Switzerland | 31 | 7 |  | done 2026-12-26, `full-checks-zh.md` |
 | 165 | Queyras - Molines/Saint-Véran (`queyras-molines-saint-veran`) | Hautes-Alpes, France | 30 | 13 |  |  |
-| 166 | Reiteralm (`reiteralm`) | Salzburg, Austria | 30 | 13 |  |  |
+| 166 | Reiteralm (`reiteralm`) | Salzburg, Austria | 30 | 13 |  | done 2026-12-26, `full-checks-zh.md` |
 | 167 | Bergbahnen Disentis (`bergbahnen-disentis`) | Graubunden, Switzerland | 30 | 12 |  |  |
 | 168 | Skigebiet Diedamskopf (`diedamskopf`) | Vorarlberg, Austria | 30 | 10 |  |  |
-| 169 | Oppdal Skisenter (`oppdal-skisenter`) | Trøndelag, Norway | 29 | 15 |  |  |
-| 170 | Scuol Motta Naluns (`scuol-motta-naluns`) | Graubunden, Switzerland | 29 | 13 |  |  |
-| 171 | Vemdalsskalet (`vemdalsskalet`) | Jamtland, Sweden | 29 | 13 |  |  |
-| 172 | Rauland skisenter (`rauland-skisenter-2`) | Vestfold og Telemark, Norway | 29 | 11 |  |  |
+| 169 | Oppdal Skisenter (`oppdal-skisenter`) | Trøndelag, Norway | 29 | 15 |  | done 2026-12-26, `full-checks-zh.md` |
+| 170 | Scuol Motta Naluns (`scuol-motta-naluns`) | Graubunden, Switzerland | 29 | 13 |  | done 2026-12-26, `full-checks-zh.md` |
+| 171 | Vemdalsskalet (`vemdalsskalet`) | Jamtland, Sweden | 29 | 13 |  | done 2026-12-26, `full-checks-zh.md` |
+| 172 | Rauland skisenter (`rauland-skisenter-2`) | Vestfold og Telemark, Norway | 29 | 11 |  | done 2026-12-26, `full-checks-zh.md` |
 | 173 | Aprica (`aprica`) | Sondrio, Italy | 28 | 15 |  |  |
-| 174 | Artesina (`artesina`) | Cuneo, Italy | 28 | 13 |  |  |
+| 174 | Artesina (`artesina`) | Cuneo, Italy | 28 | 13 |  | done 2026-12-26, `full-checks-zh.md` |
 | 175 | Grindelwald First (`grindelwald-first`) | Bern, Switzerland | 28 | 13 |  |  |
 | 176 | Le Collet d'Allevard (`le-collet-d-allevard`) | Isère, France | 28 | 10 |  |  |
 | 177 | Valfréjus (`valfrejus`) | Savoie, France | 28 | 10 |  |  |
-| 178 | Carezza (`carezza`) | Bolzano/Bozen, Italy | 27 | 15 |  |  |
+| 178 | Carezza (`carezza`) | Bolzano/Bozen, Italy | 27 | 15 |  | done 2026-12-26, `full-checks-zh.md` |
 | 179 | Guzet-Neige (`guzet-neige`) | Ariège, France | 27 | 14 |  |  |
 | 180 | Montagnes de Lans (`montagnes-de-lans`) | Isère, France | 27 | 12 |  |  |
 | 181 | Gréolières-Les-Neiges (`greolieres-les-neiges`) | Alpes-Maritimes, France | 27 | 9 |  |  |

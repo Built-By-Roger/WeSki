@@ -1,6 +1,6 @@
 {
- "source": "La Bresse-Hohneck's own site (operator Labellemontagne), 'Plan des pistes et ouvertures en direct', https://labresse.labellemontagne.com/fr/ouverture-des-pistes/ (linked from the tourist office's page for the area, labresse.net): the live piste list embedded in the page (Lumiplan data, resort 456), 29 downhill pistes with name and level GREEN/BLUE/RED/BLACK by sector (Artimont, Chitelet-Goulet, La Lande-Kastelberg, Vologne) and 15 lifts with kind; totals 5 green, 12 blue, 11 red, 1 black, the same totals the tourist office's bulletin gives; read 2026-12-22. Checked against the resort's 2026-27 printed piste map linked from the same page, https://files.ublo.app/production/LBM%20LA%20BRESSE/Plans/LBH_plan-des-pistes_H2026-27.pdf (PDF made 2026-11-17), rendered at 400 dpi and read by eye, line colours also counted by pixel: every listed run is drawn in the listed colour. First list 2026-12-15 from the resort's Lumiplan interactive map (public.lumiplay.link, map la-bresse-hohneck)",
- "fetched": "2026-12-22",
+ "source": "the operator's piste map 2026-27 and live list (labresse.labellemontagne.com, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "scheme": "colour",
  "runs": {
   "Casquette": 0,
@@ -112,5 +112,6 @@
  "way_ratings": {
   "48066462": 2
  },
- "way_ratings_note": "Chaume (way 48066462), OpenStreetMap's name for the first 440 m from the top of the La Lande chair: neither the resort's piste list nor its 2026-27 map has that name, but the map draws the red Lande from the top of the chair along this line, and Lande has no other way in; so it is kept and rated red (read 2026-12-22)."
+ "way_ratings_note": "Chaume (way 48066462), OpenStreetMap's name for the first 440 m from the top of the La Lande chair: neither the resort's piste list nor its 2026-27 map has that name, but the map draws the red Lande from the top of the chair along this line, and Lande has no other way in; so it is kept and rated red (read 2026-12-22).",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the operator's piste map 2026-27 and live list (labresse.labellemontagne.com, read 2026-12-26); every name and level is the same. Not on ours: a short blue link from the top of Goulet 1 to Bourvil Haute and Chitelet Bleu"
 }

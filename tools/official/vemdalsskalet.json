@@ -70,5 +70,7 @@
   "Rullband Barnområdet 2": "the other 'Magic carpet'",
   "Granliften": "not on the map by name. On the resort's map K Granliften rises from Skalspasset beside J Pass Express; the map's lift called 'Västliften' (OpenStreetMap 21329039, 756 m) starts beside the Pass Express bottom, so it is probably Granliften",
   "Västliften": "on the resort's map I Västliften rises from the western base beside H Väst Express; the map's 'Parkliften' (OpenStreetMap 21235995, 706 m) starts beside the Väst Express bottom, so it is probably Västliften, and the map's own 'Västliften' is probably Granliften (OpenStreetMap's names look swapped); not renamed here"
- }
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every lift placed; the lift beside Pass Express is K Granliften, the one beside Väst Express I Västliften",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with SkiStar's own piste map 2026-27 (www.skistar.com, read 2026-12-26) and the live list; every level is the same or harder on ours. Two lifts had swapped or old names"
 }
