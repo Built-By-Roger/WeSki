@@ -1,12 +1,13 @@
 {
- "source": "the resort's own map and status list (tromsoalpinpark.no/en/status, read 2026-12-26)",
+ "source": "Tromsø Alpinpark's own status list and live line map (tromsoalpinpark.no/en/status), read 2026-12-26",
  "fetched": "2026-12-26",
  "runs": {
   "Bamseløypa": 1,
   "Lunheimløypa": 3,
+  "Slalåmløypa": 2,
   "Trekanten": 0,
-  "Utforløypa": 3,
-  "Slalåmløypa": 3
+  "Turløypa": 1,
+  "Utforløypa": 3
  },
  "scheme": "colour",
  "not_runs": {
@@ -16,57 +17,6 @@
   "Paipen": "park, sledding or play area",
   "Skicrossløypa": "park, sledding or play area"
  },
- "way_ratings": {
-  "437479227": 1,
-  "20437479227": 2,
-  "1342532518": 1,
-  "21342532518": 2
- },
- "way_ratings_note": "the map changes the colour along both runs, so their names have no one level. Turløypa turns green a little before its big bend; there is no clear place for it on the ground, so the red goes on to the end of the line (437479227)",
- "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every numbered line placed the same way; Slalombakken black from top to bottom, Turløypa blue, then red, then green, the last pitch of Utforløypa red (\"probably\")",
- "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own map and status list (tromsoalpinpark.no/en/status, read 2026-12-26). The status list of 2026-12-15 gave Slalåmløypa red, the map draws it black: the harder counts. Not on ours: 7 Lunheimløypa (red, then black), 9 Trekanten (green), the red branch of Utforløypa to Turløypa, 3 Terrengparken, 4 Skicross and 8 Halfpipe (blue), the black start of Bamsebakken, the ski band",
- "changes": [
-  {
-   "run": "Slalåmløypa",
-   "way": 437479230,
-   "from": 2,
-   "to": 3,
-   "source": "the resort's own map and status list (tromsoalpinpark.no/en/status, read 2026-12-26): 1 Slalombakken, black",
-   "date": "2026-12-26",
-   "method": "map, by number and place, both readers; made harder",
-   "second_read": {
-    "to": 3,
-    "by": "helper given only the map and a plan without names or ratings",
-    "date": "2026-12-26"
-   }
-  },
-  {
-   "run": "Turløypa (below the turn-off of Utforløypa)",
-   "way": 20437479227,
-   "from": 1,
-   "to": 2,
-   "source": "the resort's own map and status list (tromsoalpinpark.no/en/status, read 2026-12-26): 5 Turløypa, red there",
-   "date": "2026-12-26",
-   "method": "map, by number and place, both readers; made harder",
-   "second_read": {
-    "to": 2,
-    "by": "helper given only the map and a plan without names or ratings",
-    "date": "2026-12-26"
-   }
-  },
-  {
-   "run": "Utforløypa (last pitch, was Turløypa)",
-   "way": 21342532518,
-   "from": 1,
-   "to": 2,
-   "source": "the resort's own map and status list (tromsoalpinpark.no/en/status, read 2026-12-26): 6 Utforløypa, red there",
-   "date": "2026-12-26",
-   "method": "map, by number and place, both readers; made harder",
-   "second_read": {
-    "to": 2,
-    "by": "helper given only the map and a plan without names or ratings",
-    "date": "2026-12-26"
-   }
-  }
- ]
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the list and the live line map on the resort's status page. The line map draws Turløypa (437479227 and 1342532518, blue), Slalåmløypa (red), Bamseløypa (blue) and Utforløypa (black) on the same lines as ours, within 1 m; every level is the same. A drawn picture without a date on the same page has Slalombakken black and Turløypa blue, red and green; list and line map are current and agree, so they count (controller, 2026-12-26). Not on the line map: 544848497 (red on ours, green in the picture) and 544848498 (blue on ours, green in the picture), they stay. In the list or the picture and not on ours: Lunheimløypa (black), Trekanten (green), Terrengparken, Skicross and Paipen (blue)",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings read the drawn picture only: Slalombakken black, Turløypa blue, then red, then green"
 }

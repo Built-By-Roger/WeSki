@@ -4,7 +4,7 @@
  "trail_map": {
   "season": null,
   "year": null,
-  "source": "the resort's own map and status list (tromsoalpinpark.no/en/status, read 2026-12-26)",
+  "source": "Tromsø Alpinpark's own status list and live line map (tromsoalpinpark.no/en/status), read 2026-12-26",
   "url": "https://tromsoalpinpark.no/en/status",
   "skimap_area": "1855",
   "skimap_map": null,
@@ -12,7 +12,7 @@
  },
  "feed": [],
  "ratings": {
-  "source": "the resort's own map and status list (tromsoalpinpark.no/en/status, read 2026-12-26)",
+  "source": "Tromsø Alpinpark's own status list and live line map (tromsoalpinpark.no/en/status), read 2026-12-26",
   "fetched": "2026-12-26"
  },
  "osm": {
