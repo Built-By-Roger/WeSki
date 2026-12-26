@@ -983,7 +983,11 @@
   },
   "axalp": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "checked": "2026-12-26",
+   "phone": "+41 33 951 26 32",
+   "tel": "+41339512632",
+   "label": "Ski patrol",
+   "source": "https://image.jimcdn.com/app/cms/image/transf/dimension=origxorig:format=jpg/path/sedaf06f26071b0fc/image/i69dac764d0b21853/version/1756483058/image.jpg"
   },
   "bachledova-dolina": {
    "country": "SK",

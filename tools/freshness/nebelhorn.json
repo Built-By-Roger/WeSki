@@ -2,18 +2,18 @@
  "id": "nebelhorn",
  "name": "Skigebiet Nebelhorn",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": "OK Bergbahnen slope status page (ok-bergbahnen.com), leicht/mittel/schwer mapped to blue/red/black",
-  "url": null,
+  "source": "the lift company's own panorama 2026/27 (storage.tramino.net, linked on www.ok-bergbahnen.com, read 2026-12-26) and its slope status list (www.ok-bergbahnen.com, read 2026-12-26)",
+  "url": "https://storage.tramino.net/ok-bergbahnen/1804728/pano-f-internetportale-logosiegelkreise-131026-rgb-150dpi.jpg",
   "skimap_area": null,
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "OK Bergbahnen slope status page (ok-bergbahnen.com), leicht/mittel/schwer mapped to blue/red/black",
-  "fetched": "2026-12-15"
+  "source": "the lift company's own panorama 2026/27 (storage.tramino.net, linked on www.ok-bergbahnen.com, read 2026-12-26) and its slope status list (www.ok-bergbahnen.com, read 2026-12-26)",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-z.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

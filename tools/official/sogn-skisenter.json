@@ -1,9 +1,221 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-15",
+ "source": "the resort's own map with its list (www.sognskisenter.no, page 'kart'; the file is called 'løypekart Sogn_2016', read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
-  "Offpist-løypa": 4
+  "Offpist-løypa": 4,
+  "Seljeflatløypa": 3,
+  "Sætrebakkløypa": 2,
+  "Tvangenløypa": 1,
+  "Modvoløypa": 0,
+  "Juniorløypa": 0,
+  "HRN-løypa": 2,
+  "Sognefjordløypa": 0,
+  "SGN-løypa": 2
  },
  "scheme": "colour",
- "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (www.sognskisenter.no bars us by name in robots.txt); the ratings stay as they are"
+ "way_ratings": {
+  "1120033173": 2,
+  "1246688206": 3
+ },
+ "way_ratings_note": "1120033173 is the red 10 on the map (3.6 km, steepest 30 m 22 degrees), which the printed list leaves out; 1246688206 is the short black link from the fork of 1 to 3",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every numbered line placed the same way and every level the same, all of them sure",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own map with its list (www.sognskisenter.no, page 'kart'; the file is called 'løypekart Sogn_2016', read 2026-12-26). robots.txt of the site closes only a few paths, for everyone. 1246688205 (344 m beside Storetrekket) is a blue line without number or name on the map and keeps red; 1120033177 is blue at its start and green below and keeps blue",
+ "changes": [
+  {
+   "run": "3 Tvangenløypa",
+   "way": 1120033181,
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own map with its list (www.sognskisenter.no, page 'kart'; the file is called 'løypekart Sogn_2016', read 2026-12-26): 3 Tvangenløypa, lett",
+   "date": "2026-12-26",
+   "method": "map by number and place, list by name, both readers; easier",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "3 Tvangenløypa",
+   "way": 1120033179,
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own map with its list (www.sognskisenter.no, page 'kart'; the file is called 'løypekart Sogn_2016', read 2026-12-26): 3 Tvangenløypa, lett",
+   "date": "2026-12-26",
+   "method": "map by number and place, list by name, both readers; easier",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "2 Sætrebakkløypa",
+   "way": 1120033180,
+   "from": 3,
+   "to": 2,
+   "source": "the resort's own map with its list (www.sognskisenter.no, page 'kart'; the file is called 'løypekart Sogn_2016', read 2026-12-26): 2 Sætrebakkløypa, middels",
+   "date": "2026-12-26",
+   "method": "map by number and place, list by name, both readers; easier",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "7 HRN-løypa",
+   "way": 1120033184,
+   "from": 3,
+   "to": 2,
+   "source": "the resort's own map with its list (www.sognskisenter.no, page 'kart'; the file is called 'løypekart Sogn_2016', read 2026-12-26): 7 HRN-løypa, middels",
+   "date": "2026-12-26",
+   "method": "map by number and place, list by name, both readers; easier",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "9 SGN-løypa",
+   "way": 1120033183,
+   "from": 3,
+   "to": 2,
+   "source": "the resort's own map with its list (www.sognskisenter.no, page 'kart'; the file is called 'løypekart Sogn_2016', read 2026-12-26): 9 SGN-løypa, middels",
+   "date": "2026-12-26",
+   "method": "map by number and place, list by name, both readers; easier",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "1 Seljeflatløypa",
+   "way": 1120033178,
+   "from": 4,
+   "to": 3,
+   "source": "the resort's own map with its list (www.sognskisenter.no, page 'kart'; the file is called 'løypekart Sogn_2016', read 2026-12-26): 1 Seljeflatløypa, ekspert",
+   "date": "2026-12-26",
+   "method": "map by number and place, list by name, both readers; easier",
+   "second_read": {
+    "to": 3,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "1 Seljeflatløypa",
+   "way": 1246688207,
+   "from": 4,
+   "to": 3,
+   "source": "the resort's own map with its list (www.sognskisenter.no, page 'kart'; the file is called 'løypekart Sogn_2016', read 2026-12-26): 1 Seljeflatløypa, ekspert",
+   "date": "2026-12-26",
+   "method": "map by number and place, list by name, both readers; easier",
+   "second_read": {
+    "to": 3,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "1 Seljeflatløypa (left fork, no name before)",
+   "way": 1120033176,
+   "from": 4,
+   "to": 3,
+   "source": "the resort's own map with its list (www.sognskisenter.no, page 'kart'; the file is called 'løypekart Sogn_2016', read 2026-12-26): 1 Seljeflatløypa, ekspert",
+   "date": "2026-12-26",
+   "method": "map by number and place, list by name, both readers; easier",
+   "second_read": {
+    "to": 3,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "10 (no name)",
+   "way": 1120033173,
+   "from": 3,
+   "to": 2,
+   "source": "the resort's own map with its list (www.sognskisenter.no, page 'kart'; the file is called 'løypekart Sogn_2016', read 2026-12-26): 10, red",
+   "date": "2026-12-26",
+   "method": "map by number, both readers; the list leaves it out; easier",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "link from the fork of 1 to 3 (no name)",
+   "way": 1246688206,
+   "from": 4,
+   "to": 3,
+   "source": "the resort's own map with its list (www.sognskisenter.no, page 'kart'; the file is called 'løypekart Sogn_2016', read 2026-12-26): black, ekspert",
+   "date": "2026-12-26",
+   "method": "map, by place, both readers; easier",
+   "second_read": {
+    "to": 3,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "8 Sognefjordløypa",
+   "way": 1120033168,
+   "from": 1,
+   "to": 0,
+   "source": "the resort's own map with its list (www.sognskisenter.no, page 'kart'; the file is called 'løypekart Sogn_2016', read 2026-12-26): 8 Sognefjordløypa, veldig lett (green)",
+   "date": "2026-12-26",
+   "method": "map by number and place, list by name, both readers; easier",
+   "second_read": {
+    "to": 0,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "8 Sognefjordløypa (lower part, no name before)",
+   "way": 1246688208,
+   "from": 1,
+   "to": 0,
+   "source": "the resort's own map with its list (www.sognskisenter.no, page 'kart'; the file is called 'løypekart Sogn_2016', read 2026-12-26): 8 Sognefjordløypa, veldig lett (green)",
+   "date": "2026-12-26",
+   "method": "map by number and place, list by name, both readers; easier",
+   "second_read": {
+    "to": 0,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "5 Juniorløypa",
+   "way": 1120033174,
+   "from": 1,
+   "to": 0,
+   "source": "the resort's own map with its list (www.sognskisenter.no, page 'kart'; the file is called 'løypekart Sogn_2016', read 2026-12-26): 5 Juniorløypa, veldig lett (green)",
+   "date": "2026-12-26",
+   "method": "map by number and place, list by name, both readers; easier",
+   "second_read": {
+    "to": 0,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "4 Modvoløypa",
+   "way": 1120033175,
+   "from": 1,
+   "to": 0,
+   "source": "the resort's own map with its list (www.sognskisenter.no, page 'kart'; the file is called 'løypekart Sogn_2016', read 2026-12-26): 4 Modvoløypa, veldig lett (green)",
+   "date": "2026-12-26",
+   "method": "map by number and place, list by name, both readers; easier",
+   "second_read": {
+    "to": 0,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ]
 }

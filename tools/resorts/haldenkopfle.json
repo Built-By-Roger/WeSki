@@ -67,5 +67,20 @@
    "end": true,
    "why": "its only onward run (run 663579590) starts on the lift's line 47 m before the end wheel; read from the lines only, not from the resort's map"
   }
+ },
+ "way_names": {
+  "91844663": "Panorama"
+ },
+ "way_names_note": "the lower end of 1 Panorama on the resort's own Pistenplan 2026/27 with its list (skilifte-haldenkoepfle.de, read 2026-12-26)",
+ "split_ways_note": "blue 6 ends where red 7 joins it; the last 80 m are drawn as 7: the resort's own Pistenplan 2026/27 with its list (skilifte-haldenkoepfle.de, read 2026-12-26)",
+ "split_ways": {
+  "91844338": [
+   [
+    7.893452,
+    47.885978
+   ],
+   "6 Haldenblick 1",
+   "Haldenblick 2"
+  ]
  }
 }
