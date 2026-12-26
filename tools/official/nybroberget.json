@@ -1,6 +1,6 @@
 {
- "source": "Nybroberget's own piste map (borlangealpin.com Pistkarta2025), read by hand, 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste map (borlangealpin.com/nybrobacken, Pistkarta2025, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Barnbacken": 1,
   "Nybacken": 2,
@@ -11,5 +11,7 @@
  "scheme": "colour",
  "not_runs": {
   "Snowpark": "terrain park"
- }
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every line placed the same way and every level the same; Tekniken turns blue below its junction with Offpist",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (borlangealpin.com/nybrobacken, Pistkarta2025, read 2026-12-26). Tekniken stays black to its end although its last part is blue there. 246269395 is the blue line past the Junior-park; the real Barnbacken (blue, green at the bottom, from the top of Knappliften) is not on ours, nor the blue links from the top of Knappliften and from the middle station. No rescue number is printed"
 }

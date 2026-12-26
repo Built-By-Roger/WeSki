@@ -2,16 +2,19 @@
  "id": "severni-svahy",
  "name": "Severní svahy",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": null,
-  "url": null,
+  "source": "the resort's own winter map 2026/27 (cervenohorskesedlo.eu, mapa-aeralu-chs.jpeg, read 2026-12-26) and its typed list of runs and lifts (cervenohorskesedlo.eu, Vleky a lanovky, read 2026-12-26)",
+  "url": "https://cervenohorskesedlo.eu/wp-content/uploads/2026/11/mapa-aeralu-chs.jpeg",
   "skimap_area": "14160",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-26"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "the resort's own winter map 2026/27 (cervenohorskesedlo.eu, mapa-aeralu-chs.jpeg, read 2026-12-26) and its typed list of runs and lifts (cervenohorskesedlo.eu, Vleky a lanovky, read 2026-12-26)",
+  "fetched": "2026-12-26"
+ },
  "osm": {
   "built": "2026-12-13"
  },
@@ -23,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zc.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

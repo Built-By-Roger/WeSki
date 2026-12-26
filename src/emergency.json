@@ -1834,8 +1834,8 @@
    "label": "Méribel piste security",
    "source": "https://static.apidae-tourisme.com/filestore/objets-touristiques/documents/103/48/38482023/c258698e4d561c70eb72cb0f1bb5021b990a6332669eaaff64e7b9dc7835pdf.pdf",
    "note": "This number is for the Méribel side. On the Courchevel side the first-aid posts answer on +33 4 79 08 99 00.",
-   "source_note": "Printed as 'Sécurité des pistes – Méribel' on a Méribel piste map (found by web search; the file itself could not be opened from the container). On the Courchevel side the first-aid posts (e.g. Chenus) answer on +33 4 79 08 99 00 (courchevel.com/en/a/poste-de-secours-chenus-courchevel-7563385).",
-   "checked": "2026-11-24"
+   "source_note": "Read 2026-12-26: the Méribel Village ski touring map of March 2026 (the file under source) prints SÉCURITÉ DES PISTES – MÉRIBEL : +33 4 79 08 69 98. Courchevel side: courchevel.com/en/a/first-aid-station-chenus-courchevel-7563385/ (open 04/12/2026 to 18/04/2027) says Telephone: 04 79 08 99 00.",
+   "checked": "2026-12-26"
   },
   "courmayeur": {
    "country": "IT",
@@ -2492,10 +2492,10 @@
    "phone": "604.998.4321",
    "tel": "+16049984321",
    "label": "Patrol and emergencies",
-   "source": "https://grousemountain.com/summer-mountain-safety",
-   "note": "The resort's number for patrol and emergencies, from its summer safety page.",
-   "source_note": "the resort page says FOR PATROL AND EMERGENCIES, CALL 604.998.4321; found by web search (page not opened from the container), and the page is the summer safety page",
-   "checked": "2026-11-24"
+   "source": "https://www.grousemountain.com/safety-risk-awareness",
+   "note": "The resort's number for patrol and emergencies.",
+   "source_note": "read on the resort's own page, 2026-12-26: under Winter Safety it says FOR PATROL AND EMERGENCIES, CALL 604.998.4321; its summer safety page says the same",
+   "checked": "2026-12-26"
   },
   "grovelfjall": {
    "country": "SE",
@@ -5426,7 +5426,13 @@
   },
   "severni-svahy": {
    "country": "CZ",
-   "checked": "2026-12-13"
+   "phone": "+420 602 666 603",
+   "tel": "+420602666603",
+   "label": "Mountain rescue (Horská služba)",
+   "source": "https://cervenohorskesedlo.eu/kontakt/",
+   "note": "The regional dispatcher of the mountain rescue service. The resort also gives its short number, 1210.",
+   "source_note": "the resort's contact page, read 2026-12-26: under Horská služba ČR, o.p.s. oblast Jeseníky it says 1210 – Horská služba ČR and +420 602 666 603 – Dispečer oblasti",
+   "checked": "2026-12-26"
   },
   "shames-mountain": {
    "country": "CA",
