@@ -1,6 +1,6 @@
 {
- "source": "Ebenalp winter map (ebenalp.ch/winter/winterkarte): each piste's number, name, colour and drawn path; runs placed by position and named in the config",
- "fetched": "2026-12-15",
+ "source": "the resort's own winter map with its list of pistes (www.ebenalp.ch/de/winterkarte, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "10 Chlus": 2,
   "2 KB-Piste": 2,
@@ -11,5 +11,44 @@
   "8 Ebenalp": 4,
   "9 Gartenhüsli": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "1416949830": 2,
+  "1416949831": 2,
+  "1416949834": 2,
+  "1416949832": 1
+ },
+ "way_ratings_note": "since 2026-12-26 06:58 UTC the list has 6 Gartenwald and 10 Chlus as black, with the marker of 7 Schneise and no drawn line, while the line at Chlus is still drawn red; on 2026-12-15 both were red. It looks like a copy of 7. They stay red until the page is read again (2026-12-27 and 2026-12-28)",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 2 and 3 are red from the top of the Horn lift to its base, the slope around them blue",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own winter map with its list of pistes (www.ebenalp.ch/de/winterkarte, read 2026-12-26). Not on ours: 4 Obere Eugst (ski route). No rescue number is printed",
+ "changes": [
+  {
+   "run": "2 KB-Piste (lower part)",
+   "way": 1416949830,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own winter map with its list of pistes (www.ebenalp.ch/de/winterkarte, read 2026-12-26): 2, red down to the base",
+   "date": "2026-12-26",
+   "method": "map, by number and place, both readers; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "3 Heidi & Gigi Piste (lower part)",
+   "way": 1416949831,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own winter map with its list of pistes (www.ebenalp.ch/de/winterkarte, read 2026-12-26): 3, red down to the base",
+   "date": "2026-12-26",
+   "method": "map, by number and place, both readers; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ]
 }

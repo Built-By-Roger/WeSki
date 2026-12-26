@@ -357,3 +357,7 @@ Hoch-Imst (consent page).
 **Europe, ninth group (`full-checks-zd.md`, 2026-12-26): open, maps or lists read:** Rosswald (infosnow.ch), Tromsø (tromsoalpinpark.no), Tannheim, Füssener Jöchle and Zöblen (www.tannheimertal.com), Fačkovské sedlo
 (skiarena-fackovskesedlo.sk), Hahnenkamm (bergwelt-hahnenkamm.at). **Without a map we may read:** Saint-Cergue (st-cergue.ch, lacote-tourisme.ch), Le Granier (stationdugranier.com), Speiereck (www.lungau.at, list only),
 Leysin (leysin.ch, tlml.ch), Liptovská Teplička (skiteplicka.eu), Hornindal (hornindalski.no), Oberwiesenthal (othal.de; the map is by Intermaps).
+
+**Europe, tenth group (`full-checks-ze.md`, 2026-12-26): open, maps or lists read:** TschentenAlp and Visperterminen (infosnow.ch, www.heidadorf.ch), Kunčice (skikuncice.cz), Ådneram (www.aadneram-skitrekk.no, map on
+static1.squarespace.com), Rothwald (www.rothwald.ch), 3-5 Pigadia (35pigadia.com), Ebenalp (www.ebenalp.ch). **Without a readable map or list:** Sirdal (address for sale), Brezovica (site being rebuilt). **Not opened:**
+Elatohori and Raggal (certificate not valid).

@@ -4,16 +4,16 @@
  "trail_map": {
   "season": null,
   "year": null,
-  "source": "Ebenalp winter map (ebenalp.ch/winter/winterkarte): each piste's number, name, colour and drawn path; runs placed by position and named in the config",
-  "url": null,
+  "source": "the resort's own winter map with its list of pistes (www.ebenalp.ch/de/winterkarte, read 2026-12-26)",
+  "url": "https://www.ebenalp.ch/de/winterkarte",
   "skimap_area": "3839",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "Ebenalp winter map (ebenalp.ch/winter/winterkarte): each piste's number, name, colour and drawn path; runs placed by position and named in the config",
-  "fetched": "2026-12-15"
+  "source": "the resort's own winter map with its list of pistes (www.ebenalp.ch/de/winterkarte, read 2026-12-26)",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": "swiss"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-ze.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

@@ -1,6 +1,6 @@
 {
- "source": "the resort's own live map and list of runs (skikuncice.cz), read 2026-12-24 twice, the map the second time blind",
- "fetched": "2026-12-24",
+ "source": "the resort's own live map and list of runs (skikuncice.cz), read 2026-12-26, the map also by a second reader",
+ "fetched": "2026-12-26",
  "scheme": "colour",
  "runs": {},
  "way_ratings": {
@@ -14,7 +14,8 @@
   "1149931226": 2,
   "1247655940": 2
  },
- "way_ratings_note": "By place: 2 = 1149931228, 3 = 1247655939 and 1247655938, 4 Večerní = 1149931227, red, which was blue on live; its first 37 m are also run 3 and stay blue (split_ways). 5 = 1149931225 and 1247655940, 6 Severní = 1149931226, 7 Klopená = 1149931224 (we call this one Severní).",
- "partial": "1247657656, between runs 3 and 4, is not on the resort's map and keeps the level on live. Run 1 is missing on ours",
- "changes": []
+ "way_ratings_note": "By number: 2 Hájovna = 1149931228, 3 Objízdná = 1247655939 and 1247655938, 4 Večerní = 1149931227 (its first 37 m are also run 3 and stay blue, split_ways), 5 Triangl = 1149931225 and 1247655940, 6 Severní = 1149931226, 7 Klopená = 1149931224",
+ "changes": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every numbered line placed the same way with the same colour",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own live map and list of runs (skikuncice.cz, read 2026-12-26); every level is the same. Run 1 is missing on ours; 6 and 7 end at the foot of the hidden lift, on the map they go on to the Triangl chair"
 }
