@@ -37,7 +37,8 @@
   "Björkliden Trouble Park": "fun park Q beside piste 15"
  },
  "way_ratings": {
-  "691077393": 1
+  "691077393": 1,
+  "691077399": 1
  },
  "changes": [
   {
@@ -50,7 +51,7 @@
    "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
   }
  ],
- "way_ratings_note": "691077393 is the inner branch of blue 8 Himlabacken, down to the base of Grytliften.",
+ "way_ratings_note": "691077393 is the inner branch of blue 8 Himlabacken, down to the base of Grytliften. 2026-12-26, by place: 691077399: blue on the resort's own piste map (pistkarta-bln.png on bjorkliden.com), read 2026-12-26, two readings agree.",
  "unconfirmed": {
   "691075643": "Björkliden Trouble Park is the fun park Q on the resort's map, drawn without a level (read 2026-12-24); kept as a guess"
  }
