@@ -49,5 +49,8 @@
    "end": true,
    "why": "its onward runs (Schneeloch II, Waldabfahrt) all start on the lift's line 64 m before the end wheel; read from the lines only, not from the resort's map"
   }
+ },
+ "drop_ways": {
+  "477261170": "an unnamed 92 m link beside the Brandrückenlift: not drawn on the resort's own piste map (www.weinebene.at, piste_karte.jpg, read 2026-12-26), found so by two readers"
  }
 }

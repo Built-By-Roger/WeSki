@@ -396,3 +396,6 @@ Lavarone (www.alpecimbra.it), Col de Rousset (www.lesstationsdeladrome.fr, a pic
 
 **Europe, eighteenth group (`full-checks-zm.md`, 2026-12-26): open, maps or lists read:** Valfjället (www.valfjallet.se), Voss (www.vossresort.no), Buchensteinwand (www.bergbahn-pillersee.com), Balme - Vallorcine (en.chamonix.com, static.apidae-tourisme.com), Černá hora (mapa.skiresort.cz), Elm (sportbahnenelm.ch),
 Hassela (hasselaski.se), Piani di Bobbio (pianidibobbio.com), Monte Bondone (www.skimontebondone.it), Nalovardo (nalovardo.se), Bjelašnica (mapa.ocbjelasnica.com), Crévoux (www.serreponcon.com).
+
+**Europe, nineteenth group (`full-checks-zn.md`, 2026-12-26): open, maps or lists read:** Saariselkä (skisaariselka.com), La Féclaz (www.chamberymontagnes.com), Tärnaby (tarnabyalpint.se), Weinebene (www.weinebene.at), Fanningberg (www.fanningberg.info), Borgafjällbackarna (borgafjallbackarna.se), Réallon (www.serreponcon.com),
+Mijanès-Donezan (www.ski-mijanes.fr), Ceillac and Abriès (lequeyras.com, and the two maps it links on woody.cloudly.space), Geilo (www.skigeilo.no), Wildhaus (wildhaus.ch), Madrisa (api.davos.ch), Szczyrk (www.szczyrkowski.pl).

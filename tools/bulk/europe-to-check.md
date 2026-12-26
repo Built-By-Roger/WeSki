@@ -12,7 +12,7 @@ current map or run list. A mountain that is only named in a list of claims, or h
 
 Of the first 146: **87** are done, **18** could only be done in part, **40** are not possible, **1** waits for the owner, **0** are still to do.
 
-Of the 303 after them: **81** are done, **3** could only be done in part, **0** are not possible, **219** are still to do.
+Of the 303 after them: **95** are done, **3** could only be done in part, **0** are not possible, **205** are still to do.
 
 This file is the reference: a mountain gets its result in the last column.
 
@@ -263,7 +263,7 @@ This file is the reference: a mountain gets its result in the last column.
 | 227 | Hochzeiger (`hochzeiger`) | Tyrol, Austria | 21 | 9 |  | done 2026-12-26, `full-checks-zk.md` |
 | 228 | Le Semnoz (`le-semnoz`) | Haute-Savoie, France | 21 | 9 |  | done 2026-12-26, `full-checks-zk.md` |
 | 229 | Leukerbad (Torrent) (`leukerbad-torrent`) | Valais, Switzerland | 21 | 8 |  |  |
-| 230 | Queyras - Haut-Guil (Abriès) (`queyras-haut-guil-abries`) | Hautes-Alpes, France | 21 | 8 |  |  |
+| 230 | Queyras - Haut-Guil (Abriès) (`queyras-haut-guil-abries`) | Hautes-Alpes, France | 21 | 8 |  | done 2026-12-26, `full-checks-zn.md` |
 | 231 | Monte Pora (`monte-pora`) | Bergamo, Italy | 21 | 7 |  |  |
 | 232 | Skigebiet Hinterstoder (`hinterstoder`) | Upper Austria, Austria | 20 | 19 |  | done 2026-12-26, `full-checks-zl.md` |
 | 233 | Schönried - Saanenmöser - Zweisimmen - St. Stephan (`schonried-saanenmoser-zweisimmen-st-step`) | Bern, Switzerland | 20 | 16 |  |  |
@@ -299,23 +299,23 @@ This file is the reference: a mountain gets its result in the last column.
 | 263 | Jakobshorn (`jakobshorn`) | Graubunden, Switzerland | 16 | 17 |  | done 2026-12-26, `full-checks-zl.md` |
 | 264 | Vercorin (`vercorin`) | Valais, Switzerland | 16 | 12 |  |  |
 | 265 | Skimore Oslo (`skimore-oslo`) | Oslo, Norway | 16 | 11 |  |  |
-| 266 | Szczyrk Mountain (`szczyrk-mountain`) | Silesian Voivodeship, Poland | 16 | 11 |  |  |
-| 267 | Weinebene (`weinebene`) | Carinthia, Austria | 16 | 8 |  |  |
-| 268 | La Féclaz (`la-feclaz`) | Savoie, France | 16 | 6 |  |  |
+| 266 | Szczyrk Mountain (`szczyrk-mountain`) | Silesian Voivodeship, Poland | 16 | 11 |  | done 2026-12-26, `full-checks-zn.md` |
+| 267 | Weinebene (`weinebene`) | Carinthia, Austria | 16 | 8 |  | done 2026-12-26, `full-checks-zn.md` |
+| 268 | La Féclaz (`la-feclaz`) | Savoie, France | 16 | 6 |  | done 2026-12-26, `full-checks-zn.md` |
 | 269 | Rifflsee (`rifflsee`) | Tyrol, Austria | 16 | 6 |  |  |
-| 270 | Tärmaby (`tarmaby`) | Vasterbotten County, Sweden | 16 | 4 |  |  |
-| 271 | Wildhaus (`wildhaus`) | Saint Gallen, Switzerland | 15 | 9 |  |  |
+| 270 | Tärmaby (`tarmaby`) | Vasterbotten County, Sweden | 16 | 4 |  | done 2026-12-26, `full-checks-zn.md` |
+| 271 | Wildhaus (`wildhaus`) | Saint Gallen, Switzerland | 15 | 9 |  | done 2026-12-26, `full-checks-zn.md` |
 | 272 | Elm (`elm`) | Glarus, Switzerland | 15 | 8 |  | done 2026-12-26, `full-checks-zm.md` |
-| 273 | Queyras - Ceillac (`queyras-ceillac`) | Hautes-Alpes, France | 15 | 6 |  |  |
-| 274 | Mijanès-Donezan (`mijanes-donezan`) | Ariège, France | 15 | 5 |  |  |
-| 275 | Borgafjällbackarna (`borgafjallbackarna`) | Vasterbotten County, Sweden | 15 | 3 |  |  |
-| 276 | Madrisa (`madrisa`) | Graubunden, Switzerland | 14 | 12 |  |  |
+| 273 | Queyras - Ceillac (`queyras-ceillac`) | Hautes-Alpes, France | 15 | 6 |  | done 2026-12-26, `full-checks-zn.md` |
+| 274 | Mijanès-Donezan (`mijanes-donezan`) | Ariège, France | 15 | 5 |  | done 2026-12-26, `full-checks-zn.md` |
+| 275 | Borgafjällbackarna (`borgafjallbackarna`) | Vasterbotten County, Sweden | 15 | 3 |  | done 2026-12-26, `full-checks-zn.md` |
+| 276 | Madrisa (`madrisa`) | Graubunden, Switzerland | 14 | 12 |  | done 2026-12-26, `full-checks-zn.md` |
 | 277 | Font d'Urle Chaud Clapier (`font-d-urle-chaud-clapier`) | Drôme, France | 14 | 11 |  |  |
 | 278 | Forni di Sopra (`forni-di-sopra`) | Udine, Italy | 14 | 10 |  |  |
-| 279 | Geilo (`geilo-viken-5acf20`) | Viken, Norway | 14 | 9 |  |  |
-| 280 | Réallon (`reallon`) | Hautes-Alpes, France | 14 | 6 |  |  |
-| 281 | Fanningberg (`fanningberg`) | Salzburg, Austria | 14 | 5 |  |  |
-| 282 | Ski Saariselkä, Laskuttelukeskus Ski & Sport Resort Saariselkä (`saariselka-laskuttelukeskus-sport-saaris`) | Lapland, Finland | 14 | 5 |  |  |
+| 279 | Geilo (`geilo-viken-5acf20`) | Viken, Norway | 14 | 9 |  | done 2026-12-26, `full-checks-zn.md` |
+| 280 | Réallon (`reallon`) | Hautes-Alpes, France | 14 | 6 |  | done 2026-12-26, `full-checks-zn.md` |
+| 281 | Fanningberg (`fanningberg`) | Salzburg, Austria | 14 | 5 |  | done 2026-12-26, `full-checks-zn.md` |
+| 282 | Ski Saariselkä, Laskuttelukeskus Ski & Sport Resort Saariselkä (`saariselka-laskuttelukeskus-sport-saaris`) | Lapland, Finland | 14 | 5 |  | done 2026-12-26, `full-checks-zn.md` |
 | 283 | Scopello / Alpe di Mera (`scopello-alpe-di-mera`) | Vercelli, Italy | 14 | 5 |  |  |
 | 284 | Skiareál Benecko (`skiareal-benecko`) | Liberec, Czechia | 13 | 13 |  |  |
 | 285 | Les Monts d'Olmes (`les-monts-d-olmes`) | Ariège, France | 13 | 12 |  |  |
