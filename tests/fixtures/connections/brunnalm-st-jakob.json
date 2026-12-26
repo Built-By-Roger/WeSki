@@ -9,6 +9,7 @@
  "lift_end": {},
  "uphill": {},
  "doubled": {
-  "(unnamed run 12) ~ 2": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
+  "(unnamed run 12) ~ 2": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person",
+  "2 ~ 3": "blue 2 below the crossing with red 3: until 2026-12-26 both were without a name; the resort's own map draws two runs side by side there"
  }
 }

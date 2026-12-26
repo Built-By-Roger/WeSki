@@ -36,5 +36,15 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "32563022": "1",
+  "32563027": "2",
+  "32563030": "4",
+  "32563032": "5",
+  "32563036": "6",
+  "32563038": "7",
+  "32563037": "8"
+ },
+ "way_names_note": "on the resort's own page and slope map (www.isosyote.fi, avoimet-rinteet-ja-hissit, and www.panoraama.com, is_rin_1706.jpg, read 2026-12-26), which give numbers and no names; two readings, the second blind, agree"
 }

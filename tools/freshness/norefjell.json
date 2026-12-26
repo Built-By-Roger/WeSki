@@ -5,10 +5,10 @@
   "season": null,
   "year": 2024,
   "source": "the resort's own piste map (norefjell.com/skibakker, the 2024 edition its site shows; the same as skimap.org 33126), read 2026-12-22",
-  "url": null,
+  "url": "https://www.norefjell.com/skibakker",
   "skimap_area": "1849",
   "skimap_map": "33126",
-  "read_on": "2026-12-22"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zv.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
