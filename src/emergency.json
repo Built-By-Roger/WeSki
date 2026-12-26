@@ -6253,7 +6253,11 @@
   },
   "togakushi": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 26-254-2106",
+   "tel": "+81262542106",
+   "label": "Togakushi ski area office (injuries)",
+   "source": "https://www.togakusi.com/ski/beginner/",
+   "checked": "2026-12-26"
   },
   "togari-onsen": {
    "country": "JP",

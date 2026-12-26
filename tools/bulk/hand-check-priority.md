@@ -1473,7 +1473,7 @@ Left out: Thredbo and Mount Buller (lists only in season), Zao Onsen and Hakuba 
 | 24 | Yongpyong (`yongpyong`) | 22 | 12 | done 2026-12-26, `full-checks-asia.md` |
 | 25 | Gala Yuzawa Snow (`gala-yuzawa-snow`) | 19 | 11 | done 2026-12-26, `full-checks-asia.md` |
 | 26 | Madarao Kogen Mountain (`madarao-kogen-mountain`) | 30 | 9 | done 2026-12-26, `full-checks-asia.md` |
-| 27 | Togakushi (`togakushi`) | 19 | 7 | to do |
+| 27 | Togakushi (`togakushi`) | 19 | 7 | done 2026-12-26, `full-checks-asia.md` |
 | 28 | Yuzawa Nakazato (`yuzawa-nakazato`) | 9 | 10 | to do |
 | 29 | Osorakan Snow Park (`osorakan-snow-park`) | 15 | 8 | to do |
 | 30 | Shahdag Mountain Resort (`sahdag-xizk-kompleksi-shahdag-mountain`) | 18 | 13 | to do |

@@ -549,6 +549,7 @@ as a whole, so one pass at any mountain covers the app; the per-mountain part is
 | Yongpyong (`yongpyong`) | 5 lift speeds, seats, a lift name; patrol number added | yes (the resort's slope list, lift table, status page and 26/27 map, read 2026-12-26) | no | Full check 2026-12-26 (#837): two learner lifts open (row 1086). See `tools/bulk/full-checks-asia.md` |
 | Gala Yuzawa (`gala-yuzawa-snow`) | nothing on the map; emergency number added | yes (the resort's trail map and course list, read 2026-12-26) | no | Full check 2026-12-26 (#837): all agree. See `tools/bulk/full-checks-asia.md` |
 | Madarao (`madarao-kogen-mountain`) | two names corrected | yes (the resort's 2026/27 trail map PDF and course page, read 2026-12-26) | no | Full check 2026-12-26 (#837): all levels agree; row 1087 open. See `tools/bulk/full-checks-asia.md` |
+| Togakushi (`togakushi`) | two chair speeds, two names, emergency number | yes (the resort's course list of 2026-12-26 and its map PDF of 2022, still the one linked) | no | Full check 2026-12-26 (#837): all levels agree; row 1088 open. See `tools/bulk/full-checks-asia.md` |
 
 Confidence per run against the resort's own data (2026-12-15, #487): the 20 most-skied mountains and Courchevel –
 Méribel have a table and a list of things to look at in `tools/bulk/results/confidence/README.md` (method:
