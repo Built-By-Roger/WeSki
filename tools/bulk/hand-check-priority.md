@@ -1459,8 +1459,8 @@ present map or list on its site), Snow Ruyi (no site of its own known), Yabuli (
 | 16 | Hachikogen (`hachikogen`) | 10 | 11 | done 2026-12-26, `full-checks-asia.md` |
 | 17 | Kamui Ski Links (`kamui-links`) | 24 | 6 | done 2026-12-26, `full-checks-asia.md` |
 | 18 | Marunuma Kogen (`marunuma-kogen`) | 17 | 8 | done 2026-12-26, `full-checks-asia.md` |
-| 19 | Corralco (`corralco`) | 33 | 8 | to do |
-| 20 | Portillo (`portillo`) | 7 | 14 | to do |
+| 19 | Corralco (`corralco`) | 33 | 8 | done 2026-12-26, `full-checks-asia.md` |
+| 20 | Portillo (`portillo`) | 7 | 14 | done 2026-12-26, `full-checks-asia.md` |
 | 21 | Selwyn Snow (`selwyn-snow`) | 22 | 8 | to do |
 
 ## Second, blind readings of maps that one reader had read (2026-12-25, #836)
