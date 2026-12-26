@@ -32,8 +32,8 @@
   "source": "naip"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "#837: levels, joins, lifts; the resort's current map read by a second reader who did not know ours, nothing changed; patrol number confirmed on the resort's safety page and map"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

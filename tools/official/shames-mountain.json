@@ -1,5 +1,5 @@
 {
- "source": "My Mountain Co-op trail map 2024 (mymountaincoop.ca/shames-mountain/our-mountain/trail-map), compared run by run 2026-12-23: line colours read again; all agree. First read from: Shames Mountain trail map (skimap 27575), by line colour",
+ "source": "My Mountain Co-op trail map 2024 (mymountaincoop.ca/shames-mountain/our-mountain/trail-map), compared run by run 2026-12-23: line colours read again; all agree (Hangover and Junior's Jingle put right 2026-12-26). First read from: Shames Mountain trail map (skimap 27575), by line colour",
  "fetched": "2026-12-23",
  "runs": {
   "AOT": 2,
@@ -14,7 +14,8 @@
   "Galloway's": 2,
   "Greg's Glades": 1,
   "Gulley Jumper": 1,
-  "Junior's Jingle": 2,
+  "Hangover": 3,
+  "Junior's Jingle": 3,
   "Kermodie Kut": 1,
   "Little Dipper": 0,
   "Millennium": 1,
@@ -32,5 +33,5 @@
   "Wee One": 0
  },
  "blue_black": [],
- "kept_note": "2026-12-23: the map has only green, blue and black; Hangover and Junior's Jungle are black there and stay at double black as live has them. The Boundary Trail is blue above and green below; blue stays."
+ "kept_note": "2026-12-26: corrected. The map prints two black diamonds at both ends of Hangover, Junior's Jingle and The Void (seen enlarged, and by a second reader); the note of 2026-12-23 said it has only green, blue and black. The live map's double black for Hangover and Junior's Jungle is the resort's own level. The map's Upper Boundary Trail is blue and its Lower Boundary Trail green; our single line stays blue for its whole length."
 }

@@ -90,5 +90,7 @@
    "why": "the resort's map draws two stations partway along gondola 15; this is the upper one, where black 15a and 19 begin (skijalistasrbije.rs, read 2026-12-24)"
   }
  },
- "rebuild_note": "2026-12-24: do not put a rebuild of this mountain live before the app release that knows getting off a lift partway (lift_unloading here; app v1.3.0 would only say to take the lift). See tools/bulk/after-release.md"
+ "rebuild_note": "2026-12-24: do not put a rebuild of this mountain live before the app release that knows getting off a lift partway (lift_unloading here; app v1.3.0 would only say to take the lift). See tools/bulk/after-release.md",
+ "way_tags": {"148899643": {"aerialway:duration": "5"}, "44225634": {"aerialway:duration": "6:30"}, "44225633": {"aerialway:duration": "6:30"}, "44225635": {"aerialway:duration": "7:30"}, "44225637": {"aerialway:duration": "8"}},
+ "way_tags_note": "Ride times of Sunčana dolina, Krčmar, Duboka 1, Duboka 2 and Mali karaman from the resort's own page (https://www.skijalistasrbije.rs/sr/mapa-skijalista-kopaonik, read 2026-12-25). Karaman greben's 8 minutes are left out: the text beside them seems to describe the lift before the present six-seater"
 }

@@ -2,18 +2,18 @@
  "id": "tomamu",
  "name": "Tomamu",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
   "source": "Hoshino Resorts Tomamu official course list (www.snowtomamu.jp/winter/en/ski/ski-slope/, 29 courses with level); Japanese scheme: beginner green, intermediate red, advanced black",
-  "url": null,
+  "url": "https://www.snowtomamu.jp/winter/en/ski/ski-slope/",
   "skimap_area": "1233",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-25"
  },
  "feed": [],
  "ratings": {
-  "source": "Hoshino Resorts Tomamu official course list (www.snowtomamu.jp/winter/en/ski/ski-slope/, 29 courses with level); Japanese scheme: beginner green, intermediate red, advanced black",
-  "fetched": "2026-12-15"
+  "source": "Hoshino Resorts Tomamu's official course list for 2026-27 (www.snowtomamu.jp/winter/en/ski/ski-slope/), 29 courses with number, name and level in words, and the course maps on the same page (course-map01-2026-en.png, course-map02-2026-en.png), which agree on every number. Beginner and novice green, ",
+  "fetched": "2026-12-25"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": "gsi"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-25",
+  "note": "#837"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

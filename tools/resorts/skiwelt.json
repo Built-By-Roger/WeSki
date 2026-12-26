@@ -6,6 +6,8 @@
  "terrain_source": "BEV Austria ALS DTM 1 m (CC BY 4.0)",
  "building_range": 150,
  "poi_range": 120,
+ "way_tags": {"23443724": {"aerialway:detachable": "no"}},
+ "way_tags_note": "Osthangbahn: OpenStreetMap calls it detachable; it keeps the slow time on purpose (\"no\"): with the fast time 20 green trips walk 1.2 km further to avoid 340 m of blue (trip count of 2026-12-25; rebuild-queue.md, row 1071)",
  "area_name": "SkiWelt Wilder Kaiser Brixental",
  "extra_note_33": "33 Übungslift Salvista: the practice slope beside the Salvista T-bar at Itter (lift 33 on the 2025-26 map). It was drawn by hand 35 m beside the lift until OpenStreetMap mapped it (way 1246174319, no name, 17 m from the hand-drawn line); since 2026-11-23 that way carries the name and the hand-drawn copy is gone.",
  "include_ways": [

@@ -16,7 +16,8 @@ mountains would become easier without a reason, most of them corrections that ar
 
 Pinned here: aletsch-arena, ancelle, anilio-metsovo, apache, hochzeiger, kranjska-gora, la-thuile, le-semnoz, lermoos-grubigstein,
 massanutten, portillo, reiteralm, savognin, sugarbush, szczyrk-mountain. On maps with piste colours the pin is a `keep_live` entry, on
-maps with North American signs a `way_ratings` entry. Vallée Bleue's La Débarque got the missing `changes` entry instead.
+maps with North American signs a `way_ratings` entry. Vallée Bleue's La Débarque got a
+`changes` entry instead; that was wrong, and it is double black again since 2026-12-26 (`full-checks-l.md`).
 
 What this cannot see: a run raised on the live map without any trace in the files, a run whose way number OpenStreetMap has changed or
 split since, and OpenStreetMap's own rating today. `check_easier.py push` still compares every rebuilt map with the live one.

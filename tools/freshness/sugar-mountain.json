@@ -26,8 +26,8 @@
   "source": "naip"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "#837: levels, joins, lifts; the resort's current map read by a second reader who did not know ours, levels unchanged; ride time, seats and name of Easy Street Express corrected; no patrol number on the pages read"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

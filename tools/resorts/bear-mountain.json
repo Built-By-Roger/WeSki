@@ -47,7 +47,10 @@
   },
   "257995913": {
    "aerialway:detachable": "yes"
+  },
+  "257995915": {
+   "aerialway:detachable": "yes"
   }
  },
- "way_tags_note": "The resort's own feed (mtnpowder.com resortId 57, read 2026-12-25) has two quads, Chair 6 and Chair 9, both \"High-Speed Quad\": these are Access Xpress and Bear Mountain Xpress, the only two quads on our map"
+ "way_tags_note": "The resort's own feed (mtnpowder.com resortId 57, read 2026-12-25) has two quads, Chair 6 and Chair 9, both \"High-Speed Quad\": these are Access Xpress and Bear Mountain Xpress, the only two quads on our map. Midway Chair 5 is the \"high-speed 6-seat lift\" of the resort's trail map page (www.bigbearmountainresort.com/mountain-information/trail-maps, read 2026-12-26)"
 }

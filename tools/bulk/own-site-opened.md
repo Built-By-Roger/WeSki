@@ -262,6 +262,18 @@ Mine Shaft) and other levels: leave out entries that carry a `type`. Still close
 lamp10.skilouise.com (its robots.txt redirects to that of www.skilouise.com), with number, name and symbol of 171 runs: read on 2026-12-24
 as a picture, because the file has no text. Still closed: status.skilouise.com.
 
+## Sites that closed to us on 2026-12-26
+
+Not in the table, because their ratings files are complete. Make no more requests to these five.
+
+| Mountain | Address | What happened |
+| --- | --- | --- |
+| Mountain High (`mountain-high`) | www.mthigh.com | robots.txt closes the whole site to every automated reader; no page opened |
+| Schuss Mountain (`schuss-mountain`) | www.shantycreek.com | pages and the map of January 2026 were served; then refused (403) on an old map file |
+| Giants Ridge (`giants-ridge`) | www.giantsridge.com | pages served at 00:40 UTC (safety, patrol, mountain report, map); a bot check later the same night |
+| Pats Peak (`pats-peak`) | www.patspeak.com | pages served at 00:40 UTC (ski patrol, safety, map); a bot check later the same night |
+| Snowy Range (`snowy-range`) | snowyrangeski.com | robots.txt closes the whole site to Claude by name; no page used |
+
 ## Resorts whose ratings had been read only from a map: their own run lists (2026-12-24)
 
 robots.txt first, each time. Typed lists with a level per run were read for Mount Washington, Arosa Lenzerheide, Smugglers' Notch, Saalbach, Bolton
@@ -275,3 +287,21 @@ supplier's service, not read. Boyne-built sites (`/api/reportpal`): leave out en
 the same resort, does not. The trail map PDF was read from the second address on 2026-12-22 before this was noticed. Do not open the site again.
 
 **Rule since 2026-12-25:** before the first page of a site, read robots.txt of the address with www and of the one without. The stricter one counts for both.
+
+**The Remarkables (`the-remarkables`), Mount Hutt (`mount-hutt`), Coronet Peak (`coronet-peak`): bot check since 2026-12-25, do not open.** This holds for
+www.theremarkables.co.nz, www.mthutt.co.nz, www.coronetpeak.co.nz and www.nzski.com: on 2026-12-25 the first three answered one session's plain requests
+openly (what was read then is used) and stopped another session's with a check for automated readers, and www.nzski.com stopped both.
+
+**Crotched Mountain, Boreal (2026-12-26): do not open.** www.crotchedmtn.com answers a request for robots.txt with a refusal page. www.rideboreal.com is open, but its run list
+loads by script and its trail map sits on cms.rideboreal.com, whose robots.txt closes everything.
+
+**Shawnee Mountain (`shawnee-mountain`): bot check since 2026-12-26, do not open.** shawneemt.com answered plain requests early that day (what was read then is used) and stopped
+another session's later with a check for automated readers.
+
+**White Pine (`white-pine`), Sky Tavern (`sky-tavern`): open since 2026-12-26.** `hand-check-priority.md` listed both as closed, because their robots.txt names our kind of
+reader. It is the standard file of their website maker: the names stand in one group together with `*`, and the group closes only a few paths. Everything else may be read. A site
+whose robots.txt closes everything to our kind of reader in a group of its own stays closed.
+
+**Left out of the part of 2026-12-26 (`full-checks-m.md`), nothing worked around:** Steeplechase (`steeplechase-snowboard`): its trail map is only on static.wixstatic.com, which refuses us.
+Treetops (`treetops-sylvan`): its robots.txt closes all PDF files and the trail map is one. Mount Lemmon (`mount-lemmon-valley`): www.skithelemmon.com says a trail map will be added
+soon. Royal Mountain: royalmountain.com without www has a certificate that fails. Montage Mountain (`montage-mountain`): no address of its own is known here.

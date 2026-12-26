@@ -44,5 +44,11 @@
  ],
  "isolated_notes": {
   "Tubing Carpet": "rule: tubing or sledding lift"
- }
+ },
+ "way_tags": {
+  "246011923": {
+   "aerialway:detachable": "yes"
+  }
+ },
+ "way_tags_note": "C High Speed Quad is the resort's Tomahawk Express: \"Seats 4, high-speed\" on its trail map page and its snow report (shawneemt.com/hours-of-operation-trail-map, read 2026-12-26)"
 }
