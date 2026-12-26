@@ -43,5 +43,12 @@
  },
  "drop_ways": {
   "910570203": "Tubing Carpet: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
- }
+ },
+ "way_names": {
+  "910582526": "Devil's Tail",
+  "910582525": "Lower St. Pete's",
+  "910582516": "Snowfields",
+  "910582523": "Cedar Lane"
+ },
+ "way_names_note": "as printed on the resort's own trail map 2027 (mtpeter.com, file mtpeter_trailmap_2027_web, made December 2026, read 2026-12-26)"
 }

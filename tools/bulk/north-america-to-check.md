@@ -7,7 +7,7 @@ lifts, missing and hidden runs compared with the resort's own current map or run
 - **275** have had a full check.
 - **54** are left out, with the reason below.
 - **101** were to do when this was counted, the biggest first. This file is the reference: a mountain gets its result in the last column.
-- Of these 101: **10** are done, **9** are not possible, **2** are skipped or could only be done in part, **80** are left.
+- Of these 101: **20** are done, **10** are not possible, **3** are skipped or could only be done in part, **68** are left.
 
 ## Left out (54)
 
@@ -41,20 +41,20 @@ lifts, missing and hidden runs compared with the resort's own current map or run
 | 17 | Huff Hills (`huff-hills`) | North Dakota, USA | 18 | 4 | partly: its site has names without levels only, see `full-checks-p.md` |
 | 18 | Soda Springs (`soda-springs`) | California, USA | 18 | 6 | done 2026-12-26, `full-checks-p.md` |
 | 19 | Tyrol Basin Ski And Snowboard Area (`tyrol-basin-and-snowboard`) | Wisconsin, USA | 18 | 5 | not possible: its site's robots.txt closes it to us |
-| 20 | Bittersweet (`bittersweet`) | Michigan, USA | 17 | 10 |  |
-| 21 | Ski Brule (`brule`) | Michigan, USA | 17 | 12 |  |
-| 22 | Station du Mont Gleason (`du-mont-gleason`) | Quebec, Canada | 17 | 5 |  |
-| 23 | King Pine (`king-pine`) | New Hampshire, USA | 17 | 5 |  |
+| 20 | Bittersweet (`bittersweet`) | Michigan, USA | 17 | 10 | done 2026-12-26, `full-checks-p.md` |
+| 21 | Ski Brule (`brule`) | Michigan, USA | 17 | 12 | done 2026-12-26, `full-checks-p.md` |
+| 22 | Station du Mont Gleason (`du-mont-gleason`) | Quebec, Canada | 17 | 5 | done 2026-12-26, `full-checks-p.md` |
+| 23 | King Pine (`king-pine`) | New Hampshire, USA | 17 | 5 | done 2026-12-26, `full-checks-p.md` |
 | 24 | Madawaska Mountain (`madawaska-mountain`) | Ontario, Canada | 17 | 2 | not possible: no site of its own is known to us |
-| 25 | Nashoba Valley (`nashoba-valley`) | Massachusetts, USA | 17 | 12 |  |
+| 25 | Nashoba Valley (`nashoba-valley`) | Massachusetts, USA | 17 | 12 | done 2026-12-26, `full-checks-p.md` |
 | 26 | Norway Mountain (`norway-mountain`) | Michigan, USA | 17 | 5 | not possible: the address we had is no longer the resort's site, and no other is known |
-| 27 | Tahoe Donner Downhill (`tahoe-donner-downhill`) | California, USA | 17 | 5 |  |
-| 28 | Wild Mountain (`wild-mountain`) | Minnesota, USA | 17 | 9 |  |
-| 29 | Andes Tower Hills (`andes-tower-hills`) | Minnesota, USA | 16 | 5 |  |
-| 30 | Detroit Mountain (`detroit-mountain`) | Minnesota, USA | 16 | 4 |  |
-| 31 | Granite Gorge (`granite-gorge`) | New Hampshire, USA | 16 | 4 |  |
-| 32 | Hockley Valley (`hockley-valley`) | Ontario, Canada | 16 | 4 |  |
-| 33 | Mount Peter (`mount-peter`) | New York, USA | 16 | 6 |  |
+| 27 | Tahoe Donner Downhill (`tahoe-donner-downhill`) | California, USA | 17 | 5 | done 2026-12-26, `full-checks-p.md` |
+| 28 | Wild Mountain (`wild-mountain`) | Minnesota, USA | 17 | 9 | done 2026-12-26, `full-checks-p.md` |
+| 29 | Andes Tower Hills (`andes-tower-hills`) | Minnesota, USA | 16 | 5 | partly: its list has names without levels and its map stands on a file host that refuses us, see `full-checks-p.md` |
+| 30 | Detroit Mountain (`detroit-mountain`) | Minnesota, USA | 16 | 4 | done 2026-12-26, `full-checks-p.md` |
+| 31 | Granite Gorge (`granite-gorge`) | New Hampshire, USA | 16 | 4 | not possible for now: the www address of its site cannot be opened safely |
+| 32 | Hockley Valley (`hockley-valley`) | Ontario, Canada | 16 | 4 | done 2026-12-26, `full-checks-p.md` |
+| 33 | Mount Peter (`mount-peter`) | New York, USA | 16 | 6 | done 2026-12-26, `full-checks-p.md` |
 | 34 | Phoenix Mountain (`phoenix-mountain`) | British Columbia, Canada | 16 | 2 |  |
 | 35 | Thunder Ridge (`thunder-ridge`) | New York, USA | 16 | 6 |  |
 | 36 | Titcomb Mountain (`titcomb-mountain`) | Maine, USA | 16 | 3 |  |
