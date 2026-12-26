@@ -92,3 +92,21 @@ directions and with v.1.3.0 unless two numbers are given.
   Earth 10m, and geo-maps' OpenStreetMap-derived borders at 100 m). No wrong country is left. It tests points, not every run.
 - A guess mark (`u`) makes directions count a run one level harder. Where a current resort source itself prints the harder colour, no mark is
   set: with one, Civetta sent 869 trips over other ground, without it 436 trips keep their ground and only the colour changed.
+
+## Second look at runs placed on 22 and 23 December (2026-12-26)
+
+Runs that had been given a level by their place on a plan were read again at 23 mountains, because some of those plans may have been
+mirrored. New plans, north up, with two named lifts checked first; then a blind second AI reader. Nothing was tried on a real phone.
+
+| Copy | Live base | Build | What was wrong | Trips (today's directions and v.1.3.0) |
+| --- | --- | --- | --- | --- |
+| `hakuba-cortina` | dbaa8f6fddbb | 972936a7c09b | Mt. Hieda Course 2, Course 3 and the Ridge Course were plain black, the map gives them the expert sign; the nameless green 1453336420 had no guess mark | 264, 0 lost; 6 with at most 80 m more one level up; 0 over 5 minutes longer |
+| `stoos` | 0684bcd8cc39 | 6f2eb88c251d | 399308515 (blue) was told from the red run beside it only by the side of the lift; 785139704 has no level from the resort. Both are guesses now | 1512, 0 lost; 39 (38) with at most 105 m more one level up, all green; 0 over 5 minutes longer |
+| `steinplatte-winklmoosalm` | cdb772f2e29c | 068e04c8a6b2 | the link from the Mösernbahn to the Schwarzloferbahn was blue to the end; the map draws its lower part red | 1740, 0 lost; 5 with 121 m more one level up, all green; 0 over 5 minutes longer |
+
+No level changed at the others: Asarigawa Onsen, SkiMore Oslo, Kasberg, Coronet Peak, Le Valinouët, Powder King, Sörenberg, Sudelfeld, Hauser
+Kaibling, Hochkar, Rauland, Raurisertal, Gréolières, Bürchen-Törbel, Alpe Lusia, Blue Knob, Schwarzenlifte Eschach, Sunburst, Bluewood, Kiroro.
+
+Not read again, because no map could be opened: Hochkar and SkiMore Oslo (maps on hosts that refuse us; SkiMore's own list was read), Coronet
+Peak (site refuses us), Stoos and Eschach (no map found on the pages opened). Blue Knob keeps the harder of its two sources. Not settled:
+Raurisertal 1053420099, a station link of 29 m with 2 m of fall, blue here, perhaps red.
