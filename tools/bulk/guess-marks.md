@@ -169,7 +169,7 @@ Order: the most used mountains first (`hand-check-priority.md`), then by metres 
 | 152 | Afton Alps (`afton-alps`) | 1 | 250 | no name 1318146191 green 250 not listed | not opened: Epic site |
 | 153 | Kristberg-Silbertal (`kristberg-silbertal`) | 1 | 244 | no name 151474730 blue 244 not listed | short unnamed pieces, not worth it (not read) |
 | 154 | Montagnes de Lans (`montagnes-de-lans`) | 2 | 243 | no name 674081361 blue 141 not listed; no name 674082618 blue 102 not listed | short unnamed pieces, not worth it (not read) |
-| 155 | Bald Mountain (`bald-mountain`) | 1 | 239 | no name 923545054 green 239 | short unnamed pieces, not worth it (not read) |
+| 155 | Bald Mountain (`bald-mountain`) | 1 | 239 | no name 923545054 green 239 | 2026-12-26: the hill's map has it as West Boundary, green: mark taken off |
 | 156 | OC Bjelašnica ZOI '84 (`oc-bjelasnica-zoi-84`) | 1 | 239 | no name 1168906106 blue 239 not listed | short unnamed pieces, not worth it (not read) |
 | 157 | Vuokatinrinteet (`vuokatinrinteet`) | 1 | 239 | no name 24243368 red 239 not listed | short unnamed pieces, not worth it (not read) |
 | 158 | Mount Zion (`mount-zion`) | 1 | 234 | Tubing Hill 1218935301 green 234 not listed | short unnamed pieces, not worth it (not read) |

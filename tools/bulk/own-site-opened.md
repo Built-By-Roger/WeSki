@@ -305,3 +305,11 @@ whose robots.txt closes everything to our kind of reader in a group of its own s
 **Left out of the part of 2026-12-26 (`full-checks-m.md`), nothing worked around:** Steeplechase (`steeplechase-snowboard`): its trail map is only on static.wixstatic.com, which refuses us.
 Treetops (`treetops-sylvan`): its robots.txt closes all PDF files and the trail map is one. Mount Lemmon (`mount-lemmon-valley`): www.skithelemmon.com says a trail map will be added
 soon. Royal Mountain: royalmountain.com without www has a certificate that fails. Montage Mountain (`montage-mountain`): no address of its own is known here.
+
+**Second look at runs placed on 22 and 23 December (2026-12-26), nothing worked around:** Hochkar (`hochkar`): its pages open, but its map picture is on
+cust-noew-portal2025-nbg1.nbg1.your-objectstorage.com, which refuses us (robots.txt: 403). SkiMore Oslo (`skimore-oslo`): its page opens, its
+maps are only on static.wixstatic.com, which refuses us. Stoos (`stoos`): the pages opened (start page, Betriebsinfo,
+sitemap, Orientierung Winter, the lifts page, the stories on pistes, skiing and the Sternegg) link no piste map.
+
+**Left out of the part after that (`full-checks-n.md`, 2026-12-26), nothing worked around:** McCauley (`mccauley-mountain`): mccauleyny.com broke the connection on the second and third
+page, counted as a refusal; do not open it again. Liberty and Roundtop: Epic resorts, whose sites refuse us.

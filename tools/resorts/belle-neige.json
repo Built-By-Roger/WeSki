@@ -41,5 +41,9 @@
    ""
   ]
  },
- "split_ways_note": "360610273 Blizzard: Cabosse (11, double black) down to where the line passes under the La Fenster chair, Blizzard (10, blue) below; blue on the resort's 2026 map and in its run list. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built belle-neige\" after the rebuild."
+ "split_ways_note": "360610273 Blizzard: Cabosse (11, double black) down to where the line passes under the La Fenster chair, Blizzard (10, blue) below; blue on the resort's 2026 map and in its run list. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built belle-neige\" after the rebuild.",
+ "way_names": {
+  "908915059": "Dynamique"
+ },
+ "way_names_note": "its present name on the resort's 2026 map and conditions list (belleneige.com)"
 }

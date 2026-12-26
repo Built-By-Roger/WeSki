@@ -11,7 +11,6 @@
   "Hiawatha": 1,
   "Copper Run": 1,
   "Cut-Over": 1,
-  "Superior View": 1,
   "Hemlock": 1,
   "Agate Run": 2,
   "Cuyahoga": 2,
@@ -21,7 +20,8 @@
   "Crying Eagle (Agate Glades)": 3,
   "Porcupine Glades": 3,
   "Hemlock Glades": 3,
-  "Freeheel Life Glades (Hemlock Glades)": 3
+  "Freeheel Life Glades (Hemlock Glades)": 3,
+  "Superior Plunge": 1
  },
  "runs_note": "List and map agree on every run. Superior View is the resort's Superior Plunge (the only run between Porcupine Plunge and Hemlock). The map draws Ridge Run with a blue square on a black line; the typed list says blue as well",
  "held_changes": "Cut-Over (1219076323) is black on the live map and blue in both sources: easier, so it comes with the rebuild",

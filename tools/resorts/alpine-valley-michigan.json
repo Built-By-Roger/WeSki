@@ -46,5 +46,19 @@
  "isolated_notes": {
   "Rope 6": "rule: not joined to the rest of the lifts on the map",
   "Rope 7": "rule: not joined to the rest of the lifts on the map"
+ },
+ "way_names": {
+  "278853583": "Sunrise",
+  "256917609": "Rope 1"
+ },
+ "way_names_note": "from the resort's trail map and snow report (www.skialpinevalley.com), read 2026-12-26, by place, two readers",
+ "drop_ways": {
+  "278853538": "Solitude: on neither the resort's run list nor its trail map",
+  "278853539": "Rendezvous: on neither the resort's run list nor its trail map",
+  "278853543": "Bunny Bowl: on neither the resort's run list nor its trail map",
+  "278853541": "Secret Spot: on neither the resort's run list nor its trail map",
+  "278853545": "Hidden Splendor: on neither the resort's run list nor its trail map",
+  "256917818": "Rope 6: on neither the resort's run list nor its trail map",
+  "278853536": "Rope 7: on neither the resort's run list nor its trail map"
  }
 }
