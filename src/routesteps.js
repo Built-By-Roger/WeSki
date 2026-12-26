@@ -22,14 +22,17 @@ export function stepLevel(R, s) {
  *  is called steep, without a level. */
 const linkName = (R, lvl, max) => (lvl > max ? `${t('a link off the marked runs')} (${levelName(R, Math.ceil(lvl))})`
   : t('a steep link off the marked runs'));
-const overNames = (R, over, max) => [...new Set(over.map((s) => (['join', 'walk'].includes(s.kind)
-  ? linkName(R, s.named ?? s.lvl, max) : `${s.name} (${stepLevel(R, s)})`)))].join(', ');
+const overNames = (R, over, max) => [...new Set(over.flatMap((s) => (['join', 'walk'].includes(s.kind) ? linkName(R, s.named ?? s.lvl, max)
+  : s.kind === 'cross' ? s.on.map((ref) => `${R.trails[ref].name || 'Connector trail'} (${stepLevel(R, { ref, d: R.trails[ref].d })})`)
+    : `${s.name} (${stepLevel(R, s)})`)))].join(', ');
+/** Metres above the limit in all: of a cut-across only those on harder runs. */
+const overDist = (over) => over.reduce((n, s) => n + (s.hard ?? s.dist), 0);
 
 /** Warning text when a route has to use trails above the skier's chosen maximum. fmtDist: metres to text. */
 export function overWarning(R, r, maxDiff, fmtDist) {
   if (!r.over.length) return null;
   const names = overNames(R, r.over, maxDiff);
-  const dist = fmtDist(r.over.reduce((n, s) => n + s.dist, 0)), lim = levelName(R, maxDiff);
+  const dist = fmtDist(overDist(r.over)), lim = levelName(R, maxDiff);
   const later = r.over.filter((s) => !(r.overNow && s === r.steps[0]));
   if (r.overNow && !later.length) return { title: `You're on a trail above your ${lim} limit`, text: `This route gets you off ${names} the quickest way (${dist}), then stays within your limit.` };
   if (r.overNow) return { title: `Above your ${lim} limit`, text: `You're on a harder trail now, and there is no other way from here: ${dist} on ${names}. Take it slow or ask patrol for help.` };
@@ -42,7 +45,7 @@ const WAY_ON_MIN = 10;   // metres above the limit: less is where two lines meet
  *  w is Router.wayOn() for the destination. null when the way on stays within the limit (or is above
  *  it for less than WAY_ON_MIN) or there is none. */
 export function wayOnWarning(R, w, maxDiff, fmtDist) {
-  const far = w?.over?.reduce((n, s) => n + s.dist, 0) || 0;
+  const far = overDist(w?.over ?? []);
   if (far < WAY_ON_MIN) return null;
   const names = overNames(R, w.over, maxDiff);
   const dist = fmtDist(far), lim = levelName(R, maxDiff);

@@ -74,6 +74,8 @@ TOLERANCE.none = { label: 'Off', mult: [Infinity, Infinity, Infinity, Infinity],
 export const GRADE_NAMES = ['easy skate', 'moderate climb', 'steep sidestep', 'short boot-pack'];
 const JUNCTION_RISE = 2;     // steeper than the cut-off is still fine for a step or two up to a junction
 const DOWN_MAX = 0.25;       // a cut-across never drops steeper than this (unmapped ground)
+const CROSS_HARD = 50;       // metres of harder ground on a cut-across from which it is told, and a way round looked for
+const COVER_STEP = 2;        // metres between the points where the ground of a cut-across is looked up
 const PIECE = 40;            // trails are split into pieces about this long so moves can start mid-trail
 const CROSS_MAX = 70;        // furthest gap between two trails that a cut-across may bridge
 const ROUGH_MAX = 5;         // a gully or ridge this far off the straight line rules a cut-across out
@@ -103,11 +105,38 @@ function effort(len, rise, T) {
  */
 export function isGentler(now, alt) {
   if (!alt.ok) return false;
+  const longer = (alt.time - now.time) / 60, saved = now.hard - alt.hard;
+  return saved > 1 && alt.h[3] <= now.h[3] + 1 && noHarderOnFoot(now, alt)
+    && longer <= 15 && (longer <= 5 || saved >= 50) && (longer <= 10 || alt.hard < 1);
+}
+
+/** Metres of a way above the limit, as told to the skier: {one: one level above, two: two or more}. On a cut-across only
+ *  what lies on harder runs counts (Router.groundOn()). */
+function harderGround(steps, max) {
+  const g = { one: 0, two: 0 };
+  for (const s of steps) {
+    if (s.kind === 'cross') { g.one += s.hard - s.two; g.two += s.two; }
+    else if (s.lvl > max && s.dist >= TOUCH) g[s.lvl - max >= 2 ? 'two' : 'one'] += s.dist;
+  }
+  return g;
+}
+
+/**
+ * Whether the way `alt` may replace `now` to avoid a cut-across over harder ground. It has less harder ground in all and
+ * no more of what is two levels above; at most 100 m more on foot and no steep walk more; and it is at most 5 minutes
+ * longer, or 15 when it saves 50 m.
+ */
+export function isFairer(now, alt) {
+  if (!alt.ok) return false;
+  const longer = (alt.time - now.time) / 60, saved = now.ground.one + now.ground.two - alt.ground.one - alt.ground.two;
+  return saved > 1 && alt.ground.two <= now.ground.two + 1 && noHarderOnFoot(now, alt) && longer <= 15 && (longer <= 5 || saved >= 50);
+}
+
+/** At most 100 m more on foot, going up against a run included, and no steep walk more. */
+function noHarderOnFoot(now, alt) {
   const foot = (r) => r.steps.reduce((n, s) => n + (s.kind === 'walk' || s.kind === 'offwalk' || s.kind === 'up' ? s.dist : 0), 0);
   const steep = (r) => r.steps.filter((s) => s.steepOn).length;
-  const longer = (alt.time - now.time) / 60, saved = now.hard - alt.hard;
-  return saved > 1 && alt.h[3] <= now.h[3] + 1 && foot(alt) <= foot(now) + 100 && steep(alt) <= steep(now)
-    && longer <= 15 && (longer <= 5 || saved >= 50) && (longer <= 10 || alt.hard < 1);
+  return foot(alt) <= foot(now) + 100 && steep(alt) <= steep(now);
 }
 
 class Heap {
@@ -331,6 +360,50 @@ export class Router {
     }
   }
 
+  /** The runs a straight line lies on: level -> {share of its length, runs}, by the easiest run whose width reaches each
+   *  point. Ground on no run is left out. */
+  _cover([x0, y0, x1, y1]) {
+    this.strips ??= this.resort.trails.flatMap((t, r) => {
+      if (t.hide || !(t.pts?.length >= 4)) return [];
+      const xs = t.pts.filter((_, i) => i % 2 === 0), ys = t.pts.filter((_, i) => i % 2), h = halfWidth(t);
+      const least = (a) => a.reduce((m, v) => Math.min(m, v)), most = (a) => a.reduce((m, v) => Math.max(m, v));
+      return [{ r, h, pts: t.pts, lvl: this.level(r), w: least(xs) - h, e: most(xs) + h, s: least(ys) - h, n: most(ys) + h }];
+    }).sort((a, b) => a.lvl - b.lvl);
+    const w = Math.min(x0, x1), e = Math.max(x0, x1), s = Math.min(y0, y1), nn = Math.max(y0, y1), near = [];
+    for (const o of this.strips) {   // the pieces of runs within reach, easiest runs first
+      if (e < o.w || w > o.e || nn < o.s || s > o.n) continue;
+      for (let i = 0, p = o.pts; i + 3 < p.length; i += 2) {
+        if (Math.max(p[i], p[i + 2]) + o.h < w || Math.min(p[i], p[i + 2]) - o.h > e) continue;
+        if (Math.max(p[i + 1], p[i + 3]) + o.h < s || Math.min(p[i + 1], p[i + 3]) - o.h > nn) continue;
+        near.push({ r: o.r, h: o.h, lvl: o.lvl, pts: p.slice(i, i + 4) });
+      }
+    }
+    const n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / COVER_STEP)), cover = new Map();
+    for (let i = 0; i < n; i++) {
+      const f = (i + 0.5) / n, x = x0 + (x1 - x0) * f, y = y0 + (y1 - y0) * f;
+      const on = near.find((o) => nearestOnLine(o.pts, x, y).d <= o.h);
+      if (!on) continue;
+      if (!cover.has(on.lvl)) cover.set(on.lvl, { share: 0, runs: new Set() });
+      const c = cover.get(on.lvl);
+      c.share += 1 / n; c.runs.add(on.r);
+    }
+    return cover;
+  }
+
+  /** The harder ground on `len` metres of a cut-across: {hard: metres above the limit, two: of these two or more levels
+   *  above, on: the runs they are on, c: search cost, the same as for those metres of the runs themselves}. */
+  groundOn(cover, len, opts) {
+    const g = { hard: 0, two: 0, on: [], c: 0 }, max = opts.maxDiff ?? 3;
+    for (const [lvl, { share, runs }] of cover) {
+      const over = lvl - max, m = share * len;
+      if (over <= 0) continue;
+      g.hard += m; g.on.push(...runs);
+      if (over >= 2) g.two += m;
+      g.c += (m / SKI_SPEED[Math.ceil(lvl)]) * (OVER_PENALTY * 4 ** (over - 1) * (opts.gentle && over > 1 ? 4 : 1) - 1);
+    }
+    return g;
+  }
+
   /** Confirmed closures are the only hard block. opts: {maxDiff, closed:Set<'t12'|'l3'>, tol} */
   blocked(e, opts) {
     if (e.k === 'p' && opts.closed?.has('t' + e.r)) return 'closed';
@@ -405,7 +478,8 @@ export class Router {
         const m = this._crossEffort(e.prof, rev, T), rate = T.rate[Math.ceil(e.d)];   // blue-black counts as 1.5 or 2.5
         e.memo[key] = m && isFinite(rate) ? { ...m, c: m.c * rate } : null;
       }
-      return e.memo[key];
+      const m = e.memo[key];
+      return m && opts.around ? { ...m, c: m.c + this.groundOn((e.cover ??= this._cover(e.pts)), len, opts).c } : m;
     }
     if (e.k === 'x') {
       if (rev && !e.bi) return effort(len, ((za - zb) * len) / (e.len || 1), T);   // climbing back up a join
@@ -489,7 +563,8 @@ export class Router {
   /**
    * Route between two places. Each place is {x,y} (snapped to the network), {node}, or for
    * the start {lift, frac, down} when the person is riding a lift.
-   * opts: {maxDiff, closed, tol: 'low'|'normal'|'high'}
+   * opts: {maxDiff, closed, tol: 'low'|'normal'|'high', crosses: tell cut-acrosses over harder ground, and go round them
+   *   where isFairer() allows it (off in the app)}
    * Returns {ok:true, time, dist, pts, steps, vertDown, vertUp, climb, over, overNow} or {ok:false, reason}.
    *   climb:   metres gained under your own power (lifts excluded)
    *   over:    steps on trails above opts.maxDiff (empty when the route stays within the limit)
@@ -497,8 +572,12 @@ export class Router {
    * reason: 'from_off_network' | 'to_off_network' | 'no_route' | 'no_route_closures'
    */
   route(from, to, opts = {}) {
-    const res = this._withinClimb(from, to, opts);
-    if (res.ok && res.hard >= 1 && opts.try) return this._gentler(from, to, opts, res);
+    let res = this._withinClimb(from, to, opts);
+    if (res.ok && res.hard >= 1 && opts.try) res = this._gentler(from, to, opts, res);
+    if (res.ok && res.over.some((s) => s.kind === 'cross')) {
+      const round = this._withinClimb(from, to, { ...opts, gentle: opts.try, around: true });
+      if (isFairer(res, round)) res = round;
+    }
     if (res.reason !== 'no_route') return res;
     // Would it work if nothing were closed? Then say the closures are the reason.
     const free = this._withinClimb(from, to, { ...opts, closed: new Set() });
@@ -519,7 +598,7 @@ export class Router {
     }
     if (!r.over.length) return r;
     // the quickest way can take a short harder run where a long easy one goes round: ask once more for that one
-    const easy = this._withinClimb(place, { anyLift: true }, { ...opts, within: true });
+    const easy = this._withinClimb(place, { anyLift: true }, { ...opts, within: true, around: opts.crosses });
     const walk = easy.ok ? easy.steps.reduce((n, s) => n + (s.kind === 'walk' || s.kind === 'offwalk' ? s.dist : 0), 0) : 0;
     return easy.ok && !easy.over.length && easy.climb <= EASY_CLIMB && walk <= EASY_WALK ? easy : r;
   }
@@ -540,7 +619,10 @@ export class Router {
   /** The way found, or one with less ground two or more levels above the limit where isGentler() allows it. */
   _gentler(from, to, opts, res) {
     const g = this._withinClimb(from, to, { ...opts, gentle: true });
-    return isGentler(res, g) ? g : res;
+    if (!isGentler(res, g)) return res;
+    // with the ground of the cut-acrosses counted, it must still be the gentler one
+    const a = res.ground, b = g.ground;
+    return a && (b.two > a.two + 1 || (b.one > a.one + 1 && b.two >= a.two - 1)) ? res : g;
   }
 
   _withinClimb(from, to, opts) {
@@ -555,12 +637,15 @@ export class Router {
   }
 
   /** The straight hop between where someone actually stands and a nearby trail (free for the nearest one: that is GPS error). */
-  _hop(place, s, first, toTrail, T) {
+  _hop(place, s, first, toTrail, opts) {
+    const T = TOLERANCE[opts.tol] || TOLERANCE.normal;
     if (first && s.d > OFF_SLACK) return this._walkOff(place, s, toTrail);
     if (first || !this.geo) return first ? { t: 0, c: 0, up: 0, band: -1, pts: null } : null;
     const prof = toTrail ? this._profile(place.x, place.y, s.x, s.y) : this._profile(s.x, s.y, place.x, place.y);
     const m = this._crossEffort(prof, false, T);
-    return m && { ...m, len: prof.len, pts: toTrail ? [place.x, place.y, s.x, s.y] : [s.x, s.y, place.x, place.y] };
+    if (!m) return null;
+    const pts = toTrail ? [place.x, place.y, s.x, s.y] : [s.x, s.y, place.x, place.y];
+    return { ...m, c: m.c + (opts.around ? this.groundOn(this._cover(pts), prof.len, opts).c : 0), len: prof.len, pts };
   }
 
   /** A walk on foot between a place off the trails (a building, a pin, a friend) and the nearest trail. */
@@ -577,7 +662,7 @@ export class Router {
    *  and backwards (+ 1), filled in as searches need it and kept: a map does not change once it is loaded. NaN: not worked
    *  out yet, Infinity: no way. Lifts are not kept (waits, groups). */
   _costs(opts) {
-    const key = `${opts.maxDiff ?? 3} ${opts.tol || 'normal'} ${opts.within ? 'within' : ''}${opts.gentle ? 'gentle' : ''}${opts.nohard ? 'nohard' : ''}`;
+    const key = `${opts.maxDiff ?? 3} ${opts.tol || 'normal'} ${opts.within ? 'within' : ''}${opts.gentle ? 'gentle' : ''}${opts.around ? 'around' : ''}${opts.nohard ? 'nohard' : ''}`;
     this.costs ??= new Map();
     if (!this.costs.has(key)) {
       const make = () => new Float64Array(2 * this.edges.length).fill(NaN);
@@ -612,7 +697,7 @@ export class Router {
   }
 
   _route(from, to, opts, mode, cap = Infinity) {
-    const N = this.nodes.length, T = TOLERANCE[opts.tol] || TOLERANCE.normal, least = mode === 'least';
+    const N = this.nodes.length, least = mode === 'least';
     const best = new Float64Array(N).fill(Infinity), bestOther = new Float64Array(N);
     const leastUp = new Float64Array(N).fill(Infinity), settled = new Map();   // settled: only where the last pieces start
     const upOf = (m) => (mode === 'quick' ? 0 : m.up);
@@ -645,7 +730,7 @@ export class Router {
     // The last pieces to the destination, so that the search can stop when nothing still open can beat an arrival it has.
     const last = new Map(), arrive = (n, c, up) => { if (!last.has(n)) last.set(n, []); last.get(n).push({ c, up }); };
     for (const [i, s] of (sTo ?? []).entries()) {
-      const e = this.edges[s.e], hop = !this.blocked(e, opts) && this._hop(to, s, i === 0, false, T);
+      const e = this.edges[s.e], hop = !this.blocked(e, opts) && this._hop(to, s, i === 0, false, opts);
       if (!hop) continue;
       const f = this.leg(e, false, s.along, opts, true), b = this.leg(e, true, e.len - s.along, opts, true);
       if (f) arrive(e.a, f.c + hop.c, upOf(f) + hop.up);
@@ -675,7 +760,7 @@ export class Router {
         // You may always leave the edge you are standing on (the nearest), even if it is above your limit or closed;
         // the other runs close by are only extra ways to start, so a closed or unofficial one is not offered.
         if (i > 0 && this.blocked(e, opts)) return;
-        const hop = this._hop(from, s, i === 0, true, T);
+        const hop = this._hop(from, s, i === 0, true, opts);
         if (!hop) return;
         starts.push({ s, hop });
         const f = this.leg(e, false, e.len - s.along, opts, true), b = this.leg(e, true, s.along, opts, true);
@@ -718,7 +803,7 @@ export class Router {
     const offer = (c) => { if (c.up <= cap && (!end || rank(c) < rank(end))) end = c; };
     if (sTo) {
       sTo.forEach((s, i) => {
-        const hop = this._hop(to, s, i === 0, false, T);
+        const hop = this._hop(to, s, i === 0, false, opts);
         if (!hop) return;
         const e = this.edges[s.e];
         for (const st of starts) {   // start and finish on the same piece of trail
@@ -776,12 +861,18 @@ export class Router {
       if (last && !apart && !last.off && last.kind === kind && last.name === name && last.d === d && last.lvl === lvl) { last.dist += len; last.time += m.t; last.climb += m.up; last.grade = Math.max(last.grade, m.band); last.end = end; }
       else steps.push({ kind, ref, name, d, lvl, dist: len, time: m.t, climb: m.up, grade: m.band, start: [seg[0], seg[1]], end, i0: at });
     };
+    const cross = (len, m, seg, e) => {
+      push('cross', null, -1, -1, len, m, seg);
+      if (!opts.crosses) return;
+      const st = steps[steps.length - 1], g = this.groundOn(e ? (e.cover ??= this._cover(e.pts)) : this._cover(seg), len, opts);
+      st.hard = (st.hard ?? 0) + g.hard; st.two = (st.two ?? 0) + g.two; st.on = [...new Set([...(st.on ?? []), ...g.on])];
+    };
     for (const part of parts) {
       if (part.hop) {
         const h = part.hop;
         at = Math.max(0, pts.length - 2); add(h.pts); dist += h.len; time += h.t; climb += h.up;
         if (h.walk) { walk.push(h.pts.slice()); push('offwalk', null, -1, -1, h.len, { ...h, up: h.climbOnFoot }, h.pts); }
-        else push('cross', null, -1, -1, h.len, h, h.pts);
+        else cross(h.len, h, h.pts);
         continue;
       }
       const [ei, a0, a1, riding] = part;
@@ -802,7 +893,7 @@ export class Router {
       time += m.t; climb += m.up;
       { const lv = (e.k === 'p' ? this.level(e.r) : e.k === 'x' && e.jp && !(rev && !e.bi) ? this.joinLevelOf(e, rev) : -1) - max; if (lv >= 1) { h[lv] += len; ht[lv] += m.t; } }
       const last = steps[steps.length - 1], link = e.k === 'x' && e.jp ? this.joinLevelOf(e, rev, true) : -1;
-      if (e.k === 'v') push('cross', null, -1, -1, len, m, seg);
+      if (e.k === 'v') cross(len, m, seg, e);
       else if (e.k === 'p' && rev) push('up', this.resort.trails[e.r].name || 'the trail', e.r, this.resort.trails[e.r].d, len, m, seg);
       else if (e.k === 'x' && m.walk) { push('walk', null, -1, -1, len, m, seg, link > max ? link : -1); onFoot(seg, true); }
       else if (e.k === 'x' && m.up > 1) push('up', null, -1, -1, len, m, seg);
@@ -827,7 +918,7 @@ export class Router {
     const tidy = steps.filter((s) => ((s.kind === 'ski' || s.kind === 'lift' || s.kind === 'offwalk' || s.kind === 'join') && s.dist >= 3) || s.dist >= 15 || s.climb >= 2 || (s.lvl > max && s.dist >= TOUCH) || steps.length === 1);
     const list = tidy.length ? tidy : steps;
     list.forEach((s, i) => {
-      s.over = s.lvl > max && s.dist >= TOUCH;
+      s.over = (s.lvl > max && s.dist >= TOUCH) || s.hard >= CROSS_HARD;
       if (s.bits) { const on = this._steepOn(pts, s.bits, max); if (on) s.steepOn = on; delete s.bits; }
       // a cut-across is described by the trail (or lift) it brings you to
       if (s.kind === 'cross') s.to = list.slice(i + 1).find((n) => n.name)?.name || null;
@@ -836,7 +927,8 @@ export class Router {
       s.turn = i ? turnAt(pts, s.i0) : 0;   // degrees, + = right, - = left
     });
     const over = list.filter((s) => s.over);
-    return { ok: true, time, dist, pts, walk, steps: list, vertDown, vertUp, climb, over, overNow: !!list[0]?.over, hard: h[2] + h[3], h, ht };
+    return { ok: true, time, dist, pts, walk, steps: list, vertDown, vertUp, climb, over, overNow: !!list[0]?.over && list[0].kind !== 'cross', hard: h[2] + h[3], h, ht,
+      ...(opts.crosses && { ground: harderGround(list, max) }) };
   }
 
   _z(e, along) {
