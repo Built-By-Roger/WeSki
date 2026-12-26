@@ -2,7 +2,18 @@
  "source": "Kranjska Gora's own piste map (ski-kranjska-gora.com, image of February 2024)",
  "fetched": "2026-12-22",
  "scheme": "colour",
- "runs": {},
+ "runs": {
+  "5": 1,
+  "7": 2,
+  "10": 3,
+  "12": 3,
+  "13": 2,
+  "14": 1,
+  "15": 1,
+  "16": 1,
+  "17": 1,
+  "20": 2
+ },
  "runs_note": "The resort numbers its slopes (1 to 17 and 20) and gives them no names, so every run is rated by its way.",
  "blue_black": [],
  "way_ratings": {
@@ -30,7 +41,7 @@
   "476112712": 1,
   "482804028": 3,
   "482804030": 3,
-  "482804033": 3,
+  "482804033": 2,
   "482804034": 3,
   "482804036": 3,
   "482804037": 3,
@@ -51,7 +62,7 @@
   "373928858": 1,
   "1169192057": 3
  },
- "way_ratings_note": "Matched by position. The link from the middle station of Vitranc 2 to slopes 10 and 11 (558514962, 558514960, 482804028) is black on the map. The map draws one black link between 11 and 12 where we have two pieces (482804028, 482804030): both are black. 482804033 is where black 10 and red 20 meet: black, the harder. 1169192057: 2026-12-23: far too steep for its colour on our terrain; no resort source read, so one level harder, as a guess (steep-missed-ne2.md)",
+ "way_ratings_note": "Matched by position. The link from the middle station of Vitranc 2 to slopes 10 and 11 (558514962, 558514960, 482804028) is black on the map. The map draws one black link between 11 and 12 where we have two pieces (482804028, 482804030): both are black. 482804033 is 20, red, with the number on the line (read again 2026-12-26; before, it was held black as the place where 10 and 20 meet). 1169192057: 2026-12-23: far too steep for its colour on our terrain; no resort source read, so one level harder, as a guess (steep-missed-ne2.md)",
  "second_read": "A second reader, given only the resort's map and a plain plan without names or colours, reads the same colour except where unsure: the short piece 558514962 at the middle station could also be red 8, 482804033 red 20 instead of black 10, and at the top of the Podkoren lift (563578485, 563578486) several runs meet. These four stay or become black, the harder.",
  "unconfirmed": {
   "36732731": "slope east of the Kekec lift: not drawn on the resort's map; kept blue",
@@ -85,7 +96,9 @@
   "373928849": "a few metres at a lift base, too short to read on the resort's map; kept blue",
   "373928845": "a few metres at a lift base, too short to read on the resort's map; kept red",
   "486400694": "a few metres at a lift base, too short to read on the resort's map; kept red",
-  "483518708": "a few metres at a lift base, too short to read on the resort's map; kept blue"
+  "483518708": "a few metres at a lift base, too short to read on the resort's map; kept blue",
+  "563578485": "12, red on the map; black on ours only because several runs meet at the top of the Podkoren lift and it is steep, 30 degrees",
+  "563578486": "the top of 12, red on the map; black on ours only by its steepest 30 m, 34 degrees"
  },
  "keep_live": {
   "451561254": 1,
@@ -129,6 +142,22 @@
    "source": "our terrain",
    "date": "2026-12-23",
    "method": "steepness, as a guess"
+  },
+  {
+   "run": "20",
+   "way": "482804033",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's own piste map (www.ski-kranjska-gora.com, 2402-nacrt-prog-2.jpg, read 2026-12-26): the number 20 stands on the line, a red run",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind, both sure; steepest 30 m 18 degrees",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
   }
- ]
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 5, 7, 10, 12 to 17 and 20 as named here, all sure; 482804030 and 1169192057 are not drawn",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (www.ski-kranjska-gora.com, 2402-nacrt-prog-2.jpg, read 2026-12-26). 20 is red, as the resort has it; every other level is the same or harder. The top of 12 stays black as a guess. Not on ours: the lower part of 4 and the middle piece of 10. No rescue number found"
 }

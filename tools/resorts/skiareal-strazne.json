@@ -51,5 +51,12 @@
    "end": true,
    "why": "its only onward run (run 471124583) starts on the lift's line 27 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "way_names": {
+  "471124583": "Kotva",
+  "471124582": "Pod Starou školou",
+  "471124570": "Kolonka",
+  "471124572": "Kolonka"
+ },
+ "way_names_note": "1, 2 and 3 on the resort's own map and list (www.strazne.eu, strazne_areal.jpg, read 2026-12-26); read by two readers on 2026-12-24, the second blind"
 }

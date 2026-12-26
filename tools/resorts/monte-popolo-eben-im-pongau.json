@@ -33,5 +33,14 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "425728063": "Popolo I",
+  "425728064": "Popolo II b",
+  "425728068": "Popolo II a",
+  "425728061": "Popolo II a",
+  "425728062": "Skiroute",
+  "1339586870": "Topolino I"
+ },
+ "way_names_note": "on the 2026/27 panorama of the Eben tourist office (www.eben.at, eben_panorama_mit_skitourenrouten_2026_27.pdf, read 2026-12-26); two readings, the second blind, agree. OpenStreetMap has only Popolo, Topolino and Eben"
 }

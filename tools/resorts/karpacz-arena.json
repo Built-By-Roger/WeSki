@@ -47,5 +47,13 @@
  "isolated_notes": {
   "6 - Grosik": "rule: not joined to the rest of the lifts on the map",
   "7 - Złotówka": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "way_names": {
+  "391768336": "Z Kopy",
+  "1480155646": "Z Kopy",
+  "204165753": "Liczykrupa",
+  "204580686": "Grosik",
+  "204580683": "Złotówka"
+ },
+ "way_names_note": "N1, N3, N5 and N6 on the resort's own map and list (karpaczskiarena.pl, mapa_zima_stoki_2021_EN.png and routes-and-lifts, read 2026-12-26); two readings, the second blind, agree. OpenStreetMap calls N1 Kopa, after the lift"
 }

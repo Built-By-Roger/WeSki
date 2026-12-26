@@ -2,7 +2,12 @@
  "source": "the resort's own drawn map on intermap.krasnoeozero.ru and its run pages on krasnoeozero.ru/winter/trails-and-slopes/, read 2026-12-23; robots.txt open (none on the map's host)",
  "fetched": "2026-12-23",
  "scheme": "colour",
- "runs": {},
+ "runs": {
+  "Кулуар": 0,
+  "Новый кулуар": 1,
+  "Основной склон": 2,
+  "Слоуп-стайл": 2
+ },
  "way_ratings": {
   "270877818": 2,
   "270877820": 2,
@@ -42,5 +47,7 @@
  "confirm": {
   "way 559100768": "one of the runs 14, 15 and 16, which the resort's own drawn map shows east of the lifts; which one is not clear (see unconfirmed)",
   "way 559100769": "one of the runs 14, 15 and 16, which the resort's own drawn map shows east of the lifts; which one is not clear (see unconfirmed)"
- }
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 1 and the lower part of 11 as named here, sure; the upper part of 11, 3 and 4 probable; 555469369, 559100768 and 559100769 could not be placed and stay as they were",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own map and run pages (intermap.krasnoeozero.ru, krasnoeozero.ru, read 2026-12-26); every level is the same or harder on ours. 4 is blue on the map and red on ours, because its page says it is for experienced skiers. No rescue number found"
 }

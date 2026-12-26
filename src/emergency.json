@@ -3168,7 +3168,12 @@
   },
   "karpacz-arena": {
    "country": "PL",
-   "checked": "2026-12-13"
+   "phone": "+48 601 100 300",
+   "tel": "+48601100300",
+   "label": "Mountain rescue (GOPR)",
+   "source": "https://karpaczskiarena.pl/wp-content/uploads/2021/12/mapa_zima_stoki_2021_EN.png",
+   "source_note": "the resort's own map, read 2026-12-26 22:19 UTC: EMERGENCY NUMBERS IN THE MOUNTAINS 985 or 601 100 300, with the sign of GOPR",
+   "checked": "2026-12-26"
   },
   "kartepe": {
    "country": "TR",
@@ -5801,7 +5806,12 @@
   },
   "sjusjen-skisenter": {
    "country": "NO",
-   "checked": "2026-12-13"
+   "phone": "+47 9600 5007",
+   "tel": "+4796005007,2",
+   "label": "Ski patrol (then choose 2)",
+   "source": "https://sjusjoenskisenter.no/wp-content/uploads/2025/11/Loypekartskilt-nov-25.jpg",
+   "source_note": "the resort's own map of November 2025, read 2026-12-26 22:19 UTC: NEED FOR ASSISTANCE? CONTACT SKI PATROL TEL: +47 9600 5007 – CHOICE 2",
+   "checked": "2026-12-26"
   },
   "skagahgdi-skisenter": {
    "country": "NO",
@@ -5862,7 +5872,12 @@
   },
   "skiareal-strazne": {
    "country": "CZ",
-   "checked": "2026-12-13"
+   "phone": "+420 602 448 338",
+   "tel": "+420602448338",
+   "label": "Mountain rescue (Horská služba)",
+   "source": "https://www.horskasluzba.cz/cz/oblasti/krkonose",
+   "source_note": "the page of Horská služba Krkonoše, read 2026-12-26 21:56 UTC: T: dispečer: +420 602 448 338; the resort's page links to Horská služba and names the station Strážné, +420 601 302 641",
+   "checked": "2026-12-26"
   },
   "skiarena-andermatt-sedrun": {
    "country": "CH",

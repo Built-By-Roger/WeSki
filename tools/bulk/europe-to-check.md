@@ -12,7 +12,7 @@ current map or run list. A mountain that is only named in a list of claims, or h
 
 Of the first 146: **87** are done, **18** could only be done in part, **40** are not possible, **1** waits for the owner, **0** are still to do.
 
-Of the 303 after them: **171** are done, **6** could only be done in part, **3** are not possible, **123** are still to do.
+Of the 303 after them: **182** are done, **7** could only be done in part, **3** are not possible, **111** are still to do.
 
 This file is the reference: a mountain gets its result in the last column.
 
@@ -420,27 +420,27 @@ This file is the reference: a mountain gets its result in the last column.
 | 384 | Golm (`golm`) | Vorarlberg, Austria | 5 | 9 |  | done 2026-12-26, `full-checks-zt.md` |
 | 385 | Skiareál Horní Domky - Lysá Hora (`skiareal-horni-domky-lysa-hora`) | Liberec, Czechia | 5 | 8 |  | done 2026-12-26, `full-checks-zt.md` |
 | 386 | Biberwier - Marienberg (`biberwier-marienberg`) | Tyrol, Austria | 5 | 6 |  | done 2026-12-26, `full-checks-zt.md` |
-| 387 | Gerlosstein / Hainzenberg (`gerlosstein-hainzenberg`) | Tyrol, Austria | 5 | 6 |  |  |
+| 387 | Gerlosstein / Hainzenberg (`gerlosstein-hainzenberg`) | Tyrol, Austria | 5 | 6 |  | done 2026-12-26, `full-checks-zu.md` |
 | 388 | Alpe Devero (`alpe-devero`) | Verbano-Cusio-Ossola, Italy | 5 | 5 |  |  |
 | 389 | Kiental (`kiental`) | Bern, Switzerland | 5 | 2 |  | done 2026-12-26, `full-checks-zt.md` |
-| 390 | Galtür (`galtur`) | Tyrol, Austria | 4 | 9 |  |  |
-| 391 | Karpacz Ski Arena (`karpacz-arena`) | dolnoslaskie, Poland | 4 | 9 |  |  |
-| 392 | Ski Juwel - Reith im Alpbachtal (`juwel-reith-im-alpbachtal`) | Tyrol, Austria | 4 | 5 |  |  |
-| 393 | Pelion Agriolefkes Ski Centre (`pelion-agriolefkes-centre`) | Thessaly, GR | 4 | 5 |  |  |
+| 390 | Galtür (`galtur`) | Tyrol, Austria | 4 | 9 |  | done 2026-12-26, `full-checks-zu.md` |
+| 391 | Karpacz Ski Arena (`karpacz-arena`) | dolnoslaskie, Poland | 4 | 9 |  | done 2026-12-26, `full-checks-zu.md` |
+| 392 | Ski Juwel - Reith im Alpbachtal (`juwel-reith-im-alpbachtal`) | Tyrol, Austria | 4 | 5 |  | partly 2026-12-26, `full-checks-zu.md` |
+| 393 | Pelion Agriolefkes Ski Centre (`pelion-agriolefkes-centre`) | Thessaly, GR | 4 | 5 |  | done 2026-12-26, `full-checks-zu.md` |
 | 394 | Závažná Poruba - Opalisko (`zavazna-poruba-opalisko`) | Zilina, Slovakia | 4 | 5 |  | done 2026-12-26, `full-checks-zt.md` |
 | 395 | San Bernadino - Pian Cales (`san-bernadino-pian-cales`) | Graubunden, Switzerland | 4 | 4 |  |  |
-| 396 | Sjusjøen Skisenter (`sjusjen-skisenter`) | Innlandet, Norway | 4 | 4 |  |  |
+| 396 | Sjusjøen Skisenter (`sjusjen-skisenter`) | Innlandet, Norway | 4 | 4 |  | done 2026-12-26, `full-checks-zu.md` |
 | 397 | Vent (`vent`) | Tyrol, Austria | 4 | 4 |  |  |
-| 398 | Monte Popolo - Eben im Pongau (`monte-popolo-eben-im-pongau`) | Salzburg, Austria | 4 | 3 |  |  |
-| 399 | Kranjska Gora (`kranjska-gora`) | Upper Carniola, Slovenia | 3 | 15 |  |  |
-| 400 | Krasnoye Ozero (`krasnoye-ozero`) | Leningrad, RU | 3 | 7 |  |  |
-| 401 | Brunni-Haggenegg (`brunni-haggenegg`) | Schwyz, Switzerland | 3 | 5 |  |  |
-| 402 | Col de Marcieu (`col-de-marcieu`) | Isère, France | 3 | 3 |  |  |
+| 398 | Monte Popolo - Eben im Pongau (`monte-popolo-eben-im-pongau`) | Salzburg, Austria | 4 | 3 |  | done 2026-12-26, `full-checks-zu.md` |
+| 399 | Kranjska Gora (`kranjska-gora`) | Upper Carniola, Slovenia | 3 | 15 |  | done 2026-12-26, `full-checks-zu.md` |
+| 400 | Krasnoye Ozero (`krasnoye-ozero`) | Leningrad, RU | 3 | 7 |  | done 2026-12-26, `full-checks-zu.md` |
+| 401 | Brunni-Haggenegg (`brunni-haggenegg`) | Schwyz, Switzerland | 3 | 5 |  | done 2026-12-26, `full-checks-zu.md` |
+| 402 | Col de Marcieu (`col-de-marcieu`) | Isère, France | 3 | 3 |  | done 2026-12-26, `full-checks-zu.md` |
 | 403 | Winterwelt Rehefeld (`winterwelt-rehefeld`) | Saxony, Germany | 3 | 2 |  |  |
 | 404 | Brunnalm / St. Jakob (`brunnalm-st-jakob`) | Tyrol, Austria | 2 | 7 |  |  |
 | 405 | Nesselwang - Alpspitzbahnen (`nesselwang-alpspitzbahnen`) | Bavaria, Germany | 2 | 7 |  |  |
 | 406 | Kaimaktsalan (`kaimaktsalan`) | Central Macedonia, GR | 2 | 6 |  |  |
-| 407 | Skiareál Strážné (`skiareal-strazne`) | Hradec Králové, Czechia | 2 | 6 |  |  |
+| 407 | Skiareál Strážné (`skiareal-strazne`) | Hradec Králové, Czechia | 2 | 6 |  | done 2026-12-26, `full-checks-zu.md` |
 | 408 | Grächen (`grachen`) | Valais, Switzerland | 1 | 15 |  |  |
 | 409 | Hochkössen - Unterberghorn (`hochkossen-unterberghorn`) | Tyrol, Austria | 1 | 9 |  |  |
 | 410 | Laye (`laye`) | Hautes-Alpes, France | 1 | 7 |  |  |
