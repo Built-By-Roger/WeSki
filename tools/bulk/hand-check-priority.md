@@ -1521,4 +1521,5 @@ names us in its robots.txt; the same resort's address without www does not, but 
 China Peak (map on static.wixstatic.com), Thredbo (map on cdn.thredbo.com.au), Bolsterlang (list from Intermaps), Tarvisio,
 Zieleniec, Gore, Belleayre, Colere, Waterville Valley, Sansicario, Crévacol, Seven Springs. No map or list with levels found on
 the own site: Tschiertschen, Nevis Range. Second round, closed too: Poley Mountain, Showdown, Dundret, Mystery Mountain, San
-Bernardino and White Pine (robots.txt names us; White Pine is open after all, see `own-site-opened.md`), Mountain High (closed to all), Nara (robots.txt not readable).
+Bernardino and White Pine (robots.txt names us; White Pine is open after all, see `own-site-opened.md`), Mountain High (closed to all), Nara (robots.txt
+not readable then; readable on 2026-12-26, open, 10 s delay).

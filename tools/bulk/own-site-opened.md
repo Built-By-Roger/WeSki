@@ -343,3 +343,8 @@ Granite Gorge (`granite-gorge`): the address with www fails; the one without www
 **The part after that (`full-checks-q.md`, 2026-12-26): open, maps or lists read:** Phoenix Mountain (skiphoenix.ca), Thunder Ridge, Titcomb (www.titcombmountain.com), Granite Gorge
 (granitegorge.com without www, crawl-delay 10), Big Bear (www.ski-bigbear.com), Bradford, Buck Hill, Harper, Eastlink Park (crawl-delay 10), La Tuque (www.ville.latuque.qc.ca, the town that
 runs the hill), Tussey (a list, no map), Fairview (`/api/` is closed). **Not opened:** Glen Eden (gleneden.on.ca: 403), Hickory (skihickory.com does not open, with www it is a closed shop page).
+
+**Europe, seventh group (`full-checks-zb.md`, 2026-12-26): open, maps or lists read:** Bublava (www.bublava.cz), Nara (nara.ch: robots.txt readable on 2026-12-26, open, 10 s delay; the map is of 2022-23, linked from the page
+with the list of runs), Čertov (skicertov.sk), Rinerhorn (api.davos.ch), Králičák (www.mujkralicak.cz), Pfronten (skizentrum.pfronten.de). Cluses' tourist office for Mont-Saxonnex
+(www.cluses-montagnes-tourisme.com, crawl-delay 5). **Without a map or list for us:** Jochgrimm (oclini.com), Figura Praděd (www.figura.cz), Sillian (Intermaps). **Not opened:** Ulricehamn (certificate not valid),
+Hoch-Imst (consent page).

@@ -56,6 +56,11 @@ describe('emergency numbers data', () => {
       for (const m of r.more || []) { expect(m.tel, id).toMatch(TEL); expect(m.label).toBeTruthy(); }
     }
   });
+  it('keeps web addresses, file names and how a number was found out of the note skiers read', () => {
+    for (const [id, r] of Object.entries(DATA.resorts)) {
+      if (r.note) expect(r.note, id).not.toMatch(/https?:|www\.|\w\.(com|net|org|ch|fr|at|az|ca|pdf|webp|png|jpg)\b|web search|container|checked|linked|\d{4}-\d{2}-\d{2}/i);
+    }
+  });
 });
 
 describe('emergency helpers', () => {

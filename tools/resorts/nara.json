@@ -36,5 +36,36 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "388321112": "2 Motto Crostell",
+  "388321111": "2 Motto Crostell",
+  "386223183": "2 Motto Crostell",
+  "386225605": "2 Motto Crostell",
+  "386225719": "3 Bosco Nero",
+  "553338320": "3 Bosco Nero",
+  "553338319": "3 Bosco Nero",
+  "386227251": "4 Caslett",
+  "553338309": "4 Caslett",
+  "386227015": "4 Caslett",
+  "386226303": "5 Foppa",
+  "553340208": "5 Foppa",
+  "553338310": "5 Foppa",
+  "386225931": "6 Pian Di",
+  "386225767": "6 Pian Di",
+  "553338318": "6 Pian Di",
+  "553338311": "6 Pian Di",
+  "386226304": "6 Pian Di",
+  "386226986": "7 Monti"
+ },
+ "way_names_note": "numbers on the resort's own piste map 2022-23 (nara.ch, Nara_Cartina-2022-23.jpg, the one linked on its page of lifts and runs, read 2026-12-26) with the names from the list of runs on the same page (state of winter 2025/26; names, no levels)",
+ "way_tags": {
+  "386226304": {
+   "ref": "6"
+  },
+  "553338319": {
+   "ref": "3"
+  }
+ },
+ "way_tags_note": "OpenStreetMap has 3 and 6 the wrong way round on these two short pieces above Cancorì: see tools/official/nara.json, way_ratings_note"
 }

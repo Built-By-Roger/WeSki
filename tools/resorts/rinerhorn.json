@@ -50,11 +50,34 @@
  "two_way_lifts": ["37088200"],
  "two_way_lifts_note": "davosklostersmountains.ch, winter rates for pedestrians: 'Glaris valley station until Rinerhorn mountain station (both ways)'; read 2026-12-24",
  "way_names": {
-  "154483815": "Zün",
-  "478619601": "Spina"
+  "154483815": "1 Zün",
+  "478619601": "4b Spina",
+  "959783257": "2 Rieder",
+  "120726707": "2 Rieder",
+  "1556495837": "2 Rieder",
+  "120726800": "2 Rieder",
+  "1584224459": "3 Trainer",
+  "1556495836": "4 Spina",
+  "51566859": "5 Juonli",
+  "51566865": "6 Wang",
+  "51566875": "7 Bodma",
+  "51564636": "8 Standard",
+  "51566880": "8 Standard",
+  "51564637": "9 Nülli",
+  "51566861": "9 Nülli",
+  "51566871": "9b Nülli",
+  "51566864": "10 Brand",
+  "51566869": "10 Brand",
+  "51566870": "10 Brand",
+  "51566878": "11 Rügg",
+  "51566882": "11b Rügg",
+  "51779916": "12 Meder",
+  "51566883": "13 Hubel",
+  "1584224460": "18 Rennpiste Standard"
  },
  "way_names_note": {
   "154483815": "in OpenStreetMap a backcountry line without a name; 1 Zün (Talabfahrt) and 4b Spina, yellow on the 2026/27 map: neither prepared nor checked, stored as ski routes (4), read 2026-12-26, two readings agree",
-  "478619601": "in OpenStreetMap a backcountry line without a name; 1 Zün (Talabfahrt) and 4b Spina, yellow on the 2026/27 map: neither prepared nor checked, stored as ski routes (4), read 2026-12-26, two readings agree"
+  "478619601": "in OpenStreetMap a backcountry line without a name; 1 Zün (Talabfahrt) and 4b Spina, yellow on the 2026/27 map: neither prepared nor checked, stored as ski routes (4), read 2026-12-26, two readings agree",
+  "names": "numbers and names on the Davos Klosters piste map 2026/27 with its list (Pistenplan-DKM.pdf, davos.ch, read 2026-12-26), two readings agree; 11b is only on the map, the list has one 11 Rügg. In the last part to the valley the map draws the red 4 and the blue 2 side by side: 120726800 is taken as 2 Rieder"
  }
 }
