@@ -43,7 +43,8 @@
   "Vallon Cros": 3,
   "Vallon Cros alta": 2,
   "Beauvoir": 3,
-  "Clos Melezet": 1
+  "Clos Melezet": 1,
+  "Aquila Nera alta": 3
  },
  "scheme": "colour",
  "not_runs": {
@@ -179,5 +180,6 @@
     "read": "red (sure)"
    }
   }
- ]
+ ],
+ "runs_added_note": "2026-12-26: '6 alta', the solid black upper part of 6 Aquila Nera on the resort's 25-26 map, read 2026-12-26, two readings agree"
 }

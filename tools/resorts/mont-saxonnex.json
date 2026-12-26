@@ -43,5 +43,11 @@
  ],
  "isolated_notes": {
   "Éterlou": "rule: not joined to the rest of the lifts on the map"
+ },
+ "way_names": {
+  "677435189": "Chemin des Vuargnes"
+ },
+ "way_names_note": {
+  "677435189": "in OpenStreetMap a backcountry line without a name; the lower branch of the orange liaison Les Vuargnes, from the Baby des Combes top to Les Mouilles; no level on the map, so red like its upper half, as a guess, read 2026-12-26, two readings agree"
  }
 }

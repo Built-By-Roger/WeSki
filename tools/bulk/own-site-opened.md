@@ -316,3 +316,10 @@ sitemap, Orientierung Winter, the lifts page, the stories on pistes, skiing and 
 
 **Left out of the part after that (`full-checks-n.md`, 2026-12-26), nothing worked around:** McCauley (`mccauley-mountain`): mccauleyny.com broke the connection on the second and third
 page, counted as a refusal; do not open it again. Liberty and Roundtop: Epic resorts, whose sites refuse us.
+
+**Le Sauze (`le-sauze-1400-le-super-sauze-1700`), Branäs (`branas`), Thredbo (`thredbo`) (2026-12-26): do not open.** The robots.txt of sauze.com names automated readers
+like ours and closes everything. Branäs' map PDF stands on cdn.branasgruppen.se and Thredbo's 2026 map on cdn.thredbo.com.au: both answer the request for robots.txt with a
+refusal. www.branas.se and www.thredbo.com.au themselves are open.
+
+**Bardonecchia (`bardonecchia`), Paganella (`paganella-sciistica-andalo-fai-della-pag`) (2026-12-26): open, not every address.** Their robots.txt closes addresses with
+"WebbinsCacheCounter"; the map images are linked only that way and were not fetched. Paganella's map PDF has an open address.

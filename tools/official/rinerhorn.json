@@ -3,7 +3,9 @@
  "fetched": "2026-12-15",
  "runs": {
   "18": 2,
-  "3": 1
+  "3": 1,
+  "Zün": 4,
+  "Spina": 4
  },
  "scheme": "colour",
  "way_ratings": {
@@ -40,5 +42,6 @@
    "method": "by place, two readers: yellow in the legend = not groomed and not checked"
   }
  ],
- "way_ratings_note": "2026-12-24, by place: 51566882 is 11b (blue on the map, 11 red on the list: red kept), 1556495837 is 2 Rieder Talabfahrt (blue on both), 51779916 is the yellow 12 Meder Abfahrt."
+ "way_ratings_note": "2026-12-24, by place: 51566882 is 11b (blue on the map, 11 red on the list: red kept), 1556495837 is 2 Rieder Talabfahrt (blue on both), 51779916 is the yellow 12 Meder Abfahrt.",
+ "runs_added_note": "2026-12-26: 1 Zün (Talabfahrt) and 4b Spina, yellow on the 2026/27 map: neither prepared nor checked, stored as ski routes (4), read 2026-12-26, two readings agree"
 }

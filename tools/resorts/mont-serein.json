@@ -48,5 +48,13 @@
    "La Loubatière"
   ]
  },
- "split_ways_note": "262364793 La Loubatière: black from the top of Crêtes; red from the crossing with the traverse of Piste en V, read at about 700 m (give or take 80); cut at 900 m, just above the runs of Gros Pin. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built mont-serein\" after the rebuild."
+ "split_ways_note": "262364793 La Loubatière: black from the top of Crêtes; red from the crossing with the traverse of Piste en V, read at about 700 m (give or take 80); cut at 900 m, just above the runs of Gros Pin. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built mont-serein\" after the rebuild.",
+ "way_names": {
+  "262388481": "Piste en \"V\"",
+  "262389003": "Piste en \"V\""
+ },
+ "way_names_note": {
+  "262388481": "in OpenStreetMap a backcountry line without a name; the upper branch of 3 La Piste en V, from the Crêtes lift, drawn red on the resort's map, read 2026-12-26, two readings agree",
+  "262389003": "in OpenStreetMap a backcountry line without a name; the upper branch of 3 La Piste en V, from the Crêtes lift, drawn red on the resort's map, read 2026-12-26, two readings agree"
+ }
 }

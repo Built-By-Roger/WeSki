@@ -81,6 +81,68 @@ map and a plan with lettered lines, without names, levels or my answer, after tw
 | Whistler Blackcomb (`whistler-blackcomb`) | 621, 1167250470; 640, 1167611275; 650, 1167657613; 662, 1167852428; 677, 1168161545; 693, 1168308424 | the resort's site refuses automated reading, so there is nothing to compare with |
 | Whitefish Mountain (`whitefish-mountain`) | 7, 1308860497 | another session works on this mountain |
 
+## Results, other countries
+
+Gone through so far (2026-12-26): 137 runs at 40 of 117 mountains; 24 come back, 113 stay hidden. Read the same way as North America.
+A mountain that is not in this table is still to do.
+
+| Mountain | Piece, way | Result and why |
+| --- | --- | --- |
+| Ani (Mt. Moriyoshi) (`ani-mt-moriyoshi`) | 5, 1134029382 | only the edge of a yellow ungroomed area, no line and no level |
+| Ani (Mt. Moriyoshi) (`ani-mt-moriyoshi`) | 6, 1134029383; 8, 1134029385 | **BACK**: red, ungroomed on the map; two readings agree |
+| Arosa Lenzerheide (`arosa-lenzerheide`) | 262, 471235661; 265, 574178906 | not drawn on the resort's map |
+| Bardonecchia (`bardonecchia`) | 30, 520798117 | a dashed line, 'unmarked and not maintained' in the map's legend |
+| Bardonecchia (`bardonecchia`) | 42, 520798130 | **BACK**: Aquila Nera alta, black; two readings agree |
+| Bardonecchia - Jafferau (`bardonecchia-jafferau`) | 24, 520802213 | not drawn on the resort's map |
+| Branäs (`branas`) | 0, 1309419733; 1, 1309419734; 2, 1309419736; 50, 1481776002 | the resort's map stands on a host that refuses automated reading |
+| Cerro Bayo (`cerro-bayo`) | 41, 1362076075 | not drawn on the resort's map |
+| Chamrousse (`chamrousse-isere-13e89a`) | 136, 675669939 | **BACK**: Mur du Téléski, black; two readings agree |
+| Charmant Hiuchi Snow (`charmant-hiuchi-snow`) | 0, 455177714; 2, 455177716; 3, 455177717; 6, 455177721 | only area names on the map, no line; ナチュール is already shown |
+| Courchevel – Méribel (`courchevel-meribel`) | 192, 565826878; 228, 565825437; 423, 1059067756 | not drawn on the resort's map |
+| Courmayeur (`courmayeur`) | 0, 1501346555 | Arp: not a run on the map |
+| Courmayeur (`courmayeur`) | 6, 95749068 | no line from Rocce Bianche to Internazionale on the map; the short arrows there lead into 24 only |
+| Crévoux (`crevoux`) | 22, 1328864270 | outside the runs; the map draws only the ski-touring ascent there |
+| Dundret / Gallivare (`dundret-gallivare`) | 20, 714353655; 31, 745695115 | the resort's site refused automated reading |
+| Estación Esquí Antillanca (`estacion-esqui-antillanca`) | 6, 1412277228 | the map draws one Lobo, which we already show |
+| Estación Esquí Antillanca (`estacion-esqui-antillanca`) | 18, 1412277223 | the map draws one line right of the Don Pedro lift, Zorro, which we already show |
+| Fukui Izumi (`fukui-izumi`) | 0, 452684367; 1, 452684368 | not drawn on the resort's map |
+| Hochkar (`hochkar`) | 23, 561686116; 39, 1344800752; 49, 1344800753; 50, 1344800754 | the resort's map stands on a host that refuses automated reading |
+| Jakobshorn (`jakobshorn`) | 93, 103548297 | **BACK**: the first metres of Müli, a ski route; two readings agree |
+| Kamui Ski Links (`kamui-links`) | 9, 668043880; 12, 668043898; 49, 668364417 | not drawn on the resort's map |
+| Kittelfjäll (`kittelfjall`) | 10, 1110121921; 11, 1110121922 | **BACK**: branches of Snäckorna, orange, shown as ski routes like the main line; two readings agree |
+| Le Grand Massif (`le-grand-massif`) | 92, 1353052959 | not drawn on the resort's map |
+| Le Grand Massif (`le-grand-massif`) | 302, 1353052960 | the map draws one line for Grand Crêt, which we already show |
+| Le Sauze 1400 / Le Super-Sauze 1700 (`le-sauze-1400-le-super-sauze-1700`) | 1, 535281760; 71, 535282450 | the resort's site refuses automated reading |
+| Mont Saxonnex (`mont-saxonnex`) | 8, 677435189 | **BACK**: Chemin des Vuargnes, an orange link without a level, red with the guess mark like its upper half; two readings agree |
+| Mont Serein (`mont-serein`) | 3, 262388481; 4, 262389003 | **BACK**: Piste en "V", red; two readings agree |
+| Mont Serein (`mont-serein`) | 20, 262392947; 21, 262396859 | the map draws one red link here; which of the two lines it is, is not certain |
+| Mont Serein (`mont-serein`) | 25, 262392945 | not drawn on the resort's map |
+| Obertauern (`obertauern`) | 8, 31170347; 133, 31015618; 168, 200023906; 173, 473001229 | the second reader finds no line of its own for it |
+| Obertauern (`obertauern`) | 209, 1356042187; 210, 1356042188 | **BACK**: blue dashed connecting routes without a level of their own, shown red with the guess mark; two readings agree |
+| Paganella, Area sciistica Andalo Fai della Paganella (`paganella-sciistica-andalo-fai-della-pag`) | 26, 227347792 | a dotted line, 'Fuori pista / off-piste' in the map's legend |
+| Paganella, Area sciistica Andalo Fai della Paganella (`paganella-sciistica-andalo-fai-della-pag`) | 32, 1457408284 | not drawn on the resort's map |
+| Platak (`platak`) | 2, 85143601 | not drawn on the resort's map |
+| Pra-Loup 1600 (`pra-loup-1600`) | 219, 1424223409; 220, 1424223410; 259, 1417939782 | not drawn on the resort's map |
+| Riksgränsen (`riksgransen`) | 0, 97207521; 1, 97207528; 2, 1157359289; 3, 1157359329; 4, 1157746441; 5, 1157746442; 6, 97207525; 7, 97207533; 8, 97207534; 10, 1157359262; 11, 1157359277; 12, 1157359279; 13, 1157359290; 14, 1157359293; 15, 1157359303; 16, 1157359312; 17, 1157359314; 21, 1157359324; 22, 1157359325; 23, 1157359328; 24, 1157746440; 27, 1157359291; 28, 1157359292; 30, 1157359310; 31, 1157359311; 33, 1157359278; 40, 1157359280; 41, 1157359281; 43, 1157359283; 44, 1157359285; 45, 1157359286; 46, 1157359288; 50, 1157359301; 51, 1157359304; 52, 1157359305; 53, 1157359306; 54, 1157359307; 57, 1157359316; 62, 1157359284; 63, 1157359287; 66, 1157359300; 67, 1157359302; 68, 1157359308; 69, 1157359309 | the map prints only number signs for these, no lines |
+| Rinerhorn (`rinerhorn`) | 5, 154483815; 30, 478619601 | **BACK**: Zün and Spina, yellow ('ungroomed and not patrolled'), shown as ski routes; Zün crosses the sledge run and a hiking path, Spina a hiking path; two readings agree |
+| Rukatunturi, Ruka (`rukatunturi-ruka`) | 98, 1487678356; 99, 1487678357 | short pieces of 56 and 66 m, not drawn as lines of their own |
+| Shuttleberg Flachauwinkl-Kleinarl (`shuttleberg-flachauwinkl-kleinarl`) | 6, 553083880; 37, 553085474 | not drawn on the resort's map |
+| Shuttleberg Flachauwinkl-Kleinarl (`shuttleberg-flachauwinkl-kleinarl`) | 7, 833630335; 34, 553085471; 38, 833630330; 39, 833630331 | **BACK**: grey dashed freeride routes ('not prepared, in the secured area'), shown as ski routes; two readings agree |
+| Shuttleberg Flachauwinkl-Kleinarl (`shuttleberg-flachauwinkl-kleinarl`) | 10, 553083879 | **BACK**: Lumberjack Line, park line 8; no level on the map, so black with the guess mark; two readings agree |
+| Shuttleberg Flachauwinkl-Kleinarl (`shuttleberg-flachauwinkl-kleinarl`) | 35, 553085472; 36, 553085473 | drawn as grey dashed freeride routes, two readings agree; but with them today's directions send blue skiers 24 m and black skiers 24 m over a ski route (six trips) where they had none. Stay hidden for that (queue row 1109) |
+| Sörenberg (`sorenberg`) | 57, 905199378 | the map draws one branch, which we already show; the two readings differ |
+| Skigebiet Steinplatte Winklmoosalm (`steinplatte-winklmoosalm`) | 55, 1354284075 | **BACK**: a dotted route without a level, shown as a ski route with the guess mark; two readings agree |
+| Skigebiet Steinplatte Winklmoosalm (`steinplatte-winklmoosalm`) | 79, 1359076493 | not drawn on the resort's map |
+| Thredbo (`thredbo`) | 87, 822605030 | the resort's 2026 map stands on a host that refuses automated reading |
+| Tignes – Val d'Isère (`tignes-val-disere`) | 9, 52876757; 10, 52876758 | the Leisse valley: stays as it is |
+| Tomamu (`tomamu`) | 6, 912892852 | **BACK**: a dotted route without a level, shown as a ski route with the guess mark; two readings agree |
+| Val Cenis (`val-cenis`) | 76, 49916354 | a walking path on the resort's map |
+| Voss Resort Fjellheisar (`voss-fjellheisar`) | 57, 902138056 | not drawn on the resort's map |
+| YAMABOKU Wild Snow Park (`yamaboku-wild-snow-park`) | 11, 503030614; 19, 503030613 | not drawn on the resort's map |
+| YAMABOKU Wild Snow Park (`yamaboku-wild-snow-park`) | 12, 503030615 | a red arrow 'Tacochi Course' leads out of the area; the line ends 400 m from any run |
+| Yuzawa Nakazato (`yuzawa-nakazato`) | 2, 504313959; 3, 504313960; 4, 504313961 | **BACK**: Training, Extreme and Challenge, black; two readings agree |
+| Zillertal Arena (`zillertal-arena`) | 172, 1473359402; 279, 1358100887; 286, 1473348425 | not drawn on the resort's map |
+
 ## Joined at both ends, over 150 m
 
 ### North America
