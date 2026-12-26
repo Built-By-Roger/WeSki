@@ -1444,9 +1444,9 @@ reachable), Songhua Lake (no list of the resort known) and Epic resorts. Europe 
 | 7 | Shymbulak (`shymbulak`) | 13 | 11 | done 2026-12-25, `full-checks-asia.md` |
 | 8 | The Remarkables (`the-remarkables`) | 36 | 7 | done 2026-12-25, `full-checks-asia.md` |
 | 9 | Mount Hutt (`mount-hutt`) | 32 | 5 | done 2026-12-25, `full-checks-asia.md` |
-| 10 | Las Leñas (`las-lenas`) | 33 | 13 | to do |
-| 11 | Chapelco (`chapelco`) | 24 | 16 | to do |
-| 12 | Cerro Bayo (`cerro-bayo`) | 31 | 13 | to do |
+| 10 | Las Leñas (`las-lenas`) | 33 | 13 | done 2026-12-26, `full-checks-asia.md` |
+| 11 | Chapelco (`chapelco`) | 24 | 16 | done 2026-12-26, `full-checks-asia.md` |
+| 12 | Cerro Bayo (`cerro-bayo`) | 31 | 13 | being checked on `claude/full-checks-asia-2`, 2026-12-26 |
 
 ## Second, blind readings of maps that one reader had read (2026-12-25, #836)
 

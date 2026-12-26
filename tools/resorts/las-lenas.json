@@ -38,6 +38,18 @@
   "skimap": "1129",
   "web": "https://laslenas.com/"
  },
+ "way_names": {
+  "294534953": "Urano I",
+  "294534939": "Urano II",
+  "294534941": "Selene"
+ },
+ "way_names_note": "by place on the resort's piste map (laslenas.com/wp-content/uploads/2024/05/mapadepistas.jpg, read 2026-12-26 by two readers): Urano I and Urano II on either side of TK Urano, Selene from the foot of the Vulcano chair to the foot of TK Urano",
+ "way_tags": {
+  "1565183589": {
+   "aerialway:occupancy": "4"
+  }
+ },
+ "way_tags_note": "the resort's piste map draws Caris as a four-seat chair, like Minerva II (read 2026-12-26 by two readers)",
  "area_name": "Las Leñas",
  "area_buffer": 300,
  "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",

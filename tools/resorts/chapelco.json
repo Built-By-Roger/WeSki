@@ -41,6 +41,12 @@
   "skimap": "1126",
   "web": "https://laspendientesski.com/"
  },
+ "way_names": {
+  "294549973": "Travesía Alta",
+  "294549967": "27 Conexión",
+  "294549981": "Italianos"
+ },
+ "way_names_note": "by place on the resort's own piste map (www.cerrochapelco.com.ar/mapa-de-pistas/, picture of September 2026, read 2026-12-26): Travesía Alta from Cerro Teta to the top of Del T-Bar, 27 Conexión from the gondola's top to El Balcón, and the second start of Italianos at Refugio Graef",
  "area_name": "Chapelco Ski Resort",
  "area_buffer": 300,
  "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",
