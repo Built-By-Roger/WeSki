@@ -10,7 +10,7 @@ current map or run list. A mountain that is only named in a list of claims, or h
 - **146** come first: their levels do not all rest on a source of the resort read since 2026-12-21.
 - **303** come after them: their levels were compared with the resort's own list or map since 2026-12-21, but names, lifts, missing and hidden runs were not.
 
-Of the first 146: **69** are done, **11** could only be done in part, **34** are not possible, **1** waits for the owner, **31** are still to do.
+Of the first 146: **76** are done, **12** could only be done in part, **38** are not possible, **1** waits for the owner, **19** are still to do.
 
 This file is the reference: a mountain gets its result in the last column.
 
@@ -140,20 +140,20 @@ This file is the reference: a mountain gets its result in the last column.
 | 111 | Hahnenkamm (`hahnenkamm`) | Tyrol, Austria | 3 | 2 |  | done 2026-12-26, `full-checks-zd.md` |
 | 112 | Hornindal skisenter (`hornindal-skisenter`) | Møre and Romsdal, Norway | 3 | 2 |  | not possible: its site has no map or list of runs |
 | 113 | Leysin (`leysin`) | Vaud, Switzerland | 2 | 12 | part of its levels read 2026-12-24 | partly 2026-12-26, `full-checks-zd.md` |
-| 114 | Adelboden - TschentenAlp (`adelboden-tschentenalp`) | Bern, Switzerland | 2 | 5 |  |  |
+| 114 | Adelboden - TschentenAlp (`adelboden-tschentenalp`) | Bern, Switzerland | 2 | 5 |  | done 2026-12-26, `full-checks-ze.md` |
 | 115 | Füssener Jöchle-Grän (`fussener-jochle-gran`) | Tyrol, Austria | 2 | 5 |  | done 2026-12-26, `full-checks-zd.md` |
-| 116 | Visperterminen (`visperterminen`) | Valais, Switzerland | 2 | 4 |  |  |
-| 117 | Skiareál Kunčice (`skiareal-kuncice`) | Olomouc, Czechia | 2 | 3 | part of its levels read 2026-12-24 |  |
-| 118 | Ådneram Skitrekk (`adneram-skitrekk`) | Agder, Norway | 1 | 4 | its site answers again, not read yet |  |
+| 116 | Visperterminen (`visperterminen`) | Valais, Switzerland | 2 | 4 |  | done 2026-12-26, `full-checks-ze.md` |
+| 117 | Skiareál Kunčice (`skiareal-kuncice`) | Olomouc, Czechia | 2 | 3 | part of its levels read 2026-12-24 | done 2026-12-26, `full-checks-ze.md` |
+| 118 | Ådneram Skitrekk (`adneram-skitrekk`) | Agder, Norway | 1 | 4 | its site answers again, not read yet | done 2026-12-26, `full-checks-ze.md` |
 | 119 | Zöblen-Schattwald (`zoblen-schattwald`) | Tyrol, Austria | 1 | 4 | part of its levels read 2026-12-24 | done 2026-12-26, `full-checks-zd.md` |
-| 120 | Elatohori (`elatohori`) | Central Macedonia, GR | 1 | 3 | its site answers again, not read yet |  |
-| 121 | Raggal (`raggal`) | Vorarlberg, Austria | 1 | 3 | its site answers again, not read yet |  |
-| 122 | Mamison (`resort-north-ossetia-alania`) | North Ossetia-Alania, RU | 1 | 2 | part of its levels read 2026-12-24 |  |
-| 123 | Rothwald (`rothwald`) | Valais, Switzerland | 1 | 2 |  |  |
-| 124 | Sirdal Skisenter (`sirdal-skisenter`) | Agder, Norway | 0 | 11 | its site answers again, not read yet |  |
-| 125 | Ski Center Brezovica (`center-brezovica`) | Ferizaj, XK | 0 | 7 | its site answers again, not read yet |  |
-| 126 | 3-5 Pigadia (`3-5-3-5-pigadia`) | Central Macedonia, GR | 0 | 6 | part of its levels read 2026-12-24 |  |
-| 127 | Ebenalp-Horn (`ebenalp-horn`) | Appenzell Innerrhoden, Switzerland | 0 | 6 |  |  |
+| 120 | Elatohori (`elatohori`) | Central Macedonia, GR | 1 | 3 | its site answers again, not read yet | not possible: the certificate of its site is not valid |
+| 121 | Raggal (`raggal`) | Vorarlberg, Austria | 1 | 3 | its site answers again, not read yet | not possible: the certificate of its site is not valid |
+| 122 | Mamison (`resort-north-ossetia-alania`) | North Ossetia-Alania, RU | 1 | 2 | part of its levels read 2026-12-24 | partly 2026-12-26, `full-checks-ze.md` |
+| 123 | Rothwald (`rothwald`) | Valais, Switzerland | 1 | 2 |  | done 2026-12-26, `full-checks-ze.md` |
+| 124 | Sirdal Skisenter (`sirdal-skisenter`) | Agder, Norway | 0 | 11 | its site answers again, not read yet | not possible: its address is for sale |
+| 125 | Ski Center Brezovica (`center-brezovica`) | Ferizaj, XK | 0 | 7 | its site answers again, not read yet | not possible: its site is being rebuilt |
+| 126 | 3-5 Pigadia (`3-5-3-5-pigadia`) | Central Macedonia, GR | 0 | 6 | part of its levels read 2026-12-24 | done 2026-12-26, `full-checks-ze.md` |
+| 127 | Ebenalp-Horn (`ebenalp-horn`) | Appenzell Innerrhoden, Switzerland | 0 | 6 |  | done 2026-12-26, `full-checks-ze.md` |
 | 128 | Gålå Alpinsenter (`gala-alpinsenter`) | Innlandet, Norway | 0 | 6 | part of its levels read 2026-12-24 |  |
 | 129 | Skilift Altenberg (`skilift-altenberg`) | Saxony, Germany | 0 | 6 | part of its levels read 2026-12-24 |  |
 | 130 | La Berra (`la-berra`) | Fribourg, Switzerland | 0 | 5 |  |  |

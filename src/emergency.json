@@ -673,7 +673,12 @@
   },
   "adelboden-tschentenalp": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 33 673 17 81",
+   "tel": "+41336731781",
+   "label": "Ski patrol",
+   "source": "https://infosnow.ch/~apgmontagne/?id=62&tab=map-wi",
+   "source_note": "the resort's own piste map, read 2026-12-26: at the Tschentenalp it prints SOS 033 673 17 81",
+   "checked": "2026-12-26"
   },
   "adneram-skitrekk": {
    "country": "NO",
@@ -5122,7 +5127,12 @@
   },
   "rothwald": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 27 923 63 53",
+   "tel": "+41279236353",
+   "label": "Valley station (emergencies)",
+   "source": "https://www.rothwald.ch/service/rettung-notfaelle.php",
+   "source_note": "the resort's rescue page, read 2026-12-26: in an emergency call the valley station, 027 923 63 53, or 144",
+   "checked": "2026-12-26"
   },
   "roundhill-field": {
    "country": "NZ",
