@@ -1,27 +1,11 @@
 {
- "note": "Addresses that OpenStreetMap or OpenSkiMap still give for a ski area, but that no longer lead to it: another owner has the name, or nothing answered when it was opened (tools/bulk/own-site-opened.md). tools/build_forecast_catalog.py leaves them out. Take one out of this list once the resort answers there again.",
+ "note": "Addresses that OpenStreetMap or OpenSkiMap still give for a ski area, but that no longer lead to it: another owner has the name, or nothing answered on two different days (tools/bulk/own-site-opened.md). tools/build_forecast_catalog.py leaves them out. Take one out of this list once the resort answers there again.",
  "hosts": [
-  "aadneram-skitrekk.no",
-  "brezovica-ski.net",
-  "bublava.cz",
   "echovalley.co.jp",
-  "elatohori-ski.gr",
-  "figura.cz",
-  "gakutoresort.jp",
-  "mizuhohighland.com",
   "norwaymountain.com",
   "saibeiski.com",
   "shirakaba-ski.jp",
-  "silkroadresort.com",
-  "sirdal-skisenter.no",
-  "skiarealnaprava.cz",
-  "skilifte-geising.de",
-  "skilifte-raggal.com",
-  "skilifte-telnice.de",
   "turizm.kartepe.bel.tr",
-  "vernar-studnicky.com",
-  "westpointmwr.com",
-  "wintersport-arena.com",
   "yuyangski.com.cn"
  ]
 }

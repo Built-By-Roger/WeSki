@@ -14,9 +14,10 @@ is harder. cms.coppercolorado.com refuses automated readers and stays closed.
 | --- | --- |
 | opened, no levels | 67 |
 | levels read | 70 |
-| refused | 45 |
+| refused | 46 |
 | no address | 17 |
-| dead | 19 |
+| dead | 6 |
+| answers again, not read | 12 |
 | waits for the owner | 4 |
 | wrong address | 1 |
 | opened, not finished | 1 |
@@ -59,7 +60,7 @@ is harder. cms.coppercolorado.com refuses automated readers and stays closed.
 | Mamison (`resort-north-ossetia-alania`) | mamison-resort.ru/ | partial | 2026-12-24 | levels read | no run needs to be harder |
 | Xiling Snow Mountain (`resort-sichuan-75041c`) | www.xiling.cn/ | none | 2026-12-24 | opened, no levels | no level per run found |
 | Nechkino Ski Resort (`resort-udmurt`) | kurortnechkino.ru/ | partial | 2026-12-24 | levels read | agrees by name; Кировская is not on the list; address corrected to kurortnechkino.ru |
-| Silk Road (`resort-xinjiang-uyghur-1d4e49`) | www.silkroadresort.com/ | none | 2026-12-24 | dead | no answer |
+| Silk Road (`resort-xinjiang-uyghur-1d4e49`) | www.silkroadresort.com/ | none | 2026-12-26 | refused | 403 on 2026-12-26 |
 | Rhemes - Notre Dame (`rhemes-notre-dame`) | rhemesvacanze.it/ | none | 2026-12-24 | opened, no levels | no level per run found |
 | Rucaski (`rucaski`) | rucaski.com/ | complete | 2026-12-24 | levels read | every run agrees |
 | Saint Grée di Viola (`saint-gree-di-viola`) | stgree.net/ | partial | 2026-12-24 | levels read | read run by run, what is open stands in the ratings file; no run needs to be harder |
@@ -69,7 +70,7 @@ is harder. cms.coppercolorado.com refuses automated readers and stays closed.
 | Area Scistica Zum Zeri (`scistica-zum-zeri`) | www.zumzeri.net/ | partial | 2026-12-24 | levels read | read run by run, what is open stands in the ratings file; no run needs to be harder |
 | Severní svahy (`severni-svahy`) | cervenohorskesedlo.eu/ | partial | 2026-12-24 | levels read | read run by run, what is open stands in the ratings file; no run needs to be harder |
 | Shiga Kogen Ichinose Family (`shiga-kogen-ichinose-family`) | www.shigakogen.gr.jp/ | partial | 2026-12-24 | levels read | read run by run, what is open stands in the ratings file; no run needs to be harder |
-| Shinshu-Matsumoto Nomugitoge (`shinshu-matsumoto-nomugitoge`) | www.gakutoresort.jp/ | none | 2026-12-24 | dead | no answer (aerial session) |
+| Shinshu-Matsumoto Nomugitoge (`shinshu-matsumoto-nomugitoge`) | www.gakutoresort.jp/ | none | 2026-12-26 | answers again, not read | robots.txt only, on a second try |
 | Shirakaba Kogen Kokusai Ski (`shirakaba-kogen-kokusai`) | shirakaba-ski.jp/ | none | 2026-12-24 | dead | no answer (aerial session) |
 | Shirakabako Royal Hill (`shirakabako-royal-hill`) | royalhill.co.jp/ | partial | 2026-12-24 | levels read | read run by run, what is open stands in the ratings file; no run needs to be harder |
 | Skagahøgdi skisenter (`skagahgdi-skisenter`) | skagahogdi.no/ | none | 2026-12-24 | opened, no levels | its map is on a host closed to us (aerial session) |
@@ -86,7 +87,7 @@ is harder. cms.coppercolorado.com refuses automated readers and stays closed.
 | Thaler Höhe (`thaler-hohe`) | www.thaler-hoehe.de/ | partial | 2026-12-24 | levels read | read run by run, what is open stands in the ratings file; no run needs to be harder |
 | Tuutari-park (`tuutari-park`) | www.tyytari.ru/ | none | 2026-12-24 | opened, no levels | no level per run found (aerial session) |
 | Val d'Aveto (`val-d-aveto`) | www.montebue.com/ | none | 2026-12-24 | refused | web page instead of robots.txt (aerial session) |
-| Vernár - Studničky (`vernar-studnicky`) | vernar-studnicky.com/ | none | 2026-12-24 | dead | no answer (aerial session) |
+| Vernár - Studničky (`vernar-studnicky`) | vernar-studnicky.com/ | none | 2026-12-26 | answers again, not read | robots.txt only, on a second try; leads on to vernar-studnicky.sk |
 | YAMABOKU Wild Snow Park (`yamaboku-wild-snow-park`) | yamaboku.co.jp/ | partial | 2026-12-24 | levels read | read run by run, what is open stands in the ratings file; no run needs to be harder |
 | Žacléř - Arrakis (`zacler-arrakis`) | www.skizacler.com/ | none | 2026-12-24 | refused | refuses Claude by name (aerial session) |
 | Zinkenlifte – Dürrnberg (Hallein) (`zinkenlifte-durrnberg-hallein`) | www.duerrnberg.at | none | 2026-12-24 | opened, no levels | no level per run found (aerial session) |
@@ -124,7 +125,7 @@ is harder. cms.coppercolorado.com refuses automated readers and stays closed.
 | Stavtjorn Alpin Aksjeselskap (`stavtjorn-alpin-aksjeselskap`) | stavtjornalpin.no/loypekart/ | partial | 2026-12-24 | levels read | address found; corrected copy made |
 | Yawata Highland 191 (`191-yawata-highland-191`) | yawata191.com/ | partial | - | levels read | noted: a part of the runs read |
 | 3-5 Pigadia (`3-5-3-5-pigadia`) | - | partial | - | levels read | list and run map read (35pigadia.com) |
-| Ådneram Skitrekk (`adneram-skitrekk`) | www.aadneram-skitrekk.no/ | none | - | dead | noted: does not answer |
+| Ådneram Skitrekk (`adneram-skitrekk`) | www.aadneram-skitrekk.no/ | none | 2026-12-26 | answers again, not read | robots.txt only, on a second try |
 | Altay Alps (`altay-alps`) | alps.altay.kz/ | partial | 2026-12-24 | levels read | levels read, copy live |
 | Amden Arvenbüel (`amden-arvenbuel`) | www.amden-weesen.ch/winter/skigebiet-amden | complete | 2026-12-24 | levels read | one run is easier at the resort (rebuild) |
 | Amihari Onsen (`amihari-onsen`) | qkamura.or.jp/iwate/ski/ | partial | 2026-12-24 | refused | robots.txt refuses us, or a web page in its place |
@@ -135,8 +136,8 @@ is harder. cms.coppercolorado.com refuses automated readers and stays closed.
 | Ascou (`ascou`) | www.ascou.ski/ | partial | - | levels read | noted: a part of the runs read |
 | Ski base Chunkurchak (`base-chunkurchak`) | www.chunkurchak.kg/ | none | 2026-12-24 | refused | robots.txt refuses us, or a web page in its place |
 | Bortelid Skisenter (`bortelid-skisenter`) | www.bortelid.no/skisenter | none | 2026-12-24 | refused | the map or list lies on a host, folder or viewer closed to us |
-| Bublava (`bublava`) | www.bublava.cz/ | none | - | dead | noted: does not answer |
-| Ski Center Brezovica (`center-brezovica`) | www.brezovica-ski.net/ | none | 2026-12-24 | dead | no answer, or the address is no longer the resort's |
+| Bublava (`bublava`) | www.bublava.cz/ | none | 2026-12-26 | answers again, not read | robots.txt only, on a second try |
+| Ski Center Brezovica (`center-brezovica`) | www.brezovica-ski.net/ | none | 2026-12-26 | answers again, not read | robots.txt only, on a second try |
 | Ski centrum Drozdovo (`centrum-drozdovo`) | drozdovo.eu/ski-centrum | partial | 2026-12-24 | refused | robots.txt refuses us, or a web page in its place |
 | Cerkno (`cerkno`) | www.hotel-cerkno.com/sl/smucisce | none | - | refused | noted: the site refuses automated clients |
 | Chaillol, Chalhòl (`chaillol-chalhol`) | www.champsaur-valgaudemar.com/decouvrir/les-stations/chaillol/ | partial | 2026-12-23 | levels read | only part of the runs has a level there |
@@ -146,13 +147,13 @@ is harder. cms.coppercolorado.com refuses automated readers and stays closed.
 | Dry Hill (`dry-hill`) | skidryhill.com/ | none | - | opened, no levels | noted: no trail map or run list there |
 | Echo Valley (`echo-valley-nagano-prefecture`) | www.echovalley.co.jp/ | none | 2026-12-23 | dead | no answer, or the address is no longer the resort's |
 | Edelweis (`edelweis`) | www.edelweis-kam.ru/ | partial | 2026-12-24 | refused | the map or list lies on a host, folder or viewer closed to us |
-| Elatohori (`elatohori`) | www.elatohori-ski.gr/ | partial | 2026-12-23 | dead | no answer, or the address is no longer the resort's |
+| Elatohori (`elatohori`) | www.elatohori-ski.gr/ | partial | 2026-12-26 | answers again, not read | robots.txt only, on a second try |
 | Embergeralm (`embergeralm`) | www.embergeralm.info/ | partial | 2026-12-24 | refused | the map or list lies on a host, folder or viewer closed to us |
 | Eschenlohe auf der Rieder (`eschenlohe-auf-der-rieder`) | www.eschenlohe.de/ | none | 2026-12-23 | opened, no levels | no level per run on the site |
 | Fajtův kopec (`fajtuv-kopec`) | www.skivm.cz/ | none | - | opened, no levels | noted: map without a level key, or a list without levels |
 | Fanpark Bobrovy Log (`fanpark-bobrovy-log`) | bobrovylog.ru/ | none | 2026-12-24 | refused | the map or list lies on a host, folder or viewer closed to us |
 | Fideriser Heuberge (`fideriser-heuberge`) | www.heuberge.ch/ | none | 2026-12-23 | refused | robots.txt refuses us, or a web page in its place |
-| Figura Praděd (`figura-praded`) | www.figura.cz/ski-areal-praded/sjezdove-lyzovani/ | none | 2026-12-23 | dead | no answer, or the address is no longer the resort's |
+| Figura Praděd (`figura-praded`) | www.figura.cz/ski-areal-praded/sjezdove-lyzovani/ | none | 2026-12-26 | answers again, not read | robots.txt only, on a second try |
 | Gausta skisenter (`gausta-skisenter`) | www.gausta.com/en-US/gausta-skisenter/ | partial | 2026-12-24 | opened, no levels | no level per run on the site |
 | Großeck-Speiereck (`groeck-speiereck`) | www.grosseck-speiereck.at/ | partial | 2026-12-24 | levels read | only part of the runs has a level there |
 | Großer Arber, Velký Javor (`groer-arber-velky-javor`) | www.arber.de/ | none | - | refused | noted: levels only in Intermaps, behind a closed folder or a failing certificate |
@@ -181,7 +182,7 @@ is harder. cms.coppercolorado.com refuses automated readers and stays closed.
 | Lus la Jarjatte (`lus-la-jarjatte`) | www.lesstationsdeladrome.fr/stations/lus-la-jarjatte/ | partial | - | levels read | noted: a part of the runs read |
 | Ski Malenovice (`malenovice`) | skimalenovice.cz/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
 | Megahiraonsen Megahira (`megahiraonsen-megahira`) | www.megahira.co.jp/ | none | 2026-12-24 | levels read | levels read, live agrees |
-| Mizuho Highland (`mizuho-highland`) | www.mizuhohighland.com/ | none | 2026-12-24 | dead | no answer, or the address is no longer the resort's |
+| Mizuho Highland (`mizuho-highland`) | www.mizuhohighland.com/ | none | 2026-12-26 | answers again, not read | robots.txt only, on a second try |
 | Mladé Buky (`mlade-buky`) | mladebuky.cz/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
 | Mönichkirchen - Mariensee (`monichkirchen-mariensee`) | www.erlebnisalm.com | none | 2026-12-24 | refused | the map or list lies on a host, folder or viewer closed to us |
 | Mount Hermon ski resort (`mount-hermon-centro-de-esqui-monte-hermo`) | skihermon.co.il/ | partial | 2026-12-24 | refused | robots.txt refuses us, or a web page in its place |
@@ -206,7 +207,7 @@ is harder. cms.coppercolorado.com refuses automated readers and stays closed.
 | Pontechianale (`pontechianale`) | pontechianalesci.it/ | partial | 2026-12-24 | levels read | only part of the runs has a level there |
 | Porters (`porters`) | portersalpineresort.com/ | partial | 2026-12-24 | refused | the map or list lies on a host, folder or viewer closed to us |
 | Radstadt - Altenmarkt (`radstadt-altenmarkt`) | www.altenmarkt-zauchensee.at/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
-| Raggal (`raggal`) | www.skilifte-raggal.com/ | partial | 2026-12-24 | dead | no answer, or the address is no longer the resort's |
+| Raggal (`raggal`) | www.skilifte-raggal.com/ | partial | 2026-12-26 | answers again, not read | robots.txt only, on a second try; it has no robots.txt |
 | Rathvel (`rathvel`) | www.rathvel.ch/hiver/index | none | 2026-12-24 | opened, no levels | no level per run on the site |
 | Rieseralm (`rieseralm`) | www.rieseralm.at/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
 | Riesneralm - Donnersbachwald (`riesneralm-donnersbachwald`) | www.riesneralm.at/ | partial | 2026-12-22 | refused | the map or list lies on a host, folder or viewer closed to us |
@@ -215,7 +216,7 @@ is harder. cms.coppercolorado.com refuses automated readers and stays closed.
 | Sarn Heinzenberg (`sarn-heinzenberg`) | viamala.ch/de/informieren/destination/heinzenberg/sarn.html | none | 2026-12-24 | opened, no levels | no level per run on the site |
 | Schuttannen (`schuttannen`) | www.sv-hohenems.at/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
 | Shiga Kogen Yokoteyama (`shiga-kogen-yokoteyama`) | snoway.jp/gelande/10556/ | none | - | refused | noted: the site refuses automated clients |
-| Sirdal Skisenter (`sirdal-skisenter`) | sirdal-skisenter.no/ | partial | 2026-12-24 | dead | no answer, or the address is no longer the resort's |
+| Sirdal Skisenter (`sirdal-skisenter`) | sirdal-skisenter.no/ | partial | 2026-12-26 | answers again, not read | robots.txt only, on a second try; it has no robots.txt |
 | Skálafell (`skalafell`) | www.kr.is/skidi/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
 | Skeikampen (`skeikampen`) | skeikampen.no/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
 | Skiareál Klínovec (`skiareal-klinovec`) | klinovec.cz/ | none | - | refused | noted: the site refuses automated clients |
@@ -241,11 +242,11 @@ is harder. cms.coppercolorado.com refuses automated readers and stays closed.
 | Volda skisenter (`volda-skisenter`) | www.voldaskisenter.no/ | none | 2026-12-24 | refused | the map or list lies on a host, folder or viewer closed to us |
 | Vrådal Panorama (`vradal-panorama`) | alpin.no/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
 | Wakasa Hyonosen Ski Resort (`wakasa-hyonosen-wakasa-hyonosen-suki-ba`) | www.hyounosen.co.jp/ | partial | 2026-12-24 | opened, no levels | no level per run on the site |
-| Wintersport Arena Holzelfingen (`wintersport-arena-holzelfingen`) | www.wintersport-arena.com | partial | 2026-12-24 | dead | no answer, or the address is no longer the resort's |
+| Wintersport Arena Holzelfingen (`wintersport-arena-holzelfingen`) | www.wintersport-arena.com | partial | 2026-12-26 | answers again, not read | robots.txt only, on a second try; its certificate has expired, so it was not opened |
 | Wolf Creek (`wolf-creek`) | wolfcreekski.com/ | partial | - | levels read | noted: a part of the runs read |
 | Wolzenalp (`wolzenalp`) | wolzenalp.ch/de/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
 | Woodward (`woodward`) | www.woodwardparkcity.com/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
-| Zadní Telnice (`zadni-telnice`) | skilifte-telnice.de/ | none | 2026-12-24 | dead | no answer, or the address is no longer the resort's |
+| Zadní Telnice (`zadni-telnice`) | skilifte-telnice.de/ | none | 2026-12-26 | answers again, not read | robots.txt only, on a second try |
 | Zöblen-Schattwald (`zoblen-schattwald`) | www.tannheimertal.com/ | partial | 2026-12-24 | levels read | levels read, live agrees |
 
 Not in the table (the ratings file is complete), noted because the address stood on a list of refusing sites: `white-world-oze-iwakura`,
