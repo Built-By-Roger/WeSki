@@ -534,6 +534,7 @@ as a whole, so one pass at any mountain covers the app; the per-mountain part is
 | Mount Hutt (`mount-hutt`) | no change needed | yes (the resort's 2026 trail map, mthutt.co.nz, read 2026-12-25) | not compared | Full check 2026-12-25 (#837): Levels agree; patrol number added; missing runs and steep made-up links left (row 1068). See `tools/bulk/full-checks-asia.md` |
 | Las Leñas (`las-lenas`) | 3 names, 1 lift's seats, 2 guess marks | yes (the resort's piste list and map, laslenas.com, read 2026-12-26) | no (no aerial photo source for Argentina) | Full check 2026-12-26 (#837): levels agree; missing lifts and runs left (row 1072). See `tools/bulk/full-checks-asia.md` |
 | Chapelco (`chapelco`) | 3 names | yes (the resort's 2026 piste map, www.cerrochapelco.com.ar, read 2026-12-26) | no (no aerial photo source for Argentina) | Full check 2026-12-26 (#837): levels agree; no way on from the foot of Silla del Mallín (row 1073). See `tools/bulk/full-checks-asia.md` |
+| Cerro Bayo (`cerro-bayo`) | 1 name, marks, gondola seats | yes (the resort's piste list and map, www.cerrobayo.com.ar, read 2026-12-26) | no (no aerial photo source for Argentina) | Full check 2026-12-26 (#837): levels agree; patrol number added; one run missing (row 1074). See `tools/bulk/full-checks-asia.md` |
 
 Confidence per run against the resort's own data (2026-12-15, #487): the 20 most-skied mountains and Courchevel –
 Méribel have a table and a list of things to look at in `tools/bulk/results/confidence/README.md` (method:

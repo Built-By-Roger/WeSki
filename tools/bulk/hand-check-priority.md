@@ -1446,7 +1446,7 @@ reachable), Songhua Lake (no list of the resort known) and Epic resorts. Europe 
 | 9 | Mount Hutt (`mount-hutt`) | 32 | 5 | done 2026-12-25, `full-checks-asia.md` |
 | 10 | Las Leñas (`las-lenas`) | 33 | 13 | done 2026-12-26, `full-checks-asia.md` |
 | 11 | Chapelco (`chapelco`) | 24 | 16 | done 2026-12-26, `full-checks-asia.md` |
-| 12 | Cerro Bayo (`cerro-bayo`) | 31 | 13 | being checked on `claude/full-checks-asia-2`, 2026-12-26 |
+| 12 | Cerro Bayo (`cerro-bayo`) | 31 | 13 | done 2026-12-26, `full-checks-asia.md` |
 
 The next nine, claimed by aerial 2026-12-26 (`claude/full-checks-asia-2`), by size, Japan first because it is open now. Left out: Yunding Secret Garden (no
 present map or list on its site), Snow Ruyi (no site of its own known), Yabuli (no list read yet).
