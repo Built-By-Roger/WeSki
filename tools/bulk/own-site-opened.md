@@ -353,3 +353,7 @@ Hoch-Imst (consent page).
 (www.skimore.no, list only; its map picture stands on a host that refuses us). For patrol numbers: www.grousemountain.com, courchevel.com, static.apidae-tourisme.com. **Without a readable map or list:** Ravna Planina
 (www.ski-rp.com), Gantrisch-Gurnigel (skiliftegantrischgurnigel.ch), Vals (vals.ch; its plan is on a host without a readable robots.txt). **Not opened:** Jeizinen, Narvikfjellet and Hocheck (robots.txt), Oslo Skisenter
 (connection cut), Holzelfingen (certificate not valid).
+
+**Europe, ninth group (`full-checks-zd.md`, 2026-12-26): open, maps or lists read:** Rosswald (infosnow.ch), Tromsø (tromsoalpinpark.no), Tannheim, Füssener Jöchle and Zöblen (www.tannheimertal.com), Fačkovské sedlo
+(skiarena-fackovskesedlo.sk), Hahnenkamm (bergwelt-hahnenkamm.at). **Without a map we may read:** Saint-Cergue (st-cergue.ch, lacote-tourisme.ch), Le Granier (stationdugranier.com), Speiereck (www.lungau.at, list only),
+Leysin (leysin.ch, tlml.ch), Liptovská Teplička (skiteplicka.eu), Hornindal (hornindalski.no), Oberwiesenthal (othal.de; the map is by Intermaps).

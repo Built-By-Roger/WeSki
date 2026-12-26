@@ -1,8 +1,7 @@
 {
- "source": "the tourist office's live piste list with levels, www.tannheimertal.com, read 2026-12-24; robots.txt open",
+ "source": "the valley's own piste plan and live piste list with levels, www.tannheimertal.com, read 2026-12-26",
  "fetched": "2026-12-24",
  "scheme": "colour",
- "partial": "the list gives numbers, names and levels but no map: only the runs named here were matched, the unnamed links and the ski route keep the live rating",
  "runs": {},
  "way_ratings": {
   "29705422": 2,
@@ -10,11 +9,18 @@
   "29705431": 1,
   "29705432": 1,
   "29705436": 2,
-  "575118849": 2
+  "575118849": 2,
+  "29705428": 1,
+  "29705426": 1
  },
- "way_ratings_note": "by place and name from the list, one reader, no map: 29705422 is 25 Talabfahrt Wannenjoch (mittel), 29705436 is 22 Rohnenspitze FIS (mittel), 29705424 leads to the Stuibenlift and is 24 or 25a (both leicht), 23 is leicht",
- "unconfirmed": {
-  "575118849": "part of 23, which the list calls leicht; red on the live map and kept. Not marked as a guess on the live map (2026-12-25): it is the only way at its level between some lifts."
+ "way_ratings_note": "numbers on the valley's own piste plan (www.tannheimertal.com/pdfs/skigebiete/pistenplan-tannheimer-tal.pdf, November 2024, read 2026-12-26): 25, 22 and a short piece of 23 (575118849) red, 25a, 24 and the rest of 23 blue",
+ "changes": [],
+ "numbers": {
+  "25": 2,
+  "24": 1,
+  "22": 2,
+  "21": 4
  },
- "changes": []
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every numbered line placed the same way with the same colour; 575118849 is the short red piece of 23 (\"probably\"), and the red ends where the blue link to 24 begins",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the valley's own piste plan (www.tannheimertal.com/pdfs/skigebiete/pistenplan-tannheimer-tal.pdf, November 2024, read 2026-12-26) and its live list of runs (tannheimertal.com/de/live/geoeffnete-anlagen, read 2026-12-26). The list calls 23 leicht, the plan draws a short piece of it red: the harder counts. 29705439 and 1226344033 are not drawn on the plan. Not on ours: the second lower line of 22 (red). No rescue number is printed"
 }

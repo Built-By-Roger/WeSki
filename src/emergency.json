@@ -6389,7 +6389,12 @@
   },
   "troms-alpinpark": {
    "country": "NO",
-   "checked": "2026-12-13"
+   "phone": "+47 934 20 100",
+   "tel": "+4793420100",
+   "label": "Ski patrol",
+   "source": "https://tromsoalpinpark.no/en/status",
+   "source_note": "the resort's status page, read 2026-12-26: under Contact it says Ski patrol 934 20 100",
+   "checked": "2026-12-26"
   },
   "trysil": {
    "country": "NO",

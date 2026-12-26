@@ -1,6 +1,6 @@
 {
- "source": "Rosswald piste report on infosnow.ch (infosnow.ch/~apgmontagne/?id=224&tab=map-wi): piste number, name and colour icon",
- "fetched": "2026-12-15",
+ "source": "the resort's own live winter map and piste report (infosnow.ch/~apgmontagne/?id=224&tab=map-wi, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Freeride": 4,
   "Kläna": 3,
@@ -8,5 +8,7 @@
   "Talabfahrt": 4,
   "Winterpiste": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every numbered line placed the same way with the same colour; 3 Sommerpiste is blue on the map from top to bottom",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own live winter map and piste report (infosnow.ch/~apgmontagne/?id=224&tab=map-wi, read 2026-12-26). 3 Sommerpiste is drawn blue all the way, its sign in the report is half blue, half red, and nothing says which part is red; it is the only way down for blue skiers and stays blue. 657574799 and 657574798 are short links that the map does not draw. Not on ours: 6 Freeride and 5 Talabfahrt to Ried (ski routes), the second lower branch of 2. No rescue number is printed"
 }

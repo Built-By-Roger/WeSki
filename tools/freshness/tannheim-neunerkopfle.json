@@ -3,17 +3,17 @@
  "name": "Tannheim - Neunerköpfle",
  "trail_map": {
   "season": "2026-27",
-  "year": null,
-  "source": "Tannheimer Tal Bergbahnen live status page (tannheimertal.com/de/live/geoeffnete-anlagen, 2026/27): piste number, name and difficulty; our runs carry the numbers",
-  "url": null,
+  "year": 2024,
+  "source": "the valley's own piste plan (www.tannheimertal.com/pdfs/skigebiete/pistenplan-tannheimer-tal.pdf, November 2024, read 2026-12-26) and its live list of runs (tannheimertal.com/de/live/geoeffnete-anlagen, read 2026-12-26)",
+  "url": "https://www.tannheimertal.com/pdfs/skigebiete/pistenplan-tannheimer-tal.pdf",
   "skimap_area": "17155",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "Tannheimer Tal Bergbahnen live status page (tannheimertal.com/de/live/geoeffnete-anlagen, 2026/27): piste number, name and difficulty; our runs carry the numbers",
-  "fetched": "2026-12-15"
+  "source": "the valley's own piste plan (www.tannheimertal.com/pdfs/skigebiete/pistenplan-tannheimer-tal.pdf, November 2024, read 2026-12-26) and its live list of runs (tannheimertal.com/de/live/geoeffnete-anlagen, read 2026-12-26)",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": "at"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zd.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

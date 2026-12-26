@@ -10,7 +10,7 @@ current map or run list. A mountain that is only named in a list of claims, or h
 - **146** come first: their levels do not all rest on a source of the resort read since 2026-12-21.
 - **303** come after them: their levels were compared with the resort's own list or map since 2026-12-21, but names, lifts, missing and hidden runs were not.
 
-Of the first 146: **62** are done, **8** could only be done in part, **30** are not possible, **1** waits for the owner, **45** are still to do.
+Of the first 146: **69** are done, **11** could only be done in part, **34** are not possible, **1** waits for the owner, **31** are still to do.
 
 This file is the reference: a mountain gets its result in the last column.
 
@@ -128,24 +128,24 @@ This file is the reference: a mountain gets its result in the last column.
 | 99 | Narvikfjellet (`narvikfjellet`) | Nordland, Norway | 4 | 6 |  | not possible: its site is closed to us (robots.txt) |
 | 100 | Wintersport Arena Holzelfingen (`wintersport-arena-holzelfingen`) | Baden-Württemberg, Germany | 4 | 6 | its site answers again, not read yet | not possible: the certificate of its site is not valid |
 | 101 | Hocheck Erlebnisberg Oberaudorf (`hocheck-erlebnisberg-oberaudorf`) | Bavaria, Germany | 4 | 5 |  | not possible: its site is closed to us (robots.txt) |
-| 102 | Rosswald (`rosswald`) | Valais, Switzerland | 4 | 5 |  |  |
-| 103 | Saint-Cergue (`saint-cergue`) | Vaud, Switzerland | 4 | 5 | part of its levels read 2026-12-24 |  |
-| 104 | Le Granier (`le-granier`) | Savoie, France | 4 | 4 |  |  |
-| 105 | Tromsø Alpinpark (`troms-alpinpark`) | Troms og Finnmark, Norway | 4 | 3 |  |  |
-| 106 | Skigebiet Oberwiesenthal (`oberwiesenthal`) | Saxony, Germany | 3 | 12 | part of its levels read 2026-12-24 |  |
-| 107 | Großeck-Speiereck (`groeck-speiereck`) | Salzburg, Austria | 3 | 11 | part of its levels read 2026-12-24 |  |
-| 108 | Tannheim - Neunerköpfle (`tannheim-neunerkopfle`) | Tyrol, Austria | 3 | 6 |  |  |
-| 109 | Liptovská Teplička - Smrečiny (`liptovska-teplicka-smreciny`) | Presov, Slovakia | 3 | 4 |  |  |
-| 110 | Skiarena Fačkovské sedlo (`skiarena-fackovske-sedlo`) | Trenciansky kraj, Slovakia | 3 | 4 | part of its levels read 2026-12-24 |  |
-| 111 | Hahnenkamm (`hahnenkamm`) | Tyrol, Austria | 3 | 2 |  |  |
-| 112 | Hornindal skisenter (`hornindal-skisenter`) | Møre and Romsdal, Norway | 3 | 2 |  |  |
-| 113 | Leysin (`leysin`) | Vaud, Switzerland | 2 | 12 | part of its levels read 2026-12-24 |  |
+| 102 | Rosswald (`rosswald`) | Valais, Switzerland | 4 | 5 |  | done 2026-12-26, `full-checks-zd.md` |
+| 103 | Saint-Cergue (`saint-cergue`) | Vaud, Switzerland | 4 | 5 | part of its levels read 2026-12-24 | not possible: its site only describes the runs in words |
+| 104 | Le Granier (`le-granier`) | Savoie, France | 4 | 4 |  | partly 2026-12-26, `full-checks-zd.md` |
+| 105 | Tromsø Alpinpark (`troms-alpinpark`) | Troms og Finnmark, Norway | 4 | 3 |  | done 2026-12-26, `full-checks-zd.md` |
+| 106 | Skigebiet Oberwiesenthal (`oberwiesenthal`) | Saxony, Germany | 3 | 12 | part of its levels read 2026-12-24 | not possible: its only map is by Intermaps |
+| 107 | Großeck-Speiereck (`groeck-speiereck`) | Salzburg, Austria | 3 | 11 | part of its levels read 2026-12-24 | partly 2026-12-26, `full-checks-zd.md` |
+| 108 | Tannheim - Neunerköpfle (`tannheim-neunerkopfle`) | Tyrol, Austria | 3 | 6 |  | done 2026-12-26, `full-checks-zd.md` |
+| 109 | Liptovská Teplička - Smrečiny (`liptovska-teplicka-smreciny`) | Presov, Slovakia | 3 | 4 |  | not possible: its site has no map or list of runs |
+| 110 | Skiarena Fačkovské sedlo (`skiarena-fackovske-sedlo`) | Trenciansky kraj, Slovakia | 3 | 4 | part of its levels read 2026-12-24 | done 2026-12-26, `full-checks-zd.md` |
+| 111 | Hahnenkamm (`hahnenkamm`) | Tyrol, Austria | 3 | 2 |  | done 2026-12-26, `full-checks-zd.md` |
+| 112 | Hornindal skisenter (`hornindal-skisenter`) | Møre and Romsdal, Norway | 3 | 2 |  | not possible: its site has no map or list of runs |
+| 113 | Leysin (`leysin`) | Vaud, Switzerland | 2 | 12 | part of its levels read 2026-12-24 | partly 2026-12-26, `full-checks-zd.md` |
 | 114 | Adelboden - TschentenAlp (`adelboden-tschentenalp`) | Bern, Switzerland | 2 | 5 |  |  |
-| 115 | Füssener Jöchle-Grän (`fussener-jochle-gran`) | Tyrol, Austria | 2 | 5 |  |  |
+| 115 | Füssener Jöchle-Grän (`fussener-jochle-gran`) | Tyrol, Austria | 2 | 5 |  | done 2026-12-26, `full-checks-zd.md` |
 | 116 | Visperterminen (`visperterminen`) | Valais, Switzerland | 2 | 4 |  |  |
 | 117 | Skiareál Kunčice (`skiareal-kuncice`) | Olomouc, Czechia | 2 | 3 | part of its levels read 2026-12-24 |  |
 | 118 | Ådneram Skitrekk (`adneram-skitrekk`) | Agder, Norway | 1 | 4 | its site answers again, not read yet |  |
-| 119 | Zöblen-Schattwald (`zoblen-schattwald`) | Tyrol, Austria | 1 | 4 | part of its levels read 2026-12-24 |  |
+| 119 | Zöblen-Schattwald (`zoblen-schattwald`) | Tyrol, Austria | 1 | 4 | part of its levels read 2026-12-24 | done 2026-12-26, `full-checks-zd.md` |
 | 120 | Elatohori (`elatohori`) | Central Macedonia, GR | 1 | 3 | its site answers again, not read yet |  |
 | 121 | Raggal (`raggal`) | Vorarlberg, Austria | 1 | 3 | its site answers again, not read yet |  |
 | 122 | Mamison (`resort-north-ossetia-alania`) | North Ossetia-Alania, RU | 1 | 2 | part of its levels read 2026-12-24 |  |

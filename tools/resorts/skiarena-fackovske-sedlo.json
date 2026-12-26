@@ -47,7 +47,11 @@
  "way_names": {
   "169196229": "Tatrapoma P",
   "320552287": "Tatrapoma F",
-  "320552288": "Tatrapoma P Horská"
+  "320552288": "Tatrapoma P Horská",
+  "331882995": "Zjazdovka P",
+  "331882998": "Zjazdovka F",
+  "331882996": "Zjazdovka F"
  },
- "lift_names_source": "the resort's map with lift names and lengths (skiarena-fackovskesedlo.sk), read 2026-12-24"
+ "lift_names_source": "the resort's map with lift names and lengths (skiarena-fackovskesedlo.sk), read 2026-12-24",
+ "way_names_note": "1 and 2 on the resort's own piste map (www.skiarena-fackovskesedlo.sk), names from its typed list of runs (Vleky a zjazdovky, read 2026-12-26), two readings agree"
 }
