@@ -24,7 +24,7 @@ Not to be touched here, because another session works on them: Marbachegg and Wh
 
 ## Results, North America
 
-All 130 runs gone through on 2026-12-26: 4 come back, 126 stay hidden. "Two readings agree": my reading and a second reader who got the
+All 130 runs gone through on 2026-12-26: 3 come back, 127 stay hidden. "Two readings agree": my reading and a second reader who got the
 map and a plan with lettered lines, without names, levels or my answer, after two named lifts were found on both.
 
 | Mountain | Piece, way | Result and why |
@@ -36,7 +36,7 @@ map and a plan with lettered lines, without names, levels or my answer, after tw
 | Belleayre Mountain Ski Center (`belleayre-mountain-center`) | 9, 1362769401; 11, 1362769405; 13, 1362769410; 15, 1362769412; 23, 1362769408 | the resort's site refuses automated reading, so there is nothing to compare with |
 | Bittersweet (`bittersweet`) | 7, 1252352831 | **BACK**: Thistle Terrain Park, drawn on the map (park M), blue in the snow report; two readings agree |
 | Black Mountain of Maine (`black-mountain-of-maine`) | 14, 863792947; 15, 863826875; 16, 863826876; 22, 773909735 | not drawn on the resort's map |
-| Black River Basin (`black-river-basin`) | 20, 1283812549 | the lower part of Lost Tarn, drawn green, two readings agree; but it ends on the blue River Guide, and with it today's directions send green skiers over up to 89 m of blue (four trips) where they had none. Stays hidden for that |
+| Black River Basin (`black-river-basin`) | 20, 1283812549 | the lower part of Lost Tarn, drawn green, two readings agree; but it ends on the blue River Guide, and with it today's directions send green skiers over up to 89 m of blue (four trips) where they had none. Stays hidden for that; to be tried again with the next directions rule |
 | Bogus Basin Mountain Recreation Area (`bogus-basin-mountain-recreation`) | 9, 1240662334; 81, 1239788716; 85, 1240662333; 91, 1257572594; 108, 1337591800; 126, 1356800544 | the resort's site refuses automated reading, so there is nothing to compare with |
 | Camp Fortune (`camp-fortune`) | 13, 810840496 | not drawn on the 2025 map; woods with signs 'no skiing' |
 | Cascade Mountain (`cascade-mountain`) | 46, 1012592249; 47, 1285374901; 48, 1285374902; 49, 1285374903; 50, 1285374904; 51, 1285374905; 52, 1285374906; 53, 1285374907; 54, 1285374908; 55, 1285374909; 56, 1285374910 | the resort's site refuses automated reading, so there is nothing to compare with |
@@ -57,7 +57,7 @@ map and a plan with lettered lines, without names, levels or my answer, after tw
 | Mount Washington Alpine (`mount-washington-alpine`) | 102, 1562608189 | may be lower Billabong, but the map's line bends towards the lift and this one away from it |
 | Mount Washington Alpine (`mount-washington-alpine`) | 152, 1562608182 | the map ends Crikey about where this begins; the second reader cannot tell |
 | Mount Washington Alpine (`mount-washington-alpine`) | 154, 1562608184 | may be the foot of Boomerang, but the map keeps to the other side of the lift |
-| Mount Washington Alpine (`mount-washington-alpine`) | 178, 1466664366 | **BACK**: Upper Tyee, one black diamond, between Upper Westerley and Eagle down to Berries; two readings agree. The open slope above the drawn line has no line of its own |
+| Mount Washington Alpine (`mount-washington-alpine`) | 178, 1466664366 | Upper Tyee by its place, and two readings agree on its lower part; but the map's line starts in the middle of the slope and meets no run or lift there, and it crosses Berries, while this one starts on King George Highway and ends on Berries. The part that fits would hang in the slope with no way in. Stays hidden |
 | Mt. Baker (`mt-baker`) | 23, 386882330; 27, 386884034; 30, 386884403 | not drawn on the resort's map |
 | Mt. Baker (`mt-baker`) | 31, 386884419; 33, 386884508; 34, 386884581 | outside the boundary on the resort's map |
 | Mt. Hood Meadows (`mt-hood-meadows`) | 82, 1148553040; 133, 1378188226 | the resort's map and list could not be read |
