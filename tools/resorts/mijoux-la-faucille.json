@@ -37,5 +37,23 @@
   "other": 100.0
  },
  "way_tags": {"30731278": {"aerialway:detachable": "yes"}, "30730622": {"aerialway:detachable": "yes"}},
- "way_tags_note": "Valmijoux, Mont-Rond: detachable chairs on the resort's own lift bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=monts-jura&lang=fr, type DETACHABLE_CHAIRLIFT, read 2026-12-25); Mont-Rond is \"TSCD Montrond\" there, a detachable lift with chairs and cabins; no ride time given"
+ "way_tags_note": "Valmijoux, Mont-Rond: detachable chairs on the resort's own lift bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=monts-jura&lang=fr, type DETACHABLE_CHAIRLIFT, read 2026-12-25); Mont-Rond is \"TSCD Montrond\" there, a detachable lift with chairs and cabins; no ride time given",
+ "way_names": {
+  "304601127": "Egravines",
+  "304601136": "Myrtilles",
+  "111358414": "Myrtilles",
+  "1020111672": "Myrtilles"
+ },
+ "way_names_note": "as printed on the resort's own piste map, winter 2023-24 (linked from www.paysdegex-montsjura.com, MONTS JURA Mijoux hiver 2023-2024, read 2026-12-26)",
+ "drop_ways": {
+  "403956662": "Le Lynx: neither the resort's own piste map, winter 2023-24 (linked from www.paysdegex-montsjura.com, MONTS JURA Mijoux hiver 2023-2024, read 2026-12-26) nor the resort's piste bulletin (bulletinv3.lumiplan.pro station monts-jura, read 2026-12-26) has it"
+ },
+ "two_way_lifts": [
+  "30730622"
+ ],
+ "two_way_lifts_note": "the station's winter price list for people on foot sells 'Piéton aller (retour offert)' and 'Descente seule' and names the gondolas ('télécabines') to the paths at Mijoux-La Faucille; Mont-Rond is the one there (www.paysdegex-montsjura.com/station-monts-jura/acheter-son-forfait/tarifs-raquettes-et-pietons/, read 2026-12-26)",
+ "one_way_lifts": [
+  "30731278"
+ ],
+ "one_way_lifts_note": "Valmijoux is a chair, and the resort's price list names only its gondolas for people on foot; nothing there says that people ride down this chair in winter (www.paysdegex-montsjura.com, read 2026-12-26)"
 }

@@ -1,6 +1,6 @@
 {
- "source": "Edsåsdalen's own piste status table (edsasdalen.se), grades mapped to colours",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste map (edsasdalen.se, pistkarta_webb_finale.jpg, read 2026-12-26); and its piste status table",
+ "fetched": "2026-12-26",
  "runs": {
   "Brädsvängen": 0,
   "Dalbacken": 2,
@@ -16,5 +16,7 @@
   "Renlöpan": 4,
   "Solgrytsbacken": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same; no run where the line without a name leaves Hedungsbacken",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (edsasdalen.se, pistkarta_webb_finale.jpg, read 2026-12-26) and the status table; every level is the same. The short second line of Ravinbanan (1593416779) is not drawn there"
 }
