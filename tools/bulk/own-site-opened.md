@@ -366,3 +366,7 @@ Elatohori and Raggal (certificate not valid).
 Osada (nowaosada.pl), Stavtjørn (stavtjornalpin.no), Thaler Höhe (www.thaler-hoehe.de), Les Entremonts (www.entremonts.fr), Zum Zeri (www.zumzeri.net), Solheisen (hemsedal.com). **Only text, a list or part of a map:** Lus-la-Jarjatte
 (www.lesstationsdeladrome.fr), Pontechianale (pontechianalesci.it), Saint Grée (stgree.net), Přemyslov (skipremyslov.cz), Oberholz (infosnow.ch), Rein (www.ahrntal.com), Vernár (www.vernar-studnicky.sk). **Closed to us:** Saint-George
 (www.stgeorge.ch). The infosnow.ch maps of nine more Swiss mountains were opened once each for a rescue number.
+
+**Europe, twelfth group (`full-checks-zg.md`, 2026-12-26): open, maps or lists read:** Saint-Luc - Chandolin and Pizol (infosnow.ch, pizol.com), Bydalsfjällen (www.bydalsfjallen.se), Boí Taüll (pirineu365.cat), Superbagnères
+(www.haute-garonne-montagne.com), Ramundberget (www.ramundberget.se), Schlick 2000 (www.stubai.at), St Johann (www.bergbahnen-stjohann.at), Fellhorn/Kanzelwand (ok-bergbahnen.tramino.de), Kittelfjäll (kittelfjall.com). **Only a list:** See
+(www.kappl-see.com; its map stands on maps.paznaun-ischgl.com, whose robots.txt cannot be read), Métabief (bulletinv3.lumiplan.pro; its interactive map is closed to us).

@@ -2,18 +2,18 @@
  "id": "superbagneres",
  "name": "Superbagnères",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": "resort map (skimap.org)",
-  "url": null,
+  "source": "the operator's own winter map 2026-27 (www.haute-garonne-montagne.com, read 2026-12-26)",
+  "url": "https://www.haute-garonne-montagne.com/luchon-superbagneres-hiver/plan-des-pistes-luchon-superbagneres/",
   "skimap_area": "4410",
   "skimap_map": null,
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "resort map (skimap.org)",
-  "fetched": "2026-12-14"
+  "source": "the operator's own winter map 2026-27 (www.haute-garonne-montagne.com, read 2026-12-26)",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zg.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

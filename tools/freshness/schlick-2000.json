@@ -3,17 +3,17 @@
  "name": "Schlick 2000",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": "resort trail map (skimap.org), printed run list with colours",
-  "url": null,
+  "year": 2000,
+  "source": "the resort's own panorama and list (www.stubai.at, Schlick 2000, read 2026-12-26)",
+  "url": "https://www.stubai.at/skigebiete/schlick2000/schlick-live/geoeffnete-anlagen/",
   "skimap_area": "2542",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "resort trail map (skimap.org), printed run list with colours",
-  "fetched": "2026-12-15"
+  "source": "the resort's own panorama and list (www.stubai.at, Schlick 2000, read 2026-12-26)",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": "at"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zg.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

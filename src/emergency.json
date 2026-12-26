@@ -2315,7 +2315,12 @@
   },
   "galtur": {
    "country": "AT",
-   "checked": "2026-12-13"
+   "phone": "+43 664 88 43 68 36",
+   "tel": "+4366488436836",
+   "label": "Ski patrol",
+   "source": "https://www.galtuer.com/de/reise-planen/service-kontakt",
+   "source_note": "the valley's own service page, read 2026-12-26: Pistenrettung Galtür: +43 664 88 43 68 36",
+   "checked": "2026-12-26"
   },
   "gantrisch-gurnigel": {
    "country": "CH",
@@ -3067,7 +3072,12 @@
   },
   "kappl": {
    "country": "AT",
-   "checked": "2026-12-13"
+   "phone": "+43 5445 6251 135",
+   "tel": "+4354456251135",
+   "label": "Ski patrol",
+   "source": "https://www.kappl-see.com/de/reise-planen/service-kontakt",
+   "source_note": "the valley's own service page, read 2026-12-26: Pistenrettung Kappl: +43 5445 6251 135",
+   "checked": "2026-12-26"
   },
   "kaprun-kitzsteinhorn-maiskogel": {
    "country": "AT",
@@ -3847,7 +3857,12 @@
   },
   "metabief-mont-d-or": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 3 81 49 28 97",
+   "tel": "+33381492897",
+   "label": "Ski patrol",
+   "source": "https://www.station-metabief.com/fr/page/securite",
+   "source_note": "the resort's own safety page, read 2026-12-26: vous pouvez contacter notre service des pistes au 03 81 49 28 97",
+   "checked": "2026-12-26"
   },
   "mijanes-donezan": {
    "country": "FR",
@@ -5428,7 +5443,12 @@
   },
   "see": {
    "country": "AT",
-   "checked": "2026-12-13"
+   "phone": "+43 5441 8288 22",
+   "tel": "+435441828822",
+   "label": "Ski patrol",
+   "source": "https://www.kappl-see.com/de/reise-planen/service-kontakt",
+   "source_note": "the valley's own service page, read 2026-12-26: Pistenrettung See: +43 5441 8288 22",
+   "checked": "2026-12-26"
   },
   "selwyn-snow": {
    "country": "AU",
@@ -5572,7 +5592,13 @@
   },
   "silvretta-arena-ischgl-samnaun": {
    "country": "AT",
-   "checked": "2026-11-24"
+   "phone": "+43 5444 606600",
+   "tel": "+435444606600",
+   "label": "Ski patrol",
+   "source": "https://www.galtuer.com/de/reise-planen/service-kontakt",
+   "source_note": "the Paznaun valley's service page, read 2026-12-26: Pistenrettung Ischgl: +43 5444 606600",
+   "note": "The number of the Ischgl side.",
+   "checked": "2026-12-26"
   },
   "sinaia": {
    "country": "RO",
@@ -6147,7 +6173,13 @@
   },
   "superbagneres": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 6 07 72 59 64",
+   "tel": "+33607725964",
+   "label": "First-aid post",
+   "source": "https://www.haute-garonne-montagne.com/luchon-superbagneres-hiver/plan-des-pistes-luchon-superbagneres/",
+   "source_note": "the operator's own winter map 2026-27, read 2026-12-26: Poste de secours +33(0)6.07.72.59.64 En dehors des pistes du domaine 112",
+   "note": "Off the runs the resort says to call 112.",
+   "checked": "2026-12-26"
   },
   "sureanu": {
    "country": "RO",

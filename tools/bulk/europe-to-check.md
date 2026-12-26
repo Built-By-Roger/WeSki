@@ -12,6 +12,8 @@ current map or run list. A mountain that is only named in a list of claims, or h
 
 Of the first 146: **87** are done, **18** could only be done in part, **40** are not possible, **1** waits for the owner, **0** are still to do.
 
+Of the 303 after them: **10** are done, **2** could only be done in part, **0** are not possible, **291** are still to do.
+
 This file is the reference: a mountain gets its result in the last column.
 
 ## Left out (98)
@@ -178,21 +180,21 @@ This file is the reference: a mountain gets its result in the last column.
 
 | # | Mountain | Region | Runs | Lifts | Note | Result |
 | --- | --- | --- | --- | --- | --- | --- |
-| 147 | Saint-Luc - Chandolin (`saint-luc-chandolin`) | Valais, Switzerland | 44 | 16 |  |  |
-| 148 | Bydalsfjällen (`bydalsfjallen`) | Jamtland, Sweden | 44 | 13 |  |  |
-| 149 | Boí Taüll (`boi-taull`) | Lleida, Spain | 41 | 9 |  |  |
-| 150 | Pizol (`pizol`) | St. Gallen, Switzerland | 39 | 14 |  |  |
-| 151 | Superbagnères (`superbagneres`) | Haute-Garonne, France | 37 | 14 |  |  |
-| 152 | Ramundberget (`ramundberget`) | Jamtland, Sweden | 36 | 10 |  |  |
+| 147 | Saint-Luc - Chandolin (`saint-luc-chandolin`) | Valais, Switzerland | 44 | 16 |  | done 2026-12-26, `full-checks-zg.md` |
+| 148 | Bydalsfjällen (`bydalsfjallen`) | Jamtland, Sweden | 44 | 13 |  | done 2026-12-26, `full-checks-zg.md` |
+| 149 | Boí Taüll (`boi-taull`) | Lleida, Spain | 41 | 9 |  | done 2026-12-26, `full-checks-zg.md` |
+| 150 | Pizol (`pizol`) | St. Gallen, Switzerland | 39 | 14 |  | done 2026-12-26, `full-checks-zg.md` |
+| 151 | Superbagnères (`superbagneres`) | Haute-Garonne, France | 37 | 14 |  | done 2026-12-26, `full-checks-zg.md` |
+| 152 | Ramundberget (`ramundberget`) | Jamtland, Sweden | 36 | 10 |  | done 2026-12-26, `full-checks-zg.md` |
 | 153 | Font-Romeu Pyrénées 2000, Font-Romeu (`font-romeu-pyrenees-2000-font-romeu`) | Pyrénées-Orientales, France | 35 | 25 |  |  |
 | 154 | La Bresse - Hohneck (`la-bresse-hohneck`) | Vosges, France | 34 | 15 |  |  |
 | 155 | L'Alpe du Grand Serre (`l-alpe-du-grand-serre`) | Isère, France | 34 | 14 |  |  |
-| 156 | Schlick 2000 (`schlick-2000`) | Tyrol, Austria | 34 | 14 |  |  |
-| 157 | St Johann in Tirol (`st-johann-in-tirol`) | Tyrol, Austria | 34 | 13 |  |  |
-| 158 | See (`see`) | Tyrol, Austria | 34 | 10 |  |  |
-| 159 | Skigebiet Fellhorn/Kanzelwand (`fellhorn-kanzelwand`) | Bavaria, Germany | 32 | 12 |  |  |
-| 160 | Metabief - Mont d'or (`metabief-mont-d-or`) | Doubs, France | 32 | 12 |  |  |
-| 161 | Kittelfjäll (`kittelfjall`) | Vasterbotten County, Sweden | 32 | 5 |  |  |
+| 156 | Schlick 2000 (`schlick-2000`) | Tyrol, Austria | 34 | 14 |  | done 2026-12-26, `full-checks-zg.md` |
+| 157 | St Johann in Tirol (`st-johann-in-tirol`) | Tyrol, Austria | 34 | 13 |  | done 2026-12-26, `full-checks-zg.md` |
+| 158 | See (`see`) | Tyrol, Austria | 34 | 10 |  | partly 2026-12-26, `full-checks-zg.md` |
+| 159 | Skigebiet Fellhorn/Kanzelwand (`fellhorn-kanzelwand`) | Bavaria, Germany | 32 | 12 |  | done 2026-12-26, `full-checks-zg.md` |
+| 160 | Metabief - Mont d'or (`metabief-mont-d-or`) | Doubs, France | 32 | 12 |  | partly 2026-12-26, `full-checks-zg.md` |
+| 161 | Kittelfjäll (`kittelfjall`) | Vasterbotten County, Sweden | 32 | 5 |  | done 2026-12-26, `full-checks-zg.md` |
 | 162 | La Norma (`la-norma`) | Savoie, France | 31 | 15 |  |  |
 | 163 | Idre Himmelfjäll (`idre-himmelfjall`) | Dalarna, Sweden | 31 | 13 |  |  |
 | 164 | Bürchen - Törbel (`burchen-torbel`) | Valais, Switzerland | 31 | 7 |  |  |
