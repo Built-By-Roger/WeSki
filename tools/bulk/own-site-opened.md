@@ -418,3 +418,6 @@ Ancelle (ancelleski.fr), Steibis (www.huendle-imberg.de), Valčianska dolina (ww
 
 **Europe, twenty-fifth group (`full-checks-zt.md`, 2026-12-26): open, maps or lists read:** Šachty (www.skisachty.cz, crawl-delay 3), Antagnod (monterosaski.eu), Serlesbahnen (www.stubai.at), Harghita (harghitaski.ro), Trafoi (www.vinschgau.net), Kreischberg (www.kreischberg.at),
 Golm (www.golm.at), Horní Domky - Lysá hora (rokytnice.nhr.cz; the rescue number on www.horskasluzba.cz), Biberwier (www.bergbahnen-langes.at), Kiental (www.kiental-sesselbahn.ch), Fendels (www.kaunertaler-gletscher.at), Opalisko (skiopalisko.sk).
+
+**Europe, twenty-sixth group (`full-checks-zu.md`, 2026-12-26): open, maps or lists read:** Karpacz (karpaczskiarena.pl), Pelion (pelionskicentre.gr), Galtür (www.galtuer.com, list only), Reith (www.skijuwel.com, list only), Gerlosstein (www.zillertalarena.com), Sjusjøen (sjusjoenskisenter.no),
+Eben (www.eben.at), Kranjska Gora (www.ski-kranjska-gora.com), Krasnoye Ozero (krasnoeozero.ru, intermap.krasnoeozero.ru), Brunni-Haggenegg (www.brunnialpthal.ch), Col de Marcieu (col-marcieu.com), Strážné (www.strazne.eu; the rescue number on www.horskasluzba.cz).
