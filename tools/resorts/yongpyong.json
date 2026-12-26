@@ -77,7 +77,7 @@
    "aerialway:occupancy": "8"
   }
  },
- "way_tags_note": "the resort's table of its 14 lifts and cable car (www.yongpyong.co.kr/kor/skiNboard/introduce.do, 리프트 및 발왕산 관광케이블카 제원) gives seats and marks Gold, Red, Mega Green, Green and Rainbow with 고속 (high speed); read 2026-12-26",
+ "way_tags_note": "the resort's table of its 14 lifts and cable car (www.yongpyong.co.kr/kor/skiNboard/introduce.do, 리프트 및 발왕산 관광케이블카 제원) gives seats and marks Gold, Red, Mega Green, Green and Rainbow with 고속 (high speed); read 2026-12-26. The resort gives no ride times that we used: 5 m/s is our standard speed for such chairs and the minutes are calculated by us. One trip, top of Yellow to top of Red, now crosses the foot of the Red slope (8 m above the level for a beginner, 58 m for a blue skier, 9 to 7 minutes); the terrain there is 30 m Copernicus, so how flat it is was not measured finely",
  "way_names_note": "1562973111: the lift between Pink and New Yellow on the resort's lift map; the table gives Yellow 496 m, Pink 630 m, New Yellow 348 m, ours is 490 m; read 2026-12-26",
  "area_name": "용평리조트",
  "area_buffer": 300,
