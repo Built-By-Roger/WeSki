@@ -47,5 +47,9 @@
  ],
  "isolated_notes": {
   "Telescaun Baloo": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "way_names": {
+  "307502144": "Platoul Soarelui"
+ },
+ "way_names_note": "the resort's own list (skistraja.ro, read 2026-12-26) has one run of this name; OpenStreetMap has it in English"
 }

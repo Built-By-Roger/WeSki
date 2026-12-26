@@ -409,3 +409,6 @@ Schwarzsee (kaisereggbahnen-schwarzsee.ch), Fjätervålen (fjatervalen.se), Macu
 
 **Europe, twenty-second group (`full-checks-zq.md`, 2026-12-26): open, maps or lists read:** Mont Serein (capventouxexperiences.com), Karlov (www.skikarlov.cz), Engstingen (www.skilift-engstingen.de), Martinské Hole (www.martinky.com), Paseky (www.skipaseky.cz), Bachledova dolina (bachledka.sk), Liepkalnis (liepkalnis.lt),
 Geißkopf (geisskopf.de), Schetteregg (www.schetteregg.at), Rangger Köpfl (www.rangger-koepfl.at), San Vito (www.skiareasanvito.com), Anilio (www.aniliopark.gr), Himos (himos.fi), Rucaski (rucaski.com).
+
+**Europe, twenty-third group (`full-checks-zr.md`, 2026-12-26): open, maps or lists read:** Vigo di Fassa (www.fassa.com), Tanvaldský Špičák (www.skijizerky.cz and intmap.holidayinfo.cz), Nesfjellet (nesfjellet.no), Didveli (mta.ski), Muntele Mic (weski.ro), Malinô Brdo (skipark.sk), Straja (skistraja.ro),
+Goulier-Neige (www.goulier-neige.fr), Les Pléiades (www.lespleiades.ch), Wiriehorn (www.wiriehorn.ch), Les Paccots (www.station-les-paccots.ch), Brusson (monterosaski.eu), Šumavský Špičák (lyzovani.spicak.cz and intmap.holidayinfo.cz). Refused by robots.txt: Czarna Góra (czarnagora.pl).

@@ -173,5 +173,7 @@
  "way_levels": {
   "1476597708": 3
  },
- "way_levels_note": "2026-12-24 (#651): Panorama 1. OpenStreetMap rates it expert and the live map has it at level 3. The resort's colours end at black, so its black does not say the run is easier: the harder level stays, the colour is the resort's"
+ "way_levels_note": "2026-12-24 (#651): Panorama 1. OpenStreetMap rates it expert and the live map has it at level 3. The resort's colours end at black, so its black does not say the run is easier: the harder level stays, the colour is the resort's",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 442469243 is Didveli 1 and 1253645536 the upper Ski Cross, sure. At the Half Pipe lift the two readings differ: 1349484636 (right of the lift) is Half Pipe 2, blue, or the top of Half Pipe 1, green. It stays blue without a name, and 1079519899 stays as it was. 1253645542 is perhaps Oto (red) and keeps no name",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the operator's run list and interactive map (mta.ski, read 2026-12-26); every level is the same or harder on ours. Not on ours: Lado, Tsakadze (black), the lower Ski Cross, the short second Panorama 2, Toboggan and the Panorama funicular. Only the general number 112 is given"
 }
