@@ -1,6 +1,6 @@
 {
- "source": "the resort's own piste map, hemsedal.com, read 2026-12-24; robots.txt open",
- "fetched": "2026-12-24",
+ "source": "the resort's own piste map (hemsedal.com, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "scheme": "colour",
  "partial": "605718584 (3 Holstein, black and then red) and 605718587 (4 Kvittingane, black) are black on the map and keep the harder level they have (ski route). 605718581 is part of the green run 6 on the map and a blue guess on ours; it keeps the blue. Four short links (605718578, 605718579, 605718580, 1154634949) are not drawn. Run 5, green, at the Barneheisen is missing on ours",
  "runs": {},
@@ -13,5 +13,7 @@
   "605718590": 1
  },
  "way_ratings_note": "read by place on a true plan by two readers, the second blind. 605718583 = 2; 605718585 = 3; 605718586 = 1; 605718588 = 1; 605718589 = 6; 605718590 = 2",
- "changes": []
+ "changes": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 1, 2, 3, 4 and 6 placed the same way; 3 (upper part) and 4 are black",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (hemsedal.com, read 2026-12-26); every level is the same or harder on ours. Not on ours: 5 at the children's lift (green). No rescue number is printed"
 }

@@ -669,7 +669,13 @@
   },
   "adelboden-lenk": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 33 673 70 99",
+   "tel": "+41336737099",
+   "label": "Ski patrol",
+   "source": "https://infosnow.ch/~apgmontagne/?id=62&tab=map-wi",
+   "source_note": "the resort's own piste map, read 2026-12-26: SOS 033 673 70 99 at Chuenisbärgli, Geils and Sillerenbühl, SOS 033 736 30 63 at Metschstand",
+   "note": "On the Lenk side, at Metschstand, the number is +41 33 736 30 63.",
+   "checked": "2026-12-26"
   },
   "adelboden-tschentenalp": {
    "country": "CH",
@@ -1830,7 +1836,12 @@
   },
   "corvatsch-furtschellas": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 81 838 73 63",
+   "tel": "+41818387363",
+   "label": "Ski patrol",
+   "source": "https://infosnow.ch/~apgmontagne/?id=42&tab=map-wi",
+   "source_note": "the resort's own piste map, read 2026-12-26: the SOS signs carry the text SOS: +41 81 838 73 63",
+   "checked": "2026-12-26"
   },
   "courchevel-meribel": {
    "country": "FR",
@@ -2070,7 +2081,13 @@
   },
   "elsigenalp": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 33 671 33 33",
+   "tel": "+41336713333",
+   "label": "Ski patrol",
+   "source": "https://infosnow.ch/~apgmontagne/?id=62&tab=map-wi",
+   "source_note": "the resort's own piste map, read 2026-12-26: SOS 033 671 33 33 at Elsigenalp, SOS 033 671 44 34 at Höchst, the foot of the lift Metschalp",
+   "note": "At Höchst and Metsch the number is +41 33 671 44 34.",
+   "checked": "2026-12-26"
   },
   "elysian-gangchon": {
    "country": "KR",
@@ -3506,7 +3523,13 @@
   },
   "les-entremonts": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 4 79 65 84 72",
+   "tel": "+33479658472",
+   "label": "First-aid post Le Mollard",
+   "source": "https://www.entremonts.fr/domaine-skiable/plan-des-pistes/",
+   "source_note": "the resort's own piste plan, read 2026-12-26: Poste de secours / Secours 04 79 65 84 72",
+   "note": "Printed on the piste plan for the first-aid post at Le Mollard.",
+   "checked": "2026-12-26"
   },
   "les-grands-montets": {
    "country": "FR",
@@ -4724,8 +4747,13 @@
   },
   "pizol": {
    "country": "CH",
-   "note": "The resort asks guests to alert its slope rescue through the free EchoSOS app.",
-   "checked": "2026-11-23"
+   "phone": "+41 81 300 48 28",
+   "tel": "+41813004828",
+   "label": "Ski patrol",
+   "source": "https://infosnow.ch/~apgmontagne/?id=47&tab=map-wi",
+   "source_note": "the resort's own piste map, read 2026-12-26: SOS +41 (0)81 300 48 28, ausserhalb Betriebszeiten: Nr. 144",
+   "note": "During operating hours; outside them the resort says to call 144. The slope rescue can also be alerted through the free EchoSOS app.",
+   "checked": "2026-12-26"
   },
   "planai-hochwurzen": {
    "country": "AT",

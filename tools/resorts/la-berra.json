@@ -41,7 +41,9 @@
   "1024510785": "Allières",
   "783605090": "Espace débutant",
   "522878449": "Gîte des Communs",
-  "522878450": "Piste course"
+  "522878450": "Piste course",
+  "522878447": "Plan des Gouilles",
+  "51571503": "La Tchaka"
  },
  "split_ways": {
   "315159506": [
@@ -49,32 +51,32 @@
     7.175627,
     46.670753
    ],
-   "",
-   ""
+   "Petite Berra",
+   "Gîte des Communs"
   ],
   "20315159506": [
    [
     7.169532,
     46.673617
    ],
-   "",
-   ""
+   "Gîte des Communs",
+   "Plan des Gouilles"
   ],
   "40315159506": [
    [
     7.16468,
     46.679739
    ],
-   "",
-   ""
+   "Plan des Gouilles",
+   "Les Pointes"
   ],
   "315073951": [
    [
     7.1678,
     46.682788
    ],
-   "",
-   ""
+   "La Gormanda",
+   "Le Brand"
   ],
   "522878449": [
    [
@@ -84,5 +86,6 @@
    "Allières",
    "Gîte des Communs"
   ]
- }
+ },
+ "way_names_note": "names on the resort's own piste panorama and list (infosnow.ch/~apgmontagne/?id=213&tab=map-wi, list of 2026-12-26, read 2026-12-26), two readings agree"
 }

@@ -1,6 +1,6 @@
 {
- "source": "Charmey piste report on infosnow.ch (typed list xid=247 and panorama ?id=247&tab=map-wi, 2026-12-15): piste number, name and colour icon; five unnamed runs placed on the panorama and named in the config",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste panorama and list (infosnow.ch/~apgmontagne/?id=247&tab=map-wi, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Banderettes": 1,
   "Chalet Neuf": 2,
@@ -8,5 +8,26 @@
   "Nouvelle Bleue": 1,
   "Village": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "522861237": 4
+ },
+ "changes": [
+  {
+   "run": "12 Itinéraire-Freeride",
+   "way": 522861237,
+   "from": 3,
+   "to": 4,
+   "source": "the resort's own piste panorama and list (infosnow.ch/~apgmontagne/?id=247&tab=map-wi, read 2026-12-26): 12, yellow, Itinéraire-Freeride",
+   "date": "2026-12-26",
+   "method": "map, by number and place, both readers; made harder",
+   "second_read": {
+    "to": 4,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 9, 1, 8, 4 (the upper part), 6 or 7 and 12 placed the same way; 12 is yellow, the freeride itinerary; the hidden 522861231 is perhaps 11, not sure; the last part of 315073447 is the red 4 or the blue 6",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste panorama and list (infosnow.ch/~apgmontagne/?id=247&tab=map-wi, read 2026-12-26); every level is the same but 12. 522861231 (hidden) is perhaps 11 Via Tissineva, red; its way back, 10 Variante à Grand, is missing on ours, so both wait. Also not on ours: 2 Banderettes, 5 Fenil (black) and the blue 7. No rescue number is printed"
 }
