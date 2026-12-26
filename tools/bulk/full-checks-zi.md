@@ -15,7 +15,7 @@ Where a run was to change or be hidden, or a lift renamed or hidden, a second re
 | Roc d'Enfer (`roc-d-enfer`) | three red pieces the resort does not show; nine without its name | 1081722240, 288894865 and 818692406 are hidden; Le Grand Souvroz has its name; every level is the same; the rescue number | row 1345 |
 | Corvatsch-Furtschellas (`corvatsch-furtschellas`) | two pieces the resort does not show | 158374688 and 55888125 are hidden; the end of 20 is Muntanella; every level is the same or harder | row 1346 |
 | Ordino-Arcalis (`ordino-arcalis`) | the way from La Basera to the base was red | it is green, through Els Planells and El Pont (EASIER); Creussans, Feixans and Els Marrecs have their names; the ski route 52099062 is hidden | row 1347 |
-| Glencoe Mountain (`glencoe-mountain`) | three pieces the resort does not show; the Rannoch chair was two-way | 847122056, 23016354 and 23016355 are hidden; the Rannoch chair goes up only; every level is the same or harder | row 1348 |
+| Glencoe Mountain (`glencoe-mountain`) | three pieces the resort does not show; the Rannoch chair was two-way | 23016354 and 23016355 are hidden; 847122056 stays shown as a guess (see below); the Rannoch chair goes up only; every level is the same or harder | row 1348 |
 | Hovden Alpinsenter (`hovden-alpinsenter`) | a lift the resort does not have; two lifts with other names | Vestheisen is hidden; T-trekket and Hovdenut-trekket; four runs have their names; every level is the same or harder | row 1349 |
 | La Norma (`la-norma`) | six ski routes the resort does not show | they are hidden; Stade Fontaine, Fontaine aux oiseaux and Route de la Repose have their names; every level is the same or harder | row 1328 |
 
@@ -36,6 +36,8 @@ What it means at Roc d'Enfer: without the loop below Graydon a green skier who h
 What it means at Hovden: only trips that start or end at the hidden Vestheisen lift change; between the lifts the resort has, nothing does.
 
 At Glencoe the Rannoch chair goes up only: the resort's page offers the way back down for the chair from the car park only. No trip changes.
+
+Corrected later on 2026-12-26: the first Glencoe copy also hid 847122056 (Sunset - Route to Black Run). That is the only way onto the black itinerary run 847122048, which the resort's map has, so the copy lost that run. The controller found it before the copy went live. 847122056 is shown again, red as before, with a guess mark. The count had missed it because only the trips between lifts were compared; `tools/check_lost_runs.mjs` was then run over all 50 maps corrected in groups seven to fourteen and found no other.
 
 Rescue numbers, read on 2026-12-26 (UTC), each printed on the resort's own plan:
 

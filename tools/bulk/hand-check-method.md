@@ -142,7 +142,7 @@ question+="..."`, and in the row. Never make a rating easier, and never hide a n
     Then compare with the copy skiers have now, also after a correction of a live copy and before sending any copy on:
     `node tools/check_lost_runs.mjs <folder of the live map> <folder of the new map>` (each with `resort.json`,
     `graph.json` when the graph is not inside, and `terrain.bin`). It lists every run whose top could be reached from the
-    lifts before and cannot now, by level and uphill setting. The trips between lifts can all work and a run still be cut
+    lifts before and cannot now, and every run whose foot led to a lift and does not now, by level and uphill setting. The trips between lifts can all work and a run still be cut
     off (Sasquatch Mountain, 2026-12-23). A lost run needs its real way, or a word to the controller why it is right.
     When a ride time, a join, a level or a line changed, compare the trips too:
     `node tools/compare_trips.mjs <folder of the live map> <folder of the new map>`, and once more with
