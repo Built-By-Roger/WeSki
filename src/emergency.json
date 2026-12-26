@@ -4538,7 +4538,12 @@
   },
   "norefjell": {
    "country": "NO",
-   "checked": "2026-12-13"
+   "phone": "+47 32 15 01 00",
+   "tel": "+4732150100",
+   "label": "Ski patrol",
+   "source": "https://www.norefjell.com/skibakker",
+   "source_note": "the resort's own page, read 2026-12-26 22:42 UTC: Trenger du skipatrulje? Kontakt +47 32 15 01 00",
+   "checked": "2026-12-26"
   },
   "norn-minakami": {
    "country": "JP",

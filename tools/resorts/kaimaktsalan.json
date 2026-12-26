@@ -43,5 +43,34 @@
  "isolated_notes": {
   "Meterizi": "rule: not joined to the rest of the lifts on the map",
   "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "split_ways_note": "294873841 is 4 until 2 joins it, then 9; 294873842 is K2 until 5 joins it, then 5; two readings, the second blind, agree",
+ "way_names": {
+  "294873848": "2",
+  "294873852": "10",
+  "294873845": "5",
+  "294873846": "6",
+  "294873844": "K1",
+  "294873847": "R1",
+  "294873850": "M1"
+ },
+ "way_names_note": "on the resort's own map and table (kaimaktsalan.gr, XKB-Map-2025.jpg and genikes-plirofories/pistes, read 2026-12-26); two readings, the second blind, agree",
+ "split_ways": {
+  "294873841": [
+   [
+    21.803668,
+    40.916935
+   ],
+   "4",
+   "9"
+  ],
+  "294873842": [
+   [
+    21.798554,
+    40.929415
+   ],
+   "K2",
+   "5"
+  ]
  }
 }

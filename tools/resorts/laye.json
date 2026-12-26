@@ -38,5 +38,15 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "277407154": "1",
+  "277407157": "3",
+  "277407155": "4",
+  "277407146": "5",
+  "318060519": "6",
+  "241752108": "7",
+  "277407143": "8"
+ },
+ "way_names_note": "on the piste map of the resort's ticket site (www.champsaur3gliss.com, plan-laye-sans-legende.jpg, read 2026-12-26), which gives numbers and no names; two readings, the second blind, agree"
 }

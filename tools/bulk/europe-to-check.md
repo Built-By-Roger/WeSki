@@ -12,7 +12,7 @@ current map or run list. A mountain that is only named in a list of claims, or h
 
 Of the first 146: **87** are done, **18** could only be done in part, **40** are not possible, **1** waits for the owner, **0** are still to do.
 
-Of the 303 after them: **182** are done, **7** could only be done in part, **3** are not possible, **111** are still to do.
+Of the 303 after them: **194** are done, **7** could only be done in part, **3** are not possible, **99** are still to do.
 
 This file is the reference: a mountain gets its result in the last column.
 
@@ -437,24 +437,24 @@ This file is the reference: a mountain gets its result in the last column.
 | 401 | Brunni-Haggenegg (`brunni-haggenegg`) | Schwyz, Switzerland | 3 | 5 |  | done 2026-12-26, `full-checks-zu.md` |
 | 402 | Col de Marcieu (`col-de-marcieu`) | Isère, France | 3 | 3 |  | done 2026-12-26, `full-checks-zu.md` |
 | 403 | Winterwelt Rehefeld (`winterwelt-rehefeld`) | Saxony, Germany | 3 | 2 |  |  |
-| 404 | Brunnalm / St. Jakob (`brunnalm-st-jakob`) | Tyrol, Austria | 2 | 7 |  |  |
-| 405 | Nesselwang - Alpspitzbahnen (`nesselwang-alpspitzbahnen`) | Bavaria, Germany | 2 | 7 |  |  |
-| 406 | Kaimaktsalan (`kaimaktsalan`) | Central Macedonia, GR | 2 | 6 |  |  |
+| 404 | Brunnalm / St. Jakob (`brunnalm-st-jakob`) | Tyrol, Austria | 2 | 7 |  | done 2026-12-26, `full-checks-zv.md` |
+| 405 | Nesselwang - Alpspitzbahnen (`nesselwang-alpspitzbahnen`) | Bavaria, Germany | 2 | 7 |  | done 2026-12-26, `full-checks-zv.md` |
+| 406 | Kaimaktsalan (`kaimaktsalan`) | Central Macedonia, GR | 2 | 6 |  | done 2026-12-26, `full-checks-zv.md` |
 | 407 | Skiareál Strážné (`skiareal-strazne`) | Hradec Králové, Czechia | 2 | 6 |  | done 2026-12-26, `full-checks-zu.md` |
 | 408 | Grächen (`grachen`) | Valais, Switzerland | 1 | 15 |  |  |
 | 409 | Hochkössen - Unterberghorn (`hochkossen-unterberghorn`) | Tyrol, Austria | 1 | 9 |  |  |
-| 410 | Laye (`laye`) | Hautes-Alpes, France | 1 | 7 |  |  |
+| 410 | Laye (`laye`) | Hautes-Alpes, France | 1 | 7 |  | done 2026-12-26, `full-checks-zv.md` |
 | 411 | Røldal Skisenter (`rldal-skisenter`) | Vestland, Norway | 1 | 6 |  |  |
 | 412 | Wispile – Gstaad (`wispile-gstaad`) | Bern, Switzerland | 1 | 5 |  |  |
-| 413 | Hohwald Beatenberg (`hohwald-beatenberg`) | Bern, Switzerland | 1 | 3 |  |  |
+| 413 | Hohwald Beatenberg (`hohwald-beatenberg`) | Bern, Switzerland | 1 | 3 |  | done 2026-12-26, `full-checks-zv.md` |
 | 414 | Kristberg-Silbertal (`kristberg-silbertal`) | Vorarlberg, Austria | 1 | 3 |  |  |
-| 415 | Norefjell (`norefjell`) | Viken, Norway | 0 | 15 |  |  |
-| 416 | Bugnenets-Savagnières (`bugnenets-savagnieres`) | Neuchatel, Switzerland | 0 | 10 |  |  |
-| 417 | Weißsee Gletscherwelt (`weisee-gletscherwelt`) | Salzburg, Austria | 0 | 9 |  |  |
-| 418 | Iso-Syote (`iso-syote`) | Northern Ostrobothnia, Finland | 0 | 8 |  |  |
-| 419 | Familienparadies Kranzberg (`familienparadies-kranzberg`) | Bavaria, Germany | 0 | 7 |  |  |
-| 420 | Strandafjellet skisenter (`strandafjellet-skisenter`) | Møre and Romsdal, Norway | 0 | 7 |  |  |
-| 421 | Štrbské Pleso (`strbske-pleso`) | Presov, Slovakia | 0 | 7 |  |  |
+| 415 | Norefjell (`norefjell`) | Viken, Norway | 0 | 15 |  | done 2026-12-26, `full-checks-zv.md` |
+| 416 | Bugnenets-Savagnières (`bugnenets-savagnieres`) | Neuchatel, Switzerland | 0 | 10 |  | done 2026-12-26, `full-checks-zv.md` |
+| 417 | Weißsee Gletscherwelt (`weisee-gletscherwelt`) | Salzburg, Austria | 0 | 9 |  | done 2026-12-26, `full-checks-zv.md` |
+| 418 | Iso-Syote (`iso-syote`) | Northern Ostrobothnia, Finland | 0 | 8 |  | done 2026-12-26, `full-checks-zv.md` |
+| 419 | Familienparadies Kranzberg (`familienparadies-kranzberg`) | Bavaria, Germany | 0 | 7 |  | done 2026-12-26, `full-checks-zv.md` |
+| 420 | Strandafjellet skisenter (`strandafjellet-skisenter`) | Møre and Romsdal, Norway | 0 | 7 |  | done 2026-12-26, `full-checks-zv.md` |
+| 421 | Štrbské Pleso (`strbske-pleso`) | Presov, Slovakia | 0 | 7 |  | done 2026-12-26, `full-checks-zv.md` |
 | 422 | Bánkút síklub (`bankut-siklub`) | Borsod-Abauj Zemplen, HU | 0 | 6 |  |  |
 | 423 | Cieńków (`cienkow`) | Silesian Voivodeship, Poland | 0 | 6 |  |  |
 | 424 | Harpefossen skisenter (`harpefossen-skisenter`) | Vestland, Norway | 0 | 6 |  |  |

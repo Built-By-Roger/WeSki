@@ -421,3 +421,6 @@ Golm (www.golm.at), Horní Domky - Lysá hora (rokytnice.nhr.cz; the rescue numb
 
 **Europe, twenty-sixth group (`full-checks-zu.md`, 2026-12-26): open, maps or lists read:** Karpacz (karpaczskiarena.pl), Pelion (pelionskicentre.gr), Galtür (www.galtuer.com, list only), Reith (www.skijuwel.com, list only), Gerlosstein (www.zillertalarena.com), Sjusjøen (sjusjoenskisenter.no),
 Eben (www.eben.at), Kranjska Gora (www.ski-kranjska-gora.com), Krasnoye Ozero (krasnoeozero.ru, intermap.krasnoeozero.ru), Brunni-Haggenegg (www.brunnialpthal.ch), Col de Marcieu (col-marcieu.com), Strážné (www.strazne.eu; the rescue number on www.horskasluzba.cz).
+
+**Europe, twenty-seventh group (`full-checks-zv.md`, 2026-12-26): open, maps or lists read:** St. Jakob (www.stjakob-ski.at), Nesselwang (www.nesselwang.de), Kaimaktsalan (kaimaktsalan.gr), Laye (www.champsaur3gliss.com), Norefjell (www.norefjell.com),
+Bugnenets-Savagnières (www.chasseral-snow.ch), Hohwald (www.interlaken.swiss), Weißsee (www.gletscherwelt-weissee.at), Iso-Syöte (www.isosyote.fi, www.panoraama.com), Kranzberg (www.familienparadies-kranzberg.de), Strandafjellet (www.strandafjellet.no), Štrbské Pleso (www.vt.sk).
