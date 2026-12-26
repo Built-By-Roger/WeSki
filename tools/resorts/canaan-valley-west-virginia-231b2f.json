@@ -43,5 +43,25 @@
  },
  "drop_ways": {
   "1237430302": "Meadows 2, a second line of Meadow 2 (651084687); the resort has one Meadow 2 (join review 2026-12-23, not rebuilt yet: check its joins at the rebuild)"
+ },
+ "way_names": {
+  "1031681121": "Canaan Spruce Run",
+  "1031681122": "Canaan Spruce Run",
+  "828543822": "Lower Valley Vista",
+  "1111908981": "Ramble Outback",
+  "1111908979": "Glades 3",
+  "1112161827": "Glades 3"
+ },
+ "way_names_note": "as printed on the resort's own trail map 2026 (canaanresort.com, 2026-Canaan-Valley-Trail-Map-Final-2.pdf), read again 2026-12-26, two readings",
+ "split_ways_note": "Canaan Spruce Run (blue) goes on along the ridge to the start of Dark Side of the Moon, Meadow 1 (black) begins there: the resort's own trail map 2026 (canaanresort.com, 2026-Canaan-Valley-Trail-Map-Final-2.pdf), read again 2026-12-26, two readings",
+ "split_ways": {
+  "651084686": [
+   [
+    -79.438389,
+    39.001832
+   ],
+   "Canaan Spruce Run",
+   "Meadow 1"
+  ]
  }
 }

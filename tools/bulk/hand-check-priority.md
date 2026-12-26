@@ -1391,7 +1391,7 @@ Claimed 2026-12-24 (aerial, #809, branch `claude/jackson-hole-check`): Jackson H
 ## Full hand checks outside the two lists: the first 30 (2026-12-25, #837)
 
 Claimed by aerial. Live mountains that are in neither typed-list table above and not in #836, by the order below and then by size, North America
-first (rows 16 to 30: `full-checks-b.md`; the next twelve: `full-checks-c.md`; the twelve after those: `full-checks-d.md`; a third twelve: `full-checks-e.md`; a fourth: `full-checks-f.md`; a fifth: `full-checks-g.md`; a sixth: `full-checks-h.md`; a seventh: `full-checks-i.md`; an eighth: `full-checks-j.md`; a ninth: `full-checks-k.md`; a tenth: `full-checks-l.md`; an eleventh: `full-checks-m.md`; a twelfth: `full-checks-n.md`). Left out: Epic resorts and others whose sites refuse us, Wolf Creek and Powder Mountain (ne1), and mountains checked again since 23 December.
+first (rows 16 to 30: `full-checks-b.md`; the next twelve: `full-checks-c.md`; the twelve after those: `full-checks-d.md`; a third twelve: `full-checks-e.md`; a fourth: `full-checks-f.md`; a fifth: `full-checks-g.md`; a sixth: `full-checks-h.md`; a seventh: `full-checks-i.md`; an eighth: `full-checks-j.md`; a ninth: `full-checks-k.md`; a tenth: `full-checks-l.md`; an eleventh: `full-checks-m.md`; a twelfth: `full-checks-n.md`; a thirteenth: `full-checks-o.md`; what is left: `north-america-to-check.md`). Left out: Epic resorts and others whose sites refuse us, Wolf Creek and Powder Mountain (ne1), and mountains checked again since 23 December.
 Ratings, joins, lifts, missing and doubled runs and two-way lifts, each against the resort's own current map and list.
 
 | # | Mountain | Runs | Lifts | Result |

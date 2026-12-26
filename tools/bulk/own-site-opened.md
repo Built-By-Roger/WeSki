@@ -324,3 +324,10 @@ refusal. www.branas.se and www.thredbo.com.au themselves are open.
 
 **Bardonecchia (`bardonecchia`), Paganella (`paganella-sciistica-andalo-fai-della-pag`) (2026-12-26): open, not every address.** Their robots.txt closes addresses with
 "WebbinsCacheCounter"; the map images are linked only that way and were not fetched. Paganella's map PDF has an open address.
+
+**China Peak (`china-peak-mountain`) (2026-12-26): open, but not its map.** The trail map address on its own site leads to a file on filesusr.com, whose robots.txt answers with a
+refusal, and the map picture stands on static.wixstatic.com, which refuses us too. The site has no list with levels.
+
+**Mount Timothy (`mount-timothy`), Ski Chantecler (`chantecler`), Alpental (`alpental`), Canaan Valley (`canaan-valley-west-virginia-231b2f`), Wolf Creek (`wolf-creek`), Granite Peak
+(`granite-peak`), Pebble Creek (`pebble-creek`), Kelly Canyon (`kelly-canyon`) (2026-12-26): open.** Maps and pages read. The run list on the mountain report of the Summit at
+Snoqualmie (Alpental) loads by script.
