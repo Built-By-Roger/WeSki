@@ -53,6 +53,8 @@ The same holds in China, Korea and anywhere else outside Europe; where there is 
 black) the levels are 0, 1 and 2. In Asia the config then needs `"scheme": "us"`, because the build draws Asian maps in
 colours. Two Chinese files (Dongbeiya, Fulong) are colour files that store the intermediate blue as class 2, red, which
 gives the same level for directions. Say in `runs_note` what the legend reads.
+**Do not switch such a map to piste colours:** `tools/bulk/signs-red-runs.md` lists the twelve, with what it would do to
+directions.
 
 A colour file needs a map drawn in colours. The build takes that from the time zone (Europe and Asia in colours, all
 others with North American symbols), so a resort elsewhere whose blue does mean easy needs `"scheme": "eu"` in

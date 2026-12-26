@@ -33,6 +33,8 @@
   "skimap": 339,
   "web": "https://www.mountaincreek.com/"
  },
+ "poi_names": {"Mountain Creek South First Aid SStation": "Mountain Creek South First Aid Station"},
+ "pois_note": "read 2026-12-26 on the live map (#837): spelling corrected: Mountain Creek South First Aid Station",
  "area_name": "Mountain Creek",
  "area_buffer": 300,
  "terrain_source": "USGS 3DEP elevation (public domain) (1 m lidar 100%)",

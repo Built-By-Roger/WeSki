@@ -1,5 +1,7 @@
 {
  "id": "chicopee",
+ "skip_pois": ["Friad Ali villa garden"],
+ "pois_note": "read 2026-12-26 on the live map (#837): does not belong to the ski area; it lies 5 m from Chicopee Hall",
  "name": "Chicopee",
  "region": "Ontario, Canada",
  "tz": "America/Toronto",

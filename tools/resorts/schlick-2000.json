@@ -1,5 +1,7 @@
 {
  "id": "schlick-2000",
+ "skip_pois": ["Apartments home Ferienland Stubai Fulpmes - OTR04519-SYA"],
+ "pois_note": "read 2026-12-26 on the live map (#837): an advert for a holiday rental with its booking code, shown as a shelter",
  "name": "Schlick 2000",
  "region": "Tyrol, Austria",
  "tz": "Europe/Vienna",

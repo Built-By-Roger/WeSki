@@ -1,5 +1,7 @@
 {
  "id": "les-karellis",
+ "skip_pois": ["Bonjour, le Blanchon c'est moi !", "Mes amis, nous sommes arrivés au \"Lac de Pramol\"..."],
+ "pois_note": "read 2026-12-26 on the live map (#837): texts from the boards of a children's trail, not names of places",
  "name": "Les Karellis",
  "region": "Savoie, France",
  "tz": "Europe/Paris",
