@@ -193,6 +193,9 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   one (restaurant, hotel, shop, shelter and the other kinds in `poi_kind`) or has "Lodge" in its name. For villages
   where OpenStreetMap names every chalet (Aletsch Arena had 735 such places of 741). Without the key every named
   building is a place, as before. Say why in `building_places_note`.
+- **Never a place:** `tools/not_places.py` leaves out houses and boards whose name is only a number (restaurants and car parks
+  keep theirs), transformer stations and vets, on every build, and the build prints them. A name in `poi_names` or
+  `poi_kinds` is kept all the same. Anything else goes into `skip_pois` with a reason in `pois_note`.
 - `info_places: "offices"` (2026-12-22): of OpenStreetMap's information points (`tourism=information`) only tourist
   offices and visitor centres become places; walking guideposts, boards and maps are left out (Galibier-Thabor had 139).
   Without the key every named information point is a place, as before. Say why in `info_places_note`.
