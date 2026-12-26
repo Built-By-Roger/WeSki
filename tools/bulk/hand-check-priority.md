@@ -1453,7 +1453,7 @@ present map or list on its site), Snow Ruyi (no site of its own known), Yabuli (
 
 | # | Mountain | Runs | Lifts | Result |
 | --- | --- | --- | --- | --- |
-| 13 | White World Oze Iwakura (`white-world-oze-iwakura`) | 15 | 11 | to do |
+| 13 | White World Oze Iwakura (`white-world-oze-iwakura`) | 15 | 11 | done 2026-12-26, `full-checks-asia.md` |
 | 14 | Sahoro (`sahoro`) | 20 | 9 | done 2026-12-26, `full-checks-asia.md` |
 | 15 | Gransnow Okuibuki (`gransnow-okuibuki`) | 11 | 11 | done 2026-12-26, `full-checks-asia.md` |
 | 16 | Hachikogen (`hachikogen`) | 10 | 11 | done 2026-12-26, `full-checks-asia.md` |
@@ -1461,7 +1461,7 @@ present map or list on its site), Snow Ruyi (no site of its own known), Yabuli (
 | 18 | Marunuma Kogen (`marunuma-kogen`) | 17 | 8 | done 2026-12-26, `full-checks-asia.md` |
 | 19 | Corralco (`corralco`) | 33 | 8 | done 2026-12-26, `full-checks-asia.md` |
 | 20 | Portillo (`portillo`) | 7 | 14 | done 2026-12-26, `full-checks-asia.md` |
-| 21 | Selwyn Snow (`selwyn-snow`) | 22 | 8 | to do |
+| 21 | Selwyn Snow (`selwyn-snow`) | 22 | 8 | done 2026-12-26, `full-checks-asia.md` |
 
 ## Second, blind readings of maps that one reader had read (2026-12-25, #836)
 
