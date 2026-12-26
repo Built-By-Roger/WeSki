@@ -1,6 +1,6 @@
 {
- "source": "Sundown Mountain trail map 2025",
- "fetched": "2026-12-14",
+ "source": "the resort's trail report and its trail map (sundownmtn.com), read 2026-12-26",
+ "fetched": "2026-12-26",
  "runs": {
   "Buckeroo": 1,
   "Bullet": 1,
@@ -16,7 +16,24 @@
   "Sun Express": 1,
   "Sunbowl": 0,
   "Sunshine": 0,
-  "Turkey Ridge": 1
+  "Turkey Ridge": 1,
+  "Andrew's": 2,
+  "Snow Devil": 3,
+  "Racer's Edge": 3,
+  "North Slope": 3,
+  "Kids Park": 0
  },
- "blue_black": []
+ "blue_black": [],
+ "runs_note": "Andrew's: black in the report, blue on the map, the harder is kept. Snow Devil is black in the report and Racer's Edge blue, but the map draws both, and North Slope, as terrain parks: they stay double black.",
+ "changes": [
+  {
+   "run": "Andrew's",
+   "way": "1240668503",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's trail report (sundownmtn.com): black; its trail map: blue",
+   "date": "2026-12-26",
+   "method": "by name in both sources; the harder of the two"
+  }
+ ]
 }

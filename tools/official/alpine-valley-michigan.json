@@ -1,6 +1,6 @@
 {
- "source": "Alpine Valley (MI) trail map 2023 (skimap 25480)",
- "fetched": "2026-12-14",
+ "source": "the resort's snow report list and its trail map (www.skialpinevalley.com), read 2026-12-26",
+ "fetched": "2026-12-26",
  "runs": {
   "Ambush": 0,
   "Avalanche": 2,
@@ -17,5 +17,9 @@
   "Triangle": 1,
   "Yodelers Run": 0
  },
- "blue_black": []
+ "blue_black": [],
+ "unconfirmed": {
+  "278853584": "Teeple View is on neither the resort's list nor its map; the map draws double-black terrain areas beside it (2026-12-26)"
+ },
+ "runs_note": "Sunset Ridge is blue on the map and green in the list: blue. I-275 (black on the map, blue in the list), Ridge Run (black) and the double-black terrain areas are not on our map."
 }
