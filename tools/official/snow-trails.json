@@ -1,14 +1,14 @@
 {
- "source": "Snow Trails trail map 2026-27 (snowtrails.com/footer/trail-map), compared run by run 2026-12-23: symbols read again; all agree. First read from: Snow Trails trail map 2026-27 (skimap 45674)",
- "fetched": "2026-12-23",
+ "source": "the resort's own trail map 2026-27 (www.snowtrails.com/footer/trail-map, read 2026-12-26); and its snow report with a level for each run (read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Alpine": 1,
   "Alpine Cross": 1,
   "Bunny": 0,
   "Competition": 2,
   "Double Cross": 1,
-  "First Timers": 0,
-  "Mt Mansfield": 1,
+  "First-Timers Ramp": 0,
+  "Mt. Mansfield": 1,
   "Outer Limits": 2,
   "Possum": 0,
   "Rustler": 1,
@@ -16,5 +16,7 @@
   "West Woods": 2
  },
  "blue_black": [],
- "kept_note": "2026-12-23: Tubing Park is the tubing hill, not a ski run; live shows it as a run without a rating of its own, to be looked at with the next rebuild."
+ "kept_note": "2026-12-23: Tubing Park is the tubing hill, not a ski run; live shows it as a run without a rating of its own, to be looked at with the next rebuild.",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and no level harder than ours",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with map and snow report. The upper part of our Jump Line is probably The Chute (black); all of it stays black. The map writes further names along our lines without a boundary: Alpine Park at the top of Alpine, Mogul Area above Competition, Silver Bullet and Quick Silver below Outer Limits (all black), Pine Cone and Pine Alley at the ends of Alpine Cross and Double Cross (blue). Printed there and not on ours: Ridgeline, DC Drop, Upper Cut, Rustler Bypass (blue), the three glades, the Beginners Carpet and the rope tows of The Woods and Progression Park"
 }

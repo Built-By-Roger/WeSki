@@ -45,5 +45,11 @@
  ],
  "isolated_notes": {
   "Magic carpet": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "way_names": {
+  "1220661169": "Applebowl",
+  "1220661161": "Adrenaline (The Park)",
+  "143865910": "Applebowl Chairlift"
+ },
+ "way_names_note": "as printed on the resort's own trail maps of 2026, front and back (www.discoverchicopee.com/trail-maps, read 2026-12-26)"
 }

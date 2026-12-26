@@ -1,6 +1,6 @@
 {
- "source": "Nordic Mountain trail map 2024",
- "fetched": "2026-12-14",
+ "source": "the resort's own trail map (www.nordicmountain.com/mountain-info/trail-maps, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Avalanche": 2,
   "Crisis": 1,
@@ -16,5 +16,7 @@
  "blue_black": [],
  "unconfirmed": {
   "736284361": "the resort's trail map shows a tubing park with its own conveyor here; it is not a ski run and has no level (2026-12-24)"
- }
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and no level harder than ours",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the map. Our Solsbury Glade and Take 8 Glade lie in a purple area without a name or level there and stay double black. Printed there and not on ours: Nordy's Playground (green) and the freestyle park The Nord"
 }

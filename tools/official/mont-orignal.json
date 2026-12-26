@@ -1,0 +1,80 @@
+{
+ "source": "the resort's own trail map and list of run names with a level for each run (www.montorignal.com/carte-des-pistes/, list of November 2025, read 2026-12-26)",
+ "fetched": "2026-12-26",
+ "runs": {
+  "La Familiale": 0,
+  "La Débutante": 0,
+  "La Québécoise": 2,
+  "Étienne-Lecours": 2,
+  "Érablière": 1,
+  "Marie-Michèle-Gagnon": 2,
+  "Gilles-Audet": 2,
+  "Beauce": 2,
+  "St-Léon": 3,
+  "Ste-Germaine": 3,
+  "St-Odilon": 2
+ },
+ "way_ratings": {
+  "360399129": 0,
+  "40360399129": 1
+ },
+ "way_ratings_note": "Les Pionniers (6) is green as far as Érablière comes in (360399129). The last part of the old line (40360399129) lies between the two glades 9 and has no sign on the map: blue as a guess",
+ "unconfirmed": {
+  "40360399129": "the resort's map draws no run here; the way in is blue"
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every line placed the same way and every level the same",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with map and list. Printed there and not on ours: 2 P'tit Moose, 4 Moose Park, 21 Eliot-Grondin (black parks), 22 Michel-Biron (blue), 23 Desjardins (black), the end of 6 Les Pionniers (green) and the glades 2A, 7, 9, 11, 16A, 18A, 20A and 24. The second, shorter surface lift is not drawn on the map and keeps showing",
+ "changes": [
+  {
+   "run": "St-Odilon",
+   "way": 360399133,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own trail map and list of run names with a level for each run (www.montorignal.com/carte-des-pistes/, list of November 2025, read 2026-12-26): 20, black",
+   "date": "2026-12-26",
+   "method": "list by name, map by place; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "La Québécoise",
+   "way": 360399128,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own trail map and list of run names with a level for each run (www.montorignal.com/carte-des-pistes/, list of November 2025, read 2026-12-26): 8, black",
+   "date": "2026-12-26",
+   "method": "list by name, map by place; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Érablière (the middle of the line Les Pionniers)",
+   "way": 20360399129,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own trail map and list of run names with a level for each run (www.montorignal.com/carte-des-pistes/, list of November 2025, read 2026-12-26): 14 Érablière, blue, beside 6 in the same corridor",
+   "date": "2026-12-26",
+   "method": "map, by place; made harder",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Les Pionniers (the last part)",
+   "way": 40360399129,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own trail map and list of run names with a level for each run (www.montorignal.com/carte-des-pistes/, list of November 2025, read 2026-12-26): no run drawn here",
+   "date": "2026-12-26",
+   "method": "made harder as a guess"
+  }
+ ]
+}

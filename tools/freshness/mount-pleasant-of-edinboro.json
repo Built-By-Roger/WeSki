@@ -4,16 +4,16 @@
  "trail_map": {
   "season": null,
   "year": 2022,
-  "source": "Mount Pleasant of Edinboro trail map 2022",
-  "url": null,
+  "source": "the resort's own trail map (www.skimountpleasant.com/about/trails, file draft-trail-map-6-22, read 2026-12-26); and its run table with a level for each run on the same page",
+  "url": "https://www.skimountpleasant.com/about/trails",
   "skimap_area": "245",
   "skimap_map": null,
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "Mount Pleasant of Edinboro trail map 2022",
-  "fetched": "2026-12-14"
+  "source": "the resort's own trail map (www.skimountpleasant.com/about/trails, file draft-trail-map-6-22, read 2026-12-26); and its run table with a level for each run on the same page",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": "naip"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-r.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
