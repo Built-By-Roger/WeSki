@@ -3899,7 +3899,12 @@
   },
   "martinske-hole-zilina-065bb4": {
    "country": "SK",
-   "checked": "2026-12-13"
+   "phone": "18 300",
+   "tel": "18300",
+   "label": "Mountain rescue (HZS)",
+   "source": "https://www.martinky.com/",
+   "source_note": "the foot of the resort's own page, read 2026-12-26 20:36 UTC: TIESŇOVÉ VOLANIE HZS (Horská záchranná služba) 18 300",
+   "checked": "2026-12-26"
   },
   "marunuma-kogen": {
    "country": "JP",
@@ -4753,7 +4758,12 @@
   },
   "paseky-nad-jizerou": {
    "country": "CZ",
-   "checked": "2026-12-13"
+   "phone": "1210",
+   "tel": "1210",
+   "label": "Mountain rescue (Horská služba)",
+   "source": "https://www.skipaseky.cz/images/skiareal/mapy/mapa%20SkiPaseky%202025_final.jpg",
+   "source_note": "the resort's own piste map 2025, read 2026-12-26 20:38 UTC: HS +420 1210, beside a red cross",
+   "checked": "2026-12-26"
   },
   "pass-powderkeg": {
    "country": "CA",

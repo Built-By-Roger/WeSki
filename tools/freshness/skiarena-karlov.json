@@ -3,15 +3,18 @@
  "name": "Skiarena Karlov",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": null,
-  "url": null,
+  "year": 2025,
+  "source": "the resort's piste map (skikarlov-mapa-zima-2024.jpeg, titled Zima 2025) and its typed list with levels on www.skikarlov.cz, read 2026-12-24; no robots.txt (404)",
+  "url": "https://www.skikarlov.cz/download-file/390/?fileName=Mapa-zima-2025-sjezdovky-lanovky.pdf",
   "skimap_area": "16488",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-26"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "the resort's piste map (skikarlov-mapa-zima-2024.jpeg, titled Zima 2025) and its typed list with levels on www.skikarlov.cz, read 2026-12-24; no robots.txt (404)",
+  "fetched": "2026-12-24"
+ },
  "osm": {
   "built": "2026-12-13"
  },
@@ -23,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zq.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

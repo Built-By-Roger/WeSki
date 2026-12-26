@@ -26,5 +26,6 @@
    "date": "2026-12-24",
    "method": "Unique name and number match, read by two readers, the second blind"
   }
- ]
+ ],
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map 2025 (www.skipaseky.cz, read 2026-12-26); every level is the same. Not on ours: 9 Zvonička (red). The number of the mountain rescue is in src/emergency.json"
 }

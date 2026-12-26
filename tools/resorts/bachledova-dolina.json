@@ -37,5 +37,18 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "way_names": {
+  "1360545560": "TC Krajňačka",
+  "856021841": "Furmanec Freeride",
+  "400788145": "Majstrák I",
+  "400788146": "Majstrák II",
+  "1341606399": "6-sedačka Franková",
+  "1360544531": "VLEK H-100 TC Krajňačka",
+  "829574450": "VLEK P Jezersko"
+ },
+ "way_names_note": "8, 12, 6 and 7 and the lifts B, D and G on the resort's own winter map 2026-27 and its list of runs and lifts (bachledka.sk, read 2026-12-26); two readings, the second blind, agree. OpenStreetMap has Furmanec II for the wide line west of the lift, and Hrebeň for the piece of Majstrák II",
+ "drop_ways": {
+  "400788148": "the old Franková chairlift: the resort's map of October 2026 and its list have one lift there, the six-seater 1341606399 (bachledka.sk, read 2026-12-26); two readings, the second blind, agree"
  }
 }

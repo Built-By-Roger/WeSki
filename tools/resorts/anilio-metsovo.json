@@ -32,5 +32,9 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "759315017": "L6"
+ },
+ "way_names_note": "Baby lift 1 has the number L6 on the resort's own map with its key (www.aniliopark.gr, map-anilio-full-size-2026.jpg, read 2026-12-26); L4 there is the Anilio lift on the other side of the top, which our map does not have"
 }

@@ -41,5 +41,11 @@
  ],
  "isolated_notes": {
   "Céčko": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "way_names": {
+  "185947768": "Javorina - Ratračka",
+  "339573960": "Javorina - Ratračka",
+  "339573949": "Rotunda - Javorina"
+ },
+ "way_names_note": "21 and 22 on the resort's own map with its list (www.martinky.com, mapa-strediska.jpg, read 2026-12-26); two readings, the second blind, agree"
 }

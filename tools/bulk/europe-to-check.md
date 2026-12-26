@@ -12,7 +12,7 @@ current map or run list. A mountain that is only named in a list of claims, or h
 
 Of the first 146: **87** are done, **18** could only be done in part, **40** are not possible, **1** waits for the owner, **0** are still to do.
 
-Of the 303 after them: **119** are done, **6** could only be done in part, **2** are not possible, **176** are still to do.
+Of the 303 after them: **133** are done, **6** could only be done in part, **2** are not possible, **162** are still to do.
 
 This file is the reference: a mountain gets its result in the last column.
 
@@ -359,30 +359,30 @@ This file is the reference: a mountain gets its result in the last column.
 | 323 | Fjätervålen (`fjatervalen`) | Dalarna, Sweden | 10 | 4 |  | done 2026-12-26, `full-checks-zp.md` |
 | 324 | Macugnaga - Belvedere (`macugnaga-belvedere`) | Verbano-Cusio-Ossola, Italy | 10 | 4 |  | done 2026-12-26, `full-checks-zp.md` |
 | 325 | Orava Snow (`orava-snow`) | Zilina, Slovakia | 10 | 4 |  | done 2026-12-26, `full-checks-zp.md` |
-| 326 | Rucaski (`rucaski`) | Cuneo, Italy | 10 | 3 |  |  |
-| 327 | Hiihtokeskus Himosvuori (`hiihtokeskus-himosvuori`) | Central Finland, Finland | 9 | 11 |  |  |
-| 328 | Mont Serein (`mont-serein`) | Vaucluse, France | 9 | 8 |  |  |
-| 329 | Skiarena Karlov (`skiarena-karlov`) | Moravian-Silesian, Czechia | 9 | 7 |  |  |
-| 330 | Engstingen (`engstingen`) | Baden-Württemberg, Germany | 9 | 6 |  |  |
-| 331 | Martinské Hole (`martinske-hole-zilina-065bb4`) | Zilina, Slovakia | 9 | 6 |  |  |
+| 326 | Rucaski (`rucaski`) | Cuneo, Italy | 10 | 3 |  | done 2026-12-26, `full-checks-zq.md` |
+| 327 | Hiihtokeskus Himosvuori (`hiihtokeskus-himosvuori`) | Central Finland, Finland | 9 | 11 |  | done 2026-12-26, `full-checks-zq.md` |
+| 328 | Mont Serein (`mont-serein`) | Vaucluse, France | 9 | 8 |  | done 2026-12-26, `full-checks-zq.md` |
+| 329 | Skiarena Karlov (`skiarena-karlov`) | Moravian-Silesian, Czechia | 9 | 7 |  | done 2026-12-26, `full-checks-zq.md` |
+| 330 | Engstingen (`engstingen`) | Baden-Württemberg, Germany | 9 | 6 |  | done 2026-12-26, `full-checks-zq.md` |
+| 331 | Martinské Hole (`martinske-hole-zilina-065bb4`) | Zilina, Slovakia | 9 | 6 |  | done 2026-12-26, `full-checks-zq.md` |
 | 332 | Marmolada (`marmolada`) | Belluno, Italy | 9 | 5 |  |  |
-| 333 | Paseky nad Jizerou (`paseky-nad-jizerou`) | Liberec, Czechia | 9 | 5 |  |  |
+| 333 | Paseky nad Jizerou (`paseky-nad-jizerou`) | Liberec, Czechia | 9 | 5 |  | done 2026-12-26, `full-checks-zq.md` |
 | 334 | Brandnertal – Brand/​Bürserberg (`brandnertal-brand-burserberg`) | Vorarlberg, Austria | 8 | 12 |  |  |
 | 335 | Kappl (`kappl`) | Tyrol, Austria | 8 | 12 |  |  |
-| 336 | Bachledova dolina (`bachledova-dolina`) | Presov, Slovakia | 8 | 11 |  |  |
-| 337 | Liepkalnis, Lipówka (`liepkalnis-lipowka`) | Vilnius, LT | 8 | 10 |  |  |
+| 336 | Bachledova dolina (`bachledova-dolina`) | Presov, Slovakia | 8 | 11 |  | done 2026-12-26, `full-checks-zq.md` |
+| 337 | Liepkalnis, Lipówka (`liepkalnis-lipowka`) | Vilnius, LT | 8 | 10 |  | done 2026-12-26, `full-checks-zq.md` |
 | 338 | Straja (`straja`) | Hunedoara, RO | 8 | 10 |  |  |
-| 339 | Skigebiet Geißkopf (`geikopf`) | Bavaria, Germany | 8 | 8 |  |  |
+| 339 | Skigebiet Geißkopf (`geikopf`) | Bavaria, Germany | 8 | 8 |  | done 2026-12-26, `full-checks-zq.md` |
 | 340 | Chamois (`chamois`) | Valle D'Aosta, Italy | 8 | 7 |  |  |
 | 341 | Les Pléiades (`les-pleiades`) | Vaud, Switzerland | 8 | 7 |  |  |
 | 342 | Didveli (`didveli`) | Samtskhe-Javakheti, GE | 8 | 6 |  |  |
 | 343 | Hörnerbahn Bolsterlang (`hornerbahn-bolsterlang`) | Bavaria, Germany | 8 | 6 |  |  |
-| 344 | Skigebiet Schetteregg (`schetteregg`) | Vorarlberg, Austria | 8 | 6 |  |  |
+| 344 | Skigebiet Schetteregg (`schetteregg`) | Vorarlberg, Austria | 8 | 6 |  | done 2026-12-26, `full-checks-zq.md` |
 | 345 | Vigo di Fassa - Ciampedie (`vigo-di-fassa-ciampedie`) | Trento, Italy | 8 | 6 |  |  |
 | 346 | Goulier-Neige (`goulier-neige`) | Ariège, France | 8 | 5 |  |  |
-| 347 | Rangger Köpfl (`rangger-kopfl`) | Tyrol, Austria | 8 | 5 |  |  |
-| 348 | San Vito di Cadore (`san-vito-di-cadore`) | Belluno, Italy | 8 | 5 |  |  |
-| 349 | Anilio-Metsovo (`anilio-metsovo`) | Epirus, GR | 8 | 4 |  |  |
+| 347 | Rangger Köpfl (`rangger-kopfl`) | Tyrol, Austria | 8 | 5 |  | done 2026-12-26, `full-checks-zq.md` |
+| 348 | San Vito di Cadore (`san-vito-di-cadore`) | Belluno, Italy | 8 | 5 |  | done 2026-12-26, `full-checks-zq.md` |
+| 349 | Anilio-Metsovo (`anilio-metsovo`) | Epirus, GR | 8 | 4 |  | done 2026-12-26, `full-checks-zq.md` |
 | 350 | Brusson (`brusson`) | Valle D'Aosta, Italy | 8 | 4 |  |  |
 | 351 | Wiriehorn (`wiriehorn`) | Bern, Switzerland | 8 | 4 |  |  |
 | 352 | Czarna Góra (`czarna-gora`) | dolnoslaskie, Poland | 7 | 13 |  |  |
