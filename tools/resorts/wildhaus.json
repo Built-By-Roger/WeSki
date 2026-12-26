@@ -44,5 +44,10 @@
  ],
  "isolated_notes": {
   "Magic carpet": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "two_way_lifts": [
+  "4960991",
+  "4960952"
+ ],
+ "two_way_lifts_note": "tariff for walkers (wildhaus.ch/de/planen-buchen/tarife/einzelfahrten.html, read 2026-12-26): \"Einzelfahrten Fussgänger … Wildhaus-Oberdorf retour CHF 22.00 … Oberdorf-Gamsalp retour CHF 29.00\""
 }

@@ -4,16 +4,16 @@
  "trail_map": {
   "season": "2026-27",
   "year": null,
-  "source": "Davos Klosters Mountains piste map 2026/27 (davos.ch), piste list with colours",
-  "url": null,
+  "source": "Davos Klosters Mountains winter map 2026/27, the resort's PDF of 2026-11-13 (davosklostersmountains.ch, Pistenplan-DKM.pdf), piste list with coloured numbers, read again 2026-12-22: nothing changed",
+  "url": "https://api.davos.ch/fileadmin/user_upload/dokumente/informieren/Karte_Broschueren/Pistenplan-DKM.pdf",
   "skimap_area": null,
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "Davos Klosters Mountains piste map 2026/27 (davos.ch), piste list with colours",
-  "fetched": "2026-12-15"
+  "source": "Davos Klosters Mountains winter map 2026/27, the resort's PDF of 2026-11-13 (davosklostersmountains.ch, Pistenplan-DKM.pdf), piste list with coloured numbers, read again 2026-12-22: nothing changed",
+  "fetched": "2026-12-22"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": "swiss"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zn.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

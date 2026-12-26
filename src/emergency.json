@@ -2403,7 +2403,12 @@
   },
   "geilo-viken-5acf20": {
    "country": "NO",
-   "checked": "2026-12-13"
+   "phone": "+47 906 88 335",
+   "tel": "+4790688335",
+   "label": "Ski patrol",
+   "source": "https://www.skigeilo.no/sites/cb_skigeilodev/files/SkiGeilo%20Alpinkart%20SKILT%20A3-netto%2011-24_WEB.png",
+   "source_note": "the resort's own trail map, read 2026-12-26 19:27 UTC: Skipatrulje: +47 906 88 335",
+   "checked": "2026-12-26"
   },
   "gerardmer": {
    "country": "FR",
@@ -3383,7 +3388,12 @@
   },
   "la-feclaz": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 4 79 70 29 98",
+   "tel": "+33479702998",
+   "label": "Emergency on the mountain",
+   "source": "https://www.chamberymontagnes.com/app/uploads/chambery/2025/10/Plan-des-pistes-Alpin-La-Feclaz.pdf",
+   "source_note": "the resort's own piste map, read 2026-12-26 19:28 UTC: SECOURS 04 79 70 29 98 de 9h à 17h ou 112",
+   "checked": "2026-12-26"
   },
   "la-forclaz": {
    "country": "CH",
@@ -5040,7 +5050,12 @@
   },
   "reallon": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 4 92 43 23 71",
+   "tel": "+33492432371",
+   "label": "Ski patrol",
+   "source": "https://www.serreponcon.com/app/uploads/2025/10/plan-des-pistes-de-reallon-2025-2026.pdf",
+   "source_note": "the resort's own piste map 2025-26, read 2026-12-26 19:27 UTC: SECOURS / Services des Pistes / En cas d'urgence sur les pistes, appelez le numéro suivant : 04 92 43 23 71",
+   "checked": "2026-12-26"
   },
   "red-lodge-mountain": {
    "country": "US",
@@ -5310,7 +5325,12 @@
   },
   "saariselka-laskuttelukeskus-sport-saaris": {
    "country": "FI",
-   "checked": "2026-12-13"
+   "phone": "+358 40 577 7744",
+   "tel": "+358405777744",
+   "label": "Ski patrol",
+   "source": "https://skisaariselka.com/slopes/",
+   "source_note": "the resort's own page, read 2026-12-26 19:27 UTC: Saariselkä Ski Patrol phone number +358 40 577 7744",
+   "checked": "2026-12-26"
   },
   "saas-almagell-furggstalden-heidbodme": {
    "country": "CH",
@@ -6302,7 +6322,12 @@
   },
   "szczyrk-mountain": {
    "country": "PL",
-   "checked": "2026-12-13"
+   "phone": "+48 601 100 300",
+   "tel": "+48601100300",
+   "label": "Mountain rescue (GOPR)",
+   "source": "https://www.szczyrkowski.pl/fileadmin/resort_upload/szczyrkowski/mapa/zima/Mapa_Szczyrk_Mountain_Resort_zima_26_27_web_a.pdf",
+   "source_note": "the resort's own winter map 2026/27, read 2026-12-26 19:27 UTC: (+48) 601 100 300 POMOC W GÓRACH / MOUNTAIN RESCUE",
+   "checked": "2026-12-26"
   },
   "tahko": {
    "country": "FI",
