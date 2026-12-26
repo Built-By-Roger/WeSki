@@ -24,6 +24,7 @@ row here. `tools/test_closed_this_winter.py` fails when a config says so and its
 | Jeunesse Kurikoma (`jeunesse-kurikoma`) | 第4クワッドリフト 505797389 and runs 505797381, 505797382, 505797383 | 休止中 (not running) on the course map, slope no entry (www.jeunesse-ski.com, read 2026-12-24) |
 | Les Grands Montets (`les-grands-montets`) | runs from the top station: 218454353, 244280952, 244281102, 311743620, 377312006, 860901464, 1365539613, 1434833522, 1434833523 | the summit cable car is being rebuilt (2026-27 map). It may take more than one winter |
 | Lus-la-Jarjatte (`lus-la-jarjatte`) | lifts Aiguilles 213210779 and Champ Tondu 2 213210776; runs 213210773, 213210774, 213210780, 213210782, 213210783, 213210785 | not on the list of lifts for this winter (lesstationsdeladrome.fr, read 2026-12-22; drome-cestmanature.com, 2026-12-11) |
+| Mount Racey (`mount-racey`) | Shuttle Gondola 6 327026441 | シャトル６ゴンドラは機器整備のため、今シーズン（2026-2027）も営業休止 (closed this season too, for work on the equipment); the resort plans to reopen it in December 2027 (yubari-resort.co.jp/2026_2027_open/ and /price/, read 2026-12-26). The runs from the summit stay on the map: the resort says one has to walk up to them (山頂エリアからの滑走にはハイクアップが必要です) |
 | New Greenpia Tsunan (`new-greenpia-tsunan`) | No. 1 Lift 504563775 and both lines of slope 6, 504563763 and 504563765 | on the course map 2026-27 the lift is リフト修理のため今シーズンのみ休止 (closed this season only, lift repair) and the slope 今シーズンのみ ハイクアップ専用 非圧雪ゾーン (this season on foot only, not groomed) (new-greenpia.com, read 2026-12-24) |
 | Winghills Shiratori (`winghills-shiratori`) | ペアリフト 452691964 | no operation planned this season (winghills.net, read 2026-12-24) |
 | Yongpyong (`yongpyong`) | runs Rainbow II 533260311, Silver 533239979, New Gold 533196096 | not open in the 2026-27 season. Of Rainbow II only the upper part is closed |
@@ -48,6 +49,7 @@ The resort says closed, but not that it is for the season. Hide only if it then 
 
 | Mountain | What | What the resort says |
 | --- | --- | --- |
+| Mount Racey (`mount-racey`) | run Swinging Line C 327026233 | closed "for the time being" (しばらくの間、本コースをクローズ), without a season, on a page that still speaks of 2025-26 (yubari-resort.co.jp/gm_c_guide/, read 2026-12-26) |
 | Sanlaiva (`sanlaiva`) | courses 1 and 2 (506287012, 506287013), probably with 第2リフト 506287023 | 2 of 7 courses and 1 of 3 lifts 休止, without naming the lift (sanlaiva.com/gerende, read 2026-12-24) |
 | Vuokatti (`vuokatinrinteet`) | Itärinteiden tuolihissi 24243397 | closed, beside the opening hours for 19 December to 9 January (vuokatti.fi, read 2026-12-24) |
 | Yuzawa Park (`yuzawa-park-yuzawa-paku-suki-ba`) | 第3ペアリフト 504416217 | repair planned about 20 January (www.park-resort.com, read 2026-12-24) |

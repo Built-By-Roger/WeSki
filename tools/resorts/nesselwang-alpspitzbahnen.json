@@ -44,5 +44,14 @@
  ],
  "isolated_notes": {
   "Familienlift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "way_names": {
+  "643065895": "Grüner Strich"
+ },
+ "way_names_note": {
+  "643065895": "in OpenStreetMap a backcountry line without a name; 7 Grüner Strich, a red dashed line with a red diamond, 'Skiroute' in the legend of the resort's 2026-27 piste map, from the upper run 6 down to its lower bend above the middle station; stored as a ski route (4). The map draws it mostly on the other side of the lift, read 2026-12-26, two readings agree"
+ },
+ "drop_ways": {
+  "144555164": "not on the resort's 2026-27 piste map and not on its lift list (www.nesselwang.de, read 26 Dec 2026)"
  }
 }

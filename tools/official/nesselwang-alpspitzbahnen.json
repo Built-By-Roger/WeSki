@@ -18,9 +18,10 @@
   "478298847": 0,
   "478298849": 1,
   "478298850": 1,
-  "478299195": 1
+  "478299195": 1,
+  "643065895": 4
  },
- "way_ratings_note": "478298844 is 1, 528069323 is 2, 478298850 is 3, 478298849 is 4, 478299196 and 478298854 are 5, all blue; 478298846, 643065897 and 643065899 are 6 Wald-Abfahrt, red. All as on live. 478298845 (185 m, black on live) links the middle station with run 4, which the map has blue all the way: the harder kept. 478298848 above the middle station is not on the map as a run of its own.",
- "not_on_map_note": "The map also has ski route 7 Grüner Strich from the top station, which is not on our map.",
+ "way_ratings_note": "478298844 is 1, 528069323 is 2, 478298850 is 3, 478298849 is 4, 478299196 and 478298854 are 5, all blue; 478298846, 643065897 and 643065899 are 6 Wald-Abfahrt, red. All as on live. 478298845 (185 m, black on live) links the middle station with run 4, which the map has blue all the way: the harder kept. 478298848 above the middle station is not on the map as a run of its own. 2026-12-26, by place: 643065895: 7 Grüner Strich, a red dashed line with a red diamond, 'Skiroute' in the legend of the resort's 2026-27 piste map, from the upper run 6 down to its lower bend above the middle station; stored as a ski route (4). The map draws it mostly on the other side of the lift, read 2026-12-26, two readings agree.",
+ "not_on_map_note": "Ski route 7 Grüner Strich was hidden on our map until 2026-12-26; it is shown now.",
  "changes": []
 }

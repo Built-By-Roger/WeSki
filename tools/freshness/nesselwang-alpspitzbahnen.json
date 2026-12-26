@@ -2,13 +2,13 @@
  "id": "nesselwang-alpspitzbahnen",
  "name": "Nesselwang - Alpspitzbahnen",
  "trail_map": {
-  "season": null,
-  "year": null,
-  "source": null,
-  "url": null,
+  "season": "2026-27",
+  "year": 2026,
+  "source": "the resort's own piste map (Pistenplan_Nesselwang_2026-2027.jpg)",
+  "url": "https://www.nesselwang.de/alpspitzbahn-allgaeu.html",
   "skimap_area": "2683",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": null,
