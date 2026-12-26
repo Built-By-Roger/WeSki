@@ -1657,7 +1657,11 @@
   },
   "cerro-bayo": {
    "country": "AR",
-   "checked": "2026-12-13"
+   "phone": "+54 9 294 430 4261",
+   "tel": "+5492944304261",
+   "label": "Cerro Bayo ski patrol",
+   "source": "https://www.cerrobayo.com.ar/montana/seguridad/",
+   "checked": "2026-12-26"
   },
   "cerro-castor": {
    "country": "AR",

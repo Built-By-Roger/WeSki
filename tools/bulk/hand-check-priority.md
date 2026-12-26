@@ -1448,6 +1448,21 @@ reachable), Songhua Lake (no list of the resort known) and Epic resorts. Europe 
 | 11 | Chapelco (`chapelco`) | 24 | 16 | done 2026-12-26, `full-checks-asia.md` |
 | 12 | Cerro Bayo (`cerro-bayo`) | 31 | 13 | being checked on `claude/full-checks-asia-2`, 2026-12-26 |
 
+The next nine, claimed by aerial 2026-12-26 (`claude/full-checks-asia-2`), by size, Japan first because it is open now. Left out: Yunding Secret Garden (no
+present map or list on its site), Snow Ruyi (no site of its own known), Yabuli (no list read yet).
+
+| # | Mountain | Runs | Lifts | Result |
+| --- | --- | --- | --- | --- |
+| 13 | White World Oze Iwakura (`white-world-oze-iwakura`) | 15 | 11 | to do |
+| 14 | Sahoro (`sahoro`) | 20 | 9 | to do |
+| 15 | Gransnow Okuibuki (`gransnow-okuibuki`) | 11 | 11 | to do |
+| 16 | Hachikogen (`hachikogen`) | 10 | 11 | to do |
+| 17 | Kamui Ski Links (`kamui-links`) | 24 | 6 | to do |
+| 18 | Marunuma Kogen (`marunuma-kogen`) | 17 | 8 | to do |
+| 19 | Corralco (`corralco`) | 33 | 8 | to do |
+| 20 | Portillo (`portillo`) | 7 | 14 | to do |
+| 21 | Selwyn Snow (`selwyn-snow`) | 22 | 8 | to do |
+
 ## Second, blind readings of maps that one reader had read (2026-12-25, #836)
 
 For mountains with no typed list of levels we may read. The reader gets only enlarged pieces of the resort's own current map, not our ratings, and
