@@ -43,6 +43,27 @@
   "46869277": "Schwändi",
   "46869280": "Schwändi",
   "46869609": "St. Johannesberg",
-  "46869620": "St. Johannesberg"
+  "46869620": "St. Johannesberg",
+  "29148706": "Skilift Roggen"
+ },
+ "way_names_note": "the lift is Skilift Roggen on Hoch-Ybrig's own winter panorama (www.hoch-ybrig.ch, Winterpanoramakarte.pdf, drawing 9/2025, read 2026-12-26)",
+ "split_ways_note": "46869242: the panorama draws only its middle red, from where it leaves the main run (start of 46869244) to where it meets it again (end of 46869244); the top and the lower part are blue",
+ "split_ways": {
+  "46869242": [
+   [
+    8.788446,
+    47.033191
+   ],
+   "",
+   ""
+  ],
+  "20046869242": [
+   [
+    8.786794,
+    47.035246
+   ],
+   "",
+   ""
+  ]
  }
 }

@@ -11,7 +11,9 @@
  "way_ratings": {
   "46869248": 2,
   "46869277": 2,
-  "46869242": 2
+  "46869242": 1,
+  "20046869242": 2,
+  "40046869242": 1
  },
  "changes": [
   {
@@ -59,6 +61,37 @@
     "date": "2026-12-22"
    },
    "note": "this line holds both the red crossing under the lift and the blue main run below it, so all of it takes the harder; split it at a rebuild"
+  },
+  {
+   "run": "unnamed, the top of the main run",
+   "way": "46869242",
+   "from": 2,
+   "to": 1,
+   "source": "Hoch-Ybrig's own winter panorama (www.hoch-ybrig.ch, Winterpanoramakarte.pdf, drawing 9/2025, read 2026-12-26) and the resort's piste report on infosnow.ch of 2026-12-15 (all runs at Oberiberg blue)",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "unnamed, the lower part of the main run",
+   "way": "40046869242",
+   "from": 2,
+   "to": 1,
+   "source": "Hoch-Ybrig's own winter panorama (www.hoch-ybrig.ch, Winterpanoramakarte.pdf, drawing 9/2025, read 2026-12-26) and the resort's piste report on infosnow.ch of 2026-12-15 (all runs at Oberiberg blue)",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
   }
- ]
+ ],
+ "way_ratings_note": "2026-12-26: 46869242 is cut in three. The top 472 m and the lower 605 m are the blue main run on the panorama, and the resort's list has every Oberiberg run blue; the 544 m between, right of the lift, are red on the panorama and stay red.",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: the long run right of the Roggen lift is blue at the top, red where it crosses the lift, blue again from where the main run comes back, all sure; 46869277 and 46869248 red, the rest blue",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with Hoch-Ybrig's own winter panorama (www.hoch-ybrig.ch, Winterpanoramakarte.pdf, drawing 9/2025, read 2026-12-26). Only the middle of the long run right of the Roggen lift is red now. Rescue number: the resort's own page"
 }

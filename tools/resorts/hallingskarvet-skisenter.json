@@ -38,7 +38,14 @@
  "way_names": {
   "224950094": "Hovedheisen",
   "224950095": "Fjellheisen",
-  "224950098": "Begynnerheisen"
+  "224950098": "Begynnerheisen",
+  "224950109": "Nonstølløypa",
+  "224950097": "St. Johan",
+  "224950104": "St. Johan",
+  "224950101": "Super-G",
+  "224950096": "Super-G",
+  "224950099": "Begynnerområdet"
  },
- "lift_names_source": "the resort's map and lift list (hallingskarvet-skisenter.no/bakker), read 2026-12-24"
+ "lift_names_source": "the resort's map and lift list (hallingskarvet-skisenter.no/bakker), read 2026-12-24",
+ "way_names_note": "on the resort's own map and list (hallingskarvet-skisenter.no/bakker, read 2026-12-26). 224950105 is Bitteløypa above the lift top and the start of Super-G below it, 224950110 is Knuts løype and Livsløpet, so both have no name, and so have the lines without a number on the map; two readings, the second blind, agree"
 }

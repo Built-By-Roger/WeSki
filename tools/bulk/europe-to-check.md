@@ -12,7 +12,7 @@ current map or run list. A mountain that is only named in a list of claims, or h
 
 Of the first 146: **87** are done, **18** could only be done in part, **40** are not possible, **1** waits for the owner, **0** are still to do.
 
-Of the 303 after them: **217** are done, **7** could only be done in part, **3** are not possible, **76** are still to do.
+Of the 303 after them: **227** are done, **7** could only be done in part, **3** are not possible, **66** are still to do.
 
 This file is the reference: a mountain gets its result in the last column.
 
@@ -324,7 +324,7 @@ This file is the reference: a mountain gets its result in the last column.
 | 288 | Domobianca (`domobianca`) | Verbano-Cusio-Ossola, Italy | 13 | 10 |  | done 2026-12-26, `full-checks-zo.md` |
 | 289 | Domaine Skiable Saint-Léger-Les-Mélèzes (`saint-leger-les-melezes`) | Hautes-Alpes, France | 13 | 10 |  | done 2026-12-26, `full-checks-zo.md` |
 | 290 | Malbun (`malbun`) | Liechtenstein, Liechtenstein | 13 | 8 |  |  |
-| 291 | Saas Grund (`saas-grund`) | Valais, Switzerland | 13 | 6 |  |  |
+| 291 | Saas Grund (`saas-grund`) | Valais, Switzerland | 13 | 6 |  | done 2026-12-26, `full-checks-zy.md` |
 | 292 | Ål skisenter (`al-skisenter`) | Viken, Norway | 13 | 5 |  |  |
 | 293 | Dombay (`dombay`) | Karachay-Cherkess, RU | 12 | 13 |  |  |
 | 294 | Pamporovo (`pamporovo`) | Smolyan, BG | 12 | 13 |  |  |
@@ -336,7 +336,7 @@ This file is the reference: a mountain gets its result in the last column.
 | 300 | Riihivuori (`riihivuori`) | Central Finland, Finland | 12 | 5 |  | done 2026-12-26, `full-checks-zo.md` |
 | 301 | Cari (`cari`) | Ticino, Switzerland | 12 | 4 |  |  |
 | 302 | Rosskopf (`rosskopf`) | Bolzano/Bozen, Italy | 12 | 4 |  | done 2026-12-26, `full-checks-zo.md` |
-| 303 | Sörenberg (`sorenberg`) | Obwalden, Switzerland | 11 | 17 |  |  |
+| 303 | Sörenberg (`sorenberg`) | Obwalden, Switzerland | 11 | 17 |  | done 2026-12-26, `full-checks-zy.md` |
 | 304 | Schwärzenlifte Eschach (`schwarzenlifte-eschach`) | Bavaria, Germany | 11 | 14 |  |  |
 | 305 | Feuerkogel (`feuerkogel`) | Upper Austria, Austria | 11 | 9 |  |  |
 | 306 | Vassfjellet skisenter (`vassfjellet-skisenter`) | Trøndelag, Norway | 11 | 9 |  | done 2026-12-26, `full-checks-zo.md` |
@@ -436,7 +436,7 @@ This file is the reference: a mountain gets its result in the last column.
 | 400 | Krasnoye Ozero (`krasnoye-ozero`) | Leningrad, RU | 3 | 7 |  | done 2026-12-26, `full-checks-zu.md` |
 | 401 | Brunni-Haggenegg (`brunni-haggenegg`) | Schwyz, Switzerland | 3 | 5 |  | done 2026-12-26, `full-checks-zu.md` |
 | 402 | Col de Marcieu (`col-de-marcieu`) | Isère, France | 3 | 3 |  | done 2026-12-26, `full-checks-zu.md` |
-| 403 | Winterwelt Rehefeld (`winterwelt-rehefeld`) | Saxony, Germany | 3 | 2 |  |  |
+| 403 | Winterwelt Rehefeld (`winterwelt-rehefeld`) | Saxony, Germany | 3 | 2 |  | done 2026-12-26, `full-checks-zy.md` |
 | 404 | Brunnalm / St. Jakob (`brunnalm-st-jakob`) | Tyrol, Austria | 2 | 7 |  | done 2026-12-26, `full-checks-zv.md` |
 | 405 | Nesselwang - Alpspitzbahnen (`nesselwang-alpspitzbahnen`) | Bavaria, Germany | 2 | 7 |  | done 2026-12-26, `full-checks-zv.md` |
 | 406 | Kaimaktsalan (`kaimaktsalan`) | Central Macedonia, GR | 2 | 6 |  | done 2026-12-26, `full-checks-zv.md` |
@@ -463,23 +463,23 @@ This file is the reference: a mountain gets its result in the last column.
 | 427 | Master-Ski (`master-lesser-poland-voivodeship-eec299`) | Lesser Poland Voivodeship, Poland | 0 | 6 |  | done 2026-12-26, `full-checks-zx.md` |
 | 428 | Postalm (`postalm`) | Salzburg, Austria | 0 | 6 |  | done 2026-12-26, `full-checks-zw.md` |
 | 429 | Skiareál Plešivec (`skiareal-plesivec`) | Karlovy Vary, Czechia | 0 | 6 |  | done 2026-12-26, `full-checks-zw.md` |
-| 430 | Stacja narciarska Małe Ciche (`stacja-narciarska-mae-ciche`) | Lesser Poland Voivodeship, Poland | 0 | 6 |  |  |
+| 430 | Stacja narciarska Małe Ciche (`stacja-narciarska-mae-ciche`) | Lesser Poland Voivodeship, Poland | 0 | 6 |  | done 2026-12-26, `full-checks-zy.md` |
 | 431 | Kouty (`kouty`) | Olomouc, Czechia | 0 | 5 |  | done 2026-12-26, `full-checks-zw.md` |
 | 432 | Sauda skisenter (`sauda-skisenter`) | Rogaland, Norway | 0 | 5 |  | done 2026-12-26, `full-checks-zw.md` |
 | 433 | Sogndal skisenter (`sogndal-skisenter`) | Vestland, Norway | 0 | 5 |  | done 2026-12-26, `full-checks-zw.md` |
 | 434 | Aeschiallmend (`aeschiallmend`) | Bern, Switzerland | 0 | 4 |  | done 2026-12-26, `full-checks-zx.md` |
 | 435 | Gautefall skisenter (`gautefall-skisenter`) | Vestfold og Telemark, Norway | 0 | 4 |  | done 2026-12-26, `full-checks-zw.md` |
 | 436 | Siglufjordur (`siglufjordur`) | Northeast, IS | 0 | 4 |  | done 2026-12-26, `full-checks-zx.md` |
-| 437 | Skilift Oberiberg (`skilift-oberiberg`) | Schwyz, Switzerland | 0 | 4 |  |  |
-| 438 | Amden Arvenbüel (`amden-arvenbuel`) | Saint Gallen, Switzerland | 0 | 3 |  |  |
+| 437 | Skilift Oberiberg (`skilift-oberiberg`) | Schwyz, Switzerland | 0 | 4 |  | done 2026-12-26, `full-checks-zy.md` |
+| 438 | Amden Arvenbüel (`amden-arvenbuel`) | Saint Gallen, Switzerland | 0 | 3 |  | done 2026-12-26, `full-checks-zy.md` |
 | 439 | Avers (`avers`) | Graubunden, Switzerland | 0 | 3 |  | done 2026-12-26, `full-checks-zx.md` |
-| 440 | Ski centrum Kozinec (`centrum-kozinec`) | Zilina, Slovakia | 0 | 3 |  |  |
-| 441 | Hallingskarvet skisenter (`hallingskarvet-skisenter`) | Viken, Norway | 0 | 3 |  |  |
+| 440 | Ski centrum Kozinec (`centrum-kozinec`) | Zilina, Slovakia | 0 | 3 |  | done 2026-12-26, `full-checks-zy.md` |
+| 441 | Hallingskarvet skisenter (`hallingskarvet-skisenter`) | Viken, Norway | 0 | 3 |  | done 2026-12-26, `full-checks-zy.md` |
 | 442 | Javorový Vrch (`javorovy-vrch`) | Moravian-Silesian, Czechia | 0 | 3 |  | done 2026-12-26, `full-checks-zx.md` |
 | 443 | Klíny (`kliny`) | Ústecký, Czechia | 0 | 3 |  | done 2026-12-26, `full-checks-zx.md` |
 | 444 | Ski Makov (`makov`) | Zilina, Slovakia | 0 | 3 |  | done 2026-12-26, `full-checks-zx.md` |
-| 445 | Røros Alpinsenter Hummelfjell (`rros-alpinsenter-hummelfjell`) | Innlandet, Norway | 0 | 3 |  |  |
-| 446 | Stryn Vinterski (`stryn-vinterski`) | Vestland, Norway | 0 | 3 |  |  |
+| 445 | Røros Alpinsenter Hummelfjell (`rros-alpinsenter-hummelfjell`) | Innlandet, Norway | 0 | 3 |  | done 2026-12-26, `full-checks-zy.md` |
+| 446 | Stryn Vinterski (`stryn-vinterski`) | Vestland, Norway | 0 | 3 |  | done 2026-12-26, `full-checks-zy.md` |
 | 447 | Buron (`buron`) | Bavaria, Germany | 0 | 2 |  | done 2026-12-26, `full-checks-zx.md` |
 | 448 | Hohenbogen (`hohenbogen`) | Bavaria, Germany | 0 | 2 |  |  |
 | 449 | Jaunpass (`jaunpass`) | Bern, Switzerland | 0 | 2 |  | done 2026-12-26, `full-checks-zx.md` |

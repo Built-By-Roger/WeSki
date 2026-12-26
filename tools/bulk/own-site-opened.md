@@ -430,3 +430,6 @@ Plešivec (www.plesivec.cz, app.sendio.cz), Grächen (graechen.ch), Kouty (kouty
 
 **Europe, twenty-ninth group (`full-checks-zx.md`, 2026-12-26): open, maps or lists read:** Wispile and Schönried (bergbahnen-gstaad.ch), Master-Ski (master-ski.pl), Aeschiallmend (skilift-aeschiried.ch), Siglufjörður (www.skardsdalur.is), Avers (www.graubuenden.ch, media-v2.discover.swiss),
 Javorový vrch (javorovy-vrch.eu), Klíny (kliny.cz), Makov (www.skimakov.sk), Buron (www.buron-familienspass.de), Jaunpass (www.sportbahnen-jaunpass.ch).
+
+**Europe, thirtieth group (`full-checks-zy.md`, 2026-12-26): open, maps or lists read:** Saas Grund (www.saas-fee.ch), Sörenberg (www.soerenberg.ch), Rehefeld (www.winterwelt-rehefeld.de), Małe Ciche (maleciche.com; `/files/files` closed),
+Oberiberg (www.hoch-ybrig.ch), Amden (www.amden-weesen.ch), Kozinec (www.hotelhavrania.sk), Hallingskarvet (hallingskarvet-skisenter.no), Hummelfjell (hummelfjell.no), Stryn (www.strynvinterski.no). Closed: www.arvenbuel.ch (names our kind of client).
