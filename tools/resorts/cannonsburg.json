@@ -36,5 +36,15 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
+ },
+ "way_names": {
+  "1260579713": "I-96",
+  "1260579724": "Learning Center I",
+  "1260579728": "Super Dave",
+  "256915906": "Tubing Carpet"
+ },
+ "way_names_note": "as printed on the resort's own trail map (cannonsburg.com, read 2026-12-26)",
+ "drop_ways": {
+  "256915906": "Tubing Carpet: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
  }
 }
