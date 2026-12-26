@@ -18,6 +18,8 @@ At all but Antagnod and Opalisko, which have only a list to read, a second reade
 | Fendels (`fendels`) | four pieces had no name; two had other names than in the folder | Plangger Nord, Sattelboden, Kanonenrohr, Hammer 2 and Nordabfahrt; every level is the same (row 163) | row 1441 |
 | Opalisko (`zavazna-poruba-opalisko`) | Kücbiel was called Žuvačka | Kücbiel; every level is the same | - |
 
+**After the merge only: Harghita (one run gets easier), Šachty and Kreischberg (their lists in `tests/fixtures/connections` change).**
+
 **One run gets easier (merge first, then push):**
 
 - Harghita: Kossuth 5 (52086706, 544 m), red as a guess to blue. The number 5 stands on the line, the list has a blue Kossuth, both readings are sure, and the steepest 30 m are 21 degrees.
@@ -30,7 +32,7 @@ Harder:
 - Golm: the link 1456124802 (182 m) from 3 to 7, and 98515459 (104 m), the end of 6 at the foot of lift 85, blue to red. The second is partly behind a label on the map.
 - Šachty: the last 121 m of Turistická (21041258425), blue to red. The map draws only the red 2 there, so a blue skier has no blue last piece to the lift; the resort has none either.
 
-Kept red although the resort draws them blue: 2 Talabfahrt and 5 Panada Abfahrt at Trafoi. Their steepest 30 m are 31 and 32 degrees, over the limit of 25 for a blue. Row 894 is closed.
+Kept red although the resort draws them blue: 2 Talabfahrt and 5 Panada Abfahrt at Trafoi. Their steepest 30 m are 31 and 32 degrees, over the limit of 25 for a blue. That red is ours, not the resort's, so both keep the guess mark. Row 894 is closed.
 
 ## Rescue numbers
 
@@ -51,7 +53,7 @@ Trips from lift to lift compared with today's directions and with v1.3.0; the co
 | Serlesbahnen | `preview/saved/serlesbahnen-chk/` | 0 | 112 / 112 | none | none | none |
 | Harghita | `preview/saved/harghita-chk/` | 0 | 60 / 60 | none | 2.3 minutes quicker and 62 m less on foot; 1 trip for a green skier, 14 m at one level, on the link to Kossuth 5 (v1.3.0: none) | none |
 | Golm | `preview/saved/golm-chk/` | 0 | 612 / 612 | 11 / 5 trips for a green skier, up to 297 / 382 m less; up to 1,400 m less on foot | none | none |
-| Trafoi | `preview/saved/trafoi-chk/` | 0 | 60 / 60 | 17 trips, up to 850 m (green) and 1,771 m (blue): 2, 5 and 7 are red for sure and no longer counted as a guess | none | none |
+| Trafoi | `preview/saved/trafoi-chk/` | 0 | 60 / 60 | 12 trips, up to 830 m (green) and 552 m (blue): 7 is red on the plan itself and no longer a guess | none | none |
 | Kreischberg | `preview/saved/kreischberg-chk/` | 0 | 760 / 924 | none | none | none |
 | Horní Domky - Lysá hora | `preview/saved/skiareal-horni-domky-lysa-hora-chk/` | 0 | 480 / 480 | none | none | none |
 | Biberwier | `preview/saved/biberwier-marienberg-chk/` | 0 | 264 / 264 | none | none | none |

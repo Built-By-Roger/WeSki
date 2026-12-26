@@ -7,10 +7,8 @@
   "6 Schölmental": 2,
   "7": 2,
   "8 Schönblickpiste": 3,
-  "5 Panada Abfahrt": 2,
   "4 Steilhang": 2,
-  "3 Talabfahrt bis Mitte": 2,
-  "2 Talabfahrt": 2
+  "3 Talabfahrt bis Mitte": 2
  },
  "way_ratings": {
   "180184886": 2,
@@ -23,8 +21,11 @@
   "244923529": 2,
   "20244924533": 2
  },
- "way_ratings_note": "read by place on a true plan by two readers, the second blind. 2 (244923529) and 5 (244924028) are blue on the plan, but their steepest 30 m are 31 and 32 degrees: over 25 degrees a run is not made easier, so both stay red",
- "unconfirmed": {},
+ "way_ratings_note": "read by place on a true plan by two readers, the second blind. 2 (244923529) and 5 (244924028) are blue on the plan, but their steepest 30 m are 31 and 32 degrees: over 25 degrees a run is not made easier, so both stay red. That red is ours and not the resort's, so both keep the guess mark; 7 is red on the plan itself and has none",
+ "unconfirmed": {
+  "244923529": "2 Talabfahrt, blue on the plan; red on ours only by its steepest 30 m, 31 degrees",
+  "244924028": "5 Panada Abfahrt, blue on the plan; red on ours only by its steepest 30 m, 32 degrees"
+ },
  "runs_note": "Our map has the plan's numbers and names since 2026-12-26; those in OpenStreetMap are partly wrong",
  "changes": [
   {
@@ -52,5 +53,5 @@
   }
  ],
  "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every number as named here, sure, only 4 is probable; the red end of 9 begins three quarters to four fifths down",
- "full_check": "2026-12-26: names, levels, lines and lifts compared with the tourist office's piste plan of 31 December 2024 (www.vinschgau.net, trafoi.pdf, read 2026-12-26). The last 225 m of 9 are red; 2 and 5 are red on ours and blue on the plan; every other level is the same. Not on ours: 1 Thönipiste with its carpet. No rescue number found"
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the tourist office's piste plan of 31 December 2024 (www.vinschgau.net, trafoi.pdf, read 2026-12-26). The last 225 m of 9 are red; 2 and 5 are red on ours as a guess and blue on the plan; every other level is the same. Not on ours: 1 Thönipiste with its carpet. No rescue number found"
 }
