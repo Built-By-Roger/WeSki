@@ -1,6 +1,6 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "the resort's own skirama 2025 (www.torgnon.org, skirama-2025.jpg, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Chantorné": 1,
   "Collet": 2,
@@ -15,7 +15,10 @@
  "scheme": "colour",
  "source_check": "2026-12-24: site opened (www.torgnon.org). It has a current map, the Skirama 2025 (wp-content/uploads/2025/10/skirama-2025.jpg, linked from the page info-turistiche); all nine names and ratings in this file agree with it",
  "way_ratings": {
-  "91789670": 2
+  "91789670": 2,
+  "91784996": 3,
+  "91789668": 2,
+  "91789704": 2
  },
  "changes": [
   {
@@ -26,7 +29,51 @@
    "source": "the resort's Skirama 2025 (skirama-2025.jpg on www.torgnon.org, linked from its page info-turistiche), read 2026-12-24",
    "date": "2026-12-24",
    "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  },
+  {
+   "run": "bis - Variante 4b (first piece, no name)",
+   "way": 91784996,
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own skirama 2025 (www.torgnon.org, skirama-2025.jpg, read 2026-12-26): 4b, black",
+   "date": "2026-12-26",
+   "method": "map, by place; made harder",
+   "second_read": {
+    "to": 3,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Chantorné-Mongnod (at Septumian)",
+   "way": 91789668,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own skirama 2025 (www.torgnon.org, skirama-2025.jpg, read 2026-12-26): 1a, red, beside the blue 1",
+   "date": "2026-12-26",
+   "method": "map, by place, the harder of two; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Chantorné-Mongnod (at Septumian)",
+   "way": 91789704,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own skirama 2025 (www.torgnon.org, skirama-2025.jpg, read 2026-12-26): 1a, red, beside the blue 1",
+   "date": "2026-12-26",
+   "method": "map, by place, the harder of two; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
   }
  ],
- "way_ratings_note": "91789670: the 1b Variante rientro, red; its last third runs into blue 1 and is kept red. 91789714 (red here) is 1a, red, or blue 1: not settled, kept red."
+ "way_ratings_note": "91784996 is the start of 4b (black); 91789668 and 91789704 lie where the map draws the short cut 1a (red) beside the loop of 1 (blue): ours has one straight line, so the harder counts",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same; 1a or 1 for 91789668 and 91789704, 1b or 1 for 91789670, not settled",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own skirama 2025 (www.torgnon.org, skirama-2025.jpg, read 2026-12-26). The first piece of Chantorné-Mongnod is red there although the list has 1 blue; it stays red, and so does 91784988, which is blue on the map. Drawn there and not on ours: 9 Pista Crono (red), 1c Dampé (blue, new), 8b (planned), the loop of 1 beside 1a and 1b"
 }

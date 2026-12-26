@@ -10,7 +10,7 @@ current map or run list. A mountain that is only named in a list of claims, or h
 - **146** come first: their levels do not all rest on a source of the resort read since 2026-12-21.
 - **303** come after them: their levels were compared with the resort's own list or map since 2026-12-21, but names, lifts, missing and hidden runs were not.
 
-Of the first 146: **25** are done, **2** could only be done in part, **12** are not possible, **1** waits for the owner, **106** are still to do.
+Of the first 146: **34** are done, **4** could only be done in part, **13** are not possible, **1** waits for the owner, **94** are still to do.
 
 This file is the reference: a mountain gets its result in the last column.
 
@@ -67,18 +67,18 @@ This file is the reference: a mountain gets its result in the last column.
 | 38 | Confin / San Bernardino (`confin-san-bernardino`) | Graubunden, Switzerland | 11 | 6 |  | not possible: its site refuses us |
 | 39 | Camurac (`camurac`) | Aude, France | 11 | 5 |  | done 2026-12-26, `full-checks-x.md` |
 | 40 | Gressoney-Saint-Jean (`gressoney-saint-jean`) | Valle D'Aosta, Italy | 11 | 5 |  | done 2026-12-26, `full-checks-x.md` |
-| 41 | Hochwang (`hochwang`) | Graubunden, Switzerland | 11 | 4 |  |  |
-| 42 | Betelberg (`betelberg`) | Bern, Switzerland | 10 | 10 |  |  |
-| 43 | Abondance (`abondance`) | Haute-Savoie, France | 10 | 9 |  |  |
-| 44 | Chaillol, Chalhòl (`chaillol-chalhol`) | Hautes-Alpes, France | 10 | 9 | part of its levels read 2026-12-24 |  |
-| 45 | Grüsch-Danusa (`grusch-danusa`) | Graubunden, Switzerland | 10 | 9 |  |  |
-| 46 | Vuokatinrinteet (`vuokatinrinteet`) | Kainuu, Finland | 10 | 8 |  |  |
-| 47 | Silichy (`silichy`) | Minskaya Voblasts', BY | 10 | 7 |  |  |
-| 48 | Ski Telgárt (`telgart`) | Banska Bystrica, Slovakia | 10 | 7 |  |  |
-| 49 | Torgnon (`torgnon`) | Valle D'Aosta, Italy | 10 | 7 |  |  |
-| 50 | Bjorli Skisenter (`bjorli-skisenter`) | Innlandet, Norway | 10 | 6 |  |  |
-| 51 | Patscherkofel Ski (`patscherkofel`) | Tyrol, Austria | 10 | 6 | part of its levels read 2026-12-24 |  |
-| 52 | Saint-Hilaire-du-Touvet (`saint-hilaire-du-touvet`) | Isère, France | 10 | 5 | part of its levels read 2026-12-24 |  |
+| 41 | Hochwang (`hochwang`) | Graubunden, Switzerland | 11 | 4 |  | done 2026-12-26, `full-checks-y.md` |
+| 42 | Betelberg (`betelberg`) | Bern, Switzerland | 10 | 10 |  | done 2026-12-26, `full-checks-y.md` |
+| 43 | Abondance (`abondance`) | Haute-Savoie, France | 10 | 9 |  | partly 2026-12-26, `full-checks-y.md` |
+| 44 | Chaillol, Chalhòl (`chaillol-chalhol`) | Hautes-Alpes, France | 10 | 9 | part of its levels read 2026-12-24 | done 2026-12-26, `full-checks-y.md` |
+| 45 | Grüsch-Danusa (`grusch-danusa`) | Graubunden, Switzerland | 10 | 9 |  | done 2026-12-26, `full-checks-y.md` |
+| 46 | Vuokatinrinteet (`vuokatinrinteet`) | Kainuu, Finland | 10 | 8 |  | done 2026-12-26, `full-checks-y.md` |
+| 47 | Silichy (`silichy`) | Minskaya Voblasts', BY | 10 | 7 |  | done 2026-12-26, `full-checks-y.md` |
+| 48 | Ski Telgárt (`telgart`) | Banska Bystrica, Slovakia | 10 | 7 |  | not possible: its site refuses us |
+| 49 | Torgnon (`torgnon`) | Valle D'Aosta, Italy | 10 | 7 |  | done 2026-12-26, `full-checks-y.md` |
+| 50 | Bjorli Skisenter (`bjorli-skisenter`) | Innlandet, Norway | 10 | 6 |  | done 2026-12-26, `full-checks-y.md` |
+| 51 | Patscherkofel Ski (`patscherkofel`) | Tyrol, Austria | 10 | 6 | part of its levels read 2026-12-24 | partly 2026-12-26, `full-checks-y.md` |
+| 52 | Saint-Hilaire-du-Touvet (`saint-hilaire-du-touvet`) | Isère, France | 10 | 5 | part of its levels read 2026-12-24 | done 2026-12-24 |
 | 53 | Haldenköpfle (`haldenkopfle`) | Baden-Württemberg, Germany | 9 | 8 |  |  |
 | 54 | Skigebiet Nebelhorn (`nebelhorn`) | Bavaria, Germany | 9 | 7 |  |  |
 | 55 | Sípark Mátraszentistván (`sipark-matraszentistvan`) | Heves, HU | 9 | 7 |  |  |
