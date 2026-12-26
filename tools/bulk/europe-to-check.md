@@ -12,7 +12,7 @@ current map or run list. A mountain that is only named in a list of claims, or h
 
 Of the first 146: **87** are done, **18** could only be done in part, **40** are not possible, **1** waits for the owner, **0** are still to do.
 
-Of the 303 after them: **146** are done, **6** could only be done in part, **3** are not possible, **148** are still to do.
+Of the 303 after them: **159** are done, **6** could only be done in part, **3** are not possible, **135** are still to do.
 
 This file is the reference: a mountain gets its result in the last column.
 
@@ -391,26 +391,26 @@ This file is the reference: a mountain gets its result in the last column.
 | 355 | Les Paccots (`les-paccots`) | Fribourg, Switzerland | 7 | 9 |  | done 2026-12-26, `full-checks-zr.md` |
 | 356 | Muntele Mic (`muntele-mic`) | Caras-Severin, RO | 7 | 8 |  | done 2026-12-26, `full-checks-zr.md` |
 | 357 | Nesfjellet Alpinsenter (`nesfjellet-alpinsenter`) | Viken, Norway | 7 | 8 |  | done 2026-12-26, `full-checks-zr.md` |
-| 358 | Poiana Brașov (`poiana-brasov`) | Brasov, RO | 7 | 8 |  |  |
+| 358 | Poiana Brașov (`poiana-brasov`) | Brasov, RO | 7 | 8 |  | done 2026-12-26, `full-checks-zs.md` |
 | 359 | Malinô Brdo (`malino-brdo`) | Zilina, Slovakia | 7 | 7 |  | done 2026-12-26, `full-checks-zr.md` |
 | 360 | Tanvaldský Špičák (`tanvaldsky-spicak`) | Liberec, Czechia | 7 | 7 |  | done 2026-12-26, `full-checks-zr.md` |
-| 361 | Ski Center Stara planina (`center-stara-planina`) | Pirotski upravni okrug, RS | 7 | 6 |  |  |
-| 362 | Malyovitsa (`malyovitsa`) | Sofia, BG | 7 | 5 |  |  |
-| 363 | Valdres Alpinsenter (`valdres-alpinsenter`) | Innlandet, Norway | 7 | 5 |  |  |
-| 364 | Bílá, Bila (`bila-bila`) | Moravian-Silesian, Czechia | 7 | 4 |  |  |
-| 365 | Prali (`prali`) | Turin, Italy | 7 | 4 |  |  |
-| 366 | Auronzo (`auronzo`) | Belluno, Italy | 7 | 3 |  |  |
+| 361 | Ski Center Stara planina (`center-stara-planina`) | Pirotski upravni okrug, RS | 7 | 6 |  | done 2026-12-26, `full-checks-zs.md` |
+| 362 | Malyovitsa (`malyovitsa`) | Sofia, BG | 7 | 5 |  | done 2026-12-26, `full-checks-zs.md` |
+| 363 | Valdres Alpinsenter (`valdres-alpinsenter`) | Innlandet, Norway | 7 | 5 |  | done 2026-12-26, `full-checks-zs.md` |
+| 364 | Bílá, Bila (`bila-bila`) | Moravian-Silesian, Czechia | 7 | 4 |  | done 2026-12-26, `full-checks-zs.md` |
+| 365 | Prali (`prali`) | Turin, Italy | 7 | 4 |  | done 2026-12-26, `full-checks-zs.md` |
+| 366 | Auronzo (`auronzo`) | Belluno, Italy | 7 | 3 |  | done 2026-12-26, `full-checks-zs.md` |
 | 367 | Graukogel (`graukogel`) | Salzburg, Austria | 7 | 3 |  |  |
 | 368 | Meiringen - Hasliberg (`meiringen-hasliberg`) | Bern, Switzerland | 6 | 16 |  |  |
-| 369 | Ancelle (`ancelle`) | Hautes-Alpes, France | 6 | 14 |  |  |
-| 370 | Skiarena Steibis (`skiarena-steibis`) | Bavaria, Germany | 6 | 14 |  |  |
+| 369 | Ancelle (`ancelle`) | Hautes-Alpes, France | 6 | 14 |  | done 2026-12-26, `full-checks-zs.md` |
+| 370 | Skiarena Steibis (`skiarena-steibis`) | Bavaria, Germany | 6 | 14 |  | done 2026-12-26, `full-checks-zs.md` |
 | 371 | Bláfjöll (`blafjoll`) | South, IS | 6 | 13 |  |  |
 | 372 | Brunni-Holzegg-Rotenflue (`brunni-holzegg-rotenflue`) | Schwyz, Switzerland | 6 | 9 |  |  |
-| 373 | Valčianska dolina (`valcianska-dolina`) | Zilina, Slovakia | 6 | 7 |  |  |
-| 374 | Deštné v Orlických horách (`destne-v-orlickych-horach`) | dolnoslaskie, Czechia | 6 | 6 |  |  |
+| 373 | Valčianska dolina (`valcianska-dolina`) | Zilina, Slovakia | 6 | 7 |  | done 2026-12-26, `full-checks-zs.md` |
+| 374 | Deštné v Orlických horách (`destne-v-orlickych-horach`) | dolnoslaskie, Czechia | 6 | 6 |  | done 2026-12-26, `full-checks-zs.md` |
 | 375 | Fendels (`fendels`) | Tyrol, Austria | 6 | 6 |  |  |
-| 376 | Makov - Kasárne (`makov-kasarne`) | Zilina, Slovakia | 6 | 6 |  |  |
-| 377 | Bouřňák (`bournak`) | Ústecký, Czechia | 6 | 5 |  |  |
+| 376 | Makov - Kasárne (`makov-kasarne`) | Zilina, Slovakia | 6 | 6 |  | done 2026-12-26, `full-checks-zs.md` |
+| 377 | Bouřňák (`bournak`) | Ústecký, Czechia | 6 | 5 |  | done 2026-12-26, `full-checks-zs.md` |
 | 378 | Ski Šachty (`sachty`) | Liberec, Czechia | 6 | 5 |  |  |
 | 379 | Antagnod (`antagnod`) | Valle D'Aosta, Italy | 6 | 4 |  |  |
 | 380 | Serlesbahnen (`serlesbahnen`) | Tyrol, Austria | 6 | 4 |  |  |

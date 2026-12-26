@@ -827,7 +827,12 @@
   },
   "ancelle": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 6 72 71 58 87",
+   "tel": "+33672715887",
+   "label": "First-aid post",
+   "source": "https://ancelleski.fr/wp-content/uploads/2024/10/AncelleAlpin2023-2024-opt_page-0001.jpg",
+   "source_note": "the resort's own piste map, read 2026-12-26 21:22 UTC: Pôle de secours 06 72 71 58 87",
+   "checked": "2026-12-26"
   },
   "andes-tower-hills": {
    "country": "US",
@@ -3839,7 +3844,12 @@
   },
   "makov-kasarne": {
    "country": "SK",
-   "checked": "2026-12-13"
+   "phone": "18 300",
+   "tel": "18300",
+   "label": "Mountain rescue (HZS)",
+   "source": "https://www.kasarnejavorniky.sk/",
+   "source_note": "the resort's own page, read 2026-12-26 21:21 UTC: HZS: 18 300",
+   "checked": "2026-12-26"
   },
   "malbun": {
    "country": "LI",
@@ -3855,7 +3865,12 @@
   },
   "malyovitsa": {
    "country": "BG",
-   "checked": "2026-12-13"
+   "phone": "1470",
+   "tel": "1470",
+   "label": "Mountain rescue (PSS)",
+   "source": "https://malyovitsa.com/",
+   "source_note": "the foot of the resort's own page, read 2026-12-26 21:13 UTC: Централна планинска служба, Аварийни телефони – 1470, 0887 100 237, 02 963 2000",
+   "checked": "2026-12-26"
   },
   "mammoth": {
    "country": "US",
@@ -4906,7 +4921,12 @@
   },
   "poiana-brasov": {
    "country": "RO",
-   "checked": "2026-12-13"
+   "phone": "+40 726 686 693",
+   "tel": "+40726686693",
+   "label": "Mountain rescue (Salvamont)",
+   "source": "https://www.schipoianabrasov.ro/",
+   "source_note": "the resort's own home page, read 2026-12-26 21:13 UTC: Dispeceratul Salvamont Poiana Brașov – tel.: 0726 686 693",
+   "checked": "2026-12-26"
   },
   "poley-mountain": {
    "country": "CA",

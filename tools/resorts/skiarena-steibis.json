@@ -63,5 +63,22 @@
   }
  },
  "way_tags": {"18831571": {"aerialway:detachable": "yes"}},
- "way_tags_note": "Fluhexpress: the name is the only sign that this chair is an express chair; no resort page read that says so, and no ride time found (2026-12-25)"
+ "way_tags_note": "Fluhexpress: the name is the only sign that this chair is an express chair; no resort page read that says so, and no ride time found (2026-12-25)",
+ "way_names": {
+  "47669090": "Nordlift",
+  "92403549": "Gleitweg zum Hohenegg - Muldenabfahrt",
+  "92403551": "Gleitweg zum Hohenegg - Muldenabfahrt",
+  "331366754": "Hohenegg",
+  "331366757": "zum Nordlift",
+  "331366758": "Bärenloch",
+  "1360620358": "Bärenloch",
+  "92403556": "Bärenloch",
+  "905602340": "Bärenloch",
+  "331366761": "Birkenhang",
+  "331366760": "Fuchskar",
+  "331366753": "Fuchskar",
+  "905602339": "Imberg - Langholz",
+  "331366755": "Skiroute 14"
+ },
+ "way_names_note": "2, 2a, 3, 4, 5a, 8, 7, 1a and ski route 14 on the resort's own piste map of January 2026 with its list of runs (www.huendle-imberg.de, pistenplan_imberg.jpg, read 2026-12-26); matched by lifts, joins and heights on 2026-12-22 and read again on 2026-12-26"
 }
