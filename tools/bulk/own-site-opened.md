@@ -402,3 +402,7 @@ Mijanès-Donezan (www.ski-mijanes.fr), Ceillac and Abriès (lequeyras.com, and t
 
 **Europe, twentieth group (`full-checks-zo.md`, 2026-12-26): open, maps or lists read:** Les Monts d'Olmes (www.montsdolmes.ski), Domobianca (www.domobianca365.it), Saint-Léger-les-Mélèzes (www.champsaur-valgaudemar.com), Vassfjellet (vassfjellet.no), Chabanon (www.selonnetchabanon-tourisme.fr, over HTTP/1.1 only), Benecko (www.benecko.info),
 Cima Piazzi (www.cimapiazzi.eu), Rosskopf (www.rosskopf.com), Alpe di Mera (alpedimera.it), Filzmoos (filzmoos.ski), Lagorai (www.skilagorai.it), Riihivuori (www.riihivuori.fi).
+
+**Europe, twenty-first group (`full-checks-zp.md`, 2026-12-26): open, maps or lists read:** Vall de Núria (pirineu365.cat), Zuoz (www.zuozski.ch, www.infosnow.ch), Platak (platak.hr), Le Revard (www.chamberymontagnes.com), Sorochany (www.sorochany.ru), Isaberg (www.isaberg.com), Niederalpl (www.niederalpl.at),
+Schwarzsee (kaisereggbahnen-schwarzsee.ch), Fjätervålen (fjatervalen.se), Macugnaga (macugnagamonterosaski.com), Orava Snow (www.oravasnow.sk), Arvieux (lequeyras.com and the map it links on woody.cloudly.space). Lists only: Spitzingsee (www.alpenbahnen-spitzingsee.de), Niederau (www.skijuwel.com), Verena 2000 (www.skiverena.com, in words).
+**Closed or not reachable:** Glungezer (www.glungezerbahn.at: robots.txt names our kind of client with "Disallow: /"), Grövelfjäll (grovelfjall.se: the connection is reset).

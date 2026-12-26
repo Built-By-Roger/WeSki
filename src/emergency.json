@@ -3561,7 +3561,12 @@
   },
   "le-revard": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 4 79 70 29 98",
+   "tel": "+33479702998",
+   "label": "Emergency on the mountain",
+   "source": "https://www.chamberymontagnes.com/app/uploads/chambery/2025/10/Plan-des-pistes-Alpin-Le-Revard.pdf",
+   "source_note": "the resort's own piste map (December 2024), read 2026-12-26 20:15 UTC: SECOURS 04 79 70 29 98 de 9h à 17h ou 112",
+   "checked": "2026-12-26"
   },
   "le-sauze-1400-le-super-sauze-1700": {
    "country": "FR",
@@ -7127,7 +7132,12 @@
   },
   "zuoz": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 81 854 15 53",
+   "tel": "+41818541553",
+   "label": "Emergency on the mountain",
+   "source": "https://www.zuozski.ch/",
+   "source_note": "the resort's own front page, read 2026-12-26 20:13 UTC: SOS am Berg: +41 81 854 15 53",
+   "checked": "2026-12-26"
   }
  }
 }

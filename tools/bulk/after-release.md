@@ -32,6 +32,12 @@ Getting on at the middle station is live since 2026-12-24 on the first five; the
 The settings of these eight mountains carry a `rebuild_note`: a rebuild has both kinds of stop, so it must not go live before the release
 either. Take the notes out after the release.
 
+## A lift to make two-way after the release
+
+| Mountain | Lift | Why it waits | Source |
+| --- | --- | --- | --- |
+| `scopello-alpe-di-mera` | the gondola from Scopello to Alpe di Mera: live goes up only | getting on at its middle station is live; two-way and that station belong in one change, tested together (controller, 2026-12-26) | the resort's own tariff (alpedimera.it, read 2026-12-26) sells it up and down: "Biglietti di andata e ritorno" (row 1396 of `rebuild-queue.md`) |
+
 ## Left out until something changes
 
 No setting is written for these, so a rebuild does not add them. The places are in "Middle stations" in `run-ends-no-way-on.md`.

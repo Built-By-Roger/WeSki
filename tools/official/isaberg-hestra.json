@@ -6,10 +6,14 @@
   "Familjebacken": 2,
   "Gamla backen": 2,
   "Lassebacken": 2,
-  "Lillbacken": 0,
+  "Jättebacken": 0,
   "Mittlöpan": 2,
   "Norrbacken": 2,
-  "Slalombacken": 3
+  "Slalombacken": 3,
+  "Pelikanen": 2,
+  "Bergs backe": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 32144986 is 2 Jättebacken, 32145000 is 4 Pelikanen, 24005358 is 1 Bergs backe, all sure. The last 188 m of Slalombacken (32144995) are drawn green and stay black here",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (www.isaberg.com, pistkarta-fo-r-webben-2611-ny.jpg, read 2026-12-26) and its page on slopes and lifts; every level is the same or harder on ours. Not on ours: 12 Funline and one of the belts Isabandet, Bergbandet and Isabergsbandet. No rescue number found"
 }

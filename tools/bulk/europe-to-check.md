@@ -12,7 +12,7 @@ current map or run list. A mountain that is only named in a list of claims, or h
 
 Of the first 146: **87** are done, **18** could only be done in part, **40** are not possible, **1** waits for the owner, **0** are still to do.
 
-Of the 303 after them: **107** are done, **3** could only be done in part, **0** are not possible, **193** are still to do.
+Of the 303 after them: **119** are done, **6** could only be done in part, **2** are not possible, **176** are still to do.
 
 This file is the reference: a mountain gets its result in the last column.
 
@@ -340,25 +340,25 @@ This file is the reference: a mountain gets its result in the last column.
 | 304 | Schwärzenlifte Eschach (`schwarzenlifte-eschach`) | Bavaria, Germany | 11 | 14 |  |  |
 | 305 | Feuerkogel (`feuerkogel`) | Upper Austria, Austria | 11 | 9 |  |  |
 | 306 | Vassfjellet skisenter (`vassfjellet-skisenter`) | Trøndelag, Norway | 11 | 9 |  | done 2026-12-26, `full-checks-zo.md` |
-| 307 | Estació de muntanya Vall de Núria (`estacio-de-muntanya-vall-de-nuria`) | Girona, Spain | 11 | 7 |  |  |
-| 308 | Zuoz (`zuoz`) | Graubunden, Switzerland | 11 | 7 |  |  |
-| 309 | Platak (`platak`) | Primorsko-goranska, HR | 11 | 6 |  |  |
-| 310 | Queyras - Arvieux (`queyras-arvieux`) | Hautes-Alpes, France | 11 | 6 |  |  |
+| 307 | Estació de muntanya Vall de Núria (`estacio-de-muntanya-vall-de-nuria`) | Girona, Spain | 11 | 7 |  | done 2026-12-26, `full-checks-zp.md` |
+| 308 | Zuoz (`zuoz`) | Graubunden, Switzerland | 11 | 7 |  | done 2026-12-26, `full-checks-zp.md` |
+| 309 | Platak (`platak`) | Primorsko-goranska, HR | 11 | 6 |  | done 2026-12-26, `full-checks-zp.md` |
+| 310 | Queyras - Arvieux (`queyras-arvieux`) | Hautes-Alpes, France | 11 | 6 |  | done 2026-12-26, `full-checks-zp.md` |
 | 311 | Galsterberg (`galsterberg`) | Styria, Austria | 11 | 5 |  |  |
-| 312 | Le Revard (`le-revard`) | Savoie, France | 11 | 5 |  |  |
-| 313 | Sorochany (`sorochany`) | Moscow Oblast, RU | 11 | 5 |  |  |
-| 314 | Verena 2000 (`verena-2000`) | Vicenza, Italy | 11 | 5 |  |  |
-| 315 | Niederau (Wildschönau) (`niederau-wildschonau`) | Tyrol, Austria | 10 | 11 |  |  |
+| 312 | Le Revard (`le-revard`) | Savoie, France | 11 | 5 |  | done 2026-12-26, `full-checks-zp.md` |
+| 313 | Sorochany (`sorochany`) | Moscow Oblast, RU | 11 | 5 |  | done 2026-12-26, `full-checks-zp.md` |
+| 314 | Verena 2000 (`verena-2000`) | Vicenza, Italy | 11 | 5 |  | partly 2026-12-26, `full-checks-zp.md` |
+| 315 | Niederau (Wildschönau) (`niederau-wildschonau`) | Tyrol, Austria | 10 | 11 |  | partly 2026-12-26, `full-checks-zp.md` |
 | 316 | Spieljoch - Fügen (`spieljoch-fugen`) | Tyrol, Austria | 10 | 11 |  |  |
-| 317 | Skigebiet Spitzingsee - Tegernsee (`spitzingsee-tegernsee`) | Bavaria, Germany | 10 | 11 |  |  |
-| 318 | Isaberg (Hestra) (`isaberg-hestra`) | Jonkoping, Sweden | 10 | 7 |  |  |
-| 319 | Glungezer (`glungezer`) | Tyrol, Austria | 10 | 6 |  |  |
-| 320 | Grovelfjall (`grovelfjall`) | Dalarna, Sweden | 10 | 6 |  |  |
-| 321 | Niederalpl (`niederalpl`) | Styria, Austria | 10 | 5 |  |  |
-| 322 | Schwarzsee (`schwarzsee`) | Fribourg, Switzerland | 10 | 5 |  |  |
-| 323 | Fjätervålen (`fjatervalen`) | Dalarna, Sweden | 10 | 4 |  |  |
-| 324 | Macugnaga - Belvedere (`macugnaga-belvedere`) | Verbano-Cusio-Ossola, Italy | 10 | 4 |  |  |
-| 325 | Orava Snow (`orava-snow`) | Zilina, Slovakia | 10 | 4 |  |  |
+| 317 | Skigebiet Spitzingsee - Tegernsee (`spitzingsee-tegernsee`) | Bavaria, Germany | 10 | 11 |  | partly 2026-12-26, `full-checks-zp.md` |
+| 318 | Isaberg (Hestra) (`isaberg-hestra`) | Jonkoping, Sweden | 10 | 7 |  | done 2026-12-26, `full-checks-zp.md` |
+| 319 | Glungezer (`glungezer`) | Tyrol, Austria | 10 | 6 |  | not possible: its site refuses us (robots.txt), 2026-12-26 |
+| 320 | Grovelfjall (`grovelfjall`) | Dalarna, Sweden | 10 | 6 |  | not possible: its site cannot be reached, 2026-12-26 |
+| 321 | Niederalpl (`niederalpl`) | Styria, Austria | 10 | 5 |  | done 2026-12-26, `full-checks-zp.md` |
+| 322 | Schwarzsee (`schwarzsee`) | Fribourg, Switzerland | 10 | 5 |  | done 2026-12-26, `full-checks-zp.md` |
+| 323 | Fjätervålen (`fjatervalen`) | Dalarna, Sweden | 10 | 4 |  | done 2026-12-26, `full-checks-zp.md` |
+| 324 | Macugnaga - Belvedere (`macugnaga-belvedere`) | Verbano-Cusio-Ossola, Italy | 10 | 4 |  | done 2026-12-26, `full-checks-zp.md` |
+| 325 | Orava Snow (`orava-snow`) | Zilina, Slovakia | 10 | 4 |  | done 2026-12-26, `full-checks-zp.md` |
 | 326 | Rucaski (`rucaski`) | Cuneo, Italy | 10 | 3 |  |  |
 | 327 | Hiihtokeskus Himosvuori (`hiihtokeskus-himosvuori`) | Central Finland, Finland | 9 | 11 |  |  |
 | 328 | Mont Serein (`mont-serein`) | Vaucluse, France | 9 | 8 |  |  |
