@@ -32,13 +32,13 @@
   {
    "run": "IKARUS Talabfahrt (upper part of the last stretch)",
    "way": 1356138355,
-   "from": 0,
-   "to": 1,
+   "from": 1,
+   "to": 2,
    "source": "the resort's own piste map (www.bergbahnen-werfenweng.com, piste panorama 2025/26, read 2026-12-26): red",
    "date": "2026-12-26",
    "method": "map, by place; made harder",
    "second_read": {
-    "to": 1,
+    "to": 2,
     "by": "helper given only the map and a plan without names or ratings",
     "date": "2026-12-26"
    }

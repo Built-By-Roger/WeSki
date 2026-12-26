@@ -28,6 +28,9 @@ subito il soccorso in pista: +39 0125 303111". Both are also the number of the l
 
 Could not be checked, their levels stay as they are: Crévacol and Confin (San Bernardino), whose sites refuse us. Näsfjället is closed for good; the owner has the question.
 
+The notes of changes (`changes` in the ratings files) of Arolla, Ascou, Beitostølen, Ukkohalla and Mijoux gave the levels in the app's own scale and not in colours, so the check before a live push could not
+match them (`tools/check_easier.py`). They are in colours now; no level on a map changes.
+
 ## Corrected maps
 
 Trips from lift to lift compared with today's directions and with v1.3.0; the copies are made from the live maps of 2026-12-26. Camurac has no copy: nothing changes on its map.
