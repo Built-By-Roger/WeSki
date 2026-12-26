@@ -152,7 +152,7 @@ Order: the most used mountains first (`hand-check-priority.md`), then by metres 
 | 135 | Gunstock Recreation Area (`gunstock-recreation`) | 2 | 302 | no name 1230197291 green 186 not listed; no name 1230197286 black 116 not listed | short unnamed pieces, not worth it (not read) |
 | 136 | Aramón Cerler (`aramon-cerler`) | 2 | 295 | no name 1580010775 red 154 not listed; no name 1290235190 blue 141 not listed | short unnamed pieces, not worth it (not read) |
 | 137 | Christmas Mountain (`christmas-mountain`) | 1 | 294 | Jim's Jump 1446639565 blue 294 not listed | 2026-12-24: no site of the resort answered, stays |
-| 138 | Sky Tavern (`sky-tavern`) | 1 | 292 | 5 Bowl 1211522986 black 292 not listed | 2026-12-24: site refuses us, stays |
+| 138 | Sky Tavern (`sky-tavern`) | 1 | 292 | 5 Bowl 1211522986 black 292 not listed | 2026-12-24: stays. The site is open after all (`own-site-opened.md`), its list is read with the next part |
 | 139 | Ehrwalder Alm (`ehrwalder-alm`) | 1 | 284 | Ziehweg von 11/13 auf 10 1351554653 blue 284 not listed | 2026-12-24: not drawn, stay |
 | 140 | Bormio Ski (`bormio`) | 2 | 282 | no name 1135764521 red 181 not listed; Skiweg Palo 2 1595782821 red 101 not listed | short unnamed pieces, not worth it (not read) |
 | 141 | The Remarkables (`the-remarkables`) | 1 | 268 | no name 1300637875 blue 268 not listed | 2026-12-24: 1300637875 blue confirmed (Upper White Water), mark off |

@@ -2,7 +2,7 @@
 
 Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair leaves the list when its ride time, or whether it is detachable, stands in the mountain's config with its source.
 
-1346 maps looked at, 435 with 927 chairs to look at.
+1346 maps looked at, 434 with 926 chairs to look at.
 
 ## USA and Canada
 
@@ -158,7 +158,6 @@ Made by `python3 tools/slow_chairs.py --write`: do not edit by hand. A chair lea
 | Ski Garceau (`garceau`) | Télésiège quadruble | 361114749 | 4 | 1049 m | 7.3 min, 2.4 m/s |
 | Sommet Edelweiss (`sommet-edelweiss`) | Streif | 330225515 | 4 | 1022 m | 7.1 min, 2.4 m/s |
 | Sommet Edelweiss (`sommet-edelweiss`) | Meister 4000 | 330225514 | 4 | 1179 m | 8.2 min, 2.4 m/s |
-| Timberline Mountain (`timberline-mountain`) | 6-Person Chair | 867797056 | 6 | 1227 m | 8.5 min, 2.4 m/s |
 | Beech Mountain (`beech-mountain`) | Lift 5 | 256770665 | 4 | 957 m | 6.7 min, 2.4 m/s |
 | Station de ski Mont-Édouard (`de-mont-edouard`) | Lift | 678848728 | 4 | 1630 m | 11.3 min, 2.4 m/s |
 | Pine Creek (`pine-creek`) | Lift | 257372987 | 4 | 1287 m | 8.9 min, 2.4 m/s |

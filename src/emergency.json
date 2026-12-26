@@ -3554,7 +3554,12 @@
   },
   "lost-valley": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "207-784-1561",
+   "tel": "+12077841561",
+   "label": "Ski patrol",
+   "source": "https://www.lostvalleyski.com/safety/",
+   "note": "During resort operating hours.",
+   "checked": "2026-12-26"
   },
   "loup-loup-bowl": {
    "country": "US",
@@ -6627,8 +6632,8 @@
    "phone": "434-325-8365",
    "tel": "+14343258365",
    "label": "Wintergreen Ski Patrol",
-   "source": "https://skimap.org/skimaps/view/48788",
-   "checked": "2026-11-24"
+   "source": "https://www.wintergreenresort.com/safety-stats/",
+   "checked": "2026-12-26"
   },
   "winterplace": {
    "country": "US",
