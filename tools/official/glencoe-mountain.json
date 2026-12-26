@@ -181,8 +181,9 @@
   }
  ],
  "unconfirmed": {
-  "21043976": "the resort's map draws one red run here (N, Rannoch Glades) where we have two lines; which of them it is cannot be told (2026-12-24)"
+  "21043976": "the resort's map draws one red run here (N, Rannoch Glades) where we have two lines; which of them it is cannot be told (2026-12-24)",
+  "847122056": "neither drawn nor in the key on the resort's own piste map (www.glencoemountain.co.uk, A4-PisteMapdownload.pdf, read 2026-12-26); OpenStreetMap's red is kept as a guess. It stays shown because it is the only way onto the black itinerary run 847122048"
  },
  "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 847122056, 23016354 and 23016355 are not on the map; 23444417, 23444413 and 21043976 could be parts of Thrombosis or Rannoch Glades, so they stay shown; The Low Road, Main Basin and the itineraries placed the same way",
- "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (www.glencoemountain.co.uk, A4-PisteMapdownload.pdf, read 2026-12-26); every level is the same or harder on ours. Hidden: three pieces. F The High Road is not certain on ours"
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (www.glencoemountain.co.uk, A4-PisteMapdownload.pdf, read 2026-12-26); every level is the same or harder on ours. Hidden: 23016354 and 23016355. 847122056 is not on the map either and stays shown as a guess, the only way onto the black itinerary run. F The High Road is not certain on ours"
 }

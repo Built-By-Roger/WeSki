@@ -382,3 +382,7 @@ closed (2026-12-26): the piste maps those two resorts link from their own pages 
 (www.lecollet.com, reservation.lecollet.com, infomontagne.les7laux.com), Valfréjus and La Norma's map (www.valfrejus.ski), Guzet (www.guzet.ski; without www the certificate fails), Montagnes de Lans (skipass.lansenvercors.com), Gréolières
 (stations-greolieres-audibergue.com), Roc d'Enfer (www.portesdusoleil.com), Corvatsch (infosnow.ch), Ordino-Arcalis (www.ordinoarcalis.com), Glencoe (www.glencoemountain.co.uk), Hovden (hovden.com). **Closed:** www.aussois.com (403),
 la-norma.com and www.la-norma.com (break the connection), www.lequeyras.com (own certificate; lequeyras.com is open).
+
+**Europe, fifteenth group (`full-checks-zj.md`, 2026-12-26): open, maps or lists read:** Les Karellis (www.karellis.com), Cambre d'Aze (www.trio-pyrenees.com), Lofsdalen (www.lofsdalen.com), Ehrwalder Alm (www.almbahn.at), Alpe Lusia (www.alpelusia.it), Goldeck
+(www.sportberg-goldeck.com), Björkliden (bjorkliden.com, images.ohmyhosting.se), Lachtal (www.lachtal.at), Port Ainé (pirineu365.cat), San Domenico (www.san-domenico.com), Schnalstal (www.schnalstal.com), Hauser Kaibling (www.hauser-kaibling.at).
+**No piste map we may use yet:** Zauchensee, Gargellen and Sonnenkopf (Intermaps), Pralognan (PDF files closed), Storlien (connection reset), Kungsberget (its map is on a closed host, only the list is open), Chabanon, Thollon.

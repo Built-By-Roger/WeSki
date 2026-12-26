@@ -43,7 +43,6 @@
  },
  "drop_ways": {
   "21043129": "a second copy of The Canyon (way 22824317): the same run from the same start, mapped twice in 2008",
-  "847122056": "Sunset - Route to Black Run: neither drawn nor in the key on the resort's own piste map (www.glencoemountain.co.uk, A4-PisteMapdownload.pdf, read 2026-12-26), found so by two readers",
   "23016354": "unnamed link across the tows: neither drawn nor in the key on the resort's own piste map (www.glencoemountain.co.uk, A4-PisteMapdownload.pdf, read 2026-12-26), found so by two readers",
   "23016355": "Ski Tow Gully: neither drawn nor in the key on the resort's own piste map (www.glencoemountain.co.uk, A4-PisteMapdownload.pdf, read 2026-12-26), found so by two readers"
  },
@@ -54,5 +53,8 @@
  "one_way_lifts": [
   "847122044"
  ],
- "one_way_lifts_note": "Rannoch chair: the resort's page on chairlift rides (www.glencoemountain.co.uk/chairlift-rides, read 2026-12-26) speaks of the chair from the car park only"
+ "one_way_lifts_note": "Rannoch chair: the resort's page on chairlift rides (www.glencoemountain.co.uk/chairlift-rides, read 2026-12-26) speaks of the chair from the car park only",
+ "notes": [
+  "847122056 Sunset - Route to Black Run stays shown, with a guess mark, although the resort's piste map does not draw it (2026-12-26): it is the only way onto the black itinerary run 847122048, which the map does have."
+ ]
 }

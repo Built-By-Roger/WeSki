@@ -2117,7 +2117,13 @@
   },
   "espace-cambre-d-aze": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 4 68 04 25 25",
+   "tel": "+33468042525",
+   "label": "Ski patrol",
+   "source": "https://www.trio-pyrenees.com/wp-content/uploads/2026/09/Cambre-d_Aze-26-27-web.pdf",
+   "source_note": "the resort's own piste map 2026-27, read 2026-12-26 17:58 UTC: Vous êtes victime ou témoin d'un accident ? Appelez le : 04 68 04 25 25 / 06 49 71 39 77",
+   "note": "A second number on the resort's map: +33 6 49 71 39 77.",
+   "checked": "2026-12-26"
   },
   "espace-diamant": {
    "country": "FR",
@@ -2133,7 +2139,12 @@
   },
   "estacio-d-esqui-de-port-aine": {
    "country": "ES",
-   "checked": "2026-12-13"
+   "phone": "+34 973 627 604",
+   "tel": "+34973627604",
+   "label": "Ski patrol",
+   "source": "https://pirineu365.cat/wp-content/uploads/2026/12/planol_hivern_port-aine2027_AAFF.pdf",
+   "source_note": "the resort's own winter map 2027, read 2026-12-26 17:56 UTC: SOS 973 627 604",
+   "checked": "2026-12-26"
   },
   "estacio-d-esqui-i-muntanya-vallter-2000": {
    "country": "ES",
@@ -3563,7 +3574,12 @@
   },
   "les-karellis": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 4 79 59 50 30",
+   "tel": "+33479595030",
+   "label": "Ski patrol",
+   "source": "https://www.karellis.com/wp-content/uploads/Plan-des-pistes-2023-compresse.pdf",
+   "source_note": "the resort's own piste map, read 2026-12-26 17:58 UTC: 04 79 59 50 30 poste de secours et informations",
+   "checked": "2026-12-26"
   },
   "les-marecottes": {
    "country": "CH",

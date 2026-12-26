@@ -23,10 +23,21 @@ describe('runs lost by a correction (tools/check_lost_runs.mjs)', () => {
   it('is quiet about a run that could not be reached before either', () => {
     expect(lostRuns(map([]), map([])).lost).toEqual([]);
   });
-  it('says when a run is not on the new map under its name, and leaves out hidden runs', () => {
-    const r = lostRuns(map([JOIN]), map([JOIN], { bowl: 'Baby Bowl' }));
+  it('follows a run with a new name by its way number', () => {
+    expect(lostRuns(map([JOIN]), map([JOIN], { bowl: 'Baby Bowl' }))).toMatchObject({ lost: [], gone: [] });
+    expect(lostRuns(map([JOIN]), map([], { bowl: 'Baby Bowl' }))).toMatchObject({ lost: [{ name: 'Bowl', osm: 2, levels: [0, 1, 2, 3] }], gone: [] });
+  });
+  it('says when a run is not shown on the new map, and leaves out hidden runs', () => {
+    const r = lostRuns(map([JOIN]), map([JOIN], { hide: 1 }));
     expect(r.lost).toEqual([]);
     expect(r.gone).toMatchObject([{ name: 'Bowl' }]);
     expect(lostRuns(map([JOIN], { hide: 1 }), map([], { hide: 1 })).lost).toEqual([]);
+  });
+  it('names a run nothing leads away from any more', () => {
+    const cut = map([JOIN]); cut.R.graph.edges = cut.R.graph.edges.filter((e) => !(e.a === 3 && e.b === 0));
+    const after = { R: cut.R, router: new Router(cut.R) };
+    expect(lostRuns(map([JOIN]), after).stuck).toMatchObject([{ name: 'Bowl', osm: 2, levels: [0, 1, 2, 3] }]);
+    expect(lostRuns(map([JOIN]), map([JOIN])).stuck).toEqual([]);
+    expect(lostRuns(after, after).stuck).toEqual([]);
   });
 });

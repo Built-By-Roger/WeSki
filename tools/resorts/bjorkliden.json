@@ -42,5 +42,9 @@
    "piste:grooming": "no"
   }
  },
- "way_tags_note": "2026-12-26: 691077399: the blue line that goes on from where 8 Himlabacken turns off to where red 14 Raka Spåret becomes 11 Solkurvan; no number of its own. In OpenStreetMap backcountry lines without a name; drawn on the resort's own map, read 2026-12-26, two readings agree."
+ "way_tags_note": "2026-12-26: 691077399: the blue line that goes on from where 8 Himlabacken turns off to where red 14 Raka Spåret becomes 11 Solkurvan; no number of its own. In OpenStreetMap backcountry lines without a name; drawn on the resort's own map, read 2026-12-26, two readings agree.",
+ "way_names": {
+  "261104985": "Kitteldalsliften"
+ },
+ "way_names_note": "by the resort's own piste map (pistkarta-bln.png on bjorkliden.com, read 2026-12-26) and the resort's live list, two readings agree"
 }

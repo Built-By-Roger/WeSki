@@ -41,5 +41,27 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "266001992": "Hirzmann",
+  "266334030": "Hirzmann",
+  "266334060": "Hirzmann",
+  "266009526": "Karli Haas Piste",
+  "28874013": "Sepp'n-Leit'n",
+  "1342498504": "Sepp'n-Leit'n",
+  "266334401": "Paulipiste",
+  "46913174": "Kanonenrohr",
+  "1125020095": "Grossa Abfahrt",
+  "266009812": "Haltersteig",
+  "265997303": "Skiweg Kleinhebert",
+  "46910673": "Skiweg Schönberg-Lachtal",
+  "267944303": "Skiweg Schönberg-Lachtal",
+  "266333508": "Skiweg Schönberg-Lachtal",
+  "267944302": "Skiweg Schönberg-Lachtal",
+  "267944521": "Skiweg Schönberg-Lachtal",
+  "267944522": "Skiweg Schönberg-Lachtal",
+  "267944523": "Skiweg Schönberg-Lachtal",
+  "267944524": "Skiweg Schönberg-Lachtal"
+ },
+ "way_names_note": "by the numbers on the lines on the resort's own winter brochure 2026-27, page 2 (www.lachtal.at, LS_Winterprospekt_2026-27_DE_Low.pdf, read 2026-12-26) and its list, two readings agree; OpenStreetMap has Paulipiste on the red 4 and Sepp'n-Leit'n on the red 2"
 }
