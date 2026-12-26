@@ -33,5 +33,38 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "way_names": {
+  "330271464": "Sektion Fleschen-Gassen",
+  "1036786623": "Sektion Fleschen-Gassen",
+  "670654569": "Sektion Fleschen-Gassen",
+  "1148328972": "Sektion Fleschen-Gassen",
+  "200077624": "Sektion Furggulti-Fleschen",
+  "1148899254": "Sektion Furggulti-Fleschen",
+  "1148581579": "Sektion Furggulti-Fleschen",
+  "1036786628": "Sektion Furggulti-Fleschen",
+  "1036786622": "Beich",
+  "670654570": "Matten 2",
+  "670654568": "Matten 1",
+  "330277575": "Fleschenpiste",
+  "330271465": "Fleschenpiste",
+  "1148328971": "Fleschenpiste",
+  "670654571": "Schwarzepiste",
+  "1435346661": "Strasse",
+  "1459544930": "Strasse",
+  "1241614221": "Strasse",
+  "843407793": "Strasse"
+ },
+ "way_names_note": "placed by the numbers on the resort's own live winter map and piste report (infosnow.ch/~apgmontagne/?id=184&tab=map-wi, linked from www.bellwald.ch, state of 2026-12-26 15:45), two readings agree",
+ "split_ways_note": "above the junction with 1148328964 it is the end of black 6 Rapito, below it blue 8 Matten 2: the resort's own live winter map and piste report (infosnow.ch/~apgmontagne/?id=184&tab=map-wi, linked from www.bellwald.ch, state of 2026-12-26 15:45)",
+ "split_ways": {
+  "1036786621": [
+   [
+    8.165468,
+    46.439632
+   ],
+   "Rapito",
+   "Matten 2"
+  ]
  }
 }

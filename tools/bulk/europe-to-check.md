@@ -10,7 +10,7 @@ current map or run list. A mountain that is only named in a list of claims, or h
 - **146** come first: their levels do not all rest on a source of the resort read since 2026-12-21.
 - **303** come after them: their levels were compared with the resort's own list or map since 2026-12-21, but names, lifts, missing and hidden runs were not.
 
-Of the first 146: **59** are done, **7** could only be done in part, **22** are not possible, **1** waits for the owner, **57** are still to do.
+Of the first 146: **62** are done, **8** could only be done in part, **30** are not possible, **1** waits for the owner, **45** are still to do.
 
 This file is the reference: a mountain gets its result in the last column.
 
@@ -116,18 +116,18 @@ This file is the reference: a mountain gets its result in the last column.
 | 87 | Ski Králičák (`kralicak`) | Olomouc, Czechia | 6 | 6 | part of its levels read 2026-12-24 | done 2026-12-26, `full-checks-zb.md` |
 | 88 | Skizentrum Pfronten (`skizentrum-pfronten`) | Bavaria, Germany | 6 | 6 |  | done 2026-12-26, `full-checks-zb.md` |
 | 89 | Figura Praděd (`figura-praded`) | Moravian-Silesian, Czechia | 6 | 5 | its site answers again, not read yet | not possible: its site has no map or list of runs |
-| 90 | Bellwald (`bellwald`) | Valais, Switzerland | 6 | 4 |  |  |
-| 91 | Nybroberget (`nybroberget`) | Dalarna, Sweden | 6 | 4 |  |  |
-| 92 | Vals (`vals`) | Graubunden, Switzerland | 6 | 4 |  |  |
-| 93 | Ski centar "Ravna Planina" (`centar-ravna-planina-pale-center-ravna-p`) | Republic of Srpska, BA | 6 | 3 |  |  |
-| 94 | Gantrisch - Gurnigel (`gantrisch-gurnigel`) | Bern, Switzerland | 6 | 2 |  |  |
-| 95 | Severní svahy (`severni-svahy`) | Olomouc, Czechia | 5 | 5 | part of its levels read 2026-12-24 |  |
-| 96 | Varingskollen (`varingskollen`) | Viken, Norway | 5 | 5 |  |  |
-| 97 | Oslo Skisenter (`oslo-skisenter`) | Oslo, Norway | 5 | 4 |  |  |
-| 98 | Jeizinen (`jeizinen`) | Valais, Switzerland | 4 | 6 |  |  |
-| 99 | Narvikfjellet (`narvikfjellet`) | Nordland, Norway | 4 | 6 |  |  |
-| 100 | Wintersport Arena Holzelfingen (`wintersport-arena-holzelfingen`) | Baden-Württemberg, Germany | 4 | 6 | its site answers again, not read yet |  |
-| 101 | Hocheck Erlebnisberg Oberaudorf (`hocheck-erlebnisberg-oberaudorf`) | Bavaria, Germany | 4 | 5 |  |  |
+| 90 | Bellwald (`bellwald`) | Valais, Switzerland | 6 | 4 |  | done 2026-12-26, `full-checks-zc.md` |
+| 91 | Nybroberget (`nybroberget`) | Dalarna, Sweden | 6 | 4 |  | done 2026-12-26, `full-checks-zc.md` |
+| 92 | Vals (`vals`) | Graubunden, Switzerland | 6 | 4 |  | not possible: its piste plan is on a host without a readable robots.txt |
+| 93 | Ski centar "Ravna Planina" (`centar-ravna-planina-pale-center-ravna-p`) | Republic of Srpska, BA | 6 | 3 |  | not possible: its map pictures cannot be read |
+| 94 | Gantrisch - Gurnigel (`gantrisch-gurnigel`) | Bern, Switzerland | 6 | 2 |  | not possible: its site has no map or list of runs |
+| 95 | Severní svahy (`severni-svahy`) | Olomouc, Czechia | 5 | 5 | part of its levels read 2026-12-24 | done 2026-12-26, `full-checks-zc.md` |
+| 96 | Varingskollen (`varingskollen`) | Viken, Norway | 5 | 5 |  | partly 2026-12-26, `full-checks-zc.md` |
+| 97 | Oslo Skisenter (`oslo-skisenter`) | Oslo, Norway | 5 | 4 |  | not possible: its site cuts the connection |
+| 98 | Jeizinen (`jeizinen`) | Valais, Switzerland | 4 | 6 |  | not possible: its site is closed to us (robots.txt) |
+| 99 | Narvikfjellet (`narvikfjellet`) | Nordland, Norway | 4 | 6 |  | not possible: its site is closed to us (robots.txt) |
+| 100 | Wintersport Arena Holzelfingen (`wintersport-arena-holzelfingen`) | Baden-Württemberg, Germany | 4 | 6 | its site answers again, not read yet | not possible: the certificate of its site is not valid |
+| 101 | Hocheck Erlebnisberg Oberaudorf (`hocheck-erlebnisberg-oberaudorf`) | Bavaria, Germany | 4 | 5 |  | not possible: its site is closed to us (robots.txt) |
 | 102 | Rosswald (`rosswald`) | Valais, Switzerland | 4 | 5 |  |  |
 | 103 | Saint-Cergue (`saint-cergue`) | Vaud, Switzerland | 4 | 5 | part of its levels read 2026-12-24 |  |
 | 104 | Le Granier (`le-granier`) | Savoie, France | 4 | 4 |  |  |

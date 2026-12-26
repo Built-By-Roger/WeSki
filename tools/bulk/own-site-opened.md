@@ -348,3 +348,8 @@ runs the hill), Tussey (a list, no map), Fairview (`/api/` is closed). **Not ope
 with the list of runs), Čertov (skicertov.sk), Rinerhorn (api.davos.ch), Králičák (www.mujkralicak.cz), Pfronten (skizentrum.pfronten.de). Cluses' tourist office for Mont-Saxonnex
 (www.cluses-montagnes-tourisme.com, crawl-delay 5). **Without a map or list for us:** Jochgrimm (oclini.com), Figura Praděd (www.figura.cz), Sillian (Intermaps). **Not opened:** Ulricehamn (certificate not valid),
 Hoch-Imst (consent page).
+
+**Europe, eighth group (`full-checks-zc.md`, 2026-12-26): open, maps or lists read:** Bellwald (www.bellwald.ch, infosnow.ch), Nybroberget (borlangealpin.com), Severní svahy (cervenohorskesedlo.eu), Varingskollen
+(www.skimore.no, list only; its map picture stands on a host that refuses us). For patrol numbers: www.grousemountain.com, courchevel.com, static.apidae-tourisme.com. **Without a readable map or list:** Ravna Planina
+(www.ski-rp.com), Gantrisch-Gurnigel (skiliftegantrischgurnigel.ch), Vals (vals.ch; its plan is on a host without a readable robots.txt). **Not opened:** Jeizinen, Narvikfjellet and Hocheck (robots.txt), Oslo Skisenter
+(connection cut), Holzelfingen (certificate not valid).

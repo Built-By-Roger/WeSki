@@ -1,11 +1,50 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-15",
+ "source": "the resort's own list of runs with levels (www.skimore.no/varingskollen/status, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Hakkebakken": 1,
   "Kariløypa": 2,
-  "Olaløypa": 3
+  "Olaløypa": 3,
+  "Terrengparken": 2
  },
  "scheme": "colour",
- "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (www.skimore.no gives only the number of open slopes; the map is inside an app); the ratings stay as they are"
+ "full_check": "2026-12-26: names, levels and lifts compared with the resort's own list of runs with levels (www.skimore.no/varingskollen/status, read 2026-12-26): Barnebakken green, Trollparken green, Hakkebakken blue, Terrengparken red, Olaløypa black, Kariløypa red. Hakkebakken II (green) is perhaps its Trollparken and keeps its name. The piste map stands on a host that refuses us, so lines were not compared",
+ "changes": [
+  {
+   "run": "Terrengparken",
+   "way": 475129800,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own list of runs with levels (www.skimore.no/varingskollen/status, read 2026-12-26): red (Middels)",
+   "date": "2026-12-26",
+   "method": "list, by unique name; made harder"
+  },
+  {
+   "run": "Terrengparken",
+   "way": 79176617,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own list of runs with levels (www.skimore.no/varingskollen/status, read 2026-12-26): red (Middels)",
+   "date": "2026-12-26",
+   "method": "list, by unique name; made harder"
+  },
+  {
+   "run": "Terrengparken",
+   "way": 676289909,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own list of runs with levels (www.skimore.no/varingskollen/status, read 2026-12-26): red (Middels)",
+   "date": "2026-12-26",
+   "method": "list, by unique name; made harder"
+  },
+  {
+   "run": "Terrengparken",
+   "way": 475129803,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own list of runs with levels (www.skimore.no/varingskollen/status, read 2026-12-26): red (Middels)",
+   "date": "2026-12-26",
+   "method": "list, by unique name; made harder"
+  }
+ ]
 }
