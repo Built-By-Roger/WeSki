@@ -35,6 +35,12 @@
   "skimap": "1549",
   "web": "https://www.yuzawa-nakazato.com/winter/"
  },
+ "way_tags": {
+  "404918347": {
+   "aerialway:detachable": "yes"
+  }
+ },
+ "way_tags_note": "the resort calls it 第1高速リフト (No. 1 high-speed lift) in its timetable and on its 2027 course map (www.yuzawa-nakazato.com/winter/gerende/course/, read 2026-12-26); the name is the only sign, no ride time is given, 5 m/s is our standard speed",
  "area_name": "湯沢中里スキーリゾート",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",
@@ -45,11 +51,17 @@
  "way_names": {
   "504313959": "Training",
   "504313960": "Extreme",
-  "504313961": "Challenge"
+  "504313961": "Challenge",
+  "504313962": "Skyline",
+  "504313953": "Smile",
+  "504313964": "Smile"
  },
  "way_names_note": {
   "504313959": "in OpenStreetMap a backcountry line without a name; S5 Challenge, S6 Extreme and S7 Training on the 2027 course map, black (advanced), ungroomed, read 2026-12-26, two readings agree",
   "504313960": "in OpenStreetMap a backcountry line without a name; S5 Challenge, S6 Extreme and S7 Training on the 2027 course map, black (advanced), ungroomed, read 2026-12-26, two readings agree",
-  "504313961": "in OpenStreetMap a backcountry line without a name; S5 Challenge, S6 Extreme and S7 Training on the 2027 course map, black (advanced), ungroomed, read 2026-12-26, two readings agree"
+  "504313961": "in OpenStreetMap a backcountry line without a name; S5 Challenge, S6 Extreme and S7 Training on the 2027 course map, black (advanced), ungroomed, read 2026-12-26, two readings agree",
+  "504313962": "S2 on the 2027 course map, blue there (intermediate), from the top of lift 1 to the top of lift 2; read 2026-12-26",
+  "504313953": "M1 on the 2027 course map, green, one of the two lines from the top of lift 3; read 2026-12-26",
+  "504313964": "M1 on the 2027 course map, green, one of the two lines from the top of lift 3; read 2026-12-26"
  }
 }

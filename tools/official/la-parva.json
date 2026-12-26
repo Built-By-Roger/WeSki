@@ -428,6 +428,51 @@
    "source": "on neither the resort's list nor its 2026 map; it falls 30 % on average (51 % at its start) and only red runs lead to it and on from it",
    "date": "2026-12-23",
    "method": "rule"
+  },
+  {
+   "run": "Las Flores",
+   "way": "301593589",
+   "from": 1,
+   "to": 2,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map, read 2026-12-26): red (difícil); the upper part of red Lomo Flores and Quebrada Flores, which start at Camino La Bandera; only those two go on from it",
+   "date": "2026-12-26",
+   "method": "by place, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "(unnamed, top of lift 12 to Lomo Flores)",
+   "way": "696792705",
+   "from": 1,
+   "to": 2,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map, read 2026-12-26): red (difícil); the map draws a red line from the top of lift 12 to the foot of Lomo Flores",
+   "date": "2026-12-26",
+   "method": "by place, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "(unnamed, foot of Hoya Vegas)",
+   "way": "696792149",
+   "from": 1,
+   "to": 2,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map, read 2026-12-26): red (difícil); the last stretch of red Hoya Vegas to the bottom of lift 8",
+   "date": "2026-12-26",
+   "method": "by place, two readers (the second without knowing our colour)"
+  },
+  {
+   "run": "(unnamed, start of Hoya Vegas)",
+   "way": "696792148",
+   "from": 1,
+   "to": 2,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map, read 2026-12-26): red (difícil); the way from the top of lift 8 into red Hoya Vegas; only red and black runs go on from it",
+   "date": "2026-12-26",
+   "method": "by place, two readers (the second without knowing our colour; it named this piece only as the way into Hoya Vegas)"
+  },
+  {
+   "run": "Escape",
+   "way": "696792701",
+   "from": 1,
+   "to": 2,
+   "source": "https://laparva.cl/wp-content/uploads/2026/07/MAPA-2026@2x-2.png (the resort's 2026 winter map, read 2026-12-26): red (difícil); the end of Agua Viva down to the bottom of lift 15, after black Pioneros has joined",
+   "date": "2026-12-26",
+   "method": "by place, two readers (the second without knowing our colour: \"likely\")"
   }
  ],
  "runs_note": "Levels, not colours (2026-12-22): the resort's run list and map read green Principiante, blue Intermedio, red Avanzado, black Experto. Blue is intermediate here, and a colour file would put it in the lowest level for directions, so green is stored as 0, blue 1, red 2 (shown as a black diamond) and black 3 (double black). Ski routes are 3 as well: Choroy, Picaflor. First rating file, 2026-12-22. Levels from the resort's run list mapped to colours (P green, I blue, A red, E black), as the resort's own map colours them; where the list and the map differ the harder is kept: La Paloma (list P, map red) and Quebrada Verde (list A, map black). Names only on the map (Vegas Norte, Vegas Sur, Travesía, the Camino runs, A Telesilla Fabres, Tórtolas Sur, La Muela Baja) take the map's colour. Picaflor and Choroy are the map's off-piste zones (Zona Fuera de Pista) and stay ski routes. Nevada Bajo, Media and Alto are OpenStreetMap's pieces of Nevada; Pioneros Alto of Pioneros. Not drawn, as OpenStreetMap has no line for them: Camino La Muela, Estadio Nevada, Estadio Quebrada Verde, Estadio Vegas Norte, Estadio Vegas Sur, Golondrina, La Muela Baja, Tórtolas Sur. OpenStreetMap runs on neither the list nor the map (58, Conejito, El Don, Escape, Esperanza, Estadio 3.100, JC, La Muela Sur, Las Flores, Mahuida, Manantiales, Súper Amarillo) are shown only as linking pieces or faded as unofficial, by the build's existence rule.",
@@ -436,9 +481,14 @@
   "696792154": 1,
   "20696792154": 2,
   "793489668": 2,
-  "696792695": 2
+  "696792695": 2,
+  "301593589": 2,
+  "696792705": 2,
+  "696792149": 2,
+  "696792148": 2,
+  "696792701": 2
  },
- "way_ratings_note": "2026-12-23: Manantiales 696792154 is on neither the resort's list nor its map by name, but by place it is the upper part of red Barros Negros: the map draws one red line west from the top of lifts 1 and 6, from which two red loops go down (our 793489668 and 696792693). The line is cut at 143 m, where blue Piuquenes leaves it (split_ways in the config): the first part is blue, as the way to Piuquenes (one reader sees red there too), the rest (20696792154) is red. The map draws nothing beyond the start of the outer loop at 779 m, nor the runs that go on from there (696792695, 793489670): that last part keeps red, the harder reading, until the rebuild. 696792695 was blue and takes red too, as a guess: on neither the resort's list nor its 2026 map; it falls 30 % on average (51 % at its start) and only red runs lead to it and on from it.",
+ "way_ratings_note": "2026-12-23: Manantiales 696792154 is on neither the resort's list nor its map by name, but by place it is the upper part of red Barros Negros: the map draws one red line west from the top of lifts 1 and 6, from which two red loops go down (our 793489668 and 696792693). The line is cut at 143 m, where blue Piuquenes leaves it (split_ways in the config): the first part is blue, as the way to Piuquenes (one reader sees red there too), the rest (20696792154) is red. The map draws nothing beyond the start of the outer loop at 779 m, nor the runs that go on from there (696792695, 793489670): that last part keeps red, the harder reading, until the rebuild. 696792695 was blue and takes red too, as a guess: on neither the resort's list nor its 2026 map; it falls 30 % on average (51 % at its start) and only red runs lead to it and on from it. 2026-12-26: 301593589, 696792705, 696792149 and 696792148 were blue on no source of the resort; by place they are parts of runs its 2026 map draws red. Escape (696792701) is the red end of Agua Viva.",
  "unconfirmed": {
   "696792695": "on neither the resort's list nor its 2026 map; it falls 30 % on average (51 % at its start) and only red runs lead to it and on from it"
  },

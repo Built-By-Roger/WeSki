@@ -11,8 +11,14 @@
   "Parallel": 2,
   "Challenge": 3,
   "Training": 3,
-  "Extreme": 3
+  "Extreme": 3,
+  "Skyline": 2,
+  "Smile": 0
  },
  "scheme": "colour",
- "runs_added_note": "2026-12-26: S5 Challenge, S6 Extreme and S7 Training on the 2027 course map, black (advanced), ungroomed, read 2026-12-26, two readings agree"
+ "runs_added_note": "2026-12-26: S5 Challenge, S6 Extreme and S7 Training on the 2027 course map, black (advanced), ungroomed, read 2026-12-26, two readings agree",
+ "notes": [
+  "2026-12-26: read again on the 2027 course map and the typed course list, which agree. Skyline (S2) and both lines of Smile (M1) now have their names. Our \"No. 5\" is N2 キャノピー (Canopy) on that map, green; 504313951 is M2 ファミリー (Family) in its upper half and M3 フォレスト (Forest) in its lower half, both green. Not renamed.",
+  "The 1st romance chair (504313963) is on neither the 2027 course map nor the timetable, but the resort's off-piste map still draws three lifts there: kept until the resort's sources agree."
+ ]
 }
