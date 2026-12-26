@@ -29,5 +29,16 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "way_names": {
+  "76859925": "Patriots",
+  "1356167595": "Patriots",
+  "76859921": "Big Blue Headwall",
+  "330728320": "Chute",
+  "1355828253": "Plimoth",
+  "1355828250": "Revolution",
+  "903463066": "Tea Party Carpet",
+  "903463067": "Fenway Carpet"
+ },
+ "way_names_note": "as printed on the hill's own trail map (bluehillsboston.com, file BHSA_Trail-Map-scaled, read 2026-12-26); the two carpets from its conditions page, each beside the run of its name"
 }

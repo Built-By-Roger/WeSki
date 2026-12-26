@@ -1,6 +1,6 @@
 {
- "source": "the resort's typed trail list with a difficulty for each trail (bryceresort.com, Conditions page)",
- "fetched": "2026-12-23",
+ "source": "the resort's own typed trail list with a difficulty for each trail and its trail map (bryceresort.com, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Bunny": 0,
   "Little Nip": 0,
@@ -16,5 +16,7 @@
   "Randy's Remedy": 2
  },
  "runs_note": "All 12 trails agree with live. The list calls Bunny \"Bunny Slope\"",
- "changes": []
+ "changes": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every line placed the same way and every level the same",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with list and map; every level is the same. The map prints Speakeasy and Redeye, the list Red Eye. The outermost carpet is the Tubing Carpet and is hidden. Printed there and not on ours: Thunder Jug Terrain Park"
 }

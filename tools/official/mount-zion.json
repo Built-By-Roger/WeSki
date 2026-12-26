@@ -1,16 +1,38 @@
 {
- "source": "Mt. Zion trail map 2026",
- "fetched": "2026-12-14",
+ "source": "the hill's own trail map (www.gogebic.edu, file mtziontrailmap.jpg, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Bunny Bowl": 0,
   "Dog Leg": 1,
-  "Given'er": 2,
+  "Givener": 2,
   "Main Slope": 1,
   "Park Road": 0,
   "Powerline": 2,
   "Sunshine": 0,
   "Terminator": 2,
-  "The Chute": 1
+  "The Chute": 1,
+  "Terrain Park": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "not_runs": {
+  "Tubing Hill": "the Snowtubing Park on the hill's own trail map"
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same; Terrain Park has one diamond",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the map. The lower ends of our Sunshine and Park Road cross the slopes written Upper Rope and Main Slope (blue); they stay green, because they are the only green way down",
+ "changes": [
+  {
+   "run": "Terrain Park",
+   "way": 1218935300,
+   "from": 3,
+   "to": 2,
+   "source": "the hill's own trail map (www.gogebic.edu, file mtziontrailmap.jpg, read 2026-12-26): one black diamond",
+   "date": "2026-12-26",
+   "method": "map, by name; easier",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ]
 }

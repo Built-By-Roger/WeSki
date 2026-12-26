@@ -40,6 +40,12 @@
   "Tubing Tow": "rule: tubing or sledding lift"
  },
  "drop_ways": {
-  "1218935298": "Tubing Tow: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
- }
+  "1218935298": "Tubing Tow: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released",
+  "1218935301": "Tubing Hill: the Snowtubing Park on the hill's own trail map, not a ski run"
+ },
+ "way_names": {
+  "1218935306": "Givener",
+  "1560245618": "Givener"
+ },
+ "way_names_note": "as printed on the hill's own trail map (www.gogebic.edu, file mtziontrailmap.jpg, read 2026-12-26)"
 }
