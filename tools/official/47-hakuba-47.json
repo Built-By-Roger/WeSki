@@ -23,10 +23,14 @@
    "way": "454570722",
    "from": 3,
    "to": 3,
-   "source": "the resort's own trail map (Map_JA.pdf, October 2026) and the joint Goryu and Hakuba 47 map for 2025-26: black, not the double diamond both maps have for expert runs",
-   "date": "2026-12-24",
-   "method": "Two resort maps. The sign stays black; the inner level goes from 3 on live to 2 at a rebuild, which is easier for directions, allowed at the rebuild"
+   "source": "the resort's own trail map (Map_JA.pdf, October 2026): two black diamonds",
+   "date": "2026-12-26",
+   "method": "Read again with a second reader, blind: the level stays 3 as on live. The note of 2026-12-24 (no double diamond, 2 at a rebuild) was wrong"
   }
  ],
- "way_ratings_note": "Matched by place on the resort's map: Route 1 with its links red, Route 2 black, Route 3 black. Added 2026-12-24: Route 8 with the upper part of Route 7 454570742, Route 5 454570740, Route 6 454570741 with 454570721, Route 7 154250577 and 384123113, all green, as on live."
+ "way_ratings_note": "Matched by place on the resort's map: Route 1 with its links red, Route 2 black, Route 3 black. Added 2026-12-24: Route 8 with the upper part of Route 7 454570742, Route 5 454570740, Route 6 454570741 with 454570721, Route 7 154250577 and 384123113, all green, as on live. Read again 2026-12-26 with a plan that is not mirrored, two lifts matched first, a second reader blind: lifts C and D. Every run holds. The stretch above the top of lift C (454570742, 454570734) is the green Panorama course on the full map. Route 3 454570722 does carry the double diamond, so it keeps level 3; the note of 2026-12-24 that a rebuild may make it easier was wrong. Route 4 is missing on ours.",
+ "way_levels": {
+  "454570722": 3
+ },
+ "way_levels_note": "454570722 is Route 3, two black diamonds (超上級者コース) on the resort's own map (Map_JA.pdf, October 2026), read 2026-12-26, two readers"
 }

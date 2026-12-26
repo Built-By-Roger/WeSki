@@ -1,8 +1,8 @@
 {
- "source": "resort's own piste map, September 2024 (skiportillo.com, Mapa de pistas), read by hand, 2026-12-22",
- "fetched": "2026-12-22",
+ "source": "resort's own piste map, September 2024 (skiportillo.com, Mapa de pistas), read by hand, 2026-12-22, and the resort's typed lists of slopes by level (skiportillo.com, Terreno esquiable and Esquí intermedio), 2026-12-26; the harder of the two counts",
+ "fetched": "2026-12-26",
  "runs": {
-  "Bajada Del Tren": 0,
+  "Bajada Del Tren": 1,
   "El Puma": 0,
   "Las Lomas": 1,
   "Canarios": 1,
@@ -10,7 +10,7 @@
   "Descenso": 1,
   "La Olla": 1,
   "Los Zorros": 1,
-  "David's Run": 1,
+  "David's Run": 2,
   "Primavera": 1,
   "Conejo": 1,
   "Plateau": 2,
@@ -46,7 +46,8 @@
   "1577716037": 1,
   "1577716038": 1,
   "1577716042": 2,
-  "1495487246": 3
+  "1495487246": 3,
+  "1577716049": 1
  },
  "way_ratings_note": "Unnamed on OpenStreetMap, matched by position on the resort's map, read twice. Blue: 26597825 (Juncalillo), 26597807 (Los Zorros), 26597845 (Conejo), 26598560 (the link from Las Lomas to El Puma), the short ways joining them at the tops of La Laguna, Juncalillo and Conejo (1577716054, 1577716055, 1577716056, 1577716060), and 26598316 (Canarios). Red: 26597855 (David's Run from the top of La Laguna: a short red piece at the top, then blue; the harder part counts). Black: both sides of Roca Jack (294766129, 294766133), El Caracara (294766136, 294766137), Las Vizcachas (294766132, 294766135) and Cóndor (28277532, 294766131). Green: 294766130 (El Puma). Not settled by the map and shown as guesses (\"unconfirmed\"): 1577716043 and 1577716049, left green, and, at the harder of two colours, 1577716042, 1577716037, 1577716038. 2026-12-23: pinned at the rating the live map has. A plain rebuild from OpenStreetMap could have shown it easier, and no source allows that (tools/bulk/easier_at_rebuild.py). Take a pin out only with a clear reading of the resort's own map or list. Ways: 1495487246.",
  "second_read": "A second reader, given only the resort's map and a plain plan without colours (2026-12-22), agrees on every run that has a line of its own on the map, except two that are now harder: 26597855 and 26598560. Not drawn as lines of their own: Super C, 1577716049, 1577716055, 1577716056, 1577716043. Not settled: 1577716037 and 1577716038 at the base (blue or green), and 1577716042 between Plateau (red) and Las Lomas (blue).",
@@ -68,14 +69,35 @@
    "source": "resort's own piste map, September 2024 (skiportillo.com, Mapa de pistas): drawn blue",
    "date": "2026-12-22",
    "method": "eye, second reader"
+  },
+  {
+   "run": "Bajada del Tren (all three pieces)",
+   "way": "294766127, 1577716044, 1577716045",
+   "from": 0,
+   "to": 1,
+   "source": "skiportillo.com/montana/terreno-esquiable/ names it under \"Pistas de esquí para intermedios\", and skiportillo.com/montana/experiencia-en-la-montana/ski-intermedio/ calls it \"una carrera azul fácil con un giro: esquiar a través de un túnel ferroviario\"; the map of September 2024 draws it green: the harder counts; its English pages say \"an easy blue run with a twist\" and list it under \"Intermediate slopes - Blue runs\"",
+   "date": "2026-12-26",
+   "method": "typed list, by name"
+  },
+  {
+   "run": "unnamed line beside Bajada del Tren",
+   "way": "1577716049",
+   "from": 0,
+   "to": 1,
+   "source": "no line of its own on the map; same slope as Bajada del Tren, steeper",
+   "date": "2026-12-26",
+   "method": "by place, a guess"
   }
  ],
  "unconfirmed": {
   "1577716042": "between Plateau (red) and Las Lomas (blue), with no line of its own on the resort's map: kept at the harder red",
   "1577716037": "at the base by El Corralito: a side of the blue Las Lomas triangle or a green line beside the carpet: kept at the harder blue",
   "1577716038": "at the base by El Corralito: a side of the blue Las Lomas triangle or a green line beside the carpet: kept at the harder blue",
-  "1495487246": "Super C is not on the resort's map: keeps OpenStreetMap's double black",
-  "1577716049": "no line of its own beside Bajada del Tren on the resort's map: keeps OpenStreetMap's green",
+  "1495487246": "Super C is not on the resort's map; the resort names it as unmarked backcountry: keeps OpenStreetMap's double black",
+  "1577716049": "no line of its own beside Bajada del Tren on the resort's map: at least as hard as Bajada del Tren, which the resort's typed lists call blue",
   "1577716043": "no line of its own between Las Lomas (blue) and Bajada del Tren (green) at the base: keeps OpenStreetMap's green"
- }
+ },
+ "typed_list_2026_12_26": "Compared by name. Green on the list: Corralito, La Princesa, El Puma. Blue: El Gaucho, Las Lomas, Los Canarios, Bajada del Tren, Juncalillo, Conejo, David's Run, Descenso, Los Zorros. Advanced: Plateau, David's Run. Expert: Roca Jack, Garganta, Las Vizcachas, El Cara Cara, Travesía, Lake Run. David's Run is on two lists: the harder is kept. Super C is on none of them.",
+ "second_read_2026_12_26": "A second reader, given only the map and a plain plan (north up): names and colours as here for every line the map draws; 1495487246 (Super C) and 1577716049 are not drawn; Bajada del Tren green on the map over its whole length (the typed lists say blue).",
+ "super_c": "Stays shown (controller, 2026-12-26). It is on neither the map nor the typed lists, but the resort names it on its backcountry page (https://skiportillo.com/en/our-mountain/downhill-skiing-experiences/backcountry-skiing-in-chile/, read 2026-12-26): \"Portillo has access to famous backcountry skiing including the Super C couloir which can be accessed by bootpacking 3,000 vertical feet. There is no marked route or bootpack in place\". Expert only, never on a lift route; directions do not reach it."
 }

@@ -4,16 +4,16 @@
  "trail_map": {
   "season": null,
   "year": 2026,
-  "source": "Hachi Kogen 2025 and 2026 trail maps (skimap.org maps 41283, 46719), course label colours read by hand; Japanese scheme: green beginner, red intermediate, black advanced",
-  "url": null,
+  "source": "the resort's own list of slopes with levels, lift page and course map",
+  "url": "https://www.hachi-hachikita.co.jp/hachi/slope.html",
   "skimap_area": "1734",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "Hachi Kogen 2025 and 2026 trail maps (skimap.org maps 41283, 46719), course label colours read by hand; Japanese scheme: green beginner, red intermediate, black advanced",
-  "fetched": "2026-12-15"
+  "source": "the resort's own course list with levels and course map, www.hachi-hachikita.co.jp/hachi/slope.html, read 2026-12-26: all nine names agree. Before that Hachi Kogen 2025 and 2026 trail maps (skimap.org maps 41283, 46719), course label colours read by hand; Japanese scheme: green beginner, red intermediate, black advanced",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": "gsi"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "#837"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

@@ -4,16 +4,16 @@
  "trail_map": {
   "season": "2025-26",
   "year": null,
-  "source": "Marunuma Kogen trail map 2025-26 (skimap.org map 47364), line colours read by hand; Japanese scheme",
-  "url": null,
+  "source": "the resort's daily list with grades, course map 2026 and interactive course map",
+  "url": "https://www.marunuma.jp/winter/status/",
   "skimap_area": "1450",
   "skimap_map": "47364",
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "Marunuma Kogen trail map 2025-26 (skimap.org map 47364), line colours read by hand; Japanese scheme",
-  "fetched": "2026-12-15"
+  "source": "Marunuma Kogen's daily list with grades (www.marunuma.jp/winter/status/, コースランク), 2026 course map (www.marunuma.jp/winter/course-guide/) and interactive course map (www.marunuma.jp/winter/course-map/); legend green beginner, red intermediate, blue advanced. First read from: Marunuma Kogen trail map 2025-26 (skimap.org map 47364)",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": "gsi"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "#837"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
