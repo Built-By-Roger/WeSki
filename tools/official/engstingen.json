@@ -19,10 +19,28 @@
  },
  "runs_note": "Every named run has the same colour on the list as on live. Schanze (1a and 8a), Ziehweg (2 and 10) and Waldabfahrt (4 and 9) each appear twice, with the same colour both times. The two green links, 669090135 and 669090165, are drawn green, and the blue one beside the children's lift is Skippy's Kinderland.",
  "not_on_map_note": "TSV Route is drawn dashed as a Ski-Tour. Below the ski hut the map draws it on the same line as the green link and the blue Ziehweg 10; our Ziehweg 669090159 keeps the resort's own blue for its number.",
- "changes": [],
+ "changes": [
+  {
+   "run": "TSV Route",
+   "way": "669090167",
+   "from": 2,
+   "to": 4,
+   "source": "the resort's own map (www.skilift-engstingen.de, Skigebiet_Kohltal_20171229_klein.png, read 2026-12-26): 6 is drawn dashed, and the key says Ski-Tour",
+   "date": "2026-12-26",
+   "method": "by its number; read twice, the second time blind; made harder: ski route",
+   "second_read": {
+    "to": 4,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ],
  "way_ratings": {
   "669090135": 0,
   "669090165": 0,
-  "669090159": 1
- }
+  "669090159": 1,
+  "669090167": 4
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: all 17 lines found, all sure. 669090159 (10 Ziehweg) is dashed blue; the key explains only the red dashes, so it stays a blue run",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own map (www.skilift-engstingen.de, Skigebiet_Kohltal_20171229_klein.png, read 2026-12-26); every level is the same or harder on ours. The TSV Route is a ski route now. Everything on the map is on ours. No rescue number found"
 }

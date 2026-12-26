@@ -2,7 +2,7 @@
  "checked": "2026-12-13",
  "note": "problems tools/check_connections.py lists for this mountain that are known and left, with the reason; tests/connections.test.js fails on any other",
  "unreachable": {
-  "Länsiväylä": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
+  "Länsiväylä": "no way: run 12 on the resort's map (himos.fi, read 2026-12-24 and 2026-12-26) starts at the top of lifts 5 and 6 on the north side, which our map does not have yet (row 699 in tools/bulk/rebuild-queue.md); it is drawn, and directions say there is no way to it"
  },
  "dead_end": {
   "Luoteisväylä": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
