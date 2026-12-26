@@ -23,7 +23,7 @@ Talabfahrt - oberer Teil, black to red (steepest 30 m 20 degrees).
 
 Lifts that also take people down, as the resort's own winter prices say: the Pré Richard chair at Bernex (it did already) and the Hündle gondola.
 
-Patrol numbers, read on 2026-12-26: Bernex, on the piste map: "Secours / Urgences : 112 ou 04.50.73.62.77". Gressoney-Saint-Jean, on the page of the ski area: "In caso di incidente o necessità chiama
+Patrol numbers, read on 2026-12-26: Bernex, on the piste map: "Secours / Urgences : 112 ou 04.50.73.62.77". Gressoney-Saint-Jean, in the red box on the piste map: "In caso di incidente o necessità chiama
 subito il soccorso in pista: +39 0125 303111". Both are also the number of the lift company. Grasgehren prints 112. The other pages give none.
 
 Could not be checked, their levels stay as they are: Crévacol and Confin (San Bernardino), whose sites refuse us. Näsfjället is closed for good; the owner has the question.
