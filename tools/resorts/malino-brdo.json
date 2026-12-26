@@ -36,5 +36,11 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "48497088": "Malinô - vrchol",
+  "49365536": "H 210 Zalomená poma",
+  "302353417": "H 130 Poma"
+ },
+ "way_names_note": "the lifts B, C and D on the resort's own winter map 2026/27 with its list of lifts and runs (skipark.sk, read 2026-12-26); two readings, the second blind, agree. In OpenStreetMap B and C have the same name, Vrchol"
 }

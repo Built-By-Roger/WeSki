@@ -12,7 +12,7 @@ current map or run list. A mountain that is only named in a list of claims, or h
 
 Of the first 146: **87** are done, **18** could only be done in part, **40** are not possible, **1** waits for the owner, **0** are still to do.
 
-Of the 303 after them: **133** are done, **6** could only be done in part, **2** are not possible, **162** are still to do.
+Of the 303 after them: **146** are done, **6** could only be done in part, **3** are not possible, **148** are still to do.
 
 This file is the reference: a mountain gets its result in the last column.
 
@@ -371,29 +371,29 @@ This file is the reference: a mountain gets its result in the last column.
 | 335 | Kappl (`kappl`) | Tyrol, Austria | 8 | 12 |  |  |
 | 336 | Bachledova dolina (`bachledova-dolina`) | Presov, Slovakia | 8 | 11 |  | done 2026-12-26, `full-checks-zq.md` |
 | 337 | Liepkalnis, Lipówka (`liepkalnis-lipowka`) | Vilnius, LT | 8 | 10 |  | done 2026-12-26, `full-checks-zq.md` |
-| 338 | Straja (`straja`) | Hunedoara, RO | 8 | 10 |  |  |
+| 338 | Straja (`straja`) | Hunedoara, RO | 8 | 10 |  | done 2026-12-26, `full-checks-zr.md` |
 | 339 | Skigebiet Geißkopf (`geikopf`) | Bavaria, Germany | 8 | 8 |  | done 2026-12-26, `full-checks-zq.md` |
 | 340 | Chamois (`chamois`) | Valle D'Aosta, Italy | 8 | 7 |  |  |
-| 341 | Les Pléiades (`les-pleiades`) | Vaud, Switzerland | 8 | 7 |  |  |
-| 342 | Didveli (`didveli`) | Samtskhe-Javakheti, GE | 8 | 6 |  |  |
+| 341 | Les Pléiades (`les-pleiades`) | Vaud, Switzerland | 8 | 7 |  | done 2026-12-26, `full-checks-zr.md` |
+| 342 | Didveli (`didveli`) | Samtskhe-Javakheti, GE | 8 | 6 |  | done 2026-12-26, `full-checks-zr.md` |
 | 343 | Hörnerbahn Bolsterlang (`hornerbahn-bolsterlang`) | Bavaria, Germany | 8 | 6 |  |  |
 | 344 | Skigebiet Schetteregg (`schetteregg`) | Vorarlberg, Austria | 8 | 6 |  | done 2026-12-26, `full-checks-zq.md` |
-| 345 | Vigo di Fassa - Ciampedie (`vigo-di-fassa-ciampedie`) | Trento, Italy | 8 | 6 |  |  |
-| 346 | Goulier-Neige (`goulier-neige`) | Ariège, France | 8 | 5 |  |  |
+| 345 | Vigo di Fassa - Ciampedie (`vigo-di-fassa-ciampedie`) | Trento, Italy | 8 | 6 |  | done 2026-12-26, `full-checks-zr.md` |
+| 346 | Goulier-Neige (`goulier-neige`) | Ariège, France | 8 | 5 |  | done 2026-12-26, `full-checks-zr.md` |
 | 347 | Rangger Köpfl (`rangger-kopfl`) | Tyrol, Austria | 8 | 5 |  | done 2026-12-26, `full-checks-zq.md` |
 | 348 | San Vito di Cadore (`san-vito-di-cadore`) | Belluno, Italy | 8 | 5 |  | done 2026-12-26, `full-checks-zq.md` |
 | 349 | Anilio-Metsovo (`anilio-metsovo`) | Epirus, GR | 8 | 4 |  | done 2026-12-26, `full-checks-zq.md` |
-| 350 | Brusson (`brusson`) | Valle D'Aosta, Italy | 8 | 4 |  |  |
-| 351 | Wiriehorn (`wiriehorn`) | Bern, Switzerland | 8 | 4 |  |  |
-| 352 | Czarna Góra (`czarna-gora`) | dolnoslaskie, Poland | 7 | 13 |  |  |
+| 350 | Brusson (`brusson`) | Valle D'Aosta, Italy | 8 | 4 |  | done 2026-12-26, `full-checks-zr.md` |
+| 351 | Wiriehorn (`wiriehorn`) | Bern, Switzerland | 8 | 4 |  | done 2026-12-26, `full-checks-zr.md` |
+| 352 | Czarna Góra (`czarna-gora`) | dolnoslaskie, Poland | 7 | 13 |  | not possible: the site's robots.txt refuses our kind of client, 2026-12-26 |
 | 353 | Zolotaya Dolina (`resort-leningrad`) | Leningrad, RU | 7 | 13 |  |  |
-| 354 | Ski&Bike Špičák (`bike-spicak`) | Plzeň, Czechia | 7 | 9 |  |  |
-| 355 | Les Paccots (`les-paccots`) | Fribourg, Switzerland | 7 | 9 |  |  |
-| 356 | Muntele Mic (`muntele-mic`) | Caras-Severin, RO | 7 | 8 |  |  |
-| 357 | Nesfjellet Alpinsenter (`nesfjellet-alpinsenter`) | Viken, Norway | 7 | 8 |  |  |
+| 354 | Ski&Bike Špičák (`bike-spicak`) | Plzeň, Czechia | 7 | 9 |  | done 2026-12-26, `full-checks-zr.md` |
+| 355 | Les Paccots (`les-paccots`) | Fribourg, Switzerland | 7 | 9 |  | done 2026-12-26, `full-checks-zr.md` |
+| 356 | Muntele Mic (`muntele-mic`) | Caras-Severin, RO | 7 | 8 |  | done 2026-12-26, `full-checks-zr.md` |
+| 357 | Nesfjellet Alpinsenter (`nesfjellet-alpinsenter`) | Viken, Norway | 7 | 8 |  | done 2026-12-26, `full-checks-zr.md` |
 | 358 | Poiana Brașov (`poiana-brasov`) | Brasov, RO | 7 | 8 |  |  |
-| 359 | Malinô Brdo (`malino-brdo`) | Zilina, Slovakia | 7 | 7 |  |  |
-| 360 | Tanvaldský Špičák (`tanvaldsky-spicak`) | Liberec, Czechia | 7 | 7 |  |  |
+| 359 | Malinô Brdo (`malino-brdo`) | Zilina, Slovakia | 7 | 7 |  | done 2026-12-26, `full-checks-zr.md` |
+| 360 | Tanvaldský Špičák (`tanvaldsky-spicak`) | Liberec, Czechia | 7 | 7 |  | done 2026-12-26, `full-checks-zr.md` |
 | 361 | Ski Center Stara planina (`center-stara-planina`) | Pirotski upravni okrug, RS | 7 | 6 |  |  |
 | 362 | Malyovitsa (`malyovitsa`) | Sofia, BG | 7 | 5 |  |  |
 | 363 | Valdres Alpinsenter (`valdres-alpinsenter`) | Innlandet, Norway | 7 | 5 |  |  |

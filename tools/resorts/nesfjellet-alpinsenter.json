@@ -51,5 +51,20 @@
   }
  },
  "way_tags": {"50021512": {"aerialway:detachable": "yes"}},
- "way_tags_note": "Nesfjellet-Ekspressen: the name is the only sign that this chair is an express chair; no resort page read that says so, and no ride time found (2026-12-25)"
+ "way_tags_note": "Nesfjellet-Ekspressen: the name is the only sign that this chair is an express chair; no resort page read that says so, and no ride time found (2026-12-25)",
+ "way_names": {
+  "263681102": "Rodegard",
+  "263681110": "Tilbringern",
+  "263681103": "Returen",
+  "263681105": "Returen",
+  "263681108": "Returen",
+  "263681106": "Søndre",
+  "263681104": "Nordre",
+  "263681107": "Frikjøring",
+  "103814920": "Turisten",
+  "1144855994": "Syningen",
+  "1160755731": "Syningen",
+  "1144855993": "Syningen"
+ },
+ "way_names_note": "2, 5, 6, 7, 8, 9, 10 and 12 by their numbers on the resort's own map of 2026 (nesfjellet.no, oppdatertløypekart2026.png, read 2026-12-26); two readings, the second blind, agree"
 }
