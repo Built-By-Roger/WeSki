@@ -33,5 +33,14 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
+ },
+ "way_tags": {
+  "13729890": {"aerialway:detachable": "yes"}
+ },
+ "way_tags_note": "Quarter Dollar: 'high-speed quad' in the key of the resort's 2026-27 Dollar Mountain trail map (www.sunvalley.com, maps and guides), read 2026-12-26",
+ "way_names": {
+  "776091006": "Sepp's Bowl",
+  "776091019": "Elkhorn Face",
+  "1305837567": "Bitterroot Bowl"
  }
 }

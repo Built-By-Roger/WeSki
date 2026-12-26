@@ -27,7 +27,7 @@
  },
  "hand_check": {
   "date": "2026-12-26",
-  "note": "#837: levels, joins, lifts; the resort's current map read by a second reader who did not know ours, nothing changed; Deerfoot is green in the drawing and black in the map's key; no patrol number on the pages read"
+  "note": "#837: levels, joins, lifts; the resort's current map read by a second reader who did not know ours, levels unchanged; Deerfoot is green in the drawing and black in the map's key, shown as not confirmed; no patrol number on the pages read"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

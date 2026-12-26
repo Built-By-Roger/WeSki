@@ -1216,7 +1216,11 @@
   },
   "blacktail-mountain": {
    "country": "US",
-   "checked": "2026-12-13"
+   "phone": "406-609-4209",
+   "tel": "+14066094209",
+   "label": "Patrol direct line",
+   "source": "https://adventure.blacktailmountain.com/the-mountain/",
+   "checked": "2026-12-26"
   },
   "blafjoll": {
    "country": "IS",
@@ -3706,8 +3710,8 @@
    "phone": "540-289-4925",
    "tel": "+15402894925",
    "label": "Massanutten Ski & Bike Patrol",
-   "source": "https://www.massresort.com/play/safety-message/ski-patrol/",
-   "checked": "2026-11-24"
+   "source": "https://www.massresort.com/about/safety/",
+   "checked": "2026-12-26"
   },
   "master-lesser-poland-voivodeship-eec299": {
    "country": "PL",

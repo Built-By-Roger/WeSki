@@ -301,3 +301,7 @@ another session's later with a check for automated readers.
 **White Pine (`white-pine`), Sky Tavern (`sky-tavern`): open since 2026-12-26.** `hand-check-priority.md` listed both as closed, because their robots.txt names our kind of
 reader. It is the standard file of their website maker: the names stand in one group together with `*`, and the group closes only a few paths. Everything else may be read. A site
 whose robots.txt closes everything to our kind of reader in a group of its own stays closed.
+
+**Left out of the part of 2026-12-26 (`full-checks-m.md`), nothing worked around:** Steeplechase (`steeplechase-snowboard`): its trail map is only on static.wixstatic.com, which refuses us.
+Treetops (`treetops-sylvan`): its robots.txt closes all PDF files and the trail map is one. Mount Lemmon (`mount-lemmon-valley`): www.skithelemmon.com says a trail map will be added
+soon. Royal Mountain: royalmountain.com without www has a certificate that fails. Montage Mountain (`montage-mountain`): no address of its own is known here.
