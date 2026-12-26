@@ -1,4 +1,5 @@
 {
+ "map_file_note": "The map on the resort's site is called BAT_270918_SATOS_PLAN_PISTE_CHABANON.jpg, which reads like 2018. It is not an old map: its colours are those of the 2025 edition and the file is dated September 2026, so it counts as current (2026-12-26).",
  "source": "Chabanon's own piste map (skimap.org map 41659, 2025), compared line by line with the resort's earlier edition (skimap.org 21711, made 2019-12-29). The two have different drawings; where they disagree on a colour the newer map is used, which is the harder one every time.",
  "fetched": "2026-12-22",
  "runs": {

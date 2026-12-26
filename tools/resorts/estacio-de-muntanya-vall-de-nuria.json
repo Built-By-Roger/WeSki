@@ -36,5 +36,13 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "205994059": "Les Creus",
+  "1563288808": "Les Creus",
+  "1563288809": "Les Creus",
+  "1563288807": "Les Creus",
+  "710730191": "Les Creus"
+ },
+ "way_names_note": "the upper part of 5 Les Creus, from the top of the La Pala chairlift to the cable car, on the resort's own winter piste map 2025 with its run table (pirineu365.cat, read 2026-12-26); two readings, the second blind, agree"
 }
