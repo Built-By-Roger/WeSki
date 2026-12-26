@@ -47,5 +47,15 @@
   "Magic carpet": "rule: not joined to the rest of the lifts on the map"
  },
  "two_way_lifts": ["156077437"],
- "two_way_lifts_note": "sportberg-goldeck.com/en/winter/tarife: 'Mountain and descent' for pedestrians and non-skiers on the Goldeckbahn, 'last descent' on 24 December; read 2026-12-24"
+ "two_way_lifts_note": "sportberg-goldeck.com/en/winter/tarife: 'Mountain and descent' for pedestrians and non-skiers on the Goldeckbahn, 'last descent' on 24 December; read 2026-12-24",
+ "way_names": {
+  "1418401671": "13 Skiroute Steilhang",
+  "328854966": "1 Moosboden",
+  "328854967": "S1 Nord",
+  "1418401663": "8 Dorfweg",
+  "1418401669": "8 Dorfweg",
+  "1418401668": "9 Krendlmarboden",
+  "1592482983": "9 Krendlmarboden"
+ },
+ "way_names_note": "by the numbers and names on the resort's own list of pistes and lifts (www.sportberg-goldeck.com, winter/skigebiet/pisten-lifte, read 2026-12-26) and its printed map of 2022-23, two readings of the map agree"
 }
