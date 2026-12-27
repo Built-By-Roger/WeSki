@@ -51,10 +51,10 @@ Trips from lift to lift compared with today's directions and with v.1.3.0, the s
 | Mountain | Copy | Trips lost | Trips | Less ground above the level | More ground above the level | Over 5 minutes longer |
 | --- | --- | --- | --- | --- | --- | --- |
 | Los Puquios | `preview/saved/los-puquios-eu/` | 132, every one from or to a hidden lift; none between the others | 264 | none | none | none |
-| Biwako Valley | `preview/saved/biwako-valley-eu/` | 0 | 480 | none | 14 trips (16 with v.1.3.0) for a green skier to the Champion lifts: 39 m more of red, no black | none |
+| Biwako Valley | `preview/saved/biwako-valley-eu/` | 0 | 480 | none | 14 trips (16 with v.1.3.0) for a green skier to the Champion lifts: 39 m more of red, no black. Cause: the long way of the course now has the name Champion like its short branch, and the directions pick their crossings by run name; 102 m less of crossing between runs | none |
 | Blanche Takayama | `preview/saved/blanche-takayama-eu/` | 0 | 264 | none | none | none |
 | Kawaba | `preview/saved/kawaba-kawaba-suki-ba-eu/` | 0 | 264 | none | none | none |
 | Sumikawa | `preview/saved/miyagi-zao-sumikawasu-snow-park-eu/` | 0 | 60 | none | none | none |
 | Asarigawa | `preview/saved/asarigawa-onsen-eu/` | 0 | 112 | 8 trips | none | none |
-| Minakami Kogen | `preview/saved/minakami-kogen-eu/` | 0 | 112 | 19 trips | none | 4 for a green skier, 8 minutes longer: green all the way instead of red, but 7 minutes on foot (before: half a minute) |
+| Minakami Kogen | `preview/saved/minakami-kogen-eu/` | 0 | 112 | 19 trips | none | 4 for a green skier, 8 minutes longer: green all the way instead of red, but 7 minutes on foot (before: half a minute). 487 m less red each; 198 m on foot, 81 m of it up the lower かもしか (20 m of climb) |
 | Hirugano | `preview/saved/hirugano-kogen-eu/` | 0 | 60 | none | none | none |
