@@ -137,15 +137,15 @@ This file is the reference: a mountain gets its result in the last column. To be
 | 106 | SAM Hakusan Ichirino (`sam-hakusan-ichirino`) | Ishikawa Prefecture, Japan | 0 | 4 |  | done 2026-12-27, `full-checks-world-9.md` |
 | 107 | Takamine Mountain Park (`takamine-mountain-park`) | Gunma Prefecture, Japan | 0 | 4 |  | done 2026-12-27, `full-checks-world-9.md` |
 | 108 | WINGHILLS Shiratori (`winghills-shiratori`) | Gifu Prefecture, Japan | 0 | 4 |  | not read 2026-12-27: its robots.txt cannot be read, `full-checks-world-9.md` |
-| 109 | Aizukogen Nango (`aizukogen-nango`) | Fukushima Prefecture, Japan | 0 | 3 |  |  |
-| 110 | Fu's snow area (`fu-s-snow`) | Hokkaido Prefecture, Japan | 0 | 3 |  |  |
-| 111 | Hachimantai Resort Shimokura Ski area (`hachimantai-shimokura`) | Iwate Prefecture, Japan | 0 | 3 |  |  |
-| 112 | IIZUNA HIGASHI KOGEN RESORT (`iizuna-higashi-kogen`) | Nagano Prefecture, Japan | 0 | 3 |  |  |
-| 113 | Koide (`koide`) | Niigata Prefecture, Japan | 0 | 3 |  |  |
-| 114 | Megahiraonsen Megahira (`megahiraonsen-megahira`) | Hiroshima Prefecture, Japan | 0 | 3 |  |  |
-| 115 | Minenohara Kogen (`minenohara-kogen`) | Nagano Prefecture, Japan | 0 | 3 |  |  |
-| 116 | Nayoro Piyashiri (`nayoro-piyashiri`) | Hokkaido Prefecture, Japan | 0 | 3 |  |  |
-| 117 | New Greenpia Tsunan (`new-greenpia-tsunan`) | Niigata Prefecture, Japan | 0 | 3 |  |  |
-| 118 | Valdelén (`valdelen`) | Santa Cruz, Argentina | 0 | 3 |  |  |
-| 119 | Fukui Izumi (`fukui-izumi`) | Fukui Prefecture, Japan | 0 | 2 |  |  |
-| 120 | Kyowa Snow Park (`kyowa-snow-park`) | Akita Prefecture, Japan | 0 | 2 |  |  |
+| 109 | Aizukogen Nango (`aizukogen-nango`) | Fukushima Prefecture, Japan | 0 | 3 |  | done 2026-12-27, `full-checks-world-10.md` |
+| 110 | Fu's snow area (`fu-s-snow`) | Hokkaido Prefecture, Japan | 0 | 3 |  | done 2026-12-27, `full-checks-world-10.md` |
+| 111 | Hachimantai Resort Shimokura Ski area (`hachimantai-shimokura`) | Iwate Prefecture, Japan | 0 | 3 |  | done 2026-12-27, `full-checks-world-10.md` |
+| 112 | IIZUNA HIGASHI KOGEN RESORT (`iizuna-higashi-kogen`) | Nagano Prefecture, Japan | 0 | 3 |  | done 2026-12-27, `full-checks-world-10.md` |
+| 113 | Koide (`koide`) | Niigata Prefecture, Japan | 0 | 3 |  | done 2026-12-27, `full-checks-world-10.md` |
+| 114 | Megahiraonsen Megahira (`megahiraonsen-megahira`) | Hiroshima Prefecture, Japan | 0 | 3 |  | done 2026-12-27, `full-checks-world-10.md` |
+| 115 | Minenohara Kogen (`minenohara-kogen`) | Nagano Prefecture, Japan | 0 | 3 |  | done 2026-12-27, `full-checks-world-10.md` |
+| 116 | Nayoro Piyashiri (`nayoro-piyashiri`) | Hokkaido Prefecture, Japan | 0 | 3 |  | done 2026-12-27, `full-checks-world-10.md` |
+| 117 | New Greenpia Tsunan (`new-greenpia-tsunan`) | Niigata Prefecture, Japan | 0 | 3 |  | done 2026-12-27, `full-checks-world-10.md` |
+| 118 | Valdelén (`valdelen`) | Santa Cruz, Argentina | 0 | 3 |  | done 2026-12-27, `full-checks-world-10.md` |
+| 119 | Fukui Izumi (`fukui-izumi`) | Fukui Prefecture, Japan | 0 | 2 |  | done 2026-12-27, `full-checks-world-10.md` |
+| 120 | Kyowa Snow Park (`kyowa-snow-park`) | Akita Prefecture, Japan | 0 | 2 |  | done 2026-12-27, `full-checks-world-10.md` |

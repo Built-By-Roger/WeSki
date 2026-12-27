@@ -466,3 +466,5 @@ Not read: Yabuhara Kogen (its robots.txt sends on to another address) and Winghi
 
 **Rest of the world, seventh group (`full-checks-world-7.md`, 2026-12-27): open, maps or lists read:** Sugadaira (sugadaira-snowresort.com, pinebeak.jp), Las Araucarias (skiaraucarias.cl), Vivaldi Park (www.sonohotelsresorts.com), Shiroishi (www.nposki.com), Mount Dobson (mtdobson.co.nz), Iwatake (iwatake-mountain-resort.com), Kurumayama (winter.kurumayama-skypark.com). Only a list: Jundushan (www.bjski.com.cn, a few folders closed).
 Closed: www.lottehotel.com (Arai, 403). Not answering: dolina.su and www.dolina.su.
+
+**Rest of the world, numbers 109 to 120 (`full-checks-world-10.md`, 2026-12-27): open, maps and lists read:** Nango (www.nango-ski.com), Fu's (www.fujino-yagai-sports.jp), Shimokura (www.hachimantai.co.jp), Iizuna (iizunaresort.com), Koide (www.sp-koide.org), Megahira (www.megahira.co.jp), Minenohara (minenoharakogen.com), Nayoro (www.nayoro.co.jp), New Greenpia (new-greenpia.com), Valdelén (valdelen.com), Fukui Izumi (www.fukuiizumi.com), Kyowa (kyowasnow.net).

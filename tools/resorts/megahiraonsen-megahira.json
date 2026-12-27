@@ -38,7 +38,64 @@
  "way_names": {
   "451787835": "めがひらクワッドリフト",
   "451787834": "ビギナーリフト",
-  "451787837": "チャレンジリフト"
+  "451787837": "チャレンジリフト",
+  "451787842": "センターコース2300トップ",
+  "451787831": "センターコース2300トップ",
+  "451787829": "ダウンヒルコース",
+  "451787830": "ダウンヒルコース",
+  "451787838": "チャレンジコース",
+  "451787843": "700林間",
+  "451787833": "センターコース2300ボトム"
  },
- "lift_names_source": "the resort's map 2026-27 and lift list (www.megahira.co.jp/ski/map/), read 2026-12-24"
+ "lift_names_source": "the resort's map 2026-27 and lift list (www.megahira.co.jp/ski/map/), read 2026-12-24",
+ "way_names_note": "the resort's course map and list (https://www.megahira.co.jp/ski/map/), read 2026-12-27; lift names: see lift_names_source",
+ "split_ways": {
+  "451787840": [
+   [
+    132.128536,
+    34.495987
+   ],
+   "1000林間",
+   "900林間アウトコース"
+  ],
+  "451787839": [
+   [
+    132.133102,
+    34.498131
+   ],
+   "900林間インコース",
+   "800林間"
+  ],
+  "451787832": [
+   [
+    132.136304,
+    34.498131
+   ],
+   "スカイコース",
+   "センターコース2300ボトム"
+  ],
+  "451787830": [
+   [
+    132.128706,
+    34.496954
+   ],
+   "ダウンヒルコース",
+   "ダウンヒルコース"
+  ],
+  "20451787830": [
+   [
+    132.129155,
+    34.497155
+   ],
+   "ダウンヒルコース",
+   "ダウンヒルコース"
+  ]
+ },
+ "split_ways_note": "each at the join where the map changes the name; the levels are the same on both sides. 451787830 is cut twice: where 451787829 comes in, and 48 m below, where the black of ダウンヒル ends on the map",
+ "way_tags": {
+  "451787835": {
+   "aerialway:occupancy": "4"
+  }
+ },
+ "way_tags_note": "seats: クワッド on the same map"
 }
