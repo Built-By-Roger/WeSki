@@ -1453,7 +1453,12 @@
   },
   "brigels-waltensburg-andiast-brigels-walt": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 81 920 14 34",
+   "tel": "+41819201434",
+   "label": "Ski patrol",
+   "source": "https://www.brigels-bergbahnen.ch/panoramakarte",
+   "source_note": "read 2026-12-27 01:17 UTC. The panorama map: SOS Bergbahnen 0041 (0) 81 920 14 34; the foot of the page: Pistenrettung 0041 81 920 14 34",
+   "checked": "2026-12-27"
   },
   "brighton": {
    "country": "US",
@@ -6811,8 +6816,9 @@
    "phone": "+33 4 79 00 01 80",
    "tel": "+33479000180",
    "label": "Val Thorens piste service",
-   "source": "https://www.valthorens.com/en/ski/securite-secours/",
-   "checked": "2026-11-23"
+   "source": "https://lesmenuires.com/en/rescue-services-slopes-procedures-contacts",
+   "source_note": "the valley's own tourist office, read 2026-12-27 01:09 UTC: Who to contact? In the event of an accident in the ski area, you will need to alert the rescue services as quickly as possible ... Val Thorens : +33 4 79 00 01 80. The same on st-martin-belleville.com. The resort's own page is closed to programs",
+   "checked": "2026-12-27"
   },
   "valberg": {
    "country": "FR",
