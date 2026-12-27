@@ -38,7 +38,37 @@
  "way_names": {
   "513101461": "第1ペアリフト",
   "513101462": "第2ペアリフト",
-  "513101463": "第3ペアリフト"
+  "513101463": "第3ペアリフト",
+  "513101451": "林間コース",
+  "513101459": "一般ゲレンデ第2 / 第1",
+  "513101453": "上級チャレンジコース",
+  "513101455": "壁",
+  "513101457": "ジャイアント第2 / 第1",
+  "513101458": "イースタンコース"
  },
- "lift_names_source": "the resort's lift status page and course map (www.nayoro.co.jp/piyashiri), read 2026-12-24"
+ "lift_names_source": "the resort's lift status page and course map (www.nayoro.co.jp/piyashiri), read 2026-12-24",
+ "way_names_note": "the resort's map (https://www.nayoro.co.jp/piyashiri/) and typed run list (/piyashiri/status/), read 2026-12-27; lift names: see lift_names_source",
+ "split_ways": {
+  "513101460": [
+   [
+    142.510896,
+    44.41175
+   ],
+   "樹氷コース",
+   "林間コース"
+  ]
+ },
+ "split_ways_note": "513101460 at the top of the 2nd pair lift, where the name changes",
+ "way_tags": {
+  "513101461": {
+   "aerialway:occupancy": "2"
+  },
+  "513101462": {
+   "aerialway:occupancy": "2"
+  },
+  "513101463": {
+   "aerialway:occupancy": "2"
+  }
+ },
+ "way_tags_note": "seats: ペアリフト on the same map"
 }

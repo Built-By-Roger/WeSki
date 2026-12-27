@@ -39,7 +39,10 @@
   "other": 100.0
  },
  "drop_ways": {
-  "92183475": "not on the resort's course map of October 2026 and not in its lift status list (palcallresort.com, both read 24 Dec 2026)"
+  "92183475": "not on the resort's course map of October 2026 and not in its lift status list (palcallresort.com, both read 24 Dec 2026)",
+  "92183478": "not on the resort's course map of October 2026 (https://palcallresort.com/course-guide/), not in its lift status list and not in its safety report 令和7年度 (read 2026-12-27); a second reader did not find it",
+  "502983736": "not on the resort's course map of October 2026 (https://palcallresort.com/course-guide/), not in its lift status list and not in its safety report 令和7年度 (read 2026-12-27); a second reader did not find it",
+  "20502983737": "the end of 502983737 below the foot of B-3, down to the lift that is gone: not on the resort's course map of October 2026 (https://palcallresort.com/course-guide/), not in its lift status list and not in its safety report 令和7年度 (read 2026-12-27); a second reader did not find it"
  },
  "way_names": {
   "502983726": "D-1",
@@ -69,5 +72,27 @@
  "two_way_lifts": [
   "92183472"
  ],
- "two_way_lifts_note": "嬬恋ゴンドラ: hours of winter 2026-27 \"【ゴンドラ】・上り 8:15〜14:00 ・下り 15:15\" and \"下り最終：15:15\", and the price row \"ゴンドラ券（片道）2,000円\" on https://palcallresort.com/lifttickets/, read 2026-12-27"
+ "two_way_lifts_note": "嬬恋ゴンドラ: hours of winter 2026-27 \"【ゴンドラ】・上り 8:15〜14:00 ・下り 15:15\" and \"下り最終：15:15\", and the price row \"ゴンドラ券（片道）2,000円\" on https://palcallresort.com/lifttickets/, read 2026-12-27",
+ "split_ways": {
+  "502983737": [
+   [
+    138.463472,
+    36.553
+   ],
+   "",
+   ""
+  ]
+ },
+ "split_ways_note": "cut at the foot of B-3 (502983734): the part below only led to the lift 92183478, which is gone",
+ "links": [
+  [
+   "trail:B-3 (bottom)",
+   "trail:B-4"
+  ],
+  [
+   "trail:B-4 (bottom)",
+   "嬬恋ゴンドラ (base)"
+  ]
+ ],
+ "links_note": "the way off B-3 and B-4 since the lift below them is gone: from the foot of B-4 (1,468 m) on foot to the foot of the gondola (1,471 m), 384 m with 4 m of climb, and from the foot of B-3 (1,453 m) 111 m back up to it, 14 m of climb. Reason: the map draws one open, skiable area inside the boundary from the foot of both runs past the hotel to the gondola (agreed with the controller of the checks, 2026-12-27)"
 }
