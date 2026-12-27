@@ -18,8 +18,8 @@ No photo is asked for from a closed host. US and Swiss mountains wait until the 
 | --- | --- | --- |
 | USA | 114 | 213 |
 | Switzerland | 8 | 83 |
-| France | 25 | 78 |
-| Austria | 19 | 85 |
+| France | 27 | 76 |
+| Austria | 21 | 83 |
 | Japan | 3 | 128 |
 
 The counts were read by a program from the checklist, the priority table and the freshness records; read a mountain's own row before you start on it. Left out: Tignes - Val d'Isère (another session has it) and 22 mountains from M to Z with no ratings file on main yet (another session is on them).
@@ -29,14 +29,14 @@ The counts were read by a program from the checklist, the priority table and the
 | # | Mountain | Country | So far | Now |
 | --- | --- | --- | --- | --- |
 | 20 | Zermatt – Cervinia (`zermatt`) | Switzerland | not done | waits: photo host closed to us |
-| 21 | Courchevel – Méribel (`courchevel-meribel`) | France | not done | group 1 |
-| 22 | Val Thorens (`val-thorens`) | France | not done | group 1 |
-| 28 | Kitzbühel (KitzSki) (`kitzski`) | Austria | not done | group 1 |
+| 21 | Courchevel – Méribel (`courchevel-meribel`) | France | not done | done 2026-12-27, nothing moved (`aerial-check-1.md`) |
+| 22 | Val Thorens (`val-thorens`) | France | not done | done 2026-12-27, nothing moved (`aerial-check-1.md`) |
+| 28 | Kitzbühel (KitzSki) (`kitzski`) | Austria | not done | done 2026-12-27, nothing moved (`aerial-check-1.md`) |
 | 55 | Kirkwood Mountain (`kirkwood-mountain`) | USA | not done | waits: photo host closed to us |
 | 56 | Sugar Bowl (`sugar-bowl`) | USA | shift only | waits: photo host closed to us |
 | 61 | Aspen Mountain (`aspen-mountain`) | USA | not done | waits: photo host closed to us |
 | 62 | Aspen Highlands (`aspen-highlands`) | USA | not done | waits: photo host closed to us |
-| 63 | Saalbach Hinterglemm (`saalbach`) | Austria | shift only | group 1 |
+| 63 | Saalbach Hinterglemm (`saalbach`) | Austria | shift only | done 2026-12-27, nothing moved (`aerial-check-1.md`) |
 | 64 | SkiWelt (`skiwelt`) | Austria | shift only |  |
 | 65 | La Plagne (`la-plagne`) | France | shift only |  |
 | 66 | Les Arcs (`les-arcs`) | France | shift only |  |
