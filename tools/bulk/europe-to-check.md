@@ -5,14 +5,16 @@ Counted 2026-12-26, without the web, in the same way as `north-america-to-check.
 current map or run list. A mountain that is only named in a list of claims, or had only its levels compared, does not count as done. Europe here includes western Russia, Turkey and the Caucasus.
 
 - **696** mountains in Europe.
-- **149** have had a full check.
+- **148** have had a full check.
 - **98** are left out, with the reason below.
 - **146** come first: their levels do not all rest on a source of the resort read since 2026-12-21.
-- **303** come after them: their levels were compared with the resort's own list or map since 2026-12-21, but names, lifts, missing and hidden runs were not.
+- **304** come after them: their levels were compared with the resort's own list or map since 2026-12-21, but names, lifts, missing and hidden runs were not.
 
 Of the first 146: **87** are done, **18** could only be done in part, **40** are not possible, **1** waits for the owner, **0** are still to do.
 
-Of the 303 after them: **233** are done, **13** could only be done in part, **3** are not possible, **54** are still to do.
+Of the 304 after them: **233** are done, **14** could only be done in part, **3** are not possible, **54** are still to do.
+
+2026-12-27: Serre-Chevalier moved from the full checks to this list, because the map it was compared with is on a host closed to programs.
 
 This file is the reference: a mountain gets its result in the last column.
 
@@ -176,7 +178,7 @@ This file is the reference: a mountain gets its result in the last column.
 | 145 | Saint George (`saint-george`) | Vaud, Switzerland | 0 | 2 |  | not possible: its site is closed to us (robots.txt) |
 | 146 | Solheisen (`solheisen`) | Viken, Norway | 0 | 2 | part of its levels read 2026-12-24 | done 2026-12-26, `full-checks-zf.md` |
 
-## After them (303)
+## After them (304)
 
 | # | Mountain | Region | Runs | Lifts | Note | Result |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -483,6 +485,7 @@ This file is the reference: a mountain gets its result in the last column.
 | 447 | Buron (`buron`) | Bavaria, Germany | 0 | 2 |  | done 2026-12-26, `full-checks-zx.md` |
 | 448 | Hohenbogen (`hohenbogen`) | Bavaria, Germany | 0 | 2 |  |  |
 | 449 | Jaunpass (`jaunpass`) | Bern, Switzerland | 0 | 2 |  | done 2026-12-26, `full-checks-zx.md` |
+| 450 | Serre-Chevalier (`serre-chevalier`) | Hautes-Alpes, France | 111 | 70 |  | partly: the full-size map and the live list are closed to programs; levels as on the list of 2026-12-15, 2026-12-27 (row 1492) |
 
 ## Look again in January 2027
 

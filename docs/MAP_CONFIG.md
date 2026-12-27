@@ -225,6 +225,10 @@ map, out of search, labels, on-trail detection and directions (lift tracking sti
   (owner, 2026-12-15). A run the resort shows is drawn, closed or not: being closed today, called abandoned in
   OpenStreetMap, or lying near another run is never on its own a reason to hide. Two runs side by side are merged
   only as the resort draws them: two runs (`separate_runs`), one run with two names (one stretch, both names), or one;
+- before a run is hidden by hand, a second reader who has not seen our names looks for it on the resort's map and does not
+  find it. One exception (2026-12-27, Hinteres Edltal at Feuerkogel): where no map of the resort is open to us, a page of the
+  resort that names the line as something other than a run (a marked snowshoe trail) takes the reader's place, together with
+  the resort's own list of runs without it. That the line is merely absent from a list or a page is not enough;
 - lifts are never hidden by geometry: those that fail "a listed run starts at the top and listed terrain reaches the
   bottom" are printed as "lift to review". All 122 flagged on 2026-11-20 were checked by hand and are real public lifts
   (gondolas from town, glacier and beginner lifts, Saalbach's lifts whose runs match by number only).
