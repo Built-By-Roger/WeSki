@@ -54,4 +54,4 @@ Val Cenis: the chairlift TSD6 Grand Coin (1494941115) has no top station on the 
 
 ## The 92 runs left over from groups 1 to 9
 
-The program had found these 92 beside a strip but on open ground, and nobody had looked at them. All 92 were looked at close up on 2026-12-27: every one lies on open ground or on its own track. Nothing was moved. Of the runs in groups 1 to 9, the 670 that the program found on their strip are still to be looked at; the 532 on open ground and the 883 shorter than 50 m are left.
+The program had found these 92 beside a strip but on open ground, and nobody had looked at them. All 92 were looked at close up on 2026-12-27: every one lies on open ground or on its own track. Nothing was moved. The 670 runs of groups 1 to 9 that the program found on their strip, and 297 of the 532 on open ground that have trees or shade beside them, were looked at later the same day (`aerial-check-france-strip.md`). The other 235 on open ground and the 883 shorter than 50 m are left.
