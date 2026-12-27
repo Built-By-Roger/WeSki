@@ -24,6 +24,36 @@
       "kind": "flyover",
       "id": "pico-mountain",
       "slot": "12:30"
+    },
+    {
+      "date": "2026-12-23",
+      "kind": "flyover",
+      "id": "loon",
+      "slot": "12:30"
+    },
+    {
+      "date": "2026-12-26",
+      "kind": "guess",
+      "id": "mount-snow",
+      "slot": "17:00"
+    },
+    {
+      "date": "2026-12-26",
+      "kind": "flyover",
+      "id": "okemo",
+      "slot": "18:15"
+    },
+    {
+      "date": "2026-12-26",
+      "kind": "weather",
+      "id": "hunter-mountain",
+      "slot": "19:30"
+    },
+    {
+      "date": "2026-12-26",
+      "kind": "weather",
+      "id": "kitzski",
+      "slot": "20:15"
     }
   ]
 }
