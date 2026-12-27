@@ -33,7 +33,7 @@ import loose_start
 import not_places
 import official_ratings
 import rail_lifts
-from lift_tags import in_config, ride_times, summer_ride, winter_oneway   # #662, #816
+from lift_tags import in_config, lift_seats, ride_times, summer_ride, winter_oneway   # #662, #816
 from run_names import dkey as _dkey
 
 CELL = 14.0          # terrain grid spacing, metres
@@ -528,7 +528,7 @@ def main():
                 else:
                     tunnel.append([round(acc, 1), round(acc + d, 1)])
             acc += d
-        seats = int("".join(ch for ch in (t.get("aerialway:occupancy") or "0").split(";")[0] if ch.isdigit()) or 0)
+        seats = lift_seats(kind, t.get("aerialway:occupancy"))
         towers = [flat([loc(i)])  for i in nd[1:-1] if node_tags.get(i, {}).get("aerialway") == "pylon"]
         lift_out.append({
             "id": len(lift_out), "osm": int(wid) if str(wid).isdigit() else 0, "name": name, "kind": kind,

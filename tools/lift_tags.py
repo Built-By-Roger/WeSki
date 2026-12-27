@@ -26,6 +26,20 @@ def summer_ride(t):
             or bool(re.search(r"sommerrodel|summer toboggan|alpine ?(coaster|slide)|luge d'été", t.get("name") or "", re.I)))
 
 
+# the most people one chair, cabin or T-bar of each kind can carry; more than that is a slip (often people per hour)
+MOST_SEATS = {"chair": 10, "gondola": 40, "tram": 250, "train": 600, "funicular": 600, "surface": 4, "carpet": 4}
+
+
+def lift_seats(kind, occupancy):
+    """People per chair or cabin from OpenStreetMap's aerialway:occupancy, 0 when it is not known. Chairs and cabins on
+    one rope ("6,8", "8/10") count as the smaller of the two, so a group is never told that it fits when it may not."""
+    said = [int(n) for n in re.findall(r"\d+", occupancy or "")]
+    if not said:
+        return 0
+    seats = said[0] if kind in ("tram", "train", "funicular") else min(said)   # "80+1" is 80 riders and an attendant
+    return seats if seats <= MOST_SEATS.get(kind, 0) else 0
+
+
 # normal speeds in m/s along the line, and the slowest and fastest a tagged ride time may come to (#816)
 SPEED = {"tram": 8.0, "gondola": 5.0, "chair": 2.4, "carpet": 0.8, "surface": 2.5, "train": 6.0, "funicular": 8.0}
 FASTEST = {"tram": 12.5, "gondola": 8.0, "chair": 7.0, "surface": 5.0, "rope": 12.0, "train": 12.5, "funicular": 12.5}

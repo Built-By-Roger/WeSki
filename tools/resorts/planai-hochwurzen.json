@@ -69,6 +69,6 @@
   "Weitmoomittelsabfahrt": "Weitmoosmittelabfahrt",
   "MIttelabfahrt": "Mittelabfahrt"
  },
- "way_tags": {"32679085": {"aerialway:detachable": "no"}},
- "way_tags_note": "Lärchkogelbahn: OpenStreetMap calls it detachable; it keeps the slow time on purpose (\"no\"): with the fast time some skiers are led over more ground above their level (trip count of 2026-12-25)"
+ "way_tags": {"92335800": {"aerialway:occupancy": "6"}, "32679085": {"aerialway:detachable": "no"}},
+ "way_tags_note": "Lärchkogelbahn: OpenStreetMap calls it detachable; it keeps the slow time on purpose (\"no\"): with the fast time some skiers are led over more ground above their level (trip count of 2026-12-25). Obertalbahn: 6 in the resort's lift list (https://www.planai.at/en/info-service/mountain-report/hochwurzen_resort_6325, read 2026-12-27); OpenStreetMap's tag holds two sizes, 6 and 8"
 }
