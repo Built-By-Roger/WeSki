@@ -34,7 +34,7 @@ The same with today's router and with that of v1.3.0.
 - **Sainte-Foy:** Plan Bois and Natur'Renard follow a road and a path in dense forest that show only in places. Natur' Crystal Dark crosses rock and deep shadow. The upper part of the northern Chapelle (837890331) goes through forest with only pieces of a track to be seen.
 - **Pralognan:** Lanches (436724762) and part of Isertan lie in the deep shadow of the mountain.
 - **Balme-Vallorcine:** La Louve (696377684) follows the road under the trees, seen in pieces. Most other runs cross open ground without a trace, so a photo can say little there.
-- **Thollon-les-Mémises:** most runs cross open meadow without a trace. The lower station of the gondola lies outside the loaded photos.
+- **Thollon-les-Mémises:** most runs cross open meadow without a trace. The lower station of the gondola lay outside the loaded photos; it was looked at later (`aerial-check-france-6.md`) and lies on its building.
 - **Le Semnoz:** Gentianes and Chatillon wind between trees without a clear cut; Les Sapinettes follows the edge of the forest.
 - **L'Audibergue, Formiguères:** the runs in forest lie on their cuts or roads.
 
