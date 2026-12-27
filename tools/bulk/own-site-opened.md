@@ -448,3 +448,6 @@ Closed: www.foxpeak.co.nz (a web page instead of robots.txt), 2in1.jp (robots.tx
 
 **Rest of the world, third group (`full-checks-world-3.md`, 2026-12-27): open, maps and lists read:** Los Puquios (puquios.com.ar), Takahata (www.takahata-ski.net), Biwako Valley (www.biwako-valley.com), Blanche Takayama (blanche-ski.com), Kawaba (www.kawaba.co.jp), Sumikawa (www.zao-sumikawa.jp), Asarigawa (asari-ski.com), Minakami Kogen (www.minakami-ski.jp), Hirugano (www.hiruganokogen.com).
 Closed: www.elysian.co.kr (a web page instead of robots.txt), www.princehotels.co.jp (Karuizawa). Cuiyunshan: no site of its own known.
+
+**Rest of the world, fourth group (`full-checks-world-4.md`, 2026-12-27): open, maps and lists read:** Sanlaiva (sanlaiva.com), Oze Tokura (ozetokura.co.jp), Kuzuryu (kuzuryu-skiland.com), Norn (norn.co.jp, www.norn.co.jp), Edelweiss (edelsnow.com), Komaruyama (www.komaruyama.jp), Sanosaka (sanosaka.jp), Ojiro (www.ojiro.or.jp), Adatara (www.adatara-resort.com).
+Not read: fujimipanorama.com (our tool stops at the redirect of its robots.txt), Nechkino (robots.txt answers 502). Shichikashuku: a search found no site of its own.

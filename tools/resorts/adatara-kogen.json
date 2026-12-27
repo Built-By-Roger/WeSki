@@ -34,5 +34,25 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "split_ways": {
+  "319806459": [
+   [
+    140.320386,
+    37.624503
+   ],
+   "ベガ",
+   "ペガサス"
+  ]
+ },
+ "split_ways_note": "the resort's map draws the line in two courses: ベガ down to this point, ペガサス below",
+ "way_names": {
+  "319806471": "ベガ",
+  "319806470": "アルタイル",
+  "319806449": "アルタイル",
+  "319806445": "ジェミニ",
+  "319806442": "ジェミニ",
+  "319806451": "アンドロメダ"
+ },
+ "way_names_note": "the resort's own course map (https://www.adatara-resort.com/ski/guide/, read 2026-12-27); 赤植大回転コース and キッズパーク are not on it"
 }

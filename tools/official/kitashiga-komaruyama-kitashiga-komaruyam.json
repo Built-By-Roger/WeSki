@@ -8,5 +8,6 @@
   "喜太郎ゲレンデ": 2,
   "第3ゲレンデ": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "source_check": "2026-12-27: every level compared with the resort's own course page and map (https://www.komaruyama.jp/komaruyama/): all agree"
 }
