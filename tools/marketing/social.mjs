@@ -601,7 +601,7 @@ function overlayBody(job, assets) {
   const a = job.answer;
   return `<div class="shade-t" data-in="-12"></div><div class="shade-b" data-in="-12"></div>
     <div class="head ans"><div class="kick" data-in="4">The answer</div><h1 data-in="12"${h1s(a.name, 60)}>${escH(a.name)}</h1><div class="sub" data-in="20">${escH(a.region.replace(/, USA$/, ''))}</div></div>
-    <div class="bot" style="text-align:center"><div class="cta" data-in="30">Did you get it right?<br><em>Tell us in the comments.</em></div></div>${endCard(true, { link: true, assets })}`;
+    <div class="bot" style="text-align:center"><div class="cta" data-in="30">Did you get it right?<br><em>Tell us in the comments.</em></div></div>${endCard(false, { link: true, credit, assets })}`;
 }
 
 const ease = (k) => (k <= 0 ? 0 : k >= 1 ? 1 : k * k * (3 - 2 * k));

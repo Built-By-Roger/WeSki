@@ -141,6 +141,10 @@ describe('CLI parsing, planning, overlays, captions, and loudnorm', () => {
     expect(fine).toContain('USGS 3DEP');
     const same = overlay({ kind: 'guess', resort: STOWE, options: [STOWE, JAY] }, ASSETS);
     expect(same.match(/<div class="fine">([^<]+)<\/div>/)[1]).toContain('Map data © OpenStreetMap contributors');
+    // the story's answer shows the map too, so it carries the same credit
+    const story = overlay({ kind: 'reveal', resort: VAL, answer: VAL }, ASSETS).match(/<div class="fine">([^<]+)<\/div>/)[1];
+    expect(story).toContain('OpenStreetMap contributors');
+    expect(story).toContain('IGN RGE ALTI');
   });
 
   it('keeps the answer out of guess captions and covers', () => {
