@@ -37,5 +37,45 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "drop_ways": {
+  "254093628": "not on the resort's 2026-27 map (numajiri-ski.jp/download/gelandemap.pdf) or list (numajiri-ski.jp/gelande.html), read 2026-12-27; no lift in use leads to it",
+  "254093630": "not on the resort's 2026-27 map (numajiri-ski.jp/download/gelandemap.pdf) or list (numajiri-ski.jp/gelande.html), read 2026-12-27; no lift in use leads to it",
+  "254093650": "not on the resort's 2026-27 map (numajiri-ski.jp/download/gelandemap.pdf) or list (numajiri-ski.jp/gelande.html), read 2026-12-27; no lift in use leads to it",
+  "254093631": "not on the resort's 2026-27 map (numajiri-ski.jp/download/gelandemap.pdf) or list (numajiri-ski.jp/gelande.html), read 2026-12-27; no lift in use leads to it",
+  "254093674": "not on the resort's 2026-27 map (numajiri-ski.jp/download/gelandemap.pdf) or list (numajiri-ski.jp/gelande.html), read 2026-12-27; no lift in use leads to it",
+  "254095043": "not on the resort's 2026-27 map (numajiri-ski.jp/download/gelandemap.pdf) or list (numajiri-ski.jp/gelande.html), read 2026-12-27; no lift in use leads to it",
+  "254094390": "not on the resort's 2026-27 map (numajiri-ski.jp/download/gelandemap.pdf) or list (numajiri-ski.jp/gelande.html), read 2026-12-27; no lift in use leads to it",
+  "254094391": "not on the resort's 2026-27 map (numajiri-ski.jp/download/gelandemap.pdf) or list (numajiri-ski.jp/gelande.html), read 2026-12-27; no lift in use leads to it",
+  "254093626": "the 50 m above the quad's top: on the resort's 2026-27 map course 6 starts at the quad (2026-12-27)",
+  "254093651": "not in the resort's safety report 2025-26, which lists every lift in use, and not on its 2026-27 map or list (2026-12-27)",
+  "254093652": "not in the resort's safety report 2025-26, which lists every lift in use, and not on its 2026-27 map or list (2026-12-27)",
+  "254093653": "not in the resort's safety report 2025-26, which lists every lift in use, and not on its 2026-27 map or list (2026-12-27)",
+  "254093654": "not in the resort's safety report 2025-26, which lists every lift in use, and not on its 2026-27 map or list (2026-12-27)"
+ },
+ "split_ways": {
+  "254093628": [
+   [
+    140.238617,
+    37.624833
+   ],
+   "",
+   ""
+  ],
+  "254093626": [
+   [
+    140.238684,
+    37.624513
+   ],
+   "",
+   ""
+  ]
+ },
+ "way_names": {
+  "254093655": "第3ペアリフト",
+  "254093635": "一本松クワッドリフト",
+  "254093637": "一本松林間コース",
+  "254093636": "一本松林間コース",
+  "254093629": "一本松林間コース"
  }
 }

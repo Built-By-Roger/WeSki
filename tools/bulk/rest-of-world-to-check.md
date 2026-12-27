@@ -24,18 +24,18 @@ This file is the reference: a mountain gets its result in the last column. To be
 
 | # | Mountain | Region | Runs | Lifts | Note | Result |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Aomori Spring (`aomori-spring`) | Aomori Prefecture, Japan | 21 | 4 |  |  |
-| 2 | Gubaha (`gubaha`) | Perm, RU | 18 | 9 |  |  |
-| 3 | Sobolinaya (`sobolinaya`) | Irkutsk, RU | 18 | 7 |  |  |
-| 4 | Dynaland (`dynaland`) | Gifu Prefecture, Japan | 17 | 5 |  |  |
-| 5 | Kandatsu Kogen Ski Resort (`kandatsu-kogen-kandatsu-kogen-suki-ba`) | Niigata Prefecture, Japan | 16 | 6 |  |  |
-| 6 | Sapporo Bankei (`sapporo-bankei`) | Hokkaido Prefecture, Japan | 16 | 6 |  |  |
-| 7 | Estación Esquí Antillanca (`estacion-esqui-antillanca`) | De Los Lagos, Chile | 16 | 5 |  |  |
-| 8 | Honokidaira (`honokidaira`) | Gifu Prefecture, Japan | 16 | 5 |  |  |
-| 9 | Hodaigi (`hodaigi`) | Gunma Prefecture, Japan | 15 | 7 |  |  |
-| 10 | Myoko Suginohara (`myoko-suginohara`) | Niigata Prefecture, Japan | 15 | 5 |  |  |
-| 11 | Numajiri Ski (`numajiri`) | Fukushima Prefecture, Japan | 14 | 6 |  |  |
-| 12 | Aizu Kogen Daikura (`aizu-kogen-daikura`) | Fukushima Prefecture, Japan | 13 | 6 |  |  |
+| 1 | Aomori Spring (`aomori-spring`) | Aomori Prefecture, Japan | 21 | 4 |  | not possible 2026-12-27 (no page we may read), `full-checks-world-1.md` |
+| 2 | Gubaha (`gubaha`) | Perm, RU | 18 | 9 |  | not possible 2026-12-27 (no page we may read), `full-checks-world-1.md` |
+| 3 | Sobolinaya (`sobolinaya`) | Irkutsk, RU | 18 | 7 |  | done 2026-12-27, `full-checks-world-1.md` |
+| 4 | Dynaland (`dynaland`) | Gifu Prefecture, Japan | 17 | 5 |  | done 2026-12-27, `full-checks-world-1.md` |
+| 5 | Kandatsu Kogen Ski Resort (`kandatsu-kogen-kandatsu-kogen-suki-ba`) | Niigata Prefecture, Japan | 16 | 6 |  | done 2026-12-27, `full-checks-world-1.md` |
+| 6 | Sapporo Bankei (`sapporo-bankei`) | Hokkaido Prefecture, Japan | 16 | 6 |  | done 2026-12-27, `full-checks-world-1.md` |
+| 7 | Estación Esquí Antillanca (`estacion-esqui-antillanca`) | De Los Lagos, Chile | 16 | 5 |  | done 2026-12-27, `full-checks-world-1.md` |
+| 8 | Honokidaira (`honokidaira`) | Gifu Prefecture, Japan | 16 | 5 |  | done 2026-12-27, `full-checks-world-1.md` |
+| 9 | Hodaigi (`hodaigi`) | Gunma Prefecture, Japan | 15 | 7 |  | not possible 2026-12-27 (no page we may read), `full-checks-world-1.md` |
+| 10 | Myoko Suginohara (`myoko-suginohara`) | Niigata Prefecture, Japan | 15 | 5 |  | not possible 2026-12-27 (no page we may read), `full-checks-world-1.md` |
+| 11 | Numajiri Ski (`numajiri`) | Fukushima Prefecture, Japan | 14 | 6 |  | done 2026-12-27, `full-checks-world-1.md` |
+| 12 | Aizu Kogen Daikura (`aizu-kogen-daikura`) | Fukushima Prefecture, Japan | 13 | 6 |  | done 2026-12-27, `full-checks-world-1.md` |
 | 13 | Fox Peak (`fox-peak`) | Canterbury Region, New Zealand | 13 | 5 |  |  |
 | 14 | Geto Kogen (`geto-kogen`) | Iwate, Japan | 13 | 5 |  |  |
 | 15 | Grandeco Snow (`grandeco-snow`) | Fukushima Prefecture, Japan | 13 | 5 |  |  |

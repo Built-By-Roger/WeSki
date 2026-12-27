@@ -36,5 +36,21 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "one_way_lifts": [
+  365228909,
+  365228911,
+  365228906,
+  365228915
+ ],
+ "one_way_lifts_note": "The resort's own questions page, https://www.dynaland.co.jp/faq/, read 2026-12-27: 全てのリフトにおいて下り線乗車はできませんのでご了承ください (nobody may ride down on any lift). OpenStreetMap has these four as oneway=no.",
+ "way_tags": {
+  "365228909": {
+   "aerialway:occupancy": "4"
+  }
+ },
+ "way_tags_note": "α Liner is one of three four-seat chairs on the same page (2026-12-27).",
+ "way_names": {
+  "452698883": "ラビットコース"
  }
 }

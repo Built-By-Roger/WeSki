@@ -2214,7 +2214,11 @@
   },
   "estacion-esqui-antillanca": {
    "country": "CL",
-   "checked": "2026-12-13"
+   "phone": "+56 64 261 2070",
+   "tel": "+56642612070",
+   "label": "Antillanca ski patrol and first aid",
+   "source": "https://antillanca.cl/reporte-de-pistas/",
+   "checked": "2026-12-27"
   },
   "fageralm": {
    "country": "AT",
