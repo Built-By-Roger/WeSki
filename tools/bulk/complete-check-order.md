@@ -40,14 +40,14 @@ The records of these 24 mountains show only what the program measured on 15 and 
 | 6 | Val Cenis (`val-cenis`) | done 2026-12-27, nothing moved (`aerial-check-france-10.md`) |
 | 7 | Montgenèvre (`montgenevre`) | done 2026-12-27, nothing moved (`aerial-check-france-10.md`) |
 | 8 | La Rosière (`la-rosiere`) | done 2026-12-27, nothing moved (`aerial-check-france-10.md`) |
-| 9 | Arêches Beaufort (`areches-beaufort`) | program only |
-| 10 | Auron (`auron`) | program only |
-| 11 | Bonneval-sur-Arc (`bonneval-sur-arc`) | program only |
-| 12 | Font-Romeu Pyrénées 2000, Font-Romeu (`font-romeu-pyrenees-2000-font-romeu`) | program only |
-| 13 | Forêt Blanche : Vars/Risoul (`foret-blanche-vars-risoul`) | program only |
-| 14 | Galibier-Thabor (`galibier-thabor`) | program only |
-| 15 | Hirmentaz - Les Habères (`hirmentaz-les-haberes`) | program only |
-| 16 | Isola 2000 (`isola-2000`) | program only |
+| 9 | Arêches Beaufort (`areches-beaufort`) | done 2026-12-27, nothing moved (`aerial-check-france-11.md`) |
+| 10 | Auron (`auron`) | done 2026-12-27, nothing moved (`aerial-check-france-11.md`) |
+| 11 | Bonneval-sur-Arc (`bonneval-sur-arc`) | done 2026-12-27, nothing moved (`aerial-check-france-11.md`) |
+| 12 | Font-Romeu Pyrénées 2000, Font-Romeu (`font-romeu-pyrenees-2000-font-romeu`) | done 2026-12-27, nothing moved (`aerial-check-france-11.md`) |
+| 13 | Forêt Blanche : Vars/Risoul (`foret-blanche-vars-risoul`) | done 2026-12-27, nothing moved (`aerial-check-france-11.md`) |
+| 14 | Galibier-Thabor (`galibier-thabor`) | done 2026-12-27, nothing moved (`aerial-check-france-11.md`) |
+| 15 | Hirmentaz - Les Habères (`hirmentaz-les-haberes`) | done 2026-12-27, nothing moved (`aerial-check-france-11.md`) |
+| 16 | Isola 2000 (`isola-2000`) | done 2026-12-27, nothing moved (`aerial-check-france-11.md`) |
 | 17 | Le Sauze 1400 / Le Super-Sauze 1700 (`le-sauze-1400-le-super-sauze-1700`) | program only |
 | 18 | Les Angles, Els Angles (`les-angles-els-angles`) | program only |
 | 19 | Les Orres (`les-orres`) | program only |
