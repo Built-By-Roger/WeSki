@@ -39,7 +39,7 @@ Harder:
 
 Hidden:
 
-- Minowa: the resort's course page counts two quad lifts, B and C, and eight courses. The A lift (257209484), F.W, エンジェルストリート, サンダンス, サニー and ボーリバー are not among them. E.T (257209487) is 640 m long there: it is cut where マイウェイ meets it, the lower 617 m stay. The highest shown point falls from 1,472 to 1,377 m.
+- Minowa: the resort's course page counts two quad lifts, B and C, and eight courses. The A lift (257209484), F.W, エンジェルストリート, サンダンス, サニー and ボーリバー are not among them. E.T (257209487) is 640 m long there: it is cut where マイウェイ meets it, the lower 617 m stay. The upper メイプルストリート (257209498) is cut where one joins it from the C lift: its first 122 m and the unnamed link 257209515 were only reached from F.W and are hidden, 597 m stay. The highest shown point falls from 1,472 to 1,370 m, the top of the C lift.
 - One of two lines on the same ground, going the same way: Anzère 1027640246, Altenberg 470848538, Levi 1378406764, Mount Hermon 161222658, Andermatt-Sedrun 554703558, Wildkogel 1104058286. The line that stays has the resort's name or level, or is the longer one.
 - Not hidden after all: Borovets 105646083. It is the only thing the unnamed run 895659859 joins near its end; that run stops in the open, 163 m from the bottom of Markudjik 2, and our sources do not show where it goes on. The double stays until that is known (row 207).
 
@@ -63,13 +63,13 @@ No number found for the others.
 
 ## Corrected maps
 
-Trips from lift to lift compared with today's directions and with v1.3.0; the copies are made from the live maps of 2026-12-27. `check_lost_runs`: 0 with no way off on all nine; 0 lost on eight. On Minowa it names two: the upper メイプルストリート and the link 257209515 begin 7 m above the top of the C lift and were entered from F.W; from the C lift one joins the run 122 m below its start.
+Trips from lift to lift compared with today's directions and with v1.3.0; the copies are made from the live maps of 2026-12-27. `check_lost_runs`: 0 with no way off on all nine; 0 lost on all nine. Minowa's second copy still lost the upper メイプルストリート for skiers who want little uphill; it was not pushed, the third copy replaces it.
 
 | Mountain | Copy | Trips lost | Trips (today / v1.3.0) | Less ground above the level | More ground above the level | Over 5 minutes longer |
 | --- | --- | --- | --- | --- | --- | --- |
 | Myrkdalen | `preview/saved/myrkdalen-chk2/` | 0 | 612 / 612 | none; up to 270 m less on foot on 2 trips (217 m with v1.3.0) | none; up to 136 m more on foot on 6 trips | none |
 | Ål | `preview/saved/al-skisenter-chk2/` | 0 | 180 / 180 | none | 11 trips for a green skier, at most 143 m of red (v1.3.0: 123 m) and 193 m more on foot; before, those trips went down 704 m of upper Hallingen, which was shown as easy | none |
-| Minowa | `preview/saved/minowa-chk2/` | 20, all to or from the closed A lift | 60 / 60 | none | none | none |
+| Minowa | `preview/saved/minowa-chk3/` | 20, all to or from the closed A lift | 60 / 60 | none | none | none |
 | Anzère | `preview/saved/anzere-chk/` | 0 | 1300 / 1300 | none | none | none |
 | Altenberg | `preview/saved/skilift-altenberg-chk/` | 0 | 264 / 264 | none | none | none |
 | Levi | `preview/saved/levin-hiihtokeskus-levi-chk/` | 0 | 5304 / 5304 | none | none | none |
