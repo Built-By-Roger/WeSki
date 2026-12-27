@@ -30,7 +30,7 @@ Easier, all at Grandeco, each one step, both readings sure, from its map (GRANDE
 - The Rock, lower half (254086265), black to red: the map turns from black to blue in the upper half. Steepest 30 m: 10 degrees.
 - Tree, lower half (254090118), red to green: green on the map, "beginner and intermediate" in the table. Steepest 30 m: 8 degrees.
 
-Kept although the resort's is easier in part: the upper half of Tree (red; the reader put the change at about a third, no junction there), Alpen (all black; blue above), 馬の背コース at Kumanoyu (black; intermediate on the resort's map, advanced for the lift association).
+Kept although the resort's is easier in part: the upper half of Tree (254090119: red, although the map is green over most of its length; its first third is blue on the map, the table says beginner and intermediate, and there is no junction where the colour changes, so the piece keeps the harder level of its top), Alpen (all black; blue above), 馬の背コース at Kumanoyu (black; intermediate on the resort's map, advanced for the lift association).
 
 ## Hidden
 
