@@ -85,5 +85,7 @@
  "isolated_notes": {
   "Côte Brune": "rule: not joined to the rest of the lifts on the map",
   "Lauze": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "way_tags": {"30483406": {"aerialway:occupancy": "6"}},
+ "way_tags_note": "Vallée Blanche: 'alternating between 6-seater chairs and 10-seater gondolas' (https://www.les2alpes.com/winter/offers/vallee-blanche-telemixte-les-deux-alpes-en-winter-2959364/, read 2026-12-27); the smaller counts"
 }

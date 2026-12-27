@@ -20,7 +20,9 @@ No photo is asked for from a closed host. US and Swiss mountains wait until the 
 | Switzerland | 8 | 83 |
 | France | 27 | 76 |
 | Austria | 21 | 83 |
-| Japan | 13 | 118 |
+| Japan | 31, and 2 "edges only" | 98 |
+
+"Edges only": Madarao (`madarao-kogen-mountain`), **edges only, photo older than the runs** (`aerial-check-japan-1.md`). It is not counted as done: the middle waits for a newer photo. Pippu (`pippu-slopes-pippu-sukijo`), **edges only, photo older than the runs** (`aerial-check-japan-3.md`): the photo of its east half is older than the 6th lift and its runs.
 
 The counts were read by a program from the checklist, the priority table and the freshness records; read a mountain's own row before you start on it. Left out: Tignes - Val d'Isère (another session has it) and 22 mountains from M to Z with no ratings file on main yet (another session is on them).
 
@@ -38,28 +40,28 @@ The counts were read by a program from the checklist, the priority table and the
 | 62 | Aspen Highlands (`aspen-highlands`) | USA | not done | waits: photo host closed to us |
 | 63 | Saalbach Hinterglemm (`saalbach`) | Austria | shift only | done 2026-12-27, nothing moved (`aerial-check-1.md`) |
 | 64 | SkiWelt (`skiwelt`) | Austria | shift only |  |
-| 65 | La Plagne (`la-plagne`) | France | shift only |  |
-| 66 | Les Arcs (`les-arcs`) | France | shift only |  |
-| 67 | Alpe d'Huez (`alpe-d-huez-grand-domaine`) | France | shift only |  |
+| 65 | La Plagne (`la-plagne`) | France | shift only | done 2026-12-27, nothing moved (`aerial-check-france-1.md`) |
+| 66 | Les Arcs (`les-arcs`) | France | shift only | done 2026-12-27, nothing moved (`aerial-check-france-1.md`) |
+| 67 | Alpe d'Huez (`alpe-d-huez-grand-domaine`) | France | shift only | done 2026-12-27, nothing moved (`aerial-check-france-1.md`) |
 | 70 | Sölden (`solden`) | Austria | shift only |  |
 | 71 | Mt. Hood Meadows (`mt-hood-meadows`) | USA | shift only | waits: photo host closed to us |
 | 72 | Whitefish Mountain (`whitefish-mountain`) | USA | shift only | waits: photo host closed to us |
 | 73 | Powder Mountain (`powder-mountain`) | USA | shift only | waits: photo host closed to us |
-| 79 | Espace Diamant (`espace-diamant`) | France | shift only |  |
-| 81 | Les Sybelles (`les-sybelles`) | France | shift only |  |
-| 82 | Le Grand Massif (`le-grand-massif`) | France | shift only |  |
-| 83 | Serre-Chevalier (`serre-chevalier`) | France | shift only |  |
+| 79 | Espace Diamant (`espace-diamant`) | France | shift only | done 2026-12-27, nothing moved (`aerial-check-france-1.md`) |
+| 81 | Les Sybelles (`les-sybelles`) | France | shift only | done 2026-12-27, nothing moved (`aerial-check-france-1.md`) |
+| 82 | Le Grand Massif (`le-grand-massif`) | France | shift only | done 2026-12-27, nothing moved (`aerial-check-france-1.md`) |
+| 83 | Serre-Chevalier (`serre-chevalier`) | France | shift only | done 2026-12-27, nothing moved (`aerial-check-france-1.md`) |
 | 84 | Arosa Lenzerheide (`arosa-lenzerheide`) | Switzerland | shift only | waits: photo host closed to us |
-| 85 | Le Grand Domaine (`le-grand-domaine`) | France | shift only |  |
+| 85 | Le Grand Domaine (`le-grand-domaine`) | France | shift only | done 2026-12-27, nothing moved (`aerial-check-france-1.md`) |
 | 122 | Wolf Creek (`wolf-creek`) | USA | not done | waits: photo host closed to us |
-| 130 | Domaine skiable Valberg (`valberg`) | France | not done |  |
+| 130 | Domaine skiable Valberg (`valberg`) | France | not done | done 2026-12-27, nothing moved (`aerial-check-france-2.md`) |
 | 132 | Nassfeld, Mokrine (`nassfeld-mokrine`) | Austria | not done |  |
 | 135 | Bad Kleinkirchheim (`bad-kleinkirchheim`) | Austria | not done |  |
-| 143 | Le Grand-Bornand (`le-grand-bornand`) | France | not done |  |
-| 163 | Chamrousse (`chamrousse-isere-13e89a`) | France | shift only |  |
-| 167 | Les 7 Laux (`les-7-laux`) | France | shift only |  |
+| 143 | Le Grand-Bornand (`le-grand-bornand`) | France | not done | done 2026-12-27, nothing moved (`aerial-check-france-2.md`) |
+| 163 | Chamrousse (`chamrousse-isere-13e89a`) | France | shift only | done 2026-12-27, nothing moved (`aerial-check-france-2.md`) |
+| 167 | Les 7 Laux (`les-7-laux`) | France | shift only | done 2026-12-27, nothing moved (`aerial-check-france-2.md`) |
 | 168 | Skiregion Dachstein West (`skiregion-dachstein-west`) | Austria | not done |  |
-| 184 | Le Lioran (`le-lioran`) | France | not done |  |
+| 184 | Le Lioran (`le-lioran`) | France | not done | done 2026-12-27, nothing moved (`aerial-check-france-2.md`) |
 | 216 | Hintertuxer Gletscher (`hintertuxer-gletscher`) | Austria | not done |  |
 | 220 | Lost Trail (`lost-trail`) | USA | not done | waits: photo host closed to us |
 | 222 | Boyne Mountain (`boyne-mountain`) | USA | shift only | waits: photo host closed to us |
@@ -85,6 +87,6 @@ The counts were read by a program from the checklist, the priority table and the
 | 281 | Welch Village (`welch-village`) | USA | not done | waits: photo host closed to us |
 | 283 | Ski Cooper (`cooper`) | USA | not done | waits: photo host closed to us |
 | 284 | Skigebiet Hinterstoder (`hinterstoder`) | Austria | not done |  |
-| 286 | La Bresse - Hohneck (`la-bresse-hohneck`) | France | not done |  |
+| 286 | La Bresse - Hohneck (`la-bresse-hohneck`) | France | not done | done 2026-12-27, nothing moved (`aerial-check-france-2.md`) |
 | 287 | Sandia Peak (`sandia-peak`) | USA | not done | waits: photo host closed to us |
-| 288 | Superbagnères (`superbagneres`) | France | not done |  |
+| 288 | Superbagnères (`superbagneres`) | France | not done | done 2026-12-27, nothing moved (`aerial-check-france-2.md`) |

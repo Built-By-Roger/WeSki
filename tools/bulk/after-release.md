@@ -38,6 +38,10 @@ either. Take the notes out after the release.
 | --- | --- | --- | --- |
 | `scopello-alpe-di-mera` | the gondola from Scopello to Alpe di Mera: live goes up only | getting on at its middle station is live; two-way and that station belong in one change, tested together (controller, 2026-12-26) | the resort's own tariff (alpedimera.it, read 2026-12-26) sells it up and down: "Biglietti di andata e ritorno" (row 1396 of `rebuild-queue.md`) |
 
+## A seat number to correct with the next copy
+
+- `val-gardena-groden-gherdeina`: Puflatsch - Bullaccia (49247555) says 86 seats; it is 6 (chairs) and 8 (cabins). The number 6 is in the config; its live map changes with its own copy after the release (row 1522).
+
 ## Left out until something changes
 
 No setting is written for these, so a rebuild does not add them. The places are in "Middle stations" in `run-ends-no-way-on.md`.
