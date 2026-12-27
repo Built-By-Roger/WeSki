@@ -139,6 +139,10 @@ question+="..."`, and in the row. Never make a rating easier, and never hide a n
    - Look at the debug pictures of runs off by more than 15 m with strong evidence. On open bowls and wide slopes,
      the found strip is usually the neighbouring run: leave it. Move a line (`--write --osm`) only under the safety
      rules in `docs/LINE_ACCURACY.md`. Say in the row how many runs had no photo.
+   - "Done" means that every run with forest beside it was looked at by eye. For runs the program found on their strip,
+     squares of about 1.5 km with the lines on them are enough; enlarge what looks off or has no strip.
+   - Austria: where the photo shows only crowns, look at the laser ground and surface. When a line may be moved on
+     them: the five conditions in `docs/LINE_ACCURACY.md` ("Laser pictures show what crowns hide").
 10. **Rebuild** after any config change (`pipeline.py <id> --no-index`), and run steps 2, 6 and 8 again.
     Then compare with the copy skiers have now, also after a correction of a live copy and before sending any copy on:
     `node tools/check_lost_runs.mjs <folder of the live map> <folder of the new map>` (each with `resort.json`,
