@@ -54,14 +54,14 @@ The counts were read by a program from the checklist, the priority table and the
 | 84 | Arosa Lenzerheide (`arosa-lenzerheide`) | Switzerland | shift only | waits: photo host closed to us |
 | 85 | Le Grand Domaine (`le-grand-domaine`) | France | shift only |  |
 | 122 | Wolf Creek (`wolf-creek`) | USA | not done | waits: photo host closed to us |
-| 130 | Domaine skiable Valberg (`valberg`) | France | not done |  |
+| 130 | Domaine skiable Valberg (`valberg`) | France | not done | done 2026-12-27, nothing moved (`aerial-check-france-2.md`) |
 | 132 | Nassfeld, Mokrine (`nassfeld-mokrine`) | Austria | not done |  |
 | 135 | Bad Kleinkirchheim (`bad-kleinkirchheim`) | Austria | not done |  |
-| 143 | Le Grand-Bornand (`le-grand-bornand`) | France | not done |  |
-| 163 | Chamrousse (`chamrousse-isere-13e89a`) | France | shift only |  |
-| 167 | Les 7 Laux (`les-7-laux`) | France | shift only |  |
+| 143 | Le Grand-Bornand (`le-grand-bornand`) | France | not done | done 2026-12-27, nothing moved (`aerial-check-france-2.md`) |
+| 163 | Chamrousse (`chamrousse-isere-13e89a`) | France | shift only | done 2026-12-27, nothing moved (`aerial-check-france-2.md`) |
+| 167 | Les 7 Laux (`les-7-laux`) | France | shift only | done 2026-12-27, nothing moved (`aerial-check-france-2.md`) |
 | 168 | Skiregion Dachstein West (`skiregion-dachstein-west`) | Austria | not done |  |
-| 184 | Le Lioran (`le-lioran`) | France | not done |  |
+| 184 | Le Lioran (`le-lioran`) | France | not done | done 2026-12-27, nothing moved (`aerial-check-france-2.md`) |
 | 216 | Hintertuxer Gletscher (`hintertuxer-gletscher`) | Austria | not done |  |
 | 220 | Lost Trail (`lost-trail`) | USA | not done | waits: photo host closed to us |
 | 222 | Boyne Mountain (`boyne-mountain`) | USA | shift only | waits: photo host closed to us |
@@ -87,6 +87,6 @@ The counts were read by a program from the checklist, the priority table and the
 | 281 | Welch Village (`welch-village`) | USA | not done | waits: photo host closed to us |
 | 283 | Ski Cooper (`cooper`) | USA | not done | waits: photo host closed to us |
 | 284 | Skigebiet Hinterstoder (`hinterstoder`) | Austria | not done |  |
-| 286 | La Bresse - Hohneck (`la-bresse-hohneck`) | France | not done |  |
+| 286 | La Bresse - Hohneck (`la-bresse-hohneck`) | France | not done | done 2026-12-27, nothing moved (`aerial-check-france-2.md`) |
 | 287 | Sandia Peak (`sandia-peak`) | USA | not done | waits: photo host closed to us |
-| 288 | Superbagnères (`superbagneres`) | France | not done |  |
+| 288 | Superbagnères (`superbagneres`) | France | not done | done 2026-12-27, nothing moved (`aerial-check-france-2.md`) |
