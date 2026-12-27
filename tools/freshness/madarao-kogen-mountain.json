@@ -22,7 +22,7 @@
   "source": "GSI Japan 5 m DEM (other 100%)"
  },
  "aerial": {
-  "date": "2026-12-27",
+  "date": null,
   "source": "gsi"
  },
  "hand_check": {
