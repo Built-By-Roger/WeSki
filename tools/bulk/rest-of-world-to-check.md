@@ -101,18 +101,18 @@ This file is the reference: a mountain gets its result in the last column. To be
 | 70 | Shiga Kogen Okushiga Kogen (`shiga-kogen-okushiga-kogen`) | Nagano Prefecture, Japan | 13 | 6 |  |  |
 | 71 | Roundhill Ski Field (`roundhill-field`) | Canterbury Region, New Zealand | 13 | 4 |  |  |
 | 72 | Takasu Snow Park (`takasu-snow-park`) | Gifu Prefecture, Japan | 13 | 4 |  |  |
-| 73 | ARAI SNOW RESORT (`arai-snow`) | Niigata Prefecture, Japan | 12 | 5 |  |  |
-| 74 | Sunny Valley) (`solnechnaya-dolina-sunny-valley`) | Chelyabinsk, RU | 11 | 10 |  |  |
-| 75 | Minowa (`minowa`) | Fukushima Prefecture, Japan | 11 | 3 |  | checked in the second Europe list's session (2026-12-27) |
-| 76 | Sugadairakogen Pine Beak (`sugadairakogen-pine-beak`) | Nagano Prefecture, Japan | 10 | 6 |  |  |
-| 77 | Las Araucarias (Formerly Llaima) (`las-araucarias-formerly-llaima`) | De La Araucania, Chile | 10 | 4 |  |  |
-| 78 | Vivaldi Park Skiworld (`vivaldi-park-skiworld`) | Kangwon-Do, South Korea | 9 | 9 |  |  |
-| 79 | Miyagi Zao Shiroishi (`miyagi-zao-shiroishi`) | Miyagi Prefecture, Japan | 9 | 4 |  |  |
-| 80 | Jundushan Ski Resort (`resort-beijing-050860`) | Beijing, China | 8 | 11 |  |  |
-| 81 | Mount Dobson Ski Field (`mount-dobson-field`) | Canterbury Region, New Zealand | 8 | 4 |  |  |
-| 82 | Hakuba Iwatake (`hakuba-iwatake`) | Nagano Prefecture, Japan | 7 | 9 |  |  |
-| 83 | Sugadaira Taro Area (`sugadaira-taro`) | Nagano Prefecture, Japan | 7 | 7 |  |  |
-| 84 | Kurumayama Kogen SKYPARK (`skypark-kurumayama-kogen-skypark`) | Nagano Prefecture, Japan | 7 | 5 |  |  |
+| 73 | ARAI SNOW RESORT (`arai-snow`) | Niigata Prefecture, Japan | 12 | 5 |  | not possible 2026-12-27 (www.lottehotel.com refuses us), `full-checks-world-7.md` |
+| 74 | Sunny Valley) (`solnechnaya-dolina-sunny-valley`) | Chelyabinsk, RU | 11 | 10 |  | not possible 2026-12-27 (dolina.su does not answer), `full-checks-world-7.md` |
+| 75 | Minowa (`minowa`) | Fukushima Prefecture, Japan | 11 | 3 |  | done 2026-12-27, `full-checks-zzb.md` |
+| 76 | Sugadairakogen Pine Beak (`sugadairakogen-pine-beak`) | Nagano Prefecture, Japan | 10 | 6 |  | done 2026-12-27, `full-checks-world-7.md` |
+| 77 | Las Araucarias (Formerly Llaima) (`las-araucarias-formerly-llaima`) | De La Araucania, Chile | 10 | 4 |  | done 2026-12-27, `full-checks-world-7.md` |
+| 78 | Vivaldi Park Skiworld (`vivaldi-park-skiworld`) | Kangwon-Do, South Korea | 9 | 9 |  | done 2026-12-27, `full-checks-world-7.md` |
+| 79 | Miyagi Zao Shiroishi (`miyagi-zao-shiroishi`) | Miyagi Prefecture, Japan | 9 | 4 |  | done 2026-12-27, `full-checks-world-7.md` |
+| 80 | Jundushan Ski Resort (`resort-beijing-050860`) | Beijing, China | 8 | 11 |  | done 2026-12-27, `full-checks-world-7.md` |
+| 81 | Mount Dobson Ski Field (`mount-dobson-field`) | Canterbury Region, New Zealand | 8 | 4 |  | done 2026-12-27, `full-checks-world-7.md` |
+| 82 | Hakuba Iwatake (`hakuba-iwatake`) | Nagano Prefecture, Japan | 7 | 9 |  | done 2026-12-27, `full-checks-world-7.md` |
+| 83 | Sugadaira Taro Area (`sugadaira-taro`) | Nagano Prefecture, Japan | 7 | 7 |  | done 2026-12-27, `full-checks-world-7.md` |
+| 84 | Kurumayama Kogen SKYPARK (`skypark-kurumayama-kogen-skypark`) | Nagano Prefecture, Japan | 7 | 5 |  | done 2026-12-27, `full-checks-world-7.md` |
 | 85 | Sapporo Kokusai Skiing (`sapporo-kokusai-skiing`) | Hokkaido Prefecture, Japan | 7 | 4 |  |  |
 | 86 | Washigatake (`washigatake`) | Gifu Prefecture, Japan | 6 | 5 |  |  |
 | 87 | Imajo 365 (`365-imajo-365`) | Fukui Prefecture, Japan | 3 | 4 |  |  |

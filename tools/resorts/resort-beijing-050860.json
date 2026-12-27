@@ -42,5 +42,14 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_tags": {
+  "1054586532": {
+   "aerialway": "chair_lift"
+  },
+  "1353554239": {
+   "aerialway": "chair_lift"
+  }
+ },
+ "way_tags_note": "chairlifts, not gondolas: the resort's own home page (www.bjski.com.cn, read 2026-12-27): '滑雪场的吊椅式缆车、拖牵和雪道运载机' (chairlifts, drag lifts and carpets, no gondola)"
 }

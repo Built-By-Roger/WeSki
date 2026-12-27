@@ -18,5 +18,6 @@
   "549563459": "5号道 is not in the resort's list; it keeps the green it has"
  },
  "runs_note": "typed list, by number: 初级 green, 中级 red, 高级 black",
- "changes": []
+ "changes": [],
+ "full_check": "2026-12-27: names and levels compared with the list of runs on www.bjski.com.cn: all agree; run 5 is not in the list and stays green. No course map with lines and no rescue number found on the pages read"
 }
