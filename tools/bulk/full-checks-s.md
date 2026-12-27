@@ -16,11 +16,11 @@ OpenStreetMap was not opened (paused), so missing runs are only listed. Nothing 
 | Blue Hills (`blue-hills`) | Revolution was marked as not on the hill's list under an old name; four old names | Revolution (blue), Patriots, Chute, Plimoth, Big Blue Headwall; Tea Party Carpet, Fenway Carpet; every level is the same | row 1164 |
 | Fairmont Hot Springs (`fairmont-hot-springs`) | nothing: levels, names and lifts are the same | its own current map is now the source; no copy needed | nothing |
 | Beech Mountain (`beech-mountain`) | the tubing lift took skiers up | Lift 9 (Tubing) hidden; every level is the same | row 1165 |
-| Mount Zion (`mount-zion`) | Terrain Park was double black; the tubing hill was shown as a green run; one old name | Terrain Park single black; Tubing Hill hidden; Givener; the other levels are the same | row 1166 |
+| Mount Zion (`mount-zion`) | set back 2026-12-27: its check used a picture in a folder that the site's robots.txt closes to programs | Terrain Park double black again; Given'er; Tubing Hill stays hidden, by our own rule for tubing hills | rows 1166, 1482 |
 | Sunburst (`sunburst`) | two tubing conveyors took skiers up | both hidden; every level is the same as in the check of 2026-12-22 | nothing |
 
 Levels made easier, each by one step, on the resort's own map by name and place, both readers alike: Hilltop's upper Caribou (black to blue) and upper Moose (blue to green), Medicine Lodge's
-Rocky View (blue to green), Mount Zion's Terrain Park (double to single black).
+Rocky View (blue to green).
 
 Not possible, nothing worked around:
 
