@@ -27,6 +27,20 @@ two-way lifts of 2026-12-24 or the ride times of 2026-12-25): `kaprun-kitzsteinh
 `juwel-alpbachtal-wildschonau` (live becomes b14900eb4f1e), `aletsch-arena` (live is 22c618b3cd5a) and `center-kopaonik` (live
 becomes 509eddeecbe6).
 
+**Ski Juwel: make the middle-station copy again from the new live map** (the controller, 2026-12-27). The map b14900eb4f1e lies
+about 9 m too far west (row 1871 of `rebuild-queue.md`), and so does the waiting copy in the table above: neither may go live again. The
+corrected copy is 0cbc62fb3622 (`preview/saved/juwel-alpbachtal-wildschonau-eu/`); once it is live, make the release copy from it: add
+the middle station **and this link**, which is left out until then:
+
+- One join (`k` "x", downhill only, 187 m) from the lower end of the green connector 1577210349 at 47.376560, 11.957334 (map 3312.4,
+  3262.3; 1016 m) straight over the meadow to the bottom station of the Acherfeldlift at 47.378228, 11.956992 (map 3279.5, 3446.7; 1008 m).
+  Open meadow all the way on the basemap.at photo marked 2025 and on the laser picture, both looked at 2026-12-27.
+- Why: without it a release newer than v1.3.0 sends a green skier from the bottom of the Galtenberglift to the top of the Acherfeldlift down
+  742 m of red (5 m before). The present way climbs about 26 m on foot, and the limit is 25 m.
+- Why not now: v.1.3.0 keeps the green way without the link, and with it would send 18 green trips 113 m along the bottom of the red run
+  419242662.
+- Then compare trips with that release's directions again.
+
 Getting on at the middle station is live since 2026-12-24 on the first five; these copies are made from those live maps and add getting off.
 
 The settings of these eight mountains carry a `rebuild_note`: a rebuild has both kinds of stop, so it must not go live before the release
