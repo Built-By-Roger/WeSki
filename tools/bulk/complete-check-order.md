@@ -26,6 +26,39 @@ No photo is asked for from a closed host. US and Swiss mountains wait until the 
 
 The counts were read by a program from the checklist, the priority table and the freshness records; read a mountain's own row before you start on it. Left out: Tignes - Val d'Isère (another session has it) and 22 mountains from M to Z with no ratings file on main yet (another session is on them).
 
+## France: "program only", to be looked at (2026-12-27)
+
+The records of these 24 mountains show only what the program measured on 15 and 22 December, or just a date; no record says that somebody looked at the runs. They count as done only after that look. **A mountain is done when every run with forest beside it was looked at by eye.** Not counted as looked at: runs on open ground, which a photo mostly cannot confirm, and pieces shorter than 50 m; their number stands in each record.
+
+| Order | Mountain | Now |
+| --- | --- | --- |
+| 1 | Tignes – Val d'Isère (`tignes-val-disere`) | program only |
+| 2 | Chamonix: Brévent-Flégère (`brevent-flegere-chamonix`) | program only |
+| 3 | Chamonix: Grands Montets (`les-grands-montets`) | program only |
+| 4 | Les Deux Alpes (`les-deux-alpes`) | program only |
+| 5 | La Clusaz (`la-clusaz`) | program only |
+| 6 | Val Cenis (`val-cenis`) | program only |
+| 7 | Montgenèvre (`montgenevre`) | program only |
+| 8 | La Rosière (`la-rosiere`) | program only |
+| 9 | Arêches Beaufort (`areches-beaufort`) | program only |
+| 10 | Auron (`auron`) | program only |
+| 11 | Bonneval-sur-Arc (`bonneval-sur-arc`) | program only |
+| 12 | Font-Romeu Pyrénées 2000, Font-Romeu (`font-romeu-pyrenees-2000-font-romeu`) | program only |
+| 13 | Forêt Blanche : Vars/Risoul (`foret-blanche-vars-risoul`) | program only |
+| 14 | Galibier-Thabor (`galibier-thabor`) | program only |
+| 15 | Hirmentaz - Les Habères (`hirmentaz-les-haberes`) | program only |
+| 16 | Isola 2000 (`isola-2000`) | program only |
+| 17 | Le Sauze 1400 / Le Super-Sauze 1700 (`le-sauze-1400-le-super-sauze-1700`) | program only |
+| 18 | Les Angles, Els Angles (`les-angles-els-angles`) | program only |
+| 19 | Les Orres (`les-orres`) | program only |
+| 20 | Orcières Merlette (`orcieres-merlette`) | program only |
+| 21 | Peyragudes (`peyragudes`) | program only |
+| 22 | Pra-Loup 1600 (`pra-loup-1600`) | program only |
+| 23 | Praz de Lys Sommand (`praz-de-lys-sommand`) | program only |
+| 24 | Super Besse (`super-besse`) | program only |
+
+After them: the runs of Courchevel - Méribel and Val Thorens that were not looked at, the 92 runs that the program found beside the strip on open ground in France groups 1 to 9, and the 670 it found on their strip there.
+
 ## The order (first 60 still open)
 
 | # | Mountain | Country | So far | Now |

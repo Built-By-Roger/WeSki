@@ -2,7 +2,9 @@
 
 Only the photo step (`tools/align_trails.py`, step 9 of `hand-check-method.md`) on the live maps of 2026-12-27. **One line was moved (Sainte-Foy) and one missing piece was drawn (Aillon-Margériaz).** Photos: IGN (data.geopf.fr), read one tile at a time, no refusal. One tile at Aillon-Margériaz (the Biolles lift) gave no answer or an error (502) at first and came on a second try at 08:23 UTC.
 
-How: as in `aerial-check-france-1.md`. Every run that the program found beside the open strip, and every run in forest without a clear strip, was looked at on overview photos of the whole mountain. The doubtful ones were looked at again close up, with the line and without it.
+How: as in `aerial-check-france-1.md`. Every run in forest that the program found beside the open strip, and every run in forest without a clear strip, was looked at on overview photos of the whole mountain. The doubtful ones were looked at again close up, with the line and without it.
+
+**Corrected 2026-12-27, not looked at one by one:** of 351 runs shown, 190 were looked at. The others: 67 the program found on their strip, 6 it found beside a strip but on open ground, 35 on open ground without a clear strip, 53 shorter than 50 m. An earlier version of this file said that every run beside its strip was looked at; that was wrong.
 
 | Mountain | Live build | Runs shown | Compared by the program | Looked at by eye | Moved | Lifts looked at |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -2,7 +2,9 @@
 
 Only the photo step (`tools/align_trails.py`, step 9 of `hand-check-method.md`) on the live maps of 2026-12-27. **No line was moved, so there is no corrected copy and nothing to push.** Photos: IGN (data.geopf.fr), read one tile at a time, no refusal.
 
-How: as in `aerial-check-france-1.md`. Every run that the program found beside the open strip, and every run in forest without a clear strip, was looked at on overview photos of the whole mountain. The doubtful ones were looked at again close up, with the line and without it. So were both ends of every lift. **Not looked at one by one:** the runs the program found on their strip, and close up most runs on open ground, where a photo shows no cut.
+How: as in `aerial-check-france-1.md`. Every run in forest that the program found beside the open strip, and every run in forest without a clear strip, was looked at on overview photos of the whole mountain. The doubtful ones were looked at again close up, with the line and without it. So were both ends of every lift.
+
+**Corrected 2026-12-27, not looked at one by one:** of 540 runs shown, 357 were looked at. The others: 55 the program found on their strip, 12 it found beside a strip but on open ground, 57 on open ground without a clear strip, 59 shorter than 50 m. An earlier version of this file said that every run beside its strip was looked at; that was wrong.
 
 | Mountain | Live build | Runs shown | Compared by the program | Looked at by eye | Moved | Lifts looked at |
 | --- | --- | --- | --- | --- | --- | --- |
