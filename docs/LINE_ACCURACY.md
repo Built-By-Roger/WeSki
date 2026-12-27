@@ -119,6 +119,10 @@ live one) and puts the results on the score card; a failed height gate also stop
    with nothing left on the rest of its old line is still checked as a move. Measured limits: a run on a
    wide slope scores on the slope, not its own strip, and a smoothed line found from the photo can score lower than a
    good OpenStreetMap line (Stowe's Townhouse: 0.94 to 0.69), so a lower score means "look", not "the photo is right".
+   **Narrow forest tracks:** the score cannot see a track a few metres wide. Such a track may be followed with a written
+   exception (scores and reason in the `why` of its `way_pts` entry) when it is visible as one continuous track on the
+   enlarged photo, no other shown run lies on it, and neither the steepest 30 m nor the climb gets worse. A worse
+   steepest or climb is explained by where it sits, or the piece stays. The check itself stays as strict as it is.
 4. **Tree runs (glades, narrow, overhung; no visible cut): never moved on photo evidence.** A run counts as a tree run
    with `glade`, a name with glade, woods, trees, forest, wald, bois, gully or chute, or a place in a `run_order` list.
    "Chute" and "gully" name a run's shape, not its trees, and many eastern chutes are ordinary cut trails: a run marked
