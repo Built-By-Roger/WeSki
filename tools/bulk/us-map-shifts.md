@@ -84,38 +84,30 @@ reads 22.7 instead of 19.3 degrees (the resort's own level). No level that is a 
 
 ## The second group
 
-| | Cannon | Wildcat | Hunter | Bolton Valley | Pats Peak |
-| --- | --- | --- | --- | --- | --- |
-| Base (live) | 1033b13c8426 | 90d6f414f6f2 | 90bac20d9fde | 16bef4faa4fc | 52da9b192fcd |
-| Copy, `preview/saved/<id>-chk/` | 1834778f16cf | 2958fed74ab7 | 1a97a7abbd90 | a020465ba140 | b773aafe38af |
-| Moved back by (east, north) | 0, -9 | -9, 3 | 6, -9 | 12, -3 | 15, -3 |
-| Climbing along all runs | 39 to 36 m | 41 to 29 m | 40 to 24 m | 25 to 24 m | 4 to 1 m |
-| Joins that became a short walk | 2 | 0 | 3 | 1 | 6 |
-| Trips compared, lost | 612, 0 | 112, 0 | 924, 0 | 264, 0 | 924, 0 |
-| Less ground above the level, trips (each) | 16 (46 m; 7 of them 2 m) | 4 (69 m; v.1.3.0: 0) | 34 (51 m) | 0 | 0 |
-| More ground one level above, trips (each) | 0 | 0 | 27 (46 m) and 11 blue ones (28 to 39 m) | 0 | 0 |
-| More ground two levels above | 0 | 0 | **11** (93 m; v.1.3.0: 171 m) | 0 | 0 |
-| Over 5 minutes longer | 0 | 0 | 0 | 0 | 0 |
-| Lost runs (`check_lost_runs.mjs`) | 0 of 114 | 0 of 55 | 0 of 78 | 0 of 83 | 0 of 45 |
-| Top moves, base moves | 9 m, 9 m | 10 m, 9 m | 12 m, 11 m | 12 m, 12 m | 16 m, 16 m |
+| | Cannon | Wildcat | Bolton Valley | Pats Peak |
+| --- | --- | --- | --- | --- |
+| Base (live) | 1033b13c8426 | 90d6f414f6f2 | 16bef4faa4fc | 52da9b192fcd |
+| Copy, `preview/saved/<id>-chk/` | 1834778f16cf | 2958fed74ab7 | a020465ba140 | b773aafe38af |
+| Moved back by (east, north) | 0, -9 | -9, 3 | 12, -3 | 15, -3 |
+| Climbing along all runs | 39 to 36 m | 41 to 29 m | 25 to 24 m | 4 to 1 m |
+| Joins that became a short walk | 2 | 0 | 1 | 6 |
+| Trips compared, lost | 612, 0 | 112, 0 | 264, 0 | 924, 0 |
+| Less ground above the level, trips (each) | 16 (9 of 46 m, 7 of 2 m) | 4 (69 m; v.1.3.0: 0) | 0 | 0 |
+| More ground one level above, trips (each) | 0 | 0 | 0 | 0 |
+| More ground two levels above | 0 | 0 | 0 | 0 |
+| Over 5 minutes longer | 0 | 0 | 0 | 0 |
+| Lost runs (`check_lost_runs.mjs`) | 0 of 114 | 0 of 55 | 0 of 83 | 0 of 45 |
+| Top moves, base moves | 9 m, 9 m | 10 m, 9 m | 12 m, 12 m | 16 m, 16 m |
 
-- **Hunter, two levels above:** 11 trips of a green skier from the top of the HP Poma lift. Only black runs leave that top, in the live map too.
-  They have 59 m less on foot or across open ground, but 211 instead of 118 m of black: Upper Hemlocks instead of Upper Highlands beside it. The
-  network there is the live one moved as one piece; only the heights read again tip the choice.
-- **Hunter, one level above:** 34 green trips have 51 m less blue, for up to 311 m more across open ground beside Times Square and at most 3.6
-  minutes. The 46 m more are on Belt Parkway, on which those 27 trips were already (and 2 of the 11 above).
-
-Steepest 30 m of a run, only where it passes a limit: Cannon's blue Banshee Lift Line 25.6 instead of 24.5 degrees, Hunter's blue Rip's Return
-26.4 instead of 24.6, Wildcat's green Upper Polecat 18.0 instead of 17.9. None is a guess and none was changed.
+Steepest 30 m of a run, only where it passes a limit: Cannon's blue Banshee Lift Line 25.6 instead of 24.5 degrees, Wildcat's green Upper Polecat 18.0 instead of 17.9. None is a guess and none was changed.
 
 | Map | Stays | Goes back with the map, and why |
 | --- | --- | --- |
 | Cannon | The Saddle (`way_pts`, laid on the ground), Lil' Bertha | - |
 | Wildcat | Cat & Mouse (on the open slope, where the laser ground is smooth) | three Cat-Walk pieces (OpenStreetMap's own points, moved with the shift on purpose; now in the middle of the graded track again), Copy Cat (drawn as the lift line moved 38 m aside) |
-| Hunter | Park Avenue, Park Avenue West, Bucky's Run, Gramercy Park, KMC Drive, Milky Way, Belt Parkway Bypass, Woodstock Glades (Milky Way, Gramercy Park and Belt Parkway Bypass now end within 2 to 4 m of their neighbours, 11 to 13 m before) | HP Poma Lift (its top was set 1 m from the moved Upper Highlands), Macombs (staying, it would lie on Rip Van Winkle) |
 | Bolton Valley, Pats Peak | none drawn | - |
 
 ## Still to do
 
-Butternut, Mohawk, Ski Sundown and Whitecap. Their configs keep the shift until their copies are made. No aerial photo has been compared: that waits for
+Hunter (being looked at once more), Butternut, Mohawk, Ski Sundown and Whitecap. Their configs keep the shift until their copies are made. No aerial photo has been compared: that waits for
 the photo service.
