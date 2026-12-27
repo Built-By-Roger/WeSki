@@ -1,5 +1,5 @@
 {
- "source": "resort's own piste list (Lumiplan interactive map, public.lumiplay.link map espace-diamant), 2026-12-15; checked 2026-12-20 against the Lumiplan piste bulletin (https://bulletinv3.lumiplan.pro/bulletin.php?station=espace-diamant&lang=fr) and the 2026-27 piste map (https://www.lessaisies.com/app/uploads/les-saisies/2026/12/Plan-des-pistes-domaine-alpin-Les-Saisies-Espace-Diamant-hiver-26-27.pdf)",
+ "source": "the Lumiplan piste bulletin (https://bulletinv3.lumiplan.pro/bulletin.php?station=espace-diamant&lang=fr) and the 2026-27 piste map (https://www.lessaisies.com/app/uploads/les-saisies/2026/12/Plan-des-pistes-domaine-alpin-Les-Saisies-Espace-Diamant-hiver-26-27.pdf) (read 2026-12-20)",
  "fetched": "2026-12-20",
  "runs": {
   "Accès Chenavelle": 1,

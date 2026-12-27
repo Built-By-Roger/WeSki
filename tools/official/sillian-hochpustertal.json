@@ -1,5 +1,5 @@
 {
- "source": "Intermaps piste map data (winter.intermaps.com/sillian/data?lang=de, the interactive map on the resort's website): every slope with number, name and colour (ski routes stored as ski route)",
+ "source": "Intermaps piste map data (winter.intermaps.com/sillian/data?lang=de, the interactive map on the resort's website): every slope with number, name and colour (ski routes stored as ski route) [Intermaps, which we do not use any more, 2026-12-27: the levels stay until an open source is found]",
  "fetched": "2026-12-15",
  "scheme": "colour",
  "runs": {
