@@ -19,5 +19,7 @@
    "https://data.bev.gv.at/download/ALS/DTM/20230915/ALS_DTM_CRS3035RES50000mN2650000E4500000.tif"
   ]
  },
- "isolated_lifts_note": "2026-11-23: Schanteilift is new in OpenStreetMap: a short village lift (75 m rise) whose unnamed runs join nothing else on the ground."
+ "isolated_lifts_note": "2026-11-23: Schanteilift is new in OpenStreetMap: a short village lift (75 m rise) whose unnamed runs join nothing else on the ground.",
+ "way_tags": {"30042281": {"aerialway:occupancy": "6"}},
+ "way_tags_note": "B5: 'Zehner 6-seater' (https://www.saalbach.com/en/winter/ski-resort/operating-hours, read 2026-12-27); OpenStreetMap's tag made no sense"
 }
