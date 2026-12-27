@@ -37,5 +37,22 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "drop_ways": {
+  "688978004": "not on the resort's own 2025 map or its printed list; the second reader does not find it (2026-12-27)",
+  "688978007": "not on the resort's own 2025 map or its printed list; the second reader does not find it (2026-12-27)",
+  "688978008": "not on the resort's own 2025 map or its printed list; the second reader does not find it (2026-12-27)",
+  "688978016": "not on the resort's own 2025 map or its printed list; the second reader does not find it (2026-12-27)",
+  "688978018": "not on the resort's own 2025 map or its printed list; the second reader does not find it (2026-12-27)",
+  "688978011": "not on the resort's own 2025 map or its printed list; the second reader does not find it (2026-12-27)",
+  "688978013": "not on the resort's own 2025 map or its printed list; the second reader does not find it (2026-12-27)",
+  "688978020": "not on the resort's own 2025 map or its printed list; the second reader does not find it (2026-12-27)",
+  "294522606": "not on the resort's own 2025 map or its printed list; the second reader does not find it (2026-12-27)",
+  "688971105": "not on the resort's own 2025 map or its printed list; the second reader does not find it (2026-12-27)",
+  "1418668950": "not on the resort's own 2025 map or its printed list; the second reader does not find it (2026-12-27)"
+ },
+ "way_names": {
+  "294522601": "Juanete"
+ },
+ "way_names_note": "6 Juanete on the resort's 2025 map; OpenStreetMap says Jorgito"
 }

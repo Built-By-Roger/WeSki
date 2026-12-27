@@ -32,7 +32,7 @@ This file is the reference: a mountain gets its result in the last column. To be
 | 6 | Sapporo Bankei (`sapporo-bankei`) | Hokkaido Prefecture, Japan | 16 | 6 |  | done 2026-12-27, `full-checks-world-1.md` |
 | 7 | Estación Esquí Antillanca (`estacion-esqui-antillanca`) | De Los Lagos, Chile | 16 | 5 |  | done 2026-12-27, `full-checks-world-1.md` |
 | 8 | Honokidaira (`honokidaira`) | Gifu Prefecture, Japan | 16 | 5 |  | done 2026-12-27, `full-checks-world-1.md` |
-| 9 | Hodaigi (`hodaigi`) | Gunma Prefecture, Japan | 15 | 7 |  | not possible 2026-12-27 (no page we may read), `full-checks-world-1.md` |
+| 9 | Hodaigi (`hodaigi`) | Gunma Prefecture, Japan | 15 | 7 |  | not read 2026-12-27: our tool stops at the redirect, `full-checks-world-1.md` |
 | 10 | Myoko Suginohara (`myoko-suginohara`) | Niigata Prefecture, Japan | 15 | 5 |  | not possible 2026-12-27 (no page we may read), `full-checks-world-1.md` |
 | 11 | Numajiri Ski (`numajiri`) | Fukushima Prefecture, Japan | 14 | 6 |  | done 2026-12-27, `full-checks-world-1.md` |
 | 12 | Aizu Kogen Daikura (`aizu-kogen-daikura`) | Fukushima Prefecture, Japan | 13 | 6 |  | done 2026-12-27, `full-checks-world-1.md` |
@@ -48,18 +48,18 @@ This file is the reference: a mountain gets its result in the last column. To be
 | 22 | Pippu Ski Slopes (`pippu-slopes-pippu-sukijo`) | Hokkaido Prefecture, Japan | 11 | 4 |  | levels done 2026-12-27; the site then asked for a check, lifts and map not read, `full-checks-world-2.md` |
 | 23 | Northeast Asia (Dongbeiya) (`resort-liaoning-ab0f23`) | Liaoning, China | 10 | 7 |  | not possible 2026-12-27 (no site of its own found), `full-checks-world-2.md` |
 | 24 | Shijinglong (`shijinglong`) | Beijing, China | 10 | 7 |  | not possible 2026-12-27 (no page we may read), `full-checks-world-2.md` |
-| 25 | Elysian Gangchon (`elysian-gangchon`) | Kangwon-Do, South Korea | 10 | 6 |  |  |
-| 26 | Los Puquios (`los-puquios`) | Mendoza, Argentina | 10 | 6 |  |  |
-| 27 | Cuiyunshan Galaxy (`resort-hebei-aad9d1`) | Hebei, China | 10 | 5 | part of its levels read 2026-12-24 |  |
-| 28 | Aizu Kogen Takahata (`aizu-kogen-takahata`) | Fukushima Prefecture, Japan | 10 | 4 |  |  |
-| 29 | Biwako Valley (`biwako-valley`) | Shiga Prefecture, Japan | 9 | 8 |  |  |
-| 30 | Prince Hotels and Resorts Karuizawa (`prince-hotels-and-resorts-karuizawa`) | Gunma Prefecture, Japan | 9 | 8 |  |  |
-| 31 | Blanche Takayama (`blanche-takayama`) | Nagano Prefecture, Japan | 9 | 6 |  |  |
-| 32 | Kawaba Ski Resort (`kawaba-kawaba-suki-ba`) | Gunma Prefecture, Japan | 9 | 6 |  |  |
-| 33 | Miyagi Zao Sumikawasu Snow Park (`miyagi-zao-sumikawasu-snow-park`) | Miyagi Prefecture, Japan | 9 | 3 |  |  |
-| 34 | Asarigawa Onsen (`asarigawa-onsen`) | Hokkaido Prefecture, Japan | 8 | 4 |  |  |
-| 35 | Minakami Kogen (`minakami-kogen`) | Gunma Prefecture, Japan | 8 | 4 |  |  |
-| 36 | Hirugano Kogen (`hirugano-kogen`) | Gifu Prefecture, Japan | 8 | 3 |  |  |
+| 25 | Elysian Gangchon (`elysian-gangchon`) | Kangwon-Do, South Korea | 10 | 6 |  | not possible 2026-12-27 (no page we may read), `full-checks-world-3.md` |
+| 26 | Los Puquios (`los-puquios`) | Mendoza, Argentina | 10 | 6 |  | done 2026-12-27, `full-checks-world-3.md` |
+| 27 | Cuiyunshan Galaxy (`resort-hebei-aad9d1`) | Hebei, China | 10 | 5 | part of its levels read 2026-12-24 | not possible 2026-12-27 (no own map or list known; two levels from an article, 2026-12-24), `full-checks-world-3.md` |
+| 28 | Aizu Kogen Takahata (`aizu-kogen-takahata`) | Fukushima Prefecture, Japan | 10 | 4 |  | done 2026-12-27, `full-checks-world-3.md` |
+| 29 | Biwako Valley (`biwako-valley`) | Shiga Prefecture, Japan | 9 | 8 |  | done 2026-12-27, `full-checks-world-3.md` |
+| 30 | Prince Hotels and Resorts Karuizawa (`prince-hotels-and-resorts-karuizawa`) | Gunma Prefecture, Japan | 9 | 8 |  | not possible 2026-12-27 (no page we may read), `full-checks-world-3.md` |
+| 31 | Blanche Takayama (`blanche-takayama`) | Nagano Prefecture, Japan | 9 | 6 |  | done 2026-12-27, `full-checks-world-3.md` |
+| 32 | Kawaba Ski Resort (`kawaba-kawaba-suki-ba`) | Gunma Prefecture, Japan | 9 | 6 |  | done 2026-12-27, `full-checks-world-3.md` |
+| 33 | Miyagi Zao Sumikawasu Snow Park (`miyagi-zao-sumikawasu-snow-park`) | Miyagi Prefecture, Japan | 9 | 3 |  | done 2026-12-27, `full-checks-world-3.md` |
+| 34 | Asarigawa Onsen (`asarigawa-onsen`) | Hokkaido Prefecture, Japan | 8 | 4 |  | done 2026-12-27, `full-checks-world-3.md` |
+| 35 | Minakami Kogen (`minakami-kogen`) | Gunma Prefecture, Japan | 8 | 4 |  | done 2026-12-27, `full-checks-world-3.md` |
+| 36 | Hirugano Kogen (`hirugano-kogen`) | Gifu Prefecture, Japan | 8 | 3 |  | done 2026-12-27, `full-checks-world-3.md` |
 | 37 | Sanlaiva (`sanlaiva`) | Hokkaido Prefecture, Japan | 8 | 3 |  |  |
 | 38 | Fujimi Panorama (`fujimi-panorama`) | Nagano Prefecture, Japan | 7 | 7 |  |  |
 | 39 | Snow Park Oze Tokura (`snow-park-oze-tokura`) | Gunma Prefecture, Japan | 7 | 6 |  |  |
