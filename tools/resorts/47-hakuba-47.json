@@ -37,5 +37,18 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "454570729": "ルート1",
+  "454570726": "ルート1",
+  "454570727": "ルート1",
+  "454570723": "ルート2",
+  "454570722": "ルート3",
+  "454570740": "ルート5",
+  "454570741": "ルート6",
+  "154250577": "ルート7",
+  "384123113": "ルート7",
+  "454570734": "パノラマコース"
+ },
+ "way_names_note": "by place on the resort's own trail map (hakuba47.co.jp/ja/trail-map/, Map_JA.pdf of October 2026), read 2026-12-27; two readings, the second without knowing our names. 454570742 has no name yet: it is three courses in one line, パノラマコース, ルート8 and the upper ルート7, all green"
 }
