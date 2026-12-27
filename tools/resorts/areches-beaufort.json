@@ -48,7 +48,11 @@
   "other": 100.0
  },
  "drop_ways": {
-  "48440643": "OpenStreetMap draws the Forclaz drag lift as a closed loop (up and back to its base), so its top came out at the bottom; redrawn under extra_lifts"
+  "48440643": "OpenStreetMap draws the Forclaz drag lift as a closed loop (up and back to its base), so its top came out at the bottom; redrawn under extra_lifts",
+  "1478701185": "not on the resort's piste map of 2026-27 (areches-beaufort.com, made 2026-10-19), not among the five never-groomed runs its booklet names (Grand Rognoux, Bonne Combe, Lac Rouge, Noire, Super Noire), and not found on the map by a second reader (2026-12-27)",
+  "1478702073": "not on the resort's piste map of 2026-27 (areches-beaufort.com, made 2026-10-19), not among the five never-groomed runs its booklet names (Grand Rognoux, Bonne Combe, Lac Rouge, Noire, Super Noire), and not found on the map by a second reader (2026-12-27)",
+  "1478784593": "not on the resort's piste map of 2026-27 (areches-beaufort.com, made 2026-10-19), not among the five never-groomed runs its booklet names (Grand Rognoux, Bonne Combe, Lac Rouge, Noire, Super Noire), and not found on the map by a second reader (2026-12-27)",
+  "1478785257": "not on the resort's piste map of 2026-27 (areches-beaufort.com, made 2026-10-19), not among the five never-groomed runs its booklet names (Grand Rognoux, Bonne Combe, Lac Rouge, Noire, Super Noire), and not found on the map by a second reader (2026-12-27)"
  },
  "extra_lifts": [
   {

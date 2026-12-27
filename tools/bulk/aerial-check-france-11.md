@@ -42,3 +42,7 @@ Both ends of all 181 lifts were seen. Three more photo squares were loaded for e
 ## Photo squares
 
 Every shown run and lift was tested every 20 m for a missing or blank photo: none.
+
+## Afterwards: Arêches Beaufort's four forest routes (2026-12-27)
+
+Hidden: Télécabine du Bois, Télésiège de Piapolay, Freeride du Roc Blanc 1 and 2. They are not on the resort's map of 2026-27, not among the five ungroomed runs the resort names, and a second reader who did not know our lines found nothing there. Compared with the live map: 1,740 trips, none lost, none longer, none on harder ground, with today's directions and those of app version 1.3.0; 73 runs checked, none without a way off. Sources and quotes: queue row 1542.
