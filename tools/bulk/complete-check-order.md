@@ -19,12 +19,12 @@ No photo is asked for from a closed host. US and Swiss mountains wait until the 
 | USA | 114 | 213 |
 | Switzerland | 8 | 83 |
 | France | 27 | 76 |
-| Austria | 42: 19 by eye, 4 partly by eye, 19 by the program only | 62 |
+| Austria | 42: 27 by eye, 1 partly by eye, 14 by the program only | 62 |
 | Japan | 51, and 2 "edges only" | 78 |
 
 "Edges only": Madarao (`madarao-kogen-mountain`), **edges only, photo older than the runs** (`aerial-check-japan-1.md`). It is not counted as done: the middle waits for a newer photo. Pippu (`pippu-slopes-pippu-sukijo`), **edges only, photo older than the runs** (`aerial-check-japan-3.md`): the photo of its east half is older than the 6th lift and its runs.
 
-**Austria, "done" since 2026-12-27:** every run with forest beside it was looked at by eye. **Program only** (compared by the program on 15 or 22 December, no record of a look by eye; these come next): St. Anton, Ischgl, Serfaus-Fiss-Ladis, Zillertal Arena, Mayrhofen, Snow Space Salzburg, Damüls-Mellau, Hochzillertal-Hochfügen, Planai-Hochwurzen, Obertauern, Hochoetz-Kühtai, Obergurgl-Hochgurgl, Gerlitzen, Großarltal-Dorfgastein, Ski Juwel, Wildkogel, Kitzsteinhorn, Heuberg-Walmendingerhorn, Kals-Matrei. **Partly by eye:** Kitzbühel, Saalbach, SkiWelt, Sölden.
+**Austria, "done" since 2026-12-27:** every run with forest beside it was looked at by eye. **Program only** (compared by the program on 15 or 22 December, no record of a look by eye; these come next): Serfaus-Fiss-Ladis, Zillertal Arena, Mayrhofen, Damüls-Mellau, Hochzillertal-Hochfügen, Planai-Hochwurzen, Obertauern, Hochoetz-Kühtai, Obergurgl-Hochgurgl, Gerlitzen, Großarltal-Dorfgastein, Ski Juwel, Wildkogel, Kitzsteinhorn. **Partly by eye:** Ischgl (its Swiss side has no photo we may use).
 
 Japan, looked at by eye afterwards (2026-12-27): Niseko, Zao and Nozawa are among the 51, but their records showed only what the program had measured. Every run there has now been looked at (`aerial-check-japan-look.md`). Gala, Iwatake and Kamui, first seen mostly on overview squares, have been looked at run by run (`aerial-check-japan-2.md`).
 
@@ -70,17 +70,17 @@ After them, also done on 2026-12-27 with nothing moved: the runs of Courchevel -
 | 20 | Zermatt – Cervinia (`zermatt`) | Switzerland | not done | waits: photo host closed to us |
 | 21 | Courchevel – Méribel (`courchevel-meribel`) | France | not done | done 2026-12-27, looked at in full, nothing moved (`aerial-check-1.md`) |
 | 22 | Val Thorens (`val-thorens`) | France | not done | done 2026-12-27, looked at in full, nothing moved (`aerial-check-1.md`) |
-| 28 | Kitzbühel (KitzSki) (`kitzski`) | Austria | not done | partly by eye 2026-12-27, nothing moved (`aerial-check-1.md`) |
+| 28 | Kitzbühel (KitzSki) (`kitzski`) | Austria | not done | done 2026-12-27, nothing moved (`aerial-check-austria-4.md`) |
 | 55 | Kirkwood Mountain (`kirkwood-mountain`) | USA | not done | waits: photo host closed to us |
 | 56 | Sugar Bowl (`sugar-bowl`) | USA | shift only | waits: photo host closed to us |
 | 61 | Aspen Mountain (`aspen-mountain`) | USA | not done | waits: photo host closed to us |
 | 62 | Aspen Highlands (`aspen-highlands`) | USA | not done | waits: photo host closed to us |
-| 63 | Saalbach Hinterglemm (`saalbach`) | Austria | shift only | partly by eye 2026-12-27, nothing moved (`aerial-check-1.md`) |
-| 64 | SkiWelt (`skiwelt`) | Austria | shift only | partly by eye 2026-12-27, nothing moved (`aerial-check-austria-1.md`) |
+| 63 | Saalbach Hinterglemm (`saalbach`) | Austria | shift only | done 2026-12-27, nothing moved (`aerial-check-austria-4.md`) |
+| 64 | SkiWelt (`skiwelt`) | Austria | shift only | done 2026-12-27, nothing moved (`aerial-check-austria-4.md`) |
 | 65 | La Plagne (`la-plagne`) | France | shift only | done 2026-12-27, nothing moved (`aerial-check-france-1.md`) |
 | 66 | Les Arcs (`les-arcs`) | France | shift only | done 2026-12-27, nothing moved (`aerial-check-france-1.md`) |
 | 67 | Alpe d'Huez (`alpe-d-huez-grand-domaine`) | France | shift only | done 2026-12-27, nothing moved (`aerial-check-france-1.md`) |
-| 70 | Sölden (`solden`) | Austria | shift only | partly by eye 2026-12-27, nothing moved (`aerial-check-austria-1.md`) |
+| 70 | Sölden (`solden`) | Austria | shift only | done 2026-12-27, nothing moved (`aerial-check-austria-4.md`) |
 | 71 | Mt. Hood Meadows (`mt-hood-meadows`) | USA | shift only | waits: photo host closed to us |
 | 72 | Whitefish Mountain (`whitefish-mountain`) | USA | shift only | waits: photo host closed to us |
 | 73 | Powder Mountain (`powder-mountain`) | USA | shift only | waits: photo host closed to us |
