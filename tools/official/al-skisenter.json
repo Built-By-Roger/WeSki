@@ -1,10 +1,7 @@
 {
- "source": "the ski centre's own run list on Fnugg, updated 2026-12-22 (api.fnugg.no, Ål Skisenter), and its run map of 2015 published there",
- "fetched": "2026-12-23",
  "scheme": "colour",
  "runs": {
   "Familieløypa": 0,
-  "Turisten": 0,
   "Villomløypa": 2,
   "Svartebergløypa": 3,
   "Kuleløypa": 3,
@@ -16,43 +13,108 @@
   "Skiløypa": 0,
   "Subaruhenget": 2
  },
+ "source": "the resort's own 3D winter map (aalski.no/loypekart, which shows frolicking-rabanadas-80af58.netlify.app, read 2026-12-27): 28 runs with number, name, level and position, 7 lifts",
+ "fetched": "2026-12-27",
  "way_ratings": {
   "267562773": 1,
   "267562853": 3,
-  "267731876": 3
+  "267731876": 3,
+  "267562779": 2,
+  "267738324": 2,
+  "267738329": 2,
+  "267562769": 1,
+  "708974379": 1,
+  "267562774": 0,
+  "267731868": 0,
+  "267731877": 0,
+  "267562767": 1,
+  "267731863": 2,
+  "267731865": 2
  },
- "way_ratings_note": "By place on the map of 2015: the winding part of Turisten is blue, the short cut on Skarstølløypa and the unnamed link beside Svartebergløypa are black. All as on live",
- "runs_note": "Kuleløypa is black on the list and 1,200 m long, the length of our two pieces together. The map of 2015 draws the lower 420 m (267731871) red with the number 12, the snowboard park, which the list has red. The harder is kept: look at it at the rebuild. Hallingen is blue on the list and mostly red on the map: red is kept, as on live. The upper Kuleløypa and Svartebergløypa are drawn on live in the colour for ski routes, one step above the resort's black: easier only at a rebuild",
- "not_on_map_note": "Not on ours: Barnebakken and Park for barn (green), Primhovdaløypa (green), Rosengardsløypa (no rating), Akeløypa (blue), Henget (black). Our Skiløypa is the resort's Skliløypa. Veslestølvegen is not on the list and keeps the live rating",
+ "way_ratings_note": "By position on the resort's own 3D winter map (aalski.no/loypekart, which shows frolicking-rabanadas-80af58.netlify.app, read 2026-12-27): Turisten is blue from Villomløypa down to its end at the lift (4) and green in its lower part and the part numbered 19 (20 and 19), so it stands here by its pieces; upper Hallingen (24) is red; the unnamed links as on the map",
+ "runs_note": "Every level is the one on the resort's own map; Kuleløypa and Svartebergløypa are black there (7 and 6), not ski routes",
+ "not_on_map_note": "Not on ours: 1 Barnebakken, 16 Primhovdaløypa, 17 Rosengardsløypa, 18 the link from the Primhovdaheisen to the Fjellheisen, 30 the children's area at Primhovda (all green) and the lifts A Taustumpen, P Primhovdaheisen, G Skibånd. Not on the map: Veslestølvegen 267731870",
  "changes": [
+  {
+   "run": "Hallingen (øvre del)",
+   "way": 267562779,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own 3D winter map (aalski.no/loypekart, which shows frolicking-rabanadas-80af58.netlify.app, read 2026-12-27)",
+   "date": "2026-12-27",
+   "method": "the map gives each run its number, name, level and position; compared with our line by position",
+   "first_read_by": "hand-check session"
+  },
+  {
+   "run": "Hallingen (øvre del)",
+   "way": 267738324,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own 3D winter map (aalski.no/loypekart, which shows frolicking-rabanadas-80af58.netlify.app, read 2026-12-27)",
+   "date": "2026-12-27",
+   "method": "the map gives each run its number, name, level and position; compared with our line by position",
+   "first_read_by": "hand-check session"
+  },
+  {
+   "run": "Hallingen (øvre del)",
+   "way": 267738329,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own 3D winter map (aalski.no/loypekart, which shows frolicking-rabanadas-80af58.netlify.app, read 2026-12-27)",
+   "date": "2026-12-27",
+   "method": "the map gives each run its number, name, level and position; compared with our line by position",
+   "first_read_by": "hand-check session"
+  },
+  {
+   "run": "Turisten",
+   "way": 267562769,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own 3D winter map (aalski.no/loypekart, which shows frolicking-rabanadas-80af58.netlify.app, read 2026-12-27)",
+   "date": "2026-12-27",
+   "method": "the map gives each run its number, name, level and position; compared with our line by position",
+   "first_read_by": "hand-check session"
+  },
+  {
+   "run": "Turisten",
+   "way": 708974379,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own 3D winter map (aalski.no/loypekart, which shows frolicking-rabanadas-80af58.netlify.app, read 2026-12-27)",
+   "date": "2026-12-27",
+   "method": "the map gives each run its number, name, level and position; compared with our line by position",
+   "first_read_by": "hand-check session"
+  },
   {
    "run": "Kuleløypa",
    "way": 267731871,
    "from": 2,
    "to": 3,
-   "source": "the ski centre's own run list on Fnugg, updated 2026-12-22 (api.fnugg.no, Ål Skisenter), and its run map of 2015 published there",
-   "date": "2026-12-23",
-   "method": "name match on the list, length fits; the map of 2015 draws this part red, the harder is kept",
+   "source": "the resort's own 3D winter map (aalski.no/loypekart, which shows frolicking-rabanadas-80af58.netlify.app, read 2026-12-27)",
+   "date": "2026-12-27",
+   "method": "the map gives each run its number, name, level and position; compared with our line by position",
+   "first_read_by": "hand-check session"
+  },
+  {
+   "run": "Kuleløypa",
+   "way": 267731875,
+   "from": 4,
+   "to": 3,
+   "source": "the resort's own 3D winter map (aalski.no/loypekart, which shows frolicking-rabanadas-80af58.netlify.app, read 2026-12-27)",
+   "date": "2026-12-27",
+   "method": "the map gives each run its number, name, level and position; compared with our line by position",
    "first_read_by": "hand-check session"
   },
   {
    "run": "Svartebergløypa",
-   "way": "267731873",
+   "way": 267731873,
    "from": 4,
    "to": 3,
-   "source": "the ski centre's typed run list: black, not a ski route",
-   "date": "2026-12-23",
-   "method": "On the live map since 2026-12-24 (corrected copy)"
-  },
-  {
-   "run": "Kuleløypa",
-   "way": "267731875",
-   "from": 4,
-   "to": 3,
-   "source": "the ski centre's typed run list: black, not a ski route",
-   "date": "2026-12-23",
-   "method": "On the live map since 2026-12-24 (corrected copy)"
+   "source": "the resort's own 3D winter map (aalski.no/loypekart, which shows frolicking-rabanadas-80af58.netlify.app, read 2026-12-27)",
+   "date": "2026-12-27",
+   "method": "the map gives each run its number, name, level and position; compared with our line by position",
+   "first_read_by": "hand-check session"
   }
  ],
- "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+ "full_check": "2026-12-27: numbers, names, levels and lifts compared by position with the resort's own 3D winter map (aalski.no/loypekart, which shows frolicking-rabanadas-80af58.netlify.app, read 2026-12-27): five pieces were one step too easy (upper Hallingen red, two pieces of Turisten blue), all others agree. The levels first came from a list on another site; every one of them now rests on the resort's own map"
 }

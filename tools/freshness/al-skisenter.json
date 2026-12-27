@@ -4,14 +4,17 @@
  "trail_map": {
   "season": null,
   "year": null,
-  "source": null,
-  "url": null,
+  "source": "the resort's own 3D winter map (aalski.no/loypekart, which shows frolicking-rabanadas-80af58.netlify.app, read 2026-12-27): 28 runs with number, name, level and position, 7 lifts",
+  "url": "https://frolicking-rabanadas-80af58.netlify.app/",
   "skimap_area": "14439",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-27"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "the resort's own 3D winter map (aalski.no/loypekart, which shows frolicking-rabanadas-80af58.netlify.app, read 2026-12-27): 28 runs with number, name, level and position, 7 lifts",
+  "fetched": "2026-12-27"
+ },
  "osm": {
   "built": "2026-12-13"
  },
@@ -23,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-27",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zzb.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

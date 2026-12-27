@@ -156,5 +156,6 @@
   "549563250": 2,
   "20549563250": 1
  },
- "rebuild_note": "2026-12-23: entries for the next rebuild are in this file and split_ways in the config; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file and split_ways in the config; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
+ "full_check": "2026-12-27: the operator's site is only a home page now (stations-greolieres-audibergue.com, read 2026-12-27); the levels stay as read on its map on 2026-12-22. No rescue number found"
 }

@@ -96,5 +96,6 @@
  "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
  "way_ratings": {
   "32547344": 3
- }
+ },
+ "full_check": "2026-12-27: names, levels, lines and lifts compared with the resort's own winter map (www.rtc-krvavec.si, ski-map-krvavec.webp, read 2026-12-27); every level is the same or harder on ours. No rescue number found"
 }
