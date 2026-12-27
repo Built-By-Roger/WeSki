@@ -1241,7 +1241,12 @@
   },
   "biwako-valley": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 77 592 1155",
+   "tel": "+81775921155",
+   "label": "Biwako Valley emergency contact (resort office)",
+   "source": "https://www.biwako-valley.com/wordpress/wp-content/uploads/2026/11/%E3%82%A2%E3%83%BC%E3%83%88%E3%83%9C%E3%83%BC%E3%83%89-1-100.gif",
+   "source_note": "printed on the trail map of 2026-27, read 2026-12-27, about 02:06 UTC: 緊急の連絡先（スキー場事務所） Emergency Contact Number (Biwako Valley Office) 077-592-1155",
+   "checked": "2026-12-27"
   },
   "bjorkliden": {
    "country": "SE",
@@ -3254,7 +3259,12 @@
   },
   "kawaba-kawaba-suki-ba": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 278 52 3348",
+   "tel": "+81278523348",
+   "label": "Kawaba injuries and rescue (8:00 to 16:30)",
+   "source": "https://www.kawaba.co.jp/emergency-contact/",
+   "source_note": "read 2026-12-27, about 02:06 UTC: ゲレンデ内での事故・ケガ等による緊急連絡はこちらまで TEL: 0278-52-3348 ※接続可能時間8:00~16:30まで",
+   "checked": "2026-12-27"
   },
   "kayseri-erciyes": {
    "country": "TR",

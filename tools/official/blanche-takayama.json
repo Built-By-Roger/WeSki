@@ -9,7 +9,9 @@
   "パノラマコース": 3,
   "ファンタジーコース": 2,
   "モミの木樹氷コース": 0,
-  "ロマンチックコース": 2
+  "ロマンチックコース": 2,
+  "フェアリーコース": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "source_check": "2026-12-27: compared again with the course list and the 2025 course map PDF (blanche-ski.com/winter/course/): all nine levels agree"
 }

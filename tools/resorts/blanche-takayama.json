@@ -37,5 +37,9 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "454335551": "フェアリーコース"
+ },
+ "way_names_note": "the resort's course list and map (blanche-ski.com/winter/course/, read 2026-12-27): the beginner run of the 5th lift is フェアリーコース"
 }

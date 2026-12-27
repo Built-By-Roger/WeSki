@@ -17,7 +17,6 @@
  },
  "scheme": "colour",
  "map_names": {
-  "Shamin downhill": "シャミンダウンヒル",
   "Takate skyline": "高手スカイライン",
   "Sakuragawa course": "桜川コース",
   "Mumeihou trial": "無名峰トライアル",
@@ -25,7 +24,9 @@
   "Shiratori downhill": "白鳥ダウンヒル",
   "Crystal course": "クリスタルコース",
   "Nishimine downhill": "西峰ダウンヒル",
-  "Takate downhill": "高手ダウンヒル"
+  "Takate downhill": "高手ダウンヒル",
+  "Shiratori skyline / Shamin downhill": "シャミンダウンヒル"
  },
- "notes": "Our map carries the names in Latin letters; each was paired by hand with the resort's Japanese name (高手 Takate, 白鳥 Shiratori, 無名峰 Mumeihou, 西峰 Nishimine, 桜川 Sakuragawa)."
+ "notes": "Our map carries the names in Latin letters; each was paired by hand with the resort's Japanese name (高手 Takate, 白鳥 Shiratori, 無名峰 Mumeihou, 西峰 Nishimine, 桜川 Sakuragawa).",
+ "source_check": "2026-12-27: every run and all six lifts compared with the list and the course map of www.kawaba.co.jp/gelande/: all levels agree"
 }
