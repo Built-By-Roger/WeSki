@@ -27,9 +27,10 @@ two-way lifts of 2026-12-24 or the ride times of 2026-12-25): `kaprun-kitzsteinh
 `juwel-alpbachtal-wildschonau` (live becomes b14900eb4f1e), `aletsch-arena` (live is 22c618b3cd5a) and `center-kopaonik` (live
 becomes 509eddeecbe6).
 
-**Ski Juwel must not go live again with `shift_m` [-9, 0]:** the photo check of 2026-12-27 shows that this setting puts the whole
-map about 9 m too far west (row 1871 of `rebuild-queue.md`). Its waiting copy has the same fault, and so has the live map it would be
-remade from: move every line 9 m back east in the new copy, or build it again without the setting.
+**Ski Juwel: make the middle-station copy again from the new live map** (the controller, 2026-12-27). The live map b14900eb4f1e lies
+about 9 m too far west (row 1871 of `rebuild-queue.md`), and so does the waiting copy in the table above: neither may go live again. A
+corrected copy, everything 9 m further east, is being made; once that is live, the middle station is added to it. The wrong `shift_m` is
+out of the config since 2026-12-27.
 
 Getting on at the middle station is live since 2026-12-24 on the first five; these copies are made from those live maps and add getting off.
 
