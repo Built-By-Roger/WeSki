@@ -60,30 +60,30 @@ This file is the reference: a mountain gets its result in the last column. To be
 | 34 | Asarigawa Onsen (`asarigawa-onsen`) | Hokkaido Prefecture, Japan | 8 | 4 |  | done 2026-12-27, `full-checks-world-3.md` |
 | 35 | Minakami Kogen (`minakami-kogen`) | Gunma Prefecture, Japan | 8 | 4 |  | done 2026-12-27, `full-checks-world-3.md` |
 | 36 | Hirugano Kogen (`hirugano-kogen`) | Gifu Prefecture, Japan | 8 | 3 |  | done 2026-12-27, `full-checks-world-3.md` |
-| 37 | Sanlaiva (`sanlaiva`) | Hokkaido Prefecture, Japan | 8 | 3 |  |  |
-| 38 | Fujimi Panorama (`fujimi-panorama`) | Nagano Prefecture, Japan | 7 | 7 |  |  |
-| 39 | Snow Park Oze Tokura (`snow-park-oze-tokura`) | Gunma Prefecture, Japan | 7 | 6 |  |  |
-| 40 | Kuzuryu (`kuzuryu`) | Fukui Prefecture, Japan | 7 | 4 |  |  |
-| 41 | Norn Minakami (`norn-minakami`) | Gunma Prefecture, Japan | 7 | 4 |  |  |
-| 42 | Nechkino Ski Resort (`resort-udmurt`) | Udmurt, RU | 7 | 2 | part of its levels read 2026-12-24 |  |
-| 43 | Edelweiss (`edelweiss`) | Tochigi Prefecture, Japan | 6 | 5 |  |  |
-| 44 | Kitashiga Komaruyama Ski Resort (`kitashiga-komaruyama-kitashiga-komaruyam`) | Nagano Prefecture, Japan | 6 | 5 |  |  |
-| 45 | Hakuba Sanosaka Snow (`hakuba-sanosaka-snow`) | Nagano Prefecture, Japan | 6 | 4 |  |  |
-| 46 | Miyagi Zao Shichikashuku (`miyagi-zao-shichikashuku`) | Miyagi Prefecture, Japan | 6 | 4 |  |  |
-| 47 | Ojiro (`ojiro`) | Hyogo Prefecture, Japan | 6 | 4 |  |  |
-| 48 | Adatara Kogen (`adatara-kogen`) | Fukushima Prefecture, Japan | 6 | 3 |  |  |
-| 49 | Hida Nagareha (`hida-nagareha`) | Gifu Prefecture, Japan | 5 | 6 |  |  |
-| 50 | IOX-AROSA (`iox-arosa`) | Toyama Prefecture, Japan | 5 | 6 |  |  |
-| 51 | Jiigatake Snow (`jiigatake-snow`) | Nagano Prefecture, Japan | 5 | 5 |  |  |
-| 52 | Shiga Kogen Ichinose Family (`shiga-kogen-ichinose-family`) | Nagano Prefecture, Japan | 5 | 4 | part of its levels read 2026-12-24 |  |
-| 53 | Minami Furano (`minami-furano`) | Hokkaido Prefecture, Japan | 5 | 2 |  |  |
-| 54 | Katashina Kogen (`katashina-kogen`) | Gunma Prefecture, Japan | 4 | 5 |  |  |
-| 55 | Shiga Kogen Nishidateyama (`shiga-kogen-nishidateyama`) | Nagano Prefecture, Japan | 4 | 3 |  |  |
-| 56 | Shiga Kogen Terakoya (`shiga-kogen-terakoya`) | Nagano Prefecture, Japan | 4 | 2 |  |  |
-| 57 | Okutadami Maruyama (`okutadami-maruyama`) | Niigata Prefecture, Japan | 3 | 5 | part of its levels read 2026-12-24 |  |
-| 58 | Osa (`osa`) | Hiroshima Prefecture, Japan | 0 | 5 | part of its levels read 2026-12-24 |  |
-| 59 | Yawata Highland 191 (`191-yawata-highland-191`) | Hiroshima Prefecture, Japan | 0 | 4 | part of its levels read 2026-12-24 |  |
-| 60 | Altay Alps (`altay-alps`) | Shyghys Qazaqstan, KZ | 0 | 4 | part of its levels read 2026-12-24 |  |
+| 37 | Sanlaiva (`sanlaiva`) | Hokkaido Prefecture, Japan | 8 | 3 |  | done 2026-12-27, `full-checks-world-4.md` |
+| 38 | Fujimi Panorama (`fujimi-panorama`) | Nagano Prefecture, Japan | 7 | 7 |  | not read 2026-12-27: our tool stops at its robots.txt, `full-checks-world-4.md` |
+| 39 | Snow Park Oze Tokura (`snow-park-oze-tokura`) | Gunma Prefecture, Japan | 7 | 6 |  | done 2026-12-27, `full-checks-world-4.md` |
+| 40 | Kuzuryu (`kuzuryu`) | Fukui Prefecture, Japan | 7 | 4 |  | done 2026-12-27, `full-checks-world-4.md` |
+| 41 | Norn Minakami (`norn-minakami`) | Gunma Prefecture, Japan | 7 | 4 |  | done 2026-12-27, `full-checks-world-4.md` |
+| 42 | Nechkino Ski Resort (`resort-udmurt`) | Udmurt, RU | 7 | 2 | part of its levels read 2026-12-24 | not possible 2026-12-27 (robots.txt answers 502), `full-checks-world-4.md` |
+| 43 | Edelweiss (`edelweiss`) | Tochigi Prefecture, Japan | 6 | 5 |  | done 2026-12-27, `full-checks-world-4.md` |
+| 44 | Kitashiga Komaruyama Ski Resort (`kitashiga-komaruyama-kitashiga-komaruyam`) | Nagano Prefecture, Japan | 6 | 5 |  | done 2026-12-27, `full-checks-world-4.md` |
+| 45 | Hakuba Sanosaka Snow (`hakuba-sanosaka-snow`) | Nagano Prefecture, Japan | 6 | 4 |  | done 2026-12-27, `full-checks-world-4.md` |
+| 46 | Miyagi Zao Shichikashuku (`miyagi-zao-shichikashuku`) | Miyagi Prefecture, Japan | 6 | 4 |  | not possible 2026-12-27 (no site of its own found), `full-checks-world-4.md` |
+| 47 | Ojiro (`ojiro`) | Hyogo Prefecture, Japan | 6 | 4 |  | done 2026-12-27, `full-checks-world-4.md` |
+| 48 | Adatara Kogen (`adatara-kogen`) | Fukushima Prefecture, Japan | 6 | 3 |  | done 2026-12-27, `full-checks-world-4.md` |
+| 49 | Hida Nagareha (`hida-nagareha`) | Gifu Prefecture, Japan | 5 | 6 |  | not read 2026-12-27: our tool stops at its robots.txt, `full-checks-world-5.md` |
+| 50 | IOX-AROSA (`iox-arosa`) | Toyama Prefecture, Japan | 5 | 6 |  | done 2026-12-27, `full-checks-world-5.md` |
+| 51 | Jiigatake Snow (`jiigatake-snow`) | Nagano Prefecture, Japan | 5 | 5 |  | names and lifts done 2026-12-27; it prints no levels, `full-checks-world-5.md` |
+| 52 | Shiga Kogen Ichinose Family (`shiga-kogen-ichinose-family`) | Nagano Prefecture, Japan | 5 | 4 | part of its levels read 2026-12-24 | done 2026-12-27, `full-checks-world-5.md` |
+| 53 | Minami Furano (`minami-furano`) | Hokkaido Prefecture, Japan | 5 | 2 |  | 2026-12-27: no list or map to compare with; opening put off, `full-checks-world-5.md` |
+| 54 | Katashina Kogen (`katashina-kogen`) | Gunma Prefecture, Japan | 4 | 5 |  | done 2026-12-27, `full-checks-world-5.md` |
+| 55 | Shiga Kogen Nishidateyama (`shiga-kogen-nishidateyama`) | Nagano Prefecture, Japan | 4 | 3 |  | done 2026-12-27, `full-checks-world-5.md` |
+| 56 | Shiga Kogen Terakoya (`shiga-kogen-terakoya`) | Nagano Prefecture, Japan | 4 | 2 |  | done 2026-12-27, `full-checks-world-5.md` |
+| 57 | Okutadami Maruyama (`okutadami-maruyama`) | Niigata Prefecture, Japan | 3 | 5 | part of its levels read 2026-12-24 | done 2026-12-27, `full-checks-world-5.md` |
+| 58 | Osa (`osa`) | Hiroshima Prefecture, Japan | 0 | 5 | part of its levels read 2026-12-24 | done 2026-12-27, `full-checks-world-5.md` |
+| 59 | Yawata Highland 191 (`191-yawata-highland-191`) | Hiroshima Prefecture, Japan | 0 | 4 | part of its levels read 2026-12-24 | done 2026-12-27, `full-checks-world-5.md` |
+| 60 | Altay Alps (`altay-alps`) | Shyghys Qazaqstan, KZ | 0 | 4 | part of its levels read 2026-12-24 | done 2026-12-27, `full-checks-world-5.md` |
 | 61 | Shinshu-Matsumoto Nomugitoge (`shinshu-matsumoto-nomugitoge`) | Nagano Prefecture, Japan | 0 | 4 | its site answers again, not read yet |  |
 | 62 | Shirakabako Royal Hill (`shirakabako-royal-hill`) | Nagano Prefecture, Japan | 0 | 3 | part of its levels read 2026-12-24 |  |
 | 63 | Greenpia Onuma (`greenpia-onuma`) | Hokkaido Prefecture, Japan | 0 | 2 | part of its levels read 2026-12-24 |  |
@@ -103,7 +103,7 @@ This file is the reference: a mountain gets its result in the last column. To be
 | 72 | Takasu Snow Park (`takasu-snow-park`) | Gifu Prefecture, Japan | 13 | 4 |  |  |
 | 73 | ARAI SNOW RESORT (`arai-snow`) | Niigata Prefecture, Japan | 12 | 5 |  |  |
 | 74 | Sunny Valley) (`solnechnaya-dolina-sunny-valley`) | Chelyabinsk, RU | 11 | 10 |  |  |
-| 75 | Minowa (`minowa`) | Fukushima Prefecture, Japan | 11 | 3 |  |  |
+| 75 | Minowa (`minowa`) | Fukushima Prefecture, Japan | 11 | 3 |  | checked in the second Europe list's session (2026-12-27) |
 | 76 | Sugadairakogen Pine Beak (`sugadairakogen-pine-beak`) | Nagano Prefecture, Japan | 10 | 6 |  |  |
 | 77 | Las Araucarias (Formerly Llaima) (`las-araucarias-formerly-llaima`) | De La Araucania, Chile | 10 | 4 |  |  |
 | 78 | Vivaldi Park Skiworld (`vivaldi-park-skiworld`) | Kangwon-Do, South Korea | 9 | 9 |  |  |

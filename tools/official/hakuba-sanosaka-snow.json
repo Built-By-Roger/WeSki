@@ -7,7 +7,40 @@
   "パラダイス": 2,
   "パラダイスダウンヒル": 0,
   "レイクダウン": 2,
-  "レイクビュー": 0
+  "レイクビュー": 0,
+  "カービング": 2,
+  "貸切トレーニングゲレンデ": 3
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "1562542523": 0,
+  "454565247": 2,
+  "20454565247": 0
+ },
+ "way_ratings_note": "パラダイスアクセス and レイクダウンアクセス are green on the map. The first 147 m of the second, above the foot of the 5th pair, keep the harder level: the second reader was only fairly sure there",
+ "unconfirmed": {
+  "454565247": "green on the resort's map for the first reader, only fairly sure for the second: the harder level is shown"
+ },
+ "source_check": "2026-12-27: every level compared with the resort's own course map: all others agree",
+ "second_reading": "2026-12-27: a second AI reader who saw the map and a plain plan of our lines, without our names or levels",
+ "changes": [
+  {
+   "run": "パラダイスアクセス",
+   "way": "1562542523",
+   "from": 2,
+   "to": 0,
+   "source": "the resort's own course map (https://sanosaka.jp/course/), legend: solid green Easiest",
+   "date": "2026-12-27",
+   "method": "by name and place, two readings; steepest 30 m 20 degrees"
+  },
+  {
+   "run": "レイクダウンアクセス (below the 5th pair)",
+   "way": "20454565247",
+   "from": 2,
+   "to": 0,
+   "source": "the resort's own course map (https://sanosaka.jp/course/), legend: solid green Easiest",
+   "date": "2026-12-27",
+   "method": "by name and place, two readings; steepest 30 m 21 degrees"
+  }
+ ]
 }

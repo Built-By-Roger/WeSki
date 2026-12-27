@@ -35,5 +35,27 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "split_ways": {
+  "454565247": [
+   [
+    137.834474,
+    36.619967
+   ],
+   "レイクダウンアクセス",
+   "レイクダウンアクセス"
+  ]
+ },
+ "split_ways_note": "cut at the foot of the 5th pair: below it both readers are sure of the map's green line, above it the second was only fairly sure",
+ "way_names": {
+  "1562542523": "パラダイスアクセス",
+  "454565256": "カービング",
+  "454565249": "カービング",
+  "454565257": "貸切トレーニングゲレンデ"
+ },
+ "way_names_note": "the resort's own course map (https://sanosaka.jp/course/, read 2026-12-27); the training slope is for private hire",
+ "two_way_lifts": [
+  "Number 2 Quad"
+ ],
+ "two_way_lifts_note": "第２クワッドリフトは滑らない方でも上下線をご利用いただけます on the resort's course map (https://sanosaka.jp/course/) and 第2リフト往復券 ¥1,200 in its winter prices (https://sanosaka.jp/lift/), read 2026-12-27"
 }

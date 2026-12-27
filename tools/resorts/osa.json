@@ -38,6 +38,40 @@
   "other": 100.0
  },
  "way_names": {
-  "451859161": "OFF PISTE コース"
- }
+  "451859161": "OFF PISTE コース",
+  "116906999": "なら小径",
+  "451859166": "チャンピオンコース",
+  "451859160": "チャンピオンコース",
+  "451859168": "ジャイアントコース",
+  "451859165": "レストハウス前ゲレンデ",
+  "451859162": "レストハウス前ゲレンデ",
+  "451859163": "第2ロマンスリフト",
+  "278011066": "第3・第4ロマンスリフト",
+  "278011076": "里見リフト"
+ },
+ "way_names_note": "the resort's course page osaski.co.jp/course/ (map and typed list), read 2026-12-27; the 3rd and 4th lift, and the two 里見 lifts, stand side by side and are one line each on ours; from left to right on the map: no name (278011062), 2nd (402 m; ours 451859163, 385 m), 3rd and 4th (369 and 375 m; ours 278011066, 369 m), no name (278011069)",
+ "split_ways": {
+  "451859160": [
+   [
+    132.213537,
+    34.74483
+   ],
+   "チャンピオンコース",
+   ""
+  ]
+ },
+ "split_ways_note": "cut where the map turns from black to pink; after a rebuild see that the second part is unnamed",
+ "drop_ways": {
+  "278011062": "a chair on neither the resort's current map nor the lift list of its safety report 2025 (2nd, 3rd, 4th, 7th, 8th); the second reader found only pylons in the photo under the map (2026-12-27)",
+  "278011069": "a chair on neither the resort's current map nor the lift list of its safety report 2025 (2nd, 3rd, 4th, 7th, 8th); the second reader found only pylons in the photo under the map (2026-12-27)"
+ },
+ "way_tags": {
+  "451859163": {
+   "aerialway:occupancy": "2"
+  },
+  "278011066": {
+   "aerialway:occupancy": "2"
+  }
+ },
+ "way_tags_note": "seats: 第2 to 第4ペアリフト in the safety report 2025 (https://osaski.co.jp/safetyreport/, read 2026-12-27)"
 }
