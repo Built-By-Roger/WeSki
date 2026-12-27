@@ -50,14 +50,14 @@ The records of these 24 mountains show only what the program measured on 15 and 
 | 14 | Galibier-Thabor (`galibier-thabor`) | done 2026-12-27, nothing moved (`aerial-check-france-11.md`) |
 | 15 | Hirmentaz - Les Habères (`hirmentaz-les-haberes`) | done 2026-12-27, nothing moved (`aerial-check-france-11.md`) |
 | 16 | Isola 2000 (`isola-2000`) | done 2026-12-27, nothing moved (`aerial-check-france-11.md`) |
-| 17 | Le Sauze 1400 / Le Super-Sauze 1700 (`le-sauze-1400-le-super-sauze-1700`) | program only |
-| 18 | Les Angles, Els Angles (`les-angles-els-angles`) | program only |
-| 19 | Les Orres (`les-orres`) | program only |
-| 20 | Orcières Merlette (`orcieres-merlette`) | program only |
-| 21 | Peyragudes (`peyragudes`) | program only |
-| 22 | Pra-Loup 1600 (`pra-loup-1600`) | program only |
-| 23 | Praz de Lys Sommand (`praz-de-lys-sommand`) | program only |
-| 24 | Super Besse (`super-besse`) | program only |
+| 17 | Le Sauze 1400 / Le Super-Sauze 1700 (`le-sauze-1400-le-super-sauze-1700`) | done 2026-12-27, nothing moved (`aerial-check-france-12.md`) |
+| 18 | Les Angles, Els Angles (`les-angles-els-angles`) | done 2026-12-27, nothing moved (`aerial-check-france-12.md`) |
+| 19 | Les Orres (`les-orres`) | done 2026-12-27, nothing moved (`aerial-check-france-12.md`) |
+| 20 | Orcières Merlette (`orcieres-merlette`) | done 2026-12-27, nothing moved (`aerial-check-france-12.md`) |
+| 21 | Peyragudes (`peyragudes`) | done 2026-12-27, nothing moved (`aerial-check-france-12.md`) |
+| 22 | Pra-Loup 1600 (`pra-loup-1600`) | done 2026-12-27, nothing moved (`aerial-check-france-12.md`) |
+| 23 | Praz de Lys Sommand (`praz-de-lys-sommand`) | done 2026-12-27, nothing moved (`aerial-check-france-12.md`) |
+| 24 | Super Besse (`super-besse`) | done 2026-12-27, nothing moved (`aerial-check-france-12.md`) |
 
 After them: the runs of Courchevel - Méribel and Val Thorens that were not looked at, the 92 runs that the program found beside the strip on open ground in France groups 1 to 9, and the 670 it found on their strip there.
 
