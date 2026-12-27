@@ -2,15 +2,17 @@
 
 Only the photo step (step 9 of `hand-check-method.md`) on the live maps of 2026-12-27. Photos and laser pictures: basemap.at. **Every run that has a photo was looked at by eye**, on squares of 1.5 km with our lines drawn on them; where a run goes through forest without a visible lane, again up close on the laser pictures. The program's comparison of these mountains is of an earlier date and was not repeated.
 
-| Mountain | Live build | Runs shown | Looked at by eye | Moved | Lifts looked at | Photo marked |
-| --- | --- | --- | --- | --- | --- | --- |
-| Obertauern (`obertauern`) | f3e5ab930ec6 | 251 | all | 0 m | 28 | 2025 |
-| Hochoetz-Kühtai (`hochoetz-kuhtai`) | b6077cea4cf2 | 170 | all | 0 m | 26 | 2023 |
-| Obergurgl-Hochgurgl (`obergurgl-hochgurgl`) | 71b5c6fe9a84 | 142 | all | 0 m | 26 | 2023 |
-| Gerlitzen (`gerlitzen-alpe`) | 82c2971ce14c | 94 | all | 0 m | 20 | 2025 |
-| Großarltal-Dorfgastein (`groarltal-dorfgastein`) | 0c9a2e8385f6 | 112 | all | 0 m | 20 | 2025 |
-| Wildkogel (`wildkogel`) | d7a256fc06ff | 167 | all | 0 m | 21 | 2024 |
-| Kitzsteinhorn and Maiskogel (`kaprun-kitzsteinhorn-maiskogel`) | 00ec0f508e8e | 84 | all | 0 m | 21 | 2024 (Maiskogel), 2025 (glacier) |
+| Mountain | Live build | Runs shown | Looked at by eye | Moved | Lifts looked at | Photo marked | Squares needed | Squares opened | Lift sheets needed / opened | Enlarged pictures opened |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Obertauern (`obertauern`) | f3e5ab930ec6 | 251 | all | 0 m | 28 | 2025 | 10 | 10 | 2 / 2 | 5 |
+| Hochoetz-Kühtai (`hochoetz-kuhtai`) | b6077cea4cf2 | 170 | all | 0 m | 26 | 2023 | 10 | 10 | 2 / 2 | 7 |
+| Obergurgl-Hochgurgl (`obergurgl-hochgurgl`) | 71b5c6fe9a84 | 142 | all | 0 m | 26 | 2023 | 14 | 14 | 2 / 2 | 4 |
+| Gerlitzen (`gerlitzen-alpe`) | 82c2971ce14c | 94 | all | 0 m | 20 | 2025 | 10 | 10 | 1 / 1 | 11 |
+| Großarltal-Dorfgastein (`groarltal-dorfgastein`) | 0c9a2e8385f6 | 112 | all | 0 m | 20 | 2025 | 9 | 9 | 1 / 1 | 8 |
+| Wildkogel (`wildkogel`) | d7a256fc06ff | 167 | all | 0 m | 21 | 2024 | 18 | 18 | 1 / 1 | 7 |
+| Kitzsteinhorn and Maiskogel (`kaprun-kitzsteinhorn-maiskogel`) | 00ec0f508e8e | 84 | all | 0 m | 21 | 2024 (Maiskogel), 2025 (glacier) | 10 | 10 | 1 / 1 | 2 |
+
+**Pictures, counted from the session log** (the pictures really opened, against the list the drawing step made): a square is 1.5 by 1.5 km with at least one run in it. Each square was opened as a picture of its own, 1,500 by 1,500 pixels, so the runs were seen at 1 m per pixel, with the photo as it is and our lines on it. Lift ends were not counted by square: both ends of every lift are on the lift sheets, 140 m of ground round each end at 0.6 m per pixel, up to 48 ends on a sheet. The enlarged pictures are the photo and the laser pictures of narrow or unclear pieces; most were seen at 0.4 to 1.7 m per pixel, because the wide ones were shrunk when opened. There they add the laser layers, not always a finer picture. Wildkogel: the drawing step had left out one square, because only the last 4 m of two runs reach into it; it was opened afterwards, on the same day, and showed nothing new.
 
 ## Left uncertain
 - **Obertauern:** nothing left uncertain on the runs. The narrow lanes through forest (the Kehrkopf ski way, Schaidberg's side loop, the ski way under the Zehnerkarbahn, the ski way from Plattenkar to Schaidberg) are clear on the laser pictures and our lines lie on them, within about 10 m. The upper end of the Kirchbühellift cannot be made out on a summer photo. The photo shows a building site at the upper end of the Schrotteralmlift.
