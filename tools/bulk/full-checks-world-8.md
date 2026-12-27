@@ -34,7 +34,7 @@ Seen and left as it is:
 
 ## Hidden
 
-Nothing new. At Charmant Hiuchi four lines that were hidden earlier lie in areas the map names as ungroomed, without a course or a level (row 1526).
+Nothing new. At Charmant Hiuchi four lines that were hidden earlier lie in areas the map names as ungroomed, without a course or a level. They stay hidden (row 1526).
 
 ## Rescue numbers
 

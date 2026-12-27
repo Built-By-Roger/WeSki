@@ -39,5 +39,27 @@
  ],
  "isolated_notes": {
   "第2ペアリフト【オーロラ】": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "way_names": {
+  "506240690": "コスミックコース",
+  "506240691": "パノラマコース",
+  "506240693": "パノラマコース",
+  "506240689": "スカイウェイ",
+  "506240692": "ロマンスコース",
+  "506240699": "ミルキーウェイ",
+  "506240698": "ファミリーロード",
+  "506240697": "ファミリーロード",
+  "506240696": "ファミリーロード",
+  "506240694": "ファミリーロード"
+ },
+ "way_names_note": "the resort's course map (https://www.gp-onuma.com/wp/wp-content/themes/gp-onuma_ver2/img/ski/map_26.pdf), read 2026-12-27",
+ "way_tags": {
+  "257794300": {
+   "aerialway:occupancy": "2"
+  },
+  "257794301": {
+   "aerialway:occupancy": "2"
+  }
+ },
+ "way_tags_note": "seats: 第1ペアリフト and 第2ペアリフト in the resort's lift report (read 2026-12-27)"
 }

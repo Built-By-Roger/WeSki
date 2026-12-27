@@ -33,5 +33,44 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "506722280": "ダウンヒルコース",
+  "506722281": "ダイビングコース",
+  "506722279": "ツインズコース",
+  "506722282": "パノラマコース",
+  "506722283": "パノラマコース",
+  "506722278": "サンシャインコース",
+  "279648694": "パノラマクワッドリフト",
+  "279647687": "サンシャインペアリフト"
+ },
+ "way_names_note": "the resort's own course map and typed list (https://onze.jp/course/), read 2026-12-27",
+ "split_ways": {
+  "506722285": [
+   [
+    141.129145,
+    43.143818
+   ],
+   "ダウンヒルコース",
+   "ファミリーコース"
+  ],
+  "506722283": [
+   [
+    141.127418,
+    43.145024
+   ],
+   "パノラマコース",
+   "サンシャインコース"
+  ]
+ },
+ "split_ways_note": "cut at the foot of ツインズ: the map turns from red to green there; 506722283 at the join just below the top of the pair lift: パノラマ, green on the map, ends there and サンシャイン, red, begins",
+ "way_tags": {
+  "279648694": {
+   "aerialway:occupancy": "4"
+  },
+  "279647687": {
+   "aerialway:occupancy": "2"
+  }
+ },
+ "way_tags_note": "seats: from the lift names on the same page (クワッド four, ペア two)"
 }

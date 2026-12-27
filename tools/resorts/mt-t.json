@@ -40,7 +40,16 @@
  "way_names": {
   "503094306": "Tenjindaira Pair Lift",
   "503094307": "Tenjindaira Pair Lift",
-  "503094308": "Takakurayama Pair Lift #1"
+  "503094308": "Takakurayama Pair Lift #1",
+  "503094470": "田尻沢Aコース",
+  "503094469": "田尻沢Bコース"
  },
- "lift_names_source": "the resort's course map and lift list (tanigawadake-joch.com/mt-t/conditions/), read 2026-12-24; one name for the two parallel lines A and B"
+ "lift_names_source": "the resort's course map and lift list (tanigawadake-joch.com/mt-t/conditions/), read 2026-12-24; one name for the two parallel lines A and B",
+ "way_names_note": "the resort's map and list (https://tanigawadake-joch.com/mt-t/conditions/), read 2026-12-27",
+ "way_tags": {
+  "503094308": {
+   "aerialway:occupancy": "2"
+  }
+ },
+ "way_tags_note": "seats: ペアリフト on the same page"
 }

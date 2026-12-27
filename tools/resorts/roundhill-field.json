@@ -38,7 +38,10 @@
  },
  "way_names": {
   "199955320": "T1",
-  "199955323": "Platter Lift"
+  "199955323": "Platter Lift",
+  "506961018": "Who's Your Daddy",
+  "506971992": "Learners' Area"
  },
- "lift_names_source": "the resort's trail map (www.roundhill.co.nz/mountain/trail-map/), read 2026-12-24"
+ "lift_names_source": "the resort's trail map (www.roundhill.co.nz/mountain/trail-map/), read 2026-12-24",
+ "way_names_note": "spelling of the resort's own map, read 2026-12-27"
 }

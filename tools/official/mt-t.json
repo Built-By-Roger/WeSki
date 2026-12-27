@@ -18,5 +18,6 @@
  },
  "way_ratings_note": "by place on a true plan; two readers, the second blind; the live map agrees on all 11 runs",
  "runs_note": "For the rebuild: the intermediate run beside the Takakurayama lift is missing on our map",
- "changes": []
+ "changes": [],
+ "source_check": "2026-12-27: every line compared with the map and the list (https://tanigawadake-joch.com/mt-t/conditions/): all levels agree"
 }

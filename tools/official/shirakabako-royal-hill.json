@@ -2,14 +2,39 @@
  "source": "the resort's own trail map with its legend and table of courses, royalhill.co.jp, read 2026-12-24; robots.txt open",
  "fetched": "2026-12-24",
  "scheme": "colour",
- "partial": "454293294 is probably パノラマB (red); 454293299 (red) and 454293292 (black) have no sure line on the map, and the two runs at lift 3 (454293295, 454293296) are not drawn. They keep the level they have. パノラマC (green) is missing on ours",
- "runs": {},
+ "partial": "454293294 is probably パノラマB (red). 454293299, 454293292 and the two runs at lift 3 (454293295, 454293296) are not drawn: they keep their level with the guess mark. パノラマC (green) is missing on ours",
+ "runs": {
+  "パノラマAコース": 3,
+  "アルペンコース": 2,
+  "ジャイアントコース": 3,
+  "雷鳥コース": 2,
+  "ファミリーコース": 0
+ },
  "way_ratings": {
   "454293297": 3,
   "454293298": 2,
   "454293300": 2,
-  "454293293": 3
+  "454293293": 3,
+  "20454293300": 0
  },
- "way_ratings_note": "read by place on a true plan by two readers, the second blind. 454293297 = ジャイアント 上級, green ファミリー below its junction; the harder level is for the whole line; 454293298 = アルペン 中級; 454293300 = 雷鳥 中級, its end is green ファミリー; 454293293 = パノラマA 上級",
- "changes": []
+ "way_ratings_note": "read by place on a true plan by two readers, the second blind. 454293297 = ジャイアント 上級, green ファミリー below its junction; the harder level is for the whole line; 454293298 = アルペン 中級; 454293300 = 雷鳥 中級, its end is green ファミリー; 454293293 = パノラマA 上級. 2026-12-27: 454293300 is cut where アルペン crosses; below is ファミリーコース, 初級",
+ "changes": [
+  {
+   "run": "ファミリーコース (the end of 雷鳥)",
+   "way": "20454293300",
+   "from": 2,
+   "to": 0,
+   "source": "the resort's own course map and typed list for 2027 (https://royalhill.co.jp/): green on the map, 初級 in the list",
+   "date": "2026-12-27",
+   "method": "by name and place, two readings; steepest 30 m 13 degrees"
+  }
+ ],
+ "unconfirmed": {
+  "454293299": "no line on the resort's map there (two readings, 2026-12-27); 雷鳥 beside it is red",
+  "454293292": "no line on the resort's map there (two readings, 2026-12-27); it keeps its level",
+  "454293295": "no line on the resort's map there (two readings, 2026-12-27); it keeps its level",
+  "454293296": "no line on the resort's map there (two readings, 2026-12-27); it keeps its level"
+ },
+ "source_check": "2026-12-27: every line compared with the map and the list",
+ "second_reading": "2026-12-27: a second AI reader who saw the map and a plain plan of our lines, without our names or levels"
 }

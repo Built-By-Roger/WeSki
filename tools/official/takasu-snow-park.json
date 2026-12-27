@@ -14,7 +14,8 @@
   "パノラマコース": 2,
   "ビギナーズコース": 0,
   "バンブーコース": 0,
-  "パノラマパーク": 2
+  "パノラマパーク": 2,
+  "チャレンジコース": 3
  },
  "scheme": "colour",
  "kept_note": "2026-12-23: the unnamed 452698886 is the Challenge course (advanced), black already. 2026-12-24: バンブーコース is on the course page as a beginner course (3,100 m, at most 10 degrees) and green on the map, where one stretch is hidden behind a picture. パノラマパーク is a snow park the page calls beginner to intermediate; the harder end is taken.",
@@ -25,5 +26,8 @@
   "1140721097": "not drawn on the resort's own map (2026-27, www.takasu.gr.jp) (2026-12-24)",
   "1140721101": "not drawn on the resort's own map (2026-27, www.takasu.gr.jp) (2026-12-24)",
   "1140721099": "not drawn on the resort's own map (2026-27, www.takasu.gr.jp) (2026-12-24)"
- }
+ },
+ "source_check": "2026-12-27: every line compared with the map of 2026-27 and the list: all levels agree but one, see lower_dynamic_note",
+ "second_reading": "2026-12-27: a second AI reader who saw the map and a plain plan of our lines, without our names or levels",
+ "lower_dynamic_note": "the map of 2026-27 draws the long run green below the point where 1140721100 joins it (452698898, two readings, sure); the course list calls ダイナミック upper intermediate. The harder level is kept"
 }

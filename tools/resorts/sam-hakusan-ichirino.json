@@ -40,7 +40,45 @@
   "452826537": "ゴンドラRINO",
   "452826539": "あいあ～る第1リフト",
   "452826538": "あいあ～る第2リフト",
-  "452826535": "のだいら第2リフト"
+  "452826535": "のだいら第2リフト",
+  "452826528": "エキサイトゲレンデ",
+  "452826529": "チャレンジコース",
+  "452826533": "のだいらゲレンデ",
+  "452826531": "あいあ～るゲレンデ上部",
+  "452826530": "あいあ～るゲレンデ下部",
+  "452826536": "あいあ～るゲレンデ下部"
  },
- "lift_names_source": "the resort's course map 2026-27 and lift list with lengths (www.sam-hakusan.com/ichirino/course/), read 2026-12-24"
+ "lift_names_source": "the resort's course map 2026-27 and lift list with lengths (www.sam-hakusan.com/ichirino/course/), read 2026-12-24",
+ "way_names_note": "the resort's course map 2026-27 (https://www.sam-hakusan.com/ichirino/course/), read 2026-12-27",
+ "split_ways": {
+  "452826534": [
+   [
+    136.713539,
+    36.260659
+   ],
+   "らくらくコース（上部）",
+   "らくらくコース（馬の背コース）"
+  ],
+  "452826532": [
+   [
+    136.714114,
+    36.264107
+   ],
+   "あいあ～るゲレンデ上部",
+   "あいあ～るゲレンデ下部"
+  ]
+ },
+ "split_ways_note": "452826534 just after its second crossing under the gondola, 452826532 where エキサイト comes in: the map changes from red to green at both",
+ "way_tags": {
+  "452826535": {
+   "aerialway:occupancy": "2"
+  },
+  "452826538": {
+   "aerialway:occupancy": "2"
+  },
+  "452826539": {
+   "aerialway:occupancy": "2"
+  }
+ },
+ "way_tags_note": "seats: the lift list (https://www.sam-hakusan.com/ichirino/lift/)"
 }
