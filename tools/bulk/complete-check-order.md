@@ -61,15 +61,15 @@ The records of these 24 mountains show only what the program measured on 15 and 
 | 23 | Praz de Lys Sommand (`praz-de-lys-sommand`) | done 2026-12-27, nothing moved (`aerial-check-france-12.md`) |
 | 24 | Super Besse (`super-besse`) | done 2026-12-27, nothing moved (`aerial-check-france-12.md`) |
 
-After them: the runs of Courchevel - Méribel and Val Thorens that were not looked at, the 92 runs that the program found beside the strip on open ground in France groups 1 to 9, and the 670 it found on their strip there.
+After them, also done on 2026-12-27 with nothing moved: the runs of Courchevel - Méribel and Val Thorens that had not been looked at (`aerial-check-1.md`), the 92 runs beside the strip on open ground in France groups 1 to 9 (`aerial-check-france-10.md`), and the 670 on their strip there with 297 more that are partly in trees (`aerial-check-france-strip.md`). Still not looked at on these maps: runs on open ground and pieces under 50 m, counted in each record.
 
 ## The order (first 60 still open)
 
 | # | Mountain | Country | So far | Now |
 | --- | --- | --- | --- | --- |
 | 20 | Zermatt – Cervinia (`zermatt`) | Switzerland | not done | waits: photo host closed to us |
-| 21 | Courchevel – Méribel (`courchevel-meribel`) | France | not done | done 2026-12-27, nothing moved (`aerial-check-1.md`) |
-| 22 | Val Thorens (`val-thorens`) | France | not done | done 2026-12-27, nothing moved (`aerial-check-1.md`) |
+| 21 | Courchevel – Méribel (`courchevel-meribel`) | France | not done | done 2026-12-27, looked at in full, nothing moved (`aerial-check-1.md`) |
+| 22 | Val Thorens (`val-thorens`) | France | not done | done 2026-12-27, looked at in full, nothing moved (`aerial-check-1.md`) |
 | 28 | Kitzbühel (KitzSki) (`kitzski`) | Austria | not done | done 2026-12-27, nothing moved (`aerial-check-austria-4.md`) |
 | 55 | Kirkwood Mountain (`kirkwood-mountain`) | USA | not done | waits: photo host closed to us |
 | 56 | Sugar Bowl (`sugar-bowl`) | USA | shift only | waits: photo host closed to us |
