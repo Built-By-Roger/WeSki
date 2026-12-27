@@ -19,8 +19,9 @@ usage:
 
 Runs above the treeline, glades and open bowls have no strip to find: they are reported as
 "no evidence" and left alone. Outside requests use the User-Agent weski-build.
+A run built after the photo shows no cut either: compare the photo's year with the resort's own news first.
 """
-import sys, os, json, math, io, subprocess, argparse, hashlib
+import sys, os, json, math, io, subprocess, argparse, hashlib, time, atexit
 import numpy as np
 from PIL import Image
 
@@ -61,14 +62,39 @@ LAT0 = ll(P["xm"], P["ym"])[1]
 KX = math.cos(math.radians(LAT0))
 
 
-def curl(url):
-    r = subprocess.run(["curl", "-s", "-f", "-m", "150", "-A", "weski-build", url], capture_output=True)
-    if r.returncode != 0 or len(r.stdout) < 2000:
-        return None
-    try:
-        return Image.open(io.BytesIO(r.stdout)).convert("RGB")
-    except Exception:
-        return None
+missing = {}   # address -> the answer that was not a picture ("000": no answer in time)
+
+
+def curl(url, least=2000):
+    """One picture, or None. A refusal ends the program at once: that server is not asked again. After a server
+    error or no answer it asks one more time. What stays missing is counted and reported at the end."""
+    if url in missing: return None
+    for go in range(2):
+        r = subprocess.run(["curl", "-s", "-m", "150", "-A", "weski-build", "-w", "%{stderr}%{http_code}", url], capture_output=True)
+        code = r.stderr.decode(errors="replace")[-3:]
+        if code in ("401", "403", "429"):
+            raise SystemExit(f"REFUSED: {url.split('/')[2]} answered {code}. Stopped; do not ask this server again today.")
+        if code == "200" and r.returncode == 0 and len(r.stdout) >= least:
+            try:
+                return Image.open(io.BytesIO(r.stdout)).convert("RGB")
+            except Exception:
+                code = "no picture"
+        elif code == "200":
+            code = "cut off" if r.returncode else "too small"
+        if go or not (code == "000" or code == "cut off" or code.startswith("5")): break
+        time.sleep(5)
+    missing[url] = code
+    return None
+
+
+def report_missing():
+    if not missing: return
+    codes = sorted(missing.values())
+    print(f"MISSING PHOTOS: {len(missing)} pictures did not arrive ({', '.join(f'{c}: {codes.count(c)}' for c in sorted(set(codes)))}). "
+          "Their squares are not saved and count as no photo: a run there was not looked at. Run it again later.")
+
+
+atexit.register(report_missing)
 
 
 def xyz(W, S, E, N, wpx, hpx, url):
@@ -77,10 +103,13 @@ def xyz(W, S, E, N, wpx, hpx, url):
         n = 2 ** z; return (lon + 180) / 360 * n, (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n
     x0, y0 = t(W, N); x1, y1 = t(E, S)
     mos = Image.new("RGB", ((int(x1) - int(x0) + 1) * 256, (int(y1) - int(y0) + 1) * 256))
+    hole = False
     for X in range(int(x0), int(x1) + 1):
         for Y in range(int(y0), int(y1) + 1):
-            im = curl(url.format(z=z, x=X, y=Y))
-            if im: mos.paste(im, ((X - int(x0)) * 256, (Y - int(y0)) * 256))
+            im = curl(url.format(z=z, x=X, y=Y), 300)   # an even snowfield makes a very small file
+            if im is None: hole = True
+            else: mos.paste(im, ((X - int(x0)) * 256, (Y - int(y0)) * 256))
+    if hole: return None      # a black hole would be read as forest
     out = Image.new("RGB", (wpx, hpx))
     for r in range(hpx):
         lat = N - (N - S) * (r + 0.5) / hpx; _, y = t(W, lat); yy = int((y - int(y0)) * 256)
@@ -126,14 +155,12 @@ def cell(i, j):
     hpx = int(round(CELL * 111320 / A.mpp)); wpx = int(round(CELL * 111320 * KX / A.mpp))
     key = hashlib.md5(f"{A.src}{W:.4f}{S:.4f}{wpx}{hpx}".encode()).hexdigest()[:16]
     f = f"{A.cache}/{A.src}_{key}.jpg"
-    if os.path.exists(f) and os.path.getsize(f) > 0:
-        im = Image.open(f).convert("RGB")
-    else:
+    im = Image.open(f).convert("RGB") if os.path.exists(f) and os.path.getsize(f) > 0 else None
+    # squares saved before 2026-12-27 can have holes: whole tiles that never arrived, painted black
+    if im is None or A.src in ("at", "gsi") and (np.asarray(im.convert("L")) < 3).mean() > 0.005:
         im = fetch(W, S, E, N, wpx, hpx)
-        if im is None:
-            open(f, "wb").close(); cells[(i, j)] = None; return None
+        if im is None: cells[(i, j)] = None; return None
         im.save(f, quality=90)
-    if os.path.getsize(f) == 0: cells[(i, j)] = None; return None
     a = np.asarray(im.resize((wpx, hpx)), dtype=np.float32)
     g = a.mean(axis=2)
     r = max(1, int(round(2.0 / A.mpp)))
@@ -348,6 +375,11 @@ for t in sel:
             n = (0, 0)
             v = raw(*ll(p[0] + o, p[1]))
             if v: samp.append(v)
+if A.only == "all" and not A.review:      # both ends of every lift too, so that the pictures show the stations
+    for l in R["lifts"]:
+        a = np.array(l["pts"], dtype=float).reshape(-1, 2)
+        for x, y in (a[0], a[-1]):
+            for dx, dy in ((0, 0), (70, 0), (-70, 0), (0, 70), (0, -70)): raw(*ll(x + dx, y + dy))
 samp = np.array(samp)
 if not len(samp): raise SystemExit("no photos for this area")
 THR = (otsu(samp[:, 0]), otsu(samp[:, 1]))
