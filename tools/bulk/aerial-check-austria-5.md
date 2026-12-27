@@ -2,15 +2,17 @@
 
 Only the photo step (step 9 of `hand-check-method.md`) on the live maps of 2026-12-27. Photos and laser pictures: basemap.at. **Every run that has a photo was looked at by eye**, on squares of 1.5 km with our lines drawn on them; where a run goes through forest without a visible lane, again up close on the laser pictures. The program's comparison of these mountains is of an earlier date and was not repeated.
 
-| Mountain | Live build | Runs shown | Looked at by eye | Moved | Lifts looked at | Photo marked |
-| --- | --- | --- | --- | --- | --- | --- |
-| Serfaus-Fiss-Ladis (`serfaus-fiss-ladis`) | e22fe7d7c849 | 273 | all | 0 m | 47 | 2023 |
-| Zillertal Arena (`zillertal-arena`) | 695286e2982b | 294 | all | 0 m | 61 | 2025 |
-| Mayrhofen-Hippach (`mayrhofen-hippach`) | ea9b2d781135 | 286 | all | 0 m | 54 | 2025 |
-| Ski Juwel (`juwel-alpbachtal-wildschonau`) | b14900eb4f1e | 150 | all | 0 m; **the whole map lies 9 m too far west**, see below | 22 | 2025 |
-| Damüls-Mellau (`damuls-mellau`) | 1383e12049d4 | 132 | all | 0 m | 25 | 2025 |
-| Hochzillertal-Hochfügen (`hochzillertal-hochfugen`) | 36f22daa934d | 174 | all | 0 m | 34 | 2025 |
-| Planai-Hochwurzen (`planai-hochwurzen`) | 4198dc9d5e08 | 145 | all | 0 m | 25 | 2025 |
+| Mountain | Live build | Runs shown | Looked at by eye | Moved | Lifts looked at | Photo marked | Squares needed | Squares opened | Lift sheets needed / opened | Enlarged pictures opened |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Serfaus-Fiss-Ladis (`serfaus-fiss-ladis`) | e22fe7d7c849 | 273 | all | 0 m | 47 | 2023 | 27 | 27 | 2 / 2 | 4 |
+| Zillertal Arena (`zillertal-arena`) | 695286e2982b | 294 | all | 0 m | 61 | 2025 | 32 | 32 | 3 / 3 | 4 |
+| Mayrhofen-Hippach (`mayrhofen-hippach`) | ea9b2d781135 | 286 | all | 0 m | 54 | 2025 | 28 | 28 | 3 / 3 | 12 |
+| Ski Juwel (`juwel-alpbachtal-wildschonau`) | b14900eb4f1e | 150 | all | 0 m; **the whole map lies 9 m too far west**, see below | 22 | 2025 | 16 | 16 | 1 / 1 | 9 |
+| Damüls-Mellau (`damuls-mellau`) | 1383e12049d4 | 132 | all | 0 m | 25 | 2025 | 16 | 16 | 2 / 2 | 8 |
+| Hochzillertal-Hochfügen (`hochzillertal-hochfugen`) | 36f22daa934d | 174 | all | 0 m | 34 | 2025 | 20 | 20 | 2 / 2 | 8 |
+| Planai-Hochwurzen (`planai-hochwurzen`) | 4198dc9d5e08 | 145 | all | 0 m | 25 | 2025 | 17 | 17 | 2 / 2 | 9 |
+
+**Pictures, counted from the session log** (the pictures really opened, against the list the drawing step made): a square is 1.5 by 1.5 km with at least one run in it. Each square was opened as a picture of its own, 1,500 by 1,500 pixels, so the runs were seen at 1 m per pixel, with the photo as it is and our lines on it. Lift ends were not counted by square: both ends of every lift are on the lift sheets, 140 m of ground round each end at 0.6 m per pixel, up to 48 ends on a sheet. The enlarged pictures are the photo and the laser pictures of narrow or unclear pieces; most were seen at 0.4 to 1.7 m per pixel, because the wide ones were shrunk when opened. There they add the laser layers, not always a finer picture. Ski Juwel: all 16 squares were opened with our lines drawn 9 m further east, and 2 of them also with the lines where the live map has them. Hochzillertal-Hochfügen: the drawing step had left out one square, because only the last 4 m of a run reach into it; it was opened afterwards, on the same day, and showed nothing new.
 
 ## Ski Juwel: the whole map lies 9 m too far west
 
