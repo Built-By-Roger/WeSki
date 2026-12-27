@@ -15,7 +15,7 @@ A second AI reader read the seven course maps without seeing our names, levels o
 | Mount Dobson (`mount-dobson-field`) | Half Pipe, FIS Course, West Trail and East Trail are not names of the resort | Shirley Chute, Wagon Trail, Tekapo Trail, Kimbell Crossing, and Wagon Flat; every level agrees | row 1518 |
 | Hakuba Iwatake (`hakuba-iwatake`) | **the common start of the two double-diamond runs DANGAN and Sonezawa was red**; seven runs had no name | black; seven names; the gondola is no longer called "Noah"; rescue number | row 1519 |
 | Sugadaira Taro (`sugadaira-taro`) | four lifts had their old names; seven runs had none | the present lift names with seats; nine run names; every level agrees or is harder on ours | row 1516 |
-| Kurumayama (`skypark-kurumayama-kogen-skypark`) | a black line of 374 m that neither the map nor the list shows | hidden; names right, every level agrees or is harder on ours | row 1520 |
+| Kurumayama (`skypark-kurumayama-kogen-skypark`) | - | nothing to correct: names right, every level agrees or is harder on ours | row 1520 |
 
 ## Levels changed
 
@@ -29,9 +29,7 @@ Kept harder than the resort: at Las Araucarias, Corniza (366140814, black; blue 
 
 ## Hidden
 
-- Kurumayama: 454326561 (black, 374 m). Not on the resort's course map 2026-27, not in its list with lengths, not found by the second reader. It ended without joining a run, and no run is lost without it.
-
-Not hidden: 1561348617 at Kurumayama (green, 405 m), a link that is not on the map either. It is the way from スポーツマン to パノラマ. It has no guess mark: with one, green skiers would get 41 m more red and 51 m more on foot.
+Nothing. 454326561 at Kurumayama (black, 374 m, no name) is not drawn as a run, but the map prints 非圧雪エリア, an ungroomed area, between スポーツマン and the Sky Panorama lift, where it lies: ground of the resort, so it stays shown, black. Also kept: 1561348617 at Kurumayama (green, 405 m), a link that is not on the map either. It is the way from スポーツマン to パノラマ. It has no guess mark: with one, green skiers would get 41 m more red and 51 m more on foot.
 
 ## Rescue numbers
 
@@ -53,6 +51,5 @@ Trips from lift to lift compared with today's directions and with v1.3.0, the sa
 | Mount Dobson | `preview/saved/mount-dobson-field-chk/` | 0 | 112 | none | none | none |
 | Hakuba Iwatake | `preview/saved/hakuba-iwatake-chk/` | 0 | 612 | none | none | none; for a red skier up to 64 m more on foot (23 trips), with v1.3.0 up to 141 m (22 trips): round the start that is now black |
 | Sugadaira Taro | `preview/saved/sugadaira-taro-chk/` | 0 | 364 | none | none | none |
-| Kurumayama | `preview/saved/skypark-kurumayama-kogen-skypark-chk/` | 0 | 180 | none | none | none |
 
 Two things were tried and left out because they made trips worse: the chairs of Vivaldi going up only (row 1515), and the right riding time of Jundushan's chairs (row 1517).
