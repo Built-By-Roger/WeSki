@@ -51,6 +51,9 @@
  "terrain_shares": {
   "other": 100.0
  },
+ "drop_ways": {
+  "667944782": "a narrow path by the chalets called Piquet in OpenStreetMap; the resort's 2025-26 piste map (https://www.lelioran.com/wp-content/uploads/Guide-Hiver-25-26.pdf, pages 4-5, read 2026-12-27 07:50 UTC) draws no run there and shows Piquet as one unbroken line elsewhere; a blind second reader found no run here either"
+ },
  "extra_trails": [
   {
    "name": "Piquet",
