@@ -63,14 +63,14 @@
   {
    "name": "Mom Said No",
    "pts": [
-    [-71.470358, 44.245277],
-    [-71.470162, 44.245444],
-    [-71.469972, 44.245621],
-    [-71.469784, 44.2458],
-    [-71.469603, 44.245987],
-    [-71.469421, 44.246172],
-    [-71.469239, 44.246358],
-    [-71.469052, 44.246537]
+    [-71.470547, 44.2453],
+    [-71.470351, 44.245467],
+    [-71.470161, 44.245644],
+    [-71.469973, 44.245823],
+    [-71.469792, 44.24601],
+    [-71.46961, 44.246195],
+    [-71.469428, 44.246381],
+    [-71.469241, 44.24656]
    ],
    "placed": "2026-11-23: redrawn as the trail map shows it (glade RT, new): from Rosebrook Lodge down between the Skyway Gondola and Upper Swoop; it had been drawn on top of Upper Express, on the other side of the gondola. Approximate",
    "glade": true
@@ -78,10 +78,10 @@
   {
    "name": "Peppersass",
    "pts": [
-    [-71.4756, 44.253],
-    [-71.4747, 44.2543],
-    [-71.4739, 44.2553],
-    [-71.4731, 44.2562]
+    [-71.475789, 44.253023],
+    [-71.474889, 44.254323],
+    [-71.474089, 44.255323],
+    [-71.473289, 44.256223]
    ]
   },
   {
@@ -93,8 +93,7 @@
    ]
   }
  ],
- "shift_m": [15, -3],
- "shift_note": "OpenStreetMap lines here sit beside the cut runs on aerial photos (tools/align_trails.py --shift, 2026-11-20): the whole map is moved this many metres east and north",
+ "shift_note": "no shift_m: the [15, -3] metres east and north set in 2026-11 or 2026-12 were wrong (the test only compared light with dark ground). OpenStreetMap's own place fits the 1 m laser ground and the stored tree cover (tools/tree_offset.py), 2026-12-27, tools/bulk/us-map-shifts.md. Moved back with the map, because they were placed beside its lines: Mom Said No, Peppersass",
  "way_names": {
   "259603493": "McIntire's Ride"
  },
