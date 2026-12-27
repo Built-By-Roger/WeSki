@@ -20,7 +20,7 @@ No photo is asked for from a closed host. US and Swiss mountains wait until the 
 | Switzerland | 8 | 83 |
 | France | 27 | 76 |
 | Austria | 21 | 83 |
-| Japan | 3 | 128 |
+| Japan | 13 | 118 |
 
 The counts were read by a program from the checklist, the priority table and the freshness records; read a mountain's own row before you start on it. Left out: Tignes - Val d'Isère (another session has it) and 22 mountains from M to Z with no ratings file on main yet (another session is on them).
 
@@ -66,7 +66,7 @@ The counts were read by a program from the checklist, the priority table and the
 | 224 | Saint-Luc - Chandolin (`saint-luc-chandolin`) | Switzerland | not done | waits: photo host closed to us |
 | 225 | White Pass (`white-pass`) | USA | not done | waits: photo host closed to us |
 | 226 | Eldora (`eldora`) | USA | not done | waits: photo host closed to us |
-| 227 | Hakuba Happo One (`hakuba-happo-one`) | Japan | not done |  |
+| 227 | Hakuba Happo One (`hakuba-happo-one`) | Japan | not done | done 2026-12-27, one run moved (`aerial-check-japan-1.md`) |
 | 228 | Katschberg-Aineck (`katschberg-aineck`) | Austria | not done |  |
 | 231 | Seven Springs Mountain (`seven-springs-mountain`) | USA | not done | waits: photo host closed to us |
 | 235 | Engelberg Titlis (`engelberg-titlis`) | Switzerland | not done | waits: photo host closed to us |

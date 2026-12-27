@@ -1435,11 +1435,11 @@ reachable), Songhua Lake (no list of the resort known) and Epic resorts. Europe 
 
 | # | Mountain | Runs | Lifts | Result |
 | --- | --- | --- | --- | --- |
-| 1 | Hakuba Happo One (`hakuba-happo-one`) | 28 | 22 | done 2026-12-25, `full-checks-asia.md` |
-| 2 | Furano ski resort (`furano`) | 28 | 10 | done 2026-12-25, `full-checks-asia.md` |
-| 3 | Tomamu (`tomamu`) | 29 | 7 | done 2026-12-25, `full-checks-asia.md` |
-| 4 | Ishiuchi Maruyama (`ishiuchi-maruyama`) | 18 | 14 | done 2026-12-25, `full-checks-asia.md` |
-| 5 | Sapporo Teine (`sapporo-teine`) | 14 | 12 | done 2026-12-25, `full-checks-asia.md` |
+| 1 | Hakuba Happo One (`hakuba-happo-one`) | 28 | 22 | done 2026-12-25, `full-checks-asia.md`, aerial check 2026-12-27 |
+| 2 | Furano ski resort (`furano`) | 28 | 10 | done 2026-12-25, `full-checks-asia.md`, aerial check 2026-12-27 |
+| 3 | Tomamu (`tomamu`) | 29 | 7 | done 2026-12-25, `full-checks-asia.md`, aerial check 2026-12-27 |
+| 4 | Ishiuchi Maruyama (`ishiuchi-maruyama`) | 18 | 14 | done 2026-12-25, `full-checks-asia.md`, aerial check 2026-12-27 |
+| 5 | Sapporo Teine (`sapporo-teine`) | 14 | 12 | done 2026-12-25, `full-checks-asia.md`, aerial check 2026-12-27 |
 | 6 | Muju Deogyusan Resort (`muju-deogyusan-muju-deogyusan`) | 24 | 11 | done 2026-12-25, `full-checks-asia.md` |
 | 7 | Shymbulak (`shymbulak`) | 13 | 11 | done 2026-12-25, `full-checks-asia.md` |
 | 8 | The Remarkables (`the-remarkables`) | 36 | 7 | done 2026-12-25, `full-checks-asia.md` |
@@ -1453,9 +1453,9 @@ present map or list on its site), Snow Ruyi (no site of its own known), Yabuli (
 
 | # | Mountain | Runs | Lifts | Result |
 | --- | --- | --- | --- | --- |
-| 13 | White World Oze Iwakura (`white-world-oze-iwakura`) | 15 | 11 | done 2026-12-26, `full-checks-asia.md` |
-| 14 | Sahoro (`sahoro`) | 20 | 9 | done 2026-12-26, `full-checks-asia.md` |
-| 15 | Gransnow Okuibuki (`gransnow-okuibuki`) | 11 | 11 | done 2026-12-26, `full-checks-asia.md` |
+| 13 | White World Oze Iwakura (`white-world-oze-iwakura`) | 15 | 11 | done 2026-12-26, `full-checks-asia.md`, aerial check 2026-12-27 |
+| 14 | Sahoro (`sahoro`) | 20 | 9 | done 2026-12-26, `full-checks-asia.md`, aerial check 2026-12-27 |
+| 15 | Gransnow Okuibuki (`gransnow-okuibuki`) | 11 | 11 | done 2026-12-26, `full-checks-asia.md`, aerial check 2026-12-27 |
 | 16 | Hachikogen (`hachikogen`) | 10 | 11 | done 2026-12-26, `full-checks-asia.md` |
 | 17 | Kamui Ski Links (`kamui-links`) | 24 | 6 | done 2026-12-26, `full-checks-asia.md` |
 | 18 | Marunuma Kogen (`marunuma-kogen`) | 17 | 8 | done 2026-12-26, `full-checks-asia.md` |
@@ -1469,10 +1469,10 @@ Left out: Thredbo and Mount Buller (lists only in season), Zao Onsen and Hakuba 
 | # | Mountain | Runs | Lifts | Result |
 | --- | --- | --- | --- | --- |
 | 22 | Nozawa Onsen (`nozawa-onsen`) | 41 | 15 | done 2026-12-26, `full-checks-asia.md` |
-| 23 | Kiroro (`kiroro`) | 24 | 9 | done 2026-12-26, `full-checks-asia.md` |
+| 23 | Kiroro (`kiroro`) | 24 | 9 | done 2026-12-26, `full-checks-asia.md`, aerial check 2026-12-27 |
 | 24 | Yongpyong (`yongpyong`) | 22 | 12 | done 2026-12-26, `full-checks-asia.md` |
 | 25 | Gala Yuzawa Snow (`gala-yuzawa-snow`) | 19 | 11 | done 2026-12-26, `full-checks-asia.md` |
-| 26 | Madarao Kogen Mountain (`madarao-kogen-mountain`) | 30 | 9 | done 2026-12-26, `full-checks-asia.md` |
+| 26 | Madarao Kogen Mountain (`madarao-kogen-mountain`) | 30 | 9 | done 2026-12-26, `full-checks-asia.md`, aerial check 2026-12-27 |
 | 27 | Togakushi (`togakushi`) | 19 | 7 | done 2026-12-26, `full-checks-asia.md` |
 | 28 | Yuzawa Nakazato (`yuzawa-nakazato`) | 9 | 10 | done 2026-12-26, `full-checks-asia.md` |
 | 29 | Osorakan Snow Park (`osorakan-snow-park`) | 15 | 8 | done 2026-12-26, `full-checks-asia.md` |
