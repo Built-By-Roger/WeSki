@@ -468,3 +468,6 @@ Not read: Yabuhara Kogen (its robots.txt sends on to another address) and Winghi
 Closed: www.lottehotel.com (Arai, 403). Not answering: dolina.su and www.dolina.su.
 
 **Rest of the world, numbers 109 to 120 (`full-checks-world-10.md`, 2026-12-27): open, maps and lists read:** Nango (www.nango-ski.com), Fu's (www.fujino-yagai-sports.jp), Shimokura (www.hachimantai.co.jp), Iizuna (iizunaresort.com), Koide (www.sp-koide.org), Megahira (www.megahira.co.jp), Minenohara (minenoharakogen.com), Nayoro (www.nayoro.co.jp), New Greenpia (new-greenpia.com), Valdelén (valdelen.com), Fukui Izumi (www.fukuiizumi.com), Kyowa (kyowasnow.net).
+
+**Rest of the world, eighth group (`full-checks-world-8.md`, 2026-12-27): open, maps read:** Sapporo Kokusai (www.sapporo-kokusai.jp), Imajo 365 (imajyo365.jp), Ani (www.aniski.jp), Nanae (hakodate-nanae.jp, without www), Davos (sugadaira-snowresort.com), Charmant Hiuchi (charmant-hiuchi.jp), Iwappara (iwa-ppara.com), Togari Onsen (togari.jp, no robots.txt), Hakuba 47 (hakuba47.co.jp), Iwate Kogen (iwatekogen.jp, without www). Only a list: Washigatake (ski.washigatake.jp, its pictures' folder /assets/img/ is closed).
+Not read: the map of Tanay (its picture is on static.tildacdn.com, whose robots.txt could not be read: 204).

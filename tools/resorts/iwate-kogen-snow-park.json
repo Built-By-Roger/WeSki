@@ -44,7 +44,39 @@
   "737877705": "第4ペアリフト",
   "737877706": "第3ペアリフト",
   "737877707": "第2ペアリフト",
-  "737877708": "第1ペアパラレルリフト"
+  "737877708": "第1ペアパラレルリフト",
+  "871515136": "W1",
+  "871515137": "W2",
+  "871515138": "W3",
+  "871515139": "W4",
+  "871515145": "E1",
+  "871515146": "E2",
+  "871515141": "E3",
+  "871515142": "E4",
+  "871515143": "E5",
+  "871515147": "ファミリーゲレンデ"
  },
- "lift_names_source": "the resort's 2026-27 trail map (iwatekogen.jp/img/2027/top/gelande_map.jpg) and lift list (iwatekogen.jp/gelande/), read 2026-12-24"
+ "lift_names_source": "the resort's 2026-27 trail map (iwatekogen.jp/img/2027/top/gelande_map.jpg) and lift list (iwatekogen.jp/gelande/), read 2026-12-24",
+ "way_names_note": "by place on the resort's own leaflet map and course list (iwatekogen.jp/gelande/), read 2026-12-27; two readings, the second without knowing our names",
+ "way_tags": {
+  "737877704": {
+   "aerialway:occupancy": "2"
+  },
+  "737877705": {
+   "aerialway:occupancy": "2"
+  },
+  "737877706": {
+   "aerialway:occupancy": "2"
+  },
+  "737877707": {
+   "aerialway:occupancy": "2"
+  },
+  "737877708": {
+   "aerialway:occupancy": "2"
+  },
+  "737877710": {
+   "aerialway:occupancy": "6"
+  }
+ },
+ "way_tags_note": "seats: pair lifts and a '6人乗りゴンドラ' on the resort's own leaflet map and course list (iwatekogen.jp/gelande/)"
 }

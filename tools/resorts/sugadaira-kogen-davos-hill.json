@@ -37,5 +37,33 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "way_names": {
+  "610873281": "表ダボスクワッド",
+  "610873283": "裏ダボストリプル",
+  "1476917829": "表ダボスパノラマコース",
+  "1476917827": "裏ダボスウェーブコース",
+  "1476917828": "裏ダボスハートの森コース"
+ },
+ "lift_names_source": "the resort's present lift list, 4 表ダボスクワッド and 6 裏ダボストリプル (sugadaira-snowresort.com/condition/, read 2026-12-27); the numbers are those of its map, which has the older names",
+ "way_names_note": "by place on the resort's own course and lift list (sugadaira-snowresort.com/condition/) and its course map (sugadaira-snowresort.com/wp2/wp-content/uploads/2025/10/sugadaira_map.pdf), read 2026-12-27; two readings, the second without knowing our names",
+ "way_tags": {
+  "610873281": {
+   "aerialway:occupancy": "4"
+  },
+  "610873283": {
+   "aerialway:occupancy": "3"
+  }
+ },
+ "way_tags_note": "seats: the lift names in the resort's list (クワッド 4, トリプル 3)",
+ "split_ways": {
+  "1476917829": [
+   [
+    138.34659,
+    36.539073
+   ],
+   "表ダボスパノラマコース",
+   "裏ダボススカイラインコース"
+  ]
  }
 }
