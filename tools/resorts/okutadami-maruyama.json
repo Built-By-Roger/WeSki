@@ -36,5 +36,26 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "627205970": "カモシカAコース",
+  "627205971": "カモシカBコース",
+  "627205972": "カモシカCコース",
+  "627205976": "カモシカDコース",
+  "627205980": "ブナ平Cコース",
+  "627205979": "八崎ゲレンデ",
+  "627205978": "八崎ゲレンデ"
+ },
+ "way_names_note": "the resort's own course map of winter 2026 (www.okutadami.co.jp/ski/gelande.html, map-japan_winter2026), read 2026-12-27",
+ "split_ways": {
+  "627205970": [
+   [
+    139.232097,
+    37.158615
+   ],
+   "カモシカAコース",
+   "カモシカAコース"
+  ]
+ },
+ "split_ways_note": "cut where the course crosses under the 2nd lift: the map turns from red to black there"
 }

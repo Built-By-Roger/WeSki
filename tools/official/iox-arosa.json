@@ -1,10 +1,44 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-15",
+ "source": "the resort's own course list (https://iox-arosa.jp/gelande) and its course map (ゲレンデ.png, 2026/11), read 2026-12-27; legend 初級 green, 中級 red, 上級 black. Before that: resort map (skimap.org)",
+ "fetched": "2026-12-27",
  "runs": {
   "シャクナゲコース": 0,
   "シラハギコース": 2,
-  "ハイジコース": 0
+  "ハイジコース": 0,
+  "アサギリコース": 0,
+  "ユウギリコース": 2,
+  "ハミングコース": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "452862614": 3,
+  "20452862614": 2,
+  "452862611": 0
+ },
+ "way_ratings_note": "colours of the pieces on the resort's map; the list calls エンジェル 中・上級",
+ "hide": {
+  "ヨーデルコース": "on neither the resort's current map nor its course list, and the second reader did not find it (2026-12-27)"
+ },
+ "source_check": "2026-12-27: every level compared with the map and the list",
+ "second_reading": "2026-12-27: a second AI reader who saw the map and a plain plan of our lines, without our names or levels: every colour below sure",
+ "changes": [
+  {
+   "run": "エンジェルコース (above the return of ハミング)",
+   "way": "452862614",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own course list (https://iox-arosa.jp/gelande) and its course map (ゲレンデ.png, 2026/11)",
+   "date": "2026-12-27",
+   "method": "by name and place, two readings"
+  },
+  {
+   "run": "アサギリコース (upper branch from the 5th pair)",
+   "way": "452862611",
+   "from": 3,
+   "to": 0,
+   "source": "the resort's own course list (https://iox-arosa.jp/gelande) and its course map (ゲレンデ.png, 2026/11): green on the map, 初・中級 on the list",
+   "date": "2026-12-27",
+   "method": "by name and place, two readings; steepest 30 m 12 degrees"
+  }
+ ]
 }

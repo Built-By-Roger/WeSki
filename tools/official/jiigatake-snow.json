@@ -7,5 +7,6 @@
   "林間(ドッグラン)コース": 2,
   "雷鳥コース": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "source_check": "2026-12-27: its own page (https://jiigatake.com/gelande/) names the courses without levels and shows its map in a frame of another company, which was not read: no comparison of levels possible"
 }

@@ -37,5 +37,27 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "452862612": "ユウギリコース",
+  "452862617": "ハミングコース",
+  "452862614": "エンジェルコース",
+  "452862611": "アサギリコース"
+ },
+ "way_names_note": "the resort's own course list (https://iox-arosa.jp/gelande) and its course map (ゲレンデ.png, 2026/11), read 2026-12-27",
+ "split_ways": {
+  "452862614": [
+   [
+    136.810194,
+    36.514348
+   ],
+   "エンジェルコース",
+   "エンジェルコース"
+  ]
+ },
+ "split_ways_note": "cut where ハミング comes back in: the map draws the course black above and red below",
+ "two_way_lifts": [
+  "ゴンドラ"
+ ],
+ "two_way_lifts_note": "the hours of the gondola on https://iox-arosa.jp/gelande: 8:00～16:00（下り16:30）, night 下り21:10: it carries people down until then (read 2026-12-27)"
 }

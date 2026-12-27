@@ -3,7 +3,13 @@
  "fetched": "2026-12-24",
  "scheme": "colour",
  "partial": "542759158, 542759159 and 542759160 are the red Слалом, the black Могул and the red Фрирайд, but which is which could not be told; 542759155 is not settled either. All other runs were read",
- "runs": {},
+ "runs": {
+  "Панорама": 0,
+  "Серпантин": 1,
+  "Вектор": 1,
+  "Профи": 2,
+  "Тренировочный": 1
+ },
  "way_ratings": {
   "542759165": 2,
   "542759156": 1,
@@ -66,5 +72,6 @@
    "date": "2026-12-24",
    "method": "read by two readers, the second blind; probable, so it stays a guess"
   }
- ]
+ ],
+ "source_check": "2026-12-27: compared again with the slope table and the texts of https://alps.altay.kz/worktime/: all that can be placed agree"
 }
