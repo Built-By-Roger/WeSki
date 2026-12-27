@@ -1,4 +1,4 @@
-# Aerial photo check, Austria, group 5: Serfaus-Fiss-Ladis, Zillertal Arena, Mayrhofen, Ski Juwel (in progress; more follow) (2026-12-27, #837)
+# Aerial photo check, Austria, group 5: Serfaus-Fiss-Ladis, Zillertal Arena, Mayrhofen, Ski Juwel, Damüls-Mellau (in progress; more follow) (2026-12-27, #837)
 
 Only the photo step (step 9 of `hand-check-method.md`) on the live maps of 2026-12-27. Photos and laser pictures: basemap.at. **Every run that has a photo was looked at by eye**, on squares of 1.5 km with our lines drawn on them; where a run goes through forest without a visible lane, again up close on the laser pictures. The program's comparison of these mountains is of an earlier date and was not repeated.
 
@@ -8,6 +8,7 @@ Only the photo step (step 9 of `hand-check-method.md`) on the live maps of 2026-
 | Zillertal Arena (`zillertal-arena`) | 695286e2982b | 294 | all | 0 m | 61 | 2025 |
 | Mayrhofen-Hippach (`mayrhofen-hippach`) | ea9b2d781135 | 286 | all | 0 m | 54 | 2025 |
 | Ski Juwel (`juwel-alpbachtal-wildschonau`) | b14900eb4f1e | 150 | all | 0 m; **the whole map lies 9 m too far west**, see below | 22 | 2025 |
+| Damüls-Mellau (`damuls-mellau`) | 1383e12049d4 | 132 | all | 0 m | 25 | 2025 |
 
 ## Ski Juwel: the whole map lies 9 m too far west
 
@@ -33,3 +34,4 @@ The runs were looked at with our lines drawn 9 m further east. That way all of t
 - **Zillertal Arena:** nothing left uncertain on the runs. Narrow lanes that the photo hides under the trees (the forest road above Zell, 1a at Gerlosstein, the lower Isskogel ski route) are clear on the laser and our lines lie on them. The upper end of the drag lift Märchenwald in Königsleiten stands among trees and cannot be made out on the photo, like some of the small practice lifts.
 - **Mayrhofen:** the ski route Talabfahrt Schwendau (390227704, 4,280 m) goes for about 100 m through closed trees, between a straight lane and the clearings below it; neither the photo nor the laser pictures show a track there to move it to. The rest of it lies on its lane and clearings. Two lifts are not quite in place and need a newer drawing (row 1870 of `rebuild-queue.md`): the line of the chair Penken-Express runs on about 35 m past its top station to the edge of the lake, and the upper end of the practice carpet on the Ahorn lies about 15 m beside the covered carpet.
 - **Ski Juwel:** nothing on single runs, once the map is moved back. The upper ends of the drag lifts Thalerkogllift and Böglerlift and the carpet at the Schatzberg middle station cannot be made out on the photo.
+- **Damüls-Mellau:** nothing left uncertain on the runs. Where the Dorfabfahrt Mellau goes through closed forest, the laser pictures show its narrow lane, and the bare ground its track (within 10 m); the same holds for Skiroute Hohe Kante, Skiroute Hochegg Mellau and Abfahrt Grüsch. The photo shows the chair Hohes Licht as a building site at both ends, in the place where our lift stands. The practice carpet Indianer 2 lies a few metres beside a strip on the meadow that may be the carpet itself, turned to another direction; the small carpets are not visible on a summer photo.
