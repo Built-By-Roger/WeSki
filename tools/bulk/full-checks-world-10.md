@@ -11,7 +11,7 @@ All twelve were compared with the resort's own current map and list. A second AI
 | Koide (`koide`) | no names | names; all levels agree | 627198690 stays a guess |
 | Megahira (`megahiraonsen-megahira`) | 48 m of the downhill course were red; no names; three runs in one line each | black; names; cut where the name changes; 4 seats | rows 823, 842 |
 | Minenohara (`minenohara-kogen`) | スカイ began 200 m too high, at a lift that is gone; no names | hidden above the start; names | row 1850 |
-| Nayoro (`nayoro-piyashiri`) | no names, no seats | both; no level changed | rows 835 (urgent), 1851 |
+| Nayoro (`nayoro-piyashiri`) | no names, no seats | both; no level changed | row 1851; row 835 done, see below |
 | New Greenpia (`new-greenpia-tsunan`) | no names | names; all levels and the closures of this winter agree | rows 857, 1852 |
 | Valdelén (`valdelen`) | - | nothing changed: all levels agree, the map gives no names | row 1853: a lift to ask the resort about |
 | Fukui Izumi (`fukui-izumi`) | no names; the quad was called Lift; no seats | all three; all levels agree | row 145 |
@@ -65,3 +65,11 @@ Trips from lift to lift compared with today's directions and with v.1.3.0, the s
 | kyowa-snow-park | `preview/saved/kyowa-snow-park-eu/` | 24 | 2 trips with less |
 
 The number of runs on the cards of these mountains and of numbers 61 to 72 and 97 to 108 is counted again (`tools/shown_counts.py`): runs count by name, and most had none.
+
+## Nayoro, second change (2026-12-27): the summit run goes round the bank
+
+樹氷コース 513101460 (green) was drawn straight over a bank of 47 degrees inside the closed area. Its first 282 m are replaced by 593 m that loop round the bank to the north: steepest 30 m 15.9 degrees, 1.8 m of climb. The resort gives 700 m and 15 degrees for the course, and draws it there. The walk to the peak 九度山 now starts at the top of the 3rd pair lift (140 m). Everything else is as on the live map (build 96fdbd8cbfca); the copy is build a9c261d5be74.
+
+Both directions (today's and v.1.3.0): 60 trips, none lost, none harder, none over 5 minutes longer; no run lost. Hiding the piece, or showing it black, would each have sent a green skier down 357 m of black from the summit.
+
+Not sure: the photo shows open grass, not a marked course. Where the line can be 20 to 30 m off is in the config (`way_pts_note`).
