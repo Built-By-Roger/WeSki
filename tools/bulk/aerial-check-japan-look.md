@@ -31,9 +31,18 @@ Kandahar West's score is low before and after, because its lane is dark grass, w
 
 Trips between all lift tops and bottoms, both ways, all four levels, with today's app and with v1.3.0 (9,660 at Zao, 1,740 at Nozawa): none lost, none with more ground above the skier's level, 30 with less at Nozawa, none more than 5 minutes longer. No run lost its way in or its way off. No level was changed.
 
+## Niseko, Stomping Ground: settled
+
+The line drawn by hand on 2026-12-20 (9000000000, red, 512 m) went straight through closed forest on the photo of 2025. The run itself was on the map already, under another name. Hanazono's own pages, read on 2026-12-27, list Stomping Ground (intermediate, 624 m, at most 25 degrees, "One of the Hokkaido's largest terrain park kickers") and say of the park: "Hanazono Park ... Location: Stomping Ground". That is the open strip OpenStreetMap calls Hanazono Park (213573393, red, 735 m).
+
+- The hand-drawn line is gone, with the two links made up for it (12 and 175 m).
+- The strip is named "Stomping Ground (Hanazono Park)". The park stays in the name because it has jumps of 8 to 12 m. Its line and its level are as before, and it no longer counts as missing from the resort's list.
+- The card counts 77 named runs instead of 78.
+- 6,612 trips between lift tops and bottoms, both ways, all four levels, with today's app and with v1.3.0: none lost, none with more or less ground above the skier's level, none more than 5 minutes longer. No run lost its way in or its way off.
+- Pages: hanazononiseko.com/en/winter/resort/courses and /terrain-parks; robots.txt closes only /admin. All 12 runs of that list are on the map with the same levels. The resort's trail map lies on cdn.hanazononiseko.com, whose robots.txt answers 403, so it was not opened and the place rests on the words above.
+
 ## Left uncertain
 
-- **Niseko, Stomping Ground (9000000000, red, 512 m):** drawn by hand on 2026-12-20 from the resort's map, beside the Hooded Lift #1. On the photo of 2025 it goes straight through closed forest: no cut is there, and its lower end stops among the trees. Queue row 1908.
 - **Niseko, Ageimo (1231378320, green, 401 m):** crosses the corner of a new building beside the Village Express lift. A line on the road beside it was refused by the check (score 0.20 to 0.17). Queue row 1909.
 - **Niseko, no clear cut to be seen:** Challenge (457906878), Fukayuki-rinkan (457906874, a tree run), Boomerang (1409392546), Yard Sale (1231378977), Large (213556375, 1262154577), Dynamic (213556364), Onsenzawa (213556378), Next Stage (506403446), Nekko no Kabe (506403432), Konbu (1412099005), Zangi (1412099004), Joppin (1262797561), 1231662415, a green link at the Hirafu base (331056394) and the overgrown King Area Access Pass (213573384). Above the trees the runs cross open bamboo, where a photo shows no edge.
 - **Zao, better line refused by the check:** 高鳥コース (488304961, up to 25 m beside its strip at the western bend), 488304967 (15 to 27 m beside its strip at the station), 見返りコース (488304957, 12 to 15 m beside its road), 488304955 (up to 15 m).
