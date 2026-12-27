@@ -7,7 +7,7 @@ A second AI reader read the maps of Adatara, Ojiro, Sanosaka and Norn without se
 | --- | --- | --- | --- |
 | Sanlaiva (`sanlaiva`) | two 中・初級 courses were red; no number of seats | blue (below); 2 each | lift 2 and courses 1 and 2 do not run now, but the resort does not say for the season: not hidden (`docs/CLOSED_THIS_WINTER.md`) |
 | Fujimi Panorama (`fujimi-panorama`) | - | not read: our tool stops at the redirect of its robots.txt | everything |
-| Oze Tokura (`snow-park-oze-tokura`) | the A course had no name, six chairs no number of seats | corrected; all levels agree | row 1818 |
+| Oze Tokura (`snow-park-oze-tokura`) | the A course had no name, six chairs no number of seats | corrected; all levels agree but one: ロマンスコース is 中級 in the course list and 初級 in the legend of the map, so it is red (corrected 2026-12-27, `aerial-check-japan-9.md`) | rows 1818, 1911 |
 | Kuzuryu (`kuzuryu`) | - | all levels agree. No copy | - |
 | Norn Minakami (`norn-minakami`) | - | nothing changed, no copy: B and upper E stay black with the guess mark, because map and list disagree | row 1819 |
 | Nechkino (`resort-udmurt`) | - | not possible: robots.txt answers 502 | everything |

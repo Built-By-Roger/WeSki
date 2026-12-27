@@ -20,13 +20,13 @@ No photo is asked for from a closed host. US and Swiss mountains wait until the 
 | Switzerland | 8 | 83 |
 | France | 27 | 76 |
 | Austria | 63: 61 by eye, 2 partly by eye | 41 |
-| Japan | 55, and 2 "edges only" | 74 |
+| Japan | 58, and 2 "edges only" | 71 |
 
 "Edges only": Madarao (`madarao-kogen-mountain`), **edges only, photo older than the runs** (`aerial-check-japan-1.md`). It is not counted as done: the middle waits for a newer photo. Pippu (`pippu-slopes-pippu-sukijo`), **edges only, photo older than the runs** (`aerial-check-japan-3.md`): the photo of its east half is older than the 6th lift and its runs.
 
 **Austria, "done" since 2026-12-27:** every run with forest beside it was looked at by eye. The mountains that only the program had compared have all been looked at since (`aerial-check-austria-5.md`, `aerial-check-austria-6.md`). Group 7, also nothing moved: Hauser Kaibling, Gargellen, Goldeck, Raurisertal, Hochzeiger, Lermoos-Grubigstein (`aerial-check-austria-7.md`). Group 8, also nothing moved: Shuttleberg, Brandnertal, Hochficht, Kappl, Niederau, Spieljoch, Ehrwalder Alm (`aerial-check-austria-8.md`). Group 9, also nothing moved: Buchensteinwand, Riesneralm, Weinebene, Bergeralm, Golm, Feuerkogel, Bergbahnen Werfenweng (`aerial-check-austria-9.md`). **Partly by eye:** Ischgl (its Swiss side has no photo we may use); Steinplatte-Winklmoosalm (German side: needs the Bavarian photos).
 
-Japan, looked at by eye afterwards (2026-12-27): Niseko, Zao and Nozawa are among the 51, but their records showed only what the program had measured. Every run there has now been looked at (`aerial-check-japan-look.md`). Gala, Iwatake and Kamui, first seen mostly on overview squares, have been looked at run by run (`aerial-check-japan-2.md`). Group 6 so far: Katashina Kogen and Kawaba, and Geto again, whose whole map was moved (`aerial-check-japan-7.md`); Itoigawa and Kashimayari, and Yabuhara again (`aerial-check-japan-8.md`).
+Japan, looked at by eye afterwards (2026-12-27): Niseko, Zao and Nozawa are among the 51, but their records showed only what the program had measured. Every run there has now been looked at (`aerial-check-japan-look.md`). Gala, Iwatake and Kamui, first seen mostly on overview squares, have been looked at run by run (`aerial-check-japan-2.md`). Group 6 so far: Katashina Kogen and Kawaba, and Geto again, whose whole map was moved (`aerial-check-japan-7.md`); Itoigawa and Kashimayari, and Yabuhara again (`aerial-check-japan-8.md`); Oze Tokura, Yuzawa Park and Takasu (`aerial-check-japan-9.md`).
 
 The counts were read by a program from the checklist, the priority table and the freshness records; read a mountain's own row before you start on it. Left out: Tignes - Val d'Isère (another session has it) and 22 mountains from M to Z with no ratings file on main yet (another session is on them).
 
