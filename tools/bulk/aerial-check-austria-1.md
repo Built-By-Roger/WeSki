@@ -18,6 +18,8 @@ Short forest pieces not looked at: SkiWelt one (48 m), Sölden 13 (under 100 m e
 
 No offset of a whole map was set. The best one brings little (SkiWelt 0.261 to 0.285, Sölden 0.226 to 0.229, Nassfeld 0.272 to 0.298, Bad Kleinkirchheim 0.514 to 0.584, Dachstein West 0.604 to 0.622, Hintertux 0.444 to 0.448, Katschberg-Aineck 0.454 to 0.509), and the lift stations lie on the photo as the maps are now. Where the program's strip lay beside a run, it was nearly always the middle of an open meadow or of bare rock, not a cut.
 
+**Later the same day** Nassfeld, Bad Kleinkirchheim, Dachstein West, Hintertux and Katschberg-Aineck were looked at whole by eye, and one line at Nassfeld was moved (`aerial-check-austria-3.md`).
+
 ## Left uncertain
 
 - **SkiWelt:** both stations of the Salvistabahn (842240900), not loaded at first, match the photo. the T-bar Tellerlift Salvista (1238600132) goes on about 90 m past the start of run 33 and ends in deep shade, on ground that may be open; no station shows there or further down (rebuild queue row 1857). Directions already get off at the run. Knolln (47659786) ends about 40 m inside the trees. The tops of Schusterbühellift (155771804) and Marcher (155210994) lie in tree shadow. The Eibergbahn stations are still being built on the photo. Row 1071 (Osthangbahn) stays as it is.
