@@ -25,18 +25,18 @@ Ends and joins stay where they were; only the line between them follows the cut.
 
 | Mountain | Run | Level | Moved, mean / most | Score | Length | Climb |
 | --- | --- | --- | --- | --- | --- | --- |
-| Happo One | HAPPO PARKS (454576773) | blue | 17 / 28 m | 0.35 to 0.53 | 487 to 486 m | 0.8 to 0.0 m |
-| Happo One | the unnamed run that joins it (454576771): only its end was lengthened to reach the new line | blue | | | 233 to 259 m | |
-| Kiroro | Nagamine Course 2-C (327059672): its upper part crossed the forest beside its own cut | blue | 17 / 59 m | 0.46 to 0.68 | 977 to 1018 m | 4.6 to 0.0 m |
-| Oze Iwakura | リーゼンコース (503130219) | red | 12 / 17 m | 0.26 to 0.87 | 609 to 614 m | 0 |
-| Oze Iwakura | チャンピオンBコース (503130225) | blue | 9 / 15 m | 0.19 to 0.63 | 581 to 584 m | 0 |
-| Oze Iwakura | ミルキーウェイ (503130223) | blue | 8 / 20 m | 0.67 to 0.95 | 2935 to 2929 m | 0.6 to 0.3 m |
+| Happo One | HAPPO PARKS (454576773) | red | 17 / 28 m | 0.35 to 0.53 | 487 to 486 m | 0.8 to 0.0 m |
+| Happo One | the unnamed run that joins it (454576771): only its end was lengthened to reach the new line | red | | | 233 to 259 m | |
+| Kiroro | Nagamine Course 2-C (327059672): its upper part crossed the forest beside its own cut | red | 17 / 59 m | 0.46 to 0.68 | 977 to 1018 m | 4.6 to 0.0 m |
+| Oze Iwakura | リーゼンコース (503130219) | black | 12 / 17 m | 0.26 to 0.87 | 609 to 614 m | 0 |
+| Oze Iwakura | チャンピオンBコース (503130225) | red | 9 / 15 m | 0.19 to 0.63 | 581 to 584 m | 0 |
+| Oze Iwakura | ミルキーウェイ (503130223) | red | 8 / 20 m | 0.67 to 0.95 | 2935 to 2929 m | 0.6 to 0.3 m |
 
-Trips between all lift tops and bottoms, both ways, all four levels, with today's app and with v1.3.0: none lost and none more than 5 minutes longer. No level was changed.
+Trips between all lift tops and bottoms, both ways, all four levels, with today's app and with v1.3.0: none lost and none more than 5 minutes longer. No level was changed. (Corrected with group 2: the levels are given in the colours of the Japanese signs, green, blue, red, black; the first version of this page named them one step too easy.)
 
 - **Happo One:** no trip has more ground above the skier's level.
-- **Kiroro:** nine green trips from the top of Nagamine No2 Express count more blue ground (895 to 978 m on most, 3020 to 3103 m on one). It is the same blue run: the old line lay in the wrong place, so the directions took a 97 m shortcut across the ground between two runs that is not counted.
-- **Oze Iwakura:** eleven green trips to the bottom of ミルキーウェイロマンスリフト count 1 m more blue ground, because the line is measured a little differently.
+- **Kiroro:** nine trips of an easy-run skier from the top of Nagamine No2 Express count more red ground (895 to 978 m on most, 3020 to 3103 m on one). It is the same red run: the old line lay in the wrong place, so the directions took a 97 m shortcut across the ground between two runs that is not counted. Accepted for that reason (2026-12-27): the true length of ground that was skied before counts now, and nothing lies two levels above the skier.
+- **Oze Iwakura:** eleven trips of an easy-run skier to the bottom of ミルキーウェイロマンスリフト count 1 m more red ground, because the line is measured a little differently.
 
 ## Left uncertain
 
@@ -44,7 +44,7 @@ Trips between all lift tops and bottoms, both ways, all four levels, with today'
 - **Ishiuchi Maruyama:** メルヘンコース (226377952, 504529039) lies up to about 20 m beside its mountain road. Devil Down (504529063) follows the wooded edge of its slope, 10 to 20 m from the middle.
 - **Furano:** the last 350 m or so of Challenge (507273134) are in forest with no clear cut. Furikozawa (667069893) lies in a long tree shadow at the edge of its strip.
 - **Madarao:** the photo of the middle is older than many of the runs there, so **the middle could not be checked**. World Cup (1558725754, 270 m) runs through trees; Sky Love and Adventure Aisle have no cut of their own.
-- **Kiroro:** Asari Panorama (327028789) lies up to 34 m beside a clearly visible road in its lower bends. A line on the road was tried and not kept: the program's check refused it (score only 0.01 to 0.04, climb 1 to 4 m). Gateway Course (1495962108, green, 966 m) runs mostly through trees with no visible cut. Powder Ride (1364659217) is open scrub.
+- **Kiroro:** Asari Panorama (327028789) lies up to 34 m beside a clearly visible road in its lower bends. A line on the road was tried and not kept: the program's check refused it (score only 0.01 to 0.04, climb 1 to 4 m). Queue row 1096. Gateway Course (1495962108, green, 966 m) runs mostly through trees with no visible cut. Powder Ride (1364659217) is open scrub.
 - **Tomamu:** in 2017 the hotel village was still being built, so Hotalu Street (912882840) and the lower end of Fairy Woods (912882835) show no cut. Forest Maze (921870263) and Bird Watcher (922436139, 922436140) are tree runs.
 - **Sahoro:** an unnamed green link (327565021, 264 m) goes through forest with no cut in 2017.
 - **Okuibuki:** アルペンコース (452328487) lies up to 16 m beside its road for about 150 m. Too little to be sure of on a narrow road, so it was left.
