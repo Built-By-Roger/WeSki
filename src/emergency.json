@@ -6718,7 +6718,12 @@
   },
   "togari-onsen": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 269-65-2359",
+   "tel": "+81269652359",
+   "label": "Togari Onsen ski area office (emergency contact)",
+   "source": "https://togari.jp/winter/core_w/wp-content/uploads/2026/12/TOGARI_Field-Map-2026_JP.pdf",
+   "source_note": "read 2026-12-27, about 03:15 UTC: 緊急連絡先 スキー場事務所 0269-65-2359",
+   "checked": "2026-12-27"
   },
   "tomamu": {
    "country": "JP",

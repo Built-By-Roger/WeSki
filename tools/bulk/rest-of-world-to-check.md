@@ -113,18 +113,18 @@ This file is the reference: a mountain gets its result in the last column. To be
 | 82 | Hakuba Iwatake (`hakuba-iwatake`) | Nagano Prefecture, Japan | 7 | 9 |  | done 2026-12-27, `full-checks-world-7.md` |
 | 83 | Sugadaira Taro Area (`sugadaira-taro`) | Nagano Prefecture, Japan | 7 | 7 |  | done 2026-12-27, `full-checks-world-7.md` |
 | 84 | Kurumayama Kogen SKYPARK (`skypark-kurumayama-kogen-skypark`) | Nagano Prefecture, Japan | 7 | 5 |  | done 2026-12-27, `full-checks-world-7.md` |
-| 85 | Sapporo Kokusai Skiing (`sapporo-kokusai-skiing`) | Hokkaido Prefecture, Japan | 7 | 4 |  |  |
-| 86 | Washigatake (`washigatake`) | Gifu Prefecture, Japan | 6 | 5 |  |  |
-| 87 | Imajo 365 (`365-imajo-365`) | Fukui Prefecture, Japan | 3 | 4 |  |  |
-| 88 | Tanay (`tanay`) | Kemerovo, RU | 3 | 3 |  |  |
-| 89 | Ani (Mt. Moriyoshi) (`ani-mt-moriyoshi`) | Akita Prefecture, Japan | 2 | 4 |  |  |
-| 90 | Hakodate Nanae Snowpark (`hakodate-nanae-snowpark`) | Hokkaido Prefecture, Japan | 2 | 3 |  |  |
-| 91 | Sugadaira Kogen Davos Hill (`sugadaira-kogen-davos-hill`) | Nagano Prefecture, Japan | 1 | 6 |  |  |
-| 92 | Charmant Hiuchi Snow (`charmant-hiuchi-snow`) | Niigata Prefecture, Japan | 1 | 3 |  |  |
-| 93 | Iwappara (`iwappara`) | Niigata Prefecture, Japan | 0 | 7 |  |  |
-| 94 | Togari Onsen (`togari-onsen`) | Nagano Prefecture, Japan | 0 | 7 |  |  |
-| 95 | Hakuba 47 (`47-hakuba-47`) | Nagano Prefecture, Japan | 0 | 6 |  |  |
-| 96 | Iwate Kogen Snow Park (`iwate-kogen-snow-park`) | Iwate Prefecture, Japan | 0 | 6 |  |  |
+| 85 | Sapporo Kokusai Skiing (`sapporo-kokusai-skiing`) | Hokkaido Prefecture, Japan | 7 | 4 |  | done 2026-12-27, `full-checks-world-8.md` |
+| 86 | Washigatake (`washigatake`) | Gifu Prefecture, Japan | 6 | 5 |  | partly 2026-12-27 (only the list is open to us), `full-checks-world-8.md` |
+| 87 | Imajo 365 (`365-imajo-365`) | Fukui Prefecture, Japan | 3 | 4 |  | done 2026-12-27, `full-checks-world-8.md` |
+| 88 | Tanay (`tanay`) | Kemerovo, RU | 3 | 3 |  | not possible 2026-12-27 (no map that we may read), `full-checks-world-8.md` |
+| 89 | Ani (Mt. Moriyoshi) (`ani-mt-moriyoshi`) | Akita Prefecture, Japan | 2 | 4 |  | done 2026-12-27, `full-checks-world-8.md` |
+| 90 | Hakodate Nanae Snowpark (`hakodate-nanae-snowpark`) | Hokkaido Prefecture, Japan | 2 | 3 |  | done 2026-12-27, `full-checks-world-8.md` |
+| 91 | Sugadaira Kogen Davos Hill (`sugadaira-kogen-davos-hill`) | Nagano Prefecture, Japan | 1 | 6 |  | done 2026-12-27, `full-checks-world-8.md` |
+| 92 | Charmant Hiuchi Snow (`charmant-hiuchi-snow`) | Niigata Prefecture, Japan | 1 | 3 |  | done 2026-12-27, `full-checks-world-8.md` |
+| 93 | Iwappara (`iwappara`) | Niigata Prefecture, Japan | 0 | 7 |  | done 2026-12-27, `full-checks-world-8.md` |
+| 94 | Togari Onsen (`togari-onsen`) | Nagano Prefecture, Japan | 0 | 7 |  | done 2026-12-27, `full-checks-world-8.md` |
+| 95 | Hakuba 47 (`47-hakuba-47`) | Nagano Prefecture, Japan | 0 | 6 |  | done 2026-12-27, `full-checks-world-8.md` |
+| 96 | Iwate Kogen Snow Park (`iwate-kogen-snow-park`) | Iwate Prefecture, Japan | 0 | 6 |  | done 2026-12-27, `full-checks-world-8.md` |
 | 97 | Palcall Tsumagoi Resort Ski & Hotel (`palcall-tsumagoi-hotel`) | Gunma Prefecture, Japan | 0 | 6 |  |  |
 | 98 | Yabuhara Kogen (`yabuhara-kogen`) | Nagano Prefecture, Japan | 0 | 6 |  |  |
 | 99 | Yuzawa Park Ski Resort (`yuzawa-park-yuzawa-paku-suki-ba`) | Niigata Prefecture, Japan | 0 | 6 |  |  |
