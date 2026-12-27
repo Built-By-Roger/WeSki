@@ -82,7 +82,74 @@ reads 22.7 instead of 19.3 degrees (the resort's own level). No level that is a 
 | Attitash | none | Bumper (drawn from Lower Snow Dancer to the junction at Cub's Cut; staying would leave gaps of 13 and 10 m), Snowbelt (drawn 12 m beside its carpet) |
 | Ragged | Double Take, Triple Take | Home Run (its place came from the same photo test, and the laser ground is smoother under the moved line; staying it would lie on Showoff), Rags to Riches (a 40 m piece between two OpenStreetMap runs, only in the config; it meets both within 0.1 m) |
 
-## Still to do
+## The second group
 
-The other nine maps, in two groups. Their configs keep the shift until their copies are made. No aerial photo has been compared: that waits for the photo
-service.
+| | Cannon | Wildcat | Bolton Valley | Pats Peak |
+| --- | --- | --- | --- | --- |
+| Base (live) | 1033b13c8426 | 90d6f414f6f2 | 16bef4faa4fc | 52da9b192fcd |
+| Copy, `preview/saved/<id>-chk/` | 1834778f16cf | 2958fed74ab7 | a020465ba140 | b773aafe38af |
+| Moved back by (east, north) | 0, -9 | -9, 3 | 12, -3 | 15, -3 |
+| Climbing along all runs | 39 to 36 m | 41 to 29 m | 25 to 24 m | 4 to 1 m |
+| Joins that became a short walk | 2 | 0 | 1 | 6 |
+| Trips compared, lost | 612, 0 | 112, 0 | 264, 0 | 924, 0 |
+| Less ground above the level, trips (each) | 16 (9 of 46 m, 7 of 2 m) | 4 (69 m; v.1.3.0: 0) | 0 | 0 |
+| More ground one level above, trips (each) | 0 | 0 | 0 | 0 |
+| More ground two levels above | 0 | 0 | 0 | 0 |
+| Over 5 minutes longer | 0 | 0 | 0 | 0 |
+| Lost runs (`check_lost_runs.mjs`) | 0 of 114 | 0 of 55 | 0 of 83 | 0 of 45 |
+| Top moves, base moves | 9 m, 9 m | 10 m, 9 m | 12 m, 12 m | 16 m, 16 m |
+
+Steepest 30 m of a run, only where it passes a limit: Cannon's blue Banshee Lift Line 25.6 instead of 24.5 degrees, Wildcat's green Upper Polecat 18.0 instead of 17.9. None is a guess and none was changed.
+
+| Map | Stays | Goes back with the map, and why |
+| --- | --- | --- |
+| Cannon | The Saddle (`way_pts`, laid on the ground), Lil' Bertha | - |
+| Wildcat | Cat & Mouse (on the open slope, where the laser ground is smooth) | three Cat-Walk pieces (OpenStreetMap's own points, moved with the shift on purpose; now in the middle of the graded track again), Copy Cat (drawn as the lift line moved 38 m aside) |
+| Bolton Valley, Pats Peak | none drawn | - |
+
+## The last five
+
+| | Hunter | Butternut | Mohawk | Ski Sundown | Whitecap |
+| --- | --- | --- | --- | --- | --- |
+| Base (live) | 90bac20d9fde | 79d2b32c4f3b | 9158fc039ac4 | no build mark (file ca714e7a5e6e) | 58db0f506884 |
+| Copy, `preview/saved/<id>-chk/` | 1a97a7abbd90 | f112597fb636 | f1f33e807d85 | dc3e79dd5fac | affc943195c0 |
+| Moved back by (east, north) | 6, -9 | 12, -3 | 18, -3 | 12, 3 | 12, -3 |
+| Climbing along all runs | 40 to 24 m | 8 to 7 m | 2 to 2 m | 5 to 3 m | 51 to 24 m |
+| Joins that became a short walk | 3 | 1 | 1 | 0 | 2 |
+| Trips compared, lost | 924, 0 | 612, 0 | 364, 0 | 180, 0 | 264, 0 |
+| Less ground above the level, trips (each) | 34 (51 m) | 0 | 0 | 0 | 0 |
+| More ground one level above, trips (each) | 27 (46 m) and 11 blue ones (28 to 39 m) | 0 | 0 | 10 (8 m; v.1.3.0: 8 to 18 m) | 0 |
+| More ground two levels above | **11** (93 m; v.1.3.0: 171 m) | 0 | 0 | 0 | 0 |
+| Over 5 minutes longer | 0 | 0 | 0 | 0 | 0 |
+| Lost runs (`check_lost_runs.mjs`) | 0 of 78 | 0 of 20 | 0 of 29 | 0 of 17 | 0 of 53 |
+| Top moves, base moves | 12 m, 11 m | see below | 4 m, 19 m | 13 m, 13 m | 15 m, 650 m |
+
+- **Hunter, two levels above, accepted as a written exception for this map only:** 11 trips of a green skier from the top of the HP Poma lift. No
+  green way leaves that top, in either map. They have 59 m less on foot or across open ground (802 to 743 m; v.1.3.0: 802 to 665 m). The app counts
+  211 instead of 118 m of black (v.1.3.0: 289), but really only 28 m more black run (118 to 146 m): the other 65 m (v.1.3.0: also 78 m) are joins that
+  were "across" before and now count as run, because a run comes before them. The way changes because the old crossing from Upper Highlands to the
+  foot of Upper Hemlocks (66 m) is just over the app's limit of 25 degrees across the slope in its true place (25.04, before 24.4; 26.1 to 26.6 by
+  the 1 m ground). The new one from the lift top to Upper Hemlocks (39 m) reads 24.3 degrees, before 26.9; 26.7 to 29.7 by the 1 m ground. Queue row 1546.
+- **Hunter, one level above:** 34 green trips have 51 m less blue, for up to 311 m more across open ground beside Times Square and at most 3.6
+  minutes. The 46 m more are on Belt Parkway, on which those 27 trips were already (and 2 of the 11 above).
+- **Ski Sundown:** the 10 green trips have 69 m less on foot or across open ground. They come down Canyon Run and Exhibition as before, now 337 instead of
+  295 m of the first and 34 m less of the second (v.1.3.0: 24 or 34 m less).
+- **Whitecap:** the base point on the card moves 650 m, because the foot of the Main lift is now the lowest by one metre; the height stays 442 m. The forecast
+  already used that point. No trip is more than 3.8 minutes longer.
+- **Butternut:** the card and the forecast already had the true place, so their rows do not change.
+
+Steepest 30 m of a run, only where it passes a limit: Hunter's blue Rip's Return 26.4 instead of 24.6 degrees. It is not a guess and was not changed.
+
+| Map | Stays | Goes back with the map, and why |
+| --- | --- | --- |
+| Hunter | Park Avenue, Park Avenue West, Bucky's Run, Gramercy Park, KMC Drive, Milky Way, Belt Parkway Bypass, Woodstock Glades (Milky Way, Gramercy Park and Belt Parkway Bypass now end within 2 to 4 m of their neighbours, 11 to 13 m before) | HP Poma Lift (its top was set 1 m from the moved Upper Highlands), Macombs (staying, it would lie on Rip Van Winkle) |
+| Mohawk | Back Bowl (drawn on 2026-11-18, two days before the map was moved), Ridge Run (drawn the same day, later moved 6 m on a photo). Indian Crossing is only in the config | - |
+| Ski Sundown | Loop (drawn on 2026-11-18, before the map was moved; it now lies closer to Little Joe, Little Easy and Breezeway, and 8 m further from Gunbarrel) | - |
+| Butternut, Whitecap | none drawn | - |
+
+The laser ground does not settle these three short lines (50 to 116 m): it is a little smoother under the moved line at Loop and Ridge Run, and under the
+line that stays at Back Bowl. The day they were drawn decides.
+
+## State
+
+All thirteen `shift_m` are out of the configs. No aerial photo has been compared: that waits for the photo service.

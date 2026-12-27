@@ -35,11 +35,11 @@ Trips between all lift tops and bottoms, both ways, all four levels, with today'
 ## Left uncertain
 
 - **Myoko Suginohara:** the upper 300 m of the three runs from the top are hardly seen under young trees; the last kilometre of Panorama Lower (455516951) is partly a forest path.
-- **Oguna Hotaka:** the whole map, lifts too, lies about 6 m west and 12 m south of the photo: a shift for a rebuild, queue row 1904. 第5ゲレンデ (915058093) lies on its tree edge, 8 m on average, 14 m at most; moving it made a black piece longer and put it in front of blue skiers, so it stays. The upper 130 m of 第4ゲレンデ lie in the tree edge too.
+- **Oguna Hotaka:** the whole map, lifts too, lies about 6 m west and 12 m south of the photo: a shift for a rebuild, queue row 1904. **Corrected the same day:** roofs and lift stations fit, no shift (`aerial-check-japan-8.md`). 第5ゲレンデ (915058093) lies on its tree edge, 8 m on average, 14 m at most; moving it made a black piece longer and put it in front of blue skiers, so it stays. The upper 130 m of 第4ゲレンデ lie in the tree edge too.
 - **Geto Kogen:** the cut of C5 (1201570804) is overgrown in the middle. Looked at again on the same day: the whole map lay 12 m too far east and 3 m too far north (`aerial-check-japan-7.md`).
 - **Biwako Valley:** the upper lanes lie in deep shadow and are only just seen.
 - **Shiga Kogen Kumanoyu:** the lower half of 第3林間 (456257325) runs on the shaded edge of its lane, up to about 18 m from the middle, held there by a join.
-- **Honokidaira:** the whole map, lifts too, lies about 9 m east and 9 m south of the photo, queue row 1905. チャレンジコース (453398312) goes about 250 m through closed wood with no cut to be seen.
+- **Honokidaira:** the whole map, lifts too, lies about 9 m east and 9 m south of the photo, queue row 1905. **Corrected the same day** by a roof test: about 1 m east and 6 m south, no shift (`aerial-check-japan-8.md`). チャレンジコース (453398312) goes about 250 m through closed wood with no cut to be seen.
 - **Arai:** the green part of 六本木ロード (226626421) runs up to 10 m beside its road over an open slope; a green link (1531306323, 151 m) goes through wood with no cut to be seen; the lower piece of アンコール (934895756) runs over bare stony ground beside its strip.
 - **Blanche Takayama:** the photo is 13 years old, but every run's cut is on it.
 
