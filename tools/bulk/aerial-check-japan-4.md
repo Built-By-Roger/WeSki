@@ -6,7 +6,7 @@ How: as in group 1 (`aerial-check-japan-1.md`). Every shown run and every lift e
 
 | Mountain | Live build | Photo of | Runs shown | Compared by the program | Enlarged | Moved | Lifts looked at |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Hakuba Cortina (`hakuba-cortina`) | 972936a7c09b | 2021 | 20 | 19 | 11 | 1 | 6 |
+| Hakuba Cortina (`hakuba-cortina`) | 972936a7c09b | 2021 | 20 | 19 | 12, one of them hidden | 1 | 6 |
 | Aomori Spring (`aomori-spring`) | f1bc1d61e52a | 2015 at the top and south edge, the rest older than 2007 or of unknown year | 25 | 22 | 18 | 0 | 4 |
 | Numajiri (`numajiri`) | 391926b8b9bd | 2014 | 11 | 18, seven of them hidden on the map | 12, five of them hidden | 0 | 2 |
 | Meiho (`meiho`) | 11a01f9af5bc | 2018 | 18 | 14 | 7 | 0 | 6 |
