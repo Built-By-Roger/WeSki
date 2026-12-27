@@ -47,6 +47,21 @@
   "skimap": "1601",
   "web": "https://www.happo-one.jp/"
  },
+ "way_pts": {
+  "454576773": {
+   "pts": [
+    [137.819024, 36.710055],
+    [137.819555, 36.710021],
+    [137.820446, 36.711614],
+    [137.820799, 36.712102],
+    [137.821205, 36.712498],
+    [137.821924, 36.713156],
+    [137.822117, 36.713353]
+   ],
+   "len": 487,
+   "why": "HAPPO PARKS lay in the scrub up to 28 m beside its own wide clear cut in the lower half; redrawn on the GSI photo of 2021, 2026-12-27"
+  }
+ },
  "area_name": "白馬八方尾根",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",
