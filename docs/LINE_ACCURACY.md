@@ -27,6 +27,12 @@ Photo cells are cached in `$ALIGN_CACHE`.
 - Safety rules for `--write`: only with clear evidence (strip found on 60% of the run, forest on both sides); never
   more than 70 m (beyond that it can be the neighbouring run); never onto a strip that is already another mapped run;
   never for glades or tree runs (their nearby strips are other runs).
+- **Laser pictures show what crowns hide** (Austria, basemap.at: ground and surface). A narrow lane or a track that looks
+  like closed forest on the photo shows there. A line may also be moved on them (2026-12-27) when all of this holds:
+  (a) the ground shows one continuous built track and the surface an open lane over it; (b) the track starts and ends
+  where our run does, or joins the same runs; (c) our line has no cut or track under it in either picture or on the
+  photo; (d) the resort's own map does not speak against it (same side of the lift, same order of junctions) and no other
+  shown run lies on that track; (e) the move is 100 m at most. Then the usual comparisons. First case: Nassfeld 78.
 - Measured: OpenStreetMap runs at Stowe sit 2 to 11 m from the middle of their strip. A line moved 50 m comes back to
   within about 5 to 20 m; at 100 to 150 m in a dense trail network it can latch onto a neighbour.
 - Limits: above the treeline, on open bowls and in glades there is no strip, so nothing is checked there (reported as
