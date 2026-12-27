@@ -58,6 +58,9 @@
  "isolated_notes": {
   "Surface lift": "rule: not joined to the rest of the lifts on the map"
  },
+ "drop_ways": {
+  "1256730818": "a water-ski cable over the Grenouillère pond, not a ski lift: the resort's page 'Water cableway' (https://en.chamrousse.com/water-cableway-1.html, read 2026-12-27) and the IGN aerial photo; it is not on the resort's piste map"
+ },
  "extra_trails": [
   {
    "name": "La Traversée du Rat",
