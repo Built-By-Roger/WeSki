@@ -2574,7 +2574,12 @@
   },
   "grindelwald-first": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 33 828 77 33",
+   "tel": "+41338287733",
+   "label": "Ski patrol",
+   "source": "https://maps.jungfrau.ch/winter/grindelwald-first",
+   "source_note": "the resort's own winter map, read 2026-12-27 00:20 UTC: SOS Point - First +41 33 828 77 33",
+   "checked": "2026-12-27"
   },
   "groarltal-dorfgastein": {
    "country": "AT",

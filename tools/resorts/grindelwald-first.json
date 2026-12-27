@@ -45,5 +45,34 @@
  "isolated_notes": {
   "Pfingsteggbahn": "rule: not joined to the rest of the lifts on the map",
   "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "way_names": {
+  "31342277": "4 Tirrli",
+  "566884121": "3 Berme",
+  "1085650263": "6 Schreckfeld-Egg",
+  "1085650264": "6 Schreckfeld-Egg",
+  "206163032": "6 Schreckfeld-Egg",
+  "763471239": "6 Schreckfeld-Egg",
+  "763471240": "6 Schreckfeld-Egg"
+ },
+ "way_names_note": "on the resort's own winter map (maps.jungfrau.ch/winter/grindelwald-first, read 2026-12-27) and piste report of 2026-12-27 (www.jungfrau.ch, pistendaten PDF); two readings, the second blind, agree. 53 and 55, the names in OpenStreetMap, are the numbers of the winter walks and sledge runs beside them",
+ "split_ways_note": "31342259: the resort's map calls the line from Schreckfeld to where it reaches the lift feet 7 Faxhubel Ost and the valley run below 22 Grindel; both are red. 31342277: 4 Tirrli ends at the top of the Grindel lift; the last 151 m, on to the foot of the Schilt lift, are the blue 3a Berme there",
+ "split_ways": {
+  "31342259": [
+   [
+    8.071574,
+    46.656103
+   ],
+   "7 Faxhubel Ost",
+   "22 Grindel"
+  ],
+  "31342277": [
+   [
+    8.0641,
+    46.66191
+   ],
+   "4 Tirrli",
+   "3a Berme"
+  ]
  }
 }
