@@ -33,8 +33,8 @@ python3 tools/skimap.py get <map id> <out file>
   OpenStreetMap area or its trail map), finds the ski area's outline, and writes `tools/resorts/<id>.json` with
   the box, area name and time zone (USA: from the state).
 - `pipeline.py` does steps 1 to 7 of "Building and checking a resort, step by step" below. US terrain is found and
-  read automatically: it asks the USGS National Map which 1 m LiDAR surveys cover the box, takes the newest that
-  covers all of it, and reads only the resort's window out of the cloud files (about 30 s, instead of
+  read automatically: `tools/usgs_tiles.py` reads the listing of the USGS's public file store (the National Map search
+  service refuses automated clients) for the 1 m LiDAR surveys that cover the box, takes the newest that covers all of it, and reads only the resort's window out of the cloud files (about 30 s, instead of
   downloading 400 MB tiles). Outside the USA, the config needs `"dem"` (see the top of `tools/pipeline.py`).
   Downloads and full logs go to the work folder (`--work`, default `/tmp/weski-pipe`); the screen shows one
   line per step and a summary table. Rebuilding an existing mountain reuses its built terrain (exact, no download).
