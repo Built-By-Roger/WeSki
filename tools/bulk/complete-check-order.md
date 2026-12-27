@@ -19,12 +19,12 @@ No photo is asked for from a closed host. US and Swiss mountains wait until the 
 | USA | 114 | 213 |
 | Switzerland | 8 | 83 |
 | France | 27 | 76 |
-| Austria | 42: 34 by eye, 1 partly by eye, 7 by the program only | 62 |
+| Austria | 42: 41 by eye, 1 partly by eye | 62 |
 | Japan | 51, and 2 "edges only" | 78 |
 
 "Edges only": Madarao (`madarao-kogen-mountain`), **edges only, photo older than the runs** (`aerial-check-japan-1.md`). It is not counted as done: the middle waits for a newer photo. Pippu (`pippu-slopes-pippu-sukijo`), **edges only, photo older than the runs** (`aerial-check-japan-3.md`): the photo of its east half is older than the 6th lift and its runs.
 
-**Austria, "done" since 2026-12-27:** every run with forest beside it was looked at by eye. **Program only** (compared by the program on 15 or 22 December, no record of a look by eye; these come next): Obertauern, Hochoetz-Kühtai, Obergurgl-Hochgurgl, Gerlitzen, Großarltal-Dorfgastein, Wildkogel, Kitzsteinhorn. **Partly by eye:** Ischgl (its Swiss side has no photo we may use).
+**Austria, "done" since 2026-12-27:** every run with forest beside it was looked at by eye. The mountains that only the program had compared have all been looked at since (`aerial-check-austria-5.md`, `aerial-check-austria-6.md`). **Partly by eye:** Ischgl (its Swiss side has no photo we may use).
 
 Japan, looked at by eye afterwards (2026-12-27): Niseko, Zao and Nozawa are among the 51, but their records showed only what the program had measured. Every run there has now been looked at (`aerial-check-japan-look.md`). Gala, Iwatake and Kamui, first seen mostly on overview squares, have been looked at run by run (`aerial-check-japan-2.md`).
 
