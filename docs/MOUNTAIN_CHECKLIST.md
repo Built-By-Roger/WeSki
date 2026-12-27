@@ -578,7 +578,7 @@ as a whole, so one pass at any mountain covers the app; the per-mountain part is
 | Sapporo Kokusai (`sapporo-kokusai-skiing`) | nothing | not part of this check | yes | Aerial check (gsi) 2026-12-27 (#837): nothing moved (`tools/bulk/aerial-check-japan-4.md`) |
 | Myoko Suginohara (`myoko-suginohara`) | two lines | not part of this check | yes | Aerial check (gsi) 2026-12-27 (#837): Dynamic Trail A and Park Connection moved onto their cuts (`tools/bulk/aerial-check-japan-5.md`) |
 | Oguna Hotaka (`oguna-hotaka`) | two lines | not part of this check | yes | Aerial check (gsi) 2026-12-27 (#837): lower 第4ゲレンデ and ほたかスカイウェイ moved onto their cuts; the whole map lies 6 m west, 12 m south (row 1904) (`tools/bulk/aerial-check-japan-5.md`) |
-| Geto Kogen (`geto-kogen`) | nothing | not part of this check | yes | Aerial check (gsi) 2026-12-27 (#837): nothing moved (`tools/bulk/aerial-check-japan-5.md`) |
+| Geto Kogen (`geto-kogen`) | the whole map | not part of this check | yes | Aerial check (gsi) 2026-12-27 (#837): the whole map moved back 12 m west and 3 m south, a wrong `shift_m` taken out (`tools/bulk/aerial-check-japan-7.md`) |
 | Biwako Valley (`biwako-valley`) | nothing | not part of this check | yes | Aerial check (gsi) 2026-12-27 (#837): nothing moved (`tools/bulk/aerial-check-japan-5.md`) |
 | Shiga Kogen Kumanoyu (`shiga-kogen-kumanoyu`) | nothing | not part of this check | yes | Aerial check (gsi) 2026-12-27 (#837): nothing moved (`tools/bulk/aerial-check-japan-5.md`) |
 | Fujimi Panorama (`fujimi-panorama`) | nothing | not part of this check | yes | Aerial check (gsi) 2026-12-27 (#837): nothing moved (`tools/bulk/aerial-check-japan-5.md`) |
@@ -586,6 +586,8 @@ as a whole, so one pass at any mountain covers the app; the per-mountain part is
 | Iwate Kogen (`iwate-kogen-snow-park`) | two lines | not part of this check | yes | Aerial check (gsi) 2026-12-27 (#837): E1 and an unnamed link moved onto their cuts (`tools/bulk/aerial-check-japan-5.md`) |
 | Arai (`arai-snow`) | nothing | not part of this check | yes | Aerial check (gsi) 2026-12-27 (#837): nothing moved (`tools/bulk/aerial-check-japan-5.md`) |
 | Blanche Takayama (`blanche-takayama`) | nothing | not part of this check | yes | Aerial check (gsi) 2026-12-27 (#837): nothing moved (`tools/bulk/aerial-check-japan-5.md`) |
+| Katashina Kogen (`katashina-kogen`) | nothing | not part of this check | yes | Aerial check (gsi) 2026-12-27 (#837): nothing moved; くちなしコース lies beside its lane (row 1910) (`tools/bulk/aerial-check-japan-7.md`) |
+| Kawaba (`kawaba-kawaba-suki-ba`) | two lines | not part of this check | yes | Aerial check (gsi) 2026-12-27 (#837): Nishimine downhill and Takate downhill moved onto their lanes (`tools/bulk/aerial-check-japan-7.md`) |
 | Shahdag (`sahdag-xizk-kompleksi-shahdag-mountain`) | five lift names, source of the rescue number | yes (the resort's ski map of 2026-12-03) | no | Full check 2026-12-26 (#837): all levels agree; row 1091 open. See `tools/bulk/full-checks-asia.md` |
 | La Parva (`la-parva`) | five ratings raised, no patrol number published | yes (the resort's run list and 2026 winter map) | no | Full check 2026-12-26 (#837): five short runs raised; row 1092 open. See `tools/bulk/full-checks-asia.md` |
 | Cerro Castor (`cerro-castor`) | a false ambulance station removed, snow park raised, no patrol number published | levels yes (the resort's list of runs and lifts); places no (map not readable) | no | Full check 2026-12-26 (#837): all listed levels agree; row 1093 open. See `tools/bulk/full-checks-asia.md` |
