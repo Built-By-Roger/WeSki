@@ -33,7 +33,7 @@ import loose_start
 import not_places
 import official_ratings
 import rail_lifts
-from lift_tags import in_config, ride_times, summer_ride, winter_oneway   # #662, #816
+from lift_tags import in_config, lift_seats, ride_times, summer_ride, winter_oneway   # #662, #816
 from run_names import dkey as _dkey
 
 CELL = 14.0          # terrain grid spacing, metres
@@ -46,20 +46,6 @@ LIFT_KINDS = {"cable_car": "tram", "gondola": "gondola", "chair_lift": "chair", 
 SURFACE_STYLE = {"t-bar": "tbar", "j-bar": "tbar", "platter": "platter", "drag_lift": "platter", "rope_tow": "rope"}
 DIFF = {"novice": 0, "easy": 0, "intermediate": 1, "advanced": 2, "expert": 3, "extreme": 3, "freeride": 3}
 WALK_HIGHWAYS = {"footway", "steps", "pedestrian", "path", "service", "residential", "unclassified", "living_street"}
-
-
-# the most people one chair, cabin or T-bar of each kind can carry; more than that is a slip (often people per hour)
-MOST_SEATS = {"chair": 10, "gondola": 40, "tram": 250, "train": 600, "funicular": 600, "surface": 4, "carpet": 4}
-
-
-def lift_seats(kind, occupancy):
-    """People per chair or cabin from OpenStreetMap's aerialway:occupancy, 0 when it is not known. Chairs and cabins on
-    one rope ("6,8", "8/10") count as the smaller of the two, so a group is never told that it fits when it may not."""
-    said = [int(n) for n in re.findall(r"\d+", occupancy or "")]
-    if not said:
-        return 0
-    seats = said[0] if kind in ("tram", "train", "funicular") else min(said)   # "80+1" is 80 riders and an attendant
-    return seats if seats <= MOST_SEATS.get(kind, 0) else 0
 
 
 def main():

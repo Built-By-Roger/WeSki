@@ -7,7 +7,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_data import lift_seats
+from lift_tags import lift_seats
 
 
 class Seats(unittest.TestCase):
