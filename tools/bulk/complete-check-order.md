@@ -40,19 +40,19 @@ The counts were read by a program from the checklist, the priority table and the
 | 62 | Aspen Highlands (`aspen-highlands`) | USA | not done | waits: photo host closed to us |
 | 63 | Saalbach Hinterglemm (`saalbach`) | Austria | shift only | done 2026-12-27, nothing moved (`aerial-check-1.md`) |
 | 64 | SkiWelt (`skiwelt`) | Austria | shift only |  |
-| 65 | La Plagne (`la-plagne`) | France | shift only |  |
-| 66 | Les Arcs (`les-arcs`) | France | shift only |  |
-| 67 | Alpe d'Huez (`alpe-d-huez-grand-domaine`) | France | shift only |  |
+| 65 | La Plagne (`la-plagne`) | France | shift only | done 2026-12-27, nothing moved (`aerial-check-france-1.md`) |
+| 66 | Les Arcs (`les-arcs`) | France | shift only | done 2026-12-27, nothing moved (`aerial-check-france-1.md`) |
+| 67 | Alpe d'Huez (`alpe-d-huez-grand-domaine`) | France | shift only | done 2026-12-27, nothing moved (`aerial-check-france-1.md`) |
 | 70 | Sölden (`solden`) | Austria | shift only |  |
 | 71 | Mt. Hood Meadows (`mt-hood-meadows`) | USA | shift only | waits: photo host closed to us |
 | 72 | Whitefish Mountain (`whitefish-mountain`) | USA | shift only | waits: photo host closed to us |
 | 73 | Powder Mountain (`powder-mountain`) | USA | shift only | waits: photo host closed to us |
-| 79 | Espace Diamant (`espace-diamant`) | France | shift only |  |
-| 81 | Les Sybelles (`les-sybelles`) | France | shift only |  |
-| 82 | Le Grand Massif (`le-grand-massif`) | France | shift only |  |
-| 83 | Serre-Chevalier (`serre-chevalier`) | France | shift only |  |
+| 79 | Espace Diamant (`espace-diamant`) | France | shift only | done 2026-12-27, nothing moved (`aerial-check-france-1.md`) |
+| 81 | Les Sybelles (`les-sybelles`) | France | shift only | done 2026-12-27, nothing moved (`aerial-check-france-1.md`) |
+| 82 | Le Grand Massif (`le-grand-massif`) | France | shift only | done 2026-12-27, nothing moved (`aerial-check-france-1.md`) |
+| 83 | Serre-Chevalier (`serre-chevalier`) | France | shift only | done 2026-12-27, nothing moved (`aerial-check-france-1.md`) |
 | 84 | Arosa Lenzerheide (`arosa-lenzerheide`) | Switzerland | shift only | waits: photo host closed to us |
-| 85 | Le Grand Domaine (`le-grand-domaine`) | France | shift only |  |
+| 85 | Le Grand Domaine (`le-grand-domaine`) | France | shift only | done 2026-12-27, nothing moved (`aerial-check-france-1.md`) |
 | 122 | Wolf Creek (`wolf-creek`) | USA | not done | waits: photo host closed to us |
 | 130 | Domaine skiable Valberg (`valberg`) | France | not done |  |
 | 132 | Nassfeld, Mokrine (`nassfeld-mokrine`) | Austria | not done |  |
