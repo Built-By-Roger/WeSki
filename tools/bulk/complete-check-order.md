@@ -19,7 +19,7 @@ No photo is asked for from a closed host. US and Swiss mountains wait until the 
 | USA | 114 | 213 |
 | Switzerland | 8 | 83 |
 | France | 27 | 76 |
-| Austria | 28 | 76 |
+| Austria | 35 | 69 |
 | Japan | 51, and 2 "edges only" | 78 |
 
 "Edges only": Madarao (`madarao-kogen-mountain`), **edges only, photo older than the runs** (`aerial-check-japan-1.md`). It is not counted as done: the middle waits for a newer photo. Pippu (`pippu-slopes-pippu-sukijo`), **edges only, photo older than the runs** (`aerial-check-japan-3.md`): the photo of its east half is older than the 6th lift and its runs.
@@ -83,10 +83,10 @@ The counts were read by a program from the checklist, the priority table and the
 | 274 | Anzère (`anzere`) | Switzerland | not done | waits: photo host closed to us |
 | 277 | Montana Snowbowl (`montana-snowbowl`) | USA | not done | waits: photo host closed to us |
 | 279 | Red Lodge Mountain (`red-lodge-mountain`) | USA | not done | waits: photo host closed to us |
-| 280 | Turracher Höhe (`turracher-hohe`) | Austria | not done |  |
+| 280 | Turracher Höhe (`turracher-hohe`) | Austria | not done | done 2026-12-27, nothing moved (`aerial-check-austria-2.md`) |
 | 281 | Welch Village (`welch-village`) | USA | not done | waits: photo host closed to us |
 | 283 | Ski Cooper (`cooper`) | USA | not done | waits: photo host closed to us |
-| 284 | Skigebiet Hinterstoder (`hinterstoder`) | Austria | not done |  |
+| 284 | Skigebiet Hinterstoder (`hinterstoder`) | Austria | not done | done 2026-12-27, nothing moved (`aerial-check-austria-2.md`) |
 | 286 | La Bresse - Hohneck (`la-bresse-hohneck`) | France | not done | done 2026-12-27, nothing moved (`aerial-check-france-2.md`) |
 | 287 | Sandia Peak (`sandia-peak`) | USA | not done | waits: photo host closed to us |
 | 288 | Superbagnères (`superbagneres`) | France | not done | done 2026-12-27, nothing moved (`aerial-check-france-2.md`) |

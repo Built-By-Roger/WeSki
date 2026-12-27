@@ -14,6 +14,14 @@ measures how well it comes back), `--debug DIR` (picture per run: photo, open gr
 line red, found line cyan), `--write` (moves hand-drawn `extra_trails` in the config), `--widths` (saves widths to
 `tools/widths/<id>.json`; `build_zones.py` puts them on the runs as `w`; the app's "on this run" check uses them).
 Photo cells are cached in `$ALIGN_CACHE`.
+- The tool reads the answer to every picture it asks for: it stops at a refusal (401, 403, 429), asks once more after a
+  server error or no answer, never keeps a square with a hole (black reads as forest) and ends with "MISSING PHOTOS".
+  A run under a missing square was not looked at. With `--only all` it also loads both ends of every lift.
+- **No cut on the photo can mean "built after the photo".** Compare the photo's year with the resort's own news page
+  before writing such a run down as doubtful (Sölden 22, opened November 2025, photo of 2022/2023).
+- **The tool can be blind.** One brightness for the whole mountain separates forest from open ground; when it comes out
+  too high, hardly any strip is found though the lines are right (Zauchensee: 1 of 81). Few strips found: look at the
+  whole mountain by eye, in squares of about 1.5 km with the lines drawn on them.
 - **Do not run the photo step for now** (2026-12-24): `imagery.nationalmap.gov`, the host of the USGS photos, refused its
   robots.txt (403), which counts as a no. Nobody runs it until someone has read the host's terms.
 - Safety rules for `--write`: only with clear evidence (strip found on 60% of the run, forest on both sides); never
