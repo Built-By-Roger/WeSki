@@ -24,6 +24,8 @@ No photo is asked for from a closed host. US and Swiss mountains wait until the 
 
 "Edges only": Madarao (`madarao-kogen-mountain`), **edges only, photo older than the runs** (`aerial-check-japan-1.md`). It is not counted as done: the middle waits for a newer photo. Pippu (`pippu-slopes-pippu-sukijo`), **edges only, photo older than the runs** (`aerial-check-japan-3.md`): the photo of its east half is older than the 6th lift and its runs.
 
+Japan, looked at by eye afterwards (2026-12-27): Niseko, Zao and Nozawa are among the 51, but their records showed only what the program had measured. Every run there has now been looked at (`aerial-check-japan-look.md`). Gala, Iwatake and Kamui, first seen mostly on overview squares, have been looked at run by run (`aerial-check-japan-2.md`).
+
 The counts were read by a program from the checklist, the priority table and the freshness records; read a mountain's own row before you start on it. Left out: Tignes - Val d'Isère (another session has it) and 22 mountains from M to Z with no ratings file on main yet (another session is on them).
 
 ## France: "program only", to be looked at (2026-12-27)

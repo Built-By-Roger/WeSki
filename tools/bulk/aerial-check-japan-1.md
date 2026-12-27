@@ -4,17 +4,19 @@ Only the photo step (`tools/align_trails.py`, step 9 of `hand-check-method.md`) 
 
 How: every run and every lift end was looked at on the photo, with the line and without it, on squares of 1.5 km. The program also compared each run with the strip of open ground; the runs it flagged and most of those it could not measure were enlarged and looked at one by one ("Enlarged"). The year of a photo was found by comparing it with the yearly photo layers.
 
+**The "Enlarged" numbers were corrected later on 2026-12-27.** The first version counted enlarged pictures that had been made, not those that had been opened. The missing ones were opened the same day and the numbers now count only runs that somebody looked at enlarged. At the first mountains of this group the runs to enlarge had also been picked by hand, fewer than the program flags: 99 flagged runs at Happo One, Ishiuchi, Furano, Kiroro, Tomamu and Teine had been seen on the squares only. They are enlarged and looked at now; no line had to be moved.
+
 | Mountain | Live build | Photo of | Runs shown | Compared by the program | Enlarged | Moved | Lifts looked at |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Hakuba Happo One (`hakuba-happo-one`) | 6155d373197e | 2021, one corner 2019 | 50 | 49 | about 18 | 1 run, 1 link | 22 |
-| Ishiuchi Maruyama (`ishiuchi-maruyama`) | 4b030a39b00f | 2022 | 46 | 34 | about 13 | 0 | 14 |
-| Furano (`furano`) | 7a45a8b56521 | 2009/2010, lower part 2018 | 64 | 48 | about 11 | 0 | 10 |
+| Hakuba Happo One (`hakuba-happo-one`) | 6155d373197e | 2021, one corner 2019 | 50 | 49 | 33 | 1 run, 1 link | 22 |
+| Ishiuchi Maruyama (`ishiuchi-maruyama`) | 4b030a39b00f | 2022 | 46 | 34 | 32 | 0 | 14 |
+| Furano (`furano`) | 7a45a8b56521 | 2009/2010, lower part 2018 | 64 | 48 | 43 | 0 | 10 |
 | Madarao (`madarao-kogen-mountain`) | c6534161f30b | before 2007 in the middle, 2022 at the edges | 54 | 36 | 3 areas | 0 | 9 |
-| Kiroro (`kiroro`) | 616b94f1f538 | 2025 | 41 | 30 | 7 and 2 areas | 1 run | 9 |
-| Tomamu (`tomamu`) | d9886dd5e641 | 2017 | 37 | 34 | 10 | 0 | 7 |
-| Sapporo Teine (`sapporo-teine`) | 29a3de695bb1 | 2016, lowest part 2025 | 21 | 19 | 7 | 0 | 12 |
+| Kiroro (`kiroro`) | 616b94f1f538 | 2025 | 41 | 30 | 27 | 1 run | 9 |
+| Tomamu (`tomamu`) | d9886dd5e641 | 2017 | 37 | 34 | 13 | 0 | 7 |
+| Sapporo Teine (`sapporo-teine`) | 29a3de695bb1 | 2016, lowest part 2025 | 21 | 19 | 9 | 0 | 12 |
 | White World Oze Iwakura (`white-world-oze-iwakura`) | 41d9b5199e35 | 2019 | 17 | 16 | 6 | 3 runs | 11 |
-| Sahoro (`sahoro`) | c0f8cec73473 | 2017 | 42 | 31 | 19 | 0 | 9 |
+| Sahoro (`sahoro`) | c0f8cec73473 | 2017 | 42 | 31 | 17 | 0 | 9 |
 | Gransnow Okuibuki (`gransnow-okuibuki`) | 3adb2d0eb116 | 2022 | 18 | 15 | 10 | 0 | 11 |
 
 No whole map was shifted. The best offset is 7 m or less on eight of them. At Happo One and Oze Iwakura it is 12 m to the north, but at Oze Iwakura the lifts lie exactly on their stations, and at Happo One the gain is small (0.522 to 0.545).
@@ -40,8 +42,8 @@ Trips between all lift tops and bottoms, both ways, all four levels, with today'
 
 ## Left uncertain
 
-- **Happo One:** Omusubi (822608906, expert) crosses a bowl of scrub with no cut. The lower bends of the winding road (454576793) can only partly be seen in the forest.
-- **Ishiuchi Maruyama:** メルヘンコース (226377952, 504529039) lies up to about 20 m beside its mountain road. Devil Down (504529063) follows the wooded edge of its slope, 10 to 20 m from the middle.
+- **Happo One:** Omusubi (822608906, expert) crosses a bowl of scrub with no cut. セントラルコース (454576786, black) leaves its wide cut for about 250 m and swings through the wood under the lift, where no clear lane is seen; another run of ours follows the cut itself. An unnamed blue link (454576781) crosses about 250 m of wood between two openings, and Olympic DH women (1560753380, red) about 100 m, both with no cut to be seen. The lower bends of the winding road (454576793) can only partly be seen in the forest.
+- **Ishiuchi Maruyama:** メルヘンコース (226377952, 504529039) lies up to about 20 m beside its mountain road. 林間コース (9000000002) follows a forest path that is only partly seen. Devil Down (504529063) follows the wooded edge of its slope, 10 to 20 m from the middle.
 - **Furano:** the last 350 m or so of Challenge (507273134) are in forest with no clear cut. Furikozawa (667069893) lies in a long tree shadow at the edge of its strip.
 - **Madarao:** the photo of the middle is older than many of the runs there, so **the middle could not be checked**. World Cup (1558725754, 270 m) runs through trees; Sky Love and Adventure Aisle have no cut of their own.
 - **Kiroro:** Asari Panorama (327028789) lies up to 34 m beside a clearly visible road in its lower bends. A line on the road was tried and not kept: the program's check refused it (score only 0.01 to 0.04, climb 1 to 4 m). Queue row 1096. Gateway Course (1495962108, green, 966 m) runs mostly through trees with no visible cut. Powder Ride (1364659217) is open scrub.
