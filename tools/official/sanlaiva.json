@@ -3,8 +3,8 @@
  "fetched": "2026-12-17",
  "runs": {
   "セントラルコース": 2,
-  "チャンピオンコース": 2,
-  "ファミリーコース": 2,
+  "チャンピオンコース": 1,
+  "ファミリーコース": 1,
   "ホワイトコースA": 0,
   "ホワイトコースB": 0,
   "ユートピアコース": 2
@@ -18,5 +18,27 @@
   "Family Course": "ファミリーコース",
   "Utopia Course": "ユートピアコース"
  },
- "notes": "チャンピオンコース and ファミリーコース are listed as intermediate and beginner: the harder level is taken. ダイナミックコース and パノラマコース are listed as closed with no level, so they keep the map's rating."
+ "notes": "チャンピオンコース and ファミリーコース are listed 中・初級: blue by our rule for a Japanese range (docs/TRAIL_RATINGS.md); an earlier reading had taken the harder level. ダイナミックコース and パノラマコース are listed as 休止 (not running) with no level, so they keep the map's rating.",
+ "source_check": "2026-12-27: every level compared again with the course guide (https://sanlaiva.com/gerende): all agree. The course map there has no legend. Dynamic, Panorama and one lift are 休止, lift 2 has an x in the status of 2026-12-27; the page does not say for the season, so nothing is hidden",
+ "second_reading": "2026-12-27: a second AI reader read the typed list: 中・初級 for both, sure",
+ "changes": [
+  {
+   "run": "チャンピオンコース",
+   "way": "506287018",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own course guide (https://sanlaiva.com/gerende): 中・初級コース",
+   "date": "2026-12-27",
+   "method": "by name, two readings; steepest 30 m 25 degrees"
+  },
+  {
+   "run": "ファミリーコース",
+   "way": "506287022",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own course guide (https://sanlaiva.com/gerende): 中・初級コース",
+   "date": "2026-12-27",
+   "method": "by name, two readings; steepest 30 m 18 degrees"
+  }
+ ]
 }

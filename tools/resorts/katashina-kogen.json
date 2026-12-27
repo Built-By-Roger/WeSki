@@ -36,5 +36,26 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "503130251": "くちなしコース",
+  "503130252": "かえでコース",
+  "503130250": "ききょうコース",
+  "503130256": "ちぐさコース",
+  "503130253": "たかねコース",
+  "503130249": "連絡コース",
+  "503130259": "マウンテンコース",
+  "503130260": "あやめコース",
+  "503130264": "第1トリプルパラレルリフトAB線"
+ },
+ "way_names_note": "the resort's own list and map (https://katashinakogen.co.jp/facility/), read 2026-12-27",
+ "way_tags": {
+  "503130264": {
+   "aerialway:occupancy": "3"
+  },
+  "503130265": {
+   "aerialway:occupancy": "2"
+  }
+ },
+ "way_tags_note": "seats: from the lift names on the same page"
 }

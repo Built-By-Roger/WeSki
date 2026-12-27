@@ -1,6 +1,6 @@
 {
- "source": "Adatara Kogen official course table (adatara-resort.com/ski/guide/, 5 courses with level, length and gradient). Japanese scheme: beginner green, intermediate red, advanced black.",
- "fetched": "2026-12-17",
+ "source": "the resort's own course table and map (https://www.adatara-resort.com/ski/guide/, five courses), read 2026-12-27. Japanese scheme: beginner green, intermediate red, advanced black",
+ "fetched": "2026-12-27",
  "runs": {
   "アルタイル": 3,
   "アンドロメダ": 2,
@@ -9,5 +9,77 @@
   "ペガサス": 0
  },
  "scheme": "colour",
- "notes": "アルタイル is listed beginner to advanced (a mogul zone at the top, a gentle forest run below) and ジェミニ beginner to intermediate: the whole run takes the harder level. 赤植大回転コース is not on the list."
+ "notes": "The map draws アルタイル, アンドロメダ and ジェミニ in more than one colour; where it does, its colour stands for the piece (way_ratings).",
+ "way_ratings": {
+  "319806470": 3,
+  "319806449": 2,
+  "319806447": 0,
+  "319806451": 0,
+  "319806454": 2,
+  "319806445": 2,
+  "319806442": 0,
+  "319806444": 2,
+  "319806471": 3,
+  "319806459": 3,
+  "20319806459": 0
+ },
+ "way_ratings_note": "colours of the pieces on the resort's map. Lower アルタイル is green there, and the table says of it 下部は林間の緩斜面 (a gentle slope through the trees below); steepest 30 m 14 degrees",
+ "source_check": "2026-12-27: every line compared with the map and the table",
+ "second_reading": "2026-12-27: a second AI reader who saw the map and a plain plan of our lines, without our names or levels: every colour below sure",
+ "changes": [
+  {
+   "run": "アルタイル (upper branch)",
+   "way": "319806470",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own course map (https://www.adatara-resort.com/images/ski/gerende.jpg)",
+   "date": "2026-12-27",
+   "method": "by name and place, two readings"
+  },
+  {
+   "run": "ベガ",
+   "way": "319806471",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own course map (https://www.adatara-resort.com/images/ski/gerende.jpg)",
+   "date": "2026-12-27",
+   "method": "by name and place, two readings"
+  },
+  {
+   "run": "ベガ (its first 292 m, was ペガサス)",
+   "way": "319806459",
+   "from": 0,
+   "to": 3,
+   "source": "the resort's own course map (https://www.adatara-resort.com/images/ski/gerende.jpg)",
+   "date": "2026-12-27",
+   "method": "by name and place, two readings"
+  },
+  {
+   "run": "link to ジェミニ",
+   "way": "319806444",
+   "from": 0,
+   "to": 2,
+   "source": "the resort's own course map (https://www.adatara-resort.com/images/ski/gerende.jpg)",
+   "date": "2026-12-27",
+   "method": "by name and place, two readings"
+  },
+  {
+   "run": "ジェミニ (right arm)",
+   "way": "319806445",
+   "from": 0,
+   "to": 2,
+   "source": "the resort's own course map (https://www.adatara-resort.com/images/ski/gerende.jpg)",
+   "date": "2026-12-27",
+   "method": "by name and place, two readings"
+  },
+  {
+   "run": "アルタイル (lower part)",
+   "way": "319806447",
+   "from": 3,
+   "to": 0,
+   "source": "the resort's own course map (https://www.adatara-resort.com/images/ski/gerende.jpg) and the course table (下部は林間の緩斜面)",
+   "date": "2026-12-27",
+   "method": "by name and place, two readings; steepest 30 m 14 degrees"
+  }
+ ]
 }

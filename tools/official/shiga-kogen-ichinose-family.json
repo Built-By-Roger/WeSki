@@ -10,5 +10,6 @@
   "456118139": 0
  },
  "way_ratings_note": "read by place on a true plan by two readers, the second blind. 456118137 = 24; 456118138 = 23; 456118139 = 22",
- "changes": []
+ "changes": [],
+ "source_check": "2026-12-27: every line compared with https://shigakogen.co.jp/winter/ (image_map.pdf, the map of 2026-27, made 2026-10-25): all levels agree"
 }

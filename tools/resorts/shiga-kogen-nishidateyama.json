@@ -34,5 +34,9 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "456207446": "西館山高天ヶ原側ゲレンデ"
+ },
+ "way_names_note": "run 19 on https://shigakogen.co.jp/winter/ (image_map.pdf, the map of 2026-27, made 2026-10-25)"
 }

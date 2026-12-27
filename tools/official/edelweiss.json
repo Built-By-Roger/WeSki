@@ -5,7 +5,10 @@
   "Promenade": 2,
   "Romance": 2,
   "Smile": 0,
-  "テクニカル": 2
+  "テクニカル": 2,
+  "ダイナミック": 3,
+  "センター": 2,
+  "ファミリーゲレンデ": 0
  },
  "scheme": "colour",
  "way_ratings": {
@@ -28,5 +31,6 @@
   "1458425785": "short piece, not settled on the resort's course map (2026-12-24)",
   "1458425894": "short piece, not settled on the resort's course map (2026-12-24)",
   "1458425786": "short piece, not settled on the resort's course map (2026-12-24)"
- }
+ },
+ "source_check": "2026-12-27: every level compared with the resort's own course map (https://edelsnow.com/information/coursemap.php): all agree; the four short links stay a guess"
 }

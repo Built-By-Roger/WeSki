@@ -43,5 +43,30 @@
  ],
  "isolated_notes": {
   "第4ペアリフト": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "way_names": {
+  "503228250": "Aコース"
+ },
+ "way_names_note": "the resort's course list and map (https://ozetokura.co.jp/pages/cource, read 2026-12-27)",
+ "way_tags": {
+  "503228251": {
+   "aerialway:occupancy": "2"
+  },
+  "503228252": {
+   "aerialway:occupancy": "2"
+  },
+  "503228256": {
+   "aerialway:occupancy": "2"
+  },
+  "503228257": {
+   "aerialway:occupancy": "2"
+  },
+  "503228258": {
+   "aerialway:occupancy": "2"
+  },
+  "911521625": {
+   "aerialway:occupancy": "2"
+  }
+ },
+ "way_tags_note": "seats: every lift is a ペアリフト on the resort's course page (https://ozetokura.co.jp/pages/cource, read 2026-12-27)"
 }

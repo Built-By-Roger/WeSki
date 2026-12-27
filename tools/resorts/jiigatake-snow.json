@@ -36,5 +36,11 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_tags": {
+  "324162818": {
+   "aerialway:occupancy": "2"
+  }
+ },
+ "way_tags_note": "seats: the resort's safety report names 天狗第3ペアリフト (https://jiigatake.com/safety-report.pdf, read 2026-12-27)"
 }
