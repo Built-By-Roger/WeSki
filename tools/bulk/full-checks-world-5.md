@@ -52,7 +52,7 @@ Trips from lift to lift compared with today's directions and with v.1.3.0; the c
 
 | Mountain | Copy | Trips | Less ground above the level | More ground above the level | Over 5 minutes longer |
 | --- | --- | --- | --- | --- | --- |
-| IOX-AROSA | `preview/saved/iox-arosa-eu/` | 264 | 24 trips | none | 12, all for beginners: 8 to 16 minutes more, because they now ride the gondola down instead of skiing the red エンジェル |
+| IOX-AROSA | `preview/saved/iox-arosa-eu/` | 264 | 24 trips | none | 12, all for beginners: 7 to 16 minutes more, because they now ride the gondola down instead of skiing 364 to 759 m of エンジェル (red on the live map) |
 | Jiigatake | `preview/saved/jiigatake-snow-eu/` | 180 | none | none | none |
 | Katashina | `preview/saved/katashina-kogen-eu/` | 180 | none | none | none |
 | Nishidateyama | `preview/saved/shiga-kogen-nishidateyama-eu/` | 60 | none | none | none |
