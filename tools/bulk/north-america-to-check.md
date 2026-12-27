@@ -97,7 +97,7 @@ lifts, missing and hidden runs compared with the resort's own current map or run
 | 73 | Sunridge (`sunridge`) | Alberta, Canada | 12 | 5 | not possible: its site's robots.txt closes the folder with its trail map |
 | 74 | Beech Mountain (`beech-mountain`) | North Carolina, USA | 11 | 8 | done 2026-12-26, `full-checks-s.md` |
 | 75 | Campgaw Mountain (`campgaw-mountain`) | New Jersey, USA | 11 | 7 | not possible: its map stands on a file host that refuses us |
-| 76 | Mount Zion (`mount-zion`) | Michigan, USA | 11 | 4 | done 2026-12-26, `full-checks-s.md` |
+| 76 | Mount Zion (`mount-zion`) | Michigan, USA | 11 | 4 | to do: the check of 2026-12-26 is set back, no open source found (row 1482) |
 | 77 | Ski Sawmill Family (`sawmill-family`) | Pennsylvania, USA | 11 | 5 | partly: names and levels compared with its list, no map to compare the lines, see `full-checks-t.md` |
 | 78 | Sir Sam's (`sir-sam-s`) | Ontario, Canada | 11 | 5 | not possible: its map stands on a file host that refuses us |
 | 79 | Sunburst (`sunburst`) | Wisconsin, USA | 11 | 11 | done 2026-12-26, `full-checks-s.md` |

@@ -76,7 +76,8 @@ check the map on disk without rebuilding. It never uploads. The judgement steps 
 **Several sources.** Never rate or hide on one picture alone. The resort's newest trail map (PDF or image), its run
 list or feed, its interactive map where robots.txt allows it, skimap.org's maps of other years, OpenStreetMap, aerial
 photos and the terrain each catch different mistakes. Write each one used, with its date, in the freshness record
-and the official json's `source`.
+and the official json's `source`, with its full address. Fetch each one with
+`node tools/dev/fetch_allowed.mjs <https address> <file>`, which refuses an address that robots.txt closes.
 
 **Listed runs missing from OpenStreetMap** (step 15): a run on the resort's list or trail map that OpenStreetMap does
 not have is drawn by hand, as Sugarbush's Rob Roy (`extra_trails` in the resort config, with `extra_note` saying the
