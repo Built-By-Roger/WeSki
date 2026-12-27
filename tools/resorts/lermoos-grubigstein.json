@@ -39,5 +39,9 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "151643474": "Brotzeitbodenroute"
+ },
+ "way_names_note": "13 Brotzeitbodenroute on the resort's own map (www.bergbahnen-langes.at/media/pistenplan_hd_pdf_wi280x170.jpg, linked on its page of piste maps, read 2026-12-27) and typed list (www.bergbahnen-langes.at/winter/anlagen-pisten/, read 2026-12-27); two readings, the second blind, agree"
 }

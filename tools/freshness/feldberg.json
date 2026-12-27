@@ -3,17 +3,17 @@
  "name": "Feldberg",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": "Intermaps piste map data (winter.intermaps.com/feldberg/data?lang=de, the interactive map on the resort's website): every slope with number, name and colour (ski routes stored as ski route)",
-  "url": null,
+  "year": 2023,
+  "source": "the resort's own piste map (Pistenplan Feldberg, Panorama-Atelier Königs, July 2023; copy at skimap.org/skimaps/view/46248, the same picture as on https://www.feldberg-erlebnis.de), numbered runs in blue, red and black, read by eye 2026-12-22 with a blind second reading",
+  "url": "https://www.feldberg-erlebnis.de/en/winter",
   "skimap_area": "976",
-  "skimap_map": null,
-  "read_on": "2026-12-15"
+  "skimap_map": "46248",
+  "read_on": "2026-12-27"
  },
  "feed": [],
  "ratings": {
-  "source": "Intermaps piste map data (winter.intermaps.com/feldberg/data?lang=de, the interactive map on the resort's website): every slope with number, name and colour (ski routes stored as ski route)",
-  "fetched": "2026-12-15"
+  "source": "the resort's own piste map (Pistenplan Feldberg, Panorama-Atelier Königs, July 2023; copy at skimap.org/skimaps/view/46248, the same picture as on https://www.feldberg-erlebnis.de), numbered runs in blue, red and black, read by eye 2026-12-22 with a blind second reading",
+  "fetched": "2026-12-22"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-27",
+  "note": "Partly checked (#837): levels, names and lifts against the resort's own list; its map could not be read. See tools/bulk/full-checks-zza.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"
