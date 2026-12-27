@@ -43,5 +43,8 @@
  },
  "two_way_lifts": [
   "Feuerkogelseilbahn"
- ]
+ ],
+ "drop_ways": {
+  "779884374": "Hinteres Edltal: not in the resort's list of pistes (www.feuerkogel.info/de/winter/lift-pistenstatus) and a marked snowshoe trail on its snowshoe page (www.feuerkogel.info/de/winter/schneeschuhwandern: 'TRAIL 3: HINTERES EDELTAL ... Markierter Schneeschuh-Trail'), both read 2026-12-27; ungroomed backcountry in OpenStreetMap, and it ends 111 m below the nearest run"
+ }
 }

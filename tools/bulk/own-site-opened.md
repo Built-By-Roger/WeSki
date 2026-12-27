@@ -433,3 +433,6 @@ Javorový vrch (javorovy-vrch.eu), Klíny (kliny.cz), Makov (www.skimakov.sk), B
 
 **Europe, thirtieth group (`full-checks-zy.md`, 2026-12-26): open, maps or lists read:** Saas Grund (www.saas-fee.ch), Sörenberg (www.soerenberg.ch), Rehefeld (www.winterwelt-rehefeld.de), Małe Ciche (maleciche.com; `/files/files` closed),
 Oberiberg (www.hoch-ybrig.ch), Amden (www.amden-weesen.ch), Kozinec (www.hotelhavrania.sk), Hallingskarvet (hallingskarvet-skisenter.no), Hummelfjell (hummelfjell.no), Stryn (www.strynvinterski.no). Closed: www.arvenbuel.ch (names our kind of client).
+
+**Europe, thirty-first group (`full-checks-zz.md`, 2026-12-27): open, maps or lists read:** Pejo (www.skipejo.it), Carì (cari.swiss), Grindelwald First (www.jungfrau.ch, maps.jungfrau.ch), Chamois (www.cervinia.it, cervinia-api.devtherocks.it), Marmolada (www.arabba.it), Söllereck (www.ok-bergbahnen.com, ok-bergbahnen.tramino.de).
+Only lists: Gérardmer (www.gerardmer-ski.com: text pages open, `/images/` with the maps and leaflets closed), Monte Pora (www.montepora.com), Rifflsee (www.pitztaler-gletscher.at), Lélex (bulletinv3.lumiplan.pro), Feuerkogel (www.feuerkogel.info), Kappl (www.kappl-see.com).
