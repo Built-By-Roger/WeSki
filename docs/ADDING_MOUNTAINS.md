@@ -328,6 +328,9 @@ stays in git because the unit tests load it. No other map folder is in git (2026
 - The Deploy workflow downloads every R2 map before `npm test`, so the tests still check every mountain. If the maps cannot
   be downloaded it fails and deploys nothing.
 - `build_index.py` keeps index entries for R2 mountains that are not downloaded.
+- **The numbers of runs and lifts on a mountain's card** are what the app shows, without hidden ones (`tools/shown_counts.py`,
+  #817). A change that hides or names a run or lift corrects them in the same pull request: with the corrected map in
+  `public/data/<id>`, `python3 tools/shown_counts.py <id>`. The map tests compare the lifts, not the runs.
 - The summit height and place in the index are the highest point the app shows (`tools/summit.py`), not `summary.top` of the
   map file, which also counts hidden lines. What is closed for one winter only still counts. After a change that moves a
   summit, correct the forecast catalog too (`public/forecast/`; a test compares it with the index) and rerun
