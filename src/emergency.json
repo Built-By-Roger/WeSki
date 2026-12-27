@@ -1190,9 +1190,9 @@
    "country": "AT",
    "phone": "+43 5673 2111-250",
    "tel": "+4356732111250",
-   "label": "Emergency on the mountain",
+   "label": "Lift station Biberwier (accidents)",
    "source": "https://www.bergbahnen-langes.at/media/lermoos_pistenplan_071124-25_web.pdf",
-   "source_note": "the lift company's leaflet for winter 2024/25, read 2026-12-27 01:46 UTC: Notrufnummern ... Talstation Biberwier: +43(0)5673-2111-250",
+   "source_note": "the lift company's leaflet for winter 2024/25, read 2026-12-27 01:46 UTC (two winters old): Notrufnummern ... Talstation Biberwier: +43(0)5673-2111-250. The base number +43 5673 2111 stands on the company's current contact page, www.bergbahnen-langes.at/kontakt/, read 2026-12-27 01:59 UTC",
    "checked": "2026-12-27"
   },
   "big-bear": {
@@ -3646,9 +3646,9 @@
    "country": "AT",
    "phone": "+43 5673 2323-112",
    "tel": "+4356732323112",
-   "label": "Emergency on the mountain",
+   "label": "Lift station Lermoos (accidents)",
    "source": "https://www.bergbahnen-langes.at/media/lermoos_pistenplan_071124-25_web.pdf",
-   "source_note": "the lift company's leaflet for winter 2024/25, read 2026-12-27 01:46 UTC: Notrufnummern ... Talstation Lermoos: +43(0)5673-2323-112",
+   "source_note": "the lift company's leaflet for winter 2024/25, read 2026-12-27 01:46 UTC (two winters old): Notrufnummern ... Talstation Lermoos: +43(0)5673-2323-112. The base number +43 5673 2323 stands on the company's current contact page, www.bergbahnen-langes.at/kontakt/, read 2026-12-27 01:59 UTC",
    "checked": "2026-12-27"
   },
   "les-7-laux": {

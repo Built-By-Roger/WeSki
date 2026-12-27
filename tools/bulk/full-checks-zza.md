@@ -20,7 +20,7 @@ A second reader read three of the maps without seeing our names or levels (Bláf
 
 Easier (**merge first, then push**):
 
-- Lermoos: 204049920, 1,144 m, red to blue. It is 10 Hochmoostalabfahrt: the number stands on the line twice on the resort's map, blue, and the resort's list says "Piste leicht". The second reader is sure. Steepest 30 m: 21 degrees. The other Hochmoostalabfahrt, 7, stays red.
+- Lermoos: 204049920, 1,144 m, red to blue. It is 10 Hochmoostalabfahrt. First source: the resort's current list (snow report of 20.12.2026 on the same page) says "10 Hochmoostalabfahrt (Piste leicht)". Second: the resort's map, linked now from its page of piste maps, has the number twice on this line, drawn blue; the picture prints no season, its file was made in June 2024, so it is the plan of winter 2024-25. The second reader is sure. Steepest 30 m: 21 degrees. The other Hochmoostalabfahrt, 7, stays red.
 - Pamporovo: 694499488, 1,034 m, black to red: Snezhanka 4a. The resort's list names it with its level (Advanced), and the second reader of 2026-12-22 found it on the resort's winter 2026 map. The record is on `main` since then, so this copy can be pushed at once. Steepest 30 m: 21 degrees. Snezhanka 4 stays black.
 
 Harder:
@@ -36,7 +36,7 @@ Nineteen mountains of the list are not possible for now; `europe-to-check.md` gi
 ## Rescue numbers
 
 - Brandnertal, read 2026-12-27, 01:28 UTC, https://www.vorarlberg-alpenregion.at/PDFs/Brandnertal/Winterfolder/2026-27/ARB-Bergbahnenfolder-Winter-2026-Panorama_PDF_Web.pdf: "Notruf – Pistenrettung Brandnertal T +43 55 59 224-144".
-- Lermoos and Biberwier, read 2026-12-27, 01:46 UTC, https://www.bergbahnen-langes.at/media/lermoos_pistenplan_071124-25_web.pdf: "Notrufnummern. Unfälle bitte an der nächsten Liftstation melden! Talstation Lermoos: +43(0)5673-2323-112, Talstation Biberwier: +43(0)5673-2111-250, Außerhalb der Betriebszeiten: Alpin-Notrufnummer 140 wählen!" The leaflet is for winter 2024-25; a newer one was not found.
+- Lermoos and Biberwier, read 2026-12-27, 01:46 UTC, https://www.bergbahnen-langes.at/media/lermoos_pistenplan_071124-25_web.pdf: "Notrufnummern. Unfälle bitte an der nächsten Liftstation melden! Talstation Lermoos: +43(0)5673-2323-112, Talstation Biberwier: +43(0)5673-2111-250, Außerhalb der Betriebszeiten: Alpin-Notrufnummer 140 wählen!" The leaflet is for winter 2024-25, two winters old. Both base numbers stand on the company's current contact page (https://www.bergbahnen-langes.at/kontakt/, read 01:59 UTC): "Bergbahnen ... Lermoos/Tirol Tel +43 5673 2323" and "Marienbergbahn Biberwier + Sommerrodelbahn ... Tel.: +43 5673 2111". They are labelled as the lift stations.
 
 No number found for the others.
 
