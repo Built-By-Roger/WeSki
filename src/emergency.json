@@ -2739,7 +2739,11 @@
   },
   "hakuba-iwatake": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 261-72-6706",
+   "tel": "+81261726706",
+   "label": "Hakuba Iwatake Ski Patrol",
+   "source": "https://iwatake-mountain-resort.com/wp-content/uploads/2026/02/2025_JAP_A4_ol_t_s.pdf",
+   "checked": "2026-12-27"
   },
   "hakuba-sanosaka-snow": {
    "country": "JP",

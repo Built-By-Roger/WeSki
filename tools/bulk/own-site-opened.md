@@ -463,3 +463,6 @@ Not read: Nomugitoge and Gorny Vozdukh (robots.txt does not answer).
 
 **Rest of the world, numbers 97 to 108 (`full-checks-world-9.md`, 2026-12-27): open, maps and lists read:** Palcall (palcallresort.com), Yuzawa Park (www.park-resort.com), Koumi (koumi.chateraiseski.jp), Itoigawa (seasidevalley.com), Mt. T (tanigawadake-joch.com), Hachimantai Panorama (www.hachimantai.co.jp), Seymour and Ichirino (www.sam-hakusan.com), Jeunesse Kurikoma (www.jeunesse-ski.com), Takamine (asama2000.com).
 Not read: Yabuhara Kogen (its robots.txt sends on to another address) and Winghills (robots.txt answers with an error, 310).
+
+**Rest of the world, seventh group (`full-checks-world-7.md`, 2026-12-27): open, maps or lists read:** Sugadaira (sugadaira-snowresort.com, pinebeak.jp), Las Araucarias (skiaraucarias.cl), Vivaldi Park (www.sonohotelsresorts.com), Shiroishi (www.nposki.com), Mount Dobson (mtdobson.co.nz), Iwatake (iwatake-mountain-resort.com), Kurumayama (winter.kurumayama-skypark.com). Only a list: Jundushan (www.bjski.com.cn, a few folders closed).
+Closed: www.lottehotel.com (Arai, 403). Not answering: dolina.su and www.dolina.su.

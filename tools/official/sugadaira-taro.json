@@ -45,5 +45,6 @@
   }
  ],
  "way_ratings_note": "2026-12-23, from the resort's own course list: 太郎・上部 (upper part of Taro, 1476917823) is advanced and 太郎・下部 (lower part, 1476917822) intermediate; OpenStreetMap has them the other way round. The upper part is now black; the lower stays black until a rebuild can look at where the two parts meet. 天狗A (1476917818, 1476917819) is listed as intermediate and advanced, so both pieces are black. シュワルツコース at Shirogane is also intermediate and advanced; it is probably the unnamed red 1476917824, not matched for certain. 2026-12-23: シュワルツコース (no name on our map) 1476135884: the Shirogane slope has two courses, 33 Schwarz, intermediate and advanced, and 34 the beginner course; our green line there is the beginner course, so this one is Schwarz, and the harder of its two levels counts",
- "kept_note": "2026-12-23: 1476917824 is 日の出 (Hinode), intermediate, and stays red."
+ "kept_note": "2026-12-23: 1476917824 is 日の出 (Hinode), intermediate, and stays red.",
+ "full_check": "2026-12-27: names, levels, lines and lifts compared with the resort's own course list (sugadaira-snowresort.com/condition/), its course map (sugadaira-snowresort.com/wp2/wp-content/uploads/2025/10/sugadaira_map.pdf): every level is the same or harder on ours. The seats of ステージ2 are not given. The map prints telephone numbers beside its patrol centres, but it is older than the lift names and the resort's page does not repeat them: no number used"
 }

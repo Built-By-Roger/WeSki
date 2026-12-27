@@ -4,12 +4,11 @@
  "runs": {
   "Gran Bajada": 0,
   "Bajada del Medio": 1,
-  "Corniza": 1,
   "Araucaria": 1,
   "Zanjón Norte": 2,
   "Congullío": 2,
   "Sierra Nevada": 2,
-  "Valparaiso": 2,
+  "Valparaíso": 2,
   "Monton De Trigo": 3
  },
  "runs_note": "Levels, not colours: the map's own key reads green Principiante, blue Intermedio, red Avanzado, black Experto. Blue is intermediate here, so green is stored as 0, blue 1, red 2 (shown as a black diamond) and black 3 (double black). Gran Bajada is drawn green from top to bottom, with a green label, and two readers agree; OpenStreetMap has it blue. The lower parts of Zanjón Norte and Araucaria are drawn green; the harder part counts for the whole run. Not on the map, so left as they are: Pino Mocho, EL A.S.O, Rucio, Vulcún, Ñirre, Alemán.",
@@ -27,5 +26,15 @@
    "date": "2026-12-22",
    "method": "eye, second reader"
   }
- ]
+ ],
+ "way_ratings": {
+  "366140814": 2,
+  "366140809": 2
+ },
+ "way_ratings_note": "kept harder than on the resort's map, because they are matched by place alone (2026-12-27)",
+ "unconfirmed": {
+  "366140814": "Corniza by place: blue (intermediate) on the resort's map, kept one level harder",
+  "366140809": "by place the way from the top of the chair into Gran Bajada: green on the resort's map, kept harder"
+ },
+ "full_check": "2026-12-27: names, levels, lines and lifts compared with the resort's own map (skiaraucarias.cl/wp-content/uploads/2026/06/plano.jpeg, read 2026-12-27) and skiaraucarias.cl/el-centro/: no run is easier on ours. Alemán (366140817) is not on the map; it stays. 366140818 is green on the map and stays blue, without a guess mark: the mark sends blue skiers seven minutes round. Bajada del Medio or Congullío is missing. No rescue number on the pages"
 }
