@@ -571,7 +571,7 @@ as a whole, so one pass at any mountain covers the app; the per-mountain part is
 | Meiho (`meiho`) | nothing | not part of this check | yes | Aerial check (gsi) 2026-12-27 (#837): nothing moved (`tools/bulk/aerial-check-japan-4.md`) |
 | Grandeco (`grandeco-snow`) | two lines | not part of this check | yes | Aerial check (gsi) 2026-12-27 (#837): The Rock and lower Tree moved onto their cuts; the whole map lies 5 to 9 m west (row 1901) (`tools/bulk/aerial-check-japan-4.md`) |
 | Dynaland (`dynaland`) | one line | not part of this check | yes | Aerial check (gsi) 2026-12-27 (#837): βーα連絡コース moved onto its road (`tools/bulk/aerial-check-japan-4.md`) |
-| Aizu Kogen Daikura (`aizu-kogen-daikura`) | nothing | not part of this check | yes | Aerial check (gsi) 2026-12-27 (#837): nothing moved; the end of Komadome one goes through wood (row 1903) (`tools/bulk/aerial-check-japan-4.md`) |
+| Aizu Kogen Daikura (`aizu-kogen-daikura`) | two lines | not part of this check | yes | Aerial check (gsi) 2026-12-27 (#837): the end of Komadome one moved out of the wood onto its road, Swing cut back to it (row 1903) (`tools/bulk/aerial-check-japan-5.md`) |
 | Kusatsu Onsen (`kusatsu-onsen`) | nothing | not part of this check | yes | Aerial check (gsi) 2026-12-27 (#837): nothing moved (`tools/bulk/aerial-check-japan-4.md`) |
 | Yabuhara Kogen (`yabuhara-kogen`) | five lines | not part of this check | yes | Aerial check (gsi) 2026-12-27 (#837): five runs moved onto their cuts; more left (row 1902) (`tools/bulk/aerial-check-japan-4.md`) |
 | Sapporo Kokusai (`sapporo-kokusai-skiing`) | nothing | not part of this check | yes | Aerial check (gsi) 2026-12-27 (#837): nothing moved (`tools/bulk/aerial-check-japan-4.md`) |
