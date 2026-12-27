@@ -1188,7 +1188,12 @@
   },
   "biberwier-marienberg": {
    "country": "AT",
-   "checked": "2026-12-13"
+   "phone": "+43 5673 2111-250",
+   "tel": "+4356732111250",
+   "label": "Lift station Biberwier (accidents)",
+   "source": "https://www.bergbahnen-langes.at/media/lermoos_pistenplan_071124-25_web.pdf",
+   "source_note": "the lift company's leaflet for winter 2024/25, read 2026-12-27 01:46 UTC (two winters old): Notrufnummern ... Talstation Biberwier: +43(0)5673-2111-250. The base number +43 5673 2111 stands on the company's current contact page, www.bergbahnen-langes.at/kontakt/, read 2026-12-27 01:59 UTC",
+   "checked": "2026-12-27"
   },
   "big-bear": {
    "country": "US",
@@ -1406,7 +1411,12 @@
   },
   "brandnertal-brand-burserberg": {
    "country": "AT",
-   "checked": "2026-12-13"
+   "phone": "+43 5559 224-144",
+   "tel": "+435559224144",
+   "label": "Ski patrol",
+   "source": "https://www.vorarlberg-alpenregion.at/PDFs/Brandnertal/Winterfolder/2026-27/ARB-Bergbahnenfolder-Winter-2026-Panorama_PDF_Web.pdf",
+   "source_note": "the lift company's leaflet for winter 2026/27, read 2026-12-27 01:28 UTC: Notruf – Pistenrettung Brandnertal T +43 55 59 224-144",
+   "checked": "2026-12-27"
   },
   "brandywine": {
    "country": "US",
@@ -3654,7 +3664,12 @@
   },
   "lermoos-grubigstein": {
    "country": "AT",
-   "checked": "2026-12-13"
+   "phone": "+43 5673 2323-112",
+   "tel": "+4356732323112",
+   "label": "Lift station Lermoos (accidents)",
+   "source": "https://www.bergbahnen-langes.at/media/lermoos_pistenplan_071124-25_web.pdf",
+   "source_note": "the lift company's leaflet for winter 2024/25, read 2026-12-27 01:46 UTC (two winters old): Notrufnummern ... Talstation Lermoos: +43(0)5673-2323-112. The base number +43 5673 2323 stands on the company's current contact page, www.bergbahnen-langes.at/kontakt/, read 2026-12-27 01:59 UTC",
+   "checked": "2026-12-27"
   },
   "les-7-laux": {
    "country": "FR",

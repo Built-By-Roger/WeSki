@@ -30,5 +30,6 @@
  "map_names": {
   "Trainigsstrecke": "Trainingsstrecke"
  },
- "not_on_list_note": "Vergalden (practice lift F) and the link Valzifenz - Kristallbahn are drawn blue on the map without a number. Madrisa Steilhang and Nidla are only area names on the map, with no line, and not on the list: kept as ski routes, the hardest class, until it is decided whether to show them."
+ "not_on_list_note": "Vergalden (practice lift F) and the link Valzifenz - Kristallbahn are drawn blue on the map without a number. Madrisa Steilhang and Nidla are only area names on the map, with no line, and not on the list: kept as ski routes, the hardest class, until it is decided whether to show them.",
+ "full_check": "2026-12-27: numbers and names of the 21 runs compared with the resort's own list (www.montafon.at/en/skiing-snowboarding/lifts-and-slopes, read 2026-12-27): the same. That list gives no levels; they stay as read on 2026-12-22. Its interactive map is by Intermaps, which we do not use. No rescue number found"
 }

@@ -4,16 +4,16 @@
  "trail_map": {
   "season": null,
   "year": null,
-  "source": "https://winter.intermaps.com/zugspitz_arena/data (fetched 2026-12-15) interactive map data: piste number, name and difficulty (easy blue, medium red, difficult black, ski routes); one name over runs of two colours takes the harder",
-  "url": null,
+  "source": "the resort's own piste list (bergbahnen-langes.at, winter, lifts and pistes: number, name, level) and its own map",
+  "url": "https://www.bergbahnen-langes.at/winter/pistenplaene/",
   "skimap_area": "17159",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-27"
  },
  "feed": [],
  "ratings": {
-  "source": "https://winter.intermaps.com/zugspitz_arena/data (fetched 2026-12-15) interactive map data: piste number, name and difficulty (easy blue, medium red, difficult black, ski routes); one name over runs of two colours takes the harder",
-  "fetched": "2026-12-15"
+  "source": "the resort's own piste list (bergbahnen-langes.at, winter, lifts and pistes: number, name, level) and its own map",
+  "fetched": "2026-12-22"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": "at"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-27",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zza.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

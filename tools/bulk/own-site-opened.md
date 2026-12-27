@@ -437,6 +437,9 @@ Oberiberg (www.hoch-ybrig.ch), Amden (www.amden-weesen.ch), Kozinec (www.hotelha
 **Europe, thirty-first group (`full-checks-zz.md`, 2026-12-27): open, maps or lists read:** Pejo (www.skipejo.it), Carì (cari.swiss), Grindelwald First (www.jungfrau.ch, maps.jungfrau.ch), Chamois (www.cervinia.it, cervinia-api.devtherocks.it), Marmolada (www.arabba.it), Söllereck (www.ok-bergbahnen.com, ok-bergbahnen.tramino.de).
 Only lists: Gérardmer (www.gerardmer-ski.com: text pages open, `/images/` with the maps and leaflets closed), Monte Pora (www.montepora.com), Rifflsee (www.pitztaler-gletscher.at), Lélex (bulletinv3.lumiplan.pro), Feuerkogel (www.feuerkogel.info), Kappl (www.kappl-see.com).
 
+**Europe, thirty-second group (`full-checks-zza.md`, 2026-12-27): open, maps or lists read:** Brandnertal (www.vorarlberg-alpenregion.at, www.walsertal.at), Bláfjöll (skidasvaedi.is), Hochkössen (skisport.com), Raurisertal (www.hochalmbahnen.at), Pamporovo (map.pamporovo.me), Lermoos and Biberwier (www.bergbahnen-langes.at).
+Only lists or a small picture: Sonnenkopf (www.walsertal.at), Zauchensee (legacy2026.skiamade.com), Gargellen (www.montafon.at), Feldberg (www.feldberg-erlebnis.de), Vent (www.oetztal.com), Font d'Urle (www.lesstationsdeladrome.fr).
+
 **Rest of the world, first group (`full-checks-world-1.md`, 2026-12-27): open, maps and lists read:** Sobolinaya (baikalski.net), Dynaland (www.dynaland.co.jp), Kandatsu (www.kandatsu.com), Sapporo Bankei (www.bankei.co.jp), Antillanca (antillanca.cl), Honokidaira (hounoki-daira.com), Numajiri (numajiri-ski.jp), Daikura (daikura.net).
 Closed: aomorispring.com (its robots.txt is no robots.txt), www.princehotels.co.jp (Aomori Spring, Myoko Suginohara), www.gubaha.com (no robots.txt), go-gu.ru (403), www.hodaigi.jp (robots.txt sends on to hodaigi.jp, whose own robots.txt is open).
 

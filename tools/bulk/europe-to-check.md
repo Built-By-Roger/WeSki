@@ -12,7 +12,7 @@ current map or run list. A mountain that is only named in a list of claims, or h
 
 Of the first 146: **87** are done, **18** could only be done in part, **40** are not possible, **1** waits for the owner, **0** are still to do.
 
-Of the 304 after them: **233** are done, **14** could only be done in part, **3** are not possible, **54** are still to do.
+Of the 304 after them: **239** are done, **20** could only be done in part, **22** are not possible, **23** are still to do.
 
 2026-12-27: Serre-Chevalier moved from the full checks to this list, because the map it was compared with is on a host closed to programs.
 
@@ -202,8 +202,8 @@ This file is the reference: a mountain gets its result in the last column.
 | 164 | Bürchen - Törbel (`burchen-torbel`) | Valais, Switzerland | 31 | 7 |  | done 2026-12-26, `full-checks-zh.md` |
 | 165 | Queyras - Molines/Saint-Véran (`queyras-molines-saint-veran`) | Hautes-Alpes, France | 30 | 13 |  | done 2026-12-26, `full-checks-zi.md` |
 | 166 | Reiteralm (`reiteralm`) | Salzburg, Austria | 30 | 13 |  | done 2026-12-26, `full-checks-zh.md` |
-| 167 | Bergbahnen Disentis (`bergbahnen-disentis`) | Graubunden, Switzerland | 30 | 12 |  |  |
-| 168 | Skigebiet Diedamskopf (`diedamskopf`) | Vorarlberg, Austria | 30 | 10 |  |  |
+| 167 | Bergbahnen Disentis (`bergbahnen-disentis`) | Graubunden, Switzerland | 30 | 12 |  | not possible: its site's robots.txt closes the map |
+| 168 | Skigebiet Diedamskopf (`diedamskopf`) | Vorarlberg, Austria | 30 | 10 |  | not possible: its map is by Intermaps, which we do not use; no open official map or list with levels found |
 | 169 | Oppdal Skisenter (`oppdal-skisenter`) | Trøndelag, Norway | 29 | 15 |  | done 2026-12-26, `full-checks-zh.md` |
 | 170 | Scuol Motta Naluns (`scuol-motta-naluns`) | Graubunden, Switzerland | 29 | 13 |  | done 2026-12-26, `full-checks-zh.md` |
 | 171 | Vemdalsskalet (`vemdalsskalet`) | Jamtland, Sweden | 29 | 13 |  | done 2026-12-26, `full-checks-zh.md` |
@@ -220,13 +220,13 @@ This file is the reference: a mountain gets its result in the last column.
 | 182 | Roc d'Enfer (`roc-d-enfer`) | Haute-Savoie, France | 26 | 16 |  | done 2026-12-26, `full-checks-zi.md` |
 | 183 | Corvatsch-Furtschellas (`corvatsch-furtschellas`) | Graubunden, Switzerland | 26 | 15 |  | done 2026-12-26, `full-checks-zi.md` |
 | 184 | Les Karellis (`les-karellis`) | Savoie, France | 26 | 14 |  | done 2026-12-26, `full-checks-zj.md` |
-| 185 | Zauchensee-Flachauwinkl (`zauchensee-flachauwinkl`) | Salzburg, Austria | 26 | 14 |  |  |
+| 185 | Zauchensee-Flachauwinkl (`zauchensee-flachauwinkl`) | Salzburg, Austria | 26 | 14 |  | partly 2026-12-27, `full-checks-zza.md` |
 | 186 | Ordino-Arcalis (`ordino-arcalis`) | Ordino, Andorra | 26 | 11 |  | done 2026-12-26, `full-checks-zi.md` |
 | 187 | Glencoe Mountain (`glencoe-mountain`) | Highland, GB | 26 | 9 |  | done 2026-12-26, `full-checks-zi.md` |
 | 188 | Hovden Alpinsenter (`hovden-alpinsenter`) | Agder, Norway | 26 | 9 |  | done 2026-12-26, `full-checks-zi.md` |
-| 189 | Gargellen (`gargellen`) | Vorarlberg, Austria | 26 | 8 |  |  |
+| 189 | Gargellen (`gargellen`) | Vorarlberg, Austria | 26 | 8 |  | partly 2026-12-27, `full-checks-zza.md` |
 | 190 | Espace Cambre d'Aze (`espace-cambre-d-aze`) | Pyrénées-Orientales, France | 25 | 15 |  | done 2026-12-26, `full-checks-zj.md` |
-| 191 | Aussois (`aussois`) | Savoie, France | 25 | 10 |  |  |
+| 191 | Aussois (`aussois`) | Savoie, France | 25 | 10 |  | not possible: its own site refuses programs or cannot be reached |
 | 192 | Ski Area Alpe Lusia (`alpe-lusia`) | Trento, Italy | 25 | 9 |  | done 2026-12-26, `full-checks-zj.md` |
 | 193 | Chabanon (`chabanon`) | Alpes-de-Haute-Provence, France | 24 | 12 |  | done 2026-12-26, `full-checks-zo.md` |
 | 194 | Pralognan-la-Vanoise (`pralognan-la-vanoise`) | Savoie, France | 24 | 12 |  |  |
@@ -234,12 +234,12 @@ This file is the reference: a mountain gets its result in the last column.
 | 196 | Goldeck (`goldeck`) | Carinthia, Austria | 24 | 8 |  | done 2026-12-26, `full-checks-zj.md` |
 | 197 | Ehrwalder Alm (`ehrwalder-alm`) | Tyrol, Austria | 24 | 6 |  | done 2026-12-26, `full-checks-zj.md` |
 | 198 | Björkliden (`bjorkliden`) | Norrbotten, Sweden | 24 | 5 |  | done 2026-12-26, `full-checks-zj.md` |
-| 199 | Thollon-les-Mémises (`thollon-les-memises`) | Haute-Savoie, France | 23 | 16 |  |  |
-| 200 | Sonnenkopf (`sonnenkopf`) | Vorarlberg, Austria | 23 | 12 |  |  |
+| 199 | Thollon-les-Mémises (`thollon-les-memises`) | Haute-Savoie, France | 23 | 16 |  | not possible: its own site refuses programs or cannot be reached |
+| 200 | Sonnenkopf (`sonnenkopf`) | Vorarlberg, Austria | 23 | 12 |  | partly 2026-12-27, `full-checks-zza.md` |
 | 201 | Brentonico (`brentonico`) | Trento, Italy | 23 | 11 |  |  |
 | 202 | Aillon-Margériaz (`aillon-margeriaz`) | Savoie, France | 23 | 10 |  | done 2026-12-26, `full-checks-zk.md` |
 | 203 | Lachtal (`lachtal`) | Styria, Austria | 23 | 10 |  | done 2026-12-26, `full-checks-zj.md` |
-| 204 | Storlien (`storlien`) | Jamtland, Sweden | 23 | 9 |  |  |
+| 204 | Storlien (`storlien`) | Jamtland, Sweden | 23 | 9 |  | not possible: its own site refuses programs or cannot be reached |
 | 205 | Estació d'esquí de Port-Ainé (`estacio-d-esqui-de-port-aine`) | Lleida, Spain | 23 | 8 |  | done 2026-12-26, `full-checks-zj.md` |
 | 206 | Skiarea San Domenico (`skiarea-san-domenico`) | Verbano-Cusio-Ossola, Italy | 23 | 7 |  | done 2026-12-26, `full-checks-zj.md` |
 | 207 | Klövsjö / Storhogna (`klovsjo-storhogna`) | Jamtland, Sweden | 22 | 17 |  | done 2026-12-26, `full-checks-zk.md` |
@@ -252,7 +252,7 @@ This file is the reference: a mountain gets its result in the last column.
 | 214 | Brixen Plose - Plose di Bressanone, Brixen Plose, Plose di Bressanone (`brixen-plose-plose-di-bressanone-brixen`) | Bolzano/Bozen, Italy | 22 | 8 |  | done 2026-12-26, `full-checks-zk.md` |
 | 215 | L'Audibergue (`l-audibergue`) | Alpes-Maritimes, France | 22 | 7 |  |  |
 | 216 | Espot (`espot`) | Lleida, Spain | 22 | 6 |  | done 2026-12-26, `full-checks-zk.md` |
-| 217 | Feldberg (`feldberg`) | Baden-Württemberg, Germany | 21 | 20 |  |  |
+| 217 | Feldberg (`feldberg`) | Baden-Württemberg, Germany | 21 | 20 |  | partly 2026-12-27, `full-checks-zza.md` |
 | 218 | Gérardmer (`gerardmer`) | Vosges, France | 21 | 18 |  | partly 2026-12-27, `full-checks-zz.md` |
 | 219 | Buffaure - Ciampac (`buffaure-ciampac`) | Trento, Italy | 21 | 13 |  | done 2026-12-26, `full-checks-zl.md` |
 | 220 | Krvavec (`krvavec`) | Upper Carniola, Slovenia | 21 | 13 |  |  |
@@ -264,7 +264,7 @@ This file is the reference: a mountain gets its result in the last column.
 | 226 | Station du Col de Rousset (`du-col-de-rousset`) | Drôme, France | 21 | 9 |  | partly 2026-12-26, `full-checks-zl.md` |
 | 227 | Hochzeiger (`hochzeiger`) | Tyrol, Austria | 21 | 9 |  | done 2026-12-26, `full-checks-zk.md` |
 | 228 | Le Semnoz (`le-semnoz`) | Haute-Savoie, France | 21 | 9 |  | done 2026-12-26, `full-checks-zk.md` |
-| 229 | Leukerbad (Torrent) (`leukerbad-torrent`) | Valais, Switzerland | 21 | 8 |  |  |
+| 229 | Leukerbad (Torrent) (`leukerbad-torrent`) | Valais, Switzerland | 21 | 8 |  | not possible: its own site refuses programs or cannot be reached |
 | 230 | Queyras - Haut-Guil (Abriès) (`queyras-haut-guil-abries`) | Hautes-Alpes, France | 21 | 8 |  | done 2026-12-26, `full-checks-zn.md` |
 | 231 | Monte Pora (`monte-pora`) | Bergamo, Italy | 21 | 7 |  | partly 2026-12-27, `full-checks-zz.md` |
 | 232 | Skigebiet Hinterstoder (`hinterstoder`) | Upper Austria, Austria | 20 | 19 |  | done 2026-12-26, `full-checks-zl.md` |
@@ -276,7 +276,7 @@ This file is the reference: a mountain gets its result in the last column.
 | 238 | Trillevallen (`trillevallen`) | Jamtland, Sweden | 20 | 9 |  | done 2026-12-26, `full-checks-zk.md` |
 | 239 | Airolo Pesciüm (`airolo-pescium`) | Ticino, Switzerland | 20 | 8 |  | done 2026-12-26, `full-checks-zk.md` |
 | 240 | Bergeralm (`bergeralm`) | Tyrol, Austria | 20 | 7 |  | done 2026-12-26, `full-checks-zl.md` |
-| 241 | Pelvoux-Vallouise (`pelvoux-vallouise`) | Hautes-Alpes, France | 20 | 7 |  |  |
+| 241 | Pelvoux-Vallouise (`pelvoux-vallouise`) | Hautes-Alpes, France | 20 | 7 |  | not possible: its own site refuses programs or cannot be reached |
 | 242 | Ski Center Lavarone (`center-lavarone`) | Trento, Italy | 19 | 16 |  | done 2026-12-26, `full-checks-zl.md` |
 | 243 | OC Bjelašnica ZOI '84 (`oc-bjelasnica-zoi-84`) | Sarajevo, BA | 19 | 9 |  | done 2026-12-26, `full-checks-zm.md` |
 | 244 | Alpe Cermis (`alpe-cermis`) | Trento, Italy | 19 | 8 |  | done 2026-12-26, `full-checks-zl.md` |
@@ -284,7 +284,7 @@ This file is the reference: a mountain gets its result in the last column.
 | 246 | Champorcher (`champorcher`) | Valle D'Aosta, Italy | 19 | 7 |  |  |
 | 247 | Björnrike (`bjornrike`) | Jamtland, Sweden | 18 | 15 |  | done 2026-12-26, `full-checks-zl.md` |
 | 248 | Kasberg Grünau - Almtal (`kasberg-grunau-almtal`) | Upper Austria, Austria | 18 | 13 |  | done 2026-12-26, `full-checks-zl.md` |
-| 249 | Lermoos Grubigstein (`lermoos-grubigstein`) | Tyrol, Austria | 18 | 10 |  |  |
+| 249 | Lermoos Grubigstein (`lermoos-grubigstein`) | Tyrol, Austria | 18 | 10 |  | done 2026-12-27, `full-checks-zza.md` |
 | 250 | Shuttleberg Flachauwinkl-Kleinarl (`shuttleberg-flachauwinkl-kleinarl`) | Salzburg, Austria | 18 | 9 |  | done 2026-12-26, `full-checks-zl.md` |
 | 251 | Buchensteinwand (Pillersee) (`buchensteinwand-pillersee`) | Tyrol, Austria | 18 | 8 |  | done 2026-12-26, `full-checks-zm.md` |
 | 252 | Ovronnaz (`ovronnaz`) | Valais, Switzerland | 18 | 7 |  |  |
@@ -312,8 +312,8 @@ This file is the reference: a mountain gets its result in the last column.
 | 274 | Mijanès-Donezan (`mijanes-donezan`) | Ariège, France | 15 | 5 |  | done 2026-12-26, `full-checks-zn.md` |
 | 275 | Borgafjällbackarna (`borgafjallbackarna`) | Vasterbotten County, Sweden | 15 | 3 |  | done 2026-12-26, `full-checks-zn.md` |
 | 276 | Madrisa (`madrisa`) | Graubunden, Switzerland | 14 | 12 |  | done 2026-12-26, `full-checks-zn.md` |
-| 277 | Font d'Urle Chaud Clapier (`font-d-urle-chaud-clapier`) | Drôme, France | 14 | 11 |  |  |
-| 278 | Forni di Sopra (`forni-di-sopra`) | Udine, Italy | 14 | 10 |  |  |
+| 277 | Font d'Urle Chaud Clapier (`font-d-urle-chaud-clapier`) | Drôme, France | 14 | 11 |  | partly 2026-12-27, `full-checks-zza.md` |
+| 278 | Forni di Sopra (`forni-di-sopra`) | Udine, Italy | 14 | 10 |  | not possible: its own site refuses programs or cannot be reached |
 | 279 | Geilo (`geilo-viken-5acf20`) | Viken, Norway | 14 | 9 |  | done 2026-12-26, `full-checks-zn.md` |
 | 280 | Réallon (`reallon`) | Hautes-Alpes, France | 14 | 6 |  | done 2026-12-26, `full-checks-zn.md` |
 | 281 | Fanningberg (`fanningberg`) | Salzburg, Austria | 14 | 5 |  | done 2026-12-26, `full-checks-zn.md` |
@@ -321,25 +321,25 @@ This file is the reference: a mountain gets its result in the last column.
 | 283 | Scopello / Alpe di Mera (`scopello-alpe-di-mera`) | Vercelli, Italy | 14 | 5 |  | done 2026-12-26, `full-checks-zo.md` |
 | 284 | Skiareál Benecko (`skiareal-benecko`) | Liberec, Czechia | 13 | 13 |  | done 2026-12-26, `full-checks-zo.md` |
 | 285 | Les Monts d'Olmes (`les-monts-d-olmes`) | Ariège, France | 13 | 12 |  | done 2026-12-26, `full-checks-zo.md` |
-| 286 | Raurisertal (`raurisertal`) | Salzburg, Austria | 13 | 12 |  |  |
+| 286 | Raurisertal (`raurisertal`) | Salzburg, Austria | 13 | 12 |  | done 2026-12-27, `full-checks-zza.md` |
 | 287 | Cima Piazzi – San Colombano (`cima-piazzi-san-colombano`) | Sondrio, Italy | 13 | 10 |  | done 2026-12-26, `full-checks-zo.md` |
 | 288 | Domobianca (`domobianca`) | Verbano-Cusio-Ossola, Italy | 13 | 10 |  | done 2026-12-26, `full-checks-zo.md` |
 | 289 | Domaine Skiable Saint-Léger-Les-Mélèzes (`saint-leger-les-melezes`) | Hautes-Alpes, France | 13 | 10 |  | done 2026-12-26, `full-checks-zo.md` |
-| 290 | Malbun (`malbun`) | Liechtenstein, Liechtenstein | 13 | 8 |  |  |
+| 290 | Malbun (`malbun`) | Liechtenstein, Liechtenstein | 13 | 8 |  | not possible: its map is by Intermaps, which we do not use; no open official map or list with levels found |
 | 291 | Saas Grund (`saas-grund`) | Valais, Switzerland | 13 | 6 |  | done 2026-12-26, `full-checks-zy.md` |
 | 292 | Ål skisenter (`al-skisenter`) | Viken, Norway | 13 | 5 |  |  |
-| 293 | Dombay (`dombay`) | Karachay-Cherkess, RU | 12 | 13 |  |  |
-| 294 | Pamporovo (`pamporovo`) | Smolyan, BG | 12 | 13 |  |  |
+| 293 | Dombay (`dombay`) | Karachay-Cherkess, RU | 12 | 13 |  | not possible: its own site refuses programs or cannot be reached |
+| 294 | Pamporovo (`pamporovo`) | Smolyan, BG | 12 | 13 |  | done 2026-12-27, `full-checks-zza.md` |
 | 295 | Skigebiet Söllereck (`sollereck`) | Bavaria, Germany | 12 | 11 |  | done 2026-12-27, `full-checks-zz.md` |
 | 296 | Filzmoos-Neuberg (`filzmoos-neuberg`) | Salzburg, Austria | 12 | 7 |  | done 2026-12-26, `full-checks-zo.md` |
-| 297 | Khabarskoye (`resort-nizhny-novgorod`) | Nizhny Novgorod, RU | 12 | 7 |  |  |
+| 297 | Khabarskoye (`resort-nizhny-novgorod`) | Nizhny Novgorod, RU | 12 | 7 |  | not possible: its own site refuses programs or cannot be reached |
 | 298 | Pejo 3000 (`pejo-3000`) | Trento, Italy | 12 | 6 |  | done 2026-12-27, `full-checks-zz.md` |
 | 299 | Lagorai (`lagorai`) | Trento, Italy | 12 | 5 |  | done 2026-12-26, `full-checks-zo.md` |
 | 300 | Riihivuori (`riihivuori`) | Central Finland, Finland | 12 | 5 |  | done 2026-12-26, `full-checks-zo.md` |
 | 301 | Cari (`cari`) | Ticino, Switzerland | 12 | 4 |  | done 2026-12-27, `full-checks-zz.md` |
 | 302 | Rosskopf (`rosskopf`) | Bolzano/Bozen, Italy | 12 | 4 |  | done 2026-12-26, `full-checks-zo.md` |
 | 303 | Sörenberg (`sorenberg`) | Obwalden, Switzerland | 11 | 17 |  | done 2026-12-26, `full-checks-zy.md` |
-| 304 | Schwärzenlifte Eschach (`schwarzenlifte-eschach`) | Bavaria, Germany | 11 | 14 |  |  |
+| 304 | Schwärzenlifte Eschach (`schwarzenlifte-eschach`) | Bavaria, Germany | 11 | 14 |  | not possible: its pictures stand on a host closed to programs |
 | 305 | Feuerkogel (`feuerkogel`) | Upper Austria, Austria | 11 | 9 |  | partly 2026-12-27, `full-checks-zz.md` |
 | 306 | Vassfjellet skisenter (`vassfjellet-skisenter`) | Trøndelag, Norway | 11 | 9 |  | done 2026-12-26, `full-checks-zo.md` |
 | 307 | Estació de muntanya Vall de Núria (`estacio-de-muntanya-vall-de-nuria`) | Girona, Spain | 11 | 7 |  | done 2026-12-26, `full-checks-zp.md` |
@@ -351,7 +351,7 @@ This file is the reference: a mountain gets its result in the last column.
 | 313 | Sorochany (`sorochany`) | Moscow Oblast, RU | 11 | 5 |  | done 2026-12-26, `full-checks-zp.md` |
 | 314 | Verena 2000 (`verena-2000`) | Vicenza, Italy | 11 | 5 |  | partly 2026-12-26, `full-checks-zp.md` |
 | 315 | Niederau (Wildschönau) (`niederau-wildschonau`) | Tyrol, Austria | 10 | 11 |  | partly 2026-12-26, `full-checks-zp.md` |
-| 316 | Spieljoch - Fügen (`spieljoch-fugen`) | Tyrol, Austria | 10 | 11 |  |  |
+| 316 | Spieljoch - Fügen (`spieljoch-fugen`) | Tyrol, Austria | 10 | 11 |  | not possible: its map is by Intermaps, which we do not use; no open official map or list with levels found |
 | 317 | Skigebiet Spitzingsee - Tegernsee (`spitzingsee-tegernsee`) | Bavaria, Germany | 10 | 11 |  | partly 2026-12-26, `full-checks-zp.md` |
 | 318 | Isaberg (Hestra) (`isaberg-hestra`) | Jonkoping, Sweden | 10 | 7 |  | done 2026-12-26, `full-checks-zp.md` |
 | 319 | Glungezer (`glungezer`) | Tyrol, Austria | 10 | 6 |  | not possible: its site refuses us (robots.txt), 2026-12-26 |
@@ -369,7 +369,7 @@ This file is the reference: a mountain gets its result in the last column.
 | 331 | Martinské Hole (`martinske-hole-zilina-065bb4`) | Zilina, Slovakia | 9 | 6 |  | done 2026-12-26, `full-checks-zq.md` |
 | 332 | Marmolada (`marmolada`) | Belluno, Italy | 9 | 5 |  | done 2026-12-27, `full-checks-zz.md` |
 | 333 | Paseky nad Jizerou (`paseky-nad-jizerou`) | Liberec, Czechia | 9 | 5 |  | done 2026-12-26, `full-checks-zq.md` |
-| 334 | Brandnertal – Brand/​Bürserberg (`brandnertal-brand-burserberg`) | Vorarlberg, Austria | 8 | 12 |  |  |
+| 334 | Brandnertal – Brand/​Bürserberg (`brandnertal-brand-burserberg`) | Vorarlberg, Austria | 8 | 12 |  | done 2026-12-27, `full-checks-zza.md` |
 | 335 | Kappl (`kappl`) | Tyrol, Austria | 8 | 12 |  | partly 2026-12-27, `full-checks-zz.md` |
 | 336 | Bachledova dolina (`bachledova-dolina`) | Presov, Slovakia | 8 | 11 |  | done 2026-12-26, `full-checks-zq.md` |
 | 337 | Liepkalnis, Lipówka (`liepkalnis-lipowka`) | Vilnius, LT | 8 | 10 |  | done 2026-12-26, `full-checks-zq.md` |
@@ -378,7 +378,7 @@ This file is the reference: a mountain gets its result in the last column.
 | 340 | Chamois (`chamois`) | Valle D'Aosta, Italy | 8 | 7 |  | done 2026-12-27, `full-checks-zz.md` |
 | 341 | Les Pléiades (`les-pleiades`) | Vaud, Switzerland | 8 | 7 |  | done 2026-12-26, `full-checks-zr.md` |
 | 342 | Didveli (`didveli`) | Samtskhe-Javakheti, GE | 8 | 6 |  | done 2026-12-26, `full-checks-zr.md` |
-| 343 | Hörnerbahn Bolsterlang (`hornerbahn-bolsterlang`) | Bavaria, Germany | 8 | 6 |  |  |
+| 343 | Hörnerbahn Bolsterlang (`hornerbahn-bolsterlang`) | Bavaria, Germany | 8 | 6 |  | not possible: only a copy on skimap.org is known; no open official map found by a search, 2026-12-27 |
 | 344 | Skigebiet Schetteregg (`schetteregg`) | Vorarlberg, Austria | 8 | 6 |  | done 2026-12-26, `full-checks-zq.md` |
 | 345 | Vigo di Fassa - Ciampedie (`vigo-di-fassa-ciampedie`) | Trento, Italy | 8 | 6 |  | done 2026-12-26, `full-checks-zr.md` |
 | 346 | Goulier-Neige (`goulier-neige`) | Ariège, France | 8 | 5 |  | done 2026-12-26, `full-checks-zr.md` |
@@ -388,7 +388,7 @@ This file is the reference: a mountain gets its result in the last column.
 | 350 | Brusson (`brusson`) | Valle D'Aosta, Italy | 8 | 4 |  | done 2026-12-26, `full-checks-zr.md` |
 | 351 | Wiriehorn (`wiriehorn`) | Bern, Switzerland | 8 | 4 |  | done 2026-12-26, `full-checks-zr.md` |
 | 352 | Czarna Góra (`czarna-gora`) | dolnoslaskie, Poland | 7 | 13 |  | not possible: the site's robots.txt refuses our kind of client, 2026-12-26 |
-| 353 | Zolotaya Dolina (`resort-leningrad`) | Leningrad, RU | 7 | 13 |  |  |
+| 353 | Zolotaya Dolina (`resort-leningrad`) | Leningrad, RU | 7 | 13 |  | not possible: its own site refuses programs or cannot be reached |
 | 354 | Ski&Bike Špičák (`bike-spicak`) | Plzeň, Czechia | 7 | 9 |  | done 2026-12-26, `full-checks-zr.md` |
 | 355 | Les Paccots (`les-paccots`) | Fribourg, Switzerland | 7 | 9 |  | done 2026-12-26, `full-checks-zr.md` |
 | 356 | Muntele Mic (`muntele-mic`) | Caras-Severin, RO | 7 | 8 |  | done 2026-12-26, `full-checks-zr.md` |
@@ -402,11 +402,11 @@ This file is the reference: a mountain gets its result in the last column.
 | 364 | Bílá, Bila (`bila-bila`) | Moravian-Silesian, Czechia | 7 | 4 |  | done 2026-12-26, `full-checks-zs.md` |
 | 365 | Prali (`prali`) | Turin, Italy | 7 | 4 |  | done 2026-12-26, `full-checks-zs.md` |
 | 366 | Auronzo (`auronzo`) | Belluno, Italy | 7 | 3 |  | done 2026-12-26, `full-checks-zs.md` |
-| 367 | Graukogel (`graukogel`) | Salzburg, Austria | 7 | 3 |  |  |
+| 367 | Graukogel (`graukogel`) | Salzburg, Austria | 7 | 3 |  | not possible: closed |
 | 368 | Meiringen - Hasliberg (`meiringen-hasliberg`) | Bern, Switzerland | 6 | 16 |  |  |
 | 369 | Ancelle (`ancelle`) | Hautes-Alpes, France | 6 | 14 |  | done 2026-12-26, `full-checks-zs.md` |
 | 370 | Skiarena Steibis (`skiarena-steibis`) | Bavaria, Germany | 6 | 14 |  | done 2026-12-26, `full-checks-zs.md` |
-| 371 | Bláfjöll (`blafjoll`) | South, IS | 6 | 13 |  |  |
+| 371 | Bláfjöll (`blafjoll`) | South, IS | 6 | 13 |  | done 2026-12-27, `full-checks-zza.md` |
 | 372 | Brunni-Holzegg-Rotenflue (`brunni-holzegg-rotenflue`) | Schwyz, Switzerland | 6 | 9 |  |  |
 | 373 | Valčianska dolina (`valcianska-dolina`) | Zilina, Slovakia | 6 | 7 |  | done 2026-12-26, `full-checks-zs.md` |
 | 374 | Deštné v Orlických horách (`destne-v-orlickych-horach`) | dolnoslaskie, Czechia | 6 | 6 |  | done 2026-12-26, `full-checks-zs.md` |
@@ -423,16 +423,16 @@ This file is the reference: a mountain gets its result in the last column.
 | 385 | Skiareál Horní Domky - Lysá Hora (`skiareal-horni-domky-lysa-hora`) | Liberec, Czechia | 5 | 8 |  | done 2026-12-26, `full-checks-zt.md` |
 | 386 | Biberwier - Marienberg (`biberwier-marienberg`) | Tyrol, Austria | 5 | 6 |  | done 2026-12-26, `full-checks-zt.md` |
 | 387 | Gerlosstein / Hainzenberg (`gerlosstein-hainzenberg`) | Tyrol, Austria | 5 | 6 |  | done 2026-12-26, `full-checks-zu.md` |
-| 388 | Alpe Devero (`alpe-devero`) | Verbano-Cusio-Ossola, Italy | 5 | 5 |  |  |
+| 388 | Alpe Devero (`alpe-devero`) | Verbano-Cusio-Ossola, Italy | 5 | 5 |  | not possible: only a copy on skimap.org is known; no open official map found by a search, 2026-12-27 |
 | 389 | Kiental (`kiental`) | Bern, Switzerland | 5 | 2 |  | done 2026-12-26, `full-checks-zt.md` |
 | 390 | Galtür (`galtur`) | Tyrol, Austria | 4 | 9 |  | done 2026-12-26, `full-checks-zu.md` |
 | 391 | Karpacz Ski Arena (`karpacz-arena`) | dolnoslaskie, Poland | 4 | 9 |  | done 2026-12-26, `full-checks-zu.md` |
 | 392 | Ski Juwel - Reith im Alpbachtal (`juwel-reith-im-alpbachtal`) | Tyrol, Austria | 4 | 5 |  | partly 2026-12-26, `full-checks-zu.md` |
 | 393 | Pelion Agriolefkes Ski Centre (`pelion-agriolefkes-centre`) | Thessaly, GR | 4 | 5 |  | done 2026-12-26, `full-checks-zu.md` |
 | 394 | Závažná Poruba - Opalisko (`zavazna-poruba-opalisko`) | Zilina, Slovakia | 4 | 5 |  | done 2026-12-26, `full-checks-zt.md` |
-| 395 | San Bernadino - Pian Cales (`san-bernadino-pian-cales`) | Graubunden, Switzerland | 4 | 4 |  |  |
+| 395 | San Bernadino - Pian Cales (`san-bernadino-pian-cales`) | Graubunden, Switzerland | 4 | 4 |  | not possible: its own site refuses programs or cannot be reached |
 | 396 | Sjusjøen Skisenter (`sjusjen-skisenter`) | Innlandet, Norway | 4 | 4 |  | done 2026-12-26, `full-checks-zu.md` |
-| 397 | Vent (`vent`) | Tyrol, Austria | 4 | 4 |  |  |
+| 397 | Vent (`vent`) | Tyrol, Austria | 4 | 4 |  | partly 2026-12-27, `full-checks-zza.md` |
 | 398 | Monte Popolo - Eben im Pongau (`monte-popolo-eben-im-pongau`) | Salzburg, Austria | 4 | 3 |  | done 2026-12-26, `full-checks-zu.md` |
 | 399 | Kranjska Gora (`kranjska-gora`) | Upper Carniola, Slovenia | 3 | 15 |  | done 2026-12-26, `full-checks-zu.md` |
 | 400 | Krasnoye Ozero (`krasnoye-ozero`) | Leningrad, RU | 3 | 7 |  | done 2026-12-26, `full-checks-zu.md` |
@@ -444,9 +444,9 @@ This file is the reference: a mountain gets its result in the last column.
 | 406 | Kaimaktsalan (`kaimaktsalan`) | Central Macedonia, GR | 2 | 6 |  | done 2026-12-26, `full-checks-zv.md` |
 | 407 | Skiareál Strážné (`skiareal-strazne`) | Hradec Králové, Czechia | 2 | 6 |  | done 2026-12-26, `full-checks-zu.md` |
 | 408 | Grächen (`grachen`) | Valais, Switzerland | 1 | 15 |  | done 2026-12-26, `full-checks-zw.md` |
-| 409 | Hochkössen - Unterberghorn (`hochkossen-unterberghorn`) | Tyrol, Austria | 1 | 9 |  |  |
+| 409 | Hochkössen - Unterberghorn (`hochkossen-unterberghorn`) | Tyrol, Austria | 1 | 9 |  | done 2026-12-27, `full-checks-zza.md` |
 | 410 | Laye (`laye`) | Hautes-Alpes, France | 1 | 7 |  | done 2026-12-26, `full-checks-zv.md` |
-| 411 | Røldal Skisenter (`rldal-skisenter`) | Vestland, Norway | 1 | 6 |  |  |
+| 411 | Røldal Skisenter (`rldal-skisenter`) | Vestland, Norway | 1 | 6 |  | not possible: its own site refuses programs or cannot be reached (it answered 429, too many requests: look again) |
 | 412 | Wispile – Gstaad (`wispile-gstaad`) | Bern, Switzerland | 1 | 5 |  | done 2026-12-26, `full-checks-zx.md` |
 | 413 | Hohwald Beatenberg (`hohwald-beatenberg`) | Bern, Switzerland | 1 | 3 |  | done 2026-12-26, `full-checks-zv.md` |
 | 414 | Kristberg-Silbertal (`kristberg-silbertal`) | Vorarlberg, Austria | 1 | 3 |  |  |
