@@ -451,3 +451,6 @@ Only lists or text: Pralognan (www.pralognan.com, PDFs closed), Sulden (seilbahn
 
 **Rest of the world, third group (`full-checks-world-3.md`, 2026-12-27): open, maps and lists read:** Los Puquios (puquios.com.ar), Takahata (www.takahata-ski.net), Biwako Valley (www.biwako-valley.com), Blanche Takayama (blanche-ski.com), Kawaba (www.kawaba.co.jp), Sumikawa (www.zao-sumikawa.jp), Asarigawa (asari-ski.com), Minakami Kogen (www.minakami-ski.jp), Hirugano (www.hiruganokogen.com).
 Closed: www.elysian.co.kr (a web page instead of robots.txt), www.princehotels.co.jp (Karuizawa). Cuiyunshan: no site of its own known.
+
+**Rest of the world, seventh group (`full-checks-world-7.md`, 2026-12-27): open, maps or lists read:** Sugadaira (sugadaira-snowresort.com, pinebeak.jp), Las Araucarias (skiaraucarias.cl), Vivaldi Park (www.sonohotelsresorts.com), Shiroishi (www.nposki.com), Mount Dobson (mtdobson.co.nz), Iwatake (iwatake-mountain-resort.com), Kurumayama (winter.kurumayama-skypark.com). Only a list: Jundushan (www.bjski.com.cn, a few folders closed).
+Closed: www.lottehotel.com (Arai, 403). Not answering: dolina.su and www.dolina.su.
