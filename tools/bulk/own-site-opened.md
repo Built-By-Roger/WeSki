@@ -457,3 +457,6 @@ Not read: fujimipanorama.com (our tool stops at the redirect of its robots.txt),
 
 **Rest of the world, fifth group (`full-checks-world-5.md`, 2026-12-27): open, maps and lists read:** IOX-AROSA (iox-arosa.jp), Shiga Kogen (shigakogen.co.jp, the map of 2026-27), Katashina (katashinakogen.co.jp), Okutadami (www.okutadami.co.jp), Osa (osaski.co.jp), Yawata (yawata191.com), Altay Alps (alps.altay.kz). Jiigatake (jiigatake.com): open, but its map stands in a frame of another company, not read. Minami Furano: the town's page has no courses and no map.
 Not read: Hida Nagareha (our tool stops at the redirect of its robots.txt).
+
+**Rest of the world, sixth group (`full-checks-world-6.md`, 2026-12-27): open, maps and lists read:** Royal Hill (royalhill.co.jp), Greenpia Onuma (www.gp-onuma.com), Snowcruse ONZE (onze.jp), Mount Cheeseman (www.mtcheeseman.co.nz), Manganui (www.skitaranaki.co.nz), Mount Racey (yubari-resort.co.jp), Oguna Hotaka (k-hotaka.jp), Okushiga (okushigakogenresort.com), Roundhill (www.roundhill.co.nz), Takasu (www.takasu.gr.jp).
+Not read: Nomugitoge and Gorny Vozdukh (robots.txt does not answer).

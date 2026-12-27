@@ -84,23 +84,23 @@ This file is the reference: a mountain gets its result in the last column. To be
 | 58 | Osa (`osa`) | Hiroshima Prefecture, Japan | 0 | 5 | part of its levels read 2026-12-24 | done 2026-12-27, `full-checks-world-5.md` |
 | 59 | Yawata Highland 191 (`191-yawata-highland-191`) | Hiroshima Prefecture, Japan | 0 | 4 | part of its levels read 2026-12-24 | done 2026-12-27, `full-checks-world-5.md` |
 | 60 | Altay Alps (`altay-alps`) | Shyghys Qazaqstan, KZ | 0 | 4 | part of its levels read 2026-12-24 | done 2026-12-27, `full-checks-world-5.md` |
-| 61 | Shinshu-Matsumoto Nomugitoge (`shinshu-matsumoto-nomugitoge`) | Nagano Prefecture, Japan | 0 | 4 | its site answers again, not read yet |  |
-| 62 | Shirakabako Royal Hill (`shirakabako-royal-hill`) | Nagano Prefecture, Japan | 0 | 3 | part of its levels read 2026-12-24 |  |
-| 63 | Greenpia Onuma (`greenpia-onuma`) | Hokkaido Prefecture, Japan | 0 | 2 | part of its levels read 2026-12-24 |  |
-| 64 | Snowcruse ONZE (`snowcruse-onze`) | Hokkaido Prefecture, Japan | 0 | 2 | part of its levels read 2026-12-24 |  |
+| 61 | Shinshu-Matsumoto Nomugitoge (`shinshu-matsumoto-nomugitoge`) | Nagano Prefecture, Japan | 0 | 4 | its site answers again, not read yet | not read 2026-12-27: its robots.txt does not answer, `full-checks-world-6.md` |
+| 62 | Shirakabako Royal Hill (`shirakabako-royal-hill`) | Nagano Prefecture, Japan | 0 | 3 | part of its levels read 2026-12-24 | done 2026-12-27, `full-checks-world-6.md` |
+| 63 | Greenpia Onuma (`greenpia-onuma`) | Hokkaido Prefecture, Japan | 0 | 2 | part of its levels read 2026-12-24 | done 2026-12-27, `full-checks-world-6.md` |
+| 64 | Snowcruse ONZE (`snowcruse-onze`) | Hokkaido Prefecture, Japan | 0 | 2 | part of its levels read 2026-12-24 | done 2026-12-27, `full-checks-world-6.md` |
 
 ## After them (56)
 
 | # | Mountain | Region | Runs | Lifts | Note | Result |
 | --- | --- | --- | --- | --- | --- | --- |
-| 65 | Mount Cheeseman (`mount-cheeseman`) | Canterbury Region, New Zealand | 19 | 3 |  |  |
-| 66 | Manganui (`manganui`) | Taranaki Region, New Zealand | 16 | 4 |  |  |
-| 67 | Gorny Vozdukh Mountain Air (`gorny-vozdukh-mountain-air`) | Sakhalin, RU | 15 | 6 |  |  |
-| 68 | Mount Racey (`mount-racey`) | Hokkaido Prefecture, Japan | 15 | 3 |  |  |
-| 69 | Oguna Hotaka (`oguna-hotaka`) | Gunma Prefecture, Japan | 14 | 6 |  |  |
-| 70 | Shiga Kogen Okushiga Kogen (`shiga-kogen-okushiga-kogen`) | Nagano Prefecture, Japan | 13 | 6 |  |  |
-| 71 | Roundhill Ski Field (`roundhill-field`) | Canterbury Region, New Zealand | 13 | 4 |  |  |
-| 72 | Takasu Snow Park (`takasu-snow-park`) | Gifu Prefecture, Japan | 13 | 4 |  |  |
+| 65 | Mount Cheeseman (`mount-cheeseman`) | Canterbury Region, New Zealand | 19 | 3 |  | done 2026-12-27, `full-checks-world-6.md` |
+| 66 | Manganui (`manganui`) | Taranaki Region, New Zealand | 16 | 4 |  | done 2026-12-27, `full-checks-world-6.md` |
+| 67 | Gorny Vozdukh Mountain Air (`gorny-vozdukh-mountain-air`) | Sakhalin, RU | 15 | 6 |  | not read 2026-12-27: its robots.txt does not answer, `full-checks-world-6.md` |
+| 68 | Mount Racey (`mount-racey`) | Hokkaido Prefecture, Japan | 15 | 3 |  | done 2026-12-27, `full-checks-world-6.md` |
+| 69 | Oguna Hotaka (`oguna-hotaka`) | Gunma Prefecture, Japan | 14 | 6 |  | done 2026-12-27, `full-checks-world-6.md` |
+| 70 | Shiga Kogen Okushiga Kogen (`shiga-kogen-okushiga-kogen`) | Nagano Prefecture, Japan | 13 | 6 |  | done 2026-12-27, `full-checks-world-6.md` |
+| 71 | Roundhill Ski Field (`roundhill-field`) | Canterbury Region, New Zealand | 13 | 4 |  | done 2026-12-27, `full-checks-world-6.md` |
+| 72 | Takasu Snow Park (`takasu-snow-park`) | Gifu Prefecture, Japan | 13 | 4 |  | done 2026-12-27, `full-checks-world-6.md` |
 | 73 | ARAI SNOW RESORT (`arai-snow`) | Niigata Prefecture, Japan | 12 | 5 |  |  |
 | 74 | Sunny Valley) (`solnechnaya-dolina-sunny-valley`) | Chelyabinsk, RU | 11 | 10 |  |  |
 | 75 | Minowa (`minowa`) | Fukushima Prefecture, Japan | 11 | 3 |  | checked in the second Europe list's session (2026-12-27) |

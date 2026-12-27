@@ -37,10 +37,13 @@
  },
  "split_ways": {
   "491843949": [
-   [171.667215, -43.154503],
+   [
+    171.667128,
+    -43.154326
+   ],
    "",
    ""
   ]
  },
- "split_ways_note": "491843949 Shamus' Way: black from the foot of A Basin to where the blue line past Lunch Rock joins it, blue below. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built mount-cheeseman\" after the rebuild."
+ "split_ways_note": "491843949 Shamus' Way: black from the foot of A Basin to where the blue line past Lunch Rock joins it, blue below. The first part is meant to be the upper one: run \"python3 tools/bulk/check_queue.py --built mount-cheeseman\" after the rebuild. 2026-12-27: the cut is on the join with that blue line (491843972), 22 m from the top; the second reader: \"the drawing favours\" that join, at most 36 m lower."
 }

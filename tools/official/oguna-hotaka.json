@@ -1,13 +1,12 @@
 {
- "source": "the course map on k-hotaka.jp/ogna/, read 2026-12-24; robots.txt open",
- "fetched": "2026-12-24",
+ "source": "the resort's own course list and map (https://k-hotaka.jp/ogna/slope-guide/), read 2026-12-27",
+ "fetched": "2026-12-27",
  "scheme": "colour",
  "runs": {
   "第4ゲレンデ": 2,
   "ロマンス連絡コース": 0,
   "トレーニングコース": 3,
-  "スラロームコース": 3,
-  "初心者迂回コース": 0,
+  "スラロームコース": 2,
   "エキスパートコース": 3,
   "ウェーデルンコース": 3,
   "大沢コース": 2,
@@ -16,14 +15,34 @@
   "第6ゲレンデ": 2,
   "第5ゲレンデ": 2,
   "初級者迂回コース": 0,
-  "第1ゲレンデ": 2
+  "第1ゲレンデ": 0
  },
  "way_ratings": {
-  "503122382": 2
+  "503122382": 0,
+  "503122375": 2
  },
- "way_ratings_note": "by name; the other runs agree, or are harder here (スラローム stays black)",
- "unconfirmed": {
-  "503122382": "the resort's map calls it 初級 (easy); kept red as a guess until a second reader confirms the easier rating"
- },
- "runs_note": "by name; the other runs agree, or are harder here (スラローム stays black)."
+ "way_ratings_note": "by name: every run agrees with the list and the map",
+ "runs_note": "by name: every run agrees with the list and the map",
+ "source_check": "2026-12-27: every run compared with the typed list and the map",
+ "second_reading": "2026-12-27: a second AI reader who saw the map and a plain plan of our lines, without our names or levels: every colour sure but the place of ウェーデルン (probable)",
+ "changes": [
+  {
+   "run": "第1ゲレンデ",
+   "way": "503122382",
+   "from": 2,
+   "to": 0,
+   "source": "the resort's own course list and map (https://k-hotaka.jp/ogna/slope-guide/): 初級, green on the map",
+   "date": "2026-12-27",
+   "method": "by name and place, two readings; steepest 30 m 27 degrees"
+  },
+  {
+   "run": "スラロームコース",
+   "way": "503122375",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's own course list and map (https://k-hotaka.jp/ogna/slope-guide/): 中級, red on the map",
+   "date": "2026-12-27",
+   "method": "by name and place, two readings; steepest 30 m 28 degrees"
+  }
+ ]
 }
