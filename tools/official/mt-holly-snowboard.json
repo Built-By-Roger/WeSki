@@ -35,5 +35,8 @@
   "Snowway",
   "White Out"
  ],
- "left_untraced_note": "On the resort's map with no line in the source data."
+ "left_untraced_note": "On the resort's map with no line in the source data.",
+ "kept_harder": {
+  "way 49233059": "2026-12-27: North Face is one level easier on the resort's map, read by eye once; the live level, one step harder, stays until a second clear reading (122 m, steepest 30 m 17 degrees)"
+ }
 }
