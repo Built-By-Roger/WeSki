@@ -136,5 +136,6 @@
    "method": "list and map; the lower end, 20122579309, stays red"
   }
  ],
- "second_source": "Brandnertal winter panorama map 2025-26 (skimap.org map 36856): the same numbers and colours round Glattjoch, Lorenzital and Parpfienz"
+ "second_source": "Brandnertal winter panorama map 2025-26 (skimap.org map 36856): the same numbers and colours round Glattjoch, Lorenzital and Parpfienz",
+ "full_check": "2026-12-27: names, levels, lines and lifts compared with the resort's own leaflet for winter 2026/27 (www.vorarlberg-alpenregion.at, ARB-Bergbahnenfolder-Winter-2026-Panorama_PDF_Web.pdf, read 2026-12-27) and its winter report with every run's number, ends and level (www.walsertal.at/brandnertal/en/services/winter-report, read 2026-12-27); every level is the same or harder on ours. 96586450 is black in the report and a ski route on ours. No page read says that people ride down on the Dorfbahn. The ski patrol's number is in src/emergency.json"
 }
