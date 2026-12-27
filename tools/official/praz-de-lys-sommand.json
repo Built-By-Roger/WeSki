@@ -1,5 +1,5 @@
 {
- "source": "the resort's live piste bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=praz-lys-sommand&lang=fr, updated 22/12/2026 08:28) and the data behind its interactive map (https://lumiplay.link/interactive-map/praz-de-lys-sommand/fr, embedded at espacedeslys.com/fr/plan-des-pistes, fetched 2026-12-22), checked against the resort's 2025 alpine piste map (its live.lumiplan.pro interactive map, copy on skimap.org map 39655 'Interactive map 2025'); first list 2026-12-17",
+ "source": "the resort's live piste bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=praz-lys-sommand&lang=fr, updated 22/12/2026 08:28), checked against the resort's 2025 alpine piste map (its live.lumiplan.pro interactive map, copy on skimap.org map 39655 'Interactive map 2025'); first list 2026-12-17",
  "fetched": "2026-12-22",
  "runs": {
   "Accès Fleury": 1,
