@@ -35,5 +35,24 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "481606056": "エプロン",
+  "481606059": "エプロン",
+  "481606053": "エプロン",
+  "481606062": "Pコース"
+ },
+ "way_names_note": "by the numbers on the map and in the list of the ski area's slope page (www.nposki.com/gerende/, read 2026-12-27): 1 Pコース, 7 and 8 エプロン. 481606056 was called Cコース, which there is an advanced run of 35 degrees; two readings, the second without knowing our names",
+ "way_tags": {
+  "481606106": {
+   "aerialway:occupancy": "2"
+  },
+  "481606103": {
+   "aerialway:occupancy": "2"
+  },
+  "481606111": {
+   "aerialway:occupancy": "2"
+  }
+ },
+ "way_tags_note": "seats: the lift list of the ski area's slope page (www.nposki.com/gerende/, read 2026-12-27)"
 }

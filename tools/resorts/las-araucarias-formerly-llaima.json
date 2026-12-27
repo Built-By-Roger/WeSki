@@ -32,5 +32,23 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "366140807": "Araucaria",
+  "366140811": "Sierra Nevada",
+  "366140812": "Valparaíso",
+  "366140814": "Corniza",
+  "366140816": "Zanjón Norte",
+  "258983606": "Silla",
+  "366140805": "Ancla",
+  "366140806": "Plato",
+  "366140819": "Escuela"
+ },
+ "way_names_note": "by place on the resort's own map (skiaraucarias.cl/wp-content/uploads/2026/06/plano.jpeg, read 2026-12-27); a second reader, without knowing our names, agrees. The names before were not on that map or stood on another run (Valparaiso)",
+ "way_tags": {
+  "366140810": {
+   "name": ""
+  }
+ },
+ "way_tags_note": "366140810 was called Valparaiso, which is another run on the resort's own map (skiaraucarias.cl/wp-content/uploads/2026/06/plano.jpeg, read 2026-12-27). By place it is Congullío (red there) or Bajada del Medio (blue): no name until that is clear, and it keeps the harder level"
 }

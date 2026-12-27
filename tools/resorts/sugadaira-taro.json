@@ -42,11 +42,36 @@
  "way_names": {
   "610873285": "天狗クワッドリフト",
   "610873286": "日の出ペアリフト",
-  "610873287": "グランリフト",
-  "610873291": "マックリフト",
-  "610873288": "ステージ1リフト",
+  "610873287": "表太郎トリプル",
+  "610873291": "白金トリプル",
+  "610873288": "シーハイルトリプル",
   "610873290": "ステージ2リフト",
-  "610873289": "ステージ3リフト"
+  "610873289": "裏太郎クワッド",
+  "1476917824": "日の出コース",
+  "1476917826": "日の出林間コース",
+  "1476917821": "太郎・日の出連絡路",
+  "1476135884": "シュワルツコース",
+  "1476135885": "白金初級コース",
+  "1476844121": "裏太郎チャレンジコース",
+  "1476844120": "天狗林間コース",
+  "1476917818": "天狗Aコース",
+  "1476917819": "天狗Aコース"
  },
- "lift_names_source": "the resort's map with numbered lift list and lengths (sugadaira-snowresort.com, October 2025), read 2026-12-24"
+ "lift_names_source": "the resort's present lift list, 7 裏太郎クワッド to 13 白金トリプル (sugadaira-snowresort.com/condition/, read 2026-12-27); the numbers and lengths are those of its map, which has the older names",
+ "way_names_note": "by place on the resort's own course list (sugadaira-snowresort.com/condition/), its course map (sugadaira-snowresort.com/wp2/wp-content/uploads/2025/10/sugadaira_map.pdf), read 2026-12-27; a second reader, without knowing our names, agrees. The map calls 1476135885 カラマツコース, the list 白金初級",
+ "way_tags": {
+  "610873289": {
+   "aerialway:occupancy": "4"
+  },
+  "610873288": {
+   "aerialway:occupancy": "3"
+  },
+  "610873287": {
+   "aerialway:occupancy": "3"
+  },
+  "610873291": {
+   "aerialway:occupancy": "3"
+  }
+ },
+ "way_tags_note": "seats: the lift names in the resort's list (クワッド 4, トリプル 3)"
 }

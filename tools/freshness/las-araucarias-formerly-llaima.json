@@ -5,10 +5,10 @@
   "season": null,
   "year": 2026,
   "source": "resort's own piste map 2026 (skimap.org 46384), read by hand, 2026-12-22",
-  "url": "https://skimap.org/skimaps/view/46384",
+  "url": "https://skiaraucarias.cl/wp-content/uploads/2026/06/plano.jpeg",
   "skimap_area": "1157",
   "skimap_map": "46384",
-  "read_on": "2026-12-22"
+  "read_on": "2026-12-27"
  },
  "feed": [],
  "ratings": {
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-27",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-world-7.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

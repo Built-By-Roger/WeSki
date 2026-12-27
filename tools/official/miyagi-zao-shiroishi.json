@@ -4,7 +4,7 @@
  "scheme": "colour",
  "runs": {
   "フリーエリア": 0,
-  "ポール練習バーン": 2,
+  "Pコース": 2,
   "Bコース": 3,
   "Aコース": 2,
   "ファミリーコース": 0,
@@ -94,5 +94,6 @@
    "date": "2026-12-24",
    "method": "steepness, as a guess, 2026-12-23; confirmed black by the resort's page 2026-12-24"
   }
- ]
+ ],
+ "full_check": "2026-12-27: numbers, names, levels, lines and lifts compared with the ski area's slope page (www.nposki.com/gerende/, read 2026-12-27): all levels agree. The page has only the office's telephone number"
 }
