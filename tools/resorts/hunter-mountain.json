@@ -39,8 +39,8 @@
    "name": "HP Poma Lift",
    "kind": "platter",
    "pts": [
-    [-74.21075, 42.19745],
-    [-74.21096, 42.1956]
+    [-74.210678, 42.197368],
+    [-74.210888, 42.195518]
    ]
   }
  ],
@@ -48,10 +48,10 @@
   {
    "name": "Macombs",
    "pts": [
-    [-74.2107, 42.1976],
-    [-74.2102, 42.1985],
-    [-74.2097, 42.1993],
-    [-74.20935, 42.19965]
+    [-74.210628, 42.197518],
+    [-74.210128, 42.198418],
+    [-74.209628, 42.199218],
+    [-74.209278, 42.199568]
    ]
   },
   {
@@ -177,6 +177,5 @@
    ]
   }
  ],
- "shift_m": [-6, 9],
- "shift_note": "OpenStreetMap lines here sit beside the cut runs on aerial photos (tools/align_trails.py --shift, 2026-11-20): the whole map is moved this many metres east and north"
+ "shift_note": "no shift_m: the [-6, 9] metres east and north set in 2026-11 or 2026-12 were wrong (the test only compared light with dark ground). OpenStreetMap's own place fits the 1 m laser ground and the stored tree cover (tools/tree_offset.py), 2026-12-27, tools/bulk/us-map-shifts.md. Moved back with the map, because they were placed beside its lines: Macombs, HP Poma Lift"
 }
