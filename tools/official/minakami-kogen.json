@@ -5,11 +5,11 @@
   "おっきりこみコース": 0,
   "すいすいファミリーコース": 0,
   "のんびりカタツムリコース": 2,
-  "まさきりコース": 2,
   "グランドコンコース": 2,
   "ダンダン畑コース": 0,
   "トップオブみなかみコース": 2,
-  "熊ぼっくすコース": 3
+  "まさかりコース": 2,
+  "熊ぼっこすコース": 3
  },
  "scheme": "colour",
  "kept_note": "2026-12-23: 503238150 stays black. It may be the upper part of the green course 8 (the map draws a switchback there), but the two readings differ, so nothing at the top is made easier. The red 9 and the black 10 and 11 may not be on our map.",
@@ -51,5 +51,6 @@
  "unconfirmed": {
   "503238153": "The course map does not settle which run this is: the black lines without a number beside the top of course 8, or 8 or 9. Two readings differ, so the harder is shown, as a guess (2026-12-23)",
   "503238151": "The course map does not settle which run this is: the black lines without a number beside the top of course 8, or 8 or 9. Two readings differ, so the harder is shown, as a guess (2026-12-23)"
- }
+ },
+ "source_check": "2026-12-27: compared again with the course list and map of September 2026: all levels agree. The lower part of 8 かもしかコース (20503238153) is now green on the corrected map (steepest 30 m 14 degrees)"
 }

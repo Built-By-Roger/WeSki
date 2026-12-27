@@ -34,5 +34,15 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "way_names": {
+  "482033667": "あとみBコース",
+  "482033659": "",
+  "482033655": "",
+  "482033656": ""
+ },
+ "way_names_note": "OpenStreetMap has * as a name; 482033667 is the straighter branch of course 2 on the resort's map (www.zao-sumikawa.jp/slope-info/, read 2026-12-27)",
+ "drop_ways": {
+  "482033664": "no line there on the resort's map of 2026-12-07 and not on its course list; not found by the second reader (2026-12-27)"
  }
 }

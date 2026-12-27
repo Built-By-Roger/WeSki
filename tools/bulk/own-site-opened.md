@@ -442,3 +442,6 @@ Closed: aomorispring.com (its robots.txt is no robots.txt), www.princehotels.co.
 
 **Rest of the world, second group (`full-checks-world-2.md`, 2026-12-27): open, maps or lists read:** Geto Kogen (www.getokogen.com), Grandeco (grandecoresort.co.jp), Meiho (www.meihoski.co.jp), Kumanoyu (www.kumanoyu.co.jp), Kashimayari (www.kashimayari.net). Pippu (www.town.pippu.hokkaido.jp): the course page was read, then the site asked for a check instead of showing a page: closed from now on.
 Closed: www.foxpeak.co.nz (a web page instead of robots.txt), 2in1.jp (robots.txt cannot be read), www.princehotels.co.jp (Muikamachi Hakkaisan), www.yamaboku.co.jp (robots.txt without a User-agent line), Shijinglong (http only). Dongbeiya: a search found no site of its own.
+
+**Rest of the world, third group (`full-checks-world-3.md`, 2026-12-27): open, maps and lists read:** Los Puquios (puquios.com.ar), Takahata (www.takahata-ski.net), Biwako Valley (www.biwako-valley.com), Blanche Takayama (blanche-ski.com), Kawaba (www.kawaba.co.jp), Sumikawa (www.zao-sumikawa.jp), Asarigawa (asari-ski.com), Minakami Kogen (www.minakami-ski.jp), Hirugano (www.hiruganokogen.com).
+Closed: www.elysian.co.kr (a web page instead of robots.txt), www.princehotels.co.jp (Karuizawa). Cuiyunshan: no site of its own known.

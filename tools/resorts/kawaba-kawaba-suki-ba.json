@@ -37,5 +37,18 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "503101431": "Shiratori skyline / Shamin downhill"
+ },
+ "way_names_note": "the resort's course map draws our one line as F 白鳥スカイライン above and E シャミンダウンヒル below, both intermediate (www.kawaba.co.jp/gelande/, read 2026-12-27)",
+ "way_tags": {
+  "92512418": {
+   "aerialway:occupancy": "3"
+  },
+  "92512417": {
+   "aerialway:occupancy": "2"
+  }
+ },
+ "way_tags_note": "seats from the lift names on the resort's list: 無名峰トリプル, 高手ペア (www.kawaba.co.jp/gelande/, read 2026-12-27)"
 }
