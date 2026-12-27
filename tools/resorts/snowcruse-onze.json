@@ -39,7 +39,7 @@
   "506722281": "ダイビングコース",
   "506722279": "ツインズコース",
   "506722282": "パノラマコース",
-  "506722283": "パノラマコース / サンシャインコース",
+  "506722283": "パノラマコース",
   "506722278": "サンシャインコース",
   "279648694": "パノラマクワッドリフト",
   "279647687": "サンシャインペアリフト"
@@ -53,9 +53,17 @@
    ],
    "ダウンヒルコース",
    "ファミリーコース"
+  ],
+  "506722283": [
+   [
+    141.127418,
+    43.145024
+   ],
+   "パノラマコース",
+   "サンシャインコース"
   ]
  },
- "split_ways_note": "cut at the foot of ツインズ: the map turns from red to green there",
+ "split_ways_note": "cut at the foot of ツインズ: the map turns from red to green there; 506722283 at the join just below the top of the pair lift: パノラマ, green on the map, ends there and サンシャイン, red, begins",
  "way_tags": {
   "279648694": {
    "aerialway:occupancy": "4"

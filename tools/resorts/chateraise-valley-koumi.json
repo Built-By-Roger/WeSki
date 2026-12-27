@@ -42,9 +42,45 @@
   "454070895": "第2ペア",
   "454070893": "第3ペア",
   "454070896": "第4ペア",
-  "454070894": "第5ペア"
+  "454070894": "第5ペア",
+  "454070892": "ウェンゲン",
+  "454070891": "ウェンゲン",
+  "454070884": "アイガー",
+  "454070887": "メンヒ",
+  "454070886": "Lコース",
+  "454070888": "Hコース",
+  "454070889": "ブライトホーン",
+  "454070885": "迂回・ホテル前"
  },
  "lift_names_source": "the resort's lift list with type and length (koumi.chateraiseski.jp/trails/), read 2026-12-24",
- "way_tags": {"454070893": {"aerialway:duration": "3:45"}, "454070897": {"aerialway:duration": "5:23"}, "454070894": {"aerialway:duration": "5:15"}, "454070895": {"aerialway:duration": "4:08"}, "454070896": {"aerialway:duration": "4:40"}},
- "way_tags_note": "length of our line at the speed in the resort's own lift table (https://koumi.chateraiseski.jp/trails/, read 2026-12-25): the high-speed quad 4 m/s ('5～6分'), the pair chairs 2 m/s"
+ "way_tags": {
+  "454070893": {
+   "aerialway:duration": "3:45"
+  },
+  "454070897": {
+   "aerialway:duration": "5:23"
+  },
+  "454070894": {
+   "aerialway:duration": "5:15"
+  },
+  "454070895": {
+   "aerialway:duration": "4:08"
+  },
+  "454070896": {
+   "aerialway:duration": "4:40"
+  }
+ },
+ "way_tags_note": "length of our line at the speed in the resort's own lift table (https://koumi.chateraiseski.jp/trails/, read 2026-12-25): the high-speed quad 4 m/s ('5～6分'), the pair chairs 2 m/s",
+ "way_names_note": "the resort's trail map and list (https://koumi.chateraiseski.jp/trails/), read 2026-12-27",
+ "split_ways": {
+  "454070890": [
+   [
+    138.407162,
+    36.054929
+   ],
+   "ラバーホーン",
+   "ユングフラウ"
+  ]
+ },
+ "split_ways_note": "cut at the top of the 4th lift, where the map changes from B to C"
 }

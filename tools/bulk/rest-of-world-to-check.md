@@ -125,18 +125,18 @@ This file is the reference: a mountain gets its result in the last column. To be
 | 94 | Togari Onsen (`togari-onsen`) | Nagano Prefecture, Japan | 0 | 7 |  |  |
 | 95 | Hakuba 47 (`47-hakuba-47`) | Nagano Prefecture, Japan | 0 | 6 |  |  |
 | 96 | Iwate Kogen Snow Park (`iwate-kogen-snow-park`) | Iwate Prefecture, Japan | 0 | 6 |  |  |
-| 97 | Palcall Tsumagoi Resort Ski & Hotel (`palcall-tsumagoi-hotel`) | Gunma Prefecture, Japan | 0 | 6 |  |  |
-| 98 | Yabuhara Kogen (`yabuhara-kogen`) | Nagano Prefecture, Japan | 0 | 6 |  |  |
-| 99 | Yuzawa Park Ski Resort (`yuzawa-park-yuzawa-paku-suki-ba`) | Niigata Prefecture, Japan | 0 | 6 |  |  |
-| 100 | Chateraise Ski Valley Koumi (`chateraise-valley-koumi`) | Nagano Prefecture, Japan | 0 | 5 |  |  |
-| 101 | Itoigawa Seaside Valley (`itoigawa-seaside-valley`) | Niigata Prefecture, Japan | 0 | 5 |  |  |
-| 102 | Mt. T (`mt-t`) | Gunma Prefecture, Japan | 0 | 5 |  |  |
-| 103 | Hachimantai Resort Panorama Ski Are (`hachimantai-panorama-are`) | Iwate Prefecture, Japan | 0 | 4 |  |  |
-| 104 | Hakusan Senjo Onsen Seymour (`hakusan-senjo-onsen-seymour`) | Ishikawa Prefecture, Japan | 0 | 4 |  |  |
-| 105 | Jeunesse Kurikoma (`jeunesse-kurikoma`) | Akita Prefecture, Japan | 0 | 4 |  |  |
-| 106 | SAM Hakusan Ichirino (`sam-hakusan-ichirino`) | Ishikawa Prefecture, Japan | 0 | 4 |  |  |
-| 107 | Takamine Mountain Park (`takamine-mountain-park`) | Gunma Prefecture, Japan | 0 | 4 |  |  |
-| 108 | WINGHILLS Shiratori (`winghills-shiratori`) | Gifu Prefecture, Japan | 0 | 4 |  |  |
+| 97 | Palcall Tsumagoi Resort Ski & Hotel (`palcall-tsumagoi-hotel`) | Gunma Prefecture, Japan | 0 | 6 |  | done 2026-12-27, `full-checks-world-9.md` |
+| 98 | Yabuhara Kogen (`yabuhara-kogen`) | Nagano Prefecture, Japan | 0 | 6 |  | not read 2026-12-27: its robots.txt cannot be read, `full-checks-world-9.md` |
+| 99 | Yuzawa Park Ski Resort (`yuzawa-park-yuzawa-paku-suki-ba`) | Niigata Prefecture, Japan | 0 | 6 |  | done 2026-12-27, `full-checks-world-9.md` |
+| 100 | Chateraise Ski Valley Koumi (`chateraise-valley-koumi`) | Nagano Prefecture, Japan | 0 | 5 |  | done 2026-12-27, `full-checks-world-9.md` |
+| 101 | Itoigawa Seaside Valley (`itoigawa-seaside-valley`) | Niigata Prefecture, Japan | 0 | 5 |  | done 2026-12-27, `full-checks-world-9.md` |
+| 102 | Mt. T (`mt-t`) | Gunma Prefecture, Japan | 0 | 5 |  | done 2026-12-27, `full-checks-world-9.md` |
+| 103 | Hachimantai Resort Panorama Ski Are (`hachimantai-panorama-are`) | Iwate Prefecture, Japan | 0 | 4 |  | done 2026-12-27, `full-checks-world-9.md` |
+| 104 | Hakusan Senjo Onsen Seymour (`hakusan-senjo-onsen-seymour`) | Ishikawa Prefecture, Japan | 0 | 4 |  | done 2026-12-27, `full-checks-world-9.md` |
+| 105 | Jeunesse Kurikoma (`jeunesse-kurikoma`) | Akita Prefecture, Japan | 0 | 4 |  | done 2026-12-27, `full-checks-world-9.md` |
+| 106 | SAM Hakusan Ichirino (`sam-hakusan-ichirino`) | Ishikawa Prefecture, Japan | 0 | 4 |  | done 2026-12-27, `full-checks-world-9.md` |
+| 107 | Takamine Mountain Park (`takamine-mountain-park`) | Gunma Prefecture, Japan | 0 | 4 |  | done 2026-12-27, `full-checks-world-9.md` |
+| 108 | WINGHILLS Shiratori (`winghills-shiratori`) | Gifu Prefecture, Japan | 0 | 4 |  | not read 2026-12-27: its robots.txt cannot be read, `full-checks-world-9.md` |
 | 109 | Aizukogen Nango (`aizukogen-nango`) | Fukushima Prefecture, Japan | 0 | 3 |  |  |
 | 110 | Fu's snow area (`fu-s-snow`) | Hokkaido Prefecture, Japan | 0 | 3 |  |  |
 | 111 | Hachimantai Resort Shimokura Ski area (`hachimantai-shimokura`) | Iwate Prefecture, Japan | 0 | 3 |  |  |

@@ -460,3 +460,6 @@ Not read: Hida Nagareha (our tool stops at the redirect of its robots.txt).
 
 **Rest of the world, sixth group (`full-checks-world-6.md`, 2026-12-27): open, maps and lists read:** Royal Hill (royalhill.co.jp), Greenpia Onuma (www.gp-onuma.com), Snowcruse ONZE (onze.jp), Mount Cheeseman (www.mtcheeseman.co.nz), Manganui (www.skitaranaki.co.nz), Mount Racey (yubari-resort.co.jp), Oguna Hotaka (k-hotaka.jp), Okushiga (okushigakogenresort.com), Roundhill (www.roundhill.co.nz), Takasu (www.takasu.gr.jp).
 Not read: Nomugitoge and Gorny Vozdukh (robots.txt does not answer).
+
+**Rest of the world, numbers 97 to 108 (`full-checks-world-9.md`, 2026-12-27): open, maps and lists read:** Palcall (palcallresort.com), Yuzawa Park (www.park-resort.com), Koumi (koumi.chateraiseski.jp), Itoigawa (seasidevalley.com), Mt. T (tanigawadake-joch.com), Hachimantai Panorama (www.hachimantai.co.jp), Seymour and Ichirino (www.sam-hakusan.com), Jeunesse Kurikoma (www.jeunesse-ski.com), Takamine (asama2000.com).
+Not read: Yabuhara Kogen (its robots.txt sends on to another address) and Winghills (robots.txt answers with an error, 310).
