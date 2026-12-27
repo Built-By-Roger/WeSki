@@ -46,7 +46,7 @@ A missing cut hides nothing here: every run and lift above stays on the map.
 
 ## Photo squares
 
-Every shown run and lift was tested every 20 m for a missing or blank photo. No square was missing. About 80 m at the end of La Rosière's Liaison (257135174) lie outside IGN's photo, on a blank white part. At Les Deux Alpes some places are pure white (29 runs and lifts, 20 to 260 m each): glare on the glacier, where a photo shows no run anyway. The valley station of the Venosc lift at Les Deux Alpes was outside the loaded photos and was not seen; no run is there.
+Every shown run and lift was tested every 20 m for a missing or blank photo. No square was missing. About 80 m at the end of La Rosière's Liaison (257135174) lie outside IGN's photo, on a blank white part. At Les Deux Alpes some places are pure white (29 runs and lifts, 20 to 260 m each): glare on the glacier, where a photo shows no run anyway. The valley station of the Venosc lift at Les Deux Alpes was outside the loaded photos; it was looked at later the same day and stands at the end of the lift (`aerial-check-france-11.md`). No run is there.
 
 ## Newer than the photo
 
