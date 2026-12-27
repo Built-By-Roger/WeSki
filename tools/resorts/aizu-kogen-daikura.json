@@ -37,5 +37,11 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_tags": {
+  "302807151": {
+   "aerialway:occupancy": "3"
+  }
+ },
+ "way_tags_note": "春木沢トリプルリフト on https://daikura.net/skislope/, read 2026-12-27."
 }

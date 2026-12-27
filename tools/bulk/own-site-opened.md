@@ -439,3 +439,9 @@ Only lists: Gérardmer (www.gerardmer-ski.com: text pages open, `/images/` with 
 
 **Europe, thirty-second group (`full-checks-zza.md`, 2026-12-27): open, maps or lists read:** Brandnertal (www.vorarlberg-alpenregion.at, www.walsertal.at), Bláfjöll (skidasvaedi.is), Hochkössen (skisport.com), Raurisertal (www.hochalmbahnen.at), Pamporovo (map.pamporovo.me), Lermoos and Biberwier (www.bergbahnen-langes.at).
 Only lists or a small picture: Sonnenkopf (www.walsertal.at), Zauchensee (legacy2026.skiamade.com), Gargellen (www.montafon.at), Feldberg (www.feldberg-erlebnis.de), Vent (www.oetztal.com), Font d'Urle (www.lesstationsdeladrome.fr).
+
+**Rest of the world, first group (`full-checks-world-1.md`, 2026-12-27): open, maps and lists read:** Sobolinaya (baikalski.net), Dynaland (www.dynaland.co.jp), Kandatsu (www.kandatsu.com), Sapporo Bankei (www.bankei.co.jp), Antillanca (antillanca.cl), Honokidaira (hounoki-daira.com), Numajiri (numajiri-ski.jp), Daikura (daikura.net).
+Closed: aomorispring.com (its robots.txt is no robots.txt), www.princehotels.co.jp (Aomori Spring, Myoko Suginohara), www.gubaha.com (no robots.txt), go-gu.ru (403), www.hodaigi.jp (robots.txt sends on to hodaigi.jp, whose own robots.txt is open).
+
+**Rest of the world, second group (`full-checks-world-2.md`, 2026-12-27): open, maps or lists read:** Geto Kogen (www.getokogen.com), Grandeco (grandecoresort.co.jp), Meiho (www.meihoski.co.jp), Kumanoyu (www.kumanoyu.co.jp), Kashimayari (www.kashimayari.net). Pippu (www.town.pippu.hokkaido.jp): the course page was read, then the site asked for a check instead of showing a page: closed from now on.
+Closed: www.foxpeak.co.nz (a web page instead of robots.txt), 2in1.jp (robots.txt cannot be read), www.princehotels.co.jp (Muikamachi Hakkaisan), www.yamaboku.co.jp (robots.txt without a User-agent line), Shijinglong (http only). Dongbeiya: a search found no site of its own.

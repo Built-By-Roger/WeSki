@@ -24,5 +24,9 @@
    "source": "Kashimayari's own field map (www.kashimayari.net, field_map.pdf, read by eye 2026-12-23)",
    "date": "2026-12-23"
   }
- ]
+ ],
+ "unconfirmed": {
+  "454518759": "no line on the resort's own map and not on its list (2026-12-27); a second AI reader could not place it"
+ },
+ "source_check": "2026-12-27: every level compared again with the field map and the course list (www.kashimayari.net/snow/fields/): all agree"
 }

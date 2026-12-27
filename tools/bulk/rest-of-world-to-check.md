@@ -24,30 +24,30 @@ This file is the reference: a mountain gets its result in the last column. To be
 
 | # | Mountain | Region | Runs | Lifts | Note | Result |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Aomori Spring (`aomori-spring`) | Aomori Prefecture, Japan | 21 | 4 |  |  |
-| 2 | Gubaha (`gubaha`) | Perm, RU | 18 | 9 |  |  |
-| 3 | Sobolinaya (`sobolinaya`) | Irkutsk, RU | 18 | 7 |  |  |
-| 4 | Dynaland (`dynaland`) | Gifu Prefecture, Japan | 17 | 5 |  |  |
-| 5 | Kandatsu Kogen Ski Resort (`kandatsu-kogen-kandatsu-kogen-suki-ba`) | Niigata Prefecture, Japan | 16 | 6 |  |  |
-| 6 | Sapporo Bankei (`sapporo-bankei`) | Hokkaido Prefecture, Japan | 16 | 6 |  |  |
-| 7 | Estación Esquí Antillanca (`estacion-esqui-antillanca`) | De Los Lagos, Chile | 16 | 5 |  |  |
-| 8 | Honokidaira (`honokidaira`) | Gifu Prefecture, Japan | 16 | 5 |  |  |
-| 9 | Hodaigi (`hodaigi`) | Gunma Prefecture, Japan | 15 | 7 |  |  |
-| 10 | Myoko Suginohara (`myoko-suginohara`) | Niigata Prefecture, Japan | 15 | 5 |  |  |
-| 11 | Numajiri Ski (`numajiri`) | Fukushima Prefecture, Japan | 14 | 6 |  |  |
-| 12 | Aizu Kogen Daikura (`aizu-kogen-daikura`) | Fukushima Prefecture, Japan | 13 | 6 |  |  |
-| 13 | Fox Peak (`fox-peak`) | Canterbury Region, New Zealand | 13 | 5 |  |  |
-| 14 | Geto Kogen (`geto-kogen`) | Iwate, Japan | 13 | 5 |  |  |
-| 15 | Grandeco Snow (`grandeco-snow`) | Fukushima Prefecture, Japan | 13 | 5 |  |  |
-| 16 | Shirakaba 2 in 1 (`2in1-shirakaba-2-in-1`) | Nagano Prefecture, Japan | 13 | 4 |  |  |
-| 17 | Muikamachi Hakkaisan (`muikamachi-hakkaisan`) | Niigata Prefecture, Japan | 13 | 4 |  |  |
-| 18 | YAMABOKU Wild Snow Park (`yamaboku-wild-snow-park`) | Nagano Prefecture, Japan | 13 | 3 | part of its levels read 2026-12-24 |  |
-| 19 | Meiho (`meiho`) | Gifu Prefecture, Japan | 12 | 6 |  |  |
-| 20 | Shiga Kogen Kumanoyu (`shiga-kogen-kumanoyu`) | Nagano Prefecture, Japan | 12 | 5 |  |  |
-| 21 | Kashimayari Snow (`kashimayari-snow`) | Nagano Prefecture, Japan | 11 | 5 |  |  |
-| 22 | Pippu Ski Slopes (`pippu-slopes-pippu-sukijo`) | Hokkaido Prefecture, Japan | 11 | 4 |  |  |
-| 23 | Northeast Asia (Dongbeiya) (`resort-liaoning-ab0f23`) | Liaoning, China | 10 | 7 |  |  |
-| 24 | Shijinglong (`shijinglong`) | Beijing, China | 10 | 7 |  |  |
+| 1 | Aomori Spring (`aomori-spring`) | Aomori Prefecture, Japan | 21 | 4 |  | not possible 2026-12-27 (no page we may read), `full-checks-world-1.md` |
+| 2 | Gubaha (`gubaha`) | Perm, RU | 18 | 9 |  | not possible 2026-12-27 (no page we may read), `full-checks-world-1.md` |
+| 3 | Sobolinaya (`sobolinaya`) | Irkutsk, RU | 18 | 7 |  | done 2026-12-27, `full-checks-world-1.md` |
+| 4 | Dynaland (`dynaland`) | Gifu Prefecture, Japan | 17 | 5 |  | done 2026-12-27, `full-checks-world-1.md` |
+| 5 | Kandatsu Kogen Ski Resort (`kandatsu-kogen-kandatsu-kogen-suki-ba`) | Niigata Prefecture, Japan | 16 | 6 |  | done 2026-12-27, `full-checks-world-1.md` |
+| 6 | Sapporo Bankei (`sapporo-bankei`) | Hokkaido Prefecture, Japan | 16 | 6 |  | done 2026-12-27, `full-checks-world-1.md` |
+| 7 | Estación Esquí Antillanca (`estacion-esqui-antillanca`) | De Los Lagos, Chile | 16 | 5 |  | done 2026-12-27, `full-checks-world-1.md` |
+| 8 | Honokidaira (`honokidaira`) | Gifu Prefecture, Japan | 16 | 5 |  | done 2026-12-27, `full-checks-world-1.md` |
+| 9 | Hodaigi (`hodaigi`) | Gunma Prefecture, Japan | 15 | 7 |  | not possible 2026-12-27 (no page we may read), `full-checks-world-1.md` |
+| 10 | Myoko Suginohara (`myoko-suginohara`) | Niigata Prefecture, Japan | 15 | 5 |  | not possible 2026-12-27 (no page we may read), `full-checks-world-1.md` |
+| 11 | Numajiri Ski (`numajiri`) | Fukushima Prefecture, Japan | 14 | 6 |  | done 2026-12-27, `full-checks-world-1.md` |
+| 12 | Aizu Kogen Daikura (`aizu-kogen-daikura`) | Fukushima Prefecture, Japan | 13 | 6 |  | done 2026-12-27, `full-checks-world-1.md` |
+| 13 | Fox Peak (`fox-peak`) | Canterbury Region, New Zealand | 13 | 5 |  | not possible 2026-12-27 (no page we may read), `full-checks-world-2.md` |
+| 14 | Geto Kogen (`geto-kogen`) | Iwate, Japan | 13 | 5 |  | done 2026-12-27, `full-checks-world-2.md` |
+| 15 | Grandeco Snow (`grandeco-snow`) | Fukushima Prefecture, Japan | 13 | 5 |  | done 2026-12-27, `full-checks-world-2.md` |
+| 16 | Shirakaba 2 in 1 (`2in1-shirakaba-2-in-1`) | Nagano Prefecture, Japan | 13 | 4 |  | not possible 2026-12-27 (no page we may read), `full-checks-world-2.md` |
+| 17 | Muikamachi Hakkaisan (`muikamachi-hakkaisan`) | Niigata Prefecture, Japan | 13 | 4 |  | not possible 2026-12-27 (no page we may read), `full-checks-world-2.md` |
+| 18 | YAMABOKU Wild Snow Park (`yamaboku-wild-snow-park`) | Nagano Prefecture, Japan | 13 | 3 | part of its levels read 2026-12-24 | not possible 2026-12-27 (no page we may read), `full-checks-world-2.md` |
+| 19 | Meiho (`meiho`) | Gifu Prefecture, Japan | 12 | 6 |  | done 2026-12-27, `full-checks-world-2.md` |
+| 20 | Shiga Kogen Kumanoyu (`shiga-kogen-kumanoyu`) | Nagano Prefecture, Japan | 12 | 5 |  | done 2026-12-27, `full-checks-world-2.md` |
+| 21 | Kashimayari Snow (`kashimayari-snow`) | Nagano Prefecture, Japan | 11 | 5 |  | done 2026-12-27, `full-checks-world-2.md` |
+| 22 | Pippu Ski Slopes (`pippu-slopes-pippu-sukijo`) | Hokkaido Prefecture, Japan | 11 | 4 |  | levels done 2026-12-27; the site then asked for a check, lifts and map not read, `full-checks-world-2.md` |
+| 23 | Northeast Asia (Dongbeiya) (`resort-liaoning-ab0f23`) | Liaoning, China | 10 | 7 |  | not possible 2026-12-27 (no site of its own found), `full-checks-world-2.md` |
+| 24 | Shijinglong (`shijinglong`) | Beijing, China | 10 | 7 |  | not possible 2026-12-27 (no page we may read), `full-checks-world-2.md` |
 | 25 | Elysian Gangchon (`elysian-gangchon`) | Kangwon-Do, South Korea | 10 | 6 |  |  |
 | 26 | Los Puquios (`los-puquios`) | Mendoza, Argentina | 10 | 6 |  |  |
 | 27 | Cuiyunshan Galaxy (`resort-hebei-aad9d1`) | Hebei, China | 10 | 5 | part of its levels read 2026-12-24 |  |

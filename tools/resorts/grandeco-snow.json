@@ -36,5 +36,48 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "254086264": "The Rock",
+  "254086265": "The Rock",
+  "254090116": "View",
+  "254090117": "Tree",
+  "254090119": "Tree",
+  "254090118": "Tree",
+  "254090103": "Main Street",
+  "254090105": "Main Street",
+  "254090108": "Main Street",
+  "254090104": "Forest",
+  "254090146": "Forest",
+  "254090107": "Fall Line",
+  "254090109": "Alpen",
+  "254090120": "Freeride",
+  "254090121": "Powder",
+  "254090122": "Snow Surf Park",
+  "254090110": "Free Ride Park",
+  "254090111": "Free Ride Park"
+ },
+ "way_names_note": "the resort renamed its runs: names from its own map (GRANDECO_map.pdf) and course page (grandecoresort.co.jp/snow/course/), read 2026-12-27, placed by two readings",
+ "split_ways": {
+  "254090117": [
+   [
+    140.127364,
+    37.720226
+   ],
+   "",
+   "Tree"
+  ]
+ },
+ "split_ways_note": "the piece above the bend of View leads from the top of Powder and has no name on the map; after a rebuild see that it is unnamed",
+ "drop_ways": {
+  "254086284": "a chair beside Powder: not on the resort's own map, not in its lift list (2026-12-27), not found by the second reader"
+ },
+ "links": [
+  [
+   "trail:View",
+   "trail:Powder",
+   "hike"
+  ]
+ ],
+ "links_note": "the walk Road to Powder on the resort's map"
 }
