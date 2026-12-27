@@ -23,7 +23,7 @@ The config moved the whole map by `shift_m` [12, 3] since 2026-11-20, set with t
 
 ## Kawaba: two lines moved
 
-Ends and joins stay where they were; only the line between them follows the cut. The lines are in the config (`way_pts`), so a rebuild keeps them. Corrected copy 68f96fb7296b from live 91e879eb4633, not live until pushed.
+Ends and joins stay where they were; only the line between them follows the cut. The lines are in the config (`way_pts`), so a rebuild keeps them. Corrected map 68f96fb7296b, from 91e879eb4633, live since 2026-12-27.
 
 | Run | Level | Moved, mean / most | Score | Length | Climb |
 | --- | --- | --- | --- | --- | --- |
