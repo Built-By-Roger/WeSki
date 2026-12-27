@@ -1,6 +1,6 @@
 {
  "source": "Kelly Canyon trail map (the resort's own PDF, kellycanyonresort.com/trail-map.pdf, made 2026-01-17, linked from its home page), read by hand 2026-12-22; earlier list from skimap.org map 39235",
- "fetched": "2026-12-22",
+ "fetched": "2026-12-26",
  "runs": {
   "Bear": 1,
   "Black Powder": 2,
@@ -76,5 +76,6 @@
   "Old Man's Flats, Box Park, Jump Park and Rail Park are not named on the resort's map, which shows one Feature Park beside a rope tow. Only one resort source, so nothing is hidden.",
   "The dotted lines on the map are Nordic 'shred trails', not ski runs."
  ],
- "second_reading": "2026-12-25: a second reader saw only pieces of the resort's own January 2026 map, without our ratings: 47 rated downhill runs; every one agrees with ours or is harder on ours (Stoney Mountain Ridge). Broadway, Figure 8 and Sage Ridge are on our map under other names or without one, as noted."
+ "second_reading": "2026-12-25: a second reader saw only pieces of the resort's own January 2026 map, without our ratings: 47 rated downhill runs; every one agrees with ours or is harder on ours (Stoney Mountain Ridge). Broadway, Figure 8 and Sage Ridge are on our map under other names or without one, as noted.",
+ "full_check": "2026-12-26: the same map is still on the resort's page; all runs, levels and lifts compared once more, every level the same. Stoney Mountain Ridge stays blue as a whole: only its first 108 m lie above the start of Ernie's, below that it falls 25 to 29 in 100. The map marks unloading stations half way up Gun Powder and Gold Rush"
 }

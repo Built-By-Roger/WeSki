@@ -48,5 +48,28 @@
    "aerialway:detachable": "yes"
   }
  },
- "way_tags_note": "The resort's own page lists Raven, Charity Jane Express and Treasure Stoke under \"High-Speed Detachable Quad Chairlifts\", and Alberta and Tumbler under \"Quad Chairlifts\" (wolfcreekski.com/the-mountain, read 2026-12-25); it gives no ride times"
+ "way_tags_note": "The resort's own page lists Raven, Charity Jane Express and Treasure Stoke under \"High-Speed Detachable Quad Chairlifts\", and Alberta and Tumbler under \"Quad Chairlifts\" (wolfcreekski.com/the-mountain, read 2026-12-25); it gives no ride times",
+ "way_names": {
+  "1252155652": "Foxy",
+  "900528155": "C. Elliott Parkway",
+  "1563939274": "Schlook",
+  "1563663127": "Crow's Nest",
+  "1252160869": "Dos Ballenos",
+  "1252160854": "Staircase Glades",
+  "1563939279": "Pitch's Glade",
+  "1252160867": "Lonesome Dove",
+  "1563629994": "Snuffy's Hollow"
+ },
+ "way_names_note": "the names as printed on the resort's trail map 2026 (wolfcreekski.com, WolfCreekTrailMap_2026_small.pdf, made 2026-01-27), read 2026-12-26, two readers. Lonesome Dove stands between Dos Ballenos and Knife Ridge Gully #3, where OpenStreetMap has Lonesome Cornice; Snuffy's Hollow stands below Scat",
+ "split_ways_note": "Feather Duster is black down to where Laverty Lane comes in and Lower Feather Duster, blue, from there (the same map and the grooming report, read 2026-12-26, two readers)",
+ "split_ways": {
+  "1252155667": [
+   [
+    -106.77561,
+    37.461574
+   ],
+   "Feather Duster",
+   "Lower Feather Duster"
+  ]
+ }
 }

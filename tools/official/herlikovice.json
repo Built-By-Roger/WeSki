@@ -1,6 +1,6 @@
 {
- "source": "Herlíkovice's own slope table (herlikovice.cz/zima), colours read from its piste map",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste map (www.herlikovice.cz, map_herlikovice.jpg, read 2026-12-26) and its table of slopes (www.herlikovice.cz, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Akademická": 2,
   "Bubákov": 2,
@@ -15,7 +15,10 @@
  },
  "scheme": "colour",
  "way_ratings": {
-  "151990195": 1
+  "151990195": 1,
+  "151990193": 1,
+  "151990178": 1,
+  "28994540": 2
  },
  "changes": [
   {
@@ -26,10 +29,26 @@
    "source": "the resort's piste map (map_herlikovice.jpg on www.herlikovice.cz), read 2026-12-24",
    "date": "2026-12-24",
    "method": "by place on the map, two readers (the second without knowing our colour); shown as a guess before"
+  },
+  {
+   "run": "2 Sportovní (the end, into 1; no name before)",
+   "way": 28994540,
+   "from": 3,
+   "to": 2,
+   "source": "the resort's own piste map (www.herlikovice.cz, map_herlikovice.jpg, read 2026-12-26): 2, red; its table of slopes (www.herlikovice.cz, read 2026-12-26): 2 Sportovní, střední-těžká",
+   "date": "2026-12-26",
+   "method": "map by number and place, list by name, both readers; easier",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
   }
  ],
  "way_ratings_note": "151990195 (Severní I) is the part of run 4 above the fork with 4a, blue; the map turns red a little below the fork (28994530, red).",
  "unconfirmed": {
   "28994535": "not drawn apart from its neighbours on the resort's map (read 2026-12-24); kept as a guess"
- }
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every numbered line placed the same way and every level the same; 2 is black down to the crossing with 5 and red from there to 1; nothing drawn on the lowest part of 28994536",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (www.herlikovice.cz, map_herlikovice.jpg, read 2026-12-26) and its table of slopes (www.herlikovice.cz, read 2026-12-26). 2 Sportovní (střední-těžká, red and black): 28994540, the end of 2 into 1, is red. 28994536 stays black all the way: its middle part is drawn red, but its last 625 m are not drawn at all. 28994535 is a blue link on the map and stays a red guess (steepest 30 m 28 degrees). 151942683 (Slalomák) is the dashed red Freeride"
 }

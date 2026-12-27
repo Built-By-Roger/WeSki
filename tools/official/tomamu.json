@@ -32,5 +32,12 @@
   "Twisting Forest": 0,
   "Venus": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "912892852": 4
+ },
+ "way_ratings_note": "2026-12-26, by place: 912892852: a black dotted line on both course maps of 2026-27, without a number or level; kept as a ski route (4), as a guess, read 2026-12-26, two readings agree.",
+ "unconfirmed": {
+  "912892852": "dotted line on the resort's course maps, without a level"
+ }
 }

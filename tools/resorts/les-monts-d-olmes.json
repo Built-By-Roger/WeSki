@@ -41,5 +41,41 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "245533330": "Coq"
+ },
+ "way_names_note": "18 Coq and 19 Coquelet by their numbers and names on the resort's own current piste map (www.montsdolmes.ski, read 2026-12-26), two readings agree",
+ "split_ways_note": "245533320 Coquelet: cut where it meets Myrtilles; both parts are Coquelet. The lower one goes on to the foot of the Cadène lift with a piece drawn by hand (extra_trails)",
+ "split_ways": {
+  "245533320": [
+   [
+    1.739376,
+    42.832439
+   ],
+   "Coquelet",
+   "Coquelet"
+  ]
+ },
+ "extra_trails": [
+  {
+   "name": "Coquelet",
+   "piece": true,
+   "pts": [
+    [
+     1.740364,
+     42.833919
+    ],
+    [
+     1.740825,
+     42.836006
+    ]
+   ],
+   "long_ok": "2026-12-26: 235 m, 1716 to 1668 m, steepest 30 m 18 degrees, no climb, down the gully in the terrain between Myrtilles and the Cadène lift; a black run, agreed with the controller of the map checks for this place only",
+   "why": "the resort's own current piste map (www.montsdolmes.ski, read 2026-12-26) draws 19 Coquelet in black from Myrtilles on to the bottom station of the Cadène lift; a second reader who did not know our line read the same. OpenStreetMap stops 235 m before the station. Leave out once OpenStreetMap has the run"
+  }
+ ],
+ "keep_traced": [
+  "Coquelet"
+ ]
 }

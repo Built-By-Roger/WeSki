@@ -31,6 +31,12 @@
   "skimap": "1243",
   "web": "https://www.kamui-skilinks.com/"
  },
+ "poi_names": {
+  "Cafe Mt 751": "Trattoria & Pizzeria Monte751"
+ },
+ "rename": {
+  "バンプス": "Bumps"
+ },
  "area_name": "カムイスキーリンクス",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",

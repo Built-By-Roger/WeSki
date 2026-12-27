@@ -48,5 +48,9 @@
   "640158825": "75 Weltcup (Trainingspiste)"
  },
  "two_way_lifts": ["35037933"],
- "two_way_lifts_note": "tschentenalp.ch/bahn-preise/preise, winter prices: 'Hin- und Retourfahrt', 'die Rückfahrt ins Tal'; read 2026-12-24"
+ "two_way_lifts_note": "tschentenalp.ch/bahn-preise/preise, winter prices: 'Hin- und Retourfahrt', 'die Rückfahrt ins Tal'; read 2026-12-24",
+ "drop_ways": {
+  "640158824": "a slope without a name: neither the resort's own piste map (infosnow.ch/~apgmontagne/?id=62&tab=map-wi, linked from tschentenalp.ch, read 2026-12-26) nor its live piste report on the same page has it, and a second reader did not find it",
+  "949439185": "Skiroute 97 Talabfahrt: neither the resort's own piste map (infosnow.ch/~apgmontagne/?id=62&tab=map-wi, linked from tschentenalp.ch, read 2026-12-26) nor its live piste report on the same page has it, and a second reader did not find it"
+ }
 }

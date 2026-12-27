@@ -142,7 +142,9 @@ mountain are in `tools/official/snapshot_sources.json` (`--source kind:arg` for 
 - `intermaps:<map>`: written, but not used. See the rule below.
 - **The rule for reading a site: its robots.txt decides**, read first, with the User-Agent `weski-build`
   (`node tools/dev/robots.mjs <host>`, in a command of its own; it says STOP when the site names Claude or Anthropic, or
-  when robots.txt could not be read). A path it
+  when robots.txt could not be read). Fetch each page, map or leaflet with
+  `node tools/dev/fetch_allowed.mjs <https address> <file>`: it compares the whole address, folder and file name
+  included, with robots.txt of the site with and without "www", and refuses a closed one. A path it
   closes is not fetched and the source is recorded as skipped with the reason; so is any 401, 403 or 429. Never a
   browser User-Agent. Found 2026-12-15: `winter.intermaps.com` closes `/*/` (its `/<map>/data` and grid files), and
   `courchevel.com` closes `/api/` (its Lumiplan data), so neither is read; `mtnpowder.com/feed` and the les3vallees.com

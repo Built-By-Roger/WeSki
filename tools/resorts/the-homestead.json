@@ -30,5 +30,10 @@
  "terrain_shares": {
   "1m": 76.9,
   "10m": 23.1
- }
+ },
+ "way_names": {
+  "1339938731": "Snow Drop",
+  "256967681": "North Face"
+ },
+ "way_names_note": "as printed on the resort's own trail map (www.thehomesteadresort.com, trail map page, read 2026-12-26); Lamb's Quarters is the green run beside the Little Pony lift there, which is not on ours"
 }

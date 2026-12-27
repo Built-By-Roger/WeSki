@@ -41,5 +41,11 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "one_way_lifts": [
+  "97465638",
+  "624082272",
+  "97465634"
+ ],
+ "one_way_lifts_note": "the bulletin lists these chairs only as lifts up; the resort's own pages do not say that anyone rides down this chair in winter"
 }

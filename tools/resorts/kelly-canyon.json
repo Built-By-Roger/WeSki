@@ -35,6 +35,14 @@
  },
  "way_names": {
   "13882627": "Broadway",
-  "13880370": "Figure 8"
- }
+  "13880370": "Figure 8",
+  "375130141": "Mule Train"
+ },
+ "way_names_note": "the resort's own map (kellycanyonresort.com/trail-map.pdf, made 2026-01-17, read again 2026-12-26)",
+ "way_tags": {
+  "375130141": {
+   "aerialway": "magic_carpet"
+  }
+ },
+ "way_tags_note": "the map draws Mule Train with the sign of its key for a carpet lift"
 }

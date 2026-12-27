@@ -12,7 +12,8 @@
   "Sohlalm": 1,
   "Tom Holzer-Abfahrt": 1,
   "Waldabfahrt": 2,
-  "Wetterl-Piste": 2
+  "Wetterl-Piste": 2,
+  "Rennstrecke": 2
  },
  "scheme": "colour",
  "changes": [
@@ -30,5 +31,7 @@
   "90674468": 2
  },
  "way_ratings_note": "2026-12-23: Waldrandlift 90674468: both runs from the top of lift C Waldrand, 6 Freeride Mini and 9 Rennstrecke, are red",
- "kept_note": "2026-12-23: 12 Ploderer-Freeride (red) is not on our map."
+ "kept_note": "2026-12-23: 12 Ploderer-Freeride (red) is not on our map.",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 90674468 is 9 Rennstrecke, red, sure; 550250946 is not found (11 Almboden-Wiese joins the Holzer-Abfahrt much further right)",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map with its numbered list (www.niederalpl.at, read 2026-12-26; every level is the same or harder on ours. Not on ours: 6 Freeride Mini and 12 Ploderer-Freeride (red). No rescue number found"
 }

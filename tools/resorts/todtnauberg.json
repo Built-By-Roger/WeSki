@@ -35,5 +35,21 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "675380924": "Hauptabfahrt",
+  "96366758": "Hauptabfahrt",
+  "908658346": "Hauptabfahrt",
+  "96366757": "Free-Ride Hang",
+  "908402781": "Parsen-Abfahrt",
+  "933319010": "Parsen-Abfahrt",
+  "932888370": "Skiweg",
+  "930718495": "Skiweg",
+  "549011475": "Carvinghang",
+  "549011476": "Carvinghang",
+  "549011477": "Flutlicht-Abfahrt",
+  "932888369": "Flutlicht-Abfahrt",
+  "562489550": "Kapellen-Skiroute"
+ },
+ "way_names_note": "as printed on the lift company's own Pistenplan 2026 (skilifte-todtnauberg.de, read 2026-12-26)"
 }

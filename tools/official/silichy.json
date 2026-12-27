@@ -1,6 +1,6 @@
 {
- "source": "Silichy's own piste map (silichy.by/karta-centra), legend read",
- "fetched": "2026-12-15",
+ "source": "the resort's own map (silichy.by, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Вучэбная Траса": 0,
   "Трампліны": 3,
@@ -9,5 +9,7 @@
   "Траса №3": 1,
   "Траса №4": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every numbered line placed the same way and every level the same; nothing drawn where 1A, 1Б and the snow park run",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own map (silichy.by, read 2026-12-26); every level is the same (its legend: blue medium, red hard, black very hard). 9 Детская трасса is green there and stays blue; 1A (blue), 1Б (red, a guess) and Сноупарк are not drawn as lines. Drawn there and not on ours: №5 (black), №6 (blue), the tubing run"
 }

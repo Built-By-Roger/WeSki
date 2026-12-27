@@ -41,5 +41,9 @@
  ],
  "isolated_notes": {
   "Kasererwiese": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "two_way_lifts": [
+  "485884144"
+ ],
+ "two_way_lifts_note": "the lift company's winter prices 12.12.2026 to 29.3.2027: 'Kofel Ticket Berg- und Talfahrt' and 'Berg- oder Talfahrt' (www.patscherkofelbahn.at, read 2026-12-26)"
 }

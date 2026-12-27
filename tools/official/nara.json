@@ -1,6 +1,6 @@
 {
- "source": "Nara piste map 2022-23 (nara.ch, aperture impianti page), read by hand: our runs 1-7 are the resort's piste numbers; cross-checked with the resort's second map",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste map 2022-23 (nara.ch, Nara_Cartina-2022-23.jpg, the one linked on its page of lifts and runs, read 2026-12-26) and the list of runs on the same page (state of winter 2025/26; names, no levels)",
+ "fetched": "2026-12-26",
  "runs": {},
  "scheme": "colour",
  "numbers": {
@@ -12,5 +12,42 @@
   "6": 1,
   "7": 4
  },
- "note": "Run 7 (Monti, Cancorì to Leontica) is drawn red on the resort's maps but is a ski route in OpenStreetMap: kept at the harder ski-route level, since a number match may not make a run easier."
+ "note": "Run 7 (Monti, Cancorì to Leontica) is drawn red on the resort's maps but is a ski route in OpenStreetMap: kept at the harder ski-route level, since a number match may not make a run easier.",
+ "way_ratings": {
+  "386226304": 1,
+  "553338319": 2
+ },
+ "way_ratings_note": "Two short pieces between the same two junctions above Cancorì, which ours had the wrong way round. 386226304 (inner, 104 m, steepest 30 m 21 degrees) is part of the blue 6: the resort's own piste map 2022-23 (nara.ch, Nara_Cartina-2022-23.jpg, the one linked on its page of lifts and runs, read 2026-12-26) draws one unbroken blue line between two pieces that are surely 6, both readers see it blue, and the red fork beside it is identified on ours; the second reader calls the number \"probable\". 553338319 (outer, 201 m, 15 degrees) is the red second fork at the end of 3.",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every line placed the same way and every level the same, except the two pieces above Cancorì (see way_ratings_note); 7 is red on the map, its top and its end unsure; 1 could also be the run numbered 9",
+ "full_check": "2026-12-26: numbers, levels, lines and lifts compared with the resort's own piste map 2022-23 (nara.ch, Nara_Cartina-2022-23.jpg, the one linked on its page of lifts and runs, read 2026-12-26), names taken from the list of runs on the same page (state of winter 2025/26; names, no levels). The list calls 8 Sci Lift 2000 and 10 the sledge run; on the map it is the other way round. 553338316 is the black 10 of the map. 553338310 (red, 177 m) and 386227391 (hidden) are not drawn. Not on ours: a second red line right of the Bassa di Nara lift (1 or 9), a second branch of 2 near Pian Nara, the red link from 6 straight down to Cancorì, the blue 8 with sledge signs from Cancorì to Leontica",
+ "changes": [
+  {
+   "run": "6 Pian Di (inner bend above Cancorì)",
+   "way": 386226304,
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own piste map 2022-23 (nara.ch, Nara_Cartina-2022-23.jpg, the one linked on its page of lifts and runs, read 2026-12-26): blue, one unbroken line between two pieces of 6",
+   "date": "2026-12-26",
+   "method": "map, by the unbroken line; both readers see it blue, the second calls the number probable; steepest 30 m 21 degrees",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "3 Bosco Nero (outer fork at its end)",
+   "way": 553338319,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own piste map 2022-23 (nara.ch, Nara_Cartina-2022-23.jpg, the one linked on its page of lifts and runs, read 2026-12-26): red",
+   "date": "2026-12-26",
+   "method": "map, by place, both readers; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ]
 }

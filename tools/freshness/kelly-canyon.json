@@ -5,15 +5,15 @@
   "season": null,
   "year": null,
   "source": "Kelly Canyon trail map (the resort's own PDF, kellycanyonresort.com/trail-map.pdf, made 2026-01-17, linked from its home page), read by hand 2026-12-22; earlier list from skimap.org map 39235",
-  "url": null,
+  "url": "https://kellycanyonresort.com/trail-map.pdf",
   "skimap_area": "486",
   "skimap_map": "39235",
-  "read_on": "2026-12-22"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
   "source": "Kelly Canyon trail map (the resort's own PDF, kellycanyonresort.com/trail-map.pdf, made 2026-01-17, linked from its home page), read by hand 2026-12-22; earlier list from skimap.org map 39235",
-  "fetched": "2026-12-22"
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-22"
@@ -26,8 +26,8 @@
   "source": "naip"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-o.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

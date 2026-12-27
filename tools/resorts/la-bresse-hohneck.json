@@ -50,5 +50,16 @@
  "drop_ways": {
   "200512292": "Traversée: on neither the resort's current piste list (labresse.labellemontagne.com, 2026-12-22) nor its 2026-27 piste map, which draws no line there",
   "204515097": "Kastelberg Variante: on neither the resort's current piste list (labresse.labellemontagne.com, 2026-12-22) nor its 2026-27 piste map, which draws no line there"
- }
+ },
+ "two_way_lifts": [
+  "671889543"
+ ],
+ "two_way_lifts_note": "labresse.labellemontagne.com/fr/forfaits, read 2026-12-26: 'Forfait Piéton – Le ticket permet d'accéder au circuit raquettes Labell'Balade. 1 Aller/Retour piéton raquettes'",
+ "one_way_lifts": [
+  "48066457",
+  "48066459",
+  "48066468",
+  "48066483"
+ ],
+ "one_way_lifts_note": "Belle Hutte, Grand Artimont, Petit Artimont and Le Chitelet: labresse.labellemontagne.com (passes and safety pages, read 2026-12-26) sells walkers a way up and down on one lift only, for the snowshoe trail, and says nothing about riding down on these"
 }

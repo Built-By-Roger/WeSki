@@ -4,7 +4,7 @@
  "scheme": "colour",
  "runs": {
   "Columba": 1,
-  "Aquarius": 2,
+  "Aquila": 2,
   "Ariès": 3,
   "Auriga": 1,
   "Scorpius": 2,
@@ -25,6 +25,8 @@
  "confirm": {
   "way 277069528": "Auriga, blue on the resort's map"
  },
- "not_on_map_note": "Aquila (red), the Bank Slalom and La Ripaaa are not on our map.",
- "changes": []
+ "not_on_map_note": "The upper line called Aquarius, the Bank Slalom and La Ripaaa are not on our map.",
+ "changes": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 277069525 is red and probably Aquila; Le Lac and Scorpius placed the same way",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map 2025-26 (www.serreponcon.com, plan-des-pistes-de-reallon-2025-2026.pdf, read 2026-12-26); every level is the same. Not on ours: Aquarius, Bank Slalom, La Ripaaa, Vallons de Chabrières, Les Maneilles and the lift Oucanes. The rescue number is in src/emergency.json"
 }

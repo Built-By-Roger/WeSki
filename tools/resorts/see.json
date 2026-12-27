@@ -39,5 +39,9 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "two_way_lifts": [
+  "51842448"
+ ],
+ "two_way_lifts_note": "www.kappl-see.com/de/tickets-preise/skipasspreise-betriebszeiten, read 2026-12-26: 'Medrigjochbahn: täglich bis 17:00 Uhr, letzte Bergfahrt um 16:30 Uhr'"
 }

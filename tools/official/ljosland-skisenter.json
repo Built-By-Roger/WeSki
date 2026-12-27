@@ -30,5 +30,6 @@
  "unconfirmed": {
   "1123549065": "the way from the top of lift 1 to the foot of lift 2 (96 m, 7 % on average): no line on the resort's map. Not marked as a guess on the live map (2026-12-25): with the mark one green trip in v1.3.0 gets 35 m more blue ground."
  },
- "not_on_our_map": "two forest runs (Skogsløype, at one's own risk) and the children's belt"
+ "not_on_our_map": "two forest runs (Skogsløype, at one's own risk) and the children's belt",
+ "full_check": "2026-12-26: levels, lines and lifts compared again with the resort's map (ljoslandinfo.no/skisenter); every level is the same. Not on ours: two forest runs and the children's belt. No rescue number is printed"
 }

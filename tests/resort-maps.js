@@ -111,8 +111,9 @@ export function testMountains(part) {
         expect(resort.sources.checked).toBeTruthy();
         for (const t of resort.trails) if (t.hide) expect(typeof t.hide).toBe('string');
         for (const l of resort.lifts) if (l.hide) expect(typeof l.hide).toBe('string');
-        // no run is drawn in an easier colour than the level directions use (tools/official_ratings.py LEVEL_COLOUR)
-        if (resort.scheme) expect(resort.trails.filter((t) => t.c < [0, 2, 3, 3][t.d]).map((t) => `${t.name} (${t.osm})`)).toEqual([]);
+        // a run's colour and the level directions use belong together (tools/check_easier.py signs_apart); a black run may
+        // keep the expert level
+        if (resort.scheme) expect(resort.trails.filter((t) => !t.hide && t.c != null && t.d !== [0, 0, 1, 2, 3][t.c] && !(t.d === 3 && t.c === 3)).map((t) => `${t.name} (${t.osm})`)).toEqual([]);
         // zones: only known kinds, with geometry inside the map
         const kinds = ['slow', 'family', 'race', 'park', 'extreme', 'free'];
         for (const t of resort.trails) if (t.z) expect(kinds).toContain(t.z);

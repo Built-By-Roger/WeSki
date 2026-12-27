@@ -4,11 +4,11 @@
  "trail_map": {
   "season": "2026-27",
   "year": 2025,
-  "source": "the resort's own course page (madarao.jp/ski/course), which gives each course its level in words, and its 2026/27 trail map (PDF made 2026-10-08), whose list and lines agree; both read 2026-12-22. Earlier: trail map 2025 (skimap.org map 41155)",
-  "url": null,
+  "source": "the resort's own 2026/27 trail map and course page",
+  "url": "https://www.madarao.jp/system/wp-content/uploads/2025/09/map2026_2027_sizeB4_20261008.pdf",
   "skimap_area": "1628",
   "skimap_map": "41155",
-  "read_on": "2026-12-22"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
@@ -26,8 +26,8 @@
   "source": "gsi"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "#837"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

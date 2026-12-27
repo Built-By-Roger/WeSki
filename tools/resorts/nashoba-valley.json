@@ -50,5 +50,11 @@
  },
  "rename": {
   "Dogleg": "Dog Leg"
- }
+ },
+ "way_tags": {
+  "215697994": {
+   "aerialway:occupancy": "3"
+  }
+ },
+ "way_tags_note": "Chief Triple, as on the resort's own trail map 2026 (skinashoba.com, file Nashoba-Trail-Map-2026.jpg, read 2026-12-26)"
 }

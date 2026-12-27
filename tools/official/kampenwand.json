@@ -2,7 +2,10 @@
  "source": "www.kampenwand.de/winter/skigebiet: the piste plan slopeplan.jpg (runs 1 to 4, blue leicht, red mittelschwer, black schwer) and the text beside it, read 2026-12-23; robots.txt open",
  "fetched": "2026-12-23",
  "scheme": "colour",
- "runs": {},
+ "runs": {
+  "3": 2,
+  "4": 3
+ },
  "way_ratings": {
   "674085036": 2,
   "97143469": 2,
@@ -30,7 +33,7 @@
   "674085033": 1,
   "674085034": 1
  },
- "way_ratings_note": "The plan draws run 3, the valley run below the Kaltwasser lift, red all the way to the car park, so its six pieces that were blue on live are red. 674085037 and 598367109 are the lower part of the red 2 from the top station. The blue 2 from the Kaltwasser lift is a line of its own on the plan and only crosses the red 2 just above the Rossleiten lift foot; our map lacks that line (for the next rebuild), so these two are red. 49070323 is the last 184 m of the red 1 to the Steinling lift; the blue 1 is 29384171, which goes down beside it on its own line. (An earlier note here called these three shared with a blue run; the plan does not show that.) 29383958 and 48465081 (black on live) are not drawn as black on the plan and 674085035 (red on live) is the blue lower part of run 2; all three keep the harder rating of live. 29384170 is not on the plan and stays red.",
+ "way_ratings_note": "The plan draws run 3, the valley run below the Kaltwasser lift, red all the way to the car park, so its six pieces that were blue on live are red. 674085037 and 598367109 are the lower part of the red 2 from the top station. The blue 2 from the Kaltwasser lift is a line of its own on the plan and only crosses the red 2 just above the Rossleiten lift foot; our map lacks that line (for the next rebuild), so these two are red. 49070323 is the last 184 m of the red 1 to the Steinling lift; the blue 1 is 29384171, which goes down beside it on its own line. (An earlier note here called these three shared with a blue run; the plan does not show that.) 29383958 and 48465081 (black on live) are not drawn as black on the plan and 674085035 (red on live) is the blue lower part of run 2; all three keep the harder rating of live. 29384170 is not on the plan and stays red. 674085035, the lower part of 2, is blue on the plan and stays red without a guess mark: its steepest 30 m are 26 degrees, and the mark would send blue skiers up to 424 m further on foot.",
  "changes": [
   "674085036: blue to red",
   "97143469: blue to red",
@@ -41,5 +44,11 @@
   "674085037: blue to red",
   "598367109: blue to red",
   "49070323: blue to red"
- ]
+ ],
+ "unconfirmed": {
+  "29383958": "probably the end of the red 2 on the resort's plan, told by its place only: it stays black",
+  "48465081": "the plan draws one red line, 3, where ours has two; this steeper one stays black"
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 3 and 4 sure; 2 and 1 sure or likely as here; 29384170 and the link 674085033 not found",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste plan (www.kampenwand.de/winter/skigebiet, slopeplan.jpg, read 2026-12-26); every level is the same or harder on ours. 29384170 is hidden now. 674085035, the lower part of 2, is blue on the plan but stays red, because its steepest 30 m are 26 degrees; it has no guess mark, because the mark would send blue skiers up to 424 m further on foot. Not on ours: the blue 2 from the Kaltwasser lift to the foot of the Roßleiten lift. The page still says that the lifts Roßleiten, Steinling and Kaltwasser stand still 'im Winter 2025'; for this winter it is not clear. No rescue number found"
 }

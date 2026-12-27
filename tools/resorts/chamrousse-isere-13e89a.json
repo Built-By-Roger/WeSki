@@ -68,5 +68,11 @@
    "why": "28 m between ways 210617648 and 1374698195: the resort's 2026-27 plan draws the run without a break (read 2026-12-23). Leave out if OpenStreetMap has the piece"
   }
  ],
- "keep_traced": ["La Traversée du Rat"]
+ "keep_traced": ["La Traversée du Rat"],
+ "way_names": {
+  "675669939": "Mur du Téléski"
+ },
+ "way_names_note": {
+  "675669939": "in OpenStreetMap a backcountry line without a name; Mur du Téléski, printed black on the resort's 2026-27 map, read 2026-12-26, two readings agree"
+ }
 }

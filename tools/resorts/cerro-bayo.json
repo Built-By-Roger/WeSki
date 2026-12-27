@@ -38,6 +38,21 @@
   "skimap": "1123",
   "web": "https://www.cerrobayo.com.ar/"
  },
+ "way_names": {
+  "1362073540": "3"
+ },
+ "way_names_note": "beside the third carpet on the resort's piste map (www.cerrobayo.com.ar/montana/mapa/, read 2026-12-26 by two readers)",
+ "way_tags": {
+  "259067300": {
+   "aerialway:occupancy": "4"
+  },
+  "259067305": {
+   "aerialway:occupancy": "4"
+  }
+ },
+ "way_tags_note": "the resort's technical page (www.cerrobayo.com.ar/montana/ficha/, read 2026-12-26) calls both gondolas telecabinas cuádruples",
+ "poi_kinds": {"El Oso": "food"},
+ "pois_note": "2026-12-26: a restaurant on the resort's piste map and its page of places to eat (www.cerrobayo.com.ar/servicios/gastronomia/, Oso Point)",
  "area_name": "Cerro Bayo",
  "area_buffer": 300,
  "terrain_source": "Copernicus DEM GLO-30, 30 m (produced using Copernicus WorldDEM-30, DLR e.V. and Airbus, provided under COPERNICUS by the European Union and ESA) (30 m 100%)",

@@ -39,5 +39,17 @@
  ],
  "isolated_notes": {
   "Tubing Park Tow": "rule: tubing or sledding lift"
- }
+ },
+ "way_tags": {
+  "242368169": {
+   "aerialway:occupancy": "3"
+  },
+  "242368170": {
+   "aerialway:occupancy": "3"
+  },
+  "242368171": {
+   "aerialway:occupancy": "3"
+  }
+ },
+ "way_tags_note": "Powder Bear, Polar Bear and Black Bear are called Triple in the lift key of the resort's own trail map of 2025 (www.kingpine.com, file King-Pine-Ski-Area-and-PSR-XC-Map_2025.jpg, read 2026-12-26)"
 }

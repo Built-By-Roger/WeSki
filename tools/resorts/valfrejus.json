@@ -40,5 +40,12 @@
   "other": 100.0
  },
  "way_tags": {"159556785": {"aerialway:detachable": "yes"}},
- "way_tags_note": "Punta Bagna: detachable chair on the resort's own lift bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=valfrejus&lang=fr, type DETACHABLE_CHAIRLIFT, read 2026-12-25); no ride time given"
+ "way_tags_note": "Punta Bagna: detachable chair on the resort's own lift bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=valfrejus&lang=fr, type DETACHABLE_CHAIRLIFT, read 2026-12-25); no ride time given",
+ "way_names": {
+  "252887824": "Stade du Col"
+ },
+ "way_names_note": "by the name on the line on the resort's own piste map (www.valfrejus.ski, plan-pistes-Valfrejus-2023-2024.jpg, read 2026-12-26), two readings agree",
+ "drop_ways": {
+  "1343101070": "unnamed ski route: neither on the resort's own piste map (www.valfrejus.ski, plan-pistes-Valfrejus-2023-2024.jpg, read 2026-12-26), found so by two readers, nor in its bulletin"
+ }
 }

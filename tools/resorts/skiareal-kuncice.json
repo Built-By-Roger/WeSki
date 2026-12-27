@@ -39,9 +39,23 @@
     16.932678,
     50.18835
    ],
-   "",
-   ""
+   "3 Objízdná",
+   "4 Večerní"
   ]
  },
- "split_ways_note": "the first 37 m are the resort's runs 3 (blue) and 4 Večerní (red) together: cut where 1247655939 leaves. Resort's own map, read 2026-12-24"
+ "split_ways_note": "the first 37 m are the resort's runs 3 (blue) and 4 Večerní (red) together: cut where 1247655939 leaves. Resort's own map, read 2026-12-24",
+ "way_names": {
+  "1149931228": "2 Hájovna",
+  "1247655939": "3 Objízdná",
+  "1247655938": "3 Objízdná",
+  "1149931225": "5 Triangl",
+  "1247655940": "5 Triangl",
+  "1149931226": "6 Severní",
+  "1149931224": "7 Klopená"
+ },
+ "way_names_note": "numbers and names on the resort's own live map and list of runs (skikuncice.cz, read 2026-12-26), two readings agree; 1149931224 was wrongly called Severní",
+ "drop_ways": {
+  "564123850": "the lift Vlek H130: neither the map nor the list of five lifts has it, and a second reader did not find it: the resort's own live map and list of runs (skikuncice.cz, read 2026-12-26)",
+  "1247657656": "a slope of 183 m between 3 and 4: neither on the map nor in the list, and a second reader did not find it: the resort's own live map and list of runs (skikuncice.cz, read 2026-12-26)"
+ }
 }

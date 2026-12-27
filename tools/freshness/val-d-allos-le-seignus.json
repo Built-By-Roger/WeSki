@@ -3,17 +3,17 @@
  "name": "Val d'Allos - Le Seignus",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station seignus), 2026-12-17",
-  "url": null,
+  "year": 2026,
+  "source": "the resort's own piste map 2026 (www.seignus-allos.fr, plan-pistes-seignus-2026.jpg, read 2026-12-26); and the resort's piste bulletin (Lumiplan)",
+  "url": "https://www.seignus-allos.fr/media/v/e098723410/image/leseignusb2c/cms/media/documents/plan-pistes-seignus-2026.jpg",
   "skimap_area": "669",
   "skimap_map": null,
-  "read_on": "2026-12-17"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station seignus), 2026-12-17",
-  "fetched": "2026-12-17"
+  "source": "the resort's own piste map 2026 (www.seignus-allos.fr, plan-pistes-seignus-2026.jpg, read 2026-12-26); and the resort's piste bulletin (Lumiplan)",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-v.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

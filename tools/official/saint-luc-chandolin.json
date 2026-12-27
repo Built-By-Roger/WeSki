@@ -1,6 +1,6 @@
 {
- "source": "the resort's own piste and lift report, Saint-Luc/Chandolin on infosnow.ch (https://www.infosnow.ch/~apgmontagne/?lang=fr&id=176&tab=map-wi, 'Mise à jour: 22.12.2026 12:31', the status map the lift company publishes; its own site saint-luc-chandolin.ch forwards to valdanniviers.ch, which answers automated clients with a Cloudflare challenge): every piste with number, name and colour icon (13 blue, 14 red, 15 black, 16 yellow = itinerary, ski route; 17 half blue half red, taken as red) and every lift with number, name and kind icon, read from the page's own tooltip data by script on 2026-12-22, and the drawn panorama on that page, rendered and read by eye from enlarged crops (open pistes in their colour, closed ones grey) to tie each piste to the map's runs by its lifts and junctions. Replaces the reading of the same report of 2026-12-15",
- "fetched": "2026-12-22",
+ "source": "the resort's own piste map on infosnow.ch (?id=176&tab=map-wi, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "scheme": "colour",
  "runs": {
   "Armina": 2,
@@ -67,7 +67,7 @@
  "runs_note": "Names as the report writes them, apart from the backtick in 'Traverse de l`Illhorn' (written with an apostrophe) and its typo 'Cabane lllhorn' (kept). The report numbers its pistes 1 to 39, the numbers used in this note; OpenStreetMap carries no piste refs here and one OpenStreetMap name starts with a wrong number ('34 - Bisses'), so no \"numbers\" list is kept. Four pistes carry the half blue, half red icon (13 Tignousa, 15 Forêt, 17 Cohà, 25 Crêt de la Motte); the panorama draws 13 and 17 with a blue and a red section; each is taken as red on every piece, never blue. map_names were tied by the drawn panorama, with the lifts as anchors: La Digue = 10 (Etables base to the Illhorn middle station), Tignousa Ecole = 4 (beside the Ecole lift in the St-Luc beginners' zone), La Luge = 7, La Tza = 8, Route de Gozan = the last part of 3 into Chandolin, Rothorn = 28 (Col top to the Rotsé base), Prilett = the bottom of 21 to the Gîte du Prilett, Rotsé (the map's top piece from the Rotsé chair top to the junction where Forêt starts) = 30 L'Epaule black, Grande Remointze (the map's red piece from the Tza base east to the Rothorn run and blue piece back west to the Etables base) = 25 Crêt de la Motte, whose two drawn paths follow the same loop. '34 - Bisses' is a 7 m OpenStreetMap piece above the Gîte du Prilett: 34 on the report is Itinéraire Epaule and 32 Bisse is an itinerary, so it is not matched. 'L'Illhorn' (OpenStreetMap way 1019461367, the Illhorn middle station down to the Illhorn Inférieur base) is not the red 27 Illhorn: the panorama draws that stretch as part of 12 Village Chandolin (blue); it is held red under way_ratings.",
  "way_ratings": {
   "1019461367": 2,
-  "65785315": 3,
+  "65785315": 2,
   "134039824": 4,
   "1551951724": 4,
   "70684355": 4,
@@ -77,7 +77,7 @@
   "1469818322": 4,
   "89429385": 4
  },
- "way_ratings_note": "Held, easier on the resort's report than on the map, until a second read: L'Illhorn 1019461367 stays red (the panorama draws it as 12 Village Chandolin, blue); L'Epaule 65785315 stays black (the map's piece from the Forêt junction to the Rotsé chair base, which the panorama draws as 31 Rouge de l'Epaule, red; 30 L'Epaule black is only the short top piece, the map's 'Rotsé'). Made harder: the chain of OpenStreetMap pieces named 'Itineraire' (134039824, 1551951724, 70684355, 89429368, 1259042364, 1469818323, 89429385) and the 29 m 'Route du Toûno' piece 1469818322 between them, from the Le Poyo pieces below the Pas-de-Boeuf base west to the bottom of Forêt, are black on the map; the panorama draws 39 Itinéraire Le Poyo along that line (from the Pas-de-Boeuf base to the foot of 15 Forêt, where 29 Funiculaire starts), so they take the itinerary class (ski route). The other three 'Itineraire' pieces (1368417733 near the Bella-Tola base, 1551951726 between Sources and Roua, 1551951727 below the Col top) are not tied to one listed itinerary and keep their map class.",
+ "way_ratings_note": "Held, easier on the resort's report than on the map, until a second read: L'Illhorn 1019461367 stays red (the panorama draws it as 12 Village Chandolin, blue). 65785315 is 31 Rouge de l'Epaule, red: the number stands on the line, read by two readers (2026-12-26); 30 L'Epaule, black, is only the short piece above it (65785348). Made harder: the chain of OpenStreetMap pieces named 'Itineraire' (134039824, 1551951724, 70684355, 89429368, 1259042364, 1469818323, 89429385) and the 29 m 'Route du Toûno' piece 1469818322 between them, from the Le Poyo pieces below the Pas-de-Boeuf base west to the bottom of Forêt, are black on the map; the panorama draws 39 Itinéraire Le Poyo along that line (from the Pas-de-Boeuf base to the foot of 15 Forêt, where 29 Funiculaire starts), so they take the itinerary class (ski route). The other three 'Itineraire' pieces (1368417733 near the Bella-Tola base, 1551951726 between Sources and Roua, 1551951727 below the Col top) are not tied to one listed itinerary and keep their map class.",
  "changes": [
   {
    "run": "Itineraire",
@@ -102,6 +102,20 @@
    "source": "https://www.infosnow.ch/~apgmontagne/?lang=fr&id=176&tab=map-wi (25 Crêt de la Motte, half blue half red icon, taken as red; its drawn loop from the Tza base to the Rothorn run and back to the Etables base matches the map's two Grande Remointze pieces; the blue one is way 50538669, the red one 50538676 is unchanged)",
    "date": "2026-12-22",
    "method": "eye"
+  },
+  {
+   "run": "L'Epaule, now Rouge de l'Epaule",
+   "way": 65785315,
+   "from": 3,
+   "to": 2,
+   "source": "the resort's own piste map on infosnow.ch (?id=176&tab=map-wi, read 2026-12-26): 31, red, from the junction with 30 and 15 to the foot of the Rotsé lift; the list there has 31 Rouge de l'Epaule, red",
+   "date": "2026-12-26",
+   "method": "map, by the number on the line, both readers; EASIER; steepest 30 m 22 degrees",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
   }
  ],
  "lifts": [
@@ -132,5 +146,7 @@
   "Pas-de-Boeuf": "the map's Pas de Boeuf",
   "Bella-Tola": "the map's Bella Tola",
   "Col des Ombrintzes": "one lift on the report; the map has two OpenStreetMap lines of that name (1811 m from 2317 m and 940 m from 2485 m, both to 2767 m)"
- }
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 65785315 is the red 31 (the number stands on the line), 65785348 the black 30, La Forêt the red 15, Village Chandolin the blue 12, Illhorn the red 27",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map on infosnow.ch (?id=176&tab=map-wi, read 2026-12-26); every other level is the same or harder on ours. L'Illhorn 1019461367 stays red (the map draws it as the blue 12). The funicular from St-Luc is not on ours. The rescue signs carry no number"
 }

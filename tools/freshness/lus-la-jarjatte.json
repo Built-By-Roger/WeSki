@@ -3,15 +3,18 @@
  "name": "Lus la Jarjatte",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": null,
+  "year": 2014,
+  "source": "the piste map of Lus-la-Jarjatte that the Drôme tourist office links on its page of the station (PDF on static.apidae-tourisme.com, drawn December 2014), read 2026-12-24 twice, the second time blind; robots.txt open. An old drawing: not enough for the rating-checked mark by itself",
   "url": null,
   "skimap_area": "710",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-24"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "the piste map of Lus-la-Jarjatte that the Drôme tourist office links on its page of the station (PDF on static.apidae-tourisme.com, drawn December 2014), read 2026-12-24 twice, the second time blind; robots.txt open. An old drawing: not enough for the rating-checked mark by itself",
+  "fetched": "2026-12-24"
+ },
  "osm": {
   "built": "2026-12-13"
  },
@@ -23,8 +26,8 @@
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Partly checked (#837): levels, names and lifts against the resort's own list; its map could not be read. See tools/bulk/full-checks-zf.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

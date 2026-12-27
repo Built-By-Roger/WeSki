@@ -17,10 +17,11 @@
   "355931421": 1,
   "355931425": 1,
   "355931430": 1,
-  "355931429": 1
+  "355931429": 1,
+  "20355931431": 0,
+  "20355931424": 0
  },
  "way_ratings_note": "The map is drawn looking south from the lift foot, so it is our map turned half round: the lift foot is north and the magic carpet east on both. The legend has only two levels, facile (green) and difficile (dark blue square), stored as blue: on Quebec signs a blue square is \"difficile\" and a black diamond \"très difficile\", and this map has no diamond at all. 355931422 and 635161780 are 1; 355931427 is 1A, from 1 across to 2; 355931423 is 3 with its left arm, and 355931426 with 634016255 its right arm: green. 355931431 is 2, difficile down to where 1A joins and green below that; it is one line, so all of it is blue until it can be split. 355931428 with 355931424 is 4, difficile until it meets the right arm of 3, which its last part shares; also one line, so blue. 355931430 is 3A, crossing under the lift; 355931429 is 3B. 355931421 and 355931425 are the runs west of 4, which the map numbers 4A, 5 and 6, all difficile. The site maneige.ski also counts 7 difficult runs (search result only).",
- "notes": "For the next rebuild: split 2 where 1A joins and 4 where 3 joins, and give the runs their numbers; the map numbers three runs west of 4, ours has two lines there.",
  "changes": [
   "355931431: green to blue, 351 m",
   "355931424: green to blue, 501 m",
@@ -28,6 +29,43 @@
   "355931425: green to blue, 570 m",
   "355931430: green to blue, 237 m",
   "355931429: green to blue, 102 m",
-  "All seven difficile lines were stored as black for a short time on 2026-12-23, because the square was read as a black one; corrected to blue after two more readings, 355931428 back to the blue it had."
- ]
+  "All seven difficile lines were stored as black for a short time on 2026-12-23, because the square was read as a black one; corrected to blue after two more readings, 355931428 back to the blue it had.",
+  "355931431: green to blue, 351 m",
+  "355931424: green to blue, 501 m",
+  "355931421: green to blue, 472 m",
+  "355931425: green to blue, 570 m",
+  "355931430: green to blue, 237 m",
+  "355931429: green to blue, 102 m",
+  "All seven difficile lines were stored as black for a short time on 2026-12-23, because the square was read as a black one; corrected to blue after two more readings, 355931428 back to the blue it had.",
+  {
+   "run": "Piste 2 (below 1A)",
+   "way": 20355931431,
+   "from": 1,
+   "to": 0,
+   "source": "the resort's own alpine ski map (www.parcmontbellevue.com, Carte-pistes-ski-alpin-03-12-2024, read 2026-12-26): 2, green below 1A",
+   "date": "2026-12-26",
+   "method": "map, by number and place; easier",
+   "second_read": {
+    "to": 0,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Piste 3 (right arm, was the end of 4)",
+   "way": 20355931424,
+   "from": 1,
+   "to": 0,
+   "source": "the resort's own alpine ski map (www.parcmontbellevue.com, Carte-pistes-ski-alpin-03-12-2024, read 2026-12-26): 3, green",
+   "date": "2026-12-26",
+   "method": "map, by number and place; easier",
+   "second_read": {
+    "to": 0,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every numbered line placed the same way, with these levels and the same two places of change",
+ "full_check": "2026-12-26: numbers, levels, lines and lifts compared with the map. The carpet 40875834 is only a 3 m stub on ours. Printed there and not on ours: 1B, 1C and 4A"
 }

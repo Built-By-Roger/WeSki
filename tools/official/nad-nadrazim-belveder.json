@@ -1,6 +1,6 @@
 {
- "source": "the resort's own piste map, www.skinadrazi.cz, read 2026-12-24; robots.txt open",
- "fetched": "2026-12-24",
+ "source": "the resort's own drawn map and list (www.skinadrazi.cz, page interaktivni-mapa, framed from intmap.holidayinfo.cz, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "scheme": "colour",
  "partial": "1046599085 is probably blue, as on ours; 1137901908 (Belvederská, red) is not drawn; 1137901906 and 1137901907 are blue links on the map and red on ours, and keep the red until the next rebuild",
  "runs": {},
@@ -16,5 +16,7 @@
   "745696145": 2
  },
  "way_ratings_note": "read by place on a true plan by two readers, the second blind. 745696148 = 3; 745696152 = 2; 745696153 = 1a, blue at the top until it has crossed the lift and then red, the harder level is for the whole line; 745696154 = 1; 745696150 = 4a; 745696151 = 4; 745696144 = 6; 745696145 = 5. The map's orange counts as red",
- "changes": []
+ "changes": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every numbered line placed the same way and every level the same; 1a is blue down to just below the lift crossing and red from there; 1137901906 and 1137901907 are thin blue links without a number; 1046599085 and 1137901908 have no line",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own drawn map and list (www.skinadrazi.cz, page interaktivni-mapa, framed from intmap.holidayinfo.cz, read 2026-12-26). 1a is medium in the list and stays red all the way: its blue start ends at no junction. The two thin links are told only by their place and stay red. A thin blue link from 6 to the Transporta lift is not on ours"
 }

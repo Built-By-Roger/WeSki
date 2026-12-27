@@ -44,5 +44,21 @@
   "Stone Bridge": "Stonebridge",
   "Timberwolf": "Timber Wolf",
   "Wood Spur": "Woodspur"
- }
+ },
+ "way_names": {
+  "1063294396": "Eastern Escape"
+ },
+ "way_names_note": "green dashed line from the Cupid base to the start of Adios on the resort's own map (skigranitepeak.com, made 2025-09-30), two separate readings 2026-12-26; Buffett's Pass stands on neither its map nor its list",
+ "way_tags": {
+  "148285762": {
+   "aerialway:detachable": "yes"
+  },
+  "256900698": {
+   "aerialway:detachable": "yes"
+  },
+  "148286368": {
+   "aerialway:detachable": "yes"
+  }
+ },
+ "way_tags_note": "the resort's map draws Comet, Dasher and Cupid with the dashed line of its key for a high speed lift, and its page speaks of three high-speed lifts (skigranitepeak.com/mountain-info/trail-map-mountain-stats, read 2026-12-26); it gives no ride times"
 }

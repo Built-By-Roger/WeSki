@@ -4,11 +4,11 @@
  "trail_map": {
   "season": "2026-27",
   "year": 2027,
-  "source": "resort's own SKI AREA MAP 2027 (PDF)",
+  "source": "the resort's own SKI AREA MAP 2027",
   "url": "https://en.nozawaski.com/cms/wp-content/uploads/2026/11/Gerende2027-EN-web.pdf",
   "skimap_area": "1635",
   "skimap_map": "49582",
-  "read_on": "2026-12-22"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
@@ -26,8 +26,8 @@
   "source": "gsi"
  },
  "hand_check": {
-  "date": "2026-12-22",
-  "note": "all 44 printed courses read three ways (line, circle, list icon); 6 added; Rinkan, Challenge-39°Kabe, Hikage-B named; Karasawa and Utopia chairs dropped (not on the 2027 list, commented out on the lift-status page)"
+  "date": "2026-12-26",
+  "note": "#837"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

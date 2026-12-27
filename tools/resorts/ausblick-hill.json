@@ -30,5 +30,12 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "way_names": {
+  "1303179701": "Racer's Ruin",
+  "1303179706": "Devil's Delight",
+  "256888020": "Triple Chairlift",
+  "1303179707": "Handle Tow"
+ },
+ "way_names_note": "as printed on the ski hill's own trail map of 2025 (www.ausblick.org, read 2026-12-26)"
 }

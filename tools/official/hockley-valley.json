@@ -1,6 +1,6 @@
 {
- "source": "Hockley Valley trail map 2023-26 (skimap 28237)",
- "fetched": "2026-12-14",
+ "source": "the resort's own trail map (hockley.com, file HVR-Map-Billboard-96x48-1-scaled.jpg, uploaded October 2026, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "B.D.'s Choice": 1,
   "Boomerang": 1,
@@ -15,7 +15,10 @@
   "Sling Shot": 1,
   "Teddy Bear": 0,
   "The Divide": 1,
-  "Tunnel": 1
+  "Tunnel": 1,
+  "Magic Carpet Little Bear": 0
  },
- "blue_black": []
+ "blue_black": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way, Nosedive, Sling Shot and Little Bear as probable; every level the same. The unnamed blue link 207370906 is not on the map",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the map; all levels are the same and no named run is missing. The Dark Slide on the map is a tube on Easy Rider, not a run"
 }

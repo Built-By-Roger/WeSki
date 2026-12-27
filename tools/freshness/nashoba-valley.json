@@ -3,17 +3,17 @@
  "name": "Nashoba Valley",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": "Nashoba Valley trail map, skimap.org map 30402, read by hand",
-  "url": null,
+  "year": 2026,
+  "source": "the resort's own trail map 2026 (skinashoba.com, file Nashoba-Trail-Map-2026.jpg, read 2026-12-26); and its own trail status list (skinashoba.com/snow_report/, all 17 trails with their level)",
+  "url": "https://skinashoba.com/trail-map/",
   "skimap_area": "436",
   "skimap_map": "30402",
-  "read_on": "2026-11-24"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "Nashoba Valley trail map, skimap.org map 30402, read by hand",
-  "fetched": "2026-11-24"
+  "source": "the resort's own trail map 2026 (skinashoba.com, file Nashoba-Trail-Map-2026.jpg, read 2026-12-26); and its own trail status list (skinashoba.com/snow_report/, all 17 trails with their level)",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-11-24"
@@ -26,8 +26,8 @@
   "source": "naip"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-p.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

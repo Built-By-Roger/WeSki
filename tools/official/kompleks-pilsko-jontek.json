@@ -1,6 +1,6 @@
 {
- "source": "pilsko.org 2026 piste map (mapapilsko_2026.jpg), colours read; runs numbered",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste map (pilsko.org, mapapilsko_2026.jpg, read 2026-12-26) and its list of runs (pilsko.org, read 2026-12-26, without levels)",
+ "fetched": "2026-12-26",
  "runs": {
   "1": 2,
   "1a": 2,
@@ -8,5 +8,7 @@
   "5": 2,
   "5a": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every numbered line placed the same way; 3 is a dark green, another shade than the green 4, and nothing explains it",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (pilsko.org, mapapilsko_2026.jpg, read 2026-12-26) and its list of runs (pilsko.org, read 2026-12-26, without levels). 3 Trasa sportowa is dark green on the map and red on ours: it stays red, because a sports run in a colour of its own is not a clear easy rating (steepest 30 m 18 degrees). Not drawn there: 5 below Szczawiny, the top of 6 from Kopiec, 1031415269, Dinbo"
 }

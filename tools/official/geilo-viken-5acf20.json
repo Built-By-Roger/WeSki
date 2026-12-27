@@ -34,7 +34,7 @@
    "method": "not applied: easier, waits for the rebuild and a second reading"
   }
  ],
- "not_on_map_note": "Neither list nor map shows the unnamed links 574089404 (black on our map, between Asleløypa and Hallingen) and 574089391. They keep the live rating",
+ "not_on_map_note": "574089404, a black link between Asleløypa and Hallingen, is hidden since 2026-12-26: neither on the map nor in the list. The unnamed link 574089391 is not on them either and keeps the live rating",
  "changes": [
   {
    "run": "Vestlialøypa",
@@ -55,5 +55,7 @@
    "method": "On the live map since 2026-12-24 (corrected copy)"
   }
  ],
- "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 574089404 is not on the map; Asleløypa and Hallingen placed the same way",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own trail map of 11-24 and its run list (www.skigeilo.no, read 2026-12-26); every level is the same or harder. Hidden: 574089404. Not on ours: 55 Geiloparken and 61 Hufseløypa. The number of the ski patrol is in src/emergency.json"
 }

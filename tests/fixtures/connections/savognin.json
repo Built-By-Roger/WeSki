@@ -10,6 +10,7 @@
  "lift_end": {},
  "uphill": {},
  "doubled": {
+  "Tigia ~ Tigia": "on purpose (2026-12-26): the hand-drawn piece fills the hole between two OpenStreetMap parts of this run, as the resort's leaflet draws it (extra_trails, \"piece\"); measured, it meets 326805356 and 818453116 only at its two ends and lies on neither of them",
   "Traumpiste ~ Traumpiste": "automatic build: accepted by the quality gate (tools/bulk/gate.py) within its limits, not looked at by a person"
  }
 }

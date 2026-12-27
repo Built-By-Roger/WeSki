@@ -16,7 +16,7 @@
   "Le Tétras": 2,
   "Le Vallon": 3,
   "Les Combes": 1,
-  "Les Dolines": 1,
+  "Dolines Basses": 1,
   "Les Pins": 2,
   "Marmottes": 2,
   "Marmottons": 2,
@@ -26,14 +26,14 @@
   "Promenade": 1,
   "Retour Station": 1,
   "Stade": 2,
-  "Écureuils": 0
+  "Écureuils": 0,
+  "Biches": 2
  },
  "scheme": "colour",
  "way_ratings": {
-  "30070616": 2,
   "30069515": 2
  },
- "way_ratings_note": "From the lines of the resort's map, 2026-12-22. 30070616 (Promenade on ours) starts at the top of the Cheiron lift, where the resort draws the red run Biches; only its lower part, from the Belette on, is the blue Promenade. One piece on our map, so all of it takes the harder colour. 30069515 (Liaison Promenade - Combes) is the red link from the same lift top to Les Combes.",
+ "way_ratings_note": "From the lines of the resort's map. 30070616 was one piece until 2026-12-26; now it is cut at the Belette into the red Biches and the blue Promenade. 30069515 (Liaison Promenade - Combes) is the red link from the same lift top to Les Combes.",
  "lifts": [
   "Cheiron",
   "Mounte Cala",
@@ -49,5 +49,37 @@
   "2026-12-22 hand check (map rebuilt 2026-12-22). All 25 runs we list agree with the resort's own list by name; nothing gets easier.",
   "Harder at the rebuild: the Promenade line from the top of the Cheiron lift and the link from there to Les Combes, blue to red (see way_ratings_note). Splitting Promenade at the Belette would let its lower part be blue again.",
   "Jas Loup (red) is the first part of our Le Loup. Gréo Parc is not on the resort's list or map: colour left as it is."
- ]
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 30070616 is the red Biches down to the Belette and the blue Promenade below; the three short pieces to the foot of Jas are red, the end of Bergerie; Retour Station, Dolines Basses, Stade and Écureuils placed the same way; Gréo Parc is not on the map",
+ "changes": [
+  {
+   "run": "Promenade (lower part)",
+   "way": 20030070616,
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own piste map (stations-greolieres-audibergue.com, Global-ALPIN-Greo-Site-Web-2-scaled.jpg, read 2026-12-26): Promenade, blue; the red Biches ends where the Belette comes in",
+   "date": "2026-12-26",
+   "method": "map, by the name on the line, both readers, and the list (Promenade blue); EASIER; steepest 30 m 18 degrees",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Retour Station, now Bergerie",
+   "way": "802121551 802121546 802121545",
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own piste map (stations-greolieres-audibergue.com, Global-ALPIN-Greo-Site-Web-2-scaled.jpg, read 2026-12-26): red, the end of Bergerie at the foot of Jas",
+   "date": "2026-12-26",
+   "method": "map, both readers; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ],
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (stations-greolieres-audibergue.com, Global-ALPIN-Greo-Site-Web-2-scaled.jpg, read 2026-12-26); every other level is the same. Hidden: Gréo Parc. The upper part of Le Loup is Jas Loup there, red too"
 }

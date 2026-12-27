@@ -67,5 +67,14 @@
    "end": true,
    "why": "its onward runs (Gamskar, Plattenkar) all start on the lift's line 40 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "way_tags": {
+  "1356042187": {
+   "piste:grooming": "no"
+  },
+  "1356042188": {
+   "piste:grooming": "no"
+  }
+ },
+ "way_tags_note": "2026-12-26: 1356042187: blue dashed connecting route (Verbindungsweg) from the Kirchbühellift top to the Gamsleitenbahn 1; 1356042188: blue dashed connecting route (Verbindungsweg) from 25a to the village. In OpenStreetMap backcountry lines without a name; drawn on the resort's own map, read 2026-12-26, two readings agree."
 }

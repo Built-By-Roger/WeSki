@@ -1,6 +1,6 @@
 {
- "source": "Laajavuori piste map 2026 (skimap.org map 49608)",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste map (laajis.fi, talvikartta.pdf, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Auris": 1,
   "Eturi": 2,
@@ -11,7 +11,9 @@
   "Länkkäri": 2,
   "Pateri": 1,
   "Takari": 2,
-  "Wild West": 2
+  "Wild West": 2,
+  "Banaani": 0,
+  "Pikkuri": 0
  },
  "scheme": "colour",
  "lifts": [
@@ -27,5 +29,11 @@
   "Auriksen Ränni": "activity B on the map",
   "FIS-kumpareet": "activity D, mogul strip beside slope 6",
   "Junnuparkki": "activity G, junior snow park"
- }
+ },
+ "way_ratings": {
+  "1012429785": 1
+ },
+ "way_ratings_note": "Junnuparkki is the blue line beside lift G",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (laajis.fi, talvikartta.pdf, read 2026-12-26) and the list on laajis.fi/rinneinfo. The list calls Eturi easy and Killeri medium, the map red and black: the harder stays"
 }

@@ -40,5 +40,11 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "way_names": {
+  "1013375736": "Skiroute B"
+ },
+ "way_names_note": {
+  "1013375736": "in OpenStreetMap a backcountry line without a name; the middle one of the three lines marked with a red diamond B, from the top of Hochzeiger 2.5 across 5 Kanonenrohr to run 6, on the resort's own winter map 2026-27; the resort's list calls it Skiroute B (ski route), read 2026-12-26, two readings agree"
  }
 }

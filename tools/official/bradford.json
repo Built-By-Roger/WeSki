@@ -1,6 +1,6 @@
 {
- "source": "the resort's own run list, https://skibradford.com/snow-report/, read 2026-12-23; 14 of 15 runs agree with it. The rest from: Ski Bradford trail map (skimap 7487)",
- "fetched": "2026-12-23",
+ "source": "the resort's own trail map (skibradford.com/trail-map/, file skimap.jpg, read 2026-12-26); and its run list (skibradford.com/snow-report/, read 2026-12-23 and 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Bumble Bee": 0,
   "Drone": 0,
@@ -18,5 +18,7 @@
   "Upper Yellow Jacket": 2,
   "Wasp": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every line placed the same way (Honey Comb, Duke's Yard, Evvy's Glades and The Pipe as likely) and every level the same",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the map; all 15 levels are the same. Printed there and not on ours: the Bumble Bee Rope and a terrain park at the top of Queen and Stinger"
 }

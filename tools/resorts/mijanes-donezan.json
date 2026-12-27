@@ -43,5 +43,11 @@
  },
  "drop_ways": {
   "265426327": "Luges: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
- }
+ },
+ "way_names": {
+  "297560567": "En Matthieu",
+  "297560572": "La Trabe",
+  "297560579": "Salies 1"
+ },
+ "way_names_note": "by the names on the resort's own piste map with its list (www.ski-mijanes.fr, read 2026-12-26); OpenStreetMap has En Mathieu, Latrabe and Tapis"
 }

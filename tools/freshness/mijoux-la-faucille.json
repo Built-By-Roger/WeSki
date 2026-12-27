@@ -2,18 +2,18 @@
  "id": "mijoux-la-faucille",
  "name": "Mijoux - La Faucille",
  "trail_map": {
-  "season": null,
+  "season": "2023-24",
   "year": null,
-  "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station monts-jura, sectors La Faucille and Mijoux), 2026-12-17",
-  "url": null,
+  "source": "the resort's own piste map, winter 2023-24 (linked from www.paysdegex-montsjura.com, MONTS JURA Mijoux hiver 2023-2024, read 2026-12-26); and the resort's piste bulletin (Lumiplan, station monts-jura)",
+  "url": "https://static.apidae-tourisme.com/filestore/objets-touristiques/documents/205/172/43363533/MONTS+JURA_Mijoux+hiver+2023-2024+V7+BD_page-0001+1.jpg",
   "skimap_area": null,
   "skimap_map": null,
-  "read_on": "2026-12-17"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station monts-jura, sectors La Faucille and Mijoux), 2026-12-17",
-  "fetched": "2026-12-17"
+  "source": "the resort's own piste map, winter 2023-24 (linked from www.paysdegex-montsjura.com, MONTS JURA Mijoux hiver 2023-2024, read 2026-12-26); and the resort's piste bulletin (Lumiplan, station monts-jura)",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-w.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

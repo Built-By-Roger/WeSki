@@ -84,7 +84,8 @@
   "TK de l'Aiguille": "the map's 'Aiguille' surface lift"
  },
  "way_ratings": {
-  "153259948": 1
+  "153259948": 1,
+  "675669939": 3
  },
  "way_ratings_note": "Éterlou: the print shows Eterlou green; the map's long piece (296167153) is already green. Its 55 m piece 153259948 by the Bérangère is blue in OpenStreetMap and stays blue, because a name match would make it easier and the print cannot show that short link apart. Never made easier.",
  "changes": [
@@ -102,8 +103,8 @@
   "Liaison Roche": "Liason Roche - Recoin"
  },
  "left_untraced": {
-  "Lac": "printed blue on the resort's piste map; probably one of the map's unnamed blue pieces, not tied to a line yet (owner item)",
-  "Mur du Téléski": "printed black on the resort's piste map; probably the unnamed black piece 675669939, already black, not tied by name yet (owner item)"
+  "Lac": "printed blue on the resort's piste map; probably one of the map's unnamed blue pieces, not tied to a line yet (owner item)"
  },
- "left_untraced_note": "Both are short pieces whose map line could not be told for certain from the print; neither would change colour."
+ "left_untraced_note": "A short piece whose map line could not be told for certain from the print; it would not change colour.",
+ "mur_du_teleski_note": "2026-12-26: 675669939 is the Mur du Téléski, by place on the 2026-27 map, two readings agree: no longer untraced"
 }

@@ -4,16 +4,16 @@
  "trail_map": {
   "season": null,
   "year": 2026,
-  "source": "Gransnow Okuibuki English trail map 2026 (skimap.org map 46713), course colours read by hand; Japanese scheme: green beginner, red intermediate, black advanced",
-  "url": null,
+  "source": "the resort's own course pages with levels and course maps",
+  "url": "https://www.okuibuki.co.jp/gelande/course/",
   "skimap_area": "1727",
   "skimap_map": "46713",
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "Gransnow Okuibuki English trail map 2026 (skimap.org map 46713), course colours read by hand; Japanese scheme: green beginner, red intermediate, black advanced",
-  "fetched": "2026-12-15"
+  "source": "the resort's own course list with levels and course map, www.okuibuki.co.jp/gelande/course/, read 2026-12-26; every name agrees with it. The rest from: Gransnow Okuibuki English trail map 2026 (skimap.org map 46713), course colours read by hand; Japanese scheme: green beginner, red intermediate, black advanced",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-22"
@@ -26,8 +26,8 @@
   "source": "gsi"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "#837"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

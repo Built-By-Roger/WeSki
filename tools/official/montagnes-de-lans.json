@@ -80,5 +80,6 @@
  },
  "notes": [
   "2026-12-22 hand check (map rebuilt 2026-12-22): the live bulletin gives the same colours as before for every run, and the piste map agrees. Combe Oursière and Coq de Bruyère are added as ski routes: the map draws them dotted for their whole length ('itinéraire de ski non damé non sécurisé', not groomed and not secured) and the bulletin lists them without a colour. The lower half of Combe Oursière goes from red to ski route at the rebuild. Gentianes keeps red all the way: both sources colour its lowest part (below the Virets mid slope) blue, but OpenStreetMap gives every piece the same name. 12 of 12 lifts."
- ]
+ ],
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste plan (skipass.lansenvercors.com, REML_PlAN_DES_PISTES_web.pdf, read 2026-12-26); every level is the same. The plan prints the number of the piste service, see src/emergency.json"
 }

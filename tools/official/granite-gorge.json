@@ -1,6 +1,6 @@
 {
- "source": "Granite Gorge trail map 2025",
- "fetched": "2026-12-14",
+ "source": "the resort's own trail map (granitegorge.com/winter-trail-map/, uploaded February 2026, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Central Square": 1,
   "Chips Park": 0,
@@ -16,8 +16,18 @@
   "Pinnacle": 1,
   "Sunset": 1,
   "Venture Out": 3,
-  "Wazoli Glades": 2,
-  "Zig Zag": 0
+  "Wazoli Glade": 2,
+  "Zig Zag": 0,
+  "West Street": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "way_ratings": {
+  "1107401872": 1
+ },
+ "way_ratings_note": "1107401872 is Chips Park (green) or, a little farther right on the map, Alnizedi Glades (blue): the line ends where Wazoli Glade begins, as Alnizedi does, but starts as far left as Chips Park. The harder is shown, as a guess",
+ "unconfirmed": {
+  "1107401872": "Chips Park (green) or Alnizedi Glades (blue) on the resort's map: the harder, as a guess"
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every line placed the same way and every level the same, except Chips Park, which may be Alnizedi Glades",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the map and the names on the conditions page. Printed there and not on ours: one of Chips Park and Alnizedi Glades, the short top of Main Street from Monadnock Park (black), the Shred School area (green) and Tubing Park"
 }

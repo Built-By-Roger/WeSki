@@ -1,9 +1,14 @@
 {
- "source": "the resort's own piste map, cervenohorskesedlo.eu, read 2026-12-24; robots.txt open",
- "fetched": "2026-12-24",
+ "source": "the resort's own winter map 2026/27 (cervenohorskesedlo.eu, mapa-aeralu-chs.jpeg, read 2026-12-26) and its typed list of runs and lifts (cervenohorskesedlo.eu, Vleky a lanovky, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "scheme": "colour",
- "partial": "558322876 (Padáky) is only partly on the map, red 1a and then blue 2a, and keeps the red it has; 1049126536 and 1049126537 are probably blue 3a, as on ours; 1049126539 is a link that is not drawn. The rest of run 3, 3a and the blue runs 4 and 5 are missing on ours",
- "runs": {},
+ "runs": {
+  "Červená": 2,
+  "Padáky": 2,
+  "Modrá": 1,
+  "Žlutá": 1,
+  "Žlutá spojka": 1
+ },
  "way_ratings": {
   "1049126540": 1,
   "558322875": 1,
@@ -12,5 +17,7 @@
   "1049126538": 2
  },
  "way_ratings_note": "read by place on a true plan by two readers, the second blind. 1049126540 = 3; 558322875 = 2a; 564086528 = 2; 18947437 = 1; 1049126538 = 1",
- "changes": []
+ "changes": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every numbered line placed the same way and every level the same; the lower part of 558322876 is red 1a, its upper quarter is not drawn; the first metres of 564086528 are drawn red",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own winter map 2026/27 (cervenohorskesedlo.eu, mapa-aeralu-chs.jpeg, read 2026-12-26) and its typed list of runs and lifts (cervenohorskesedlo.eu, Vleky a lanovky, read 2026-12-26). The list gives 1a Padáky as red, 1250 m. The first 46 m of 564086528, from the chairlift to the top of the Tatrapoma H130, are red on the map, flat, and stay blue. Not on ours: the rest of 3 and 3a, the blue runs 4 and 5 on Jižní svah, the lifts E, F and H. The red dashed lines with a skier are touring trails"
 }

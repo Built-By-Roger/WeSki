@@ -1,6 +1,6 @@
 {
- "source": "Mont du Lac trail map 2023",
- "fetched": "2026-12-14",
+ "source": "the resort's own trail map (mdlresort.com, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Big Baby": 2,
   "Bowl": 2,
@@ -12,5 +12,7 @@
   "Pancake": 0,
   "Ridge Run": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same; not sure whether the upper part of Free Fall is East Bowl (black)",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the map; every level is the same. The map has East Bowl and West Bowl, both black, ours one line, Bowl. The upper 100 m of our Free Fall could be East Bowl: not settled"
 }

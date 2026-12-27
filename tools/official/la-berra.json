@@ -1,6 +1,6 @@
 {
- "source": "La Berra piste report on infosnow.ch (typed list xid=213 and panorama ?id=213&tab=map-wi, 2026-12-15): piste number, name and colour icon; six unnamed pieces placed on the panorama and named in the config",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste panorama and list (infosnow.ch/~apgmontagne/?id=213&tab=map-wi, list of 2026-12-26, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Allières": 1,
   "Espace débutant": 1,
@@ -17,7 +17,8 @@
   "315073951": 2,
   "20315073951": 1,
   "522878449": 1,
-  "20522878449": 2
+  "20522878449": 2,
+  "522878447": 1
  },
  "changes": [
   {
@@ -102,5 +103,7 @@
    "method": "by place on the map, two readers (the second without knowing our colour)"
   }
  ],
- "way_ratings_note": "51571503 is red 14. 315159506 was blue all the way; on the panorama it is blue 01 along the ridge, red 12 from the top to the bottom of the Allières lift (20315159506), blue 03 to the fork with 15 (40315159506) and red 15 down to the base (60315159506). 315073951 was red all the way; it is red 11 down to the top of the Gormanda drag lift and blue 04/05 below (20315073951). 522878449 was red all the way; its first 223 m along the ridge are blue 02 (Allières), the rest is the right branch of red 12 (20522878449); the last 54 m of that are blue 02/03 and stay red, the harder."
+ "way_ratings_note": "1 Petite Berra 315159506, 3 Plan des Gouilles 40315159506 and 522878447, 4 Le Brand 20315073951, 11 La Gormanda 315073951, 12 Gîte des Communs 20315159506 and 20522878449, 14 La Tchaka 51571503, 15 Les Pointes 60315159506",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 1, 2, 3, 4, 11, 12, 13, 14 and 15 placed the same way with the same colour",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste panorama and list (infosnow.ch/~apgmontagne/?id=213&tab=map-wi, list of 2026-12-26, read 2026-12-26); every level is the same. No rescue number is printed"
 }

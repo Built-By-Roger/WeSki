@@ -5,10 +5,10 @@
   "season": null,
   "year": null,
   "source": "the resort's own winter map (airolo.ch/images/mappa-inverno.jpg, file of 2024-11-12, linked as the current map on 2026-12-22), piste numbers and line colours, read 2026-12-22; earlier list from skimap.org 49846",
-  "url": null,
+  "url": "https://www.airolo.ch/images/mappa-inverno.jpg",
   "skimap_area": "3169",
   "skimap_map": "49846",
-  "read_on": "2026-12-22"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
@@ -26,8 +26,8 @@
   "source": "swiss"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zk.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

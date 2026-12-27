@@ -40,5 +40,24 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "539997656": "Le Chemin",
+  "141041765": "Le Chemin",
+  "539997657": "Le Chemin",
+  "539997659": "Le Chemin",
+  "539997653": "Le Chemin",
+  "1345129980": "Le Chemin",
+  "539997652": "Le Chemin",
+  "38532477": "Le Chemin",
+  "1275780831": "Le Chemin",
+  "1345129978": "Le Chemin",
+  "277347918": "Le Pinateau",
+  "277347916": "Le Pinateau",
+  "277246491": "Les Pétètes",
+  "277246488": "Les Balcons",
+  "261497003": "Clots Chenu",
+  "1006777635": "Clots Chenu"
+ },
+ "way_names_note": "as printed on the resort's own piste map (www.champsaur-valgaudemar.com, plan-des-pistes-chaillol.jpg, a file of 2019, read 2026-12-26)"
 }

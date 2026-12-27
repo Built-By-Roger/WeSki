@@ -1,6 +1,6 @@
 {
- "source": "the resort's live piste list with a colour per piste (infomontagne.les7laux.com/infos-pistes-collet.php, shown on lecollet.com/hiver/skier/infos-pistes), and its own piste plan 2025/26 (reservation.lecollet.com, documentation-PLANPISTE-FR.pdf, made 2025-12-17); both read 2026-12-22, and they agree on every run. Earlier: its Lumiplan interactive map, 2026-12-15",
- "fetched": "2026-12-22",
+ "source": "the resort's own piste plan of December 2025 (reservation.lecollet.com, documentation-PLANPISTE-FR.pdf, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Agneau": 0,
   "Aigle": 3,
@@ -49,5 +49,7 @@
   "Plagne (a short black link from the Dahu to the bottom of the Cembro) and Les Goutianes (blue, beside the Goulet) are listed by the resort and have no line of that name on our map: look for them at the rebuild.",
   "On our map only: Choucas (green, between the Gentiane and Super Collet), Variante Dahu (blue) and Variante Chamois (red, the plan's 'Accès Chamois'). The plan draws the last one red.",
   "The yellow Tétras Délire Park is a fun run, not a graded piste; the sledge runs and snowshoe walks on the live list are not ski runs."
- ]
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 291315228 is Les Goutianes, 291315227 the first piece of Goulet, the Choucas pieces are Gentiane; the 38 m stub 529004412 was not found",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste plan of December 2025 (reservation.lecollet.com, documentation-PLANPISTE-FR.pdf, read 2026-12-26) and the live list (infomontagne.les7laux.com); every level is the same. Not on ours: Plagne and the Tapetto belt. The plan prints the number of the piste service, see src/emergency.json"
 }

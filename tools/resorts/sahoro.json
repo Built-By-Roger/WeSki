@@ -34,6 +34,15 @@
   "skimap": "1280",
   "web": "https://www.sahoro.co.jp/"
  },
+ "way_tags": {
+  "327562187": {
+   "aerialway:detachable": "yes"
+  },
+  "327562191": {
+   "aerialway:detachable": "yes"
+  }
+ },
+ "way_tags_note": "2026-12-26: the resort's lift list (https://sahoro-resort.com/winter/ski/course-info) calls both 高速リフト (high-speed lift): 第1高速リフト and 第2高速リフト. Its safety report of 2026 counts four chairs that circulate automatically (単線自動循環式), without names; these two and Sahoro Express are three of them, the fourth is not known",
  "area_name": "十勝サホロリゾート",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",

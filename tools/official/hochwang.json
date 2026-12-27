@@ -1,20 +1,22 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "the resort's own piste map (www.hochwang.ch, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Avaditsch": 2,
-  "Carschilijas": 2,
+  "Carschiljas": 2,
   "FIS": 2,
   "Los": 1,
   "Läger": 2,
   "Matroz": 1,
   "Plongga": 2,
   "Ried": 2,
-  "Rofina": 1,
+  "Rofna": 1,
   "Rofnerhalden": 3
  },
  "scheme": "colour",
  "notes": [
   "2026-12-24 checked against the resort's own piste map of November 2025 (www.hochwang.ch), pistes 1 to 10: the levels above agree. Trainingspiste is not drawn and not in the numbered list, so it is hidden (drop_ways in the settings). A second reader who was not told the name found no such line."
- ]
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (www.hochwang.ch, read 2026-12-26); every level is the same"
 }

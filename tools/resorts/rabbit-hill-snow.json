@@ -39,5 +39,18 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "way_names": {
+  "673462845": "Avalanche",
+  "673462846": "Bay Street",
+  "673462854": "Bunny Hill East",
+  "673462861": "Grom Park",
+  "257977998": "Bunny Rope East",
+  "257978001": "East Carpet",
+  "257978002": "West Carpet",
+  "257978004": "T-Bar B",
+  "257978005": "T-Bar A",
+  "257978008": "Mountain Rope"
+ },
+ "way_names_note": "as printed on the resort's own list on its conditions page and its trail map 2025-26 (www.rabbithill.com, read 2026-12-26); T-Bar A is the left one of the two seen from the base"
 }

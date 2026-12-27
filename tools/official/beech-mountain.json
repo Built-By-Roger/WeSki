@@ -45,8 +45,10 @@
   "Upper White Lightning": "White Lightning"
  },
  "lifts_explained": {
-  "Lift 2": "magic carpet at Carolina Caribbean (the map numbers its lifts 1-10); not matched by name: OpenStreetMap has one unnamed magic carpet (164 m), possibly this one",
+  "Lift 2": "magic carpet at Carolina Caribbean; not in OpenStreetMap",
   "Lift 10": "tow rope at For Pete's Sake terrain park; not in OpenStreetMap",
   "Lift 9": "tubing lift, not for skiing"
- }
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own trail map of winter 2025-26 (www.beechmountainresort.com/mountain/winter-trail-map, read 2026-12-26); every level is the same. The 164 m carpet is Lift 9 at the tubing hill and is hidden. Printed there and not on ours: Upper and Lower Powder Bowl (blue), Carolina Caribbean (green), For Pete's Sake, Lift 2 and Lift 10"
 }

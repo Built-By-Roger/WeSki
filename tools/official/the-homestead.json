@@ -1,10 +1,10 @@
 {
- "source": "The Homestead trail map 2021",
- "fetched": "2026-12-14",
+ "source": "the resort's own trail map (www.thehomesteadresort.com, trail map page, read 2026-12-26); and its snow report with a level for each run (read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Forget-Me-Not": 1,
   "Goat's Beard": 2,
-  "Lamb's Quarters": 0,
+  "Snow Drop": 0,
   "Pearly Everlasting": 0,
   "Purple Clover": 1,
   "Sarsaparilla": 1,
@@ -14,7 +14,8 @@
   "Sweet Cicely": 0,
   "White Trillium": 2,
   "Wild Grape": 2,
-  "Yellow Rocket": 2
+  "Yellow Rocket": 2,
+  "Bunch Berry": 1
  },
  "blue_black": [],
  "changes": [
@@ -27,5 +28,7 @@
    "method": "list"
   }
  ],
- "list_note": "2026-12-25: the resort's snow report lists Goat's Beard Glade as intermediate; the map's black stays, the harder one"
+ "list_note": "2026-12-25: the resort's snow report lists Goat's Beard Glade as intermediate; the map's black stays, the harder one",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every line placed the same way and every level the same or easier than ours",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with map and snow report. Where the two disagree the harder is kept: White Trillium (map blue, report advanced) and Goat's Beard (map black, report intermediate). Bunch Berry is a terrain park on the map and intermediate in the report. Printed there and not on ours: Lamb's Quarters (green) and the Little Pony lift"
 }

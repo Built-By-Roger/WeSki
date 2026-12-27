@@ -1,6 +1,6 @@
 {
- "source": "Reiteralm piste panorama with its legend of lifts and runs (dqq9mwzzr5k9i.cloudfront.net/Reiteralm/01 Winter/Panoramen/40440 'Reiteralm Pano', shown on the resort's own page reiteralm.at/de/aktivitaeten/skifahren/pistenpanorama): each run's numbered badge in its colour",
- "fetched": "2026-12-22",
+ "source": "the resort's own piste panorama (www.reiteralm.at, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "scheme": "colour",
  "runs": {
   "Gasselhöhe Abfahrt, Weltcupstrecke": 2,
@@ -8,7 +8,7 @@
   "Reiteralm Abfahrt": 2,
   "Pichl Talabfahrt": 2,
   "Hahn'l Steilhang": 3,
-  "Muldenlift Abfahrt": 3,
+  "Muldenlift Abfahrt": 2,
   "Gasselhöhe Steilhang": 3,
   "Finale Grande Talabfahrt": 2,
   "Finale Grande Steilhang": 3,
@@ -72,7 +72,8 @@
   "Kinderland-Lift": "K Übungswiese, the beginner lift at Kinderland"
  },
  "notes": [
-  "2026-12-22: replaces an earlier file read from Intermaps that covered the whole Schladming-Dachstein area; now only Reiteralm's own runs, from the resort's panorama. The interactive map on the resort's site is an Intermaps embed and was not used. Every rating on our map agrees except Muldenliftabfahrt, which the resort shows black (3 Muldenlift Abfahrt) and OSM red: raised to black. Not listed, so left as they are: Skiweg Finale Grande (OSM red; the map's S skiways are blue, but no source names it, so the harder rating is kept), Schnepfn-Abfahrt, Almanger, Schoberbahn (Almanger), Märchenpiste, Skiweg Almboden, Verbindungspisten. Almweg (12) is on the resort's map but not on ours."
+  "2026-12-22: replaces an earlier file read from Intermaps that covered the whole Schladming-Dachstein area; now only Reiteralm's own runs, from the resort's panorama. The interactive map on the resort's site is an Intermaps embed and was not used. Every rating on our map agrees except Muldenliftabfahrt, which the resort shows black (3 Muldenlift Abfahrt) and OSM red: raised to black. Not listed, so left as they are: Skiweg Finale Grande (OSM red; the map's S skiways are blue, but no source names it, so the harder rating is kept), Schnepfn-Abfahrt, Almanger, Schoberbahn (Almanger), Märchenpiste, Skiweg Almboden, Verbindungspisten. Almweg (12) is on the resort's map but not on ours.",
+  "2026-12-26: read again. The panorama has 3 Muldenlift Abfahrt red, in the legend and on the line; only 3a Gasselhöhe Steilhang above it is black. Almweg (12) is on ours: it is OpenStreetMap's Skiweg Almboden (91236007). Skiweg Finale Grande is the upper part of the red 4."
  ],
  "keep_live": {
   "197541394": 2
@@ -83,5 +84,37 @@
   "456994229": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
   "456994230": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
   "455044788": "nothing in this file shows that the resort uses this name; the entry only carries the rating"
- }
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 91236007 is the red 12 Almweg, 48000172 the red 3 Muldenlift Abfahrt, 48003081 the black 3a, 197541394 the red 4; each number stands on its line",
+ "changes": [
+  {
+   "run": "Muldenliftabfahrt",
+   "way": 48000172,
+   "from": 3,
+   "to": 2,
+   "source": "the resort's own piste panorama (www.reiteralm.at, read 2026-12-26): 3 Muldenlift Abfahrt, red, in the legend and on the line",
+   "date": "2026-12-26",
+   "method": "map and legend, by the number on the line and the name, both readers; EASIER; steepest 30 m 21 degrees",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Skiweg Almboden, now Almweg",
+   "way": 91236007,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own piste panorama (www.reiteralm.at, read 2026-12-26): 12 Almweg, red",
+   "date": "2026-12-26",
+   "method": "map, by the number on the line, both readers; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ],
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste panorama (www.reiteralm.at, read 2026-12-26); every other level is the same. Open: Reiteralm I (38537124) is two-way on ours; the pages read do not say that people ride down. The map prints the number of the piste rescue, see src/emergency.json"
 }

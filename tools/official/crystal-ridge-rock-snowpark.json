@@ -1,6 +1,6 @@
 {
- "source": "Crystal Ridge trail map 2024",
- "fetched": "2026-12-14",
+ "source": "the hill's own trail map 2024 (crystalridge.com, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Crystal Bowl": 1,
   "Easy Street": 0,
@@ -9,5 +9,30 @@
   "The Drop": 2,
   "Whitnall Way": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "way_ratings": {
+  "20733681549": 2
+ },
+ "unconfirmed": {
+  "20733681549": "below the junction with Ricci Road the map draws only the freestyle area, without a green line; black as a guess"
+ },
+ "way_ratings_note": "20733681549 is the lower end of the line Easy Street, below Ricci Road; the green way down is Ricci Road",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same; no green line below the Ricci Road junction",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the map; every named level is the same. The Beginner Area (green) is printed there and not on ours",
+ "changes": [
+  {
+   "run": "Easy Street (below Ricci Road, now without a name)",
+   "way": 20733681549,
+   "from": 0,
+   "to": 2,
+   "source": "the hill's own trail map 2024 (crystalridge.com, read 2026-12-26): freestyle area, no green line",
+   "date": "2026-12-26",
+   "method": "map, by place; made harder as a guess",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ]
 }

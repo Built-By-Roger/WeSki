@@ -33,5 +33,36 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
+ },
+ "way_names": {
+  "355931428": "Piste 4",
+  "355931423": "Piste 3",
+  "355931426": "Piste 3",
+  "634016255": "Piste 3",
+  "355931427": "Piste 1A",
+  "355931430": "Piste 3A",
+  "355931429": "Piste 3B",
+  "355931421": "Piste 5",
+  "355931425": "Piste 6"
+ },
+ "way_names_note": "the map gives numbers only: the resort's own alpine ski map (www.parcmontbellevue.com, Carte-pistes-ski-alpin-03-12-2024, read 2026-12-26)",
+ "split_ways_note": "2 is blue down to where 1A joins and green below; 4 ends in the right arm of 3, which is green: the resort's own alpine ski map (www.parcmontbellevue.com, Carte-pistes-ski-alpin-03-12-2024, read 2026-12-26)",
+ "split_ways": {
+  "355931431": [
+   [
+    -71.910904,
+    45.381801
+   ],
+   "Piste 2",
+   "Piste 2"
+  ],
+  "355931424": [
+   [
+    -71.912064,
+    45.383524
+   ],
+   "Piste 4",
+   "Piste 3"
+  ]
  }
 }

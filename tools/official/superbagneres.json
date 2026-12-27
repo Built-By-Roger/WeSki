@@ -1,6 +1,6 @@
 {
- "source": "Haute-Garonne Montagne (the operator of Luchon-Superbagnères) 2026-27 winter piste map, linked from its 'Plan des pistes' page (https://www.haute-garonne-montagne.com/luchon-superbagneres-hiver/plan-des-pistes-luchon-superbagneres/ -> https://www.haute-garonne-montagne.com/luchon-superbagneres_plan_hiver_2026_2027/): the full-size image https://www.haute-garonne-montagne.com/wp-content/uploads/2026/12/Luchon-Superbagneres_plan_hiver_2026_2027.jpg (3543 x 2362, uploaded December 2026), line and label colours read by eye from enlarged crops of the main view and its 'Petit domaine' inset (legend: green easy, blue medium, red difficult, black very difficult; yellow ski-touring and purple snowshoe itineraries are not ski runs). 28 runs read: 3 green, 14 blue, 5 red, 6 black, exactly the totals the operator's snow page gives (https://www.haute-garonne-montagne.com/enneigement-superbagneres/, '28 pistes sur 33 km : 3 vertes, 14 bleues, 5 rouges et 6 noires', read 2026-12-22). Replaces the 2026-12-14 list read from a skimap.org copy",
- "fetched": "2026-12-22",
+ "source": "the operator's own winter map 2026-27 (www.haute-garonne-montagne.com, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "scheme": "colour",
  "runs": {
   "Estives": 0,
@@ -84,5 +84,6 @@
  "not_on_list": {
   "1150664587": "nothing in this file shows that the resort uses this name; the entry only carries the rating"
  },
- "second_reading": "2026-12-25: a second reader saw only pieces of the resort's own map, without our ratings: 28 runs, sure of each colour, every run the same as ours."
+ "second_reading": "2026-12-25: a second reader saw only pieces of the resort's own map, without our ratings: 28 runs, sure of each colour, every run the same as ours. 2026-12-26, a second reader who did not know our names or ratings: Marmottes and Cabane blue and Talweg red placed the same way; 1153974729, 1150660393 and 1224722108 are not on the map",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the operator's own winter map 2026-27 (www.haute-garonne-montagne.com, read 2026-12-26); every run on it is the same on ours. Hidden: Les Dames and Bigourdan. The map prints the number of the first-aid post, see src/emergency.json"
 }

@@ -4,14 +4,17 @@
  "trail_map": {
   "season": null,
   "year": null,
-  "source": null,
+  "source": "the resort's own page, stgree.net, read 2026-12-24; robots.txt open",
   "url": null,
   "skimap_area": "4447",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-24"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "the resort's own page, stgree.net, read 2026-12-24; robots.txt open",
+  "fetched": "2026-12-24"
+ },
  "osm": {
   "built": "2026-12-13"
  },
@@ -23,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Partly checked (#837): levels, names and lifts against the resort's own list; its map could not be read. See tools/bulk/full-checks-zf.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

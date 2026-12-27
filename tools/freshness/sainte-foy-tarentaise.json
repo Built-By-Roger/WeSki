@@ -2,18 +2,18 @@
  "id": "sainte-foy-tarentaise",
  "name": "Sainte-Foy Tarentaise",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station sainte-foy-tarentaise), 2026-12-17",
-  "url": null,
+  "source": "the resort's own piste map winter 2026-27 (www.saintefoy-tarentaise.com, Plan-des-pistes-Sainte-Foy-Tarentaise-HIVER-2026-27.pdf, read 2026-12-26); and the resort's piste bulletin (Lumiplan)",
+  "url": "https://www.saintefoy-tarentaise.com/app/uploads/saintefoy-tarentaise/2026/12/Plan-des-pistes-Sainte-Foy-Tarentaise-HIVER-2026-27.pdf",
   "skimap_area": "784",
   "skimap_map": null,
-  "read_on": "2026-12-17"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station sainte-foy-tarentaise), 2026-12-17",
-  "fetched": "2026-12-17"
+  "source": "the resort's own piste map winter 2026-27 (www.saintefoy-tarentaise.com, Plan-des-pistes-Sainte-Foy-Tarentaise-HIVER-2026-27.pdf, read 2026-12-26); and the resort's piste bulletin (Lumiplan)",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-v.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

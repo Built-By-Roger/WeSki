@@ -1,24 +1,45 @@
 {
- "source": "Ski La Tuque trail map 2025 (skimap 44357)",
- "fetched": "2026-12-14",
+ "source": "the hill's own trail map 2025/26 (www.ville.latuque.qc.ca, the town that runs the hill, file carte_piste_-_2025-2026, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
-  "Beau Vallon": 1,
-  "Chemin de la Chenille": 0,
-  "Côte à Médé": 2,
-  "Gilles Cournoyer": 2,
+  "Beau vallon": 1,
+  "Chemin de la chenille": 0,
+  "Côte-à-Médé": 2,
+  "Gilles-Cournoyer": 2,
   "Jean-Marie Laforge": 1,
   "Latuquoise à bosses": 2,
   "Mauricienne": 0,
   "Michel Lavergne": 2,
   "Mini-côte": 1,
-  "Pente École": 0,
+  "Pente école": 0,
   "Promenade": 0,
   "Sapinière": 0,
   "Sous-bois Desjardins": 2,
-  "Tourbillon": 1
+  "Tourbillon": 1,
+  "Sous-bois Promenade": 0,
+  "Sous-bois Sapinière": 1
  },
  "blue_black": [],
- "notes": [
-  "2026-12-23 no permitted source: no working site of the hill found (www.skilatuque.com does not answer). The ratings read earlier stay as they are, not confirmed against the resort's own site."
+ "way_ratings": {
+  "1569775188": 2
+ },
+ "way_ratings_note": "1569775188 is the right branch, 1A Latuquoise, blue on the map. It can only be reached over the black upper part, and OpenStreetMap gives the two branches the other way round, so it stays black",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every line placed the same way and every level the same, except that the glade beside Sapinière is blue (13) and the right branch of Latuquoise is 1A, blue",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the map. Printed there and not on ours: La passe (blue, a short piece left of the chair), the upper part of Michel Lavergne with the snow park (black), the glades La coulée and Du parc (black)",
+ "changes": [
+  {
+   "run": "Sous-bois Sapinière",
+   "way": 354951159,
+   "from": 0,
+   "to": 1,
+   "source": "the hill's own trail map 2025/26 (www.ville.latuque.qc.ca, the town that runs the hill, file carte_piste_-_2025-2026, read 2026-12-26): 13, blue square and glade sign",
+   "date": "2026-12-26",
+   "method": "map, by number; made harder",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
  ]
 }

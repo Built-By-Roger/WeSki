@@ -33,7 +33,6 @@
   "558620165": 2
  },
  "way_ratings_note": "Lai Lung: red from Piz Martegnas round to the Laritg slope, blue below it to the Flurin children's slope and on the short link from the Laritg lift top.",
- "not_on_list_note": "3 Parsonz-Riom (ways 902107486 and 1040574151, blue, 2.1 km from Tigignas): the leaflet draws no ski run there. It lists winter walk 3 'Tigignas – Parsonz – Riom', 2 km, so this is probably the walking trail. One resort document only, so it is not hidden yet.",
  "lifts": 12,
  "lifts_source": "the leaflet: 9 lifts and 3 children's lifts",
  "signs_note": "The resort uses European piste colours and our map draws them that way: red as red, blue as blue.",
@@ -55,13 +54,10 @@
    "method": "not applied: the leaflet prints no names and draws red pieces beside it; red kept"
   }
  ],
- "keep_live": {
-  "902107486": 1,
-  "1040574151": 1
- },
- "keep_live_note": "2026-12-23: pinned at the rating the live map has. A plain rebuild from OpenStreetMap could have shown them easier, and no source allows that (tools/bulk/easier_at_rebuild.py). Take a pin out only with a clear reading of the resort's own map or list.",
  "not_on_list": {
   "326805353": "nothing in this file shows that the resort uses this name; the entry only carries the rating",
   "326805361": "nothing in this file shows that the resort uses this name; the entry only carries the rating"
- }
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 902107486 and 1040574151 are a path, not a piste; the run from Radons to Tigignas is one blue line without a gap; the loop below Tigignas is blue",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own winter leaflet 2026/27 (www.valsurses.ch, Mountainguide_winter_low.pdf, read 2026-12-26); every level is the same or harder on ours. Hidden: 3 Parsonz-Riom, a winter walk. Drawn: the missing piece of Tigia. The leaflet shows the SOS posts without a number"
 }

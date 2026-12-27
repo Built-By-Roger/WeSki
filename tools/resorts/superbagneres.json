@@ -46,5 +46,10 @@
  },
  "two_way_lifts": [
   "Crémaillère Express"
- ]
+ ],
+ "drop_ways": {
+  "1153974729": "Les Dames (upper part): on neither the operator's winter map 2026-27, which draws 28 runs, nor in its total of 28 (www.haute-garonne-montagne.com, read 2026-12-26, the map by two readers)",
+  "1150660393": "Les Dames (lower part): on neither the operator's winter map 2026-27, which draws 28 runs, nor in its total of 28 (www.haute-garonne-montagne.com, read 2026-12-26, the map by two readers)",
+  "1224722108": "Bigourdan: on neither the operator's winter map 2026-27, which draws 28 runs, nor in its total of 28 (www.haute-garonne-montagne.com, read 2026-12-26, the map by two readers)"
+ }
 }

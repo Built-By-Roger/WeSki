@@ -32,10 +32,103 @@
  ],
  "way_ratings": {
   "204099031": 2,
-  "245533338": 2
+  "245533338": 4,
+  "1022349931": 4,
+  "1022349935": 4,
+  "1022349941": 4,
+  "1022349937": 4,
+  "245533337": 4
  },
  "way_ratings_note": "204099031, 245533338: matched by place, not by name, to the resort's own map or list; the reason is in the notes of this file, source and date as above.",
  "unconfirmed": {
   "1360448051": "not settled: read twice on the resort's own map (montsdolmes.ski), once as a part of the green Accès Fage-belle, once as not drawn; the mark stays (2026-12-24)"
- }
+ },
+ "changes": [
+  {
+   "run": "Bisous",
+   "way": "1022349931",
+   "from": 1,
+   "to": 3,
+   "source": "\"Itinéraire sauvage\" (wild route), an orange line, on the resort's own current piste map (www.montsdolmes.ski, read 2026-12-26)",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; made harder: ski route",
+   "second_read": {
+    "to": 3,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "Bisous",
+   "way": "1022349935",
+   "from": 1,
+   "to": 3,
+   "source": "\"Itinéraire sauvage\" (wild route), an orange line, on the resort's own current piste map (www.montsdolmes.ski, read 2026-12-26)",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; made harder: ski route",
+   "second_read": {
+    "to": 3,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "(no name)",
+   "way": "245533338",
+   "from": 1,
+   "to": 3,
+   "source": "\"Itinéraire sauvage\" (wild route), an orange line, on the resort's own current piste map (www.montsdolmes.ski, read 2026-12-26)",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; made harder: ski route",
+   "second_read": {
+    "to": 3,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "liaison Escapade",
+   "way": "1022349941",
+   "from": 1,
+   "to": 3,
+   "source": "\"Itinéraire sauvage\" (wild route), an orange line, on the resort's own current piste map (www.montsdolmes.ski, read 2026-12-26)",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; made harder: ski route",
+   "second_read": {
+    "to": 3,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "liaison Escapade",
+   "way": "1022349937",
+   "from": 1,
+   "to": 3,
+   "source": "\"Itinéraire sauvage\" (wild route), an orange line, on the resort's own current piste map (www.montsdolmes.ski, read 2026-12-26)",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; made harder: ski route",
+   "second_read": {
+    "to": 3,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "(no name)",
+   "way": "245533337",
+   "from": 1,
+   "to": 3,
+   "source": "\"Itinéraire sauvage\" (wild route), an orange line, on the resort's own current piste map (www.montsdolmes.ski, read 2026-12-26)",
+   "date": "2026-12-26",
+   "method": "read twice, the second time blind; made harder: ski route",
+   "second_read": {
+    "to": 3,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 245533320 is the black 19 Coquelet and 245533330 the black 18 Coq, both from the top of the Cadène lift; Bisous (1022349931 and the upper part of 1022349935) is an orange \"Itinéraire sauvage\"; so are 245533338, 1022349941, 1022349937 and 245533337. The lower half of 1022349935, beside the Planas lift, is not drawn",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own current piste map (www.montsdolmes.ski, read 2026-12-26). Coq and Coquelet, hidden until now, are shown again, black; Coquelet goes down to the foot of the Cadène lift, its last 235 m drawn by hand. Bisous, the Accès Vallon traverse and the links to the Escapade are ski routes now, as on the map. No rescue number found"
 }

@@ -1,10 +1,10 @@
 {
- "source": "Harper Mountain trail map 2020 (skimap 20370)",
- "fetched": "2026-12-14",
+ "source": "the resort's own trail map (harpermountain.com/map/, file Map-Only-Web-Download.pdf, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Big Bend": 1,
   "Bunny Hill": 0,
-  "Bush Wacker": 2,
+  "Bush Whacker": 2,
   "Chair Run": 1,
   "Cliffhanger": 3,
   "Lift Line": 2,
@@ -17,5 +17,16 @@
   "Trail to Lodge": 1,
   "Tunnel": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "way_ratings": {
+  "1222051953": 1,
+  "1563979770": 3
+ },
+ "way_ratings_note": "1563979770 (Hermanator in OpenStreetMap, a name the map does not have) is the only line in the wood where the map writes Blowdown (double black). 1222051953 joins the blue end of Pioneer to the green Bunny Hill and has no sign",
+ "unconfirmed": {
+  "1222051953": "no sign on the resort's map, between a blue and a green run: blue, as a guess",
+  "1563979770": "perhaps Blowdown, double black on the resort's map: the harder, as a guess"
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same or easier. The lowest part of Pioneer has a blue sign on the map, the upper part black and double black ones; the key has Pioneer double black, so the whole run stays double black",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the map. 374408612 is probably the upper branch of Monashee, black either way. Printed there and not on ours: Funpipe and the Terrain Park (black)"
 }

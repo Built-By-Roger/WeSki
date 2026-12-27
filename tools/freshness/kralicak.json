@@ -2,16 +2,19 @@
  "id": "kralicak",
  "name": "Ski Králičák",
  "trail_map": {
-  "season": null,
+  "season": "2025-26",
   "year": null,
-  "source": null,
-  "url": null,
+  "source": "the resort's own winter map 2025-26 with its list (www.mujkralicak.cz, read 2026-12-24 and again 2026-12-26)",
+  "url": "https://www.mujkralicak.cz/pool/leto/upload/mapa-uprava_pro-sitour-25-26.jpg",
   "skimap_area": "14237",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-26"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "the resort's own winter map 2025-26 with its list (www.mujkralicak.cz, read 2026-12-24 and again 2026-12-26)",
+  "fetched": "2026-12-26"
+ },
  "osm": {
   "built": "2026-12-13"
  },
@@ -23,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zb.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

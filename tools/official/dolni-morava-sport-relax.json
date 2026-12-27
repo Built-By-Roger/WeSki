@@ -1,8 +1,7 @@
 {
- "source": "dolnimorava.cz slope table (colour dots read; numbers 1 and 4 matched to Ondráš and Slamník by the resort's own table)",
- "fetched": "2026-12-15",
+ "source": "the resort's own winter map 2026/27 (www.dolnimorava.cz, read 2026-12-26) and its table of slopes (www.dolnimorava.cz, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
-  "4": 2,
   "Kamila": 2,
   "Malý Slon": 1,
   "Mamutíkův skipark": 1,
@@ -15,5 +14,65 @@
   "Vyhlídková 2": 1,
   "Vyhlídková 3": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every numbered line placed the same way and every level the same; nothing drawn where 149105482 and 399229772 run; 286340653 (26 m) blue or red, unclear",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own winter map 2026/27 (www.dolnimorava.cz, read 2026-12-26) and its table of slopes (www.dolnimorava.cz, read 2026-12-26). 2 Sněžník A is drawn red in its lowest part, but the change has no junction, so it stays black down to the Kamila lift; 286340653 and 363653108 keep red. 149105482 (red, 243 m, called 4 before; the real 4 is Slamník) is not drawn, but stays shown without a name: without it the way from the U Slona lift to the children's lifts takes 6 to 8 minutes longer. 399229772 (blue, 275 m, 9 degrees, at the top of the Sněžník chair) is not drawn. Drawn there and not on ours: a red line from Kamila to 5c, the right branch of 5a (blue)",
+ "changes": [
+  {
+   "run": "5b Vyhlídková 2 (was 4)",
+   "way": 149105480,
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own winter map 2026/27 (www.dolnimorava.cz, read 2026-12-26): 5b, blue; its table of slopes (www.dolnimorava.cz, read 2026-12-26): 5b Vyhlídková 2, lehká",
+   "date": "2026-12-26",
+   "method": "map by number and place, list by name, both readers; easier",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "5c Vyhlídková 3 (was 4)",
+   "way": 1550299368,
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own winter map 2026/27 (www.dolnimorava.cz, read 2026-12-26): 5c, blue; its table of slopes (www.dolnimorava.cz, read 2026-12-26): 5c Vyhlídková 3, lehká",
+   "date": "2026-12-26",
+   "method": "map by number and place, list by name, both readers; easier",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "5c Vyhlídková 3 (lower part, was 4)",
+   "way": 363653112,
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own winter map 2026/27 (www.dolnimorava.cz, read 2026-12-26): 5c, blue; its table of slopes (www.dolnimorava.cz, read 2026-12-26): 5c Vyhlídková 3, lehká",
+   "date": "2026-12-26",
+   "method": "map by number and place, list by name, both readers; easier",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "1b Malý Slon (last 125 m, was 1)",
+   "way": 20363653106,
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own winter map 2026/27 (www.dolnimorava.cz, read 2026-12-26): blue from the point where 1b joins; its table of slopes (www.dolnimorava.cz, read 2026-12-26): 1b Malý Slon, lehká",
+   "date": "2026-12-26",
+   "method": "map by number and place, list by name, both readers; easier",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ]
 }

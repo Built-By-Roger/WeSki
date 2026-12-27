@@ -40,5 +40,8 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "drop_ways": {
+  "1230263390": "Høyre Hovedheis: an 88 m stub on the line of the T-kroken drag lift; a lift of its own neither on the resort's own piste map (vassfjellet.no, VF-loypekart_20221207.jpg, read 2026-12-26), found so by two readers, nor in the resort's list of eight lifts"
  }
 }

@@ -1,13 +1,34 @@
 {
- "source": "skimap.org trail map",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste map with its list (skizentrum.pfronten.de, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Familienlift-Abfahrt": 2,
-  "Heurieselabfahrt": 2,
+  "Heuriesel-Abfahrt": 2,
   "Ideallift-Abfahrt": 2,
   "Scheiberlift-Abfahrt": 1,
   "Wedellift-Abfahrt": 1
  },
  "scheme": "colour",
- "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (its own site did not answer and www.breitenbergbahn.de bars us by name in robots.txt); the ratings stay as they are"
+ "way_ratings": {
+  "1013525198": 2
+ },
+ "way_ratings_note": "1013525198 (74 m) is the first part of the link from 5 Ideallift-Abfahrt to the top of the Wedellifte, drawn red on the resort's own piste map with its list (skizentrum.pfronten.de, read 2026-12-26)",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every numbered line placed the same way and every level the same, except 1013525198, which is red, and 6 Skiweg, which is blue",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map with its list (skizentrum.pfronten.de, read 2026-12-26). 6 Skiweg zum Tiroler Stadl is blue there, for tourers and freeriders and only with enough snow; it stays black (rebuild-queue.md, row 1113). The red link to the top of the Scheiberlift stays hidden (row 1112). 1013525199 (blue, 38 m) and the lower part of 918359000 are not drawn",
+ "changes": [
+  {
+   "run": "link from 5 Ideallift-Abfahrt to the Wedellifte",
+   "way": 1013525198,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own piste map with its list (skizentrum.pfronten.de, read 2026-12-26): red",
+   "date": "2026-12-26",
+   "method": "map, by place, both readers; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ]
 }

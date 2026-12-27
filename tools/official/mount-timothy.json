@@ -1,6 +1,6 @@
 {
- "source": "Mt Timothy trail map 2023 (skimap 39115)",
- "fetched": "2026-12-14",
+ "source": "Mount Timothy's own page Lifts & Runs (skitimothy.com): 32 runs, each with its level, and the trail map of October 2023 still on its site; before that the same map from skimap (39115)",
+ "fetched": "2026-12-26",
  "runs": {
   "Anticipation": 2,
   "Backdoor": 2,
@@ -37,5 +37,6 @@
  },
  "blue_black": [],
  "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (the resort's site does not answer us); the ratings stay as they are",
- "second_reading": "2026-12-25: a second reader saw only pieces of the resort's own map, without our ratings: the 2023 map still on skitimothy.com, 30 names compared; every one agrees with ours. Easy Out (green), Wrangler Park (blue) and Elevator (black) are on that map and not on ours."
+ "second_reading": "2026-12-25: a second reader saw only pieces of the resort's own map, without our ratings: the 2023 map still on skitimothy.com, 30 names compared; every one agrees with ours. Easy Out (green), Wrangler Park (blue) and Elevator (black) are on that map and not on ours.",
+ "full_check": "2026-12-26: every run compared with the resort's own run list and its map. Every level is the same. Easy Out, Wrangler Park and Elevator are on both and not on ours. Outback, Upper Backdoor and the Beginner Area are on the map only. The map draws two black pieces without a name from the top to Nancy's Paw and Ricochet, where 372280220 and 372280221 are hidden on ours"
 }

@@ -49,5 +49,23 @@
    "end": true,
    "why": "its only onward run (L'Aigle) starts on the lift's line 62 m before the end wheel; read from the lines only, not from the resort's map"
   }
+ },
+ "split_ways_note": "99621238 is cut at the top of the Roc de Balme lift: above it only the panoramic footpath, below it the upper part of Le Chamois, by the resort's own opening list with its piste plan (reservation.chamberymontagnes.com/pistes-iframe.html, state of 26 Dec 2026 15:49, plan_HD_nov_2022.png, read 2026-12-26)",
+ "drop_ways": {
+  "99621238": "L'Échappade, from the top of Le Golet to the top of Le Roc de Balme: only the footpath 'Sentier panoramique' is drawn there and the list has no such piste (the resort's own opening list with its piste plan (reservation.chamberymontagnes.com/pistes-iframe.html, state of 26 Dec 2026 15:49, plan_HD_nov_2022.png, read 2026-12-26)), found so by two readers"
+ },
+ "way_names": {
+  "907549765": "Le Chamois"
+ },
+ "way_names_note": "the end of the upper part of Le Chamois, by the resort's own opening list with its piste plan (reservation.chamberymontagnes.com/pistes-iframe.html, state of 26 Dec 2026 15:49, plan_HD_nov_2022.png, read 2026-12-26), two readings agree",
+ "split_ways": {
+  "99621238": [
+   [
+    6.037379,
+    45.631049
+   ],
+   "L'Échappade",
+   "Le Chamois"
+  ]
  }
 }

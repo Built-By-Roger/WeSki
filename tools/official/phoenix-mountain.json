@@ -1,24 +1,43 @@
 {
- "source": "Phoenix Mountain trail map 2024 (skimap 37356)",
- "fetched": "2026-12-14",
+ "source": "the resort's own trail map of November 2023 (skiphoenix.ca/index.php/about-us/, file PhoenixMountainTrailMapNov-2023.jpg, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Beginner Area": 0,
   "Bobcat": 1,
-  "Gulch": 1,
+  "Don's Gultch": 1,
   "Gypsy": 2,
   "Little Annie": 1,
   "Lizard": 0,
   "Lower Face": 1,
   "Lower Montezuma": 2,
   "Lower Stemwinder": 0,
-  "Power Line": 1,
-  "Shield's Trail": 1,
-  "Skate Board": 2,
+  "Powerline": 1,
+  "Shields' Trail": 1,
+  "Skateboard": 2,
   "Upper Face": 2,
   "Upper Montezuma": 1,
   "Upper Stemwinder": 2,
-  "Where's Willis": 2
+  "Where's Willis": 2,
+  "Gold Drop": 2,
+  "Glenside Trail": 0
  },
  "blue_black": [],
- "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (skiphoenix.ca shows no trail map or run list); the ratings stay as they are"
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every line placed the same way and every level the same, except that the lower part of our Power Line is the black run Gold Drop",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the map. The lower part of our Upper Face is printed as Lower Face (blue); it stays black, the harder. The last third of Gold Drop matches no printed run and stays black. Printed there and not on ours: Doumont Alley, Kim's Kitchen (blue) and two terrain parks",
+ "changes": [
+  {
+   "run": "Gold Drop (the lower part of the line Power Line)",
+   "way": 373410064,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own trail map of November 2023 (skiphoenix.ca/index.php/about-us/, file PhoenixMountainTrailMapNov-2023.jpg, read 2026-12-26)",
+   "date": "2026-12-26",
+   "method": "map, by place; cut at the bend; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ]
 }

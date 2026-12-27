@@ -41,5 +41,20 @@
  },
  "drop_ways": {
   "242365867": "Tubing Carpet: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
+ },
+ "way_names": {
+  "1107401874": "Wazoli Glade"
+ },
+ "way_names_note": "as printed on the resort's own trail map (granitegorge.com/winter-trail-map/, uploaded February 2026, read 2026-12-26)",
+ "split_ways_note": "the black line from the chair is West Street down to where Main Street comes in from the left, both black: the resort's own trail map (granitegorge.com/winter-trail-map/, uploaded February 2026, read 2026-12-26)",
+ "split_ways": {
+  "1107401873": [
+   [
+    -72.211704,
+    42.967689
+   ],
+   "West Street",
+   "Main Street"
+  ]
  }
 }

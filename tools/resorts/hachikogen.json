@@ -36,6 +36,38 @@
   "skimap": "1734",
   "web": "https://www.hachi-hachikita.co.jp/"
  },
+ "two_way_lifts": ["1568529371", "452147333", "452147336", "1568529370", "1568529368"],
+ "two_way_lifts_note": "www.hachi-hachikita.co.jp/hachi/lift.html marks each lift 上り専用 (up only) or 下りも乗車可能 (may also be ridden down); these five carry the second mark, also on the course map there ('マークのリフトは下りもご乗車いただけます'); on 林間ペアリフト skis are carried in the hand; read 2026-12-26",
+ "way_tags": {
+  "97190006": {
+   "aerialway:occupancy": "4"
+  },
+  "452147334": {
+   "aerialway:occupancy": "3"
+  },
+  "452147336": {
+   "aerialway:occupancy": "2"
+  },
+  "1568529370": {
+   "aerialway:occupancy": "2"
+  },
+  "97189992": {
+   "aerialway:occupancy": "3"
+  },
+  "1568529371": {
+   "aerialway:occupancy": "2"
+  },
+  "97189997": {
+   "aerialway:occupancy": "3"
+  },
+  "97190003": {
+   "aerialway:occupancy": "2"
+  },
+  "452147333": {
+   "aerialway:occupancy": "3"
+  }
+ },
+ "way_tags_note": "seats from the resort's own lift names (ペア two, トリプル three, クワッド four), read 2026-12-26",
  "area_name": "ハチ高原スキー場",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",

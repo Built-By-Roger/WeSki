@@ -1,6 +1,6 @@
 {
- "source": "Bellwald piste report on infosnow.ch (infosnow.ch/~apgmontagne/?id=184&tab=map-wi): piste number, name and colour icon",
- "fetched": "2026-12-15",
+ "source": "the resort's own live winter map and piste report (infosnow.ch/~apgmontagne/?id=184&tab=map-wi, linked from www.bellwald.ch, state of 2026-12-26 15:45)",
+ "fetched": "2026-12-26",
  "runs": {
   "Beich": 2,
   "Chumelti": 3,
@@ -16,5 +16,68 @@
   "Sektion Furggulti-Fleschen": 2,
   "Strasse": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every numbered line placed the same way; 1036786621 above the junction is black 6 (\"probable\"), below it blue 8; 1148328966 is a blue connector of run 1 (\"probable\")",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own live winter map and piste report (infosnow.ch/~apgmontagne/?id=184&tab=map-wi, linked from www.bellwald.ch, state of 2026-12-26 15:45). Run 1 is half blue, half red in the report and drawn blue: taken as red, except its last part to the valley (271152467, 1459544927, 199546187), the only way down for blue skiers, where run 12 Strasse ends, and the connector 1148328966. Runs 5, 7 and 10 also have two colours there and carry the harder. 1036786630 (black) could also be a bend of the red 2 and stays black. Not on ours: the western bends of run 2, the upper variant of 2 to the Richinen top, a separate line for the red 2 beside 6 Rapito. No rescue number is printed",
+ "changes": [
+  {
+   "run": "Sektion Fleschen-Gassen",
+   "way": 330271464,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own live winter map and piste report (infosnow.ch/~apgmontagne/?id=184&tab=map-wi, linked from www.bellwald.ch, state of 2026-12-26 15:45): half blue, half red",
+   "date": "2026-12-26",
+   "method": "colour from the piste report, placed on the map by number by both readers; made harder"
+  },
+  {
+   "run": "Sektion Fleschen-Gassen",
+   "way": 1036786623,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own live winter map and piste report (infosnow.ch/~apgmontagne/?id=184&tab=map-wi, linked from www.bellwald.ch, state of 2026-12-26 15:45): half blue, half red",
+   "date": "2026-12-26",
+   "method": "colour from the piste report, placed on the map by number by both readers; made harder"
+  },
+  {
+   "run": "Sektion Fleschen-Gassen",
+   "way": 670654569,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own live winter map and piste report (infosnow.ch/~apgmontagne/?id=184&tab=map-wi, linked from www.bellwald.ch, state of 2026-12-26 15:45): half blue, half red",
+   "date": "2026-12-26",
+   "method": "colour from the piste report, placed on the map by number by both readers; made harder"
+  },
+  {
+   "run": "Fleschenpiste",
+   "way": 330277575,
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own live winter map and piste report (infosnow.ch/~apgmontagne/?id=184&tab=map-wi, linked from www.bellwald.ch, state of 2026-12-26 15:45): half red, half black in the piste report, drawn red: the harder counts",
+   "date": "2026-12-26",
+   "method": "colour from the piste report, placed on the map by number by both readers; made harder"
+  },
+  {
+   "run": "Fleschenpiste",
+   "way": 330271465,
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own live winter map and piste report (infosnow.ch/~apgmontagne/?id=184&tab=map-wi, linked from www.bellwald.ch, state of 2026-12-26 15:45): half red, half black in the piste report, drawn red: the harder counts",
+   "date": "2026-12-26",
+   "method": "colour from the piste report, placed on the map by number by both readers; made harder"
+  },
+  {
+   "run": "Rapito (its end, upper part of 1036786621)",
+   "way": 1036786621,
+   "from": 1,
+   "to": 3,
+   "source": "the resort's own live winter map and piste report (infosnow.ch/~apgmontagne/?id=184&tab=map-wi, linked from www.bellwald.ch, state of 2026-12-26 15:45): black",
+   "date": "2026-12-26",
+   "method": "map, by number, both readers; made harder",
+   "second_read": {
+    "to": 3,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ]
 }

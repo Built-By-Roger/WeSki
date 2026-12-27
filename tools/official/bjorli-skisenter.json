@@ -1,17 +1,19 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "the resort's own map with its list (bjorli.no, løypekart, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
-  "1": 0,
-  "10": 0,
-  "11": 0,
-  "2": 1,
-  "3": 2,
-  "4": 2,
-  "5": 3,
-  "6": 3,
-  "7": 2,
-  "8": 0
+  "1 Bjorliløypa": 0,
+  "10 Juniorbakken": 0,
+  "11 Bjorlikrusen": 0,
+  "2 Andersløypa": 1,
+  "3 Lysløypa": 2,
+  "4 Fjelløypa sør": 2,
+  "5 Bovra": 3,
+  "6 Barmanløypa": 3,
+  "7 NM løypa": 2,
+  "8 Fjelløypa nord": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own map with its list (bjorli.no, løypekart, read 2026-12-26); every level is the same. The map calls the chair Nortel-ekspressen. 542479909, 70 m at the top of the chair, is not drawn. Drawn there and not on ours: 12 Ski inn - Ski out (blue), the start of 11 from the summit (green), the end of 1 across to the right side (green)"
 }

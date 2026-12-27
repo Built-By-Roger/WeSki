@@ -35,5 +35,15 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "29705422": "25 Talabfahrt Wannenjoch",
+  "29705424": "25a Langebene-Stuibenlift",
+  "29705428": "24 Stuibenabfahrt-Wannenjoch Tal",
+  "29705426": "24 Stuibenabfahrt-Wannenjoch Tal",
+  "29705436": "22 Rohnenspitze - Fis Abfahrt",
+  "1226344035": "21 Skiroute Rohnenspitze",
+  "1226344034": "21 Skiroute Rohnenspitze"
+ },
+ "way_names_note": "numbers on the valley's own piste plan (www.tannheimertal.com/pdfs/skigebiete/pistenplan-tannheimer-tal.pdf, November 2024, read 2026-12-26), names from its live list of runs (tannheimertal.com/de/live/geoeffnete-anlagen, read 2026-12-26), two readings agree"
 }

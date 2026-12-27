@@ -35,5 +35,49 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "split_ways_note": "543403958: blue down to the turn-off of the blue Vässlan, below it the red line beside the lift; 543403982: only its first 30 m belong to that red line; 543403972: red down to the turn-off to the Knapplift, blue below; by the resort's own piste map and its list of runs (www.valfjallet.se, pistkartafullstor.jpg, read 2026-12-26)",
+ "drop_ways": {
+  "543403957": "Charlottabacken: neither drawn on nor in the list of the resort's own piste map and its list of runs (www.valfjallet.se, pistkartafullstor.jpg, read 2026-12-26), found so by two readers",
+  "543403963": "Spillkråka: neither drawn on nor in the list of the resort's own piste map and its list of runs (www.valfjallet.se, pistkartafullstor.jpg, read 2026-12-26), found so by two readers",
+  "543403962": "a red piece called Räven in OpenStreetMap: neither drawn on nor in the list of the resort's own piste map and its list of runs (www.valfjallet.se, pistkartafullstor.jpg, read 2026-12-26), found so by two readers; the resort's Räven is at the top of the area"
+ },
+ "way_names": {
+  "543403983": "Vargsvansen",
+  "543403990": "Vargsvansen",
+  "543403976": "Räven",
+  "543403989": "Björnsvingen",
+  "543403985": "Härfallet",
+  "543403975": "Skicrossbana",
+  "543403988": "Övre Vita Älgen",
+  "543403987": "Nedre Vita Älgen",
+  "825982836": "Huggormen"
+ },
+ "way_names_note": "by the names on the resort's own piste map and its list of runs (www.valfjallet.se, pistkartafullstor.jpg, read 2026-12-26), two readings agree",
+ "split_ways": {
+  "543403958": [
+   [
+    12.243442,
+    59.826734
+   ],
+   "",
+   ""
+  ],
+  "543403982": [
+   [
+    12.245479,
+    59.826702
+   ],
+   "",
+   ""
+  ],
+  "543403972": [
+   [
+    12.254519,
+    59.825366
+   ],
+   "Nedre Vita Älgen",
+   "Nedre Vita Älgen"
+  ]
  }
 }

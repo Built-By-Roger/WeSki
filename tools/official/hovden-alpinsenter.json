@@ -25,7 +25,11 @@
   "Vestbakken": 2,
   "Vesthenget": 3,
   "Ytre Simlene": 0,
-  "Jasebakken": 2
+  "Jasebakken": 2,
+  "Avstikkeren": 2,
+  "Hytteløypa": 0,
+  "Skarsløypa": 1,
+  "Hovdenutløypa": 1
  },
  "scheme": "colour",
  "second_source": "Resort map on skimap.org: the list this file started from; the same colours",
@@ -63,5 +67,7 @@
     "date": "2026-12-22"
    }
   }
- ]
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: the lift Vestheisen is not on the map; Nåløyet, Setesdølen and Vesthenget placed the same way; of 1024319665 only the middle part is 26 Lirypa, so it keeps no name",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map of 17 Dec 2026 (hovden.com, read 2026-12-26); every level is the same or harder on ours (Bukkerittet - Blåparken and Breiveskaret stay red). Hidden: the lift Vestheisen. Not on ours: 8 Hakkebakkeskogen, 12 Tusseparken and 16B Rødparken"
 }

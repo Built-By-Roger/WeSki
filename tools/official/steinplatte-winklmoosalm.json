@@ -103,9 +103,10 @@
   "30730688": 2,
   "1354281105": 1,
   "20047330721": 2,
-  "47330721": 1
+  "47330721": 1,
+  "1354284075": 4
  },
- "way_ratings_note": "2026-12-22, from the resort's trail map: runs 5 and 15 have two colours. Run 5 is red from the Kammerkör down to where it turns off (54568305, 559425391) and blue below (1354281109, 30730288); run 15 is red from the Mösern chair (30730688) and blue below (1354281105). OpenStreetMap has the same. 2026-12-26: the link from the Mösernbahn top to the Schwarzloferbahn top (47330721) is blue at first and then red, the start of run 10, on the trail map; a blind second AI reader found the same. Cut 48 m below the top (split_ways in the config), the join above the change of colour: 241 m are red (20047330721), about 70 m of them drawn blue.",
+ "way_ratings_note": "2026-12-22, from the resort's trail map: runs 5 and 15 have two colours. Run 5 is red from the Kammerkör down to where it turns off (54568305, 559425391) and blue below (1354281109, 30730288); run 15 is red from the Mösern chair (30730688) and blue below (1354281105). OpenStreetMap has the same. 2026-12-26: the link from the Mösernbahn top to the Schwarzloferbahn top (47330721) is blue at first and then red, the start of run 10, on the trail map; a blind second AI reader found the same. Cut 48 m below the top (split_ways in the config), the join above the change of colour: 241 m are red (20047330721), about 70 m of them drawn blue. 2026-12-26, by place: 1354284075: a black dotted line like the ski routes 8 and 21, without a number; kept as a ski route (4), as a guess, read 2026-12-26, two readings agree.",
  "numbers_note": "runs 5, 8, 15 and 19 are left out: the map draws each of them in two colours, so they are matched by name or by piece",
  "lifts": [
   "Gondelbahn Steinplatte",
@@ -142,5 +143,8 @@
    "source": "Steinplatte's trail map (steinplatte-winklmoosalm-pistenplan-1.jpg on its Pistenplan page)",
    "date": "2026-12-26"
   }
- ]
+ ],
+ "unconfirmed": {
+  "1354284075": "black dotted line on the resort's map; the legend does not explain it"
+ }
 }

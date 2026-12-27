@@ -1,6 +1,6 @@
 {
- "source": "none: only the pieces in way_ratings, from OpenStreetMap's own two levels",
- "fetched": "2026-12-23",
+ "source": "the lift company's status list and winter prices (www.patscherkofelbahn.at, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "scheme": "colour",
  "runs": {},
  "partial": "only the pieces named in way_ratings; no other rating was checked",
@@ -54,5 +54,6 @@
   "893446838": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries",
   "893446839": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries"
  },
- "way_ratings_note": "2026-12-23: Olympiaabfahrt 300095059 945 m: OpenStreetMap gives one run name two levels and nothing we may read settles it, so the easier piece takes the harder level and is shown as a guess. Familienabfahrt: OpenStreetMap draws the part above the middle station blue (300095076, 893446838, 893446839: 21 to 28 % on average) and the rest red; the upper part takes red too, as a guess. It may well be blue as far as the middle station: the resort's own map settles it, once the owner has answered about its website."
+ "way_ratings_note": "2026-12-23: Olympiaabfahrt 300095059 945 m: OpenStreetMap gives one run name two levels and nothing we may read settles it, so the easier piece takes the harder level and is shown as a guess. Familienabfahrt: OpenStreetMap draws the part above the middle station blue (300095076, 893446838, 893446839: 21 to 28 % on average) and the rest red; the upper part takes red too, as a guess. It may well be blue as far as the middle station: the resort's own map settles it, once the owner has answered about its website.",
+ "full_check": "2026-12-26: partly: the lift company's status list names the runs without levels and no map of its own could be opened, so levels, lines and missing runs were not compared"
 }

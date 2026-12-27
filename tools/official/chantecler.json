@@ -1,6 +1,6 @@
 {
- "source": "Chantecler trail map 2023 (skimap 28389), numbered key",
- "fetched": "2026-12-14",
+ "source": "Ski Chantecler's own numbered trail map and run list (www.skichantecler.com/plan-des-pistes/, map of 2023 with the words 'cette saison'); before that the same map from skimap (28389)",
+ "fetched": "2026-12-26",
  "runs": {
   "Alexandre Despatie": 3,
   "François Jodoin": 2,
@@ -44,5 +44,6 @@
    "method": "map and list; live since 2026-12-24"
   }
  ],
- "second_reading": "2026-12-25: a second reader saw only pieces of the resort's own map, without our ratings: the 2023 map still on its site, 25 runs; every one agrees with ours."
+ "second_reading": "2026-12-25: a second reader saw only pieces of the resort's own map, without our ratings: the 2023 map still on its site, 25 runs; every one agrees with ours.",
+ "full_check": "2026-12-26: all 25 numbers of the key, the lifts and the lines compared once more. Every level is the same, nothing is missing"
 }

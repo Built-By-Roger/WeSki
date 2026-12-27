@@ -39,5 +39,29 @@
   "30m": 100.0
  },
  "two_way_lifts": ["26296946"],
- "two_way_lifts_note": "tannheimertal.com, winter lift prices: 'Berg- und Talfahrt, Talfahrt, möglich in Tannheim und Grän'; read 2026-12-24"
+ "two_way_lifts_note": "tannheimertal.com, winter lift prices: 'Berg- und Talfahrt, Talfahrt, möglich in Tannheim und Grän'; read 2026-12-24",
+ "way_names": {
+  "205285399": "16 Talabfahrt Neunerköpfle",
+  "205285395": "16 Talabfahrt Neunerköpfle",
+  "205285397": "16 Talabfahrt Neunerköpfle",
+  "205285400": "16 Talabfahrt Neunerköpfle",
+  "1226344043": "17 Skiroute Oberhöfer Berg",
+  "205285401": "18 Gund",
+  "205285403": "18 Gund",
+  "205285402": "19 Gund Familie Rennstrecke",
+  "205285404": "19 Gund Familie Rennstrecke",
+  "1226344038": "15 Ressebichl"
+ },
+ "way_names_note": "numbers on the valley's own piste plan (www.tannheimertal.com/pdfs/skigebiete/pistenplan-tannheimer-tal.pdf, November 2024, read 2026-12-26), names from its live list of runs (tannheimertal.com/de/live/geoeffnete-anlagen, read 2026-12-26), two readings agree",
+ "split_ways_note": "where the ski route 17 leaves it, 16 (red) goes on as 16a (black): the valley's own piste plan (www.tannheimertal.com/pdfs/skigebiete/pistenplan-tannheimer-tal.pdf, November 2024, read 2026-12-26)",
+ "split_ways": {
+  "205285394": [
+   [
+    10.532775,
+    47.491531
+   ],
+   "16 Talabfahrt Neunerköpfle",
+   "16a Talabfahrt Neunerköpfle"
+  ]
+ }
 }

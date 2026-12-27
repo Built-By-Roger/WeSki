@@ -47,17 +47,26 @@
     5.850059,
     45.458727
    ],
-   "",
-   ""
+   "Les Bruyères",
+   "La Julienne"
   ],
   "204769425": [
    [
     5.85589,
     45.461606
    ],
-   "",
-   ""
+   "Les Bruyères",
+   "La Combe"
   ]
  },
- "split_ways_note": "204769426 runs from upper Les Bruyères (red) across to La Julienne (black): cut where 1028509354 joins. 204769425 is lower Les Bruyères (red): cut where La Combe (blue, 1028509356) joins. Resort's own plan, read 2026-12-24"
+ "split_ways_note": "204769426 runs from upper Les Bruyères (red) across to La Julienne (black): cut where 1028509354 joins. 204769425 is lower Les Bruyères (red): cut where La Combe (blue, 1028509356) joins. Resort's own plan, read 2026-12-24",
+ "way_names": {
+  "1028509354": "La Julienne",
+  "1028509355": "Les Bruyères",
+  "1028509353": "Les Bruyères",
+  "1028509356": "La Combe",
+  "1028509357": "La Combe",
+  "204769429": "Les Nantets"
+ },
+ "way_names_note": "names on the resort's own piste plan (www.entremonts.fr, PDF of 2023, read 2026-12-26), two readings agree"
 }

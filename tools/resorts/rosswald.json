@@ -47,5 +47,14 @@
    "end": true,
    "why": "its only onward run (Stafel) starts on the lift's line 69 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "way_names": {
+  "657574799": "Kläna",
+  "657574798": "Kläna",
+  "1476457092": "Kläna",
+  "30483138": "Kläna",
+  "30483191": "Winterpiste",
+  "30483680": "Sommerpiste"
+ },
+ "way_names_note": "by number on the resort's own live winter map and piste report (infosnow.ch/~apgmontagne/?id=224&tab=map-wi, read 2026-12-26), two readings agree"
 }

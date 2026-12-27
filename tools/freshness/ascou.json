@@ -2,16 +2,19 @@
  "id": "ascou",
  "name": "Ascou",
  "trail_map": {
-  "season": null,
+  "season": "2026-27",
   "year": null,
-  "source": null,
-  "url": null,
+  "source": "the resort's own piste map 2026-27 (www.ascou.ski, PDP ASCOU 2627.png, read 2026-12-26)",
+  "url": "https://www.ascou.ski/media/image/ascoub2c/cms/media/images/station/PDP%20ASCOU%202627.png",
   "skimap_area": "849",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-26"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "the resort's own piste map 2026-27 (www.ascou.ski, PDP ASCOU 2627.png, read 2026-12-26)",
+  "fetched": "2026-12-26"
+ },
  "osm": {
   "built": "2026-12-13"
  },
@@ -23,8 +26,8 @@
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-w.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

@@ -1,4 +1,4 @@
-# Howelson Hill (howelson-hill)
+# Howelsen Hill (howelson-hill)
 
 Built 2026-12-13 by tools/pipeline.py. Terrain: USGS CO_CONMGaps_D24 (gaps filled from CO_NorthwestCO_2020_D20, 10 m national elevation model (1/3 arc-second)).
 

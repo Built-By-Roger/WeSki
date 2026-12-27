@@ -1,16 +1,41 @@
 {
- "source": "Yawgoo Valley trail map 2025",
- "fetched": "2026-12-14",
+ "source": "the resort's own trail map, which gives levels by colour (yawgoo.com, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Down Under": 0,
   "Gnarnia": 0,
   "Jack Attack": 2,
-  "Learning area": 0,
   "Lower Ledges": 2,
   "Outback": 2,
   "TNT": 2,
   "Upper Ledges": 0,
-  "Yellow Jacket": 1
+  "Yellow Jacket": 1,
+  "Novice Area": 0,
+  "Beginner Area": 0
  },
- "blue_black": []
+ "blue_black": [],
+ "way_ratings": {
+  "392334250": 0,
+  "20392334250": 1,
+  "1501181512": 1
+ },
+ "way_ratings_note": "Hubs Folly has no single level: green down to Crossroads, blue below",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and no level harder than ours, except the lower end of Hubs Folly, now blue",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the map. Our Jack Attack (392334254, black) could be the lower end of Hubs Folly (blue), and the end of TNT is green there: both stay black. Our unnamed green line 392334243 is Crossroads as far as Outback. Printed there and not on ours: North Forte (green), the right part of Crossroads (green) and Davis Rope",
+ "changes": [
+  {
+   "run": "Hubs Folly (below Crossroads)",
+   "way": 20392334250,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own trail map, which gives levels by colour (yawgoo.com, read 2026-12-26): blue below Crossroads",
+   "date": "2026-12-26",
+   "method": "map, by name and place; made harder",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ]
 }

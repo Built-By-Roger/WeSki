@@ -33,6 +33,15 @@
   "skimap": "1450",
   "web": "https://www.marunuma.jp/winter/"
  },
+ "split_ways": {
+  "503232558": [[139.342725, 36.813824], "グリーン連絡路", "グリーンコース"],
+  "503232560": [[139.342888, 36.813989], "グリーンコース", "オレンジ上部"]
+ },
+ "split_ways_note": "2026-12-26, the resort's 2026 course map, the interactive course map (www.marunuma.jp/winter/course-map/) and the daily list (www.marunuma.jp/winter/status/): the first 206 m from the top of 第2リフト are グリーン連絡路 (advanced, not groomed); グリーンコース comes from above 第8リフト's foot and goes on below that link to the foot of 第2リフト; オレンジ上部 begins beside it.",
+ "two_way_lifts": [
+  357211516
+ ],
+ "two_way_lifts_note": "2026-12-26, www.marunuma.jp/winter/mountain/ (visitors on foot in the snow season): \"ゲレンデ内の徒歩またはソリ等での下山は禁止されていますのでロープウェイをご利用ください。\" (going down on foot or by sledge is forbidden, use the ropeway); the ticket page sells the return trip (往復).",
  "area_name": "丸沼高原スキー場",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",

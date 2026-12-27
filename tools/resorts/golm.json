@@ -40,5 +40,16 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "8283914": "3",
+  "98515305": "6 Weltcupabfahrt",
+  "8283929": "7",
+  "554715788": "7",
+  "98515402": "5",
+  "98515432": "5",
+  "98515388": "4",
+  "30246910": "1"
+ },
+ "way_names_note": "the numbers on the resort's winter folder 2026/27 (www.golm.at, golm-winter.pdf, page 2, read 2026-12-26); two readings, the second blind, agree"
 }

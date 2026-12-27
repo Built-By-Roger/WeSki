@@ -54,7 +54,7 @@
  },
  "map_names_note": "Checked by hand 2026-12-22. Aloch SL and Aloch GS (994 m and 947 m) are the slalom and giant slalom lines of the resort's one 7 Aloch (black, 1000 m). Variante Roseal (OpenStreetMap way 261902466, 256 m, black) leaves the top of the Roseal - Giumela chair and ends by the top of the Sella Brunech chair: the resort's Variante Sella Brunech (black, 248 m). Roseal 2 (336 m, red) is a second line on the lower part of 14 Roseal. All have the same colour on our map and in the resort's list.",
  "not_on_list_note": "collegamento - Roseal - Sella Brunech (red, way 904658808) is a 359 m link the resort lists nowhere; it keeps its OpenStreetMap rating.",
- "aloch_note": "The resort marks 7 Aloch as reserved for race training in the daytime (fassa.com: day opening for training only, and the night opening is suspended for winter 2026-27). Shown on our map as ordinary runs; whether to mark them is open.",
+ "aloch_note": "Hidden for winter 2026-27: the lift Pozza - Aloch with 7 Aloch and 8 Aloch Variante Checene is for training only (\"Apertura diurna solo per allenamenti. Per la stagione invernale 2026-2027 l'apertura in notturna della pista Aloch è sospesa\", www.fassa.com/it/piste-e-impianti/skiarea/buffaure-ciampac, read 2026-12-26). Look again in October 2027.",
  "lifts": [
   "Pozza - Buffaure",
   "Buffaure di Sotto",
@@ -72,5 +72,6 @@
  "lifts_source": "Val di Fassa Lift lift list and 2026-27 map tables, fassa.com list (all read 2026-12-22): 201, 202, 204 to 207 at Buffaure, 131 to 134, 136 and 137 at Ciampac",
  "way_ratings": {
   "261902466": 3
- }
+ },
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own winter piste map 2026-27 (www.valdifassalift.it, cod_0470722366.pdf, read 2026-12-26); every level is the same. Hidden for this winter: 7 Aloch, 8 Aloch Variante Checene and their lift, for training only. The map prints 112 only"
 }

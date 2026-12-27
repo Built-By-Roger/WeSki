@@ -4,16 +4,16 @@
  "trail_map": {
   "season": "2022-23",
   "year": null,
-  "source": "Nara piste map 2022-23 (nara.ch, aperture impianti page), read by hand: our runs 1-7 are the resort's piste numbers; cross-checked with the resort's second map",
-  "url": null,
+  "source": "the resort's own piste map 2022-23 (nara.ch, Nara_Cartina-2022-23.jpg, the one linked on its page of lifts and runs, read 2026-12-26) and the list of runs on the same page (state of winter 2025/26; names, no levels)",
+  "url": "https://nara.ch/wp-content/uploads/2025/04/Nara_Cartina-2022-23.jpg",
   "skimap_area": "3713",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "Nara piste map 2022-23 (nara.ch, aperture impianti page), read by hand: our runs 1-7 are the resort's piste numbers; cross-checked with the resort's second map",
-  "fetched": "2026-12-15"
+  "source": "the resort's own piste map 2022-23 (nara.ch, Nara_Cartina-2022-23.jpg, the one linked on its page of lifts and runs, read 2026-12-26) and the list of runs on the same page (state of winter 2025/26; names, no levels)",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": "swiss"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zb.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

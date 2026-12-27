@@ -40,5 +40,15 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "drop_ways": {
+  "949455821": "a blue link without a name from the foot of Widerhubel to 111: neither drawn on nor in the list of the resort's own piste map (infosnow.ch/~apgmontagne/?id=112&tab=map-wi, read 2026-12-26), found so by two readers",
+  "949455819": "a red line from the top of Widerhubel to the top of Metschalp: neither drawn on nor in the list of the resort's own piste map (infosnow.ch/~apgmontagne/?id=112&tab=map-wi, read 2026-12-26), found so by two readers; the aerial photo (swisstopo SWISSIMAGE, looked at 2026-12-26) shows no road, track or graded slope along it, only open meadow. Trips back get longer without it; decided 2026-12-26"
+ },
+ "way_names": {
+  "20016065": "112 Parsennpiste",
+  "783704055": "112 Parsennpiste",
+  "783704051": "114 Panoramapiste"
+ },
+ "way_names_note": "by the numbers on the lines on the resort's own piste map (infosnow.ch/~apgmontagne/?id=112&tab=map-wi, read 2026-12-26), two readings agree"
 }

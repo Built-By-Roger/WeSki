@@ -38,5 +38,35 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "way_names": {
+  "28988733": "Rodinná",
+  "1050569292": "Akademická",
+  "1036648932": "Akademická",
+  "151990193": "Pětistovka",
+  "151990178": "Pětistovka",
+  "151990195": "Pětistovka",
+  "28994530": "Pětistovka",
+  "151990185": "Objezdová",
+  "28994526": "Objezdová",
+  "28994531": "Panoramatická",
+  "151990194": "Panoramatická",
+  "28994536": "Sportovní",
+  "28994540": "Sportovní"
+ },
+ "way_names_note": "names in its table of slopes (www.herlikovice.cz, read 2026-12-26), placed by the numbers on the resort's own piste map (www.herlikovice.cz, map_herlikovice.jpg, read 2026-12-26)",
+ "split_ways_note": "5 ends at the top of the Bubákov 800 drag lift and 6 begins: the resort's own piste map (www.herlikovice.cz, map_herlikovice.jpg, read 2026-12-26)",
+ "drop_ways": {
+  "1036796503": "from 6 across the meadow to the base: neither the resort's own piste map (www.herlikovice.cz, map_herlikovice.jpg, read 2026-12-26) nor its table of slopes (www.herlikovice.cz, read 2026-12-26) has a piste there"
+ },
+ "split_ways": {
+  "28994528": [
+   [
+    15.586077,
+    50.652938
+   ],
+   "Lyžařská cesta",
+   "Panoramatická"
+  ]
  }
 }

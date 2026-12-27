@@ -35,5 +35,8 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "drop_ways": {
+  "176563118": "chairlift la Bassa: neither drawn on nor in the list of lifts (La Roca, La Font, Debutants I and II, Bosc) of the resort's own winter map 2027 (pirineu365.cat, planol_hivern_Espot_2027_AAFF.pdf, read 2026-12-26), found so by two readers"
  }
 }

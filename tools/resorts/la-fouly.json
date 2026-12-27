@@ -37,8 +37,7 @@
   "other": 100.0
  },
  "drop_ways": {
-  "267085679": "an unnamed copy of the upper 411 m of Le Chemin du Loup (267085717, blue like it, which stays), on the same points (join review 2026-12-23, not rebuilt yet: check its joins at the rebuild)",
-  "267085694": "an unnamed copy of La Route (1026009324, blue like it, which stays), 2 m away on average (join review 2026-12-23, not rebuilt yet: check its joins at the rebuild)"
+  "267085679": "an unnamed copy of the upper 411 m of Le Chemin du Loup (267085717, blue like it, which stays), on the same points (join review 2026-12-23, not rebuilt yet: check its joins at the rebuild)"
  },
  "lift_unloading": {
   "113237620": {
@@ -49,5 +48,16 @@
    "end": true,
    "why": "its onward runs (Le Plateau, Les Luys, L'Ecurie) all start on the lift's line 34 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "way_names": {
+  "267085694": "La Route",
+  "907769070": "La Route",
+  "1026009327": "La Route",
+  "267085675": "La Route"
+ },
+ "way_names_note": "by place on the resort's own piste map 2026-27 (www.saint-bernard.ch, Plan-pistes-2026-2027, read 2026-12-26): one blue run from the top of the chair to the base of Arpalle 2 and on",
+ "two_way_lifts": [
+  "67386651"
+ ],
+ "two_way_lifts_note": "the winter price list 2026-27 sells 'La Fouly – piéton aller retour' (return ride on foot); Arpalle 1 is the only lift there that takes people on foot (www.saint-bernard.ch/fr/remontees-mecaniques/tarifs-et-horaires/tarifs-et-horaires-hiver-2026-27-48/, read 2026-12-26)"
 }

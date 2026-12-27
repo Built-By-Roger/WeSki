@@ -45,6 +45,8 @@
  },
  "way_ratings_note": "620653348: 2026-12-23: far too steep for its colour on our terrain; no resort source read, so one level harder, as a guess (steep-missed-ne2.md)",
  "unconfirmed": {
-  "620653348": "too steep for its colour; no resort source read yet"
- }
+  "620653348": "the resort's map draws it blue (9 Canalone, lower down 10 Collegamento); on our terrain it reaches 32 degrees, so it stays red as a guess (2026-12-27)"
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every colour as on ours except 620653348 (blue 9 and 10 there); 11 and 6 as named here, sure",
+ "full_check": "2026-12-27: names, levels, lines and lifts compared with the resort's own map (cari.swiss/mappa, read 2026-12-27); every level is the same or harder on ours. 620653362, 620653359 and 1087480658 are short pieces the map does not draw. Not on ours: a second branch of 7 Lago (red) and a second blue short cut beside 620653345. No rescue number found"
 }

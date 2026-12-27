@@ -41,5 +41,7 @@
  },
  "confirm": {
   "Route du Lac": "way 1081067304, 44 m between two pieces of Lac: the resort's own piste map (www.karellis.com) draws the green lac through it without a gap; read by two readers 2026-12-23"
- }
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 1028773221 and 136122792 are not on the map; the second Loix lift is Prés; Vordaches, Vordaches Bis, Gentianes, Combe de la Rama and Les Chamois placed the same way",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (www.karellis.com, Plan-des-pistes-2023-compresse.pdf, read 2026-12-26); every level is the same or harder on ours. Hidden: the ski routes 1028773221 and 136122792. The short red 136122782 beside Vordaches Bis was not found on the map and stays shown. Not on ours: Talière. The map prints the number of the rescue post, see src/emergency.json"
 }

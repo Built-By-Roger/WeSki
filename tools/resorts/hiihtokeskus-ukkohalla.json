@@ -36,5 +36,28 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "way_names": {
+  "1117683703": "Lötkönpötkö",
+  "1117683707": "Lepposa",
+  "1117683706": "Jyrkkä",
+  "1117683708": "Napakka",
+  "1117683709": "Revontuli",
+  "1117683714": "Kuura",
+  "1117683721": "Vauhti",
+  "1117683724": "Vauhti",
+  "1117683726": "Nallenmäki"
+ },
+ "way_names_note": "by place on the resort's own slope map (ukkohalla.fi, Ukkohalla-Rinnekartta.jpg, read 2026-12-26), all on the resort's own slope list (ukkohalla.fi/hiihtokeskus/rinteet, read 2026-12-26)",
+ "split_ways_note": "above the junction with the other start of Lepposa this line is the start of Jyrkkä and the red link to Lepposa; below it is Lepposa (blue): the resort's own slope map (ukkohalla.fi, Ukkohalla-Rinnekartta.jpg, read 2026-12-26)",
+ "split_ways": {
+  "1117683705": [
+   [
+    28.259259,
+    64.742954
+   ],
+   "Jyrkkä",
+   "Lepposa"
+  ]
  }
 }

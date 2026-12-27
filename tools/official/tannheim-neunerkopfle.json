@@ -1,11 +1,67 @@
 {
- "source": "Tannheimer Tal Bergbahnen live status page (tannheimertal.com/de/live/geoeffnete-anlagen, 2026/27): piste number, name and difficulty; our runs carry the numbers",
- "fetched": "2026-12-15",
+ "source": "the valley's own piste plan (www.tannheimertal.com/pdfs/skigebiete/pistenplan-tannheimer-tal.pdf, November 2024, read 2026-12-26) and its live list of runs (tannheimertal.com/de/live/geoeffnete-anlagen, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {},
  "scheme": "colour",
  "numbers": {
   "16": 2,
   "18": 2,
-  "19": 1
- }
+  "19": 1,
+  "15": 1
+ },
+ "way_ratings": {
+  "205285394": 2,
+  "20205285394": 3,
+  "1226344043": 4,
+  "205285398": 2,
+  "1073535033": 2,
+  "1073535034": 2
+ },
+ "way_ratings_note": "16a and 16 differ only by a letter. 205285398, 1073535033 and 1073535034 at the bottom carry the number 16 in OpenStreetMap; the plan has the blue 15 there. They stay red",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every numbered line placed the same way; 16 is red as far as the ski route and black 16a below it; 205285403 is the inner line of 18, red",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the valley's own piste plan (www.tannheimertal.com/pdfs/skigebiete/pistenplan-tannheimer-tal.pdf, November 2024, read 2026-12-26) and its live list of runs (tannheimertal.com/de/live/geoeffnete-anlagen, read 2026-12-26). The live list has no line for 16a. 16a perhaps ends in blue 15 a little above the end of our line; black to the end. 205285396 is the red line without a number between 19 and the lift. 1226344042 is not on the plan and stays a ski route. Not on ours: the end of the eastern branch of 16 past the double chair, the blue links between the valley lifts. No rescue number is printed",
+ "changes": [
+  {
+   "run": "16a Talabfahrt Neunerköpfle (lower part of 205285394)",
+   "way": 20205285394,
+   "from": 2,
+   "to": 3,
+   "source": "the valley's own piste plan (www.tannheimertal.com/pdfs/skigebiete/pistenplan-tannheimer-tal.pdf, November 2024, read 2026-12-26): 16a, black",
+   "date": "2026-12-26",
+   "method": "map, by number and place, both readers; made harder",
+   "second_read": {
+    "to": 3,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "18 Gund (was 19)",
+   "way": 205285403,
+   "from": 1,
+   "to": 2,
+   "source": "the valley's own piste plan (www.tannheimertal.com/pdfs/skigebiete/pistenplan-tannheimer-tal.pdf, November 2024, read 2026-12-26): 18, red",
+   "date": "2026-12-26",
+   "method": "map, by number and place, both readers; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "17 Skiroute Oberhöfer Berg",
+   "way": 1226344043,
+   "from": 3,
+   "to": 4,
+   "source": "the valley's own piste plan (www.tannheimertal.com/pdfs/skigebiete/pistenplan-tannheimer-tal.pdf, November 2024, read 2026-12-26): 17, ski route",
+   "date": "2026-12-26",
+   "method": "map, by number and place, both readers; made harder",
+   "second_read": {
+    "to": 4,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ]
 }

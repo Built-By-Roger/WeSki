@@ -84,5 +84,6 @@
  ],
  "unconfirmed": {
   "1237794613": "flat piece from pony lift G to the bottom of lift C: the end of black 13, or not drawn on the resort's map; kept black"
- }
+ },
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own winter map (www.airolo.ch, mappa-inverno.jpg, read 2026-12-26); every level is the same. Not on ours: the lift X, the belt Z and the blue runs at Lüina, by the valley. The number of the piste service is in src/emergency.json"
 }

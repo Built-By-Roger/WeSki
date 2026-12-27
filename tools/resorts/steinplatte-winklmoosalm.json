@@ -62,5 +62,11 @@
    "",
    ""
   ]
- }
+ },
+ "way_tags": {
+  "1354284075": {
+   "piste:grooming": "no"
+  }
+ },
+ "way_tags_note": "2026-12-26: 1354284075: black dotted line from 16 at the Schwarzlofer top down to 18 Skiweg. In OpenStreetMap backcountry lines without a name; drawn on the resort's own map, read 2026-12-26, two readings agree."
 }

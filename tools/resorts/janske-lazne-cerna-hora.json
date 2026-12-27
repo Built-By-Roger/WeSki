@@ -1,5 +1,7 @@
 {
  "id": "janske-lazne-cerna-hora",
+ "skip_pois": ["Test"],
+ "pois_note": "read 2026-12-26 on the live map (#837): \"Test\" is a test entry in OpenStreetMap, not a place",
  "name": "Janské Lázně - Černá hora",
  "region": "Hradec Králové, Czechia",
  "tz": "Europe/Prague",
@@ -60,5 +62,11 @@
   "Sport 1": "rule: not joined to the rest of the lifts on the map",
   "Sport 2": "rule: not joined to the rest of the lifts on the map",
   "Černá bouda": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "way_names": {
+  "326571419": "Formánek 1+2",
+  "326571416": "Formánek 3",
+  "326237661": "Košťálka"
+ },
+ "way_names_note": "by place on the resort's own 3D map (mapa.skiresort.cz, map3d.json of 2026-10-23, read 2026-12-26), which gives every piste with its coordinates; OpenStreetMap has only the codes 10a, 11a and 13a"
 }

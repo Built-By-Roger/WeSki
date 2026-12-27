@@ -32,5 +32,39 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
+ },
+ "way_names": {
+  "360399133": "St-Odilon",
+  "360399132": "St-Léon",
+  "360399134": "Ste-Germaine",
+  "360399127": "Gilles-Audet",
+  "360399137": "Étienne-Lecours",
+  "360399121": "Étienne-Lecours",
+  "360399130": "Marie-Michèle-Gagnon",
+  "360399124": "La Familiale",
+  "360399126": "La Familiale",
+  "360399131": "La Débutante",
+  "258771796": "A",
+  "258772695": "B"
+ },
+ "way_names_note": "as printed on the resort's own trail map and list of run names with a level for each run (www.montorignal.com/carte-des-pistes/, list of November 2025, read 2026-12-26)",
+ "split_ways_note": "the line Les Pionniers is run 6 (green) only as far as the place where 14 Érablière (blue) comes in; from there both run side by side in one corridor, so it takes the harder, Érablière; its last part matches no printed run: the resort's own trail map and list of run names with a level for each run (www.montorignal.com/carte-des-pistes/, list of November 2025, read 2026-12-26)",
+ "split_ways": {
+  "360399129": [
+   [
+    -70.591449,
+    46.413089
+   ],
+   "Les Pionniers",
+   "Érablière"
+  ],
+  "20360399129": [
+   [
+    -70.586354,
+    46.412476
+   ],
+   "Érablière",
+   "Les Pionniers"
+  ]
  }
 }

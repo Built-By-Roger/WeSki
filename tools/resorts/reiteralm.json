@@ -64,5 +64,9 @@
   }
  },
  "two_way_lifts": ["37600517"],
- "two_way_lifts_note": "reiteralm.at, winter hiking ticket for the Silver Jet: 'One ascent and one descent per day'; read 2026-12-24"
+ "two_way_lifts_note": "reiteralm.at, winter hiking ticket for the Silver Jet: 'One ascent and one descent per day'; read 2026-12-24",
+ "way_names": {
+  "91236007": "Almweg"
+ },
+ "way_names_note": "12 Almweg by its number on the resort's own piste panorama (www.reiteralm.at, read 2026-12-26), two readings agree"
 }

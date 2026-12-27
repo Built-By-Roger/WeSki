@@ -1,0 +1,11 @@
+{
+ "note": "Addresses that OpenStreetMap or OpenSkiMap still give for a ski area, but that no longer lead to it: another owner has the name, or nothing answered on two different days (tools/bulk/own-site-opened.md). tools/build_forecast_catalog.py leaves them out. Take one out of this list once the resort answers there again.",
+ "hosts": [
+  "echovalley.co.jp",
+  "norwaymountain.com",
+  "saibeiski.com",
+  "shirakaba-ski.jp",
+  "turizm.kartepe.bel.tr",
+  "yuyangski.com.cn"
+ ]
+}

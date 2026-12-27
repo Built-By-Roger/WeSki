@@ -2,7 +2,13 @@
  "source": "the resort's trail map Loypekart-2026.pdf on gautefall.no/gautefall-skisenter/loypekart/, read 2026-12-23; robots.txt open",
  "fetched": "2026-12-23",
  "scheme": "colour",
- "runs": {},
+ "runs": {
+  "Gautefallet": 1,
+  "Hotellfallet": 1,
+  "Knerten": 1,
+  "11": 2,
+  "12": 0
+ },
  "way_ratings": {
   "296353123": 0,
   "1126006512": 0,
@@ -34,5 +40,7 @@
  "not_on_map_note": "3 Kula (red), one of 1 and 2, 9 Bjørneriket (green), 10 the X-cross (red) and 15 (green) are not on our map.",
  "confirm": {
   "way 1126006522": "1 Slalåmen (black) or 2 Bratthenget (red), both drawn on the resort's trail map Loypekart-2026.pdf; which of the two is not clear (see unconfirmed)"
- }
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every name as here, 11, 12 and Hotellfallet likely; 1126006522 is 2 or the black 1, undecided",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own map with its typed list (gautefall.no, Loypekart-2026.pdf, read 2026-12-26); every level is the same or harder on ours. Ski patrol number on the resort's safety page"
 }

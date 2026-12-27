@@ -36,5 +36,21 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "way_names": {
+  "297569427": "Variante",
+  "297569438": "École"
+ },
+ "way_names_note": "as printed on the resort's own piste map 2026-27 (www.ascou.ski, PDP ASCOU 2627.png, read 2026-12-26)",
+ "split_ways_note": "the last 132 m to the base of the Orri chair are the end of the red Orri; the green Ruisseau turns off to the base of the Bessadeil lift before them: the resort's own piste map 2026-27 (www.ascou.ski, PDP ASCOU 2627.png, read 2026-12-26). The exact place of the change is read from the drawing",
+ "split_ways": {
+  "297569453": [
+   [
+    1.954835,
+    42.729552
+   ],
+   "Ruisseau",
+   "Orri"
+  ]
  }
 }

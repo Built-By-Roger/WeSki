@@ -4,16 +4,16 @@
  "trail_map": {
   "season": "2026-27",
   "year": null,
-  "source": "Mont Grand-Fonds trail map 2026-27 (skimap 49232)",
-  "url": null,
+  "source": "the resort's own trail map with its numbered table (montgrandfonds.com/fr/ski-alpin, file carte_ski_charlevoix.jpg, read 2026-12-26)",
+  "url": "https://montgrandfonds.com/fr/ski-alpin",
   "skimap_area": "84",
   "skimap_map": null,
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "Mont Grand-Fonds trail map 2026-27 (skimap 49232)",
-  "fetched": "2026-12-14"
+  "source": "the resort's own trail map with its numbered table (montgrandfonds.com/fr/ski-alpin, file carte_ski_charlevoix.jpg, read 2026-12-26)",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-r.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

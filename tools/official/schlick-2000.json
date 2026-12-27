@@ -1,6 +1,6 @@
 {
- "source": "Schlick 2000's own site (schlick2000.at redirects to www.stubai.at/skigebiete/schlick2000/, the area's pages on the Stubai site, with its own AGB, jobs and contact): (1) the live list 'Geöffnete Anlagen im Winter', https://www.stubai.at/skigebiete/schlick2000/schlick-live/geoeffnete-anlagen/, 21 pistes with number, name and a colour dot (text-blue, text-red, text-black) plus the two ski routes, read 2026-12-22; (2) the resort's winter panorama with its printed list 'SKIPISTEN' (dots: Leicht blue, Mittel red, Schwer black; red diamonds = Skirouten), https://www.stubai.at/fileadmin/userdaten/schlick2000/dateien/Schlick_2000_Winterpanorama_Pisten_Anlagen_2024.jpg (1240 px, dated 2024 in its name), read by eye 2026-12-22. The two agree on every piste. Replaces the 2026-12-15 list read from a skimap.org copy of the map (not a source allowed now)",
- "fetched": "2026-12-22",
+ "source": "the resort's own panorama and list (www.stubai.at, Schlick 2000, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "scheme": "colour",
  "runs": {
   "Panorama-Abfahrt": 1,
@@ -61,5 +61,7 @@
   "Zauberteppich 1-4": "the map's unnamed 'Magic carpet' pieces in BIG Ron's Kinderland",
   "Schneekarussell": "a children's snow carousel in the Kinderland, not a lift to draw"
  },
- "routes_note": "OpenStreetMap's red '2 Sennjoch Ost' (way of 300 m), '2 Sennjoch-Abfahrt' (760 m) and '3 Sennjoch West' (29 m) start at the Sennjoch top station. The resort's lists name no run 'Sennjoch'; there is only the ski route 'Skiroute Sennjoch'. On the built map these three lines leave the top on the opposite side from the route and stay 60-340 m away from it, so they do not follow the route's line and are not turned into ski route. On the resort's 2024 panorama every marked line leaving the Sennjoch top is red (4 and 5) or the dashed ski route, so they stay red, as unlisted runs to check by line at the rebuild (checked 2026-12-22)."
+ "routes_note": "OpenStreetMap's red '2 Sennjoch Ost' (way of 300 m), '2 Sennjoch-Abfahrt' (760 m) and '3 Sennjoch West' (29 m) start at the Sennjoch top station. The resort's lists name no run 'Sennjoch'; there is only the ski route 'Skiroute Sennjoch'. On the built map these three lines leave the top on the opposite side from the route and stay 60-340 m away from it, so they do not follow the route's line and are not turned into ski route. On the resort's 2024 panorama every marked line leaving the Sennjoch top is red (4 and 5) or the dashed ski route, so they stay red, as unlisted runs to check by line at the rebuild (checked 2026-12-22).",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 4, 5a and 16 placed the same way with the same colour; 904815525 (3a Kanonenrohr) not found, 29262997 (3 Sennjoch West, 28 m) not clear",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own panorama and list (www.stubai.at, Schlick 2000, read 2026-12-26); every level is the same. The map marks reporting points for accidents and prints no number"
 }

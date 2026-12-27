@@ -1,19 +1,22 @@
 {
- "source": "Blue Hills trail map 2026",
- "fetched": "2026-12-14",
+ "source": "the hill's own trail map (bluehillsboston.com, file BHSA_Trail-Map-scaled, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Beer's Bluff": 2,
-  "Big Blue Headway": 2,
+  "Big Blue Headwall": 2,
   "Fenway": 0,
   "Lover's Lane": 1,
   "Lower Big Blue": 1,
-  "Patriots Path": 1,
-  "Plymouth": 0,
+  "Patriots": 1,
+  "Plimoth": 0,
   "Sachem": 2,
   "Sonya": 0,
   "Tea Party": 0,
-  "Upper Chute": 2,
-  "Walsh's Way": 0
+  "Chute": 2,
+  "Walsh's Way": 0,
+  "Revolution": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way; the first 42 m of Big Blue Headwall read as Patriots (blue)",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the map; every level is the same. The first 42 m of our Big Blue Headwall are still Patriots (blue) there; they stay black, because as blue they would draw green trips from the chair onto them. The conditions page also lists a carpet Treeline: probably our third carpet, not certain, so it keeps no name"
 }

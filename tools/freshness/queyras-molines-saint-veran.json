@@ -3,17 +3,17 @@
  "name": "Queyras - Molines/Saint-Véran",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
-  "url": null,
+  "year": 2027,
+  "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15; re-checked 2026-12-22 against the piste map on the Queyras tourist office's own Molines - Saint-Véran page (lequeyras.com, image plan-des-pistes-ski-alpin-molines-st-veran-queyras.jpg uploaded 2026-10, season 18/12/2026 to 21/03/2027), w",
+  "url": "https://woody.cloudly.space/app/uploads/guillestrois-queyras/2026/10/plan-des-pistes-ski-alpin-molines-st-veran-queyras.jpg",
   "skimap_area": "691",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
-  "fetched": "2026-12-15"
+  "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15; re-checked 2026-12-22 against the piste map on the Queyras tourist office's own Molines - Saint-Véran page (lequeyras.com, image plan-des-pistes-ski-alpin-molines-st-veran-queyras.jpg uploaded 2026-10, season 18/12/2026 to 21/03/2027), w",
+  "fetched": "2026-12-22"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zi.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

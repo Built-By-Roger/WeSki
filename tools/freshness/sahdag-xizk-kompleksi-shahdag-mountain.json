@@ -4,16 +4,16 @@
  "trail_map": {
   "season": null,
   "year": 2026,
-  "source": "Shahdag's 2026 winter trail map (skimap.org map 38590, uploaded 2026; the resort's own map, Şahdağ Turizm Mərkəzi): the legend lists every slope by colour with its length. Green Asan (easy), blue Çətin (difficult), red Çox Çətin (very difficult), black Peşəkarlar Üçün (experts only).",
-  "url": null,
+  "source": "the resort's own ski map of 2026-12-03",
+  "url": "https://www.shahdag.az/az/xizek-xeritesi",
   "skimap_area": "3646",
   "skimap_map": "38590",
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "Shahdag's 2026 winter trail map (skimap.org map 38590, uploaded 2026; the resort's own map, Şahdağ Turizm Mərkəzi): the legend lists every slope by colour with its length. Green Asan (easy), blue Çətin (difficult), red Çox Çətin (very difficult), black Peşəkarlar Üçün (experts only).",
-  "fetched": "2026-12-15"
+  "source": "the resort's current ski map (www.shahdag.az/az/xizek-xeritesi, file shahdag-map_20261203023418.webp, read 2026-12-22); and the earlier 2026 map, whose legend lists every slope by colour with its length (skimap.org 38590). Green Asan (easy), blue Çətin (difficult), red Çox Çətin (very difficult), black Peşəkarlar Üçün (experts only). Every colour on our map agrees with one or both; where they differ (№10) the harder is kept.",
+  "fetched": "2026-12-22"
  },
  "osm": {
   "built": "2026-12-15"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "#837"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-21 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

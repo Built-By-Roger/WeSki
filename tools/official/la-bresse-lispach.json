@@ -1,14 +1,16 @@
 {
- "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste map 2025/26 (lispach.com, Plan-des-pistes-Lispach-2025-2026-1.jpg, read 2026-12-26) and its list of runs (lispach.com/domaine-alpin/, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Lac": 0,
   "Lispach": 2,
-  "Mairiron": 1,
+  "Mariron": 1,
   "Noire": 3,
   "Promenade": 1,
   "Saichy": 1,
   "Traversée": 0
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every line placed the same way and every level the same",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map 2025/26 (lispach.com, Plan-des-pistes-Lispach-2025-2026-1.jpg, read 2026-12-26) and its list of runs (lispach.com/domaine-alpin/, read 2026-12-26). The list calls the black run Le Mur, the map Noire; Mini-Golf is the lift and run Ecole there; the 9 m link 1040073125 is not drawn"
 }

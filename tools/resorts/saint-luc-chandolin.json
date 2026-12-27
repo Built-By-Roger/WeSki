@@ -49,6 +49,9 @@
   "other": 100.0
  },
  "way_names": {
-  "28092561": "Prilet"
- }
+  "28092561": "Prilet",
+  "65785315": "Rouge de l'Epaule",
+  "65785348": "L'Epaule"
+ },
+ "way_names_note": "31 Rouge de l'Epaule and 30 L'Epaule by their numbers on the resort's own piste map on infosnow.ch (?id=176&tab=map-wi, read 2026-12-26), two readings agree"
 }

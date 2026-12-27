@@ -42,6 +42,66 @@
  },
  "drop_ways": {
   "316266882": "2026-12-24: Les Orgères (black in OpenStreetMap) is neither drawn on the resort's 2025-26 piste map (bernexstation.fr) nor among the 19 pistes of its piste bulletin of 24 December 2026",
-  "362421740": "2026-12-24: La Charbonnière (black in OpenStreetMap) is neither drawn on the resort's 2025-26 piste map (bernexstation.fr) nor among the 19 pistes of its piste bulletin of 24 December 2026"
+  "362421740": "2026-12-24: La Charbonnière (black in OpenStreetMap) is neither drawn on the resort's 2025-26 piste map (bernexstation.fr) nor among the 19 pistes of its piste bulletin of 24 December 2026",
+  "20316266883": "the line below the base of the Pellys lift: neither the resort's own piste map 2025-26 (bernexstation.fr, PLAN-DES-PISTES-BERNEX-2025-2026, read 2026-12-26) nor the resort's piste bulletin (Lumiplan, station bernex, read 2026-12-26) has a piste there; the map has only a ski-touring route in the clearing"
+ },
+ "way_names": {
+  "386764008": "Pelluaz",
+  "386763584": "Pelluaz",
+  "1054420910": "Pelluaz",
+  "316266866": "Pelluaz",
+  "169216401": "Pelluaz",
+  "343554883": "Combet Haut",
+  "909981285": "Combet Haut",
+  "909981284": "Combet Haut",
+  "189015006": "Combet Haut",
+  "386762319": "Combet Haut",
+  "386762318": "Combet Haut",
+  "909981293": "Combet Haut",
+  "316266871": "Combet Haut",
+  "316266873": "Combet Haut",
+  "909981287": "Combet Haut",
+  "316266880": "Le Petit Combet Haut",
+  "316266879": "Le Petit Combet Bas",
+  "1133181517": "Le Petit Combet Bas",
+  "387831654": "Le Petit Combet Bas",
+  "909981286": "Combet Bas",
+  "1135220662": "Combet Bas",
+  "387805668": "Combet Bas",
+  "909981300": "Combet Bas",
+  "1064544027": "Combet Bas",
+  "909981289": "Combet Bas",
+  "909981297": "Combet Bas",
+  "909981296": "Combet Bas",
+  "1133181515": "Combet Bas",
+  "316266865": "L'Arête",
+  "316266874": "L'Arête",
+  "387832685": "La Lanche",
+  "316266872": "La Lanche",
+  "387832686": "La Lanche",
+  "910590945": "Les Pellys Haut",
+  "910590944": "Les Pellys Haut",
+  "316266869": "Les Plagnettes",
+  "910462652": "Les Plagnettes",
+  "1134775575": "L'Ugine",
+  "1134775576": "L'Ugine",
+  "396536114": "L'Ugine",
+  "396536113": "L'Ugine"
+ },
+ "way_names_note": "as printed on the resort's own piste map 2025-26 (bernexstation.fr, PLAN-DES-PISTES-BERNEX-2025-2026, read 2026-12-26)",
+ "split_ways_note": "Les Pellys Haut ends at the base of its lift; below it there is no piste: the resort's own piste map 2025-26 (bernexstation.fr, PLAN-DES-PISTES-BERNEX-2025-2026, read 2026-12-26)",
+ "two_way_lifts": [
+  "55029617"
+ ],
+ "two_way_lifts_note": "the resort's price page: 'Le ticket piéton vous donne accès au télésiège de Pré-Richard.' and '1 A/R piéton (sans ski) Bernex' (bernexstation.fr, read 2026-12-26)",
+ "split_ways": {
+  "316266883": [
+   [
+    6.692208,
+    46.346735
+   ],
+   "Les Pellys Haut",
+   "Les Pellys"
+  ]
  }
 }

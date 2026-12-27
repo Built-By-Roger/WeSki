@@ -41,5 +41,13 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "291315228": "Les Goutianes",
+  "291315227": "Goulet",
+  "47128609": "Gentiane",
+  "1313071996": "Gentiane",
+  "1313072000": "Gentiane"
+ },
+ "way_names_note": "by the names on the lines on the resort's own piste plan of December 2025 (reservation.lecollet.com, documentation-PLANPISTE-FR.pdf, read 2026-12-26), two readings agree; OpenStreetMap has Tchontch and Choucas, which the plan does not know"
 }

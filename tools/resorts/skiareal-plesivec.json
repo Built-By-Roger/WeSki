@@ -47,5 +47,18 @@
   "Abertamy": "rule: not joined to the rest of the lifts on the map",
   "Magic carpet": "rule: not joined to the rest of the lifts on the map",
   "Surface lift": "rule: not joined to the rest of the lifts on the map"
- }
+ },
+ "way_names": {
+  "321100518": "Jitka",
+  "321100686": "Aida",
+  "321100689": "Pavla",
+  "321100517": "Milena",
+  "321100687": "Hana",
+  "575519171": "Renata",
+  "321103195": "Daniela I",
+  "321103194": "Daniela I",
+  "122029966": "Daniela I",
+  "834351687": "Daniela II"
+ },
+ "way_names_note": "on the resort's own piste map (www.plesivec.cz, mapa_plesivec.jpg, read 2026-12-26); two readings, the second blind, agree"
 }

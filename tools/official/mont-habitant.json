@@ -1,12 +1,26 @@
 {
- "source": "no resort source read: the mountain has not been checked yet and its own site was not opened",
- "fetched": "2026-12-23",
- "runs": {},
- "way_ratings": {
-  "360416077": 2
+ "source": "the resort's own run table with a level for each run and its trail map (www.monthabitant.com/station-de-ski/la-montagne, read 2026-12-26)",
+ "fetched": "2026-12-26",
+ "runs": {
+  "W'Ski": 2,
+  "Le P'tit Vin": 1,
+  "Mickey's Run": 1,
+  "Caribou": 1,
+  "Bonbon": 0,
+  "Stephen's": 1,
+  "La Ski-tôt": 2,
+  "Le petit sous bois": 2,
+  "Sous-bois": 3
  },
- "way_ratings_note": "2026-12-23: La Tuque (360416077, 348 m): OpenStreetMap gives one run name two levels here and nothing we may read settles which is right, so the easier piece takes the harder level until a resort source is found.",
- "partial": "only the pieces named in way_ratings; no other rating was checked",
+ "way_ratings": {
+  "360416077": 1,
+  "360416076": 2,
+  "1444087217": 0,
+  "360416073": 1,
+  "1444087218": 1,
+  "360416074": 0
+ },
+ "way_ratings_note": "three runs have two levels in the resort's own table and on its map: La Tuque black above and blue below, Grande-allée green above (Haut) and blue below (Bas), La Cabane blue above (Haut) and green below (Bas)",
  "changes": [
   {
    "run": "La Tuque",
@@ -16,10 +30,23 @@
    "source": "the mountain has not been checked yet and its own site was not opened",
    "date": "2026-12-23",
    "method": "rule: touches way 360416076 of the same name, which is harder on the map; no source settles this piece, so the harder is kept"
+  },
+  {
+   "run": "La Tuque (the lower part)",
+   "way": 360416077,
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own run table with a level for each run and its trail map (www.monthabitant.com/station-de-ski/la-montagne, read 2026-12-26): La Tuque stands there twice, Très difficile and Difficile; the blue sign stands at the lower part",
+   "date": "2026-12-26",
+   "method": "table by name, map by place, one level; it was black only as a guess",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
   }
  ],
  "blue_black": [],
- "unconfirmed": {
-  "360416077": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries"
- }
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with table and map. The two disagree on two glades and the harder is kept: Le petit sous bois (table Difficile, map black) and Sous-bois (table Très difficile, map double black). The six short links without a name are not printed and stay as they are"
 }

@@ -35,5 +35,9 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "1420026191": "Familien Abfahrt"
+ },
+ "way_names_note": "the right branch of 9 on the resort's own Pistenplan (grasgehren.de, read 2026-12-26)"
 }

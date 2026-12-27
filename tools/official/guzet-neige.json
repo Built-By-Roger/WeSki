@@ -1,6 +1,6 @@
 {
- "source": "resort's own piste map for winter 2025-26 (guzet.ski/media/v/c4028385a3/image/guzetb2c/cms/media/hiver%2025-26/Plan_pistes_Guzet_2025.jpg, on the resort's 'La station' page; guzet.fr now redirects to guzet.ski): each run's line colour beside its name, legend Facile/Difficulté moyenne/Difficile/Très difficile",
- "fetched": "2026-12-22",
+ "source": "the resort's own piste map 2025 (www.guzet.ski, Plan_pistes_Guzet_2025.jpg, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Arrech Noire": 3,
   "Arrech Rouge": 2,
@@ -14,8 +14,8 @@
   "La Trappe": 2,
   "Liaison Guzet": 0,
   "Liaison Prat": 1,
-  "Mirtilles": 2,
-  "Perdrix Rouge": 2,
+  "Myrtilles": 2,
+  "Perdrix": 2,
   "Renard": 1,
   "Rhododendrons": 3,
   "Roc": 2,
@@ -25,7 +25,8 @@
   "Vallon Blanc": 2,
   "Zig": 1,
   "Muscadet": 0,
-  "Schuss": 1
+  "Schuss": 1,
+  "Bamby": 0
  },
  "scheme": "colour",
  "notes": [
@@ -33,5 +34,7 @@
  ],
  "unconfirmed": {
   "854221727": "the 2025-26 map draws two La Trappe runs, one blue and one red; by place this is probably the blue one, but only by position, so red is kept (read 2026-12-24)"
- }
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: the two Souleillous are the other way round than in OpenStreetMap; 854221727 is probably the blue La Trappe, but both lines carry the name, so it stays red as a guess; 149923529 was not found as a piste, 37601837 is Gérac only in its upper part",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map 2025 (www.guzet.ski, Plan_pistes_Guzet_2025.jpg, read 2026-12-26); every level is the same or harder on ours. Open: 149923529 (green, about where the blue Les Crêtes link is drawn) and 37601837 (Gérac, with a tail that is not on the map)"
 }

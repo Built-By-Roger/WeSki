@@ -36,5 +36,10 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "904506162": "Sesselpiste",
+  "646420712": "Tröglipiste - Freeride"
+ },
+ "way_names_note": "as printed on the resort's own piste map and its list of 16 pistes (www.spluegen.ch, read 2026-12-26)"
 }

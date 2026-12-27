@@ -41,5 +41,14 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "31758523": "Himmin rinne",
+  "31758454": "Hiskin rinne",
+  "31758391": "MC-rinne Mukkeli",
+  "648111779": "Torvinokan rinne",
+  "52021714": "Edwardin rinne",
+  "648111777": "West Park"
+ },
+ "way_names_note": "17, 19, 20, 21, 22 and 25 on the resort's own slope map of the west side, 2024, with its run list (himos.fi, Rinnekartta_Lansi_2024-1.jpg, read 2026-12-26); two readings, the second blind, agree. OpenStreetMap has Murrin Streettis for West Park"
 }

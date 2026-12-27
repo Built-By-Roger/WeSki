@@ -1,28 +1,31 @@
 {
- "source": "the resort's alpine trail map (detroitmountain.com, trail maps page, race course details image, uploaded January 2026): line colours green, blue and black",
- "fetched": "2026-12-23",
+ "source": "the resort's own alpine trail map (detroitmountain.com, trail maps page, file 23-24-Winter-Race-Course-Details-01.jpg, uploaded January 2026, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Long Haul": 0,
   "Sugarloaf": 0,
-  "MR. O": 0,
+  "Mr. O": 0,
   "Explorer": 0,
-  "Cruiser": 0,
+  "Cruiser 2": 0,
   "Milky Way": 1,
   "Gear Grinder": 1,
-  "Riptide": 1,
+  "Rip Tide": 1,
   "Dixdon": 1,
   "Money Run": 1,
   "Bad Medicine": 1,
   "West": 2,
   "Thunder Road": 2,
   "Mad Dog": 2,
-  "Heavy Metal": 2
+  "Heavy Metal": 2,
+  "Sammy's Slide": 2,
+  "Tommy's Tumble": 3,
+  "Mellow": 3
  },
  "way_ratings": {
   "774713488": 1
  },
  "way_ratings_note": "774713488 is the short link from the start of Long Haul to Mr. O: the map draws a blue line there, beside Dixdon",
- "not_on_map_note": "Pura Vida is not named on the map (a short blue line is drawn there, as live). Tommy's Tumble, Mellow and Sammy's Slide (black on the map) are unnamed on ours; those pieces, 774713499, 774713500, 774713501 and 774713518, are black or harder on live and keep that",
+ "not_on_map_note": "Pura Vida is not named on the map (a short blue line is drawn there, as on ours). Tommy's Tumble and Mellow are black on the map; its key has one diamond for Most Difficult and two for Extreme Terrain, but no run carries a diamond, so ours keep the harder double black",
  "changes": [
   {
    "run": "unnamed link, Long Haul to Mr. O",
@@ -34,5 +37,7 @@
    "method": "map, by place; made harder",
    "first_read_by": "hand-check session"
   }
- ]
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every line placed the same way and no level easier or harder, except that our Explorer lies on the side of its carpet where the map writes Banked Turns (both green)",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the map. Printed there and not on ours: Cruiser 1 and Banked Turns or Explorer (green), the race course, the Scheels Jump Park, two high speed tow ropes and a second blue line beside Z-Lift"
 }

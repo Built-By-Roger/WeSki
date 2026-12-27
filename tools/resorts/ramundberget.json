@@ -41,5 +41,9 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "one_way_lifts": [
+  "260520855"
+ ],
+ "one_way_lifts_note": "Fjällgårdsbanan 260520855: a four-seat chair; the resort's pages (www.ramundberget.se, status, opening hours and piste map, read 2026-12-26) say nothing about riding down in winter"
 }

@@ -32,6 +32,37 @@
   "skimap": "1678",
   "web": "https://www.togakusi.com/"
  },
+ "way_tags": {
+  "455535267": {
+   "aerialway:detachable": "yes",
+   "aerialway:occupancy": "2"
+  },
+  "455535269": {
+   "aerialway:detachable": "yes",
+   "aerialway:occupancy": "2"
+  },
+  "455535271": {
+   "aerialway:occupancy": "4"
+  },
+  "455535265": {
+   "aerialway:occupancy": "4"
+  },
+  "455535264": {
+   "aerialway:occupancy": "2"
+  },
+  "455535272": {
+   "aerialway:occupancy": "2"
+  },
+  "455535274": {
+   "aerialway:occupancy": "2"
+  }
+ },
+ "way_tags_note": "the resort calls its lifts 4 and 5 高速ペアリフト (high-speed double) on the course page, the map and the lift safety report (www.togakusi.com, read 2026-12-26); the name is the only sign, no ride time is given, 5 m/s is our standard speed. Nothing says so of the two four-seat chairs. Seats from the same names (ペア 2, クワッド 4)",
+ "way_names": {
+  "455535265": "第6クワッドリフト",
+  "455562646": "しゃくなげコース"
+ },
+ "way_names_note": "455535265: spelling of the resort's lift list (OpenStreetMap has リスト). 455562646: the resort's map writes しゃくなげコース along this red line between lifts 5 and 6, and the course list has it as intermediate, 700 m (ours 715 m); read 2026-12-26",
  "area_name": "戸隠スキー場",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",

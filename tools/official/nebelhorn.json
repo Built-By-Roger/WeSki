@@ -1,6 +1,6 @@
 {
- "source": "OK Bergbahnen slope status page (ok-bergbahnen.com), leicht/mittel/schwer mapped to blue/red/black",
- "fetched": "2026-12-15",
+ "source": "the lift company's own panorama 2026/27 (storage.tramino.net, linked on www.ok-bergbahnen.com, read 2026-12-26) and its slope status list (www.ok-bergbahnen.com, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Gipfelmulde": 1,
   "Lifttrasse": 2,
@@ -9,7 +9,28 @@
   "Nebelhornclassic": 4,
   "Pfannenhölzle": 2,
   "Sonnengehren": 3,
-  "Talabfahrt": 2
+  "Talabfahrt": 2,
+  "Pfannenhölzle Skiroute": 4,
+  "Talabfahrt-Seealpe": 3,
+  "Seealp": 1
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every numbered line placed the same way and every level the same; 4 changes from round to diamond right after its outermost bend",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the lift company's own panorama 2026/27 (storage.tramino.net, linked on www.ok-bergbahnen.com, read 2026-12-26) and its slope status list (www.ok-bergbahnen.com, read 2026-12-26). 1360726595 (blue, 152 m, Seealplift to Seealpe) and 33404961 (blue, 367 m, along the station) are not drawn. Drawn there and not on ours: 1 Gipfelhang left of the gondola (black)",
+ "changes": [
+  {
+   "run": "4 Pfannenhölzle (from the outermost bend down)",
+   "way": 20033405342,
+   "from": 2,
+   "to": 4,
+   "source": "the lift company's own panorama 2026/27 (storage.tramino.net, linked on www.ok-bergbahnen.com, read 2026-12-26): diamond 4; its slope status list (www.ok-bergbahnen.com, read 2026-12-26): '4 Pfannenhölzle Skiroute'",
+   "date": "2026-12-26",
+   "method": "map by the diamond sign, list by name; made harder",
+   "second_read": {
+    "to": 4,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ]
 }

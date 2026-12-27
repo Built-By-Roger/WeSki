@@ -42,5 +42,11 @@
  },
  "drop_ways": {
   "256777325": "Tubing Carpet: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
- }
+ },
+ "way_names": {
+  "1017916986": "Mt. Mansfield",
+  "1132331170": "First-Timers Ramp",
+  "1132331171": "First-Timers Carpet"
+ },
+ "way_names_note": "as printed on the resort's own trail map 2026-27 (www.snowtrails.com/footer/trail-map, read 2026-12-26)"
 }

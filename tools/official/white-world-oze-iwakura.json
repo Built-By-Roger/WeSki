@@ -31,5 +31,8 @@
  "runs_note": "The unnamed green piece beside the Nishiyama No. 2 lift (way 503130227) is green on the course map too.",
  "way_ratings": {
   "503130227": 0
- }
+ },
+ "notes": [
+  "2026-12-26 full check (#837): course map, course data and the daily page (www.oze-iwakura.co.jp/ski/slopeguide/) agree with ours in every course's number, name, level and place. The connecting path 1469751660 has no level on the map and keeps its red."
+ ]
 }

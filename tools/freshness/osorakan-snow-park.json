@@ -4,11 +4,11 @@
  "trail_map": {
   "season": null,
   "year": null,
-  "source": "Osorakan Snow Park official course page (osorakan.co.jp/winter/course/, level per course under each lift). Japanese scheme: beginner green, intermediate red, advanced black.",
-  "url": null,
+  "source": "the resort's own course list and course map PDF",
+  "url": "https://osorakan.co.jp/winter/course/",
   "skimap_area": "1776",
   "skimap_map": null,
-  "read_on": "2026-12-17"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
@@ -26,8 +26,8 @@
   "source": "gsi"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "#837"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

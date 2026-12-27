@@ -38,5 +38,11 @@
   "30m": 100.0
  },
  "two_way_lifts": ["32548266", "32548267", "28461156"],
- "two_way_lifts_note": "fassa.com, lifts for pedestrians in winter: Malga Ciapela - Serauta - Punta Rocca, 16 December to 4 April, 'a/r', 'andata o ritorno'; read 2026-12-24"
+ "two_way_lifts_note": "fassa.com, lifts for pedestrians in winter: Malga Ciapela - Serauta - Punta Rocca, 16 December to 4 April, 'a/r', 'andata o ritorno'; read 2026-12-24",
+ "way_names": {
+  "568751054": "Finau",
+  "48796151": "Padon",
+  "923054922": "Padon"
+ },
+ "way_names_note": "65 Finau and 50 Padon on the resort's own 2025-26 map (www.arabba.it, cartina-dss-06-arabba-2025-2026-low.pdf, read 2026-12-27); two readings, the second blind, agree"
 }

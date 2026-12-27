@@ -407,7 +407,7 @@ below, as the resort has it) and P2 at Anilio (explained in its ratings file).
 | 8 | Elatohori (`elatohori`) | Κλειώ | 136179570 | 585 m | red | black | no ratings file | harder level, shown as a guess; copy db748e0a8b11 on the test site |
 | 9 | Beidahu Ski Resort (`beidahu`) | H5 | 1245451195 | 424 m | blue | black | run not on our list | black: the resort's run table says intermediate to advanced; D4 (2 km) too; copy 24e7c3290db0 on the test site |
 | 10 | Pelion Agriolefkes Ski Centre (`pelion-agriolefkes-centre`) | Πανόραμα | 170305644 | 399 m | red | black | no ratings file; its website waits for the owner | harder level, shown as a guess; copy b5fb3c7d5f8a on the test site |
-| 11 | Ski Saint-Bruno (`saint-bruno`) | Rabastalière | 355183298 | 377 m | green | black | no ratings file; its website waits for the owner | harder level, shown as a guess; copy e7d8d3258c38 on the test site |
+| 11 | Ski Saint-Bruno (`saint-bruno`) | Rabastalière | 355183298 | 377 m | green | black | the resort's own list and map, read 2026-12-26: this lower part is 4B, green; the upper part 4A, black | settled: green, see `full-checks-r.md` |
 | 12 | Síaréna Vibe Park (`siarena-vibe-park`) | 3-as | 148462051 | 343 m | blue | black | no ratings file; its website waits for the owner | harder level, shown as a guess; copy d9e9bb42b9db on the test site |
 | 12 | Síaréna Vibe Park (`siarena-vibe-park`) | 4-es | 148462042 | 260 m | blue | black | no ratings file; its website waits for the owner | live rating kept: gentle, and only the name spoke for harder; waits for a resort source |
 | 12 | Síaréna Vibe Park (`siarena-vibe-park`) | 4-es | 1469958254 | 155 m | red | black | no ratings file; its website waits for the owner | harder level, shown as a guess; copy d9e9bb42b9db on the test site |
@@ -1391,7 +1391,7 @@ Claimed 2026-12-24 (aerial, #809, branch `claude/jackson-hole-check`): Jackson H
 ## Full hand checks outside the two lists: the first 30 (2026-12-25, #837)
 
 Claimed by aerial. Live mountains that are in neither typed-list table above and not in #836, by the order below and then by size, North America
-first (rows 16 to 30: `full-checks-b.md`; the next twelve: `full-checks-c.md`; the twelve after those: `full-checks-d.md`; a third twelve: `full-checks-e.md`; a fourth: `full-checks-f.md`; a fifth: `full-checks-g.md`; a sixth: `full-checks-h.md`; a seventh: `full-checks-i.md`; an eighth: `full-checks-j.md`; a ninth: `full-checks-k.md`; a tenth: `full-checks-l.md`; an eleventh: `full-checks-m.md`; a twelfth: `full-checks-n.md`). Left out: Epic resorts and others whose sites refuse us, Wolf Creek and Powder Mountain (ne1), and mountains checked again since 23 December.
+first (rows 16 to 30: `full-checks-b.md`; the next twelve: `full-checks-c.md`; the twelve after those: `full-checks-d.md`; a third twelve: `full-checks-e.md`; a fourth: `full-checks-f.md`; a fifth: `full-checks-g.md`; a sixth: `full-checks-h.md`; a seventh: `full-checks-i.md`; an eighth: `full-checks-j.md`; a ninth: `full-checks-k.md`; a tenth: `full-checks-l.md`; an eleventh: `full-checks-m.md`; a twelfth: `full-checks-n.md`; a thirteenth: `full-checks-o.md`; what is left: `north-america-to-check.md`). Left out: Epic resorts and others whose sites refuse us, Wolf Creek and Powder Mountain (ne1), and mountains checked again since 23 December.
 Ratings, joins, lifts, missing and doubled runs and two-way lifts, each against the resort's own current map and list.
 
 | # | Mountain | Runs | Lifts | Result |
@@ -1444,9 +1444,42 @@ reachable), Songhua Lake (no list of the resort known) and Epic resorts. Europe 
 | 7 | Shymbulak (`shymbulak`) | 13 | 11 | done 2026-12-25, `full-checks-asia.md` |
 | 8 | The Remarkables (`the-remarkables`) | 36 | 7 | done 2026-12-25, `full-checks-asia.md` |
 | 9 | Mount Hutt (`mount-hutt`) | 32 | 5 | done 2026-12-25, `full-checks-asia.md` |
-| 10 | Las Leñas (`las-lenas`) | 33 | 13 | to do |
-| 11 | Chapelco (`chapelco`) | 24 | 16 | to do |
-| 12 | Cerro Bayo (`cerro-bayo`) | 31 | 13 | to do |
+| 10 | Las Leñas (`las-lenas`) | 33 | 13 | done 2026-12-26, `full-checks-asia.md` |
+| 11 | Chapelco (`chapelco`) | 24 | 16 | done 2026-12-26, `full-checks-asia.md` |
+| 12 | Cerro Bayo (`cerro-bayo`) | 31 | 13 | done 2026-12-26, `full-checks-asia.md` |
+
+The next nine, claimed by aerial 2026-12-26 (`claude/full-checks-asia-2`), by size, Japan first because it is open now. Left out: Yunding Secret Garden (no
+present map or list on its site), Snow Ruyi (no site of its own known), Yabuli (no list read yet).
+
+| # | Mountain | Runs | Lifts | Result |
+| --- | --- | --- | --- | --- |
+| 13 | White World Oze Iwakura (`white-world-oze-iwakura`) | 15 | 11 | done 2026-12-26, `full-checks-asia.md` |
+| 14 | Sahoro (`sahoro`) | 20 | 9 | done 2026-12-26, `full-checks-asia.md` |
+| 15 | Gransnow Okuibuki (`gransnow-okuibuki`) | 11 | 11 | done 2026-12-26, `full-checks-asia.md` |
+| 16 | Hachikogen (`hachikogen`) | 10 | 11 | done 2026-12-26, `full-checks-asia.md` |
+| 17 | Kamui Ski Links (`kamui-links`) | 24 | 6 | done 2026-12-26, `full-checks-asia.md` |
+| 18 | Marunuma Kogen (`marunuma-kogen`) | 17 | 8 | done 2026-12-26, `full-checks-asia.md` |
+| 19 | Corralco (`corralco`) | 33 | 8 | done 2026-12-26, `full-checks-asia.md` |
+| 20 | Portillo (`portillo`) | 7 | 14 | done 2026-12-26, `full-checks-asia.md` |
+| 21 | Selwyn Snow (`selwyn-snow`) | 22 | 8 | done 2026-12-26, `full-checks-asia.md` |
+
+The next twelve, claimed by aerial 2026-12-26 (`claude/full-checks-asia-3`): mountains whose own site shows a current map we may read, those open now first.
+Left out: Thredbo and Mount Buller (lists only in season), Zao Onsen and Hakuba Cortina (looked at again this week), Cerro Catedral (no levels of its own).
+
+| # | Mountain | Runs | Lifts | Result |
+| --- | --- | --- | --- | --- |
+| 22 | Nozawa Onsen (`nozawa-onsen`) | 41 | 15 | done 2026-12-26, `full-checks-asia.md` |
+| 23 | Kiroro (`kiroro`) | 24 | 9 | done 2026-12-26, `full-checks-asia.md` |
+| 24 | Yongpyong (`yongpyong`) | 22 | 12 | done 2026-12-26, `full-checks-asia.md` |
+| 25 | Gala Yuzawa Snow (`gala-yuzawa-snow`) | 19 | 11 | done 2026-12-26, `full-checks-asia.md` |
+| 26 | Madarao Kogen Mountain (`madarao-kogen-mountain`) | 30 | 9 | done 2026-12-26, `full-checks-asia.md` |
+| 27 | Togakushi (`togakushi`) | 19 | 7 | done 2026-12-26, `full-checks-asia.md` |
+| 28 | Yuzawa Nakazato (`yuzawa-nakazato`) | 9 | 10 | done 2026-12-26, `full-checks-asia.md` |
+| 29 | Osorakan Snow Park (`osorakan-snow-park`) | 15 | 8 | done 2026-12-26, `full-checks-asia.md` |
+| 30 | Shahdag Mountain Resort (`sahdag-xizk-kompleksi-shahdag-mountain`) | 18 | 13 | done 2026-12-26, `full-checks-asia.md` |
+| 31 | La Parva (`la-parva`) | 55 | 15 | done 2026-12-26, `full-checks-asia.md` |
+| 32 | Cerro Castor (`cerro-castor`) | 26 | 11 | done 2026-12-26, `full-checks-asia.md` |
+| 33 | Charlotte Pass (`charlotte-pass`) | 24 | 5 | done 2026-12-26, `full-checks-asia.md` |
 
 ## Second, blind readings of maps that one reader had read (2026-12-25, #836)
 
@@ -1488,4 +1521,5 @@ names us in its robots.txt; the same resort's address without www does not, but 
 China Peak (map on static.wixstatic.com), Thredbo (map on cdn.thredbo.com.au), Bolsterlang (list from Intermaps), Tarvisio,
 Zieleniec, Gore, Belleayre, Colere, Waterville Valley, Sansicario, Crévacol, Seven Springs. No map or list with levels found on
 the own site: Tschiertschen, Nevis Range. Second round, closed too: Poley Mountain, Showdown, Dundret, Mystery Mountain, San
-Bernardino and White Pine (robots.txt names us; White Pine is open after all, see `own-site-opened.md`), Mountain High (closed to all), Nara (robots.txt not readable).
+Bernardino and White Pine (robots.txt names us; White Pine is open after all, see `own-site-opened.md`), Mountain High (closed to all), Nara (robots.txt
+not readable then; readable on 2026-12-26, open, 10 s delay).

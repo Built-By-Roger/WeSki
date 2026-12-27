@@ -3,17 +3,17 @@
  "name": "Valfréjus",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station valfrejus), 2026-12-17",
-  "url": null,
+  "year": 2024,
+  "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station valfrejus), 2026-12-17; checked 2026-12-22 against the resort's own piste map (valfrejus.ski, plan-pistes-Valfrejus-2023-2024.jpg, the one it still shows), which agrees for every run it names",
+  "url": "https://www.valfrejus.ski/wp-content/uploads/2023/11/plan-pistes-Valfrejus-2023-2024.jpg",
   "skimap_area": "789",
   "skimap_map": null,
-  "read_on": "2026-12-17"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station valfrejus), 2026-12-17",
-  "fetched": "2026-12-17"
+  "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station valfrejus), 2026-12-17; checked 2026-12-22 against the resort's own piste map (valfrejus.ski, plan-pistes-Valfrejus-2023-2024.jpg, the one it still shows), which agrees for every run it names",
+  "fetched": "2026-12-22"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zi.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

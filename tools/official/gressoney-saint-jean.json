@@ -1,6 +1,6 @@
 {
- "source": "Monterosa Ski winter map 2013-14 (skimap.org 7632, old): W1-W7 numbered list",
- "fetched": "2026-12-15",
+ "source": "the skirama of Weissmatten 2026-27 (www.visitmonterosa.com, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Baby Ronken": 1,
   "Larici": 1,
@@ -14,5 +14,7 @@
   "Baby Snow Park Weissmatten (29)",
   "Ronken (28, ski lift)",
   "Weissmatten (27, chairlift)"
- ]
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every line drawn there has the same colour as ours; no run where 915802833 stood. The drawing prints no names on its lines, so the names could not be compared by place",
+ "full_check": "2026-12-26: levels, lines and lifts compared with the skirama of Weissmatten 2026-27 (www.visitmonterosa.com, read 2026-12-26), names only with its list. The end of the red run into Ronken (915802826, 915802827) is blue there and stays red"
 }

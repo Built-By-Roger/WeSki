@@ -37,5 +37,9 @@
  },
  "rename": {
   "Familiespåret": "Familjespåret"
- }
+ },
+ "way_names": {
+  "1543322812": "Lilla Björn"
+ },
+ "way_names_note": "Lilla Björn (N) on the resort's own piste map (borgafjallbackarna.se, Pistkarta_Borgafjall_2023, read 2026-12-26), two readings agree; OpenStreetMap has Björnungen"
 }

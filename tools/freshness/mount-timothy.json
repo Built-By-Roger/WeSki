@@ -4,16 +4,16 @@
  "trail_map": {
   "season": null,
   "year": 2023,
-  "source": "Mt Timothy trail map 2023 (skimap 39115)",
-  "url": null,
+  "source": "Mount Timothy's own page Lifts & Runs (skitimothy.com): 32 runs, each with its level, and the trail map of October 2023 still on its site; before that the same map from skimap (39115)",
+  "url": "https://skitimothy.com/wp-content/uploads/2023/10/Mt_Timothy_Trail_Map_1.jpg",
   "skimap_area": "561",
   "skimap_map": null,
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "Mt Timothy trail map 2023 (skimap 39115)",
-  "fetched": "2026-12-14"
+  "source": "Mount Timothy's own page Lifts & Runs (skitimothy.com): 32 runs, each with its level, and the trail map of October 2023 still on its site; before that the same map from skimap (39115)",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-o.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

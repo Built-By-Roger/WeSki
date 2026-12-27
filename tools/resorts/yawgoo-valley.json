@@ -30,5 +30,27 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
+ },
+ "way_names": {
+  "255801267": "Proud Mary",
+  "255801266": "Conan",
+  "392334245": "Novice Area",
+  "392334252": "Beginner Area",
+  "1500993638": "Tubing Lift"
+ },
+ "way_names_note": "as printed on the resort's own trail map, which gives levels by colour (yawgoo.com, read 2026-12-26); Tubing Lift is our own name for the lift in its snow tubing lanes",
+ "split_ways_note": "Hubs Folly is green down to Crossroads and blue below it; the cut is at the last bend above that place: the resort's own trail map, which gives levels by colour (yawgoo.com, read 2026-12-26)",
+ "drop_ways": {
+  "1500993638": "Tubing Lift: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
+ },
+ "split_ways": {
+  "392334250": [
+   [
+    -71.530391,
+    41.517825
+   ],
+   "Hubs Folly",
+   "Hubs Folly"
+  ]
  }
 }

@@ -39,7 +39,44 @@
   "2026-12-22: read from the 2026-27 map; no per-piste list with colours on the resort's site. Plan École is drawn as a blue line through the beginner zone and is taken as the sixth blue run in the resort's count (OSM also has it blue). OSM runs not on the map by name: La Marmotte (a green line of Sapinière's down to the Baby lift), La Petite Verte (where the map draws the boarder cross) and Pré Guillaume (lift and run). Lifts on the map: Pla, Font Petite, Font Frède, El Mouli, Bois d'Eyne, Coulée, Liaison, Fount, Roc, Baby, Orée; OSM's Sapinière, Grand Baby, Eyne, Saint-Pierre 1 and 2 and Pré Guillaume are not named on it, so no lift list is set."
  ],
  "way_ratings": {
-  "1360873453": 0
+  "1360873453": 0,
+  "85521899": 3,
+  "85521944": 2
  },
- "way_ratings_note": "1360873453 is Sapinière, the green run from the Orée lift to the end of Les Marmottes (resort's map 2026-27)."
+ "way_ratings_note": "1360873453 is Sapinière, the green run from the Orée lift to the end of Les Marmottes (resort's map 2026-27).",
+ "unconfirmed": {
+  "85521944": "the boardercross on the resort's own piste map 2026-27 (www.trio-pyrenees.com, Cambre-d_Aze-26-27-web.pdf, read 2026-12-26): drawn as a red line with a yellow edge and boardercross signs, without a level of its own; shown red as a guess (it was the green La Petite Verte)"
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: the link from Font Frède to the top of Bois d'Eyne is black and Jacques Solère red below it; 85521944 is the boardercross; Orée, Baby and El Mouli are the lifts' names; the lifts Eyne, Pré Guillaume and Saint-Pierre 1 and 2 are not drawn",
+ "changes": [
+  {
+   "run": "Jacques Solère (first piece)",
+   "way": 85521899,
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own piste map 2026-27 (www.trio-pyrenees.com, Cambre-d_Aze-26-27-web.pdf, read 2026-12-26): black between La Coulée de Font Frède and the top of the Bois d'Eyne lift",
+   "date": "2026-12-26",
+   "method": "map, both readers; made harder",
+   "second_read": {
+    "to": 3,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "La Petite Verte, now Boardercross",
+   "way": 85521944,
+   "from": 0,
+   "to": 2,
+   "source": "the resort's own piste map 2026-27 (www.trio-pyrenees.com, Cambre-d_Aze-26-27-web.pdf, read 2026-12-26): the boardercross",
+   "date": "2026-12-26",
+   "method": "map, both readers; made harder, as a guess",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ],
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map 2026-27 (www.trio-pyrenees.com, Cambre-d_Aze-26-27-web.pdf, read 2026-12-26); every other level is the same or harder on ours. 1360881833 (La Marmotte, green) is drawn there without a name. Not on ours: La Mogul and Levant. The map prints the number to call after an accident, see src/emergency.json"
 }

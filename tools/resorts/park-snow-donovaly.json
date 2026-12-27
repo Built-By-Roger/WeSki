@@ -53,5 +53,9 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "two_way_lifts": [
+  "99893664"
+ ],
+ "two_way_lifts_note": "the winter price list sells 'Obojsmerný Telemix Nová hoľa' (both ways), and the questions page says walkers may use it in winter (www.parksnow.sk/sk/zima/cennik/, read 2026-12-26)"
 }

@@ -37,5 +37,6 @@
   "Talabfahrt - Discesa valle": "9 Talabfahrt",
   "Favorit Varianten - Variante": "a, b and c Variante"
  },
- "map_names_note": "OpenStreetMap's name: the resort's name and number. The two Panorama runs (2 and 3) are both red, so which International is which does not matter. The practice slope at the top station is not on the map: left as on the live map."
+ "map_names_note": "OpenStreetMap's name: the resort's name and number. The two Panorama runs (2 and 3) are both red, so which International is which does not matter. The practice slope at the top station is not on the map: left as on the live map.",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map 2026-27 (www.rosskopf.com, read 2026-12-26); every level is the same. The first-aid number is in src/emergency.json"
 }

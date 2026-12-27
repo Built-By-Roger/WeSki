@@ -35,5 +35,15 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "661035106": "1A",
+  "661035109": "1B",
+  "661035112": "2B",
+  "1472095648": "3",
+  "1472095651": "4A",
+  "1472095649": "4A",
+  "1472095650": "4B"
+ },
+ "way_names_note": "numbers on the resort's own interactive map (slotwinyarena.pl: background picture and its lines, numbers and colours, read 2026-12-26)"
 }

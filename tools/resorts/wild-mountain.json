@@ -37,5 +37,24 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
+ },
+ "way_names": {
+  "503901870": "Ego Alley",
+  "503901867": "Upper Sunshine",
+  "504491068": "Expressway",
+  "504490734": "Dandy Rope",
+  "256882336": "Front Stage Rope",
+  "503901871": "Mad Cow"
+ },
+ "way_names_note": "as printed on the resort's own trail map of 2024 (www.wildmountain.com, file trail_map_small_2024.jpg, read 2026-12-26)",
+ "split_ways": {
+  "503901874": [
+   [
+    -92.70976,
+    45.48912
+   ],
+   "Bear",
+   "Moonshine"
+  ]
  }
 }

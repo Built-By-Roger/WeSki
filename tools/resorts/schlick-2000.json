@@ -1,5 +1,7 @@
 {
  "id": "schlick-2000",
+ "skip_pois": ["Apartments home Ferienland Stubai Fulpmes - OTR04519-SYA"],
+ "pois_note": "read 2026-12-26 on the live map (#837): an advert for a holiday rental with its booking code, shown as a shelter",
  "name": "Schlick 2000",
  "region": "Tyrol, Austria",
  "tz": "Europe/Vienna",
@@ -37,5 +39,12 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "675853323": "4 Mitterjoch-Abfahrt",
+  "776772098": "4 Mitterjoch-Abfahrt",
+  "134513365": "16 Talabfahrt",
+  "117946729": "16 Talabfahrt"
+ },
+ "way_names_note": "numbers and names on the resort's own panorama and list (www.stubai.at, Schlick 2000, read 2026-12-26), two readings agree; OpenStreetMap's 2 Sennjoch Ost, 2 Sennjoch-Abfahrt and 7 Talabfahrt are older numbers"
 }

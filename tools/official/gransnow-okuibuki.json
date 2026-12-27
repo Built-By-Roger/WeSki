@@ -1,6 +1,6 @@
 {
- "source": "the resort's own course list with levels, https://www.okuibuki.co.jp/gelande/course/, read 2026-12-23; 10 of 10 runs agree with it. The rest from: Gransnow Okuibuki English trail map 2026 (skimap.org map 46713), course colours read by hand; Japanese scheme: green beginner, red intermediate, black advanced",
- "fetched": "2026-12-23",
+ "source": "the resort's own course list with levels and course map, www.okuibuki.co.jp/gelande/course/, read 2026-12-26; every name agrees with it. The rest from: Gransnow Okuibuki English trail map 2026 (skimap.org map 46713), course colours read by hand; Japanese scheme: green beginner, red intermediate, black advanced",
+ "fetched": "2026-12-26",
  "runs": {
   "アルペンコース": 2,
   "スカイビューコース": 2,
@@ -11,7 +11,8 @@
   "バラエティーゲレンデ": 0,
   "パラダイスゲレンデ": 0,
   "ファミリーゲレンデ": 0,
-  "天狗岩コース": 3
+  "天狗岩コース": 3,
+  "Heavenly46°": 3
  },
  "scheme": "colour",
  "second_source": "Gransnow Okuibuki Japanese map of the advanced courses 2026-27 (skimap.org map 49614): Mont Blanc, Champion, Heavenly46° and the top of Tenguiwa black, the rest of Tenguiwa red",
@@ -20,7 +21,7 @@
   "452328491": 3,
   "452328492": 2
  },
- "way_ratings_note": "Unnamed on the map. The resort draws one course down from the top of the Mont Blanc lift to the base, Mont Blanc, black on both maps, on the Paradise side of the lift: 452328491 runs there (it was red). 452328490 runs straight along the lift and stays black, the harder reading. 452328492 is the red link from the top of the lift across to the Technical Course. Tenguiwa is black at the top and red below; both pieces have the one name and stay black.",
+ "way_ratings_note": "Unnamed on the map. The resort draws one course down from the top of the Mont Blanc lift to the base, Mont Blanc, black on both maps, on the Paradise side of the lift: 452328491 runs there (it was red). 452328490 runs straight along the lift and stays black, the harder reading. 452328492 is the red link from the top of the lift across to the Technical Course. Tenguiwa is black at the top and red below; both pieces have the one name and stay black. Read by a second reader, blind, 2026-12-26 (all pieces, plan checked not to be mirrored): the same levels; it reads the lower Tenguiwa 452328484 as red, the harder black stays.",
  "changes": [
   {
    "run": "Mont Blanc Course (unnamed way 452328491)",
@@ -30,5 +31,9 @@
    "date": "2026-12-22",
    "method": "black on both maps"
   }
- ]
+ ],
+ "way_levels": {
+  "452328482": 3
+ },
+ "way_levels_note": "Heavenly46° (the resort: 上級, 46 degrees): OpenStreetMap rates it expert and live has it at level 3. The resort has no grade above advanced, so its black does not say the run is easier: the harder level stays"
 }

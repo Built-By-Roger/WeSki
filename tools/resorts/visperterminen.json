@@ -33,5 +33,37 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "way_names": {
+  "888419347": "10 Talabfahrt",
+  "888419346": "10 Talabfahrt",
+  "482101311": "5 Rothorn",
+  "482101313": "6 Rothorn",
+  "482101317": "4 Rothorn",
+  "482101319": "3 Rothorn",
+  "482101310": "7 Rothorn",
+  "482101321": "1 Rothorn",
+  "482101320": "2 Rothorn",
+  "1237883560": "9 Senntum"
+ },
+ "way_names_note": "numbers on the resort's own piste map (www.heidadorf.ch/skimap, drawing of 2017, read 2026-12-26), names from its live piste report (infosnow.ch/~apgmontagne/?id=229, read 2026-12-26), two readings agree",
+ "split_ways_note": "482101322 is 8 Senntum down to where 9 Senntum (1237883560) comes in, and 9 Senntum below. 913596915 is the lower part of 4, red, as far as the place where the blue run 1 joins it, and shared below; the place is measured on the drawing, about 80 m below the end of 5, and put at 106 m to be on the harder side: the resort's own piste map (www.heidadorf.ch/skimap, drawing of 2017, read 2026-12-26)",
+ "split_ways": {
+  "482101322": [
+   [
+    7.928056,
+    46.249067
+   ],
+   "8 Senntum",
+   "9 Senntum"
+  ],
+  "913596915": [
+   [
+    7.927871,
+    46.255661
+   ],
+   "4 Rothorn",
+   "1 Rothorn"
+  ]
  }
 }

@@ -43,7 +43,19 @@
   "Surface lift": "rule: not joined to the rest of the lifts on the map"
  },
  "way_names": {
-  "256877706": "Triple Chairlift"
+  "256877706": "Triple Chairlift",
+  "1318140699": "Ivens",
+  "1318140700": "Kavanaughs",
+  "1318140701": "Maddens Chute",
+  "1318140705": "Quarterdeck",
+  "1318140702": "Craguns Cutoff",
+  "1318140688": "Tubing Carpet",
+  "256877705": "High Speed Tow Rope",
+  "1318140690": "Magic Carpet"
  },
- "lift_names_source": "the resort's trail map (www.mountskigull.com), read 2026-12-24; its two tow ropes carry the same words and stay unnamed"
+ "lift_names_source": "the resort's trail map (www.mountskigull.com), read 2026-12-24; its two tow ropes carry the same words and stay unnamed",
+ "way_names_note": "as printed on the resort's own trail map poster (www.mountskigull.com, read 2026-12-26); Tubing Carpet is its Magic Carpet in the tubing area",
+ "drop_ways": {
+  "1318140688": "Tubing Carpet: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
+ }
 }

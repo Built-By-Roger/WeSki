@@ -1,6 +1,6 @@
 {
  "source": "Granite Peak 2025 trail map (VistaMap), the resort's own PDF at skigranitepeak.com/mountain-info/trail-map-mountain-stats (file dated 2025-09-30), rendered at 110 dpi and read by hand in crops on 2026-12-22: every run's rating matches the earlier read of the same map; compared 2026-12-24 with the trail list on Granite Peak's own Mountain Report page (www.skigranitepeak.com/mountain-info/mountain-report, 65 entries)",
- "fetched": "2026-12-24",
+ "fetched": "2026-12-26",
  "runs": {
   "Adios": 0,
   "Berg's Boundary": 2,
@@ -62,7 +62,8 @@
   "White Wolf": 2,
   "Whitetail": 0,
   "Wildwood": 1,
-  "Woodspur": 2
+  "Woodspur": 2,
+  "Timber Pass": 1
  },
  "blue_black": [],
  "lifts": [
@@ -89,13 +90,9 @@
   "Robin Hood": "on the 2025 trail map; not in OpenStreetMap and not traced (mostly glades)",
   "Rock Pile Woods": "on the 2025 trail map; not in OpenStreetMap and not traced (mostly glades)",
   "Sherwood": "on the 2025 trail map; not in OpenStreetMap and not traced (mostly glades)",
-  "Summit Trail": "on the 2025 trail map; not in OpenStreetMap and not traced (mostly glades)",
-  "Eastern Escape": "on the 2025 trail map; not in OpenStreetMap and not traced (mostly glades)"
+  "Summit Trail": "on the 2025 trail map; not in OpenStreetMap and not traced (mostly glades)"
  },
  "note": "Second look on enlarged tiles for the runs read easier than OpenStreetMap: Hawk's Ridge has a blue square, Slalom a single diamond.",
- "unconfirmed": {
-  "1063294396": "not on the resort's 2025 trail map; the current map is on another host (mountain.live), not read (2026-12-24)"
- },
  "list_check": "2026-12-24: every shown run compared with the trail list on Granite Peak's own Mountain Report page (www.skigranitepeak.com/mountain-info/mountain-report, 65 entries). Result: 65 entries; Hawks Ridge raised.",
  "changes": [
   {
@@ -107,5 +104,8 @@
    "date": "2026-12-24",
    "method": "list"
   }
- ]
+ ],
+ "fun_slopes_note": "Gem Stone and Red Quartz are fun slopes on the resort's map and terrain parks in its list, with no level in either (2026-12-26). They keep their blue from OpenStreetMap. A guess mark on them was tried and left off: it sends green skiers on 12 trips to and from the Dasher lift over 128 to 158 m more blue ground",
+ "second_reading": "2026-12-26: a second reader who did not know our ratings read the resort's own map: every level the same as ours. Hawk's Ridge is blue there and Advanced in the list, the harder is kept. Lower Wedge Woods seems to be green below Whitetail (its line has no name), it stays blue",
+ "full_check": "2026-12-26: map, trail list and lifts compared once more. Timber Pass is Intermediate in the list. Blitzen loads and unloads at a middle station"
 }

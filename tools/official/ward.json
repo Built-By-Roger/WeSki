@@ -1,6 +1,6 @@
 {
- "source": "Ski Ward trail map 2023",
- "fetched": "2026-12-14",
+ "source": "the resort's own trail map 2023 (skiward.com, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Dream Maker": 0,
   "East Bowl": 2,
@@ -11,5 +11,7 @@
   "White Out": 1,
   "Winter's Magic": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the map; every level is the same. Skate Home lies between the two tubing lifts on ours and right of them on the map: not settled. Our East Bowl may be Nor' Easta, both black. Printed there and not on ours: one of those two, Progression Park and Terrain Park"
 }

@@ -7,7 +7,7 @@
   "Canalone Tomba": 3,
   "Castelir": 1,
   "Ciafuli": 1,
-  "Direttissima Le Cune": 3,
+  "Direttissima": 3,
   "Dolomitica": 1,
   "Fiamme Oro I": 3,
   "Fiamme Oro II": 2,
@@ -24,9 +24,6 @@
   "Le Cune": 2
  },
  "scheme": "colour",
- "map_names": {
-  "Cune - Campo": "Le Cune"
- },
  "not_runs": {
   "Boardercross Lusia": "a boardercross, orange on the map",
   "Baby boardercross": "a boardercross, orange on the map",
@@ -56,5 +53,7 @@
  "way_ratings": {
   "1035143056": 3
  },
- "way_ratings_note": "2026-12-22: the last 85 m of run 7 (black) before it joins run 6; no name in OpenStreetMap"
+ "way_ratings_note": "2026-12-22: the last 85 m of run 7 (black) before it joins run 6; no name in OpenStreetMap",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 7 is Direttissima and 6 Le Cune; Fraine, Le Fassane, Dolomitica, Variante Viezzena and Skiweg Pozil placed the same way; 1126244317 and 1011506883 are not on the map; 1008173828 was not found as a run of its own and stays shown",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own trail map and slope list (www.alpelusia.it, read 2026-12-26); every level is the same. Hidden: two small loops. Not on ours: 6a, 6b, 13 and 14. The map prints 112 only"
 }

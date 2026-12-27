@@ -44,5 +44,10 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "21329039": "Granliften",
+  "21235995": "Västliften"
+ },
+ "way_names_note": "K Granliften beside J Pass Express, I Västliften beside H Väst Express on SkiStar's own piste map 2026-27 (www.skistar.com, read 2026-12-26), two readings agree; OpenStreetMap has Västliften and Parkliften"
 }

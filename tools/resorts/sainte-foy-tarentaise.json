@@ -35,5 +35,20 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "way_names": {
+  "1094443088": "Camp Filluel",
+  "225131907": "Grand Solliet",
+  "1425289532": "Grand Solliet",
+  "1429956459": "Grand Solliet",
+  "225133134": "Natur’ Shapper's Paradise"
+ },
+ "way_names_note": "as printed on the resort's own piste map winter 2026-27 (www.saintefoy-tarentaise.com, Plan-des-pistes-Sainte-Foy-Tarentaise-HIVER-2026-27.pdf, read 2026-12-26)",
+ "one_way_lifts": [
+  "23137723"
+ ],
+ "one_way_lifts_note": "the resort's own pages do not say that anyone rides down this chair in winter (the resort's own piste map winter 2026-27 (www.saintefoy-tarentaise.com, Plan-des-pistes-Sainte-Foy-Tarentaise-HIVER-2026-27.pdf, read 2026-12-26))",
+ "drop_ways": {
+  "225146618": "Natur' Découverte Grand Bois: neither the resort's own piste map winter 2026-27 (www.saintefoy-tarentaise.com, Plan-des-pistes-Sainte-Foy-Tarentaise-HIVER-2026-27.pdf, read 2026-12-26) nor the resort's piste bulletin (bulletinv3.lumiplan.pro station sainte-foy-tarentaise, read 2026-12-26) has it"
  }
 }

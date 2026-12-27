@@ -2,7 +2,11 @@
  "source": "the resort's own piste map (www.skimakov.sk), read 2026-12-24; robots.txt open",
  "fetched": "2026-12-24",
  "scheme": "colour",
- "runs": {},
+ "runs": {
+  "3": 1,
+  "5": 2,
+  "6": 2
+ },
  "way_ratings": {
   "1244219053": 2,
   "1244219055": 2,
@@ -26,5 +30,7 @@
    "date": "2026-12-24",
    "method": "read by place on a true plan by two readers, the second blind, 2026-12-24: the last 23 m of run 1, blue"
   }
- ]
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 1, 2, 3, 5 and 6 as named here, all sure",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (www.skimakov.sk, mapa-2021-full.jpg, read 2026-12-26); every level is the same or harder on ours. The ends of 1, 2 and 5 are blue on the map and stay red with the rest of the line. Not on ours: 4, green, in the children's park. No rescue number found"
 }

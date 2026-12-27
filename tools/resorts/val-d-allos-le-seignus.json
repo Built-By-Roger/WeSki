@@ -37,5 +37,30 @@
   "other": 100.0
  },
  "way_tags": {"123742603": {"aerialway:detachable": "yes"}},
- "way_tags_note": "Clos Bertrand: detachable chair on the resort's own lift bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=seignus&lang=fr, type DETACHABLE_CHAIRLIFT, read 2026-12-25); no ride time given"
+ "way_tags_note": "Clos Bertrand: detachable chair on the resort's own lift bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=seignus&lang=fr, type DETACHABLE_CHAIRLIFT, read 2026-12-25); no ride time given",
+ "way_names": {
+  "508263226": "Liaison"
+ },
+ "way_names_note": "as printed on the resort's own piste map 2026 (www.seignus-allos.fr, plan-pistes-seignus-2026.jpg, read 2026-12-26)",
+ "split_ways_note": "below the junction with Goulet and Mélèzes this line is Perce-Neige (red), open and on the resort's own piste map 2026 (www.seignus-allos.fr, plan-pistes-seignus-2026.jpg, read 2026-12-26); above it is the closed Gros Tapy",
+ "one_way_lifts": [
+  "123742602",
+  "123742603"
+ ],
+ "one_way_lifts_note": "the resort's own pages do not say that anyone rides down this chair in winter (the resort's own piste map 2026 (www.seignus-allos.fr, plan-pistes-seignus-2026.jpg, read 2026-12-26))",
+ "drop_ways": {
+  "1426649530": "a line without a name: neither the resort's own piste map 2026 (www.seignus-allos.fr, plan-pistes-seignus-2026.jpg, read 2026-12-26) nor the resort's piste bulletin (bulletinv3.lumiplan.pro station seignus, read 2026-12-26) has it",
+  "1426649531": "a line without a name: neither the resort's own piste map 2026 (www.seignus-allos.fr, plan-pistes-seignus-2026.jpg, read 2026-12-26) nor the resort's piste bulletin (bulletinv3.lumiplan.pro station seignus, read 2026-12-26) has it",
+  "508263224": "a short line without a name: neither the resort's own piste map 2026 (www.seignus-allos.fr, plan-pistes-seignus-2026.jpg, read 2026-12-26) nor the resort's piste bulletin (bulletinv3.lumiplan.pro station seignus, read 2026-12-26) has it"
+ },
+ "split_ways": {
+  "277427522": [
+   [
+    6.607342,
+    44.228159
+   ],
+   "Gros Tapy",
+   "Perce-Neige"
+  ]
+ }
 }

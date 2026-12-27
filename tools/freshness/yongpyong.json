@@ -4,11 +4,11 @@
  "trail_map": {
   "season": "2026-27",
   "year": null,
-  "source": "the resort's own slope introduction page (yongpyong.co.kr, 전체슬로프소개), which gives every slope a level with its Korean and English name, and its slope status page, which has the same levels; and its 2026/27 slope map (PDF, version 2026-12), whose colours and symbols agree; all read 2026-12-22",
-  "url": null,
+  "source": "the resort's own slope and lift maps 26/27 and its table of slopes and lifts",
+  "url": "https://www.yongpyong.co.kr/kor/skiNboard/slope/slopeMap.do",
   "skimap_area": "1217",
   "skimap_map": null,
-  "read_on": "2026-12-22"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "#837"
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

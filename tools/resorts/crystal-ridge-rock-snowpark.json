@@ -37,5 +37,22 @@
  ],
  "isolated_notes": {
   "Tubing Conveyor": "rule: tubing or sledding lift"
+ },
+ "way_names": {
+  "733681543": "Tubing Conveyor"
+ },
+ "drop_ways": {
+  "733681543": "Tubing Conveyor: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
+ },
+ "split_ways_note": "Easy Street ends where Ricci Road leaves it: the hill's own trail map 2024 (crystalridge.com, read 2026-12-26) draws no green line below that, only the freestyle area",
+ "split_ways": {
+  "733681549": [
+   [
+    -88.016525,
+    42.922115
+   ],
+   "Easy Street",
+   ""
+  ]
  }
 }

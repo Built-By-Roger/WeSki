@@ -32,5 +32,9 @@
  "terrain_res": 1,
  "terrain_shares": {
   "1m": 100.0
- }
+ },
+ "way_names": {
+  "360416075": "La Ski-tôt"
+ },
+ "way_names_note": "as printed in the resort's own run table with a level for each run and its trail map (www.monthabitant.com/station-de-ski/la-montagne, read 2026-12-26)"
 }

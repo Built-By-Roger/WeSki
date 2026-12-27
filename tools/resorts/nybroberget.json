@@ -33,5 +33,9 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "125143271": "Tävlingsbacken"
+ },
+ "way_names_note": "the name on the resort's own piste map (borlangealpin.com/nybrobacken, Pistkarta2025, read 2026-12-26), two readings agree; OpenStreetMap calls it Arenan"
 }

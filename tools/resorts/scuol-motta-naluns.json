@@ -50,5 +50,9 @@
   "Tapet magic Sent": "rule: not joined to the rest of the lifts on the map"
  },
  "two_way_lifts": ["50006027"],
- "two_way_lifts_note": "bergbahnen-scuol.ch, hiking and tobogganing prices winter 2026/27: 'Wanderpass Scuol - Motta Naluns: Berg- und/oder Talfahrt'; read 2026-12-24"
+ "two_way_lifts_note": "bergbahnen-scuol.ch, hiking and tobogganing prices winter 2026/27: 'Wanderpass Scuol - Motta Naluns: Berg- und/oder Talfahrt'; read 2026-12-24",
+ "drop_ways": {
+  "1323107775": "unnamed run below the top of Champatsch: neither on the resort's own piste map nor in its list of runs (infosnow.ch, ?id=178, read 2026-12-26, the map by two readers)",
+  "1323107774": "unnamed run on to the top of Salaniva: neither on the resort's own piste map nor in its list of runs (infosnow.ch, ?id=178, read 2026-12-26, the map by two readers)"
+ }
 }

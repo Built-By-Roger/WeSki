@@ -35,5 +35,19 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "231343487": "1 Bjorliløypa",
+  "542479631": "1 Bjorliløypa",
+  "231343485": "2 Andersløypa",
+  "231343486": "3 Lysløypa",
+  "542559601": "4 Fjelløypa sør",
+  "231343488": "5 Bovra",
+  "542405773": "6 Barmanløypa",
+  "231343484": "7 NM løypa",
+  "542406713": "8 Fjelløypa nord",
+  "542478254": "10 Juniorbakken",
+  "458565948": "11 Bjorlikrusen"
+ },
+ "way_names_note": "number and name as in the list on the resort's own map with its list (bjorli.no, løypekart, read 2026-12-26)"
 }

@@ -2,7 +2,35 @@
  "source": "the resort's own piste map (norefjell.com/skibakker, the 2024 edition its site shows; the same as skimap.org 33126), read 2026-12-22",
  "fetched": "2026-12-22",
  "scheme": "colour",
- "runs": {},
+ "runs": {
+  "30": 0,
+  "25": 0,
+  "26": 0,
+  "19": 0,
+  "20": 0,
+  "21": 0,
+  "14": 0,
+  "29": 1,
+  "24": 1,
+  "22": 1,
+  "23": 1,
+  "15": 1,
+  "17": 1,
+  "16": 1,
+  "2": 1,
+  "1": 1,
+  "12": 1,
+  "28": 2,
+  "27": 2,
+  "4": 2,
+  "5": 2,
+  "8": 2,
+  "10": 2,
+  "11": 2,
+  "6": 3,
+  "9": 3,
+  "3": 4
+ },
  "blue_black": [],
  "way_ratings": {
   "256544867": 2,
@@ -96,5 +124,7 @@
   "674410341 (Toseter top to Fjellekspressen) is a green dashed ski road on the map and stays blue. 256444517 carries the black branch of 6 above and red 5 below; the whole line stays black.",
   "Off-piste 31 and 32 on the resort's map are not on ours. The map calls the long chairlift to the valley Norefjellheisen; OpenStreetMap calls it Hotellheisen. The resort has no typed run list.",
   "2026-12-22: the blind second reading was done again on a plan drawn the right way round, because the first plan was mirrored. It agrees with every rating here."
- ]
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every number as named here, 2, 3, 4, 21, 23 and 29 only likely, the others sure; 256444503 is the joint end of 7 and 1 and has no name",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own map (www.norefjell.com/skibakker, read 2026-12-26); every level is the same or harder on ours. Not on ours: 13, 18, 31 and 32. Rescue number: skipatrulje, on the same page"
 }

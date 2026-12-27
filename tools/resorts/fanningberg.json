@@ -36,5 +36,9 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
+ },
+ "drop_ways": {
+  "49679922": "an unnamed blue link under lift A to the start of the black 9: not drawn on the resort's own piste map (www.fanningberg.info, pistenplan.jpg, read 2026-12-26), found so by two readers",
+  "1138982082": "an unnamed 141 m piece below the base: not drawn on the resort's own piste map (www.fanningberg.info, pistenplan.jpg, read 2026-12-26), found so by two readers"
  }
 }

@@ -1,10 +1,28 @@
 {
- "source": "mount-racey trail map (skimap.org), labels read by hand; Japanese scheme",
- "fetched": "2026-12-15",
+ "source": "the resort's own guide map (racey_ski_slope_map_2025) and course list (yubari-resort.co.jp/gm_c_guide/)",
+ "fetched": "2026-12-26",
  "runs": {
   "Swinging Line A": 2,
-  "Winding Road": 0
+  "Winding Road": 0,
+  "Swinging Line B": 3,
+  "Swinging Line C": 2,
+  "Swinging Line D": 2,
+  "Dear Line": 2,
+  "Racing Line A": 3,
+  "Racing Line B": 3,
+  "Panorama Line C": 3,
+  "Dancing Line A": 2,
+  "Beginners Line A": 0,
+  "Beginners Line B": 0,
+  "Panorama Line A / Dancing Line B": 2,
+  "Thrilling Line": 3,
+  "Carving Line": 3
  },
  "scheme": "colour",
- "source_check": "2026-12-23: no permitted source for a comparison with the resort's own current list or map (no site of the resort found that answers); the ratings stay as they are"
+ "source_check": "2026-12-26: read on the resort's own site. Until then the levels came from the trail map on skimap.org",
+ "way_ratings": {
+  "327025706": 0
+ },
+ "way_ratings_note": "327025706 is the detour (迂回路) of Winding Road, green on the map.",
+ "levels_note": "2026-12-26: 初級 green, 中級 red, 上級 black; 超上級 (double grey diamond) is black too, our hardest level. Thrilling Line is a double diamond on the map and 上級 in the list; Panorama Line C the same. No level on our map changes. On the resort's map but not on ours: Panorama B and Racoon Line (both black or harder), the lifts Swingers 2 (runs this winter) and Racers 2 (休止中, not running). Swinging Line C: the list says it stays closed for the time being (しばらくの間), without a season."
 }

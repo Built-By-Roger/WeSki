@@ -34,6 +34,11 @@
   "skimap": "1311",
   "web": "https://www.kiroro.co.jp/"
  },
+ "way_names": {
+  "327028786": "Asari Dynamic",
+  "327029525": "Family Lift"
+ },
+ "way_names_note": "by place on the resort's trail map of July 2026 (map_260730_en-002.jpg): course 1 Asari Dynamic starts at Asari Peak and runs over this piece; read 2026-12-26",
  "area_name": "キロロリゾート",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",

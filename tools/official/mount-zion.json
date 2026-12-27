@@ -1,5 +1,5 @@
 {
- "source": "Mt. Zion trail map 2026",
+ "source": "Mt. Zion trail map 2026 (read 2026-12-14; address not recorded, so the levels are to be confirmed from an open source, queue row 1482)",
  "fetched": "2026-12-14",
  "runs": {
   "Bunny Bowl": 0,
@@ -12,5 +12,6 @@
   "Terminator": 2,
   "The Chute": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "full_check": "2026-12-26, set back 2026-12-27: that check used a picture in a folder the college's robots.txt closes to programs (/_resources/), so nothing from it is used any more. Terrain Park is double black again, as before the check; the ski hill's open page (https://www.gogebic.edu/community/mtzion.html, read 2026-12-27 00:12 UTC) gives no run names or levels"
 }

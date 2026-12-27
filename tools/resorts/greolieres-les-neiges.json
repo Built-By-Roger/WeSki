@@ -40,5 +40,27 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
+ },
+ "split_ways_note": "30070616 is cut where Belette comes in: above it Biches (red), below it Promenade (blue), the resort's own piste map (stations-greolieres-audibergue.com, Global-ALPIN-Greo-Site-Web-2-scaled.jpg, read 2026-12-26)",
+ "way_names": {
+  "802121551": "Bergerie",
+  "802121546": "Bergerie",
+  "802121545": "Bergerie",
+  "30070600": "Dolines Basses",
+  "30070136": "Le Lièvre"
+ },
+ "way_names_note": "by the names and colours on the resort's own piste map (stations-greolieres-audibergue.com, Global-ALPIN-Greo-Site-Web-2-scaled.jpg, read 2026-12-26), two readings agree",
+ "drop_ways": {
+  "1207112111": "Gréo Parc: neither on the resort's own piste map (stations-greolieres-audibergue.com, Global-ALPIN-Greo-Site-Web-2-scaled.jpg, read 2026-12-26), found so by two readers, nor in the resort's list of runs"
+ },
+ "split_ways": {
+  "30070616": [
+   [
+    6.960127,
+    43.819827
+   ],
+   "Biches",
+   "Promenade"
+  ]
  }
 }

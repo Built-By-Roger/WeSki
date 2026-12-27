@@ -3,17 +3,17 @@
  "name": "Ski Brule",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": "Ski Brule trail map (skimap 13422)",
-  "url": null,
+  "year": 2026,
+  "source": "Ski Brule's own trail map (skibrule.com/brule-mountain/trail-map-stats, read 22 Dec 2026)",
+  "url": "https://skibrule.com/brule-mountain/trail-map-stats/",
   "skimap_area": "399",
   "skimap_map": null,
-  "read_on": "2026-12-14"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "Ski Brule trail map (skimap 13422)",
-  "fetched": "2026-12-14"
+  "source": "Ski Brule's own trail map (skibrule.com/brule-mountain/trail-map-stats, read 22 Dec 2026)",
+  "fetched": "2026-12-26"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": "naip"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-p.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

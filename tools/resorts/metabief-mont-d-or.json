@@ -41,5 +41,13 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "two_way_lifts": [
+  "31749121"
+ ],
+ "two_way_lifts_note": "www.station-metabief.com/fr/tarifs, read 2026-12-26: 'Ticket ALLER et RETOUR Télésiège du Morond'; open for walkers this week",
+ "one_way_lifts": [
+  "31748870"
+ ],
+ "one_way_lifts_note": "Paradis 31748870: the resort's pages (www.station-metabief.com, read 2026-12-26) sell walkers a way down on the Morond only"
 }

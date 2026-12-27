@@ -1,6 +1,6 @@
 {
- "source": "Kamui Ski Links official course list (kamui-skilinks.com/courses/, 26 courses with level); Japanese scheme: beginner green, intermediate red, advanced black; the six expert-only courses keep the map's double black",
- "fetched": "2026-12-15",
+ "source": "resort's own course list (www.kamui-skilinks.com/courses/, 26 courses with level) and course map of December 2026 (media.kamui-skilinks.com/2026/12/KamuiSkiLinks_2026_ura_final_OL.pdf), read by hand, 2026-12-26; Japanese scheme: beginner green, intermediate red, advanced black; the six expert-only courses keep the map's double black",
+ "fetched": "2026-12-26",
  "runs": {
   "Bumps": 3,
   "Center": 0,
@@ -33,7 +33,7 @@
  "map_names": {
   "バンプス": "Bumps"
  },
- "runs_note": "2026-12-24: the resort's course page (www.kamui-skilinks.com/courses/) lists 26 courses; six of them, all graded advanced like Silky and Dynamic, were missing here and are added at that level, which the map already had.",
+ "runs_note": "2026-12-24: the resort's course page (www.kamui-skilinks.com/courses/) lists 26 courses; six of them, all graded advanced like Silky and Dynamic, were missing here and are added at that level, which the map already had. 2026-12-26: list and course map agree on every level, and so does the live map. Not on our map: Challenge Forest (11, red) and Royalpowder (26, black); Kids Garden is an area. 668043900 (green, 167 m, from Gold 3 to Next Step) and 668365331 (red, 350 m, from the foot of Deep Powder back to Slalom) are not drawn by the resort and stay as they are.",
  "way_levels": {
   "668362742": 3,
   "668364416": 3,
@@ -42,5 +42,12 @@
   "1084535596": 3,
   "1084535597": 3
  },
- "way_levels_note": "2026-12-24 (#651): the six ungroomed courses Treerun, Todomatsu, Bumps (two ways), Deep Powder and Fresh Powder. OpenStreetMap rates them expert and the live map has them at level 3. The resort's list has no grade above advanced (black), so its black does not say they are easier: the harder level stays, the colour is the resort's"
+ "way_levels_note": "2026-12-24 (#651): the six ungroomed courses Treerun, Todomatsu, Bumps (two ways), Deep Powder and Fresh Powder. OpenStreetMap rates them expert and the live map has them at level 3. The resort's list has no grade above advanced (black), so its black does not say they are easier: the harder level stays, the colour is the resort's",
+ "way_ratings": {
+  "668373527": 2,
+  "507098665": 2,
+  "668376174": 2,
+  "507098677": 0
+ },
+ "way_ratings_note": "Unnamed on OpenStreetMap, on the resort's course map by place, 2026-12-26 (a blind second reader found the same colours): 668373527 and 507098665 are the red line along the ridge from Link to the top of chair #5 and on to Link and Logging Road; 668376174 the short red way from Gold 3 under chair #3 to Silky; 507098677 the green way from the top of chair #1 to Family. Levels as before."
 }

@@ -1,13 +1,35 @@
 {
- "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
- "fetched": "2026-12-15",
+ "source": "the ski hill's own trail map of 2025 (www.ausblick.org, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Big Dipper": 1,
   "Bunny's Run": 0,
-  "Devils Delight": 2,
+  "Devil's Delight": 2,
   "Hesitation": 1,
   "Long Chute": 1,
-  "Racers Ruin": 2
+  "Racer's Ruin": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "way_ratings": {
+  "1236285755": 2
+ },
+ "way_ratings_note": "Razor's Edge (1236285755): both runs beside the chair on its left are black on the map and no blue run is drawn there",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: Razor's Edge read as a black run; every other level the same",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the map. Which black sign belongs to which of our lines left of the chair is not settled (Racer's Ruin, Razor's Edge, Mach Schnell, Devil's Delight); all are black. Of the blue lines on the other side ours has one fewer than the map",
+ "changes": [
+  {
+   "run": "Razor's Edge",
+   "way": 1236285755,
+   "from": 1,
+   "to": 2,
+   "source": "the ski hill's own trail map of 2025 (www.ausblick.org, read 2026-12-26): the runs beside the chair on that side are black",
+   "date": "2026-12-26",
+   "method": "map, by place; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ]
 }

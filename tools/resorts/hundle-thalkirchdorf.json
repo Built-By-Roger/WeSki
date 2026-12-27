@@ -42,5 +42,38 @@
  },
  "drop_ways": {
   "26821856": "Sommerrodelbahn Hündle: a lift for tubes or toboggans, not for skiers, and directions sent skiers up it. Take this entry out when the app version with issue #662 (directions leave such lifts out by themselves) is released"
- }
+ },
+ "way_names": {
+  "392483324": "Familienabfahrt Gratlift - Hündlebahn",
+  "392483331": "Familienabfahrt Gratlift - Hündlebahn",
+  "449720513": "Familienabfahrt Gratlift - Hündlebahn",
+  "449720515": "Familienabfahrt Gratlift - Hündlebahn",
+  "392483333": "Familienabfahrt Gratlift - Hündlebahn",
+  "392483320": "Familienabfahrt Hochsiedelbahn - Gratlift",
+  "392483314": "Talabfahrt - oberer Teil",
+  "392483316": "Talabfahrt - unterer Teil",
+  "392483315": "Naturhang",
+  "392483312": "Tellerliftabfahrt",
+  "189370650": "Hoher Teufel",
+  "189370644": "Schwandeckabfahrt",
+  "392771997": "Verbindung Hochsiedel - Thalkirchdorf",
+  "189370643": "Schwandlift Hauptabfahrt",
+  "189370639": "Schwandlift Hauptabfahrt",
+  "189370638": "Schwandlift Hauptabfahrt",
+  "189370646": "Skiroute Waldvariante",
+  "1349928573": "Skiroute Waldvariante",
+  "1367348104": "Skiroute Waldvariante",
+  "1367348103": "Skiroute Waldvariante",
+  "1367348088": "Skiroute Waldvariante",
+  "1001899382": "Skiroute Waldvariante",
+  "189370634": "Prodellift Hauptabfahrt",
+  "189370653": "Prodellift Hauptabfahrt",
+  "189370655": "Prodellift Westabfahrt",
+  "1037316750": "Prodellift Westabfahrt"
+ },
+ "way_names_note": "as printed on the resort's own Pistenplan of January 2026 (www.huendle-imberg.de, read 2026-12-26)",
+ "two_way_lifts": [
+  "187866416"
+ ],
+ "two_way_lifts_note": "the resort's winter prices 2026/2027 sell 'Berg- und Talfahrt' and 'Berg- oder Talfahrt', and its Pistenplan marks the Hündle gondola 'Ski- und Fußgängerbetrieb' (www.huendle-imberg.de/winter/huendle/preise/, read 2026-12-26)"
 }
