@@ -20,7 +20,9 @@ No photo is asked for from a closed host. US and Swiss mountains wait until the 
 | Switzerland | 8 | 83 |
 | France | 27 | 76 |
 | Austria | 21 | 83 |
-| Japan | 13 | 118 |
+| Japan | 22, and 1 "edges only" | 108 |
+
+"Edges only": Madarao (`madarao-kogen-mountain`), **edges only, photo older than the runs** (`aerial-check-japan-1.md`). It is not counted as done: the middle waits for a newer photo.
 
 The counts were read by a program from the checklist, the priority table and the freshness records; read a mountain's own row before you start on it. Left out: Tignes - Val d'Isère (another session has it) and 22 mountains from M to Z with no ratings file on main yet (another session is on them).
 

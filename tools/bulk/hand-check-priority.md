@@ -1456,9 +1456,9 @@ present map or list on its site), Snow Ruyi (no site of its own known), Yabuli (
 | 13 | White World Oze Iwakura (`white-world-oze-iwakura`) | 15 | 11 | done 2026-12-26, `full-checks-asia.md`, aerial check 2026-12-27 |
 | 14 | Sahoro (`sahoro`) | 20 | 9 | done 2026-12-26, `full-checks-asia.md`, aerial check 2026-12-27 |
 | 15 | Gransnow Okuibuki (`gransnow-okuibuki`) | 11 | 11 | done 2026-12-26, `full-checks-asia.md`, aerial check 2026-12-27 |
-| 16 | Hachikogen (`hachikogen`) | 10 | 11 | done 2026-12-26, `full-checks-asia.md` |
-| 17 | Kamui Ski Links (`kamui-links`) | 24 | 6 | done 2026-12-26, `full-checks-asia.md` |
-| 18 | Marunuma Kogen (`marunuma-kogen`) | 17 | 8 | done 2026-12-26, `full-checks-asia.md` |
+| 16 | Hachikogen (`hachikogen`) | 10 | 11 | done 2026-12-26, `full-checks-asia.md`, aerial check 2026-12-27 |
+| 17 | Kamui Ski Links (`kamui-links`) | 24 | 6 | done 2026-12-26, `full-checks-asia.md`, aerial check 2026-12-27 |
+| 18 | Marunuma Kogen (`marunuma-kogen`) | 17 | 8 | done 2026-12-26, `full-checks-asia.md`, aerial check 2026-12-27 |
 | 19 | Corralco (`corralco`) | 33 | 8 | done 2026-12-26, `full-checks-asia.md` |
 | 20 | Portillo (`portillo`) | 7 | 14 | done 2026-12-26, `full-checks-asia.md` |
 | 21 | Selwyn Snow (`selwyn-snow`) | 22 | 8 | done 2026-12-26, `full-checks-asia.md` |
@@ -1471,11 +1471,11 @@ Left out: Thredbo and Mount Buller (lists only in season), Zao Onsen and Hakuba 
 | 22 | Nozawa Onsen (`nozawa-onsen`) | 41 | 15 | done 2026-12-26, `full-checks-asia.md` |
 | 23 | Kiroro (`kiroro`) | 24 | 9 | done 2026-12-26, `full-checks-asia.md`, aerial check 2026-12-27 |
 | 24 | Yongpyong (`yongpyong`) | 22 | 12 | done 2026-12-26, `full-checks-asia.md` |
-| 25 | Gala Yuzawa Snow (`gala-yuzawa-snow`) | 19 | 11 | done 2026-12-26, `full-checks-asia.md` |
+| 25 | Gala Yuzawa Snow (`gala-yuzawa-snow`) | 19 | 11 | done 2026-12-26, `full-checks-asia.md`, aerial check 2026-12-27 |
 | 26 | Madarao Kogen Mountain (`madarao-kogen-mountain`) | 30 | 9 | done 2026-12-26, `full-checks-asia.md`, aerial check 2026-12-27 |
-| 27 | Togakushi (`togakushi`) | 19 | 7 | done 2026-12-26, `full-checks-asia.md` |
-| 28 | Yuzawa Nakazato (`yuzawa-nakazato`) | 9 | 10 | done 2026-12-26, `full-checks-asia.md` |
-| 29 | Osorakan Snow Park (`osorakan-snow-park`) | 15 | 8 | done 2026-12-26, `full-checks-asia.md` |
+| 27 | Togakushi (`togakushi`) | 19 | 7 | done 2026-12-26, `full-checks-asia.md`, aerial check 2026-12-27 |
+| 28 | Yuzawa Nakazato (`yuzawa-nakazato`) | 9 | 10 | done 2026-12-26, `full-checks-asia.md`, aerial check 2026-12-27 |
+| 29 | Osorakan Snow Park (`osorakan-snow-park`) | 15 | 8 | done 2026-12-26, `full-checks-asia.md`, aerial check 2026-12-27 |
 | 30 | Shahdag Mountain Resort (`sahdag-xizk-kompleksi-shahdag-mountain`) | 18 | 13 | done 2026-12-26, `full-checks-asia.md` |
 | 31 | La Parva (`la-parva`) | 55 | 15 | done 2026-12-26, `full-checks-asia.md` |
 | 32 | Cerro Castor (`cerro-castor`) | 26 | 11 | done 2026-12-26, `full-checks-asia.md` |

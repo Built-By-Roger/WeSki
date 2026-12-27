@@ -63,6 +63,22 @@
   "455562646": "しゃくなげコース"
  },
  "way_names_note": "455535265: spelling of the resort's lift list (OpenStreetMap has リスト). 455562646: the resort's map writes しゃくなげコース along this red line between lifts 5 and 6, and the course list has it as intermediate, 700 m (ours 715 m); read 2026-12-26",
+ "way_pts": {
+  "455562640": {
+   "pts": [
+    [138.100679, 36.746579],
+    [138.100758, 36.746703],
+    [138.10084, 36.746903],
+    [138.100885, 36.747175],
+    [138.101076, 36.747937],
+    [138.101212, 36.749066],
+    [138.1012, 36.749237],
+    [138.101134, 36.749462]
+   ],
+   "len": 323,
+   "why": "the line ran along the western edge of the cut and partly in the trees; put on the middle of the cut in the GSI photo of 2024 (aerial check, 2026-12-27)"
+  }
+ },
  "area_name": "戸隠スキー場",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",
