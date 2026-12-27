@@ -41,4 +41,4 @@ Every shown run (every 10 m) and every lift end was tested: no square was missin
 
 ## Time
 
-Photos were read on 2026-12-27 between 08:45 and 08:48 UTC. All overviews, close-ups and lift ends were looked at by 08:52 UTC.
+Photos were read on 2026-12-27 between 08:45 and 08:48 UTC. All overviews, close-ups and lift ends were looked at by 08:49 UTC.
