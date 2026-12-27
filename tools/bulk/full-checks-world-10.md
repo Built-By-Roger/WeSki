@@ -36,6 +36,8 @@ Noted: the first quarter of リンクス at Minenohara (502981073, green) is dra
 
 - Minenohara (https://minenoharakogen.com/gelande/): the upper 201 m of 502981072. Not on the map, not in the course list, and the second reader starts スカイ lower. They only led down from the lift that is hidden already; the safety report for 令和8年度 calls it "イエローリフト（停止中）".
 
+- Palcall (number 97, https://palcallresort.com/course-guide/): the lift 92183478 (第5カルテット), 502983736 (748 m) and the last 451 m of 502983737, below the foot of B-3. Not on the map of October 2026, not in the lift status list, not in the safety report 令和7年度, and the second reader did not find them. B-3 and B-4 now end in a walk to the gondola: 384 m with 4 m of climb from the foot of B-4, and from the foot of B-3 first 111 m back up to it (14 m of climb). The map draws one open, skiable area inside the boundary from there past the hotel to the gondola. Trips: of 180, the 36 that begin or end at the foot of the hidden lift are gone, and 4 of a green skier to its top now lead over 1,204 m of red; no other trip changes for the worse. `check_lost_runs`: 0 lost, 0 with no way off.
+
 ## Rides down
 
 - Nango, 1st pair lift: "第1ペアリフト（B線） 下りも利用可（無料）" and "第1ペアリフトは下りが無料でご乗車可能なのでどうぞご利用ください。" on https://www.nango-ski.com/gelande/, read 2026-12-27, about 03:24 UTC.
