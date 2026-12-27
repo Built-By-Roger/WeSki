@@ -2,7 +2,14 @@
  "source": "the resort's piste map (mapa-stoku-2020-2021.jpg, still shown) on maleciche.com, read 2026-12-24; robots.txt open",
  "fetched": "2026-12-24",
  "scheme": "colour",
- "runs": {},
+ "runs": {
+  "1": 1,
+  "2": 1,
+  "3": 1,
+  "4": 1,
+  "5": 1,
+  "6": 1
+ },
  "way_ratings": {
   "242308918": 1,
   "329435025": 1,
@@ -17,5 +24,7 @@
   "1460072690": 1
  },
  "way_ratings_note": "The map draws runs 1 to 6 all blue, as on live.",
- "changes": []
+ "changes": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 1 to 6 as named here, sure; the map has no legend, the colour (niebieska) is in the resort's table",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own slope map and table (maleciche.com/stacja-narciarska/mapa-stoku, read 2026-12-26); every level is the same or harder on ours: 1 to 6, all blue. No rescue number found (the slope rules stand in files its robots.txt closes)"
 }

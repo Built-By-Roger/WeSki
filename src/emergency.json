@@ -5926,7 +5926,12 @@
   },
   "skilift-oberiberg": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 55 414 60 84",
+   "tel": "+41554146084",
+   "label": "Ski patrol",
+   "source": "https://www.hoch-ybrig.ch/winter/kontakt/rettungsdienst/",
+   "source_note": "the resort's own page, read 2026-12-26 23:51 UTC: Rettungsdienst SOS Telefonnummer +41 55 414 60 84",
+   "checked": "2026-12-26"
   },
   "skimore-oslo": {
    "country": "NO",
@@ -6141,7 +6146,12 @@
   },
   "sorenberg": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 41 488 21 21",
+   "tel": "+41414882121",
+   "label": "Ski patrol",
+   "source": "https://www.soerenberg.ch/fileadmin/Mediendatenbank/Soerenberg/PDF/Bergbahnen/Pistenplaene/Pistenplan_Soerenberg_2026-27_komprimiert.pdf",
+   "source_note": "the resort's own 2026-27 piste plan, read 2026-12-26 23:47 UTC: SOS Rettungsdienst +41 41 488 21 21",
+   "checked": "2026-12-26"
   },
   "sorochany": {
    "country": "RU",
