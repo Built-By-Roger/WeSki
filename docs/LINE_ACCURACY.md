@@ -51,6 +51,10 @@ Photo cells are cached in `$ALIGN_CACHE`.
   built extent, which the shift widened).
   **Before setting a `shift_m`, look at roads and lift stations** (2026-12-27): the test only compares light with dark ground.
   At Ski Juwel it chose 9 m west although OpenStreetMap was right; roads and stations showed it at once.
+  Then ask two sources that are no photo (`tools/bulk/us-map-shifts.md`): `python3 tools/tree_offset.py <id>` compares the lines with the map's own tree
+  cover, needs no download, and is a pointer only (the tree data can sit about 12 m off in one region); and 1 m laser ground, where runs that go across the slope
+  lie on a bench. **All the US shifts listed above were wrong**, with those of Attitash, Butternut, Whitecap and Wildcat: they are taken out again, map by map.
+  Geto's was wrong too (eight building roofs). Points in the config that were drawn beside shifted lines go back with the map.
 - **Single runs.** `--write --osm` puts a corrected OSM line in the config as `way_pts` {way id: {pts, len, why}};
   `build_data.py` keeps the way's end nodes and refuses if the way's length no longer matches. `--force ids` for runs
   checked by eye beyond 70 m. Of 83 flagged runs, 16 were clearly drawn in forest beside their strip and were moved
