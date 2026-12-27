@@ -26,6 +26,8 @@ No photo is asked for from a closed host. US and Swiss mountains wait until the 
 
 **Austria, "done" since 2026-12-27:** every run with forest beside it was looked at by eye. **Program only** (compared by the program on 15 or 22 December, no record of a look by eye; these come next): St. Anton, Ischgl, Serfaus-Fiss-Ladis, Zillertal Arena, Mayrhofen, Snow Space Salzburg, Damüls-Mellau, Hochzillertal-Hochfügen, Planai-Hochwurzen, Obertauern, Hochoetz-Kühtai, Obergurgl-Hochgurgl, Gerlitzen, Großarltal-Dorfgastein, Ski Juwel, Wildkogel, Kitzsteinhorn, Heuberg-Walmendingerhorn, Kals-Matrei. **Partly by eye:** Kitzbühel, Saalbach, SkiWelt, Sölden.
 
+Japan, looked at by eye afterwards (2026-12-27): Niseko, Zao and Nozawa are among the 51, but their records showed only what the program had measured. Every run there has now been looked at (`aerial-check-japan-look.md`). Gala, Iwatake and Kamui, first seen mostly on overview squares, have been looked at run by run (`aerial-check-japan-2.md`).
+
 The counts were read by a program from the checklist, the priority table and the freshness records; read a mountain's own row before you start on it. Left out: Tignes - Val d'Isère (another session has it) and 22 mountains from M to Z with no ratings file on main yet (another session is on them).
 
 ## France: "program only", to be looked at (2026-12-27)
@@ -42,14 +44,14 @@ The records of these 24 mountains show only what the program measured on 15 and 
 | 6 | Val Cenis (`val-cenis`) | done 2026-12-27, nothing moved (`aerial-check-france-10.md`) |
 | 7 | Montgenèvre (`montgenevre`) | done 2026-12-27, nothing moved (`aerial-check-france-10.md`) |
 | 8 | La Rosière (`la-rosiere`) | done 2026-12-27, nothing moved (`aerial-check-france-10.md`) |
-| 9 | Arêches Beaufort (`areches-beaufort`) | program only |
-| 10 | Auron (`auron`) | program only |
-| 11 | Bonneval-sur-Arc (`bonneval-sur-arc`) | program only |
-| 12 | Font-Romeu Pyrénées 2000, Font-Romeu (`font-romeu-pyrenees-2000-font-romeu`) | program only |
-| 13 | Forêt Blanche : Vars/Risoul (`foret-blanche-vars-risoul`) | program only |
-| 14 | Galibier-Thabor (`galibier-thabor`) | program only |
-| 15 | Hirmentaz - Les Habères (`hirmentaz-les-haberes`) | program only |
-| 16 | Isola 2000 (`isola-2000`) | program only |
+| 9 | Arêches Beaufort (`areches-beaufort`) | done 2026-12-27, nothing moved (`aerial-check-france-11.md`) |
+| 10 | Auron (`auron`) | done 2026-12-27, nothing moved (`aerial-check-france-11.md`) |
+| 11 | Bonneval-sur-Arc (`bonneval-sur-arc`) | done 2026-12-27, nothing moved (`aerial-check-france-11.md`) |
+| 12 | Font-Romeu Pyrénées 2000, Font-Romeu (`font-romeu-pyrenees-2000-font-romeu`) | done 2026-12-27, nothing moved (`aerial-check-france-11.md`) |
+| 13 | Forêt Blanche : Vars/Risoul (`foret-blanche-vars-risoul`) | done 2026-12-27, nothing moved (`aerial-check-france-11.md`) |
+| 14 | Galibier-Thabor (`galibier-thabor`) | done 2026-12-27, nothing moved (`aerial-check-france-11.md`) |
+| 15 | Hirmentaz - Les Habères (`hirmentaz-les-haberes`) | done 2026-12-27, nothing moved (`aerial-check-france-11.md`) |
+| 16 | Isola 2000 (`isola-2000`) | done 2026-12-27, nothing moved (`aerial-check-france-11.md`) |
 | 17 | Le Sauze 1400 / Le Super-Sauze 1700 (`le-sauze-1400-le-super-sauze-1700`) | program only |
 | 18 | Les Angles, Els Angles (`les-angles-els-angles`) | program only |
 | 19 | Les Orres (`les-orres`) | program only |
