@@ -35,5 +35,15 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "452698886": "チャレンジコース"
+ },
+ "way_names_note": "the course list and map of https://www.takasu.gr.jp/gelande/, read 2026-12-27: branches off チャンピオン and joins エキサイティングB",
+ "way_tags": {
+  "365228913": {
+   "aerialway:occupancy": "4"
+  }
+ },
+ "way_tags_note": "seats: チャンピオンクワッド on https://www.takasu.gr.jp/gelande/"
 }

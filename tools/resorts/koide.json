@@ -38,7 +38,16 @@
  "way_names": {
   "627198694": "第3ペアリフト",
   "627198692": "第2ペアリフト",
-  "627198693": "第1ペアリフト"
+  "627198693": "第1ペアリフト",
+  "627198684": "のうさぎコース（林間コース）",
+  "627198686": "のうさぎコース（林間コース）",
+  "627198683": "のうさぎコース（林間コース）",
+  "627198682": "かもしかコース",
+  "627198687": "はやぶさコース",
+  "627198688": "りすさんコース",
+  "627198689": "きつねコース",
+  "627198691": "たぬきコース"
  },
- "lift_names_source": "the resort's course map with lift names and lengths (www.sp-koide.org, November 2025), read 2026-12-24"
+ "lift_names_source": "the resort's course map with lift names and lengths (www.sp-koide.org, November 2025), read 2026-12-24",
+ "way_names_note": "the resort's course map and list (https://www.sp-koide.org/ski/trail_map), read 2026-12-27; lift names: see lift_names_source"
 }

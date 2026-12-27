@@ -2689,11 +2689,21 @@
   },
   "hachimantai-panorama-are": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 195 78 2577",
+   "tel": "+81195782577",
+   "label": "Panorama ski field office, emergency contact",
+   "source": "https://www.hachimantai.co.jp/winter/cmscontrol/wp-content/uploads/2026/12/gerenndemapu.jpg",
+   "source_note": "course map read 2026-12-27, about 03:07 UTC: 緊急の連絡先（スキー場事務所） パノラマスキー場 0195-78-2577",
+   "checked": "2026-12-27"
   },
   "hachimantai-shimokura": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 195 78 3456",
+   "tel": "+81195783456",
+   "label": "Shimokura ski field office, emergency contact",
+   "source": "https://www.hachimantai.co.jp/winter/cmscontrol/wp-content/uploads/2026/12/gerenndemapu.jpg",
+   "source_note": "course map read 2026-12-27, about 03:07 UTC: 緊急の連絡先（スキー場事務所） 下倉スキー場 0195-78-3456",
+   "checked": "2026-12-27"
   },
   "hafjell": {
    "country": "NO",
@@ -6527,7 +6537,12 @@
   },
   "takamine-mountain-park": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 80 5894 6398",
+   "tel": "+818058946398",
+   "label": "Takamine ski patrol (direct)",
+   "source": "https://asama2000.com/wp-content/themes/asama/assets/img/slope/map_winter.jpg",
+   "source_note": "course map read 2026-12-27, about 03:08 UTC, box 緊急連絡先: センターハウス TEL.0267-23-1714 / パトロール直通 TEL.080-5894-6398",
+   "checked": "2026-12-27"
   },
   "takasu-snow-park": {
    "country": "JP",
@@ -6718,7 +6733,12 @@
   },
   "togari-onsen": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 269-65-2359",
+   "tel": "+81269652359",
+   "label": "Togari Onsen ski area office (emergency contact)",
+   "source": "https://togari.jp/winter/core_w/wp-content/uploads/2026/12/TOGARI_Field-Map-2026_JP.pdf",
+   "source_note": "read 2026-12-27, about 03:15 UTC: 緊急連絡先 スキー場事務所 0269-65-2359",
+   "checked": "2026-12-27"
   },
   "tomamu": {
    "country": "JP",

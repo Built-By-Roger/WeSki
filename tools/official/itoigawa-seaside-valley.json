@@ -9,21 +9,61 @@
   "455172544": 0,
   "455172545": 3,
   "455172546": 0,
-  "455172547": 2,
-  "455172548": 2,
+  "455172547": 1,
+  "455172548": 0,
   "455172550": 3,
   "455172551": 3,
-  "455172552": 2,
+  "455172552": 3,
   "455172553": 2,
   "455172554": 0,
   "455172555": 0,
   "455172539": 0,
   "455172540": 2,
-  "455172541": 2
+  "455172541": 2,
+  "20455172548": 1,
+  "20455172552": 2
  },
  "changes": [
   "455172548: green to red",
-  "455172547: green to red"
+  "455172547: green to red",
+  {
+   "run": "ridge link to the 3rd slope",
+   "way": "455172548",
+   "from": 2,
+   "to": 0,
+   "source": "the resort's 2025 course map and course list (https://seasidevalley.com/gelande/): green on the map",
+   "date": "2026-12-27",
+   "method": "by place, two readings; steepest 30 m 17 degrees"
+  },
+  {
+   "run": "第6林間コース",
+   "way": "20455172548",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's 2025 course map and course list (https://seasidevalley.com/gelande/): green on the map, 初・中級 in the list",
+   "date": "2026-12-27",
+   "method": "by name and place, two readings; steepest 30 m 17 degrees"
+  },
+  {
+   "run": "第6林間コース",
+   "way": "455172547",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's 2025 course map and course list (https://seasidevalley.com/gelande/): green on the map, 初・中級 in the list",
+   "date": "2026-12-27",
+   "method": "by name and place, two readings; steepest 30 m 12 degrees"
+  },
+  {
+   "run": "大会コース (first 98 m)",
+   "way": "455172552",
+   "from": 2,
+   "to": 3,
+   "source": "the resort's 2025 course map and course list (https://seasidevalley.com/gelande/): the 2nd slope is 上級, 38 degrees",
+   "date": "2026-12-27",
+   "method": "the harder of map and list; 35 degrees on our terrain"
+  }
  ],
- "way_ratings_note": "455172548 with 455172547 is the 6th slope's forest course, from the top of the 6th lift to the 5th lift: green on the map, but the list says beginner to intermediate (17 degrees on average, changing slopes), which our rule stores as red; the harder. 455172548 also holds the ridge link to the 3rd slope, green on the map; it is one piece until it can be split. 455172546 is only that ridge link, green. The list calls the 2nd slope advanced for its ungroomed 38 degree part; the map draws that part as short black lines (455172550 and 455172551) and gives the slope its own green line (455172554) and a red one (455172552), so those two stay. 455172553 Myojo ridge red, 455172543 3rd slope red, 455172544 3rd forest course green, 455172545 the powder pitch black, 455172542 6th slope black, 455172541 and 455172540 5th slope red, 455172539 5th forest course green, 455172555 1st slope green: as on live."
+ "way_ratings_note": "455172548 with 455172547 is the 6th slope's forest course, from the top of the 6th lift to the 5th lift: green on the map, but the list says beginner to intermediate (17 degrees on average, changing slopes), which our rule stores as red; the harder. 455172548 also holds the ridge link to the 3rd slope, green on the map; it is one piece until it can be split. 455172546 is only that ridge link, green. The list calls the 2nd slope advanced for its ungroomed 38 degree part; the map draws that part as short black lines (455172550 and 455172551) and gives the slope its own green line (455172554) and a red one (455172552), so those two stay. 455172553 Myojo ridge red, 455172543 3rd slope red, 455172544 3rd forest course green, 455172545 the powder pitch black, 455172542 6th slope black, 455172541 and 455172540 5th slope red, 455172539 5th forest course green, 455172555 1st slope green: as on live. 2026-12-27: beginner to intermediate (初・中級) is blue by our rule for Japan, not red: the 6th forest course (455172547 and the longer part of 455172548) is blue, the ridge link green, after two readings. The first 98 m of 455172552 lie in the 2nd slope, which the list calls advanced (上級, 38 degrees), and are 35 degrees steep on our terrain: black, although the map draws the whole line red.",
+ "source_check": "2026-12-27: every line compared with the map and the list",
+ "second_reading": "2026-12-27: a second AI reader who saw the map and a plain plan of our lines, without our names or levels: every colour here sure"
 }

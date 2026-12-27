@@ -44,7 +44,36 @@
   "504416215": "第8ペアリフト",
   "504416216": "第9ペアリフト",
   "504416218": "第1ペアリフト",
-  "504416219": "第2ペアリフト"
+  "504416219": "第2ペアリフト",
+  "504416211": "チャレンジコース",
+  "504416205": "スカイバレーコース",
+  "504416207": "パノラマコース",
+  "504416214": "スカイラインコース",
+  "504416206": "スカイラインコース",
+  "226379162": "銀河コース",
+  "504416204": "ムーンライトコース",
+  "504416210": "ダイナミックコース",
+  "504416209": "ヨーデルコース",
+  "504416213": "第7初心者コース"
  },
- "lift_names_source": "the resort's course map with lift names and lengths (www.park-resort.com), read 2026-12-24; the two pairs of twins by their left and right on it"
+ "lift_names_source": "the resort's course map with lift names and lengths (www.park-resort.com), read 2026-12-24; the two pairs of twins by their left and right on it",
+ "way_names_note": "the resort's typed course list and course map of December 2026 (https://www.park-resort.com/ski/course/), read 2026-12-27",
+ "way_tags": {
+  "504416218": {
+   "aerialway:occupancy": "2"
+  },
+  "504416219": {
+   "aerialway:occupancy": "2"
+  },
+  "504416217": {
+   "aerialway:occupancy": "2"
+  },
+  "504416215": {
+   "aerialway:occupancy": "2"
+  },
+  "504416216": {
+   "aerialway:occupancy": "2"
+  }
+ },
+ "way_tags_note": "seats: ペアリフト in the names on the same map"
 }

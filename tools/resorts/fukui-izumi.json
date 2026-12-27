@@ -35,7 +35,23 @@
   "other": 100.0
  },
  "way_names": {
-  "452684375": "ロマンスリフト"
+  "452684375": "ロマンスリフト",
+  "452684369": "パノラマA",
+  "452684370": "パノラマB",
+  "452684373": "パラダイスA",
+  "452684371": "パラダイスB",
+  "452684374": "パラダイスC",
+  "452684376": "4人乗り高速リフト"
  },
- "lift_names_source": "the resort's 2025-26 course map (fukuiizumi.com), read 2026-12-24; the lower quad has only its type there"
+ "lift_names_source": "the resort's 2025-26 course map (fukuiizumi.com), read 2026-12-24; the lower quad has only its type there",
+ "way_names_note": "the resort's course map (https://www.fukuiizumi.com/gerendemap/), read 2026-12-27; lift names: see lift_names_source",
+ "way_tags": {
+  "452684376": {
+   "aerialway:occupancy": "4"
+  },
+  "452684375": {
+   "aerialway:occupancy": "2"
+  }
+ },
+ "way_tags_note": "seats: 4人乗り and ロマンスリフト (pair) on the same map"
 }

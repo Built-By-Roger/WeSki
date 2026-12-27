@@ -15,11 +15,27 @@
   "871518225": 2,
   "871518226": 2,
   "871518228": 0,
-  "871518231": 0
+  "871518231": 0,
+  "20871518225": 0,
+  "20871518224": 0
  },
  "changes": [
   "871518225: green to red",
-  "871518220: green to red"
+  "871518220: green to red",
+  {
+   "run": "パノラマAコース (below the start of パノラマB)",
+   "way": "20871518225",
+   "from": 2,
+   "to": 0,
+   "source": "the resort's course map of December 2026 (https://www.hachimantai.co.jp/winter/panorama/course/)",
+   "date": "2026-12-27",
+   "method": "by name and place, two readings; steepest 30 m 14 degrees"
+  }
  ],
- "way_ratings_note": "871518226 is the start of Panorama A at the 2nd pair lift, red. The map keeps it red past the green cross track until Panorama B turns off, so the first 160 m or so of 871518225 are red and the rest green; the line is one piece, so all of it is red until it can be split. 871518220 links the top of Konide A with Konide B just by the top of the 1st pair lift, where the map draws a red line; not fully clear, so the harder. 871518224 is the green cross track and Panorama C, 871518228 Panorama B, 871518222 Konide A, 871518219 and 871518221 at Konide B, 871518231 the family slope: green as on live."
+ "way_ratings_note": "871518226 is the start of Panorama A at the 2nd pair lift, red. The map keeps it red past the green cross track until Panorama B turns off, so the first 160 m or so of 871518225 are red and the rest green; the line is one piece, so all of it is red until it can be split. 871518220 links the top of Konide A with Konide B just by the top of the 1st pair lift, where the map draws a red line; not fully clear, so the harder. 871518224 is the green cross track and Panorama C, 871518228 Panorama B, 871518222 Konide A, 871518219 and 871518221 at Konide B, 871518231 the family slope: green as on live. 2026-12-27: 871518225 is cut where Panorama B turns off, red above, green below (two readings). 871518221 lies in the mountain-cart zone of the map, which draws no ski run there: probably the old Konide C.",
+ "unconfirmed": {
+  "871518221": "the map of December 2026 draws no ski run there, only the mountain-cart track (two readings); the resort still lists コニーデCコース without hours"
+ },
+ "source_check": "2026-12-27: every line compared with the map",
+ "second_reading": "2026-12-27: a second AI reader who saw the map and a plain plan of our lines, without our names or levels: the colours here sure"
 }

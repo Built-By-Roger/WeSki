@@ -35,7 +35,14 @@ export function testMountains(part) {
         const listed = new Set([...Object.keys(off.runs || {}), ...Object.keys(off.confirm || {})]);
         const small = listed.size > 0 && listed.size <= 7 && [...listed].every((n) => resort.trails.some((t) => t.name === n));
         expect(resort.trails.length).toBeGreaterThan(small ? listed.size - 1 : entry.trails <= 30 ? 7 : 30);
-        expect(resort.lifts.length).toBe(entry.lifts);
+        // The card counts the lifts the app shows (tools/shown_counts.py, #817). A lift that the config leaves out
+        // (drop_ways) is off the card in the same change, also while its map still waits. Either number is right for a
+        // lift hidden on the live map before that change is merged, and for a run and a lift with one name in "hide".
+        const config = existsSync(`tools/resorts/${entry.id}.json`) ? JSON.parse(readFileSync(`tools/resorts/${entry.id}.json`, 'utf8')) : {};
+        const left = resort.lifts.filter((l) => !(config.drop_ways || {})[l.osm]), named = (l) => l.name in (off.hide || {});
+        const card = `${entry.id}: the lifts on its card (python3 tools/shown_counts.py ${entry.id})`;
+        expect(entry.lifts, card).toBeGreaterThanOrEqual(left.filter((l) => !l.hide && !named(l)).length);
+        expect(entry.lifts, card).toBeLessThanOrEqual(left.filter((l) => !l.hide || (!named(l) && !/private/.test(l.hide))).length);
         // the index's summit point lands inside this resort's map at about the stated elevation
         const [x, y] = geo.toLocal(entry.lat, entry.lon);
         expect(geo.inBounds(x, y)).toBe(true);

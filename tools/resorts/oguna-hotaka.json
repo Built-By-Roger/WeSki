@@ -37,5 +37,31 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "503122376": "初級者迂回コース",
+  "503122384": "初級者迂回コース"
+ },
+ "way_names_note": "the resort's own course list and map (https://k-hotaka.jp/ogna/slope-guide/), read 2026-12-27",
+ "way_tags": {
+  "503122393": {
+   "aerialway:occupancy": "2"
+  },
+  "503122392": {
+   "aerialway:occupancy": "2"
+  },
+  "503122394": {
+   "aerialway:occupancy": "2"
+  },
+  "503122391": {
+   "aerialway:occupancy": "2"
+  },
+  "503122387": {
+   "aerialway:occupancy": "2"
+  },
+  "503122386": {
+   "aerialway:occupancy": "2"
+  }
+ },
+ "way_tags_note": "seats: 2人 for each lift in the list on the same page"
 }

@@ -34,5 +34,29 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "1546557350": "伝上コース",
+  "1546557351": "白樺コース",
+  "1546557452": "高山コース",
+  "1546557960": "横手コース",
+  "1546557961": "横手コース",
+  "1144295327": "No. 5 Pair Lift"
+ },
+ "way_names_note": "the resort's course map 2026-27 (https://www.nango-ski.com/gelande/), read 2026-12-27",
+ "split_ways": {
+  "1546557352": [
+   [
+    139.55271,
+    37.261137
+   ],
+   "笠松コース",
+   "日向迂回コース"
+  ]
+ },
+ "split_ways_note": "cut at the join where 笠松 ends and the forest road 日向迂回 begins; both green",
+ "two_way_lifts": [
+  "1144295328"
+ ],
+ "two_way_lifts_note": "第1ペアリフト: \"第1ペアリフト（B線） 下りも利用可（無料）\" and \"第1ペアリフトは下りが無料でご乗車可能なのでどうぞご利用ください。\" on https://www.nango-ski.com/gelande/, read 2026-12-27"
 }
