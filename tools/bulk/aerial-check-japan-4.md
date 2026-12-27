@@ -43,11 +43,11 @@ Trips between all lift tops and bottoms, both ways, all four levels, with today'
 - **Aomori Spring:** the upper 150 m and lower 250 m of The Corkscrew (505927652) lie in trees; its cut is only seen in the middle.
 - **Numajiri:** 一本松林間 (254093637) follows a winding forest path that is only partly seen; the top of アカマツ (20254093628) lies in shadow.
 - **Meiho:** the children's carpet (1562530309) is not on the summer photo; its line lies in a row of trees.
-- **Grandeco:** runs and lift ends alike lie about 5 to 9 m west of their cuts and stations. Too little to hurt a skier, so only the two lines outside their strip were moved; a shift of the whole map is for a rebuild. Queue row 1901.
+- **Grandeco:** runs and lift ends alike lie about 5 to 9 m west of their cuts and stations. Too little to hurt a skier, so only the two lines outside their strip were moved; a shift of the whole map is for a rebuild. Queue row 1901. **Corrected the same day** by a roof test: no single shift fits (`aerial-check-japan-8.md`).
 - **Dynaland:** オトメツリーラン (1140721093) is a tree run and has no cut; the zigzag path of クマダナコース (1140721089) is only partly seen.
 - **Aizu Kogen Daikura:** the lower end of Komadome one (303144106) goes straight through about 200 m of wood, up to 25 m south of the road it follows. Shadow and Swing end on that line in the wood, so all three must be moved together. Queue row 1903.
 - **Kusatsu Onsen:** the western branch of しゃくなげコース (408021376) goes through young trees for about 300 m, its old path only partly seen; the branch beside it is clear.
-- **Yabuhara Kogen:** many lines lie 10 to 25 m south-east of their cuts, by a different amount in each part. Five were moved. The bend at the foot of the long red run (453536372) lies up to 38 m beside its strip; the better line was refused by the check (score 0.44 to 0.46). Two short pieces and their join near the first lift's top lie in a clump of trees. Queue row 1902.
+- **Yabuhara Kogen:** many lines lie 10 to 25 m south-east of their cuts, by a different amount in each part. Five were moved. The bend at the foot of the long red run (453536372) lies up to 38 m beside its strip; the better line was refused by the check (score 0.44 to 0.46). Two short pieces and their join near the first lift's top lie in a clump of trees. Queue row 1902. **Moved the same day** at a second look (`aerial-check-japan-8.md`).
 - **Sapporo Kokusai:** the lower end of Downhill (506713307) and of Märchen Trail (506713322) lie in deep shadow, their lanes only just seen.
 
 A missing cut hides nothing here: every run and lift above stays on the map.
