@@ -46,11 +46,13 @@ Photo cells are cached in `$ALIGN_CACHE`.
   reports the share of run points on open ground. Ten maps sat clearly beside their cut runs and now carry `shift_m`
   [east, north] in the config (`build_data.py` moves every OSM point; config lon/lat points are not moved): Bretton Woods
   [15,-3], Loon [15,0], Mohawk [-18,3], Pats Peak [-15,3], Ragged [-15,0], Bolton [-12,3], Ski Sundown [-12,-3],
-  Geto [12,3], Cannon [0,9], Hunter [-6,9]. Median distance from the strip after: 2-6 m (before 3-15 m). Shifts of 6 m
+  Geto [12,3] (taken out again, see below), Cannon [0,9], Hunter [-6,9]. Median distance from the strip after: 2-6 m (before 3-15 m). Shifts of 6 m
   or less were left alone (within the photos' own accuracy). Bolton's terrain file had to be padded (it is made from the
   built extent, which the shift widened).
   **Before setting a `shift_m`, look at roads and lift stations** (2026-12-27): the test only compares light with dark ground.
   At Ski Juwel it chose 9 m west although OpenStreetMap was right; roads and stations showed it at once.
+  Geto's [12,3] was wrong as well and is taken out: two of the three such shifts checked so far were wrong (Wildkogel's is
+  right). The quickest test is the building roofs: move the outlines until their edges meet the roof edges on the photo.
 - **Single runs.** `--write --osm` puts a corrected OSM line in the config as `way_pts` {way id: {pts, len, why}};
   `build_data.py` keeps the way's end nodes and refuses if the way's length no longer matches. `--force ids` for runs
   checked by eye beyond 70 m. Of 83 flagged runs, 16 were clearly drawn in forest beside their strip and were moved
