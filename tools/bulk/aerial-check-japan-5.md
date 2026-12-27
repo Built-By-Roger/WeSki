@@ -49,11 +49,18 @@ A missing cut hides nothing here: every run and lift above stays on the map.
 
 In Austria the program turned tiles that did not arrive into black areas without a warning. For Japan the tiles were counted afterwards, for the 50 mountains of groups 1 to 5: 2,319 tiles round the shown runs (30 m) and lift ends (75 m). None was missing, empty or black, and none of the 393 photo squares the program measured on has a black part.
 
-## Row 1903, Aizu Kogen Daikura: tried, not sent
+## Row 1903, Aizu Kogen Daikura: moved after a second look
 
-Komadome one can be put on its road (32 m at most, climb 5.9 to 0.2 m), with Shadow and Swing ending on it there. Two checks stand against it:
+Group 4 left this one open. The lower end of Komadome one now runs on its road instead of through about 200 m of wood. Corrected copy from live 633efc85e97f, not live until pushed.
 
-- The program's gate refuses Swing (303144088), which only gets shorter, 280 to 232 m, to end at the road: score 0.04 to 0.08, it must rise by 0.05. Its lane is dark grass, which the score does not see.
-- The made-up link from Komadome one to Novice goes through the wood today (47 m). On the road round the bend it is 231 m. Trips for beginners then count more red ground: one of 264 with today's app (70 m more), 12 of 264 with v1.3.0 (228 m more at most); nothing two levels above.
+| Run | Level | Moved, mean / most | Score | Length | Climb |
+| --- | --- | --- | --- | --- | --- |
+| Komadome one (303144106) | red | 6 / 32 m | 0.37 to 0.49 | 807 to 813 m | 5.9 to 0.2 m |
+| Swing (303144088), cut back to start at the road, the rest unchanged | black | none of the part that stays | 0.04 to 0.08 | 280 to 232 m | 0 |
 
-The map stays as live until that is decided.
+Shadow (303144087) already started at the road's edge and did not need to move. Two things go beyond the usual rules; the controller looked at the pictures from before and after and agreed to both on 2026-12-27:
+
+- **Swing, an exception for this one line.** The program's gate asks for a score at least 0.05 better and refuses it at 0.047 (0.036 to 0.083). Its lane is dark grass, which the score does not see. The gate itself stays as strict as it was.
+- **The made-up link from Komadome one to Novice** went through the wood (47 m). It now follows the real road round the bend (231 m). Beginners' trips therefore count more red ground: 1 of 264 with today's app (70 m more, and 11 trips with less), 12 of 264 with v1.3.0 (228 m more at most). It is the true length of a way they were already sent on. None gets ground two levels above, none is lost, none is more than 5 minutes longer.
+
+The two run lines are in the config (`way_pts`). The link's shape has no setting: a rebuild would draw it straight again, so row 1903 stays open for that alone.
