@@ -48,6 +48,20 @@ DIFF = {"novice": 0, "easy": 0, "intermediate": 1, "advanced": 2, "expert": 3, "
 WALK_HIGHWAYS = {"footway", "steps", "pedestrian", "path", "service", "residential", "unclassified", "living_street"}
 
 
+# the most people one chair, cabin or T-bar of each kind can carry; more than that is a slip (often people per hour)
+MOST_SEATS = {"chair": 10, "gondola": 40, "tram": 250, "train": 600, "funicular": 600, "surface": 4, "carpet": 4}
+
+
+def lift_seats(kind, occupancy):
+    """People per chair or cabin from OpenStreetMap's aerialway:occupancy, 0 when it is not known. Chairs and cabins on
+    one rope ("6,8", "8/10") count as the smaller of the two, so a group is never told that it fits when it may not."""
+    said = [int(n) for n in re.findall(r"\d+", occupancy or "")]
+    if not said:
+        return 0
+    seats = said[0] if kind in ("tram", "train", "funicular") else min(said)   # "80+1" is 80 riders and an attendant
+    return seats if seats <= MOST_SEATS.get(kind, 0) else 0
+
+
 def main():
     cfg = json.load(open(sys.argv[1]))
     global CELL
@@ -528,7 +542,7 @@ def main():
                 else:
                     tunnel.append([round(acc, 1), round(acc + d, 1)])
             acc += d
-        seats = int("".join(ch for ch in (t.get("aerialway:occupancy") or "0").split(";")[0] if ch.isdigit()) or 0)
+        seats = lift_seats(kind, t.get("aerialway:occupancy"))
         towers = [flat([loc(i)])  for i in nd[1:-1] if node_tags.get(i, {}).get("aerialway") == "pylon"]
         lift_out.append({
             "id": len(lift_out), "osm": int(wid) if str(wid).isdigit() else 0, "name": name, "kind": kind,

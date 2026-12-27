@@ -226,5 +226,7 @@
  "poi_kinds": {
   "Aerie": "food"
  },
- "rename_note": "2026-12-24, the resort's typed trail and lift lists: 'Stinger/Tubing Hill' is the carpet of the tubing hill (10 am to 6 pm), so directions never use it; 'Slip Not' is the resort's spelling"
+ "rename_note": "2026-12-24, the resort's typed trail and lift lists: 'Stinger/Tubing Hill' is the carpet of the tubing hill (10 am to 6 pm), so directions never use it; 'Slip Not' is the resort's spelling",
+ "way_tags": {"48031627": {"aerialway:occupancy": "6"}},
+ "way_tags_note": "American Eagle: 'a combination of both 6-person chairs and 8-person gondola cabins' (https://www.coppercolorado.com/sustainability-community/our-community/community-updates/new-american-eagle-chairlift/, read 2026-12-27); the smaller counts"
 }

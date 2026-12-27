@@ -115,5 +115,7 @@
    "end": true,
    "why": "its only onward run (run 1057114986) starts on the lift's line 19 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "way_tags": {"97725127": {"aerialway:occupancy": "8"}},
+ "way_tags_note": "Kombibahn Penken: OpenStreetMap's tag holds two sizes, chairs and cabins on one rope; the smaller counts. Its maker Doppelmayr names the same two, 8 and 10, seen only in a search result (read 2026-12-27); no page of the resort names them"
 }

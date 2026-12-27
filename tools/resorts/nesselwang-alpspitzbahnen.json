@@ -73,5 +73,7 @@
    "Kronen-Abfahrt",
    ""
   ]
- }
+ },
+ "way_tags": {"24771721": {"aerialway:occupancy": "4"}, "90453347": {"aerialway:occupancy": "4"}},
+ "way_tags_note": "Alpspitz-Kombibahn I and II: 'zwei Kombibahnen, bestehend aus Achtergondeln und Vierersesseln' (https://www.alpspitzbahn.de/winter.html, read 2026-12-27); the smaller counts"
 }
