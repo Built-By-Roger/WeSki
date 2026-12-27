@@ -4,7 +4,7 @@ Only the photo step (`tools/align_trails.py`, step 9 of `hand-check-method.md`) 
 
 How: as in `aerial-check-france-1.md`. Every run in forest that the program found beside the open strip, and every run in forest without a clear strip, was looked at on overview photos of the whole mountain. The doubtful ones were looked at again close up, with the line and without it.
 
-**Corrected 2026-12-27, not looked at one by one:** of 235 runs shown, 136 were looked at. The others: 45 the program found on their strip, 2 it found beside a strip but on open ground, 27 on open ground without a clear strip, 25 shorter than 50 m. An earlier version of this file said that every run beside its strip was looked at; that was wrong.
+**Corrected 2026-12-27, not looked at one by one:** of 235 runs shown, 136 were looked at. The others: 45 the program found on their strip, 2 it found beside a strip but on open ground (all looked at later the same day, nothing moved, see `aerial-check-france-10.md`), 27 on open ground without a clear strip, 25 shorter than 50 m. An earlier version of this file said that every run beside its strip was looked at; that was wrong.
 
 | Mountain | Live build | Runs shown | Compared by the program | Looked at by eye | Moved | Lifts looked at |
 | --- | --- | --- | --- | --- | --- | --- |

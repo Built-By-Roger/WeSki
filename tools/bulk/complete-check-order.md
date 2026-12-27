@@ -32,14 +32,14 @@ The records of these 24 mountains show only what the program measured on 15 and 
 
 | Order | Mountain | Now |
 | --- | --- | --- |
-| 1 | Tignes – Val d'Isère (`tignes-val-disere`) | program only |
-| 2 | Chamonix: Brévent-Flégère (`brevent-flegere-chamonix`) | program only |
-| 3 | Chamonix: Grands Montets (`les-grands-montets`) | program only |
-| 4 | Les Deux Alpes (`les-deux-alpes`) | program only |
-| 5 | La Clusaz (`la-clusaz`) | program only |
-| 6 | Val Cenis (`val-cenis`) | program only |
-| 7 | Montgenèvre (`montgenevre`) | program only |
-| 8 | La Rosière (`la-rosiere`) | program only |
+| 1 | Tignes – Val d'Isère (`tignes-val-disere`) | done 2026-12-27, two lines moved (Triffollet and one unnamed link) (`aerial-check-france-10.md`) |
+| 2 | Chamonix: Brévent-Flégère (`brevent-flegere-chamonix`) | done 2026-12-27, nothing moved (`aerial-check-france-10.md`) |
+| 3 | Chamonix: Grands Montets (`les-grands-montets`) | done 2026-12-27, nothing moved (`aerial-check-france-10.md`) |
+| 4 | Les Deux Alpes (`les-deux-alpes`) | done 2026-12-27, nothing moved (`aerial-check-france-10.md`) |
+| 5 | La Clusaz (`la-clusaz`) | done 2026-12-27, nothing moved (`aerial-check-france-10.md`) |
+| 6 | Val Cenis (`val-cenis`) | done 2026-12-27, nothing moved (`aerial-check-france-10.md`) |
+| 7 | Montgenèvre (`montgenevre`) | done 2026-12-27, nothing moved (`aerial-check-france-10.md`) |
+| 8 | La Rosière (`la-rosiere`) | done 2026-12-27, nothing moved (`aerial-check-france-10.md`) |
 | 9 | Arêches Beaufort (`areches-beaufort`) | program only |
 | 10 | Auron (`auron`) | program only |
 | 11 | Bonneval-sur-Arc (`bonneval-sur-arc`) | program only |
