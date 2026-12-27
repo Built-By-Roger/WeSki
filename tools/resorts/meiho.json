@@ -37,5 +37,23 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_tags": {
+  "452777062": {
+   "aerialway:occupancy": "4"
+  },
+  "452777063": {
+   "aerialway:occupancy": "4"
+  },
+  "452777065": {
+   "aerialway:occupancy": "4"
+  },
+  "452777067": {
+   "aerialway:occupancy": "4"
+  },
+  "452777066": {
+   "aerialway:occupancy": "2"
+  }
+ },
+ "way_tags_note": "seats: the resort's safety report 2025 names 第1 to 第4クワッドリフト and 第2ペアリフト (www.meihoski.co.jp, read 2026-12-27)"
 }
