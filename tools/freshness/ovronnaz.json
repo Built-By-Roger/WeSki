@@ -4,14 +4,17 @@
  "trail_map": {
   "season": null,
   "year": null,
-  "source": null,
-  "url": null,
+  "source": "the resort's piste list and winter map (ovronnaz.ch shows infosnow.ch/~apgmontagne, pid 180): blue, red and black; run colours taken from the map's own vector lines",
+  "url": "https://www.infosnow.ch/~apgmontagne/?id=180&tab=map-wi",
   "skimap_area": "3781",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-27"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "the resort's piste list and winter map (ovronnaz.ch shows infosnow.ch/~apgmontagne, pid 180): blue, red and black; run colours taken from the map's own vector lines",
+  "fetched": "2026-12-23"
+ },
  "osm": {
   "built": "2026-12-13"
  },
@@ -23,8 +26,8 @@
   "source": "swiss"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-27",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zzb.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

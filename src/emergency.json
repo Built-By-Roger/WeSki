@@ -1535,7 +1535,12 @@
   },
   "brunni-holzegg-rotenflue": {
    "country": "CH",
-   "checked": "2026-12-13"
+   "phone": "+41 41 811 48 68",
+   "tel": "+41418114868",
+   "label": "Ski patrol",
+   "source": "https://www.mythenregion.ch/winter/",
+   "source_note": "the region's own winter page, read 2026-12-27 02:14 UTC: Pistenrettung +41 41 811 48 68",
+   "checked": "2026-12-27"
   },
   "brusson": {
    "country": "IT",
@@ -4490,7 +4495,12 @@
   },
   "myrkdalen": {
    "country": "NO",
-   "checked": "2026-12-13"
+   "phone": "+47 415 18 002",
+   "tel": "+4741518002",
+   "label": "Ski patrol",
+   "source": "https://www.norwaysbest.com/en/myrkdalen/ski-resort/safe-in-myrkdalen",
+   "source_note": "the resort's own safety page, read 2026-12-27 02:03 UTC: Ski Patrol: 415 18 002 ... This number is available during the ski resort's operating hours",
+   "checked": "2026-12-27"
   },
   "mystery-mountain-winter-park": {
    "country": "CA",
@@ -5082,7 +5092,12 @@
   },
   "pralognan-la-vanoise": {
    "country": "FR",
-   "checked": "2026-12-13"
+   "phone": "+33 4 79 08 70 07",
+   "tel": "+33479087007",
+   "label": "Ski patrol",
+   "source": "https://www.pralognan.com/remontees-mecaniques/",
+   "source_note": "the resort's own page, read 2026-12-27 02:07 UTC: SECOURS SUR PISTES : 04 79 08 70 07 ou 112",
+   "checked": "2026-12-27"
   },
   "praz-de-lys-sommand": {
    "country": "FR",
