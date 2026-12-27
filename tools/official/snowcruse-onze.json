@@ -3,14 +3,48 @@
  "fetched": "2026-12-24",
  "scheme": "colour",
  "partial": "506722277 is ⑦ Owl, red on the map and black on ours, and keeps the black until the next rebuild; 506722276 below it is not drawn. 506722283 is the green end of ② and then the red ⑥ Sunshine, where it changes is not clear, and 506722278 is probably ⑥. ① Deer, ③ Forest and the beginners' area ⑩ are missing on ours",
- "runs": {},
+ "runs": {
+  "ダイビングコース": 3,
+  "ツインズコース": 2,
+  "パノラマコース": 2,
+  "サンシャインコース": 2,
+  "ファミリーコース": 0
+ },
  "way_ratings": {
   "506722279": 2,
   "506722280": 3,
   "506722281": 3,
   "506722282": 2,
-  "506722285": 2
+  "506722285": 2,
+  "20506722285": 0,
+  "506722277": 3,
+  "506722283": 1,
+  "20506722283": 2
  },
- "way_ratings_note": "read by place on a true plan by two readers, the second blind. 506722279 = ⑤ Twins; 506722280 = ⑧ Downhill; 506722281 = ⑨ Diving; 506722282 = ② Panorama, red at the top and then green; 506722285 = the red end of ⑧ and then ④ Family, green. The harder level is for the whole line",
- "changes": []
+ "way_ratings_note": "read by place on a true plan by two readers, the second blind. 506722279 = ⑤ Twins; 506722280 = ⑧ Downhill; 506722281 = ⑨ Diving; 506722282 = ② Panorama, red at the top and then green; 506722285 = the red end of ⑧ and then ④ Family, green. The harder level is for the whole line. 2026-12-27: 506722285 is cut at the foot of Twins, red above, green ④ Family below. 506722277 stays black: the map has ⑦ Owl in red and the list says 中級, but the second reader was only fairly sure that our line is Owl. 506722283 is cut at the join just below the top of the pair lift: above it パノラマ, 初・中級 in the list and green on the map, below サンシャイン, red on the map (初・中級 in the list, the harder kept)",
+ "changes": [
+  {
+   "run": "ファミリーコース (below the foot of ツインズ)",
+   "way": "20506722285",
+   "from": 2,
+   "to": 0,
+   "source": "the resort's own course map and typed list (https://onze.jp/course/)",
+   "date": "2026-12-27",
+   "method": "by name and place, two readings; steepest 30 m 14 degrees"
+  },
+  {
+   "run": "パノラマコース (lower part, above サンシャイン)",
+   "way": "506722283",
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own course map and typed list (https://onze.jp/course/): 初・中級 in the list, green on the map",
+   "date": "2026-12-27",
+   "method": "by name and place, two readings; steepest 30 m 12 degrees"
+  }
+ ],
+ "unconfirmed": {
+  "506722277": "probably ⑦ Owl, red on the map, 中級 in the list; the place is not sure, so the harder level stays"
+ },
+ "source_check": "2026-12-27: every line compared with the map and the list",
+ "second_reading": "2026-12-27: a second AI reader who saw the map and a plain plan of our lines, without our names or levels"
 }

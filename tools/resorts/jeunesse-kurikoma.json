@@ -40,7 +40,18 @@
   "505797394": "第1ペアリフト",
   "505797391": "第2クワッドリフト",
   "505797390": "第3ペアリフト",
-  "505797389": "第4クワッドリフト"
+  "505797389": "第4クワッドリフト",
+  "505797392": "ロゼコース",
+  "505797393": "ロゼコース",
+  "505797388": "クレールコース",
+  "505797386": "ベントコース",
+  "505797387": "エルコース",
+  "505797384": "アミーコース",
+  "505797379": "レブコース",
+  "505797378": "モールコース",
+  "505797380": "ルージュコース",
+  "505797377": "上級コース",
+  "505797385": "連絡コース"
  },
  "lift_names_source": "the resort's course map 2025-26 with lengths (www.jeunesse-ski.com/02_grende/), read 2026-12-24",
  "drop_ways": {
@@ -48,5 +59,6 @@
   "505797381": "this winter (2026-27) only, bring it back afterwards: the resort's course map marks 第4クワッドリフト 休止中 (not running) and the slope below it no entry (www.jeunesse-ski.com, read 24 Dec 2026)",
   "505797382": "this winter (2026-27) only, bring it back afterwards: the resort's course map marks 第4クワッドリフト 休止中 (not running) and the slope below it no entry (www.jeunesse-ski.com, read 24 Dec 2026)",
   "505797383": "this winter (2026-27) only, bring it back afterwards: the resort's course map marks 第4クワッドリフト 休止中 (not running) and the slope below it no entry (www.jeunesse-ski.com, read 24 Dec 2026)"
- }
+ },
+ "way_names_note": "the resort's map 2025-26 and numbered list (https://www.jeunesse-ski.com/02_grende/), read 2026-12-27"
 }

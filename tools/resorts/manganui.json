@@ -33,5 +33,9 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "771486088": "Tow Line"
+ },
+ "way_names_note": "TOW LINE on the club's own map (www.skitaranaki.co.nz), read 2026-12-27"
 }

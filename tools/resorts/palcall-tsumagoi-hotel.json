@@ -40,5 +40,34 @@
  },
  "drop_ways": {
   "92183475": "not on the resort's course map of October 2026 and not in its lift status list (palcallresort.com, both read 24 Dec 2026)"
- }
+ },
+ "way_names": {
+  "502983726": "D-1",
+  "183926687": "D-2",
+  "502983729": "D-4",
+  "502983731": "D-3 / D-6",
+  "502983730": "D-9 / C-1",
+  "502983728": "D-5 / C-2",
+  "502983732": "C-4",
+  "502983738": "C-3",
+  "502983740": "D-7 / A-2",
+  "502983735": "B-6 / A-4",
+  "502983739": "A-1",
+  "502983734": "B-3",
+  "502983733": "B-4"
+ },
+ "way_names_note": "the resort's course map of October 2026 (https://palcallresort.com/course-guide/), read 2026-12-27",
+ "way_tags": {
+  "92183474": {
+   "aerialway:occupancy": "2"
+  },
+  "92183476": {
+   "aerialway:occupancy": "2"
+  }
+ },
+ "way_tags_note": "seats: 第2高速ペアリフト, 第3ペアリフト on the same map",
+ "two_way_lifts": [
+  "92183472"
+ ],
+ "two_way_lifts_note": "嬬恋ゴンドラ: hours of winter 2026-27 \"【ゴンドラ】・上り 8:15〜14:00 ・下り 15:15\" and \"下り最終：15:15\", and the price row \"ゴンドラ券（片道）2,000円\" on https://palcallresort.com/lifttickets/, read 2026-12-27"
 }

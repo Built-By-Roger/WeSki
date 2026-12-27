@@ -36,7 +36,23 @@
   "other": 100.0
  },
  "way_names": {
-  "454293301": "第3ペアリフト"
+  "454293301": "第3ペアリフト",
+  "454293293": "パノラマAコース",
+  "454293298": "アルペンコース",
+  "454293297": "ジャイアントコース",
+  "454293300": "雷鳥コース"
  },
- "lift_names_source": "the resort's 2027 course map and lift status list (royalhill.co.jp), read 2026-12-24"
+ "lift_names_source": "the resort's 2027 course map and lift status list (royalhill.co.jp), read 2026-12-24",
+ "way_names_note": "the resort's own course map and typed list for 2027 (https://royalhill.co.jp/), read 2026-12-27",
+ "split_ways": {
+  "454293300": [
+   [
+    138.234976,
+    36.099878
+   ],
+   "雷鳥コース",
+   "ファミリーコース"
+  ]
+ },
+ "split_ways_note": "cut where アルペン crosses: the map turns from red to green there (ファミリーコース, 400 m)"
 }

@@ -7,15 +7,15 @@
   "クマ落としコース": 3,
   "ヒルサイドコース(中級)": 2,
   "ダウンヒルコース": 2,
-  "Course No. 3": 2,
-  "Course No.4": 2,
-  "Course \"Expert\"": 3,
-  "Course Forest": 0,
-  "Family": 0,
   "ダウンヒルコース山麓コース(中級)": 2,
   "ダウンヒルコース山麓コース(上級)": 3,
   "ダウンヒル山麓コース(初級)": 0,
-  "ダウンヒルコース山麓コース(初級)": 0
+  "ダウンヒルコース山麓コース(初級)": 0,
+  "第3ゲレンデ": 2,
+  "第4ゲレンデ": 2,
+  "エキスパートコース": 3,
+  "林間コース": 0,
+  "第1ゲレンデ": 0
  },
  "way_ratings": {
   "456113022": 0,
@@ -27,5 +27,6 @@
  "changes": [],
  "unconfirmed": {
   "781604540": "steeper than its colour on our terrain; no level from the resort found, so one level harder, as a guess. The resort's own map does not draw it: it shows woods between the two runs here (2026-12-24)"
- }
+ },
+ "source_check": "2026-12-27: every line compared with the list and the map: all levels agree"
 }
