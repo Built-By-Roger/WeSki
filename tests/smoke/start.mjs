@@ -255,6 +255,28 @@ try {
   await page.locator('#start-panel .grab').tap();
   await listSettled();
   if (await page.locator('#start-panel.full').count()) fail('tapping the grab bar did not bring the list back down after "All mountains"');
+  // a mountain whose runs have no names in our data: its card leaves the number of trails out instead of saying "0 Trails"
+  {
+    const index = JSON.parse(readFileSync('public/data/index.json', 'utf8'));
+    const facts = async (r) => {
+      await searchFor(r.name);
+      await page.locator(`[data-act="pick-resort"][data-id="${r.id}"]`).waitFor({ state: 'attached', timeout: 15000 });
+      await page.evaluate((id) => document.querySelector(`[data-act="pick-resort"][data-id="${id}"]`).click(), r.id);
+      await page.locator('[data-act="resort-back"]').waitFor({ state: 'visible', timeout: 15000 });
+      const got = await page.evaluate(() => [...document.querySelectorAll('#resort-card .facts > div')].map((d) => ({ label: d.querySelector('span').textContent, top: d.getBoundingClientRect().top, w: Math.round(d.getBoundingClientRect().width) })));
+      await page.locator('[data-act="resort-back"]').click();
+      await listSettled();
+      if (new Set(got.map((g) => g.top)).size !== 1 || Math.max(...got.map((g) => g.w)) - Math.min(...got.map((g) => g.w)) > 1) fail(`the numbers on the card of ${r.name} are not one row of equal parts: ${JSON.stringify(got)}`);
+      return got.map((g) => g.label).join(', ');
+    };
+    const none = index.find((r) => r.trails === 0), jay = index.find((r) => r.id === 'jay-peak');
+    // its map is in R2, which the checks do not have: Jay Peak's stands in when the app fetches it ahead of opening
+    if (none) await context.route(`**/data/${none.id}/**`, (route) => route.continue({ url: route.request().url().replace(none.id, jay.id) }));
+    const jayFacts = await facts(jay);
+    if (jayFacts !== 'Summit, Vertical, Trails, Lifts') fail(`the card of Jay Peak shows ${jayFacts}`);
+    const noneFacts = none ? await facts(none) : 'Summit, Vertical, Lifts';   // none left once every mountain has named runs
+    if (noneFacts !== 'Summit, Vertical, Lifts') fail(`the card of ${none.name}, whose runs have no names, shows ${noneFacts}`);
+  }
   await searchFor('');
 
   // ---- 2. picking a mountain: no map building during the globe's turn (1.8 s)
