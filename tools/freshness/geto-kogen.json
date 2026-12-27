@@ -22,7 +22,7 @@
   "source": "GSI Japan 10 m elevation model (Geospatial Information Authority of Japan)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-27",
   "source": "gsi"
  },
  "hand_check": {

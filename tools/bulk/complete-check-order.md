@@ -20,7 +20,7 @@ No photo is asked for from a closed host. US and Swiss mountains wait until the 
 | Switzerland | 8 | 83 |
 | France | 27 | 76 |
 | Austria | 28 | 76 |
-| Japan | 41, and 2 "edges only" | 88 |
+| Japan | 51, and 2 "edges only" | 78 |
 
 "Edges only": Madarao (`madarao-kogen-mountain`), **edges only, photo older than the runs** (`aerial-check-japan-1.md`). It is not counted as done: the middle waits for a newer photo. Pippu (`pippu-slopes-pippu-sukijo`), **edges only, photo older than the runs** (`aerial-check-japan-3.md`): the photo of its east half is older than the 6th lift and its runs.
 
