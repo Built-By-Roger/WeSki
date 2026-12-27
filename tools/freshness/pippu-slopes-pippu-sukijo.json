@@ -4,11 +4,11 @@
  "trail_map": {
   "season": null,
   "year": 2024,
-  "source": "Pippu 2024 trail map with course table (skimap.org map 41271), read by hand; Japanese scheme: green beginner, red intermediate, black advanced",
-  "url": null,
+  "source": "the resort's own course page 2024-25",
+  "url": "https://www.town.pippu.hokkaido.jp/ski/course.html",
   "skimap_area": "1249",
   "skimap_map": "41271",
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-27"
  },
  "feed": [],
  "ratings": {

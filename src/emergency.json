@@ -2218,6 +2218,7 @@
    "tel": "+56642612070",
    "label": "Antillanca ski patrol and first aid",
    "source": "https://antillanca.cl/reporte-de-pistas/",
+   "source_note": "read 2026-12-27, about 01:36 UTC: Patrulla y emergencias (64) 261 2070; Patrulla y enfermería (64) 261 2070 Operativa",
    "checked": "2026-12-27"
   },
   "fageralm": {
@@ -2522,7 +2523,12 @@
   },
   "grandeco-snow": {
    "country": "JP",
-   "checked": "2026-12-13"
+   "phone": "+81 241 32 2530",
+   "tel": "+81241322530",
+   "label": "Grandeco emergency contact (with ski patrol)",
+   "source": "https://grandecoresort.co.jp/snow/course/",
+   "source_note": "read 2026-12-27, about 01:54 UTC: 緊急時には 連絡先： TEL: 0241-32-2530 (9:00~17:00) 担当者がパトロール隊と連携し、現場急行など必要なサポートを手配いたします; the trail map prints 緊急連絡 EMERGENCY CONTACT 0241-32-2530",
+   "checked": "2026-12-27"
   },
   "grandvalira": {
    "country": "AD",

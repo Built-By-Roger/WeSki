@@ -1,24 +1,29 @@
 {
- "source": "Grandeco Snow Resort 2021-22 brochure course list (skimap.org map 22394, page 2), levels printed 上級/中級/初級; Japanese scheme: green beginner, red intermediate, black advanced",
- "fetched": "2026-12-15",
+ "source": "Grandeco's own map (https://grandecoresort.co.jp/wp-content/themes/snow/assets/images/course/GRANDECO_map.pdf) and course page (https://grandecoresort.co.jp/snow/course/), read 2026-12-27. Before that: 2021-22 brochure (skimap.org map 22394). Japanese scheme: green beginner, red intermediate, black advanced",
+ "fetched": "2026-12-27",
  "runs": {
-  "センター33C": 3,
-  "センターC": 2,
-  "バジルC": 2,
-  "ミントA": 3,
-  "ミントB": 2,
-  "ミントC": 2,
-  "メリッサ": 3,
-  "ラベンダーA": 3,
-  "ラベンダーB": 0
+  "The Rock": 3,
+  "View": 2,
+  "Powder": 3,
+  "Tree": 2,
+  "Main Street": 0,
+  "Freeride": 3,
+  "Alpen": 3,
+  "Forest": 0,
+  "Fall Line": 3,
+  "Snow Surf Park": 0,
+  "Free Ride Park": 2
  },
  "scheme": "colour",
  "way_ratings": {
   "254090120": 3,
   "254090109": 3,
-  "254090110": 2
+  "254090110": 2,
+  "254086265": 2,
+  "254090118": 0,
+  "254090108": 2
  },
- "way_ratings_note": "Resort's own course page and map (grandecoresort.co.jp/snow/course/, read 2026-12-24; map read twice, the second time blind), which has new names: 254090120 is Freeride (two black diamonds); 254090109 is Alpen (blue, then black; no junction where it changes, so all of it is black); 254090110 is the FREE RIDE PARK (for intermediate and above). Same or harder on ours, left: アカデコC is Main Street and Forest, センターC lower Main Street, ミントB View, ミントC Tree, メリッサ The Rock, ラベンダーA Powder, センター33C Fall Line; ラベンダーB is the SNOW SURF PARK (all levels). Read again 2026-12-26 with a plan that is not mirrored, two lifts matched first, a second reader blind: lifts 第1 and 第3クアッド. Every changed run is the right one and none is still too easy: Main Street turns from green to blue at the fork with Forest, where our センターC begins.",
+ "way_ratings_note": "Resort's own course page and map (grandecoresort.co.jp/snow/course/, read 2026-12-24; map read twice, the second time blind), which has new names: 254090120 is Freeride (two black diamonds); 254090109 is Alpen (blue, then black; no junction where it changes, so all of it is black); 254090110 is the FREE RIDE PARK (for intermediate and above). Same or harder on ours, left: アカデコC is Main Street and Forest, センターC lower Main Street, ミントB View, ミントC Tree, メリッサ The Rock, ラベンダーA Powder, センター33C Fall Line; ラベンダーB is the SNOW SURF PARK (all levels). Read again 2026-12-26 with a plan that is not mirrored, two lifts matched first, a second reader blind: lifts 第1 and 第3クアッド. Every changed run is the right one and none is still too easy: Main Street turns from green to blue at the fork with Forest, where our センターC begins. Read a third time 2026-12-27 for the easier pieces, a second AI reader blind: The Rock is black above and blue below, the lower half 254086265 is blue for both (steepest 30 m 10 degrees); View 254090116 is blue for both and intermediate in the table (steepest 30 m 26 degrees, table 25); Tree turns from blue to green in its upper part, the lower half 254090118 is green for both (steepest 30 m 8 degrees), the upper half stays intermediate. Main Street 254090108 is blue below the fork with Forest.",
  "changes": [
   {
    "run": "モーグルC",
@@ -55,10 +60,38 @@
    "source": "resort course page and map",
    "date": "2026-12-24",
    "method": "by place, two readings"
+  },
+  {
+   "run": "The Rock (メリッサ, lower half)",
+   "way": "254086265",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's own map and course page",
+   "date": "2026-12-27",
+   "method": "by place, two readings"
+  },
+  {
+   "run": "View (ミントA)",
+   "way": "254090116",
+   "from": 3,
+   "to": 2,
+   "source": "the resort's own map and course page",
+   "date": "2026-12-27",
+   "method": "by place, two readings"
+  },
+  {
+   "run": "Tree (ミントC, lower half)",
+   "way": "254090118",
+   "from": 2,
+   "to": 0,
+   "source": "the resort's own map and course page",
+   "date": "2026-12-27",
+   "method": "by place, two readings"
   }
  ],
  "way_levels": {
   "254090120": 3
  },
- "way_levels_note": "254090120 is Freeride, two black diamonds: Resort's own course page and map (grandecoresort.co.jp/snow/course/, read 2026-12-24; map read twice, the second time blind)"
+ "way_levels_note": "254090120 is Freeride, two black diamonds: Resort's own course page and map (grandecoresort.co.jp/snow/course/, read 2026-12-24; map read twice, the second time blind)",
+ "second_reading": "2026-12-27: a second AI reader who saw the map and a plain plan of our lines"
 }
