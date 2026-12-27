@@ -49,6 +49,10 @@ Hidden:
 
 The reason now stands in the ratings file (`kept_harder`): Macugnaga Meccia, Mt. Holly North Face, Lakeridge Upper Chute.
 
+## Sources replaced
+
+- Beitostølen: the map picture read on 2026-12-24 and 2026-12-26 lay on fnugg.no, which we do not use. The resort offers the same drawing on beito.com (picture of October 2025) and gives its runs with a colour in text (https://beito.com/beitostolen-skisenter/, https://beito.com/raudalen/), read 2026-12-27, 02:38 UTC. No level changes; nothing had been made easier with that picture. Row 1189 has the one sign that differs.
+
 ## Rescue numbers
 
 - Myrkdalen, read 2026-12-27, 02:03 UTC, https://www.norwaysbest.com/en/myrkdalen/ski-resort/safe-in-myrkdalen: "Ski Patrol: 415 18 002 ... This number is available during the ski resort's operating hours."
