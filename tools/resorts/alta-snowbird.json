@@ -614,14 +614,5 @@
    "aerialway:duration": "5.9"
   }
  },
- "way_tags_note": "The resort's own pages: Supreme is a \"high-speed detachable quad\" (alta.com/stories/supreme-realignment) with \"a ride time of just under six minutes\" (alta.com/stories/november-update-from-altas-gm, written before the line was straightened in 2025), both read 2026-12-25",
- "walks": [
-  [
-   [-111.630786, 40.576941],
-   [-111.630648, 40.577374],
-   [-111.630721, 40.57759],
-   [-111.630632, 40.577642]
-  ]
- ],
- "walks_note": "2026-12-28: from the High Traverse (Upper Level) up to Eddie's High Nowhere, 84 m, up 22 m, 15 degrees along the way, instead of 45 m straight up 36 m from Thirds. Found on our terrain; the slope beside it is 36 to 47 degrees, and no resort map was read for it"
+ "way_tags_note": "The resort's own pages: Supreme is a \"high-speed detachable quad\" (alta.com/stories/supreme-realignment) with \"a ride time of just under six minutes\" (alta.com/stories/november-update-from-altas-gm, written before the line was straightened in 2025), both read 2026-12-25"
 }

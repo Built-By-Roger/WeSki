@@ -474,13 +474,5 @@
    "aerialway:duration": "5.58"
   }
  },
- "way_tags_note": "The resort's own feed (mtnpowder.com resortId 80, read 2026-12-25) calls Green Valley a \"High-Speed Quad\"; it gives no ride times, and a chair of its length needs about 2.7 minutes. It is kept at the time shown today on purpose: with the shorter one, one blue trip (Green Valley bottom to the gondola's top) has 18 m more black ground (tools/bulk/rebuild-queue.md, row 978).",
- "walks": [
-  [
-   [-121.494739, 46.942764],
-   [-121.495298, 46.942502],
-   [-121.496483, 46.941452]
-  ]
- ],
- "walks_note": "2026-12-28: from Huckleberry to Snorting Elk, 199 m, up 9 m, 9 degrees along the way. Found on our terrain; the resort's map is closed to us"
+ "way_tags_note": "The resort's own feed (mtnpowder.com resortId 80, read 2026-12-25) calls Green Valley a \"High-Speed Quad\"; it gives no ride times, and a chair of its length needs about 2.7 minutes. It is kept at the time shown today on purpose: with the shorter one, one blue trip (Green Valley bottom to the gondola's top) has 18 m more black ground (tools/bulk/rebuild-queue.md, row 978)."
 }
