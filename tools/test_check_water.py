@@ -41,6 +41,14 @@ class Stretches(unittest.TestCase):
     def test_outside_the_window_is_not_water(self):
         self.assertEqual(water.stretches([5000, 5000, 5100, 5000], PROJ, lake(50, 90, 0, 200)), [])
 
+    def test_a_walk_that_ends_on_the_shore_crosses_nothing(self):
+        w = lake(50, 90, 0, 200)
+        self.assertTrue(water.crossed([0, 100, 200, 100], PROJ, w))
+        self.assertFalse(water.crossed([0, 100, 70, 100], PROJ, w))       # a lift bottom, 20 m inside the edge of the squares
+        self.assertFalse(water.crossed([70, 100, 0, 100], PROJ, w))
+        self.assertTrue(water.crossed([0, 100, 88, 100], PROJ, w))        # 38 m of lake is no shore
+        self.assertFalse(water.crossed([0, -50, 200, -50], PROJ, w))
+
 
 class Tiles(unittest.TestCase):
     """The window is cut out of tiles of 3 degrees; a wrong row reads as "no water" without a word."""

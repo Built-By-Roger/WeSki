@@ -1670,7 +1670,7 @@ def land_cover_water(proj, W, H):
         return None
     import water
     w = water.read(proj, 0, 0, W, H)
-    return lambda a, b: any(q - p >= 10 for p, q in water.stretches([*a[:2], *b[:2]], proj, w))
+    return lambda a, b: water.crossed([*a[:2], *b[:2]], proj, w)
 
 
 def report(G, edges, trails, lifts, pois):

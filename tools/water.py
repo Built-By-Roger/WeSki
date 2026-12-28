@@ -97,3 +97,10 @@ def stretches(pts, proj, water):
     wet = np.concatenate([[False], water.at(lat, lon), [False]]).astype(int)
     a, b, half = np.flatnonzero(np.diff(wet) == 1), np.flatnonzero(np.diff(wet) == -1) - 1, (d[1] - d[0]) / 2
     return [(max(0.0, float(d[i] - half)), min(float(along[-1]), float(d[j] + half))) for i, j in zip(a, b)]
+
+
+def crossed(pts, proj, water, least=10, shore=35):
+    """Whether a straight walk leads over open water. The squares are 10 m wide: a lift bottom or a house at the edge of a lake often
+    lies in a wet one, so water at the very start or end of the walk counts only when there is more of it than a shore has."""
+    end = sum(math.dist(p, q) for p, q in zip(zip(pts[::2], pts[1::2]), zip(pts[2::2], pts[3::2])))
+    return any(b - a >= (least if a > 0.5 and b < end - 0.5 else shore) for a, b in stretches(pts, proj, water))

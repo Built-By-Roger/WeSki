@@ -170,7 +170,7 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   along a mapped path where one leads there (over its bridge, round the lake) and is at most twice as long; without one it is
   left out. A join that is the only way from one lift to another stays, and the build prints `LOOK: the only way between two
   lifts leads through ...`; so does a `links` line of the config that crosses one. Look at the map there: draw the bridge or tunnel people use, or take the join out. What counts comes from the
-  extract (streams, tunnels and railway bridges do not); an extract without any water is checked against ESA WorldCover.
+  extract (streams, tunnels and railway bridges do not); an extract without any water is checked against ESA WorldCover, where water at the very end of a walk is a shore (up to 35 m).
 - `python3 tools/check_water.py <id>` lays the made-up joins and the shown runs of a built map over WorldCover's open water
   (10 m, 2021) and lists what lies over it. It changes nothing. It misses ponds dug after 2021 and most rivers narrower
   than about 10 to 15 m (15 of 19 known crossings found at Sölden on the line itself, 19 with the look to the side, but only
