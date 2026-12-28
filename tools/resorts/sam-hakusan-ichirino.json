@@ -30,6 +30,35 @@
   "web": "https://sam-hakusan.com/sam-snow/ichirino/"
  },
  "way_pts": {
+  "452826534": {
+   "pts": [
+    [136.714079, 36.256491],
+    [136.713108, 36.256427],
+    [136.712968, 36.256461],
+    [136.712357, 36.256756],
+    [136.712249, 36.256821],
+    [136.712231, 36.256877],
+    [136.712427, 36.257307],
+    [136.712619, 36.25743],
+    [136.712767, 36.257599],
+    [136.713107, 36.257865],
+    [136.713267, 36.258052],
+    [136.713338, 36.258267],
+    [136.713345, 36.258835],
+    [136.713392, 36.258931],
+    [136.713542, 36.259193],
+    [136.713965, 36.259457],
+    [136.714048, 36.259654],
+    [136.71403, 36.259862],
+    [136.713945, 36.260061],
+    [136.713816, 36.260279],
+    [136.713687, 36.260462],
+    [136.713534, 36.260617],
+    [136.713539, 36.260659]
+   ],
+   "len": 703,
+   "why": "Hand check with the aerial photo 2026-12-28 (#837), looked at again with the corrected picture tool: between about 220 and 640 m from its top it lay up to 27 m beside its road, which shows in the hill shadow on the GSI photo of 2021 once the shadow is made lighter. It now follows the road. Photo score 0.01 to 0.09, climb 9.8 to 1.5 m, steepest 30 m 28.4 to 29.0 degrees, on ground near the top that did not move."
+  },
   "20452826534": {
    "pts": [
     [136.713539, 36.260659],
