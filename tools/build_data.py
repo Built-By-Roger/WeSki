@@ -1146,6 +1146,20 @@ def main():
             links.append((A["n"], cut(w, (A["x"], A["y"])), "x", False))
         else:
             links.append((A["n"], ends[b_name]["n"], "w", True))
+    # Walks drawn by hand ("walks": [[[lon, lat], ...]]), such as a road bridge the source does not join: each end goes to the
+    # lift end within 25 m of it (two lifts can carry one name, so by place), else to the nearest run or path
+    for line in cfg.get("walks", []):
+        way, tied = [(e - x0, n - y0) for e, n in (tf.transform(lon, lat) for lon, lat in line)], []
+        for p in (way[0], way[-1]):
+            P = min((P for P in pois if P["kind"] in ("lift", "lifttop")), key=lambda P: math.dist((P["x"], P["y"]), p), default=None)
+            w = min((w for w in gw if w["k"] in "pw"), key=lambda w: w["line"].distance(Point(p)), default=None)
+            if P and math.dist((P["x"], P["y"]), p) <= 25:
+                tied.append(P["n"])
+            else:
+                assert w and w["line"].distance(Point(p)) <= 25, f"walks: nothing within 25 m of {line[0]} or {line[-1]}"
+                tied.append(cut(w, p))
+        links = [l for l in links if {*l[:2]} != {*tied}] + [(*tied, "w", True)]
+        via[tuple(tied)] = way[1:-1]
     # (re)build edges once more now POI cuts exist
     edges = []
     for w in gw:

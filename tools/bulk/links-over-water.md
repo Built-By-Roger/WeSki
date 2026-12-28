@@ -101,3 +101,11 @@ trips, with today's directions and those of release 1.3.0.
 | Ski centar "Ravna Planina" (`centar-ravna-planina-pale-center-ravna-p`) | land cover |  |  | 1 |  |  |
 | La Poya (Chamonix) (`la-poya-chamonix`) | IGN |  |  |  | 1 | Buvette de la Cascade de Bérard |
 | Røros Alpinsenter Hummelfjell (`rros-alpinsenter-hummelfjell`) | land cover |  |  |  | 1 | Hummelfjell TOS-arena |
+
+## Runs over water
+
+46 shown runs at 36 maps lie over flat water for 20 m or more. Only one was moved: at Solitude the resort's map draws the lake
+at the foot of Highway to Heaven, and our hand-drawn line cut 74 m across its west end. It now goes round, at least 10 m off the
+shore. The run is 3 m longer and just as steep (36.6 degrees over 30 m), and no trip changes. The others stay as they are,
+because the resorts' maps do not show which way round the water the run goes, or because the run crosses the ice with a lift
+(Melchsee-Frutt): rows 1554 to 1560 of `rebuild-queue.md`.
