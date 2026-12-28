@@ -23,3 +23,7 @@ The line check accepts it without an exception. Trips between all lift tops and 
 - **Hachimantai Shimokura:** グリーン連絡路 (871517214) lies at most about 10 m beside its lane near the foot, so it stays.
 - **Miyagi Zao Shichikashuku:** the short link 481591191 by the top of the 2nd chair runs through young trees with only a faint path.
 - **Hachimantai Panorama and Ojiro:** nothing. Their runs lie on their cuts or on open slopes.
+
+## Correction: the enlarged pictures
+
+The enlarged pictures of this record drew our lines some metres beside their true place on the photo. The squares and the run and lift sheets were right. All lines moved here were looked at again and lie on their lanes. Sizes and results: `aerial-check-japan-recheck.md`.

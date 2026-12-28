@@ -28,3 +28,7 @@ Trips between all lift tops and bottoms, both ways, all four levels (112 with to
 - **Mount Racey:** Winding Road (327025711) lies at most about 12 m beside its road for some 40 m; a trial line was refused by the check (0.249 to 0.272), so it stays. The lower part of Carving Line (507084384), Thrilling Line (507084381) and Dear Line (327027323) are in wood without a visible lane.
 - **Asarigawa Onsen:** Purple (506717450) lies up to about 14 m north of its road for some 30 m, mostly on open ground. The west end of Blue (506717456) goes some 250 m through closed forest with no lane to move it to. The unnamed 1080156926 crosses young trees.
 - **Minakami Kogen:** のんびりカタツムリ (503238148) has no visible lane. The bends of トップオブみなかみ lie in the shaded cut. The dark patch on おっきりこみ (503238163) is brown ground, not water.
+
+## Correction: the enlarged pictures
+
+The enlarged pictures of this record drew our lines some metres beside their true place on the photo. The squares and the run and lift sheets were right. All lines moved here were looked at again and lie on their lanes. Sizes and results: `aerial-check-japan-recheck.md`.

@@ -52,3 +52,7 @@ Trips between all lift tops and bottoms, both ways, all four levels, with today'
 - **Aizu Takahata, 257216479** (green road): up to 16 m beside a visible bend for about 65 m. The better line had a lower photo score (0.29 to 0.20) and a larger climb (0.8 to 2.0 m). It stays.
 - **Yamaboku, ヒルシュ** (1562519538): 12 to 15 m beside its lane for some 30 m, about 9 m elsewhere. It stays. The first and second lift lie about 8 m west of their stations. ヒルズライト and ヒルズレフト are overgrown on the photo.
 - **Hakuba Sanosaka:** 454565251 lies about 10 m beside its road for some 10 m. It stays.
+
+## Correction: the enlarged pictures
+
+The enlarged pictures of this record drew our lines some metres beside their true place on the photo. The squares and the run and lift sheets were right. All lines moved here were looked at again and lie on their lanes. Sizes and results: `aerial-check-japan-recheck.md`.

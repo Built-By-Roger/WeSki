@@ -40,3 +40,7 @@ A rebuild ties the inn the old way again: row 1915 of the queue.
 - **Okunakayama Kogen** (884493664): about 220 m from its top it crosses the corner of a small hut; the track passes just west of it.
 - **Okunakayama Kogen** (884493668): it follows the edge of its lane, up to about 14 m from the middle, not in forest.
 - **Fu's, Wakasa Hyonosen:** nothing.
+
+## Correction: the enlarged pictures
+
+The enlarged pictures of this record drew our lines some metres beside their true place on the photo. The squares and the run and lift sheets were right. All lines moved here were looked at again and lie on their lanes. Sizes and results: `aerial-check-japan-recheck.md`.
