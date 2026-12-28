@@ -157,9 +157,15 @@
   [
    "trail:Lower 40 Gully South (bottom)",
    "Subway (base)"
+  ],
+  [
+   "trail:#1558345178",
+   "trail:#906204551",
+   "hike",
+   [[-120.221042, 39.189062], [-120.220689, 39.189079], [-120.220323, 39.189105], [-120.219996, 39.189138], [-120.219797, 39.18918]]
   ]
  ],
- "links_note": "Alpine Meadows: Beaver Bowl, Estelle Bowl and Idiot's Delight are reached along the ridge from the Summit Express top; OpenStreetMap has no traverse, so they are joined as walks (approximate). 2026-12-15: joins for runs OpenStreetMap removed that day and the resort does not list (Ashcroft Gully and others) were taken out with them. 2026-12-20: OpenStreetMap removed Tower 19, NC, Marenka and Friar's Tuck on 2026-12-17 (changeset 193431771, piste cleanup); none is on the resort's run list (trail report, mtnpowder.com, checked 2026-12-20), so their joins were taken out with them.",
+ "links_note": "Alpine Meadows: Beaver Bowl, Estelle Bowl and Idiot's Delight are reached along the ridge from the Summit Express top; OpenStreetMap has no traverse, so they are joined as walks (approximate). 2026-12-15: joins for runs OpenStreetMap removed that day and the resort does not list (Ashcroft Gully and others) were taken out with them. 2026-12-20: OpenStreetMap removed Tower 19, NC, Marenka and Friar's Tuck on 2026-12-17 (changeset 193431771, piste cleanup); none is on the resort's run list (trail report, mtnpowder.com, checked 2026-12-20), so their joins were taken out with them. 2026-12-28: Knob Hill goes on over a small hump (154 m along the run, 23 m up) to its main slope, on foot, in place of a made-up join of 272 m from Lone Pine.",
  "links_notes": {
   "Alpine Bowl (top) -> trail:D7 (hike)": "2026-12-23: was a skied join; the straight line climbs 33 m on the way (394 m), so directions show it as a walk. D7 is still skied to from the top of Summit Express",
   "trail:Keyhole Slopes (bottom) -> trail:Howard's Hollow": "2026-11-23: the run stops short; the terrain falls from its end to Howard's Hollow (110 m, 0 m of climb) (tools/check_connections.py dead end)",

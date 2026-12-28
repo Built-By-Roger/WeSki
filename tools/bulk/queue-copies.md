@@ -65,3 +65,28 @@ Every row of `rebuild-queue.md` that was still open was compared with the live m
 - 1,303 rows stay open. The table at the top of the queue counts them per word.
 
 **Not checked:** rows whose text names no way, or needs a look at the resort's map, were sorted by what the row itself says. Sources were not read again, so "high" and the word come from the notes, not from a new look at the resort.
+
+## The eight high rows that could be done at once (2026-12-28)
+
+| Mountain | Live before | Copy | Row | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- |
+| Whistler Blackcomb (`whistler-blackcomb`) | df686e7fd8ee | 19ba8bc8d2da | 232 | 9,660, nothing changed |
+| Palisades Tahoe (`palisades-tahoe`) | 88cf07a552f1 | 57f9ea712bea | 465 | 13,944 today, 14,620 with v.1.3.0 (84 with less hard ground) |
+| Sölden (`solden`) | 17be8c7217fc | ba28b9f7c9e2 | 412 | 10,804, 562 with less hard ground |
+| Marmot Basin (`marmot-basin`) | 209d0047f342 | af1b6649b5a2 | 407 | 264, 12 with less hard ground |
+| Brévent-Flégère (`brevent-flegere-chamonix`) | 244a5f8c6126 | none | 409 | not needed, the live map is right |
+| Anzère (`anzere`) | 2ef129517cff | e21b388374e3 | 216 | 1,300, see below |
+| Aprica (`aprica`) | 063bf7ed87a8 | f82f4a1a7742 | 720 | 1,984, nothing worse |
+| Narvikfjellet (`narvikfjellet`) | a3703da2bd1e | cc54e3d5a27b | 408 | 264, see below |
+
+On every copy: 0 trips lost, 0 more than 5 minutes longer, no run lost; tests/resorts, tests/connections and tests/run-ends pass.
+
+- **Whistler:** Zurdell's Glades and Wolverine Trees Glades were second drawings of the black runs Zudrell's and Wolverine Trees. The card says 522 runs instead of 524.
+- **Palisades Tahoe:** the made-up join of 272 m from Lone Pine to the top of Knob Hill is out. The way is now along Knob Hill itself, on foot over the hump (154 m, 23 m up). Both pieces of Knob Hill behind it are still reached.
+- **Sölden:** 15 m on foot from the foot of run 32 to the Skitunnel. With today's directions 6 trips of blue skiers to the top of Karleskogl have 29 m of red that were not there before, below what the tool counts as harder.
+- **Marmot Basin:** 10 m on foot from the Knob Quad to McCready's Choice.
+- **Anzère:** the last 33 m of Route des Foués lie on Les Luys, which the resort lists red. They are red only now, so 29 trips of green skiers count 33 m more red on ground they already ski. A made-up join of 86 m at 20 degrees beside it is out: without that, directions would have cut across there.
+- **Aprica:** D1 goes on to the link to B (77 m, at most 5 degrees, 3 m up), and the short piece D and D1 share is shown.
+- **Narvikfjellet:** 14 m on foot from the foot of Holstkleiva to the T-bar Nordlysheisen. 3 trips of green skiers have 34 m more ground one level above them (the join below the lift), below what the tool counts as harder.
+
+**Not checked:** no resort map was opened again. Whether Charles Bozon at Brévent is open this winter is not known here; look at the resort's page (rockfall in summer 2022). Nothing was tried on a real phone.
