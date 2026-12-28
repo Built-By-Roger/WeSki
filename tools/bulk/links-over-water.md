@@ -15,7 +15,8 @@ between, and the directions could lead people through a river or a lake. This is
 
 ## What stays
 
-- A link beside a run (within 8 m) that crosses the same water: people really cross there.
+- A link beside a run (within 8 m) that crosses the same water: people really cross there. At Val Gardena two links at the
+  Saslong bottom lie 5 m beside a mapped footbridge.
 - A link that ends in a wet square because the lift, the house or the run end stands on the shore (row 1552).
 - A link that is the only way between two lifts and has no dry way round (rows 1548 to 1550).
 - Loveland: the join of The Face is a walking tunnel under Interstate 70 (row 1547).
@@ -31,7 +32,6 @@ trips, with today's directions and those of release 1.3.0.
 | Map | Source | Links gone | Led round or over the bridge | Places tied anew | Places without a way | Which places |
 | --- | --- | --- | --- | --- | --- | --- |
 | Courchevel – Méribel (`courchevel-meribel`) | IGN | 1 | 2 |  | 2 | Garage des Thermes, Lac de La Rosière |
-| Val Gardena (`val-gardena-groden-gherdeina`) | land cover |  | 2 |  |  |  |
 | Espace Diamant (`espace-diamant`) | IGN |  |  |  | 3 | Les Pratz, La Pechette, Pizza & Vino |
 | Alpe d'Huez (`alpe-d-huez-grand-domaine`) | IGN |  |  |  | 1 | J |
 | Les Arcs (`les-arcs`) | IGN |  | 1 |  |  |  |
