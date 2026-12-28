@@ -18,7 +18,7 @@ The counts are of the pictures really opened, from the session log. Five more pi
 
 - **Fukui Izumi: map 18c05614bbae, from a1a32508774a.**
   - パノラマA (452684369, red) lay up to 19 m beside its lane, in bushes and low trees. Photo score 0.56 to 0.69, climb 0 before and after, steepest 30 m 23.3 to 23.4 degrees, 263 to 283 m. The line check accepts it.
-  - 452684372 (green, no name) lay up to 13 m beside its track, in the trees, for about 130 m. **Written exception asked for:** photo score 0.55 to 0.53, climb 0.7 m before and after, steepest 30 m 15.8 to 16.0 degrees, 594 to 600 m.
+  - 452684372 (green, no name) lay up to 13 m beside its track, in the trees, for about 130 m. **Written exception given:** photo score 0.55 to 0.53, climb 0.7 m before and after, steepest 30 m 15.8 to 16.0 degrees, 594 to 600 m.
   - The quad (452684376) gets the ride time of a fast lift, 335 to 161 seconds: the resort's own course map calls it 4人乗り高速リフト (high-speed).
 
 Trips between all lift tops and bottoms, both ways, all four levels, with today's directions and with v1.3.0 (24): none lost, none with more ground above the skier's level, none over 5 minutes longer. No run lost.
