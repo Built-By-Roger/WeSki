@@ -2324,8 +2324,23 @@
   ]
  },
  "alta-snowbird": {
-  "splits": [],
-  "easier": {},
+  "splits": [
+   {
+    "way": 564199044,
+    "cut": [
+     -111.60759,
+     40.57242
+    ],
+    "at_m": 462,
+    "len_m": 706,
+    "upper": 2,
+    "lower": 1,
+    "run": "Sleepy Hollow"
+   }
+  ],
+  "easier": {
+   "20564199044": 1
+  },
   "pins": {},
   "names": {},
   "gaps": [

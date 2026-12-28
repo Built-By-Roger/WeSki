@@ -96,6 +96,9 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   over a road bridge between two lift bottoms (Galibier-Thabor, Arêches). Each end is tied to the lift end within 25 m of
   it, else to the nearest run or path within 25 m. It replaces the straight join between the same two points. Say the
   source and the date in `walks_note`.
+  **A new walk or hike to a run needs a resort source** (its map, its page or the name of a gate, with the date); our terrain
+  alone is not enough, because it does not show whether the slope beside the way is safe or open (2026-12-28). Short joins
+  where two drawn lines simply end beside each other stay allowed.
 - `two_way_lifts` in a resort config marks a lift that carries skiers both ways (Zermatt's Rote Nase), by its
   name or its way number. Use the way number when the lift has no name of its own or shares it: "Lift" means every
   lift without a name (at Biwako Valley it opened two chairs for riding down). `isolated_lifts` takes numbers too. OpenStreetMap's
