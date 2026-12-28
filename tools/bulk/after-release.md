@@ -13,7 +13,7 @@ The copies are in R2 under `preview/saved/<map id>-middle-station/` (complete fo
 
 | Mountain | Copy | Base (live, compared 2026-12-24 04:05 UTC) | Lift and stop | Place confirmed on the resort's map |
 | --- | --- | --- | --- | --- |
-| `aprica` (remake: the live map gets a join and a shown piece at D1, row 720, copy f82f4a1a7742 of 2026-12-28) | 7ed9e77bd540 | 08c81ea87401 | Baradello - Piana Galli, on and off | yes, "Intermedia Baradello 1.450 m" |
+| `aprica` (remake: the live map gets a join and a shown piece at D1, row 720, copy abc3bb90883a of 2026-12-28) | 7ed9e77bd540 | 08c81ea87401 | Baradello - Piana Galli, on and off | yes, "Intermedia Baradello 1.450 m" |
 | `hohenbogen` | 71b67c967890 | efef866c821f | Hohenbogen-Sesselbahn, on and off | yes, "Mittelstation" |
 | `kaprun-kitzsteinhorn-maiskogel` | e6cda4c2f5ba | 9c083ea4534b | MK Maiskogelbahn, on and off | yes, "Mittelstation Stanger 1.137 m" |
 | `roccaraso-rivisondoli` | 8483851a47aa | 036b0fccaa06 | Valle delle Gravare (T2), on and off | yes, same mark as the end stations, no name |

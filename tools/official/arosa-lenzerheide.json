@@ -379,7 +379,7 @@
    "to": 1,
    "source": "Arosa Lenzerheide panorama map 2026/27, the resort's own PDF (arosalenzerheide.swiss/2-pdf/03_bergbahnen/winter/panoramakarten/pistenplan-arosa-lenzerheide-de.pdf, file dated 2026-11-09; also skimap.org 50239): every numbered badge with its colour: red 21b from the top to the Scharmoin station, blue 21c below it",
    "date": "2026-12-23",
-   "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Way cut in two in the config (split_ways)"
+   "method": "Way cut in two in the config (split_ways). On a corrected copy since 2026-12-28; the map was read again that day, by a second AI reader too, who had only the picture: the same"
   },
   {
    "run": "",
