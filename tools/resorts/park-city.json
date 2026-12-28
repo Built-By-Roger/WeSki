@@ -140,10 +140,7 @@
  ],
  "lift_unloading": {
   "398430290": {
-   "at": [
-    -111.543316,
-    40.645745
-   ],
+   "at": [-111.543316, 40.645745],
    "both": true,
    "why": "The Quicksilver Gondola crosses the ridge between Park City and Canyons, 200 to 300 m above both its ends, and its line bends there: a middle station, where Blaise's Way starts and The Highway and Off Ramp start within 80 m. Without it no lift leads to these runs. Read from the lines only: confirm the station on the resort's own map before the rebuild (#658)."
   }
@@ -163,7 +160,8 @@
     [-111.5794, 40.6831],
     [-111.5796, 40.684],
     [-111.5797, 40.685],
-    [-111.5795, 40.6858]
+    [-111.5795, 40.6858],
+    [-111.5798, 40.68618]
    ]
   },
   {

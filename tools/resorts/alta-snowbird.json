@@ -276,9 +276,9 @@
     [-111.65561, 40.57721],
     [-111.65587, 40.57759],
     [-111.65605, 40.57801],
-    [-111.65685, 40.57928]
+    [-111.65633, 40.57845]
    ],
-   "why": "Snowbird 2026-27 trail map (skimap.org 45644): between Route 4 Gully and Lower Mach Schnell down to Bass Highway; placed from 8 control points (median leave-one-out error 116 m), upper part moved onto the open strip in the 1 m canopy height map (Meta/WRI; tree cover 4% against 32%). Lower end approximate"
+   "why": "Snowbird 2026-27 trail map (skimap.org 45644): between Route 4 Gully and Lower Mach Schnell down to Bass Highway; placed from 8 control points (median leave-one-out error 116 m), upper part moved onto the open strip in the 1 m canopy height map (Meta/WRI; tree cover 4% against 32%). 2026-12-28: ends where it meets Bass Highway, as the map draws it (read 2026-12-24); 102 m beyond it cut off"
   },
   {
    "name": "Old Hollywood",
@@ -298,6 +298,9 @@
   {
    "name": "Creek Road",
    "pts": [
+    [-111.65585, 40.58003],
+    [-111.65628, 40.58013],
+    [-111.65663, 40.58002],
     [-111.65723, 40.5802],
     [-111.65746, 40.58023],
     [-111.6577, 40.58024],
@@ -344,7 +347,7 @@
     [-111.66684, 40.57841],
     [-111.6669, 40.57839]
    ],
-   "why": "Snowbird 2026-27 trail map (skimap.org 45644): green road along the foot of the slopes from the Tram base toward the Wilbere and Gadzoom bases; placed from 8 control points (median error 116 m), then moved onto the open strip in the canopy height map (Meta/WRI): tree cover 0% (37% before), moved 23 m on average",
+   "why": "Snowbird 2026-27 trail map (skimap.org 45644): green road along the foot of the slopes from the Tram base toward the Wilbere and Gadzoom bases; placed from 8 control points (median error 116 m), then moved onto the open strip in the canopy height map (Meta/WRI): tree cover 0% (37% before), moved 23 m on average. 2026-12-28: first 124 m added from the end of Bass Highway at the foot of the Aerial Tram, where the same map starts it (read 2026-12-24); bent so that no 30 m are steeper than 15 degrees",
    "fitted": "terrain: never climbs, moved 3 m on average"
   },
   {
@@ -504,6 +507,11 @@
    [-111.66953, 40.56533],
    "High Saddle",
    "Thunder Bowl"
+  ],
+  "564199044": [
+   [-111.60759, 40.57242],
+   "Upper Sleepy Hollow",
+   "Sleepy Hollow"
   ]
  },
  "shared_runs": [
@@ -606,5 +614,14 @@
    "aerialway:duration": "5.9"
   }
  },
- "way_tags_note": "The resort's own pages: Supreme is a \"high-speed detachable quad\" (alta.com/stories/supreme-realignment) with \"a ride time of just under six minutes\" (alta.com/stories/november-update-from-altas-gm, written before the line was straightened in 2025), both read 2026-12-25"
+ "way_tags_note": "The resort's own pages: Supreme is a \"high-speed detachable quad\" (alta.com/stories/supreme-realignment) with \"a ride time of just under six minutes\" (alta.com/stories/november-update-from-altas-gm, written before the line was straightened in 2025), both read 2026-12-25",
+ "walks": [
+  [
+   [-111.630786, 40.576941],
+   [-111.630648, 40.577374],
+   [-111.630721, 40.57759],
+   [-111.630632, 40.577642]
+  ]
+ ],
+ "walks_note": "2026-12-28: from the High Traverse (Upper Level) up to Eddie's High Nowhere, 84 m, up 22 m, 15 degrees along the way, instead of 45 m straight up 36 m from Thirds. Found on our terrain; the slope beside it is 36 to 47 degrees, and no resort map was read for it"
 }

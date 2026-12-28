@@ -108,7 +108,7 @@ Lines along streets and bridges, in metres:
 | `kristberg-silbertal` | Gemsli 222 | none |
 | `monte-popolo-eben-im-pongau` | Bäckerei Café Eder 276, Creativ Wohnen 344, Würth Hochenburger Baumarkt 322, olina Küchen Eben im Pongau Anton Mühlthaler 329, Würth Hochenburger Baustoffe 335, Fliesenhandel 334 | none |
 
-The agreement speaks of places only. The four walks in the last column are not to places: they were there before, straight through the water, and now take the bridge or the shore.
+The four walks in the last column are not to places. They were there before, straight through the water, and now take the bridge or the shore. The controller agreed on 2026-12-28 to keep them: a link between lifts is bent round the water, not removed.
 
 Checks on all of these and on the second copy of Sölden: both routers, today's and v.1.3.0, 0 trips lost, 0 with more ground above the skier's level, 0 over 5 minutes longer; `check_lost_runs` 0 lost; tests/resorts, tests/connections and tests/run-ends pass. Those trips go between lifts; the times in the table were counted for the places, from every lift bottom. Nothing was tried on a real phone.
 
