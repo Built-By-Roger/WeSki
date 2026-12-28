@@ -2,6 +2,7 @@
  "id": "koide",
  "name": "小出スキー場, Koide",
  "region": "Niigata Prefecture, Japan",
+ "street_lines_note": "Changed by hand on 2026-12-28 in the built map (copy 1649bbd43073 from fc6fb32930d4), because the straight walk to the inn ビソー led over a railway with no crossing. The new line follows the street west of the railway as the GSI photo of 2020 shows it, a few metres exact (114 m, to the end of the path at 1224,461). The build does not make this line by itself: add it again after a rebuild.",
  "tz": "Asia/Tokyo",
  "auto": true,
  "area_osm": "way/1201567796",
