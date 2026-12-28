@@ -4,16 +4,16 @@
  "trail_map": {
   "season": null,
   "year": null,
-  "source": "the resort's own winter map with its list of pistes (www.ebenalp.ch/de/winterkarte, read 2026-12-26)",
+  "source": "the resort's own winter map with its list of pistes (www.ebenalp.ch/de/winterkarte, read 2026-12-28)",
   "url": "https://www.ebenalp.ch/de/winterkarte",
   "skimap_area": "3839",
   "skimap_map": null,
-  "read_on": "2026-12-26"
+  "read_on": "2026-12-28"
  },
  "feed": [],
  "ratings": {
-  "source": "the resort's own winter map with its list of pistes (www.ebenalp.ch/de/winterkarte, read 2026-12-26)",
-  "fetched": "2026-12-26"
+  "source": "the resort's own winter map with its list of pistes (www.ebenalp.ch/de/winterkarte, read 2026-12-28)",
+  "fetched": "2026-12-28"
  },
  "osm": {
   "built": "2026-12-13"
