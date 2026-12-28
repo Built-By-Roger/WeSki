@@ -16,7 +16,7 @@ The counts are of the pictures really opened, from the session log.
 
 ## Corrected map
 
-- **Winghills Shiratori: map 905f38f02602, from bef25b404ff2.** 257625752 (green, no name) lay up to 15 m beside the service road that is its lane, in closed forest, for about 60 m below the gondola's middle part. It now follows the road. Photo score 0.33 before and after, so the line check does not accept it by itself; it goes by the closed-forest rule of `docs/LINE_ACCURACY.md`: the road is seen as one continuous strip, climb 0.3 to 0 m, steepest 30 m 12.2 degrees before and after, 1,094 to 1,104 m.
+- **Winghills Shiratori: map 905f38f02602, from bef25b404ff2, live since 2026-12-28.** 257625752 (green, no name) lay up to 15 m beside the service road that is its lane, in closed forest, for about 60 m below the gondola's middle part. It now follows the road. Photo score 0.33 before and after, so the line check does not accept it by itself; it goes by the closed-forest rule of `docs/LINE_ACCURACY.md`: the road is seen as one continuous strip, climb 0.3 to 0 m, steepest 30 m 12.2 degrees before and after, 1,094 to 1,104 m.
 
 Trips between all lift tops and bottoms, both ways, all four levels, with today's directions and with v1.3.0 (60): none lost, none with more ground above the skier's level, none over 5 minutes longer. No run lost.
 
