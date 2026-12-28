@@ -30,6 +30,20 @@
   "web": "https://www.aniski.jp/ski/"
  },
  "way_pts": {
+  "1134029383": {
+   "pts": [
+    [140.498986, 39.954899],
+    [140.498719, 39.954971],
+    [140.498182, 39.955004],
+    [140.497803, 39.954971],
+    [140.497357, 39.954892],
+    [140.497041, 39.954874],
+    [140.496839, 39.954898],
+    [140.49673, 39.954939]
+   ],
+   "len": 199,
+   "why": "Only its last metres: Tsukinowa Course, which it joins, was moved into its cut (GSI photo 2016), and the end follows without a hook. Score 0.40 to 0.45; steepest 30 m 29 to 30 degrees, climb 0."
+  },
   "1134029372": {
    "pts": [
     [140.514618, 39.975559],
