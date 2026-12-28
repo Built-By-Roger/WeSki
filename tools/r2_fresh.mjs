@@ -8,6 +8,9 @@ export function pullReason(saved, remote, local) {
 
 export const shouldPull = (why, ci) => why === 'missing' || why === 'changed' || (why === 'kept' && !!ci);
 
+// a map kept on this machine although the live one has been replaced since (or nobody knows, because the download left no record)
+export const olderThanLive = (saved, remote) => Object.keys(remote).length > 0 && (!saved || !same(saved.r2, remote));
+
 export function savedState(r2, leftOut, local) {
   return { r2: Object.fromEntries(Object.entries(r2).filter(([key]) => !leftOut.includes(key))), local };
 }
