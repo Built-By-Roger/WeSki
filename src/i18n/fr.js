@@ -1114,4 +1114,5 @@ export default {
   2777: "Attention : marche raide.",
   2778: "Ce chemin peut être raide par endroits.",
   2779: "une liaison raide hors des pistes balisées",
+  2780: "Noire, pour experts",
 };

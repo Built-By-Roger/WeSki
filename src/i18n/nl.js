@@ -1114,4 +1114,5 @@ export default {
   2777: "Let op: steil stuk lopen.",
   2778: "Dit pad kan plaatselijk steil zijn.",
   2779: "een steile verbinding buiten de gemarkeerde pistes",
+  2780: "Zwart, voor experts",
 };
