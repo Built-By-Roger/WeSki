@@ -29,6 +29,31 @@
   "skimap": "1563",
   "web": "https://sam-hakusan.com/sam-snow/ichirino/"
  },
+ "way_pts": {
+  "20452826534": {
+   "pts": [
+    [136.713539, 36.260659],
+    [136.712812, 36.26109],
+    [136.712217, 36.261393],
+    [136.711444, 36.261912],
+    [136.709586, 36.262673],
+    [136.709396, 36.262768],
+    [136.709075, 36.262844],
+    [136.708741, 36.262845],
+    [136.708212, 36.263064],
+    [136.708045, 36.263102],
+    [136.707846, 36.263123],
+    [136.70768, 36.26318],
+    [136.707514, 36.263254],
+    [136.707248, 36.263281],
+    [136.70707, 36.263283],
+    [136.706746, 36.26322],
+    [136.70659, 36.263531]
+   ],
+   "len": 726,
+   "why": "Hand check with the aerial photo 2026-12-28 (#837): its last 250 m lay up to 16 m inside the trees beside the forest road on the GSI photo of 2021 and now follow the road. The score cannot see so narrow a road (0.16 to 0.18), but it is one continuous road by eye; climb 21.2 to 15.4 m, steepest 30 m 15 degrees as before."
+  }
+ },
  "area_name": "白山一里野温泉スキー場",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",
