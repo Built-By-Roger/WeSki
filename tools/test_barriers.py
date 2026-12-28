@@ -92,8 +92,8 @@ class ByThePath(unittest.TestCase):
     def test_the_link_follows_the_path_round_the_lake(self):
         length, edges = self.by_path(self.path)
         self.assertAlmostEqual(length, 170 + 2 * 14.14, delta=0.1)
-        ours = [e for e in edges if e["k"] == "x"]
-        self.assertEqual(([e["bi"] for e in ours], ours[0]["a"], ours[-1]["b"]), ([False, False], 0, 1))
+        ours = [e for e in edges if len(e["pts"]) == 4 and {e["a"], e["b"]} & {0, 1}]
+        self.assertEqual(([(e["k"], e["bi"]) for e in ours], ours[0]["a"], ours[-1]["b"]), ([("w", False)] * 2, 0, 1))
         self.assertFalse([e for e in ours if self.dry(e["pts"][:2], e["pts"][2:])])
         out, seen = {}, {0}
         for e in edges:

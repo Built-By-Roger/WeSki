@@ -114,7 +114,7 @@ def only_way(edges, left_out):
 def by_a_path(link, edges, paths, pts, new_node, between, most=2.0):
     """A link that would lead through water, led along mapped paths instead (over their bridge, round the lake), when that is at
     most `most` times as long. paths: those of the edges that are mapped walks; both lists are changed in place, and paths are
-    cut where the way joins them. Returns the length of the new way, or None with nothing changed."""
+    cut where the way joins them. Its first and last piece are walks, like the path. Returns the length of the new way, or None with nothing changed."""
     pairs = lambda e: list(zip(e["pts"][::2], e["pts"][1::2]))
     a, b = pts[link["a"]][:2], pts[link["b"]][:2]
     limit = most * math.dist(a, b)
@@ -190,5 +190,5 @@ def by_a_path(link, edges, paths, pts, new_node, between, most=2.0):
     for m, n in ((link["a"], first), (last, link["b"])):
         if m != n:
             p, r = pts[m][:2], pts[n][:2]
-            edges.append(dict(link, a=m, b=n, len=round(max(math.dist(p, r), 1), 1), pts=[round(float(v), 1) for v in (*p, *r)]))
+            edges.append(dict(link, k="w", a=m, b=n, len=round(max(math.dist(p, r), 1), 1), pts=[round(float(v), 1) for v in (*p, *r)]))
     return total
