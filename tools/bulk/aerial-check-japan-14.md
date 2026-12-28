@@ -24,3 +24,7 @@ The line check accepts both without an exception. Trips between all lift tops an
 - **Okutadami Maruyama:** カモシカD (627205976) lies about 11 m beside its road for some 60 m; a trial line was refused by the check (0.20 to 0.20), so it stays. Its bends lie on a slope without trees. カモシカB (627205971) is about 5 m off.
 - **Washigatake:** ノースウェイ lies at most about 10 m beside its road near the foot. マジカルコース (452722839) passes just south of a pond's bank, not over the water.
 - **Jiigatake Snow:** nothing. The run through the wood (1562540088) follows its lane, and the reservoir is not crossed.
+
+## Correction: the enlarged pictures
+
+The enlarged pictures of this record drew our lines some metres beside their true place on the photo. The squares and the run and lift sheets were right. All lines moved here were looked at again and lie on their lanes. Sizes and results: `aerial-check-japan-recheck.md`.
