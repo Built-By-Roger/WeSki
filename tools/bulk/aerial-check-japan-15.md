@@ -35,3 +35,7 @@ The line check refuses all three lines, because the score does not rise by 0.05.
 - **Hakusan Ichirino:** らくらくコース（上部） (452826534) lies in deep hill shadow between about 290 and 570 m, so its lane cannot be judged there.
 - **Norn Minakami:** the light and dark test asks for a shift of 9 m to the north, but the lift stations fit as they are and only 3 % of the runs lie under trees. No shift.
 - **Kuzuryu:** nothing.
+
+## Correction: the enlarged pictures
+
+The enlarged pictures of this record drew our lines some metres beside their true place on the photo. The squares and the run and lift sheets were right. All lines moved here were looked at again and lie on their lanes. **Megahiraonsen Megahira:** 451787840 was left; it lies up to 14 m beside its track for about 60 m. 451787843 has no single clear track (row 1916). What this record says about it above no longer holds. **SAM Hakusan Ichirino:** 452826534 was left as "cannot be judged"; it lies up to 27 m beside its road. What this record says about it above no longer holds. Sizes and results: `aerial-check-japan-recheck.md`.

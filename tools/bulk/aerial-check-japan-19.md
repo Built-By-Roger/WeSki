@@ -34,3 +34,7 @@ The line check refuses the road bend 20513101460: the score hardly changes, beca
 - **Nayoro, 樹氷コース** (513101460): between about 650 and 750 m from its top it runs through low bushes between two open lanes, with no single clear lane.
 - **Minenohara, リンクス** (502981073): its lower zigzag runs through trees where the photo shows no single clear lane.
 - **Iizuna:** nothing.
+
+## Correction: the enlarged pictures
+
+The enlarged pictures of this record drew our lines some metres beside their true place on the photo. The squares and the run and lift sheets were right. All lines moved here were looked at again and lie on their lanes. **Aizukogen Nango:** 1546557452 was left; two pieces lie up to 12 m and 29 m inside the trees. What this record says about it above no longer holds. Sizes and results: `aerial-check-japan-recheck.md`.
