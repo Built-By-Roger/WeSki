@@ -58,7 +58,8 @@ try {
   // three saved days at Jay Peak: today, three days ago, last month
   await page.evaluate(async () => {
     const day = (id, ago) => {
-      const start = Date.now() - ago * 864e5 - 60e3;
+      // not before midnight for today: in the first minute of a day "a minute ago" is yesterday, which is locked
+      const start = ago ? Date.now() - ago * 864e5 - 60e3 : Math.max(Date.now() - 60e3, new Date().setHours(0, 0, 0, 0));
       return { id, resort: 'jay-peak', kind: 'solo', start, end: start + 3 * 3600e3, active: false, points: [], routes: [],
         stats: { runCount: 7, vert: 2100, skiDist: 12000, topSpeed: 18, avgSpeed: 9, skiTime: 5400, liftCount: 7, liftVert: 2100, liftDist: 9000, liftTime: 3000, runs: [] } };
     };
