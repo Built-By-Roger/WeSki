@@ -28,6 +28,37 @@
   "skimap": "1407",
   "web": "http://www.adatara-resort.com/ski/"
  },
+ "way_pts": {
+  "319806447": {
+   "pts": [
+    [140.318207, 37.622466],
+    [140.318628, 37.622931],
+    [140.318863, 37.623257],
+    [140.319144, 37.623556],
+    [140.319301, 37.623692],
+    [140.319481, 37.62381],
+    [140.319855, 37.623991],
+    [140.32023, 37.624391],
+    [140.320386, 37.624503]
+   ],
+   "len": 297,
+   "why": "Moved onto its lane, read by eye from the 2022 aerial photo (GSI) with a metre grid, 2026-12-28 (#837). It lay up to 12 m beside it, in the trees. One continuous lane with no other shown run on it. Photo score 0.17 before, 0.19 after, so the line check alone would put it back. Climb 0 as before, steepest 30 m 13.9 degrees before, 14.4 after, at the same place."
+  },
+  "319806445": {
+   "pts": [
+    [140.319855, 37.623991],
+    [140.320081, 37.623922],
+    [140.320411, 37.623725],
+    [140.320616, 37.623645],
+    [140.320843, 37.623583],
+    [140.321093, 37.62354],
+    [140.321661, 37.623399],
+    [140.322197, 37.623283]
+   ],
+   "len": 222,
+   "why": "Moved onto its lane, read by eye from the 2022 aerial photo (GSI) with a metre grid, 2026-12-28 (#837). It lay up to 14 m beside it. Photo score 0.26 before, 0.52 after; climb 0 and steepest 30 m 17.7 degrees before, 17.6 after."
+  }
+ },
  "area_name": "あだたら高原スキー場",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",

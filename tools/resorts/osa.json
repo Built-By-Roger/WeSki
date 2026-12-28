@@ -30,6 +30,50 @@
   "skimap": "1775",
   "web": "https://osaski.co.jp/"
  },
+ "way_pts": {
+  "451859164": {
+   "pts": [
+    [132.20939, 34.744839],
+    [132.209477, 34.744979],
+    [132.209518, 34.745079],
+    [132.209492, 34.745178],
+    [132.209321, 34.74539],
+    [132.209307, 34.745498],
+    [132.209343, 34.74559]
+   ],
+   "len": 86,
+   "why": "Moved onto its clearing, read by eye from the 2022 aerial photo (GSI) with a metre grid, 2026-12-28 (#837). It lay up to 19 m beside it, in closed forest. One continuous clearing with no other shown run on it. Photo score 0.00 before and after, because the lane is narrow, so the line check alone would put it back. Climb 0 as before, steepest 30 m 13.1 degrees before, 13.6 after."
+  },
+  "112651603": {
+   "pts": [
+    [132.212769, 34.744892],
+    [132.212767, 34.744808],
+    [132.212747, 34.744734],
+    [132.212747, 34.744526],
+    [132.212782, 34.744453],
+    [132.212829, 34.744413],
+    [132.212986, 34.744368],
+    [132.213302, 34.744368],
+    [132.213419, 34.744348],
+    [132.213662, 34.744264],
+    [132.213839, 34.744187],
+    [132.21404, 34.744074],
+    [132.214287, 34.743873],
+    [132.214397, 34.74383],
+    [132.214888, 34.743783],
+    [132.215167, 34.743788],
+    [132.215372, 34.743822],
+    [132.215501, 34.74389],
+    [132.215576, 34.743957],
+    [132.215632, 34.744047],
+    [132.215699, 34.74425],
+    [132.215774, 34.74438],
+    [132.216124, 34.744783]
+   ],
+   "len": 440,
+   "why": "Moved onto its lane between about 130 and 240 m from its top, read by eye from the 2022 aerial photo (GSI) with a metre grid, 2026-12-28 (#837). It lay up to 14 m beside it, in closed forest. One continuous lane with no other shown run on it. Photo score 0.14 before and after, so the line check alone would put it back. Climb 0.1 m before, 0.2 after; steepest 30 m 17.8 degrees before, 15.1 after."
+  }
+ },
  "area_name": "芸北高原大佐スキー場",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",
