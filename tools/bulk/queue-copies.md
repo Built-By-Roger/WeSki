@@ -76,7 +76,7 @@ Every row of `rebuild-queue.md` that was still open was compared with the live m
 | Marmot Basin (`marmot-basin`) | 209d0047f342 | af1b6649b5a2 | 407 | 264, 12 with less hard ground |
 | Brévent-Flégère (`brevent-flegere-chamonix`) | 244a5f8c6126 | none | 409 | not needed, the live map is right |
 | Anzère (`anzere`) | 2ef129517cff | e21b388374e3 | 216 | 1,300, see below |
-| Aprica (`aprica`) | 063bf7ed87a8 | f82f4a1a7742 | 720 | 1,984, nothing worse |
+| Aprica (`aprica`) | 063bf7ed87a8 | abc3bb90883a | 720 | 1,984, nothing worse |
 | Narvikfjellet (`narvikfjellet`) | a3703da2bd1e | cc54e3d5a27b | 408 | 264, see below |
 
 On every copy: 0 trips lost, 0 more than 5 minutes longer, no run lost; tests/resorts, tests/connections and tests/run-ends pass.
@@ -89,4 +89,26 @@ On every copy: 0 trips lost, 0 more than 5 minutes longer, no run lost; tests/re
 - **Aprica:** D1 goes on to the link to B (77 m, at most 5 degrees, 3 m up), and the short piece D and D1 share is shown.
 - **Narvikfjellet:** 14 m on foot from the foot of Holstkleiva to the T-bar Nordlysheisen. 3 trips of green skiers have 34 m more ground one level above them (the join below the lift), below what the tool counts as harder.
 
-**Not checked:** no resort map was opened again. Whether Charles Bozon at Brévent is open this winter is not known here; look at the resort's page (rockfall in summer 2022). Nothing was tried on a real phone.
+**Not checked:** no resort map was opened again. Nothing was tried on a real phone.
+
+**Charles Bozon at Brévent:** the resort's bulletin (bulletinv3.lumiplan.pro, station chamonix, read 2026-12-28 09:07 UTC) lists it as a normal black run, open, partly groomed, and the cable car as open. It says nothing of a guide or a gate. Nothing changes. The resort's own site refuses us (403).
+
+## The copy list from the top, group 1 (2026-12-28)
+
+| Mountain | Live before | Copy | Rows | Trips, both kinds of directions |
+| --- | --- | --- | --- | --- |
+| Whistler Blackcomb (`whistler-blackcomb`) | 19ba8bc8d2da | 25a6ba2229e6 | 278, 279 | 9,660, nothing changed |
+| Alta – Snowbird (`alta-snowbird`) | d94cc499a491 | 6604165f6f2c | 616, 910 | 4,900, nothing changed |
+| Le Grand Massif (`le-grand-massif`) | 1ca9c21eff22 | 493ebdde106f | 833 | 34,584, nothing changed |
+| Arosa Lenzerheide (`arosa-lenzerheide`) | 0367a389767d | 9c060b1a9e65 | 4 | 18,240, 186 with less hard ground |
+| Mammoth Mountain (`mammoth`) | 449bf38b66b4 | none | 418 not done | |
+
+On every copy: 0 trips lost, 0 on harder ground, 0 more than 5 minutes longer, no run lost; tests/resorts, tests/connections and tests/run-ends pass.
+
+- **Whistler:** Flute Bowls Access ends on Rhapsody Bowl (80 m shorter), Secret Bowl on the Secret Bowl Traverse (40 m shorter).
+- **Alta – Snowbird:** the way from Path To Paradise to Blue By You is 18 m at 9 degrees instead of 5 m at 47. The lower 776 m of High Traverse no longer say that they are not on the resort's list.
+- **Le Grand Massif:** Connexion (green, a guess) ends where it meets the next piece (14 m shorter).
+- **Arosa Lenzerheide:** Crapera is red for the first 350 m, down to the Scharmoin station, and blue for the 2,928 m below, as 21b and 21c on the resort's map 2026/27. The map was read again today, and by a second AI reader who had only the picture.
+- **Mammoth, end of Main Park (row 418), and two drag lifts at Arosa (row 771): not done.** Both wait for a better source from the resort.
+
+**Not checked:** the maps of Whistler, Alta and Le Grand Massif were not opened again. Nothing was tried on a real phone.
