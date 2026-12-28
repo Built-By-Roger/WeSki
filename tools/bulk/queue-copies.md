@@ -43,3 +43,25 @@ Mammoth (6,160): 25 green trips, all from the bottom of Chair 23, have more blue
 `check_lost_runs`: 0 lost. tests/resorts, tests/connections and tests/run-ends pass.
 
 **Not checked:** Wolf Creek's pages. The site did not answer, then gave a web page instead of robots.txt, so nothing there says yet that people walk along the ridge to Horseshoe Bowl (row 464). The maps of Heavenly, Crested Butte and Big Sky are closed to us. Nothing was tried on a real phone.
+
+## Group 3 (2026-12-28): Arêches-Beaufort, and one that was not done
+
+| Mountain | Live before | Copy | Rows done | Rows still open |
+| --- | --- | --- | --- | --- |
+| Arêches Beaufort (`areches-beaufort`) | ee21c6454d3a | 9bd7fc3240ac | 1542, 1544 | none looked at |
+| Wolf Creek (`wolf-creek`) | a7c944538714 | none | none | 1118 |
+
+- **Arêches-Beaufort:** Bonne Combe and La noire are marked as never groomed, as the resort's booklet of 2024-25 says. Four forest routes that are not on the resort's own map are hidden.
+  1,740 trips with today's directions and with v.1.3.0: 0 lost, 0 on harder ground, 0 more than 5 minutes longer. 69 runs, 0 lost. tests/resorts, tests/connections and tests/run-ends pass.
+- **Wolf Creek, Pitch's Glade (row 1118):** the resort shows it blue; it stays black on ours. With blue, 8 of 924 trips of green skiers from the Alberta Lift take more than 5 minutes longer, on foot through the trees, in both kinds of directions. None is on harder ground, 11 have less.
+
+**Not checked:** whether the resort's booklet for 2026-27 names the same five runs. Nothing was tried on a real phone.
+
+## Cleaning the queue (2026-12-28)
+
+Every row of `rebuild-queue.md` that was still open was compared with the live maps of 2026-12-28, mostly by program: the ends, joins, names, colours and hidden runs that a row names were looked up on the live map. No map was changed.
+
+- 64 rows closed because the live map is right and the repository holds the entry; 21 merged into the row that says the same thing; 19 opened again, because the change is on the live map only or was done in part.
+- 1,303 rows stay open. The table at the top of the queue counts them per word.
+
+**Not checked:** rows whose text names no way, or needs a look at the resort's map, were sorted by what the row itself says. Sources were not read again, so "high" and the word come from the notes, not from a new look at the resort.
