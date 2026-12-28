@@ -1,12 +1,12 @@
 {
- "source": "the resort's own winter map with its list of pistes (www.ebenalp.ch/de/winterkarte, read 2026-12-26)",
- "fetched": "2026-12-26",
+ "source": "the resort's own winter map with its list of pistes (www.ebenalp.ch/de/winterkarte, read 2026-12-28)",
+ "fetched": "2026-12-28",
  "runs": {
-  "10 Chlus": 2,
+  "10 Chlus": 3,
   "2 KB-Piste": 2,
   "3 Heidi & Gigi Piste": 2,
   "5 Talabfahrt": 2,
-  "6 Gartenwald": 2,
+  "6 Gartenwald": 3,
   "7 Schneise": 3,
   "8 Ebenalp": 4,
   "9 Gartenhüsli": 2
@@ -18,7 +18,7 @@
   "1416949834": 2,
   "1416949832": 1
  },
- "way_ratings_note": "since 2026-12-26 06:58 UTC the list has 6 Gartenwald and 10 Chlus as black, with the marker of 7 Schneise and no drawn line, while the line at Chlus is still drawn red; on 2026-12-15 both were red. It looks like a copy of 7. They stay red until the page is read again (2026-12-27 and 2026-12-28)",
+ "way_ratings_note": "6 Gartenwald and 10 Chlus: the list has them in black since 2026-12-25 06:59 UTC, with the marker of 7 Schneise and no drawn line of their own; on 2026-12-15 both were red. It could be a copy of 7, but it still stood on 2026-12-28, so the harder colour counts",
  "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 2 and 3 are red from the top of the Horn lift to its base, the slope around them blue",
  "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own winter map with its list of pistes (www.ebenalp.ch/de/winterkarte, read 2026-12-26). Not on ours: 4 Obere Eugst (ski route). No rescue number is printed",
  "changes": [
@@ -49,6 +49,51 @@
     "by": "helper given only the map and a plan without names or ratings",
     "date": "2026-12-26"
    }
+  },
+  {
+   "run": "6 Gartenwald",
+   "way": 1421617517,
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own winter map with its list of pistes (www.ebenalp.ch/de/winterkarte, read 2026-12-28): the list prints 6 Gartenwald in black (colour 323430, the same as 7 Schneise), entry of 2026-12-25 06:58 UTC, unchanged when read on 2026-12-26, 27 and 28; red on 2026-12-15",
+   "date": "2026-12-28",
+   "method": "list, by number and name, read three times; made harder"
+  },
+  {
+   "run": "6 Gartenwald",
+   "way": 1421617520,
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own winter map with its list of pistes (www.ebenalp.ch/de/winterkarte, read 2026-12-28): the list prints 6 Gartenwald in black (colour 323430, the same as 7 Schneise), entry of 2026-12-25 06:58 UTC, unchanged when read on 2026-12-26, 27 and 28; red on 2026-12-15",
+   "date": "2026-12-28",
+   "method": "list, by number and name, read three times; made harder"
+  },
+  {
+   "run": "10 Chlus",
+   "way": 1421617518,
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own winter map with its list of pistes (www.ebenalp.ch/de/winterkarte, read 2026-12-28): the list prints 10 Chlus in black (colour 323430, the same as 7 Schneise), entry of 2026-12-25 06:59 UTC, unchanged when read on 2026-12-26, 27 and 28; red on 2026-12-15",
+   "date": "2026-12-28",
+   "method": "list, by number and name, read three times; made harder"
+  },
+  {
+   "run": "10 Chlus",
+   "way": 1421617523,
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own winter map with its list of pistes (www.ebenalp.ch/de/winterkarte, read 2026-12-28): the list prints 10 Chlus in black (colour 323430, the same as 7 Schneise), entry of 2026-12-25 06:59 UTC, unchanged when read on 2026-12-26, 27 and 28; red on 2026-12-15",
+   "date": "2026-12-28",
+   "method": "list, by number and name, read three times; made harder"
+  },
+  {
+   "run": "10 Chlus",
+   "way": 1421617524,
+   "from": 2,
+   "to": 3,
+   "source": "the resort's own winter map with its list of pistes (www.ebenalp.ch/de/winterkarte, read 2026-12-28): the list prints 10 Chlus in black (colour 323430, the same as 7 Schneise), entry of 2026-12-25 06:59 UTC, unchanged when read on 2026-12-26, 27 and 28; red on 2026-12-15",
+   "date": "2026-12-28",
+   "method": "list, by number and name, read three times; made harder"
   }
  ]
 }
