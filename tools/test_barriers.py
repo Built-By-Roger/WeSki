@@ -178,6 +178,22 @@ class Built(Invented or unittest.TestCase):
         self.assertNotIn("LOOK: a link of the config", said)
         self.assertTrue([e for e in R["graph"]["edges"] if e["k"] == "w" and e["len"] > 1500 and len(e["pts"]) == 8])
 
+    def test_a_walk_the_config_draws_replaces_the_one_through_the_lake(self):
+        """`walks`: over a bridge the source does not have. Its ends are tied by place: two lifts can carry one name."""
+        text = open(f"{self.tmp.name}/map.osm").read()
+        self.addCleanup(lambda: open(f"{self.tmp.name}/map.osm", "w").write(text))
+        with open(f"{self.tmp.name}/map.osm", "w") as f:
+            f.write(text.replace("Short Tow", "Long Chair"))
+        R, said = self.build(walks=[[self.at(4, 197), self.at(100, 150), self.at(100, 40), self.at(3, 2)]])
+        base = {e["a"] for e in R["graph"]["edges"] if e["k"] == "l"}
+        tied = [e for e in R["graph"]["edges"] if e["k"] == "w" and {e["a"], e["b"]} == base]
+        self.assertEqual([(len(e["pts"]), e["bi"], round(e["len"], -1)) for e in tied], [(8, True, 330)])
+        self.assertNotIn("LOOK", said)
+        run = self.build(walks=[[self.at(700, -710), self.at(700, -900), self.at(0, 0)]])[0]        # from the middle of a run
+        self.assertTrue([e for e in run["graph"]["edges"] if e["k"] == "w" and len(e["pts"]) == 6 and e["len"] > 1000])
+        with self.assertRaisesRegex(AssertionError, "walks: nothing within 25 m"):
+            self.build(walks=[[self.at(-1500, 900), self.at(0, 0)]])
+
 
 if __name__ == "__main__":
     unittest.main()

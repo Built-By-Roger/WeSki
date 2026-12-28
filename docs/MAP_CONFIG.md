@@ -92,6 +92,10 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
 - Config `links` take a third element `"hike"`: `["<lift> (top)", "trail:X", "hike"]` walks from the lift end to the
   top of X (both ways), for hike-to terrain (Keystone's bowls, Park City's Jupiter and Pinecone ridges, Whiteface's
   Slides). Directions show it as a walk. A fourth element, `[[lon, lat], ...]`, gives points in between: round a lake.
+- Config `walks`, a list of lines `[[[lon, lat], ...], ...]`, draws a walk by hand where OpenStreetMap has none, for example
+  over a road bridge between two lift bottoms (Galibier-Thabor, Arêches). Each end is tied to the lift end within 25 m of
+  it, else to the nearest run or path within 25 m. It replaces the straight join between the same two points. Say the
+  source and the date in `walks_note`.
 - `two_way_lifts` in a resort config marks a lift that carries skiers both ways (Zermatt's Rote Nase), by its
   name or its way number. Use the way number when the lift has no name of its own or shares it: "Lift" means every
   lift without a name (at Biwako Valley it opened two chairs for riding down). `isolated_lifts` takes numbers too. OpenStreetMap's
