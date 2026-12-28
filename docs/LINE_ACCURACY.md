@@ -33,6 +33,11 @@ Photo cells are cached in `$ALIGN_CACHE`.
   where our run does, or joins the same runs; (c) our line has no cut or track under it in either picture or on the
   photo; (d) the resort's own map does not speak against it (same side of the lift, same order of junctions) and no other
   shown run lies on that track; (e) the move is 100 m at most. Then the usual comparisons. First case: Nassfeld 78.
+- **A run drawn over a pond** (snowmaking ponds are often newer than the line and the laser pictures) is always looked at
+  against the resort's current map. With a written exception (map address, date and reason in the `why` of its `way_pts`
+  entry) it may be led round the shore, also over open ground and further than 100 m: at least about 10 m from the shore,
+  over no water, bank or building, on the side and to the join the resort's map shows. Afterwards no directions may cross
+  the pond. First case: Hahnenkamm 3c (2026-12-28).
 - Measured: OpenStreetMap runs at Stowe sit 2 to 11 m from the middle of their strip. A line moved 50 m comes back to
   within about 5 to 20 m; at 100 to 150 m in a dense trail network it can latch onto a neighbour.
 - Limits: above the treeline, on open bowls and in glades there is no strip, so nothing is checked there (reported as
