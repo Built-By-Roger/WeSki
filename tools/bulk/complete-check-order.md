@@ -16,11 +16,11 @@ No photo is asked for from a closed host. US and Swiss mountains wait until the 
 
 | Country | Aerial check recorded | Still open |
 | --- | --- | --- |
-| USA | 114 | 213 |
-| Switzerland | 8 | 83 |
+| USA | 117 | 216 |
+| Switzerland | 7 | 86 |
 | France | 27 | 76 |
 | Austria | 91: 89 by eye, 2 partly by eye | 13 |
-| Japan | 66, and 2 "edges only" | 63 |
+| Japan | 66, and 2 "edges only" | 69 |
 
 "Edges only": Madarao (`madarao-kogen-mountain`), **edges only, photo older than the runs** (`aerial-check-japan-1.md`). It is not counted as done: the middle waits for a newer photo. Pippu (`pippu-slopes-pippu-sukijo`), **edges only, photo older than the runs** (`aerial-check-japan-3.md`): the photo of its east half is older than the 6th lift and its runs.
 
@@ -28,7 +28,9 @@ No photo is asked for from a closed host. US and Swiss mountains wait until the 
 
 Japan, looked at by eye afterwards (2026-12-27): Niseko, Zao and Nozawa are among the 51, but their records showed only what the program had measured. Every run there has now been looked at (`aerial-check-japan-look.md`). Gala, Iwatake and Kamui, first seen mostly on overview squares, have been looked at run by run (`aerial-check-japan-2.md`). Group 6 so far: Katashina Kogen and Kawaba, and Geto again, whose whole map was moved (`aerial-check-japan-7.md`); Itoigawa and Kashimayari, and Yabuhara again (`aerial-check-japan-8.md`); Oze Tokura, Yuzawa Park and Takasu (`aerial-check-japan-9.md`); 2in1 Shirakaba, Hakuba 47, IOX-AROSA and Muikamachi Hakkaisan (`aerial-check-japan-10.md`); Palcall, Chateraise Koumi, Edelweiss and Hakusan Seymour (`aerial-check-japan-11.md`).
 
-The counts were read by a program from the checklist, the priority table and the freshness records; read a mountain's own row before you start on it. Left out: Tignes - Val d'Isère (another session has it) and 22 mountains from M to Z with no ratings file on main yet (another session is on them).
+**USA, Switzerland and Japan counted again on 2026-12-28**, from the 333, 93 and 137 mountains in `public/data/index.json`; the first count had missed some. Every open id stands at the end of this file. Recorded means: the freshness record has an aerial date, or the mountain's row says what the photo showed for its runs. A test of the whole map's offset alone is not enough (Saas-Fee, Boyne Mountain, Okemo, Butternut and Wildcat are open for that reason, among others). The American and Swiss records are older than the rule "every run with forest beside it by eye", so they are not "done" in that sense. Nine American ones (Attitash, Bolton Valley, Bretton Woods, Cannon, Hunter, Loon, Mohawk, Ragged, Whitecap) were made while the whole map stood beside its runs (`us-map-shifts.md`): look at those again first when photos are allowed.
+
+The other counts were read by a program from the checklist, the priority table and the freshness records; read a mountain's own row before you start on it. Left out: Tignes - Val d'Isère (another session has it) and 22 mountains from M to Z with no ratings file on main yet (another session is on them).
 
 ## France: "program only", to be looked at (2026-12-27)
 
@@ -107,11 +109,11 @@ After them, also done on 2026-12-27 with nothing moved: the runs of Courchevel -
 | 226 | Eldora (`eldora`) | USA | not done | waits: photo host closed to us |
 | 227 | Hakuba Happo One (`hakuba-happo-one`) | Japan | not done | done 2026-12-27, one run moved (`aerial-check-japan-1.md`) |
 | 228 | Katschberg-Aineck (`katschberg-aineck`) | Austria | not done | done 2026-12-27, nothing moved (`aerial-check-austria-1.md`) |
-| 231 | Seven Springs Mountain (`seven-springs-mountain`) | USA | not done | waits: photo host closed to us |
+| 231 | Seven Springs Mountain (`seven-springs-mountain`) | USA | runs compared by the program | recorded in the checklist; not looked at run by run |
 | 235 | Engelberg Titlis (`engelberg-titlis`) | Switzerland | not done | waits: photo host closed to us |
 | 241 | Timberline Lodge (`timberline-lodge`) | USA | not done | waits: photo host closed to us |
 | 257 | Mürren/Schilthorn (`murren-schilthorn`) | Switzerland | not done | waits: photo host closed to us |
-| 262 | Blue Mountain (`blue-mountain-pennsylvania`) | USA | shift only | waits: photo host closed to us |
+| 262 | Blue Mountain (`blue-mountain-pennsylvania`) | USA | runs compared by the program | recorded in the checklist; not looked at run by run |
 | 265 | Pizol (`pizol`) | Switzerland | not done | waits: photo host closed to us |
 | 267 | Schönried - Saanenmöser - Zweisimmen - St. Stephan (`schonried-saanenmoser-zweisimmen-st-step`) | Switzerland | not done | waits: photo host closed to us |
 | 269 | Cascade Mountain (`cascade-mountain`) | USA | not done | waits: photo host closed to us |
@@ -127,3 +129,98 @@ After them, also done on 2026-12-27 with nothing moved: the runs of Courchevel -
 | 286 | La Bresse - Hohneck (`la-bresse-hohneck`) | France | not done | done 2026-12-27, nothing moved (`aerial-check-france-2.md`) |
 | 287 | Sandia Peak (`sandia-peak`) | USA | not done | waits: photo host closed to us |
 | 288 | Superbagnères (`superbagneres`) | France | not done | done 2026-12-27, nothing moved (`aerial-check-france-2.md`) |
+
+## Every mountain still open (counted 2026-12-28)
+
+In the order runs + 3 x lifts, with the numbers of the index.
+
+### Japan: 69
+
+| Order | Mountain | Runs | Lifts |
+| --- | --- | --- | --- |
+| 1 | Hida Nagareha (`hida-nagareha`) | 5 | 6 |
+| 2 | YAMABOKU Wild Snow Park (`yamaboku-wild-snow-park`) | 13 | 3 |
+| 3 | Aizu Kogen Takahata (`aizu-kogen-takahata`) | 10 | 4 |
+| 4 | Hakuba Sanosaka Snow (`hakuba-sanosaka-snow`) | 10 | 4 |
+| 5 | Togari Onsen (`togari-onsen`) | 10 | 4 |
+| 6 | Kurumayama Kogen SKYPARK (`skypark-kurumayama-kogen-skypark`) | 7 | 5 |
+| 7 | Mount Racey (`mount-racey`) | 15 | 2 |
+| 8 | Asarigawa Onsen (`asarigawa-onsen`) | 9 | 4 |
+| 9 | Minakami Kogen (`minakami-kogen`) | 9 | 4 |
+| 10 | Miyagi Zao Shiroishi (`miyagi-zao-shiroishi`) | 9 | 4 |
+| 11 | Kitashiga Komaruyama Ski Resort (`kitashiga-komaruyama-kitashiga-komaruyam`) | 6 | 5 |
+| 12 | Okutadami Maruyama (`okutadami-maruyama`) | 6 | 5 |
+| 13 | Washigatake (`washigatake`) | 6 | 5 |
+| 14 | Jiigatake Snow (`jiigatake-snow`) | 5 | 5 |
+| 15 | NASPA Ski Garden (`naspa-garden-nasupa-suki-gaden`) | 2 | 6 |
+| 16 | Jeunesse Kurikoma (`jeunesse-kurikoma`) | 10 | 3 |
+| 17 | Megahiraonsen Megahira (`megahiraonsen-megahira`) | 10 | 3 |
+| 18 | Kuzuryu (`kuzuryu`) | 7 | 4 |
+| 19 | Norn Minakami (`norn-minakami`) | 7 | 4 |
+| 20 | SAM Hakusan Ichirino (`sam-hakusan-ichirino`) | 7 | 4 |
+| 21 | Takamine Mountain Park (`takamine-mountain-park`) | 7 | 4 |
+| 22 | Hachimantai Resort Shimokura Ski area (`hachimantai-shimokura`) | 9 | 3 |
+| 23 | Hachimantai Resort Panorama Ski Are (`hachimantai-panorama-are`) | 6 | 4 |
+| 24 | Miyagi Zao Shichikashuku (`miyagi-zao-shichikashuku`) | 6 | 4 |
+| 25 | Ojiro (`ojiro`) | 6 | 4 |
+| 26 | Tambara Ski Park (`tambara-park`) | 0 | 6 |
+| 27 | Tateyama Sanroku (`tateyama-sanroku`) | 0 | 6 |
+| 28 | Hakodate Nanae Snowpark (`hakodate-nanae-snowpark`) | 8 | 3 |
+| 29 | Hirugano Kogen (`hirugano-kogen`) | 8 | 3 |
+| 30 | Miyagi Zao Sumikawasu Snow Park (`miyagi-zao-sumikawasu-snow-park`) | 8 | 3 |
+| 31 | Sanlaiva (`sanlaiva`) | 8 | 3 |
+| 32 | Ani (Mt. Moriyoshi) (`ani-mt-moriyoshi`) | 5 | 4 |
+| 33 | Shiga Kogen Ichinose Family (`shiga-kogen-ichinose-family`) | 5 | 4 |
+| 34 | Tengendai Kogen (`tengendai-kogen`) | 5 | 4 |
+| 35 | Mt. T (`mt-t`) | 2 | 5 |
+| 36 | IIZUNA HIGASHI KOGEN RESORT (`iizuna-higashi-kogen`) | 7 | 3 |
+| 37 | Nayoro Piyashiri (`nayoro-piyashiri`) | 7 | 3 |
+| 38 | Kyowa Snow Park (`kyowa-snow-park`) | 9 | 2 |
+| 39 | Minenohara Kogen (`minenohara-kogen`) | 9 | 2 |
+| 40 | Aizukogen Nango (`aizukogen-nango`) | 6 | 3 |
+| 41 | Fu's snow area (`fu-s-snow`) | 6 | 3 |
+| 42 | Koide (`koide`) | 6 | 3 |
+| 43 | Amihari Onsen (`amihari-onsen`) | 0 | 5 |
+| 44 | Mizuho Highland (`mizuho-highland`) | 0 | 5 |
+| 45 | Okunakayamakogen (`okunakayamakogen`) | 0 | 5 |
+| 46 | Wakasa Hyonosen Ski Resort (`wakasa-hyonosen-wakasa-hyonosen-suki-ba`) | 0 | 5 |
+| 47 | Charmant Hiuchi Snow (`charmant-hiuchi-snow`) | 8 | 2 |
+| 48 | Adatara Kogen (`adatara-kogen`) | 5 | 3 |
+| 49 | Osa (`osa`) | 5 | 3 |
+| 50 | Shirakaba Kogen Kokusai Ski (`shirakaba-kogen-kokusai`) | 2 | 4 |
+| 51 | Shiga Kogen Nishidateyama (`shiga-kogen-nishidateyama`) | 4 | 3 |
+| 52 | Greenpia Onuma (`greenpia-onuma`) | 6 | 2 |
+| 53 | Minowa (`minowa`) | 6 | 2 |
+| 54 | Snowcruse ONZE (`snowcruse-onze`) | 6 | 2 |
+| 55 | Yawata Highland 191 (`191-yawata-highland-191`) | 0 | 4 |
+| 56 | Katashina Ogna Hotaka Snow (`katashina-ogna-hotaka-snow`) | 0 | 4 |
+| 57 | Shinshu-Matsumoto Nomugitoge (`shinshu-matsumoto-nomugitoge`) | 0 | 4 |
+| 58 | Fukui Izumi (`fukui-izumi`) | 5 | 2 |
+| 59 | Minami Furano (`minami-furano`) | 5 | 2 |
+| 60 | New Greenpia Tsunan (`new-greenpia-tsunan`) | 5 | 2 |
+| 61 | Shiga Kogen Terakoya (`shiga-kogen-terakoya`) | 4 | 2 |
+| 62 | Imajo 365 (`365-imajo-365`) | 3 | 2 |
+| 63 | Owani Onsen Ski Resort International Area (`owani-onsen-international`) | 0 | 3 |
+| 64 | Shirakabako Royal Hill (`shirakabako-royal-hill`) | 0 | 3 |
+| 65 | WINGHILLS Shiratori (`winghills-shiratori`) | 0 | 3 |
+
+Left out for now, at the very end (closed; the owner decides whether they stay in the app):
+
+| Order | Mountain | Runs | Lifts |
+| --- | --- | --- | --- |
+| 66 | Grand Sunpia Inawashiro (`grand-sunpia-inawashiro`) | 10 | 4 |
+| 67 | Geihoku Kokusai (`geihoku-kokusai`) | 0 | 6 |
+| 68 | Hida Funayama Snow Resort Arkopia (`hida-funayama-snow-arkopia`) | 0 | 4 |
+| 69 | Echo Valley (`echo-valley-nagano-prefecture`) | 0 | 7 |
+
+### USA: 216
+
+All wait: photo host closed to us.
+
+`wolf-creek`, `okemo`, `powder-mountain`, `mt-hood-meadows`, `whitefish-mountain`, `northstar-at-tahoe`, `aspen-mountain`, `sugar-bowl`, `aspen-highlands`, `kirkwood-mountain`, `lost-trail`, `boyne-mountain`, `white-pass`, `eldora`, `timberline-lodge`, `cascade-mountain`, `granite-peak`, `mission-ridge`, `crystal-mountain-michigan`, `montana-snowbowl`, `red-lodge-mountain`, `welch-village`, `cooper`, `sandia-peak`, `boyne-highlands`, `nub-s-nob`, `snow-summit`, `arizona-snowbowl`, `china-peak-mountain`, `big-powderhorn-mountain`, `apache`, `mountain-high`, `pats-peak`, `wisp`, `catamount`, `mount-ashland`, `alpine-valley-wisconsin`, `mt-baker`, `beaver-mountain`, `tenney-mountain`, `powderhorn`, `kelly-canyon`, `wildcat-mountain`, `wilmot-mountain`, `berkshire-east`, `pajarito-mountain`, `pebble-creek`, `schuss-mountain`, `deer-mountain-village`, `giants-ridge`, `mt-holly-snowboard`, `bear-mountain`, `hoodoo`, `sipapu-and-summer`, `snow-king-mountain`, `snow-valley-mountain`, `mt-brighton`, `canaan-valley-west-virginia-231b2f`, `peek-n-peak`, `shawnee-mountain`, `winterplace`, `trollhaugen`, `cherry-peak`, `nashoba-valley`, `buck-hill`, `elk-mountain`, `hidden-valley-pennsylvania`, `wintergreen`, `brule`, `jackson-creek-summit`, `june-mountain`, `nordic-valley-wolf-mountain`, `snowy-range`, `swain-snowboard`, `antelope-butte`, `pine-knob-snowboard`, `timber-ridge`, `alpental`, `bluewood`, `eaglecrest`, `massanutten`, `willamette-pass`, `bittersweet`, `boreal-mountain`, `butternut`, `diamond-peak`, `mad-river-mountain`, `snow-ridge`, `teton-pass`, `mount-kato`, `pine-mountain-hill`, `showdown`, `whaleback-mountain`, `whitetail`, `blue-knob`, `wild-mountain`, `chestnut-mountain`, `devil-s-head`, `liberty-mountain`, `roundtop-mountain`, `bradford`, `christie-mountain`, `jack-frost-mountain`, `pomerelle-mountain`, `sugar-mountain`, `caberfae-peaks`, `mont-ripley`, `crotched-mountain-ride`, `montage-mountain`, `alpine-valley-michigan`, `mt-baldy`, `bear-creek-mountain-slopes`, `labrador-mountain`, `sunburst`, `sundown-mountain`, `hidden-valley-missouri`, `spirit-mountain`, `sun-valley-dollar-mountain`, `the-mountain-top-at-grand-geneva-spa`, `brandywine`, `buena-vista`, `holiday-mountain-new-york`, `hyland-hills`, `nordic-mountain`, `snow-trails`, `song-mountain`, `timberline-mountain`, `big-bear`, `mccauley-mountain`, `pine-creek`, `sky-tavern`, `steeplechase-snowboard`, `thunder-ridge`, `white-pine`, `big-boulder`, `blacktail-mountain`, `mt-la-crosse`, `royal-mountain`, `soda-springs`, `treetops-sylvan`, `tyrol-basin-and-snowboard`, `beech-mountain`, `campgaw-mountain`, `hatley-pointe`, `king-pine`, `norway-mountain`, `paoli-peaks`, `ski-sundown`, `tahoe-donner-downhill`, `black-river-basin`, `cannonsburg`, `detroit-mountain`, `lost-valley`, `powder-ridge-minnesota`, `bruce-mound-winter-sports`, `huff-hills`, `mount-lemmon-valley`, `mount-peter`, `snow-creek`, `porcupine-mountains-winter-sports-comple`, `andes-tower-hills`, `appalachian-mountain`, `boston-mills`, `saskadena-six`, `swiss-valley-lodge`, `veterans-memorial`, `woods-valley`, `arctic-valley`, `brantling-slopes`, `bryce`, `hickory-center`, `laurel-mountain`, `tussey-mountain`, `willard-mountain`, `bald-mountain`, `cockaigne`, `granite-gorge`, `howelson-hill`, `mount-pleasant-of-edinboro`, `mulligan-s-hollow`, `the-homestead`, `titcomb-mountain`, `badger-pass`, `blue-hills`, `alpine-valley-ohio`, `crystal-ridge-rock-snowpark`, `paul-bunyan`, `coffee-mill`, `hillberg`, `loup-loup-bowl`, `maple-ridge`, `mcintyre`, `northeast-slopes`, `sawmill-family`, `snowland`, `mount-gull`, `spring-mountain`, `quechee`, `utah-olympic-park`, `ward`, `yawgoo-valley`, `echo-valley-washington`, `loveland-valley`, `mont-du-lac`, `mount-zion`, `snow-snake`, `spruce-mountain-slope`, `woodward`, `christmas-mountain`, `dry-hill`, `hilltop`, `ausblick-hill`, `little-hill`, `rotarun`, `victor-constant`, `fox-hill`
+
+### Switzerland: 86
+
+All wait: photo host closed to us.
+
+`arosa-lenzerheide`, `saas-fee`, `saint-luc-chandolin`, `engelberg-titlis`, `murren-schilthorn`, `pizol`, `schonried-saanenmoser-zweisimmen-st-step`, `anzere`, `corvatsch-furtschellas`, `grindelwald-first`, `sorenberg`, `scuol-motta-naluns`, `jakobshorn`, `bergbahnen-disentis`, `grachen`, `savognin`, `meiringen-hasliberg`, `elsigenalp`, `burchen-torbel`, `vercorin`, `madrisa`, `stoos`, `gstaad-saanen-rougemont`, `betelberg`, `leukerbad-torrent`, `airolo-pescium`, `wildhaus`, `elm`, `ovronnaz`, `bugnenets-savagnieres`, `leysin`, `rinerhorn`, `arolla`, `grusch-danusa`, `splugen-tambo`, `les-paccots`, `brunni-holzegg-rotenflue`, `zuoz`, `saas-grund`, `tschiertschen`, `confin-san-bernardino`, `les-pleiades`, `nara`, `ebenalp-horn`, `bellwald`, `jaun-gastlosen-bergbahnen`, `nax-mont-noble`, `saas-almagell-furggstalden-heidbodme`, `la-berra`, `la-fouly`, `schwarzsee`, `visperterminen`, `cari`, `hochwang`, `jeizinen`, `wispile-gstaad`, `axalp`, `les-marecottes`, `vicheres-bavon`, `wiriehorn`, `wolzenalp`, `adelboden-tschentenalp`, `rosswald`, `saint-cergue`, `brunni-haggenegg`, `charmey`, `kandersteg`, `vals`, `la-forclaz`, `oberholz-farner`, `san-bernadino-pian-cales`, `skilift-oberiberg`, `marbachegg`, `rothwald`, `aeschiallmend`, `gantrisch-gurnigel`, `kiental`, `hohwald-beatenberg`, `amden-arvenbuel`, `avers`, `degersheim`, `fideriser-heuberge`, `rathvel`, `saint-george`, `jaunpass`, `sarn-heinzenberg`
