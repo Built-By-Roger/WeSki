@@ -104,8 +104,9 @@ trips, with today's directions and those of release 1.3.0.
 
 ## Runs over water
 
-46 shown runs at 36 maps lie over flat water for 20 m or more. Only one was moved: at Solitude the resort's map draws the lake
+46 shown runs at 36 maps lie over flat water for 20 m or more. Three were moved. At Solitude the resort's map draws the lake
 at the foot of Highway to Heaven, and our hand-drawn line cut 74 m across its west end. It now goes round, at least 10 m off the
-shore. The run is 3 m longer and just as steep (36.6 degrees over 30 m), and no trip changes. The others stay as they are,
+shore. The run is 3 m longer and just as steep (36.6 degrees over 30 m), and no trip changes. At Mammoth our own lines of Ricardo
+Bluffs and Walter's ran into the reservoir at McCoy Station (row 1556). The others stay as they are,
 because the resorts' maps do not show which way round the water the run goes, or because the run crosses the ice with a lift
 (Melchsee-Frutt): rows 1554 to 1560 of `rebuild-queue.md`.
