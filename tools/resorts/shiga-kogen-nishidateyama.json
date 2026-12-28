@@ -28,6 +28,42 @@
   "skimap": "1654",
   "web": "https://www.shigakogen.co.jp/highlight/nishitateyama"
  },
+ "way_pts": {
+  "164256397": {
+   "pts": [
+    [138.504447, 36.731602],
+    [138.503811, 36.731813],
+    [138.503724, 36.731847],
+    [138.503537, 36.731945],
+    [138.503204, 36.732204],
+    [138.502868, 36.732558],
+    [138.502638, 36.732733],
+    [138.502186, 36.73321],
+    [138.502072, 36.733271],
+    [138.50168, 36.733272],
+    [138.501401, 36.733248],
+    [138.501212, 36.733199],
+    [138.501069, 36.733124],
+    [138.501018, 36.732988],
+    [138.500934, 36.732472],
+    [138.500986, 36.732248],
+    [138.501128, 36.731998],
+    [138.501157, 36.731801],
+    [138.501129, 36.731638],
+    [138.50101, 36.731311],
+    [138.500897, 36.731044],
+    [138.500844, 36.73096],
+    [138.500691, 36.730538],
+    [138.500581, 36.730354],
+    [138.500544, 36.730293],
+    [138.500402, 36.730152],
+    [138.500358, 36.730086],
+    [138.500021, 36.729786]
+   ],
+   "len": 824,
+   "why": "Moved onto its forest road on the GSI photo of 2022 (hand check, 2026-12-28): the old smooth line lay up to 20 m inside the wood beside the clear cut at the top bend and 11 to 15 m west of the forest road on the way down. Photo score 0.25 before, 0.28 after (the lower road lies in tree shade, which the score cannot see); steepest 30 m 16.0 degrees before, 15.8 after, no climb. Narrow forest track. Written exception of 2026-12-28."
+  }
+ },
  "area_name": "志賀高原 西館山スキー場",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",
