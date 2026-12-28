@@ -106,6 +106,12 @@ climbs more. When no route keeps within the limit (hike-to terrain, a lodge up a
 the routes that climb least, so one unavoidable walk never opens the way to more climbing elsewhere; the steps show
 the climb.
 
+**Riding down or skiing (#803).** A route that rides a gondola or cable car down (one the config or OpenStreetMap
+marks as also carrying people down, #801) is swapped for a way on snow when that way is at most five minutes slower
+(`RIDE_DOWN_SAVE`), has no more ground above the skier's limit, nothing of a harder kind and no more climbing
+(`Router._onSnow`). A skier who can ski down at their level skis; a beginner with no way down at their level keeps the
+ride. Someone already riding the lift down is not sent off it. Lift steps ridden down carry `down`.
+
 In the steps list, pieces in a row with the same name are one step only while they have the same colour and count as
 the same level; a harder piece is its own step, so its "above your limit" warning and colour are never folded into an
 easier one, and a step above the limit is never dropped as too short. A route that ends on a place whose easiest way on
