@@ -91,7 +91,7 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
 
 - Config `links` take a third element `"hike"`: `["<lift> (top)", "trail:X", "hike"]` walks from the lift end to the
   top of X (both ways), for hike-to terrain (Keystone's bowls, Park City's Jupiter and Pinecone ridges, Whiteface's
-  Slides). Directions show it as a walk.
+  Slides). Directions show it as a walk. A fourth element, `[[lon, lat], ...]`, gives points in between: round a lake.
 - `two_way_lifts` in a resort config marks a lift that carries skiers both ways (Zermatt's Rote Nase), by its
   name or its way number. Use the way number when the lift has no name of its own or shares it: "Lift" means every
   lift without a name (at Biwako Valley it opened two chairs for riding down). `isolated_lifts` takes numbers too. OpenStreetMap's
@@ -166,9 +166,10 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   `tests/fixtures/connections/<id>.json`.
 - **Straight joins over water, a railway or a cliff.** `tools/build_data.py` asks `tools/barriers.py` before it ties a place,
   a lift station or a loose run end to something with a straight line. A place gets the nearest path or run on
-  its own side that leads to a lift (160 m), or none: then directions say there is no way. A join that is the only way from one lift to another stays, and the
-  build prints `LOOK: the only way between two lifts leads through ...`; so does a `links` line of the config that crosses
-  one. Look at the map there: draw the bridge or tunnel people use, or take the join out. What counts comes from the
+  its own side that leads to a lift (160 m), or none: then directions say there is no way. A join between lifts and runs goes
+  along a mapped path where one leads there (over its bridge, round the lake) and is at most twice as long; without one it is
+  left out. A join that is the only way from one lift to another stays, and the build prints `LOOK: the only way between two
+  lifts leads through ...`; so does a `links` line of the config that crosses one. Look at the map there: draw the bridge or tunnel people use, or take the join out. What counts comes from the
   extract (streams, tunnels and railway bridges do not); an extract without any water is checked against ESA WorldCover.
 - `python3 tools/check_water.py <id>` lays the made-up joins and the shown runs of a built map over WorldCover's open water
   (10 m, 2021) and lists what lies over it. It changes nothing. It misses ponds dug after 2021 and most rivers narrower

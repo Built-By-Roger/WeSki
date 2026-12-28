@@ -76,6 +76,43 @@ class OnlyWay(unittest.TestCase):
         self.assertEqual(barriers.only_way(self.LIFT + [spare], [only]), [])
 
 
+@unittest.skipUnless(barriers, "shapely is needed")
+class ByThePath(unittest.TestCase):
+    """A lake between 40 and 60; the mapped path goes round it."""
+    def setUp(self):
+        self.pts = [(0, 50), (100, 50), (10, 40), (90, 40)]
+        self.link = {"a": 0, "b": 1, "k": "x", "r": -1, "bi": False, "len": 100, "pts": [0, 50, 100, 50]}
+        self.path = {"a": 2, "b": 3, "k": "w", "r": -1, "bi": True, "len": 130, "pts": [10, 40, 10, -5, 90, -5, 90, 40]}
+        self.dry = barriers.Barriers(*ways(({"natural": "water"}, SQUARE))).between
+
+    def by_path(self, path):
+        edges = [path]
+        return barriers.by_a_path(self.link, edges, [path], self.pts, lambda p: self.pts.append(p) or len(self.pts) - 1, self.dry), edges
+
+    def test_the_link_follows_the_path_round_the_lake(self):
+        length, edges = self.by_path(self.path)
+        self.assertAlmostEqual(length, 170 + 2 * 14.14, delta=0.1)
+        ours = [e for e in edges if e["k"] == "x"]
+        self.assertEqual(([e["bi"] for e in ours], ours[0]["a"], ours[-1]["b"]), ([False, False], 0, 1))
+        self.assertFalse([e for e in ours if self.dry(e["pts"][:2], e["pts"][2:])])
+        out, seen = {}, {0}
+        for e in edges:
+            out.setdefault(e["a"], []).append(e["b"])
+            if e["bi"]:
+                out.setdefault(e["b"], []).append(e["a"])
+        for _ in range(9):
+            seen |= {n for a in seen for n in out.get(a, ())}
+        self.assertIn(1, seen, "the way leads all the way through")
+
+    def test_a_path_more_than_twice_as_long_is_no_replacement(self):
+        far = dict(self.path, pts=[10, 40, 10, -100, 90, -100, 90, 40])
+        self.assertEqual(self.by_path(far), (None, [far]))
+
+    def test_a_path_that_stops_at_the_water_is_none(self):
+        stop = dict(self.path, pts=[10, 40, 10, 20, 30, 20])
+        self.assertEqual(self.by_path(stop), (None, [stop]))
+
+
 @unittest.skipUnless(build_data, "numpy, rasterio, shapely and pyproj are needed")
 class Built(Invented or unittest.TestCase):
     """The invented hill with a hotel behind a river, and two lifts at a lake."""
@@ -85,6 +122,7 @@ class Built(Invented or unittest.TestCase):
     EXTRA = [({"waterway": "river"}, [(-60, -900), (-60, 600)]), ({"highway": "path"}, [(-190, 150), (-190, 300)]),
              ({"highway": "path"}, [(-240, 150), (-240, 300), (-240, 700), (100, 700), (400, 300)]),
              ({"natural": "water"}, [(-30, 60), (60, 60), (60, 140), (-30, 140), (-30, 60)]),
+             ({"natural": "water"}, [(700, 80), (800, 80), (800, 130), (700, 130), (700, 80)]),
              ({"tourism": "hotel", "building": "hotel", "name": "River Inn"}, [(-90, 200), (-80, 200), (-80, 210), (-90, 210), (-90, 200)]),
              ({"tourism": "hotel", "building": "hotel", "name": "Island Inn"}, [(-90, -20), (-80, -20), (-80, -10), (-90, -10), (-90, -20)])]
 
@@ -130,6 +168,15 @@ class Built(Invented or unittest.TestCase):
         self.assertEqual(len(tied(R)), 0)
         self.assertIn("LOOK: a link of the config leads through a water", said)
         self.assertIn("joins left out: they lead through", said)
+
+    def test_a_hike_goes_round_the_lake_when_the_config_says_how(self):
+        tow = next(p["name"] for p in self.build()[0]["pois"] if p["kind"] == "lift" and "Tow" in p["name"])
+        walk = [tow, "trail:Front Side", "hike"]
+        _, said = self.build(links=[walk])
+        self.assertIn("LOOK: a link of the config leads through a water", said)
+        R, said = self.build(links=[[*walk, [self.at(690, 200), self.at(850, 200)]]])
+        self.assertNotIn("LOOK: a link of the config", said)
+        self.assertTrue([e for e in R["graph"]["edges"] if e["k"] == "w" and e["len"] > 1500 and len(e["pts"]) == 8])
 
 
 if __name__ == "__main__":

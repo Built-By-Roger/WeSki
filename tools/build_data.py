@@ -1071,8 +1071,9 @@ def main():
         return T["name"] == ref or (ref.startswith("#") and T.get("osm") is not None and str(T["osm"]) == ref[1:])
 
     ends = {P["name"]: P for P in pois if P["kind"] in ("lift", "lifttop")}
+    via = {}
     for a_name, b_name, *how in cfg.get("links", []):
-        if how == ["hike"]:
+        if how[:1] == ["hike"]:
             # hike-to terrain: walk from a lift end (or a run's top) to where a run starts, e.g. a bowl
             # reached on foot along a ridge. Directions show it as a walk, in both directions.
             cb = [w for w in gw if w["k"] == "p" and run_is(w, b_name[6:])]
@@ -1088,6 +1089,9 @@ def main():
             top = wb["line"].coords[0][:2]
             start = cut(wa, top) if wa else A["n"]
             links.append((start, cut(wb, top), "w", True))
+            if len(how) > 1:      # points in between: round a lake
+                e_n = [tf.transform(lon, lat) for lon, lat in how[1]]
+                via[links[-1][:2]] = [(e - x0, n - y0) for e, n in e_n]
             continue
         if a_name.startswith("trail:") and a_name.endswith(" (bottom)"):
             # a run whose bottom stops short of the run or lift base it flows into: from A's lowest end
@@ -1167,23 +1171,32 @@ def main():
         pa, pb = G.pts[a], G.pts[b_]
         return {"a": a, "b": b_, "k": k, "r": -1, "len": round(max(math.dist(pa, pb), 1), 1), "bi": bi, "pts": flat([pa, pb])}
 
+    mapped = [e for e in edges if e["k"] == "w"]
     for a, b_, k, bi in links:
         if a == b_ or (a, b_) in seen_l or (bi and (b_, a) in seen_l):
             continue
         seen_l.add((a, b_))
-        edges.append(link_edge(a, b_, k, bi))
-        if what := bar.between(G.pts[a], G.pts[b_]):
+        way = [G.pts[a], *via.get((a, b_), []), G.pts[b_]]
+        edges.append(dict(link_edge(a, b_, k, bi), len=round(max(LineString(way).length, 1), 1), pts=flat(way)))
+        if what := next(filter(None, (bar.between(p, q) for p, q in zip(way, way[1:]))), None):
             print(f"LOOK: a link of the config leads through a {what}: {link_text(a, b_)}")
 
+    # A join through water, over a railway or a cliff goes along a mapped path when one leads there: over its bridge, round the lake
+    cand, by_path = {}, 0
+    for a, b_, k, bi, what in over:
+        if a != b_ and (a, b_) not in cand and not (bi and (b_, a) in cand):
+            e = link_edge(a, b_, k, bi)
+            if barriers.by_a_path(e, edges, mapped, G.pts, lambda p: G.node(p, merge=False), bar.between):
+                by_path += 1
+            else:
+                cand[a, b_] = (e, what)
+    if by_path:
+        print(f"joins led along a mapped path instead of through water, over a railway or a cliff: {by_path}")
     join_cut_off(G, edges, trails, elev, bar.between)
     if cfg.get("auto"):
         join_dead_ends(G, edges, trails, elev, bar.between)
     # Joins through water, over a railway or a cliff are left out, but not the only way from one lift to another: that one
     # needs a person's look (a bridge the source does not have, or a tunnel), so it stays and is printed.
-    cand = {}
-    for a, b_, k, bi, what in over:
-        if a != b_ and (a, b_) not in cand and not (bi and (b_, a) in cand):
-            cand[a, b_] = (link_edge(a, b_, k, bi), what)
     back = barriers.only_way(edges, [e for e, _ in cand.values()])
     edges += back
     if len(cand) > len(back):
