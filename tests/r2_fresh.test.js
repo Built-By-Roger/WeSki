@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { pullReason, shouldPull, savedState, staleFolders, groupById } from '../tools/r2_fresh.mjs';
+import { pullReason, shouldPull, savedState, staleFolders, groupById, olderThanLive } from '../tools/r2_fresh.mjs';
 
 const r2 = { 'data/a/resort.json': 'e1', 'data/a/terrain.bin': 'e2' };
 const local = { 'resort.json': 'm1', 'terrain.bin': 'm2' };
@@ -53,4 +53,12 @@ describe('maps kept between CI runs are downloaded again when R2 changed (#321)'
   it('groups one bucket listing by resort', () => {
     expect(groupById({ ...r2, 'data/b/resort.json': 'e4' })).toEqual({ a: r2, b: { 'data/b/resort.json': 'e4' } });
   });
+});
+
+describe('olderThanLive', () => {
+  const r2 = { 'data/a/resort.json': 'e1' };
+  it('a map changed here on top of the live map is not older', () => expect(olderThanLive({ r2, local: {} }, r2)).toBe(false));
+  it('a map changed here while the live map changed too is older', () => expect(olderThanLive({ r2, local: {} }, { 'data/a/resort.json': 'e2' })).toBe(true));
+  it('a map with no record of its download may be older', () => expect(olderThanLive(null, r2)).toBe(true));
+  it('a map built here that is not live yet is not older', () => expect(olderThanLive(null, {})).toBe(false));
 });

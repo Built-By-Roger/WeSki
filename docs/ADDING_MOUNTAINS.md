@@ -310,7 +310,9 @@ stays in git because the unit tests load it. No other map folder is in git (2026
   map file request counts as a Worker request: 100,000 a day free, about 25,000 mountain opens). Graph files keep
   the pass check. `index.json` and the globe stay in git.
 - `node tools/maps_r2.mjs pull --all` **at the start of any session that builds or tests maps**: nothing outside the
-  repository survives a session, so the folders are not on disk until pulled (about half a minute). `push <id...>`
+  repository survives a session, so the folders are not on disk until pulled (about half a minute). It never replaces a map
+  changed on this machine; when the live one has changed since, it ends with a WARNING and an error code: pull that id by
+  name before you check it or make a copy from it. `push <id...>`
   uploads (only files whose content changed), lists the id in r2.json and keeps the folder out of git;
   `pipeline.py --r2` does both (and nothing goes to R2 without `--r2`, not even for a mountain already listed: R2 is
   what the live app reads, so a trial rebuild is shown on the preview with `tools/preview/deploy.mjs` and pushed once
