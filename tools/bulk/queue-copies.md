@@ -21,3 +21,25 @@ A made-up join over ground that steep does not count as a way "before", so this 
 `check_lost_runs`: 0 lost. tests/resorts, tests/connections and tests/run-ends pass. `check_water.py`: nothing over water that was not there before.
 
 **Not checked:** the maps of Alta and Snowbird could not be opened again (the picture hosts do not let us read them), so rows 455 and 718 rest on the readings of 2026-12-23 and 2026-12-24. Park City, Crystal Mountain and Breckenridge are closed to us. Nothing was tried on a real phone.
+
+## Group 2 (2026-12-28): Mammoth, Big Sky, Wolf Creek, Aspen Snowmass, Crested Butte and others
+
+| Mountain | Live before | Copy | Rows done | Rows still open |
+| --- | --- | --- | --- | --- |
+| Mammoth Mountain (`mammoth`) | d2b8ddcd7f7f | 449bf38b66b4 | 284, 428 (428 was right already) | 695 |
+| Big Sky (`big-sky`) | 6da113f9fc8f | b34af82cdc18 | 313 | 281, 307, 706 |
+| Wolf Creek (`wolf-creek`) | 6846e4b4daa5 | a7c944538714 | 463 in part (Boundary Bowl was right already) | 340, 463, 464 |
+| Aspen Snowmass (`aspen-snowmass`) | 50fdbc5f74b1 | none | 689 (was right already) | none looked at |
+| Crested Butte (`crested-butte-mountain`) | 444dccac439c | none | none | 324 to 330 |
+| Heavenly, Fernie, Kicking Horse | not changed | none | none | 684, 692, 697 |
+
+- **Mammoth:** Ralphie's ends on Broadway instead of running 58 m past it.
+- **Big Sky:** Mr. Ed is drawn on to the green run it ends at (30 m, level). The directions had the piece already.
+- **Wolf Creek:** the way from the Alberta Lift to Knife Ridge is the Knife Ridge Staircase, by The Notch (61 m, up 18 m, then 63 m, up 7 m; at most 22 degrees). The made-up walk up the face of Staircase Glades (58 m, 36 degrees) is out. The resort's 2026 trail map prints the name and a gate at the lift top but no line, so the place is read from the map. The chutes along the ridge take 25 to 33 m of climb instead of 43 to 51.
+
+**Trips**, both kinds, all four levels, today's directions and v.1.3.0: 0 lost, 0 more than 5 minutes longer on all three copies. Big Sky (12,640) and Wolf Creek (924): none on harder ground.
+Mammoth (6,160): 25 green trips, all from the bottom of Chair 23, have more blue ground, at most 153 m by today's directions and 273 m by v.1.3.0, none on black. The piece past Broadway was a stepping stone to cut across beside Broadway; now the trip stays on Broadway, which is blue. The two looked at are 26 and 110 seconds shorter. Accepted by the controller.
+
+`check_lost_runs`: 0 lost. tests/resorts, tests/connections and tests/run-ends pass.
+
+**Not checked:** Wolf Creek's pages. The site did not answer, then gave a web page instead of robots.txt, so nothing there says yet that people walk along the ridge to Horseshoe Bowl (row 464). The maps of Heavenly, Crested Butte and Big Sky are closed to us. Nothing was tried on a real phone.
