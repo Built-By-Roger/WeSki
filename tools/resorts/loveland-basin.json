@@ -66,9 +66,14 @@
    "Lift 9 (top)",
    "trail:Rock Chutes",
    "hike"
+  ],
+  [
+   "trail:#208428065",
+   "trail:#208428070",
+   "hike"
   ]
  ],
- "links_notes": "Ridge terrain along the Continental Divide (2025 trail map, skimap.org 35275): reached from the top of Lift 9 along the ridge through closure gates 1S-5S (Super Bowl, Wild Child, Porcupine Saddle) and 1N-5N (Velvet Hammer, Field of Dreams, Marmot, Rock Chutes; also served by the Ridge snowcat). Drawn as walks from the Lift 9 top.",
+ "links_notes": "Ridge terrain along the Continental Divide (2025 trail map, skimap.org 35275): reached from the top of Lift 9 along the ridge through closure gates 1S-5S (Super Bowl, Wild Child, Porcupine Saddle) and 1N-5N (Velvet Hammer, Field of Dreams, Marmot, Rock Chutes; also served by the Ridge snowcat). Drawn as walks from the Lift 9 top. The two parts of The Face (208428065, 208428070) lie on both sides of Interstate 70. They are joined on purpose, as a walk of 63 m: the resort's 2025-26 trail map prints \"Walking tunnel to Base Area\" there, with an arrow to the base (https://skiloveland.com/wp-content/uploads/2025/10/TrailMap-96x48_page-0001.jpg, read 2026-12-28 05:37 UTC). Nobody crosses the motorway; do not take the join out.",
  "way_tags": {
   "17024021": {
    "aerialway:duration": "2.39"

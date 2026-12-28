@@ -43,3 +43,7 @@ The line check refuses both lines at Mt. T (the score falls, or rises by less th
 - **Mt. T:** 180888349, 503094305 and 503094303 lie on open ground, where the photo shows no lane to follow.
 - **Tengendai Kogen:** コブ・新雪バーン (481413700) has no clear cut of its own on the photo. It stays as drawn.
 - **Sanlaiva and Ichinose Family:** nothing.
+
+## Correction: the enlarged pictures
+
+The enlarged pictures of this record drew our lines some metres beside their true place on the photo. The squares and the run and lift sheets were right. All lines moved here were looked at again and lie on their lanes. Sizes and results: `aerial-check-japan-recheck.md`.

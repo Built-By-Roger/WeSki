@@ -41,3 +41,7 @@ The line check refuses two lines: 627382999 at Tateyama (the score does not rise
 
 - **Hakodate Nanae:** the link 506239100 and the lower part of 506239105 follow only a faint path.
 - **Tambara and Hirugano Kogen:** nothing.
+
+## Correction: the enlarged pictures
+
+The enlarged pictures of this record drew our lines some metres beside their true place on the photo. The squares and the run and lift sheets were right. All lines moved here were looked at again and lie on their lanes. Sizes and results: `aerial-check-japan-recheck.md`.

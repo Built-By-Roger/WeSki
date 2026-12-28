@@ -29,6 +29,7 @@ from pyproj import Transformer
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import substring
 
+import barriers
 import loose_start
 import not_places
 import official_ratings
@@ -406,6 +407,8 @@ def main():
     clon = np.linalg.lstsq(B, dlon, rcond=None)[0]
     clat = np.linalg.lstsq(B, dlat, rcond=None)[0]
     err_i = max(np.abs(B @ clon - dlon).max(), np.abs(B @ clat - dlat).max()) * 111000
+    proj = {"lon0": lon_c, "lat0": lat_c, "cx": list(cx), "cy": list(cy),
+            "xm": W / 2, "ym": H / 2, "clon": list(clon), "clat": list(clat)}
     print(f"grid {nx}x{ny} cell {CELL} m, {W:.0f}x{H:.0f} m, z {h.min():.0f}..{h.max():.0f}; proj fit err {err_f:.4f} m / {err_i:.4f} m")
 
     # ---- trails
@@ -974,6 +977,32 @@ def main():
                 edges[-1]["off"] = True   # it ends where skiers get off partway
     # POIs join the network through a short walk
     all_lines = [(w, w["line"]) for w in gw if w["k"] != "l"]
+    bar = barriers.Barriers(ways, {i: (e - x0, n - y0) for i, (e, n) in nodes.items()},
+                            [({t.get("k"): t.get("v") for t in rel.findall("tag")},
+                              [m.get("ref") for m in rel.findall("member") if m.get("type") == "way"]) for rel in root.findall("relation")],
+                            lambda: land_cover_water(proj, W, H))
+    moved, alone, joined = [], [], None
+
+    def lead_on():
+        """The lines joined to a lift one way or another, without the joins that lie over water."""
+        near = defaultdict(set)
+        for w in gw:
+            ns = [n for _, n in w["cuts"]]
+            for a, b_ in zip(ns, ns[1:]):
+                near[a].add(b_)
+                near[b_].add(a)
+        for a, b_, *_ in links:
+            if not bar.between(G.pts[a], G.pts[b_]):
+                near[a].add(b_)
+                near[b_].add(a)
+        seen = {n for w in ls for _, n in w["cuts"]}
+        todo = list(seen)
+        while todo:
+            new = near[todo.pop()] - seen
+            seen |= new
+            todo += new
+        return [any(n in seen for _, n in w["cuts"]) for w, _ in all_lines]
+
     # lift ends first: they are the lift's own graph nodes, and a marker mapped on the same
     # spot must not take that node from them
     for P in pois:
@@ -983,13 +1012,32 @@ def main():
         pt = (P["x"], P["y"])
         if P["kind"] in ("lift", "lifttop"):
             continue
-        w, line = min(all_lines, key=lambda wl: wl[1].distance(Point(pt)))
-        if line.distance(Point(pt)) > 160:
+        near = sorted(((line.distance(Point(pt)), i) for i, (_, line) in enumerate(all_lines)))
+        near = [i for d, i in near if d <= 160]
+        if not near:
             P["n"] = -1
             continue
         pn = G.node(pt, merge=False)
         P["n"] = pn
-        links.append((pn, cut(w, pt), "w", True))
+        # The nearest line, unless it is on the other bank: then the nearest one on this bank that leads to a lift. With none
+        # the place keeps a point nothing leads to, and directions say there is no way: without a point the app starts from
+        # its position and walks straight through the river.
+        for i in near:
+            line = all_lines[i][1]
+            if i != near[0]:
+                joined = joined or lead_on()
+                if not joined[i]:
+                    continue
+            if not bar.between(pt, line.interpolate(line.project(Point(pt))).coords[0]):
+                links.append((pn, cut(all_lines[i][0], pt), "w", True))
+                if i != near[0]:
+                    moved.append(P["name"])
+                break
+        else:
+            alone.append(P["name"])
+    if moved or alone:
+        print(f"places tied to a way on their own bank instead of the nearest: {', '.join(moved) or 'none'}; "
+              f"left out, no way without a river, lake, railway or cliff between: {', '.join(alone) or 'none'}")
     # Hand-made joins the map lacks: a walk through a summit tunnel between two stations, or a
     # short traverse from a lift top to a trail. Each is [lift end, lift end | "trail:Name"].
     # Automatic one-way ski joins must not climb: directions treat a ski join as free whatever its height, so a
@@ -1011,7 +1059,10 @@ def main():
                     dropped += 1
                 continue
         kept.append((a, b_, k, bi))
-    links = kept
+    links, over = [], []
+    for l in kept:
+        what = bar.between(G.pts[l[0]], G.pts[l[1]])
+        (over if what else links).append((*l, what) if what else l)
     if walked or dropped:
         print(f"uphill ski joins: {walked} made walks, {dropped} left out (they climbed)")
     def run_is(w, ref):
@@ -1020,8 +1071,9 @@ def main():
         return T["name"] == ref or (ref.startswith("#") and T.get("osm") is not None and str(T["osm"]) == ref[1:])
 
     ends = {P["name"]: P for P in pois if P["kind"] in ("lift", "lifttop")}
+    via = {}
     for a_name, b_name, *how in cfg.get("links", []):
-        if how == ["hike"]:
+        if how[:1] == ["hike"]:
             # hike-to terrain: walk from a lift end (or a run's top) to where a run starts, e.g. a bowl
             # reached on foot along a ridge. Directions show it as a walk, in both directions.
             cb = [w for w in gw if w["k"] == "p" and run_is(w, b_name[6:])]
@@ -1037,6 +1089,9 @@ def main():
             top = wb["line"].coords[0][:2]
             start = cut(wa, top) if wa else A["n"]
             links.append((start, cut(wb, top), "w", True))
+            if len(how) > 1:      # points in between: round a lake
+                e_n = [tf.transform(lon, lat) for lon, lat in how[1]]
+                via[links[-1][:2]] = [(e - x0, n - y0) for e, n in e_n]
             continue
         if a_name.startswith("trail:") and a_name.endswith(" (bottom)"):
             # a run whose bottom stops short of the run or lift base it flows into: from A's lowest end
@@ -1091,6 +1146,20 @@ def main():
             links.append((A["n"], cut(w, (A["x"], A["y"])), "x", False))
         else:
             links.append((A["n"], ends[b_name]["n"], "w", True))
+    # Walks drawn by hand ("walks": [[[lon, lat], ...]]), such as a road bridge the source does not join: each end goes to the
+    # lift end within 25 m of it (two lifts can carry one name, so by place), else to the nearest run or path
+    for line in cfg.get("walks", []):
+        way, tied = [(e - x0, n - y0) for e, n in (tf.transform(lon, lat) for lon, lat in line)], []
+        for p in (way[0], way[-1]):
+            P = min((P for P in pois if P["kind"] in ("lift", "lifttop")), key=lambda P: math.dist((P["x"], P["y"]), p), default=None)
+            w = min((w for w in gw if w["k"] in "pw"), key=lambda w: w["line"].distance(Point(p)), default=None)
+            if P and math.dist((P["x"], P["y"]), p) <= 25:
+                tied.append(P["n"])
+            else:
+                assert w and w["line"].distance(Point(p)) <= 25, f"walks: nothing within 25 m of {line[0]} or {line[-1]}"
+                tied.append(cut(w, p))
+        links = [l for l in links if {*l[:2]} != {*tied}] + [(*tied, "w", True)]
+        via[tuple(tied)] = way[1:-1]
     # (re)build edges once more now POI cuts exist
     edges = []
     for w in gw:
@@ -1108,17 +1177,47 @@ def main():
             if w.get("off"):
                 edges[-1]["off"] = True   # it ends where skiers get off partway
     seen_l = set()
+
+    def link_text(a, b_):
+        return f"{math.dist(G.pts[a], G.pts[b_]):.0f} m at {', '.join(f'{v:.0f}' for v in G.pts[a])}"
+
+    def link_edge(a, b_, k, bi):
+        pa, pb = G.pts[a], G.pts[b_]
+        return {"a": a, "b": b_, "k": k, "r": -1, "len": round(max(math.dist(pa, pb), 1), 1), "bi": bi, "pts": flat([pa, pb])}
+
+    mapped = [e for e in edges if e["k"] == "w"]
     for a, b_, k, bi in links:
         if a == b_ or (a, b_) in seen_l or (bi and (b_, a) in seen_l):
             continue
         seen_l.add((a, b_))
-        pa, pb = G.pts[a], G.pts[b_]
-        edges.append({"a": a, "b": b_, "k": k, "r": -1, "len": round(max(math.dist(pa, pb), 1), 1), "bi": bi,
-                      "pts": flat([pa, pb])})
+        way = [G.pts[a], *via.get((a, b_), []), G.pts[b_]]
+        edges.append(dict(link_edge(a, b_, k, bi), len=round(max(LineString(way).length, 1), 1), pts=flat(way)))
+        if what := next(filter(None, (bar.between(p, q) for p, q in zip(way, way[1:]))), None):
+            print(f"LOOK: a link of the config leads through a {what}: {link_text(a, b_)}")
 
-    join_cut_off(G, edges, trails, elev)
+    # A join through water, over a railway or a cliff goes along a mapped path when one leads there: over its bridge, round the lake
+    cand, by_path = {}, 0
+    for a, b_, k, bi, what in over:
+        if a != b_ and (a, b_) not in cand and not (bi and (b_, a) in cand):
+            e = link_edge(a, b_, k, bi)
+            if barriers.by_a_path(e, edges, mapped, G.pts, lambda p: G.node(p, merge=False), bar.between):
+                by_path += 1
+            else:
+                cand[a, b_] = (e, what)
+    if by_path:
+        print(f"joins led along a mapped path instead of through water, over a railway or a cliff: {by_path}")
+    join_cut_off(G, edges, trails, elev, bar.between)
     if cfg.get("auto"):
-        join_dead_ends(G, edges, trails, elev)
+        join_dead_ends(G, edges, trails, elev, bar.between)
+    # Joins through water, over a railway or a cliff are left out, but not the only way from one lift to another: that one
+    # needs a person's look (a bridge the source does not have, or a tunnel), so it stays and is printed.
+    back = barriers.only_way(edges, [e for e, _ in cand.values()])
+    edges += back
+    if len(cand) > len(back):
+        print("joins left out: they lead through " + ", ".join(
+            f"{sum(1 for e, w in cand.values() if w == what and e not in back)} x {what}" for what in sorted({w for e, w in cand.values() if e not in back})))
+    for e in back:
+        print(f"LOOK: the only way between two lifts leads through a {cand[e['a'], e['b']][1]}: {link_text(e['a'], e['b'])}")
     report(G, edges, trails, lift_out, pois)
 
     # ---- parks (geometry derived from the trail they sit on)
@@ -1176,8 +1275,7 @@ def main():
             **({"zones": cfg["zones_source"]} if cfg.get("zones_source") else {}),
         },
         "grid": {"nx": nx, "ny": ny, "cell": CELL, "zmin": zmin, "zmax": round(float(h.max()), 1)},
-        "proj": {"lon0": lon_c, "lat0": lat_c, "cx": list(cx), "cy": list(cy),
-                 "xm": W / 2, "ym": H / 2, "clon": list(clon), "clat": list(clat)},
+        "proj": proj,
         "trails": trails, "areas": areas, "lifts": lift_out, "buildings": buildings, "pois": pois,
         "parks": parks,
         # lifts that stand on their own (a village beginner tow reached by road, not on skis)
@@ -1579,6 +1677,16 @@ def coarse_elev(xs, ys, crs, Z=12):
     return mosaic[j, i] * (1 - u) * (1 - v) + mosaic[j, i + 1] * u * (1 - v) + mosaic[j + 1, i] * (1 - u) * v + mosaic[j + 1, i + 1] * u * v
 
 
+def land_cover_water(proj, W, H):
+    """For an extract without any water: whether a straight line lies over open water in the 10 m land cover (tools/water.py)."""
+    if os.environ.get("WESKI_OFFLINE"):
+        print("LOOK: the extract has no water, and the land cover is not read offline: joins are not checked for water")
+        return None
+    import water
+    w = water.read(proj, 0, 0, W, H)
+    return lambda a, b: water.crossed([*a[:2], *b[:2]], proj, w)
+
+
 def report(G, edges, trails, lifts, pois):
     adj = defaultdict(list)
     for e in edges:
@@ -1615,7 +1723,7 @@ def report(G, edges, trails, lifts, pois):
           "| unreachable:", [P["name"] for P in pois if P["n"] >= 0 and P["n"] not in r])
 
 
-def join_dead_ends(G, edges, trails, elev, ski_max=300.0, walk_max=150.0):
+def join_dead_ends(G, edges, trails, elev, between=lambda a, b: None, ski_max=300.0, walk_max=150.0):
     """Automatic configs only (issue #45, phase 4): a run whose bottom leads to no lift (a dead end) is joined from its
     bottom to the nearest point from which a lift can be reached: skied when that point is no more than 3 m above the
     bottom and within 300 m, else walked (both ways) within 150 m. As for cut-off tops, every join is printed; ends
@@ -1670,16 +1778,16 @@ def join_dead_ends(G, edges, trails, elev, ski_max=300.0, walk_max=150.0):
             if e["k"] == "p" and e["r"] != T["id"] and e["b"] in ok:
                 for k, q in enumerate(pairs(e)):
                     d = math.dist(q, pt)
-                    if d < best["walk"][0]:
+                    if d < best["walk"][0] and not between(q, pt):
                         best["walk"] = (d, (i, k))
-                    if d < best["ski"][0] and elev(*q) <= zb + 3:
+                    if d < best["ski"][0] and elev(*q) <= zb + 3 and not between(q, pt):
                         best["ski"] = (d, (i, k))
             elif e["k"] == "l" and e["a"] in ok:
                 q = G.pts[e["a"]]
                 d = math.dist(q, pt)
-                if d < best["walk"][0]:
+                if d < best["walk"][0] and not between(q, pt):
                     best["walk"] = (d, ("n", e["a"]))
-                if d < best["ski"][0] and elev(*q) <= zb + 3:
+                if d < best["ski"][0] and elev(*q) <= zb + 3 and not between(q, pt):
                     best["ski"] = (d, ("n", e["a"]))
         (ds, s), (dw, w) = best["ski"], best["walk"]
         how, d, at = ("ski", ds, s) if s else ("walk", dw, w) if w else (None, 0, None)
@@ -1696,7 +1804,7 @@ def join_dead_ends(G, edges, trails, elev, ski_max=300.0, walk_max=150.0):
         print("dead-end runs joined to the nearest way to a lift:", "; ".join(done))
 
 
-def join_cut_off(G, edges, trails, elev):
+def join_cut_off(G, edges, trails, elev, between=lambda a, b: None):
     """Runs no lift reaches (a top that stops short of the ridge or lift it is entered from): join the highest
     such run's top to a point the lifts do reach, skied across from no lower than 3 m below (up to 400 m) or walked
     (up to 250 m), and repeat. Which point: the shortest way directions can use (tools/loose_start.py), else the nearest.
@@ -1756,6 +1864,7 @@ def join_cut_off(G, edges, trails, elev):
                 cands += [(q, (i, k), level.get(e["r"], 0) > T["d"]) for k, q in enumerate(pairs(e))]
             elif e["k"] == "l" and e["b"] in r:
                 cands.append((G.pts[e["b"]], ("n", e["b"]), False))
+        cands = [c for c in cands if math.dist(c[0], pt) > 400 or not between(c[0], pt)]
         how, d, at = loose_start.pick(cands, pt, elev, stations)
         if not how:
             continue

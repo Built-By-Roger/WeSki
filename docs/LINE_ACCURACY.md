@@ -133,6 +133,12 @@ live one) and puts the results on the score card; a failed height gate also stop
    exception (scores and reason in the `why` of its `way_pts` entry) when it is visible as one continuous track on the
    enlarged photo, no other shown run lies on it, and neither the steepest 30 m nor the climb gets worse. A worse
    steepest or climb is explained by where it sits, or the piece stays. The check itself stays as strict as it is.
+   **Old line in closed forest:** when the old line lies in closed forest and the new one in the only clear lane beside it,
+   the steepest 30 m may rise by up to 1 degree and the climb by up to 0.3 m, as long as no limit for the run's own level
+   is crossed (green 20 degrees, blue 27) and the figure stays under what makes the run one level harder. The scores,
+   both figures and the reason go into the `why`. A score that rises too little, or not at all (shade, bushes, a
+   narrow track), is no obstacle either, when the old line lies in trees and the lane is seen as one continuous strip on
+   the enlarged photo. Each such case is listed in the check's record. Anything beyond that needs its own written exception.
 4. **Tree runs (glades, narrow, overhung; no visible cut): never moved on photo evidence.** A run counts as a tree run
    with `glade`, a name with glade, woods, trees, forest, wald, bois, gully or chute, or a place in a `run_order` list.
    "Chute" and "gully" name a run's shape, not its trees, and many eastern chutes are ordinary cut trails: a run marked
