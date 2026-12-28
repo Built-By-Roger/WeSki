@@ -2,6 +2,7 @@
  "id": "sillian-hochpustertal",
  "name": "Sillian - Hochpustertal",
  "region": "Tyrol, Austria",
+ "street_lines_note": "Changed by hand on 2026-12-28 in the built map (copy 453b73e0f66c from 8955adcf6e47), because the straight walk led through water or over a railway. The new line follows streets, paths and bridges as the official base map basemap.at draws them (read 2026-12-28), a few metres exact. Places with such a line: Gasthof Sprenger (151 m). The build does not make these lines by itself: add them again after a rebuild.",
  "tz": "Europe/Vienna",
  "auto": true,
  "area_osm": "way/342011644",

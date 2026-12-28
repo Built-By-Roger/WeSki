@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Find straight links in a built map that cross a river, a lake or a railway (Austria only).
+"""Find straight links in a built map that cross a river, a lake, a railway or a motorway (Austria only).
 
     python3 tools/dev/link_crossings.py <id> [<id> ...] [--min 25] [--cache DIR] [--out hits.jsonl]
 
 build_data.py ties every place (hotel, shop, hut) to the nearest run or path within 160 m by a straight walk, and does
 not look at what lies between. This reads each straight link (two points, kind w or x) in public/data/<id>/resort.json
-and looks at the official Austrian base map (basemap.at, credited in public/legal/credits.html), where water and
-railways have their own colours. It prints every link with at least 3 m of water or a railway under it. Nothing is
+and looks at the official Austrian base map (basemap.at, credited in public/legal/credits.html), where water,
+railways and motorways have their own colours. It prints every link with at least 3 m of water, a railway or a motorway
+under it. A motorway in a tunnel is drawn paler and does not count. Nothing is
 changed. Look at each hit: a brook under a street and a link over a bridge are found as well.
 
 Five lines side by side are read (0, 5 and 10 m either way), because the river's printed name covers the water; the side
@@ -32,6 +33,11 @@ def is_rail(p):
     return abs(r - 176) < 14 and abs(g - 149) < 14 and abs(b - 116) < 20
 
 
+def is_motorway(p):
+    r, g, b = (int(v) for v in p)
+    return r > 245 and abs(g - 211) < 8 and abs(b - 128) < 15
+
+
 def lonlat(proj, x, y):
     a, b = x - proj["xm"], y - proj["ym"]
     v = [1, a, b, a * a, a * b, b * b, a ** 3, a * a * b, a * b * b, b ** 3]
@@ -47,8 +53,8 @@ def beside(q, off):
 
 
 def crossing(q, colour):
-    """Metres of water and of railway under a straight link. colour(x, y) gives the map's colour there, or None."""
-    water, rail = [], 0
+    """Metres of water, of railway and of motorway under a straight link. colour(x, y) gives the map's colour there, or None."""
+    water, rail, road = [], 0, 0
     for off in SIDE:
         a, n = beside(q, off), max(2, int(math.dist(q[:2], q[2:])))
         got = [colour(a[0] + (a[2] - a[0]) * (k + .5) / n, a[1] + (a[3] - a[1]) * (k + .5) / n) for k in range(n)]
@@ -57,7 +63,8 @@ def crossing(q, colour):
         water.append(w if off == 0 or w >= 8 else 0)
         if off == 0:
             rail = sum(map(is_rail, got))
-    return max(water), rail
+            road = sum(map(is_motorway, got))
+    return max(water), rail, road
 
 
 class Tiles:
@@ -112,16 +119,16 @@ def main():
             if e["k"] not in "wx" or len(e["pts"]) != 4 or e["len"] < a.min:
                 continue
             seen += 1
-            water, rail = crossing(e["pts"], colour)
-            if water >= 3 or rail >= 2:
+            water, rail, road = crossing(e["pts"], colour)
+            if water >= 3 or rail >= 2 or road >= 5:
                 hits += 1
-                h = {"id": rid, "edge": i, "kind": e["k"], "len": e["len"], "water": water, "rail": rail,
+                h = {"id": rid, "edge": i, "kind": e["k"], "len": e["len"], "water": water, "rail": rail, "motorway": road,
                      "place": names.get(e["a"]) or names.get(e["b"]), "pts": e["pts"]}
                 print(json.dumps(h, ensure_ascii=False), flush=True)
                 if a.out:
                     with open(a.out, "a") as o:
                         o.write(json.dumps(h, ensure_ascii=False) + "\n")
-        print(f"# {rid}: {seen} straight links, {hits} over water or rail, "
+        print(f"# {rid}: {seen} straight links, {hits} over water, rail or motorway, "
               f"{sum(t is None for t in tiles.mem.values())} pictures missing", flush=True)
 
 
