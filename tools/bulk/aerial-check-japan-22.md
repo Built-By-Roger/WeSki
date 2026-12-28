@@ -17,7 +17,7 @@ The counts are of the pictures really opened, from the session log. Three more p
 ## Corrected map
 
 - **Shiga Kogen Nishidateyama: map 8ca2f5e1a504, from 1fccf272ca80.**
-  - 西館山初級コース(上部) (164256397, green) lay up to 20 m beside its cut at the top bend and 11 to 15 m beside its forest road on the way down. Photo score 0.25 to 0.28 (the lower road lies in tree shade), climb 0 before and after, steepest 30 m 16.0 to 15.8 degrees, 824 to 783 m.
+  - 西館山初級コース(上部) (164256397, green) lay up to 20 m beside its cut at the top bend and 11 to 15 m beside its forest road on the way down. **Written exception** (the controller's, 2026-12-28, which drew the line again on its own): photo score 0.25 to 0.28 (the lower road lies in tree shade), climb 0 before and after, steepest 30 m 16.0 to 15.8 degrees, 824 to 783 m.
 
 Trips between all lift tops and bottoms, both ways, all four levels, with today's directions and with v1.3.0 (60): none lost, none with more ground above the skier's level, none over 5 minutes longer. No run lost.
 
