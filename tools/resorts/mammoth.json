@@ -125,20 +125,13 @@
   },
   {
    "name": "Walter's",
-   "pts": [
-    [-119.0298, 37.6392],
-    [-119.0295, 37.6403],
-    [-119.029, 37.6414],
-    [-119.0283, 37.642]
-   ]
+   "pts": [[-119.0298, 37.6392], [-119.0295, 37.6403], [-119.029154, 37.641062], [-119.028994, 37.641309], [-119.028815, 37.641412], [-119.028633, 37.641388], [-119.028418, 37.6414], [-119.02825, 37.641475], [-119.028196, 37.641608], [-119.028124, 37.641706], [-119.028116, 37.641781]],
+   "why": "the line is ours: the 2026-27 trail map (sc.mammothmountain.com, linked from www.mammothmountain.com/on-the-mountain/winter-trail-map) prints only the name on the slope. 2026-12-28: 48 m of it lay over the east tip of the reservoir at McCoy Station (USGS National Hydrography Dataset); it now goes round that tip, at least 10 m off the water, to the start of The Bear."
   },
   {
    "name": "Ricardo Bluffs",
-   "pts": [
-    [-119.0306, 37.64],
-    [-119.0304, 37.641],
-    [-119.0301, 37.6419]
-   ]
+   "pts": [[-119.0306, 37.64], [-119.030461, 37.640697], [-119.030612, 37.640795], [-119.030807, 37.640873], [-119.030941, 37.641024], [-119.030973, 37.641167], [-119.030971, 37.641347], [-119.030881, 37.641512], [-119.030622, 37.641786], [-119.03049, 37.641885], [-119.030458, 37.642014]],
+   "why": "the line is ours: the 2026-27 trail map (sc.mammothmountain.com, linked from www.mammothmountain.com/on-the-mountain/winter-trail-map) prints only the name on the slope. 2026-12-28: the lower end lay 108 m over the reservoir at McCoy Station (USGS National Hydrography Dataset); it now goes round the west shore, at least 10 m off the water, towards the station."
   },
   {
    "name": "Reds Lake Run",
