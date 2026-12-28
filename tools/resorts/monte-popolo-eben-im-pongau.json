@@ -2,6 +2,7 @@
  "id": "monte-popolo-eben-im-pongau",
  "name": "Monte Popolo - Eben im Pongau",
  "region": "Salzburg, Austria",
+ "street_lines_note": "Changed by hand on 2026-12-28 in the built map (copy 18108ddba7de from 5d25d40a2b66), because the straight walk led through water or over a railway. The new line follows streets, paths and bridges as the official base map basemap.at draws them (read 2026-12-28), a few metres exact. Places with such a line: Bäckerei Café Eder (276 m), Creativ Wohnen (344 m), Würth Hochenburger Baumarkt (322 m), olina Küchen Eben im Pongau Anton Mühlthaler (329 m), Würth Hochenburger Baustoffe (335 m), Fliesenhandel (334 m). The build does not make these lines by itself: add them again after a rebuild.",
  "tz": "Europe/Vienna",
  "auto": true,
  "area_osm": "way/539641132",

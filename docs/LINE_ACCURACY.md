@@ -22,6 +22,11 @@ Photo cells are cached in `$ALIGN_CACHE`.
 - **The tool can be blind.** One brightness for the whole mountain separates forest from open ground; when it comes out
   too high, hardly any strip is found though the lines are right (Zauchensee: 1 of 81). Few strips found: look at the
   whole mountain by eye, in squares of about 1.5 km with the lines drawn on them.
+- **To read a position off a photo by eye** use `python3 tools/dev/map_picture.py <id> out.jpg x0 x1 y0 y1 --layers ...`:
+  photo, laser ground, laser surface and official map for Austria, `ign` for France, `gsi` for Japan, with our lines and
+  a metre grid. Never stretch one photo between two corners of a box: our maps are turned by up to about 2 degrees, so
+  points read from such a picture are 7 to 34 m off. The tool looks up every pixel on its own, and
+  `tools/test_map_picture.py` checks that a dot at a known lift station shows up within 1 m of it.
 - **Do not run the photo step for now** (2026-12-24): `imagery.nationalmap.gov`, the host of the USGS photos, refused its
   robots.txt (403), which counts as a no. Nobody runs it until someone has read the host's terms.
 - Safety rules for `--write`: only with clear evidence (strip found on 60% of the run, forest on both sides); never

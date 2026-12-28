@@ -20,13 +20,13 @@ No photo is asked for from a closed host. US and Swiss mountains wait until the 
 | Switzerland | 7 | 86 |
 | France | 27 | 76 |
 | Austria | 110: 108 by eye, 2 partly by eye | 1 |
-| Japan | 81, and 2 "edges only" | 54 |
+| Japan | 111, and 2 "edges only" | 24 |
 
 "Edges only": Madarao (`madarao-kogen-mountain`), **edges only, photo older than the runs** (`aerial-check-japan-1.md`). It is not counted as done: the middle waits for a newer photo. Pippu (`pippu-slopes-pippu-sukijo`), **edges only, photo older than the runs** (`aerial-check-japan-3.md`): the photo of its east half is older than the 6th lift and its runs.
 
 **Austria, "done" since 2026-12-27:** every run with forest beside it was looked at by eye. The mountains that only the program had compared have all been looked at since (`aerial-check-austria-5.md`, `aerial-check-austria-6.md`). Group 7, also nothing moved: Hauser Kaibling, Gargellen, Goldeck, Raurisertal, Hochzeiger, Lermoos-Grubigstein (`aerial-check-austria-7.md`). Group 8, also nothing moved: Shuttleberg, Brandnertal, Hochficht, Kappl, Niederau, Spieljoch, Ehrwalder Alm (`aerial-check-austria-8.md`). Group 9, also nothing moved: Buchensteinwand, Riesneralm, Weinebene, Bergeralm, Golm, Feuerkogel, Bergbahnen Werfenweng (`aerial-check-austria-9.md`). Group 10, also nothing moved: Brunnalm / St. Jakob, Großeck-Speiereck, Fageralm, Galtür, Rifflsee, Filzmoos-Neuberg, Radstadt - Altenmarkt (`aerial-check-austria-10.md`). Group 11, also nothing moved: Lackenhof am Ötscher, Fanningberg, Glungezer, Hochkössen, Patscherkofel, Galsterberg, Sillian (`aerial-check-austria-11.md`). Group 12: Biberwier-Marienberg, Fendels (one line moved), Schetteregg, Niederalpl, Tannheim-Neunerköpfle, Rieseralm, Weißsee Gletscherwelt, and one piece of a line at Glungezer from group 11 (`aerial-check-austria-12.md`). Unterberg is left out while the owner decides whether it comes off the list (row 1114); it still counts as open here. Group 13: Gerlosstein, Rangger Köpfl, Füssener Jöchle, Ifen (one line moved), Pitztaler Gletscher, Ankogel, Hoch-Imst, and two forest road runs of group 11 measured again and moved, at Hochkössen and Sillian (`aerial-check-austria-13.md`). Group 14: Reith im Alpbachtal, Serlesbahnen, Zöblen (two lines moved), Monte Popolo, Postalm, Emberger Alm, Mönichkirchen (one line moved) (`aerial-check-austria-14.md`). Graukogel comes at the end of the Austrian list, because it does not run this winter. Group 15: Hochlitten, Sonntag-Stein, Zinkenlifte, Kristberg, Vent, Hahnenkamm (one line led round a pond), Raggal (`aerial-check-austria-15.md`). Group 16, the last: Grollerkopf / Übersaxen, Hagenberg (one line moved), Schuttannen, Heutal, Graukogel (two lines moved) (`aerial-check-austria-16.md`). Counted from the records on 2026-12-28: 111 Austrian mountains are live, 110 are recorded, **1 is still open:** Unterberg (`unterberg`), which is closed and waits for the owner. **Partly by eye:** Ischgl (its Swiss side has no photo we may use); Steinplatte-Winklmoosalm (German side: needs the Bavarian photos).
 
-Japan, looked at by eye afterwards (2026-12-27): Niseko, Zao and Nozawa are among the 51, but their records showed only what the program had measured. Every run there has now been looked at (`aerial-check-japan-look.md`). Gala, Iwatake and Kamui, first seen mostly on overview squares, have been looked at run by run (`aerial-check-japan-2.md`). Group 6 so far: Katashina Kogen and Kawaba, and Geto again, whose whole map was moved (`aerial-check-japan-7.md`); Itoigawa and Kashimayari, and Yabuhara again (`aerial-check-japan-8.md`); Oze Tokura, Yuzawa Park and Takasu (`aerial-check-japan-9.md`); 2in1 Shirakaba, Hakuba 47, IOX-AROSA and Muikamachi Hakkaisan (`aerial-check-japan-10.md`); Palcall, Chateraise Koumi, Edelweiss and Hakusan Seymour (`aerial-check-japan-11.md`); Hida Nagareha, Yamaboku, Aizu Kogen Takahata, Hakuba Sanosaka and Togari Onsen (`aerial-check-japan-12.md`); Kurumayama Kogen, Mount Racey, Asarigawa Onsen, Minakami Kogen and Miyagi Zao Shiroishi, whose whole map was moved (`aerial-check-japan-13.md`); Kitashiga Komaruyama, Okutadami Maruyama (two lines moved), Washigatake, Jiigatake Snow and NASPA (`aerial-check-japan-14.md`).
+Japan, looked at by eye afterwards (2026-12-27): Niseko, Zao and Nozawa are among the 51, but their records showed only what the program had measured. Every run there has now been looked at (`aerial-check-japan-look.md`). Gala, Iwatake and Kamui, first seen mostly on overview squares, have been looked at run by run (`aerial-check-japan-2.md`). Group 6 so far: Katashina Kogen and Kawaba, and Geto again, whose whole map was moved (`aerial-check-japan-7.md`); Itoigawa and Kashimayari, and Yabuhara again (`aerial-check-japan-8.md`); Oze Tokura, Yuzawa Park and Takasu (`aerial-check-japan-9.md`); 2in1 Shirakaba, Hakuba 47, IOX-AROSA and Muikamachi Hakkaisan (`aerial-check-japan-10.md`); Palcall, Chateraise Koumi, Edelweiss and Hakusan Seymour (`aerial-check-japan-11.md`); Hida Nagareha, Yamaboku, Aizu Kogen Takahata, Hakuba Sanosaka and Togari Onsen (`aerial-check-japan-12.md`); Kurumayama Kogen, Mount Racey, Asarigawa Onsen, Minakami Kogen and Miyagi Zao Shiroishi, whose whole map was moved (`aerial-check-japan-13.md`); Kitashiga Komaruyama, Okutadami Maruyama (two lines moved), Washigatake, Jiigatake Snow and NASPA (`aerial-check-japan-14.md`); Jeunesse Kurikoma and Hakusan Ichirino (forest roads moved), Megahira, Kuzuryu and Norn Minakami (`aerial-check-japan-15.md`); Takamine (one run moved), Hachimantai Shimokura and Panorama, Miyagi Zao Shichikashuku and Ojiro (`aerial-check-japan-16.md`); Tambara, Tateyama Sanroku (one forest road run moved), Hakodate Nanae (one run moved), Hirugano Kogen and Miyagi Zao Sumikawa (two runs moved) (`aerial-check-japan-17.md`); Ani (five lines moved), Mt. T (two runs moved), Sanlaiva, Ichinose Family and Tengendai Kogen (`aerial-check-japan-18.md`); Iizuna, Nayoro Piyashiri (one run moved), Kyowa, Minenohara Kogen and Aizukogen Nango (`aerial-check-japan-19.md`); Fu's, Koide, Amihari Onsen, Okunakayama Kogen and Wakasa Hyonosen (`aerial-check-japan-20.md`).
 
 **USA, Switzerland and Japan counted again on 2026-12-28**, from the 333, 93 and 137 mountains in `public/data/index.json`; the first count had missed some. Every open id stands at the end of this file. Recorded means: the freshness record has an aerial date, or the mountain's row says what the photo showed for its runs. A test of the whole map's offset alone is not enough (Saas-Fee, Boyne Mountain, Okemo, Butternut and Wildcat are open for that reason, among others). The American and Swiss records are older than the rule "every run with forest beside it by eye", so they are not "done" in that sense. Nine American ones (Attitash, Bolton Valley, Bretton Woods, Cannon, Hunter, Loon, Mohawk, Ragged, Whitecap) were made while the whole map stood beside its runs (`us-map-shifts.md`): look at those again first when photos are allowed.
 
@@ -134,69 +134,39 @@ After them, also done on 2026-12-27 with nothing moved: the runs of Courchevel -
 
 In the order runs + 3 x lifts, with the numbers of the index.
 
-### Japan: 54
+### Japan: 24
 
 | Order | Mountain | Runs | Lifts |
 | --- | --- | --- | --- |
-| 1 | Jeunesse Kurikoma (`jeunesse-kurikoma`) | 10 | 3 |
-| 2 | Megahiraonsen Megahira (`megahiraonsen-megahira`) | 10 | 3 |
-| 3 | Kuzuryu (`kuzuryu`) | 7 | 4 |
-| 4 | Norn Minakami (`norn-minakami`) | 7 | 4 |
-| 5 | SAM Hakusan Ichirino (`sam-hakusan-ichirino`) | 7 | 4 |
-| 6 | Takamine Mountain Park (`takamine-mountain-park`) | 7 | 4 |
-| 7 | Hachimantai Resort Shimokura Ski area (`hachimantai-shimokura`) | 9 | 3 |
-| 8 | Hachimantai Resort Panorama Ski Are (`hachimantai-panorama-are`) | 6 | 4 |
-| 9 | Miyagi Zao Shichikashuku (`miyagi-zao-shichikashuku`) | 6 | 4 |
-| 10 | Ojiro (`ojiro`) | 6 | 4 |
-| 11 | Tambara Ski Park (`tambara-park`) | 0 | 6 |
-| 12 | Tateyama Sanroku (`tateyama-sanroku`) | 0 | 6 |
-| 13 | Hakodate Nanae Snowpark (`hakodate-nanae-snowpark`) | 8 | 3 |
-| 14 | Hirugano Kogen (`hirugano-kogen`) | 8 | 3 |
-| 15 | Miyagi Zao Sumikawasu Snow Park (`miyagi-zao-sumikawasu-snow-park`) | 8 | 3 |
-| 16 | Sanlaiva (`sanlaiva`) | 8 | 3 |
-| 17 | Ani (Mt. Moriyoshi) (`ani-mt-moriyoshi`) | 5 | 4 |
-| 18 | Shiga Kogen Ichinose Family (`shiga-kogen-ichinose-family`) | 5 | 4 |
-| 19 | Tengendai Kogen (`tengendai-kogen`) | 5 | 4 |
-| 20 | Mt. T (`mt-t`) | 2 | 5 |
-| 21 | IIZUNA HIGASHI KOGEN RESORT (`iizuna-higashi-kogen`) | 7 | 3 |
-| 22 | Nayoro Piyashiri (`nayoro-piyashiri`) | 7 | 3 |
-| 23 | Kyowa Snow Park (`kyowa-snow-park`) | 9 | 2 |
-| 24 | Minenohara Kogen (`minenohara-kogen`) | 9 | 2 |
-| 25 | Aizukogen Nango (`aizukogen-nango`) | 6 | 3 |
-| 26 | Fu's snow area (`fu-s-snow`) | 6 | 3 |
-| 27 | Koide (`koide`) | 6 | 3 |
-| 28 | Amihari Onsen (`amihari-onsen`) | 0 | 5 |
-| 29 | Mizuho Highland (`mizuho-highland`) | 0 | 5 |
-| 30 | Okunakayamakogen (`okunakayamakogen`) | 0 | 5 |
-| 31 | Wakasa Hyonosen Ski Resort (`wakasa-hyonosen-wakasa-hyonosen-suki-ba`) | 0 | 5 |
-| 32 | Charmant Hiuchi Snow (`charmant-hiuchi-snow`) | 8 | 2 |
-| 33 | Adatara Kogen (`adatara-kogen`) | 5 | 3 |
-| 34 | Osa (`osa`) | 5 | 3 |
-| 35 | Shirakaba Kogen Kokusai Ski (`shirakaba-kogen-kokusai`) | 2 | 4 |
-| 36 | Shiga Kogen Nishidateyama (`shiga-kogen-nishidateyama`) | 4 | 3 |
-| 37 | Greenpia Onuma (`greenpia-onuma`) | 6 | 2 |
-| 38 | Minowa (`minowa`) | 6 | 2 |
-| 39 | Snowcruse ONZE (`snowcruse-onze`) | 6 | 2 |
-| 40 | Yawata Highland 191 (`191-yawata-highland-191`) | 0 | 4 |
-| 41 | Katashina Ogna Hotaka Snow (`katashina-ogna-hotaka-snow`) | 0 | 4 |
-| 42 | Shinshu-Matsumoto Nomugitoge (`shinshu-matsumoto-nomugitoge`) | 0 | 4 |
-| 43 | Fukui Izumi (`fukui-izumi`) | 5 | 2 |
-| 44 | Minami Furano (`minami-furano`) | 5 | 2 |
-| 45 | New Greenpia Tsunan (`new-greenpia-tsunan`) | 5 | 2 |
-| 46 | Shiga Kogen Terakoya (`shiga-kogen-terakoya`) | 4 | 2 |
-| 47 | Imajo 365 (`365-imajo-365`) | 3 | 2 |
-| 48 | Owani Onsen Ski Resort International Area (`owani-onsen-international`) | 0 | 3 |
-| 49 | Shirakabako Royal Hill (`shirakabako-royal-hill`) | 0 | 3 |
-| 50 | WINGHILLS Shiratori (`winghills-shiratori`) | 0 | 3 |
+| 1 | Mizuho Highland (`mizuho-highland`) | 0 | 5 |
+| 2 | Charmant Hiuchi Snow (`charmant-hiuchi-snow`) | 8 | 2 |
+| 3 | Adatara Kogen (`adatara-kogen`) | 5 | 3 |
+| 4 | Osa (`osa`) | 5 | 3 |
+| 5 | Shirakaba Kogen Kokusai Ski (`shirakaba-kogen-kokusai`) | 2 | 4 |
+| 6 | Shiga Kogen Nishidateyama (`shiga-kogen-nishidateyama`) | 4 | 3 |
+| 7 | Greenpia Onuma (`greenpia-onuma`) | 6 | 2 |
+| 8 | Minowa (`minowa`) | 6 | 2 |
+| 9 | Snowcruse ONZE (`snowcruse-onze`) | 6 | 2 |
+| 10 | Yawata Highland 191 (`191-yawata-highland-191`) | 0 | 4 |
+| 11 | Katashina Ogna Hotaka Snow (`katashina-ogna-hotaka-snow`) | 0 | 4 |
+| 12 | Shinshu-Matsumoto Nomugitoge (`shinshu-matsumoto-nomugitoge`) | 0 | 4 |
+| 13 | Fukui Izumi (`fukui-izumi`) | 5 | 2 |
+| 14 | Minami Furano (`minami-furano`) | 5 | 2 |
+| 15 | New Greenpia Tsunan (`new-greenpia-tsunan`) | 5 | 2 |
+| 16 | Shiga Kogen Terakoya (`shiga-kogen-terakoya`) | 4 | 2 |
+| 17 | Imajo 365 (`365-imajo-365`) | 3 | 2 |
+| 18 | Owani Onsen Ski Resort International Area (`owani-onsen-international`) | 0 | 3 |
+| 19 | Shirakabako Royal Hill (`shirakabako-royal-hill`) | 0 | 3 |
+| 20 | WINGHILLS Shiratori (`winghills-shiratori`) | 0 | 3 |
 
 Left out for now, at the very end (closed; the owner decides whether they stay in the app):
 
 | Order | Mountain | Runs | Lifts |
 | --- | --- | --- | --- |
-| 51 | Grand Sunpia Inawashiro (`grand-sunpia-inawashiro`) | 10 | 4 |
-| 52 | Geihoku Kokusai (`geihoku-kokusai`) | 0 | 6 |
-| 53 | Hida Funayama Snow Resort Arkopia (`hida-funayama-snow-arkopia`) | 0 | 4 |
-| 54 | Echo Valley (`echo-valley-nagano-prefecture`) | 0 | 7 |
+| 21 | Grand Sunpia Inawashiro (`grand-sunpia-inawashiro`) | 10 | 4 |
+| 22 | Geihoku Kokusai (`geihoku-kokusai`) | 0 | 6 |
+| 23 | Hida Funayama Snow Resort Arkopia (`hida-funayama-snow-arkopia`) | 0 | 4 |
+| 24 | Echo Valley (`echo-valley-nagano-prefecture`) | 0 | 7 |
 
 ### USA: 216
 
