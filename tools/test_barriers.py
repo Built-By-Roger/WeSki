@@ -1,0 +1,134 @@
+"""tools/barriers.py: no made-up walk through a river, a lake, over a railway or a cliff (Wildkogel and Obertauern, 2026-12)."""
+import os
+import sys
+import unittest
+from unittest import mock
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+try:
+    import barriers
+    from test_lift_unloading import Invented, build_data
+except ImportError:
+    barriers = build_data = Invented = None
+
+SQUARE = [(40, 0), (60, 0), (60, 100), (40, 100), (40, 0)]
+
+
+def ways(*items):
+    """[(tags, [(x, y), ...])] as build_data.py holds them: (ways, nodes)."""
+    nodes, out = {}, []
+    for i, (tags, pts) in enumerate(items):
+        ids = [f"{i}_{p[0]}_{p[1]}" for p in pts]
+        nodes.update(zip(ids, pts))
+        out.append((str(i), ids, tags))
+    return out, nodes
+
+
+@unittest.skipUnless(barriers, "shapely is needed")
+class Between(unittest.TestCase):
+    def between(self, tags, pts, a=(0, 50), b=(100, 50)):
+        return barriers.Barriers(*ways((tags, pts))).between(a, b)
+
+    def test_what_stops_a_walk(self):
+        up = [(50, 0), (50, 100)]
+        for tags, pts, want in (({"natural": "water"}, SQUARE, "water"), ({"landuse": "reservoir"}, SQUARE, "water"),
+                                ({"waterway": "riverbank"}, SQUARE, "water"), ({"waterway": "river"}, up, "river"),
+                                ({"waterway": "canal"}, up, "river"), ({"railway": "rail"}, up, "railway"),
+                                ({"natural": "cliff"}, up, "cliff")):
+            self.assertEqual(self.between(tags, pts), want, tags)
+
+    def test_what_does_not(self):
+        up = [(50, 0), (50, 100)]
+        for tags, pts in (({"waterway": "stream"}, up), ({"waterway": "river", "tunnel": "culvert"}, up), ({"railway": "rail", "tunnel": "yes"}, up),
+                          ({"railway": "rail", "bridge": "yes"}, up), ({"railway": "abandoned"}, up), ({"railway": "funicular"}, up),
+                          ({"natural": "water", "intermittent": "yes"}, SQUARE), ({"natural": "wood"}, SQUARE), ({}, up)):
+            self.assertIsNone(self.between(tags, pts), tags)
+
+    def test_a_walk_beside_it(self):
+        self.assertIsNone(self.between({"natural": "water"}, SQUARE, (0, 120), (100, 120)))
+
+    def test_a_station_on_the_track_or_the_shore(self):
+        self.assertIsNone(self.between({"railway": "rail"}, [(50, 0), (50, 100)], (49, 50), (100, 50)))
+        self.assertIsNone(self.between({"natural": "water"}, SQUARE, (59, 50), (100, 50)))
+
+    def test_a_lake_drawn_in_pieces(self):
+        """A large lake is a relation: its shore comes as separate ways without a tag."""
+        w, n = ways(({}, SQUARE[:3]), ({}, SQUARE[2:]))
+        lake = [({"type": "multipolygon", "natural": "water"}, ["0", "1"])]
+        self.assertEqual(barriers.Barriers(w, n, lake).between((0, 50), (100, 50)), "water")
+        self.assertEqual(barriers.Barriers(w[:1], n, lake).between((50, -20), (50, 50)), "water", "half of it is not in the extract")
+
+    def test_land_cover_only_when_the_extract_has_no_water(self):
+        wet = lambda a, b: True
+        w, n = ways(({"waterway": "stream"}, [(0, 0), (1, 1)]))
+        self.assertIsNone(barriers.Barriers(w, n, other=lambda: wet).between((0, 50), (100, 50)))
+        self.assertEqual(barriers.Barriers([], {}, other=lambda: wet).between((0, 50), (100, 50)), "water")
+        self.assertIsNone(barriers.Barriers([], {}, other=lambda: None).between((0, 50), (100, 50)))
+
+
+@unittest.skipUnless(barriers, "shapely is needed")
+class OnlyWay(unittest.TestCase):
+    LIFT = [{"a": 0, "b": 1, "k": "l", "bi": False}, {"a": 2, "b": 3, "k": "l", "bi": False}]
+
+    def test_a_link_that_is_the_only_way_between_lifts_comes_back(self):
+        only, spare = {"a": 1, "b": 2, "k": "w", "bi": True, "len": 90}, {"a": 1, "b": 2, "k": "w", "bi": True, "len": 190}
+        self.assertEqual(barriers.only_way(self.LIFT, [spare, only]), [only])
+        self.assertEqual(barriers.only_way(self.LIFT + [spare], [only]), [])
+
+
+@unittest.skipUnless(build_data, "numpy, rasterio, shapely and pyproj are needed")
+class Built(Invented or unittest.TestCase):
+    """The invented hill with a hotel behind a river, and two lifts at a lake."""
+    LIFTS = {1: ("Long Chair", "chair_lift", [(0, 0), (1500, 0)]), 2: ("Short Tow", "drag_lift", [(0, 200), (500, 200)])}
+    RUNS = {11: ("Front Side", [(1500, 10), (1400, -700), (300, -700), (20, -20)]), 12: ("Tow Run", [(500, 205), (400, 300), (0, 205)]),
+            13: ("Way Down", [(1500, 10), (900, 500), (400, 300)])}
+    EXTRA = [({"waterway": "river"}, [(-60, -900), (-60, 900)]), ({"highway": "path"}, [(-190, 150), (-190, 300)]),
+             ({"natural": "water"}, [(-30, 60), (60, 60), (60, 140), (-30, 140), (-30, 60)]),
+             ({"tourism": "hotel", "building": "hotel", "name": "River Inn"}, [(-90, 200), (-80, 200), (-80, 210), (-90, 210), (-90, 200)]),
+             ({"tourism": "hotel", "building": "hotel", "name": "Island Inn"}, [(-90, -20), (-80, -20), (-80, -10), (-90, -10), (-90, -20)])]
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        text, k, add = open(f"{cls.tmp.name}/map.osm").read(), 10_000, []
+        for wid, (tags, pts) in enumerate(cls.EXTRA, 500):
+            refs = []
+            for x, y in pts:
+                if refs and (x, y) == pts[0]:       # closed, as the source writes it: the first point again
+                    refs.append(refs[0])
+                    continue
+                k += 1
+                lon, lat = cls.at(x, y)
+                add.append(f'<node id="{k}" lon="{lon}" lat="{lat}"/>')
+                refs.append(f'<nd ref="{k}"/>')
+            add.append(f'<way id="{wid}">{"".join(refs)}{"".join(f"""<tag k="{a}" v="{b}"/>""" for a, b in tags.items())}</way>')
+        with open(f"{cls.tmp.name}/map.osm", "w") as f:
+            f.write(text.replace("</osm>", "".join(add) + "</osm>"))
+
+    def test_no_walk_through_the_river_or_the_lake(self):
+        R, said = self.build()
+        with mock.patch.object(barriers.Barriers, "between", lambda *a: None):
+            B, _ = self.build()
+        at = lambda R, name: next(p for p in R["pois"] if p["name"] == name)
+        x = lambda R, n: R["graph"]["nodes"][n][0] - R["lifts"][0]["pts"][0]
+        links = lambda R, n: [e for e in R["graph"]["edges"] if n in (e["a"], e["b"])]
+        far = lambda R, n: [round(x(R, e["b"] if e["a"] == n else e["a"])) for e in links(R, n)]
+        self.assertEqual(far(B, at(B, "River Inn")["n"]), [0])
+        self.assertEqual(far(R, at(R, "River Inn")["n"]), [-190], "tied to the path on its own bank")
+        # nothing on its own bank: it stays on the map with a point nothing leads to. Without a point (n = -1) the app would
+        # start from its position and walk straight through the river again
+        self.assertEqual(far(B, at(B, "Island Inn")["n"]), [20])
+        self.assertEqual((at(R, "Island Inn")["n"] >= 0, far(R, at(R, "Island Inn")["n"])), (True, []))
+        base = lambda R: {e["a"] for e in R["graph"]["edges"] if e["k"] == "l"}
+        tied = lambda R: [e for e in R["graph"]["edges"] if e["k"] == "w" and {e["a"], e["b"]} == base(R)]
+        self.assertEqual((len(tied(B)), len(tied(R))), (1, 1), "the only way from the tow to the chair stays")
+        self.assertIn("LOOK: the only way between two lifts leads through a water: 200 m", said)
+        tow = next(p["name"] for p in R["pois"] if p["kind"] == "lift" and "Tow" in p["name"])
+        R, said = self.build(links=[[tow, "trail:Front Side"]])        # another way, written by hand: kept, and said
+        self.assertEqual(len(tied(R)), 0)
+        self.assertIn("LOOK: a link of the config leads through a water", said)
+        self.assertIn("joins left out: they lead through", said)
+
+
+if __name__ == "__main__":
+    unittest.main()
