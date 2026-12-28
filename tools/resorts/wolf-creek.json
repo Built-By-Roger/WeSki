@@ -64,12 +64,17 @@
  "split_ways_note": "Feather Duster is black down to where Laverty Lane comes in and Lower Feather Duster, blue, from there (the same map and the grooming report, read 2026-12-26, two readers)",
  "split_ways": {
   "1252155667": [
-   [
-    -106.77561,
-    37.461574
-   ],
+   [-106.77561, 37.461574],
    "Feather Duster",
    "Lower Feather Duster"
   ]
- }
+ },
+ "walks": [
+  [
+   [-106.789002, 37.455419],
+   [-106.788513, 37.455033],
+   [-106.787801, 37.454962]
+  ]
+ ],
+ "walks_note": "2026-12-28: the Knife Ridge Staircase, from the gate at the top of the Alberta Lift by The Notch to the top of Staircase Glades. The resort's 2026 trail map (wolfcreekski.com, WolfCreekTrailMap_2026_small.pdf, read 2026-12-28) prints the name and the gate but no line: the place is read from the map, not drawn there. It climbs 25 m, at most 22 degrees. It stands in for the build's own walk up the face of Staircase Glades (36 degrees), which has to go again after a rebuild (row 463 of tools/bulk/rebuild-queue.md)"
 }
