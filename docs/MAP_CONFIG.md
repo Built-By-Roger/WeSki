@@ -165,14 +165,15 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   joins and uphill "ski" joins; `tests/connections*.test.js` fails on anything new beyond each resort's allow-list in
   `tests/fixtures/connections/<id>.json`.
 - **Straight joins over water, a railway or a cliff.** `tools/build_data.py` asks `tools/barriers.py` before it ties a place,
-  a lift station or a loose run end to something with a straight line. A place gets the nearest path or run on its own side
-  (160 m), or none: then directions say there is no way. A join that is the only way from one lift to another stays, and the
+  a lift station or a loose run end to something with a straight line. A place gets the nearest path or run on
+  its own side that leads to a lift (160 m), or none: then directions say there is no way. A join that is the only way from one lift to another stays, and the
   build prints `LOOK: the only way between two lifts leads through ...`; so does a `links` line of the config that crosses
   one. Look at the map there: draw the bridge or tunnel people use, or take the join out. What counts comes from the
   extract (streams, tunnels and railway bridges do not); an extract without any water is checked against ESA WorldCover.
 - `python3 tools/check_water.py <id>` lays the made-up joins and the shown runs of a built map over WorldCover's open water
-  (10 m, 2021) and lists what lies over it. It changes nothing. It misses ponds dug after 2021 and rivers narrower than
-  about 10 to 15 m, and takes deep shadow on a steep slope for water now and then, so look at the place first.
+  (10 m, 2021) and lists what lies over it. It changes nothing. It misses ponds dug after 2021 and most rivers narrower
+  than about 10 to 15 m (15 of 19 known crossings found at Sölden on the line itself, 19 with the look to the side, but only
+  2 of 8 at St. Johann in Tirol): a map without finds is not a map without crossings. It also takes deep shadow on a steep slope for water now and then, so look at the place first.
 - `tests/resort-maps.js` fails when a run on the resort's list cannot be reached from any lift without the hidden runs and
   lifts, which directions never use. After a look at the map, write the reason under `unreachable` in the same file,
   starting with `climb:` (only over an uphill stretch; the test makes sure that directions find it), `no way:` (none

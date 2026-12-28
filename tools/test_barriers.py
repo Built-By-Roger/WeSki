@@ -82,7 +82,8 @@ class Built(Invented or unittest.TestCase):
     LIFTS = {1: ("Long Chair", "chair_lift", [(0, 0), (1500, 0)]), 2: ("Short Tow", "drag_lift", [(0, 200), (500, 200)])}
     RUNS = {11: ("Front Side", [(1500, 10), (1400, -700), (300, -700), (20, -20)]), 12: ("Tow Run", [(500, 205), (400, 300), (0, 205)]),
             13: ("Way Down", [(1500, 10), (900, 500), (400, 300)])}
-    EXTRA = [({"waterway": "river"}, [(-60, -900), (-60, 900)]), ({"highway": "path"}, [(-190, 150), (-190, 300)]),
+    EXTRA = [({"waterway": "river"}, [(-60, -900), (-60, 600)]), ({"highway": "path"}, [(-190, 150), (-190, 300)]),
+             ({"highway": "path"}, [(-240, 150), (-240, 300), (-240, 700), (100, 700), (400, 300)]),
              ({"natural": "water"}, [(-30, 60), (60, 60), (60, 140), (-30, 140), (-30, 60)]),
              ({"tourism": "hotel", "building": "hotel", "name": "River Inn"}, [(-90, 200), (-80, 200), (-80, 210), (-90, 210), (-90, 200)]),
              ({"tourism": "hotel", "building": "hotel", "name": "Island Inn"}, [(-90, -20), (-80, -20), (-80, -10), (-90, -10), (-90, -20)])]
@@ -114,7 +115,8 @@ class Built(Invented or unittest.TestCase):
         links = lambda R, n: [e for e in R["graph"]["edges"] if n in (e["a"], e["b"])]
         far = lambda R, n: [round(x(R, e["b"] if e["a"] == n else e["a"])) for e in links(R, n)]
         self.assertEqual(far(B, at(B, "River Inn")["n"]), [0])
-        self.assertEqual(far(R, at(R, "River Inn")["n"]), [-190], "tied to the path on its own bank")
+        self.assertEqual(far(R, at(R, "River Inn")["n"]), [-240],
+                         "tied to the path on its own bank that leads to the lifts, not to the nearer one that leads nowhere")
         # nothing on its own bank: it stays on the map with a point nothing leads to. Without a point (n = -1) the app would
         # start from its position and walk straight through the river again
         self.assertEqual(far(B, at(B, "Island Inn")["n"]), [20])

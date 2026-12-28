@@ -981,7 +981,28 @@ def main():
                             [({t.get("k"): t.get("v") for t in rel.findall("tag")},
                               [m.get("ref") for m in rel.findall("member") if m.get("type") == "way"]) for rel in root.findall("relation")],
                             lambda: land_cover_water(proj, W, H))
-    moved, alone = [], []
+    moved, alone, joined = [], [], None
+
+    def lead_on():
+        """The lines joined to a lift one way or another, without the joins that lie over water."""
+        near = defaultdict(set)
+        for w in gw:
+            ns = [n for _, n in w["cuts"]]
+            for a, b_ in zip(ns, ns[1:]):
+                near[a].add(b_)
+                near[b_].add(a)
+        for a, b_, *_ in links:
+            if not bar.between(G.pts[a], G.pts[b_]):
+                near[a].add(b_)
+                near[b_].add(a)
+        seen = {n for w in ls for _, n in w["cuts"]}
+        todo = list(seen)
+        while todo:
+            new = near[todo.pop()] - seen
+            seen |= new
+            todo += new
+        return [any(n in seen for _, n in w["cuts"]) for w, _ in all_lines]
+
     # lift ends first: they are the lift's own graph nodes, and a marker mapped on the same
     # spot must not take that node from them
     for P in pois:
@@ -998,10 +1019,15 @@ def main():
             continue
         pn = G.node(pt, merge=False)
         P["n"] = pn
-        # the nearest line on its own bank. With none the place keeps a point nothing leads to, and directions say there is
-        # no way: without a point the app starts from its position and walks straight through the river
+        # The nearest line, unless it is on the other bank: then the nearest one on this bank that leads to a lift. With none
+        # the place keeps a point nothing leads to, and directions say there is no way: without a point the app starts from
+        # its position and walks straight through the river.
         for i in near:
             line = all_lines[i][1]
+            if i != near[0]:
+                joined = joined or lead_on()
+                if not joined[i]:
+                    continue
             if not bar.between(pt, line.interpolate(line.project(Point(pt))).coords[0]):
                 links.append((pn, cut(all_lines[i][0], pt), "w", True))
                 if i != near[0]:

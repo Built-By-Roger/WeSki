@@ -103,6 +103,12 @@ class Links(unittest.TestCase):
         R = {**self.MAP, "proj": PROJ, "trails": []}
         self.assertEqual(check_water.check(R, lake(-20, 0, -20, 180)), [])
 
+    def test_a_river_just_beside_the_line(self):
+        """The squares of a narrow river have gaps: the link passes through one, the water is 10 m to the side."""
+        R = {**self.MAP, "proj": PROJ, "trails": []}
+        got = [f for f in check_water.check(R, lake(50, 70, 5, 30)) if f["what"] == "lift to lift"]
+        self.assertEqual([(f["wet"], round(f["beside"], -1), f["across"]) for f in got], [(0, 20, True)])
+
 
 if __name__ == "__main__":
     unittest.main()
