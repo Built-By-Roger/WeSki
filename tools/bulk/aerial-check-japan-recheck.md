@@ -40,4 +40,14 @@
 
 The number of runs counts every run inside a picture, not only the one it was made for.
 
+## Corrected maps
+
+- **Hakusan Ichirino, らくらくコース（上部）** (452826534, red): map 04c07db64ebc, from 0cafbd5a9d3f. Between about 220 and 640 m from its top it lay up to 27 m beside its road, which shows in the hill shadow once the picture is made lighter. Moved onto the road. Photo score 0.01 to 0.09, 703 to 672 m, climb 9.8 to 1.5 m, steepest 30 m 28.4 to 29.0 degrees, near the top, where the line did not move. The line check accepts it.
+- **Megahira, 1000林間** (451787840, green): map 2b4de1fed597, from 39c01a058c47. For about 60 m it lay up to 14 m beside its track in the wood. Moved onto the track. 688 to 702 m. **Written exception** (the controller, 2026-12-28, under the rule for narrow forest tracks in `docs/LINE_ACCURACY.md`): the check refuses it, because the photo score rises only from 0.13 to 0.14. It is one continuous track by eye. Climb 0.2 to 0.3 m and steepest 30 m 14.4 to 15.0 degrees: these traces come from where the measuring points fall, the steepest ground is at the top and did not move.
+- **Aizukogen Nango, 高山コース** (1546557452, red): map e990a23b90cd, from 218f284e0a9d. Between about 330 and 560 m from its top it lay up to 12 m inside the trees beside its lane, and for about 110 m near its foot up to 29 m inside the trees beside the open slope. Both pieces now lie on open ground. 1287 to 1302 m, climb 34.8 m as before, steepest 30 m 23.8 to 23.9 degrees. **Written exception** (the controller, 2026-12-28): the photo score stays at 0.07. The piece at the foot is the edge of an open slope, not a track, so this is one case and no new rule. Record 19 says a line on the slope would climb more; that came from a trial line read off a faulty picture.
+
+Trips between all lift tops and bottoms, both ways, all four levels, with today's directions and with v1.3.0: none lost, none with more ground above the skier's level (at Hakusan Ichirino 9 with less), none over 5 minutes longer. No run lost.
+
+**A second pair of eyes.** The controller drew five moved lines again on its own, with `map_picture.py`: 454570742 at Hakuba 47, 20513101460 at Nayoro, 20452826534 at Hakusan Ichirino, 503094470 at Mt. T and 482033654 at Sumikawa. All five lie on their lane or road, at Nayoro at most a few metres into its edge. It looked at the three new lines the same way.
+
 **Proof of the repair.** A dot was drawn at the true place of each lift station, worked out from the map's UTM grid and not from the map's own formula, and read back from the picture: Mizuho Highland (10 stations) at most 1.4 m off, Shirakaba Kogen Kokusai (8) 1.5 m, Charmant Hiuchi (6) 1.2 m, Koide (6) 0.9 m. The faulty way was 7.9 to 11.9 m off at the same stations. New pictures come from `tools/dev/map_picture.py`, whose test does the same.
