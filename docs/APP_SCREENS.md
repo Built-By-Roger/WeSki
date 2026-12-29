@@ -164,7 +164,8 @@ All free. None of it shows or uses a top speed. Not tried on a real phone.
 
 **Badges** (`src/badges.js` the rules, `src/badgesui.js` the screen): 28 badges for ski days, vertical, runs, distance,
 mountains, countries, early lifts, full days, days in a row and seasons. They are worked out from the saved days each time,
-so nothing is stored for them, and deleting a day can take a badge away. Simulated days and days without a run never count.
+so nothing is stored for them, and deleting a day can take a badge away. Simulated days and days without a run never count. Imported
+days count (Zach, 2026-12-29), but one from a mountain without a map here counts for no mountain or country.
 There is no badge for speed, hard runs, closed terrain, skiing in the dark, skiing alone, or a record in one day: a badge
 must not push a tired skier on. An early lift counts from 7:00 to 9:00 and a full day is 5 hours between 7:00 and 17:00, in
 the mountain's own time. They open from the top of History. A new badge shows one short note after the day is saved, never

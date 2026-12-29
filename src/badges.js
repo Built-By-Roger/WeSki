@@ -39,14 +39,15 @@ export function localTime(ms, tz) {
 /** The country at the end of a mountain's region ("Tyrol, Austria"), or null. */
 export const countryOf = (place) => (typeof place?.region === 'string' && place.region.split(',').pop().trim()) || null;
 
-/** One saved session made small: only what badges and totals need, without its track. place: its entry in the mountain list. */
+/** One saved session made small: only what badges and totals need, without its track. place: its entry in the mountain list.
+ *  An imported day from a mountain without a map here (`origin`, #1024) names no mountain and no country. */
 export function sessionSummary(s, place = null) {
   const st = s.stats || {}, tz = place?.tz, start = num(s.start);
   const timed = (list) => (Array.isArray(list) ? list : []).filter((r) => num(r?.t0) && num(r?.t1));
   const lifts = timed(st.lifts), day = localTime(start, tz).day;
   const inDay = [...timed(st.runs), ...lifts].filter((r) => { const a = localTime(r.t0, tz), b = localTime(r.t1, tz); return a.day === day && b.day === day && a.min >= MORNING && b.min <= EVENING; });
   return {
-    id: s.id, start, day, resort: s.resort || 'jay-peak', sim: !!s.sim, south: place?.lat < 0, country: countryOf(place),
+    id: s.id, start, day, resort: s.origin ? null : s.resort || 'jay-peak', sim: !!s.sim, imported: !!s.imported, south: (s.origin ?? place)?.lat < 0, country: s.origin ? null : countryOf(place),
     vert: num(st.vert), runs: Math.round(num(st.runCount)), dist: num(st.skiDist),
     early: lifts.some((l) => { const at = localTime(l.t0, tz); return at.day === day && at.min >= MORNING && at.min < EARLY; }),
     from: inDay.length ? Math.min(...inDay.map((r) => r.t0)) : null, to: inDay.length ? Math.max(...inDay.map((r) => r.t1)) : null,
@@ -76,7 +77,8 @@ export function badgeState(summaries) {
     const day = dayNumber(x.day);
     if (day !== last) row = day - last === 1 && last !== null ? row + 1 : 1;
     last = day;
-    sets.day.add(x.day); sets.resort.add(x.resort); sets.season.add(seasonOf(x));
+    sets.day.add(x.day); sets.season.add(seasonOf(x));
+    if (x.resort) sets.resort.add(x.resort);
     if (x.country) sets.country.add(x.country);
     if (x.early) sets.early.add(x.day);
     if (x.from != null) {   // several sessions on one day (a break, a group joined) are one day out
@@ -105,12 +107,13 @@ export function seasonStart(today, south = false) {
 
 /**
  * Totals for comparing in a group: whole metres and counts, today and this season, never a speed, a mountain or a time.
+ * Imported days (#1024) are left out: bringing them in is no choice to show them to a group.
  * Returns {today: {v, r}, season: {v, r, d}}. today: 'YYYY-MM-DD' at the mountain.
  */
 export function totalsOf(summaries, today, south = false) {
   const from = seasonStart(today, south), out = { today: { v: 0, r: 0 }, season: { v: 0, r: 0, d: 0 } }, days = new Set();
   for (const x of summaries) {
-    if (!counts(x) || x.day < from || x.day > today) continue;
+    if (!counts(x) || x.imported || x.day < from || x.day > today) continue;
     out.season.v += x.vert; out.season.r += x.runs; days.add(x.day);
     if (x.day === today) { out.today.v += x.vert; out.today.r += x.runs; }
   }
