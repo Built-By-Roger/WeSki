@@ -559,6 +559,7 @@ async function boot() {
       hideSplash();
       if (saved) ageChecked.then(() => { const cur = prefs.get('group', null); if (cur) joinGroup(saved.code, saved.sharing, true, saved.resume, saved.nick ? { nick: saved.nick } : null); });
       if (back?.resort === want) restoreAfterReload(back, acctReady);
+      if (back?.group && !S.group && !acct.account()?.linkOffer) openSheet('group');
     } catch (e) { bootFailed(e); }
     return;
   }
@@ -1239,12 +1240,13 @@ async function reloadKeepingPlace() {
   }
   if (updates) updates.reloadNow(); else location.reload();   // the bar also shows when a language file is missing
 }
-/** What to reopen after a Reload tapped inside a mountain (read once; ignored if old). */
+/** What to reopen after a Reload tapped inside a mountain, or after signing in on Apple's or Google's page on the way to
+ *  creating a group (`group`; signing in may take a while). Read once; ignored if old. */
 function takeReopen() {
   try {
     const v = JSON.parse(sessionStorage.getItem(REOPEN) || 'null');
     sessionStorage.removeItem(REOPEN);
-    return v && Date.now() - v.at < 60 * 1000 && placeById(v.resort)?.available ? v : null;
+    return v && Date.now() - v.at < (v.group ? 15 : 1) * 60 * 1000 && placeById(v.resort)?.available ? v : null;
   } catch { return null; }
 }
 const updates = 'serviceWorker' in navigator && location.protocol === 'https:'
@@ -1897,7 +1899,7 @@ async function startFamilyGroup(btn) {
     hideModal(); S.familyOn = false;
     await joinGroup(code, true, false, false, { pk });
     openSheet('group');
-  } catch (err) { btn.disabled = false; if (err.signIn) { hideModal(); askAccount(); } else toast(t(err.message)); }
+  } catch (err) { btn.disabled = false; if (err.signIn) { hideModal(); await acct.refreshMe(); askAccount(); } else toast(t(err.message)); }
 }
 
 /** The child code on the parent's phone: a QR code for the child's phone camera, and the same code to type. */
@@ -3035,10 +3037,19 @@ const UPSELL = {
   costume: ['Costumes any time', 'In a group everyone can wear costumes. With a pass you wear yours any time, also skiing on your own.'],
 };
 const passBadge = () => (acct.hasPass() ? '' : ` <span class="pass-badge">${ICON.ticket}${t('Pass')}</span>`);
+/** Ask the phone's store for its prices, once; the pass screen is drawn again when they arrive. */
+function loadStorePrices(store) {
+  if (!store || S.storePrices) return;
+  S.storePrices = {};
+  store.prices().then((p) => { S.storePrices = p || {}; if (S.sheet === 'pass') renderSheet(); }).catch(() => {});
+}
 function upsell(why) {
   const [title, text] = UPSELL[why] || UPSELL.directions;
   const c = acct.config(), me = acct.account(), P = c.plans || {};
-  const price = (k) => (P[k] ? `$${P[k].price.toFixed(2)}` : '');
+  // in the phone apps only the store's own price, or none until it has answered: that is what gets charged
+  const store = acct.nativeStore();
+  loadStorePrices(store);
+  const price = (k) => esc((store ? S.storePrices[k] : P[k] && `$${P[k].price.toFixed(2)}`) || '');
   const trialLeft = !me?.trialUsed && !me?.pass?.active;
   const trialBtn = !trialLeft ? '' : me?.signedIn
     ? '<button class="btn" data-act="up-trial">Try a free day</button>'
@@ -3046,8 +3057,8 @@ function upsell(why) {
   showModal(`<div class="modal-box upsell"><button class="x" data-act="modal-cancel" aria-label="Close">✕</button>
     <p class="kicker">${ICON.ticket} ${t('Part of the SkiWithMe Pass')}</p>
     <h2>${title}</h2><p>${text}</p>
-    ${P.day && P.season ? `<p class="sub">${t('Day Pass {0} · Season Pass {1} a year', price('day'), price('season'))}</p>` : ''}
-    ${P.crew ? `<p class="sub">${esc(t('Skiing with friends? The Crew Season Pass covers {0} people for {1} a year.', P.crew.seats, price('crew')))}</p>` : ''}
+    ${price('day') && price('season') ? `<p class="sub">${t('Day Pass {0} · Season Pass {1} a year', price('day'), price('season'))}</p>` : ''}
+    ${P.crew && price('crew') ? `<p class="sub">${t('Skiing with friends? The Crew Season Pass covers {0} people for {1} a year.', esc(P.crew.seats), price('crew'))}</p>` : ''}
     ${trialBtn}
     <button class="btn ${trialBtn ? 'alt' : ''}" data-act="up-plans" data-why="${esc(why)}">See plans</button>
     <button class="learn" data-act="modal-cancel">Not now</button></div>`);
@@ -3175,7 +3186,7 @@ function sheetPass(why) {
   who = simNote() + who;
   // inside the iPhone app: Apple only, with Apple's own prices (in the buyer's currency) once the App Store answers
   const store = acct.nativeStore();
-  if (store && !S.storePrices) { S.storePrices = {}; store.prices().then((p) => { S.storePrices = p || {}; if (S.sheet === 'pass') renderSheet(); }).catch(() => {}); }
+  loadStorePrices(store);
   const google = store?.name === 'google';
   // Google Play: Buy shows once our server can check purchases with Google (its key is set)
   const canBuy = google ? !!c.googlePlay : store ? true : !!c.paddle;
@@ -4161,9 +4172,14 @@ async function onClick(e) {
     case 'signin-provider': {
       const mode = b.dataset.mode === 'add' ? 'add' : 'in';
       // the website leaves for Apple's or Google's page: remember a pass to buy right after
-      try { if (S.buyAfter) sessionStorage.setItem('weski:buyAfter', S.buyAfter); } catch { /* private mode */ }
+      // ...or the mountain where a group was being created
+      try {
+        if (S.buyAfter) sessionStorage.setItem('weski:buyAfter', S.buyAfter);
+        if (S.groupAfter && S.place) sessionStorage.setItem(REOPEN, JSON.stringify({ resort: S.place.id, at: Date.now(), pin: S.pin || null, group: true }));
+      } catch { /* private mode */ }
       b.disabled = true;
       const r = await acct.providerSignIn(b.dataset.p, mode).catch(() => ({ error: 'Check your connection and try again.' }));
+      try { sessionStorage.removeItem(REOPEN); } catch { /* private mode */ }   // still here: a phone app, or it failed
       b.disabled = false;
       if (r.cancelled) break;
       await afterProvider(r, mode);
@@ -4291,7 +4307,7 @@ async function onClick(e) {
       if (acct.config().paywall && !acct.signedIn()) { askAccount(); break; }
       if (S.familyOn) { familyNotice(); break; }
       b.disabled = true;
-      try { const code = await createGroup(); S.groupFresh = code; await joinGroup(code, true); openSheet('group'); } catch (err) { b.disabled = false; if (err.signIn) askAccount(); else toast(err.message); }
+      try { const code = await createGroup(); S.groupFresh = code; await joinGroup(code, true); openSheet('group'); } catch (err) { b.disabled = false; if (err.signIn) { await acct.refreshMe(); askAccount(); } else toast(err.message); }
       break;
     case 'family-agree': b.disabled = true; await startFamilyGroup(b); break;
     case 'family-cancel': S.familyOn = false; hideModal(); renderSheet(); break;

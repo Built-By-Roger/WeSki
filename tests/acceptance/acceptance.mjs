@@ -2,6 +2,7 @@
 // in light and dark, and writes a report and screenshots to smoke-output/acceptance/. See docs/FORECAST.md.
 import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';
+import { FREE_FORECAST_DAYS } from '../../src/passrules.js';
 
 const BASE = process.argv[2] || 'https://skiwithme.builtbyroger.app';
 const OUT = 'smoke-output/acceptance';
@@ -200,7 +201,7 @@ async function run(browser, cfg, report) {
   await finish();
 }
 
-/** Without a pass: six days at one mountain at a time, kept through a reload, and everything else behind the pass pop-up. */
+/** Without a pass: the free days at one mountain at a time, kept through a reload, and everything else behind the pass pop-up. */
 async function freeSteps(page, r, { shot, layout, openDay }) {
   const taste = async (query, name) => {
     await page.click('#sheet [data-act="fc-choose"]');
@@ -223,8 +224,8 @@ async function freeSteps(page, r, { shot, layout, openDay }) {
   r.steps.free_day = await openDay(0);
   await shot('3-free-day');
   await layout('free day');
-  // the five days after today, then the first one behind the pass
-  for (let i = 0; i < 5; i++) await page.click('.fc-stepper [data-act="fc-step"][data-dir="next"]');
+  // the free days after today, then the first one behind the pass
+  for (let i = 0; i < FREE_FORECAST_DAYS - 1; i++) await page.click('.fc-stepper [data-act="fc-step"][data-dir="next"]');
   await page.click('.fc-stepper [data-act="fc-upsell"]');
   await passPopup();
   await page.click('.fc-back');
@@ -252,7 +253,7 @@ writeFileSync(`${OUT}/report.json`, JSON.stringify({ base: BASE, at: new Date().
 const checks = (v) => {
   const s = v.steps || {};
   return [
-    ...['free_firstDays', 'free_secondDays', 'free_daysAfterReload'].map((k) => s[k] && (s[k].length !== 2 || s[k].some((x) => /No forecast/.test(x))) && `${k}: expected a forecast for today and tomorrow, got ${JSON.stringify(s[k])}`),
+    ...['free_firstDays', 'free_secondDays', 'free_daysAfterReload'].map((k) => s[k] && (s[k].length !== FREE_FORECAST_DAYS || s[k].some((x) => /No forecast/.test(x))) && `${k}: expected a forecast for ${FREE_FORECAST_DAYS} days, got ${JSON.stringify(s[k])}`),
     s.s2_emptyPromptAfterRemovingAll === false && 'no "Where should you ski?" prompt after removing every mountain',
     s.s1_backSamePlace && !Object.values(s.s1_backSamePlace).every(Boolean) && `Back did not return to the same place: ${JSON.stringify(s.s1_backSamePlace)}`,
     s.s2_rowsAfterReorder && s.s2_rowsAfterReload && s.s2_rowsAfterReorder.join() !== s.s2_rowsAfterReload.join() && 'row order changed through reload',
