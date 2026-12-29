@@ -1,7 +1,8 @@
 // The invite link (#1027, src/joinlink.js): what is read from it, that the code leaves the address bar, and that it is
 // kept until the join box can be shown. Joining through it with the real server: tests/smoke/server.mjs.
 import { beforeEach, describe, expect, it } from 'vitest';
-import { catchJoinLink, joinLink, keepJoinLink, takeJoinLink } from '../src/joinlink.js';
+import { MAX_MEMBERS } from '../worker/room.js';
+import { catchJoinLink, groupFull, joinLink, keepJoinLink, takeJoinLink } from '../src/joinlink.js';
 
 const SITE = 'https://skiwithme.builtbyroger.app';
 const storage = (kept = {}) => ({
@@ -42,6 +43,14 @@ describe('the invite link', () => {
     for (const other of ['/', '/?child=ABCDEF-GHJKMN', '/#K7M2QX', '/joined#K7M2QX', '/?skip=jay-peak']) {
       expect(open(SITE + other), other).toEqual({ link: null, bar: SITE + other });
     }
+  });
+});
+
+describe('a full group', () => {
+  it('is known from the look-up, before the person leaves their own group', () => {
+    expect(groupFull({ members: MAX_MEMBERS - 1 })).toBe(false);
+    expect(groupFull({ members: MAX_MEMBERS })).toBe(true);
+    expect(groupFull({ code: 'K7M2QX' })).toBe(false);
   });
 });
 

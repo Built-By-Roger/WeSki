@@ -64,7 +64,7 @@ import { ActivityGate, activityFor, nearSkiing } from './activity.js';
 import { BatteryWatch, shareLowBattery } from './battery.js';
 import { CompassSmoother } from './compass.js';
 import { inviteMessage, shareInvite } from './invite.js';
-import { catchJoinLink, keepJoinLink, takeJoinLink } from './joinlink.js';
+import { catchJoinLink, groupFull, keepJoinLink, takeJoinLink } from './joinlink.js';
 import { createSensors, sensorOn, motionState } from './sensors.js';
 
 const $ = (s) => document.querySelector(s);
@@ -1011,7 +1011,7 @@ function startJoinAsk(link = null) {
     <p class="err" id="join-err" role="alert">${link && !code ? t('This invite link is not complete. Ask your friend for the code.') : ''}</p>
     <p class="note">Your location is shared with the group as soon as you create or join it. You can pause it any time.</p>
     <button class="btn" data-act="start-join-go">${now ? t('Leave my group and join') : 'Join Group'}</button><button class="btn alt" data-act="modal-cancel">Cancel</button>
-    ${link && !IN_APP ? `<p class="note">${t('Prefer the phone app? Get it, then tap Join Group there and enter this code.')} <a href="/about#get" style="color:inherit">${t('Get the app')}</a></p>` : ''}</div>`);
+    ${link && !IN_APP ? `<p class="note">${t('Prefer the phone app? Get it, then tap Join Group there and enter this code.')} <a href="/about#get" target="_blank" rel="noopener noreferrer" style="color:inherit">${t('Get the app')}</a></p>` : ''}</div>`);
   if (!code) setTimeout(() => $('#f-join')?.focus(), 50);
 }
 /** After the start: the box for the invite link the app was opened with. A start that failed keeps it for the next try. */
@@ -1041,6 +1041,7 @@ async function startJoinGo(btn) {
   if (!btn.isConnected || isHidden('#modal')) return;   // cancelled meanwhile
   // from a link the person may be on a mountain, in another group: that one is left only now that the new one is found
   if (S.group && !S.group.state) return err(t('Not connected. Try again in a moment.'));
+  if (S.group && groupFull(info)) return err(t('This group is full. You are still in your own group.'));
   if (S.group?.state.family && S.group.state.owner === myId() && !confirm(t('Leave and end this group for everyone? Your child\'s nickname and location are deleted, and your runs are saved on this phone.'))) return err('');
   hideModal();
   if (!globe && r.id === S.place?.id) {
@@ -1971,7 +1972,7 @@ async function joinGroup(code, sharing = false, silent = false, resume = false, 
     state: (st) => {
       const first = !g.state;
       g.state = st; g.skew = g.client.skew || 0;
-      if (first && st.resort && st.resort !== S.place.id && placeById(st.resort)?.available) offerGroupMountain(g.code, placeById(st.resort));
+      if (first && st.resort && st.resort !== S.place.id && placeById(st.resort)?.available && !$('#modal:not(.hidden) #f-join')) offerGroupMountain(g.code, placeById(st.resort));
       if (first) {
         startSession('group');
         if (S.closures.size && !st.closures.length && !st.kid && !st.waiting) g.client.setClosures(...sharedClosures(S.closures, S.resort));

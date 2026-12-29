@@ -491,6 +491,7 @@ export default {
   3306: "Esci dal mio gruppo ed entra",
   3307: "Preferisci l'app per telefono? Scaricala, tocca lì il pulsante per entrare in un gruppo e inserisci questo codice.",
   3308: "Scarica l'app",
+  3309: "Questo gruppo è al completo. Sei ancora nel tuo gruppo.",
   2502: "Ultimi 7 giorni: base {0} / vetta {1}",
   2503: "Da un’analisi della neve ({0}) del {1}, non una misurazione.",
   1101: 'Nessun giorno scelto',

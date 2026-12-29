@@ -491,6 +491,7 @@ export default {
   3306: "Salir de mi grupo y unirme",
   3307: "¿Prefieres la app del teléfono? Descárgala, toca allí el botón de unirse a un grupo e introduce este código.",
   3308: "Descargar la app",
+  3309: "Este grupo está completo. Sigues en tu propio grupo.",
   2502: "Últimos 7 días: base {0} / cumbre {1}",
   2503: "De un análisis de nieve ({0}) del {1}, no es una medición.",
   1101: 'Ningún día elegido',

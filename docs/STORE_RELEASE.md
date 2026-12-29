@@ -388,7 +388,9 @@ Then a session builds the rest:
   step drops it while the profile lacks it), and an `autoVerify` intent filter for `https`, that host and `/join` in
   `ios-beta/configure_android.py`.
 - The app reading the link it was opened with: `ios-beta/` has no plugin for that yet (`@capacitor/app`, its `appUrlOpen`
-  event and `getLaunchUrl`), handing the code to the same join box, also while the app is already open.
+  event and `getLaunchUrl`), handing the code to the same join box, also while the app is already open. The app
+  must refuse a link to another group on a child's phone in a parent's group, as the website does (`startJoinAsk` in
+  `src/main.js`): on such a phone the app, not the browser, knows about the family group.
 - A try on a real iPhone and Android phone, from Messages and from a chat app.
 
 ## Not done yet (2026-12-01)

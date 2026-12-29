@@ -997,6 +997,7 @@ export default {
   3306: "Leave my group and join",
   3307: "Prefer the phone app? Get it, then tap Join Group there and enter this code.",
   3308: "Get the app",
+  3309: "This group is full. You are still in your own group.",
   2502: "Last 7 days: base {0} / summit {1}",
   2503: "From a snow analysis ({0}) for {1}, not a measurement.",
   1101: 'No days picked',

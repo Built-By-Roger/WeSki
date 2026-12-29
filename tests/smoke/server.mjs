@@ -332,7 +332,16 @@ try {
     await until(ben, 'Ben to be back in his group', (code) => globalThis.window.skiwithme?.group?.code === code && !!globalThis.window.skiwithme?.group.state, first);
     if (!(await ben.locator('#modal').innerText()).includes(`You are in group ${first} now.`)) throw new Error('Ben was not told that he is in a group');
     if (go) await joinFromLink(ben, 'Ben-switch', other);
-    else { await ben.locator('#modal [data-act="modal-cancel"]').click(); if (!(await inFirst())) throw new Error('Ben lost his group by cancelling'); }
+    else {
+      // a full group is said before he leaves his own
+      const lookup = `**/api/groups/${other.split('#')[1]}`;
+      await ben.route(lookup, (r) => r.fulfill({ json: { code: other.split('#')[1], resort: 'jay-peak', members: 20 } }));
+      await ben.locator('#modal [data-act="start-join-go"]').click();
+      await until(ben, 'Ben to read that the group is full', () => /This group is full/.test(globalThis.document.querySelector('#join-err')?.textContent));
+      if (!(await inFirst())) throw new Error('Ben lost his group to a full one');
+      await ben.unroute(lookup);
+      await ben.locator('#modal [data-act="modal-cancel"]').click(); if (!(await inFirst())) throw new Error('Ben lost his group by cancelling');
+    }
   }
   await sees(anna, 'Anna', 'Ben', BEN_LATER);
 

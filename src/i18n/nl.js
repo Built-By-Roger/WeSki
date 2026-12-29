@@ -491,6 +491,7 @@ export default {
   3306: "Mijn groep verlaten en meedoen",
   3307: "Liever de app op je telefoon? Download hem, tik daar op de knop om met een groep mee te doen en voer deze code in.",
   3308: "Download de app",
+  3309: "Deze groep is vol. Je zit nog in je eigen groep.",
   2502: "Laatste 7 dagen: basis {0} / top {1}",
   2503: "Uit een sneeuwanalyse ({0}) voor {1}, geen meting.",
   1101: 'Geen dagen gekozen',

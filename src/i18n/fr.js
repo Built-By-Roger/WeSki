@@ -491,6 +491,7 @@ export default {
   3306: "Quitter mon groupe et rejoindre",
   3307: "Tu préfères l'application ? Installe-la, puis touche le bouton pour rejoindre un groupe et saisis ce code.",
   3308: "Obtenir l'application",
+  3309: "Ce groupe est complet. Tu es toujours dans ton propre groupe.",
   2502: "7 derniers jours : bas {0} / sommet {1}",
   2503: "D’après une analyse de la neige ({0}) du {1}, pas une mesure.",
   1101: 'Aucun jour choisi',

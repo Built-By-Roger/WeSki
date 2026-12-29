@@ -144,8 +144,9 @@ tapped, as with a typed code.
 - **Why "#":** the code gives access to live locations. A browser never sends what follows "#", so the link puts it in no
   server log, link preview or referrer. It is taken out of the address bar and the history at once, and kept in the tab's
   own storage only until the box is shown.
-- **Already in a group:** the box says so and asks; the old group is left only after the new one is found.
-- **A child's phone in a parent's family group** refuses the link. A family group's own code works as when typed: the
+- **Already in a group:** the box says so and asks; the old group is left only after the new one is found and has room.
+- **A child in a parent's family group:** the link is refused in the browser where the child joined. Another browser, or the
+  website when the child joined in the app, cannot tell: the year-of-birth question guards there, as with a typed code. A family group's own code works as when typed: the
   person waits until the parent lets them in. The child code (`?child=`) is a different code and is not accepted here.
 - **Ended group, wrong or incomplete code:** the box says so. Tries count towards the same hourly limit as typed codes.
 - **Phone apps:** the link opens the website, also where the app is installed; the box says how to get the app and to enter

@@ -6,6 +6,10 @@ import { groupCode } from './safetext.js';
 const KEPT = 'weski:joinlink';
 let kept = null;                                  // for a browser that stores nothing
 
+const GROUP_MAX = 20;                             // MAX_MEMBERS in worker/room.js
+/** The group looked up (GET /api/groups/<code>) has no room: said before the person leaves the group they are in. */
+export const groupFull = (info) => info?.members >= GROUP_MAX;
+
 export const joinLink = (site, code) => `${site}/join#${code}`;
 
 /** Keep the link until its box can be shown (after the terms, and across a reload of this tab). code '' = not a whole code. */

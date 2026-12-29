@@ -491,6 +491,7 @@ export default {
   3306: "Meine Gruppe verlassen und beitreten",
   3307: "Lieber die Handy-App? Hol sie dir, tippe dort auf „Gruppe beitreten“ und gib diesen Code ein.",
   3308: "App holen",
+  3309: "Diese Gruppe ist voll. Du bist weiterhin in deiner eigenen Gruppe.",
   2502: "Letzte 7 Tage: Tal {0} / Gipfel {1}",
   2503: "Aus einer Schneeanalyse ({0}) für {1}, keine Messung.",
   1101: 'Keine Tage gewählt',
