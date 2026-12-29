@@ -82,6 +82,8 @@ outline (`tools/fetch_names.py` → `tools/names_i18n.json`; run it again after 
 `src/mountainnames.js`. Search finds a mountain by any of its names.
 Help words (ski patrol, first aid, mountain rescue, fire station) are translated only as whole phrases that mean such a
 post ("poste de secours"); a help word left over in a name ("Notre-Dame du Bon Secours") switches the translation off (`PLAIN`).
+"Bergwacht" counts only as the first word with more after it (in Austria it can be a nature warden), "service des pistes"
+and "sécurité des pistes" only as the whole name.
 
 ## Emergency button (2026-11-23, issue #92)
 

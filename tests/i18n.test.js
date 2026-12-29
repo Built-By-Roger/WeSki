@@ -61,6 +61,37 @@ describe('place names', () => {
     expect(placeTr('Bergrettung Bramberg', 'en')).toBe('Mountain rescue Bramberg');
     expect(placeTr('Bergrettung Sulden - Soccorso Alpino Solda', 'en')).toBe('Mountain rescue Sulden - Mountain rescue Solda');
   });
+  it('reads the longer phrase first: a rescue post on the runs is no fire station', () => {
+    for (const n of ['Centre de secours des pistes', 'Centre de secours sur pistes']) {
+      expect(placeTr(n, 'en')).toBe('Ski patrol');
+      expect(placeTr(n, 'de')).toBe('Pistenrettung');
+      expect(placeTr(n, 'fr')).toBe(null);
+    }
+  });
+  it('knows the German mountain rescue and the French piste service', () => {
+    expect(placeTr('Bergwacht Lam', 'en')).toBe('Mountain rescue Lam');
+    expect(placeTr('Bergwacht Oberstdorf', 'fr')).toBe('Secours en montagne Oberstdorf');
+    expect(placeTr('Bergwacht Oberstdorf', 'de')).toBe(null);
+    for (const n of ['Service des pistes', 'Sécurité des pistes']) {
+      expect(placeTr(n, 'en')).toBe('Ski patrol');
+      expect(placeTr(n, 'it')).toBe('Soccorso piste');
+      expect(placeTr(n, 'fr')).toBe(null);
+    }
+  });
+  it('does not promise help where those words can mean something else', () => {
+    for (const n of ['Bergwacht', 'Tiroler Bergwacht', 'Bergwacht Reutte und Umgebung', 'Ehemalige Bergwacht', 'Alte Bergwacht', 'Berg- und Naturwacht', 'Garage du service des pistes', 'Service des pistes et du matériel']) {
+      expect(placeTr(n, 'en'), n).toBe(null);
+    }
+    expect(placeTr('Bergwachthütte Kreuzeck', 'en')).toBe('Bergwacht Hut Kreuzeck');
+    expect(placeTr('Parking du service des pistes', 'de')).not.toContain('Pistenrettung');
+  });
+  it('says the help words in all ten languages', () => {
+    const L = ['en', 'es', 'fr', 'de', 'it', 'pt', 'nl', 'ja', 'ko', 'zh'];
+    const all = (n) => L.map((l) => placeTr(n, l));
+    expect(all('First Aid')).toEqual([null, 'Primeros auxilios', 'Premiers secours', 'Erste Hilfe', 'Primo soccorso', 'Primeiros socorros', 'Eerste hulp', '救護所', '응급 처치', '急救站']);
+    expect(all('Bergrettung')).toEqual(['Mountain rescue', 'Rescate en montaña', 'Secours en montagne', null, 'Soccorso alpino', 'Resgate em montanha', 'Bergredding', '山岳救助', '산악 구조대', '山地救援']);
+    expect(all('Centre de secours')).toEqual(['Fire and rescue station', 'Parque de bomberos', null, 'Feuerwehr', 'Vigili del fuoco', 'Quartel de bombeiros', 'Brandweer', '消防署', '소방서', '消防站']);
+  });
   it('shows the plain name where a help word alone settles nothing', () => {
     for (const n of ['Chapelle Notre-Dame du Bon Secours', 'Notre-Dame du bon secours', 'Centre Secours du Peclet', 'Snow Patrol Lodge',
       'Clinique vétérinaire', 'Vet Clinic', 'Ex Colonia Vigili del Fuoco']) {

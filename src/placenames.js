@@ -95,11 +95,11 @@ const C = {
     ['Chapel', 'Capilla', 'Chapelle', 'Kapelle', 'Cappella', 'Capela', 'Kapel', '礼拝堂', '예배당', '小教堂']],
   // Help words: only the words that together name such a post. "Secours", "soccorso", "patrol" alone
   // are also chapels, fire stations and valley houses: see PLAIN below.
-  patrol: [['ski patrol', 'patrol hut', 'patrol base', 'patrol building', 'patrol cabin', 'pistenrettung', 'poste de secours', 'poste de secours des pistes', 'poste de secours sur pistes', 'poste des pistes', 'secours des pistes', 'pisteurs', 'soccorso piste'],
+  patrol: [['ski patrol', 'patrol hut', 'patrol base', 'patrol building', 'patrol cabin', 'pistenrettung', 'poste de secours', 'poste de secours des pistes', 'poste de secours sur pistes', 'poste des pistes', 'secours des pistes', 'centre de secours des pistes', 'centre de secours sur pistes', 'service des pistes', 'sécurité des pistes', 'pisteurs', 'soccorso piste'],
     ['Ski patrol', 'Patrulla de esquí', 'Secours des pistes', 'Pistenrettung', 'Soccorso piste', 'Patrulha de esqui', 'Skipatrouille', 'スキーパトロール', '스키 패트롤', '滑雪巡逻']],
   firstaid: [['first aid', 'erste hilfe', 'premiers secours', 'pronto soccorso', 'primo soccorso', 'primeros auxilios', 'primeiros socorros'],
     ['First aid', 'Primeros auxilios', 'Premiers secours', 'Erste Hilfe', 'Primo soccorso', 'Primeiros socorros', 'Eerste hulp', '救護所', '응급 처치', '急救站']],
-  mtnrescue: [['mountain rescue', 'bergrettung', 'soccorso alpino', 'secours en montagne', 'rescate en montaña'],
+  mtnrescue: [['mountain rescue', 'bergrettung', 'bergwacht', 'soccorso alpino', 'secours en montagne', 'rescate en montaña'],
     ['Mountain rescue', 'Rescate en montaña', 'Secours en montagne', 'Bergrettung', 'Soccorso alpino', 'Resgate em montanha', 'Bergredding', '山岳救助', '산악 구조대', '山地救援']],
   firerescue: [["centre d'incendie et de secours", 'centre de secours'],
     ['Fire and rescue station', 'Parque de bomberos', "Centre d'incendie et de secours", 'Feuerwehr', 'Vigili del fuoco', 'Quartel de bombeiros', 'Brandweer', '消防署', '소방서', '消防站']],
@@ -164,20 +164,26 @@ for (const p of NATIVE_EN_PHRASES) NAT.en.add(p);
 // help words in a reader's own language, phrases included
 const HELP_NATIVE = {
   en: ['patrol hut', 'patrol base', 'patrol building', 'patrol cabin', 'mountain rescue'],
-  de: ['pistenrettung', 'bergrettung', 'erste hilfe'],
-  fr: ['poste de secours', 'poste de secours des pistes', 'poste de secours sur pistes', 'poste des pistes', 'secours des pistes', 'premiers secours', 'secours en montagne', "centre d'incendie et de secours", 'centre de secours'],
+  de: ['pistenrettung', 'bergrettung', 'bergwacht', 'erste hilfe'],
+  fr: ['poste de secours', 'poste de secours des pistes', 'poste de secours sur pistes', 'poste des pistes', 'secours des pistes', 'centre de secours des pistes', 'centre de secours sur pistes', 'service des pistes', 'securite des pistes', 'premiers secours', 'secours en montagne', "centre d'incendie et de secours", 'centre de secours'],
   it: ['soccorso piste', 'pronto soccorso', 'primo soccorso', 'soccorso alpino'],
   es: ['primeros auxilios', 'rescate en montana'],
   pt: ['primeiros socorros'],
 };
 for (const [k, v] of Object.entries(HELP_NATIVE)) for (const p of v) NAT[k].add(p);
 // A name with one of these words left over gets no translation at all: a help word that says nothing
-// by itself ("Notre-Dame du Bon Secours"), or an animal clinic.
+// by itself ("Notre-Dame du Bon Secours"), an animal clinic, or a district office ("... und Umgebung").
 const PLAIN = new Set(['secours', 'soccorso', 'socorro', 'socorros', 'rettung', 'rescue', 'rescate', 'patrol',
-  'veterinaire', 'veterinario', 'veterinaria', 'veterinary', 'vet', 'animal']);
+  'veterinaire', 'veterinario', 'veterinaria', 'veterinary', 'vet', 'animal', 'umgebung']);
 // Nor does a place that gave help once ("Ex Colonia Vigili del Fuoco").
 const HELP = new Set(['patrol', 'firstaid', 'mtnrescue', 'firerescue', 'firestation', 'medical']);
 const PAST = new Set(['ex', 'former', 'ancien', 'ancienne', 'ehemalige', 'ehemaliges']);
+// Help words that are only sure in one place in the name. "Bergwacht Lam" is mountain rescue in Germany,
+// but in Austria the Bergwacht are nature wardens ("Tiroler Bergwacht", "Bergwacht Reutte und Umgebung"),
+// and "Bergwacht" alone can be either: only as the first word, with more after it. "Garage du service des
+// pistes" is no help post: only as the whole name.
+const FIRST = new Set(['bergwacht']);
+const ALONE = new Set(['service des pistes', 'securite des pistes']);
 // endings of joined-up German words that are worth translating ("Gandegghütte" -> Gandegg + hut)
 // (not -dorf, -wald or -haus: those end the names of towns and houses, "Westendorf")
 const SUFFIXES = ['hütte', 'huette', 'alm', 'alpe', 'bergstation', 'talstation', 'mittelstation', 'station', 'bahnhof', 'stube', 'stübli', 'stüberl', 'stubn', 'see', 'kapelle', 'kirche', 'gasthof', 'gasthaus', 'restaurant', 'hotel', 'sessellift', 'sesselbahn', 'gondelbahn', 'seilbahn', 'schlepplift', 'skilift', 'lift', 'gletscher', 'spitze', 'gipfel', 'joch', 'sattel', 'parkplatz', 'kasse', 'schule'];
@@ -229,8 +235,8 @@ function translate(name, lang) {
     let hit = null;
     for (let n = Math.min(maxWords, words.length - i); n >= 1 && !hit; n--) {
       const ph = words.slice(i, i + n).join(' ');
-      const k = LOOK.get(fold(bare(ph)));
-      if (k) hit = { n, k, src: ph };
+      const f = fold(bare(ph)), k = LOOK.get(f);
+      if (k && !(FIRST.has(f) && (i > 0 || words.length === 1)) && !(ALONE.has(f) && n < words.length)) hit = { n, k, src: ph };
     }
     if (hit) {
       if (HELP.has(hit.k) && words.some((w) => PAST.has(fold(bare(w))))) return null;
@@ -256,8 +262,9 @@ function translate(name, lang) {
       const head = C[suf[1]][1][li];
       {
         changed++;
+        // a help word stays as written here: a "Bergwachthütte" is mountain rescue in Germany, not always in Austria
         const stemTr = LOOK.get(fold(stem));
-        const st = stemTr ? C[stemTr][1][li] : stem;
+        const st = stemTr && !HELP.has(stemTr) ? C[stemTr][1][li] : stem;
         out.push({ t: HEAD_FIRST.has(lang) ? `${head} ${st}` : CJK.has(lang) ? `${st}${head}` : `${st} ${head}`, c: true });
       }
       i++; continue;
