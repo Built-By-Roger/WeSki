@@ -7,11 +7,12 @@
 //     and Ski Here still opens the mountain.
 //  4. The list opens A to Z the first time, and the Filters choices come back when the app opens again; the search
 //     text does not; "Clear filters" goes back to A to Z (#544).
+//  5. The powder alert's line goes with the start screen, and a tapped notification opens the Forecast over the map too (#1020).
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:net';
-import { landed, until } from './wait.mjs';
+import { landed, settled, until } from './wait.mjs';
 
 // any free port (4173 is smoke.mjs's, and another checkout on the same machine may be using a fixed one)
 const PORT = await new Promise((res) => { const s = createServer().listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => res(port)); }); });
@@ -342,6 +343,32 @@ try {
     const cleared = await again.evaluate(() => JSON.parse(localStorage.getItem('weski:startFilters') || 'null'));
     if (cleared?.pass !== '' || cleared?.sort !== 'name') fail(`Clear filters did not go back to A to Z with nothing chosen: ${JSON.stringify(cleared)}`);
     await again.close();
+  }
+
+  // ---- 5. powder alerts (#1020): the line belongs to the start screen and never covers the map; a tapped notification
+  // opens the Forecast, also when the app goes straight to the map
+  {
+    const pg = await context.newPage();
+    pg.on('pageerror', (e) => fail(`page error: ${e.message}`));
+    const time = Array.from({ length: 96 }, (_, i) => new Date(Math.floor(Date.now() / 36e5) * 36e5 + (i - 24) * 36e5).toISOString().slice(0, 16));
+    const point = { hourly: { time, snowfall: time.map(() => 2) } };
+    await pg.route('**/api/weather?**', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ source: 'test', summit: point, base: point }) }));
+    await pg.addInitScript(() => {
+      localStorage.setItem('weski:fcList', JSON.stringify([{ id: 'jay-peak', name: 'Jay Peak', lat: 44.926, lon: -72.524, top: 1180, base: 550, tz: 'America/New_York' }]));
+      localStorage.setItem('weski:powder', JSON.stringify({ on: true, ids: ['jay-peak'], cm: 15, last: {} }));
+    });
+    await pg.goto(ORIGIN);
+    await settled(pg, '#powder-bar');
+    await pg.evaluate(() => { const f = document.querySelector('#f-resort'); f.value = 'Jay Peak'; f.dispatchEvent(new Event('input', { bubbles: true })); });
+    await pg.locator('[data-act="pick-resort"][data-id="jay-peak"]').waitFor({ state: 'attached', timeout: 15000 });
+    await pg.evaluate(() => document.querySelector('[data-act="pick-resort"][data-id="jay-peak"]').click());
+    await pg.locator('[data-act="ski-here"][data-id="jay-peak"]').click({ timeout: 30000 });
+    await pg.locator('#start').waitFor({ state: 'hidden', timeout: 60000 });
+    if (await pg.locator('#powder-bar').isVisible()) fail('the powder line stays on top of the map');
+    await pg.goto(`${ORIGIN}/?skip=jay-peak&open=forecast`);
+    await until(pg, 'the Forecast to open over the map', () => !document.querySelector('#sheet').classList.contains('hidden') && document.querySelector('#sheet-title').textContent.trim() === 'Forecast');
+    if (new URL(pg.url()).search) fail('the notification’s address stays in the address bar');
+    await pg.close();
   }
 
 } catch (e) {

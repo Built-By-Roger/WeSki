@@ -2,7 +2,7 @@
 // {0}, {1}… are filled in by the app (a name, a number). Keep the numbers stable: change the
 // English text of a number only together with every language file.
 // Used only through t() in code (spoken directions, step text): never matched against page text.
-export const CODE_ONLY = [[135, 138], [177, 188], [567, 598], [804, 999], [2764, 2765], [2900, 2999]];
+export const CODE_ONLY = [[135, 138], [177, 188], [567, 598], [804, 999], [2764, 2765], [2900, 2999], [3000, 3099]];
 // Names of badges, which a run or a lift may have too ("Explorer"): translated only through t().
 export const CODE_NAMES = [[2911, 2938]];
 export default {
@@ -1599,6 +1599,7 @@ export default {
   2728: "{0} of {1} lifts open",
   2729: "{0} of {1} runs open",
   2730: "Updated {0}, local time at the mountain",
+  3380: "Read by LiftRadar at {0}, local time at the mountain. The resort’s report gives no time.",
   2731: "No live status for this mountain",
   2732: "The live status could not be loaded. Nothing is marked open or closed by the resort.",
   2733: "This mountain does not publish a status feed the app can read, so nothing is marked open or closed by the resort. Check the resort’s own lift board.",
@@ -1653,6 +1654,8 @@ export default {
   2851: "Steepness",
   2852: "Sun and shade",
   2853: "Middle",
+  3420: "This is a saved forecast, from {0}.",
+  3421: "The valley is colder than the summit, so the air is at freezing at more than one height. No line is drawn: go by the colours.",
   2854: "Rest of today",
   2855: "Dry",
   2856: "Beta",
@@ -1670,7 +1673,7 @@ export default {
   2868: "The dark line is where the air is forecast to be at freezing.",
   2869: "Air temperature by height, without wind chill.",
   2870: "Average wind by height. Gusts on ridges are stronger.",
-  2871: "Steepness of the ground, from the terrain model. Not avalanche information.",
+  2871: "Steepness of the ground, from the terrain model. Short cliffs can be steeper than shown. Not avalanche information.",
   2872: "Where the sun reaches at this hour if the sky is clear.",
   2873: "The forecast could not be loaded.",
   2874: "The forecast does not cover all of this day, so the mountain is not coloured.",
@@ -1682,6 +1685,7 @@ export default {
   2880: "Further ahead: rough outlook",
   2881: "At the summit, from two weather models: the lowest and the highest. Far apart means unsure. There is no ski score this far ahead.",
   2882: "one model",
+  3422: "Rough outlook from one weather model, so there is nothing to compare it with.",
   2883: "Rough outlook from two weather models, lowest to highest. The colour shows the middle.",
   2884: "A rough outlook for up to 15 days",
   2885: "Adds up to the chosen time.",
@@ -1758,6 +1762,30 @@ export default {
   2966: "The picture could not be made.",
   2967: "Sharing did not work. Press and hold the picture to save it.",
   3440: "Sharing did not work. Try again.",
+  3441: "Powder alerts: see when fresh snow is coming as you open the app",
   2968: "Made on this phone. It shows only runs and lifts you rode on the mountain: no speed, no names, and nothing of the way there.",
   2969: "Your ski day at {0}: {1} of vertical, {2} runs.",
+  // powder alerts (#1020)
+  3000: "Powder alerts",
+  3001: "Powder alert",
+  3002: "{0}: about {1} of new snow by tomorrow morning",
+  3003: "{0}: about {1} of new snow by this morning",
+  3004: "A mountain you follow",
+  3005: "Sign in first: the notification needs an account.",
+  3006: "Pick at least one mountain first.",
+  3007: "Notifications are blocked for SkiWithMe. Allow them in your phone’s or browser’s settings, then switch this on again.",
+  3008: "That did not work. Check your connection and try again.",
+  3009: "Add a mountain to your Forecast list first. Pins you dropped yourself cannot be followed.",
+  3010: "Pick at least one mountain.",
+  3011: "On an iPhone, evening notifications work when SkiWithMe is on your home screen: tap Share, then “Add to Home Screen”.",
+  3012: "Notification the evening before",
+  3013: "Sent between 6 and 9 pm at the mountain, also when the app is closed. Your phone asks for permission first.",
+  3014: "While it is on, our server keeps this device’s notification address, your mountains and the amount. Switch it off and they are deleted.",
+  3015: "Tell me when fresh snow is coming",
+  3016: "One message for each snowfall, the evening before. Without the notification it shows when you open the app.",
+  3017: "New snow by 9 am the next morning, at least",
+  3018: "Mountains on your list",
+  3019: "Counted over 24 hours at the summit. A forecast can be wrong, and it does not know whether the lifts run: check with the resort.",
+  3020: "10 mountains at most.",
+  3021: "Powder alerts: a message the evening before fresh snow",
 };

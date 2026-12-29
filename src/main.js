@@ -43,8 +43,12 @@ import { createLayersUi } from './layersui.js';
 import { createBadges } from './badgesui.js';
 import { sessionSummary } from './badges.js';
 import { createCompare } from './compare.js';
+import { createPowder } from './powderalerts.js';
+import { loadList } from './forecast/watchlist.js';
+import { canForecast } from './forecast/resorts.js';
+import { forecastPoints } from './forecast/catalog.js';
 import { createDayPicture, trackParts } from './daypic.js';
-import { loadWeather, describeCode, hourIndex, skiNotes } from './weather.js';
+import { loadWeather, loadHistory as loadSnowHistory, describeCode, hourIndex, skiNotes } from './weather.js';
 import { COMING_SOON } from './resorts.js';
 import { Clouds } from './clouds.js';
 import { dragPanel, dragStops } from './drag.js';
@@ -158,7 +162,7 @@ const S = {
 const layersUi = createLayersUi({
   map: () => S.map, place: () => S.place, weather: () => S.wx, refresh: () => refreshWeather(false).catch(() => {}),
   pass: () => acct.hasPass(), upsell: (why) => upsell(why), busy: () => !!(S.nav || S.player), changed: () => {},
-  fmt: { temp: (c) => fmtTemp(c), wind: (ms) => `${fmtWind(ms)} ${imp() ? 'mph' : 'km/h'}`, snow: (cm) => fmtSnow(cm), height: (m) => fmtVert(m), time: (h, m) => `${h % 12 || 12}:${String(m).padStart(2, '0')}${h < 12 ? 'a' : 'p'}`, day: (iso, i) => dayLabel(iso, i) },
+  fmt: { temp: (c) => fmtTemp(c), wind: (ms) => `${fmtWind(ms)} ${imp() ? 'mph' : 'km/h'}`, snow: (cm) => fmtSnow(cm), height: (m) => fmtVert(m), time: (h, m) => `${h % 12 || 12}:${String(m).padStart(2, '0')}${h < 12 ? 'a' : 'p'}`, day: (iso, i, far) => dayLabel(iso, i, far) },
 });
 // badges, comparing totals in a group and the picture of a day (#1015): src/badgesui.js, src/compare.js, src/daypic.js
 const badges = createBadges({
@@ -390,8 +394,9 @@ function initMap(id) {
     prefs.set('lastResort', id);
     markOpened(id);
     try { S.tracksSaved = (await kv.get(pkey('tracks'))) || []; } catch { S.tracksSaved = []; }
+    S.wx = null; layersUi.reset();   // before anything is drawn: the last mountain's layer is not this one's
     renderChrome();
-    S.wx = null; layersUi.reset(); refreshWeather(false).catch(() => {});
+    refreshWeather(false).catch(() => {});
     await recoverSession();
     if (S.crumbsOn) { startCrumbs(resumeOffered()); loadHistory(); }
     applySaver();
@@ -475,7 +480,9 @@ async function afterPassChange() {
   if (S.simFree && acct.account()?.pass?.active) setSimFree(false);   // a pass just bought or redeemed is never hidden
   if (S.resort && (!S.router || !acct.hasPass())) { S.graphP = loadGraph(S.place.id); await S.graphP; }
   if (S.nav && !S.router) endNav();
+  if (S.wx?.data && acct.hasPass() && !('outlook' in S.wx.data)) refreshWeather(false).catch(() => {});   // days 8 to 15 come with the pass
   watchPassEnd();
+  powder.sync().catch(() => {});   // signed out: the evening notification stops here too
 }
 
 /** When a pass ends while the app is open (a Day pass at midnight), go back to the free tier at that moment. */
@@ -547,7 +554,7 @@ async function boot() {
   if (inPhoneApp()) noteLaunch();   // the first app start never asks for a rating (src/rateprompt.js)
   prefs.set('simFree', false);   // older versions kept the simulation on between launches
   acct.setSimFree(S.simFree);
-  const acctReady = acct.loadConfig().then(() => acct.refreshMe()).then(() => { acct.syncConsent(TERMS_V).catch(() => {}); settingSync.sync().catch(() => {}); tidyMaps(); watchPassEnd(); renderAcctChip(); if (S.sheet === 'more' || S.sheet === 'pass') renderSheet(); });
+  const acctReady = acct.loadConfig().then(() => acct.refreshMe()).then(() => { acct.syncConsent(TERMS_V).catch(() => {}); settingSync.sync().catch(() => {}); tidyMaps(); watchPassEnd(); renderAcctChip(); if (S.sheet === 'more' || S.sheet === 'pass') renderSheet(); powder.sync().catch(() => {}); });
   {
     const q = new URLSearchParams(location.search);
     if (q.has('signedin') || q.has('signin')) {
@@ -567,8 +574,12 @@ async function boot() {
   const kidLink = childCode(new URLSearchParams(location.search).get('child'));
   if (kidLink) history.replaceState(null, '', location.pathname);
   const ageChecked = storeAgeCheck().catch(() => {});
+  // opened from a powder notification (public/sw.js): the Forecast, over the start screen or the map
+  const q = new URLSearchParams(location.search), alertTap = q.get('open') === 'forecast';
+  if (alertTap) history.replaceState(null, '', location.pathname);
+  const showAlert = () => { if (alertTap) acctReady.catch(() => {}).then(openForecastFromAlert); };
   // Straight to the map when rejoining a group (you're mid-ski-day) or when asked to skip.
-  const q = new URLSearchParams(location.search), back = takeReopen(), saved = reopened(prefs.get('group', null), !!back);
+  const back = takeReopen(), saved = reopened(prefs.get('group', null), !!back);
   if (saved) prefs.set('group', saved);
   if (!kidLink && (saved || back || q.has('skip'))) {
     const want = (saved && saved.resort) || back?.resort || q.get('skip') || 'jay-peak';
@@ -577,10 +588,18 @@ async function boot() {
       hideSplash();
       if (saved) ageChecked.then(() => { const cur = prefs.get('group', null); if (cur) joinGroup(saved.code, saved.sharing, true, saved.resume, saved.nick ? { nick: saved.nick } : null); });
       if (back?.resort === want) restoreAfterReload(back, acctReady);
+      else if (q.has('forecast')) { forecastHere(q.get('skip')); openSheet('forecast'); }   // the forecast link of a mountain's public page (#1022)
+      showAlert();
+      if (back?.group && !S.group && !acct.account()?.linkOffer) openSheet('group');
     } catch (e) { bootFailed(e); }
     return;
   }
-  try { await openStart(); hideSplash(); if (kidLink) childJoin(kidLink); } catch (e) {
+  try {
+    await openStart(); hideSplash();
+    if (kidLink) childJoin(kidLink);
+    showAlert();
+    if (!alertTap) acctReady.then(() => powder.check()).catch(() => {});
+  } catch (e) {
     // The globe is a nicety: if it can't load, go straight to the last mountain.
     console.warn('start screen unavailable', e);
     $('#start').classList.add('hidden');
@@ -1257,12 +1276,13 @@ async function reloadKeepingPlace() {
   }
   if (updates) updates.reloadNow(); else location.reload();   // the bar also shows when a language file is missing
 }
-/** What to reopen after a Reload tapped inside a mountain (read once; ignored if old). */
+/** What to reopen after a Reload tapped inside a mountain, or after signing in on Apple's or Google's page on the way to
+ *  creating a group (`group`; signing in may take a while). Read once; ignored if old. */
 function takeReopen() {
   try {
     const v = JSON.parse(sessionStorage.getItem(REOPEN) || 'null');
     sessionStorage.removeItem(REOPEN);
-    return v && Date.now() - v.at < 60 * 1000 && placeById(v.resort)?.available ? v : null;
+    return v && Date.now() - v.at < (v.group ? 15 : 1) * 60 * 1000 && placeById(v.resort)?.available ? v : null;
   } catch { return null; }
 }
 const updates = 'serviceWorker' in navigator && location.protocol === 'https:'
@@ -1282,6 +1302,7 @@ watchClearButtons();
 // A language file that will not load means the app on screen is older than the one on the server: offer the reload.
 setLang(initialLang(), false).catch(() => showUpdateBar());
 onLangChange((lang) => {
+  powder.refresh();   // notifications are worded in the app's language
   localizePlaces(PLACES, lang);   // mountain names follow the language (src/mountainnames.js)
   if (!$('#start').classList.contains('hidden')) {
     renderResortList();
@@ -1308,9 +1329,42 @@ const fcHost = {
   announce: (msg) => say($('#fc-status'), msg),
   alert: (msg) => say($('#fc-alert'), msg),
   units: () => S.units,
-  pass: () => acct.hasPass(),
+  pass: () => acct.hasPass(), askPassParts: () => acct.askPassParts(),
   upsell: (why) => upsell(why),
+  // on an iPhone a website gets notifications only from the home screen
+  addToHome: () => !!acct.config().push && !IN_APP && navigator.standalone === false && !('PushManager' in window),
+  get powder() { return powder; },
 };
+// powder alerts (#1020): src/powderalerts.js. The line at the top of the start screen, and the evening notification.
+const powder = createPowder({
+  prefs, units: () => S.units, pass: () => acct.hasPass(), signedIn: () => acct.signedIn(), known: () => acct.accountKnown(), pushKey: () => acct.config().push || null,
+  supported: () => !IN_APP && !!updates && 'PushManager' in window && 'Notification' in window,
+  post: (url, body) => acct.postJson(url, body),
+  list: () => loadList(prefs).filter((r) => !r.pin && canForecast(r)),
+  load: async (r) => { const place = forecastPoints(r), weather = await loadWeather(place, false, { allowStale: true }); return { weather, history: await loadSnowHistory(place) }; },
+  free: () => !isHidden('#start') && isHidden('#sheet') && isHidden('#modal') && !$('#consent'),
+  show: showPowderBar,
+  changed: () => { if (S.sheet === 'fcpowder' && !isHidden('#sheet')) renderSheet(); },
+});
+function showPowderBar(alerts) {
+  $('#powder-bar')?.remove();
+  const el = document.createElement('div');
+  el.id = 'powder-bar';
+  el.setAttribute('role', 'status');
+  const amount = (cm) => (S.units === 'imperial' ? `${(cm / 2.54).toFixed(cm < 25.4 ? 1 : 0)} in` : `${Math.round(cm)} cm`);
+  const line = (a) => (a.today ? t('{0}: about {1} of new snow by this morning', a.name, amount(a.cm)) : t('{0}: about {1} of new snow by tomorrow morning', a.name, amount(a.cm)));
+  el.innerHTML = `<div class="pw-text"><b>${esc(t('Powder alert'))}</b>${alerts.map((a) => `<span translate="no">${esc(line(a))}</span>`).join('')}</div>
+    <button class="up-go" data-act="powder-open">${esc(t('Forecast'))}</button><button class="up-x" data-act="powder-close" aria-label="${esc(t('Close'))}">✕</button>`;
+  $('#start').appendChild(el);   // goes away with the start screen: never over the map
+}
+function openForecastFromAlert() {
+  $('#powder-bar')?.remove();
+  if (!isHidden('#start')) { $('#sheet').classList.add('over-start'); forecastHere(null); }
+  openSheet('forecast');
+}
+// a tapped notification while the app is open (public/sw.js); not over directions or a pop-up
+if (updates) navigator.serviceWorker.addEventListener('message', (e) => { if (e.data === 'weski:forecast' && isHidden('#modal') && !S.nav) openForecastFromAlert(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') powder.check().catch(() => {}); });
 document.addEventListener('click', onClick);
 // Escape closes the panel, or goes back one screen inside the Forecast (its "‹" control); in the Forecast search
 // it first empties the field. Pop-ups, the legal page viewer and the terms screen handle their own keys.
@@ -1916,7 +1970,7 @@ async function startFamilyGroup(btn) {
     hideModal(); S.familyOn = false;
     await joinGroup(code, true, false, false, { pk });
     openSheet('group');
-  } catch (err) { btn.disabled = false; if (err.signIn) { hideModal(); askAccount(); } else toast(t(err.message)); }
+  } catch (err) { btn.disabled = false; if (err.signIn) { hideModal(); await acct.refreshMe(); askAccount(); } else toast(t(err.message)); }
 }
 
 /** The child code on the parent's phone: a QR code for the child's phone camera, and the same code to type. */
@@ -3060,7 +3114,9 @@ const PLAN_TEXT = { day: '24 hours', week: '7 days in a row', season: 'A full ye
 /** How many friends a Crew Pass covers besides its buyer (seats in PLANS, worker/accounts.js); 0 until the plans are in. */
 const crewFriends = () => (acct.config().plans?.crew?.seats || 1) - 1;
 const freeList = () => ['3D map of every mountain', 'The map you open stays on your phone that day, even without signal', 'Where you are and which run you are on', 'Search, mountain weather, map legend', t('Ski forecast for {0} days starting today, at any mountain, one at a time', FREE_FORECAST_DAYS), 'Today’s snow, rain, freezing level, temperature and wind on the 3D map', 'Create or join a group and share locations', 'Group meeting points; directions there or to friends while the group’s creator has a pass', 'Track and save every ski day, with stats and replays', 'Emergency numbers, offline'];
-const PASS_LIST = ['Turn-by-turn and spoken directions anywhere on the mountain', 'The full ski forecast: all your mountains in one calendar, the later days and the trip planner', 'A rough outlook for up to 15 days', 'Every map layer: the days ahead, steepness, sun and shade', 'Download mountains for offline use', 'Costumes any time, also skiing on your own'];
+const passList = () => ['Turn-by-turn and spoken directions anywhere on the mountain', 'The full ski forecast: all your mountains in one calendar, the later days and the trip planner', 'A rough outlook for up to 15 days', 'Every map layer: the days ahead, steepness, sun and shade', 'Download mountains for offline use', 'Costumes any time, also skiing on your own',
+  // the evening message only where this browser and the server can do it (docs/POWDER_ALERTS.md)
+  powder.offered() ? t('Powder alerts: a message the evening before fresh snow') : t('Powder alerts: see when fresh snow is coming as you open the app')];
 const fmtDay = (x) => new Date(x).toLocaleDateString(locale(), { month: 'short', day: 'numeric', year: 'numeric' });
 
 function passStatus(me) {
@@ -3084,10 +3140,19 @@ const UPSELL = {
   costume: ['Costumes any time', 'In a group everyone can wear costumes. With a pass you wear yours any time, also skiing on your own.'],
 };
 const passBadge = () => (acct.hasPass() ? '' : ` <span class="pass-badge">${ICON.ticket}${t('Pass')}</span>`);
+/** Ask the phone's store for its prices, once; the pass screen is drawn again when they arrive. */
+function loadStorePrices(store) {
+  if (!store || S.storePrices) return;
+  S.storePrices = {};
+  store.prices().then((p) => { S.storePrices = p || {}; if (S.sheet === 'pass') renderSheet(); }).catch(() => {});
+}
 function upsell(why) {
   const [title, text] = UPSELL[why] || UPSELL.directions;
   const c = acct.config(), me = acct.account(), P = c.plans || {};
-  const price = (k) => (P[k] ? `$${P[k].price.toFixed(2)}` : '');
+  // in the phone apps only the store's own price, or none until it has answered: that is what gets charged
+  const store = acct.nativeStore();
+  loadStorePrices(store);
+  const price = (k) => esc((store ? S.storePrices[k] : P[k] && `$${P[k].price.toFixed(2)}`) || '');
   const trialLeft = !me?.trialUsed && !me?.pass?.active;
   const trialBtn = !trialLeft ? '' : me?.signedIn
     ? '<button class="btn" data-act="up-trial">Try a free day</button>'
@@ -3095,8 +3160,8 @@ function upsell(why) {
   showModal(`<div class="modal-box upsell"><button class="x" data-act="modal-cancel" aria-label="Close">✕</button>
     <p class="kicker">${ICON.ticket} ${t('Part of the SkiWithMe Pass')}</p>
     <h2>${title}</h2><p>${text}</p>
-    ${P.day && P.season ? `<p class="sub">${t('Day Pass {0} · Season Pass {1} a year', price('day'), price('season'))}</p>` : ''}
-    ${P.crew ? `<p class="sub">${esc(t('Skiing with friends? The Crew Season Pass covers {0} people for {1} a year.', P.crew.seats, price('crew')))}</p>` : ''}
+    ${price('day') && price('season') ? `<p class="sub">${t('Day Pass {0} · Season Pass {1} a year', price('day'), price('season'))}</p>` : ''}
+    ${P.crew && price('crew') ? `<p class="sub">${t('Skiing with friends? The Crew Season Pass covers {0} people for {1} a year.', esc(P.crew.seats), price('crew'))}</p>` : ''}
     ${trialBtn}
     <button class="btn ${trialBtn ? 'alt' : ''}" data-act="up-plans" data-why="${esc(why)}">See plans</button>
     <button class="learn" data-act="modal-cancel">Not now</button></div>`);
@@ -3224,7 +3289,7 @@ function sheetPass(why) {
   who = simNote() + who;
   // inside the iPhone app: Apple only, with Apple's own prices (in the buyer's currency) once the App Store answers
   const store = acct.nativeStore();
-  if (store && !S.storePrices) { S.storePrices = {}; store.prices().then((p) => { S.storePrices = p || {}; if (S.sheet === 'pass') renderSheet(); }).catch(() => {}); }
+  loadStorePrices(store);
   const google = store?.name === 'google';
   // Google Play: Buy shows once our server can check purchases with Google (its key is set)
   const canBuy = google ? !!c.googlePlay : store ? true : !!c.paddle;
@@ -3250,7 +3315,7 @@ function sheetPass(why) {
   return ['SkiWithMe Pass', `
     ${reason ? `<div class="card"><p style="margin:0">${esc(reason)}</p></div>` : ''}
     ${open ? '<div class="card"><p class="ok-text" style="margin:0">Everything is free while SkiWithMe is in preview.</p></div>' : ''}
-    <div class="card"><div class="cols2"><div><h4>Free</h4><ul class="ticks">${freeList().map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>With a pass</h4><ul class="ticks plus">${PASS_LIST.map((x) => `<li>${x}</li>`).join('')}</ul></div></div></div>
+    <div class="card"><div class="cols2"><div><h4>Free</h4><ul class="ticks">${freeList().map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>With a pass</h4><ul class="ticks plus">${passList().map((x) => `<li>${x}</li>`).join('')}</ul></div></div></div>
     ${who}
     <div class="card"><h4>Plans</h4>${plans}${planNote}${trial}${store ? `<p class="note">${google ? t('Payment is charged to your Google Play account. Season and Crew Season passes renew every year at the price shown until you cancel. Cancel any time in Manage subscription (or Google Play → Payments & subscriptions → Subscriptions); the pass runs to the end of the year you paid for. Day and Week passes do not renew.') : t('Payment is charged to your Apple Account. Season and Crew Season passes renew every year at the price shown until you cancel. Cancel at least 24 hours before the renewal date in Manage subscription (or iPhone Settings → your name → Subscriptions). Day and Week passes do not renew.')}</p>
       ${google && !canBuy ? `<p class="note">${t('Passes cannot be bought in the Android app yet. A pass already on your account works here after you sign in.')}</p>` : ''}<button class="btn alt" data-act="store-restore">${t('Restore purchases')}</button><button class="btn alt" data-act="store-manage">${t('Manage subscription')}</button>`
@@ -3522,7 +3587,7 @@ function liveSummary() {
   if (!st) return t('Loading…');
   if (st.assumed) return t('No live status for this mountain');
   const c = liveCounts(st);
-  return `${t('{0} of {1} lifts open', c.lifts.open, c.lifts.all)} · ${t('{0} of {1} runs open', c.trails.open, c.trails.all)}`;
+  return [c.lifts.all && t('{0} of {1} lifts open', c.lifts.open, c.lifts.all), c.trails.all && t('{0} of {1} runs open', c.trails.open, c.trails.all)].filter(Boolean).join(' · ') || t('Status not clear');
 }
 
 /** Where the status comes from, with the credits a source asks for (LiftRadar is CC BY 4.0: it and the site it read). */
@@ -3548,7 +3613,7 @@ function sheetLiveStatus() {
     const rank = (x) => STATES.indexOf(x.state);
     return [...items].sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name)).map((x) => `<div class="list-item"><div class="grow"><div class="t" style="font-weight:600" translate="no">${esc(x.name)}</div>${x.area ? `<div class="sub" translate="no">${esc(x.area)}</div>` : ''}</div><span class="sub"><b>${esc(t(STATE_LABEL[x.state]))}</b>${kind === 'trail' && x.groomed ? ` · ${esc(t('Groomed'))}` : ''}</span></div>`).join('') || '<p class="sub">None</p>';
   };
-  return [title, `<p class="sub">${esc(liveSummary())}</p><p class="note">${esc(t('Updated {0}, local time at the mountain', when))}</p>
+  return [title, `<p class="sub">${esc(liveSummary())}</p><p class="note">${esc(t(st.readOnly ? 'Read by LiftRadar at {0}, local time at the mountain. The resort’s report gives no time.' : 'Updated {0}, local time at the mountain', when))}</p>
     <div class="card"><div class="rowf"><div class="grow"><h4>Show the resort’s closures on the map</h4></div><label class="switch"><input type="checkbox" id="f-live-map" ${liveOnMap() ? 'checked' : ''} /><i></i></label></div>
       <div class="divide"></div>
       <div class="rowf"><div class="grow"><h4>Plan directions around the resort’s closures</h4><div class="sub">Off by default: a lift or run the resort reports closed is drawn grey, but directions still use it unless you switch this on. Your own closures always count.</div></div><label class="switch"><input type="checkbox" id="f-live-route" ${liveInRoutes() ? 'checked' : ''} /><i></i></label></div></div>
@@ -3731,13 +3796,13 @@ const fmtWind = (ms) => (ms == null ? '–' : `${Math.round(imp() ? ms * 2.23694
 const fmtSnow = (cm) => (imp() ? `${cm / 2.54 < 0.95 && cm > 0.2 ? '<1' : Math.round(cm / 2.54)} in` : `${cm < 0.95 && cm > 0.2 ? '<1' : Math.round(cm)} cm`);
 const compass = (deg) => ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(deg / 45) % 8];
 const hourLabel = (iso) => { const h = +iso.slice(11, 13); return `${h % 12 || 12}${h < 12 ? 'a' : 'p'}`; };
-const dayLabel = (iso, i) => (i === 0 ? 'Today' : new Date(iso + 'T12:00').toLocaleDateString(locale(), { weekday: 'short' }));
+const dayLabel = (iso, i, far = false) => (i === 0 ? 'Today' : new Date(iso + 'T12:00').toLocaleDateString(locale(), { weekday: 'short', ...(far && { day: 'numeric' }) }));   // far: weeks ahead a weekday alone is not one day
 
 async function refreshWeather(force) {
   S.wx = S.wx || {};
   S.wx.loading = true;
   if (S.sheet === 'weather') renderSheet();
-  try { S.wx = { data: await loadWeather(S.place, force) }; } catch (e) { S.wx = { error: navigator.onLine === false ? 'You are offline and no forecast is saved on this phone yet.' : 'The weather service did not answer. Try again in a moment.' }; }
+  try { S.wx = { data: await loadWeather(S.place, force, { outlook: acct.askPassParts() }) }; } catch (e) { S.wx = S.wx?.data ? { data: { ...S.wx.data, stale: true } } : { error: navigator.onLine === false ? 'You are offline and no forecast is saved on this phone yet.' : 'The weather service did not answer. Try again in a moment.' }; }
   if (S.sheet === 'weather') renderSheet();
   renderChrome();
 }
@@ -4153,6 +4218,8 @@ async function onClick(e) {
       break;
     case 'update-reload': b.disabled = true; await reloadKeepingPlace(); break;
     case 'update-later': $('#update-bar')?.remove(); break;
+    case 'powder-open': openForecastFromAlert(); break;
+    case 'powder-close': $('#powder-bar')?.remove(); break;
     case 'up-plans': hideModal(); if (!$('#start').classList.contains('hidden')) $('#sheet').classList.add('over-start'); openSheet('pass', d.why); break;
     case 'up-trial': {
       hideModal();
@@ -4212,9 +4279,14 @@ async function onClick(e) {
     case 'signin-provider': {
       const mode = b.dataset.mode === 'add' ? 'add' : 'in';
       // the website leaves for Apple's or Google's page: remember a pass to buy right after
-      try { if (S.buyAfter) sessionStorage.setItem('weski:buyAfter', S.buyAfter); } catch { /* private mode */ }
+      // ...or the mountain where a group was being created
+      try {
+        if (S.buyAfter) sessionStorage.setItem('weski:buyAfter', S.buyAfter);
+        if (S.groupAfter && S.place) sessionStorage.setItem(REOPEN, JSON.stringify({ resort: S.place.id, at: Date.now(), pin: S.pin || null, group: true }));
+      } catch { /* private mode */ }
       b.disabled = true;
       const r = await acct.providerSignIn(b.dataset.p, mode).catch(() => ({ error: 'Check your connection and try again.' }));
+      try { sessionStorage.removeItem(REOPEN); } catch { /* private mode */ }   // still here: a phone app, or it failed
       b.disabled = false;
       if (r.cancelled) break;
       await afterProvider(r, mode);
@@ -4342,7 +4414,7 @@ async function onClick(e) {
       if (acct.config().paywall && !acct.signedIn()) { askAccount(); break; }
       if (S.familyOn) { familyNotice(); break; }
       b.disabled = true;
-      try { const code = await createGroup(); S.groupFresh = code; await joinGroup(code, true); openSheet('group'); } catch (err) { b.disabled = false; if (err.signIn) askAccount(); else toast(err.message); }
+      try { const code = await createGroup(); S.groupFresh = code; await joinGroup(code, true); openSheet('group'); } catch (err) { b.disabled = false; if (err.signIn) { await acct.refreshMe(); askAccount(); } else toast(err.message); }
       break;
     case 'family-agree': b.disabled = true; await startFamilyGroup(b); break;
     case 'family-cancel': S.familyOn = false; hideModal(); renderSheet(); break;
@@ -4466,7 +4538,7 @@ async function onClick(e) {
     case 'voice': setVoice(!S.voice); break;
     case 'pocket': setPocket(true); break;
     case 'max-diff': S.maxDiff = +d.v; prefs.set('maxDiff', S.maxDiff); if (S.nav) recalcNav(true); renderSheet(); break;
-    case 'units': S.units = d.v; prefs.set('units', S.units); S.map.setUnits(S.units); renderSheet(); renderChrome(); break;
+    case 'units': S.units = d.v; prefs.set('units', S.units); powder.refresh(); S.map.setUnits(S.units); renderSheet(); renderChrome(); break;
     case 'open-closures': S.closureQ = ''; openSheet('closures'); break;
     case 'clear-closures': setClosures(new Set()); renderSheet(); break;
     case 'download': {

@@ -209,14 +209,14 @@ export function newSignInEmail(device, at, link) {
 }
 
 /** The reminder emailed about REMINDER_DAYS before a website yearly pass renews. `renews`: when the next payment is taken
- *  (a UTC date). `charge`: Paddle's recurring price {amount in the smallest unit, currency} when known, else the list price.
- *  Paddle prices exclude tax, so the amount is always worded "plus any applicable tax". */
+ *  (a UTC date). `charge`: Paddle's recurring price {amount in the smallest unit, currency} when known; without it no figure is named, since
+ *  subscribers keep the price they signed up at. Paddle prices exclude tax, so the amount is always worded "plus any applicable tax". */
 export function renewalEmail(plan, renews, site, charge = null) {
-  const { name, price } = PLANS[plan];
+  const { name } = PLANS[plan];
   const day = (t) => new Date(t).toISOString().slice(0, 10);
   const when = day(renews), cancelBy = day(renews - 86400000);
   const money = charge?.amount && charge?.currency && new Intl.NumberFormat('en-US', { style: 'currency', currency: charge.currency });
-  const cost = money ? money.format(charge.amount / 10 ** money.resolvedOptions().maximumFractionDigits) : `$${price.toFixed(2)}`;
+  const cost = money ? money.format(charge.amount / 10 ** money.resolvedOptions().maximumFractionDigits) : 'the yearly price of your subscription';
   const text = `Your SkiWithMe ${name} renews on ${when} (UTC), and ${cost} plus any applicable tax will be charged to the card you paid with. It then runs for another year.\n\nTo stop it renewing, cancel by ${cancelBy}, the day before: open the receipt email Paddle sent when you bought the pass and tap "Manage subscription". A cancelled pass keeps working until the year you paid for ends.\n\nIf you do nothing, the pass simply carries on.\n\n${site}`;
   const html = `<p>Your SkiWithMe <b>${name}</b> renews on <b>${when}</b> (UTC), and <b>${cost}</b> plus any applicable tax will be charged to the card you paid with. It then runs for another year.</p><p>To stop it renewing, cancel by <b>${cancelBy}</b>, the day before: open the receipt email Paddle sent when you bought the pass and tap <b>Manage subscription</b>. A cancelled pass keeps working until the year you paid for ends.</p><p>If you do nothing, the pass simply carries on.</p><p><a href="${site}">Open SkiWithMe</a></p>`;
   return { subject: `Your SkiWithMe ${name} renews on ${when}`, text, html };
