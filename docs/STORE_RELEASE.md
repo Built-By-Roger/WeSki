@@ -54,6 +54,66 @@ the stores last showed to the public, not since the last tag. The first store ve
 v1.2.2. After each store release, write here which build went out, and start the next notes from it. Apple allows 4,000
 characters; Google allows 500 per language, so Google gets a shorter list.
 
+### Version 1.4.0 (draft of 2026-12-29, for the owners to read)
+
+Everything new since release `v.1.3.0` (whose apps are numbered 1.2.3). **Check first which version each store shows to the
+public.** If it is older than 1.2.3, add what `v.1.3.0` brought: "Sign in with Apple or Google" and "Parents can add a child under 13
+to their own family group". The lines marked `[#...]` belong to pull requests that were not merged when this was written: take the
+mark off when that one is in the release, else delete the line. No prices here: the stores show their own.
+
+Apple:
+
+```
+FREE FOR EVERYONE NOW
+• Create a group (you only need an account)
+• Open all your saved ski days, with stats and replays
+• 6-day ski forecast for any mountain, one at a time
+
+SNOW AND WEATHER
+• Map layers: new snow, snow or rain, freezing level, temperature and wind, coloured on the 3D mountain. Today is free
+• With a pass: the days ahead, steepness, and sun and shade
+• With a pass: a rough outlook for up to 15 days
+• With a pass: powder alerts. Pick your mountains and an amount, and see when fresh snow is coming as you open the app
+
+YOUR SKI DAYS
+• 28 badges, worked out on your phone. None for speed
+• A picture of your day to share
+• [#1036] A short video of your day on the 3D mountain
+• Bring in ski days from other apps and watches (GPX), and export yours
+
+WITH FRIENDS
+• Invite your crew with a link
+• Compare vertical, runs and ski days in your group, if you choose to show yours
+• The Crew Season Pass now covers 6 people
+
+ON THE MOUNTAIN
+• Lift and run status at about 290 mountains, where the resort reports it
+• [#1034] Tap a run to see its steepest part, the direction it faces and its hours in the sun
+• [#1046] A more natural winter landscape on the 3D map
+• Directions warn about steep walks, and take you down on skis where there is a way at your level
+• Ratings checked at more than 900 mountains, more ski patrol numbers, and many map corrections
+```
+
+Google (500 characters at most; this is 484):
+
+```
+• Free now: create groups, open all saved ski days, 6-day forecast for any mountain
+• Weather layers on the 3D map
+• With a pass: 15-day rough outlook, powder alerts when you open the app
+• Badges and a picture of your day
+• Import and export ski days (GPX)
+• Invite friends with a link, compare totals if you choose
+• Crew Season Pass covers 6 people
+• Lift and run status at about 290 mountains, where reported
+• Clearer directions, ratings checked at 900+ mountains, many map fixes
+```
+
+Where the numbers come from (2026-12-29): 290 = 274 mountains in `worker/liftradar-ids.json` and 16 on the resort feed (#1035; on
+that day 21 of the 274 had no report); more than 900 = 925 entries with `checked` in `public/data/index.json`; 28 = `BADGES` in
+`src/badges.js`. Count again before pasting.
+
+### Version 1.2.2
+
 Apple, version 1.2.2:
 
 ```
@@ -255,12 +315,15 @@ under privacy laws as linked. Apple asks one answer per data type, so a type is 
 | User ID | Yes | App Functionality | No | account id, App Store account token, the group member number, the Apple or Google account number from Sign in with Apple or Google (#625) |
 | Device ID | No | App Functionality | No | the random install id sent with map-mistake reports, hashed per mountain |
 | Purchase History | Yes | App Functionality | No | passes, dates, Apple and Google ids |
+| Fitness | Yes | App Functionality | No | **new with 1.4.0 (#1015):** the ski totals a member chooses to show to their group (vertical, runs, ski days), held in the group's room with the display name; off by default |
 | Crash Data | No | App Functionality | No | app error notes (#317): the error text and top stack lines, screen, app version and mountain, scrubbed, kept as counts for 30 days |
 
-Not collected (leave unticked): everything else, including Fitness (ski stats stay on the phone; the barometer and motion
-activity readings of #552 are used on the phone only and never sent), Search History (search
+Not collected (leave unticked): everything else, including Health, Photos or Videos (the picture of a day is made on the phone and goes
+only where the skier shares it), Search History (search
 stays on the phone), Coarse Location, Contacts, Product Interaction, Performance Data, Other Diagnostic Data
-and Advertising Data. The app has no analytics, crash, advertising or push SDK: the error notes are sent by the app's
+and Advertising Data. The barometer and motion activity readings of #552, saved ski days, their tracks, badges and imported or
+exported files still stay on the phone; "Fitness" is ticked for the totals alone. Powder alert notifications exist only on the
+website, so nothing about them is answered here until they are built into the apps (`docs/POWDER_ALERTS.md`). The app has no analytics, crash, advertising or push SDK: the error notes are sent by the app's
 own code to our own server. `ios-beta/PrivacyInfo.xcprivacy` (the
 app's privacy manifest) says the same: change both together.
 
@@ -273,8 +336,9 @@ account, #488: language, units, display and route choices, data-sharing switches
 when signed in), Device or other IDs, App info and performance → Crash logs (App functionality; the app error notes), and
 App info and performance → Diagnostics (#552: the "battery low" flag shown to the group; App functionality, optional:
 on by default since 2026-12-17, but the skier can turn off "Warn my group when my battery is low", and it is sent only
-while sharing with a group). Not collected: Health and fitness → Physical activity (motion activity
-and the barometer stay on the phone; Google counts only data that leaves the phone).
+while sharing with a group). **New with 1.4.0 (#1015):** Health and fitness → Fitness info (the ski totals a member chooses to show to
+their group; App functionality, optional: off until switched on). Motion activity and the barometer are no reason to tick it: they
+stay on the phone, and Google counts only data that leaves it. Not collected: Health info, Photos and videos.
 Shared with third parties: none (a position shown to the group the skier chose to join
 is a transfer the user starts and expects, which Google does not count as sharing). Optional for the user: Name, Location
 (only with a group, a report or map help) and Other user-generated content. Crash logs are not optional (there is no
@@ -291,9 +355,16 @@ switch for the error notes).
 **Permissions the apps ask for (#552, from the release after it is merged).** iPhone: Motion & Fitness
 (`NSMotionUsageDescription` in `ios-beta/configure.py`: the barometer and motion activity), asked by the app the first
 time it tracks the skier on the map (motion sensors are on by default since 2026-12-17; a no there leaves them off).
-Android: Physical activity (`ACTIVITY_RECOGNITION`, `ios-beta/configure_android.py`), asked the same way. Neither store needs a declaration form for these (Google's sensitive-permission forms cover background location,
+Android: Physical activity (`ACTIVITY_RECOGNITION`, `ios-beta/configure_android.py`), asked the same way. Neither store needs a permission form for these (Google's sensitive-permission forms cover background location,
 SMS and the like, not physical activity), but the App Privacy and Data safety answers above must say the readings stay
 on the phone. Compass and battery need no permission in the apps.
+
+New with 1.4.0, iPhone only: adding a picture to Photos (`NSPhotoLibraryAddUsageDescription` in `ios-beta/configure.py`), asked when the
+skier picks "Save Image" in the share sheet. It only adds; the app cannot read photos.
+
+Google asks every app on Play for its [Health apps declaration](https://support.google.com/googleplay/android-developer/answer/14738291)
+(Policy → App content), also apps without health features. Its category "Activity and Fitness" covers apps that track physical
+activities. Whether it has been filled in, and with what, is not recorded here: an owner checks it together with "Fitness info".
 
 ## Age rating and content
 

@@ -96,8 +96,8 @@ so a made-up address cannot make it call another site.
 No account and no payment. Do not make it again later: every notification switched on before would stop working. The
 option shows from the next start of the app.
 
-**Before the release that carries this:** the privacy policy must say what is stored and who delivers the messages (see
-`docs/PRIVACY_DATA.md`, "Powder alerts").
+The privacy policy says what is stored and who delivers the messages since 2026-12-29 (`docs/PRIVACY_DATA.md`, "Powder
+alerts"). An owner reads it before the key is made.
 
 ### The phone apps
 

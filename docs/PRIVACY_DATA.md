@@ -338,7 +338,7 @@ Groups (#328): the codes of the groups an account created and when (`made_groups
 3 going and a group's directions follow its creator's pass. A code is removed when its group ends (if that message
 fails, the group's room sends it again every hour) and with the account. The group's room does not store the account, only a
 time up to which the pass is known to run (`passUntil`). While a group runs, its code in `Accounts` does connect the
-account to that group's room, and so to who is in it. Counts of groups created, per account and per network (the
+account to that group's room, and so to who is in it. Counts of groups created, per email address (a one-way code of it) and per network (the
 daily-changing network key), are kept in the `limits` tables and expire after a day and an hour.
 `public/legal/privacy.html` ("Location shared with a group", "Account", "Abuse protection") says the same.
 Sign in with Apple and Google (#625, 2026-12-20): per way, the `identities` table in `Accounts` keeps the provider, its
@@ -378,11 +378,9 @@ account, when the address stops working, and when the pass has ended (at the nex
 Switched off without signal, the phone asks again until the server has answered. The browser maker's push service
 (Google, Apple, Mozilla or Microsoft) delivers the message: it sees the address, time and size, not the encrypted content.
 
-**To do before the release with #1020:** the privacy policy must list this record and those four services
-(`public/legal/privacy.html`: the "Account" row, "Who else receives data", the choices list; it now also says the forecast
-watchlist stays on the phone, which is not so for mountains picked for a notification). `docs/DATA_PROTECTION_ASSESSMENT.md` says "no notifications to come back"
-under Minors: reword it. The phone apps send none of this, so the store answers and the iPhone's manifest stay as they are
-until notifications are built there.
+`public/legal/privacy.html` ("Powder alerts", "Notification services", "What stays only on your phone", the choices list), the terms
+(sections 3, 5 and 7) and `docs/DATA_PROTECTION_ASSESSMENT.md` say the same since 2026-12-29. The phone apps send none of this, so the
+store answers and the iPhone's manifest stay as they are until notifications are built there.
 
 ## Groups
 
@@ -494,7 +492,7 @@ An audit of iPhone build 721 checked every data flow against Apple's definitions
 - **Linked:** Name, Precise Location and Other User Content count as linked, because a group's room keeps positions and
   meeting points with the display name and the member number (`S.profile.id`, made once on the phone and reused in every
   group). Map help, lift waits, feedback and reports stay anonymous, but Apple takes one answer per data type.
-- **Not collected:** ski stats and tracks, searches, favourites and the forecast watchlist stay on the phone, and so do
+- **Not collected:** tracks and ski stats (except the totals below), searches, favourites and the forecast watchlist stay on the phone, and so do
   the barometer, motion-activity, compass and battery readings (#552). The "battery low" flag shared with a group (on by default, switchable off)
   is collected (held in the group's room with the position): "Other Data Types", linked, App Functionality. No push,
   crash, analytics or advertising SDK; no IDFA or IDFV.
@@ -502,8 +500,9 @@ An audit of iPhone build 721 checked every data flow against Apple's definitions
 - **Third parties seen by the phone directly:** the Forecast pin map loads MapLibre from cdnjs.cloudflare.com and map data
   from tiles.openfreemap.org (they see the phone's IP address). Workers Logs (`observability` in the wrangler configs) keep
   request URLs, including a forecast pin's position, for a few days.
-- **To do before the release with #1015:** the totals shown to a group are ski stats that leave the phone. The privacy
-  policy, the terms ("Your ski days, their tracks, stats and replays … stay on your phone"), the store answers (Apple: Fitness; Google: Physical activity) and the manifest still say they never do. (The "Your data" card in the app, text 710, already says it.)
+- **Fitness, linked (#1015, from 1.4.0):** the totals shown to a group are ski stats that leave the phone, by choice. The
+  privacy policy, the terms (sections 7 and 8), the store answers (Apple: Fitness; Google: Fitness info), the manifest and the "Your
+  data" card in the app (text 710) all say so since 2026-12-29.
 - Any new data the app sends must update the privacy policy, this file, the store answers and the manifest together.
 - The terms carry Apple's required route-guidance notice (Developer Program License Agreement 3.3.3) and Apple's minimum
   licence terms (section 4a). `docs/APP_STORE_EULA.txt` is the same text for App Store Connect's custom licence box;
