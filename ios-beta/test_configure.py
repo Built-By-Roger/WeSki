@@ -95,6 +95,10 @@ class SensorsStep(unittest.TestCase):
         self.assertIn("android.permission.ACTIVITY_RECOGNITION", android)
         self.assertIn("registerPlugin(PhoneSensorsPlugin.class)", android)
 
+    def test_iphone_may_save_the_picture_of_a_day_but_never_reads_photos(self):
+        self.assertRegex(SOURCE, r'"NSPhotoLibraryAddUsageDescription": "[^"]+"')
+        self.assertNotIn("NSPhotoLibraryUsageDescription", SOURCE)
+
     def test_android_shares_the_picture_of_a_day_with_our_own_plugin(self):
         java = (HERE / "SharePicturePlugin.java").read_text()
         android = (HERE / "configure_android.py").read_text()

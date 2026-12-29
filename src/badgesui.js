@@ -26,7 +26,7 @@ const NAMES = {
   season1: 'Back again', season2: 'Winter tradition', dist1: 'Marathon', dist2: 'Long haul',
 };
 
-/** ctx: {sessions: src/store.js, place(id): the mountain list's entry, resortOf(s), fmtVert, fmtDist, fmtDate(ms), toast(text), quiet(): not now, changed()} */
+/** ctx: {sessions: src/store.js, place(id): the mountain list's entry, resortOf(s), fmtVert, fmtDist, fmtDay(day): a date as YYYY-MM-DD in words, toast(text), quiet(): not now, changed()} */
 export function createBadges(ctx) {
   let days = null, loading = null;
   const take = (all) => { days = all.filter((s) => !s.active).map((s) => sessionSummary({ ...s, resort: ctx.resortOf(s) }, ctx.place(ctx.resortOf(s)))); };
@@ -48,7 +48,7 @@ export function createBadges(ctx) {
   const name = (b) => t(NAMES[b.id]);
   const row = (b) => {
     const pct = Math.floor((100 * b.have) / b.need);
-    return `<li class="badge">${medal(b)}<div class="grow"><b>${esc(name(b))}</b><div class="sub">${esc(NEEDS[b.metric](b))}</div>${b.at !== null ? `<div class="when">${esc(t('Earned on {0}', ctx.fmtDate(b.at)))}</div>`
+    return `<li class="badge">${medal(b)}<div class="grow"><b>${esc(name(b))}</b><div class="sub">${esc(NEEDS[b.metric](b))}</div>${b.at !== null ? `<div class="when">${esc(t('Earned on {0}', ctx.fmtDay(b.day)))}</div>`
       : b.need > 1 ? `<div class="bar" aria-hidden="true"><i style="width:${Math.min(pct, 100)}%"></i></div><div class="when">${esc(t('{0} of {1}', amount(b, b.have), amount(b, b.need)))}</div>` : ''}</div></li>`;
   };
 

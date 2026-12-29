@@ -1,6 +1,8 @@
 // The video of a ski day to share (issue #1026): 720 x 1280, 15 to 20 seconds, made on the phone. The day's runs and lift
 // rides are drawn one after another on the 3D map, with the day's vertical, runs and distance. Like the picture
-// (src/daypic.js, whose track and sharing it uses): never a speed, a name or a group member, and nothing of the way there.
+// (src/daypic.js, whose track and sharing it uses): never a speed, a name or a group member, and nothing of the way
+// there. As a replay has an order, the first and last 200 m of the day are left out too, and the skier is not shown
+// standing at either end.
 //
 // Each frame is drawn, encoded (WebCodecs, H.264) and packed into an MP4 here, instead of recording the screen while it
 // plays: every phone then gets a steady 30 frames a second, and the file has its length and index at the front, which
@@ -13,6 +15,8 @@ export const W = 720, H = 1280, FPS = 30;
 const INTRO = 2, OUTRO = 3;         // seconds before the first run and after the last
 const LIFT_PACE = 0.35;             // a metre of lift ride takes this share of the time of a metre skied
 const MID_Y = 585, HALF_Y = 280;    // where the track is kept, in pixels: under the names and above the numbers
+const HOME_M = 200;                 // metres of track left out at the start and at the end of the day
+const HAZE = 3.5;                   // everything is hidden in haze this many times further away than the track
 const SWING = 0.45;                 // the camera turns this far to each side (radians)
 const CODECS = ['avc1.42E01F', 'avc1.4D401F', 'avc1.64001F'];   // H.264, the most widely played kind first
 
@@ -29,15 +33,31 @@ export async function videoConfig(Encoder = globalThis.VideoEncoder) {
 /** The length in seconds: 15 for a short day, up to 20 for one with many runs. */
 export const lengthOf = (runs) => Math.min(20, 15 + 0.3 * runs);
 
+/** The point `d` metres along a part, and the number of the line piece it is on. */
+function pointOn({ pts, cum }, d) {
+  let i = 0;
+  while (i < cum.length - 2 && cum[i + 1] < d) i++;
+  const g = Math.min(1, Math.max(0, (d - cum[i]) / (cum[i + 1] - cum[i] || 1)));
+  return { i, at: pts[i].map((v, n) => v + (pts[i + 1][n] - v) * g) };
+}
+
+/** A part from `a` to `b` metres along it, with its share of the numbers. */
+function stretch(p, a, b) {
+  const inner = p.cum.map((m, i) => [m, p.pts[i]]).filter(([m]) => m > a && m < b);
+  return { ...p, pts: [pointOn(p, a).at, ...inner.map(([, q]) => q), pointOn(p, b).at], cum: [0, ...inner.map(([m]) => m - a), b - a], len: b - a,
+    from: p.from.map((v, i) => v + (p.gain[i] * a) / p.len), gain: p.gain.map((v) => (v * (b - a)) / p.len) };
+}
+
 /**
  * The day in the order it was skied: {parts, span, runs}. A part is a piece of track close to the mountain's runs and
  * lifts (trackParts) with `cum`, the metres along it at each point; `at` and `span`, its share of the replay; `seg`, the
  * pieces of line of its kind before it; `from` and `gain`, [vertical, runs, distance] before it and added by it.
+ * The first and last HOME_M metres are left out: the order of a replay would show where someone set off and stopped.
  */
 export function dayPath(points, stats, resort) {
   const rides = [...(stats.lifts || []).map((r) => ({ r, lift: true })), ...(stats.runs || []).map((r) => ({ r, lift: false }))].sort((a, b) => a.r.i0 - b.r.i0);
-  const parts = [], seg = { true: 0, false: 0 };
-  let at = 0, done = [0, 0, 0];
+  const whole = [], parts = [], seg = { true: 0, false: 0 };
+  let at = 0, passed = 0, done = [0, 0, 0];
   for (const { r, lift } of rides) {
     const own = trackParts(points, lift ? { lifts: [r] } : { runs: [r] }, resort).map(({ pts }) => {
       const cum = [0];
@@ -47,11 +67,20 @@ export function dayPath(points, stats, resort) {
     const all = own.reduce((n, p) => n + p.len, 0);
     let from = done;
     for (const p of own) {
-      const share = p.len / all, gain = lift ? [0, 0, 0] : [r.vert * share, share, r.dist * share], span = p.len * (lift ? LIFT_PACE : 1);
-      parts.push({ ...p, at, span, seg: seg[lift], from, gain });
-      at += span; seg[lift] += p.pts.length - 1; from = from.map((v, i) => v + gain[i]);
+      const share = p.len / all, gain = lift ? [0, 0, 0] : [r.vert * share, share, r.dist * share];
+      whole.push({ ...p, from, gain });
+      from = from.map((v, i) => v + gain[i]);
     }
     if (!lift) done = [done[0] + r.vert, done[1] + 1, done[2] + r.dist];
+  }
+  const end = whole.reduce((n, p) => n + p.len, 0) - HOME_M;
+  for (const p of whole) {
+    const a = Math.max(0, HOME_M - passed), b = Math.min(p.len, end - passed);
+    passed += p.len;
+    if (b - a < 1) continue;
+    const q = stretch(p, a, b), span = q.len * (q.lift ? LIFT_PACE : 1);
+    parts.push({ ...q, at, span, seg: seg[q.lift] });
+    at += span; seg[q.lift] += q.pts.length - 1;
   }
   return { parts, span: at, runs: (stats.runs || []).length };
 }
@@ -59,18 +88,17 @@ export function dayPath(points, stats, resort) {
 /** The replay at k (0 to 1): the skier's place and heading, how many pieces of each line are drawn, and the totals so far. */
 export function pathAt({ parts, span }, k) {
   const w = Math.min(1, Math.max(0, k)) * span, p = parts.find((q) => w < q.at + q.span) || parts.at(-1);
-  const f = Math.min(1, (w - p.at) / p.span), m = f * p.len;
-  const spot = (d) => {
-    let i = 0;
-    while (i < p.cum.length - 2 && p.cum[i + 1] < d) i++;
-    const g = Math.min(1, (d - p.cum[i]) / (p.cum[i + 1] - p.cum[i] || 1)), a = p.pts[i], b = p.pts[i + 1];
-    return { i, x: a[0] + (b[0] - a[0]) * g, y: a[1] + (b[1] - a[1]) * g };
-  };
-  const here = spot(m), a = spot(Math.max(0, m - 20)), b = spot(Math.min(p.len, m + 20));
+  const f = Math.min(1, (w - p.at) / p.span), m = f * p.len, here = pointOn(p, m), a = pointOn(p, m - 20).at, b = pointOn(p, m + 20).at;
   const drawn = p.seg + (f >= 1 ? p.pts.length - 1 : here.i), before = parts.findLast((q) => q.at < p.at && q.lift !== p.lift);
   const other = before ? before.seg + before.pts.length - 1 : 0;
   const [vert, runs, dist] = p.from.map((v, i) => v + p.gain[i] * f);
-  return { x: here.x, y: here.y, heading: Math.atan2(b.x - a.x, b.y - a.y), lift: p.lift, runLine: p.lift ? other : drawn, liftLine: p.lift ? drawn : other, vert, runs: Math.floor(runs + 1e-6), dist };
+  return { x: here.at[0], y: here.at[1], heading: Math.atan2(b[0] - a[0], b[1] - a[1]), lift: p.lift, runLine: p.lift ? other : drawn, liftLine: p.lift ? drawn : other, vert, runs: Math.floor(runs + 1e-6), dist };
+}
+
+/** How near and far the camera draws from `far` metres away: at least as far as the map's own, to where the haze hides all. */
+export function reach(far, near0, far0) {
+  const to = Math.max(far0, far * HAZE);
+  return { near: (near0 * to) / far0, far: to };
 }
 
 // ---------- MP4
@@ -148,6 +176,7 @@ function cameraFor(map, parts) {
     cam.position.copy(mid).addScaledVector(d, far);
     const [x, y] = map.local(cam.position.x, cam.position.z);
     cam.position.y = Math.max(cam.position.y, map.groundAt(x, y) + 60);
+    Object.assign(cam, reach(far, map.cam3.near, map.cam3.far));      // the ends of a wide resort can be 20 km apart
     cam.lookAt(mid); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     return { cam, far };
   };
@@ -166,7 +195,7 @@ function linesFor(map, parts, far) {
 }
 
 /** The map's credits in full, however long: their licences ask for every word. Smaller where six lines are not enough. */
-export function creditLines(text, width, measureAt) {
+export function creditFit(text, width, measureAt) {
   for (let size = 15; ; size--) {
     const lines = wrap(text, width, measureAt(size), Infinity);
     if (lines.length <= 6 || size <= 10) return { size, lines };
@@ -209,7 +238,7 @@ function captions(d, logo) {
   c.textAlign = 'center'; font(22, 700); c.fillStyle = '#c7deee';
   c.fillText(d.site, W / 2, 1116);
   c.fillStyle = 'rgba(199,222,238,.8)';
-  const credit = creditLines(d.credit, 670, (size) => { font(size, 500); return width; });
+  const credit = creditFit(d.credit, 670, (size) => { font(size, 500); return width; });
   credit.lines.forEach((l, i) => c.fillText(l, W / 2, 1148 + i * credit.size * 1.32));
   return canvas;
 }
@@ -228,11 +257,12 @@ function numbers(c, facts, sizes) {
 const nextFrame = () => new Promise((res) => { requestAnimationFrame(res); });   // waits while the app is off the screen
 
 /**
- * Make the video. d: what main.js gives for the day; stopped(): true once it is no longer wanted; progress(0 to 1).
- * Returns the MP4, or null when stopped. The map is borrowed: it is held, drawn from a camera of our own and with only the
- * day on it, and each frame puts back what it changed, so the map someone returns to is the one they left.
+ * Make the video. d: what main.js gives for the day; stopped(): true once it is no longer wanted; progress(0 to 1);
+ * awake(true or false): keep the screen on, or no longer. Returns the MP4, or null when stopped. The map is borrowed: it
+ * is held, drawn from a camera of our own and with only the day on it, and each frame puts back what it changed, so the
+ * map someone returns to is the one they left.
  */
-export async function film(d, config, logo, { stopped, progress }) {
+export async function film(d, config, logo, { stopped, progress, awake }) {
   const { map, path } = d, gl = map.renderer.domElement, held = map.paused;
   if (!path.parts.length) throw new Error('no track on this mountain');
   const canvas = document.createElement('canvas');
@@ -253,23 +283,23 @@ export async function film(d, config, logo, { stopped, progress }) {
   });
 
   const draw = (sec) => {
-    const k = (sec - INTRO) / (all - INTRO - OUTRO), now = pathAt(path, k), { cam, far } = view(sec, all), undo = [];
+    const k = (sec - INTRO) / (all - INTRO - OUTRO), now = pathAt(path, k), riding = k > 0 && k < 1, { cam, far } = view(sec, all), undo = [];
     const set = (o, key, v) => { undo.push([o, key, o[key]]); o[key] = v; };
     // a turned phone or a new quality step gives the map its own size back
     if (gl.width !== W || gl.height !== H) { map.renderer.setPixelRatio(1); map.renderer.setSize(W, H, false); }
     try {
       set(map, 'camera', cam); set(map, 'mode', '3d'); set(map, 'w', W); set(map, 'h', H);
       const fog = map.scene.fog;
-      set(fog, 'near', Math.max(fog.near, far * 1.2)); set(fog, 'far', Math.max(fog.far, far * 3.5));
+      set(fog, 'near', Math.max(fog.near, far * 1.2)); set(fog, 'far', Math.max(fog.far, far * HAZE));
       if (map._layerU) set(map._layerU.uOvMode, 'value', 0);
       set(map.trees, 'visible', true);
       const friends = [...map.friends.values()].map((f) => f.obj);
       for (const o of [map.meObj, map.pinObj, map.navPinObj, map.meetObj, map.crumbs, map.trackLine, ...(map.routeLine || []), ...friends, ...map.cars.values()]) if (o) set(o, 'visible', false);
       map.t += 1 / FPS;
-      map.place(map.playObj, { x: now.x, y: now.y, heading: now.heading, moving: !now.lift && k > 0 && k < 1, ...d.rider(now) }, d.colour, '', true);
+      map.place(map.playObj, { x: now.x, y: now.y, heading: now.heading, moving: !now.lift, ...d.rider(now) }, d.colour, '', true);
       map.glide(map.playObj, 1 / FPS);
       map.playObj.scale.setScalar(Math.max(2.2, far * (now.lift ? 0.015 : 0.022)));
-      map.playObj.visible = true;
+      map.playObj.visible = riding;
       for (const l of lines) { l.obj.geometry.instanceCount = l.lift ? now.liftLine : now.runLine; map.scene.add(l.obj); }
       map.animateLifts(map.t, far > 7500); map.updateTrees(); map.pickLods();
       map.renderer.render(map.scene, cam);
@@ -279,16 +309,21 @@ export async function film(d, config, logo, { stopped, progress }) {
       for (const [o, key, v] of undo.reverse()) o[key] = v;
     }
     c.drawImage(gl, 0, 0);          // at once: the 3D canvas is empty again after this turn
-    const p = map.playObj.position.clone().project(cam), x = (p.x * 0.5 + 0.5) * W, y = (-p.y * 0.5 + 0.5) * H;
-    c.beginPath(); c.arc(x, y, 8, 0, 7); c.fillStyle = '#f4511e'; c.fill(); c.lineWidth = 4; c.strokeStyle = '#ffffff'; c.stroke();
+    if (riding) {
+      const p = map.playObj.position.clone().project(cam);
+      c.beginPath(); c.arc((p.x * 0.5 + 0.5) * W, (-p.y * 0.5 + 0.5) * H, 8, 0, 7); c.fillStyle = '#f4511e'; c.fill(); c.lineWidth = 4; c.strokeStyle = '#ffffff'; c.stroke();
+    }
     c.drawImage(over, 0, 0);
-    numbers(c, d.facts(...(k >= 1 ? d.totals : [now.vert, now.runs, now.dist])), sizes);
+    numbers(c, d.facts(...(k >= 1 ? d.totals : k <= 0 ? [0, 0, 0] : [now.vert, now.runs, now.dist])), sizes);
   };
 
   try {
     encoder.configure(config);
     map.setPaused(true);
-    gl.style.objectFit = 'cover'; map.overlay.style.visibility = 'hidden';
+    await awake(true);
+    gl.style.objectFit = 'cover';
+    if (globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches) gl.style.visibility = 'hidden';
+    map.overlay.style.visibility = 'hidden';
     numbers(c, d.facts(...d.totals), sizes);        // the size the finished numbers need
     for (let i = 0; i < frames; i++) {
       do await nextFrame(); while (encoder.encodeQueueSize > 6 && !broken && !stopped());
@@ -300,15 +335,18 @@ export async function film(d, config, logo, { stopped, progress }) {
       try { encoder.encode(frame, { keyFrame: i % (FPS * 2) === 0 }); } finally { frame.close(); }
       progress((i + 1) / frames);
     }
-    await encoder.flush();
+    const flushed = encoder.flush().then(() => true);
+    flushed.catch(() => {});                        // closing the encoder after Cancel ends it with an error
+    while (!stopped() && !(await Promise.race([flushed, nextFrame().then(() => false)])));
     if (broken) throw broken;
     return stopped() ? null : mp4(samples, avcC, all);
   } finally {
     if (encoder.state !== 'closed') encoder.close();
+    awake(false);
     for (const l of lines) { l.obj.geometry.dispose(); l.obj.material.dispose(); }
     canvas.width = over.width = 0;                  // gives the memory back now, not some time later (iPhone)
     if (!map.dead) {
-      gl.style.objectFit = ''; map.overlay.style.visibility = '';
+      gl.style.objectFit = gl.style.visibility = ''; map.overlay.style.visibility = '';
       map.playObj.userData.target = null; map.liftsMoved = false;
       map.setPaused(held); map.resize();
     }
@@ -317,24 +355,30 @@ export async function film(d, config, logo, { stopped, progress }) {
 
 /**
  * The "Video of the day" panel. ctx: {data(id): what the picture's data has plus {map, site: our address, path: from dayPath, totals and
- * facts(vertical, runs, distance), rider(place), colour}, or null; redraw(); back(id): the saved day; toast(text); inApp}.
+ * facts(vertical, runs, distance), rider(place), colour}, or null; redraw(); back(id): the saved day; toast(text); say(text): for screen
+ * readers; awake(on): see film; inApp}.
  */
-export function createDayVideo(ctx) {
-  let config = null, cur = { id: null };
+export function createDayVideo(ctx, makeFilm = film) {
+  let config = null, cur = { id: null }, last = Promise.resolve();
   videoConfig().then((c) => { config = c; if (c) ctx.redraw(); });
   const clear = (id = null) => { if (cur.url) URL.revokeObjectURL(cur.url); cur = { id }; };
   const canShare = () => { try { return !!globalThis.SkiWithMeShare || ctx.inApp || !!navigator.canShare?.({ files: [new File(['x'], 'v.mp4', { type: 'video/mp4' })] }); } catch { return false; } };
-  async function make(id) {
+  /** One at a time: a video that was just cancelled gives the map back before the next one borrows it. */
+  function open(id) {
     clear(id);
     const me = cur;
+    last = last.then(() => (cur === me ? make(id, me) : null)).catch((e) => console.warn('day video', e));
+    return last;
+  }
+  async function make(id, me) {
     try {
       const d = ctx.data(id), logo = new Image();
       if (!d) throw new Error('no such day');
       logo.src = '/icons/icon-192.png';
       let noLogo = false;
       await Promise.all([logo.decode().catch(() => { noLogo = true; }), document.fonts?.load('34px "Bowlby One"').catch(() => {})]);
-      const blob = await film(d, config, noLogo ? null : logo, {
-        stopped: () => cur !== me,
+      const blob = await makeFilm(d, config, noLogo ? null : logo, {
+        stopped: () => cur !== me, awake: ctx.awake,
         progress: (k) => { const bar = document.querySelector('#dv-bar'); if (bar) bar.value = k; },
       });
       if (cur !== me || !blob) return;
@@ -342,13 +386,15 @@ export function createDayVideo(ctx) {
     } catch (e) { console.warn('day video', e); me.failed = true; }
     if (cur !== me) return;
     ctx.redraw();
+    ctx.say(me.failed ? t('The video could not be made.') : t('The video is ready.'));
     // the Cancel button that had the focus is gone: on to what can be done now
     if (document.activeElement === document.body) document.querySelector('#sheet-body [data-dv]')?.focus({ preventScroll: true });
   }
   return {
-    /** The button on a saved day, where this browser can make a video and there is something to show. */
-    button: (s) => (config && s.points.length > 1 && s.stats.runs?.length ? `<button class="btn outline" data-act="dayvideo" data-id="${esc(s.id)}">${t('Make a video')}</button>` : ''),
-    open(id) { make(id); },
+    /** The button on a saved day, where this browser can make a video and there is something to show: not
+     *  on an imported day (`origin`), whose places do not belong to a mountain we have. */
+    button: (s) => (config && !s.origin && s.points.length > 1 && s.stats.runs?.length && s.stats.skiDist + s.stats.liftDist > 3 * HOME_M ? `<button class="btn outline" data-act="dayvideo" data-id="${esc(s.id)}">${t('Make a video')}</button>` : ''),
+    open,
     /** Leaving the panel stops a video being made and lets go of a finished one. */
     close() { clear(); },
     cancel() { const { id } = cur; clear(); ctx.back(id); },
@@ -359,11 +405,18 @@ export function createDayVideo(ctx) {
         <button class="btn alt" data-act="dayvideo-cancel">${t('Cancel')}</button>${note}`];
       const save = ctx.inApp ? '' : `<a class="btn ${canShare() ? 'alt' : ''}" ${canShare() ? '' : 'data-dv'} href="${esc(url)}" download="skiwithme-day.mp4">${t('Save video')}</a>`;
       return [t('Video of the day'), `<video class="daypic" src="${esc(url)}" aria-label="${esc(alt)}" controls playsinline loop></video>
-        ${canShare() ? `<button class="btn" data-dv data-act="dayvideo-share">${t('Share video')}</button>` : ''}${save}${note}`];
+        ${canShare() ? `<button class="btn" data-dv data-act="dayvideo-share" ${cur.sharing ? 'disabled' : ''}>${t('Share video')}</button>` : ''}${save}${note}`];
     },
     async share() {
-      if (!cur.blob) return;
-      const how = await sharePicture(cur.blob, 'skiwithme-day.mp4', { inApp: ctx.inApp });
+      const me = cur, show = () => { const b = document.querySelector('[data-act="dayvideo-share"]'); if (b) b.disabled = !!cur.sharing; return b; };
+      if (!me.blob || me.sharing) return;       // a second tap while the file is handed over
+      me.sharing = true; show();
+      let how;
+      try { how = await sharePicture(me.blob, 'skiwithme-day.mp4', { inApp: ctx.inApp }); } finally {
+        me.sharing = false;
+        const button = show();
+        if (document.activeElement === document.body) button?.focus({ preventScroll: true });
+      }
       if (how === 'saved') ctx.toast(t('Video saved.'));
       if (how === 'failed') ctx.toast(t('Sharing did not work. Try again.'));
     },

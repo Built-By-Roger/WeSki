@@ -429,7 +429,9 @@ The group code is the only key to a group (#223, 2026-11-30):
 - Badges and the picture of the day (#1015) are worked out on the phone from the saved days and send us nothing. The
   picture goes only where the skier shares it.
 - The video of the day (#1026) is made on the phone too and sends us nothing. Like the picture it shows no speed, no names
-  and only the runs and lifts ridden, and it goes only where the skier shares it.
+  and only the runs and lifts ridden, and it goes only where the skier shares it. Because a replay shows the order of the
+  day, the first and last 200 m of the track are left out and the skier is not shown at either end, so it does not point at
+  where someone set off or stays. The picture has no order and no start or end mark.
 - Not done: codes are still 6 characters.
 
 ## Family groups: a child under 13 (2026-12-15, #534)
@@ -469,7 +471,7 @@ An audit of iPhone build 721 checked every data flow against Apple's definitions
   from tiles.openfreemap.org (they see the phone's IP address). Workers Logs (`observability` in the wrangler configs) keep
   request URLs, including a forecast pin's position, for a few days.
 - **To do before the release with #1015:** the totals shown to a group are ski stats that leave the phone. The privacy
-  policy, the terms ("Your ski days, their tracks, stats and replays … stay on your phone"), the store answers (Apple: Fitness; Google: Physical activity) and the manifest still say they never do.
+  policy, the terms ("Your ski days, their tracks, stats and replays … stay on your phone"), the store answers (Apple: Fitness; Google: Physical activity) and the manifest still say they never do. (The "Your data" card in the app, text 710, already says it.)
 - Any new data the app sends must update the privacy policy, this file, the store answers and the manifest together.
 - The terms carry Apple's required route-guidance notice (Developer Program License Agreement 3.3.3) and Apple's minimum
   licence terms (section 4a). `docs/APP_STORE_EULA.txt` is the same text for App Store Connect's custom licence box;

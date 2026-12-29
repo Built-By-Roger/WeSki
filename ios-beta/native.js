@@ -298,12 +298,14 @@ window.SkiWithMeReview = {
 if (ANDROID) {
   const sharePicture = registerPlugin('SharePicture');
   const PIECE = 1 << 20;   // base64 letters handed over at a time (a multiple of 4): a video is too long for one message
+  let last = Promise.resolve();   // one file at a time, so that the pieces of two never mix
+  const send = async (data, type) => {
+    for (let at = 0; at < data.length; at += PIECE) await sharePicture.add({data: data.slice(at, at + PIECE), type, first: at === 0});
+    return sharePicture.share({type});
+  };
   window.SkiWithMeShare = {
     /** data: the file in base64, type: image/jpeg or video/mp4. Resolves once the share sheet is open. */
-    async picture(data, type) {
-      for (let at = 0; at < data.length; at += PIECE) await sharePicture.add({data: data.slice(at, at + PIECE), type, first: at === 0});
-      return sharePicture.share({type});
-    },
+    picture(data, type) { return (last = last.catch(() => {}).then(() => send(data, type))); },
   };
 }
 

@@ -142,7 +142,9 @@ Not tried on a real phone.
 `src/dayvideo.js`, "Make a video" under the button of the picture of the day (next section): 720 × 1280, 30 frames a
 second, 15 to 20 seconds, about 13 MB, no sound. The day's runs and lift rides one after another on the 3D map, with
 vertical, runs and distance counting up, the mountain, the date, our name and address, and the map's credits in full. The
-track comes from the same `trackParts` as the picture, and friends, pins, routes and map layers are left out.
+track comes from the same `trackParts` as the picture, and friends, pins, routes and map layers are left out. So
+are the first and last 200 m of the day, and the skier in the opening and closing seconds: the order of a replay would show
+where someone set off and stopped. The numbers still count the whole day.
 
 - It is not a screen recording: each frame is drawn, encoded with the browser's own H.264 encoder (WebCodecs) and packed
   into an MP4 by us. So a slow phone takes longer but the video stays smooth, and the file has a fixed frame rate, its
@@ -151,7 +153,8 @@ track comes from the same `trackParts` as the picture, and friends, pins, routes
   from 16.4, Chrome and Android's web view from 94 (H.264 depends on the device), Firefox on computers from 130, not Firefox
   on Android.
 - The map is borrowed while it is made (`film`): held, drawn from a camera of its own, and given back as it was, also after
-  Cancel or an error. GPS and tracking go on. Leaving the panel stops it and frees the memory. While the app is off the
+  Cancel or an error. GPS and tracking go on, and the screen stays on. For people who ask their phone
+  for less motion the map behind the panel is hidden meanwhile. Leaving the panel stops it and frees the memory. While the app is off the
   screen it waits.
 - Shared like the picture; the Android app's plugin takes the file in pieces. Not tried on a real phone.
 

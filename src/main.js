@@ -162,7 +162,7 @@ const layersUi = createLayersUi({
 });
 // badges, comparing totals in a group and the picture of a day (#1015): src/badgesui.js, src/compare.js, src/daypic.js
 const badges = createBadges({
-  sessions, place: (id) => placeById(id), resortOf: (s) => resortOf(s), fmtVert: (m) => fmtVert(m), fmtDist: (m) => fmtDist(m), fmtDate: (x) => fmtLongDay(x), toast: (m) => toast(m, 5000),
+  sessions, place: (id) => placeById(id), resortOf: (s) => resortOf(s), fmtVert: (m) => fmtVert(m), fmtDist: (m) => fmtDist(m), fmtDay: (day) => fmtLongDay(Date.parse(`${day}T12:00:00Z`), 'UTC'), toast: (m) => toast(m, 5000),
   quiet: () => !!S.session || !isHidden('#mlock') || (S.me?.speed || 0) > 1.5,
   changed: () => { if (['history', 'session', 'badges'].includes(S.sheet)) renderSheet(); compare.sync(); },
 });
@@ -171,7 +171,7 @@ const compare = createCompare({
   live: () => (S.session && S.tracker ? sessionSummary({ ...S.session, stats: S.tracker.stats }, S.place) : null),
 });
 const dayPicture = createDayPicture({ data: (id) => dayPictureData(id), redraw: () => { if (S.sheet === 'daypic') renderSheet(); }, toast: (m) => toast(m, 5000), inApp: inPhoneApp() });
-const dayVideo = createDayVideo({ data: (id) => dayVideoData(id), redraw: () => { if (['dayvideo', 'session'].includes(S.sheet)) renderSheet(); }, back: (id) => openSheet('session', id), toast: (m) => toast(m, 5000), inApp: inPhoneApp() });
+const dayVideo = createDayVideo({ data: (id) => dayVideoData(id), redraw: () => { if (['dayvideo', 'session'].includes(S.sheet)) renderSheet(); }, back: (id) => openSheet('session', id), toast: (m) => toast(m, 5000), say: (m) => say($('#sr-status'), m), awake: (on) => { S.filming = on; return on ? wakeLock() : releaseWake(); }, inApp: inPhoneApp() });
 prefs.set('profile', S.profile, true);   // made by the app, not the skier's change (#488)
 
 // ---------- settings that follow the account (#488, src/settingsync.js): signed in, a change is sent to the account
@@ -1737,10 +1737,10 @@ function askMapHelp() {
 let lock = null;
 async function wakeLock() {
   // Keep the screen awake while tracking/sharing: iOS stops web GPS when the screen locks.
-  if (!(S.tracker || S.crumbRec || S.nav || (S.group && S.sharing)) || document.visibilityState !== 'visible') return;
+  if (!(S.tracker || S.crumbRec || S.nav || S.filming || (S.group && S.sharing)) || document.visibilityState !== 'visible') return;
   try { if (!lock || lock.released) lock = await navigator.wakeLock?.request('screen'); } catch { /* not supported / denied */ }
 }
-function releaseWake() { if (!(S.tracker || S.crumbRec || S.nav || (S.group && S.sharing))) { lock?.release?.().catch(() => {}); lock = null; } }
+function releaseWake() { if (!(S.tracker || S.crumbRec || S.nav || S.filming || (S.group && S.sharing))) { lock?.release?.().catch(() => {}); lock = null; } }
 
 // ---------- sessions (solo tracking and group sessions)
 function startSession(kind) {
@@ -3267,7 +3267,7 @@ function sheetPrivacy() {
       ${S.learn?.contrib ? '<p class="learn-text">Off unless you switch it on. The day after a ski day, the phone sends a summary of the parts that look like skiing: moving at ski speed on the mountain, not on a lift, not standing still, and not in or near lodges, other buildings or car parks. It lists the run numbers you skied and the 20 m squares off the mapped runs you skied through. There is no account, device number or time on it. Our server only adds up counts, and a square or run is used only once at least 5 different ski days reached it, so one person’s day cannot be picked out. We use the counts to find runs missing from the map and lines drawn in the wrong place. Switching it off stops it at once.</p><p class="learn-text">With “Include lift waits” on, it also lists how long you waited before each lift ride and the hour of day. A lift’s usual wait is shown only once at least 5 different ski days reported it.</p>' : ''}</div>
     <div class="card"><h4>Ski-day feedback</h4><p class="sub">After a saved ski day you can rate it from 1 to 5 and tag what it was like. It is optional and asked once per day. Only the mountain, the date, your rating and tags are sent. No name, account, location or time of day.</p></div>
     <div class="card"><h4>Report a map mistake</h4><p class="sub">A run missing or in the wrong place, a wrong rating, a run that does not exist. Drop a pin on the spot first (tap the map), then report it from the pin.</p><button class="btn alt" data-act="report-open">Report a mistake</button></div>
-    <div class="card"><h4>Your data</h4><p class="sub">Your ski days, settings and favorites stay on this phone. Group locations pass through our server only while you share them and are not stored after the group ends. Read the full privacy policy for what is kept and for how long.</p>
+    <div class="card"><h4>Your data</h4><p class="sub">Your ski days, settings and favorites stay on this phone, except the ski totals you choose to show your group. Group locations pass through our server only while you share them and are not stored after the group ends. Read the full privacy policy for what is kept and for how long.</p>
       <p class="foot" style="text-align:left"><a href="/legal/privacy" target="_blank" rel="noopener noreferrer">Privacy policy</a> · <a href="/legal/terms" target="_blank" rel="noopener noreferrer">Terms</a> · <a href="/legal/credits" target="_blank" rel="noopener noreferrer">Map and data credits</a></p></div>
     <button class="btn alt" data-act="tab" data-tab="more">Back to More</button>`];
 }
