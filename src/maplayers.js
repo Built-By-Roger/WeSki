@@ -3,7 +3,7 @@
 // the panel are in src/layersui.js. How each layer is worked out, and what it cannot know: docs/MAP_LAYERS.md.
 //
 // `w` is one site of the weather answer (summit or base): `w.hourly.time[]`, `temperature_2m[]`, `snowfall[]` (cm),
-// `rain[]` (mm), `wind_speed_10m[]` (m/s), `freezing_level_height[]` (m). Unknown hours are null and stay unknown.
+// `rain[]` (mm), `wind_speed_10m[]` (m/s). Unknown hours are null and stay unknown.
 
 import { outlookSnowAt } from './forecast/outlook.js';
 
@@ -41,10 +41,24 @@ const clamp01 = (x) => Math.min(1, Math.max(0, x));
 const smooth = (a, b, x) => { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const lerp = (a, b, k) => a + (b - a) * k;
 
-/** The local dates the forecast covers, today first (today is the day of the current hour). */
+/**
+ * A site of the forecast with `current.time` moved on to the hour it is now at the mountain, so a forecast loaded hours ago
+ * (or saved yesterday) still starts at the present. Whole UTC hours, as the server labels them. Never moved back: a source
+ * can start later than now.
+ */
+export function siteNow(w, tz, now = Date.now()) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(Math.floor(now / 3600e3) * 3600e3).map((x) => [x.type, x.value]));
+  const time = `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
+  return time > (w.current?.time || '') ? { ...w, current: { ...w.current, time } } : w;
+}
+
+/**
+ * The local dates the forecast covers, today first (today is the day of the current hour). Seven at most, as the server's own
+ * days: in the week the clocks go forward its 168 hours reach one hour into an eighth.
+ */
 export function layerDays(w) {
   const today = w?.current?.time?.slice(0, 10) || w?.hourly?.time?.[0]?.slice(0, 10);
-  return [...new Set((w?.hourly?.time || []).map((t) => t.slice(0, 10)))].filter((d) => d >= today);
+  return [...new Set((w?.hourly?.time || []).map((t) => t.slice(0, 10)))].slice(0, 7).filter((d) => d >= today);
 }
 
 /** The hours (indexes) of a date still ahead: today starts at the current hour. */
@@ -53,10 +67,13 @@ export function hoursOf(w, date) {
   return (w?.hourly?.time || []).map((t, i) => (t.startsWith(date) && t.slice(0, 13) >= now ? i : -1)).filter((i) => i >= 0);
 }
 
+/** Only one of the two heights can be used: the other is unknown, or they are too close together. */
+const oneHeight = (ts, tb, top, base) => !known(ts) || !known(tb) || top - base < 50;
+
 /** Air temperature (°C) at a height from the two known heights; straight between them, 6.5 °C a kilometre beyond. */
 export function tempAt(z, ts, tb, top, base) {
   if (!known(ts) && !known(tb)) return null;
-  if (!known(ts) || !known(tb) || top - base < 50) { const t = known(ts) ? ts : tb, at = known(ts) ? top : base; return t - (z - at) * LAPSE; }
+  if (oneHeight(ts, tb, top, base)) { const t = known(ts) ? ts : tb, at = known(ts) ? top : base; return t - (z - at) * LAPSE; }
   if (z > top) return ts - (z - top) * LAPSE;
   if (z < base) return tb + (base - z) * LAPSE;
   return lerp(tb, ts, (z - base) / (top - base));
@@ -111,7 +128,7 @@ export function dayPrecipAt(z, summit, base, date, top, bot, upTo = Infinity) {
 export function siteAt(w, x) {
   const i = Math.floor(x + 1e-6), k = Math.max(0, x - i) < 1e-3 ? 0 : x - i;
   const at = (a) => { const p = a?.[i], q = k ? a?.[i + 1] : p; return known(p) && known(q) ? lerp(p, q, k) : null; };
-  return { hourly: Object.fromEntries(['temperature_2m', 'snowfall', 'rain', 'wind_speed_10m', 'freezing_level_height'].map((f) => [f, [at(w.hourly[f])]])) };
+  return { hourly: Object.fromEntries(['temperature_2m', 'snowfall', 'rain', 'wind_speed_10m'].map((f) => [f, [at(w.hourly[f])]])) };
 }
 
 export const DRY_HOUR = 0.05;   // cm of snow and mm of rain together: less than this in an hour is shown as dry
@@ -126,10 +143,17 @@ export function windAt(z, summit, base, i, top, bot) {
   return lerp(b, s, clamp01((z - bot) / Math.max(1, top - bot)));
 }
 
-/** The freezing level (m above the sea) for an hour, or null. */
-export function freezingAt(summit, base, i) {
-  const a = [summit.hourly.freezing_level_height?.[i], base.hourly.freezing_level_height?.[i]].filter(known);
-  return a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+/**
+ * The freezing level (m above the sea) for an hour: the one height where tempAt is 0 °C, so it always agrees with the
+ * temperature layer (the forecast's own freezing_level_height is the US service's snow level, which is lower). null when the
+ * temperature is unknown, and when the valley is below freezing under a summit above it: then there is more than one.
+ */
+export function freezingAt(summit, base, i, top, bot) {
+  const ts = summit.hourly.temperature_2m?.[i], tb = base.hourly.temperature_2m?.[i];
+  if (!known(ts) && !known(tb)) return null;
+  if (oneHeight(ts, tb, top, bot)) return known(ts) ? top + ts / LAPSE : bot + tb / LAPSE;
+  if (ts > 0) return tb > 0 ? top + ts / LAPSE : null;
+  return tb > 0 ? lerp(bot, top, tb / (tb - ts)) : bot + tb / LAPSE;
 }
 
 // ---------- colours: [value, red, green, blue, strength 0..1]. None is a trail colour on its own meaning: runs keep
@@ -169,11 +193,11 @@ export function colourAt(id, z, o) {
     return SNOW.map((c, i) => lerp(RAIN[i], c, smooth(0.15, 0.85, f)));
   }
   if (id === 'wind') { const v = windAt(z, summit, base, hour, top, bot); return v == null ? null : scaleAt(SCALES.wind, v); }
-  if (id === 'temp') {
+  if (id === 'temp' || id === 'freeze') {
     const t = tempAt(z, summit.hourly.temperature_2m?.[hour], base.hourly.temperature_2m?.[hour], top, bot);
-    return t == null ? null : scaleAt(SCALES.temp, t);
+    if (t == null) return null;
+    return id === 'temp' ? scaleAt(SCALES.temp, t) : t <= 0 ? COLD : WARM;
   }
-  if (id === 'freeze') { const f = freezingAt(summit, base, hour); return f == null ? null : z >= f ? COLD : WARM; }
   return NONE;
 }
 

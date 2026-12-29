@@ -11,7 +11,8 @@
 import { FILES } from './.build/manifest.js';
 import { radarResponse } from '../../worker/radar.js';
 import live, { GroupRoom as LiveGroupRoom, Accounts as LiveAccounts, ResortLog as LiveResortLog } from '../../worker/index.js';
-import { accountsEnv, ownRoute, refuseSignIn, storeEnv, testEnv, testHeaders } from './testsite.js';
+import { mountainResponse } from '../../worker/mountainpage.js';
+import { accountsEnv, markPage, ownRoute, refuseSignIn, storeEnv, testEnv, testHeaders } from './testsite.js';
 import { sessionFromCookie } from '../../worker/accounts.js';
 import { weatherEnv, weatherRoute } from './testsite.js'; // #555
 
@@ -92,6 +93,9 @@ async function answer(req, env, ctx) {
     if (obj) return new Response(obj.body, { headers: { 'content-type': TYPES[m[3]], 'cache-control': 'no-cache' } });
     if (!FILES[url.pathname]) return new Response('Not found', { status: 404 });
   }
+  // the mountains' public pages (#1022), made from the same map files as the maps here
+  const page = await mountainResponse(req, url, (path) => answer(new Request(url.origin + path), env, ctx), ctx);
+  if (page) return page.body && /html/.test(page.headers.get('content-type')) ? new Response(markPage(await page.text()), page) : page;
   let f = FILES[url.pathname === '/' ? '/index.html' : url.pathname] || FILES[url.pathname + '.html'];
   if (!f && !/\.[a-z0-9]+$/i.test(url.pathname)) f = FILES['/index.html'];          // app pages
   if (!f) return new Response('Not found', { status: 404 });
