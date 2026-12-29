@@ -1048,7 +1048,7 @@ def main():
     # or a "hike" link handles what really is reached on foot). Config links further down are kept as written.
     # Then the whole line is measured (tools/ski_joins.py, #657): one that climbs more than directions ever use on the way,
     # over a rise or through a gully between two ends that look fine, is left out too unless it is the only way between two lifts.
-    kept, walked, dropped, climbers = [], 0, 0, []
+    kept, walked, dropped = [], 0, 0
     for a, b_, k, bi in links:
         if k == "x" and not bi:
             pa, pb = G.pts[a], G.pts[b_]
@@ -1061,14 +1061,8 @@ def main():
                 else:
                     dropped += 1
                 continue
-        if k == "x" and ski_joins.never_used([*G.pts[a], *G.pts[b_]], bi, elev):
-            climbers.append((a, b_, bi))
-            continue
         kept.append((a, b_, k, bi))
-    links, over = [], []
-    for l in kept:
-        what = bar.between(G.pts[l[0]], G.pts[l[1]])
-        (over if what else links).append((*l, what) if what else l)
+    links, over, climbers = ski_joins.sort_out(kept, G.pts, bar.between, elev)
     if walked or dropped:
         print(f"uphill ski joins: {walked} made walks, {dropped} left out (they climbed)")
     def run_is(w, ref):
@@ -1224,22 +1218,9 @@ def main():
     if cfg.get("auto"):
         join_dead_ends(G, edges, trails, elev, bar.between)
     made += [e for e in edges[before:] if e["k"] in "xw" and e["r"] < 0]
-    # "drop_links": joins taken out by hand. Last, so that no other join is made up in the place of one taken out
-    edges, dropped = ski_joins.settle(edges, made, cand, ski_joins.places(edges, trails, pois), cfg.get("drop_links", []), elev)
     # Joins through water, over a railway or a cliff are left out, and those that climb too much on the way, but not the only way
     # from one lift to another: that one needs a person's look (a bridge the source does not have, or a tunnel), so it stays and is printed.
-    back = barriers.only_way(edges, [e for e, _ in cand.values()])
-    edges += back
-    out_, climb = [(e, w) for e, w in cand.values() if e not in back], ski_joins.CLIMB
-    if wet := [w for _, w in out_ if w != climb]:
-        print("joins left out: they lead through " + ", ".join(f"{wet.count(w)} x {w}" for w in sorted(set(wet))))
-    if steep := [link_text(e["a"], e["b"]) for e, w in out_ if w == climb]:
-        print("ski joins left out, they climb too much on the way: " + "; ".join(steep))
-    for e in back:
-        what = cand[e["a"], e["b"]][1]
-        print(f"LOOK: the only way between two lifts {'climbs too much' if what == climb else 'leads through a ' + what}: {link_text(e['a'], e['b'])}")
-    for e in barriers.only_way(edges, dropped):
-        print(f"LOOK: drop_links: a join taken out was the only way between two lifts: {link_text(e['a'], e['b'])}")
+    edges = ski_joins.settle(edges, made, cand, trails, pois, cfg.get("drop_links"), elev, barriers.only_way)
     report(G, edges, trails, lift_out, pois)
 
     # ---- parks (geometry derived from the trail they sit on)

@@ -60,52 +60,128 @@ def never_used(pts, bi, elev):
     return p is not None and climb(p, bi) > JOIN_MAX_UP
 
 
+def _words(T):
+    """A run in the words of the config's "links": its name, and its way number, which means one piece of it only."""
+    return [f"trail:{T['name']}"] * bool(T["name"]) + [f"trail:#{T['osm']}"] * (T.get("osm") is not None)
+
+
 def places(edges, trails, pois):
-    """{node: what meets there}, in the words of the config's "links": "trail:Name", "trail:#way", "<lift> (top)"."""
-    at = {}
-    for e in edges:
-        if e["k"] == "p":
-            T = trails[e["r"]]
-            names = [f"trail:{T['name']}"] * bool(T["name"]) + [f"trail:#{T['osm']}"] * (T.get("osm") is not None)
-            for n in (e["a"], e["b"]):
-                at.setdefault(n, []).extend(x for x in names if x not in at.get(n, ()))
+    """({node: every word for what meets there}, {node: one lift end or run to show for it})."""
+    at, show = {}, {}
     for P in pois:
         if P["kind"] in ("lift", "lifttop"):
-            at.setdefault(P["n"], []).insert(0, P["name"])
-    return at
+            at.setdefault(P["n"], set()).add(P["name"])
+            show.setdefault(P["n"], P["name"])
+    for e in sorted((e for e in edges if e["k"] == "p"), key=lambda e: not trails[e["r"]]["name"]):
+        for n in (e["a"], e["b"]):
+            words = _words(trails[e["r"]])
+            at.setdefault(n, set()).update(words)
+            show.setdefault(n, " = ".join(words) or "a run without a name")
+    return at, show
 
 
-def settle(edges, made, cand, at, wanted, elev):
-    """Take out of a new map's edges the joins that climb too much and those of the config's "drop_links" [[from, to, why], ...].
+def sort_out(links, pts, between, elev):
+    """The build's joins [(a, b, kind, both ways)] as (the usable, [(..., what lies between)], the climbing [(a, b, both ways)]).
+    What lies between comes first: such a join may still be led over a bridge, where the depth of the gorge does not count."""
+    fine, over, climbers = [], [], []
+    for a, b, k, bi in links:
+        if what := between(pts[a], pts[b]):
+            over.append((a, b, k, bi, what))
+        elif k == "x" and never_used([*pts[a][:2], *pts[b][:2]], bi, elev):
+            climbers.append((a, b, bi))
+        else:
+            fine.append((a, b, k, bi))
+    return fine, over, climbers
 
-    made: those edges the build made up itself; cand {(a, b): (edge, why)}: the joins already left out, one of which may come
-    back as the only way between two lifts. A climbing join moves there, one taken out by hand leaves it. Prints what it did
-    and a LOOK line for an entry that takes nothing out. Returns (the edges that stay, those taken out by hand)."""
-    for e in made:
-        if e["k"] == "x" and never_used(e["pts"], e["bi"], elev):
-            cand[e["a"], e["b"]] = (e, CLIMB)
-    out = {id(e) for e, _ in cand.values()}
-    joins, dropped = [e for e in made if id(e) not in out] + [e for e, _ in cand.values()], []
 
-    def leads(x, y):
+def cut_off(edges, elev):
+    """(runs whose top no lift leads to, runs whose bottom leads to no lift), as numbers of the runs."""
+    there, back, tops, ends = {}, {}, {}, {}
+    for e in edges:
+        for a, b in ((e["a"], e["b"]), (e["b"], e["a"]))[:2 if e["bi"] else 1]:
+            there.setdefault(a, []).append(b)
+            back.setdefault(b, []).append(a)
+        if e["k"] == "p":
+            za, zb = elev(*e["pts"][:2]), elev(*e["pts"][-2:])
+            tops[e["r"]] = max(tops.get(e["r"], (za, e["a"])), (za, e["a"]))
+            ends[e["r"]] = min(ends.get(e["r"], (zb, e["b"])), (zb, e["b"]))
+
+    def reach(todo, near):
+        seen = set(todo)
+        while todo:
+            new = [n for n in near.get(todo.pop(), ()) if n not in seen]
+            seen.update(new)
+            todo += new
+        return seen
+
+    lifts = [e for e in edges if e["k"] == "l"]
+    up = reach([e["b"] for e in lifts] + [e["a"] for e in lifts if e["bi"]], there)
+    down = reach([e["a"] for e in lifts] + [e["b"] for e in lifts if e["bi"]], back)
+    return {r for r, (_, n) in tops.items() if n not in up}, {r for r, (_, n) in ends.items() if n not in down}
+
+
+def _without(edges, gone):
+    gone = {id(e) for e in gone}
+    return [e for e in edges if id(e) not in gone]
+
+
+def settle(edges, made, cand, trails, pois, wanted, elev, only_way):
+    """Which of a new map's joins stay. Returns the edges and prints what was left out or taken out, with a LOOK line for a person.
+
+    made: those edges the build made up itself; cand {(a, b): (edge, why)}: the joins left out so far; only_way:
+    tools/barriers.py. First the made-up joins that climb too much are left out. Then what is the only way between two lifts
+    comes back, a climbing one only where no other does, because directions never use it. Last the config's "drop_links"
+    [[from, to, why], ...] are taken out, so that nothing comes back in the place of one of them."""
+    cand = {**cand, **{(e["a"], e["b"]): (e, CLIMB) for e in made if e["k"] == "x" and never_used(e["pts"], e["bi"], elev)}}
+    left = [e for e, _ in cand.values()]
+    edges = _without(edges, left)
+    kinds = {id(e): why for e, why in cand.values()}
+    back = only_way(edges, [e for e in left if kinds[id(e)] != CLIMB])
+    back = back + only_way(edges + back, [e for e in left if kinds[id(e)] == CLIMB])
+    joins = _without(made, left) + back
+    left = _without(left, back)
+    edges = edges + back
+
+    at, show = places(edges, trails, pois)
+    where = lambda e: (f"{e['len']:.0f} m at " + ", ".join(f"{v:.0f}" for v in e["pts"][:2])
+                       + f" ({show.get(e['a'], '?')} -> {show.get(e['b'], '?')})")
+    through = [kinds[id(e)] for e in left if kinds[id(e)] != CLIMB]
+    climb = [e for e in left if kinds[id(e)] == CLIMB]
+    if through:
+        print("joins left out: they lead through " + ", ".join(f"{through.count(w)} x {w}" for w in sorted(set(through))))
+    if climb:
+        print("ski joins left out, they climb too much on the way: " + "; ".join(map(where, climb)))
+    for e in back:
+        why = kinds[id(e)]
+        print(f"LOOK: the only way between two lifts {'climbs too much' if why == CLIMB else 'leads through a ' + why}: {where(e)}")
+
+    def leads(x, y, es):
         fits = lambda m, n: x in at.get(m, ()) and y in at.get(n, ())
-        return [e for e in joins if fits(e["a"], e["b"]) or (e["bi"] and fits(e["b"], e["a"]))]
+        return [e for e in es if fits(e["a"], e["b"]) or (e["bi"] and fits(e["b"], e["a"]))]
 
-    for entry in wanted:
+    dropped = []
+    for entry in [] if wanted is None else wanted if isinstance(wanted, list) else [wanted]:
         if not (isinstance(entry, list) and len(entry) in (2, 3) and all(isinstance(v, str) for v in entry)):
             print(f"LOOK: drop_links: {entry!r} is not [from, to] or [from, to, why]")
             continue
         a, b = entry[:2]
-        if hit := leads(a, b):
+        if hit := leads(a, b, joins):
             print(f"joins taken out by hand (drop_links): {a} -> {b}, {', '.join(format(e['len'], '.0f') + ' m' for e in hit)}")
-            dropped += [e for e in hit if all(e is not d for d in dropped)]
+            dropped += _without(hit, dropped)
         else:
             print(f"LOOK: drop_links: the build makes no join from {a} to {b}: "
-                  + ("one leads the other way, swap the two" if leads(b, a) else "check the names, or take the line out"))
-    gone = {id(e) for e in dropped}
-    for ab in [ab for ab, (e, _) in cand.items() if id(e) in gone]:
-        del cand[ab]
-    return [e for e in edges if id(e) not in out | gone], dropped
+                  + ("it is left out without this line" if leads(a, b, left) else
+                     "one leads the other way, swap the two" if leads(b, a, joins) else "check the names, or take the line out"))
+    whole = edges + climb
+    edges = _without(edges, dropped)
+    for e in only_way(edges, dropped):
+        print(f"LOOK: drop_links: a join taken out was the only way between two lifts: {where(e)}")
+    if dropped or climb:
+        for now, before, what in zip(cut_off(edges, elev), cut_off(whole, elev), ("no lift leads to the top of", "no way to a lift from the bottom of")):
+            if now - before:
+                print(f"LOOK: runs cut off by a join left or taken out: {what} "
+                      + ", ".join(sorted({" = ".join(_words(trails[r])) for r in now - before})))
+    return edges
 
 
 def _level(T):
@@ -116,7 +192,7 @@ def look(R, elev):
     """The ski joins of a built map worth a look, the worst first: [{from, to, len, up, pitch, what, never}]."""
     trails = R["trails"]
     edges = [e for e in R["graph"]["edges"] if not (e["k"] == "p" and trails[e["r"]].get("hide"))]
-    at, runs, pitches, out = places(edges, trails, R["pois"]), {}, {}, []
+    (_, show), runs, pitches, out = places(edges, trails, R["pois"]), {}, {}, []
     for e in edges:
         if e["k"] == "p":
             for n in (e["a"], e["b"]):
@@ -127,8 +203,6 @@ def look(R, elev):
             pitches[r] = (profile(trails[r]["pts"], elev) or {"pitch": 0})["pitch"]
         return pitches[r]
 
-    # a run has a name and a way number: the number means one piece of it only
-    called = lambda n: " = ".join(at[n][:2]) if at.get(n, [""])[0].startswith("trail:") else at.get(n, ["?"])[0]
     for e in edges:
         p = profile(e["pts"], elev) if e["k"] == "x" else None
         if not p:
@@ -146,7 +220,7 @@ def look(R, elev):
         if not like and lvl > 0 and up <= JOIN_MAX_UP:
             what.append(f"left out below {LEVELS[lvl]}" if p["len"] > JOIN_LONG else f"counts as {LEVELS[lvl]}")
         if what or p["len"] > JOIN_LONG:
-            out.append({"from": called(e["a"]), "to": called(e["b"]), "len": p["len"], "up": up,
+            out.append({"from": show.get(e["a"], "?"), "to": show.get(e["b"], "?"), "len": p["len"], "up": up,
                         "pitch": p["pitch"], "what": ", ".join(what) or "long", "never": up > JOIN_MAX_UP})
     return sorted(out, key=lambda j: (not j["never"], -j["up"] - j["len"] * math.tan(math.radians(j["pitch"]))))
 
