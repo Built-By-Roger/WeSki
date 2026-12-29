@@ -25,6 +25,7 @@ import { powderTables, powderTidy, powderSame, powderSave, powderDaily, powderDe
 export const POWDER_SAVES_PER_HOUR = 30;   // changes to the powder alerts of one account
 export const LIVE_BUILD_TTL_MS = 3600e3;
 export const LIVE_BUILD_RETRY_MS = 300e3;
+const OLD_CREW_FIELDS = 3;
 export const NET_PER_HOUR = { weather: 600, elevation: 120, radar: 600, groups: 60 };
 export const GROUP_MISSES_ALL_PER_HOUR = 500;
 export const GROUP_MISSES_BEFORE_ALL = 2;
@@ -700,16 +701,20 @@ export class Accounts extends DurableObject {
     return !!me?.pass.active;
   }
 
-  /** Take one of the account's GROUPS_PER_ACCOUNT places for a new group: {at, until: its pass's end, 0 without one};
+  /** Take one of the GROUPS_PER_ACCOUNT places for a new group, counted per address like the free day (trialEmail): {at, until: its pass's end, 0 without one};
    *  {taken} when the code is in use, {open: its groups, oldest first} when all places are, {limited} after GROUPS_PER_DAY.
    *  Signed out (only possible with the paywall off) nothing is recorded. */
   async groupStart(session, code) {
     const id = await this.accountFor(session), at = Date.now();
     if (!id) return { at, until: 0 };
+    const key = trialEmail(this.one('SELECT email FROM accounts WHERE id = ?', id).email);
+    const limit = 'groups:' + await hmacHex(this.env?.IP_SALT || 'no-salt', 'groups:' + key);
     if (this.one('SELECT code FROM made_groups WHERE code = ?', code)) return { taken: true };
-    const open = this.rows('SELECT code, at FROM made_groups WHERE account = ? ORDER BY at', id);
+    // ponytail: reads every open group, index an address column if there are ever many thousands
+    const open = this.rows('SELECT g.code, g.at, a.email FROM made_groups g JOIN accounts a ON a.id = g.account ORDER BY g.at')
+      .filter((g) => trialEmail(g.email) === key).map((g) => ({ code: g.code, at: g.at }));
     if (open.length >= GROUPS_PER_ACCOUNT) return { open };
-    if (!this.allow('groups:' + id, GROUPS_PER_DAY, 864e5)) return { limited: true };
+    if (!this.allow(limit, GROUPS_PER_DAY, 864e5)) return { limited: true };
     this.sql.exec('INSERT INTO made_groups VALUES (?, ?, ?)', code, id, at);
     return { at, until: this.groupPass(code) };
   }
@@ -925,13 +930,16 @@ export class Accounts extends DurableObject {
     return s ? { sub: s.sub } : { error: 'no_season' };
   }
 
-  async setCrew(session, emails) {
+  /** Save the crew list. all: the phone showed every seat. An app from before the crew had 6 seats shows and sends only
+   *  the first OLD_CREW_FIELDS friends, so the ones it could not show stay. */
+  async setCrew(session, emails, all = false) {
     const id = await this.accountFor(session);
     if (!id) return { error: 'signed_out' };
     const own = this.rows(`SELECT * FROM purchases WHERE account = ? AND plan = 'crew'`, id);
     const acc = this.one('SELECT email FROM accounts WHERE id = ?', id);
     if (!entitlement(own).active && !this.isComp(acc?.email)) return { error: 'no_crew_pass' };
-    const list = [...new Set(emails.map(normEmail).filter((e) => e.includes('@')))].slice(0, PLANS.crew.seats - 1);
+    const unseen = all ? [] : this.rows('SELECT email FROM crew WHERE owner = ?', id).slice(OLD_CREW_FIELDS).map((r) => r.email);
+    const list = [...new Set([...emails, ...unseen].map(normEmail).filter((e) => e.includes('@')))].slice(0, PLANS.crew.seats - 1);
     this.sql.exec('DELETE FROM crew WHERE owner = ?', id);
     for (const e of list) this.sql.exec('INSERT INTO crew VALUES (?, ?)', id, e);
     return { ok: true, crew: list };

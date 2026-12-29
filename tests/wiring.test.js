@@ -72,6 +72,13 @@ describe('main.js is wired to the tested modules', () => {
     expect(part('function ensureLocation(')).toContain('if(quiet){const{loc}=S;loc.startIfAllowed(()=>S.loc===loc&&needsLocation());return;}');
     expect(part('function renderChrome(')).toContain("gp.className=S.loc&&needsLocation()?'pillwarn':'pillhidden'");
   });
+  it('creating a group: a sign-in the server no longer knows is looked up again before the sign-in card opens', () => {
+    expect(part("case 'create-group'", "case 'family-agree'")).toContain('if(err.signIn){awaitacct.refreshMe();askAccount();}');
+    expect(part('async function startFamilyGroup(')).toContain('if(err.signIn){hideModal();awaitacct.refreshMe();askAccount();}');
+  });
+  it('the pass pop-up in the phone apps shows the store\'s prices, never ours', () => {
+    expect(part('function upsell(')).toContain("price=(k)=>esc((store?S.storePrices[k]:P[k]&&`$${P[k].price.toFixed(2)}`)||'')");
+  });
   it('free forecast: the chosen mountain is passed on (src/forecast/ui.js)', () => {
     expect(tight(code('src/forecast/ui.js'))).toContain('tasteResort(fc.here,fc.list,fc.pick)');
   });

@@ -172,6 +172,20 @@ describe('one purchase, one account', () => {
   });
 });
 
+describe('the crew list', () => {
+  it('an app that shows only 3 crew fields keeps the friends it cannot show; one that shows all replaces the list', async () => {
+    const a = store(), s = await a.openSession('ski@example.com', UA.iphone), now = Date.now();
+    a.applyPurchase('evt_1', { id: 'sub_1', account: s.account, plan: 'crew', status: 'active', starts: now, ends: now + 864e5, sub: 'sub_1' });
+    const five = ['a', 'b', 'c', 'd', 'e'].map((n) => `${n}@example.com`);
+    await a.setCrew(s.session, five, true);
+    const shown = (await a.me(s.session)).crew.slice(0, 3);
+    await a.setCrew(s.session, [shown[0], 'new@example.com']);
+    expect((await a.me(s.session)).crew.sort()).toEqual([shown[0], 'new@example.com', ...five.filter((e) => !shown.includes(e))].sort());
+    await a.setCrew(s.session, ['a@example.com'], true);
+    expect((await a.me(s.session)).crew).toEqual(['a@example.com']);
+  });
+});
+
 describe('Day and Week passes add up; Season upgrades to Crew (owner, 2026-11-24)', () => {
   const H = 3600e3, D = 24 * H;
   const week = (id, account, at) => ({ id, account, plan: 'week', status: 'active', starts: at, ends: at + 7 * D, sub: null });
@@ -714,7 +728,7 @@ describe('renewal reminders (#118)', () => {
   }
   const env = { RESEND_API_KEY: 'k', MAIL_FROM: 'SkiWithMe <hi@example.com>' };
 
-  it('sends one reminder at 7 days naming the plan, date and price from PLANS, and never a second', async () => {
+  it('sends one reminder at 7 days naming the plan and date, and never a second', async () => {
     const { a, id } = await setup();
     a.applyPurchase('ev1', paddle(id));
     const sent = [];
@@ -722,7 +736,7 @@ describe('renewal reminders (#118)', () => {
     expect(await sendRenewalReminders(a, env, send, 'https://x.test', Date.now(), 0)).toBe(1);
     expect(sent[0].to).toBe('ski@example.com');
     expect(sent[0].mail.text).toContain(PLANS.season.name);
-    expect(sent[0].mail.text).toContain(`$${PLANS.season.price} plus any applicable tax`);
+    expect(sent[0].mail.text).toContain('plus any applicable tax');
     expect(sent[0].mail.text).toContain(new Date(Date.now() + 7 * D).toISOString().slice(0, 10));
     expect(sent[0].mail.text).toContain(`cancel by ${new Date(Date.now() + 6 * D).toISOString().slice(0, 10)}`);
     expect(sent[0].mail.text).toContain('If you do nothing, the pass simply carries on.');
@@ -784,14 +798,15 @@ describe('renewal reminders (#118)', () => {
   it('a scheduled pause stops the reminder like a cancel', () => {
     expect(purchaseFromEvent(event({ action: 'pause' }), { pri_s: 'season' }).cancelling).toBe(1);
   });
-  it('quotes the price Paddle will charge, in its currency, and falls back to the list price', async () => {
+  it('quotes the price Paddle will charge, in its currency, and names no figure when it is not known', async () => {
     const { a, id } = await setup();
     a.applyPurchase('ev1', { ...paddle(id), ...(({ amount, currency }) => ({ amount, currency }))(purchaseFromEvent(event(null), { pri_s: 'season' })) });
     const [r] = a.claimReminders();
     expect(r).toMatchObject({ amount: 1999, currency: 'EUR' });
     const mail = renewalEmail('season', Date.now() + 7 * D, 'https://x.test', r);
     expect(mail.text).toContain('€19.99 plus any applicable tax will be charged');
-    expect(renewalEmail('season', Date.now() + 7 * D, 'https://x.test').text).toContain(`$${PLANS.season.price} plus any applicable tax will be charged`);
+    const unknown = renewalEmail('season', Date.now() + 7 * D, 'https://x.test');
+    for (const s of [unknown.text, unknown.html]) { expect(s).toContain('the yearly price of your subscription'); expect(s).not.toMatch(/\$\d/); }
   });
   const charge = (extra, unit) => purchaseFromEvent(event(null, { ...extra, items: [{ quantity: extra.quantity ?? 1, price: { id: 'pri_s', unit_price: { amount: '1999', currency_code: 'EUR', ...unit }, ...extra.price } }] }), { pri_s: 'season' });
   it('multiplies by quantity, and counts decimals per currency (JPY has none, KWD has three)', () => {
@@ -807,7 +822,7 @@ describe('renewal reminders (#118)', () => {
     expect(charge({ currency_code: 'USD' })).toMatchObject(none);
     expect(charge({ discount: { id: 'dsc_1' } })).toMatchObject(none);
     expect(charge({ price: { unit_price_overrides: [{ country_codes: ['DE'], unit_price: { amount: '1', currency_code: 'EUR' } }] } })).toMatchObject(none);
-    expect(renewalEmail('season', Date.now() + 7 * D, 'x', none).text).toContain(`$${PLANS.season.price} plus any applicable tax`);
+    expect(renewalEmail('season', Date.now() + 7 * D, 'x', none).text).toContain('the yearly price of your subscription plus any applicable tax');
   });
   it('prefers the recurring totals when Paddle sends them, less any discount', () => {
     const ev = event(null, { recurring_transaction_details: { totals: { subtotal: '2000', discount: '500', currency_code: 'EUR' } } });

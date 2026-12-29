@@ -4,7 +4,7 @@ import { roundHalfUp } from './score/index.js';
 import { SNOW_HISTORY_MIN_HOURS } from './score/explain.js';
 import { loadCatalog, searchResorts, sameName, resortFor, canForecast, hasHeights } from './resorts.js';
 import { VIEW_KEY, loadList, saveList, syncList, add, insertAt, sortRows, topPickId, closeCallIds } from './watchlist.js';
-import { loadHistory } from '../weather.js';
+import { loadHistory, loadWeather } from '../weather.js';
 import { snowDepthCard } from './snowdepth.js';
 import { createPinScreen } from './pinscreen.js';
 import { setupGrid } from './gridkeys.js';
@@ -115,7 +115,7 @@ async function loadOne(resort, force) {
   if (!canForecast(resort)) { setEntry(resort, { state: 'nodata' }); redraw(); return; }
   if (!fc.data.has(resort.id)) setEntry(resort, { state: 'loading' });
   try {
-    const forecast = await loadForecast(resort, force);
+    const forecast = await loadForecast(resort, force, (place, again, opts) => loadWeather(place, again, { ...opts, outlook: host.askPassParts?.() ?? true }));
     setEntry(resort, { state: 'ok', fc: forecast, failedRefresh: force && forecast.stale });
     addHistory(resort, forecast, force);
   } catch (e) {
@@ -533,8 +533,10 @@ export function sheetDay(arg) {
   else if (locked(arg.date)) body = `<div class="card fc-lock"><p>${t('See all your mountains, the later days and the trip planner with a pass')}</p><button class="btn" data-act="fc-upsell">${t('See the full forecast')} <span class="pass-badge">${t('Pass')}</span></button></div>`;
   else {
     const day = dayOf(forecast, arg.date);
+    // the outlook starts after the last day with a score: the clock change can leave one hour of a next day behind it
+    const lastDay = forecast.scored.days.filter((x) => x.status !== 'insufficient').at(-1)?.date ?? dates.at(-1);
     body = dayBody(resort, forecast, day) + /* safe: the card escapes every value (src/forecast/snowdepth.js) */ snowDepthCard(forecast.history?.snowDepth, day, imperial(), forecast.weather?.snowpack)
-      + (free ? '' : /* safe: the card escapes every value (src/forecast/outlookcard.js) */ outlookCard(forecast.weather?.outlook, dates.at(-1), { snow: fmtSnow, rain: fmtRain, temp: fmtTemp, day: fmtShortDate }));
+      + (free ? '' : /* safe: the card escapes every value (src/forecast/outlookcard.js) */ outlookCard(forecast.weather?.outlook, lastDay, { snow: fmtSnow, rain: fmtRain, temp: fmtTemp, day: fmtShortDate }));
   }
   const hours = forecast ? ageHoursOf(forecast.at) : 0;
   const foot = forecast ? `<div class="wx-foot fc-foot"><div class="grow"><b>${ageLine(forecast)}</b>${isStale(hours) || forecast.serverStale ? `<br>${t('Some forecasts are older than usual.')}` : ''}</div><button class="btn" data-act="fc-refresh">${esc(fc.updating ? t('Updating…') : online() ? t('Refresh') : t('Refresh when online'))}</button></div>${credits([forecast])}` : '';

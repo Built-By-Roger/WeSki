@@ -526,8 +526,10 @@ in R2. A failure there never touches the 7 day files, and the newest long run st
   runs a day that is about 700 MB more a day, on GitHub's machines. The 7 day downloads did not change. In R2: 132 more
   objects written per 12 hours and copy, about 13 MB stored for both copies.
 
-**The Worker** (`worker/sources/outlook.js`) adds `outlook` to `/api/weather` for a listed resort asked for its own place;
-the field is absent when R2 holds no long run under 48 hours old:
+**The Worker** (`worker/sources/outlook.js`) adds `outlook` to `/api/weather` for a listed resort asked for its own place.
+It is part of the pass: the app asks for it with `&outlook=1`, and the field is there only for an account with a pass (the
+same check as the directions data), in an answer that only that phone keeps. It is null when R2 holds no long run under 48
+hours old:
 
     outlook: {
       v: 1, rough: true,

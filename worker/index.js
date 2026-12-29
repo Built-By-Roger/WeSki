@@ -85,6 +85,8 @@ const readJson = async (request, max = 200000) => {
   try { return JSON.parse(raw); } catch { return null; }
 };
 const priceMap = (env) => { try { return JSON.parse(env.PADDLE_PRICES || '{}'); } catch { return {}; } }; // {price id: plan}
+/** {plan: price id} for a new purchase or an upgrade: the last id listed for a plan (older ones stay for their subscribers). */
+const salePrices = (env) => Object.fromEntries(Object.entries(priceMap(env)).map(([id, plan]) => [plan, id]));
 
 /** Where members' reports about each other are emailed (the address the terms and privacy policy give). */
 const REPORTS_TO = 'hello@builtbyroger.app';
@@ -318,7 +320,7 @@ async function api(request, env, url, ctx) {
   }
   if (path === '/api/admin/usage' && method === 'GET') return usageResponse(request, url, env);
   if (path === '/api/admin/usage/mail' && method === 'POST') return mailResponse(request, env);
-  if (path === '/api/weather' && method === 'GET') return weatherResponse(url, env, ctx, { allow: () => netAllow(request, env, 'weather') });
+  if (path === '/api/weather' && method === 'GET') return weatherResponse(url, env, ctx, { allow: () => netAllow(request, env, 'weather'), pass: () => passOk(request, env) });
   if ((path === '/api/radar' || path === '/api/radar/img' || path === '/api/radar/tile') && method === 'GET') return radarResponse(url, { count, allow: () => netAllow(request, env, 'radar'), env });
   if (path === '/api/elevation' && method === 'GET') return elevationResponse(url, { allow: () => netAllow(request, env, 'elevation') });
   const historyId = method === 'GET' && /^\/api\/history\/([a-z0-9-]{2,40})$/.exec(path)?.[1];
@@ -335,13 +337,12 @@ async function api(request, env, url, ctx) {
   const archiveId = method === 'GET' && /^\/api\/forecast-archive\/([a-z0-9-]{2,40})$/.exec(path)?.[1];
   if (archiveId) return archiveExportResponse(request, url, archiveId, env);
   if (path === '/api/config' && method === 'GET') {
-    const prices = Object.fromEntries(Object.entries(priceMap(env)).map(([id, plan]) => [plan, id]));
     return json({
       paywall: paywallOn(env), signIn: !!(env.RESEND_API_KEY && env.MAIL_FROM),
       // Sign in with Apple and Google (#625): each button shows only once its ids are set; the phone apps need them too
       ways: { apple: providerReady(env, 'apple'), google: providerReady(env, 'google'),
         ids: { appleServicesId: env.APPLE_SERVICES_ID || null, googleWeb: env.GOOGLE_WEB_CLIENT_ID || null, googleIos: env.GOOGLE_IOS_CLIENT_ID || null } },
-      paddle: env.PADDLE_CLIENT_TOKEN ? { token: env.PADDLE_CLIENT_TOKEN, env: env.PADDLE_ENV || 'sandbox', prices } : null,
+      paddle: env.PADDLE_CLIENT_TOKEN ? { token: env.PADDLE_CLIENT_TOKEN, env: env.PADDLE_ENV || 'sandbox', prices: salePrices(env) } : null,
       plans: PLANS,
       // Google Play billing is ready on the server (the Android app shows Buy only then; worker/google.js)
       googlePlay: !!env.GOOGLE_PLAY_KEY,
@@ -502,7 +503,7 @@ async function api(request, env, url, ctx) {
   }
   if (path === '/api/crew' && method === 'POST') {
     const b = await readJson(request, 4000);
-    const r = await accounts(env).setCrew(session(request), Array.isArray(b?.emails) ? b.emails.map(String) : []);
+    const r = await accounts(env).setCrew(session(request), Array.isArray(b?.emails) ? b.emails.map(String) : [], b?.all === true);
     return json(r, r.ok ? 200 : 403);
   }
   if (path === '/api/pass/upgrade' && method === 'POST') {
@@ -510,7 +511,7 @@ async function api(request, env, url, ctx) {
     // rest of the year; the change then arrives by the signed webhook like any other. Needs the PADDLE_API_KEY secret.
     const r = await accounts(env).seasonToUpgrade(session(request));
     if (r.error) return json(r, r.error === 'signed_out' ? 401 : 409);
-    const crewPrice = Object.entries(priceMap(env)).find(([, plan]) => plan === 'crew')?.[0];
+    const crewPrice = salePrices(env).crew;
     if (!env.PADDLE_API_KEY || !crewPrice) return json({ error: 'not_open' }, 503);
     const res = await paddleApi(env, `/subscriptions/${encodeURIComponent(r.sub)}`, 'PATCH',
       { items: [{ price_id: crewPrice, quantity: 1 }], proration_billing_mode: 'prorated_immediately', on_payment_failure: 'prevent_change' });
