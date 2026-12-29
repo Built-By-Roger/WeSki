@@ -14,6 +14,7 @@ import { cleanSummary, cleanReport, cellsInside } from './evidence.js';
 import { cleanLive } from '../src/waits.js';
 import { randomChars } from '../src/random.js';
 import { fromR2 } from './maps.js';
+import { mountainResponse } from './mountainpage.js';
 import { studioResponse } from './studio.js';
 import { SECURITY_HEADERS } from './headers.js';
 import { radarResponse } from './radar.js';
@@ -697,6 +698,12 @@ export default {
     if (graph && !(await passOk(request, env)) && !(await groupOk(request, url, env, graph[1]))) return json({ error: 'pass_required' }, 402);
     const map = await fromR2(request, env, url);
     if (map) return map;
+    // a public page for every mountain, and the sitemap that lists them (worker/mountainpage.js)
+    const page = await mountainResponse(request, url, async (path) => {
+      const r = new Request(url.origin + path), u = new URL(r.url);
+      return (await fromR2(r, env, u)) || (env.ASSETS ? env.ASSETS.fetch(r) : serveStatic(r, u));
+    }, ctx);
+    if (page) return page;
     if (url.pathname.startsWith('/api/') && !url.pathname.startsWith('/api/groups')) {
       const res = await api(request, env, url, ctx);
       if (res) return res;
