@@ -20,6 +20,7 @@ import { avatarSvg } from './riderpic.js';
 import { stepColor, stepLevel, overWarning, wayOnWarning, noWayOnWarning, walkNote } from './routesteps.js';
 import { pocketOffered, removePocket } from './pocket.js';
 import { inPhoneApp } from './platform.js';
+import { createDayFiles } from './dayfilesui.js';
 import { ticksDue } from './ticks.js';
 import { closeDay } from './dayend.js';
 import { goodDay, markAsked, noteLaunch, readRate, shouldAsk, writeRate } from './rateprompt.js';
@@ -38,7 +39,6 @@ import { GroupClient, createGroup, createFamilyGroup, childCode } from './group.
 import { qrSvg } from './qr.js';
 import { FAMILY_NOTICE, FAMILY_NOTICE_V } from './familynotice.js';
 import { sessions, kv, prefs, persist } from './store.js';
-import { createDayFiles } from './dayfilesui.js';
 import { loadWeather, describeCode, hourIndex, skiNotes } from './weather.js';
 import { COMING_SOON } from './resorts.js';
 import { Clouds } from './clouds.js';
@@ -2924,8 +2924,10 @@ async function loadHistory() {
   // History, replay and tracks are per mountain: a recording only makes sense on the map it was made on.
   let all = [];
   try { all = (await sessions.list()).filter((s) => !s.active); } catch { /* storage unavailable */ }
-  S.history = all.filter((s) => resortOf(s) === S.place.id || s.origin);   // origin: an imported day at a mountain we have no map of, listed everywhere
+  S.history = all.filter((s) => resortOf(s) === S.place.id);
   S.historyElsewhere = all.length - S.history.length;
+  // an imported day at a mountain we have no map of (origin) is listed at every mountain
+  if (all.some((s) => s.origin)) { S.history = all.filter((s) => s.origin || S.history.includes(s)); S.historyElsewhere = all.length - S.history.length; }
   showTracks();
   S.historyLoaded = true;
   if (S.pendingDay && S.history.some((s) => s.id === S.pendingDay)) { const id = S.pendingDay; S.pendingDay = null; openSheet('session', id); return; }
