@@ -90,7 +90,7 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/') || url.pathname.startsWith('/get/')) return;
   // The website and legal pages are pages of their own, straight from the server (answering them from here broke
   // when the server redirects /legal/terms.html to /legal/terms).
-  if (req.mode === 'navigate' && /^\/(legal\/|about|studio)/.test(url.pathname)) return;
+  if (req.mode === 'navigate' && /^\/(legal\/|about|studio|mountains\/)/.test(url.pathname)) return;
   // the owners' Map Studio never goes through the app's cache
   // nor do the map files it opens: it must always show the newest live map, never a copy kept for offline use
   if (url.pathname.startsWith('/studio/') || /\/studio\//.test(req.referrer || '')) return;
