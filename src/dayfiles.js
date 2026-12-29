@@ -257,7 +257,7 @@ export function alreadySaved(list, day) {
   });
 }
 
-export const GPX_HEAD = '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="SkiWithMe" xmlns="http://www.topografix.com/GPX/1/1" xmlns:swm="https://skiwithme.builtbyroger.app/gpx/1">\n';
+export const GPX_HEAD = '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="SkiWithMe" xmlns="http://www.topografix.com/GPX/1/1" xmlns:swm="urn:skiwithme:gpx:1">\n';
 export const GPX_TAIL = '</gpx>\n';
 
 /**

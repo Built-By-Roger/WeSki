@@ -33,12 +33,12 @@ try {
     if (!SHOT_DIR) return;
     for (const theme of ['dark', 'light']) for (const [w, h] of [[390, 844], [1280, 800]]) {
       await page.setViewportSize({ width: w, height: h });
-      await page.evaluate((v) => { document.documentElement.dataset.theme = v; }, theme);
+      await page.evaluate((v) => { globalThis.document.documentElement.dataset.theme = v; }, theme);
       await page.waitForTimeout(500);
       await page.screenshot({ path: `${SHOT_DIR}/${name}-${theme}-${w}.png` });
     }
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.evaluate(() => { document.documentElement.dataset.theme = 'dark'; });
+    await page.evaluate(() => { globalThis.document.documentElement.dataset.theme = 'dark'; });
   };
   const enter = async () => {
     await page.locator('#f-resort').fill('Jay Peak');
