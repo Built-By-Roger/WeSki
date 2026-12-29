@@ -204,6 +204,8 @@ triangles are exact. The times are only good for comparing the two columns.
 | Zermatt, 2D | 55 / 56 | 417,154 / 417,646 | 1.41 / 1.87 |
 
 On that desktop (a fast graphics chip, busy with other work) a frame takes roughly 1.3 to 1.8 times as long as before.
+They were taken just before the patterns' sharper sideways filter was removed to save time, which leaves distant forest
+seen at a low angle a little blurred.
 
 Shapes: one more draw call for the sky and one for the trees close by, at most 66,000 triangles (6 a tree). Opening a map: the
 worker does more (at Zermatt, on the desktop: 70 ms for the relief, about 110 ms for the three patterns). **Not tried on a
