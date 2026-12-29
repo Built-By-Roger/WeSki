@@ -115,6 +115,21 @@ and by the weekly `tools/map_fixes.mjs` (see `docs/MAP_REPORTS.md`); `tools/evid
 - the share of skied squares on the drawn runs per day: how well the map matches where people ski.
 Nothing changes on the live map automatically: a config change needs a rebuild, the preview and the owner's approval.
 
+## Ski days as files (#1024)
+
+"Import ski days" and "Export all my days" in History, and "Export this day" on a saved day (`src/dayfilesui.js`,
+`src/dayfiles.js`). Everything happens on the phone: **no file, track or total is sent to our server.** The one request is for
+the map of the mountain the day was skied on, the same files as opening that mountain.
+- An imported day is kept like any other saved day (IndexedDB, in the phone's own backup), marked `imported`. It never counts
+  for map help or lift waits (`flushContrib` leaves it out) and never asks "How was it?".
+- A file is untrusted: at most 60 MB, 400,000 points and 400 days, read by a small scanner that runs and loads nothing; a file with a
+  DOCTYPE or entities is refused; the file's name and the track's name are shown as plain text only. Nothing else in it
+  (heart rate, notes, the device) is read or kept.
+- An exported file holds the exact track, heights and times, so the screen says it can show where
+  someone started and ended, such as home or a hotel, and to share it only with people you trust. It
+  has no group code, no names of people and no account. It goes only where the skier sends it. In the Android app a copy
+  waits in the app's cache folder until the next export with the same name or until the phone clears the cache.
+
 ## Ski-day feedback ("How was it?", added for #9)
 
 Optional, never pre-filled, and not tied to the map-help switch: each answer is the person's own choice.
@@ -411,6 +426,10 @@ The group code is the only key to a group (#223, 2026-11-30):
   address): after 30 in an hour, that network gets "too many group codes tried" for the rest of the hour, for every
   code. Members of a real group reconnecting are never counted. A network shared by many phones (a resort's wifi, a
   mobile carrier) shares the count.
+- The invite link (#1027, `/join#<code>`, `src/joinlink.js`) keeps the code after "#", which a browser never sends: opening
+  the link tells our server, a link preview or another site nothing about the group. The code leaves the address bar at
+  once and stays in the tab's own storage (`weski:joinlink`) only until the join box is shown. Nothing is looked up, joined
+  or shared before "Join Group" is tapped; from there on it is the same as a typed code. It is not counted anywhere.
 - One connection can be only one member, and one connection may send at most 20 messages in 10 seconds (the app sends
   a position at most every 4 seconds); more are dropped.
 - Member keys (2026-12-11): on joining, the server gives each member a random key, kept in the group's room (wiped with

@@ -487,7 +487,7 @@ runs or more; the other 491 follow by size. "Not looked for yet" means nobody ha
 | 37 | Cypress Mountain (`cypress-mountain`) | 63 | yes: trail list on its own site, 61 runs; compared 2026-12-24, nothing too easy |
 | 38 | Kimberley Alpine (`kimberley-alpine`) | 62 | not readable: www.skikimberley.com refuses programs. Not compared |
 | 39 | Boyne Mountain (`boyne-mountain`) | 62 | yes: trail list on its own site, 65 trails; compared 2026-12-24, nothing too easy |
-| 40 | Bridger Bowl (`bridger-bowl`) | 61 | not looked for here: ne1 has this mountain |
+| 40 | Bridger Bowl (`bridger-bowl`) | 61 | no typed list: bridgerbowl.com opened 2026-12-29 (trail map, snow report, statistics, safety, questions, guide pages); its grooming report has names and "groomed or not" only, no levels. The trail map PDF is on cdn.sanity.io, whose robots.txt closes PDF files. Levels not compared |
 | 41 | Granite Peak (`granite-peak`) | 59 | yes: Mountain Report page, 65 entries; compared 2026-12-24, 1 raised |
 | 42 | Windham Mountain (`windham-mountain`) | 56 | names only: www.windhammountainclub.com/mountain-report names its runs without levels (read 2026-12-24). Levels not compared |
 | 43 | Hemu (Jikepulin) (`resort-xinjiang-uyghur-6230ab`) | 55 | no list we may read (no official page found) |
@@ -499,7 +499,7 @@ runs or more; the other 491 follow by size. "Not looked for yet" means nobody ha
 | 49 | Sunrise Park (`sunrise-park`) | 50 | yes: snow report, 67 trails; compared 2026-12-24, nothing to change |
 | 50 | Sierra-at-Tahoe (`sierra-at-tahoe`) | 50 | yes: sierraattahoe.com/lifts-trails-grooming, 50 runs with levels; compared 2026-12-24: all that match by name agree |
 | 51 | Mount Abram (`mount-abram`) | 50 | yes: Mountain Report page, 45 trails; compared 2026-12-24, 1 raised |
-| 52 | Deer Mountain Village (`deer-mountain-village`) | 50 | not looked for: private, not open to the public |
+| 52 | Deer Mountain Village (`deer-mountain-village`) | 50 | no typed list: deermountainvillage.com/experiences read 2026-12-29, it gives only how many runs each level has, and the map we already read. Private, not open to the public |
 | 53 | Songhua Lake (`songhua-lake`) | 49 | none found: no site of the resort with a run list is known; the operator's pages give totals only (checked 2026-12-22). Its ratings already come from the resort's own map with codes. Not compared |
 | 54 | Welch Village (`welch-village`) | 48 | yes: www.welchvillage.com/snow-report, 53 entries with levels; compared 2026-12-24: none too easy, 1 kept harder (North Cut) |
 | 55 | Titus Mountain (`titus-mountain`) | 48 | no list we may read (the report is a PDF on an outside file host) |
@@ -515,7 +515,7 @@ runs or more; the other 491 follow by size. "Not looked for yet" means nobody ha
 | 65 | Cherry Peak (`cherry-peak`) | 41 | no list we may read (site closed to us) |
 | 66 | Blue Mountain (`blue-mountain-pennsylvania`) | 41 | none found: the winter page of www.skibluemt.com read 2026-12-24, no list of runs; its trail map page was not opened. Not compared |
 | 67 | Auron (`auron`) | 41 | none readable: the piste report on hiver.auron.com is a booklet on v.calameo.com, whose robots.txt refuses programs (2026-12-24). Not compared; the 2026-27 piste map is on the resort's own site (domaine-skiable page) |
-| 68 | Canaan Valley (`canaan-valley-west-virginia-231b2f`) | 40 | empty now: the trail report of www.canaanresort.com shows 0 of 0 runs while the area is closed (2026-12-24). Not compared; look again from 26 December |
+| 68 | Canaan Valley (`canaan-valley-west-virginia-231b2f`) | 40 | yes: www.canaanresort.com/trail-report, 26 runs with levels; compared 2026-12-29: none too easy, kept harder: C Lift Line, and Meadow 3 (the list's Weiss Meadow 3) |
 | 69 | Arêches Beaufort (`areches-beaufort`) | 40 | none readable: the piste page of www.areches-beaufort.com only embeds areches-beaufort.digisnow.app, a host that refuses programs (2026-12-24). Not compared |
 | 70 | Antelope Butte (`antelope-butte`) | 40 | readable after all (robots.txt read whole, 2026-12-25): it names Claude only in one group with every other client, with a few closed paths (/config, /search, /api/, /static/), and not the pages. Its map of November 2025 was read twice on 2026-12-22; see `full-checks-g.md` |
 | 71 | Alpental (`alpental`) | 40 | yes: trail list behind the Summit's report; compared 2026-12-24, nothing too easy |
@@ -1411,21 +1411,21 @@ Ratings, joins, lifts, missing and doubled runs and two-way lifts, each against 
 | 13 | Silver Star Mountain (`silver-star-mountain`) | 147 | 11 | 2026-12-25: levels agree with today's list (133 runs); ride times plausible; patrol number confirmed; no copy |
 | 14 | Castle Mountain (`castle-mountain`) | 147 | 7 | 2026-12-25: levels agree with today's list (117 runs); ride times plausible; no patrol number on the resort's pages; no copy |
 | 15 | Panorama Mountain (`panorama-mountain`) | 134 | 10 | 2026-12-25: none easier than on today's list (145 entries); 1 ride time; patrol number confirmed; copy 4e2f502f2867 (base 8fe771edc8c7) |
-| 16 | Bromont Montagne d'Expérience (`bromont-montagne-d-experience`) | 110 | 11 | to do |
-| 17 | Bogus Basin Mountain Recreation Area (`bogus-basin-mountain-recreation`) | 106 | 11 | to do |
-| 18 | Purgatory (`purgatory`) | 115 | 12 | to do |
-| 19 | Banff Sunshine Village (`banff-sunshine-village`) | 161 | 14 | to do |
-| 20 | Mount Bohemia (`mount-bohemia`) | 134 | 2 | to do |
-| 21 | Bear Valley (`bear-valley`) | 101 | 9 | to do |
-| 22 | Schweitzer Mountain (`schweitzer-mountain`) | 95 | 10 | to do |
-| 23 | Alyeska (`alyeska`) | 92 | 7 | to do |
-| 24 | Grand Targhee (`grand-targhee`) | 94 | 6 | to do |
-| 25 | Lutsen Mountains (`lutsen-mountains`) | 90 | 7 | to do |
-| 26 | Whitewater (`whitewater`) | 96 | 5 | to do |
-| 27 | 49° North Mountain (`49-north-mountain`) | 89 | 7 | to do |
-| 28 | Marmot Basin (`marmot-basin`) | 91 | 6 | to do |
-| 29 | Holiday Valley (`holiday-valley`) | 69 | 13 | to do |
-| 30 | Loveland Basin (`loveland-basin`) | 86 | 7 | to do |
+| 16 | Bromont Montagne d'Expérience (`bromont-montagne-d-experience`) | 110 | 11 | 2026-12-25: Montréal black from the top, Victoriaville named, Cincinnati hidden; Calgary (the green way down lift 9) is missing |
+| 17 | Bogus Basin Mountain Recreation Area (`bogus-basin-mountain-recreation`) | 106 | 11 | 2026-12-25: no level wrong; a lift name and the patrol number |
+| 18 | Purgatory (`purgatory`) | 115 | 12 | 2026-12-25: no level wrong; two names; patrol number confirmed |
+| 19 | Banff Sunshine Village (`banff-sunshine-village`) | 161 | 14 | 2026-12-25: short pass: no level wrong; three names; the lower part of Ecstasy kept harder |
+| 20 | Mount Bohemia (`mount-bohemia`) | 134 | 2 | 2026-12-25: Big Dipper double black |
+| 21 | Bear Valley (`bear-valley`) | 101 | 9 | 2026-12-25: no level wrong; Pooh Bear is a triple; patrol number from the resort's map |
+| 22 | Schweitzer Mountain (`schweitzer-mountain`) | 95 | 10 | 2026-12-25: no level wrong; Stella's ride time; no patrol number found |
+| 23 | Alyeska (`alyeska`) | 92 | 7 | 2026-12-25: no level wrong; the tram also rides down; patrol number |
+| 24 | Grand Targhee (`grand-targhee`) | 94 | 6 | 2026-12-25: no level wrong; three ride times; patrol number |
+| 25 | Lutsen Mountains (`lutsen-mountains`) | 90 | 7 | in part, 2026-12-29: no run easier than on today's list (87 entries), five harder and kept; two listed runs and two lifts are not on ours, and Timberjack is drawn only as a terrain park, not as a run (rows 797, 1563); no patrol number found. Joins and trips not run again since 2026-12-22 |
+| 26 | Whitewater (`whitewater`) | 96 | 5 | 2026-12-25: nothing to change; no patrol number on the page |
+| 27 | 49° North Mountain (`49-north-mountain`) | 89 | 7 | 2026-12-25: no level wrong; four names, seven ride times, patrol number |
+| 28 | Marmot Basin (`marmot-basin`) | 91 | 6 | 2026-12-25: no level wrong; High Trail named; the Magic Carpet is open (row 966) |
+| 29 | Holiday Valley (`holiday-valley`) | 69 | 13 | 2026-12-25: no level wrong; two fast chairs; no patrol number found |
+| 30 | Loveland Basin (`loveland-basin`) | 86 | 7 | 2026-12-25: no level wrong; Chet's Dream's ride time; patrol numbers |
 
 ## Full hand checks in Asia, Australia, New Zealand and South America: the first twelve (2026-12-25, #837)
 
