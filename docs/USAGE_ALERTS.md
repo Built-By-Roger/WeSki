@@ -62,7 +62,7 @@ R2 has no plan to upgrade: past the free amount it keeps working and bills the c
 ### Considered and not limited
 
 - **Static files** (the app's own pages, scripts, icons): served without running the Worker, free and unlimited. Only
-  `/api/*` and `/data/*` run the Worker (`run_worker_first` in `wrangler.assets.jsonc`), so only those count.
+  `/api/*`, `/data/*`, `/get/*`, `/mountains/*` and `/sitemap.xml` run the Worker (`run_worker_first` in `wrangler.assets.jsonc`), so only those count.
 - **Outside requests** (weather from NWS and MET Norway, resort status): not billed; the free plan allows 50 per
   incoming request and the app makes one or two. The Worker's own count (below) shows how many a day.
 - **KV**: not used. **GitHub Actions**: the repository is public, so minutes cost nothing (macOS runners included).
