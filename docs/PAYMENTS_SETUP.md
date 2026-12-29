@@ -97,7 +97,8 @@ Paying needs an account, and accounts need sign-in emails.
   | Season Pass | 15.99 USD | Recurring | every 1 year, no trial |
   | Crew Season Pass | 29.99 USD | Recurring | every 1 year, no trial |
 
-  (Done 2026-11-24: the owner entered these amounts.)
+  (On 2026-11-24 the owner entered the earlier amounts: 2.99, 5.99, 24.99 and 44.99. The amounts above are not in Paddle
+  yet: see "Changing a price" in `docs/PAID_TIER.md`.)
 
   Tax category: **Standard digital goods** (or "SaaS").
 - Send to Claude: the four **price ids** (they start with `pri_`; open each price to see it).
