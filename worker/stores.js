@@ -14,12 +14,13 @@ import { addFeedbackCounts, FEEDBACK_PER_NETWORK_PER_DAY } from './calibration.j
 import { CONFIDENCE, scoreProblems } from './confidence.js';
 import { addClientError, clientErrorsOn, NOTES_PER_NETWORK_PER_DAY, NEW_KINDS_PER_NETWORK_PER_DAY } from './clienterrors.js';
 import { addCspReport, cspReportsOn, REPORTS_PER_NETWORK_PER_DAY } from './cspreports.js';
-import { loadMap } from './digest.js';
+import { loadMap, SITE } from './digest.js';
 import { inR2 } from './maps.js';
 import { sendMail } from './mail.js';
 import { FAMILY_NOTICE_V, CONFIRM_RETRY_MS, CONFIRM_TRIES, confirmDelay, confirmMail, confirmEmail } from './family.js';
 import { cleanRecord } from '../src/settingsync.js';
 import { SOURCE_RE } from './links.js';
+import { powderTables, powderTidy, powderSave, powderDelete, powderClaim, powderSent, powderEvening } from './powder.js';
 
 export const LIVE_BUILD_TTL_MS = 3600e3;
 export const LIVE_BUILD_RETRY_MS = 300e3;
@@ -61,6 +62,10 @@ export class ForecastHistory extends DurableObject {
   // (issue #221). Forced, since the keeper runs only every few minutes.
   async keep(id, now) {
     try { return await keepResort(this.env, id, now, { here: this }); } finally { flush(this.env, this.ctx, { force: true }); }
+  }
+  /** Powder alerts for this mountain this evening (worker/powder.js), here because sending has this object's own allowance. */
+  powderEvening(id, tz, now) {
+    return powderEvening(this, this.env.ACCOUNTS.get(this.env.ACCOUNTS.idFromName('main')), this.env, id, tz, now, { site: SITE });
   }
 }
 
@@ -127,6 +132,7 @@ export class Accounts extends DurableObject {
       if (!this.rows('PRAGMA table_info(accounts)').some((c) => c.name === col.split(' ')[0])) this.sql.exec(`ALTER TABLE accounts ADD COLUMN ${col}`);
     }
     // how each device signed in (email, apple, google): the family consent names it (#625)
+    powderTables(this.sql);   // powder alerts (#1020, worker/powder.js)
     if (!this.rows('PRAGMA table_info(sessions)').some((c) => c.name === 'way')) this.sql.exec("ALTER TABLE sessions ADD COLUMN way TEXT DEFAULT 'email'");
     if (!this.rows('PRAGMA table_info(family_consents)').some((c) => c.name === 'method')) this.sql.exec('ALTER TABLE family_consents ADD COLUMN method TEXT');
   }
@@ -256,6 +262,23 @@ export class Accounts extends DurableObject {
     try { v = JSON.parse(row?.v || '{}'); } catch { /* never stored that way */ }
     return { settings: row ? { at: row.at, v } : null };
   }
+
+  // ---- powder alerts (#1020, worker/powder.js): one record per signed-in device that asked for the evening notification
+  /** Keep this device's choices: {ok}, {error: 'pass_required'}, or null when signed out. */
+  async powderSet(session, follow, paywall) {
+    const id = await this.accountFor(session);
+    if (!id) return null;
+    if (paywall && !this.passActive(id)) return { error: 'pass_required' };
+    powderSave(this.sql, await sha256(session), id, follow);
+    return { ok: true };
+  }
+
+  async powderOff(session) { if (session) powderDelete(this.sql, await sha256(session)); }
+  passActive(id) { const acc = this.one('SELECT * FROM accounts WHERE id = ?', id); return !!acc && this.passOf(acc).active; }
+  powderFollowed() { return this.rows('SELECT resort, done, tried FROM powder_resorts').map((r) => ({ ...r })); }
+  powderTried(ids, now) { for (const id of ids) this.sql.exec('UPDATE powder_resorts SET tried = ? WHERE resort = ?', now, id); }
+  powderClaim(resort, morning, snow) { return powderClaim(this.sql, resort, morning, snow, (id) => this.env?.PAYWALL !== 'on' || this.passActive(id)); }
+  powderSent(resort, r) { powderSent(this.sql, resort, r); }
 
   /** Keep the phone's record when it is newer than the account's (newest wins). Only known keys with valid values are
    *  kept (`cleanRecord`), and at most SETTINGS_MAX_BYTES. {ok}, {newer: record} when the account's is newer,
@@ -411,6 +434,7 @@ export class Accounts extends DurableObject {
     // the new session counts as the most recently used, whatever the clock says about the others
     const all = this.rows('SELECT hash FROM sessions WHERE account = ? ORDER BY created = ? DESC, seen DESC', acc.id, now);
     for (const s of all.slice(MAX_SESSIONS)) this.sql.exec('DELETE FROM sessions WHERE hash = ?', s.hash);
+    powderTidy(this.sql);
     if (isNew) return { session, account: acc.id, notice: null };
     const token = randomToken();
     this.sql.exec('DELETE FROM revokes WHERE expires < ?', now);
@@ -558,6 +582,7 @@ export class Accounts extends DurableObject {
       else this.sql.exec('UPDATE identities SET account = ? WHERE provider = ? AND sub = ?', to.id, r.provider, r.sub);
     }
     for (const q of ['DELETE FROM sessions WHERE account = ?', 'DELETE FROM revokes WHERE account = ?', 'DELETE FROM consents WHERE account = ?', 'DELETE FROM settings WHERE account = ?', 'DELETE FROM reminders WHERE account = ?', 'DELETE FROM accounts WHERE id = ?']) this.sql.exec(q, from);
+    powderTidy(this.sql);
     return this.openSession(to.email, device, 'apple', { id: to.id, isNew: false });
   }
 
@@ -588,6 +613,7 @@ export class Accounts extends DurableObject {
     if (!r || r.expires <= Date.now()) return false;
     this.sql.exec('DELETE FROM sessions WHERE account = ?', r.account);
     this.sql.exec('DELETE FROM revokes WHERE account = ?', r.account);
+    powderTidy(this.sql);
     return true;
   }
 
@@ -596,6 +622,7 @@ export class Accounts extends DurableObject {
     const id = await this.accountFor(session);
     if (!id) return false;
     this.sql.exec('DELETE FROM sessions WHERE account = ?', id);
+    powderTidy(this.sql);
     return true;
   }
 
@@ -603,7 +630,7 @@ export class Accounts extends DurableObject {
     if (!session) return null;
     const h = await sha256(session), s = this.one('SELECT account, seen FROM sessions WHERE hash = ?', h);
     if (!s) return null;
-    if (Date.now() - s.seen > SESSION_TTL_MS) { this.sql.exec('DELETE FROM sessions WHERE hash = ?', h); return null; }
+    if (Date.now() - s.seen > SESSION_TTL_MS) { this.sql.exec('DELETE FROM sessions WHERE hash = ?', h); powderTidy(this.sql); return null; }
     if (Date.now() - s.seen > 3600e3) this.sql.exec('UPDATE sessions SET seen = ? WHERE hash = ?', Date.now(), h);
     return s.account;
   }
@@ -905,7 +932,9 @@ export class Accounts extends DurableObject {
   }
 
   async signOut(session) {
-    if (session) this.sql.exec('DELETE FROM sessions WHERE hash = ?', await sha256(session));
+    if (!session) return;
+    this.sql.exec('DELETE FROM sessions WHERE hash = ?', await sha256(session));
+    powderTidy(this.sql);
   }
 
   /** The website (Paddle) subscriptions of the signed-in account that may still charge: [sub_...], or null when signed
@@ -933,6 +962,7 @@ export class Accounts extends DurableObject {
     for (const q of ['DELETE FROM sessions WHERE account = ?', 'DELETE FROM revokes WHERE account = ?', 'DELETE FROM purchases WHERE account = ?', 'DELETE FROM crew WHERE owner = ?', 'DELETE FROM consents WHERE account = ?', 'DELETE FROM reminders WHERE account = ?', 'DELETE FROM made_groups WHERE account = ?', 'DELETE FROM family_consents WHERE account = ?', 'DELETE FROM settings WHERE account = ?', 'DELETE FROM identities WHERE account = ?', 'DELETE FROM accounts WHERE id = ?']) this.sql.exec(q, id);
     this.sql.exec('DELETE FROM crew WHERE email = ?', acc.email);
     this.sql.exec('DELETE FROM logins WHERE email = ?', acc.email);
+    powderTidy(this.sql);
     return true;
   }
 }

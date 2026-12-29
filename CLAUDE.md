@@ -153,6 +153,7 @@ document for that subject, and dated notes in the log. Where a note and the code
 | Social videos for TikTok and Instagram (weather flyovers, guess the mountain) | `docs/MARKETING_VIDEOS.md` |
 | Weather, steepness and sun layers on the 3D map | `docs/MAP_LAYERS.md` |
 | Forecast tab | `docs/FORECAST.md` first; it links the other `docs/FORECAST_*.md` pages |
+| Powder alerts, notifications | `docs/POWDER_ALERTS.md` |
 | Weather sources | `docs/FORECAST_SOURCES.md` |
 | Radar (rerun `tools/radar_coverage.py` after adding US mountains) | `docs/RADAR.md` |
 | Security headers | `docs/SECURITY_HEADERS.md` |

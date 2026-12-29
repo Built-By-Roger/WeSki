@@ -16,7 +16,7 @@ Before that (owner, 2026-11-23, #115) they were behind the pass.
 | Search, legend, mountain weather (the weather sheet: now, today and 7 days) | "Download for offline": whole mountains stored ahead of time, list with sizes, delete |
 | Ski forecast: 6 days (today and the next 5) for any mountain, one after another through the search | Costumes any time (free for everyone while in a group) |
 | Creating a group (needs an account, no pass), joining one (no account), sharing locations | |
-| Group meeting points; directions to a meeting point or to a friend in the group while the group's creator has a pass | |
+| Group meeting points; directions to a meeting point or to a friend in the group while the group's creator has a pass | Powder alerts: one message the evening before fresh snow (`docs/POWDER_ALERTS.md`) |
 | Tracking and saving every ski day (automatic), with all stats and replays | |
 | Emergency (SOS) sheet, offline | |
 | Report a map mistake, map help | |

@@ -30,6 +30,9 @@ import { runDigest, DIGEST_INDEX, DIGEST_CRON, SITE, isKnownResort } from './dig
 import { clientErrorResponse, CLIENT_ERRORS } from './clienterrors.js';
 import { cspReportResponse } from './cspreports.js';
 import { linkResponse } from './links.js';
+import { cleanFollow, powderRun } from './powder.js';
+import { pushKeys } from './webpush.js';
+import { loadCatalog, resortPlace } from './catalog.js';
 import mappedPlaces from '../public/data/index.json';
 export { Accounts, ResortLog, ForecastHistory } from './stores.js';
 
@@ -341,6 +344,8 @@ async function api(request, env, url, ctx) {
       plans: PLANS,
       // Google Play billing is ready on the server (the Android app shows Buy only then; worker/google.js)
       googlePlay: !!env.GOOGLE_PLAY_KEY,
+      // powder alerts as notifications (#1020): the public half of our push key; null hides the switch
+      push: pushKeys(env)?.pub ?? null,
     });
   }
   if (path === '/api/auth/start' && method === 'POST') {
@@ -469,6 +474,19 @@ async function api(request, env, url, ctx) {
     const b = await readJson(request, 3000);
     const r = await accounts(env).putSettings(session(request), b);
     return r ? json(r, r.error ? 400 : 200) : json({ error: 'signed_out' }, 401);
+  }
+  if (path === '/api/powder' && method === 'POST') {
+    // powder alerts (#1020): this browser's notification address, the mountains and the amount; replaces what was kept
+    if (!pushKeys(env)) return json({ error: 'not_set_up' }, 503);
+    const follow = cleanFollow(await readJson(request, 3000));
+    const places = follow ? await Promise.all(follow.ids.map((id) => resortPlace(env, id))) : [];
+    if (!follow || places.some((p) => !p)) return json({ error: 'invalid' }, 400);
+    const r = await accounts(env).powderSet(session(request), { ...follow, ids: [...new Set(places.map((p) => p.id))] }, paywallOn(env));
+    return r ? json(r, r.error ? 402 : 200) : json({ error: 'signed_out' }, 401);
+  }
+  if (path === '/api/powder/off' && method === 'POST') {
+    await accounts(env).powderOff(session(request));
+    return json({ ok: true });
   }
   if (path === '/api/consent' && method === 'POST') {
     const b = await readJson(request, 500);
@@ -677,6 +695,9 @@ export default {
     ctx.waitUntil(runEnsemble(env, now));
     // the history keeper: the next few mapped mountains' forecasts go into their snow history (docs/FORECAST_HISTORY.md)
     ctx.waitUntil(keepHistory(env, MAPPED_IDS, now).catch((e) => console.error('history keeper failed', e?.message || e)));
+    // powder alerts (#1020): the followed mountains where it is evening now
+    ctx.waitUntil(powderRun(env, now, { accounts: accounts(env), store: (id) => env.FORECASTHIST.get(env.FORECASTHIST.idFromName(id)), loadCatalog })
+      .catch((e) => console.error('powder alerts failed', e?.message || e)));
   },
 
   async fetch(request, env, ctx) {

@@ -9,6 +9,7 @@ import { snowDepthCard } from './snowdepth.js';
 import { createPinScreen } from './pinscreen.js';
 import { setupGrid } from './gridkeys.js';
 import { createTripScreen } from './tripscreen.js';
+import { createPowderScreen } from './powderscreen.js';
 import { MATCH_KM } from './pin.js';
 import { loadForecast, withHistory, sourceAgeHours, columnDates, bandOf, timeBlocks, windowSummary, blockOfHour, ageHoursOf, isStale, rescored, localToday, statusAgeHours } from './data.js';
 import { outlookCard } from './outlookcard.js';
@@ -352,7 +353,7 @@ export function sheetCalendar() {
   return [t('Forecast'), `
     ${offlineBanner()}
     ${failedAll && online() ? `<div class="card"><p class="sub">${t('Couldn’t load any forecasts. Your mountains are saved. Check your connection and try again.')}</p><button class="btn alt" data-act="fc-refresh">${t('Try again')}</button></div>` : ''}
-    <div class="fc-actions" role="group" aria-label="${esc(t('Forecast actions'))}"><button class="btn sm alt" data-act="fc-add">${t('Add a mountain')}</button><button class="btn sm alt" data-act="fc-edit">${t('Edit list')}</button><button class="btn sm alt" data-act="fc-today">${t('Back to today')}</button><button class="btn sm alt" data-act="fc-trip">${t('Plan a trip')}</button></div>
+    <div class="fc-actions" role="group" aria-label="${esc(t('Forecast actions'))}"><button class="btn sm alt" data-act="fc-add">${t('Add a mountain')}</button><button class="btn sm alt" data-act="fc-edit">${t('Edit list')}</button><button class="btn sm alt" data-act="fc-today">${t('Back to today')}</button><button class="btn sm alt" data-act="fc-trip">${t('Plan a trip')}</button>${host.powder ? `<button class="btn sm alt" data-act="fc-powder">${t('Powder alerts')}</button>` : ''}</div>
     ${sortDate ? sortLine : ''}
     ${table}
     <div class="wx-foot fc-foot"><div class="grow"><b>${esc(updated)}</b>${stale ? `<br>${t('Some forecasts are older than usual.')}` : ''}<br>${t('All times are each mountain’s local time.')}${noSeason ? `<br>${t('Season dates are unknown for some mountains: their scores assume the lifts are running.')}` : ''}${fc.footer ? `<br><span class="fc-line">${esc(fc.footer)}</span>` : ''}</div><button class="btn" data-act="fc-refresh">${esc(refreshLabel)}</button></div>
@@ -612,6 +613,7 @@ export function sheetAdd() {
 
 function persist() {
   fc.listSaveFailed = !saveList(prefs, fc.list);
+  host.powder?.refresh();
   return !fc.listSaveFailed;
 }
 
@@ -663,6 +665,8 @@ function syncEditRows() {
 }
 
 const trip = createTripScreen({ fc, host: () => host, back, offlineBanner, rows, nameOf, pinTags, unavailableText, start, focusSel: (sel) => focusSel(sel) });
+
+const powder = createPowderScreen({ host: () => host, back, offlineBanner, nameOf, list: () => fc.list.filter((r) => !r.pin && canForecast(r)), focusSel: (sel) => focusSel(sel) });
 
 export function sheetEdit() {
   syncEditRows();
@@ -777,7 +781,7 @@ function paidAction(act) {
 export function onClick(b) {
   const d = b.dataset;
   if (paidAction(d.act)) { host.upsell?.('forecast'); return; }
-  if (pin.onClick(d.act, d) || trip.onClick(d.act, d)) return;
+  if (pin.onClick(d.act, d) || trip.onClick(d.act, d) || powder.onClick(d.act)) return;
   switch (d.act) {
     case 'fc-home': {
       const first = d.first;
@@ -785,6 +789,7 @@ export function onClick(b) {
       if (first) fc.flash = { id: first, isNew: true };
       fc.added = [];
       if (!first && host.sheet() === 'fctrip') focusSel('[data-act="fc-trip"]');
+      if (!first && host.sheet() === 'fcpowder') focusSel('[data-act="fc-powder"]');
       openCalendar();
       if (first) { focusSel(`[data-row="${first}"]`); setTimeout(clearFlash, FLASH_MS); }
       break;
@@ -877,7 +882,7 @@ export function onClick(b) {
 }
 
 export function onInput(el, type = 'input') {
-  if (el.id !== 'fc-q') { if (!trip.onInput(el, type)) pin.onInput(el, type); return; }
+  if (el.id !== 'fc-q') { if (!powder.onInput(el, type) && !trip.onInput(el, type)) pin.onInput(el, type); return; }
   if (type !== 'input') return;
   fc.q = el.value;
   clearTimeout(onInput.timer);
@@ -914,5 +919,5 @@ export function afterRender(name) {
   }
 }
 
-export const sheets = { forecast: sheetCalendar, fcday: sheetDay, fcadd: sheetAdd, fcedit: sheetEdit, fcpin: pin.sheet, fctrip: trip.sheet };
+export const sheets = { forecast: sheetCalendar, fcday: sheetDay, fcadd: sheetAdd, fcedit: sheetEdit, fcpin: pin.sheet, fctrip: trip.sheet, fcpowder: () => (hasPass() ? powder.sheet() : sheetTaste()) };
 export const state = fc;

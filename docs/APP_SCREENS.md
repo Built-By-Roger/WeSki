@@ -159,6 +159,14 @@ credit. Only finished runs and lifts close to the resort's own lines are drawn, 
 covers one recording. It opens the share sheet where there is one, else it is saved as a file; the Android app uses its own
 small plugin (`ios-beta/SharePicturePlugin.java`), since its web view has no share sheet.
 
+## Powder alerts (2026-12-29, issue #1020)
+
+Forecast → "Powder alerts" (pass holders). A switch that starts off, an amount of snow in the app's units, a tick per
+mountain on the Forecast list (none ticked), and, where the server has its key and the browser can do it, a second switch
+for the evening notification. Without the notification a line at the top of the start screen says it when the app is opened
+(`#powder-bar`): one tap opens the Forecast, ✕ closes it. It never covers the map. Rules, storage and the owner's steps:
+`docs/POWDER_ALERTS.md`.
+
 ## Store rating pop-up (2026-12-15, issue #537)
 
 The iPhone and Android apps ask for a store rating with Apple's and Google's own pop-ups (StoreKit's review request,

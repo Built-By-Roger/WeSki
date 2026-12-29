@@ -42,8 +42,12 @@ import { createLayersUi } from './layersui.js';
 import { createBadges } from './badgesui.js';
 import { sessionSummary } from './badges.js';
 import { createCompare } from './compare.js';
+import { createPowder } from './powderalerts.js';
+import { loadList } from './forecast/watchlist.js';
+import { canForecast } from './forecast/resorts.js';
+import { forecastPoints } from './forecast/catalog.js';
 import { createDayPicture, trackParts } from './daypic.js';
-import { loadWeather, describeCode, hourIndex, skiNotes } from './weather.js';
+import { loadWeather, loadHistory as loadSnowHistory, describeCode, hourIndex, skiNotes } from './weather.js';
 import { COMING_SOON } from './resorts.js';
 import { Clouds } from './clouds.js';
 import { dragPanel, dragStops } from './drag.js';
@@ -474,6 +478,7 @@ async function afterPassChange() {
   if (S.resort && (!S.router || !acct.hasPass())) { S.graphP = loadGraph(S.place.id); await S.graphP; }
   if (S.nav && !S.router) endNav();
   watchPassEnd();
+  powder.sync().catch(() => {});   // signed out: the evening notification stops here too
 }
 
 /** When a pass ends while the app is open (a Day pass at midnight), go back to the free tier at that moment. */
@@ -545,7 +550,7 @@ async function boot() {
   if (inPhoneApp()) noteLaunch();   // the first app start never asks for a rating (src/rateprompt.js)
   prefs.set('simFree', false);   // older versions kept the simulation on between launches
   acct.setSimFree(S.simFree);
-  const acctReady = acct.loadConfig().then(() => acct.refreshMe()).then(() => { acct.syncConsent(TERMS_V).catch(() => {}); settingSync.sync().catch(() => {}); tidyMaps(); watchPassEnd(); renderAcctChip(); if (S.sheet === 'more' || S.sheet === 'pass') renderSheet(); });
+  const acctReady = acct.loadConfig().then(() => acct.refreshMe()).then(() => { acct.syncConsent(TERMS_V).catch(() => {}); settingSync.sync().catch(() => {}); tidyMaps(); watchPassEnd(); renderAcctChip(); if (S.sheet === 'more' || S.sheet === 'pass') renderSheet(); powder.sync().catch(() => {}); });
   {
     const q = new URLSearchParams(location.search);
     if (q.has('signedin') || q.has('signin')) {
@@ -578,7 +583,13 @@ async function boot() {
     } catch (e) { bootFailed(e); }
     return;
   }
-  try { await openStart(); hideSplash(); if (kidLink) childJoin(kidLink); } catch (e) {
+  try {
+    await openStart(); hideSplash();
+    if (kidLink) childJoin(kidLink);
+    // opened from a powder notification (public/sw.js): the Forecast; else the line about fresh snow, if there is any
+    if (q.get('open') === 'forecast') { history.replaceState(null, '', location.pathname); acctReady.finally(openForecastFromAlert); }
+    else acctReady.then(() => powder.check()).catch(() => {});
+  } catch (e) {
     // The globe is a nicety: if it can't load, go straight to the last mountain.
     console.warn('start screen unavailable', e);
     $('#start').classList.add('hidden');
@@ -1280,6 +1291,7 @@ watchClearButtons();
 // A language file that will not load means the app on screen is older than the one on the server: offer the reload.
 setLang(initialLang(), false).catch(() => showUpdateBar());
 onLangChange((lang) => {
+  powder.refresh();   // notifications are worded in the app's language
   localizePlaces(PLACES, lang);   // mountain names follow the language (src/mountainnames.js)
   if (!$('#start').classList.contains('hidden')) {
     renderResortList();
@@ -1308,7 +1320,40 @@ const fcHost = {
   units: () => S.units,
   pass: () => acct.hasPass(),
   upsell: (why) => upsell(why),
+  // on an iPhone a website gets notifications only from the home screen
+  addToHome: () => !!acct.config().push && !IN_APP && navigator.standalone === false && !('PushManager' in window),
+  get powder() { return powder; },
 };
+// powder alerts (#1020): src/powderalerts.js. The line at the top of the start screen, and the evening notification.
+const powder = createPowder({
+  prefs, units: () => S.units, pass: () => acct.hasPass(), signedIn: () => acct.signedIn(), known: () => acct.accountKnown(), pushKey: () => acct.config().push || null,
+  supported: () => !IN_APP && !!updates && 'PushManager' in window && 'Notification' in window,
+  post: (url, body) => acct.postJson(url, body),
+  list: () => loadList(prefs).filter((r) => !r.pin && canForecast(r)),
+  load: async (r) => { const place = forecastPoints(r), weather = await loadWeather(place, false, { allowStale: true }); return { weather, history: await loadSnowHistory(place) }; },
+  free: () => !isHidden('#start') && isHidden('#sheet') && isHidden('#modal') && !$('#consent'),
+  show: showPowderBar,
+  changed: () => { if (S.sheet === 'fcpowder' && !isHidden('#sheet')) renderSheet(); },
+});
+function showPowderBar(alerts) {
+  $('#powder-bar')?.remove();
+  const el = document.createElement('div');
+  el.id = 'powder-bar';
+  el.setAttribute('role', 'status');
+  const amount = (cm) => (S.units === 'imperial' ? `${(cm / 2.54).toFixed(cm < 25.4 ? 1 : 0)} in` : `${Math.round(cm)} cm`);
+  const line = (a) => (a.today ? t('{0}: about {1} of new snow by this morning', a.name, amount(a.cm)) : t('{0}: about {1} of new snow by tomorrow morning', a.name, amount(a.cm)));
+  el.innerHTML = `<div class="pw-text"><b>${esc(t('Powder alert'))}</b>${alerts.map((a) => `<span translate="no">${esc(line(a))}</span>`).join('')}</div>
+    <button class="up-go" data-act="powder-open">${esc(t('Forecast'))}</button><button class="up-x" data-act="powder-close" aria-label="${esc(t('Close'))}">✕</button>`;
+  document.body.appendChild(el);
+}
+function openForecastFromAlert() {
+  $('#powder-bar')?.remove();
+  if (!isHidden('#start')) { $('#sheet').classList.add('over-start'); forecastHere(null); }
+  openSheet('forecast');
+}
+// a tapped notification while the app is open (public/sw.js); not over directions or a pop-up
+if (updates) navigator.serviceWorker.addEventListener('message', (e) => { if (e.data === 'weski:forecast' && isHidden('#modal') && !S.nav) openForecastFromAlert(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') powder.check().catch(() => {}); });
 document.addEventListener('click', onClick);
 // Escape closes the panel, or goes back one screen inside the Forecast (its "‹" control); in the Forecast search
 // it first empties the field. Pop-ups, the legal page viewer and the terms screen handle their own keys.
@@ -3045,7 +3090,7 @@ const PLAN_TEXT = { day: '24 hours', week: '7 days in a row', season: 'A full ye
 /** How many friends a Crew Pass covers besides its buyer (seats in PLANS, worker/accounts.js); 0 until the plans are in. */
 const crewFriends = () => (acct.config().plans?.crew?.seats || 1) - 1;
 const freeList = () => ['3D map of every mountain', 'The map you open stays on your phone that day, even without signal', 'Where you are and which run you are on', 'Search, mountain weather, map legend', t('Ski forecast for {0} days starting today, at any mountain, one at a time', FREE_FORECAST_DAYS), 'Today’s snow, rain, freezing level, temperature and wind on the 3D map', 'Create or join a group and share locations', 'Group meeting points; directions there or to friends while the group’s creator has a pass', 'Track and save every ski day, with stats and replays', 'Emergency numbers, offline'];
-const PASS_LIST = ['Turn-by-turn and spoken directions anywhere on the mountain', 'The full ski forecast: all your mountains in one calendar, the later days and the trip planner', 'A rough outlook for up to 15 days', 'Every map layer: the days ahead, steepness, sun and shade', 'Download mountains for offline use', 'Costumes any time, also skiing on your own'];
+const PASS_LIST = ['Turn-by-turn and spoken directions anywhere on the mountain', 'The full ski forecast: all your mountains in one calendar, the later days and the trip planner', 'A rough outlook for up to 15 days', 'Every map layer: the days ahead, steepness, sun and shade', 'Download mountains for offline use', 'Costumes any time, also skiing on your own', 'Powder alerts: a message the evening before fresh snow'];
 const fmtDay = (x) => new Date(x).toLocaleDateString(locale(), { month: 'short', day: 'numeric', year: 'numeric' });
 
 function passStatus(me) {
@@ -4138,6 +4183,8 @@ async function onClick(e) {
       break;
     case 'update-reload': b.disabled = true; await reloadKeepingPlace(); break;
     case 'update-later': $('#update-bar')?.remove(); break;
+    case 'powder-open': openForecastFromAlert(); break;
+    case 'powder-close': $('#powder-bar')?.remove(); break;
     case 'up-plans': hideModal(); if (!$('#start').classList.contains('hidden')) $('#sheet').classList.add('over-start'); openSheet('pass', d.why); break;
     case 'up-trial': {
       hideModal();
@@ -4448,7 +4495,7 @@ async function onClick(e) {
     case 'voice': setVoice(!S.voice); break;
     case 'pocket': setPocket(true); break;
     case 'max-diff': S.maxDiff = +d.v; prefs.set('maxDiff', S.maxDiff); if (S.nav) recalcNav(true); renderSheet(); break;
-    case 'units': S.units = d.v; prefs.set('units', S.units); S.map.setUnits(S.units); renderSheet(); renderChrome(); break;
+    case 'units': S.units = d.v; prefs.set('units', S.units); powder.refresh(); S.map.setUnits(S.units); renderSheet(); renderChrome(); break;
     case 'open-closures': S.closureQ = ''; openSheet('closures'); break;
     case 'clear-closures': setClosures(new Set()); renderSheet(); break;
     case 'download': {

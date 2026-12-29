@@ -57,6 +57,10 @@ export const passActive = (m, now = Date.now()) => !!(m?.signedIn && m.pass?.act
  *  (offline, a failed request, or "Simulate free tier" only change what is shown). */
 export const passKnown = () => !simFree && cfgOk && (!cfg?.paywall || meOk);
 
+/** Has the server answered in this session who is signed in? */
+export const accountKnown = () => cfgOk && meOk;
+export const postJson = post;
+
 export const startSignIn = (email) => post('/api/auth/start', { email });
 
 // ---------- Sign in with Apple and Google (#625)

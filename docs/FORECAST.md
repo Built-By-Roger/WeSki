@@ -61,6 +61,7 @@ Full detail: `docs/FORECAST_HISTORY.md` (server) and `docs/PRIVACY_DATA.md`.
 | Worker (server) | `worker/meteoswiss.js` and `worker/meteoswiss-points.js` (ensemble job, built by `tools/build_meteoswiss_points.mjs`), `worker/weather.js` and `worker/sources/` (weather and alert adapters), `worker/history.js` and `worker/observations.js` (history store), `worker/resort-status.js` and `resort-status-feeds.js`, `worker/catalog.js`, `worker/elevation.js`, `worker/calibration.js`, `worker/index.js` (routes) |
 | Catalog | `public/forecast/catalog-index.json`, `public/forecast/detail/*.json`, built by `tools/build_forecast_catalog.py`, ids kept in `tools/forecast_catalog_ids.json` |
 | Calibration | `tools/forecast_backtest.mjs`, `tools/forecast_calibrate.mjs` |
+| Powder alerts | `src/powder.js` (rule), `src/powderalerts.js`, `src/forecast/powderscreen.js`, `worker/powder.js`, `worker/webpush.js`; `docs/POWDER_ALERTS.md` |
 | Days 8 to 15 | `worker/sources/outlook.js` (server), `src/forecast/outlook.js` (ranges for the screens); `docs/FORECAST_SOURCES.md`, "Days 8 to 15" |
 | Tests | `tests/forecast-*.test.js`, `tests/weather-sources.test.js`, `tests/worker-catalog.test.js`, `tests/worker-elevation.test.js`; recorded data in `tests/fixtures/forecast/` (each file says in `_label` what it is and when it was recorded) |
 | Docs | `FORECAST_PLAN.md`, `FORECAST_SPEC.md`, `FORECAST_SCORING.md`, `FORECAST_HISTORY.md`, `FORECAST_SOURCES.md`, design in `design/forecast/approved-design.md` |

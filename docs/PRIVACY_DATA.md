@@ -352,6 +352,22 @@ App functionality; Name and Other User Content cover the display name and the lo
 The terms (dated 2026-12-13, `TERMS_V`) say that directions in a group follow its creator's pass. For groups, store answers and `ios-beta/PrivacyInfo.xcprivacy` stayed
 as they were: email, name, location, user ID and other user content were already declared as linked.
 
+## Powder alerts (#1020, 2026-12-29)
+
+Opt-in, for pass holders, never pre-ticked. The choices (mountains, amount of snow, what was already told) stay on the
+phone, and so does the check when the app is opened. Only while the second switch, "Notification the evening before", is on
+does the server keep one record per signed-in device (`powder`, `powder_follow` in `Accounts`): the browser's push address
+and its two public keys, the amount, the mountain ids, and per mountain the last morning that reached the amount. No
+position, language or time zone, and no log of messages. Deleted when it is switched off, with the sign-in, with the
+account, when the address stops working, or on an evening that finds the pass has ended. The browser maker's push service
+(Google, Apple, Mozilla or Microsoft) delivers the message: it sees the address, time and size, not the encrypted content.
+
+**To do before the release with #1020:** the privacy policy must list this record and those four services
+(`public/legal/privacy.html`: the "Account" row, "Who else receives data", the choices list; it now also says the forecast
+watchlist stays on the phone, which is not so for mountains picked for a notification). `docs/DATA_PROTECTION_ASSESSMENT.md` says "no notifications to come back"
+under Minors: reword it. The phone apps send none of this, so the store answers and the iPhone's manifest stay as they are
+until notifications are built there.
+
 ## Groups
 
 Positions relay through the group's Durable Object while sharing is on; the room is wiped when the group

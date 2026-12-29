@@ -2,7 +2,7 @@
 // {0}, {1}… are filled in by the app (a name, a number). Keep the numbers stable: change the
 // English text of a number only together with every language file.
 // Used only through t() in code (spoken directions, step text): never matched against page text.
-export const CODE_ONLY = [[135, 138], [177, 188], [567, 598], [804, 999], [2764, 2765], [2900, 2999]];
+export const CODE_ONLY = [[135, 138], [177, 188], [567, 598], [804, 999], [2764, 2765], [2900, 2999], [3000, 3099]];
 // Names of badges, which a run or a lift may have too ("Explorer"): translated only through t().
 export const CODE_NAMES = [[2911, 2938]];
 export default {
@@ -1751,4 +1751,27 @@ export default {
   2967: "Sharing did not work. Press and hold the picture to save it.",
   2968: "Made on this phone. It shows only runs and lifts you rode on the mountain: no speed, no names, and nothing of the way there.",
   2969: "Your ski day at {0}: {1} of vertical, {2} runs.",
+  // powder alerts (#1020)
+  3000: "Powder alerts",
+  3001: "Powder alert",
+  3002: "{0}: about {1} of new snow by tomorrow morning",
+  3003: "{0}: about {1} of new snow by this morning",
+  3004: "A mountain you follow",
+  3005: "Sign in first: the notification needs an account.",
+  3006: "Pick at least one mountain first.",
+  3007: "Notifications are blocked for SkiWithMe. Allow them in your phone’s or browser’s settings, then switch this on again.",
+  3008: "That did not work. Check your connection and try again.",
+  3009: "Add a mountain to your Forecast list first. Pins you dropped yourself cannot be followed.",
+  3010: "Pick at least one mountain.",
+  3011: "On an iPhone, evening notifications work when SkiWithMe is on your home screen: tap Share, then “Add to Home Screen”.",
+  3012: "Notification the evening before",
+  3013: "Sent between 6 and 9 pm at the mountain, also when the app is closed. Your phone asks for permission first.",
+  3014: "While it is on, our server keeps this device’s notification address, your mountains and the amount. Switch it off and they are deleted.",
+  3015: "Tell me when fresh snow is coming",
+  3016: "One message for each snowfall, the evening before. Without the notification it shows when you open the app.",
+  3017: "New snow by 9 am the next morning, at least",
+  3018: "Mountains on your list",
+  3019: "Counted over 24 hours at the summit. A forecast can be wrong, and it does not know whether the lifts run: check with the resort.",
+  3020: "10 mountains at most.",
+  3021: "Powder alerts: a message the evening before fresh snow",
 };

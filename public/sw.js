@@ -11,6 +11,7 @@ const FILES = "__FILES__";
 const APP_PREFIX = 'weski-app-';
 const APP = APP_PREFIX + VERSION;
 const DATA = 'weski-map';                     // same name as before, so maps already on the phone are kept as they are
+const PUSH = 'weski-push';                    // the words of a powder notification, kept by src/powderalerts.js
 const META = '/__sw/old-windows';            // ids of windows still running an older version, kept in the app cache
 
 const RESORT_DATA = /^\/(data\/[^/]+|forecast)\//;   // one folder of map data per resort, and the Forecast resort catalog, cached when first opened
@@ -78,7 +79,7 @@ async function tidy() {
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     // caches neither this app nor its maps use (none today) go straight away
-    for (const name of await caches.keys()) if (name !== DATA && !name.startsWith(APP_PREFIX)) await caches.delete(name);
+    for (const name of await caches.keys()) if (name !== DATA && name !== PUSH && !name.startsWith(APP_PREFIX)) await caches.delete(name);
     await rememberOldWindows();
     await tidy();
     await self.clients.claim();
@@ -154,5 +155,32 @@ self.addEventListener('fetch', (event) => {
       if (page) { const shell = await app.match('/'); if (shell) return shell; }
       throw e;
     }
+  })());
+});
+
+// ---------- powder alerts (docs/POWDER_ALERTS.md): the server sends mountains and amounts of snow, {m: morning, s: [[id, cm], ...]}; the
+// words are the app's own, in its language. Every message must show something, so without them plain English is used.
+const snowText = (cm, units) => (units === 'imperial' ? `${(cm / 2.54).toFixed(cm < 25.4 ? 1 : 0)} in` : `${Math.round(cm)} cm`);
+async function showPowder(raw) {
+  let words = null, data = null;
+  try { data = raw?.json(); } catch { /* not ours: the plain text */ }
+  try { words = await (await (await caches.open(PUSH)).match('/__sw/powder'))?.json(); } catch { /* the plain text */ }
+  const w = words || { title: 'Powder alert', line: '{0}: about {1} of new snow by tomorrow morning', other: 'A mountain you follow', units: 'metric', names: {} };
+  const tag = `powder-${data?.m || ''}`, snow = new Map();
+  // a second mountain on the same evening joins the notification that is still showing
+  for (const n of await self.registration.getNotifications({ tag })) for (const [id, cm] of n.data?.s || []) snow.set(id, cm);
+  for (const [id, cm] of Array.isArray(data?.s) ? data.s : []) snow.set(id, +cm || 0);
+  const body = [...snow].map(([id, cm]) => w.line.replace('{0}', () => w.names[id] || w.other).replace('{1}', () => snowText(cm, w.units))).join('\n') || w.other;
+  await self.registration.showNotification(w.title, { body, tag, data: { s: [...snow] }, icon: '/icons/icon-192.png' });
+}
+self.addEventListener('push', (event) => event.waitUntil(showPowder(event.data)));
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  event.waitUntil((async () => {
+    const [win] = await self.clients.matchAll({ type: 'window' });
+    if (!win) { await self.clients.openWindow('/?open=forecast'); return; }
+    await win.focus();
+    win.postMessage('weski:forecast');
   })());
 });
