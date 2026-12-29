@@ -373,8 +373,9 @@ function initMap(id) {
     prefs.set('lastResort', id);
     markOpened(id);
     try { S.tracksSaved = (await kv.get(pkey('tracks'))) || []; } catch { S.tracksSaved = []; }
+    S.wx = null; layersUi.reset();   // before anything is drawn: the last mountain's layer is not this one's
     renderChrome();
-    S.wx = null; layersUi.reset(); refreshWeather(false).catch(() => {});
+    refreshWeather(false).catch(() => {});
     await recoverSession();
     if (S.crumbsOn) { startCrumbs(resumeOffered()); loadHistory(); }
     applySaver();
@@ -3676,7 +3677,7 @@ async function refreshWeather(force) {
   S.wx = S.wx || {};
   S.wx.loading = true;
   if (S.sheet === 'weather') renderSheet();
-  try { S.wx = { data: await loadWeather(S.place, force) }; } catch (e) { S.wx = { error: navigator.onLine === false ? 'You are offline and no forecast is saved on this phone yet.' : 'The weather service did not answer. Try again in a moment.' }; }
+  try { S.wx = { data: await loadWeather(S.place, force) }; } catch (e) { S.wx = S.wx?.data ? { data: { ...S.wx.data, stale: true } } : { error: navigator.onLine === false ? 'You are offline and no forecast is saved on this phone yet.' : 'The weather service did not answer. Try again in a moment.' }; }
   if (S.sheet === 'weather') renderSheet();
   renderChrome();
 }

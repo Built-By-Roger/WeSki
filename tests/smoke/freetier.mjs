@@ -32,6 +32,17 @@ const isIgnorable = (url) => {
   return u.pathname.startsWith('/data/') && !u.pathname.startsWith('/data/jay-peak/');
 };
 
+/** Seven days from midnight at the mountain, loaded in the night: 4 degrees at the base, -6 at the summit. */
+function madeUpForecast() {
+  const day = new Date(`${new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' })}T00:00Z`).getTime();
+  const time = Array.from({ length: 168 }, (_, i) => new Date(day + i * 3600e3).toISOString().slice(0, 16));
+  const site = (t, snow, rain, wind) => {
+    const all = (v) => time.map(() => v);
+    return { current: { time: time[0], temperature_2m: t, weather_code: 3 }, hourly: { time, temperature_2m: all(t), snowfall: all(snow), rain: all(rain), wind_speed_10m: all(wind) } };
+  };
+  return { source: 'nws', summit: site(-6, 0.5, 0, 14), base: site(4, 0, 0.5, 4) };
+}
+
 let browser, page;
 const shot = (name) => page.screenshot({ path: `${SHOT_DIR}/${name}.png` });
 async function expectUpsell(title, name) {
@@ -180,6 +191,50 @@ try {
   if (!(await page.locator('#free-pill.hidden').count())) throw new Error('the header marker should go when the simulation is turned off');
   const left = await page.locator('.pass-badge').evaluateAll((els) => els.map((e) => (e.closest('[id]')?.id || '?') + ': ' + (e.parentElement?.textContent || '').slice(0, 60)));
   if (left.length) throw new Error(left.join(' | ') + ' : Pass badges should go once the simulation is off (the paywall is off in this build)');
+
+  // map layers with a forecast and every day open: the mountain is painted, the hour goes with the day, SOS stays clear
+  // of the labels on small screens, and another mountain starts without the layer
+  await page.route('**/api/weather?**', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(madeUpForecast()) }));
+  await page.evaluate(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('weski:weather2:')) localStorage.removeItem(k); });   // the empty answer from before counts as a forecast for 20 minutes
+  await page.locator('#sheet [data-act="close-sheet"]').click();
+  const pick = async (id) => { await page.locator('#layers-btn').click(); await page.locator(`#layers-tray [data-id="${id}"]`).click(); };
+  const painted = () => page.evaluate(() => { const u = globalThis.window.skiwithme.map._layerU; return { mode: u.uOvMode.value, strip: u.uOvRamp.value.image.data.some((v) => v > 0) }; });
+  await pick('temp');
+  await page.locator('#layer-panel .ly-nums').waitFor({ state: 'visible', timeout: 10000 });
+  const ink = await painted();
+  if (ink.mode !== 1 || !ink.strip) throw new Error(`the temperature layer did not colour the mountain: ${JSON.stringify(ink)}`);
+  await shot('layers-temperature');
+  const days = page.locator('#layer-panel [data-act="layer-day"]');
+  await days.nth(1).click();
+  await page.locator('#ly-hour').evaluate((e) => { e.value = 20; e.dispatchEvent(new globalThis.Event('input', { bubbles: true })); });
+  await days.nth(2).click();
+  const hour = await page.locator('#layer-panel').evaluate((e) => [e.querySelector('#ly-hour').value, e.querySelector('output').textContent].join());
+  if (hour !== '12,12p') throw new Error(`another day should show noon on the slider and beside it, not "${hour}"`);
+  await pick('wind');
+  for (const [width, height] of [[320, 568], [375, 667], [390, 740], [390, 844], [390, 870]]) {
+    await page.setViewportSize({ width, height });
+    await page.waitForTimeout(300);
+    if (width === 320) await shot('layers-wind-small');
+    const over = await page.evaluate(() => {
+      const box = (s) => globalThis.document.querySelector(s).getBoundingClientRect(), a = box('#sos-btn');
+      return a.top < 0 || ['#resort-btn', '#elev', '#layers-btn', '#layer-panel'].some((s) => { const b = box(s); return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom; });
+    });
+    if (over) throw new Error(`SOS covers another button at ${width} x ${height} with a layer open`);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await pick('steep');
+  if ((await painted()).mode !== 2) throw new Error('the steepness layer did not colour the mountain');
+  // only Jay Peak's map is here for sure: the other mountain gets its files
+  await page.route('**/data/stowe/**', async (route) => route.fulfill({ response: await route.fetch({ url: route.request().url().replace('/stowe/', '/jay-peak/') }) }));
+  await page.locator('#resort-btn').click();
+  await page.locator('#modal [data-act="exit-nosave"]').click();
+  await page.locator('#f-resort').fill('Stowe');
+  await page.locator('[data-act="pick-resort"][data-id="stowe"]').click({ timeout: 15000 });
+  await page.locator('[data-act="ski-here"][data-id="stowe"]').click({ timeout: 15000 });
+  await until(page, 'the second mountain to open', () => globalThis.window.skiwithme.place.id === 'stowe', null, 90000);
+  await landed(page);
+  await shot('layers-next-mountain');
+  if ((await painted()).mode !== 0 || !(await page.locator('#layer-panel').isHidden())) throw new Error('the last mountain\'s layer is still on the next one');
 } catch (e) {
   problems.push(`free-tier smoke test stopped: ${e.message}`);
   if (page) await page.screenshot({ path: `${SHOT_DIR}/failure.png` }).catch(() => {});
