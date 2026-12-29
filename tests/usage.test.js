@@ -286,6 +286,8 @@ describe('the usage-alert title (#316)', () => {
 describe('the Worker\'s own count', () => {
   it('names each kind of request', () => {
     expect(routeKey('/data/jay-peak/graph.json', 'GET')).toBe('req:graph');
+    expect(routeKey('/mountains/stowe', 'GET')).toBe('req:page');
+    expect(routeKey('/sitemap.xml', 'GET')).toBe('req:page');
     expect(routeKey('/data/jay-peak/resort.json', 'GET')).toBe('req:map');
     expect(routeKey('/api/groups', 'POST')).toBe('req:group-create');
     expect(routeKey('/api/groups/ABCDEF/ws', 'GET')).toBe('req:group-ws');

@@ -5,16 +5,29 @@
 // `w` is one site of the weather answer (summit or base): `w.hourly.time[]`, `temperature_2m[]`, `snowfall[]` (cm),
 // `rain[]` (mm), `wind_speed_10m[]` (m/s). Unknown hours are null and stay unknown.
 
+import { outlookSnowAt } from './forecast/outlook.js';
+
 /** Every layer: `time` is what the panel lets you choose ('day' a whole day, 'hour' an hour of a day, null nothing). */
 export const LAYERS = [
   { id: 'snow', time: 'day', free: 'today' },
-  { id: 'rain', time: 'day', free: 'today' },
+  { id: 'rain', time: 'hour', free: 'today' },
   { id: 'freeze', time: 'hour', free: 'today' },
   { id: 'temp', time: 'hour', free: 'today' },
   { id: 'wind', time: 'hour', free: 'today' },
   { id: 'steep', time: null, free: null },
   { id: 'sun', time: 'hour', free: null },
 ];
+/** Colour strip for the snow of one outlook day (days 8 to 15): the middle of the models' range at each height. */
+export function outlookRamp(day, top, bot, lo, hi, n = 256) {
+  const out = new Uint8Array(n * 4);
+  for (let i = 0; i < n; i++) {
+    const r = outlookSnowAt(day, lo + ((hi - lo) * (i + 0.5)) / n, top, bot);
+    if (!r) return null;
+    scaleAt(SCALES.snow, (r[0] + r[1]) / 2).forEach((v, c) => { out[i * 4 + c] = c === 3 ? v * 255 : v; });
+  }
+  return out;
+}
+
 export const layerOf = (id) => LAYERS.find((l) => l.id === id) || null;
 
 /** May this layer be shown for this day (0 = today) without a pass? */
@@ -89,18 +102,39 @@ export function precipAt(z, s, b, top, base) {
 
 const hourAt = (w, i) => ({ t: w.hourly.temperature_2m?.[i], snow: w.hourly.snowfall?.[i], rain: w.hourly.rain?.[i] });
 
-/** Snow (cm) and rain (mm) over a day's remaining hours at a height; null when any of those hours is unknown. */
-export function dayPrecipAt(z, summit, base, date, top, bot) {
+/**
+ * Snow (cm) and rain (mm) over a day's remaining hours at a height, up to the moment `upTo` (a place in the hourly list,
+ * 9.5 is half past the hour with index 9); null when any hour it needs is unknown.
+ */
+export function dayPrecipAt(z, summit, base, date, top, bot, upTo = Infinity) {
   const idx = hoursOf(summit, date);
   if (!idx.length) return null;
   let snow = 0, rain = 0;
   for (const i of idx) {
+    const part = clamp01(upTo - i);
+    if (!part) break;
     const p = precipAt(z, hourAt(summit, i), hourAt(base, i), top, bot);
     if (!p) return null;
-    snow += p.snow; rain += p.rain;
+    snow += p.snow * part; rain += p.rain * part;
   }
   return { snow, rain };
 }
+
+/**
+ * One site at a moment between two forecast hours, as a site with that single hour (index 0): `x` is a place in the hourly
+ * list, 9.5 is halfway from hour 9 to hour 10. The forecast is hourly; what lies between is filled in evenly, and stays
+ * unknown when either hour is.
+ */
+export function siteAt(w, x) {
+  const i = Math.floor(x + 1e-6), k = Math.max(0, x - i) < 1e-3 ? 0 : x - i;
+  const at = (a) => { const p = a?.[i], q = k ? a?.[i + 1] : p; return known(p) && known(q) ? lerp(p, q, k) : null; };
+  return { hourly: Object.fromEntries(['temperature_2m', 'snowfall', 'rain', 'wind_speed_10m'].map((f) => [f, [at(w.hourly[f])]])) };
+}
+
+export const DRY_HOUR = 0.05;   // cm of snow and mm of rain together: less than this in an hour is shown as dry
+
+/** What falls at a height in the hour with index i: { snow, rain }, null when unknown. */
+export const hourPrecipAt = (z, summit, base, i, top, bot) => precipAt(z, hourAt(summit, i), hourAt(base, i), top, bot);
 
 /** Wind (m/s) at a height for an hour: straight between the two heights, the end's own number beyond them. */
 export function windAt(z, summit, base, i, top, bot) {
@@ -149,12 +183,12 @@ export function scaleAt(stops, v) {
  * null when the forecast does not know it.
  */
 export function colourAt(id, z, o) {
-  const { summit, base, top, bot, date, hour } = o;
+  const { summit, base, top, bot, date, hour, upTo } = o;
   if (id === 'snow' || id === 'rain') {
-    const p = dayPrecipAt(z, summit, base, date, top, bot);
+    const p = id === 'snow' ? dayPrecipAt(z, summit, base, date, top, bot, upTo) : hourPrecipAt(z, summit, base, hour, top, bot);
     if (!p) return null;
     if (id === 'snow') return p.snow < 0.1 ? SCALES.snow[0].slice(1) : scaleAt(SCALES.snow, p.snow);
-    if (p.snow + p.rain < 0.2) return DRY;
+    if (p.snow + p.rain < DRY_HOUR) return DRY;
     const f = p.snow / (p.snow + p.rain);
     return SNOW.map((c, i) => lerp(RAIN[i], c, smooth(0.15, 0.85, f)));
   }
@@ -205,17 +239,24 @@ export function zonedMs(local, tz) {
   return first - (shown(first) - guess);
 }
 
+/** The ground's height at n x n points of the map, for shadowMap: read once, used for every hour. */
+export function heightGrid(height, W, H, n = 160) {
+  const h = new Float32Array(n * n);
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) h[j * n + i] = height(((i + 0.5) / n) * W, ((j + 0.5) / n) * H);
+  return h;
+}
+
 /**
  * Which points of a map lie in the shadow of higher ground: n x n bytes (255 = sun can reach it), rows from south to north.
- * height(x, y) in metres; the map is W x H metres; the sun at { alt, az }. Everything is in shade with the sun down.
+ * height: height(x, y) in metres, or the heights already read (heightGrid); the map is W x H metres; the sun at { alt, az }. Everything is in shade with the sun down.
  */
 export function shadowMap(height, W, H, sun, n = 160, reach = 6000) {
   const out = new Uint8Array(n * n);
   if (sun.alt <= 0) return out;
   const dx = Math.sin(sun.az), dy = Math.cos(sun.az), rise = Math.tan(sun.alt), step0 = Math.max(W, H) / n;
+  const h = typeof height === 'function' ? heightGrid(height, W, H, n) : height;
   let max = -Infinity;
-  const h = new Float32Array(n * n);
-  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const z = height(((i + 0.5) / n) * W, ((j + 0.5) / n) * H); h[j * n + i] = z; if (z > max) max = z; }
+  for (const z of h) if (z > max) max = z;
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
     const x = ((i + 0.5) / n) * W, y = ((j + 0.5) / n) * H, z = h[j * n + i] + 4;
     let lit = 255;

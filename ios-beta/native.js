@@ -234,7 +234,7 @@ if (ANDROID) NativePurchases.addListener('transactionUpdated', tx => {
 
 if (!ANDROID) window.SkiWithMeStore = {
   name: 'apple',
-  /** Apple's own price for each plan, in the buyer's currency: {day: '$2.99', ...}. */
+  /** Apple's own price for each plan, in the buyer's currency: {day: '$1.99', ...}. */
   async prices() {
     const {products} = await NativePurchases.getProducts({productIdentifiers: Object.values(PRODUCT)});
     return Object.fromEntries(products.map(p => [planOf(p.identifier), p.priceString]).filter(([k]) => k));
@@ -291,6 +291,14 @@ window.SkiWithMeAge = {
 window.SkiWithMeReview = {
   request: () => Promise.race([AppReview.requestReview(), new Promise((_, no) => setTimeout(() => no(new Error('review timeout')), 8000))]),
 };
+
+// The picture of a ski day (#1015, src/daypic.js). Android's web view has no share sheet and cannot save a download, so our
+// own small plugin (ios-beta/SharePicturePlugin.java, added by configure_android.py) opens the phone's. The iPhone's web
+// view has navigator.share, which src/daypic.js uses by itself.
+if (ANDROID) {
+  const sharePicture = registerPlugin('SharePicture');
+  window.SkiWithMeShare = { /** Resolves once the share sheet is open. */ picture: data => sharePicture.share({data}) };
+}
 
 // Phone sensors (#552): the barometer, motion activity, the phone's heading and the battery, from our own small plugin
 // (ios-beta/PhoneSensorsPlugin.swift and .java, added by configure.py and configure_android.py). src/sensors.js starts

@@ -14,6 +14,7 @@ import { cleanSummary, cleanReport, cellsInside } from './evidence.js';
 import { cleanLive } from '../src/waits.js';
 import { randomChars } from '../src/random.js';
 import { fromR2 } from './maps.js';
+import { mountainResponse } from './mountainpage.js';
 import { studioResponse } from './studio.js';
 import { SECURITY_HEADERS } from './headers.js';
 import { radarResponse } from './radar.js';
@@ -30,6 +31,9 @@ import { runDigest, DIGEST_INDEX, DIGEST_CRON, SITE, isKnownResort } from './dig
 import { clientErrorResponse, CLIENT_ERRORS } from './clienterrors.js';
 import { cspReportResponse } from './cspreports.js';
 import { linkResponse } from './links.js';
+import { cleanFollow, powderRun } from './powder.js';
+import { pushKeys, usableKey } from './webpush.js';
+import { resortPlace } from './catalog.js';
 import mappedPlaces from '../public/data/index.json';
 export { Accounts, ResortLog, ForecastHistory } from './stores.js';
 
@@ -81,6 +85,8 @@ const readJson = async (request, max = 200000) => {
   try { return JSON.parse(raw); } catch { return null; }
 };
 const priceMap = (env) => { try { return JSON.parse(env.PADDLE_PRICES || '{}'); } catch { return {}; } }; // {price id: plan}
+/** {plan: price id} for a new purchase or an upgrade: the last id listed for a plan (older ones stay for their subscribers). */
+const salePrices = (env) => Object.fromEntries(Object.entries(priceMap(env)).map(([id, plan]) => [plan, id]));
 
 /** Where members' reports about each other are emailed (the address the terms and privacy policy give). */
 const REPORTS_TO = 'hello@builtbyroger.app';
@@ -141,7 +147,8 @@ async function groupOk(request, url, env, resort) {
 const tooManyGroups = (status) => json({ error: 'too_many_groups', message: 'You have made several groups already. Close one, or try again later.' }, status);
 
 async function createGroup(request, env) {
-  if (!(await passOk(request, env))) return json({ error: 'pass_required', message: 'Creating a group needs a pass. Joining a friend\'s group is free.' }, 402);
+  // free, but only from an account (#1012): the limits below and "does the creator have a pass?" are kept per account
+  if (paywallOn(env) && !(await accounts(env).signedIn(session(request)))) return json({ error: 'sign_in', message: 'Creating a group is free, but it needs an account. Sign in first.' }, 401);
   // a family group (#534): only for a signed-in parent who agreed to the current notice; the parent's phone gets the
   // group's parent key, which it must show first to become the group's parent
   const family = (await readJson(request, 500))?.family === true;
@@ -313,7 +320,7 @@ async function api(request, env, url, ctx) {
   }
   if (path === '/api/admin/usage' && method === 'GET') return usageResponse(request, url, env);
   if (path === '/api/admin/usage/mail' && method === 'POST') return mailResponse(request, env);
-  if (path === '/api/weather' && method === 'GET') return weatherResponse(url, env, ctx, { allow: () => netAllow(request, env, 'weather') });
+  if (path === '/api/weather' && method === 'GET') return weatherResponse(url, env, ctx, { allow: () => netAllow(request, env, 'weather'), pass: () => passOk(request, env) });
   if ((path === '/api/radar' || path === '/api/radar/img' || path === '/api/radar/tile') && method === 'GET') return radarResponse(url, { count, allow: () => netAllow(request, env, 'radar'), env });
   if (path === '/api/elevation' && method === 'GET') return elevationResponse(url, { allow: () => netAllow(request, env, 'elevation') });
   const historyId = method === 'GET' && /^\/api\/history\/([a-z0-9-]{2,40})$/.exec(path)?.[1];
@@ -330,16 +337,17 @@ async function api(request, env, url, ctx) {
   const archiveId = method === 'GET' && /^\/api\/forecast-archive\/([a-z0-9-]{2,40})$/.exec(path)?.[1];
   if (archiveId) return archiveExportResponse(request, url, archiveId, env);
   if (path === '/api/config' && method === 'GET') {
-    const prices = Object.fromEntries(Object.entries(priceMap(env)).map(([id, plan]) => [plan, id]));
     return json({
       paywall: paywallOn(env), signIn: !!(env.RESEND_API_KEY && env.MAIL_FROM),
       // Sign in with Apple and Google (#625): each button shows only once its ids are set; the phone apps need them too
       ways: { apple: providerReady(env, 'apple'), google: providerReady(env, 'google'),
         ids: { appleServicesId: env.APPLE_SERVICES_ID || null, googleWeb: env.GOOGLE_WEB_CLIENT_ID || null, googleIos: env.GOOGLE_IOS_CLIENT_ID || null } },
-      paddle: env.PADDLE_CLIENT_TOKEN ? { token: env.PADDLE_CLIENT_TOKEN, env: env.PADDLE_ENV || 'sandbox', prices } : null,
+      paddle: env.PADDLE_CLIENT_TOKEN ? { token: env.PADDLE_CLIENT_TOKEN, env: env.PADDLE_ENV || 'sandbox', prices: salePrices(env) } : null,
       plans: PLANS,
       // Google Play billing is ready on the server (the Android app shows Buy only then; worker/google.js)
       googlePlay: !!env.GOOGLE_PLAY_KEY,
+      // powder alerts as notifications (#1020): the public half of our push key; null hides the switch
+      push: pushKeys(env)?.pub ?? null,
     });
   }
   if (path === '/api/auth/start' && method === 'POST') {
@@ -469,6 +477,19 @@ async function api(request, env, url, ctx) {
     const r = await accounts(env).putSettings(session(request), b);
     return r ? json(r, r.error ? 400 : 200) : json({ error: 'signed_out' }, 401);
   }
+  if (path === '/api/powder' && method === 'POST') {
+    // powder alerts (#1020): this browser's notification address, the mountains and the amount; replaces what was kept
+    if (!pushKeys(env)) return json({ error: 'not_set_up' }, 503);
+    const follow = cleanFollow(await readJson(request, 3000));
+    const places = follow ? await Promise.all(follow.ids.map((id) => resortPlace(env, id))) : [];
+    if (!follow || places.some((p) => !p) || !(await usableKey(follow.sub))) return json({ error: 'invalid' }, 400);
+    const r = await accounts(env).powderSet(session(request), { ...follow, ids: [...new Set(places.map((p) => p.id))], zones: Object.fromEntries(places.map((p) => [p.id, p.place.tz])) }, paywallOn(env));
+    return r ? json(r, r.error === 'too_many' ? 429 : r.error ? 402 : 200) : json({ error: 'signed_out' }, 401);
+  }
+  if (path === '/api/powder/off' && method === 'POST') {
+    await accounts(env).powderOff(session(request));
+    return json({ ok: true });
+  }
   if (path === '/api/consent' && method === 'POST') {
     const b = await readJson(request, 500);
     const ok = await accounts(env).recordConsent(session(request), b?.v);
@@ -482,7 +503,7 @@ async function api(request, env, url, ctx) {
   }
   if (path === '/api/crew' && method === 'POST') {
     const b = await readJson(request, 4000);
-    const r = await accounts(env).setCrew(session(request), Array.isArray(b?.emails) ? b.emails.map(String) : []);
+    const r = await accounts(env).setCrew(session(request), Array.isArray(b?.emails) ? b.emails.map(String) : [], b?.all === true);
     return json(r, r.ok ? 200 : 403);
   }
   if (path === '/api/pass/upgrade' && method === 'POST') {
@@ -490,7 +511,7 @@ async function api(request, env, url, ctx) {
     // rest of the year; the change then arrives by the signed webhook like any other. Needs the PADDLE_API_KEY secret.
     const r = await accounts(env).seasonToUpgrade(session(request));
     if (r.error) return json(r, r.error === 'signed_out' ? 401 : 409);
-    const crewPrice = Object.entries(priceMap(env)).find(([, plan]) => plan === 'crew')?.[0];
+    const crewPrice = salePrices(env).crew;
     if (!env.PADDLE_API_KEY || !crewPrice) return json({ error: 'not_open' }, 503);
     const res = await paddleApi(env, `/subscriptions/${encodeURIComponent(r.sub)}`, 'PATCH',
       { items: [{ price_id: crewPrice, quantity: 1 }], proration_billing_mode: 'prorated_immediately', on_payment_failure: 'prevent_change' });
@@ -670,12 +691,18 @@ export default {
         sendRenewalReminders(accounts(env), env, (to, mail) => sendMail(env, to, mail, ctx, true), SITE, now)
           .then((n) => n && console.log('renewal reminders sent', n))
           .catch((e) => console.error('renewal reminders failed', e?.message || e)),
+        // powder alerts (#1020): the records of accounts whose pass ended
+        pushKeys(env) && accounts(env).powderDaily(now).then((n) => n && console.log('powder alerts ended', n))
+          .catch((e) => console.error('powder alerts: the daily clean-up failed', e?.message || e)),
       ]).then(() => flush(env, ctx, { force: true })));
       return;
     }
     ctx.waitUntil(runEnsemble(env, now));
     // the history keeper: the next few mapped mountains' forecasts go into their snow history (docs/FORECAST_HISTORY.md)
     ctx.waitUntil(keepHistory(env, MAPPED_IDS, now).catch((e) => console.error('history keeper failed', e?.message || e)));
+    // powder alerts (#1020): the followed mountains where it is evening now
+    ctx.waitUntil(powderRun(env, now, { accounts: accounts(env), store: (id) => env.FORECASTHIST.get(env.FORECASTHIST.idFromName(id)) })
+      .catch((e) => console.error('powder alerts failed', e?.message || e)));
   },
 
   async fetch(request, env, ctx) {
@@ -695,6 +722,12 @@ export default {
     if (graph && !(await passOk(request, env)) && !(await groupOk(request, url, env, graph[1]))) return json({ error: 'pass_required' }, 402);
     const map = await fromR2(request, env, url);
     if (map) return map;
+    // a public page for every mountain, and the sitemap that lists them (worker/mountainpage.js)
+    const page = await mountainResponse(request, url, async (path) => {
+      const r = new Request(url.origin + path), u = new URL(r.url);
+      return (await fromR2(r, env, u)) || (env.ASSETS ? env.ASSETS.fetch(r) : serveStatic(r, u));
+    }, ctx);
+    if (page) return page;
     if (url.pathname.startsWith('/api/') && !url.pathname.startsWith('/api/groups')) {
       const res = await api(request, env, url, ctx);
       if (res) return res;

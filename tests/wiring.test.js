@@ -30,6 +30,10 @@ describe('main.js is wired to the tested modules', () => {
     expect(part('function upsell(')).toContain('data-act=\'up-plans\'data-why=\'${esc(why)}\'');
     expect(part('function sheetPass(')).toMatch(/constreason=\{[^;]*friend:UPSELL\.friend\[1\],[^;]*\}\[why\];/);
   });
+  it('saved days, their replays and creating a group never ask for a pass (owners, 2026-12-29)', () => {
+    for (const f of ['async function renderDayList(', 'function sheetHistory(', 'function sheetSession(', 'async function startFamilyGroup(']) expect(part(f), f).not.toMatch(/hasPass|upsell\(/);
+    for (const [a, b] of [["case 'create-group'", "case 'family-agree'"], ["case 'replay'", "case 'play-close'"]]) expect(part(a, b), a).not.toMatch(/hasPass|upsell\(/);
+  });
   it('group closures: always sent with the map stamp, taken only when takeClosures says so', () => {
     expect(main.match(/client\.setClosures\(/g)).toHaveLength(2);
     expect(part('function joinGroup(')).toContain('client.setClosures(...sharedClosures(S.closures,S.resort))');
@@ -67,6 +71,13 @@ describe('main.js is wired to the tested modules', () => {
     expect(part('async function endSession(')).toContain('if(!leaving)startCrumbs(quiet);');
     expect(part('function ensureLocation(')).toContain('if(quiet){const{loc}=S;loc.startIfAllowed(()=>S.loc===loc&&needsLocation());return;}');
     expect(part('function renderChrome(')).toContain("gp.className=S.loc&&needsLocation()?'pillwarn':'pillhidden'");
+  });
+  it('creating a group: a sign-in the server no longer knows is looked up again before the sign-in card opens', () => {
+    expect(part("case 'create-group'", "case 'family-agree'")).toContain('if(err.signIn){awaitacct.refreshMe();askAccount();}');
+    expect(part('async function startFamilyGroup(')).toContain('if(err.signIn){hideModal();awaitacct.refreshMe();askAccount();}');
+  });
+  it('the pass pop-up in the phone apps shows the store\'s prices, never ours', () => {
+    expect(part('function upsell(')).toContain("price=(k)=>esc((store?S.storePrices[k]:P[k]&&`$${P[k].price.toFixed(2)}`)||'')");
   });
   it('free forecast: the chosen mountain is passed on (src/forecast/ui.js)', () => {
     expect(tight(code('src/forecast/ui.js'))).toContain('tasteResort(fc.here,fc.list,fc.pick)');

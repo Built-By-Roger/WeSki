@@ -6,7 +6,7 @@
 // - What an account may use is decided only on the server, from payments reported by Paddle's webhook, whose
 //   signature (HMAC-SHA256 with a secret only Paddle and the server know) is checked. Nothing the phone sends can
 //   grant a pass.
-// - Paid features that live on the server (creating groups, directions data) check the pass on every request.
+// - Paid features that live on the server (directions data) check the pass on every request.
 //   Features that run only on the phone (saved history, the full Forecast, downloading mountains ahead of time) can
 //   be unlocked by someone who edits the app's code; see "How the pass is enforced" in docs/PAID_TIER.md.
 
@@ -15,10 +15,10 @@
 // price"), and run the tests: tests/prices.test.js names every page and document that still shows the old number.
 export const PLANS = {
   // id: what the pass is called, price in US dollars, how long one purchase lasts (null = while the subscription is paid), seats
-  day: { name: 'Day Pass', price: 2.99, days: 1, seats: 1, renews: false },
-  week: { name: 'Week Pass', price: 5.99, days: 7, seats: 1, renews: false },
-  season: { name: 'Season Pass', price: 24.99, days: null, seats: 1, renews: true },
-  crew: { name: 'Crew Season Pass', price: 44.99, days: null, seats: 4, renews: true },
+  day: { name: 'Day Pass', price: 1.99, days: 1, seats: 1, renews: false },
+  week: { name: 'Week Pass', price: 3.99, days: 7, seats: 1, renews: false },
+  season: { name: 'Season Pass', price: 15.99, days: null, seats: 1, renews: true },
+  crew: { name: 'Crew Season Pass', price: 29.99, days: null, seats: 6, renews: true },
 };
 /** Plans bought once (Day, Week): a new one starts when the account's current one ends, so passes add up. */
 export const ONE_OFF = Object.keys(PLANS).filter((k) => !PLANS[k].renews);
@@ -203,20 +203,20 @@ export function deviceName(ua) {
 export function newSignInEmail(device, at, link) {
   const what = !device ? 'a new device' : `${/^[AEIOU]/i.test(device) ? 'an' : 'a'} ${device}`;
   const when = new Date(at).toISOString().slice(0, 16).replace('T', ' at ') + ' UTC';
-  const text = `Your SkiWithMe account was just signed in on ${what}, on ${when}.\n\nIf that was you, there is nothing to do.\n\nIf it was not you, or you shared your sign-in code, sign out every device here (the link works for 7 days):\n${link}\n\nAn account can be signed in on 2 devices at once. To ski with friends on one pass, the Crew Season Pass covers 4 people.`;
-  const html = `<p>Your SkiWithMe account was just signed in on <b>${what}</b>, on ${when}.</p><p>If that was you, there is nothing to do.</p><p>If it was not you, or you shared your sign-in code, sign out every device:</p><p><a href="${link}" style="display:inline-block;padding:12px 20px;background:#16a3a3;color:#fff;border-radius:10px;text-decoration:none;font-weight:600">Sign out everywhere</a></p><p style="color:#667">The link works for 7 days. An account can be signed in on 2 devices at once. To ski with friends on one pass, the Crew Season Pass covers 4 people.</p>`;
+  const text = `Your SkiWithMe account was just signed in on ${what}, on ${when}.\n\nIf that was you, there is nothing to do.\n\nIf it was not you, or you shared your sign-in code, sign out every device here (the link works for 7 days):\n${link}\n\nAn account can be signed in on 2 devices at once. To ski with friends on one pass, the Crew Season Pass covers ${PLANS.crew.seats} people.`;
+  const html = `<p>Your SkiWithMe account was just signed in on <b>${what}</b>, on ${when}.</p><p>If that was you, there is nothing to do.</p><p>If it was not you, or you shared your sign-in code, sign out every device:</p><p><a href="${link}" style="display:inline-block;padding:12px 20px;background:#16a3a3;color:#fff;border-radius:10px;text-decoration:none;font-weight:600">Sign out everywhere</a></p><p style="color:#667">The link works for 7 days. An account can be signed in on 2 devices at once. To ski with friends on one pass, the Crew Season Pass covers ${PLANS.crew.seats} people.</p>`;
   return { subject: 'New sign-in to your SkiWithMe account', text, html };
 }
 
 /** The reminder emailed about REMINDER_DAYS before a website yearly pass renews. `renews`: when the next payment is taken
- *  (a UTC date). `charge`: Paddle's recurring price {amount in the smallest unit, currency} when known, else the list price.
- *  Paddle prices exclude tax, so the amount is always worded "plus any applicable tax". */
+ *  (a UTC date). `charge`: Paddle's recurring price {amount in the smallest unit, currency} when known; without it no figure is named, since
+ *  subscribers keep the price they signed up at. Paddle prices exclude tax, so the amount is always worded "plus any applicable tax". */
 export function renewalEmail(plan, renews, site, charge = null) {
-  const { name, price } = PLANS[plan];
+  const { name } = PLANS[plan];
   const day = (t) => new Date(t).toISOString().slice(0, 10);
   const when = day(renews), cancelBy = day(renews - 86400000);
   const money = charge?.amount && charge?.currency && new Intl.NumberFormat('en-US', { style: 'currency', currency: charge.currency });
-  const cost = money ? money.format(charge.amount / 10 ** money.resolvedOptions().maximumFractionDigits) : `$${price.toFixed(2)}`;
+  const cost = money ? money.format(charge.amount / 10 ** money.resolvedOptions().maximumFractionDigits) : 'the yearly price of your subscription';
   const text = `Your SkiWithMe ${name} renews on ${when} (UTC), and ${cost} plus any applicable tax will be charged to the card you paid with. It then runs for another year.\n\nTo stop it renewing, cancel by ${cancelBy}, the day before: open the receipt email Paddle sent when you bought the pass and tap "Manage subscription". A cancelled pass keeps working until the year you paid for ends.\n\nIf you do nothing, the pass simply carries on.\n\n${site}`;
   const html = `<p>Your SkiWithMe <b>${name}</b> renews on <b>${when}</b> (UTC), and <b>${cost}</b> plus any applicable tax will be charged to the card you paid with. It then runs for another year.</p><p>To stop it renewing, cancel by <b>${cancelBy}</b>, the day before: open the receipt email Paddle sent when you bought the pass and tap <b>Manage subscription</b>. A cancelled pass keeps working until the year you paid for ends.</p><p>If you do nothing, the pass simply carries on.</p><p><a href="${site}">Open SkiWithMe</a></p>`;
   return { subject: `Your SkiWithMe ${name} renews on ${when}`, text, html };

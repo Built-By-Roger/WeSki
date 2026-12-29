@@ -43,12 +43,12 @@ describe('group connection (src/group.js)', () => {
   });
   afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 
-  it('creating a group returns its code; without a pass the error says joining is free; other failures ask to check the connection', async () => {
+  it('creating a group returns its code; signed out the error asks to sign in; other failures ask to check the connection', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ code: 'ABC234' }))));
     expect(await createGroup()).toBe('ABC234');
     expect(fetch).toHaveBeenCalledWith('/api/groups', { method: 'POST' });
-    fetch.mockResolvedValueOnce(new Response('{}', { status: 402 }));
-    await expect(createGroup()).rejects.toMatchObject({ pass: true, message: expect.stringContaining('Joining a friend\'s group is free') });
+    fetch.mockResolvedValueOnce(new Response('{}', { status: 401 }));
+    await expect(createGroup()).rejects.toMatchObject({ signIn: true, message: expect.stringContaining('needs an account') });
     fetch.mockResolvedValueOnce(new Response('{}', { status: 500 }));
     await expect(createGroup()).rejects.toThrow('Check your connection');
     for (const status of [409, 429]) {

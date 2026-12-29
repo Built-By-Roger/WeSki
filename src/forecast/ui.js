@@ -4,14 +4,16 @@ import { roundHalfUp } from './score/index.js';
 import { SNOW_HISTORY_MIN_HOURS } from './score/explain.js';
 import { loadCatalog, searchResorts, sameName, resortFor, canForecast, hasHeights } from './resorts.js';
 import { VIEW_KEY, loadList, saveList, syncList, add, insertAt, sortRows, topPickId, closeCallIds } from './watchlist.js';
-import { loadHistory } from '../weather.js';
+import { loadHistory, loadWeather } from '../weather.js';
 import { snowDepthCard } from './snowdepth.js';
 import { createPinScreen } from './pinscreen.js';
 import { setupGrid } from './gridkeys.js';
 import { createTripScreen } from './tripscreen.js';
+import { createPowderScreen } from './powderscreen.js';
 import { MATCH_KM } from './pin.js';
 import { loadForecast, withHistory, sourceAgeHours, columnDates, bandOf, timeBlocks, windowSummary, blockOfHour, ageHoursOf, isStale, rescored, localToday, statusAgeHours } from './data.js';
-import { forecastActionPaid, tasteResort, tasteDates, forecastDayOpen } from '../passrules.js';
+import { outlookCard } from './outlookcard.js';
+import { FREE_FORECAST_DAYS, forecastActionPaid, tasteResort, tasteDates, forecastDayOpen } from '../passrules.js';
 import { dayStats } from './daystats.js';
 import { FC_SHEETS } from './sheets.js';
 import { esc, codeText, CODE_TEXT, ageText, fmtHour, fmtHourRange, fmtWeekday, fmtDayNumber, fmtLongDate, fmtShortDate, locale } from './text.js';
@@ -62,7 +64,7 @@ function current(resort) {
   }
   return entry(resort.id);
 }
-// Part of the SkiWithMe Pass (owner, 2026-11-23): without one, a free taste of one mountain's today and tomorrow.
+// Part of the SkiWithMe Pass (owners, 2026-12-29): without one, the first six days of any mountain, one at a time.
 const hasPass = () => host.pass?.() ?? true;
 const tasteOf = () => tasteResort(fc.here, fc.list, fc.pick);
 const todayOf = (r) => (r?.tz ? localToday(r.tz) : null);
@@ -82,6 +84,7 @@ const fmtSpeed = (ms) => (ms == null ? '–' : `${Math.round(imperial() ? ms * 2
 // The very-cold note carries °C from the engine; show it in the viewer's units.
 const noteShown = (n) => (n.code === 'NT_VERY_COLD' ? { ...n, params: [fmtTemp(n.params?.[0])] } : n);
 const fmtSnow = (cm) => (imperial() ? `${(cm / 2.54).toFixed(cm < 25.4 ? 1 : 0)} in` : `${Math.round(cm)} cm`);
+const fmtRain = (mm) => (imperial() ? `${(mm / 25.4).toFixed(1)} in` : `${Math.round(mm)} mm`);
 const fmtVis = (m) => (m == null ? '–' : imperial() ? `${(m / 1609.34).toFixed(m < 1609 ? 1 : 0)} mi` : `${(m / 1000).toFixed(m < 1000 ? 1 : 0)} km`);
 
 // ---------- loading
@@ -112,7 +115,7 @@ async function loadOne(resort, force) {
   if (!canForecast(resort)) { setEntry(resort, { state: 'nodata' }); redraw(); return; }
   if (!fc.data.has(resort.id)) setEntry(resort, { state: 'loading' });
   try {
-    const forecast = await loadForecast(resort, force);
+    const forecast = await loadForecast(resort, force, (place, again, opts) => loadWeather(place, again, { ...opts, outlook: host.askPassParts?.() ?? true }));
     setEntry(resort, { state: 'ok', fc: forecast, failedRefresh: force && forecast.stale });
     addHistory(resort, forecast, force);
   } catch (e) {
@@ -278,24 +281,24 @@ function emptyCalendar() {
   return `<div class="card fc-empty"><h3>${t('Where should you ski?')}</h3><p class="sub">${t('Add mountains to your list and compare their ski scores for the week.')}</p><button class="btn" data-act="fc-add">${t('Add a mountain')}</button></div>`;
 }
 
-/** The free taste: today's and tomorrow's score for one mountain, then the way to the full forecast. */
+/** The free forecast: the first days' scores for one mountain at a time, then the way to the full forecast. */
 function tasteDayCard(resort, forecast, date, i) {
-  const label = i === 0 ? t('Today') : t('Tomorrow');
+  const when = i > 1 ? fmtShortDate(date) : `${i ? t('Tomorrow') : t('Today')} · ${fmtShortDate(date)}`;
   const day = dayOf(forecast, date);
   const open = `data-act="fc-day" data-r="${esc(resort.id)}" data-d="${esc(date)}"`;
   if (!day || day.status === 'closed' || day.status === 'insufficient') {
     const word = !day ? t('No forecast') : day.status === 'closed' ? t('Closed') : t('Insufficient data');
-    return `<button class="fc-cell none fc-taste-day" ${open}><span class="win">${label} · ${esc(fmtShortDate(date))}</span><b class="st">${esc(word)}</b></button>`;
+    return `<button class="fc-cell none fc-taste-day" ${open}><span class="win">${esc(when)}</span><b class="st">${esc(word)}</b></button>`;
   }
   const { shown, band, label: word } = bandOf(day.score);
   const w = windowSummary(day);
-  return `<button class="fc-cell b${band} fc-taste-day" ${open} aria-label="${esc(t('{0}, {1}: ski score {2}, {3}. Confidence {4}.', resort.name, fmtLongDate(date), shown, t(word), t(day.confidence.level)))}"><span class="win">${label} · ${esc(fmtShortDate(date))}</span><span class="sc"><b>${shown}</b><span class="lb">${t(word)}</span></span>${w.kind === 'hidden' ? '' : `<span class="win" aria-hidden="true">${esc(windowText(w))}</span>`}</button>`;
+  return `<button class="fc-cell b${band} fc-taste-day" ${open} aria-label="${esc(t('{0}, {1}: ski score {2}, {3}. Confidence {4}.', resort.name, fmtLongDate(date), shown, t(word), t(day.confidence.level)))}"><span class="win">${esc(when)}</span><span class="sc"><b>${shown}</b><span class="lb">${t(word)}</span></span>${w.kind === 'hidden' ? '' : `<span class="win" aria-hidden="true">${esc(windowText(w))}</span>`}</button>`;
 }
 
 function sheetTaste() {
   const resort = tasteOf();
-  const lockCard = `<div class="card fc-lock"><h3>${t('See the full week, calendar and trip planner with a pass')}</h3><p class="sub">${t('Free: today and tomorrow at one mountain. With a pass: every mountain on your list, the whole week hour by hour, sorting by day and the trip planner.')}</p><button class="btn" data-act="fc-upsell">${t('See the full forecast')} <span class="pass-badge">${t('Pass')}</span></button></div>`;
-  if (!resort) return [t('Forecast'), `<div class="card fc-empty"><h3>${t('Where should you ski?')}</h3><p class="sub">${t('Free: today and tomorrow at one mountain. With a pass: every mountain on your list, the whole week hour by hour, sorting by day and the trip planner.')}</p><button class="btn" data-act="fc-choose">${t('Choose a mountain')}</button></div>${lockCard}`, false];
+  const lockCard = `<div class="card fc-lock"><h3>${t('See all your mountains, the later days and the trip planner with a pass')}</h3><p class="sub">${esc(t('Free: {0} days starting today, at any mountain, one at a time. With a pass: all your mountains in one calendar, the later days, sorting by day and the trip planner.', FREE_FORECAST_DAYS))}</p><button class="btn" data-act="fc-upsell">${t('See the full forecast')} <span class="pass-badge">${t('Pass')}</span></button></div>`;
+  if (!resort) return [t('Forecast'), `<div class="card fc-empty"><h3>${t('Where should you ski?')}</h3><p class="sub">${esc(t('Free: {0} days starting today, at any mountain, one at a time. With a pass: all your mountains in one calendar, the later days, sorting by day and the trip planner.', FREE_FORECAST_DAYS))}</p><button class="btn" data-act="fc-choose">${t('Choose a mountain')}</button></div>${lockCard}`, false];
   if (!fc.started) { fc.started = true; syncWatchlist(); }
   if (!fc.data.has(resort.id)) { setEntry(resort, { state: 'loading' }); loadOne(resort, false); }
   const e = current(resort);
@@ -350,7 +353,7 @@ export function sheetCalendar() {
   return [t('Forecast'), `
     ${offlineBanner()}
     ${failedAll && online() ? `<div class="card"><p class="sub">${t('Couldn’t load any forecasts. Your mountains are saved. Check your connection and try again.')}</p><button class="btn alt" data-act="fc-refresh">${t('Try again')}</button></div>` : ''}
-    <div class="fc-actions" role="group" aria-label="${esc(t('Forecast actions'))}"><button class="btn sm alt" data-act="fc-add">${t('Add a mountain')}</button><button class="btn sm alt" data-act="fc-edit">${t('Edit list')}</button><button class="btn sm alt" data-act="fc-today">${t('Back to today')}</button><button class="btn sm alt" data-act="fc-trip">${t('Plan a trip')}</button></div>
+    <div class="fc-actions" role="group" aria-label="${esc(t('Forecast actions'))}"><button class="btn sm alt" data-act="fc-add">${t('Add a mountain')}</button><button class="btn sm alt" data-act="fc-edit">${t('Edit list')}</button><button class="btn sm alt" data-act="fc-today">${t('Back to today')}</button><button class="btn sm alt" data-act="fc-trip">${t('Plan a trip')}</button>${host.powder ? `<button class="btn sm alt" data-act="fc-powder">${t('Powder alerts')}</button>` : ''}</div>
     ${sortDate ? sortLine : ''}
     ${table}
     <div class="wx-foot fc-foot"><div class="grow"><b>${esc(updated)}</b>${stale ? `<br>${t('Some forecasts are older than usual.')}` : ''}<br>${t('All times are each mountain’s local time.')}${noSeason ? `<br>${t('Season dates are unknown for some mountains: their scores assume the lifts are running.')}` : ''}${fc.footer ? `<br><span class="fc-line">${esc(fc.footer)}</span>` : ''}</div><button class="btn" data-act="fc-refresh">${esc(refreshLabel)}</button></div>
@@ -527,10 +530,13 @@ export function sheetDay(arg) {
   if (e.state === 'nodata') body = `<div class="card"><p class="sub">${esc(unavailableText(resort))}</p></div>`;
   else if (e.state === 'loading' && !forecast) body = `<div class="card"><span class="sk big"></span><span class="sk"></span><p class="sub">${t('Loading forecasts…')}</p></div>`;
   else if (!forecast) body = `<div class="card"><p class="sub">${online() ? t('Couldn’t load this day. Check your connection and try again.') : t('This day isn’t saved on this device. It will load when you’re back online.')}</p><button class="btn alt" data-act="fc-retry" data-r="${esc(resort.id)}">${t('Try again')}</button></div>`;
-  else if (locked(arg.date)) body = `<div class="card fc-lock"><p>${t('See the full week, calendar and trip planner with a pass')}</p><button class="btn" data-act="fc-upsell">${t('See the full forecast')} <span class="pass-badge">${t('Pass')}</span></button></div>`;
+  else if (locked(arg.date)) body = `<div class="card fc-lock"><p>${t('See all your mountains, the later days and the trip planner with a pass')}</p><button class="btn" data-act="fc-upsell">${t('See the full forecast')} <span class="pass-badge">${t('Pass')}</span></button></div>`;
   else {
     const day = dayOf(forecast, arg.date);
-    body = dayBody(resort, forecast, day) + /* safe: the card escapes every value (src/forecast/snowdepth.js) */ snowDepthCard(forecast.history?.snowDepth, day, imperial(), forecast.weather?.snowpack);
+    // the outlook starts after the last day with a score: the clock change can leave one hour of a next day behind it
+    const lastDay = forecast.scored.days.filter((x) => x.status !== 'insufficient').at(-1)?.date ?? dates.at(-1);
+    body = dayBody(resort, forecast, day) + /* safe: the card escapes every value (src/forecast/snowdepth.js) */ snowDepthCard(forecast.history?.snowDepth, day, imperial(), forecast.weather?.snowpack)
+      + (free ? '' : /* safe: the card escapes every value (src/forecast/outlookcard.js) */ outlookCard(forecast.weather?.outlook, lastDay, { snow: fmtSnow, rain: fmtRain, temp: fmtTemp, day: fmtShortDate }));
   }
   const hours = forecast ? ageHoursOf(forecast.at) : 0;
   const foot = forecast ? `<div class="wx-foot fc-foot"><div class="grow"><b>${ageLine(forecast)}</b>${isStale(hours) || forecast.serverStale ? `<br>${t('Some forecasts are older than usual.')}` : ''}</div><button class="btn" data-act="fc-refresh">${esc(fc.updating ? t('Updating…') : online() ? t('Refresh') : t('Refresh when online'))}</button></div>${credits([forecast])}` : '';
@@ -609,6 +615,7 @@ export function sheetAdd() {
 
 function persist() {
   fc.listSaveFailed = !saveList(prefs, fc.list);
+  host.powder?.refresh();
   return !fc.listSaveFailed;
 }
 
@@ -660,6 +667,8 @@ function syncEditRows() {
 }
 
 const trip = createTripScreen({ fc, host: () => host, back, offlineBanner, rows, nameOf, pinTags, unavailableText, start, focusSel: (sel) => focusSel(sel) });
+
+const powder = createPowderScreen({ host: () => host, back, offlineBanner, nameOf, list: () => fc.list.filter((r) => !r.pin && canForecast(r)), focusSel: (sel) => focusSel(sel) });
 
 export function sheetEdit() {
   syncEditRows();
@@ -774,7 +783,7 @@ function paidAction(act) {
 export function onClick(b) {
   const d = b.dataset;
   if (paidAction(d.act)) { host.upsell?.('forecast'); return; }
-  if (pin.onClick(d.act, d) || trip.onClick(d.act, d)) return;
+  if (pin.onClick(d.act, d) || trip.onClick(d.act, d) || powder.onClick(d.act)) return;
   switch (d.act) {
     case 'fc-home': {
       const first = d.first;
@@ -782,6 +791,7 @@ export function onClick(b) {
       if (first) fc.flash = { id: first, isNew: true };
       fc.added = [];
       if (!first && host.sheet() === 'fctrip') focusSel('[data-act="fc-trip"]');
+      if (!first && host.sheet() === 'fcpowder') focusSel('[data-act="fc-powder"]');
       openCalendar();
       if (first) { focusSel(`[data-row="${first}"]`); setTimeout(clearFlash, FLASH_MS); }
       break;
@@ -874,7 +884,7 @@ export function onClick(b) {
 }
 
 export function onInput(el, type = 'input') {
-  if (el.id !== 'fc-q') { if (!trip.onInput(el, type)) pin.onInput(el, type); return; }
+  if (el.id !== 'fc-q') { if (!powder.onInput(el, type) && !trip.onInput(el, type)) pin.onInput(el, type); return; }
   if (type !== 'input') return;
   fc.q = el.value;
   clearTimeout(onInput.timer);
@@ -911,5 +921,5 @@ export function afterRender(name) {
   }
 }
 
-export const sheets = { forecast: sheetCalendar, fcday: sheetDay, fcadd: sheetAdd, fcedit: sheetEdit, fcpin: pin.sheet, fctrip: trip.sheet };
+export const sheets = { forecast: sheetCalendar, fcday: sheetDay, fcadd: sheetAdd, fcedit: sheetEdit, fcpin: pin.sheet, fctrip: trip.sheet, fcpowder: () => (hasPass() ? powder.sheet() : sheetTaste()) };
 export const state = fc;

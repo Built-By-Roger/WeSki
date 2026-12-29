@@ -5,8 +5,8 @@ the numbers, the colour scale and the day and hour. The owners approved the idea
 
 | Layer | What it shows | Choose | Free |
 | --- | --- | --- | --- |
-| New snow | cm or inches still to fall that day, by height | day | today |
-| Snow or rain | which of the two falls at each height | day | today |
+| New snow | cm or inches that day, adding up to the chosen time, by height | day, hour | today |
+| Snow or rain | which of the two falls at each height | hour | today |
 | Freezing level | below or above freezing, with a line at the level | hour | today |
 | Temperature | air temperature by height, no wind chill | hour | today |
 | Wind | average wind by height | hour | today |
@@ -21,14 +21,20 @@ the numbers, the colour scale and the day and hour. The owners approved the idea
   ground between them is filled in: evenly for wind, temperature and the amount that falls. Where the summit has snow and
   the base rain, the change is put where the air is about 1 degree C, over 300 m of height. It is not a forecast per run:
   wind drift, valley cold air and lee slopes are not known, and the panel says so.
+- **Time and play.** The slider moves in ten-minute steps, and play runs through the chosen day (an hour in 0.55 s) and starts
+  again until paused; sliding pauses it. The forecast is hourly: what lies between two hours is filled in evenly, and the
+  panel says so. Only the sun is exact at every minute. Real data finer than an hour would be another source (radar every
+  5 to 10 minutes, NOAA's 15-minute HRRR for the next 18 hours, US only).
 - **"Today" is what is still to come**, from the hour it is now at the mountain, however old the forecast. Another day is the
-  whole local day; there are seven at most. A picked day and hour stay picked when a new forecast arrives. Picking a layer
+  whole local day; the hourly forecast has seven at most (new snow goes on to day 15, below). A picked day and hour stay picked when a new forecast arrives. Picking a layer
   asks for a new forecast (at most every 20 minutes). Without signal the saved one is used and the panel says from when it is.
 - **Freezing level** is where the temperature layer crosses 0 degrees C: colour, height and line come from that one
   calculation. The forecast's own freezing level is not used, because in the US it is the snow level, which is lower. When the
   valley is below freezing under a summit above it, there is more than one such height: the colours are right, no height is
   given and no line drawn, and the panel says so.
 - **Unknown is never zero.** A day with any unknown hour is not coloured and the panel says why.
+- **Days 8 to 15** exist for new snow only, from the `outlook` of two models (`docs/FORECAST_SOURCES.md`). The panel shows
+  the lowest and the highest, and the colour the middle of the two.
 - **Steepness** comes from the terrain the map is drawn with, so short cliffs can be steeper than shown, and the panel says so. It is not
   avalanche information, and must never be presented as such.
 - **Sun and shade** uses the sun's place at that hour in the mountain's own time zone. Ridges outside the map are not

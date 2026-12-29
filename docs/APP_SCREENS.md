@@ -137,6 +137,38 @@ Android app's web view has no share sheet, so there it is copied (a native share
 link that joins a group by itself: the friend opens the site or app and types the code. Nothing is sent to our server.
 Not tried on a real phone.
 
+## Badges, comparing with friends, picture of the day (2026-12-28, issue #1015)
+
+All free. None of it shows or uses a top speed. Not tried on a real phone.
+
+**Badges** (`src/badges.js` the rules, `src/badgesui.js` the screen): 28 badges for ski days, vertical, runs, distance,
+mountains, countries, early lifts, full days, days in a row and seasons. They are worked out from the saved days each time,
+so nothing is stored for them, and deleting a day can take a badge away. Simulated days and days without a run never count. Imported
+days count (Zach, 2026-12-29), but one from a mountain without a map here counts for no mountain or country.
+There is no badge for speed, hard runs, closed terrain, skiing in the dark, skiing alone, or a record in one day: a badge
+must not push a tired skier on. An early lift counts from 7:00 to 9:00 and a full day is 5 hours between 7:00 and 17:00, in
+the mountain's own time. They open from the top of History. A new badge shows one short note after the day is saved, never
+while recording, moving or under the motion lock.
+
+**Compare with friends** (`src/compare.js`, card on the Group screen): a table of vertical, runs and ski days, today and
+this season, for the members who switched on "Show my totals to this group". Off at first in every group. A season starts on
+1 August (1 January south of the equator). What is sent and kept: "Groups" in `docs/PRIVACY_DATA.md`.
+
+**Picture of the day** (`src/daypic.js`, button on a saved day): a 1080 × 1920 picture drawn on the phone, with mountain,
+date, vertical, runs, distance, time and the runs and lifts ridden over the mountain's own ground heights, with the terrain
+credit. Only finished runs and lifts close to the resort's own lines are drawn, so the way from a car or a house never is. It
+covers one recording. It opens the share sheet where there is one, else it is saved as a file; the Android app uses its own
+small plugin (`ios-beta/SharePicturePlugin.java`), since its web view has no share sheet.
+
+## Powder alerts (2026-12-29, issue #1020)
+
+Forecast → "Powder alerts" (pass holders). A switch that starts off, an amount of snow in the app's units, a tick per
+mountain on the Forecast list (none ticked), and, where the server has its key and the browser can do it, a second switch
+for the evening notification. Without the notification a line at the top of the start screen says it when the app is opened
+(`#powder-bar`): one tap opens the Forecast, ✕ closes it. It is part of the start screen, so it
+never covers the map. Rules, storage and the owner's steps:
+`docs/POWDER_ALERTS.md`.
+
 ## Store rating pop-up (2026-12-15, issue #537)
 
 The iPhone and Android apps ask for a store rating with Apple's and Google's own pop-ups (StoreKit's review request,
@@ -212,6 +244,6 @@ a real phone.
 - A tapped run, and a tapped lift base or top, add "Resort reports: Open" (or the state) to their card.
 - Loaded when a mountain opens and again when the app comes back to the front, at most every 5 minutes; a failed
   reload keeps what is shown. Source, matching and states: "Live lift and run status" in `docs/FORECAST_SOURCES.md`.
-- European mountains get the same screen from LiftRadar (167 on 2026-12-23): the time is the report's in the
-  mountain's time zone, each lift and run names its LiftRadar resort, and the note under the list says it is read a few
+- European mountains get the same screen from LiftRadar (274 on 2026-12-29): the time is the report's in the
+  mountain's time zone, or "Read by LiftRadar at …" when the list gives none (string 3380), each lift and run names its LiftRadar resort, and the note under the list says it is read a few
   times a day and links LiftRadar and the resort's source (string 2747).
