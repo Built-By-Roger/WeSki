@@ -4,6 +4,12 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      mac:
+        description: The Mac to build on. Choose macos-26 only when GitHub has no free xcode-27 one.
+        type: choice
+        options: [xcode-27, macos-26]
+        default: xcode-27
 permissions:
   contents: read
 jobs:
@@ -22,7 +28,8 @@ jobs:
     # not for a pre-release, nor for a release whose tag is not a version
     if: github.event_name != 'release' || (startsWith(github.ref, 'refs/tags/v') && !github.event.release.prerelease)
     # Xcode 27 image (iOS 27 SDK) for Apple's ITMS-90725 rule from April 2027 (#453); its default Xcode is /Applications/Xcode.app.
-    runs-on: xcode-27
+    # A hand run may choose macos-26 when no such Mac is free (#1048): an older SDK, so not for uploads once that rule applies.
+    runs-on: ${{ inputs.mac || 'xcode-27' }}
     # The signing secrets are only given to runs on main and v* tags; a hand run on another branch builds without them (#324).
     environment: ${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && 'production' || '' }}
     timeout-minutes: 35

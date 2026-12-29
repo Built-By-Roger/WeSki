@@ -38,6 +38,14 @@ number to edit, except on an urgent fix branched from `v.1.3.0` (below). The bui
 - **An urgent fix branched from `v.1.3.0`** still uses the old rules. Bring the change of #1029 into that branch first, or its
   apps are built as 1.2.3 and a mistyped tag is not refused.
 
+## The Mac that builds the iPhone app
+
+A release builds on GitHub's `xcode-27` Mac, which has the iOS 27 SDK. When none is free, a run by hand can choose `macos-26`
+instead (#1048; steps under "Publishing a release" in `docs/DEVELOPMENT_PROCESS.md`). **From April 2027 Apple only accepts uploads
+built with the iOS 27 SDK (#453)**, so from then on `macos-26` is no use for TestFlight or the App Store, unless GitHub has put
+that SDK on it by then: the step "Launch on iPhone Simulator" prints the Xcode version. The larger Macs (`-large`, `-xlarge`)
+cost money and are not offered.
+
 ## What's New text (both stores)
 
 **Rule (owner, 2026-12-18):** "What's New" (Apple) and the release notes (Google) list everything new since the version

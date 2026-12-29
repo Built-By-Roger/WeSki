@@ -266,6 +266,14 @@ describe('going live only with a release', () => {
     }
   });
 
+  it('a release builds the iPhone app on the Xcode 27 Mac, and only a hand run may choose the spare one (#1048)', () => {
+    const ios = read('ios-beta.yml');
+    expect(ios.on).toMatch(/\n {2}workflow_dispatch:\n {4}inputs:\n {6}mac:\n {8}description: .*\n {8}type: choice\n {8}options: \[xcode-27, macos-26\]\n {8}default: xcode-27\n$/);
+    expect(field(ios.jobs.build, 'runs-on')).toBe("${{ inputs.mac || 'xcode-27' }}");   // a release has no inputs
+    // used there and nowhere else: not in a shell line, nor in who gets the signing secrets
+    expect(ios.text.match(/\binputs\b(?!:)/g)).toHaveLength(1);
+  });
+
   it('only a newer push to a pull request stops a running phone build', () => {
     const android = read('android-beta.yml').text.match(/^ {2}cancel-in-progress: (.*?)(?: +#.*)?$/m)[1];
     expect(Object.keys(WAYS).filter((w) => evaluate(android, WAYS[w]) !== 'false')).toEqual(['pull request']);

@@ -133,6 +133,11 @@ right tag: a tag left behind can count as the newest version, and "Waiting for r
    but only if no newer release has been published since: it would put this older version over the newer one.
 2. Open https://skiwithme.builtbyroger.app, close it and open it again, and look at what changed.
 3. "iPhone beta" and "Android beta" are green. They run on their own: one can fail while the website is fine.
+4. **"iPhone beta" found no Mac?** Its job "build" stays "queued", or fails after about 15 minutes with "The job was not
+   acquired by Runner": GitHub had no free `xcode-27` Mac, and nothing was built (#1048). Cancel the run if it is still
+   waiting, because the next one waits behind it. Then Actions → iPhone beta → Run workflow → under "Use workflow from" open
+   **Tags** and choose this release → set the Mac to `macos-26` → Run workflow. It goes to TestFlight as the release's own build
+   would. This spare builds with an older iOS SDK: see "The Mac that builds the iPhone app" in `docs/STORE_RELEASE.md`.
 
 **Good to know:**
 
