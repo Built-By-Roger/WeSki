@@ -125,9 +125,14 @@ nothing from it goes into forecast scores, ratings or the map's lines.
   `node tools/liftradar_ids.mjs <cache folder> [--report]`. A LiftRadar resort within 25 km is kept when at least two
   of its lifts, and at least 40% of them, match our map's lifts by name (the app's own matching). A big linked area can
   keep several. On 2026-12-29 (#1028): **274 of our 695 European mountains**, from 297 LiftRadar resorts (167 on
-  2026-12-23), so 290 mountains have live status with the 16 on the mtnpowder feed. That day 256 of the 274 had a report
-  younger than 36 hours; the rest say "No live status" until their resort reports. A mountain with the resort's own
+  2026-12-23), so 290 mountains have live status with the 16 on the mtnpowder feed. That day 93 of the 274 had a report
+  with a time, younger than 36 hours; 160 were shown from a list without a report time (next point); 21 said "No live
+  status". A mountain with the resort's own
   mtnpowder feed never uses LiftRadar. Rerun the tool after adding European mountains.
+- **Lists without a report time:** 177 of the 297 lists have `updated_at: null`. Then only LiftRadar's own reading time
+  (`fetched_at`) is known, so the 36 hours cannot show that the resort's report is old. The answer carries
+  `readOnly: true` and the sheet says "Read by LiftRadar at …" (string 3380). **For the owners to decide:** these lists
+  are shown, as they were at 101 of the mountains that had status before #1028.
 - **Why the other 421 have none** (`--report` lists each one): no LiftRadar resort with a list within 25 km (61), a
   source closed to us or held back (86), only lift names from OpenStreetMap and no report (41), none of the lifts nearby
   has a name on our map (130), or too few of them do (103). In that last group are parts of a big area that LiftRadar
@@ -149,11 +154,17 @@ nothing from it goes into forecast scores, ratings or the map's lines.
   files are marked experimental by LiftRadar and may change without notice: a file that fails is left out, and if all
   of a mountain's files fail the endpoint answers 502 and the app says the status could not be loaded.
 - **States:** `open` is open, `closed` is closed, `preparation` (being got ready, not running) counts as closed with the
-  word kept in `raw`, anything else is `unknown`. Stale after 36 hours from the resort's report time (`updated_at`).
+  word kept in `raw`, anything else is `unknown`. Each list older than
+  36 hours is left out on its own, by the resort's report time (`updated_at`) or, without one, by `fetched_at`. A lift or
+  run with no report is not counted in "3 of 12 lifts open", and with no lift report at all the lift half is left out.
 - **Names:** European lists put numbers and lift kinds in front ("14 Priedröflift", "TK Grand Frémoux", "8er
   Sommerberg", "C01 • Geils"); `prefixless` in `src/livestatus.js` drops them before the looser comparisons. A list that
   letters its lifts like the trail map ("A • Pralet", "Vinkelheisen (B)") loses the letter only when at least three names
-  and half of the list have one, and a leading "le", "la" or "les" is dropped.
+  and half of the list have one, and a leading "le", "la" or "les" is dropped. The name as written always wins before
+  either is dropped, and two names with different numbers ("Njivice 1", "Njivice 2") never match.
+- **Several entries on one name:** LiftRadar can list different runs under one name (two called La Tossa at Pal
+  Arinsal). When they disagree the state is `unknown` ("Status not clear"), never "partly open". Only named sections
+  ("Upper", "Lower") and our own aliases are joined as "partly open".
 - **Lift types:** LiftRadar gives each lift's type and so does our map. A chairlift, gondola or cable car never takes the
   report of a drag lift or a carpet with the same name, or the other way round (before #1028 a closed gondola could show
   "partly open" because the carpet beside it ran). To check matches, compare LiftRadar's `map_bottom_m` and `map_top_m`

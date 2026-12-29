@@ -198,21 +198,22 @@ export async function cachedLiftRadar(key) {
 
 /**
  * Our mountain's lifts and runs from one or more LiftRadar files (a linked area can have several), in the same shape as
- * normaliseLive. `files` is [{ key, data }], a failed file left out. The resort's own report time decides staleness
- * (36 hours, as for mtnpowder); LiftRadar's "preparation" (being got ready, not running) counts as closed.
+ * normaliseLive. `files` is [{ key, data }], a failed file left out. Each list's own report time decides whether it is
+ * stale and left out (36 hours, as for mtnpowder). Many lists give no report time: for those only the time LiftRadar
+ * read them is known, and `readOnly` tells the app to say so; LiftRadar's "preparation" (being got ready, not running) counts as closed.
  */
 export function normaliseLiftRadar(id, files, now = Date.now()) {
-  const good = files.filter((f) => f.data && Array.isArray(f.data.lifts) && f.data.lifts.length);
+  const good = files.filter((f) => f.data && Array.isArray(f.data.lifts) && f.data.lifts.length
+    && now - Date.parse(f.data.updated_at || f.data.fetched_at) <= STALE_MS);
   if (!good.length) return noLive(id);
-  const times = good.map((f) => Date.parse(f.data.updated_at || f.data.fetched_at)).filter(Number.isFinite);
-  const newest = Math.max(...times, -Infinity);
-  if (!Number.isFinite(newest) || now - newest > STALE_MS) return noLive(id);
+  const readOnly = good.some((f) => !f.data.updated_at);
+  const newest = Math.max(...good.map((f) => Date.parse((readOnly && f.data.fetched_at) || f.data.updated_at)));
   const named = (x) => typeof x?.name === 'string' && x.name.trim();
   const item = (x, area, at) => ({ name: x.name.trim(), area, state: LR_STATE[x.status] || 'unknown', raw: typeof x.status === 'string' ? x.status : null, at });
   const lifts = [], trails = [], credit = [{ name: 'LiftRadar', url: `${LIFTRADAR}/` }];
   for (const { key, data } of good) {
     const area = titleOf(key);   // always named: a linked area may be only partly covered (Méribel without Courchevel)
-    const at = String(data.updated_at || data.fetched_at || '').slice(0, 16) || null;
+    const at = String(data.updated_at || '').slice(0, 16) || null;
     for (const l of data.lifts.filter(named)) lifts.push({ ...item(l, area, at), type: typeof l.type === 'string' ? l.type : null });
     for (const r of (data.slopes || []).filter(named)) trails.push({ ...item(r, area, at), groomed: false });
     const src = httpsUrl(data.source);
@@ -220,7 +221,7 @@ export function normaliseLiftRadar(id, files, now = Date.now()) {
   }
   // a list with no report in it (names from OpenStreetMap, or a resort that has not opened): not "0 of 12 lifts open"
   if (![...lifts, ...trails].some((x) => x.state !== 'unknown')) return noLive(id);
-  return { id, source: 'liftradar', fetchedAt: new Date(now).toISOString(), updatedAt: new Date(newest).toISOString(), local: null, lifts, trails, credit, assumed: false };
+  return { id, source: 'liftradar', fetchedAt: new Date(now).toISOString(), updatedAt: new Date(newest).toISOString(), local: null, ...(readOnly ? { readOnly } : {}), lifts, trails, credit, assumed: false };
 }
 
 async function liftRadarStatus(id, keys, fetchLR, now) {

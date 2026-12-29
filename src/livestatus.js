@@ -41,7 +41,8 @@ export async function loadLiveStatus(id, fetchImpl = globalThis.fetch) {
 // ---------- matching feed names to the map's names
 const NUMBER_WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
 const ROMAN = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6 };
-const LIFT_WORDS = /\s+(express|high speed|detachable|quad|triple|double|six pack|6 pack|eight pack|8 pack|sixer|chairlift|chair|lift|surface lift|tow|rope tow|carpet|magic carpet|conveyor|t bar|platter|poma|gondola|\d+)$/;
+const LIFT_KIND = 'express|high speed|detachable|quad|triple|double|six pack|6 pack|eight pack|8 pack|sixer|chairlift|chair|lift|surface lift|tow|rope tow|carpet|magic carpet|conveyor|t bar|platter|poma|gondola';
+const LIFT_WORDS = new RegExp(`\\s+(?:${LIFT_KIND}|\\d+)$`), LAST_KIND = new RegExp(`\\s+(?:${LIFT_KIND})$`);
 const PART_WORDS = /\b(upper|lower|mid|middle|top|bottom)\b/g;
 
 /** Lower case, no accents or punctuation, "&" as "and", no leading "the"; a French "l'" or "d'" is dropped. */
@@ -102,20 +103,34 @@ const sameType = (x, f) => !LIFT_TYPE[x.kind] || !f.liftType || LIFT_TYPE[x.kind
  *  Creek (Lower)" = "Lower Dry Creek"); the last two join the parts the feed reports apart onto a run the map has whole,
  *  or drop a lift's kind ("Heaven's Gate Quad" = "Heaven's Gate"). */
 export const CLOSE_TIERS = 4;
-function keys(name, kind) {
-  const p0 = plainName(name), bare = prefixless(p0), p = kind === 'lift' ? bare.replace(ARTICLE, '') : bare, byWord = p.split(' ').sort().join(' ');
+function keys(name, kind, article = true) {
+  const p0 = plainName(name), bare = prefixless(p0), p = article ? bare : bare.replace(ARTICLE, ''), byWord = p.split(' ').sort().join(' ');
   const core = kind === 'lift' ? liftCore(p) : partCore(p);
   return [p0, compact(p), compact(byWord), compact(generic(byWord)), compact(core), compact(generic(core))];
 }
 
-/** False when both names end in a number and it is not the same one: the loose comparisons drop it, but "Njivice 2" is not "Njivice 1". */
-const endNumber = (s) => /\d+$/.exec(compact(prefixless(plainName(s))))?.[0];
-const sameNumber = (a, b) => { const x = endNumber(a), y = endNumber(b); return !x || !y || +x === +y; };
+/** The number a name ends in, before its kind ("Njivice 1 lift"), and the one a list puts in front ("2 Sonnenbahn", "F1 Ost"; not the seats in "8 EUB Gsoll" or the ropes in "3S Bahn"). */
+function endNumber(name) {
+  let s = prefixless(plainName(name));
+  for (let prev = null; prev !== s;) { prev = s; s = s.replace(LAST_KIND, ''); }
+  return /\d+$/.exec(compact(s))?.[0];
+}
+const listNumber = (name) => /^[a-z]?(\d+)[a-rt-z]? (?!(?:er|eub|sbk?|sl|kld|sld|cld|cd|clf) )/.exec(plainName(name))?.[1];
+/** False when both names have such a number and it is not the same one: the comparisons drop it, but "Njivice 2" is not "Njivice 1". */
+const sameNumber = (a, b) => [endNumber, listNumber].every((n) => { const x = n(a), y = n(b); return !x || !y || +x === +y; });
 
-/** When several feed entries land on one map item (a run the feed reports in parts): one state for it. */
-function combine(items) {
+/**
+ * When several feed entries land on one map item (a run the feed reports in parts): one state for it. LiftRadar lists
+ * different runs under one name (two called La Tossa at Pal Arinsal): when those disagree, nobody can say which is ours,
+ * so the status is not clear. Only named parts ("Lower", "Upper", "1", "2") or our own aliases are joined there.
+ */
+function combine(items, listed) {
   const states = new Set(items.map((x) => x.state));
   if (states.size === 1) return items[0];
+  if (listed) {
+    const parts = items.every((x) => x.alias || x.tier >= CLOSE_TIERS) && new Set(items.map((x) => plainName(x.name))).size === items.length;
+    if (!parts) return { ...items[0], name: [...new Set(items.map((x) => x.name))].join(', '), state: 'unknown', groomed: false, parts: items };
+  }
   const anyRunning = items.some((x) => RUNNING.has(x.state));
   const state = anyRunning ? 'partial' : items.every((x) => SHUT.has(x.state)) ? 'closed' : items[0].state;
   return { ...items[0], name: items.map((x) => x.name).join(', '), state, groomed: items.some((x) => x.groomed), parts: items };
@@ -132,43 +147,47 @@ export function matchLive(resort, status, aliases = LIVE_ALIASES) {
   const alias = aliases[resort.id] || {};
   for (const [kind, list, feed] of [['lift', resort.lifts, status.lifts], ['trail', resort.trails, status.trails]]) {
     const items = list.filter((x) => x.name && !x.hide);
-    const ours = kind === 'lift' ? letterless(items.map((x) => x.name)) : String;
-    const theirs = kind === 'lift' ? letterless(feed.map((x) => x.name)) : String;
-    const tiers = [0, 1, 2, 3, 4, 5].map((i) => {
-      const m = new Map();
-      for (const x of items) { const k = keys(ours(x.name), kind)[i]; if (k) (m.get(k) || m.set(k, new Set()).get(k)).add(x.name); }
-      return m;
-    });
+    const lift = kind === 'lift';
+    const ours = lift ? letterless(items.map((x) => x.name)) : String;
+    const theirs = lift ? letterless(feed.map((x) => x.name)) : String;
+    // each name as it is written first, then (lifts only) without its letter and article; the loose comparisons last
+    const steps = [0, 1, 2, 3, 4, 5].flatMap((tier) => (lift ? [0, 1] : [0]).map((bare) => ({ tier, bare, rank: tier >= CLOSE_TIERS ? 2 : bare }))).sort((a, b) => a.rank - b.rank);
+    const bothKeys = (name, bareName) => [keys(name, kind), lift ? keys(bareName(name), kind, false) : null];
+    const maps = steps.map(() => new Map());
+    for (const x of items) {
+      const ks = bothKeys(x.name, ours);
+      steps.forEach(({ tier, bare }, i) => { const k = ks[bare][tier], m = maps[i]; if (k) (m.get(k) || m.set(k, new Set()).get(k)).add(x.name); });
+    }
     // names that differ only in spelling ("Alarm Clock", "Alarm CLock") count as one
     const one = (names) => new Set([...names].map((n) => compact(plainName(n)))).size === 1;
-    const byName = new Map(), tierOf = new Map();
-    const put = (name, f, tier) => {
-      // a looser match never joins a map name that already has a closer one ("North Star" beside "Lower North Star")
-      const was = tierOf.get(name);
-      if (was != null && (was < CLOSE_TIERS) !== (tier < CLOSE_TIERS)) { if (tier >= CLOSE_TIERS) return; byName.set(name, []); }
-      tierOf.set(name, Math.min(was ?? tier, tier));
-      (byName.get(name) || byName.set(name, []).get(name)).push(f);
+    const byName = new Map(), rankOf = new Map();
+    const put = (name, f, rank) => {
+      // a looser match never joins a map name that already has a closer one ("North Star" beside "Lower North Star", "La Croix" beside "Les Croix")
+      const was = rankOf.get(name);
+      if (was != null && was < rank) return;
+      if (was == null || was > rank) byName.set(name, []);
+      rankOf.set(name, rank);
+      byName.get(name).push(f);
     };
     for (const listed of feed) {
       // only a list that gives the types (LiftRadar) is checked by type
       const f = listed.type ? { ...listed, liftType: typeOf(listed) } : listed;
-      let names = null, tier = -1;
       const named = [alias[f.name] ?? []].flat().filter((n) => items.some((x) => x.name === n));
-      if (named.length) { names = named; tier = 0; }
-      else {
-        const ks = keys(theirs(f.name), kind);
-        const fits = (n, i) => (i < CLOSE_TIERS || kind !== 'lift' || sameNumber(ours(n), theirs(f.name))) && items.some((x) => x.name === n && sameType(x, f));
-        for (let i = 0; i < ks.length && !names; i++) {
-          const hit = [...tiers[i].get(ks[i]) || []].filter((n) => fits(n, i));
-          if (hit.length && one(hit)) { names = hit; tier = i; }
+      let names = named.length ? named : null, step = { tier: 0, rank: 0 };
+      if (!names) {
+        const ks = bothKeys(f.name, theirs);
+        const fits = (n, tier) => (!lift || tier === 0 || sameNumber(n, f.name)) && items.some((x) => x.name === n && sameType(x, f));
+        for (let i = 0; i < steps.length && !names; i++) {
+          const hit = [...maps[i].get(ks[steps[i].bare][steps[i].tier]) || []].filter((n) => fits(n, steps[i].tier));
+          if (hit.length && one(hit)) { names = hit; step = steps[i]; }
         }
       }
       if (!names) { out.unmatched.push(f.name); continue; }
-      for (const name of names) put(name, { ...f, tier }, tier);
+      for (const name of names) put(name, { ...f, tier: step.tier, ...(named.length ? { alias: true } : {}) }, step.rank);
     }
     for (const x of items) {
       const own = (byName.get(x.name) || []).filter((f) => sameType(x, f));
-      if (own.length) out[kind].set(x.id, combine(own));
+      if (own.length) out[kind].set(x.id, combine(own, status.source === 'liftradar'));
     }
   }
   return out;
@@ -182,9 +201,9 @@ export function shutIds(match) {
   return ids;
 }
 
-/** "12 of 18 lifts open": open, partly open and ski-school-only count as open. */
+/** "12 of 18 lifts open": open, partly open and ski-school-only count as open; one with no clear status is not counted at all. */
 export function counts(status) {
-  const n = (list) => ({ open: list.filter((x) => RUNNING.has(x.state)).length, all: list.length });
+  const n = (list) => ({ open: list.filter((x) => RUNNING.has(x.state)).length, all: list.filter((x) => x.state !== 'unknown').length });
   return { lifts: n(status.lifts || []), trails: n(status.trails || []) };
 }
 

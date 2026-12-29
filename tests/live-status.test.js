@@ -305,4 +305,63 @@ describe('European list names, more mountains (#1028)', () => {
     expect(got.Barneheis).toBe('L. Barneheisen');
     expect(got.Barneheisen).toBeUndefined();
   });
+
+  it('an exact name wins before letters and articles are dropped', () => {
+    // three lifts called Ost: without their letters nothing tells them apart
+    expect(match(['F1 Ost', 'F2 Ost', 'F3 Ost', 'Mitte'], ['F1 Ost', 'F2 Ost', 'F3 Ost', 'A1 Mitte'])).toMatchObject({
+      got: { 'F1 Ost': 'F1 Ost', 'F2 Ost': 'F2 Ost', 'F3 Ost': 'F3 Ost', Mitte: 'A1 Mitte' }, unmatched: [],
+    });
+    expect(match(['La Croix'], [['Les Croix', null, 'open'], ['La Croix', null, 'closed']])).toMatchObject({ got: { 'La Croix': 'La Croix' }, states: [[0, 'closed']] });
+    expect(match(['La Croix', 'Les Croix'], [['Les Croix', null, 'open'], ['La Croix', null, 'closed']]).states).toEqual([[0, 'closed'], [1, 'open']]);
+  });
+
+  it('two different numbers never match, before the type word or in front of the name; seats and ropes are not such a number', () => {
+    expect(match(['Njivice 2'], ['Njivice 1 lift']).unmatched).toEqual(['Njivice 1 lift']);
+    expect(match(['2 Sonnenbahn'], ['1 Sonnenbahn']).unmatched).toEqual(['1 Sonnenbahn']);
+    expect(match(['Njivice 1', 'Sonnenbahn', '3S Bahn', '8 EUB Gsoll'], ['Njivice 1 lift', '1 Sonnenbahn', 'D9 3S-Bahn', '4 SB Gsoll']).unmatched).toEqual([]);
+  });
+
+  describe('several entries of a LiftRadar list on one name', () => {
+    const run = (name, listed, source = 'liftradar') => matchLive({ id: 'eu', lifts: [], trails: [{ id: 0, name }] },
+      { id: 'eu', source, assumed: false, lifts: [], trails: listed.map(([n, state]) => ({ name: n, state, groomed: false })) }).trail.get(0);
+
+    it('two different runs with one name that disagree: not clear, never “partly open”', () => {
+      // Pal Arinsal: our La Tossa (1928 to 2183 m) is closed, the other one, higher up, is open
+      const e = run('la Tossa', [['La Tossa', 'closed'], ['La Tossa', 'open']]);
+      expect(e).toMatchObject({ state: 'unknown', name: 'La Tossa' });
+      expect(shutIds({ trail: new Map([[0, e]]), lift: new Map() }).size).toBe(0);
+      expect(run('Skivei', [['70. Skivei', 'closed'], ['71. Skivei', 'open']]).state).toBe('unknown');
+      expect(run('la Tossa', [['La Tossa', 'closed'], ['La Tossa', 'closed']]).state).toBe('closed');
+    });
+
+    it('named sections, and the resort’s own feed, stay “partly open”', () => {
+      expect(run('Skyline', [['Upper Skyline', 'open'], ['Lower Skyline', 'closed']]).state).toBe('partial');
+      expect(run('la Tossa', [['La Tossa', 'closed'], ['La Tossa', 'open']], 'mtnpowder').state).toBe('partial');
+    });
+  });
+
+  describe('the time and the counts of a LiftRadar list', () => {
+    const at = Date.parse('2026-12-29T18:00:00Z'), hours = (n) => new Date(at - n * 3600e3).toISOString();
+    const list = (key, updated, lifts, slopes = []) => ({ key, data: { updated_at: updated, fetched_at: hours(1), lifts, slopes } });
+    const open = [{ name: 'A', status: 'open' }];
+
+    it('no report time: the time LiftRadar read it, marked as such', () => {
+      expect(normaliseLiftRadar('x', [list('ch/a', null, open)], at)).toMatchObject({ readOnly: true, updatedAt: hours(1), assumed: false, lifts: [{ at: null }] });
+      const timed = normaliseLiftRadar('x', [list('ch/a', hours(5), open)], at);
+      expect(timed.updatedAt).toBe(hours(5));
+      expect(timed.readOnly).toBeUndefined();
+    });
+
+    it('a list older than 36 hours is left out, also beside a fresh one', () => {
+      const s = normaliseLiftRadar('x', [list('ch/arosa', hours(14 * 24), [{ name: 'Old', status: 'open' }]), list('ch/lenzerheide', hours(2), open)], at);
+      expect(s.lifts.map((l) => l.name)).toEqual(['A']);
+      expect(s.credit).toHaveLength(1);
+      expect(normaliseLiftRadar('x', [list('ch/arosa', hours(37), open)], at).assumed).toBe(true);
+    });
+
+    it('lifts with no report are not counted as closed', () => {
+      const s = normaliseLiftRadar('x', [list('ro/x', hours(1), [{ name: 'A', status: 'unknown' }, { name: 'B' }], [{ name: 'R', status: 'open' }, { name: 'S', status: 'closed' }, { name: 'T' }])], at);
+      expect(counts(s)).toEqual({ lifts: { open: 0, all: 0 }, trails: { open: 1, all: 2 } });
+    });
+  });
 });

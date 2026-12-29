@@ -213,5 +213,5 @@ a real phone.
 - Loaded when a mountain opens and again when the app comes back to the front, at most every 5 minutes; a failed
   reload keeps what is shown. Source, matching and states: "Live lift and run status" in `docs/FORECAST_SOURCES.md`.
 - European mountains get the same screen from LiftRadar (274 on 2026-12-29): the time is the report's in the
-  mountain's time zone, each lift and run names its LiftRadar resort, and the note under the list says it is read a few
+  mountain's time zone, or "Read by LiftRadar at …" when the list gives none (string 3380), each lift and run names its LiftRadar resort, and the note under the list says it is read a few
   times a day and links LiftRadar and the resort's source (string 2747).
