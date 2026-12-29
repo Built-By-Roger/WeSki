@@ -17,8 +17,8 @@ gradle = app / "build.gradle"
 text = gradle.read_text()
 text, n = re.subn(r"versionCode \d+", f"versionCode {code}", text)
 assert n == 1, "versionCode not found in app/build.gradle"
-# The same version name as the iPhone app (CFBundleShortVersionString in configure.py): raise both together.
-VERSION_NAME = "1.2.3"
+# The same version name as the iPhone app: both come from the release tag (tools/release_version.mjs, #1029).
+VERSION_NAME = os.environ["APP_VERSION"]
 text, n = re.subn(r'versionName "[^"]*"', f'versionName "{VERSION_NAME}"', text)
 assert n == 1, "versionName not found in app/build.gradle"
 assert text.count("minifyEnabled true") == 1, "release minifyEnabled not found in app/build.gradle"
