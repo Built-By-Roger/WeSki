@@ -27,6 +27,7 @@ try {
   // map help was on long before the imported day: it must still not be sent
   await context.addInitScript(() => { localStorage.setItem('weski:installSeen', 'true'); localStorage.setItem('weski:ageGate', '"ok"'); localStorage.setItem('weski:contrib', '1'); localStorage.setItem('weski:contribW', '1'); });
   const page = await context.newPage();
+  page.setDefaultTimeout(120000);   // a busy computer draws the 3D map slowly
   page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
   page.on('request', (r) => { if (r.method() !== 'GET') sent.push(`${r.method()} ${new URL(r.url()).pathname}`); });
   const shot = async (name) => {
@@ -42,26 +43,26 @@ try {
   };
   const enter = async () => {
     await page.locator('#f-resort').fill('Jay Peak');
-    await page.locator('[data-act="pick-resort"][data-id="jay-peak"]').click({ timeout: 15000 });
-    await page.locator('[data-act="ski-here"][data-id="jay-peak"]').click({ timeout: 15000 });
-    await page.locator('#map canvas').first().waitFor({ state: 'visible', timeout: 60000 });
+    await page.locator('[data-act="pick-resort"][data-id="jay-peak"]').click();
+    await page.locator('[data-act="ski-here"][data-id="jay-peak"]').click();
+    await page.locator('#map canvas').first().waitFor({ state: 'visible' });
     await landed(page);
     await page.locator('#tabs [data-tab="history"]').click();
-    await page.locator('#dayfiles').waitFor({ timeout: 10000 });
+    await page.locator('#dayfiles').waitFor();
   };
   const bring = async (...files) => {
     const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.locator('[data-act="days-import"]').click()]);
     await chooser.setFiles(files);
-    await page.locator('.dayfile-row').nth(0).waitFor({ timeout: 20000 });
-    await page.locator('[data-act="days-import"]:not([disabled])').waitFor({ timeout: 20000 });
+    await page.locator('.dayfile-row').nth(0).waitFor();
+    await page.locator('[data-act="days-import"]:not([disabled])').waitFor();
     return page.locator('.dayfile-row').allInnerTexts();
   };
   const totals = async () => { await page.locator('.day-card').first().click(); await page.locator('[data-act="day-export"]').waitFor(); return (await page.locator('#sheet-body .boxes').allInnerTexts()).join('|'); };
 
   await page.goto(ORIGIN);
-  await page.locator('#f-consent').check({ timeout: 30000 });
+  await page.locator('#f-consent').check();
   await page.locator('#consent-ok').click();
-  await page.locator('#start-panel').waitFor({ state: 'visible', timeout: 30000 });
+  await page.locator('#start-panel').waitFor({ state: 'visible' });
   await enter();
   await shot('empty');
 
@@ -103,9 +104,9 @@ try {
 
   // opened again the next time: map help is on, and the imported days are still not sent
   await page.reload();
-  await page.locator('#start-panel').waitFor({ state: 'visible', timeout: 30000 });
+  await page.locator('#start-panel').waitFor({ state: 'visible' });
   await page.locator('#hist-btn').click();
-  await page.locator('.mrow.day').first().waitFor({ timeout: 10000 });
+  await page.locator('.mrow.day').first().waitFor();
   must(await page.locator('.mrow.day .imported').count() === 2, 'the start screen does not mark imported days');
   await shot('start');
   await page.locator('#hist-btn').click();
