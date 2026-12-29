@@ -1,6 +1,6 @@
 // The landscape's pure parts: the ground's patterns, the shape of the land, and the thick forest close to the camera.
 import { describe, it, expect, vi } from 'vitest';
-import { TILE, noiseTile, crownTile, rockTile, reliefMap } from '../src/landscape.js';
+import { TILE, noiseTile, crownTile, rockTile, reliefMap, softwareGpu } from '../src/landscape.js';
 import { cellTrees, NearForest, CELL, SIDE, PER_CELL, CLEAR } from '../src/nearforest.js';
 import { prepInput, prepTerrain, prepBuffers, groundFields } from '../src/terrainprep.js';
 import { SkiMap } from '../src/map.js';
@@ -185,4 +185,19 @@ it('people, pins and flags on show are kept clear, hidden ones are not', () => {
   const m = Object.assign(Object.create(SkiMap.prototype), { local: (x, z) => [x, -z], meObj: at(1, -1), pinObj: at(2, -2, false), navPinObj: at(3, -3), meetObj: at(4, -4), playObj: at(5, -5, false),
     friends: new Map([['a', { obj: at(6, -6) }], ['b', { obj: at(7, -7, false) }]]), cars: new Map([['c', at(8, -8)]]) });
   expect(m.inView()).toEqual([[1, 1], [3, 3], [4, 4], [6, 6], [8, 8]]);
+});
+
+describe('no graphics chip', () => {
+  const gl = (name, ext = { UNMASKED_RENDERER_WEBGL: 37446 }) => ({ RENDERER: 7937, getExtension: () => ext, getParameter: (k) => (k === (ext ? 37446 : 7937) ? name : 'WebKit WebGL') });
+  it.each(['ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)', 'llvmpipe (LLVM 15.0.7, 256 bits)', 'Apple Software Renderer',
+    'ANGLE (Microsoft, Microsoft Basic Render Driver Direct3D11 vs_5_0 ps_5_0, D3D11)'])('%s: plain', (name) => {
+    expect(softwareGpu(gl(name))).toBe(true);
+    expect(softwareGpu(gl(name, null))).toBe(true);      // told without the extension
+  });
+  it.each(['Apple GPU', 'ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)', 'Adreno (TM) 740', 'Mali-G715', 'ANGLE (Intel, Intel(R) UHD Graphics 620 Direct3D11 vs_5_0 ps_5_0, D3D11)'])('%s: the landscape', (name) => expect(softwareGpu(gl(name))).toBe(false));
+  it('a hidden name counts as a chip', () => {
+    expect(softwareGpu(gl('WebKit WebGL', null))).toBe(false);
+    expect(softwareGpu(gl(null))).toBe(false);
+    expect(softwareGpu({ getExtension: () => { throw new Error('refused'); } })).toBe(false);
+  });
 });

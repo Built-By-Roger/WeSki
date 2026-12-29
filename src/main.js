@@ -14,7 +14,7 @@ import { loadLiveStatus, matchLive, shutIds, counts as liveCounts, STATE_LABEL, 
 import { getOff, Guide, Speaker } from './voice.js';
 import { Tracker, LiftSense, computeStats, smoothSpeed, ST } from './tracker.js';
 import { MotionLock } from './motionlock.js';
-import { TEST_TOOLS, savedTestMode, savedSimFree } from './testtools.js';
+import { TEST_TOOLS, savedTestMode, savedSimFree, savedFullLandscape } from './testtools.js';
 import { esc, hexColor, groupCode } from './safetext.js';
 import { avatarSvg } from './riderpic.js';
 import { stepColor, stepLevel, overWarning, wayOnWarning, noWayOnWarning, walkNote } from './routesteps.js';
@@ -368,7 +368,7 @@ function initMap(id) {
     // built a step at a time, a frame drawn between steps, so the globe and clouds never freeze (SkiMap.create)
     const geo = new Geo(resort, heights);
     const map = await SkiMap.create($('#map'), resort, geo, sur ? new Uint16Array(sur) : null, canopy,
-      { prep, antialias: smoothEdges(), landscape: S.landscape, landcover, cancelled: () => mapBuild !== build, paused: !!globe });
+      { prep, antialias: smoothEdges(), landscape: S.landscape, fullLandscape: savedFullLandscape(prefs), landcover, cancelled: () => mapBuild !== build, paused: !!globe });
     if (!map) return;
     const q0 = S.map?.q || 0;   // keep the quality step the phone settled on at the last resort
     if (S.map) {                              // leaving the previous mountain

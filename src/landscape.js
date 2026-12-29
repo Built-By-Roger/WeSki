@@ -101,6 +101,17 @@ export function rockTile() {
   return out;
 }
 
+/**
+ * Is this drawing surface worked out by the processor, with no graphics chip (SwiftShader, llvmpipe, Microsoft Basic
+ * Render)? The landscape is far too much for that. A browser that hides the name counts as having a chip.
+ */
+export function softwareGpu(gl) {
+  try {
+    const ext = gl.getExtension('WEBGL_debug_renderer_info');
+    return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || ''));
+  } catch { return false; }
+}
+
 /** The three patterns the ground is painted with. */
 export function patterns() { return { noise: noiseTile(), crown: crownTile(), rock: rockTile() }; }
 

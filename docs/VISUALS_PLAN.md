@@ -183,6 +183,9 @@ Rules it keeps:
 - **Plain once, plain for that mountain** (`keepPlain`): when the automatic quality has dropped to the plain ground, trees and
   sharpness may come back but the ground does not, so the mountain never changes its look back and forth. Battery saver
   gives it back when it ends.
+- **Plain without a graphics chip** (`softwareGpu`: SwiftShader, llvmpipe and the like), as in GitHub's browser tests. Only
+  `tests/smoke/smoke.mjs` asks for the full landscape there (`weski:fullLandscape`, test builds only) and checks that its
+  shaders compiled.
 - **It can be switched off:** "Real landscape" in More, from the next mountain opened. The patterns are then left out of the
   shader altogether. The same happens by itself when a phone's graphics chip refuses the shader (`shaderFailed`).
 

@@ -25,7 +25,7 @@ import { clearance, nextSeen, fade, stale, HIDE_DEPTH } from './sightline.js';
 import { COLORS, ZONES, fmtAge, DEFAULT_ANTIALIAS } from './mapstyle.js';
 import { slopeTilt, tiltReach } from './slope.js';
 import { NearForest, REACH } from './nearforest.js';
-import { LANDSCAPE_GLSL, TILE, patterns } from './landscape.js';
+import { LANDSCAPE_GLSL, TILE, patterns, softwareGpu } from './landscape.js';
 // the app's other screens take these from ./mapstyle.js, so they need not load this file (and three.js) to start
 export { COLORS, ZONES, fmtAge };
 
@@ -144,7 +144,8 @@ export class SkiMap {
   /**
    * opts.prep: the result of SkiMap.prepare (worked out here when missing); opts.antialias: smooth edges (default:
    * on, except on screens sharper than 2.5x, where jagged edges are hard to see and smoothing costs the most);
-   * opts.landscape: false for the plain ground ("Real landscape" in More; prepare() takes it too).
+   * opts.landscape: false for the plain ground ("Real landscape" in More; prepare() takes it too); without a graphics chip the
+   * ground is plain as well, unless opts.fullLandscape (the browser test of the map).
    */
   constructor(container, resort, geo, surroundH = null, canopy = null, opts = {}) {
     this.surroundH = surroundH;
@@ -178,6 +179,7 @@ export class SkiMap {
 
     this.antialias = opts.antialias ?? SkiMap.defaultAntialias();
     this.renderer = new THREE.WebGLRenderer({ antialias: this.antialias, powerPreference: 'high-performance', stencil: true });
+    if (!opts.fullLandscape && softwareGpu(this.renderer.getContext())) this.landscape = false;
     this.renderer.debug.onShaderError = (gl, program, vs, fs) => this.shaderFailed(gl, vs, fs);
     try {
       this.overlay = document.createElement('canvas');
