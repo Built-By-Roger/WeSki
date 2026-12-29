@@ -19,7 +19,7 @@ import { scheme, cls, runColor, runSym, runName } from './rating.js';
 import { outlineClasses } from './outlines.js';
 import { prepInput, prepTerrain, runRadius, shownAreas, chunkSurface, skirtLayout, pieceIndex, pickLevel, movingPr } from './terrainprep.js';
 import { simplifyRun, simplifyPath3 } from './simplify.js';
-import { shadowMap } from './maplayers.js';
+import { heightGrid, shadowMap } from './maplayers.js';
 import { borderLoop, borderOffsets, borderPlace, coarseAt, holeBox, surroundZ, seamStrip, smoothstep, FEATHER } from './seam.js';
 import { clearance, nextSeen, fade, stale, HIDE_DEPTH } from './sightline.js';
 import { COLORS, ZONES, fmtAge, DEFAULT_ANTIALIAS } from './mapstyle.js';
@@ -511,9 +511,14 @@ export class SkiMap {
     if (l?.sun) {
       const { alt, az } = l.sun, n = 160;
       U.uOvSun.value.set(Math.sin(az) * Math.cos(alt), Math.sin(alt), -Math.cos(az) * Math.cos(alt));
-      const old = U.uOvShade.value, tex = new THREE.DataTexture(shadowMap((x, y) => this.geo.elev(x, y), this.geo.W, this.geo.H, l.sun, n), n, n, THREE.RedFormat, THREE.UnsignedByteType);
-      tex.internalFormat = 'R8'; tex.minFilter = tex.magFilter = THREE.LinearFilter; tex.unpackAlignment = 1; tex.needsUpdate = true;
-      U.uOvShade.value = tex; old.dispose();
+      // the heights are read once, and the same small picture is filled again: the sun can move many times a second
+      this.shadeHeights ||= heightGrid((x, y) => this.geo.elev(x, y), this.geo.W, this.geo.H, n);
+      const shade = shadowMap(this.shadeHeights, this.geo.W, this.geo.H, l.sun, n), old = U.uOvShade.value;
+      if (old.image.width === n) { old.image.data.set(shade); old.needsUpdate = true; } else {
+        const tex = new THREE.DataTexture(shade, n, n, THREE.RedFormat, THREE.UnsignedByteType);
+        tex.internalFormat = 'R8'; tex.minFilter = tex.magFilter = THREE.LinearFilter; tex.unpackAlignment = 1; tex.needsUpdate = true;
+        U.uOvShade.value = tex; old.dispose();
+      }
     }
     if (this.trees) this.trees.visible = this.treesShown();
     this.needsRender = true;

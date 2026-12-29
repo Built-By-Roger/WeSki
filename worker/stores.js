@@ -660,6 +660,8 @@ export class Accounts extends DurableObject {
     return entitlement(own, crewOf, acc.trial_until);
   }
 
+  async signedIn(session) { return !!(await this.accountFor(session)); }
+
   async hasPass(session) {
     const me = await this.me(session);
     return !!me?.pass.active;

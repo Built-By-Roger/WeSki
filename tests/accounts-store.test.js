@@ -722,7 +722,7 @@ describe('renewal reminders (#118)', () => {
     expect(await sendRenewalReminders(a, env, send, 'https://x.test', Date.now(), 0)).toBe(1);
     expect(sent[0].to).toBe('ski@example.com');
     expect(sent[0].mail.text).toContain(PLANS.season.name);
-    expect(sent[0].mail.text).toContain('$24.99 plus any applicable tax');
+    expect(sent[0].mail.text).toContain(`$${PLANS.season.price} plus any applicable tax`);
     expect(sent[0].mail.text).toContain(new Date(Date.now() + 7 * D).toISOString().slice(0, 10));
     expect(sent[0].mail.text).toContain(`cancel by ${new Date(Date.now() + 6 * D).toISOString().slice(0, 10)}`);
     expect(sent[0].mail.text).toContain('If you do nothing, the pass simply carries on.');
@@ -791,7 +791,7 @@ describe('renewal reminders (#118)', () => {
     expect(r).toMatchObject({ amount: 1999, currency: 'EUR' });
     const mail = renewalEmail('season', Date.now() + 7 * D, 'https://x.test', r);
     expect(mail.text).toContain('€19.99 plus any applicable tax will be charged');
-    expect(renewalEmail('season', Date.now() + 7 * D, 'https://x.test').text).toContain('$24.99 plus any applicable tax will be charged');
+    expect(renewalEmail('season', Date.now() + 7 * D, 'https://x.test').text).toContain(`$${PLANS.season.price} plus any applicable tax will be charged`);
   });
   const charge = (extra, unit) => purchaseFromEvent(event(null, { ...extra, items: [{ quantity: extra.quantity ?? 1, price: { id: 'pri_s', unit_price: { amount: '1999', currency_code: 'EUR', ...unit }, ...extra.price } }] }), { pri_s: 'season' });
   it('multiplies by quantity, and counts decimals per currency (JPY has none, KWD has three)', () => {
@@ -807,7 +807,7 @@ describe('renewal reminders (#118)', () => {
     expect(charge({ currency_code: 'USD' })).toMatchObject(none);
     expect(charge({ discount: { id: 'dsc_1' } })).toMatchObject(none);
     expect(charge({ price: { unit_price_overrides: [{ country_codes: ['DE'], unit_price: { amount: '1', currency_code: 'EUR' } }] } })).toMatchObject(none);
-    expect(renewalEmail('season', Date.now() + 7 * D, 'x', none).text).toContain('$24.99 plus any applicable tax');
+    expect(renewalEmail('season', Date.now() + 7 * D, 'x', none).text).toContain(`$${PLANS.season.price} plus any applicable tax`);
   });
   it('prefers the recurring totals when Paddle sends them, less any discount', () => {
     const ev = event(null, { recurring_transaction_details: { totals: { subtotal: '2000', discount: '500', currency_code: 'EUR' } } });

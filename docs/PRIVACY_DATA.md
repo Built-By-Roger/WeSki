@@ -219,14 +219,14 @@ when the phone is offline) and lost WebGL drawing on the map or globe (`webglcon
   `docs/STORE_RELEASE.md` and `ios-beta/PrivacyInfo.xcprivacy`. There is no switch and no age question for error
   notes: they are sent from every phone, including one that never signed in or joined a group.
 
-## Offline maps and locked days (on the phone only, 2026-11-23)
+## Offline maps and saved days (on the phone only, 2026-11-23)
 
 Three small lists in the phone's settings, never sent: `openedMaps` {mountain id: local date it was opened today},
 `recentMaps` {mountain id: time it was last opened} and `offlineMaps` {mountain id: {at, bytes}} for downloads. With a
 pass, the downloads and the five mountains opened last stay on the phone and other saved maps are deleted at start-up
 (#319). Without a pass, map files of mountains opened on an earlier day
 are deleted from the phone's `weski-map` cache at the next start-up with a server answer. Saved ski days are never
-deleted for lack of a pass: earlier days are only shown locked (`historyView` in `src/passrules.js`).
+deleted for lack of a pass, and since 2026-12-29 every one opens without a pass.
 `public/legal/privacy.html` ("What stays only on your phone") says the same.
 
 ## Phone sensors and the battery flag (#552, 2026-12-17)

@@ -152,8 +152,9 @@ try {
   await tab(anna, 'group');
   await anna.locator('#f-name').fill('Anna');
   await anna.locator('#sheet [data-act="create-group"]').click();
-  await expectUpsell(anna, 'Create your own group');
-  await expectStatus(anna, 'creating a group without a pass', 402, '/api/groups', 'POST');
+  // free, but from an account (#1012): the pass screen opens at its sign-in
+  await inSheet(anna, 'Creating a group is free, but it needs an account.');
+  await expectStatus(anna, 'creating a group signed out', 401, '/api/groups', 'POST');
 
   step = 'the weather sheet';
   // what server-worker.js answers (-10 C at 1000 m, 10 m/s of wind, 1 cm of snow an hour), in the units on screen

@@ -141,7 +141,8 @@ async function groupOk(request, url, env, resort) {
 const tooManyGroups = (status) => json({ error: 'too_many_groups', message: 'You have made several groups already. Close one, or try again later.' }, status);
 
 async function createGroup(request, env) {
-  if (!(await passOk(request, env))) return json({ error: 'pass_required', message: 'Creating a group needs a pass. Joining a friend\'s group is free.' }, 402);
+  // free, but only from an account (#1012): the limits below and "does the creator have a pass?" are kept per account
+  if (paywallOn(env) && !(await accounts(env).signedIn(session(request)))) return json({ error: 'sign_in', message: 'Creating a group is free, but it needs an account. Sign in first.' }, 401);
   // a family group (#534): only for a signed-in parent who agreed to the current notice; the parent's phone gets the
   // group's parent key, which it must show first to become the group's parent
   const family = (await readJson(request, 500))?.family === true;

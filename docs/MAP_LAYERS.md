@@ -5,8 +5,8 @@ the numbers, the colour scale and the day and hour. The owners approved the idea
 
 | Layer | What it shows | Choose | Free |
 | --- | --- | --- | --- |
-| New snow | cm or inches still to fall that day, by height | day | today |
-| Snow or rain | which of the two falls at each height | day | today |
+| New snow | cm or inches that day, adding up to the chosen time, by height | day, hour | today |
+| Snow or rain | which of the two falls at each height | hour | today |
 | Freezing level | below or above freezing, with a line at the level | hour | today |
 | Temperature | air temperature by height, no wind chill | hour | today |
 | Wind | average wind by height | hour | today |
@@ -21,8 +21,14 @@ the numbers, the colour scale and the day and hour. The owners approved the idea
   ground between them is filled in: evenly for wind, temperature and the amount that falls. Where the summit has snow and
   the base rain, the change is put where the air is about 1 degree C, over 300 m of height. It is not a forecast per run:
   wind drift, valley cold air and lee slopes are not known, and the panel says so.
+- **Time and play.** The slider moves in ten-minute steps, and play runs through the chosen day (an hour in 0.55 s) and starts
+  again until paused; sliding pauses it. The forecast is hourly: what lies between two hours is filled in evenly, and the
+  panel says so. Only the sun is exact at every minute. Real data finer than an hour would be another source (radar every
+  5 to 10 minutes, NOAA's 15-minute HRRR for the next 18 hours, US only).
 - **"Today" is what is still to come**, from the current hour. Another day is the whole local day.
 - **Unknown is never zero.** A day with any unknown hour is not coloured and the panel says why.
+- **Days 8 to 15** exist for new snow only, from the `outlook` of two models (`docs/FORECAST_SOURCES.md`). The panel shows
+  the lowest and the highest, and the colour the middle of the two.
 - **Steepness** comes from the terrain the map is drawn with, so narrow cliffs can look gentler. It is not avalanche
   information, and must never be presented as such.
 - **Sun and shade** uses the sun's place at that hour in the mountain's own time zone. Ridges outside the map are not

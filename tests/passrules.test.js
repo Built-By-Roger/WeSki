@@ -1,12 +1,11 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import {
   FREE_FORECAST_DAYS, localDay, forecastAccess, forecastActionPaid, tasteResort, tasteDates, forecastDayOpen,
-  historyView, dayOpen, canDownload, mountainFiles, mountainOfPath, staleMountains, tidyCache, planChoices,
+  canDownload, mountainFiles, mountainOfPath, staleMountains, tidyCache, planChoices,
 } from '../src/passrules.js';
 import * as acct from '../src/account.js';
 
 const at = (y, m, d, h = 10) => new Date(y, m - 1, d, h).getTime();
-const NOW = at(2027, 2, 14, 15);
 
 describe('the pass on this phone (src/account.js)', () => {
   beforeEach(() => acct.setSimFree(false));
@@ -24,24 +23,27 @@ describe('the pass on this phone (src/account.js)', () => {
   });
 });
 
-describe('Forecast: free taste and paid parts', () => {
-  it('a pass opens everything; without one, one mountain and two days', () => {
+describe('Forecast: free and paid parts (owners, 2026-12-29)', () => {
+  it('a pass opens everything; without one, six days of one mountain at a time', () => {
     expect(forecastAccess(true)).toMatchObject({ full: true, trip: true, calendar: true });
-    expect(forecastAccess(false)).toMatchObject({ full: false, days: 2, mountains: 1, trip: false, calendar: false });
-    expect(FREE_FORECAST_DAYS).toBe(2);
+    expect(forecastAccess(false)).toMatchObject({ full: false, days: 6, mountains: 1, trip: false, calendar: false });
+    expect(FREE_FORECAST_DAYS).toBe(6);
   });
-  it('the taste shows the mountain you are at, else the first on your list', () => {
+  it('any mountain can be chosen, one after another; else the one you are at, else the first on your list', () => {
     const a = { id: 'a' }, b = { id: 'b' };
+    const c = { id: 'c' }, d = { id: 'd' };
+    for (const picked of [c, d, a]) expect(tasteResort(b, [a], picked)).toBe(picked);
+    for (const act of ['fc-choose', 'fc-pick']) expect(forecastActionPaid(act, false, { shown: 3, listed: 2 }), act).toBe(false);
     expect(tasteResort(b, [a])).toBe(b);
     expect(tasteResort(null, [a, b])).toBe(a);
     expect(tasteResort(null, [])).toBe(null);
   });
-  it('the taste covers today and tomorrow only', () => {
-    const dates = ['2027-02-13', '2027-02-14', '2027-02-15', '2027-02-16', '2027-02-17'];
-    expect(tasteDates(dates, '2027-02-14')).toEqual(['2027-02-14', '2027-02-15']);
-    expect(forecastDayOpen(false, dates, '2027-02-15', '2027-02-14')).toBe(true);
-    expect(forecastDayOpen(false, dates, '2027-02-16', '2027-02-14')).toBe(false);
-    expect(forecastDayOpen(true, dates, '2027-02-17', '2027-02-14')).toBe(true);
+  it('the free days are today and the next five', () => {
+    const dates = ['2027-02-13', '2027-02-14', '2027-02-15', '2027-02-16', '2027-02-17', '2027-02-18', '2027-02-19', '2027-02-20', '2027-02-21'];
+    expect(tasteDates(dates, '2027-02-14')).toEqual(dates.slice(1, 7));
+    expect(forecastDayOpen(false, dates, '2027-02-19', '2027-02-14')).toBe(true);
+    expect(forecastDayOpen(false, dates, '2027-02-20', '2027-02-14')).toBe(false);
+    expect(forecastDayOpen(true, dates, '2027-02-21', '2027-02-14')).toBe(true);
   });
   it('trip planner, sorting and a second mountain need a pass; the first mountain does not', () => {
     for (const act of ['fc-trip', 'fc-sort', 'fc-upsell']) expect(forecastActionPaid(act, false, { shown: 1, listed: 1 }), act).toBe(true);
@@ -55,35 +57,8 @@ describe('Forecast: free taste and paid parts', () => {
   });
 });
 
-describe('saved days: locked without a pass, all open with one', () => {
-  const days = [
-    { id: 'today', start: at(2027, 2, 14, 9) },
-    { id: 'yesterday', start: at(2027, 2, 13, 9) },
-    { id: 'december', start: at(2026, 12, 20, 9) },
-  ];
-  it('without a pass, days before today are locked and kept, none dropped', () => {
-    const v = historyView(days, false, NOW);
-    expect(v.open.map((s) => s.id)).toEqual(['today']);
-    expect(v.locked.map((s) => s.id)).toEqual(['yesterday', 'december']);
-    expect(v.open.length + v.locked.length).toBe(days.length);
-    expect(dayOpen(days[1], false, NOW)).toBe(false);
-  });
-  it('a pass opens every day, including days recorded before it was bought', () => {
-    const boughtAt = at(2027, 2, 14, 12);                         // bought today at noon
-    const before = days.filter((s) => s.start < boughtAt);
-    expect(before.length).toBe(3);
-    const v = historyView(days, true, NOW);
-    expect(v.open.map((s) => s.id)).toEqual(['today', 'yesterday', 'december']);
-    expect(v.locked).toEqual([]);
-    for (const s of days) expect(dayOpen(s, true, NOW)).toBe(true);
-  });
-  it('"Simulate free tier" locks them like no pass, and turning it off opens them again', () => {
-    acct.setSimFree(true);
-    expect(historyView(days, acct.hasPass(), NOW).locked.length).toBe(2);
-    acct.setSimFree(false);
-    expect(historyView(days, acct.hasPass(), NOW).locked.length).toBe(0);
-  });
-  it('uses the phone’s own calendar day', () => {
+describe('the calendar day', () => {
+  it('is the phone’s own', () => {
     expect(localDay(at(2027, 2, 14, 0))).toBe('2027-02-14');
     expect(localDay(at(2027, 2, 14, 23))).toBe('2027-02-14');
   });

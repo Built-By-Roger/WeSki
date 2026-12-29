@@ -1,6 +1,7 @@
 import { RESORT_RE } from './evidence.js';
 import { SITES, forecastRows, historyAnswer, pendingRows } from './history.js';
 import { measuredFor, overlay } from './obs/index.js';
+import { outlookFor } from './sources/outlook.js';
 import { geosphereModel, meteoswissSecond, modelSnowFor, modelsFor } from './sources/models.js';
 import { geosphereNwp } from './sources/geosphere-nwp.js';
 import { snowpackFor } from './sources/snodas.js';
@@ -56,6 +57,17 @@ async function closeGate(id, now) {
 export function samePlace(listed, asked) {
   return ['lat', 'lon', 'blat', 'blon', 'tz'].every((k) => listed[k] === asked[k])
     && Math.round(listed.top) === asked.top && Math.round(listed.base) === asked.base;
+}
+
+/**
+ * The request is for the listed place give or take 1 km: the map's own points differ from the Forecast's by a few metres
+ * (0.55 km at most over the 1,346 maps in December 2026). Good enough for the rough outlook, which is worked out for the
+ * listed place, never for what is recorded or scored.
+ */
+export function nearPlace(listed, asked) {
+  const km = (a, b, c, d) => Math.hypot((a - c) * 111.2, (b - d) * 111.2 * Math.cos(a * Math.PI / 180));
+  return listed.tz === asked.tz && km(listed.lat, listed.lon, asked.lat, asked.lon) <= 1 && km(listed.blat, listed.blon, asked.blat, asked.blon) <= 1
+    && Math.abs(listed.top - asked.top) <= 100 && Math.abs(listed.base - asked.base) <= 100;
 }
 
 async function observationsFor(site, now, observe) {
@@ -193,11 +205,12 @@ export async function weatherResponse(url, env, ctx, { forecastFn = forecast, ob
   if (id && env.FORECASTHIST) ctx.waitUntil(capture(env, id, url, result, now, observe, resolve));
   const out = { ...result };
   delete out.hours;
-  const [ensemble, models, snowpack, modelSnow] = id ? await Promise.all([hasEnsemble(id) && env.FORECASTHIST ? ensembleFor(env, id, url, now, resolve) : null, secondModels(env, id, url, result, now, resolve), snowpackOf(env, id, url, now, resolve), modelSnowOf(env, id, url, now, resolve)]) : [null, [], null, null];
+  const [ensemble, models, snowpack, modelSnow, outlook] = id ? await Promise.all([hasEnsemble(id) && env.FORECASTHIST ? ensembleFor(env, id, url, now, resolve) : null, secondModels(env, id, url, result, now, resolve), snowpackOf(env, id, url, now, resolve), modelSnowOf(env, id, url, now, resolve), outlookOf(env, id, url, now, resolve)]) : [null, [], null, null, null];
   if (ensemble) out.ensemble = ensemble;
   if (models.length) out.models = models;
   out.snowpack = snowpack;
   out.modelSnow = modelSnow;
+  if (outlook) out.outlook = outlook;
   return respond(out, 200, FRESH_CACHE);
 }
 
@@ -246,6 +259,17 @@ async function modelSnowOf(env, id, url, now, resolve) {
     return listed && samePlace(listed.place, placeFrom(url)) ? await modelSnowFor(env, listed.id, listed.place.tz, now) : null;
   } catch (e) {
     console.error('model snow failed', { id, message: e.message });
+    return null;
+  }
+}
+
+/** The rough outlook for days 8 to 15 (issue #1014) for a resort on the list asked for its own place, near enough (nearPlace); null otherwise. */
+async function outlookOf(env, id, url, now, resolve) {
+  try {
+    const listed = await resolve(env, id, now);
+    return listed && nearPlace(listed.place, placeFrom(url)) ? await outlookFor(env, listed, now) : null;
+  } catch (e) {
+    console.error('outlook failed', { id, message: e.message });
     return null;
   }
 }

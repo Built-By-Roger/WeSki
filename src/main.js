@@ -55,7 +55,7 @@ import { placeTr } from './placenames.js';
 import { watchClearButtons, syncClear, scan as addClearButtons } from './clearfield.js';
 import * as acct from './account.js';
 import { createSettingSync } from './settingsync.js';
-import { historyView, dayOpen, canDownload, mountainFiles, mountainOfPath, tidyCache, localDay, planChoices, graphRequest } from './passrules.js';
+import { FREE_FORECAST_DAYS, canDownload, mountainFiles, mountainOfPath, tidyCache, localDay, planChoices, graphRequest } from './passrules.js';
 import { say, setBehindInert, escapeAction, pillState, openDialog } from './a11y.js';
 import { FC_SHEETS } from './forecast/sheets.js';
 import { isUprightTablet } from './tablet.js';
@@ -157,7 +157,7 @@ const S = {
 const layersUi = createLayersUi({
   map: () => S.map, place: () => S.place, weather: () => S.wx, refresh: () => refreshWeather(false).catch(() => {}),
   pass: () => acct.hasPass(), upsell: (why) => upsell(why), busy: () => !!(S.nav || S.player), changed: () => {},
-  fmt: { temp: (c) => fmtTemp(c), wind: (ms) => `${fmtWind(ms)} ${imp() ? 'mph' : 'km/h'}`, snow: (cm) => fmtSnow(cm), height: (m) => fmtVert(m), hour: (iso) => hourLabel(iso), day: (iso, i) => dayLabel(iso, i) },
+  fmt: { temp: (c) => fmtTemp(c), wind: (ms) => `${fmtWind(ms)} ${imp() ? 'mph' : 'km/h'}`, snow: (cm) => fmtSnow(cm), height: (m) => fmtVert(m), time: (h, m) => `${h % 12 || 12}:${String(m).padStart(2, '0')}${h < 12 ? 'a' : 'p'}`, day: (iso, i) => dayLabel(iso, i) },
 });
 // badges, comparing totals in a group and the picture of a day (#1015): src/badgesui.js, src/compare.js, src/daypic.js
 const badges = createBadges({
@@ -464,7 +464,7 @@ async function afterProvider(r, mode) {
   await afterPassChange(); renderAcctChip(); renderSheet();
   let plan = S.buyAfter;
   try { plan ||= sessionStorage.getItem('weski:buyAfter'); sessionStorage.removeItem('weski:buyAfter'); } catch { /* private mode */ }
-  if (plan && !r.linkOffer) { S.buyAfter = null; buyPlan(plan); }
+  if (plan && !r.linkOffer) { S.buyAfter = null; buyPlan(plan); } else if (!r.linkOffer) backToGroup();
 }
 
 async function afterPassChange() {
@@ -877,7 +877,7 @@ async function renderDayList(q) {
   const name = (s) => placeById(resortOf(s))?.name || resortOf(s);
   const days = S.allDays.filter((s) => !q || name(s).toLowerCase().includes(q));
   $('#resort-list').innerHTML = days.length
-    ? days.map((s) => `<button class="mrow day${dayOpen(s, acct.hasPass()) ? '' : ' locked'}" data-act="${dayOpen(s, acct.hasPass()) ? 'start-day' : 'day-locked'}" data-id="${esc(s.id)}" data-r="${esc(resortOf(s))}">${thumbPic(placeById(resortOf(s)) || { id: resortOf(s), name: name(s), region: '' })}<span class="grow"><span class="nm"><b>${esc(name(s))}</b></span><small>${fmtDate(s.start)} · ${s.kind === 'group' ? 'Group' : 'Solo'}</small>${dayOpen(s, acct.hasPass()) ? `<small>${+s.stats.runCount} run${s.stats.runCount === 1 ? '' : 's'} · ${fmtVert(s.stats.vert)} · top ${fmtSpeed(s.stats.topSpeed)} ${speedUnit()}</small>` : `<small class="locked-note">${t('Locked: unlock your ski days with a pass')}</small>`}</span><i>${dayOpen(s, acct.hasPass()) ? '›' : ICON.lock}</i></button>`).join('')
+    ? days.map((s) => `<button class="mrow day" data-act="start-day" data-id="${esc(s.id)}" data-r="${esc(resortOf(s))}">${thumbPic(placeById(resortOf(s)) || { id: resortOf(s), name: name(s), region: '' })}<span class="grow"><span class="nm"><b>${esc(name(s))}</b></span><small>${fmtDate(s.start)} · ${s.kind === 'group' ? 'Group' : 'Solo'}</small><small>${+s.stats.runCount} run${s.stats.runCount === 1 ? '' : 's'} · ${fmtVert(s.stats.vert)} · top ${fmtSpeed(s.stats.topSpeed)} ${speedUnit()}</small></span><i>›</i></button>`).join('')
     : `<p class="start-empty">${S.allDays.length ? 'No saved day matches that search.' : 'No saved ski days yet. Start tracking on a mountain and your days will be listed here.'}</p>`;
   if (globe && !$('#start').classList.contains('focus') && !$('#start-panel').classList.contains('hidden')) requestAnimationFrame(() => layoutGlobe(true));
 }
@@ -1903,7 +1903,6 @@ function familyNotice() {
 
 /** Record the parent's consent (signed in with their own email), then start the family group with this phone as parent. */
 async function startFamilyGroup(btn) {
-  if (!acct.hasPass()) { hideModal(); upsell('group'); return; }
   const r = await acct.familyConsent(FAMILY_NOTICE_V).catch(() => ({ ok: false }));
   if (!r.ok) {
     btn.disabled = false;
@@ -1915,7 +1914,7 @@ async function startFamilyGroup(btn) {
     hideModal(); S.familyOn = false;
     await joinGroup(code, true, false, false, { pk });
     openSheet('group');
-  } catch (err) { btn.disabled = false; if (err.pass) { hideModal(); upsell('group'); } else toast(t(err.message)); }
+  } catch (err) { btn.disabled = false; if (err.signIn) { hideModal(); askAccount(); } else toast(t(err.message)); }
 }
 
 /** The child code on the parent's phone: a QR code for the child's phone camera, and the same code to type. */
@@ -2615,7 +2614,7 @@ function openSheet(name, arg, back = false) {
 function closeSheet() {
   if (isForecastSheet(S.sheet)) fcUi?.onClose();
   $('#sheet').classList.remove('over-start');
-  S.buyAfter = null;
+  S.buyAfter = null; S.groupAfter = false;
   S.sheet = null; S.tab = 'map'; S.sheetBack = [];
   const a = document.activeElement, inside = !a || a === document.body || !a.isConnected || $('#sheet').contains(a);
   $('#sheet').classList.add('hidden');
@@ -2796,7 +2795,7 @@ function sheetGroup() {
     return ['Group', `<p class="note" style="text-align:center">Your location is shared with the group as soon as you create or join it. You can pause it any time.</p>
       <div class="card"><h4>Create a private group</h4><p class="sub">Up to 20 people. Share the code with friends; everyone in the group sees where the others are.</p>
         <div class="rowf" style="margin:4px 0 10px"><div class="grow"><b>${t('This group includes a child under 13')}</b><div class="sub">${t('Only you will see your child. You let in everyone else who joins.')}</div></div><label class="switch"><input type="checkbox" id="f-family" aria-label="${t('This group includes a child under 13')}" ${S.familyOn ? 'checked' : ''} /><i></i></label></div>
-        <button class="btn" data-act="create-group">Create Group${passBadge()}</button></div>
+        <button class="btn" data-act="create-group">Create Group</button>${acct.hasPass() ? '' : `<p class="note">${t('Free with an account. Directions to friends and to the meeting point work for the whole group while you have a pass.')}</p>`}</div>
       <div class="card"><h4>Join with a code</h4><input class="field code" id="f-code" maxlength="13" placeholder="CODE" autocapitalize="characters" autocomplete="off" /><button class="btn outline" data-act="join-group" style="margin-bottom:2px">Join Group</button></div>
       <div class="plain"><div class="sec-title">Profile <small>(optional)</small></div>${profileFields()}</div>`];
   }
@@ -2932,14 +2931,9 @@ function sheetHistory() {
       ${S.tracker ? '<button class="btn" data-act="tab" data-tab="track">Tracking now: see live stats</button>' : '<button class="btn" data-act="hist-start">Start tracking</button>'}
       <p class="foot">Saved on this phone • Available offline</p></div>${looseHtml}${elsewhere}`];
   }
-  // Every day stays saved on the phone. Without a pass, days before today are listed locked (date and mountain
-  // only); with a pass they all open, including the ones recorded before buying (src/passrules.js).
-  const { open: shown, locked } = historyView(list, acct.hasPass());
   const dayCard = (s) => `<button class="day-card" data-act="open-session" data-id="${esc(s.id)}"><div class="grow"><div class="t">${fmtDate(s.start)} <span class="tag ${esc(s.kind)}">${s.kind === 'group' ? 'Group ' + esc(s.group || '') : 'Solo'}</span></div><div class="s">${fmtClock(s.start)}–${fmtClock(s.end)} · ${+s.stats.runCount} runs · ${fmtVert(s.stats.vert)} · top ${fmtSpeed(s.stats.topSpeed)} ${speedUnit()}${s.routes?.length ? ` · ${s.routes.length} route${s.routes.length > 1 ? 's' : ''}` : ''}</div></div><span class="chev">›</span></button>`;
-  const lockedCard = (s) => `<button class="day-card locked" data-act="day-locked"><div class="grow"><div class="t">${fmtDate(s.start)}</div><div class="s" translate="no">${esc(placeById(resortOf(s))?.name || resortOf(s))}</div></div><span class="lock-ico">${ICON.lock}</span></button>`;
-  const lockHead = locked.length ? `<div class="card lock-head"><p style="margin-top:0"><b>${locked.length === 1 ? t('1 ski day saved — unlock it with a pass') : t('{0} ski days saved — unlock them with a pass', locked.length)}</b></p><p class="sub">${t('Every day you track is kept on this phone. A pass opens all of them, with stats and replays, including days recorded before you bought it.')}</p><button class="btn" data-act="day-locked">${t('Unlock my ski days')}${passBadge()}</button></div>` : '';
-  return ['Your ski days', `${shown.map(dayCard).join('')}
-    ${lockHead}${locked.map(lockedCard).join('')}${looseHtml}${elsewhere}<p class="foot">Saved on this phone • Available offline</p>`];
+  return ['Your ski days', `${list.map(dayCard).join('')}
+    ${looseHtml}${elsewhere}<p class="foot">Saved on this phone • Available offline</p>`];
 }
 async function loadHistory() {
   // History, replay and tracks are per mountain: a recording only makes sense on the map it was made on.
@@ -2969,7 +2963,6 @@ function liftLines(s) {
 function sheetSession(id) {
   const s = (S.history || []).find((x) => x.id === id);
   if (!s) return ['Session', '<p class="sub">Not found.</p>'];
-  if (!dayOpen(s, acct.hasPass())) return [fmtDate(s.start), `<div class="card"><p style="margin-top:0">${t('This ski day is saved on this phone. Open it, with stats and replay, with a pass.')}</p><button class="btn" data-act="day-locked">${t('Unlock my ski days')}${passBadge()}</button><button class="btn alt" data-act="tab" data-tab="history">Back to history</button></div>`];
   const runs = s.stats.runs.map((r, i) => `<button class="list-item" data-act="replay" data-id="${esc(s.id)}" data-run="${i}"><div class="grow"><div class="t">Run ${i + 1} · ${fmtClock(r.t0)}</div><div class="s">${fmtDist(r.dist)} · ${fmtVert(r.vert)} · top ${fmtSpeed(r.top)} ${speedUnit()} · ${fmtDur(r.time)}</div></div><span class="chev">▶</span></button>`).join('');
   const routes = (s.routes || []).map((r, i) => routeRow(r, s.id, i)).join('');
   return [`${fmtDate(s.start)} · ${s.kind === 'group' ? 'Group' : 'Solo'}`, `
@@ -3048,9 +3041,11 @@ function sheetMore() {
 }
 
 // ---------- SkiWithMe Pass (paid tier), sign-in, map help, reports, safety notice
-const PLAN_TEXT = { day: '24 hours', week: '7 days in a row', season: 'A full year. Renews each year; cancel any time.', crew: 'Season Pass for you and 3 friends' };
-const FREE_LIST = ['3D map of every mountain', 'The map you open stays on your phone that day, even without signal', 'Where you are and which run you are on', 'Search, mountain weather, map legend', 'Ski forecast for today and tomorrow at one mountain', 'Join a friend’s group and share locations', 'Group meeting points; directions there or to friends while the group’s creator has a pass', 'Track and save every ski day, with today’s stats', 'Emergency numbers, offline'];
-const PASS_LIST = ['Turn-by-turn and spoken directions anywhere on the mountain', 'Create your own groups', 'All your saved ski days, stats and replays, including days recorded before you bought the pass', 'The full ski forecast: week, calendar and trip planner', 'Download mountains for offline use'];
+const PLAN_TEXT = { day: '24 hours', week: '7 days in a row', season: 'A full year. Renews each year; cancel any time.' };
+/** How many friends a Crew Pass covers besides its buyer (seats in PLANS, worker/accounts.js); 0 until the plans are in. */
+const crewFriends = () => (acct.config().plans?.crew?.seats || 1) - 1;
+const freeList = () => ['3D map of every mountain', 'The map you open stays on your phone that day, even without signal', 'Where you are and which run you are on', 'Search, mountain weather, map legend', t('Ski forecast for {0} days starting today, at any mountain, one at a time', FREE_FORECAST_DAYS), 'Today’s snow, rain, freezing level, temperature and wind on the 3D map', 'Create or join a group and share locations', 'Group meeting points; directions there or to friends while the group’s creator has a pass', 'Track and save every ski day, with stats and replays', 'Emergency numbers, offline'];
+const PASS_LIST = ['Turn-by-turn and spoken directions anywhere on the mountain', 'The full ski forecast: all your mountains in one calendar, the later days and the trip planner', 'A rough outlook for up to 15 days', 'Every map layer: the days ahead, steepness, sun and shade', 'Download mountains for offline use', 'Costumes any time, also skiing on your own'];
 const fmtDay = (x) => new Date(x).toLocaleDateString(locale(), { month: 'short', day: 'numeric', year: 'numeric' });
 
 function passStatus(me) {
@@ -3069,9 +3064,7 @@ const UPSELL = {
   layers: ['Every map layer, every day', 'See snow, rain, freezing level, temperature and wind on the mountain for the days ahead, plus steepness and sun and shade.'],
   directions: ['Directions anywhere on the mountain', 'Turn-by-turn and spoken directions to any run, lift, lodge or dropped pin, along runs at your level.'],
   friend: ['Directions anywhere on the mountain', 'Directions to friends and meeting points work while the group’s creator has a pass.'],
-  group: ['Create your own group', 'Start a group, share the code and see everyone on the map. Friends join free.'],
-  history: ['Unlock your saved ski days', 'Every ski day you track is kept on this phone. A pass opens all of them, with stats and replays, including days recorded before you bought it.'],
-  forecast: ['The full ski forecast', 'See the full week, calendar and trip planner with a pass: scores for every mountain on your list, hour by hour.'],
+  forecast: ['The full ski forecast', 'With a pass you see all your mountains in one calendar, with the later days, sorting by day and the trip planner.'],
   offline: ['Download mountains for offline', 'Save whole mountains on your phone ahead of time, so the map opens with no signal on any day.'],
   costume: ['Costumes any time', 'In a group everyone can wear costumes. With a pass you wear yours any time, also skiing on your own.'],
 };
@@ -3088,19 +3081,36 @@ function upsell(why) {
     <p class="kicker">${ICON.ticket} ${t('Part of the SkiWithMe Pass')}</p>
     <h2>${title}</h2><p>${text}</p>
     ${P.day && P.season ? `<p class="sub">${t('Day Pass {0} · Season Pass {1} a year', price('day'), price('season'))}</p>` : ''}
-    ${P.crew ? `<p class="sub">${t('Skiing with friends? The Crew Season Pass covers 4 people for {0} a year.', price('crew'))}</p>` : ''}
+    ${P.crew ? `<p class="sub">${esc(t('Skiing with friends? The Crew Season Pass covers {0} people for {1} a year.', P.crew.seats, price('crew')))}</p>` : ''}
     ${trialBtn}
     <button class="btn ${trialBtn ? 'alt' : ''}" data-act="up-plans" data-why="${esc(why)}">See plans</button>
     <button class="learn" data-act="modal-cancel">Not now</button></div>`);
+}
+
+/** Bring the pass sheet's sign-in card into view. */
+function showSignIn() {
+  $('#signin-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  setTimeout(() => ($('#f-email') || $('#f-signcode'))?.focus(), 350);
+}
+
+/** Creating a group is free but needs an account: ask to sign in, then come back to the Group panel (backToGroup). */
+function askAccount() {
+  openSheet('pass', 'group');
+  S.groupAfter = true;
+  showSignIn();
+}
+/** Just signed in on the way to creating a group: back to the Group panel. */
+function backToGroup() {
+  if (!S.groupAfter) return;
+  S.groupAfter = false;
+  if (S.resort && !S.group) openSheet('group');
 }
 
 /** Buy a plan. Without an account, first ask for the email (sign-in makes the account), then open checkout. */
 async function buyPlan(plan) {
   if (!acct.signedIn()) {
     S.buyAfter = plan; renderSheet();
-    const card = $('#signin-card');
-    card?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    setTimeout(() => ($('#f-email') || $('#f-signcode'))?.focus(), 350);
+    showSignIn();
     return;
   }
   if (acct.nativeStore()) { await buyInApp(plan); return; }
@@ -3165,13 +3175,13 @@ const SIGNIN_BACK = { cancelled: 'Sign-in cancelled.', failed: 'That sign-in cou
 
 function sheetPass(why) {
   const c = acct.config(), me = acct.account(), P = c.plans || {};
-  const reason = { directions: 'Directions are part of the SkiWithMe Pass.', friend: UPSELL.friend[1], group: 'Creating a group is part of the SkiWithMe Pass. Joining a friend’s group stays free.', history: t('Your saved ski days, stats and replays open with the SkiWithMe Pass, including days recorded before you buy it.'), forecast: t('The full ski forecast is part of the SkiWithMe Pass. Today and tomorrow at one mountain stay free.'), offline: t('Downloading mountains for offline use is part of the SkiWithMe Pass. The map you open stays on your phone that day, free.') }[why];
+  const reason = { directions: 'Directions are part of the SkiWithMe Pass.', friend: UPSELL.friend[1], group: 'Creating a group is free, but it needs an account. Sign in here first.', forecast: t('The full ski forecast is part of the SkiWithMe Pass. {0} days starting today, at any mountain, one at a time, stay free.', FREE_FORECAST_DAYS), offline: t('Downloading mountains for offline use is part of the SkiWithMe Pass. The map you open stays on your phone that day, free.') }[why];
   const open = !c.paywall && !acct.simulatingFree();
   let who;
   if (me?.signedIn) {
     const own = me.pass?.comp || (me.purchases || []).find((p) => p.plan === 'crew' && p.ends > Date.now());
     who = `<div class="card"><h4>Your account</h4><p class="sub" translate="no">${esc(me.email)}</p><p class="${me.pass?.active ? 'ok-text' : 'sub'}">${esc(passStatus(me))}</p>
-      ${own ? `<label class="lbl">Your crew (up to 3 friends’ emails)</label>${[0, 1, 2].map((i) => `<input class="field" id="f-crew${i}" type="email" autocomplete="off" placeholder="friend@example.com" value="${esc(me.crew?.[i] || '')}" />`).join('')}<button class="btn alt" data-act="crew-save">Save crew</button><p class="note">Each friend signs in with that email to use the pass.</p>` : ''}
+      ${own && crewFriends() ? `<label class="lbl">${t('Your crew (up to {0} friends’ emails)', crewFriends())}</label>${Array.from({ length: crewFriends() }, (_, i) => `<input class="field" data-crew id="f-crew${i}" type="email" autocomplete="off" placeholder="friend@example.com" value="${esc(me.crew?.[i] || '')}" />`).join('')}<button class="btn alt" data-act="crew-save">Save crew</button><p class="note">Each friend signs in with that email to use the pass.</p>` : ''}
       ${deviceList(me.devices)}
       ${waysCard(me)}
       <p class="note">Your rider look, name, language and other settings follow this account to your other devices. Saved ski days stay on each phone.</p>
@@ -3189,7 +3199,7 @@ function sheetPass(why) {
     const want = S.buyAfter && P[S.buyAfter], ways = acct.providerWays(), sso = ways.apple || ways.google;
     const emailForm = `<input class="field" id="f-email" type="email" autocomplete="email" placeholder="you@example.com" value="${esc(S.signin?.email || '')}" />
       <button class="btn" data-act="signin-start">Email me a code</button>`;
-    const sub = sso ? (want ? t('To buy the {0}, sign in. No password. Then checkout opens.', esc(want.name)) : esc(t('No password. Your pass then works on up to 2 devices.')))
+    const sub = why === 'group' && !want ? esc(reason) : sso ? (want ? t('To buy the {0}, sign in. No password. Then checkout opens.', esc(want.name)) : esc(t('No password. Your pass then works on up to 2 devices.')))
       : (want ? t('To buy the {0}, enter your email. We send a 6-digit code: no password. Then checkout opens.', esc(want.name)) : 'With your email: no password. Your pass then works on up to 2 devices.');
     const email = !c.signIn ? '' : !sso || S.signin?.useEmail ? emailForm : `<button class="learn" data-act="signin-email">${esc(t('Use email instead'))}</button>`;
     who = `<div class="card${want ? ' buy-first' : ''}" id="signin-card"><h4>${want ? 'Create your account or sign in' : 'Sign in'}</h4><p class="sub">${sub}</p>
@@ -3211,21 +3221,21 @@ function sheetPass(why) {
     if (a === 'upgrade') return `<button class="btn sm" data-act="upgrade-ask">${t('Upgrade')}</button>`;
     return a === 'buy' && canBuy ? `<button class="btn sm" data-act="buy" data-plan="${esc(k)}">Buy</button>` : '';
   };
-  const plans = Object.entries(P).map(([k, p]) => `<div class="plan${k === 'season' ? ' best' : ''}"><div class="grow"><b>${esc(p.name)}</b>${k === 'season' ? ' <span class="tag">best value</span>' : ''}<div class="sub">${PLAN_TEXT[k] || ''}</div></div><div class="pr"><div class="price">${esc(S.storePrices?.[k] || `$${p.price.toFixed(2)}`)}</div><div class="per">${p.renews ? 'a year' : ''}</div>
+  const plans = Object.entries(P).map(([k, p]) => `<div class="plan${k === 'season' ? ' best' : ''}"><div class="grow"><b>${esc(p.name)}</b>${k === 'season' ? ' <span class="tag">best value</span>' : ''}<div class="sub">${k === 'crew' ? t('Season Pass for you and {0} friends', crewFriends()) : PLAN_TEXT[k] || ''}</div></div><div class="pr"><div class="price">${esc(S.storePrices?.[k] || `$${p.price.toFixed(2)}`)}</div><div class="per">${p.renews ? 'a year' : ''}</div>
     ${button(k)}</div></div>`).join('');
   const planNote = [
     pick.yearly && pick.yearly.plan !== 'comp' ? t('Your {0} is on until {1}, so Day and Week passes are not needed.', t(P[pick.yearly.plan]?.name || 'Pass'), fmtDay(pick.yearly.until)) : '',
     pick.shortUntil ? t('A new Day or Week Pass starts when your current pass ends: {0}.', `${fmtDay(pick.shortUntil)} ${fmtClock(pick.shortUntil)}`) : '',
   ].filter(Boolean).map((x) => `<p class="note">${esc(x)}</p>`).join('')
     + (pick.action.crew === 'upgrade' && S.askUpgrade
-      ? `<p class="note">${store ? t('Upgrade to the Crew Season Pass? Apple starts it now and refunds the unused part of your Season Pass, then charges {0} a year. Your pass then covers you and 3 friends.', esc(S.storePrices?.crew || `$${P.crew?.price?.toFixed(2)}`))
-        : t('Upgrade to the Crew Season Pass? Paddle charges the difference for the rest of your year now, then {0} a year. Your pass then covers you and 3 friends.', `$${P.crew?.price?.toFixed(2)}`)}</p><button class="btn" data-act="upgrade">${t('Confirm upgrade')}</button>`
+      ? `<p class="note">${store ? t('Upgrade to the Crew Season Pass? Apple starts it now and refunds the unused part of your Season Pass, then charges {0} a year. Your pass then covers you and {1} friends.', esc(S.storePrices?.crew || `$${P.crew?.price?.toFixed(2)}`), crewFriends())
+        : t('Upgrade to the Crew Season Pass? Paddle charges the difference for the rest of your year now, then {0} a year. Your pass then covers you and {1} friends.', `$${P.crew?.price?.toFixed(2)}`, crewFriends())}</p><button class="btn" data-act="upgrade">${t('Confirm upgrade')}</button>`
       : '');
   const trial = me?.signedIn && !me.trialUsed && !me.pass?.active ? '<button class="btn alt" data-act="trial">Try a free day</button>' : '';
   return ['SkiWithMe Pass', `
-    ${reason ? `<div class="card"><p style="margin:0">${reason}</p></div>` : ''}
+    ${reason ? `<div class="card"><p style="margin:0">${esc(reason)}</p></div>` : ''}
     ${open ? '<div class="card"><p class="ok-text" style="margin:0">Everything is free while SkiWithMe is in preview.</p></div>' : ''}
-    <div class="card"><div class="cols2"><div><h4>Free</h4><ul class="ticks">${FREE_LIST.map((x) => `<li>${x}</li>`).join('')}</ul></div><div><h4>With a pass</h4><ul class="ticks plus">${PASS_LIST.map((x) => `<li>${x}</li>`).join('')}</ul></div></div></div>
+    <div class="card"><div class="cols2"><div><h4>Free</h4><ul class="ticks">${freeList().map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>With a pass</h4><ul class="ticks plus">${PASS_LIST.map((x) => `<li>${x}</li>`).join('')}</ul></div></div></div>
     ${who}
     <div class="card"><h4>Plans</h4>${plans}${planNote}${trial}${store ? `<p class="note">${google ? t('Payment is charged to your Google Play account. Season and Crew Season passes renew every year at the price shown until you cancel. Cancel any time in Manage subscription (or Google Play → Payments & subscriptions → Subscriptions); the pass runs to the end of the year you paid for. Day and Week passes do not renew.') : t('Payment is charged to your Apple Account. Season and Crew Season passes renew every year at the price shown until you cancel. Cancel at least 24 hours before the renewal date in Manage subscription (or iPhone Settings → your name → Subscriptions). Day and Week passes do not renew.')}</p>
       ${google && !canBuy ? `<p class="note">${t('Passes cannot be bought in the Android app yet. A pass already on your account works here after you sign in.')}</p>` : ''}<button class="btn alt" data-act="store-restore">${t('Restore purchases')}</button><button class="btn alt" data-act="store-manage">${t('Manage subscription')}</button>`
@@ -4055,7 +4065,7 @@ async function onClick(e) {
     }
     case 'mode': S.map.setMode(S.map.mode === '3d' ? '2d' : '3d'); renderChrome(); break;
     case 'legend': openSheet('legend'); break;
-    case 'layers': case 'layer-pick': case 'layer-day': case 'layer-off': case 'layer-retry': layersUi.act(act, d); break;
+    case 'layers': case 'layer-pick': case 'layer-day': case 'layer-off': case 'layer-play': case 'layer-retry': layersUi.act(act, d); break;
     case 'sos': openSheet('sos'); break;
     case 'sos-locate':      // straight to GPS: no map-help question in an emergency (it is asked another time)
       if (S.testMode) { toast('Test mode: tap the map, then “Put me here”.'); break; }
@@ -4227,7 +4237,7 @@ async function onClick(e) {
       const r = await acct.finishSignIn(S.signin.email, ($('#f-signcode').value || '').trim()).catch(() => ({ error: 'Check your connection and try again.' }));
       if (r.ok) { S.signin = null; toast('Signed in.'); await afterPassChange(); } else { toast(r.error || 'That code did not work.'); b.disabled = false; }
       renderSheet();
-      if (r.ok && S.buyAfter) { const plan = S.buyAfter; S.buyAfter = null; renderSheet(); buyPlan(plan); }
+      if (r.ok && S.buyAfter) { const plan = S.buyAfter; S.buyAfter = null; renderSheet(); buyPlan(plan); } else if (r.ok) backToGroup();
       break;
     }
     case 'signout': await acct.signOut().catch(() => {}); await afterPassChange(); renderSheet(); break;
@@ -4251,7 +4261,7 @@ async function onClick(e) {
       if (acct.nativeStore()) { await buyInApp('crew'); break; }
       toast('Upgrading…');
       const r = await acct.upgradeToCrew().catch(() => ({ error: 'net' }));
-      toast(r.ok ? (r.done ? 'Upgraded: your pass now covers you and 3 friends.' : 'Upgrade received. Your Crew Pass will appear in a minute.')
+      toast(r.ok ? (r.done ? t('Upgraded: your pass now covers you and {0} friends.', crewFriends()) : 'Upgrade received. Your Crew Pass will appear in a minute.')
         : r.error === 'not_open' ? 'Upgrading is not open yet. Write to hello@builtbyroger.app and we will switch your pass.'
           : 'Could not upgrade. Nothing was charged. Try again later.');
       await afterPassChange(); renderSheet(); break;
@@ -4269,7 +4279,7 @@ async function onClick(e) {
     }
     case 'buy': buyPlan(d.plan); break;
     case 'crew-save': {
-      const emails = [0, 1, 2].map((i) => ($(`#f-crew${i}`)?.value || '').trim()).filter(Boolean);
+      const emails = [...document.querySelectorAll('#sheet [data-crew]')].map((x) => x.value.trim()).filter(Boolean);
       const r = await acct.setCrew(emails).catch(() => ({}));
       toast(r.ok ? 'Crew saved.' : (r.error || 'Could not save the crew.')); renderSheet(); break;
     }
@@ -4314,10 +4324,10 @@ async function onClick(e) {
     }
     case 'safety-ok': prefs.set('safetyAccepted', Date.now()); closeSheet(); break;
     case 'create-group':
-      if (!acct.hasPass()) { upsell('group'); break; }
+      if (acct.config().paywall && !acct.signedIn()) { askAccount(); break; }
       if (S.familyOn) { familyNotice(); break; }
       b.disabled = true;
-      try { const code = await createGroup(); S.groupFresh = code; await joinGroup(code, true); openSheet('group'); } catch (err) { b.disabled = false; if (err.pass) upsell('group'); else toast(err.message); }
+      try { const code = await createGroup(); S.groupFresh = code; await joinGroup(code, true); openSheet('group'); } catch (err) { b.disabled = false; if (err.signIn) askAccount(); else toast(err.message); }
       break;
     case 'family-agree': b.disabled = true; await startFamilyGroup(b); break;
     case 'family-cancel': S.familyOn = false; hideModal(); renderSheet(); break;
@@ -4429,8 +4439,7 @@ async function onClick(e) {
     case 'fb-send': await answerSkiDayFeedback(d.id, true); break;
     case 'fb-skip': await answerSkiDayFeedback(d.id, false); break;
     case 'delete-session': if (confirm(t('Delete this session from this phone?'))) { await sessions.del(d.id); S.historyLoaded = false; openSheet('history'); } break;
-    case 'day-locked': upsell('history'); break;
-    case 'replay': { const s = S.history.find((x) => x.id === d.id); if (s && !dayOpen(s, acct.hasPass())) { upsell('history'); break; } if (s) startReplay(s, d.run != null ? +d.run : null); break; }
+    case 'replay': { const s = S.history.find((x) => x.id === d.id); if (s) startReplay(s, d.run != null ? +d.run : null); break; }
     case 'show-route': { const r = d.id === 'loose' ? prefs.get(pkey('routes'), [])[+d.i] : S.history.find((x) => x.id === d.id)?.routes[+d.i]; if (r) { S.map.setRoute(r.pts, r.walk); S.map.fit(r.pts); closeSheet(); toast(`Saved route to ${r.to}. Tap the map to dismiss.`); S.savedRouteShown = true; } break; }
     case 'play-toggle': { const P = S.player; if (P.t >= P.pts[P.pts.length - 1][0]) { P.t = P.pts[0][0]; P.i = 0; } P.playing = !P.playing; b.textContent = P.playing ? '❚❚' : '▶'; break; }
     case 'play-rate': { const P = S.player, r = [5, 20, 60, 180]; P.rate = r[(r.indexOf(P.rate) + 1) % r.length]; b.textContent = P.rate + '×'; break; }
