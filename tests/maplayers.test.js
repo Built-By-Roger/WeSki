@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { LAYERS, SCALES, layerOpen, layerDays, hoursOf, tempAt, precipAt, dayPrecipAt, windAt, freezingAt, colourAt, rampFor, scaleAt, sunAt, zonedMs, shadowMap } from '../src/maplayers.js';
+import { LAYERS, SCALES, layerOpen, layerDays, hoursOf, tempAt, precipAt, dayPrecipAt, windAt, freezingAt, colourAt, rampFor, scaleAt, sunAt, zonedMs, shadowMap, heightGrid, siteAt, hourPrecipAt } from '../src/maplayers.js';
 
 const TOP = 2500, BOT = 1000;
 const site = (o) => ({ current: { time: '2027-01-10T10:00' }, hourly: { time: Array.from({ length: 48 }, (_, i) => `2027-01-${i < 24 ? 10 : 11}T${String(i % 24).padStart(2, '0')}:00`), ...Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Array.from({ length: 48 }, (_, i) => (typeof v === 'function' ? v(i) : v))])) } });
@@ -44,6 +44,27 @@ describe('map layers', () => {
     for (const id of ['snow', 'rain', 'freeze', 'temp', 'wind']) expect(rampFor(id, O, 500, 3000)).toHaveLength(1024);
     expect(colourAt('freeze', 1449, O)).not.toEqual(colourAt('freeze', 1451, O));
   });
+  it('between two forecast hours it fills in evenly, and never past an unknown hour', () => {
+    const w = site({ temperature_2m: (i) => (i === 40 ? null : i), wind_speed_10m: (i) => 2 * i, snowfall: 1, rain: 0 });
+    expect(siteAt(w, 30).hourly.temperature_2m).toEqual([30]);
+    expect(siteAt(w, 30.25).hourly).toMatchObject({ temperature_2m: [30.25], wind_speed_10m: [60.5], snowfall: [1] });
+    expect(siteAt(w, 39).hourly.temperature_2m).toEqual([39]);
+    expect(siteAt(w, 39.5).hourly.temperature_2m).toEqual([null]);
+    expect(siteAt(w, 47.5).hourly.temperature_2m).toEqual([null]);   // past the end of the forecast
+  });
+  it('snow adds up to the chosen time; an unknown hour later in the day does not matter yet', () => {
+    const first = hoursOf(summit, O.date)[0], upTo = (x, s = summit) => dayPrecipAt(TOP, s, base, O.date, TOP, BOT, x);
+    expect(upTo(first)).toEqual({ snow: 0, rain: 0 });
+    expect(upTo(first + 2.5)).toEqual({ snow: 2.5, rain: 0 });
+    expect(upTo(first + 24)).toEqual({ snow: 24, rain: 0 });
+    const gap = site({ temperature_2m: -8, snowfall: (i) => (i === 40 ? null : 1), rain: 0 });
+    expect(upTo(40, gap)).toEqual({ snow: 40 - first, rain: 0 }); expect(upTo(40.5, gap)).toBe(null);
+  });
+  it('snow or rain goes by the hour, dry when hardly anything falls', () => {
+    expect(hourPrecipAt(TOP, summit, base, 30, TOP, BOT)).toEqual({ snow: 1, rain: 0 });
+    const little = site({ temperature_2m: -8, snowfall: 0.02, rain: 0 });
+    expect(colourAt('rain', TOP, { ...O, summit: little, base: little })).not.toEqual(colourAt('rain', TOP, O));
+  });
   it('scales run upward and hold their ends', () => {
     for (const s of Object.values(SCALES)) { for (let i = 1; i < s.length; i++) expect(s[i][0]).toBeGreaterThan(s[i - 1][0]); expect(scaleAt(s, 1e6)).toEqual(s.at(-1).slice(1)); expect(scaleAt(s, -1e6)).toEqual(s[0].slice(1)); }
     expect(scaleAt(SCALES.steep, 15)[3]).toBe(0);
@@ -67,6 +88,7 @@ describe('map layers', () => {
     const s = shadowMap(ridge, 4000, 4000, { alt: Math.PI / 6, az: Math.PI / 2 }, n);   // sun low in the east
     const at = (x) => s[20 * n + Math.floor((x / 4000) * n)];
     expect(at(1600)).toBe(0); expect(at(2600)).toBe(255); expect(at(300)).toBe(255);
+    expect(shadowMap(heightGrid(ridge, 4000, 4000, n), 4000, 4000, { alt: Math.PI / 6, az: Math.PI / 2 }, n)).toEqual(s);   // heights read once give the same
     expect(shadowMap(ridge, 4000, 4000, { alt: -0.1, az: 1 }, n).every((v) => v === 0)).toBe(true);
   });
 });

@@ -153,7 +153,7 @@ const S = {
 const layersUi = createLayersUi({
   map: () => S.map, place: () => S.place, weather: () => S.wx, refresh: () => refreshWeather(false).catch(() => {}),
   pass: () => acct.hasPass(), upsell: (why) => upsell(why), busy: () => !!(S.nav || S.player), changed: () => {},
-  fmt: { temp: (c) => fmtTemp(c), wind: (ms) => `${fmtWind(ms)} ${imp() ? 'mph' : 'km/h'}`, snow: (cm) => fmtSnow(cm), height: (m) => fmtVert(m), hour: (iso) => hourLabel(iso), day: (iso, i) => dayLabel(iso, i) },
+  fmt: { temp: (c) => fmtTemp(c), wind: (ms) => `${fmtWind(ms)} ${imp() ? 'mph' : 'km/h'}`, snow: (cm) => fmtSnow(cm), height: (m) => fmtVert(m), time: (h, m) => `${h % 12 || 12}:${String(m).padStart(2, '0')}${h < 12 ? 'a' : 'p'}`, day: (iso, i) => dayLabel(iso, i) },
 });
 prefs.set('profile', S.profile, true);   // made by the app, not the skier's change (#488)
 
@@ -4029,7 +4029,7 @@ async function onClick(e) {
     }
     case 'mode': S.map.setMode(S.map.mode === '3d' ? '2d' : '3d'); renderChrome(); break;
     case 'legend': openSheet('legend'); break;
-    case 'layers': case 'layer-pick': case 'layer-day': case 'layer-off': case 'layer-retry': layersUi.act(act, d); break;
+    case 'layers': case 'layer-pick': case 'layer-day': case 'layer-off': case 'layer-play': case 'layer-retry': layersUi.act(act, d); break;
     case 'sos': openSheet('sos'); break;
     case 'sos-locate':      // straight to GPS: no map-help question in an emergency (it is asked another time)
       if (S.testMode) { toast('Test mode: tap the map, then “Put me here”.'); break; }

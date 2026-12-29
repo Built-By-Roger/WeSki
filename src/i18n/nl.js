@@ -1167,4 +1167,8 @@ export default {
   2882: "één model",
   2883: "Ruwe verwachting uit twee weermodellen, van laagste naar hoogste. De kleur toont het midden.",
   2884: "Een ruwe verwachting tot 15 dagen",
+  2885: "Telt op tot het gekozen tijdstip.",
+  2886: "Verwachting per uur, daartussen aangevuld.",
+  2887: "Dag afspelen",
+  2888: "Pauzeren",
 };

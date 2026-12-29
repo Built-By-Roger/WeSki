@@ -1167,4 +1167,8 @@ export default {
   2882: "un modello",
   2883: "Tendenza indicativa di due modelli meteo, dal valore più basso al più alto. Il colore mostra il valore medio.",
   2884: "Una tendenza indicativa fino a 15 giorni",
+  2885: "Somma fino all’ora scelta.",
+  2886: "Previsione oraria, completata tra un’ora e l’altra.",
+  2887: "Riproduci la giornata",
+  2888: "Pausa",
 };

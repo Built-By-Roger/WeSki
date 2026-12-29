@@ -1167,4 +1167,8 @@ export default {
   2882: "um modelo",
   2883: "Previsão aproximada de dois modelos meteorológicos, do valor mais baixo ao mais alto. A cor mostra o meio.",
   2884: "Uma previsão aproximada até 15 dias",
+  2885: "Soma até à hora escolhida.",
+  2886: "Previsão por hora, completada entre as horas.",
+  2887: "Reproduzir o dia",
+  2888: "Pausar",
 };

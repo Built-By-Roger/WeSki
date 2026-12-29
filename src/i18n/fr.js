@@ -1167,4 +1167,8 @@ export default {
   2882: "un modèle",
   2883: "Tendance approximative de deux modèles météo, de la valeur la plus basse à la plus haute. La couleur montre le milieu.",
   2884: "Une tendance approximative jusqu’à 15 jours",
+  2885: "Cumul jusqu’à l’heure choisie.",
+  2886: "Prévision heure par heure, complétée entre les heures.",
+  2887: "Lire la journée",
+  2888: "Pause",
 };

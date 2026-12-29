@@ -1674,4 +1674,8 @@ export default {
   2882: "one model",
   2883: "Rough outlook from two weather models, lowest to highest. The colour shows the middle.",
   2884: "A rough outlook for up to 15 days",
+  2885: "Adds up to the chosen time.",
+  2886: "Hourly forecast, filled in between the hours.",
+  2887: "Play the day",
+  2888: "Pause",
 };

@@ -1167,4 +1167,8 @@ export default {
   2882: "ein Modell",
   2883: "Grober Ausblick aus zwei Wettermodellen, vom niedrigsten zum höchsten Wert. Die Farbe zeigt die Mitte.",
   2884: "Ein grober Ausblick für bis zu 15 Tage",
+  2885: "Summe bis zur gewählten Zeit.",
+  2886: "Stündliche Vorhersage, dazwischen ergänzt.",
+  2887: "Tag abspielen",
+  2888: "Pause",
 };

@@ -20,12 +20,10 @@ export class Accounts extends LiveAccounts { constructor(ctx, env) { super(ctx, 
 export class ResortLog extends LiveResortLog { constructor(ctx, env) { super(ctx, storeEnv(env)); } }
 
 const PREVIEW_TESTER = { signedIn: true, email: 'preview tester', pass: { active: true, comp: true }, trialUsed: true, purchases: [], terms: [], paywall: true };
-const REAL = 'sw_preview_real';
-/** Not signed in, and has not signed out of the tester pass on this phone. */
-const previewTester = (req) => {
-  const c = req.headers.get('cookie') || '';
-  return !sessionFromCookie(c) && !new RegExp(`(?:^|;\\s*)${REAL}=1`).test(c);
-};
+const REAL = 'sw_preview_buy';
+/** Has not signed out of the tester pass on this phone in the last day: every paid feature is open, signed in or not. */
+const testerPass = (req) => !new RegExp(`(?:^|;\\s*)${REAL}=1`).test(req.headers.get('cookie') || '');
+const previewTester = (req) => testerPass(req) && !sessionFromCookie(req.headers.get('cookie') || '');
 const LIVE = 'https://skiwithme.builtbyroger.app';
 const TYPES = { json: 'application/json', bin: 'application/octet-stream', z16: 'application/octet-stream', z8: 'application/octet-stream' };
 const allowed = { fetch: () => new Response(null, { status: 204 }) };
@@ -37,9 +35,17 @@ async function answer(req, env, ctx) {
   // Owner's choice (2026-12-13): someone not signed in on the preview counts as a tester with a pass, so the paid
   // features can be tried at once; "Simulate free tier" (Appearance & advanced) shows the free app. "Sign out" on the
   // pass screen ends that on the phone, and then a tester's email signs in with the preview's own accounts and Paddle's
-  // test mode (#426).
+  // test mode (#426). Signed in, a tester has the pass too (owner, 2026-12-29), and "Sign out" lasts a day: before, a phone
+  // that had once signed in or out stayed locked for a year.
   if (req.method === 'GET' && url.pathname === '/api/me' && previewTester(req)) {
     return new Response(JSON.stringify(PREVIEW_TESTER), { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+  }
+  if (req.method === 'GET' && url.pathname === '/api/me' && testerPass(req)) {
+    const res = await live.fetch(req, testEnv(env), ctx);
+    if (!res.ok) return res;
+    const me = await res.json();
+    if (!me.signedIn) return new Response(JSON.stringify(PREVIEW_TESTER), { headers: res.headers });   // the session has ended
+    return new Response(JSON.stringify(me.pass?.active ? me : { ...me, pass: PREVIEW_TESTER.pass }), { headers: res.headers });
   }
   if (ownRoute(url.pathname)) {
     const refused = url.pathname === '/api/auth/start' && req.method === 'POST' && await refuseSignIn(req, env);
@@ -47,7 +53,7 @@ async function answer(req, env, ctx) {
     // "Sign out" ends the tester pass on this phone too, so a tester's own email can be signed in to try real purchases
     if (req.method === 'POST' && url.pathname.startsWith('/api/auth/signout')) {
       const out = new Response(res.body, res);
-      out.headers.append('set-cookie', `${REAL}=1; Path=/; Secure; SameSite=Lax; Max-Age=31536000`);
+      out.headers.append('set-cookie', `${REAL}=1; Path=/; Secure; SameSite=Lax; Max-Age=86400`);
       return out;
     }
     return res;
@@ -70,8 +76,8 @@ async function answer(req, env, ctx) {
     return out;
   }
   // directions need a pass here too; the live code decides, the file itself comes from below
-  // a preview tester (not signed in) has a pass, so directions are open to them
-  if (/^\/data\/[a-z0-9-]+\/graph\.json$/.test(url.pathname) && !previewTester(req)) {
+  // everyone with the tester pass may load directions
+  if (/^\/data\/[a-z0-9-]+\/graph\.json$/.test(url.pathname) && !testerPass(req)) {
     const res = await live.fetch(req, { ...testEnv(env), ASSETS: allowed }, ctx);
     if (res.status !== 204) return res;
   }

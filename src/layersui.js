@@ -4,7 +4,7 @@
 import { t } from './i18n.js';
 import { esc } from './safetext.js';
 import { outlookDays, outlookSnowAt, rangeText } from './forecast/outlook.js';
-import { outlookRamp, LAYERS, SCALES, layerOf, layerOpen, layerDays, hoursOf, rampFor, scaleAt, dayPrecipAt, tempAt, windAt, freezingAt, sunAt, zonedMs } from './maplayers.js';
+import { outlookRamp, siteAt, hourPrecipAt, DRY_HOUR, LAYERS, SCALES, layerOf, layerOpen, layerDays, hoursOf, rampFor, scaleAt, dayPrecipAt, tempAt, windAt, freezingAt, sunAt, zonedMs } from './maplayers.js';
 
 const svg = (d) => `<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const LOOK = {
@@ -16,6 +16,9 @@ const LOOK = {
   steep: ['Steepness', svg('<path d="M3 20h18L6.500 4z"/><path d="M14.500 20a6.500 6.500 0 0 0-1.800-5"/>'), 'Steepness of the ground, from the terrain model. Not avalanche information.'],
   sun: ['Sun and shade', svg('<circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300 7 7M17 17l1.700 1.700M18.700 5.300 17 7M7 17l-1.700 1.700"/>'), 'Where the sun reaches at this hour if the sky is clear.'],
 };
+const PLAY = svg('<path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/>'), PAUSE = svg('<path d="M9 6v12M15 6v12" stroke-width="3.200"/>');
+const HOUR_MS = 550;        // how long an hour of the day takes while playing: a whole day in 13 seconds
+const END_MS = 900;         // the last picture stays a moment before the day starts again
 const LOCK = svg('<rect x="5" y="10.500" width="14" height="10" rx="2"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/>');
 const css = (c) => `rgba(${c.slice(0, 3).map(Math.round).join(',')},1)`;
 
@@ -24,7 +27,7 @@ const css = (c) => `rgba(${c.slice(0, 3).map(Math.round).join(',')},1)`;
  * Returns { act(name, data), render(), reset() }.
  */
 export function createLayersUi(d) {
-  const st = { open: false, id: null, day: 0, hour: null, painted: '' };
+  const st = { open: false, id: null, day: 0, hour: null, painted: '', playing: false };   // hour: the time of day chosen, 14.5 is half past two; null the usual one
   const $ = (s) => document.querySelector(s);
   const failed = () => { const w = d.weather(); return !!w && !w.loading && (!!w.error || !wx()); };
   const wx = () => { const w = d.weather(); return w?.data?.summit?.hourly && w.data.base?.hourly ? w.data : null; };
@@ -34,21 +37,41 @@ export function createLayersUi(d) {
   const laterDay = (date) => later().find((x) => x.date === date) || null;
 
   const days = () => { const w = wx(); return w ? [...layerDays(w.summit), ...later().map((x) => x.date)] : [new Intl.DateTimeFormat('en-CA', { timeZone: d.place()?.tz }).format(new Date())]; };
-  /** The hours that can be chosen, as "YYYY-MM-DDTHH" labels with their index in the forecast (null for the sun, which needs none). */
-  function hours(date) {
-    if (st.id === 'sun') return Array.from({ length: 15 }, (_, k) => ({ iso: `${date}T${String(k + 6).padStart(2, '0')}:00`, i: null }));
-    const w = wx();
-    return w ? hoursOf(w.summit, date).map((i) => ({ iso: w.summit.hourly.time[i], i })) : [];
+  /**
+   * The times that can be chosen on a day: { lo, hi } in hours of the day (24 is midnight at the end), and at(h), the place
+   * of a time in the forecast's hourly list. null when there is nothing to choose. The sun needs no forecast.
+   */
+  function span(date) {
+    if (layerOf(st.id)?.time == null || laterDay(date)) return null;
+    if (st.id === 'sun') return { lo: 6, hi: 20, at: (h) => h };
+    const w = wx(), idx = w ? hoursOf(w.summit, date) : [];
+    if (!idx.length) return null;
+    const lo = +w.summit.hourly.time[idx[0]].slice(11, 13), next = w.summit.hourly.time.length > idx.at(-1) + 1;
+    return { lo, hi: lo + idx.length - (st.id === 'snow' || next ? 0 : 1), at: (h) => idx[0] + h - lo, first: idx[0] };
   }
-  /** The chosen hour: the one picked, else now for today and noon for another day. */
+  /** The chosen time: the one picked, else the whole day for snow, now for today, noon for another day. */
   function chosen(date) {
-    const list = hours(date);
-    if (!list.length) return null;
-    const now = wx()?.summit.current?.time?.slice(11, 13);
-    const want = st.hour ?? (st.day === 0 && now != null ? +now : 12);
-    return list.reduce((a, b) => (Math.abs(+b.iso.slice(11, 13) - want) < Math.abs(+a.iso.slice(11, 13) - want) ? b : a));
+    const s = span(date);
+    if (!s) return null;
+    const cur = wx()?.summit.current?.time;
+    let h = st.hour ?? (st.id === 'snow' ? s.hi : st.day === 0 && cur ? +cur.slice(11, 13) + +cur.slice(14, 16) / 60 : 12);
+    h = Math.min(s.hi, Math.max(s.lo, h));
+    if (st.hour == null && st.id === 'rain') {   // dry at that time: the next time something falls that day, else the first
+      const w = wx(), wet = (i) => ['summit', 'base'].some((k) => (w[k].hourly.snowfall?.[i] || 0) + (w[k].hourly.rain?.[i] || 0) >= DRY_HOUR);
+      const list = Array.from({ length: Math.ceil(s.hi - s.lo) }, (_, k) => s.lo + k).filter((x) => wet(s.at(x)));
+      if (list.length && !wet(Math.floor(s.at(h)))) h = list.find((x) => x > h) ?? list[0];
+    }
+    return { ...s, h, x: s.at(h) };
   }
-  const inputs = (date) => { const w = wx(), p = d.place(); return w && { summit: w.summit, base: w.base, top: p.top, bot: p.base, date, hour: chosen(date)?.i }; };
+  /** "9:40a", to the nearest ten minutes. */
+  const clock = (h) => { const m = Math.round(h * 6) * 10; return d.fmt.time(Math.floor(m / 60) % 24, m % 60); };
+  /** The forecast at the chosen time: snow needs the whole day's hours, the others the one moment between two of them. */
+  function inputs(date) {
+    const w = wx(), p = d.place(), c = chosen(date);
+    if (!w) return null;
+    const day = st.id === 'snow' || !c;
+    return { summit: day ? w.summit : siteAt(w.summit, c.x), base: day ? w.base : siteAt(w.base, c.x), top: p.top, bot: p.base, date, hour: 0, upTo: c?.x };
+  }
 
   /** Paint the mountain for the chosen layer, day and hour. false: the forecast does not know it (the mountain keeps its own look). */
   function paint(date) {
@@ -60,15 +83,15 @@ export function createLayersUi(d) {
       for (let i = 0; i < 256; i++) scaleAt(SCALES.steep, ((i + 0.5) / 256) * 60).forEach((v, c) => { strip[i * 4 + c] = c === 3 ? v * 255 : v; });
       l = { steep: strip };
     } else if (st.id === 'sun') {
-      const p = d.place(), h = chosen(date);
-      l = { sun: sunAt(zonedMs(h.iso, p.tz), p.lat, p.lon) };
+      const p = d.place();
+      l = { sun: sunAt(zonedMs(`${date}T00:00`, p.tz) + chosen(date).h * 3600e3, p.lat, p.lon) };
     } else if (st.id) {
       const o = inputs(date), [lo, hi] = map.layerRange(), far = laterDay(date);
       const ramp = far ? outlookRamp(far, o.top, o.bot, lo, hi) : o && rampFor(st.id, o, lo, hi);
       ok = !!ramp;
       if (ramp) l = { ramp, line: st.id === 'freeze' ? freezingAt(o.summit, o.base, o.hour) : null };
     }
-    const key = l ? [d.place().id, st.id, date, st.id === 'steep' ? '' : chosen(date)?.iso, d.weather()?.data?.at, map.mode].join('|') : '';
+    const key = l ? [d.place().id, st.id, date, st.id === 'steep' ? '' : chosen(date)?.h, d.weather()?.data?.at, map.mode].join('|') : '';
     if (key !== st.painted || st.map !== map) { map.setLayer(l); st.painted = key; st.map = map; }
     return ok;
   }
@@ -107,9 +130,9 @@ export function createLayersUi(d) {
       if (st.id === 'temp') { const x = tempAt(z, o.summit.hourly.temperature_2m[o.hour], o.base.hourly.temperature_2m[o.hour], o.top, o.bot); if (x != null) v = esc(f.temp(x)); }
       else if (st.id === 'wind') { const x = windAt(z, o.summit, o.base, o.hour, o.top, o.bot); if (x != null) v = esc(f.wind(x)); }
       else {
-        const p = dayPrecipAt(z, o.summit, o.base, date, o.top, o.bot);
+        const p = st.id === 'snow' ? dayPrecipAt(z, o.summit, o.base, date, o.top, o.bot, o.upTo) : hourPrecipAt(z, o.summit, o.base, o.hour, o.top, o.bot);
         if (p && st.id === 'snow') v = esc(f.snow(p.snow));
-        else if (p) { const all = p.snow + p.rain; v = esc(t(all < 0.2 ? 'Dry' : p.snow / all > 0.85 ? 'Snow' : p.snow / all < 0.15 ? 'Rain' : 'Mixed')); }
+        else if (p) { const all = p.snow + p.rain; v = esc(t(all < DRY_HOUR ? 'Dry' : p.snow / all > 0.85 ? 'Snow' : p.snow / all < 0.15 ? 'Rain' : 'Mixed')); }
       }
       return `<div><span>${esc(t(name))}</span><b>${/* safe: escaped where made */ v}</b><small>${esc(f.height(z))}</small></div>`;
     };
@@ -118,7 +141,7 @@ export function createLayersUi(d) {
 
   function panel() {
     const L = layerOf(st.id), list = days(), date = list[Math.min(st.day, list.length - 1)], pass = d.pass();
-    const known = paint(date), w = wx(), h = L.time === 'hour' ? chosen(date) : null, hs = L.time === 'hour' ? hours(date) : [];
+    const known = paint(date), w = wx(), c = chosen(date);
     const needs = st.id !== 'steep' && st.id !== 'sun';
     const body = needs && !w ? `<p class="ly-note">${esc(t(failed() ? 'The forecast could not be loaded.' : 'Loading the forecast…'))}</p>${failed() ? `<button class="btn alt" data-act="layer-retry">${t('Try again')}</button>` : ''}`
       : !known ? `<p class="ly-note">${t('The forecast does not cover all of this day, so the mountain is not coloured.')}</p>`
@@ -127,8 +150,9 @@ export function createLayersUi(d) {
       const open = layerOpen(st.id, i, pass);
       return `<button data-act="layer-day" data-i="${i}" class="${i === st.day ? 'on' : ''}" aria-pressed="${i === st.day}">${esc(i === 0 && L.time === 'day' ? t('Rest of today') : d.fmt.day(x, i))}${open ? '' : LOCK}</button>`;
     }).join('')}</div>`;
-    const slider = h && hs.length > 1 ? `<div class="ly-hour"><output>${esc(d.fmt.hour(h.iso))}</output><input type="range" id="ly-hour" min="0" max="${hs.length - 1}" step="1" value="${hs.findIndex((x) => x.iso === h.iso)}" aria-label="${t('Hour')}" aria-valuetext="${esc(d.fmt.hour(h.iso))}"/></div>` : '';
-    return { head: `<div class="ly-head"><b>${esc(t(LOOK[st.id][0]))}</b><em>${t('Beta')}</em><button class="x" data-act="layer-off" aria-label="${t('Take the layer off the map')}">✕</button></div>`, body, slider, chips, note: `<p class="ly-note">${esc(t(laterDay(date) ? 'Rough outlook from two weather models, lowest to highest. The colour shows the middle.' : LOOK[st.id][2]))}</p>` };
+    const slider = c && c.hi > c.lo ? `<div class="ly-hour"><button data-act="layer-play"${st.playing ? ' data-on="1"' : ''} aria-label="${t(st.playing ? 'Pause' : 'Play the day')}">${st.playing ? PAUSE : PLAY}</button><input type="range" id="ly-hour" min="${/* safe: a number */ c.lo * 60}" max="${/* safe: a number */ c.hi * 60}" step="10" value="${/* safe: a number */ Math.round(c.h * 60)}" aria-label="${t('Time')}" aria-valuetext="${esc(clock(c.h))}"/><b aria-hidden="true">${esc(clock(c.h))}</b></div>` : '';
+    const notes = laterDay(date) ? ['Rough outlook from two weather models, lowest to highest. The colour shows the middle.'] : [...(st.id === 'snow' ? ['Adds up to the chosen time.'] : []), LOOK[st.id][2], ...(needs ? ['Hourly forecast, filled in between the hours.'] : [])];
+    return { head: `<div class="ly-head"><b>${esc(t(LOOK[st.id][0]))}</b><em>${t('Beta')}</em><button class="x" data-act="layer-off" aria-label="${t('Take the layer off the map')}">✕</button></div>`, body, slider, chips, note: `<p class="ly-note">${notes.map((x) => t(x)).join(' ')}</p>` };
   }
 
   /** The buttons stand above the panel, however tall it is. */
@@ -137,7 +161,7 @@ export function createLayersUi(d) {
   function render() {
     const root = $('#layers');
     if (!root) return;
-    if (st.id && d.busy()) { st.id = null; st.open = false; }
+    if (st.id && d.busy()) { pause(); st.id = null; st.open = false; }
     if (!d.map()) { root.classList.add('hidden'); return; }
     root.classList.remove('hidden');
     document.body.classList.toggle('layer-on', !!st.id && !st.open);   // the open icons need the room: the panel steps aside
@@ -152,46 +176,93 @@ export function createLayersUi(d) {
     box.classList.toggle('hidden', !st.id || st.open);
     if (!st.id) { if (st.painted) { d.map().setLayer(null); st.painted = ''; } box.innerHTML = ''; box.dataset.h = ''; return; }
     const p = panel(), out = p.head + p.body + p.slider + p.chips + p.note;
-    if (box.dataset.h === out) { measure(); return; }
-    const old = $('#ly-hour'), held = old && document.activeElement === old, scroll = box.querySelector('.ly-days')?.scrollLeft || 0;
-    if (old && p.slider && box.dataset.id === st.id && +old.max === +(/max="(\d+)"/.exec(p.slider)?.[1])) {
-      // the slider stays the same element while a finger is on it: only what it changes is written again
-      box.querySelector('.ly-body').innerHTML = p.body;
-      const lab = d.fmt.hour(chosen(days()[st.day]).iso);
-      box.querySelector('.ly-hour output').textContent = lab; old.setAttribute('aria-valuetext', lab);
-    } else {
+    if (box.dataset.h === out || (st.playing && box.dataset.id === st.id && box.querySelector('[data-act="layer-play"]')?.dataset.on)) { measure(); return; }   // while playing, moved() keeps it up to date
+    const scroll = box.querySelector('.ly-days')?.scrollLeft || 0, act0 = box.contains(document.activeElement) ? document.activeElement : null;
+    const back = act0?.id === 'ly-hour' ? '#ly-hour' : act0?.dataset.act ? `[data-act="${act0.dataset.act}"]${act0.dataset.i ? `[data-i="${act0.dataset.i}"]` : ''}` : '';
+    if (!sliding || box.dataset.id !== st.id) {   // never swap the slider while a finger is on it
       box.innerHTML = `${p.head}<div class="ly-body">${p.body}</div>${p.slider}${p.chips}${p.note}`;
-      if (held) $('#ly-hour')?.focus({ preventScroll: true });
+      if (back) box.querySelector(back)?.focus({ preventScroll: true });
+      const row = box.querySelector('.ly-days');
+      if (row) row.scrollLeft = scroll;
+      box.dataset.h = out;
     }
-    const row = box.querySelector('.ly-days');
-    if (row) { if (old && p.chips !== box.dataset.chips) row.outerHTML = p.chips; const r2 = box.querySelector('.ly-days'); r2.scrollLeft = scroll; }
-    box.dataset.chips = p.chips; box.dataset.h = out; box.dataset.id = st.id;
+    box.dataset.id = st.id;
     measure();
   }
 
+  /** Only what the time changes: the mountain, the numbers and the clock. Many times a second while playing or sliding. */
+  let sliding = false, said = '';
+  function moved() {
+    const list = days(), date = list[Math.min(st.day, list.length - 1)], c = chosen(date), box = $('#layer-panel'), bar = $('#ly-hour');
+    if (!c || !bar) return;
+    const known = paint(date), label = clock(c.h);
+    if (!sliding) bar.value = c.h * 60;
+    if (label === said) return;
+    said = label;
+    box.querySelector('.ly-hour b').textContent = label;
+    bar.setAttribute('aria-valuetext', label);
+    if (known) box.querySelector('.ly-body').innerHTML = numbers(date) + legend(); else { pause(); render(); }
+  }
+
+  let frame = 0;
+  /** Run through the chosen day, again and again, until paused. A slow phone draws fewer pictures, at the same pace. */
+  function play() {
+    const list = days(), c = chosen(list[Math.min(st.day, list.length - 1)]);
+    if (!c) return;
+    st.playing = true;
+    let from = c.h >= c.hi - 0.02 ? c.lo : c.h, t0 = performance.now(), next = 0;
+    cancelAnimationFrame(frame);
+    const step = (now) => {
+      if (!st.playing) return;
+      frame = requestAnimationFrame(step);
+      if (now < next) return;
+      const dates = days(), s = span(dates[Math.min(st.day, dates.length - 1)]);
+      if (!st.id || !s || !d.map()) { pause(); return; }
+      from = Math.max(from, s.lo);
+      const h = from + (now - t0) / HOUR_MS;
+      if (h > s.hi + END_MS / HOUR_MS) { from = s.lo; t0 = now; }
+      st.hour = Math.min(s.hi, h > s.hi + END_MS / HOUR_MS ? s.lo : h);
+      const begun = performance.now();
+      moved();
+      next = now + Math.max(45, 3 * (performance.now() - begun));   // at least two thirds of the time stays free for the map
+    };
+    frame = requestAnimationFrame(step);
+  }
+  function pause() { st.playing = false; cancelAnimationFrame(frame); }
+
+  // sliding pauses, and the time stays where it is let go
   document.addEventListener('input', (e) => {
     if (e.target?.id !== 'ly-hour') return;
-    const date = days()[st.day], h = hours(date)[+e.target.value];
-    if (h) { st.hour = +h.iso.slice(11, 13); render(); }
+    const was = st.playing;
+    pause(); sliding = true; st.hour = e.target.value / 60;
+    moved();
+    if (was) { const b = $('#layer-panel [data-act="layer-play"]'); b.innerHTML = PLAY; b.setAttribute('aria-label', t('Play the day')); }
   });
+  document.addEventListener('change', (e) => { if (e.target?.id === 'ly-hour') { sliding = false; render(); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && st.playing) { pause(); render(); } });
 
   function act(name, data = {}) {
-    if (name === 'layers') st.open = !st.open;
+    if (name === 'layers') { st.open = !st.open; if (st.open) pause(); }
     else if (name === 'layer-pick') {
       if (!layerOf(data.id)) return;
       if (!layerOpen(data.id, 0, d.pass())) { d.upsell('layers'); return; }
+      pause(); sliding = false;
+      if ([st.id, data.id].includes('snow')) st.hour = null;   // snow adds up over the day: its time means something else
       if (st.id === data.id) st.id = null;
       else { st.id = data.id; if (st.day >= days().length || !layerOpen(data.id, st.day, d.pass())) st.day = 0; if (!wx() && !d.weather()?.loading) d.refresh(); }
       st.open = false;
     } else if (name === 'layer-day') {
       const i = +data.i;
       if (!layerOpen(st.id, i, d.pass())) { d.upsell('layers'); return; }
-      st.day = i; st.hour = null;
-    } else if (name === 'layer-retry') d.refresh();
-    else if (name === 'layer-off') { st.id = null; st.open = false; }
+      const on = st.playing;
+      pause(); sliding = false; st.day = i; st.hour = null;
+      if (on) { const s = span(days()[i]); if (s) { st.hour = s.lo; play(); } }
+    } else if (name === 'layer-play') { if (st.playing) pause(); else play(); }
+    else if (name === 'layer-retry') d.refresh();
+    else if (name === 'layer-off') { pause(); st.id = null; st.open = false; }
     render(); d.changed();
     if (name === 'layer-pick' && st.id) $('#layer-panel .x')?.focus({ preventScroll: true });
     if (name === 'layer-off') $('#layers-btn')?.focus({ preventScroll: true });
   }
-  return { act, render, reset() { st.id = null; st.open = false; st.day = 0; st.hour = null; st.painted = ''; st.map = null; }, isOpen: () => st.open, close() { st.open = false; render(); }, layer: () => st.id };
+  return { act, render, reset() { pause(); sliding = false; st.id = null; st.open = false; st.day = 0; st.hour = null; st.painted = ''; st.map = null; }, isOpen: () => st.open, close() { st.open = false; render(); }, layer: () => st.id };
 }
