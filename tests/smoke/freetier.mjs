@@ -107,6 +107,16 @@ try {
   await page.locator('#map canvas').first().waitFor({ state: 'visible', timeout: 60000 });
   await landed(page);
 
+  // map layers (#1013): the icons unfold, today's snow colours the mountain, a later day and steepness need the pass
+  await page.locator('#layers-btn').click();
+  await page.locator('#layers-tray [data-id="steep"]').click();
+  await expectUpsell('Every map layer, every day', 'layers-upsell');
+  await page.locator('#layers-tray [data-id="snow"]').click();
+  await page.locator('#layer-panel').waitFor({ state: 'visible', timeout: 5000 });
+  await shot('layers-no-forecast');   // this test answers no weather: the panel says so and offers to try again
+  await page.locator('#layer-panel [data-act="layer-off"]').click();
+  await page.locator('#layer-panel').waitFor({ state: 'hidden', timeout: 5000 });
+
   // History inside the mountain: today's day open, two locked cards under the unlock line
   await page.locator('[data-act="tab"][data-tab="history"]').click();
   await page.locator('#sheet .lock-head').waitFor({ state: 'visible', timeout: 15000 });

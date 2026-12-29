@@ -61,6 +61,12 @@
 
   <div id="resume-bar" class="hidden" role="group" aria-labelledby="resume-text"><span id="resume-text">Sharing paused</span><button class="x" data-act="resume-later" aria-label="Not now">✕</button><button class="btn" data-act="resume-sharing">Resume sharing</button></div>
 
+  <div id="layers" class="hidden">
+    <div id="layers-tray" role="group" aria-label="Weather and ground layers"></div>
+    <button id="layers-btn" data-act="layers" aria-expanded="false" aria-controls="layers-tray" aria-label="Weather and ground layers"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.500 8 12 13l9.500-5z"/><path d="M2.500 12 12 17l9.500-5"/><path d="M2.500 16 12 21l9.500-5"/></svg></button>
+  </div>
+  <section id="layer-panel" class="hidden" aria-label="Map layer"></section>
+
   <button id="searchbtn" class="hidden" data-act="search" aria-label="Search this mountain"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg></button>
   <button id="infobar" class="hidden" data-act="weather" aria-label="Mountain weather"><span class="nm" id="info-name"></span><span class="wx" id="info-wx"></span></button>
   <section id="player" class="hidden"></section>

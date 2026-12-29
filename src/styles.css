@@ -1265,3 +1265,41 @@ body:not(.flying) #fabs button { pointer-events: auto; }
 .rider-stage { position: relative; }
 .rider-stage .reset-look { position: absolute; top: 8px; right: 8px; z-index: 1; padding: 6px 10px; font-size: 13px; }
 .rider-stage .reset-look svg { width: 15px; height: 15px; vertical-align: -3px; }
+
+/* Weather and ground layers (issue #1013, src/layersui.js): the button at the left unfolds named icons above it, and the
+   chosen layer's panel takes the place of the bottom bar. */
+#layers { position: absolute; left: 12px; bottom: calc(var(--tabs) + 84px); z-index: 4; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; pointer-events: none; transition: opacity .45s; }
+#layers-btn { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; color: #eef4fa; background: linear-gradient(180deg, rgba(30, 58, 86, .92), rgba(12, 30, 48, .94)); border: 1px solid var(--edge2); box-shadow: 0 2px 10px rgba(0, 0, 0, .3); pointer-events: auto; }
+#layers-btn.on { background: var(--teal); color: var(--teal-ink); }
+#layers-tray { display: flex; flex-direction: column; gap: 7px; }
+#layers-tray button { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 4px 14px 4px 5px; border-radius: 23px; color: #eef4fa; font-size: 15px; font-weight: 700; background: linear-gradient(180deg, rgba(30, 58, 86, .95), rgba(12, 30, 48, .97)); border: 1px solid var(--edge2); box-shadow: 0 2px 10px rgba(0, 0, 0, .3);
+  opacity: 0; transform: translateY(24px) scale(.7); transform-origin: left bottom; pointer-events: none; transition: opacity .16s, transform .22s cubic-bezier(.2, 1.2, .4, 1); }
+#layers-tray button i { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .1); }
+#layers-tray button > svg { width: 16px; height: 16px; opacity: .75; }
+#layers-tray button.on { background: var(--teal); color: var(--teal-ink); }
+#layers-tray.open button { opacity: 1; transform: none; pointer-events: auto; }
+#layers-tray.open button:nth-last-child(2) { transition-delay: .02s; } #layers-tray.open button:nth-last-child(3) { transition-delay: .04s; } #layers-tray.open button:nth-last-child(4) { transition-delay: .06s; }
+#layers-tray.open button:nth-last-child(5) { transition-delay: .08s; } #layers-tray.open button:nth-last-child(6) { transition-delay: .1s; } #layers-tray.open button:nth-last-child(7) { transition-delay: .12s; }
+#layer-panel { position: absolute; left: 12px; right: 12px; bottom: calc(var(--tabs) + 10px); z-index: 5; max-width: 520px; padding: 10px 14px; border-radius: 18px; color: #eef4fa; background: linear-gradient(180deg, rgba(30, 58, 86, .95), rgba(12, 30, 48, .97)); border: 1px solid var(--edge2); box-shadow: 0 4px 18px rgba(0, 0, 0, .4); }
+.ly-head { display: flex; align-items: center; gap: 8px; font-size: 17px; }
+.ly-head em { font-style: normal; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 9px; background: rgba(255, 255, 255, .16); }
+.ly-head .x { margin-left: auto; width: 40px; height: 40px; margin-block: -6px; margin-right: -8px; font-size: 17px; color: inherit; background: none; position: static; }
+.ly-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 6px 0; text-align: center; }
+.ly-nums div { display: grid; padding: 5px 2px; border-radius: 10px; background: rgba(255, 255, 255, .07); }
+.ly-nums span, .ly-nums small { font-size: 12px; opacity: .8; } .ly-nums b { font-size: 18px; }
+.ly-one { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 6px 0; } .ly-one b { font-size: 22px; } .ly-one span { font-size: 14px; }
+.ly-scale { margin: 8px 12px 4px; } .ly-scale i { display: block; height: 9px; border-radius: 5px; }
+.ly-scale span { position: relative; display: block; height: 17px; } .ly-scale b { position: absolute; top: 2px; transform: translateX(-50%); font-size: 11px; font-weight: 600; white-space: nowrap; opacity: .85; }
+.ly-keys { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 6px 0; font-size: 13px; } .ly-keys i { display: inline-block; width: 13px; height: 13px; border-radius: 4px; margin-right: 6px; vertical-align: -2px; }
+.ly-hour { display: flex; align-items: center; gap: 12px; } .ly-hour output { min-width: 44px; font-weight: 700; } .ly-hour input { flex: 1; min-width: 0; height: 32px; accent-color: var(--teal); }
+.ly-days { display: flex; gap: 6px; overflow-x: auto; margin: 4px -14px 2px; padding: 2px 14px; scrollbar-width: none; }
+.ly-days button { flex: none; display: flex; align-items: center; gap: 5px; min-height: 38px; padding: 0 13px; border-radius: 19px; font-size: 14px; font-weight: 700; color: inherit; background: rgba(255, 255, 255, .1); } .ly-days button.on { background: var(--teal); color: var(--teal-ink); } .ly-days svg { width: 14px; height: 14px; opacity: .8; }
+.ly-note { margin: 4px 0 0; font-size: 12px; line-height: 1.35; opacity: .82; }
+body.layer-on #infobar, body.layer-on #searchbtn { display: none; }
+body.layer-on #layers, body.layer-on #fabs { bottom: calc(var(--tabs) + 22px + var(--ly-h, 190px)); }
+body.playing #layers, body.navigating #layers, body.playing #layer-panel, body.navigating #layer-panel { display: none; }
+body.flying #layers, body.flying #layer-panel { opacity: 0; pointer-events: none; }
+#resume-bar:not(.hidden) ~ #layers { visibility: hidden; }
+html.tablet #layers, html.tablet #layer-panel { left: calc(var(--side) + 12px); }
+/* on a short screen the icons are smaller, still in one column, so they never reach the buttons at the right or SOS */
+@media (max-height: 760px) { #layers-tray { gap: 5px; } #layers-tray button { min-height: 40px; font-size: 14px; } #layers-tray button i { width: 32px; height: 32px; } }
