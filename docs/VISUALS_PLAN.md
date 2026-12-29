@@ -178,7 +178,11 @@ Rules it keeps:
   close by; 0 (steps 2 and 3, battery saver) plain snow, forest and rock colours, returned before any pattern is read, with
   the plain sky. Forest and rock patterns are only read where there is forest or steep ground.
 - **A step down that helps little is not proof that the phone is slowed by heat.** Step 1 still draws as many pixels, so a
-  phone short of pixels gains nothing from it; `measure` judges only from step 2 on (`LIGHT_STEP`).
+  phone short of pixels gains nothing from it; `measure` judges only from step 2 on (`LIGHT_STEP`), against the step
+  where the steps down began.
+- **Plain once, plain for that mountain** (`keepPlain`): when the automatic quality has dropped to the plain ground, trees and
+  sharpness may come back but the ground does not, so the mountain never changes its look back and forth. Battery saver
+  gives it back when it ends.
 - **It can be switched off:** "Real landscape" in More, from the next mountain opened. The patterns are then left out of the
   shader altogether. The same happens by itself when a phone's graphics chip refuses the shader (`shaderFailed`).
 

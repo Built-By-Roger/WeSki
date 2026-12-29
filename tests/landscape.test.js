@@ -1,5 +1,5 @@
 // The landscape's pure parts: the ground's patterns, the shape of the land, and the thick forest close to the camera.
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { TILE, noiseTile, crownTile, rockTile, reliefMap } from '../src/landscape.js';
 import { cellTrees, NearForest, CELL, SIDE, PER_CELL, CLEAR } from '../src/nearforest.js';
 import { prepInput, prepTerrain, prepBuffers, groundFields } from '../src/terrainprep.js';
@@ -79,6 +79,16 @@ describe('thick forest close by', () => {
     expect(on(300, 16)).toBeGreaterThan(100);
     expect(all.every(([, , tall]) => tall > 10 && tall < 25)).toBe(true);
   });
+  it('a lift that bends is kept clear along its whole line', () => {
+    const lifts = [{ pts: [80, 300, 300, 700, 80, 1100] }], near = (o) => {
+      let k = 0;
+      for (let j = 0; j < 20; j++) for (let i = 0; i < 10; i++) for (const [x, y] of cellTrees(i, j, { ...src, lifts: o })) if (y > 300 && y < 1100 && Math.abs(x - (300 - Math.abs(y - 700) * 0.55)) < 10) k++;
+      return k;
+    };
+    expect(near([])).toBeGreaterThan(20);
+    expect(near([{ ...lifts[0], hide: true }])).toBe(near([]));
+    expect(near(lifts)).toBe(0);
+  });
   it('keeps clear of a person, and closes again behind them', () => {
     const f = new NearForest(src, new BufferGeometry(), new Material(), (x, y) => new Vector3(x, 0, -y), () => new Color(1, 1, 1));
     const nearest = (x, y) => { const A = f.mesh.instanceMatrix.array; let d = Infinity; for (let k = 0; k < SIDE * SIDE * PER_CELL; k++) if (A[k * 16]) d = Math.min(d, Math.hypot(A[k * 16 + 12] - x, -A[k * 16 + 14] - y)); return d; };
@@ -114,9 +124,13 @@ describe('thick forest close by', () => {
 describe('automatic quality', () => {
   // a phone that takes `ms` milliseconds a frame at each quality step, moved for `rounds` measurements of 40 frames
   const settle = (ms, rounds) => {
-    const m = Object.assign(Object.create(SkiMap.prototype), { q: 0, resize() {} });
+    const m = Object.assign(Object.create(SkiMap.prototype), { q: 0, landscape: true, looks: [], resize() {} });
     let now = 1e6;
-    for (let k = 0; k < rounds * 40; k++) { now += ms[m.q]; m.measure(ms[m.q], now); }
+    for (let k = 0; k < rounds * 40; k++) {
+      now += ms[m.q]; m.measure(ms[m.q], now);
+      const look = m.detail() > 0;
+      if (look !== m.looks.at(-1)) m.looks.push(look);
+    }
     return m;
   };
   it('a phone short of pixels, where the first step down helps little, ends at a cheap step', () => {
@@ -129,5 +143,46 @@ describe('automatic quality', () => {
     const m = settle([36, 36, 36, 36], 12);
     expect([m.q, m.perf.limited]).toEqual([0, true]);
   });
+  it('gains are counted from where the steps down began', () => {
+    const m = settle([36, 32, 29, 17], 12);
+    expect(m.q).toBeGreaterThanOrEqual(2);
+    expect(m.perf.limited).toBe(false);
+  });
+  it('the ground goes plain once and stays plain, while the other quality may rise', () => {
+    const m = settle([36, 35, 16.7, 16.7], 600);
+    expect(m.raisedAt).toBeGreaterThan(0);
+    expect(m.looks).toEqual([true, false]);
+  });
+  it('battery saver gives the landscape back afterwards', () => {
+    const m = settle([16, 16, 16, 16], 1);
+    m.setSaver(true); expect(m.detail()).toBe(0);
+    m.setSaver(false); expect(m.detail()).toBe(2);
+  });
   it('a fast phone keeps the best step', () => expect(settle([16, 16, 16, 16], 12).q).toBe(0));
+});
+
+describe('when the graphics chip refuses the landscape', () => {
+  const failed = (source) => {
+    const m = Object.assign(Object.create(SkiMap.prototype), { landscape: true, landDetail: { value: 2 }, landMats: [new Material(), new Material()],
+      nearTrees: { mesh: { visible: true } }, nearAt: { value: new Vector3(1, 2, 440) } });
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    m.shaderFailed({ getShaderInfoLog: () => 'too many samplers', getShaderSource: () => source }, 'vs', 'fs');
+    expect(log.mock.calls[0].join(' ')).toContain('too many samplers');
+    log.mockRestore();
+    return m;
+  };
+  it('draws the plain ground instead, without the patterns', () => {
+    const m = failed('uniform sampler2D uRock;');
+    expect([m.detail(), m.landDetail.value, m.nearTrees.mesh.visible, m.nearAt.value.z, m.needsRender]).toEqual([0, 0, false, 0, true]);
+    expect(m.landMats.map((x) => x.version)).toEqual([1, 1]);      // compiled again
+    expect(m.landGLSL()).toMatch(/^#define PLAIN_GROUND/);
+  });
+  it('leaves the ground alone when another shader failed', () => expect(failed('void main() {}').detail()).toBe(2));
+});
+
+it('people, pins and flags on show are kept clear, hidden ones are not', () => {
+  const at = (x, y, visible = true) => ({ visible, position: new Vector3(x, 5, y) });
+  const m = Object.assign(Object.create(SkiMap.prototype), { local: (x, z) => [x, -z], meObj: at(1, -1), pinObj: at(2, -2, false), navPinObj: at(3, -3), meetObj: at(4, -4), playObj: at(5, -5, false),
+    friends: new Map([['a', { obj: at(6, -6) }], ['b', { obj: at(7, -7, false) }]]), cars: new Map([['c', at(8, -8)]]) });
+  expect(m.inView()).toEqual([[1, 1], [3, 3], [4, 4], [6, 6], [8, 8]]);
 });

@@ -10,6 +10,8 @@ export const REACH = CELL * SIDE / 2;
 export const CLEAR = 45, STEP = 10;
 // how near the edge of a run, glade or lift line a tree may stand (groundFields: 0.5 is the edge, more is inside)
 const EDGE = 0.35 * 255;
+// how near a lift's line a tree may stand: the 9 m cut each side, and room for its own branches
+const LIFT_CUT = 14;
 
 const hash = (a, b, c) => { let h = Math.imul(a, 374761393) ^ Math.imul(b, 668265263) ^ Math.imul(c, 2147483629); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 
@@ -17,9 +19,14 @@ const hash = (a, b, c) => { let h = Math.imul(a, 374761393) ^ Math.imul(b, 66826
  * The trees of one square, as [x, y, height (m), a number of its own from 0 to 1], in local metres: where the canopy file
  * has trees, as closed as it says and as tall. Never on a run, glade, slope outline, lift line or base area, nor on the
  * hatching of freeride and extreme terrain: all read from the picture the ground itself is drawn from (groundFields), so
- * nothing painted there is covered. spots: places to keep clear (CLEAR).
+ * nothing painted there is covered. That picture has a lift as one straight line from end to end, so lifts that bend are
+ * kept clear along all their points too. spots: places to keep clear (CLEAR).
  */
-export function cellTrees(ci, cj, { canopy, fields, W, H }, spots = []) {
+export function cellTrees(ci, cj, { canopy, fields, W, H, lifts = [] }, spots = []) {
+  const cuts = [], x0 = ci * CELL - LIFT_CUT, y0 = cj * CELL - LIFT_CUT, wide = CELL + 2 * LIFT_CUT;
+  for (const { pts: p, hide } of lifts) if (!hide) for (let i = 0; i + 3 < p.length; i += 2) {
+    if (Math.max(p[i], p[i + 2]) >= x0 && Math.min(p[i], p[i + 2]) <= x0 + wide && Math.max(p[i + 1], p[i + 3]) >= y0 && Math.min(p[i + 1], p[i + 3]) <= y0 + wide) cuts.push([p[i], p[i + 1], p[i + 2] - p[i], p[i + 3] - p[i + 1]]);
+  }
   const out = [], { field, zc, tw, th } = fields, across = Math.ceil(Math.sqrt(PER_CELL)), step = CELL / across;
   for (let k = 0; k < PER_CELL; k++) {
     const x = (ci * CELL) + ((k % across) + hash(ci, cj, k * 4)) * step, y = (cj * CELL) + (Math.floor(k / across) + hash(ci, cj, k * 4 + 1)) * step;
@@ -29,6 +36,7 @@ export function cellTrees(ci, cj, { canopy, fields, W, H }, spots = []) {
     if (canopy.cover[o] <= 60 || hash(ci, cj, k * 4 + 3) > canopy.cover[o] / 255) continue;
     const f = Math.min(th - 1, Math.floor((y / H) * th)) * tw + Math.min(tw - 1, Math.floor((x / W) * tw)), zone = zc[f] & 15;
     if (field[f * 4] > EDGE || field[f * 4 + 1] > EDGE || ((zone === 1 || zone === 2) && field[f * 4 + 2] > EDGE)) continue;
+    if (cuts.some(([ax, ay, dx, dy]) => { const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(x - ax - t * dx, y - ay - t * dy) < LIFT_CUT; })) continue;
     if (spots.some(([sx, sy]) => Math.hypot(x - sx, y - sy) < CLEAR)) continue;
     out.push([x, y, Math.min(35, Math.max(4, canopy.height[o] || 12)) * (0.7 + r * 0.45), r]);
   }

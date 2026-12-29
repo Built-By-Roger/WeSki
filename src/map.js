@@ -496,8 +496,8 @@ export class SkiMap {
     return this._landU;
   }
 
-  /** How the ground is painted now (QUALITY detail). */
-  detail() { return this.landscape ? QUALITY[this.q || 0].detail : 0; }
+  /** How the ground is painted now (QUALITY detail); plain for good on this mountain once the phone needed it (measure). */
+  detail() { return this.landscape && !this.keepPlain ? QUALITY[this.q || 0].detail : 0; }
 
   /** The ground's shader code, without the patterns when the landscape is off. */
   landGLSL() { return `${this.landscape ? '' : '#define PLAIN_GROUND\n'}${LANDSCAPE_GLSL}`; }
@@ -893,7 +893,7 @@ if (uOvMode == 1) { vec4 o = texture2D(uOvRamp, vec2(clamp((vTFoot.y - uOvLo) / 
     this.treeTotal = spots.length;
     this.scene.add(this.trees);
     if (this.canopy) {
-      this.nearTrees = new NearForest({ canopy: this.canopy, fields: this.prep.fields, W: (nx - 1) * cell, H: (ny - 1) * cell }, geo, treeMat, (x, y) => this.world(x, y), tint);
+      this.nearTrees = new NearForest({ canopy: this.canopy, fields: this.prep.fields, W: (nx - 1) * cell, H: (ny - 1) * cell, lifts: this.resort.lifts }, geo, treeMat, (x, y) => this.world(x, y), tint);
       this.scene.add(this.nearTrees.mesh);
     }
   }
@@ -2107,14 +2107,13 @@ if (uOvMode == 1) { vec4 o = texture2D(uOvRamp, vec2(clamp((vTFoot.y - uOvLo) / 
     if (this.limited && avg < 24) this.limited = false;
     this.perf = { fps: Math.round(1000 / avg), q, limited: !!this.limited };
     if (this.autoQuality === false || this.limited || this.saver) return;
-    // Did the last step down buy anything? If frames are no faster, the phone itself is holding
+    // Did stepping down buy anything, against the step it started from? If frames are no faster, the phone itself is holding
     // the app back (heat, battery saving): lower quality cannot help, so give the quality back
     // and leave it alone until the frame rate recovers.
     if (this.dropFrom) {
       const { avg: before, q: q0 } = this.dropFrom;
-      this.dropFrom = null;
       if (avg > before * 0.88 && q >= LIGHT_STEP) {
-        this.limited = true; this.setQuality(q0); this.holdUntil = now + 6000;
+        this.dropFrom = null; this.limited = true; this.setQuality(q0); this.holdUntil = now + 6000;
         this.perf = { fps: Math.round(1000 / avg), q: this.q, limited: true };
         return;
       }
@@ -2122,11 +2121,12 @@ if (uOvMode == 1) { vec4 o = texture2D(uOvRamp, vec2(clamp((vTFoot.y - uOvLo) / 
     if (avg > 24 && q < QUALITY.length - 1) {
       // dropping straight after a raise means the raise was too much: wait longer before retrying
       if (now - (this.raisedAt || -1e9) < 8000) this.raiseWait = Math.min(600000, (this.raiseWait || 20000) * 3);
-      this.dropFrom = { avg, q: this.qBeforeDrops ?? q };
-      this.qBeforeDrops = this.dropFrom.q;
+      this.dropFrom ||= { avg, q };       // where a row of steps down began
+      // the ground stays plain from here on: the quality may rise again, but the mountain must not change its look with it
+      if (!QUALITY[q + 1].detail) this.keepPlain = true;
       this.setQuality(q + 1); this.holdUntil = now + (this.raiseWait || 20000);
     } else {
-      this.qBeforeDrops = null;
+      this.dropFrom = null;
       if (avg < 17.6 && q > 0 && now > (this.holdUntil || 0)) { this.setQuality(q - 1); this.raisedAt = now; this.holdUntil = now + 6000; }
     }
   }
