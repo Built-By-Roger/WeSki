@@ -1162,4 +1162,9 @@ export default {
   2877: "Hora",
   2878: "Nieve, lluvia, cota de cero grados, temperatura y viento de hoy en el mapa 3D",
   2879: "Todas las capas del mapa: los próximos días, inclinación, sol y sombra",
+  2880: "Más adelante: previsión aproximada",
+  2881: "En la cima, según dos modelos meteorológicos: el valor más bajo y el más alto. Si están muy separados, es incierto. Con tanta antelación no hay puntuación de esquí.",
+  2882: "un modelo",
+  2883: "Previsión aproximada de dos modelos meteorológicos, del valor más bajo al más alto. El color muestra el punto medio.",
+  2884: "Una previsión aproximada de hasta 15 días",
 };

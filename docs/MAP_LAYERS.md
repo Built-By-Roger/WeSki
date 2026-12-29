@@ -23,6 +23,8 @@ the numbers, the colour scale and the day and hour. The owners approved the idea
   wind drift, valley cold air and lee slopes are not known, and the panel says so.
 - **"Today" is what is still to come**, from the current hour. Another day is the whole local day.
 - **Unknown is never zero.** A day with any unknown hour is not coloured and the panel says why.
+- **Days 8 to 15** exist for new snow only, from the `outlook` of two models (`docs/FORECAST_SOURCES.md`). The panel shows
+  the lowest and the highest, and the colour the middle of the two.
 - **Steepness** comes from the terrain the map is drawn with, so narrow cliffs can look gentler. It is not avalanche
   information, and must never be presented as such.
 - **Sun and shade** uses the sun's place at that hour in the mountain's own time zone. Ridges outside the map are not

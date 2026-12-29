@@ -1299,3 +1299,8 @@ body.flying #layers, body.flying #layer-panel { opacity: 0; pointer-events: none
 html.tablet #layers, html.tablet #layer-panel { left: calc(var(--side) + 12px); }
 /* on a short screen the icons are smaller, still in one column, so they never reach the buttons at the right or SOS */
 @media (max-height: 760px) { #layers-tray { gap: 5px; } #layers-tray button { min-height: 40px; font-size: 14px; } #layers-tray button i { width: 32px; height: 32px; } }
+.ly-nums b.r { font-size: 15px; }
+.fc-outlook table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+.fc-outlook th, .fc-outlook td { padding: 7px 4px; text-align: right; border-top: 1px solid rgba(255, 255, 255, .1); font-variant-numeric: tabular-nums; }
+.fc-outlook th:first-child { text-align: left; font-weight: 600; } .fc-outlook thead th { border-top: 0; font-size: 12px; font-weight: 600; color: var(--muted); }
+.fc-outlook th small { display: block; font-weight: 400; color: var(--muted); }

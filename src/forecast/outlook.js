@@ -31,3 +31,20 @@ export function outlookDays(outlook) {
     };
   }).filter((d) => [d.summit, d.base].some((s) => Object.values(s).some(Boolean)));
 }
+
+/** A range as text: "5 – 12 cm", one value when both ends read the same, "–" when unknown. */
+export function rangeText(range, fmt) {
+  if (!range) return '–';
+  const [a, b] = range.map(fmt);
+  if (a === b) return a;
+  const unit = /[^\d.,\s<-][^\d]*$/.exec(b)?.[0];   // the unit is said once
+  return `${unit && a.endsWith(unit) ? a.slice(0, -unit.length).trimEnd() : a} – ${b}`;
+}
+
+/** Snow of an outlook day at height z (m), as [lowest, highest] cm: even between base and summit. null when unknown. */
+export function outlookSnowAt(day, z, top, bot) {
+  const s = day?.summit?.snow, b = day?.base?.snow;
+  if (!s || !b) return null;
+  const f = top > bot ? Math.min(1, Math.max(0, (z - bot) / (top - bot))) : 1;
+  return [0, 1].map((i) => b[i] + (s[i] - b[i]) * f);
+}

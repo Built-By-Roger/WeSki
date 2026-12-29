@@ -8,7 +8,9 @@ import { outlookFor, localDays } from '../worker/sources/outlook.js';
 import { forgetModels, shardOf } from '../worker/sources/models.js';
 import { weatherResponse } from '../worker/capture.js';
 import { hourGrid, hourLabel } from '../worker/weather-util.js';
-import { outlookDays } from '../src/forecast/outlook.js';
+import { outlookDays, outlookSnowAt, rangeText } from '../src/forecast/outlook.js';
+import { outlookCard } from '../src/forecast/outlookcard.js';
+import { SCALES, outlookRamp, scaleAt } from '../src/maplayers.js';
 
 const H = 3600e3;
 const recorded = (model) => JSON.parse(readFileSync(new URL(`./fixtures/forecast/models/${model}-three-resorts.json`, import.meta.url), 'utf8')).body;
@@ -197,4 +199,38 @@ print(json.dumps(x.long_cell(rows, [144, 150, 156], None, 1000.4, 'ecmwf-long'))
 
 it('the fixtures sit in the shard the Worker looks in', () => {
   for (const m of ['gfs-long', 'ecmwf-long']) for (const [n, sh] of Object.entries(recorded(m).shards)) for (const id of Object.keys(sh.resorts)) expect(shardOf(id)).toBe(n);
+});
+
+describe('the outlook on screen', () => {
+  const day = (date, ...sites) => ({ date, models: Object.fromEntries(sites.map((s, i) => [`m${i}`, { summit: s, base: { ...s, snowCm: s.snowCm / 2 } }])) });
+  const site = (snowCm, tMin, tMax) => ({ snowCm, rainMm: 0, tMin, tMax, windMax: 3, frzMin: null, frzMax: null });
+  const outlook = { v: 1, days: [day('2027-01-05', site(4, -9, -2), site(12, -7, 1)), day('2027-01-06', site(2, -5, 0))] };
+
+  it('says the unit once, one value when both ends read the same, and a dash when unknown', () => {
+    const cm = (v) => `${Math.round(v)} cm`;
+    expect(rangeText([4, 12], cm)).toBe('4 – 12 cm');
+    expect(rangeText([4.1, 4.3], cm)).toBe('4 cm');
+    expect(rangeText([0, 3], (v) => (v ? '1.2 in' : '0 in'))).toBe('0 – 1.2 in');
+    expect(rangeText([-9, 1], (v) => `${v}°C`)).toBe('-9 – 1°C');
+    expect(rangeText([0.2, 5], (v) => (v < 1 ? '<1 cm' : '5 cm'))).toBe('<1 – 5 cm');
+    expect(rangeText(null, cm)).toBe('–');
+  });
+  it('shows only the days after the scored forecast, and marks a day only one model knows', () => {
+    const fmt = { snow: (v) => `${v} cm`, rain: (v) => `${v} mm`, temp: (v) => `${v}°`, day: (d) => d };
+    const html = outlookCard(outlook, '2027-01-04', fmt);
+    expect(html).toContain('4 – 12 cm');
+    expect(html).toContain('-9 – 1°');
+    expect(html.match(/one model/g)).toHaveLength(1);
+    expect(outlookCard(outlook, '2027-01-05', fmt)).not.toContain('2027-01-05');
+    expect(outlookCard(outlook, '2027-01-06', fmt)).toBe('');
+    expect(outlookCard(undefined, '2027-01-01', fmt)).toBe('');
+  });
+  it('colours the mountain by the middle of the range at each height, and not at all when unknown', () => {
+    const [d] = outlookDays(outlook);
+    expect(outlookSnowAt(d, 1500, 2000, 1000)).toEqual([3, 9]);
+    expect(outlookSnowAt(d, 3000, 2000, 1000)).toEqual([4, 12]);
+    const ramp = outlookRamp(d, 2000, 1000, 1000, 2000);
+    expect([...ramp.slice(-4, -1)]).toEqual(scaleAt(SCALES.snow, 7.99).slice(0, 3).map((v) => Math.floor(v)));
+    expect(outlookRamp({ ...d, base: { snow: null } }, 2000, 1000, 1000, 2000)).toBe(null);
+  });
 });

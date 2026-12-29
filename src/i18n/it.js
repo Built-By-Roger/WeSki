@@ -1162,4 +1162,9 @@ export default {
   2877: "Ora",
   2878: "Neve, pioggia, zero termico, temperatura e vento di oggi sulla mappa 3D",
   2879: "Tutti i livelli della mappa: i prossimi giorni, pendenza, sole e ombra",
+  2880: "Più avanti: tendenza indicativa",
+  2881: "In cima, da due modelli meteo: il valore più basso e il più alto. Se sono lontani, è incerto. Con tanto anticipo non c’è un punteggio sci.",
+  2882: "un modello",
+  2883: "Tendenza indicativa di due modelli meteo, dal valore più basso al più alto. Il colore mostra il valore medio.",
+  2884: "Una tendenza indicativa fino a 15 giorni",
 };

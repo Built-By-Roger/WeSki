@@ -1162,4 +1162,9 @@ export default {
   2877: "Uur",
   2878: "Sneeuw, regen, nulgradengrens, temperatuur en wind van vandaag op de 3D-kaart",
   2879: "Elke kaartlaag: de komende dagen, steilheid, zon en schaduw",
+  2880: "Verder vooruit: ruwe verwachting",
+  2881: "Op de top, uit twee weermodellen: de laagste en de hoogste waarde. Ver uit elkaar betekent onzeker. Zo ver vooruit is er geen skiscore.",
+  2882: "één model",
+  2883: "Ruwe verwachting uit twee weermodellen, van laagste naar hoogste. De kleur toont het midden.",
+  2884: "Een ruwe verwachting tot 15 dagen",
 };

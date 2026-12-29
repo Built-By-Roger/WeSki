@@ -11,6 +11,7 @@ import { setupGrid } from './gridkeys.js';
 import { createTripScreen } from './tripscreen.js';
 import { MATCH_KM } from './pin.js';
 import { loadForecast, withHistory, sourceAgeHours, columnDates, bandOf, timeBlocks, windowSummary, blockOfHour, ageHoursOf, isStale, rescored, localToday, statusAgeHours } from './data.js';
+import { outlookCard } from './outlookcard.js';
 import { FREE_FORECAST_DAYS, forecastActionPaid, tasteResort, tasteDates, forecastDayOpen } from '../passrules.js';
 import { dayStats } from './daystats.js';
 import { FC_SHEETS } from './sheets.js';
@@ -82,6 +83,7 @@ const fmtSpeed = (ms) => (ms == null ? '–' : `${Math.round(imperial() ? ms * 2
 // The very-cold note carries °C from the engine; show it in the viewer's units.
 const noteShown = (n) => (n.code === 'NT_VERY_COLD' ? { ...n, params: [fmtTemp(n.params?.[0])] } : n);
 const fmtSnow = (cm) => (imperial() ? `${(cm / 2.54).toFixed(cm < 25.4 ? 1 : 0)} in` : `${Math.round(cm)} cm`);
+const fmtRain = (mm) => (imperial() ? `${(mm / 25.4).toFixed(1)} in` : `${Math.round(mm)} mm`);
 const fmtVis = (m) => (m == null ? '–' : imperial() ? `${(m / 1609.34).toFixed(m < 1609 ? 1 : 0)} mi` : `${(m / 1000).toFixed(m < 1000 ? 1 : 0)} km`);
 
 // ---------- loading
@@ -530,7 +532,8 @@ export function sheetDay(arg) {
   else if (locked(arg.date)) body = `<div class="card fc-lock"><p>${t('See all your mountains, the later days and the trip planner with a pass')}</p><button class="btn" data-act="fc-upsell">${t('See the full forecast')} <span class="pass-badge">${t('Pass')}</span></button></div>`;
   else {
     const day = dayOf(forecast, arg.date);
-    body = dayBody(resort, forecast, day) + /* safe: the card escapes every value (src/forecast/snowdepth.js) */ snowDepthCard(forecast.history?.snowDepth, day, imperial(), forecast.weather?.snowpack);
+    body = dayBody(resort, forecast, day) + /* safe: the card escapes every value (src/forecast/snowdepth.js) */ snowDepthCard(forecast.history?.snowDepth, day, imperial(), forecast.weather?.snowpack)
+      + (free ? '' : /* safe: the card escapes every value (src/forecast/outlookcard.js) */ outlookCard(forecast.weather?.outlook, dates.at(-1), { snow: fmtSnow, rain: fmtRain, temp: fmtTemp, day: fmtShortDate }));
   }
   const hours = forecast ? ageHoursOf(forecast.at) : 0;
   const foot = forecast ? `<div class="wx-foot fc-foot"><div class="grow"><b>${ageLine(forecast)}</b>${isStale(hours) || forecast.serverStale ? `<br>${t('Some forecasts are older than usual.')}` : ''}</div><button class="btn" data-act="fc-refresh">${esc(fc.updating ? t('Updating…') : online() ? t('Refresh') : t('Refresh when online'))}</button></div>${credits([forecast])}` : '';

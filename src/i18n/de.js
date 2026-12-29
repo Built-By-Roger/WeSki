@@ -1162,4 +1162,9 @@ export default {
   2877: "Stunde",
   2878: "Schnee, Regen, Nullgradgrenze, Temperatur und Wind von heute auf der 3D-Karte",
   2879: "Alle Kartenebenen: die nächsten Tage, Steilheit, Sonne und Schatten",
+  2880: "Weiter voraus: grober Ausblick",
+  2881: "Am Gipfel, aus zwei Wettermodellen: der niedrigste und der höchste Wert. Liegen sie weit auseinander, ist es unsicher. So weit voraus gibt es keine Skiwertung.",
+  2882: "ein Modell",
+  2883: "Grober Ausblick aus zwei Wettermodellen, vom niedrigsten zum höchsten Wert. Die Farbe zeigt die Mitte.",
+  2884: "Ein grober Ausblick für bis zu 15 Tage",
 };

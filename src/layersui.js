@@ -3,7 +3,8 @@
 // src/maplayers.js, the painting in SkiMap.setLayer. Text goes through the translator like every other screen.
 import { t } from './i18n.js';
 import { esc } from './safetext.js';
-import { LAYERS, SCALES, layerOf, layerOpen, layerDays, hoursOf, rampFor, scaleAt, dayPrecipAt, tempAt, windAt, freezingAt, sunAt, zonedMs } from './maplayers.js';
+import { outlookDays, outlookSnowAt, rangeText } from './forecast/outlook.js';
+import { outlookRamp, LAYERS, SCALES, layerOf, layerOpen, layerDays, hoursOf, rampFor, scaleAt, dayPrecipAt, tempAt, windAt, freezingAt, sunAt, zonedMs } from './maplayers.js';
 
 const svg = (d) => `<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const LOOK = {
@@ -28,7 +29,11 @@ export function createLayersUi(d) {
   const failed = () => { const w = d.weather(); return !!w && !w.loading && (!!w.error || !wx()); };
   const wx = () => { const w = d.weather(); return w?.data?.summit?.hourly && w.data.base?.hourly ? w.data : null; };
 
-  const days = () => { const w = wx(); return w ? layerDays(w.summit) : [new Intl.DateTimeFormat('en-CA', { timeZone: d.place()?.tz }).format(new Date())]; };
+  /** The days after the forecast's own, up to day 15: snow only, as a range from two models (issue #1014). */
+  const later = () => { const w = wx(); if (!w || st.id !== 'snow') return []; const last = layerDays(w.summit).at(-1); return outlookDays(w.outlook).filter((x) => x.date > last && x.summit.snow && x.base.snow); };
+  const laterDay = (date) => later().find((x) => x.date === date) || null;
+
+  const days = () => { const w = wx(); return w ? [...layerDays(w.summit), ...later().map((x) => x.date)] : [new Intl.DateTimeFormat('en-CA', { timeZone: d.place()?.tz }).format(new Date())]; };
   /** The hours that can be chosen, as "YYYY-MM-DDTHH" labels with their index in the forecast (null for the sun, which needs none). */
   function hours(date) {
     if (st.id === 'sun') return Array.from({ length: 15 }, (_, k) => ({ iso: `${date}T${String(k + 6).padStart(2, '0')}:00`, i: null }));
@@ -58,7 +63,8 @@ export function createLayersUi(d) {
       const p = d.place(), h = chosen(date);
       l = { sun: sunAt(zonedMs(h.iso, p.tz), p.lat, p.lon) };
     } else if (st.id) {
-      const o = inputs(date), [lo, hi] = map.layerRange(), ramp = o && rampFor(st.id, o, lo, hi);
+      const o = inputs(date), [lo, hi] = map.layerRange(), far = laterDay(date);
+      const ramp = far ? outlookRamp(far, o.top, o.bot, lo, hi) : o && rampFor(st.id, o, lo, hi);
       ok = !!ramp;
       if (ramp) l = { ramp, line: st.id === 'freeze' ? freezingAt(o.summit, o.base, o.hour) : null };
     }
@@ -87,7 +93,7 @@ export function createLayersUi(d) {
   /** The numbers at the summit, half way and the base. */
   function numbers(date) {
     if (st.id === 'steep' || st.id === 'sun') return '';
-    const o = inputs(date), f = d.fmt;
+    const o = inputs(date), f = d.fmt, far = laterDay(date);
     if (!o) return '';
     if (st.id === 'freeze') {
       const z = freezingAt(o.summit, o.base, o.hour);
@@ -97,6 +103,7 @@ export function createLayersUi(d) {
     }
     const cell = ([name, z]) => {
       let v = '–';
+      if (far) return `<div><span>${esc(t(name))}</span><b class="r">${esc(rangeText(outlookSnowAt(far, z, o.top, o.bot), f.snow))}</b><small>${esc(f.height(z))}</small></div>`;
       if (st.id === 'temp') { const x = tempAt(z, o.summit.hourly.temperature_2m[o.hour], o.base.hourly.temperature_2m[o.hour], o.top, o.bot); if (x != null) v = esc(f.temp(x)); }
       else if (st.id === 'wind') { const x = windAt(z, o.summit, o.base, o.hour, o.top, o.bot); if (x != null) v = esc(f.wind(x)); }
       else {
@@ -121,7 +128,7 @@ export function createLayersUi(d) {
       return `<button data-act="layer-day" data-i="${i}" class="${i === st.day ? 'on' : ''}" aria-pressed="${i === st.day}">${esc(i === 0 && L.time === 'day' ? t('Rest of today') : d.fmt.day(x, i))}${open ? '' : LOCK}</button>`;
     }).join('')}</div>`;
     const slider = h && hs.length > 1 ? `<div class="ly-hour"><output>${esc(d.fmt.hour(h.iso))}</output><input type="range" id="ly-hour" min="0" max="${hs.length - 1}" step="1" value="${hs.findIndex((x) => x.iso === h.iso)}" aria-label="${t('Hour')}" aria-valuetext="${esc(d.fmt.hour(h.iso))}"/></div>` : '';
-    return { head: `<div class="ly-head"><b>${esc(t(LOOK[st.id][0]))}</b><em>${t('Beta')}</em><button class="x" data-act="layer-off" aria-label="${t('Take the layer off the map')}">✕</button></div>`, body, slider, chips, note: `<p class="ly-note">${esc(t(LOOK[st.id][2]))}</p>` };
+    return { head: `<div class="ly-head"><b>${esc(t(LOOK[st.id][0]))}</b><em>${t('Beta')}</em><button class="x" data-act="layer-off" aria-label="${t('Take the layer off the map')}">✕</button></div>`, body, slider, chips, note: `<p class="ly-note">${esc(t(laterDay(date) ? 'Rough outlook from two weather models, lowest to highest. The colour shows the middle.' : LOOK[st.id][2]))}</p>` };
   }
 
   /** The buttons stand above the panel, however tall it is. */
@@ -174,7 +181,7 @@ export function createLayersUi(d) {
       if (!layerOf(data.id)) return;
       if (!layerOpen(data.id, 0, d.pass())) { d.upsell('layers'); return; }
       if (st.id === data.id) st.id = null;
-      else { st.id = data.id; if (!layerOpen(data.id, st.day, d.pass())) st.day = 0; if (!wx() && !d.weather()?.loading) d.refresh(); }
+      else { st.id = data.id; if (st.day >= days().length || !layerOpen(data.id, st.day, d.pass())) st.day = 0; if (!wx() && !d.weather()?.loading) d.refresh(); }
       st.open = false;
     } else if (name === 'layer-day') {
       const i = +data.i;

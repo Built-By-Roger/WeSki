@@ -5,6 +5,8 @@
 // `w` is one site of the weather answer (summit or base): `w.hourly.time[]`, `temperature_2m[]`, `snowfall[]` (cm),
 // `rain[]` (mm), `wind_speed_10m[]` (m/s), `freezing_level_height[]` (m). Unknown hours are null and stay unknown.
 
+import { outlookSnowAt } from './forecast/outlook.js';
+
 /** Every layer: `time` is what the panel lets you choose ('day' a whole day, 'hour' an hour of a day, null nothing). */
 export const LAYERS = [
   { id: 'snow', time: 'day', free: 'today' },
@@ -15,6 +17,17 @@ export const LAYERS = [
   { id: 'steep', time: null, free: null },
   { id: 'sun', time: 'hour', free: null },
 ];
+/** Colour strip for the snow of one outlook day (days 8 to 15): the middle of the models' range at each height. */
+export function outlookRamp(day, top, bot, lo, hi, n = 256) {
+  const out = new Uint8Array(n * 4);
+  for (let i = 0; i < n; i++) {
+    const r = outlookSnowAt(day, lo + ((hi - lo) * (i + 0.5)) / n, top, bot);
+    if (!r) return null;
+    scaleAt(SCALES.snow, (r[0] + r[1]) / 2).forEach((v, c) => { out[i * 4 + c] = c === 3 ? v * 255 : v; });
+  }
+  return out;
+}
+
 export const layerOf = (id) => LAYERS.find((l) => l.id === id) || null;
 
 /** May this layer be shown for this day (0 = today) without a pass? */

@@ -1162,4 +1162,9 @@ export default {
   2877: "Heure",
   2878: "Neige, pluie, isotherme 0 °C, température et vent du jour sur la carte 3D",
   2879: "Tous les calques : les jours à venir, l’inclinaison, le soleil et l’ombre",
+  2880: "Plus loin : tendance approximative",
+  2881: "Au sommet, d’après deux modèles météo : la valeur la plus basse et la plus haute. Un grand écart signifie que c’est incertain. Pas de note de ski aussi longtemps à l’avance.",
+  2882: "un modèle",
+  2883: "Tendance approximative de deux modèles météo, de la valeur la plus basse à la plus haute. La couleur montre le milieu.",
+  2884: "Une tendance approximative jusqu’à 15 jours",
 };

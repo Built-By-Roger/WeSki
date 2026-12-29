@@ -1669,4 +1669,9 @@ export default {
   2877: "Hour",
   2878: "Today’s snow, rain, freezing level, temperature and wind on the 3D map",
   2879: "Every map layer: the days ahead, steepness, sun and shade",
+  2880: "Further ahead: rough outlook",
+  2881: "At the summit, from two weather models: the lowest and the highest. Far apart means unsure. There is no ski score this far ahead.",
+  2882: "one model",
+  2883: "Rough outlook from two weather models, lowest to highest. The colour shows the middle.",
+  2884: "A rough outlook for up to 15 days",
 };
