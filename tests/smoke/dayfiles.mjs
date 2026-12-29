@@ -16,6 +16,7 @@ const stop = () => { try { process.kill(-server.pid); } catch { server.kill(); }
 process.on('exit', stop);
 const WATCH = readFileSync('tests/fixtures/days/watch.gpx', 'utf8');
 const file = (name, text) => ({ name, mimeType: 'application/octet-stream', buffer: Buffer.from(text) });
+const DAY = '.day-card[data-id]';   // a saved day; the badge row above them is a .day-card without an id
 const must = (ok, what) => { if (!ok) throw new Error(what); };
 
 let browser;
@@ -57,7 +58,7 @@ try {
     await page.locator('[data-act="days-import"]:not([disabled])').waitFor();
     return page.locator('.dayfile-row').allInnerTexts();
   };
-  const totals = async () => { await page.locator('.day-card').first().click(); await page.locator('[data-act="day-export"]').waitFor(); return (await page.locator('#sheet-body .boxes').allInnerTexts()).join('|'); };
+  const totals = async () => { await page.locator(DAY).first().click(); await page.locator('[data-act="day-export"]').waitFor(); return (await page.locator('#sheet-body .boxes').allInnerTexts()).join('|'); };
 
   await page.goto(ORIGIN);
   await page.locator('#f-consent').check();
@@ -68,12 +69,12 @@ try {
 
   let rows = await bring(file('watch.gpx', WATCH), file('<img src=x onerror=alert(1)>.gpx', WATCH.slice(0, 9000)));
   must(rows.length === 2 && /Jay Peak · 2 runs/.test(rows[0]) && /damaged/.test(rows[1]) && rows[1].includes('<img src=x'), `import says ${JSON.stringify(rows)}`);
-  must(await page.locator('.day-card .imported').count() === 1, 'the day is not marked as imported');
+  must(await page.locator(`${DAY} .imported`).count() === 1, 'the day is not marked as imported');
   must(await page.evaluate(() => globalThis.document.activeElement?.dataset.act) === 'days-import', 'the focus did not go back to the import button');
   await page.locator('#dayfiles').scrollIntoViewIfNeeded();
   await shot('imported');
   rows = await bring(file('again.gpx', WATCH));
-  must(/Already saved/.test(rows[0]) && await page.locator('.day-card').count() === 1, `the same file again says ${rows[0]}`);
+  must(/Already saved/.test(rows[0]) && await page.locator(DAY).count() === 1, `the same file again says ${rows[0]}`);
 
   const before = await totals();
   await shot('day');
@@ -85,7 +86,7 @@ try {
   const ours = readFileSync(await download.path(), 'utf8');
   page.once('dialog', (d) => d.accept());
   await page.locator('[data-act="delete-session"]').click();
-  await page.locator('.day-card').waitFor({ state: 'detached' });
+  await page.locator(DAY).waitFor({ state: 'detached' });
   await bring(file('ours.gpx', ours));
   const after = await totals();
   must(after === before, `totals changed: ${before} became ${after}`);
@@ -93,7 +94,7 @@ try {
   // the same day moved into the sea: no map there
   await page.locator('#sheet-body [data-act="tab"][data-tab="history"]').click();
   rows = await bring(file('sea.gpx', WATCH.replace(/lat="44/g, 'lat="34').replace(/2026-12-20/g, '2026-12-21').replace('Resort skiing', 'Sea &lt;b&gt;Hill&lt;/b&gt;')));
-  must(/Sea <b>Hill<\/b> · 2 runs/.test(rows[0]) && await page.locator('.day-card').count() === 2, `the day away from every map says ${rows[0]}`);
+  must(/Sea <b>Hill<\/b> · 2 runs/.test(rows[0]) && await page.locator(DAY).count() === 2, `the day away from every map says ${rows[0]}`);
   await totals();
   must(/no map of this mountain/.test(await page.locator('#sheet-body').innerText()), 'the day without a map does not say so');
   await shot('nomap');
@@ -115,13 +116,14 @@ try {
   await page.waitForTimeout(3000);
   must(!sent.some((x) => /contrib|feedback|waits/.test(x)), `something was sent: ${sent.join(', ')}`);
 
-  // without a pass both days are locked: marked as imported, and the one without a map has its own name
+  // without a pass the saved days are open too, and marked as imported
   await page.evaluate(() => globalThis.sessionStorage.setItem('weski:simFree', '1'));
   await page.reload();
   await page.locator('#start-panel').waitFor({ state: 'visible' });
   await enter();
-  const locked = await page.locator('.day-card.locked').allInnerTexts();
-  must(locked.length === 2 && locked.every((x) => /Imported/.test(x)) && /Sea <b>Hill<\/b>/.test(locked[0]) && /Jay Peak/.test(locked[1]), `locked days say ${JSON.stringify(locked)}`);
+  const free = await page.locator(DAY).allInnerTexts();
+  must(free.length === 2 && free.every((x) => /Imported/.test(x)), `without a pass the days say ${JSON.stringify(free)}`);
+  await totals();
 } catch (e) { problems.push(e.message); } finally { await browser?.close(); stop(); }
 if (problems.length) { console.error('Ski day files: FAILED\n- ' + problems.join('\n- ')); process.exit(1); }
 console.log('Ski day files: ok');
