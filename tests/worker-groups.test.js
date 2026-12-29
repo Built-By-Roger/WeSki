@@ -1222,6 +1222,14 @@ describe('groups and their creator\'s pass', () => {
     expect((await w.create()).status).toBe(200);
   });
 
+  it('group places are counted per address, however it is written, and other people have their own', async () => {
+    const w = await world(), cookie = async (email) => `sw_session=${(await w.store.openSession(email, 'iPhone')).session}`;
+    for (let i = 0; i < GROUPS_PER_ACCOUNT; i++) expect((await w.create()).status).toBe(200);
+    expect((await w.create(await cookie('ski+two@example.com'))).status).toBe(409);
+    expect((await w.create(await cookie('snow@example.com'))).status).toBe(200);
+    expect(w.store.rows('SELECT email FROM accounts ORDER BY email').map((r) => r.email)).toEqual(['ski+two@example.com', 'ski@example.com', 'snow@example.com']);
+  });
+
   it('a code in another account\'s list is not given out, and an ended group only clears its own entry', async () => {
     const w = await world(), other = await w.store.openSession('two@example.com', 'iPhone');
     const { at } = await w.store.groupStart(w.session, 'ABCDEF');

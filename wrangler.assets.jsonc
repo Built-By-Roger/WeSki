@@ -1,5 +1,5 @@
 // Used by the GitHub deploy: the app and map data are uploaded as static assets
-// (no 3 MB limit), and the Worker handles /api/*, /data/* and /get/*.
+// (no 3 MB limit), and the Worker handles /api/*, /data/*, /get/*, /mountains/* and /sitemap.xml.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "skiwithme",
@@ -14,8 +14,9 @@
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
     // "/data/*": map files of resorts kept in R2 (public/data/r2.json) are served by the Worker from MAPS;
-    // "/get/*": the marketing source links (docs/MARKETING_LINKS.md); the rest pass straight through to the static files
-    "run_worker_first": ["/api/*", "/data/*", "/get/*"]
+    // "/get/*": the marketing source links (docs/MARKETING_LINKS.md); "/mountains/*" and
+    // "/sitemap.xml": the mountains' public pages (worker/mountainpage.js); the rest pass straight through to the static files
+    "run_worker_first": ["/api/*", "/data/*", "/get/*", "/mountains/*", "/sitemap.xml"]
   },
   // Resort map files (docs/ADDING_MOUNTAINS.md, "Map storage"). Free allowance: 10 GB, 1M writes, 10M reads a month.
   "r2_buckets": [{ "binding": "MAPS", "bucket_name": "skiwithme-maps" }],
@@ -32,7 +33,7 @@
     { "tag": "v2", "new_sqlite_classes": ["Accounts", "ResortLog"] },
     { "tag": "v3", "new_sqlite_classes": ["ForecastHistory"] }
   ],
-  // Launch switches. PAYWALL "on" makes creating groups, directions, the full Forecast, saved days and offline downloads need a pass.
+  // Launch switches. PAYWALL "on" makes directions, the full Forecast and offline downloads need a pass, and creating a group an account.
   // Secrets (set by the owner in the Cloudflare dashboard, never in this file): RESEND_API_KEY,
   // PADDLE_WEBHOOK_SECRET, GOOGLE_PLAY_KEY (Android purchases; the same switch covers Google's test purchases).
   // See docs/PAID_TIER.md.

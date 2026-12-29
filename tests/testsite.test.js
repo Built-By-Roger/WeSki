@@ -341,6 +341,19 @@ describe('security headers (#323): the live site\'s, with the full policy enforc
     for (const path of ['/api/config', '/api/weather']) expect((await setup().call(path)).headers.has('content-security-policy'), path).toBe(false);
   });
 
+  it('a mountain\'s public page (#1022) is made here, from the preview copy of the map first, and says TEST SITE', async () => {
+    const s = setup(), f = outside(), resort = JSON.stringify({ sources: {}, trails: [], lifts: [{ name: 'Preview Chair', kind: 'chair' }] });
+    s.env.MAPS = { get: async (key) => (key === 'preview/data/stowe/resort.json' ? { body: resort } : null) };
+    const res = await s.call('/mountains/stowe');
+    expectHeaders(res, '/mountains/stowe');
+    expect(res.headers.get('x-robots-tag')).toBe('noindex');
+    const html = await res.text();
+    expect(html).toContain('Preview Chair');
+    expect(html).toContain('TEST SITE');
+    expect((await s.call('/mountains/not-a-mountain')).status).toBe(404);
+    expect(f).not.toHaveBeenCalled();
+  });
+
   it('marketing links (/get/*) run on the test site with no provider token and no live fetch', async () => {
     const f = outside(), s = setup({ APPLE_PROVIDER_TOKEN: '999999' });
     const res = await s.call('/get/tiktok', { headers: { 'user-agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X)' } });
