@@ -139,6 +139,12 @@ class Rules(Case):
         self.fails(O.OsmError, "not followed", O.ask, "a")
         self.assertEqual(len(self.server.seen), 1)
 
+    def test_an_answer_that_is_too_large_is_not_used(self):
+        self.reply("x" * 11), self.reply("x" * 10)
+        with mock.patch.object(O, "MAX_BYTES", 10):
+            self.fails(O.OsmError, "larger than 10 bytes", O.ask, "a")
+            self.assertEqual(O.ask("b"), b"x" * 10)
+
     def test_a_blocked_host_is_named(self):
         blocked = OSError("Tunnel connection failed: 403 Forbidden")
         with mock.patch.object(O, "_send", side_effect=blocked):
@@ -218,6 +224,7 @@ class Freshness(Case):
         self.assertEqual(len(self.server.seen), 1)
         self.assertNotIn("osm", state["vail"])
         self.assertNotIn("OpenStreetMap is not being checked", queue)
+        self.assertIn(f"OpenStreetMap was not read for every mountain in this run.** OpenStreetMap: {O.HOST} refused the request (429)", queue)
 
     def test_switched_on_reads_the_answer(self):
         self.reply(code=500), self.reply('{"elements": [{"type": "count", "tags": {"ways": "9"}}]}')
@@ -264,15 +271,18 @@ class Tools(unittest.TestCase):
         self.assertEqual(got["traces"], 12)
         self.assertEqual(got["runs"], {"1": stored, "99": stored, "2": {"gps": 0, "cover": 0, "photo": 0.7, "ski": 0}})
 
-    def test_no_direct_address_in_tools(self):
+    def test_no_direct_address_in_tools_or_workflows(self):
         # links for people (www.openstreetmap.org/?mlat=...) are fine; addresses that give out data are not
         direct = re.compile(r"(api|planet|download|tile|nominatim)\.openstreetmap|openstreetmap\.org/api|/api/0\.6|api/interpreter|"
-                            r"overpass[\w-]*\.\w|\bapi\.osm\.|private\.coffee|OVERPASS_URL", re.I)
+                            r"overpass[\w-]*\.\w|\bapi\.osm\.|private\.coffee|OVERPASS_URL|"
+                            r"geofabrik\.de|extract\.bbbike|maps\.mail\.ru|\boverpy\b|\bosmnx\b", re.I)
         found = []
-        for folder, dirs, files in os.walk(HERE):
+        workflows = os.path.join(os.path.dirname(HERE), ".github", "workflows")
+        self.assertTrue(os.path.isdir(workflows))
+        for folder, dirs, files in (*os.walk(HERE), *os.walk(workflows)):
             dirs[:] = [x for x in dirs if x not in ("node_modules", "__pycache__", ".build")]
             for name in files:
-                if name.endswith((".py", ".mjs", ".js", ".sh")) and name not in ("osm_source.py", "test_osm_source.py"):
+                if name.endswith((".py", ".mjs", ".js", ".sh", ".yml", ".yaml")) and name not in ("osm_source.py", "test_osm_source.py"):
                     with open(os.path.join(folder, name), encoding="utf-8") as f:
                         found += [f"{name}:{i}: {line.strip()[:120]}" for i, line in enumerate(f, 1) if direct.search(line)]
         self.assertEqual(found, [], "read OpenStreetMap through tools/osm_source.py")

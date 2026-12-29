@@ -30,9 +30,9 @@ python3 tools/skimap.py get <map id> <out file>
 ```
 
 - **OpenStreetMap downloads are switched off until an owner agrees to the server** (#661; the switch and the rules:
-  "OpenStreetMap: one source, one switch" in `docs/MAP_FRESHNESS.md`). Until then `new_resort.py` stops with a message,
-  and so does `pipeline.py` for a mountain whose extract is not on disk. For a rebuild from an extract that is on disk
-  use `--offline`: without it the map would lose its lift and building details, which `enrich_osm.py` cannot fetch.
+  "OpenStreetMap: one source, one switch" in `docs/MAP_FRESHNESS.md`). Until then no mountain can be added, and
+  none can be rebuilt unless its extract is already on disk. For a rebuild from such an extract use `--offline`: without
+  it the map would lose its lift and building details, which `enrich_osm.py` cannot fetch.
 - `new_resort.py` downloads OpenStreetMap around the point (a point on the mountain, from the resort's
   OpenStreetMap area or its trail map), finds the ski area's outline, and writes `tools/resorts/<id>.json` with
   the box, area name and time zone (USA: from the state).

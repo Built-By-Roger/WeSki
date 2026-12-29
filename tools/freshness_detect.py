@@ -491,7 +491,7 @@ def main(argv=None):
     idx = F.index()
     regions = {e["id"]: e.get("region", "") for e in idx}
     start = time.time()
-    osm_off = osm_source.off_reason()
+    osm_off, refused = osm_source.off_reason(), ""
     if a.cmd == "find-skimap":
         found = find_skimap(recs, set(a.only.split(",")) if a.only else None, a.pause)
         d = F.DIR
@@ -524,7 +524,8 @@ def main(argv=None):
                     st["osm"] = check_osm(rid, recs[rid], cfg, st, today=today)
                     osm_fail = 0
                 except osm_source.Refused as e:
-                    print(f"{rid}: {e}")
+                    refused = str(e)
+                    print(f"{rid}: {refused}")
                     skip.add("osm")
                 except (Exception, osm_source.OsmError) as e:   # noqa: BLE001 - one mountain's failure must not stop the run
                     osm_fail += 1
@@ -564,7 +565,8 @@ def main(argv=None):
     busy = busy_from_prs() if a.issue else {}
     rows = rank(recs, state, regions, fame_order(), busy, today)
     note = ("**OpenStreetMap is not being checked for new edits:** its source waits for an owner's yes "
-            "(`docs/MAP_FRESHNESS.md`). Edits found before that still count.") if osm_off else ""
+            "(`docs/MAP_FRESHNESS.md`). Edits found before that still count.") if osm_off else (
+            f"**OpenStreetMap was not read for every mountain in this run.** {refused}" if refused else "")
     md = markdown(rows, state, today, note=note)
     if a.md:
         open(a.md, "w").write(markdown(rows, state, today, top=len(rows), note=note))

@@ -42,7 +42,9 @@ pressing Publish is the approval. Everything else still follows `docs/DEVELOPMEN
    Runs and lifts drawn in this session can be picked, rated, renamed, redrawn and deleted before Save.
    Every change goes in the **Edits** tab (remove any one, or undo the last). Unsaved edits are kept on the server as a
    draft as you go, so closing the tab loses nothing and the other owner sees them.
-3. **Save and rebuild.** Starts the "Map Studio" GitHub workflow (`.github/workflows/studio.yml`,
+3. **Save and rebuild.** *Switched off until an owner approves the source for OpenStreetMap data (#661; "OpenStreetMap: one
+   source, one switch" in `docs/MAP_FRESHNESS.md`): a rebuild always downloads it, so until then Save ends with a status
+   line that says so. The edits are kept. Publish a rebuild that is waiting before pressing Save: a failed one takes its place.* Starts the "Map Studio" GitHub workflow (`.github/workflows/studio.yml`,
    `tools/studio_run.mjs`): it applies the edits to `tools/resorts/<id>.json` (`src/studio/apply.js`), rebuilds the
    mountain with `tools/pipeline.py` from the newest app code (`main`) and the newest OpenStreetMap data, exactly as any
    other rebuild would, runs the checks, puts the result on the **preview** (R2

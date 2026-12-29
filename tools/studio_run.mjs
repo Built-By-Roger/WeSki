@@ -81,7 +81,13 @@ function checks() {
 }
 
 async function main() {
+  // the run itself already said why it failed: keep that, not the workflow's general message
+  if (mode === 'fail' && RUN_URL && prior.run === RUN_URL && prior.state === 'failed') return;
   if (mode === 'fail') { say('failed', { why: editsKey || 'the rebuild could not start', edits: status.edits }); return; }
+  if (mode === 'build') {   // a rebuild always downloads OpenStreetMap: say at once when that is switched off (#661)
+    const off = sh('python3', ['-I', '-c', 'import sys; sys.path.insert(0, "tools"); import osm_source; print(osm_source.off_reason() or "")']).trim();
+    if (off) throw Object.assign(new Error('rebuilds are switched off until an owner approves the source for OpenStreetMap data (docs/MAP_STUDIO.md). Your edits are kept, and the live map has not changed'), { tail: off });
+  }
   const inR2 = JSON.parse(readFileSync('public/data/r2.json', 'utf8')).ids.includes(id);
   if (inR2 && !existsSync(`public/data/${id}/resort.json`)) { step('Downloading the live map'); sh('node', ['tools/maps_r2.mjs', 'pull', id]); }
 

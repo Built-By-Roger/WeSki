@@ -4,8 +4,9 @@ SWITCHED OFF until an owner agrees to the server and to the User-Agent. The swit
 is None every download stops with a message and nothing is sent. The rules, all of them kept here:
   - one server, and no other: an answer that sends us on to another address is an error, not followed
   - every request says who we are: weski-build with the app's public address
-  - one request at a time on this computer, PAUSE seconds apart, at most DAILY_CAP a day (UTC), counted in STATE across runs
+  - one request at a time, PAUSE seconds apart, at most DAILY_CAP a day (UTC), counted in STATE across runs
   - no retries; when the server refuses, nothing more is asked that day
+    (STATE is a file on this computer: another computer or cloud session counts for itself)
 Every failure is an OsmError, which ends a script with its message unless the script handles it.
 
     ask_json(query)       an Overpass query with [out:json], as a dict
@@ -33,6 +34,7 @@ PAUSE = 3.0
 DAILY_CAP = 500
 STATE = os.environ.get("WESKI_OSM_STATE") or os.path.expanduser("~/.cache/weski-osm.json")
 MAX_SIDE = 0.25                 # degrees; a longer box is asked for in parts
+MAX_BYTES = 500_000_000         # the longest answer read
 REFUSED = (401, 403, 406, 429, 451, 503, 504, 509)   # Overpass answers 429 and 504 when it turns a query away
 
 
@@ -63,7 +65,10 @@ def off_reason():
 def _send(query):
     req = urllib.request.Request(URL, data=urllib.parse.urlencode({"data": query}).encode(), headers={"User-Agent": UA})
     with urllib.request.build_opener(_StayHere).open(req, timeout=300) as r:
-        return r.read()
+        body = r.read(MAX_BYTES + 1)
+    if len(body) > MAX_BYTES:
+        raise OsmError(f"OpenStreetMap: the answer from {HOST} is larger than {MAX_BYTES:,} bytes and was not used.")
+    return body
 
 
 def ask(query):
