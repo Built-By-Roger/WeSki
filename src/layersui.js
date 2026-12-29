@@ -1,9 +1,9 @@
 // The layers button on the map (issue #1013, a beta): tapping it unfolds icons, an icon colours the 3D mountain, and a
 // panel at the bottom shows the colour scale, the numbers and the day and hour. The numbers and colours themselves are in
 // src/maplayers.js, the painting in SkiMap.setLayer. Text goes through the translator like every other screen.
-import { t } from './i18n.js';
+import { t, getLang } from './i18n.js';
 import { esc } from './safetext.js';
-import { LAYERS, SCALES, layerOf, layerOpen, layerDays, hoursOf, rampFor, scaleAt, dayPrecipAt, tempAt, windAt, freezingAt, sunAt, zonedMs } from './maplayers.js';
+import { LAYERS, SCALES, layerOf, layerOpen, layerDays, hoursOf, siteNow, rampFor, scaleAt, dayPrecipAt, tempAt, windAt, freezingAt, sunAt, zonedMs } from './maplayers.js';
 
 const svg = (d) => `<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const LOOK = {
@@ -12,7 +12,7 @@ const LOOK = {
   freeze: ['Freezing level', svg('<path d="M2.500 20 9 8l4 6 2.500-3.500L21.500 20z"/><path d="M2 5h2.500M7 5h2.500M12 5h2.500M17 5h2.500" /><path d="M5 15.500h13.500"/>'), 'The dark line is where the air is forecast to be at freezing.'],
   temp: ['Temperature', svg('<path d="M14 13.800V5a2.500 2.500 0 0 0-5 0v8.800a4.500 4.500 0 1 0 5 0z"/><path d="M11.500 9v8"/>'), 'Air temperature by height, without wind chill.'],
   wind: ['Wind', svg('<path d="M3 9h11a2.700 2.700 0 1 0-2.600-3.500M3 13h15.500a2.500 2.500 0 1 1-2.400 3.300M3 17h8a2.200 2.200 0 1 1-2.100 2.900"/>'), 'Average wind by height. Gusts on ridges are stronger.'],
-  steep: ['Steepness', svg('<path d="M3 20h18L6.500 4z"/><path d="M14.500 20a6.500 6.500 0 0 0-1.800-5"/>'), 'Steepness of the ground, from the terrain model. Not avalanche information.'],
+  steep: ['Steepness', svg('<path d="M3 20h18L6.500 4z"/><path d="M14.500 20a6.500 6.500 0 0 0-1.800-5"/>'), 'Steepness of the ground, from the terrain model. Short cliffs can be steeper than shown. Not avalanche information.'],
   sun: ['Sun and shade', svg('<circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300 7 7M17 17l1.700 1.700M18.700 5.300 17 7M7 17l-1.700 1.700"/>'), 'Where the sun reaches at this hour if the sky is clear.'],
 };
 const LOCK = svg('<rect x="5" y="10.500" width="14" height="10" rx="2"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/>');
@@ -23,12 +23,19 @@ const css = (c) => `rgba(${c.slice(0, 3).map(Math.round).join(',')},1)`;
  * Returns { act(name, data), render(), reset() }.
  */
 export function createLayersUi(d) {
-  const st = { open: false, id: null, day: 0, hour: null, painted: '' };
+  const st = { open: false, id: null, day: 0, date: null, hour: null, painted: '' };   // date: the day picked, whose place in the list (day) moves with the forecast; null for today
   const $ = (s) => document.querySelector(s);
   const failed = () => { const w = d.weather(); return !!w && !w.loading && (!!w.error || !wx()); };
-  const wx = () => { const w = d.weather(); return w?.data?.summit?.hourly && w.data.base?.hourly ? w.data : null; };
+  /** The forecast with its present hour by the clock, not by when it was loaded; worked out once an hour. */
+  let seen = {};
+  const wx = () => {
+    const data = d.weather()?.data, hour = Math.floor(Date.now() / 3600e3);
+    if (!data?.summit?.hourly || !data.base?.hourly) return null;
+    if (seen.data !== data || seen.hour !== hour) seen = { data, hour, now: { ...data, summit: siteNow(data.summit, d.place()?.tz), base: siteNow(data.base, d.place()?.tz) } };
+    return seen.now;
+  };
 
-  const days = () => { const w = wx(); return w ? layerDays(w.summit) : [new Intl.DateTimeFormat('en-CA', { timeZone: d.place()?.tz }).format(new Date())]; };
+  const days = () => { const w = wx(), list = w ? layerDays(w.summit) : []; return list.length ? list : [new Intl.DateTimeFormat('en-CA', { timeZone: d.place()?.tz }).format(new Date())]; };
   /** The hours that can be chosen, as "YYYY-MM-DDTHH" labels with their index in the forecast (null for the sun, which needs none). */
   function hours(date) {
     if (st.id === 'sun') return Array.from({ length: 15 }, (_, k) => ({ iso: `${date}T${String(k + 6).padStart(2, '0')}:00`, i: null }));
@@ -60,9 +67,9 @@ export function createLayersUi(d) {
     } else if (st.id) {
       const o = inputs(date), [lo, hi] = map.layerRange(), ramp = o && rampFor(st.id, o, lo, hi);
       ok = !!ramp;
-      if (ramp) l = { ramp, line: st.id === 'freeze' ? freezingAt(o.summit, o.base, o.hour) : null };
+      if (ramp) l = { ramp, line: st.id === 'freeze' ? freezingAt(o.summit, o.base, o.hour, o.top, o.bot) : null };
     }
-    const key = l ? [d.place().id, st.id, date, st.id === 'steep' ? '' : chosen(date)?.iso, d.weather()?.data?.at, map.mode].join('|') : '';
+    const key = l ? [d.place().id, st.id, date, st.id === 'steep' ? '' : chosen(date)?.iso, d.weather()?.data?.at, wx()?.summit.current?.time, map.mode].join('|') : '';
     if (key !== st.painted || st.map !== map) { map.setLayer(l); st.painted = key; st.map = map; }
     return ok;
   }
@@ -90,10 +97,10 @@ export function createLayersUi(d) {
     const o = inputs(date), f = d.fmt;
     if (!o) return '';
     if (st.id === 'freeze') {
-      const z = freezingAt(o.summit, o.base, o.hour);
-      if (z == null) return '';
-      const say = z <= o.bot ? 'Below freezing from top to bottom' : z >= o.top ? 'Above freezing from top to bottom' : '';
-      return `<div class="ly-one"><b>${esc(f.height(z))}</b>${say ? `<span>${esc(t(say))}</span>` : ''}</div>`;
+      const z = freezingAt(o.summit, o.base, o.hour, o.top, o.bot);   // null here: more than one (an unknown hour never gets this far)
+      if (z == null) return `<div class="ly-one"><span>${esc(t('The valley is colder than the summit, so the air is at freezing at more than one height. No line is drawn: go by the colours.'))}</span></div>`;
+      const say = z <= o.bot ? 'Below freezing from top to bottom' : z > o.top ? 'Above freezing from top to bottom' : '';
+      return `<div class="ly-one">${z > 0 ? `<b>${esc(f.height(z))}</b>` : ''}${say ? `<span>${esc(t(say))}</span>` : ''}</div>`;
     }
     const cell = ([name, z]) => {
       let v = '–';
@@ -121,7 +128,8 @@ export function createLayersUi(d) {
       return `<button data-act="layer-day" data-i="${i}" class="${i === st.day ? 'on' : ''}" aria-pressed="${i === st.day}">${esc(i === 0 && L.time === 'day' ? t('Rest of today') : d.fmt.day(x, i))}${open ? '' : LOCK}</button>`;
     }).join('')}</div>`;
     const slider = h && hs.length > 1 ? `<div class="ly-hour"><output>${esc(d.fmt.hour(h.iso))}</output><input type="range" id="ly-hour" min="0" max="${hs.length - 1}" step="1" value="${hs.findIndex((x) => x.iso === h.iso)}" aria-label="${t('Hour')}" aria-valuetext="${esc(d.fmt.hour(h.iso))}"/></div>` : '';
-    return { head: `<div class="ly-head"><b>${esc(t(LOOK[st.id][0]))}</b><em>${t('Beta')}</em><button class="x" data-act="layer-off" aria-label="${t('Take the layer off the map')}">✕</button></div>`, body, slider, chips, note: `<p class="ly-note">${esc(t(LOOK[st.id][2]))}</p>` };
+    const saved = needs && w?.stale ? `${esc(t('This is a saved forecast, from {0}.', new Date(w.at).toLocaleString(getLang(), { timeZone: d.place()?.tz, weekday: 'long', hour: 'numeric', minute: '2-digit' })))} ` : '';
+    return { head: `<div class="ly-head"><b>${esc(t(LOOK[st.id][0]))}</b><em>${t('Beta')}</em><button class="x" data-act="layer-off" aria-label="${t('Take the layer off the map')}">✕</button></div>`, body, slider, chips, note: `<p class="ly-note">${/* safe: escaped where made */ saved}${esc(t(LOOK[st.id][2]))}</p>` };
   }
 
   /** The buttons stand above the panel, however tall it is. */
@@ -133,6 +141,11 @@ export function createLayersUi(d) {
     if (st.id && d.busy()) { st.id = null; st.open = false; }
     if (!d.map()) { root.classList.add('hidden'); return; }
     root.classList.remove('hidden');
+    if (st.date) st.day = Math.max(0, days().indexOf(st.date));
+    if (st.id && !layerOpen(st.id, st.day, d.pass())) {   // the pass ended: back to today, or off
+      st.day = 0; st.date = null;
+      if (!layerOpen(st.id, 0, d.pass())) st.id = null;
+    }
     document.body.classList.toggle('layer-on', !!st.id && !st.open);   // the open icons need the room: the panel steps aside
     const btn = $('#layers-btn'), tray = $('#layers-tray'), box = $('#layer-panel');
     btn.classList.toggle('on', !!st.id || st.open);
@@ -146,19 +159,22 @@ export function createLayersUi(d) {
     if (!st.id) { if (st.painted) { d.map().setLayer(null); st.painted = ''; } box.innerHTML = ''; box.dataset.h = ''; return; }
     const p = panel(), out = p.head + p.body + p.slider + p.chips + p.note;
     if (box.dataset.h === out) { measure(); return; }
-    const old = $('#ly-hour'), held = old && document.activeElement === old, scroll = box.querySelector('.ly-days')?.scrollLeft || 0;
-    if (old && p.slider && box.dataset.id === st.id && +old.max === +(/max="(\d+)"/.exec(p.slider)?.[1])) {
+    const act0 = box.contains(document.activeElement) ? document.activeElement : null;   // a refreshed forecast writes the panel again: the focus stays
+    const back = act0?.id === 'ly-hour' ? '#ly-hour' : act0?.dataset.act ? `[data-act="${act0.dataset.act}"]${act0.dataset.i ? `[data-i="${act0.dataset.i}"]` : ''}` : '';
+    const old = $('#ly-hour'), scroll = box.querySelector('.ly-days')?.scrollLeft || 0;
+    if (old && p.slider && box.dataset.id === st.id && box.dataset.note === p.note && +old.max === +(/max="(\d+)"/.exec(p.slider)?.[1])) {
       // the slider stays the same element while a finger is on it: only what it changes is written again
       box.querySelector('.ly-body').innerHTML = p.body;
-      const lab = d.fmt.hour(chosen(days()[st.day]).iso);
+      const date = days()[st.day], iso = chosen(date).iso, lab = d.fmt.hour(iso);
+      old.value = hours(date).findIndex((x) => x.iso === iso);
       box.querySelector('.ly-hour output').textContent = lab; old.setAttribute('aria-valuetext', lab);
     } else {
       box.innerHTML = `${p.head}<div class="ly-body">${p.body}</div>${p.slider}${p.chips}${p.note}`;
-      if (held) $('#ly-hour')?.focus({ preventScroll: true });
     }
     const row = box.querySelector('.ly-days');
     if (row) { if (old && p.chips !== box.dataset.chips) row.outerHTML = p.chips; const r2 = box.querySelector('.ly-days'); r2.scrollLeft = scroll; }
-    box.dataset.chips = p.chips; box.dataset.h = out; box.dataset.id = st.id;
+    if (back && !box.contains(document.activeElement)) box.querySelector(back)?.focus({ preventScroll: true });
+    box.dataset.chips = p.chips; box.dataset.note = p.note; box.dataset.h = out; box.dataset.id = st.id;
     measure();
   }
 
@@ -174,17 +190,17 @@ export function createLayersUi(d) {
       if (!layerOf(data.id)) return;
       if (!layerOpen(data.id, 0, d.pass())) { d.upsell('layers'); return; }
       if (st.id === data.id) st.id = null;
-      else { st.id = data.id; if (!layerOpen(data.id, st.day, d.pass())) st.day = 0; if (!wx() && !d.weather()?.loading) d.refresh(); }
+      else { st.id = data.id; if (!layerOpen(data.id, st.day, d.pass())) st.day = 0; if (!d.weather()?.loading) d.refresh(); }
       st.open = false;
     } else if (name === 'layer-day') {
       const i = +data.i;
       if (!layerOpen(st.id, i, d.pass())) { d.upsell('layers'); return; }
-      st.day = i; st.hour = null;
+      st.day = i; st.date = days()[i]; st.hour = null;
     } else if (name === 'layer-retry') d.refresh();
     else if (name === 'layer-off') { st.id = null; st.open = false; }
     render(); d.changed();
     if (name === 'layer-pick' && st.id) $('#layer-panel .x')?.focus({ preventScroll: true });
     if (name === 'layer-off') $('#layers-btn')?.focus({ preventScroll: true });
   }
-  return { act, render, reset() { st.id = null; st.open = false; st.day = 0; st.hour = null; st.painted = ''; st.map = null; }, isOpen: () => st.open, close() { st.open = false; render(); }, layer: () => st.id };
+  return { act, render, reset() { if (st.painted) d.map()?.setLayer(null); st.id = null; st.open = false; st.day = 0; st.date = null; st.hour = null; st.painted = ''; st.map = null; }, isOpen: () => st.open, close() { st.open = false; render(); }, layer: () => st.id };
 }
