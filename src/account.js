@@ -1,5 +1,5 @@
 // The SkiWithMe pass on this phone: what the server says about the signed-in account.
-// The server is the only judge of a pass. Paid features that matter (directions data, creating groups) are refused
+// The server is the only judge of a pass. Paid features that matter (directions data) are refused
 // by the server without one; this file only decides what to show.
 let cfg = null, me = null, cfgOk = false, meOk = false;
 

@@ -157,7 +157,7 @@ describe('sign-in emails', () => {
 
 describe('which server answers', () => {
   it('sign-in, groups and purchases: the test site itself', async () => {
-    const s = setup({}, { me: null, hasPass: true, netAllow: true, groupStart: { at: 1, until: 2 }, create: true }), f = outside();
+    const s = setup({}, { me: null, signedIn: true, netAllow: true, groupStart: { at: 1, until: 2 }, create: true }), f = outside();
     expect(await (await s.call('/api/me', { headers: { cookie: `sw_session=${'a'.repeat(64)}` } })).json()).toEqual({ signedIn: false, paywall: true });
     expect((await (await s.post('/api/groups', {})).json()).code).toMatch(/^[A-Z2-9]{6}$/);
     expect(s.calls.map((c) => c[0])).toContain('GROUPS');
@@ -194,8 +194,10 @@ describe('which server answers', () => {
     expect(f).not.toHaveBeenCalled();
   });
 
-  it('creating a group needs a pass', async () => {
-    expect((await setup({}, { hasPass: false }).post('/api/groups', {})).status).toBe(402);
+  it('creating a group needs an account, not a pass', async () => {
+    const out = setup({}, { signedIn: false }), free = setup({}, { signedIn: true, hasPass: false, netAllow: true, groupStart: { at: 1, until: 0 }, create: true });
+    expect((await out.post('/api/groups', {})).status).toBe(401);
+    expect((await free.post('/api/groups', {})).status).toBe(200);
   });
 
   it('other reads: the live site, without the visitor\'s sign-in', async () => {

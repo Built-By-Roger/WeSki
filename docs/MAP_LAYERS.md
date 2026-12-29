@@ -1,0 +1,32 @@
+# Map layers (issue #1013, beta)
+
+A button at the left of the map unfolds seven icons. An icon colours the whole 3D (or 2D) mountain and opens a panel with
+the numbers, the colour scale and the day and hour. The owners approved the idea on 2026-12-29; how it looks may change.
+
+| Layer | What it shows | Choose | Free |
+| --- | --- | --- | --- |
+| New snow | cm or inches still to fall that day, by height | day | today |
+| Snow or rain | which of the two falls at each height | day | today |
+| Freezing level | below or above freezing, with a line at the level | hour | today |
+| Temperature | air temperature by height, no wind chill | hour | today |
+| Wind | average wind by height | hour | today |
+| Steepness | slope of the ground, 25 degrees and up | - | pass |
+| Sun and shade | where the sun reaches on a clear day, with the shadows of ridges on the map | hour | pass |
+
+## How it is worked out
+
+`src/maplayers.js` (pure, tested in `tests/maplayers.test.js`), painted by `SkiMap.setLayer`, buttons in `src/layersui.js`.
+
+- **By height only.** The forecast gives two heights, the summit and the base. Their own numbers are kept exactly and the
+  ground between them is filled in: evenly for wind, temperature and the amount that falls. Where the summit has snow and
+  the base rain, the change is put where the air is about 1 degree C, over 300 m of height. It is not a forecast per run:
+  wind drift, valley cold air and lee slopes are not known, and the panel says so.
+- **"Today" is what is still to come**, from the current hour. Another day is the whole local day.
+- **Unknown is never zero.** A day with any unknown hour is not coloured and the panel says why.
+- **Steepness** comes from the terrain the map is drawn with, so narrow cliffs can look gentler. It is not avalanche
+  information, and must never be presented as such.
+- **Sun and shade** uses the sun's place at that hour in the mountain's own time zone. Ridges outside the map are not
+  counted in the shadows, nor are clouds or trees.
+
+No new data source: the numbers are those of `/api/weather` (`docs/FORECAST_SOURCES.md`), which now also sends the hourly
+rain. Colours: runs keep their own lines on top, so a layer never changes a rating's colour.

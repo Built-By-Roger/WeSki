@@ -200,7 +200,7 @@ async function run(browser, cfg, report) {
   await finish();
 }
 
-/** Without a pass: today and tomorrow at one mountain, kept through a reload, and everything else behind the pass pop-up. */
+/** Without a pass: six days at one mountain at a time, kept through a reload, and everything else behind the pass pop-up. */
 async function freeSteps(page, r, { shot, layout, openDay }) {
   const taste = async (query, name) => {
     await page.click('#sheet [data-act="fc-choose"]');
@@ -223,7 +223,8 @@ async function freeSteps(page, r, { shot, layout, openDay }) {
   r.steps.free_day = await openDay(0);
   await shot('3-free-day');
   await layout('free day');
-  await page.click('.fc-stepper [data-act="fc-step"][data-dir="next"]');
+  // the five days after today, then the first one behind the pass
+  for (let i = 0; i < 5; i++) await page.click('.fc-stepper [data-act="fc-step"][data-dir="next"]');
   await page.click('.fc-stepper [data-act="fc-upsell"]');
   await passPopup();
   await page.click('.fc-back');
