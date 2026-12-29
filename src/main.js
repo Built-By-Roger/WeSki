@@ -42,6 +42,7 @@ import { createLayersUi } from './layersui.js';
 import { loadWeather, describeCode, hourIndex, skiNotes } from './weather.js';
 import { COMING_SOON } from './resorts.js';
 import { Clouds } from './clouds.js';
+import { runCard } from './runcard.js';
 import { dragPanel, dragStops } from './drag.js';
 import { parseLook, lookString, shownLook, funUnlocked, hasFun, isBasic, SKIN, HAIR_COLORS, LENS, HAT_COLORS, PANTS, GEAR, HEADS, HAIRS, OUTFITS, TOPPERS, EYES, BACKS } from './look.js';
 import { t, getLang, setLang, initialLang, watchPage, onLangChange, LANGS } from './i18n.js';
@@ -2418,17 +2419,30 @@ function zonesCard() {
   return `<div class="card"><h3>Zones (painted on the snow)</h3>${rows.join('')}${lit}<p class="note">${src} Signs and ropes on the mountain always win.</p></div>`;
 }
 
+/** What is not certain about a run's rating, the guess mark first. */
+function ratingNotes(r) {
+  const bits = [];
+  if (r.u) bits.push('Rating not in the map data: shown as a guess');
+  if (r.raised) bits.push('Rating raised: steeper than its OpenStreetMap rating');
+  else if (!r.ok && !S.resort.sources.ratings) bits.push('Rating not yet checked against the resort’s own list');
+  const unl = unlistedNote(r);
+  if (unl) bits.push(esc(unl));
+  if (r.unof) bits.push('Not on the resort’s trail map: rating unconfirmed, may be ungroomed or unpatrolled');
+  return bits;
+}
+
+/** The rating of a run found by search, hardest first where its pieces differ, with the notes that belong to it. */
+function runRating(ts) {
+  const signs = [...new Map(ts.map((r) => [cls(S.resort, r), r])).entries()].sort((a, b) => b[0] - a[0]);
+  return { signs: signs.map(([c, r]) => `<span class="${runCss(S.resort, r)}">${runSym(S.resort, r)}</span> ${scheme(S.resort).names[c]}`), notes: [...new Set(ts.flatMap(ratingNotes))] };
+}
+
 function describeSpot(x, y, acc) {
   const best = trailAt(S.resort, x, y, { acc });
   const bits = [`Elevation ${fmtVert(S.geo.elev(x, y))}`];
   if (best) {
     bits.unshift(`<span class="${runCss(S.resort, best.t)}">${runSym(S.resort, best.t)}</span> On ${esc(runName(best.t) || 'a connector trail')}${best.t.glade ? ' (glade)' : ''}`);
-    if (best.t.u) bits.push('Rating not in the map data: shown as a guess');
-    if (best.t.raised) bits.push('Rating raised: steeper than its OpenStreetMap rating');
-    else if (!best.t.ok && !S.resort.sources.ratings) bits.push('Rating not yet checked against the resort’s own list');
-    const unl = unlistedNote(best.t);
-    if (unl) bits.push(esc(unl));
-    if (best.t.unof) bits.push('Not on the resort’s trail map: rating unconfirmed, may be ungroomed or unpatrolled');
+    bits.push(...ratingNotes(best.t));
     const tag = (k, name) => `<span class="zn" style="--zn-l:${ZONES[k].ink};--zn-d:rgb(${ZONES[k].rgb})">${ZONES[k].sym} ${esc(name || ZONES[k].name)}</span>`;
     const tz = best.t.z || (best.t.slow ? 'slow' : null);
     if (tz) bits.push(tag(tz));
@@ -3598,13 +3612,13 @@ function searchGo(k, v) {
     openSheet('place', { type: 'poi', id: p.id });
     return;
   }
-  let pts = [], x, y, name;
+  let pts = [], x, y, name, ids;
   if (k === 'trail') {
     const ts = v.split(',').map((i) => S.resort.trails[+i]);
     for (const t of ts) pts.push(...t.pts);
     // directions go to the top of the run, where you would start skiing it
     const top = ts.reduce((a, b) => (b.top > a.top ? b : a));
-    [x, y] = [top.pts[0], top.pts[1]]; name = top.name;
+    [x, y] = [top.pts[0], top.pts[1]]; name = top.name; ids = [top, ...ts.filter((r) => r !== top)].map((r) => r.id);
   } else if (k === 'park') {
     const p = S.resort.parks[+v];
     pts = p.pts; [x, y] = [p.pts[0], p.pts[1]]; name = p.name;
@@ -3613,7 +3627,7 @@ function searchGo(k, v) {
     pts = l.pts; [x, y] = [l.pts[0], l.pts[1]]; name = l.name;   // a lift starts at its bottom station
   }
   S.map.fit(pts);
-  S.pin = { x, y, name, kind: k };
+  S.pin = { x, y, name, kind: k, ...(ids && { ids }) };
   S.map.setPin(S.pin);
   openSheet('place', { type: 'pin' });
 }
@@ -3637,10 +3651,13 @@ function sheetPlace(ev) {
     return [m?.name || t('Meeting point'), `<p class="sub">Shared meeting point${S.group?.state?.meet ? ` set by ${esc(S.group.state.meet.by)}` : ''}</p><button class="btn go" data-act="nav-meet">Directions</button>${canMeet ? '<button class="btn alt" data-act="clear-meet">Clear meeting point</button>' : ''}`, true];
   }
   const p = S.pin;
-  const where = p.kind === 'trail' ? `Top of the run · Elevation ${fmtVert(S.geo.elev(p.x, p.y))}` : p.kind === 'lift' ? `Bottom of the lift · Elevation ${fmtVert(S.geo.elev(p.x, p.y))}` : describeSpot(p.x, p.y);
+  const found = p.kind === 'trail' ? (p.ids || []).map((i) => S.resort.trails.find((r) => r.id === i)).filter(Boolean) : [];
+  const rated = runRating(found), run = found[0] || (p.kind ? null : trailAt(S.resort, p.x, p.y)?.t);
+  const where = p.kind === 'trail' ? [...rated.signs, 'Top of the run', `Elevation ${fmtVert(S.geo.elev(p.x, p.y))}`, ...rated.notes].join(' · ') : p.kind === 'lift' ? `Bottom of the lift · Elevation ${fmtVert(S.geo.elev(p.x, p.y))}` : describeSpot(p.x, p.y);
   const pm = p.name && placeTr(p.name);
   const canMeet = S.group && !S.group.state?.kid && !S.group.state?.waiting;
-  return [p.name || t('Dropped pin'), `${pm ? `<p class="means" translate="no">(${esc(pm)})</p>` : ''}<p class="sub">${where}</p><button class="btn go" data-act="nav-pin">Directions${passBadge()}</button>
+  return [p.name || t('Dropped pin'), `${pm ? `<p class="means" translate="no">(${esc(pm)})</p>` : ''}<p class="sub">${/* safe: our own words, signs and escaped notes */ where}</p><button class="btn go" data-act="nav-pin">Directions${passBadge()}</button>
+    ${run ? /* safe: escaped in src/runcard.js */ runCard({ resort: S.resort, geo: S.geo, place: S.place, run, fmt: { dist: fmtDist, height: fmtVert, dur: fmtDur, clock: radarClock } }) : ''}
     ${canMeet ? '<button class="btn alt" data-act="meet-here">Make this the group meeting point</button>' : ''}
     ${S.testMode ? '<button class="btn alt" data-act="sim-here">Put me here (test mode)</button>' : ''}
     <button class="btn alt" data-act="remove-pin">Remove pin</button>

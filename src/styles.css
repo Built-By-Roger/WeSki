@@ -898,6 +898,10 @@ textarea.field { resize: vertical; font: inherit; }
 .fc-tripranking { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 10px; }
 .fc-tripcard { border: 1.5px solid var(--edge2); border-radius: 14px; padding: 10px 12px; }
 .fc-tripcard h4 { margin: 0 0 4px; font-size: 17px; }
+.run-facts dl { margin: 0 0 8px; }
+.run-facts dl > div { display: flex; justify-content: space-between; gap: 14px; padding: 7px 0; border-top: 1px solid var(--edge2); font-size: 15px; }
+.run-facts dl > div:first-child { border-top: 0; }
+.run-facts dt { color: var(--muted); } .run-facts dd { margin: 0; font-weight: 700; text-align: right; }
 .fc-tripfacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 8px 0 4px; }
 .fc-tripfacts dt { font-size: 12px; font-weight: 700; color: var(--muted); }
 .fc-tripfacts dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
