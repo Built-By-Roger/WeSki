@@ -15,6 +15,7 @@ const PUSH = 'weski-push';                    // the words of a powder notificat
 const META = '/__sw/old-windows';            // ids of windows still running an older version, kept in the app cache
 
 const RESORT_DATA = /^\/(data\/[^/]+|forecast)\//;   // one folder of map data per resort, and the Forecast resort catalog, cached when first opened
+const OWN_PAGES = /^\/(legal\/|about|studio)/;   // pages that are not the app
 const REVALIDATE_MS = 6 * 3600 * 1000;       // a saved map file is checked against the server at most this often
 const CHECKED = '?checked';                   // beside each saved file: when the server last confirmed it (removed with its mountain)
 
@@ -91,7 +92,7 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/') || url.pathname.startsWith('/get/')) return;
   // The website and legal pages are pages of their own, straight from the server (answering them from here broke
   // when the server redirects /legal/terms.html to /legal/terms).
-  if (req.mode === 'navigate' && /^\/(legal\/|about|studio)/.test(url.pathname)) return;
+  if (req.mode === 'navigate' && OWN_PAGES.test(url.pathname)) return;
   // the owners' Map Studio never goes through the app's cache
   // nor do the map files it opens: it must always show the newest live map, never a copy kept for offline use
   if (url.pathname.startsWith('/studio/') || /\/studio\//.test(req.referrer || '')) return;
@@ -161,24 +162,31 @@ self.addEventListener('fetch', (event) => {
 // ---------- powder alerts (docs/POWDER_ALERTS.md): the server sends mountains and amounts of snow, {m: morning, s: [[id, cm], ...]}; the
 // words are the app's own, in its language. Every message must show something, so without them plain English is used.
 const snowText = (cm, units) => (units === 'imperial' ? `${(cm / 2.54).toFixed(cm < 25.4 ? 1 : 0)} in` : `${Math.round(cm)} cm`);
+/** Has the day of that morning begun at the mountain (the phone was off overnight)? */
+function morningCame(m, timeZone) {
+  try { return new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone }).format(Date.now()) >= m; } catch { return false; }
+}
 async function showPowder(raw) {
   let words = null, data = null;
   try { data = raw?.json(); } catch { /* not ours: the plain text */ }
   try { words = await (await (await caches.open(PUSH)).match('/__sw/powder'))?.json(); } catch { /* the plain text */ }
-  const w = words || { title: 'Powder alert', line: '{0}: about {1} of new snow by tomorrow morning', other: 'A mountain you follow', units: 'metric', names: {} };
+  const w = words || { title: 'Powder alert', line: '{0}: about {1} of new snow by tomorrow morning', today: '{0}: about {1} of new snow by this morning', other: 'A mountain you follow', units: 'metric', names: {} };
   const tag = `powder-${data?.m || ''}`, snow = new Map();
   // a second mountain on the same evening joins the notification that is still showing
   for (const n of await self.registration.getNotifications({ tag })) for (const [id, cm] of n.data?.s || []) snow.set(id, cm);
   for (const [id, cm] of Array.isArray(data?.s) ? data.s : []) snow.set(id, +cm || 0);
-  const body = [...snow].map(([id, cm]) => w.line.replace('{0}', () => w.names[id] || w.other).replace('{1}', () => snowText(cm, w.units))).join('\n') || w.other;
+  const line = (id) => (w.today && data?.m && morningCame(data.m, w.zones?.[id]) ? w.today : w.line);
+  const body = [...snow].map(([id, cm]) => line(id).replace('{0}', () => w.names[id] || w.other).replace('{1}', () => snowText(cm, w.units))).join('\n') || w.other;
   await self.registration.showNotification(w.title, { body, tag, data: { s: [...snow] }, icon: '/icons/icon-192.png' });
 }
-self.addEventListener('push', (event) => event.waitUntil(showPowder(event.data)));
+// one after the other: two messages at once would each miss the other's mountain
+let showing = Promise.resolve();
+self.addEventListener('push', (event) => { const { data } = event; event.waitUntil(showing = showing.catch(() => {}).then(() => showPowder(data))); });
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
   event.waitUntil((async () => {
-    const [win] = await self.clients.matchAll({ type: 'window' });
+    const win = (await self.clients.matchAll({ type: 'window' })).find((c) => !OWN_PAGES.test(new URL(c.url).pathname));
     if (!win) { await self.clients.openWindow('/?open=forecast'); return; }
     await win.focus();
     win.postMessage('weski:forecast');

@@ -570,8 +570,12 @@ async function boot() {
   const kidLink = childCode(new URLSearchParams(location.search).get('child'));
   if (kidLink) history.replaceState(null, '', location.pathname);
   const ageChecked = storeAgeCheck().catch(() => {});
+  // opened from a powder notification (public/sw.js): the Forecast, over the start screen or the map
+  const q = new URLSearchParams(location.search), alertTap = q.get('open') === 'forecast';
+  if (alertTap) history.replaceState(null, '', location.pathname);
+  const showAlert = () => { if (alertTap) acctReady.catch(() => {}).then(openForecastFromAlert); };
   // Straight to the map when rejoining a group (you're mid-ski-day) or when asked to skip.
-  const q = new URLSearchParams(location.search), back = takeReopen(), saved = reopened(prefs.get('group', null), !!back);
+  const back = takeReopen(), saved = reopened(prefs.get('group', null), !!back);
   if (saved) prefs.set('group', saved);
   if (!kidLink && (saved || back || q.has('skip'))) {
     const want = (saved && saved.resort) || back?.resort || q.get('skip') || 'jay-peak';
@@ -580,15 +584,15 @@ async function boot() {
       hideSplash();
       if (saved) ageChecked.then(() => { const cur = prefs.get('group', null); if (cur) joinGroup(saved.code, saved.sharing, true, saved.resume, saved.nick ? { nick: saved.nick } : null); });
       if (back?.resort === want) restoreAfterReload(back, acctReady);
+      showAlert();
     } catch (e) { bootFailed(e); }
     return;
   }
   try {
     await openStart(); hideSplash();
     if (kidLink) childJoin(kidLink);
-    // opened from a powder notification (public/sw.js): the Forecast; else the line about fresh snow, if there is any
-    if (q.get('open') === 'forecast') { history.replaceState(null, '', location.pathname); acctReady.finally(openForecastFromAlert); }
-    else acctReady.then(() => powder.check()).catch(() => {});
+    showAlert();
+    if (!alertTap) acctReady.then(() => powder.check()).catch(() => {});
   } catch (e) {
     // The globe is a nicety: if it can't load, go straight to the last mountain.
     console.warn('start screen unavailable', e);
@@ -1344,7 +1348,7 @@ function showPowderBar(alerts) {
   const line = (a) => (a.today ? t('{0}: about {1} of new snow by this morning', a.name, amount(a.cm)) : t('{0}: about {1} of new snow by tomorrow morning', a.name, amount(a.cm)));
   el.innerHTML = `<div class="pw-text"><b>${esc(t('Powder alert'))}</b>${alerts.map((a) => `<span translate="no">${esc(line(a))}</span>`).join('')}</div>
     <button class="up-go" data-act="powder-open">${esc(t('Forecast'))}</button><button class="up-x" data-act="powder-close" aria-label="${esc(t('Close'))}">✕</button>`;
-  document.body.appendChild(el);
+  $('#start').appendChild(el);   // goes away with the start screen: never over the map
 }
 function openForecastFromAlert() {
   $('#powder-bar')?.remove();
@@ -3090,7 +3094,9 @@ const PLAN_TEXT = { day: '24 hours', week: '7 days in a row', season: 'A full ye
 /** How many friends a Crew Pass covers besides its buyer (seats in PLANS, worker/accounts.js); 0 until the plans are in. */
 const crewFriends = () => (acct.config().plans?.crew?.seats || 1) - 1;
 const freeList = () => ['3D map of every mountain', 'The map you open stays on your phone that day, even without signal', 'Where you are and which run you are on', 'Search, mountain weather, map legend', t('Ski forecast for {0} days starting today, at any mountain, one at a time', FREE_FORECAST_DAYS), 'Today’s snow, rain, freezing level, temperature and wind on the 3D map', 'Create or join a group and share locations', 'Group meeting points; directions there or to friends while the group’s creator has a pass', 'Track and save every ski day, with stats and replays', 'Emergency numbers, offline'];
-const PASS_LIST = ['Turn-by-turn and spoken directions anywhere on the mountain', 'The full ski forecast: all your mountains in one calendar, the later days and the trip planner', 'A rough outlook for up to 15 days', 'Every map layer: the days ahead, steepness, sun and shade', 'Download mountains for offline use', 'Costumes any time, also skiing on your own', 'Powder alerts: a message the evening before fresh snow'];
+const passList = () => ['Turn-by-turn and spoken directions anywhere on the mountain', 'The full ski forecast: all your mountains in one calendar, the later days and the trip planner', 'A rough outlook for up to 15 days', 'Every map layer: the days ahead, steepness, sun and shade', 'Download mountains for offline use', 'Costumes any time, also skiing on your own',
+  // the evening message only where this browser and the server can do it (docs/POWDER_ALERTS.md)
+  powder.offered() ? t('Powder alerts: a message the evening before fresh snow') : t('Powder alerts: see when fresh snow is coming as you open the app')];
 const fmtDay = (x) => new Date(x).toLocaleDateString(locale(), { month: 'short', day: 'numeric', year: 'numeric' });
 
 function passStatus(me) {
@@ -3280,7 +3286,7 @@ function sheetPass(why) {
   return ['SkiWithMe Pass', `
     ${reason ? `<div class="card"><p style="margin:0">${esc(reason)}</p></div>` : ''}
     ${open ? '<div class="card"><p class="ok-text" style="margin:0">Everything is free while SkiWithMe is in preview.</p></div>' : ''}
-    <div class="card"><div class="cols2"><div><h4>Free</h4><ul class="ticks">${freeList().map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>With a pass</h4><ul class="ticks plus">${PASS_LIST.map((x) => `<li>${x}</li>`).join('')}</ul></div></div></div>
+    <div class="card"><div class="cols2"><div><h4>Free</h4><ul class="ticks">${freeList().map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>With a pass</h4><ul class="ticks plus">${passList().map((x) => `<li>${x}</li>`).join('')}</ul></div></div></div>
     ${who}
     <div class="card"><h4>Plans</h4>${plans}${planNote}${trial}${store ? `<p class="note">${google ? t('Payment is charged to your Google Play account. Season and Crew Season passes renew every year at the price shown until you cancel. Cancel any time in Manage subscription (or Google Play → Payments & subscriptions → Subscriptions); the pass runs to the end of the year you paid for. Day and Week passes do not renew.') : t('Payment is charged to your Apple Account. Season and Crew Season passes renew every year at the price shown until you cancel. Cancel at least 24 hours before the renewal date in Manage subscription (or iPhone Settings → your name → Subscriptions). Day and Week passes do not renew.')}</p>
       ${google && !canBuy ? `<p class="note">${t('Passes cannot be bought in the Android app yet. A pass already on your account works here after you sign in.')}</p>` : ''}<button class="btn alt" data-act="store-restore">${t('Restore purchases')}</button><button class="btn alt" data-act="store-manage">${t('Manage subscription')}</button>`

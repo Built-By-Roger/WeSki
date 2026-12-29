@@ -359,7 +359,8 @@ phone, and so does the check when the app is opened. Only while the second switc
 does the server keep one record per signed-in device (`powder`, `powder_follow` in `Accounts`): the browser's push address
 and its two public keys, the amount, the mountain ids, and per mountain the last morning that reached the amount. No
 position, language or time zone, and no log of messages. Deleted when it is switched off, with the sign-in, with the
-account, when the address stops working, or on an evening that finds the pass has ended. The browser maker's push service
+account, when the address stops working, and when the pass has ended (at the next start of the app or by a daily job).
+Switched off without signal, the phone asks again until the server has answered. The browser maker's push service
 (Google, Apple, Mozilla or Microsoft) delivers the message: it sees the address, time and size, not the encrypted content.
 
 **To do before the release with #1020:** the privacy policy must list this record and those four services

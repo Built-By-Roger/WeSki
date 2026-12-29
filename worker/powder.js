@@ -20,53 +20,91 @@ export function cleanFollow(b) {
 }
 
 // ---------- the records, in the Accounts store's database
-/** One record per signed-in device; the ids of followed mountains apart, so the job reads a short list with no person in it. */
+/** One record per signed-in device; the followed mountains apart, with their time zone, so the job reads a short list with
+ *  no person in it. */
 export function powderTables(sql) {
   sql.exec(`
     CREATE TABLE IF NOT EXISTS powder (session TEXT PRIMARY KEY, account TEXT, endpoint TEXT, p256dh TEXT, auth TEXT, cm REAL);
     CREATE TABLE IF NOT EXISTS powder_follow (resort TEXT, session TEXT, last TEXT, PRIMARY KEY (resort, session));
     CREATE INDEX IF NOT EXISTS idx_powder_follow_session ON powder_follow(session);
+    CREATE INDEX IF NOT EXISTS idx_powder_endpoint ON powder(endpoint);
+    CREATE INDEX IF NOT EXISTS idx_powder_account ON powder(account);
     CREATE TABLE IF NOT EXISTS powder_resorts (resort TEXT PRIMARY KEY, done TEXT, tried INTEGER DEFAULT 0);
   `);
+  // the test site made these tables without them
+  for (const [table, col] of [['powder_follow', 'tries INTEGER DEFAULT 0'], ['powder_resorts', 'tz TEXT']]) {
+    if (!rows(sql, `PRAGMA table_info(${table})`).some((c) => c.name === col.split(' ')[0])) sql.exec(`ALTER TABLE ${table} ADD COLUMN ${col}`);
+  }
 }
 const rows = (sql, q, ...args) => [...sql.exec(q, ...args)];
 
-/** Delete the records of devices that are not signed in any more, and mountains nobody follows. */
-export function powderTidy(sql) {
-  if (!rows(sql, 'SELECT 1 FROM powder LIMIT 1').length && !rows(sql, 'SELECT 1 FROM powder_resorts LIMIT 1').length) return;
-  sql.exec('DELETE FROM powder WHERE session NOT IN (SELECT hash FROM sessions)');
-  sql.exec('DELETE FROM powder_follow WHERE session NOT IN (SELECT session FROM powder)');
-  sql.exec('DELETE FROM powder_resorts WHERE resort NOT IN (SELECT resort FROM powder_follow)');
+/** Delete these devices' records; returns the mountains they followed. */
+function drop(sql, sessions) {
+  const ids = new Set();
+  for (const s of sessions) {
+    for (const r of rows(sql, 'SELECT resort FROM powder_follow WHERE session = ?', s)) ids.add(r.resort);
+    sql.exec('DELETE FROM powder_follow WHERE session = ?', s);
+    sql.exec('DELETE FROM powder WHERE session = ?', s);
+  }
+  return ids;
+}
+/** Take the mountains off the job's list that nobody follows any more. */
+function prune(sql, ids) {
+  for (const id of ids) sql.exec('DELETE FROM powder_resorts WHERE resort = ? AND NOT EXISTS (SELECT 1 FROM powder_follow WHERE resort = ?)', id, id);
+}
+export const powderDelete = (sql, ...sessions) => prune(sql, drop(sql, sessions));
+
+/** Delete the records of this account's devices that are not signed in any more. */
+export function powderTidy(sql, account) {
+  powderDelete(sql, ...rows(sql, 'SELECT session FROM powder WHERE account = ? AND NOT EXISTS (SELECT 1 FROM sessions WHERE hash = powder.session)', account).map((r) => r.session));
+}
+
+/** Is this exactly what is kept for the device? Then nothing needs writing. */
+export function powderSame(sql, session, account, { sub, ids, cm }) {
+  const [r] = rows(sql, 'SELECT * FROM powder WHERE session = ?', session);
+  if (!r || r.account !== account || r.endpoint !== sub.endpoint || r.p256dh !== sub.p256dh || r.auth !== sub.auth || r.cm !== cm) return false;
+  const kept = new Set(rows(sql, 'SELECT resort FROM powder_follow WHERE session = ?', session).map((f) => f.resort));
+  return kept.size === ids.length && ids.every((id) => kept.has(id));
 }
 
 /** Keep one device's choices, replacing its earlier ones and those of an earlier sign-in in the same browser. What was
- *  already told about a mountain stays known. */
-export function powderSave(sql, session, account, { sub, ids, cm }) {
-  const told = new Map(rows(sql, 'SELECT f.resort, f.last FROM powder_follow f JOIN powder p ON p.session = f.session WHERE (p.session = ? OR p.endpoint = ?) AND f.last IS NOT NULL ORDER BY f.last', session, sub.endpoint).map((r) => [r.resort, r.last]));
-  sql.exec('DELETE FROM powder WHERE session = ? OR endpoint = ?', session, sub.endpoint);
-  sql.exec('DELETE FROM powder_follow WHERE session NOT IN (SELECT session FROM powder)');
+ *  already told about a mountain stays known. zones: {id: time zone}. */
+export function powderSave(sql, session, account, { sub, ids, cm, zones }) {
+  const old = rows(sql, 'SELECT session FROM powder WHERE session = ? OR endpoint = ?', session, sub.endpoint).map((r) => r.session), told = new Map();
+  for (const s of old) for (const r of rows(sql, 'SELECT resort, last FROM powder_follow WHERE session = ? AND last IS NOT NULL', s)) if (!(told.get(r.resort) > r.last)) told.set(r.resort, r.last);
+  const before = drop(sql, old);
   sql.exec('INSERT INTO powder VALUES (?, ?, ?, ?, ?, ?)', session, account, sub.endpoint, sub.p256dh, sub.auth, cm);
   for (const id of ids) {
-    sql.exec('INSERT INTO powder_follow VALUES (?, ?, ?)', id, session, told.get(id) ?? null);
-    sql.exec('INSERT INTO powder_resorts (resort) VALUES (?) ON CONFLICT (resort) DO UPDATE SET done = NULL', id);
+    sql.exec('INSERT INTO powder_follow (resort, session, last) VALUES (?, ?, ?)', id, session, told.get(id) ?? null);
+    sql.exec('INSERT INTO powder_resorts (resort, tz) VALUES (?, ?) ON CONFLICT (resort) DO UPDATE SET done = NULL, tz = excluded.tz', id, zones[id]);
   }
-  powderTidy(sql);
+  prune(sql, before);
 }
 
-export function powderDelete(sql, session) {
-  sql.exec('DELETE FROM powder WHERE session = ?', session);
-  powderTidy(sql);
+/**
+ * Once a day: delete the records of accounts whose pass ended, and any left by a device no longer signed in. Accounts with
+ * a purchase still running are not looked at, so the others (free days, crew members, ended passes) are few.
+ * ponytail: 200 of them a day, picked at random; more than that takes some days.
+ */
+export function powderDaily(sql, hasPass, now) {
+  const ended = rows(sql, 'SELECT DISTINCT account FROM powder WHERE account NOT IN (SELECT account FROM purchases WHERE starts <= ? AND ends > ? AND account IS NOT NULL) ORDER BY random() LIMIT 200', now, now)
+    .filter((r) => !hasPass(r.account)).flatMap((r) => rows(sql, 'SELECT session FROM powder WHERE account = ?', r.account));
+  const gone = rows(sql, 'SELECT session FROM powder WHERE NOT EXISTS (SELECT 1 FROM sessions WHERE hash = powder.session)');
+  const all = new Set([...ended, ...gone].map((r) => r.session));
+  powderDelete(sql, ...all);
+  return all.size;
 }
 
 /**
  * Who is to be told about this mountain's snow now, at most `limit`, marked as told: [{session, endpoint, p256dh, auth}].
  * hasPass(account) is asked only for those the snow is news to; without a pass the record goes. When everyone has been
- * looked at the mountain is done for the evening.
+ * looked at the mountain is done for the evening. Those a message did not get through to before come last, so they never
+ * hold up the others.
  */
 export function powderClaim(sql, resort, morning, snow, hasPass, limit = MESSAGES_PER_CALL) {
   const out = [], ended = [];
   let unknown = !snow, more = false;
-  for (const r of unknown ? [] : rows(sql, 'SELECT f.session, f.last, p.account, p.endpoint, p.p256dh, p.auth, p.cm FROM powder_follow f JOIN powder p ON p.session = f.session WHERE f.resort = ?', resort)) {
+  for (const r of unknown ? [] : rows(sql, 'SELECT f.session, f.last, p.account, p.endpoint, p.p256dh, p.auth, p.cm FROM powder_follow f JOIN powder p ON p.session = f.session WHERE f.resort = ? ORDER BY f.tries, f.rowid', resort)) {
     if (r.last === morning) continue;
     const d = decide(snow, r.cm, morning, r.last);
     if (reaches(snow, r.cm) === 'unknown') { unknown = true; continue; }
@@ -77,41 +115,35 @@ export function powderClaim(sql, resort, morning, snow, hasPass, limit = MESSAGE
     }
     if (d.last !== r.last) sql.exec('UPDATE powder_follow SET last = ? WHERE resort = ? AND session = ?', d.last, resort, r.session);
   }
-  for (const s of ended) sql.exec('DELETE FROM powder WHERE session = ?', s);
   if (!unknown && !more) sql.exec('UPDATE powder_resorts SET done = ? WHERE resort = ?', morning, resort);
-  if (ended.length) powderTidy(sql);
+  powderDelete(sql, ...ended);
   return out;
 }
 
-/** After sending: addresses that no longer exist are deleted; what did not get through is tried again in a later run. */
+/** After sending: addresses that no longer work are deleted; what did not get through is tried again in a later run. */
 export function powderSent(sql, resort, { gone = [], later = [] }) {
-  for (const s of gone) sql.exec('DELETE FROM powder WHERE session = ?', s);
-  for (const s of later) sql.exec('UPDATE powder_follow SET last = NULL WHERE resort = ? AND session = ?', resort, s);
+  for (const s of later) sql.exec('UPDATE powder_follow SET last = NULL, tries = tries + 1 WHERE resort = ? AND session = ?', resort, s);
   if (later.length) sql.exec('UPDATE powder_resorts SET done = NULL WHERE resort = ?', resort);
-  if (gone.length) powderTidy(sql);
+  powderDelete(sql, ...gone);
 }
 
 // ---------- the evening
 /** The followed mountains to handle now: evening there, not done for tomorrow, the longest waiting first. */
-export function dueMountains(followed, tzOf, now, limit = MOUNTAINS_PER_RUN) {
+export function dueMountains(followed, now, limit = MOUNTAINS_PER_RUN) {
   return followed.filter((r) => {
-    const tz = tzOf(r.resort);
-    if (!tz) return false;
-    const at = localParts(now, tz);
+    if (!r.tz) return false;
+    const at = localParts(now, r.tz);
     return at.hour >= EVENING[0] && at.hour < EVENING[1] && r.done !== nextMorning(at);
-  }).sort((a, b) => a.tried - b.tried).slice(0, limit).map((r) => r.resort);
+  }).sort((a, b) => a.tried - b.tried).slice(0, limit);
 }
 
 /** The five-minute job's part. Without the key nothing is read or asked. */
-export async function powderRun(env, now, { accounts, store, loadCatalog }) {
+export async function powderRun(env, now, { accounts, store }) {
   if (!pushKeys(env)) return [];
-  const followed = await accounts.powderFollowed();
-  if (!followed.length) return [];
-  const { byId } = await loadCatalog(env, now);
-  const due = dueMountains(followed, (id) => byId.get(id)?.tz, now);
+  const due = dueMountains(await accounts.powderFollowed(), now);
   if (!due.length) return [];
-  await accounts.powderTried(due, now);
-  const out = await Promise.all(due.map((id) => store(id).powderEvening(id, byId.get(id).tz, now).catch((e) => ({ id, error: e?.message || String(e) }))));
+  await accounts.powderTried(due.map((r) => r.resort), now);
+  const out = await Promise.all(due.map(({ resort: id, tz }) => store(id).powderEvening(id, tz, now).catch((e) => ({ id, error: e?.message || String(e) }))));
   console.log('powder alerts', JSON.stringify(out));
   return out;
 }

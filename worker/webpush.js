@@ -37,6 +37,11 @@ export function cleanSub(sub) {
   return { endpoint, p256dh, auth };
 }
 
+/** Can a message be encrypted with this subscription's key? A key of the right shape may still not be one. */
+export async function usableKey(sub) {
+  try { await crypto.subtle.importKey('raw', fromB64(sub.p256dh), P256, false, []); return true; } catch { return false; }
+}
+
 async function hkdf(salt, secret, info, length) {
   const key = await crypto.subtle.importKey('raw', secret, 'HKDF', false, ['deriveBits']);
   return new Uint8Array(await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt, info }, key, length * 8));
@@ -67,11 +72,11 @@ export async function vapid(keys, origin, site, now = Date.now()) {
   return `vapid t=${body}.${toB64(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, enc.encode(body)))}, k=${keys.pub}`;
 }
 
-/** Send one message: 'sent'; 'gone' when the browser's address no longer exists; 'later' when it may work in a while;
+/** Send one message: 'sent'; 'gone' when the browser's address no longer exists or its key cannot be used; 'later' when it may work in a while;
  *  'refused' for anything else. Never throws. */
 export async function sendPush(keys, sub, data, { site, ttlS, now = Date.now(), fetchFn = fetch }) {
   try {
-    if (!pushHost(sub.endpoint)) return 'gone';
+    if (!pushHost(sub.endpoint) || !(await usableKey(sub))) return 'gone';
     const res = await fetchFn(sub.endpoint, {
       method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(SEND_MS),
       headers: { authorization: await vapid(keys, new URL(sub.endpoint).origin, site, now), 'content-encoding': 'aes128gcm', 'content-type': 'application/octet-stream', ttl: String(ttlS), 'user-agent': 'weski-build' },

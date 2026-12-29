@@ -64,6 +64,16 @@ describe('the line in the app', () => {
     expect(shown).toHaveLength(0);   // load() left the screen again
   });
 
+  it('no forecast loaded is no check: it looks again as soon as the signal is back', async () => {
+    let online = false;
+    const { p, shown } = phone({ load: async () => { if (!online) throw new Error('offline'); return { weather: weather(1) }; } });
+    p.setOn(true); p.follow('jay-peak', true);
+    await p.check(NOW);
+    online = true;
+    await p.check(NOW + 60e3);
+    expect(shown).toHaveLength(1);
+  });
+
   it('a mountain taken off the Forecast list is not followed', () => {
     let list = [JAY, ZER];
     const { p } = phone({ list: () => list });
@@ -102,7 +112,7 @@ describe('the evening notification', () => {
     expect(b.ask).not.toHaveBeenCalled();
     expect(await p.setPush(true)).toBe('');
     expect(ctx.post).toHaveBeenLastCalledWith('/api/powder', { sub: b.sub.toJSON(), ids: ['jay-peak'], cm: 15 });
-    expect(b.words.get(WORDS_CACHE + WORDS_KEY)).toMatchObject({ units: 'metric', names: { 'jay-peak': 'Jay Peak' } });
+    expect(b.words.get(WORDS_CACHE + WORDS_KEY)).toMatchObject({ units: 'metric', names: { 'jay-peak': 'Jay Peak' }, zones: { 'jay-peak': 'America/New_York' }, today: '{0}: about {1} of new snow by this morning' });
     expect(p.state().push).toBe(true);
     await p.check(NOW);
     expect(ctx.load).not.toHaveBeenCalled();   // told by the notification, not twice
@@ -133,6 +143,37 @@ describe('the evening notification', () => {
     }
   });
 
+  it('without a pass the server’s record goes, once, and the choice waits for the next pass', async () => {
+    browser();
+    let pass = true;
+    const { p, ctx } = phone({ pushKey: key, pass: () => pass });
+    p.setOn(true); p.follow('jay-peak', true);
+    await p.setPush(true);
+    pass = false;
+    await p.sync(); await p.sync();
+    expect(ctx.post.mock.calls.map((c) => c[0])).toEqual(['/api/powder', '/api/powder/off']);
+    expect(p.state()).toMatchObject({ on: true, push: true, ids: ['jay-peak'] });
+    pass = true;
+    await p.sync();
+    expect(ctx.post.mock.calls.at(-1)[0]).toBe('/api/powder');
+  });
+
+  it('switched off without signal: the server is asked again until it has answered', async () => {
+    browser();
+    let answer = async () => ({ ok: true });
+    const { p, ctx } = phone({ pushKey: key, post: vi.fn(() => answer()) });
+    p.setOn(true); p.follow('jay-peak', true);
+    await p.setPush(true);
+    answer = async () => { throw new Error('offline'); };
+    await p.setPush(false);
+    answer = async () => ({ ok: false });
+    await p.sync();
+    answer = async () => ({ ok: true });
+    await p.sync(); await p.sync();
+    expect(ctx.post.mock.calls.map((c) => c[0])).toEqual(['/api/powder', '/api/powder/off', '/api/powder/off', '/api/powder/off']);
+    expect(p.state().push).toBe(false);
+  });
+
   it('without the server’s key, or where the browser cannot, it is not offered', () => {
     expect(phone().p.offered()).toBe(false);
     expect(phone({ pushKey: key, supported: () => false }).p.offered()).toBe(false);
@@ -143,10 +184,10 @@ describe('the evening notification', () => {
 describe('the service worker', () => {
   function sw(words) {
     const handlers = {}, showing = [];
-    const win = { focus: vi.fn(async () => {}), postMessage: vi.fn() };
+    const win = { url: 'https://app.test/', focus: vi.fn(async () => {}), postMessage: vi.fn() };
     const self = {
       addEventListener: (t, f) => { handlers[t] = f; }, wins: [win],
-      registration: { getNotifications: async ({ tag }) => showing.filter((n) => n.tag === tag), showNotification: async (title, o) => { const i = showing.findIndex((n) => n.tag === o.tag); if (i >= 0) showing.splice(i, 1); showing.push({ title, ...o }); } },
+      registration: { getNotifications: async ({ tag }) => showing.filter((n) => n.tag === tag), showNotification: async (title, o) => { await new Promise((r) => setTimeout(r, 1)); const i = showing.findIndex((n) => n.tag === o.tag); if (i >= 0) showing.splice(i, 1); showing.push({ title, ...o }); } },
       clients: { matchAll: async () => self.wins, openWindow: vi.fn(async () => {}) },
     };
     const caches = { open: async (n) => ({ match: async (k) => (words && n === WORDS_CACHE && k === WORDS_KEY ? new Response(JSON.stringify(words)) : undefined) }) };
@@ -163,19 +204,33 @@ describe('the service worker', () => {
     expect(x.showing).toHaveLength(1);
     expect(x.showing[0]).toMatchObject({ title: 'Pulverschnee', body: 'Jay $& Peak: etwa 9.8 in Neuschnee\nEin Berg: etwa 20 in Neuschnee' });
   });
+  it('two messages at the same moment both stay', async () => {
+    const x = sw(de);
+    await Promise.all([['jay-peak', 25], ['stowe', 50.8]].map((s) => x.push(JSON.stringify({ m: '2027-01-11', s: [s] }))));
+    expect(x.showing).toHaveLength(1);
+    expect(x.showing[0].body.split('\n')).toHaveLength(2);
+  });
+  it('a phone switched on in the morning hears about this morning, by the mountain’s own date', async () => {
+    const words = { ...de, today: '{0}: heute früh {1}', zones: { 'jay-peak': 'America/New_York', zermatt: 'Europe/Zurich' } }, x = sw(words);
+    vi.useFakeTimers({ now: Date.UTC(2027, 0, 11, 1), toFake: ['Date'] });   // 20:00 on the 10th in Vermont, 2:00 on the 11th in Zermatt
+    await x.push(JSON.stringify({ m: '2027-01-11', s: [['jay-peak', 25], ['zermatt', 25]] }));
+    vi.useRealTimers();
+    expect(x.showing[0].body).toBe('Jay $& Peak: etwa 9.8 in Neuschnee\nEin Berg: heute früh 9.8 in');
+  });
   it('always shows something, also without its words or with a message it cannot read', async () => {
     const x = sw(null);
     await x.push(undefined);
     await x.push('not json');
-    await x.push(JSON.stringify({ m: '2027-01-11', s: [['stowe', 20]] }));
+    await x.push(JSON.stringify({ m: '2999-01-11', s: [['stowe', 20]] }));
     expect(x.showing.map((n) => n.body)).toEqual(['A mountain you follow', 'A mountain you follow: about 20 cm of new snow by tomorrow morning']);
   });
   it('a tap opens the Forecast: in the open app, or by starting it', async () => {
     const x = sw(null);
     await x.tap();
     expect(x.win.postMessage).toHaveBeenCalledWith('weski:forecast');
-    x.self.wins = [];
+    x.self.wins = ['legal/privacy', 'studio/', 'about'].map((p) => ({ url: `https://app.test/${p}`, focus: vi.fn(), postMessage: vi.fn() }));
     await x.tap();
+    expect(x.self.wins.every((w) => !w.focus.mock.calls.length)).toBe(true);
     expect(x.self.clients.openWindow).toHaveBeenCalledWith('/?open=forecast');
   });
 });

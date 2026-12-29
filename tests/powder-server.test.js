@@ -3,14 +3,14 @@
 import { describe, it, expect, vi } from 'vitest';
 import { createRequire } from 'node:module';
 import { webcrypto } from 'node:crypto';
-import { cleanFollow, dueMountains, powderEvening, powderRun, MESSAGES_PER_CALL } from '../worker/powder.js';
-import { cleanSub, encrypt, pushHost, pushKeys, sendPush, vapid } from '../worker/webpush.js';
+import { cleanFollow, dueMountains, powderEvening, powderRun, powderTables, MESSAGES_PER_CALL } from '../worker/powder.js';
+import { cleanSub, encrypt, pushHost, pushKeys, sendPush, usableKey, vapid } from '../worker/webpush.js';
 import { makeKeys } from '../tools/push_key.mjs';
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
 vi.mock('./static/manifest.js', () => ({ FILES: {} }));
 vi.mock('../worker/static/manifest.js', () => ({ FILES: {} }));
-const { Accounts } = await import('../worker/stores.js');
+const { Accounts, POWDER_SAVES_PER_HOUR } = await import('../worker/stores.js');
 const worker = (await import('../worker/index.js')).default;
 const { DatabaseSync } = createRequire(import.meta.url)('node:sqlite');
 
@@ -24,12 +24,14 @@ function store(env = {}) {
     },
   };
   const a = new Accounts({ storage: { sql } }, env);
+  a.writes = () => db.prepare('SELECT total_changes() AS n').get().n;
   a.count = (table) => sql.exec(`SELECT COUNT(*) AS n FROM ${table}`)[0].n;
   return a;
 }
 const env = { VAPID_KEYS: await makeKeys(), PAYWALL: 'on' };
-const sub = (n) => ({ endpoint: `https://fcm.googleapis.com/fcm/send/${n}`, p256dh: 'B' + 'a'.repeat(86), auth: 'a'.repeat(22) });
-const follow = (n, ids = ['jay-peak'], cm = 15) => ({ sub: sub(n), ids, cm });
+const PHONE_KEY = (await makeKeys()).split('.')[0];   // a browser's key is of the same kind
+const sub = (n) => ({ endpoint: `https://fcm.googleapis.com/fcm/send/${n}`, p256dh: PHONE_KEY, auth: 'a'.repeat(22) });
+const follow = (n, ids = ['jay-peak'], cm = 15) => ({ sub: sub(n), ids, cm, zones: Object.fromEntries(ids.map((id) => [id, 'America/New_York'])) });
 const M = '2027-01-11', SNOW = { cm: 22.4, hours: 24 };
 const NOW = Date.UTC(2027, 0, 10, 23, 5);   // 18:05 in Vermont
 /** A skier signed in on one device, with the free day on. */
@@ -100,6 +102,58 @@ describe('the records', () => {
     expect(a.count('powder')).toBe(0);
   });
 
+  it('writes nothing when the phone sends the same again, and takes so many changes an hour from one account', async () => {
+    const a = store(env), s = await skier(a, 'one');
+    await a.powderSet(s.session, follow(1, ['jay-peak', 'stowe']), true);
+    const before = a.writes();
+    for (let i = 0; i < POWDER_SAVES_PER_HOUR + 5; i++) expect(await a.powderSet(s.session, follow(1, ['stowe', 'jay-peak']), true)).toEqual({ ok: true });
+    expect(a.writes()).toBe(before);
+    for (let i = 1; i < POWDER_SAVES_PER_HOUR; i++) expect(await a.powderSet(s.session, follow(1, ['jay-peak'], i % 2 ? 10 : 20), true)).toEqual({ ok: true });
+    expect(await a.powderSet(s.session, follow(1, ['vail']), true)).toEqual({ error: 'too_many' });
+    expect(a.powderFollowed().map((r) => r.resort)).toEqual(['jay-peak']);
+    expect(await a.powderSet((await skier(a, 'two')).session, follow(2), true)).toEqual({ ok: true });
+  });
+
+  it('one device’s end leaves the others and their mountains', async () => {
+    const a = store(env), one = await skier(a, 'one'), two = await skier(a, 'two');
+    await a.powderSet(one.session, follow(1, ['jay-peak', 'stowe']), true);
+    await a.powderSet(two.session, follow(2, ['jay-peak']), true);
+    await a.signOut(one.session);
+    expect(a.powderFollowed().map((r) => r.resort)).toEqual(['jay-peak']);
+    expect(a.count('powder')).toBe(1);
+  });
+
+  it('once a day the records of ended passes go, whether or not it snows; running ones stay', async () => {
+    const a = store(env), [free, paid, over] = [await skier(a, 'free'), await skier(a, 'paid', false), await skier(a, 'over')];
+    a.sql.exec('INSERT INTO purchases (id, account, plan, status, starts, ends) VALUES (?, ?, ?, ?, ?, ?)', 'p1', paid.account, 'season', 'paid', 1, Date.now() + 864e5);
+    for (const [i, s] of [free, paid, over].entries()) expect(await a.powderSet(s.session, follow(i, [['vail'], ['stowe'], ['jay-peak']][i]), true)).toEqual({ ok: true });
+    a.sql.exec('UPDATE accounts SET trial_until = 1 WHERE id = ?', over.account);
+    expect(a.powderDaily(Date.now())).toBe(1);
+    expect(a.powderFollowed().map((r) => r.resort).sort()).toEqual(['stowe', 'vail']);
+    a.sql.exec('UPDATE accounts SET trial_until = 1');
+    expect(await a.powderSet(free.session, follow(0, ['vail']), true)).toEqual({ error: 'pass_required' });
+    expect(a.powderFollowed().map((r) => r.resort)).toEqual(['stowe']);             // the app asked again without a pass: gone at once
+  });
+
+  it('those a message did not get through to come after everyone else', async () => {
+    const a = store(env), n = MESSAGES_PER_CALL;
+    for (let i = 0; i < n + 5; i++) await a.powderSet((await skier(a, 's' + i)).session, follow(i), true);
+    const first = a.powderClaim('jay-peak', M, SNOW);
+    a.powderSent('jay-peak', { later: first.map((r) => r.session) });
+    const next = a.powderClaim('jay-peak', M, SNOW);
+    expect(next).toHaveLength(n);
+    expect(next.slice(0, 5).map((r) => r.endpoint)).toEqual([0, 1, 2, 3, 4].map((i) => sub(n + i).endpoint));
+  });
+
+  it('tables made before the time zone was kept get the new columns', () => {
+    const db = new DatabaseSync(':memory:');
+    db.exec('CREATE TABLE powder_follow (resort TEXT, session TEXT, last TEXT, PRIMARY KEY (resort, session)); CREATE TABLE powder_resorts (resort TEXT PRIMARY KEY, done TEXT, tried INTEGER DEFAULT 0);');
+    const sql = { exec: (q, ...args) => { if (!args.length && (q.match(/;/g) || []).length > 1) { db.exec(q); return []; } return db.prepare(q).all(...args); } };
+    powderTables(sql); powderTables(sql);
+    const cols = (t) => sql.exec(`PRAGMA table_info(${t})`).map((c) => c.name);
+    expect([cols('powder_follow').at(-1), cols('powder_resorts').at(-1)]).toEqual(['tries', 'tz']);
+  });
+
   it('more followers than one call may send to: the rest in the next run', async () => {
     const a = store(env);
     for (let i = 0; i < MESSAGES_PER_CALL + 3; i++) await a.powderSet((await skier(a, 's' + i)).session, follow(i), true);
@@ -117,12 +171,12 @@ describe('the evening check', () => {
   const run = (a, h, send) => powderEvening(h, a, env, 'jay-peak', TZ, NOW, { site: 'https://x.example', send });
 
   it('takes the mountains where it is 18:00 to 21:00, longest waiting first, not those done', () => {
-    const at = { a: TZ, b: TZ, c: TZ, d: 'Europe/Zurich' };
-    const rows = [{ resort: 'a', done: null, tried: 5 }, { resort: 'b', done: null, tried: 1 }, { resort: 'c', done: M, tried: 0 }, { resort: 'd', done: null, tried: 0 }, { resort: 'gone', done: null, tried: 0 }];
-    expect(dueMountains(rows, (id) => at[id], NOW)).toEqual(['b', 'a']);
-    expect(dueMountains(rows, (id) => at[id], NOW, 1)).toEqual(['b']);
-    expect(dueMountains(rows, (id) => at[id], NOW + 3 * 3600e3)).toEqual([]);       // 21:05
-    expect(dueMountains(rows, (id) => at[id], NOW - 6 * 3600e3)).toEqual(['d']);    // 18:05 in Zurich
+    const rows = [{ resort: 'a', done: null, tried: 5, tz: TZ }, { resort: 'b', done: null, tried: 1, tz: TZ }, { resort: 'c', done: M, tried: 0, tz: TZ }, { resort: 'd', done: null, tried: 0, tz: 'Europe/Zurich' }, { resort: 'unknown', done: null, tried: 0, tz: null }];
+    const due = (...args) => dueMountains(rows, ...args).map((r) => r.resort);
+    expect(due(NOW)).toEqual(['b', 'a']);
+    expect(due(NOW, 1)).toEqual(['b']);
+    expect(due(NOW + 3 * 3600e3)).toEqual([]);       // 21:05
+    expect(due(NOW - 6 * 3600e3)).toEqual(['d']);    // 18:05 in Zurich
   });
 
   it('sends the mountain and the snow, once', async () => {
@@ -158,20 +212,19 @@ describe('the evening check', () => {
   });
 
   it('without the key nothing is asked; with it, one small question when nobody follows anything', async () => {
-    const accounts = { powderFollowed: vi.fn(async () => []) }, loadCatalog = vi.fn();
-    await powderRun({}, NOW, { accounts, loadCatalog });
+    const accounts = { powderFollowed: vi.fn(async () => []) };
+    await powderRun({}, NOW, { accounts });
     expect(accounts.powderFollowed).not.toHaveBeenCalled();
-    await powderRun(env, NOW, { accounts, loadCatalog });
+    await powderRun(env, NOW, { accounts });
     expect(accounts.powderFollowed).toHaveBeenCalledTimes(1);
-    expect(loadCatalog).not.toHaveBeenCalled();
   });
 
   it('one mountain that fails does not stop the others', async () => {
     const a = store(env);
     await a.powderSet((await skier(a, 'one')).session, follow(1, ['jay-peak', 'stowe']), true);
     const log = vi.spyOn(console, 'log').mockImplementation(() => {});
-    const out = await powderRun(env, NOW, { accounts: a, loadCatalog: async () => ({ byId: new Map([['jay-peak', { tz: TZ }], ['stowe', { tz: TZ }]]) }),
-      store: (id) => ({ powderEvening: async () => { if (id === 'stowe') throw new Error('down'); return { id, sent: 1 }; } }) });
+    const out = await powderRun(env, NOW, { accounts: a,
+      store: (id) => ({ powderEvening: async (_, tz) => { expect(tz).toBe(TZ); if (id === 'stowe') throw new Error('down'); return { id, sent: 1 }; } }) });
     log.mockRestore();
     expect(out).toContainEqual({ id: 'jay-peak', sent: 1 });
     expect(out).toContainEqual({ id: 'stowe', error: 'down' });
@@ -214,6 +267,14 @@ describe('the message', () => {
     expect(await sendPush(pushKeys(env), to, {}, { site: 'https://x.example', ttlS: 60, fetchFn: async () => { throw new Error('no network'); } })).toBe('later');
   });
 
+  it('a subscription whose key cannot be used counts as gone, without asking the push service', async () => {
+    const fetchFn = vi.fn(async () => new Response(null, { status: 201 })), odd = { ...sub(1), p256dh: 'B' + 'a'.repeat(86) };
+    expect([await usableKey(sub(1)), await usableKey(odd)]).toEqual([true, false]);
+    expect(await sendPush(pushKeys(env), odd, {}, { site: 'https://x.example', ttlS: 1, fetchFn })).toBe('gone');
+    expect(fetchFn).not.toHaveBeenCalled();
+    expect(await sendPush(pushKeys(env), sub(1), {}, { site: 'https://x.example', ttlS: 1, fetchFn })).toBe('sent');
+  });
+
   it('a malformed or missing key counts as none', () => {
     for (const v of [undefined, '', 'x', env.VAPID_KEYS.split('.')[0]]) expect(pushKeys({ VAPID_KEYS: v })).toBeNull();
   });
@@ -244,6 +305,10 @@ describe('the request from the phone', () => {
     expect((await ask('/api/powder', body({ ids: ['no-such-hill'] }), s.session))[0]).toBe(400);
     expect(await ask('/api/powder', body(), s.session)).toEqual([200, { ok: true }]);
     expect(a.count('powder')).toBe(1);
+    expect(a.powderFollowed()[0].tz).toBe('America/New_York');
+    expect((await ask('/api/powder', body({ sub: { endpoint: sub(2).endpoint, keys: { p256dh: 'B' + 'a'.repeat(86), auth: sub(2).auth } } }), s.session))[0]).toBe(400);
+    for (let i = 1; i < POWDER_SAVES_PER_HOUR; i++) await ask('/api/powder', body({ cm: i % 2 ? 10 : 20 }), s.session);
+    expect((await ask('/api/powder', body({ cm: 30 }), s.session))[0]).toBe(429);
     expect((await ask('/api/powder/off', {}, s.session))[0]).toBe(200);
     expect(a.count('powder')).toBe(0);
   });

@@ -48,7 +48,7 @@ phone's own "do not disturb" decides whether it makes a sound.
 
 ## The evening check (server)
 
-Every five minutes the scheduled job asks `Accounts` which mountains are followed, keeps those where it is evening and
+Every five minutes the scheduled job asks `Accounts` which mountains are followed (kept with their time zone), keeps those where it is evening and
 that are not done yet, and handles at most 8 (`MOUNTAINS_PER_RUN`), those waiting longest first. Each is handled inside that mountain's own
 `ForecastHistory` object, which has its own allowance of outside requests:
 
@@ -62,7 +62,10 @@ That is room for about 288 mountains in one time zone and 1,440 followers of one
 following anything, a run costs one small question to `Accounts`; without the key it costs nothing.
 
 A follower is marked as told before the message goes out. If the push service is busy or does not answer, the mark is
-taken back and it is tried again until 21:00. If it says the address no longer exists, the record is deleted.
+taken back and it is tried again until 21:00, after everyone who has not had a turn. If it says the address no longer
+exists, or the browser's key cannot be used, the record is deleted.
+
+A phone that was off gets the message until 9:00. On the day itself, by the mountain's date, it says "by this morning".
 
 ## What is stored and sent
 
@@ -72,7 +75,13 @@ mountains, and for each the last morning that reached the amount. `powder_resort
 No position, no language, no time zone, no log of messages.
 
 Deleted when the switch or the alerts are turned off, the device is signed out (by anyone or by the two-device limit), the account is
-deleted, the browser's address stops working, or an evening finds that the pass has ended.
+deleted, the browser's address stops working, or the pass has ended: at the next start of the app, on an evening with
+snow, or by the once-a-day job, whichever is first (`powderDaily`; at most 200 accounts a day). The choice stays on the
+phone and is sent again with the next pass. Switched off without signal, the phone asks the server again at each start
+until it has answered.
+
+The app sends its choices at every start. When nothing changed the server writes nothing; it takes at most 30 changes an
+hour from one account.
 
 The message carries the morning, the mountains' ids and the amounts of snow, encrypted so that only that browser can read
 it (RFC 8291). The words are put together on the phone, in the app's language, from a small text the app keeps for it.

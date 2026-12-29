@@ -1241,6 +1241,7 @@ export default {
   2966: "No se pudo crear la imagen.",
   2967: "No se pudo compartir. Mantén pulsada la imagen para guardarla.",
   3440: "No se pudo compartir. Inténtalo de nuevo.",
+  3441: "Avisos de nieve polvo: al abrir la app ves cuándo llega nieve nueva",
   2968: "Creada en este teléfono. Solo muestra las bajadas y los remontes que hiciste en la montaña: sin velocidad, sin nombres y sin el camino hasta allí.",
   2969: "Tu día de esquí en {0}: {1} de desnivel, {2} bajadas.",
   3000: "Avisos de nieve polvo",

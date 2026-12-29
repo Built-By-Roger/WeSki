@@ -31,8 +31,8 @@ import { clientErrorResponse, CLIENT_ERRORS } from './clienterrors.js';
 import { cspReportResponse } from './cspreports.js';
 import { linkResponse } from './links.js';
 import { cleanFollow, powderRun } from './powder.js';
-import { pushKeys } from './webpush.js';
-import { loadCatalog, resortPlace } from './catalog.js';
+import { pushKeys, usableKey } from './webpush.js';
+import { resortPlace } from './catalog.js';
 import mappedPlaces from '../public/data/index.json';
 export { Accounts, ResortLog, ForecastHistory } from './stores.js';
 
@@ -480,9 +480,9 @@ async function api(request, env, url, ctx) {
     if (!pushKeys(env)) return json({ error: 'not_set_up' }, 503);
     const follow = cleanFollow(await readJson(request, 3000));
     const places = follow ? await Promise.all(follow.ids.map((id) => resortPlace(env, id))) : [];
-    if (!follow || places.some((p) => !p)) return json({ error: 'invalid' }, 400);
-    const r = await accounts(env).powderSet(session(request), { ...follow, ids: [...new Set(places.map((p) => p.id))] }, paywallOn(env));
-    return r ? json(r, r.error ? 402 : 200) : json({ error: 'signed_out' }, 401);
+    if (!follow || places.some((p) => !p) || !(await usableKey(follow.sub))) return json({ error: 'invalid' }, 400);
+    const r = await accounts(env).powderSet(session(request), { ...follow, ids: [...new Set(places.map((p) => p.id))], zones: Object.fromEntries(places.map((p) => [p.id, p.place.tz])) }, paywallOn(env));
+    return r ? json(r, r.error === 'too_many' ? 429 : r.error ? 402 : 200) : json({ error: 'signed_out' }, 401);
   }
   if (path === '/api/powder/off' && method === 'POST') {
     await accounts(env).powderOff(session(request));
@@ -689,6 +689,9 @@ export default {
         sendRenewalReminders(accounts(env), env, (to, mail) => sendMail(env, to, mail, ctx, true), SITE, now)
           .then((n) => n && console.log('renewal reminders sent', n))
           .catch((e) => console.error('renewal reminders failed', e?.message || e)),
+        // powder alerts (#1020): the records of accounts whose pass ended
+        pushKeys(env) && accounts(env).powderDaily(now).then((n) => n && console.log('powder alerts ended', n))
+          .catch((e) => console.error('powder alerts: the daily clean-up failed', e?.message || e)),
       ]).then(() => flush(env, ctx, { force: true })));
       return;
     }
@@ -696,7 +699,7 @@ export default {
     // the history keeper: the next few mapped mountains' forecasts go into their snow history (docs/FORECAST_HISTORY.md)
     ctx.waitUntil(keepHistory(env, MAPPED_IDS, now).catch((e) => console.error('history keeper failed', e?.message || e)));
     // powder alerts (#1020): the followed mountains where it is evening now
-    ctx.waitUntil(powderRun(env, now, { accounts: accounts(env), store: (id) => env.FORECASTHIST.get(env.FORECASTHIST.idFromName(id)), loadCatalog })
+    ctx.waitUntil(powderRun(env, now, { accounts: accounts(env), store: (id) => env.FORECASTHIST.get(env.FORECASTHIST.idFromName(id)) })
       .catch((e) => console.error('powder alerts failed', e?.message || e)));
   },
 

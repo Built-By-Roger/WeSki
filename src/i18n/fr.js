@@ -1241,6 +1241,7 @@ export default {
   2966: "L’image n’a pas pu être créée.",
   2967: "Le partage n’a pas fonctionné. Appuyez longuement sur l’image pour l’enregistrer.",
   3440: "Le partage n’a pas fonctionné. Réessayez.",
+  3441: "Alertes poudreuse : à l’ouverture de l’app, voyez quand la neige fraîche arrive",
   2968: "Créée sur ce téléphone. Elle ne montre que vos descentes et remontées dans la station : pas de vitesse, pas de noms, rien du trajet pour venir.",
   2969: "Votre journée de ski à {0} : {1} de dénivelé, {2} descentes.",
   3000: "Alertes poudreuse",

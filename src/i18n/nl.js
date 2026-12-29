@@ -1241,6 +1241,7 @@ export default {
   2966: "De afbeelding kon niet worden gemaakt.",
   2967: "Delen is niet gelukt. Houd de afbeelding ingedrukt om die op te slaan.",
   3440: "Delen is niet gelukt. Probeer het opnieuw.",
+  3441: "Poedersneeuwmeldingen: zie bij het openen van de app wanneer er verse sneeuw komt",
   2968: "Op deze telefoon gemaakt. Je ziet alleen je afdalingen en liftritten op de berg: geen snelheid, geen namen en niets van de weg ernaartoe.",
   2969: "Jouw skidag in {0}: {1} hoogteverschil, {2} afdalingen.",
   3000: "Poedersneeuwmeldingen",

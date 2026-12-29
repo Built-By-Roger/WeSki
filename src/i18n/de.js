@@ -1241,6 +1241,7 @@ export default {
   2966: "Das Bild konnte nicht erstellt werden.",
   2967: "Teilen hat nicht geklappt. Halte das Bild gedrückt, um es zu speichern.",
   3440: "Teilen hat nicht geklappt. Versuche es noch einmal.",
+  3441: "Pulverschnee-Alarm: beim Öffnen der App sehen, wann Neuschnee kommt",
   2968: "Auf diesem Handy erstellt. Es zeigt nur deine Abfahrten und Liftfahrten am Berg: keine Geschwindigkeit, keine Namen und nichts vom Weg dorthin.",
   2969: "Dein Skitag in {0}: {1} Höhenunterschied, {2} Abfahrten.",
   3000: "Pulverschnee-Alarm",

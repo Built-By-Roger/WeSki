@@ -22,8 +22,9 @@ const sameKey = (buf, bytes) => !!buf && buf.byteLength === bytes.length && new 
  */
 export function createPowder(ctx) {
   const { prefs } = ctx;
-  let checkedAt = 0, checking = false, timer = 0, busy = false;
+  let checkedAt = 0, checking = false, timer = 0, busy = false, sends = 0;
   const raw = () => ({ on: false, ids: [], last: {}, push: false, ...prefs.get('powder', {}) });
+  // srv in there: the server may hold a record of this phone. It stays true until the server has answered that it is gone.
   const save = (patch) => prefs.set('powder', { ...raw(), ...patch });
 
   /** {on, push, cm, ids}: only mountains still on the Forecast list count. */
@@ -46,18 +47,28 @@ export function createPowder(ctx) {
   /** The text a notification is put together from, kept where the service worker can read it: in the app's language. */
   async function keepWords() {
     const s = state();
-    const words = { title: t('Powder alert'), line: t('{0}: about {1} of new snow by tomorrow morning', '{0}', '{1}'), other: t('A mountain you follow'), units: ctx.units(),
-      names: Object.fromEntries(ctx.list().filter((r) => s.ids.includes(r.id)).map((r) => [r.id, r.name])) };
+    const mine = ctx.list().filter((r) => s.ids.includes(r.id));
+    const words = { title: t('Powder alert'), line: t('{0}: about {1} of new snow by tomorrow morning', '{0}', '{1}'), today: t('{0}: about {1} of new snow by this morning', '{0}', '{1}'), other: t('A mountain you follow'), units: ctx.units(),
+      names: Object.fromEntries(mine.map((r) => [r.id, r.name])), zones: Object.fromEntries(mine.map((r) => [r.id, r.tz])) };
     await (await caches.open(WORDS_CACHE)).put(WORDS_KEY, new Response(JSON.stringify(words), { headers: { 'content-type': 'application/json' } }));
+  }
+
+  /** Have the server delete what it holds; without signal it is still owed, and sync() asks again. */
+  async function takeBack() {
+    const n = sends, r = await ctx.post('/api/powder/off').catch(() => null);
+    if (r?.ok && n === sends) save({ srv: false });
+    return r;
   }
 
   /** Give the server this phone's choices, or take them back when nothing is to be sent. Resolves to its answer. */
   async function send(make = false) {
     const s = state();
-    if (!s.on || !s.ids.length) return ctx.post('/api/powder/off');
+    if (!s.on || !s.ids.length) return takeBack();
     const sub = await subscription(make);
     if (!sub) return { ok: false, error: 'no_subscription' };
     await keepWords();
+    sends++;
+    save({ srv: true });
     return ctx.post('/api/powder', { sub: sub.toJSON(), ids: s.ids, cm: s.cm });
   }
   function sendSoon() {
@@ -71,7 +82,7 @@ export function createPowder(ctx) {
     clearTimeout(timer);
     save({ push: false });
     await Promise.allSettled([
-      ctx.post('/api/powder/off'),
+      takeBack(),
       (async () => { const reg = await navigator.serviceWorker?.getRegistration?.(); await (await reg?.pushManager?.getSubscription())?.unsubscribe(); })(),
       (async () => { await caches.delete(WORDS_CACHE); })(),
     ]);
@@ -94,11 +105,13 @@ export function createPowder(ctx) {
   }
 
   /** At the start of the app, once the server has answered: register again (addresses change, passes come back), or
-   *  switch the notification off here when it can no longer arrive. */
+   *  switch the notification off here when it can no longer arrive. Without a pass, or with it switched off without
+   *  signal, the server's record goes; the choice stays on the phone for the next pass. */
   async function sync() {
-    if (!raw().push || !ctx.known()) return;
-    if (!ctx.signedIn() || !offered() || Notification.permission !== 'granted') { await stopPush(); ctx.changed(); return; }
-    if (!ctx.pass()) return;
+    if (!ctx.known()) return;
+    const s = raw();
+    if (s.push && (!ctx.signedIn() || !offered() || Notification.permission !== 'granted')) { await stopPush(); ctx.changed(); return; }
+    if (!s.push || !ctx.pass()) { if (s.srv ?? s.push) await takeBack(); return; }
     const r = await send(true).catch(() => null);
     if (r?.error === 'signed_out') { await stopPush(); ctx.changed(); }
   }
@@ -118,7 +131,7 @@ export function createPowder(ctx) {
       }));
       const cur = raw();
       if (!ctx.free() || !cur.on || cur.push) return;   // the skier went on, or changed it, while the forecasts loaded: next time
-      checkedAt = now;
+      if (found.some((f) => f?.snow)) checkedAt = now;   // no forecast at all (no signal): look again next time
       const last = { ...cur.last }, alerts = [];
       for (const f of found.filter(Boolean)) {
         const d = decide(f.snow, s.cm, f.morning, last[f.r.id] ?? null);

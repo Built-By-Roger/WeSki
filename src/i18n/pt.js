@@ -1241,6 +1241,7 @@ export default {
   2966: "Não foi possível criar a imagem.",
   2967: "Não foi possível partilhar. Mantém premida a imagem para a guardar.",
   3440: "Não foi possível partilhar. Tenta de novo.",
+  3441: "Alertas de neve fresca: ao abrir a app, veja quando vem neve nova",
   2968: "Criada neste telemóvel. Mostra apenas as descidas e subidas que fizeste na montanha: sem velocidade, sem nomes e nada do caminho até lá.",
   2969: "O teu dia de esqui em {0}: {1} de desnível, {2} descidas.",
   3000: "Alertas de neve fresca",
