@@ -7,6 +7,7 @@ import json
 import re
 import shutil
 
+version = os.environ["APP_VERSION"]   # from the release tag (tools/release_version.mjs, #1029)
 app = Path("ios/App/App")
 plist = app / "Info.plist"
 info = plistlib.loads(plist.read_bytes())
@@ -17,7 +18,7 @@ info.update({
     "NSMotionUsageDescription": "Use the barometer and your motion (standing, walking, driving) for steadier vertical, quicker lift and run detection, and to leave walking and driving out of your ski stats. It stays on your phone.",
     "UIBackgroundModes": ["location"],
     "ITSAppUsesNonExemptEncryption": False,
-    "CFBundleShortVersionString": "1.2.3",
+    "CFBundleShortVersionString": version,
     "CFBundleVersion": str(int(os.environ.get("GITHUB_RUN_NUMBER", "1")) * 10 + int(os.environ.get("GITHUB_RUN_ATTEMPT", "1"))),
     "UISupportedInterfaceOrientations": ["UIInterfaceOrientationPortrait"],
     # iPads also stay upright (the template allows all four ways); full screen, as iPads only allow a fixed
@@ -149,3 +150,4 @@ def exclude_cookies_from_backup(delegate):
 
 
 exclude_cookies_from_backup(app / "AppDelegate.swift")
+print("iPhone app configured: version", version, "build", info["CFBundleVersion"])
