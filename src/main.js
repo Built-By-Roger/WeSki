@@ -983,6 +983,7 @@ function nearMe() {
 
 /** Joined from inside a mountain, but the group is on another one: offer to go there. */
 function offerGroupMountain(code, r) {
+  if ($('#modal:not(.hidden) #f-join')) return;   // an invite link's box is open: it would be lost (#1027)
   showModal(`<div class="modal-box"><h2>Your group is at ${esc(r.name)}</h2><p>Group ${esc(code)} is skiing at ${esc(r.name)}, not ${esc(S.place.name)}. Go there to see everyone on the right map?</p>
     <button class="btn" data-act="go-group-mtn" data-code="${esc(code)}" data-id="${esc(r.id)}">Go to ${esc(r.name)}</button><button class="btn alt" data-act="modal-cancel">Stay here</button></div>`);
 }
@@ -1972,7 +1973,7 @@ async function joinGroup(code, sharing = false, silent = false, resume = false, 
     state: (st) => {
       const first = !g.state;
       g.state = st; g.skew = g.client.skew || 0;
-      if (first && st.resort && st.resort !== S.place.id && placeById(st.resort)?.available && !$('#modal:not(.hidden) #f-join')) offerGroupMountain(g.code, placeById(st.resort));
+      if (first && st.resort && st.resort !== S.place.id && placeById(st.resort)?.available) offerGroupMountain(g.code, placeById(st.resort));
       if (first) {
         startSession('group');
         if (S.closures.size && !st.closures.length && !st.kid && !st.waiting) g.client.setClosures(...sharedClosures(S.closures, S.resort));
