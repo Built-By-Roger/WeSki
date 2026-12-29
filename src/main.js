@@ -39,6 +39,10 @@ import { qrSvg } from './qr.js';
 import { FAMILY_NOTICE, FAMILY_NOTICE_V } from './familynotice.js';
 import { sessions, kv, prefs, persist } from './store.js';
 import { createLayersUi } from './layersui.js';
+import { createBadges } from './badgesui.js';
+import { sessionSummary } from './badges.js';
+import { createCompare } from './compare.js';
+import { createDayPicture, trackParts } from './daypic.js';
 import { loadWeather, describeCode, hourIndex, skiNotes } from './weather.js';
 import { COMING_SOON } from './resorts.js';
 import { Clouds } from './clouds.js';
@@ -155,6 +159,17 @@ const layersUi = createLayersUi({
   pass: () => acct.hasPass(), upsell: (why) => upsell(why), busy: () => !!(S.nav || S.player), changed: () => {},
   fmt: { temp: (c) => fmtTemp(c), wind: (ms) => `${fmtWind(ms)} ${imp() ? 'mph' : 'km/h'}`, snow: (cm) => fmtSnow(cm), height: (m) => fmtVert(m), hour: (iso) => hourLabel(iso), day: (iso, i) => dayLabel(iso, i) },
 });
+// badges, comparing totals in a group and the picture of a day (#1015): src/badgesui.js, src/compare.js, src/daypic.js
+const badges = createBadges({
+  sessions, place: (id) => placeById(id), resortOf: (s) => resortOf(s), fmtVert: (m) => fmtVert(m), fmtDist: (m) => fmtDist(m), fmtDate: (x) => fmtLongDay(x), toast: (m) => toast(m, 5000),
+  quiet: () => !!S.session || !isHidden('#mlock') || (S.me?.speed || 0) > 1.5,
+  changed: () => { if (['history', 'session', 'badges'].includes(S.sheet)) renderSheet(); compare.sync(); },
+});
+const compare = createCompare({
+  prefs, group: () => S.group, myId: () => myId(), place: () => S.place, days: () => badges.days(), fmtVert: (m) => fmtVert(m),
+  live: () => (S.session && S.tracker ? sessionSummary({ ...S.session, stats: S.tracker.stats }, S.place) : null),
+});
+const dayPicture = createDayPicture({ data: (id) => dayPictureData(id), redraw: () => { if (S.sheet === 'daypic') renderSheet(); }, toast: (m) => toast(m, 5000), inApp: inPhoneApp() });
 prefs.set('profile', S.profile, true);   // made by the app, not the skier's change (#488)
 
 // ---------- settings that follow the account (#488, src/settingsync.js): signed in, a change is sent to the account
@@ -221,6 +236,7 @@ const fmtVert = (m) => vertParts(m).join(' ');
 const fmtDur = (sec) => { const s = Math.round(sec), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return h ? `${h}h ${m}m` : m ? `${m} min` : `${s}s`; };
 const fmtClock = (x) => new Date(x).toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit' });
 const fmtDate = (x) => new Date(x).toLocaleDateString(locale(), { weekday: 'short', month: 'short', day: 'numeric' });
+const fmtLongDay = (x, timeZone) => new Date(x).toLocaleDateString(locale(), { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone });
 /** Dates and times in the app's language (the phone's own format when that is the same language). */
 const locale = () => { const l = getLang(); return (navigator.language || '').slice(0, 2) === l ? navigator.language : l; };
 
@@ -1755,6 +1771,7 @@ async function endSession(reason, { quiet = false, leaving = false } = {}) {
   try { if (worth) await sessions.put(s); else await sessions.del(s.id); } catch (e) { toast('Could not save this session on the phone.'); return null; }
   S.historyLoaded = false;
   if (S.crumbsOn) { loadHistory(); if (!leaving) startCrumbs(quiet); }
+  if (worth) badges.saved(s.id);
   if (worth) toast(`${reason} ${s.stats.runCount === 1 ? t('Saved 1 run to History.') : t('Saved {0} runs to History.', s.stats.runCount)}`);
   renderChrome();
   return worth ? s : null;
@@ -1944,6 +1961,7 @@ async function joinGroup(code, sharing = false, silent = false, resume = false, 
     state: (st) => {
       const first = !g.state;
       g.state = st; g.skew = g.client.skew || 0;
+      compare.sync();
       if (first && st.resort && st.resort !== S.place.id && placeById(st.resort)?.available) offerGroupMountain(g.code, placeById(st.resort));
       if (first) {
         startSession('group');
@@ -1963,6 +1981,7 @@ async function joinGroup(code, sharing = false, silent = false, resume = false, 
     ended: (reason, message) => {
       const was = S.group === g, quiet = resumeOffered();
       if (was) { S.group = null; S.groupFresh = null; S.sharing = false; S.map.setFriends([]); S.map.setMeet(null); }
+      compare.forget(code);
       if (was && prefs.get('group', null)?.code === code) prefs.set('group', null);   // not a group joined since in another window
       if (was && S.nav && ['friend', 'meet'].includes(S.nav.target.type)) endNav();
       const why = reason === 'closed' ? t('The group was closed.') : reason === 'removed' ? t(message || 'The group creator removed you from this group.') : '';
@@ -1984,6 +2003,7 @@ async function leaveGroup(closeForAll) {
   if (!g) return;
   if (closeForAll) { g.client.close(); return; } // server confirms with "closed" -> ended('closed')
   g.client.leave();
+  compare.forget(g.code);
   S.group = null; S.groupFresh = null; S.sharing = false; prefs.set('group', null);
   if (!acct.hasPass()) { if (S.nav) endNav(); S.router = null; S.graphLocked = false; S.graphP = Promise.resolve(); }
   S.map.setFriends([]); S.map.setMeet(null);
@@ -2581,7 +2601,7 @@ function openSheet(name, arg, back = false) {
   }
   S.sheet = name; S.sheetArg = arg;
   if (fresh) { S.sheetHtml = null; S.sheetTitle = null; $('#sheet-title').textContent = ''; $('#sheet-body').scrollTop = 0; }
-  const tab = { group: 'group', customize: 'group', track: 'track', history: 'history', session: 'history', more: 'more', routeprefs: 'more', advanced: 'more', closures: 'more', pass: 'more', privacy: 'more', report: 'more', forecast: 'forecast', fcday: 'forecast', fcadd: 'forecast', fcedit: 'forecast', fcpin: 'forecast', fctrip: 'forecast' }[name];
+  const tab = { group: 'group', customize: 'group', track: 'track', history: 'history', session: 'history', badges: 'history', daypic: 'history', more: 'more', routeprefs: 'more', advanced: 'more', closures: 'more', pass: 'more', privacy: 'more', report: 'more', forecast: 'forecast', fcday: 'forecast', fcadd: 'forecast', fcedit: 'forecast', fcpin: 'forecast', fctrip: 'forecast' }[name];
   if (tab) S.tab = tab;
   $('#sheet').classList.remove('hidden');
   renderSheet();
@@ -2627,7 +2647,7 @@ function renderAcctChip() {
 function renderSheet() {
   renderAcctChip();
   if (!S.sheet) return;
-  const fn = { group: sheetGroup, track: sheetTrack, history: sheetHistory, session: sheetSession, more: sheetMore, legend: sheetLegend, place: sheetPlace, steps: sheetSteps, closures: sheetClosures, livestatus: sheetLiveStatus, weather: sheetWeather, routeprefs: sheetRoutePrefs, advanced: sheetAdvanced, search: sheetSearch, customize: sheetCustomize, pass: sheetPass, privacy: sheetPrivacy, report: sheetReport, safety: sheetSafety, sos: sheetSos, ...fcUi?.sheets }[S.sheet];
+  const fn = { group: sheetGroup, track: sheetTrack, history: () => badges.onHistory(sheetHistory()), session: sheetSession, badges: () => badges.sheet(), daypic: () => dayPicture.sheet(), more: sheetMore, legend: sheetLegend, place: sheetPlace, steps: sheetSteps, closures: sheetClosures, livestatus: sheetLiveStatus, weather: sheetWeather, routeprefs: sheetRoutePrefs, advanced: sheetAdvanced, search: sheetSearch, customize: sheetCustomize, pass: sheetPass, privacy: sheetPrivacy, report: sheetReport, safety: sheetSafety, sos: sheetSos, ...fcUi?.sheets }[S.sheet];
   const [title, html, small] = fn(S.sheetArg);
   const body = $('#sheet-body'), keep = body.scrollTop, same = S.sheetTitle === title && S.sheetLang === getLang();
   S.sheetTitle = title; S.sheetLang = getLang();
@@ -2814,6 +2834,7 @@ function sheetGroup() {
       ${POCKET ? '<p class="note">Keep SkiWithMe open with the screen on while sharing: iPhone pauses web-app GPS when the screen locks. Your last location then shows as stale with its time.</p>' : ''}
       ${S.battery.known ? `<div class="divide"></div><div class="rowf"><div class="grow"><b>${t('Warn my group when my battery is low')}</b><div class="sub">${t('Your group sees “battery low” on your card when your battery is at 20% or less. Only that flag is shared, never the level.')}</div></div><label class="switch"><input type="checkbox" id="f-batwarn" ${batWarnOn() ? 'checked' : ''} /><i></i></label></div>` : ''}</div>
     <div class="card"><h3>Members</h3>${rows || '<p class="sub">Connecting…</p>'}</div>
+    ${/* safe: made in src/compare.js, names escaped there */ compare.card()}
     <div class="card"><h3>Riding lifts together</h3><div class="rowf"><div class="grow"><b>Prefer lifts that fit the whole group</b><div class="sub">${esc(t('Directions favour chairs and gondolas with a seat for all {0} of you, and say when a lift would split you up. A smaller lift is still used when it is much quicker.', st?.members.length || 1))}</div></div><label class="switch"><input type="checkbox" id="f-fitgroup" ${fitGroupOn() ? 'checked' : ''} /><i></i></label></div>
       <p class="note">Seat counts come from the map and are missing for some lifts; those are treated as fitting.</p></div>
     ${meet ? `<div class="card"><h3>Meeting point</h3><div class="rowf"><div class="grow"><b>${esc(meet.name)}</b><div class="sub">Set by ${esc(meet.by)} at ${fmtClock(meet.at + (g.skew || 0))}</div></div><button class="btn sm go" data-act="nav-meet">Directions</button></div>${isKid ? '' : '<button class="btn alt" data-act="clear-meet">Clear meeting point</button>'}</div>` : ''}
@@ -2841,7 +2862,7 @@ function memberStatus(m) {
 /** Everything about the group sheet except the ticking "updated Xs ago" texts. */
 function groupSig() {
   const g = S.group, st = g?.state;
-  return JSON.stringify([g?.code, g?.status, S.sharing, !!S.me, S.editProfile, fitGroupOn(), st?.owner, st?.meet, st?.members.map((m) => [m.id, m.name, m.avatar, m.color, m.kid]), st?.waiting, st?.kid, st?.family]);
+  return JSON.stringify([g?.code, g?.status, S.sharing, !!S.me, S.editProfile, fitGroupOn(), st?.owner, st?.meet, st?.members.map((m) => [m.id, m.name, m.avatar, m.color, m.kid]), st?.waiting, st?.kid, st?.family, compare.sig()]);
 }
 
 let tapUntil = 0;   // a press in the panel lasts until just after its release, when the click has come; 10 s at most
@@ -2924,6 +2945,7 @@ async function loadHistory() {
   // History, replay and tracks are per mountain: a recording only makes sense on the map it was made on.
   let all = [];
   try { all = (await sessions.list()).filter((s) => !s.active); } catch { /* storage unavailable */ }
+  badges.take(all);
   S.history = all.filter((s) => resortOf(s) === S.place.id);
   S.historyElsewhere = all.length - S.history.length;
   showTracks();
@@ -2954,11 +2976,23 @@ function sheetSession(id) {
     ${feedbackCard(s)}
     <button class="btn" data-act="replay" data-id="${esc(s.id)}" ${s.points.length < 2 ? 'disabled' : ''}>▶ Replay on map</button>
     ${statGrid(s.stats, false)}
+    ${s.points.length > 1 ? `<button class="btn outline" data-act="daypic" data-id="${esc(s.id)}">${t('Picture of the day')}</button>` : ''}
+    ${/* safe: made in src/badgesui.js from our own texts */ badges.dayCard(s.id)}
     ${liftLines(s)}
     <div class="card"><h3>Runs</h3>${runs || '<p class="sub">No complete runs in this session.</p>'}</div>
     ${routes ? `<div class="card"><h3>Routes</h3>${routes}</div>` : ''}
     <button class="btn alt" data-act="tab" data-tab="history">Back to history</button>
     <button class="btn danger" data-act="delete-session" data-id="${esc(s.id)}">Delete session</button>`];
+}
+
+/** What the picture of a saved day shows (src/daypic.js): no speed, no names, only its track on the runs and lifts. */
+function dayPictureData(id) {
+  const s = (S.history || []).find((x) => x.id === id);
+  if (!s) return null;
+  const v = vertParts(s.stats.vert), d = distParts(s.stats.skiDist);
+  return { mountain: S.place.name, date: fmtLongDay(s.start, S.place.tz), sim: s.sim ? t('Simulated location') : '', track: trackParts(s.points, s.stats, S.resort), geo: S.geo, credit: S.resort.sources?.terrain || '',
+    facts: [[t('Vertical'), ...v], [t('Runs'), s.stats.runCount], [t('Distance'), ...d], [t('Ski time'), fmtDur(s.stats.skiTime)]],
+    alt: t('Your ski day at {0}: {1} of vertical, {2} runs.', S.place.name, v.join(' '), s.stats.runCount) };
 }
 
 const skiDayOf = (s) => new Date(s.start).toLocaleDateString('en-CA');
@@ -3961,6 +3995,7 @@ function onInput(e) {
   else if (t.id === 'f-compass' && e.type === 'change') setCompass(t.checked);
   else if (t.id === 'f-motion' && e.type === 'change') setMotion(t.checked);
   else if (t.id === 'f-saver' && e.type === 'change') { prefs.set('saver', t.checked); applySaver(); }
+  else if (t.id === 'f-compare' && e.type === 'change') { compare.set(t.checked); renderSheet(); }
   else if (t.id === 'f-batwarn' && e.type === 'change') { prefs.set('batWarn', t.checked); tellGroupBattery(); }
   else if (t.id === 'f-smooth' && e.type === 'change') { S.smooth = t.checked; prefs.set('smoothEdges', S.smooth); toast('Applies the next time you open a mountain.'); }
   else if (t.id === 'f-fps120' && e.type === 'change') { S.fps120 = t.checked; prefs.set('fps120', S.fps120); if (S.map) S.map.maxFps = S.fps120 ? 120 : 60; }
@@ -3969,6 +4004,7 @@ function onInput(e) {
     toast(S.simFree ? t('Free tier simulation on until you close the app: paid features now show the pass pop-up.') : 'Free tier simulation off.');
   } else if (t.id === 'f-test' && e.type === 'change') {
     S.testMode = t.checked; prefs.set('testMode', S.testMode);
+    if (S.testMode && S.session) S.session.sim = true;   // a day that is partly simulated never counts for badges or totals
     S.loc.setSim(S.testMode);
     if (!S.testMode) { S.me = null; S.pose.reset(); S.map.setMe(null); if (S.tracker || S.sharing) S.loc.start(); }
     toast(S.testMode ? 'Simulated location on: tap the map, then “Put me here”.' : 'Simulated location off: using real GPS.');
@@ -4363,6 +4399,9 @@ async function onClick(e) {
     case 'end-nav': endNav(); break;
     case 'steps': openSheet('steps'); break;
     case 'clear-tracks': if (confirm(t('Remove the saved location-only tracks from the map? Sessions in History are not affected.'))) { S.tracksSaved = []; await saveTracks(); S.map.crumbCount = -2; showTracks(); renderSheet(); } break;
+    case 'cmp-span': compare.span(d.v); renderSheet(); break;
+    case 'daypic': dayPicture.open(d.id); openSheet('daypic'); break;
+    case 'daypic-share': await dayPicture.share(); break;
     case 'crumb-scope': S.crumbScope = d.v; if (!S.historyLoaded) loadHistory(); showTracks(); renderSheet(); break;
     case 'theme': prefs.set('theme', d.v); applyTheme(d.v); renderSheet(); break;
     case 'meet': proposeMeet(); break;
@@ -4433,6 +4472,7 @@ function tick() {
   const shown = document.visibilityState === 'visible', due = ticksDue(ticks, shown, !!S.nav);
   if (S.group?.state) {
     syncFriends();
+    compare.sync();
     if (shown) refreshGroupSheet();
     if (shown && S.sheet === 'place' && S.sheetArg?.type === 'friend') renderSheet();
     if (S.nav?.target.type === 'friend' && due.friendRoute) recalcNav(true);

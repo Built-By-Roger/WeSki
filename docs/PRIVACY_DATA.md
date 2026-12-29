@@ -419,6 +419,15 @@ The group code is the only key to a group (#223, 2026-11-30):
   count) and emailed together at the next midnight UTC or when the group ends, whichever is first. They are deleted
   once that email has gone; if it fails, they are kept (also after the group ends) and the email is tried again every
   hour. The room also keeps a count of today's reports, and who reported whom for at most 40 people.
+- Comparing totals (#1015): off until a member switches on "Show my totals to this group" (Group screen, never
+  pre-ticked, and off again in every new group). While it is on, the phone sends the group vertical, runs and ski days,
+  today and this season, at most once a minute and only when they changed. No speed, place, mountain or track. The room
+  keeps only the newest numbers and when they came (`totals` in `worker/room.js`, checked and capped by `cleanTotals`), and
+  sends them only to members who show theirs too. Switching off or leaving deletes them; a member who only goes offline
+  keeps them there, unseen after 3 hours, until the room is wiped. The phone remembers the choice as the group's code
+  (`compare` in its settings). Members of a family group who are children cannot send any.
+- Badges and the picture of the day (#1015) are worked out on the phone from the saved days and send us nothing. The
+  picture goes only where the skier shares it.
 - Not done: codes are still 6 characters.
 
 ## Family groups: a child under 13 (2026-12-15, #534)
@@ -457,6 +466,8 @@ An audit of iPhone build 721 checked every data flow against Apple's definitions
 - **Third parties seen by the phone directly:** the Forecast pin map loads MapLibre from cdnjs.cloudflare.com and map data
   from tiles.openfreemap.org (they see the phone's IP address). Workers Logs (`observability` in the wrangler configs) keep
   request URLs, including a forecast pin's position, for a few days.
+- **To do before the release with #1015:** the totals shown to a group are ski stats that leave the phone. The privacy
+  policy, the terms ("Your ski days, their tracks, stats and replays … stay on your phone"), the store answers (Apple: Fitness; Google: Physical activity) and the manifest still say they never do.
 - Any new data the app sends must update the privacy policy, this file, the store answers and the manifest together.
 - The terms carry Apple's required route-guidance notice (Developer Program License Agreement 3.3.3) and Apple's minimum
   licence terms (section 4a). `docs/APP_STORE_EULA.txt` is the same text for App Store Connect's custom licence box;

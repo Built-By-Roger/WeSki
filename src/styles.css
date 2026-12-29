@@ -1303,3 +1303,17 @@ body.flying #layers, body.flying #layer-panel { opacity: 0; pointer-events: none
 html.tablet #layers, html.tablet #layer-panel { left: calc(var(--side) + 12px); }
 /* on a short screen the icons are smaller, still in one column, so they never reach the buttons at the right or SOS */
 @media (max-height: 760px) { #layers-tray { gap: 5px; } #layers-tray button { min-height: 40px; font-size: 14px; } #layers-tray button i { width: 32px; height: 32px; } }
+
+/* Badges, comparing totals in a group, and the picture of a day (issue #1015) */
+.badges { list-style: none; margin: 0; padding: 0; }
+.badge { display: flex; align-items: center; gap: 12px; padding: 10px 0; } .badge + .badge { border-top: 1px solid var(--edge); }
+.badge .grow { flex: 1; min-width: 0; overflow-wrap: anywhere; } .badge b { font-size: 16px; } .badge .sub { margin: 1px 0 0; font-size: 14px; } .badge .when { margin-top: 3px; font-size: 13px; color: var(--cap); }
+.medal { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: var(--muted); border: 1.5px dashed var(--edge2); }
+.medal.won { color: var(--teal-ink); background: linear-gradient(160deg, var(--teal), var(--teal2)); border: 0; box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .28); }
+.badge .bar { height: 6px; margin-top: 7px; border-radius: 3px; background: var(--edge); overflow: hidden; } .badge .bar i { display: block; height: 100%; border-radius: 3px; background: var(--teal); }
+.cmp { table-layout: fixed; width: 100%; margin: 10px 0 4px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.cmp th, .cmp td { padding: 9px 4px; text-align: right; font-size: 15px; } .cmp th:first-child { padding-left: 0; text-align: left; overflow-wrap: anywhere; }
+.cmp th:first-child { width: 38%; } .cmp th:nth-child(2) { width: 30%; } .cmp thead th { font-size: 12.5px; overflow-wrap: anywhere; hyphens: auto; vertical-align: bottom; font-weight: 600; color: var(--cap); } .cmp tbody tr { border-top: 1px solid var(--edge); } .cmp td { white-space: nowrap; font-weight: 700; }
+.cmp i { display: inline-block; width: 11px; height: 11px; margin-right: 7px; border-radius: 50%; }
+.card > .rowf + .seg { margin-top: 12px; }
+.daypic { display: block; height: min(45vh, 520px); max-width: 100%; aspect-ratio: 9 / 16; margin: 4px auto 14px; border-radius: 18px; box-shadow: 0 6px 24px rgba(0, 0, 0, .35); }

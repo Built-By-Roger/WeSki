@@ -255,6 +255,19 @@ try {
   places.Ben = BEN_LATER;
   await sees(anna, 'Anna', 'Ben', BEN_LATER);
 
+  step = 'comparing totals (#1015)';               // off for both; the table is only for members who both show theirs
+  const compareOn = async (page, on) => { await groupOpen(page); await page.locator('#f-compare').setChecked(on, { force: true }); };
+  const names = (page, n) => until(page, `${n} in the totals table`, (n) => globalThis.document.querySelectorAll('#sheet table.cmp tbody tr').length === n, n);
+  for (const p of [anna, ben]) { await groupOpen(p); if (await p.locator('#f-compare').isChecked()) throw new Error('comparing was switched on without being asked for'); }
+  await compareOn(ben, true);
+  await names(ben, 1);
+  if (await anna.evaluate(() => globalThis.window.skiwithme.group.state.members.some((m) => m.totals))) throw new Error("Anna was sent Ben's totals without showing hers");
+  await compareOn(anna, true);
+  await names(anna, 2);
+  await names(ben, 2);
+  await compareOn(ben, false);
+  await names(anna, 1);
+
   step = 'directions to a friend';                 // free in a group
   await ben.locator('#sheet [data-act="nav-friend"]').click();
   await until(ben, 'directions to Anna to show without a pass', () => /To Anna/.test(globalThis.document.querySelector('#navbar:not(.hidden)')?.textContent) && !!globalThis.window.skiwithme.nav?.route);

@@ -137,6 +137,28 @@ Android app's web view has no share sheet, so there it is copied (a native share
 link that joins a group by itself: the friend opens the site or app and types the code. Nothing is sent to our server.
 Not tried on a real phone.
 
+## Badges, comparing with friends, picture of the day (2026-12-28, issue #1015)
+
+All free. None of it shows or uses a top speed. Not tried on a real phone.
+
+**Badges** (`src/badges.js` the rules, `src/badgesui.js` the screen): 28 badges for ski days, vertical, runs, distance,
+mountains, countries, early lifts, full days, days in a row and seasons. They are worked out from the saved days each time,
+so nothing is stored for them, and deleting a day can take a badge away. Simulated days and days without a run never count.
+There is no badge for speed, hard runs, closed terrain, skiing in the dark, skiing alone, or a record in one day: a badge
+must not push a tired skier on. An early lift counts from 7:00 to 9:00 and a full day is 5 hours between 7:00 and 17:00, in
+the mountain's own time. They open from the top of History. A new badge shows one short note after the day is saved, never
+while recording, moving or under the motion lock.
+
+**Compare with friends** (`src/compare.js`, card on the Group screen): a table of vertical, runs and ski days, today and
+this season, for the members who switched on "Show my totals to this group". Off at first in every group. A season starts on
+1 August (1 January south of the equator). What is sent and kept: "Groups" in `docs/PRIVACY_DATA.md`.
+
+**Picture of the day** (`src/daypic.js`, button on a saved day): a 1080 × 1920 picture drawn on the phone, with mountain,
+date, vertical, runs, distance, time and the runs and lifts ridden over the mountain's own ground heights, with the terrain
+credit. Only finished runs and lifts close to the resort's own lines are drawn, so the way from a car or a house never is. It
+covers one recording. It opens the share sheet where there is one, else it is saved as a file; the Android app uses its own
+small plugin (`ios-beta/SharePicturePlugin.java`), since its web view has no share sheet.
+
 ## Store rating pop-up (2026-12-15, issue #537)
 
 The iPhone and Android apps ask for a store rating with Apple's and Google's own pop-ups (StoreKit's review request,

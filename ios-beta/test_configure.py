@@ -95,6 +95,15 @@ class SensorsStep(unittest.TestCase):
         self.assertIn("android.permission.ACTIVITY_RECOGNITION", android)
         self.assertIn("registerPlugin(PhoneSensorsPlugin.class)", android)
 
+    def test_android_shares_the_picture_of_a_day_with_our_own_plugin(self):
+        java = (HERE / "SharePicturePlugin.java").read_text()
+        android = (HERE / "configure_android.py").read_text()
+        self.assertIn("registerPlugin('SharePicture')", (HERE / "native.js").read_text())
+        self.assertIn('@CapacitorPlugin(name = "SharePicture")', java)
+        self.assertRegex(java, r"@PluginMethod\s+public void share\(")
+        self.assertEqual(android.count("registerPlugin(SharePicturePlugin.class)"), 2)   # both shapes of MainActivity
+        self.assertIn('shutil.copyfile("SharePicturePlugin.java"', android)
+
 
 class BackupStep(unittest.TestCase):
     def test_cookies_folder_marked_once_at_launch(self):
