@@ -114,6 +114,8 @@ try {
   await page.locator('#layers-tray [data-id="snow"]').click();
   await page.locator('#layer-panel').waitFor({ state: 'visible', timeout: 5000 });
   await shot('layers-no-forecast');   // this test answers no weather: the panel says so and offers to try again
+  await page.locator('#layer-panel [data-act="layer-day"]').first().click({ timeout: 5000 });   // the ✕'s tap area once covered the days
+  if (!(await page.locator('#layer-panel').isVisible())) throw new Error('tapping a day closed the map layer');
   await page.locator('#layer-panel [data-act="layer-off"]').click();
   await page.locator('#layer-panel').waitFor({ state: 'hidden', timeout: 5000 });
 
