@@ -6,7 +6,7 @@ import { fetchHeights } from './heights.js';
 import { repairEdges } from './seam.js';
 import { esc } from './safetext.js';
 import { t } from './i18n.js';
-import { DayFileError, MAX_BYTES, PART_BYTES, GPX_HEAD, GPX_TAIL, parseGpx, splitDays, nearPlaces, shareInside, daySession, alreadySaved, dayTrack, flatGeo } from './dayfiles.js';
+import { DayFileError, MAX_BYTES, MAX_DAYS, PART_BYTES, GPX_HEAD, GPX_TAIL, parseGpx, splitDays, nearPlaces, shareInside, daySession, alreadySaved, dayTrack, flatGeo } from './dayfiles.js';
 
 const WHY = {
   notgpx: 'This is not a GPX file.',
@@ -18,9 +18,12 @@ const WHY = {
   map: 'The mountain’s map could not be loaded. Check your connection and try again.',
   storage: 'The day could not be saved: the phone’s storage may be full.',
 };
-const reason = (code) => (code === 'big' ? t('This file is too big. The limit is {0} MB.', MAX_BYTES / 1e6) : t(WHY[code] || WHY.broken));
+const reason = (code) => (code === 'big' ? t('This file is too big. The limit is {0} MB.', MAX_BYTES / 1e6) : code === 'days' ? t('This file holds more than {0} days. Split it into smaller files.', MAX_DAYS) : t(WHY[code] || WHY.broken));
 const MIN_SHARE = 0.1;   // a day belongs to a mountain when at least this share of it is on its map (the drive there may be in the file)
 const TYPE = 'application/gpx+xml';
+// Not every phone knows GPX, so plain data files are allowed too and the content decides. Without a list an iPhone also
+// offers the camera and photos, which the app has no permission text for.
+const ACCEPT = `.gpx,${TYPE},application/xml,text/xml,application/octet-stream`;
 
 async function getJson(url) {
   const r = await fetch(url).catch(() => null);
@@ -48,7 +51,7 @@ export async function saveFile(blob, name, { nav = globalThis.navigator, native 
 
 /**
  * ctx: {sessions, places(): the mountain list, here(): the open mountain {id, geo, resort} or null, saved(): saved days
- * changed, redraw(), toast(text), modal(html), closeModal(), fmtDate(ms), inApp}.
+ * changed, resolves once the list is read again, redraw(), toast(text), modal(html), closeModal(), fmtDate(ms), inApp}.
  */
 export function createDayFiles(ctx) {
   let busy = '', results = [], ready = [];
@@ -98,7 +101,7 @@ export function createDayFiles(ctx) {
       } catch (e) { line.code = codeOf(e); }
     }
   }
-  const codeOf = (e) => { if (!(e instanceof DayFileError)) console.warn('day file', e); return e.code in WHY || e.code === 'big' ? e.code : 'broken'; };
+  const codeOf = (e) => { if (!(e instanceof DayFileError)) console.warn('day file', e); return e.code in WHY || e.code === 'big' || e.code === 'days' ? e.code : 'broken'; };
 
   async function importFiles(files) {
     if (busy || !files.length) return;
@@ -110,11 +113,12 @@ export function createDayFiles(ctx) {
       show(t('Reading file {0} of {1}…', i + 1, files.length));
       try { await importOne(files[i], known); } catch (e) { results.push({ file: files[i].name, code: codeOf(e) }); }
     }
-    busy = '';
-    const added = results.filter((r) => r.ok).length;
-    if (added) ctx.saved();
-    ctx.redraw();
-    ctx.toast(t('Ski days added: {0}', added));
+    const added = results.filter((r) => r.ok).length, bad = results.find((r) => !r.ok);
+    if (added) await ctx.saved();
+    show('');
+    // the button was switched off meanwhile, which drops the focus
+    if (document.activeElement === document.body) document.querySelector('[data-act="days-import"]')?.focus({ preventScroll: true });
+    ctx.toast([t('Ski days added: {0}', added), bad && said(bad)].filter(Boolean).join('. '));   // the toast is read out
   }
 
   /** Makes the file or files, then asks for a tap: a phone's share sheet only opens straight from one. */
@@ -128,7 +132,7 @@ export function createDayFiles(ctx) {
       try {
         const id = s.resort || 'jay-peak', geo = s.origin ? flatGeo(s.origin) : (await resortOf(id)).geo;
         const text = new Blob([dayTrack(s, geo, s.origin ? s.place : placeName(id))]);
-        if (size && size + text.size > PART_BYTES) close();
+        if (texts.length >= MAX_DAYS || (size && size + text.size > PART_BYTES)) close();
         texts.push(text); size += text.size; days++;
       } catch (e) { console.warn('day file', e); left++; }
       await new Promise((r) => { setTimeout(r, 0); });
@@ -139,7 +143,7 @@ export function createDayFiles(ctx) {
     const mb = parts.reduce((n, b) => n + b.size, 0) / 1e6;
     const missing = left ? `<p>${esc(t('Days left out because their mountain’s map could not be loaded: {0}. Check your connection and try again.', left))}</p>` : '';
     ctx.modal(`<div class="modal-box"><h2>${esc(parts.length ? t('Ready to save') : t('The file could not be made.'))}</h2>
-      ${parts.length ? `<p>${esc(t('Ski days in it: {0}. Size: {1} MB.', days, mb < 0.1 ? '0.1' : mb.toFixed(1)))}</p><p>${esc(t('It holds your exact track and times. Share it only with people you trust.'))}</p>` : ''}${missing}
+      ${parts.length ? `<p>${esc(t('Ski days in it: {0}. Size: {1} MB.', days, mb < 0.1 ? '0.1' : mb.toFixed(1)))}</p><p>${esc(t('It holds your exact track and times, and can show where you started and ended, such as your home or hotel. Share it only with people you trust.'))}</p>` : ''}${missing}
       ${ready.map((_, i) => `<button class="btn" data-act="dayfile-save" data-i="${i}">${esc(ready.length > 1 ? t('Save file {0} of {1}', i + 1, ready.length) : t('Save file'))}</button>`).join('')}
       <button class="btn alt" data-act="modal-cancel">${esc(t('Close'))}</button></div>`);
   }
@@ -147,9 +151,8 @@ export function createDayFiles(ctx) {
   const actions = {
     'days-import': () => {
       if (busy) return;
-      // No list of accepted types: phones do not all know GPX, and would grey the files out. The content decides.
       const input = document.createElement('input');
-      input.type = 'file'; input.multiple = true; input.hidden = true; input.id = 'dayfile-input';
+      input.type = 'file'; input.accept = ACCEPT; input.multiple = true; input.hidden = true; input.id = 'dayfile-input';
       document.querySelector('#dayfile-input')?.remove();
       input.addEventListener('change', () => { const files = [...input.files]; input.remove(); importFiles(files); });
       document.body.append(input);
@@ -167,8 +170,9 @@ export function createDayFiles(ctx) {
     },
   };
 
+  const said = (r) => (r.dup ? t('Already saved, so not added again.') : reason(r.code));
   const row = (r) => {
-    const text = r.ok ? [r.place || t('Another mountain'), t('{0} runs', r.runs)].join(' · ') : r.dup ? t('Already saved, so not added again.') : reason(r.code);
+    const text = r.ok ? [r.place || t('Another mountain'), t('{0} runs', r.runs)].join(' · ') : said(r);
     return `<div class="dayfile-row"><b>${r.at ? esc(ctx.fmtDate(r.at)) : ''}</b> <span translate="no">${esc(text)}</span>${r.noHeights ? `<div class="sub">${esc(t('This file has no heights, so runs and vertical are missing.'))}</div>` : ''}<div class="sub" translate="no">${esc(r.file)}</div></div>`;
   };
 
@@ -187,15 +191,23 @@ export function createDayFiles(ctx) {
     note: (s) => `<p class="note">${esc(t('Imported from a file'))}${s.origin ? ` · ${esc(s.place || t('Another mountain'))}. ${esc(t('There is no map of this mountain here, so the day has no replay.'))}` : ''}</p>`,
     /** Adds an "Imported" tag to the imported days of a list already on the page. */
     markList(root, days) {
-      const ids = new Set((days || []).filter((s) => s.imported).map((s) => s.id));
-      if (!ids.size) return;
-      for (const el of root.querySelectorAll('.day-card[data-id], .mrow.day[data-id]')) {
-        const at = el.querySelector('.t, .nm');
-        if (!at || !ids.has(el.dataset.id) || at.querySelector('.imported')) continue;
+      const at = (el) => el.querySelector('.t, .nm');
+      const mark = (el) => {
+        if (at(el).querySelector('.imported')) return;
         const tag = document.createElement('span');
         tag.className = 'tag imported'; tag.textContent = 'Imported';   // put into the app's language by the page watcher
-        at.append(' ', tag);
-      }
+        at(el).append(' ', tag);
+      };
+      // locked cards carry no id: they are the days without an open card, in the same order
+      const open = new Set([...root.querySelectorAll('.day-card[data-id]')].map((el) => el.dataset.id)), locked = (days || []).filter((s) => !open.has(s.id));
+      root.querySelectorAll('.day-card.locked').forEach((el, i) => {
+        const s = locked[i];
+        if (s?.origin) el.querySelector('.s').textContent = s.place || t('Another mountain');
+        if (s?.imported) mark(el);
+      });
+      const ids = new Set((days || []).filter((s) => s.imported).map((s) => s.id));
+      if (!ids.size) return;
+      for (const el of root.querySelectorAll('.day-card[data-id], .mrow.day[data-id]')) if (ids.has(el.dataset.id)) mark(el);
     },
   };
 }

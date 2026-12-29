@@ -5,18 +5,18 @@
 import { Tracker, computeStats } from './tracker.js';
 import { esc } from './safetext.js';
 
-export const MAX_BYTES = 60e6, MAX_POINTS = 400000;
+export const MAX_BYTES = 60e6, MAX_POINTS = 400000, MAX_DAYS = 400;
 /** One exported file stays under this, so that it can always be imported again. */
 export const PART_BYTES = 40e6;
 /** The resort of a day at a mountain we have no map of; the session's `origin` says where its metres are counted from. */
 export const NO_MAP = 'elsewhere';
 const NEW_DAY_MS = 6 * 3600e3;   // a pause this long starts another day
 const MIN_POINTS = 5;            // as for a tracked day (endSession in src/main.js)
-const MAX_TAG = 20000, MAX_DEPTH = 50, MAX_NAME = 60;
+const MAX_ROOT = 20000, MAX_TAG = 1000, MAX_DEPTH = 50, MAX_NAME = 60;
 const EARLIEST = Date.UTC(1990, 0, 1);
 
 export class DayFileError extends Error {
-  /** @param code 'notgpx' | 'broken' | 'unsafe' | 'big' | 'points' | 'empty' | 'notime' | 'map' | 'storage' */
+  /** @param code 'notgpx' | 'broken' | 'unsafe' | 'big' | 'points' | 'days' | 'empty' | 'notime' | 'map' | 'storage' */
   constructor(code) { super(code); this.code = code; }
 }
 
@@ -52,9 +52,9 @@ function timeOf(text, now) {
 const inRange = (v, max) => v != null && v.trim() !== '' && Math.abs(+v) <= max;
 
 /** Where a tag ends (its ">"), leaving out any ">" inside quotes; -1 when it does not end. */
-function tagEnd(text, from) {
+function tagEnd(text, from, max) {
   let quote = '';
-  for (let i = from, stop = Math.min(text.length, from + MAX_TAG); i < stop; i++) {
+  for (let i = from, stop = Math.min(text.length, from + max); i < stop; i++) {
     const c = text[i];
     if (quote) { if (c === quote) quote = ''; } else if (c === '"' || c === "'") quote = c; else if (c === '>') return i;
   }
@@ -68,8 +68,9 @@ function tagEnd(text, from) {
 export async function parseGpx(text, { maxPoints = MAX_POINTS, now = Date.now() } = {}) {
   const rest = breather(), tracks = [], open = [];
   let track = null, point = null, gap = 0, count = 0, leaf = null, i = 0, seen = false;
-  for (let n = 0; ; n++) {
-    if (n % 500 === 0) await rest();
+  for (;;) {
+    const pause = rest();
+    if (pause) await pause;
     const lt = text.indexOf('<', i);
     if (lt < 0) break;
     const two = text[lt + 1];
@@ -80,7 +81,7 @@ export async function parseGpx(text, { maxPoints = MAX_POINTS, now = Date.now() 
       continue;
     }
     if (two === '!') throw new DayFileError(/^<!(DOCTYPE\s+html)/i.test(text.slice(lt, lt + 30)) ? 'notgpx' : 'unsafe');
-    const gt = tagEnd(text, lt + 1);
+    const gt = tagEnd(text, lt + 1, seen ? MAX_TAG : MAX_ROOT);   // the first tag may list many formats; none of it is read
     const tag = gt < 0 ? '' : text.slice(lt + 1, gt), full = /^\/?([\w:.-]+)/.exec(tag)?.[1];
     if (!full) throw new DayFileError(seen ? 'broken' : 'notgpx');
     const name = full.slice(full.indexOf(':') + 1);
@@ -96,7 +97,8 @@ export async function parseGpx(text, { maxPoints = MAX_POINTS, now = Date.now() 
       else if (name === 'trkpt' && track) {
         if (++count > maxPoints) throw new DayFileError('points');
         const a = attributes(tag);
-        point = inRange(a.lat, 90) && inRange(a.lon, 180) ? { lat: +a.lat, lon: +a.lon, ele: NaN, t: NaN, st: 0, gap } : null;
+        // exactly 0,0 is a watch without a position yet, not a place
+        point = inRange(a.lat, 90) && inRange(a.lon, 180) && (+a.lat || +a.lon) ? { lat: +a.lat, lon: +a.lon, ele: NaN, t: NaN, st: 0, gap } : null;
         if (point) { track.points.push(point); gap = 0; }
       } else if (full === 'swm:day' && track && parent === 'extensions') {
         const a = attributes(tag);
@@ -148,6 +150,7 @@ export function splitDays(tracks) {
   }
   const days = out.filter((d) => d.points.length >= MIN_POINTS);
   if (!days.length) throw new DayFileError(points >= MIN_POINTS && !out.length ? 'notime' : 'empty');
+  if (days.length > MAX_DAYS) throw new DayFileError('days');
   return days;
 }
 
@@ -221,7 +224,7 @@ export function shareInside(points, geo) {
  * track again, for our own export the tracker's marks are in the file. The totals are always worked out here.
  */
 export async function daySession(day, map) {
-  const P = day.points, origin = map ? null : { lat: P[0].lat, lon: P[0].lon }, geo = map ? map.geo : flatGeo(origin);
+  const P = day.points, mid = P[P.length >> 1], origin = map ? null : { lat: mid.lat, lon: mid.lon }, geo = map ? map.geo : flatGeo(origin);
   const rest = breather(), heights = fillHeights(P);
   let points, rejected = 0;
   if (day.own) {
@@ -245,7 +248,7 @@ export async function daySession(day, map) {
   };
 }
 
-/** Is this day already saved: the same id, or most of the shorter one at the same time as a saved one (another app's record of the same day). */
+/** Is this day already saved: the same id, or a saved day covers at least half of its time (another app's record of the same day). */
 export function alreadySaved(list, day) {
   const a0 = day.points[0].t, a1 = day.points[day.points.length - 1].t;
   return list.some((s) => {
@@ -253,7 +256,7 @@ export function alreadySaved(list, day) {
     if (!s.points?.length || !!s.sim !== !!day.own?.sim) return false;
     const b0 = s.points[0][0], b1 = s.points[s.points.length - 1][0];
     const both = Math.min(a1, b1) - Math.max(a0, b0);
-    return both > 0 && both >= 0.5 * Math.min(a1 - a0, b1 - b0);
+    return both > 0 && both >= 0.5 * (a1 - a0);
   });
 }
 

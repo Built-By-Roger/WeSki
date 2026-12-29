@@ -69,6 +69,7 @@ try {
   let rows = await bring(file('watch.gpx', WATCH), file('<img src=x onerror=alert(1)>.gpx', WATCH.slice(0, 9000)));
   must(rows.length === 2 && /Jay Peak · 2 runs/.test(rows[0]) && /damaged/.test(rows[1]) && rows[1].includes('<img src=x'), `import says ${JSON.stringify(rows)}`);
   must(await page.locator('.day-card .imported').count() === 1, 'the day is not marked as imported');
+  must(await page.evaluate(() => globalThis.document.activeElement?.dataset.act) === 'days-import', 'the focus did not go back to the import button');
   await page.locator('#dayfiles').scrollIntoViewIfNeeded();
   await shot('imported');
   rows = await bring(file('again.gpx', WATCH));
@@ -113,6 +114,14 @@ try {
   await enter();
   await page.waitForTimeout(3000);
   must(!sent.some((x) => /contrib|feedback|waits/.test(x)), `something was sent: ${sent.join(', ')}`);
+
+  // without a pass both days are locked: marked as imported, and the one without a map has its own name
+  await page.evaluate(() => globalThis.sessionStorage.setItem('weski:simFree', '1'));
+  await page.reload();
+  await page.locator('#start-panel').waitFor({ state: 'visible' });
+  await enter();
+  const locked = await page.locator('.day-card.locked').allInnerTexts();
+  must(locked.length === 2 && locked.every((x) => /Imported/.test(x)) && /Sea <b>Hill<\/b>/.test(locked[0]) && /Jay Peak/.test(locked[1]), `locked days say ${JSON.stringify(locked)}`);
 } catch (e) { problems.push(e.message); } finally { await browser?.close(); stop(); }
 if (problems.length) { console.error('Ski day files: FAILED\n- ' + problems.join('\n- ')); process.exit(1); }
 console.log('Ski day files: ok');

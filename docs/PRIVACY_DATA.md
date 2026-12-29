@@ -122,10 +122,11 @@ Nothing changes on the live map automatically: a config change needs a rebuild, 
 the map of the mountain the day was skied on, the same files as opening that mountain.
 - An imported day is kept like any other saved day (IndexedDB, in the phone's own backup), marked `imported`. It never counts
   for map help or lift waits (`flushContrib` leaves it out) and never asks "How was it?".
-- A file is untrusted: at most 60 MB and 400,000 points, read by a small scanner that runs and loads nothing; a file with a
+- A file is untrusted: at most 60 MB, 400,000 points and 400 days, read by a small scanner that runs and loads nothing; a file with a
   DOCTYPE or entities is refused; the file's name and the track's name are shown as plain text only. Nothing else in it
   (heart rate, notes, the device) is read or kept.
-- An exported file holds the exact track, heights and times, so the screen says to share it only with people you trust. It
+- An exported file holds the exact track, heights and times, so the screen says it can show where
+  someone started and ended, such as home or a hotel, and to share it only with people you trust. It
   has no group code, no names of people and no account. It goes only where the skier sends it. In the Android app a copy
   waits in the app's cache folder until the next export with the same name or until the phone clears the cache.
 

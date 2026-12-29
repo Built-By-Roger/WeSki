@@ -81,6 +81,34 @@ describe('a file from another app', () => {
   });
 });
 
+describe('limits and odd points', () => {
+  it('refuses an over-long tag, but not a long first tag, and keeps pausing on heavy tags', async () => {
+    expect(await codeOf(() => parseGpx(wrap(many(9) + `<trkpt x="${'a'.repeat(1100)}" lat="1" lon="1"/>`)))).toBe('broken');
+    expect((await parseGpx(wrap(many(9)).replace('<gpx', `<gpx note="${'a'.repeat(3000)}"`)))[0].points.length).toBe(9);
+    const text = wrap(many(3000, () => `<trkpt ${'a'.repeat(980)}/>`));
+    let longest = 0, last = performance.now();
+    const timer = setInterval(() => { const n = performance.now(); longest = Math.max(longest, n - last); last = n; }, 1);
+    await parseGpx(text);
+    clearInterval(timer);
+    expect(longest).toBeLessThan(500);
+  });
+  it('drops points at exactly 0,0 and measures a day without a map from its middle', async () => {
+    const zero = WATCH.replace(/<trkpt lat="[^"]*" lon="[^"]*">/, '<trkpt lat="0" lon="0.000">'), s = await again(zero, null), clean = await again(WATCH, null);
+    expect(s.origin.lat).toBeCloseTo(44.93, 1);
+    expect(s.points.length).toBe(clean.points.length - 1);
+    expect(s.stats.runCount).toBe(clean.stats.runCount);
+    expect(Math.abs(s.stats.vert / clean.stats.vert - 1)).toBeLessThan(0.01);
+    // a first point far away (not 0,0) does not become the place everything is measured from
+    const far = await again(WATCH.replace(/<trkpt lat="[^"]*" lon="[^"]*">/, '<trkpt lat="1" lon="1">'), null);
+    expect(far.origin).toEqual(clean.origin);
+  });
+  it('refuses a file with too many days', () => {
+    const days = (n) => [{ name: '', day: null, points: Array.from({ length: n * 5 }, (_, i) => ({ lat: 1, lon: 1, ele: 1, st: 0, gap: 0, t: T0 - Math.floor(i / 5) * 864e5 + (i % 5) * 1000 })) }];
+    expect(splitDays(days(400)).length).toBe(400);
+    expect(() => splitDays(days(401))).toThrow('days');
+  });
+});
+
 describe('a file we cannot use says why', () => {
   const cases = {
     notgpx: ['', 'hello', '{"a":1}', '<html><body></body></html>', '<!DOCTYPE html><html></html>', '<kml></kml>', 'PK\u0003\u0004 <x', `<gpx ${'a'.repeat(30000)}`],
@@ -136,6 +164,11 @@ describe('the same day is not added twice', () => {
     expect(alreadySaved([s], watch)).toBe(true);
     expect(alreadySaved([await daySession(watch, map)], watch)).toBe(true);
     expect(alreadySaved([], watch)).toBe(false);
+    // a few seconds of our own recording never keep out a whole day; a saved day over half of it does
+    const n = watch.points.length, part = (from, to) => [{ id: 's1', points: watch.points.slice(from, to).map((p) => [p.t]) }];
+    expect(alreadySaved(part(10, 13), watch)).toBe(false);
+    expect(alreadySaved(part(0, Math.floor(n * 0.4)), watch)).toBe(false);
+    expect(alreadySaved(part(0, Math.ceil(n * 0.6)), watch)).toBe(true);
     expect(alreadySaved([recorded(2, T0 + 5 * 3600e3)], watch)).toBe(false);
     expect(alreadySaved([{ ...s, id: 's1', sim: true }], watch)).toBe(false);
   });

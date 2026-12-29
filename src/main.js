@@ -258,7 +258,7 @@ const placeById = (id) => PLACES.find((r) => r.id === id);
 // Ski days in from other apps and out as files (#1024)
 const dayFiles = createDayFiles({
   sessions, places: () => PLACES, here: () => (S.place && S.resort && S.geo ? { id: S.place.id, geo: S.geo, resort: S.resort } : null), inApp: inPhoneApp(),
-  saved: () => { S.allDays = null; loadHistory(); }, redraw: () => { if (S.sheet === 'history' || S.sheet === 'session') renderSheet(); },
+  saved: () => { S.allDays = null; return loadHistory(); }, redraw: () => { if (S.sheet === 'history' || S.sheet === 'session') renderSheet(); },
   toast: (m) => toast(m, 5000), modal: (html) => showModal(/* safe: made in src/dayfilesui.js */ html), closeModal: () => hideModal(), fmtDate: (x) => fmtDay(x),
 });
 /** Settings that belong to one mountain (closures, saved routes, tracks...) are stored per resort. */
