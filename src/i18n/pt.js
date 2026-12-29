@@ -1168,6 +1168,7 @@ export default {
   2880: "Mais adiante: previsão aproximada",
   2881: "No cume, de dois modelos meteorológicos: o valor mais baixo e o mais alto. Muito afastados significa incerto. Com tanta antecedência não há pontuação de esqui.",
   2882: "um modelo",
+  3422: "Previsão aproximada de um só modelo meteorológico, por isso não há com que a comparar.",
   2883: "Previsão aproximada de dois modelos meteorológicos, do valor mais baixo ao mais alto. A cor mostra o meio.",
   2884: "Uma previsão aproximada até 15 dias",
   2885: "Soma até à hora escolhida.",
