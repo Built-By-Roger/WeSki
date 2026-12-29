@@ -38,6 +38,7 @@ import { GroupClient, createGroup, createFamilyGroup, childCode } from './group.
 import { qrSvg } from './qr.js';
 import { FAMILY_NOTICE, FAMILY_NOTICE_V } from './familynotice.js';
 import { sessions, kv, prefs, persist } from './store.js';
+import { createLayersUi } from './layersui.js';
 import { loadWeather, describeCode, hourIndex, skiNotes } from './weather.js';
 import { COMING_SOON } from './resorts.js';
 import { Clouds } from './clouds.js';
@@ -147,6 +148,13 @@ const S = {
   sf: { kind: 'all', cls: [], glade: false, groom: false, lit: false, lg: '' }, sfOpen: false,                      // filters of a mountain's own search
   player: null,
 };
+
+// the weather and ground layers on the 3D map: the button that unfolds the icons, and the panel (src/layersui.js)
+const layersUi = createLayersUi({
+  map: () => S.map, place: () => S.place, weather: () => S.wx, refresh: () => refreshWeather(false).catch(() => {}),
+  pass: () => acct.hasPass(), upsell: (why) => upsell(why), busy: () => !!(S.nav || S.player), changed: () => {},
+  fmt: { temp: (c) => fmtTemp(c), wind: (ms) => `${fmtWind(ms)} ${imp() ? 'mph' : 'km/h'}`, snow: (cm) => fmtSnow(cm), height: (m) => fmtVert(m), hour: (iso) => hourLabel(iso), day: (iso, i) => dayLabel(iso, i) },
+});
 prefs.set('profile', S.profile, true);   // made by the app, not the skier's change (#488)
 
 // ---------- settings that follow the account (#488, src/settingsync.js): signed in, a change is sent to the account
@@ -365,7 +373,7 @@ function initMap(id) {
     markOpened(id);
     try { S.tracksSaved = (await kv.get(pkey('tracks'))) || []; } catch { S.tracksSaved = []; }
     renderChrome();
-    S.wx = null; refreshWeather(false).catch(() => {});
+    S.wx = null; layersUi.reset(); refreshWeather(false).catch(() => {});
     await recoverSession();
     if (S.crumbsOn) { startCrumbs(resumeOffered()); loadHistory(); }
     applySaver();
@@ -2376,6 +2384,7 @@ async function proposeMeet() {
 // ---------- map taps
 function onMapTap(ev) {
   if (S.player) return;
+  if (layersUi.isOpen()) { layersUi.close(); return; }   // a tap beside the open icons only folds them
   if (ev.type === 'ground') { S.pin = { x: ev.x, y: ev.y }; S.map.setPin(S.pin); openSheet('place', { type: 'pin' }); }
   else if (ev.type === 'me') S.map.wave('me');                  // tap yourself: your rider waves
   else if (ev.type === 'navpin') {                             // the pin the directions lead to: it becomes the dropped pin again
@@ -2494,6 +2503,7 @@ function renderChrome() {
     if (nm.scrollWidth > nm.clientWidth) nm.style.fontSize = `${Math.max(13, Math.floor(base * (nm.clientWidth - 3) / nm.scrollWidth * 10) / 10)}px`;
   }
   document.body.classList.toggle('navigating', !!S.nav && !S.player);
+  layersUi.render();
   $('#mode-btn').textContent = S.map?.mode === '3d' ? '2D' : '3D';
   document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === S.tab));
 
@@ -3000,8 +3010,8 @@ function sheetMore() {
 const PLAN_TEXT = { day: '24 hours', week: '7 days in a row', season: 'A full year. Renews each year; cancel any time.' };
 /** How many friends a Crew Pass covers besides its buyer (seats in PLANS, worker/accounts.js); 0 until the plans are in. */
 const crewFriends = () => (acct.config().plans?.crew?.seats || 1) - 1;
-const freeList = () => ['3D map of every mountain', 'The map you open stays on your phone that day, even without signal', 'Where you are and which run you are on', 'Search, mountain weather, map legend', t('Ski forecast for {0} days starting today, at any mountain, one at a time', FREE_FORECAST_DAYS), 'Create or join a group and share locations', 'Group meeting points; directions there or to friends while the group’s creator has a pass', 'Track and save every ski day, with stats and replays', 'Emergency numbers, offline'];
-const PASS_LIST = ['Turn-by-turn and spoken directions anywhere on the mountain', 'The full ski forecast: all your mountains in one calendar, the later days and the trip planner', 'Download mountains for offline use', 'Costumes any time, also skiing on your own'];
+const freeList = () => ['3D map of every mountain', 'The map you open stays on your phone that day, even without signal', 'Where you are and which run you are on', 'Search, mountain weather, map legend', t('Ski forecast for {0} days starting today, at any mountain, one at a time', FREE_FORECAST_DAYS), 'Today’s snow, rain, freezing level, temperature and wind on the 3D map', 'Create or join a group and share locations', 'Group meeting points; directions there or to friends while the group’s creator has a pass', 'Track and save every ski day, with stats and replays', 'Emergency numbers, offline'];
+const PASS_LIST = ['Turn-by-turn and spoken directions anywhere on the mountain', 'The full ski forecast: all your mountains in one calendar, the later days and the trip planner', 'Every map layer: the days ahead, steepness, sun and shade', 'Download mountains for offline use', 'Costumes any time, also skiing on your own'];
 const fmtDay = (x) => new Date(x).toLocaleDateString(locale(), { month: 'short', day: 'numeric', year: 'numeric' });
 
 function passStatus(me) {
@@ -3017,6 +3027,7 @@ function passStatus(me) {
 
 // Paid features stay visible to everyone; tapping one without a pass opens this short pop-up.
 const UPSELL = {
+  layers: ['Every map layer, every day', 'See snow, rain, freezing level, temperature and wind on the mountain for the days ahead, plus steepness and sun and shade.'],
   directions: ['Directions anywhere on the mountain', 'Turn-by-turn and spoken directions to any run, lift, lodge or dropped pin, along runs at your level.'],
   friend: ['Directions anywhere on the mountain', 'Directions to friends and meeting points work while the group’s creator has a pass.'],
   forecast: ['The full ski forecast', 'With a pass you see all your mountains in one calendar, with the later days, sorting by day and the trip planner.'],
@@ -4018,6 +4029,7 @@ async function onClick(e) {
     }
     case 'mode': S.map.setMode(S.map.mode === '3d' ? '2d' : '3d'); renderChrome(); break;
     case 'legend': openSheet('legend'); break;
+    case 'layers': case 'layer-pick': case 'layer-day': case 'layer-off': case 'layer-retry': layersUi.act(act, d); break;
     case 'sos': openSheet('sos'); break;
     case 'sos-locate':      // straight to GPS: no map-help question in an emergency (it is asked another time)
       if (S.testMode) { toast('Test mode: tap the map, then “Put me here”.'); break; }
