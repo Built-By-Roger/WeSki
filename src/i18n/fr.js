@@ -1092,6 +1092,7 @@ export default {
   2728: "{0} remontées ouvertes sur {1}",
   2729: "{0} pistes ouvertes sur {1}",
   2730: "Mis à jour à {0}, heure locale de la station",
+  3380: "Lu par LiftRadar à {0}, heure locale de la montagne. Le bulletin de la station n’indique pas d’heure.",
   2731: "Pas d’état en direct pour cette montagne",
   2732: "L’état en direct n’a pas pu être chargé. Rien n’est indiqué ouvert ou fermé par la station.",
   2733: "Cette montagne ne publie pas d’état lisible par l’app, donc rien n’est indiqué ouvert ou fermé par la station. Regarde le panneau des remontées de la station.",

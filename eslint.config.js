@@ -22,6 +22,8 @@ export default [
     // finished HTML, checked in the file that makes it
     'radarCard', 'avatarSvg', 'ctx.back', 'ctx.offlineBanner', 'ctx.pinTags', 'pin.matchHtml',
   ] }] } },
+  // the mountains' public pages: texts and colours of src/rating.js
+  { files: ['worker/mountainpage.js'], plugins: { weski: { rules: { escape } } }, rules: { 'weski/escape': ['error', { trusted: ['scheme'] }] } },
   // VERSION is never read: the build writes a content hash into it so that every release changes sw.js and the phone updates.
   { files: ['public/sw.js'], languageOptions: { globals: globals.serviceworker }, rules: { 'no-unused-vars': ['warn', { varsIgnorePattern: '^VERSION$' }] } },
   { files: ['worker/**/*.js', 'tools/preview/worker.js', 'tools/preview/testsite.js'], languageOptions: { globals: { ...globals.serviceworker, ...globals.node, WebSocketPair: 'readonly' } } },
