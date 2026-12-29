@@ -25,6 +25,7 @@ on:
     paths:
       - tools/freshness.py
       - tools/freshness_detect.py
+      - tools/osm_source.py
       - tools/skimap.py
       - .github/workflows/map-freshness.yml
 
@@ -54,8 +55,16 @@ jobs:
           path: freshness-state.json
           key: freshness-state-${{ github.run_id }}
           restore-keys: freshness-state-
+      # Today's count of OpenStreetMap requests, so its daily cap also holds when this is started by hand again. A cache
+      # of its own: another path in the one above would lose what the detectors saw.
+      - uses: actions/cache/restore@v6
+        with:
+          path: osm-requests.json
+          key: osm-requests-${{ github.run_id }}
+          restore-keys: osm-requests-
       - name: Look for changes and update the queue issue
         env:
+          WESKI_OSM_STATE: osm-requests.json
           GITHUB_TOKEN: ${{ github.token }}
           ONLY: ${{ inputs.only }}
           SLICE: ${{ inputs.slice }}
@@ -69,6 +78,11 @@ jobs:
         with:
           path: freshness-state.json
           key: freshness-state-${{ github.run_id }}
+      - uses: actions/cache/save@v6
+        if: always() && hashFiles('osm-requests.json') != ''
+        with:
+          path: osm-requests.json
+          key: osm-requests-${{ github.run_id }}
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -93,14 +107,18 @@ jobs:
           python3 -I tools/freshness.py check
           python3 -I tools/freshness_detect.py run --only vail,sugarbush,palisades-tahoe,jay-peak,zermatt --pause 2 --state dry-state.json --md recheck-queue.md
           python3 -I - <<'EOF'
-          import json
+          import json, sys
+          sys.path.insert(0, "tools")
+          import osm_source
           s = json.load(open("dry-state.json"))
           for rid, v in sorted(s.items()):
               o, k = v.get("osm") or {}, v.get("skimap") or {}
               print(rid, "osm:", o.get("error") or f"{o.get('count')} ways, {o.get('n_changed')} edited since {o.get('since')}",
                     "| skimap:", k.get("error") or k.get("newest"), "| feed:", (v.get("feed") or {}).get("runs"))
           bad = [r for r, v in s.items() if (v.get("osm") or {}).get("count") is None]
-          if bad:
+          if osm_source.off_reason():
+              print("OpenStreetMap was not asked:", osm_source.off_reason())
+          elif bad:
               raise SystemExit(f"OpenStreetMap was not read for {bad}")
           EOF
           head -c 200000 recheck-queue.md >> "$GITHUB_STEP_SUMMARY"

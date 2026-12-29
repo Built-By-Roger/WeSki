@@ -3,7 +3,7 @@
 
 Inputs (downloaded separately, see tools/README.md):
   - USGS 3DEP 1 m LiDAR DEM GeoTIFFs (VT_Statewide_A23, EPSG:26918)
-  - OpenStreetMap extract (.osm XML) from api.openstreetmap.org
+  - OpenStreetMap extract (.osm XML), made by tools/dev/osmget.py
 Outputs (public/data):
   - terrain.bin   Uint16 little-endian heights (decimetres above zmin), row 0 = south
   - resort.json   projection, trails, lifts, buildings, POIs, zones, routing graph

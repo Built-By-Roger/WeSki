@@ -8,11 +8,11 @@ usage: python3 tools/freshness_detect.py run [--only id,id] [--slice K/N] [--sta
                                              lack (by name, in the mountain's state or country) and write the sure ones
 
 What it asks, for the mountains of today's slice (every mountain once in N days; N = 7 by default):
-  osm      OpenStreetMap through Overpass: pistes and lifts in the mountain's box edited since the day of its last
-           build (ways, or the points of their lines), and how many there are (fewer than the time before means
-           some were deleted or lost their tags). One query per mountain, one at a time, a pause between, a longer
-           pause and at most 4 tries on 429 or 504: inside the public Overpass usage policy (under 10,000 queries
-           and 1 GB a day). Its first look at a mountain only records the count.
+  osm      OpenStreetMap, only while an owner has switched it on (tools/osm_source.py; while it is off, what was seen
+           before is kept and the queue says so): pistes and lifts in the mountain's box edited since the day of its
+           last build (ways, or the points of their lines), and how many there are (fewer than the time before means
+           some were deleted or lost their tags). One query per mountain, never asked twice; after a refusal the rest
+           waits for another day. Its first look at a mountain only records the count.
   skimap   skimap.org's page of the ski area: a winter trail map newer than the one recorded (by year), or a map
            uploaded since the last look. robots.txt is read first (tools/resort_snapshot.py).
   usage    the app's own anonymous totals: /api/heat/<id> (ski days that helped the map) and /api/reports/<id> (map
@@ -38,18 +38,17 @@ import re
 import sys
 import time
 import urllib.error
-import urllib.parse
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import freshness as F  # noqa: E402
+import osm_source  # noqa: E402
 import resort_snapshot as RS  # noqa: E402
 from skimap import parse_maps  # noqa: E402
 
 UA = "weski-build"
-OVERPASS = os.environ.get("OVERPASS_URL", "https://overpass-api.de/api/interpreter")
 APP = os.environ.get("APP_URL", "https://skiwithme.builtbyroger.app")
 SOUTH = ("Australia", "New Zealand", "Chile", "Argentina", "South Africa", "Lesotho")
 # captions of maps that are not the winter trail map (skimap.org also keeps summer, bike, parking and village maps)
@@ -115,8 +114,7 @@ def check_osm(rid, rec, cfg, st, get=None, today=None):
     bbox = (cfg or {}).get("osm_bbox")
     if not since or not bbox:
         return {"checked": today or now_iso(), "error": "no build date or no box"}
-    get = get or (lambda q: json.loads(polite(lambda: http(OVERPASS, urllib.parse.urlencode({"data": q}).encode()))))
-    count, changed = parse_overpass(get(overpass_query(bbox, since)))
+    count, changed = parse_overpass((get or osm_source.ask_json)(overpass_query(bbox, since)))
     prev = st.get("osm") or {}
     out = {"checked": today or now_iso(), "since": since, "count": count, "changed": changed[:200],
            "n_changed": len(changed)}
@@ -493,6 +491,7 @@ def main(argv=None):
     idx = F.index()
     regions = {e["id"]: e.get("region", "") for e in idx}
     start = time.time()
+    osm_off = osm_source.off_reason()
     if a.cmd == "find-skimap":
         found = find_skimap(recs, set(a.only.split(",")) if a.only else None, a.pause)
         d = F.DIR
@@ -511,6 +510,9 @@ def main(argv=None):
             todo = [e["id"] for i, e in enumerate(idx) if in_slice(i, k, n)]
         print(f"{len(todo)} mountains in this run; feeds for every mountain that has one")
         osm_fail = 0
+        if osm_off and "osm" not in skip:
+            print(osm_off)
+            skip.add("osm")
         for rid in todo:
             if (time.time() - start) / 60 > a.max_minutes:
                 print("time limit reached: the rest waits for the next run")
@@ -521,7 +523,10 @@ def main(argv=None):
                 try:
                     st["osm"] = check_osm(rid, recs[rid], cfg, st, today=today)
                     osm_fail = 0
-                except Exception as e:        # noqa: BLE001 - one mountain's failure must not stop the run
+                except osm_source.Refused as e:
+                    print(f"{rid}: {e}")
+                    skip.add("osm")
+                except (Exception, osm_source.OsmError) as e:   # noqa: BLE001 - one mountain's failure must not stop the run
                     osm_fail += 1
                     print(f"{rid}: OpenStreetMap not read ({type(e).__name__}: {str(e)[:120]})")
                 time.sleep(a.pause)
@@ -538,7 +543,7 @@ def main(argv=None):
                     st["usage"] = check_usage(rid, recs[rid], today=today)
                 except Exception as e:        # noqa: BLE001
                     print(f"{rid}: skier totals not read ({type(e).__name__}: {str(e)[:120]})")
-            line = ", ".join(f"{k} {'ok' if not (st.get(k) or {}).get('error') else st[k]['error']}" for k in ("osm", "skimap", "usage") if k in st)
+            line = ", ".join(f"{k} {'ok' if not (st.get(k) or {}).get('error') else st[k]['error']}" for k in ("osm", "skimap", "usage") if k in st and k not in skip)
             print(f"{rid}: {line}")
         if "feeds" not in skip:
             for rid, rec in recs.items():
@@ -558,9 +563,11 @@ def main(argv=None):
             json.dump(state, fh, ensure_ascii=False)
     busy = busy_from_prs() if a.issue else {}
     rows = rank(recs, state, regions, fame_order(), busy, today)
-    md = markdown(rows, state, today)
+    note = ("**OpenStreetMap is not being checked for new edits:** its source waits for an owner's yes "
+            "(`docs/MAP_FRESHNESS.md`). Edits found before that still count.") if osm_off else ""
+    md = markdown(rows, state, today, note=note)
     if a.md:
-        open(a.md, "w").write(markdown(rows, state, today, top=len(rows)))
+        open(a.md, "w").write(markdown(rows, state, today, top=len(rows), note=note))
     if a.json:
         json.dump(rows, open(a.json, "w"), indent=1, ensure_ascii=False)
     if a.issue:
