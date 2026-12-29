@@ -59,6 +59,17 @@ export function samePlace(listed, asked) {
     && Math.round(listed.top) === asked.top && Math.round(listed.base) === asked.base;
 }
 
+/**
+ * The request is for the listed place give or take 1 km: the map's own points differ from the Forecast's by a few metres
+ * (0.55 km at most over the 1,346 maps in December 2026). Good enough for the rough outlook, which is worked out for the
+ * listed place, never for what is recorded or scored.
+ */
+export function nearPlace(listed, asked) {
+  const km = (a, b, c, d) => Math.hypot((a - c) * 111.2, (b - d) * 111.2 * Math.cos(a * Math.PI / 180));
+  return listed.tz === asked.tz && km(listed.lat, listed.lon, asked.lat, asked.lon) <= 1 && km(listed.blat, listed.blon, asked.blat, asked.blon) <= 1
+    && Math.abs(listed.top - asked.top) <= 100 && Math.abs(listed.base - asked.base) <= 100;
+}
+
 async function observationsFor(site, now, observe) {
   try {
     return (await observe(site, now)).rows;
@@ -252,11 +263,11 @@ async function modelSnowOf(env, id, url, now, resolve) {
   }
 }
 
-/** The rough outlook for days 8 to 15 (issue #1014) for a resort on the list asked for its own listed place; null otherwise. */
+/** The rough outlook for days 8 to 15 (issue #1014) for a resort on the list asked for its own place, near enough (nearPlace); null otherwise. */
 async function outlookOf(env, id, url, now, resolve) {
   try {
     const listed = await resolve(env, id, now);
-    return listed && samePlace(listed.place, placeFrom(url)) ? await outlookFor(env, listed, now) : null;
+    return listed && nearPlace(listed.place, placeFrom(url)) ? await outlookFor(env, listed, now) : null;
   } catch (e) {
     console.error('outlook failed', { id, message: e.message });
     return null;

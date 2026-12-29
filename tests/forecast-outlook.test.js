@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { outlookFor, localDays } from '../worker/sources/outlook.js';
 import { forgetModels, shardOf } from '../worker/sources/models.js';
-import { weatherResponse } from '../worker/capture.js';
+import { nearPlace, weatherResponse } from '../worker/capture.js';
 import { hourGrid, hourLabel } from '../worker/weather-util.js';
 import { outlookDays, outlookSnowAt, rangeText } from '../src/forecast/outlook.js';
 import { outlookCard } from '../src/forecast/outlookcard.js';
@@ -111,6 +111,19 @@ describe('/api/weather with the outlook', () => {
     expect(JSON.stringify(rest)).toBe(without.text);
     expect(withIt.cache).toBe(without.cache);
     expect(withIt.reads - without.reads).toBe(2); // the two shards; each latest.json is asked for either way
+  });
+});
+
+describe('nearPlace', () => {
+  const p = VAIL.place;
+  it('takes the map\'s own points, a few metres off, and nothing further than 1 km or 100 m of height away', () => {
+    expect(nearPlace(p, p)).toBe(true);
+    expect(nearPlace(p, { ...p, lat: p.lat + 0.004, blon: p.blon + 0.006, top: p.top + 43 })).toBe(true);
+    expect(nearPlace(p, { ...p, lat: p.lat + 0.01 })).toBe(false);
+    expect(nearPlace(p, { ...p, blon: p.blon + 0.02 })).toBe(false);
+    expect(nearPlace(p, { ...p, base: p.base + 101 })).toBe(false);
+    expect(nearPlace(p, { ...p, tz: 'Europe/Zurich' })).toBe(false);
+    expect(nearPlace(p, { ...p, lat: NaN })).toBe(false);
   });
 });
 
