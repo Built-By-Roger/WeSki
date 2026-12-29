@@ -1,6 +1,7 @@
 import { RESORT_RE } from './evidence.js';
 import { SITES, forecastRows, historyAnswer, pendingRows } from './history.js';
 import { measuredFor, overlay } from './obs/index.js';
+import { outlookFor } from './sources/outlook.js';
 import { geosphereModel, meteoswissSecond, modelSnowFor, modelsFor } from './sources/models.js';
 import { geosphereNwp } from './sources/geosphere-nwp.js';
 import { snowpackFor } from './sources/snodas.js';
@@ -193,11 +194,12 @@ export async function weatherResponse(url, env, ctx, { forecastFn = forecast, ob
   if (id && env.FORECASTHIST) ctx.waitUntil(capture(env, id, url, result, now, observe, resolve));
   const out = { ...result };
   delete out.hours;
-  const [ensemble, models, snowpack, modelSnow] = id ? await Promise.all([hasEnsemble(id) && env.FORECASTHIST ? ensembleFor(env, id, url, now, resolve) : null, secondModels(env, id, url, result, now, resolve), snowpackOf(env, id, url, now, resolve), modelSnowOf(env, id, url, now, resolve)]) : [null, [], null, null];
+  const [ensemble, models, snowpack, modelSnow, outlook] = id ? await Promise.all([hasEnsemble(id) && env.FORECASTHIST ? ensembleFor(env, id, url, now, resolve) : null, secondModels(env, id, url, result, now, resolve), snowpackOf(env, id, url, now, resolve), modelSnowOf(env, id, url, now, resolve), outlookOf(env, id, url, now, resolve)]) : [null, [], null, null, null];
   if (ensemble) out.ensemble = ensemble;
   if (models.length) out.models = models;
   out.snowpack = snowpack;
   out.modelSnow = modelSnow;
+  if (outlook) out.outlook = outlook;
   return respond(out, 200, FRESH_CACHE);
 }
 
@@ -246,6 +248,17 @@ async function modelSnowOf(env, id, url, now, resolve) {
     return listed && samePlace(listed.place, placeFrom(url)) ? await modelSnowFor(env, listed.id, listed.place.tz, now) : null;
   } catch (e) {
     console.error('model snow failed', { id, message: e.message });
+    return null;
+  }
+}
+
+/** The rough outlook for days 8 to 15 (issue #1014) for a resort on the list asked for its own listed place; null otherwise. */
+async function outlookOf(env, id, url, now, resolve) {
+  try {
+    const listed = await resolve(env, id, now);
+    return listed && samePlace(listed.place, placeFrom(url)) ? await outlookFor(env, listed, now) : null;
+  } catch (e) {
+    console.error('outlook failed', { id, message: e.message });
     return null;
   }
 }

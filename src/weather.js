@@ -46,6 +46,8 @@ export async function loadWeather(place, force = false, { allowStale = false } =
       ...(data.snowpack ? { snowpack: data.snowpack } : {}),
       // GFS's snowfall of the last 14 days (score 2.1.0, issue #582): dates the snow age for every mountain
       ...(data.modelSnow ? { modelSnow: data.modelSnow } : {}),
+      // days 8 to 15 from GFS and ECMWF (issue #1014), apart from the 7 day forecast; read with src/forecast/outlook.js
+      ...(data.outlook ? { outlook: data.outlook } : {}),
     };
     const models = validModels(data.models); // second forecast models (issue #555): confidence only
     if (models.length) out.models = models;
