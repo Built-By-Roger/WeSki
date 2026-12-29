@@ -130,14 +130,16 @@ def settle(edges, made, cand, trails, pois, wanted, elev, only_way):
 
     made: those edges the build made up itself; cand {(a, b): (edge, why)}: the joins left out so far; only_way:
     tools/barriers.py. First the made-up joins that climb too much are left out. Then what is the only way between two lifts
-    comes back, a climbing one only where no other does, because directions never use it. Last the config's "drop_links"
+    comes back. A join through a barrier does so only where no climbing one joins the lifts either: directions never use the climbing
+    one, but would lead people through the river. Last the config's "drop_links"
     [[from, to, why], ...] are taken out, so that nothing comes back in the place of one of them."""
     cand = {**cand, **{(e["a"], e["b"]): (e, CLIMB) for e in made if e["k"] == "x" and never_used(e["pts"], e["bi"], elev)}}
     left = [e for e, _ in cand.values()]
     edges = _without(edges, left)
     kinds = {id(e): why for e, why in cand.values()}
-    back = only_way(edges, [e for e in left if kinds[id(e)] != CLIMB])
-    back = back + only_way(edges + back, [e for e in left if kinds[id(e)] == CLIMB])
+    climb, barred = ([e for e in left if (kinds[id(e)] == CLIMB) == c] for c in (True, False))
+    back = only_way(edges + climb, barred)
+    back = back + only_way(edges + back, climb)
     joins = _without(made, left) + back
     left = _without(left, back)
     edges = edges + back

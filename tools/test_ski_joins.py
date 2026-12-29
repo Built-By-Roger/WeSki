@@ -95,15 +95,21 @@ class Settle(unittest.TestCase):
         self.assertIn("ski joins left out, they climb too much on the way: 50 m at 0, 100 (trail:Beta = trail:#2 -> B (base))", said)
         self.assertNotIn("LOOK", said)
 
-    def test_the_only_way_comes_back_and_a_climbing_one_last(self):
-        river, climb = join(3, 20, 70), join(1, 20, 60, climbs=True)
-        stay, said = self.settle(self.HOME, {(1, 20): (climb, sj.CLIMB)})
-        self.assertIn((1, 20), stay)
-        self.assertIn("LOOK: the only way between two lifts climbs too much", said)
-        near = join(5, 20, 70)
-        stay, said = self.settle(self.HOME, {(1, 20): (climb, sj.CLIMB), (5, 20): (near, "river"), (3, 20): (river, "water")})
-        self.assertNotIn((1, 20), stay)
-        self.assertIn("LOOK: the only way between two lifts leads through a", said)
+    def test_the_only_way_comes_back(self):
+        for edge, why, word in ((join(1, 20, 60, climbs=True), sj.CLIMB, "climbs too much"), (join(1, 20, 60), "river", "leads through a river")):
+            stay, said = self.settle(self.HOME, {(1, 20): (edge, why)})
+            self.assertIn((1, 20), stay)
+            self.assertIn(f"LOOK: the only way between two lifts {word}", said)
+
+    def test_a_climbing_join_never_lets_one_through_a_river_come_back(self):
+        """Directions never use the climbing one, so people are told there is no way instead of being led through the river."""
+        climb, river = join(1, 20, 60, climbs=True), join(3, 20, 40)
+        for made, cand in ((self.HOME, {(1, 20): (climb, sj.CLIMB), (3, 20): (river, "river")}),
+                           ([*self.HOME, join(5, 20, 60, climbs=True)], {(3, 20): (river, "river"), (1, 20): (join(1, 20, 30), "cliff")})):
+            stay, said = self.settle(made, cand)
+            self.assertNotIn((3, 20), stay)
+            self.assertIn("LOOK: the only way between two lifts climbs too much", said)
+            self.assertNotIn("the only way between two lifts leads through", said)
 
     def test_nothing_comes_back_in_the_place_of_one_taken_out(self):
         cand = {(1, 20): (join(1, 20, 90), "water")}

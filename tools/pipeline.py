@@ -599,7 +599,7 @@ def card(rid, cfg, logs, before, terrain_note, notes):
     except Exception as e:
         add(False, "the ski joins could not be measured", str(e)[:200])
     for line in logs.get("build_data", "").splitlines():
-        if line.startswith(("LOOK: drop_links", "LOOK: runs cut off by a join")):
+        if line.startswith(("LOOK: drop_links", "LOOK: runs cut off by a join", "LOOK: the only way between two lifts")):
             add(False, line[6:700])
         elif line.startswith(("joins taken out by hand", "ski joins left out, they climb")):
             add(None, line[:700])
