@@ -366,6 +366,33 @@ Purchases: the SkiWithMe Pass (Day, Week, Season, Crew Season) is sold with In-A
 9. **Production:** create the release from the tested file and send it for review. A new account's first review usually
    takes several days.
 
+## Invite links that open the apps (#1027, not built)
+
+An invite link (`https://skiwithme.builtbyroger.app/join#<CODE>`) opens the website today, also on a phone with the app.
+For the installed app to open instead, Apple and Google each read a file on our site that names the app. Those files need
+values only the owners can read, so do this first:
+
+1. **Apple Team ID:** developer.apple.com → Account → Membership details → Team ID (10 characters; not a secret).
+2. **Apple, the app's id:** Certificates, Identifiers & Profiles → Identifiers → `app.builtbyroger.skiwithme` → tick
+   **Associated Domains** → Save. Then Profiles → the app's App Store profile → Edit → Save → download it, and replace the
+   profile that the iPhone build uses (the same GitHub secret in the `production` environment as before).
+3. **Google's signing fingerprint:** Play Console → SkiWithMe → the app signing page → "App signing key certificate" → copy
+   the **SHA-256** fingerprint (not a secret; not the upload key's).
+4. Put the Team ID and the fingerprint in a GitHub issue, and say that step 2 is done.
+
+Then a session builds the rest:
+- `/.well-known/apple-app-site-association` (served as `application/json`, no redirect; app id `<Team ID>.app.builtbyroger.skiwithme`,
+  only the path `/join`) and `/.well-known/assetlinks.json` (package `app.builtbyroger.skiwithme` with the fingerprint).
+  Today both addresses answer with the app's own page.
+- `com.apple.developer.associated-domains` = `applinks:skiwithme.builtbyroger.app` in `ios-beta/configure.py` (the signing
+  step drops it while the profile lacks it), and an `autoVerify` intent filter for `https`, that host and `/join` in
+  `ios-beta/configure_android.py`.
+- The app reading the link it was opened with: `ios-beta/` has no plugin for that yet (`@capacitor/app`, its `appUrlOpen`
+  event and `getLaunchUrl`), handing the code to the same join box, also while the app is already open. The app
+  must refuse a link to another group on a child's phone in a parent's group, as the website does (`startJoinAsk` in
+  `src/main.js`): on such a phone the app, not the browser, knows about the family group.
+- A try on a real iPhone and Android phone, from Messages and from a chat app.
+
 ## Not done yet (2026-12-01)
 
 - Google Play purchases are built but have never run against the real Google Play or on a phone. Not built: Season to
