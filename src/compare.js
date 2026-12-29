@@ -41,7 +41,7 @@ export function createCompare(ctx) {
     if (!days || now - sent.at < wait) return;
     const live = ctx.live(), today = localTime(now, place?.tz).day;
     const body = totalsOf(live ? [...days, live] : days, today, place?.lat < 0), sig = JSON.stringify([g.code, today, body]);
-    if (mine(g) && sig === sent.sig) return;
+    if (mine(g) && sig === sent.sig) { sent.at = now; return; }   // looked at: not worked out again every second
     if (g.client.send({ t: 'totals', on: true, ...body })) sent = { at: now, sig };
   }
 

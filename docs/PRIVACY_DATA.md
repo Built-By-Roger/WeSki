@@ -467,7 +467,7 @@ An audit of iPhone build 721 checked every data flow against Apple's definitions
   from tiles.openfreemap.org (they see the phone's IP address). Workers Logs (`observability` in the wrangler configs) keep
   request URLs, including a forecast pin's position, for a few days.
 - **To do before the release with #1015:** the totals shown to a group are ski stats that leave the phone. The privacy
-  policy, the terms ("Your ski days, their tracks, stats and replays … stay on your phone"), the store answers (Apple: Fitness; Google: Physical activity) and the manifest still say they never do.
+  policy, the terms ("Your ski days, their tracks, stats and replays … stay on your phone"), the store answers (Apple: Fitness; Google: Physical activity) and the manifest still say they never do. (The "Your data" card in the app, text 710, already says it.)
 - Any new data the app sends must update the privacy policy, this file, the store answers and the manifest together.
 - The terms carry Apple's required route-guidance notice (Developer Program License Agreement 3.3.3) and Apple's minimum
   licence terms (section 4a). `docs/APP_STORE_EULA.txt` is the same text for App Store Connect's custom licence box;

@@ -77,6 +77,10 @@ export function wrap(text, width, measure, max = 2) {
   });
 }
 
+/** The credit of the ground's source for the picture: whole, over at most two lines. The shares of each model at the end
+ *  ("(30 m 100%)") are left out: no licence asks for them. */
+export const creditLines = (credit, measure) => wrap(credit.replace(/\s*\((?:[^()]|\([^()]*\))*\d%\)$/, ''), 960, measure);
+
 const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif';
 const poly = (c, pts, fill) => { c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); c.fillStyle = fill; c.fill(); };
 
@@ -168,7 +172,7 @@ export function drawDay(canvas, d, logo) {
   c.fillText('SkiWithMe', left + (logo ? 92 : 0), 1768);
   if (view && d.credit) {      // the ground's source, whose licence may ask for the credit
     c.textAlign = 'center'; c.fillStyle = 'rgba(199,222,238,.6)'; font(22, 500);
-    c.fillText(wrap(d.credit, 960, width, 1)[0], W / 2, 1846);
+    creditLines(d.credit, width).forEach((l, i) => c.fillText(l, W / 2, 1832 + i * 28));
   }
 }
 
@@ -228,7 +232,7 @@ export function createDayPicture(ctx) {
       if (!cur.blob) return;
       const how = await sharePicture(cur.blob, 'skiwithme-day.jpg', { inApp: ctx.inApp });
       if (how === 'saved') ctx.toast(t('Picture saved.'));
-      if (how === 'failed') ctx.toast(t('Sharing did not work. Press and hold the picture to save it.'));
+      if (how === 'failed') ctx.toast(globalThis.SkiWithMeShare ? t('Sharing did not work. Try again.') : t('Sharing did not work. Press and hold the picture to save it.'));   // holding does nothing in the Android app
     },
   };
 }
