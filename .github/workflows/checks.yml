@@ -186,7 +186,7 @@ jobs:
           - part: 1
             scripts: server freetier
           - part: 2
-            scripts: motionlock start
+            scripts: motionlock start dayfiles
           - part: 3
             scripts: smoke a11y sheet csp
     steps:

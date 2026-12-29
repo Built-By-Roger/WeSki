@@ -157,6 +157,8 @@ edge `k: 'x'`). Directions measure each join on the terrain along its whole line
 - A join of 50 m or more, or one above the limit, is its own step: "Link 200 m off the marked runs", spoken the same
   way. Shorter ones are folded into the step before, as they were.
 - Without terrain (some tests) joins behave as before.
+- The map build measures its joins by the same rule (`tools/ski_joins.py`): it leaves out those directions never use, and the
+  score card lists the long, steep and climbing ones. A wrong one is taken out with `drop_links` (`docs/MAP_CONFIG.md`).
 
 ## Building a resort by hand
 
