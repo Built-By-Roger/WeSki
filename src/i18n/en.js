@@ -672,7 +672,7 @@ export default {
   700: 'Off unless you switch it on. The day after a ski day, the phone sends a summary of the parts that look like skiing: moving at ski speed on the mountain, not on a lift, not standing still, and not in or near lodges, other buildings or car parks. It lists the run numbers you skied and the 20 m squares off the mapped runs you skied through. There is no account, device number or time on it. Our server only adds up counts, and a square or run is used only once at least 5 different ski days reached it, so one person’s day cannot be picked out. We use the counts to find runs missing from the map and lines drawn in the wrong place. Switching it off stops it at once.', 701: 'Privacy & map help', 702: 'Help improve the maps',
   703: 'After each ski day, send which runs you skied and which spots off the mapped runs you crossed. Never your track, times or speed, and never who you are.', 704: 'How it works', 705: 'Off unless you switch it on. The phone cuts the first and last 300 m of your day (often your car or your lodging), then sends a summary of the rest the day after: the run numbers you skied and the 20 m squares off the mapped runs you passed through. There is no account, device number or time on it. Our server only adds up counts, and a square or run is used only once at least 5 different ski days reached it, so one person’s day cannot be picked out. We use the counts to find runs missing from the map and lines drawn in the wrong place. Switching it off stops it at once.',
   706: 'Report a map mistake', 707: 'A run missing or in the wrong place, a wrong rating, a run that does not exist. Drop a pin on the spot first (tap the map), then report it from the pin.', 708: 'Report a mistake',
-  709: 'Your data', 710: 'Your ski days, settings and favorites stay on this phone. Group locations pass through our server only while you share them and are not stored after the group ends. Read the full privacy policy for what is kept and for how long.', 711: 'Privacy policy',
+  709: 'Your data', 710: 'Your ski days, settings and favorites stay on this phone, except the ski totals you choose to show your group. Group locations pass through our server only while you share them and are not stored after the group ends. Read the full privacy policy for what is kept and for how long.', 711: 'Privacy policy',
   712: 'Map and data credits', 713: 'Tap the map where the mistake is to drop a pin, then choose “Report a map mistake” on the pin.', 714: 'At the pin',
   715: 'Where you are', 716: 'a connecting run', 717: 'A run or lift is missing',
   718: 'This run does not exist', 719: 'Wrong rating', 720: 'Drawn in the wrong place',
@@ -1749,6 +1749,7 @@ export default {
   2965: "Picture saved.",
   2966: "The picture could not be made.",
   2967: "Sharing did not work. Press and hold the picture to save it.",
+  3440: "Sharing did not work. Try again.",
   2968: "Made on this phone. It shows only runs and lifts you rode on the mountain: no speed, no names, and nothing of the way there.",
   2969: "Your ski day at {0}: {1} of vertical, {2} runs.",
   // powder alerts (#1020)

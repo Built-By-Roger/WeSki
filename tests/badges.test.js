@@ -1,9 +1,10 @@
 // Badges, totals for comparing in a group, and the picture of a day (#1015).
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, it, expect, vi } from 'vitest';
 import { BADGES, badgeState, badgesFrom, countryOf, localTime, seasonStart, sessionSummary, totalsOf } from '../src/badges.js';
 import { compareRows, createCompare, SEND_EVERY_MS } from '../src/compare.js';
-import { layTrack, sharePicture, trackParts, wrap } from '../src/daypic.js';
+import { createDayPicture, creditLines, layTrack, sharePicture, trackParts, wrap } from '../src/daypic.js';
+import { createBadges } from '../src/badgesui.js';
 import { applyMessage, newRoom, publicState, TOTALS_MAX } from '../worker/room.js';
 
 const ALPS = { region: 'Tyrol, Austria', tz: 'Europe/Vienna', lat: 47 }, JAY = { region: 'Vermont, USA', tz: 'America/New_York', lat: 45 };
@@ -41,6 +42,15 @@ describe('badges', () => {
     expect(s.earned).toBe(won(days).length);
     expect(s.next.at).toBe(null);
     expect(badgesFrom(days, days[2].id).map((b) => b.id)).toEqual(['row1']);
+  });
+  it('says the date at the mountain, whatever the phone\'s time zone', async () => {
+    const start = at('2027-01-10T23:30:00Z'), seen = [], niseko = { region: 'Hokkaido, Japan', tz: 'Asia/Tokyo', lat: 42.8 };   // 8:30 on the 11th there
+    const b = createBadges({ sessions: { list: async () => [{ id: 'n', start, stats: { vert: 200, runCount: 1, skiDist: 900 } }] }, place: () => niseko, resortOf: () => 'niseko',
+      fmtVert: String, fmtDist: String, fmtDay: (d) => { seen.push(d); return d; }, toast() {}, quiet: () => false, changed() {} });
+    b.days();
+    await vi.waitFor(() => expect(b.days()).toHaveLength(1));
+    expect(b.sheet()[1]).toContain('2027-01-11');
+    expect(new Set(seen)).toEqual(new Set(['2027-01-11']));
   });
   it('counts two sessions on one date as one day, and different mountains and countries once each', () => {
     const days = [day('2026-12-01T08:00:00Z'), day('2026-12-01T12:00:00Z', { resort: 'b' }), day('2026-12-02T15:00:00Z', { resort: 'c', place: JAY })], s = badgeState(days);
@@ -117,6 +127,15 @@ describe('totals for a group', () => {
     b.g.status = 'online'; b.c.sync();                           // still shown by the group: taken back now
     expect(b.out.at(-1)).toEqual({ t: 'totals', on: false });
     vi.useRealTimers();
+  });
+  it('looks at the days at most once a minute, also while nothing changes', () => {
+    const b = setUp(), days = vi.fn(() => []);
+    b.c = createCompare({ prefs: { get: () => 'ABCDEF', set() {} }, group: () => b.g, myId: () => 'me', place: () => ALPS, days: () => [], live: () => { days(); return null; }, fmtVert: String });
+    b.c.sync(0 + SEND_EVERY_MS);
+    b.g.state.members[0].totals = { ...b.out[0], at: 0 };
+    for (let s = 1; s <= 600; s++) b.c.sync(SEND_EVERY_MS + s * 1000);
+    expect(b.out).toHaveLength(1);
+    expect(days.mock.calls.length).toBeLessThanOrEqual(11);
   });
   it('is off in the next group, after leaving, and for a child or someone waiting', () => {
     const b = setUp();
@@ -199,10 +218,13 @@ describe('totals on the server', () => {
     const view = publicState(room, new Set(), now, 'member-b');
     expect(view.members.map((m) => Object.keys(m).join())).toEqual(Array(3).fill('id,name,avatar,color,sharing,online,pos'));
   });
-  it('a child\'s phone cannot send them', () => {
+  it('a child\'s phone cannot send them, and is not shown the others\'', () => {
     const room = room3();
+    for (const id of ['member-a', 'member-c']) applyMessage(room, id, good, now);
     room.members['member-b'].kid = true;
     expect(applyMessage(room, 'member-b', good, now)).toMatchObject({ error: 'not_allowed' });
+    expect(seen(room, 'member-b')).toEqual([]);
+    expect(seen(room, 'member-a')).toEqual(['member-a', 'member-c']);
   });
 });
 
@@ -232,6 +254,36 @@ describe('the picture of a day', () => {
     expect(wrap('Les Portes du Soleil Avoriaz', 16, w)).toEqual(['Les Portes du', 'Soleil Avoriaz']);
     expect(wrap('Les Portes du Soleil Avoriaz Morzine', 16, w)[1]).toBe('Soleil Avoriaz…');
     expect(wrap('白樺湖ロイヤルヒル', 5, w)).toEqual(['白樺湖ロイ', 'ヤルヒル']);
+  });
+  it('shows the whole credit of every mountain\'s ground, without the shares of each model', () => {
+    const wide = (s) => s.length * 12.1;   // wider than any of the picture's fonts writes these at 22 px
+    const credits = new Set(readdirSync('tools/resorts').filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(`tools/resorts/${f}`, 'utf8')).terrain_source).filter(Boolean));
+    expect(credits.size).toBeGreaterThan(50);
+    for (const c of credits) {
+      const lines = creditLines(c, wide), text = lines.join(' ');
+      expect(lines.length).toBeLessThanOrEqual(2);
+      expect(text).not.toMatch(/…|%/);
+      expect(c.startsWith(text)).toBe(true);
+      if (c.includes('COPERNICUS')) expect(text).toMatch(/provided under COPERNICUS by the European Union and ESA\)$/);
+    }
+    expect(creditLines('USGS 3DEP elevation (public domain) (1 m lidar 100%)', wide)).toEqual(['USGS 3DEP elevation (public domain)']);
+  });
+  it('gives only advice that works where it is shown when sharing fails', async () => {
+    const said = async (native) => {
+      const blob = new Blob(['x'], { type: 'image/jpeg' }), out = [];
+      vi.stubGlobal('Image', class { decode() { return Promise.resolve(); } });
+      const c = new Proxy({}, { get: (o, k) => o[k] ?? (k === 'measureText' ? () => ({ width: 10 }) : () => ({ addColorStop() {} })), set: (o, k, v) => { o[k] = v; return true; } });
+      vi.stubGlobal('document', { createElement: () => ({ getContext: () => c, toBlob: (f) => f(blob) }) });
+      vi.stubGlobal('navigator', {});
+      vi.stubGlobal('SkiWithMeShare', native);
+      const ready = Promise.withResolvers();
+      const p = createDayPicture({ data: () => ({ mountain: 'Jay Peak', date: 'today', track: [], facts: [] }), redraw: ready.resolve, toast: (m) => out.push(m), inApp: true });
+      p.open('d'); await ready.promise; await p.share();
+      vi.unstubAllGlobals();
+      return out;
+    };
+    expect(await said({ picture: async () => { throw new Error(); } })).toEqual(['Sharing did not work. Try again.']);
+    expect(await said(undefined)).toEqual(['Sharing did not work. Press and hold the picture to save it.']);
   });
   it('uses the share sheet for files where there is one, and says so when it is closed or does not work', async () => {
     const blob = new Blob(['x'], { type: 'image/jpeg' }), sent = [], nav = { canShare: () => true, share: async (d) => { sent.push(d.files[0].name); } };

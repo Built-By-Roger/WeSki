@@ -62,7 +62,8 @@ const dayNumber = (day) => Date.parse(`${day}T00:00:00Z`) / 864e5;
 
 /**
  * Every badge with the day it was earned and the progress so far, from session summaries in any order.
- * Returns {list: [{id, metric, need, have, at (start of the session that earned it, or null), session}], earned (count),
+ * Returns {list: [{id, metric, need, have, at (start of the session that earned it, or null), day (its date at
+ * the mountain), session}], earned (count),
  * next (the badge closest to being earned, or null)}. have never goes above need.
  */
 export function badgeState(summaries) {
@@ -88,7 +89,7 @@ export function badgeState(summaries) {
     m.vert += x.vert; m.runs += x.runs; m.dist += x.dist;
     for (const b of BADGES) if (!won.has(b.id) && m[b.metric] >= b.need) won.set(b.id, x);
   }
-  const list = BADGES.map((b) => ({ ...b, have: Math.min(m[b.metric], b.need), at: won.get(b.id)?.start ?? null, session: won.get(b.id)?.id ?? null }));
+  const list = BADGES.map((b) => ({ ...b, have: Math.min(m[b.metric], b.need), at: won.get(b.id)?.start ?? null, day: won.get(b.id)?.day ?? null, session: won.get(b.id)?.id ?? null }));
   const open = list.filter((b) => b.at === null).sort((a, b) => b.have / b.need - a.have / a.need);
   return { list, earned: won.size, next: open[0] || null };
 }
