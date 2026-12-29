@@ -2,7 +2,8 @@
 # - a merge to main, or a run started by hand on main, updates the test site (skiwithme-preview), never the live app;
 # - a published release, or a run started by hand on a release's v* tag (the way back), puts that version live and leaves
 #   the test site alone, because main may be newer.
-# A run started by hand anywhere else only tests. tests/deploy-config.test.js guards this against the mistakes
+# A run started by hand on another branch only tests; a tag that is not a version is refused (#1029).
+# tests/deploy-config.test.js guards this against the mistakes
 # we know of; it cannot rule out every way.
 # Needs two secrets: CLOUDFLARE_API_TOKEN (in the "production" environment) and CLOUDFLARE_ACCOUNT_ID (in the repository).
 name: Deploy

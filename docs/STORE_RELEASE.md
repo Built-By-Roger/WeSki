@@ -24,7 +24,7 @@ Cloudflare secrets, and into the stores' own review-notes boxes.
 ## Version numbers
 
 Both apps take their version from the release tag (#1029): the release `v1.4.0` builds version 1.4.0 of each. There is no
-number to edit. The build numbers go up by themselves.
+number to edit, except on an urgent fix branched from `v.1.3.0` (below). The build numbers go up by themselves.
 
 - **A hand run on `main`** (or on another branch) has no tag of its own and uses the highest version among the tags. The older tag
   `v.1.3.0` counts as 1.3.0.
@@ -35,6 +35,8 @@ number to edit. The build numbers go up by themselves.
   job keeps the same version.
 - **A mistyped tag** stops both builds before they start ("Version numbers" in `docs/DEVELOPMENT_PROCESS.md`).
 - The apps of release `v.1.3.0` were built as 1.2.3, before this rule. The first release after it must be higher than 1.3.0.
+- **An urgent fix branched from `v.1.3.0`** still uses the old rules. Bring the change of #1029 into that branch first, or its
+  apps are built as 1.2.3 and a mistyped tag is not refused.
 
 ## What's New text (both stores)
 

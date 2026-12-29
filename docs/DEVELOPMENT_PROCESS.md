@@ -153,6 +153,8 @@ with the last number raised (`v1.1.0` → `v1.1.1`).
 **When `main` holds something that must not go live yet**, release the fix without it:
 
 1. Start the branch from the last release, not from `main`: `git fetch --tags && git switch -c claude/<issue>-urgent v1.1.0`.
+   From `v.1.3.0`, bring the change of #1029 into the branch first: without it the apps are built as 1.2.3 and a mistyped tag
+   is not refused.
 2. Fix it, push, and open a pull request into `main`, so the checks run. The test site cannot show this branch: it only takes
    branches that hold the newest `main`. If the fix conflicts with `main`, the pull request's checks do not start: carry on,
    the release's own tests still cover what goes live, and the conflict is solved in step 4.
