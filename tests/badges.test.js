@@ -91,6 +91,11 @@ describe('totals for a group', () => {
     const days = [day('2026-04-01T10:00:00Z'), day('2026-12-28T10:00:00Z', { runs: 3 }), day('2026-12-29T08:00:00Z', { runs: 2 }), day('2026-12-29T12:00:00Z', { runs: 1 }), day('2026-12-29T13:00:00Z', { sim: true })];
     expect(totalsOf(days, '2026-12-29')).toEqual({ today: { v: 600, r: 3 }, season: { v: 1200, r: 6, d: 2 } });
   });
+  it('leaves imported days out, while badges count them', () => {
+    const s = { start: at('2026-12-29T10:00:00Z'), stats: { vert: 900, runCount: 4, skiDist: 4000 } }, own = sessionSummary({ ...s, id: 'own' }, ALPS), brought = sessionSummary({ ...s, id: 'in', imported: true }, ALPS);
+    expect(totalsOf([own, brought], '2026-12-29')).toEqual({ today: { v: 900, r: 4 }, season: { v: 900, r: 4, d: 1 } });
+    expect(won([brought])).toContain('days1');
+  });
   it('sorts by vertical, and leaves "today" empty for totals sent yesterday', () => {
     const now = at('2026-12-29T09:00:00Z'), T = (v, when) => ({ today: { v, r: 1 }, season: { v: v * 2, r: 2, d: 1 }, at: at(when) });
     const m = [{ id: 'a', name: 'A', totals: T(100, '2026-12-29T08:00:00Z') }, { id: 'b', name: 'B', totals: T(900, '2026-12-28T15:00:00Z') }, { id: 'c', name: 'C' }];
@@ -296,6 +301,8 @@ describe('the picture of a day', () => {
   it('never carries a speed or a name', () => {
     const main = readFileSync('src/main.js', 'utf8'), data = main.slice(main.indexOf('function dayPictureData'), main.indexOf('const skiDayOf'));
     expect(data).toContain('trackParts');
+    expect(data).toContain('if (!s || s.origin) return null;');   // a day of a mountain without a map here has no picture
+    expect(main).toMatch(/!s\.origin \? `<button class="btn outline" data-act="daypic"/);
     expect(data).not.toMatch(/peed|profile|group/i);
   });
 });

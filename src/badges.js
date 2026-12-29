@@ -46,7 +46,7 @@ export function sessionSummary(s, place = null) {
   const lifts = timed(st.lifts), day = localTime(start, tz).day;
   const inDay = [...timed(st.runs), ...lifts].filter((r) => { const a = localTime(r.t0, tz), b = localTime(r.t1, tz); return a.day === day && b.day === day && a.min >= MORNING && b.min <= EVENING; });
   return {
-    id: s.id, start, day, resort: s.resort || 'jay-peak', sim: !!s.sim, south: place?.lat < 0, country: countryOf(place),
+    id: s.id, start, day, resort: s.resort || 'jay-peak', sim: !!s.sim, imported: !!s.imported, south: place?.lat < 0, country: countryOf(place),
     vert: num(st.vert), runs: Math.round(num(st.runCount)), dist: num(st.skiDist),
     early: lifts.some((l) => { const at = localTime(l.t0, tz); return at.day === day && at.min >= MORNING && at.min < EARLY; }),
     from: inDay.length ? Math.min(...inDay.map((r) => r.t0)) : null, to: inDay.length ? Math.max(...inDay.map((r) => r.t1)) : null,
@@ -105,12 +105,13 @@ export function seasonStart(today, south = false) {
 
 /**
  * Totals for comparing in a group: whole metres and counts, today and this season, never a speed, a mountain or a time.
+ * Imported days (#1024) are left out: bringing them in is no choice to show them to a group.
  * Returns {today: {v, r}, season: {v, r, d}}. today: 'YYYY-MM-DD' at the mountain.
  */
 export function totalsOf(summaries, today, south = false) {
   const from = seasonStart(today, south), out = { today: { v: 0, r: 0 }, season: { v: 0, r: 0, d: 0 } }, days = new Set();
   for (const x of summaries) {
-    if (!counts(x) || x.day < from || x.day > today) continue;
+    if (!counts(x) || x.imported || x.day < from || x.day > today) continue;
     out.season.v += x.vert; out.season.r += x.runs; days.add(x.day);
     if (x.day === today) { out.today.v += x.vert; out.today.r += x.runs; }
   }
