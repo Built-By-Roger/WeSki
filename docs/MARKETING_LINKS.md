@@ -85,13 +85,17 @@ Built 2026-12-29 (issue #1022). Every mountain in `public/data/index.json` has a
 - **What is on it:** name, country, the mountain's card picture, summit, base and vertical, named runs by rating, the lifts,
   "Open in 3D", the forecast link, the credits and "not an official product of the resort". Runs and lifts are counted as
   on the mountain's card: hidden ones are left out, and runs with no rating are listed as a guess.
+  Runs that are not on the resort's trail map are counted too, with a line saying how many and that their ratings are
+  unconfirmed. `robots.txt` keeps search engines off `/?skip=` and `/get/`.
 - **Where it comes from:** runs, lifts and credits from the mountain's live `resort.json`; name, heights and the two notes
   (ratings not checked, coarse terrain) from `index.json`; the picture from `public/photos/`.
 - **How fresh it is:** a pushed map changes the runs and lifts at once (a browser may keep the old page for 5 minutes).
-  The name, heights, notes and picture change with the next release, as in the app. A new mountain gets its page, and its
+  The name, heights, notes and picture change with the next release, as in the app: until then the totals written in the
+  picture can differ from the text. A new mountain gets its page, and its
   line in the sitemap, with the release that adds it. A held mountain has none (404), even when its files are in R2.
 - **Computing time:** the facts taken from a map are kept in Cloudflare's cache under the map file's version, so the
-  large file is read again only when it changed or the cache dropped it.
+  large file is read again only when it changed or the cache dropped it. Visits are counted per day as `req:page`
+  (`docs/USAGE_ALERTS.md`).
 - **Addresses in the app:** `/?skip=<id>` opens the app on that mountain, and `&forecast=1` also opens its forecast. Someone
   still in a group lands on the group's mountain.
 - **Language:** English only.

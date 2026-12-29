@@ -10,27 +10,36 @@ import { SITE } from './digest.js';
 
 const PLACES = new Map(places.map((p) => [p.id, p]));
 /** Raise it when mountainFacts() changes: facts kept from before are then not used. */
-const FACTS_V = 1;
+const FACTS_V = 2;
 const LIFT_KINDS = { chair: 'Chairlift', gondola: 'Gondola', tram: 'Aerial tram', surface: 'Surface lift', carpet: 'Magic carpet', train: 'Train', funicular: 'Funicular' };
 const COUNTRY = new Intl.DisplayNames(['en'], { type: 'region' });
 
 /** What the page shows of a map, counted as on the mountain's card (tools/mountain_cards.mjs): hidden runs and lifts are
- *  left out, a name counts once and at its hardest piece, and a run is a guess when no piece of it has a rating. */
+ *  left out, a name counts once and at its hardest piece, and a run is a guess when no piece of it has a rating. `unlisted`:
+ *  the names among them that are nowhere on the resort's own trail map, whose ratings the app calls unconfirmed. */
 export function mountainFacts(R) {
   const runs = new Map(), shown = R.trails.filter((t) => !t.hide);
   for (const t of shown) {
     if (!t.name) continue;
-    const r = runs.get(t.name) || { c: 0, guess: true };
-    runs.set(t.name, { c: Math.max(r.c, cls(R, t)), guess: r.guess && !!t.u });
+    const r = runs.get(t.name) || { c: 0, guess: true, unof: true };
+    runs.set(t.name, { c: Math.max(r.c, cls(R, t)), guess: r.guess && !!t.u, unof: r.unof && !!t.unof });
   }
   const split = scheme(R).names.map(() => 0);
   let guesses = 0;
   for (const r of runs.values()) { if (r.guess) guesses++; else split[r.c]++; }
   return {
-    scheme: R.scheme, split, guesses, runs: runs.size, unnamed: !runs.size && shown.length > 0,
+    scheme: R.scheme, split, guesses, unlisted: [...runs.values()].filter((r) => r.unof).length, runs: runs.size, unnamed: !runs.size && shown.length > 0,
     lifts: R.lifts.filter((l) => !l.hide).map((l) => [l.name || 'Lift', l.kind]),
     terrain: R.sources.terrain, surround: R.sources.surround, map: R.sources.map,
   };
+}
+
+/** A map file without what the page does not use: the buildings and the drawn lines are most of it, and leaving them out
+ *  before parsing halves the computing time. */
+export function parseLight(text) {
+  const from = text.indexOf('"buildings":['), to = text.indexOf('"pois":[', from);
+  const rest = from > 0 && to > 0 ? text.slice(0, from) + text.slice(to) : text;
+  return JSON.parse(rest.replace(/"(pts|towers)":\[[^\]]*\]/g, '"$1":0'));
 }
 
 /** The facts of the map as it is now, or null when it cannot be read. `load(path)` answers with a file of the site. */
@@ -42,11 +51,16 @@ async function readFacts(id, origin, load, ctx) {
   const hit = key && await cache.match(key).catch(() => null);
   if (hit) {
     await res.body?.cancel();
-    return hit.json();
+    const facts = await hit.json();
+    if (!facts) throw new Error('map file broken (known from before)');
+    return facts;
   }
-  // the drawn lines are most of the file and not needed: leaving them out before parsing halves the computing time
-  const facts = mountainFacts(JSON.parse((await res.text()).replace(/"(pts|towers)":\[[^\]]*\]/g, '"$1":0')));
+  const text = await res.text();
+  let facts = null, broken;
+  try { facts = mountainFacts(parseLight(text)); } catch (e) { broken = e; }
+  // a broken file is remembered too, so it is not read again on every visit
   if (key) ctx.waitUntil(cache.put(key, Response.json(facts, { headers: { 'cache-control': 'public, max-age=2592000' } })).catch(() => {}));
+  if (broken) throw broken;
   return facts;
 }
 
@@ -107,7 +121,7 @@ ${p.local ? `<p class="where" translate="no">${esc(p.local)}</p>` : ''}<p class=
 <dl class="facts">${fact('Summit', p.top)}${fact('Base', p.base)}${fact('Vertical', p.top - p.base)}</dl>
 <h2>${f.runs ? `Runs by rating (${esc(f.runs)})` : 'Runs'}</h2>
 ${f.runs ? `<ul class="list">${rated}${guessed}</ul>
-<p class="note">Runs are counted by name. A run with parts of different ratings counts at its hardest part.</p>` : `<p>${f.unnamed ? 'Our map data has no run names for this mountain, so its runs are not counted. The 3D map shows them.' : 'Our map data has no runs for this mountain.'}</p>`}
+<p class="note">Runs are counted by name. A run with parts of different ratings counts at its hardest part.${f.unlisted ? ` ${esc(f.unlisted)} of these ${f.unlisted === 1 ? 'is' : 'are'} not on the resort’s trail map: ${f.unlisted === 1 ? 'its rating is' : 'their ratings are'} unconfirmed.` : ''}</p>` : `<p>${f.unnamed ? 'Our map data has no run names for this mountain, so its runs are not counted. The 3D map shows them.' : 'Our map data has no runs for this mountain.'}</p>`}
 ${p.checked === false ? '<p class="note">Trail ratings not yet checked against the resort’s own list: they come from OpenStreetMap. Signs on the mountain always win.</p>' : ''}
 ${p.coarse ? '<p class="note">Lower-detail terrain for this mountain: the 3D slopes look smoother than they are.</p>' : ''}
 <h2>Lifts (${esc(f.lifts.length)})</h2>

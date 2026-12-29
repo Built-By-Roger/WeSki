@@ -2,7 +2,7 @@
 // app's list, with the counts of the mountain's card and nothing that is hidden or part of the pass.
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
-import { mountainFacts } from '../worker/mountainpage.js';
+import { mountainFacts, parseLight } from '../worker/mountainpage.js';
 import { SECURITY_HEADERS } from '../worker/headers.js';
 
 vi.mock('cloudflare:workers', () => ({ DurableObject: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } } }));
@@ -69,6 +69,22 @@ describe('a mountain\'s page', () => {
       lifts: [{ name: 'Big Chair', kind: 'chair' }, { name: 'Old Chair', kind: 'chair', hide: 'gone' }],
     }));
     expect(f).toMatchObject({ split: [0, 1, 1, 0], guesses: 1, runs: 3, lifts: [['Big Chair', 'chair']] });
+  });
+
+  it('says how many counted runs are not on the resort\'s trail map (a name with one listed piece is on it)', async () => {
+    const off = { unof: true }, trails = [run('Main', 0), run('Both', 1, off), run('Both', 1), run('Trees', 2, off), run('Trees', 2, off), run('Gone', 2, { ...off, hide: 'x' })];
+    const page = async (more) => (await ask('/mountains/stowe', { stowe: { map: map({ trails: [...trails, ...more] }) } })).html;
+    const one = await page([]);
+    expect(one).toContain('Runs by rating (3)');
+    expect(one).toContain('1 of these is not on the resort’s trail map: its rating is unconfirmed.');
+    expect(await page([run('Chute', 3, off)])).toContain('2 of these are not on the resort’s trail map: their ratings are unconfirmed.');
+    expect((await ask('/mountains/stowe', { stowe: { map: map() } })).html).not.toContain('unconfirmed');
+  });
+
+  it('gets the same facts from the light reading of a map file as from all of it', () => {
+    const light = parseLight(JAY);
+    expect(light.buildings).toBeUndefined();
+    expect(mountainFacts(light)).toEqual(mountainFacts(JSON.parse(JAY)));
   });
 
   it('shows the resort\'s own colours, the guess wording and the "not checked" note', async () => {
@@ -145,13 +161,26 @@ describe('what is kept in the cache', () => {
   });
 });
 
+describe('a broken map file', () => {
+  it('is read once, not on every visit, and its repair shows at once', async () => {
+    const kept = new Map(), log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.stubGlobal('caches', { default: { match: async (r) => kept.get(r.url)?.clone(), put: async (r, res) => { kept.set(r.url, res); } } });
+    expect((await ask('/mountains/stowe', { stowe: { map: '{broken', etag: '"a"' } })).res.status).toBe(503);
+    expect((await ask('/mountains/stowe', { stowe: { map: map(), etag: '"a"' } })).res.status).toBe(503);
+    expect(log.mock.calls[1].join(' ')).toContain('known from before');
+    expect((await ask('/mountains/stowe', { stowe: { map: map(), etag: '"b"' } })).res.status).toBe(200);
+  });
+});
+
 describe('finding the pages', () => {
   it('the sitemap lists every mountain once, and robots.txt points to it', async () => {
     const { res, html } = await ask('/sitemap.xml');
     expect(res.headers.get('content-type')).toContain('application/xml');
     const urls = [...html.matchAll(/<loc>(.+?)<\/loc>/g)].map((m) => m[1]);
     expect(urls.filter((u) => u.includes('/mountains/'))).toEqual(INDEX.map((p) => `${SITE}/mountains/${p.id}`));
-    expect(readFileSync('public/robots.txt', 'utf8')).toContain(`Sitemap: ${SITE}/sitemap.xml`);
+    const robots = readFileSync('public/robots.txt', 'utf8');
+    expect(robots).toContain(`Sitemap: ${SITE}/sitemap.xml`);
+    expect(robots.match(/^Disallow:.*$/gm)).toEqual(['Disallow: /*?skip=', 'Disallow: /get/']);   // the pages themselves stay open
   });
 
   it('every mountain has the picture its page shows', () => {
