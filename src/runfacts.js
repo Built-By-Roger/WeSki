@@ -13,19 +13,23 @@ const DEG = 180 / Math.PI;
 const PITCH_M = 50;
 const STEP_M = 10;
 const JOIN_M = 100;         // two pieces of one run may be this far apart where it shares its way with another run
+const GAP_M = 15;           // further apart than this, the straight line between two pieces is not the run
 const SUN_POINTS = 16;      // places along the run looked at for the sun
 const SUN_STEP = 10 * 60e3;
 const SUN_MIN = 0.03;       // the sun barely grazing the snow counts as shade, as on the sun and shade layer
 
-const named = (t, n) => t.name === n || !!t.also?.includes(n);
+/** Does a piece belong to the run called n? A stretch two runs share carries both names. */
+export const named = (t, n) => t.name === n || !!t.also?.includes(n);
 
 /**
  * The whole run a piece belongs to, as one line from top to bottom: maps cut a run where others join it. The longest way
  * down through that piece over pieces of the same name that follow on from each other. An unnamed piece stands alone.
- * { pts, whole }: whole is false when the map has more of this run than the line holds.
+ * `name`: which run is meant, where the piece is shared by two.
+ * { pts, pieces, gaps, whole }: gaps are the [from, to] metres along the line that are not on the run; whole is false when
+ * the map has more of this run than the line holds.
  */
-export function runLine(trails, piece, elev) {
-  const all = piece.name ? trails.filter((t) => !t.hide && named(t, piece.name)) : [piece];
+export function runLine(trails, piece, elev, name = piece.name) {
+  const all = name ? trails.filter((t) => !t.hide && named(t, name)) : [piece];
   const top = new Map(all.map((t) => [t, elev(t.pts[0], t.pts[1])]));
   const follows = (a, b) => top.get(b) < top.get(a) && Math.hypot(b.pts[0] - a.pts.at(-2), b.pts[1] - a.pts.at(-1)) <= JOIN_M;
   // each step goes to a lower start, so this always ends; a piece's best way on is worked out once
@@ -43,7 +47,14 @@ export function runLine(trails, piece, elev) {
   };
   const down = longest(follows), up = longest((a, b) => follows(b, a));
   const list = [...up.slice(1).reverse(), ...down];
-  return { pts: list.flatMap((t) => t.pts), whole: list.length === all.length };
+  const gaps = [];
+  let at = 0;
+  list.forEach((t, i) => {
+    const before = list[i - 1]?.pts, d = before ? Math.hypot(t.pts[0] - before.at(-2), t.pts[1] - before.at(-1)) : 0;
+    if (d > GAP_M) gaps.push([at, at + d]);
+    at += d + lineLength(t.pts);
+  });
+  return { pts: list.flatMap((t) => t.pts), pieces: list, gaps, whole: list.length === all.length };
 }
 
 /** The ground's slope around a point: metres of rise per metre to the east and to the north. */
@@ -52,8 +63,9 @@ const gradient = (elev, x, y, r = 20) => [(elev(x + r, y) - elev(x - r, y)) / (2
 /**
  * { len, drop, avg, steep, steepAt, faces } of a line: metres and degrees, steepAt how far from the top the steepest part
  * starts, faces 0..7 clockwise from north, or null where the run has no one direction. null for a line too short to measure.
+ * Ground inside `gaps` (runLine) is not the run's, so no steepness is read there: steep is null when that leaves nothing.
  */
-export function runShape(pts, elev) {
+export function runShape(pts, elev, gaps = []) {
   const len = lineLength(pts);
   if (len < PITCH_M) return null;
   const n = Math.round(len / STEP_M), step = len / n;
@@ -65,13 +77,16 @@ export function runShape(pts, elev) {
     face[0] -= gx; face[1] -= gy; slopes += Math.hypot(gx, gy);
   }
   const span = Math.round(PITCH_M / step);
-  let most = 0, at = 0;
-  for (let i = 0; i + span <= n; i++) if (z[i] - z[i + span] > most) { most = z[i] - z[i + span]; at = i; }
+  let most = null, at = 0;
+  for (let i = 0; i + span <= n; i++) {
+    if (gaps.some(([a, b]) => i * step < b && (i + span) * step > a)) continue;
+    if (most == null || z[i] - z[i + span] > most) { most = z[i] - z[i + span]; at = i; }
+  }
   const drop = z[0] - z[n];
   // steeper ground counts for more; on nearly flat ground, or when the directions cancel out by half, no single one is true
   const one = slopes / (n + 1) > 0.05 && Math.hypot(...face) / slopes > 0.5;
   return {
-    len, drop, avg: Math.atan2(drop, len) * DEG, steep: Math.atan2(most, span * step) * DEG, steepAt: at * step,
+    len, drop, avg: Math.atan2(drop, len) * DEG, steep: most == null ? null : Math.atan2(most, span * step) * DEG, steepAt: at * step,
     faces: one ? Math.round((Math.atan2(face[0], face[1]) * DEG + 360) / 45) % 8 : null,
   };
 }

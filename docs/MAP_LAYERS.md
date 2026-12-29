@@ -35,9 +35,11 @@ and its hours in the sun today: `src/runfacts.js` (numbers, tested in `tests/run
 free for everyone, worked out on the phone from the saved map, and sends nothing.
 
 - **The rating above it is the resort's** and keeps its guess mark. These numbers never change it (`docs/TRAIL_RATINGS.md`).
+  They are for the whole run: where its pieces are rated differently, the card names every rating, hardest first, with
+  their notes, before the numbers.
 - **The run is one line:** pieces of the same name that follow on from each other (up to 100 m apart) are joined. Where the
   map holds more of the run than that line, the card says so.
-- **Steepest part:** the steepest 50 m along the line. The height points are 14 to 33 m apart, so less would measure one
+- **Steepest part:** the steepest 50 m along the line, never across a gap of over 15 m between two pieces. The height points are 14 to 33 m apart, so less would measure one
   point's error. It reads a little under published figures, which are often for a few metres only.
 - **Direction:** the way the ground under the line faces, steeper ground counting for more.
 - **Sun:** when at least half of 16 places along the run are lit, every ten minutes, with the same sun and shadow maths as the
