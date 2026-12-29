@@ -100,7 +100,8 @@ class SensorsStep(unittest.TestCase):
         android = (HERE / "configure_android.py").read_text()
         self.assertIn("registerPlugin('SharePicture')", (HERE / "native.js").read_text())
         self.assertIn('@CapacitorPlugin(name = "SharePicture")', java)
-        self.assertRegex(java, r"@PluginMethod\s+public void share\(")
+        for method in ("add", "share"):   # a video goes over in pieces (#1026)
+            self.assertRegex(java, r"@PluginMethod\s+public void " + method + r"\(")
         self.assertEqual(android.count("registerPlugin(SharePicturePlugin.class)"), 2)   # both shapes of MainActivity
         self.assertIn('shutil.copyfile("SharePicturePlugin.java"', android)
 

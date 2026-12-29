@@ -20,6 +20,7 @@ import { avatarSvg } from './riderpic.js';
 import { stepColor, stepLevel, overWarning, wayOnWarning, noWayOnWarning, walkNote } from './routesteps.js';
 import { pocketOffered, removePocket } from './pocket.js';
 import { inPhoneApp } from './platform.js';
+import { createDayVideo, dayPath } from './dayvideo.js';
 import { ticksDue } from './ticks.js';
 import { closeDay } from './dayend.js';
 import { goodDay, markAsked, noteLaunch, readRate, shouldAsk, writeRate } from './rateprompt.js';
@@ -170,6 +171,7 @@ const compare = createCompare({
   live: () => (S.session && S.tracker ? sessionSummary({ ...S.session, stats: S.tracker.stats }, S.place) : null),
 });
 const dayPicture = createDayPicture({ data: (id) => dayPictureData(id), redraw: () => { if (S.sheet === 'daypic') renderSheet(); }, toast: (m) => toast(m, 5000), inApp: inPhoneApp() });
+const dayVideo = createDayVideo({ data: (id) => dayVideoData(id), redraw: () => { if (['dayvideo', 'session'].includes(S.sheet)) renderSheet(); }, back: (id) => openSheet('session', id), toast: (m) => toast(m, 5000), inApp: inPhoneApp() });
 prefs.set('profile', S.profile, true);   // made by the app, not the skier's change (#488)
 
 // ---------- settings that follow the account (#488, src/settingsync.js): signed in, a change is sent to the account
@@ -2590,6 +2592,7 @@ function openSheet(name, arg, back = false) {
   // remember the button that opened the panel, to put the focus back there when it closes
   if (wasHidden) { const a = document.activeElement; S.sheetOpener = a && a !== document.body && !$('#sheet').contains(a) ? a : null; }
   if (isForecastSheet(S.sheet) && !isForecastSheet(name)) fcUi?.onClose();
+  if (S.sheet === 'dayvideo' && name !== 'dayvideo') dayVideo.close();
   if (!back) {
     const top = S.sheetBack.at(-1);
     if (wasHidden || isForecastSheet(name)) S.sheetBack = [];                // the Forecast has its own "‹" control
@@ -2600,7 +2603,7 @@ function openSheet(name, arg, back = false) {
   }
   S.sheet = name; S.sheetArg = arg;
   if (fresh) { S.sheetHtml = null; S.sheetTitle = null; $('#sheet-title').textContent = ''; $('#sheet-body').scrollTop = 0; }
-  const tab = { group: 'group', customize: 'group', track: 'track', history: 'history', session: 'history', badges: 'history', daypic: 'history', more: 'more', routeprefs: 'more', advanced: 'more', closures: 'more', pass: 'more', privacy: 'more', report: 'more', forecast: 'forecast', fcday: 'forecast', fcadd: 'forecast', fcedit: 'forecast', fcpin: 'forecast', fctrip: 'forecast' }[name];
+  const tab = { group: 'group', customize: 'group', track: 'track', history: 'history', session: 'history', badges: 'history', daypic: 'history', dayvideo: 'history', more: 'more', routeprefs: 'more', advanced: 'more', closures: 'more', pass: 'more', privacy: 'more', report: 'more', forecast: 'forecast', fcday: 'forecast', fcadd: 'forecast', fcedit: 'forecast', fcpin: 'forecast', fctrip: 'forecast' }[name];
   if (tab) S.tab = tab;
   $('#sheet').classList.remove('hidden');
   renderSheet();
@@ -2613,6 +2616,7 @@ function openSheet(name, arg, back = false) {
 }
 function closeSheet() {
   if (isForecastSheet(S.sheet)) fcUi?.onClose();
+  if (S.sheet === 'dayvideo') dayVideo.close();
   $('#sheet').classList.remove('over-start');
   S.buyAfter = null; S.groupAfter = false;
   S.sheet = null; S.tab = 'map'; S.sheetBack = [];
@@ -2646,7 +2650,7 @@ function renderAcctChip() {
 function renderSheet() {
   renderAcctChip();
   if (!S.sheet) return;
-  const fn = { group: sheetGroup, track: sheetTrack, history: () => badges.onHistory(sheetHistory()), session: sheetSession, badges: () => badges.sheet(), daypic: () => dayPicture.sheet(), more: sheetMore, legend: sheetLegend, place: sheetPlace, steps: sheetSteps, closures: sheetClosures, livestatus: sheetLiveStatus, weather: sheetWeather, routeprefs: sheetRoutePrefs, advanced: sheetAdvanced, search: sheetSearch, customize: sheetCustomize, pass: sheetPass, privacy: sheetPrivacy, report: sheetReport, safety: sheetSafety, sos: sheetSos, ...fcUi?.sheets }[S.sheet];
+  const fn = { group: sheetGroup, track: sheetTrack, history: () => badges.onHistory(sheetHistory()), session: sheetSession, badges: () => badges.sheet(), daypic: () => dayPicture.sheet(), dayvideo: () => dayVideo.sheet(), more: sheetMore, legend: sheetLegend, place: sheetPlace, steps: sheetSteps, closures: sheetClosures, livestatus: sheetLiveStatus, weather: sheetWeather, routeprefs: sheetRoutePrefs, advanced: sheetAdvanced, search: sheetSearch, customize: sheetCustomize, pass: sheetPass, privacy: sheetPrivacy, report: sheetReport, safety: sheetSafety, sos: sheetSos, ...fcUi?.sheets }[S.sheet];
   const [title, html, small] = fn(S.sheetArg);
   const body = $('#sheet-body'), keep = body.scrollTop, same = S.sheetTitle === title && S.sheetLang === getLang();
   S.sheetTitle = title; S.sheetLang = getLang();
@@ -2970,6 +2974,7 @@ function sheetSession(id) {
     <button class="btn" data-act="replay" data-id="${esc(s.id)}" ${s.points.length < 2 ? 'disabled' : ''}>▶ Replay on map</button>
     ${statGrid(s.stats, false)}
     ${s.points.length > 1 ? `<button class="btn outline" data-act="daypic" data-id="${esc(s.id)}">${t('Picture of the day')}</button>` : ''}
+    ${/* safe: made in src/dayvideo.js from our own texts */ dayVideo.button(s)}
     ${/* safe: made in src/badgesui.js from our own texts */ badges.dayCard(s.id)}
     ${liftLines(s)}
     <div class="card"><h3>Runs</h3>${runs || '<p class="sub">No complete runs in this session.</p>'}</div>
@@ -2989,6 +2994,16 @@ function dayPictureData(id) {
 }
 
 const skiDayOf = (s) => new Date(s.start).toLocaleDateString('en-CA');
+
+/** What the video of a saved day shows (src/dayvideo.js): the picture's facts and track, on the 3D map. */
+function dayVideoData(id) {
+  const s = (S.history || []).find((x) => x.id === id), d = dayPictureData(id), src = S.resort?.sources || {};
+  if (!d || !S.map) return null;
+  return { ...d, map: S.map, site: siteOrigin().replace(/^https?:\/\//, ''), path: dayPath(s.points, s.stats, S.resort), totals: [s.stats.vert, s.stats.runCount, s.stats.skiDist],
+    facts: (vert, runs, dist) => [[t('Vertical'), ...vertParts(vert)], [t('Runs'), runs], [t('Distance'), ...distParts(dist)]],
+    credit: [src.map, src.map?.includes('OpenStreetMap') && 'openstreetmap.org/copyright', src.landcover, src.terrain, src.surround].filter(Boolean).join(' · '),
+    colour: S.profile.color, rider: ({ x, y, lift }) => ({ avatar: myAvatar(), lift: lift ? liftAt(x, y) : null }) };
+}
 
 /** "How was it?" on a saved day: optional, asked once per mountain and day, sent without identity, place or time of day. */
 function feedbackCard(s) {
@@ -4412,6 +4427,9 @@ async function onClick(e) {
     case 'cmp-span': compare.span(d.v); renderSheet(); break;
     case 'daypic': dayPicture.open(d.id); openSheet('daypic'); break;
     case 'daypic-share': await dayPicture.share(); break;
+    case 'dayvideo': openSheet('dayvideo'); dayVideo.open(d.id); renderSheet(); break;
+    case 'dayvideo-share': await dayVideo.share(); break;
+    case 'dayvideo-cancel': dayVideo.cancel(); break;
     case 'crumb-scope': S.crumbScope = d.v; if (!S.historyLoaded) loadHistory(); showTracks(); renderSheet(); break;
     case 'theme': prefs.set('theme', d.v); applyTheme(d.v); renderSheet(); break;
     case 'meet': proposeMeet(); break;
