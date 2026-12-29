@@ -14,7 +14,7 @@ Cloudflare secrets, and into the stores' own review-notes boxes.
 | | iPhone | Android |
 | --- | --- | --- |
 | App builds on every published release | yes, to TestFlight | yes, a test file; the Play Store file once the upload key exists |
-| Version for the next build | 1.2.3 (`CFBundleShortVersionString` in `ios-beta/configure.py`) | 1.2.3 (`VERSION_NAME` in `ios-beta/configure_android.py`) |
+| Version of a build | the release tag's number: `v1.4.0` gives 1.4.0 | the same |
 | Buying passes | Apple in-app purchases (not yet tried on a real iPhone) | Google Play billing, built 2026-12-01 (not yet tried on a real phone; needs step 7 below) |
 | Restore purchases, manage subscription | yes | yes |
 | Delete my account in the app | yes | yes (same screen) |
@@ -23,13 +23,18 @@ Cloudflare secrets, and into the stores' own review-notes boxes.
 
 ## Version numbers
 
-Both apps are set to 1.2.3. Before publishing a release, check whether Apple has approved the current version.
-Once Apple closes that version, even a new build number cannot get another upload into TestFlight. This happened
-on [the v1.2.3 run](https://github.com/Built-By-Roger/WeSki/actions/runs/50413490323), which still packaged 1.2.2.
+Both apps take their version from the release tag (#1029): the release `v1.4.0` builds version 1.4.0 of each. There is no
+number to edit. The build numbers go up by themselves.
 
-Raise `CFBundleShortVersionString` in `ios-beta/configure.py` and `VERSION_NAME` in `ios-beta/configure_android.py`
-together in a pull request. After merging, run **iPhone beta** on `main` for a fresh TestFlight build. Rerunning the
-failed job uses the old version. The workflows increase the build numbers automatically. Release tags are separate.
+- **A hand run on `main`** (or on another branch) has no tag of its own and uses the highest version among the tags. The older tag
+  `v.1.3.0` counts as 1.3.0.
+- **Apple closes a version once it is approved.** After that not even a new build number gets another upload of it into
+  TestFlight ([the v1.2.3 run](https://github.com/Built-By-Roger/WeSki/actions/runs/50413490323) failed that way: it still
+  packaged 1.2.2). So once Apple has approved the newest release's version, a hand run of **iPhone beta** on `main` builds but its
+  upload is refused: publish the next release, with a higher number, to get a new build to testers. Rerunning a failed
+  job keeps the same version.
+- **A mistyped tag** stops both builds before they start ("Version numbers" in `docs/DEVELOPMENT_PROCESS.md`).
+- The apps of release `v.1.3.0` were built as 1.2.3, before this rule. The first release after it must be higher than 1.3.0.
 
 ## What's New text (both stores)
 

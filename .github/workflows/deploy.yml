@@ -24,9 +24,20 @@ permissions:
   contents: read
 
 jobs:
+  # A release whose tag is mistyped (V1.4.0, v.1.4.0, v1.4) stops here, before anything is built: every job that a
+  # release starts waits for this one (#1029). A run on main or on a branch has no tag to check and carries on.
+  version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - if: startsWith(github.ref, 'refs/tags/')
+        run: node tools/release_version.mjs
+
   # The code check and the browser smoke tests, run as the "Checks" workflow runs them on pull requests, so a change
   # that reaches main another way (a Map Studio publish, an admin merge) is not deployed on the unit tests alone (#321).
   lint-and-smoke:
+    needs: version
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -64,6 +75,7 @@ jobs:
   # The iPhone build's text replacements still match the app, as the "ios-prepare" check does. A job of its own:
   # prepare.mjs rewrites src/ in place, so it cannot share the smoke test's checkout.
   ios-prepare:
+    needs: version
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -79,6 +91,7 @@ jobs:
 
   # Every mountain's map is tested. Only reads the maps, so it gets the token that can do no more, as in checks.yml.
   test:
+    needs: version
     runs-on: ubuntu-latest
     timeout-minutes: 60   # room for a full map download when nothing was kept and the API asks us to wait
     steps:
@@ -212,7 +225,7 @@ jobs:
 
   # The live app. The tag is checked here too, so that no other way of starting this workflow can go live.
   live:
-    needs: [lint-and-smoke, ios-prepare, test]
+    needs: [version, lint-and-smoke, ios-prepare, test]
     if: startsWith(github.ref, 'refs/tags/v') && !github.event.release.prerelease
     runs-on: ubuntu-latest
     environment: production   # its secrets are only given to runs on main and on v* tags (#324, #433)

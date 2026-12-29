@@ -7,7 +7,18 @@ on:
 permissions:
   contents: read
 jobs:
+  # A mistyped tag stops here, before anything is built; the build waits for this job and takes its version from it (#1029).
+  version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: version
+        run: node tools/release_version.mjs
   build:
+    needs: version
     # not for a pre-release, nor for a release whose tag is not a version
     if: github.event_name != 'release' || (startsWith(github.ref, 'refs/tags/v') && !github.event.release.prerelease)
     # Xcode 27 image (iOS 27 SDK) for Apple's ITMS-90725 rule from April 2027 (#453); its default Xcode is /Applications/Xcode.app.
@@ -31,6 +42,8 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Package the free beta and configure Xcode
+        env:
+          APP_VERSION: ${{ needs.version.outputs.version }}
         run: |
           npm ci --prefix ios-beta --no-audit --no-fund
           node ios-beta/prepare.mjs

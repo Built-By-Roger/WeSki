@@ -114,10 +114,14 @@ built on the branch of an urgent fix may be missing from the list too. The issue
 4. Leave **"Set as a pre-release" unticked**: a pre-release does not go live.
 5. Press **Publish release**. Nothing starts while it is only saved as a draft.
 
-**Version numbers** start with a small `v`. Without it the tests run but nothing goes live; with a capital `V` the live
-job starts and GitHub refuses it. The first is `v1.0.0`. An
+**Version numbers** are a small `v` and three numbers with dots between them, nothing else: `v1.4.0`. The first is `v1.0.0`. An
 ordinary release raises the middle number (`v1.1.0`, `v1.2.0`), an urgent fix the last (`v1.1.1`). Never use a number twice.
-The version in the App Store and Google Play is separate and is still set in the apps' own files.
+The iPhone and Android apps get the same number from the tag ("Version numbers" in `docs/STORE_RELEASE.md`).
+
+**A mistyped tag** (`V1.4.0`, `v.1.4.0`, `v1.4`, `v1.4.0-beta`) is refused, for a pre-release too: "Deploy", "iPhone beta" and
+"Android beta" each stop at their first job, "version", which says what is wrong (#1029, `tools/release_version.mjs`). Nothing
+is built and the live site keeps its version. Delete that release **and its tag** on GitHub, then publish it again with the
+right tag: a tag left behind can count as the newest version, and "Waiting for release" would take that release for the live one.
 
 **What starts by itself:** "Deploy" (all the tests on exactly that code, then the live site), "iPhone beta" (TestFlight) and
 "Android beta". A merge does not cancel or overtake a release that is waiting, and a release does not touch the test site.
@@ -161,7 +165,8 @@ with the last number raised (`v1.1.0` → `v1.1.1`).
 
 Actions → Deploy → **Run workflow** → under "Use workflow from" open **Tags** and choose the earlier release → Run workflow.
 It runs the tests on that code and puts it live (the test site and the phone apps stay as they are). Then fix the fault on
-`main` and publish a new, higher release.
+`main` and publish a new, higher release. A run on a tag uses the rules of that release's own time, so `v.1.3.0`, published
+before mistyped tags were refused, can still be chosen.
 
 **Never press "Re-run" on a Deploy run from before this change (#433, December 2026).** It uses the old rules and puts that old
 code live. GitHub offers the button for about 30 days.
