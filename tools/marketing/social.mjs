@@ -310,7 +310,8 @@ export function weatherCard(r, wx, hist, { day: forceDay } = {}) {
   const site = (w) => ({ hiF: F(w.daily.temperature_2m_max?.[day]), loF: F(w.daily.temperature_2m_min?.[day]), hiC: C(w.daily.temperature_2m_max?.[day]), loC: C(w.daily.temperature_2m_min?.[day]) });
   const code = s.daily.weather_code?.[day];
   return {
-    name: r.name, region: r.region.replace(/, USA$/, ''), date, dayName, today: day === 0,
+    // the main mountain goes by the resort's name: the full one breaks badly over three lines
+    name: r.name.replace(/^Sun Valley - Bald Mountain$/, 'Sun Valley'), region: r.region.replace(/, USA$/, ''), date, dayName, today: day === 0,
     short: parsedDate.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }).replace(',', ''),
     sky: num(code) ? describeCode(code)[0] : 'Mountain weather',
     summit: site(s), base: site(b), topFt: Math.round(r.top * 3.28084), baseFt: Math.round(r.base * 3.28084),
