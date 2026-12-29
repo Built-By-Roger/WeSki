@@ -64,6 +64,7 @@ work, and Apple simply does not split the App Store figures by source.
 | Facebook posts | https://skiwithme.builtbyroger.app/get/facebook |
 | TikTok ads | https://skiwithme.builtbyroger.app/get/ad-tiktok |
 | Instagram ads | https://skiwithme.builtbyroger.app/get/ad-instagram |
+| The mountains' public pages (below) | https://skiwithme.builtbyroger.app/get/mountains |
 | First creator | https://skiwithme.builtbyroger.app/get/creator-1 |
 | Second creator | https://skiwithme.builtbyroger.app/get/creator-2 |
 
@@ -74,3 +75,30 @@ Keep a list of who got which creator number outside the repository (the reposito
 
 `/get/<source>` works on the test site too (`tools/preview/worker.js`), counted in the test site's own store, and
 without the provider token. The links only work from the release that includes them (they are not live before).
+
+## Mountain pages, for people who search for a trail map
+
+Built 2026-12-29 (issue #1022). Every mountain in `public/data/index.json` has a public page that search engines can read:
+`https://skiwithme.builtbyroger.app/mountains/<id>`, for example `/mountains/stowe`. `/sitemap.xml` lists them all and
+`public/robots.txt` points to it. No page is made or kept by hand (`worker/mountainpage.js`):
+
+- **What is on it:** name, country, the mountain's card picture, summit, base and vertical, named runs by rating, the lifts,
+  "Open in 3D", the forecast link, the credits and "not an official product of the resort". Runs and lifts are counted as
+  on the mountain's card: hidden ones are left out, and runs with no rating are listed as a guess.
+  Runs that are not on the resort's trail map are counted too, with a line saying how many and that their ratings are
+  unconfirmed. `robots.txt` keeps search engines off `/?skip=` and `/get/`.
+- **Where it comes from:** runs, lifts and credits from the mountain's live `resort.json`; name, heights and the two notes
+  (ratings not checked, coarse terrain) from `index.json`; the picture from `public/photos/`.
+- **How fresh it is:** a pushed map changes the runs and lifts at once (a browser may keep the old page for 5 minutes).
+  The name, heights, notes and picture change with the next release, as in the app: until then the totals written in the
+  picture can differ from the text. A new mountain gets its page, and its
+  line in the sitemap, with the release that adds it. A held mountain has none (404), even when its files are in R2.
+- **Computing time:** the facts taken from a map are kept in Cloudflare's cache under the map file's version, so the
+  large file is read again only when it changed or the cache dropped it. Visits are counted per day as `req:page`
+  (`docs/USAGE_ALERTS.md`).
+- **Addresses in the app:** `/?skip=<id>` opens the app on that mountain, and `&forecast=1` also opens its forecast. Someone
+  still in a group lands on the group's mountain.
+- **Language:** English only.
+
+**After the release that brings them (owner, once):** add the site in Google Search Console and hand in
+`https://skiwithme.builtbyroger.app/sitemap.xml` there, so the pages are found sooner.
