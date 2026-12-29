@@ -145,27 +145,57 @@ export function reliefMap(h, nx, ny, cell) {
     out[o * 4 + 2] = 255 * Math.max(0, Math.min(1, (9 - step) / 5));
     out[o * 4 + 3] = 255;
   }
+  dropSmall(out, nx, ny, 6000 / (cell * cell));
   return out;
+}
+
+/** Level spots of fewer than `least` points are no lakes (a car park, a shelf in the slope): their mark is taken off. */
+function dropSmall(out, nx, ny, least) {
+  const seen = new Uint8Array(nx * ny), level = (o) => !seen[o] && out[o * 4 + 2] > 0;
+  for (let s = 0; s < nx * ny; s++) {
+    if (!level(s)) continue;
+    const spot = [s];
+    seen[s] = 1;
+    for (let k = 0; k < spot.length; k++) {
+      const o = spot[k], i = o % nx;
+      for (const q of [i > 0 ? o - 1 : o, i < nx - 1 ? o + 1 : o, o - nx, o + nx]) if (q >= 0 && q < nx * ny && level(q)) { seen[q] = 1; spot.push(q); }
+    }
+    if (spot.length < least) for (const o of spot) out[o * 4 + 2] = 0;
+  }
 }
 
 /**
  * The land's colour, for the detailed map and the land round it alike, so nothing changes where they meet.
  * landCover(): the shares of forest, water and bare rock from the land cover file (one value per 140 m), at local metres
- * from the map's corner; without a file the land is forest up to the treeline.
+ * from the map's corner; without a file the land is thin forest up to the treeline.
  * landscape(): p place in the scene; n its normal; forest, water, bare: shares of the ground (0 to 1); relief: reliefMap
  * there; calm: 1 on a groomed run (smooth, white, no pattern), 0 elsewhere. It returns the colour and leaves in gN the
  * finely shaped normal and in gSun and gOpen the light, which landLight() applies after three.js has lit the surface.
+ * uDetail: 2 everything; 1 without the finest patterns; 0 plain colours, before any pattern is read (slow phones). With
+ * PLAIN_GROUND defined only the plain colours are compiled at all (switched off, or the phone cannot run the rest).
  */
 export const LANDSCAPE_GLSL = `
-uniform sampler2D uNoise, uCrown, uRock;
-uniform float uDetail, uLandTl;
-uniform vec3 cSnow, uNear;
+uniform float uLandTl;
+uniform vec3 cSnow;
 uniform sampler2D uLand;
 uniform float uHasLand, uLandC;
 uniform vec2 uLandO, uLandS, uMapO;
 vec3 landCover(vec2 lp) {
-  return uHasLand > 0.5 ? texture2D(uLand, (lp - uLandO + 0.5 * uLandC) / uLandS).rgb : vec3(1.0, 0.0, 0.0);
+  return uHasLand > 0.5 ? texture2D(uLand, (lp - uLandO + 0.5 * uLandC) / uLandS).rgb : vec3(0.6, 0.0, 0.0);
 }
+vec3 plainLand(vec3 p, vec3 n, float forest, float water, float bare, float calm) {
+  float slope = sqrt(max(0.0, 1.0 - n.y * n.y)) / max(n.y, 0.05), above = p.y - uLandTl, w = max(fwidth(forest) * 0.6, 0.03);
+  forest *= 1.0 - smoothstep(30.0, 90.0, above);
+  vec3 c = mix(vec3(0.74, 0.80, 0.86), vec3(0.055, 0.110, 0.082), smoothstep(0.45 - w, 0.45 + w, forest));
+  c = mix(c, vec3(0.50, 0.64, 0.74), smoothstep(0.35, 0.65, water));
+  float from = mix(0.79, 0.58, smoothstep(0.0, 60.0, above)) - bare * 0.1;   // rock from 38 degrees, above the treeline from 30
+  c = mix(c, vec3(0.255, 0.250, 0.245), smoothstep(from - 0.05, from + 0.05, slope));
+  return mix(c, cSnow, calm);
+}
+#ifndef PLAIN_GROUND
+uniform sampler2D uNoise, uCrown, uRock;
+uniform float uDetail;
+uniform vec3 uNear;
 vec3 gN;
 float gSun, gOpen;
 // the rock pattern on an upright face: seen from the south and from the east, blended by which way it looks (side)
@@ -173,7 +203,7 @@ vec4 rockAt(vec3 p, float lean, vec2 size, vec2 side, vec3 dx, vec3 dy) {
   return textureGrad(uRock, (p.xy + vec2(p.y * lean, 0.0)) / size, (dx.xy + vec2(dx.y * lean, 0.0)) / size, (dy.xy + vec2(dy.y * lean, 0.0)) / size) * side.x
        + textureGrad(uRock, (p.zy - vec2(p.y * lean, 0.0)) / size, (dx.zy - vec2(dx.y * lean, 0.0)) / size, (dy.zy - vec2(dy.y * lean, 0.0)) / size) * side.y;
 }
-vec3 landscape(vec3 p, vec3 n, float forest, float water, float bare, vec3 relief, float calm) {
+vec3 fullLand(vec3 p, vec3 n, float forest, float water, float bare, vec3 relief, float calm) {
   vec2 q = vec2(p.x, -p.z), qr = mat2(0.8, 0.6, -0.6, 0.8) * q;
   vec4 big = texture2D(uNoise, q / 1130.0), mid = texture2D(uNoise, qr / 287.0);
   // metres a pixel covers: the finest patterns fade out before they are small enough to repeat visibly. The slopes of p
@@ -188,7 +218,7 @@ vec3 landscape(vec3 p, vec3 n, float forest, float water, float bare, vec3 relie
   // open snow: hollows a little bluer, and drifts and ripples drawn out along the wind
   vec4 drift = texture2D(uNoise, qr / vec2(310.0, 120.0));
   vec2 bump = (big.ba - 0.5) * 0.45 + (drift.ba - 0.5) * vec2(0.16, 0.34);
-  if (uDetail > 0.5) bump += (texture2D(uNoise, (qr + (mid.rg - 0.5) * 34.0) / vec2(71.0, 29.0)).ba - 0.5) * vec2(0.10, 0.20) * close;
+  if (uDetail > 1.5) bump += (texture2D(uNoise, (qr + (mid.rg - 0.5) * 34.0) / vec2(71.0, 29.0)).ba - 0.5) * vec2(0.10, 0.20) * close;
   vec3 c = mix(vec3(0.70, 0.79, 0.88), vec3(0.88, 0.92, 0.95), smoothstep(-0.7, 0.4, gOpen + (drift.r - 0.5) * 0.6));
   float rough = 1.0 - calm;
 
@@ -201,7 +231,7 @@ vec3 landscape(vec3 p, vec3 n, float forest, float water, float bare, vec3 relie
     vec4 mean = textureLod(uCrown, vec2(0.5), 8.0);
     vec4 crown = mix(textureGrad(uCrown, (q + (mid.rg - 0.5) * 9.0) / 128.0, qx / 128.0, qy / 128.0), mean, smoothstep(1.0, 3.5, px));
     vec4 clump = mix(textureGrad(uCrown, qr / 487.0, qx / 487.0, qy / 487.0), mean, smoothstep(6.0, 18.0, px));
-    if (uDetail * close > 0.0) crown.r = max(0.0, crown.r + (textureGrad(uNoise, q / 23.0, qx / 23.0, qy / 23.0).r - 0.5) * 0.55 * close);
+    if (uDetail > 1.5 && close > 0.0) crown.r = max(0.0, crown.r + (textureGrad(uNoise, q / 23.0, qx / 23.0, qy / 23.0).r - 0.5) * 0.55 * close);
     float cover = forest + wob * 0.5 * min(1.0, forest * (1.0 - forest) * 4.0);
     float wood = smoothstep(-0.08, 0.08, cover - 0.06 - crown.g * 0.8) * smoothstep(0.03, 0.16, crown.r);
     // between the trees: shaded snow, darker the closer they stand
@@ -222,13 +252,13 @@ vec3 landscape(vec3 p, vec3 n, float forest, float water, float bare, vec3 relie
   // rock on steep ground: blocks and cracks with snow on the ledges, seen from the side so faces are not smeared
   float rock = 0.0;
   vec3 facet = vec3(0.0);
-  if (slope > 0.42 && rough > 0.0) {
+  if (slope > 0.40 && rough > 0.0) {
     vec2 side = n.zx * n.zx / dot(n.xz, n.xz);
     vec3 r = vec3(p.x, p.y + (big.g - 0.5) * 120.0, p.z);
     vec4 face = rockAt(r, 0.0, vec2(610.0, 370.0), side, dx, dy), part = rockAt(r, 0.35, vec2(173.0, 118.0), side, dx, dy);
     float grain = part.r;
     vec4 lean = face * 0.7 + part;
-    if (uDetail * close > 0.0) {
+    if (uDetail > 1.5 && close > 0.0) {
       vec4 fine = rockAt(r, -0.2, vec2(47.0, 36.0), side, dx, dy);
       grain = mix(grain, fine.r, 0.4 * close);
       lean = mix(lean, lean * 0.75 + fine * 0.425, close);
@@ -236,10 +266,12 @@ vec3 landscape(vec3 p, vec3 n, float forest, float water, float bare, vec3 relie
     // a block leans up or down and to one side, along the slope
     vec2 tilt = lean.ba - 0.85;
     facet = vec3(n.z, 0.0, -n.x) / length(n.xz) * tilt.x + vec3(0.0, tilt.y, 0.0);
-    // the steeper the likelier, more so where the land cover says bare rock and less so under trees
-    float steep = slope + (face.g - 0.5) * 0.65 + (part.g - 0.5) * 0.4 + wob * 0.5 + bare * 0.16 - forest * 0.3 + gOpen * 0.12;
+    // the steeper the likelier: above the treeline from about 30 degrees, so that a slope steep enough for avalanches
+    // does not look like easy open snow; lower down from about 37. More so where the land cover says bare rock and less so under trees
+    float high = smoothstep(uLandTl, uLandTl + 60.0, p.y);
+    float steep = slope + high * 0.22 + (face.g - 0.5) * 0.65 + (part.g - 0.5) * 0.4 + wob * 0.5 + bare * 0.16 - forest * 0.3 + gOpen * 0.12;
     float ledge = smoothstep(0.10, 0.34, tilt.y * 0.8 + (face.g - 0.5) * 0.5 + wob * 0.5 - max(0.0, slope - 0.9) * 0.14);
-    rock = smoothstep(0.76, 0.88, steep) * smoothstep(0.42, 0.60, slope) * rough * (1.0 - ledge * 0.92);
+    rock = smoothstep(0.76, 0.88, steep) * smoothstep(mix(0.42, 0.40, high), mix(0.60, 0.52, high), slope) * rough * (1.0 - ledge * 0.92);
     c = mix(c, mix(vec3(0.115, 0.118, 0.130), vec3(0.440, 0.415, 0.385), smoothstep(0.12, 0.62, face.r * 0.35 + grain * 0.65)), rock);
   }
 
@@ -252,4 +284,11 @@ vec3 landscape(vec3 p, vec3 n, float forest, float water, float bare, vec3 relie
 /** Sun and shade: warm where the sun falls, blue where only the sky does, so ridges and bowls stand out. */
 vec3 landLight(vec3 direct, vec3 sky) {
   return direct * mix(0.40, 1.06, gSun) + sky * vec3(1.10, 1.30, 1.58) * (1.0 + 0.22 * gOpen);
+}
+#endif
+vec3 landscape(vec3 p, vec3 n, float forest, float water, float bare, vec3 relief, float calm) {
+#ifndef PLAIN_GROUND
+  if (uDetail > 0.5) return fullLand(p, n, forest, water, bare, relief, calm);
+#endif
+  return plainLand(p, n, forest, water, bare, calm);
 }`;

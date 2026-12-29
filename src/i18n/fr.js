@@ -1243,6 +1243,8 @@ export default {
   2965: "Image enregistrée.",
   2966: "L’image n’a pas pu être créée.",
   2967: "Le partage n’a pas fonctionné. Appuyez longuement sur l’image pour l’enregistrer.",
+  3350: "Paysage réaliste",
+  3351: "Rochers, neige, forêt et glace comme en hiver. Désactivez-le si la carte semble lente. S’applique la prochaine fois que vous ouvrez une montagne.",
   3440: "Le partage n’a pas fonctionné. Réessayez.",
   3441: "Alertes poudreuse : à l’ouverture de l’app, voyez quand la neige fraîche arrive",
   2968: "Créée sur ce téléphone. Elle ne montre que vos descentes et remontées dans la station : pas de vitesse, pas de noms, rien du trajet pour venir.",

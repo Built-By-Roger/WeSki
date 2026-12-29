@@ -135,6 +135,7 @@ const S = {
   simFree: savedSimFree(),   // "Simulate free tier": lasts until the app is closed, so a pass never stays hidden by mistake
   showFps: prefs.get('showFps', false),
   fps120: prefs.get('fps120', false),
+  landscape: prefs.get('landscape', true),
   smooth: prefs.get('smoothEdges', null),   // antialiasing: null = the default (on)
   me: null,                 // {x, y, lat, lon, heading, acc, t}
   pose: new RidePose(),     // skiing or standing, for the rider's figure (src/ridepose.js)
@@ -193,7 +194,7 @@ function settingsArrived(keys) {
     S.group?.client.updateProfile(S.group.state?.kid && S.group.client.profile?.name ? { ...S.profile, name: S.group.client.profile.name } : S.profile);
     if (S.me && S.map?.me) S.map.setMe({ ...S.map.me, avatar: myAvatar(), color: S.profile.color });
   }
-  for (const [k, f] of [['units', 'units'], ['maxDiff', 'maxDiff'], ['uphill', 'uphill'], ['voice', 'voice'], ['unofficial', 'unofficial'], ['showFps', 'showFps'], ['fps120', 'fps120'], ['smoothEdges', 'smooth']]) {
+  for (const [k, f] of [['units', 'units'], ['maxDiff', 'maxDiff'], ['uphill', 'uphill'], ['voice', 'voice'], ['unofficial', 'unofficial'], ['showFps', 'showFps'], ['fps120', 'fps120'], ['smoothEdges', 'smooth'], ['landscape', 'landscape']]) {
     if (has(k)) S[f] = prefs.get(k, S[f]);
   }
   if (has('units')) S.map?.setUnits(S.units);
@@ -353,13 +354,13 @@ function initMap(id) {
     const heights = new Uint16Array(buf);
     repairEdges(heights, resort.grid.nx, resort.grid.ny);   // a few maps have a broken outermost row (src/seam.js)
     // the ground's heavy set-up runs in a background worker, so the screen does not freeze while it is worked out
-    const prep = await SkiMap.prepare(resort, { h: heights });
+    const prep = await SkiMap.prepare(resort, { h: heights }, { landscape: S.landscape });
     if (mapBuild !== build) return;
     while (mapGate) { await mapGate.p; if (mapBuild !== build) return; }   // see holdMapBuild
     // built a step at a time, a frame drawn between steps, so the globe and clouds never freeze (SkiMap.create)
     const geo = new Geo(resort, heights);
     const map = await SkiMap.create($('#map'), resort, geo, sur ? new Uint16Array(sur) : null, canopy,
-      { prep, antialias: smoothEdges(), landcover, cancelled: () => mapBuild !== build, paused: !!globe });
+      { prep, antialias: smoothEdges(), landscape: S.landscape, landcover, cancelled: () => mapBuild !== build, paused: !!globe });
     if (!map) return;
     const q0 = S.map?.q || 0;   // keep the quality step the phone settled on at the last resort
     if (S.map) {                              // leaving the previous mountain
@@ -3535,7 +3536,9 @@ function sheetAdvanced() {
       ${L('fps120', 'Off: the map moves at up to 60 frames a second, which keeps the phone cooler and the battery going. On: up to 120 on screens that support it.')}
       <div class="divide"></div>
       <div class="rowf"><div class="grow"><h4>Smooth edges</h4><div class="sub">Softens jagged edges on the 3D map. Applies the next time you open a mountain.</div></div><label class="switch"><input type="checkbox" id="f-smooth" ${smoothEdges() ? 'checked' : ''} /><i></i></label></div>
-      ${L('smooth', 'Off by default on very sharp screens, where jagged edges are hard to see and smoothing them costs the most speed. Turn it off if the map feels slow; turn it on if edges look jagged.')}</div>
+      ${L('smooth', 'Off by default on very sharp screens, where jagged edges are hard to see and smoothing them costs the most speed. Turn it off if the map feels slow; turn it on if edges look jagged.')}
+      <div class="divide"></div>
+      <div class="rowf"><div class="grow"><h4>Real landscape</h4><div class="sub">Rock, snow, forest and ice as they look in winter. Turn it off if the map feels slow. Applies the next time you open a mountain.</div></div><label class="switch"><input type="checkbox" id="f-landscape" ${S.landscape ? 'checked' : ''} /><i></i></label></div></div>
     ${TEST_TOOLS ? `<div class="card"><div class="rowf"><div class="grow"><h4>Simulated location</h4>${S.testMode ? `<span class="pill sim" style="margin:2px 0 6px">${ICON.sim}Simulated location</span>` : ''}<div class="sub">${S.testMode ? 'Tap the map to place your simulated position.' : 'Try sharing and rerouting away from the mountain.'}</div></div><label class="switch"><input type="checkbox" id="f-test" ${S.testMode ? 'checked' : ''} /><i></i></label></div>
       ${L('sim', 'Tap the map, then “Put me here”. Sharing, directions and tracking then use that spot instead of GPS. Turn this off to go back to real GPS.')}
       <div class="divide"></div>
@@ -4072,6 +4075,7 @@ function onInput(e) {
   else if (t.id === 'f-saver' && e.type === 'change') { prefs.set('saver', t.checked); applySaver(); }
   else if (t.id === 'f-compare' && e.type === 'change') { compare.set(t.checked); renderSheet(); }
   else if (t.id === 'f-batwarn' && e.type === 'change') { prefs.set('batWarn', t.checked); tellGroupBattery(); }
+  else if (t.id === 'f-landscape' && e.type === 'change') { S.landscape = t.checked; prefs.set('landscape', S.landscape); toast('Applies the next time you open a mountain.'); }
   else if (t.id === 'f-smooth' && e.type === 'change') { S.smooth = t.checked; prefs.set('smoothEdges', S.smooth); toast('Applies the next time you open a mountain.'); }
   else if (t.id === 'f-fps120' && e.type === 'change') { S.fps120 = t.checked; prefs.set('fps120', S.fps120); if (S.map) S.map.maxFps = S.fps120 ? 120 : 60; }
   else if (t.id === 'f-simfree' && e.type === 'change') {

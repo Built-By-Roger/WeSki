@@ -1,8 +1,9 @@
 // The landscape's pure parts: the ground's patterns, the shape of the land, and the thick forest close to the camera.
 import { describe, it, expect } from 'vitest';
 import { TILE, noiseTile, crownTile, rockTile, reliefMap } from '../src/landscape.js';
-import { cellTrees, NearForest, CELL, SIDE, PER_CELL } from '../src/nearforest.js';
-import { prepInput, prepTerrain, prepBuffers } from '../src/terrainprep.js';
+import { cellTrees, NearForest, CELL, SIDE, PER_CELL, CLEAR } from '../src/nearforest.js';
+import { prepInput, prepTerrain, prepBuffers, groundFields } from '../src/terrainprep.js';
+import { SkiMap } from '../src/map.js';
 import { BufferGeometry, Color, Material, Vector3 } from 'three';
 import { loadResort } from './helpers.js';
 
@@ -48,24 +49,46 @@ describe('shape of the land', () => {
     const handed = prepBuffers(p);
     for (const a of [p.relief, p.patterns.noise, p.patterns.crown, p.patterns.rock]) expect(handed).toContain(a.buffer);
     expect(new Set(handed).size).toBe(handed.length);      // one handed over twice would stop the worker
+    const again = prepTerrain(prepInput(R, geo.h, { tiled: true })), plain = prepTerrain(prepInput(R, geo.h, { plain: true }));
+    expect([again.patterns, !!again.relief, plain.patterns, plain.relief]).toEqual([null, true, null, null]);
+    expect(prepBuffers(plain).every(Boolean)).toBe(true);
+  });
+  it('a small level shelf is no lake, a wide one is', () => {
+    const shelf = (r) => at(reliefMap(grid((i, j) => (Math.abs(i - 30) <= r && Math.abs(j - 25) <= r ? 500 : 520 + i * 6)), nx, ny, cell), 30, 25, 2);
+    expect(shelf(3)).toBe(0);
+    expect(shelf(8)).toBe(255);
   });
 });
 
 describe('thick forest close by', () => {
-  // the west half of a 1.6 km square is wood, and a groomed run crosses it from south to north at x = 400
+  // the west half of a 1.6 km square is wood; crossing it from south to north: a run at x = 400, a glade at 200 and
+  // extreme terrain (a hatched zone) at 600
   const n = 160, c = 10, canopy = { w: n, h: n, cell: c, cover: new Uint8Array(n * n), height: new Uint8Array(n * n).fill(20) };
   for (let j = 0; j < n; j++) for (let i = 0; i < n / 2; i++) canopy.cover[j * n + i] = 255;
-  const grid = { nx: 81, ny: 81, cell: 20 }, mask = new Float32Array(81 * 81);
-  for (let j = 0; j < 81; j++) mask[j * 81 + 20] = 1;
-  const src = { canopy, mask, grid };
+  const R = { grid: { nx: 81, ny: 81, cell: 20 }, areas: [], buildings: [], lifts: [], parks: [],
+    trails: [{ pts: [400, 0, 400, 1600], w: 20, d: 1 }, { pts: [200, 0, 200, 1600], glade: true, d: 2 }], zones: [{ kind: 'extreme', pts: [600, 0, 600, 1600], w: 40 }] };
+  const src = { canopy, fields: groundFields(R), W: 1600, H: 1600 };
 
-  it('stands in the wood, never on the run, in the open or off the map', () => {
+  it('stands in the wood, never on the run, the glade or the hatched ground, in the open or off the map', () => {
     const all = [];
     for (let j = -1; j <= 20; j++) for (let i = -1; i <= 20; i++) all.push(...cellTrees(i, j, src));
     expect(all.length).toBeGreaterThan(5000);
     expect(all.every(([x, y]) => x >= 0 && x < 800 && y >= 0 && y < 1600)).toBe(true);
-    expect(all.some(([x]) => x > 390.1 && x < 409.9)).toBe(false);
+    const on = (mid, half) => all.filter(([x]) => Math.abs(x - mid) < half).length;
+    expect([on(400, 10), on(200, 16), on(600, 10)]).toEqual([0, 0, 0]);
+    expect(on(300, 16)).toBeGreaterThan(100);
     expect(all.every(([, , tall]) => tall > 10 && tall < 25)).toBe(true);
+  });
+  it('keeps clear of a person, and closes again behind them', () => {
+    const f = new NearForest(src, new BufferGeometry(), new Material(), (x, y) => new Vector3(x, 0, -y), () => new Color(1, 1, 1));
+    const nearest = (x, y) => { const A = f.mesh.instanceMatrix.array; let d = Infinity; for (let k = 0; k < SIDE * SIDE * PER_CELL; k++) if (A[k * 16]) d = Math.min(d, Math.hypot(A[k * 16 + 12] - x, -A[k * 16 + 14] - y)); return d; };
+    f.follow(500, 800);
+    expect(nearest(500, 800)).toBeLessThan(15);
+    f.follow(500, 800, [[500, 800]]);
+    expect(nearest(500, 800)).toBeGreaterThanOrEqual(CLEAR);
+    f.follow(500, 800, [[500, 1000]]);
+    expect(nearest(500, 800)).toBeLessThan(15);
+    expect(nearest(500, 1000)).toBeGreaterThanOrEqual(CLEAR);
   });
   it('thin forest has fewer trees', () => {
     const thin = { ...src, canopy: { ...canopy, cover: canopy.cover.map((v) => v / 3) } };
@@ -86,4 +109,25 @@ describe('thick forest close by', () => {
     f.follow(440, 800);
     expect(shown()).toEqual(first);
   });
+});
+
+describe('automatic quality', () => {
+  // a phone that takes `ms` milliseconds a frame at each quality step, moved for `rounds` measurements of 40 frames
+  const settle = (ms, rounds) => {
+    const m = Object.assign(Object.create(SkiMap.prototype), { q: 0, resize() {} });
+    let now = 1e6;
+    for (let k = 0; k < rounds * 40; k++) { now += ms[m.q]; m.measure(ms[m.q], now); }
+    return m;
+  };
+  it('a phone short of pixels, where the first step down helps little, ends at a cheap step', () => {
+    const m = settle([36, 35, 23, 17], 12);
+    expect(m.q).toBeGreaterThanOrEqual(2);
+    expect(m.perf.limited).toBe(false);
+    expect(settle([36, 35, 30, 23], 12).q).toBe(3);
+  });
+  it('a phone held back by heat, where nothing helps, gets its quality back', () => {
+    const m = settle([36, 36, 36, 36], 12);
+    expect([m.q, m.perf.limited]).toEqual([0, true]);
+  });
+  it('a fast phone keeps the best step', () => expect(settle([16, 16, 16, 16], 12).q).toBe(0));
 });

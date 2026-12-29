@@ -1243,6 +1243,8 @@ export default {
   2965: "Immagine salvata.",
   2966: "Impossibile creare l’immagine.",
   2967: "Condivisione non riuscita. Tieni premuta l’immagine per salvarla.",
+  3350: "Paesaggio reale",
+  3351: "Roccia, neve, bosco e ghiaccio come appaiono in inverno. Disattivalo se la mappa sembra lenta. Vale dalla prossima volta che apri una montagna.",
   3440: "Condivisione non riuscita. Riprova.",
   3441: "Avvisi neve fresca: aprendo l’app vedi quando arriva la neve",
   2968: "Creata su questo telefono. Mostra solo le discese e le risalite che hai fatto in montagna: niente velocità, niente nomi e nulla del tragitto per arrivarci.",

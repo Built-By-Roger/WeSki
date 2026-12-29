@@ -6,22 +6,30 @@ import { InstancedMesh, Sphere, DynamicDrawUsage } from 'three';
 
 export const CELL = 80, SIDE = 11, PER_CELL = 90;      // 140 trees a hectare, out to 440 m
 export const REACH = CELL * SIDE / 2;
+// no trees this close to a person or a pin: from the usual view, slanting down, nothing then stands in front of them
+export const CLEAR = 45, STEP = 10;
+// how near the edge of a run, glade or lift line a tree may stand (groundFields: 0.5 is the edge, more is inside)
+const EDGE = 0.35 * 255;
 
 const hash = (a, b, c) => { let h = Math.imul(a, 374761393) ^ Math.imul(b, 668265263) ^ Math.imul(c, 2147483629); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 
 /**
  * The trees of one square, as [x, y, height (m), a number of its own from 0 to 1], in local metres: where the canopy file
- * has trees, as closed as it says and as tall, never on a groomed run, slope outline, lift line or base area.
+ * has trees, as closed as it says and as tall. Never on a run, glade, slope outline, lift line or base area, nor on the
+ * hatching of freeride and extreme terrain: all read from the picture the ground itself is drawn from (groundFields), so
+ * nothing painted there is covered. spots: places to keep clear (CLEAR).
  */
-export function cellTrees(ci, cj, { canopy, mask, grid }) {
-  const out = [], { nx, ny, cell } = grid, across = Math.ceil(Math.sqrt(PER_CELL)), step = CELL / across;
+export function cellTrees(ci, cj, { canopy, fields, W, H }, spots = []) {
+  const out = [], { field, zc, tw, th } = fields, across = Math.ceil(Math.sqrt(PER_CELL)), step = CELL / across;
   for (let k = 0; k < PER_CELL; k++) {
     const x = (ci * CELL) + ((k % across) + hash(ci, cj, k * 4)) * step, y = (cj * CELL) + (Math.floor(k / across) + hash(ci, cj, k * 4 + 1)) * step;
     const a = Math.floor(x / canopy.cell), b = Math.floor(y / canopy.cell);
     if (a < 0 || b < 0 || a >= canopy.w || b >= canopy.h) continue;
     const o = b * canopy.w + a, r = hash(ci, cj, k * 4 + 2);
     if (canopy.cover[o] <= 60 || hash(ci, cj, k * 4 + 3) > canopy.cover[o] / 255) continue;
-    if (mask[Math.min(ny - 1, Math.round(y / cell)) * nx + Math.min(nx - 1, Math.round(x / cell))] >= 0.45) continue;
+    const f = Math.min(th - 1, Math.floor((y / H) * th)) * tw + Math.min(tw - 1, Math.floor((x / W) * tw)), zone = zc[f] & 15;
+    if (field[f * 4] > EDGE || field[f * 4 + 1] > EDGE || ((zone === 1 || zone === 2) && field[f * 4 + 2] > EDGE)) continue;
+    if (spots.some(([sx, sy]) => Math.hypot(x - sx, y - sy) < CLEAR)) continue;
     out.push([x, y, Math.min(35, Math.max(4, canopy.height[o] || 12)) * (0.7 + r * 0.45), r]);
   }
   return out;
@@ -39,16 +47,21 @@ export class NearForest {
     m.boundingSphere = new Sphere();
   }
 
-  /** Move the patch so it is centred on local (x, y); only the squares that changed are planted again. */
-  follow(x, y) {
+  /**
+   * Move the patch so it is centred on local (x, y), clear of the people and pins at `keep`; only the squares that changed
+   * are planted again (a place counts as changed when someone has moved STEP metres).
+   */
+  follow(x, y, keep = []) {
+    const spots = keep.map((p) => p.map((v) => Math.round(v / STEP) * STEP));
     const c0 = Math.round(x / CELL - SIDE / 2), r0 = Math.round(y / CELL - SIDE / 2), { instanceMatrix: M, instanceColor: K } = this.mesh;
     const mid = this.place(x, y);
     this.mesh.boundingSphere.center.copy(mid); this.mesh.boundingSphere.radius = REACH * 1.9;
     for (let j = r0; j < r0 + SIDE; j++) for (let i = c0; i < c0 + SIDE; i++) {
-      const slot = (((j % SIDE) + SIDE) % SIDE) * SIDE + (((i % SIDE) + SIDE) % SIDE), id = `${i},${j}`;
+      const slot = (((j % SIDE) + SIDE) % SIDE) * SIDE + (((i % SIDE) + SIDE) % SIDE);
+      const by = spots.filter(([sx, sy]) => sx > i * CELL - CLEAR && sx < (i + 1) * CELL + CLEAR && sy > j * CELL - CLEAR && sy < (j + 1) * CELL + CLEAR), id = `${i},${j}|${by.join(' ')}`;
       if (this.held[slot] === id) continue;
       this.held[slot] = id;
-      const at = slot * PER_CELL, trees = cellTrees(i, j, this.src);
+      const at = slot * PER_CELL, trees = cellTrees(i, j, this.src, by);
       M.array.fill(0, at * 16, (at + PER_CELL) * 16);
       trees.forEach(([tx, ty, tall, r], k) => {
         const p = this.place(tx, ty), o = (at + k) * 16, s = tall / 4.2, A = M.array;     // the cone is 4.2 units tall
