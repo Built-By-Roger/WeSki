@@ -159,10 +159,10 @@ land round it alike), `src/nearforest.js` (thick forest close by), `src/map.js` 
 | What | How it looks | Where it comes from |
 | --- | --- | --- |
 | Snow | drifts and ripples along the wind, warm in the sun, blue in the shade and in hollows, shadows behind ridges | the terrain heights: `reliefMap` works out ridges, hollows and shade once, in the background worker |
-| Rock | broken blocks and cracks with snow on the ledges, on the face itself (not smeared down it) | how steep the ground is, more where the land cover says bare rock, less where trees stand |
+| Rock | broken blocks and cracks with snow on the ledges, on the face itself (not smeared down it) | how steep the ground is: from about 30 degrees above the treeline, 37 below it; more where the land cover says bare rock, less where trees stand |
 | Forest | single tree tops from above, scattered where the cover is thin, whiter towards the treeline | `canopy.z8` inside the map, `landcover.z8` round it |
-| Trees close by | 140 a hectare within about 440 m of the view, branches in layers with snow on them | `canopy.z8`, same rules as the other trees: none on runs, slope outlines, lift lines or base areas |
-| Lakes | grey-blue ice with blown snow | water in `landcover.z8`, inside the map only where the ground is dead level, so the shore follows the heights |
+| Trees close by | 140 a hectare within about 440 m of the view, branches in layers with snow on them | `canopy.z8`; none on what the ground shows (runs, glades, lift lines, base areas, the hatching of freeride and extreme terrain), none within 45 m of a person, pin or flag |
+| Lakes | grey-blue ice with blown snow | water in `landcover.z8`, inside the map only where the ground is dead level, so the shore follows the heights, and at least 0.6 ha of it |
 | Sky and haze | deeper blue overhead; the haze starts at 9.5 km instead of 7 | nothing |
 
 Rules it keeps:
@@ -174,41 +174,41 @@ Rules it keeps:
 - **No shimmer, no visible repeat.** The patterns are three small pictures made in the worker (`patterns`, 256 pixels, the
   same on every phone). Each fades to its average before a pixel covers more than it can show. A new pattern needs the
   same: one that repeats every few pixels shows as a woven grid over the whole mountain.
-- **Cheaper on slow phones.** The two lower quality steps (`QUALITY`, `detail: 0`) leave out the finest patterns and the
-  thick forest close by. Forest and rock patterns are only read where there is forest or steep ground.
+- **Plain on slow phones.** `QUALITY` `detail`: 2 everything; 1 (step 1) without the finest patterns and the thick forest
+  close by; 0 (steps 2 and 3, battery saver) plain snow, forest and rock colours, returned before any pattern is read, with
+  the plain sky. Forest and rock patterns are only read where there is forest or steep ground.
+- **A step down that helps little is not proof that the phone is slowed by heat.** Step 1 still draws as many pixels, so a
+  phone short of pixels gains nothing from it; `measure` judges only from step 2 on (`LIGHT_STEP`).
+- **It can be switched off:** "Real landscape" in More, from the next mountain opened. The patterns are then left out of the
+  shader altogether. The same happens by itself when a phone's graphics chip refuses the shader (`shaderFailed`).
 
 Rock is still a judgement from steepness, helped by 140 m land cover: a face can be drawn where the real slope is snowed
 over, and a cliff smaller than the terrain grid (14 to 26 m) is missing. It is a picture, not hazard information.
 
 ### Measured
 
-Before is the branch this started from; both drawn in turns in one browser, 390 x 760 at 2x, best quality step. Calls and
-triangles are exact. The times are only good for comparing the two columns.
+Before / after, median of 12 turns; before is the branch this started from. Both were drawn in turns in one browser, 390 x
+760 at 2x (step 3 too, so its times compare the same number of pixels; a phone draws it at 1x). Desktop graphics chip. Calls
+and triangles are exact. The times are only good for comparing the two numbers.
 
-| Mountain, view | Draw calls before / after | Triangles before / after | Frame (ms, median) before / after |
-| --- | --- | --- | --- |
-| Jay Peak, opening view | 72 / 73 | 83,145 / 83,673 | 1.12 / 1.84 |
-| Jay Peak, mid-distance | 61 / 62 | 131,205 / 131,733 | 1.09 / 1.98 |
-| Jay Peak, close to a cliff | 38 / 40 | 100,540 / 166,408 | 0.75 / 1.16 |
-| Jay Peak, forest edge | 57 / 59 | 144,155 / 210,023 | 0.97 / 1.67 |
-| Jay Peak, 2D | 46 / 46 | 63,401 / 63,401 | 0.90 / 1.19 |
-| Vail, opening view | 114 / 115 | 249,327 / 249,855 | 1.18 / 1.57 |
-| Vail, mid-distance | 73 / 74 | 341,739 / 342,267 | 1.17 / 1.95 |
-| Vail, close to a cliff | 61 / 63 | 339,717 / 405,585 | 1.18 / 2.15 |
-| Vail, forest edge | 29 / 31 | 219,119 / 284,987 | 0.87 / 1.45 |
-| Vail, 2D | 56 / 56 | 251,015 / 251,015 | 0.95 / 1.39 |
-| Zermatt, opening view | 127 / 128 | 706,860 / 707,388 | 1.86 / 3.05 |
-| Zermatt, mid-distance | 78 / 79 | 569,404 / 569,932 | 1.21 / 1.88 |
-| Zermatt, close to a cliff | 59 / 61 | 459,264 / 525,132 | 0.88 / 1.41 |
-| Zermatt, forest edge | 77 / 79 | 490,092 / 555,960 | 1.09 / 1.90 |
-| Zermatt, 2D | 55 / 56 | 417,154 / 417,646 | 1.41 / 1.87 |
+| Mountain, view | Draw calls, step 0 | Triangles, step 0 | Frame (ms), step 0 | Frame (ms), step 3 |
+| --- | --- | --- | --- | --- |
+| Jay Peak, opening view | 72 / 73 | 83,145 / 83,673 | 0.66 / 0.87 | 0.67 / 0.63 |
+| Jay Peak, mid-distance | 61 / 62 | 131,205 / 131,733 | 0.73 / 1.15 | 0.56 / 0.62 |
+| Jay Peak, forest edge | 57 / 59 | 144,155 / 210,023 | 0.54 / 0.85 | 0.49 / 0.52 |
+| Vail, opening view | 114 / 115 | 249,327 / 249,855 | 0.94 / 1.06 | 1.01 / 1.11 |
+| Vail, mid-distance | 73 / 74 | 341,739 / 342,267 | 1.19 / 1.85 | 0.83 / 0.83 |
+| Vail, forest edge | 29 / 31 | 219,119 / 284,987 | 0.83 / 1.55 | 0.52 / 0.53 |
+| Zermatt, opening view | 127 / 128 | 706,860 / 707,388 | 1.16 / 1.55 | 1.13 / 1.21 |
+| Zermatt, mid-distance | 78 / 79 | 569,404 / 569,932 | 0.87 / 1.12 | 0.81 / 0.78 |
+| Zermatt, forest edge | 77 / 79 | 490,092 / 555,960 | 0.77 / 1.35 | 0.51 / 0.54 |
 
-On that desktop (a fast graphics chip, busy with other work) a frame takes roughly 1.3 to 1.8 times as long as before.
-They were taken just before the patterns' sharper sideways filter was removed to save time, which leaves distant forest
-seen at a low angle a little blurred.
+At step 0 a frame takes 1.1 to 1.9 times as long as before; at step 3 about the same (0.94 to 1.11 times, within what the
+measurement varies). At step 3 calls and triangles are the same as before.
 
 Shapes: one more draw call for the sky and one for the trees close by, at most 66,000 triangles (6 a tree). Opening a map: the
-worker does more (at Zermatt, on the desktop: 70 ms for the relief, about 110 ms for the three patterns). **Not tried on a
+worker does more (at Zermatt, on the desktop: 70 ms for the relief; about 110 ms for the three patterns, on the first
+mountain only). **Not tried on a
 real phone.** The ground reads more pictures per pixel than before, which a phone's graphics chip feels more than these
 numbers show: the automatic quality steps are the safety net, and a real phone must be tried before a release.
 

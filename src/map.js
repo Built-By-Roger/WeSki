@@ -2219,7 +2219,7 @@ if (uOvMode == 1) { vec4 o = texture2D(uOvRamp, vec2(clamp((vTFoot.y - uOvLo) / 
       if (now0 - (this.liftAt || 0) >= liftGap) { liftsMoved = this.animateLifts(this.t) > 0; this.liftAt = now0; }
     } else if (this.carriersShown) { this.animateLifts(this.t, true); liftsMoved = true; }
     if (now0 - (this.glowAt || 0) > 60000) this.updateGlow();
-    this.dome.visible = is3;
+    this.dome.visible = is3 && this.detail() > 0;      // it fills the whole screen; the plain ground has the plain sky
     this.dome.position.copy(this.cam3.position);
     if (is3) this.updateTrees();
     // Avatars and markers are scaled with distance so they stay readable at mountain scale.
