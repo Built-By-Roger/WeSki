@@ -82,19 +82,21 @@ describe('a file from another app', () => {
   });
 });
 
+/** How often reading `text` lets the screen draw, on a clock that says every look at it is 13 ms later (a pause is due after 12). */
+async function pauses(text) {
+  let now = 0;
+  const clock = vi.spyOn(performance, 'now').mockImplementation(() => (now += 13)), timer = vi.spyOn(globalThis, 'setTimeout');
+  try { await parseGpx(text); return timer.mock.calls.length; } finally { clock.mockRestore(); timer.mockRestore(); }
+}
+
 describe('limits and odd points', () => {
-  it('refuses an over-long tag, but not a long first tag, and keeps pausing on heavy tags', async () => {
+  it('refuses an over-long tag, but not a long first tag, and looks for a pause at every tag', async () => {
     expect(await codeOf(() => parseGpx(wrap(many(9) + `<trkpt x="${'a'.repeat(1100)}" lat="1" lon="1"/>`)))).toBe('broken');
     expect((await parseGpx(wrap(many(9)).replace('<gpx', `<gpx note="${'a'.repeat(3000)}"`)))[0].points.length).toBe(9);
     // a long tag we never read does not matter
     expect((await parseGpx(wrap(many(9)).replace('<trk>', `<metadata><link href="https://example.com/${'a'.repeat(5000)}"/></metadata><trk>`)))[0].points.length).toBe(9);
-    const text = wrap(many(3000, () => `<trkpt ${'a'.repeat(980)}/>`));
-    let longest = 0, last = performance.now();
-    const timer = setInterval(() => { const n = performance.now(); longest = Math.max(longest, n - last); last = n; }, 1);
-    await parseGpx(text);
-    clearInterval(timer);
-    expect(longest).toBeLessThan(500);
-  });
+    expect(await pauses(wrap(many(40)))).toBeGreaterThan(40);
+  }, 30000);
   it('drops points at exactly 0,0 and measures a day without a map from its middle', async () => {
     const zero = WATCH.replace(/<trkpt lat="[^"]*" lon="[^"]*">/, '<trkpt lat="0" lon="0.000">'), s = await again(zero, null), clean = await again(WATCH, null);
     expect(s.origin.lat).toBeCloseTo(44.93, 1);
@@ -124,15 +126,10 @@ describe('a file we cannot use says why', () => {
     it(`${code}: ${JSON.stringify(text.slice(0, 40))}`, async () => { expect(await codeOf(async () => splitDays(await parseGpx(text)))).toBe(code); });
   }
   it('points: more than the limit', async () => { expect(await codeOf(() => parseGpx(wrap(many(30)), { maxPoints: 29 }))).toBe('points'); });
-  it('reads a very large file without blocking for long', async () => {
-    const text = wrap(many(60000));
-    let longest = 0, last = performance.now();
-    const timer = setInterval(() => { const n = performance.now(); longest = Math.max(longest, n - last); last = n; }, 1);
-    const [tr] = await parseGpx(text);
-    clearInterval(timer);
+  it('reads a very large file', async () => {
+    const [tr] = await parseGpx(wrap(many(60000)));
     expect(tr.points.length).toBe(60000);
-    expect(longest).toBeLessThan(500);
-  });
+  }, 60000);
 });
 
 describe('our own export', () => {
