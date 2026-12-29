@@ -1082,6 +1082,7 @@ export default {
   2728: "{0} impianti aperti su {1}",
   2729: "{0} piste aperte su {1}",
   2730: "Aggiornato alle {0}, ora locale della località",
+  3380: "Letto da LiftRadar alle {0}, ora locale della montagna. Il bollettino della località non indica l’ora.",
   2731: "Nessuno stato in diretta per questa montagna",
   2732: "Non è stato possibile caricare lo stato in diretta. La località non segna niente come aperto o chiuso.",
   2733: "Questa montagna non pubblica uno stato leggibile dall’app, quindi la località non segna niente come aperto o chiuso. Controlla il tabellone impianti della località.",
