@@ -53,11 +53,22 @@ export function plainName(s) {
 // "1 • Anzère", "B1 Marienbergbahn I", "C01 • Geils"), the seats ("8er Sommerberg") and the kind of lift ("TK Follys", "TC de l'Essert", "Sesselbahn X").
 const KIND_CODES = 'tk|tc|ts|tsd|tsf|tsdb|tsdb|tph|tpf|tb|tr|tapis(?: roulant| magique| magic)?|teleski|telesiege|telecabine|telepherique|telemix|funitel|'
   + 'sesselbahn|sessellift|schlepplift|gondelbahn|kabinenbahn|kombibahn|pendelbahn|seilbahn|zauberteppich|forderband|skilift|tellerlift|'
-  + 'seggiovia|sciovia|skilift|cabinovia|funivia|ovovia|tappeto(?: mobile)?';
+  + 'seggiovia|sciovia|skilift|cabinovia|funivia|ovovia|tappeto(?: mobile)?|'
+  // French codes with the seats or the kind of drag lift, Spanish, Catalan, Czech and Slovak, Slovenian (#1028)
+  + 'tsd\\d|tsf\\d|tc\\d+|tmx|tke|tkd|telesilla|telesqui|telecabina|telecadira|tq|cinta|'
+  + 'ld|lv|vlek|lyzarsky vlek|lanova draha|lanovka|vlecnica|dvosedeznica|stirisedeznica|sestsedeznica|'
+  + 'eub|sb|sl|\\d+(?:eub|sb)|doppelschlepplift';
 const LEADING = new RegExp(`^(?:[a-z]?\\d+[a-z]?|\\d+er|(?:${KIND_CODES})(?: (?:de la|de|du|des|la|le|les))?) `);
 function prefixless(p) {
   for (let prev = null; prev !== p;) { prev = p; const t = p.replace(LEADING, ''); if (t) p = t; }
   return p;
+}
+/** A list that letters its lifts as on the resort's trail map ("A • Pralet", "F1. Västliften", "Vinkelheisen (B)", #1028). */
+const LETTER = /^\([A-Z]\d{0,2}\)\s*|^[A-Z]\d{0,2}(?:\s*[•.-]\s*|\s+)(?=\p{Lu}\p{L})|\s*\([A-Z]\d{0,2}\)$/u;
+/** Takes the letters off, only when at least three names and half of the list have one: "T-Bar" or "B Lift" on its own keeps its letter. */
+function letterless(names) {
+  const n = names.filter((x) => LETTER.test(x)).length;
+  return n >= 3 && n >= names.length / 2 ? (x) => x.replace(LETTER, '') : (x) => x;
 }
 /** Numbers written as words or Roman numerals made digits, spaces dropped: "KT-22" = "KT22", "Powderhorn II" = "Powderhorn 2". */
 const compact = (s) => s.split(' ').map((w) => NUMBER_WORDS[w] ?? ROMAN[w] ?? w).join('');
@@ -70,15 +81,36 @@ const partCore = (s) => s.replace(PART_WORDS, ' ').replace(/\s+/g, ' ').trim() |
 /** Plurals and a trailing "run", "trail" or "road" dropped: "Murphy's Glades" = "Murphy's Glade", "Upper Ferk's Run" = "Upper Ferk's". */
 const generic = (s) => s.split(' ').map((w) => (w.length > 3 ? w.replace(/s$/, '') : w)).join(' ').replace(/ (run|trail|road|rd)$/, '') || s;
 
+/** A lift's leading French article: "Les Bachassons" = "Bachassons". */
+const ARTICLE = /^(?:le|la|les) (?=[a-z]{3})/;
+
+// The lift types of our maps and of LiftRadar. A chairlift, the drag lift beside it and its carpet often share a name.
+const LIFT_TYPE = {
+  carpet: 'carpet', surface: 'drag', drag_lift: 'drag', chair: 'big', chairlift: 'big',
+  gondola: 'big', tram: 'big', cable_car: 'big', funicular: 'big', train: 'big', railway: 'big',
+};
+const TYPE_WORD = {
+  carpet: /\b(tapis|tappeto|cinta|zauberteppich|forderband|rullband)\b/,
+  drag: /\b(tk|tke|tkd|teleski|telesqui|sciovia|schlepplift|tellerlift)\b/,
+};
+/** A listed lift's type: the word in its name first ("Téléski du Plateau" is listed as a chairlift), then the list's own type. */
+const typeOf = (f) => { const p = plainName(f.name); return Object.keys(TYPE_WORD).find((k) => TYPE_WORD[k].test(p)) || LIFT_TYPE[f.type]; };
+/** False when both types are known and differ: a gondola never takes the report of a drag lift or carpet with its name. */
+const sameType = (x, f) => !LIFT_TYPE[x.kind] || !f.liftType || LIFT_TYPE[x.kind] === f.liftType;
+
 /** The ways a name is compared, strictest first. The first four differ only in spelling, word order and plurals ("Dry
  *  Creek (Lower)" = "Lower Dry Creek"); the last two join the parts the feed reports apart onto a run the map has whole,
  *  or drop a lift's kind ("Heaven's Gate Quad" = "Heaven's Gate"). */
 export const CLOSE_TIERS = 4;
 function keys(name, kind) {
-  const p0 = plainName(name), p = prefixless(p0), byWord = p.split(' ').sort().join(' ');
+  const p0 = plainName(name), bare = prefixless(p0), p = kind === 'lift' ? bare.replace(ARTICLE, '') : bare, byWord = p.split(' ').sort().join(' ');
   const core = kind === 'lift' ? liftCore(p) : partCore(p);
   return [p0, compact(p), compact(byWord), compact(generic(byWord)), compact(core), compact(generic(core))];
 }
+
+/** False when both names end in a number and it is not the same one: the loose comparisons drop it, but "Njivice 2" is not "Njivice 1". */
+const endNumber = (s) => /\d+$/.exec(compact(prefixless(plainName(s))))?.[0];
+const sameNumber = (a, b) => { const x = endNumber(a), y = endNumber(b); return !x || !y || +x === +y; };
 
 /** When several feed entries land on one map item (a run the feed reports in parts): one state for it. */
 function combine(items) {
@@ -100,9 +132,11 @@ export function matchLive(resort, status, aliases = LIVE_ALIASES) {
   const alias = aliases[resort.id] || {};
   for (const [kind, list, feed] of [['lift', resort.lifts, status.lifts], ['trail', resort.trails, status.trails]]) {
     const items = list.filter((x) => x.name && !x.hide);
+    const ours = kind === 'lift' ? letterless(items.map((x) => x.name)) : String;
+    const theirs = kind === 'lift' ? letterless(feed.map((x) => x.name)) : String;
     const tiers = [0, 1, 2, 3, 4, 5].map((i) => {
       const m = new Map();
-      for (const x of items) { const k = keys(x.name, kind)[i]; if (k) (m.get(k) || m.set(k, new Set()).get(k)).add(x.name); }
+      for (const x of items) { const k = keys(ours(x.name), kind)[i]; if (k) (m.get(k) || m.set(k, new Set()).get(k)).add(x.name); }
       return m;
     });
     // names that differ only in spelling ("Alarm Clock", "Alarm CLock") count as one
@@ -115,18 +149,27 @@ export function matchLive(resort, status, aliases = LIVE_ALIASES) {
       tierOf.set(name, Math.min(was ?? tier, tier));
       (byName.get(name) || byName.set(name, []).get(name)).push(f);
     };
-    for (const f of feed) {
+    for (const listed of feed) {
+      // only a list that gives the types (LiftRadar) is checked by type
+      const f = listed.type ? { ...listed, liftType: typeOf(listed) } : listed;
       let names = null, tier = -1;
       const named = [alias[f.name] ?? []].flat().filter((n) => items.some((x) => x.name === n));
       if (named.length) { names = named; tier = 0; }
       else {
-        const ks = keys(f.name, kind);
-        for (let i = 0; i < ks.length && !names; i++) { const hit = tiers[i].get(ks[i]); if (hit && one(hit)) { names = [...hit]; tier = i; } }
+        const ks = keys(theirs(f.name), kind);
+        const fits = (n, i) => (i < CLOSE_TIERS || kind !== 'lift' || sameNumber(ours(n), theirs(f.name))) && items.some((x) => x.name === n && sameType(x, f));
+        for (let i = 0; i < ks.length && !names; i++) {
+          const hit = [...tiers[i].get(ks[i]) || []].filter((n) => fits(n, i));
+          if (hit.length && one(hit)) { names = hit; tier = i; }
+        }
       }
       if (!names) { out.unmatched.push(f.name); continue; }
       for (const name of names) put(name, { ...f, tier }, tier);
     }
-    for (const x of list) if (byName.has(x.name) && !x.hide) out[kind].set(x.id, combine(byName.get(x.name)));
+    for (const x of items) {
+      const own = (byName.get(x.name) || []).filter((f) => sameType(x, f));
+      if (own.length) out[kind].set(x.id, combine(own));
+    }
   }
   return out;
 }
@@ -166,6 +209,8 @@ export const LIVE_ALIASES = {
   },
   'bear-mountain': { 'Chair 5': 'Midway Chair 5' },
   'snow-summit': { 'Chair 1': 'Chair 1 East-Mountain Xpress', 'Chair 2': 'Chair 2 All-Mountain Xpress' },
+  'gressoney-saint-jean': { 'WEISSMATTEN prima tratta': 'Weissmatten', 'WEISSMATTEN seconda tratta': 'Weissmatten' },
+  'oppdal-skisenter': { 'L. Barneheisen': 'Barneheis' },   // the one at Stølen (626 to 656 m), not Barneheisen at Vangslia
   'june-mountain': { Bodie: 'Bodle' },   // the map's spelling is a typo of the resort's
   'arapahoe-basin': {
     '4th Alley (West Alley)': '4th Alley', "1st Alley - David's Run": "David's Run",

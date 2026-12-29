@@ -158,7 +158,7 @@ describe('LiftRadar, for European mountains', () => {
     expect(s).toMatchObject({ id: 'hintertuxer-gletscher', source: 'liftradar', assumed: false, local: null, updatedAt: '2026-12-23T07:06:07.000Z' });
     expect(s.lifts).toHaveLength(8);
     expect(s.trails).toHaveLength(10);
-    expect(s.lifts[1]).toEqual({ name: 'Gletscherbus 1', area: 'Hintertux', state: 'open', raw: 'open', at: '2026-12-23T08:06' });
+    expect(s.lifts[1]).toEqual({ name: 'Gletscherbus 1', area: 'Hintertux', state: 'open', raw: 'open', at: '2026-12-23T08:06', type: 'gondola' });
     expect(s.lifts[0].state).toBe('closed');
     expect(s.credit).toEqual([{ name: 'LiftRadar', url: 'https://liftradar.eu/' }, { name: 'intermaps.com', url: 'https://www.intermaps.com/' }]);
   });
@@ -177,6 +177,16 @@ describe('LiftRadar, for European mountains', () => {
     expect(s.lifts).toHaveLength(16);
     expect(s.lifts[0].area).toBe('Hintertux');
     expect(s.lifts[8].area).toBe('Tux Finkenberg');
+  });
+
+  it('a list with no report in it, only names (LiftRadar fills them in from OpenStreetMap): no live status, not “0 of 8 open”', () => {
+    const d = hintertux();
+    for (const x of [...d.lifts, ...d.slopes]) x.status = 'unknown';
+    expect(normaliseLiftRadar('x', [{ key: 'at/hintertux', data: d }], LR_NOW).assumed).toBe(true);
+    d.slopes[0].status = 'closed';   // one report is enough; the rest stays “not clear”
+    const s = normaliseLiftRadar('x', [{ key: 'at/hintertux', data: d }], LR_NOW);
+    expect(s.assumed).toBe(false);
+    expect(s.lifts.every((l) => l.state === 'unknown')).toBe(true);
   });
 
   it('stale (no report for 36 hours), empty or broken: no live status', () => {
@@ -209,6 +219,8 @@ describe('LiftRadar, for European mountains', () => {
       expect(places.has(id), id).toBe(true);
       expect(Object.hasOwn(MTNPOWDER_IDS, id), id).toBe(false);
       for (const k of keys) expect(k).toMatch(/^[a-z]{2}\/[a-z0-9-]{1,60}$/);
+      // sources that close their data to automated readers, or whose rules could not be read (tools/liftradar_ids.mjs)
+      for (const k of ['fr/courchevel', 'it/chamois', 'fr/chabanon', 'it/bardonecchia']) expect(keys, id).not.toContain(k);
     }
   });
 
@@ -236,5 +248,61 @@ describe('European list names', () => {
     expect(m.lift.get(6).name).toBe('B2 Marienbergbahn II');
     expect(m.trail.get(0).state).toBe('closed');
     expect(m.unmatched).toEqual(['TK a corde du BRION']);
+  });
+});
+
+// #1028: more European lists matched. Each rule with a near miss that must stay unmatched.
+describe('European list names, more mountains (#1028)', () => {
+  const match = (ours, listed, id = 'eu') => {
+    const lifts = ours.map((x, i) => ({ id: i, ...(typeof x === 'string' ? { name: x } : { name: x[0], kind: x[1] }) }));
+    const m = matchLive({ id, lifts, trails: [] }, { id, assumed: false, trails: [], lifts: listed.map((x) => (typeof x === 'string' ? { name: x, state: 'open' } : { name: x[0], type: x[1], state: x[2] || 'open' })) });
+    return { got: Object.fromEntries([...m.lift].map(([i, x]) => [lifts[i].name, x.name])), states: [...m.lift].map(([i, x]) => [i, x.state]).sort((a, b) => a[0] - b[0]), unmatched: m.unmatched };
+  };
+
+  it('a list lettered like the trail map: the letter is dropped in front or in brackets', () => {
+    expect(match(['Pralet', 'La Cagne', 'Corbetta'], ['A • Pralet', 'D • La Cagne', 'J • Corbetta', 'B • Pikachu'])).toMatchObject({
+      got: { Pralet: 'A • Pralet', 'La Cagne': 'D • La Cagne', Corbetta: 'J • Corbetta' }, unmatched: ['B • Pikachu'],
+    });
+    expect(match(['Syterliften', 'Björnliften 1', 'Tiurheisen', 'Vinkelheisen'], ['A Syterliften', 'H1. Björnliften 1', 'C-Tiurheisen', 'Vinkelheisen (B)']).unmatched).toEqual([]);
+    // the map can be the lettered one
+    expect(match(['A - Hovdeliften', 'B - Toppliften', '(D) Paradliften'], ['Hovdeliften', 'Toppliften', 'Paradliften']).unmatched).toEqual([]);
+  });
+
+  it('near misses: one letter on its own is part of the name, and lifts with another number stay apart', () => {
+    expect(match(['B Lift', 'Summit', 'Ridge'], ['C Lift', 'Summit', 'Ridge']).unmatched).toEqual(['C Lift']);
+    expect(match(['Bar', 'Summit', 'Ridge'], ['T-Bar', 'Summit', 'Ridge']).unmatched).toEqual(['T-Bar']);
+    expect(match(['Hafjellheis 1', 'Knerten', 'Gondolen'], ['E. Hafjellheis 2', 'A. Knerten', 'L. Gondolen']).unmatched).toEqual(['E. Hafjellheis 2']);
+  });
+
+  it('type words in Spanish, Catalan, Czech, Slovenian and the French codes with seats', () => {
+    expect(match(
+      ['Telesilla Cogulla', 'Telecadira Bosc', 'Dámská', 'Vlek Hájovna', 'Njivice 1', 'TSF4 - Combettes', 'Drouvet 1', 'Harschbichl II'],
+      ['Cogulla', 'TSD Bosc', 'LD Dámská', 'Hájovna', 'Dvosedežnica Njivice 1', 'TS COMBETTES', 'TMX DROUVET 1', '6 EUB Harschbichl II'],
+    ).unmatched).toEqual([]);
+    expect(match(['Telesilla Cogulla', 'Njivice 1', 'TSF4 - Combettes'], ['Telesilla Cogulla Alta', 'Dvosedežnica Njivice 2', 'TS COMBE']).unmatched)
+      .toEqual(['Telesilla Cogulla Alta', 'Dvosedežnica Njivice 2', 'TS COMBE']);
+  });
+
+  it('a leading French article is dropped; a different first word is not', () => {
+    expect(match(['Bachassons', 'Prairie', 'Le Villarais'], ['LES BACHASSONS', 'La Prairie', 'Villarais']).unmatched).toEqual([]);
+    expect(match(['Grand Pré', 'Prairie'], ['Le Petit Pré', 'Le Pré', 'Les Prairies Hautes']).unmatched).toEqual(['Le Petit Pré', 'Le Pré', 'Les Prairies Hautes']);
+  });
+
+  it('a gondola or chairlift never takes the report of the carpet or drag lift with its name, or the other way round', () => {
+    // Font-Romeu: the chairlift is closed and the carpet runs; before, both were shown as partly open
+    expect(match([['Airelles', 'chair'], ['Airelles', 'carpet']], [['Tapis Airelles', 'carpet', 'open'], ['TSD Airelles', 'chairlift', 'closed']]).states).toEqual([[0, 'closed'], [1, 'open']]);
+    expect(match([['Tracouet', 'gondola']], [['Tapis de Tracouet', 'carpet']]).unmatched).toEqual(['Tapis de Tracouet']);
+    expect(match([['Skilift Oberdorf', 'surface']], [['Zauberteppich Oberdorf', 'carpet']]).unmatched).toEqual(['Zauberteppich Oberdorf']);
+    // the word in the name wins over the list's own type
+    expect(match([['Telecadira Puig Falcó', 'chair']], [['Telesquí Puig Falcó', 'other']]).unmatched).toEqual(['Telesquí Puig Falcó']);
+    expect(match([['Plateau', 'surface']], [['Téléski du Plateau', 'chairlift']]).unmatched).toEqual([]);
+    // a type nobody gives is not held against the match
+    expect(match([['Loffeliften', 'surface']], [['Loffeliften', 'other']]).unmatched).toEqual([]);
+  });
+
+  it('Oppdal’s “L. Barneheisen” is the lift at Stølen, not the one with the same name at Vangslia', () => {
+    const { got } = match([['Barneheisen', 'surface'], ['Barneheis', 'surface'], ['Langheisen', 'surface'], ['Kortheisen', 'surface']], [['L. Barneheisen', 'drag_lift'], ['B. Langheisen', 'drag_lift'], ['C. Kortheisen', 'drag_lift']], 'oppdal-skisenter');
+    expect(got.Barneheis).toBe('L. Barneheisen');
+    expect(got.Barneheisen).toBeUndefined();
   });
 });

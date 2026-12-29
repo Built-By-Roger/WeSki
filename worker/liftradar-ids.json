@@ -36,14 +36,30 @@
  "aprica": [
   "it/aprica"
  ],
+ "aramon-cerler": [
+  "es/cerler"
+ ],
+ "areches-beaufort": [
+  "fr/areches-beaufort"
+ ],
  "arolla": [
   "ch/arolla"
+ ],
+ "arosa-lenzerheide": [
+  "ch/lenzerheide",
+  "ch/arosa"
  ],
  "artesina": [
   "it/artesina"
  ],
+ "auron": [
+  "fr/auron"
+ ],
  "aussois": [
   "fr/aussois"
+ ],
+ "balderschwang-hochschelpen-riedberger-ho": [
+  "de/balderschwang"
  ],
  "bellwald": [
   "ch/bellwald"
@@ -54,8 +70,14 @@
  "bergeralm": [
   "at/bergeralm"
  ],
+ "bernex": [
+  "fr/bernex"
+ ],
  "biberwier-marienberg": [
   "at/biberwier-marienberg"
+ ],
+ "bila-bila": [
+  "cz/bila"
  ],
  "bjorkliden": [
   "se/bjorkliden"
@@ -63,20 +85,38 @@
  "bjorli-skisenter": [
   "no/bjorli"
  ],
+ "bjornrike": [
+  "se/bjornrike"
+ ],
  "boi-taull": [
   "es/boi-taull"
  ],
  "bonneval-sur-arc": [
   "fr/bonneval-sur-arc"
  ],
+ "borgafjallbackarna": [
+  "se/borgafjall"
+ ],
  "bormio": [
   "it/bormio"
+ ],
+ "bortelid-skisenter": [
+  "no/bortelid"
+ ],
+ "branas": [
+  "se/branas"
  ],
  "brusson": [
   "it/brusson"
  ],
+ "buchensteinwand-pillersee": [
+  "at/bergbahnen-pillersee-buchensteinwand-st-ulrich"
+ ],
  "burchen-torbel": [
   "ch/moosalp"
+ ],
+ "bydalsfjallen": [
+  "se/bydalsfjallen"
  ],
  "campiglio-dolomiti-di-brenta": [
   "it/madonna-di-campiglio",
@@ -85,8 +125,14 @@
  "carezza": [
   "it/carezza"
  ],
+ "center-lavarone": [
+  "it/lavarone"
+ ],
  "center-stara-planina": [
   "rs/stara-planina"
+ ],
+ "cerkno": [
+  "si/cerkno"
  ],
  "champorcher": [
   "it/champorcher"
@@ -96,6 +142,9 @@
  ],
  "civetta": [
   "it/civetta"
+ ],
+ "corvatsch-furtschellas": [
+  "ch/corvatsch"
  ],
  "courchevel-meribel": [
   "fr/meribel"
@@ -109,6 +158,15 @@
  "czarna-gora": [
   "pl/czarna-gora"
  ],
+ "destne-v-orlickych-horach": [
+  "cz/destne-v-orlickych-horach"
+ ],
+ "dolni-morava-sport-relax": [
+  "cz/dolni-morava"
+ ],
+ "domobianca": [
+  "it/domobianca"
+ ],
  "du-col-de-rousset": [
   "fr/col-de-rousset"
  ],
@@ -121,17 +179,32 @@
  "engelberg-titlis": [
   "ch/engelberg-titlis"
  ],
+ "espace-cambre-d-aze": [
+  "fr/cambre-d-aze"
+ ],
  "espace-diamant": [
   "fr/les-saisies",
   "fr/notre-dame-de-bellecombe",
   "fr/praz-sur-arly",
   "fr/crest-voland"
  ],
+ "espot": [
+  "es/espot"
+ ],
  "estacio-d-esqui-baqueira-beret": [
   "es/baqueira-beret"
  ],
+ "estacio-d-esqui-de-port-aine": [
+  "es/port-aine"
+ ],
  "estacio-d-esqui-i-muntanya-vallter-2000": [
   "es/vallter"
+ ],
+ "estacio-de-muntanya-vall-de-nuria": [
+  "es/vall-de-nuria"
+ ],
+ "estacion-de-esqui-y-montana-de-sierra-ne": [
+  "es/sierra-nevada"
  ],
  "fageralm": [
   "at/fageralm"
@@ -139,8 +212,20 @@
  "familienparadies-kranzberg": [
   "de/kranzberg-mittenwald"
  ],
+ "fellhorn-kanzelwand": [
+  "de/fellhorn-kanzelwand"
+ ],
+ "fendels": [
+  "at/fendels-ried-prutz"
+ ],
+ "feuerkogel": [
+  "at/feuerkogel"
+ ],
  "filzmoos-neuberg": [
   "at/filzmoos"
+ ],
+ "folgaria-sciistica-folgaria": [
+  "it/folgaria"
  ],
  "folgarida-marilleva": [
   "it/folgarida-marilleva"
@@ -151,15 +236,27 @@
  "formigueres": [
   "fr/formigueres"
  ],
+ "funasdalen": [
+  "se/funasdalsberget"
+ ],
  "galibier-thabor": [
   "fr/valmeinier",
   "fr/valloire"
+ ],
+ "gausta-skisenter": [
+  "no/gausta"
  ],
  "gautefall-skisenter": [
   "no/gautefall"
  ],
  "gerardmer": [
   "fr/gerardmer"
+ ],
+ "glencoe-mountain": [
+  "gb/glencoe-mountain"
+ ],
+ "grachen": [
+  "ch/graechen"
  ],
  "grandvalira": [
   "ad/grandvalira"
@@ -182,17 +279,41 @@
  "guzet-neige": [
   "fr/guzet"
  ],
+ "hafjell": [
+  "no/hafjell"
+ ],
+ "hassela": [
+  "se/hassela"
+ ],
+ "hemavan": [
+  "se/hemavan"
+ ],
+ "hemsedal-skisenter": [
+  "no/hemsedal"
+ ],
  "herlikovice": [
   "cz/herlikovice-bubakov"
  ],
+ "hirmentaz-les-haberes": [
+  "fr/hirmentaz-les-haberes"
+ ],
  "hochoetz-kuhtai": [
   "at/kuehtai"
+ ],
+ "hochwang": [
+  "ch/hochwang"
  ],
  "hovden-alpinsenter": [
   "no/hovden"
  ],
  "hundle-thalkirchdorf": [
   "de/huendle-thalkirchdorf"
+ ],
+ "idre-fjall": [
+  "se/idre-fjall"
+ ],
+ "idre-himmelfjall": [
+  "se/idre-himmelfjall"
  ],
  "isola-2000": [
   "fr/isola-2000"
@@ -203,6 +324,9 @@
  "jasna-low-tatras": [
   "sk/jasna"
  ],
+ "jaun-gastlosen-bergbahnen": [
+  "ch/jaun"
+ ],
  "karpacz-arena": [
   "pl/karpacz"
  ],
@@ -212,18 +336,48 @@
  "kitzski": [
   "at/kitzbuehel"
  ],
+ "klappen": [
+  "se/klappen"
+ ],
+ "klovsjo-storhogna": [
+  "se/klovsjo"
+ ],
  "kompleks-pilsko-jontek": [
   "pl/pilsko"
+ ],
+ "kongsberg": [
+  "no/skimore-kongsberg"
+ ],
+ "kralicak": [
+  "cz/kralicak"
  ],
  "kronplatz-plan-de-corones-kronplatz-plan": [
   "it/kronplatz"
  ],
+ "krvavec": [
+  "si/krvavec"
+ ],
+ "kvitfjell": [
+  "no/kvitfjell"
+ ],
+ "l-alpe-du-grand-serre": [
+  "fr/alpe-du-grand-serre"
+ ],
  "la-bresse-hohneck": [
   "fr/la-bresse-hohneck"
+ ],
+ "la-bresse-lispach": [
+  "fr/la-bresse-lispach"
  ],
  "la-clusaz": [
   "fr/la-clusaz",
   "fr/manigod"
+ ],
+ "la-feclaz": [
+  "fr/savoie-grand-revard"
+ ],
+ "la-fouly": [
+  "ch/la-fouly"
  ],
  "la-molina": [
   "es/la-molina"
@@ -240,11 +394,17 @@
  "la-thuile": [
   "it/la-thuile"
  ],
+ "lagorai": [
+  "it/lagorai"
+ ],
  "latemar-dolomites": [
   "it/obereggen"
  ],
  "laye": [
   "fr/laye"
+ ],
+ "le-chazelet": [
+  "fr/le-chazelet"
  ],
  "le-collet-d-allevard": [
   "fr/le-collet-d-allevard"
@@ -266,11 +426,17 @@
  "le-lioran": [
   "fr/le-lioran"
  ],
+ "le-revard": [
+  "fr/savoie-grand-revard"
+ ],
  "le-sauze-1400-le-super-sauze-1700": [
   "fr/le-sauze"
  ],
  "lelex": [
   "fr/monts-jura"
+ ],
+ "lermoos-grubigstein": [
+  "at/lermoos-grubigstein"
  ],
  "les-7-laux": [
   "fr/les-7-laux"
@@ -290,11 +456,17 @@
  "les-karellis": [
   "fr/les-karellis"
  ],
+ "les-marecottes": [
+  "ch/les-marecottes"
+ ],
  "les-monts-d-olmes": [
   "fr/monts-d-olmes"
  ],
  "les-orres": [
   "fr/les-orres"
+ ],
+ "les-paccots": [
+  "ch/les-paccots"
  ],
  "les-sybelles": [
   "fr/saint-sorlin-d-arves",
@@ -302,14 +474,35 @@
   "fr/la-toussuire",
   "fr/saint-colomban-des-villards"
  ],
+ "leukerbad-torrent": [
+  "ch/leukerbad-torrent"
+ ],
  "leysin": [
   "ch/leysin"
  ],
  "lindvallen": [
   "se/lindvallen-hogfjallet"
  ],
+ "lofsdalen": [
+  "se/lofsdalen"
+ ],
+ "martinske-hole-zilina-065bb4": [
+  "sk/martinky"
+ ],
+ "melchsee-frutt": [
+  "ch/melchsee-frutt"
+ ],
  "metabief-mont-d-or": [
   "fr/metabief"
+ ],
+ "mont-saxonnex": [
+  "fr/mont-saxonnex"
+ ],
+ "mont-serein": [
+  "fr/mont-serein"
+ ],
+ "montagnes-de-lans": [
+  "fr/lans-en-vercors"
  ],
  "monte-bondone": [
   "it/monte-bondone"
@@ -317,14 +510,29 @@
  "monte-pora": [
   "it/monte-pora"
  ],
+ "montgenevre": [
+  "fr/montgenevre"
+ ],
  "murren-schilthorn": [
   "ch/muerren-schilthorn"
+ ],
+ "myrkdalen": [
+  "no/myrkdalen"
  ],
  "nesfjellet-alpinsenter": [
   "no/nesfjellet"
  ],
+ "nesselwang-alpspitzbahnen": [
+  "de/alpspitze-nesselwang"
+ ],
+ "norefjell": [
+  "no/norefjell"
+ ],
  "obersaxen": [
   "ch/obersaxen-mundaun"
+ ],
+ "oppdal-skisenter": [
+  "no/oppdal"
  ],
  "orava-snow": [
   "sk/orava-snow"
@@ -335,11 +543,20 @@
  "ordino-arcalis": [
   "ad/ordino-arcalis"
  ],
+ "ovronnaz": [
+  "ch/ovronnaz"
+ ],
  "paganella-sciistica-andalo-fai-della-pag": [
   "it/paganella"
  ],
+ "pal-arinsal": [
+  "ad/pal-arinsal"
+ ],
  "pamporovo": [
   "bg/pamporovo"
+ ],
+ "pejo-3000": [
+  "it/peio"
  ],
  "pelvoux-vallouise": [
   "fr/pelvoux-vallouise"
@@ -350,14 +567,23 @@
  "pila": [
   "it/pila"
  ],
+ "pizol": [
+  "ch/pizol"
+ ],
  "planai-hochwurzen": [
   "at/schladming"
  ],
  "ponte-di-legno-passo-tonale": [
   "it/pontedilegno-tonale"
  ],
+ "postalm": [
+  "at/postalm"
+ ],
  "pra-loup-1600": [
   "fr/pra-loup"
+ ],
+ "prali": [
+  "it/prali"
  ],
  "pralognan-la-vanoise": [
   "fr/pralognan-la-vanoise"
@@ -371,17 +597,38 @@
  "radstadt-altenmarkt": [
   "at/radstadt-altenmarkt"
  ],
- "rhemes-notre-dame": [
-  "it/rhemes-notre-dame"
+ "ramundberget": [
+  "se/ramundberget"
+ ],
+ "rauland-skisenter-2": [
+  "no/rauland"
+ ],
+ "riksgransen": [
+  "se/riksgransen"
  ],
  "riserva-bianca": [
   "it/riserva-bianca"
  ],
+ "rldal-skisenter": [
+  "no/roldal"
+ ],
  "roc-d-enfer": [
   "fr/roc-d-enfer"
  ],
+ "romme-alpin": [
+  "se/romme-alpin"
+ ],
+ "rukatunturi-ruka": [
+  "fi/ruka"
+ ],
  "saas-grund": [
   "ch/saas-grund"
+ ],
+ "saint-hilaire-du-touvet": [
+  "fr/saint-hilaire-du-touvet"
+ ],
+ "saint-leger-les-melezes": [
+  "fr/saint-leger-les-melezes"
  ],
  "saint-luc-chandolin": [
   "ch/st-luc-chandolin"
@@ -407,17 +654,47 @@
  "scopello-alpe-di-mera": [
   "it/alpe-di-mera"
  ],
+ "scuol-motta-naluns": [
+  "ch/scuol"
+ ],
  "serfaus-fiss-ladis": [
   "at/serfaus-fiss-ladis"
  ],
  "serre-chevalier": [
   "fr/serre-chevalier"
  ],
+ "shuttleberg-flachauwinkl-kleinarl": [
+  "at/shuttleberg-flachauwinkl-kleinarl"
+ ],
+ "skeikampen": [
+  "no/skeikampen"
+ ],
  "skiarea-san-domenico": [
   "it/san-domenico"
  ],
+ "skiareal-benecko": [
+  "cz/benecko"
+ ],
+ "skiareal-klinovec": [
+  "cz/klinovec"
+ ],
+ "skiareal-kuncice": [
+  "cz/kuncice"
+ ],
+ "skiareal-novako": [
+  "cz/jachymov"
+ ],
+ "skiareal-plesivec": [
+  "cz/plesivec"
+ ],
  "skiareal-strazne": [
   "cz/strazne"
+ ],
+ "skiarena-fackovske-sedlo": [
+  "sk/fackovske-sedlo"
+ ],
+ "skiarena-steibis": [
+  "de/steibis"
  ],
  "skiwelt": [
   "at/skiwelt"
@@ -425,11 +702,20 @@
  "snow-space-salzburg": [
   "at/snow-space-salzburg"
  ],
+ "sogn-skisenter": [
+  "no/sogn-skisenter"
+ ],
+ "sollereck": [
+  "de/soellereck"
+ ],
  "soszow": [
   "pl/soszow"
  ],
  "st-anton-st-christoph-stuben": [
   "at/ski-arlberg"
+ ],
+ "st-johann-in-tirol": [
+  "at/st-johann-in-tirol"
  ],
  "stacja-narciarska-laskowa-kamionna": [
   "pl/laskowa-kamionna"
@@ -439,6 +725,9 @@
  ],
  "storlien": [
   "se/storlien"
+ ],
+ "stoten-i-salen": [
+  "se/stoten"
  ],
  "strandafjellet-skisenter": [
   "no/strandafjellet"
@@ -453,11 +742,20 @@
   "fr/super-besse",
   "fr/mont-dore"
  ],
+ "superbagneres": [
+  "fr/superbagneres"
+ ],
+ "sureanu": [
+  "ro/sureanu"
+ ],
  "tandadalen": [
   "se/tandadalen-hundfjallet"
  ],
  "tanndalen": [
   "se/tanndalen"
+ ],
+ "tannheim-neunerkopfle": [
+  "at/neunerkoepfle-tannheim"
  ],
  "tanvaldsky-spicak": [
   "cz/tanvaldsky-spicak"
@@ -481,8 +779,14 @@
  "trafoi": [
   "it/trafoi"
  ],
+ "trillevallen": [
+  "se/trillevallen"
+ ],
  "trysil": [
   "no/trysil"
+ ],
+ "tschiertschen": [
+  "ch/tschiertschen"
  ],
  "tyin-filefjell": [
   "no/tyin-filefjell"
@@ -500,25 +804,53 @@
  "valberg": [
   "fr/valberg"
  ],
+ "valcianska-dolina": [
+  "sk/valcianska-dolina"
+ ],
  "valfrejus": [
   "fr/valfrejus"
  ],
  "varingskollen": [
   "no/varingskollen"
  ],
+ "vassfjellet-skisenter": [
+  "no/vassfjellet"
+ ],
+ "vemdalsskalet": [
+  "se/vemdalsskalet"
+ ],
+ "vercorin": [
+  "ch/vercorin"
+ ],
+ "vicheres-bavon": [
+  "ch/vicheres-liddes"
+ ],
+ "voss-fjellheisar": [
+  "no/voss"
+ ],
  "vradal-panorama": [
   "no/vradal"
  ],
+ "yllas-akaslompolo": [
+  "fi/yllas"
+ ],
  "zacler-arrakis": [
   "cz/zacler"
+ ],
+ "zadni-telnice": [
+  "cz/telnice"
  ],
  "zauchensee-flachauwinkl": [
   "at/zauchensee-flachauwinkl"
  ],
  "zermatt": [
-  "it/breuil-cervinia"
+  "it/breuil-cervinia",
+  "ch/zermatt"
  ],
  "zieleniec": [
   "pl/zieleniec"
+ ],
+ "zuoz": [
+  "ch/zuoz"
  ]
 }

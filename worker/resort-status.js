@@ -213,11 +213,13 @@ export function normaliseLiftRadar(id, files, now = Date.now()) {
   for (const { key, data } of good) {
     const area = titleOf(key);   // always named: a linked area may be only partly covered (Méribel without Courchevel)
     const at = String(data.updated_at || data.fetched_at || '').slice(0, 16) || null;
-    for (const l of data.lifts.filter(named)) lifts.push(item(l, area, at));
+    for (const l of data.lifts.filter(named)) lifts.push({ ...item(l, area, at), type: typeof l.type === 'string' ? l.type : null });
     for (const r of (data.slopes || []).filter(named)) trails.push({ ...item(r, area, at), groomed: false });
     const src = httpsUrl(data.source);
     if (src && !credit.some((c) => c.url === src)) credit.push({ name: new URL(src).hostname.replace(/^www\./, ''), url: src });
   }
+  // a list with no report in it (names from OpenStreetMap, or a resort that has not opened): not "0 of 12 lifts open"
+  if (![...lifts, ...trails].some((x) => x.state !== 'unknown')) return noLive(id);
   return { id, source: 'liftradar', fetchedAt: new Date(now).toISOString(), updatedAt: new Date(newest).toISOString(), local: null, lifts, trails, credit, assumed: false };
 }
 
