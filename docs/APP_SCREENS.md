@@ -15,6 +15,26 @@ no saved day at that mountain: the owner's rule), More (menu) with two sub-scree
 advanced (the test mode is now "Simulated location" there, with an orange Simulation badge in the header), Map legend,
 Mountain weather (Summit/Base and Today/7 days switches, "More conditions" folds).
 
+## Ski days in and out as files (#1024)
+
+A card at the end of History imports GPX files (several at once) and exports all days; a saved day has "Export this day".
+Reading, writing and the rules are in `src/dayfiles.js`, the screens in `src/dayfilesui.js`, the browser test in
+`tests/smoke/dayfiles.mjs`. What is kept and sent: `docs/PRIVACY_DATA.md`.
+- Runs, lifts and totals of another app's file come from our own tracker (`src/tracker.js`) with the mountain's own ground
+  and lifts, so they can differ from what the other app showed. The mountain is found from the positions. A pause over 6
+  hours starts another day; points 10 to 30 seconds apart get points in between, or the tracker could not tell a lift from
+  a run; points further apart than that are not counted as travel, as on a live day.
+- Our own export carries the tracker's marks (run, lift) in GPX's place for extras, so it gives the same totals on another
+  phone. Saved directions and the group are not in the file. Exports are cut into files of 40 MB at most.
+- A day is not added again when its id is saved already, or when saved days together cover at least half of its
+  time. A longer file of a day already saved from a shorter one is refused with a message: an import never writes over a
+  saved day.
+- The file picker names the types it accepts, so an iPhone does not offer the camera or photos.
+- A day away from every map is saved with `origin` (where its metres are counted from) and listed in the History of every
+  mountain, without a replay. Its heights are the file's own and it knows no lifts, so its totals are rougher.
+- A file is saved through the phone's share sheet, on a computer as a download, in the Android app through our own small
+  plugin (`ios-beta/ShareFilePlugin.java`). Not tried on a real phone.
+
 ## Start screen and globe
 
 Start screen (owner's mock-up, 2026-11-17; title and pull-up from 2026-11-23, #83): no logo picture, "SkiWithMe" in
@@ -130,12 +150,28 @@ the terms say so. Pocket mode (website only) stays on top of it. Not tried on a 
 
 The group screen's main button is "Invite your crew" (`share-code` in `src/main.js`, `src/invite.js`). Right after
 someone creates a group there, the screen also says "Your group is ready. Invite your crew…" until they share it. The
-message is "Ski with me on SkiWithMe — join my group with code <CODE>: <site>" (the live address in the phone apps,
+message is "Ski with me on SkiWithMe — join my group with code <CODE>: <site>/join#<CODE>" (the live address in the phone apps,
 set by `ios-beta/prepare.mjs`). It opens the share sheet where the browser has one (`navigator.share`: iPhone Safari and,
 we expect, the iPhone app's web view); else it is copied with the toast "Invite copied."; else the code is shown. The
-Android app's web view has no share sheet, so there it is copied (a native share plugin would add one). There is no
-link that joins a group by itself: the friend opens the site or app and types the code. Nothing is sent to our server.
-Not tried on a real phone.
+Android app's web view has no share sheet, so there it is copied (a native share plugin would add one). Nothing is
+sent to our server. Not tried on a real phone.
+
+### The invite link (#1027)
+
+`<site>/join#<CODE>` (`src/joinlink.js`) opens the site on the "Join a group" box with the code filled in. It never joins
+by itself: a first visit goes through the terms, then the box, and the year-of-birth question comes when "Join Group" is
+tapped, as with a typed code.
+- **Why "#":** the code gives access to live locations. A browser never sends what follows "#", so the link puts it in no
+  server log, link preview or referrer. It is taken out of the address bar and the history at once, and kept in the tab's
+  own storage only until the box is shown.
+- **Already in a group:** the box says so and asks; the old group is left only after the new one is found and has room.
+- **A child in a parent's family group:** the link is refused in the browser where the child joined. Another browser, or the
+  website when the child joined in the app, cannot tell: the year-of-birth question guards there, as with a typed code. A family group's own code works as when typed: the
+  person waits until the parent lets them in. The child code (`?child=`) is a different code and is not accepted here.
+- **Ended group, wrong or incomplete code:** the box says so. Tries count towards the same hourly limit as typed codes.
+- **Phone apps:** the link opens the website, also where the app is installed; the box says how to get the app and to enter
+  the code there. Opening the app itself needs the owners' accounts: "Invite links that open the apps" in
+  `docs/STORE_RELEASE.md`.
 
 ## Badges, comparing with friends, picture of the day (2026-12-28, issue #1015)
 

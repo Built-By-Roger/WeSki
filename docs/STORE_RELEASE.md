@@ -14,7 +14,7 @@ Cloudflare secrets, and into the stores' own review-notes boxes.
 | | iPhone | Android |
 | --- | --- | --- |
 | App builds on every published release | yes, to TestFlight | yes, a test file; the Play Store file once the upload key exists |
-| Version for the next build | 1.2.3 (`CFBundleShortVersionString` in `ios-beta/configure.py`) | 1.2.3 (`VERSION_NAME` in `ios-beta/configure_android.py`) |
+| Version of a build | the release tag's number: `v1.4.0` gives 1.4.0 | the same |
 | Buying passes | Apple in-app purchases (not yet tried on a real iPhone) | Google Play billing, built 2026-12-01 (not yet tried on a real phone; needs step 7 below) |
 | Restore purchases, manage subscription | yes | yes |
 | Delete my account in the app | yes | yes (same screen) |
@@ -23,13 +23,28 @@ Cloudflare secrets, and into the stores' own review-notes boxes.
 
 ## Version numbers
 
-Both apps are set to 1.2.3. Before publishing a release, check whether Apple has approved the current version.
-Once Apple closes that version, even a new build number cannot get another upload into TestFlight. This happened
-on [the v1.2.3 run](https://github.com/Built-By-Roger/WeSki/actions/runs/50413490323), which still packaged 1.2.2.
+Both apps take their version from the release tag (#1029): the release `v1.4.0` builds version 1.4.0 of each. There is no
+number to edit, except on an urgent fix branched from `v.1.3.0` (below). The build numbers go up by themselves.
 
-Raise `CFBundleShortVersionString` in `ios-beta/configure.py` and `VERSION_NAME` in `ios-beta/configure_android.py`
-together in a pull request. After merging, run **iPhone beta** on `main` for a fresh TestFlight build. Rerunning the
-failed job uses the old version. The workflows increase the build numbers automatically. Release tags are separate.
+- **A hand run on `main`** (or on another branch) has no tag of its own and uses the highest version among the tags. The older tag
+  `v.1.3.0` counts as 1.3.0.
+- **Apple closes a version once it is approved.** After that not even a new build number gets another upload of it into
+  TestFlight ([the v1.2.3 run](https://github.com/Built-By-Roger/WeSki/actions/runs/50413490323) failed that way: it still
+  packaged 1.2.2). So once Apple has approved the newest release's version, a hand run of **iPhone beta** on `main` builds but its
+  upload is refused: publish the next release, with a higher number, to get a new build to testers. Rerunning a failed
+  job keeps the same version.
+- **A mistyped tag** stops both builds before they start ("Version numbers" in `docs/DEVELOPMENT_PROCESS.md`).
+- The apps of release `v.1.3.0` were built as 1.2.3, before this rule. The first release after it must be higher than 1.3.0.
+- **An urgent fix branched from `v.1.3.0`** still uses the old rules. Bring the change of #1029 into that branch first, or its
+  apps are built as 1.2.3 and a mistyped tag is not refused.
+
+## The Mac that builds the iPhone app
+
+A release builds on GitHub's `xcode-27` Mac, which has the iOS 27 SDK. When none is free, a run by hand can choose `macos-26`
+instead (#1048; steps under "Publishing a release" in `docs/DEVELOPMENT_PROCESS.md`). **From April 2027 Apple only accepts uploads
+built with the iOS 27 SDK (#453)**, so from then on `macos-26` is no use for TestFlight or the App Store, unless GitHub has put
+that SDK on it by then: the step "Launch on iPhone Simulator" prints the Xcode version. The larger Macs (`-large`, `-xlarge`)
+cost money and are not offered.
 
 ## What's New text (both stores)
 
@@ -365,6 +380,33 @@ Purchases: the SkiWithMe Pass (Day, Week, Season, Crew Season) is sold with In-A
    Variables) `PLAY_RELEASE_STATUS` = `completed` so releases go out without the extra tap. Remove the secret to stop.
 9. **Production:** create the release from the tested file and send it for review. A new account's first review usually
    takes several days.
+
+## Invite links that open the apps (#1027, not built)
+
+An invite link (`https://skiwithme.builtbyroger.app/join#<CODE>`) opens the website today, also on a phone with the app.
+For the installed app to open instead, Apple and Google each read a file on our site that names the app. Those files need
+values only the owners can read, so do this first:
+
+1. **Apple Team ID:** developer.apple.com → Account → Membership details → Team ID (10 characters; not a secret).
+2. **Apple, the app's id:** Certificates, Identifiers & Profiles → Identifiers → `app.builtbyroger.skiwithme` → tick
+   **Associated Domains** → Save. Then Profiles → the app's App Store profile → Edit → Save → download it, and replace the
+   profile that the iPhone build uses (the same GitHub secret in the `production` environment as before).
+3. **Google's signing fingerprint:** Play Console → SkiWithMe → the app signing page → "App signing key certificate" → copy
+   the **SHA-256** fingerprint (not a secret; not the upload key's).
+4. Put the Team ID and the fingerprint in a GitHub issue, and say that step 2 is done.
+
+Then a session builds the rest:
+- `/.well-known/apple-app-site-association` (served as `application/json`, no redirect; app id `<Team ID>.app.builtbyroger.skiwithme`,
+  only the path `/join`) and `/.well-known/assetlinks.json` (package `app.builtbyroger.skiwithme` with the fingerprint).
+  Today both addresses answer with the app's own page.
+- `com.apple.developer.associated-domains` = `applinks:skiwithme.builtbyroger.app` in `ios-beta/configure.py` (the signing
+  step drops it while the profile lacks it), and an `autoVerify` intent filter for `https`, that host and `/join` in
+  `ios-beta/configure_android.py`.
+- The app reading the link it was opened with: `ios-beta/` has no plugin for that yet (`@capacitor/app`, its `appUrlOpen`
+  event and `getLaunchUrl`), handing the code to the same join box, also while the app is already open. The app
+  must refuse a link to another group on a child's phone in a parent's group, as the website does (`startJoinAsk` in
+  `src/main.js`): on such a phone the app, not the browser, knows about the family group.
+- A try on a real iPhone and Android phone, from Messages and from a chat app.
 
 ## Not done yet (2026-12-01)
 
