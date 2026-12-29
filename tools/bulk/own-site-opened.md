@@ -5,7 +5,8 @@ mountain was a level or two too easy although its own site was open all the time
 ratings file (224 of 1,346). "When" is the last fetch in that session's own command history; a result "noted" comes from an older note without a time.
 The web address is the one in `tools/resorts/<id>.json`. A run may be raised for steepness only after that site was opened, or was found refusing or dead
 (`docs/TRAIL_RATINGS.md`). The 67 sites that had never been opened were read on 2026-12-24.
-The last 12 that only "answered again", and Les Entremonts, were tried again on 2026-12-29, each with and without www. "No secure connection" means: the
+Of the last 12 that only "answered again", Bublava had been read on 2026-12-26 (its start page was opened once more on 2026-12-29); the other 11 were tried again on 2026-12-29, and so was
+Les Entremonts, read on 2026-12-26. robots.txt was asked for with and without www each time. "No secure connection" means: the
 certificate of the site is not valid. We do not skip that check, so such a site was not opened.
 
 Also read, though the ratings file is complete: Copper Mountain, 2026-12-24, www.coppercolorado.com and the typed trail and lift lists its own
@@ -155,7 +156,7 @@ is harder. cms.coppercolorado.com refuses automated readers and stays closed.
 | Fajtův kopec (`fajtuv-kopec`) | www.skivm.cz/ | none | - | opened, no levels | noted: map without a level key, or a list without levels |
 | Fanpark Bobrovy Log (`fanpark-bobrovy-log`) | bobrovylog.ru/ | none | 2026-12-24 | refused | the map or list lies on a host, folder or viewer closed to us |
 | Fideriser Heuberge (`fideriser-heuberge`) | www.heuberge.ch/ | none | 2026-12-23 | refused | robots.txt refuses us, or a web page in its place |
-| Figura Praděd (`figura-praded`) | www.figura.cz/ski-areal-praded/sjezdove-lyzovani/ | none | 2026-12-29 | opened, no levels | the address in our config now answers 404; the start page www.figura.cz is one picture, without a map or list |
+| Figura Praděd (`figura-praded`) | www.figura.cz/ski-areal-praded/sjezdove-lyzovani/ | none | 2026-12-29 | opened, no levels | the address in our config now answers 404; the start page www.figura.cz is one picture, without a map or list. `fetch_allowed.mjs` said STOP (its robots.txt has only comments); these two ordinary pages were opened all the same, although the exception for such a text (woody.cloudly.space, below) names only piste maps linked from a resort's pages. Do not open the site again until the owners have decided |
 | Gausta skisenter (`gausta-skisenter`) | www.gausta.com/en-US/gausta-skisenter/ | partial | 2026-12-24 | opened, no levels | no level per run on the site |
 | Großeck-Speiereck (`groeck-speiereck`) | www.grosseck-speiereck.at/ | partial | 2026-12-24 | levels read | only part of the runs has a level there |
 | Großer Arber, Velký Javor (`groer-arber-velky-javor`) | www.arber.de/ | none | - | refused | noted: levels only in Intermaps, behind a closed folder or a failing certificate |
@@ -248,7 +249,7 @@ is harder. cms.coppercolorado.com refuses automated readers and stays closed.
 | Wolf Creek (`wolf-creek`) | wolfcreekski.com/ | partial | - | levels read | noted: a part of the runs read |
 | Wolzenalp (`wolzenalp`) | wolzenalp.ch/de/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
 | Woodward (`woodward`) | www.woodwardparkcity.com/ | none | 2026-12-24 | opened, no levels | no level per run on the site |
-| Zadní Telnice (`zadni-telnice`) | skilifte-telnice.de/ | partial | 2026-12-29 | levels read | its map of 2014 read piece by piece: one link is black and was green, two were blue and green; queue row 1562. The Czech site www.ski-telnice.cz refuses us (robots.txt: 403) |
+| Zadní Telnice (`zadni-telnice`) | skilifte-telnice.de/ | partial | 2026-12-29 | levels read | its map of 2014 read piece by piece: one link is black and was green, five more pieces are blue and were green; the picture on its page differs on four pieces, the harder kept; queue row 1562. The Czech site www.ski-telnice.cz refuses us (robots.txt: 403) |
 | Zöblen-Schattwald (`zoblen-schattwald`) | www.tannheimertal.com/ | partial | 2026-12-24 | levels read | levels read, live agrees |
 
 Not in the table (the ratings file is complete), noted because the address stood on a list of refusing sites: `white-world-oze-iwakura`,

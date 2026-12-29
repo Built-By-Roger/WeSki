@@ -1420,7 +1420,7 @@ Ratings, joins, lifts, missing and doubled runs and two-way lifts, each against 
 | 22 | Schweitzer Mountain (`schweitzer-mountain`) | 95 | 10 | 2026-12-25: no level wrong; Stella's ride time; no patrol number found |
 | 23 | Alyeska (`alyeska`) | 92 | 7 | 2026-12-25: no level wrong; the tram also rides down; patrol number |
 | 24 | Grand Targhee (`grand-targhee`) | 94 | 6 | 2026-12-25: no level wrong; three ride times; patrol number |
-| 25 | Lutsen Mountains (`lutsen-mountains`) | 90 | 7 | in part, 2026-12-29: no run easier than on today's list (87 entries), five harder and kept; three listed runs and two lifts are not on ours (rows 797, 1563); no patrol number found. Joins and trips not run again since 2026-12-22 |
+| 25 | Lutsen Mountains (`lutsen-mountains`) | 90 | 7 | in part, 2026-12-29: no run easier than on today's list (87 entries), five harder and kept; two listed runs and two lifts are not on ours, and Timberjack is drawn only as a terrain park, not as a run (rows 797, 1563); no patrol number found. Joins and trips not run again since 2026-12-22 |
 | 26 | Whitewater (`whitewater`) | 96 | 5 | 2026-12-25: nothing to change; no patrol number on the page |
 | 27 | 49° North Mountain (`49-north-mountain`) | 89 | 7 | 2026-12-25: no level wrong; four names, seven ride times, patrol number |
 | 28 | Marmot Basin (`marmot-basin`) | 91 | 6 | 2026-12-25: no level wrong; High Trail named; the Magic Carpet is open (row 966) |
