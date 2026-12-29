@@ -201,13 +201,6 @@ export function createDayFiles(ctx) {
         tag.className = 'tag imported'; tag.textContent = 'Imported';   // put into the app's language by the page watcher
         at(el).append(' ', tag);
       };
-      // locked cards carry no id: they are the days without an open card, in the same order
-      const open = new Set([...root.querySelectorAll('.day-card[data-id]')].map((el) => el.dataset.id)), locked = (days || []).filter((s) => !open.has(s.id));
-      root.querySelectorAll('.day-card.locked').forEach((el, i) => {
-        const s = locked[i];
-        if (s?.origin) el.querySelector('.s').textContent = s.place || t('Another mountain');
-        if (s?.imported) mark(el);
-      });
       const ids = new Set((days || []).filter((s) => s.imported).map((s) => s.id));
       if (!ids.size) return;
       for (const el of root.querySelectorAll('.day-card[data-id], .mrow.day[data-id]')) if (ids.has(el.dataset.id)) mark(el);
