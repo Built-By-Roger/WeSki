@@ -38,6 +38,7 @@ import { GroupClient, createGroup, createFamilyGroup, childCode } from './group.
 import { qrSvg } from './qr.js';
 import { FAMILY_NOTICE, FAMILY_NOTICE_V } from './familynotice.js';
 import { sessions, kv, prefs, persist } from './store.js';
+import { createDayFiles } from './dayfilesui.js';
 import { loadWeather, describeCode, hourIndex, skiNotes } from './weather.js';
 import { COMING_SOON } from './resorts.js';
 import { Clouds } from './clouds.js';
@@ -254,6 +255,12 @@ function saveStartFilters() {
   if (JSON.stringify(prefs.get('startFilters', null)) !== JSON.stringify(v)) prefs.set('startFilters', v);
 }
 const placeById = (id) => PLACES.find((r) => r.id === id);
+// Ski days in from other apps and out as files (#1024)
+const dayFiles = createDayFiles({
+  sessions, places: () => PLACES, here: () => (S.place && S.resort && S.geo ? { id: S.place.id, geo: S.geo, resort: S.resort } : null), inApp: inPhoneApp(),
+  saved: () => { S.allDays = null; loadHistory(); }, redraw: () => { if (S.sheet === 'history' || S.sheet === 'session') renderSheet(); },
+  toast: (m) => toast(m, 5000), modal: (html) => showModal(/* safe: made in src/dayfilesui.js */ html), closeModal: () => hideModal(), fmtDate: (x) => fmtDay(x),
+});
 /** Settings that belong to one mountain (closures, saved routes, tracks...) are stored per resort. */
 const pkey = (k) => `${k}:${S.place.id}`;
 const resortOf = (session) => session.resort || 'jay-peak'; // sessions saved before multi-resort were all Jay Peak
@@ -850,17 +857,19 @@ async function renderDayList(q) {
     try { S.allDays = (await sessions.list()).filter((s) => !s.active); } catch { S.allDays = []; }
     if (!S.histOnly) return;
   }
-  const name = (s) => placeById(resortOf(s))?.name || resortOf(s);
+  const name = (s) => placeById(resortOf(s))?.name || (s.origin ? s.place || t('Another mountain') : resortOf(s));
   const days = S.allDays.filter((s) => !q || name(s).toLowerCase().includes(q));
   $('#resort-list').innerHTML = days.length
     ? days.map((s) => `<button class="mrow day${dayOpen(s, acct.hasPass()) ? '' : ' locked'}" data-act="${dayOpen(s, acct.hasPass()) ? 'start-day' : 'day-locked'}" data-id="${esc(s.id)}" data-r="${esc(resortOf(s))}">${thumbPic(placeById(resortOf(s)) || { id: resortOf(s), name: name(s), region: '' })}<span class="grow"><span class="nm"><b>${esc(name(s))}</b></span><small>${fmtDate(s.start)} · ${s.kind === 'group' ? 'Group' : 'Solo'}</small>${dayOpen(s, acct.hasPass()) ? `<small>${+s.stats.runCount} run${s.stats.runCount === 1 ? '' : 's'} · ${fmtVert(s.stats.vert)} · top ${fmtSpeed(s.stats.topSpeed)} ${speedUnit()}</small>` : `<small class="locked-note">${t('Locked: unlock your ski days with a pass')}</small>`}</span><i>${dayOpen(s, acct.hasPass()) ? '›' : ICON.lock}</i></button>`).join('')
     : `<p class="start-empty">${S.allDays.length ? 'No saved day matches that search.' : 'No saved ski days yet. Start tracking on a mountain and your days will be listed here.'}</p>`;
+  dayFiles.markList($('#resort-list'), days);
   if (globe && !$('#start').classList.contains('focus') && !$('#start-panel').classList.contains('hidden')) requestAnimationFrame(() => layoutGlobe(true));
 }
 
 /** Open a saved day from the home screen: fly into its mountain and show that day. */
 async function openDay(rid, sid) {
   const r = placeById(rid);
+  if (S.allDays?.find((s) => s.id === sid)?.origin) { toast(t('There is no map for this day. Open any mountain and look in its History.'), 5000); return; }
   if (!r?.available || !globe) { toast('That mountain\'s map is not available.'); return; }
   hideStartPanel();
   $('#start').classList.add('focus');
@@ -1846,7 +1855,7 @@ function showTracks() {
   if (S.crumbRec) lists.push(S.crumbRec.points);
   if (S.crumbScope === 'all') {
     lists.push(...(S.tracksSaved || []));
-    for (const s of S.history || []) lists.push(s.points);
+    for (const s of S.history || []) if (!s.origin) lists.push(s.points);
   }
   S.map.setBreadcrumbs(lists);
 }
@@ -2646,6 +2655,7 @@ function renderSheet() {
     paintRadar({ place: S.place, places: PLACES, imperial: imp(), coldIn: radarCold, clock: radarClock, force: S.radarForce });
     S.radarForce = false;
   }
+  if (S.sheet === 'history') dayFiles.markList(body, S.history);
   const pv = $('#av-preview');
   if (pv) {
     const flat = () => { pv.innerHTML = avatarSvg(S.profile.avatar.split('~')[0], S.profile.color); };
@@ -2894,7 +2904,7 @@ function sheetHistory() {
   if (!S.historyLoaded) { loadHistory(); return ['Your ski days', '<p class="sub">Loading…</p>']; }
   const loose = prefs.get(pkey('routes'), []);
   const looseHtml = loose.length ? `<div class="card"><h3>Recent directions</h3>${loose.slice().reverse().map((r, k) => routeRow(r, 'loose', loose.length - 1 - k)).join('')}</div>` : '';
-  const elsewhere = S.historyElsewhere ? `<p class="note">${+S.historyElsewhere} saved day${S.historyElsewhere > 1 ? 's' : ''} at other resorts: open that resort to see ${S.historyElsewhere > 1 ? 'them' : 'it'}.</p>` : '';
+  const elsewhere = /* safe: made in src/dayfilesui.js */ dayFiles.card(list.length + S.historyElsewhere > 0) + (S.historyElsewhere ? `<p class="note">${+S.historyElsewhere} saved day${S.historyElsewhere > 1 ? 's' : ''} at other resorts: open that resort to see ${S.historyElsewhere > 1 ? 'them' : 'it'}.</p>` : '');
   // The welcome screen, with its own Start tracking button, only shows before the first saved day at this mountain.
   if (!list.length) {
     return ['Your ski days', `<div class="empty">${FIRST_DAY}<h3>Your first ski day<br>starts here</h3><p>Finish a tracking session to save your runs and replay them.</p>
@@ -2914,7 +2924,7 @@ async function loadHistory() {
   // History, replay and tracks are per mountain: a recording only makes sense on the map it was made on.
   let all = [];
   try { all = (await sessions.list()).filter((s) => !s.active); } catch { /* storage unavailable */ }
-  S.history = all.filter((s) => resortOf(s) === S.place.id);
+  S.history = all.filter((s) => resortOf(s) === S.place.id || s.origin);   // origin: an imported day at a mountain we have no map of, listed everywhere
   S.historyElsewhere = all.length - S.history.length;
   showTracks();
   S.historyLoaded = true;
@@ -2942,11 +2952,12 @@ function sheetSession(id) {
   const routes = (s.routes || []).map((r, i) => routeRow(r, s.id, i)).join('');
   return [`${fmtDate(s.start)} · ${s.kind === 'group' ? 'Group' : 'Solo'}`, `
     ${feedbackCard(s)}
-    <button class="btn" data-act="replay" data-id="${esc(s.id)}" ${s.points.length < 2 ? 'disabled' : ''}>▶ Replay on map</button>
+    <button class="btn" data-act="replay" data-id="${esc(s.id)}" ${s.points.length < 2 || s.origin ? 'disabled' : ''}>▶ Replay on map</button>
     ${statGrid(s.stats, false)}
     ${liftLines(s)}
     <div class="card"><h3>Runs</h3>${runs || '<p class="sub">No complete runs in this session.</p>'}</div>
     ${routes ? `<div class="card"><h3>Routes</h3>${routes}</div>` : ''}
+    ${/* safe: made in src/dayfilesui.js */ dayFiles.exportButton(s.id)}
     <button class="btn alt" data-act="tab" data-tab="history">Back to history</button>
     <button class="btn danger" data-act="delete-session" data-id="${esc(s.id)}">Delete session</button>`];
 }
@@ -2955,6 +2966,7 @@ const skiDayOf = (s) => new Date(s.start).toLocaleDateString('en-CA');
 
 /** "How was it?" on a saved day: optional, asked once per mountain and day, sent without identity, place or time of day. */
 function feedbackCard(s) {
+  if (s.imported) return /* safe: made in src/dayfilesui.js */ dayFiles.note(s);
   if (s.sim || Date.now() - s.start > (FEEDBACK_MAX_AGE_DAYS - 2) * 864e5 || feedbackAsked(prefs, resortOf(s), skiDayOf(s))) return '';
   const f = S.fb?.id === s.id ? S.fb : (S.fb = { id: s.id, rating: 0, tags: [] });
   const rate = [1, 2, 3, 4, 5].map((n) => `<button data-act="fb-rate" data-v="${n}" aria-pressed="${f.rating === n}" aria-label="${f.rating === n ? t('Rated {0} of 5', n) : t('Rate {0} of 5', n)}" class="${f.rating === n ? 'on' : ''}">${n}</button>`).join('');
@@ -3355,7 +3367,7 @@ async function flushContrib() {
   try { all = await sessions.list(); } catch { return; }
   const byDay = new Map();
   for (const s of all) {
-    if (s.active || resortOf(s) !== S.place.id || s.start < since || !s.points?.length) continue;
+    if (s.active || s.imported || resortOf(s) !== S.place.id || s.start < since || !s.points?.length) continue;   // imported days are never sent
     const day = new Date(s.start).toLocaleDateString('en-CA');
     if (day >= today || done.has(`${S.place.id}:${day}`)) continue;
     (byDay.get(day) || byDay.set(day, []).get(day)).push(s);
@@ -3740,6 +3752,7 @@ const hourLabelFull = (iso) => { const h = +iso.slice(11, 13); return `${h % 12 
 
 // ---------- playback
 function startReplay(s, runIdx) {
+  if (s.origin) { toast(t('There is no map of this mountain here, so the day has no replay.')); return; }
   let pts = s.points;
   if (runIdx != null) { const r = s.stats.runs[runIdx]; pts = s.points.slice(r.i0, r.i1 + 1); }
   if (pts.length < 2) return;
@@ -3988,6 +4001,7 @@ async function onClick(e) {
   if (!b) return;
   const act = b.dataset.act, d = b.dataset;
   S.navFromSheet = !!b.closest('#sheet-body');
+  if (dayFiles.act(act, d)) return;
   if (act.startsWith('fc-')) { fcUi?.onClick(b); return; }
   // a child joining with the parent's code needs no age question: the parent agreed for them (#534)
   const kidJoin = (act === 'join-group' && childCode($('#f-code')?.value)) || (act === 'start-join-go' && childCode($('#f-join')?.value));

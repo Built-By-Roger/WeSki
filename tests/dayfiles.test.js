@@ -1,0 +1,142 @@
+// Ski days from other apps' GPX files and our own exports (#1024, src/dayfiles.js). tests/fixtures/days/watch.gpx is a made-up
+// day at Jay Peak in the shape a watch exports (a point every 5 s, a heart rate per point): two laps of a lift and a run.
+import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { loadResort } from './helpers.js';
+import { pointAlong, lineLength } from '../src/geo.js';
+import { Tracker, computeStats } from '../src/tracker.js';
+import { GPX_HEAD, GPX_TAIL, alreadySaved, daySession, dayTrack, flatGeo, nearPlaces, parseGpx, shareInside, splitDays } from '../src/dayfiles.js';
+
+const { resort, geo } = loadResort(), map = { id: 'jay-peak', geo, lifts: resort.lifts };
+const PLACES = JSON.parse(readFileSync('public/data/index.json', 'utf8')).map((r) => ({ ...r, available: true }));
+const WATCH = readFileSync('tests/fixtures/days/watch.gpx', 'utf8');
+const T0 = Date.UTC(2026, 11, 20, 15, 0, 0);
+const wrap = (inner) => `<?xml version="1.0"?><gpx version="1.1"><trk><name>x</name><trkseg>${inner}</trkseg></trk></gpx>`;
+const pt = (i, extra = '') => `<trkpt lat="${44.9 + i * 1e-4}" lon="-72.5"><ele>${900 - i}</ele><time>${new Date(T0 + i * 5000).toISOString()}</time>${extra}</trkpt>`;
+const many = (n, f = pt) => Array.from({ length: n }, (_, i) => f(i)).join('');
+const codeOf = (p) => Promise.resolve().then(p).then(() => 'none', (e) => e.code || String(e));
+
+/** A day recorded by our own tracker: `laps` of a lift and a run at one fix a second, with the barometer's heights. */
+function recorded(laps = 2, start = T0) {
+  const tr = new Tracker(geo, resort.lifts), lift = resort.lifts[1].pts, run = resort.trails[3].pts;
+  let t = start;
+  const go = (pts, speed) => { for (let d = 0, L = lineLength(pts); d < L; d += speed) { const [x, y] = pointAlong(pts, d), [lat, lon] = geo.toLatLon(x, y); tr.add({ lat, lon, acc: 5, alt: NaN, z: geo.elev(x, y) + 3 * Math.sin(t / 9e4), steady: true, t }); t += 1000; } };
+  for (let i = 0; i < laps; i++) { go(lift, 5); go(run, 11); t += 120e3; }
+  return { id: `s${start}`, resort: 'jay-peak', kind: 'group', group: 'ABC234', start, end: t, sim: false, active: false, routes: [], points: tr.points, stats: computeStats(tr.points) };
+}
+const again = async (text, m = map) => daySession(splitDays(await parseGpx(text))[0], m);
+const file = (...tracks) => GPX_HEAD + tracks.join('') + GPX_TAIL;
+
+describe('a file from another app', () => {
+  it('becomes a day with runs, lifts and stats from our own tracker', async () => {
+    const [day, ...more] = splitDays(await parseGpx(WATCH));
+    expect(more).toEqual([]);
+    expect(nearPlaces(day.points, PLACES)[0]).toBe('jay-peak');
+    expect(shareInside(day.points, geo)).toBeGreaterThan(0.99);
+    const s = await daySession(day, map);
+    expect(s).toMatchObject({ resort: 'jay-peak', imported: true, active: false, sim: false, id: `i${s.start}` });
+    expect(s.stats.liftCount).toBe(2);
+    expect(s.stats.runCount).toBe(2);
+    expect(s.stats.vert).toBeGreaterThan(2 * 400);
+    expect(s.stats.vert).toBeLessThan(2 * 500);
+  });
+  it('is still understood with a point only every 20 seconds', async () => {
+    let i = 0;
+    const sparse = WATCH.replace(/<trkpt[\s\S]*?<\/trkpt>/g, (m) => (i++ % 4 ? '' : m));
+    const s = await again(sparse);
+    expect(s.stats.liftCount).toBe(2);
+    expect(s.stats.runCount).toBe(2);
+  });
+  it('is cut into days at a long pause, and one track per run stays one day', async () => {
+    const at = (h) => many(6, (i) => pt(i).replace(/<time>.*<\/time>/, `<time>${new Date(T0 + h * 3600e3 + i * 5000).toISOString()}</time>`));
+    const trk = (h) => `<trk><trkseg>${at(h)}</trkseg></trk>`;
+    const days = splitDays(await parseGpx(`<gpx>${trk(24)}${trk(0)}${trk(1)}${trk(1)}</gpx>`));
+    expect(days.map((d) => d.points.length)).toEqual([12, 6]);
+    expect(days[0].points[0].t).toBe(T0);
+  });
+  it('reads times without a zone as UTC, prefixes, quotes and a name with symbols as plain text', async () => {
+    const [tr] = await parseGpx(`<g:gpx xmlns:g="x" note="a > b"><!-- <trk> --><g:trk><g:name><![CDATA[<img src=x onerror=alert(1)>]]> &amp; &#x41;&bad;</g:name><g:trkseg><g:trkpt lat='44.9' lon='-72.5'><g:time>2026-12-20T15:00:00</g:time></g:trkpt></g:trkseg></g:trk></g:gpx>`);
+    expect(tr.name).toBe('<img src=x onerror=alert(1)> & A&bad;');
+    expect(tr.points).toEqual([{ lat: 44.9, lon: -72.5, ele: NaN, t: T0, st: 0, gap: 0 }]);
+  });
+  it('without heights: our own ground gives them on a map, and without a map the day says they are missing', async () => {
+    const flat = WATCH.replace(/<ele>.*?<\/ele>/g, '');
+    expect((await again(flat)).stats.vert).toBeCloseTo((await again(WATCH)).stats.vert, 3);
+    const s = await again(flat, null);
+    expect(s).toMatchObject({ noHeights: true, resort: 'elsewhere' });
+    expect(s.stats.vert).toBe(0);
+  });
+  it('fills a few missing heights from those around them instead of dropping to zero', async () => {
+    let i = 0;
+    const holes = WATCH.replace(/<ele>.*?<\/ele>/g, (m) => (i++ % 3 ? '' : m));
+    const s = await again(holes, null);
+    expect(Math.min(...s.points.map((p) => p[3]))).toBeGreaterThan(500);
+    expect(s.stats.vert).toBeLessThan(2 * 520);
+  });
+  it('at a mountain we have not built is saved with its track and stats, and no map', async () => {
+    const s = await again(WATCH, null);
+    expect(s.origin).toBeTruthy();
+    expect(s.stats.runCount).toBe(2);
+    expect(nearPlaces([{ lat: 10, lon: 10 }], PLACES)).toEqual([]);
+  });
+});
+
+describe('a file we cannot use says why', () => {
+  const cases = {
+    notgpx: ['', 'hello', '{"a":1}', '<html><body></body></html>', '<!DOCTYPE html><html></html>', '<kml></kml>', 'PK\u0003\u0004 <x', `<gpx ${'a'.repeat(30000)}`],
+    unsafe: ['<!DOCTYPE gpx [<!ENTITY a "aaaa">]><gpx></gpx>', '<gpx><!ENTITY a SYSTEM "file:///etc/passwd"></gpx>'],
+    broken: [WATCH.slice(0, WATCH.length / 2), '<gpx><trk></gpx></trk>', `<gpx><trk ${'a'.repeat(30000)}`, `<gpx>${'<a>'.repeat(100)}`, '<gpx><!-- '],
+    empty: ['<gpx></gpx>', wrap(pt(0)), wrap(many(20, () => '<trkpt lat="x" lon="999"/>'))],
+    notime: [wrap(many(20, (i) => pt(i).replace(/<time>.*<\/time>/, ''))), wrap(many(20, (i) => pt(i).replace(/<time>.*<\/time>/, '<time>soon</time>')))],
+  };
+  for (const [code, texts] of Object.entries(cases)) for (const text of texts) {
+    it(`${code}: ${JSON.stringify(text.slice(0, 40))}`, async () => { expect(await codeOf(async () => splitDays(await parseGpx(text)))).toBe(code); });
+  }
+  it('points: more than the limit', async () => { expect(await codeOf(() => parseGpx(wrap(many(30)), { maxPoints: 29 }))).toBe('points'); });
+  it('reads a very large file without blocking for long', async () => {
+    const text = wrap(many(60000));
+    let longest = 0, last = performance.now();
+    const timer = setInterval(() => { const n = performance.now(); longest = Math.max(longest, n - last); last = n; }, 1);
+    const [tr] = await parseGpx(text);
+    clearInterval(timer);
+    expect(tr.points.length).toBe(60000);
+    expect(longest).toBeLessThan(500);
+  });
+});
+
+describe('our own export', () => {
+  it('gives the same totals when it is imported on another phone', async () => {
+    const s = recorded(), text = file(dayTrack(s, geo, 'Jay Peak')), back = await again(text);
+    expect(s.stats.runCount).toBe(2);
+    expect(back.id).toBe(s.id);
+    expect(back.points.length).toBe(s.points.length);
+    expect(back.points.map((p) => [p[0], p[4], p[5]])).toEqual(s.points.map((p) => [p[0], p[4], p[5]]));
+    for (const k of ['runCount', 'liftCount', 'skiTime', 'liftTime', 'duration']) expect(back.stats[k], k).toBe(s.stats[k]);
+    for (const k of ['vert', 'liftVert', 'skiDist', 'liftDist', 'topSpeed', 'avgSpeed']) expect(Math.abs(back.stats[k] / s.stats[k] - 1), k).toBeLessThan(0.001);
+    expect(text).not.toContain('ABC234');   // never the group's code
+  });
+  it('keeps two sessions of one day apart, and marks a simulated day', async () => {
+    const a = recorded(1), b = { ...recorded(1, T0 + 2 * 3600e3), sim: true };
+    const days = splitDays(await parseGpx(file(dayTrack(a, geo, 'A & <B>'), dayTrack(b, geo, ''))));
+    expect(days.map((d) => [d.own.id, d.own.sim, d.name])).toEqual([[a.id, false, 'A & <B>'], [b.id, true, '']]);
+  });
+  it('works for a day at a mountain without a map', async () => {
+    const s = await again(WATCH, null), back = await again(file(dayTrack(s, flatGeo(s.origin), s.place)), null);
+    expect(back.id).toBe(s.id);
+    expect(back.stats.runCount).toBe(s.stats.runCount);
+    expect(Math.abs(back.stats.vert / s.stats.vert - 1)).toBeLessThan(0.001);
+  });
+});
+
+describe('the same day is not added twice', () => {
+  it('by our own id, or by time when another app recorded the same day', async () => {
+    const s = recorded(), [own] = splitDays(await parseGpx(file(dayTrack(s, geo, '')))), [watch] = splitDays(await parseGpx(WATCH));
+    expect(alreadySaved([s], own)).toBe(true);
+    expect(alreadySaved([{ id: s.id, points: [] }], own)).toBe(true);
+    expect(alreadySaved([s], watch)).toBe(true);
+    expect(alreadySaved([await daySession(watch, map)], watch)).toBe(true);
+    expect(alreadySaved([], watch)).toBe(false);
+    expect(alreadySaved([recorded(2, T0 + 5 * 3600e3)], watch)).toBe(false);
+    expect(alreadySaved([{ ...s, id: 's1', sim: true }], watch)).toBe(false);
+  });
+});
