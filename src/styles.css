@@ -973,11 +973,7 @@ textarea.field { resize: vertical; font: inherit; }
 .sos-intro p { margin: 4px 0; }
 .sos-row .ico { color: #ff6b6e; }
 
-/* Paid tier v2 (2026-11-23): locked saved days, the Forecast's free taste, offline downloads */
-.day-card.locked { opacity: .78; }
-.day-card .lock-ico .ico, .mrow.locked i .ico { width: 18px; height: 18px; color: var(--muted); }
-.mrow.locked .locked-note { color: var(--muted); font-style: italic; }
-.lock-head { border-color: var(--teal, #16a3a3); }
+/* Paid tier: the free Forecast, offline downloads */
 .fc-taste { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
 .fc-taste .fc-cell { width: 100%; min-height: 104px; gap: 4px; }
 .fc-taste-head b { font-size: 17px; }

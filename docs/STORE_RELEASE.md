@@ -151,7 +151,7 @@ SAFETY
 • SkiWithMe is a guide. Always follow the resort's signs, closures and ski patrol.
 
 FREE AND PASS
-The map, your position, groups you join, the weather and the emergency button are free, and so are directions to your group's meeting point and friends while the group's creator has a pass. A SkiWithMe Pass adds directions, creating groups, the full forecast, offline downloads and your earlier ski days: Day, Week, Season or Crew Season (four people). Season and Crew Season renew every year until cancelled.
+The map, your position, groups, all your saved ski days with replays, a 6-day ski forecast for any mountain, the weather and the emergency button are free, and so are directions to your group's meeting point and friends while the group's creator has a pass. A SkiWithMe Pass adds directions anywhere on the mountain, the full forecast and offline downloads: Day, Week, Season or Crew Season (six people). Season and Crew Season renew every year until cancelled.
 
 Terms: https://skiwithme.builtbyroger.app/legal/terms
 Privacy: https://skiwithme.builtbyroger.app/legal/privacy
@@ -338,10 +338,10 @@ Purchases: the SkiWithMe Pass (Day, Week, Season, Crew Season) is sold with In-A
 7. **Passes.** Google only lets products be created after a file with billing in it has been uploaded (step 4), and
    after a payments profile exists (Play Console → Setup → Payments profile).
    1. **Two one-time products** (Monetize → Products → One-time products). Product ids exactly `day_pass` and
-      `week_pass`; names "Day Pass" and "Week Pass"; prices $2.99 and $5.99; activate each.
+      `week_pass`; names "Day Pass" and "Week Pass"; prices $1.99 and $3.99; activate each.
    2. **Two subscriptions** (Monetize → Products → Subscriptions). Product ids exactly `season_pass` and
       `crew_season_pass`; names "Season Pass" and "Crew Season Pass". In each, add one base plan with the id exactly
-      `yearly`: auto-renewing, billing period 1 year, price $24.99 and $44.99; activate it.
+      `yearly`: auto-renewing, billing period 1 year, price $15.99 and $29.99; activate it.
    3. **Let the server ask Google about purchases.** In Google Cloud (console.cloud.google.com): create a project,
       enable the "Google Play Android Developer API", create a service account (IAM & Admin → Service accounts), and
       under its Keys tab add a JSON key: a file downloads. In the Play Console → Users and permissions → Invite new

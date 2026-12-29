@@ -1108,6 +1108,28 @@ describe('groups and their creator\'s pass', () => {
     expect(await w.directions(code)).toBe(200);
   });
 
+  it('an account without a pass creates groups, but gives no directions until it has one (owners, 2026-12-29)', async () => {
+    const w = await world();
+    const { code, ws, room } = await w.group();
+    await ws.say({ t: 'meet', point: { lat: 44, lon: -72, name: 'Lodge' } });
+    expect(room.room.meet.name).toBe('Lodge');
+    expect(await w.directions(code)).toBe(402);
+    w.pay(START + 5 * DAY);
+    expect(await w.directions(code)).toBe(200);
+  });
+
+  it('without a pass the limits per account still hold, and signed out no group is made', async () => {
+    const w = await world();
+    for (let i = 0; i < GROUPS_PER_ACCOUNT; i++) await w.group();
+    expect((await w.create()).status).toBe(409);
+    for (const cookie of ['', `sw_session=${'0'.repeat(64)}`]) {
+      const res = await w.create(cookie);
+      expect(res.status).toBe(401);
+      expect((await res.json()).error).toBe('sign_in');
+    }
+    expect(w.listed()).toHaveLength(GROUPS_PER_ACCOUNT);
+  });
+
   it('a pass renewed before it ends never interrupts the group, and a free day counts as a pass', async () => {
     const w = await world();
     expect(await w.store.startTrial(w.session, 'net')).toEqual({ ok: true });

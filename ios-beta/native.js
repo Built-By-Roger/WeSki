@@ -234,7 +234,7 @@ if (ANDROID) NativePurchases.addListener('transactionUpdated', tx => {
 
 if (!ANDROID) window.SkiWithMeStore = {
   name: 'apple',
-  /** Apple's own price for each plan, in the buyer's currency: {day: '$2.99', ...}. */
+  /** Apple's own price for each plan, in the buyer's currency: {day: '$1.99', ...}. */
   async prices() {
     const {products} = await NativePurchases.getProducts({productIdentifiers: Object.values(PRODUCT)});
     return Object.fromEntries(products.map(p => [planOf(p.identifier), p.priceString]).filter(([k]) => k));

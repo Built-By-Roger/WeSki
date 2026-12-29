@@ -13,7 +13,7 @@ The **Forecast** tab (and the Forecast button on the start screen) lets anyone b
 - **Offline.** The list, the last forecasts and the catalog are kept on the phone; the screens say how old a forecast is.
 - **Snow depth.** Today's day view ends with a "Snow depth" card when a station or a snow analysis near the mountain measured one: the depth, the change over 24 hours, and where it was measured (station, distance, height; an analysis says so). Sources: `docs/FORECAST_SOURCES.md`, "Measured history and snow depth" (#555). For US resorts the card also shows the SNODAS estimate at the resort's own base and summit and its 7-day change, labelled as an estimate with its date, and alone when no station measured (`docs/FORECAST_SOURCES.md`, "Estimated snow depth", #562).
 
-The whole section was free (owner decision, 2026-11-21). Since 2026-11-23 (#115) it needs a pass, apart from a free taste: today's and tomorrow's score for one mountain (see `docs/PAID_TIER.md`). The map, groups and tracking are unchanged.
+The whole section was free (owner decision, 2026-11-21). Since 2026-11-23 (#115) it needs a pass, apart from a free part: since 2026-12-29 (#1012) six days' scores for any mountain, one at a time (see `docs/PAID_TIER.md`). The map, groups and tracking are unchanged.
 
 ## How a score is made
 
