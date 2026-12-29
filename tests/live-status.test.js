@@ -220,7 +220,7 @@ describe('LiftRadar, for European mountains', () => {
       expect(Object.hasOwn(MTNPOWDER_IDS, id), id).toBe(false);
       for (const k of keys) expect(k).toMatch(/^[a-z]{2}\/[a-z0-9-]{1,60}$/);
       // sources that close their data to automated readers, or whose rules could not be read (tools/liftradar_ids.mjs)
-      for (const k of ['fr/courchevel', 'it/chamois', 'fr/chabanon', 'it/bardonecchia']) expect(keys, id).not.toContain(k);
+      for (const k of ['fr/courchevel', 'it/chamois', 'fr/chabanon', 'it/bardonecchia', 'se/bjornrike', 'se/klovsjo', 'se/vemdalsskalet']) expect(keys, id).not.toContain(k);
     }
   });
 

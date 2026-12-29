@@ -124,12 +124,12 @@ nothing from it goes into forecast scores, ratings or the map's lines.
 - **Which mountains:** `worker/liftradar-ids.json`, `{ "<our id>": ["<country>/<liftradar id>", ...] }`, made by
   `node tools/liftradar_ids.mjs <cache folder> [--report]`. A LiftRadar resort within 25 km is kept when at least two
   of its lifts, and at least 40% of them, match our map's lifts by name (the app's own matching). A big linked area can
-  keep several. On 2026-12-29 (#1028): **277 of our 695 European mountains**, from 300 LiftRadar resorts (167 on
-  2026-12-23), so 293 mountains have live status with the 16 on the mtnpowder feed. That day 259 of the 277 had a report
+  keep several. On 2026-12-29 (#1028): **274 of our 695 European mountains**, from 297 LiftRadar resorts (167 on
+  2026-12-23), so 290 mountains have live status with the 16 on the mtnpowder feed. That day 256 of the 274 had a report
   younger than 36 hours; the rest say "No live status" until their resort reports. A mountain with the resort's own
   mtnpowder feed never uses LiftRadar. Rerun the tool after adding European mountains.
-- **Why the other 418 have none** (`--report` lists each one): no LiftRadar resort with a list within 25 km (61), a
-  source closed to us or held back (83), only lift names from OpenStreetMap and no report (41), none of the lifts nearby
+- **Why the other 421 have none** (`--report` lists each one): no LiftRadar resort with a list within 25 km (61), a
+  source closed to us or held back (86), only lift names from OpenStreetMap and no report (41), none of the lifts nearby
   has a name on our map (130), or too few of them do (103). In that last group are parts of a big area that LiftRadar
   lists as one, such as Brévent-Flégère (16 of Chamonix's 65 lifts): the 40% keeps them out on purpose, because the
   list would mostly show lifts and runs that are not on that map.
@@ -137,8 +137,12 @@ nothing from it goes into forecast scores, ratings or the map's lines.
   perfectly and say nothing about any lift, so the tool leaves them out, and the server answers "no live status" for a
   list in which no lift or run has a report.
 - **Held back in #1028** (`HELD_KEYS`), after reading each new source's robots.txt on 2026-12-29: Chamois
-  (`www.lovevda.it` closes its site to us by name), Chabanon (its robots.txt could not be read) and Bardonecchia (closes
-  `/AJAX/`, where its lift states probably come from).
+  (`www.lovevda.it` closes its site to us by name), Chabanon (its robots.txt could not be read), Bardonecchia (closes
+  `/AJAX/`, where its lift states probably come from), and Björnrike, Klövsjö and Vemdalsskalet (`www.skistar.com`
+  closes `/_publicapi/`, and it is not known whether LiftRadar reads that).
+- **Waiting for the owners:** mountains that already had status from those two sites before #1028 were left as they are.
+  Lindvallen and Tandådalen read `www.skistar.com`; Brusson, Champorcher, Gressoney-Saint-Jean and Torgnon read
+  `www.lovevda.it`. The owners decide whether they stay.
 - **Freshness:** LiftRadar reads its sources about three times a day (about 08:20, 09:40 and 13:40 Central European
   time), so a lift closed for wind at 11:00 may show open until the afternoon. The sheet says so. Each file is read at
   most once an hour (`cachedLiftRadar`, Cloudflare's cache, User-Agent `weski-build`), as LiftRadar asks. The per-resort
@@ -153,7 +157,7 @@ nothing from it goes into forecast scores, ratings or the map's lines.
 - **Lift types:** LiftRadar gives each lift's type and so does our map. A chairlift, gondola or cable car never takes the
   report of a drag lift or a carpet with the same name, or the other way round (before #1028 a closed gondola could show
   "partly open" because the carpet beside it ran). To check matches, compare LiftRadar's `map_bottom_m` and `map_top_m`
-  with `bot` and `top` on our map: on 2026-12-29, 3,348 of 3,376 matched lifts agreed within 40 m.
+  with `bot` and `top` on our map: on 2026-12-29, 3,297 of 3,324 matched lifts agreed within 40 m.
 - **Credit:** the response carries `credit: [{ name, url }]` (LiftRadar and the file's own `source`), shown as links
   under the list. `public/legal/credits.html` credits LiftRadar and its main sources.
 
