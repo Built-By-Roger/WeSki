@@ -1,5 +1,6 @@
-import { describe, it, expect } from 'vitest';
-import { LAYERS, SCALES, layerOpen, layerDays, hoursOf, tempAt, precipAt, dayPrecipAt, windAt, freezingAt, colourAt, rampFor, scaleAt, sunAt, zonedMs, shadowMap } from '../src/maplayers.js';
+import { describe, it, expect, vi, afterEach } from 'vitest';
+import { LAYERS, SCALES, layerOpen, layerDays, hoursOf, tempAt, precipAt, dayPrecipAt, windAt, freezingAt, colourAt, rampFor, scaleAt, sunAt, zonedMs, shadowMap, siteNow } from '../src/maplayers.js';
+import { createLayersUi } from '../src/layersui.js';
 
 const TOP = 2500, BOT = 1000;
 const site = (o) => ({ current: { time: '2027-01-10T10:00' }, hourly: { time: Array.from({ length: 48 }, (_, i) => `2027-01-${i < 24 ? 10 : 11}T${String(i % 24).padStart(2, '0')}:00`), ...Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Array.from({ length: 48 }, (_, i) => (typeof v === 'function' ? v(i) : v))])) } });
@@ -25,7 +26,6 @@ describe('map layers', () => {
     expect(dayPrecipAt(BOT, summit, base, O.date, TOP, BOT)).toEqual({ snow: 0, rain: 24 });
     expect([windAt(TOP, summit, base, 30, TOP, BOT), windAt(BOT, summit, base, 30, TOP, BOT)]).toEqual([20, 5]);
     expect([tempAt(TOP, -8, 3, TOP, BOT), tempAt(BOT, -8, 3, TOP, BOT)]).toEqual([-8, 3]);
-    expect(freezingAt(summit, base, 30)).toBe(1450);
   });
   it('turns rain into snow round 1 degree, never back again further up', () => {
     const f = (z) => { const p = precipAt(z, { t: -8, snow: 1, rain: 0 }, { t: 3, snow: 0, rain: 1 }, TOP, BOT); return p.snow / (p.snow + p.rain); };
@@ -40,9 +40,44 @@ describe('map layers', () => {
     expect(rampFor('rain', { ...O, summit: old }, 500, 3000)).toBe(null);
     expect(colourAt('temp', 1500, { ...O, hour: undefined })).toBe(null);
   });
+  it('the freezing level is where the temperature layer crosses 0 degrees, whatever level the forecast sends', () => {
+    const at = (ts, tb) => { const o = { ...O, summit: site({ temperature_2m: ts, freezing_level_height: 1200 }), base: site({ temperature_2m: tb, freezing_level_height: 1200 }) }; return { o, z: freezingAt(o.summit, o.base, 30, TOP, BOT) }; };
+    expect(at(-5, 5).z).toBe(1750);                          // between the two heights
+    expect(at(2, 9).z).toBeCloseTo(TOP + 2 / 0.0065, 6);     // above a warm summit
+    expect(at(-9, -2).z).toBeCloseTo(BOT - 2 / 0.0065, 6);   // below a cold base
+    expect(at(null, 1.3).z).toBeCloseTo(BOT + 200, 6);       // only one height known
+    for (const [ts, tb] of [[-5, 5], [2, 9], [-9, -2], [null, 1.3], [-8, 3], [0, 4]]) {
+      const { o, z } = at(ts, tb);
+      expect(colourAt('freeze', z + 1, o)).toEqual(colourAt('freeze', 9000, o));
+      expect(colourAt('freeze', z - 1, o)).toEqual(colourAt('freeze', -9000, o));
+      expect(colourAt('freeze', z + 1, o)).not.toEqual(colourAt('freeze', z - 1, o));
+    }
+  });
+  it('a valley colder than the summit has no single freezing level; its colours still follow the temperature', () => {
+    const o = { ...O, summit: site({ temperature_2m: 4 }), base: site({ temperature_2m: -4 }) };
+    expect(freezingAt(o.summit, o.base, 30, TOP, BOT)).toBe(null);
+    expect(colourAt('freeze', BOT + 50, o)).not.toEqual(colourAt('freeze', TOP - 50, o));
+    expect(rampFor('freeze', o, 500, 3000)).toHaveLength(1024);
+  });
+  it('the present hour comes from the clock at the mountain, never earlier than the forecast starts', () => {
+    const at = (h, m = 0) => siteNow(summit, 'America/Denver', Date.UTC(2027, 0, 10, h + 7, m));
+    expect(at(14, 40).current.time).toBe('2027-01-10T14:00');
+    expect(hoursOf(at(14, 40), '2027-01-10')).toHaveLength(10);
+    expect(layerDays(at(25))).toEqual(['2027-01-11']);   // saved yesterday
+    expect(at(8)).toBe(summit);
+    expect(siteNow(summit, 'Asia/Kolkata', Date.UTC(2027, 0, 10, 9, 10)).current.time).toBe('2027-01-10T14:30');   // the server's half-hour labels
+  });
+  it('keeps seven days in the week the clocks go forward', () => {
+    const start = Date.UTC(2027, 2, 9, 7), time = Array.from({ length: 168 }, (_, i) => siteNow({}, 'America/Denver', start + i * 3600e3).current.time);
+    expect(new Set(time.map((x) => x.slice(0, 10))).size).toBe(8);
+    const w = { current: { time: time[0] }, hourly: { time } };
+    expect(layerDays(w)).toHaveLength(7);
+    expect(layerDays({ ...w, current: { time: time[30] } }).at(-1)).toBe('2027-03-15');   // a day later, still not the lone hour
+  });
   it('every weather layer fills a strip; the freezing layer changes colour at the level', () => {
     for (const id of ['snow', 'rain', 'freeze', 'temp', 'wind']) expect(rampFor(id, O, 500, 3000)).toHaveLength(1024);
-    expect(colourAt('freeze', 1449, O)).not.toEqual(colourAt('freeze', 1451, O));
+    const z = freezingAt(summit, base, O.hour, TOP, BOT);
+    expect(colourAt('freeze', z - 1, O)).not.toEqual(colourAt('freeze', z + 1, O));
   });
   it('scales run upward and hold their ends', () => {
     for (const s of Object.values(SCALES)) { for (let i = 1; i < s.length; i++) expect(s[i][0]).toBeGreaterThan(s[i - 1][0]); expect(scaleAt(s, 1e6)).toEqual(s.at(-1).slice(1)); expect(scaleAt(s, -1e6)).toEqual(s[0].slice(1)); }
@@ -68,5 +103,81 @@ describe('map layers', () => {
     const at = (x) => s[20 * n + Math.floor((x / 4000) * n)];
     expect(at(1600)).toBe(0); expect(at(2600)).toBe(255); expect(at(300)).toBe(255);
     expect(shadowMap(ridge, 4000, 4000, { alt: -0.1, az: 1 }, n).every((v) => v === 0)).toBe(true);
+  });
+});
+
+describe('the layer panel', () => {
+  afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
+  /** The panel with a page of empty elements: what it writes is read back from #layer-panel's HTML. */
+  function open({ hour = 8, tb = 3, ts = -8 } = {}) {
+    vi.useFakeTimers({ toFake: ['Date'], now: Date.UTC(2027, 0, 10, hour + 7) });
+    const els = {}, el = (id) => (els[id] ||= { dataset: {}, style: { setProperty() {} }, innerHTML: '', offsetHeight: 0, classList: { add() {}, remove() {}, toggle() {} }, setAttribute() {}, contains: () => false, querySelector: () => null, focus() {} });
+    vi.stubGlobal('document', { querySelector: (s) => (['#layers', '#layers-btn', '#layers-tray', '#layer-panel'].includes(s) ? el(s) : null), body: el('body'), documentElement: el('html'), activeElement: null, addEventListener() {} });
+    const days = (from, n) => ({ current: { time: `2027-01-${from}T08:00` }, hourly: { time: Array.from({ length: 24 * n }, (_, i) => `2027-01-${from + Math.floor(i / 24)}T${String(i % 24).padStart(2, '0')}:00`) } });
+    const forecast = (from, n = 4) => { const s = (t) => { const w = days(from, n); for (const [k, v] of Object.entries({ temperature_2m: t, snowfall: 1, rain: 0, wind_speed_10m: 5 })) w.hourly[k] = w.hourly.time.map(() => v); return w; }; return { at: Date.now(), summit: s(ts), base: s(tb) }; };
+    const map = () => ({ layer: null, mode: '3d', layerRange: () => [500, 3000], setLayer(l) { this.layer = l; } });
+    const w = { map: map(), wx: { data: forecast(10) }, pass: true, refreshed: 0 };
+    const ui = createLayersUi({ map: () => w.map, place: () => ({ id: 'x', tz: 'America/Denver', lat: 40, lon: -106, top: TOP, base: BOT }), weather: () => w.wx, refresh: () => { w.refreshed++; }, pass: () => w.pass, upsell() {}, busy: () => false, changed() {},
+      fmt: { temp: String, wind: String, snow: String, height: String, hour: (iso) => iso, day: (x) => x } });
+    const html = () => els['#layer-panel'].innerHTML, on = () => /class="on" aria-pressed="true">([^<]*)/.exec(html())?.[1], time = () => /<output>([^<]*)/.exec(html())?.[1];
+    return { w, ui, map, forecast, html, on, time, clock: (day, h) => vi.setSystemTime(Date.UTC(2027, 0, day, h + 7)) };
+  }
+
+  it('leaves nothing of the last mountain\'s layer on the next one', () => {
+    const { w, ui, map } = open();
+    ui.act('layer-pick', { id: 'steep' });
+    expect(w.map.layer).toBeTruthy();
+    w.map = map(); ui.render();   // drawn once while the next mountain is still being set up
+    ui.reset(); ui.render();
+    expect(w.map.layer).toBe(null);
+    expect(ui.layer()).toBe(null);
+  });
+  it('goes back to what is free when the pass ends', () => {
+    const { w, ui, on } = open();
+    ui.act('layer-pick', { id: 'wind' }); ui.act('layer-day', { i: '2' });
+    expect(on()).toBe('2027-01-12');
+    w.pass = false; ui.render();
+    expect(on()).toBe('2027-01-10');
+    w.pass = true; ui.act('layer-pick', { id: 'sun' });
+    expect(ui.layer()).toBe('sun');
+    w.pass = false; ui.render();
+    expect(ui.layer()).toBe(null); expect(w.map.layer).toBe(null);
+  });
+  it('starts at the hour it is now and asks for a new forecast on each pick', () => {
+    const { w, ui, time, clock } = open();
+    ui.act('layer-pick', { id: 'temp' });
+    expect(time()).toBe('2027-01-10T08:00');
+    clock(10, 14); ui.render();
+    expect(time()).toBe('2027-01-10T14:00');
+    ui.act('layer-pick', { id: 'wind' });
+    expect(w.refreshed).toBe(2);
+  });
+  it('keeps the picked day when a new forecast arrives, also after midnight', () => {
+    const { w, ui, on, clock, forecast } = open();
+    ui.act('layer-pick', { id: 'temp' }); ui.act('layer-day', { i: '2' });
+    w.wx = { error: 'no answer' }; ui.render();
+    w.wx = { data: forecast(10) }; ui.render();
+    expect(on()).toBe('2027-01-12');
+    clock(11, 9); w.wx = { data: forecast(11) }; ui.render();
+    expect(on()).toBe('2027-01-12');
+    clock(13, 9); ui.render();   // that day is over
+    expect(on()).toBe('2027-01-13');
+  });
+  it('says when the forecast is a saved one, and does not colour the mountain once all of it is past', () => {
+    const { w, ui, html, clock } = open();
+    ui.act('layer-pick', { id: 'temp' });
+    expect(html()).not.toContain('saved forecast');
+    w.wx = { data: { ...w.wx.data, stale: true } }; ui.render();
+    expect(html()).toContain('This is a saved forecast, from Sunday');
+    clock(20, 9); ui.render();
+    expect(html()).toContain('does not cover'); expect(w.map.layer).toBe(null);
+  });
+  it('shows the height of the line on the map, or says why there is none', () => {
+    const one = open({ ts: -5, tb: 5 });
+    one.ui.act('layer-pick', { id: 'freeze' });
+    expect(one.w.map.layer.line).toBe(1750); expect(one.html()).toContain('<b>1750</b>');
+    const two = open({ ts: 4, tb: -4 });
+    two.ui.act('layer-pick', { id: 'freeze' });
+    expect(two.w.map.layer.line).toBe(null); expect(two.w.map.layer.ramp).toBeTruthy(); expect(two.html()).toContain('at more than one height');
   });
 });
