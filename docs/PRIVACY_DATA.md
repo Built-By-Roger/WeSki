@@ -394,6 +394,10 @@ The group code is the only key to a group (#223, 2026-11-30):
   address): after 30 in an hour, that network gets "too many group codes tried" for the rest of the hour, for every
   code. Members of a real group reconnecting are never counted. A network shared by many phones (a resort's wifi, a
   mobile carrier) shares the count.
+- The invite link (#1027, `/join#<code>`, `src/joinlink.js`) keeps the code after "#", which a browser never sends: opening
+  the link tells our server, a link preview or another site nothing about the group. The code leaves the address bar at
+  once and stays in the tab's own storage (`weski:joinlink`) only until the join box is shown. Nothing is looked up, joined
+  or shared before "Join Group" is tapped; from there on it is the same as a typed code. It is not counted anywhere.
 - One connection can be only one member, and one connection may send at most 20 messages in 10 seconds (the app sends
   a position at most every 4 seconds); more are dropped.
 - Member keys (2026-12-11): on joining, the server gives each member a random key, kept in the group's room (wiped with

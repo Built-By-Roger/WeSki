@@ -63,12 +63,13 @@ let browser, step = 'starting the server';
 const people = {}, places = {}, requested = [];
 
 /** Someone with a phone of their own, standing at `at` in Jay Peak's map. */
-async function person(name, at) {
+async function person(name, at, { link, birthYear } = {}) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1, locale: 'en-US', geolocation: { ...at, accuracy: 5 }, permissions: ['geolocation'] });
-  await context.addInitScript(() => {
+  await context.addInitScript((aged) => {
     const set = (k, v) => localStorage.setItem(`weski:${k}`, JSON.stringify(v));
-    set('installSeen', true); set('ageGate', 'ok'); set('contribAsked', true); set('trackNoteOff', true);
-  });
+    set('installSeen', true); set('contribAsked', true); set('trackNoteOff', true);
+    if (aged) set('ageGate', 'ok');
+  }, !birthYear);
   await context.exposeBinding('cspViolation', (src, v) => problems.push(`${name}: the security policy blocked ${v.directive}: ${v.blocked} (on ${v.page})`));
   await context.addInitScript(() => {
     globalThis.document.addEventListener('securitypolicyviolation', (e) => globalThis.cspViolation({ directive: e.effectiveDirective, blocked: e.blockedURI || e.sample, page: globalThis.location.pathname }));
@@ -90,11 +91,14 @@ async function person(name, at) {
     else if (m.type() === 'error' && !/^Failed to load resource/.test(m.text())) problems.push(`${name}: console.error: ${m.text()}`);
   });
   page.on('dialog', (d) => d.accept());
-  const first = await page.goto(`${ORIGIN}/?skip=jay-peak`);
+  const first = await page.goto(link || `${ORIGIN}/?skip=jay-peak`);
   // the run means something only if the page really has the policy
   if (first.headers()['content-security-policy'] !== CSP) problems.push(`${name}: the app was served without the full security policy enforced`); // straight into the mountain: the start screen has its own test (start.mjs)
-  await page.locator('#f-consent').check({ timeout: 30000 });
+  await page.locator('#f-consent').waitFor({ timeout: 30000 });
+  if (link && await page.locator('#f-join').count()) throw new Error(`${name} saw the join box before the terms`);
+  await page.locator('#f-consent').check();
   await page.locator('#consent-ok').click();
+  if (link) { await joinFromLink(page, name, link, birthYear); return page; }
   await page.locator('#map canvas').first().waitFor({ state: 'visible', timeout: 60000 });
   await landed(page);
   return page;
@@ -137,6 +141,33 @@ async function sees(page, me, other, at) {
 async function join(page, code) {
   await page.locator('#f-code').fill(code);
   await page.locator('#sheet [data-act="join-group"]').click();
+}
+/** The box an invite link (#1027) opens: the code filled in and out of the address bar, and nobody in the group yet. */
+async function linkBox(page, name, link) {
+  const code = link.split('#')[1];
+  await until(page, `${name}'s join box to hold the code`, (code) => globalThis.document.querySelector('#modal:not(.hidden) #f-join')?.value === code, code, 120000);
+  if (page.url() !== `${ORIGIN}/`) throw new Error(`${name}'s address bar still shows ${page.url()}`);
+  if (await page.evaluate((code) => globalThis.window.skiwithme?.group?.code === code, code)) throw new Error(`${name} was in the group before tapping Join`);
+}
+async function joinFromLink(page, name, link, birthYear) {
+  await linkBox(page, name, link);
+  await page.locator('#modal [data-act="start-join-go"]').click();
+  if (birthYear) {
+    await page.locator('#f-birthyear').selectOption(String(birthYear), { timeout: 15000 });
+    await page.locator('#modal [data-act="age-go"]').click();
+  }
+  if (birthYear > new Date().getFullYear() - 13) return;
+  await until(page, `${name} to be in the group from the link`, (code) => globalThis.window.skiwithme?.group?.code === code && !!globalThis.window.skiwithme?.group.state, link.split('#')[1], 180000);   // the flight from the globe is slow, drawn in software
+}
+/** The link in the message "Invite your crew" shares. */
+async function inviteLink(page) {
+  await page.evaluate(() => { globalThis.navigator.share = async ({ text }) => { globalThis.invited = text; }; });
+  await page.locator('#sheet [data-act="share-code"]').click({ timeout: 15000 });
+  await until(page, 'the invite to be shared', () => !!globalThis.invited);
+  const text = await page.evaluate(() => { const said = globalThis.invited; globalThis.invited = null; return said; });
+  const [, code, link] = text.match(/code ([A-Z0-9]{6}): (\S+)$/) || [];
+  if (!code || link !== `${ORIGIN}/join#${code}`) throw new Error(`the invite reads "${text}"`);
+  return link;
 }
 
 try {
@@ -272,6 +303,50 @@ try {
   await anna.locator('#sheet [data-act="close-group"]').click();
   await until(ben, 'Ben to be told that the group was closed', () => /The group was closed/.test(globalThis.document.querySelector('#toast').textContent) && !globalThis.window.skiwithme.group);
 
+  step = 'two people joining through the invite link (#1027)';
+  await groupOpen(anna);
+  await anna.locator('#sheet [data-act="create-group"]').click();
+  const link = await inviteLink(anna);
+  // Ben's phone cannot load the globe from here on, so he goes straight to the mountain; Cara flies there from the globe,
+  // which is slow drawn in software: Ben's map is closed meanwhile
+  await ben.route('**/data/globe.bin', (r) => r.abort());
+  await ben.goto(`${ORIGIN}/about`);
+  const cara = await person('Cara', BEN, { link, birthYear: 1990 });   // a first visit: terms, then the box, then her year of birth
+  await sees(anna, 'Anna', await cara.evaluate(() => { const g = globalThis.window.skiwithme.group; return g.state.members.find((m) => m.id === g.client.id).name; }), BEN);
+  await cara.context().close(); delete people.Cara;   // one map less to draw; she stays in the group, her app closed
+  await ben.goto(link);
+  await joinFromLink(ben, 'Ben', link);
+  await sees(anna, 'Anna', 'Ben', BEN_LATER);
+  const dan = await person('Dan', BEN, { link, birthYear: new Date().getFullYear() - 10 });   // under 13: refused, as with a typed code
+  await until(dan, 'Dan to be sent to a parent', () => /Ask a parent or guardian/.test(globalThis.document.querySelector('#modal:not(.hidden)')?.textContent) && !globalThis.window.skiwithme?.group);
+  await dan.context().close(); delete people.Dan;
+
+  step = 'an invite link while in another group';
+  await anna.locator('#sheet [data-act="leave-group"]').click();
+  await anna.locator('#sheet [data-act="create-group"]').click({ timeout: 15000 });
+  const other = await inviteLink(anna), first = link.split('#')[1];
+  const inFirst = () => ben.evaluate((code) => globalThis.window.skiwithme?.group?.code === code && !!globalThis.window.skiwithme?.group.state, first);
+  for (const go of [false, true]) {
+    await ben.goto(other);
+    await linkBox(ben, 'Ben', other);
+    await until(ben, 'Ben to be back in his group', (code) => globalThis.window.skiwithme?.group?.code === code && !!globalThis.window.skiwithme?.group.state, first);
+    if (!(await ben.locator('#modal').innerText()).includes(`You are in group ${first} now.`)) throw new Error('Ben was not told that he is in a group');
+    if (go) await joinFromLink(ben, 'Ben-switch', other);
+    else { await ben.locator('#modal [data-act="modal-cancel"]').click(); if (!(await inFirst())) throw new Error('Ben lost his group by cancelling'); }
+  }
+  await sees(anna, 'Anna', 'Ben', BEN_LATER);
+
+  step = 'an invite link to a group that ended';
+  await anna.locator('#sheet [data-act="close-group"]').click();
+  await until(ben, 'Ben to be out of the closed group', () => !globalThis.window.skiwithme?.group);
+  await ben.goto(other);
+  await linkBox(ben, 'Ben', other);
+  await ben.locator('#modal [data-act="start-join-go"]').click();
+  await until(ben, 'Ben to read that the group has ended', () => /This group has ended, or the code is wrong/.test(globalThis.document.querySelector('#join-err')?.textContent));
+  await ben.goto(`${ORIGIN}/join#ABC`);
+  await until(ben, 'Ben to read that the link is not complete', () => /This invite link is not complete/.test(globalThis.document.querySelector('#modal:not(.hidden) #join-err')?.textContent));
+  if (/\/join\S*[A-Z0-9]{6}/.test(serverLog())) throw new Error('a group code from a link reached the server in its address');
+
   step = 'a family group (#534)';
   // Anna starts a group with her child in it: the notice, her consent, then a one-time child code
   await groupOpen(anna);
@@ -293,8 +368,9 @@ try {
   await inSheet(kid, 'Nobody else in the group can see you.');
   await sees(anna, 'Anna', 'Sparrow', BEN);
   // Ben joins with the group code and waits until Anna lets him in; he never sees the child
-  await groupOpen(ben);
-  await join(ben, famCode);
+  const famLink = `${ORIGIN}/join#${famCode}`;       // the family's group code works through a link as when typed (#1027)
+  await ben.goto(famLink);
+  await joinFromLink(ben, 'Ben-family', famLink);
   await inSheet(ben, 'lets in everyone who joins');
   await until(anna, 'Ben to wait for Anna', () => !!globalThis.document.querySelector('#sheet [data-act="wait-yes"]'));
   await anna.locator('#sheet [data-act="wait-yes"]').click();
@@ -302,6 +378,12 @@ try {
   await sees(anna, 'Anna', 'Ben', BEN_LATER);
   const benSees = await ben.evaluate(() => globalThis.window.skiwithme.group?.state?.members.map((m) => m.name));
   if (benSees.includes('Sparrow') || (await ben.locator('#sheet').innerText()).includes('Sparrow')) throw new Error(`Ben can see the child (${benSees.join(', ')})`);
+  // a link to another group cannot take the child's phone out of the parent's group
+  await kid.goto(`${ORIGIN}/join#ABCDEF`);
+  await until(kid, 'the child\'s phone to refuse the link', () => /cannot join another group from a link/.test(globalThis.document.querySelector('#modal:not(.hidden)')?.textContent));
+  if (await kid.locator('#modal [data-act="start-join-go"]').count()) throw new Error("the child's phone offers to join another group");
+  await kid.locator('#modal [data-act="modal-cancel"]').click();
+  await until(kid, 'the child to be back in the parent\'s group', (code) => globalThis.window.skiwithme?.group?.code === code && !!globalThis.window.skiwithme?.group.state?.kid, famCode);
   // Anna removes the child, which deletes it at once
   await anna.locator('#sheet [data-act="kid-remove"]').click();
   await until(kid, 'the child to be out of the group', () => !globalThis.window.skiwithme.group);
@@ -319,5 +401,5 @@ if (problems.length) {
   console.error(`\nThe server's last lines, without the plain successes:\n${serverLog().split('\n').filter((l) => !/ (200 OK|304 Not Modified) /.test(l)).slice(-25).join('\n')}`);
   process.exit(1);
 }
-console.log('Server smoke test passed, under the enforced security policy: pass needed (402), sign-in with a code, settings kept with the account, checkout script asked for, directions and a group with a pass, two people seeing each other, leaving and closing, a family group with a child seen by the parent only, weather figures and radar.');
+console.log('Server smoke test passed, under the enforced security policy: pass needed (402), sign-in with a code, settings kept with the account, checkout script asked for, directions and a group with a pass, two people seeing each other, leaving and closing, joining through the invite link, a family group with a child seen by the parent only, weather figures and radar.');
 process.exit(0);

@@ -130,12 +130,27 @@ the terms say so. Pocket mode (website only) stays on top of it. Not tried on a 
 
 The group screen's main button is "Invite your crew" (`share-code` in `src/main.js`, `src/invite.js`). Right after
 someone creates a group there, the screen also says "Your group is ready. Invite your crew…" until they share it. The
-message is "Ski with me on SkiWithMe — join my group with code <CODE>: <site>" (the live address in the phone apps,
+message is "Ski with me on SkiWithMe — join my group with code <CODE>: <site>/join#<CODE>" (the live address in the phone apps,
 set by `ios-beta/prepare.mjs`). It opens the share sheet where the browser has one (`navigator.share`: iPhone Safari and,
 we expect, the iPhone app's web view); else it is copied with the toast "Invite copied."; else the code is shown. The
-Android app's web view has no share sheet, so there it is copied (a native share plugin would add one). There is no
-link that joins a group by itself: the friend opens the site or app and types the code. Nothing is sent to our server.
-Not tried on a real phone.
+Android app's web view has no share sheet, so there it is copied (a native share plugin would add one). Nothing is
+sent to our server. Not tried on a real phone.
+
+### The invite link (#1027)
+
+`<site>/join#<CODE>` (`src/joinlink.js`) opens the site on the "Join a group" box with the code filled in. It never joins
+by itself: a first visit goes through the terms, then the box, and the year-of-birth question comes when "Join Group" is
+tapped, as with a typed code.
+- **Why "#":** the code gives access to live locations. A browser never sends what follows "#", so the link puts it in no
+  server log, link preview or referrer. It is taken out of the address bar and the history at once, and kept in the tab's
+  own storage only until the box is shown.
+- **Already in a group:** the box says so and asks; the old group is left only after the new one is found.
+- **A child's phone in a parent's family group** refuses the link. A family group's own code works as when typed: the
+  person waits until the parent lets them in. The child code (`?child=`) is a different code and is not accepted here.
+- **Ended group, wrong or incomplete code:** the box says so. Tries count towards the same hourly limit as typed codes.
+- **Phone apps:** the link opens the website, also where the app is installed; the box says how to get the app and to enter
+  the code there. Opening the app itself needs the owners' accounts: "Invite links that open the apps" in
+  `docs/STORE_RELEASE.md`.
 
 ## Store rating pop-up (2026-12-15, issue #537)
 

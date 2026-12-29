@@ -64,6 +64,7 @@ import { ActivityGate, activityFor, nearSkiing } from './activity.js';
 import { BatteryWatch, shareLowBattery } from './battery.js';
 import { CompassSmoother } from './compass.js';
 import { inviteMessage, shareInvite } from './invite.js';
+import { catchJoinLink, keepJoinLink, takeJoinLink } from './joinlink.js';
 import { createSensors, sensorOn, motionState } from './sensors.js';
 
 const $ = (s) => document.querySelector(s);
@@ -992,26 +993,43 @@ async function goGroupMountain(code, id) {
 }
 
 // ---------- join a group from the start screen: the code says which mountain, so go straight there
-function startJoinAsk() {
-  showModal(`<div class="modal-box"><h2>Join a group</h2><p>Enter the code your friend shared. You'll go straight to the mountain the group is on.</p>
-    <input class="field code" id="f-join" maxlength="13" placeholder="CODE" autocapitalize="characters" autocomplete="off" />
-    <p class="err" id="join-err"></p>
+/** link: {code} from an invite link (src/joinlink.js), '' when it held no whole code. The person may be in a group already. */
+function startJoinAsk(link = null) {
+  const code = link?.code || '', now = link && (S.group?.code || prefs.get('group', null)?.code);
+  if (now && now === code) { openSheet('group'); toast(t('You are already in this group.')); return; }
+  if (now && !code) { toast(t('This invite link is not complete. Ask your friend for the code.'), 6000); return; }
+  if (now && prefs.get('group', null)?.kid) {
+    showModal(`<div class="modal-box"><h2>${t('Your parent\'s group')}</h2><p>${t('This phone is in a parent\'s group, so it cannot join another group from a link.')}</p>
+      <button class="btn" data-act="modal-cancel">OK</button></div>`);
+    return;
+  }
+  const intro = now ? t('You are in group {0} now. Joining group {1} takes you out of it. Your runs are saved on this phone.', now, code)
+    : code ? t('This link is an invite to group {0}. Join only if you know who sent it.', code) : 'Enter the code your friend shared. You\'ll go straight to the mountain the group is on.';
+  showModal(`<div class="modal-box"><h2>Join a group</h2><p>${esc(intro)}</p>
+    <input class="field code" id="f-join" maxlength="13" placeholder="CODE" aria-label="${t('Join with a code')}" autocapitalize="characters" autocomplete="off" value="${esc(code)}" ${now ? 'readonly data-noclear' : ''} />
+    <p class="err" id="join-err" role="alert">${link && !code ? t('This invite link is not complete. Ask your friend for the code.') : ''}</p>
     <p class="note">Your location is shared with the group as soon as you create or join it. You can pause it any time.</p>
-    <button class="btn" data-act="start-join-go">Join Group</button><button class="btn alt" data-act="modal-cancel">Cancel</button></div>`);
-  setTimeout(() => $('#f-join')?.focus(), 50);
+    <button class="btn" data-act="start-join-go">${now ? t('Leave my group and join') : 'Join Group'}</button><button class="btn alt" data-act="modal-cancel">Cancel</button>
+    ${link && !IN_APP ? `<p class="note">${t('Prefer the phone app? Get it, then tap Join Group there and enter this code.')} <a href="/about#get" style="color:inherit">${t('Get the app')}</a></p>` : ''}</div>`);
+  if (!code) setTimeout(() => $('#f-join')?.focus(), 50);
+}
+/** After the start: the box for the invite link the app was opened with. A start that failed keeps it for the next try. */
+function openJoinLink() {
+  const link = (globe || S.map) && takeJoinLink();
+  if (link) startJoinAsk(link);
 }
 
 async function startJoinGo(btn) {
   const kid = childCode($('#f-join').value);
   if (kid) { hideModal(); childJoin(kid); return; }
   const code = ($('#f-join').value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-  const err = (t) => { $('#join-err').textContent = t; btn.disabled = false; btn.textContent = 'Join Group'; };
+  const label = btn.textContent, err = (t) => { $('#join-err').textContent = t; btn.disabled = false; btn.textContent = label; };
   if (!groupCode(code)) return err('A group code is 6 letters and numbers.');
   btn.disabled = true; btn.textContent = 'Finding the group…';
   let info;
   try {
     const res = await fetch(`/api/groups/${code}`, { cache: 'no-store' });
-    if (res.status === 404) return err('No group with that code. Check it with your friend.');
+    if (res.status === 404) return err(t('This group has ended, or the code is wrong. Ask your friend for a new invite.'));
     if (res.status === 429) return err(t('Too many group codes were tried from this network. Try again in an hour.'));
     if (!res.ok) throw new Error();
     info = await res.json();
@@ -1019,7 +1037,22 @@ async function startJoinGo(btn) {
   const r = info.resort ? placeById(info.resort) : null;
   if (!r) return err('This group has not picked a mountain yet. Ask your friend to open the group on their mountain.');
   if (!r.available) return err(`This group is at ${r.name}, whose map is not ready yet.`);
+  if (!btn.isConnected || isHidden('#modal')) return;   // cancelled meanwhile
+  // from a link the person may be on a mountain, in another group: that one is left only now that the new one is found
+  if (S.group && !S.group.state) return err(t('Not connected. Try again in a moment.'));
+  if (S.group?.state.family && S.group.state.owner === myId() && !confirm(t('Leave and end this group for everyone? Your child\'s nickname and location are deleted, and your runs are saved on this phone.'))) return err('');
   hideModal();
+  if (!globe && r.id === S.place?.id) {
+    if (S.group) await leaveGroup(false);
+    await joinGroup(code, true); openSheet('group');
+    return;
+  }
+  if (!globe) {
+    keepJoinLink(code);                           // leaving a mountain can load a new version of the app: asked again then
+    await leaveResort(true);
+    if (!globe) { toast(t('Could not reach the group. Try again in a moment.')); return; }
+    takeJoinLink();
+  }
   await travelToGroup(code, r);
 }
 
@@ -1551,7 +1584,8 @@ document.addEventListener('click', (e) => {
   });
 }, true);
 
-boot();
+catchJoinLink();
+boot().then(openJoinLink);
 
 /** Shown when tracking starts on the website (unless switched off): the screen has to stay on, pocket mode helps. */
 function trackNotice() {
@@ -3991,7 +4025,8 @@ async function onClick(e) {
   if (act.startsWith('fc-')) { fcUi?.onClick(b); return; }
   // a child joining with the parent's code needs no age question: the parent agreed for them (#534)
   const kidJoin = (act === 'join-group' && childCode($('#f-code')?.value)) || (act === 'start-join-go' && childCode($('#f-join')?.value));
-  if ((AGE_GATED.has(act) || (act === 'maphelp' && d.v === '1')) && !kidJoin && !ageOk(() => onClick({ target: b }))) return;
+  const joinBox = act === 'start-join-go' && b.closest('.modal-box');   // the age question takes its place: put back after, with its code
+  if ((AGE_GATED.has(act) || (act === 'maphelp' && d.v === '1')) && !kidJoin && !ageOk(() => { if (joinBox) { showModal(''); $('#modal').append(joinBox); } onClick({ target: b }); })) return;
   switch (act) {
     case 'tab':
       if (d.tab === 'track' && !S.historyLoaded) loadHistory();
