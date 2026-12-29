@@ -1,0 +1,63 @@
+{
+ "source": "the resort's own piste map (https://skilifte-telnice.de/wp-content/uploads/2014/10/mapa_ski_telnice.pdf, linked from https://skilifte-telnice.de/pistenplan/; the file is of October 2014, the painting is signed 2013), read 2026-12-29",
+ "fetched": "2026-12-29",
+ "scheme": "colour",
+ "runs": {},
+ "partial": "every piece was compared by place with one map, a file of 2014. Three short links are not drawn there (206536062, 563627168, 563627169) and keep OpenStreetMap's blue. No newer map was found: the resort's Czech site www.ski-telnice.cz refuses us (robots.txt: 403)",
+ "way_ratings": {
+  "206535169": 3,
+  "259573808": 3,
+  "206535740": 2,
+  "259533600": 2,
+  "206535739": 2,
+  "198975930": 2,
+  "563627166": 2,
+  "206535742": 1,
+  "259580220": 1,
+  "206535387": 1,
+  "470372538": 1,
+  "563627167": 1,
+  "259573807": 1,
+  "198975931": 1,
+  "259530257": 1,
+  "259569163": 1,
+  "259533601": 0,
+  "198975932": 0,
+  "259530260": 0,
+  "206536060": 0,
+  "327757431": 0,
+  "259573810": 0
+ },
+ "way_ratings_note": "By place, numbers as on the map. 1 Slalomový svah, black: 206535169 and 259573808, the way from the ridge to the top of the slope, which OpenStreetMap has green; the map draws the black line with its number 1 from the ridge on. 2 and 3 Macháček, red: 206535739. 2 Nová: 198975930, drawn red and blue side by side, red kept. 3 Buben: 563627166 red, 206535742 blue below the forest road. 9 Děčíňák, red: 206535740. 4, the red link under the chair: 259533600. 4 and 5 Turistická, blue: 259580220. 206535387 is green on the map for its first part and blue from just before the chair; 470372538 is blue for one half and green for the other: each is one line on ours, so the harder colour stands for the whole (green and blue are the same level in directions). Green: 259533601, 206536060 and 327757431 (4 and 5), 198975932 and 259530260 (12 Rudný-Cvičná), 259573810 (10 Kašpárek I). Blue: 259573807 (the way out to the chair), 563627167, 198975931 and 259530257 (6 Cvičná louka), 259569163 (8 Meva II).",
+ "second_reading": "2026-12-29: one reader. The map was looked at before our levels; the pieces were then placed on a drawing of our lines without levels, but our levels had been printed by then, so this is not a blind second reading. Nothing gets easier, so one clear reading is enough. An older map on the same page (night skiing) shows Slalomový svah, Děčíňák, Nová, Macháček and Buben in the same colours",
+ "not_on_ours": "7 Meva I and 11 Kašpárek II with its rope lift are on the map and not on ours",
+ "changes": [
+  {
+   "run": "",
+   "way": "259573808",
+   "from": 0,
+   "to": 3,
+   "source": "the resort's own piste map (https://skilifte-telnice.de/wp-content/uploads/2014/10/mapa_ski_telnice.pdf, linked from https://skilifte-telnice.de/pistenplan/; the file is of October 2014, the painting is signed 2013), read 2026-12-29",
+   "date": "2026-12-29",
+   "method": "map read by eye, made harder only"
+  },
+  {
+   "run": "",
+   "way": "206535387",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own piste map (https://skilifte-telnice.de/wp-content/uploads/2014/10/mapa_ski_telnice.pdf, linked from https://skilifte-telnice.de/pistenplan/; the file is of October 2014, the painting is signed 2013), read 2026-12-29",
+   "date": "2026-12-29",
+   "method": "map read by eye, made harder only"
+  },
+  {
+   "run": "",
+   "way": "470372538",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own piste map (https://skilifte-telnice.de/wp-content/uploads/2014/10/mapa_ski_telnice.pdf, linked from https://skilifte-telnice.de/pistenplan/; the file is of October 2014, the painting is signed 2013), read 2026-12-29",
+   "date": "2026-12-29",
+   "method": "map read by eye, made harder only"
+  }
+ ]
+}

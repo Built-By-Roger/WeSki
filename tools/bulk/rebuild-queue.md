@@ -4,15 +4,15 @@ Compared with the live maps of 2026-12-28 (`queue-copies.md`, "Cleaning the queu
 
 | Word | Waits for | Open rows | of these high |
 | --- | --- | --- | --- |
-| copy | can be done now on a corrected copy of the live map: the place and the level are known | 64 | 0 |
+| copy | can be done now on a corrected copy of the live map: the place and the level are known | 65 | 1 |
 | rebuild | right on the live map, changed there by hand: repeat it, or check that it held, after a rebuild (cut points stay in the row) | 135 | 1 |
-| extract | a new OpenStreetMap extract | 488 | 332 |
+| extract | a new OpenStreetMap extract | 489 | 333 |
 | resort | the resort: its map, its list or its word | 419 | 122 |
 | photo | an aerial photo or laser picture we may use | 79 | 17 |
 | release | a change to the app or the build, or its next release | 99 | 5 |
 | season | a date: look again when the season or the page changes | 8 | 1 |
 | owner | a decision of the owner | 3 | 0 |
-| **all** | | **1295** | **478** |
+| **all** | | **1297** | **480** |
 
 **High** means: the resort shows a run or lift that we lack, a level may be too easy, or directions lead wrong or find no way.
 Every other row is closed; its State says why. When you change a word, change the count above too (`grep -c` on the word).
@@ -1838,3 +1838,5 @@ Read on the resorts' own maps and lift lists. All need the extract; effects on d
 | 1559 | runs over smaller water: Schnalstal (849308408, 176 m), Corvatsch (Ravulaunas, 96 m), Edsåsdalen (Solgrytsbacken, 92 m), Bonneval-sur-Arc (Troglodyte 56 m, Gypaète 32 m), Chamrousse (Retour P2, 48 m), Whistler (Harmony Bowl, 40 m), Les Arcs (Grand Col, 36 m), Les Contamines (Variante Boulevard, 24 m) | the resort maps of Schnalstal, Corvatsch, Edsåsdalen, Chamrousse and Les Arcs draw the runs without any water; no map open to us was read for Bonneval, Whistler and Les Contamines. At Schnalstal the ground under the "water" rises 6 m, so it may be shade. All stay | over ice or round it; take along when one of these maps is changed | resort maps read 2026-12-28; water from IGN, USGS and ESA land cover | `links-over-water.md`, 2026-12-28 | **resort** |
 | 1560 | runs that only touch the water's edge or a wet square (20 to 48 m; Breckenridge's Snowflake 80 m) | Breckenridge, Crystal Mountain, Jakobshorn, The Remarkables, Engelberg, Zermatt, Lindvallen, Whitecap, Oslo, Aletsch, Solitude (Dynamite), Arabba, Hahnensee, Dombay, La Thuile, Belvedere, Pila, Adneram, Tignes, Grand Massif, Arosa, Silver Star, Balme, Déversoir at Alpe d'Huez. Closer than the 10 m of the data, or the official water line lies beside the run. At Melchsee-Frutt the two runs beside the Erzegg connecting lift cross the frozen lake with it. All stay | nothing; listed so that nobody searches them again | resort maps read 2026-12-28; water from IGN, USGS and ESA land cover | `links-over-water.md`, 2026-12-28 | closed |
 | 1561 | Galibier-Thabor (`galibier-thabor`) and Arêches (`areches-beaufort`) | the walks over the road bridges are in the configs (`walks`) | after the next rebuild: is each walk there, and the straight one through the river gone | resort maps read 2026-12-28; water from IGN, USGS and ESA land cover | `links-over-water.md`, 2026-12-28 | **rebuild**: right on the live map f9ea8b8ba7af |
+| 1562 | Zadní Telnice (`zadni-telnice`) | 259573808 (165 m, from the ridge to the top of the Slalomák slope) is green; the resort's map draws it black, as run 1. 206535387 and 470372538 are green; blue for part of their length there | black; the other two blue (same level in directions). Entries written | the resort's own map of 2014, read 2026-12-29 | `own-site-opened.md`, 2026-12-29 | **copy, high**: waits for the owner's word on the map push |
+| 1563 | Lutsen Mountains (`lutsen-mountains`) | Timberjack (blue), Huff and Puff (double black), the catwalk back to Eagle Ridge (green) and the lift Timberjack Tow are on the resort's list and not on ours | draw them | the resort's own list, 2026-12-29 | `full-checks-b.md`, 2026-12-29 | **extract, high** |
