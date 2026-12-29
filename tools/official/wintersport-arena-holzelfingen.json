@@ -32,5 +32,6 @@
   "909822096": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries",
   "909822097": "no source we may read gives this piece its own rating; the harder of the two levels its run name carries"
  },
- "way_ratings_note": "2026-12-23: Steilhang 909822096 184 m, Steilhang 909822097 171 m: OpenStreetMap gives one run name two levels and nothing we may read settles it, so the easier piece takes the harder level and is shown as a guess."
+ "way_ratings_note": "2026-12-23: Steilhang 909822096 184 m, Steilhang 909822097 171 m: OpenStreetMap gives one run name two levels and nothing we may read settles it, so the easier piece takes the harder level and is shown as a guess.",
+ "site_check": "2026-12-29: the resort's own site (www.wintersport-arena.com) was tried again, with and without www, and not opened: its certificate expired on 2026-10-29."
 }

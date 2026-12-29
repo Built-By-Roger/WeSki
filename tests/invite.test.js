@@ -17,7 +17,7 @@ const nav = ({ share, copy } = {}) => {
 describe('the invite message', () => {
   it('names the code and the link', () => {
     expect(inviteMessage('https://skiwithme.builtbyroger.app', 'K7M2QX'))
-      .toBe('Ski with me on SkiWithMe — join my group with code K7M2QX: https://skiwithme.builtbyroger.app');
+      .toBe('Ski with me on SkiWithMe — join my group with code K7M2QX: https://skiwithme.builtbyroger.app/join#K7M2QX');
   });
   it('every language keeps the code and the link', async () => {
     for (const lang of ['de', 'es', 'fr', 'it', 'pt', 'nl', 'ja', 'ko', 'zh']) {
@@ -30,7 +30,7 @@ describe('the invite message', () => {
     useTable('fr', fr);
     try {
       expect(inviteMessage('https://skiwithme.builtbyroger.app', 'K7M2QX'))
-        .toBe(fr[2623].replace('{0}', 'K7M2QX').replace('{1}', 'https://skiwithme.builtbyroger.app'));
+        .toBe(fr[2623].replace('{0}', 'K7M2QX').replace('{1}', 'https://skiwithme.builtbyroger.app/join#K7M2QX'));
     } finally { useTable('en', null); }
   });
   it('the phone apps put the site address in, not the app\'s own (ios-beta/prepare.mjs)', () => {

@@ -329,6 +329,27 @@ window.SkiWithMeSensors = {
   },
 };
 
+// Ski days saved as files (#1024, src/dayfilesui.js). Android's web view has no share sheet and cannot save a download, so our
+// own small plugin (ios-beta/ShareFilePlugin.java, added by configure_android.py) does; the file crosses in 1 MB pieces.
+// The iPhone's web view has navigator.share, which src/dayfilesui.js uses by itself.
+if (ANDROID) {
+  const shareFile = registerPlugin('ShareFile');
+  const PIECE = 3 * 2 ** 18;   // a multiple of 3 bytes, so each piece is whole base64
+  const base64 = blob => new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(',')[1] || '');
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(blob);
+  });
+  window.SkiWithMeFile = {
+    /** Resolves once the share sheet is open. */
+    async save(blob, name) {
+      for (let at = 0; at < blob.size; at += PIECE) await shareFile.add({name, first: at === 0, data: await base64(blob.slice(at, at + PIECE))});
+      await shareFile.share({name});
+    },
+  };
+}
+
 // Sign in with Apple and Google (#625), through @capgo/capacitor-social-login. src/account.js asks our server for a
 // single-use nonce, then calls signIn here; the ID token goes back to our server (worker/signin.js), which checks it.
 // iPhone: Apple's own sheet and Google's own sign-in. Android: Google through the phone's Credential Manager; Apple has
