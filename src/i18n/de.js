@@ -505,6 +505,7 @@ export default {
   3231: "Datei gespeichert.",
   3232: "Die Datei konnte auf diesem Telefon nicht gespeichert werden.",
   3233: "Diese Datei enthält mehr als {0} Tage. Teile sie in kleinere Dateien auf.",
+  3234: "Eine kürzere Version dieses Tages ist schon gespeichert. Lösche sie zuerst, um diese zu importieren.",
   2302: "Die Wettermodelle sind sich für diesen Tag uneinig: Die Bewertungen weichen über {1} Modelle um bis zu {0} Punkte ab.",
   2303: "Schneehöhe",
   2304: "Aus einer Schneeanalyse für diesen Ort ({0}), kein Stationsmesswert.",

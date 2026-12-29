@@ -1011,6 +1011,7 @@ export default {
   3231: "File saved.",
   3232: "The file could not be saved on this phone.",
   3233: "This file holds more than {0} days. Split it into smaller files.",
+  3234: "A shorter version of this day is already saved. Delete it first to bring this one in.",
   2302: "Weather models disagree on this day: scores differ by up to {0} points across {1} models.",
   2303: "Snow depth",
   2304: "From a snow analysis for this spot ({0}), not a station reading.",

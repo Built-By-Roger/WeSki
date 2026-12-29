@@ -1,11 +1,12 @@
 // Ski days from other apps' GPX files and our own exports (#1024, src/dayfiles.js). tests/fixtures/days/watch.gpx is a made-up
 // day at Jay Peak in the shape a watch exports (a point every 5 s, a heart rate per point): two laps of a lift and a run.
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { loadResort } from './helpers.js';
 import { pointAlong, lineLength } from '../src/geo.js';
 import { Tracker, computeStats } from '../src/tracker.js';
 import { GPX_HEAD, GPX_TAIL, alreadySaved, daySession, dayTrack, flatGeo, nearPlaces, parseGpx, shareInside, splitDays } from '../src/dayfiles.js';
+import { createDayFiles } from '../src/dayfilesui.js';
 
 const { resort, geo } = loadResort(), map = { id: 'jay-peak', geo, lifts: resort.lifts };
 const PLACES = JSON.parse(readFileSync('public/data/index.json', 'utf8')).map((r) => ({ ...r, available: true }));
@@ -85,6 +86,8 @@ describe('limits and odd points', () => {
   it('refuses an over-long tag, but not a long first tag, and keeps pausing on heavy tags', async () => {
     expect(await codeOf(() => parseGpx(wrap(many(9) + `<trkpt x="${'a'.repeat(1100)}" lat="1" lon="1"/>`)))).toBe('broken');
     expect((await parseGpx(wrap(many(9)).replace('<gpx', `<gpx note="${'a'.repeat(3000)}"`)))[0].points.length).toBe(9);
+    // a long tag we never read does not matter
+    expect((await parseGpx(wrap(many(9)).replace('<trk>', `<metadata><link href="https://example.com/${'a'.repeat(5000)}"/></metadata><trk>`)))[0].points.length).toBe(9);
     const text = wrap(many(3000, () => `<trkpt ${'a'.repeat(980)}/>`));
     let longest = 0, last = performance.now();
     const timer = setInterval(() => { const n = performance.now(); longest = Math.max(longest, n - last); last = n; }, 1);
@@ -169,7 +172,29 @@ describe('the same day is not added twice', () => {
     expect(alreadySaved(part(10, 13), watch)).toBe(false);
     expect(alreadySaved(part(0, Math.floor(n * 0.4)), watch)).toBe(false);
     expect(alreadySaved(part(0, Math.ceil(n * 0.6)), watch)).toBe(true);
+    // our own day saved in two parts counts together, time covered twice counts once
+    const share = (from, to) => part(Math.floor(n * from), Math.floor(n * to));
+    expect(alreadySaved([...share(0.52, 0.97), ...share(0, 0.45)], watch)).toBe(true);
+    expect(alreadySaved([...share(0, 0.4), ...share(0.05, 0.35), ...share(0.1, 0.4)], watch)).toBe(false);
+    expect(alreadySaved([...share(0, 0.45), { ...share(0.5, 0.95)[0], sim: true }], watch)).toBe(false);
     expect(alreadySaved([recorded(2, T0 + 5 * 3600e3)], watch)).toBe(false);
     expect(alreadySaved([{ ...s, id: 's1', sim: true }], watch)).toBe(false);
+  });
+  it('a longer file with the same start is refused and leaves the saved day exactly as it was', async () => {
+    const [watch] = splitDays(await parseGpx(WATCH));
+    const short = await daySession({ ...watch, points: watch.points.slice(0, 120) }, map), before = structuredClone(short);
+    const store = new Map([[short.id, short]]), put = vi.fn(async (s) => { store.set(s.id, s); }), input = {}, toasts = [];
+    vi.stubGlobal('document', { body: { append() {} }, querySelector: () => null, createElement: () => Object.assign(input, { remove() {}, click() {}, addEventListener: (_, f) => { input.change = f; } }) });
+    try {
+      const ui = createDayFiles({ sessions: { list: async () => [...store.values()], get: async (id) => store.get(id), put }, places: () => PLACES, here: () => ({ id: 'jay-peak', geo, resort }), saved: async () => {}, redraw() {}, toast: (m) => toasts.push(m), fmtDate: String });
+      ui.act('days-import', {});
+      input.files = [{ name: 'long.gpx', size: WATCH.length, text: async () => WATCH }];
+      input.change();
+      await vi.waitFor(() => expect(toasts.length).toBe(1), 5000);
+      expect(toasts[0]).toContain('A shorter version of this day is already saved.');
+      expect(ui.card(true)).toContain('Delete it first');
+    } finally { vi.unstubAllGlobals(); }
+    expect(put).not.toHaveBeenCalled();
+    expect([...store.values()]).toEqual([before]);
   });
 });

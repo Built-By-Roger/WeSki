@@ -505,6 +505,7 @@ export default {
   3231: "File salvato.",
   3232: "Impossibile salvare il file su questo telefono.",
   3233: "Questo file contiene più di {0} giornate. Dividilo in file più piccoli.",
+  3234: "Una versione più breve di questa giornata è già salvata. Eliminala prima per importare questa.",
   2302: "I modelli meteo non concordano per questo giorno: i punteggi differiscono fino a {0} punti su {1} modelli.",
   2303: "Altezza neve",
   2304: "Da un’analisi della neve per questo punto ({0}), non una lettura di stazione.",

@@ -16,6 +16,7 @@ const WHY = {
   empty: 'There is no track in this file.',
   notime: 'This file has no times, so runs and speeds cannot be worked out.',
   map: 'The mountain’s map could not be loaded. Check your connection and try again.',
+  shorter: 'A shorter version of this day is already saved. Delete it first to bring this one in.',
   storage: 'The day could not be saved: the phone’s storage may be full.',
 };
 const reason = (code) => (code === 'big' ? t('This file is too big. The limit is {0} MB.', MAX_BYTES / 1e6) : code === 'days' ? t('This file holds more than {0} days. Split it into smaller files.', MAX_DAYS) : t(WHY[code] || WHY.broken));
@@ -95,6 +96,8 @@ export function createDayFiles(ctx) {
       try {
         if (alreadySaved(known, day)) { line.dup = true; continue; }
         const s = await daySession(day, await mapFor(day));
+        // the id comes from the start time: an import never writes over a saved day
+        if (await ctx.sessions.get(s.id).catch(() => { throw new DayFileError('storage'); })) throw new DayFileError('shorter');
         await ctx.sessions.put(s).catch(() => { throw new DayFileError('storage'); });
         known.push(s);
         Object.assign(line, { ok: true, place: placeName(s.resort) || s.place, runs: s.stats.runCount, noHeights: s.noHeights });

@@ -12,11 +12,11 @@ export const PART_BYTES = 40e6;
 export const NO_MAP = 'elsewhere';
 const NEW_DAY_MS = 6 * 3600e3;   // a pause this long starts another day
 const MIN_POINTS = 5;            // as for a tracked day (endSession in src/main.js)
-const MAX_ROOT = 20000, MAX_TAG = 1000, MAX_DEPTH = 50, MAX_NAME = 60;
+const MAX_TAG = 20000, MAX_READ_TAG = 1000, MAX_DEPTH = 50, MAX_NAME = 60;
 const EARLIEST = Date.UTC(1990, 0, 1);
 
 export class DayFileError extends Error {
-  /** @param code 'notgpx' | 'broken' | 'unsafe' | 'big' | 'points' | 'days' | 'empty' | 'notime' | 'map' | 'storage' */
+  /** @param code 'notgpx' | 'broken' | 'unsafe' | 'big' | 'points' | 'days' | 'shorter' | 'empty' | 'notime' | 'map' | 'storage' */
   constructor(code) { super(code); this.code = code; }
 }
 
@@ -40,6 +40,7 @@ function plainText(raw) {
     .replace(/[\p{C}\s]+/gu, ' ').trim().slice(0, MAX_NAME);
 }
 function attributes(tag) {
+  if (tag.length > MAX_READ_TAG) throw new DayFileError('broken');
   const out = {};
   for (const m of tag.matchAll(/([\w:.-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) out[m[1]] = m[2] ?? m[3];
   return out;
@@ -52,9 +53,9 @@ function timeOf(text, now) {
 const inRange = (v, max) => v != null && v.trim() !== '' && Math.abs(+v) <= max;
 
 /** Where a tag ends (its ">"), leaving out any ">" inside quotes; -1 when it does not end. */
-function tagEnd(text, from, max) {
+function tagEnd(text, from) {
   let quote = '';
-  for (let i = from, stop = Math.min(text.length, from + max); i < stop; i++) {
+  for (let i = from, stop = Math.min(text.length, from + MAX_TAG); i < stop; i++) {
     const c = text[i];
     if (quote) { if (c === quote) quote = ''; } else if (c === '"' || c === "'") quote = c; else if (c === '>') return i;
   }
@@ -81,7 +82,7 @@ export async function parseGpx(text, { maxPoints = MAX_POINTS, now = Date.now() 
       continue;
     }
     if (two === '!') throw new DayFileError(/^<!(DOCTYPE\s+html)/i.test(text.slice(lt, lt + 30)) ? 'notgpx' : 'unsafe');
-    const gt = tagEnd(text, lt + 1, seen ? MAX_TAG : MAX_ROOT);   // the first tag may list many formats; none of it is read
+    const gt = tagEnd(text, lt + 1);
     const tag = gt < 0 ? '' : text.slice(lt + 1, gt), full = /^\/?([\w:.-]+)/.exec(tag)?.[1];
     if (!full) throw new DayFileError(seen ? 'broken' : 'notgpx');
     const name = full.slice(full.indexOf(':') + 1);
@@ -248,16 +249,16 @@ export async function daySession(day, map) {
   };
 }
 
-/** Is this day already saved: the same id, or a saved day covers at least half of its time (another app's record of the same day). */
+/** Is this day already saved: the same id, or saved days together cover at least half of its time (another app's record of the same day). */
 export function alreadySaved(list, day) {
+  if (list.some((s) => s.id === day.own?.id)) return true;
   const a0 = day.points[0].t, a1 = day.points[day.points.length - 1].t;
-  return list.some((s) => {
-    if (s.id === day.own?.id) return true;
-    if (!s.points?.length || !!s.sim !== !!day.own?.sim) return false;
-    const b0 = s.points[0][0], b1 = s.points[s.points.length - 1][0];
-    const both = Math.min(a1, b1) - Math.max(a0, b0);
-    return both > 0 && both >= 0.5 * (a1 - a0);
-  });
+  const spans = list.filter((s) => s.points?.length && !!s.sim === !!day.own?.sim)
+    .map((s) => [Math.max(a0, s.points[0][0]), Math.min(a1, s.points[s.points.length - 1][0])])
+    .filter(([from, to]) => to > from).sort((a, b) => a[0] - b[0]);
+  let covered = 0, upTo = a0;   // time covered twice counts once
+  for (const [from, to] of spans) if (to > upTo) { covered += to - Math.max(from, upTo); upTo = to; }
+  return covered > 0 && covered >= 0.5 * (a1 - a0);
 }
 
 export const GPX_HEAD = '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="SkiWithMe" xmlns="http://www.topografix.com/GPX/1/1" xmlns:swm="urn:skiwithme:gpx:1">\n';

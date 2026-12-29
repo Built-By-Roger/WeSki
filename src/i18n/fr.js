@@ -505,6 +505,7 @@ export default {
   3231: "Fichier enregistré.",
   3232: "Le fichier n’a pas pu être enregistré sur ce téléphone.",
   3233: "Ce fichier contient plus de {0} journées. Divisez-le en fichiers plus petits.",
+  3234: "Une version plus courte de cette journée est déjà enregistrée. Supprimez-la d’abord pour importer celle-ci.",
   2302: "Les modèles météo divergent pour ce jour : les scores diffèrent jusqu’à {0} points sur {1} modèles.",
   2303: "Hauteur de neige",
   2304: "D’après une analyse de la neige pour cet endroit ({0}), pas une mesure de station.",

@@ -505,6 +505,7 @@ export default {
   3231: "Bestand opgeslagen.",
   3232: "Het bestand kon niet op deze telefoon worden opgeslagen.",
   3233: "Dit bestand bevat meer dan {0} dagen. Splits het in kleinere bestanden.",
+  3234: "Er is al een kortere versie van deze dag opgeslagen. Verwijder die eerst om deze te importeren.",
   2302: "De weermodellen zijn het voor deze dag oneens: de scores verschillen tot {0} punten over {1} modellen.",
   2303: "Sneeuwhoogte",
   2304: "Uit een sneeuwanalyse voor deze plek ({0}), geen meting van een station.",

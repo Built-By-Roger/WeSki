@@ -505,6 +505,7 @@ export default {
   3231: "Archivo guardado.",
   3232: "No se pudo guardar el archivo en este teléfono.",
   3233: "Este archivo contiene más de {0} días. Divídelo en archivos más pequeños.",
+  3234: "Ya hay guardada una versión más corta de este día. Bórrala primero para importar esta.",
   2302: "Los modelos meteorológicos no coinciden para este día: las puntuaciones difieren hasta {0} puntos entre {1} modelos.",
   2303: "Espesor de nieve",
   2304: "De un análisis de nieve para este punto ({0}), no de una lectura de estación.",

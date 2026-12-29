@@ -26,7 +26,9 @@ Reading, writing and the rules are in `src/dayfiles.js`, the screens in `src/day
   a run; points further apart than that are not counted as travel, as on a live day.
 - Our own export carries the tracker's marks (run, lift) in GPX's place for extras, so it gives the same totals on another
   phone. Saved directions and the group are not in the file. Exports are cut into files of 40 MB at most.
-- A day is not added again when its id is saved already, or when a saved day covers at least half of its time.
+- A day is not added again when its id is saved already, or when saved days together cover at least half of its
+  time. A longer file of a day already saved from a shorter one is refused with a message: an import never writes over a
+  saved day.
 - The file picker names the types it accepts, so an iPhone does not offer the camera or photos.
 - A day away from every map is saved with `origin` (where its metres are counted from) and listed in the History of every
   mountain, without a replay. Its heights are the file's own and it knows no lifts, so its totals are rougher.
