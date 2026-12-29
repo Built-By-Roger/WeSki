@@ -8,6 +8,7 @@ import { outlookFor, localDays } from '../worker/sources/outlook.js';
 import { forgetModels, shardOf } from '../worker/sources/models.js';
 import { nearPlace, weatherResponse } from '../worker/capture.js';
 import { hourGrid, hourLabel } from '../worker/weather-util.js';
+import { loadWeather } from '../src/weather.js';
 import { outlookDays, outlookSnowAt, rangeText } from '../src/forecast/outlook.js';
 import { outlookCard } from '../src/forecast/outlookcard.js';
 import { SCALES, outlookRamp, scaleAt } from '../src/maplayers.js';
@@ -94,23 +95,67 @@ describe('/api/weather with the outlook', () => {
   const site = () => ({ hourly: { time: grid.map((ms) => hourLabel(ms, VAIL.place.tz)) }, daily: {} });
   const forecastFn = async () => ({ source: 'nws', family: 'ncep_blend', summit: site(), base: site(), hours: { grid, summit: [], base: [] } });
   const { lat, lon, blat, blon, top, base, tz } = VAIL.place;
-  const url = new URL(`https://x/api/weather?lat=${lat}&lon=${lon}&blat=${blat}&blon=${blon}&top=${top}&base=${base}&tz=${tz}&id=vail`);
-  const call = async (map) => {
+  const url = new URL(`https://x/api/weather?lat=${lat}&lon=${lon}&blat=${blat}&blon=${blon}&top=${top}&base=${base}&tz=${tz}&id=vail`), asking = new URL(`${url}&outlook=1`);
+  const call = async (map, { at = asking, pass = async () => true } = {}) => {
     forgetModels();
     let reads = 0;
     const env = { MAPS: { get: async (key) => { reads++; const text = map.get(key); return text ? { text: async () => text, body: new Blob([gzipSync(text)]).stream() } : null; } } };
-    const res = await weatherResponse(url, env, { waitUntil() {} }, { forecastFn, now: NOW, resolve: async () => VAIL });
+    const res = await weatherResponse(at, env, { waitUntil() {} }, { forecastFn, now: NOW, resolve: async () => VAIL, pass });
     return { text: await res.text(), cache: res.headers.get('cache-control'), reads };
   };
 
   it('adds only the outlook: everything else in the answer stays the same to the byte', async () => {
-    const without = await call(new Map()), withIt = await call(files());
+    const without = await call(new Map(), { at: url }), withIt = await call(files());
     expect(JSON.parse(without.text)).not.toHaveProperty('outlook');
     const { outlook, ...rest } = JSON.parse(withIt.text);
     expect(outlook.days).toHaveLength(8);
     expect(JSON.stringify(rest)).toBe(without.text);
-    expect(withIt.cache).toBe(without.cache);
-    expect(withIt.reads - without.reads).toBe(2); // the two shards; each latest.json is asked for either way
+    expect(without.cache).toBe('public, max-age=900');
+    expect(withIt.cache).toBe('private, max-age=900');
+  });
+
+  it('comes only with a pass; the shared answer never has it and never asks who is there', async () => {
+    const pass = vi.fn(async () => false);
+    const shared = await call(files(), { at: url, pass });
+    expect(pass).not.toHaveBeenCalled();
+    expect(shared.cache).toBe('public, max-age=900');
+    const refused = await call(files(), { pass });
+    expect(refused).toEqual({ text: shared.text, cache: 'no-store', reads: shared.reads });
+    expect(JSON.parse(refused.text)).not.toHaveProperty('outlook');
+    expect(JSON.parse((await call(files(), { pass: null })).text)).not.toHaveProperty('outlook');
+    expect(JSON.parse((await call(new Map())).text).outlook).toBeNull();
+  });
+
+  it('the forecast still goes out when the accounts do not answer', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const out = await call(files(), { pass: async () => { throw new Error('restarting'); } });
+    expect(JSON.parse(out.text).summit).toBeTruthy();
+    expect(JSON.parse(out.text)).not.toHaveProperty('outlook');
+    vi.restoreAllMocks();
+  });
+});
+
+describe('the copy of the forecast kept on the phone', () => {
+  const place = { id: 'vail', lat: 1, lon: 2, top: 3000, base: 2000, tz: 'UTC' };
+  const answer = (extra) => ({ ok: true, json: async () => ({ summit: {}, base: {}, ...extra }) });
+  it('one saved without the outlook is not enough once there is a pass; one saved with it is, also offline', async () => {
+    const kept = new Map();
+    vi.stubGlobal('localStorage', { getItem: (k) => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, v), removeItem: (k) => kept.delete(k) });
+    const fetch = vi.fn(async () => answer({}));
+    vi.stubGlobal('fetch', fetch);
+    try {
+      expect(await loadWeather(place)).not.toHaveProperty('outlook');
+      expect(fetch.mock.calls[0][0]).not.toContain('outlook');
+      await loadWeather(place);
+      expect(fetch).toHaveBeenCalledTimes(1);
+      fetch.mockResolvedValue(answer({ outlook: { v: 1, days: [] } }));
+      expect((await loadWeather(place, false, { outlook: true })).outlook).toEqual({ v: 1, days: [] });
+      expect(fetch.mock.calls[1][0]).toContain('&outlook=1');
+      fetch.mockRejectedValue(new Error('offline'));
+      expect((await loadWeather(place, false, { outlook: true })).cached).toBe(true);
+      expect(fetch).toHaveBeenCalledTimes(2);
+      expect((await loadWeather(place, true, { outlook: true })).outlook).toEqual({ v: 1, days: [] });
+    } finally { vi.unstubAllGlobals(); }
   });
 });
 

@@ -13,6 +13,7 @@ import { ensembleForResponse, hasEnsemble, meteoswissModel } from './meteoswiss.
 
 const RECORD_GATE_S = 1800;
 const FRESH_CACHE = 'public, max-age=900';
+const PASS_CACHE = 'private, max-age=900'; // an answer with a part of the pass: kept by that phone only
 const STALE_CACHE = 'public, max-age=60';
 const HISTORY_CACHE = 'public, max-age=300';
 
@@ -188,9 +189,12 @@ async function lastGood(env, id, now) {
  * GET /api/weather. With `&id=<resort id>` of a resort on the server-side list (and a request for that resort's own place)
  * the forecast also feeds that resort's 72 hour history and archive. With `&stale=1` as well, when no source answers the
  * last good forecast is served, labelled stale with its age; without it the answer is a 502 as before.
+ * With `&outlook=1` the answer also has `outlook` (days 8 to 15, null when there is none) when `pass()` says the request
+ * comes from an account with a pass. Everyone else's answer is the shared one, and `pass` is not asked without it.
  */
-export async function weatherResponse(url, env, ctx, { forecastFn = forecast, observe = siteObservations, now = Date.now(), resolve = resortPlace, allow = null } = {}) {
+export async function weatherResponse(url, env, ctx, { forecastFn = forecast, observe = siteObservations, now = Date.now(), resolve = resortPlace, allow = null, pass = null } = {}) {
   const id = watchedId(url);
+  const asksOutlook = url.searchParams.get('outlook') === '1';
   if (await coldAndRefused(url, allow)) return respond({ error: 'too_many' }, 429);
   let result;
   try {
@@ -205,13 +209,24 @@ export async function weatherResponse(url, env, ctx, { forecastFn = forecast, ob
   if (id && env.FORECASTHIST) ctx.waitUntil(capture(env, id, url, result, now, observe, resolve));
   const out = { ...result };
   delete out.hours;
-  const [ensemble, models, snowpack, modelSnow, outlook] = id ? await Promise.all([hasEnsemble(id) && env.FORECASTHIST ? ensembleFor(env, id, url, now, resolve) : null, secondModels(env, id, url, result, now, resolve), snowpackOf(env, id, url, now, resolve), modelSnowOf(env, id, url, now, resolve), outlookOf(env, id, url, now, resolve)]) : [null, [], null, null, null];
+  const withPass = asksOutlook && await mayHaveOutlook(pass);
+  const [ensemble, models, snowpack, modelSnow, outlook] = id ? await Promise.all([hasEnsemble(id) && env.FORECASTHIST ? ensembleFor(env, id, url, now, resolve) : null, secondModels(env, id, url, result, now, resolve), snowpackOf(env, id, url, now, resolve), modelSnowOf(env, id, url, now, resolve), withPass ? outlookOf(env, id, url, now, resolve) : null]) : [null, [], null, null, null];
   if (ensemble) out.ensemble = ensemble;
   if (models.length) out.models = models;
   out.snowpack = snowpack;
   out.modelSnow = modelSnow;
-  if (outlook) out.outlook = outlook;
-  return respond(out, 200, FRESH_CACHE);
+  if (withPass) out.outlook = outlook;
+  return respond(out, 200, withPass ? PASS_CACHE : asksOutlook ? 'no-store' : FRESH_CACHE);
+}
+
+/** Never lets the forecast fail: when the accounts do not answer, it goes out without the outlook. */
+async function mayHaveOutlook(pass) {
+  try {
+    return !!pass && await pass();
+  } catch (e) {
+    console.error('outlook pass check failed', { message: e.message });
+    return false;
+  }
 }
 
 /** Second forecast models (issue #555) for a resort on the list, asked for its own listed place; [] on any failure. */

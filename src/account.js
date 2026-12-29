@@ -57,6 +57,9 @@ export const passActive = (m, now = Date.now()) => !!(m?.signedIn && m.pass?.act
  *  (offline, a failed request, or "Simulate free tier" only change what is shown). */
 export const passKnown = () => !simFree && cfgOk && (!cfg?.paywall || meOk);
 
+/** Ask the server for the parts of a forecast that need a pass? Also before it has answered who this is: it decides itself. */
+export const askPassParts = () => hasPass() || !passKnown();
+
 export const startSignIn = (email) => post('/api/auth/start', { email });
 
 // ---------- Sign in with Apple and Google (#625)

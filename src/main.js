@@ -457,6 +457,7 @@ async function afterPassChange() {
   if (S.simFree && acct.account()?.pass?.active) setSimFree(false);   // a pass just bought or redeemed is never hidden
   if (S.resort && (!S.router || !acct.hasPass())) { S.graphP = loadGraph(S.place.id); await S.graphP; }
   if (S.nav && !S.router) endNav();
+  if (S.wx?.data && acct.hasPass() && !('outlook' in S.wx.data)) refreshWeather(false).catch(() => {});   // days 8 to 15 come with the pass
   watchPassEnd();
 }
 
@@ -1292,7 +1293,7 @@ const fcHost = {
   announce: (msg) => say($('#fc-status'), msg),
   alert: (msg) => say($('#fc-alert'), msg),
   units: () => S.units,
-  pass: () => acct.hasPass(),
+  pass: () => acct.hasPass(), askPassParts: () => acct.askPassParts(),
   upsell: (why) => upsell(why),
 };
 document.addEventListener('click', onClick);
@@ -3699,7 +3700,7 @@ async function refreshWeather(force) {
   S.wx = S.wx || {};
   S.wx.loading = true;
   if (S.sheet === 'weather') renderSheet();
-  try { S.wx = { data: await loadWeather(S.place, force) }; } catch (e) { S.wx = { error: navigator.onLine === false ? 'You are offline and no forecast is saved on this phone yet.' : 'The weather service did not answer. Try again in a moment.' }; }
+  try { S.wx = { data: await loadWeather(S.place, force, { outlook: acct.askPassParts() }) }; } catch (e) { S.wx = { error: navigator.onLine === false ? 'You are offline and no forecast is saved on this phone yet.' : 'The weather service did not answer. Try again in a moment.' }; }
   if (S.sheet === 'weather') renderSheet();
   renderChrome();
 }
