@@ -15,7 +15,7 @@ const PUSH = 'weski-push';                    // the words of a powder notificat
 const META = '/__sw/old-windows';            // ids of windows still running an older version, kept in the app cache
 
 const RESORT_DATA = /^\/(data\/[^/]+|forecast)\//;   // one folder of map data per resort, and the Forecast resort catalog, cached when first opened
-const OWN_PAGES = /^\/(legal\/|about|studio)/;   // pages that are not the app
+const OWN_PAGES = /^\/(legal\/|about|studio|mountains\/)/;   // pages that are not the app
 const REVALIDATE_MS = 6 * 3600 * 1000;       // a saved map file is checked against the server at most this often
 const CHECKED = '?checked';                   // beside each saved file: when the server last confirmed it (removed with its mountain)
 

@@ -584,6 +584,7 @@ async function boot() {
       hideSplash();
       if (saved) ageChecked.then(() => { const cur = prefs.get('group', null); if (cur) joinGroup(saved.code, saved.sharing, true, saved.resume, saved.nick ? { nick: saved.nick } : null); });
       if (back?.resort === want) restoreAfterReload(back, acctReady);
+      else if (q.has('forecast')) { forecastHere(q.get('skip')); openSheet('forecast'); }   // the forecast link of a mountain's public page (#1022)
       showAlert();
     } catch (e) { bootFailed(e); }
     return;

@@ -228,7 +228,7 @@ describe('the service worker', () => {
     const x = sw(null);
     await x.tap();
     expect(x.win.postMessage).toHaveBeenCalledWith('weski:forecast');
-    x.self.wins = ['legal/privacy', 'studio/', 'about'].map((p) => ({ url: `https://app.test/${p}`, focus: vi.fn(), postMessage: vi.fn() }));
+    x.self.wins = ['legal/privacy', 'studio/', 'about', 'mountains/jay-peak'].map((p) => ({ url: `https://app.test/${p}`, focus: vi.fn(), postMessage: vi.fn() }));
     await x.tap();
     expect(x.self.wins.every((w) => !w.focus.mock.calls.length)).toBe(true);
     expect(x.self.clients.openWindow).toHaveBeenCalledWith('/?open=forecast');
