@@ -153,7 +153,7 @@ const S = {
 const layersUi = createLayersUi({
   map: () => S.map, place: () => S.place, weather: () => S.wx, refresh: () => refreshWeather(false).catch(() => {}),
   pass: () => acct.hasPass(), upsell: (why) => upsell(why), busy: () => !!(S.nav || S.player), changed: () => {},
-  fmt: { temp: (c) => fmtTemp(c), wind: (ms) => `${fmtWind(ms)} ${imp() ? 'mph' : 'km/h'}`, snow: (cm) => fmtSnow(cm), height: (m) => fmtVert(m), time: (h, m) => `${h % 12 || 12}:${String(m).padStart(2, '0')}${h < 12 ? 'a' : 'p'}`, day: (iso, i) => dayLabel(iso, i) },
+  fmt: { temp: (c) => fmtTemp(c), wind: (ms) => `${fmtWind(ms)} ${imp() ? 'mph' : 'km/h'}`, snow: (cm) => fmtSnow(cm), height: (m) => fmtVert(m), time: (h, m) => `${h % 12 || 12}:${String(m).padStart(2, '0')}${h < 12 ? 'a' : 'p'}`, day: (iso, i, far) => dayLabel(iso, i, far) },
 });
 prefs.set('profile', S.profile, true);   // made by the app, not the skier's change (#488)
 
@@ -3696,7 +3696,7 @@ const fmtWind = (ms) => (ms == null ? '–' : `${Math.round(imp() ? ms * 2.23694
 const fmtSnow = (cm) => (imp() ? `${cm / 2.54 < 0.95 && cm > 0.2 ? '<1' : Math.round(cm / 2.54)} in` : `${cm < 0.95 && cm > 0.2 ? '<1' : Math.round(cm)} cm`);
 const compass = (deg) => ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(deg / 45) % 8];
 const hourLabel = (iso) => { const h = +iso.slice(11, 13); return `${h % 12 || 12}${h < 12 ? 'a' : 'p'}`; };
-const dayLabel = (iso, i) => (i === 0 ? 'Today' : new Date(iso + 'T12:00').toLocaleDateString(locale(), { weekday: 'short' }));
+const dayLabel = (iso, i, far = false) => (i === 0 ? 'Today' : new Date(iso + 'T12:00').toLocaleDateString(locale(), { weekday: 'short', ...(far && { day: 'numeric' }) }));   // far: weeks ahead a weekday alone is not one day
 
 async function refreshWeather(force) {
   S.wx = S.wx || {};

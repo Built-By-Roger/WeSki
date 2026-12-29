@@ -1167,6 +1167,7 @@ export default {
   2880: "Più avanti: tendenza indicativa",
   2881: "In cima, da due modelli meteo: il valore più basso e il più alto. Se sono lontani, è incerto. Con tanto anticipo non c’è un punteggio sci.",
   2882: "un modello",
+  3422: "Tendenza indicativa di un solo modello meteo, quindi non c’è nulla con cui confrontarla.",
   2883: "Tendenza indicativa di due modelli meteo, dal valore più basso al più alto. Il colore mostra il valore medio.",
   2884: "Una tendenza indicativa fino a 15 giorni",
   2885: "Somma fino all’ora scelta.",

@@ -24,7 +24,8 @@ the numbers, the colour scale and the day and hour. The owners approved the idea
 - **Time and play.** The slider moves in ten-minute steps, and play runs through the chosen day (an hour in 0.55 s) and starts
   again until paused; sliding pauses it. The forecast is hourly: what lies between two hours is filled in evenly, and the
   panel says so. Only the sun is exact at every minute. Real data finer than an hour would be another source (radar every
-  5 to 10 minutes, NOAA's 15-minute HRRR for the next 18 hours, US only).
+  5 to 10 minutes, NOAA's 15-minute HRRR for the next 18 hours, US only). The clock beside the slider is the forecast's own
+  hour, also on the day the clocks change (23 or 25 hours).
 - **"Today" is what is still to come**, from the hour it is now at the mountain, however old the forecast. Another day is the
   whole local day; the hourly forecast has seven at most (new snow goes on to day 15, below). A picked day and hour stay picked when a new forecast arrives. Picking a layer
   asks for a new forecast (at most every 20 minutes). Without signal the saved one is used and the panel says from when it is.
@@ -34,7 +35,8 @@ the numbers, the colour scale and the day and hour. The owners approved the idea
   given and no line drawn, and the panel says so.
 - **Unknown is never zero.** A day with any unknown hour is not coloured and the panel says why.
 - **Days 8 to 15** exist for new snow only, from the `outlook` of two models (`docs/FORECAST_SOURCES.md`). The panel shows
-  the lowest and the highest, and the colour the middle of the two.
+  the lowest and the highest, and the colour the middle of the two; when one model knows the day, it says so. Their buttons
+  carry the date and a dashed edge, because the weekday names come round again.
 - **Steepness** comes from the terrain the map is drawn with, so short cliffs can be steeper than shown, and the panel says so. It is not
   avalanche information, and must never be presented as such.
 - **Sun and shade** uses the sun's place at that hour in the mountain's own time zone. Ridges outside the map are not
