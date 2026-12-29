@@ -128,7 +128,7 @@ export async function fromCloudflare({ today, worker = 'skiwithme', fetchFn = fe
 // names for the Worker's own counters (worker/usage.js)
 export const SELF_NAMES = {
   'req:map': 'Map files served (/data)', 'req:graph': 'Directions data served (graph.json)', 'req:weather': 'Weather requests',
-  'req:status': 'Resort status requests', 'req:group-create': 'Groups created', 'req:group-ws': 'Group connections opened',
+  'req:page': 'Mountain pages and sitemap served', 'req:status': 'Resort status requests', 'req:group-create': 'Groups created', 'req:group-ws': 'Group connections opened',
   'req:api': 'Other /api requests', 'out:weather': 'Outside requests: weather sources', 'out:radar': 'Outside requests: radar pictures', 'out:status': 'Outside requests: resort status',
   'out:resend': 'Sign-in emails sent (Resend)', 'out:brevo': 'Emails sent by the backup sender (Brevo)', 'ok:digest': 'Daily map-report job finished',
   'err:paddle': 'Failed: Paddle purchase messages', 'err:resend': 'Failed: emails (Resend)', 'err:brevo': 'Failed: emails (Brevo, the backup sender)', 'err:google': 'Failed: Google Play confirmations',
