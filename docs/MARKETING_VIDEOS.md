@@ -139,7 +139,7 @@ the weather card; keep the post's own caption short so it stays below the card.
 The same video goes to TikTok and to an Instagram Reel, at New York times. More posts every day: two in the day, never
 two of a kind, and the weather in the evening.
 
-| Day | 12:30 pm | About 5 pm | Evening weather, about tomorrow |
+| Day | About 3 pm | About 5 pm | Evening weather, about tomorrow |
 | --- | --- | --- | --- |
 | Mon | Guess the Mountain | Feature video | 2 |
 | Tue | Flyover | Guess the Mountain | 2 |
@@ -149,13 +149,17 @@ two of a kind, and the weather in the evening.
 | Sat | Flyover | Guess the Mountain | 3 |
 | Sun | Feature video | Guess the Mountain | 2 |
 
+- **The daily package holds that day's posts only** (owner, 2026-12-28): the day's two posts, the guess's story answer and
+  that evening's weather videos. Never the next day's posts, and no weather that is out of date. It arrives about 2 pm,
+  so the first post is at about 3 pm.
 - **Evening weather:** "Tomorrow at <mountain>", the evening before, when people decide where to ski. 3 mountains on
   Thursday, Friday and Saturday and every evening from Dec 26 to Jan 2, otherwise 2, about 45 minutes apart from
   7:30 pm (7:30, 8:15, 9:00). Made in the afternoon with `--tomorrow`, so a western mountain can be made before 3 pm
   its time; checked by the owner before it goes out.
 - **Every guess gets its answer at once:** the story reveal (`guess-<id>-story.mp4`) goes on the story at the same
   time as the guess post (owner, 2026-12-24).
-- **Flyovers, guesses and feature videos** have no live data: made in one batch for the week and scheduled ahead.
+- **Flyovers, guesses and feature videos** have no live data, so they can be made ahead, but the
+  owner gets each one on its own day.
 - **Scheduling is by hand for now** (free): Meta Business Suite for Instagram, TikTok Studio on the web for TikTok
   (about 10 days ahead). Posting to Instagram automatically is a later issue (it needs the video at a public address
   and a token refreshed every 60 days); TikTok's API keeps posts private until TikTok audits the app.
