@@ -34,6 +34,7 @@ import loose_start
 import not_places
 import official_ratings
 import rail_lifts
+import ski_joins
 from lift_tags import in_config, lift_seats, ride_times, summer_ride, winter_oneway   # #662, #816
 from run_names import dkey as _dkey
 
@@ -1045,7 +1046,9 @@ def main():
     # routes "ski" uphill (476 such joins at the northeast mountains in 2026-11). A join that climbs a little
     # becomes a short walk (both ways); one that climbs more is left out (the cut-off pass below, a config link
     # or a "hike" link handles what really is reached on foot). Config links further down are kept as written.
-    kept, walked, dropped = [], 0, 0
+    # Then the whole line is measured (tools/ski_joins.py, #657): one that climbs more than directions ever use on the way,
+    # over a rise or through a gully between two ends that look fine, is left out too unless it is the only way between two lifts.
+    kept, walked, dropped, climbers = [], 0, 0, []
     for a, b_, k, bi in links:
         if k == "x" and not bi:
             pa, pb = G.pts[a], G.pts[b_]
@@ -1058,6 +1061,9 @@ def main():
                 else:
                     dropped += 1
                 continue
+        if k == "x" and ski_joins.never_used([*G.pts[a], *G.pts[b_]], bi, elev):
+            climbers.append((a, b_, bi))
+            continue
         kept.append((a, b_, k, bi))
     links, over = [], []
     for l in kept:
@@ -1071,7 +1077,7 @@ def main():
         return T["name"] == ref or (ref.startswith("#") and T.get("osm") is not None and str(T["osm"]) == ref[1:])
 
     ends = {P["name"]: P for P in pois if P["kind"] in ("lift", "lifttop")}
-    via = {}
+    via, made_up = {}, len(links)
     for a_name, b_name, *how in cfg.get("links", []):
         if how[:1] == ["hike"]:
             # hike-to terrain: walk from a lift end (or a run's top) to where a run starts, e.g. a bowl
@@ -1146,6 +1152,7 @@ def main():
             links.append((A["n"], cut(w, (A["x"], A["y"])), "x", False))
         else:
             links.append((A["n"], ends[b_name]["n"], "w", True))
+    by_hand = {frozenset(l[:2]) for l in links[made_up:]}
     # Walks drawn by hand ("walks": [[[lon, lat], ...]]), such as a road bridge the source does not join: each end goes to the
     # lift end within 25 m of it (two lifts can carry one name, so by place), else to the nearest run or path
     for line in cfg.get("walks", []):
@@ -1159,6 +1166,7 @@ def main():
                 assert w and w["line"].distance(Point(p)) <= 25, f"walks: nothing within 25 m of {line[0]} or {line[-1]}"
                 tied.append(cut(w, p))
         links = [l for l in links if {*l[:2]} != {*tied}] + [(*tied, "w", True)]
+        by_hand.add(frozenset(tied))
         via[tuple(tied)] = way[1:-1]
     # (re)build edges once more now POI cuts exist
     edges = []
@@ -1185,13 +1193,15 @@ def main():
         pa, pb = G.pts[a], G.pts[b_]
         return {"a": a, "b": b_, "k": k, "r": -1, "len": round(max(math.dist(pa, pb), 1), 1), "bi": bi, "pts": flat([pa, pb])}
 
-    mapped = [e for e in edges if e["k"] == "w"]
+    mapped, made = [e for e in edges if e["k"] == "w"], []   # made: the joins the build makes up itself
     for a, b_, k, bi in links:
         if a == b_ or (a, b_) in seen_l or (bi and (b_, a) in seen_l):
             continue
         seen_l.add((a, b_))
         way = [G.pts[a], *via.get((a, b_), []), G.pts[b_]]
         edges.append(dict(link_edge(a, b_, k, bi), len=round(max(LineString(way).length, 1), 1), pts=flat(way)))
+        if frozenset((a, b_)) not in by_hand:
+            made.append(edges[-1])
         if what := next(filter(None, (bar.between(p, q) for p, q in zip(way, way[1:]))), None):
             print(f"LOOK: a link of the config leads through a {what}: {link_text(a, b_)}")
 
@@ -1206,18 +1216,30 @@ def main():
                 cand[a, b_] = (e, what)
     if by_path:
         print(f"joins led along a mapped path instead of through water, over a railway or a cliff: {by_path}")
+    for a, b_, bi in climbers:
+        if a != b_ and frozenset((a, b_)) not in by_hand:
+            cand.setdefault((a, b_), (link_edge(a, b_, "x", bi), ski_joins.CLIMB))
+    before = len(edges)
     join_cut_off(G, edges, trails, elev, bar.between)
     if cfg.get("auto"):
         join_dead_ends(G, edges, trails, elev, bar.between)
-    # Joins through water, over a railway or a cliff are left out, but not the only way from one lift to another: that one
-    # needs a person's look (a bridge the source does not have, or a tunnel), so it stays and is printed.
+    made += [e for e in edges[before:] if e["k"] in "xw" and e["r"] < 0]
+    # "drop_links": joins taken out by hand. Last, so that no other join is made up in the place of one taken out
+    edges, dropped = ski_joins.settle(edges, made, cand, ski_joins.places(edges, trails, pois), cfg.get("drop_links", []), elev)
+    # Joins through water, over a railway or a cliff are left out, and those that climb too much on the way, but not the only way
+    # from one lift to another: that one needs a person's look (a bridge the source does not have, or a tunnel), so it stays and is printed.
     back = barriers.only_way(edges, [e for e, _ in cand.values()])
     edges += back
-    if len(cand) > len(back):
-        print("joins left out: they lead through " + ", ".join(
-            f"{sum(1 for e, w in cand.values() if w == what and e not in back)} x {what}" for what in sorted({w for e, w in cand.values() if e not in back})))
+    out_, climb = [(e, w) for e, w in cand.values() if e not in back], ski_joins.CLIMB
+    if wet := [w for _, w in out_ if w != climb]:
+        print("joins left out: they lead through " + ", ".join(f"{wet.count(w)} x {w}" for w in sorted(set(wet))))
+    if steep := [link_text(e["a"], e["b"]) for e, w in out_ if w == climb]:
+        print("ski joins left out, they climb too much on the way: " + "; ".join(steep))
     for e in back:
-        print(f"LOOK: the only way between two lifts leads through a {cand[e['a'], e['b']][1]}: {link_text(e['a'], e['b'])}")
+        what = cand[e["a"], e["b"]][1]
+        print(f"LOOK: the only way between two lifts {'climbs too much' if what == climb else 'leads through a ' + what}: {link_text(e['a'], e['b'])}")
+    for e in barriers.only_way(edges, dropped):
+        print(f"LOOK: drop_links: a join taken out was the only way between two lifts: {link_text(e['a'], e['b'])}")
     report(G, edges, trails, lift_out, pois)
 
     # ---- parks (geometry derived from the trail they sit on)

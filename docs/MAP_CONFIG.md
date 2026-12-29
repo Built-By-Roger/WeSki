@@ -151,6 +151,13 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
 - Two runs, `["trail:A", "trail:B"]`: for a run whose top stops short of the run it leaves from (2026-11-18). A run's
   bottom: `["trail:A (bottom)", "trail:B" | "<lift> (base)"]`.
 - Config `links` that name a lift which no longer exists crash the build: remove the link.
+- **`drop_links` takes out a join the build made up by itself** (#657): `[["trail:A", "trail:B", "why, with the date"], ...]`, from
+  where the join starts to where it leads, in the words of `links`: `"trail:Name"`, `"<lift> (top)"`, `"<lift> (base)"`. The name of
+  a run means all its pieces; `"trail:#<way id>"` means one piece, and so one join. `python3 tools/ski_joins.py public/data/<id>`
+  lists the long, steep and climbing joins of a built map with both. The setting holds at every rebuild, and nothing is made up in
+  the place of the join: add a `links` line where there is a real way. The build prints what it took out, and a `LOOK` line, also
+  on the score card, when an entry matches no join any more or the join was the only way between two lifts. It does not touch lines of `links` (take the line out there) or a join led along a mapped path. Then check that no trip or
+  run is lost (`tools/compare_trips.mjs` and `tools/check_lost_runs.mjs`, below).
 - An unnamed OpenStreetMap run is named in `links` by its way id: `"trail:#1479259464 (bottom)"`, `"trail:#1479259463"`
   (2026-12-15, Gulmarg, whose in-bounds runs have no names). Give a name with `way_names` instead only when the resort's
   own map gives one.
@@ -158,6 +165,11 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   joining the network.
 - `build_data.py` turns automatic ski joins that climb into short walks (≤20 m) or drops them, joins outline glades only to
   the nearest run they can be skied from or onto, and joins run ends lying on another run (2026-11-23).
+- **Ski joins are measured along their whole line** (`tools/ski_joins.py`, #657), by the rule and the numbers of the directions
+  ("Ski joins" in `docs/MAPS.md`). An automatic one that climbs more than 40 m on the way, which directions never use, is left out
+  and printed, unless it is the only way between two lifts (`LOOK`). One that climbs 5 to 40 m stays: directions walk it. A steep one
+  stays too, because it depends on the skier's level whether directions use it. Lines of `links` are measured but never left out.
+  The score card lists every join that is long, steep or climbing, and says `LOOK` for those directions never use.
 - **New run ends** (2026-12-23): `tests/run-ends.test.js` fails when a run goes on 15 to 150 m past the last run or lift it
   meets and stops in the open, and that end is not in `tests/fixtures/run-ends.json`. `node tools/run_ends.mjs <id>`
   lists them. It is right only about half the time, so look at the place first. The run goes too far: shorten it

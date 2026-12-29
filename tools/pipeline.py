@@ -586,6 +586,24 @@ def card(rid, cfg, logs, before, terrain_note, notes):
     if joins:
         add(None, f"{len(joins)} joins made automatically (look at the longest ones on the map)", "; ".join(joins)[:700])
 
+    # ski joins measured along their whole line, by the rule of the directions (tools/ski_joins.py, #657)
+    try:
+        import ski_joins
+        found = ski_joins.look_at(f"{ROOT}/public/data/{rid}")
+        never, rest = [ski_joins.text(j) for j in found if j["never"]], [ski_joins.text(j) for j in found if not j["never"]]
+        if never:
+            add(False, f"{len(never)} ski joins climb so much that directions never use them (a line of links, or the only way between "
+                "two lifts: draw the real way, or take the join out)", "; ".join(never)[:700])
+        if rest:
+            add(None, f"{len(rest)} ski joins are long, steep or climbing (a wrong one: drop_links)", "; ".join(rest)[:700])
+    except Exception as e:
+        add(False, "the ski joins could not be measured", str(e)[:200])
+    for line in logs.get("build_data", "").splitlines():
+        if line.startswith("LOOK: drop_links"):
+            add(False, line[6:])
+        elif line.startswith(("joins taken out by hand", "ski joins left out, they climb")):
+            add(None, line[:700])
+
     ve = logs.get("verify", "")
     hidden = [l for l in ve.splitlines() if l.strip().startswith("run hidden:")]
     review = [l for l in ve.splitlines() if l.strip().startswith("lift to review:")]
