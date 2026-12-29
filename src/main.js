@@ -2969,7 +2969,7 @@ function sheetSession(id) {
     ${feedbackCard(s)}
     <button class="btn" data-act="replay" data-id="${esc(s.id)}" ${s.points.length < 2 ? 'disabled' : ''}>▶ Replay on map</button>
     ${statGrid(s.stats, false)}
-    ${s.points.length > 1 ? `<button class="btn outline" data-act="daypic" data-id="${esc(s.id)}">${t('Picture of the day')}</button>` : ''}
+    ${s.points.length > 1 && !s.origin ? `<button class="btn outline" data-act="daypic" data-id="${esc(s.id)}">${t('Picture of the day')}</button>` : ''}
     ${/* safe: made in src/badgesui.js from our own texts */ badges.dayCard(s.id)}
     ${liftLines(s)}
     <div class="card"><h3>Runs</h3>${runs || '<p class="sub">No complete runs in this session.</p>'}</div>
@@ -2981,7 +2981,7 @@ function sheetSession(id) {
 /** What the picture of a saved day shows (src/daypic.js): no speed, no names, only its track on the runs and lifts. */
 function dayPictureData(id) {
   const s = (S.history || []).find((x) => x.id === id);
-  if (!s) return null;
+  if (!s || s.origin) return null;   // an imported day from a mountain without a map here (#1024): not this mountain's positions
   const v = vertParts(s.stats.vert), d = distParts(s.stats.skiDist);
   return { mountain: S.place.name, date: fmtLongDay(s.start, S.place.tz), sim: s.sim ? t('Simulated location') : '', track: trackParts(s.points, s.stats, S.resort), geo: S.geo, credit: S.resort.sources?.terrain || '',
     facts: [[t('Vertical'), ...v], [t('Runs'), s.stats.runCount], [t('Distance'), ...d], [t('Ski time'), fmtDur(s.stats.skiTime)]],
