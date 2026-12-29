@@ -3,17 +3,17 @@
  "name": "Domaine Skiable Saint-Léger-Les-Mélèzes",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
-  "url": null,
+  "year": 2025,
+  "source": "Saint-Léger-les-Mélèzes piste map 12/2025 (champsaur-valgaudemar.com, the resort's page), compared run by run 2026-12-23: line colours read again; all agree. First read from: resort's own piste map (skimap.org), read by hand, 2026-12-15",
+  "url": "https://www.champsaur-valgaudemar.com/app/uploads/champsaur-valgaudemar/2025/12/plan-stleger-sans-legende.jpg",
   "skimap_area": "690",
   "skimap_map": null,
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-26"
  },
  "feed": [],
  "ratings": {
-  "source": "resort's own piste map (skimap.org), read by hand, 2026-12-15",
-  "fetched": "2026-12-15"
+  "source": "Saint-Léger-les-Mélèzes piste map 12/2025 (champsaur-valgaudemar.com, the resort's page), compared run by run 2026-12-23: line colours read again; all agree. First read from: resort's own piste map (skimap.org), read by hand, 2026-12-15",
+  "fetched": "2026-12-23"
  },
  "osm": {
   "built": "2026-12-13"
@@ -22,12 +22,12 @@
   "source": "IGN RGE ALTI 1 m (other 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-27",
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zo.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

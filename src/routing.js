@@ -10,6 +10,7 @@ const LINK_SPEED = 2.5;             // short skate/slide between adjacent trails
 export const LIFT_WAIT = 150;       // seconds of queueing + loading, where no usual wait is known for the lift
 export const LIFT_LOAD = 30;        // loading, added to a known usual wait (which is the queue alone)
 const SPLIT_COST = 300;             // search cost of a lift whose chair or cabin is too small for the group (opts.group)
+const RIDE_DOWN_SAVE = 300;        // a skier with a way down at their level skis it unless riding a lift down saves this many seconds (#803)
 const OVER_PENALTY = 30;            // trails above the skier's limit cost 30x: used only to get off them, or when nothing else works
 export const SNAP_MAX = 250;        // further than this from every trail/lift/walkway = off the network
 export const WALK_MAX = 1000;       // directions walk off the trails this far, to a building, a pin or a friend
@@ -351,6 +352,12 @@ export class Router {
     return opts.group > 1 && seats > 0 && seats < opts.group;
   }
 
+  /** Does going back along this lift take you down the mountain? Not on a nearly level one: that is a link between two places. */
+  descends(e) {
+    const rise = Math.abs(this.nodes[e.b][2] - this.nodes[e.a][2]);
+    return rise >= LEVEL_RISE || rise > LEVEL_GRADE * e.len;
+  }
+
   /** Does going back along this lift mean riding a chairlift down? Not on a nearly level one: that is a link between two places. */
   chairDown(e) {
     const rise = Math.abs(this.nodes[e.b][2] - this.nodes[e.a][2]);
@@ -373,6 +380,7 @@ export class Router {
     const T = TOLERANCE[opts.tol] || TOLERANCE.normal;
     if (e.k === 'l') {
       if (rev && !e.bi) return null;
+      if (rev && opts.onSnow && this.descends(e)) return null;   // the search for a way down on snow (#803)
       // e.f: an edge that starts or ends partway along a lift (config lift_boarding, lift_unloading) rides only that
       // share of the lift
       const L = this.resort.lifts[e.r], t = this.waitOf(e.r, opts) + L.dur * (e.f ?? 1) * (len / e.len);
@@ -481,11 +489,25 @@ export class Router {
    * reason: 'from_off_network' | 'to_off_network' | 'no_route' | 'no_route_closures'
    */
   route(from, to, opts = {}) {
-    const res = this._withinClimb(from, to, opts);
+    const res = this._onSnow(from, to, opts, this._withinClimb(from, to, opts));
     if (res.reason !== 'no_route') return res;
     // Would it work if nothing were closed? Then say the closures are the reason.
     const free = this._withinClimb(from, to, { ...opts, closed: new Set() });
     return free.ok ? { ok: false, reason: 'no_route_closures' } : res;
+  }
+
+  /**
+   * A route that rides a lift down (a gondola or cable car that also carries people down, #801) is swapped for a way on
+   * snow when that way is at most RIDE_DOWN_SAVE seconds slower and has no more ground above the skier's limit, nor of a
+   * harder kind (#803). So a skier who can ski down at their level skis, and a beginner with no way down keeps the ride.
+   * Not for someone already riding the lift down.
+   */
+  _onSnow(from, to, opts, res) {
+    if (!res.ok || opts.onSnow || (from.lift != null && from.down) || !res.steps.some((s) => s.kind === 'lift' && s.down)) return res;
+    const snow = this._withinClimb(from, to, { ...opts, onSnow: true });
+    if (!snow.ok || snow.time - res.time > RIDE_DOWN_SAVE) return res;
+    const above = (r) => r.over.reduce((m, s) => m + s.dist, 0), worst = (r) => Math.max(-1, ...r.over.map((s) => s.lvl ?? -1));
+    return above(snow) <= above(res) + 1 && worst(snow) <= worst(res) && snow.climb <= res.climb + 1 ? snow : res;
   }
 
   /**
@@ -790,6 +812,7 @@ export class Router {
         push('lift', this.resort.lifts[e.r].name, e.r, -1, len, m, seg, undefined, e.off);
         const st = steps[steps.length - 1], w = opts.waits?.[e.r];
         if (e.off) st.off = true;   // get off partway, at the middle station
+        if (rev && this.descends(e)) st.down = true;   // ridden down the mountain
         // the usual queue here at this hour (seconds), when known and not already riding; and whether the group must split
         if (Number.isFinite(w) && !riding) st.wait = w;
         if (st.wait != null && opts.live?.[e.r]) st.live = opts.live[e.r];   // reported by this many skiers in the last half hour

@@ -10,7 +10,8 @@
   "La piste en \"S\"": 3,
   "Le Coupe-Feu": 3,
   "Piste en \"V\"": 2,
-  "Vallon": 2
+  "Vallon": 2,
+  "La Source": 1
  },
  "scheme": "colour",
  "kept_note": "2026-12-23: Vallon west of the lift (263233817) stays red, the upper 900 m of La Loubatière and its side piece 262387857 stay black. Les Orties (black) is not on our map.",
@@ -19,7 +20,9 @@
   "262364793": 3,
   "20262364793": 2,
   "262388481": 2,
-  "262389003": 2
+  "262389003": 2,
+  "262397964": 1,
+  "262392234": 1
  },
  "changes": [
   {
@@ -39,8 +42,37 @@
    "source": "Mont Serein piste map (capventouxexperiences.com, PISTES-SKI-HIVER-VENTOUX.jpg): 1 is black above and red below the crossing with the traverse; the runs below the top of Gros Pin are red or blue",
    "date": "2026-12-23",
    "method": "Read twice, the second time blind (plan without names or ratings, 2026-12-23); both readings agree. Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Way cut in two in the config (split_ways)"
+  },
+  {
+   "run": "La Source",
+   "way": "262397964",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own piste map (capventouxexperiences.com, PISTES-SKI-HIVER-VENTOUX.jpg, December 2024, read 2026-12-26): blue",
+   "date": "2026-12-26",
+   "method": "by place, the only run beside lift F on that side; read twice, the second time blind; made harder",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "(no name)",
+   "way": "262392234",
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own piste map (capventouxexperiences.com, PISTES-SKI-HIVER-VENTOUX.jpg, December 2024, read 2026-12-26): blue from the top of the Lisière lift to the foot of the Piste en V",
+   "date": "2026-12-26",
+   "method": "by place; read twice, the second time blind; made harder",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
   }
  ],
- "rebuild_note": "2026-12-23: entries for the next rebuild are in this file and split_ways in the config; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
- "way_ratings_note": "2026-12-26, by place: 262388481, 262389003: the upper branch of 3 La Piste en V, from the Crêtes lift, drawn red on the resort's map, read 2026-12-26, two readings agree."
+ "way_ratings_note": "2026-12-26, by place: 262388481, 262389003: the upper branch of 3 La Piste en V, from the Crêtes lift, drawn red on the resort's map, read 2026-12-26, two readings agree.",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 262397964 is the blue La Source, sure. 262392234 is blue, and green only for its last metres. On the map all three runs of Gros Pin lie on one side of the lift, ours lie on both sides: 262392036, 262376873 and the end of La Loubatière cannot be told apart as Gros Pin (red), Compressoir (blue) and Picasso (red), so they get no name and stay red",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (capventouxexperiences.com, PISTES-SKI-HIVER-VENTOUX.jpg, December 2024, read 2026-12-26); every level is the same or harder on ours. La Source and the link from the Lisière lift to the Piste en V were green and are blue; La Loubatière is red from about 900 m below its top (steepest 30 m there: 21 degrees). Not on ours: 6 Les Orties (black). No rescue number found"
 }

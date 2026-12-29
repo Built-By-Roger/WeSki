@@ -1,6 +1,6 @@
 {
- "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station formigueres), 2026-12-17",
- "fetched": "2026-12-17",
+ "source": "the resort's own piste map 2026-27 (www.trio-pyrenees.com, Plan-des-pistes-Formigueres-26-27-web.pdf, read 2026-12-26); and the resort's piste bulletin (Lumiplan)",
+ "fetched": "2026-12-26",
  "runs": {
   "Couillade Bas": 2,
   "Couillade Haut": 1,
@@ -24,7 +24,8 @@
   "Les Marmottes": 1,
   "Les Papillons": 1,
   "Piste d'Entraînement": 2,
-  "Serre de Maury": 1
+  "Serre de Maury": 1,
+  "La Panoramique": 0
  },
  "scheme": "colour",
  "lifts": [
@@ -37,5 +38,13 @@
  "confirm": {
   "way 87968396": "La Panoramique, green: on the resort's 2026-27 map (trio-pyrenees.com) and piste bulletin, read 2026-12-24. Our rating stays.",
   "way 1096333023": "by place the resort's Le Plateau, green (our name is Chapelle, after the lift): on the resort's 2026-27 map (trio-pyrenees.com) and piste bulletin, read 2026-12-24. Our rating stays."
- }
+ },
+ "way_ratings": {
+  "1361966713": 2
+ },
+ "unconfirmed": {
+  "1361966713": "the map draws the boardercross in orange, without a level; red as a guess"
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same, the boardercross without a level",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map 2026-27 (www.trio-pyrenees.com, Plan-des-pistes-Formigueres-26-27-web.pdf, read 2026-12-26) and the piste bulletin; every level is the same. The second magic carpet (1361790195) is on neither and stays. 87968365, a second line called La Panoramique, is not drawn there"
 }

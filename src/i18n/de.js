@@ -1114,4 +1114,5 @@ export default {
   2777: "Achtung: steiler Fußweg.",
   2778: "Dieser Weg kann stellenweise steil sein.",
   2779: "eine steile Verbindung abseits der markierten Pisten",
+  2780: "Schwarz, für Experten",
 };

@@ -5,8 +5,11 @@
  "runs": {
   "Euro": 2,
   "Jan": 1,
-  "Kopa": 3,
-  "Łącznik do Jana": 1
+  "Z Kopy": 3,
+  "Łącznik do Jana": 1,
+  "Liczykrupa": 1,
+  "Grosik": 2,
+  "Złotówka": 1
  },
  "way_ratings": {
   "391768336": 3,
@@ -29,5 +32,7 @@
  "changes": [
   "1480155646 Kopa, 120 m, red to black"
  ],
- "not_on_map_note": "The red piece of the resort map from the end of N1 down to the Liczykrupa run is not on our map."
+ "not_on_map_note": "The red piece of the resort map from the end of N1 down to the Liczykrupa run is not on our map.",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: N1, N3, N4, N5, N6 and 2 as named here, sure; 1480155646 as the end of N1 is probable; the short 410275109 at the foot of N5 has no number; 204580689 and the upper part of 204580688 are not drawn and stay shown beside N6",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own map and list (karpaczskiarena.pl, mapa_zima_stoki_2021_EN.png and routes-and-lifts, read 2026-12-26); every level is the same or harder on ours. Not on ours: the red piece from the end of N1 to the Liczykrupa run. Rescue number: GOPR, printed on the map"
 }

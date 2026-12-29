@@ -46,5 +46,13 @@
    "end": true,
    "why": "its onward runs (Hedungsbacken, Ravinvägen) all start on the lift's line 54 m before the end wheel; read from the lines only, not from the resort's map"
   }
+ },
+ "way_names": {
+  "1593416778": "Ravinbanan",
+  "1593416779": "Ravinbanan"
+ },
+ "way_names_note": "as printed on the resort's own piste map (edsasdalen.se, pistkarta_webb_finale.jpg, read 2026-12-26)",
+ "drop_ways": {
+  "786587513": "a line without a name from Hedungsbacken: neither the resort's own piste map (edsasdalen.se, pistkarta_webb_finale.jpg, read 2026-12-26) nor the resort's piste status table (edsasdalen.se, read 2026-12-26) has it"
  }
 }

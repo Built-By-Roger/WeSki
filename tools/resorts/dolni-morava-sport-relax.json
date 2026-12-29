@@ -51,5 +51,33 @@
    "end": true,
    "why": "its only onward run (Slamník) starts on the lift's line 46 m before the end wheel; read from the lines only, not from the resort's map"
   }
+ },
+ "way_names": {
+  "1011031757": "Vyhlídková 1",
+  "149105480": "Vyhlídková 2",
+  "1550299368": "Vyhlídková 3",
+  "363653112": "Vyhlídková 3",
+  "93387888": "Velký Slon",
+  "262865279": "Ondráš",
+  "363653108": "Kamila",
+  "286340653": "Kamila"
+ },
+ "way_names_note": "names in its table of slopes (www.dolnimorava.cz, read 2026-12-26), placed by the numbers 5a, 5b, 5c, 1a, 1 and 2a on the resort's own winter map 2026/27 (www.dolnimorava.cz, read 2026-12-26)",
+ "split_ways_note": "from the point where the blue 1b joins, down to 1: the blue 1b goes on to 1 on the resort's own winter map 2026/27 (www.dolnimorava.cz, read 2026-12-26)",
+ "way_tags": {
+  "149105482": {
+   "name": "",
+   "ref": ""
+  }
+ },
+ "split_ways": {
+  "363653106": [
+   [
+    16.81651,
+    50.142981
+   ],
+   "Velký Slon",
+   "Malý Slon"
+  ]
  }
 }

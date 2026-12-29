@@ -1,5 +1,5 @@
 {
- "source": "the resort's own winter piste map with its run table, 11 runs (pirineu365.cat, planol_hivern_nuria_2025 PDF)",
+ "source": "the resort's own winter piste map with its run table, 11 runs (pirineu365.cat, planol_hivern_nuria_2025 PDF); the full address of the file was not recorded",
  "fetched": "2026-12-23",
  "scheme": "colour",
  "runs": {
@@ -16,5 +16,7 @@
   "Roc Malé": 0
  },
  "runs_note": "All 11 runs agree with live. The unnamed pieces from the top of the La Pala chairlift are the upper part of Les Creus, blue on the map as on live",
- "changes": []
+ "changes": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: the chain 205994059, 1563288808, 1563288809, 1563288807, 710730191 is one run, 5 Les Creus, blue. 1563288806 beside the cable car's top may be Les Creus or the start of Funicular: no name",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own winter piste map 2025 with its run table (pirineu365.cat, read 2026-12-26); every level is the same. The upper part of Les Creus gets its name. No rescue number found"
 }

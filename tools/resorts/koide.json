@@ -2,6 +2,7 @@
  "id": "koide",
  "name": "小出スキー場, Koide",
  "region": "Niigata Prefecture, Japan",
+ "street_lines_note": "Changed by hand on 2026-12-28 in the built map (copy 1649bbd43073 from fc6fb32930d4), because the straight walk to the inn ビソー led over a railway with no crossing. The new line follows the street west of the railway as the GSI photo of 2020 shows it, a few metres exact (114 m, to the end of the path at 1224,461). The build does not make this line by itself: add it again after a rebuild.",
  "tz": "Asia/Tokyo",
  "auto": true,
  "area_osm": "way/1201567796",
@@ -38,7 +39,16 @@
  "way_names": {
   "627198694": "第3ペアリフト",
   "627198692": "第2ペアリフト",
-  "627198693": "第1ペアリフト"
+  "627198693": "第1ペアリフト",
+  "627198684": "のうさぎコース（林間コース）",
+  "627198686": "のうさぎコース（林間コース）",
+  "627198683": "のうさぎコース（林間コース）",
+  "627198682": "かもしかコース",
+  "627198687": "はやぶさコース",
+  "627198688": "りすさんコース",
+  "627198689": "きつねコース",
+  "627198691": "たぬきコース"
  },
- "lift_names_source": "the resort's course map with lift names and lengths (www.sp-koide.org, November 2025), read 2026-12-24"
+ "lift_names_source": "the resort's course map with lift names and lengths (www.sp-koide.org, November 2025), read 2026-12-24",
+ "way_names_note": "the resort's course map and list (https://www.sp-koide.org/ski/trail_map), read 2026-12-27; lift names: see lift_names_source"
 }

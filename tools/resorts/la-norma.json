@@ -54,5 +54,24 @@
   }
  },
  "way_tags": {"25668065": {"aerialway:detachable": "yes"}},
- "way_tags_note": "Repose: detachable chair on the resort's own lift bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=la-norma&lang=fr, type DETACHABLE_CHAIRLIFT, read 2026-12-25); no ride time given"
+ "way_tags_note": "Repose: detachable chair on the resort's own lift bulletin (Lumiplan, https://bulletinv3.lumiplan.pro/bulletin.php?station=la-norma&lang=fr, type DETACHABLE_CHAIRLIFT, read 2026-12-25); no ride time given",
+ "way_names": {
+  "837600559": "Stade Fontaine",
+  "837600560": "Fontaine aux oiseaux",
+  "146511981": "Route de la Repose"
+ },
+ "way_names_note": "by the resort's own piste map 2025-26 (www.valfrejus.ski, Plan-pistes-la-Norma-2025-26-web.jpg, read 2026-12-26), two readings agree; Stade Fontaine is the orange slalom line there, the bulletin has the name and blue",
+ "drop_ways": {
+  "30062271": "unnamed ski route: neither on the resort's own piste map 2025-26 (www.valfrejus.ski, Plan-pistes-la-Norma-2025-26-web.jpg, read 2026-12-26), found so by two readers, nor in its bulletin",
+  "837534417": "unnamed ski route: neither on the resort's own piste map 2025-26 (www.valfrejus.ski, Plan-pistes-la-Norma-2025-26-web.jpg, read 2026-12-26), found so by two readers, nor in its bulletin",
+  "1047706977": "unnamed ski route: neither on the resort's own piste map 2025-26 (www.valfrejus.ski, Plan-pistes-la-Norma-2025-26-web.jpg, read 2026-12-26), found so by two readers, nor in its bulletin",
+  "1551198149": "unnamed ski route: neither on the resort's own piste map 2025-26 (www.valfrejus.ski, Plan-pistes-la-Norma-2025-26-web.jpg, read 2026-12-26), found so by two readers, nor in its bulletin",
+  "837534415": "ski route Le couloir de la Norma: neither on the resort's own piste map 2025-26 (www.valfrejus.ski, Plan-pistes-la-Norma-2025-26-web.jpg, read 2026-12-26), found so by two readers, nor in its bulletin",
+  "837534416": "ski route Le couloir de la Norma: neither on the resort's own piste map 2025-26 (www.valfrejus.ski, Plan-pistes-la-Norma-2025-26-web.jpg, read 2026-12-26), found so by two readers, nor in its bulletin"
+ },
+ "two_way_lifts": [
+  "145484188",
+  "25668065"
+ ],
+ "two_way_lifts_note": "Mélézet and Repose: the resort's own piste map 2025-26 (www.valfrejus.ski, Plan-pistes-la-Norma-2025-26-web.jpg, read 2026-12-26) prints for both 'Montée et descente possible (piéton et skieur) / Up & down for pedestrian and skier'"
 }

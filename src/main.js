@@ -905,12 +905,13 @@ function thumbPic(r) {
 }
 
 const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"><path d="M12 3.200l2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 17l-5.400 2.900 1.100-6.100L3.200 9.600l6.100-.8z"/></svg>';
+// r.trails counts the names of runs: 0 means that our data has no names there, not that there are no runs, so it is left out
 function resortCard(r) {
   const fav = S.favs.has(r.id);
   const photo = hasPic(r.id) ? `<div class="photo-big"><img src="/photos/${esc(r.id)}.jpg" width="768" height="360" alt="${esc(r.name)}" /><small>Made from our 3D map · © OpenStreetMap contributors</small></div>` : '';
   return `<button class="back" data-act="resort-back">‹ All mountains</button>${photo}
     <div class="head">${photo ? '' : thumbSvg(r)}<div class="grow"><h2>${esc(r.name)}</h2>${r.under ? `<p class="local" translate="no">${esc(r.under)}</p>` : ''}<p class="region">${esc(r.region)}</p></div><button class="fav ${fav ? 'on' : ''}" data-act="fav" data-id="${esc(r.id)}">${STAR}${fav ? 'Favorite' : 'Favorite'}</button></div>
-    ${r.available ? `<div class="facts"><div><b>${fmtVert(r.top)}</b><span>Summit</span></div><div><b>${fmtVert(r.top - r.base)}</b><span>Vertical</span></div><div><b>${esc(r.trails)}</b><span>Trails</span></div><div><b>${esc(r.lifts)}</b><span>Lifts</span></div></div>
+    ${r.available ? `<div class="facts"><div><b>${fmtVert(r.top)}</b><span>Summit</span></div><div><b>${fmtVert(r.top - r.base)}</b><span>Vertical</span></div>${r.trails > 0 ? `<div><b>${esc(r.trails)}</b><span>Trails</span></div>` : ''}<div><b>${esc(r.lifts)}</b><span>Lifts</span></div></div>
       ${r.checked === false ? '<p class="note map-note">Trail ratings not yet checked against the resort’s own list: they come from OpenStreetMap. Signs on the mountain always win.</p>' : ''}
       ${r.coarse ? '<p class="note map-note">Lower-detail terrain for this mountain: the 3D slopes look smoother than they are.</p>' : ''}
       <button class="ski-here" data-act="ski-here" data-id="${esc(r.id)}">Ski Here</button>
@@ -1916,6 +1917,7 @@ async function joinGroup(code, sharing = false, silent = false, resume = false, 
   if (!code) { if (!silent) toast('A group code is 6 letters and numbers.'); return; }
   if (S.group) S.group.client.stop();
   const g = (S.group = { code, state: null, status: 'connecting', client: null });
+  const created = S.groupFresh === code;   // the sheet says "Your group is ready."; "Joined group" would wipe out the invite's message (#743)
   S.sharing = sharing;
   // the app open twice is one member: the choice made in the other window counts here too, without asking or saving
   const follow = (on) => {
@@ -1938,7 +1940,7 @@ async function joinGroup(code, sharing = false, silent = false, resume = false, 
       if (first) {
         startSession('group');
         if (S.closures.size && !st.closures.length && !st.kid && !st.waiting) g.client.setClosures(...sharedClosures(S.closures, S.resort));
-        if (!silent) toast(`Joined group ${code}`);
+        if (!silent && !created) toast(`Joined group ${code}`);
       }
       // shared closures are run numbers: taken only when they were marked on this phone's build of the map
       if (takeClosures(S.resort, st, S.closures, first)) setClosures(new Set(st.closures), false);
@@ -2832,10 +2834,18 @@ function groupSig() {
   return JSON.stringify([g?.code, g?.status, S.sharing, !!S.me, S.editProfile, fitGroupOn(), st?.owner, st?.meet, st?.members.map((m) => [m.id, m.name, m.avatar, m.color, m.kid]), st?.waiting, st?.kid, st?.family]);
 }
 
+let tapUntil = 0;   // a press in the panel lasts until just after its release, when the click has come; 10 s at most
+$('#sheet-body').addEventListener('pointerdown', () => { tapUntil = Date.now() + 10000; });
+for (const end of ['pointerup', 'pointercancel']) document.addEventListener(end, () => { if (tapUntil) tapUntil = Math.min(tapUntil, Date.now() + 300); });
+
 /** Update the group sheet without replacing buttons under the user's finger. */
 function refreshGroupSheet() {
   if (S.sheet !== 'group') return;
-  if (groupSig() !== S.groupSig) { renderSheet(); return; }
+  if (groupSig() !== S.groupSig) {
+    // a button replaced between press and release loses the tap (#743): the redraw waits until the tap is over
+    if (Date.now() < tapUntil) { clearTimeout(refreshGroupSheet.timer); refreshGroupSheet.timer = setTimeout(refreshGroupSheet, 100); } else renderSheet();
+    return;
+  }
   const mine = S.group?.state?.members.find((m) => m.id === myId());
   for (const m of [mine, ...friends()].filter(Boolean)) {
     const el = document.querySelector(`[data-st="${CSS.escape(m.id)}"]`);

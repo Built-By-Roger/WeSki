@@ -7,7 +7,9 @@
   "Turistická": 1,
   "Kaprun II": 1,
   "Kaprun I": 1,
-  "Turisticka (1)": 1
+  "Turisticka (1)": 1,
+  "4": 3,
+  "5": 2
  },
  "way_ratings": {
   "908912922": 3,
@@ -26,5 +28,7 @@
    "date": "2026-12-24",
    "method": "By place on the map, read by two readers, the second blind"
   }
- ]
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 4 and 5 as named here; 27557974 is not drawn and stays shown, as the only way on from the top of the Montaz lift",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's piste map 2025-26 (rokytnice.nhr.cz, Rokytnice_mapa_25-26.jpg, read 2026-12-26); every level is the same or harder on ours. Not on ours: 2 Křížek, 5a and 1a and the red way from the foot of A3 and A4 to the foot of A5. Rescue number: the dispatcher of Horská služba Krkonoše, on the page the resort links to"
 }

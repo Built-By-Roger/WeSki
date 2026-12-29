@@ -75,5 +75,6 @@
    "method": "Prepared for the rebuild; the map is not rebuilt yet, so the live map still shows the harder sign. Way cut in two in the config (split_ways)"
   }
  ],
- "rebuild_note": "2026-12-23: entries for the next rebuild are in this file and split_ways in the config; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)"
+ "rebuild_note": "2026-12-23: entries for the next rebuild are in this file and split_ways in the config; the map is not rebuilt yet (tools/bulk/rebuild-queue.md)",
+ "full_check": "2026-12-27: names, levels, lines and lifts compared with the resort's own course map and list (charmant-hiuchi.jp): every level is the same or harder on ours. Without a name: 455177729 (lower メール or ラパン, both green) and 455177715 (the lower beginners' slope with perhaps ナチュール). The hidden lines 455177714, 455177716, 455177717 and 455177721 lie in areas the map names as ungroomed (非圧雪エリア: 飛山, サージ, 折谷, ジャクソン) without drawing a course or giving a level. The map has patrol signs without a number"
 }

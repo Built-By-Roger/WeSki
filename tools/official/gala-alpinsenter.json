@@ -1,22 +1,23 @@
 {
- "source": "the resort's own maps of Valsfjell and Blåbærfjell and the text of www.gala-alpin.no, read 2026-12-24; robots.txt open",
- "fetched": "2026-12-24",
+ "source": "the resort's own maps of Valsfjell and Blåbærfjell (www.gala-alpin.no, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "scheme": "colour",
- "partial": "only the runs named here; the other runs were not matched one by one",
  "runs": {},
  "way_ratings": {
   "474147210": 2,
   "474147218": 3,
-  "587668651": 1,
-  "785155544": 1,
-  "1158738242": 1
+  "587668651": 2,
+  "785155544": 2,
+  "1158738242": 2,
+  "1579973946": 1,
+  "1579973947": 1
  },
- "way_ratings_note": "read by place on a true plan by two readers, the second blind",
+ "way_ratings_note": "by place on the resort's own maps of Valsfjell and Blåbærfjell (www.gala-alpin.no, read 2026-12-26), two readings: 474147215 is 5, 474147211 is 3, 474147213 is 4, 474147223 is 9; the slopes beside the Gålågynten (10) and Trollheisen (11) are blue",
  "unconfirmed": {
-  "474147218": "the black run 6 or the red run 7 on the resort's map, unclear which",
-  "587668651": "the blue run 8 or the red run 7, unclear which",
-  "785155544": "the blue run 8 or the red run 7, unclear which",
-  "1158738242": "the blue run 8 or the red run 7, unclear which"
+  "474147218": "the black run 6 on the resort's map (both readers now), told only by its place",
+  "587668651": "probably the lower part of the red run 7 (second reader), told only by its place",
+  "785155544": "probably the red run 7 (second reader), told only by its place",
+  "1158738242": "the link from the red run 7 to the foot of the lift, no number of its own"
  },
  "changes": [
   {
@@ -36,6 +37,78 @@
    "source": "the resort's own maps of Valsfjell and Blåbærfjell and the text of www.gala-alpin.no, read 2026-12-24; robots.txt open",
    "date": "2026-12-24",
    "method": "the black 6 or the red 7, the readers could not tell: the harder, as a guess"
+  },
+  {
+   "run": "10, beside the Gålågynten",
+   "way": 1579973946,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own maps of Valsfjell and Blåbærfjell (www.gala-alpin.no, read 2026-12-26): 10, blue",
+   "date": "2026-12-26",
+   "method": "map, by number and place, both readers; made harder",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "11, beside the Trollheisen",
+   "way": 1579973947,
+   "from": 0,
+   "to": 1,
+   "source": "the resort's own maps of Valsfjell and Blåbærfjell (www.gala-alpin.no, read 2026-12-26): 11, blue",
+   "date": "2026-12-26",
+   "method": "map, by number and place, both readers; made harder",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "7",
+   "way": 785155544,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own maps of Valsfjell and Blåbærfjell (www.gala-alpin.no, read 2026-12-26): probably 7, red",
+   "date": "2026-12-26",
+   "method": "map, by place; made harder as a guess",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "7",
+   "way": 587668651,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own maps of Valsfjell and Blåbærfjell (www.gala-alpin.no, read 2026-12-26): probably 7, red",
+   "date": "2026-12-26",
+   "method": "map, by place; made harder as a guess",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "7",
+   "way": 1158738242,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own maps of Valsfjell and Blåbærfjell (www.gala-alpin.no, read 2026-12-26): probably 7, red",
+   "date": "2026-12-26",
+   "method": "map, by place; made harder as a guess",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
   }
- ]
+ ],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 5, 1, 3, 4, 10 and 11 placed the same way with the same colour; 474147218 is the black 6; 785155544 and 587668651 are probably the red 7, 1158738242 most likely belongs to it",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own maps of Valsfjell and Blåbærfjell (www.gala-alpin.no, read 2026-12-26). The page names four descents at Valsfjell; 8, blue, runs beside the green 9 on the map and may share a part of our 474147223. Not on ours: 8, 12, 13 and 15. No rescue number is printed"
 }

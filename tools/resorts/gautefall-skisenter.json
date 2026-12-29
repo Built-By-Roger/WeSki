@@ -35,5 +35,15 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "1126006528": "Gautefallet",
+  "1126006532": "Hotellfallet",
+  "1126006534": "Knerten",
+  "1126006531": "11",
+  "1126006526": "12",
+  "296353123": "12",
+  "1126006527": "12"
+ },
+ "way_names_note": "on the resort's own map with its typed list (gautefall.no, Loypekart-2026.pdf, read 2026-12-26), where 11 and 12 have a number and no name; two readings, the second blind, agree"
 }

@@ -15,21 +15,31 @@
   "871517222": 3,
   "871517224": 2,
   "871517213": 0,
-  "871517214": 0
+  "871517214": 0,
+  "871517220": 0
  },
- "changes": [],
- "way_ratings_note": "871517218 Diamond (black), 871517217 White (red) with its steep end 871517219 (black) and the green way round 871517215, 871517221 Silky (red) with its steep part 871517222 (black), 871517224 the red run to the 2nd pair lift, 871517213, 871517214, 871517211 and 871517212 Green A to C. All as on live.",
+ "changes": [
+  {
+   "run": "link from the 2nd pair lift to シルキー",
+   "way": "871517220",
+   "from": 2,
+   "to": 0,
+   "source": "the resort's course map 2026-27 (https://www.hachimantai.co.jp/winter/shimokura/course/)",
+   "date": "2026-12-27",
+   "method": "by place, two readings; steepest 30 m 20 degrees"
+  }
+ ],
+ "way_ratings_note": "871517218 Diamond (black), 871517217 White (red) with its steep end 871517219 (black) and the green way round 871517215, 871517221 Silky (red) with its steep part 871517222 (black), 871517224 the red run to the 2nd pair lift, 871517213, 871517214, 871517211 and 871517212 Green A to C. All as on live. 2026-12-27: 871517220, the link from the top of the 2nd pair lift to Silky, is green by two readings that were both sure.",
  "unconfirmed": {
-  "871517220": "The link from the 2nd pair lift to the Silky course is green on the map; kept red as on live, for the next rebuild.",
   "871517223": "Silky Powder has a name but no level on the map; kept red as on live."
  },
  "keep_live": {
-  "871517220": 2,
   "871517223": 2
  },
- "keep_live_note": "871517220, 871517223: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)",
+ "keep_live_note": "871517223: held at the live rating, so that a rebuild cannot make it easier (easier-at-rebuild.md, 2026-12-23)",
  "confirm": {
-  "way 871517220": "drawn green on the resort's 2026-27 course map as the link from the 2nd pair lift to the Silky course",
   "way 871517223": "named Silky Powder on the resort's 2026-27 course map, without a level"
- }
+ },
+ "source_check": "2026-12-27: every line compared with the map",
+ "second_reading": "2026-12-27: a second AI reader who saw the map and a plain plan of our lines, without our names or levels"
 }

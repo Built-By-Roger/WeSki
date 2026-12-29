@@ -58,7 +58,11 @@
   "1421617526": "8 Ebenalp",
   "1421617528": "5 Talabfahrt",
   "1416949829": "3 Heidi & Gigi Piste",
-  "1416949833": "2 KB-Piste"
+  "1416949833": "2 KB-Piste",
+  "1416949830": "2 KB-Piste",
+  "1416949834": "2 KB-Piste",
+  "1416949831": "3 Heidi & Gigi Piste",
+  "1416949832": "1 Horn"
  },
  "lift_unloading": {
   "121705853": {
@@ -69,5 +73,6 @@
    "end": true,
    "why": "its only onward run (10 Chlus) starts on the lift's line 50 m before the end wheel; read from the lines only, not from the resort's map"
   }
- }
+ },
+ "way_names_note": "the red lines of 2 and 3 go from the top of the Horn lift down to its base, 1 Horn is the blue area beside them: the resort's own winter map with its list of pistes (www.ebenalp.ch/de/winterkarte, read 2026-12-26), two readings agree"
 }

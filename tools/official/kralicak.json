@@ -1,6 +1,6 @@
 {
- "source": "the resort's own winter map 2025-26 (www.mujkralicak.cz/mapa-arealu-zima.htm), read 2026-12-24; robots.txt open",
- "fetched": "2026-12-24",
+ "source": "the resort's own winter map 2025-26 with its list (www.mujkralicak.cz, read 2026-12-24 and again 2026-12-26)",
+ "fetched": "2026-12-26",
  "scheme": "colour",
  "partial": "read: the runs of the D-line chair and of the Sedlo lift. Open: where the red part of run 3 ends on 1247661421, 1011024858, and Kurzovní (206970826, 1049410500), which the resort does not list",
  "runs": {
@@ -26,5 +26,7 @@
   "1011024858": "the map draws one run beside the Sedlo lift, on the other side",
   "206970826": "Kurzovní is not on the resort's current list; shown until run 5 Hynčická spojka is on our map. Not marked as a guess on the live map (2026-12-25): it is the only way at its level between some lifts.",
   "1049410500": "Kurzovní is not on the resort's current list; shown until run 5 Hynčická spojka is on our map"
- }
+ },
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every numbered line placed the same way; run 3 is blue, red through the forest down to the junction with 4, and blue again below it; nothing drawn for 1011024858, 206970826 and 1049410500",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own winter map 2025-26 with its list (www.mujkralicak.cz, read 2026-12-24 and again 2026-12-26). 1447719589 stays red to its end although the map is blue below the junction with 4. Not on ours: 5 Hynčická spojka (blue, 500 m) and the three fun parks (blue)"
 }

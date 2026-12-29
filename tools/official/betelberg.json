@@ -1,17 +1,41 @@
 {
- "source": "Adelboden-Lenk region trail map (skimap.org 44969), Betelberg piste numbers and colours",
- "fetched": "2026-12-15",
+ "source": "the resort's own panorama 2026-27 (www.adelboden-lenk.ch, rz_IGSAL_Prospekt_26-27_web.pdf, read 2026-12-26) and its list of slopes (www.adelboden-lenk.ch, open lifts and slopes, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "1 - Leiterli Stoss": 1,
   "10": 2,
   "13 - Hasler-Wallegg": 1,
   "17": 1,
   "2": 1,
-  "4": 3
+  "4": 3,
+  "11 - Mülkerblatten-Hasler": 1,
+  "8 - Mülkerblatten-Wallegg": 2,
+  "3 - Kehrweide": 2,
+  "5 - Balmen": 1,
+  "16 - Mauren": 1,
+  "12 - Hasler": 1,
+  "6 - Tschuggen": 2
  },
  "scheme": "colour",
  "unconfirmed": {
   "783687110": "the resort's site was opened, no map file found (2026-12-24)"
  },
- "second_reading": "2026-12-25: compared with the resort's own typed list with levels (www.adelboden-lenk.ch/en/Service/Lifts-and-pistes, Betelberg, 17 entries): nothing is rated too easy. 1, 2, 5, 11, 12, 13, 16 and 17 are blue and 3, 6, 8 and 10 red there, as on ours by name or by place (3 Kehrweide is way 29376879, 8 the lines between Mülkerblatten and Wallegg, 16 the lines at the Mauren lift). Our 4 (black, way 148806234) is not in the list and stays black. Our 14 (446057478, blue, 16 % on average) is not the list's 14, a speed track elsewhere; the only pistes in the list on that side are blue."
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every numbered line placed the same way; 4380590 is 11, blue; no piste where 783684286 runs; 783687112 is 8 (red) or one of the orange fun slopes",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own panorama 2026-27 (www.adelboden-lenk.ch, rz_IGSAL_Prospekt_26-27_web.pdf, read 2026-12-26) and its list of slopes (www.adelboden-lenk.ch, open lifts and slopes, read 2026-12-26). 783687111 is the lower part of 13 (blue on the map) and keeps red; 446057478 (called 14 on ours, blue) and 783684281 are not drawn; 783687110 has no line of its own beside 1. Drawn there and not on ours: the fun slopes 7, 9, 14 and 15 (orange), 2a (blue), more branches of 6 and 8 (red)",
+ "changes": [
+  {
+   "run": "11 - Mülkerblatten-Hasler (no name before)",
+   "way": 4380590,
+   "from": 2,
+   "to": 1,
+   "source": "the resort's own panorama 2026-27 (www.adelboden-lenk.ch, rz_IGSAL_Prospekt_26-27_web.pdf, read 2026-12-26) and its list of slopes (www.adelboden-lenk.ch, open lifts and slopes, read 2026-12-26): 11 Mülkerblatten - Hasler, blue",
+   "date": "2026-12-26",
+   "method": "map by number and place, list by name; easier",
+   "second_read": {
+    "to": 1,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ]
 }

@@ -76,7 +76,8 @@ check the map on disk without rebuilding. It never uploads. The judgement steps 
 **Several sources.** Never rate or hide on one picture alone. The resort's newest trail map (PDF or image), its run
 list or feed, its interactive map where robots.txt allows it, skimap.org's maps of other years, OpenStreetMap, aerial
 photos and the terrain each catch different mistakes. Write each one used, with its date, in the freshness record
-and the official json's `source`.
+and the official json's `source`, with its full address. Fetch each one with
+`node tools/dev/fetch_allowed.mjs <https address> <file>`, which refuses an address that robots.txt closes.
 
 **Listed runs missing from OpenStreetMap** (step 15): a run on the resort's list or trail map that OpenStreetMap does
 not have is drawn by hand, as Sugarbush's Rob Roy (`extra_trails` in the resort config, with `extra_note` saying the
@@ -121,6 +122,8 @@ question+="..."`, and in the row. Never make a rating easier, and never hide a n
    spelling} (Breckenridge: Vista Haus, Ski Hill Grill), and drop non-places (information boards, numbered buildings)
    with `skip_pois`. Only fix names you are sure of. Since 2026-12-15, `build_data.py` leaves out buildings named
    after a lift.
+   Compare every first aid, ski patrol and medical place with the resort's own map: a wrong or moved one with an
+   ordinary name ("First Aid") cannot be found any other way (since 2026-12-26).
 8. **Runs that climb:** `node tools/check_downhill.mjs <id>`. For each one over 12 m:
    `node tools/fit_terrain.mjs <id> <osm ids> --pic <dir>`, then look at the picture. Write it (`--write`) only when
    the fitted line stays on the same run and moves 70 m or less. `way_pts` cannot move a run drawn from an area
@@ -136,11 +139,15 @@ question+="..."`, and in the row. Never make a rating easier, and never hide a n
    - Look at the debug pictures of runs off by more than 15 m with strong evidence. On open bowls and wide slopes,
      the found strip is usually the neighbouring run: leave it. Move a line (`--write --osm`) only under the safety
      rules in `docs/LINE_ACCURACY.md`. Say in the row how many runs had no photo.
+   - "Done" means that every run with forest beside it was looked at by eye. For runs the program found on their strip,
+     squares of about 1.5 km with the lines on them are enough; enlarge what looks off or has no strip.
+   - Austria: where the photo shows only crowns, look at the laser ground and surface. When a line may be moved on
+     them: the five conditions in `docs/LINE_ACCURACY.md` ("Laser pictures show what crowns hide").
 10. **Rebuild** after any config change (`pipeline.py <id> --no-index`), and run steps 2, 6 and 8 again.
     Then compare with the copy skiers have now, also after a correction of a live copy and before sending any copy on:
     `node tools/check_lost_runs.mjs <folder of the live map> <folder of the new map>` (each with `resort.json`,
     `graph.json` when the graph is not inside, and `terrain.bin`). It lists every run whose top could be reached from the
-    lifts before and cannot now, by level and uphill setting. The trips between lifts can all work and a run still be cut
+    lifts before and cannot now, and every run whose foot led to a lift and does not now, by level and uphill setting. The trips between lifts can all work and a run still be cut
     off (Sasquatch Mountain, 2026-12-23). A lost run needs its real way, or a word to the controller why it is right.
     When a ride time, a join, a level or a line changed, compare the trips too:
     `node tools/compare_trips.mjs <folder of the live map> <folder of the new map>`, and once more with

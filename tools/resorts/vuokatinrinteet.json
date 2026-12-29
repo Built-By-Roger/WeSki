@@ -42,7 +42,9 @@
  },
  "way_names": {
   "24243318": "Pohjoisrinteiden tuolihissi",
-  "24243397": "Itärinteiden tuolihissi"
+  "24243397": "Itärinteiden tuolihissi",
+  "327627643": "Freestyle Park"
  },
- "lift_names_source": "the resort's opening hours page and slope map (vuokatti.fi), read 2026-12-24"
+ "lift_names_source": "the resort's opening hours page and slope map (vuokatti.fi), read 2026-12-24",
+ "way_names_note": "6 on the resort's own slope map with its list (vuokatti.fi, rinnekartta.pdf, read 2026-12-26)"
 }

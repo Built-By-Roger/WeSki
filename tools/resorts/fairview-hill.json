@@ -38,5 +38,11 @@
  },
  "drop_ways": {
   "896926912": "Hogs Back: on neither the resort's interactive trail map nor the run list beside it (skifairview.com/trail-map), read 2026-12-24, by two readers"
- }
+ },
+ "way_names": {
+  "896919778": "Black Duck Boggle",
+  "896919769": "Main Tow",
+  "896919771": "T-Bar"
+ },
+ "way_names_note": "as in Fairview's own snow report (skifairview.com/snow-report, the runs listed under each lift, read 2026-12-26): Green Island, Friedenstal Fall and Gage Glide belong to the T-Bar"
 }

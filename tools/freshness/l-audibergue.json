@@ -3,15 +3,18 @@
  "name": "L'Audibergue",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": null,
+  "year": 2022,
+  "source": "the operator's trail map (stations-greolieres-audibergue.com, plan des pistes, Mouliere-ski-1, uploaded 2022-12 and still the one on its page) with the letters and names on that page: green, blue, red and black",
   "url": null,
   "skimap_area": "699",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-23"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "the operator's trail map (stations-greolieres-audibergue.com, plan des pistes, Mouliere-ski-1, uploaded 2022-12 and still the one on its page) with the letters and names on that page: green, blue, red and black",
+  "fetched": "2026-12-23"
+ },
  "osm": {
   "built": "2026-12-13"
  },
@@ -19,12 +22,12 @@
   "source": "IGN RGE ALTI 1 m (other 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-27",
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-27",
+  "note": "Partly checked (#837): no open map or list with levels could be read on 2026-12-27; the levels stay as read before. See tools/bulk/full-checks-zzb.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

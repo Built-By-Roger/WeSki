@@ -91,7 +91,14 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
 
 - Config `links` take a third element `"hike"`: `["<lift> (top)", "trail:X", "hike"]` walks from the lift end to the
   top of X (both ways), for hike-to terrain (Keystone's bowls, Park City's Jupiter and Pinecone ridges, Whiteface's
-  Slides). Directions show it as a walk.
+  Slides). Directions show it as a walk. A fourth element, `[[lon, lat], ...]`, gives points in between: round a lake.
+- Config `walks`, a list of lines `[[[lon, lat], ...], ...]`, draws a walk by hand where OpenStreetMap has none, for example
+  over a road bridge between two lift bottoms (Galibier-Thabor, Arêches). Each end is tied to the lift end within 25 m of
+  it, else to the nearest run or path within 25 m. It replaces the straight join between the same two points. Say the
+  source and the date in `walks_note`.
+  **A new walk or hike to a run needs a resort source** (its map, its page or the name of a gate, with the date); our terrain
+  alone is not enough, because it does not show whether the slope beside the way is safe or open (2026-12-28). Short joins
+  where two drawn lines simply end beside each other stay allowed.
 - `two_way_lifts` in a resort config marks a lift that carries skiers both ways (Zermatt's Rote Nase), by its
   name or its way number. Use the way number when the lift has no name of its own or shares it: "Lift" means every
   lift without a name (at Biwako Valley it opened two chairs for riding down). `isolated_lifts` takes numbers too. OpenStreetMap's
@@ -164,6 +171,17 @@ The goal (2026-11-18) is that every run on the resort's own list is on the map, 
   runs no lift reaches, dead ends, loose ends, overshoots, lift ends with no run, lifts outside the network, long made-up
   joins and uphill "ski" joins; `tests/connections*.test.js` fails on anything new beyond each resort's allow-list in
   `tests/fixtures/connections/<id>.json`.
+- **Straight joins over water, a railway or a cliff.** `tools/build_data.py` asks `tools/barriers.py` before it ties a place,
+  a lift station or a loose run end to something with a straight line. A place gets the nearest path or run on
+  its own side that leads to a lift (160 m), or none: then directions say there is no way. A join between lifts and runs goes
+  along a mapped path where one leads there (over its bridge, round the lake) and is at most twice as long; without one it is
+  left out. A join that is the only way from one lift to another stays, and the build prints `LOOK: the only way between two
+  lifts leads through ...`; so does a `links` line of the config that crosses one. Look at the map there: draw the bridge or tunnel people use, or take the join out. What counts comes from the
+  extract (streams, tunnels and railway bridges do not); an extract without any water is checked against ESA WorldCover, where water at the very end of a walk is a shore (up to 35 m).
+- `python3 tools/check_water.py <id>` lays the made-up joins and the shown runs of a built map over WorldCover's open water
+  (10 m, 2021) and lists what lies over it. It changes nothing. It misses ponds dug after 2021 and most rivers narrower
+  than about 10 to 15 m (15 of 19 known crossings found at Sölden on the line itself, 19 with the look to the side, but only
+  2 of 8 at St. Johann in Tirol): a map without finds is not a map without crossings. It also takes deep shadow on a steep slope for water now and then, so look at the place first.
 - `tests/resort-maps.js` fails when a run on the resort's list cannot be reached from any lift without the hidden runs and
   lifts, which directions never use. After a look at the map, write the reason under `unreachable` in the same file,
   starting with `climb:` (only over an uphill stretch; the test makes sure that directions find it), `no way:` (none
@@ -225,6 +243,10 @@ map, out of search, labels, on-trail detection and directions (lift tracking sti
   (owner, 2026-12-15). A run the resort shows is drawn, closed or not: being closed today, called abandoned in
   OpenStreetMap, or lying near another run is never on its own a reason to hide. Two runs side by side are merged
   only as the resort draws them: two runs (`separate_runs`), one run with two names (one stretch, both names), or one;
+- before a run is hidden by hand, a second reader who has not seen our names looks for it on the resort's map and does not
+  find it. One exception (2026-12-27, Hinteres Edltal at Feuerkogel): where no map of the resort is open to us, a page of the
+  resort that names the line as something other than a run (a marked snowshoe trail) takes the reader's place, together with
+  the resort's own list of runs without it. That the line is merely absent from a list or a page is not enough;
 - lifts are never hidden by geometry: those that fail "a listed run starts at the top and listed terrain reaches the
   bottom" are printed as "lift to review". All 122 flagged on 2026-11-20 were checked by hand and are real public lifts
   (gondolas from town, glacier and beginner lifts, Saalbach's lifts whose runs match by number only).

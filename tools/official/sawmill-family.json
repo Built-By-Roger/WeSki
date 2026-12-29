@@ -1,6 +1,6 @@
 {
- "source": "Ski Sawmill trail map 2025",
- "fetched": "2026-12-14",
+ "source": "the resort's own page with a list of its runs for each level (skisawmill.com, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Bark Peeler's Trail": 0,
   "Double Bucker": 2,
@@ -10,7 +10,10 @@
   "Nancy's Run": 1,
   "Ripsaw": 2,
   "Sawdust Trail": 1,
-  "Upper Buzzsaw": 1
+  "Upper Buzzsaw": 1,
+  "Lower Pete's Run": 2,
+  "Upper Pete's Run": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "partial_check": "2026-12-26: names and levels compared with the list; every one agrees. No picture of a trail map there, so lines and lifts were not compared. On the list and not on ours: Sawmill Run (blue) and Chainsaw (black)"
 }

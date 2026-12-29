@@ -38,7 +38,366 @@
  "way_names": {
   "513101461": "第1ペアリフト",
   "513101462": "第2ペアリフト",
-  "513101463": "第3ペアリフト"
+  "513101463": "第3ペアリフト",
+  "513101451": "林間コース",
+  "513101459": "一般ゲレンデ第2 / 第1",
+  "513101453": "上級チャレンジコース",
+  "513101455": "壁",
+  "513101457": "ジャイアント第2 / 第1",
+  "513101458": "イースタンコース"
  },
- "lift_names_source": "the resort's lift status page and course map (www.nayoro.co.jp/piyashiri), read 2026-12-24"
+ "lift_names_source": "the resort's lift status page and course map (www.nayoro.co.jp/piyashiri), read 2026-12-24",
+ "way_names_note": "the resort's map (https://www.nayoro.co.jp/piyashiri/) and typed run list (/piyashiri/status/), read 2026-12-27; lift names: see lift_names_source",
+ "split_ways": {
+  "513101460": [
+   [
+    142.510896,
+    44.41175
+   ],
+   "樹氷コース",
+   "林間コース"
+  ]
+ },
+ "split_ways_note": "513101460 at the top of the 2nd pair lift, where the name changes",
+ "way_tags": {
+  "513101461": {
+   "aerialway:occupancy": "2"
+  },
+  "513101462": {
+   "aerialway:occupancy": "2"
+  },
+  "513101463": {
+   "aerialway:occupancy": "2"
+  }
+ },
+ "way_tags_note": "seats: ペアリフト on the same map",
+ "way_pts": {
+  "20513101460": {
+   "pts": [
+    [142.510896, 44.41175],
+    [142.510915, 44.411095],
+    [142.510899, 44.410628],
+    [142.510791, 44.410313],
+    [142.510481, 44.409616],
+    [142.510111, 44.409191],
+    [142.510003, 44.40901],
+    [142.509993, 44.408071],
+    [142.510057, 44.407888],
+    [142.510733, 44.406822],
+    [142.510786, 44.406638],
+    [142.510732, 44.406454],
+    [142.510517, 44.406102],
+    [142.510561, 44.405895],
+    [142.510727, 44.405634],
+    [142.510797, 44.405558],
+    [142.511151, 44.405388],
+    [142.511779, 44.405201],
+    [142.512058, 44.405005],
+    [142.512208, 44.404841],
+    [142.51218, 44.404623],
+    [142.512209, 44.404308],
+    [142.512256, 44.404172],
+    [142.512367, 44.404089],
+    [142.512555, 44.404069],
+    [142.512907, 44.404114],
+    [142.513083, 44.404125],
+    [142.513272, 44.404113],
+    [142.513748, 44.404043],
+    [142.514354, 44.404043],
+    [142.514616, 44.404013],
+    [142.515013, 44.403894],
+    [142.51511, 44.403825],
+    [142.515411, 44.403442],
+    [142.51547, 44.403251],
+    [142.515303, 44.402868],
+    [142.514788, 44.40267]
+   ],
+   "len": 1350,
+   "why": "Road bend about 830 to 1060 m below the top moved up to 20 m onto the excavated road on the Japanese aerial photo (GSI, 2016), one continuous road with no other shown run on it. Exception to the photo score, which hardly changes (0.47 before, 0.48 after) because only this bend moves; length 1350 to 1341 m, climb 0.1 m before and after, steepest 30 m 18.4 to 18.5 degrees on ground about 620 m below the top that was not moved."
+  },
+  "513101451": {
+   "pts": [
+    [142.510481, 44.409616],
+    [142.510709, 44.40945],
+    [142.510856, 44.409313],
+    [142.510916, 44.409186],
+    [142.510949, 44.409006],
+    [142.510982, 44.40833],
+    [142.510976, 44.408105],
+    [142.510946, 44.407925],
+    [142.510849, 44.407567],
+    [142.51083, 44.406847],
+    [142.510786, 44.406638]
+   ],
+   "len": 358,
+   "why": "Moved up to 15 m into its own clear lane on the Japanese aerial photo (GSI, 2016). Photo score 0.31 before, 0.86 after; length 358 to 344 m, climb 0 before and after, steepest 30 m 19 degrees before and after."
+  },
+  "513101460": {
+   "pts": [
+    [
+     142.508441,
+     44.415521
+    ],
+    [
+     142.508351,
+     44.415927
+    ],
+    [
+     142.508349,
+     44.416332
+    ],
+    [
+     142.508322,
+     44.416738
+    ],
+    [
+     142.508492,
+     44.417024
+    ],
+    [
+     142.508697,
+     44.417165
+    ],
+    [
+     142.508901,
+     44.417306
+    ],
+    [
+     142.509343,
+     44.417373
+    ],
+    [
+     142.509743,
+     44.417304
+    ],
+    [
+     142.509989,
+     44.417112
+    ],
+    [
+     142.510376,
+     44.41699
+    ],
+    [
+     142.510801,
+     44.416912
+    ],
+    [
+     142.511147,
+     44.4167
+    ],
+    [
+     142.511403,
+     44.416409
+    ],
+    [
+     142.511572,
+     44.416155
+    ],
+    [
+     142.511665,
+     44.415856
+    ],
+    [
+     142.511773,
+     44.415657
+    ],
+    [
+     142.512036,
+     44.415517
+    ],
+    [
+     142.512083,
+     44.415456
+    ],
+    [
+     142.512129,
+     44.415395
+    ],
+    [
+     142.512177,
+     44.415333
+    ],
+    [
+     142.512224,
+     44.415272
+    ],
+    [
+     142.512235,
+     44.4152
+    ],
+    [
+     142.512246,
+     44.415128
+    ],
+    [
+     142.512256,
+     44.415056
+    ],
+    [
+     142.512267,
+     44.414984
+    ],
+    [
+     142.512239,
+     44.414903
+    ],
+    [
+     142.51221,
+     44.41482
+    ],
+    [
+     142.512183,
+     44.414738
+    ],
+    [
+     142.512154,
+     44.414655
+    ],
+    [
+     142.512127,
+     44.414574
+    ],
+    [
+     142.512099,
+     44.414491
+    ],
+    [
+     142.51207,
+     44.414409
+    ],
+    [
+     142.512043,
+     44.414327
+    ],
+    [
+     142.512014,
+     44.414245
+    ],
+    [
+     142.511976,
+     44.414162
+    ],
+    [
+     142.511938,
+     44.414077
+    ],
+    [
+     142.5119,
+     44.413994
+    ],
+    [
+     142.511861,
+     44.413911
+    ],
+    [
+     142.511823,
+     44.413827
+    ],
+    [
+     142.511785,
+     44.413744
+    ],
+    [
+     142.511747,
+     44.41366
+    ],
+    [
+     142.511708,
+     44.413576
+    ],
+    [
+     142.51167,
+     44.413493
+    ],
+    [
+     142.511632,
+     44.41341
+    ],
+    [
+     142.511594,
+     44.413326
+    ],
+    [
+     142.511555,
+     44.413242
+    ],
+    [
+     142.511517,
+     44.413159
+    ],
+    [
+     142.511479,
+     44.413075
+    ],
+    [
+     142.511441,
+     44.412992
+    ],
+    [
+     142.511385,
+     44.412919
+    ],
+    [
+     142.51133,
+     44.412846
+    ],
+    [
+     142.511274,
+     44.412774
+    ],
+    [
+     142.511218,
+     44.4127
+    ],
+    [
+     142.511164,
+     44.412627
+    ],
+    [
+     142.511108,
+     44.412555
+    ],
+    [
+     142.511087,
+     44.412474
+    ],
+    [
+     142.511066,
+     44.412394
+    ],
+    [
+     142.511045,
+     44.412314
+    ],
+    [
+     142.511023,
+     44.412233
+    ],
+    [
+     142.511002,
+     44.412152
+    ],
+    [
+     142.510981,
+     44.412073
+    ],
+    [
+     142.51096,
+     44.411992
+    ],
+    [
+     142.510939,
+     44.411911
+    ],
+    [
+     142.510918,
+     44.411831
+    ]
+   ],
+   "len": 723,
+   "why": "2026-12-27: the first 282 m were drawn over a bank of 47 degrees inside the area closed to skiers. The new first 593 m go round it in a wide loop to the north, as the resort's map draws course 9; from the old station at 142.5120 E, 44.4155 N on, the line is unchanged. Steepest 30 m 15.9 degrees, climbs 1.8 m in all"
+  }
+ },
+ "way_pts_note": "longer than the 200 m allowed for a piece: agreed exception, 2026-12-27, because the resort's page (https://www.nayoro.co.jp/piyashiri/) gives 樹氷コース 700 m, steepest 15 degrees, least 3, and its map (https://www.nayoro.co.jp/piyashiri/wp-content/themes/piyashiri2023/mapimg/animationMAP_base_2025.png) draws it round the outer edge of the closed wood. Traced on the GSI aerial photo (seamlessphoto); a second AI reader who saw the photo without this line found the same loop as the only nearly continuous open way. The photo shows open grass, no marked course: between 142.5085 E, 44.4170 N and 142.5100 E, 44.4171 N the line can be 20 to 30 m off, and near 142.5114 E, 44.4164 N the gap between the trees is only 8 to 10 m. len is that of the run before the change (OpenStreetMap's line, first part of the cut). After a rebuild check that the runs 513101455 to 513101458 still join it, and the walk to the peak"
 }

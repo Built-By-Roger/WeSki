@@ -12,5 +12,6 @@
   "Wasenalpstrasse": 1
  },
  "scheme": "colour",
- "second_reading": "2026-12-25: a second reader saw only pieces of the resort's own map, without our ratings: 8 pistes; the blue 1 to 3, red 1 to 3 and black 1 agree with ours. The blue 4 Jochtwald, beside the black run of the same name, is not on ours."
+ "second_reading": "2026-12-25: a second reader saw only pieces of the resort's own map, without our ratings: 8 pistes; the blue 1 to 3, red 1 to 3 and black 1 agree with ours. The blue 4 Jochtwald, beside the black run of the same name, is not on ours.",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared again with the resort's own piste map (www.rothwald.ch, read 2026-12-26), also by a second reader; every level is the same. Not on ours: the blue 4 Jochtwald (a zigzag beside the black run of the same name). The rescue number stands on www.rothwald.ch/service/rettung-notfaelle.php, see src/emergency.json"
 }

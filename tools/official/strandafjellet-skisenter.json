@@ -2,7 +2,23 @@
  "source": "the resort's piste map with typed run list (October 2021) at www.strandafjellet.no/en/loypekart, read 2026-12-24; robots.txt open",
  "fetched": "2026-12-24",
  "scheme": "colour",
- "runs": {},
+ "runs": {
+  "Grøneløypa": 0,
+  "Skareløypa": 1,
+  "Raudeløypa": 2,
+  "Alpinisten": 2,
+  "Familieløypa": 0,
+  "Skitreffen": 2,
+  "Mini alpinisten": 0,
+  "Snøkvit": 0,
+  "Roaldsvegen": 0,
+  "Fallet": 2,
+  "Stien": 2,
+  "World Cup Løypa": 3,
+  "Meraftaløypa øvre": 2,
+  "Turisten": 0,
+  "Meraftaløypa nedre": 0
+ },
  "way_ratings": {
   "1117075292": 2,
   "1117075295": 0,
@@ -38,8 +54,11 @@
   "1117075289": 2,
   "1117075266": 0,
   "1117075268": 2,
-  "1117075272": 2
+  "1117075272": 2,
+  "21117075269": 0
  },
  "way_ratings_note": "By place, two readers. 1117075268 is 10 Meraftaløypa øvre, red: no longer a guess. 1117075263 is the last stretch that green 7 Roaldsvegen shares with red 12 and 16: the green run really uses it, so it keeps green (7 green, 12 and 16 red). 1117075260 is 7 as well, green: read again on 2026-12-24 on the map the resort shows today (October 2021), this time both readers sure, so it is no longer a guess (21.9 degrees on its steepest 30 m). 1117075291 is a green link on the map and red on live: the harder kept.",
- "changes": []
+ "changes": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every name as here, sure, 1117075256 and 1117075275 likely",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own map with its typed run list (www.strandafjellet.no, Løypekart_okt2021_2.jpg, read 2026-12-26); every level is the same or harder on ours. Not on ours: 9 and 15. No rescue number of the ski patrol found"
 }

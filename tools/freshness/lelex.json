@@ -4,16 +4,16 @@
  "trail_map": {
   "season": null,
   "year": null,
-  "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station monts-jura, sector Lélex - Crozet), 2026-12-17",
-  "url": null,
+  "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station monts-jura, sector Lélex - Crozet), read again 2026-12-22: all 21 downhill pistes unchanged since 2026-12-17",
+  "url": "https://bulletinv3.lumiplan.pro/bulletin.php?station=monts-jura",
   "skimap_area": "938",
   "skimap_map": null,
-  "read_on": "2026-12-17"
+  "read_on": "2026-12-27"
  },
  "feed": [],
  "ratings": {
-  "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station monts-jura, sector Lélex - Crozet), 2026-12-17",
-  "fetched": "2026-12-17"
+  "source": "the resort's piste bulletin (Lumiplan, bulletinv3.lumiplan.pro station monts-jura, sector Lélex - Crozet), read again 2026-12-22: all 21 downhill pistes unchanged since 2026-12-17",
+  "fetched": "2026-12-22"
  },
  "osm": {
   "built": "2026-12-13"
@@ -22,12 +22,12 @@
   "source": "IGN RGE ALTI 1 m (other 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-27",
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-27",
+  "note": "Partly checked (#837): levels, names and lifts against the resort's own list; its map could not be read. See tools/bulk/full-checks-zz.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

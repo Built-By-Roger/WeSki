@@ -31,11 +31,54 @@
   "skimap": "1658",
   "web": "https://www.shigakogen.gr.jp/"
  },
+ "way_pts": {
+  "456113017": {
+   "pts": [
+    [138.530331, 36.762863],
+    [138.530504, 36.762867],
+    [138.530731, 36.762777],
+    [138.531792, 36.762195],
+    [138.531998, 36.762051],
+    [138.532145, 36.761929]
+   ],
+   "len": 192,
+   "why": "Drawn along the tree edge; moved onto the middle of the cut on the GSI photo of 2022 (read 2026-12-27)"
+  }
+ },
  "area_name": "奥志賀高原スキー場",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "456113024": "エキスパートコース",
+  "456113026": "林間コース",
+  "456113025": "第3ゲレンデ",
+  "939097473": "第4ゲレンデ",
+  "456113027": "第1ゲレンデ",
+  "92190502": "奥志賀ゴンドラ",
+  "92190503": "第3高速ペアリフト",
+  "92190504": "第4ペアリフト",
+  "92190498": "第2高速ペアリフト",
+  "309503825": "第1ペアリフト"
+ },
+ "way_names_note": "the resort's own list (https://okushigakogenresort.com/winter/ski/) and course map of October 2024, read 2026-12-27",
+ "way_tags": {
+  "309503825": {
+   "aerialway:occupancy": "2"
+  },
+  "92190498": {
+   "aerialway:detachable": "yes"
+  },
+  "92190503": {
+   "aerialway:detachable": "yes"
+  }
+ },
+ "way_tags_note": "seats: 第1ペアリフト on the same page. Fast: the course map on that page prints 第2高速ペアリフト and 第3高速ペアリフト (high-speed), read 2026-12-27; the name is the only sign of the speed",
+ "two_way_lifts": [
+  "奥志賀ゴンドラ"
+ ],
+ "two_way_lifts_note": "price rows on https://okushigakogenresort.com/winter/ski/: \"ゴンドラ片道 1,800\", \"ゴンドラ往復 2,500\" (one way, return), read 2026-12-27"
 }

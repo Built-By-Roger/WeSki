@@ -46,5 +46,8 @@
  ],
  "isolated_notes": {
   "Surface lift": "rule: not joined to the rest of the lifts on the map"
+ },
+ "drop_ways": {
+  "1044772373": "a short lift by the hotel, without a name: neither drawn on nor in the list of lifts (A to H) of the resort's own piste map 2024 and its list (trillevallen.se, Trille_pistkarta-2024-2.jpg, read 2026-12-26), found so by two readers"
  }
 }

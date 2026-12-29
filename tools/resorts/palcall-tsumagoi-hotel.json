@@ -31,6 +31,50 @@
   "skimap": "1460",
   "web": "https://palcallresort.com/"
  },
+ "way_pts": {
+  "502983730": {
+   "pts": [
+    [138.433844, 36.561247],
+    [138.434118, 36.560993],
+    [138.434638, 36.560657],
+    [138.43547, 36.56026],
+    [138.436114, 36.56023],
+    [138.436457, 36.560191],
+    [138.438517, 36.560213],
+    [138.43944, 36.560119],
+    [138.440018, 36.559956],
+    [138.440128, 36.55989],
+    [138.440375, 36.559666],
+    [138.441007, 36.55896],
+    [138.441214, 36.558805],
+    [138.441422, 36.55868],
+    [138.441559, 36.558627],
+    [138.44195, 36.558365],
+    [138.442428, 36.55817],
+    [138.442889, 36.558049],
+    [138.443689, 36.557908],
+    [138.445043, 36.557479],
+    [138.445356, 36.557408],
+    [138.4466, 36.557244],
+    [138.447792, 36.556977],
+    [138.448473, 36.556899],
+    [138.449176, 36.556705],
+    [138.449981, 36.556602],
+    [138.450683, 36.556615],
+    [138.4518, 36.556735],
+    [138.452588, 36.556913],
+    [138.454004, 36.556826],
+    [138.456219, 36.556284],
+    [138.456332, 36.556236],
+    [138.456595, 36.555994],
+    [138.457851, 36.556235],
+    [138.45851, 36.556322],
+    [138.458939, 36.556331]
+   ],
+   "len": 2427,
+   "why": "130 m moved up to 13 m onto the middle of the lane, the line ran in the trees beside it; photo-cut score 0.44 -> 0.44: written exception (2026-12-28); climb 0.1 -> 0.2 m, steepest 30 m 18 degrees as before; GSI aerial photo 2015/2016, looked at enlarged 2026-12-28"
+  }
+ },
  "area_name": "パルコール嬬恋リゾート スキー & ホテル",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",
@@ -39,6 +83,64 @@
   "other": 100.0
  },
  "drop_ways": {
-  "92183475": "not on the resort's course map of October 2026 and not in its lift status list (palcallresort.com, both read 24 Dec 2026)"
- }
+  "92183475": "not on the resort's course map of October 2026 and not in its lift status list (palcallresort.com, both read 24 Dec 2026)",
+  "92183478": "not on the resort's course map of October 2026 (https://palcallresort.com/course-guide/), not in its lift status list and not in its safety report 令和7年度 (read 2026-12-27); a second reader did not find it",
+  "502983736": "not on the resort's course map of October 2026 (https://palcallresort.com/course-guide/), not in its lift status list and not in its safety report 令和7年度 (read 2026-12-27); a second reader did not find it",
+  "20502983737": "the end of 502983737 below the foot of B-3, down to the lift that is gone: not on the resort's course map of October 2026 (https://palcallresort.com/course-guide/), not in its lift status list and not in its safety report 令和7年度 (read 2026-12-27); a second reader did not find it"
+ },
+ "way_names": {
+  "502983726": "D-1",
+  "183926687": "D-2",
+  "502983729": "D-4",
+  "502983731": "D-3 / D-6",
+  "502983730": "D-9 / C-1",
+  "502983728": "D-5 / C-2",
+  "502983732": "C-4",
+  "502983738": "C-3",
+  "502983740": "D-7 / A-2",
+  "502983735": "B-6 / A-4",
+  "502983739": "A-1",
+  "502983734": "B-3",
+  "502983733": "B-4"
+ },
+ "way_names_note": "the resort's course map of October 2026 (https://palcallresort.com/course-guide/), read 2026-12-27",
+ "way_tags": {
+  "92183474": {
+   "aerialway:occupancy": "2",
+   "aerialway:detachable": "yes"
+  },
+  "92183476": {
+   "aerialway:occupancy": "2"
+  },
+  "92183473": {
+   "aerialway:detachable": "yes"
+  }
+ },
+ "way_tags_note": "seats: 第2高速ペアリフト, 第3ペアリフト on the same map; high-speed: the resort's lift status list names 第1高速リフト and 第2高速リフト (https://palcallresort.com/course-guide/, read 2026-12-28)",
+ "two_way_lifts": [
+  "92183472"
+ ],
+ "two_way_lifts_note": "嬬恋ゴンドラ: hours of winter 2026-27 \"【ゴンドラ】・上り 8:15〜14:00 ・下り 15:15\" and \"下り最終：15:15\", and the price row \"ゴンドラ券（片道）2,000円\" on https://palcallresort.com/lifttickets/, read 2026-12-27",
+ "split_ways": {
+  "502983737": [
+   [
+    138.463472,
+    36.553
+   ],
+   "",
+   ""
+  ]
+ },
+ "split_ways_note": "cut at the foot of B-3 (502983734): the part below only led to the lift 92183478, which is gone",
+ "links": [
+  [
+   "trail:B-3 (bottom)",
+   "trail:B-4"
+  ],
+  [
+   "trail:B-4 (bottom)",
+   "嬬恋ゴンドラ (base)"
+  ]
+ ],
+ "links_note": "the way off B-3 and B-4 since the lift below them is gone: from the foot of B-4 (1,468 m) on foot to the foot of the gondola (1,471 m), 384 m with 4 m of climb, and from the foot of B-3 (1,453 m) 111 m back up to it, 14 m of climb. Reason: the map draws one open, skiable area inside the boundary from the foot of both runs past the hotel to the gondola (agreed with the controller of the checks, 2026-12-27)"
 }

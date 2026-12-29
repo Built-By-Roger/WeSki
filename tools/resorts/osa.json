@@ -30,6 +30,89 @@
   "skimap": "1775",
   "web": "https://osaski.co.jp/"
  },
+ "way_pts": {
+  "116906999": {
+   "pts": [
+    [132.209343, 34.74559],
+    [132.209741, 34.7455],
+    [132.209864, 34.745489],
+    [132.209915, 34.745515],
+    [132.209901, 34.745564],
+    [132.209713, 34.745696],
+    [132.209604, 34.745837],
+    [132.209385, 34.746017],
+    [132.209345, 34.746113],
+    [132.20936, 34.746192],
+    [132.209413, 34.746226],
+    [132.209543, 34.746226],
+    [132.210047, 34.746147],
+    [132.210422, 34.746074],
+    [132.210614, 34.746023],
+    [132.210751, 34.746023],
+    [132.211016, 34.74611],
+    [132.211071, 34.746124],
+    [132.211139, 34.746122],
+    [132.211231, 34.746092],
+    [132.21132, 34.74604],
+    [132.211508, 34.745972],
+    [132.21164, 34.745939],
+    [132.211771, 34.745924],
+    [132.211871, 34.745881],
+    [132.211939, 34.745802],
+    [132.212011, 34.745632],
+    [132.212078, 34.74558],
+    [132.2124, 34.745433],
+    [132.212584, 34.745303],
+    [132.212666, 34.745219],
+    [132.212728, 34.745129],
+    [132.212769, 34.744892]
+   ],
+   "len": 548,
+   "why": "Moved onto its road between about 320 and 450 m from its top, read by eye from the 2022 aerial photo (GSI) with a metre grid, 2026-12-28 (#837). It lay up to 17 m beside it, in closed forest. One continuous road with no other shown run on it. Photo score 0.02 before and after, so the line check alone would put it back. Climb 0.8 m as before, steepest 30 m 17.4 degrees before, 17.6 after. Kept under the rule for a line in closed forest in docs/LINE_ACCURACY.md."
+  },
+  "451859164": {
+   "pts": [
+    [132.20939, 34.744839],
+    [132.209477, 34.744979],
+    [132.209518, 34.745079],
+    [132.209492, 34.745178],
+    [132.209321, 34.74539],
+    [132.209307, 34.745498],
+    [132.209343, 34.74559]
+   ],
+   "len": 86,
+   "why": "Moved onto its clearing, read by eye from the 2022 aerial photo (GSI) with a metre grid, 2026-12-28 (#837). It lay up to 19 m beside it, in closed forest. One continuous clearing with no other shown run on it. Photo score 0.00 before and after, because the lane is narrow, so the line check alone would put it back. Climb 0 as before, steepest 30 m 13.1 degrees before, 13.6 after. Written exception of 2026-12-28."
+  },
+  "112651603": {
+   "pts": [
+    [132.212769, 34.744892],
+    [132.212767, 34.744808],
+    [132.212747, 34.744734],
+    [132.212747, 34.744526],
+    [132.212782, 34.744453],
+    [132.212829, 34.744413],
+    [132.212986, 34.744368],
+    [132.213302, 34.744368],
+    [132.213419, 34.744348],
+    [132.213662, 34.744264],
+    [132.213839, 34.744187],
+    [132.21404, 34.744074],
+    [132.214287, 34.743873],
+    [132.214397, 34.74383],
+    [132.214888, 34.743783],
+    [132.215167, 34.743788],
+    [132.215372, 34.743822],
+    [132.215501, 34.74389],
+    [132.215576, 34.743957],
+    [132.215632, 34.744047],
+    [132.215699, 34.74425],
+    [132.215774, 34.74438],
+    [132.216124, 34.744783]
+   ],
+   "len": 440,
+   "why": "Moved onto its lane between about 130 and 240 m from its top, read by eye from the 2022 aerial photo (GSI) with a metre grid, 2026-12-28 (#837). It lay up to 14 m beside it, in closed forest. One continuous lane with no other shown run on it. Photo score 0.23 before, 0.25 after, so the line check alone would put it back. Climb 0.1 m before, 0.2 after; steepest 30 m 17.8 degrees before, 15.1 after. Written exception of 2026-12-28."
+  }
+ },
  "area_name": "芸北高原大佐スキー場",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",
@@ -38,6 +121,40 @@
   "other": 100.0
  },
  "way_names": {
-  "451859161": "OFF PISTE コース"
- }
+  "451859161": "OFF PISTE コース",
+  "116906999": "なら小径",
+  "451859166": "チャンピオンコース",
+  "451859160": "チャンピオンコース",
+  "451859168": "ジャイアントコース",
+  "451859165": "レストハウス前ゲレンデ",
+  "451859162": "レストハウス前ゲレンデ",
+  "451859163": "第2ロマンスリフト",
+  "278011066": "第3・第4ロマンスリフト",
+  "278011076": "里見リフト"
+ },
+ "way_names_note": "the resort's course page osaski.co.jp/course/ (map and typed list), read 2026-12-27; the 3rd and 4th lift, and the two 里見 lifts, stand side by side and are one line each on ours; from left to right on the map: no name (278011062), 2nd (402 m; ours 451859163, 385 m), 3rd and 4th (369 and 375 m; ours 278011066, 369 m), no name (278011069)",
+ "split_ways": {
+  "451859160": [
+   [
+    132.213537,
+    34.74483
+   ],
+   "チャンピオンコース",
+   ""
+  ]
+ },
+ "split_ways_note": "cut where the map turns from black to pink; after a rebuild see that the second part is unnamed",
+ "drop_ways": {
+  "278011062": "a chair on neither the resort's current map nor the lift list of its safety report 2025 (2nd, 3rd, 4th, 7th, 8th); the second reader found only pylons in the photo under the map (2026-12-27)",
+  "278011069": "a chair on neither the resort's current map nor the lift list of its safety report 2025 (2nd, 3rd, 4th, 7th, 8th); the second reader found only pylons in the photo under the map (2026-12-27)"
+ },
+ "way_tags": {
+  "451859163": {
+   "aerialway:occupancy": "2"
+  },
+  "278011066": {
+   "aerialway:occupancy": "2"
+  }
+ },
+ "way_tags_note": "seats: 第2 to 第4ペアリフト in the safety report 2025 (https://osaski.co.jp/safetyreport/, read 2026-12-27)"
 }

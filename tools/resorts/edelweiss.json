@@ -36,5 +36,13 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "1458425379": "ダイナミック",
+  "1458425380": "ダイナミック",
+  "1458425784": "センター",
+  "1458425605": "ファミリーゲレンデ",
+  "1458425606": "ファミリーゲレンデ"
+ },
+ "way_names_note": "the resort's own course map (https://edelsnow.com/information/coursemap.php, read 2026-12-27)"
 }

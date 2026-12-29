@@ -81,9 +81,14 @@
   [
    "trail:21a (bottom)",
    "Giggijochbahn (base)"
+  ],
+  [
+   "trail:#30247772 (bottom)",
+   "trail:#41749537"
   ]
  ],
- "links_note": "21a ends in the village south of the Giggijochbahn; skiers walk the last 400 m to the gondola",
+ "footbridge_note": "Added by hand on 2026-12-28 as a walk of 130 m between the path on the east bank and Das Central: the footbridge over the Ötztaler Ache at 7203,6333 to 7229,6349 on our map. The official base map basemap.at draws it (read 2026-12-28) and the aerial photo of 2023 shows it. The build does not make this walk by itself: add it again after a rebuild.",
+ "links_note": "21a ends in the village south of the Giggijochbahn; skiers walk the last 400 m to the gondola. 2026-12-28: the foot of 32 (30247772) to the mouth of the Skitunnel, 15 m on foot; the ground there is read 9 m too high, from the slope above the tunnel",
  "way_names": {
   "1576732235": "19a",
   "1584455498": "19a",

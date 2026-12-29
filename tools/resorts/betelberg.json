@@ -51,5 +51,21 @@
    "end": true,
    "why": "its only onward run (run 4380588) starts on the lift's line 22 m before the end wheel; read from the lines only, not from the resort's map"
   }
+ },
+ "way_names": {
+  "4380590": "11 - Mülkerblatten-Hasler",
+  "4380582": "8 - Mülkerblatten-Wallegg",
+  "783687113": "8 - Mülkerblatten-Wallegg",
+  "29376879": "3 - Kehrweide",
+  "783684284": "3 - Kehrweide",
+  "4380588": "5 - Balmen",
+  "783684288": "16 - Mauren",
+  "783684282": "2",
+  "4380595": "12 - Hasler",
+  "29376880": "6 - Tschuggen"
+ },
+ "way_names_note": "number and name as in its list of slopes (www.adelboden-lenk.ch, open lifts and slopes, read 2026-12-26), placed by the numbers on the resort's own panorama 2026-27 (www.adelboden-lenk.ch, rz_IGSAL_Prospekt_26-27_web.pdf, read 2026-12-26)",
+ "drop_ways": {
+  "783684286": "south of the Mauren drag lift: the resort's own panorama 2026-27 (www.adelboden-lenk.ch, rz_IGSAL_Prospekt_26-27_web.pdf, read 2026-12-26) draws only the sledge run 3 there, and its list of slopes (www.adelboden-lenk.ch, open lifts and slopes, read 2026-12-26) has no other slope at Mauren than 16"
  }
 }

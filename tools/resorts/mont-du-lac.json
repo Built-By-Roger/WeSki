@@ -40,7 +40,9 @@
   "Magic carpet": "rule: not joined to the rest of the lifts on the map"
  },
  "way_names": {
-  "1154036264": "High Speed Rope Tow"
+  "1154036264": "High Speed Rope Tow",
+  "1154035755": "Chairlift"
  },
- "lift_names_source": "the resort's 2026 trail map (mdlresort.com), read 2026-12-24; the double chair is only 'Chairlift' there and stays unnamed"
+ "lift_names_source": "the resort's 2026 trail map (mdlresort.com), read 2026-12-24; the double chair is only 'Chairlift' there and stays unnamed",
+ "way_names_note": "as printed on the resort's own trail map (mdlresort.com, read 2026-12-26)"
 }

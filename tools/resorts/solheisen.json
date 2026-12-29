@@ -32,7 +32,15 @@
   "30m": 100.0
  },
  "way_names": {
-  "216544958": "Fjellheisen"
+  "216544958": "Fjellheisen",
+  "605718588": "1 Harahornløypa",
+  "605718586": "1 Harahornløypa",
+  "605718585": "3 Holstein",
+  "605718584": "3 Holstein",
+  "605718587": "4 Kvittingane",
+  "605718589": "6 Snarveien",
+  "605718581": "6 Snarveien"
  },
- "lift_names_source": "the resort's map (hemsedal.com, solheisen-kart), read 2026-12-24; the lower lift has only the letter A there and stays unnamed"
+ "lift_names_source": "the resort's map (hemsedal.com, solheisen-kart), read 2026-12-24; the lower lift has only the letter A there and stays unnamed",
+ "way_names_note": "numbers and names on the resort's own piste map (hemsedal.com, read 2026-12-26), two readings agree; 2 (605718590 and 605718583) has no name there"
 }

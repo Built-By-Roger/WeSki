@@ -11,10 +11,12 @@
   "452826530": 0,
   "452826531": 3,
   "452826532": 2,
-  "452826536": 0
+  "452826536": 0,
+  "20452826534": 0,
+  "20452826532": 0
  },
  "way_ratings_note": "read by place on a true plan by two readers, the second blind",
- "runs_note": "For the rebuild: cut 452826534 just after its second crossing under the gondola, upper part red (G), lower part green (H). The last 115 m or so of 452826532 (D2, red) are probably green J",
+ "runs_note": "452826534 and 452826532 are cut since 2026-12-27. For the rebuild: two lifts are missing (row 822)",
  "changes": [
   {
    "run": "",
@@ -42,6 +44,26 @@
    "source": "the resort's course page www.sam-hakusan.com/ichirino/course/ with the course map 2026-27",
    "date": "2026-12-24",
    "method": "read by two readers, the second blind (E, probable)"
+  },
+  {
+   "run": "らくらくコース（馬の背コース）",
+   "way": "20452826534",
+   "from": 2,
+   "to": 0,
+   "source": "the resort's course map 2026-27 (https://www.sam-hakusan.com/ichirino/course/): 初級, green",
+   "date": "2026-12-27",
+   "method": "by name and place, two readings; steepest 30 m 30 degrees in the last metres before the lift, 6 on average"
+  },
+  {
+   "run": "あいあ～るゲレンデ下部 (end of 452826532)",
+   "way": "20452826532",
+   "from": 2,
+   "to": 0,
+   "source": "the resort's course map 2026-27 (https://www.sam-hakusan.com/ichirino/course/): 初級, green",
+   "date": "2026-12-27",
+   "method": "by name and place, two readings; steepest 30 m 21 degrees"
   }
- ]
+ ],
+ "source_check": "2026-12-27: every line compared with the map 2026-27",
+ "second_reading": "2026-12-27: a second AI reader who saw the map and a plain plan of our lines, without our names or levels: every colour sure"
 }

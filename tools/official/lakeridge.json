@@ -20,5 +20,8 @@
   "Upper Chute": 1,
   "Valley Road": 1
  },
- "blue_black": []
+ "blue_black": [],
+ "kept_harder": {
+  "way 878566259": "2026-12-27: Upper Chute is one level easier on the resort's map, known only from a copy; the live level, one step harder, stays until the resort's own source is read (99 m, steepest 30 m 17 degrees)"
+ }
 }

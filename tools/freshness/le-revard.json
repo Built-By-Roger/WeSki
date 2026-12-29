@@ -2,16 +2,19 @@
  "id": "le-revard",
  "name": "Le Revard",
  "trail_map": {
-  "season": null,
+  "season": "2025-26",
   "year": null,
-  "source": null,
-  "url": null,
+  "source": "the resort's own piste map of the alpine runs, dated December 2024, published for 2025-26 (chamberymontagnes.com, Plan-des-pistes-Alpin-Le-Revard PDF)",
+  "url": "https://www.chamberymontagnes.com/app/uploads/chambery/2025/10/Plan-des-pistes-Alpin-Le-Revard.pdf",
   "skimap_area": "754",
   "skimap_map": null,
-  "read_on": null
+  "read_on": "2026-12-26"
  },
  "feed": [],
- "ratings": null,
+ "ratings": {
+  "source": "the resort's own piste map of the alpine runs, dated December 2024, published for 2025-26 (chamberymontagnes.com, Plan-des-pistes-Alpin-Le-Revard PDF)",
+  "fetched": "2026-12-23"
+ },
  "osm": {
   "built": "2026-12-13"
  },
@@ -19,12 +22,12 @@
   "source": "IGN RGE ALTI 1 m (other 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-27",
   "source": "ign"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zp.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

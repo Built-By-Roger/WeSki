@@ -162,7 +162,7 @@ function overlay(n) {
     <div class="grid">
       <div><b>${n.summit[0]}</b><span>Summit · ${n.summit[1]}</span></div>
       <div><b>${n.vert[0]}</b><span>Vertical · ${n.vert[1]}</span></div>
-      <div><b>${n.runs}</b><span>Runs</span></div>
+      ${n.runs ? `<div><b>${n.runs}</b><span>Runs</span></div>` : '' /* 0 names, not 0 runs */}
       <div><b>${n.lifts}</b><span>Lifts</span></div>
     </div>
     <div class="chips">${chips}</div></div>`;

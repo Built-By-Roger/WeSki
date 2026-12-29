@@ -38,5 +38,23 @@
   "30m": 100.0
  },
  "two_way_lifts": ["60453481", "60453483", "25204653"],
- "two_way_lifts_note": "ok-bergbahnen.com, winter prices 2026/27: 'Fußgängerkarte: Berg- und Talfahrt / Talfahrt' for sections I to III of the Nebelhornbahn; read 2026-12-24"
+ "two_way_lifts_note": "ok-bergbahnen.com, winter prices 2026/27: 'Fußgängerkarte: Berg- und Talfahrt / Talfahrt' for sections I to III of the Nebelhornbahn; read 2026-12-24",
+ "way_names": {
+  "33404058": "Talabfahrt-Seealpe",
+  "102542594": "Talabfahrt-Seealpe",
+  "33403898": "Seealp",
+  "33404000": "Seealp"
+ },
+ "way_names_note": "6 and 8 in its slope status list (www.ok-bergbahnen.com, read 2026-12-26), placed by the numbers on the lift company's own panorama 2026/27 (storage.tramino.net, linked on www.ok-bergbahnen.com, read 2026-12-26)",
+ "split_ways_note": "the sign changes from a round 4 to a diamond right after the outermost bend, and the list has '4 Pfannenhölzle' and '4 Pfannenhölzle Skiroute': the lift company's own panorama 2026/27 (storage.tramino.net, linked on www.ok-bergbahnen.com, read 2026-12-26) and its slope status list (www.ok-bergbahnen.com, read 2026-12-26)",
+ "split_ways": {
+  "33405342": [
+   [
+    10.350911,
+    47.416218
+   ],
+   "Pfannenhölzle",
+   "Pfannenhölzle Skiroute"
+  ]
+ }
 }

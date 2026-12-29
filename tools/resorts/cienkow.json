@@ -37,5 +37,17 @@
  "terrain_res": 30,
  "terrain_shares": {
   "30m": 100.0
- }
+ },
+ "way_names": {
+  "549625267": "1",
+  "322013805": "2",
+  "322013807": "3",
+  "549627546": "4",
+  "549625270": "4",
+  "920147488": "5",
+  "920147496": "6",
+  "920147498": "7",
+  "920147497": "8"
+ },
+ "way_names_note": "on the resort's own map and run table (rodzinnycienkow.pl/zima/mapa/, read 2026-12-26), which gives numbers and no names; two readings, the second blind, agree"
 }

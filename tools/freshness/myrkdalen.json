@@ -3,17 +3,17 @@
  "name": "Myrkdalen",
  "trail_map": {
   "season": null,
-  "year": null,
-  "source": "resort map (skimap.org)",
-  "url": null,
+  "year": 2025,
+  "source": "the resort's trail map with its run list (norwaysbest.com, løypekart, read 2026-12-22) and its typed run descriptions on the same page; the same on the 2025 map (skimap.org 41507)",
+  "url": "https://www.norwaysbest.com/en/myrkdalen/ski-resort/opening-hours-and-trail-map",
   "skimap_area": "2295",
-  "skimap_map": null,
-  "read_on": "2026-12-14"
+  "skimap_map": "41507",
+  "read_on": "2026-12-27"
  },
  "feed": [],
  "ratings": {
-  "source": "resort map (skimap.org)",
-  "fetched": "2026-12-14"
+  "source": "the resort's trail map with its run list (norwaysbest.com, løypekart, read 2026-12-22) and its typed run descriptions on the same page; the same on the 2025 map (skimap.org 41507)",
+  "fetched": "2026-12-22"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-27",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-zzb.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

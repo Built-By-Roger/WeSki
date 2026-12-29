@@ -1,9 +1,73 @@
 {
- "source": "Visperterminen piste report on infosnow.ch (infosnow.ch/~apgmontagne/?type=ajax&tab=web-js&xid=229&saison=1, 2026-12-15): number, name and colour icon; runs placed with the resort's piste map (heidadorf.ch Pistenplan)",
- "fetched": "2026-12-15",
+ "source": "the resort's own piste map (www.heidadorf.ch/skimap, drawing of 2017, read 2026-12-26) and its live piste report (infosnow.ch/~apgmontagne/?id=229, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Giwstrasse": 2,
   "Mettilmatte": 2
  },
- "scheme": "colour"
+ "scheme": "colour",
+ "way_ratings": {
+  "888419347": 2,
+  "888419346": 2,
+  "38240640": 2,
+  "482101311": 3,
+  "482101313": 2,
+  "482101317": 2,
+  "482101319": 2,
+  "482101310": 3,
+  "482101321": 1,
+  "482101320": 1,
+  "482101322": 2,
+  "20482101322": 2,
+  "1237883560": 2,
+  "913596915": 2,
+  "20913596915": 1
+ },
+ "way_ratings_note": "the runs differ only by their number, so each line has its own entry. Giwstrasse and Mettilmatte are 11 Skipiste und Schlittelweg: blue on the map of 2017, red in the report; the harder counts",
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every numbered line placed the same way; the last piece to the chair lift's base and the link to the Senntum lift are red; 913596915 is the lower part of red 4, blue 1 joins it only for the last stretch",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own piste map (www.heidadorf.ch/skimap, drawing of 2017, read 2026-12-26) and its live piste report (infosnow.ch/~apgmontagne/?id=229, read 2026-12-26). The report has 12 Kinderpiste and 13 Trainingspiste as red; the map does not show them. Our two short slopes beside the children's lift (987314433, 987314434) stay blue. 888419345 is not on the map, perhaps it is 13. Not on ours: the last swing of 1, the blue link from 4 to 1 and 2, the second upper branch of 10, the last part of 11 to the village. No rescue number is printed",
+ "changes": [
+  {
+   "run": "10 Talabfahrt (last piece)",
+   "way": 888419346,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own piste map (www.heidadorf.ch/skimap, drawing of 2017, read 2026-12-26) and its live piste report (infosnow.ch/~apgmontagne/?id=229, read 2026-12-26): 10, red",
+   "date": "2026-12-26",
+   "method": "map, by number and place, both readers; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "link to the Senntum lift",
+   "way": 38240640,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own piste map (www.heidadorf.ch/skimap, drawing of 2017, read 2026-12-26): red",
+   "date": "2026-12-26",
+   "method": "map, by number and place, both readers; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  },
+  {
+   "run": "4 Rothorn (lower part)",
+   "way": 913596915,
+   "from": 1,
+   "to": 2,
+   "source": "the resort's own piste map (www.heidadorf.ch/skimap, drawing of 2017, read 2026-12-26) and its live piste report (infosnow.ch/~apgmontagne/?id=229, read 2026-12-26): 4, red",
+   "date": "2026-12-26",
+   "method": "map, by number and place, both readers; made harder",
+   "second_read": {
+    "to": 2,
+    "by": "helper given only the map and a plan without names or ratings",
+    "date": "2026-12-26"
+   }
+  }
+ ]
 }

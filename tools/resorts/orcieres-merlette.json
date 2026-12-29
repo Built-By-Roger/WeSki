@@ -51,6 +51,8 @@
   "skimap": "685",
   "web": "https://orcieres.com/"
  },
+ "skip_pois": ["l'Epi gourmand (fermé)"],
+ "pois_note": "read 2026-12-26 on the live map (#837): closed, by its own name",
  "area_name": "Orcières Merlette",
  "area_buffer": 300,
  "terrain_source": "IGN RGE ALTI 1 m (other 100%)",

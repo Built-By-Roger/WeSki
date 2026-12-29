@@ -5,10 +5,10 @@
   "season": null,
   "year": 2022,
   "source": "Skimore Oslo's own slope status list (skimore.no/oslo/status), read 2026-12-15 and again 2026-12-22, and its trail map of 2022 (looked up on skimap.org as map 23546)",
-  "url": null,
+  "url": "https://www.skimore.no/oslo/status",
   "skimap_area": "1856",
   "skimap_map": null,
-  "read_on": "2026-12-22"
+  "read_on": "2026-12-27"
  },
  "feed": [],
  "ratings": {
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-27",
+  "note": "Partly checked (#837): levels, names and lifts against the resort's own list; its map could not be read. See tools/bulk/full-checks-zzb.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

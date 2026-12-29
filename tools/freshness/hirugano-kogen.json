@@ -4,11 +4,11 @@
  "trail_map": {
   "season": null,
   "year": null,
-  "source": "Hirugano Kogen official course table (hiruganokogen.com/about/, 7 courses with level, length and gradient). Japanese scheme: beginner green, intermediate red, advanced black.",
-  "url": null,
+  "source": "the resort's own course list and map",
+  "url": "https://www.hiruganokogen.com/about/",
   "skimap_area": "1696",
   "skimap_map": null,
-  "read_on": "2026-12-17"
+  "read_on": "2026-12-27"
  },
  "feed": [],
  "ratings": {
@@ -22,12 +22,12 @@
   "source": "GSI Japan 5 m DEM (other 100%)"
  },
  "aerial": {
-  "date": null,
+  "date": "2026-12-28",
   "source": "gsi"
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-27",
+  "note": "Full check (#837): levels, names, lifts and missing runs against the resort's own map and list. See tools/bulk/full-checks-world-3.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

@@ -52,5 +52,17 @@
  "keep_traced": ["Setesdølen"],
  "terrain_shares": {
   "30m": 100.0
+ },
+ "way_names": {
+  "47275842": "T-trekket",
+  "262279178": "Hovdenut-trekket",
+  "1024319667": "Avstikkeren",
+  "1024319673": "Hytteløypa",
+  "1024319670": "Skarsløypa",
+  "1024319672": "Hovdenutløypa"
+ },
+ "way_names_note": "by the letters and numbers on the resort's own piste map of 17 Dec 2026 (hovden.com, read 2026-12-26), two readings agree",
+ "drop_ways": {
+  "29974824": "lift Vestheisen: not drawn and not in the list of lifts on the resort's own piste map of 17 Dec 2026 (hovden.com, read 2026-12-26), found so by two readers; the resort's page counts 2 chairlifts, 5 draglifts and 1 belt, and those are the eight others"
  }
 }

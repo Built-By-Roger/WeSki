@@ -1,18 +1,22 @@
 {
- "source": "resort map (skimap.org)",
- "fetched": "2026-12-14",
+ "source": "the resort's own leaflet 2026-27 with map and list of runs (lemelette.it, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "1 Meletta di mezzo": 2,
-  "10 Ongara": 1,
+  "10 Longara": 1,
   "11 Meletta di dietro": 2,
   "12 Lemerle - Bosco 3 pali": 2,
-  "15 Primi passi": 0,
+  "7 Primi Passi": 0,
   "2 Meletta Davanti": 2,
-  "5 Valon": 2,
+  "4 Variante Salto degli Alpini": 2,
   "7 Nera 3 Pali": 3,
-  "8 Slauper - Bosco 3 pali": 2,
-  "9 Variante Slauper - Bosco 3 Pali": 2
+  "8 Slapeur - Bosco 3 Pali": 2,
+  "9 Variante Slapeur - Bosco 3 Pali": 2,
+  "3 Salto degli Alpini": 3,
+  "13 Raccordo Lemerle / Meletta di Mezzo": 2,
+  "5 Raccordo Strada del Bosco": 1
  },
  "scheme": "colour",
- "second_reading": "2026-12-25: a second reader saw only pieces of the resort's own map, without our ratings: the 2026-27 leaflet, 14 numbers; no run is rated too easy on ours. Several numbers changed on the new map (3 Salto degli Alpini, 5 Raccordo Strada del Bosco); our names are the older ones."
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same; the middle of 755636800 has nothing drawn, its lower part is 5, blue",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's own leaflet 2026-27 with map and list of runs (lemelette.it, read 2026-12-26). 755636800 (7 Nera 3 Pali, black) is not on it by that name: by place its first 224 m are the start of 2 (red), its middle is not drawn and its last 340 m are 5 (blue); it keeps black until that is settled. 755636803 is the common end of 3 and 4; the list gives 4 its full length to the valley, red. 755636805 (red) is not drawn. Drawn there and not on ours: 14 Raccordo Lemerle/Ronchetto (red), 6 Primi Passi at the upper carpet"
 }

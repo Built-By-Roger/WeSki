@@ -1,6 +1,6 @@
 {
- "source": "Snow Snake trail map (snowsnake.net/trail-map/), compared run by run 2026-12-23: all agree. First read from: resort map (skimap.org)",
- "fetched": "2026-12-23",
+ "source": "the resort's own trail map (snowsnake.net/trail-map, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Buff's Run": 0,
   "Bunny Hill": 0,
@@ -9,7 +9,10 @@
   "Nugget": 2,
   "Race Hill": 2,
   "Roll Away": 1,
-  "Rupert's Run": 2
+  "Rupert's Run": 2,
+  "Cat Walk": 0
  },
- "blue_black": []
+ "blue_black": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the map; every level is the same. The run Black (1339935648) has no name there, one black diamond and a park sign. The bunny hill has a tow and a carpet there, ours one of the two. A dashed line No Through Way stands between the chair and that black run in its upper part"
 }

@@ -4,16 +4,16 @@
  "trail_map": {
   "season": "2026-27",
   "year": null,
-  "source": "Alpenbahnen Spitzingsee Pistenplan 2026/27 (skimap.org 49479), legend read",
+  "source": "Alpenbahnen Spitzingsee piste status list (alpenbahnen-spitzingsee.de/de/pistenstatus.html), compared run by run 2026-12-23: 10 runs with a level in words, all agree. First read from: Alpenbahnen Spitzingsee Pistenplan 2026/27 (skimap.org 49479), legend read",
   "url": null,
   "skimap_area": "984",
   "skimap_map": "49479",
-  "read_on": "2026-12-15"
+  "read_on": "2026-12-23"
  },
  "feed": [],
  "ratings": {
-  "source": "Alpenbahnen Spitzingsee Pistenplan 2026/27 (skimap.org 49479), legend read",
-  "fetched": "2026-12-15"
+  "source": "Alpenbahnen Spitzingsee piste status list (alpenbahnen-spitzingsee.de/de/pistenstatus.html), compared run by run 2026-12-23: 10 runs with a level in words, all agree. First read from: Alpenbahnen Spitzingsee Pistenplan 2026/27 (skimap.org 49479), legend read",
+  "fetched": "2026-12-23"
  },
  "osm": {
   "built": "2026-12-13"
@@ -26,8 +26,8 @@
   "source": null
  },
  "hand_check": {
-  "date": null,
-  "note": null
+  "date": "2026-12-26",
+  "note": "Partly checked (#837): levels, names and lifts against the resort's own list; its map could not be read. See tools/bulk/full-checks-zp.md."
  },
  "questions": [],
  "made_by": "tools/freshness.py seed 2026-12-20 (from tools/official, tools/resorts, tools/cards and docs/MOUNTAIN_CHECKLIST.md)"

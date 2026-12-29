@@ -46,12 +46,34 @@
   "Familienlift": "rule: not joined to the rest of the lifts on the map"
  },
  "way_names": {
-  "643065895": "Grüner Strich"
+  "643065895": "Grüner Strich",
+  "478298844": "Stellenbichl-Abfahrt",
+  "528069323": "Haupt- und Flutlicht-Abfahrt",
+  "478298850": "Kronen-Abfahrt",
+  "478299196": "Familien-Abfahrt",
+  "478298854": "Familien-Abfahrt",
+  "478298846": "Wald-Abfahrt",
+  "643065897": "Wald-Abfahrt",
+  "643065899": "Wald-Abfahrt"
  },
  "way_names_note": {
-  "643065895": "in OpenStreetMap a backcountry line without a name; 7 Grüner Strich, a red dashed line with a red diamond, 'Skiroute' in the legend of the resort's 2026-27 piste map, from the upper run 6 down to its lower bend above the middle station; stored as a ski route (4). The map draws it mostly on the other side of the lift, read 2026-12-26, two readings agree"
+  "643065895": "in OpenStreetMap a backcountry line without a name; 7 Grüner Strich, a red dashed line with a red diamond, 'Skiroute' in the legend of the resort's 2026-27 piste map, from the upper run 6 down to its lower bend above the middle station; stored as a ski route (4). The map draws it mostly on the other side of the lift, read 2026-12-26, two readings agree",
+  "names": "1, 2, 4, 5 and 6 on the resort's 2026-27 piste map (www.nesselwang.de, Pistenplan_Nesselwang_2026-2027.jpg, read 2026-12-24 and looked at again 2026-12-26); two readings, the second blind, agree. OpenStreetMap has only Familienabfahrt"
  },
  "drop_ways": {
   "144555164": "not on the resort's 2026-27 piste map and not on its lift list (www.nesselwang.de, read 26 Dec 2026)"
- }
+ },
+ "split_ways_note": "478298849: down to where 478298850 leaves it is 4 Kronen-Abfahrt; the rest is 3 Buckelwies-Abfahrt or a link without a number and has no name",
+ "split_ways": {
+  "478298849": [
+   [
+    10.499493,
+    47.611686
+   ],
+   "Kronen-Abfahrt",
+   ""
+  ]
+ },
+ "way_tags": {"24771721": {"aerialway:occupancy": "4"}, "90453347": {"aerialway:occupancy": "4"}},
+ "way_tags_note": "Alpspitz-Kombibahn I and II: 'zwei Kombibahnen, bestehend aus Achtergondeln und Vierersesseln' (https://www.alpspitzbahn.de/winter.html, read 2026-12-27); the smaller counts"
 }

@@ -1,6 +1,6 @@
 {
- "source": "Fairmont Hot Springs trail map 2024 (skimap 30090)",
- "fetched": "2026-12-14",
+ "source": "the resort's own trail map (www.fairmonthotsprings.com/fairmont-hot-springs-ski-area, read 2026-12-26)",
+ "fetched": "2026-12-26",
  "runs": {
   "Cowboy": 0,
   "Crooked Tree": 1,
@@ -15,5 +15,7 @@
   "Two Gun": 2,
   "Yahoo": 2
  },
- "blue_black": []
+ "blue_black": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: every named line placed the same way and every level the same",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the map; everything agrees"
 }

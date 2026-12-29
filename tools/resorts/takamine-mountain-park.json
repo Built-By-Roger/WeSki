@@ -29,6 +29,30 @@
   "skimap": "1590",
   "web": "https://www.asama2000.com/"
  },
+ "way_pts": {
+  "503432038": {
+   "pts": [
+    [138.462196, 36.404977],
+    [138.462888, 36.405405],
+    [138.463159, 36.405618],
+    [138.463376, 36.405803],
+    [138.463503, 36.406031],
+    [138.463561, 36.406303],
+    [138.463629, 36.406935],
+    [138.463688, 36.407883],
+    [138.463722, 36.408199],
+    [138.463791, 36.408489],
+    [138.463893, 36.408788],
+    [138.464083, 36.409108],
+    [138.464531, 36.409721],
+    [138.464701, 36.409977],
+    [138.464848, 36.410251],
+    [138.46502, 36.410462]
+   ],
+   "len": 688,
+   "why": "GSI aerial photo 2019: the line ran along the forest edge, up to 30 m beside the middle of its clear cut, between about 400 and 550 m from its foot; moved onto the cut (line check score 0.57 to 0.75)"
+  }
+ },
  "area_name": "高峰マウンテンパークスキー場",
  "area_buffer": 300,
  "terrain_source": "GSI Japan 5 m DEM (other 100%)",
@@ -40,7 +64,32 @@
   "503432050": "第1ペアリフト",
   "503432045": "第2クワッドリフト",
   "503432046": "第3ペアリフト",
-  "503432047": "第4ペアリフト"
+  "503432047": "第4ペアリフト",
+  "503432037": "PANORAMA",
+  "503432036": "PANORAMA",
+  "503432038": "CENTRAL",
+  "503432040": "DIVING",
+  "503432039": "ANTELOPE",
+  "503432042": "SUNSHINE",
+  "503432044": "BEGINNERS",
+  "503432041": "連絡コース",
+  "503432043": "連絡コース"
  },
- "lift_names_source": "the resort's winter course map and lift list (asama2000.com/slope.html), read 2026-12-24"
+ "lift_names_source": "the resort's winter course map and lift list (asama2000.com/slope.html), read 2026-12-24",
+ "way_names_note": "the resort's winter course map and table (https://asama2000.com/slope.html), read 2026-12-27",
+ "way_tags": {
+  "503432046": {
+   "aerialway:occupancy": "2"
+  },
+  "503432047": {
+   "aerialway:occupancy": "2"
+  },
+  "503432050": {
+   "aerialway:occupancy": "2"
+  },
+  "503432045": {
+   "aerialway:occupancy": "4"
+  }
+ },
+ "way_tags_note": "seats: the resort's safety report and the lift names"
 }

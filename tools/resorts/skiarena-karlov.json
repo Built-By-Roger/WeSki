@@ -41,7 +41,12 @@
  },
  "way_names": {
   "49857806": "Kazmarka",
-  "253144501": "Myšák - poma"
+  "253144501": "Myšák - poma",
+  "562398662": "Vyhlídková",
+  "1026245934": "Vyhlídková",
+  "146508068": "Slunečná",
+  "561453216": "Slunečná"
  },
- "lift_names_source": "the resort's lift list and map (www.skikarlov.cz), read 2026-12-24"
+ "lift_names_source": "the resort's lift list and map (www.skikarlov.cz), read 2026-12-24",
+ "way_names_note": "11a Vyhlídková and 7 Slunečná by their numbers on the resort's own winter map 2025 and its list of runs (www.skikarlov.cz, read 2026-12-26); two readings, the second blind, agree. OpenStreetMap has Rodinná and Karlov - Praděd"
 }

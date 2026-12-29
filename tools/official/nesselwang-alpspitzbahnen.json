@@ -3,7 +3,11 @@
  "fetched": "2026-12-24",
  "scheme": "colour",
  "runs": {
-  "Familienabfahrt": 1
+  "Familien-Abfahrt": 1,
+  "Stellenbichl-Abfahrt": 1,
+  "Haupt- und Flutlicht-Abfahrt": 1,
+  "Kronen-Abfahrt": 1,
+  "Wald-Abfahrt": 2
  },
  "way_ratings": {
   "478298844": 1,
@@ -19,9 +23,12 @@
   "478298849": 1,
   "478298850": 1,
   "478299195": 1,
-  "643065895": 4
+  "643065895": 4,
+  "20478298849": 1
  },
- "way_ratings_note": "478298844 is 1, 528069323 is 2, 478298850 is 3, 478298849 is 4, 478299196 and 478298854 are 5, all blue; 478298846, 643065897 and 643065899 are 6 Wald-Abfahrt, red. All as on live. 478298845 (185 m, black on live) links the middle station with run 4, which the map has blue all the way: the harder kept. 478298848 above the middle station is not on the map as a run of its own. 2026-12-26, by place: 643065895: 7 Grüner Strich, a red dashed line with a red diamond, 'Skiroute' in the legend of the resort's 2026-27 piste map, from the upper run 6 down to its lower bend above the middle station; stored as a ski route (4). The map draws it mostly on the other side of the lift, read 2026-12-26, two readings agree.",
+ "way_ratings_note": "478298844 is 1, 528069323 is 2, 478298845, the upper part of 478298849 and 478298850 are 4, the lower part of 478298849 is 3 or a link (read again 2026-12-26; before, 3 and 4 were the wrong way round), 478299196 and 478298854 are 5, all blue; 478298846, 643065897 and 643065899 are 6 Wald-Abfahrt, red. All as on live. 478298845 (185 m, black on live) links the middle station with run 4, which the map has blue all the way: the harder kept. 478298848 above the middle station is not on the map as a run of its own. 2026-12-26, by place: 643065895: 7 Grüner Strich, a red dashed line with a red diamond, 'Skiroute' in the legend of the resort's 2026-27 piste map, from the upper run 6 down to its lower bend above the middle station; stored as a ski route (4). The map draws it mostly on the other side of the lift, read 2026-12-26, two readings agree.",
  "not_on_map_note": "Ski route 7 Grüner Strich was hidden on our map until 2026-12-26; it is shown now.",
- "changes": []
+ "changes": [],
+ "second_reading": "2026-12-26, a second reader who did not know our names or ratings: 1, 2, 4, 5, 6 and 7 as named here, sure or likely; the lower part of 478298849 unsure",
+ "full_check": "2026-12-26: names, levels, lines and lifts compared with the resort's 2026-27 piste map (www.nesselwang.de, Pistenplan_Nesselwang_2026-2027.jpg, read 2026-12-24 and looked at again 2026-12-26); every level is the same or harder on ours. The first 184 m of 4 (478298845) are blue on the map in both readings and stay black: two levels easier needs a second source. A guess mark there would send skiers up to 277 m on foot, so it has none. The map prints Bergwacht with the general 112 only"
 }

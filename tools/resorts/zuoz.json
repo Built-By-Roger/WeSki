@@ -36,5 +36,13 @@
  "terrain_res": 1,
  "terrain_shares": {
   "other": 100.0
- }
+ },
+ "way_names": {
+  "420107488": "Blova",
+  "1353732749": "Spih Sura",
+  "420107489": "Rinch da las Strias",
+  "1263332757": "Acla Naira",
+  "556343749": "Indiauns"
+ },
+ "way_names_note": "by the numbers 8, 9, 10, 11 and 3 on the resort's own run list 2026-27 (www.zuozski.ch) and its map (www.infosnow.ch, October 2025, read 2026-12-26); two readings, the second blind, agree. OpenStreetMap has Spih, Steilpiste, Pista d'Immez, Cotschna and Buera, names the resort does not use for these runs"
 }
