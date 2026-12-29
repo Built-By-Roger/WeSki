@@ -1624,6 +1624,7 @@ export default {
   2728: "{0} of {1} lifts open",
   2729: "{0} of {1} runs open",
   2730: "Updated {0}, local time at the mountain",
+  3380: "Read by LiftRadar at {0}, local time at the mountain. The resort’s report gives no time.",
   2731: "No live status for this mountain",
   2732: "The live status could not be loaded. Nothing is marked open or closed by the resort.",
   2733: "This mountain does not publish a status feed the app can read, so nothing is marked open or closed by the resort. Check the resort’s own lift board.",

@@ -1117,6 +1117,7 @@ export default {
   2728: "{0} van {1} liften open",
   2729: "{0} van {1} pistes open",
   2730: "Bijgewerkt om {0}, lokale tijd bij de berg",
+  3380: "Door LiftRadar gelezen om {0}, plaatselijke tijd op de berg. Het bericht van het skigebied noemt geen tijd.",
   2731: "Geen live status voor deze berg",
   2732: "De live status kon niet worden geladen. Niets is door het skigebied als open of gesloten gemarkeerd.",
   2733: "Deze berg publiceert geen status die de app kan lezen, dus niets is door het skigebied als open of gesloten gemarkeerd. Kijk op het liftbord van het skigebied.",

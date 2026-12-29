@@ -1117,6 +1117,7 @@ export default {
   2728: "{0} von {1} Liften offen",
   2729: "{0} von {1} Pisten offen",
   2730: "Aktualisiert {0}, Ortszeit am Berg",
+  3380: "Von LiftRadar gelesen um {0}, Ortszeit am Berg. Der Bericht des Skigebiets nennt keine Uhrzeit.",
   2731: "Kein Live-Status für diesen Berg",
   2732: "Der Live-Status konnte nicht geladen werden. Nichts ist vom Skigebiet als offen oder gesperrt markiert.",
   2733: "Dieser Berg veröffentlicht keinen Status-Feed, den die App lesen kann, daher ist nichts vom Skigebiet als offen oder gesperrt markiert. Schau auf die Lifttafel des Skigebiets.",
