@@ -133,17 +133,18 @@ describe('the layer panel', () => {
   /** The panel with a page of empty elements: what it writes is read back from #layer-panel's HTML. */
   function open({ hour = 8, tb = 3, ts = -8 } = {}) {
     vi.useFakeTimers({ toFake: ['Date'], now: Date.UTC(2027, 0, 10, hour + 7) });
-    const els = {}, el = (id) => (els[id] ||= { dataset: {}, style: { setProperty() {} }, innerHTML: '', offsetHeight: 0, classList: { add() {}, remove() {}, toggle() {} }, setAttribute() {}, contains: () => false, querySelector: () => null, focus() {} });
+    const on_ = {}, els = {}, el = (id) => (els[id] ||= { dataset: {}, style: { setProperty() {} }, innerHTML: '', offsetHeight: 0, classList: { add() {}, remove() {}, toggle() {} }, setAttribute() {}, contains: () => false, querySelector: () => null, focus() {} });
     vi.stubGlobal('cancelAnimationFrame', () => {});
-    vi.stubGlobal('document', { querySelector: (s) => (['#layers', '#layers-btn', '#layers-tray', '#layer-panel'].includes(s) ? el(s) : null), body: el('body'), documentElement: el('html'), activeElement: null, addEventListener() {} });
+    vi.stubGlobal('document', { querySelector: (s) => (['#layers', '#layers-btn', '#layers-tray', '#layer-panel'].includes(s) ? el(s) : null), body: el('body'), documentElement: el('html'), activeElement: null, addEventListener(name, f) { (on_[name] ||= []).push(f); } });
     const days = (from, n) => ({ current: { time: `2027-01-${from}T08:00` }, hourly: { time: Array.from({ length: 24 * n }, (_, i) => `2027-01-${from + Math.floor(i / 24)}T${String(i % 24).padStart(2, '0')}:00`) } });
     const forecast = (from, n = 4) => { const s = (t) => { const w = days(from, n); for (const [k, v] of Object.entries({ temperature_2m: t, snowfall: 1, rain: 0, wind_speed_10m: 5 })) w.hourly[k] = w.hourly.time.map(() => v); return w; }; return { at: Date.now(), summit: s(ts), base: s(tb) }; };
     const map = () => ({ layer: null, mode: '3d', layerRange: () => [500, 3000], setLayer(l) { this.layer = l; } });
     const w = { map: map(), wx: { data: forecast(10) }, pass: true, refreshed: 0 };
     const ui = createLayersUi({ map: () => w.map, place: () => ({ id: 'x', tz: 'America/Denver', lat: 40, lon: -106, top: TOP, base: BOT }), weather: () => w.wx, refresh: () => { w.refreshed++; }, pass: () => w.pass, upsell() {}, busy: () => false, changed() {},
-      fmt: { temp: String, wind: String, snow: String, height: String, time: (h, m) => `${h}:${String(m).padStart(2, '0')}`, day: (x) => x } });
-    const html = () => els['#layer-panel'].innerHTML, on = () => /class="on" aria-pressed="true">([^<]*)/.exec(html())?.[1], time = () => /<b aria-hidden="true">([^<]*)/.exec(html())?.[1];
-    return { w, ui, map, forecast, html, on, time, clock: (day, h) => vi.setSystemTime(Date.UTC(2027, 0, day, h + 7)) };
+      fmt: { temp: String, wind: String, snow: String, height: String, time: (h, m) => `${h}:${String(m).padStart(2, '0')}`, day: (x, i, far) => (far ? `date ${x}` : x) } });
+    const html = () => els['#layer-panel'].innerHTML, on = () => /class="on(?: rough)?" aria-pressed="true">([^<]*)/.exec(html())?.[1], time = () => /<b aria-hidden="true">([^<]*)/.exec(html())?.[1];
+    const fire = (name, target = {}) => on_[name].forEach((f) => f({ target }));
+    return { w, ui, map, forecast, html, on, time, fire, clock: (day, h) => vi.setSystemTime(Date.UTC(2027, 0, day, h + 7)) };
   }
 
   it('leaves nothing of the last mountain\'s layer on the next one', () => {
@@ -193,15 +194,62 @@ describe('the layer panel', () => {
     ui.act('layer-pick', { id: 'snow' });
     const dates = () => [...html().matchAll(/data-act="layer-day"[^>]*>([^<]*)/g)].map((m) => m[1]);
     expect(dates()).toHaveLength(15);
-    expect(dates().slice(6)).toEqual(['2027-01-16', ...later.slice(1).map((x) => x.date)]);
+    expect(dates().slice(6)).toEqual(['2027-01-16', ...later.slice(1).map((x) => `date ${x.date}`)]);
     ui.act('layer-day', { i: '10' });
-    expect(on()).toBe('2027-01-20'); expect(w.map.layer.ramp).toBeTruthy();
+    expect(on()).toBe('date 2027-01-20'); expect(w.map.layer.ramp).toBeTruthy();
     w.wx = { data: { ...w.wx.data, at: 1 } }; ui.render();
-    expect(on()).toBe('2027-01-20');
+    expect(on()).toBe('date 2027-01-20');
     w.pass = false; ui.render();
     expect(on()).toBe('Rest of today');
     w.pass = true; ui.act('layer-day', { i: '10' }); ui.act('layer-pick', { id: 'temp' });   // no other layer has that day
     expect(dates()).toHaveLength(7); expect(on()).toBe('2027-01-10');
+  });
+  it('says how many weather models the outlook of a later day comes from', () => {
+    const { w, ui, html, forecast } = open();
+    const site = { snowCm: 6 }, m = { summit: site, base: site };
+    w.wx = { data: { ...forecast(10, 7), outlook: { v: 1, days: [{ date: '2027-01-17', models: { a: m, b: m } }, { date: '2027-01-18', models: { a: m, b: {} } }] } } };
+    ui.act('layer-pick', { id: 'snow' }); ui.act('layer-day', { i: '7' });
+    expect(html()).toContain('from two weather models');
+    ui.act('layer-day', { i: '8' });
+    expect(html()).toContain('from one weather model'); expect(html()).not.toContain('two weather models');
+    expect(html().match(/class="(on)? rough"/g)).toHaveLength(2);
+  });
+  it('shows the time of the hour it colours on the days the clocks change', () => {
+    const { w, ui, html, time, fire } = open();
+    const slide = (h) => { fire('input', { id: 'ly-hour', value: h * 60 }); fire('change', { id: 'ly-hour' }); return time(); };
+    const load = (start, n) => {   // the temperature is the hour the clock says
+      const times = Array.from({ length: n }, (_, i) => siteNow({}, 'America/Denver', start + i * 3600e3).current.time);
+      const s = { current: { time: times[0] }, hourly: { time: times, temperature_2m: times.map((x) => +x.slice(11, 13)) } };
+      vi.setSystemTime(start); w.wx = { data: { at: start, summit: s, base: s } }; ui.render();
+      ui.act('layer-day', { i: '1' });
+    };
+    const colours = () => /<b>([^<]*)<\/b><small>/.exec(html())[1];
+    ui.act('layer-pick', { id: 'temp' });
+    load(Date.UTC(2027, 2, 13, 7), 72);   // 14 March has 23 hours
+    expect([time(), colours()]).toEqual(['12:00', '12']);
+    expect(/min="(-?\d+)" max="(\d+)"/.exec(html()).slice(1)).toEqual(['60', '1440']);
+    expect([slide(1), slide(2), slide(2.5), slide(3), slide(23)]).toEqual(['0:00', '1:00', '1:30', '3:00', '23:00']);
+    load(Date.UTC(2027, 10, 6, 6), 72);   // 7 November has 25
+    expect([time(), colours()]).toEqual(['12:00', '12']);
+    expect([slide(-1), slide(0), slide(1), slide(2), slide(24)]).toEqual(['0:00', '1:00', '1:00', '2:00', '0:00']);
+  });
+  it('the sun stands where it is at the hour shown, also after the clocks changed', () => {
+    const { w, ui, clock } = open();
+    w.wx = null; clock(10, 8); vi.setSystemTime(Date.UTC(2027, 2, 14, 18));
+    ui.act('layer-pick', { id: 'sun' });   // noon without a forecast
+    const s = sunAt(Date.UTC(2027, 2, 14, 18), 40, -106);
+    expect(w.map.layer.sun.alt).toBeCloseTo(s.alt, 6); expect(w.map.layer.sun.az).toBeCloseTo(s.az, 6);
+  });
+  it('writes the panel again once the slider is let go, also where it was taken', () => {
+    const { ui, time, fire } = open();
+    ui.act('layer-pick', { id: 'temp' });
+    for (const [name, target, h] of [['mouseup', {}, 10], ['touchend', { id: 'ly-hour' }, 12], ['touchcancel', { id: 'ly-hour' }, 14], ['change', { id: 'ly-hour' }, 16]]) {
+      fire('input', { id: 'ly-hour', value: h * 60 });
+      fire('touchend', { id: 'other' }); ui.render();
+      expect(time()).not.toBe(`${h}:00`);   // a finger is still on it
+      fire(name, target);
+      expect(time()).toBe(`${h}:00`);
+    }
   });
   it('says when the forecast is a saved one, and does not colour the mountain once all of it is past', () => {
     const { w, ui, html, clock } = open();

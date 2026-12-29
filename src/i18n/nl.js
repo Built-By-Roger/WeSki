@@ -1167,6 +1167,7 @@ export default {
   2880: "Verder vooruit: ruwe verwachting",
   2881: "Op de top, uit twee weermodellen: de laagste en de hoogste waarde. Ver uit elkaar betekent onzeker. Zo ver vooruit is er geen skiscore.",
   2882: "één model",
+  3422: "Ruwe verwachting uit één weermodel, dus er is niets om mee te vergelijken.",
   2883: "Ruwe verwachting uit twee weermodellen, van laagste naar hoogste. De kleur toont het midden.",
   2884: "Een ruwe verwachting tot 15 dagen",
   2885: "Telt op tot het gekozen tijdstip.",

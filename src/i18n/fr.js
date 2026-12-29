@@ -1167,6 +1167,7 @@ export default {
   2880: "Plus loin : tendance approximative",
   2881: "Au sommet, d’après deux modèles météo : la valeur la plus basse et la plus haute. Un grand écart signifie que c’est incertain. Pas de note de ski aussi longtemps à l’avance.",
   2882: "un modèle",
+  3422: "Tendance approximative d’un seul modèle météo : il n’y a rien à quoi la comparer.",
   2883: "Tendance approximative de deux modèles météo, de la valeur la plus basse à la plus haute. La couleur montre le milieu.",
   2884: "Une tendance approximative jusqu’à 15 jours",
   2885: "Cumul jusqu’à l’heure choisie.",

@@ -1167,6 +1167,7 @@ export default {
   2880: "Weiter voraus: grober Ausblick",
   2881: "Am Gipfel, aus zwei Wettermodellen: der niedrigste und der höchste Wert. Liegen sie weit auseinander, ist es unsicher. So weit voraus gibt es keine Skiwertung.",
   2882: "ein Modell",
+  3422: "Grober Ausblick aus nur einem Wettermodell, daher gibt es nichts zum Vergleichen.",
   2883: "Grober Ausblick aus zwei Wettermodellen, vom niedrigsten zum höchsten Wert. Die Farbe zeigt die Mitte.",
   2884: "Ein grober Ausblick für bis zu 15 Tage",
   2885: "Summe bis zur gewählten Zeit.",

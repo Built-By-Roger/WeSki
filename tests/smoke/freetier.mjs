@@ -202,10 +202,18 @@ try {
   await shot('layers-temperature');
   const days = page.locator('#layer-panel [data-act="layer-day"]');
   await days.nth(1).click();
-  await page.locator('#ly-hour').evaluate((e) => { e.value = 20 * 60; e.dispatchEvent(new globalThis.Event('input', { bubbles: true })); });
+  await page.locator('#ly-hour').evaluate((e) => { e.value = 20 * 60; for (const n of ['input', 'change']) e.dispatchEvent(new globalThis.Event(n, { bubbles: true })); });
   await days.nth(2).click();
   const hour = await page.locator('#layer-panel').evaluate((e) => [e.querySelector('#ly-hour').value, e.querySelector('.ly-hour b').textContent].join());
   if (hour !== '720,12:00p') throw new Error(`another day should show noon on the slider and beside it, not "${hour}"`);
+  // dragged away and back to where it was taken, the slider still goes along when the day is played
+  const bar = await page.locator('#ly-hour').boundingBox(), y = bar.y + bar.height / 2, x = bar.x + bar.width / 2;
+  await page.mouse.move(x, y); await page.mouse.down();
+  await page.mouse.move(x + 60, y, { steps: 4 }); await page.mouse.move(x, y, { steps: 4 }); await page.mouse.up();
+  const stood = +(await page.locator('#ly-hour').inputValue());
+  await page.locator('#layer-panel [data-act="layer-play"]').click();
+  await until(page, 'the slider to go along while the day is played', (v) => +globalThis.document.querySelector('#ly-hour').value > v + 20, stood, 10000);
+  await page.locator('#layer-panel [data-act="layer-play"]').click();
   await pick('wind');
   for (const [width, height] of [[320, 568], [375, 667], [390, 740], [390, 844], [390, 870]]) {
     await page.setViewportSize({ width, height });
