@@ -103,7 +103,7 @@ describe('run facts', () => {
     useTable('de', (await import('../src/i18n/de.js')).default);
     const { signs } = runRating(mountain([], steepTop).resort, [lower, upper]);
     useTable('en', null);
-    expect(signs.map((x) => x.replace(/<.*> /, ''))).toEqual(['Schwarz', 'Rot']);
+    expect(signs.map((x) => x.split('</span> ')[1])).toEqual(['Schwarz', 'Rot']);
   });
   it('drops the pieces of a saved pin that belong to another run after an update', () => {
     const R = { trails: [{ id: 1, name: 'B' }, { id: 2, name: 'C', also: ['A'] }, { id: 3, name: 'A' }, { id: 4, name: 'A', hide: true }] };
